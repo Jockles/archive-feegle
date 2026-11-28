@@ -90,16 +90,12 @@
 
 <h3 id="s3-2">3.2 Reading CSS</h3>
 
-<p>CSS is a list of rules. Each rule says which parts of the page it's for, and then how they should look. This one, from the iMessage module, makes your own messages blue:</p>
-
 <pre><code>#workskin .imsg .out {
   margin-left: auto;
   background: #0a84ff;
   color: #ffffff;
   border-bottom-right-radius: 5px;
 }</code></pre>
-
-<p>The part before the <code>{</code> says which parts the rule is for. A dot means a class, so <code>.out</code> is anything with <code>out</code> in its class. A space means "inside", so <code>.imsg .out</code> is an <code>out</code> inside an iMessage chat, and never one in WhatsApp. Two classes with no space between them, like <code>.msg.out</code>, means one part that has both.</p>
 
 <p>Inside the <code>{ }</code>, each line is a thing to change, a colon, what to change it to, and a semicolon to finish. So this rule pushes the bubble to the right, makes it blue, makes the words white, and makes one corner less round.</p>
 
