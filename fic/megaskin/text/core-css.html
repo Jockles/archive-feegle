@@ -1,6 +1,6 @@
 <!-- contents -->
 
-<p>This chapter goes through the CSS behind the last one: the chat box, scrolling, round pictures, hidden text, translations, character profiles and the ten colours every app shares. It's the part of the skin that every module needs, so whichever apps you use, the core goes in first.</p>
+<p>This chapter starts with how to read CSS, then goes through the CSS behind the last one: the chat box, scrolling, round pictures, hidden text, translations, character profiles and the ten colours every app shares. It's the part of the skin that every module needs, so whichever apps you use, the core goes in first.</p>
 
 <p>You don't need to understand any of this to use the skin. It's here for when you want to change something - a size, a colour, a profile - and want to know which bit to touch without breaking anything else.</p>
 
@@ -16,6 +16,39 @@
 
 <p>To add a module later, edit the skin and paste the module's CSS underneath what's already there.</p>
 
+<h3>Reading CSS</h3>
+
+<p>CSS is a list of rules. Each rule says which parts of the page it's for, and then how they should look. This one, from the iMessage module, makes your own messages blue:</p>
+
+<pre><code>#workskin .imsg .out {
+  margin-left: auto;
+  background: #0a84ff;
+  color: #ffffff;
+  border-bottom-right-radius: 5px;
+}</code></pre>
+
+<p>The part before the <code>{</code> says which parts the rule is for. A dot means a class, so <code>.out</code> is anything with <code>out</code> in its class. A space means "inside", so <code>.imsg .out</code> is an <code>out</code> inside an iMessage chat, and never one in WhatsApp. Two classes with no space between them, like <code>.msg.out</code>, means one part that has both.</p>
+
+<p>Inside the <code>{ }</code>, each line is a thing to change, a colon, what to change it to, and a semicolon to finish. So this rule pushes the bubble to the right, makes it blue, makes the words white, and makes one corner less round.</p>
+
+<p>When two rules change the same thing, the one that names the part more exactly wins. If they're just as exact, the one further down wins.</p>
+
+<p>These are the ones you'll see most:</p>
+
+<ul>
+  <li><code>color</code> is the colour of the words, and <code>background</code> is the colour or picture behind them. Colours are a <code>#</code> and six letters and numbers, like <code>#0a84ff</code>, and any colour picker online will give you one.</li>
+  <li><code>font-size</code>, <code>font-weight</code> and <code>font-family</code>: how big, how bold, and which font.</li>
+  <li><code>padding</code> is the space inside a part, between its edge and its words, and <code>margin</code> is the space outside it. One value is the same all round. With two, like <code>0.45em 0.8em</code>, the first is top and bottom and the second is the sides.</li>
+  <li><code>border</code> is a line round the edge, and <code>border-radius</code> is how round the corners are.</li>
+  <li><code>width</code> and <code>max-width</code>: how wide a part is, or the widest it can get.</li>
+  <li><code>display</code> is how a part sits. <code>none</code> hides it, and <code>flex</code> lines up the parts inside it in a row.</li>
+  <li><code>content</code>, in a rule ending <code>::before</code> or <code>::after</code>, adds words or a picture before or after a part. That's how a profile puts a name on every message.</li>
+</ul>
+
+<p>Sizes come in a few units. <code>px</code> is a fixed size on the screen. <code>em</code> goes by the size of the text, so <code>2em</code> is twice as big as the words. <code>%</code> is a share of the space around it.</p>
+
+<p>Rules inside <code>@media (prefers-color-scheme: dark) { }</code> only count when the reader's device is in dark mode. That's how the auto theme works.</p>
+
 <h3>How the CSS is Laid Out</h3>
 
 <p>Every rule in the skin starts with <code>#workskin</code>. AO3 insists on it: it's how AO3 keeps a work skin inside your fic, so it can't touch the rest of the page. If you write your own rules, start them with <code>#workskin</code> too, or AO3 will throw them out.</p>
@@ -27,6 +60,32 @@
 /* &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt; CORE (end) &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt; */</code></pre>
 
 <p>The core comes first, then one block per app, in the same order as the chapters. Each app's block only needs the core, so you can keep the core plus the apps you use and delete the rest, from its start line to its end line.</p>
+
+<p>Inside, every app's block is in the same order:</p>
+
+<ol>
+  <li><strong>The main rules</strong>: every part of the app, in its light colours.</li>
+  <li><strong>Links</strong>: the colour of links.</li>
+  <li><strong>Scrolling</strong>, for the apps that scroll in their own way.</li>
+  <li><strong>Dark theme</strong>: the colours that change for <code>theme-dark</code>.</li>
+  <li><strong>Auto theme</strong>: the same dark colours again, inside <code>@media</code>, for <code>theme-auto</code>.</li>
+  <li><strong>Icons</strong>: the pictures for the buttons.</li>
+</ol>
+
+<p>The order matters, because the rule further down wins: the dark colours come after the light ones so they can replace them.</p>
+
+<p>Where an app is different, there's a reason:</p>
+
+<ul>
+  <li><strong>iMessage</strong> is the plain order, with no Scrolling, because it uses the core's.</li>
+  <li><strong>WhatsApp</strong> has Wallpapers after the themes, so a wallpaper beats the background the dark theme sets, and a <code>theme-auto</code> chat keeps its wallpaper in dark mode.</li>
+  <li><strong>Twitter/X</strong> has its DMs in a part of their own after the tweets, because a DM is a chat, not a post. It has Scrolling because a tweet has no <code>mob-body</code> for the core's scrolling to use.</li>
+  <li><strong>Classic Twitter</strong> is two blocks, one for each era. Each goes tweet, opened tweet, then app screen, because a tweet on its own is how they're used most. The link colours are in with the tweet, and 2012-15 has no themes, because Twitter had no night mode yet.</li>
+  <li><strong>Instagram</strong> has Scrolling for the same reason as Twitter/X. Its main rules go posts, DMs, then the app screen.</li>
+  <li><strong>Tumblr</strong> is the plain order, with Scrolling because a post has no <code>mob-body</code>.</li>
+  <li><strong>Gmail</strong> and the <strong>email window</strong> are two blocks, each in the plain order. They have Scrolling because a long email scrolls inside the window rather than in a <code>mob-body</code>.</li>
+  <li><strong>Discord</strong> splits its main rules into Header, Footer and Messages. After Links it has an extra part for parts that only the other chat apps use, so a chat swapped to Discord still looks right. It has no Icons part, because its icons are pictures set in the main rules.</li>
+</ul>
 
 <details>
 <summary>How it works: why every colour is written out in full</summary>
