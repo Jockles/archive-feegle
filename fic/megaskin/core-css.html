@@ -874,7 +874,7 @@
 
 #workskin .wa.theme-dark .quote.colour1 { border-left-color: #f0a25c; }</code></pre>
 
-<p><strong>Every app's class names are already in these rules.</strong> Each one lists the circle or name class for every app (<code>avatar</code> for chats, <code>avatar</code> for tweets, <code>avatar</code> for Tumblr, and so on), so the colours work whichever apps you use. If you've only kept some of the apps, leave the lists as they are: a class name for an app you're not using just doesn't match anything in your fic, so it doesn't change or break anything.</p>
+<p><strong>Every app's class names are already in these rules.</strong> Each one lists the circle or name class for every app (mostly <code>avatar</code>, plus a few of an app's own, like <code>gm-pfp</code> for Gmail), so the colours work whichever apps you use. If you've only kept some of the apps, leave the lists as they are: a class name for an app you're not using just doesn't match anything in your fic, so it doesn't change or break anything.</p>
 
 <details>
 <summary>Options: changing one of the ten colours</summary>
@@ -884,6 +884,28 @@
 <p>Pick a light-mode name colour you can read on white, and a dark-mode one you can read on near-black. If you've used profiles instead, the name colour is in each character's profile, and none of this applies.</p>
 
 <p>If you ever add your own app, add its circle and name classes to these lists, and it'll get the same ten colours.</p>
+
+</details>
+
+<details>
+<summary>Options: adding more colours</summary>
+
+<p>Ten is just where the list stops. To add an eleventh, copy every rule for <code>colour10</code>, change <code>colour10</code> to <code>colour11</code>, and put in your own colour codes. A shorter version, for chats only, looks like this:</p>
+
+<pre><code>/* picture circle */
+#workskin .mob .avatar.colour11 { background-color: #5b7f3a; }
+
+/* name */
+#workskin .wa .who.colour11,
+#workskin .dc .colour11 { color: #4f7a28; }
+
+/* name in the dark theme */
+#workskin .wa.theme-dark .who.colour11,
+#workskin .dc.theme-dark .colour11 { color: #a6d47a; }</code></pre>
+
+<p>Copy the dark rule into the <code>@media (prefers-color-scheme: dark)</code> part too, with <code>theme-dark</code> changed to <code>theme-auto</code>, so it works in the auto theme. Then use it like any of the others: <code>&lt;span class="avatar colour11"&gt;SH&lt;/span&gt;</code>.</p>
+
+<p>We'd advise testing any new colour in both light and dark mode before you post, because a colour that's easy to read on white can disappear on a dark background.</p>
 
 </details>
 
