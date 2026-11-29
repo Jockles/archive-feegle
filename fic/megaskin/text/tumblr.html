@@ -8,7 +8,7 @@
 
 <p>The Tumblr module is styled after the Tumblr mobile app: each post is a rounded card, and a reblog chain is a list of comments with a thin line between each one.</p>
 
-<p>There are two kinds of thing you can build: a single post (here, a reblog chain), or several posts together on the feed, like scrolling the app. The full HTML is under each one, and the rest of the chapter takes it apart piece by piece.</p>
+<p>There are two kinds of thing you can build: a single post (here, a reblog chain and a poll), or several posts together on the feed, like scrolling the app. The full HTML is under each one, and the rest of the chapter takes it apart piece by piece.</p>
 
 <h4>A Reblog Chain</h4>
 
@@ -183,6 +183,141 @@
     &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 31&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 1,204&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 2,982&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>A Poll</h4>
+
+<div class="mob tb post">
+  <p class="top">
+    <span class="avatar colour2">RR</span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b>rinkrat<span class="tb-checks ic ic-checks-4">&#10003;&#10003;&#10003;&#10003;</span></b>
+      <span class="tb-detail">1h ago</span>
+    </span>
+  </p>
+  <div class="text">
+    <p>how do you watch the games</p>
+    <div class="poll">
+      <details class="pick">
+        <summary class="opt">On the couch, screaming</summary>
+        <div class="poll-results">
+          <p class="opt results p50"><span class="tb-bar">On the couch, screaming</span><span class="hide"> - </span><span class="voted"><span class="pfp pfp-luca"></span></span><span class="pct">52%</span></p>
+          <p class="opt results p30"><span class="tb-bar">At the rink, screaming</span><span class="hide"> - </span><span class="pct">31%</span></p>
+          <p class="opt results p10"><span class="tb-bar">Through my fingers</span><span class="hide"> - </span><span class="pct">12%</span></p>
+          <p class="opt results p5"><span class="tb-bar">See Results</span><span class="hide"> - </span><span class="pct">5%</span></p>
+          <p class="pollinfo">4,813 votes &middot; Remaining time: 6 days 23 hours</p>
+        </div>
+      </details>
+      <details class="pick">
+        <summary class="opt">At the rink, screaming</summary>
+        <div class="poll-results">
+          <p class="opt results p50"><span class="tb-bar">On the couch, screaming</span><span class="hide"> - </span><span class="pct">52%</span></p>
+          <p class="opt results p30"><span class="tb-bar">At the rink, screaming</span><span class="hide"> - </span><span class="voted"><span class="pfp pfp-luca"></span></span><span class="pct">31%</span></p>
+          <p class="opt results p10"><span class="tb-bar">Through my fingers</span><span class="hide"> - </span><span class="pct">12%</span></p>
+          <p class="opt results p5"><span class="tb-bar">See Results</span><span class="hide"> - </span><span class="pct">5%</span></p>
+          <p class="pollinfo">4,813 votes &middot; Remaining time: 6 days 23 hours</p>
+        </div>
+      </details>
+      <details class="pick">
+        <summary class="opt">Through my fingers</summary>
+        <div class="poll-results">
+          <p class="opt results p50"><span class="tb-bar">On the couch, screaming</span><span class="hide"> - </span><span class="pct">52%</span></p>
+          <p class="opt results p30"><span class="tb-bar">At the rink, screaming</span><span class="hide"> - </span><span class="pct">31%</span></p>
+          <p class="opt results p10"><span class="tb-bar">Through my fingers</span><span class="hide"> - </span><span class="voted"><span class="pfp pfp-luca"></span></span><span class="pct">12%</span></p>
+          <p class="opt results p5"><span class="tb-bar">See Results</span><span class="hide"> - </span><span class="pct">5%</span></p>
+          <p class="pollinfo">4,813 votes &middot; Remaining time: 6 days 23 hours</p>
+        </div>
+      </details>
+      <details class="pick">
+        <summary class="opt">See Results</summary>
+        <div class="poll-results">
+          <p class="opt results p50"><span class="tb-bar">On the couch, screaming</span><span class="hide"> - </span><span class="pct">52%</span></p>
+          <p class="opt results p30"><span class="tb-bar">At the rink, screaming</span><span class="hide"> - </span><span class="pct">31%</span></p>
+          <p class="opt results p10"><span class="tb-bar">Through my fingers</span><span class="hide"> - </span><span class="pct">12%</span></p>
+          <p class="opt results p5"><span class="tb-bar">See Results</span><span class="hide"> - </span><span class="voted"><span class="pfp pfp-luca"></span></span><span class="pct">5%</span></p>
+          <p class="pollinfo">4,813 votes &middot; Remaining time: 6 days 23 hours</p>
+        </div>
+      </details>
+      <p class="pollinfo">Remaining time: 6 days 23 hours</p>
+    </div>
+  </div>
+  <p class="tb-tags">#polls &nbsp;#the neighbours have complained</p>
+  <div class="stats">
+    <p class="stat comments"><span class="ic ic-comment">&#9993;</span> 41<span class="hide"> replies</span></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 612<span class="hide"> reblogs</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 1,077<span class="hide"> likes</span></p>
+    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
+  </div>
+</div>
+
+<details>
+<summary>The full HTML for this post</summary>
+
+<pre><code>&lt;div class="mob tb post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar colour2"&gt;RR&lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;b&gt;rinkrat&lt;span class="tb-checks ic ic-checks-4"&gt;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&lt;/span&gt;&lt;/b&gt;
+      &lt;span class="tb-detail"&gt;1h ago&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p&gt;how do you watch the games&lt;/p&gt;
+    &lt;div class="poll"&gt;
+      &lt;details class="pick"&gt;
+        &lt;summary class="opt"&gt;On the couch, screaming&lt;/summary&gt;
+        &lt;div class="poll-results"&gt;
+          &lt;p class="opt results p50"&gt;&lt;span class="tb-bar"&gt;On the couch, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="voted"&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="pct"&gt;52%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="opt results p30"&gt;&lt;span class="tb-bar"&gt;At the rink, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;31%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="opt results p10"&gt;&lt;span class="tb-bar"&gt;Through my fingers&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;12%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="opt results p5"&gt;&lt;span class="tb-bar"&gt;See Results&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;5%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="pollinfo"&gt;4,813 votes &amp;middot; Remaining time: 6 days 23 hours&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="pick"&gt;
+        &lt;summary class="opt"&gt;At the rink, screaming&lt;/summary&gt;
+        &lt;div class="poll-results"&gt;
+          &lt;p class="opt results p50"&gt;&lt;span class="tb-bar"&gt;On the couch, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;52%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="opt results p30"&gt;&lt;span class="tb-bar"&gt;At the rink, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="voted"&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="pct"&gt;31%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="opt results p10"&gt;&lt;span class="tb-bar"&gt;Through my fingers&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;12%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="opt results p5"&gt;&lt;span class="tb-bar"&gt;See Results&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;5%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="pollinfo"&gt;4,813 votes &amp;middot; Remaining time: 6 days 23 hours&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="pick"&gt;
+        &lt;summary class="opt"&gt;Through my fingers&lt;/summary&gt;
+        &lt;div class="poll-results"&gt;
+          &lt;p class="opt results p50"&gt;&lt;span class="tb-bar"&gt;On the couch, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;52%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="opt results p30"&gt;&lt;span class="tb-bar"&gt;At the rink, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;31%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="opt results p10"&gt;&lt;span class="tb-bar"&gt;Through my fingers&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="voted"&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="pct"&gt;12%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="opt results p5"&gt;&lt;span class="tb-bar"&gt;See Results&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;5%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="pollinfo"&gt;4,813 votes &amp;middot; Remaining time: 6 days 23 hours&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="pick"&gt;
+        &lt;summary class="opt"&gt;See Results&lt;/summary&gt;
+        &lt;div class="poll-results"&gt;
+          &lt;p class="opt results p50"&gt;&lt;span class="tb-bar"&gt;On the couch, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;52%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="opt results p30"&gt;&lt;span class="tb-bar"&gt;At the rink, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;31%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="opt results p10"&gt;&lt;span class="tb-bar"&gt;Through my fingers&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;12%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="opt results p5"&gt;&lt;span class="tb-bar"&gt;See Results&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="voted"&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="pct"&gt;5%&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="pollinfo"&gt;4,813 votes &amp;middot; Remaining time: 6 days 23 hours&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/details&gt;
+      &lt;p class="pollinfo"&gt;Remaining time: 6 days 23 hours&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="tb-tags"&gt;#polls &amp;nbsp;#the neighbours have complained&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 41&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 612&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 1,077&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -606,7 +741,27 @@
 
 <p>Some blogs have coloured checkmarks after their names. On Tumblr these are bought for fun, so they don't mean a blog is verified - give them to any blog you like. Put a <code>tb-checks</code> span straight after the name, with no space, and <code>ic-checks-2</code>, <code>ic-checks-4</code>, <code>ic-checks-6</code>, <code>ic-checks-8</code>, <code>ic-checks-10</code> or <code>ic-checks-12</code> for how many, or <code>ic-checks-blue</code> for two blue ones. Type the checkmarks inside it too, for readers with the workskin switched off: <code>&lt;span class=&quot;tb-checks ic ic-checks-6&quot;&gt;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&lt;/span&gt;</code>.</p>
 
-<p>There's one in the Follow button example below, and samthecat has the two blue ones in <a href="tumblr.html#heading">Uploading a Profile Pic</a>.</p>
+<p>rinkrat has four in the poll at the top of the chapter, and samthecat has the two blue ones in <a href="tumblr.html#heading">Uploading a Profile Pic</a>:</p>
+
+<div class="mob tb post">
+  <p class="top">
+    <span class="avatar colour2">RR</span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b>rinkrat<span class="tb-checks ic ic-checks-4">&#10003;&#10003;&#10003;&#10003;</span></b>
+      <span class="tb-detail">1h ago</span>
+    </span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="top"&gt;
+  &lt;span class="avatar colour2"&gt;RR&lt;/span&gt;
+  &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+  &lt;span class="who"&gt;
+    &lt;b&gt;rinkrat&lt;span class="tb-checks ic ic-checks-4"&gt;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&lt;/span&gt;&lt;/b&gt;
+    &lt;span class="tb-detail"&gt;1h ago&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/p&gt;</code></pre>
 
 <details>
 <summary>Options: more about the checkmarks</summary>
@@ -887,56 +1042,60 @@
 
 <p>An ask is a question in a grey box, <code>tb-ask</code>, inside <code>text</code>. Its <code>tb-asker</code> line has the blog's name in <code>&lt;b&gt;</code> and "asked:", and <code>tb-ask-pfp</code> is the small picture on the right.</p>
 
-<p>When the blog that answered posts it, only the question is in a box, and the answer is ordinary paragraphs after it:</p>
+<p>When the blog that answered posts it, only the question is in a box, and the answer is ordinary paragraphs after it. Here's the ask from the feed at the top of the chapter:</p>
 
 <div class="mob tb post">
   <p class="top">
-    <span class="avatar square colour6">PB</span>
+    <span class="avatar">
+      <span class="pfp pfp-luca acc-art"></span>
+    </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
-      <b>penalty-box-art<span class="tb-checks ic ic-checks-4">&#10003;&#10003;&#10003;&#10003;</span></b>
-      <span class="tb-detail">5h ago</span>
+      <b><span class="handle pfp-luca acc-art"><span class="hide">gremlin-sketches</span></span></b>
+      <span class="tb-detail">37m ago</span>
     </span>
   </p>
   <div class="text">
     <div class="tb-ask">
-      <p class="tb-asker"><span class="tb-ask-pfp colour3">B</span><span class="hide"> </span><b>benchwarmer88</b> asked:</p>
-      <p>what's the best snack to bring to a game</p>
+      <p class="tb-asker"><span class="tb-ask-pfp colour3"></span><span class="hide"> </span><b>benchwarmer88</b> asked:</p>
+      <p>Do you take commissions? I would like a drawing of my cat as a knight</p>
     </div>
-    <p>Anything you can eat with your gloves on.</p>
-    <p>So not nachos. Learn from my mistakes.</p>
+    <p>Commissions are closed right now, sorry!</p>
+    <p>But a cat in armour is a very good idea and I might steal it.</p>
   </div>
-  <p class="tb-tags">#asks &nbsp;#snack tier list</p>
+  <p class="tb-tags">#answered &nbsp;#knight cat agenda</p>
   <div class="stats">
-    <p class="stat comments"><span class="ic ic-comment">&#9993;</span></p>
-    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 23<span class="hide"> reblogs</span></p>
-    <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 187<span class="hide"> likes</span></p>
+    <p class="stat comments"><span class="ic ic-comment">&#9993;</span> 4<span class="hide"> replies</span></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 12<span class="hide"> reblogs</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 89<span class="hide"> likes</span></p>
     <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
   </div>
 </div>
 
 <pre><code>&lt;div class="mob tb post"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar square colour6"&gt;PB&lt;/span&gt;
+    &lt;span class="avatar"&gt;
+      &lt;span class="pfp pfp-luca acc-art"&gt;&lt;/span&gt;
+    &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
-      &lt;b&gt;penalty-box-art&lt;span class="tb-checks ic ic-checks-4"&gt;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&lt;/span&gt;&lt;/b&gt;
-      &lt;span class="tb-detail"&gt;5h ago&lt;/span&gt;
+      &lt;b&gt;&lt;span class="handle pfp-luca acc-art"&gt;&lt;span class="hide"&gt;gremlin-sketches&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
+      &lt;span class="tb-detail"&gt;37m ago&lt;/span&gt;
     &lt;/span&gt;
   &lt;/p&gt;
   &lt;div class="text"&gt;
     &lt;div class="tb-ask"&gt;
-      &lt;p class="tb-asker"&gt;&lt;span class="tb-ask-pfp colour3"&gt;B&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;b&gt;benchwarmer88&lt;/b&gt; asked:&lt;/p&gt;
-      &lt;p&gt;what's the best snack to bring to a game&lt;/p&gt;
+      &lt;p class="tb-asker"&gt;&lt;span class="tb-ask-pfp colour3"&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;b&gt;benchwarmer88&lt;/b&gt; asked:&lt;/p&gt;
+      &lt;p&gt;Do you take commissions? I would like a drawing of my cat as a knight&lt;/p&gt;
     &lt;/div&gt;
-    &lt;p&gt;Anything you can eat with your gloves on.&lt;/p&gt;
-    &lt;p&gt;So not nachos. Learn from my mistakes.&lt;/p&gt;
+    &lt;p&gt;Commissions are closed right now, sorry!&lt;/p&gt;
+    &lt;p&gt;But a cat in armour is a very good idea and I might steal it.&lt;/p&gt;
   &lt;/div&gt;
-  &lt;p class="tb-tags"&gt;#asks &amp;nbsp;#snack tier list&lt;/p&gt;
+  &lt;p class="tb-tags"&gt;#answered &amp;nbsp;#knight cat agenda&lt;/p&gt;
   &lt;div class="stats"&gt;
-    &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt;&lt;/p&gt;
-    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 23&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
-    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 187&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 4&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 12&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 89&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -1056,7 +1215,116 @@
 
 <h4>Polls</h4>
 
-<p>A poll goes in <code>text</code>: the question as an ordinary paragraph, then each option as a <code>opt</code> paragraph, then a <code>pollinfo</code> line for the votes and the time left. Before anyone's voted, the options are blue outlines:</p>
+<p>A poll goes in <code>text</code>: the question as an ordinary paragraph, then the options in a <code>poll</code> box, then a <code>pollinfo</code> line for the time left. Here's the inside of rinkrat's poll from the top of the chapter. Tap an option to vote as Luca:</p>
+
+<div class="mob tb post">
+  <div class="text">
+    <p>how do you watch the games</p>
+    <div class="poll">
+      <details class="pick">
+        <summary class="opt">On the couch, screaming</summary>
+        <div class="poll-results">
+          <p class="opt results p50"><span class="tb-bar">On the couch, screaming</span><span class="hide"> - </span><span class="voted"><span class="pfp pfp-luca"></span></span><span class="pct">52%</span></p>
+          <p class="opt results p30"><span class="tb-bar">At the rink, screaming</span><span class="hide"> - </span><span class="pct">31%</span></p>
+          <p class="opt results p10"><span class="tb-bar">Through my fingers</span><span class="hide"> - </span><span class="pct">12%</span></p>
+          <p class="opt results p5"><span class="tb-bar">See Results</span><span class="hide"> - </span><span class="pct">5%</span></p>
+          <p class="pollinfo">4,813 votes &middot; Remaining time: 6 days 23 hours</p>
+        </div>
+      </details>
+      <details class="pick">
+        <summary class="opt">At the rink, screaming</summary>
+        <div class="poll-results">
+          <p class="opt results p50"><span class="tb-bar">On the couch, screaming</span><span class="hide"> - </span><span class="pct">52%</span></p>
+          <p class="opt results p30"><span class="tb-bar">At the rink, screaming</span><span class="hide"> - </span><span class="voted"><span class="pfp pfp-luca"></span></span><span class="pct">31%</span></p>
+          <p class="opt results p10"><span class="tb-bar">Through my fingers</span><span class="hide"> - </span><span class="pct">12%</span></p>
+          <p class="opt results p5"><span class="tb-bar">See Results</span><span class="hide"> - </span><span class="pct">5%</span></p>
+          <p class="pollinfo">4,813 votes &middot; Remaining time: 6 days 23 hours</p>
+        </div>
+      </details>
+      <details class="pick">
+        <summary class="opt">Through my fingers</summary>
+        <div class="poll-results">
+          <p class="opt results p50"><span class="tb-bar">On the couch, screaming</span><span class="hide"> - </span><span class="pct">52%</span></p>
+          <p class="opt results p30"><span class="tb-bar">At the rink, screaming</span><span class="hide"> - </span><span class="pct">31%</span></p>
+          <p class="opt results p10"><span class="tb-bar">Through my fingers</span><span class="hide"> - </span><span class="voted"><span class="pfp pfp-luca"></span></span><span class="pct">12%</span></p>
+          <p class="opt results p5"><span class="tb-bar">See Results</span><span class="hide"> - </span><span class="pct">5%</span></p>
+          <p class="pollinfo">4,813 votes &middot; Remaining time: 6 days 23 hours</p>
+        </div>
+      </details>
+      <details class="pick">
+        <summary class="opt">See Results</summary>
+        <div class="poll-results">
+          <p class="opt results p50"><span class="tb-bar">On the couch, screaming</span><span class="hide"> - </span><span class="pct">52%</span></p>
+          <p class="opt results p30"><span class="tb-bar">At the rink, screaming</span><span class="hide"> - </span><span class="pct">31%</span></p>
+          <p class="opt results p10"><span class="tb-bar">Through my fingers</span><span class="hide"> - </span><span class="pct">12%</span></p>
+          <p class="opt results p5"><span class="tb-bar">See Results</span><span class="hide"> - </span><span class="voted"><span class="pfp pfp-luca"></span></span><span class="pct">5%</span></p>
+          <p class="pollinfo">4,813 votes &middot; Remaining time: 6 days 23 hours</p>
+        </div>
+      </details>
+      <p class="pollinfo">Remaining time: 6 days 23 hours</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="text"&gt;
+  &lt;p&gt;how do you watch the games&lt;/p&gt;
+  &lt;div class="poll"&gt;
+    &lt;details class="pick"&gt;
+      &lt;summary class="opt"&gt;On the couch, screaming&lt;/summary&gt;
+      &lt;div class="poll-results"&gt;
+        &lt;p class="opt results p50"&gt;&lt;span class="tb-bar"&gt;On the couch, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="voted"&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="pct"&gt;52%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="opt results p30"&gt;&lt;span class="tb-bar"&gt;At the rink, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;31%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="opt results p10"&gt;&lt;span class="tb-bar"&gt;Through my fingers&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;12%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="opt results p5"&gt;&lt;span class="tb-bar"&gt;See Results&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;5%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="pollinfo"&gt;4,813 votes &amp;middot; Remaining time: 6 days 23 hours&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/details&gt;
+    &lt;details class="pick"&gt;
+      &lt;summary class="opt"&gt;At the rink, screaming&lt;/summary&gt;
+      &lt;div class="poll-results"&gt;
+        &lt;p class="opt results p50"&gt;&lt;span class="tb-bar"&gt;On the couch, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;52%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="opt results p30"&gt;&lt;span class="tb-bar"&gt;At the rink, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="voted"&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="pct"&gt;31%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="opt results p10"&gt;&lt;span class="tb-bar"&gt;Through my fingers&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;12%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="opt results p5"&gt;&lt;span class="tb-bar"&gt;See Results&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;5%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="pollinfo"&gt;4,813 votes &amp;middot; Remaining time: 6 days 23 hours&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/details&gt;
+    &lt;details class="pick"&gt;
+      &lt;summary class="opt"&gt;Through my fingers&lt;/summary&gt;
+      &lt;div class="poll-results"&gt;
+        &lt;p class="opt results p50"&gt;&lt;span class="tb-bar"&gt;On the couch, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;52%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="opt results p30"&gt;&lt;span class="tb-bar"&gt;At the rink, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;31%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="opt results p10"&gt;&lt;span class="tb-bar"&gt;Through my fingers&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="voted"&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="pct"&gt;12%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="opt results p5"&gt;&lt;span class="tb-bar"&gt;See Results&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;5%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="pollinfo"&gt;4,813 votes &amp;middot; Remaining time: 6 days 23 hours&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/details&gt;
+    &lt;details class="pick"&gt;
+      &lt;summary class="opt"&gt;See Results&lt;/summary&gt;
+      &lt;div class="poll-results"&gt;
+        &lt;p class="opt results p50"&gt;&lt;span class="tb-bar"&gt;On the couch, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;52%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="opt results p30"&gt;&lt;span class="tb-bar"&gt;At the rink, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;31%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="opt results p10"&gt;&lt;span class="tb-bar"&gt;Through my fingers&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;12%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="opt results p5"&gt;&lt;span class="tb-bar"&gt;See Results&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="voted"&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="pct"&gt;5%&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="pollinfo"&gt;4,813 votes &amp;middot; Remaining time: 6 days 23 hours&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/details&gt;
+    &lt;p class="pollinfo"&gt;Remaining time: 6 days 23 hours&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Before anyone's voted, the options are blue outlines. Each option gets its own <code>&lt;details class=&quot;pick&quot;&gt;</code>, with the option in a <code>&lt;summary class=&quot;opt&quot;&gt;</code> and a full copy of the results in a <code>poll-results</code> box. Whichever option is tapped, its results cover the poll. It's a lot of HTML, but it's mostly copy and paste - only the voter's picture moves.</p>
+
+<p>In the results, each option has <code>results</code> and a bar size from <code>p0</code> to <code>p100</code>. The words go in a <code>tb-bar</code> span and the percentage in a <code>pct</code> span, the same as a poll on a tweet, with a <code>hide</code> span between them for readers with the workskin switched off. The voter's picture goes on the option they picked, in a <code>voted</code> span with a <code>pfp</code> span inside like any other picture.</p>
+
+<p>Once a vote is in, it can't be taken back, the same as Tumblr. Refreshing the page resets it.</p>
+
+<p>Each option's results are a separate copy, so they don't have to match. You can give each one its own bars, percentages, winner and vote count. That means whatever the reader picks can always win, or always lose, or end in a draw, or anything else you like. Just change the bar sizes, <code>pct</code> numbers and <code>win</code> in that option's <code>poll-results</code>.</p>
+
+<details>
+<summary>Options: a poll that can't be tapped</summary>
+
+<p>For a poll that just sits there, put each option in a <code>opt</code> paragraph instead, with no <code>poll</code> box:</p>
 
 <div class="mob tb post">
   <div class="text">
@@ -1076,10 +1344,12 @@
 &lt;p class="opt"&gt;See Results&lt;/p&gt;
 &lt;p class="pollinfo"&gt;Remaining time: 6 days 23 hours&lt;/p&gt;</code></pre>
 
+</details>
+
 <details>
 <summary>Options: a finished poll</summary>
 
-<p>For a finished poll, add <code>results</code> to each option and a bar size from <code>p0</code> to <code>p100</code>. Inside, the words go in a <code>tb-bar</code> span and the percentage in a <code>pct</code> span, the same as a poll on a tweet, with a <code>hide</code> span between them for readers with the workskin switched off. Add <code>win</code> to the winner for the blue bar:</p>
+<p>For a finished poll, leave out the <code>poll</code> box and put in one copy of the results on their own. Add <code>win</code> to the winner for the blue bar:</p>
 
 <div class="mob tb post">
   <p class="top">
@@ -1138,9 +1408,9 @@
 </details>
 
 <details>
-<summary>Options: a tappable poll</summary>
+<summary>Options: a simpler tappable poll</summary>
 
-<p>A poll can be tappable too, like on Tumblr: it starts with blank boxes, and tapping it votes and shows the results, with the voter's picture on their option. Put the open poll in a <code>&lt;summary&gt;</code>, with each option as a <code>opt</code> span, then the results after it, all inside <code>&lt;details class=&quot;vote&quot;&gt;</code>. You decide which option your pov character votes for, and their picture goes there in a <code>voted</code> span, with a <code>pfp</code> span inside like any other picture. Tap this one to vote as Luca:</p>
+<p>If the reader doesn't need to choose, there's a shorter version: it starts with blank boxes, and tapping it votes and shows the results, with the voter's picture on their option. Put the open poll in a <code>&lt;summary&gt;</code>, with each option as a <code>opt</code> span, then the results after it, all inside <code>&lt;details class=&quot;vote&quot;&gt;</code>. You decide which option your pov character votes for, and their picture goes there in a <code>voted</code> span, with a <code>pfp</code> span inside like any other picture. Tap this one to vote as Luca:</p>
 
 <div class="mob tb post">
   <div class="text">
@@ -1164,110 +1434,6 @@
   &lt;p class="opt results p5"&gt;&lt;span class="tb-bar"&gt;See Results&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;5%&lt;/span&gt;&lt;/p&gt;
   &lt;p class="pollinfo"&gt;4,813 votes &amp;middot; Remaining time: 6 days 23 hours&lt;/p&gt;
 &lt;/details&gt;</code></pre>
-
-</details>
-
-<details>
-<summary>Options: letting the reader pick the option</summary>
-
-<p>To let the reader choose, each option gets its own <code>&lt;details class=&quot;pick&quot;&gt;</code>, with the option in a <code>&lt;summary class=&quot;opt&quot;&gt;</code> and a full copy of the results in a <code>poll-results</code> box, with the voter's picture on that option. Wrap them all in a <code>poll</code> box. Whichever option is tapped, its results cover the poll. It's a lot more HTML, but it's mostly copy and paste - only the voter's picture moves, unless you want the results to change too:</p>
-
-<div class="mob tb post">
-  <div class="text">
-    <p>how do you watch the games</p>
-    <div class="poll">
-      <details class="pick">
-        <summary class="opt">On the couch, screaming</summary>
-        <div class="poll-results">
-          <p class="opt results p50"><span class="tb-bar">On the couch, screaming</span><span class="hide"> - </span><span class="voted"><span class="pfp pfp-luca"></span></span><span class="pct">52%</span></p>
-          <p class="opt results p30"><span class="tb-bar">At the rink, screaming</span><span class="hide"> - </span><span class="pct">31%</span></p>
-          <p class="opt results p10"><span class="tb-bar">Through my fingers</span><span class="hide"> - </span><span class="pct">12%</span></p>
-          <p class="opt results p5"><span class="tb-bar">See Results</span><span class="hide"> - </span><span class="pct">5%</span></p>
-          <p class="pollinfo">4,813 votes &middot; Remaining time: 6 days 23 hours</p>
-        </div>
-      </details>
-      <details class="pick">
-        <summary class="opt">At the rink, screaming</summary>
-        <div class="poll-results">
-          <p class="opt results p50"><span class="tb-bar">On the couch, screaming</span><span class="hide"> - </span><span class="pct">52%</span></p>
-          <p class="opt results p30"><span class="tb-bar">At the rink, screaming</span><span class="hide"> - </span><span class="voted"><span class="pfp pfp-luca"></span></span><span class="pct">31%</span></p>
-          <p class="opt results p10"><span class="tb-bar">Through my fingers</span><span class="hide"> - </span><span class="pct">12%</span></p>
-          <p class="opt results p5"><span class="tb-bar">See Results</span><span class="hide"> - </span><span class="pct">5%</span></p>
-          <p class="pollinfo">4,813 votes &middot; Remaining time: 6 days 23 hours</p>
-        </div>
-      </details>
-      <details class="pick">
-        <summary class="opt">Through my fingers</summary>
-        <div class="poll-results">
-          <p class="opt results p50"><span class="tb-bar">On the couch, screaming</span><span class="hide"> - </span><span class="pct">52%</span></p>
-          <p class="opt results p30"><span class="tb-bar">At the rink, screaming</span><span class="hide"> - </span><span class="pct">31%</span></p>
-          <p class="opt results p10"><span class="tb-bar">Through my fingers</span><span class="hide"> - </span><span class="voted"><span class="pfp pfp-luca"></span></span><span class="pct">12%</span></p>
-          <p class="opt results p5"><span class="tb-bar">See Results</span><span class="hide"> - </span><span class="pct">5%</span></p>
-          <p class="pollinfo">4,813 votes &middot; Remaining time: 6 days 23 hours</p>
-        </div>
-      </details>
-      <details class="pick">
-        <summary class="opt">See Results</summary>
-        <div class="poll-results">
-          <p class="opt results p50"><span class="tb-bar">On the couch, screaming</span><span class="hide"> - </span><span class="pct">52%</span></p>
-          <p class="opt results p30"><span class="tb-bar">At the rink, screaming</span><span class="hide"> - </span><span class="pct">31%</span></p>
-          <p class="opt results p10"><span class="tb-bar">Through my fingers</span><span class="hide"> - </span><span class="pct">12%</span></p>
-          <p class="opt results p5"><span class="tb-bar">See Results</span><span class="hide"> - </span><span class="voted"><span class="pfp pfp-luca"></span></span><span class="pct">5%</span></p>
-          <p class="pollinfo">4,813 votes &middot; Remaining time: 6 days 23 hours</p>
-        </div>
-      </details>
-      <p class="pollinfo">Remaining time: 6 days 23 hours</p>
-    </div>
-  </div>
-</div>
-
-<pre><code>&lt;div class="poll"&gt;
-  &lt;details class="pick"&gt;
-    &lt;summary class="opt"&gt;On the couch, screaming&lt;/summary&gt;
-    &lt;div class="poll-results"&gt;
-      &lt;p class="opt results p50"&gt;&lt;span class="tb-bar"&gt;On the couch, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="voted"&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="pct"&gt;52%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="opt results p30"&gt;&lt;span class="tb-bar"&gt;At the rink, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;31%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="opt results p10"&gt;&lt;span class="tb-bar"&gt;Through my fingers&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;12%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="opt results p5"&gt;&lt;span class="tb-bar"&gt;See Results&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;5%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="pollinfo"&gt;4,813 votes &amp;middot; Remaining time: 6 days 23 hours&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/details&gt;
-  &lt;details class="pick"&gt;
-    &lt;summary class="opt"&gt;At the rink, screaming&lt;/summary&gt;
-    &lt;div class="poll-results"&gt;
-      &lt;p class="opt results p50"&gt;&lt;span class="tb-bar"&gt;On the couch, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;52%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="opt results p30"&gt;&lt;span class="tb-bar"&gt;At the rink, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="voted"&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="pct"&gt;31%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="opt results p10"&gt;&lt;span class="tb-bar"&gt;Through my fingers&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;12%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="opt results p5"&gt;&lt;span class="tb-bar"&gt;See Results&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;5%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="pollinfo"&gt;4,813 votes &amp;middot; Remaining time: 6 days 23 hours&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/details&gt;
-  &lt;details class="pick"&gt;
-    &lt;summary class="opt"&gt;Through my fingers&lt;/summary&gt;
-    &lt;div class="poll-results"&gt;
-      &lt;p class="opt results p50"&gt;&lt;span class="tb-bar"&gt;On the couch, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;52%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="opt results p30"&gt;&lt;span class="tb-bar"&gt;At the rink, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;31%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="opt results p10"&gt;&lt;span class="tb-bar"&gt;Through my fingers&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="voted"&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="pct"&gt;12%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="opt results p5"&gt;&lt;span class="tb-bar"&gt;See Results&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;5%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="pollinfo"&gt;4,813 votes &amp;middot; Remaining time: 6 days 23 hours&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/details&gt;
-  &lt;details class="pick"&gt;
-    &lt;summary class="opt"&gt;See Results&lt;/summary&gt;
-    &lt;div class="poll-results"&gt;
-      &lt;p class="opt results p50"&gt;&lt;span class="tb-bar"&gt;On the couch, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;52%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="opt results p30"&gt;&lt;span class="tb-bar"&gt;At the rink, screaming&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;31%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="opt results p10"&gt;&lt;span class="tb-bar"&gt;Through my fingers&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="pct"&gt;12%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="opt results p5"&gt;&lt;span class="tb-bar"&gt;See Results&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="voted"&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="pct"&gt;5%&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="pollinfo"&gt;4,813 votes &amp;middot; Remaining time: 6 days 23 hours&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/details&gt;
-  &lt;p class="pollinfo"&gt;Remaining time: 6 days 23 hours&lt;/p&gt;
-&lt;/div&gt;</code></pre>
-
-<p>Once a vote is in, it can't be taken back, the same as Tumblr. Refreshing the page resets it.</p>
-
-<p>Each option's results are a separate copy, so they don't have to match. You can give each one its own bars, percentages, winner and vote count. That means whatever the reader picks can always win, or always lose, or end in a draw, or anything else you like. Just change the bar sizes, <code>pct</code> numbers and <code>win</code> in that option's <code>poll-results</code>.</p>
 
 </details>
 

@@ -4,7 +4,7 @@
 
 <p>Each part of this chapter starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
 
-<p>Before we begin, here's the two kinds of chat you can build: a chat between two people, or a group chat. The full HTML is underneath each, which you can copy and modify yourself. The rest of the chapter takes the HTML apart so that you can modify all the individual parts to say exactly what you want.</p>
+<p>Before we begin, here are three chats you can build: a chat between two people, a group chat, and a chat with calls, a forwarded message and its own wallpaper. The full HTML is underneath each, which you can copy and modify yourself. The rest of the chapter takes the HTML apart so that you can modify all the individual parts to say exactly what you want.</p>
 
 <h3>WhatsApp Chats</h3>
 
@@ -540,6 +540,149 @@
 
 </details>
 
+<h4>A Chat with Calls and a Wallpaper</h4>
+
+<div class="mob wa">
+  <p class="wa-wall"><img src="https://images.squidge.org/images/2026/11/16/Cat1.jpg" alt=""></p>
+  <p class="mob-header">
+    <span class="back">
+      <span class="ic ic-back">&#8592;</span>
+    </span>
+    <span class="avatar colour7">M</span>
+    <span class="chat-name">Mom</span><span class="hide"> - </span>
+    <span>last seen today at 10:04</span>
+    <span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span>
+  </p>
+  <div class="mob-body">
+    <p class="mob-sys">TODAY</p>
+    <div class="msg in tail call">
+      <p class="wa-call">
+        <span class="wa-call-ic ic ic-wa-video-missed">&#127909;</span><span class="hide"> </span>
+        <b>Missed video call</b><span class="hide"> - </span>
+        <span class="wa-call-length">Tap to call back</span>
+      </p>
+      <p class="time">09:40</p>
+    </div>
+    <div class="msg out tail call">
+      <p class="wa-call">
+        <span class="wa-call-ic ic ic-wa-call-out">&#128222;</span><span class="hide"> </span>
+        <b>Voice call</b><span class="hide"> - </span>
+        <span class="wa-call-length">44 secs</span>
+      </p>
+      <p class="time">09:47</p>
+    </div>
+    <div class="msg in tail">
+      <p><span class="hide"><em>Mom:</em> </span>Are you coming Sunday?</p>
+      <p class="time">10:02</p>
+    </div>
+    <div class="msg out tail">
+      <p><span class="hide"><em>Shane:</em> </span>Yes!</p>
+      <p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span></p>
+    </div>
+    <div class="msg out">
+      <p class="wa-fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
+      <p><span class="hide"><em>Shane:</em> </span>Reminder: the rink is closed on Sunday, so no practice</p>
+      <p class="time">10:05 <span class="ic ic-delivered">✓✓</span></p>
+    </div>
+    <div class="msg out gallery">
+      <p class="hide"><em>Shane:</em></p>
+      <p class="photos three">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/11/16/Cat2.jpg" alt="Black and white cat screaming at the camera, on a red patterned rug"></span>
+        <span class="photo">
+          <img class="landscape" src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Black and white cat holding out a paw daintily, on a beige and green cat tree. The cat looks to be stepping into the frame from the left">
+        </span>
+        <span class="photo"><img src="https://images.squidge.org/images/2026/11/16/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, carry on size, on the floor behind a white door, and on a red patterned rug"></span>
+      </p>
+      <p class="time">10:06 <span class="ic ic-delivered">✓✓</span></p>
+    </div>
+    <div class="msg out">
+      <p><span class="hide"><em>Shane:</em> </span>she misses you</p>
+      <p class="time">10:07 <span class="ic ic-sent">✓</span></p>
+    </div>
+  </div>
+  <p class="footer">
+    <span class="msgbar">
+      <span class="ic ic-emoji">&#9786;</span>
+      <span class="wa-placeholder typed">can you make the pierogi? the ones with the potato and cheese</span>
+      <span class="ic ic-paperclip">&#128206;</span>
+    </span>
+    <span class="mic ic ic-wa-send">&#10148;</span>
+  </p>
+</div>
+
+<details>
+<summary>The full HTML for this chat</summary>
+
+<pre><code>&lt;div class="mob wa"&gt;
+  &lt;p class="wa-wall"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat1.jpg" alt=""&gt;&lt;/p&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="back"&gt;
+      &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="avatar colour7"&gt;M&lt;/span&gt;
+    &lt;span class="chat-name"&gt;Mom&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span&gt;last seen today at 10:04&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;p class="mob-sys"&gt;TODAY&lt;/p&gt;
+    &lt;div class="msg in tail call"&gt;
+      &lt;p class="wa-call"&gt;
+        &lt;span class="wa-call-ic ic ic-wa-video-missed"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+        &lt;b&gt;Missed video call&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span class="wa-call-length"&gt;Tap to call back&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="time"&gt;09:40&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg out tail call"&gt;
+      &lt;p class="wa-call"&gt;
+        &lt;span class="wa-call-ic ic ic-wa-call-out"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+        &lt;b&gt;Voice call&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span class="wa-call-length"&gt;44 secs&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="time"&gt;09:47&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg in tail"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Mom:&lt;/em&gt; &lt;/span&gt;Are you coming Sunday?&lt;/p&gt;
+      &lt;p class="time"&gt;10:02&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg out tail"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;Yes!&lt;/p&gt;
+      &lt;p class="time"&gt;10:03 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg out"&gt;
+      &lt;p class="wa-fwd"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forwarded&lt;/p&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;Reminder: the rink is closed on Sunday, so no practice&lt;/p&gt;
+      &lt;p class="time"&gt;10:05 &lt;span class="ic ic-delivered"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg out gallery"&gt;
+      &lt;p class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt;&lt;/p&gt;
+      &lt;p class="photos three"&gt;
+        &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat2.jpg" alt="Black and white cat screaming at the camera, on a red patterned rug"&gt;&lt;/span&gt;
+        &lt;span class="photo"&gt;
+          &lt;img class="landscape" src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Black and white cat holding out a paw daintily, on a beige and green cat tree. The cat looks to be stepping into the frame from the left"&gt;
+        &lt;/span&gt;
+        &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, carry on size, on the floor behind a white door, and on a red patterned rug"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="time"&gt;10:06 &lt;span class="ic ic-delivered"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg out"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;she misses you&lt;/p&gt;
+      &lt;p class="time"&gt;10:07 &lt;span class="ic ic-sent"&gt;✓&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="footer"&gt;
+    &lt;span class="msgbar"&gt;
+      &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+      &lt;span class="wa-placeholder typed"&gt;can you make the pierogi? the ones with the potato and cheese&lt;/span&gt;
+      &lt;span class="ic ic-paperclip"&gt;&amp;#128206;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="mic ic ic-wa-send"&gt;&amp;#10148;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
 <h3>The Container</h3>
 
 <p>A WhatsApp chat has the same three parts as iMessage - a container, a header and a body. The only difference is the module class, <code>wa</code>, so the container is <code>&lt;div class=&quot;mob wa&quot;&gt;</code> and everything else goes inside it. The top of the chat is the header, the middle is the background with the messages on it, and the bottom can have the message bar and the typing dots.</p>
@@ -799,13 +942,21 @@
 
 <div class="mob wa">
   <p class="wa-wall"><img src="https://images.squidge.org/images/2026/11/16/Cat1.jpg" alt=""></p>
-  <p class="mob-header">Mom<span class="hide"> - </span><span>online</span></p>
+  <p class="mob-header">
+    <span class="back">
+      <span class="ic ic-back">&#8592;</span>
+    </span>
+    <span class="avatar colour7">M</span>
+    <span class="chat-name">Mom</span><span class="hide"> - </span>
+    <span>last seen today at 10:04</span>
+    <span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span>
+  </p>
   <div class="mob-body">
-    <div class="msg in">
+    <div class="msg in tail">
       <p><span class="hide"><em>Mom:</em> </span>Are you coming Sunday?</p>
       <p class="time">10:02</p>
     </div>
-    <div class="msg out">
+    <div class="msg out tail">
       <p><span class="hide"><em>Shane:</em> </span>Yes!</p>
       <p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span></p>
     </div>
@@ -814,13 +965,21 @@
 
 <pre><code>&lt;div class="mob wa"&gt;
   &lt;p class="wa-wall"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat1.jpg" alt=""&gt;&lt;/p&gt;
-  &lt;p class="mob-header"&gt;Mom&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;online&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="back"&gt;
+      &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="avatar colour7"&gt;M&lt;/span&gt;
+    &lt;span class="chat-name"&gt;Mom&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span&gt;last seen today at 10:04&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
   &lt;div class="mob-body"&gt;
-    &lt;div class="msg in"&gt;
+    &lt;div class="msg in tail"&gt;
       &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Mom:&lt;/em&gt; &lt;/span&gt;Are you coming Sunday?&lt;/p&gt;
       &lt;p class="time"&gt;10:02&lt;/p&gt;
     &lt;/div&gt;
-    &lt;div class="msg out"&gt;
+    &lt;div class="msg out tail"&gt;
       &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;Yes!&lt;/p&gt;
       &lt;p class="time"&gt;10:03 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
@@ -909,7 +1068,7 @@
   <p class="footer">
     <span class="msgbar">
       <span class="ic ic-emoji">&#9786;</span>
-      <span class="wa-placeholder typed">ok so about last night, I think we need to talk about what happened before your mum</span>
+      <span class="wa-placeholder typed">can you make the pierogi? the ones with the potato and cheese</span>
       <span class="ic ic-paperclip">&#128206;</span>
     </span>
     <span class="mic ic ic-wa-send">&#10148;</span>
@@ -919,7 +1078,7 @@
 <pre><code>&lt;p class="footer"&gt;
   &lt;span class="msgbar"&gt;
     &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
-    &lt;span class="wa-placeholder typed"&gt;ok so about last night, I think we need to talk about what happened before your mum&lt;/span&gt;
+    &lt;span class="wa-placeholder typed"&gt;can you make the pierogi? the ones with the potato and cheese&lt;/span&gt;
     &lt;span class="ic ic-paperclip"&gt;&amp;#128206;&lt;/span&gt;
   &lt;/span&gt;
   &lt;span class="mic ic ic-wa-send"&gt;&amp;#10148;&lt;/span&gt;
@@ -1083,44 +1242,40 @@
 <details>
 <summary>Options: one grey tick or two</summary>
 
-<p>For a message that hasn't been read yet, leave off <code>wa-read</code> and use <code>ic ic-sent</code> for one grey tick or <code>ic ic-delivered</code> for two. One tick means the message was sent but hasn't reached the other person's phone, two grey ticks mean it got there but hasn't been read, and two blue ticks mean it's been read. Here are all three side by side:</p>
+<p>For a message that hasn't been read yet, leave off <code>wa-read</code> and use <code>ic ic-sent</code> for one grey tick or <code>ic ic-delivered</code> for two. One tick means the message was sent but hasn't reached the other person's phone, two grey ticks mean it got there but hasn't been read, and two blue ticks mean it's been read. Here are all three, from the chat with Mom:</p>
 
 <div class="mob wa">
-  <p class="mob-header">Mom<span class="hide"> - </span><span>last seen today at 10:01</span></p>
   <div class="mob-body">
-    <div class="msg out">
-      <p><span class="hide"><em>Shane:</em> </span>Sent, but not delivered yet</p>
-      <p class="time">10:03 <span class="ic ic-sent">✓</span></p>
-    </div>
-    <div class="msg out">
-      <p><span class="hide"><em>Shane:</em> </span>Delivered, but unread</p>
-      <p class="time">10:03 <span class="ic ic-delivered">✓✓</span></p>
-    </div>
-    <div class="msg out">
-      <p><span class="hide"><em>Shane:</em> </span>Read</p>
+    <div class="msg out tail">
+      <p><span class="hide"><em>Shane:</em> </span>Yes!</p>
       <p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span></p>
+    </div>
+    <div class="msg out">
+      <p class="wa-fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
+      <p><span class="hide"><em>Shane:</em> </span>Reminder: the rink is closed on Sunday, so no practice</p>
+      <p class="time">10:05 <span class="ic ic-delivered">✓✓</span></p>
+    </div>
+    <div class="msg out">
+      <p><span class="hide"><em>Shane:</em> </span>she misses you</p>
+      <p class="time">10:07 <span class="ic ic-sent">✓</span></p>
     </div>
   </div>
 </div>
 
-<p><em>The HTML for the three versions:</em></p>
+<p><em>The HTML for the three messages:</em></p>
 
-<pre><code>&lt;div class="mob wa"&gt;
-  &lt;p class="mob-header"&gt;Mom&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;last seen today at 10:01&lt;/span&gt;&lt;/p&gt;
-  &lt;div class="mob-body"&gt;
-    &lt;div class="msg out"&gt;
-      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;Sent, but not delivered yet&lt;/p&gt;
-      &lt;p class="time"&gt;10:03 &lt;span class="ic ic-sent"&gt;✓&lt;/span&gt;&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="msg out"&gt;
-      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;Delivered, but unread&lt;/p&gt;
-      &lt;p class="time"&gt;10:03 &lt;span class="ic ic-delivered"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="msg out"&gt;
-      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;Read&lt;/p&gt;
-      &lt;p class="time"&gt;10:03 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
+<pre><code>&lt;div class="msg out tail"&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;Yes!&lt;/p&gt;
+  &lt;p class="time"&gt;10:03 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="msg out"&gt;
+  &lt;p class="wa-fwd"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forwarded&lt;/p&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;Reminder: the rink is closed on Sunday, so no practice&lt;/p&gt;
+  &lt;p class="time"&gt;10:05 &lt;span class="ic ic-delivered"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="msg out"&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;she misses you&lt;/p&gt;
+  &lt;p class="time"&gt;10:07 &lt;span class="ic ic-sent"&gt;✓&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 </details>
@@ -1249,18 +1404,18 @@
 
 <div class="mob wa">
   <div class="mob-body">
-    <div class="msg out tail">
+    <div class="msg out">
       <p class="wa-fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
-      <p>If the lasagne is still going then yes please. Two portions 🙂</p>
-      <p class="time">22:12 <span class="wa-read ic ic-read">✓✓</span></p>
+      <p><span class="hide"><em>Shane:</em> </span>Reminder: the rink is closed on Sunday, so no practice</p>
+      <p class="time">10:05 <span class="ic ic-delivered">✓✓</span></p>
     </div>
   </div>
 </div>
 
-<pre><code>&lt;div class="msg out tail"&gt;
+<pre><code>&lt;div class="msg out"&gt;
   &lt;p class="wa-fwd"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forwarded&lt;/p&gt;
-  &lt;p&gt;If the lasagne is still going then yes please. Two portions 🙂&lt;/p&gt;
-  &lt;p class="time"&gt;22:12 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;Reminder: the rink is closed on Sunday, so no practice&lt;/p&gt;
+  &lt;p class="time"&gt;10:05 &lt;span class="ic ic-delivered"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 <h4>Emoji Reactions</h4>
@@ -1429,14 +1584,6 @@
       </p>
       <p class="time">09:47</p>
     </div>
-    <div class="msg in tail call">
-      <p class="wa-call">
-        <span class="wa-call-ic ic ic-wa-call-in">&#128222;</span><span class="hide"> </span>
-        <b>Voice call</b><span class="hide"> - </span>
-        <span class="wa-call-length">1 min</span>
-      </p>
-      <p class="time">18:55</p>
-    </div>
   </div>
 </div>
 
@@ -1447,14 +1594,6 @@
     &lt;span class="wa-call-length"&gt;44 secs&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="time"&gt;09:47&lt;/p&gt;
-&lt;/div&gt;
-&lt;div class="msg in tail call"&gt;
-  &lt;p class="wa-call"&gt;
-    &lt;span class="wa-call-ic ic ic-wa-call-in"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;b&gt;Voice call&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
-    &lt;span class="wa-call-length"&gt;1 min&lt;/span&gt;
-  &lt;/p&gt;
-  &lt;p class="time"&gt;18:55&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 <p>The icon (<code>wa-call-ic</code>) goes first, then the kind of call in <code>&lt;b&gt;</code>, then the length in <code>wa-call-length</code>. The time sits beside the length on its own. The arrow on the icon shows who rang who: <code>ic-wa-call-out</code> for a call the pov character made, and <code>ic-wa-call-in</code> for one they picked up.</p>
@@ -1468,54 +1607,22 @@
   <div class="mob-body">
     <div class="msg in tail call">
       <p class="wa-call">
-        <span class="wa-call-ic ic ic-wa-call-missed">&#128222;</span><span class="hide"> </span>
-        <b>Missed voice call</b><span class="hide"> - </span>
-        <span class="wa-call-length">Tap to call back</span>
-      </p>
-      <p class="time">02:14</p>
-    </div>
-    <div class="msg out tail call">
-      <p class="wa-call">
-        <span class="wa-call-ic ic ic-wa-video-out">&#127909;</span><span class="hide"> </span>
-        <b>Video call</b><span class="hide"> - </span>
-        <span class="wa-call-length">1 hr</span>
-      </p>
-      <p class="time">23:02</p>
-    </div>
-    <div class="msg in tail call">
-      <p class="wa-call">
         <span class="wa-call-ic ic ic-wa-video-missed">&#127909;</span><span class="hide"> </span>
         <b>Missed video call</b><span class="hide"> - </span>
         <span class="wa-call-length">Tap to call back</span>
       </p>
-      <p class="time">23:40</p>
+      <p class="time">09:40</p>
     </div>
   </div>
 </div>
 
 <pre><code>&lt;div class="msg in tail call"&gt;
   &lt;p class="wa-call"&gt;
-    &lt;span class="wa-call-ic ic ic-wa-call-missed"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;b&gt;Missed voice call&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
-    &lt;span class="wa-call-length"&gt;Tap to call back&lt;/span&gt;
-  &lt;/p&gt;
-  &lt;p class="time"&gt;02:14&lt;/p&gt;
-&lt;/div&gt;
-&lt;div class="msg out tail call"&gt;
-  &lt;p class="wa-call"&gt;
-    &lt;span class="wa-call-ic ic ic-wa-video-out"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;b&gt;Video call&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
-    &lt;span class="wa-call-length"&gt;1 hr&lt;/span&gt;
-  &lt;/p&gt;
-  &lt;p class="time"&gt;23:02&lt;/p&gt;
-&lt;/div&gt;
-&lt;div class="msg in tail call"&gt;
-  &lt;p class="wa-call"&gt;
     &lt;span class="wa-call-ic ic ic-wa-video-missed"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;b&gt;Missed video call&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
     &lt;span class="wa-call-length"&gt;Tap to call back&lt;/span&gt;
   &lt;/p&gt;
-  &lt;p class="time"&gt;23:40&lt;/p&gt;
+  &lt;p class="time"&gt;09:40&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 </details>
@@ -1648,29 +1755,29 @@
 <div class="mob wa">
   <div class="mob-body">
     <div class="msg out gallery">
-      <p class="hide"><em>Ilya:</em></p>
+      <p class="hide"><em>Shane:</em></p>
       <p class="photos three">
-        <span class="photo"><img src="https://images.squidge.org/images/2026/11/16/Cat1.jpg" alt="Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind"></span>
         <span class="photo"><img src="https://images.squidge.org/images/2026/11/16/Cat2.jpg" alt="Black and white cat screaming at the camera, on a red patterned rug"></span>
         <span class="photo">
           <img class="landscape" src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Black and white cat holding out a paw daintily, on a beige and green cat tree. The cat looks to be stepping into the frame from the left">
         </span>
+        <span class="photo"><img src="https://images.squidge.org/images/2026/11/16/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, carry on size, on the floor behind a white door, and on a red patterned rug"></span>
       </p>
-      <p class="time">12:26 <span class="wa-read ic ic-read">✓✓</span></p>
+      <p class="time">10:06 <span class="ic ic-delivered">✓✓</span></p>
     </div>
   </div>
 </div>
 
 <pre><code>&lt;div class="msg out gallery"&gt;
-  &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt;&lt;/p&gt;
   &lt;p class="photos three"&gt;
-    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat1.jpg" alt="Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind"&gt;&lt;/span&gt;
     &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat2.jpg" alt="Black and white cat screaming at the camera, on a red patterned rug"&gt;&lt;/span&gt;
     &lt;span class="photo"&gt;
       &lt;img class="landscape" src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Black and white cat holding out a paw daintily, on a beige and green cat tree. The cat looks to be stepping into the frame from the left"&gt;
     &lt;/span&gt;
+    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, carry on size, on the floor behind a white door, and on a red patterned rug"&gt;&lt;/span&gt;
   &lt;/p&gt;
-  &lt;p class="time"&gt;12:26 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="time"&gt;10:06 &lt;span class="ic ic-delivered"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 </details>
