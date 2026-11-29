@@ -77,7 +77,7 @@
     var b = { id: nid("b"), type: type };
     var pov = S.cast[0] ? S.cast[0].id : "";
     b.pov = pov; b.group = false; b.title = ""; b.sub = type === "imsg" ? "iMessage" : type === "igdm" ? "Active now" : "online";
-    b.theme = "theme-auto"; b.width = ""; b.scroll = ""; b.bar = "empty"; b.barText = "";
+    b.theme = ""; b.width = ""; b.scroll = ""; b.bar = "empty"; b.barText = "";
     b.bg = ""; b.pics = true; b.header = "simple"; b.gp = newGroupPic(); b.script = ""; b.msgs = []; b.open = true;
     b.acc = "";
     b.nav = false; b.badge = ""; // Twitter/X DMs: the row of app buttons at the bottom
@@ -135,7 +135,8 @@
   }
   function starter() { loadExample(0); }
   // a timeline saved before timelines always had the app screen becomes single tweets
-  function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; }
+  // work saved before: a timeline with no app screen is single tweets now, and the auto theme is gone (light)
+  function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; }
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function load() {
@@ -306,8 +307,11 @@
 
   // ---------- HTML output ----------
 
+  // light needs no class (theme-light is kept if the HTML had it), dark is theme-dark
+  function themeCls(b) { return b.theme ? " " + b.theme : ""; }
+  function themeOptions(b) { return [[b.theme === "theme-light" ? "theme-light" : "", "Light"], ["theme-dark", "Dark"]]; }
   function containerClass(b, app) {
-    var c = ["mob", app, b.theme];
+    var c = ["mob", app].concat(b.theme ? [b.theme] : []);
     if (app === "wa" && b.bg && b.bg !== "custom") c.push("bg-" + b.bg);
     if (b.width) c.push(b.width);
     if (b.scroll) c.push(b.scroll);
@@ -740,7 +744,7 @@
     if (m.viewAll && t(m.cmCount)) L.push('<p class="ig-view-all">View all ' + esc(t(m.cmCount)) + " comments</p>");
     t(m.comments).split(/\n/).map(t).filter(Boolean).forEach(function (line) { L.push(igComment(line)); });
     if (t(m.time)) L.push('<p class="time">' + esc(t(m.time)) + "</p>");
-    var open = b.type === "igone" ? '<div class="mob ig post ' + b.theme + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : '<div class="mob ig post ' + b.theme + '">'; // a post in a feed has the feed's colours too
+    var open = b.type === "igone" ? '<div class="mob ig post' + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : '<div class="mob ig post' + themeCls(b) + '">'; // a post in a feed has the feed's colours too
     return [open].concat(L, ["</div>"]);
   }
   // the Stories row: "Your story" first if ticked, then one circle per line ("close" for a green ring, "seen" for none)
@@ -759,7 +763,7 @@
   function igFeedHTML(b) {
     var posts = b.msgs.map(function (m) { return igPostHTML(b, m).join("\n"); }).filter(Boolean);
     if (b.type === "igone") return posts.join("\n\n");
-    var L = ['<div class="ig-feed app ' + b.theme + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '<div class="app-screen">'];
+    var L = ['<div class="ig-feed app' + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '<div class="app-screen">'];
     if (b.top !== "none") L.push('<p class="header"><span class="add">+</span><span class="logo">Instagram</span><span class="icon ic ic-heart">&#9825;</span>' +
       (b.top === "new" ? '<span class="badge"><span class="hide"> (new)</span></span>' : "") + "</p>");
     return L.concat(igStories(b), posts, ["</div>", "</div>"]).join("\n");
@@ -1058,7 +1062,7 @@
     if (has(m, "hasNote") && t(m.note)) L.push('<p class="tw-note">' + esc(t(m.note)) + "</p>");
     if (t(m.date)) L.push('<p class="tw-date">' + esc(t(m.date)) + "</p>");
     L = L.concat(twStats(b, m));
-    var open = kind === "feed" && !b.app ? '<div class="mob tw post ' + b.theme + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : kind === "reply" ? '<div class="mob tw-reply post">' : '<div class="mob tw post">';
+    var open = kind === "feed" && !b.app ? '<div class="mob tw post' + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : kind === "reply" ? '<div class="mob tw-reply post">' : '<div class="mob tw post">';
     return [open].concat(ind(L, 1)).concat(["</div>"]);
   }
   function twFeedHTML(b) {
@@ -1066,14 +1070,14 @@
     if (b.type === "twone") return tweets.join("\n\n"); // each tweet in its own box, not in a feed
     // the X app screen: the pov character's picture and the logo, then the tabs, then the tweets
     var me = char(b.pov) || S.cast[0], old = b.era === "tw2020";
-    var L = ['<div class="tw-feed app' + (old ? " twc20" : "") + " " + b.theme + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '  <div class="app-screen">',
+    var L = ['<div class="tw-feed app' + (old ? " twc20" : "") + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '  <div class="app-screen">',
       '  <p class="header">' + (me ? circle("tw-me", me) + " " : "") + '<span class="logo">' + (old ? "Twitter" : "X") + "</span></p>"];
     if (!old) L.push('  <p class="tabs"><span class="tab on">For you<span class="tw-drop"></span></span> <span class="tab">Following</span>' +
       t(b.tabs).split(/\n/).map(t).filter(Boolean).map(function (x) { return ' <span class="tab">' + esc(x) + "</span>"; }).join("") + ' <span class="add">+</span></p>');
     return L.concat(ind(tweets.join("\n\n").split("\n"), 1)).concat(["  </div>", "</div>"]).join("\n").replace(/\n  \n/g, "\n\n");
   }
   function twThreadHTML(b) {
-    var L = ['<div class="tw-feed' + (b.era === "tw2020" ? " twc20" : "") + " " + b.theme + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '  <div class="app-screen">'];
+    var L = ['<div class="tw-feed' + (b.era === "tw2020" ? " twc20" : "") + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '  <div class="app-screen">'];
     b.msgs.forEach(function (m, i) { L = L.concat(ind(tweetHTML(b, m, i ? "reply" : "main"), 2)); });
     L.push("  </div>");
     if (b.bar !== "none") L.push('  <p class="reply-bar"><span>Reply</span><span class="hide"> - </span>Tweet your reply</p>');
@@ -1141,7 +1145,7 @@
     "blocks.N.group": "Tick this for a group chat. Everyone's name shows by their messages.",
     "blocks.N.title": "The name at the very top. In a chat between two people, it's the other person's name. In a group, it's the group's name.",
     "blocks.N.sub": "The small line under the name. Delete it if you don't want one.",
-    "blocks.N.theme": "A light or dark phone. 'Auto' follows the reader's own light or dark setting.",
+    "blocks.N.theme": "A light or dark phone.",
     "blocks.N.width": "'Phone width' looks like a phone. 'Full width' fills the page.",
     "blocks.N.scroll": "For a long chat. 'Scroll inside the phone' keeps it phone-sized and readers scroll the messages. 'Show it all' makes the phone as long as the chat.",
         "blocks.N.scroll:tw": "Once it's taller than a phone screen, it scrolls inside its box. 'Show it all' makes the box as long as it needs to be.",
@@ -1168,7 +1172,7 @@
     "blocks.N.msgs.N.photos.N.alt": ALT,
     "blocks.N.msgs.N.photos.N.desc": "No picture? Describe it here instead, and the words show where the picture would be.",
     // Twitter/X blocks have their own help (helpKind "tw")
-    "blocks.N.theme:tw": "A light or dark look. 'Auto' follows the reader's own light or dark setting.",
+    "blocks.N.theme:tw": "A light or dark look.",
     "blocks.N.width:tw": "'Phone width' looks like a phone. 'Full width' fills the page.",
     "blocks.N.bar:tw": "The 'Tweet your reply' box under the last reply.",
     "blocks.N.era:tw": "'X' is how it looks now. 'Twitter' is the 2020 look, with the blue bird, 'Retweets' instead of 'Reposts', and no views.",
@@ -1706,7 +1710,7 @@
     h.push("<div>" + field(P + ".group", "Group chat", { type: "check", re: true }) + "</div>");
     h.push("</div>");
     h.push('<div class="fb-grid fb-grid3">');
-    h.push("<div>" + field(P + ".theme", "Light, dark, or auto", { type: "select", options: [["theme-light", "Light"], ["theme-dark", "Dark"], ["theme-auto", "Auto"]] }) + "</div>");
+    h.push("<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>");
     h.push("<div>" + field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div>");
     h.push("<div>" + field(P + ".scroll", "Long chats", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div>");
     h.push("</div>");
@@ -1824,7 +1828,7 @@
     if (chat) h.push(chatSettings(b, i));
     else if (/^ig/.test(b.type)) {
       var feed = b.type === "igfeed";
-      h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".theme", "Light, dark, or auto", { type: "select", options: [["theme-light", "Light"], ["theme-dark", "Dark"], ["theme-auto", "Auto"]] }) + "</div><div>" +
+      h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div><div>" +
         field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
         field(P + ".scroll", feed ? "Long feeds" : "Long posts", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>");
       if (feed) {
@@ -1834,7 +1838,7 @@
         h.push(field(P + ".stories", "Stories, one name per line", { type: "area", rows: 2, ph: "Rose (close)\nShane\nscott.h (seen)" }));
       }
     } else {
-      h.push('<div class="fb-grid"><div>' + field(P + ".theme", "Light, dark, or auto", { type: "select", options: [["theme-light", "Light"], ["theme-dark", "Dark"], ["theme-auto", "Auto"]] }) + "</div><div>" +
+      h.push('<div class="fb-grid"><div>' + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div><div>" +
         field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div>" +
         "<div>" + field(P + ".era", "Which look", { type: "select", re: true, options: [["", "X (from mid-2023)"], ["tw2020", "Twitter (2020 to mid-2023)"]] }) + "</div>" +
         (b.type !== "twone" ? "<div>" + field(P + ".scroll", b.type === "twfeed" ? "Long timelines" : "Long threads", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div>" : "") +
@@ -2047,13 +2051,12 @@
     b.pov = ""; b.theme = ""; povOwner = "";
     el.classList.forEach(function (c) {
       if (c === "mob" || c === app) return;
-      if (/^theme-(light|dark|auto)$/.test(c)) b.theme = c;
+      if (/^theme-(light|dark)$/.test(c)) b.theme = c;
       else if (c === "wide") b.width = c;
       else if (c === "no-scroll") b.scroll = c;
       else if (/^pov-/.test(c) && (app === "imsg" || app === "wa")) { b.pov = personBySlug(c.slice(4)).id; povOwner = c.slice(4); }
       else if (!(more && more(c))) no();
     });
-    if (!b.theme) no();
   }
   // the name and the line under it at the top of a chat
   function headBack(b, p) {
@@ -2987,7 +2990,7 @@
   // a chat made before the skin's class names changed: the same chat with each old name swapped for its new one
   // (from class-names.js), or null if it has none of the old names
   function renamedEls(els) {
-    var renames = typeof MEGASKIN_RENAMES !== "undefined" ? MEGASKIN_RENAMES : [], gone = typeof MEGASKIN_REMOVED !== "undefined" ? MEGASKIN_REMOVED : [], hit = false;
+    var renames = typeof MEGASKIN_RENAMES !== "undefined" ? MEGASKIN_RENAMES : [], gone = (typeof MEGASKIN_REMOVED !== "undefined" ? MEGASKIN_REMOVED : []).concat(["theme-auto"]), hit = false;
     var out = els.map(function (e) {
       var c = e.cloneNode(true);
       [c].concat(Array.prototype.slice.call(c.querySelectorAll("[class]"))).forEach(function (x) {
@@ -3218,7 +3221,7 @@
   function readHTML(text, fromBox) {
     var i = text.lastIndexOf("<!-- " + MARK);
     if (i >= 0) {
-      try { var d = JSON.parse(text.slice(i + 5 + MARK.length, text.lastIndexOf("-->")).trim()); if (!d.cast || !d.blocks) throw 0; S = d; rerender(); return true; }
+      try { var d = JSON.parse(text.slice(i + 5 + MARK.length, text.lastIndexOf("-->")).trim()); if (!d.cast || !d.blocks) throw 0; S = d; S.blocks.forEach(oldFeed); rerender(); return true; }
       catch (err) { alert("That file looks like it was saved from here, but it's been changed, so it can't be opened."); return false; }
     }
     // a whole web page (like a work downloaded from AO3) has a head, a title and so on: the 'edit work' box never does
