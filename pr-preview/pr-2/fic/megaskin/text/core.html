@@ -483,12 +483,14 @@
 
 <h4 id="themes">Light, Dark and Auto Themes</h4>
 
-<p>Every chat in this tutorial uses <code>theme-auto</code>. It shows the chat in light colours, and switches to dark colours if the reader's phone or browser is set to dark mode. That way everyone gets the version that suits them, and you don't have to do anything extra.</p>
+<p>Every chat in this tutorial uses <code>theme-auto</code>. On this site, it shows the chat in light colours, and switches to dark colours if the reader's phone or browser is set to dark mode.</p>
+
+<p><strong>On AO3, auto is always dark.</strong> AO3 takes out the part of the skin that checks the reader's device, so every reader gets the dark colours. If you'd rather a chat was light on AO3, use <code>theme-light</code> instead.</p>
 
 <details>
 <summary>How it works: what auto goes by</summary>
 
-<p>FWIW: AO3 doesn't let a workskin see which AO3 site skin the reader is using, so <code>theme-auto</code> goes by the light or dark setting on their <strong>device or browser</strong> instead.</p>
+<p>A workskin can't see which AO3 site skin the reader is using, so <code>theme-auto</code> goes by the light or dark setting on their <strong>device or browser</strong>. It does that with a <code>@media</code> line in the CSS, and AO3's skin cleaner removes <code>@media</code> lines but keeps the rules inside them, so on AO3 the dark rules always apply.</p>
 
 </details>
 
