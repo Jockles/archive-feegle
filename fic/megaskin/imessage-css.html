@@ -496,14 +496,7 @@
 
 <p>...and so on for the tapbacks and the message bar. Sent bubbles don't appear, because iMessage blue is the same in both.</p>
 
-<p>The auto theme is exactly the same block, with <code>theme-auto</code> in place of <code>theme-dark</code>, inside this:</p>
-
-<pre><code>@media (prefers-color-scheme: dark) {
-  #workskin .imsg.theme-auto { background: #000000; color: #ffffff; border-color: #2c2c2e; }
-  ...
-}</code></pre>
-
-<p>Everything inside <code>@media (prefers-color-scheme: dark) { ... }</code> only counts when the reader's device is in dark mode. Otherwise <code>theme-auto</code> doesn't match anything, and the chat uses the light rules.</p>
+<p>The auto theme is exactly the same block again, with <code>theme-auto</code> in place of <code>theme-dark</code>.</p>
 
 <details>
 <summary>Options: changing a dark colour</summary>

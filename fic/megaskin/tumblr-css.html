@@ -331,10 +331,6 @@
 /* the feed follows the theme too: theme-dark is always black, and theme-auto turns black in dark mode */
 #workskin .tb-feed.theme-dark { background: #000000; }
 
-@media (prefers-color-scheme: dark) {
-  #workskin .tb-feed.theme-auto { background: #000000; }
-}
-
 #workskin .tb-feed .mob {
   width: auto;
   max-width: none;
@@ -355,7 +351,7 @@
 <details>
 <summary>How it works: the posts inside the feed, and its themes</summary>
 
-<p>The posts inside it lose their own width and fill the feed instead, with a small gap between each one and no visible edge, so they look like cards laid on the background. <code>black</code> swaps the navy for black, and <code>classic</code> for the old Tumblr blue. The feed also takes the same themes as the posts: <code>theme-dark</code> makes it black, and <code>theme-auto</code> keeps it navy until the reader's device is in dark mode, then turns it black, the same as Tumblr's own dark mode. It's the same <code>@media</code> trick the posts use for <code>theme-auto</code>. Give the feed the same theme as the posts inside it so they match.</p>
+<p>The posts inside it lose their own width and fill the feed instead, with a small gap between each one and no visible edge, so they look like cards laid on the background. <code>black</code> swaps the navy for black, and <code>classic</code> for the old Tumblr blue. The feed also takes the same themes as the posts: <code>theme-dark</code> makes it black, and <code>theme-auto</code> keeps it navy until the reader's device is in dark mode, then turns it black, the same as Tumblr's own dark mode. Give the feed the same theme as the posts inside it so they match.</p>
 
 </details>
 
@@ -704,7 +700,7 @@
 
 <h3 id="s15-8">15.8 Dark and Auto Themes</h3>
 
-<p>The dark theme makes the card dark grey (<code>#1f1f1f</code>) with light text, turns all the small print and the ask boxes darker, and gives links a brighter blue (<code>#00b8ff</code>) so they show up. The white edges round the reblog badge become the card colour. As always, the auto theme is the same again inside <code>@media (prefers-color-scheme: dark)</code>.</p>
+<p>The dark theme makes the card dark grey (<code>#1f1f1f</code>) with light text, turns all the small print and the ask boxes darker, and gives links a brighter blue (<code>#00b8ff</code>) so they show up. The white edges round the reblog badge become the card colour. As always, the auto theme is the same again.</p>
 
 <h3 id="s15-9">15.9 Taking Parts Out</h3>
 

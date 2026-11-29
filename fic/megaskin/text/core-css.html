@@ -47,8 +47,6 @@
 
 <p>Sizes come in a few units. <code>px</code> is a fixed size on the screen. <code>em</code> goes by the size of the text, so <code>2em</code> is twice as big as the words. <code>%</code> is a share of the space around it.</p>
 
-<p>Rules inside <code>@media (prefers-color-scheme: dark) { }</code> only count when the reader's device is in dark mode. That's how the auto theme works on this site. AO3 removes the <code>@media</code> line but keeps the rules, so on AO3 they always count.</p>
-
 <h3>How the CSS is Laid Out</h3>
 
 <p>Every rule in the skin starts with <code>#workskin</code>. AO3 insists on it: it's how AO3 keeps a work skin inside your fic, so it can't touch the rest of the page. If you write your own rules, start them with <code>#workskin</code> too, or AO3 will throw them out.</p>
@@ -68,7 +66,7 @@
   <li><strong>Links</strong>: the colour of links.</li>
   <li><strong>Scrolling</strong>, for the apps that scroll in their own way.</li>
   <li><strong>Dark theme</strong>: the colours that change for <code>theme-dark</code>.</li>
-  <li><strong>Auto theme</strong>: the same dark colours again, inside <code>@media</code>, for <code>theme-auto</code>.</li>
+  <li><strong>Auto theme</strong>: the same dark colours again, for <code>theme-auto</code>.</li>
   <li><strong>Icons</strong>: the pictures for the buttons.</li>
 </ol>
 
@@ -387,11 +385,7 @@
   background-size: 1.2em 1.2em;
 }
 
-#workskin .theme-dark .cursor { background-image: url(https://images.squidge.org/images/2026/11/17/cursor-flash.gif); }
-
-@media (prefers-color-scheme: dark) {
-  #workskin .theme-auto .cursor { background-image: url(https://images.squidge.org/images/2026/11/17/cursor-flash.gif); }
-}</code></pre>
+#workskin .theme-dark .cursor { background-image: url(https://images.squidge.org/images/2026/11/17/cursor-flash.gif); }</code></pre>
 
 <p>The cursor is a moving picture (a gif) of a flashing line, set as the background of a thin box, the same way the icons work.</p>
 
@@ -831,7 +825,7 @@
 #workskin .wa.theme-dark .who.colour11,
 #workskin .dc.theme-dark .colour11 { color: #a6d47a; }</code></pre>
 
-<p>Copy the dark rule into the <code>@media (prefers-color-scheme: dark)</code> part too, with <code>theme-dark</code> changed to <code>theme-auto</code>, so it works in the auto theme. Then use it like any of the others: <code>&lt;span class="avatar colour11"&gt;SH&lt;/span&gt;</code>.</p>
+<p>Copy the dark rule into the auto theme part too, with <code>theme-dark</code> changed to <code>theme-auto</code>, so it works in the auto theme. Then use it like any of the others: <code>&lt;span class="avatar colour11"&gt;SH&lt;/span&gt;</code>.</p>
 
 <p>We'd advise testing any new colour in both light and dark mode before you post, because a colour that's easy to read on white can disappear on a dark background.</p>
 
@@ -843,7 +837,7 @@
 <ul>
   <li>The first rule is the picture circles. They're the same in light and dark, so there's only one version.</li>
   <li>The second is names - WhatsApp's group names, the name in a WhatsApp quoted reply, and Discord names. A name colour is a little lighter or brighter than the circle with the same number, because coloured text needs more contrast than a coloured circle to be easy to read. In a WhatsApp quoted reply, the line down the side is the name colour too.</li>
-  <li>The dark theme has a third set, lighter again, for reading on a dark background. The same dark rules are copied for <code>theme-auto</code> inside <code>@media (prefers-color-scheme: dark)</code>, like every other theme rule.</li>
+  <li>The dark theme has a third set, lighter again, for reading on a dark background. The same dark rules are copied for <code>theme-auto</code>, like every other theme rule.</li>
   <li>One extra rule lightens Discord's <code>colour2</code> circle in the dark theme, because the original dark grey disappears into Discord's dark background.</li>
 </ul>
 
@@ -856,7 +850,7 @@
 <ul>
   <li>The module's normal rules are its light theme, so a chat with <code>theme-light</code>, or with no theme class at all, is light.</li>
   <li><code>theme-dark</code> has its own rules, which swap the colours over.</li>
-  <li><code>theme-auto</code> has a copy of the dark rules wrapped in <code>@media (prefers-color-scheme: dark)</code>. That asks the reader's device whether it's in dark mode, and only uses the dark colours if it is. AO3 removes the <code>@media</code> line and keeps the rules, so on AO3 <code>theme-auto</code> is always dark.</li>
+  <li><code>theme-auto</code> has its own copy of the dark rules. On this site it only uses them when the reader's device is in dark mode. AO3 takes that check out, so on AO3 <code>theme-auto</code> is always dark.</li>
 </ul>
 
 <p>A work skin can't see which AO3 site skin the reader has picked, so on this site <code>theme-auto</code> goes by their device instead. The next chapter shows what that looks like in practice, with the iMessage CSS.</p>
