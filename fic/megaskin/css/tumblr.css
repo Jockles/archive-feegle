@@ -479,12 +479,8 @@
 
 #workskin .tb-feed.classic { background: #435874; }
 
-/* the feed follows the theme too: theme-dark is always black, and theme-auto turns black in dark mode */
+/* the feed follows the theme too: theme-dark is always black */
 #workskin .tb-feed.theme-dark { background: #000000; }
-
-@media (prefers-color-scheme: dark) {
-  #workskin .tb-feed.theme-auto { background: #000000; }
-}
 
 /* THE APP SCREEN (optional): add "app" to the feed for Tumblr's bar along the top and the buttons along the bottom. */
 #workskin .tb-feed.app { padding: 0; overflow: hidden; }
@@ -635,60 +631,9 @@
   color: #a8a8a8;
 }
 
-
-
 #workskin .tb.theme-dark .top { border-bottom-color: #2c2c2c; }
 
 #workskin .tb.theme-dark .tb-ask::after { border-left-color: #272727; }
-
-/* ---------- Tumblr: Auto theme (theme-auto): light, switching to dark when the reader's device is in dark mode ---------- */
-
-@media (prefers-color-scheme: dark) {
-  #workskin .tb.theme-auto .fake-link, #workskin .tb.theme-auto a:not(.tl) { color: #00b8ff; }
-
-  #workskin .tb.theme-auto { background: #1f1f1f; color: #e8e8e8; border-color: #1f1f1f; }
-
-  #workskin .tb.theme-auto .tb-detail,
-    #workskin .tb.theme-auto .menu,
-    #workskin .tb.theme-auto .tb-tags {
-      color: #9a9a9a;
-    }
-
-  #workskin .tb.theme-auto .tb-detail b { color: #cfcfcf; }
-
-  #workskin .tb.theme-auto .stats { color: #bdbdbd; }
-
-  #workskin .tb.theme-auto .follow { background: #2e2e2e; }
-
-  #workskin .tb.theme-auto .photo { background: #2e2e2e; }
-
-  #workskin .tb.theme-auto .avatar.reblog::after { border-color: #1f1f1f; }
-
-  #workskin .tb.theme-auto .tb-reblog { border-top-color: #2c2c2c; }
-
-  #workskin .tb.theme-auto .tb-ask { background: #272727; }
-
-  #workskin .tb.theme-auto .text .opt.results { background-color: #2a2a2a; }
-
-  #workskin .tb.theme-auto .text .opt.results { background-image: linear-gradient(#404040, #404040); }
-
-  #workskin .tb.theme-auto .text .opt.results.win { background-image: linear-gradient(#19637e, #19637e); }
-
-  #workskin .tb.theme-auto .text .pollinfo { color: #bdbdbd; }
-
-  #workskin .tb.theme-auto .poll-results { background: #1f1f1f; }
-
-  #workskin .tb.theme-auto .tb-asker,
-    #workskin .tb.theme-auto .tb-asker b {
-      color: #a8a8a8;
-    }
-
-
-
-  #workskin .tb.theme-auto .top { border-bottom-color: #2c2c2c; }
-
-  #workskin .tb.theme-auto .tb-ask::after { border-left-color: #272727; }
-}
 
 /* ---------- Tumblr: Icons ---------- */
 #workskin .tb .ic {
@@ -767,14 +712,5 @@
 #workskin .tb.theme-dark .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/11/15/reblog-white.png); }
 #workskin .tb.theme-dark .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
 #workskin .tb.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
-
-/* Tumblr icons, auto: dark when the reader's device is in dark mode */
-@media (prefers-color-scheme: dark) {
-  #workskin .tb.theme-auto .ic.ic-share-up { background-image: url(https://images.squidge.org/images/2026/11/15/share-up-white.png); }
-  #workskin .tb.theme-auto .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
-  #workskin .tb.theme-auto .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/11/15/reblog-white.png); }
-  #workskin .tb.theme-auto .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
-  #workskin .tb.theme-auto .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
-}
 
 /* <<<<<<<<<< MODULE: Tumblr (end) <<<<<<<<<< */

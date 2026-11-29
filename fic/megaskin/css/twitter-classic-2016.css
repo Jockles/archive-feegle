@@ -2,7 +2,7 @@
 
 /* ---------- MODULE: CLASSIC TWITTER 2016-19   (classes: twc16, twc16-feed) ---------- */
 
-/* one tweet: <div class="mob twc16 theme-auto"> ... </div>
+/* one tweet: <div class="mob twc16 post"> ... </div>
    The picture sits in a column of its own on the left, and everything else lines up to the right of it. */
 #workskin .twc16 {
   position: relative;
@@ -415,56 +415,6 @@
 
 #workskin .twc16-feed.theme-dark .nav .badge { border-color: #15202b; }
 
-/* ---------- Classic Twitter 2016-19: Auto theme (theme-auto) ---------- */
-
-@media (prefers-color-scheme: dark) {
-  #workskin .twc16.theme-auto,
-  #workskin .twc16-feed.theme-auto,
-  #workskin .twc16-feed.theme-auto .twc16,
-  #workskin .twc16-feed.theme-auto .header,
-  #workskin .twc16-feed.theme-auto .nav {
-    background: #15202b;
-    color: #ffffff;
-    border-color: #38444d;
-  }
-
-  #workskin .twc16.theme-auto .tw-handle,
-  #workskin .twc16-feed.theme-auto .tw-handle,
-  #workskin .twc16.theme-auto .time,
-  #workskin .twc16-feed.theme-auto .time,
-  #workskin .twc16.theme-auto .tw-label,
-  #workskin .twc16-feed.theme-auto .tw-label,
-  #workskin .twc16.theme-auto .tw-replying,
-  #workskin .twc16-feed.theme-auto .tw-replying,
-  #workskin .twc16.theme-auto .stats,
-  #workskin .twc16-feed.theme-auto .stats,
-  #workskin .twc16.theme-auto .tw-date,
-  #workskin .twc16-feed.theme-auto .tw-date,
-  #workskin .twc16.theme-auto .counts,
-  #workskin .twc16-feed.theme-auto .counts {
-    color: #8899a6;
-  }
-
-  #workskin .twc16.theme-auto .photos img,
-  #workskin .twc16-feed.theme-auto .photos img,
-  #workskin .twc16.theme-auto .counts,
-  #workskin .twc16-feed.theme-auto .counts,
-  #workskin .twc16.theme-auto .quote,
-  #workskin .twc16-feed.theme-auto .quote,
-  #workskin .twc16-feed.theme-auto .reply-bar,
-  #workskin .twc16-feed.theme-auto .reply-bar span {
-    border-color: #38444d;
-  }
-
-  #workskin .twc16.theme-auto .counts b,
-  #workskin .twc16-feed.theme-auto .counts b { color: #ffffff; }
-
-  #workskin .twc16-feed.theme-auto .twc16.link::before,
-  #workskin .twc16-feed.theme-auto .twc16.link + .twc16::before { background: #38444d; }
-
-  #workskin .twc16-feed.theme-auto .nav .badge { border-color: #15202b; }
-}
-
 /* ---------- Classic Twitter 2016-19: Icons ----------
    Delete this whole section to get the typed symbols back. */
 #workskin .twc16 .ic, #workskin .twc16-feed .ic {
@@ -506,21 +456,6 @@
 #workskin .twc16-feed.theme-dark .ic.ic-tw-home-filled { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-white.png); }
 #workskin .twc16-feed.theme-dark .ic.ic-tw-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
 #workskin .twc16-feed.theme-dark .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-white.png); }
-
-/* Classic Twitter 2016-19 icons, auto */
-@media (prefers-color-scheme: dark) {
-  #workskin .twc16.theme-auto .ic.ic-tw-reply, #workskin .twc16-feed.theme-auto .ic.ic-tw-reply { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
-  #workskin .twc16.theme-auto .ic.ic-tw-repost, #workskin .twc16-feed.theme-auto .ic.ic-tw-repost { background-image: url(https://images.squidge.org/images/2026/11/17/repost-tw-white.png); }
-  #workskin .twc16.theme-auto .ic.ic-tw-like, #workskin .twc16-feed.theme-auto .ic.ic-tw-like { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
-  #workskin .twc16.theme-auto .ic.ic-tw-mail, #workskin .twc16-feed.theme-auto .ic.ic-tw-mail { background-image: url(https://images.squidge.org/images/2026/11/19/tw-mail-white.png); }
-  #workskin .twc16.theme-auto .ic.ic-tw-share, #workskin .twc16-feed.theme-auto .ic.ic-tw-share { background-image: url(https://images.squidge.org/images/2026/11/15/share-up-white.png); }
-  #workskin .twc16.theme-auto .ic.ic-dropdown, #workskin .twc16-feed.theme-auto .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
-  #workskin .twc16-feed.theme-auto .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
-  #workskin .twc16-feed.theme-auto .ic.ic-tw-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-white.png); }
-  #workskin .twc16-feed.theme-auto .ic.ic-tw-home-filled { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-white.png); }
-  #workskin .twc16-feed.theme-auto .ic.ic-tw-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
-  #workskin .twc16-feed.theme-auto .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-white.png); }
-}
 
 /* a red heart and a green retweet for buttons the account has used, in every theme */
 #workskin .twc16 .stats .liked .ic.ic-tw-like, #workskin .twc16 .stats .tog[open] .ic.ic-tw-like { background-image: url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png); }

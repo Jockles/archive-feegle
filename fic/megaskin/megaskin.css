@@ -17,7 +17,7 @@
 
 /* ---------- CORE: needed by every module ---------- */
 
-/* ---------- THEMES: AUTO / LIGHT / DARK ---------- */
+/* ---------- THEMES: LIGHT / DARK ---------- */
 
 /* ---------- The box every chat sits in, and its parts ---------- */
 
@@ -175,10 +175,6 @@
 }
 
 #workskin .theme-dark .cursor { background-image: url(https://images.squidge.org/images/2026/11/17/cursor-flash.gif); }
-
-@media (prefers-color-scheme: dark) {
-  #workskin .theme-auto .cursor { background-image: url(https://images.squidge.org/images/2026/11/17/cursor-flash.gif); }
-}
 
 /* ---------- The row of buttons under a post ---------- */
 
@@ -730,72 +726,6 @@
 
 /* Discord's dark grey would hide the colour2 circle, so it is a little lighter there */
 #workskin .dc.theme-dark .avatar.colour2 { background-color: #5c5c60; }
-
-/* names in the auto theme: the dark shades when the reader's device is in dark mode */
-@media (prefers-color-scheme: dark) {
-  #workskin .wa.theme-auto .who.colour1,
-  #workskin .wa.theme-auto .quote.colour1 b,
-  #workskin .dc.theme-auto .colour1 { color: #f0a25c; }
-
-  #workskin .wa.theme-auto .quote.colour1 { border-left-color: #f0a25c; }
-
-  #workskin .wa.theme-auto .who.colour2,
-  #workskin .wa.theme-auto .quote.colour2 b,
-  #workskin .dc.theme-auto .colour2 { color: #aeb3b8; }
-
-  #workskin .wa.theme-auto .quote.colour2 { border-left-color: #aeb3b8; }
-
-  #workskin .wa.theme-auto .who.colour3,
-  #workskin .wa.theme-auto .quote.colour3 b,
-  #workskin .dc.theme-auto .colour3 { color: #ff7aa2; }
-
-  #workskin .wa.theme-auto .quote.colour3 { border-left-color: #ff7aa2; }
-
-  #workskin .wa.theme-auto .who.colour4,
-  #workskin .wa.theme-auto .quote.colour4 b,
-  #workskin .dc.theme-auto .colour4 { color: #06cf9c; }
-
-  #workskin .wa.theme-auto .quote.colour4 { border-left-color: #06cf9c; }
-
-  #workskin .wa.theme-auto .who.colour5,
-  #workskin .wa.theme-auto .quote.colour5 b,
-  #workskin .dc.theme-auto .colour5 { color: #6fa3ff; }
-
-  #workskin .wa.theme-auto .quote.colour5 { border-left-color: #6fa3ff; }
-
-  #workskin .wa.theme-auto .who.colour6,
-  #workskin .wa.theme-auto .quote.colour6 b,
-  #workskin .dc.theme-auto .colour6 { color: #c4a3ff; }
-
-  #workskin .wa.theme-auto .quote.colour6 { border-left-color: #c4a3ff; }
-
-  #workskin .wa.theme-auto .who.colour7,
-  #workskin .wa.theme-auto .quote.colour7 b,
-  #workskin .dc.theme-auto .colour7 { color: #ff7b72; }
-
-  #workskin .wa.theme-auto .quote.colour7 { border-left-color: #ff7b72; }
-
-  #workskin .wa.theme-auto .who.colour8,
-  #workskin .wa.theme-auto .quote.colour8 b,
-  #workskin .dc.theme-auto .colour8 { color: #8fd16a; }
-
-  #workskin .wa.theme-auto .quote.colour8 { border-left-color: #8fd16a; }
-
-  #workskin .wa.theme-auto .who.colour9,
-  #workskin .wa.theme-auto .quote.colour9 b,
-  #workskin .dc.theme-auto .colour9 { color: #e6c35c; }
-
-  #workskin .wa.theme-auto .quote.colour9 { border-left-color: #e6c35c; }
-
-  #workskin .wa.theme-auto .who.colour10,
-  #workskin .wa.theme-auto .quote.colour10 b,
-  #workskin .dc.theme-auto .colour10 { color: #53bdeb; }
-
-  #workskin .wa.theme-auto .quote.colour10 { border-left-color: #53bdeb; }
-
-  /* Discord's dark grey would hide the colour2 circle, so it is a little lighter there */
-  #workskin .dc.theme-auto .avatar.colour2 { background-color: #5c5c60; }
-}
 
 /* ---- typing dots: a message from whoever is typing, ending in three empty spans. The same in every chat app:
    <p class="msg in typing-indicator"><span class="hide"><em>Rose</em> is typing...</span><span></span><span></span><span></span></p> */
@@ -1502,33 +1432,6 @@
 
 #workskin .imsg.theme-dark .msgbar.typed { color: #ffffff; }
 
-/* ---------- iMessage: Auto theme (theme-auto): light, switching to dark when the reader's device is in dark mode ---------- */
-
-@media (prefers-color-scheme: dark) {
-  #workskin .imsg.theme-auto { background: #000000; color: #ffffff; border-color: #2c2c2e; }
-
-  #workskin .imsg.theme-auto .mob-header { background: #1c1c1e; color: #ffffff; border-bottom-color: #2c2c2e; }
-
-  #workskin .imsg.theme-auto .in {
-      background: #262628;
-      color: #ffffff;
-    }
-
-  #workskin .imsg.theme-auto .reacts,
-    #workskin .imsg.theme-auto .reacts::before,
-    #workskin .imsg.theme-auto .reacts::after { border-color: #000000; background: #3a3a3c; color: #aeaeb2; }
-
-  #workskin .imsg.theme-auto .reacts.me,
-    #workskin .imsg.theme-auto .reacts.me::before,
-    #workskin .imsg.theme-auto .reacts.me::after { background: #0a84ff; color: #ffffff; }
-
-  #workskin .imsg.theme-auto .plus { border-color: #757579; background: #2c2c2e; color: #ffffff; }
-
-  #workskin .imsg.theme-auto .msgbar { border-color: #757579; background: #1c1c1e; color: #8e8e93; }
-
-  #workskin .imsg.theme-auto .msgbar.typed { color: #ffffff; }
-}
-
 /* ---------- iMessage: Icons ---------- */
 #workskin .imsg .ic {
   display: inline-block;
@@ -1552,11 +1455,6 @@
 
 /* iMessage icons, dark */
 #workskin .imsg.theme-dark .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }
-
-/* iMessage icons, auto: dark when the reader's device is in dark mode */
-@media (prefers-color-scheme: dark) {
-  #workskin .imsg.theme-auto .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }
-}
 
 /* <<<<<<<<<< MODULE: iMessage (end) <<<<<<<<<< */
 
@@ -2132,99 +2030,6 @@
 
 #workskin .wa.theme-dark .wa-contact-btn { border-top-color: rgba(255, 255, 255, 0.1); }
 
-
-/* ---------- WhatsApp: Auto theme (theme-auto): light, switching to dark when the reader's device is in dark mode ---------- */
-
-@media (prefers-color-scheme: dark) {
-  #workskin .wa.theme-auto { background-color: #0b141a; background-image: url(https://images.squidge.org/images/2026/11/18/whatsapp-bck-dark.png); color: #e9edef; border-color: #222d34; }
-
-  #workskin .wa.theme-auto .mob-header {
-      background: #202c33;
-    }
-
-  #workskin .wa.theme-auto .out { background: #005c4b; color: #e9edef; }
-
-  #workskin .wa.theme-auto .in { background: #202c33; color: #e9edef; }
-
-  #workskin .wa.theme-auto .time { color: #8696a0; }
-
-  #workskin .wa.theme-auto .quote { background: rgba(255, 255, 255, 0.06); color: #8696a0; }
-
-  #workskin .wa.theme-auto .mob-sys { background: #182229; color: #8696a0; }
-
-  #workskin .wa.theme-auto .wa-no { color: #8696a0; }
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  #workskin .wa.theme-auto .in.tail::before { border-color: transparent #202c33 transparent transparent; }
-
-  #workskin .wa.theme-auto .out.tail::before { border-color: transparent transparent transparent #005c4b; }
-
-  #workskin .wa.theme-auto .reacts {
-      background: #202c33;
-      color: #e9edef;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-    }
-
-  #workskin .wa.theme-auto .reacts .count { color: #8696a0; }
-
-  #workskin .wa.theme-auto .msgbar { background: #202c33; color: #8696a0; }
-
-  #workskin .wa.theme-auto .msgbar .wa-placeholder.typed { color: #e9edef; }
-
-  #workskin .wa.theme-auto .link-card { background: rgba(0, 0, 0, 0.22); }
-
-  #workskin .wa.theme-auto .wa-call { background: rgba(0, 0, 0, 0.18); }
-
-  #workskin .wa.theme-auto .wa-call .wa-call-ic { background-color: rgba(255, 255, 255, 0.08); }
-
-  #workskin .wa.theme-auto .wa-call .wa-call-length,
-  #workskin .wa.theme-auto .wa-fwd { color: #8696a0; }
-
-  #workskin .wa.theme-auto .wa-contact,
-  #workskin .wa.theme-auto .wa-contact-btn { color: #21c063; }
-
-  #workskin .wa.theme-auto .wa-contact-btn { border-top-color: rgba(255, 255, 255, 0.1); }
-
-  #workskin .wa.theme-auto .link-img.text { background: rgba(0, 0, 0, 0.2); color: #8696a0; }
-
-  #workskin .wa.theme-auto .link-desc,
-    #workskin .wa.theme-auto .link-url,
-    #workskin .wa.theme-auto .photo .img-desc { color: #8696a0; }
-
-  #workskin .wa.theme-auto .photo { background: rgba(0, 0, 0, 0.3); }
-
-  #workskin .wa.theme-auto .fake-link, #workskin .wa.theme-auto a:not(.tl) { color: #53bdeb; }
-}
-
 /* ---------- WhatsApp: Wallpapers ---------- */
 
 /* "div.mob" makes these beat a phone owner's wallpaper (pov-...), so a bg- class always shows. */
@@ -2368,17 +2173,6 @@
 #workskin .wa.theme-dark .ic.ic-sent { background-image: url(https://images.squidge.org/images/2026/11/15/tick-grey-dark.png); }
 #workskin .wa.theme-dark .ic.ic-delivered { background-image: url(https://images.squidge.org/images/2026/11/15/double-tick-grey-dark.png); }
 #workskin .wa.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-
-/* WhatsApp icons, auto: dark when the reader's device is in dark mode */
-@media (prefers-color-scheme: dark) {
-  #workskin .wa.theme-auto .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-white.png); }
-  #workskin .wa.theme-auto .ic.ic-paperclip { background-image: url(https://images.squidge.org/images/2026/11/15/paperclip-white.png); }
-  #workskin .wa.theme-auto .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }
-  #workskin .wa.theme-auto .link-url::before { background-image: url(https://images.squidge.org/images/2026/11/15/link-white.png); }
-  #workskin .wa.theme-auto .ic.ic-sent { background-image: url(https://images.squidge.org/images/2026/11/15/tick-grey-dark.png); }
-  #workskin .wa.theme-auto .ic.ic-delivered { background-image: url(https://images.squidge.org/images/2026/11/15/double-tick-grey-dark.png); }
-  #workskin .wa.theme-auto .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-}
 
 /* the top bar is coloured in every theme, so its icons are white */
 #workskin .wa .mob-header .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
@@ -3704,174 +3498,6 @@
 
 #workskin .twdm.theme-dark p.quote { background: transparent; color: #71767b; border-color: #2f3336; }
 
-/* ---------- Twitter/X: Auto theme (theme-auto): light, switching to dark when the reader's device is in dark mode ---------- */
-
-@media (prefers-color-scheme: dark) {
-  #workskin .tw.theme-auto { background: #000000; color: #e7e9ea; border-color: #2f3336; }
-
-  #workskin .tw.theme-auto .who { color: #e7e9ea; }
-
-  #workskin .tw.theme-auto .tw-handle,
-
-  #workskin .tw.theme-auto .tw-account-label,
-
-  #workskin .tw.theme-auto .time,
-    #workskin .tw.theme-auto .tw-replying {
-      color: #71767b;
-    }
-
-  #workskin .tw.theme-auto .stats, #workskin .tw-reply.theme-auto .stats { color: #71767b; border-top-color: #2f3336; }
-
-  #workskin .tw.theme-auto .quote { border-color: #2f3336; }
-
-  #workskin .tw.theme-auto .tw-note { background: #16181c; border-color: #2f3336; }
-
-  #workskin .tw.theme-auto .tw-date,
-    #workskin .tw.theme-auto .tw-label,
-    #workskin .tw.theme-auto .pollinfo {
-      color: #71767b;
-    }
-
-  #workskin .tw.theme-auto .tw-warn { background: #16181c; border-color: #2f3336; }
-
-  #workskin .tw.theme-auto .opt.results { color: #e7e9ea; }
-
-  #workskin .tw.theme-auto .poll-results { background: #000000; }
-
-  #workskin .tw.theme-auto .tw-bar { background: #333639; }
-
-  #workskin .tw.theme-auto .opt.win .tw-bar { background: #315a8a; }
-
-  #workskin .tw-reply.theme-auto .tw-date,
-    #workskin .tw-reply.theme-auto .tw-label,
-    #workskin .tw-reply.theme-auto .pollinfo {
-      color: #71767b;
-    }
-
-  #workskin .tw-reply.theme-auto .tw-warn { background: #16181c; border-color: #2f3336; }
-
-  #workskin .tw-reply.theme-auto .opt.results { color: #e7e9ea; }
-
-  #workskin .tw-reply.theme-auto .poll-results { background: #000000; }
-
-  #workskin .tw-reply.theme-auto .tw-bar { background: #333639; }
-
-  #workskin .tw-reply.theme-auto .opt.win .tw-bar { background: #315a8a; }
-
-  #workskin .twdm.theme-auto .reacts { background: #16181c; border-color: #2f3336; color: #e7e9ea; }
-
-  #workskin .tw.theme-auto .photos,
-    #workskin .tw-reply.theme-auto .photos {
-      background: #16181c;
-      border-color: #2f3336;
-      color: #71767b;
-    }
-
-  #workskin .tw.theme-auto .photos span,
-    #workskin .tw-reply.theme-auto .photos span {
-      background: #202327;
-    }
-
-  #workskin .tw-feed.theme-auto { background: #000000; color: #e7e9ea; border-color: #2f3336; }
-
-  #workskin .tw-feed.theme-auto .tabs { border-bottom-color: #2f3336; color: #71767b; }
-
-  #workskin .tw-feed.theme-auto .tab.on { color: #e7e9ea; }
-
-  #workskin .tw-feed.theme-auto .add { background: #000000; }
-
-  #workskin .tw-feed.theme-auto.twc20 .header { border-bottom-color: #2f3336; }
-
-  #workskin .tw-feed.theme-auto .reply-bar { border-top-color: #2f3336; color: #71767b; }
-
-  /* the tweets inside a thread take the thread's theme */
-  #workskin .tw-feed.theme-auto .tw-replying,
-    #workskin .tw-feed.theme-auto .tw-date,
-    #workskin .tw-feed.theme-auto .tw-label,
-    #workskin .tw-feed.theme-auto .pollinfo {
-      color: #71767b;
-    }
-
-  #workskin .tw-feed.theme-auto .quote { border-color: #2f3336; }
-
-  #workskin .tw-feed.theme-auto .tw-note,
-    #workskin .tw-feed.theme-auto .tw-warn { background: #16181c; border-color: #2f3336; }
-
-  #workskin .tw-feed.theme-auto .opt.results { color: #e7e9ea; }
-
-  #workskin .tw-feed.theme-auto .poll-results { background: #000000; }
-
-  #workskin .tw-feed.theme-auto .tw-bar { background: #333639; }
-
-  #workskin .tw-feed.theme-auto .opt.win .tw-bar { background: #315a8a; }
-
-  #workskin .tw-feed.theme-auto .mob { border-color: #2f3336; }
-
-  #workskin .tw-feed.theme-auto .who,
-    #workskin .tw-feed.theme-auto .stats b,
-    #workskin .tw-feed.theme-auto b {
-      color: #e7e9ea;
-    }
-
-  #workskin .tw-feed.theme-auto .photos { background: #16181c; border-color: #2f3336; color: #71767b; }
-
-  #workskin .tw-feed.theme-auto .photos span { background: #202327; }
-
-  #workskin .tw-feed.theme-auto .tw-handle,
-
-  #workskin .tw-feed.theme-auto .tw-account-label,
-
-  #workskin .tw-feed.theme-auto .time,
-    #workskin .tw-feed.theme-auto .stats {
-      color: #71767b;
-    }
-
-  #workskin .tw-feed.theme-auto .stats { border-top-color: #2f3336; }
-
-  #workskin .twdm.theme-auto .who { color: #71767b; }
-
-  #workskin .twdm.theme-auto .typing-indicator span:empty { background: #8b98a5; }
-
-  #workskin .twdm.theme-auto .plus,
-    #workskin .twdm.theme-auto .msgbar { border-color: #2f3336; color: #71767b; }
-
-  #workskin .twdm.theme-auto .plus,
-    #workskin .twdm.theme-auto .msgbar.typed { color: #e7e9ea; }
-
-  #workskin .tw-feed.theme-auto .nav { border-top-color: #2f3336; }
-
-  #workskin .twdm.theme-auto .nav .on, #workskin .tw-feed.theme-auto .nav .on { background-color: #202327; box-shadow: 0 0 0 0.35em #202327; }
-
-  #workskin .tw-reply.theme-auto { background: #000000; color: #e7e9ea; border-color: #2f3336; }
-
-  #workskin .tw-reply.theme-auto .who { color: #e7e9ea; }
-
-  #workskin .tw-reply.theme-auto .tw-handle,
-
-  #workskin .tw-reply.theme-auto .tw-account-label,
-
-  #workskin .tw-reply.theme-auto .time,
-    #workskin .tw-reply.theme-auto .tw-replying {
-      color: #71767b;
-    }
-
-  #workskin .twdm.theme-auto { background: #000000; color: #e7e9ea; border-color: #2f3336; }
-
-  #workskin .twdm.theme-auto .mob-header { background: #000000; color: #e7e9ea; border-bottom-color: #2f3336; }
-
-  #workskin .twdm.theme-auto .mob-sys,
-    #workskin .twdm.theme-auto .status,
-    #workskin .twdm.theme-auto .reply {
-      color: #71767b;
-    }
-
-  #workskin .twdm.theme-auto .in { background: #202327; color: #e7e9ea; }
-
-  #workskin .twdm.theme-auto .reply.in { background: transparent; color: #71767b; }
-
-  #workskin .twdm.theme-auto p.quote { background: transparent; color: #71767b; border-color: #2f3336; }
-}
-
 /* ---------- Twitter/X: Icons ---------- */
 #workskin .tw .ic, #workskin .tw-reply .ic, #workskin .twdm .ic, #workskin .tw-feed .nav .ic {
   display: inline-block;
@@ -3912,20 +3538,6 @@
 #workskin .tw.theme-dark .ic.ic-tw-bookmark, #workskin .tw-reply.theme-dark .ic.ic-tw-bookmark, #workskin .tw-feed.theme-dark .ic.ic-tw-bookmark { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-white.png); }
 #workskin .tw.theme-dark .ic.ic-tw-share, #workskin .tw-reply.theme-dark .ic.ic-tw-share, #workskin .tw-feed.theme-dark .ic.ic-tw-share { background-image: url(https://images.squidge.org/images/2026/11/15/share-up-white.png); }
 
-/* Twitter/X icons, auto: dark when the reader's device is in dark mode */
-@media (prefers-color-scheme: dark) {
-  #workskin .tw.theme-auto .ic.ic-play, #workskin .tw-reply.theme-auto .ic.ic-play, #workskin .twdm.theme-auto .ic.ic-play, #workskin .tw-feed.theme-auto .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
-  #workskin .tw.theme-auto .ic.ic-tw-lock, #workskin .tw-reply.theme-auto .ic.ic-tw-lock, #workskin .tw-feed.theme-auto .ic.ic-tw-lock { background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-dark.png); }
-  #workskin .tw.theme-auto .ic.ic-tw-reply, #workskin .tw-reply.theme-auto .ic.ic-tw-reply, #workskin .tw-feed.theme-auto .ic.ic-tw-reply { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
-  #workskin .tw.theme-auto .ic.ic-tw-repost, #workskin .tw-reply.theme-auto .ic.ic-tw-repost, #workskin .tw-feed.theme-auto .ic.ic-tw-repost { background-image: url(https://images.squidge.org/images/2026/11/17/repost-tw-white.png); }
-  #workskin .tw.theme-auto .stats .locked .ic.ic-tw-repost, #workskin .tw-reply.theme-auto .stats .locked .ic.ic-tw-repost, #workskin .tw-feed.theme-auto .stats .locked .ic.ic-tw-repost { background-image: url(https://images.squidge.org/images/2026/11/17/repost-tw-faded-dark.png); }
-  #workskin .tw.theme-auto .stats .locked, #workskin .tw-reply.theme-auto .stats .locked, #workskin .tw-feed.theme-auto .stats .locked { color: #3a3b3e; }
-  #workskin .tw.theme-auto .ic.ic-tw-like, #workskin .tw-reply.theme-auto .ic.ic-tw-like, #workskin .tw-feed.theme-auto .ic.ic-tw-like { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
-  #workskin .tw.theme-auto .ic.ic-tw-views, #workskin .tw-reply.theme-auto .ic.ic-tw-views, #workskin .tw-feed.theme-auto .ic.ic-tw-views { background-image: url(https://images.squidge.org/images/2026/11/17/views-white.png); }
-  #workskin .tw.theme-auto .ic.ic-tw-bookmark, #workskin .tw-reply.theme-auto .ic.ic-tw-bookmark, #workskin .tw-feed.theme-auto .ic.ic-tw-bookmark { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-white.png); }
-  #workskin .tw.theme-auto .ic.ic-tw-share, #workskin .tw-reply.theme-auto .ic.ic-tw-share, #workskin .tw-feed.theme-auto .ic.ic-tw-share { background-image: url(https://images.squidge.org/images/2026/11/15/share-up-white.png); }
-}
-
 /* a red heart, a green repost and a blue bookmark for buttons the account has used, in every theme */
 #workskin .tw .stats .liked .ic.ic-tw-like, #workskin .tw-reply .stats .liked .ic.ic-tw-like, #workskin .tw .stats .tog[open] .ic.ic-tw-like, #workskin .tw-reply .stats .tog[open] .ic.ic-tw-like { background-image: url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png); }
 #workskin .tw .stats .saved .ic.ic-tw-bookmark, #workskin .tw-reply .stats .saved .ic.ic-tw-bookmark, #workskin .tw .stats .tog[open] .ic.ic-tw-bookmark, #workskin .tw-reply .stats .tog[open] .ic.ic-tw-bookmark { background-image: url(https://images.squidge.org/images/2026/11/17/tw-bookmark-blue.png); }
@@ -3959,20 +3571,6 @@
 #workskin .twdm.theme-dark .ic.ic-tw-bell, #workskin .tw-feed.theme-dark .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-white.png); }
 #workskin .twdm.theme-dark .ic.ic-x-chat, #workskin .tw-feed.theme-dark .ic.ic-x-chat { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-white.png); }
 #workskin .twdm.theme-dark .ic.ic-x-chat-outline, #workskin .tw-feed.theme-dark .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-white.png); }
-
-@media (prefers-color-scheme: dark) {
-  #workskin .twdm.theme-auto .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
-  #workskin .twdm.theme-auto .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
-  #workskin .twdm.theme-auto .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
-  #workskin .twdm.theme-auto .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }
-  #workskin .twdm.theme-auto .ic.ic-tw-home, #workskin .tw-feed.theme-auto .ic.ic-tw-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-white.png); }
-  #workskin .twdm.theme-auto .ic.ic-tw-home-filled, #workskin .tw-feed.theme-auto .ic.ic-tw-home-filled { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-white.png); }
-  #workskin .twdm.theme-auto .ic.ic-tw-search, #workskin .tw-feed.theme-auto .ic.ic-tw-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
-  #workskin .twdm.theme-auto .ic.ic-x-grok, #workskin .tw-feed.theme-auto .ic.ic-x-grok { background-image: url(https://images.squidge.org/images/2026/11/19/x-grok-white.png); }
-  #workskin .twdm.theme-auto .ic.ic-tw-bell, #workskin .tw-feed.theme-auto .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-white.png); }
-  #workskin .twdm.theme-auto .ic.ic-x-chat, #workskin .tw-feed.theme-auto .ic.ic-x-chat { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-white.png); }
-  #workskin .twdm.theme-auto .ic.ic-x-chat-outline, #workskin .tw-feed.theme-auto .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-white.png); }
-}
 
 /* <<<<<<<<<< MODULE: Twitter/X (posts, replies, DMs) (end) <<<<<<<<<< */
 
@@ -4344,7 +3942,7 @@
 
 /* ---------- MODULE: CLASSIC TWITTER 2016-19   (classes: twc16, twc16-feed) ---------- */
 
-/* one tweet: <div class="mob twc16 theme-auto"> ... </div>
+/* one tweet: <div class="mob twc16 post"> ... </div>
    The picture sits in a column of its own on the left, and everything else lines up to the right of it. */
 #workskin .twc16 {
   position: relative;
@@ -4757,56 +4355,6 @@
 
 #workskin .twc16-feed.theme-dark .nav .badge { border-color: #15202b; }
 
-/* ---------- Classic Twitter 2016-19: Auto theme (theme-auto) ---------- */
-
-@media (prefers-color-scheme: dark) {
-  #workskin .twc16.theme-auto,
-  #workskin .twc16-feed.theme-auto,
-  #workskin .twc16-feed.theme-auto .twc16,
-  #workskin .twc16-feed.theme-auto .header,
-  #workskin .twc16-feed.theme-auto .nav {
-    background: #15202b;
-    color: #ffffff;
-    border-color: #38444d;
-  }
-
-  #workskin .twc16.theme-auto .tw-handle,
-  #workskin .twc16-feed.theme-auto .tw-handle,
-  #workskin .twc16.theme-auto .time,
-  #workskin .twc16-feed.theme-auto .time,
-  #workskin .twc16.theme-auto .tw-label,
-  #workskin .twc16-feed.theme-auto .tw-label,
-  #workskin .twc16.theme-auto .tw-replying,
-  #workskin .twc16-feed.theme-auto .tw-replying,
-  #workskin .twc16.theme-auto .stats,
-  #workskin .twc16-feed.theme-auto .stats,
-  #workskin .twc16.theme-auto .tw-date,
-  #workskin .twc16-feed.theme-auto .tw-date,
-  #workskin .twc16.theme-auto .counts,
-  #workskin .twc16-feed.theme-auto .counts {
-    color: #8899a6;
-  }
-
-  #workskin .twc16.theme-auto .photos img,
-  #workskin .twc16-feed.theme-auto .photos img,
-  #workskin .twc16.theme-auto .counts,
-  #workskin .twc16-feed.theme-auto .counts,
-  #workskin .twc16.theme-auto .quote,
-  #workskin .twc16-feed.theme-auto .quote,
-  #workskin .twc16-feed.theme-auto .reply-bar,
-  #workskin .twc16-feed.theme-auto .reply-bar span {
-    border-color: #38444d;
-  }
-
-  #workskin .twc16.theme-auto .counts b,
-  #workskin .twc16-feed.theme-auto .counts b { color: #ffffff; }
-
-  #workskin .twc16-feed.theme-auto .twc16.link::before,
-  #workskin .twc16-feed.theme-auto .twc16.link + .twc16::before { background: #38444d; }
-
-  #workskin .twc16-feed.theme-auto .nav .badge { border-color: #15202b; }
-}
-
 /* ---------- Classic Twitter 2016-19: Icons ----------
    Delete this whole section to get the typed symbols back. */
 #workskin .twc16 .ic, #workskin .twc16-feed .ic {
@@ -4849,26 +4397,12 @@
 #workskin .twc16-feed.theme-dark .ic.ic-tw-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
 #workskin .twc16-feed.theme-dark .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-white.png); }
 
-/* Classic Twitter 2016-19 icons, auto */
-@media (prefers-color-scheme: dark) {
-  #workskin .twc16.theme-auto .ic.ic-tw-reply, #workskin .twc16-feed.theme-auto .ic.ic-tw-reply { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
-  #workskin .twc16.theme-auto .ic.ic-tw-repost, #workskin .twc16-feed.theme-auto .ic.ic-tw-repost { background-image: url(https://images.squidge.org/images/2026/11/17/repost-tw-white.png); }
-  #workskin .twc16.theme-auto .ic.ic-tw-like, #workskin .twc16-feed.theme-auto .ic.ic-tw-like { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
-  #workskin .twc16.theme-auto .ic.ic-tw-mail, #workskin .twc16-feed.theme-auto .ic.ic-tw-mail { background-image: url(https://images.squidge.org/images/2026/11/19/tw-mail-white.png); }
-  #workskin .twc16.theme-auto .ic.ic-tw-share, #workskin .twc16-feed.theme-auto .ic.ic-tw-share { background-image: url(https://images.squidge.org/images/2026/11/15/share-up-white.png); }
-  #workskin .twc16.theme-auto .ic.ic-dropdown, #workskin .twc16-feed.theme-auto .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
-  #workskin .twc16-feed.theme-auto .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
-  #workskin .twc16-feed.theme-auto .ic.ic-tw-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-white.png); }
-  #workskin .twc16-feed.theme-auto .ic.ic-tw-home-filled { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-white.png); }
-  #workskin .twc16-feed.theme-auto .ic.ic-tw-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
-  #workskin .twc16-feed.theme-auto .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-white.png); }
-}
-
 /* a red heart and a green retweet for buttons the account has used, in every theme */
 #workskin .twc16 .stats .liked .ic.ic-tw-like, #workskin .twc16 .stats .tog[open] .ic.ic-tw-like { background-image: url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png); }
 #workskin .twc16 .stats .reposted .ic.ic-tw-repost { background-image: url(https://images.squidge.org/images/2026/11/17/repost-tw-green.png); }
 
 /* <<<<<<<<<< MODULE: Classic Twitter 2016-19 (end) <<<<<<<<<< */
+
 /* >>>>>>>>>> MODULE: Instagram (posts, comments, DMs) (start) >>>>>>>>>> */
 
 /* ---------- MODULE: INSTAGRAM (POSTS, COMMENTS, DMS)   (classes: ig, ig-feed, igdm) ---------- */
@@ -5626,6 +5160,7 @@
 
 /* add "me" when the phone's owner shared it, and it goes on the right */
 #workskin .igdm .igdm-shared.me { margin: 0.2em 0 0.2em auto; }
+
 /* ---- pictures in DMs. In the header, put the picture first, before the name */
 #workskin .igdm .mob-header { display: flow-root; padding: 0.6em 0.9em; text-align: left; }
 
@@ -6440,9 +5975,6 @@
 
 #workskin .ig-feed.theme-dark .ig-story .avatar { border-color: #0c1014; }
 
-
-
-
 #workskin .ig-feed.theme-dark .ig-story.me .ig-story-name { color: #a8a8a8; }
 
 #workskin .ig-feed.theme-dark .ig-story.me::before { background-color: #737373; }
@@ -6488,100 +6020,6 @@
 #workskin .igdm.theme-dark .link-url::before { border-color: #a8a8a8; background-image: linear-gradient(transparent 42%, #a8a8a8 42%, #a8a8a8 58%, transparent 58%); }
 #workskin .igdm.theme-dark .igdm-post-btns .ic.ic-info::before { border-color: #f5f5f5; color: #f5f5f5; }
 #workskin .igdm.theme-dark .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-white.png); }
-
-/* ---------- Instagram: Auto theme (theme-auto): light, switching to dark when the reader's device is in dark mode ---------- */
-
-@media (prefers-color-scheme: dark) {
-  #workskin .ig.theme-auto .fake-link, #workskin .ig.theme-auto a:not(.tl) { color: #e0f1ff; }
-
-  #workskin .ig.theme-auto { background: #0c1014; color: #f5f5f5; border-color: #262626; }
-
-  #workskin .ig-feed.theme-auto { background: #0c1014; color: #f5f5f5; border-color: #262626; }
-
-  #workskin .ig.theme-auto .top { border-bottom-color: #262626; }
-
-  #workskin .ig.theme-auto .top .who { color: inherit; }
-
-  #workskin .ig.theme-auto .top span,
-    #workskin .ig.theme-auto .ig-view-all,
-    #workskin .ig.theme-auto .time {
-      color: #a8a8a8;
-    }
-
-  #workskin .ig.theme-auto .photo, #workskin .igdm.theme-auto .igdm-post .photo { background: #1c1c1c; color: #a8a8a8; border-bottom-color: #262626; }
-
-  #workskin .ig.theme-auto .fake-link { color: #e0f1ff; }
-
-  #workskin .ig.theme-auto .ig-more { color: #a8a8a8; }
-
-  #workskin .ig-feed.theme-auto .logo { background-image: url(https://images.squidge.org/images/2026/11/19/ig-logo-white.png); }
-
-  #workskin .ig.theme-auto .top .avatar.story .pfp { border-color: #0c1014; }
-  #workskin .ig.theme-auto .top .ig-collab .avatar + .avatar { border-color: #0c1014; }
-  #workskin .ig.theme-auto .top .avatar { color: #ffffff; }
-
-  #workskin .ig.theme-auto .ig-like-pfp { border-color: #0c1014; }
-  #workskin .ig.theme-auto .ig-sheet { background: #262626; }
-  #workskin .ig.theme-auto .ig-tagged[open] summary { border-bottom-color: #363636; background: #262626; }
-  #workskin .ig.theme-auto .ig-tagged[open] summary::before { background: #555555; }
-  #workskin .ig.theme-auto .ig-person .ig-person-name { color: #a8a8a8; }
-  #workskin .ig.theme-auto .ig-person .ig-following { background: #363636; color: #f5f5f5; }
-  #workskin .ig.theme-auto .ig-person .ig-following.blue { background: #0095f6; color: #ffffff; }
-  #workskin .ig.theme-auto .ig-carousel .ig-carousel-dots, #workskin .igdm.theme-auto .igdm-post .ig-carousel .ig-carousel-dots { color: #555555; }
-
-  #workskin .ig-feed.theme-auto .ig-stories { border-bottom-color: #262626; }
-
-  #workskin .ig-feed.theme-auto .ig-story .avatar { border-color: #0c1014; }
-
-
-
-
-  #workskin .ig-feed.theme-auto .ig-story.me .ig-story-name { color: #a8a8a8; }
-
-  #workskin .ig-feed.theme-auto .ig-story.me::before { background-color: #737373; }
-
-  #workskin .ig-feed.theme-auto .ig-story.me::after { border-color: #0c1014; background: #f5f5f5; color: #0c1014; }
-
-  #workskin .igdm.theme-auto { background: #0c1014; color: #f5f5f5; border-color: #262626; }
-
-  #workskin .igdm.theme-auto .mob-header { background: #0c1014; color: #f5f5f5; border-bottom-color: #262626; }
-  #workskin .igdm.theme-auto .mob-header .chat-name { color: inherit; }
-
-  #workskin .igdm.theme-auto .mob-header span,
-    #workskin .igdm.theme-auto .who,
-    #workskin .igdm.theme-auto .status {
-      color: #a8a8a8;
-    }
-
-  #workskin .igdm.theme-auto .in { background: #262626; color: #f5f5f5; }
-
-  #workskin .igdm.theme-auto .igdm-shared { border-color: #363636; color: #a8a8a8; }
-
-  #workskin .igdm.theme-auto .mob-header .ig-collab .avatar ~ .avatar { border-color: #0c1014; }
-
-  #workskin .igdm.theme-auto .footer { background: #262626; }
-  #workskin .igdm.theme-auto .msgbar { color: #a8a8a8; }
-  #workskin .igdm.theme-auto .msgbar.typed { color: #f5f5f5; }
-  #workskin .igdm.theme-auto .reacts { background: #262626; color: #f5f5f5; border-color: #0c1014; }
-  #workskin .igdm.theme-auto .reply.in,
-    #workskin .igdm.theme-auto .reply.out { background: none; color: #a8a8a8; }
-  #workskin .igdm.theme-auto .quote { background: #1c1c1c; color: #8e8e8e; }
-  #workskin .igdm.theme-auto .quote.me { background: #3b2a66; color: #c9b5f2; }
-  #workskin .igdm.theme-auto .quote::before { background: #363636; }
-  #workskin .igdm.theme-auto .photo,
-    #workskin .igdm.theme-auto .igdm-post { background: #262626; color: #f5f5f5; }
-  #workskin .igdm.theme-auto .photo .img-desc { color: #a8a8a8; }
-  #workskin .igdm.theme-auto .igdm-post-img.text { background: #363636; color: #a8a8a8; }
-  #workskin .igdm.theme-auto .igdm-post.reel { background: #000000; }
-  #workskin .igdm.theme-auto .igdm-post-btns .ic { background-color: #262626; }
-  #workskin .igdm.theme-auto .link-card { background: #262626; color: #f5f5f5; }
-  #workskin .igdm.theme-auto .link-img.text { background: #363636; color: #a8a8a8; }
-  #workskin .igdm.theme-auto .link-url { color: #a8a8a8; }
-  #workskin .igdm.theme-auto .typing-indicator span:empty { background: #a8a8a8; }
-  #workskin .igdm.theme-auto .link-url::before { border-color: #a8a8a8; background-image: linear-gradient(transparent 42%, #a8a8a8 42%, #a8a8a8 58%, transparent 58%); }
-  #workskin .igdm.theme-auto .igdm-post-btns .ic.ic-info::before { border-color: #f5f5f5; color: #f5f5f5; }
-  #workskin .igdm.theme-auto .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-white.png); }
-}
 
 /* ---------- Instagram: Icons ---------- */
 #workskin .ig .ic, #workskin .ig-feed .ic, #workskin .igdm .ic {
@@ -6658,25 +6096,6 @@
 #workskin .ig.theme-dark .stat.saved .ic.ic-save,
 #workskin .ig.theme-dark .tog[open] .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-filled-white.png); }
 #workskin .ig.theme-dark .ic.ic-lock { background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-dark.png); }
-
-/* Instagram icons, auto: dark when the reader's device is in dark mode */
-@media (prefers-color-scheme: dark) {
-  #workskin .ig.theme-auto .ic.ic-more, #workskin .igdm.theme-auto .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
-  #workskin .ig.theme-auto .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-white.png); }
-  #workskin .ig.theme-auto .ic.ic-ig-follow { background-image: url(https://images.squidge.org/images/2026/11/19/ig-follow-white.png); }
-  #workskin .ig.theme-auto .ic.ic-share, #workskin .igdm.theme-auto .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/share-white.png); }
-  #workskin .ig.theme-auto .ic.ic-repost, #workskin .igdm.theme-auto .ic.ic-repost { background-image: url(https://images.squidge.org/images/2026/11/15/repost-white.png); }
-  #workskin .ig.theme-auto .ic.ic-heart, #workskin .ig-feed.theme-auto .ic.ic-heart, #workskin .igdm.theme-auto .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
-  #workskin .igdm.theme-auto .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
-  #workskin .igdm.theme-auto .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
-  #workskin .igdm.theme-auto .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
-  #workskin .igdm.theme-auto .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }
-  #workskin .ig.theme-auto .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
-  #workskin .ig.theme-auto .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-white.png); }
-  #workskin .ig.theme-auto .stat.saved .ic.ic-save,
-  #workskin .ig.theme-auto .tog[open] .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-filled-white.png); }
-  #workskin .ig.theme-auto .ic.ic-lock { background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-dark.png); }
-}
 
 /* <<<<<<<<<< MODULE: Instagram (posts, comments, DMs) (end) <<<<<<<<<< */
 
@@ -7161,12 +6580,8 @@
 
 #workskin .tb-feed.classic { background: #435874; }
 
-/* the feed follows the theme too: theme-dark is always black, and theme-auto turns black in dark mode */
+/* the feed follows the theme too: theme-dark is always black */
 #workskin .tb-feed.theme-dark { background: #000000; }
-
-@media (prefers-color-scheme: dark) {
-  #workskin .tb-feed.theme-auto { background: #000000; }
-}
 
 /* THE APP SCREEN (optional): add "app" to the feed for Tumblr's bar along the top and the buttons along the bottom. */
 #workskin .tb-feed.app { padding: 0; overflow: hidden; }
@@ -7317,60 +6732,9 @@
   color: #a8a8a8;
 }
 
-
-
 #workskin .tb.theme-dark .top { border-bottom-color: #2c2c2c; }
 
 #workskin .tb.theme-dark .tb-ask::after { border-left-color: #272727; }
-
-/* ---------- Tumblr: Auto theme (theme-auto): light, switching to dark when the reader's device is in dark mode ---------- */
-
-@media (prefers-color-scheme: dark) {
-  #workskin .tb.theme-auto .fake-link, #workskin .tb.theme-auto a:not(.tl) { color: #00b8ff; }
-
-  #workskin .tb.theme-auto { background: #1f1f1f; color: #e8e8e8; border-color: #1f1f1f; }
-
-  #workskin .tb.theme-auto .tb-detail,
-    #workskin .tb.theme-auto .menu,
-    #workskin .tb.theme-auto .tb-tags {
-      color: #9a9a9a;
-    }
-
-  #workskin .tb.theme-auto .tb-detail b { color: #cfcfcf; }
-
-  #workskin .tb.theme-auto .stats { color: #bdbdbd; }
-
-  #workskin .tb.theme-auto .follow { background: #2e2e2e; }
-
-  #workskin .tb.theme-auto .photo { background: #2e2e2e; }
-
-  #workskin .tb.theme-auto .avatar.reblog::after { border-color: #1f1f1f; }
-
-  #workskin .tb.theme-auto .tb-reblog { border-top-color: #2c2c2c; }
-
-  #workskin .tb.theme-auto .tb-ask { background: #272727; }
-
-  #workskin .tb.theme-auto .text .opt.results { background-color: #2a2a2a; }
-
-  #workskin .tb.theme-auto .text .opt.results { background-image: linear-gradient(#404040, #404040); }
-
-  #workskin .tb.theme-auto .text .opt.results.win { background-image: linear-gradient(#19637e, #19637e); }
-
-  #workskin .tb.theme-auto .text .pollinfo { color: #bdbdbd; }
-
-  #workskin .tb.theme-auto .poll-results { background: #1f1f1f; }
-
-  #workskin .tb.theme-auto .tb-asker,
-    #workskin .tb.theme-auto .tb-asker b {
-      color: #a8a8a8;
-    }
-
-
-
-  #workskin .tb.theme-auto .top { border-bottom-color: #2c2c2c; }
-
-  #workskin .tb.theme-auto .tb-ask::after { border-left-color: #272727; }
-}
 
 /* ---------- Tumblr: Icons ---------- */
 #workskin .tb .ic {
@@ -7449,15 +6813,6 @@
 #workskin .tb.theme-dark .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/11/15/reblog-white.png); }
 #workskin .tb.theme-dark .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
 #workskin .tb.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
-
-/* Tumblr icons, auto: dark when the reader's device is in dark mode */
-@media (prefers-color-scheme: dark) {
-  #workskin .tb.theme-auto .ic.ic-share-up { background-image: url(https://images.squidge.org/images/2026/11/15/share-up-white.png); }
-  #workskin .tb.theme-auto .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
-  #workskin .tb.theme-auto .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/11/15/reblog-white.png); }
-  #workskin .tb.theme-auto .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
-  #workskin .tb.theme-auto .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
-}
 
 /* <<<<<<<<<< MODULE: Tumblr (end) <<<<<<<<<< */
 
@@ -7623,30 +6978,6 @@
 
 #workskin .gm.theme-dark table.gm-actions td { border-color: #5f6368; color: #bdc1c6; }
 
-/* ---------- Gmail: Auto theme (theme-auto): light, switching to dark when the reader's device is in dark mode ---------- */
-@media (prefers-color-scheme: dark) {
-  #workskin .gm.theme-auto .fake-link, #workskin .gm.theme-auto a:not(.tl) { color: #8ab4f8; }
-
-  #workskin .gm.theme-auto { background: #202124; color: #e8eaed; border-color: #3c4043; }
-
-  #workskin .gm.theme-auto .gm-label { background: #3c4043; color: #bdc1c6; }
-
-  #workskin .gm.theme-auto .gm-star,
-  #workskin .gm.theme-auto .gm-address,
-  #workskin .gm.theme-auto .gm-date,
-  #workskin .gm.theme-auto .gm-to,
-  #workskin .gm.theme-auto .gm-btns {
-      color: #9aa0a6;
-    }
-
-  #workskin .gm.theme-auto .gm-msg,
-  #workskin .gm.theme-auto .gm-footer {
-      border-top-color: #3c4043;
-    }
-
-  #workskin .gm.theme-auto table.gm-actions td { border-color: #5f6368; color: #bdc1c6; }
-}
-
 /* ---------- Gmail: Icons ---------- */
 #workskin .gm .ic {
   display: inline-block;
@@ -7709,27 +7040,6 @@
 #workskin .gm.theme-dark .mail-attachment.doc::before { background-image: url(https://images.squidge.org/images/2026/11/15/document-white.png); }
 
 #workskin .gm.theme-dark .mail-attachment.img::before { background-image: url(https://images.squidge.org/images/2026/11/15/image-white.png); }
-
-/* Gmail icons, auto: dark when the reader's device is in dark mode */
-@media (prefers-color-scheme: dark) {
-  #workskin .gm.theme-auto .ic.ic-star { background-image: url(https://images.squidge.org/images/2026/11/15/star-white.png); }
-
-  #workskin .gm.theme-auto .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-white.png); }
-
-  #workskin .gm.theme-auto .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-white.png); }
-
-  #workskin .gm.theme-auto .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
-
-  #workskin .gm.theme-auto .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
-
-  #workskin .gm.theme-auto .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-
-  #workskin .gm.theme-auto .mail-attachment::before { background-image: url(https://images.squidge.org/images/2026/11/15/paperclip-white.png); }
-
-  #workskin .gm.theme-auto .mail-attachment.doc::before { background-image: url(https://images.squidge.org/images/2026/11/15/document-white.png); }
-
-  #workskin .gm.theme-auto .mail-attachment.img::before { background-image: url(https://images.squidge.org/images/2026/11/15/image-white.png); }
-}
 
 /* <<<<<<<<<< MODULE: Gmail (end) <<<<<<<<<< */
 
@@ -7859,29 +7169,6 @@
 
 #workskin .mail.theme-dark .mail-btns { background: #2a2b2e; border-top-color: #3c4043; color: #e8eaed; }
 
-/* ---------- Email window: Auto theme (theme-auto): light, switching to dark when the reader's device is in dark mode ---------- */
-@media (prefers-color-scheme: dark) {
-  #workskin .mail.theme-auto .fake-link, #workskin .mail.theme-auto a:not(.tl) { color: #8ab4f8; }
-
-  #workskin .mail.theme-auto { border-color: #3c4043; background: #202124; color: #e8eaed; }
-
-  #workskin .mail.theme-auto .mail-header { background: #131314; color: #e8eaed; }
-
-  #workskin .mail.theme-auto .mail-header span { color: #9aa0a6; }
-
-  #workskin .mail.theme-auto .mail-field { background: #202124; color: #e8eaed; border-bottom-color: #3c4043; }
-
-  #workskin .mail.theme-auto .mail-field b { color: #9aa0a6; }
-
-  #workskin .mail.theme-auto .mail-body { background: #202124; color: #e8eaed; }
-
-  #workskin .mail.theme-auto .mail-signature { border-top-color: #3c4043; color: #9aa0a6; }
-
-  #workskin .mail.theme-auto .mail-attachment { background: #2a2b2e; border-color: #3c4043; color: #8ab4f8; }
-
-  #workskin .mail.theme-auto .mail-btns { background: #2a2b2e; border-top-color: #3c4043; color: #e8eaed; }
-}
-
 /* ---------- Email window: Icons ---------- */
 #workskin .mail .ic {
   display: inline-block;
@@ -7921,21 +7208,6 @@
 #workskin .mail.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
 
 #workskin .mail.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-
-/* Email window icons, auto: dark when the reader's device is in dark mode */
-@media (prefers-color-scheme: dark) {
-  #workskin .mail.theme-auto .ic.ic-star { background-image: url(https://images.squidge.org/images/2026/11/15/star-white.png); }
-
-  #workskin .mail.theme-auto .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-white.png); }
-
-  #workskin .mail.theme-auto .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-white.png); }
-
-  #workskin .mail.theme-auto .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
-
-  #workskin .mail.theme-auto .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
-
-  #workskin .mail.theme-auto .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-}
 
 /* <<<<<<<<<< MODULE: Email window (end) <<<<<<<<<< */
 
@@ -8549,7 +7821,6 @@
 
 #workskin .dc.theme-dark .time, #workskin .dc.theme-dark .edited, #workskin .dc.theme-dark .mob-sys { color: rgb(163, 166, 170); }
 
-
 #workskin .dc.theme-dark .dc-quote { border-color: rgb(79, 84, 92); }
 
 #workskin .dc.theme-dark a:not(.tl),
@@ -8635,124 +7906,5 @@
 }
 
 #workskin .dc.theme-dark .dc-spoiler:active > img { opacity: 1; z-index: 10; transition: all 0s; }
-
-/* ---------- Discord: Auto theme (theme-auto): light, switching to dark when the reader's device is in dark mode ---------- */
-
-@media (prefers-color-scheme: dark) {
-  #workskin .dc.theme-auto {
-      color: rgb(220, 221, 222);
-      background-color: rgb(54, 57, 63);
-      border-color: rgb(54, 57, 63);
-    }
-
-  #workskin .dc.theme-auto .mob-header .chat-name { color: rgb(255, 255, 255); }
-
-  #workskin .dc.theme-auto .mob-header > span:not([class]) { border-color: rgb(220, 221, 222); }
-
-  #workskin .dc.theme-auto .dc-code,
-    #workskin .dc.theme-auto .link-card {
-      background-color: rgb(47, 49, 54);
-    }
-
-  #workskin .dc.theme-auto .time, #workskin .dc.theme-auto .edited, #workskin .dc.theme-auto .mob-sys { color: rgb(163, 166, 170); }
-
-
-  #workskin .dc.theme-auto .dc-quote { border-color: rgb(79, 84, 92); }
-
-    #workskin .dc.theme-auto a:not(.tl),
-    #workskin .dc.theme-auto .fake-link,
-    #workskin .dc.theme-auto .link-title {
-      color: rgb(0, 175, 244);
-    }
-
-  #workskin .dc.theme-auto a:not(.tl):hover { color: rgb(0, 175, 244); text-decoration: underline; }
-
-  #workskin .dc.theme-auto .reply,
-    #workskin .dc.theme-auto .mob-header > span:not([class]) {
-      color: rgb(185, 187, 190);
-    }
-
-  #workskin .dc.theme-auto .reply::before { border-color: rgb(79, 84, 92); }
-
-  #workskin .dc.theme-auto .dc-reaction:not(.me) {
-      background-color: rgb(47, 49, 54);
-      border-color: transparent;
-      color: rgb(185, 187, 190);
-    }
-
-  #workskin .dc.theme-auto .dc-reaction.me {
-      background-color: rgb(59, 64, 90);
-      border-color: rgb(88, 101, 242);
-      color: rgb(222, 224, 252);
-    }
-
-  #workskin .dc.theme-auto .dc-mention { color: rgb(222, 224, 252); background-color: rgba(88, 101, 242, 0.3); }
-
-  /* message where the POV character is @mentioned */
-  #workskin .dc.theme-auto .msg:has(.dc-mention.me) {
-      background-color: rgba(250, 168, 26, 0.1);
-      border-left: 2px solid rgb(250, 168, 26);
-    }
-
-  #workskin .dc.theme-auto .dc-new::before,
-    #workskin .dc.theme-auto .dc-new::after { border-top-color: rgb(237, 66, 67); }
-
-  #workskin .dc.theme-auto .dc-new { color: rgb(237, 66, 67); }
-
-  #workskin .dc.theme-auto .dc-new-tag { background-color: rgb(237, 66, 67); color: rgb(255, 255, 255); }
-
-  #workskin .dc.theme-auto .dc-new-tag::before {
-      border-right-color: rgb(237, 66, 67);
-      border-top-color: rgb(54, 57, 63);
-      border-bottom-color: rgb(54, 57, 63);
-    }
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  #workskin .dc.theme-auto .typing-indicator span:empty { background-color: rgb(220, 221, 222); }
-
-  #workskin .dc.theme-auto .footer { background-color: rgb(64, 68, 75); }
-
-  #workskin .dc.theme-auto .hashtag::before { background-image: url(https://images.squidge.org/images/2026/11/15/dc-hashtag-dark.png); }
-
-  #workskin .dc.theme-auto .locked::before { background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-dark.png); }
-
-  #workskin .dc.theme-auto .at-symbol::before { background-image: url(https://images.squidge.org/images/2026/11/15/dc-at-dark.png); }
-
-  #workskin .dc.theme-auto .footer .plus { background-image: url(https://images.squidge.org/images/2026/11/15/dc-plus-dark.png); }
-
-  /* spoilers, dark: hidden until clicked */
-  #workskin .dc.theme-auto .dc-spoiler-text {
-      color: rgb(32, 34, 37);
-      background-color: rgb(32, 34, 37);
-      transition: all 0s 2147483647s;
-    }
-
-  #workskin .dc.theme-auto .dc-spoiler-text:active {
-      color: rgb(220, 221, 222);
-      background-color: rgb(74, 77, 83);
-      transition: all 0s;
-    }
-
-  #workskin .dc.theme-auto .dc-spoiler { background-color: rgba(10, 10, 10, 0.95); }
-
-  #workskin .dc.theme-auto .dc-spoiler > img {
-      opacity: 0;
-      z-index: 10;
-      background-color: rgb(54, 57, 63);
-      transition: all 0s 2147483647s;
-    }
-
-  #workskin .dc.theme-auto .dc-spoiler:active > img { opacity: 1; z-index: 10; transition: all 0s; }
-}
 
 /* <<<<<<<<<< MODULE: Discord (end) <<<<<<<<<< */

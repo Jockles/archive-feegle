@@ -124,29 +124,6 @@
 
 #workskin .mail.theme-dark .mail-btns { background: #2a2b2e; border-top-color: #3c4043; color: #e8eaed; }
 
-/* ---------- Email window: Auto theme (theme-auto): light, switching to dark when the reader's device is in dark mode ---------- */
-@media (prefers-color-scheme: dark) {
-  #workskin .mail.theme-auto .fake-link, #workskin .mail.theme-auto a:not(.tl) { color: #8ab4f8; }
-
-  #workskin .mail.theme-auto { border-color: #3c4043; background: #202124; color: #e8eaed; }
-
-  #workskin .mail.theme-auto .mail-header { background: #131314; color: #e8eaed; }
-
-  #workskin .mail.theme-auto .mail-header span { color: #9aa0a6; }
-
-  #workskin .mail.theme-auto .mail-field { background: #202124; color: #e8eaed; border-bottom-color: #3c4043; }
-
-  #workskin .mail.theme-auto .mail-field b { color: #9aa0a6; }
-
-  #workskin .mail.theme-auto .mail-body { background: #202124; color: #e8eaed; }
-
-  #workskin .mail.theme-auto .mail-signature { border-top-color: #3c4043; color: #9aa0a6; }
-
-  #workskin .mail.theme-auto .mail-attachment { background: #2a2b2e; border-color: #3c4043; color: #8ab4f8; }
-
-  #workskin .mail.theme-auto .mail-btns { background: #2a2b2e; border-top-color: #3c4043; color: #e8eaed; }
-}
-
 /* ---------- Email window: Icons ---------- */
 #workskin .mail .ic {
   display: inline-block;
@@ -186,20 +163,5 @@
 #workskin .mail.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
 
 #workskin .mail.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-
-/* Email window icons, auto: dark when the reader's device is in dark mode */
-@media (prefers-color-scheme: dark) {
-  #workskin .mail.theme-auto .ic.ic-star { background-image: url(https://images.squidge.org/images/2026/11/15/star-white.png); }
-
-  #workskin .mail.theme-auto .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-white.png); }
-
-  #workskin .mail.theme-auto .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-white.png); }
-
-  #workskin .mail.theme-auto .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
-
-  #workskin .mail.theme-auto .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
-
-  #workskin .mail.theme-auto .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-}
 
 /* <<<<<<<<<< MODULE: Email window (end) <<<<<<<<<< */

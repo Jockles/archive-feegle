@@ -570,99 +570,6 @@
 
 #workskin .wa.theme-dark .wa-contact-btn { border-top-color: rgba(255, 255, 255, 0.1); }
 
-
-/* ---------- WhatsApp: Auto theme (theme-auto): light, switching to dark when the reader's device is in dark mode ---------- */
-
-@media (prefers-color-scheme: dark) {
-  #workskin .wa.theme-auto { background-color: #0b141a; background-image: url(https://images.squidge.org/images/2026/11/18/whatsapp-bck-dark.png); color: #e9edef; border-color: #222d34; }
-
-  #workskin .wa.theme-auto .mob-header {
-      background: #202c33;
-    }
-
-  #workskin .wa.theme-auto .out { background: #005c4b; color: #e9edef; }
-
-  #workskin .wa.theme-auto .in { background: #202c33; color: #e9edef; }
-
-  #workskin .wa.theme-auto .time { color: #8696a0; }
-
-  #workskin .wa.theme-auto .quote { background: rgba(255, 255, 255, 0.06); color: #8696a0; }
-
-  #workskin .wa.theme-auto .mob-sys { background: #182229; color: #8696a0; }
-
-  #workskin .wa.theme-auto .wa-no { color: #8696a0; }
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  #workskin .wa.theme-auto .in.tail::before { border-color: transparent #202c33 transparent transparent; }
-
-  #workskin .wa.theme-auto .out.tail::before { border-color: transparent transparent transparent #005c4b; }
-
-  #workskin .wa.theme-auto .reacts {
-      background: #202c33;
-      color: #e9edef;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-    }
-
-  #workskin .wa.theme-auto .reacts .count { color: #8696a0; }
-
-  #workskin .wa.theme-auto .msgbar { background: #202c33; color: #8696a0; }
-
-  #workskin .wa.theme-auto .msgbar .wa-placeholder.typed { color: #e9edef; }
-
-  #workskin .wa.theme-auto .link-card { background: rgba(0, 0, 0, 0.22); }
-
-  #workskin .wa.theme-auto .wa-call { background: rgba(0, 0, 0, 0.18); }
-
-  #workskin .wa.theme-auto .wa-call .wa-call-ic { background-color: rgba(255, 255, 255, 0.08); }
-
-  #workskin .wa.theme-auto .wa-call .wa-call-length,
-  #workskin .wa.theme-auto .wa-fwd { color: #8696a0; }
-
-  #workskin .wa.theme-auto .wa-contact,
-  #workskin .wa.theme-auto .wa-contact-btn { color: #21c063; }
-
-  #workskin .wa.theme-auto .wa-contact-btn { border-top-color: rgba(255, 255, 255, 0.1); }
-
-  #workskin .wa.theme-auto .link-img.text { background: rgba(0, 0, 0, 0.2); color: #8696a0; }
-
-  #workskin .wa.theme-auto .link-desc,
-    #workskin .wa.theme-auto .link-url,
-    #workskin .wa.theme-auto .photo .img-desc { color: #8696a0; }
-
-  #workskin .wa.theme-auto .photo { background: rgba(0, 0, 0, 0.3); }
-
-  #workskin .wa.theme-auto .fake-link, #workskin .wa.theme-auto a:not(.tl) { color: #53bdeb; }
-}
-
 /* ---------- WhatsApp: Wallpapers ---------- */
 
 /* "div.mob" makes these beat a phone owner's wallpaper (pov-...), so a bg- class always shows. */
@@ -806,17 +713,6 @@
 #workskin .wa.theme-dark .ic.ic-sent { background-image: url(https://images.squidge.org/images/2026/11/15/tick-grey-dark.png); }
 #workskin .wa.theme-dark .ic.ic-delivered { background-image: url(https://images.squidge.org/images/2026/11/15/double-tick-grey-dark.png); }
 #workskin .wa.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-
-/* WhatsApp icons, auto: dark when the reader's device is in dark mode */
-@media (prefers-color-scheme: dark) {
-  #workskin .wa.theme-auto .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-white.png); }
-  #workskin .wa.theme-auto .ic.ic-paperclip { background-image: url(https://images.squidge.org/images/2026/11/15/paperclip-white.png); }
-  #workskin .wa.theme-auto .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }
-  #workskin .wa.theme-auto .link-url::before { background-image: url(https://images.squidge.org/images/2026/11/15/link-white.png); }
-  #workskin .wa.theme-auto .ic.ic-sent { background-image: url(https://images.squidge.org/images/2026/11/15/tick-grey-dark.png); }
-  #workskin .wa.theme-auto .ic.ic-delivered { background-image: url(https://images.squidge.org/images/2026/11/15/double-tick-grey-dark.png); }
-  #workskin .wa.theme-auto .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-}
 
 /* the top bar is coloured in every theme, so its icons are white */
 #workskin .wa .mob-header .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }

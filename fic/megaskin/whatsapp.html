@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 6: WhatsApp | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=9c9f7b74" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=ea7c7461" id="creator-style">
 </head>
 <body>
 <header>
@@ -102,7 +102,7 @@
 
 <h4 id="s6-1-1">6.1.1 A One-to-One Chat</h4>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <p class="mob-header">
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
@@ -232,7 +232,7 @@
 <details>
 <summary>The full HTML for this chat</summary>
 
-<pre><code>&lt;div class="mob wa theme-auto"&gt;
+<pre><code>&lt;div class="mob wa"&gt;
   &lt;p class="mob-header"&gt;
     &lt;span class="back"&gt;
       &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
@@ -363,7 +363,7 @@
 
 <h4 id="s6-1-2">6.1.2 A Group Chat</h4>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <p class="mob-header">
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
@@ -498,7 +498,7 @@
 <details>
 <summary>The full HTML for this chat</summary>
 
-<pre><code>&lt;div class="mob wa theme-auto"&gt;
+<pre><code>&lt;div class="mob wa"&gt;
   &lt;p class="mob-header"&gt;
     &lt;span class="back"&gt;
       &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
@@ -634,7 +634,7 @@
 
 <h3 id="s6-2">6.2 The Container</h3>
 
-<p>A WhatsApp chat has the same three parts as iMessage - a container, a header and a body. The only difference is the module class, <code>wa</code>, so the container is <code>&lt;div class=&quot;mob wa theme-auto&quot;&gt;</code> and everything else goes inside it. The top of the chat is the header, the middle is the background with the messages on it, and the bottom can have the message bar and the typing dots.</p>
+<p>A WhatsApp chat has the same three parts as iMessage - a container, a header and a body. The only difference is the module class, <code>wa</code>, so the container is <code>&lt;div class=&quot;mob wa&quot;&gt;</code> and everything else goes inside it. The top of the chat is the header, the middle is the background with the messages on it, and the bottom can have the message bar and the typing dots.</p>
 
 <details>
 <summary>Options: size, scrolling, and light or dark</summary>
@@ -644,7 +644,7 @@
 <ul>
   <li>The chat is the width of a phone. Add <code>wide</code> to the container to make it fill the page (see <a href="core.html#width">Phone Width or Full Width</a>).</li>
   <li>A long chat scrolls inside its box. Add <code>no-scroll</code> to the container to show the whole thing at once (see <a href="core.html#scrolling">Scrolling Long Chats</a>).</li>
-  <li><code>theme-auto</code> follows the reader's device. Swap it for <code>theme-light</code> or <code>theme-dark</code> to pick one yourself (see <a href="core.html#themes">Light, Dark and Auto Themes</a>).</li>
+  <li>It's light unless you add <code>theme-dark</code> to the container (see <a href="core.html#themes">Light and Dark Themes</a>).</li>
 </ul>
 
 </details>
@@ -653,7 +653,7 @@
 
 <p>The header goes first. Like the real app, it has a back arrow, the contact's picture, their name with a status line underneath, and the video and menu icons. It's a <code>mob-header</code> paragraph, the same as in every chat app, with each part in a span of its own:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <p class="mob-header">
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
@@ -682,7 +682,7 @@
 
 <p><strong>Leaving the picture off:</strong> if you don't want a picture, delete the <code>avatar</code> line, and the name moves up next to the back arrow:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <p class="mob-header">
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
@@ -709,7 +709,7 @@
 
 <p><strong>A character with a profile:</strong> put their profile in the circle and a name span in <code>chat-name</code>, with the name typed inside it in a <code>hide</code> span for readers with the workskin off. Then both come from the profile, they're the same in every chat, and they change to whatever your point-of-view character has them saved as (see <a href="core.html#s2-5-3-2">Their Phone</a>):</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <p class="mob-header">
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
@@ -742,7 +742,7 @@
 
 <p>For a quick chat, a single <code>mob-header</code> paragraph makes a plain bar (green in light mode, dark grey in dark mode) with just the name and status, by leaving out everything else:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <p class="mob-header">Lily<span class="hide"> - </span><span>online</span></p>
 </div>
 
@@ -765,7 +765,7 @@
 
 <p>A group uses the same header, with the group's picture and name, and the list of members on the status line:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <p class="mob-header">
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
@@ -797,7 +797,7 @@
 
 <p>Every WhatsApp chat can have its own background, picked with a class on the container next to the theme class. Here's the same chat on four different backgrounds. The first one has no background class, so it has the normal background:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <p class="mob-header">Mom<span class="hide"> - </span><span>online</span></p>
   <div class="mob-body">
     <div class="msg in">
@@ -811,7 +811,7 @@
   </div>
 </div>
 
-<div class="mob wa theme-auto bg-sage">
+<div class="mob wa bg-sage">
   <p class="mob-header">Mom<span class="hide"> - </span><span>online</span></p>
   <div class="mob-body">
     <div class="msg in">
@@ -825,7 +825,7 @@
   </div>
 </div>
 
-<div class="mob wa theme-auto bg-blush">
+<div class="mob wa bg-blush">
   <p class="mob-header">Mom<span class="hide"> - </span><span>online</span></p>
   <div class="mob-body">
     <div class="msg in">
@@ -839,7 +839,7 @@
   </div>
 </div>
 
-<div class="mob wa theme-auto bg-dusk">
+<div class="mob wa bg-dusk">
   <p class="mob-header">Mom<span class="hide"> - </span><span>online</span></p>
   <div class="mob-body">
     <div class="msg in">
@@ -855,7 +855,7 @@
 
 <p><em>The HTML for the second one - only the last class changes:</em></p>
 
-<pre><code>&lt;div class="mob wa theme-auto bg-sage"&gt;
+<pre><code>&lt;div class="mob wa bg-sage"&gt;
   &lt;p class="mob-header"&gt;Mom&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;online&lt;/span&gt;&lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;div class="msg in"&gt;
@@ -877,7 +877,7 @@
 <ul>
   <li>Plain colours: <code>bg-beige</code> (WhatsApp's colour without the doodles), <code>bg-white</code>, <code>bg-sage</code>, <code>bg-sky</code>, <code>bg-blush</code>, <code>bg-lilac</code>, <code>bg-slate</code>, <code>bg-navy</code>, <code>bg-forest</code>, <code>bg-plum</code>, <code>bg-black</code></li>
   <li>Gradients: <code>bg-sunset</code>, <code>bg-ocean</code>, <code>bg-night</code>, <code>bg-dusk</code></li>
-  <li>Your own picture: <code>bg-image1</code>. A picture has to be linked from the web, so it's set up in the CSS, and <a href="whatsapp-css.html#s7-3-3">Wallpapers</a> explains how. Once it's set up, you use it like any of the others: <code>&lt;div class=&quot;mob wa theme-auto bg-image1&quot;&gt;</code></li>
+  <li>Your own picture: <code>bg-image1</code>. A picture has to be linked from the web, so it's set up in the CSS, and <a href="whatsapp-css.html#s7-3-3">Wallpapers</a> explains how. Once it's set up, you use it like any of the others: <code>&lt;div class=&quot;mob wa bg-image1&quot;&gt;</code></li>
 </ul>
 
 <p><strong>Note:</strong> a background class overrides the light and dark theme background, so pick a light or dark one to suit the theme you're using. The bubbles, ticks and text keep their theme colours on top of it.</p>
@@ -889,7 +889,7 @@
 
 <p>For a picture you only want on one chat, you don't need to touch the CSS at all. Put a <code>wa-wall</code> paragraph with your picture tag in it as the very first thing inside the container, before the header:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <p class="wa-wall"><img src="https://images.squidge.org/images/2026/11/16/Cat1.jpg" alt=""></p>
   <p class="mob-header">Mom<span class="hide"> - </span><span>online</span></p>
   <div class="mob-body">
@@ -904,7 +904,7 @@
   </div>
 </div>
 
-<pre><code>&lt;div class="mob wa theme-auto"&gt;
+<pre><code>&lt;div class="mob wa"&gt;
   &lt;p class="wa-wall"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat1.jpg" alt=""&gt;&lt;/p&gt;
   &lt;p class="mob-header"&gt;Mom&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;online&lt;/span&gt;&lt;/p&gt;
   &lt;div class="mob-body"&gt;
@@ -930,7 +930,7 @@
 
 <p>A profile wallpaper can be a picture, too. Here's the same chat from Yuna's side, on her phone, with her own photo as the background:</p>
 
-<div class="mob wa theme-auto pov-yuna">
+<div class="mob wa pov-yuna">
   <p class="mob-header">Shane<span class="hide"> - </span><span>online</span></p>
   <div class="mob-body">
     <div class="msg out">
@@ -944,7 +944,7 @@
   </div>
 </div>
 
-<pre><code>&lt;div class="mob wa theme-auto pov-yuna"&gt;
+<pre><code>&lt;div class="mob wa pov-yuna"&gt;
   &lt;p class="mob-header"&gt;Shane&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;online&lt;/span&gt;&lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;div class="msg out"&gt;
@@ -970,7 +970,7 @@
 
 <p>To finish off a screenshot-style chat, add the message bar at the bottom of the container, <em>after</em> the <code>mob-body</code>. It has the emoji button, the "Message" placeholder, the paperclip and camera, and the round green microphone:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <p class="footer">
     <span class="msgbar">
       <span class="ic ic-emoji">&#9786;</span>
@@ -997,7 +997,7 @@
 
 <p>For a message someone is halfway through writing, add <code>typed</code> to <code>wa-placeholder</code> so the words go dark and wrap onto more lines, and swap "Message" for what they're typing. WhatsApp hides the camera while you type and turns the microphone into a send arrow, so take out the camera and put <code>&amp;#10148;</code> in the green circle instead:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <p class="footer">
     <span class="msgbar">
       <span class="ic ic-emoji">&#9786;</span>
@@ -1023,7 +1023,7 @@
 
 <p>The three dots that show someone is typing are a message with three empty spans in it, so they belong to whoever is typing. Add <code>typing-indicator</code> to a message from them. It gets the same bubble as their messages, tail and all, just shrunk to fit the dots. The hidden words say who it is for readers with the workskin off:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <p class="msg in tail typing-indicator">
       <span class="hide"><em>Lily</em> is typing...</span>
@@ -1046,7 +1046,7 @@
 
 <p>Use <code>out</code> instead for whoever owns the phone, halfway through writing something, and the dots go on the right in your own bubble (green in light mode, dark green in dark mode):</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <p class="msg out tail typing-indicator">
       <span class="hide"><em>Shane</em> is typing...</span>
@@ -1071,7 +1071,7 @@
 
 <p>In a group chat, give it the person's picture like any of their messages (see <a href="whatsapp.html#s6-6-3">Profile Pictures in Groups</a>):</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <p class="avatar colour4">HP</p>
@@ -1103,7 +1103,7 @@
 
 <p>WhatsApp bubbles hold more than one line of text - each one can have a time, ticks and a quoted reply in it. So instead of a single <code>&lt;p&gt;</code>, each message is a <code>&lt;div&gt;</code> with paragraphs inside:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg in tail">
       <p><span class="hide"><em>Lily:</em> </span>are you still up?</p>
@@ -1144,7 +1144,7 @@
 
 <p>The little pill with the date on it (white in light mode, dark grey in dark mode) uses the same <code>mob-sys</code> line as iMessage - in WhatsApp, the workskin turns it into a pill for you:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <p class="mob-sys">YESTERDAY</p>
   </div>
@@ -1156,7 +1156,7 @@
 
 <p>To show that a message has been read, add a double tick after the time and wrap it in <code>wa-read</code>:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg out tail">
       <p><span class="hide"><em>Shane:</em> </span>unfortunately</p>
@@ -1177,7 +1177,7 @@
 
 <p>For a message that hasn't been read yet, leave off <code>wa-read</code> and use <code>ic ic-sent</code> for one grey tick or <code>ic ic-delivered</code> for two. One tick means the message was sent but hasn't reached the other person's phone, two grey ticks mean it got there but hasn't been read, and two blue ticks mean it's been read. Here are all three side by side:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <p class="mob-header">Mom<span class="hide"> - </span><span>last seen today at 10:01</span></p>
   <div class="mob-body">
     <div class="msg out">
@@ -1197,7 +1197,7 @@
 
 <p><em>The HTML for the three versions:</em></p>
 
-<pre><code>&lt;div class="mob wa theme-auto"&gt;
+<pre><code>&lt;div class="mob wa"&gt;
   &lt;p class="mob-header"&gt;Mom&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;last seen today at 10:01&lt;/span&gt;&lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;div class="msg out"&gt;
@@ -1221,7 +1221,7 @@
 
 <p>To show that a message was edited, type <code>Edited</code> before the time, inside the <code>time</code> line:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg out tail">
       <p><span class="hide"><em>Shane:</em> </span>see you at 8</p>
@@ -1241,7 +1241,7 @@
 
 <p>To quote the message someone is replying to, add a paragraph with <code>quote</code> at the top of the bubble, before the reply:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg out tail">
       <p class="quote"><span class="hide">[Replying to </span><b>Lily</b><span class="hide">:</span><br>TELL ME EVERYTHING<span class="hide">]</span></p>
@@ -1264,7 +1264,7 @@
 
 <p>When someone replies to a message <em>you</em> sent, their bubble quotes your message, and WhatsApp labels it "You" in green. So the bubble is a received one (<code>in</code>), the name in the quote is <code>You</code>, and it takes the green colour class, <code>colour8</code>:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg in tail">
       <p class="quote colour8"><span class="hide">[Replying to </span><b>You</b><span class="hide">:</span><br>it's done. I'm alive<span class="hide">]</span></p>
@@ -1287,7 +1287,7 @@
 
 <p>In a group, the coloured bar and name in the quote take the colour of the person being quoted, so add their colour class to the <code>quote</code>:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg out tail">
       <p class="quote colour4"><span class="hide">[Replying to </span><b>Hayden</b><span class="hide">:</span><br>should I bring the kids?<span class="hide">]</span></p>
@@ -1310,7 +1310,7 @@
 
 <p>WhatsApp can also show the phone number of someone who isn't in your contacts at the right of their name in a quote. Put it in a span with <code>wa-no</code>, inside the <code>&lt;b&gt;</code>:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg out tail">
       <p class="quote colour1"><span class="hide">[Replying to </span><b>~ Rose<span class="hide"> </span><span class="wa-no">+353 85 123 4567</span></b><span class="hide">:</span><br>DINNER PARTY. my place, saturday at 7 🥂<span class="hide">]</span></p>
@@ -1339,7 +1339,7 @@
 
 <p>A forwarded message has a small grey "Forwarded" label at the top of the bubble. Put a <code>wa-fwd</code> paragraph first in the message, before the text:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg out tail">
       <p class="wa-fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
@@ -1359,7 +1359,7 @@
 
 <p>When someone reacts to a message, WhatsApp shows a little pill sitting on the bottom edge of the bubble. Add a <code>reacts</code> paragraph straight after the bubble, with the emoji inside:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg in tail">
       <p><span class="hide"><em>Lily:</em> </span>you'll be great. you always are</p>
@@ -1380,7 +1380,7 @@
 
 <p>When more than one person has reacted, put all of their emojis in, then the number of people in a <code>count</code> span. For a reaction under one of your own messages, add <code>out</code> so it sits on the right:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg out tail">
       <p class="quote colour4"><span class="hide">[Replying to </span><b>Hayden</b><span class="hide">:</span><br>should I bring the kids?<span class="hide">]</span></p>
@@ -1407,7 +1407,7 @@
 
 <p>Under a group message with a profile picture next to it, add <code>indent</code> so the pill lines up with the bubble:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row same">
       <div class="msg in">
@@ -1440,7 +1440,7 @@
 
 <p>A message that's only an emoji can have the emoji on a line of its own. Put it in its own paragraph above the time, and make it big with the <code>wa-big</code> class:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg out tail">
       <p class="wa-big"><span class="hide"><em>Shane:</em> </span>🙄</p>
@@ -1458,7 +1458,7 @@
 
 <p>Notices like "Rose changed this group's icon" or "You were added" use the same <code>mob-sys</code> line as the date pill:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <p class="mob-sys">Rose changed this group's icon</p>
   </div>
@@ -1472,7 +1472,7 @@
 
 <p>When someone shares a contact, it shows as a card with the contact's picture and name, the time, and a Message button along the bottom. Add <code>contact</code> to the message, and put the picture and name in a <code>wa-contact</code> paragraph, then the time, then a <code>wa-contact-btn</code> paragraph for the button:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg in tail contact">
       <p class="hide"><em>Lily:</em></p>
@@ -1511,7 +1511,7 @@
 
 <p>A call shows up in the chat as a bubble of its own, with a round icon, what kind of call it was, and how long it lasted. Add <code>call</code> to the message, and put the call in a <code>wa-call</code> paragraph:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg out tail call">
       <p class="wa-call">
@@ -1556,7 +1556,7 @@
 
 <p>For a missed call, use <code>ic-wa-call-missed</code>, which is red, and put "Missed voice call" and "Tap to call back" in place of the kind and the length. Video calls work the same way, with <code>ic-wa-video-out</code>, <code>ic-wa-video-in</code> and <code>ic-wa-video-missed</code>:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg in tail call">
       <p class="wa-call">
@@ -1628,7 +1628,7 @@
 
 <p>For one photo on its own, add <code>gallery</code> to the message and use a <code>photos one</code> box with a single <code>photo</code> inside, with the picture tag in it. A single photo isn't cropped into a square, so it keeps its own shape, whether it's tall or wide - a really tall one gets trimmed at the bottom, so it doesn't take over the chat. Don't forget the alt text.</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg in tail gallery">
       <p class="hide"><em>Lily:</em></p>
@@ -1665,7 +1665,7 @@
 
 <p>To write a message under the photo, the way WhatsApp shows a caption, add a <code>wa-caption</code> paragraph after the photo box, before the time:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg in tail gallery">
       <p class="hide"><em>Lily:</em></p>
@@ -1704,7 +1704,7 @@
 
 <p><strong>Two photos</strong> sit side by side, both tall:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg out gallery">
       <p class="hide"><em>Shane:</em></p>
@@ -1737,7 +1737,7 @@
 
 <p><strong>Three photos</strong> have one tall photo on the left, with the other two stacked on the right:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg out gallery">
       <p class="hide"><em>Ilya:</em></p>
@@ -1772,7 +1772,7 @@
 
 <p><strong>Four photos</strong> make a square grid of two rows:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row same">
       <div class="msg in gallery">
@@ -1817,7 +1817,7 @@
 
 <p>To describe a picture instead of showing it, put a span with <code>img-desc</code> inside the <code>photo</code>, with the description in square brackets. Galleries work in group messages too, with the <code>who</code> line at the top:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <div class="msg in tail gallery">
@@ -1855,7 +1855,7 @@
 
 <p>To show a link the way WhatsApp previews it, add <code>share</code> to the message and put a <code>link-card</code> inside it, above the time. The card holds a picture (<code>link-img</code>), the title (<code>link-title</code>), an optional short description (<code>link-desc</code>) and the web address (<code>link-url</code>), which gets a little link symbol in front of it automatically. The <code>hide</code> paragraph at the start holds the hidden label, as there's no message text to put it in. Don't forget the alt text on the picture:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg in share">
       <p class="hide"><em>Lily:</em></p>
@@ -1886,7 +1886,7 @@
 
 <p>To share a video link with the video actually playing in the card, put the embed code from the video site in the picture box, and add <code>video</code> to it. Keep the whole <code>src</code> link, including everything after the <code>?</code>:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg in share">
       <p class="hide"><em>Lily:</em></p>
@@ -1929,7 +1929,7 @@
 
 <p>The description is optional, so leave out the <code>link-desc</code> line if you only want a title and an address. If you don't want a picture at all, add <code>text</code> to the picture box and write a description in square brackets. In this one, Shane has also pasted the link into his message, so WhatsApp shows the address in blue above the card. Put that in a span with <code>fake-link</code>, above the card. The address in the card is just text, so you can make up any address you like there too:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg out share">
       <p class="hide"><em>Shane:</em></p>
@@ -1965,7 +1965,7 @@
 
 <p>In a group, add a <code>who</code> paragraph as the first line of a bubble to show who sent it. WhatsApp gives everyone their own name colour, so add one of <code>colour1</code> to <code>colour10</code> as well. Use the same number as the person's picture circle, so their name and picture match:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <div class="msg in tail">
@@ -1990,7 +1990,7 @@
 
 <p>For a character with a profile, add their profile name to the <code>who</code> line instead of a colour class, and their name colour comes from their profile, the same in every chat. The name itself can come from the profile too, in a name span with the name typed inside it in a <code>hide</code> span, or you can just type it (see <a href="core.html#character-profiles">Character Profiles</a>):</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <div class="msg in tail">
@@ -2031,7 +2031,7 @@
 
 <p>In a group, anyone who isn't saved in your contacts shows up as a phone number, or as the nickname they've given themselves, which starts with a <code>~</code>. WhatsApp puts the number at the right-hand end of the name line. To do that, put a <code>wa-no</code> span inside the <code>who</code> paragraph:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <div class="msg in tail">
@@ -2055,7 +2055,7 @@
 
 <p>In a group, the first message in a run from one person has their round profile picture next to it. To add one, wrap the message in a <code>row</code> and put an <code>avatar</code> before the bubble. With no picture, <code>avatar</code> shows the person's initials on a grey circle. To give the circle a colour, add one of <code>colour1</code> to <code>colour10</code>, like <code>avatar colour4</code>. The circle can hold initials, an uploaded picture or a picture from a profile, and there's an example of each below. First, initials:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <p class="avatar colour4">HP</p>
@@ -2079,7 +2079,7 @@
 
 <p>For the next messages from the same person, WhatsApp doesn't repeat the picture, but they stay lined up with the first one. Use <code>row cont</code> and leave the <code>avatar</code> out. There's no <code>who</code> line on these, so they need the hidden label:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row same">
       <div class="msg in">
@@ -2099,7 +2099,7 @@
 
 <p>To use a real picture instead of initials, put the picture tag inside a <code>pfp</code> span, inside the <code>avatar</code> paragraph. The picture is hosted somewhere else, and its alt text describes it. The same thing works for the picture in the header:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <p class="avatar colour1">
@@ -2127,7 +2127,7 @@
 
 <p>If the same person turns up again and again, or in other apps too, use their profile, so you don't have to add the picture every time. Put an empty <code>pfp</code> span with their profile name in the <code>avatar</code>, and add the profile name to the <code>who</code> line for their name colour, with no colour classes needed (see <a href="core.html#profiles">Character Appearances and Profiles</a>):</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <p class="avatar">
@@ -2168,7 +2168,7 @@
 
 <p>Profiles are optional, and in a big group where most people only say a line or two, it's quicker to skip them. For each person, put their picture tag in the <code>avatar</code> and type their name in the <code>who</code> line, with the same colour class on both so the name matches the circle. Every time they start a new run of messages, copy the whole <code>avatar</code> paragraph and <code>who</code> line in again, and use <code>row cont</code> for the messages straight after it, the same as above:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <p class="avatar colour6">
@@ -2260,14 +2260,14 @@
 
 <p>You don't need a whole chat. Any part works by itself inside its container. Here's one message in a small box, using <code>loose</code>:</p>
 
-<div class="mob wa loose theme-auto">
+<div class="mob wa loose">
   <div class="msg in tail">
     <p><span class="hide"><em>Lily:</em> </span>are you still up?</p>
     <p class="time">23:41</p>
   </div>
 </div>
 
-<pre><code>&lt;div class="mob wa loose theme-auto"&gt;
+<pre><code>&lt;div class="mob wa loose"&gt;
   &lt;div class="msg in tail"&gt;
     &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt; &lt;/span&gt;are you still up?&lt;/p&gt;
     &lt;p class="time"&gt;23:41&lt;/p&gt;

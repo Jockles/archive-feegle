@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 4: iMessage | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=9c9f7b74" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=ea7c7461" id="creator-style">
 </head>
 <body>
 <header>
@@ -84,7 +84,7 @@
 
 <h4 id="s4-1-1">4.1.1 A One-to-One Chat</h4>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="mob-header">Ilya<span class="hide"> - </span><span>iMessage</span></p>
   <div class="mob-body">
     <p class="mob-sys">Today 11:48 PM</p>
@@ -131,7 +131,7 @@
 <details>
 <summary>The full HTML for this chat</summary>
 
-<pre><code>&lt;div class="mob imsg theme-auto"&gt;
+<pre><code>&lt;div class="mob imsg"&gt;
   &lt;p class="mob-header"&gt;Ilya&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage&lt;/span&gt;&lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;p class="mob-sys"&gt;Today 11:48 PM&lt;/p&gt;
@@ -179,7 +179,7 @@
 
 <h4 id="s4-1-2">4.1.2 A Group Chat</h4>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="mob-header">gays and europeans (and hayden)<span class="hide"> - </span><span>iMessage group</span></p>
   <div class="mob-body">
     <p class="mob-sys">Today 6:12 AM</p>
@@ -229,7 +229,7 @@
 <details>
 <summary>The full HTML for this chat</summary>
 
-<pre><code>&lt;div class="mob imsg theme-auto"&gt;
+<pre><code>&lt;div class="mob imsg"&gt;
   &lt;p class="mob-header"&gt;gays and europeans (and hayden)&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage group&lt;/span&gt;&lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;p class="mob-sys"&gt;Today 6:12 AM&lt;/p&gt;
@@ -282,14 +282,14 @@
 
 <p>Every iMessage chat sits inside one box, called the container. It has a top bar with the contact's name, and then <code>mob-body</code>, which holds all of the messages. This is the smallest chat you can make:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="mob-header">Ilya</p>
   <div class="mob-body">
     <p class="msg in">are you awake</p>
   </div>
 </div>
 
-<pre><code>&lt;div class="mob imsg theme-auto"&gt;
+<pre><code>&lt;div class="mob imsg"&gt;
   &lt;p class="mob-header"&gt;Ilya&lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;p class="msg in"&gt;are you awake&lt;/p&gt;
@@ -306,18 +306,17 @@
 <ul>
   <li>The chat is the width of a phone. Add <code>wide</code> to the container to make it fill the page (see <a href="core.html#width">Phone Width or Full Width</a>).</li>
   <li>A long chat scrolls inside its box. Add <code>no-scroll</code> to the container to show the whole thing at once (see <a href="core.html#scrolling">Scrolling Long Chats</a>).</li>
-  <li><code>theme-auto</code> follows the reader's device - a white chat in light mode, a black one in dark mode. Swap it for <code>theme-light</code> or <code>theme-dark</code> to pick one yourself (see <a href="core.html#themes">Light, Dark and Auto Themes</a>).</li>
+  <li>It's light unless you add <code>theme-dark</code> to the container (see <a href="core.html#themes">Light and Dark Themes</a>).</li>
 </ul>
 
 </details>
 
 <details>
-<summary>How it works: the three classes on the container</summary>
+<summary>How it works: the two classes on the container</summary>
 
 <ul>
   <li><code>mob</code> - makes the box: the phone shape, the rounded corners and the scrolling. Every chat app in the skin uses it.</li>
   <li><code>imsg</code> - says this box is iMessage, so the bubbles inside it are grey and blue and the right shape.</li>
-  <li><code>theme-auto</code> - picks light or dark.</li>
 </ul>
 
 <p>Real messages also get a hidden name label for readers with the workskin off, which is covered in <a href="imessage.html#s4-3-1">Simple Messages</a>.</p>
@@ -330,7 +329,7 @@
 
 <p>The top bar is <code>mob-header</code>, with the contact's name in it:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="mob-header">Ilya</p>
 </div>
 
@@ -341,7 +340,7 @@
 
 <p>A <code>&lt;span&gt;</code> after the name adds a smaller grey line under it, like "iMessage" or "Mobile":</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="mob-header">Ilya<span class="hide"> - </span><span>iMessage</span></p>
 </div>
 
@@ -372,7 +371,7 @@
 
 <p>To finish off the screen with the "iMessage" box along the bottom, add a <code>footer</code> paragraph after the <code>mob-body</code>, still inside the chat. Keep it all on one line:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
     <span class="msgbar">iMessage<span class="hide"> </span><span class="mic ic ic-mic">&#127908;</span></span>
@@ -389,7 +388,7 @@
 
 <p>For a message someone is halfway through writing, add <code>typed</code> to the box so the words go black, swap "iMessage" for what they're typing, and swap the microphone for the blue send arrow, <code>imsg-send</code>. Long messages wrap onto more lines, the same as on the phone:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
     <span class="msgbar typed">ok so about last night, I think we need to talk about what happened before your mum<span class="hide"> </span><span class="imsg-send ic ic-imsg-send">&#8593;</span></span>
@@ -421,7 +420,7 @@
 
 <p>The three dots that show someone is typing are a message bubble with three empty spans in it, so they belong to whoever is typing. Add <code>typing-indicator</code> to a message with <code>in</code> for someone else:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="msg in typing-indicator">
       <span class="hide"><em>Ilya</em> is typing...</span>
@@ -444,7 +443,7 @@
 
 <p>Or <code>out</code> for whoever owns the phone, halfway through writing something - the dots go on the right, in a blue bubble:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="msg out typing-indicator">
       <span class="hide"><em>Shane</em> is typing...</span>
@@ -464,7 +463,7 @@
 
 <p>In a group chat, put their name above it, the same as their messages:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="who">Hayden</p>
     <p class="msg in typing-indicator">
@@ -499,7 +498,7 @@
 
 <p>Each message is a paragraph with the class <code>msg</code>, plus one more class that says who sent it. <code>in</code> is a message from the other person, which shows as a grey bubble on the left, and <code>out</code> is a message from your point-of-view character, which shows as a blue bubble on the right. Give every message its own <code>&lt;p&gt;</code>, one after another, inside <code>mob-body</code>:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="msg in"><span class="hide"><em>Ilya:</em> </span>are you awake</p>
     <p class="msg out"><span class="hide"><em>Shane:</em> </span>no</p>
@@ -531,7 +530,7 @@
 
 <p>For a centred line with the time or date, use <code>mob-sys</code>:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="mob-sys">Today 11:48 PM</p>
   </div>
@@ -544,7 +543,7 @@
 
 <p>It works for anything that isn't a message - a timestamp, "Yesterday", or a note partway through the chat, like when someone joins the group:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="mob-sys">Ilya added Wyatt to the conversation</p>
   </div>
@@ -558,7 +557,7 @@
 
 <p>When someone reacts to a message, iMessage shows a tapback - a little bubble on the top corner of the message, with a tail of two dots. Make the message a <code>div</code> instead of a paragraph, put a <code>reacts</code> line first with the emoji in it, and then the message text in a paragraph of its own:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <div class="msg out">
       <p class="reacts"><span class="hide">[Ilya reacted </span>👎<span class="hide">]</span></p>
@@ -577,7 +576,7 @@
 
 <p><code>reacts</code> on its own is grey, for someone else's reaction, and <code>reacts me</code> is blue, for your point-of-view character's:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <div class="msg in">
       <p class="reacts me"><span class="hide">[Shane reacted </span>😂<span class="hide">]</span></p>
@@ -606,7 +605,7 @@
 
 <p>When more than one person reacts to the same message, iMessage stacks the tapbacks on the corner, overlapping, with the first one at the front. Put the <code>reacts</code> lines one after another at the top of the message. The first one gets the tail, and each one after it tucks in behind, a bit further along the bubble:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="who">Scott<span class="hide">:</span></p>
     <div class="msg in">
@@ -671,7 +670,7 @@
 
 <p>iMessage shows a little status line under your last message. Add it with <code>status</code>, straight after the message it belongs to, and write "Delivered", "Read 11:52 PM" or whatever you like:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="msg out"><span class="hide"><em>Shane:</em> </span>call me?</p>
     <p class="status">Read 11:52 PM</p>
@@ -685,7 +684,7 @@
 
 <p>iMessage puts a small blue "Edited" under a message that's been edited. Add it with <code>edited</code>, straight after the message, just like the status line:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="msg out"><span class="hide"><em>Shane:</em> </span>see you at 7</p>
     <p class="edited">Edited</p>
@@ -700,7 +699,7 @@
 
 <p>For a message from the other person, use <code>imsg-edited-in</code> instead, so it sits on the left:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="msg in"><span class="hide"><em>Ilya:</em> </span>see you at 8</p>
     <p class="imsg-edited-in">Edited</p>
@@ -716,7 +715,7 @@
 
 <p>When your point-of-view character's message goes as a normal text instead of an iMessage, it turns green - like Shane's, because the signal in the rink is too bad for iMessage. The same thing happens when they're messaging someone without an iPhone. Add <code>sms</code> to an <code>out</code> message to make it green:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="msg out sms"><span class="hide"><em>Shane:</em> </span>can't check, the signal in this rink is terrible</p>
     <p class="msg out sms"><span class="hide"><em>Shane:</em> </span>these are going as texts. it's like 2009 in here</p>
@@ -732,7 +731,7 @@
 
 <p>A picture is built the same way in every chat app. Add <code>gallery</code> to the message, then put a <code>photos one</code> line inside it, with one <code>photo</code> holding the picture tag. The corners are rounded for you. The picture has to be hosted somewhere else (see <a href="core.html#s2-6-1">Pictures and Alt Text</a>), and your link goes in <code>src</code>, with your description in <code>alt</code>:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <div class="msg in gallery">
       <p class="hide"><em>Ilya:</em></p>
@@ -755,7 +754,7 @@
 
 <p>If you'd rather describe the picture than show it, put an <code>img-desc</code> span in the <code>photo</code> instead, with the description in square brackets:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <div class="msg in gallery">
       <p class="hide"><em>Ilya:</em></p>
@@ -800,7 +799,7 @@
 
 <p>Write the name straight into the header. That's all a one-off contact needs:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="mob-header">Ilya</p>
 </div>
 
@@ -811,7 +810,7 @@
 
 <p>Put a name span in its place, with the name typed inside it in a <code>hide</code> span for readers with the workskin off. The name then comes from the character's profile, so it's the same in every chat, and it changes to whatever your point-of-view character has them saved as (see <a href="core.html#s2-5-3-2">Their Phone</a>):</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="mob-header">
     <span class="name pfp-ilya"><span class="hide">Ilya</span></span><span class="hide"> - </span>
     <span>iMessage</span>
@@ -829,7 +828,7 @@
 
 <p>In a group, put a <code>who</code> line above a message to show who sent it. Your own messages don't get one, the same as on a real phone, so they keep the hidden label instead:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="who">Hayden<span class="hide">:</span></p>
     <p class="msg in">day two of camp. who's awake</p>
@@ -850,7 +849,7 @@
 
 <p>For someone who only turns up briefly, type their name in the <code>who</code> line, like Hayden and Scott above. For a character with a profile, put a name span in the <code>who</code> line instead, with their name typed inside it in a <code>hide</code> span, and the name comes from their profile:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="who">
       <span class="name pfp-ilya"><span class="hide">Ilya</span></span><span class="hide">:</span>
@@ -879,25 +878,25 @@
 
 <p>You don't need a whole chat. Any part works by itself inside its container. Here's a message bar with a half-typed message, and one bubble in a small box, using <code>loose</code>:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
     <span class="msgbar typed">I miss<span class="hide"> </span><span class="mic ic ic-mic">&#127908;</span></span>
   </p>
 </div>
 
-<pre><code>&lt;div class="mob imsg theme-auto"&gt;
+<pre><code>&lt;div class="mob imsg"&gt;
   &lt;p class="footer"&gt;
     &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="msgbar typed"&gt;I miss&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="mic ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<div class="mob imsg loose theme-auto">
+<div class="mob imsg loose">
   <p class="msg in"><span class="hide"><em>Ilya:</em> </span>are you awake</p>
 </div>
 
-<pre><code>&lt;div class="mob imsg loose theme-auto"&gt;
+<pre><code>&lt;div class="mob imsg loose"&gt;
   &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;are you awake&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 

@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 7: WhatsApp CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=9c9f7b74" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=ea7c7461" id="creator-style">
 </head>
 <body>
 <header>
@@ -84,7 +84,7 @@
       <li><a href="#s7-7-2">7.7.2 Group Messages With Pictures</a></li>
     </ul>
   </li>
-  <li><a href="#s7-8">7.8 Dark and Auto Themes</a></li>
+  <li><a href="#s7-8">7.8 Dark Theme</a></li>
   <li><a href="#s7-9">7.9 Taking Parts Out</a></li>
 </ul>
 
@@ -98,7 +98,7 @@
 
 <h3 id="s7-2">7.2 How the Module is Laid Out</h3>
 
-<p>It's in the same order as every module - the main rules, then Links, Dark theme and Auto theme - with one extra section on the end: <strong>Wallpapers</strong>. They come last on purpose. When two rules are equally specific, the one further down wins, so a wallpaper beats the background that the dark and auto themes set. That's how a chat can be <code>theme-auto</code> and still keep its blush pink wallpaper in dark mode. After the wallpapers come the Icons, which don't touch the background, so they can sit after them.</p>
+<p>It's in the same order as every module - the main rules, then Links and Dark theme - with one extra section on the end: <strong>Wallpapers</strong>. They come last on purpose. When two rules are equally specific, the one further down wins, so a wallpaper beats the background that the dark theme sets. That's how a chat can be <code>theme-dark</code> and still keep its blush pink wallpaper. After the wallpapers come the Icons, which don't touch the background, so they can sit after them.</p>
 
 <h3 id="s7-3">7.3 The Container</h3>
 
@@ -206,7 +206,7 @@
   <li>Upload your picture somewhere that gives you a direct link to it - one that ends in <code>.jpg</code> or <code>.png</code>. (See <a href="core.html#s2-6-1">Pictures and Alt Text</a> for where.)</li>
   <li>Put your link in place of <code>https://example.com/my-wallpaper.jpg</code>, keeping the brackets.</li>
   <li>Change <code>#1c1c1c</code> to a colour close to your picture. It shows while the picture loads, or if the link ever breaks.</li>
-  <li>Use it like any other wallpaper: <code>&lt;div class=&quot;mob wa theme-auto bg-image1&quot;&gt;</code></li>
+  <li>Use it like any other wallpaper: <code>&lt;div class=&quot;mob wa bg-image1&quot;&gt;</code></li>
 </ol>
 
 <p><code>background-size: cover</code> stretches the picture to fill the chat without squashing it, cropping whatever doesn't fit, and <code>center</code> keeps the middle of it in view. For a second picture, copy the whole rule and call it <code>bg-image2</code>.</p>
@@ -216,7 +216,7 @@
 <details>
 <summary>Options: picking a theme to go with a wallpaper</summary>
 
-<p>A wallpaper changes the background, but not the bubbles. A dark wallpaper with light bubbles, or a pale one with dark bubbles, can look odd, so match them up: <code>theme-light</code> with the pale wallpapers, <code>theme-dark</code> with <code>slate</code>, <code>navy</code>, <code>forest</code>, <code>plum</code>, <code>black</code>, <code>night</code> and <code>dusk</code>. <code>theme-auto</code> works with anything in the middle.</p>
+<p>A wallpaper changes the background, but not the bubbles. A dark wallpaper with light bubbles, or a pale one with dark bubbles, can look odd, so match them up: <code>theme-light</code> with the pale wallpapers, <code>theme-dark</code> with <code>slate</code>, <code>navy</code>, <code>forest</code>, <code>plum</code>, <code>black</code>, <code>night</code> and <code>dusk</code>.</p>
 
 </details>
 
@@ -847,9 +847,9 @@
 
 <p><code>float: right</code> sends the phone number to the far right of the name line, and the name stays on the left.</p>
 
-<h3 id="s7-8">7.8 Dark and Auto Themes</h3>
+<h3 id="s7-8">7.8 Dark Theme</h3>
 
-<p>The dark theme swaps the wallpaper for WhatsApp's dark version (with its near-black underneath), the bubbles for dark grey and dark green, and every bit of grey text for a lighter grey. It also has the lighter set of name colours, and the tails again in the new bubble colours. As in iMessage, the auto theme is the same rules again, so change a dark colour in both places.</p>
+<p>The dark theme swaps the wallpaper for WhatsApp's dark version (with its near-black underneath), the bubbles for dark grey and dark green, and every bit of grey text for a lighter grey. It also has the lighter set of name colours, and the tails again in the new bubble colours.</p>
 
 <pre><code>#workskin .wa.theme-dark { background-color: #0b141a; background-image: url(https://images.squidge.org/images/2026/11/18/whatsapp-bck-dark.png); color: #e9edef; border-color: #222d34; }
 
@@ -863,7 +863,7 @@
 
 <h3 id="s7-9">7.9 Taking Parts Out</h3>
 
-<p>WhatsApp is a long module, so it's worth trimming if you only use a few parts. These come out cleanly - search for the class names and delete every rule with them in, including in the dark and auto blocks:</p>
+<p>WhatsApp is a long module, so it's worth trimming if you only use a few parts. These come out cleanly - search for the class names and delete every rule with them in, including in the dark block:</p>
 
 <ul>
   <li><strong>Header with a picture and icons:</strong> the <code>mob-header</code> rules with <code>back</code>, <code>chat-name</code> or <code>btns</code> in them. Keep <code>avatar</code> if you use pictures beside messages.</li>

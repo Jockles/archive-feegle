@@ -2,7 +2,7 @@
 
 /* ---------- CORE: needed by every module ---------- */
 
-/* ---------- THEMES: AUTO / LIGHT / DARK ---------- */
+/* ---------- THEMES: LIGHT / DARK ---------- */
 
 /* ---------- The box every chat sits in, and its parts ---------- */
 
@@ -160,10 +160,6 @@
 }
 
 #workskin .theme-dark .cursor { background-image: url(https://images.squidge.org/images/2026/11/17/cursor-flash.gif); }
-
-@media (prefers-color-scheme: dark) {
-  #workskin .theme-auto .cursor { background-image: url(https://images.squidge.org/images/2026/11/17/cursor-flash.gif); }
-}
 
 /* ---------- The row of buttons under a post ---------- */
 
@@ -715,72 +711,6 @@
 
 /* Discord's dark grey would hide the colour2 circle, so it is a little lighter there */
 #workskin .dc.theme-dark .avatar.colour2 { background-color: #5c5c60; }
-
-/* names in the auto theme: the dark shades when the reader's device is in dark mode */
-@media (prefers-color-scheme: dark) {
-  #workskin .wa.theme-auto .who.colour1,
-  #workskin .wa.theme-auto .quote.colour1 b,
-  #workskin .dc.theme-auto .colour1 { color: #f0a25c; }
-
-  #workskin .wa.theme-auto .quote.colour1 { border-left-color: #f0a25c; }
-
-  #workskin .wa.theme-auto .who.colour2,
-  #workskin .wa.theme-auto .quote.colour2 b,
-  #workskin .dc.theme-auto .colour2 { color: #aeb3b8; }
-
-  #workskin .wa.theme-auto .quote.colour2 { border-left-color: #aeb3b8; }
-
-  #workskin .wa.theme-auto .who.colour3,
-  #workskin .wa.theme-auto .quote.colour3 b,
-  #workskin .dc.theme-auto .colour3 { color: #ff7aa2; }
-
-  #workskin .wa.theme-auto .quote.colour3 { border-left-color: #ff7aa2; }
-
-  #workskin .wa.theme-auto .who.colour4,
-  #workskin .wa.theme-auto .quote.colour4 b,
-  #workskin .dc.theme-auto .colour4 { color: #06cf9c; }
-
-  #workskin .wa.theme-auto .quote.colour4 { border-left-color: #06cf9c; }
-
-  #workskin .wa.theme-auto .who.colour5,
-  #workskin .wa.theme-auto .quote.colour5 b,
-  #workskin .dc.theme-auto .colour5 { color: #6fa3ff; }
-
-  #workskin .wa.theme-auto .quote.colour5 { border-left-color: #6fa3ff; }
-
-  #workskin .wa.theme-auto .who.colour6,
-  #workskin .wa.theme-auto .quote.colour6 b,
-  #workskin .dc.theme-auto .colour6 { color: #c4a3ff; }
-
-  #workskin .wa.theme-auto .quote.colour6 { border-left-color: #c4a3ff; }
-
-  #workskin .wa.theme-auto .who.colour7,
-  #workskin .wa.theme-auto .quote.colour7 b,
-  #workskin .dc.theme-auto .colour7 { color: #ff7b72; }
-
-  #workskin .wa.theme-auto .quote.colour7 { border-left-color: #ff7b72; }
-
-  #workskin .wa.theme-auto .who.colour8,
-  #workskin .wa.theme-auto .quote.colour8 b,
-  #workskin .dc.theme-auto .colour8 { color: #8fd16a; }
-
-  #workskin .wa.theme-auto .quote.colour8 { border-left-color: #8fd16a; }
-
-  #workskin .wa.theme-auto .who.colour9,
-  #workskin .wa.theme-auto .quote.colour9 b,
-  #workskin .dc.theme-auto .colour9 { color: #e6c35c; }
-
-  #workskin .wa.theme-auto .quote.colour9 { border-left-color: #e6c35c; }
-
-  #workskin .wa.theme-auto .who.colour10,
-  #workskin .wa.theme-auto .quote.colour10 b,
-  #workskin .dc.theme-auto .colour10 { color: #53bdeb; }
-
-  #workskin .wa.theme-auto .quote.colour10 { border-left-color: #53bdeb; }
-
-  /* Discord's dark grey would hide the colour2 circle, so it is a little lighter there */
-  #workskin .dc.theme-auto .avatar.colour2 { background-color: #5c5c60; }
-}
 
 /* ---- typing dots: a message from whoever is typing, ending in three empty spans. The same in every chat app:
    <p class="msg in typing-indicator"><span class="hide"><em>Rose</em> is typing...</span><span></span><span></span><span></span></p> */
