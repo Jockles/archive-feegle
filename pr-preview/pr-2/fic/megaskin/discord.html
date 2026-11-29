@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=9c9f7b74" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=ea7c7461" id="creator-style">
 </head>
 <body>
 <header>
@@ -116,7 +116,7 @@
 
 <h4 id="s18-1-1">18.1.1 A Server Channel</h4>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <p class="mob-header hashtag"><span class="hide"># </span><span class="chat-name">general</span><span class="hide"> - </span><span>for general conversation (keep it clean!)</span></p>
   <div class="mob-body">
     <div class="row">
@@ -249,7 +249,7 @@
 <details>
 <summary>The full HTML for this chat</summary>
 
-<pre><code>&lt;div class="mob dc theme-auto"&gt;
+<pre><code>&lt;div class="mob dc"&gt;
   &lt;p class="mob-header hashtag"&gt;&lt;span class="hide"&gt;# &lt;/span&gt;&lt;span class="chat-name"&gt;general&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;for general conversation (keep it clean!)&lt;/span&gt;&lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;div class="row"&gt;
@@ -384,7 +384,7 @@
 <h4 id="s18-1-2">18.1.2 A Direct Message</h4>
 
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <p class="mob-header at-symbol"><span class="hide">@ </span><span class="chat-name">DropSomeKnowledge</span></p>
   <div class="mob-body">
     <div class="row">
@@ -408,7 +408,7 @@
 <details>
 <summary>The full HTML for this chat</summary>
 
-<pre><code>&lt;div class="mob dc theme-auto"&gt;
+<pre><code>&lt;div class="mob dc"&gt;
   &lt;p class="mob-header at-symbol"&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;&lt;span class="chat-name"&gt;DropSomeKnowledge&lt;/span&gt;&lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;div class="row"&gt;
@@ -435,18 +435,18 @@
 
 <p>The first step is a container for the Discord window:</p>
 
-<div class="mob dc theme-auto"></div>
-<div class="mob dc theme-auto"></div>
+<div class="mob dc"></div>
+<div class="mob dc"></div>
 
-<pre><code>&lt;div class="mob dc theme-auto"&gt;&lt;/div&gt;
-&lt;div class="mob dc theme-auto"&gt;&lt;/div&gt;</code></pre>
+<pre><code>&lt;div class="mob dc"&gt;&lt;/div&gt;
+&lt;div class="mob dc"&gt;&lt;/div&gt;</code></pre>
 
-<p><code>dc</code> is the module class for Discord, and <code>theme-auto</code> shows it in Discord's dark or light mode to match the reader. Everything else in this chapter goes inside this container.</p>
+<p><code>dc</code> is the module class for Discord. Everything else in this chapter goes inside this container.</p>
 
 <details>
 <summary>Options: light or dark</summary>
 
-<p>Swap <code>theme-auto</code> for <code>theme-light</code> or <code>theme-dark</code> to pick one yourself (see <a href="core.html#themes">Light, Dark and Auto Themes</a>).</p>
+<p>Add <code>theme-dark</code> for Discord's dark mode (see <a href="core.html#themes">Light and Dark Themes</a>).</p>
 
 </details>
 
@@ -463,7 +463,7 @@
 
 <p>For a channel header, use this:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <p class="mob-header hashtag"><span class="hide"># </span><span class="chat-name">general</span><span class="hide"> - </span><span>for general conversation (keep it clean!)</span></p>
 </div>
 
@@ -492,7 +492,7 @@
 
 <p>For a DM, use <code>at-symbol</code> on the channel header, with the person's name, and put their name in the chat box too, like the direct message at the top of the chapter:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <p class="mob-header at-symbol"><span class="hide">@ </span><span class="chat-name">DropSomeKnowledge</span></p>
 </div>
 
@@ -501,7 +501,7 @@
 <details>
 <summary>Options: a DM on one character's account</summary>
 
-<p>If the DM is on one character's account, add <code>pov-</code> and their profile name to the container, like <code>&lt;div class=&quot;mob dc theme-auto pov-shane&quot;&gt;</code>, and anyone with a profile shows up under whatever nickname Shane has given them. Their pictures stay the same - Discord doesn't let you change someone else's (see <a href="core.html#s2-5-3-2">Their Phone</a>).</p>
+<p>If the DM is on one character's account, add <code>pov-</code> and their profile name to the container, like <code>&lt;div class=&quot;mob dc pov-shane&quot;&gt;</code>, and anyone with a profile shows up under whatever nickname Shane has given them. Their pictures stay the same - Discord doesn't let you change someone else's (see <a href="core.html#s2-5-3-2">Their Phone</a>).</p>
 
 </details>
 
@@ -511,7 +511,7 @@
 
 <p>For the "Message #general" box at the bottom of the window, use this, with your own channel name in place of the text. It goes after all of the messages:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
     <span class="msgbar">Message #general</span>
@@ -529,7 +529,7 @@
 
 <p>To show that one or more people are typing, add this <em>after</em> the chat box:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <p class="dc-typing typing-indicator"><span></span><span></span><span></span><b>SwankyUsername</b> and <b>DropSomeKnowledge</b> are typing...</p>
 </div>
 
@@ -544,7 +544,7 @@
 <details>
 <summary>Options: showing the whole conversation</summary>
 
-<p>If you'd rather show the whole conversation at once, add <code>no-scroll</code> to the container: <code>&lt;div class=&quot;mob dc theme-auto no-scroll&quot;&gt;</code>. The window then grows as tall as it needs to. That's worth doing for a short burst of messages in the middle of a scene, so nobody misses a message tucked away in a scroll box (see <a href="core.html#scrolling">Scrolling Long Chats</a>).</p>
+<p>If you'd rather show the whole conversation at once, add <code>no-scroll</code> to the container: <code>&lt;div class=&quot;mob dc no-scroll&quot;&gt;</code>. The window then grows as tall as it needs to. That's worth doing for a short burst of messages in the middle of a scene, so nobody misses a message tucked away in a scroll box (see <a href="core.html#scrolling">Scrolling Long Chats</a>).</p>
 
 </details>
 
@@ -561,7 +561,7 @@
 
 <p>A Discord message needs four things: a profile picture, a name, a timestamp and the message itself. They all go inside a <code>row</code>, the same as a group chat in the other apps:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour1"></span>
@@ -591,7 +591,7 @@
 
 <p>The message itself goes in <code>msg in</code>. Discord doesn't draw bubbles, so it's just text, but it's built the same as the other apps. To write a message over several lines, give each line its own <code>msg in</code>, with the name again in a <code>hide</code> span for readers without the workskin:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour1"></span>
@@ -615,7 +615,7 @@
 
 <p>To reply to a message, add a <code>reply</code> line and a <code>quote</code> line at the start of the <code>row</code>, <em>before</em> the picture and name:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <p class="reply"><span class="avatar colour1"></span><span class="hide">Replying to </span><b class="colour1">SwankyUsername</b><span class="hide">:</span></p>
@@ -650,7 +650,7 @@
 
 <p>For the little "(edited)" tag at the end of a message, add an <code>edited</code> span inside the <code>msg</code>:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour1"></span>
@@ -670,7 +670,7 @@
 
 <p>Reactions go on a line of their own under the message, a <code>reacts</code> paragraph. Put each one in a span with <code>dc-reaction</code>, with the emoji first and the count in <code>count</code>:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <p class="reacts"><span class="hide">[Reactions: </span><span class="dc-reaction">😡 <span class="count">12</span></span> <span class="dc-reaction me">😂 <span class="count">14</span></span><span class="hide">]</span></p>
@@ -700,7 +700,7 @@
 
 <p>To hide a word until the reader clicks it, wrap it in <code>dc-spoiler-text</code>:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour6"></span>
@@ -720,7 +720,7 @@
 
 <p>For an @mention, wrap it in a span with <code>dc-mention</code>, inside the <code>msg</code>:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour1"></span>
@@ -741,7 +741,7 @@
 
 <p>If you want it to look like your point-of-view character is the one being mentioned, add the class <code>me</code>. The message is then highlighted with a gold bar down the side:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour6"></span>
@@ -764,7 +764,7 @@
 
 <p>You can mention a role too, like @losers, with <code>dc-role-mention</code>:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour1"></span>
@@ -786,7 +786,7 @@
 
 <p>To make it look like a character has quoted someone, or sent some code, use these:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour1"></span>
@@ -808,7 +808,7 @@
 
 <p>To show time passing, add a date divider between the rows. It's a <code>mob-sys</code> line, the same as the date lines in the other chat apps:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <p class="mob-sys">October 2, 2022</p>
   </div>
@@ -821,7 +821,7 @@
 
 <p>To split old messages from new ones, add a red line with a NEW tag:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <p class="mob-sys dc-new"><span class="dc-new-tag">New</span></p>
   </div>
@@ -836,7 +836,7 @@
 
 <p>If the date has changed and there are new messages, you can use both in one line:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <p class="mob-sys dc-new"><span>October 3, 2022</span><span class="hide"> - </span><span class="dc-new-tag">New</span></p>
   </div>
@@ -850,7 +850,7 @@
 
 <p>To show that someone has joined the server, add a <code>mob-sys</code> line with <code>dc-new-user</code> between the rows:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <p class="mob-sys dc-new-user">Welcome, <b class="colour4">BugsPunny</b>. We hope you brought pizza. <span class="hide">(</span><span class="time">Yesterday at 6:12 AM</span><span class="hide">)</span></p>
   </div>
@@ -862,7 +862,7 @@
 
 <p>To give a user the BOT tag, add an empty span with the class <code>dc-bot</code> after their name in the <code>who</code> line:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour4"></span>
@@ -884,7 +884,7 @@
 
 <p>To send a picture, put a <code>photos one</code> line in a message, with one <code>photo</code> inside it holding the image tag, the same as in every chat app. The web address of the image goes in <code>src</code>. Always fill in the <code>alt</code> text, so anyone using a screen reader knows what's in the picture:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour1"></span>
@@ -923,7 +923,7 @@
 
 <p>You can hide an image the same way. Add <code>dc-spoiler</code> to the <code>photo</code>, and the word SPOILER is added on top for you:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour6"></span>
@@ -953,7 +953,7 @@
 
 <p>For the preview box Discord makes when someone posts a link, add a <code>link-card</code> after the line with the link in it. The small lines are <code>link-desc</code> and the title is <code>link-title</code>:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour6"></span>
@@ -998,7 +998,7 @@
 
 <p>Add the same one of <code>colour1</code> to <code>colour10</code> to the <code>avatar</code> and to the <code>who</code> line. It colours the circle and the name. Discord doesn't put initials in the circle, so leave the <code>avatar</code> empty for a plain coloured circle:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour1"></span>
@@ -1037,7 +1037,7 @@
 
 <p>For an uploaded picture, put the picture tag in a <code>pfp</code> span inside the <code>avatar</code>, with alt text. Add a colour class to the <code>who</code> line for the name colour:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar">
@@ -1067,7 +1067,7 @@
 
 <p>Replies show a little picture too, so copy the same <code>avatar</code> into the start of the <code>reply</code> line. marlavender's picture is a wide one, so it has <code>class=&quot;landscape&quot;</code>:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar">
@@ -1115,7 +1115,7 @@
 
 <p>To use a character's profile, put their profile in the <code>avatar</code>, the same as the other modules, and add their profile name to the <code>who</code> line for their name colour. That gives them the picture and the name colour from their profile, so you can leave out the colour class:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar">
@@ -1152,7 +1152,7 @@
 
 <p>You don't need a whole channel. Any part works by itself inside its container. Here's one row in a <code>mob-body</code>, with no header and no message box:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour1"></span>
@@ -1162,7 +1162,7 @@
   </div>
 </div>
 
-<pre><code>&lt;div class="mob dc theme-auto"&gt;
+<pre><code>&lt;div class="mob dc"&gt;
   &lt;div class="mob-body"&gt;
     &lt;div class="row"&gt;
       &lt;span class="avatar colour1"&gt;&lt;/span&gt;

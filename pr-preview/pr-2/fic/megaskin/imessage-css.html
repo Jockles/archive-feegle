@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=9c9f7b74" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=ea7c7461" id="creator-style">
 </head>
 <body>
 <header>
@@ -82,7 +82,7 @@
   </li>
   <li><a href="#s5-5">5.5 Pictures</a></li>
   <li><a href="#s5-6">5.6 Links</a></li>
-  <li><a href="#s5-7">5.7 Dark and Auto Themes</a></li>
+  <li><a href="#s5-7">5.7 Dark Theme</a></li>
   <li><a href="#s5-8">5.8 Taking Parts Out</a></li>
 </ul>
 
@@ -102,7 +102,6 @@
   <li><strong>The main rules</strong>, which are the light theme: the window, the bubbles, and every other part.</li>
   <li><strong>Links</strong>: the colour of links and <code>fake-link</code>s.</li>
   <li><strong>Dark theme</strong>: the colours that change for <code>theme-dark</code>.</li>
-  <li><strong>Auto theme</strong>: the same dark colours again, for <code>theme-auto</code> on a device in dark mode.</li>
   <li><strong>Icons</strong>: the pictures for the buttons and ticks (the <a href="icons.html">Icons</a> chapter has more).</li>
 </ol>
 
@@ -263,8 +262,8 @@
 <summary>Options: changing the bubble colours</summary>
 
 <ul>
-  <li><strong>Sent bubbles:</strong> <code>#0a84ff</code> is iMessage blue. It's also used for your own tapbacks, and it appears in the dark and auto themes too, so change all of them - your text editor's find and replace is the easiest way.</li>
-  <li><strong>Received bubbles:</strong> <code>#e9e9eb</code> in light mode, and <code>#262628</code> in the dark and auto themes.</li>
+  <li><strong>Sent bubbles:</strong> <code>#0a84ff</code> is iMessage blue. It's also used for your own tapbacks, and it appears in the dark theme too, so change both - your text editor's find and replace is the easiest way.</li>
+  <li><strong>Received bubbles:</strong> <code>#e9e9eb</code> in light mode, and <code>#262628</code> in the dark theme.</li>
   <li>If you make a bubble lighter, change its <code>color</code> (the text) to something dark, so it's still easy to read.</li>
 </ul>
 
@@ -499,7 +498,7 @@
 
 <p>Links are blue in grey bubbles and white in blue ones, so they show up on both.</p>
 
-<h3 id="s5-7">5.7 Dark and Auto Themes</h3>
+<h3 id="s5-7">5.7 Dark Theme</h3>
 
 <p>The dark theme is the light rules again, with only the colours that change:</p>
 
@@ -514,12 +513,10 @@
 
 <p>...and so on for the tapbacks and the message bar. Sent bubbles don't appear, because iMessage blue is the same in both.</p>
 
-<p>The auto theme is exactly the same block again, with <code>theme-auto</code> in place of <code>theme-dark</code>.</p>
-
 <details>
 <summary>Options: changing a dark colour</summary>
 
-<p>Because AO3 doesn't allow variables, a dark colour is written in both the dark block and the auto block. Change it in both, or <code>theme-dark</code> and <code>theme-auto</code> chats won't match. Find and replace in a text editor catches every copy at once.</p>
+<p>Because AO3 doesn't allow variables, a colour can be written in more than one place. Find and replace in a text editor catches every copy at once.</p>
 
 </details>
 
@@ -528,7 +525,7 @@
 <p>If you never use a part, you can delete its rules to make your skin shorter. Each part has a comment above it saying what it is. The ones that come out cleanly are:</p>
 
 <ul>
-  <li><strong>Tapbacks:</strong> everything with <code>reacts</code> in it, including the lines in the dark and auto blocks.</li>
+  <li><strong>Tapbacks:</strong> everything with <code>reacts</code> in it, including the lines in the dark block.</li>
   <li><strong>Green bubbles:</strong> the <code>.out.sms</code> line.</li>
   <li><strong>Pictures:</strong> the <code>.msg.gallery</code> and <code>photo</code> rules.</li>
   <li><strong>Typing dots:</strong> the four <code>typing-indicator</code> rules, and <code>.out.typing-indicator</code>.</li>

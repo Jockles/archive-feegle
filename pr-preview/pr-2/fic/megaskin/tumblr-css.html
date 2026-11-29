@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=9c9f7b74" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=ea7c7461" id="creator-style">
 </head>
 <body>
 <header>
@@ -89,7 +89,7 @@
     </ul>
   </li>
   <li><a href="#s15-7">15.7 Links</a></li>
-  <li><a href="#s15-8">15.8 Dark and Auto Themes</a></li>
+  <li><a href="#s15-8">15.8 Dark Theme</a></li>
   <li><a href="#s15-9">15.9 Taking Parts Out</a></li>
 </ul>
 
@@ -103,7 +103,7 @@
 
 <h3 id="s15-2">15.2 How the Module is Laid Out</h3>
 
-<p>The usual order - the main rules, Links, Scrolling, Dark theme, Auto theme and Icons. Like a tweet or an Instagram post, a Tumblr post has no <code>mob-body</code>, so it scrolls as a whole once it's taller than <code>700px</code>.</p>
+<p>The usual order - the main rules, Links, Scrolling, Dark theme and Icons. Like a tweet or an Instagram post, a Tumblr post has no <code>mob-body</code>, so it scrolls as a whole once it's taller than <code>700px</code>.</p>
 
 <h3 id="s15-3">15.3 The Container</h3>
 
@@ -346,7 +346,7 @@
 
 #workskin .tb-feed.classic { background: #435874; }
 
-/* the feed follows the theme too: theme-dark is always black, and theme-auto turns black in dark mode */
+/* the feed follows the theme too: theme-dark is always black */
 #workskin .tb-feed.theme-dark { background: #000000; }
 
 #workskin .tb-feed .mob {
@@ -369,7 +369,7 @@
 <details>
 <summary>How it works: the posts inside the feed, and its themes</summary>
 
-<p>The posts inside it lose their own width and fill the feed instead, with a small gap between each one and no visible edge, so they look like cards laid on the background. <code>black</code> swaps the navy for black, and <code>classic</code> for the old Tumblr blue. The feed also takes the same themes as the posts: <code>theme-dark</code> makes it black, and <code>theme-auto</code> keeps it navy until the reader's device is in dark mode, then turns it black, the same as Tumblr's own dark mode. Give the feed the same theme as the posts inside it so they match.</p>
+<p>The posts inside it lose their own width and fill the feed instead, with a small gap between each one and no visible edge, so they look like cards laid on the background. <code>black</code> swaps the navy for black, and <code>classic</code> for the old Tumblr blue. The feed also takes the same themes as the posts: <code>theme-dark</code> makes it black, the same as Tumblr's own dark mode. Give the feed the same theme as the posts inside it so they match.</p>
 
 </details>
 
@@ -716,13 +716,13 @@
 
 <p>Links and mentions of other blogs are Tumblr's blue.</p>
 
-<h3 id="s15-8">15.8 Dark and Auto Themes</h3>
+<h3 id="s15-8">15.8 Dark Theme</h3>
 
-<p>The dark theme makes the card dark grey (<code>#1f1f1f</code>) with light text, turns all the small print and the ask boxes darker, and gives links a brighter blue (<code>#00b8ff</code>) so they show up. The white edges round the reblog badge become the card colour. As always, the auto theme is the same again.</p>
+<p>The dark theme makes the card dark grey (<code>#1f1f1f</code>) with light text, turns all the small print and the ask boxes darker, and gives links a brighter blue (<code>#00b8ff</code>) so they show up. The white edges round the reblog badge become the card colour.</p>
 
 <h3 id="s15-9">15.9 Taking Parts Out</h3>
 
-<p>Search the Tumblr part of the skin for the class names and delete every rule with them in, including in the dark and auto blocks. Some names, like <code>stats</code> and <code>poll</code>, are shared with other apps, so only delete the rules that start <code>#workskin .tb</code>:</p>
+<p>Search the Tumblr part of the skin for the class names and delete every rule with them in, including in the dark block. Some names, like <code>stats</code> and <code>poll</code>, are shared with other apps, so only delete the rules that start <code>#workskin .tb</code>:</p>
 
 <ul>
   <li><strong>Asks:</strong> <code>tb-ask</code>, <code>tb-asker</code> and <code>tb-ask-pfp</code>.</li>

@@ -160,30 +160,6 @@
 
 #workskin .gm.theme-dark table.gm-actions td { border-color: #5f6368; color: #bdc1c6; }
 
-/* ---------- Gmail: Auto theme (theme-auto): light, switching to dark when the reader's device is in dark mode ---------- */
-@media (prefers-color-scheme: dark) {
-  #workskin .gm.theme-auto .fake-link, #workskin .gm.theme-auto a:not(.tl) { color: #8ab4f8; }
-
-  #workskin .gm.theme-auto { background: #202124; color: #e8eaed; border-color: #3c4043; }
-
-  #workskin .gm.theme-auto .gm-label { background: #3c4043; color: #bdc1c6; }
-
-  #workskin .gm.theme-auto .gm-star,
-  #workskin .gm.theme-auto .gm-address,
-  #workskin .gm.theme-auto .gm-date,
-  #workskin .gm.theme-auto .gm-to,
-  #workskin .gm.theme-auto .gm-btns {
-      color: #9aa0a6;
-    }
-
-  #workskin .gm.theme-auto .gm-msg,
-  #workskin .gm.theme-auto .gm-footer {
-      border-top-color: #3c4043;
-    }
-
-  #workskin .gm.theme-auto table.gm-actions td { border-color: #5f6368; color: #bdc1c6; }
-}
-
 /* ---------- Gmail: Icons ---------- */
 #workskin .gm .ic {
   display: inline-block;
@@ -246,26 +222,5 @@
 #workskin .gm.theme-dark .mail-attachment.doc::before { background-image: url(https://images.squidge.org/images/2026/11/15/document-white.png); }
 
 #workskin .gm.theme-dark .mail-attachment.img::before { background-image: url(https://images.squidge.org/images/2026/11/15/image-white.png); }
-
-/* Gmail icons, auto: dark when the reader's device is in dark mode */
-@media (prefers-color-scheme: dark) {
-  #workskin .gm.theme-auto .ic.ic-star { background-image: url(https://images.squidge.org/images/2026/11/15/star-white.png); }
-
-  #workskin .gm.theme-auto .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-white.png); }
-
-  #workskin .gm.theme-auto .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-white.png); }
-
-  #workskin .gm.theme-auto .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
-
-  #workskin .gm.theme-auto .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
-
-  #workskin .gm.theme-auto .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-
-  #workskin .gm.theme-auto .mail-attachment::before { background-image: url(https://images.squidge.org/images/2026/11/15/paperclip-white.png); }
-
-  #workskin .gm.theme-auto .mail-attachment.doc::before { background-image: url(https://images.squidge.org/images/2026/11/15/document-white.png); }
-
-  #workskin .gm.theme-auto .mail-attachment.img::before { background-image: url(https://images.squidge.org/images/2026/11/15/image-white.png); }
-}
 
 /* <<<<<<<<<< MODULE: Gmail (end) <<<<<<<<<< */

@@ -305,33 +305,6 @@
 
 #workskin .imsg.theme-dark .msgbar.typed { color: #ffffff; }
 
-/* ---------- iMessage: Auto theme (theme-auto): light, switching to dark when the reader's device is in dark mode ---------- */
-
-@media (prefers-color-scheme: dark) {
-  #workskin .imsg.theme-auto { background: #000000; color: #ffffff; border-color: #2c2c2e; }
-
-  #workskin .imsg.theme-auto .mob-header { background: #1c1c1e; color: #ffffff; border-bottom-color: #2c2c2e; }
-
-  #workskin .imsg.theme-auto .in {
-      background: #262628;
-      color: #ffffff;
-    }
-
-  #workskin .imsg.theme-auto .reacts,
-    #workskin .imsg.theme-auto .reacts::before,
-    #workskin .imsg.theme-auto .reacts::after { border-color: #000000; background: #3a3a3c; color: #aeaeb2; }
-
-  #workskin .imsg.theme-auto .reacts.me,
-    #workskin .imsg.theme-auto .reacts.me::before,
-    #workskin .imsg.theme-auto .reacts.me::after { background: #0a84ff; color: #ffffff; }
-
-  #workskin .imsg.theme-auto .plus { border-color: #757579; background: #2c2c2e; color: #ffffff; }
-
-  #workskin .imsg.theme-auto .msgbar { border-color: #757579; background: #1c1c1e; color: #8e8e93; }
-
-  #workskin .imsg.theme-auto .msgbar.typed { color: #ffffff; }
-}
-
 /* ---------- iMessage: Icons ---------- */
 #workskin .imsg .ic {
   display: inline-block;
@@ -355,10 +328,5 @@
 
 /* iMessage icons, dark */
 #workskin .imsg.theme-dark .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }
-
-/* iMessage icons, auto: dark when the reader's device is in dark mode */
-@media (prefers-color-scheme: dark) {
-  #workskin .imsg.theme-auto .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }
-}
 
 /* <<<<<<<<<< MODULE: iMessage (end) <<<<<<<<<< */

@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=9c9f7b74" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=ea7c7461" id="creator-style">
 </head>
 <body>
 <header>
@@ -68,7 +68,7 @@
     <ul>
       <li><a href="#width">Phone or full width</a> (<code>wide</code>)</li>
       <li><a href="#scrolling">Scrolling</a> for long chats (<code>no-scroll</code> to switch it off)</li>
-      <li><a href="#themes">Light, dark and auto themes</a></li>
+      <li><a href="#themes">Light and dark themes</a></li>
     </ul>
   </li>
   <li><a href="#alone">A part on its own</a>: one comment, one reply or one typing bar, without the rest (<code>loose</code> for a smaller box)</li>
@@ -92,16 +92,15 @@
 
 <p>The first step for every chat is to create a container for it:</p>
 
-<div class="mob imsg theme-auto"></div>
+<div class="mob imsg"></div>
 
-<pre><code>&lt;div class="mob imsg theme-auto"&gt;&lt;/div&gt;</code></pre>
+<pre><code>&lt;div class="mob imsg"&gt;&lt;/div&gt;</code></pre>
 
-<p>This container has three classes, and each one has a job:</p>
+<p>This container has two classes, and each one has a job:</p>
 
 <ul>
   <li><code>mob</code> sets the phone-sized width and the base text styling. Every chat container has it.</li>
   <li><code>imsg</code> is the <strong>platform class</strong>. It decides which app the chat looks like. Here it makes an iMessage chat. It can only talk to the css in the iMessage module.</li>
-  <li><code>theme-auto</code> is the <strong>theme class</strong>. It makes the chat light or dark to match the reader's device. <a href="core.html#s2-3-3-1">Fixing a Chat to Light or Dark</a> explains how to lock a chat to light or dark instead.</li>
 </ul>
 
 <h4 id="s2-1-1">2.1.1 Platform Classes/Modules</h4>
@@ -129,7 +128,7 @@
 
 <p><strong>A container has a header, a body and a footer.</strong> The header is the bar along the top of the app, the body holds the messages or posts, and the footer is the bar along the bottom. You can leave the header and footer out.</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="mob-header">Jane<span class="hide"> - </span><span>iMessage</span></p>
   <div class="mob-body">
     <p class="mob-sys">Today 9:41 AM</p>
@@ -142,7 +141,7 @@
   </p>
 </div>
 
-<pre><code>&lt;div class="mob imsg theme-auto"&gt;
+<pre><code>&lt;div class="mob imsg"&gt;
   &lt;p class="mob-header"&gt;Jane&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage&lt;/span&gt;&lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;p class="mob-sys"&gt;Today 9:41 AM&lt;/p&gt;
@@ -159,7 +158,7 @@
 
 <p><strong>A message</strong> is a <code>msg</code>, with <code>in</code> or <code>out</code> to say which side it sits on. The words go first, and the <code>time</code> it was sent goes underneath:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg in">
       <p><span class="hide"><em>Jane:</em> </span>are you still up?</p>
@@ -172,7 +171,7 @@
   </div>
 </div>
 
-<pre><code>&lt;div class="mob wa theme-auto"&gt;
+<pre><code>&lt;div class="mob wa"&gt;
   &lt;div class="mob-body"&gt;
     &lt;div class="msg in"&gt;
       &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Jane:&lt;/em&gt; &lt;/span&gt;are you still up?&lt;/p&gt;
@@ -189,7 +188,7 @@
 
 <p>Every chat app uses the same names, so you can turn a chat into a different app by changing one word. This is the chat from the top of this section with <code>imsg</code> swapped for <code>wa</code>, and nothing else touched:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <p class="mob-header">Jane<span class="hide"> - </span><span>iMessage</span></p>
   <div class="mob-body">
     <p class="mob-sys">Today 9:41 AM</p>
@@ -204,7 +203,7 @@
 
 <p>The bubbles are only how an app looks, not how the chat is built. Discord has no bubbles, but it's made from the same parts, so with <code>dc</code> the same chat becomes a Discord channel:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <p class="mob-header">Jane<span class="hide"> - </span><span>iMessage</span></p>
   <div class="mob-body">
     <p class="mob-sys">Today 9:41 AM</p>
@@ -221,7 +220,7 @@
 
 <p><strong>A post</strong> is a container of its own, with <code>post</code> next to the app's name. It reads top to bottom: the <code>top</code> line says who posted it and when, the <code>text</code> is what they wrote, and the <code>stats</code> are the row of buttons along the bottom:</p>
 
-<div class="mob tw post theme-auto">
+<div class="mob tw post">
   <p class="top">
     <span class="avatar colour2">J</span><span class="hide"> </span>
     <span class="who">Jane</span>
@@ -236,7 +235,7 @@
   </div>
 </div>
 
-<pre><code>&lt;div class="mob tw post theme-auto"&gt;
+<pre><code>&lt;div class="mob tw post"&gt;
   &lt;p class="top"&gt;
     &lt;span class="avatar colour2"&gt;J&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="who"&gt;Jane&lt;/span&gt;
@@ -297,7 +296,7 @@
 
 <p>In a one-to-one chat, no names are shown at all, so every message starts with the speaker's name in a <code>hide</code> span:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="msg in"><span class="hide"><em>Jane:</em> </span>I heard you were working</p>
     <p class="msg out"><span class="hide"><em>Ilya:</em> </span>always working I do not rest</p>
@@ -346,7 +345,7 @@
 
 <p>Every picture needs alt text: a short description of what's in it. Screen readers read it out, and it shows in place of the picture if the picture doesn't load, whether the workskin is on or off. It goes on the picture tag itself, in <code>alt</code>. Describe the picture in a sentence or two, the way you'd describe it to someone over the phone:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <div class="msg out gallery">
       <p class="hide"><em>Ilya:</em></p>
@@ -381,7 +380,7 @@
 
 <p>AO3 doesn't give videos an alt text option, so the workskin has a class for it instead. Put a paragraph with <code>video-desc</code> straight after the video, with a description of what happens in it in square brackets:</p>
 
-<div class="mob tw post theme-auto">
+<div class="mob tw post">
   <p class="top">
     <span class="who">Jockles</span>
     <span class="tw-handle">@jockles25</span>
@@ -418,17 +417,17 @@
 
 <p>If you'd prefer a chat to fill the page, add the class <code>wide</code> to its container. It's available on every chat, and should resize cleanly to any page width:</p>
 
-<pre><code>&lt;div class="mob imsg theme-auto wide"&gt;&lt;/div&gt;</code></pre>
+<pre><code>&lt;div class="mob imsg wide"&gt;&lt;/div&gt;</code></pre>
 
 <p>The same class works on a <code>tw-feed</code> and a <code>tb-feed</code>. Here's the same chat both ways:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="msg in"><span class="hide"><em>Jane:</em> </span>phone width</p>
     <p class="msg out"><span class="hide"><em>Ilya:</em> </span>the usual</p>
   </div>
 </div>
-<div class="mob imsg theme-auto wide">
+<div class="mob imsg wide">
   <div class="mob-body">
     <p class="msg in"><span class="hide"><em>Jane:</em> </span>full width</p>
     <p class="msg out"><span class="hide"><em>Ilya:</em> </span>stretches to fit the page</p>
@@ -442,12 +441,12 @@
 
 <p>Discord is the one app that's used on a computer as much as a phone, so it's the only skin that's optimised for working full width:</p>
 
-<pre><code>&lt;div class="mob dc theme-auto wide"&gt;&lt;/div&gt;
-&lt;div class="mob dc theme-auto wide"&gt;&lt;/div&gt;</code></pre>
+<pre><code>&lt;div class="mob dc wide"&gt;&lt;/div&gt;
+&lt;div class="mob dc wide"&gt;&lt;/div&gt;</code></pre>
 
 <p>Here's the same Discord chat both ways:</p>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour1"></span>
@@ -462,7 +461,7 @@
   </div>
 </div>
 
-<div class="mob dc theme-auto wide">
+<div class="mob dc wide">
   <div class="mob-body">
     <div class="row">
       <span class="avatar colour1"></span>
@@ -485,7 +484,7 @@
 
 <p>There's nothing to add - it just happens. Here's an iMessage chat with thirty messages in it:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="mob-header">Scott</p>
   <div class="mob-body">
     <p class="msg in"><span class="hide"><em>Scott:</em> </span>Message number 1</p>
@@ -526,7 +525,7 @@
 
 <p>To switch scrolling off for one chat, so it grows as tall as it needs to, add <code>no-scroll</code> to the container:</p>
 
-<pre><code>&lt;div class="mob imsg theme-auto no-scroll"&gt;[a very long chat goes here]&lt;/div&gt;</code></pre>
+<pre><code>&lt;div class="mob imsg no-scroll"&gt;[a very long chat goes here]&lt;/div&gt;</code></pre>
 
 </details>
 
@@ -540,27 +539,13 @@
 
 </details>
 
-<h4 id="themes"><span id="s2-3-3"></span>2.3.3 Light, Dark and Auto Themes</h4>
+<h4 id="themes"><span id="s2-3-3"></span>2.3.3 Light and Dark Themes</h4>
 
-<p>Every chat in this tutorial uses <code>theme-auto</code>. On this site, it shows the chat in light colours, and switches to dark colours if the reader's phone or browser is set to dark mode.</p>
-
-<p><strong>On AO3, auto is always dark.</strong> AO3 takes out the part of the skin that checks the reader's device, so every reader gets the dark colours. If you'd rather a chat was light on AO3, use <code>theme-light</code> instead.</p>
-
-<details>
-<summary>How it works: what auto goes by</summary>
-
-<p>A workskin can't see which AO3 site skin the reader is using, so <code>theme-auto</code> goes by the light or dark setting on their <strong>device or browser</strong>. AO3's skin cleaner takes that check out, so on AO3 the dark rules always apply.</p>
-
-</details>
-
-<h5 id="s2-3-3-1">2.3.3.1 Fixing a Chat to Light or Dark</h5>
-
-<p>Sometimes you'll want a chat to look the same for everyone - a 3am text conversation on a phone that's always in dark mode, for example, or a chat that should always be light. To do that, swap <code>theme-auto</code> in the container for one of these:</p>
+<p>Every chat is light unless you say otherwise. Add a <strong>theme class</strong> to the container to choose:</p>
 
 <ul>
-  <li><code>theme-auto</code>: follows the reader.</li>
-  <li><code>theme-light</code>: always light, whatever the reader uses.</li>
-  <li><code>theme-dark</code>: always dark, whatever the reader uses.</li>
+  <li><code>theme-dark</code>: dark, for a 3am text conversation on a phone that's always in dark mode, for example.</li>
+  <li><code>theme-light</code>: light. It's the same as leaving the theme out, but it says so in your code.</li>
 </ul>
 
 <p>It's the same single word on the container for every module.</p>
@@ -568,7 +553,7 @@
 <details>
 <summary>Examples: every module in light and dark</summary>
 
-<p>Here's an iMessage chat, locked to dark and then to light:</p>
+<p>Here's an iMessage chat in dark and then in light:</p>
 
 <div class="mob imsg theme-dark">
   <p class="mob-header">Shane<span class="hide"> - </span><span>iMessage (always dark)</span></p>
@@ -978,26 +963,26 @@
 
 <p>Here are two Instagram comments with no post above them:</p>
 
-<div class="mob ig post theme-auto">
+<div class="mob ig post">
   <p class="ig-comment"><b>ilya.r</b> I am coming now</p>
   <p class="ig-comment"><b>shane.h</b> you said that an hour ago</p>
 </div>
 
-<pre><code>&lt;div class="mob ig post theme-auto"&gt;
+<pre><code>&lt;div class="mob ig post"&gt;
   &lt;p class="ig-comment"&gt;&lt;b&gt;ilya.r&lt;/b&gt; I am coming now&lt;/p&gt;
   &lt;p class="ig-comment"&gt;&lt;b&gt;shane.h&lt;/b&gt; you said that an hour ago&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 <p>A message bar by itself, with something half typed in it:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
     <span class="msgbar typed">I miss<span class="hide"> </span><span class="mic ic ic-mic">&#127908;</span></span>
   </p>
 </div>
 
-<pre><code>&lt;div class="mob imsg theme-auto"&gt;
+<pre><code>&lt;div class="mob imsg"&gt;
   &lt;p class="footer"&gt;
     &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="msgbar typed"&gt;I miss&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="mic ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
@@ -1011,19 +996,19 @@
 
 <p>A container is as wide as a phone, which can look too big around one small thing. Add <code>loose</code> to the container and it shrinks to fit whatever's inside it:</p>
 
-<div class="mob ig post loose theme-auto">
+<div class="mob ig post loose">
   <p class="ig-comment"><b>ilya.r</b> I am coming now</p>
 </div>
 
-<pre><code>&lt;div class="mob ig post loose theme-auto"&gt;
+<pre><code>&lt;div class="mob ig post loose"&gt;
   &lt;p class="ig-comment"&gt;&lt;b&gt;ilya.r&lt;/b&gt; I am coming now&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<div class="mob imsg loose theme-auto">
+<div class="mob imsg loose">
   <p class="msg in"><span class="hide"><em>Ilya:</em> </span>are you awake</p>
 </div>
 
-<pre><code>&lt;div class="mob imsg loose theme-auto"&gt;
+<pre><code>&lt;div class="mob imsg loose"&gt;
   &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;are you awake&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
@@ -1056,7 +1041,7 @@
 
 <p>The quickest way: type the person's initials inside the app's circle, and add one of <code>colour1</code> to <code>colour10</code> for a colour. Type their name where it goes in that app, the same as any other text:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <p class="avatar colour4">HP</p>
@@ -1118,7 +1103,7 @@
 
 <p>Because the name is typed rather than coming from the CSS, readers with the workskin switched off see it too, so it doesn't need a hidden copy. Here are two strangers in a WhatsApp group, each with their own picture and name:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <p class="avatar colour6">
@@ -1233,7 +1218,7 @@
 
 <p>Each one shows what's in the profile for whichever app it's in. Here's Stan in every app he's on (he's not on Tumblr), all from the one profile:</p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <p class="avatar">
@@ -1248,7 +1233,7 @@
   </div>
 </div>
 
-<div class="mob tw post theme-auto">
+<div class="mob tw post">
   <p class="top">
     <span class="avatar">
       <span class="pfp pfp-stan"></span>
@@ -1260,7 +1245,7 @@
   <p class="text">same picture everywhere now</p>
 </div>
 
-<div class="mob ig post theme-auto">
+<div class="mob ig post">
   <p class="top">
     <span class="avatar">
       <span class="pfp pfp-stan"></span>
@@ -1270,7 +1255,7 @@
   </p>
 </div>
 
-<div class="mob gm theme-auto">
+<div class="mob gm">
   <div class="gm-msg">
     <table>
       <tbody>
@@ -1295,7 +1280,7 @@
   </div>
 </div>
 
-<div class="mob dc theme-auto">
+<div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <span class="avatar">
@@ -1459,7 +1444,7 @@
 
 <p><em>Without land:</em></p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg out gallery">
       <p class="hide"><em>Yuna:</em></p>
@@ -1476,7 +1461,7 @@
 
 <p><em>With land on the two landscape pictures:</em></p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="msg out gallery">
       <p class="hide"><em>Yuna:</em></p>
@@ -1514,7 +1499,7 @@
 
 <p><em>Without land:</em></p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <p class="avatar colour3">
@@ -1541,7 +1526,7 @@
 
 <p><em>With land:</em></p>
 
-<div class="mob wa theme-auto">
+<div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <p class="avatar colour3">
@@ -1587,7 +1572,7 @@
 
 <p>Chats are full of links, but most of the time you don't want a real one - it could take the reader away from your fic, or point at a page that doesn't exist. For a link that looks clickable but doesn't go anywhere, put the address in a span with <code>fake-link</code>. It's coloured like a link in whichever app the chat is (and underlined too, apart from in Discord, which doesn't underline its links), so it works in every chat:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <div class="mob-body">
     <p class="msg in"><span class="hide"><em>Jane:</em> </span>have you seen <span class="fake-link">hockeynews.example/overtime-goal</span></p>
   </div>
@@ -1626,7 +1611,7 @@
 
 <p>In a chat, you just put it in the message text like any other words, with the next number along. This one is in an iMessage, and the next one is in a tweet:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="mob-header">Howell<span class="hide"> - </span><span>iMessage</span></p>
   <div class="mob-body">
     <p class="msg in"><span class="hide"><em>Howell:</em> </span>rough day?</p>
@@ -1637,7 +1622,7 @@
 
 <p><em>The finished chat looks like this, and here is the full HTML:</em></p>
 
-<pre><code>&lt;div class="mob imsg theme-auto"&gt;
+<pre><code>&lt;div class="mob imsg"&gt;
   &lt;p class="mob-header"&gt;Howell&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage&lt;/span&gt;&lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Howell:&lt;/em&gt; &lt;/span&gt;rough day?&lt;/p&gt;
@@ -1646,7 +1631,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<div class="mob tw post theme-auto">
+<div class="mob tw post">
   <p class="top">
     <span class="who">Ilya Rozanov</span>
     <span class="tw-handle">@irozanov</span>
@@ -1657,7 +1642,7 @@
 
 <p><em>The finished chat looks like this, and here is the full HTML:</em></p>
 
-<pre><code>&lt;div class="mob tw post theme-auto"&gt;
+<pre><code>&lt;div class="mob tw post"&gt;
   &lt;p class="top"&gt;
     &lt;span class="who"&gt;Ilya Rozanov&lt;/span&gt;
     &lt;span class="tw-handle"&gt;@irozanov&lt;/span&gt;
@@ -1695,7 +1680,7 @@
 
 <p>If you want it properly hidden, so nobody knows it's there until they stumble on it, add <code>egg</code> to the class: <code>&lt;a class=&quot;tl egg&quot; href=&quot;#t4&quot;&gt;</code>. It works exactly like a translation (with its own number, the same as any other), but there's no dotted line, so the words take on everything about the text around them - the colour, bold, italics, the colour of a chat bubble - and look like ordinary text until someone hovers over or taps them. It works in every module. Hover over or tap the word "fine":</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="mob-header">Scott<span class="hide"> - </span><span>iMessage</span></p>
   <div class="mob-body">
     <p class="msg in"><span class="hide"><em>Scott:</em> </span>how are you holding up?</p>
@@ -1709,16 +1694,16 @@
 
 <h3 id="cursor"><span id="s2-9"></span>2.9 A Flashing Cursor</h3>
 
-<p>For a message someone's still writing, put a <code>cursor</code> span straight after the last word, with a typed <code>|</code> inside it. It shows up as a flashing cursor, in any app - in a typing bar, a draft, a half-written comment, wherever. It's black in light chats and white in dark ones, and switches with <code>theme-auto</code>. The typed line only shows for readers with the workskin switched off:</p>
+<p>For a message someone's still writing, put a <code>cursor</code> span straight after the last word, with a typed <code>|</code> inside it. It shows up as a flashing cursor, in any app - in a typing bar, a draft, a half-written comment, wherever. It's black in light chats and white in dark ones. The typed line only shows for readers with the workskin switched off:</p>
 
-<div class="mob imsg theme-auto">
+<div class="mob imsg">
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
     <span class="msgbar typed">ok so about last night<span class="cursor">|</span><span class="hide"> </span><span class="imsg-send ic ic-imsg-send">&#8593;</span></span>
   </p>
 </div>
 
-<pre><code>&lt;div class="mob imsg theme-auto"&gt;
+<pre><code>&lt;div class="mob imsg"&gt;
   &lt;p class="footer"&gt;
     &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="msgbar typed"&gt;ok so about last night&lt;span class="cursor"&gt;|&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="imsg-send ic ic-imsg-send"&gt;&amp;#8593;&lt;/span&gt;&lt;/span&gt;
@@ -1729,7 +1714,7 @@
 
 <h3 id="together"><span id="s2-10"></span>2.10 Putting It Together</h3>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <p class="mob-header">
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
@@ -1750,7 +1735,7 @@
 
 <p><em>The finished chat looks like this, and here is the full HTML:</em></p>
 
-<pre><code>&lt;div class="mob twdm theme-auto"&gt;
+<pre><code>&lt;div class="mob twdm"&gt;
   &lt;p class="mob-header"&gt;
     &lt;span class="back"&gt;
       &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;

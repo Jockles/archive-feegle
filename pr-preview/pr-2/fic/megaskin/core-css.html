@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=9c9f7b74" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=ea7c7461" id="creator-style">
 </head>
 <body>
 <header>
@@ -156,7 +156,6 @@
   <li><strong>Links</strong>: the colour of links.</li>
   <li><strong>Scrolling</strong>, for the apps that scroll in their own way.</li>
   <li><strong>Dark theme</strong>: the colours that change for <code>theme-dark</code>.</li>
-  <li><strong>Auto theme</strong>: the same dark colours again, for <code>theme-auto</code>.</li>
   <li><strong>Icons</strong>: the pictures for the buttons.</li>
 </ol>
 
@@ -166,7 +165,7 @@
 
 <ul>
   <li><strong>iMessage</strong> is the plain order, with no Scrolling, because it uses the core's.</li>
-  <li><strong>WhatsApp</strong> has Wallpapers after the themes, so a wallpaper beats the background the dark theme sets, and a <code>theme-auto</code> chat keeps its wallpaper in dark mode.</li>
+  <li><strong>WhatsApp</strong> has Wallpapers after the themes, so a wallpaper beats the background the dark theme sets, and a dark chat can still have a pale wallpaper.</li>
   <li><strong>Twitter/X</strong> has its DMs in a part of their own after the tweets, because a DM is a chat, not a post. It has Scrolling because a tweet has no <code>mob-body</code> for the core's scrolling to use.</li>
   <li><strong>Classic Twitter</strong> is two blocks, one for each era. Each goes tweet, opened tweet, then app screen, because a tweet on its own is how they're used most. The link colours are in with the tweet, and 2012-15 has no themes, because Twitter had no night mode yet.</li>
   <li><strong>Instagram</strong> has Scrolling for the same reason as Twitter/X. Its main rules go posts, DMs, then the app screen.</li>
@@ -479,7 +478,7 @@
 
 <p>The cursor is a moving picture (a gif) of a flashing line, set as the background of a thin box, the same way the icons work.</p>
 
-<p>The black cursor is the default. Because it's a background, the skin can swap it: in a <code>theme-dark</code> chat it's the white one, and in a <code>theme-auto</code> chat it turns white when the reader's device is in dark mode.</p>
+<p>The black cursor is the default. Because it's a background, the skin can swap it: in a <code>theme-dark</code> chat it's the white one.</p>
 
 <details>
 <summary>How it works: hiding the typed line and placing the picture</summary>
@@ -891,7 +890,7 @@
 <details>
 <summary>Options: changing one of the ten colours</summary>
 
-<p>Search the core for <code>colour1</code> (or whichever number). You'll find the circle rule, the name rule and the quote line rule, then the same name and quote line rules again under the dark theme and the auto theme, with the lighter shade. Change the colour codes in each.</p>
+<p>Search the core for <code>colour1</code> (or whichever number). You'll find the circle rule, the name rule and the quote line rule, then the same name and quote line rules again under the dark theme, with the lighter shade. Change the colour codes in each.</p>
 
 <p>Pick a light-mode name colour you can read on white, and a dark-mode one you can read on near-black. If you've used profiles instead, the name colour is in each character's profile, and none of this applies.</p>
 
@@ -915,7 +914,7 @@
 #workskin .wa.theme-dark .who.colour11,
 #workskin .dc.theme-dark .colour11 { color: #a6d47a; }</code></pre>
 
-<p>Copy the dark rule into the auto theme part too, with <code>theme-dark</code> changed to <code>theme-auto</code>, so it works in the auto theme. Then use it like any of the others: <code>&lt;span class="avatar colour11"&gt;SH&lt;/span&gt;</code>.</p>
+<p>Then use it like any of the others: <code>&lt;span class="avatar colour11"&gt;SH&lt;/span&gt;</code>.</p>
 
 <p>We'd advise testing any new colour in both light and dark mode before you post, because a colour that's easy to read on white can disappear on a dark background.</p>
 
@@ -927,7 +926,7 @@
 <ul>
   <li>The first rule is the picture circles. They're the same in light and dark, so there's only one version.</li>
   <li>The second is names - WhatsApp's group names, the name in a WhatsApp quoted reply, and Discord names. A name colour is a little lighter or brighter than the circle with the same number, because coloured text needs more contrast than a coloured circle to be easy to read. In a WhatsApp quoted reply, the line down the side is the name colour too.</li>
-  <li>The dark theme has a third set, lighter again, for reading on a dark background. The same dark rules are copied for <code>theme-auto</code>, like every other theme rule.</li>
+  <li>The dark theme has a third set, lighter again, for reading on a dark background.</li>
   <li>One extra rule lightens Discord's <code>colour2</code> circle in the dark theme, because the original dark grey disappears into Discord's dark background.</li>
 </ul>
 
@@ -935,15 +934,14 @@
 
 <h3 id="s3-17">3.17 Themes</h3>
 
-<p>Apart from the ten colours above, the core doesn't hold any colours, so there's nothing else about themes in it. Each module has its own dark theme and auto theme at the bottom of its block, and they work the same way everywhere:</p>
+<p>Apart from the ten colours above, the core doesn't hold any colours, so there's nothing else about themes in it. Each module has its own dark theme at the bottom of its block, and it works the same way everywhere:</p>
 
 <ul>
   <li>The module's normal rules are its light theme, so a chat with <code>theme-light</code>, or with no theme class at all, is light.</li>
   <li><code>theme-dark</code> has its own rules, which swap the colours over.</li>
-  <li><code>theme-auto</code> has its own copy of the dark rules. On this site it only uses them when the reader's device is in dark mode. AO3 takes that check out, so on AO3 <code>theme-auto</code> is always dark.</li>
 </ul>
 
-<p>A work skin can't see which AO3 site skin the reader has picked, so on this site <code>theme-auto</code> goes by their device instead. The next chapter shows what that looks like in practice, with the iMessage CSS.</p>
+<p>The next chapter shows what that looks like in practice, with the iMessage CSS.</p>
         </div>
       </div>
 

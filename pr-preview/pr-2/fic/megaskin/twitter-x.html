@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=9c9f7b74" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=ea7c7461" id="creator-style">
 </head>
 <body>
 <header>
@@ -137,7 +137,7 @@
 
 <p>This is a timeline on Ilya's phone, with the X app's top bar and tabs:</p>
 
-<div class="tw-feed app pov-ilya theme-auto">
+<div class="tw-feed app pov-ilya">
   <div class="app-screen">
     <p class="header">
       <span class="tw-me">
@@ -391,7 +391,7 @@
 <details>
 <summary>The full HTML for these tweets</summary>
 
-<pre><code>&lt;div class="tw-feed app pov-ilya theme-auto"&gt;
+<pre><code>&lt;div class="tw-feed app pov-ilya"&gt;
   &lt;div class="app-screen"&gt;
     &lt;p class="header"&gt;
       &lt;span class="tw-me"&gt;
@@ -646,7 +646,7 @@
 
 <h4 id="s8-1-2">8.1.2 A Tweet and Its Replies</h4>
 
-<div class="tw-feed theme-auto">
+<div class="tw-feed">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="top">
@@ -843,7 +843,7 @@
 <details>
 <summary>The full HTML for this thread</summary>
 
-<pre><code>&lt;div class="tw-feed theme-auto"&gt;
+<pre><code>&lt;div class="tw-feed"&gt;
   &lt;div class="app-screen"&gt;
     &lt;div class="mob tw post"&gt;
       &lt;p class="top"&gt;
@@ -1043,7 +1043,7 @@
 
 <p>Every tweet in this chapter sits in a timeline, a <code>tw-feed</code> box with a theme, with a <code>app-screen</code> box inside it that holds everything that scrolls. Add <code>app</code> to the <code>tw-feed</code> for the timeline look, where each tweet's name, handle and time sit on one line. Inside go the top bar, the tabs and the tweets, in that order. The top bar and the tabs are optional, so leave them out if you only want the tweets:</p>
 
-<pre><code>&lt;div class="tw-feed app theme-auto"&gt;
+<pre><code>&lt;div class="tw-feed app"&gt;
   &lt;div class="app-screen"&gt;
     &lt;p class="header"&gt;the top bar&lt;/p&gt;
     &lt;p class="tabs"&gt;the tabs&lt;/p&gt;
@@ -1059,7 +1059,7 @@
 
 <p>To show the whole timeline at once instead, add <code>no-scroll</code> to the <code>tw-feed</code>.</p>
 
-<p><code>theme-auto</code> follows the reader's device. Swap it for <code>theme-light</code> or <code>theme-dark</code> to pick one yourself (see <a href="core.html#themes">Light, Dark and Auto Themes</a>).</p>
+<p>It's light unless you add <code>theme-dark</code> (see <a href="core.html#themes">Light and Dark Themes</a>).</p>
 
 </details>
 
@@ -1067,7 +1067,7 @@
 
 <p>At the top go two lines: <code>header</code>, with the pov character's own picture and the X, then the row of tabs:</p>
 
-<div class="tw-feed app pov-ilya theme-auto">
+<div class="tw-feed app pov-ilya">
   <div class="app-screen">
     <p class="header">
       <span class="tw-me">
@@ -1110,13 +1110,13 @@
 
 <p>For a fic set before mid-2023, when Twitter became X, you can switch the timeline back to Twitter's 2020 redesign, which it kept until then. Add <code>twc20</code> to the thread, and write <code>Twitter</code> in the <code>logo</code> span instead of the X:</p>
 
-<pre><code>&lt;div class="tw-feed app twc20 theme-auto"&gt;
+<pre><code>&lt;div class="tw-feed app twc20"&gt;
   &lt;div class="app-screen"&gt;
   &lt;p class="header"&gt;&lt;span class="tw-me"&gt;&lt;span class="pfp pfp-yuna"&gt;&lt;/span&gt;&lt;/span&gt; &lt;span class="logo"&gt;Twitter&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <p>Here's how it looks:</p>
 
-<div class="tw-feed app twc20 theme-auto">
+<div class="tw-feed app twc20">
   <div class="app-screen">
     <p class="header">
       <span class="tw-me">
@@ -1149,7 +1149,7 @@
 <details>
 <summary>The full HTML for this example</summary>
 
-<pre><code>&lt;div class="tw-feed app twc20 theme-auto"&gt;
+<pre><code>&lt;div class="tw-feed app twc20"&gt;
   &lt;div class="app-screen"&gt;
     &lt;p class="header"&gt;
       &lt;span class="tw-me"&gt;
@@ -1209,7 +1209,7 @@
 
 <p>If you only want one tweet in the middle of your fic, with no timeline around it, give the tweet its own theme instead, and leave out the <code>tw-feed</code> and <code>app-screen</code>. On its own, a tweet is shown opened up, with a thin grey edge and rounded corners:</p>
 
-<div class="mob tw post theme-auto">
+<div class="mob tw post">
   <p class="top">
     <span class="avatar colour5">HF</span><span class="hide"> </span>
     <span class="who">Hockey Fan</span>
@@ -1231,7 +1231,7 @@
   </div>
 </div>
 
-<pre><code>&lt;div class="mob tw post theme-auto"&gt;[the lines of the tweet]&lt;/div&gt;</code></pre>
+<pre><code>&lt;div class="mob tw post"&gt;[the lines of the tweet]&lt;/div&gt;</code></pre>
 
 <h3 id="s8-3">8.3 Normal Tweets</h3>
 
@@ -1239,7 +1239,7 @@
 
 <p>The text of the tweet goes in <code>text</code>. To make a hashtag, an @mention or a link blue, wrap it in a span with <code>fake-link</code>:</p>
 
-<div class="tw-feed theme-auto">
+<div class="tw-feed">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="text">Reminder to everyone that there could be (and likely are) queer players on many of the teams that didn't pledge. Thoughts go out to them. <span class="fake-link">#HunterShortlist</span> <span class="fake-link">@SHunter</span></p>
@@ -1253,7 +1253,7 @@
 
 <p>The row of buttons along the bottom is <code>stats</code>: replies, reposts, likes, views, then the bookmark and share buttons, each with its count:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <div class="stats">
@@ -1303,7 +1303,7 @@
 
 <p>Readers can click or tap a like to switch it on and off, like on the real app: the heart and its count turn red and go up by one, and another click puts it back. Try it here:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <div class="stats">
@@ -1352,7 +1352,7 @@
 
 <p>A tweet opened on its own page also shows the exact time and date above the counts. Add it with <code>tw-date</code>, just before the stats line:</p>
 
-<div class="tw-feed theme-auto">
+<div class="tw-feed">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="tw-date">8:23 AM · 11 May 23</p>
@@ -1366,7 +1366,7 @@
 
 <p>A reply is its own container, with the class <code>tw-reply</code> instead of <code>tw</code>. Put it straight underneath the tweet and the two join up into a thread:</p>
 
-<div class="tw-feed theme-auto">
+<div class="tw-feed">
   <div class="app-screen">
     <div class="mob tw-reply post">
       <p class="tw-replying">Replying to <span class="fake-link">@ZimBits</span></p>
@@ -1400,7 +1400,7 @@
 
 <p>The bottom of a tweet with its replies is the "Tweet your reply" bar, a <code>reply-bar</code> line. It goes last, after the <code>app-screen</code> closes, so it stays put while the replies scroll:</p>
 
-<div class="tw-feed theme-auto">
+<div class="tw-feed">
   <p class="reply-bar"><span>Reply</span><span class="hide"> - </span>Tweet your reply</p>
 </div>
 
@@ -1410,7 +1410,7 @@
 
 <p>To quote another tweet inside a tweet, add a paragraph with <code>quote</code> after the text:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="quote"><b>Reporter</b> <span class="tw-handle">@sportsdesk</span><br>Sources say the trade is happening.</p>
@@ -1426,7 +1426,7 @@
 
 <p>For the grey "Readers added context" box at the bottom of a tweet, use <code>tw-note</code>:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="tw-note">Readers added context: the trade has not been confirmed.</p>
@@ -1440,7 +1440,7 @@
 
 <p>When the account has liked, reposted or bookmarked the tweet, Twitter colours that button and its count. These stay as they are, so readers can't click them. Add <code>liked</code> to the like's <code>stat</code> for a red heart, <code>reposted</code> to the repost's for green, or <code>saved</code> to the bookmark's for a blue one:</p>
 
-<div class="tw-feed theme-auto">
+<div class="tw-feed">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="tw-date">8:23 AM · 11 May 23</p>
@@ -1478,7 +1478,7 @@
 
 <p>For a little grey line like "Promoted", or the notice on a Twitter Circle tweet, use <code>tw-label</code>:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="tw-label">Only people in @MetrosMomager's Twitter Circle can see this Tweet.</p>
@@ -1492,7 +1492,7 @@
 
 <p>To cover a tweet's picture with the sensitive content warning, use <code>tw-warn</code>, with the heading in <code>&lt;b&gt;</code>:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="tw-warn"><b>Content warning: Sensitive content</b><br>The Tweet author flagged this Tweet as showing sensitive content.</p>
@@ -1506,7 +1506,7 @@
 
 <p>A private account has a little padlock next to the time. Add a <code>lock</code> span between the handle and the time. Its tweets can't be reposted either, so Twitter fades the repost button out - add <code>locked</code> to the repost's <code>stat</code> to do the same, and leave its number out:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="top">
@@ -1568,7 +1568,7 @@
 
 <p>A poll is a set of <code>opt</code> options, with a <code>pollinfo</code> line for the number of votes and the time left. While a poll is still open, each option is just a blue outline. Polls work in a <code>tw-reply</code> as well as a tweet, like Stan's:</p>
 
-<div class="tw-feed theme-auto">
+<div class="tw-feed">
   <div class="app-screen">
     <div class="mob tw-reply post">
       <p class="opt">Montreal</p>
@@ -1584,7 +1584,7 @@
 
 <p>To show the results, add <code>results</code> to every option, with the words in a <code>tw-bar</code> span and the percentage in a <code>pct</code> span. To show which option your pov character voted for, put a <code>voted</code> tick inside its <code>tw-bar</code>, just after the words. Here they voted Boston:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="opt results win p75">
@@ -1621,7 +1621,7 @@
 
 <p>A poll can be tappable too, like on Twitter: it starts as blue outlines, and tapping it votes and shows the results, with a tick on the option that was picked. Tap this one to vote:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="text">Who's got the cup this year?</p>
@@ -1676,7 +1676,7 @@
 
 <p>To let the reader choose, each option gets its own <code>&lt;details class=&quot;pick&quot;&gt;</code>, with the option in a <code>&lt;summary class=&quot;opt&quot;&gt;</code> and a full copy of the results in a <code>poll-results</code> box, with the tick on that option. Wrap them all in a <code>poll</code> box, with the votes and time left at the end. Whichever option is tapped, its results cover the poll. It's a lot more HTML, but it's mostly copy and paste - only the tick moves, unless you want the results to change too:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="text">Who's got the cup this year?</p>
@@ -1809,7 +1809,7 @@
 
 <p>To add a picture or a video to a tweet, put it in a <code>photos</code> box, with a normal picture or video tag inside. Your own link goes in <code>src</code>, and a description of the picture goes in <code>alt</code>:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="photos"><img src="https://64.media.tumblr.com/c3c4ecb5bfed8fa9f0590c54206ddb30/cff2318529321620-44/s1280x1920/42befcc40a517e1f202dda40783be2ffb95c1d92.pnj" alt="Macklin Celebrini at the IHF Worlds, dressed in his red jersey and black helmet. He's surrounded by sparkles, a red vignette, and hearts containing the Canadian flag"></p>
@@ -1821,7 +1821,7 @@
 
 <p>If you'd rather not host a picture, you can describe it in an <code>img-desc</code> span instead, in square brackets:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="photos">
@@ -1840,7 +1840,7 @@
 
 <p>For a video, use the embed code from a video site like Vimeo or YouTube. Add <code>video</code> to the box, which gives the player the right size, and put the embed code inside it. Keep the <strong>whole</strong> <code>src</code> link, including everything after the <code>?</code> (Vimeo needs all of it to play the video), plus <code>frameborder</code> and a <code>title</code> that names the video for screen readers. You can leave out the width and height, because the box sets the size:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <div class="photos video">
@@ -1865,7 +1865,7 @@
 
 <p>For a tweet with several pictures, add <code>two</code>, <code>three</code> or <code>four</code> to the box to match the number of pictures, and put each picture tag in a <code>photo</code> span. The span crops each picture to fit its space without squashing it. For the square spaces (all four in the four-photo layout, and the two small ones in the three-photo layout), add <code>class=&quot;landscape&quot;</code> to the picture tag of any photo that's wider than it is tall (see <a href="core.html#s2-6-2">Pictures in Boxes and Circles</a>). Two pictures sit side by side, both tall:</p>
 
-<div class="tw-feed theme-auto">
+<div class="tw-feed">
   <div class="app-screen">
     <div class="mob tw-reply post">
       <p class="photos two">
@@ -1883,7 +1883,7 @@
 
 <p>Three pictures have one tall picture on the left and two stacked on the right:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="top">
@@ -1913,7 +1913,7 @@
 
 <p>Four pictures make a grid of two rows:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="photos four">
@@ -1943,7 +1943,7 @@
 
 <p>To describe a picture instead of showing it, put a span with <code>img-desc</code> inside the <code>photo</code>, with the description in square brackets:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="photos two">
@@ -1977,7 +1977,7 @@
 
 <p>The first line, <code>top</code>, has the account's picture, name, handle and the time:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="top">
@@ -2016,7 +2016,7 @@
 
 <p>Any name can be too long for its line, on any kind of account. When it doesn't all fit, the handle shrinks first and can disappear completely, then the name is cut off at the edge, tick and all. A padlock and the time always stay. Put the name in a plain <code>&lt;span&gt;</code> inside <code>who</code> and it ends in "..." like on Twitter/X. Without the span it still works, but it stops at the last whole word that fits instead:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="top">
@@ -2046,7 +2046,7 @@
 
 <p>For a grey second line under the name, like "Fan account", add a <code>tw-account-label</code> span at the end of the line, after the time. The mask is an <code>ic-tw-fan</code> icon at the start of it. In a timeline it sits under the name, beside the picture, so there it only works on a tweet that has one:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="top">
@@ -2079,7 +2079,7 @@
 
 <p>The name and handle can be typed, like Scott's, or they can come from a character's profile. Put a name span in place of the name and a handle span in place of the @handle, each with a copy typed inside it in a <code>hide</code> span for readers with the workskin off. Leave the @ off a profile's handle - Twitter/X adds it for you (see <a href="core.html#character-profiles">Character Profiles</a>):</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="top">
@@ -2109,7 +2109,7 @@
 
 <p>Every tweet has the account's round profile picture at the start of the name line. It can show initials, an uploaded picture or a picture from a profile. For initials, put a <code>avatar</code> span first in the <code>top</code> line, with the initials inside it, and add <code>colour1</code> to <code>colour10</code> for a colour. When there's a picture, the handle moves under the name, like it does in the app:</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="top">
@@ -2134,7 +2134,7 @@
 
 <p>For a real picture, put the picture tag inside a <code>pfp</code> span inside the <code>avatar</code>:</p>
 
-<div class="tw-feed theme-auto">
+<div class="tw-feed">
   <div class="app-screen">
     <div class="mob tw-reply post">
       <p class="top">
@@ -2160,7 +2160,7 @@
 
 <p>Or use a profile, so the same person has the same picture everywhere. Put an empty <code>pfp</code> span with their profile name in the <code>avatar</code>, with no colour class needed (see <a href="core.html#profiles">Character Appearances and Profiles</a>):</p>
 
-<div class="tw-feed app theme-auto">
+<div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="top">
@@ -2192,7 +2192,7 @@
 
 <p>Profiles are optional, and a thread full of random accounts is the perfect place to skip them. For each tweet, put the picture tag in the <code>avatar</code>, type the name in <code>who</code>, and type the handle in <code>tw-handle</code>, with the @. Copy all three onto every tweet or reply from that account:</p>
 
-<div class="tw-feed theme-auto">
+<div class="tw-feed">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="top">
@@ -2289,7 +2289,7 @@
 
 <h4 id="s8-7-1">8.7.1 A One-to-One DM</h4>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <p class="mob-header">
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
@@ -2351,7 +2351,7 @@
 <details>
 <summary>The full HTML for this chat</summary>
 
-<pre><code>&lt;div class="mob twdm theme-auto"&gt;
+<pre><code>&lt;div class="mob twdm"&gt;
   &lt;p class="mob-header"&gt;
     &lt;span class="back"&gt;
       &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
@@ -2414,7 +2414,7 @@
 
 <h4 id="s8-7-2">8.7.2 A Group DM</h4>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <p class="mob-header">
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
@@ -2466,7 +2466,7 @@
 <details>
 <summary>The full HTML for this chat</summary>
 
-<pre><code>&lt;div class="mob twdm theme-auto"&gt;
+<pre><code>&lt;div class="mob twdm"&gt;
   &lt;p class="mob-header"&gt;
     &lt;span class="back"&gt;
       &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
@@ -2519,9 +2519,9 @@
 
 <h4 id="s8-7-3">8.7.3 Twitter/X DM Window</h4>
 
-<p>DMs are built like iMessage - a container, a header and a body - with the module class <code>twdm</code>, so the container is <code>&lt;div class=&quot;mob twdm theme-auto&quot;&gt;</code>. First comes the header, with a back arrow on the left, the person's picture and name in the middle, and the video and call buttons on the right:</p>
+<p>DMs are built like iMessage - a container, a header and a body - with the module class <code>twdm</code>, so the container is <code>&lt;div class=&quot;mob twdm&quot;&gt;</code>. First comes the header, with a back arrow on the left, the person's picture and name in the middle, and the video and call buttons on the right:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <p class="mob-header">
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
@@ -2572,7 +2572,7 @@
 
 <p>To finish off the window, add the message bar after the body, inside the container. It's built the same way as iMessage's: the round <code>plus</code> button, then the <code>msgbar</code> box with the word in it and the microphone at the end. The hide spans keep a space between the parts for readers with the workskin off:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
     <span class="msgbar">Message<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span>
@@ -2589,7 +2589,7 @@
 
 <p>For a half-written message, add <code>typed</code> to the <code>msgbar</code>, write the message instead of "Message", and add the flashing cursor from the core if you like:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
     <span class="msgbar typed">I did not agree<span class="cursor">|</span><span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span>
@@ -2607,7 +2607,7 @@
 
 <p>The three dots that show someone is typing are a message with three empty spans in it, so they belong to whoever is typing. Add <code>typing-indicator</code> to a message from them. The hidden words say who it is for readers with the workskin off:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <div class="mob-body">
     <p class="msg in typing-indicator">
       <span class="hide"><em>Shane</em> is typing...</span>
@@ -2631,7 +2631,7 @@
 
 <p>The row of buttons along the very bottom of the app is optional. Put it last, after the message bar. Each button is an icon, and <code>on</code> gives the chat button its grey box, because that's the part of the app you're in:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <p class="nav">
     <span class="ic ic-tw-home">&#8962;</span>
     <span class="ic ic-tw-search">&#128269;</span>
@@ -2656,7 +2656,7 @@
 
 <p>For new notifications, put a <code>badge</code> with the number in it straight after the bell, as above. The blue circle stretches into a lozenge for longer numbers. The hidden brackets are for readers with the workskin off:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <p class="nav">
     <span class="ic ic-tw-home">&#8962;</span>
     <span class="ic ic-tw-search">&#128269;</span>
@@ -2678,7 +2678,7 @@
 
 <p>Messages are paragraphs with <code>msg</code> and either <code>in</code> or <code>out</code>. Sent messages are blue and received ones are grey:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <div class="mob-body">
     <p class="msg in"><span class="hide"><em>Shane:</em> </span>saw your tweet</p>
     <p class="msg out"><span class="hide"><em>Ilya:</em> </span>it was meant to be funny</p>
@@ -2712,7 +2712,7 @@
 
 <p>Twitter/X puts the date and time in a small grey line between messages, whenever there's been a gap. It's the core <code>mob-sys</code> line, the same as the "Today 9:41" lines in other apps:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <div class="mob-body">
     <p class="mob-sys">Thu 17 Sep at 22:14</p>
     <p class="msg in"><span class="hide"><em>Shane:</em> </span>saw your tweet</p>
@@ -2728,7 +2728,7 @@
 
 <p>Under your last message, Twitter/X says "Sent", or "Seen" once the other person has read it. Add it with <code>status</code>, straight after the message:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <div class="mob-body">
     <p class="msg out"><span class="hide"><em>Ilya:</em> </span>I am always funny</p>
     <p class="status">Seen</p>
@@ -2742,7 +2742,7 @@
 
 <p>To show a reaction under a message, add a <code>reacts</code> paragraph straight after it. Add <code>out</code> to put it on the right, under one of your own messages. The two <code>hide</code> spans are <strong>only for readers with the workskin off</strong>, so the reaction reads "[Reactions: &#128527; 1]" instead of a stray emoji:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <div class="mob-body">
     <p class="msg in"><span class="hide"><em>Shane:</em> </span>ok it was a little bit funny</p>
     <p class="reacts"><span class="hide">[Reactions: </span>&#128527; 1<span class="hide">]</span></p>
@@ -2760,7 +2760,7 @@
 
 <p>When someone replies to a particular message, Twitter/X shows "Replied to" and the name in small grey writing, then the message they're replying to in an outlined bubble, then the reply. They are three lines, one after the other: <code>reply</code>, then <code>quote</code>, then the message. All three get <code>out</code> for one of your own replies. The hidden brackets round the quoted message are for readers with the workskin off:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <div class="mob-body">
     <p class="reply out">Replied to Shane</p>
     <p class="quote out"><span class="hide">(</span>it wasn't<span class="hide">)</span></p>
@@ -2785,7 +2785,7 @@
 
 <p>A voice message is a message with <code>voice</code>, holding a play button in <code>twdm-play</code>, an empty <code>twdm-wave</code> span (the CSS draws the sound bars) and the length in <code>twdm-length</code>:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <div class="mob-body">
     <p class="msg out voice">
       <span class="hide"><em>Ilya:</em> </span>
@@ -2807,7 +2807,7 @@
 
 <p>A picture in a DM is built the same way as in every chat app. Add <code>gallery</code> to the message, then put a <code>photos one</code> line inside it, with one <code>photo</code> holding the picture tag. To describe the picture in words instead, put an <code>img-desc</code> span in the <code>photo</code>:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <div class="mob-body">
     <div class="msg in gallery">
       <p class="hide"><em>Shane:</em></p>
@@ -2845,7 +2845,7 @@
 
 <p>For a group DM, put the group's name and picture in the header. Then each run of messages from one person goes in a <code>row</code>, with their round <code>avatar</code> picture first, then their name in a <code>who</code> line, then their messages. The picture sits beside the last message of the run, the way it does in the app:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <div class="mob-body">
     <div class="row">
       <p class="avatar colour4">HP</p>
@@ -2868,7 +2868,7 @@
 
 <p>The name shows either way, so the first message only needs a hidden colon after the name, not the full label - the messages after it, and your own messages with no name above them, still need that. The picture can be initials with a colour (<code>colour1</code> to <code>colour10</code>), a picture tag inside a <code>pfp</code> span, or a profile, like Shane's:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <div class="mob-body">
     <div class="row">
       <p class="avatar">
@@ -2890,7 +2890,7 @@
 
 <p>For a character with a profile, the <code>who</code> line can use their profile name too, in a name span with the name typed inside it in a <code>hide</code> span:</p>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <div class="mob-body">
     <div class="row">
       <p class="avatar">
@@ -2922,7 +2922,7 @@
 
 <p>You don't need a whole thread. Any part works by itself inside its container. Here's a reply with no tweet above it, for when there's prose in between, and a DM message bar by itself:</p>
 
-<div class="mob tw-reply post theme-auto">
+<div class="mob tw-reply post">
   <p class="tw-replying">Replying to <span class="fake-link">@ZimBits</span></p>
   <p class="top">
     <span class="avatar colour4">HL</span><span class="hide"> </span>
@@ -2933,7 +2933,7 @@
   <p class="text">I said what I said</p>
 </div>
 
-<pre><code>&lt;div class="mob tw-reply post theme-auto"&gt;
+<pre><code>&lt;div class="mob tw-reply post"&gt;
   &lt;p class="tw-replying"&gt;Replying to &lt;span class="fake-link"&gt;@ZimBits&lt;/span&gt;&lt;/p&gt;
   &lt;p class="top"&gt;
     &lt;span class="avatar colour4"&gt;HL&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
@@ -2944,14 +2944,14 @@
   &lt;p class="text"&gt;I said what I said&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<div class="mob twdm theme-auto">
+<div class="mob twdm">
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
     <span class="msgbar">Message<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span>
   </p>
 </div>
 
-<pre><code>&lt;div class="mob twdm theme-auto"&gt;
+<pre><code>&lt;div class="mob twdm"&gt;
   &lt;p class="footer"&gt;
     &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="msgbar"&gt;Message&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;

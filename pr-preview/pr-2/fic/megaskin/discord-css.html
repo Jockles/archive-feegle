@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=9c9f7b74" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=ea7c7461" id="creator-style">
 </head>
 <body>
 <header>
@@ -88,7 +88,7 @@
       <li><a href="#s19-5-2">19.5.2 Links</a></li>
     </ul>
   </li>
-  <li><a href="#s19-6">19.6 Dark and Auto Themes</a></li>
+  <li><a href="#s19-6">19.6 Dark Theme</a></li>
   <li><a href="#s19-7">19.7 Parts From the Other Chat Apps</a></li>
   <li><a href="#s19-8">19.8 Taking Parts Out</a></li>
 </ul>
@@ -103,7 +103,7 @@
 
 <h3 id="s19-2">19.2 How the Module is Laid Out</h3>
 
-<p>The usual order - the main rules, Links, Dark theme and Auto theme - with one extra part at the end, for parts borrowed from the other chat apps. Discord is the odd one out in a few ways:</p>
+<p>The usual order - the main rules, Links, and Dark theme - with one extra part at the end, for parts borrowed from the other chat apps. Discord is the odd one out in a few ways:</p>
 
 <ul>
   <li>It's built from the same parts as the other chat apps (<code>mob-header</code>, <code>row</code>, <code>avatar</code>, <code>who</code>, <code>msg</code>, <code>footer</code>), but with no bubbles: the messages are plain text beside a round picture.</li>
@@ -593,9 +593,9 @@
 
 <p>Links are Discord's blue, and get underlined when you hover.</p>
 
-<h3 id="s19-6">19.6 Dark and Auto Themes</h3>
+<h3 id="s19-6">19.6 Dark Theme</h3>
 
-<p>The dark theme is Discord's classic dark grey (<code>rgb(54, 57, 63)</code>) with light text. Code blocks, embeds and reactions go a shade darker, links go brighter, the names get their lighter colours, and the header icons and the message box button swap to their light versions. The spoilers get their own dark colours, with the same 68-year trick. The auto theme is the same again, and plain <code>dc</code> or <code>theme-light</code> is the light theme.</p>
+<p>The dark theme is Discord's classic dark grey (<code>rgb(54, 57, 63)</code>) with light text. Code blocks, embeds and reactions go a shade darker, links go brighter, the names get their lighter colours, and the header icons and the message box button swap to their light versions. The spoilers get their own dark colours, with the same 68-year trick. Plain <code>dc</code> or <code>theme-light</code> is the light theme.</p>
 
 <h3 id="s19-7">19.7 Parts From the Other Chat Apps</h3>
 
@@ -603,7 +603,7 @@
 
 <h3 id="s19-8">19.8 Taking Parts Out</h3>
 
-<p>Search for the class names and delete every rule with them in, including in the dark and auto blocks:</p>
+<p>Search for the class names and delete every rule with them in, including in the dark block:</p>
 
 <ul>
   <li><strong>Header:</strong> <code>mob-header</code>, <code>chat-name</code>, <code>hashtag</code>, <code>locked</code> and <code>at-symbol</code>.</li>
