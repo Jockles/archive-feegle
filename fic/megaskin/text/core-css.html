@@ -47,7 +47,7 @@
 
 <p>Sizes come in a few units. <code>px</code> is a fixed size on the screen. <code>em</code> goes by the size of the text, so <code>2em</code> is twice as big as the words. <code>%</code> is a share of the space around it.</p>
 
-<p>Rules inside <code>@media (prefers-color-scheme: dark) { }</code> only count when the reader's device is in dark mode. That's how the auto theme works.</p>
+<p>Rules inside <code>@media (prefers-color-scheme: dark) { }</code> only count when the reader's device is in dark mode. That's how the auto theme works on this site. AO3 removes the <code>@media</code> line but keeps the rules, so on AO3 they always count.</p>
 
 <h3>How the CSS is Laid Out</h3>
 
@@ -856,7 +856,7 @@
 <ul>
   <li>The module's normal rules are its light theme, so a chat with <code>theme-light</code>, or with no theme class at all, is light.</li>
   <li><code>theme-dark</code> has its own rules, which swap the colours over.</li>
-  <li><code>theme-auto</code> has a copy of the dark rules wrapped in <code>@media (prefers-color-scheme: dark)</code>. That asks the reader's device whether it's in dark mode, and only uses the dark colours if it is.</li>
+  <li><code>theme-auto</code> has a copy of the dark rules wrapped in <code>@media (prefers-color-scheme: dark)</code>. That asks the reader's device whether it's in dark mode, and only uses the dark colours if it is. AO3 removes the <code>@media</code> line and keeps the rules, so on AO3 <code>theme-auto</code> is always dark.</li>
 </ul>
 
-<p>AO3 doesn't let a work skin see which AO3 site skin the reader has picked, so <code>theme-auto</code> goes by their device instead. The next chapter shows what that looks like in practice, with the iMessage CSS.</p>
+<p>A work skin can't see which AO3 site skin the reader has picked, so on this site <code>theme-auto</code> goes by their device instead. The next chapter shows what that looks like in practice, with the iMessage CSS.</p>
