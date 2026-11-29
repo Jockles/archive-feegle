@@ -363,6 +363,29 @@
 
 #workskin .tb .stat.right .ic { margin-right: 0; }
 
+/* ---- clickable buttons: <details class="stat likes tog"> with the button in its summary ---- */
+#workskin .tb .tog summary {
+  display: inline-block;
+  list-style: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+#workskin .tb .tog summary::-webkit-details-marker { display: none; }
+
+#workskin .tb .tog summary::marker { content: ""; }
+
+/* the two numbers: off shows to begin with, on shows after a click */
+#workskin .tb .tog .on { display: none; }
+
+#workskin .tb .tog[open] .on { display: inline; }
+
+#workskin .tb .tog[open] .off { display: none; }
+
+/* a liked heart is red and filled in: add liked to the stat, or let the reader click a tog */
+#workskin .tb .stat.liked .ic.ic-heart,
+#workskin .tb .tog[open] .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png); }
+
 /* quote post: <p class="quote">text</p><p class="tb-source">&mdash; someone</p> */
 #workskin .tb .quote { font-family: Georgia, serif; font-size: 1.9em; line-height: 1.25; }
 
