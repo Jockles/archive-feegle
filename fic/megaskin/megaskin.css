@@ -1183,8 +1183,8 @@
 #workskin .voice > br,
 #workskin .tb-row > br,
 #workskin .wa-call > br,
-#workskin .dc-call > br,
-#workskin .dc-group > br,
+#workskin .call > br,
+#workskin .avatars > br,
 #workskin .dc-option > br,
 #workskin .who > br,
 #workskin .mob-header > br,
@@ -7440,7 +7440,7 @@
 /* the icons in the header and the message box */
 #workskin .dc .mob-header .ic,
 #workskin .dc .footer .ic,
-#workskin .dc .dc-call > .ic,
+#workskin .dc .call > .ic,
 #workskin .dc .dc-option > .ic {
   display: inline-block;
   width: 1.25rem;
@@ -7508,7 +7508,7 @@
 #workskin .dc .mob-header .avatar.dnd::before { right: 0.031rem; bottom: 0.125rem; width: 0.313rem; height: 0.125rem; border-radius: 0.063rem; }
 
 /* a group DM: two pictures overlapping, in place of the one avatar (see Group DMs below) */
-#workskin .dc .mob-header > .dc-group {
+#workskin .dc .mob-header > .avatars {
   position: absolute;
   left: 1rem;
   top: 12px;
@@ -7516,32 +7516,35 @@
   height: 2rem;
 }
 
-#workskin .dc .mob-header .dc-group .avatar { top: 0; left: 0; width: 1.25rem; height: 1.25rem; font-size: 0.438rem; }
+#workskin .dc .mob-header .avatars .avatar { top: 0; left: 0; width: 1.25rem; height: 1.25rem; font-size: 0.438rem; }
 
-#workskin .dc .mob-header .dc-group .avatar ~ .avatar { top: auto; left: auto; right: 0; bottom: 0; width: 1.5rem; height: 1.5rem; }
+#workskin .dc .mob-header .avatars .avatar ~ .avatar { top: auto; left: auto; right: 0; bottom: 0; width: 1.5rem; height: 1.5rem; }
 
-#workskin .dc .mob-header .dc-group .avatar::before,
-#workskin .dc .mob-header .dc-group .avatar::after { display: none; }
+#workskin .dc .mob-header .avatars .avatar::before,
+#workskin .dc .mob-header .avatars .avatar::after { display: none; }
 
-#workskin .dc .mob-header:has(> .dc-group) { padding-left: 3.75rem; }
+#workskin .dc .mob-header:has(> .avatars) { padding-left: 3.75rem; }
 
-#workskin .dc .mob-header:has(> .back) > .dc-group { left: 3rem; }
+#workskin .dc .mob-header:has(> .back) > .avatars { left: 3rem; }
 
-#workskin .dc .mob-header:has(> .back):has(> .dc-group) { padding-left: 6.25rem; }
+#workskin .dc .mob-header:has(> .back):has(> .avatars) { padding-left: 6.25rem; }
 
-/* how many people are online, under the name, with a green dot (optional): <span class="online">1 Online</span> */
-#workskin .dc .mob-header:has(> .online) { padding-top: 0.625rem; line-height: 1.25rem; }
+/* how many people are online, under the name, with a green dot (optional): <span class="status">1 Online</span> */
+#workskin .dc .mob-header:has(> .status) { padding-top: 0.625rem; line-height: 1.25rem; }
 
-#workskin .dc .mob-header:has(> .online) > .chat-name { display: block; overflow: hidden; text-overflow: ellipsis; }
+#workskin .dc .mob-header:has(> .status) > .chat-name { display: block; overflow: hidden; text-overflow: ellipsis; }
 
-#workskin .dc .mob-header > .online {
+#workskin .dc .mob-header > .status {
   display: block;
+  margin: 0;
+  text-align: left;
+  opacity: 1;
   font-size: 0.75rem;
   line-height: 1rem;
   color: rgb(94, 103, 114);
 }
 
-#workskin .dc .mob-header > .online::before {
+#workskin .dc .mob-header > .status::before {
   content: "";
   display: inline-block;
   width: 0.5rem;
@@ -7716,14 +7719,14 @@
 #workskin .dc .dc-start .btn.red { color: rgb(255, 255, 255); background-color: rgb(218, 55, 60); }
 
 /* ---- Group DMs
-   Two people's pictures overlapping, in the header or at the start. Put them in a dc-group span,
+   Two people's pictures overlapping, in the header or at the start. Put them in a avatars span,
    in place of the one avatar. A group with its own picture uses one avatar as usual.
-   <span class="dc-group"><span class="avatar"><span class="pfp pfp-ilya"></span></span><span class="avatar colour4">HP</span></span> */
-#workskin .dc .dc-group { display: block; position: relative; }
+   <span class="avatars"><span class="avatar"><span class="pfp pfp-ilya"></span></span><span class="avatar colour4">HP</span></span> */
+#workskin .dc .avatars { display: block; position: relative; }
 
-#workskin .dc .dc-group .avatar { position: absolute; top: 0; left: 0; margin: 0; }
+#workskin .dc .avatars .avatar { position: absolute; top: 0; left: 0; margin: 0; }
 
-#workskin .dc .dc-group .avatar ~ .avatar {
+#workskin .dc .avatars .avatar ~ .avatar {
   top: auto;
   left: auto;
   right: 0;
@@ -7733,7 +7736,7 @@
 }
 
 /* only two pictures fit, so a third one (or more) is hidden */
-#workskin .dc .dc-group .avatar ~ .avatar ~ .avatar { display: none; }
+#workskin .dc .avatars .avatar ~ .avatar ~ .avatar { display: none; }
 
 /* the start of a group: add group to the dc-start box and it all goes in the middle.
    <div class="dc-start group"> the picture(s), who, a plain p, then dc-option lines </div> */
@@ -7742,13 +7745,13 @@
 #workskin .dc .dc-start.group .who { justify-content: center; }
 
 #workskin .dc .dc-start.group > .avatar,
-#workskin .dc .dc-start.group > .dc-group { margin: 0 auto 0.75rem; }
+#workskin .dc .dc-start.group > .avatars { margin: 0 auto 0.75rem; }
 
-#workskin .dc .dc-start .dc-group { width: 5.25rem; height: 5.25rem; }
+#workskin .dc .dc-start .avatars { width: 5.25rem; height: 5.25rem; }
 
-#workskin .dc .dc-start .dc-group .avatar { width: 3.5rem; height: 3.5rem; margin: 0; font-size: 1.25rem; }
+#workskin .dc .dc-start .avatars .avatar { width: 3.5rem; height: 3.5rem; margin: 0; font-size: 1.25rem; }
 
-#workskin .dc .dc-start .dc-group .avatar ~ .avatar { width: 3.75rem; height: 3.75rem; border-width: 0.25rem; }
+#workskin .dc .dc-start .avatars .avatar ~ .avatar { width: 3.75rem; height: 3.75rem; border-width: 0.25rem; }
 
 /* a big button with an icon, the words, a grey line under them (optional) and a › at the end:
    <p class="dc-option"><span class="ic ic-members">&#128101;</span> Add Members</p>
@@ -7795,9 +7798,9 @@
 
 /* a call in a DM, between the messages: a grey box with the phone, what happened,
    how long and when, and the pictures of who joined on the right.
-   <div class="dc-call"><span class="ic ic-phone">&#128222;</span> <b>Call Ended</b> <span class="length">an hour - 07:19</span> <span class="faces"> ... </span></div>
-   Add missed for a missed call, in red: <div class="dc-call missed"> */
-#workskin .dc .dc-call {
+   <div class="call"><span class="ic ic-phone">&#128222;</span> <b>Call Ended</b> <span class="length">an hour - 07:19</span> <span class="faces"> ... </span></div>
+   Add missed for a missed call, in red: <div class="call missed"> */
+#workskin .dc .call {
   position: relative;
   margin: 1rem 0.75rem 0;
   padding: 0.75rem 4.5rem 0.75rem 3.5rem;
@@ -7805,7 +7808,7 @@
   background-color: rgb(242, 243, 245);
 }
 
-#workskin .dc .dc-call > .ic {
+#workskin .dc .call > .ic {
   position: absolute;
   left: 1rem;
   top: 50%;
@@ -7814,20 +7817,20 @@
   height: 1.5rem;
 }
 
-#workskin .dc .dc-call b { display: block; font-weight: 600; }
+#workskin .dc .call b { display: block; font-weight: 600; }
 
-#workskin .dc .dc-call .length { display: block; font-size: 0.75rem; color: rgb(94, 103, 114); }
+#workskin .dc .call .length { display: block; font-size: 0.75rem; color: rgb(94, 103, 114); }
 
-#workskin .dc .dc-call.missed b { color: rgb(218, 55, 60); }
+#workskin .dc .call.missed b { color: rgb(218, 55, 60); }
 
-#workskin .dc .dc-call .faces {
+#workskin .dc .call .faces {
   position: absolute;
   right: 1rem;
   top: 50%;
   margin: -0.875rem 0 0;
 }
 
-#workskin .dc .dc-call .face { width: 1.5rem; height: 1.5rem; font-size: 0.563rem; border-color: rgb(242, 243, 245); }
+#workskin .dc .call .face { width: 1.5rem; height: 1.5rem; font-size: 0.563rem; border-color: rgb(242, 243, 245); }
 
 /* a picture in a message (see CHAT PHOTOS in the Core part) */
 #workskin .dc .photos { max-width: 360px; overflow: hidden; border-radius: 0.5rem; }
@@ -8444,7 +8447,7 @@
 #workskin .dc .mob-body > .msg > .hide em { font-style: normal; }
 
 /* anything else between the messages (reactions, a reply line, typing dots) lines up with the messages */
-#workskin .dc .mob-body > :not(.row):not(.msg):not(.mob-sys):not(.dc-start):not(.dc-call) { padding: 0.25rem 1rem 0 4rem; }
+#workskin .dc .mob-body > :not(.row):not(.msg):not(.mob-sys):not(.dc-start):not(.call) { padding: 0.25rem 1rem 0 4rem; }
 
 #workskin .dc .mob-body > .typing-indicator { margin-top: 1.063rem; padding: 0.125rem 1rem 0.125rem 4rem; }
 
@@ -8469,7 +8472,7 @@
 #workskin .dc.wide .mob-sys.dc-new-user.dc-new-user,
 #workskin .dc.wide .mob-sys.dc-renamed.dc-renamed { padding-right: 3rem; padding-left: 4.5rem; }
 
-#workskin .dc.wide .mob-body > :not(.row):not(.msg):not(.mob-sys):not(.dc-start):not(.dc-call) { padding-right: 3rem; padding-left: 4.5rem; }
+#workskin .dc.wide .mob-body > :not(.row):not(.msg):not(.mob-sys):not(.dc-start):not(.call) { padding-right: 3rem; padding-left: 4.5rem; }
 
 #workskin .dc.wide .row > .avatar { left: 1.25rem; }
 
@@ -8503,11 +8506,11 @@
 
 #workskin .dc.wide .mob-header .chat-name::after { content: none; }
 
-#workskin .dc.wide .mob-header:has(> .dc-group) { padding-left: 3.75rem; }
+#workskin .dc.wide .mob-header:has(> .avatars) { padding-left: 3.75rem; }
 
-#workskin .dc.wide .mob-header:has(> .back) > .dc-group { left: 1rem; }
+#workskin .dc.wide .mob-header:has(> .back) > .avatars { left: 1rem; }
 
-#workskin .dc.wide .dc-call { margin-left: 1rem; margin-right: 1rem; }
+#workskin .dc.wide .call { margin-left: 1rem; margin-right: 1rem; }
 
 #workskin .dc.wide .dc-new-user .time,
 #workskin .dc.wide .dc-renamed .time { display: inline; margin-left: 0.25rem; }
@@ -8549,22 +8552,22 @@
 
 #workskin .dc.theme-dark .face { border-color: rgb(54, 57, 63); }
 
-#workskin .dc.theme-dark .dc-call,
+#workskin .dc.theme-dark .call,
 #workskin .dc.theme-dark .dc-option { background-color: rgb(47, 49, 54); }
 
-#workskin .dc.theme-dark .dc-group .avatar ~ .avatar { border-color: rgb(54, 57, 63); }
+#workskin .dc.theme-dark .avatars .avatar ~ .avatar { border-color: rgb(54, 57, 63); }
 
-#workskin .dc.theme-dark .mob-header > .online,
+#workskin .dc.theme-dark .mob-header > .status,
 #workskin .dc.theme-dark .dc-option .bottom,
 #workskin .dc.theme-dark .dc-option::after { color: rgb(163, 166, 170); }
 
 #workskin .dc.theme-dark .mob-sys.dc-renamed::before { background-image: url(https://images.squidge.org/images/2026/12/01/dc-pencil-dark.png); }
 
-#workskin .dc.theme-dark .dc-call .face { border-color: rgb(47, 49, 54); }
+#workskin .dc.theme-dark .call .face { border-color: rgb(47, 49, 54); }
 
-#workskin .dc.theme-dark .dc-call .length { color: rgb(163, 166, 170); }
+#workskin .dc.theme-dark .call .length { color: rgb(163, 166, 170); }
 
-#workskin .dc.theme-dark .dc-call.missed b { color: rgb(242, 63, 67); }
+#workskin .dc.theme-dark .call.missed b { color: rgb(242, 63, 67); }
 
 #workskin .dc.theme-dark .dc-start .btn:not(.blue):not(.red) { color: rgb(255, 255, 255); background-color: rgb(79, 84, 92); }
 
