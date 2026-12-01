@@ -31,7 +31,7 @@
 //          faces (cast names for the header pictures), app (the app screen) and bar.
 //          Discord chats ("dc") can set chan ("hashtag", "locked", "dm" for a DM with their picture, "at-symbol" for one with an @,
 //          "none", or "dm-none"), title, sub (the channel's description), dcStatus ("online", "idle" or "dnd"), dcStart with
-//          startHandle, startServers, startFaces and startBtns (the start of a DM) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
+//          startHandle, startServers, startFaces and startBtnList ({ text, colour: "", "blue" or "red" }; or startBtns, typed with commas) (the start of a DM) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
 //          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
 //          an optional date), and "dcjoin" is someone joining (by: who joined; the text is the line, with their name in it).
 (function () {

@@ -663,6 +663,12 @@
   function dcWith(b) { return char(b.dmWith) || others(b)[0]; }
   // the start of a DM: the other person's picture, name and username, then the mutual servers and the buttons
   function dcStartHandle(b, c) { return t(b.startHandle) || (isProfile(c) ? dcHandle(c) : nameOf(c).toLowerCase().replace(/\s+/g, "")); }
+  // the buttons at the start of a DM, each grey, blue or red (older saves typed them in one box, with commas)
+  function dcBtns(b) {
+    if (!b.startBtnList) b.startBtnList = t(b.startBtns).split(/\s*,\s*/).filter(Boolean).map(function (x) { return { text: x, colour: "" }; });
+    delete b.startBtns;
+    return b.startBtnList;
+  }
   function dcStart(b) {
     var c = dcWith(b); if (!c) return [];
     var nm = isProfile(c) ? appBit(c, "dc", "name") || nameOf(c) : nameOf(c);
@@ -670,9 +676,9 @@
       "  " + (isProfile(c) ? '<p class="who pfp-' + slugOf(c) + '">' + pSpan("name", c, null, nm) + "</p>" : '<p class="who ' + colourClass(c) + '">' + esc(nm) + "</p>"),
       "  " + (isProfile(c) ? '<p class="handle pfp-' + slugOf(c) + '"><span class="hide">' + esc(dcStartHandle(b, c)) + "</span></p>" : '<p class="handle">' + esc(dcStartHandle(b, c)) + "</p>"),
       "  <p>This is the beginning of your direct message history with <b>" + esc(nm) + "</b>.</p>"];
-    var faces = emojis(b.startFaces), btns = t(b.startBtns).split(/\s*,\s*/).filter(Boolean), sv = t(b.startServers);
+    var faces = emojis(b.startFaces), btns = dcBtns(b).filter(function (x) { return t(x.text); }), sv = t(b.startServers);
     if (faces.length || sv || btns.length) L.push('  <p class="servers">' + (faces.length ? '<span class="faces">' + faces.map(function (f) { return '<span class="face">' + esc(f) + "</span>"; }).join("") + "</span>" : "") +
-      esc(sv) + (sv && btns.length ? '<span class="dot"> • </span>' : "") + btns.map(function (x) { return '<span class="btn">' + esc(x) + "</span>"; }).join("") + "</p>");
+      esc(sv) + (sv && btns.length ? '<span class="dot"> • </span>' : "") + btns.map(function (x) { return '<span class="btn' + (/^(blue|red)$/.test(x.colour) ? " " + x.colour : "") + '">' + esc(t(x.text)) + "</span>"; }).join("") + "</p>");
     L.push("</div>");
     return L;
   }
@@ -2025,8 +2031,11 @@
       var sc = dcWith(b);
       h.push('<div class="fb-acct"><div class="fb-grid"><div>' + field(P + ".startHandle", "Their username", { ph: sc ? dcStartHandle(Object.assign({}, b, { startHandle: "" }), sc) : "" }) + "</div><div>" +
         field(P + ".startServers", "Mutual servers", { ph: "3 Mutual Servers" }) + "</div></div>" +
-        '<div class="fb-grid"><div>' + field(P + ".startFaces", "The servers' pictures (emojis)", { ph: "🐱🤖🏒" }) + "</div><div>" +
-        field(P + ".startBtns", "Buttons, with commas between", { ph: "Remove Friend, Block" }) + "</div></div></div>");
+        '<div class="fb-grid"><div>' + field(P + ".startFaces", "The servers' pictures (emojis)", { ph: "🐱🤖🏒" }) + "</div></div>" +
+        '<p class="hint">Buttons:</p>' + dcBtns(b).map(function (x, k) {
+          return '<div class="fb-row">' + field(P + ".startBtnList." + k + ".text", "", { ph: "Add Friend" }) +
+            field(P + ".startBtnList." + k + ".colour", "", { type: "select", options: [["", "Grey"], ["blue", "Blue"], ["red", "Red"]] }) + btn("dcbtn-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
+        }).join("") + btn("dcbtn-add:" + i, "+ A button") + "</div>");
     }
     h.push('<div class="fb-grid">');
     h.push("<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>");
@@ -2738,7 +2747,10 @@
       if (ssv) {
         var fs = ssv.querySelector(":scope > span.faces");
         b.startFaces = fs ? Array.prototype.map.call(fs.children, function (x) { return x.textContent; }).join("") : "";
-        b.startBtns = Array.prototype.map.call(ssv.querySelectorAll(":scope > span.btn"), function (x) { return x.textContent; }).join(", ");
+        b.startBtnList = Array.prototype.map.call(ssv.querySelectorAll(":scope > span.btn"), function (x) {
+          var cl = x.className.replace(/^btn\s*/, ""); if (cl && !/^(blue|red)$/.test(cl)) no();
+          return { text: x.textContent, colour: cl };
+        });
         b.startServers = Array.prototype.filter.call(ssv.childNodes, function (x) { return x.nodeType === 3; }).map(function (x) { return x.nodeValue; }).join("").trim();
       }
     }
@@ -3828,6 +3840,8 @@
       case "dcr-del": m.dcReacts.splice(n[2], 1); break;
       case "typer-add": (b.typers = b.typers || []).push((others(b)[0] || S.cast[0] || {}).id || ""); break;
       case "typer-del": b.typers.splice(n[1], 1); break;
+      case "dcbtn-add": dcBtns(b).push({ text: "", colour: "" }); break;
+      case "dcbtn-del": dcBtns(b).splice(n[1], 1); break;
       case "photo-add": m.photos.push({ url: "", alt: "", desc: "", land: false }); break;
       case "photo-del": m.photos.splice(n[2], 1); break;
       case "face-add": (m.faces = m.faces || []).push(S.cast[0] ? S.cast[0].id : ""); break;
