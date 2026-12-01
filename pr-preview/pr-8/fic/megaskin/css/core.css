@@ -102,8 +102,7 @@
   top: 0; /* nudges the initials down (1px, 2px) or up (-1px, -2px) */
 }
 
-/* the tiny circles in Discord replies and Instagram's "Liked by" line get smaller initials */
-#workskin .dc .reply .pfp::before { font-size: 0.4em; }
+/* the tiny circles in Instagram's "Liked by" line get smaller initials */
 #workskin .ig .ig-like-pfp .pfp::before { font-size: 0.75em; }
 
 /* Instagram's account picture is bigger than its text, so its initials need a bigger size */
