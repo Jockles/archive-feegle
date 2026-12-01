@@ -74,7 +74,7 @@
 #workskin .dc .mob-header .chat-name::after { content: " \203A"; color: rgb(94, 103, 114); }
 
 /* the back arrow (optional), with a red count of unread messages:
-   <span class="back"><span class="ic ic-back">&#8592;</span><span class="badge">99</span></span> */
+   <span class="back"><span class="ic ic-back">&#8592;</span><span class="badge"><span class="hide"> (</span>99<span class="hide">)</span></span></span> */
 #workskin .dc .mob-header > .back {
   position: absolute;
   left: 1rem;
@@ -453,11 +453,12 @@
 #workskin .dc .link-img img { display: block; max-width: 100%; border-radius: 0.25rem; }
 
 /* a video: a picture with a play button in the middle.
-   <p class="photos one video"> in a message, or <p class="link-img video"> in a link card */
+   <p class="photos one video"> in a message, or <p class="link-img video"> in a link card.
+   The button only goes over a picture, never over a real video player */
 #workskin .dc .link-img.video { position: relative; display: inline-block; }
 
-#workskin .dc .photos.video .photo::after,
-#workskin .dc .link-img.video::after {
+#workskin .dc .photos.video .photo:has(> img)::after,
+#workskin .dc .link-img.video:has(> img)::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -485,8 +486,13 @@
 
 #workskin .dc .link-thumb img { display: block; width: 100%; height: auto; }
 
-/* likes, comments and shares (optional): <p class="stats"> */
+/* likes, comments and shares (optional), the same as a post's:
+   <div class="stats"><p class="stat likes"> icon, number </p> ... </div> */
 #workskin .dc .link-card .stats { margin-top: 0.75rem; font-size: 0.875rem; }
+
+#workskin .dc .link-card .stat { display: inline-block; margin: 0; }
+
+#workskin .dc .link-card .stat + .stat { margin-left: 0.75rem; }
 
 #workskin .dc .link-card .stats .ic {
   display: inline-block;
@@ -501,7 +507,6 @@
   background-size: contain;
 }
 
-#workskin .dc .link-card .stats .ic ~ .ic { margin-left: 0.75rem; }
 #workskin .dc .link-card .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-black.png); }
 #workskin .dc .link-card .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png); }
 #workskin .dc .link-card .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/share-black.png); }
