@@ -124,9 +124,10 @@
     b.msgs = msgs.map(function (line) {
       var x = line[2] || {};
       var m = newMsg(ids[line[0]] || line[0], line[1], x.time);
-      Object.keys(x).forEach(function (k) { if (["reacts", "photos", "link", "reply", "time", "by", "contact", "collabs", "faces", "tags", "dcReacts"].indexOf(k) < 0) m[k] = x[k]; });
+      Object.keys(x).forEach(function (k) { if (["reacts", "photos", "link", "reply", "time", "by", "contact", "collabs", "faces", "tags", "dcReacts", "callFaces"].indexOf(k) < 0) m[k] = x[k]; });
       if (x.dcReacts) m.dcReacts = x.dcReacts.map(function (r) { return { emoji: r.emoji, count: r.count || "1", me: !!r.me }; });
       if (x.by) m.by = ids[x.by];
+      if (x.callFaces) m.callFaces = x.callFaces.map(function (n) { return ids[n]; });
       if (x.contact) m.contact = ids[x.contact];
       if (x.collabs) m.collabs = x.collabs.map(function (g) { return { who: ids[g[0]], tick: !!g[1] }; });
       if (x.faces) m.faces = x.faces.map(function (n) { return ids[n]; });
@@ -665,6 +666,15 @@
   // a NEW line, a date line, or both
   function dcSys(m) {
     if (m.from === "dcnew") return '<p class="mob-sys dc-new">' + (t(m.text) ? "<span>" + fmt(m.text) + '</span><span class="hide"> - </span>' : "") + '<span class="dc-new-tag">New</span></p>';
+    if (m.from === "dccall") {
+      // a call in a DM: the phone, the title, how long and when, then who was in it
+      var fc = (m.callFaces || []).map(char).filter(Boolean);
+      return '<div class="dc-call' + (m.missed ? " missed" : "") + '"><span class="ic ic-phone">&#128222;</span><span class="hide"> </span><b>' + fmt(t(m.text) || (m.missed ? "Missed call" : "Call Ended")) +
+        '</b><span class="hide"> - </span><span class="length">' + esc(t(m.callLen)) + "</span>" +
+        (fc.length ? '<span class="faces">' + fc.map(function (c) {
+          return isProfile(c) ? '<span class="face"><span class="pfp pfp-' + slugOf(c) + '"></span></span>' : '<span class="face ' + colourClass(c) + '">' + esc(initials(c)) + "</span>";
+        }).join("") + "</span>" : "") + "</div>";
+    }
     if (m.from === "dcjoin") {
       var c = typer(b0, m), nm = c ? dcPlain(c) : "", tx = t(m.text) || "Welcome, " + nm + ".", i = tx.indexOf(nm);
       var who = '<b class="' + (c ? dcColour(c) : "") + '">' + (c ? dcNameHTML(c) : "") + "</b>";
@@ -733,7 +743,7 @@
     function close() { if (row) add(['<div class="row">'].concat(ind(row.lines, 1), ["</div>"])); row = null; }
     if (dm && b.dcStart) add(dcStart(b));
     b.msgs.forEach(function (m) {
-      if (m.from === "sys" || m.from === "dcnew" || m.from === "dcjoin") { close(); add([dcSys(m)]); return; }
+      if (m.from === "sys" || m.from === "dcnew" || m.from === "dcjoin" || m.from === "dccall") { close(); add([dcSys(m)]); return; }
       var c = char(m.from); if (!c) return;
       var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo; })[0];
       if (q && !char(q.from)) q = null;
@@ -1649,11 +1659,11 @@
   }
 
   function speakerOptions(b) {
-    if (b.type === "dc") return castOptions().concat([["sys", "Date line"], ["dcnew", "NEW line"], ["dcjoin", "Someone joins"]]);
+    if (b.type === "dc") return castOptions().concat([["sys", "Date line"], ["dcnew", "NEW line"], ["dcjoin", "Someone joins"], ["dccall", "A call"]]);
     return S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov ? " (phone owner)" : "")]; })
       .concat([["sys", "Date or notice line"]]).concat([["typing", "Typing dots"]]);
   }
-  function noteRow(m) { return m.from === "sys" || m.from === "typing" || m.from === "dcnew" || m.from === "dcjoin"; }
+  function noteRow(m) { return m.from === "sys" || m.from === "typing" || m.from === "dcnew" || m.from === "dcjoin" || m.from === "dccall"; }
 
   function msgRow(b, bi, m, mi) {
     var P = "blocks." + bi + ".msgs." + mi, wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm", dc = b.type === "dc", h = [];
@@ -1661,11 +1671,19 @@
     h.push('<li class="fb-msg' + side + '">');
     h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, help: noteRow(m) ? m.from : "", options: speakerOptions(b) }));
     if (m.from === "typing" || m.from === "dcjoin") { typer(b, m); h.push(field(P + ".by", "", { type: "select", re: true, options: S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov && !dc ? " (phone owner)" : "")]; }) })); }
-    if (m.from !== "typing") h.push(field(P + ".text", "", { ph: m.from === "sys" ? (dc ? "October 2, 2022" : "Today 11:48 PM") : m.from === "dcnew" ? "(a date, if you like)" : m.from === "dcjoin" ? "Welcome, " + (char(m.by) ? dcPlain(char(m.by)) : "") + ". We hope you brought pizza." : m.photos.length || m.link ? "(no text, open extras for more)" : "Message", cls: "fb-text" }));
+    if (m.from !== "typing") h.push(field(P + ".text", "", { ph: m.from === "sys" ? (dc ? "October 2, 2022" : "Today 11:48 PM") : m.from === "dcnew" ? "(a date, if you like)" : m.from === "dccall" ? (m.missed ? "Missed call from irozanov" : "Call Ended") : m.from === "dcjoin" ? "Welcome, " + (char(m.by) ? dcPlain(char(m.by)) : "") + ". We hope you brought pizza." : m.photos.length || m.link ? "(no text, open extras for more)" : "Message", cls: "fb-text" }));
     if ((wa || dc) && !noteRow(m) || m.from === "dcjoin") h.push(field(P + ".time", "", { ph: dc ? (mi && b.msgs[mi - 1].from === m.from ? "(goes under it)" : "Today at 9:15 AM") : "09:15", cls: "fb-time" + (dc ? " fb-dctime" : "") }));
     h.push('<span class="fb-tools">' + (noteRow(m) ? "" : btn("msg-more:" + bi + ":" + mi, m.open ? "Less" : "Extras", "Extras for this message")) +
       btn("msg-up:" + bi + ":" + mi, "&uarr;", "Move up") + btn("msg-down:" + bi + ":" + mi, "&darr;", "Move down") +
       btn("msg-ins:" + bi + ":" + mi, "+", "Add a message under this one") + btn("msg-del:" + bi + ":" + mi, "&times;", "Delete this message") + "</span></div>");
+    if (m.from === "dccall") {
+      // how long and when, missed or not, and the little faces of who was in the call
+      if (!m.callFaces) m.callFaces = [];
+      h.push('<div class="fb-extras"><div class="fb-row">' + field(P + ".callLen", "", { ph: "an hour – 05/10/2026 14:40" }) + field(P + ".missed", "Missed", { type: "check", re: true }) + "</div>" +
+        '<p class="hint">Who was in the call:</p>' + m.callFaces.map(function (id, k) {
+          return '<div class="fb-row">' + field(P + ".callFaces." + k, "", { type: "select", options: castOptions() }) + btn("callface-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>";
+        }).join("") + btn("callface-add:" + bi + ":" + mi, "+ Someone in the call") + "</div>");
+    }
     if (m.open && dc && !noteRow(m)) h.push(dcExtras(b, bi, m, mi, P));
     else if (m.open && !noteRow(m)) {
       // in the order the message shows them: what's above the bubble, then what's in it, then what's under it
@@ -2826,6 +2844,20 @@
       }
       b.msgs.push(m = newMsg("sys", textBack(inl(n))));
     }
+    function callBack(n) {
+      var ck = kids(n), fs = ck[5];
+      if (!is(ck[0], "span.ic-phone") || !is(ck[1], "span.hide") || !is(ck[2], "b") || !is(ck[3], "span.hide") || !is(ck[4], "span.length") || ck.length > 6 || fs && !is(fs, "span.faces")) no();
+      b.msgs.push(m = newMsg("dccall", textBack(inl(ck[2])))); m.missed = n.classList.contains("missed"); m.callLen = ck[4].textContent;
+      m.callFaces = fs ? kids(fs).map(function (f) {
+        if (!is(f, "span.face")) no();
+        var pp = f.querySelector(":scope > span.pfp[class*=pfp-]"); if (pp) return personBySlug(pp.className.match(/pfp-([a-z0-9-]+)/)[1]).id;
+        // initials and a colour: whoever in the cast has them, or someone new
+        var tx = f.textContent.trim(), col = (f.className.match(/(?:^|\s)colour(\d+)/) || [])[1];
+        var c = S.cast.filter(function (x) { return !isProfile(x) && initials(x) === tx && (!col || x.colour === col); })[0];
+        if (!c) { c = freshChar(tx); c.initials = tx; if (col) c.colour = col; }
+        return c.id;
+      }) : [];
+    }
     var bk = body ? kids(body) : [];
     if (is(bk[0], "div.dc-start")) {
       var sk = kids(bk.shift()), sav = sk[0], swho = sk[1], shd = sk[2], sp = sk[3], ssv = sk[4];
@@ -2852,6 +2884,7 @@
     }
     bk.forEach(function (n) {
       if (is(n, "p.mob-sys")) { sys(n); return; }
+      if (is(n, "div.dc-call")) { callBack(n); return; }
       if (!is(n, "div.row")) no();
       var rk = kids(n), quote = null;
       if (is(rk[0], "p.reply")) {
@@ -3457,7 +3490,7 @@
   // stays on one line; one with a block inside puts every child on its own line, two spaces in; one with only inline
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
-  var SPLIT_SAFE = ["div.row", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.ig-collab", "span.ig-like-pfp", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["div.row", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.back", "div.dc-call", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.ig-collab", "span.ig-like-pfp", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_BOXES = "mob dc tw-feed ig-feed tb-feed twc12-feed twc16-feed tw tw-reply ig igdm tb gm mail twdm wa imsg twc12 twc16".split(" ");
   var FMT_BLOCK = "div p table thead tbody tr td th ul ol li details summary blockquote h1 h2 h3 h4 h5 h6 pre hr".split(" ");
   var FMT_VOID = ["img", "br", "hr", "input"];
@@ -3957,6 +3990,8 @@
       case "dcr-del": m.dcReacts.splice(n[2], 1); break;
       case "typer-add": (b.typers = b.typers || []).push((others(b)[0] || S.cast[0] || {}).id || ""); break;
       case "typer-del": b.typers.splice(n[1], 1); break;
+      case "callface-add": (m.callFaces = m.callFaces || []).push((S.cast[0] || {}).id || ""); break;
+      case "callface-del": m.callFaces.splice(n[2], 1); break;
       case "dcbtn-add": dcBtns(b).push({ text: "", colour: "" }); break;
       case "dcface-add": dcFaces(b).push({ emoji: "", pic: "", alt: "" }); break;
       case "dcface-del": dcFaces(b).splice(n[1], 1); break;

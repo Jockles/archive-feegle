@@ -34,7 +34,8 @@
 //          (the buttons in the header and by the message box), dcStatus ("online", "idle" or "dnd"), dcStart with
 //          startHandle, startServers, startFaces (emojis; or startFaceList, { emoji } or { pic, alt } each) and startBtnList ({ text, colour: "", "blue" or "red" }; or startBtns, typed with commas) (the start of a DM) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
 //          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt; for a video, thumb, caption, dcVideo and bottom), dcVideo (the picture is a video's), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited (with editedFrom, what it said before), jumbo (a big emoji) and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
-//          an optional date), and "dcjoin" is someone joining (by: who joined; the text is the line, with their name in it).
+//          an optional date), and "dcjoin" is someone joining (by: who joined; the text is the line, with their name in it). "dccall" is a call (the text is its title;
+//          callLen, missed, and callFaces: cast names).
 (function () {
 var CAT1 = "https://images.squidge.org/images/2026/11/16/Cat1.jpg";
 var CAT2 = "https://images.squidge.org/images/2026/11/16/Cat2.jpg";
@@ -351,7 +352,8 @@ window.FB_EXAMPLES = [
       ["Ilya", "yes. he will cry. then he will make smoothie for every person at dinner", { time: "Today at 2:19 PM", reply: 8, dcReacts: [{ emoji: "😂", count: "1", me: true }] }],
       ["haydenpike", ":rainbowcheer:", { time: "Today at 2:19 PM" }],
       ["haydenpike", "ok ordered. it's getting delivered to yours", { time: "Today at 2:20 PM", edited: true, editedFrom: "ok ordered. it was $700, never tell Jackie" }],
-      ["Ilya", "I will hide it in ||my hockey bag||. he never looks in there", { time: "Today at 2:21 PM" }]
+      ["Ilya", "I will hide it in ||my hockey bag||. he never looks in there", { time: "Today at 2:21 PM" }],
+      ["dccall", "Call Ended", { callLen: "12 minutes – 05/10/2026 14:34", callFaces: ["haydenpike", "Ilya"] }]
     ]
   },
   {
