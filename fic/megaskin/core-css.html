@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 3: The Core CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=ef4e4ae6" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=ff3fb36a" id="creator-style">
 </head>
 <body>
 <header>
@@ -674,7 +674,7 @@
 
 <pre><code>/* PROFILE: Stan */
 #workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); }
-#workskin .wa .who.pfp-stan, #workskin .dc .who.pfp-stan { color: #d2782a; }
+#workskin .wa .who.pfp-stan, #workskin .dc .who.pfp-stan, #workskin .dc .chat-name.pfp-stan { color: #d2782a; }
 #workskin .name.pfp-stan::before { content: "Stan"; }
 #workskin .handle.pfp-stan::after { content: "PuckStan"; }
 #workskin .email.pfp-stan::after { content: "Puckstan@gmail.com"; }</code></pre>
@@ -683,7 +683,7 @@
 
 <ol>
   <li><strong>The picture.</strong> Any <code>pfp</code> span that also has <code>pfp-stan</code> gets this picture, in every app, so you only add the link once - however many times he turns up. Swap the link for your character's picture, ending in <code>.jpg</code>, <code>.png</code> or <code>.gif</code>. For a plain colour instead, use <code>background-color: #7d4fb0;</code>, like Yuna's. To put initials in the circle, add a line like <code>#workskin .pfp.pfp-stan::before { content: &quot;S&quot;; }</code>, like Holster's.</li>
-  <li><strong>The name colour.</strong> WhatsApp group names and Discord usernames are coloured, so this is Stan's colour in both. It does the same job as <code>colour1</code> to <code>colour10</code>, just for one character, so you don't need a colour class as well. Pick a colour you can read on white and on black, because readers will see it in both themes.</li>
+  <li><strong>The name colour.</strong> WhatsApp group names, Discord usernames and the name at the top of a Discord DM are coloured, so this is Stan's colour in all of them. It does the same job as <code>colour1</code> to <code>colour10</code>, just for one character, so you don't need a colour class as well. Pick a colour you can read on white and on black, because readers will see it in both themes.</li>
   <li><strong>The name.</strong> <code>&lt;span class=&quot;name pfp-stan&quot;&gt;&lt;/span&gt;</code> is an empty span, and <code>::before</code> with <code>content</code> fills it in with "Stan".</li>
   <li><strong>The handle.</strong> The same idea for <code>&lt;span class=&quot;handle pfp-stan&quot;&gt;&lt;/span&gt;</code>, but with <code>::after</code>. Leave the @ off - Twitter/X adds it for you (there's more on why in line 8 of Luca's, below).</li>
   <li><strong>The email address.</strong> The same again, for <code>&lt;span class=&quot;email pfp-stan&quot;&gt;&lt;/span&gt;</code>.</li>
@@ -743,13 +743,13 @@
 
 <p><strong>3. Name colour (every profile)</strong></p>
 
-<pre><code>#workskin .wa .who.pfp-luca, #workskin .dc .who.pfp-luca { color: #1f9e89; }</code></pre>
+<pre><code>#workskin .wa .who.pfp-luca, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }</code></pre>
 
-<p>WhatsApp group names and Discord usernames are coloured, so this sets Luca's colour in both. Pick one that you can read on white and on black, because readers will see it in both themes.</p>
+<p>WhatsApp group names, Discord usernames and the name at the top of a Discord DM are coloured, so this sets Luca's colour in all of them. Pick one that you can read on white and on black, because readers will see it in both themes.</p>
 
 <p><strong>4. A different name colour for one app</strong></p>
 
-<pre><code>#workskin .dc .who.pfp-luca { color: #e8734a; }</code></pre>
+<pre><code>#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #e8734a; }</code></pre>
 
 <p>Like line 2, a line for one app comes after the general line and wins there.</p>
 

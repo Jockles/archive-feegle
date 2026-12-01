@@ -45,9 +45,9 @@
       var u = url((apps[a.key] || {}).pic);
       if (u) L.push(list(a.sel, ".pfp." + p) + " { background-image: " + u + "; }");
     });
-    L.push("#workskin .wa .who." + p + ", #workskin .dc .who." + p + " { color: " + d.namecol + "; }");
+    L.push("#workskin .wa .who." + p + ", #workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.namecol + "; }");
     if (d.tbsq) L.push("#workskin .tb .pfp." + p + " { border-radius: 15%; }");
-    if (d.dccol) L.push("#workskin .dc .who." + p + " { color: " + d.dccol + "; }");
+    if (d.dccol) L.push("#workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.dccol + "; }");
     // a server tag: the letters, with an emoji before them, or a picture (which needs room on the left)
     var tagpic = url(d.dctagpic), tag = t(d.dctag), tagtext = t((tagpic ? "" : t(d.dctagemoji) + " ") + tag);
     if (tag || tagpic) {
