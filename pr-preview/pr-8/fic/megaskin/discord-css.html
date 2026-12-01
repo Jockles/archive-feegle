@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=bd45a23a" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=096d1007" id="creator-style">
 </head>
 <body>
 <header>
@@ -70,8 +70,9 @@
       <li><a href="#s19-3-2">19.3.2 Header</a></li>
       <li><a href="#s19-3-3">19.3.3 The Picture in a DM Header</a></li>
       <li><a href="#s19-3-4">19.3.4 The Start of a DM</a></li>
-      <li><a href="#s19-3-5">19.3.5 Footer</a></li>
-      <li><a href="#s19-3-6">19.3.6 Long Chats</a></li>
+      <li><a href="#s19-3-5">19.3.5 Group DMs</a></li>
+      <li><a href="#s19-3-6">19.3.6 Footer</a></li>
+      <li><a href="#s19-3-7">19.3.7 Long Chats</a></li>
     </ul>
   </li>
   <li><a href="#s19-4">19.4 Normal Messages</a>
@@ -266,9 +267,27 @@
 
 <p>The start of a DM reuses the usual <code>avatar</code> and <code>who</code>, just bigger. The server pictures are the shared overlapping <code>faces</code> from the core (each one has a minus left margin, so it slides a little over the one before, and a border the colour of the window makes the gap). In dark mode the border turns dark grey. The buttons are grey rounded boxes, and <code>blue</code> or <code>red</code> on one swaps its colour and turns its words white.</p>
 
-<h4 id="s19-3-5">19.3.5 Footer</h4>
+<h4 id="s19-3-5">19.3.5 Group DMs</h4>
 
-<h5 id="s19-3-5-1">19.3.5.1 Chat Box</h5>
+<pre><code>#workskin .dc .dc-group .avatar { position: absolute; top: 0; left: 0; margin: 0; }
+
+#workskin .dc .dc-group .avatar + .avatar {
+  top: auto;
+  left: auto;
+  right: 0;
+  bottom: 0;
+  border: 0.125rem solid rgb(255, 255, 255);
+}
+
+#workskin .dc .dc-start.group { text-align: center; }
+
+#workskin .dc .dc-option::after { content: "\203A"; ... }</code></pre>
+
+<p>Two pictures in a <code>dc-group</code> are both placed with <code>position: absolute</code>: the first in the top left corner, the second in the bottom right, with a border the colour of the window so it looks cut out of the first. The header and the start of the group each give the box and the pictures their own sizes. <code>group</code> on a <code>dc-start</code> puts everything in the middle. Each <code>dc-option</code> is a rounded grey box, with its icon placed in the padding on the left and the &#8250; added on the right by the skin. The "1 Online" line in the header gets its green dot from a <code>::before</code>, and the line for a new group name copies the look of the line for someone joining, with a pencil in place of the arrow.</p>
+
+<h4 id="s19-3-6">19.3.6 Footer</h4>
+
+<h5 id="s19-3-6-1">19.3.6.1 Chat Box</h5>
 
 <pre><code>#workskin .dc .footer {
   position: relative;
@@ -302,7 +321,7 @@
 
 </details>
 
-<h5 id="s19-3-5-2">19.3.5.2 Typing Indicator</h5>
+<h5 id="s19-3-6-2">19.3.6.2 Typing Indicator</h5>
 
 <pre><code>#workskin .dc .dc-typing { margin: 0 1.5rem; font-size: 0.875rem; line-height: 1rem; }
 
@@ -326,7 +345,7 @@
 
 <p>The line under the chat box that says who's typing. The dots start from the core CSS (see <a href="core-css.html#s3-12">Typing Dots</a>). Here they sit to the left of the names, and get bigger and darker from left to right, which gives a frozen version of Discord's bouncing dots.</p>
 
-<h4 id="s19-3-6">19.3.6 Long Chats</h4>
+<h4 id="s19-3-7">19.3.7 Long Chats</h4>
 
 <pre><code>#workskin .dc .mob-body { padding: 0 0 0.5rem 0; }</code></pre>
 

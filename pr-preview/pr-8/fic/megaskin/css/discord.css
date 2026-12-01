@@ -111,6 +111,7 @@
   position: absolute;
   right: 1rem;
   top: 0;
+  line-height: 56px;
 }
 
 #workskin .dc .mob-header .btns .ic + .ic { margin-left: 1.25rem; }
@@ -118,7 +119,8 @@
 /* the icons in the header and the message box */
 #workskin .dc .mob-header .ic,
 #workskin .dc .footer .ic,
-#workskin .dc .dc-call > .ic {
+#workskin .dc .dc-call > .ic,
+#workskin .dc .dc-option > .ic {
   display: inline-block;
   width: 1.25rem;
   height: 1.25rem;
@@ -138,6 +140,8 @@
 #workskin .dc .ic.ic-gift { background-image: url(https://images.squidge.org/images/2026/12/01/dc-gift-light.png); }
 #workskin .dc .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-black.png); }
 #workskin .dc .ic.ic-voice { background-image: url(https://images.squidge.org/images/2026/12/01/dc-voice-light.png); }
+#workskin .dc .ic.ic-members { background-image: url(https://images.squidge.org/images/2026/12/01/dc-members-light.png); }
+#workskin .dc .ic.ic-link { background-image: url(https://images.squidge.org/images/2026/12/01/dc-link-light.png); }
 
 /* a DM's small picture, in place of the @: <span class="avatar online"> with a colour or a pfp span.
    The dot at its corner: online (green), idle (yellow moon), dnd (red, do not disturb), or no word for offline (grey ring) */
@@ -181,6 +185,50 @@
 
 #workskin .dc .mob-header .avatar.idle::before { right: 0.156rem; bottom: 0.156rem; width: 0.313rem; height: 0.313rem; }
 #workskin .dc .mob-header .avatar.dnd::before { right: 0.031rem; bottom: 0.125rem; width: 0.313rem; height: 0.125rem; border-radius: 0.063rem; }
+
+/* a group DM: two pictures overlapping, in place of the one avatar (see Group DMs below) */
+#workskin .dc .mob-header > .dc-group {
+  position: absolute;
+  left: 1rem;
+  top: 12px;
+  width: 2rem;
+  height: 2rem;
+}
+
+#workskin .dc .mob-header .dc-group .avatar { top: 0; left: 0; width: 1.25rem; height: 1.25rem; font-size: 0.438rem; }
+
+#workskin .dc .mob-header .dc-group .avatar + .avatar { top: auto; left: auto; right: 0; bottom: 0; width: 1.5rem; height: 1.5rem; }
+
+#workskin .dc .mob-header .dc-group .avatar::before,
+#workskin .dc .mob-header .dc-group .avatar::after { display: none; }
+
+#workskin .dc .mob-header:has(> .dc-group) { padding-left: 3.75rem; }
+
+#workskin .dc .mob-header:has(> .back) > .dc-group { left: 3rem; }
+
+#workskin .dc .mob-header:has(> .back):has(> .dc-group) { padding-left: 6.25rem; }
+
+/* how many people are online, under the name, with a green dot (optional): <span class="online">1 Online</span> */
+#workskin .dc .mob-header:has(> .online) { padding-top: 0.625rem; line-height: 1.25rem; }
+
+#workskin .dc .mob-header:has(> .online) > .chat-name { display: block; overflow: hidden; text-overflow: ellipsis; }
+
+#workskin .dc .mob-header > .online {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: rgb(94, 103, 114);
+}
+
+#workskin .dc .mob-header > .online::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.25rem;
+  border-radius: 50%;
+  background-color: rgb(35, 165, 90);
+}
 
 /* the channel description, after a dividing line */
 #workskin .dc .mob-header > span:not([class]) {
@@ -345,6 +393,84 @@
 /* a coloured button: blue or red, grey with no word */
 #workskin .dc .dc-start .btn.blue { color: rgb(255, 255, 255); background-color: rgb(88, 101, 242); }
 #workskin .dc .dc-start .btn.red { color: rgb(255, 255, 255); background-color: rgb(218, 55, 60); }
+
+/* ---- Group DMs
+   Two people's pictures overlapping, in the header or at the start. Put them in a dc-group span,
+   in place of the one avatar. A group with its own picture uses one avatar as usual.
+   <span class="dc-group"><span class="avatar"><span class="pfp pfp-ilya"></span></span><span class="avatar colour4">HP</span></span> */
+#workskin .dc .dc-group { display: block; position: relative; }
+
+#workskin .dc .dc-group .avatar { position: absolute; top: 0; left: 0; margin: 0; }
+
+#workskin .dc .dc-group .avatar + .avatar {
+  top: auto;
+  left: auto;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  border: 0.125rem solid rgb(255, 255, 255);
+}
+
+/* only two pictures fit, so a third one (or more) is hidden */
+#workskin .dc .dc-group .avatar + .avatar + .avatar { display: none; }
+
+/* the start of a group: add group to the dc-start box and it all goes in the middle.
+   <div class="dc-start group"> the picture(s), who, a plain p, then dc-option lines </div> */
+#workskin .dc .dc-start.group { text-align: center; }
+
+#workskin .dc .dc-start.group .who { justify-content: center; }
+
+#workskin .dc .dc-start.group > .avatar,
+#workskin .dc .dc-start.group > .dc-group { margin: 0 auto 0.75rem; }
+
+#workskin .dc .dc-start .dc-group { width: 5.25rem; height: 5.25rem; }
+
+#workskin .dc .dc-start .dc-group .avatar { width: 3.5rem; height: 3.5rem; margin: 0; font-size: 1.25rem; }
+
+#workskin .dc .dc-start .dc-group .avatar + .avatar { width: 3.75rem; height: 3.75rem; border-width: 0.25rem; }
+
+/* a big button with an icon, the words, a grey line under them (optional) and a › at the end:
+   <p class="dc-option"><span class="ic ic-members">&#128101;</span> Add Members</p>
+   <p class="dc-option"><span class="ic ic-link">&#128279;</span> Copy Invite Link <span class="bottom">Invite links expire in 24 hours</span></p> */
+#workskin .dc .dc-option {
+  position: relative;
+  margin-top: 0.75rem;
+  padding: 1rem 2.5rem 1rem 3.5rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+  text-align: left;
+  background-color: rgb(242, 243, 245);
+}
+
+#workskin .dc .dc-option > .ic {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  margin-top: -0.75rem;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+#workskin .dc .dc-option::after {
+  content: "\203A";
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  margin-top: -0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.5rem;
+  color: rgb(94, 103, 114);
+}
+
+#workskin .dc .dc-option .bottom {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: normal;
+  line-height: 1.25rem;
+  color: rgb(94, 103, 114);
+}
 
 /* a call in a DM, between the messages: a grey box with the phone, what happened,
    how long and when, and the pictures of who joined on the right.
@@ -823,8 +949,11 @@
   border-bottom-color: rgb(255, 255, 255);
 }
 
-/* someone joining: <p class="mob-sys dc-new-user"> */
-#workskin .dc .mob-sys.dc-new-user.dc-new-user {
+/* someone joining or being added: <p class="mob-sys dc-new-user">
+   someone changing the group name, with a pencil: <p class="mob-sys dc-renamed">
+   On a phone the time goes on its own line under the words */
+#workskin .dc .mob-sys.dc-new-user.dc-new-user,
+#workskin .dc .mob-sys.dc-renamed.dc-renamed {
   display: block;
   color: inherit;
   position: relative;
@@ -836,9 +965,11 @@
   text-align: left;
 }
 
-#workskin .dc .mob-sys.dc-new-user::after { display: none; }
+#workskin .dc .mob-sys.dc-new-user::after,
+#workskin .dc .mob-sys.dc-renamed::after { display: none; }
 
-#workskin .dc .mob-sys.dc-new-user::before {
+#workskin .dc .mob-sys.dc-new-user::before,
+#workskin .dc .mob-sys.dc-renamed::before {
   content: '';
   border: 0;
   background-image: url(https://images.squidge.org/images/2026/11/15/dc-new-user.png);
@@ -852,6 +983,11 @@
   width: 1rem;
   margin: 0;
 }
+
+#workskin .dc .mob-sys.dc-renamed::before { background-image: url(https://images.squidge.org/images/2026/12/01/dc-pencil-light.png); border-radius: 0; opacity: 0.6; }
+
+#workskin .dc .dc-new-user .time,
+#workskin .dc .dc-renamed .time { display: block; margin-left: 0; }
 
 /* a little box after a name, with a picture then some letters:
    the BOT tag <span class="dc-bot"></span>,
@@ -1009,7 +1145,8 @@
 #workskin .dc.wide .row,
 #workskin .dc.wide .mob-body > .msg,
 #workskin .dc.wide .mob-body > .typing-indicator,
-#workskin .dc.wide .mob-sys.dc-new-user.dc-new-user { padding-right: 3rem; padding-left: 4.5rem; }
+#workskin .dc.wide .mob-sys.dc-new-user.dc-new-user,
+#workskin .dc.wide .mob-sys.dc-renamed.dc-renamed { padding-right: 3rem; padding-left: 4.5rem; }
 
 #workskin .dc.wide .mob-body > :not(.row):not(.msg):not(.mob-sys):not(.dc-start):not(.dc-call) { padding-right: 3rem; padding-left: 4.5rem; }
 
@@ -1021,7 +1158,8 @@
 
 #workskin .dc.wide .who,
 #workskin .dc.wide .msg,
-#workskin .dc.wide .mob-sys.dc-new-user.dc-new-user { font-size: 1rem; line-height: 1.375rem; }
+#workskin .dc.wide .mob-sys.dc-new-user.dc-new-user,
+#workskin .dc.wide .mob-sys.dc-renamed.dc-renamed { font-size: 1rem; line-height: 1.375rem; }
 
 #workskin .dc.wide .who { font-weight: 500; }
 
@@ -1044,7 +1182,14 @@
 
 #workskin .dc.wide .mob-header .chat-name::after { content: none; }
 
+#workskin .dc.wide .mob-header:has(> .dc-group) { padding-left: 3.75rem; }
+
+#workskin .dc.wide .mob-header:has(> .back) > .dc-group { left: 1rem; }
+
 #workskin .dc.wide .dc-call { margin-left: 1rem; margin-right: 1rem; }
+
+#workskin .dc.wide .dc-new-user .time,
+#workskin .dc.wide .dc-renamed .time { display: inline; margin-left: 0.25rem; }
 
 #workskin .dc.wide .footer { margin: 1.5rem 1rem 0; padding-top: 1rem; padding-bottom: 1rem; padding-left: 3.5rem; border-radius: 0.5rem; }
 
@@ -1083,7 +1228,16 @@
 
 #workskin .dc.theme-dark .face { border-color: rgb(54, 57, 63); }
 
-#workskin .dc.theme-dark .dc-call { background-color: rgb(47, 49, 54); }
+#workskin .dc.theme-dark .dc-call,
+#workskin .dc.theme-dark .dc-option { background-color: rgb(47, 49, 54); }
+
+#workskin .dc.theme-dark .dc-group .avatar + .avatar { border-color: rgb(54, 57, 63); }
+
+#workskin .dc.theme-dark .mob-header > .online,
+#workskin .dc.theme-dark .dc-option .bottom,
+#workskin .dc.theme-dark .dc-option::after { color: rgb(163, 166, 170); }
+
+#workskin .dc.theme-dark .mob-sys.dc-renamed::before { background-image: url(https://images.squidge.org/images/2026/12/01/dc-pencil-dark.png); }
 
 #workskin .dc.theme-dark .dc-call .face { border-color: rgb(47, 49, 54); }
 
@@ -1179,6 +1333,8 @@
 #workskin .dc.theme-dark .ic.ic-gift { background-image: url(https://images.squidge.org/images/2026/12/01/dc-gift-dark.png); }
 #workskin .dc.theme-dark .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-white.png); }
 #workskin .dc.theme-dark .ic.ic-voice { background-image: url(https://images.squidge.org/images/2026/12/01/dc-voice-dark.png); }
+#workskin .dc.theme-dark .ic.ic-members { background-image: url(https://images.squidge.org/images/2026/12/01/dc-members-dark.png); }
+#workskin .dc.theme-dark .ic.ic-link { background-image: url(https://images.squidge.org/images/2026/12/01/dc-link-dark.png); }
 
 #workskin .dc.theme-dark .footer .plus { background-image: url(https://images.squidge.org/images/2026/11/15/dc-plus-dark.png); }
 
