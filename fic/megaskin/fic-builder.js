@@ -131,7 +131,7 @@
       m.reacts = (x.reacts || []).map(function (r) { return { by: ids[r[0]], emoji: r[1] }; });
       m.photos = (x.photos || []).map(function (p) { return { url: p.url || "", alt: p.alt || "", desc: p.desc || "", land: !!p.land, spoiler: !!p.spoiler }; });
       if (x.link) m.link = { url: x.link.url || "", showUrl: !!x.link.showUrl, title: x.link.title || "", desc: x.link.desc || "",
-        img: x.link.img || "", alt: x.link.alt || "", video: x.link.video || "", imgdesc: x.link.imgdesc || "", site: x.link.site || "", author: x.link.author || "" };
+        img: x.link.img || "", alt: x.link.alt || "", video: x.link.video || "", imgdesc: x.link.imgdesc || "", site: x.link.site || "", author: x.link.author || "", siteCls: x.link.siteCls || "" };
       return m;
     });
     // a reply: WhatsApp quotes a message, a tweet replies to a person
@@ -625,7 +625,7 @@
     if (t(l.title)) L.push('<p class="link-title">' + esc(t(l.title)) + "</p>");
     if (t(l.desc)) L.push('<p class="link-desc">' + esc(t(l.desc)) + "</p>");
     if (picUrl(l.img)) L.push('<p class="link-img"><img src="' + esc(picUrl(l.img)) + '" alt="' + esc(t(l.alt)) + '"></p>');
-    return ['<div class="link-card">'].concat(ind(L, 1), ["</div>"]);
+    return ['<div class="link-card' + (l.siteCls ? " " + l.siteCls : "") + '">'].concat(ind(L, 1), ["</div>"]);
   }
   // the words of a message someone replied to, as Discord shows them in the line above
   function dcQuoteText(q) {
@@ -683,7 +683,17 @@
       var lbl = hideLabel(dcPlain(c)), cls = "msg in" + (m.dcQuote ? " dc-quote" : ""), pics = shownPhotos(m);
       var words = dcFmt(m.text) + (m.edited ? '<span class="edited"> (edited)</span>' : "");
       var card = m.link && (t(m.link.site) || t(m.link.author) || t(m.link.title) || t(m.link.desc) || picUrl(m.link.img));
-      if (card) row.lines = row.lines.concat(['<div class="' + cls + '">', "  <p>" + (row.first ? "" : lbl) + words + "</p>"], ind(dcCard(m.link), 1), ["</div>"]);
+      // a longer quote: its own box of paragraphs inside the message, with any words before and after it
+      var quoted = t(m.dcQuoteText).split(/\n+/).map(t).filter(Boolean), after = t(m.dcAfter);
+      if (card || quoted.length) {
+        var D = [];
+        if (!row.first && !t(m.text)) D.push(lbl.replace('<span class="hide">', '<p class="hide">').replace(":</em> </span>", ":</em></p>"));
+        if (t(m.text) || !quoted.length) D.push("<p>" + (row.first ? "" : lbl) + words + "</p>");
+        if (quoted.length) D = D.concat(['<div class="dc-quote">'], ind(quoted.map(function (x) { return "<p>" + dcFmt(x) + "</p>"; }), 1), ["</div>"]);
+        if (quoted.length && after) D.push("<p>" + dcFmt(after) + "</p>");
+        if (card) D = D.concat(dcCard(m.link));
+        row.lines = row.lines.concat(['<div class="' + cls + '">'], ind(D, 1), ["</div>"]);
+      }
       else if (t(m.text) || !pics.length) row.lines.push('<p class="' + cls + '">' + (row.first ? "" : lbl) + words + "</p>");
       row.first = false;
       if (pics.length) {
@@ -1672,7 +1682,9 @@
     h.push(replyField(b, P, mi));
     if (!m.replyTo) h.push('<div class="fb-row">' + field(P + ".dcReplyWho", "Or replying to", { type: "select", re: true, options: [["", "Nobody"]].concat(castOptions()) }) +
       (char(m.dcReplyWho) ? field(P + ".dcReplyText", "", { ph: "What they said, from before this chat starts" }) : "") + "</div>");
-    h.push(field(P + ".dcQuote", "A quote (with a bar down the side)", { type: "check" }));
+    h.push(field(P + ".dcQuote", "The whole message is a quote (with a bar down the side)", { type: "check" }));
+    h.push(field(P + ".dcQuoteText", "A longer quote, after the message's words (one paragraph per line)", { type: "area", rows: 3 }));
+    if (t(m.dcQuoteText)) h.push(field(P + ".dcAfter", "Words after the quote", {}));
     h.push('<p class="hint">Pictures (up to four):</p>');
     m.photos.forEach(function (ph, k) {
       var K = P + ".photos." + k;
@@ -1685,6 +1697,7 @@
     else {
       var K = P + ".link";
       h.push('<div class="fb-acct"><p class="hint">Link preview, under the message: ' + btn("link-del:" + bi + ":" + mi, "Remove") + help(K + ".site") + "</p>" +
+        field(K + ".siteCls", "Colour down the side", { type: "select", options: [["", "Grey"], ["youtube", "YouTube red"], ["tumblr", "Tumblr navy"], ["ao3", "AO3 red"], ["twitter", "Twitter blue"]] }) +
         field(K + ".site", "", { ph: "The website, like YouTube", wrap: true }) + field(K + ".author", "", { ph: "Who made it (in bold), like Cats on Keyboards", wrap: true }) +
         field(K + ".title", "", { ph: "The title", wrap: true }) + field(K + ".desc", "", { ph: "A description", wrap: true }) +
         field(K + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + "</div>");
@@ -2671,10 +2684,19 @@
           return;
         }
         if (is(p, "div.msg.in")) {
-          var dk = kids(p); if (dk.length !== 2 || !is(dk[0], "p") || !is(dk[1], "div.link-card")) no();
-          msg(); m.dcQuote = p.classList.contains("dc-quote"); msgWords(dk[0]);
-          var l = m.link = { url: "", showUrl: false, site: "", author: "", title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" }, seen = false;
-          kids(dk[1]).forEach(function (x) {
+          var dk = kids(p); msg(); m.dcQuote = p.classList.contains("dc-quote");
+          if (is(dk[0], "p.hide")) dk.shift();
+          if (is(dk[0], "p:not([class])")) msgWords(dk.shift());
+          if (is(dk[0], "div.dc-quote")) {
+            m.dcQuoteText = kids(dk.shift()).map(function (x) { if (!is(x, "p:not([class])")) no(); return dcTextBack(inl(x)).trim(); }).join("\n");
+            if (is(dk[0], "p:not([class])")) m.dcAfter = dcTextBack(inl(dk.shift())).trim();
+          }
+          var lc = dk.shift();
+          if (dk.length || (!lc && !m.dcQuoteText) || lc && !is(lc, "div.link-card")) no();
+          if (!lc) return;
+          var l = m.link = { url: "", showUrl: false, site: "", author: "", title: "", desc: "", img: "", alt: "", video: "", imgdesc: "",
+            siteCls: ["youtube", "tumblr", "ao3", "twitter"].filter(function (x) { return lc.classList.contains(x); })[0] || "" }, seen = false;
+          kids(lc).forEach(function (x) {
             if (is(x, "p.link-title")) { l.title = x.textContent; seen = true; }
             else if (is(x, "p.link-desc") && x.querySelector(":scope > b")) l.author = x.textContent;
             else if (is(x, "p.link-desc")) { if (seen) l.desc = x.textContent; else l.site = x.textContent; }
