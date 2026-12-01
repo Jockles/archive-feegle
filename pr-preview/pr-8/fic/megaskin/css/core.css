@@ -330,7 +330,7 @@
 #workskin .handle.pfp-luca::after { content: "luca"; }
 
 /* 9. A Discord server tag: an emoji, then 3 or 4 letters. Shows wherever you put <span class="dc-tag pfp-luca"></span> */
-#workskin .dc .dc-tag.pfp-luca::before { content: "❤️ CATS"; }
+#workskin .dc .dc-tag.pfp-luca::before { content: "🐱 CATS"; }
 /* or a little picture instead of the emoji: leave the emoji out of the line above and add this
 #workskin .dc .dc-tag.pfp-luca { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); padding-left: 1.125rem; } */
 
