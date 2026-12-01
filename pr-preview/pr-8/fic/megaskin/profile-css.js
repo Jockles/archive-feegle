@@ -45,9 +45,9 @@
       var u = url((apps[a.key] || {}).pic);
       if (u) L.push(list(a.sel, ".pfp." + p) + " { background-image: " + u + "; }");
     });
-    L.push("#workskin .wa .who." + p + ", #workskin .dc .dc-name." + p + " { color: " + d.namecol + "; }");
+    L.push("#workskin .wa .who." + p + ", #workskin .dc .who." + p + " { color: " + d.namecol + "; }");
     if (d.tbsq) L.push("#workskin .tb .pfp." + p + " { border-radius: 15%; }");
-    if (d.dccol) L.push("#workskin .dc .dc-name." + p + " { color: " + d.dccol + "; }");
+    if (d.dccol) L.push("#workskin .dc .who." + p + " { color: " + d.dccol + "; }");
     if (name) L.push("#workskin .name." + p + "::before { content: " + str(name) + "; }");
     APPS.forEach(function (a) {
       var n = t((apps[a.key] || {}).name);

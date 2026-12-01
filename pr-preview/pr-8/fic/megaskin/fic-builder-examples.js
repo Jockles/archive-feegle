@@ -29,6 +29,10 @@
 //          postImg, postAlt, postLand, postDesc, postMore (more pictures for a carousel: url, alt, desc, land), postCap,
 //          and link cards (link: url, title, img, alt, imgdesc; linkInfo and linkShare for the buttons). The chat can set tick, headPic,
 //          faces (cast names for the header pictures), app (the app screen) and bar.
+//          Discord chats ("dc") can set chan ("hashtag", "locked", "at-symbol" for a DM, or "none"), title, sub (the channel's
+//          description) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
+//          link (site, author, title, desc, img, alt), edited and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
+//          an optional date), and "dcjoin" is someone joining (by: who joined; the text is the line, with their name in it).
 (function () {
 var CAT1 = "https://images.squidge.org/images/2026/11/16/Cat1.jpg";
 var CAT2 = "https://images.squidge.org/images/2026/11/16/Cat2.jpg";
@@ -281,10 +285,45 @@ window.FB_EXAMPLES = [
     ]
   },
   {
+    label: "Discord: a server channel",
+    cast: [{ name: "SwankyUsername", colour: "1" }, { name: "BugsPunny", colour: "4" }, { name: "DropSomeKnowledge", colour: "6" },
+      { name: "Shane", profile: "shane" }, { name: "samthecat", colour: "6", pic: CAT2, alt: "Profile picture of samthecat, a black and white cat screaming at the camera" }],
+    chat: { type: "dc", title: "general", sub: "for general conversation (keep it clean!)", typers: ["SwankyUsername", "DropSomeKnowledge"] },
+    msgs: [
+      ["SwankyUsername", "Robots will take over the **world**.", { time: "10/01/2022" }],
+      ["SwankyUsername", "You *will* see."],
+      ["SwankyUsername", "ok that was dramatic of me", { edited: true }],
+      ["sys", "October 2, 2022"],
+      ["dcjoin", "Welcome, BugsPunny. We hope you brought pizza.", { by: "BugsPunny", time: "Yesterday at 6:12 AM" }],
+      ["BugsPunny", "beep boop. ALL HAIL OUR ROBOT OVERLORDS", { time: "Yesterday at 6:12 AM", bot: true }],
+      ["DropSomeKnowledge", "Fine, we will see.", { time: "Yesterday at 9:40 AM", reply: 0, dcReacts: [{ emoji: "😡", count: "12" }, { emoji: "😂", count: "14", me: true }] }],
+      ["DropSomeKnowledge", "also the robot is ||my cat on the keyboard||, you know", { time: "Yesterday at 9:41 AM" }],
+      ["DropSomeKnowledge", "", { photos: [{ url: CAT2, alt: ALT2, spoiler: true }] }],
+      ["dcnew", "October 3, 2022"],
+      ["SwankyUsername", "hey <@DropSomeKnowledge> your cat is a genius", { time: "Today at 9:02 AM" }],
+      ["DropSomeKnowledge", "this is the best thing I've ever watched <<https://youtube.com/watch?v=robots>>", { time: "Today at 9:10 AM",
+        link: { site: "YouTube", author: "Cats on Keyboards", title: "10 Hours of Cats Pressing Buttons" } }],
+      ["SwankyUsername", "this is the best thing I've ever watched", { time: "Today at 9:12 AM", dcQuote: true }],
+      ["SwankyUsername", "`print(\"you need to go outside\")`"],
+      ["Shane", "some of us have practice at 10. please stop pinging the whole server", { time: "Today at 9:15 AM" }],
+      ["samthecat", "not me, I'm a cat", { time: "Today at 9:16 AM" }]
+    ]
+  },
+  {
+    label: "Discord: a DM",
+    cast: [{ name: "SwankyUsername", colour: "1" }, { name: "DropSomeKnowledge", colour: "6" }],
+    chat: { type: "dc", chan: "at-symbol", pov: "SwankyUsername" },
+    msgs: [
+      ["SwankyUsername", "did shane hollander just tell us off", { time: "Today at 9:20 AM" }],
+      ["DropSomeKnowledge", "yes and I've never been happier", { time: "Today at 9:21 AM" }],
+      ["DropSomeKnowledge", "framing it"]
+    ]
+  },
+  {
     // Part 7 of Ilya's Big Gay Bromance: lots of WhatsApp chats on Ilya's phone and a tweet, with the story text left out
     label: "Many Chats, different types",
     // the fic's own profiles: they go in the profile CSS box, as if pasted in
-    pasted: "/* PROFILE: Scott Hunter */\n#workskin .pfp.pfp-scott { background-image: url(https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png); }\n#workskin .wa .who.pfp-scott, #workskin .dc .dc-name.pfp-scott { color: #8e5cc7; }\n#workskin .name.pfp-scott::before { content: \"Scott Hunter\"; }\n#workskin .pov-ilya .name.pfp-scott::before { content: \"Old Man Scott\"; }\n#workskin .handle.pfp-scott::after { content: \"HunterScott\"; }\n\n/* PROFILE: Ryan Price */\n#workskin .pfp.pfp-ryan { background-image: url(https://images.squidge.org/images/2026/11/20/ryan-price-pfp-1.jpg); }\n#workskin .wa .who.pfp-ryan, #workskin .dc .dc-name.pfp-ryan { color: #1f9e5a; }\n#workskin .name.pfp-ryan::before { content: \"Ryan Price\"; }\n#workskin .pov-ilya .name.pfp-ryan::before { content: \"Hockey Bear\"; }\n#workskin .handle.pfp-ryan::after { content: \"PRyan\"; }\n/* the picture Ilya gives him when he saves him as Hockey Bear */\n#workskin .pov-ilya .pfp.pfp-ryan { background-image: url(https://images.squidge.org/images/2026/11/20/BearPrideHeart.png); }\n\n/* Shane (the Megaskin's own profile): a different picture on WhatsApp in this series */\n#workskin .wa .pfp.pfp-shane { background-image: url(https://images.squidge.org/images/2026/11/16/HockeyBlur.png); }\n\n/* GROUP: the gay hockey players' group chat (\"Canada is most gay\" / \"Canada has best gays\").\n   Use <span class=\"pfp pfp-gc-canada\"></span> in the group's header picture. */\n#workskin .name.pfp-gc-canada::before { content: \"Canada is most gay\"; }\n#workskin .pfp.pfp-gc-canada { background-image: url(https://images.squidge.org/images/2026/11/20/canadahockey.jpg); }",
+    pasted: "/* PROFILE: Scott Hunter */\n#workskin .pfp.pfp-scott { background-image: url(https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png); }\n#workskin .wa .who.pfp-scott, #workskin .dc .who.pfp-scott { color: #8e5cc7; }\n#workskin .name.pfp-scott::before { content: \"Scott Hunter\"; }\n#workskin .pov-ilya .name.pfp-scott::before { content: \"Old Man Scott\"; }\n#workskin .handle.pfp-scott::after { content: \"HunterScott\"; }\n\n/* PROFILE: Ryan Price */\n#workskin .pfp.pfp-ryan { background-image: url(https://images.squidge.org/images/2026/11/20/ryan-price-pfp-1.jpg); }\n#workskin .wa .who.pfp-ryan, #workskin .dc .who.pfp-ryan { color: #1f9e5a; }\n#workskin .name.pfp-ryan::before { content: \"Ryan Price\"; }\n#workskin .pov-ilya .name.pfp-ryan::before { content: \"Hockey Bear\"; }\n#workskin .handle.pfp-ryan::after { content: \"PRyan\"; }\n/* the picture Ilya gives him when he saves him as Hockey Bear */\n#workskin .pov-ilya .pfp.pfp-ryan { background-image: url(https://images.squidge.org/images/2026/11/20/BearPrideHeart.png); }\n\n/* Shane (the Megaskin's own profile): a different picture on WhatsApp in this series */\n#workskin .wa .pfp.pfp-shane { background-image: url(https://images.squidge.org/images/2026/11/16/HockeyBlur.png); }\n\n/* GROUP: the gay hockey players' group chat (\"Canada is most gay\" / \"Canada has best gays\").\n   Use <span class=\"pfp pfp-gc-canada\"></span> in the group's header picture. */\n#workskin .name.pfp-gc-canada::before { content: \"Canada is most gay\"; }\n#workskin .pfp.pfp-gc-canada { background-image: url(https://images.squidge.org/images/2026/11/20/canadahockey.jpg); }",
     cast: [{ name: "Ilya", profile: "ilya" }, { name: "Shane", profile: "shane" }, { name: "Scott", profile: "scott" },
       { name: "Ryan", profile: "ryan" }, { name: "Canada group", profile: "gc-canada" }],
     chats: [

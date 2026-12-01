@@ -73,6 +73,8 @@
     .fb-msg select { flex: 0 1 9em; }
     .fb-msg .fb-text { flex: 1 1 12em; }
     .fb-msg .fb-time { flex: 0 0 4.5em; }
+    .fb-msg .fb-dctime { flex: 0 0 9em; }
+    .fb-fmt { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 6px; }
     .fb-emoji { flex: 0 0 5em !important; }
     .fb-extras { padding: 4px 2px 2px; }
     .fb-script { border-top: 1px dashed var(--rule, #ccc); padding-top: 6px; }
@@ -181,6 +183,10 @@
             <li><button type="button" data-act="add:igone" aria-label="Add single Instagram posts, not in a feed">+</button> Single posts</li>
             <li><button type="button" data-act="add:igdm" aria-label="Add an Instagram DM">+</button> DM or group DM</li>
           </ul>
+          <h4>Discord</h4>
+          <ul>
+            <li><button type="button" data-act="add:dc" aria-label="Add a Discord chat">+</button> Channel or DM</li>
+          </ul>
         </div>
       </fieldset>
 
@@ -207,10 +213,10 @@
 <footer>
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
-<script src="profile-css.js"></script>
+<script src="profile-css.js?v=2"></script>
 <script src="class-names.js?v=17"></script>
-<script src="fic-builder-examples.js?v=16"></script>
-<script src="fic-builder.js?v=91"></script>
+<script src="fic-builder-examples.js?v=17"></script>
+<script src="fic-builder.js?v=92"></script>
 <script src="tutorial.js?v=5"></script>
 <script>
 Tutorial([
