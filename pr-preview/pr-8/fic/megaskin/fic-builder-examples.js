@@ -34,7 +34,9 @@
 //          (the buttons in the header and by the message box), dcStatus ("online", "idle" or "dnd"), dcStart with
 //          startHandle, startServers, startFaces (emojis; or startFaceList, { emoji } or { pic, alt } each) and startBtnList ({ text, colour: "", "blue" or "red" }; or startBtns, typed with commas) (the start of a DM) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
 //          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt; for a video, thumb, caption, dcVideo and bottom), dcVideo (the picture is a video's), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited (with editedFrom, what it said before), jumbo (a big emoji) and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
-//          an optional date), and "dcjoin" is someone joining (by: who joined; the text is the line, with their name in it). "dccall" is a call (the text is its title;
+//          an optional date), and "dcjoin" is someone joining (by: who joined; the text is the line, with their name in it). "dcrenamed" is a group's name changing (the text is the line, with **the new name**; time).
+//          A group DM has chan "group", groupPics (one or two cast names), online, headSet ("phone search" and so on), and with dcStart,
+//          startText and startOpts ({ icon: "members" or "link", text, bottom }). "dccall" is a call (the text is its title;
 //          callLen, missed, and callFaces: cast names).
 (function () {
 var CAT1 = "https://images.squidge.org/images/2026/11/16/Cat1.jpg";
@@ -354,6 +356,19 @@ window.FB_EXAMPLES = [
       ["haydenpike", "ok ordered. it's getting delivered to yours", { time: "Today at 2:20 PM", edited: true, editedFrom: "ok ordered. it was $700, never tell Jackie" }],
       ["Ilya", "I will hide it in ||my hockey bag||. he never looks in there", { time: "Today at 2:21 PM" }],
       ["dccall", "Call Ended", { callLen: "12 minutes – 05/10/2026 14:34", callFaces: ["haydenpike", "Ilya"] }]
+    ]
+  },
+  {
+    label: "Discord: a group DM",
+    cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }],
+    chat: { type: "dc", chan: "group", title: "Ilya's Car of Doom", groupPics: ["Rose", "haydenpike"], online: "1 Online", dcBack: true, dcBadge: "4",
+      dcHeadBtns: true, headSet: "phone search", dcFootBtns: true, dcStart: true, pov: "Ilya" },
+    msgs: [
+      ["dcjoin", "irozanov added haydenpike to the group.", { by: "haydenpike", plainB: true, time: "06/10/2026 10:02" }],
+      ["dccall", "Call Ended", { callLen: "20 minutes – 06/10/2026 10:31", callFaces: ["Ilya", "Rose"] }],
+      ["dcrenamed", "PoseyRosey changed the group name: **Ilya's Car of Doom**. <<Edit group>>", { time: "06/10/2026 10:34" }],
+      ["Rose", "it's a term of endearment", { time: "06/10/2026 10:34" }],
+      ["Ilya", "I do not endear. I drive", { time: "06/10/2026 10:35" }]
     ]
   },
   {
