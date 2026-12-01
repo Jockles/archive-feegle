@@ -33,7 +33,7 @@
 //          "none", or "dm-none"), dmWith (a cast name), title, sub (the channel's description), nameColour, dcEmojis (the server's own emojis, one per line: ":name: link"; type :name: in a message or reaction), dcBack and dcBadge (a back arrow and its count), dcHeadBtns and dcFootBtns
 //          (the buttons in the header and by the message box), dcStatus ("online", "idle" or "dnd"), dcStart with
 //          startHandle, startServers, startFaces and startBtnList ({ text, colour: "", "blue" or "red" }; or startBtns, typed with commas) (the start of a DM) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
-//          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt; for a video, thumb, caption, dcVideo, likes, comments, shares and bottom), dcVideo (the picture is a video's), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited, jumbo (a big emoji) and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
+//          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt; for a video, thumb, caption, dcVideo, likes, comments, shares and bottom), dcVideo (the picture is a video's), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited (with editedFrom, what it said before), jumbo (a big emoji) and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
 //          an optional date), and "dcjoin" is someone joining (by: who joined; the text is the line, with their name in it).
 (function () {
 var CAT1 = "https://images.squidge.org/images/2026/11/16/Cat1.jpg";
@@ -293,21 +293,21 @@ window.FB_EXAMPLES = [
     label: "Discord: a server channel",
     cast: [{ name: "haydenpike", colour: "4", dctag: "❤️ PUCK" }, { name: "jackiepike", colour: "8", pic: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Profile picture of jackiepike, a hockey goal" },
       { name: "RideBot", colour: "7" }, { name: "Ilya", profile: "ilya" }, { name: "Luca", profile: "luca" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
-    chat: { type: "dc", title: "thanksgiving-rides", sub: "who's driving who to the cottage", dcEmojis: ":puck: " + PUCK + "\n:puckpride: " + PUCKPRIDE, typers: ["Ilya", "haydenpike"] },
+    chat: { type: "dc", title: "thanksgiving-rides", sub: "who's driving who to the cottage", dcEmojis: ":puck: " + PUCK + "\n:puckpride: " + PUCKPRIDE, typers: ["Luca", "haydenpike"] },
     msgs: [
       ["haydenpike", "ok who's driving up to the cottage on saturday", { time: "10/05/2026" }],
       ["haydenpike", "I've got the minivan, so I can take **four**.", { time: "10/05/2026" }],
       ["haydenpike", "Jackie says I can only take *three*, because of the car seats."],
-      ["haydenpike", "fine. three", { time: "10/05/2026", edited: true }],
+      ["haydenpike", "fine. three", { time: "10/05/2026", edited: true, editedFrom: "fine. three. the car seats can go on the roof" }],
       ["sys", "October 6, 2026"],
       ["dcjoin", "Welcome, jackiepike. We hope you brought pie.", { by: "jackiepike", time: "Yesterday at 8:02 AM" }],
-      ["RideBot", "🚗 Ride sign-ups are open! Drivers, react with 🚗. Need a seat? React with 🙋.", { time: "Yesterday at 8:03 AM", bot: true }],
-      ["Ilya", "I will drive. is only two hours if you drive like me", { time: "Yesterday at 9:40 AM", reply: 2, dcReacts: [{ emoji: "🚗", count: "3" }, { emoji: "😬", count: "6", me: true }, { emoji: ":puckpride:", count: "2" }] }],
+      ["RideBot", "🚗 Ride sign-ups are open! Drivers, react with 🚗. Need a seat? React with 🙋.", { time: "Yesterday at 8:03 AM", bot: true, dcReacts: [{ emoji: "🚗", count: "3", me: true }, { emoji: "🙋", count: "5" }] }],
+      ["Ilya", "I will drive. is only two hours if you drive like me", { time: "Yesterday at 9:40 AM", reply: 2, dcReacts: [{ emoji: "🚗", count: "3", me: true }, { emoji: "😬", count: "6" }, { emoji: ":puckpride:", count: "2" }] }],
       ["haydenpike", "also I got Shane a present. it's ||a secret, shane||", { time: "Yesterday at 9:41 AM" }],
       ["Luca", "the cats are coming. this is how they feel about car rides", { time: "Yesterday at 9:42 AM", photos: [{ url: CAT2, alt: ALT2, spoiler: true }] }],
       ["dcnew", ""],
       ["haydenpike", "hey <@lucaaa> the cats ride with you. directions are in <#cottage-info>", { time: "Yesterday at 11:15 PM" }],
-      ["Ilya", "<@!shanehollander> tell Hayden I am excellent driver :puck:", { time: "Yesterday at 11:20 PM" }],
+      ["Ilya", "<@shanehollander> tell Hayden I am excellent driver :puck:", { time: "Yesterday at 11:20 PM" }],
       ["haydenpike", "<@&drivers> we leave from mine at 9, don't be late", { time: "Yesterday at 11:21 PM" }],
       ["dcnew", "October 7, 2026"],
       ["Luca", "packing is going well", { time: "Today at 9:02 AM", photos: [{ url: CAT4, alt: "Black and white cat sitting in an opened red suitcase, on a red patterned rug" }] }],
@@ -325,7 +325,7 @@ window.FB_EXAMPLES = [
       ["Ilya", "is me singing to Rose's playlist. you are welcome"],
       ["haydenpike", "Reminder for Saturday:", { time: "Today at 9:14 AM", fwd: true, fwdFrom: "🏒 Metros Families • 06:33",
         dcQuoteText: "Parking is on the lawn.\nNOT in my flower beds.", dcAfter: "See you all soon! 🦃", dcReacts: [{ emoji: "😂", count: "3", me: true }] }],
-      ["Shane", "I'm driving myself. nobody is getting in a car with Ilya", { time: "Today at 9:15 AM" }],
+      ["Shane", "I'm driving myself. nobody is getting in a car with <@!irozanov>", { time: "Today at 9:15 AM" }],
       ["Ilya", ":puckpride:", { time: "Today at 9:15 AM" }],
       ["jackiepike", "I made three pies. who has room in their car", { time: "Today at 9:16 AM" }]
     ]
@@ -347,7 +347,7 @@ window.FB_EXAMPLES = [
       ["haydenpike", "this one? <<https://vitamix.com/ascent>>", { time: "Today at 2:18 PM", link: { site: "Vitamix", title: "Ascent Series Smart Blender" } }],
       ["Ilya", "yes. he will cry. then he will make smoothie for every person at dinner", { time: "Today at 2:19 PM", reply: 8, dcReacts: [{ emoji: "😂", count: "1", me: true }] }],
       ["haydenpike", "🥹", { time: "Today at 2:19 PM", jumbo: true }],
-      ["haydenpike", "ok ordered. it's getting delivered to yours", { time: "Today at 2:20 PM", edited: true }],
+      ["haydenpike", "ok ordered. it's getting delivered to yours", { time: "Today at 2:20 PM", edited: true, editedFrom: "ok ordered. it was $700, never tell Jackie" }],
       ["Ilya", "I will hide it in ||my hockey bag||. he never looks in there", { time: "Today at 2:21 PM" }]
     ]
   },
