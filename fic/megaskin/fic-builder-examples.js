@@ -32,7 +32,7 @@
 //          Discord chats ("dc") can set chan ("hashtag", "locked", "dm" for a DM with their picture, "at-symbol" for one with an @,
 //          "none", or "dm-none"), dmWith (a cast name), title, sub (the channel's description), nameColour, dcEmojis (the server's own emojis, one per line: ":name: link", or "name link" for alt text without colons; type :name: in a message or reaction), dcBack and dcBadge (a back arrow and its count), dcHeadBtns and dcFootBtns
 //          (the buttons in the header and by the message box), dcStatus ("online", "idle" or "dnd"), dcStart with
-//          startHandle, startServers, startFaces and startBtnList ({ text, colour: "", "blue" or "red" }; or startBtns, typed with commas) (the start of a DM) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
+//          startHandle, startServers, startFaces (emojis; or startFaceList, { emoji } or { pic, alt } each) and startBtnList ({ text, colour: "", "blue" or "red" }; or startBtns, typed with commas) (the start of a DM) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
 //          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt; for a video, thumb, caption, dcVideo, likes, comments, shares and bottom), dcVideo (the picture is a video's), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited (with editedFrom, what it said before), jumbo (a big emoji) and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
 //          an optional date), and "dcjoin" is someone joining (by: who joined; the text is the line, with their name in it).
 (function () {
@@ -40,6 +40,8 @@ var CAT1 = "https://images.squidge.org/images/2026/11/16/Cat1.jpg";
 var CAT2 = "https://images.squidge.org/images/2026/11/16/Cat2.jpg";
 var CAT3 = "https://images.squidge.org/images/2026/11/16/Cat3.jpg";
 var CAT4 = "https://images.squidge.org/images/2026/11/16/Cat4.jpg";
+var PUCK = "https://images.squidge.org/images/2026/11/16/Puck.png";
+var PUCKPRIDE = "https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png";
 var PLEADING = "https://64.media.tumblr.com/13f51e9c1fd706e396027ff4d5704e65/403db1b61c0166bb-bd/s400x600/c1e1148754a80afe0f8241ff886aacbd213051b3.png";
 var HOCKEYBLUR = "https://images.squidge.org/images/2026/11/16/HockeyBlur.png";
 var ALT1 = "Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind";
@@ -333,7 +335,8 @@ window.FB_EXAMPLES = [
     label: "Discord: a DM",
     cast: [{ name: "haydenpike", colour: "4", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }],
     chat: { type: "dc", chan: "dm", dcStatus: "idle", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya",
-      dcStart: true, startServers: "2 Mutual Servers", startFaces: "❤️🏒",
+      dcStart: true, startServers: "2 Mutual Servers",
+      startFaceList: [{ pic: PUCKPRIDE, alt: "Server picture: rainbow crossed hockey sticks" }, { pic: PUCK, alt: "Server picture: a hockey puck" }],
       startBtnList: [{ text: "Add Friend", colour: "blue" }, { text: "Block", colour: "" }, { text: "Report Spam", colour: "red" }] },
     msgs: [
       ["sys", "October 5, 2026"],

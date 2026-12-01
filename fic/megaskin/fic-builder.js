@@ -118,6 +118,7 @@
     if (chat.faces) b.faces = chat.faces.map(function (n) { return ids[n]; });
     if (chat.typers) b.typers = chat.typers.map(function (n) { return ids[n]; });
     if (chat.dmWith) b.dmWith = ids[chat.dmWith];
+    if (chat.startFaceList) b.startFaceList = chat.startFaceList.map(function (x) { return { emoji: x.emoji || "", pic: x.pic || "", alt: x.alt || "" }; });
     if (chat.startBtnList) b.startBtnList = chat.startBtnList.map(function (x) { return { text: x.text, colour: x.colour || "" }; });
     if (chat.gpFrom) b.gp.from = ids[chat.gpFrom];
     b.msgs = msgs.map(function (line) {
@@ -647,10 +648,14 @@
     if (t(l.title)) L.push('<p class="link-title">' + fmt(t(l.title)) + "</p>");
     if (t(l.caption)) L.push("<p>" + fmt(t(l.caption)) + "</p>");
     if (t(l.desc)) L.push('<p class="link-desc">' + esc(t(l.desc)) + "</p>");
-    if (picUrl(l.img)) L.push('<p class="link-img' + (l.dcVideo ? " video" : "") + '"><img src="' + esc(picUrl(l.img)) + '" alt="' + esc(t(l.alt)) + '"></p>');
+    // a video that really plays (its embed link), or a picture (a still, with a play button, for a video)
+    if (picUrl(l.video || "")) L.push('<div class="link-img video"><iframe src="' + esc(picUrl(l.video)) + '" frameborder="0" title="' + esc(t(l.alt) || "Video") + '"></iframe></div>');
+    else if (picUrl(l.img)) L.push('<p class="link-img' + (l.dcVideo ? " video" : "") + '"><img src="' + esc(picUrl(l.img)) + '" alt="' + esc(t(l.alt)) + '"></p>');
     // a video card's likes, comments and shares
     var st = [["likes", "heart", "&#9825;"], ["comments", "comment", "&#9993;"], ["shares", "share", "&#10150;"]].filter(function (x) { return t(l[x[0]]); });
-    if (st.length) L.push('<p class="stats">' + st.map(function (x) { return '<span class="ic ic-' + x[1] + '">' + x[2] + "</span> " + esc(t(l[x[0]])) + '<span class="hide"> ' + x[0] + "</span>"; }).join(" ") + "</p>");
+    if (st.length) L = L.concat(['<div class="stats">'], st.map(function (x) {
+      return '  <p class="stat ' + x[0] + '"><span class="ic ic-' + x[1] + '">' + x[2] + "</span> " + esc(t(l[x[0]])) + '<span class="hide"> ' + x[0] + "</span></p>";
+    }), ["</div>"]);
     if (t(l.bottom)) L.push('<p class="bottom">' + fmt(t(l.bottom)) + "</p>");
     return ['<div class="link-card' + (l.siteCls ? " " + l.siteCls : "") + '">'].concat(ind(L, 1), ["</div>"]);
   }
@@ -693,6 +698,12 @@
     delete b.startBtns;
     return b.startBtnList;
   }
+  // the shared servers' little pictures: each an emoji, or a picture (older saves typed the emojis in one box)
+  function dcFaces(b) {
+    if (!b.startFaceList) b.startFaceList = emojis(b.startFaces).map(function (e) { return { emoji: e, pic: "", alt: "" }; });
+    delete b.startFaces;
+    return b.startFaceList;
+  }
   function dcStart(b) {
     var c = dcWith(b); if (!c) return [];
     var nm = isProfile(c) ? appBit(c, "dc", "name") || nameOf(c) : nameOf(c);
@@ -700,8 +711,10 @@
       "  " + (isProfile(c) ? '<p class="who pfp-' + slugOf(c) + '">' + pSpan("name", c, null, nm) + "</p>" : '<p class="who ' + colourClass(c) + '">' + esc(nm) + "</p>"),
       "  " + (isProfile(c) ? '<p class="handle pfp-' + slugOf(c) + '"><span class="hide">' + esc(dcStartHandle(b, c)) + "</span></p>" : '<p class="handle">' + esc(dcStartHandle(b, c)) + "</p>"),
       "  <p>This is the beginning of your direct message history with <b>" + esc(nm) + "</b>.</p>"];
-    var faces = emojis(b.startFaces), btns = dcBtns(b).filter(function (x) { return t(x.text); }), sv = t(b.startServers);
-    if (faces.length || sv || btns.length) L.push('  <p class="dc-servers">' + (faces.length ? '<span class="faces">' + faces.map(function (f) { return '<span class="face">' + esc(f) + "</span>"; }).join("") + "</span>" : "") +
+    var faces = dcFaces(b).filter(function (f) { return picUrl(f.pic) || t(f.emoji); }), btns = dcBtns(b).filter(function (x) { return t(x.text); }), sv = t(b.startServers);
+    if (faces.length || sv || btns.length) L.push('  <p class="dc-servers">' + (faces.length ? '<span class="faces">' + faces.map(function (f) {
+      return '<span class="face">' + (picUrl(f.pic) ? '<span class="pfp"><img src="' + esc(picUrl(f.pic)) + '" alt="' + esc(t(f.alt)) + '"></span>' : esc(t(f.emoji))) + "</span>";
+    }).join("") + "</span>" : "") +
       esc(sv) + (sv && btns.length ? '<span class="dc-dot"> • </span>' : "") + btns.map(function (x) { return '<span class="btn' + (/^(blue|red)$/.test(x.colour) ? " " + x.colour : "") + '">' + esc(t(x.text)) + "</span>"; }).join("") + "</p>");
     L.push("</div>");
     return L;
@@ -711,7 +724,7 @@
     var dm = dcDm(b), L = ['<div class="' + containerClass(b, "dc") + '">'];
     // the header: a back arrow (with a count of unread messages), the picture or symbol, the name, then the call and search buttons
     if (b.chan !== "none" && b.chan !== "dm-none") L.push('  <p class="mob-header' + (b.chan === "dm" ? '">' : " " + b.chan + '">') +
-      (b.dcBack ? '<span class="back"><span class="ic ic-back">&#8592;</span>' + (t(b.dcBadge) ? '<span class="badge">' + esc(t(b.dcBadge)) + "</span>" : "") + "</span>" : "") +
+      (b.dcBack ? '<span class="back"><span class="ic ic-back">&#8592;</span>' + (t(b.dcBadge) ? '<span class="badge"><span class="hide"> (</span>' + esc(t(b.dcBadge)) + '<span class="hide">)</span></span>' : "") + "</span>" : "") +
       (b.chan === "dm" ? dcHeadPic(b) : "") + '<span class="hide">' + (dm ? "@" : "#") + ' </span><span class="chat-name' + (/^\d+$/.test(b.nameColour) ? " colour" + b.nameColour : "") +
         (dm && b.namePfp !== false && dcWith(b) && isProfile(dcWith(b)) ? " pfp-" + slugOf(dcWith(b)) : "") + '">' + dcTitle(b) + "</span>" +
       (!dm && t(b.sub) ? '<span class="hide"> - </span><span>' + esc(t(b.sub)) + "</span>" : "") +
@@ -745,7 +758,7 @@
       // one of the chat's own emojis on its own is a big one
       var big = t(m.text).match(/^:([A-Za-z0-9_]+):$/), words = (big && dcEmojiImg(big[1], "dc-emoji") ||
         dcFmt(m.edited && t(m.editedFrom) && t(m.text) ? "{{" + t(m.text) + "|" + t(m.editedFrom) + "}}" : m.text)) + (m.edited ? '<span class="edited"> (edited)</span>' : "");
-      var card = m.link && (t(m.link.site) || t(m.link.author) || t(m.link.title) || t(m.link.caption) || t(m.link.desc) || picUrl(m.link.img) || picUrl(m.link.thumb) || t(m.link.bottom));
+      var card = m.link && (picUrl(m.link.video || "") || t(m.link.site) || t(m.link.author) || t(m.link.title) || t(m.link.caption) || t(m.link.desc) || picUrl(m.link.img) || picUrl(m.link.thumb) || t(m.link.bottom));
       // a longer quote: its own box of paragraphs inside the message, with any words before and after it
       var quoted = t(m.dcQuoteText).split(/\n+/).map(t).filter(Boolean), after = t(m.dcAfter);
       // a voice message: short or long (medium has no word), and half or played once it's been listened to
@@ -1797,6 +1810,7 @@
         field(K + ".title", "", { ph: "The title, or the account for a video", wrap: true }) + field(K + ".caption", "", { ph: "A video's caption", wrap: true }) + field(K + ".desc", "", { ph: "A description", wrap: true }) +
         field(K + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) +
         field(K + ".dcVideo", "It's a video (adds a play button)", { type: "check" }) +
+        field(K + ".video", "", { type: "url", ph: "Or a video that really plays: its embed link (the alt text is its title)", wrap: true }) +
         field(K + ".thumb", "", { type: "url", ph: "A small picture at the top right (link)", wrap: true }) +
         '<div class="fb-row">' + field(K + ".likes", "", { ph: "Likes", cls: "fb-time" }) + field(K + ".comments", "", { ph: "Comments", cls: "fb-time" }) + field(K + ".shares", "", { ph: "Shares", cls: "fb-time" }) + "</div>" +
         field(K + ".bottom", "", { ph: "A line at the bottom, like 🎵 TikTok • a month ago • <<Link>>", wrap: true }) + "</div>");
@@ -2075,7 +2089,11 @@
       var sc = dcWith(b);
       h.push('<div class="fb-acct"><div class="fb-grid"><div>' + field(P + ".startHandle", "Their username", { ph: sc ? dcStartHandle(Object.assign({}, b, { startHandle: "" }), sc) : "" }) + "</div><div>" +
         field(P + ".startServers", "Mutual servers", { ph: "3 Mutual Servers" }) + "</div></div>" +
-        '<div class="fb-grid"><div>' + field(P + ".startFaces", "The servers' pictures (emojis)", { ph: "🐱🤖🏒" }) + "</div></div>" +
+        '<p class="hint">The servers\' little pictures:</p>' + dcFaces(b).map(function (f, k) {
+          var F = P + ".startFaceList." + k;
+          return '<div class="fb-row">' + field(F + ".emoji", "", { ph: "🏒", cls: "fb-emoji" }) + field(F + ".pic", "", { type: "url", ph: "Or a picture link" }) +
+            field(F + ".alt", "", { ph: "Describe the picture" }) + btn("dcface-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
+        }).join("") + btn("dcface-add:" + i, "+ A server picture") +
         '<p class="hint">Buttons:</p>' + dcBtns(b).map(function (x, k) {
           return '<div class="fb-row">' + field(P + ".startBtnList." + k + ".text", "", { ph: "Add Friend" }) +
             field(P + ".startBtnList." + k + ".colour", "", { type: "select", options: [["", "Grey"], ["blue", "Blue"], ["red", "Red"]] }) + btn("dcbtn-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
@@ -2762,7 +2780,8 @@
       if (is(hk[0], "span.back")) {
         var bk0 = kids(hk.shift()); b.dcBack = true;
         if (!is(bk0[0], "span.ic-back") || bk0.length > 2 || bk0[1] && !is(bk0[1], "span.badge")) no();
-        b.dcBadge = bk0[1] ? bk0[1].textContent : "";
+        var bg = bk0[1] && bk0[1].cloneNode(true); if (bg) bg.querySelectorAll(".hide").forEach(function (x) { x.remove(); });
+        b.dcBadge = bg ? bg.textContent : "";
       }
       if (is(hk[hk.length - 1], "span.btns")) { hk.pop(); b.dcHeadBtns = true; }
       var hav = is(hk[0], "span.avatar") ? hk.shift() : null;
@@ -2819,7 +2838,11 @@
       b.startHandle = sh === dcStartHandle({}, sc) ? "" : sh;
       if (ssv) {
         var fs = ssv.querySelector(":scope > span.faces");
-        b.startFaces = fs ? Array.prototype.map.call(fs.children, function (x) { return x.textContent; }).join("") : "";
+        b.startFaceList = fs ? Array.prototype.map.call(fs.children, function (x) {
+          var im = x.querySelector(":scope > span.pfp > img");
+          if (!is(x, "span.face")) no();
+          return im ? { emoji: "", pic: im.getAttribute("src"), alt: im.getAttribute("alt") || "" } : { emoji: x.textContent, pic: "", alt: "" };
+        }) : [];
         b.startBtnList = Array.prototype.map.call(ssv.querySelectorAll(":scope > span.btn"), function (x) {
           var cl = x.className.replace(/^btn\s*/, ""); if (cl && !/^(blue|red)$/.test(cl)) no();
           return { text: x.textContent, colour: cl };
@@ -2918,11 +2941,14 @@
           if (is(x, "p.link-thumb")) { var th = x.querySelector("img"); if (!th) no(); l.thumb = th.getAttribute("src"); }
           else if (is(x, "p.link-title")) { l.title = textBack(inl(x)); seen = true; }
           else if (is(x, "p:not([class])")) l.caption = textBack(inl(x));
-          else if (is(x, "p.stats")) {
-            [["likes", "heart"], ["comments", "comment"], ["shares", "share"]].forEach(function (y) {
-              var ic = x.querySelector(":scope > span.ic-" + y[1]); if (ic && ic.nextSibling && ic.nextSibling.nodeType === 3) l[y[0]] = ic.nextSibling.nodeValue.trim();
+          else if (is(x, "div.stats")) {
+            kids(x).forEach(function (st) {
+              var y = [["likes", "heart"], ["comments", "comment"], ["shares", "share"]].filter(function (z) { return is(st, "p.stat." + z[0]); })[0];
+              var ic = y && st.querySelector(":scope > span.ic-" + y[1]); if (!ic || !ic.nextSibling || ic.nextSibling.nodeType !== 3) no();
+              l[y[0]] = ic.nextSibling.nodeValue.trim();
             });
           }
+          else if (is(x, "div.link-img.video")) { var fr = x.querySelector(":scope > iframe"); if (!fr) no(); l.video = fr.getAttribute("src"); l.alt = fr.getAttribute("title") || ""; }
           else if (is(x, "p.bottom")) l.bottom = textBack(inl(x));
           else if (is(x, "p.link-desc") && x.querySelector(":scope > b")) l.author = x.textContent;
           else if (is(x, "p.link-desc")) { if (seen) l.desc = x.textContent; else l.site = x.textContent; }
@@ -3614,6 +3640,23 @@
       if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.dc-start > p.servers, div.dc-start > p.servers > span.dot")).forEach(function (x) {
         x.classList.replace(x.classList.contains("servers") ? "servers" : "dot", x.classList.contains("servers") ? "dc-servers" : "dc-dot"); hit = true;
       });
+      // a Discord video card's likes, comments and shares were one p.stats line: now they're a stats box, one line each
+      if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.link-card > p.stats")).forEach(function (x) {
+        var d = document.createElement("div"); d.className = "stats";
+        [["likes", "heart"], ["comments", "comment"], ["shares", "share"]].forEach(function (y) {
+          var ic = x.querySelector(":scope > span.ic-" + y[1]); if (!ic) return;
+          // the icon, the number, and the hidden word after it
+          var p = document.createElement("p"), num = ic.nextSibling, word = num && num.nextSibling; p.className = "stat " + y[0];
+          p.appendChild(ic); if (num) p.appendChild(num); if (word && word.nodeType === 1 && word.matches("span.hide")) p.appendChild(word);
+          d.appendChild(p);
+        });
+        x.parentNode.replaceChild(d, x); hit = true;
+      });
+      // the unread count by a Discord back arrow was just the number: now it has hidden brackets, like Twitter's
+      if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("p.mob-header > span.back > span.badge")).forEach(function (x) {
+        if (x.querySelector(".hide")) return;
+        x.innerHTML = '<span class="hide"> (</span>' + x.innerHTML + '<span class="hide">)</span>'; hit = true;
+      });
       // the Forwarded line in a Discord forward was p.top: now it's p.fwd, like every chat's
       if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.dc-fwd > p.top")).forEach(function (x) { x.className = "fwd"; hit = true; });
       // old WhatsApp typing dots were a div with p's (and a name line in a group); now they're one p like every other app
@@ -3934,6 +3977,8 @@
       case "typer-add": (b.typers = b.typers || []).push((others(b)[0] || S.cast[0] || {}).id || ""); break;
       case "typer-del": b.typers.splice(n[1], 1); break;
       case "dcbtn-add": dcBtns(b).push({ text: "", colour: "" }); break;
+      case "dcface-add": dcFaces(b).push({ emoji: "", pic: "", alt: "" }); break;
+      case "dcface-del": dcFaces(b).splice(n[1], 1); break;
       case "dcbtn-del": dcBtns(b).splice(n[1], 1); break;
       case "photo-add": m.photos.push({ url: "", alt: "", desc: "", land: false }); break;
       case "photo-del": m.photos.splice(n[2], 1); break;
