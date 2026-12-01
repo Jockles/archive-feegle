@@ -7592,6 +7592,7 @@
   position: relative;
   border-radius: 3px;
   background-color: rgba(185, 187, 190, 0.95);
+  transition: all 0s 2147483647s;
 }
 
 #workskin .dc .dc-spoiler > img {
@@ -7835,7 +7836,7 @@
 
 #workskin .dc .dc-spoiler-text:active {
   color: rgb(46, 51, 56);
-  background-color: rgb(229, 229, 229);
+  background-color: transparent;
   transition: all 0s;
 }
 
@@ -7843,6 +7844,7 @@
 
 /* the SPOILER pill goes when the picture shows */
 #workskin .dc .dc-spoiler:active::before { opacity: 0; transition: all 0s; }
+#workskin .dc .dc-spoiler:active { background-color: transparent; transition: all 0s; }
 
 /* ---------- Discord: Links ---------- */
 
@@ -7976,7 +7978,7 @@
 
 #workskin .dc.theme-dark .dc-spoiler-text:active {
   color: rgb(220, 221, 222);
-  background-color: rgb(74, 77, 83);
+  background-color: transparent;
   transition: all 0s;
 }
 
@@ -7990,5 +7992,7 @@
 }
 
 #workskin .dc.theme-dark .dc-spoiler:active > img { opacity: 1; z-index: 10; transition: all 0s; }
+
+#workskin .dc.theme-dark .dc-spoiler:active { background-color: transparent; }
 
 /* <<<<<<<<<< MODULE: Discord (end) <<<<<<<<<< */
