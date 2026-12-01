@@ -599,10 +599,9 @@
   function dcByName(c) { return !appBit(c, "dc", "handle") && !!appBit(c, "dc", "name"); }
   function dcPlain(c) { return isProfile(c) ? (dcByName(c) ? appBit(c, "dc", "name") : dcHandle(c) || nameOf(c)) : nameOf(c); }
   function dcNameHTML(c) { return isProfile(c) ? (dcHandle(c) && !dcByName(c) ? pSpan("handle", c, null, dcHandle(c)) : pSpan("name", c, null, dcPlain(c))) : esc(nameOf(c)); }
-  // the round picture: a colour with nothing in it (Discord has no initials), a picture, or a profile
+  // the round picture: a colour (with initials, unless they're turned off), a picture, or a profile
   function dcAvatar(c, tag) {
     var h = circle("avatar", c);
-    if (!isProfile(c) && !picUrl(c.pic)) h = '<span class="avatar ' + colourClass(c) + '"></span>';
     return tag === "p" ? "<p" + h.slice(5, -7) + "</p>" : h;
   }
   // a profile's Discord server tag (its picture and letters are in the profile CSS), unless the chat leaves tags off
