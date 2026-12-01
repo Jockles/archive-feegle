@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 19: Discord CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=b2a1fb08" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=37395d99" id="creator-style">
 </head>
 <body>
 <header>
@@ -710,8 +710,8 @@
 
 <pre><code>#workskin .dc .link-img.video { position: relative; display: inline-block; }
 
-#workskin .dc .photos.video .photo::after,
-#workskin .dc .link-img.video::after {
+#workskin .dc .photos.video .photo:has(&gt; img)::after,
+#workskin .dc .link-img.video:has(&gt; img)::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -724,7 +724,7 @@
   ...
 }</code></pre>
 
-<p>A picture with <code>video</code> on its <code>photos</code> line, or on a link card's <code>link-img</code>, gets a round dark button in the middle with the play arrow on it. It's drawn with <code>::after</code>, so there's nothing extra in your HTML. The negative margins pull the button back by half its size, so its middle sits on the middle of the picture. (I've cut the lines that add the arrow picture.)</p>
+<p>A picture with <code>video</code> on its <code>photos</code> line, or on a link card's <code>link-img</code>, gets a round dark button in the middle with the play arrow on it. It's drawn with <code>::after</code>, so there's nothing extra in your HTML. <code>:has(&gt; img)</code> means it only goes over a picture, so a real video player from another app never gets a button on top. The negative margins pull the button back by half its size, so its middle sits on the middle of the picture. (I've cut the lines that add the arrow picture.)</p>
 
 <p>The other video card parts are small rules after it: <code>link-thumb</code> floats its picture to the top right, <code>stats</code> is a line of small icons and numbers, and <code>bottom</code> is the small grey line at the end of the card.</p>
 
