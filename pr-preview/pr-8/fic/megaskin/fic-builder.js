@@ -677,8 +677,8 @@
       "  " + (isProfile(c) ? '<p class="handle pfp-' + slugOf(c) + '"><span class="hide">' + esc(dcStartHandle(b, c)) + "</span></p>" : '<p class="handle">' + esc(dcStartHandle(b, c)) + "</p>"),
       "  <p>This is the beginning of your direct message history with <b>" + esc(nm) + "</b>.</p>"];
     var faces = emojis(b.startFaces), btns = dcBtns(b).filter(function (x) { return t(x.text); }), sv = t(b.startServers);
-    if (faces.length || sv || btns.length) L.push('  <p class="servers">' + (faces.length ? '<span class="faces">' + faces.map(function (f) { return '<span class="face">' + esc(f) + "</span>"; }).join("") + "</span>" : "") +
-      esc(sv) + (sv && btns.length ? '<span class="dot"> • </span>' : "") + btns.map(function (x) { return '<span class="btn' + (/^(blue|red)$/.test(x.colour) ? " " + x.colour : "") + '">' + esc(t(x.text)) + "</span>"; }).join("") + "</p>");
+    if (faces.length || sv || btns.length) L.push('  <p class="dc-servers">' + (faces.length ? '<span class="faces">' + faces.map(function (f) { return '<span class="face">' + esc(f) + "</span>"; }).join("") + "</span>" : "") +
+      esc(sv) + (sv && btns.length ? '<span class="dc-dot"> • </span>' : "") + btns.map(function (x) { return '<span class="btn' + (/^(blue|red)$/.test(x.colour) ? " " + x.colour : "") + '">' + esc(t(x.text)) + "</span>"; }).join("") + "</p>");
     L.push("</div>");
     return L;
   }
@@ -2737,7 +2737,7 @@
     var bk = body ? kids(body) : [];
     if (is(bk[0], "div.dc-start")) {
       var sk = kids(bk.shift()), sav = sk[0], swho = sk[1], shd = sk[2], sp = sk[3], ssv = sk[4];
-      if (!is(sav, "p.avatar") || !is(swho, "p.who") || !is(shd, "p.handle") || !is(sp, "p:not([class])") || sk.length > 5 || ssv && !is(ssv, "p.servers")) no();
+      if (!is(sav, "p.avatar") || !is(swho, "p.who") || !is(shd, "p.handle") || !is(sp, "p:not([class])") || sk.length > 5 || ssv && !is(ssv, "p.dc-servers")) no();
       var sc = dcWho(swho); looks(sc, sav);
       if (b.chan === "none") b.chan = "dm-none";
       dcDm(b) || no();
@@ -3521,6 +3521,10 @@
       });
       // the name in a Discord reply line was a plain b: now it's a who, like the name line, so a profile's colour reaches it
       if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("p.reply > b:not(.who)")).forEach(function (x) { x.classList.add("who"); hit = true; });
+      // the servers line at the start of a Discord DM was servers, with a dot: now they're dc-servers and dc-dot
+      if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.dc-start > p.servers, div.dc-start > p.servers > span.dot")).forEach(function (x) {
+        x.classList.replace(x.classList.contains("servers") ? "servers" : "dot", x.classList.contains("servers") ? "dc-servers" : "dc-dot"); hit = true;
+      });
       // the Forwarded line in a Discord forward was p.top: now it's p.fwd, like every chat's
       if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.dc-fwd > p.top")).forEach(function (x) { x.className = "fwd"; hit = true; });
       // old WhatsApp typing dots were a div with p's (and a name line in a group); now they're one p like every other app
