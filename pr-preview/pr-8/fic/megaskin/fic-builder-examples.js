@@ -33,7 +33,7 @@
 //          "none", or "dm-none"), dmWith (a cast name), title, sub (the channel's description), nameColour, dcEmojis (the server's own emojis, one per line: ":name: link", or "name link" for alt text without colons, or "name link alt text"; type :name: in a message or reaction), dcBack and dcBadge (a back arrow and its count), dcHeadBtns and dcFootBtns
 //          (the buttons in the header and by the message box), dcStatus ("online", "idle" or "dnd"), dcStart with
 //          startHandle, startServers, startFaces (emojis; or startFaceList, { emoji } or { pic, alt } each) and startBtnList ({ text, colour: "", "blue" or "red" }; or startBtns, typed with commas) (the start of a DM) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
-//          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt; for a video, thumb, caption, dcVideo, likes, comments, shares and bottom), dcVideo (the picture is a video's), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited (with editedFrom, what it said before), jumbo (a big emoji) and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
+//          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt; for a video, thumb, caption, dcVideo and bottom), dcVideo (the picture is a video's), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited (with editedFrom, what it said before), jumbo (a big emoji) and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
 //          an optional date), and "dcjoin" is someone joining (by: who joined; the text is the line, with their name in it).
 (function () {
 var CAT1 = "https://images.squidge.org/images/2026/11/16/Cat1.jpg";
@@ -318,7 +318,7 @@ window.FB_EXAMPLES = [
         link: { siteCls: "youtube", site: "YouTube", author: "Rose Landry", title: "Songs to Survive Ilya's Driving" } }],
       ["haydenpike", "this is going to be us on saturday <<https://tiktok.com/@hockeyroadtrips>>", { time: "Today at 9:11 AM",
         link: { title: "Hockey Road Trips (<<@hockeyroadtrips>>)", caption: "rookies vs the team minivan 🚐 #nhl #roadtrip #thanksgiving", img: HOCKEYBLUR,
-          alt: "Video: a blurred photo of a hockey game", dcVideo: true, likes: "4.18K", comments: "19", shares: "217", bottom: "🎵 TikTok • a month ago • <<Link>>" } }],
+          alt: "Video: a blurred photo of a hockey game", dcVideo: true, bottom: "🎵 TikTok • a month ago • <<Link>>" } }],
       ["haydenpike", "Yuna's rules for saturday:", { time: "Today at 9:12 AM",
         dcQuoteText: "Be at the cottage by 4pm.\nNo hockey talk at the dinner table. I mean it, Shane.", dcAfter: "she means it" }],
       ["haydenpike", "`47 Lakeshore Road, gate code 2468`"],
