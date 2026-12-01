@@ -7304,7 +7304,7 @@
 
 #workskin .dc .mob-header .chat-name {
   font-family: "ABC Ginto Normal", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 1.0625rem;
+  font-size: 1.063rem;
   color: rgb(6, 6, 7);
 }
 
@@ -7351,7 +7351,7 @@
 #workskin .dc .row {
   position: relative;
   min-height: 2.75rem;
-  margin-top: 1.0625rem;
+  margin-top: 1.063rem;
   padding: 0.125rem 3rem 0.125rem 4.5rem;
 }
 
@@ -7409,7 +7409,7 @@
 }
 
 /* a picture in a message (see CHAT PHOTOS in the Core part) */
-#workskin .dc .photos { max-width: 360px; border-radius: 0.1875rem; }
+#workskin .dc .photos { max-width: 360px; border-radius: 0.188rem; }
 
 #workskin .dc .dc-emoji {
   width: 3rem;
@@ -7444,7 +7444,7 @@
   vertical-align: middle;
   line-height: 1.25rem;
   font-size: 0.875rem;
-  min-width: 0.5625rem;
+  min-width: 0.563rem;
   padding-left: 0.1rem;
 }
 
@@ -7490,7 +7490,7 @@
   right: 100%;
   bottom: -0.25rem;
   left: -2.25rem;
-  margin: -0.0625rem 0.25rem -0.125rem -0.0625rem;
+  margin: -0.063rem 0.25rem -0.125rem -0.063rem;
   border-style: solid;
   border-width: 0.125rem 0 0 0.125rem;
   border-top-left-radius: 0.375rem;
@@ -7538,7 +7538,7 @@
     monospace;
   padding: 0.2em;
   margin: -0.2em 0;
-  border-radius: 0.1875rem;
+  border-radius: 0.188rem;
   font-size: 0.85rem !important;
   text-indent: 0;
   border: none;
@@ -7546,7 +7546,7 @@
 }
 
 #workskin .dc .dc-spoiler-text {
-  border-radius: 0.1875rem;
+  border-radius: 0.188rem;
   display: inline-block;
   cursor: pointer;
   color: rgb(185, 187, 190);
@@ -7572,7 +7572,7 @@
 
 #workskin .dc .dc-spoiler:before {
   content: 'SPOILER';
-  font-size: 0.9375rem;
+  font-size: 0.938rem;
   font-weight: 600;
   z-index: 5;
   padding: 0.5rem 0.75rem;
@@ -7609,7 +7609,7 @@
   margin: 1.5rem 0.875rem 0.5rem 1rem;
   font-size: 0.75rem;
   font-weight: 600;
-  line-height: 0.8125rem;
+  line-height: 0.813rem;
   opacity: 1;
 }
 
@@ -7670,7 +7670,7 @@
   display: block;
   color: inherit;
   position: relative;
-  margin: 1.0625rem 0 0 0;
+  margin: 1.063rem 0 0 0;
   padding: 0.125rem 3rem 0.125rem 4.5rem;
   font-size: 1rem;
   font-weight: normal;
@@ -7706,7 +7706,7 @@
   background-size: contain;
   position: absolute;
   padding: 0 0.25rem;
-  border-radius: 0.1875rem;
+  border-radius: 0.188rem;
   font-size: 0.625rem;
   line-height: 1rem;
   height: 1rem;
@@ -7801,7 +7801,7 @@
 /* ---------- Discord: Parts from the other chat apps ---------- */
 
 /* a message on its own, with no row around it: the hidden name shows as the name line */
-#workskin .dc .mob-body > .msg { margin-top: 1.0625rem; padding: 0.125rem 3rem 0.125rem 4.5rem; }
+#workskin .dc .mob-body > .msg { margin-top: 1.063rem; padding: 0.125rem 3rem 0.125rem 4.5rem; }
 
 #workskin .dc .mob-body > .msg > .hide.hide.hide.hide:first-child,
 #workskin .dc .mob-body > .msg > p.hide.hide.hide.hide:first-child {
@@ -7814,7 +7814,7 @@
 /* anything else between the messages (reactions, a reply line, typing dots) lines up with the messages */
 #workskin .dc .mob-body > :not(.row):not(.msg):not(.mob-sys) { padding: 0.25rem 3rem 0 4.5rem; }
 
-#workskin .dc .mob-body > .typing-indicator { margin-top: 1.0625rem; padding: 0.125rem 3rem 0.125rem 4.5rem; }
+#workskin .dc .mob-body > .typing-indicator { margin-top: 1.063rem; padding: 0.125rem 3rem 0.125rem 4.5rem; }
 
 #workskin .dc .msg.typing-indicator { white-space: normal; }
 
