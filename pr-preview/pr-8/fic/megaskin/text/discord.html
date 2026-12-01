@@ -73,7 +73,7 @@
     <div class="row">
       <p class="avatar colour1"></p>
       <p class="who colour1">SwankyUsername<span class="hide"> (</span><span class="time">Yesterday at 11:15 PM</span><span class="hide">):</span></p>
-      <p class="msg in">hey <span class="dc-mention">@DropSomeKnowledge</span> your cat is a genius</p>
+      <p class="msg in">hey <span class="dc-mention">@DropSomeKnowledge</span> your cat is a genius, put it in <span class="dc-mention">#cat-pics</span></p>
     </div>
 
     <div class="row">
@@ -214,7 +214,7 @@
     &lt;div class="row"&gt;
       &lt;p class="avatar colour1"&gt;&lt;/p&gt;
       &lt;p class="who colour1"&gt;SwankyUsername&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 11:15 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="msg in"&gt;hey &lt;span class="dc-mention"&gt;@DropSomeKnowledge&lt;/span&gt; your cat is a genius&lt;/p&gt;
+      &lt;p class="msg in"&gt;hey &lt;span class="dc-mention"&gt;@DropSomeKnowledge&lt;/span&gt; your cat is a genius, put it in &lt;span class="dc-mention"&gt;#cat-pics&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
 
     &lt;div class="row"&gt;
@@ -628,7 +628,7 @@
 
 <h4>User Mentions</h4>
 
-<p>For an @mention, wrap it in a span with <code>dc-mention</code>, inside the <code>msg</code>:</p>
+<p>For an @mention, wrap it in a span with <code>dc-mention</code>, inside the <code>msg</code>. A #channel works the same way:</p>
 
 <div class="mob dc">
   <div class="mob-body">
@@ -645,6 +645,29 @@
   &lt;p class="who colour1"&gt;SwankyUsername&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 11:15 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
   &lt;p class="msg in"&gt;hey &lt;span class="dc-mention"&gt;@DropSomeKnowledge&lt;/span&gt; your cat is a genius&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: mentioning a channel</summary>
+
+<p>A channel mention uses the same <code>dc-mention</code> span. Type a <code>#</code> before the channel name instead of an <code>@</code>:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour1"></p>
+      <p class="who colour1">SwankyUsername<span class="hide"> (</span><span class="time">Yesterday at 11:16 PM</span><span class="hide">):</span></p>
+      <p class="msg in">put it in <span class="dc-mention">#cat-pics</span> so we can all see</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour1"&gt;&lt;/p&gt;
+  &lt;p class="who colour1"&gt;SwankyUsername&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 11:16 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in"&gt;put it in &lt;span class="dc-mention"&gt;#cat-pics&lt;/span&gt; so we can all see&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
 
 <details>
 <summary>Options: mentioning your point-of-view character</summary>
