@@ -647,7 +647,7 @@
 
 <p>A picture with <code>video</code> on its <code>photos</code> line, or on a link card's <code>link-img</code>, gets a round dark button in the middle with the play arrow on it. It's drawn with <code>::after</code>, so there's nothing extra in your HTML. <code>:has(&gt; img)</code> means it only goes over a picture, so a real video player from another app never gets a button on top. The negative margins pull the button back by half its size, so its middle sits on the middle of the picture. (I've cut the lines that add the arrow picture.)</p>
 
-<p>The other video card parts are small rules after it: <code>link-thumb</code> floats its picture to the top right, <code>stats</code> is a line of small icons and numbers, and <code>bottom</code> is the small grey line at the end of the card.</p>
+<p>The other video card parts are small rules after it: <code>link-thumb</code> floats its picture to the top right, and <code>bottom</code> is the small grey line at the end of the card.</p>
 
 <h4>Links</h4>
 
@@ -673,7 +673,7 @@
   <li><strong>Replies:</strong> <code>reply</code> and <code>quote</code>.</li>
   <li><strong>Pictures and emoji:</strong> <code>photos</code>, <code>dc-emoji</code> and <code>dc-inline-emoji</code>.</li>
   <li><strong>Reactions:</strong> <code>dc-reaction</code> and <code>count</code>.</li>
-  <li><strong>Link cards:</strong> everything starting <code>link-</code>, and <code>stats</code> and <code>bottom</code> inside a link card.</li>
+  <li><strong>Link cards:</strong> everything starting <code>link-</code>, and <code>bottom</code> inside a link card.</li>
   <li><strong>Videos:</strong> <code>video</code>.</li>
   <li><strong>Quotes and code:</strong> <code>dc-quote</code> and <code>dc-code</code>.</li>
   <li><strong>Spoilers:</strong> <code>dc-spoiler</code> and <code>dc-spoiler-text</code>.</li>
