@@ -134,7 +134,8 @@
         <span class="pfp pfp-shane"></span>
       </p>
       <p class="who pfp-shane">
-        <span class="handle pfp-shane"><span class="hide">shanehollander</span></span><span class="hide"> (</span>
+        <span class="handle pfp-shane"><span class="hide">shanehollander</span></span>
+        <span class="dc-tag pfp-shane"></span><span class="hide"> (</span>
         <span class="time">Today at 9:15 AM</span><span class="hide">):</span>
       </p>
       <p class="msg in">some of us have practice at 10. please stop pinging the whole server</p>
@@ -274,7 +275,8 @@
         &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="who pfp-shane"&gt;
-        &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollander&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollander&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-shane"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
         &lt;span class="time"&gt;Today at 9:15 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="msg in"&gt;some of us have practice at 10. please stop pinging the whole server&lt;/p&gt;
@@ -1048,7 +1050,8 @@
         <span class="pfp pfp-shane"></span>
       </p>
       <p class="who pfp-shane">
-        <span class="handle pfp-shane"><span class="hide">shanehollander</span></span><span class="hide"> (</span>
+        <span class="handle pfp-shane"><span class="hide">shanehollander</span></span>
+        <span class="dc-tag pfp-shane"></span><span class="hide"> (</span>
         <span class="time">Today at 9:15 AM</span><span class="hide">):</span>
       </p>
       <p class="msg in">some of us have practice at 10. please stop pinging the whole server</p>
@@ -1061,7 +1064,8 @@
     &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="who pfp-shane"&gt;
-    &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollander&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+    &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollander&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="dc-tag pfp-shane"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
     &lt;span class="time"&gt;Today at 9:15 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="msg in"&gt;some of us have practice at 10. please stop pinging the whole server&lt;/p&gt;
@@ -1071,6 +1075,18 @@
 <summary>How it works: where the name comes from</summary>
 
 <p>The name can come from their profile as well - here it's Shane's Discord username, with the <code>hide</code> span so readers with the workskin off still know who's talking. Or just type their name in.</p>
+
+</details>
+
+<p>The little box after Shane's name is his server tag. Each person only has one, so it lives in their profile too: add <code>&lt;span class="dc-tag pfp-shane"&gt;&lt;/span&gt;</code> after their name, in the name line or in a reply line, and it shows the picture and letters from their profile. It's the same box as the BOT tag.</p>
+
+<details>
+<summary>Options: making a server tag</summary>
+
+<p>In the profile, one line sets the picture and one sets the letters:</p>
+
+<pre><code>#workskin .dc .dc-tag.pfp-shane { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); }
+#workskin .dc .dc-tag.pfp-shane::before { content: "PUCK"; }</code></pre>
 
 </details>
 

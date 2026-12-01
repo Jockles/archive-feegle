@@ -455,22 +455,31 @@
 
 </details>
 
-<h4>Bots</h4>
+<h4>Bots and Server Tags</h4>
 
-<pre><code>#workskin .dc .dc-bot::before {
-  content: '\00a0\00a0\00a0\00a0 BOT';
-  color: rgb(255, 255, 255);
+<pre><code>#workskin .dc .dc-bot,
+#workskin .dc .dc-tag {
+  display: inline-block;
+  padding: 0 0.25rem 0 1.125rem;
+  background-repeat: no-repeat;
+  background-position: 0.25rem center;
+  ...
+}
+
+#workskin .dc .dc-bot {
   background-color: rgb(88, 101, 242);
   background-image: url(https://images.squidge.org/images/2026/11/15/dc-bot-tick.png);
   ...
-}</code></pre>
+}
 
-<p>The BOT badge is written in by the CSS. (I've cut the sizing from the middle.)</p>
+#workskin .dc .dc-bot::before { content: "BOT"; }</code></pre>
+
+<p>The BOT tag and server tags share one rule: a small rounded box, with the picture as a background on the left and the letters after it. The BOT tag then swaps in its blue and the tick, and writes in its word. A server tag gets its picture and letters from the person's profile instead. (I've cut the sizing from the middle.)</p>
 
 <details>
-<summary>How it works: the gap for the tick</summary>
+<summary>How it works: the gap for the picture</summary>
 
-<p><code>\00a0</code> is a space that can't be squashed, and the four of them leave room for the tick picture before the word.</p>
+<p>The left padding is wider than the right, which leaves room for the picture before the letters. The picture is a background, so it never pushes the letters about.</p>
 
 </details>
 
@@ -525,7 +534,7 @@
   <li><strong>Spoilers:</strong> <code>dc-spoiler</code> and <code>dc-spoiler-text</code>.</li>
   <li><strong>Mentions:</strong> <code>dc-mention</code> and <code>dc-role-mention</code>.</li>
   <li><strong>Dividers:</strong> <code>mob-sys</code>, <code>dc-new</code> and <code>dc-new-tag</code>.</li>
-  <li><strong>Extras:</strong> <code>dc-new-user</code>, <code>dc-bot</code>, and the typing dots (<code>dc-typing</code> and <code>typing-indicator</code>).</li>
+  <li><strong>Extras:</strong> <code>dc-new-user</code>, <code>dc-bot</code>, <code>dc-tag</code>, and the typing dots (<code>dc-typing</code> and <code>typing-indicator</code>).</li>
 </ul>
 
 <p>Keep the window, <code>row</code>, <code>avatar</code>, <code>who</code>, <code>msg</code> and <code>time</code>, which every message uses.</p>
