@@ -286,10 +286,21 @@
 /* a quote: <div class="dc-quote"> one <p> per paragraph </div>,
    or <p class="msg in dc-quote"> for a one-line quote */
 #workskin .dc .dc-quote {
-  padding: 0 0.5rem 0 0.75rem;
-  border-left: 0.25rem solid rgb(199, 204, 209);
-  border-radius: 0.25rem;
+  position: relative;
+  padding: 0 0.5rem 0 1rem;
   color: rgb(92, 94, 102);
+}
+
+/* the grey bar down the left: its own thin shape, rounded all round */
+#workskin .dc .dc-quote::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0.25rem;
+  border-radius: 0.25rem;
+  background-color: rgb(199, 204, 209);
 }
 
 /* a blank line between quoted paragraphs */
@@ -469,25 +480,38 @@
   margin: 0;
 }
 
-#workskin .dc .dc-bot { position: relative; align-self: center; margin: 0 3rem 0 0.25rem; }
+/* a little box after a name, with a picture then some letters:
+   the BOT tag <span class="dc-bot"></span>,
+   or a server tag <span class="dc-tag pfp-shane"></span> (the picture and letters are in the profile) */
+#workskin .dc .dc-bot,
+#workskin .dc .dc-tag {
+  display: inline-block;
+  align-self: center;
+  margin: 0 0.25rem;
+  padding: 0 0.25rem 0 1.125rem;
+  border-radius: 0.25rem;
+  background-repeat: no-repeat;
+  background-position: 0.25rem center;
+  background-size: 0.75rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.125rem;
+  color: rgb(46, 51, 56);
+  background-color: rgb(227, 229, 232);
+}
 
-#workskin .dc .dc-bot::before {
-  content: '\00a0\00a0\00a0\00a0 BOT';
+#workskin .dc .dc-bot {
+  padding-left: 1rem;
+  background-position: left center;
+  background-size: contain;
+  font-size: 0.625rem;
+  line-height: 1rem;
   color: rgb(255, 255, 255);
   background-color: rgb(88, 101, 242);
   background-image: url(https://images.squidge.org/images/2026/11/15/dc-bot-tick.png);
-  background-repeat: no-repeat;
-  background-size: contain;
-  position: absolute;
-  padding: 0 0.25rem;
-  border-radius: 0.188rem;
-  font-size: 0.625rem;
-  line-height: 1rem;
-  height: 1rem;
-  width: 2rem;
-  top: 50%;
-  transform: translate(0%, -50%);
 }
+
+#workskin .dc .dc-bot::before { content: "BOT"; }
 
 /* who's typing, after the chat box: the three dots, then the names
    <p class="dc-typing typing-indicator"><span></span><span></span><span></span><b>Name</b> is typing...</p> */
@@ -625,7 +649,11 @@
 
 #workskin .dc.theme-dark .time, #workskin .dc.theme-dark .edited, #workskin .dc.theme-dark .mob-sys { color: rgb(163, 166, 170); }
 
-#workskin .dc.theme-dark .dc-quote { border-color: rgb(79, 84, 92); color: rgb(181, 186, 193); }
+#workskin .dc.theme-dark .dc-tag { color: rgb(255, 255, 255); background-color: rgb(32, 34, 37); }
+
+#workskin .dc.theme-dark .dc-quote { color: rgb(181, 186, 193); }
+
+#workskin .dc.theme-dark .dc-quote::before { background-color: rgb(79, 84, 92); }
 
 #workskin .dc.theme-dark a:not(.tl),
 #workskin .dc.theme-dark .fake-link,
