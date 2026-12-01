@@ -333,7 +333,8 @@ window.FB_EXAMPLES = [
     label: "Discord: a DM",
     cast: [{ name: "haydenpike", colour: "4", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }],
     chat: { type: "dc", chan: "dm", dcStatus: "idle", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya",
-      dcStart: true, startServers: "2 Mutual Servers", startFaces: "❤️🏒", startBtns: "Remove Friend, Block" },
+      dcStart: true, startServers: "2 Mutual Servers", startFaces: "❤️🏒",
+      startBtnList: [{ text: "Add Friend", colour: "blue" }, { text: "Block", colour: "" }, { text: "Report Spam", colour: "red" }] },
     msgs: [
       ["sys", "October 5, 2026"],
       ["haydenpike", "ok I need your help and you can't tell Shane", { time: "Today at 2:14 PM" }],
