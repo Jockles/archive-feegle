@@ -3763,15 +3763,6 @@
       });
       // the name in a Discord reply line was a plain b: now it's a who, like the name line, so a profile's colour reaches it
       if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("p.reply > b:not(.who)")).forEach(function (x) { x.classList.add("who"); hit = true; });
-      // the servers line at the start of a Discord DM was servers, with a dot: now they're dc-servers and dc-dot
-      if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.dc-start > p.servers, div.dc-start > p.servers > span.dot")).forEach(function (x) {
-        x.classList.replace(x.classList.contains("servers") ? "servers" : "dot", x.classList.contains("servers") ? "dc-servers" : "dc-dot"); hit = true;
-      });
-      // the unread count by a Discord back arrow was just the number: now it has hidden brackets, like Twitter's
-      if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("p.mob-header > span.back > span.badge")).forEach(function (x) {
-        if (x.querySelector(".hide")) return;
-        x.innerHTML = '<span class="hide"> (</span>' + x.innerHTML + '<span class="hide">)</span>'; hit = true;
-      });
       // the Forwarded line in a Discord forward was p.top: now it's p.fwd, like every chat's
       if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.dc-fwd > p.top")).forEach(function (x) { x.className = "fwd"; hit = true; });
       // old WhatsApp typing dots were a div with p's (and a name line in a group); now they're one p like every other app
