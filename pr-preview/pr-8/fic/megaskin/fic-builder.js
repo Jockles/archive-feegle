@@ -614,10 +614,14 @@
   }
   function dcColour(c) { return isProfile(c) ? "pfp-" + slugOf(c) : colourClass(c); }
   // Discord's own ways of marking up words: ||spoiler||, `code`, <@someone>, <@!you>, <@&role>, <#channel>, **bold** and *italics*
-  // the chat's own emojis, one per line: :name: (or the name without colons, for alt text without them) then the picture's link
+  // the chat's own emojis, one per line: :name: (or the name without colons, for alt text without them), the picture's link,
+  // and, if it isn't the name, the alt text
   function dcEmojiMap(b) {
     var o = {};
-    t(b && b.dcEmojis).split(/\n/).forEach(function (l) { var x = l.trim().match(/^(:?)([A-Za-z0-9_]+):?\s+(\S+)$/); if (x) o[x[2]] = { url: x[3], alt: x[1] ? ":" + x[2] + ":" : x[2] }; });
+    t(b && b.dcEmojis).split(/\n/).forEach(function (l) {
+      var x = l.trim().match(/^(:?)([A-Za-z0-9_]+):?\s+(\S+)(?:\s+(.+))?$/);
+      if (x) o[x[2]] = { url: x[3], alt: x[4] || (x[1] ? ":" + x[2] + ":" : x[2]) };
+    });
     return o;
   }
   function dcEmojiImg(name, cls) { var e = dcEmojiMap(b0)[name]; return e ? '<img class="' + cls + '" src="' + esc(picUrl(e.url)) + '" alt="' + esc(e.alt) + '">' : ""; }
@@ -2736,9 +2740,12 @@
   // a message's words, with Discord's own marks put back: **bold**, *italics*, ||spoiler||, `code` and the @mentions
   // one of the chat's own emojis: added to its list (the same name can't have two pictures)
   function dcEmojiBack(img) {
-    var a = img.getAttribute("alt") || "", n = a.replace(/^:|:$/g, ""), u = img.getAttribute("src"), have = dcEmojiMap(b0)[n];
-    if (!/^[A-Za-z0-9_]+$/.test(n) || have && (have.url !== u || have.alt !== a)) no();
-    if (!have) b0.dcEmojis = (t(b0.dcEmojis) ? t(b0.dcEmojis) + "\n" : "") + (a === n ? n : ":" + n + ":") + " " + u;
+    var a = img.getAttribute("alt") || "", u = img.getAttribute("src"), n = a.replace(/^:|:$/g, ""), named = /^[A-Za-z0-9_]+$/.test(n);
+    // alt text that isn't a name, like Rainbow Cheer, gets a name made from it (rainbowcheer)
+    if (!named) n = a.toLowerCase().replace(/[^a-z0-9_]/g, "");
+    var have = dcEmojiMap(b0)[n];
+    if (!n || have && (have.url !== u || have.alt !== a)) no();
+    if (!have) b0.dcEmojis = (t(b0.dcEmojis) ? t(b0.dcEmojis) + "\n" : "") + (!named || a === n ? n : ":" + n + ":") + " " + u + (named ? "" : " " + a);
     return ":" + n + ":";
   }
   function dcTextBack(nodes) {

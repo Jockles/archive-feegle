@@ -30,7 +30,7 @@
 //          and link cards (link: url, title, img, alt, imgdesc; linkInfo and linkShare for the buttons). The chat can set tick, headPic,
 //          faces (cast names for the header pictures), app (the app screen) and bar.
 //          Discord chats ("dc") can set chan ("hashtag", "locked", "dm" for a DM with their picture, "at-symbol" for one with an @,
-//          "none", or "dm-none"), dmWith (a cast name), title, sub (the channel's description), nameColour, dcEmojis (the server's own emojis, one per line: ":name: link", or "name link" for alt text without colons; type :name: in a message or reaction), dcBack and dcBadge (a back arrow and its count), dcHeadBtns and dcFootBtns
+//          "none", or "dm-none"), dmWith (a cast name), title, sub (the channel's description), nameColour, dcEmojis (the server's own emojis, one per line: ":name: link", or "name link" for alt text without colons, or "name link alt text"; type :name: in a message or reaction), dcBack and dcBadge (a back arrow and its count), dcHeadBtns and dcFootBtns
 //          (the buttons in the header and by the message box), dcStatus ("online", "idle" or "dnd"), dcStart with
 //          startHandle, startServers, startFaces (emojis; or startFaceList, { emoji } or { pic, alt } each) and startBtnList ({ text, colour: "", "blue" or "red" }; or startBtns, typed with commas) (the start of a DM) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
 //          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt; for a video, thumb, caption, dcVideo, likes, comments, shares and bottom), dcVideo (the picture is a video's), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited (with editedFrom, what it said before), jumbo (a big emoji) and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
@@ -326,6 +326,7 @@ window.FB_EXAMPLES = [
       ["Ilya", "is me singing to Rose's playlist. you are welcome"],
       ["haydenpike", "Reminder for Saturday:", { time: "Today at 9:14 AM", fwd: true, fwdFrom: "🏒 Metros Families • 06:33",
         dcQuoteText: "Parking is on the lawn.\nNOT in my flower beds.", dcAfter: "See you all soon! 🦃", dcReacts: [{ emoji: "😂", count: "3", me: true }] }],
+      ["Rose", "🦃", { time: "Today at 9:14 AM", jumbo: true }],
       ["Shane", "I'm driving myself. nobody is getting in a car with <@!irozanov>", { time: "Today at 9:15 AM" }],
       ["Ilya", ":pleading:", { time: "Today at 9:15 AM" }],
       ["jackiepike", "I made three pies. who has room in their car", { time: "Today at 9:16 AM" }]
@@ -334,7 +335,7 @@ window.FB_EXAMPLES = [
   {
     label: "Discord: a DM",
     cast: [{ name: "haydenpike", colour: "4", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }],
-    chat: { type: "dc", chan: "dm", dcStatus: "idle", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya",
+    chat: { type: "dc", chan: "dm", dcStatus: "idle", dcEmojis: "rainbowcheer https://images.squidge.org/images/2026/12/01/RainbowCheer.gif Rainbow Cheer", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya",
       dcStart: true, startServers: "2 Mutual Servers",
       startFaceList: [{ pic: PUCKPRIDE, alt: "Server picture: rainbow crossed hockey sticks" }, { pic: PUCK, alt: "Server picture: a hockey puck" }],
       startBtnList: [{ text: "Add Friend", colour: "blue" }, { text: "Block", colour: "" }, { text: "Report Spam", colour: "red" }] },
@@ -349,7 +350,7 @@ window.FB_EXAMPLES = [
       ["Ilya", "this is it at 6am. every day."],
       ["haydenpike", "this one? <<https://vitamix.com/ascent>>", { time: "Today at 2:18 PM", link: { site: "Vitamix", title: "Ascent Series Smart Blender" } }],
       ["Ilya", "yes. he will cry. then he will make smoothie for every person at dinner", { time: "Today at 2:19 PM", reply: 8, dcReacts: [{ emoji: "😂", count: "1", me: true }] }],
-      ["haydenpike", "🥹", { time: "Today at 2:19 PM", jumbo: true }],
+      ["haydenpike", ":rainbowcheer:", { time: "Today at 2:19 PM" }],
       ["haydenpike", "ok ordered. it's getting delivered to yours", { time: "Today at 2:20 PM", edited: true, editedFrom: "ok ordered. it was $700, never tell Jackie" }],
       ["Ilya", "I will hide it in ||my hockey bag||. he never looks in there", { time: "Today at 2:21 PM" }]
     ]
