@@ -671,7 +671,7 @@
     if (m.from === "dccall") {
       // a call in a DM: the phone, the title, how long and when, then who was in it
       var fc = (m.callFaces || []).map(char).filter(Boolean);
-      return '<div class="dc-call' + (m.missed ? " missed" : "") + '"><span class="ic ic-phone">&#128222;</span><span class="hide"> </span><b>' + fmt(t(m.text) || (m.missed ? "Missed call" : "Call Ended")) +
+      return '<div class="call' + (m.missed ? " missed" : "") + '"><span class="ic ic-phone">&#128222;</span><span class="hide"> </span><b>' + fmt(t(m.text) || (m.missed ? "Missed call" : "Call Ended")) +
         '</b><span class="hide"> - </span><span class="length">' + esc(t(m.callLen)) + "</span>" +
         (fc.length ? '<span class="faces">' + fc.map(function (c) {
           return isProfile(c) ? '<span class="face"><span class="pfp pfp-' + slugOf(c) + '"></span></span>' : '<span class="face ' + colourClass(c) + '">' + esc(initials(c)) + "</span>";
@@ -744,7 +744,7 @@
     var ps = (b.groupPics || []).map(char).filter(Boolean);
     if (ps.length === 1) return dcAvatar(ps[0], tag);
     if (!ps.length) return "";
-    return '<span class="dc-group">' + ps.map(function (c) { return dcAvatar(c); }).join("") + "</span>";
+    return '<span class="avatars">' + ps.map(function (c) { return dcAvatar(c); }).join("") + "</span>";
   }
   // the start of a group: its picture(s), name and welcome, then the big option buttons
   var DC_OPTS = { members: "&#128101;", link: "&#128279;" };
@@ -768,7 +768,7 @@
     var dm = dcDm(b), grp = b.chan === "group" || b.chan === "group-none", L = ['<div class="' + containerClass(b, "dc") + '">'];
     // the header: a back arrow (with a count of unread messages), the picture or symbol, the name, then the call and search buttons
     if (b.chan === "group") L.push('  <p class="mob-header">' + dcBackHTML(b) + dcGroupPics(b, "span") + '<span class="chat-name">' + esc(t(b.title) || "Group") + "</span>" +
-      (t(b.online) ? '<span class="hide"> - </span><span class="online">' + esc(t(b.online)) + "</span>" : "") + dcHeadBtnsHTML(b) + "</p>");
+      (t(b.online) ? '<span class="hide"> - </span><span class="status">' + esc(t(b.online)) + "</span>" : "") + dcHeadBtnsHTML(b) + "</p>");
     else if (b.chan !== "none" && b.chan !== "dm-none" && !grp) L.push('  <p class="mob-header' + (b.chan === "dm" ? '">' : " " + b.chan + '">') +
       dcBackHTML(b) + (b.chan === "dm" ? dcHeadPic(b) : "") + '<span class="hide">' + (dm ? "@" : "#") + ' </span><span class="chat-name' + (/^\d+$/.test(b.nameColour) ? " colour" + b.nameColour : "") +
         (dm && b.namePfp !== false && dcWith(b) && isProfile(dcWith(b)) ? " pfp-" + slugOf(dcWith(b)) : "") + '">' + dcTitle(b) + "</span>" +
@@ -2861,12 +2861,12 @@
         b.dcHeadBtns = true; b.headSet = hs === "phone video search" ? "" : hs;
       }
       // a group: its picture(s) straight before the name, then how many are online
-      var grpHead = !ch && (is(hk[0], "span.dc-group") || is(hk[0], "span.avatar") && is(hk[1], "span.chat-name"));
+      var grpHead = !ch && (is(hk[0], "span.avatars") || is(hk[0], "span.avatar") && is(hk[1], "span.chat-name"));
       if (grpHead) {
         b.chan = "group"; b.groupPics = groupPicsBack(hk.shift());
         var gn = hk.shift(); if (!is(gn, "span.chat-name") || gn.children.length || gn.className.trim() !== "chat-name") no();
         b.title = gn.textContent;
-        if (hk.length) { if (!is(hk[0], "span.hide") || !is(hk[1], "span.online") || hk.length > 2) no(); b.online = hk[1].textContent; }
+        if (hk.length) { if (!is(hk[0], "span.hide") || !is(hk[1], "span.status") || hk.length > 2) no(); b.online = hk[1].textContent; }
         hk = []; ch = "group";
       }
       var hav = !grpHead && is(hk[0], "span.avatar") ? hk.shift() : null;
@@ -2928,7 +2928,7 @@
       return c;
     }
     function groupPicsBack(el) {
-      return (is(el, "span.dc-group") ? kids(el) : [el]).map(function (a) { if (!is(a, ".avatar")) no(); return dcCircleWho(a).id; });
+      return (is(el, "span.avatars") ? kids(el) : [el]).map(function (a) { if (!is(a, ".avatar")) no(); return dcCircleWho(a).id; });
     }
     function callBack(n) {
       var ck = kids(n), fs = ck[5];
@@ -2944,7 +2944,7 @@
       // with no header, the group's name and picture come from here
       var noHead = b.chan === "none"; if (noHead) b.chan = "group-none"; else if (b.chan !== "group") no();
       var gk = kids(bk.shift());
-      if (is(gk[0], "span.dc-group, p.avatar")) {
+      if (is(gk[0], "span.avatars, p.avatar")) {
         var gp = groupPicsBack(gk.shift());
         if (noHead) b.groupPics = gp; else if (gp.join() !== (b.groupPics || []).join()) no();
       }
@@ -2985,7 +2985,7 @@
     }
     bk.forEach(function (n) {
       if (is(n, "p.mob-sys")) { sys(n); return; }
-      if (is(n, "div.dc-call")) { callBack(n); return; }
+      if (is(n, "div.call")) { callBack(n); return; }
       if (!is(n, "div.row")) no();
       var rk = kids(n), quote = null;
       if (is(rk[0], "p.reply")) {
@@ -3591,7 +3591,7 @@
   // stays on one line; one with a block inside puts every child on its own line, two spaces in; one with only inline
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
-  var SPLIT_SAFE = ["div.row", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.back", "div.dc-call", "span.dc-embed-text", "span.dc-group", "span.dc-quote", "p.dc-option", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.ig-collab", "span.ig-like-pfp", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["div.call", "div.row", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.ig-collab", "span.ig-like-pfp", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_BOXES = "mob dc tw-feed ig-feed tb-feed twc12-feed twc16-feed tw tw-reply ig igdm tb gm mail twdm wa imsg twc12 twc16".split(" ");
   var FMT_BLOCK = "div p table thead tbody tr td th ul ol li details summary blockquote h1 h2 h3 h4 h5 h6 pre hr".split(" ");
   var FMT_VOID = ["img", "br", "hr", "input"];
@@ -3766,6 +3766,10 @@
       // the servers line at the start of a Discord DM was servers, with a dot: now they're dc-servers and dc-dot
       if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.dc-start > p.servers, div.dc-start > p.servers > span.dot")).forEach(function (x) {
         x.classList.replace(x.classList.contains("servers") ? "servers" : "dot", x.classList.contains("servers") ? "dc-servers" : "dc-dot"); hit = true;
+      });
+      // a Discord call was dc-call, two group pictures were dc-group, and the header's Online line was online: now call, avatars and status, like the other apps
+      if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.mob-body > div.dc-call, span.dc-group, p.mob-header > span.online:not(.avatar)")).forEach(function (x) {
+        x.className = x.className.replace(/(^|\s)(dc-call|dc-group|online)(?=\s|$)/, function (a, sp, w) { return sp + { "dc-call": "call", "dc-group": "avatars", online: "status" }[w]; }); hit = true;
       });
       // the unread count by a Discord back arrow was just the number: now it has hidden brackets, like Twitter's
       if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("p.mob-header > span.back > span.badge")).forEach(function (x) {
