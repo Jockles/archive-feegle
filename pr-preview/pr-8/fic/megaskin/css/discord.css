@@ -223,6 +223,9 @@
 
 #workskin .dc .reply b { font-weight: 500; }
 
+/* a name from a profile in a reply line: <b class="who pfp-shane"> takes the profile's colour, and stays small */
+#workskin .dc .reply .who { display: inline; font-size: inherit; line-height: inherit; }
+
 #workskin .dc .reply .avatar {
   display: inline-block;
   width: 1rem;
