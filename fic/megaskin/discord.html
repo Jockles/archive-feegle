@@ -80,10 +80,11 @@
   <li><a href="#s18-4">18.4 Images and Links</a>
     <ul>
       <li><a href="#s18-4-1">18.4.1 Images and Emoji</a></li>
-      <li><a href="#s18-4-2">18.4.2 Videos</a></li>
-      <li><a href="#s18-4-3">18.4.3 Spoiler Image</a></li>
-      <li><a href="#s18-4-4">18.4.4 Link Cards</a></li>
-      <li><a href="#video-cards">18.4.5 Videos in Link Cards</a></li>
+      <li><a href="#s18-4-2">18.4.2 Big Emoji</a></li>
+      <li><a href="#s18-4-3">18.4.3 Videos</a></li>
+      <li><a href="#s18-4-4">18.4.4 Spoiler Image</a></li>
+      <li><a href="#s18-4-5">18.4.5 Link Cards</a></li>
+      <li><a href="#video-cards">18.4.6 Videos in Link Cards</a></li>
     </ul>
   </li>
   <li><a href="#characters">18.5 Characters</a>
@@ -595,8 +596,10 @@
 
 <div class="mob dc">
   <p class="mob-header">
-    <span class="avatar online"><span class="pfp pfp-ilya"></span></span><span class="hide">@ </span>
+    <span class="back"><span class="ic ic-back">&#8592;</span><span class="badge">12</span></span>
+    <span class="avatar idle"><span class="pfp pfp-ilya"></span></span><span class="hide">@ </span>
     <span class="chat-name">irozanov</span>
+    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span><span class="ic ic-search">&#128269;</span></span>
   </p>
   <div class="mob-body">
     <div class="dc-start">
@@ -683,6 +686,12 @@
 
     <div class="row">
       <p class="avatar colour4"></p>
+      <p class="who colour4">haydenpike<span class="hide"> (</span><span class="time">Today at 2:19 PM</span><span class="hide">):</span></p>
+      <p class="msg in jumbo">🥹</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4"></p>
       <p class="who colour4">haydenpike<span class="hide"> (</span><span class="time">Today at 2:20 PM</span><span class="hide">):</span></p>
       <p class="msg in">ok ordered. it's getting delivered to yours<span class="edited"> (edited)</span></p>
     </div>
@@ -701,6 +710,7 @@
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
     <span class="msgbar">Message @irozanov</span>
+    <span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span><span class="ic ic-voice">&#127908;</span></span>
   </p>
 </div>
 
@@ -709,8 +719,10 @@
 
 <pre><code>&lt;div class="mob dc"&gt;
   &lt;p class="mob-header"&gt;
-    &lt;span class="avatar online"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
+    &lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;span class="badge"&gt;12&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="avatar idle"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
     &lt;span class="chat-name"&gt;irozanov&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;div class="dc-start"&gt;
@@ -797,6 +809,12 @@
 
     &lt;div class="row"&gt;
       &lt;p class="avatar colour4"&gt;&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 2:19 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in jumbo"&gt;🥹&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;&lt;/p&gt;
       &lt;p class="who colour4"&gt;haydenpike&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 2:20 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
       &lt;p class="msg in"&gt;ok ordered. it's getting delivered to yours&lt;span class="edited"&gt; (edited)&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
@@ -815,6 +833,7 @@
   &lt;p class="footer"&gt;
     &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="msgbar"&gt;Message @irozanov&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-gift"&gt;&amp;#127873;&lt;/span&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="ic ic-voice"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
@@ -879,35 +898,48 @@
 
 <h5 id="s18-2-1-2">18.2.1.2 Direct Message Header</h5>
 
-<p>For a DM, put the person's little picture first in the header, as an <code>avatar</code> span, with their name in <code>chat-name</code>, like the direct message at the top of the chapter. Ilya has a profile, so his <code>pfp</code> span goes inside the <code>avatar</code>. Put their name in the chat box too. A word on the picture sets the dot at its corner: <code>online</code> (green), <code>idle</code> (a yellow moon), <code>dnd</code> (red, do not disturb), or no word for offline (a grey ring):</p>
+<p>For a DM, put the person's little picture first in the header, as an <code>avatar</code> span, with their name in <code>chat-name</code>, like the direct message at the top of the chapter. Ilya has a profile, so his <code>pfp</code> span goes inside the <code>avatar</code>. Put their name in the chat box too. A word on the picture sets the dot at its corner: <code>online</code> (green), <code>idle</code> (a yellow moon), <code>dnd</code> (red, do not disturb), or no word for offline (a grey ring). On a phone, a small &gt; follows the name for you:</p>
 
 <div class="mob dc">
   <p class="mob-header">
-    <span class="avatar online"><span class="pfp pfp-ilya"></span></span><span class="hide">@ </span>
+    <span class="back"><span class="ic ic-back">&#8592;</span><span class="badge">12</span></span>
+    <span class="avatar idle"><span class="pfp pfp-ilya"></span></span><span class="hide">@ </span>
     <span class="chat-name">irozanov</span>
+    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span><span class="ic ic-search">&#128269;</span></span>
   </p>
 </div>
 
 <pre><code>&lt;p class="mob-header"&gt;
-  &lt;span class="avatar online"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
+  &lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;span class="badge"&gt;12&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="avatar idle"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
   &lt;span class="chat-name"&gt;irozanov&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: the back arrow and the buttons</summary>
+
+<p>Both are optional. The <code>back</code> span goes first in the header, with the arrow icon and a red <code>badge</code> for the number of unread messages. Leave the <code>badge</code> out for just the arrow. The <code>btns</code> span goes last, with the call, video and search buttons. The symbols inside the icons are for readers with the workskin switched off.</p>
+
+<p>The back arrow is a phone thing, so <code>wide</code> hides it, along with the &gt; after the name.</p>
+
+</details>
 
 <details>
 <summary>Options: a coloured circle, or an @ instead of a picture</summary>
 
-<p>For someone without a profile, leave the <code>avatar</code> span empty and give it a colour class:</p>
+<p>For someone without a profile, leave the <code>avatar</code> span empty and give it a colour class. Add the same colour class to the <code>chat-name</code> to colour the name too:</p>
 
 <div class="mob dc">
   <p class="mob-header">
     <span class="avatar dnd colour4"></span><span class="hide">@ </span>
-    <span class="chat-name">haydenpike</span>
+    <span class="chat-name colour4">haydenpike</span>
   </p>
 </div>
 
 <pre><code>&lt;p class="mob-header"&gt;
   &lt;span class="avatar dnd colour4"&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
-  &lt;span class="chat-name"&gt;haydenpike&lt;/span&gt;
+  &lt;span class="chat-name colour4"&gt;haydenpike&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
 <p>For a plain @ symbol instead of the picture, leave out the <code>avatar</code> span and add <code>at-symbol</code> to the header:</p>
@@ -1039,6 +1071,27 @@
 &lt;/p&gt;</code></pre>
 
 <p>It's the same <code>footer</code> line as the other chat apps: <code>plus</code> is the round + button and <code>msgbar</code> is the box you type in.</p>
+
+<details>
+<summary>Options: the gift, emoji and voice buttons</summary>
+
+<p>For the buttons on the right of the box, add a <code>btns</code> span after the <code>msgbar</code>, like the direct message at the top of the chapter:</p>
+
+<div class="mob dc">
+  <p class="footer">
+    <span class="plus">+</span><span class="hide"> </span>
+    <span class="msgbar">Message @irozanov</span>
+    <span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span><span class="ic ic-voice">&#127908;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  &lt;span class="msgbar"&gt;Message @irozanov&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-gift"&gt;&amp;#127873;&lt;/span&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="ic ic-voice"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+</details>
 
 <h5 id="s18-2-3-2">18.2.3.2 Typing Indicator</h5>
 
@@ -1786,7 +1839,27 @@
 
 </details>
 
-<h4 id="s18-4-2">18.4.2 Videos</h4>
+<h4 id="s18-4-2">18.4.2 Big Emoji</h4>
+
+<p>A message that's only an emoji shows it big, the way Discord does. Add <code>jumbo</code> to the message:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4"></p>
+      <p class="who colour4">haydenpike<span class="hide"> (</span><span class="time">Today at 2:19 PM</span><span class="hide">):</span></p>
+      <p class="msg in jumbo">🥹</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 2:19 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in jumbo"&gt;🥹&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h4 id="s18-4-3">18.4.3 Videos</h4>
 
 <p>A video is a picture with a play button in the middle. Put a still from the video in a <code>photo</code>, the same as a picture, and add <code>video</code> to the <code>photos</code> line. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is:</p>
 
@@ -1833,7 +1906,7 @@
 
 </details>
 
-<h4 id="s18-4-3">18.4.3 Spoiler Image</h4>
+<h4 id="s18-4-4">18.4.4 Spoiler Image</h4>
 
 <p>You can hide an image the same way. Add <code>dc-spoiler</code> to the <code>photo</code>, and the word SPOILER is added on top for you:</p>
 
@@ -1877,7 +1950,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<h4 id="s18-4-4">18.4.4 Link Cards</h4>
+<h4 id="s18-4-5">18.4.5 Link Cards</h4>
 
 <p>For the preview box Discord makes when someone posts a link, add a <code>link-card</code> after the line with the link in it. The small lines are <code>link-desc</code> and the title is <code>link-title</code>:</p>
 
@@ -1932,7 +2005,7 @@
 
 </details>
 
-<h4 id="video-cards"><span id="s18-4-5"></span>18.4.5 Videos in Link Cards</h4>
+<h4 id="video-cards"><span id="s18-4-6"></span>18.4.6 Videos in Link Cards</h4>
 
 <p>A link to TikTok, YouTube or another video site gets a bigger card with the video in it. The account goes in <code>link-title</code>, the caption in a plain <code>&lt;p&gt;</code>, and a still from the video in a <code>link-img</code> line with <code>video</code> on it, which adds the play button. Two lines are optional: <code>stats</code> for the likes, comments and shares, and <code>bottom</code> for the site, the date and the Link at the end:</p>
 
