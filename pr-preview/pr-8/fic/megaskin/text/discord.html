@@ -351,6 +351,16 @@
 <div class="mob dc">
   <p class="mob-header at-symbol"><span class="hide">@ </span><span class="chat-name">DropSomeKnowledge</span></p>
   <div class="mob-body">
+    <div class="dc-start">
+      <p class="avatar colour6"></p>
+      <p class="who colour6">DropSomeKnowledge</p>
+      <p class="handle">dropsomeknowledge</p>
+      <p>This is the beginning of your direct message history with <b>DropSomeKnowledge</b>.</p>
+      <p class="servers"><span class="faces"><span class="face">🐱</span><span class="face">🤖</span><span class="face">🏒</span></span>3 Mutual Servers<span class="dot"> • </span><span class="btn">Remove Friend</span><span class="btn">Block</span></p>
+    </div>
+
+    <p class="mob-sys">1 February 2023</p>
+
     <div class="row">
       <p class="avatar colour1"></p>
       <p class="who colour1">SwankyUsername<span class="hide"> (</span><span class="time">Today at 9:20 AM</span><span class="hide">):</span></p>
@@ -375,6 +385,16 @@
 <pre><code>&lt;div class="mob dc"&gt;
   &lt;p class="mob-header at-symbol"&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;&lt;span class="chat-name"&gt;DropSomeKnowledge&lt;/span&gt;&lt;/p&gt;
   &lt;div class="mob-body"&gt;
+    &lt;div class="dc-start"&gt;
+      &lt;p class="avatar colour6"&gt;&lt;/p&gt;
+      &lt;p class="who colour6"&gt;DropSomeKnowledge&lt;/p&gt;
+      &lt;p class="handle"&gt;dropsomeknowledge&lt;/p&gt;
+      &lt;p&gt;This is the beginning of your direct message history with &lt;b&gt;DropSomeKnowledge&lt;/b&gt;.&lt;/p&gt;
+      &lt;p class="servers"&gt;&lt;span class="faces"&gt;&lt;span class="face"&gt;🐱&lt;/span&gt;&lt;span class="face"&gt;🤖&lt;/span&gt;&lt;span class="face"&gt;🏒&lt;/span&gt;&lt;/span&gt;3 Mutual Servers&lt;span class="dot"&gt; • &lt;/span&gt;&lt;span class="btn"&gt;Remove Friend&lt;/span&gt;&lt;span class="btn"&gt;Block&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;p class="mob-sys"&gt;1 February 2023&lt;/p&gt;
+
     &lt;div class="row"&gt;
       &lt;p class="avatar colour1"&gt;&lt;/p&gt;
       &lt;p class="who colour1"&gt;SwankyUsername&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:20 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
@@ -466,6 +486,72 @@
 <summary>Options: a DM on one character's account</summary>
 
 <p>If the DM is on one character's account, add <code>pov-</code> and their profile name to the container, like <code>&lt;div class=&quot;mob dc pov-shane&quot;&gt;</code>, and anyone with a profile shows up under whatever nickname Shane has given them. Their pictures stay the same - Discord doesn't let you change someone else's (see <a href="core.html#heading">Their Phone</a>).</p>
+
+</details>
+
+<h4>The Start of a DM</h4>
+
+<p>A DM can open the way Discord does when a chat is new: the person's big picture, their name and username, a line of text, then the servers you share and the buttons. Put a <code>dc-start</code> box first in the <code>mob-body</code>. It holds an <code>avatar</code>, a <code>who</code> line, a <code>handle</code> line, a plain paragraph, and a <code>servers</code> line. Everything in it is typed, so change the number of servers and the words on the buttons to suit:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="dc-start">
+      <p class="avatar colour6"></p>
+      <p class="who colour6">DropSomeKnowledge</p>
+      <p class="handle">dropsomeknowledge</p>
+      <p>This is the beginning of your direct message history with <b>DropSomeKnowledge</b>.</p>
+      <p class="servers"><span class="faces"><span class="face">🐱</span><span class="face">🤖</span><span class="face">🏒</span></span>3 Mutual Servers<span class="dot"> • </span><span class="btn">Remove Friend</span><span class="btn">Block</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="dc-start"&gt;
+  &lt;p class="avatar colour6"&gt;&lt;/p&gt;
+  &lt;p class="who colour6"&gt;DropSomeKnowledge&lt;/p&gt;
+  &lt;p class="handle"&gt;dropsomeknowledge&lt;/p&gt;
+  &lt;p&gt;This is the beginning of your direct message history with &lt;b&gt;DropSomeKnowledge&lt;/b&gt;.&lt;/p&gt;
+  &lt;p class="servers"&gt;&lt;span class="faces"&gt;&lt;span class="face"&gt;🐱&lt;/span&gt;&lt;span class="face"&gt;🤖&lt;/span&gt;&lt;span class="face"&gt;🏒&lt;/span&gt;&lt;/span&gt;3 Mutual Servers&lt;span class="dot"&gt; • &lt;/span&gt;&lt;span class="btn"&gt;Remove Friend&lt;/span&gt;&lt;span class="btn"&gt;Block&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: using a profile</summary>
+
+<p>Give the picture, the name line and the username line the person's profile, the same as a message row, and their picture, name, name colour and username come from it:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="dc-start">
+      <p class="avatar">
+        <span class="pfp pfp-shane"></span>
+      </p>
+      <p class="who pfp-shane">
+        <span class="name pfp-shane"><span class="hide">Shane</span></span>
+      </p>
+      <p class="handle pfp-shane"><span class="hide">shanehollander</span></p>
+      <p>This is the beginning of your direct message history with <b>Shane</b>.</p>
+      <p class="servers"><span class="faces"><span class="face">🏒</span><span class="face">❤️</span></span>2 Mutual Servers<span class="dot"> • </span><span class="btn">Add Friend</span><span class="btn">Block</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="dc-start"&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who pfp-shane"&gt;
+    &lt;span class="name pfp-shane"&gt;&lt;span class="hide"&gt;Shane&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollander&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;This is the beginning of your direct message history with &lt;b&gt;Shane&lt;/b&gt;.&lt;/p&gt;
+  &lt;p class="servers"&gt;&lt;span class="faces"&gt;&lt;span class="face"&gt;🏒&lt;/span&gt;&lt;span class="face"&gt;❤️&lt;/span&gt;&lt;/span&gt;2 Mutual Servers&lt;span class="dot"&gt; • &lt;/span&gt;&lt;span class="btn"&gt;Add Friend&lt;/span&gt;&lt;span class="btn"&gt;Block&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: the server pictures</summary>
+
+<p>The server pictures go in a <code>faces</code> span, with one <code>face</code> span for each picture. They're the same little overlapping faces as anywhere else in the skin. Put an emoji in each one, or a <code>pfp</code> span with a picture tag, as many as you like. The date line under the box is an ordinary <code>mob-sys</code> line.</p>
 
 </details>
 

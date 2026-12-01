@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=30117ce0" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=e893109d" id="creator-style">
 </head>
 <body>
 <header>
@@ -68,8 +68,9 @@
     <ul>
       <li><a href="#s19-3-1">19.3.1 The Window</a></li>
       <li><a href="#s19-3-2">19.3.2 Header</a></li>
-      <li><a href="#s19-3-3">19.3.3 Footer</a></li>
-      <li><a href="#s19-3-4">19.3.4 Long Chats</a></li>
+      <li><a href="#s19-3-3">19.3.3 The Start of a DM</a></li>
+      <li><a href="#s19-3-4">19.3.4 Footer</a></li>
+      <li><a href="#s19-3-5">19.3.5 Long Chats</a></li>
     </ul>
   </li>
   <li><a href="#s19-4">19.4 Normal Messages</a>
@@ -230,9 +231,23 @@
 
 </details>
 
-<h4 id="s19-3-3">19.3.3 Footer</h4>
+<h4 id="s19-3-3">19.3.3 The Start of a DM</h4>
 
-<h5 id="s19-3-3-1">19.3.3.1 Chat Box</h5>
+<pre><code>#workskin .dc .dc-start .avatar { width: 5rem; height: 5rem; margin-bottom: 0.75rem; }
+
+#workskin .dc .dc-start .who { font-size: 1.5rem; font-weight: 700; line-height: 2rem; }
+
+#workskin .dc .dc-start .btn {
+  padding: 0.25rem 1rem;
+  border-radius: 0.5rem;
+  ...
+}</code></pre>
+
+<p>The start of a DM reuses the usual <code>avatar</code> and <code>who</code>, just bigger. The server pictures are the shared overlapping <code>faces</code> from the core (each one has a minus left margin, so it slides a little over the one before, and a border the colour of the window makes the gap). In dark mode the border turns dark grey. The buttons are grey rounded boxes.</p>
+
+<h4 id="s19-3-4">19.3.4 Footer</h4>
+
+<h5 id="s19-3-4-1">19.3.4.1 Chat Box</h5>
 
 <pre><code>#workskin .dc .footer {
   position: relative;
@@ -266,7 +281,7 @@
 
 </details>
 
-<h5 id="s19-3-3-2">19.3.3.2 Typing Indicator</h5>
+<h5 id="s19-3-4-2">19.3.4.2 Typing Indicator</h5>
 
 <pre><code>#workskin .dc .dc-typing { margin: 0 1.5rem; font-size: 0.875rem; line-height: 1rem; }
 
@@ -290,7 +305,7 @@
 
 <p>The line under the chat box that says who's typing. The dots start from the core CSS (see <a href="core-css.html#s3-12">Typing Dots</a>). Here they sit to the left of the names, and get bigger and darker from left to right, which gives a frozen version of Discord's bouncing dots.</p>
 
-<h4 id="s19-3-4">19.3.4 Long Chats</h4>
+<h4 id="s19-3-5">19.3.5 Long Chats</h4>
 
 <pre><code>#workskin .dc .mob-body { padding: 0 0 0.5rem 0; }</code></pre>
 
@@ -363,7 +378,7 @@
 <details>
 <summary>Options: the ten colours</summary>
 
-<p>Adding <code>colour1</code> to <code>colour10</code> to the <code>avatar</code> colours the circle, and adding it to the <code>who</code> line colours the name. The colours are in the core, shared with every app, with brighter shades for names and lighter ones again in the dark theme - see <a href="core-css.html#s3-17">The Ten Colours</a>.</p>
+<p>Adding <code>colour1</code> to <code>colour10</code> to the <code>avatar</code> colours the circle, and adding it to the <code>who</code> line colours the name. The colours are in the core, shared with every app, with brighter shades for names and lighter ones again in the dark theme - see <a href="core-css.html#s3-18">The Ten Colours</a>.</p>
 
 </details>
 
