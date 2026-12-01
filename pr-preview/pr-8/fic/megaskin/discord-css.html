@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=f689183d" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=f45a8718" id="creator-style">
 </head>
 <body>
 <header>
@@ -269,9 +269,9 @@
 
 <h4 id="s19-3-5">19.3.5 Group DMs</h4>
 
-<pre><code>#workskin .dc .dc-group .avatar { position: absolute; top: 0; left: 0; margin: 0; }
+<pre><code>#workskin .dc .avatars .avatar { position: absolute; top: 0; left: 0; margin: 0; }
 
-#workskin .dc .dc-group .avatar ~ .avatar {
+#workskin .dc .avatars .avatar ~ .avatar {
   top: auto;
   left: auto;
   right: 0;
@@ -283,7 +283,7 @@
 
 #workskin .dc .dc-option::after { content: "\203A"; ... }</code></pre>
 
-<p>Two pictures in a <code>dc-group</code> are both placed with <code>position: absolute</code>: the first in the top left corner, the second in the bottom right, with a border the colour of the window so it looks cut out of the first. The header and the start of the group each give the box and the pictures their own sizes. <code>group</code> on a <code>dc-start</code> puts everything in the middle. Each <code>dc-option</code> is a rounded grey box, with its icon placed in the padding on the left and the &#8250; added on the right by the skin. The "1 Online" line in the header gets its green dot from a <code>::before</code>, and the line for a new group name copies the look of the line for someone joining, with a pencil in place of the arrow.</p>
+<p>Two pictures in an <code>avatars</code> are both placed with <code>position: absolute</code>: the first in the top left corner, the second in the bottom right, with a border the colour of the window so it looks cut out of the first. The header and the start of the group each give the box and the pictures their own sizes. <code>group</code> on a <code>dc-start</code> puts everything in the middle. Each <code>dc-option</code> is a rounded grey box, with its icon placed in the padding on the left and the &#8250; added on the right by the skin. The "1 Online" line in the header gets its green dot from a <code>::before</code>, and the line for a new group name copies the look of the line for someone joining, with a pencil in place of the arrow.</p>
 
 <h4 id="s19-3-6">19.3.6 Footer</h4>
 
@@ -720,7 +720,7 @@
 
 <h4 id="s19-4-10">19.4.10 Calls</h4>
 
-<pre><code>#workskin .dc .dc-call {
+<pre><code>#workskin .dc .call {
   position: relative;
   margin: 1rem 0.75rem 0;
   padding: 0.75rem 4.5rem 0.75rem 3.5rem;
@@ -728,7 +728,7 @@
   background-color: rgb(242, 243, 245);
 }
 
-#workskin .dc .dc-call.missed b { color: rgb(218, 55, 60); }</code></pre>
+#workskin .dc .call.missed b { color: rgb(218, 55, 60); }</code></pre>
 
 <p>A call is a grey box of its own between the messages, almost as wide as the chat. The big padding on each side leaves room for the phone on the left and the little pictures on the right, which are placed in those gaps with <code>position: absolute</code>. <code>missed</code> turns the bold line red.</p>
 
