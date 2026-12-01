@@ -499,6 +499,59 @@
 
 </details>
 
+<h4>Voice Messages</h4>
+
+<pre><code>#workskin .dc .voice {
+  display: flex;
+  align-items: center;
+  max-width: 400px;
+  border-radius: 2rem;
+  ...
+}
+
+#workskin .dc .voice .play {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  color: rgb(255, 255, 255);
+  background-color: rgb(88, 101, 242);
+  ...
+}
+
+#workskin .dc .voice .length::after {
+  content: "1X";
+  ...
+}
+
+#workskin .dc .voice::after { content: "\1F50A\FE0E"; ... }</code></pre>
+
+<p>The voice note's markup and sound bars are shared with the other chat apps (see <a href="core-css.html#heading">Voice Notes</a>). Discord turns it into a wide rounded pill, makes the play button a blue circle, and adds a dim second half to the bars, the 1X button and the speaker, so writers don't have to type them. (I've cut the spacing and colours.)</p>
+
+<details>
+<summary>How it works: flex</summary>
+
+<p><code>display: flex</code> lines the parts up in a row and centres them. The wave has <code>flex: 1</code>, so it stretches to fill whatever room is left.</p>
+
+</details>
+
+<h4>Forwarded Messages</h4>
+
+<pre><code>#workskin .dc .dc-quote,
+#workskin .dc .dc-fwd {
+  position: relative;
+  padding: 0 0.5rem 0 1rem;
+}
+
+#workskin .dc .dc-fwd .top {
+  font-style: italic;
+  font-weight: 600;
+  color: rgb(94, 103, 114);
+}
+
+#workskin .dc .dc-fwd .bottom::after { content: " \203A"; }</code></pre>
+
+<p>A forwarded message shares the quote's grey bar, so the two always match. The Forwarded line at the top is grey and italic, and the server line at the bottom is small and grey, with the little arrow added by the skin.</p>
+
 <h3>Images and Links</h3>
 
 <h4>Spoiler Image</h4>

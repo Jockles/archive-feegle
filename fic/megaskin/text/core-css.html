@@ -426,6 +426,37 @@
 
 </details>
 
+<h3>Voice Notes</h3>
+
+<pre><code>#workskin .voice .wave {
+  width: 90px;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+#workskin .voice .wave::before {
+  content: "\2583\2585\2587\2586\2584\2582\2583\2586\2587\2585\2583\2582\2584\2586\2585\2583\2582\2584\2583\2582";
+  font-size: 0.8em;
+  letter-spacing: 1px;
+}</code></pre>
+
+<p>A voice note is a message with <code>voice</code> on it, holding a play button, an empty <code>wave</code> span and the length. It's built the same way in every chat app, so it lives here, and each app only adds its own look. The sound wave is made of text, and it takes the colour of the message's words.</p>
+
+<details>
+<summary>Options: changing the shape of the wave</summary>
+
+<p>To change the shape, change the order of the codes: <code>\2581</code> is the shortest block and <code>\2588</code> the tallest.</p>
+
+</details>
+
+<details>
+<summary>How it works: a wave made of block characters</summary>
+
+<p>Each <code>\258x</code> is a block character - ▃▅▇▆▄▂ - of a different height, and twenty of them in a row look like a wave. (The usual way to draw stripes in CSS is a repeating gradient, but AO3 won't accept one.)</p>
+
+</details>
+
 <h3>Links That Go Nowhere</h3>
 
 <pre><code>#workskin .mob .fake-link,
