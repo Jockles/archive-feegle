@@ -4,7 +4,7 @@
 // MegaskinProfile.css(p) takes:
 //   name, slug, pic, piccol, namecol, handle, email,
 //   apps: { tw: {pic, name, handle}, ig: {...}, tb: {...}, gm: {pic, name}, dc: {...} },
-//   dccol (a colour, or empty for none), tbsq (true/false),
+//   dccol (a colour, or empty for none), dctagpic and dctag (a Discord server tag's picture and 3 or 4 letters), tbsq (true/false),
 //   saved: [{owner, as, pic}] (what they're saved as, and an optional picture, on someone's phone), accounts: [{acc, app, pic, name, handle, sq}],
 //   wallcol (a colour, or empty for none), wallpic
 // and returns { css, slug, p, name }.
@@ -48,6 +48,9 @@
     L.push("#workskin .wa .who." + p + ", #workskin .dc .who." + p + " { color: " + d.namecol + "; }");
     if (d.tbsq) L.push("#workskin .tb .pfp." + p + " { border-radius: 15%; }");
     if (d.dccol) L.push("#workskin .dc .who." + p + " { color: " + d.dccol + "; }");
+    var tagpic = url(d.dctagpic), tag = t(d.dctag);
+    if (tagpic) L.push("#workskin .dc .dc-tag." + p + " { background-image: " + tagpic + "; }");
+    if (tag) L.push("#workskin .dc .dc-tag." + p + "::before { content: " + str(tag) + "; }");
     if (name) L.push("#workskin .name." + p + "::before { content: " + str(name) + "; }");
     APPS.forEach(function (a) {
       var n = t((apps[a.key] || {}).name);
@@ -88,7 +91,7 @@
   // so it can be edited. Anything it doesn't recognise is left out.
   function parse(text, slug) {
     var d = { name: "", slug: slug, pic: "", piccol: "#888888", namecol: "#666666", handle: "", email: "",
-      apps: { tw: {}, ig: {}, tb: {}, gm: {}, dc: {} }, dccol: "", tbsq: false, saved: [], accounts: [], wallcol: "", wallpic: "" };
+      apps: { tw: {}, ig: {}, tb: {}, gm: {}, dc: {} }, dccol: "", dctagpic: "", dctag: "", tbsq: false, saved: [], accounts: [], wallcol: "", wallpic: "" };
     var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
     var wall = new RegExp("\\.mob\\.wa\\.pov-" + slug + "(?![a-z0-9-])");
     var appOf = { tw: "tw", "tw-reply": "tw", twdm: "tw", ig: "ig", igdm: "ig", tb: "tb", gm: "gm", dc: "dc" };
@@ -121,6 +124,10 @@
         var sv = d.saved.filter(function (x) { return x.owner === pov[1]; })[0];
         if (!sv) { sv = { owner: pov[1], as: "", pic: "" }; d.saved.push(sv); }
         if (pov[2] === "name") sv.as = content(body); else sv.pic = link(body);
+        return;
+      }
+      if (/\.dc-tag\./.test(first)) {
+        if (/::before/.test(first)) d.dctag = content(body); else d.dctagpic = link(body);
         return;
       }
       if (/\.who\.|\.dc-name\./.test(first) && prop(body, "color")) {
