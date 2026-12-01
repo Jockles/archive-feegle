@@ -7372,6 +7372,47 @@
   color: rgb(6, 6, 7);
 }
 
+/* a DM's small picture, in place of the @: <span class="avatar online"> with a colour or a pfp span.
+   The dot at its corner: online (green), idle (yellow moon), dnd (red, do not disturb), or no word for offline (grey ring) */
+#workskin .dc .mob-header .avatar {
+  position: absolute;
+  left: 1rem;
+  top: 16px;
+  width: 1.5rem;
+  height: 1.5rem;
+  overflow: visible;
+}
+
+#workskin .dc .mob-header .avatar::after {
+  content: "";
+  position: absolute;
+  right: -0.25rem;
+  bottom: -0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 0.188rem solid rgb(255, 255, 255);
+  border-radius: 50%;
+  background-color: rgb(255, 255, 255);
+  box-shadow: inset 0 0 0 0.125rem rgb(128, 132, 142);
+}
+
+#workskin .dc .mob-header .avatar.online::after { background-color: rgb(35, 165, 90); box-shadow: none; }
+#workskin .dc .mob-header .avatar.idle::after { background-color: rgb(240, 178, 50); box-shadow: none; }
+#workskin .dc .mob-header .avatar.dnd::after { background-color: rgb(242, 63, 67); box-shadow: none; }
+
+/* the bite out of the idle moon, and the bar across do not disturb */
+#workskin .dc .mob-header .avatar.idle::before,
+#workskin .dc .mob-header .avatar.dnd::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  background-color: rgb(255, 255, 255);
+}
+
+#workskin .dc .mob-header .avatar.idle::before { right: 0.156rem; bottom: 0.156rem; width: 0.313rem; height: 0.313rem; }
+#workskin .dc .mob-header .avatar.dnd::before { right: 0.031rem; bottom: 0.125rem; width: 0.313rem; height: 0.125rem; border-radius: 0.063rem; }
+
 /* the channel description, after a dividing line */
 #workskin .dc .mob-header > span:not([class]) {
   margin-left: 1rem;
@@ -8080,7 +8121,6 @@
 #workskin .dc .link-img iframe { max-width: 100%; }
 
 /* the header's picture, back arrow and buttons, and the message bar's icons */
-#workskin .dc .mob-header .avatar,
 #workskin .dc .mob-header .back,
 #workskin .dc .mob-header .btns,
 #workskin .dc .footer .ic,
@@ -8106,6 +8146,12 @@
 #workskin .dc.theme-dark .link-card { border-left-color: rgb(32, 34, 37); }
 
 #workskin .dc.theme-dark .time, #workskin .dc.theme-dark .edited, #workskin .dc.theme-dark .mob-sys { color: rgb(163, 166, 170); }
+
+#workskin .dc.theme-dark .mob-header .avatar::after { border-color: rgb(54, 57, 63); }
+
+#workskin .dc.theme-dark .mob-header .avatar:not(.online):not(.idle):not(.dnd)::after,
+#workskin .dc.theme-dark .mob-header .avatar.idle::before,
+#workskin .dc.theme-dark .mob-header .avatar.dnd::before { background-color: rgb(54, 57, 63); }
 
 #workskin .dc.theme-dark .dc-tag { color: rgb(255, 255, 255); background-color: rgb(32, 34, 37); }
 

@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 18: Discord | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=e893109d" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=c529d679" id="creator-style">
 </head>
 <body>
 <header>
@@ -441,7 +441,10 @@
 
 
 <div class="mob dc">
-  <p class="mob-header at-symbol"><span class="hide">@ </span><span class="chat-name">DropSomeKnowledge</span></p>
+  <p class="mob-header">
+    <span class="avatar dnd colour6"></span><span class="hide">@ </span>
+    <span class="chat-name">DropSomeKnowledge</span>
+  </p>
   <div class="mob-body">
     <div class="dc-start">
       <p class="avatar colour6"></p>
@@ -475,7 +478,10 @@
 <summary>The full HTML for this chat</summary>
 
 <pre><code>&lt;div class="mob dc"&gt;
-  &lt;p class="mob-header at-symbol"&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;&lt;span class="chat-name"&gt;DropSomeKnowledge&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="avatar dnd colour6"&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
+    &lt;span class="chat-name"&gt;DropSomeKnowledge&lt;/span&gt;
+  &lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;div class="dc-start"&gt;
       &lt;p class="avatar colour6"&gt;&lt;/p&gt;
@@ -566,13 +572,46 @@
 
 <h5 id="s18-2-1-2">18.2.1.2 Direct Message Header</h5>
 
-<p>For a DM, use <code>at-symbol</code> on the channel header, with the person's name, and put their name in the chat box too, like the direct message at the top of the chapter:</p>
+<p>For a DM, put the person's little picture first in the header, as an <code>avatar</code> span, with their name in <code>chat-name</code>, like the direct message at the top of the chapter. Put their name in the chat box too. A word on the picture sets the dot at its corner: <code>online</code> (green), <code>idle</code> (a yellow moon), <code>dnd</code> (red, do not disturb), or no word for offline (a grey ring):</p>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="avatar dnd colour6"></span><span class="hide">@ </span>
+    <span class="chat-name">DropSomeKnowledge</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="avatar dnd colour6"&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
+  &lt;span class="chat-name"&gt;DropSomeKnowledge&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: using a profile, or an @ instead of a picture</summary>
+
+<p>For someone with a profile, put their <code>pfp</code> span inside the <code>avatar</code>:</p>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="avatar online"><span class="pfp pfp-shane"></span></span><span class="hide">@ </span>
+    <span class="chat-name">shanehollander</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="avatar online"&gt;&lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
+  &lt;span class="chat-name"&gt;shanehollander&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>For a plain @ symbol instead of the picture, leave out the <code>avatar</code> span and add <code>at-symbol</code> to the header:</p>
 
 <div class="mob dc">
   <p class="mob-header at-symbol"><span class="hide">@ </span><span class="chat-name">DropSomeKnowledge</span></p>
 </div>
 
 <pre><code>&lt;p class="mob-header at-symbol"&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;&lt;span class="chat-name"&gt;DropSomeKnowledge&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+</details>
 
 <details>
 <summary>Options: a DM on one character's account</summary>
