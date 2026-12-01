@@ -457,6 +457,30 @@
 
 </details>
 
+<h3>Faces</h3>
+
+<pre><code>#workskin .face {
+  display: inline-flex;
+  box-sizing: content-box;
+  width: 18px;
+  height: 18px;
+  margin-left: -8px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  ...
+}
+
+#workskin .face:first-child { margin-left: 0; }</code></pre>
+
+<p>Little round pictures in a row that overlap, like the people who liked a post or the servers you share with someone. They go in a <code>faces</code> span, one <code>face</code> span each, holding a picture, initials or an emoji. Each app can change their size, corners and border colour.</p>
+
+<details>
+<summary>How it works: the overlap</summary>
+
+<p>The minus left margin pulls each face back over the one before it, and the border, in the colour of the box behind, draws the thin gap between them. The first face has no minus margin, so the row starts in the right place.</p>
+
+</details>
+
 <h3>Links That Go Nowhere</h3>
 
 <pre><code>#workskin .mob .fake-link,

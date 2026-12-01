@@ -764,6 +764,34 @@
 
 #workskin .voice .length { margin-left: 0.5em; font-size: 0.85em; }
 
+/* ---- FACES: little round pictures that overlap, in a row. The same in every app:
+   <span class="faces"><span class="face">picture, initials or emoji</span><span class="face">...</span></span> */
+#workskin .faces {
+  display: inline-block;
+  margin-right: 0.4em;
+  vertical-align: middle;
+}
+
+#workskin .face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: content-box;
+  width: 18px;
+  height: 18px;
+  margin-left: -8px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  overflow: hidden;
+  vertical-align: middle;
+  font-size: 0.55em;
+  color: #ffffff;
+  background-color: #8a8a8a;
+}
+
+#workskin .face:first-child { margin-left: 0; }
+
 /* ---- CHAT PHOTOS: pictures sent in a message. They are built the same way in every chat app, with the app's own first word (imsg-, wa-, igdm-, twdm-, dc-):
    <div class="msg in gallery">
      <p class="photos one">
