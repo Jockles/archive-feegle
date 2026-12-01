@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=984e6faf" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=bd45a23a" id="creator-style">
 </head>
 <body>
 <header>
@@ -85,6 +85,7 @@
       <li><a href="#server-tags">19.4.7 Server Tags</a></li>
       <li><a href="#s19-4-8">19.4.8 Voice Messages</a></li>
       <li><a href="#s19-4-9">19.4.9 Forwarded Messages</a></li>
+      <li><a href="#s19-4-10">19.4.10 Calls</a></li>
     </ul>
   </li>
   <li><a href="#s19-5">19.5 Images and Links</a>
@@ -697,6 +698,20 @@
 #workskin .dc .dc-fwd .bottom::after { content: " \203A"; }</code></pre>
 
 <p>A forwarded message shares the quote's grey bar, so the two always match. The Forwarded line (<code>fwd</code>) is grey and italic, and the server line at the bottom is small and grey, with the little arrow added by the skin.</p>
+
+<h4 id="s19-4-10">19.4.10 Calls</h4>
+
+<pre><code>#workskin .dc .dc-call {
+  position: relative;
+  margin: 1rem 0.75rem 0;
+  padding: 0.75rem 4.5rem 0.75rem 3.5rem;
+  border-radius: 0.5rem;
+  background-color: rgb(242, 243, 245);
+}
+
+#workskin .dc .dc-call.missed b { color: rgb(218, 55, 60); }</code></pre>
+
+<p>A call is a grey box of its own between the messages, almost as wide as the chat. The big padding on each side leaves room for the phone on the left and the little pictures on the right, which are placed in those gaps with <code>position: absolute</code>. <code>missed</code> turns the bold line red.</p>
 
 <h3 id="s19-5">19.5 Images and Links</h3>
 

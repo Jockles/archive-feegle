@@ -117,7 +117,8 @@
 
 /* the icons in the header and the message box */
 #workskin .dc .mob-header .ic,
-#workskin .dc .footer .ic {
+#workskin .dc .footer .ic,
+#workskin .dc .dc-call > .ic {
   display: inline-block;
   width: 1.25rem;
   height: 1.25rem;
@@ -291,7 +292,9 @@
 
 /* initials are white on every circle, light or dark */
 #workskin .dc .avatar,
-#workskin .dc.theme-dark .avatar { color: #ffffff; }
+#workskin .dc.theme-dark .avatar,
+#workskin .dc .face,
+#workskin .dc.theme-dark .face { color: #ffffff; }
 
 #workskin .dc .who .time { margin-left: 0.5rem; }
 
@@ -342,6 +345,42 @@
 /* a coloured button: blue or red, grey with no word */
 #workskin .dc .dc-start .btn.blue { color: rgb(255, 255, 255); background-color: rgb(88, 101, 242); }
 #workskin .dc .dc-start .btn.red { color: rgb(255, 255, 255); background-color: rgb(218, 55, 60); }
+
+/* a call in a DM, between the messages: a grey box with the phone, what happened,
+   how long and when, and the pictures of who joined on the right.
+   <div class="dc-call"><span class="ic ic-phone">&#128222;</span> <b>Call Ended</b> <span class="length">an hour - 07:19</span> <span class="faces"> ... </span></div>
+   Add missed for a missed call, in red: <div class="dc-call missed"> */
+#workskin .dc .dc-call {
+  position: relative;
+  margin: 1rem 0.75rem 0;
+  padding: 0.75rem 4.5rem 0.75rem 3.5rem;
+  border-radius: 0.5rem;
+  background-color: rgb(242, 243, 245);
+}
+
+#workskin .dc .dc-call > .ic {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  margin-top: -0.75rem;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+#workskin .dc .dc-call b { display: block; font-weight: 600; }
+
+#workskin .dc .dc-call .length { display: block; font-size: 0.75rem; color: rgb(94, 103, 114); }
+
+#workskin .dc .dc-call.missed b { color: rgb(218, 55, 60); }
+
+#workskin .dc .dc-call .faces {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  margin: -0.875rem 0 0;
+}
+
+#workskin .dc .dc-call .face { width: 1.5rem; height: 1.5rem; font-size: 0.563rem; border-color: rgb(242, 243, 245); }
 
 /* a picture in a message (see CHAT PHOTOS in the Core part) */
 #workskin .dc .photos { max-width: 360px; overflow: hidden; border-radius: 0.5rem; }
@@ -948,7 +987,7 @@
 #workskin .dc .mob-body > .msg > .hide em { font-style: normal; }
 
 /* anything else between the messages (reactions, a reply line, typing dots) lines up with the messages */
-#workskin .dc .mob-body > :not(.row):not(.msg):not(.mob-sys):not(.dc-start) { padding: 0.25rem 1rem 0 4rem; }
+#workskin .dc .mob-body > :not(.row):not(.msg):not(.mob-sys):not(.dc-start):not(.dc-call) { padding: 0.25rem 1rem 0 4rem; }
 
 #workskin .dc .mob-body > .typing-indicator { margin-top: 1.063rem; padding: 0.125rem 1rem 0.125rem 4rem; }
 
@@ -972,7 +1011,7 @@
 #workskin .dc.wide .mob-body > .typing-indicator,
 #workskin .dc.wide .mob-sys.dc-new-user.dc-new-user { padding-right: 3rem; padding-left: 4.5rem; }
 
-#workskin .dc.wide .mob-body > :not(.row):not(.msg):not(.mob-sys):not(.dc-start) { padding-right: 3rem; padding-left: 4.5rem; }
+#workskin .dc.wide .mob-body > :not(.row):not(.msg):not(.mob-sys):not(.dc-start):not(.dc-call) { padding-right: 3rem; padding-left: 4.5rem; }
 
 #workskin .dc.wide .row > .avatar { left: 1.25rem; }
 
@@ -1004,6 +1043,8 @@
 #workskin .dc.wide .mob-header:has(> .back) > .avatar { left: 1rem; }
 
 #workskin .dc.wide .mob-header .chat-name::after { content: none; }
+
+#workskin .dc.wide .dc-call { margin-left: 1rem; margin-right: 1rem; }
 
 #workskin .dc.wide .footer { margin: 1.5rem 1rem 0; padding-top: 1rem; padding-bottom: 1rem; padding-left: 3.5rem; border-radius: 0.5rem; }
 
@@ -1041,6 +1082,14 @@
 #workskin .dc.theme-dark .dc-start .dc-servers { color: rgb(163, 166, 170); }
 
 #workskin .dc.theme-dark .face { border-color: rgb(54, 57, 63); }
+
+#workskin .dc.theme-dark .dc-call { background-color: rgb(47, 49, 54); }
+
+#workskin .dc.theme-dark .dc-call .face { border-color: rgb(47, 49, 54); }
+
+#workskin .dc.theme-dark .dc-call .length { color: rgb(163, 166, 170); }
+
+#workskin .dc.theme-dark .dc-call.missed b { color: rgb(242, 63, 67); }
 
 #workskin .dc.theme-dark .dc-start .btn:not(.blue):not(.red) { color: rgb(255, 255, 255); background-color: rgb(79, 84, 92); }
 
