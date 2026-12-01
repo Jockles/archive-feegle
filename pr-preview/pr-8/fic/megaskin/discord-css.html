@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=03b60c23" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=513aaefd" id="creator-style">
 </head>
 <body>
 <header>
@@ -598,28 +598,39 @@
 <pre><code>#workskin .dc .voice {
   display: flex;
   align-items: center;
-  max-width: 400px;
+  max-width: 440px;
   border-radius: 2rem;
   ...
 }
 
 #workskin .dc .voice .play {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
   color: rgb(255, 255, 255);
   background-color: rgb(88, 101, 242);
   ...
 }
 
+#workskin .dc .voice .wave {
+  background-image: url(https://images.squidge.org/images/2026/12/01/dc-wave-light.png);
+  ...
+}
+
+#workskin .dc .voice .wave::before { content: none; }
+
 #workskin .dc .voice .length::after {
   content: "1X";
   ...
 }
 
-#workskin .dc .voice::after { content: "\1F50A\FE0E"; ... }</code></pre>
+#workskin .dc .voice::after {
+  content: "";
+  background-image: url(https://images.squidge.org/images/2026/12/01/dc-speaker-light.png);
+  ...
+}</code></pre>
 
-<p>The voice note's markup and sound bars are shared with the other chat apps (see <a href="core-css.html#s3-13">Voice Notes</a>). Discord turns it into a wide rounded pill, makes the play button a blue circle, and adds a dim second half to the bars, the 1X button and the speaker, so writers don't have to type them. (I've cut the spacing and colours.)</p>
+<p>The voice note's markup is shared with the other chat apps (see <a href="core-css.html#s3-13">Voice Notes</a>). Discord turns it into a wide rounded pill and makes the play button a blue circle. It swaps the text sound bars for a picture of Discord's thin bars, and adds the 1X button and the speaker, so writers don't have to type them. Dark mode swaps in light versions of the two pictures. (I've cut the spacing and colours.)</p>
 
 <details>
 <summary>How it works: flex</summary>
