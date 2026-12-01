@@ -688,6 +688,8 @@
       var card = m.link && (t(m.link.site) || t(m.link.author) || t(m.link.title) || t(m.link.desc) || picUrl(m.link.img));
       // a longer quote: its own box of paragraphs inside the message, with any words before and after it
       var quoted = t(m.dcQuoteText).split(/\n+/).map(t).filter(Boolean), after = t(m.dcAfter);
+      // a voice message: short or long (medium has no word), and half or played once it's been listened to
+      var vcls = "voice" + (m.voiceLen ? " " + m.voiceLen : "") + (m.voiceHeard ? " " + m.voiceHeard : "");
       var voice = t(m.voice) ? '<span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">' + esc(t(m.voice)) + "</span>" : "";
       if (m.fwd) {
         // a forwarded message: its own box, with Forwarded at the top and where it came from at the bottom
@@ -699,7 +701,7 @@
         if (quoted.length && after) F.push("<p>" + dcFmt(after) + "</p>");
         if (card) F = F.concat(dcCard(m.link));
         if (pics.length) { var fk = 0; F = F.concat(photoLines("dc", pics).join("\n").replace(/<span class="photo">/g, function (x) { return pics[fk++].spoiler ? '<span class="photo dc-spoiler">' : x; }).split("\n")); }
-        if (voice) F.push('<p class="voice">' + voice + "</p>");
+        if (voice) F.push('<p class="' + vcls + '">' + voice + "</p>");
         if (t(m.fwdFrom)) F.push('<p class="bottom">' + esc(t(m.fwdFrom)) + "</p>");
         row.lines = row.lines.concat(['<div class="msg in dc-fwd">'], ind(F, 1), ["</div>"]);
         row.first = false;
@@ -720,7 +722,7 @@
         var k = 0, gal = chatGallery("dc", "msg in gallery", lbl, pics).join("\n").replace(/<span class="photo">/g, function (x) { return pics[k++].spoiler ? '<span class="photo dc-spoiler">' : x; });
         row.lines = row.lines.concat(gal.split("\n"));
       }
-      if (voice) row.lines.push('<p class="msg in voice">' + (row.first && !t(m.text) && !card && !quoted.length && !pics.length ? "" : lbl) + voice + "</p>");
+      if (voice) row.lines.push('<p class="msg in ' + vcls + '">' + (row.first && !t(m.text) && !card && !quoted.length && !pics.length ? "" : lbl) + voice + "</p>");
       row.first = false;
       var rx = dcReacts(m); if (rx) row.lines.push(rx);
     });
@@ -1401,7 +1403,7 @@
     "blocks.N.msgs.N.from:dcnew": "A red line with NEW on it, to show where the new messages start. Type a date in the box to put it on the same line, or leave it empty.",
     "blocks.N.msgs.N.from:dcjoin": "Discord's line when someone joins the server, like 'Welcome, BugsPunny. We hope you brought pizza.' Pick who joined, then type the line with their name in it, and the name is coloured for you. The last box is the time.",
     "blocks.N.msgs.N.dcfmt:dc": "Discord's own marks work in the message too: **bold**, *italics*, ||spoiler|| (hidden until clicked), `code`, and &lt;@name&gt; for an @mention. &lt;@!name&gt; is a mention of the point-of-view character, which lights the message up in gold, &lt;@&amp;name&gt; mentions a role, and &lt;#name&gt; links a channel.",
-    "blocks.N.msgs.N.voice:dc": "Makes it a voice message, with a play button and sound bars. Type how long it is, like '0:15'. Any words in the message go above it.",
+    "blocks.N.msgs.N.voice:dc": "Makes it a voice message, with a play button and sound bars. Type how long it is, like '0:15'. Any words in the message go above it. The two choices set how long the sound bars are, and how much of it has been listened to.",
     "blocks.N.msgs.N.fwd:dc": "Puts the whole message in a forwarded box, with 'Forwarded' at the top: its words, quote, pictures, link preview or voice message all go inside.",
     "blocks.N.msgs.N.fwdFrom:dc": "The small line at the bottom of a forwarded message: where it came from and when. Start with an emoji for the server's picture, like '📚 Fic Rec Corner • 06:33'. The > after it is added for you. Leave it empty for none.",
     "blocks.N.msgs.N.bot:dc": "Adds the blue BOT tag after the name. It goes on the first message under a name.",
@@ -1730,7 +1732,9 @@
         field(K + ".title", "", { ph: "The title", wrap: true }) + field(K + ".desc", "", { ph: "A description", wrap: true }) +
         field(K + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + "</div>");
     }
-    h.push(field(P + ".voice", "Voice message length", { ph: "0:15", cls: "fb-time" }));
+    h.push('<div class="fb-row">' + field(P + ".voice", "Voice message length", { ph: "0:15", cls: "fb-time" }) +
+      (t(m.voice) ? field(P + ".voiceLen", "", { type: "select", options: [["short", "Short"], ["", "Medium"], ["long", "Long"]] }) +
+        field(P + ".voiceHeard", "", { type: "select", options: [["", "Not listened to"], ["half", "Half listened to"], ["played", "Listened to"]] }) : "") + "</div>");
     h.push(field(P + ".edited", "Edited", { type: "check" }));
     h.push(field(P + ".fwd", "Forwarded", { type: "check", re: true }));
     if (m.fwd) h.push(field(P + ".fwdFrom", "Where it came from", { ph: "📚 Fic Rec Corner • 06:33" }));
@@ -2721,7 +2725,7 @@
           return;
         }
         if (is(p, "p.msg.in.voice")) {
-          msg(); var ln = p.querySelector(":scope > span.length"); if (!ln) no(); m.voice = ln.textContent; return;
+          msg(); var ln = p.querySelector(":scope > span.length"); if (!ln) no(); m.voice = ln.textContent; voiceLook(p); return;
         }
         if (is(p, "div.msg.in.dc-fwd")) {
           var fk = kids(p); msg(); m.fwd = true;
@@ -2738,7 +2742,7 @@
             var fp = fk.shift(); m.photos = photosBack(fp, "dc");
             Array.prototype.forEach.call(fp.querySelectorAll("span.photo"), function (x, i) { if (x.classList.contains("dc-spoiler")) m.photos[i].spoiler = true; });
           }
-          if (is(fk[0], "p.voice")) { var fl = fk.shift().querySelector(":scope > span.length"); if (!fl) no(); m.voice = fl.textContent; }
+          if (is(fk[0], "p.voice")) { var fv = fk.shift(), fl = fv.querySelector(":scope > span.length"); if (!fl) no(); m.voice = fl.textContent; voiceLook(fv); }
           if (fk.length) no();
           return;
         }
@@ -2758,6 +2762,10 @@
         if (!is(p, "p.msg.in")) no();
         msg(); m.dcQuote = p.classList.contains("dc-quote"); msgWords(p);
       });
+      function voiceLook(v) {
+        m.voiceLen = v.classList.contains("short") ? "short" : v.classList.contains("long") ? "long" : "";
+        m.voiceHeard = v.classList.contains("half") ? "half" : v.classList.contains("played") ? "played" : "";
+      }
       function cardBackDc(lc) {
         var l = m.link = { url: "", showUrl: false, site: "", author: "", title: "", desc: "", img: "", alt: "", video: "", imgdesc: "",
           siteCls: ["youtube", "tumblr", "ao3", "twitter"].filter(function (x) { return lc.classList.contains(x); })[0] || "" }, seen = false;
@@ -3300,7 +3308,7 @@
     addText(i, text.length);
     return stack.length === 1 ? root : null;
   }
-  function fmtSig(n) { return n.tag + "." + n.classes.filter(function (c) { return !/^(colour\d+|pfp-.*|pov-.*|theme-.*|comments|reposts|reblogs|likes|views|bookmarks|shares)$/.test(c); }).join("."); }
+  function fmtSig(n) { return n.tag + "." + n.classes.filter(function (c) { return !/^(colour\d+|pfp-.*|pov-.*|theme-.*|comments|reposts|reblogs|likes|views|bookmarks|shares|short|long|half|played)$/.test(c); }).join("."); }
   function fmtWs(n) { return n.kind === "text" && !n.raw.trim(); }
   function fmtOne(n) {
     if (n.kind === "text") return n.raw.replace(/\s*\n\s*/g, " ");
