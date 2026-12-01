@@ -51,7 +51,7 @@
 
   function newProfile(name) {
     return { slug: "", slugTouched: false, pic: "", piccol: "#c06a1f", namecol: "#d2782a", handle: "", email: "",
-      apps: { tw: {}, ig: {}, tb: {}, gm: {}, dc: {} }, dccolon: false, dccol: "#e8734a", tbsq: false,
+      apps: { tw: {}, ig: {}, tb: {}, gm: {}, dc: {} }, dccolon: false, dccol: "#e8734a", dctag: "", dctagpic: "", tbsq: false,
       saved: [], accounts: [], wallcolon: false, wallcol: "#dfeaf6", wallpic: "" };
   }
   function newChar(name, kind) {
@@ -199,7 +199,7 @@
     var d = MP.parse(source, c.example), hex = /^#[0-9a-f]{6}$/i;
     c.name = d.name || c.name;
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", namecol: hex.test(d.namecol) ? d.namecol : "#666666",
-      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", tbsq: d.tbsq,
+      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dctag: d.dctag || "", dctagpic: d.dctagpic || "", tbsq: d.tbsq,
       saved: d.saved, accounts: d.accounts, wallcolon: !!d.wallcol, wallcol: d.wallcol || "#dfeaf6", wallpic: d.wallpic };
     c.loadedFrom = c.example;
     c.orig = JSON.stringify(profileData(c));
@@ -599,6 +599,8 @@
     if (!isProfile(c) && !picUrl(c.pic)) h = '<span class="avatar ' + colourClass(c) + '"></span>';
     return tag === "p" ? "<p" + h.slice(5, -7) + "</p>" : h;
   }
+  // a profile's Discord server tag (its picture and letters are in the profile CSS), unless the chat leaves tags off
+  function dcTag(c) { return b0 && b0.dcTags !== false && isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic)) ? '<span class="dc-tag pfp-' + slugOf(c) + '"></span>' : ""; }
   function dcColour(c) { return isProfile(c) ? "pfp-" + slugOf(c) : colourClass(c); }
   // Discord's own ways of marking up words: ||spoiler||, `code`, <@someone>, <@!you>, <@&role>, **bold** and *italics*
   function dcFmt(text) {
@@ -673,10 +675,10 @@
         row = { from: m.from, first: true, lines: [] };
         if (q) {
           var qc = char(q.from);
-          row.lines.push('<p class="reply">' + dcAvatar(qc) + '<span class="hide">Replying to </span><b class="who ' + dcColour(qc) + '">' + dcNameHTML(qc) + '</b><span class="hide">:</span></p>',
+          row.lines.push('<p class="reply">' + dcAvatar(qc) + '<span class="hide">Replying to </span><b class="who ' + dcColour(qc) + '">' + dcNameHTML(qc) + dcTag(qc) + '</b><span class="hide">:</span></p>',
             '<p class="quote">' + esc(dcQuoteText(q)) + "</p>");
         }
-        row.lines.push(dcAvatar(c, "p"), '<p class="who ' + dcColour(c) + '">' + dcNameHTML(c) +
+        row.lines.push(dcAvatar(c, "p"), '<p class="who ' + dcColour(c) + '">' + dcNameHTML(c) + dcTag(c) +
           (m.bot ? ' <span class="dc-bot"></span><span class="hide"> [Verified Bot] </span>' : "") +
           (t(m.time) ? '<span class="hide"> (</span><span class="time">' + esc(t(m.time)) + '</span><span class="hide">):</span>' : '<span class="hide">:</span>') + "</p>");
       }
@@ -1232,7 +1234,7 @@
   function profileData(c) {
     var p = c.prof;
     return { name: c.name, slug: p.slug || c.name, pic: p.pic, piccol: p.piccol, namecol: p.namecol, handle: p.handle,
-      email: p.email, apps: p.apps, dccol: p.dccolon ? p.dccol : "", tbsq: p.tbsq, saved: p.saved, accounts: p.accounts,
+      email: p.email, apps: p.apps, dccol: p.dccolon ? p.dccol : "", dctag: p.dctag || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, saved: p.saved, accounts: p.accounts,
       wallcol: p.wallcolon ? p.wallcol : "", wallcolDefault: p.wallcol, wallpic: p.wallpic };
   }
   // an existing profile is only copied out if it's been changed
@@ -1328,6 +1330,7 @@
     "blocks.N.msgs.N.vUrl:tw": "A video in the tweet. Paste an embed link from Vimeo, YouTube or the Internet Archive, then give it a title and describe it for readers who can't play it.",
     "cast.N.prof.tbsq": "Tumblr pictures are round by default. Tick this for a square with rounded corners instead, like some Tumblr blogs.",
     "cast.N.prof.accounts.N.sq": "Tumblr pictures are round by default. Tick this for a square with rounded corners on this account instead.",
+    "cast.N.prof.dctag": "The little badge after their name on Discord: a small picture, then 3 or 4 letters, like PUCK. Leave both empty for none. A Discord chat can leave the tags off in its settings.",
     "cast.N.prof.dccolon": "On Discord, names are coloured by the server's roles. Tick this to give them a different name colour there, then pick the colour.",
     "blocks.N.pics": "In a group chat, puts each person's round picture beside the first of their messages, like the real app.",
     "blocks.N.gp.land": "Tick this if the picture is wider than it is tall, so it isn't squashed in the circle.",
@@ -1513,6 +1516,7 @@
           field(Q + ".apps." + a.key + ".name", "", { ph: "Name" }) + (a.key === "gm" ? "" : field(Q + ".apps." + a.key + ".handle", "", { ph: "Handle" })) + "</div>");
       });
       h.push('<div class="fb-row">' + field(Q + ".dccolon", "Different name colour on Discord", { type: "check" }) + field(Q + ".dccol", "", { type: "color" }) + "</div>");
+      h.push('<div class="fb-row">' + field(Q + ".dctag", "Discord server tag", { ph: "PUCK", cls: "fb-time" }) + field(Q + ".dctagpic", "", { type: "url", ph: "Tag picture link" }) + "</div>");
       h.push(field(Q + ".tbsq", "Square Tumblr picture", { type: "check" }));
       h.push('<p class="hint">WhatsApp wallpaper on their phone:</p>');
       h.push('<div class="fb-row">' + field(Q + ".wallcolon", "Colour", { type: "check" }) + field(Q + ".wallcol", "", { type: "color" }) + "</div>");
@@ -1963,6 +1967,8 @@
     h.push("<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>");
     h.push("<div>" + field(P + ".scroll", "Long chats", { type: "select", options: [["", "Scroll inside the window"], ["no-scroll", "Show it all"]] }) + "</div>");
     h.push("</div>");
+    if (b.dcTags === undefined) b.dcTags = true;
+    if (S.cast.some(function (c) { return isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic)); })) h.push(field(P + ".dcTags", "Server tags after names (from the profiles)", { type: "check" }));
     h.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
     h.push("</details>");
     return h.join("");
@@ -2658,6 +2664,8 @@
       }
       var av = rk.shift(), wl = rk.shift(); if (!is(av, "p.avatar") || !is(wl, "p.who")) no();
       var c = dcWho(wl); looks(c, av);
+      // a profile with a server tag and none here: the chat leaves tags off
+      if (isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic)) && !wl.querySelector(".dc-tag")) b.dcTags = false;
       var tm = wl.querySelector(".time"), first = true, start = b.msgs.length;
       function msg() { m = newMsg(c.id, ""); if (first) { m.time = tm ? tm.textContent : ""; m.bot = !!wl.querySelector(".dc-bot"); } first = false; b.msgs.push(m); return m; }
       function msgWords(p) {
