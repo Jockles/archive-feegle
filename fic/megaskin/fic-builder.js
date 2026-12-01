@@ -695,8 +695,12 @@
   function dcHTML(b) {
     b0 = b;
     var dm = dcDm(b), L = ['<div class="' + containerClass(b, "dc") + '">'];
-    if (b.chan !== "none" && b.chan !== "dm-none") L.push('  <p class="mob-header' + (b.chan === "dm" ? '">' + dcHeadPic(b) : " " + b.chan + '">') + '<span class="hide">' + (dm ? "@" : "#") + ' </span><span class="chat-name">' + dcTitle(b) + "</span>" +
-      (!dm && t(b.sub) ? '<span class="hide"> - </span><span>' + esc(t(b.sub)) + "</span>" : "") + "</p>");
+    // the header: a back arrow (with a count of unread messages), the picture or symbol, the name, then the call and search buttons
+    if (b.chan !== "none" && b.chan !== "dm-none") L.push('  <p class="mob-header' + (b.chan === "dm" ? '">' : " " + b.chan + '">') +
+      (b.dcBack ? '<span class="back"><span class="ic ic-back">&#8592;</span>' + (t(b.dcBadge) ? '<span class="badge">' + esc(t(b.dcBadge)) + "</span>" : "") + "</span>" : "") +
+      (b.chan === "dm" ? dcHeadPic(b) : "") + '<span class="hide">' + (dm ? "@" : "#") + ' </span><span class="chat-name' + (/^\d+$/.test(b.nameColour) ? " colour" + b.nameColour : "") + '">' + dcTitle(b) + "</span>" +
+      (!dm && t(b.sub) ? '<span class="hide"> - </span><span>' + esc(t(b.sub)) + "</span>" : "") +
+      (b.dcHeadBtns ? '<span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span><span class="ic ic-search">&#128269;</span></span>' : "") + "</p>");
     // a blank line between the rows and the lines between them, to make the code easier to read
     var body = [], row = null;
     function add(lines) { body = body.concat(body.length ? [""] : [], lines); }
@@ -722,7 +726,7 @@
           (m.bot ? ' <span class="dc-bot"></span><span class="hide"> [Verified Bot] </span>' : "") +
           (t(m.time) ? '<span class="hide"> (</span><span class="time">' + esc(t(m.time)) + '</span><span class="hide">):</span>' : '<span class="hide">:</span>') + "</p>");
       }
-      var lbl = hideLabel(dcPlain(c)), cls = "msg in" + (m.dcQuote ? " dc-quote" : ""), pics = shownPhotos(m);
+      var lbl = hideLabel(dcPlain(c)), cls = "msg in" + (m.dcQuote ? " dc-quote" : "") + (m.jumbo ? " jumbo" : ""), pics = shownPhotos(m);
       var words = dcFmt(m.text) + (m.edited ? '<span class="edited"> (edited)</span>' : "");
       var card = m.link && (t(m.link.site) || t(m.link.author) || t(m.link.title) || t(m.link.caption) || t(m.link.desc) || picUrl(m.link.img) || picUrl(m.link.thumb) || t(m.link.bottom));
       // a longer quote: its own box of paragraphs inside the message, with any words before and after it
@@ -769,7 +773,8 @@
     close();
     if (body.length) L = L.concat(['  <div class="mob-body">'], ind(body, 2).map(function (l) { return l.trim() ? l : ""; }), ["  </div>"]);
     if (b.bar === "empty") L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span><span class="msgbar">' +
-      "Message " + (dm ? "@" + (t(b.title) || (dcWith(b) ? dcPlain(dcWith(b)) : "Someone")) : "#" + (t(b.title) || "general")) + "</span></p>");
+      "Message " + (dm ? "@" + (t(b.title) || (dcWith(b) ? dcPlain(dcWith(b)) : "Someone")) : "#" + (t(b.title) || "general")) + "</span>" +
+      (b.dcFootBtns ? '<span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span><span class="ic ic-voice">&#127908;</span></span>' : "") + "</p>");
     var ty = (b.typers || []).map(char).filter(Boolean);
     if (ty.length) L.push('  <p class="dc-typing typing-indicator"><span></span><span></span><span></span>' + (ty.length > 3 ? "Several people are typing..." :
       ty.map(function (c) { return "<b>" + esc(dcPlain(c)) + "</b>"; }).reduce(function (s, x, i, a) { return s + (i ? (i === a.length - 1 ? " and " : ", ") : "") + x; }, "") + (ty.length > 1 ? " are typing..." : " is typing...")) + "</p>");
@@ -1783,6 +1788,7 @@
       (t(m.voice) ? field(P + ".voiceLen", "", { type: "select", options: [["short", "Short"], ["", "Medium"], ["long", "Long"]] }) +
         field(P + ".voiceHeard", "", { type: "select", options: [["", "Not listened to"], ["half", "Half listened to"], ["played", "Listened to"]] }) : "") + "</div>");
     h.push(field(P + ".edited", "Edited", { type: "check" }));
+    h.push(field(P + ".jumbo", "A big emoji on its own", { type: "check" }));
     h.push(field(P + ".fwd", "Forwarded", { type: "check", re: true }));
     if (m.fwd) h.push(field(P + ".fwdFrom", "Where it came from", { ph: "📚 Fic Rec Corner • 06:33" }));
     h.push('<p class="hint">Reactions:' + help(P + ".dcReacts") + "</p>");
@@ -2038,6 +2044,9 @@
     h.push("<div>" + field(P + ".chan", "Channel", { type: "select", re: true, options: [["hashtag", "# A server channel"], ["locked", "A locked channel"], ["dm", "A DM, with their picture"], ["at-symbol", "@ A DM, with an @"], ["none", "No header"], ["dm-none", "A DM with no header"]] }) + "</div>");
     if (head) h.push("<div>" + field(P + ".title", dm ? "Name at the top" : "Channel name", { ph: dm ? "The other person's username" : "general" }) + "</div>");
     h.push("</div>");
+    if (head) h.push('<div class="fb-row">' + field(P + ".dcBack", "Back arrow", { type: "check", re: true }) + (b.dcBack ? field(P + ".dcBadge", "", { ph: "Unread (like 12)", cls: "fb-time" }) : "") +
+      field(P + ".dcHeadBtns", "Call and search buttons", { type: "check" }) + "</div>" +
+      field(P + ".nameColour", "Name colour", { type: "select", options: [["", "Plain"]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; })) }));
     if (b.chan === "dm") h.push(field(P + ".dcStatus", "Their status", { type: "select", options: [["", "Offline"], ["online", "Online"], ["idle", "Idle"], ["dnd", "Do not disturb"]] }));
     if (head && !dm) h.push(field(P + ".sub", "What the channel is for", { ph: "for general conversation (keep it clean!)" }));
     if (dm) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose screen is it?", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
@@ -2067,7 +2076,8 @@
     var P = "blocks." + i, h = [];
     if (!b.typers) b.typers = [];
     h.push('<details class="fb-foot"' + (b.footOpen !== false ? " open" : "") + ' data-open="' + P + '.footOpen"><summary>Footer</summary>');
-    h.push(field(P + ".bar", "Message box", { type: "select", options: [["none", "None"], ["empty", "Yes"]] }));
+    h.push(field(P + ".bar", "Message box", { type: "select", re: true, options: [["none", "None"], ["empty", "Yes"]] }));
+    if (b.bar === "empty") h.push(field(P + ".dcFootBtns", "Gift, emoji and voice buttons beside it", { type: "check" }));
     h.push('<p class="hint">Who\'s typing, under the message box:' + help(P + ".typers") + "</p>");
     b.typers.forEach(function (x, k) {
       h.push('<div class="fb-row">' + field(P + ".typers." + k, "", { type: "select", options: castOptions() }) + btn("typer-del:" + i + ":" + k, "&times;", "Remove") + "</div>");
@@ -2720,10 +2730,18 @@
     var ks = kids(el), k = 0;
     if (is(ks[k], "p.mob-header")) {
       var hd = ks[k++], ch = ["hashtag", "locked", "at-symbol"].filter(function (x) { return hd.classList.contains(x); })[0];
-      var hk = kids(hd), hav = is(hk[0], "span.avatar") ? hk.shift() : null;
+      var hk = kids(hd);
+      if (is(hk[0], "span.back")) {
+        var bk0 = kids(hk.shift()); b.dcBack = true;
+        if (!is(bk0[0], "span.ic-back") || bk0.length > 2 || bk0[1] && !is(bk0[1], "span.badge")) no();
+        b.dcBadge = bk0[1] ? bk0[1].textContent : "";
+      }
+      if (is(hk[hk.length - 1], "span.btns")) { hk.pop(); b.dcHeadBtns = true; }
+      var hav = is(hk[0], "span.avatar") ? hk.shift() : null;
       if (hav) { if (ch) no(); ch = "dm"; b.dcStatus = ["online", "idle", "dnd"].filter(function (x) { return hav.classList.contains(x); })[0] || ""; }
       if (!ch) no();
       if (!is(hk[1], "span.chat-name")) no();
+      var nc = hk[1].className.match(/(?:^|\s)colour(\d+)/); b.nameColour = nc ? nc[1] : "";
       b.chan = ch;
       b.title = hk[1].querySelector(".handle, .name") ? "" : hk[1].textContent;
       if (hk[3]) b.sub = hk[3].textContent;
@@ -2734,7 +2752,8 @@
     }
     var body = is(ks[k], "div.mob-body") ? ks[k++] : null;
     if (is(ks[k], "p.footer")) {
-      var mb = ks[k++].querySelector(".msgbar"), mt = mb && mb.textContent.match(/^Message ([#@])(.*)$/); b.bar = "empty";
+      var ft = ks[k++], mb = ft.querySelector(".msgbar"), mt = mb && mb.textContent.match(/^Message ([#@])(.*)$/); b.bar = "empty";
+      b.dcFootBtns = !!ft.querySelector(":scope > span.btns");
       // with no header, the name in the message box is the channel's (or, after an @, the DM's)
       if (mt && b.chan === "none") { if (mt[1] === "@") b.chan = "dm-none"; if (mt[2] !== "general") b.title = mt[2]; }
     }
@@ -2851,7 +2870,7 @@
           return;
         }
         if (!is(p, "p.msg.in")) no();
-        msg(); m.dcQuote = p.classList.contains("dc-quote"); msgWords(p);
+        msg(); m.dcQuote = p.classList.contains("dc-quote"); m.jumbo = p.classList.contains("jumbo"); msgWords(p);
       });
       function voiceLook(v) {
         m.voiceLen = v.classList.contains("short") ? "short" : v.classList.contains("long") ? "long" : "";

@@ -30,9 +30,10 @@
 //          and link cards (link: url, title, img, alt, imgdesc; linkInfo and linkShare for the buttons). The chat can set tick, headPic,
 //          faces (cast names for the header pictures), app (the app screen) and bar.
 //          Discord chats ("dc") can set chan ("hashtag", "locked", "dm" for a DM with their picture, "at-symbol" for one with an @,
-//          "none", or "dm-none"), dmWith (a cast name), title, sub (the channel's description), dcStatus ("online", "idle" or "dnd"), dcStart with
+//          "none", or "dm-none"), dmWith (a cast name), title, sub (the channel's description), nameColour, dcBack and dcBadge (a back arrow and its count), dcHeadBtns and dcFootBtns
+//          (the buttons in the header and by the message box), dcStatus ("online", "idle" or "dnd"), dcStart with
 //          startHandle, startServers, startFaces and startBtnList ({ text, colour: "", "blue" or "red" }; or startBtns, typed with commas) (the start of a DM) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
-//          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt; for a video, thumb, caption, dcVideo, likes, comments, shares and bottom), dcVideo (the picture is a video's), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
+//          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt; for a video, thumb, caption, dcVideo, likes, comments, shares and bottom), dcVideo (the picture is a video's), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited, jumbo (a big emoji) and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
 //          an optional date), and "dcjoin" is someone joining (by: who joined; the text is the line, with their name in it).
 (function () {
 var CAT1 = "https://images.squidge.org/images/2026/11/16/Cat1.jpg";
@@ -329,7 +330,7 @@ window.FB_EXAMPLES = [
   {
     label: "Discord: a DM",
     cast: [{ name: "haydenpike", colour: "4" }, { name: "Ilya", profile: "ilya" }],
-    chat: { type: "dc", chan: "dm", dcStatus: "online", title: "irozanov", pov: "haydenpike", dmWith: "Ilya", dcTags: false,
+    chat: { type: "dc", chan: "dm", dcStatus: "idle", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya", dcTags: false,
       dcStart: true, startServers: "2 Mutual Servers", startFaces: "❤️🏒", startBtns: "Remove Friend, Block" },
     msgs: [
       ["sys", "October 5, 2026"],
@@ -342,6 +343,7 @@ window.FB_EXAMPLES = [
       ["Ilya", "this is it at 6am. every day."],
       ["haydenpike", "this one? <<https://vitamix.com/ascent>>", { time: "Today at 2:18 PM", link: { site: "Vitamix", title: "Ascent Series Smart Blender" } }],
       ["Ilya", "yes. he will cry. then he will make smoothie for every person at dinner", { time: "Today at 2:19 PM", reply: 8, dcReacts: [{ emoji: "😂", count: "1", me: true }] }],
+      ["haydenpike", "🥹", { time: "Today at 2:19 PM", jumbo: true }],
       ["haydenpike", "ok ordered. it's getting delivered to yours", { time: "Today at 2:20 PM", edited: true }],
       ["Ilya", "I will hide it in ||my hockey bag||. he never looks in there", { time: "Today at 2:21 PM" }]
     ]
