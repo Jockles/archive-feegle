@@ -23,6 +23,12 @@
 //          saved, likesLine ("count", "faces" or "none"), faces (cast names), more, viewAll, comments ("who: comment" lines)
 //          and tags ([who, "following", "follow" or "none", verified]). A feed can set top, myStory and stories.
 //          One-offs can set ighandle, their Instagram username.
+//          Instagram DMs ("igdm") take shared and storyText (a shared story in an outlined box, with the text as the words sent with it), status, and reactions: waReacts (the emojis),
+//          faces (cast names: who reacted) and waCount (how many, if not just the faces),
+//          photos, reply, and a shared post card: hasPost, postReel, postShare, postSave, postAcc (a typed username), postIni, postCol,
+//          postImg, postAlt, postLand, postDesc, postMore (more pictures for a carousel: url, alt, desc, land), postCap,
+//          and link cards (link: url, title, img, alt, imgdesc; linkInfo and linkShare for the buttons). The chat can set tick, headPic,
+//          faces (cast names for the header pictures), app (the app screen) and bar.
 (function () {
 var CAT1 = "https://images.squidge.org/images/2026/11/16/Cat1.jpg";
 var CAT2 = "https://images.squidge.org/images/2026/11/16/Cat2.jpg";
@@ -131,7 +137,8 @@ window.FB_EXAMPLES = [
       ["Rose", "the girls are devastated they're not invited 😿", { time: "09:19" }],
       ["Ilya", "Shane will not drink this. more for me", { time: "09:20" }],
       ["Hayden", "", { time: "09:21", contact: "Jackie Pike" }],
-      ["Hayden", "Jackie wants to bring dessert. message her yourselves, I'm not the middleman", { time: "09:21" }]
+      ["Hayden", "Jackie wants to bring dessert. message her yourselves, I'm not the middleman", { time: "09:21" }],
+      ["typing", "", { by: "Rose" }]
     ]
   },
   {
@@ -198,7 +205,8 @@ window.FB_EXAMPLES = [
       ["sys", "Today 09:02"],
       ["Shane", "", { photos: [{ url: MACK, alt: MACKALT }] }],
       ["Ilya", "you laughed. I heard you", { reply: 3 }],
-      ["Ilya", "", { voice: "0:02", status: "Seen" }]
+      ["Ilya", "", { voice: "0:02", status: "Seen" }],
+      ["typing", "", { by: "Shane" }]
     ]
   },
   {
@@ -212,7 +220,8 @@ window.FB_EXAMPLES = [
       ["Hayden", "Jackie says I'm allowed"],
       ["Shane", "yes. Ilya is paying", { waReacts: "👍 😂 3" }],
       ["Ilya", "I did not agree to this", { reply: 3, status: "Sent" }],
-      ["Scott", "you did, actually. there are witnesses"]
+      ["Scott", "you did, actually. there are witnesses"],
+      ["typing", "", { by: "Hayden" }]
     ]
   },
   {
@@ -221,16 +230,54 @@ window.FB_EXAMPLES = [
       { name: "Scott", colour: "6", initials: "SH", ighandle: "scott.h" }, { name: "Hayden", colour: "4", initials: "HP", ighandle: "hayden.pike" }],
     chat: { type: "igfeed", pov: "Ilya", top: "new", myStory: true, stories: "Rose (close)\nShane\nScott" },
     msgs: [
-      ["Rose", "made enough for the whole committee. nobody came. #galaprep", { time: "20 minutes ago", verified: true, under: "Ottawa, Ontario",
+      ["Rose", "made enough for the whole committee. nobody came. #galaprep", { time: "20 minutes ago", under: "Ottawa, Ontario",
         photos: [{ desc: "A photo of a very large lasagne, with one corner already missing" }], likes: "312", likeClick: false, cmCount: "2", comments: "Ilya: I am coming now" }],
-      ["Shane", "the best night", { time: "2 hours ago", verified: true, collabs: [["Ilya", true]], under: "Montreal, Quebec",
+      ["Shane", "the best night", { time: "2 hours ago", verified: true, collabs: [["Ilya"]], under: "Montreal, Quebec",
         photos: [{ desc: "Shane and Ilya on the ice after a game, arms round each other" }, { desc: "Rose pulling a face at the camera over a glass of wine" }],
-        tags: [["Shane", "following", true], ["Ilya", "none", true], ["Rose", "following", true], ["Hayden", "follow"]],
+        tags: [["Shane", "following"], ["Ilya", "none"], ["Rose", "following"], ["Hayden", "follow"]],
         likes: "2,431", cmCount: "84", reposts: "12", likesLine: "faces", faces: ["Rose", "Scott"], viewAll: true, comments: "Scott: I see you 👀" }],
       ["Scott", "opening day. thank you all for coming", { time: "2 hours ago", under: "New York, New York",
         photos: [{ desc: "A photo of a smoothie stand with a queue round the block" }], likes: "1,207", liked: true, saved: true, cmCount: "40" }],
       ["Hayden", "game day. the crew is ready, the coffee is not", { time: "1 hour ago", follow: "button", under: "Montreal, Quebec", shape: "sq",
         photos: [{ desc: "Four kids in matching Montreal jerseys, all pulling faces at the camera" }], likes: "3,482", cmCount: "156", more: true }]
+    ]
+  },
+  {
+    label: "Instagram: a one-to-one DM",
+    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Shane", profile: "shane" }],
+    chat: { type: "igdm", pov: "Ilya", sub: "Active now", tick: true, app: true, bar: "empty" },
+    msgs: [
+      ["Shane", "you replied to my story"],
+      ["Ilya", "I did not"],
+      ["Shane", "remember this one?", { shared: true, storyText: "Shared a story: \"6am skate. Again.\"" }],
+      ["Shane", "this story. you replied with a heart"],
+      ["Ilya", "ok maybe I did"],
+      ["Shane", "", { hasPost: true, postAcc: "fakehockeynews", postIni: "FH", postCol: "3", postDesc: "A blurry photo of two hockey players hugging in a car park",
+        postCap: "BREAKING: rivals seen 'sharing a moment' at 6am skate", waReacts: "💀", faces: ["Ilya"] }],
+      ["Ilya", "they are so bad at this", { reply: 5, waReacts: "😂", faces: ["Shane"] }],
+      ["Shane", "you were the one who hugged me", { reply: 6 }],
+      ["Ilya", "", { photos: [{ desc: "Photo: a screenshot of the same post, with Ilya's comment: 'not me'" }], status: "Seen" }],
+      ["typing", "", { by: "Shane" }]
+    ]
+  },
+  {
+    label: "Instagram: a group DM",
+    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" },
+      { name: "Hayden", colour: "4", initials: "HP", ighandle: "hayden.pike" }],
+    chat: { type: "igdm", pov: "Ilya", group: true, title: "gala committee 🥂", sub: "2 active 2h ago", app: true, bar: "empty" },
+    msgs: [
+      ["sys", "Today 19:40"],
+      ["Rose", "the lasagne is still here if anyone wants it", { waReacts: "😂", faces: ["Shane", "Hayden"] }],
+      ["Rose", "and the garlic bread. I made too much"],
+      ["Shane", "on my way"],
+      ["Hayden", "save me some"],
+      ["Rose", "bring a tupperware", { reply: 3 }],
+      ["Rose", "", { hasPost: true, postAcc: "grandmaskitchen", postIni: "GK", postCol: "9", postDesc: "A tray of lasagne, fresh out of the oven",
+        postMore: [{ desc: "The same lasagne, cut into squares" }, { desc: "One square on a plate, with a fork" }], postCap: "Sunday lasagne, step by step" }],
+      ["Shane", "", { link: { url: "https://fakehockeynews.com/captain-mack", title: "Captain Mack: all the reasons he deserves the C | Fake Hockey News",
+        imgdesc: "An empty ice rink under bright lights" } }],
+      ["Ilya", "I already ate half of it", { status: "Seen by 3", waReacts: "💀❤️", waCount: "3" }],
+      ["typing", "", { by: "Rose" }]
     ]
   },
   {
@@ -242,7 +289,7 @@ window.FB_EXAMPLES = [
       { name: "Ryan", profile: "ryan" }, { name: "Canada group", profile: "gc-canada" }],
     chats: [
       {
-        chat: { type: "wa", pov: "Ilya", theme: "theme-auto", group: true, header: "bar", title: "Canada is most gay", sub: "Hockey Bear, Old Man Scott, You", gpFrom: "Canada group", bar: "empty" },
+        chat: { type: "wa", pov: "Ilya", group: true, header: "bar", title: "Canada is most gay", sub: "Hockey Bear, Old Man Scott, You", gpFrom: "Canada group", bar: "empty" },
         msgs: [
           ["Scott", "Hey Ilya, you mind if I add someone to the chat?"],
           ["Ilya", "you found another gay hockey player?", { tick: "" }],
@@ -253,7 +300,7 @@ window.FB_EXAMPLES = [
         ]
       },
       {
-        chat: { type: "wa", pov: "Ilya", theme: "theme-auto", header: "bar", sub: "", bar: "none" },
+        chat: { type: "wa", pov: "Ilya", header: "bar", sub: "", bar: "none" },
         msgs: [
           ["Scott", "Heads up, because I know you’re close with Hollander and you might want to bring it up to him."],
           ["Scott", "The AHL guy they brought in to cover Mitty’s injury time reached out and, uh"],
@@ -261,7 +308,7 @@ window.FB_EXAMPLES = [
         ]
       },
       {
-        chat: { type: "wa", pov: "Ilya", theme: "theme-auto", header: "bar", sub: "", bar: "empty" },
+        chat: { type: "wa", pov: "Ilya", header: "bar", sub: "", bar: "empty" },
         msgs: [
           ["Ilya", "I think Scott has heard about your coming out.", { tick: "" }],
           ["Ilya", "I also think he has heard that your team sucks.", { tick: "" }],
@@ -273,7 +320,7 @@ window.FB_EXAMPLES = [
         ]
       },
       {
-        chat: { type: "wa", pov: "Ilya", theme: "theme-auto", header: "bar", sub: "", bar: "none" },
+        chat: { type: "wa", pov: "Ilya", header: "bar", sub: "", bar: "none" },
         msgs: [
           ["Ilya", "I have spoken to Hollander. I think he will reach out to talk to you soon. Be nice.", { tick: "" }],
           ["Scott", "I’m always nice, Roz. But I’m not gonna be nice if he’s just letting the room bully one of his teammates."],
@@ -281,38 +328,38 @@ window.FB_EXAMPLES = [
         ]
       },
       {
-        chat: { type: "wa", pov: "Ilya", theme: "theme-auto", header: "bar", sub: "", bar: "none" },
+        chat: { type: "wa", pov: "Ilya", header: "bar", sub: "", bar: "none" },
         msgs: [
           ["Scott", "Hey Ilya, call me when you get a minute."]
         ]
       },
       {
-        chat: { type: "wa", pov: "Ilya", theme: "theme-auto", group: true, header: "bar", title: "Canada is most gay", sub: "Hockey Bear, Old Man Scott, You", gpFrom: "Canada group", bar: "none" },
+        chat: { type: "wa", pov: "Ilya", group: true, header: "bar", title: "Canada is most gay", sub: "Hockey Bear, Old Man Scott, You", gpFrom: "Canada group", bar: "none" },
         msgs: [
           ["Ryan", "I’m going to Harvey’s funeral. We weren’t close, but I have to."]
         ]
       },
       {
-        chat: { type: "wa", pov: "Ilya", theme: "theme-auto", group: true, header: "none", bar: "none" },
+        chat: { type: "wa", pov: "Ilya", group: true, header: "none", bar: "none" },
         msgs: [
           ["Ryan", "Are you?"]
         ]
       },
       {
-        chat: { type: "wa", pov: "Ilya", theme: "theme-auto", group: true, header: "none", bar: "none" },
+        chat: { type: "wa", pov: "Ilya", group: true, header: "none", bar: "none" },
         msgs: [
           ["Ilya", "See you there", { tick: "" }],
           ["Scott", "See you there"]
         ]
       },
       {
-        chat: { type: "twone", theme: "theme-auto", scroll: "no-scroll" },
+        chat: { type: "twone", scroll: "no-scroll" },
         msgs: [
           ["Scott", "Coming out is not the end of the story.\n\nI am grateful every day to my team, who have treated me with kindness and support. Leading them to a Stanley cup probably helped, but they have been nothing but supportive of me since our win, and my public coming out.\n\nUnfortunately, there are many players across this sport who do not receive that support. From their family, their friends, their team, their coaching staff, and their agents. There are dozens of people required to support a player at every level, and they must all be pulling you, the player, in the same direction.\n\nI’ve been in those locker rooms. I’ve sat down with those coaches. The ones that don’t even realise what they’re saying when they talk down about men who might love other men. And the ones who do, who use that word as a serious insult across the ice.\n\nSo I call upon every player on every team to stand against this. Because being like this can only ever make your game worse. It keeps good players from reaching the top of their game. It stops talented kids from attending their camps. It makes teammates unable to trust each other on the ice.\n\nSo I call on every team, to pledge an end to this kind of locker room talk. I call on every captain to stop it on your ice. From my fellow MLH captains to the peewee coaches. We can help each other to play better hockey, and to be better friends.\n\nThere are teams out there — at all levels of play — that may not have supported me. That might have made the last year hell. I know there are parts of the MLH that still don’t like what I am, and what I stand for.\n\nThank you to the teams that have reached out and already pledged. You are making the sport better for everyone.\n\nWe, the players, are the face of this organisation.\n\nWe can change the game for everyone if we want.\n\n@NYAdmirals @OttawaCentaurs @BostonBears @BuffaloBroads @PhoenixCoyotes @LAQueens @HoustonDrillers @MNNomads @BrooklynScouts", { verified: true, time: "2m", replies: "1.2K", reposts: "8.4K", likes: "41K", views: "2.1M", saveClick: true }]
         ]
       },
       {
-        chat: { type: "wa", pov: "Ilya", theme: "theme-auto", group: true, header: "bar", title: "Canada is most gay", sub: "Hockey Bear, Old Man Scott, You", gpFrom: "Canada group", bar: "none" },
+        chat: { type: "wa", pov: "Ilya", group: true, header: "bar", title: "Canada is most gay", sub: "Hockey Bear, Old Man Scott, You", gpFrom: "Canada group", bar: "none" },
         msgs: [
           ["Scott", "Thanks for the captains you sent my way."],
           ["Scott", "Sorry we couldn’t get Toronto on the list"],

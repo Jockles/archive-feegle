@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Megaskin, Chapter 21: The Full Megaskin | jockles.com</title>
   <!-- site meta -->
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
+  <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
   <meta name="theme-color" content="#6c392a">
   <meta name="description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
   <link rel="canonical" href="https://jockles.com/fic/megaskin/full-megaskin.html">
@@ -17,15 +17,15 @@
   <meta property="og:title" content="Megaskin, Chapter 21: The Full Megaskin">
   <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
   <meta property="og:url" content="https://jockles.com/fic/megaskin/full-megaskin.html">
-  <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png">
+  <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css">
-  <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=bcc3cf04" id="creator-style">
+  <link rel="stylesheet" href="../../style.css?v=c31c06ea">
+  <script src="../../theme.js?v=c50fd7c2"></script>
+  <link rel="stylesheet" href="megaskin.css?v=275ee92f" id="creator-style">
 </head>
 <body>
 <header>
@@ -39,6 +39,12 @@
     <li><a href="../../videos/index.html">Videos</a></li>
     <li><a href="../../blog/index.html">Blog</a></li>
     <li><a href="../../links.html">Links</a></li>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Tools</span>
+      <ul>
+        <li><a href="../../fic/megaskin/fic-builder.html">Megaskin Fic-Builder</a></li>
+        <li><a href="../../fic/megaskin/profile-maker.html">Megaskin Profile-Builder</a></li>
+      </ul>
+    </li>
     <li><a href="../../about.html">About</a></li>
   </ul>
 </nav>
@@ -57,16 +63,16 @@
 
 <ul class="contents">
   <li><a href="#s21-1">21.1 Getting the CSS</a></li>
-  <li><a href="#s21-2">21.2 Putting it on AO3</a></li>
-  <li><a href="#s21-3">21.3 What's in it</a></li>
+  <li><a href="#s21-2">21.2 Putting It on AO3</a></li>
+  <li><a href="#s21-3">21.3 What's in It</a></li>
   <li><a href="#s21-4">21.4 Credits</a></li>
 </ul>
 
 <h3 id="s21-1">21.1 Getting the CSS</h3>
 
-<p>The full megaskin is here: <a href="megaskin.css">jockles.com/fic/megaskin/megaskin.css</a>. It's the core plus every app, in the same order as this tutorial: iMessage, WhatsApp, Twitter/X, Classic Twitter 2012-15, Classic Twitter 2016-19, Instagram, Tumblr, Email and Discord.</p>
+<p>The full megaskin is here: <a href="megaskin.css">jockles.com/fic/megaskin/megaskin.css</a>. It's the core plus every app, in the same order as this tutorial: iMessage, WhatsApp, Twitter/X, Classic Twitter 2012-15, Classic Twitter 2016-19, Instagram, Tumblr, Gmail, the email window and Discord.</p>
 
-<h3 id="s21-2">21.2 Putting it on AO3</h3>
+<h3 id="s21-2">21.2 Putting It on AO3</h3>
 
 <ol>
   <li>Open the link above, select everything, and copy it.</li>
@@ -82,14 +88,14 @@
 <p>If you'd rather keep the skin smaller, use the core and only the apps you need instead - the link is at the top of each CSS chapter.</p>
 </details>
 
-<h3 id="s21-3">21.3 What's in it</h3>
+<h3 id="s21-3">21.3 What's in It</h3>
 
 <p>The top of the file has notes on how it's organised. The short version:</p>
 
 <ul>
   <li>The core comes first, and every app needs it.</li>
   <li>Each app runs from its <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt; MODULE</code> line to its <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt; MODULE</code> line, so you can delete any app you don't use by cutting everything between those two lines (and the lines themselves).</li>
-  <li>Every app is built the same way - main rules, Links, Scrolling, Dark theme, Auto theme, and then Icons - so once you know one, you can find your way round all of them.</li>
+  <li>Every app is built the same way - main rules, Links, Scrolling, Dark theme, and then Icons - so once you know one, you can find your way round all of them.</li>
 </ul>
 
 <h3 id="s21-4">21.4 Credits</h3>
