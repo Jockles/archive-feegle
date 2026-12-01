@@ -853,13 +853,38 @@
 </details>
 
 <details>
+<summary>Options: a back arrow</summary>
+
+<p>A channel header on a phone can have the same back arrow and red count as a DM header (see <a href="#dm-header">Direct Message Header</a>). Put the <code>back</code> span first, before the <code>#</code>. Leave out the <code>badge</code> for just the arrow. <code>wide</code> always hides it:</p>
+
+<div class="mob dc">
+  <p class="mob-header hashtag">
+    <span class="back">
+      <span class="ic ic-back">&#8592;</span>
+      <span class="badge"><span class="hide"> (</span>3<span class="hide">)</span></span>
+    </span>
+    <span class="hide"># </span><span class="chat-name">thanksgiving-rides</span><span class="hide"> - </span><span>who's driving who to the cottage</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header hashtag"&gt;
+  &lt;span class="back"&gt;
+    &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
+    &lt;span class="badge"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;3&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class="hide"&gt;# &lt;/span&gt;&lt;span class="chat-name"&gt;thanksgiving-rides&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;who's driving who to the cottage&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+</details>
+
+<details>
 <summary>How it works: the spans in the header</summary>
 
 <p>The plain span after the channel name is the grey description, and the thin line before it is drawn for you. It sits where the other chat apps put "online" or "last seen". The spans with <code>hide</code> hold text that only shows if a reader has the workskin switched off, like the <code>#</code> and the dash, so the header still makes sense without the styling.</p>
 
 </details>
 
-<h5>Direct Message Header</h5>
+<h5 id="dm-header">Direct Message Header</h5>
 
 <p>For a DM, put the person's little picture first in the header, as an <code>avatar</code> span, with their name in <code>chat-name</code>, like the direct message at the top of the chapter. Ilya has a profile, so his <code>pfp</code> span goes inside the <code>avatar</code>, and his profile name on the <code>chat-name</code> gives it his name colour. Put their name in the chat box too. A word on the picture sets the dot at its corner: <code>online</code> (green), <code>idle</code> (a yellow moon), <code>dnd</code> (red, do not disturb), or no word for offline (a grey ring). On a phone, a small &gt; follows the name for you:</p>
 
