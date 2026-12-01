@@ -135,7 +135,7 @@
       m.photos = (x.photos || []).map(function (p) { return { url: p.url || "", alt: p.alt || "", desc: p.desc || "", land: !!p.land, spoiler: !!p.spoiler }; });
       if (x.link) m.link = { url: x.link.url || "", showUrl: !!x.link.showUrl, title: x.link.title || "", desc: x.link.desc || "",
         img: x.link.img || "", alt: x.link.alt || "", video: x.link.video || "", imgdesc: x.link.imgdesc || "", site: x.link.site || "", author: x.link.author || "", siteCls: x.link.siteCls || "",
-        thumb: x.link.thumb || "", caption: x.link.caption || "", dcVideo: !!x.link.dcVideo, likes: x.link.likes || "", comments: x.link.comments || "", shares: x.link.shares || "", bottom: x.link.bottom || "" };
+        thumb: x.link.thumb || "", caption: x.link.caption || "", dcVideo: !!x.link.dcVideo, bottom: x.link.bottom || "" };
       return m;
     });
     // a reply: WhatsApp quotes a message, a tweet replies to a person
@@ -655,11 +655,6 @@
     // a video that really plays (its embed link), or a picture (a still, with a play button, for a video)
     if (picUrl(l.video || "")) L.push('<div class="link-img video"><iframe src="' + esc(picUrl(l.video)) + '" frameborder="0" title="' + esc(t(l.alt) || "Video") + '"></iframe></div>');
     else if (picUrl(l.img)) L.push('<p class="link-img' + (l.dcVideo ? " video" : "") + '"><img src="' + esc(picUrl(l.img)) + '" alt="' + esc(t(l.alt)) + '"></p>');
-    // a video card's likes, comments and shares
-    var st = [["likes", "heart", "&#9825;"], ["comments", "comment", "&#9993;"], ["shares", "share", "&#10150;"]].filter(function (x) { return t(l[x[0]]); });
-    if (st.length) L = L.concat(['<div class="stats">'], st.map(function (x) {
-      return '  <p class="stat ' + x[0] + '"><span class="ic ic-' + x[1] + '">' + x[2] + "</span> " + esc(t(l[x[0]])) + '<span class="hide"> ' + x[0] + "</span></p>";
-    }), ["</div>"]);
     if (t(l.bottom)) L.push('<p class="bottom">' + fmt(t(l.bottom)) + "</p>");
     return ['<div class="link-card' + (l.siteCls ? " " + l.siteCls : "") + '">'].concat(ind(L, 1), ["</div>"]);
   }
@@ -1816,7 +1811,6 @@
         field(K + ".dcVideo", "It's a video (adds a play button)", { type: "check" }) +
         field(K + ".video", "", { type: "url", ph: "Or a video that really plays: its embed link (the alt text is its title)", wrap: true }) +
         field(K + ".thumb", "", { type: "url", ph: "A small picture at the top right (link)", wrap: true }) +
-        '<div class="fb-row">' + field(K + ".likes", "", { ph: "Likes", cls: "fb-time" }) + field(K + ".comments", "", { ph: "Comments", cls: "fb-time" }) + field(K + ".shares", "", { ph: "Shares", cls: "fb-time" }) + "</div>" +
         field(K + ".bottom", "", { ph: "A line at the bottom, like 🎵 TikTok • a month ago • <<Link>>", wrap: true }) + "</div>");
     }
     if (shownPhotos(m).length) h.push(field(P + ".dcVideo", "The picture is a still from a video (adds a play button)", { type: "check" }));
@@ -2948,13 +2942,6 @@
           if (is(x, "p.link-thumb")) { var th = x.querySelector("img"); if (!th) no(); l.thumb = th.getAttribute("src"); }
           else if (is(x, "p.link-title")) { l.title = textBack(inl(x)); seen = true; }
           else if (is(x, "p:not([class])")) l.caption = textBack(inl(x));
-          else if (is(x, "div.stats")) {
-            kids(x).forEach(function (st) {
-              var y = [["likes", "heart"], ["comments", "comment"], ["shares", "share"]].filter(function (z) { return is(st, "p.stat." + z[0]); })[0];
-              var ic = y && st.querySelector(":scope > span.ic-" + y[1]); if (!ic || !ic.nextSibling || ic.nextSibling.nodeType !== 3) no();
-              l[y[0]] = ic.nextSibling.nodeValue.trim();
-            });
-          }
           else if (is(x, "div.link-img.video")) { var fr = x.querySelector(":scope > iframe"); if (!fr) no(); l.video = fr.getAttribute("src"); l.alt = fr.getAttribute("title") || ""; }
           else if (is(x, "p.bottom")) l.bottom = textBack(inl(x));
           else if (is(x, "p.link-desc") && x.querySelector(":scope > b")) l.author = x.textContent;
@@ -3646,18 +3633,6 @@
       // the servers line at the start of a Discord DM was servers, with a dot: now they're dc-servers and dc-dot
       if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.dc-start > p.servers, div.dc-start > p.servers > span.dot")).forEach(function (x) {
         x.classList.replace(x.classList.contains("servers") ? "servers" : "dot", x.classList.contains("servers") ? "dc-servers" : "dc-dot"); hit = true;
-      });
-      // a Discord video card's likes, comments and shares were one p.stats line: now they're a stats box, one line each
-      if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.link-card > p.stats")).forEach(function (x) {
-        var d = document.createElement("div"); d.className = "stats";
-        [["likes", "heart"], ["comments", "comment"], ["shares", "share"]].forEach(function (y) {
-          var ic = x.querySelector(":scope > span.ic-" + y[1]); if (!ic) return;
-          // the icon, the number, and the hidden word after it
-          var p = document.createElement("p"), num = ic.nextSibling, word = num && num.nextSibling; p.className = "stat " + y[0];
-          p.appendChild(ic); if (num) p.appendChild(num); if (word && word.nodeType === 1 && word.matches("span.hide")) p.appendChild(word);
-          d.appendChild(p);
-        });
-        x.parentNode.replaceChild(d, x); hit = true;
       });
       // the unread count by a Discord back arrow was just the number: now it has hidden brackets, like Twitter's
       if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("p.mob-header > span.back > span.badge")).forEach(function (x) {
