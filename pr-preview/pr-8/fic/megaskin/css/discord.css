@@ -370,6 +370,7 @@
   right: 50%;
   transform: translate(50%, -50%);
   cursor: pointer;
+  transition: all 0s 2147483647s;
 }
 
 #workskin .dc .dc-mention {
@@ -591,6 +592,9 @@
 }
 
 #workskin .dc .dc-spoiler:active > img { opacity: 1; z-index: 10; transition: all 0s; }
+
+/* the SPOILER pill goes when the picture shows */
+#workskin .dc .dc-spoiler:active::before { opacity: 0; transition: all 0s; }
 
 /* ---------- Discord: Links ---------- */
 
