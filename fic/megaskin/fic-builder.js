@@ -673,7 +673,7 @@
         row = { from: m.from, first: true, lines: [] };
         if (q) {
           var qc = char(q.from);
-          row.lines.push('<p class="reply">' + dcAvatar(qc) + '<span class="hide">Replying to </span><b class="' + dcColour(qc) + '">' + dcNameHTML(qc) + '</b><span class="hide">:</span></p>',
+          row.lines.push('<p class="reply">' + dcAvatar(qc) + '<span class="hide">Replying to </span><b class="who ' + dcColour(qc) + '">' + dcNameHTML(qc) + '</b><span class="hide">:</span></p>',
             '<p class="quote">' + esc(dcQuoteText(q)) + "</p>");
         }
         row.lines.push(dcAvatar(c, "p"), '<p class="who ' + dcColour(c) + '">' + dcNameHTML(c) +
@@ -3361,6 +3361,8 @@
         while (x.firstChild) p.appendChild(x.firstChild);
         x.parentNode.replaceChild(p, x); hit = true;
       });
+      // the name in a Discord reply line was a plain b: now it's a who, like the name line, so a profile's colour reaches it
+      if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("p.reply > b:not(.who)")).forEach(function (x) { x.classList.add("who"); hit = true; });
       // old WhatsApp typing dots were a div with p's (and a name line in a group); now they're one p like every other app
       [c].concat(Array.prototype.slice.call(c.querySelectorAll("div.msg.typing-indicator"))).forEach(function (d) {
         if (!d.matches("div.msg.typing-indicator") || !d.parentNode) return;

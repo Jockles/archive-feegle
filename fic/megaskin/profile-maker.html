@@ -286,9 +286,10 @@ Tutorial([
           '<div class="mob mail ' + t + '"><p class="mail-header"><span>_ X</span><span class="hide"> - </span>Hello</p>' +
           '<p class="mail-field"><b>From:</b> <span class="email ' + c + '"></span></p><p class="mail-field"><b>Subject:</b> Hello</p>' +
           '<div class="mail-body"><p>and in any other email</p></div></div>',
-        dc: '<div class="dc ' + t + '"><div class="dc-message"><p><b class="dc-name ' + c + '"><span class="dc-pfp"><span class="pfp ' + c + '"></span></span>' +
-          '<span class="name ' + c + '"></span></b> <span class="dc-time">Today at 9:15 AM</span></p>' +
-          '<p><span class="dc-text">and on Discord</span></p></div></div>'
+        // Discord shows the username (the handle), or the name if there isn't one
+        dc: '<div class="mob dc ' + t + '"><div class="mob-body"><div class="row"><p class="avatar"><span class="pfp ' + c + '"></span></p>' +
+          '<p class="who ' + c + '"><span class="' + (/\.handle\./.test(r.css) ? "handle " : "name ") + c + '"></span><span class="hide"> (</span><span class="time">Today at 9:15 AM</span><span class="hide">):</span></p>' +
+          '<p class="msg in">and on Discord</p></div></div></div>'
       };
     }
     var b = blocks(p);
