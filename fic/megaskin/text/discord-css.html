@@ -518,12 +518,18 @@
   ...
 }
 
-#workskin .dc .voice .wave {
-  background-image: url(https://images.squidge.org/images/2026/12/01/dc-wave-light.png);
+#workskin .dc .voice .wave::before,
+#workskin .dc .voice .wave::after {
+  content: "";
+  position: absolute;
+  background-image: url(https://images.squidge.org/images/2026/12/01/dc-wave-medium-light.png);
   ...
 }
 
-#workskin .dc .voice .wave::before { content: none; }
+#workskin .dc .voice .wave::before { opacity: 0.3; }
+#workskin .dc .voice .wave::after { width: 0; }
+#workskin .dc .voice.half .wave::after { width: 50%; }
+#workskin .dc .voice.played .wave::after { width: 100%; }
 
 #workskin .dc .voice .length::after {
   content: "1X";
@@ -536,7 +542,7 @@
   ...
 }</code></pre>
 
-<p>The voice note's markup is shared with the other chat apps (see <a href="core-css.html#heading">Voice Notes</a>). Discord turns it into a wide rounded pill and makes the play button a blue circle. It swaps the text sound bars for a picture of Discord's thin bars, and adds the 1X button and the speaker, so writers don't have to type them. Dark mode swaps in light versions of the two pictures. (I've cut the spacing and colours.)</p>
+<p>The voice note's markup is shared with the other chat apps (see <a href="core-css.html#heading">Voice Notes</a>). Discord turns it into a wide rounded pill and makes the play button a blue circle. It swaps the text sound bars for a picture of Discord's thin bars, and adds the 1X button and the speaker, so writers don't have to type them. The bars are drawn twice, a dim copy with a bright copy on top, and <code>half</code> or <code>played</code> sets how wide the bright one is. <code>short</code> and <code>long</code> swap in a shorter or longer picture. Dark mode swaps in light versions of the pictures. (I've cut the spacing and colours.)</p>
 
 <details>
 <summary>How it works: flex</summary>
