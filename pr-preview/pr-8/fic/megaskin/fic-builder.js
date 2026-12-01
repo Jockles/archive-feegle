@@ -117,6 +117,7 @@
     if (chat.from) b.from = ids[chat.from];
     if (chat.faces) b.faces = chat.faces.map(function (n) { return ids[n]; });
     if (chat.typers) b.typers = chat.typers.map(function (n) { return ids[n]; });
+    if (chat.dmWith) b.dmWith = ids[chat.dmWith];
     if (chat.gpFrom) b.gp.from = ids[chat.gpFrom];
     b.msgs = msgs.map(function (line) {
       var x = line[2] || {};
@@ -131,7 +132,8 @@
       m.reacts = (x.reacts || []).map(function (r) { return { by: ids[r[0]], emoji: r[1] }; });
       m.photos = (x.photos || []).map(function (p) { return { url: p.url || "", alt: p.alt || "", desc: p.desc || "", land: !!p.land, spoiler: !!p.spoiler }; });
       if (x.link) m.link = { url: x.link.url || "", showUrl: !!x.link.showUrl, title: x.link.title || "", desc: x.link.desc || "",
-        img: x.link.img || "", alt: x.link.alt || "", video: x.link.video || "", imgdesc: x.link.imgdesc || "", site: x.link.site || "", author: x.link.author || "", siteCls: x.link.siteCls || "" };
+        img: x.link.img || "", alt: x.link.alt || "", video: x.link.video || "", imgdesc: x.link.imgdesc || "", site: x.link.site || "", author: x.link.author || "", siteCls: x.link.siteCls || "",
+        thumb: x.link.thumb || "", caption: x.link.caption || "", dcVideo: !!x.link.dcVideo, likes: x.link.likes || "", comments: x.link.comments || "", shares: x.link.shares || "", bottom: x.link.bottom || "" };
       return m;
     });
     // a reply: WhatsApp quotes a message, a tweet replies to a person
@@ -591,8 +593,10 @@
 
   // a Discord name: a profile's Discord username (or its name, if it has no username), or the name as typed
   function dcHandle(c) { return appBit(c, "dc", "handle").replace(/^@/, "") || noAt(c.prof.handle); }
-  function dcPlain(c) { return isProfile(c) ? dcHandle(c) || appBit(c, "dc", "name") || nameOf(c) : nameOf(c); }
-  function dcNameHTML(c) { return isProfile(c) ? (dcHandle(c) ? pSpan("handle", c, null, dcHandle(c)) : pSpan("name", c, null, dcPlain(c))) : esc(nameOf(c)); }
+  // a profile's Discord name: its Discord username, or else a name just for Discord, or else its username, or else its name
+  function dcByName(c) { return !appBit(c, "dc", "handle") && !!appBit(c, "dc", "name"); }
+  function dcPlain(c) { return isProfile(c) ? (dcByName(c) ? appBit(c, "dc", "name") : dcHandle(c) || nameOf(c)) : nameOf(c); }
+  function dcNameHTML(c) { return isProfile(c) ? (dcHandle(c) && !dcByName(c) ? pSpan("handle", c, null, dcHandle(c)) : pSpan("name", c, null, dcPlain(c))) : esc(nameOf(c)); }
   // the round picture: a colour with nothing in it (Discord has no initials), a picture, or a profile
   function dcAvatar(c, tag) {
     var h = circle("avatar", c);
@@ -623,11 +627,17 @@
   }
   function dcCard(l) {
     var L = [];
+    if (picUrl(l.thumb)) L.push('<p class="link-thumb"><img src="' + esc(picUrl(l.thumb)) + '" alt=""></p>');
     if (t(l.site)) L.push('<p class="link-desc">' + esc(t(l.site)) + "</p>");
     if (t(l.author)) L.push('<p class="link-desc"><b>' + esc(t(l.author)) + "</b></p>");
-    if (t(l.title)) L.push('<p class="link-title">' + esc(t(l.title)) + "</p>");
+    if (t(l.title)) L.push('<p class="link-title">' + fmt(t(l.title)) + "</p>");
+    if (t(l.caption)) L.push("<p>" + fmt(t(l.caption)) + "</p>");
     if (t(l.desc)) L.push('<p class="link-desc">' + esc(t(l.desc)) + "</p>");
-    if (picUrl(l.img)) L.push('<p class="link-img"><img src="' + esc(picUrl(l.img)) + '" alt="' + esc(t(l.alt)) + '"></p>');
+    if (picUrl(l.img)) L.push('<p class="link-img' + (l.dcVideo ? " video" : "") + '"><img src="' + esc(picUrl(l.img)) + '" alt="' + esc(t(l.alt)) + '"></p>');
+    // a video card's likes, comments and shares
+    var st = [["likes", "heart", "&#9825;"], ["comments", "comment", "&#9993;"], ["shares", "share", "&#10150;"]].filter(function (x) { return t(l[x[0]]); });
+    if (st.length) L.push('<p class="stats">' + st.map(function (x) { return '<span class="ic ic-' + x[1] + '">' + x[2] + "</span> " + esc(t(l[x[0]])) + '<span class="hide"> ' + x[0] + "</span>"; }).join(" ") + "</p>");
+    if (t(l.bottom)) L.push('<p class="bottom">' + fmt(t(l.bottom)) + "</p>");
     return ['<div class="link-card' + (l.siteCls ? " " + l.siteCls : "") + '">'].concat(ind(L, 1), ["</div>"]);
   }
   // the words of a message someone replied to, as Discord shows them in the line above
@@ -714,7 +724,7 @@
       }
       var lbl = hideLabel(dcPlain(c)), cls = "msg in" + (m.dcQuote ? " dc-quote" : ""), pics = shownPhotos(m);
       var words = dcFmt(m.text) + (m.edited ? '<span class="edited"> (edited)</span>' : "");
-      var card = m.link && (t(m.link.site) || t(m.link.author) || t(m.link.title) || t(m.link.desc) || picUrl(m.link.img));
+      var card = m.link && (t(m.link.site) || t(m.link.author) || t(m.link.title) || t(m.link.caption) || t(m.link.desc) || picUrl(m.link.img) || picUrl(m.link.thumb) || t(m.link.bottom));
       // a longer quote: its own box of paragraphs inside the message, with any words before and after it
       var quoted = t(m.dcQuoteText).split(/\n+/).map(t).filter(Boolean), after = t(m.dcAfter);
       // a voice message: short or long (medium has no word), and half or played once it's been listened to
@@ -749,6 +759,7 @@
       else if (t(m.text) || !pics.length && !voice) row.lines.push('<p class="' + cls + '">' + (row.first ? "" : lbl) + words + "</p>");
       if (pics.length) {
         var k = 0, gal = chatGallery("dc", "msg in gallery", lbl, pics).join("\n").replace(/<span class="photo">/g, function (x) { return pics[k++].spoiler ? '<span class="photo dc-spoiler">' : x; });
+        if (m.dcVideo) gal = gal.replace(/<p class="photos( [a-z]+)?">/, '<p class="photos$1 video">');
         row.lines = row.lines.concat(gal.split("\n"));
       }
       if (voice) row.lines.push('<p class="msg in ' + vcls + '">' + (row.first && !t(m.text) && !card && !quoted.length && !pics.length ? "" : lbl) + voice + "</p>");
@@ -761,7 +772,7 @@
       "Message " + (dm ? "@" + (t(b.title) || (dcWith(b) ? dcPlain(dcWith(b)) : "Someone")) : "#" + (t(b.title) || "general")) + "</span></p>");
     var ty = (b.typers || []).map(char).filter(Boolean);
     if (ty.length) L.push('  <p class="dc-typing typing-indicator"><span></span><span></span><span></span>' + (ty.length > 3 ? "Several people are typing..." :
-      ty.map(function (c) { return "<b>" + dcNameHTML(c) + "</b>"; }).reduce(function (s, x, i, a) { return s + (i ? (i === a.length - 1 ? " and " : ", ") : "") + x; }, "") + (ty.length > 1 ? " are typing..." : " is typing...")) + "</p>");
+      ty.map(function (c) { return "<b>" + esc(dcPlain(c)) + "</b>"; }).reduce(function (s, x, i, a) { return s + (i ? (i === a.length - 1 ? " and " : ", ") : "") + x; }, "") + (ty.length > 1 ? " are typing..." : " is typing...")) + "</p>");
     L.push("</div>");
     return L.join("\n");
   }
@@ -1760,9 +1771,14 @@
       h.push('<div class="fb-acct"><p class="hint">Link preview, under the message: ' + btn("link-del:" + bi + ":" + mi, "Remove") + help(K + ".site") + "</p>" +
         field(K + ".siteCls", "Colour down the side", { type: "select", options: [["", "Grey"], ["youtube", "YouTube red"], ["tumblr", "Tumblr navy"], ["ao3", "AO3 red"], ["twitter", "Twitter blue"]] }) +
         field(K + ".site", "", { ph: "The website, like YouTube", wrap: true }) + field(K + ".author", "", { ph: "Who made it (in bold), like Cats on Keyboards", wrap: true }) +
-        field(K + ".title", "", { ph: "The title", wrap: true }) + field(K + ".desc", "", { ph: "A description", wrap: true }) +
-        field(K + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + "</div>");
+        field(K + ".title", "", { ph: "The title, or the account for a video", wrap: true }) + field(K + ".caption", "", { ph: "A video's caption", wrap: true }) + field(K + ".desc", "", { ph: "A description", wrap: true }) +
+        field(K + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) +
+        field(K + ".dcVideo", "It's a video (adds a play button)", { type: "check" }) +
+        field(K + ".thumb", "", { type: "url", ph: "A small picture at the top right (link)", wrap: true }) +
+        '<div class="fb-row">' + field(K + ".likes", "", { ph: "Likes", cls: "fb-time" }) + field(K + ".comments", "", { ph: "Comments", cls: "fb-time" }) + field(K + ".shares", "", { ph: "Shares", cls: "fb-time" }) + "</div>" +
+        field(K + ".bottom", "", { ph: "A line at the bottom, like 🎵 TikTok • a month ago • <<Link>>", wrap: true }) + "</div>");
     }
+    if (shownPhotos(m).length) h.push(field(P + ".dcVideo", "The picture is a still from a video (adds a play button)", { type: "check" }));
     h.push('<div class="fb-row">' + field(P + ".voice", "Voice message length", { ph: "0:15", cls: "fb-time" }) +
       (t(m.voice) ? field(P + ".voiceLen", "", { type: "select", options: [["short", "Short"], ["", "Medium"], ["long", "Long"]] }) +
         field(P + ".voiceHeard", "", { type: "select", options: [["", "Not listened to"], ["half", "Half listened to"], ["played", "Listened to"]] }) : "") + "</div>");
@@ -2717,8 +2733,16 @@
       if (hav && !hp) looks(other, hav);
     }
     var body = is(ks[k], "div.mob-body") ? ks[k++] : null;
-    if (is(ks[k], "p.footer")) { k++; b.bar = "empty"; }
-    if (is(ks[k], "p.dc-typing")) b.typers = Array.prototype.map.call(ks[k++].querySelectorAll(":scope > b"), function (x) { return dcWho(x).id; });
+    if (is(ks[k], "p.footer")) {
+      var mb = ks[k++].querySelector(".msgbar"), mt = mb && mb.textContent.match(/^Message ([#@])(.*)$/); b.bar = "empty";
+      // with no header, the name in the message box is the channel's (or, after an @, the DM's)
+      if (mt && b.chan === "none") { if (mt[1] === "@") b.chan = "dm-none"; if (mt[2] !== "general") b.title = mt[2]; }
+    }
+    // who's typing: their names as typed, matched to a profile's Discord name where there is one
+    if (is(ks[k], "p.dc-typing")) b.typers = Array.prototype.map.call(ks[k++].querySelectorAll(":scope > b"), function (x) {
+      var pc = !x.children.length && S.cast.filter(function (c) { return isProfile(c) && dcPlain(c) === x.textContent; })[0];
+      return (pc || dcWho(x)).id;
+    });
     if (ks[k]) no();
     var m = null;
     function sys(n) {
@@ -2787,7 +2811,7 @@
           var g = galleryBack(p, "dc"); if (g.rest.length) no();
           // pictures straight after the words they were sent with
           var prev = b.msgs.length > start && !m.photos.length && !m.dcReacts && !m.link ? m : msg();
-          prev.photos = g.photos;
+          prev.photos = g.photos; prev.dcVideo = p.querySelector(":scope > p.photos").classList.contains("video");
           Array.prototype.forEach.call(p.querySelectorAll("span.photo"), function (x, i) { if (x.classList.contains("dc-spoiler")) prev.photos[i].spoiler = true; });
           return;
         }
@@ -2837,10 +2861,18 @@
         var l = m.link = { url: "", showUrl: false, site: "", author: "", title: "", desc: "", img: "", alt: "", video: "", imgdesc: "",
           siteCls: ["youtube", "tumblr", "ao3", "twitter"].filter(function (x) { return lc.classList.contains(x); })[0] || "" }, seen = false;
         kids(lc).forEach(function (x) {
-          if (is(x, "p.link-title")) { l.title = x.textContent; seen = true; }
+          if (is(x, "p.link-thumb")) { var th = x.querySelector("img"); if (!th) no(); l.thumb = th.getAttribute("src"); }
+          else if (is(x, "p.link-title")) { l.title = textBack(inl(x)); seen = true; }
+          else if (is(x, "p:not([class])")) l.caption = textBack(inl(x));
+          else if (is(x, "p.stats")) {
+            [["likes", "heart"], ["comments", "comment"], ["shares", "share"]].forEach(function (y) {
+              var ic = x.querySelector(":scope > span.ic-" + y[1]); if (ic && ic.nextSibling && ic.nextSibling.nodeType === 3) l[y[0]] = ic.nextSibling.nodeValue.trim();
+            });
+          }
+          else if (is(x, "p.bottom")) l.bottom = textBack(inl(x));
           else if (is(x, "p.link-desc") && x.querySelector(":scope > b")) l.author = x.textContent;
           else if (is(x, "p.link-desc")) { if (seen) l.desc = x.textContent; else l.site = x.textContent; }
-          else if (is(x, "p.link-img")) { var im = x.querySelector("img"); if (!im) no(); l.img = im.getAttribute("src"); l.alt = im.getAttribute("alt") || ""; }
+          else if (is(x, "p.link-img")) { var im = x.querySelector("img"); if (!im) no(); l.img = im.getAttribute("src"); l.alt = im.getAttribute("alt") || ""; l.dcVideo = x.classList.contains("video"); }
           else no();
         });
       }

@@ -30,15 +30,16 @@
 //          and link cards (link: url, title, img, alt, imgdesc; linkInfo and linkShare for the buttons). The chat can set tick, headPic,
 //          faces (cast names for the header pictures), app (the app screen) and bar.
 //          Discord chats ("dc") can set chan ("hashtag", "locked", "dm" for a DM with their picture, "at-symbol" for one with an @,
-//          "none", or "dm-none"), title, sub (the channel's description), dcStatus ("online", "idle" or "dnd"), dcStart with
+//          "none", or "dm-none"), dmWith (a cast name), title, sub (the channel's description), dcStatus ("online", "idle" or "dnd"), dcStart with
 //          startHandle, startServers, startFaces and startBtnList ({ text, colour: "", "blue" or "red" }; or startBtns, typed with commas) (the start of a DM) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
-//          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
+//          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt; for a video, thumb, caption, dcVideo, likes, comments, shares and bottom), dcVideo (the picture is a video's), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
 //          an optional date), and "dcjoin" is someone joining (by: who joined; the text is the line, with their name in it).
 (function () {
 var CAT1 = "https://images.squidge.org/images/2026/11/16/Cat1.jpg";
 var CAT2 = "https://images.squidge.org/images/2026/11/16/Cat2.jpg";
 var CAT3 = "https://images.squidge.org/images/2026/11/16/Cat3.jpg";
 var CAT4 = "https://images.squidge.org/images/2026/11/16/Cat4.jpg";
+var HOCKEYBLUR = "https://images.squidge.org/images/2026/11/16/HockeyBlur.png";
 var ALT1 = "Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind";
 var ALT2 = "Black and white cat screaming at the camera, on a red patterned rug";
 var ALT3 = "Black and white cat holding out a paw daintily, on a beige and green cat tree. The cat looks to be stepping into the frame from the left";
@@ -287,44 +288,62 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Discord: a server channel",
-    cast: [{ name: "SwankyUsername", colour: "1" }, { name: "BugsPunny", colour: "4" }, { name: "DropSomeKnowledge", colour: "6" },
-      { name: "Shane", profile: "shane" }, { name: "samthecat", colour: "6", pic: CAT2, alt: "Profile picture of samthecat, a black and white cat screaming at the camera" }],
-    chat: { type: "dc", title: "general", sub: "for general conversation (keep it clean!)", typers: ["SwankyUsername", "DropSomeKnowledge"] },
+    cast: [{ name: "haydenpike", colour: "4" }, { name: "jackiepike", colour: "8", pic: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Profile picture of jackiepike, a hockey goal" },
+      { name: "RideBot", colour: "7" }, { name: "Ilya", profile: "ilya" }, { name: "Luca", profile: "luca" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
+    chat: { type: "dc", title: "thanksgiving-rides", sub: "who's driving who to the cottage", typers: ["Ilya", "haydenpike"] },
     msgs: [
-      ["SwankyUsername", "Robots will take over the **world**.", { time: "10/01/2022" }],
-      ["SwankyUsername", "You *will* see."],
-      ["SwankyUsername", "ok that was dramatic of me", { edited: true }],
-      ["sys", "October 2, 2022"],
-      ["dcjoin", "Welcome, BugsPunny. We hope you brought pizza.", { by: "BugsPunny", time: "Yesterday at 6:12 AM" }],
-      ["BugsPunny", "beep boop. ALL HAIL OUR ROBOT OVERLORDS", { time: "Yesterday at 6:12 AM", bot: true }],
-      ["DropSomeKnowledge", "Fine, we will see.", { time: "Yesterday at 9:40 AM", reply: 0, dcReacts: [{ emoji: "😡", count: "12" }, { emoji: "😂", count: "14", me: true }] }],
-      ["DropSomeKnowledge", "also the robot is ||my cat on the keyboard||, you know", { time: "Yesterday at 9:41 AM" }],
-      ["DropSomeKnowledge", "", { photos: [{ url: CAT2, alt: ALT2, spoiler: true }] }],
-      ["dcnew", "October 3, 2022"],
-      ["SwankyUsername", "hey <@DropSomeKnowledge> your cat is a genius", { time: "Today at 9:02 AM" }],
-      ["DropSomeKnowledge", "this is the best thing I've ever watched <<https://youtube.com/watch?v=robots>>", { time: "Today at 9:10 AM",
-        link: { siteCls: "youtube", site: "YouTube", author: "Cats on Keyboards", title: "10 Hours of Cats Pressing Buttons" } }],
-      ["SwankyUsername", "ok this bit got me", { time: "Today at 9:12 AM",
-        dcQuoteText: "Shane looked up from his menu and caught Ilya watching him.\n\"What?\" Ilya said. \"Nothing,\" Shane said, far too quickly.", dcAfter: "I'm not crying you're crying" }],
-      ["SwankyUsername", "`print(\"you need to go outside\")`"],
-      ["DropSomeKnowledge", "", { time: "Today at 9:13 AM", voice: "0:15", voiceHeard: "half" }],
-      ["DropSomeKnowledge", "sorry, the cat sat on it"],
-      ["SwankyUsername", "chapter 12 though", { time: "Today at 9:14 AM", fwd: true, fwdFrom: "📚 Fic Rec Corner • 06:33",
-        dcQuoteText: "Ilya laughed into his coffee.\n\"You are ridiculous,\" he said, and Shane decided that was a yes.", dcAfter: "I need a minute",
-        dcReacts: [{ emoji: "😂", count: "3", me: true }] }],
-      ["Shane", "some of us have practice at 10. please stop pinging the whole server", { time: "Today at 9:15 AM" }],
-      ["samthecat", "not me, I'm a cat", { time: "Today at 9:16 AM" }]
+      ["haydenpike", "ok who's driving up to the cottage on saturday", { time: "10/05/2026" }],
+      ["haydenpike", "I've got the minivan, so I can take **four**.", { time: "10/05/2026" }],
+      ["haydenpike", "Jackie says I can only take *three*, because of the car seats."],
+      ["haydenpike", "fine. three", { time: "10/05/2026", edited: true }],
+      ["sys", "October 6, 2026"],
+      ["dcjoin", "Welcome, jackiepike. We hope you brought pie.", { by: "jackiepike", time: "Yesterday at 8:02 AM" }],
+      ["RideBot", "🚗 Ride sign-ups are open! Drivers, react with 🚗. Need a seat? React with 🙋.", { time: "Yesterday at 8:03 AM", bot: true }],
+      ["Ilya", "I will drive. is only two hours if you drive like me", { time: "Yesterday at 9:40 AM", reply: 2, dcReacts: [{ emoji: "🚗", count: "3" }, { emoji: "😬", count: "6", me: true }] }],
+      ["haydenpike", "also I got Shane a present. it's ||a secret, shane||", { time: "Yesterday at 9:41 AM" }],
+      ["Luca", "the cats are coming. this is how they feel about car rides", { time: "Yesterday at 9:42 AM", photos: [{ url: CAT2, alt: ALT2, spoiler: true }] }],
+      ["dcnew", ""],
+      ["haydenpike", "hey <@lucaaa> the cats ride with you. directions are in <#cottage-info>", { time: "Yesterday at 11:15 PM" }],
+      ["Ilya", "<@!shanehollander> tell Hayden I am excellent driver", { time: "Yesterday at 11:20 PM" }],
+      ["haydenpike", "<@&drivers> we leave from mine at 9, don't be late", { time: "Yesterday at 11:21 PM" }],
+      ["dcnew", "October 7, 2026"],
+      ["Luca", "packing is going well", { time: "Today at 9:02 AM", photos: [{ url: CAT4, alt: "Black and white cat sitting in an opened red suitcase, on a red patterned rug" }] }],
+      ["Luca", "she's practising her wave for the car window", { time: "Today at 9:03 AM", dcVideo: true,
+        photos: [{ url: CAT3, alt: "Video: a black and white cat holding out a paw daintily, on a beige and green cat tree", land: true }] }],
+      ["Rose", "made us a playlist for the drive <<https://youtube.com/playlist?list=cottage>>", { time: "Today at 9:10 AM",
+        link: { siteCls: "youtube", site: "YouTube", author: "Rose Landry", title: "Songs to Survive Ilya's Driving" } }],
+      ["haydenpike", "this is going to be us on saturday <<https://tiktok.com/@hockeyroadtrips>>", { time: "Today at 9:11 AM",
+        link: { title: "Hockey Road Trips (<<@hockeyroadtrips>>)", caption: "rookies vs the team minivan 🚐 #nhl #roadtrip #thanksgiving", img: HOCKEYBLUR,
+          alt: "Video: a blurred photo of a hockey game", dcVideo: true, likes: "4.18K", comments: "19", shares: "217", bottom: "🎵 TikTok • a month ago • <<Link>>" } }],
+      ["haydenpike", "Yuna's rules for saturday:", { time: "Today at 9:12 AM",
+        dcQuoteText: "Be at the cottage by 4pm.\nNo hockey talk at the dinner table. I mean it, Shane.", dcAfter: "she means it" }],
+      ["haydenpike", "`if driver == \"Ilya\": walk()`"],
+      ["Ilya", "", { time: "Today at 9:13 AM", voice: "0:15", voiceHeard: "half" }],
+      ["Ilya", "is me singing to Rose's playlist. you are welcome"],
+      ["haydenpike", "Reminder for Saturday:", { time: "Today at 9:14 AM", fwd: true, fwdFrom: "🏒 Metros Families • 06:33",
+        dcQuoteText: "Parking is on the lawn.\nNOT in my flower beds.", dcAfter: "See you all soon! 🦃", dcReacts: [{ emoji: "😂", count: "3", me: true }] }],
+      ["Shane", "I'm driving myself. nobody is getting in a car with Ilya", { time: "Today at 9:15 AM" }],
+      ["jackiepike", "I made three pies. who has room in their car", { time: "Today at 9:16 AM" }]
     ]
   },
   {
     label: "Discord: a DM",
-    cast: [{ name: "SwankyUsername", colour: "1" }, { name: "DropSomeKnowledge", colour: "6" }],
-    chat: { type: "dc", chan: "dm", dcStatus: "dnd", pov: "SwankyUsername", dcStart: true, startServers: "3 Mutual Servers", startFaces: "🐱🤖🏒", startBtns: "Remove Friend, Block" },
+    cast: [{ name: "haydenpike", colour: "4" }, { name: "Ilya", profile: "ilya" }],
+    chat: { type: "dc", chan: "dm", dcStatus: "online", title: "irozanov", pov: "haydenpike", dmWith: "Ilya", dcTags: false,
+      dcStart: true, startServers: "2 Mutual Servers", startFaces: "❤️🏒", startBtns: "Remove Friend, Block" },
     msgs: [
-      ["sys", "1 February 2023"],
-      ["SwankyUsername", "did shane hollander just tell us off", { time: "Today at 9:20 AM" }],
-      ["DropSomeKnowledge", "yes and I've never been happier", { time: "Today at 9:21 AM" }],
-      ["DropSomeKnowledge", "framing it"]
+      ["sys", "October 5, 2026"],
+      ["haydenpike", "ok I need your help and you can't tell Shane", { time: "Today at 2:14 PM" }],
+      ["Ilya", "I am very good at secrets", { time: "Today at 2:15 PM" }],
+      ["haydenpike", "does he already have a Vitamix", { time: "Today at 2:15 PM" }],
+      ["haydenpike", "the smoothie maker. the really expensive one"],
+      ["Ilya", "no. he has NutriBullet. is small and very loud", { time: "Today at 2:17 PM" }],
+      ["Ilya", "", { voice: "0:07", voiceLen: "short", voiceHeard: "played" }],
+      ["Ilya", "this is it at 6am. every day."],
+      ["haydenpike", "this one? <<https://vitamix.com/ascent>>", { time: "Today at 2:18 PM", link: { site: "Vitamix", title: "Ascent Series Smart Blender" } }],
+      ["Ilya", "yes. he will cry. then he will make smoothie for every person at dinner", { time: "Today at 2:19 PM", reply: 8, dcReacts: [{ emoji: "😂", count: "1", me: true }] }],
+      ["haydenpike", "ok ordered. it's getting delivered to yours", { time: "Today at 2:20 PM", edited: true }],
+      ["Ilya", "I will hide it in ||my hockey bag||. he never looks in there", { time: "Today at 2:21 PM" }]
     ]
   },
   {
