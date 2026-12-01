@@ -693,7 +693,7 @@
         // a forwarded message: its own box, with Forwarded at the top and where it came from at the bottom
         var F = [];
         if (!row.first) F.push(lbl.replace('<span class="hide">', '<p class="hide">').replace(":</em> </span>", ":</em></p>"));
-        F.push('<p class="top"><span class="ic ic-forward">&#8618;</span> Forwarded</p>');
+        F.push('<p class="fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>');
         if (t(m.text)) F.push("<p>" + words + "</p>");
         if (quoted.length) F = F.concat(['<div class="dc-quote">'], ind(quoted.map(function (x) { return "<p>" + dcFmt(x) + "</p>"; }), 1), ["</div>"]);
         if (quoted.length && after) F.push("<p>" + dcFmt(after) + "</p>");
@@ -2726,7 +2726,7 @@
         if (is(p, "div.msg.in.dc-fwd")) {
           var fk = kids(p); msg(); m.fwd = true;
           if (is(fk[0], "p.hide")) fk.shift();
-          if (!is(fk.shift(), "p.top")) no();
+          if (!is(fk.shift(), "p.fwd")) no();
           if (is(fk[fk.length - 1], "p.bottom")) m.fwdFrom = fk.pop().textContent;
           if (is(fk[0], "p:not([class])")) msgWords(fk.shift());
           if (is(fk[0], "div.dc-quote")) {
@@ -3446,6 +3446,8 @@
       });
       // the name in a Discord reply line was a plain b: now it's a who, like the name line, so a profile's colour reaches it
       if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("p.reply > b:not(.who)")).forEach(function (x) { x.classList.add("who"); hit = true; });
+      // the Forwarded line in a Discord forward was p.top: now it's p.fwd, like every chat's
+      if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.dc-fwd > p.top")).forEach(function (x) { x.className = "fwd"; hit = true; });
       // old WhatsApp typing dots were a div with p's (and a name line in a group); now they're one p like every other app
       [c].concat(Array.prototype.slice.call(c.querySelectorAll("div.msg.typing-indicator"))).forEach(function (d) {
         if (!d.matches("div.msg.typing-indicator") || !d.parentNode) return;
