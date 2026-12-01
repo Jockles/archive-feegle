@@ -43,7 +43,7 @@
     </div>
 
     <div class="row">
-      <p class="reply"><span class="avatar colour1"></span><span class="hide">Replying to </span><b class="colour1">SwankyUsername</b><span class="hide">:</span></p>
+      <p class="reply"><span class="avatar colour1"></span><span class="hide">Replying to </span><b class="who colour1">SwankyUsername</b><span class="hide">:</span></p>
       <p class="quote">Robots will take over the world.</p>
       <p class="avatar colour6"></p>
       <p class="who colour6">DropSomeKnowledge<span class="hide"> (</span><span class="time">Yesterday at 9:40 AM</span><span class="hide">):</span></p>
@@ -176,7 +176,7 @@
     &lt;/div&gt;
 
     &lt;div class="row"&gt;
-      &lt;p class="reply"&gt;&lt;span class="avatar colour1"&gt;&lt;/span&gt;&lt;span class="hide"&gt;Replying to &lt;/span&gt;&lt;b class="colour1"&gt;SwankyUsername&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="reply"&gt;&lt;span class="avatar colour1"&gt;&lt;/span&gt;&lt;span class="hide"&gt;Replying to &lt;/span&gt;&lt;b class="who colour1"&gt;SwankyUsername&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
       &lt;p class="quote"&gt;Robots will take over the world.&lt;/p&gt;
       &lt;p class="avatar colour6"&gt;&lt;/p&gt;
       &lt;p class="who colour6"&gt;DropSomeKnowledge&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 9:40 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
@@ -512,7 +512,7 @@
 <div class="mob dc">
   <div class="mob-body">
     <div class="row">
-      <p class="reply"><span class="avatar colour1"></span><span class="hide">Replying to </span><b class="colour1">SwankyUsername</b><span class="hide">:</span></p>
+      <p class="reply"><span class="avatar colour1"></span><span class="hide">Replying to </span><b class="who colour1">SwankyUsername</b><span class="hide">:</span></p>
       <p class="quote">Robots will take over the world.</p>
       <p class="avatar colour6"></p>
       <p class="who colour6">DropSomeKnowledge<span class="hide"> (</span><span class="time">Yesterday at 9:40 AM</span><span class="hide">):</span></p>
@@ -523,7 +523,7 @@
 </div>
 
 <pre><code>&lt;div class="row"&gt;
-  &lt;p class="reply"&gt;&lt;span class="avatar colour1"&gt;&lt;/span&gt;&lt;span class="hide"&gt;Replying to &lt;/span&gt;&lt;b class="colour1"&gt;SwankyUsername&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="reply"&gt;&lt;span class="avatar colour1"&gt;&lt;/span&gt;&lt;span class="hide"&gt;Replying to &lt;/span&gt;&lt;b class="who colour1"&gt;SwankyUsername&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
   &lt;p class="quote"&gt;Robots will take over the world.&lt;/p&gt;
   &lt;p class="avatar colour6"&gt;&lt;/p&gt;
   &lt;p class="who colour6"&gt;DropSomeKnowledge&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 9:40 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
@@ -536,7 +536,7 @@
 <details>
 <summary>Options: matching the little picture</summary>
 
-<p>Give the name in it the same look as the original sender's, so the tiny profile picture matches: the same colour class, the same <code>avatar</code> span with their uploaded picture in it, or, if they have a profile, the same <code>avatar</code> span and profile name.</p>
+<p>The name in the reply line is a <code>&lt;b&gt;</code> with <code>who</code> on it, like the name line of a message. Give it the same look as the original sender's, so the tiny picture and the name match: the same colour class (<code>&lt;b class=&quot;who colour1&quot;&gt;</code>), or, if they have a profile, their profile on both (<code>&lt;b class=&quot;who pfp-shane&quot;&gt;</code> with the handle span inside, and the same <code>avatar</code> span with their picture).</p>
 
 </details>
 
@@ -971,7 +971,7 @@
       <p class="msg in">does anyone have a spare skate key</p>
     </div>
     <div class="row">
-      <p class="reply"><span class="avatar"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/16/Cat2.jpg" alt="Profile picture of samthecat, a black and white cat screaming at the camera"></span></span><span class="hide">Replying to </span><b class="colour6">samthecat</b><span class="hide">:</span></p>
+      <p class="reply"><span class="avatar"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/16/Cat2.jpg" alt="Profile picture of samthecat, a black and white cat screaming at the camera"></span></span><span class="hide">Replying to </span><b class="who colour6">samthecat</b><span class="hide">:</span></p>
       <p class="quote">does anyone have a spare skate key</p>
       <p class="avatar">
         <span class="pfp">
@@ -992,7 +992,7 @@
   &lt;p class="msg in"&gt;does anyone have a spare skate key&lt;/p&gt;
 &lt;/div&gt;
 &lt;div class="row"&gt;
-  &lt;p class="reply"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat2.jpg" alt="Profile picture of samthecat, a black and white cat screaming at the camera"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;Replying to &lt;/span&gt;&lt;b class="colour6"&gt;samthecat&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="reply"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat2.jpg" alt="Profile picture of samthecat, a black and white cat screaming at the camera"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;Replying to &lt;/span&gt;&lt;b class="who colour6"&gt;samthecat&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
   &lt;p class="quote"&gt;does anyone have a spare skate key&lt;/p&gt;
   &lt;p class="avatar"&gt;
     &lt;span class="pfp"&gt;
