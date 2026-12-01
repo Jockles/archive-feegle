@@ -82,8 +82,6 @@
       </div>
     </div>
 
-    <p class="mob-sys dc-new"><span class="dc-new-tag">New</span></p>
-
     <div class="row">
       <p class="avatar colour4">HP</p>
       <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Yesterday at 11:15 PM</span><span class="hide">):</span></p>
@@ -349,8 +347,6 @@
         &lt;/p&gt;
       &lt;/div&gt;
     &lt;/div&gt;
-
-    &lt;p class="mob-sys dc-new"&gt;&lt;span class="dc-new-tag"&gt;New&lt;/span&gt;&lt;/p&gt;
 
     &lt;div class="row"&gt;
       &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
@@ -1435,22 +1431,7 @@
 <details>
 <summary>Options: a NEW line</summary>
 
-<p>To split old messages from new ones, add a red line with a NEW tag:</p>
-
-<div class="mob dc">
-  <div class="mob-body">
-    <p class="mob-sys dc-new"><span class="dc-new-tag">New</span></p>
-  </div>
-</div>
-
-<pre><code>&lt;p class="mob-sys dc-new"&gt;&lt;span class="dc-new-tag"&gt;New&lt;/span&gt;&lt;/p&gt;</code></pre>
-
-</details>
-
-<details>
-<summary>Options: a date and a NEW line together</summary>
-
-<p>If the date has changed and there are new messages, you can use both in one line:</p>
+<p>To split old messages from new ones, add a red line with a NEW tag. There's only ever one in a chat, where the new messages start. In the server channel at the top of the chapter it sits on a date line:</p>
 
 <div class="mob dc">
   <div class="mob-body">
@@ -1459,6 +1440,10 @@
 </div>
 
 <pre><code>&lt;p class="mob-sys dc-new"&gt;&lt;span&gt;October 7, 2026&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="dc-new-tag"&gt;New&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<p>If the date hasn't changed, leave out the date and the dash:</p>
+
+<pre><code>&lt;p class="mob-sys dc-new"&gt;&lt;span class="dc-new-tag"&gt;New&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 </details>
 
