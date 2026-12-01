@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 19: Discord CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=2daad888" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=35908df8" id="creator-style">
 </head>
 <body>
 <header>
@@ -460,11 +460,11 @@
 
 #workskin .dc .dc-spoiler-text:active {
   color: rgb(46, 51, 56);
-  background-color: rgb(229, 229, 229);
+  background-color: transparent;
   transition: all 0s;
 }</code></pre>
 
-<p>The spoiler text starts the same colour as its background, so you can't read it. Clicking it turns the text dark and readable, and it stays that way.</p>
+<p>The spoiler text starts the same colour as its background, so you can't read it. Clicking it turns the text dark and readable, takes the box away, and it stays that way.</p>
 
 <details>
 <summary>How it works: the 68-year trick</summary>
@@ -593,9 +593,10 @@
 
 #workskin .dc .dc-spoiler:active &gt; img { opacity: 1; z-index: 10; transition: all 0s; }
 
-#workskin .dc .dc-spoiler:active::before { opacity: 0; transition: all 0s; }</code></pre>
+#workskin .dc .dc-spoiler:active::before { opacity: 0; transition: all 0s; }
+#workskin .dc .dc-spoiler:active { background-color: transparent; transition: all 0s; }</code></pre>
 
-<p>Spoiler pictures work the same way: the picture starts see-through (<code>opacity: 0</code>) over a grey box with "SPOILER" on it, and clicking it shows the picture and hides the label, both for good. (I've cut the middle of the SPOILER label rule here - it's just its size, colours, and centring.)</p>
+<p>Spoiler pictures work the same way: the picture starts see-through (<code>opacity: 0</code>) over a grey box with "SPOILER" on it, and clicking it shows the picture and hides the label and the grey box, all for good. (I've cut the middle of the SPOILER label rule here - it's just its size, colours, and centring.)</p>
 
 <h4 id="s19-5-2">19.5.2 Links</h4>
 
