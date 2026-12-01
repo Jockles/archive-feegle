@@ -243,6 +243,10 @@
   background-color: rgb(227, 229, 232);
 }
 
+/* a coloured button: blue or red, grey with no word */
+#workskin .dc .dc-start .btn.blue { color: rgb(255, 255, 255); background-color: rgb(88, 101, 242); }
+#workskin .dc .dc-start .btn.red { color: rgb(255, 255, 255); background-color: rgb(218, 55, 60); }
+
 /* a picture in a message (see CHAT PHOTOS in the Core part) */
 #workskin .dc .photos { max-width: 360px; border-radius: 0.188rem; }
 
@@ -856,7 +860,7 @@
 
 #workskin .dc.theme-dark .face { border-color: rgb(54, 57, 63); }
 
-#workskin .dc.theme-dark .dc-start .btn { color: rgb(255, 255, 255); background-color: rgb(79, 84, 92); }
+#workskin .dc.theme-dark .dc-start .btn:not(.blue):not(.red) { color: rgb(255, 255, 255); background-color: rgb(79, 84, 92); }
 
 #workskin .dc.theme-dark .dc-quote { color: rgb(181, 186, 193); }
 
