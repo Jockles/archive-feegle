@@ -649,20 +649,43 @@
   var b0 = null; // the Discord chat being made, for the join lines
   function dcTitle(b) {
     if (t(b.title)) return esc(t(b.title));
-    if (b.chan !== "at-symbol") return "general";
+    if (!dcDm(b)) return "general";
     var o = dcWith(b); return o ? dcNameHTML(o) : "Someone";
+  }
+  // a DM: with the person's picture at the top, an @, or no header at all
+  function dcDm(b) { return b.chan === "dm" || b.chan === "at-symbol" || b.chan === "dm-none"; }
+  // the little picture at the top of a DM, with a dot for online, idle or do not disturb
+  function dcHeadPic(b) {
+    var c = dcWith(b), st = /^(online|idle|dnd)$/.test(b.dcStatus) ? " " + b.dcStatus : "";
+    return c ? dcAvatar(c).replace('class="avatar', 'class="avatar' + st) : '<span class="avatar' + st + '"></span>';
   }
   // who a DM is with: whoever was picked, or else the first person in it who isn't the point-of-view character
   function dcWith(b) { return char(b.dmWith) || others(b)[0]; }
+  // the start of a DM: the other person's picture, name and username, then the mutual servers and the buttons
+  function dcStartHandle(b, c) { return t(b.startHandle) || (isProfile(c) ? dcHandle(c) : nameOf(c).toLowerCase().replace(/\s+/g, "")); }
+  function dcStart(b) {
+    var c = dcWith(b); if (!c) return [];
+    var nm = isProfile(c) ? appBit(c, "dc", "name") || nameOf(c) : nameOf(c);
+    var L = ['<div class="dc-start">', "  " + dcAvatar(c, "p"),
+      "  " + (isProfile(c) ? '<p class="who pfp-' + slugOf(c) + '">' + pSpan("name", c, null, nm) + "</p>" : '<p class="who ' + colourClass(c) + '">' + esc(nm) + "</p>"),
+      "  " + (isProfile(c) ? '<p class="handle pfp-' + slugOf(c) + '"><span class="hide">' + esc(dcStartHandle(b, c)) + "</span></p>" : '<p class="handle">' + esc(dcStartHandle(b, c)) + "</p>"),
+      "  <p>This is the beginning of your direct message history with <b>" + esc(nm) + "</b>.</p>"];
+    var faces = emojis(b.startFaces), btns = t(b.startBtns).split(/\s*,\s*/).filter(Boolean), sv = t(b.startServers);
+    if (faces.length || sv || btns.length) L.push('  <p class="servers">' + (faces.length ? '<span class="faces">' + faces.map(function (f) { return '<span class="face">' + esc(f) + "</span>"; }).join("") + "</span>" : "") +
+      esc(sv) + (sv && btns.length ? '<span class="dot"> • </span>' : "") + btns.map(function (x) { return '<span class="btn">' + esc(x) + "</span>"; }).join("") + "</p>");
+    L.push("</div>");
+    return L;
+  }
   function dcHTML(b) {
     b0 = b;
-    var dm = b.chan === "at-symbol", L = ['<div class="' + containerClass(b, "dc") + '">'];
-    if (b.chan !== "none") L.push('  <p class="mob-header ' + b.chan + '"><span class="hide">' + (dm ? "@" : "#") + ' </span><span class="chat-name">' + dcTitle(b) + "</span>" +
+    var dm = dcDm(b), L = ['<div class="' + containerClass(b, "dc") + '">'];
+    if (b.chan !== "none" && b.chan !== "dm-none") L.push('  <p class="mob-header' + (b.chan === "dm" ? '">' + dcHeadPic(b) : " " + b.chan + '">') + '<span class="hide">' + (dm ? "@" : "#") + ' </span><span class="chat-name">' + dcTitle(b) + "</span>" +
       (!dm && t(b.sub) ? '<span class="hide"> - </span><span>' + esc(t(b.sub)) + "</span>" : "") + "</p>");
     // a blank line between the rows and the lines between them, to make the code easier to read
     var body = [], row = null;
     function add(lines) { body = body.concat(body.length ? [""] : [], lines); }
     function close() { if (row) add(['<div class="row">'].concat(ind(row.lines, 1), ["</div>"])); row = null; }
+    if (dm && b.dcStart) add(dcStart(b));
     b.msgs.forEach(function (m) {
       if (m.from === "sys" || m.from === "dcnew" || m.from === "dcjoin") { close(); add([dcSys(m)]); return; }
       var c = char(m.from); if (!c) return;
@@ -1394,7 +1417,8 @@
     "blocks.N.msgs.N.missed": "A red icon and 'Missed voice call' or 'Missed video call', with 'Tap to call back' instead of how long it lasted.",
     "blocks.N.msgs.N.callLen": "How long the call lasted, like '44 secs', '1 min' or '1 hr'.",
     // Discord (helpKind "dc"; anything not here uses the chat help)
-    "blocks.N.chan:dc": "A server channel has a # before its name, and a locked one has a padlock. A DM has an @ and the other person's name. 'No header' leaves the top off, for a few messages on their own.",
+    "blocks.N.chan:dc": "A server channel has a # before its name, and a locked one has a padlock. A DM has the other person's name, with their little picture or an @. 'No header' leaves the top off, for a few messages on their own.",
+    "blocks.N.dcStatus": "The dot on the corner of their picture. Offline is a grey ring.",
     "blocks.N.title:dc": "The channel's name, like 'general'. In a DM, leave it empty to use the other person's name.",
     "blocks.N.sub:dc": "The channel's description, after its name at the top. Leave it empty for none.",
     "blocks.N.bar:dc": "The 'Message #general' box at the bottom. It says the channel's name, or the other person's in a DM.",
@@ -1403,6 +1427,7 @@
     "blocks.N.msgs.N.from:dcnew": "A red line with NEW on it, to show where the new messages start. Type a date in the box to put it on the same line, or leave it empty.",
     "blocks.N.msgs.N.from:dcjoin": "Discord's line when someone joins the server, like 'Welcome, BugsPunny. We hope you brought pizza.' Pick who joined, then type the line with their name in it, and the name is coloured for you. The last box is the time.",
     "blocks.N.msgs.N.dcfmt:dc": "Discord's own marks work in the message too: **bold**, *italics*, ||spoiler|| (hidden until clicked), `code`, and &lt;@name&gt; for an @mention. &lt;@!name&gt; is a mention of the point-of-view character, which lights the message up in gold, &lt;@&amp;name&gt; mentions a role, and &lt;#name&gt; links a channel.",
+    "blocks.N.dcStart:dc": "What Discord shows at the very top of a DM: the other person's picture, name and username, 'This is the beginning of your direct message history', then the servers you share and the buttons. Their picture, name and colour come from the cast. It usually comes before a date line.",
     "blocks.N.msgs.N.voice:dc": "Makes it a voice message, with a play button and sound bars. Type how long it is, like '0:15'. Any words in the message go above it. The two choices set how long the sound bars are, and how much of it has been listened to.",
     "blocks.N.msgs.N.fwd:dc": "Puts the whole message in a forwarded box, with 'Forwarded' at the top: its words, quote, pictures, link preview or voice message all go inside.",
     "blocks.N.msgs.N.fwdFrom:dc": "The small line at the bottom of a forwarded message: where it came from and when. Start with an emoji for the server's picture, like '📚 Fic Rec Corner • 06:33'. The > after it is added for you. Leave it empty for none.",
@@ -1985,15 +2010,24 @@
   }
   // Discord: the channel at the top, how the chat looks, then (after the messages) the message box and who's typing
   function dcSettings(b, i) {
-    var P = "blocks." + i, h = [], dm = b.chan === "at-symbol";
+    var P = "blocks." + i, h = [], dm = dcDm(b), head = b.chan !== "none" && b.chan !== "dm-none";
     h.push("<details" + (b.open ? " open" : "") + ' data-open="' + P + '.open"><summary>Chat settings</summary>');
     h.push('<div class="fb-grid">');
-    h.push("<div>" + field(P + ".chan", "Channel", { type: "select", re: true, options: [["hashtag", "# A server channel"], ["locked", "A locked channel"], ["at-symbol", "@ A DM"], ["none", "No header"]] }) + "</div>");
-    if (b.chan !== "none") h.push("<div>" + field(P + ".title", dm ? "Name at the top" : "Channel name", { ph: dm ? "The other person's username" : "general" }) + "</div>");
+    h.push("<div>" + field(P + ".chan", "Channel", { type: "select", re: true, options: [["hashtag", "# A server channel"], ["locked", "A locked channel"], ["dm", "A DM, with their picture"], ["at-symbol", "@ A DM, with an @"], ["none", "No header"], ["dm-none", "A DM with no header"]] }) + "</div>");
+    if (head) h.push("<div>" + field(P + ".title", dm ? "Name at the top" : "Channel name", { ph: dm ? "The other person's username" : "general" }) + "</div>");
     h.push("</div>");
-    if (b.chan !== "none" && !dm) h.push(field(P + ".sub", "What the channel is for", { ph: "for general conversation (keep it clean!)" }));
+    if (b.chan === "dm") h.push(field(P + ".dcStatus", "Their status", { type: "select", options: [["", "Offline"], ["online", "Online"], ["idle", "Idle"], ["dnd", "Do not disturb"]] }));
+    if (head && !dm) h.push(field(P + ".sub", "What the channel is for", { ph: "for general conversation (keep it clean!)" }));
     if (dm) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose screen is it?", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
       field(P + ".dmWith", "Who is the DM with?", { type: "select", re: true, options: [["", "The other person in the chat"]].concat(castOptions()) }) + "</div></div>");
+    if (dm) h.push(field(P + ".dcStart", "The start of the DM (their picture, name and mutual servers)", { type: "check", re: true }));
+    if (dm && b.dcStart) {
+      var sc = dcWith(b);
+      h.push('<div class="fb-acct"><div class="fb-grid"><div>' + field(P + ".startHandle", "Their username", { ph: sc ? dcStartHandle(Object.assign({}, b, { startHandle: "" }), sc) : "" }) + "</div><div>" +
+        field(P + ".startServers", "Mutual servers", { ph: "3 Mutual Servers" }) + "</div></div>" +
+        '<div class="fb-grid"><div>' + field(P + ".startFaces", "The servers' pictures (emojis)", { ph: "🐱🤖🏒" }) + "</div><div>" +
+        field(P + ".startBtns", "Buttons, with commas between", { ph: "Remove Friend, Block" }) + "</div></div></div>");
+    }
     h.push('<div class="fb-grid">');
     h.push("<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>");
     h.push("<div>" + field(P + ".scroll", "Long chats", { type: "select", options: [["", "Scroll inside the window"], ["no-scroll", "Show it all"]] }) + "</div>");
@@ -2661,13 +2695,17 @@
     var ks = kids(el), k = 0;
     if (is(ks[k], "p.mob-header")) {
       var hd = ks[k++], ch = ["hashtag", "locked", "at-symbol"].filter(function (x) { return hd.classList.contains(x); })[0];
+      var hk = kids(hd), hav = is(hk[0], "span.avatar") ? hk.shift() : null;
+      if (hav) { if (ch) no(); ch = "dm"; b.dcStatus = ["online", "idle", "dnd"].filter(function (x) { return hav.classList.contains(x); })[0] || ""; }
       if (!ch) no();
-      var hk = kids(hd); if (!is(hk[1], "span.chat-name")) no();
+      if (!is(hk[1], "span.chat-name")) no();
       b.chan = ch;
       b.title = hk[1].querySelector(".handle, .name") ? "" : hk[1].textContent;
       if (hk[3]) b.sub = hk[3].textContent;
       // in a DM, the name at the top is the other person: whose screen it is comes from that, once the messages are in
-      var other = ch === "at-symbol" && hk[1].querySelector(".handle, .name") ? dcWho(hk[1]) : null;
+      var hp = hav && hav.querySelector("span.pfp[class*=pfp-]");
+      var other = hp ? personBySlug(hp.className.match(/pfp-([a-z0-9-]+)/)[1]) : (hav || hk[1].querySelector(".handle, .name")) ? dcWho(hk[1]) : null;
+      if (hav && !hp) looks(other, hav);
     }
     var body = is(ks[k], "div.mob-body") ? ks[k++] : null;
     if (is(ks[k], "p.footer")) { k++; b.bar = "empty"; }
@@ -2687,7 +2725,24 @@
       }
       b.msgs.push(m = newMsg("sys", textBack(inl(n))));
     }
-    (body ? kids(body) : []).forEach(function (n) {
+    var bk = body ? kids(body) : [];
+    if (is(bk[0], "div.dc-start")) {
+      var sk = kids(bk.shift()), sav = sk[0], swho = sk[1], shd = sk[2], sp = sk[3], ssv = sk[4];
+      if (!is(sav, "p.avatar") || !is(swho, "p.who") || !is(shd, "p.handle") || !is(sp, "p:not([class])") || sk.length > 5 || ssv && !is(ssv, "p.servers")) no();
+      var sc = dcWho(swho); looks(sc, sav);
+      if (b.chan === "none") b.chan = "dm-none";
+      dcDm(b) || no();
+      b.dcStart = true; b.dmWith = sc.id; other = sc;
+      var shv = shd.querySelector(".hide"), sh = (shv || shd).textContent;
+      b.startHandle = sh === dcStartHandle({}, sc) ? "" : sh;
+      if (ssv) {
+        var fs = ssv.querySelector(":scope > span.faces");
+        b.startFaces = fs ? Array.prototype.map.call(fs.children, function (x) { return x.textContent; }).join("") : "";
+        b.startBtns = Array.prototype.map.call(ssv.querySelectorAll(":scope > span.btn"), function (x) { return x.textContent; }).join(", ");
+        b.startServers = Array.prototype.filter.call(ssv.childNodes, function (x) { return x.nodeType === 3; }).map(function (x) { return x.nodeValue; }).join("").trim();
+      }
+    }
+    bk.forEach(function (n) {
       if (is(n, "p.mob-sys")) { sys(n); return; }
       if (!is(n, "div.row")) no();
       var rk = kids(n), quote = null;
@@ -2784,7 +2839,7 @@
         else { b.msgs[start].dcReplyWho = quote.who.id; b.msgs[start].dcReplyText = quote.text; }
       }
     });
-    if (b.chan === "at-symbol") {
+    if (dcDm(b)) {
       var title = b.title, me = b.msgs.filter(function (x) { var c = char(x.from); return c && (other ? c !== other : dcPlain(c) !== title); })[0];
       b.pov = me ? me.from : "";
       if (other) b.dmWith = other.id;
