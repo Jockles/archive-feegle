@@ -116,8 +116,8 @@
         </table>
         <div class="tut-lab"><label for="dccol">Different name colour on Discord</label> <span class="tut-help" tabindex="0"><span>Tick the box, then pick the colour.</span></span></div>
         <div class="row"><input type="checkbox" id="dccolon"> <input type="color" id="dccol" value="#e8734a"></div>
-        <div class="tut-lab"><label for="dctag">Discord server tag</label> <span class="tut-help" tabindex="0"><span>Optional. The little badge after their name on Discord: a small picture, then 3 or 4 letters, like PUCK. Leave both empty for none.</span></span></div>
-        <div class="row"><input type="text" id="dctag" maxlength="4" placeholder="PUCK" style="width: 6em"> <input type="url" id="dctagpic" placeholder="Tag picture link"></div>
+        <div class="tut-lab"><label for="dctag">Discord server tag</label> <span class="tut-help" tabindex="0"><span>Optional. The little badge after their name on Discord: an emoji, then 3 or 4 letters, like ❤️ PUCK. Discord only lets you pick from a small set of pictures, but here it's just an emoji or picture, so use anything you like. A picture link goes in place of the emoji. Leave the letters empty for no tag.</span></span></div>
+        <div class="row"><input type="text" id="dctagemoji" value="❤️" aria-label="Tag emoji" style="width: 3em"> <input type="text" id="dctag" maxlength="4" placeholder="PUCK" aria-label="Tag letters" style="width: 6em"> <input type="url" id="dctagpic" placeholder="Or a picture link, in place of the emoji"></div>
         <label><input type="checkbox" id="tbsq"> Rounded square picture on Tumblr</label>
         <p class="hint">Tumblr lets each blog show its picture as a circle or a square with rounded corners. Tick this and it's square everywhere on Tumblr: headers, reblogs and asks.</p>
       </fieldset>
@@ -169,7 +169,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=3"></script>
+<script src="profile-css.js?v=4"></script>
 <script src="tutorial.js?v=5"></script>
 <script>
 Tutorial([
@@ -264,7 +264,7 @@ Tutorial([
       name: $("name").value, slug: $("slug").value, pic: $("pic").value,
       piccol: $("piccol").value, namecol: $("namecol").value,
       handle: $("handle").value, email: $("email").value, apps: apps,
-      dccol: $("dccolon").checked ? $("dccol").value : "", dctag: $("dctag").value, dctagpic: $("dctagpic").value, tbsq: $("tbsq").checked,
+      dccol: $("dccolon").checked ? $("dccol").value : "", dctag: $("dctag").value, dctagemoji: $("dctagemoji").value, dctagpic: $("dctagpic").value, tbsq: $("tbsq").checked,
       saved: Array.prototype.map.call($("saved").children, function (tr) {
         return { owner: tr.querySelector(".sv-owner").value, as: tr.querySelector(".sv-as").value, pic: tr.querySelector(".sv-pic").value };
       }),
@@ -351,7 +351,7 @@ Tutorial([
       if ($("handle-" + a.key)) set("handle-" + a.key, x.handle);
     });
     $("dccolon").checked = !!d.dccol; if (d.dccol) $("dccol").value = d.dccol;
-    set("dctag", d.dctag); set("dctagpic", d.dctagpic);
+    set("dctag", d.dctag); set("dctagpic", d.dctagpic); set("dctagemoji", d.dctag ? d.dctagemoji : "❤️");
     $("tbsq").checked = !!d.tbsq;
     $("saved").innerHTML = "";
     d.saved.forEach(function (x) { addSaved(x.owner, x.as); $("saved").lastChild.querySelector(".sv-pic").value = x.pic || ""; });
