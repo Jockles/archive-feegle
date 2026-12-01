@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 18: Discord | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=06c4cb8c" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=8dfe0abe" id="creator-style">
 </head>
 <body>
 <header>
@@ -1166,15 +1166,18 @@
 
 </details>
 
-<p>The little box after Shane's name is his server tag. Each person only has one, so it lives in their profile too: add <code>&lt;span class="dc-tag pfp-shane"&gt;&lt;/span&gt;</code> after their name, in the name line or in a reply line, and it shows the picture and letters from their profile. It's the same box as the BOT tag.</p>
+<p>The little box after Shane's name is his server tag. Each person only has one, so it lives in their profile too: add <code>&lt;span class="dc-tag pfp-shane"&gt;&lt;/span&gt;</code> after their name, in the name line or in a reply line, and it shows the emoji and letters from their profile. It's the same box as the BOT tag.</p>
 
 <details>
 <summary>Options: making a server tag</summary>
 
-<p>In the profile, one line sets the picture and one sets the letters:</p>
+<p>Discord only lets you pick from a small set of pictures for a server tag, but here it's just an emoji or a picture, so use whatever you like. In the profile, one line sets the emoji and the letters:</p>
 
-<pre><code>#workskin .dc .dc-tag.pfp-shane { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); }
-#workskin .dc .dc-tag.pfp-shane::before { content: "PUCK"; }</code></pre>
+<pre><code>#workskin .dc .dc-tag.pfp-shane::before { content: "❤️ PUCK"; }</code></pre>
+
+<p>For a little picture instead of an emoji, leave the emoji out of that line and add one more, with the picture's web address. The extra padding makes room for the picture:</p>
+
+<pre><code>#workskin .dc .dc-tag.pfp-shane { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); padding-left: 1.125rem; }</code></pre>
 
 </details>
 

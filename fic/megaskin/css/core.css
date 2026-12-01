@@ -329,9 +329,10 @@
 /* 8. Handle (every profile): used on every app. Leave off the @ - Twitter/X adds it. */
 #workskin .handle.pfp-luca::after { content: "luca"; }
 
-/* 9. A Discord server tag: the little picture, then 3 or 4 letters. Shows wherever you put <span class="dc-tag pfp-luca"></span> */
-#workskin .dc .dc-tag.pfp-luca { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); }
-#workskin .dc .dc-tag.pfp-luca::before { content: "CATS"; }
+/* 9. A Discord server tag: an emoji, then 3 or 4 letters. Shows wherever you put <span class="dc-tag pfp-luca"></span> */
+#workskin .dc .dc-tag.pfp-luca::before { content: "❤️ CATS"; }
+/* or a little picture instead of the emoji: leave the emoji out of the line above and add this
+#workskin .dc .dc-tag.pfp-luca { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); padding-left: 1.125rem; } */
 
 /* 9. A different handle for one app */
 #workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after, #workskin .twc12 .handle.pfp-luca::after, #workskin .twc16 .handle.pfp-luca::after { content: "luca_tweets"; }
@@ -441,8 +442,7 @@
 #workskin .tb .handle.pfp-shane::after { content: "alliknowishockey"; }
 #workskin .dc .handle.pfp-shane::after { content: "shanehollander"; }
 /* his Discord server tag */
-#workskin .dc .dc-tag.pfp-shane { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); }
-#workskin .dc .dc-tag.pfp-shane::before { content: "PUCK"; }
+#workskin .dc .dc-tag.pfp-shane::before { content: "❤️ PUCK"; }
 /* a blue tick on Instagram */
 #workskin .ig .who .handle.pfp-shane::after, #workskin .igdm .chat-name .handle.pfp-shane::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
 #workskin .email.pfp-shane::after { content: "shane@example.com"; }

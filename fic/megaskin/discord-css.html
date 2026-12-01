@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 19: Discord CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=06c4cb8c" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=8dfe0abe" id="creator-style">
 </head>
 <body>
 <header>
@@ -533,7 +533,7 @@
 <pre><code>#workskin .dc .dc-bot,
 #workskin .dc .dc-tag {
   display: inline-block;
-  padding: 0 0.25rem 0 1.125rem;
+  padding: 0 0.25rem;
   background-repeat: no-repeat;
   background-position: 0.25rem center;
   ...
@@ -547,12 +547,12 @@
 
 #workskin .dc .dc-bot::before { content: "BOT"; }</code></pre>
 
-<p>The BOT tag and server tags share one rule: a small rounded box, with the picture as a background on the left and the letters after it. The BOT tag then swaps in its blue and the tick, and writes in its word. A server tag gets its picture and letters from the person's profile instead. (I've cut the sizing from the middle.)</p>
+<p>The BOT tag and server tags share one rule: a small rounded box with the letters inside. The BOT tag then swaps in its blue and the tick, and writes in its word. A server tag gets its emoji and letters from the person's profile instead. (I've cut the sizing from the middle.)</p>
 
 <details>
-<summary>How it works: the gap for the picture</summary>
+<summary>How it works: a picture instead of an emoji</summary>
 
-<p>The left padding is wider than the right, which leaves room for the picture before the letters. The picture is a background, so it never pushes the letters about.</p>
+<p>A picture goes in as a background on the left of the box, so the box needs more padding on that side to leave room for it before the letters. The BOT tag's tick works the same way, and so does a server tag with a picture: its profile line adds the picture and the extra padding together.</p>
 
 </details>
 

@@ -482,13 +482,13 @@
 
 /* a little box after a name, with a picture then some letters:
    the BOT tag <span class="dc-bot"></span>,
-   or a server tag <span class="dc-tag pfp-shane"></span> (the picture and letters are in the profile) */
+   or a server tag <span class="dc-tag pfp-shane"></span> (the emoji or picture and the letters are in the profile) */
 #workskin .dc .dc-bot,
 #workskin .dc .dc-tag {
   display: inline-block;
   align-self: center;
   margin: 0 0.25rem;
-  padding: 0 0.25rem 0 1.125rem;
+  padding: 0 0.25rem;
   border-radius: 0.25rem;
   background-repeat: no-repeat;
   background-position: 0.25rem center;
