@@ -486,6 +486,7 @@
 #workskin .gm .gm-pfp.colour1,
 #workskin .ig .avatar.colour1,
 #workskin .ig-feed .avatar.colour1,
+#workskin .face.colour1,
 #workskin .ig .ig-like-pfp.colour1 { background-color: #b5733a; }
 
 #workskin .mob .avatar.colour2,
@@ -498,6 +499,7 @@
 #workskin .gm .gm-pfp.colour2,
 #workskin .ig .avatar.colour2,
 #workskin .ig-feed .avatar.colour2,
+#workskin .face.colour2,
 #workskin .ig .ig-like-pfp.colour2 { background-color: #3a3a3c; }
 
 #workskin .mob .avatar.colour3,
@@ -510,6 +512,7 @@
 #workskin .gm .gm-pfp.colour3,
 #workskin .ig .avatar.colour3,
 #workskin .ig-feed .avatar.colour3,
+#workskin .face.colour3,
 #workskin .ig .ig-like-pfp.colour3 { background-color: #7a2b4e; }
 
 #workskin .mob .avatar.colour4,
@@ -522,6 +525,7 @@
 #workskin .gm .gm-pfp.colour4,
 #workskin .ig .avatar.colour4,
 #workskin .ig-feed .avatar.colour4,
+#workskin .face.colour4,
 #workskin .ig .ig-like-pfp.colour4 { background-color: #2f7d6b; }
 
 #workskin .mob .avatar.colour5,
@@ -534,6 +538,7 @@
 #workskin .gm .gm-pfp.colour5,
 #workskin .ig .avatar.colour5,
 #workskin .ig-feed .avatar.colour5,
+#workskin .face.colour5,
 #workskin .ig .ig-like-pfp.colour5 { background-color: #3b5ea8; }
 
 #workskin .mob .avatar.colour6,
@@ -546,6 +551,7 @@
 #workskin .gm .gm-pfp.colour6,
 #workskin .ig .avatar.colour6,
 #workskin .ig-feed .avatar.colour6,
+#workskin .face.colour6,
 #workskin .ig .ig-like-pfp.colour6 { background-color: #6b4fa0; }
 
 #workskin .mob .avatar.colour7,
@@ -558,6 +564,7 @@
 #workskin .gm .gm-pfp.colour7,
 #workskin .ig .avatar.colour7,
 #workskin .ig-feed .avatar.colour7,
+#workskin .face.colour7,
 #workskin .ig .ig-like-pfp.colour7 { background-color: #a8383b; }
 
 #workskin .mob .avatar.colour8,
@@ -570,6 +577,7 @@
 #workskin .gm .gm-pfp.colour8,
 #workskin .ig .avatar.colour8,
 #workskin .ig-feed .avatar.colour8,
+#workskin .face.colour8,
 #workskin .ig .ig-like-pfp.colour8 { background-color: #4e7a2c; }
 
 #workskin .mob .avatar.colour9,
@@ -582,6 +590,7 @@
 #workskin .gm .gm-pfp.colour9,
 #workskin .ig .avatar.colour9,
 #workskin .ig-feed .avatar.colour9,
+#workskin .face.colour9,
 #workskin .ig .ig-like-pfp.colour9 { background-color: #8c6d1f; }
 
 #workskin .mob .avatar.colour10,
@@ -594,6 +603,7 @@
 #workskin .gm .gm-pfp.colour10,
 #workskin .ig .avatar.colour10,
 #workskin .ig-feed .avatar.colour10,
+#workskin .face.colour10,
 #workskin .ig .ig-like-pfp.colour10 { background-color: #2a7390; }
 
 /* names: a bit brighter than the circles, so they are easy to read as text.
