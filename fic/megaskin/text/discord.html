@@ -588,6 +588,33 @@
 </details>
 
 <details>
+<summary>Options: someone who isn't a friend yet, and coloured buttons</summary>
+
+<p>A DM from someone new has different buttons. Add <code>blue</code> or <code>red</code> to a <code>btn</code> span to colour it. With no word it stays grey:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="dc-start">
+      <p class="avatar colour3"></p>
+      <p class="who colour3">marlavender</p>
+      <p class="handle">marlavender</p>
+      <p>This is the beginning of your direct message history with <b>marlavender</b>.</p>
+      <p class="servers"><span class="faces"><span class="face">🐱</span></span>1 Mutual Server<span class="dot"> • </span><span class="btn blue">Add Friend</span><span class="btn">Block</span><span class="btn red">Report Spam</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="dc-start"&gt;
+  &lt;p class="avatar colour3"&gt;&lt;/p&gt;
+  &lt;p class="who colour3"&gt;marlavender&lt;/p&gt;
+  &lt;p class="handle"&gt;marlavender&lt;/p&gt;
+  &lt;p&gt;This is the beginning of your direct message history with &lt;b&gt;marlavender&lt;/b&gt;.&lt;/p&gt;
+  &lt;p class="servers"&gt;&lt;span class="faces"&gt;&lt;span class="face"&gt;🐱&lt;/span&gt;&lt;/span&gt;1 Mutual Server&lt;span class="dot"&gt; • &lt;/span&gt;&lt;span class="btn blue"&gt;Add Friend&lt;/span&gt;&lt;span class="btn"&gt;Block&lt;/span&gt;&lt;span class="btn red"&gt;Report Spam&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
 <summary>Options: the server pictures</summary>
 
 <p>The server pictures go in a <code>faces</code> span, with one <code>face</code> span for each picture. They're the same little overlapping faces as anywhere else in the skin. Put an emoji in each one, or a <code>pfp</code> span with a picture tag, as many as you like. The date line under the box is an ordinary <code>mob-sys</code> line.</p>
