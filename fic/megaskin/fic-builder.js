@@ -98,7 +98,7 @@
       var c = newChar(p.name, p.profile ? "example" : "oneoff");
       if (p.profile) c.example = p.profile;
       c.open = false; // examples load with the cast folded up
-      ["colour", "initials", "showInitials", "pic", "alt", "num", "land", "handle", "ighandle"].forEach(function (k) { if (p[k] !== undefined) c[k] = p[k]; });
+      ["colour", "initials", "showInitials", "pic", "alt", "num", "land", "handle", "ighandle", "dctag"].forEach(function (k) { if (p[k] !== undefined) c[k] = p[k]; });
       S.cast.push(c);
       ids[p.name] = c.id;
     });
@@ -604,11 +604,23 @@
     return tag === "p" ? "<p" + h.slice(5, -7) + "</p>" : h;
   }
   // a profile's Discord server tag (its picture and letters are in the profile CSS), unless the chat leaves tags off
-  function dcTag(c) { return b0 && b0.dcTags !== false && isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic)) ? '<span class="dc-tag pfp-' + slugOf(c) + '"></span>' : ""; }
+  // a typed tag for someone with no profile goes on their name lines only, not in replies
+  function dcTag(c, reply) {
+    if (!b0 || b0.dcTags === false) return "";
+    if (isProfile(c)) return t(c.prof.dctag) || t(c.prof.dctagpic) ? '<span class="dc-tag pfp-' + slugOf(c) + '"></span>' : "";
+    return !reply && t(c.dctag) ? ' <span class="dc-tag">' + esc(t(c.dctag)) + "</span>" : "";
+  }
   function dcColour(c) { return isProfile(c) ? "pfp-" + slugOf(c) : colourClass(c); }
   // Discord's own ways of marking up words: ||spoiler||, `code`, <@someone>, <@!you>, <@&role>, <#channel>, **bold** and *italics*
+  // the chat's own emojis, one per line: :name: then the picture's link
+  function dcEmojiMap(b) {
+    var o = {};
+    t(b && b.dcEmojis).split(/\n/).forEach(function (l) { var x = l.trim().match(/^:?([A-Za-z0-9_]+):?\s+(\S+)$/); if (x) o[x[1]] = x[2]; });
+    return o;
+  }
+  function dcEmojiImg(name, cls) { var u = dcEmojiMap(b0)[name]; return u ? '<img class="' + cls + '" src="' + esc(picUrl(u)) + '" alt=":' + name + ':">' : ""; }
   function dcFmt(text) {
-    return fmt(text)
+    return fmt(text).replace(/:([A-Za-z0-9_]+):/g, function (x, n) { return dcEmojiImg(n, "dc-inline-emoji") || x; })
       .replace(/`([^`]+)`/g, '<span class="dc-code">$1</span>')
       .replace(/\|\|(.+?)\|\|/g, '<span class="dc-spoiler-text">$1</span>')
       .replace(/&lt;@!(.+?)&gt;/g, '<span class="dc-mention me">@$1</span>')
@@ -622,7 +634,8 @@
     var rs = (m.dcReacts || []).filter(function (r) { return t(r.emoji); });
     if (!rs.length) return "";
     return '<p class="reacts"><span class="hide">[Reactions: </span>' + rs.map(function (r) {
-      return '<span class="dc-reaction' + (r.me ? " me" : "") + '">' + esc(t(r.emoji)) + ' <span class="count">' + esc(t(r.count) || "1") + "</span></span>";
+      var ce = t(r.emoji).match(/^:([A-Za-z0-9_]+):$/), img = ce && dcEmojiImg(ce[1], "dc-inline-emoji");
+      return '<span class="dc-reaction' + (r.me ? " me" : "") + '">' + (img || esc(t(r.emoji))) + ' <span class="count">' + esc(t(r.count) || "1") + "</span></span>";
     }).join(" ") + '<span class="hide">]</span></p>';
   }
   function dcCard(l) {
@@ -698,7 +711,8 @@
     // the header: a back arrow (with a count of unread messages), the picture or symbol, the name, then the call and search buttons
     if (b.chan !== "none" && b.chan !== "dm-none") L.push('  <p class="mob-header' + (b.chan === "dm" ? '">' : " " + b.chan + '">') +
       (b.dcBack ? '<span class="back"><span class="ic ic-back">&#8592;</span>' + (t(b.dcBadge) ? '<span class="badge">' + esc(t(b.dcBadge)) + "</span>" : "") + "</span>" : "") +
-      (b.chan === "dm" ? dcHeadPic(b) : "") + '<span class="hide">' + (dm ? "@" : "#") + ' </span><span class="chat-name' + (/^\d+$/.test(b.nameColour) ? " colour" + b.nameColour : "") + '">' + dcTitle(b) + "</span>" +
+      (b.chan === "dm" ? dcHeadPic(b) : "") + '<span class="hide">' + (dm ? "@" : "#") + ' </span><span class="chat-name' + (/^\d+$/.test(b.nameColour) ? " colour" + b.nameColour : "") +
+        (dm && b.namePfp !== false && dcWith(b) && isProfile(dcWith(b)) ? " pfp-" + slugOf(dcWith(b)) : "") + '">' + dcTitle(b) + "</span>" +
       (!dm && t(b.sub) ? '<span class="hide"> - </span><span>' + esc(t(b.sub)) + "</span>" : "") +
       (b.dcHeadBtns ? '<span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span><span class="ic ic-search">&#128269;</span></span>' : "") + "</p>");
     // a blank line between the rows and the lines between them, to make the code easier to read
@@ -719,7 +733,7 @@
         row = { from: m.from, first: true, lines: [] };
         if (q) {
           var qc = char(q.from);
-          row.lines.push('<p class="reply">' + dcAvatar(qc) + '<span class="hide">Replying to </span><b class="who ' + dcColour(qc) + '">' + dcNameHTML(qc) + dcTag(qc) + '</b><span class="hide">:</span></p>',
+          row.lines.push('<p class="reply">' + dcAvatar(qc) + '<span class="hide">Replying to </span><b class="who ' + dcColour(qc) + '">' + dcNameHTML(qc) + dcTag(qc, true) + '</b><span class="hide">:</span></p>',
             '<p class="quote">' + esc(dcQuoteText(q)) + "</p>");
         }
         row.lines.push(dcAvatar(c, "p"), '<p class="who ' + dcColour(c) + '">' + dcNameHTML(c) + dcTag(c) +
@@ -727,7 +741,8 @@
           (t(m.time) ? '<span class="hide"> (</span><span class="time">' + esc(t(m.time)) + '</span><span class="hide">):</span>' : '<span class="hide">:</span>') + "</p>");
       }
       var lbl = hideLabel(dcPlain(c)), cls = "msg in" + (m.dcQuote ? " dc-quote" : "") + (m.jumbo ? " jumbo" : ""), pics = shownPhotos(m);
-      var words = dcFmt(m.text) + (m.edited ? '<span class="edited"> (edited)</span>' : "");
+      // one of the chat's own emojis on its own is a big one
+      var big = t(m.text).match(/^:([A-Za-z0-9_]+):$/), words = (big && dcEmojiImg(big[1], "dc-emoji") || dcFmt(m.text)) + (m.edited ? '<span class="edited"> (edited)</span>' : "");
       var card = m.link && (t(m.link.site) || t(m.link.author) || t(m.link.title) || t(m.link.caption) || t(m.link.desc) || picUrl(m.link.img) || picUrl(m.link.thumb) || t(m.link.bottom));
       // a longer quote: its own box of paragraphs inside the message, with any words before and after it
       var quoted = t(m.dcQuoteText).split(/\n+/).map(t).filter(Boolean), after = t(m.dcAfter);
@@ -1568,6 +1583,7 @@
       var has = function (re) { return S.blocks.some(function (b) { return re.test(b.type); }); };
       if (has(/^tw/)) h.push(field(P + ".handle", "Twitter/X handle", { ph: "@" + twHandle(c) }));
       if (has(/^ig/)) h.push(field(P + ".ighandle", "Instagram username", { ph: igName(c) }));
+      if (has(/^dc$/)) h.push(field(P + ".dctag", "Discord server tag", { ph: "❤️ PUCK" }));
     } else {
       var Q = P + ".prof";
       if (c.kind === "example") {
@@ -2067,7 +2083,8 @@
     h.push("<div>" + field(P + ".scroll", "Long chats", { type: "select", options: [["", "Scroll inside the window"], ["no-scroll", "Show it all"]] }) + "</div>");
     h.push("</div>");
     if (b.dcTags === undefined) b.dcTags = true;
-    if (S.cast.some(function (c) { return isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic)); })) h.push(field(P + ".dcTags", "Server tags after names (from the profiles)", { type: "check" }));
+    if (S.cast.some(function (c) { return isProfile(c) ? t(c.prof.dctag) || t(c.prof.dctagpic) : t(c.dctag); })) h.push(field(P + ".dcTags", "Server tags after names", { type: "check" }));
+    h.push(field(P + ".dcEmojis", "The server's own emojis, one per line (then type :name: in a message or a reaction)", { type: "area", rows: 2, ph: ":puck: https://..." }));
     h.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
     h.push("</details>");
     return h.join("");
@@ -2696,6 +2713,13 @@
   // ---------- reading Discord back ----------
 
   // a message's words, with Discord's own marks put back: **bold**, *italics*, ||spoiler||, `code` and the @mentions
+  // one of the chat's own emojis: added to its list (the same name can't have two pictures)
+  function dcEmojiBack(img) {
+    var n = (img.getAttribute("alt") || "").replace(/^:|:$/g, ""), u = img.getAttribute("src"), have = dcEmojiMap(b0)[n];
+    if (!/^[A-Za-z0-9_]+$/.test(n) || have && have !== u) no();
+    if (!have) b0.dcEmojis = (t(b0.dcEmojis) ? t(b0.dcEmojis) + "\n" : "") + ":" + n + ": " + u;
+    return ":" + n + ":";
+  }
   function dcTextBack(nodes) {
     return nodes.map(function (n) {
       if (n.nodeType === 3) return n.nodeValue;
@@ -2704,6 +2728,7 @@
       if (is(n, "i")) return "*" + inner() + "*";
       if (is(n, "span.dc-spoiler-text")) return "||" + inner() + "||";
       if (is(n, "span.dc-code")) return "`" + n.textContent + "`";
+      if (is(n, "img.dc-inline-emoji, img.dc-emoji")) return dcEmojiBack(n);
       if (is(n, "span.dc-mention, span.dc-role-mention")) {
         var x = n.textContent;
         if (x.charAt(0) === "#" && is(n, "span.dc-mention:not(.me)")) return "<#" + x.slice(1) + ">";
@@ -2721,7 +2746,7 @@
       if (h && p.classList.contains("handle")) learn(c, "dc", "handle", h.textContent);
       return c;
     }
-    var x = el.cloneNode(true); x.querySelectorAll(".hide, .time, .dc-bot").forEach(function (y) { y.remove(); });
+    var x = el.cloneNode(true); x.querySelectorAll(".hide, .time, .dc-bot, .dc-tag").forEach(function (y) { y.remove(); });
     var o = personByName(words(x), false); looks(o, el); return o;
   }
   READERS.dc = function (els) {
@@ -2741,13 +2766,15 @@
       if (hav) { if (ch) no(); ch = "dm"; b.dcStatus = ["online", "idle", "dnd"].filter(function (x) { return hav.classList.contains(x); })[0] || ""; }
       if (!ch) no();
       if (!is(hk[1], "span.chat-name")) no();
-      var nc = hk[1].className.match(/(?:^|\s)colour(\d+)/); b.nameColour = nc ? nc[1] : "";
+      var nc = hk[1].className.match(/(?:^|\s)colour(\d+)/), np = hk[1].className.match(/(?:^|\s)pfp-([a-z0-9-]+)/); b.nameColour = nc ? nc[1] : "";
       b.chan = ch;
       b.title = hk[1].querySelector(".handle, .name") ? "" : hk[1].textContent;
       if (hk[3]) b.sub = hk[3].textContent;
       // in a DM, the name at the top is the other person: whose screen it is comes from that, once the messages are in
       var hp = hav && hav.querySelector("span.pfp[class*=pfp-]");
-      var other = hp ? personBySlug(hp.className.match(/pfp-([a-z0-9-]+)/)[1]) : (hav || hk[1].querySelector(".handle, .name")) ? dcWho(hk[1]) : null;
+      // the profile on the name gives it the profile's colour
+      b.namePfp = !!np;
+      var other = hp ? personBySlug(hp.className.match(/pfp-([a-z0-9-]+)/)[1]) : np ? personBySlug(np[1]) : (hav || hk[1].querySelector(".handle, .name")) ? dcWho(hk[1]) : null;
       if (hav && !hp) looks(other, hav);
     }
     var body = is(ks[k], "div.mob-body") ? ks[k++] : null;
@@ -2809,6 +2836,9 @@
       var c = dcWho(wl); looks(c, av);
       // a profile with a server tag and none here: the chat leaves tags off
       if (isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic)) && !wl.querySelector(".dc-tag")) b.dcTags = false;
+      // a typed tag, for someone with no profile
+      var tg = wl.querySelector(":scope > span.dc-tag:not([class*=pfp-])");
+      if (!isProfile(c)) { if (tg && fresh.indexOf(c.id) >= 0) c.dctag = tg.textContent; else if (!tg && t(c.dctag)) b.dcTags = false; }
       var tm = wl.querySelector(".time"), first = true, start = b.msgs.length;
       function msg() { m = newMsg(c.id, ""); if (first) { m.time = tm ? tm.textContent : ""; m.bot = !!wl.querySelector(".dc-bot"); } first = false; b.msgs.push(m); return m; }
       function msgWords(p) {
@@ -2821,8 +2851,8 @@
         if (is(p, "p.reacts")) {
           if (!m || b.msgs.length === start) no();
           m.dcReacts = Array.prototype.map.call(p.querySelectorAll(":scope > span.dc-reaction"), function (r) {
-            var cn = r.querySelector(".count"), x = r.cloneNode(true); x.querySelector(".count").remove();
-            return { emoji: x.textContent.trim(), count: cn ? cn.textContent : "", me: r.classList.contains("me") };
+            var cn = r.querySelector(".count"), x = r.cloneNode(true), ei = r.querySelector(":scope > img.dc-inline-emoji"); x.querySelector(".count").remove();
+            return { emoji: ei ? dcEmojiBack(ei) : x.textContent.trim(), count: cn ? cn.textContent : "", me: r.classList.contains("me") };
           });
           return;
         }

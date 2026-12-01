@@ -4,7 +4,7 @@
 //          A chat can set gpFrom (a cast name) for a group picture from a profile.
 //   pasted: profile CSS the example comes with, as if pasted into "Profiles you already have"
 //   cast:  the people in it: profile (a profile from the skin, like "shane"), or name plus
-//          colour, initials, pic, alt, num for one-offs
+//          colour, initials, pic, alt, num and dctag (a typed Discord server tag) for one-offs
 //   chat:  the chat settings (type is "imsg", "wa", "twdm", "twone", "twthread" or "twfeed"; pov is whose phone it is;
 //          a Twitter/X DM can set nav and badge for the app buttons)
 //   msgs:  one line per message: [who, text, extras]. who is a cast name, "sys" for a
@@ -30,7 +30,7 @@
 //          and link cards (link: url, title, img, alt, imgdesc; linkInfo and linkShare for the buttons). The chat can set tick, headPic,
 //          faces (cast names for the header pictures), app (the app screen) and bar.
 //          Discord chats ("dc") can set chan ("hashtag", "locked", "dm" for a DM with their picture, "at-symbol" for one with an @,
-//          "none", or "dm-none"), dmWith (a cast name), title, sub (the channel's description), nameColour, dcBack and dcBadge (a back arrow and its count), dcHeadBtns and dcFootBtns
+//          "none", or "dm-none"), dmWith (a cast name), title, sub (the channel's description), nameColour, dcEmojis (the server's own emojis, one per line: ":name: link"; type :name: in a message or reaction), dcBack and dcBadge (a back arrow and its count), dcHeadBtns and dcFootBtns
 //          (the buttons in the header and by the message box), dcStatus ("online", "idle" or "dnd"), dcStart with
 //          startHandle, startServers, startFaces and startBtnList ({ text, colour: "", "blue" or "red" }; or startBtns, typed with commas) (the start of a DM) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
 //          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt; for a video, thumb, caption, dcVideo, likes, comments, shares and bottom), dcVideo (the picture is a video's), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited, jumbo (a big emoji) and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
@@ -40,6 +40,8 @@ var CAT1 = "https://images.squidge.org/images/2026/11/16/Cat1.jpg";
 var CAT2 = "https://images.squidge.org/images/2026/11/16/Cat2.jpg";
 var CAT3 = "https://images.squidge.org/images/2026/11/16/Cat3.jpg";
 var CAT4 = "https://images.squidge.org/images/2026/11/16/Cat4.jpg";
+var PUCK = "https://images.squidge.org/images/2026/11/16/Puck.png";
+var PUCKPRIDE = "https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png";
 var HOCKEYBLUR = "https://images.squidge.org/images/2026/11/16/HockeyBlur.png";
 var ALT1 = "Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind";
 var ALT2 = "Black and white cat screaming at the camera, on a red patterned rug";
@@ -289,9 +291,9 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Discord: a server channel",
-    cast: [{ name: "haydenpike", colour: "4" }, { name: "jackiepike", colour: "8", pic: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Profile picture of jackiepike, a hockey goal" },
+    cast: [{ name: "haydenpike", colour: "4", dctag: "❤️ PUCK" }, { name: "jackiepike", colour: "8", pic: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Profile picture of jackiepike, a hockey goal" },
       { name: "RideBot", colour: "7" }, { name: "Ilya", profile: "ilya" }, { name: "Luca", profile: "luca" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
-    chat: { type: "dc", title: "thanksgiving-rides", sub: "who's driving who to the cottage", typers: ["Ilya", "haydenpike"] },
+    chat: { type: "dc", title: "thanksgiving-rides", sub: "who's driving who to the cottage", dcEmojis: ":puck: " + PUCK + "\n:puckpride: " + PUCKPRIDE, typers: ["Ilya", "haydenpike"] },
     msgs: [
       ["haydenpike", "ok who's driving up to the cottage on saturday", { time: "10/05/2026" }],
       ["haydenpike", "I've got the minivan, so I can take **four**.", { time: "10/05/2026" }],
@@ -300,12 +302,12 @@ window.FB_EXAMPLES = [
       ["sys", "October 6, 2026"],
       ["dcjoin", "Welcome, jackiepike. We hope you brought pie.", { by: "jackiepike", time: "Yesterday at 8:02 AM" }],
       ["RideBot", "🚗 Ride sign-ups are open! Drivers, react with 🚗. Need a seat? React with 🙋.", { time: "Yesterday at 8:03 AM", bot: true }],
-      ["Ilya", "I will drive. is only two hours if you drive like me", { time: "Yesterday at 9:40 AM", reply: 2, dcReacts: [{ emoji: "🚗", count: "3" }, { emoji: "😬", count: "6", me: true }] }],
+      ["Ilya", "I will drive. is only two hours if you drive like me", { time: "Yesterday at 9:40 AM", reply: 2, dcReacts: [{ emoji: "🚗", count: "3" }, { emoji: "😬", count: "6", me: true }, { emoji: ":puckpride:", count: "2" }] }],
       ["haydenpike", "also I got Shane a present. it's ||a secret, shane||", { time: "Yesterday at 9:41 AM" }],
       ["Luca", "the cats are coming. this is how they feel about car rides", { time: "Yesterday at 9:42 AM", photos: [{ url: CAT2, alt: ALT2, spoiler: true }] }],
       ["dcnew", ""],
       ["haydenpike", "hey <@lucaaa> the cats ride with you. directions are in <#cottage-info>", { time: "Yesterday at 11:15 PM" }],
-      ["Ilya", "<@!shanehollander> tell Hayden I am excellent driver", { time: "Yesterday at 11:20 PM" }],
+      ["Ilya", "<@!shanehollander> tell Hayden I am excellent driver :puck:", { time: "Yesterday at 11:20 PM" }],
       ["haydenpike", "<@&drivers> we leave from mine at 9, don't be late", { time: "Yesterday at 11:21 PM" }],
       ["dcnew", "October 7, 2026"],
       ["Luca", "packing is going well", { time: "Today at 9:02 AM", photos: [{ url: CAT4, alt: "Black and white cat sitting in an opened red suitcase, on a red patterned rug" }] }],
@@ -318,19 +320,20 @@ window.FB_EXAMPLES = [
           alt: "Video: a blurred photo of a hockey game", dcVideo: true, likes: "4.18K", comments: "19", shares: "217", bottom: "🎵 TikTok • a month ago • <<Link>>" } }],
       ["haydenpike", "Yuna's rules for saturday:", { time: "Today at 9:12 AM",
         dcQuoteText: "Be at the cottage by 4pm.\nNo hockey talk at the dinner table. I mean it, Shane.", dcAfter: "she means it" }],
-      ["haydenpike", "`if driver == \"Ilya\": walk()`"],
+      ["haydenpike", "`47 Lakeshore Road, gate code 2468`"],
       ["Ilya", "", { time: "Today at 9:13 AM", voice: "0:15", voiceHeard: "half" }],
       ["Ilya", "is me singing to Rose's playlist. you are welcome"],
       ["haydenpike", "Reminder for Saturday:", { time: "Today at 9:14 AM", fwd: true, fwdFrom: "🏒 Metros Families • 06:33",
         dcQuoteText: "Parking is on the lawn.\nNOT in my flower beds.", dcAfter: "See you all soon! 🦃", dcReacts: [{ emoji: "😂", count: "3", me: true }] }],
       ["Shane", "I'm driving myself. nobody is getting in a car with Ilya", { time: "Today at 9:15 AM" }],
+      ["Ilya", ":puckpride:", { time: "Today at 9:15 AM" }],
       ["jackiepike", "I made three pies. who has room in their car", { time: "Today at 9:16 AM" }]
     ]
   },
   {
     label: "Discord: a DM",
-    cast: [{ name: "haydenpike", colour: "4" }, { name: "Ilya", profile: "ilya" }],
-    chat: { type: "dc", chan: "dm", dcStatus: "idle", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya", dcTags: false,
+    cast: [{ name: "haydenpike", colour: "4", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }],
+    chat: { type: "dc", chan: "dm", dcStatus: "idle", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya",
       dcStart: true, startServers: "2 Mutual Servers", startFaces: "❤️🏒", startBtns: "Remove Friend, Block" },
     msgs: [
       ["sys", "October 5, 2026"],
