@@ -118,6 +118,7 @@
     if (chat.faces) b.faces = chat.faces.map(function (n) { return ids[n]; });
     if (chat.typers) b.typers = chat.typers.map(function (n) { return ids[n]; });
     if (chat.dmWith) b.dmWith = ids[chat.dmWith];
+    if (chat.startBtnList) b.startBtnList = chat.startBtnList.map(function (x) { return { text: x.text, colour: x.colour || "" }; });
     if (chat.gpFrom) b.gp.from = ids[chat.gpFrom];
     b.msgs = msgs.map(function (line) {
       var x = line[2] || {};
