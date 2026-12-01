@@ -688,6 +688,24 @@
       var card = m.link && (t(m.link.site) || t(m.link.author) || t(m.link.title) || t(m.link.desc) || picUrl(m.link.img));
       // a longer quote: its own box of paragraphs inside the message, with any words before and after it
       var quoted = t(m.dcQuoteText).split(/\n+/).map(t).filter(Boolean), after = t(m.dcAfter);
+      var voice = t(m.voice) ? '<span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">' + esc(t(m.voice)) + "</span>" : "";
+      if (m.fwd) {
+        // a forwarded message: its own box, with Forwarded at the top and where it came from at the bottom
+        var F = [];
+        if (!row.first) F.push(lbl.replace('<span class="hide">', '<p class="hide">').replace(":</em> </span>", ":</em></p>"));
+        F.push('<p class="top"><span class="ic ic-forward">&#8618;</span> Forwarded</p>');
+        if (t(m.text)) F.push("<p>" + words + "</p>");
+        if (quoted.length) F = F.concat(['<div class="dc-quote">'], ind(quoted.map(function (x) { return "<p>" + dcFmt(x) + "</p>"; }), 1), ["</div>"]);
+        if (quoted.length && after) F.push("<p>" + dcFmt(after) + "</p>");
+        if (card) F = F.concat(dcCard(m.link));
+        if (pics.length) { var fk = 0; F = F.concat(photoLines("dc", pics).join("\n").replace(/<span class="photo">/g, function (x) { return pics[fk++].spoiler ? '<span class="photo dc-spoiler">' : x; }).split("\n")); }
+        if (voice) F.push('<p class="voice">' + voice + "</p>");
+        if (t(m.fwdFrom)) F.push('<p class="bottom">' + esc(t(m.fwdFrom)) + "</p>");
+        row.lines = row.lines.concat(['<div class="msg in dc-fwd">'], ind(F, 1), ["</div>"]);
+        row.first = false;
+        var frx = dcReacts(m); if (frx) row.lines.push(frx);
+        return;
+      }
       if (card || quoted.length) {
         var D = [];
         if (!row.first && !t(m.text)) D.push(lbl.replace('<span class="hide">', '<p class="hide">').replace(":</em> </span>", ":</em></p>"));
@@ -697,12 +715,13 @@
         if (card) D = D.concat(dcCard(m.link));
         row.lines = row.lines.concat(['<div class="' + cls + '">'], ind(D, 1), ["</div>"]);
       }
-      else if (t(m.text) || !pics.length) row.lines.push('<p class="' + cls + '">' + (row.first ? "" : lbl) + words + "</p>");
-      row.first = false;
+      else if (t(m.text) || !pics.length && !voice) row.lines.push('<p class="' + cls + '">' + (row.first ? "" : lbl) + words + "</p>");
       if (pics.length) {
         var k = 0, gal = chatGallery("dc", "msg in gallery", lbl, pics).join("\n").replace(/<span class="photo">/g, function (x) { return pics[k++].spoiler ? '<span class="photo dc-spoiler">' : x; });
         row.lines = row.lines.concat(gal.split("\n"));
       }
+      if (voice) row.lines.push('<p class="msg in voice">' + (row.first && !t(m.text) && !card && !quoted.length && !pics.length ? "" : lbl) + voice + "</p>");
+      row.first = false;
       var rx = dcReacts(m); if (rx) row.lines.push(rx);
     });
     close();
@@ -1382,6 +1401,9 @@
     "blocks.N.msgs.N.from:dcnew": "A red line with NEW on it, to show where the new messages start. Type a date in the box to put it on the same line, or leave it empty.",
     "blocks.N.msgs.N.from:dcjoin": "Discord's line when someone joins the server, like 'Welcome, BugsPunny. We hope you brought pizza.' Pick who joined, then type the line with their name in it, and the name is coloured for you. The last box is the time.",
     "blocks.N.msgs.N.dcfmt:dc": "Discord's own marks work in the message too: **bold**, *italics*, ||spoiler|| (hidden until clicked), `code`, and &lt;@name&gt; for an @mention. &lt;@!name&gt; is a mention of the point-of-view character, which lights the message up in gold, &lt;@&amp;name&gt; mentions a role, and &lt;#name&gt; links a channel.",
+    "blocks.N.msgs.N.voice:dc": "Makes it a voice message, with a play button and sound bars. Type how long it is, like '0:15'. Any words in the message go above it.",
+    "blocks.N.msgs.N.fwd:dc": "Puts the whole message in a forwarded box, with 'Forwarded' at the top: its words, quote, pictures, link preview or voice message all go inside.",
+    "blocks.N.msgs.N.fwdFrom:dc": "The small line at the bottom of a forwarded message: where it came from and when. Start with an emoji for the server's picture, like '📚 Fic Rec Corner • 06:33'. The > after it is added for you. Leave it empty for none.",
     "blocks.N.msgs.N.bot:dc": "Adds the blue BOT tag after the name. It goes on the first message under a name.",
     "blocks.N.msgs.N.replyTo:dc": "Pick an earlier message to reply to. Its picture, name and the start of what it said go in a line above this message's name.",
     "blocks.N.msgs.N.dcQuote:dc": "Shows the message as a quote, with a grey bar down the side, like typing > first in Discord.",
@@ -1708,7 +1730,10 @@
         field(K + ".title", "", { ph: "The title", wrap: true }) + field(K + ".desc", "", { ph: "A description", wrap: true }) +
         field(K + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + "</div>");
     }
+    h.push(field(P + ".voice", "Voice message length", { ph: "0:15", cls: "fb-time" }));
     h.push(field(P + ".edited", "Edited", { type: "check" }));
+    h.push(field(P + ".fwd", "Forwarded", { type: "check", re: true }));
+    if (m.fwd) h.push(field(P + ".fwdFrom", "Where it came from", { ph: "📚 Fic Rec Corner • 06:33" }));
     h.push('<p class="hint">Reactions:' + help(P + ".dcReacts") + "</p>");
     (m.dcReacts || []).forEach(function (r, k) {
       var K = P + ".dcReacts." + k;
@@ -2695,6 +2720,28 @@
           Array.prototype.forEach.call(p.querySelectorAll("span.photo"), function (x, i) { if (x.classList.contains("dc-spoiler")) prev.photos[i].spoiler = true; });
           return;
         }
+        if (is(p, "p.msg.in.voice")) {
+          msg(); var ln = p.querySelector(":scope > span.length"); if (!ln) no(); m.voice = ln.textContent; return;
+        }
+        if (is(p, "div.msg.in.dc-fwd")) {
+          var fk = kids(p); msg(); m.fwd = true;
+          if (is(fk[0], "p.hide")) fk.shift();
+          if (!is(fk.shift(), "p.top")) no();
+          if (is(fk[fk.length - 1], "p.bottom")) m.fwdFrom = fk.pop().textContent;
+          if (is(fk[0], "p:not([class])")) msgWords(fk.shift());
+          if (is(fk[0], "div.dc-quote")) {
+            m.dcQuoteText = kids(fk.shift()).map(function (x) { if (!is(x, "p:not([class])")) no(); return dcTextBack(inl(x)).trim(); }).join("\n");
+            if (is(fk[0], "p:not([class])")) m.dcAfter = dcTextBack(inl(fk.shift())).trim();
+          }
+          if (is(fk[0], "div.link-card")) cardBackDc(fk.shift());
+          if (is(fk[0], "p.photos")) {
+            var fp = fk.shift(); m.photos = photosBack(fp, "dc");
+            Array.prototype.forEach.call(fp.querySelectorAll("span.photo"), function (x, i) { if (x.classList.contains("dc-spoiler")) m.photos[i].spoiler = true; });
+          }
+          if (is(fk[0], "p.voice")) { var fl = fk.shift().querySelector(":scope > span.length"); if (!fl) no(); m.voice = fl.textContent; }
+          if (fk.length) no();
+          return;
+        }
         if (is(p, "div.msg.in")) {
           var dk = kids(p); msg(); m.dcQuote = p.classList.contains("dc-quote");
           if (is(dk[0], "p.hide")) dk.shift();
@@ -2705,21 +2752,23 @@
           }
           var lc = dk.shift();
           if (dk.length || (!lc && !m.dcQuoteText) || lc && !is(lc, "div.link-card")) no();
-          if (!lc) return;
-          var l = m.link = { url: "", showUrl: false, site: "", author: "", title: "", desc: "", img: "", alt: "", video: "", imgdesc: "",
-            siteCls: ["youtube", "tumblr", "ao3", "twitter"].filter(function (x) { return lc.classList.contains(x); })[0] || "" }, seen = false;
-          kids(lc).forEach(function (x) {
-            if (is(x, "p.link-title")) { l.title = x.textContent; seen = true; }
-            else if (is(x, "p.link-desc") && x.querySelector(":scope > b")) l.author = x.textContent;
-            else if (is(x, "p.link-desc")) { if (seen) l.desc = x.textContent; else l.site = x.textContent; }
-            else if (is(x, "p.link-img")) { var im = x.querySelector("img"); if (!im) no(); l.img = im.getAttribute("src"); l.alt = im.getAttribute("alt") || ""; }
-            else no();
-          });
+          if (lc) cardBackDc(lc);
           return;
         }
         if (!is(p, "p.msg.in")) no();
         msg(); m.dcQuote = p.classList.contains("dc-quote"); msgWords(p);
       });
+      function cardBackDc(lc) {
+        var l = m.link = { url: "", showUrl: false, site: "", author: "", title: "", desc: "", img: "", alt: "", video: "", imgdesc: "",
+          siteCls: ["youtube", "tumblr", "ao3", "twitter"].filter(function (x) { return lc.classList.contains(x); })[0] || "" }, seen = false;
+        kids(lc).forEach(function (x) {
+          if (is(x, "p.link-title")) { l.title = x.textContent; seen = true; }
+          else if (is(x, "p.link-desc") && x.querySelector(":scope > b")) l.author = x.textContent;
+          else if (is(x, "p.link-desc")) { if (seen) l.desc = x.textContent; else l.site = x.textContent; }
+          else if (is(x, "p.link-img")) { var im = x.querySelector("img"); if (!im) no(); l.img = im.getAttribute("src"); l.alt = im.getAttribute("alt") || ""; }
+          else no();
+        });
+      }
       if (b.msgs.length === start) no();
       if (quote) {
         var q = b.msgs.slice(0, start).reverse().filter(function (x) { return x.from === quote.who.id && dcQuoteText(x) === quote.text; })[0];
@@ -3228,7 +3277,7 @@
   // stays on one line; one with a block inside puts every child on its own line, two spaces in; one with only inline
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
-  var SPLIT_SAFE = ["div.row", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.ig-collab", "span.ig-like-pfp", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["div.row", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.ig-collab", "span.ig-like-pfp", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_BOXES = "mob dc tw-feed ig-feed tb-feed twc12-feed twc16-feed tw tw-reply ig igdm tb gm mail twdm wa imsg twc12 twc16".split(" ");
   var FMT_BLOCK = "div p table thead tbody tr td th ul ol li details summary blockquote h1 h2 h3 h4 h5 h6 pre hr".split(" ");
   var FMT_VOID = ["img", "br", "hr", "input"];

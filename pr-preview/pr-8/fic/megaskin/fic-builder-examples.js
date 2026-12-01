@@ -31,7 +31,7 @@
 //          faces (cast names for the header pictures), app (the app screen) and bar.
 //          Discord chats ("dc") can set chan ("hashtag", "locked", "at-symbol" for a DM, or "none"), title, sub (the channel's
 //          description) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
-//          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), edited and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
+//          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
 //          an optional date), and "dcjoin" is someone joining (by: who joined; the text is the line, with their name in it).
 (function () {
 var CAT1 = "https://images.squidge.org/images/2026/11/16/Cat1.jpg";
@@ -306,6 +306,11 @@ window.FB_EXAMPLES = [
       ["SwankyUsername", "ok this bit got me", { time: "Today at 9:12 AM",
         dcQuoteText: "Shane looked up from his menu and caught Ilya watching him.\n\"What?\" Ilya said. \"Nothing,\" Shane said, far too quickly.", dcAfter: "I'm not crying you're crying" }],
       ["SwankyUsername", "`print(\"you need to go outside\")`"],
+      ["DropSomeKnowledge", "", { time: "Today at 9:13 AM", voice: "0:15" }],
+      ["DropSomeKnowledge", "sorry, the cat sat on it"],
+      ["SwankyUsername", "chapter 12 though", { time: "Today at 9:14 AM", fwd: true, fwdFrom: "📚 Fic Rec Corner • 06:33",
+        dcQuoteText: "Ilya laughed into his coffee.\n\"You are ridiculous,\" he said, and Shane decided that was a yes.", dcAfter: "I need a minute",
+        dcReacts: [{ emoji: "😂", count: "3", me: true }] }],
       ["Shane", "some of us have practice at 10. please stop pinging the whole server", { time: "Today at 9:15 AM" }],
       ["samthecat", "not me, I'm a cat", { time: "Today at 9:16 AM" }]
     ]
