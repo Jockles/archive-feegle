@@ -306,7 +306,6 @@ window.FB_EXAMPLES = [
       ["Ilya", "I will drive. is only two hours if you drive like me", { time: "Yesterday at 9:40 AM", reply: 2, dcReacts: [{ emoji: "🚗", count: "3", me: true }, { emoji: "😬", count: "6" }, { emoji: "🙏", count: "2" }] }],
       ["haydenpike", "also I got Shane a present. it's ||a secret, shane||", { time: "Yesterday at 9:41 AM" }],
       ["Luca", "the cats are coming. this is how they feel about car rides", { time: "Yesterday at 9:42 AM", photos: [{ url: CAT2, alt: ALT2, spoiler: true }] }],
-      ["dcnew", ""],
       ["haydenpike", "hey <@lucaaa> the cats ride with you. directions are in <#cottage-info>", { time: "Yesterday at 11:15 PM" }],
       ["Ilya", "<@shanehollander> tell Hayden I am excellent driver 🏎️", { time: "Yesterday at 11:20 PM" }],
       ["haydenpike", "<@&drivers> we leave from mine at 9, don't be late", { time: "Yesterday at 11:21 PM" }],
