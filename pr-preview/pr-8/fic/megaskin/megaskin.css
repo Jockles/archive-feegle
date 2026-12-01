@@ -750,6 +750,35 @@
 
 #workskin .typing-indicator span:empty ~ span:empty ~ span:empty { opacity: 1; margin-right: 0; }
 
+/* ---- voice notes: a message with voice on it, holding a play button, an empty wave span and the length. The same in every chat app:
+   <p class="msg in voice"><span class="hide"><em>Rose:</em> </span><span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">0:02</span></p> */
+#workskin .msg.voice { min-width: 55%; }
+
+#workskin .voice .play,
+#workskin .voice .wave,
+#workskin .voice .length {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+#workskin .voice .play { margin-right: 0.5em; }
+
+#workskin .voice .wave {
+  width: 90px;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+/* the sound bars are drawn with text characters (AO3 won't accept a repeating gradient) */
+#workskin .voice .wave::before {
+  content: "\2583\2585\2587\2586\2584\2582\2583\2586\2587\2585\2583\2582\2584\2586\2585\2583\2582\2584\2583\2582";
+  font-size: 0.8em;
+  letter-spacing: 1px;
+}
+
+#workskin .voice .length { margin-left: 0.5em; font-size: 0.85em; }
+
 /* ---- CHAT PHOTOS: pictures sent in a message. They are built the same way in every chat app, with the app's own first word (imsg-, wa-, igdm-, twdm-, dc-):
    <div class="msg in gallery">
      <p class="photos one">
@@ -1110,7 +1139,7 @@
 #workskin .igdm-post-btns > br,
 #workskin .igdm-post-by > br,
 #workskin .typing-indicator > br,
-#workskin .msg.voice > br,
+#workskin .voice > br,
 #workskin .tb-row > br,
 #workskin .wa-call > br,
 #workskin .who > br,
@@ -7532,15 +7561,19 @@
 #workskin .dc .link-img img { display: block; max-width: 100%; border-radius: 0.25rem; }
 
 /* a quote: <div class="dc-quote"> one <p> per paragraph </div>,
-   or <p class="msg in dc-quote"> for a one-line quote */
-#workskin .dc .dc-quote {
+   or <p class="msg in dc-quote"> for a one-line quote.
+   a forwarded message: <div class="msg in dc-fwd"> the top line, anything a message can hold, then a bottom line if you like </div> */
+#workskin .dc .dc-quote,
+#workskin .dc .dc-fwd {
   position: relative;
   padding: 0 0.5rem 0 1rem;
-  color: rgb(92, 94, 102);
 }
 
+#workskin .dc .dc-quote { color: rgb(92, 94, 102); }
+
 /* the grey bar down the left: its own thin shape, rounded all round */
-#workskin .dc .dc-quote::before {
+#workskin .dc .dc-quote::before,
+#workskin .dc .dc-fwd::before {
   content: "";
   position: absolute;
   top: 0;
@@ -7553,6 +7586,81 @@
 
 /* a blank line between quoted paragraphs */
 #workskin .dc .dc-quote p + p { margin-top: 1.375rem; }
+
+/* forwards in a row each get their own bar */
+#workskin .dc .dc-fwd + .dc-fwd { margin-top: 0.5rem; }
+
+/* the grey Forwarded line: <p class="top"><span class="ic ic-forward">&#8618;</span> Forwarded</p> */
+#workskin .dc .dc-fwd .top {
+  margin-bottom: 0.25rem;
+  font-style: italic;
+  font-weight: 600;
+  color: rgb(94, 103, 114);
+}
+
+/* where it came from (optional): <p class="bottom">📚 Server name • 06:33</p> */
+#workskin .dc .dc-fwd .bottom {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: rgb(94, 103, 114);
+}
+
+#workskin .dc .dc-fwd .bottom::after { content: " \203A"; }
+
+/* a voice note: the same markup as every chat app, drawn as Discord's wide pill
+   <p class="msg in voice"> play, wave, length </p> */
+#workskin .dc .voice {
+  display: flex;
+  align-items: center;
+  max-width: 400px;
+  margin: 0.25rem 0;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  border: 1px solid rgb(227, 229, 232);
+  border-radius: 2rem;
+  background-color: rgb(242, 243, 245);
+}
+
+/* the round blue play button */
+#workskin .dc .voice .play {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-right: 0.75rem;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  line-height: 2.25rem;
+  text-align: center;
+  color: rgb(255, 255, 255);
+  background-color: rgb(88, 101, 242);
+}
+
+/* the sound bars: the first half is bright (played), the second half dim */
+#workskin .dc .voice .wave { flex: 1; width: auto; opacity: 1; }
+
+#workskin .dc .voice .wave::before,
+#workskin .dc .voice .wave::after { font-size: 0.6em; letter-spacing: 3px; }
+
+#workskin .dc .voice .wave::before { content: "\2583\2585\2587\2586\2584\2582\2583\2586"; }
+
+#workskin .dc .voice .wave::after {
+  content: "\2583\2585\2587\2586\2584\2582\2583\2586\2587\2585\2583\2582\2584\2586\2585\2583\2582\2584\2583\2582";
+  opacity: 0.3;
+}
+
+#workskin .dc .voice .length { flex: none; margin: 0 0.75rem; font-size: 0.875rem; color: rgb(94, 103, 114); }
+
+/* the 1X speed button and the speaker are added by the skin */
+#workskin .dc .voice .length::after {
+  content: "1X";
+  margin-left: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: rgb(227, 229, 232);
+}
+
+#workskin .dc .voice::after { content: "\1F50A\FE0E"; flex: none; color: rgb(94, 103, 114); }
 
 #workskin .dc .dc-code {
   font-family:
@@ -7907,7 +8015,17 @@
 
 #workskin .dc.theme-dark .dc-quote { color: rgb(181, 186, 193); }
 
-#workskin .dc.theme-dark .dc-quote::before { background-color: rgb(79, 84, 92); }
+#workskin .dc.theme-dark .dc-quote::before,
+#workskin .dc.theme-dark .dc-fwd::before { background-color: rgb(79, 84, 92); }
+
+#workskin .dc.theme-dark .dc-fwd .top,
+#workskin .dc.theme-dark .dc-fwd .bottom,
+#workskin .dc.theme-dark .voice .length,
+#workskin .dc.theme-dark .voice::after { color: rgb(163, 166, 170); }
+
+#workskin .dc.theme-dark .voice { border-color: rgb(32, 34, 37); background-color: rgb(47, 49, 54); }
+
+#workskin .dc.theme-dark .voice .length::after { background-color: rgb(32, 34, 37); }
 
 #workskin .dc.theme-dark a:not(.tl),
 #workskin .dc.theme-dark .fake-link,

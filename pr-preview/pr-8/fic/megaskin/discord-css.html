@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=35908df8" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=915d928b" id="creator-style">
 </head>
 <body>
 <header>
@@ -81,6 +81,8 @@
       <li><a href="#s19-4-5">19.4.5 Dividers</a></li>
       <li><a href="#s19-4-6">19.4.6 Bots</a></li>
       <li><a href="#server-tags">19.4.7 Server Tags</a></li>
+      <li><a href="#s19-4-8">19.4.8 Voice Messages</a></li>
+      <li><a href="#s19-4-9">19.4.9 Forwarded Messages</a></li>
     </ul>
   </li>
   <li><a href="#s19-5">19.5 Images and Links</a>
@@ -361,7 +363,7 @@
 <details>
 <summary>Options: the ten colours</summary>
 
-<p>Adding <code>colour1</code> to <code>colour10</code> to the <code>avatar</code> colours the circle, and adding it to the <code>who</code> line colours the name. The colours are in the core, shared with every app, with brighter shades for names and lighter ones again in the dark theme - see <a href="core-css.html#s3-16">The Ten Colours</a>.</p>
+<p>Adding <code>colour1</code> to <code>colour10</code> to the <code>avatar</code> colours the circle, and adding it to the <code>who</code> line colours the name. The colours are in the core, shared with every app, with brighter shades for names and lighter ones again in the dark theme - see <a href="core-css.html#s3-17">The Ten Colours</a>.</p>
 
 </details>
 
@@ -590,6 +592,59 @@
 <pre><code>#workskin .dc .dc-tag.pfp-shane { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); padding-left: 1.125rem; }</code></pre>
 
 </details>
+
+<h4 id="s19-4-8">19.4.8 Voice Messages</h4>
+
+<pre><code>#workskin .dc .voice {
+  display: flex;
+  align-items: center;
+  max-width: 400px;
+  border-radius: 2rem;
+  ...
+}
+
+#workskin .dc .voice .play {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  color: rgb(255, 255, 255);
+  background-color: rgb(88, 101, 242);
+  ...
+}
+
+#workskin .dc .voice .length::after {
+  content: "1X";
+  ...
+}
+
+#workskin .dc .voice::after { content: "\1F50A\FE0E"; ... }</code></pre>
+
+<p>The voice note's markup and sound bars are shared with the other chat apps (see <a href="core-css.html#s3-13">Voice Notes</a>). Discord turns it into a wide rounded pill, makes the play button a blue circle, and adds a dim second half to the bars, the 1X button and the speaker, so writers don't have to type them. (I've cut the spacing and colours.)</p>
+
+<details>
+<summary>How it works: flex</summary>
+
+<p><code>display: flex</code> lines the parts up in a row and centres them. The wave has <code>flex: 1</code>, so it stretches to fill whatever room is left.</p>
+
+</details>
+
+<h4 id="s19-4-9">19.4.9 Forwarded Messages</h4>
+
+<pre><code>#workskin .dc .dc-quote,
+#workskin .dc .dc-fwd {
+  position: relative;
+  padding: 0 0.5rem 0 1rem;
+}
+
+#workskin .dc .dc-fwd .top {
+  font-style: italic;
+  font-weight: 600;
+  color: rgb(94, 103, 114);
+}
+
+#workskin .dc .dc-fwd .bottom::after { content: " \203A"; }</code></pre>
+
+<p>A forwarded message shares the quote's grey bar, so the two always match. The Forwarded line at the top is grey and italic, and the server line at the bottom is small and grey, with the little arrow added by the skin.</p>
 
 <h3 id="s19-5">19.5 Images and Links</h3>
 

@@ -130,6 +130,33 @@
     </div>
 
     <div class="row">
+      <p class="avatar colour6"></p>
+      <p class="who colour6">DropSomeKnowledge<span class="hide"> (</span><span class="time">Today at 9:13 AM</span><span class="hide">):</span></p>
+      <p class="msg in voice">
+        <span class="play ic ic-play">&#9654;</span>
+        <span class="wave"></span>
+        <span class="length">0:15</span>
+      </p>
+      <p class="msg in"><span class="hide"><em>DropSomeKnowledge:</em> </span>sorry, the cat sat on it</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour1"></p>
+      <p class="who colour1">SwankyUsername<span class="hide"> (</span><span class="time">Today at 9:14 AM</span><span class="hide">):</span></p>
+      <div class="msg in dc-fwd">
+        <p class="top"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
+        <p>chapter 12 though</p>
+        <div class="dc-quote">
+          <p>Ilya laughed into his coffee.</p>
+          <p>"You are ridiculous," he said, and Shane decided that was a yes.</p>
+        </div>
+        <p>I need a minute</p>
+        <p class="bottom">📚 Fic Rec Corner • 06:33</p>
+      </div>
+      <p class="reacts"><span class="hide">[Reactions: </span><span class="dc-reaction me">😂 <span class="count">3</span></span><span class="hide">]</span></p>
+    </div>
+
+    <div class="row">
       <p class="avatar">
         <span class="pfp pfp-shane"></span>
       </p>
@@ -268,6 +295,33 @@
         &lt;p&gt;I'm not crying you're crying&lt;/p&gt;
       &lt;/div&gt;
       &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;SwankyUsername:&lt;/em&gt; &lt;/span&gt;&lt;span class="dc-code"&gt;print("you need to go outside")&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour6"&gt;&lt;/p&gt;
+      &lt;p class="who colour6"&gt;DropSomeKnowledge&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:13 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in voice"&gt;
+        &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+        &lt;span class="wave"&gt;&lt;/span&gt;
+        &lt;span class="length"&gt;0:15&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;DropSomeKnowledge:&lt;/em&gt; &lt;/span&gt;sorry, the cat sat on it&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour1"&gt;&lt;/p&gt;
+      &lt;p class="who colour1"&gt;SwankyUsername&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:14 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="msg in dc-fwd"&gt;
+        &lt;p class="top"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forwarded&lt;/p&gt;
+        &lt;p&gt;chapter 12 though&lt;/p&gt;
+        &lt;div class="dc-quote"&gt;
+          &lt;p&gt;Ilya laughed into his coffee.&lt;/p&gt;
+          &lt;p&gt;"You are ridiculous," he said, and Shane decided that was a yes.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;p&gt;I need a minute&lt;/p&gt;
+        &lt;p class="bottom"&gt;📚 Fic Rec Corner • 06:33&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;&lt;span class="dc-reaction me"&gt;😂 &lt;span class="count"&gt;3&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
 
     &lt;div class="row"&gt;
@@ -869,6 +923,169 @@
 <p>For a little picture instead of an emoji, leave the emoji out of that line and add one more, with the picture's web address. The extra padding makes room for the picture:</p>
 
 <pre><code>#workskin .dc .dc-tag.pfp-shane { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); padding-left: 1.125rem; }</code></pre>
+
+</details>
+
+<h4>Voice Messages</h4>
+
+<p>A voice message is a message with <code>voice</code> on it, holding a <code>play</code> button, an empty <code>wave</code> span and the <code>length</code>. It's the same markup as the other chat apps. The skin draws it as Discord's wide pill, and adds the 1X button and the speaker:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour6"></p>
+      <p class="who colour6">DropSomeKnowledge<span class="hide"> (</span><span class="time">Today at 9:13 AM</span><span class="hide">):</span></p>
+      <p class="msg in voice">
+        <span class="play ic ic-play">&#9654;</span>
+        <span class="wave"></span>
+        <span class="length">0:15</span>
+      </p>
+      <p class="msg in"><span class="hide"><em>DropSomeKnowledge:</em> </span>sorry, the cat sat on it</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour6"&gt;&lt;/p&gt;
+  &lt;p class="who colour6"&gt;DropSomeKnowledge&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:13 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in voice"&gt;
+    &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+    &lt;span class="wave"&gt;&lt;/span&gt;
+    &lt;span class="length"&gt;0:15&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;DropSomeKnowledge:&lt;/em&gt; &lt;/span&gt;sorry, the cat sat on it&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>How it works: the sound bars</summary>
+
+<p>The <code>wave</code> span is left empty and the skin fills it with bars. The first half is bright and the second half dim, like a note that's partly played.</p>
+
+</details>
+
+<h4>Forwarded Messages</h4>
+
+<p>A forwarded message is a message of its own, with <code>dc-fwd</code> on it, and a grey bar down its side like a quote. Its <code>top</code> line says Forwarded. After that, put anything a normal message can have: text, quotes, pictures, voice messages, links and link cards. A <code>bottom</code> line for the server it came from is optional, and it's just text, so it can hold a time or a date. Start it with an emoji for the server's picture:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour1"></p>
+      <p class="who colour1">SwankyUsername<span class="hide"> (</span><span class="time">Today at 9:14 AM</span><span class="hide">):</span></p>
+      <div class="msg in dc-fwd">
+        <p class="top"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
+        <p>chapter 12 though</p>
+        <div class="dc-quote">
+          <p>Ilya laughed into his coffee.</p>
+          <p>"You are ridiculous," he said, and Shane decided that was a yes.</p>
+        </div>
+        <p>I need a minute</p>
+        <p class="bottom">📚 Fic Rec Corner • 06:33</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour1"&gt;&lt;/p&gt;
+  &lt;p class="who colour1"&gt;SwankyUsername&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:14 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="msg in dc-fwd"&gt;
+    &lt;p class="top"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forwarded&lt;/p&gt;
+    &lt;p&gt;chapter 12 though&lt;/p&gt;
+    &lt;div class="dc-quote"&gt;
+      &lt;p&gt;Ilya laughed into his coffee.&lt;/p&gt;
+      &lt;p&gt;"You are ridiculous," he said, and Shane decided that was a yes.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;I need a minute&lt;/p&gt;
+    &lt;p class="bottom"&gt;📚 Fic Rec Corner • 06:33&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: forwarding a voice message</summary>
+
+<p>Put the voice message inside, with <code>voice</code> on a plain paragraph. Reactions go after the forward, outside the grey bar:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour1"></p>
+      <p class="who colour1">SwankyUsername<span class="hide"> (</span><span class="time">Today at 9:14 AM</span><span class="hide">):</span></p>
+      <div class="msg in dc-fwd">
+        <p class="top"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
+        <p class="voice">
+          <span class="play ic ic-play">&#9654;</span>
+          <span class="wave"></span>
+          <span class="length">0:15</span>
+        </p>
+      </div>
+      <p class="reacts"><span class="hide">[Reactions: </span><span class="dc-reaction me">😂 <span class="count">3</span></span><span class="hide">]</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour1"&gt;&lt;/p&gt;
+  &lt;p class="who colour1"&gt;SwankyUsername&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:14 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="msg in dc-fwd"&gt;
+    &lt;p class="top"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forwarded&lt;/p&gt;
+    &lt;p class="voice"&gt;
+      &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+      &lt;span class="wave"&gt;&lt;/span&gt;
+      &lt;span class="length"&gt;0:15&lt;/span&gt;
+    &lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;&lt;span class="dc-reaction me"&gt;😂 &lt;span class="count"&gt;3&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: several forwards in a row</summary>
+
+<p>Each forward is its own message with its own bar, so put them one after the other under the name line. As with any message after the first, start each later one with the hidden name, in a <code>hide</code> paragraph just inside it:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour1"></p>
+      <p class="who colour1">SwankyUsername<span class="hide"> (</span><span class="time">Today at 9:14 AM</span><span class="hide">):</span></p>
+      <div class="msg in dc-fwd">
+        <p class="top"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
+        <p class="voice">
+          <span class="play ic ic-play">&#9654;</span>
+          <span class="wave"></span>
+          <span class="length">0:15</span>
+        </p>
+      </div>
+      <div class="msg in dc-fwd">
+        <p class="hide"><em>SwankyUsername:</em></p>
+        <p class="top"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
+        <p>the new chapter is up!! <span class="fake-link">https://archiveofourown.org/works/123</span></p>
+        <p class="bottom">📚 Fic Rec Corner • 18/11/2026</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour1"&gt;&lt;/p&gt;
+  &lt;p class="who colour1"&gt;SwankyUsername&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:14 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="msg in dc-fwd"&gt;
+    &lt;p class="top"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forwarded&lt;/p&gt;
+    &lt;p class="voice"&gt;
+      &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+      &lt;span class="wave"&gt;&lt;/span&gt;
+      &lt;span class="length"&gt;0:15&lt;/span&gt;
+    &lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="msg in dc-fwd"&gt;
+    &lt;p class="hide"&gt;&lt;em&gt;SwankyUsername:&lt;/em&gt;&lt;/p&gt;
+    &lt;p class="top"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forwarded&lt;/p&gt;
+    &lt;p&gt;the new chapter is up!! &lt;span class="fake-link"&gt;https://archiveofourown.org/works/123&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="bottom"&gt;📚 Fic Rec Corner • 18/11/2026&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
 
 </details>
 
