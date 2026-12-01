@@ -38,9 +38,10 @@
     igfeed: "Instagram feed",
     igone: "Instagram single posts",
     igdm: "Instagram DM",
+    dc: "Discord chat",
     raw: "HTML, as it was"
   };
-  function isChat(b) { return b.type === "imsg" || b.type === "wa" || b.type === "twdm" || b.type === "igdm"; }
+  function isChat(b) { return b.type === "imsg" || b.type === "wa" || b.type === "twdm" || b.type === "igdm" || b.type === "dc"; }
 
   // ---------- state ----------
 
@@ -85,6 +86,8 @@
     b.top = "new"; b.myStory = true; b.stories = ""; // Instagram feed: the top bar and the Stories row
     // Instagram DMs: pictures in the header (and who's in them), the blue tick, and the app screen around it
     if (type === "igdm") { b.headPic = true; b.faces = []; b.tick = false; b.bar = "none"; }
+    // Discord: the kind of channel (# or a locked #, or @ for a DM), its description, and who's typing at the bottom
+    if (type === "dc") { b.chan = "hashtag"; b.sub = ""; b.typers = []; }
     return b;
   }
   // load one of the tutorial's example chats (from fic-builder-examples.js)
@@ -113,20 +116,22 @@
     b.pov = ids[chat.pov] || (S.cast[0] && S.cast[0].id) || "";
     if (chat.from) b.from = ids[chat.from];
     if (chat.faces) b.faces = chat.faces.map(function (n) { return ids[n]; });
+    if (chat.typers) b.typers = chat.typers.map(function (n) { return ids[n]; });
     if (chat.gpFrom) b.gp.from = ids[chat.gpFrom];
     b.msgs = msgs.map(function (line) {
       var x = line[2] || {};
       var m = newMsg(ids[line[0]] || line[0], line[1], x.time);
-      Object.keys(x).forEach(function (k) { if (["reacts", "photos", "link", "reply", "time", "by", "contact", "collabs", "faces", "tags"].indexOf(k) < 0) m[k] = x[k]; });
+      Object.keys(x).forEach(function (k) { if (["reacts", "photos", "link", "reply", "time", "by", "contact", "collabs", "faces", "tags", "dcReacts"].indexOf(k) < 0) m[k] = x[k]; });
+      if (x.dcReacts) m.dcReacts = x.dcReacts.map(function (r) { return { emoji: r.emoji, count: r.count || "1", me: !!r.me }; });
       if (x.by) m.by = ids[x.by];
       if (x.contact) m.contact = ids[x.contact];
       if (x.collabs) m.collabs = x.collabs.map(function (g) { return { who: ids[g[0]], tick: !!g[1] }; });
       if (x.faces) m.faces = x.faces.map(function (n) { return ids[n]; });
       if (x.tags) m.tags = x.tags.map(function (g) { return { who: ids[g[0]], fol: g[1] || "following", tick: !!g[2] }; });
       m.reacts = (x.reacts || []).map(function (r) { return { by: ids[r[0]], emoji: r[1] }; });
-      m.photos = (x.photos || []).map(function (p) { return { url: p.url || "", alt: p.alt || "", desc: p.desc || "", land: !!p.land }; });
+      m.photos = (x.photos || []).map(function (p) { return { url: p.url || "", alt: p.alt || "", desc: p.desc || "", land: !!p.land, spoiler: !!p.spoiler }; });
       if (x.link) m.link = { url: x.link.url || "", showUrl: !!x.link.showUrl, title: x.link.title || "", desc: x.link.desc || "",
-        img: x.link.img || "", alt: x.link.alt || "", video: x.link.video || "", imgdesc: x.link.imgdesc || "" };
+        img: x.link.img || "", alt: x.link.alt || "", video: x.link.video || "", imgdesc: x.link.imgdesc || "", site: x.link.site || "", author: x.link.author || "" };
       return m;
     });
     // a reply: WhatsApp quotes a message, a tweet replies to a person
@@ -578,6 +583,122 @@
     if (b.nav) L.push('  <p class="nav"><span class="ic ic-tw-home">&#8962;</span> <span class="ic ic-tw-search">&#128269;</span> <span class="ic ic-x-grok">&#8856;</span> ' +
       '<span class="ic ic-tw-bell">&#128276;</span>' + (t(b.badge) ? '<span class="badge"><span class="hide"> (</span>' + esc(t(b.badge)) + '<span class="hide">)</span></span>' : "") +
       ' <span class="on ic ic-x-chat">&#128172;</span></p>');
+    L.push("</div>");
+    return L.join("\n");
+  }
+
+  // ---------- Discord ----------
+
+  // a Discord name: a profile's Discord username (or its name, if it has no username), or the name as typed
+  function dcHandle(c) { return appBit(c, "dc", "handle").replace(/^@/, "") || noAt(c.prof.handle); }
+  function dcPlain(c) { return isProfile(c) ? dcHandle(c) || appBit(c, "dc", "name") || nameOf(c) : nameOf(c); }
+  function dcNameHTML(c) { return isProfile(c) ? (dcHandle(c) ? pSpan("handle", c, null, dcHandle(c)) : pSpan("name", c, null, dcPlain(c))) : esc(nameOf(c)); }
+  // the round picture: a colour with nothing in it (Discord has no initials), a picture, or a profile
+  function dcAvatar(c, tag) {
+    var h = circle("avatar", c);
+    if (!isProfile(c) && !picUrl(c.pic)) h = '<span class="avatar ' + colourClass(c) + '"></span>';
+    return tag === "p" ? "<p" + h.slice(5, -7) + "</p>" : h;
+  }
+  function dcColour(c) { return isProfile(c) ? "pfp-" + slugOf(c) : colourClass(c); }
+  // Discord's own ways of marking up words: ||spoiler||, `code`, <@someone>, <@!you>, <@&role>, **bold** and *italics*
+  function dcFmt(text) {
+    return fmt(text)
+      .replace(/`([^`]+)`/g, '<span class="dc-code">$1</span>')
+      .replace(/\|\|(.+?)\|\|/g, '<span class="dc-spoiler-text">$1</span>')
+      .replace(/&lt;@!(.+?)&gt;/g, '<span class="dc-mention me">@$1</span>')
+      .replace(/&lt;@&amp;(.+?)&gt;/g, '<span class="dc-role-mention">@$1</span>')
+      .replace(/&lt;@(.+?)&gt;/g, '<span class="dc-mention">@$1</span>')
+      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/\*(.+?)\*/g, "<i>$1</i>");
+  }
+  function dcReacts(m) {
+    var rs = (m.dcReacts || []).filter(function (r) { return t(r.emoji); });
+    if (!rs.length) return "";
+    return '<p class="reacts"><span class="hide">[Reactions: </span>' + rs.map(function (r) {
+      return '<span class="dc-reaction' + (r.me ? " me" : "") + '">' + esc(t(r.emoji)) + ' <span class="count">' + esc(t(r.count) || "1") + "</span></span>";
+    }).join(" ") + '<span class="hide">]</span></p>';
+  }
+  function dcCard(l) {
+    var L = [];
+    if (t(l.site)) L.push('<p class="link-desc">' + esc(t(l.site)) + "</p>");
+    if (t(l.author)) L.push('<p class="link-desc"><b>' + esc(t(l.author)) + "</b></p>");
+    if (t(l.title)) L.push('<p class="link-title">' + esc(t(l.title)) + "</p>");
+    if (t(l.desc)) L.push('<p class="link-desc">' + esc(t(l.desc)) + "</p>");
+    if (picUrl(l.img)) L.push('<p class="link-img"><img src="' + esc(picUrl(l.img)) + '" alt="' + esc(t(l.alt)) + '"></p>');
+    return ['<div class="link-card">'].concat(ind(L, 1), ["</div>"]);
+  }
+  // the words of a message someone replied to, as Discord shows them in the line above
+  function dcQuoteText(q) {
+    var x = plain(q.text).replace(/\*\*|\*|\|\||`/g, "").replace(/<@[!&]?(.+?)>/g, "@$1").replace(/\s+/g, " ").trim();
+    return x || (shownPhotos(q).length ? "Click to see attachment" : "");
+  }
+  // a NEW line, a date line, or both
+  function dcSys(m) {
+    if (m.from === "dcnew") return '<p class="mob-sys dc-new">' + (t(m.text) ? "<span>" + fmt(m.text) + '</span><span class="hide"> - </span>' : "") + '<span class="dc-new-tag">New</span></p>';
+    if (m.from === "dcjoin") {
+      var c = typer(b0, m), nm = c ? dcPlain(c) : "", tx = t(m.text) || "Welcome, " + nm + ".", i = tx.indexOf(nm);
+      var who = '<b class="' + (c ? dcColour(c) : "") + '">' + (c ? dcNameHTML(c) : "") + "</b>";
+      var line = i < 0 ? who + " " + fmt(tx) : fmt(tx.slice(0, i)) + who + fmt(tx.slice(i + nm.length));
+      return '<p class="mob-sys dc-new-user">' + line + (t(m.time) ? ' <span class="hide">(</span><span class="time">' + esc(t(m.time)) + '</span><span class="hide">)</span>' : "") + "</p>";
+    }
+    return '<p class="mob-sys">' + fmt(m.text) + "</p>";
+  }
+  var b0 = null; // the Discord chat being made, for the join lines
+  function dcTitle(b) {
+    if (t(b.title)) return esc(t(b.title));
+    if (b.chan !== "at-symbol") return "general";
+    var o = dcWith(b); return o ? dcNameHTML(o) : "Someone";
+  }
+  // who a DM is with: whoever was picked, or else the first person in it who isn't the point-of-view character
+  function dcWith(b) { return char(b.dmWith) || others(b)[0]; }
+  function dcHTML(b) {
+    b0 = b;
+    var dm = b.chan === "at-symbol", L = ['<div class="' + containerClass(b, "dc") + '">'];
+    if (b.chan !== "none") L.push('  <p class="mob-header ' + b.chan + '"><span class="hide">' + (dm ? "@" : "#") + ' </span><span class="chat-name">' + dcTitle(b) + "</span>" +
+      (!dm && t(b.sub) ? '<span class="hide"> - </span><span>' + esc(t(b.sub)) + "</span>" : "") + "</p>");
+    // a blank line between the rows and the lines between them, to make the code easier to read
+    var body = [], row = null;
+    function add(lines) { body = body.concat(body.length ? [""] : [], lines); }
+    function close() { if (row) add(['<div class="row">'].concat(ind(row.lines, 1), ["</div>"])); row = null; }
+    b.msgs.forEach(function (m) {
+      if (m.from === "sys" || m.from === "dcnew" || m.from === "dcjoin") { close(); add([dcSys(m)]); return; }
+      var c = char(m.from); if (!c) return;
+      var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo; })[0];
+      if (q && !char(q.from)) q = null;
+      // a reply to a message from before this chat starts
+      if (!q && !m.replyTo && char(m.dcReplyWho)) q = { from: m.dcReplyWho, text: m.dcReplyText || "", photos: [] };
+      // a new name line for someone else, a reply, or a time (no time carries on under the same name)
+      if (!row || row.from !== m.from || q || t(m.time)) {
+        close();
+        row = { from: m.from, first: true, lines: [] };
+        if (q) {
+          var qc = char(q.from);
+          row.lines.push('<p class="reply">' + dcAvatar(qc) + '<span class="hide">Replying to </span><b class="' + dcColour(qc) + '">' + dcNameHTML(qc) + '</b><span class="hide">:</span></p>',
+            '<p class="quote">' + esc(dcQuoteText(q)) + "</p>");
+        }
+        row.lines.push(dcAvatar(c, "p"), '<p class="who ' + dcColour(c) + '">' + dcNameHTML(c) +
+          (m.bot ? ' <span class="dc-bot"></span><span class="hide"> [Verified Bot] </span>' : "") +
+          (t(m.time) ? '<span class="hide"> (</span><span class="time">' + esc(t(m.time)) + '</span><span class="hide">):</span>' : '<span class="hide">:</span>') + "</p>");
+      }
+      var lbl = hideLabel(dcPlain(c)), cls = "msg in" + (m.dcQuote ? " dc-quote" : ""), pics = shownPhotos(m);
+      var words = dcFmt(m.text) + (m.edited ? '<span class="edited"> (edited)</span>' : "");
+      var card = m.link && (t(m.link.site) || t(m.link.author) || t(m.link.title) || t(m.link.desc) || picUrl(m.link.img));
+      if (card) row.lines = row.lines.concat(['<div class="' + cls + '">', "  <p>" + (row.first ? "" : lbl) + words + "</p>"], ind(dcCard(m.link), 1), ["</div>"]);
+      else if (t(m.text) || !pics.length) row.lines.push('<p class="' + cls + '">' + (row.first ? "" : lbl) + words + "</p>");
+      row.first = false;
+      if (pics.length) {
+        var k = 0, gal = chatGallery("dc", "msg in gallery", lbl, pics).join("\n").replace(/<span class="photo">/g, function (x) { return pics[k++].spoiler ? '<span class="photo dc-spoiler">' : x; });
+        row.lines = row.lines.concat(gal.split("\n"));
+      }
+      var rx = dcReacts(m); if (rx) row.lines.push(rx);
+    });
+    close();
+    if (body.length) L = L.concat(['  <div class="mob-body">'], ind(body, 2).map(function (l) { return l.trim() ? l : ""; }), ["  </div>"]);
+    if (b.bar === "empty") L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span><span class="msgbar">' +
+      "Message " + (dm ? "@" + (t(b.title) || (dcWith(b) ? dcPlain(dcWith(b)) : "Someone")) : "#" + (t(b.title) || "general")) + "</span></p>");
+    var ty = (b.typers || []).map(char).filter(Boolean);
+    if (ty.length) L.push('  <p class="dc-typing typing-indicator"><span></span><span></span><span></span>' + (ty.length > 3 ? "Several people are typing..." :
+      ty.map(function (c) { return "<b>" + dcNameHTML(c) + "</b>"; }).reduce(function (s, x, i, a) { return s + (i ? (i === a.length - 1 ? " and " : ", ") : "") + x; }, "") + (ty.length > 1 ? " are typing..." : " is typing...")) + "</p>");
     L.push("</div>");
     return L.join("\n");
   }
@@ -1237,6 +1358,21 @@
     "blocks.N.msgs.N.call": "Turns the message into a call bubble, with a round phone or video icon. Its arrow shows who rang: out for the phone owner's calls, in for someone else's. The message words aren't used.",
     "blocks.N.msgs.N.missed": "A red icon and 'Missed voice call' or 'Missed video call', with 'Tap to call back' instead of how long it lasted.",
     "blocks.N.msgs.N.callLen": "How long the call lasted, like '44 secs', '1 min' or '1 hr'.",
+    // Discord (helpKind "dc"; anything not here uses the chat help)
+    "blocks.N.chan:dc": "A server channel has a # before its name, and a locked one has a padlock. A DM has an @ and the other person's name. 'No header' leaves the top off, for a few messages on their own.",
+    "blocks.N.title:dc": "The channel's name, like 'general'. In a DM, leave it empty to use the other person's name.",
+    "blocks.N.sub:dc": "The channel's description, after its name at the top. Leave it empty for none.",
+    "blocks.N.bar:dc": "The 'Message #general' box at the bottom. It says the channel's name, or the other person's in a DM.",
+    "blocks.N.typers:dc": "Adds the '... is typing' line under the message box, with the typing dots. Four or more people becomes 'Several people are typing...'.",
+    "blocks.N.msgs.N.from:dc": "The first box chooses who wrote the message, from the cast list above. You can also change it to a date line, a red NEW line, or someone joining the server. The big box is the message. The last box is the time by the name, like 'Today at 9:15 AM': leave it empty and the message goes under the one before, if it's from the same person. 'Extras' has pictures, link previews, replies, reactions and more.",
+    "blocks.N.msgs.N.from:dcnew": "A red line with NEW on it, to show where the new messages start. Type a date in the box to put it on the same line, or leave it empty.",
+    "blocks.N.msgs.N.from:dcjoin": "Discord's line when someone joins the server, like 'Welcome, BugsPunny. We hope you brought pizza.' Pick who joined, then type the line with their name in it, and the name is coloured for you. The last box is the time.",
+    "blocks.N.msgs.N.dcfmt:dc": "Discord's own marks work in the message too: **bold**, *italics*, ||spoiler|| (hidden until clicked), `code`, and &lt;@name&gt; for an @mention. &lt;@!name&gt; is a mention of the point-of-view character, which lights the message up in gold, and &lt;@&amp;name&gt; mentions a role.",
+    "blocks.N.msgs.N.bot:dc": "Adds the blue BOT tag after the name. It goes on the first message under a name.",
+    "blocks.N.msgs.N.replyTo:dc": "Pick an earlier message to reply to. Its picture, name and the start of what it said go in a line above this message's name.",
+    "blocks.N.msgs.N.dcQuote:dc": "Shows the message as a quote, with a grey bar down the side, like typing > first in Discord.",
+    "blocks.N.msgs.N.link.site:dc": "The box Discord adds under a message with a link in it. Every line is optional: the website, who made it in bold, the title, a description, and a picture. Put the link itself in the message, as a fake link.",
+    "blocks.N.msgs.N.dcReacts:dc": "Each reaction is an emoji and how many people used it. Tick 'Yours' if the point-of-view character reacted with it too, which gives it a blue outline.",
     // Instagram DMs (helpKind "igdm"; anything not here uses the chat help)
     "blocks.N.group:igdm": "Tick this for a group chat. Each run of messages from one person gets their name above it and their picture beside it.",
     "blocks.N.pics:igdm": "In a group, puts each person's round picture beside the last of their messages in a row, like the real app.",
@@ -1291,7 +1427,7 @@
   function help(path, kind) {
     kind = kind || helpKind;
     var base = path.replace(/\.\d+(?=\.|$)/g, ".N"), k = base + (kind ? ":" + kind : "");
-    if ((kind === "dm" || kind === "igdm") && !HELP[k]) k = base; // a DM uses the chat help unless it has its own
+    if ((kind === "dm" || kind === "igdm" || kind === "dc") && !HELP[k]) k = base; // a DM uses the chat help unless it has its own
     if (!HELP[k] || helped[k]) return "";
     helped[k] = true;
     return '<span class="tut-help" tabindex="0"><span>' + HELP[k] + "</span></span>";
@@ -1397,22 +1533,25 @@
   }
 
   function speakerOptions(b) {
+    if (b.type === "dc") return castOptions().concat([["sys", "Date line"], ["dcnew", "NEW line"], ["dcjoin", "Someone joins"]]);
     return S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov ? " (phone owner)" : "")]; })
       .concat([["sys", "Date or notice line"]]).concat([["typing", "Typing dots"]]);
   }
+  function noteRow(m) { return m.from === "sys" || m.from === "typing" || m.from === "dcnew" || m.from === "dcjoin"; }
 
   function msgRow(b, bi, m, mi) {
-    var P = "blocks." + bi + ".msgs." + mi, wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm", h = [];
-    var side = m.from === b.pov ? " out" : m.from === "sys" || m.from === "typing" ? " sys" : "";
+    var P = "blocks." + bi + ".msgs." + mi, wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm", dc = b.type === "dc", h = [];
+    var side = noteRow(m) ? " sys" : m.from === b.pov && !dc ? " out" : "";
     h.push('<li class="fb-msg' + side + '">');
-    h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, help: m.from === "sys" || m.from === "typing" ? m.from : "", options: speakerOptions(b) }));
-    if (m.from === "typing") { typer(b, m); h.push(field(P + ".by", "", { type: "select", re: true, options: S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov ? " (phone owner)" : "")]; }) })); }
-    else h.push(field(P + ".text", "", { ph: m.from === "sys" ? "Today 11:48 PM" : m.photos.length || m.link ? "(no text, open extras for more)" : "Message", cls: "fb-text" }));
-    if (wa && m.from !== "sys" && m.from !== "typing") h.push(field(P + ".time", "", { ph: "09:15", cls: "fb-time" }));
-    h.push('<span class="fb-tools">' + (m.from === "sys" || m.from === "typing" ? "" : btn("msg-more:" + bi + ":" + mi, m.open ? "Less" : "Extras", "Extras for this message")) +
+    h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, help: noteRow(m) ? m.from : "", options: speakerOptions(b) }));
+    if (m.from === "typing" || m.from === "dcjoin") { typer(b, m); h.push(field(P + ".by", "", { type: "select", re: true, options: S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov && !dc ? " (phone owner)" : "")]; }) })); }
+    if (m.from !== "typing") h.push(field(P + ".text", "", { ph: m.from === "sys" ? (dc ? "October 2, 2022" : "Today 11:48 PM") : m.from === "dcnew" ? "(a date, if you like)" : m.from === "dcjoin" ? "Welcome, " + (char(m.by) ? dcPlain(char(m.by)) : "") + ". We hope you brought pizza." : m.photos.length || m.link ? "(no text, open extras for more)" : "Message", cls: "fb-text" }));
+    if ((wa || dc) && !noteRow(m) || m.from === "dcjoin") h.push(field(P + ".time", "", { ph: dc ? (mi && b.msgs[mi - 1].from === m.from ? "(goes under it)" : "Today at 9:15 AM") : "09:15", cls: "fb-time" + (dc ? " fb-dctime" : "") }));
+    h.push('<span class="fb-tools">' + (noteRow(m) ? "" : btn("msg-more:" + bi + ":" + mi, m.open ? "Less" : "Extras", "Extras for this message")) +
       btn("msg-up:" + bi + ":" + mi, "&uarr;", "Move up") + btn("msg-down:" + bi + ":" + mi, "&darr;", "Move down") +
       btn("msg-ins:" + bi + ":" + mi, "+", "Add a message under this one") + btn("msg-del:" + bi + ":" + mi, "&times;", "Delete this message") + "</span></div>");
-    if (m.open && m.from !== "sys" && m.from !== "typing") {
+    if (m.open && dc && !noteRow(m)) h.push(dcExtras(b, bi, m, mi, P));
+    else if (m.open && !noteRow(m)) {
       // in the order the message shows them: what's above the bubble, then what's in it, then what's under it
       var me = m.from === b.pov, imsg = !wa && !dm && !ig;
       h.push('<div class="fb-extras">');
@@ -1524,6 +1663,43 @@
     return h.join("");
   }
 
+  // Discord: a message's extras, in the order it shows them
+  function dcExtras(b, bi, m, mi, P) {
+    var h = ['<div class="fb-extras">'];
+    h.push('<p class="hint">Select some words in the message, then press one of these:' + help(P + ".dcfmt") + '</p><div class="fb-fmt">' + [["bold", "Bold"], ["ital", "Italics"], ["spoiler", "Spoiler"], ["mention", "@mention"], ["mentionme", "@mention of you"], ["role", "@role"], ["code", "Code"],
+      ["tl", "Translation"], ["egg", "Easter egg"], ["link", "Fake link"]].map(function (x) { return btn("fmt:" + x[0], x[1]); }).join(" ") + "</div>");
+    h.push(field(P + ".bot", "BOT tag by the name", { type: "check" }));
+    h.push(replyField(b, P, mi));
+    if (!m.replyTo) h.push('<div class="fb-row">' + field(P + ".dcReplyWho", "Or replying to", { type: "select", re: true, options: [["", "Nobody"]].concat(castOptions()) }) +
+      (char(m.dcReplyWho) ? field(P + ".dcReplyText", "", { ph: "What they said, from before this chat starts" }) : "") + "</div>");
+    h.push(field(P + ".dcQuote", "A quote (with a bar down the side)", { type: "check" }));
+    h.push('<p class="hint">Pictures (up to four):</p>');
+    m.photos.forEach(function (ph, k) {
+      var K = P + ".photos." + k;
+      h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + btn("photo-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
+        field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) +
+        '<div class="fb-row">' + field(K + ".land", "Landscape picture", { type: "check" }) + field(K + ".spoiler", "Spoiler (hidden until clicked)", { type: "check" }) + "</div></div>");
+    });
+    if (m.photos.length < 4) h.push(btn("photo-add:" + bi + ":" + mi, "+ Picture"));
+    if (!m.link) h.push(" " + btn("link-add:" + bi + ":" + mi, "+ Link preview"));
+    else {
+      var K = P + ".link";
+      h.push('<div class="fb-acct"><p class="hint">Link preview, under the message: ' + btn("link-del:" + bi + ":" + mi, "Remove") + help(K + ".site") + "</p>" +
+        field(K + ".site", "", { ph: "The website, like YouTube", wrap: true }) + field(K + ".author", "", { ph: "Who made it (in bold), like Cats on Keyboards", wrap: true }) +
+        field(K + ".title", "", { ph: "The title", wrap: true }) + field(K + ".desc", "", { ph: "A description", wrap: true }) +
+        field(K + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + "</div>");
+    }
+    h.push(field(P + ".edited", "Edited", { type: "check" }));
+    h.push('<p class="hint">Reactions:' + help(P + ".dcReacts") + "</p>");
+    (m.dcReacts || []).forEach(function (r, k) {
+      var K = P + ".dcReacts." + k;
+      h.push('<div class="fb-row">' + field(K + ".emoji", "", { ph: "😂", cls: "fb-emoji" }) + field(K + ".count", "", { ph: "1", cls: "fb-time" }) +
+        field(K + ".me", "Yours", { type: "check" }) + btn("dcr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
+    });
+    h.push(btn("dcr-add:" + bi + ":" + mi, "+ Reaction"));
+    h.push("</div>");
+    return h.join("");
+  }
   // pick an earlier message to reply to (WhatsApp and Twitter/X DMs)
   function replyField(b, P, mi) {
     var earlier = b.msgs.slice(0, mi).filter(function (x) { return char(x.from); });
@@ -1759,6 +1935,38 @@
     h.push("</details>");
     return h.join("");
   }
+  // Discord: the channel at the top, how the chat looks, then (after the messages) the message box and who's typing
+  function dcSettings(b, i) {
+    var P = "blocks." + i, h = [], dm = b.chan === "at-symbol";
+    h.push("<details" + (b.open ? " open" : "") + ' data-open="' + P + '.open"><summary>Chat settings</summary>');
+    h.push('<div class="fb-grid">');
+    h.push("<div>" + field(P + ".chan", "Channel", { type: "select", re: true, options: [["hashtag", "# A server channel"], ["locked", "A locked channel"], ["at-symbol", "@ A DM"], ["none", "No header"]] }) + "</div>");
+    if (b.chan !== "none") h.push("<div>" + field(P + ".title", dm ? "Name at the top" : "Channel name", { ph: dm ? "The other person's username" : "general" }) + "</div>");
+    h.push("</div>");
+    if (b.chan !== "none" && !dm) h.push(field(P + ".sub", "What the channel is for", { ph: "for general conversation (keep it clean!)" }));
+    if (dm) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose screen is it?", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
+      field(P + ".dmWith", "Who is the DM with?", { type: "select", re: true, options: [["", "The other person in the chat"]].concat(castOptions()) }) + "</div></div>");
+    h.push('<div class="fb-grid">');
+    h.push("<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>");
+    h.push("<div>" + field(P + ".scroll", "Long chats", { type: "select", options: [["", "Scroll inside the window"], ["no-scroll", "Show it all"]] }) + "</div>");
+    h.push("</div>");
+    h.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
+    h.push("</details>");
+    return h.join("");
+  }
+  function dcFooter(b, i) {
+    var P = "blocks." + i, h = [];
+    if (!b.typers) b.typers = [];
+    h.push('<details class="fb-foot"' + (b.footOpen !== false ? " open" : "") + ' data-open="' + P + '.footOpen"><summary>Footer</summary>');
+    h.push(field(P + ".bar", "Message box", { type: "select", options: [["none", "None"], ["empty", "Yes"]] }));
+    h.push('<p class="hint">Who\'s typing, under the message box:' + help(P + ".typers") + "</p>");
+    b.typers.forEach(function (x, k) {
+      h.push('<div class="fb-row">' + field(P + ".typers." + k, "", { type: "select", options: castOptions() }) + btn("typer-del:" + i + ":" + k, "&times;", "Remove") + "</div>");
+    });
+    h.push(btn("typer-add:" + i, "+ Someone typing"));
+    h.push("</details>");
+    return h.join("");
+  }
   // Instagram DMs: who's in the header pictures (one, or two for a group), and the blue tick
   function igdmHeadSettings(b, P) {
     var h = [];
@@ -1805,7 +2013,7 @@
   };
   function blockCard(b, i) {
     var P = "blocks." + i, h = [], chat = isChat(b);
-    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : chat ? "" : /^ig/.test(b.type) ? "ig" : "tw";
+    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : b.type === "dc" ? "dc" : chat ? "" : /^ig/.test(b.type) ? "ig" : "tw";
     h.push('<section class="fb-block" data-i="' + i + '">');
     if (b.type === "raw") {
       // HTML that couldn't be read into boxes, kept just as it was
@@ -1828,7 +2036,7 @@
       (b.fold ? "&#9656; " : "&#9662; ") + "<b>" + (i + 1) + ". " + KINDS[b.type] + "</b>" + (b.fold && what ? ' <span class="hint">' + what + "</span>" : "") + "</button>" +
       '<span class="fb-tools">' + btn("blk-up:" + i, "&uarr;", "Move up") + btn("blk-down:" + i, "&darr;", "Move down") + btn("blk-del:" + i, "&times;", "Delete this") + "</span></div>");
     if (b.fold) { helpKind = ""; return h.concat(["</section>"]).join(""); }
-    if (chat) h.push(chatSettings(b, i));
+    if (chat) h.push(b.type === "dc" ? dcSettings(b, i) : chatSettings(b, i));
     else if (/^ig/.test(b.type)) {
       var feed = b.type === "igfeed";
       h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div><div>" +
@@ -1860,7 +2068,7 @@
       '<p class="hint">' + (SCRIPT_HINTS[chat ? "chat" : b.type]) + "</p>" +
       btn("script:" + i, chat ? "Add these messages" : /^ig/.test(b.type) ? "Add these posts" : "Add these tweets") + "</div>");
     // the footer comes after everything in it
-    if (chat) h.push(chatFooter(b, i));
+    if (chat) h.push(b.type === "dc" ? dcFooter(b, i) : chatFooter(b, i));
     if (b.type === "twthread") h.push('<div class="fb-grid"><div>' + field(P + ".bar", "Tweet your reply bar at the bottom", { type: "select", options: [["empty", "Yes"], ["none", "No"]] }) + "</div></div>");
     h.push("</section>");
     helpKind = "";
@@ -2363,6 +2571,133 @@
       } else bubbles([n], null);
     });
     if (b.group) gpBack(b, hp); else looks(others(b)[0], hp);
+    return b;
+  };
+
+  // ---------- reading Discord back ----------
+
+  // a message's words, with Discord's own marks put back: **bold**, *italics*, ||spoiler||, `code` and the @mentions
+  function dcTextBack(nodes) {
+    return nodes.map(function (n) {
+      if (n.nodeType === 3) return n.nodeValue;
+      var inner = function () { return dcTextBack(Array.prototype.slice.call(n.childNodes)); };
+      if (is(n, "b")) return "**" + inner() + "**";
+      if (is(n, "i")) return "*" + inner() + "*";
+      if (is(n, "span.dc-spoiler-text")) return "||" + inner() + "||";
+      if (is(n, "span.dc-code")) return "`" + n.textContent + "`";
+      if (is(n, "span.dc-mention, span.dc-role-mention")) {
+        var x = n.textContent; if (x.charAt(0) !== "@") no();
+        return (n.classList.contains("dc-role-mention") ? "<@&" : n.classList.contains("me") ? "<@!" : "<@") + x.slice(1) + ">";
+      }
+      return textBack([n]);
+    }).join("");
+  }
+  // who a name is: a profile (by its handle or name span), or a one-off by the name typed, coloured like the line it's in
+  function dcWho(el) {
+    var p = el.querySelector("span.handle[class*=pfp-], span.name[class*=pfp-]");
+    if (p) {
+      var c = personBySlug(p.className.match(/pfp-([a-z0-9-]+)/)[1]), h = p.querySelector(".hide");
+      if (h && p.classList.contains("handle")) learn(c, "dc", "handle", h.textContent);
+      return c;
+    }
+    var x = el.cloneNode(true); x.querySelectorAll(".hide, .time, .dc-bot").forEach(function (y) { y.remove(); });
+    var o = personByName(words(x), false); looks(o, el); return o;
+  }
+  READERS.dc = function (els) {
+    var el = els[0]; if (els.length !== 1) no();
+    var b = newBlock("dc"); settings(b, el, "dc"); b.chan = "none"; b.bar = "none"; b0 = b;
+    var ks = kids(el), k = 0;
+    if (is(ks[k], "p.mob-header")) {
+      var hd = ks[k++], ch = ["hashtag", "locked", "at-symbol"].filter(function (x) { return hd.classList.contains(x); })[0];
+      if (!ch) no();
+      var hk = kids(hd); if (!is(hk[1], "span.chat-name")) no();
+      b.chan = ch;
+      b.title = hk[1].querySelector(".handle, .name") ? "" : hk[1].textContent;
+      if (hk[3]) b.sub = hk[3].textContent;
+      // in a DM, the name at the top is the other person: whose screen it is comes from that, once the messages are in
+      var other = ch === "at-symbol" && hk[1].querySelector(".handle, .name") ? dcWho(hk[1]) : null;
+    }
+    var body = is(ks[k], "div.mob-body") ? ks[k++] : null;
+    if (is(ks[k], "p.footer")) { k++; b.bar = "empty"; }
+    if (is(ks[k], "p.dc-typing")) b.typers = Array.prototype.map.call(ks[k++].querySelectorAll(":scope > b"), function (x) { return dcWho(x).id; });
+    if (ks[k]) no();
+    var m = null;
+    function sys(n) {
+      if (n.classList.contains("dc-new")) {
+        var sk = kids(n); b.msgs.push(m = newMsg("dcnew", sk.length > 1 ? textBack(inl(sk[0])) : "")); return;
+      }
+      if (n.classList.contains("dc-new-user")) {
+        var ns = inl(n), tm = "", bb = n.querySelector(":scope > b"); if (!bb) no();
+        if (is(ns[ns.length - 1], "span.hide") && is(ns[ns.length - 2], "span.time")) { ns.pop(); tm = ns.pop().textContent; ns.pop(); }
+        var who = dcWho(bb), nm = dcPlain(who);
+        b.msgs.push(m = newMsg("dcjoin", ns.map(function (x) { return x === bb ? nm : x.nodeType === 3 ? x.nodeValue : textBack([x]); }).join("").trim(), tm));
+        m.by = who.id; return;
+      }
+      b.msgs.push(m = newMsg("sys", textBack(inl(n))));
+    }
+    (body ? kids(body) : []).forEach(function (n) {
+      if (is(n, "p.mob-sys")) { sys(n); return; }
+      if (!is(n, "div.row")) no();
+      var rk = kids(n), quote = null;
+      if (is(rk[0], "p.reply")) {
+        var rb = rk.shift().querySelector(":scope > b"), rq = rk.shift(); if (!rb || !is(rq, "p.quote")) no();
+        quote = { who: dcWho(rb), text: rq.textContent };
+      }
+      var av = rk.shift(), wl = rk.shift(); if (!is(av, "p.avatar") || !is(wl, "p.who")) no();
+      var c = dcWho(wl); looks(c, av);
+      var tm = wl.querySelector(".time"), first = true, start = b.msgs.length;
+      function msg() { m = newMsg(c.id, ""); if (first) { m.time = tm ? tm.textContent : ""; m.bot = !!wl.querySelector(".dc-bot"); } first = false; b.msgs.push(m); return m; }
+      function msgWords(p) {
+        var ns = inl(p), lbl = labelOf(ns);
+        if (is(ns[ns.length - 1], "span.edited")) { ns.pop(); m.edited = true; }
+        m.text = dcTextBack(ns).trim();
+        return lbl;
+      }
+      rk.forEach(function (p) {
+        if (is(p, "p.reacts")) {
+          if (!m || b.msgs.length === start) no();
+          m.dcReacts = Array.prototype.map.call(p.querySelectorAll(":scope > span.dc-reaction"), function (r) {
+            var cn = r.querySelector(".count"), x = r.cloneNode(true); x.querySelector(".count").remove();
+            return { emoji: x.textContent.trim(), count: cn ? cn.textContent : "", me: r.classList.contains("me") };
+          });
+          return;
+        }
+        if (is(p, "div.msg.gallery")) {
+          var g = galleryBack(p, "dc"); if (g.rest.length) no();
+          // pictures straight after the words they were sent with
+          var prev = b.msgs.length > start && !m.photos.length && !m.dcReacts && !m.link ? m : msg();
+          prev.photos = g.photos;
+          Array.prototype.forEach.call(p.querySelectorAll("span.photo"), function (x, i) { if (x.classList.contains("dc-spoiler")) prev.photos[i].spoiler = true; });
+          return;
+        }
+        if (is(p, "div.msg.in")) {
+          var dk = kids(p); if (dk.length !== 2 || !is(dk[0], "p") || !is(dk[1], "div.link-card")) no();
+          msg(); m.dcQuote = p.classList.contains("dc-quote"); msgWords(dk[0]);
+          var l = m.link = { url: "", showUrl: false, site: "", author: "", title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" }, seen = false;
+          kids(dk[1]).forEach(function (x) {
+            if (is(x, "p.link-title")) { l.title = x.textContent; seen = true; }
+            else if (is(x, "p.link-desc") && x.querySelector(":scope > b")) l.author = x.textContent;
+            else if (is(x, "p.link-desc")) { if (seen) l.desc = x.textContent; else l.site = x.textContent; }
+            else if (is(x, "p.link-img")) { var im = x.querySelector("img"); if (!im) no(); l.img = im.getAttribute("src"); l.alt = im.getAttribute("alt") || ""; }
+            else no();
+          });
+          return;
+        }
+        if (!is(p, "p.msg.in")) no();
+        msg(); m.dcQuote = p.classList.contains("dc-quote"); msgWords(p);
+      });
+      if (b.msgs.length === start) no();
+      if (quote) {
+        var q = b.msgs.slice(0, start).reverse().filter(function (x) { return x.from === quote.who.id && dcQuoteText(x) === quote.text; })[0];
+        if (q) b.msgs[start].replyTo = q.id;
+        else { b.msgs[start].dcReplyWho = quote.who.id; b.msgs[start].dcReplyText = quote.text; }
+      }
+    });
+    if (b.chan === "at-symbol") {
+      var title = b.title, me = b.msgs.filter(function (x) { var c = char(x.from); return c && (other ? c !== other : dcPlain(c) !== title); })[0];
+      b.pov = me ? me.from : "";
+      if (other) b.dmWith = other.id;
+    }
     return b;
   };
 
@@ -2945,6 +3280,7 @@
     if (b.type === "twdm") return twdmHTML(b);
     if (b.type === "igfeed" || b.type === "igone") return igFeedHTML(b);
     if (b.type === "igdm") return igdmHTML(b);
+    if (b.type === "dc") return dcHTML(b);
     return "";
   }
   // which app a piece of HTML is from, by the Megaskin's classes
@@ -2953,6 +3289,7 @@
     if (is(el, ".mob.wa")) return "wa";
     if (is(el, ".mob.twdm")) return "twdm";
     if (is(el, ".mob.igdm")) return "igdm";
+    if (is(el, ".mob.dc")) return "dc";
     if (is(el, ".tw-feed")) return "tw";
     if (is(el, ".mob.tw")) return "twone";
     if (is(el, ".mob.ig, .ig-feed")) return "ig";
@@ -3017,6 +3354,12 @@
       // a picture circle in an Instagram or Twitter DM was avatar or avatar: now it's avatar, like every chat's
       if (c.matches(".mob.igdm, .mob.twdm")) Array.prototype.slice.call(c.querySelectorAll(".avatar, .avatar")).forEach(function (x) {
         x.setAttribute("class", x.getAttribute("class").replace(/(^|\s)(ig|tw)-pfp(?=\s|$)/, "$1avatar")); hit = true;
+      });
+      // the picture beside a Discord name was a span: now it's a p, so AO3 doesn't wrap it in one of its own
+      if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.row > span.avatar")).forEach(function (x) {
+        var p = document.createElement("p"); p.className = x.className;
+        while (x.firstChild) p.appendChild(x.firstChild);
+        x.parentNode.replaceChild(p, x); hit = true;
       });
       // old WhatsApp typing dots were a div with p's (and a name line in a group); now they're one p like every other app
       [c].concat(Array.prototype.slice.call(c.querySelectorAll("div.msg.typing-indicator"))).forEach(function (d) {
@@ -3159,7 +3502,7 @@
         hit = true;
       });
       // old Twitter DM replies: the quote was a "msg" bubble, and someone else's "Replied to" line had no side
-      Array.prototype.slice.call(c.querySelectorAll("p.quote.msg, p.reply:not(.out):not(.in)")).forEach(function (q) {
+      if (c.matches(".mob.twdm")) Array.prototype.slice.call(c.querySelectorAll("p.quote.msg, p.reply:not(.out):not(.in)")).forEach(function (q) {
         if (q.classList.contains("quote")) q.classList.remove("msg"); else q.classList.add("in");
         hit = true;
       });
@@ -3316,13 +3659,13 @@
         // a new message or tweet is from the last person, or else from the first person in the cast
         var lastM = b.msgs[b.msgs.length - 1], who = lastM && char(lastM.from) ? lastM.from : char(b.pov) ? b.pov : S.cast[0] && S.cast[0].id;
         if (!who) { var someone = newChar("Someone"); S.cast.push(someone); who = someone.id; }
-        b.msgs.push(newMsg(who, "", lastM ? lastM.time : ""));
+        b.msgs.push(newMsg(who, "", lastM && b.type !== "dc" ? lastM.time : ""));
         // in a thread, the button at the bottom starts a new reply to the original tweet
         // and the tweet it answers gets one more reply
         if (b.type === "twthread" && b.msgs.length > 1) { b.msgs[b.msgs.length - 1].replyTo = b.msgs[0].from; b.msgs[0].replies = bumpCount(b.msgs[0].replies); }
         break;
       case "msg-ins":
-        b.msgs.splice(n[1] + 1, 0, newMsg(m.from, "", m.time));
+        b.msgs.splice(n[1] + 1, 0, newMsg(m.from, "", b.type === "dc" ? "" : m.time));
         if (b.type === "twthread") m.replies = bumpCount(m.replies); // a reply to this tweet
         break;
       case "msg-up": move(b.msgs, n[1], -1); break;
@@ -3331,6 +3674,10 @@
       case "msg-more": m.open = !m.open; break;
       case "tap-add": m.reacts.push({ by: b.pov, emoji: "" }); break;
       case "tap-del": m.reacts.splice(n[2], 1); break;
+      case "dcr-add": (m.dcReacts = m.dcReacts || []).push({ emoji: "", count: "1", me: false }); break;
+      case "dcr-del": m.dcReacts.splice(n[2], 1); break;
+      case "typer-add": (b.typers = b.typers || []).push((others(b)[0] || S.cast[0] || {}).id || ""); break;
+      case "typer-del": b.typers.splice(n[1], 1); break;
       case "photo-add": m.photos.push({ url: "", alt: "", desc: "", land: false }); break;
       case "photo-del": m.photos.splice(n[2], 1); break;
       case "face-add": (m.faces = m.faces || []).push(S.cast[0] ? S.cast[0].id : ""); break;
@@ -3382,7 +3729,11 @@
       var t = prompt(kind === "tl" ? "What does \"" + sel + "\" mean?" : "What's the hidden text behind \"" + sel + "\"?");
       if (!t) return;
       out = kind === "tl" ? "[[" + sel + "|" + t + "]]" : "{{" + sel + "|" + t + "}}";
-    } else out = "<<" + sel + ">>";
+    } else {
+      // a fake link, or Discord's own marks round the words (an @mention's @ is added for you)
+      var ends = { link: ["<<", ">>"], bold: ["**", "**"], ital: ["*", "*"], spoiler: ["||", "||"], code: ["`", "`"], mention: ["<@", ">"], mentionme: ["<@!", ">"], role: ["<@&", ">"] }[kind];
+      out = ends[0] + (/^(mention|mentionme|role)$/.test(kind) ? sel.replace(/^@/, "") : sel) + ends[1];
+    }
     el.value = v.slice(0, s) + out + v.slice(e);
     el.focus();
     el.selectionStart = el.selectionEnd = s + out.length;
