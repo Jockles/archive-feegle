@@ -75,6 +75,7 @@
       <li><a href="#server-tags">18.3.13 Server Tags</a></li>
       <li><a href="#s18-3-14">18.3.14 Voice Messages</a></li>
       <li><a href="#s18-3-15">18.3.15 Forwarded Messages</a></li>
+      <li><a href="#s18-3-16">18.3.16 Calls</a></li>
     </ul>
   </li>
   <li><a href="#s18-4">18.4 Images and Links</a>
@@ -757,6 +758,13 @@
       </p>
       <p class="msg in">I will hide it in <span class="dc-spoiler-text">my hockey bag</span>. he never looks in there</p>
     </div>
+
+    <div class="dc-call">
+      <span class="ic ic-phone">&#128222;</span><span class="hide"> </span>
+      <b>Call Ended</b><span class="hide"> - </span>
+      <span class="length">12 minutes – 05/10/2026 14:34</span>
+      <span class="faces"><span class="face colour4">HP</span><span class="face"><span class="pfp pfp-ilya"></span></span></span>
+    </div>
   </div>
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
@@ -886,6 +894,13 @@
         &lt;span class="time"&gt;Today at 2:21 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="msg in"&gt;I will hide it in &lt;span class="dc-spoiler-text"&gt;my hockey bag&lt;/span&gt;. he never looks in there&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="dc-call"&gt;
+      &lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+      &lt;b&gt;Call Ended&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+      &lt;span class="length"&gt;12 minutes – 05/10/2026 14:34&lt;/span&gt;
+      &lt;span class="faces"&gt;&lt;span class="face colour4"&gt;HP&lt;/span&gt;&lt;span class="face"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;p class="footer"&gt;
@@ -1885,6 +1900,51 @@
     &lt;p&gt;pie count so far: 3 pumpkin, 1 pecan&lt;/p&gt;
     &lt;p class="bottom"&gt;🏒 Metros Families • 10/04/2026&lt;/p&gt;
   &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4 id="s18-3-16">18.3.16 Calls</h4>
+
+<p>In a DM, a call shows as a grey box between the messages. Put a <code>dc-call</code> box between the rows, with the phone icon, a bold line for what happened, and a <code>length</code> line for how long it was and when it ended. The <code>faces</code> at the end are whoever joined, one <code>face</code> each, with initials and a colour or a profile picture inside:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="dc-call">
+      <span class="ic ic-phone">&#128222;</span><span class="hide"> </span>
+      <b>Call Ended</b><span class="hide"> - </span>
+      <span class="length">12 minutes – 05/10/2026 14:34</span>
+      <span class="faces"><span class="face colour4">HP</span><span class="face"><span class="pfp pfp-ilya"></span></span></span>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="dc-call"&gt;
+  &lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  &lt;b&gt;Call Ended&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+  &lt;span class="length"&gt;12 minutes – 05/10/2026 14:34&lt;/span&gt;
+  &lt;span class="faces"&gt;&lt;span class="face colour4"&gt;HP&lt;/span&gt;&lt;span class="face"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: a missed call</summary>
+
+<p>Add <code>missed</code> to the box and the bold line turns red. Just give the time, and leave out the faces, because nobody joined:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="dc-call missed">
+      <span class="ic ic-phone">&#128222;</span><span class="hide"> </span>
+      <b>Missed call from irozanov</b><span class="hide"> - </span>
+      <span class="length">05/10/2026 14:10</span>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="dc-call missed"&gt;
+  &lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  &lt;b&gt;Missed call from irozanov&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+  &lt;span class="length"&gt;05/10/2026 14:10&lt;/span&gt;
 &lt;/div&gt;</code></pre>
 
 </details>
