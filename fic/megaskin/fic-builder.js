@@ -3767,10 +3767,6 @@
       if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.dc-start > p.servers, div.dc-start > p.servers > span.dot")).forEach(function (x) {
         x.classList.replace(x.classList.contains("servers") ? "servers" : "dot", x.classList.contains("servers") ? "dc-servers" : "dc-dot"); hit = true;
       });
-      // a Discord call was dc-call, two group pictures were dc-group, and the header's Online line was online: now call, avatars and status, like the other apps
-      if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.mob-body > div.dc-call, span.dc-group, p.mob-header > span.online:not(.avatar)")).forEach(function (x) {
-        x.className = x.className.replace(/(^|\s)(dc-call|dc-group|online)(?=\s|$)/, function (a, sp, w) { return sp + { "dc-call": "call", "dc-group": "avatars", online: "status" }[w]; }); hit = true;
-      });
       // the unread count by a Discord back arrow was just the number: now it has hidden brackets, like Twitter's
       if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("p.mob-header > span.back > span.badge")).forEach(function (x) {
         if (x.querySelector(".hide")) return;
