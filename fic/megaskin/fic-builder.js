@@ -2308,7 +2308,7 @@
   }
   function personByName(name, profileOk) {
     name = String(name || "").trim(); if (!name) no();
-    var c = S.cast.filter(function (c) { return c.kind === "oneoff" && nameOf(c) === name; })[0];
+    var c = S.cast.filter(function (c) { return c.kind === "oneoff" && nameOf(c) === name && (!ownLooks || fresh.indexOf(c.id) >= 0); })[0];
     if (!c && profileOk) c = S.cast.filter(function (c) { return isProfile(c) && (nameOf(c) === name || shownName(c) === name); })[0];
     return c || freshChar(name);
   }
@@ -3455,7 +3455,10 @@
   }
   function rawBlock(html) { var b = newBlock("raw"); b.html = html.trim(); return b; }
   // one chat's HTML into a block, or null if it isn't one this builder makes in just that way
-  function readChat(els) {
+  // a one-off already in the cast who looks different here (another colour or picture) is read as someone new
+  var ownLooks = false;
+  function readChat(els, own) {
+    ownLooks = !!own;
     var keep = JSON.stringify(S.cast), html = els.map(function (e) { return e.outerHTML; }).join("\n");
     fresh = [];
     try {
@@ -3480,10 +3483,10 @@
         });
       });
       b.altPics = Object.keys(alts).map(function (id) { return nameOf(char(id)) + ": " + alts[id]; }).join("\n");
-      if (canon(blockHTML(b)) === canon(html)) return b;
+      if (canon(blockHTML(b)) === canon(html)) { ownLooks = false; return b; }
     } catch (e) { /* not one we can read */ }
     S.cast = JSON.parse(keep);
-    return null;
+    return own ? (ownLooks = false, null) : readChat(els, true);
   }
   // a chat made before the skin's class names changed: the same chat with each old name swapped for its new one
   // (from class-names.js), or null if it has none of the old names
