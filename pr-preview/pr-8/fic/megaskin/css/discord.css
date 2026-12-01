@@ -263,10 +263,17 @@
 #workskin .dc .link-card {
   margin: 0.25rem 0;
   padding: 0.5rem 1rem 1rem 0.75rem;
-  border-left: 0.25rem solid rgb(255, 0, 0);
+  border-left: 0.25rem solid rgb(227, 229, 232);
   border-radius: 0.25rem;
   max-width: 432px;
 }
+
+/* the edge colour: <div class="link-card youtube">
+   to add your own, copy a line and change the name and colour */
+#workskin .dc div.link-card.youtube { border-left-color: rgb(255, 0, 0); }
+#workskin .dc div.link-card.tumblr { border-left-color: rgb(0, 25, 53); }
+#workskin .dc div.link-card.ao3 { border-left-color: rgb(153, 0, 0); }
+#workskin .dc div.link-card.twitter { border-left-color: rgb(29, 155, 240); }
 
 #workskin .dc .link-title { font-weight: 600; }
 
@@ -276,12 +283,17 @@
 
 #workskin .dc .link-img img { display: block; max-width: 100%; border-radius: 0.25rem; }
 
-/* a blockquote: <p class="msg in dc-quote"> */
+/* a quote: <div class="dc-quote"> one <p> per paragraph </div>,
+   or <p class="msg in dc-quote"> for a one-line quote */
 #workskin .dc .dc-quote {
   padding: 0 0.5rem 0 0.75rem;
   border-left: 0.25rem solid rgb(199, 204, 209);
   border-radius: 0.25rem;
+  color: rgb(92, 94, 102);
 }
+
+/* a blank line between quoted paragraphs */
+#workskin .dc .dc-quote p + p { margin-top: 1.375rem; }
 
 #workskin .dc .dc-code {
   font-family:
@@ -609,9 +621,11 @@
   background-color: rgb(47, 49, 54);
 }
 
+#workskin .dc.theme-dark .link-card { border-left-color: rgb(32, 34, 37); }
+
 #workskin .dc.theme-dark .time, #workskin .dc.theme-dark .edited, #workskin .dc.theme-dark .mob-sys { color: rgb(163, 166, 170); }
 
-#workskin .dc.theme-dark .dc-quote { border-color: rgb(79, 84, 92); }
+#workskin .dc.theme-dark .dc-quote { border-color: rgb(79, 84, 92); color: rgb(181, 186, 193); }
 
 #workskin .dc.theme-dark a:not(.tl),
 #workskin .dc.theme-dark .fake-link,

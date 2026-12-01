@@ -1,4 +1,4 @@
-<p>Thanks to BookKeep, whose <a href="https://archiveofourown.org/works/42027846"><em>Discord Work Skin &amp; Tutorial</em></a> this module is mostly adapted from (BookKeep asks to be credited in your author's notes if you use it), and to TrojanTeapot for <a href="https://archiveofourown.org/works/46815217"><em>2023 Discord Theme Workskin</em></a>. Copied and adapted from them: the window and channel header, message layout, replies, reactions, spoilers, mentions, embeds, bots, and code blocks.</p>
+<p>Thanks to BookKeep, whose <a href="https://archiveofourown.org/works/42027846"><em>Discord Work Skin &amp; Tutorial</em></a> this module is mostly adapted from (BookKeep asks to be credited in your author's notes if you use it), and to TrojanTeapot for <a href="https://archiveofourown.org/works/46815217"><em>2023 Discord Theme Workskin</em></a>. Copied and adapted from them: the window and channel header, message layout, replies, reactions, spoilers, mentions, link cards, bots, and code blocks.</p>
 
 <!-- contents -->
 
@@ -107,7 +107,7 @@
       <p class="who colour6">DropSomeKnowledge<span class="hide"> (</span><span class="time">Today at 9:10 AM</span><span class="hide">):</span></p>
       <div class="msg in">
         <p>this is the best thing I've ever watched <span class="fake-link">https://youtube.com/watch?v=robots</span></p>
-        <div class="link-card">
+        <div class="link-card youtube">
           <p class="link-desc">YouTube</p>
           <p class="link-desc"><b>Cats on Keyboards</b></p>
           <p class="link-title">10 Hours of Cats Pressing Buttons</p>
@@ -118,7 +118,14 @@
     <div class="row">
       <p class="avatar colour1"></p>
       <p class="who colour1">SwankyUsername<span class="hide"> (</span><span class="time">Today at 9:12 AM</span><span class="hide">):</span></p>
-      <p class="msg in dc-quote">this is the best thing I've ever watched</p>
+      <div class="msg in">
+        <p>ok this bit got me</p>
+        <div class="dc-quote">
+          <p>Shane looked up from his menu and caught Ilya watching him.</p>
+          <p>"What?" Ilya said. "Nothing," Shane said, far too quickly.</p>
+        </div>
+        <p>I'm not crying you're crying</p>
+      </div>
       <p class="msg in"><span class="hide"><em>SwankyUsername:</em> </span><span class="dc-code">print("you need to go outside")</span></p>
     </div>
 
@@ -240,7 +247,7 @@
       &lt;p class="who colour6"&gt;DropSomeKnowledge&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:10 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
       &lt;div class="msg in"&gt;
         &lt;p&gt;this is the best thing I've ever watched &lt;span class="fake-link"&gt;https://youtube.com/watch?v=robots&lt;/span&gt;&lt;/p&gt;
-        &lt;div class="link-card"&gt;
+        &lt;div class="link-card youtube"&gt;
           &lt;p class="link-desc"&gt;YouTube&lt;/p&gt;
           &lt;p class="link-desc"&gt;&lt;b&gt;Cats on Keyboards&lt;/b&gt;&lt;/p&gt;
           &lt;p class="link-title"&gt;10 Hours of Cats Pressing Buttons&lt;/p&gt;
@@ -251,7 +258,14 @@
     &lt;div class="row"&gt;
       &lt;p class="avatar colour1"&gt;&lt;/p&gt;
       &lt;p class="who colour1"&gt;SwankyUsername&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:12 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="msg in dc-quote"&gt;this is the best thing I've ever watched&lt;/p&gt;
+      &lt;div class="msg in"&gt;
+        &lt;p&gt;ok this bit got me&lt;/p&gt;
+        &lt;div class="dc-quote"&gt;
+          &lt;p&gt;Shane looked up from his menu and caught Ilya watching him.&lt;/p&gt;
+          &lt;p&gt;"What?" Ilya said. "Nothing," Shane said, far too quickly.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;p&gt;I'm not crying you're crying&lt;/p&gt;
+      &lt;/div&gt;
       &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;SwankyUsername:&lt;/em&gt; &lt;/span&gt;&lt;span class="dc-code"&gt;print("you need to go outside")&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
 
@@ -678,14 +692,23 @@
 
 <h4>Blockquotes and Code Blocks</h4>
 
-<p>To make it look like a character has quoted someone, or sent some code, use these:</p>
+<p>To make it look like a character has quoted someone, or sent some code, use these.</p>
+
+<p>A quote goes in a <code>dc-quote</code> box inside the message, with one <code>&lt;p&gt;</code> for each paragraph. Any text before or after the quote goes in its own <code>&lt;p&gt;</code>, outside the box. If the whole message is one short quote, you can put <code>dc-quote</code> straight on the message instead: <code>&lt;p class="msg in dc-quote"&gt;</code>.</p>
 
 <div class="mob dc">
   <div class="mob-body">
     <div class="row">
       <p class="avatar colour1"></p>
       <p class="who colour1">SwankyUsername<span class="hide"> (</span><span class="time">Today at 9:12 AM</span><span class="hide">):</span></p>
-      <p class="msg in dc-quote">this is the best thing I've ever watched</p>
+      <div class="msg in">
+        <p>ok this bit got me</p>
+        <div class="dc-quote">
+          <p>Shane looked up from his menu and caught Ilya watching him.</p>
+          <p>"What?" Ilya said. "Nothing," Shane said, far too quickly.</p>
+        </div>
+        <p>I'm not crying you're crying</p>
+      </div>
       <p class="msg in"><span class="hide"><em>SwankyUsername:</em> </span><span class="dc-code">print("you need to go outside")</span></p>
     </div>
   </div>
@@ -694,7 +717,14 @@
 <pre><code>&lt;div class="row"&gt;
   &lt;p class="avatar colour1"&gt;&lt;/p&gt;
   &lt;p class="who colour1"&gt;SwankyUsername&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:12 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
-  &lt;p class="msg in dc-quote"&gt;this is the best thing I've ever watched&lt;/p&gt;
+  &lt;div class="msg in"&gt;
+    &lt;p&gt;ok this bit got me&lt;/p&gt;
+    &lt;div class="dc-quote"&gt;
+      &lt;p&gt;Shane looked up from his menu and caught Ilya watching him.&lt;/p&gt;
+      &lt;p&gt;"What?" Ilya said. "Nothing," Shane said, far too quickly.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;I'm not crying you're crying&lt;/p&gt;
+  &lt;/div&gt;
   &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;SwankyUsername:&lt;/em&gt; &lt;/span&gt;&lt;span class="dc-code"&gt;print("you need to go outside")&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
@@ -843,7 +873,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<h4>Link Embeds</h4>
+<h4>Link Cards</h4>
 
 <p>For the preview box Discord makes when someone posts a link, add a <code>link-card</code> after the line with the link in it. The small lines are <code>link-desc</code> and the title is <code>link-title</code>:</p>
 
@@ -854,7 +884,7 @@
       <p class="who colour6">DropSomeKnowledge<span class="hide"> (</span><span class="time">Today at 9:10 AM</span><span class="hide">):</span></p>
       <div class="msg in">
         <p>this is the best thing I've ever watched <span class="fake-link">https://youtube.com/watch?v=robots</span></p>
-        <div class="link-card">
+        <div class="link-card youtube">
           <p class="link-desc">YouTube</p>
           <p class="link-desc"><b>Cats on Keyboards</b></p>
           <p class="link-title">10 Hours of Cats Pressing Buttons</p>
@@ -869,7 +899,7 @@
   &lt;p class="who colour6"&gt;DropSomeKnowledge&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:10 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
   &lt;div class="msg in"&gt;
     &lt;p&gt;this is the best thing I've ever watched &lt;span class="fake-link"&gt;https://youtube.com/watch?v=robots&lt;/span&gt;&lt;/p&gt;
-    &lt;div class="link-card"&gt;
+    &lt;div class="link-card youtube"&gt;
       &lt;p class="link-desc"&gt;YouTube&lt;/p&gt;
       &lt;p class="link-desc"&gt;&lt;b&gt;Cats on Keyboards&lt;/b&gt;&lt;/p&gt;
       &lt;p class="link-title"&gt;10 Hours of Cats Pressing Buttons&lt;/p&gt;
@@ -881,6 +911,8 @@
 <summary>Options: real links, fake links and a preview picture</summary>
 
 <p>Use a real link with the <code>&lt;a&gt;</code> tag, or write it as ordinary text with the class <code>fake-link</code> to make it look like one. To add a preview picture, put it in a <code>link-img</code> paragraph at the end of the card.</p>
+
+<p>The coloured line down the left of the card is set by the website: <code>youtube</code>, <code>tumblr</code>, <code>ao3</code> or <code>twitter</code>, as in <code>&lt;div class="link-card tumblr"&gt;</code>. Leave it off for a plain grey line. For any other colour, copy one of those lines in the CSS and change the name and colour.</p>
 
 </details>
 
