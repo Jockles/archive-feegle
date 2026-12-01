@@ -210,7 +210,7 @@
 
 /* the start of a DM, first in the mob-body: the big picture, the name, the username,
    a line of text, then the mutual servers and buttons.
-   <div class="dc-start"> avatar, who, handle, a plain p, servers </div> */
+   <div class="dc-start"> avatar, who, handle, a plain p, dc-servers </div> */
 #workskin .dc .dc-start { margin: 1rem 1rem 0.5rem; }
 
 #workskin .dc .dc-start .avatar { width: 5rem; height: 5rem; margin-bottom: 0.75rem; }
@@ -221,8 +221,8 @@
 
 #workskin .dc .dc-start .handle { margin-bottom: 1rem; font-size: 1.25rem; font-weight: 700; line-height: 1.75rem; }
 
-/* <p class="servers"><span class="faces"> the server pictures </span>3 Mutual Servers<span class="dot"> • </span><span class="btn">Add Friend</span></p> */
-#workskin .dc .dc-start .servers {
+/* <p class="dc-servers"><span class="faces"> the server pictures </span>3 Mutual Servers<span class="dc-dot"> • </span><span class="btn">Add Friend</span></p> */
+#workskin .dc .dc-start .dc-servers {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -231,7 +231,7 @@
   color: rgb(94, 103, 114);
 }
 
-#workskin .dc .dc-start .dot { margin: 0 0.5rem; }
+#workskin .dc .dc-start .dc-dot { margin: 0 0.5rem; }
 
 #workskin .dc .dc-start .btn {
   margin-right: 0.5rem;
@@ -856,7 +856,7 @@
 
 #workskin .dc.theme-dark .dc-start .handle { color: rgb(255, 255, 255); }
 
-#workskin .dc.theme-dark .dc-start .servers { color: rgb(163, 166, 170); }
+#workskin .dc.theme-dark .dc-start .dc-servers { color: rgb(163, 166, 170); }
 
 #workskin .dc.theme-dark .face { border-color: rgb(54, 57, 63); }
 
