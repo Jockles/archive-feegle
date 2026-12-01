@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=513aaefd" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=30117ce0" id="creator-style">
 </head>
 <body>
 <header>
@@ -241,7 +241,7 @@
     <div class="row">
       <p class="avatar colour6"></p>
       <p class="who colour6">DropSomeKnowledge<span class="hide"> (</span><span class="time">Today at 9:13 AM</span><span class="hide">):</span></p>
-      <p class="msg in voice">
+      <p class="msg in voice half">
         <span class="play ic ic-play">&#9654;</span>
         <span class="wave"></span>
         <span class="length">0:15</span>
@@ -409,7 +409,7 @@
     &lt;div class="row"&gt;
       &lt;p class="avatar colour6"&gt;&lt;/p&gt;
       &lt;p class="who colour6"&gt;DropSomeKnowledge&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:13 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="msg in voice"&gt;
+      &lt;p class="msg in voice half"&gt;
         &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
         &lt;span class="wave"&gt;&lt;/span&gt;
         &lt;span class="length"&gt;0:15&lt;/span&gt;
@@ -1044,7 +1044,7 @@
     <div class="row">
       <p class="avatar colour6"></p>
       <p class="who colour6">DropSomeKnowledge<span class="hide"> (</span><span class="time">Today at 9:13 AM</span><span class="hide">):</span></p>
-      <p class="msg in voice">
+      <p class="msg in voice half">
         <span class="play ic ic-play">&#9654;</span>
         <span class="wave"></span>
         <span class="length">0:15</span>
@@ -1057,7 +1057,7 @@
 <pre><code>&lt;div class="row"&gt;
   &lt;p class="avatar colour6"&gt;&lt;/p&gt;
   &lt;p class="who colour6"&gt;DropSomeKnowledge&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:13 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
-  &lt;p class="msg in voice"&gt;
+  &lt;p class="msg in voice half"&gt;
     &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
     &lt;span class="wave"&gt;&lt;/span&gt;
     &lt;span class="length"&gt;0:15&lt;/span&gt;
@@ -1066,9 +1066,64 @@
 &lt;/div&gt;</code></pre>
 
 <details>
+<summary>Options: length, and how much has been listened to</summary>
+
+<p>Add a word to the voice message for how long the sound bars are: <code>short</code> or <code>long</code>, or no word for a medium one. Add another for how much of it has been listened to: no word if nobody has played it yet, <code>half</code> for part of the way, or <code>played</code> for all of it. The played part of the bars is bright and the rest is dim:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour6"></p>
+      <p class="who colour6">DropSomeKnowledge<span class="hide"> (</span><span class="time">Today at 9:20 AM</span><span class="hide">):</span></p>
+      <p class="msg in voice short">
+        <span class="play ic ic-play">&#9654;</span>
+        <span class="wave"></span>
+        <span class="length">0:02</span>
+      </p>
+      <p class="msg in voice half">
+        <span class="hide"><em>DropSomeKnowledge:</em> </span>
+        <span class="play ic ic-play">&#9654;</span>
+        <span class="wave"></span>
+        <span class="length">0:15</span>
+      </p>
+      <p class="msg in voice long played">
+        <span class="hide"><em>DropSomeKnowledge:</em> </span>
+        <span class="play ic ic-play">&#9654;</span>
+        <span class="wave"></span>
+        <span class="length">0:41</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour6"&gt;&lt;/p&gt;
+  &lt;p class="who colour6"&gt;DropSomeKnowledge&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:20 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in voice short"&gt;
+    &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+    &lt;span class="wave"&gt;&lt;/span&gt;
+    &lt;span class="length"&gt;0:02&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in voice half"&gt;
+    &lt;span class="hide"&gt;&lt;em&gt;DropSomeKnowledge:&lt;/em&gt; &lt;/span&gt;
+    &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+    &lt;span class="wave"&gt;&lt;/span&gt;
+    &lt;span class="length"&gt;0:15&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in voice long played"&gt;
+    &lt;span class="hide"&gt;&lt;em&gt;DropSomeKnowledge:&lt;/em&gt; &lt;/span&gt;
+    &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+    &lt;span class="wave"&gt;&lt;/span&gt;
+    &lt;span class="length"&gt;0:41&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
 <summary>How it works: the sound bars</summary>
 
-<p>The <code>wave</code> span is left empty and the skin fills it with bars. The first half is bright and the second half dim, like a note that's partly played.</p>
+<p>The <code>wave</code> span is left empty and the skin fills it with a picture of the bars, twice: a dim copy underneath and a bright copy on top. <code>half</code> and <code>played</code> just change how much of the bright copy shows.</p>
 
 </details>
 
@@ -1122,7 +1177,7 @@
       <p class="who colour1">SwankyUsername<span class="hide"> (</span><span class="time">Today at 9:14 AM</span><span class="hide">):</span></p>
       <div class="msg in dc-fwd">
         <p class="fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
-        <p class="voice">
+        <p class="voice short played">
           <span class="play ic ic-play">&#9654;</span>
           <span class="wave"></span>
           <span class="length">0:15</span>
@@ -1138,7 +1193,7 @@
   &lt;p class="who colour1"&gt;SwankyUsername&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:14 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
   &lt;div class="msg in dc-fwd"&gt;
     &lt;p class="fwd"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forwarded&lt;/p&gt;
-    &lt;p class="voice"&gt;
+    &lt;p class="voice short played"&gt;
       &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
       &lt;span class="wave"&gt;&lt;/span&gt;
       &lt;span class="length"&gt;0:15&lt;/span&gt;
@@ -1161,7 +1216,7 @@
       <p class="who colour1">SwankyUsername<span class="hide"> (</span><span class="time">Today at 9:14 AM</span><span class="hide">):</span></p>
       <div class="msg in dc-fwd">
         <p class="fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
-        <p class="voice">
+        <p class="voice short played">
           <span class="play ic ic-play">&#9654;</span>
           <span class="wave"></span>
           <span class="length">0:15</span>
@@ -1182,7 +1237,7 @@
   &lt;p class="who colour1"&gt;SwankyUsername&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:14 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
   &lt;div class="msg in dc-fwd"&gt;
     &lt;p class="fwd"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forwarded&lt;/p&gt;
-    &lt;p class="voice"&gt;
+    &lt;p class="voice short played"&gt;
       &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
       &lt;span class="wave"&gt;&lt;/span&gt;
       &lt;span class="length"&gt;0:15&lt;/span&gt;
