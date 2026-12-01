@@ -602,7 +602,7 @@
   // a profile's Discord server tag (its picture and letters are in the profile CSS), unless the chat leaves tags off
   function dcTag(c) { return b0 && b0.dcTags !== false && isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic)) ? '<span class="dc-tag pfp-' + slugOf(c) + '"></span>' : ""; }
   function dcColour(c) { return isProfile(c) ? "pfp-" + slugOf(c) : colourClass(c); }
-  // Discord's own ways of marking up words: ||spoiler||, `code`, <@someone>, <@!you>, <@&role>, **bold** and *italics*
+  // Discord's own ways of marking up words: ||spoiler||, `code`, <@someone>, <@!you>, <@&role>, <#channel>, **bold** and *italics*
   function dcFmt(text) {
     return fmt(text)
       .replace(/`([^`]+)`/g, '<span class="dc-code">$1</span>')
@@ -610,6 +610,7 @@
       .replace(/&lt;@!(.+?)&gt;/g, '<span class="dc-mention me">@$1</span>')
       .replace(/&lt;@&amp;(.+?)&gt;/g, '<span class="dc-role-mention">@$1</span>')
       .replace(/&lt;@(.+?)&gt;/g, '<span class="dc-mention">@$1</span>')
+      .replace(/&lt;#(.+?)&gt;/g, '<span class="dc-mention">#$1</span>')
       .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
       .replace(/\*(.+?)\*/g, "<i>$1</i>");
   }
@@ -1380,7 +1381,7 @@
     "blocks.N.msgs.N.from:dc": "The first box chooses who wrote the message, from the cast list above. You can also change it to a date line, a red NEW line, or someone joining the server. The big box is the message. The last box is the time by the name, like 'Today at 9:15 AM': leave it empty and the message goes under the one before, if it's from the same person. 'Extras' has pictures, link previews, replies, reactions and more.",
     "blocks.N.msgs.N.from:dcnew": "A red line with NEW on it, to show where the new messages start. Type a date in the box to put it on the same line, or leave it empty.",
     "blocks.N.msgs.N.from:dcjoin": "Discord's line when someone joins the server, like 'Welcome, BugsPunny. We hope you brought pizza.' Pick who joined, then type the line with their name in it, and the name is coloured for you. The last box is the time.",
-    "blocks.N.msgs.N.dcfmt:dc": "Discord's own marks work in the message too: **bold**, *italics*, ||spoiler|| (hidden until clicked), `code`, and &lt;@name&gt; for an @mention. &lt;@!name&gt; is a mention of the point-of-view character, which lights the message up in gold, and &lt;@&amp;name&gt; mentions a role.",
+    "blocks.N.msgs.N.dcfmt:dc": "Discord's own marks work in the message too: **bold**, *italics*, ||spoiler|| (hidden until clicked), `code`, and &lt;@name&gt; for an @mention. &lt;@!name&gt; is a mention of the point-of-view character, which lights the message up in gold, &lt;@&amp;name&gt; mentions a role, and &lt;#name&gt; links a channel.",
     "blocks.N.msgs.N.bot:dc": "Adds the blue BOT tag after the name. It goes on the first message under a name.",
     "blocks.N.msgs.N.replyTo:dc": "Pick an earlier message to reply to. Its picture, name and the start of what it said go in a line above this message's name.",
     "blocks.N.msgs.N.dcQuote:dc": "Shows the message as a quote, with a grey bar down the side, like typing > first in Discord.",
@@ -1681,7 +1682,7 @@
   // Discord: a message's extras, in the order it shows them
   function dcExtras(b, bi, m, mi, P) {
     var h = ['<div class="fb-extras">'];
-    h.push('<p class="hint">Select some words in the message, then press one of these:' + help(P + ".dcfmt") + '</p><div class="fb-fmt">' + [["bold", "Bold"], ["ital", "Italics"], ["spoiler", "Spoiler"], ["mention", "@mention"], ["mentionme", "@mention of you"], ["role", "@role"], ["code", "Code"],
+    h.push('<p class="hint">Select some words in the message, then press one of these:' + help(P + ".dcfmt") + '</p><div class="fb-fmt">' + [["bold", "Bold"], ["ital", "Italics"], ["spoiler", "Spoiler"], ["mention", "@mention"], ["mentionme", "@mention of you"], ["role", "@role"], ["channel", "#channel"], ["code", "Code"],
       ["tl", "Translation"], ["egg", "Easter egg"], ["link", "Fake link"]].map(function (x) { return btn("fmt:" + x[0], x[1]); }).join(" ") + "</div>");
     h.push(field(P + ".bot", "BOT tag by the name", { type: "check" }));
     h.push(replyField(b, P, mi));
@@ -2606,7 +2607,9 @@
       if (is(n, "span.dc-spoiler-text")) return "||" + inner() + "||";
       if (is(n, "span.dc-code")) return "`" + n.textContent + "`";
       if (is(n, "span.dc-mention, span.dc-role-mention")) {
-        var x = n.textContent; if (x.charAt(0) !== "@") no();
+        var x = n.textContent;
+        if (x.charAt(0) === "#" && is(n, "span.dc-mention:not(.me)")) return "<#" + x.slice(1) + ">";
+        if (x.charAt(0) !== "@") no();
         return (n.classList.contains("dc-role-mention") ? "<@&" : n.classList.contains("me") ? "<@!" : "<@") + x.slice(1) + ">";
       }
       return textBack([n]);
@@ -3764,8 +3767,8 @@
       out = kind === "tl" ? "[[" + sel + "|" + t + "]]" : "{{" + sel + "|" + t + "}}";
     } else {
       // a fake link, or Discord's own marks round the words (an @mention's @ is added for you)
-      var ends = { link: ["<<", ">>"], bold: ["**", "**"], ital: ["*", "*"], spoiler: ["||", "||"], code: ["`", "`"], mention: ["<@", ">"], mentionme: ["<@!", ">"], role: ["<@&", ">"] }[kind];
-      out = ends[0] + (/^(mention|mentionme|role)$/.test(kind) ? sel.replace(/^@/, "") : sel) + ends[1];
+      var ends = { link: ["<<", ">>"], bold: ["**", "**"], ital: ["*", "*"], spoiler: ["||", "||"], code: ["`", "`"], mention: ["<@", ">"], mentionme: ["<@!", ">"], role: ["<@&", ">"], channel: ["<#", ">"] }[kind];
+      out = ends[0] + (/^(mention|mentionme|role|channel)$/.test(kind) ? sel.replace(/^[@#]/, "") : sel) + ends[1];
     }
     el.value = v.slice(0, s) + out + v.slice(e);
     el.focus();
