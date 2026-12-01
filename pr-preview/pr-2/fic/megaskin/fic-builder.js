@@ -740,8 +740,9 @@
     var faces = (m.faces || []).map(char).filter(Boolean);
     if (m.likesLine === "faces" && faces.length) L.push('<p class="counts liked-by"><span class="ig-like-pfps">' + faces.map(function (f) { return circle("ig-like-pfp", f, null); }).join("") +
       "</span>Liked by <b>" + igNameHTML(faces[0], null) + "</b> and <b>others</b></p>");
-    // "312 likes" under the buttons is from an older Instagram, so the builder leaves it out for now (OLD_LIKES)
-    else if (OLD_LIKES && (m.likesLine || "count") === "count" && t(m.likes)) L.push('<p class="counts">' + esc(t(m.likes)) + " " + plural(m.likes, "like", "likes") + "</p>");
+    // "312 likes" under the buttons is from an older Instagram, so the builder leaves it out for now (OLD_LIKES),
+    // unless a post read in from older HTML has it
+    else if ((OLD_LIKES ? (m.likesLine || "count") === "count" : m.likesLine === "count") && t(m.likes)) L.push('<p class="counts">' + esc(t(m.likes)) + " " + plural(m.likes, "like", "likes") + "</p>");
     if (t(m.text)) L.push('<p class="ig-caption"><b>' + igNameHTML(c, a) + "</b> " + igCaption(m.text) + (m.more ? '... <span class="ig-more">more</span>' : "") + "</p>");
     if (m.viewAll && t(m.cmCount)) L.push('<p class="ig-view-all">View all ' + esc(t(m.cmCount)) + " comments</p>");
     t(m.comments).split(/\n/).map(t).filter(Boolean).forEach(function (line) { L.push(igComment(line)); });
@@ -1599,8 +1600,8 @@
         field(P + ".liked", m.likeClick !== false ? "Already liked" : "Liked", { type: "check" }) + "</div><div>" +
         field(P + ".cmCount", "Comments", { ph: "84" }) + "</div><div>" + field(P + ".reposts", "Reposts", { ph: "12" }) + "</div><div>" +
         field(P + ".saved", "Already saved", { type: "check" }) + "</div></div>");
-      if (!m.likesLine || m.likesLine === "count" && !OLD_LIKES) m.likesLine = "none";
-      h.push(field(P + ".likesLine", "Line under the buttons", { type: "select", re: true, options: (OLD_LIKES ? [["count", "The number of likes"]] : []).concat([["faces", "Liked by, with faces"], ["none", "Nothing"]]) }));
+      if (!m.likesLine) m.likesLine = OLD_LIKES ? "count" : "none";
+      h.push(field(P + ".likesLine", "Line under the buttons", { type: "select", re: true, options: (OLD_LIKES || m.likesLine === "count" ? [["count", "The number of likes"]] : []).concat([["faces", "Liked by, with faces"], ["none", "Nothing"]]) }));
       if (m.likesLine === "faces") {
         if (!m.faces) m.faces = [];
         m.faces.forEach(function (f, k) {
