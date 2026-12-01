@@ -444,6 +444,8 @@
 #workskin .ig .who .handle.pfp-rose.acc-private::after, #workskin .igdm .chat-name .handle.pfp-rose.acc-private::after { background-image: none; padding-right: 0; }
 /* her Tumblr uses her private picture too */
 #workskin .tb .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/11/16/RosePriv.jpg); }
+/* her Discord server tag */
+#workskin .dc .dc-tag.pfp-rose::before { content: "❤️ PUCK"; }
 /* and on Shane's phone she has her private picture */
 #workskin .pov-shane .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/11/16/RosePriv.jpg); }
 
@@ -476,6 +478,8 @@
 #workskin .ig .who .handle.pfp-ilya::after, #workskin .igdm .chat-name .handle.pfp-ilya::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
 #workskin .ig .who .handle.pfp-ilya.acc-shanewife::after, #workskin .igdm .chat-name .handle.pfp-ilya.acc-shanewife::after { background-image: none; padding-right: 0; }
 #workskin .mob.wa.pov-ilya { background: #1b1f2b; }
+/* his Discord server tag */
+#workskin .dc .dc-tag.pfp-ilya::before { content: "❤️ PUCK"; }
 /* his burner Twitter/X: acc-burner */
 #workskin .tw .pfp.pfp-ilya.acc-burner, #workskin .tw-reply .pfp.pfp-ilya.acc-burner, #workskin .twdm .pfp.pfp-ilya.acc-burner, #workskin .twc12 .pfp.pfp-ilya.acc-burner, #workskin .twc16 .pfp.pfp-ilya.acc-burner { background-image: url(https://images.squidge.org/images/2026/11/16/IlyaSmoke.png); }
 #workskin .tw .name.pfp-ilya.acc-burner::before, #workskin .tw-reply .name.pfp-ilya.acc-burner::before, #workskin .twdm .name.pfp-ilya.acc-burner::before, #workskin .twc12 .name.pfp-ilya.acc-burner::before, #workskin .twc16 .name.pfp-ilya.acc-burner::before { content: "hockey fan"; }
@@ -7646,6 +7650,7 @@
 
 /* link card: <div class="link-card"> small lines, title, picture </div> */
 #workskin .dc .link-card {
+  overflow: hidden;
   margin: 0.25rem 0;
   padding: 0.5rem 1rem 1rem 0.75rem;
   border-left: 0.25rem solid rgb(227, 229, 232);
@@ -7667,6 +7672,63 @@
 #workskin .dc .link-img { margin-top: 1rem; }
 
 #workskin .dc .link-img img { display: block; max-width: 100%; border-radius: 0.25rem; }
+
+/* a video: a picture with a play button in the middle.
+   <p class="photos one video"> in a message, or <p class="link-img video"> in a link card */
+#workskin .dc .link-img.video { position: relative; display: inline-block; }
+
+#workskin .dc .photos.video .photo::after,
+#workskin .dc .link-img.video::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem 0 0 -1.5rem;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.25rem;
+}
+
+/* a small picture at the top right of a link card, first in the card: <p class="link-thumb"><img src="..." alt=""></p> */
+#workskin .dc .link-thumb {
+  float: right;
+  width: 5rem;
+  height: 5rem;
+  margin: 0.5rem 0 0.5rem 1rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+#workskin .dc .link-thumb img { display: block; width: 100%; height: auto; }
+
+/* likes, comments and shares (optional): <p class="stats"> */
+#workskin .dc .link-card .stats { margin-top: 0.75rem; font-size: 0.875rem; }
+
+#workskin .dc .link-card .stats .ic {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.25rem;
+  overflow: hidden;
+  text-indent: -100em;
+  vertical-align: -0.125rem;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+#workskin .dc .link-card .stats .ic ~ .ic { margin-left: 0.75rem; }
+#workskin .dc .link-card .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-black.png); }
+#workskin .dc .link-card .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png); }
+#workskin .dc .link-card .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/share-black.png); }
+
+/* where it's from (optional): <p class="bottom">🎵 TikTok • a month ago • Link</p> */
+#workskin .dc .link-card .bottom { margin-top: 0.5rem; font-size: 0.75rem; color: rgb(94, 103, 114); }
 
 /* a quote: <div class="dc-quote"> one <p> per paragraph </div>,
    or <p class="msg in dc-quote"> for a one-line quote.
@@ -8174,7 +8236,12 @@
 
 #workskin .dc.theme-dark .dc-fwd .fwd,
 #workskin .dc.theme-dark .dc-fwd .bottom,
+#workskin .dc.theme-dark .link-card .bottom,
 #workskin .dc.theme-dark .voice .length { color: rgb(163, 166, 170); }
+
+#workskin .dc.theme-dark .link-card .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
+#workskin .dc.theme-dark .link-card .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
+#workskin .dc.theme-dark .link-card .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/share-white.png); }
 
 #workskin .dc.theme-dark .voice .wave::before, #workskin .dc.theme-dark .voice .wave::after { background-image: url(https://images.squidge.org/images/2026/12/01/dc-wave-medium-dark.png); }
 #workskin .dc.theme-dark .voice.short .wave::before, #workskin .dc.theme-dark .voice.short .wave::after { background-image: url(https://images.squidge.org/images/2026/12/01/dc-wave-short-dark.png); }
