@@ -742,7 +742,8 @@
       }
       var lbl = hideLabel(dcPlain(c)), cls = "msg in" + (m.dcQuote ? " dc-quote" : "") + (m.jumbo ? " jumbo" : ""), pics = shownPhotos(m);
       // one of the chat's own emojis on its own is a big one
-      var big = t(m.text).match(/^:([A-Za-z0-9_]+):$/), words = (big && dcEmojiImg(big[1], "dc-emoji") || dcFmt(m.text)) + (m.edited ? '<span class="edited"> (edited)</span>' : "");
+      var big = t(m.text).match(/^:([A-Za-z0-9_]+):$/), words = (big && dcEmojiImg(big[1], "dc-emoji") ||
+        dcFmt(m.edited && t(m.editedFrom) && t(m.text) ? "{{" + t(m.text) + "|" + t(m.editedFrom) + "}}" : m.text)) + (m.edited ? '<span class="edited"> (edited)</span>' : "");
       var card = m.link && (t(m.link.site) || t(m.link.author) || t(m.link.title) || t(m.link.caption) || t(m.link.desc) || picUrl(m.link.img) || picUrl(m.link.thumb) || t(m.link.bottom));
       // a longer quote: its own box of paragraphs inside the message, with any words before and after it
       var quoted = t(m.dcQuoteText).split(/\n+/).map(t).filter(Boolean), after = t(m.dcAfter);
@@ -1803,7 +1804,8 @@
     h.push('<div class="fb-row">' + field(P + ".voice", "Voice message length", { ph: "0:15", cls: "fb-time" }) +
       (t(m.voice) ? field(P + ".voiceLen", "", { type: "select", options: [["short", "Short"], ["", "Medium"], ["long", "Long"]] }) +
         field(P + ".voiceHeard", "", { type: "select", options: [["", "Not listened to"], ["half", "Half listened to"], ["played", "Listened to"]] }) : "") + "</div>");
-    h.push(field(P + ".edited", "Edited", { type: "check" }));
+    h.push(field(P + ".edited", "Edited", { type: "check", re: true }));
+    if (m.edited) h.push(field(P + ".editedFrom", "What it said before (hidden, shown on a click)", {}));
     h.push(field(P + ".jumbo", "A big emoji on its own", { type: "check" }));
     h.push(field(P + ".fwd", "Forwarded", { type: "check", re: true }));
     if (m.fwd) h.push(field(P + ".fwdFrom", "Where it came from", { ph: "📚 Fic Rec Corner • 06:33" }));
@@ -2845,6 +2847,8 @@
         var ns = inl(p), lbl = labelOf(ns);
         if (is(ns[ns.length - 1], "span.edited")) { ns.pop(); m.edited = true; }
         m.text = dcTextBack(ns).trim();
+        // an edited message with what it used to say hidden behind it
+        var ef = m.edited && m.text.match(/^\{\{([^}|]+)\|([^}]+)\}\}$/); if (ef) { m.text = ef[1]; m.editedFrom = ef[2]; }
         return lbl;
       }
       rk.forEach(function (p) {
