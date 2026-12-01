@@ -455,7 +455,7 @@
 
 </details>
 
-<h4>Bots and Server Tags</h4>
+<h4>Bots</h4>
 
 <pre><code>#workskin .dc .dc-bot,
 #workskin .dc .dc-tag {
@@ -474,12 +474,27 @@
 
 #workskin .dc .dc-bot::before { content: "BOT"; }</code></pre>
 
-<p>The BOT tag and server tags share one rule: a small rounded box with the letters inside. The BOT tag then swaps in its blue and the tick, and writes in its word. A server tag gets its emoji and letters from the person's profile instead. (I've cut the sizing from the middle.)</p>
+<p>The BOT tag shares its box with server tags: a small rounded box with the letters inside. The BOT tag then swaps in its blue and the tick, and writes in its word. (I've cut the sizing from the middle.)</p>
 
 <details>
-<summary>How it works: a picture instead of an emoji</summary>
+<summary>How it works: room for the tick</summary>
 
-<p>A picture goes in as a background on the left of the box, so the box needs more padding on that side to leave room for it before the letters. The BOT tag's tick works the same way, and so does a server tag with a picture: its profile line adds the picture and the extra padding together.</p>
+<p>The tick is a background on the left of the box, so the BOT tag has more padding on that side to leave room for it before the word.</p>
+
+</details>
+
+<h4 id="server-tags">Server Tags</h4>
+
+<pre><code>#workskin .dc .dc-tag.pfp-shane::before { content: "❤️ PUCK"; }</code></pre>
+
+<p>A server tag uses the same box as the BOT tag, but its emoji and letters come from the person's profile, so they're the same on every message from them. Discord only lets you pick from a small set of pictures for a server tag, but here it's just an emoji or a picture, so use whatever you like.</p>
+
+<details>
+<summary>Options: a picture instead of an emoji</summary>
+
+<p>Leave the emoji out of the letters line and add one more line, with the picture's web address. The picture is a background on the left of the box, so the extra padding makes room for it before the letters:</p>
+
+<pre><code>#workskin .dc .dc-tag.pfp-shane { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); padding-left: 1.125rem; }</code></pre>
 
 </details>
 

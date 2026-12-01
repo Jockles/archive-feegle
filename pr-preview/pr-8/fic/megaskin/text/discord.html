@@ -804,6 +804,51 @@
   &lt;p class="msg in"&gt;beep boop. ALL HAIL OUR ROBOT OVERLORDS&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
+<h4 id="server-tags">Server Tags</h4>
+
+<p>A server tag is the little box after someone's name, with an emoji or picture and 3 or 4 letters. Each person only has one, so it lives in their <a href="#characters">profile</a>. Add an empty span with <code>dc-tag</code> and their profile name after their name, in the name line or in a reply line, and it shows the emoji and letters from their profile. It's the same box as the BOT tag:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-shane"></span>
+      </p>
+      <p class="who pfp-shane">
+        <span class="handle pfp-shane"><span class="hide">shanehollander</span></span>
+        <span class="dc-tag pfp-shane"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:15 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">some of us have practice at 10. please stop pinging the whole server</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who pfp-shane"&gt;
+    &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollander&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="dc-tag pfp-shane"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+    &lt;span class="time"&gt;Today at 9:15 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in"&gt;some of us have practice at 10. please stop pinging the whole server&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: making a server tag</summary>
+
+<p>Discord only lets you pick from a small set of pictures for a server tag, but here it's just an emoji or a picture, so use whatever you like. In the profile, one line sets the emoji and the letters:</p>
+
+<pre><code>#workskin .dc .dc-tag.pfp-shane::before { content: "❤️ PUCK"; }</code></pre>
+
+<p>For a little picture instead of an emoji, leave the emoji out of that line and add one more, with the picture's web address. The extra padding makes room for the picture:</p>
+
+<pre><code>#workskin .dc .dc-tag.pfp-shane { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); padding-left: 1.125rem; }</code></pre>
+
+</details>
+
 <h3>Images and Links</h3>
 
 <h4>Images and Emoji</h4>
@@ -1078,20 +1123,7 @@
 
 </details>
 
-<p>The little box after Shane's name is his server tag. Each person only has one, so it lives in their profile too: add <code>&lt;span class="dc-tag pfp-shane"&gt;&lt;/span&gt;</code> after their name, in the name line or in a reply line, and it shows the emoji and letters from their profile. It's the same box as the BOT tag.</p>
-
-<details>
-<summary>Options: making a server tag</summary>
-
-<p>Discord only lets you pick from a small set of pictures for a server tag, but here it's just an emoji or a picture, so use whatever you like. In the profile, one line sets the emoji and the letters:</p>
-
-<pre><code>#workskin .dc .dc-tag.pfp-shane::before { content: "❤️ PUCK"; }</code></pre>
-
-<p>For a little picture instead of an emoji, leave the emoji out of that line and add one more, with the picture's web address. The extra padding makes room for the picture:</p>
-
-<pre><code>#workskin .dc .dc-tag.pfp-shane { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); padding-left: 1.125rem; }</code></pre>
-
-</details>
+<p>The little box after Shane's name is his server tag, which comes from his profile too. See <a href="#server-tags">Server Tags</a>.</p>
 
 <h3>A Part on Its Own</h3>
 
