@@ -7612,7 +7612,7 @@
 #workskin .dc .voice {
   display: flex;
   align-items: center;
-  max-width: 400px;
+  max-width: 440px;
   margin: 0.25rem 0;
   padding: 0.5rem 1rem 0.5rem 0.5rem;
   border: 1px solid rgb(227, 229, 232);
@@ -7623,29 +7623,31 @@
 /* the round blue play button */
 #workskin .dc .voice .play {
   flex: none;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
   margin-right: 0.75rem;
   border-radius: 50%;
-  font-size: 0.875rem;
-  line-height: 2.25rem;
+  font-size: 1rem;
+  line-height: 2.5rem;
   text-align: center;
   color: rgb(255, 255, 255);
   background-color: rgb(88, 101, 242);
 }
 
-/* the sound bars: the first half is bright (played), the second half dim */
-#workskin .dc .voice .wave { flex: 1; width: auto; opacity: 1; }
-
-#workskin .dc .voice .wave::before,
-#workskin .dc .voice .wave::after { font-size: 0.6em; letter-spacing: 3px; }
-
-#workskin .dc .voice .wave::before { content: "\2583\2585\2587\2586\2584\2582\2583\2586"; }
-
-#workskin .dc .voice .wave::after {
-  content: "\2583\2585\2587\2586\2584\2582\2583\2586\2587\2585\2583\2582\2584\2586\2585\2583\2582\2584\2583\2582";
-  opacity: 0.3;
+/* the sound bars: a picture of thin bars, the played ones bright and the rest dim.
+   It takes the place of the text bars the other apps use. */
+#workskin .dc .voice .wave {
+  flex: 1;
+  width: auto;
+  height: 1.25rem;
+  opacity: 1;
+  background-image: url(https://images.squidge.org/images/2026/12/01/dc-wave-light.png);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: auto 100%;
 }
+
+#workskin .dc .voice .wave::before { content: none; }
 
 #workskin .dc .voice .length { flex: none; margin: 0 0.75rem; font-size: 0.875rem; color: rgb(94, 103, 114); }
 
@@ -7653,14 +7655,22 @@
 #workskin .dc .voice .length::after {
   content: "1X";
   margin-left: 0.75rem;
-  padding: 0.125rem 0.5rem;
-  border-radius: 0.25rem;
-  font-size: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
   font-weight: 700;
   background-color: rgb(227, 229, 232);
 }
 
-#workskin .dc .voice::after { content: "\1F50A\FE0E"; flex: none; color: rgb(94, 103, 114); }
+#workskin .dc .voice::after {
+  content: "";
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-image: url(https://images.squidge.org/images/2026/12/01/dc-speaker-light.png);
+  background-repeat: no-repeat;
+  background-size: contain;
+}
 
 #workskin .dc .dc-code {
   font-family:
@@ -8020,8 +8030,11 @@
 
 #workskin .dc.theme-dark .dc-fwd .fwd,
 #workskin .dc.theme-dark .dc-fwd .bottom,
-#workskin .dc.theme-dark .voice .length,
-#workskin .dc.theme-dark .voice::after { color: rgb(163, 166, 170); }
+#workskin .dc.theme-dark .voice .length { color: rgb(163, 166, 170); }
+
+#workskin .dc.theme-dark .voice .wave { background-image: url(https://images.squidge.org/images/2026/12/01/dc-wave-dark.png); }
+
+#workskin .dc.theme-dark .voice::after { background-image: url(https://images.squidge.org/images/2026/12/01/dc-speaker-dark.png); }
 
 #workskin .dc.theme-dark .voice { border-color: rgb(32, 34, 37); background-color: rgb(47, 49, 54); }
 
