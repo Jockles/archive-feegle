@@ -285,7 +285,7 @@
 
 /* a quote: <div class="dc-quote"> one <p> per paragraph </div>,
    or <p class="msg in dc-quote"> for a one-line quote.
-   a forwarded message: <div class="msg in dc-fwd"> the top line, anything a message can hold, then a bottom line if you like </div> */
+   a forwarded message: <div class="msg in dc-fwd"> the fwd line, anything a message can hold, then a bottom line if you like </div> */
 #workskin .dc .dc-quote,
 #workskin .dc .dc-fwd {
   position: relative;
@@ -313,8 +313,8 @@
 /* forwards in a row each get their own bar */
 #workskin .dc .dc-fwd + .dc-fwd { margin-top: 0.5rem; }
 
-/* the grey Forwarded line: <p class="top"><span class="ic ic-forward">&#8618;</span> Forwarded</p> */
-#workskin .dc .dc-fwd .top {
+/* the grey Forwarded line: <p class="fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p> */
+#workskin .dc .dc-fwd .fwd {
   margin-bottom: 0.25rem;
   font-style: italic;
   font-weight: 600;
@@ -741,7 +741,7 @@
 #workskin .dc.theme-dark .dc-quote::before,
 #workskin .dc.theme-dark .dc-fwd::before { background-color: rgb(79, 84, 92); }
 
-#workskin .dc.theme-dark .dc-fwd .top,
+#workskin .dc.theme-dark .dc-fwd .fwd,
 #workskin .dc.theme-dark .dc-fwd .bottom,
 #workskin .dc.theme-dark .voice .length,
 #workskin .dc.theme-dark .voice::after { color: rgb(163, 166, 170); }
