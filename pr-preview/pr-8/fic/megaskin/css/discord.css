@@ -140,8 +140,8 @@
 #workskin .dc .ic.ic-gift { background-image: url(https://images.squidge.org/images/2026/12/01/dc-gift-light.png); }
 #workskin .dc .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-black.png); }
 #workskin .dc .ic.ic-voice { background-image: url(https://images.squidge.org/images/2026/12/01/dc-voice-light.png); }
-#workskin .dc .ic.ic-members { background-image: url(https://images.squidge.org/images/2026/12/01/dc-members-light.png); }
-#workskin .dc .ic.ic-link { background-image: url(https://images.squidge.org/images/2026/12/01/dc-link-light.png); }
+#workskin .dc .ic.ic-members { background-image: url(https://images.squidge.org/images/2026/12/02/dc-members-light.png); }
+#workskin .dc .ic.ic-link { background-image: url(https://images.squidge.org/images/2026/12/02/dc-link-light.png); }
 
 /* a DM's small picture, in place of the @: <span class="avatar online"> with a colour or a pfp span.
    The dot at its corner: online (green), idle (yellow moon), dnd (red, do not disturb), or no word for offline (grey ring) */
@@ -987,7 +987,7 @@
   margin: 0;
 }
 
-#workskin .dc .mob-sys.dc-renamed::before { background-image: url(https://images.squidge.org/images/2026/12/01/dc-pencil-light.png); border-radius: 0; opacity: 0.6; }
+#workskin .dc .mob-sys.dc-renamed::before { background-image: url(https://images.squidge.org/images/2026/12/02/dc-pencil-light.png); border-radius: 0; opacity: 0.6; }
 
 #workskin .dc .dc-new-user .time,
 #workskin .dc .dc-renamed .time { display: block; margin-left: 0; }
@@ -1240,7 +1240,7 @@
 #workskin .dc.theme-dark .dc-option .bottom,
 #workskin .dc.theme-dark .dc-option::after { color: rgb(163, 166, 170); }
 
-#workskin .dc.theme-dark .mob-sys.dc-renamed::before { background-image: url(https://images.squidge.org/images/2026/12/01/dc-pencil-dark.png); }
+#workskin .dc.theme-dark .mob-sys.dc-renamed::before { background-image: url(https://images.squidge.org/images/2026/12/02/dc-pencil-dark.png); }
 
 #workskin .dc.theme-dark .call .face { border-color: rgb(47, 49, 54); }
 
@@ -1336,8 +1336,8 @@
 #workskin .dc.theme-dark .ic.ic-gift { background-image: url(https://images.squidge.org/images/2026/12/01/dc-gift-dark.png); }
 #workskin .dc.theme-dark .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-white.png); }
 #workskin .dc.theme-dark .ic.ic-voice { background-image: url(https://images.squidge.org/images/2026/12/01/dc-voice-dark.png); }
-#workskin .dc.theme-dark .ic.ic-members { background-image: url(https://images.squidge.org/images/2026/12/01/dc-members-dark.png); }
-#workskin .dc.theme-dark .ic.ic-link { background-image: url(https://images.squidge.org/images/2026/12/01/dc-link-dark.png); }
+#workskin .dc.theme-dark .ic.ic-members { background-image: url(https://images.squidge.org/images/2026/12/02/dc-members-dark.png); }
+#workskin .dc.theme-dark .ic.ic-link { background-image: url(https://images.squidge.org/images/2026/12/02/dc-link-dark.png); }
 
 #workskin .dc.theme-dark .footer .plus { background-image: url(https://images.squidge.org/images/2026/11/15/dc-plus-dark.png); }
 
