@@ -52,6 +52,9 @@ var ALT2 = "Black and white cat screaming at the camera, on a red patterned rug"
 var ALT3 = "Black and white cat holding out a paw daintily, on a beige and green cat tree. The cat looks to be stepping into the frame from the left";
 var MACK = "https://64.media.tumblr.com/c3c4ecb5bfed8fa9f0590c54206ddb30/cff2318529321620-44/s1280x1920/42befcc40a517e1f202dda40783be2ffb95c1d92.pnj";
 var MACKALT = "Macklin Celebrini at the IHF Worlds, dressed in his red jersey and black helmet. He's surrounded by sparkles, a red vignette, and hearts containing the Canadian flag";
+var ROSEPIC = "https://media.istockphoto.com/id/1298570775/photo/rose.jpg?s=1024x1024&w=is&k=20&c=UFPisYCT3g2Vm04F2E5zrhtUWqDtLRLDXZisKb6Xf5s=";
+var LILYPIC = "https://media.istockphoto.com/id/2172051553/photo/asiatic-lily.jpg?s=1024x1024&w=is&k=20&c=3vCuZD234XmkXzrnzWPBdIZM0oJA1B6qe1x-06K_wDo=";
+var LAVPIC = "https://www.shutterstock.com/shutterstock/photos/1100283806/display_1500/stock-photo-beautiful-lavender-flower-in-the-dalat-flower-park-selective-focus-1100283806.jpg";
 var ALT4 = "Black and white cat sitting in an opened red suitcase, carry on size, on the floor behind a white door, and on a red patterned rug";
 
 window.FB_EXAMPLES = [
@@ -244,37 +247,62 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Instagram: a feed",
-    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" },
-      { name: "Scott", colour: "6", initials: "SH", ighandle: "scott.h" }, { name: "Hayden", colour: "4", initials: "HP", ighandle: "hayden.pike" }],
-    chat: { type: "igfeed", pov: "Ilya", top: "new", myStory: true, stories: "Rose (close)\nShane\nScott" },
+    cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife", handle: "hollanderswife" }] },
+      { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }, { name: "Luca", profile: "luca" }, { name: "Yuna", profile: "yuna" },
+      { name: "Scott", colour: "6", initials: "SH", ighandle: "scott.h" }, { name: "Hayden", colour: "4", initials: "HP", ighandle: "hayden.pike" },
+      { name: "Kip Grady", colour: "7", ighandle: "smudged.charcoal" },
+      { name: "gemma_bakes", colour: "5", pic: ROSEPIC, alt: "Profile picture of Gemma, a close-up photo of a rose" },
+      { name: "shane.h", colour: "1", pic: ROSEPIC, alt: "Profile picture of shane.h" },
+      { name: "scott.h", colour: "2", pic: LILYPIC, alt: "Profile picture of scott.h", land: true },
+      { name: "jane_t", colour: "3", pic: LAVPIC, alt: "Profile picture of jane_t", land: true },
+      { name: "Sam", colour: "8", pic: CAT2, alt: "Profile picture of Sam, a black and white cat screaming at the camera" },
+      { name: "Ash", colour: "9", pic: LILYPIC, alt: "Profile picture of Ash, a close-up photo of an Asiatic lily", land: true },
+      { name: "Mar", colour: "10", pic: LAVPIC, alt: "Profile picture of Mar, a lavender flower", land: true }],
+    chat: { type: "igfeed", pov: "Ilya", top: "new", myStory: true, stories: "Rose (close)\nShane\nLuca\nScott" },
     msgs: [
-      ["Rose", "made enough for the whole committee. nobody came. #galaprep", { time: "20 minutes ago", under: "Ottawa, Ontario",
-        photos: [{ desc: "A photo of a very large lasagne, with one corner already missing" }], likes: "312", likeClick: false, cmCount: "2", comments: "Ilya: I am coming now" }],
-      ["Shane", "the best night", { time: "2 hours ago", verified: true, collabs: [["Ilya"]], under: "Montreal, Quebec",
-        photos: [{ desc: "Shane and Ilya on the ice after a game, arms round each other" }, { desc: "Rose pulling a face at the camera over a glass of wine" }],
-        tags: [["Shane", "following"], ["Ilya", "none"], ["Rose", "following"], ["Hayden", "follow"]],
-        likes: "2,431", cmCount: "84", reposts: "12", likesLine: "faces", faces: ["Rose", "Scott"], viewAll: true, comments: "Scott: I see you 👀" }],
-      ["Scott", "opening day. thank you all for coming", { time: "2 hours ago", under: "New York, New York",
-        photos: [{ desc: "A photo of a smoothie stand with a queue round the block" }], likes: "1,207", liked: true, saved: true, cmCount: "40" }],
-      ["Hayden", "game day. the crew is ready, the coffee is not", { time: "1 hour ago", follow: "button", under: "Montreal, Quebec", shape: "sq",
-        photos: [{ desc: "Four kids in matching Montreal jerseys, all pulling faces at the camera" }], likes: "3,482", cmCount: "156", more: true }]
+      ["Rose", "made enough for the whole committee. nobody came. <<#galaprep>>", { time: "20 minutes ago", under: "Ottawa, Ontario", capName: "RoseLandry",
+        photos: [{ desc: "A photo of a very large lasagne, with one corner already missing" }], likes: "312", likeClick: false, likesLine: "count", noSave: true,
+        cmCount: "2", comments: "ilya.r: I am coming now" }],
+      ["Ilya", "imagine him in this jersey 🥵 <<#shanehollander>>", { time: "3 hours ago", acc: "shanewife", story: true, follow: "link", song: true,
+        under: "Boney M. - Rasputin", capName: "hollanderswife", photos: [{ url: MACK, alt: MACKALT }], likes: "2,431", cmCount: "84", reposts: "12",
+        likesLine: "faces", faces: ["shane.h", "scott.h", "jane_t"], likedBy: "shane.h", viewAll: true, comments: "shane.h: why are you awake\nscott.h: I see you 👀" }],
+      ["Shane", "sunday meal prep with my favourite sous chefs 🍓 <<#mealprep>>", { time: "2 hours ago", under: "Ottawa, Ontario", capName: "shanehollanderhockeyplayer",
+        photos: [{ url: "https://picsum.photos/id/292/600/600.jpg", alt: "Chopped onion and other veg on a wooden board" },
+          { url: "https://picsum.photos/id/429/600/600.jpg", alt: "A white bowl full of raspberries" },
+          { url: "https://picsum.photos/id/488/600/600.jpg", alt: "A collection of uncooked vegetables in a roasting pan" },
+          { url: "https://picsum.photos/id/1080/600/600.jpg", alt: "A close-up of several boxes full of ripe strawberries" }],
+        tags: [["Ilya", "none", false, false, true, "Ilya Rozanov"], ["Yuna", "following", false, false, false, "Yuna Hollander"], ["Kip Grady", "follow", false, true]],
+        likes: "18.6K", likesLine: "none", cmCount: "402", comments: "ilya.r: I ate the strawberries. sorry" }],
+      ["Scott", "opening day. thank you all for coming", { time: "2 hours ago", verified: true, under: "New York, New York",
+        photos: [{ desc: "A photo of a smoothie stand with a queue round the block" }], likes: "1,207", liked: true, saved: true, likesLine: "none", cmCount: "40" }],
+      ["Hayden", "game day. the crew is ready, the coffee is not", { time: "1 hour ago", follow: "button", under: "Montreal, Quebec",
+        photos: [{ desc: "A photo of four kids in matching Montreal jerseys, all pulling faces at the camera" }], likes: "3,482", likesLine: "none", cmCount: "156", more: true }],
+      ["Shane", "pierogi night. the kitchen will recover", { time: "3 hours ago", collabs: [["Ilya"]], shape: "portrait", under: "Montreal, Quebec", capName: "shanehollanderhockeyplayer",
+        photos: [{ desc: "A tall photo of Shane and Ilya in matching aprons, both covered in flour" }], likes: "52.3K", likesLine: "none", cmCount: "1,876", noCut: true }],
+      ["Kip Grady", "my favourite model, who will never know about this post", { time: "5 hours ago", locked: true, shape: "sq", under: "Toronto, Ontario",
+        photos: [{ desc: "A charcoal sketch of a man asleep on a sofa, one sock half off" }], likes: "38", likeClick: false, likesLine: "none", noSave: true, cmCount: "3" }],
+      ["gemma_bakes", "it's a puck. it's bread. it's a pread <<#sourdough>>", { time: "1 hour ago", under: "Toronto, Ontario",
+        photos: [{ desc: "A photo of a sourdough loaf shaped like a hockey puck" }], noStats: true, likesLine: "faces", faces: ["Sam", "Ash", "Mar"], likedBy: "samthecat",
+        comments: "ash.lilies: please never say pread again\nmarlavender: pread 🏒" }]
     ]
   },
   {
     label: "Instagram: a one-to-one DM",
     cast: [{ name: "Ilya", profile: "ilya" }, { name: "Shane", profile: "shane" }],
-    chat: { type: "igdm", pov: "Ilya", sub: "Active now", tick: true, app: true, bar: "empty" },
+    chat: { type: "igdm", pov: "Ilya", title: "shane.h", sub: "Active now", app: true, bar: "empty" },
     msgs: [
       ["Shane", "you replied to my story"],
       ["Ilya", "I did not"],
-      ["Shane", "remember this one?", { shared: true, storyText: "Shared a story: \"6am skate. Again.\"" }],
+      ["Shane", "", { shared: true, storyText: "Shared a story from @shane.h: \"6am skate. Again.\"" }],
+      ["Ilya", "", { shared: true, storyText: "Shared a story from @ilya.r: \"Morning skate. Better than yours.\"" }],
       ["Shane", "this story. you replied with a heart"],
       ["Ilya", "ok maybe I did"],
-      ["Shane", "", { hasPost: true, postAcc: "fakehockeynews", postIni: "FH", postCol: "3", postDesc: "A blurry photo of two hockey players hugging in a car park",
-        postCap: "BREAKING: rivals seen 'sharing a moment' at 6am skate", waReacts: "💀", faces: ["Ilya"] }],
-      ["Ilya", "they are so bad at this", { reply: 5, waReacts: "😂", faces: ["Shane"] }],
-      ["Shane", "you were the one who hugged me", { reply: 6 }],
-      ["Ilya", "", { photos: [{ desc: "Photo: a screenshot of the same post, with Ilya's comment: 'not me'" }], status: "Seen" }],
+      ["Ilya", "", { hasPost: true, postShare: true, postSave: false, postBy: "Shane", postDesc: "The post's picture: Shane on the ice at 6am, alone, with the arena lights half on", postCap: "6am skate. Again." }],
+      ["Ilya", "what time on saturday?"],
+      ["Shane", "7. don't be late", { reply: 7 }],
+      ["Ilya", "I am never late", { reply: 8 }],
+      ["Shane", "", { photos: [{ url: "https://picsum.photos/id/429/600/600.jpg", alt: "A white bowl full of raspberries" }] }],
+      ["Ilya", "are you coming or not", { status: "Seen" }],
       ["typing", "", { by: "Shane" }]
     ]
   },
@@ -282,18 +310,14 @@ window.FB_EXAMPLES = [
     label: "Instagram: a group DM",
     cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" },
       { name: "Hayden", colour: "4", initials: "HP", ighandle: "hayden.pike" }],
-    chat: { type: "igdm", pov: "Ilya", group: true, title: "gala committee 🥂", sub: "2 active 2h ago", app: true, bar: "empty" },
+    chat: { type: "igdm", pov: "Ilya", group: true, title: "gala committee 🥂", sub: "2 active 2h ago", app: true, chev: true,
+      bar: "typed", barText: "wait who said there was garlic bread" },
     msgs: [
-      ["sys", "Today 19:40"],
-      ["Rose", "the lasagne is still here if anyone wants it", { waReacts: "😂", faces: ["Shane", "Hayden"] }],
-      ["Rose", "and the garlic bread. I made too much"],
+      ["Rose", "the lasagne is still here if anyone wants it"],
+      ["Rose", "and the garlic bread. I made too much", { waReacts: "😂", faces: ["Shane", "Hayden"] }],
       ["Shane", "on my way"],
+      ["Rose", "bring a tupperware", { reply: 2, replyLine: "RoseLandry replied to shane.h" }],
       ["Hayden", "save me some"],
-      ["Rose", "bring a tupperware", { reply: 3 }],
-      ["Rose", "", { hasPost: true, postAcc: "grandmaskitchen", postIni: "GK", postCol: "9", postDesc: "A tray of lasagne, fresh out of the oven",
-        postMore: [{ desc: "The same lasagne, cut into squares" }, { desc: "One square on a plate, with a fork" }], postCap: "Sunday lasagne, step by step" }],
-      ["Shane", "", { link: { url: "https://fakehockeynews.com/captain-mack", title: "Captain Mack: all the reasons he deserves the C | Fake Hockey News",
-        imgdesc: "An empty ice rink under bright lights" } }],
       ["Ilya", "I already ate half of it", { status: "Seen by 3", waReacts: "💀❤️", waCount: "3" }],
       ["typing", "", { by: "Rose" }]
     ]

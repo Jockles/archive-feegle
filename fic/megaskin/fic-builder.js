@@ -101,6 +101,7 @@
       if (p.profile) c.example = p.profile;
       c.open = false; // examples load with the cast folded up
       ["colour", "initials", "showInitials", "pic", "alt", "num", "land", "handle", "ighandle", "dctag"].forEach(function (k) { if (p[k] !== undefined) c[k] = p[k]; });
+      if (p.accounts) c.addAcc = p.accounts; // more accounts for a profile, added once it loads
       S.cast.push(c);
       ids[p.name] = c.id;
     });
@@ -129,14 +130,15 @@
     b.msgs = msgs.map(function (line) {
       var x = line[2] || {};
       var m = newMsg(ids[line[0]] || line[0], line[1], x.time);
-      Object.keys(x).forEach(function (k) { if (["reacts", "photos", "link", "reply", "time", "by", "contact", "collabs", "faces", "tags", "dcReacts", "callFaces"].indexOf(k) < 0) m[k] = x[k]; });
+      Object.keys(x).forEach(function (k) { if (["reacts", "photos", "link", "reply", "time", "by", "contact", "postBy", "collabs", "faces", "tags", "dcReacts", "callFaces"].indexOf(k) < 0) m[k] = x[k]; });
       if (x.dcReacts) m.dcReacts = x.dcReacts.map(function (r) { return { emoji: r.emoji, count: r.count || "1", me: !!r.me }; });
       if (x.by) m.by = ids[x.by];
       if (x.callFaces) m.callFaces = x.callFaces.map(function (n) { return ids[n]; });
       if (x.contact) m.contact = ids[x.contact];
+      if (x.postBy) m.postBy = ids[x.postBy];
       if (x.collabs) m.collabs = x.collabs.map(function (g) { return { who: ids[g[0]], tick: !!g[1] }; });
       if (x.faces) m.faces = x.faces.map(function (n) { return ids[n]; });
-      if (x.tags) m.tags = x.tags.map(function (g) { return { who: ids[g[0]], fol: g[1] || "following", tick: !!g[2] }; });
+      if (x.tags) m.tags = x.tags.map(function (g) { return { who: ids[g[0]], fol: g[1] || "following", tick: !!g[2], lock: !!g[3], gap: !!g[4], name: g[5] || "" }; });
       m.reacts = (x.reacts || []).map(function (r) { return { by: ids[r[0]], emoji: r[1] }; });
       m.photos = (x.photos || []).map(function (p) { return { url: p.url || "", alt: p.alt || "", desc: p.desc || "", land: !!p.land, spoiler: !!p.spoiler }; });
       if (x.link) m.link = { url: x.link.url || "", showUrl: !!x.link.showUrl, title: x.link.title || "", desc: x.link.desc || "",
@@ -211,6 +213,7 @@
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", namecol: hex.test(d.namecol) ? d.namecol : "#666666",
       handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq,
       saved: d.saved, accounts: d.accounts, wallcolon: !!d.wallcol, wallcol: d.wallcol || "#dfeaf6", wallpic: d.wallpic };
+    (c.addAcc || []).forEach(function (x) { if (!accOf(c, x.acc, x.app)) c.prof.accounts.push({ acc: x.acc, app: x.app, pic: x.pic || "", name: x.name || "", handle: x.handle || "", sq: !!x.sq }); });
     c.loadedFrom = c.example;
     c.orig = JSON.stringify(profileData(c));
   }
@@ -997,9 +1000,10 @@
     tags.forEach(function (g) {
       var c = char(g.who), fol = g.who === b.pov ? "none" : g.fol;
       var bt = fol === "follow" ? '<span class="ig-following blue">Follow</span>' : fol === "none" ? "" : '<span class="ig-following">Following</span>';
-      var nm = isProfile(c) ? appBit(c, "ig", "name") || nameOf(c) : nameOf(c);
+      // their full name under the username: the profile's, or typed; a hidden space keeps the two apart with the style off
+      var nm = t(g.name) || (isProfile(c) ? appBit(c, "ig", "name") || nameOf(c) : nameOf(c));
       L.push('<p class="ig-person">' + bt + circle("avatar", c, null) + igNameSpan(isProfile(c) ? igNameHTML(c, null) : '<span class="handle">' + esc(igName(c)) + "</span>") +
-        (g.tick ? TICK : "") + (g.lock ? LOCK : "") + '<span class="ig-person-name">' + esc(nm) + "</span></p>");
+        (g.tick ? TICK : "") + (g.lock ? LOCK : "") + (g.gap ? '<span class="hide"> </span>' : "") + '<span class="ig-person-name">' + esc(nm) + "</span></p>");
     });
     L.push("</div></details>");
     return L;
@@ -1033,7 +1037,7 @@
     var top = '<span class="menu ic ic-ig-lines">&#8801;</span>' + (m.follow === "button" ? '<span class="follow btn ic ic-ig-follow">Follow</span>' : "");
     // the name: the username, or the name typed in, cut short with "…" if it won't fit on one line at phone width
     var fullA = t(m.nameAs) || igName(c, a), lenA = Array.from(fullA).length;
-    function shown(full, typed, n, html) { var x = cutTo(full, n); return igNameSpan(typed || x !== full ? esc(x) : html); }
+    function shown(full, typed, n, html) { var x = m.noCut && !typed ? full : cutTo(full, n); return igNameSpan(typed || x !== full ? esc(x) : html); }
     // what comes after the names is split off by a hidden " - " (with the hidden names of "2 others" in front of it)
     var pend = "";
     function after(h) { top += '<span class="hide">' + pend + " - </span>" + h; pend = ""; }
@@ -1065,15 +1069,16 @@
     if (m.locked) btns.push(t(m.reposts) ? igStat("repost", m.reposts, " locked") : IG_LOCKED);
     else if (t(m.reposts)) btns.push(igStat("repost", m.reposts));
     btns.push(igStat("share", ""));
-    btns.push(igSaveTog(m.saved));
-    L = L.concat(['<div class="stats">'], btns, ["</div>"]);
+    if (!m.noSave) btns.push(igSaveTog(m.saved));
+    if (!m.noStats) L = L.concat(['<div class="stats">'], btns, ["</div>"]); // a post can leave the buttons out
     var faces = (m.faces || []).map(char).filter(Boolean);
     if (m.likesLine === "faces" && faces.length) L.push('<p class="counts liked-by"><span class="ig-like-pfps">' + faces.map(function (f) { return circle("ig-like-pfp", f, null); }).join("") +
-      "</span>Liked by <b>" + igNameHTML(faces[0], null) + "</b> and <b>others</b></p>");
+      "</span>Liked by <b>" + (t(m.likedBy) ? esc(t(m.likedBy)) : igNameHTML(faces[0], null)) + "</b> and <b>others</b></p>");
     // "312 likes" under the buttons is from an older Instagram, so the builder leaves it out for now (OLD_LIKES),
     // unless a post read in from older HTML has it
     else if ((OLD_LIKES ? (m.likesLine || "count") === "count" : m.likesLine === "count") && t(m.likes)) L.push('<p class="counts">' + esc(t(m.likes)) + " " + plural(m.likes, "like", "likes") + "</p>");
-    if (t(m.text)) L.push('<p class="ig-caption"><b>' + igNameHTML(c, a) + "</b> " + igCaption(m.text) + (m.more ? '... <span class="ig-more">more</span>' : "") + "</p>");
+    // the name before the caption: from the profile, or typed
+    if (t(m.text)) L.push('<p class="ig-caption"><b>' + (t(m.capName) ? esc(t(m.capName)) : igNameHTML(c, a)) + "</b> " + igCaption(m.text) + (m.more ? (m.moreDots === false ? "" : "... ") + '<span class="ig-more">more</span>' : "") + "</p>");
     if (m.viewAll && t(m.cmCount)) L.push('<p class="ig-view-all">View all ' + esc(t(m.cmCount)) + " comments</p>");
     t(m.comments).split(/\n/).map(t).filter(Boolean).forEach(function (line) { L.push(igComment(line)); });
     if (t(m.time)) L.push('<p class="time">' + esc(t(m.time)) + "</p>");
@@ -1142,6 +1147,12 @@
   // a post shared into the chat, as a card: its picture, then who posted it and the caption
   // a post or reel shared into the chat, as a card: the share and save buttons, the account with its picture,
   // the picture, then the caption. As the faded quote above a reply, it has no buttons and says what's being replied to.
+  // the line above a reply, like "Shane replied to you"
+  function igdmReplied(b, m, q) {
+    var c = char(m.from), mine = q.from === b.pov, nm = function (x) { return b.group ? igName(x) : nameOf(x); };
+    return m.from === b.pov ? (mine ? "You replied to yourself" : "You replied to " + nm(char(q.from))) :
+      mine ? nm(c) + " replied to you" : q.from === m.from ? nm(c) + " replied to themself" : nm(c) + " replied to " + nm(char(q.from));
+  }
   function igdmPost(m, side, sender, quoted) {
     // a reel is one picture (a still from the video): the skin adds the play button and the reel sign
     var acc = char(m.postBy), u = picUrl(m.postImg || ""), reel = m.postReel;
@@ -1226,9 +1237,7 @@
         to.push('<p class="reply ' + side + '">' + (out ? "You" : esc(nm(c))) + " replied" + (grouped && row.first ? '<span class="hide">:</span>' : "") + "</p>");
         igdmPost(q, side, "", true).forEach(function (l) { to.push(l); });
       } else if (q) {
-        var mine = q.from === b.pov;
-        var said = out ? (mine ? "You replied to yourself" : "You replied to " + nm(char(q.from))) :
-          mine ? nm(c) + " replied to you" : q.from === m.from ? nm(c) + " replied to themself" : nm(c) + " replied to " + nm(char(q.from));
+        var mine = q.from === b.pov, said = t(m.replyLine) || igdmReplied(b, m, q);
         to.push('<p class="reply ' + side + '">' + esc(said) + (grouped && row.first ? '<span class="hide">:</span>' : "") + "</p>",
           '<p class="quote ' + side + (mine ? " me" : "") + '"><span class="hide">[Replying to: </span>' + esc(igdmQuote(q)) + '<span class="hide">]</span></p>');
       }
@@ -2015,10 +2024,10 @@
         var G = P + ".tags." + k;
         h.push('<div class="fb-row">' + field(G + ".who", "", { type: "select", options: castOptions() }) +
           field(G + ".fol", "", { type: "select", options: [["following", "Following"], ["follow", "Follow (blue)"], ["none", "No button"]] }) +
-          field(G + ".tick", "Verified", { type: "check" }) + field(G + ".lock", "Private", { type: "check" }) + btn("tag-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
+          field(G + ".name", "", { ph: "Full name under it (if not the profile's)" }) + field(G + ".tick", "Verified", { type: "check" }) + field(G + ".lock", "Private", { type: "check" }) + btn("tag-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
       });
       h.push(btn("tag-add:" + bi + ":" + mi, "+ Tag someone"));
-      h.push('<h4 class="fb-h">Buttons and likes</h4><div class="fb-grid"><div>' +
+      h.push('<h4 class="fb-h">Buttons and likes</h4>' + field(P + ".noStats", "No buttons (no heart, comment, share or save)", { type: "check" }) + (m.noStats ? "" : field(P + ".noSave", "No save button", { type: "check" })) + '<div class="fb-grid"><div>' +
         field(P + ".likes", "Likes", { ph: "2,431" }) + field(P + ".likeClick", "Clickable like", { type: "check", re: true }) +
         field(P + ".liked", m.likeClick !== false ? "Already liked" : "Liked", { type: "check" }) + "</div><div>" +
         field(P + ".cmCount", "Comments", { ph: "84" }) + "</div><div>" + field(P + ".reposts", "Reposts", { ph: "12" }) + "</div><div>" +
@@ -2031,12 +2040,13 @@
           h.push('<div class="fb-row">' + field(P + ".faces." + k, "", { type: "select", options: castOptions() }) + btn("face-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
         });
         if (m.faces.length < 3) h.push(btn("face-add:" + bi + ":" + mi, "+ Face"));
+        h.push(field(P + ".likedBy", "", { ph: "The name after 'Liked by', if you want to type it" }));
       }
       h.push("</div>");
     }
     h.push(field(P + ".text", "", { type: "area", rows: 2, ph: "The caption. #hashtags go blue by themselves" }));
     if (m.open) {
-      h.push('<div class="fb-extras">' + fmtButtons() + field(P + ".more", "Cut short with 'more'", { type: "check" }) + " " +
+      h.push('<div class="fb-extras">' + fmtButtons() + field(P + ".capName", "", { ph: "The name before the caption, if you want to type it" }) + field(P + ".more", "Cut short with 'more'", { type: "check" }) + " " +
         field(P + ".viewAll", "'View all comments' line", { type: "check" }));
       h.push(field(P + ".comments", "Comments, one per line", { type: "area", rows: 2, ph: "Shane: why are you awake\nscott.h: I see you" }) + "</div>");
     }
@@ -3444,7 +3454,7 @@
       if (is(p, "p.mob-sys")) { if (who || quote) no(); b.msgs.push(m = newMsg("sys", textBack(inl(p)))); return; }
       if (is(p, "p.status")) { if (!m || quote) no(); m.status = p.textContent; return; }
       // a reply: "Shane replied to you", then the message it answers, faded
-      if (is(p, "p.reply")) { if (quote) no(); quote = { side: p.classList.contains("out") ? "out" : "in" }; return; }
+      if (is(p, "p.reply")) { if (quote) no(); quote = { side: p.classList.contains("out") ? "out" : "in", line: noHide(p).textContent }; return; }
       if (is(p, "div.igdm-post.quoted")) {
         if (!quote || quote.text != null || !p.classList.contains(quote.side)) no();
         var qp = newMsg("", ""); cardBack(p, qp, true); quote.post = qp; quote.text = ""; return;
@@ -3540,6 +3550,8 @@
     // whoever's picked automatically doesn't need picking
     var auto = igdmFaces(Object.assign({}, b, { faces: [] })).map(function (c) { return c.id; });
     if (auto.join() === b.faces.join()) b.faces = [];
+    // a "replied to" line typed differently from what the builder would write keeps its words
+    replies.forEach(function (x) { if (!x[1].post && x[1].line !== igdmReplied(b, x[0], b.msgs.filter(function (y) { return y.id === x[0].replyTo; })[0])) x[0].replyLine = x[1].line; });
     return b;
   };
 
@@ -3733,7 +3745,10 @@
     var nw = take("span.who"), nm = nw && kids(nw).length === 1 ? kids(nw)[0] : no();
     // a name typed over a profile's picture (often cut short with "…") belongs to that profile
     var c = nm.nodeType === 3 && slugIn(pic) ? (m.nameAs = nm.nodeValue.trim(), personBySlug(slugIn(pic))) : nm.nodeType === 3 ? (function () { var x = S.cast.filter(function (x) { return x.kind === "oneoff" && igName(x) === nm.nodeValue.trim(); })[0]; if (!x) { x = freshChar(nm.nodeValue.trim()); if (igName(x) !== nm.nodeValue.trim()) x.ighandle = nm.nodeValue.trim(); } return x; })() : igPerson(nm);
+    if (nm.nodeType === 1) m.noCut = true; // a profile's name in full, not cut short
     var acc = nm.nodeType === 1 && nm.className.match(/(?:^|\s)acc-([a-z0-9-]+)/); m.acc = acc ? acc[1] : "";
+    // an extra account the profile here doesn't list yet (like one from the Megaskin's own profiles): add it, with its username
+    if (m.acc && isProfile(c) && !accOf(c, m.acc, "ig")) { var ah = nm.querySelector(".hide"); c.prof.accounts.push({ acc: m.acc, app: "ig", pic: "", name: "", handle: ah ? ah.textContent : "", sq: false }); }
     looks(c, pic); m.from = c.id;
     var mk = marks(); m.verified = mk.tick; m.locked = mk.lock;
     if (col) {
@@ -3786,11 +3801,13 @@
           if (!who) { who = freshChar(n); if (igName(who) !== h) who.ighandle = h; }
         }
         looks(who, pc);
-        return { who: who.id, fol: !fb ? "none" : fb.classList.contains("blue") ? "follow" : "following", tick: !!p.querySelector(".tick"), lock: !!p.querySelector(".lock") };
+        var pv = pn && pn.previousElementSibling, tn = pn ? words(pn) : "", dn = isProfile(who) ? appBit(who, "ig", "name") || nameOf(who) : nameOf(who);
+        return { who: who.id, fol: !fb ? "none" : fb.classList.contains("blue") ? "follow" : "following", tick: !!p.querySelector(".tick"), lock: !!p.querySelector(".lock"),
+          gap: is(pv, "span.hide"), name: tn === dn ? "" : tn };
       });
     }
-    var act = ks.shift(); if (!is(act, "div.stats")) no();
-    kids(act).forEach(function (x) {
+    var act = is(ks[0], "div.stats") ? ks.shift() : null; m.noStats = !act; m.noSave = !!act && !act.querySelector(".ic-save");
+    kids(act || document.createElement("div")).forEach(function (x) {
       // the number is what's left once the icon, the hidden words and the liked number are taken out
       var num = function () { var c = (x.querySelector(":scope > summary") || x).cloneNode(true); c.querySelectorAll(".ic, .hide, .on").forEach(function (r) { r.remove(); }); return c.textContent.trim(); };
       if (is(x, "details.stat.tog.right")) { if (!x.querySelector(".ic-save")) no(); m.saved = x.open; }
@@ -3803,11 +3820,18 @@
     });
     if (is(ks[0], "p.counts")) {
       var ll = ks.shift();
-      if (ll.classList.contains("liked-by")) { m.likesLine = "faces"; m.faces = Array.prototype.map.call(ll.querySelectorAll(".ig-like-pfp"), function (f) { return byCircle(f).id; }); }
+      if (ll.classList.contains("liked-by")) {
+        m.likesLine = "faces"; m.faces = Array.prototype.map.call(ll.querySelectorAll(".ig-like-pfp"), function (f) { return byCircle(f).id; });
+        // the name in "Liked by": the first face's own, or typed
+        var lb = ll.querySelector(":scope > b"), f0 = char(m.faces[0]);
+        m.likedBy = !lb || lb.querySelector("[class*=pfp-]") || f0 && !isProfile(f0) && words(lb) === igName(f0) ? "" : words(lb);
+      }
     } else if (t(m.likes)) m.likesLine = "none";
     if (is(ks[0], "p.ig-caption")) {
-      var cn = inl(ks.shift()); if (!is(cn[0], "b")) no(); cn.shift();
-      if (is(cn[cn.length - 1], "span.ig-more")) { m.more = true; cn.pop(); var lt = cn[cn.length - 1]; if (!lt || lt.nodeType !== 3) no(); lt.nodeValue = lt.nodeValue.replace(/\.\.\. $/, ""); }
+      var cn = inl(ks.shift()); if (!is(cn[0], "b")) no();
+      var cb = cn.shift(), au = char(m.from);
+      m.capName = cb.querySelector("[class*=pfp-]") || !isProfile(au) && words(cb) === igName(au, accOf(au, m.acc, "ig")) ? "" : words(cb);
+      if (is(cn[cn.length - 1], "span.ig-more")) { m.more = true; cn.pop(); var lt = cn[cn.length - 1]; if (!lt || lt.nodeType !== 3) no(); if (/\.\.\. $/.test(lt.nodeValue)) lt.nodeValue = lt.nodeValue.replace(/\.\.\. $/, ""); else m.moreDots = false; }
       m.text = textBack(cn);
     }
     if (is(ks[0], "p.ig-view-all")) { m.viewAll = true; ks.shift(); }
