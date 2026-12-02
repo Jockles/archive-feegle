@@ -87,7 +87,7 @@
     <ul>
       <li><a href="#s18-4-1">18.4.1 Images and Emoji</a></li>
       <li><a href="#s18-4-2">18.4.2 Big Emoji</a></li>
-      <li><a href="#s18-4-3">18.4.3 Videos</a></li>
+      <li><a href="#videos">18.4.3 Videos</a></li>
       <li><a href="#s18-4-4">18.4.4 Spoiler Image</a></li>
       <li><a href="#s18-4-5">18.4.5 Link Cards</a></li>
       <li><a href="#video-cards">18.4.6 Videos in Link Cards</a></li>
@@ -2787,9 +2787,9 @@
 
 </details>
 
-<h4 id="s18-4-3">18.4.3 Videos</h4>
+<h4 id="videos"><span id="s18-4-3"></span>18.4.3 Videos</h4>
 
-<p>A video is a picture with a play button in the middle. Put a still from the video in a <code>photo</code>, the same as a picture, and add <code>video</code> to the <code>photos</code> line. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is:</p>
+<p>A video can be done two ways: a still with a play button, which is quick, or the real video, which takes a bit more effort. For the still, put a picture from the video in a <code>photo</code>, the same as a picture, and add <code>video</code> to the <code>photos</code> line, which puts the play button in the middle. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is:</p>
 
 <div class="mob dc">
   <div class="mob-body">
@@ -2828,15 +2828,16 @@
 &lt;/div&gt;</code></pre>
 
 <details>
-<summary>Options: a video that really plays</summary>
+<summary>Options: the real video</summary>
 
-<p>For a real video player, put the video's embed code (its <code>&lt;iframe&gt;</code>) in a <code>link-img video</code> box instead of the picture, the same as WhatsApp. The player has its own play button, so the skin doesn't draw one:</p>
+<p>For a video that really plays, put the video's embed code (its <code>&lt;iframe&gt;</code>) in the <code>photos one video</code> line, in place of the <code>photo</code> span. Most video sites give you the code under Share, then Embed. A <code>&lt;video&gt;</code> tag works too, if the video file is hosted somewhere. The player has its own play button, so the skin doesn't add one:</p>
 
-<pre><code>&lt;div class="link-img video"&gt;
-  &lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;
+<pre><code>&lt;div class="msg in gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;lucaaa:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;&lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>It works in a message or in a link card (see <a href="#video-cards">Videos in Link Cards</a>).</p>
+<p>Real videos work in link cards too (see <a href="#video-cards">Videos in Link Cards</a>).</p>
 
 </details>
 
@@ -3013,6 +3014,15 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: the real video in a link card</summary>
+
+<p>The card can hold the real video in place of the still. Put the video's embed code in the <code>link-img video</code> line instead of the picture (see <a href="#videos">Videos</a>):</p>
+
+<pre><code>&lt;p class="link-img video"&gt;&lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;&lt;/p&gt;</code></pre>
 
 </details>
 
