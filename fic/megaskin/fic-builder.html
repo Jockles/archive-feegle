@@ -19,6 +19,8 @@
     .fb legend { font-weight: bold; padding: 0 4px; }
     .fb label { display: block; margin: 6px 0 2px; font-size: 0.9em; }
     .fb label.ck { display: inline-block; margin-right: 10px; }
+    .fb .tut-row > label.ck { margin-right: 0; } /* the ? sits right beside its tick */
+    .fb .tut-row { margin-right: 10px; }
     .fb input[type=text], .fb input[type=url], .fb select, .fb textarea { width: 100%; box-sizing: border-box; padding: 5px 7px; font: inherit; }
     .fb input[type=color] { width: 3em; height: 2em; padding: 0; vertical-align: middle; }
     .fb textarea { font-size: 0.95em; }
@@ -94,7 +96,18 @@
     .fb .fb-files th label { font-size: inherit; margin: 0; display: inline; }
     .fb .fb-nowrap { display: flex; gap: 6px; }
     .fb .fb-nowrap select { flex: 1; width: auto; min-width: 0; }
-    @media (max-width: 600px) { .fb-files th, .fb-files td { display: block; width: auto; padding: 2px 0; } .fb-files th { padding-top: 8px; } }
+    @media (max-width: 600px) { .fb-files, .fb-files tbody, .fb-files tr, .fb-files th, .fb-files td { display: block; width: auto; padding: 2px 0; } .fb-files th { padding-top: 8px; } }
+    /* phones: rows wrap, and each box or menu gets a line of its own */
+    @media (max-width: 600px) {
+      .fb-row { flex-wrap: wrap; }
+      .fb-row > input, .fb-row > select, .fb-row > textarea, .fb-row > label:not(.ck), .fb-row > .tut-lab { flex: 1 1 100%; }
+      .fb-row > input[type=color] { flex: none; }
+      .fb-msg .fb-text { flex: 1 1 100%; }
+      .fb-msg .fb-time, .fb-msg .fb-dctime { flex: 1 1 8em; }
+      .fb-grid3 { grid-template-columns: 1fr; }
+      .fb .fb-row > label:not(.ck) { margin-top: 8px; }
+      .fb label.ck { margin: 4px 14px 4px 0; }
+    }
     .fb-preview { border: 1px dashed var(--rule, #ccc); padding: 10px; border-radius: 6px; }
     @media (max-width: 860px) { .fb-out { position: static; max-height: none; } .fb-app { grid-template-columns: 1fr 1fr; } }
   </style>
@@ -231,7 +244,7 @@
 <script src="profile-css.js?v=4"></script>
 <script src="class-names.js?v=21"></script>
 <script src="fic-builder-examples.js?v=63"></script>
-<script src="fic-builder.js?v=165"></script>
+<script src="fic-builder.js?v=167"></script>
 <script src="tutorial.js?v=5"></script>
 <script>
 Tutorial([
