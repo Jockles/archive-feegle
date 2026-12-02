@@ -649,6 +649,19 @@
       return '<span class="dc-reaction' + (r.me ? " me" : "") + '">' + (img || esc(t(r.emoji))) + ' <span class="count">' + esc(t(r.count) || "1") + "</span></span>";
     }).join(" ") + '<span class="hide">]</span></p>';
   }
+  // a real video: its embed code (an iframe), a video file's link (a video tag), or any other link (an iframe)
+  function dcVideoTag(src, title) {
+    var x = t(src), m = x.match(/<(iframe|video)\b[^>]*?\ssrc="([^"]+)"/i);
+    var url = picUrl(m ? m[2].replace(/&amp;/g, "&") : x); if (!url) return "";
+    var kind = m ? m[1].toLowerCase() : /\.(mp4|webm|mov|m4v|ogv)([?#]|$)/i.test(url) ? "video" : "iframe";
+    return kind === "video" ? '<video src="' + esc(url) + '" controls title="' + esc(t(title) || "Video") + '"></video>' : '<iframe src="' + esc(url) + '" title="' + esc(t(title) || "Video") + '"></iframe>';
+  }
+  function dcVideoBack(el, o, srcK, titleK) {
+    var v = el.querySelector(":scope > iframe, :scope > video"); if (!v || el.children.length !== 1) no();
+    o[srcK] = v.getAttribute("src"); o[titleK] = v.getAttribute("title") === "Video" ? "" : v.getAttribute("title") || "";
+  }
+  // a link card's video: none, a still, or a real one (older saves: a video link is a real one, the tick a still)
+  function dcCardVid(l) { return l.vidMode !== undefined ? l.vidMode : t(l.video) ? "real" : l.dcVideo ? "still" : ""; }
   function dcCard(l) {
     var L = [];
     if (picUrl(l.thumb)) L.push('<p class="link-thumb"><img src="' + esc(picUrl(l.thumb)) + '" alt=""></p>');
@@ -658,8 +671,9 @@
     if (t(l.caption)) L.push("<p>" + fmt(t(l.caption)) + "</p>");
     if (t(l.desc)) L.push('<p class="link-desc">' + esc(t(l.desc)) + "</p>");
     // a video that really plays (its embed link), or a picture (a still, with a play button, for a video)
-    if (picUrl(l.video || "")) L.push('<div class="link-img video"><iframe src="' + esc(picUrl(l.video)) + '" frameborder="0" title="' + esc(t(l.alt) || "Video") + '"></iframe></div>');
-    else if (picUrl(l.img)) L.push('<p class="link-img' + (l.dcVideo ? " video" : "") + '"><img src="' + esc(picUrl(l.img)) + '" alt="' + esc(t(l.alt)) + '"></p>');
+    var vm = dcCardVid(l);
+    if (vm === "real") { if (dcVideoTag(l.video, l.alt)) L.push('<p class="link-img video">' + dcVideoTag(l.video, l.alt) + "</p>"); }
+    else if (picUrl(l.img)) L.push('<p class="link-img' + (vm === "still" ? " video" : "") + '"><img src="' + esc(picUrl(l.img)) + '" alt="' + esc(t(l.alt)) + '"></p>');
     if (t(l.bottom)) L.push('<p class="bottom">' + fmt(t(l.bottom)) + "</p>");
     return ['<div class="link-card' + (l.siteCls ? " " + l.siteCls : "") + '">'].concat(ind(L, 1), ["</div>"]);
   }
@@ -826,6 +840,8 @@
       // one of the chat's own emojis on its own is a big one
       var big = t(m.text).match(/^:([A-Za-z0-9_]+):$/), words = (big && dcEmojiImg(big[1], "dc-emoji") ||
         dcFmt(m.edited && t(m.editedFrom) && t(m.text) ? "{{" + t(m.text) + "|" + t(m.editedFrom) + "}}" : m.text)) + (m.edited ? '<span class="edited"> (edited)</span>' : "");
+      var vmode = m.vidMode !== undefined ? m.vidMode : t(m.dcVideoSrc) ? "real" : m.dcVideo ? "still" : "";
+      var vtag = vmode === "real" ? dcVideoTag(m.dcVideoSrc, m.dcVideoTitle) : "", pics = vmode === "real" ? [] : pics;
       var card = m.link && (picUrl(m.link.video || "") || t(m.link.site) || t(m.link.author) || t(m.link.title) || t(m.link.caption) || t(m.link.desc) || picUrl(m.link.img) || picUrl(m.link.thumb) || t(m.link.bottom));
       // a longer quote: its own box of paragraphs inside the message, with any words before and after it
       var quoted = t(m.dcQuoteText).split(/\n+/).map(t).filter(Boolean), after = t(m.dcAfter);
@@ -858,10 +874,13 @@
         if (card) D = D.concat(dcCard(m.link));
         row.lines = row.lines.concat(['<div class="' + cls + '">'], ind(D, 1), ["</div>"]);
       }
-      else if (t(m.text) || !pics.length && !voice) row.lines.push('<p class="' + cls + '">' + (row.first ? "" : lbl) + words + "</p>");
+      else if (t(m.text) || !pics.length && !voice && !vtag) row.lines.push('<p class="' + cls + '">' + (row.first ? "" : lbl) + words + "</p>");
+      // a real video: in the photos box, in place of the picture
+      if (vtag && !pics.length) row.lines = row.lines.concat(chatGallery("dc", "msg in gallery", lbl, [{ url: "x", alt: "" }]).join("\n")
+        .replace(/<p class="photos[^"]*">[\s\S]*?<\/p>/, '<p class="photos one video">' + vtag + "</p>").split("\n"));
       if (pics.length) {
         var k = 0, gal = chatGallery("dc", "msg in gallery", lbl, pics).join("\n").replace(/<span class="photo">/g, function (x) { return pics[k++].spoiler ? '<span class="photo dc-spoiler">' : x; });
-        if (m.dcVideo) gal = gal.replace(/<p class="photos( [a-z]+)?">/, '<p class="photos$1 video">');
+        if (vmode === "still") gal = gal.replace(/<p class="photos( [a-z]+)?">/, '<p class="photos$1 video">');
         row.lines = row.lines.concat(gal.split("\n"));
       }
       if (voice) row.lines.push('<p class="msg in ' + vcls + '">' + (row.first && !t(m.text) && !card && !quoted.length && !pics.length ? "" : lbl) + voice + "</p>");
@@ -1897,13 +1916,16 @@
         field(K + ".siteCls", "Colour down the side", { type: "select", options: [["", "Grey"], ["youtube", "YouTube red"], ["tumblr", "Tumblr navy"], ["ao3", "AO3 red"], ["twitter", "Twitter blue"]] }) +
         field(K + ".site", "", { ph: "The website, like YouTube", wrap: true }) + field(K + ".author", "", { ph: "Who made it (in bold), like Cats on Keyboards", wrap: true }) +
         field(K + ".title", "", { ph: "The title, or the account for a video", wrap: true }) + field(K + ".caption", "", { ph: "A video's caption", wrap: true }) + field(K + ".desc", "", { ph: "A description", wrap: true }) +
-        field(K + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) +
-        field(K + ".dcVideo", "It's a video (adds a play button)", { type: "check" }) +
-        field(K + ".video", "", { type: "url", ph: "Or a video that really plays: its embed link (the alt text is its title)", wrap: true }) +
+        field(K + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button (the picture)"], ["real", "A video that really plays (its embed code or link)"]] }) +
+        (dcCardVid(m.link) === "real" ? field(K + ".video", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(K + ".alt", "", { ph: "The video's title", wrap: true }) :
+          field(K + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true })) +
         field(K + ".thumb", "", { type: "url", ph: "A small picture at the top right (link)", wrap: true }) +
         field(K + ".bottom", "", { ph: "A line at the bottom, like 🎵 TikTok • a month ago • <<Link>>", wrap: true }) + "</div>");
     }
-    if (shownPhotos(m).length) h.push(field(P + ".dcVideo", "The picture is a still from a video (adds a play button)", { type: "check" }));
+    if (m.vidMode === undefined) m.vidMode = t(m.dcVideoSrc) ? "real" : m.dcVideo ? "still" : "";
+    h.push(field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button (the picture)"], ["real", "A video that really plays (its embed code or link)"]] }));
+    if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>");
+    else if (m.vidMode === "still" && !shownPhotos(m).length) h.push('<p class="hint">Add the still as a picture above.</p>');
     h.push('<div class="fb-row">' + field(P + ".voice", "Voice message length", { ph: "0:15", cls: "fb-time" }) +
       (t(m.voice) ? field(P + ".voiceLen", "", { type: "select", options: [["short", "Short"], ["", "Medium"], ["long", "Long"]] }) +
         field(P + ".voiceHeard", "", { type: "select", options: [["", "Not listened to"], ["half", "Half listened to"], ["played", "Listened to"]] }) : "") + "</div>");
@@ -3205,11 +3227,15 @@
           });
           return;
         }
+        if (is(p, "div.msg.gallery") && p.querySelector(":scope > p.photos.video > iframe, :scope > p.photos.video > video")) {
+          var pv = b.msgs.length > start && !m.photos.length && !m.dcReacts && !m.link && !t(m.dcVideoSrc) ? m : msg();
+          dcVideoBack(p.querySelector(":scope > p.photos.video"), pv, "dcVideoSrc", "dcVideoTitle"); pv.vidMode = "real"; return;
+        }
         if (is(p, "div.msg.gallery")) {
           var g = galleryBack(p, "dc"); if (g.rest.length) no();
           // pictures straight after the words they were sent with
           var prev = b.msgs.length > start && !m.photos.length && !m.dcReacts && !m.link ? m : msg();
-          prev.photos = g.photos; prev.dcVideo = p.querySelector(":scope > p.photos").classList.contains("video");
+          prev.photos = g.photos; prev.dcVideo = p.querySelector(":scope > p.photos").classList.contains("video"); prev.vidMode = prev.dcVideo ? "still" : "";
           Array.prototype.forEach.call(p.querySelectorAll("span.photo"), function (x, i) { if (x.classList.contains("dc-spoiler")) prev.photos[i].spoiler = true; });
           return;
         }
@@ -3262,11 +3288,11 @@
           if (is(x, "p.link-thumb")) { var th = x.querySelector("img"); if (!th) no(); l.thumb = th.getAttribute("src"); }
           else if (is(x, "p.link-title")) { l.title = textBack(inl(x)); seen = true; }
           else if (is(x, "p:not([class])")) l.caption = textBack(inl(x));
-          else if (is(x, "div.link-img.video")) { var fr = x.querySelector(":scope > iframe"); if (!fr) no(); l.video = fr.getAttribute("src"); l.alt = fr.getAttribute("title") || ""; }
+          else if (is(x, "p.link-img.video") && !x.querySelector("img")) { dcVideoBack(x, l, "video", "alt"); l.vidMode = "real"; }
           else if (is(x, "p.bottom")) l.bottom = textBack(inl(x));
           else if (is(x, "p.link-desc") && x.querySelector(":scope > b")) l.author = x.textContent;
           else if (is(x, "p.link-desc")) { if (seen) l.desc = x.textContent; else l.site = x.textContent; }
-          else if (is(x, "p.link-img")) { var im = x.querySelector("img"); if (!im) no(); l.img = im.getAttribute("src"); l.alt = im.getAttribute("alt") || ""; l.dcVideo = x.classList.contains("video"); }
+          else if (is(x, "p.link-img")) { var im = x.querySelector("img"); if (!im) no(); l.img = im.getAttribute("src"); l.alt = im.getAttribute("alt") || ""; l.dcVideo = x.classList.contains("video"); l.vidMode = l.dcVideo ? "still" : ""; }
           else no();
         });
       }
