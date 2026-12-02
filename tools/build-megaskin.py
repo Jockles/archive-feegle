@@ -59,6 +59,8 @@ CSS_FILES = {
     "MODULE: Classic Twitter 2012-15": "twitter-classic-2012.css",
     "MODULE: Classic Twitter 2016-19": "twitter-classic-2016.css",
     "MODULE: Instagram (posts, comments, DMs)": "instagram.css",
+    "MODULE: Classic Instagram 2012-16": "instagram-classic-2012.css",
+    "MODULE: Classic Instagram 2016-20": "instagram-classic-2016.css",
     "MODULE: Tumblr": "tumblr.css",
     "MODULE: Gmail": "gmail.css",
     "MODULE: Email window": "email.css",
