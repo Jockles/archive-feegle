@@ -20,7 +20,10 @@
   flex: none;
   width: 1.6em;
   height: 1.6em;
-  background: url(https://images.squidge.org/images/2026/12/02/Instagram-glyph-black.png) no-repeat center / 1.35em;
+  background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-glyph-black.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.35em;
 }
 
 #workskin .ig-feed.igc16.theme-dark .app-icon { background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-glyph-white.png); }

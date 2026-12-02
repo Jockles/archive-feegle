@@ -3909,7 +3909,10 @@
   overflow: hidden;
   text-indent: -100em;
   white-space: nowrap;
-  background: url(https://images.squidge.org/images/2026/12/02/twc-bird-white.png) no-repeat center / contain;
+  background-image: url(https://images.squidge.org/images/2026/12/02/twc-bird-white.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
 /* each button in the bar sits in its own darker blue box */
@@ -6227,7 +6230,10 @@
   flex: none;
   width: 1.9em;
   height: 1.9em;
-  background: url(https://images.squidge.org/images/2026/12/02/Instagram-icon-2010.png) no-repeat center / contain;
+  background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-icon-2010.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
 #workskin .ig-feed.igc12 .header:has(> .app-icon) .logo { margin-left: 0; margin-right: 0.3em; }
@@ -6289,7 +6295,10 @@
   height: 0.95em;
   margin-right: 0.25em;
   vertical-align: -0.1em;
-  background: url(https://images.squidge.org/images/2026/12/02/ig12-pin-blue.png) no-repeat center / contain;
+  background-image: url(https://images.squidge.org/images/2026/12/02/ig12-pin-blue.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
 /* no menu, follow link or stories ring yet */
@@ -6318,7 +6327,10 @@
   height: 0.9em;
   margin-right: 0.3em;
   vertical-align: -0.1em;
-  background: url(https://images.squidge.org/images/2026/12/02/ig12-clock-grey.png) no-repeat center / contain;
+  background-image: url(https://images.squidge.org/images/2026/12/02/ig12-clock-grey.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
 /* every photo is square, cut to fit (add landscape to a wide picture's img, as for square photos) */
@@ -6399,7 +6411,10 @@
   margin-right: 0.35em;
   vertical-align: -0.05em;
   opacity: 0.35;
-  background: url(https://images.squidge.org/images/2026/11/15/comment-black.png) no-repeat center / contain;
+  background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
 #workskin .ig.igc12 .ig-view-all { padding: 0.15em 0.6em; color: #a0a0a0; font-size: 1em; }
@@ -6446,7 +6461,10 @@
   flex: none;
   width: 1.6em;
   height: 1.6em;
-  background: url(https://images.squidge.org/images/2026/12/02/Instagram-glyph-black.png) no-repeat center / 1.35em;
+  background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-glyph-black.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.35em;
 }
 
 #workskin .ig-feed.igc16.theme-dark .app-icon { background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-glyph-white.png); }
