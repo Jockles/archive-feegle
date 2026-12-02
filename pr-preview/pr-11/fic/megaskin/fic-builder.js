@@ -2436,8 +2436,8 @@
     if (feed) {
       if (b.tbTabs === undefined) b.tbTabs = true; if (b.tbNav === undefined) b.tbNav = true;
       h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".top", "Top bar", { type: "select", options: [["plain", "Shown"], ["none", "None"]] }) + "</div><div>" +
-        field(P + ".tbTabs", "Tabs", { type: "check", re: true }) + (b.tbTabs ? field(P + ".tbTab", "", { type: "select", options: TB_TABS.map(function (x, k) { return [String(k), x]; }) }) : "") + "</div><div>" +
-        field(P + ".tbNav", "Buttons along the bottom", { type: "check", re: true }) + (b.tbNav ? field(P + ".tbNavOn", "", { type: "select", options: [["0", "Home"], ["1", "Search"], ["2", "Communities"], ["3", "Activity"], ["4", "Profile"]] }) : "") + "</div></div>");
+        field(P + ".tbTabs", "Tabs", { type: "check", re: true }) + (b.tbTabs ? field(P + ".tbTab", "Tab you're on", { type: "select", options: TB_TABS.map(function (x, k) { return [String(k), x]; }) }) : "") + "</div><div>" +
+        field(P + ".tbNav", "Buttons along the bottom", { type: "check", re: true }) + (b.tbNav ? field(P + ".tbNavOn", "Page you're on", { type: "select", options: [["0", "Home"], ["1", "Search"], ["2", "Communities"], ["3", "Activity"], ["4", "Profile"]] }) : "") + "</div></div>");
     }
     return h.join("");
   }
@@ -2727,9 +2727,9 @@
     if (head) h.push("<div>" + field(P + ".title", grp ? "Group name" : dm ? "Name at the top" : "Channel name", { ph: grp ? "Ilya's Car of Doom" : dm ? "The other person's username" : "general" }) + "</div>");
     h.push("</div>");
     if (head) h.push('<div class="fb-row">' + field(P + ".dcBack", "Back arrow", { type: "check", re: true }) + (b.dcBack ? field(P + ".dcBadge", "", { ph: "Unread (like 12)", cls: "fb-time" }) : "") +
-      field(P + ".dcHeadBtns", "Call and search buttons", { type: "check", re: true }) +
-      (b.dcHeadBtns ? field(P + ".headSet", "", { type: "select", options: [["", "Call, video and search"], ["phone search", "Call and search"], ["phone video", "Call and video"], ["search", "Search"]] }) +
-        field(P + ".dcCall", "", { type: "select", options: [["", "No call"], ["ongoing", "A call going on (green button)"], ["in", "In the call (hang up button)"]] }) : "") + "</div>" +
+      field(P + ".dcHeadBtns", "Call and search buttons", { type: "check", re: true }) + "</div>" +
+      (b.dcHeadBtns ? '<div class="fb-grid"><div>' + field(P + ".headSet", "Which buttons", { type: "select", options: [["", "Call, video and search"], ["phone search", "Call and search"], ["phone video", "Call and video"], ["search", "Search"]] }) + "</div><div>" +
+        field(P + ".dcCall", "Call button", { type: "select", options: [["", "No call"], ["ongoing", "A call going on (green button)"], ["in", "In the call (hang up button)"]] }) + "</div></div>" : "") +
       (grp ? "" : field(P + ".nameColour", "Name colour", { type: "select", options: [["", "Plain"]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; })) })));
     if (b.chan === "group-none") h.push(field(P + ".title", "Group name", { ph: "Ilya's Car of Doom" }));
     if (grp) {
