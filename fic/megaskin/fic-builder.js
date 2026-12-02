@@ -150,7 +150,8 @@
     msgs.forEach(function (line, i) { if (line[2] && line[2].reply !== undefined) b.msgs[i].replyTo = b.msgs[line[2].reply][b.type === "twthread" ? "from" : "id"]; });
     return b;
   }
-  function starter() { loadExample(0); }
+  // the first chat on a new page is the first example, in dark mode like every new chat
+  function starter() { loadExample(0); S.blocks.forEach(function (b) { if (b.type !== "text" && b.type !== "raw" && !b.theme) b.theme = "theme-dark"; }); }
   // a timeline saved before timelines always had the app screen becomes single tweets
   // work saved before: a timeline with no app screen is single tweets now, and the auto theme is gone (light)
   function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; }
@@ -513,7 +514,7 @@
         var video = m.call === "video", miss = m.missed, icon = video ? "&#127909;" : "&#128222;";
         var what = (miss ? "Missed " : "") + (video ? "video call" : "voice call");
         // each part of the call on a line of its own
-        inner.push('<div class="call">', '  <p class="ic ic-wa-' + (video ? "video" : "call") + "-" + (miss ? "missed" : out ? "out" : "in") + '">' + icon + "</p>",
+        inner.push('<div class="call' + (miss ? " missed" : "") + '">', '  <p class="ic ic-wa-' + (video ? "video" : "call") + "-" + (miss ? "missed" : out ? "out" : "in") + '">' + icon + "</p>",
           "  <p><b>" + what.charAt(0).toUpperCase() + what.slice(1) + "</b></p>", '  <p class="length">' + esc(miss ? "Tap to call back" : t(m.callLen)) + "</p>", "</div>");
       } else if (card === "contact") {
         var cc = char(m.contact), pf = waPfp(cc);
@@ -3017,6 +3018,9 @@
       if (b.bar === "typed") { var pn = inl(ph); if (is(pn[pn.length - 1], "span.cursor")) { b.cursor = true; pn.pop(); } b.barText = textBack(pn); } }
     if (ks[k]) no();
     var m = null, lastIn = null, rowless = false;
+    // the phone's owner, from the first of their messages with a name, for any before it with none (like a call)
+    var firstOut = body.querySelector(".msg.out .hide em");
+    if (firstOut && !char(b.pov)) owner(b, firstOut.textContent.replace(/:$/, ""));
     kids(body).forEach(function (n) {
       if (is(n, "p.mob-sys")) { b.msgs.push(m = newMsg("sys", textBack(inl(n)))); return; }
       if (is(n, "p.reacts")) {
@@ -3061,6 +3065,7 @@
       if (is(main, "div.call")) {
         var ck = kids(main), ic = ck[0], cm = is(ic, "p.ic") && ic.className.match(/^ic ic-wa-(video|call)-(missed|out|in)$/), cb = ck[1] && kids(ck[1]);
         if (!cm || !is(ck[1], "p:not([class])") || cb.length !== 1 || !is(cb[0], "b") || !is(ck[2], "p.length") || ck.length !== 3) no();
+        if (main.classList.contains("missed") !== (cm[2] === "missed") || main.classList.length !== (cm[2] === "missed" ? 2 : 1)) no();
         m.call = cm[1] === "video" ? "video" : "voice"; m.missed = cm[2] === "missed"; m.callLen = m.missed ? "" : ck[2].textContent;
       } else if (is(main, "p.wa-contact")) {
         var cp = main.querySelector("span.avatar, span"); if (!cp) no();
@@ -4289,6 +4294,10 @@
         d.innerHTML = '<p class="' + ic.className.replace(/(^|\s)wa-call-ic(?=\s|$)/, "").trim() + '">' + ic.innerHTML + "</p><p>" + bb.outerHTML + '</p><p class="length">' + (ln ? ln.innerHTML : "") + "</p>";
         w.parentNode.classList.remove("call"); w.parentNode.replaceChild(d, w); hit = true;
       });
+      // a missed WhatsApp call box has "missed" on it too, like Discord's
+      if (c.matches(".mob.wa")) Array.prototype.slice.call(c.querySelectorAll("div.call:not(.missed) > p.ic")).forEach(function (ic) {
+        if (/(^|\s)ic-wa-(video|call)-missed(\s|$)/.test(ic.className)) { ic.parentNode.classList.add("missed"); hit = true; }
+      });
       // the picture beside a Discord or Instagram DM name was a span: now it's a p, so AO3 doesn't wrap it in one of its own
       if (c.matches(".mob.dc, .mob.igdm")) Array.prototype.slice.call(c.querySelectorAll("div.row > span.avatar")).forEach(function (x) {
         var p = document.createElement("p"); p.className = x.className;
@@ -4620,7 +4629,11 @@
       case "saved-del": S.cast[n[0]].prof.saved.splice(n[1], 1); break;
       case "acct-add": S.cast[n[0]].prof.accounts.push({ acc: "", app: "ig", pic: "", name: "", handle: "", sq: false }); break;
       case "acct-del": S.cast[n[0]].prof.accounts.splice(n[1], 1); break;
-      case "add": S.blocks.push(newBlock(a[1])); break;
+      case "add": {
+        // new chats, feeds and posts start in dark mode
+        var nb = newBlock(a[1]); if (nb.type !== "text" && nb.type !== "raw") nb.theme = "theme-dark";
+        S.blocks.push(nb); break;
+      }
       case "blk-fold": S.blocks[n[0]].fold = !S.blocks[n[0]].fold; break;
       case "blk-up": move(S.blocks, n[0], -1); break;
       case "blk-down": move(S.blocks, n[0], 1); break;
