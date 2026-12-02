@@ -1414,7 +1414,13 @@
       .concat(info ? ['  <span class="pollinfo">' + esc(info) + "</span>"] : []).concat(["</summary>"]).concat(ind(res, 1))
       .concat(ind(after, 1)).concat(["</details>"]);
   }
+  // a tweet's video as a still: its picture with a play button over it, in every era
+  function twStill(m) {
+    var u = picUrl(m.vPic);
+    return u ? ['<p class="photos video"><img ' + (m.vLand ? 'class="landscape" ' : "") + 'src="' + esc(u) + '" alt="' + esc(t(m.vAlt)) + '"></p>'] : [];
+  }
   function twMedia(m, video, pics) {
+    if (video && m.vidMode === "still") return twStill(m);
     var v = video ? picUrl(m.vUrl) : "";
     if (v) return ['<div class="photos video"><iframe src="' + esc(v) + '" frameborder="0" title="' + esc(t(m.vTitle) || "Video") + '"></iframe>' +
       (t(m.vDesc) ? '<p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>" : "") + "</div>"];
@@ -1458,7 +1464,7 @@
     if (k === "hasQuote") return !!(t(m.qText) || t(m.qName));
     if (k === "hasNote") return !!t(m.note);
     if (k === "hasPics") return (m.photos || []).length > 0;
-    return !!t(m.vUrl);
+    return !!t(m.vUrl) || m.vidMode === "still" && !!t(m.vPic);
   }
   function tweetHTML(b, m, kind) {
     var c = char(m.from); if (!c) return [];
@@ -1504,6 +1510,84 @@
     if (b.bar !== "none") L.push('  <p class="reply-bar"><span>Reply</span><span class="hide"> - </span>Tweet your reply</p>');
     L.push("</div>");
     return L.join("\n");
+  }
+
+  // ---------- Classic Twitter: 2012-15 and 2016-19 ----------
+  function twcYear(b) { return b.era === "tw2012" ? "12" : b.era === "tw2016" ? "16" : ""; }
+  // the grey line over (2016) or under (2012) a tweet: a retweet, or (from 2018) a like
+  function twcLabel(m) {
+    var like = m.labelIcon === "like";
+    return '<p class="tw-label"><span class="ic ic-tw-' + (like ? "like" : "repost") + '">&#' + (like ? 9825 : 8644) + ";</span> " + esc(t(m.label)) + "</p>";
+  }
+  function twcStats(b, m, yr) {
+    var big = !!m.big, L = ['<div class="stats">'];
+    // a number and its word in a timeline; on an opened tweet (and always for the last button), just the hidden name
+    function stat(kind, cls, icon, code, n, word, hide) {
+      return '  <p class="stat ' + kind + cls + '"><span class="ic ic-tw-' + icon + '">&#' + code + ";</span>" +
+        (!big && t(n) ? " " + esc(t(n)) + '<span class="hide"> ' + word + "</span>" : big || kind === "shares" ? '<span class="hide"> ' + hide + "</span>" : "") + "</p>";
+    }
+    if (yr === "12") {
+      L.push(stat("comments", "", "reply", 8617, "", "", "Reply"), stat("reposts", m.reposted ? " reposted" : "", "repost", 8644, "", "", "Retweet"));
+      L.push('  <details class="stat likes tog"' + (m.liked ? " open" : "") + '><summary><span class="ic ic-tw-like">&#9734;</span><span class="hide"> Favorite</span></summary></details>');
+      L.push(stat("shares", "", "share", 8943, "", "", "More"));
+      return L.concat(["</div>"]);
+    }
+    L.push(stat("comments", "", "reply", 128172, m.replies, "replies", "Reply"), stat("reposts", m.reposted ? " reposted" : "", "repost", 8644, m.reposts, "retweets", "Retweet"));
+    if (m.likeClick) L.push('  <details class="stat likes tog"' + (m.liked ? " open" : "") + '><summary><span class="ic ic-tw-like">&#9825;</span>' +
+      (!big && t(m.likes) ? '<span class="off"> ' + esc(t(m.likes)) + '</span><span class="hide"> likes (</span><span class="on"> ' + esc(bumpCount(m.likes)) + '</span><span class="hide"> once liked)</span>' : '<span class="hide"> Like</span>') + "</summary></details>");
+    else L.push(stat("likes", m.liked ? " liked" : "", "like", 9825, m.likes, "likes", "Like"));
+    L.push(m.twcShare ? stat("shares", "", "share", 8679, "", "", "Share") : stat("shares", "", "mail", 9993, "", "", "Message"));
+    return L.concat(["</div>"]);
+  }
+  // one Classic tweet: in a timeline or thread (inFeed), or a box of its own
+  function twcTweetHTML(b, m, inFeed) {
+    var c = char(m.from); if (!c) return [];
+    var yr = twcYear(b), a = accOf(c, m.acc, "tw"), L = [], big = !!m.big;
+    if (yr === "16" && t(m.label)) L.push(twcLabel(m));
+    L.push('<p class="top">' + circle("avatar", c, a) + '<span class="hide"> </span><span class="who">' + (isProfile(c) ? pSpan("name", c, a, t(m.hideName) || twName(c, a)) : m.nameSpan ? "<span>" + esc(nameOf(c)) + "</span>" : esc(nameOf(c))) +
+      (m.verified ? ' <span class="tick ic ic-verified">&#10004;</span>' : "") + '</span> <span class="tw-handle">' + (isProfile(c) ? pSpan("handle", c, a, "@" + (noAt(m.hideHandle) || twHandle(c, a))) : twHandleHTML(c, a)) + "</span>" +
+      (!big && t(m.time) ? ' <span class="time">' + (yr === "16" ? "· " : "") + esc(t(m.time)) + "</span>" : "") +
+      (yr === "16" && !m.noMenu ? ' <span class="menu ic ic-dropdown">&#8964;</span>' : "") + "</p>");
+    if (yr === "16" && t(m.replying)) L.push('<p class="tw-replying">Replying to ' + t(m.replying).split(/\s+/).map(function (h) { return '<span class="fake-link">@' + esc(noAt(h)) + "</span>"; }).join(" ") + "</p>");
+    if (t(m.text)) L.push('<p class="text">' + twText(m.text) + "</p>");
+    // pictures from 2016 only (before then they were twitpic links), and no videos in either
+    if (yr === "16" && has(m, "hasPics")) { var ph = (m.photos || []).filter(function (p) { return picUrl(p.url); })[0]; if (ph) L.push('<p class="photos"><img ' + (ph.land ? 'class="landscape" ' : "") + 'src="' + esc(picUrl(ph.url)) + '" alt="' + esc(t(ph.alt)) + '"></p>'); }
+    if (yr === "12" && t(m.label)) L.push(twcLabel(m));
+    if (yr === "12" && m.details) L.push('<p class="tw-details">Details</p>');
+    if (yr === "16" && has(m, "hasQuote") && (t(m.qText) || t(m.qName))) L.push('<div class="quote">', '  <p class="top"><span class="who">' + esc(t(m.qName)) + '</span> <span class="tw-handle">@' + esc(noAt(m.qHandle)) + "</span></p>", '  <p class="text">' + twText(m.qText) + "</p>", "</div>");
+    if (big && t(m.date)) L.push('<p class="tw-date">' + esc(t(m.date)) + "</p>");
+    if (big && (t(m.reposts) || t(m.likes))) L.push('<p class="counts">' + [t(m.reposts) ? "<b>" + esc(t(m.reposts)) + "</b> Retweets" : "", t(m.likes) ? "<b>" + esc(t(m.likes)) + "</b> " + (yr === "12" ? "Favorites" : "Likes") : ""].filter(Boolean).join(" ") + "</p>");
+    if (yr === "16" && !m.noStats || big || m.twcStats) L = L.concat(twcStats(b, m, yr));
+    // 2012: the reply box is the last thing in an opened tweet
+    if (yr === "12" && big && b.bar !== "none") L.push('<p class="reply-bar"><span>' + esc(t(b.barText) || "Reply to " + nameOf(c)) + "</span></p>");
+    var cls = "mob twc" + yr + " post" + (big ? " big" : "") + (yr === "16" && m.chain ? " link" : "") + (inFeed ? "" : (yr === "16" ? themeCls(b) : "") + (b.scroll ? " " + b.scroll : ""));
+    return ['<div class="' + cls + '">'].concat(ind(L, 1)).concat(["</div>"]);
+  }
+  // the 2012 bar along the bottom, and the 2016 one with a blue number on notifications
+  function twcNav(b, yr) {
+    if (yr === "12") return ['<p class="nav"><span class="tab on"><span class="ic ic-tw-home-filled">&#8962;</span> Home</span> <span class="tab"><span class="ic ic-tw-at">@</span> Connect</span> ' +
+      '<span class="tab"><span class="ic ic-tw-hash">#</span> Discover</span> <span class="tab"><span class="ic ic-tw-me">&#9786;</span> Me</span></p>'];
+    return ['<p class="nav"><span class="on ic ic-tw-home-filled">&#8962;</span> <span class="ic ic-tw-search">&#128269;</span> <span class="ic ic-tw-bell">&#128276;</span>' +
+      (t(b.badge) ? '<span class="badge"><span class="hide"> (</span>' + esc(t(b.badge)) + '<span class="hide">)</span></span>' : "") + ' <span class="ic ic-tw-mail">&#9993;</span></p>'];
+  }
+  function twcFeedHTML(b) {
+    var yr = twcYear(b);
+    if (b.type === "twone") return b.msgs.map(function (m) { return twcTweetHTML(b, m, false).join("\n"); }).filter(Boolean).join("\n\n");
+    var thread = b.type === "twthread", me = char(b.pov) || S.cast[0], title = esc(t(b.title) || (thread ? "Tweet" : "Home"));
+    var L = ['<div class="twc' + yr + "-feed app" + (yr === "16" ? themeCls(b) : "") + (b.scroll ? " " + b.scroll : "") + '">', '  <div class="app-screen">'];
+    if (b.header !== "none") {
+      var back = '<span class="icon ic ic-back">&#8592;</span>';
+      L.push("    " + (yr === "12" ? '<p class="header">' + (thread ? back : '<span class="icon ic ic-tw-me">&#9786;</span>') + '<span class="twc-title">' + title + '</span><span class="icon ic ic-tw-search">&#128269;</span><span class="icon ic ic-tw-compose">&#9998;</span></p>' :
+        '<p class="header">' + (thread ? back : me ? circle("tw-me", me) : "") + '<span class="twc-title">' + title + "</span></p>"));
+    }
+    b.msgs.forEach(function (m) {
+      L = L.concat(ind(twcTweetHTML(b, m, true), 2));
+      // 2016: the reply box goes under the opened tweet
+      if (yr === "16" && thread && m.big && b.bar !== "none") L.push('    <p class="reply-bar"><span>' + esc(t(b.barText) || "Tweet your reply") + "</span></p>");
+    });
+    L.push("  </div>");
+    if (b.twcNav !== false) L = L.concat(ind(twcNav(b, yr), 1));
+    return L.concat(["</div>"]).join("\n");
   }
 
   function bumpCount(v) {
@@ -2153,6 +2237,14 @@
     return h.join("");
   }
 
+  // a tweet's video: the real one that plays, or a still with a play button
+  function twVideoFields(P, m) {
+    var still = m.vidMode === "still";
+    return '<div class="fb-acct"><p class="hint">Video:' + help(P + ".vUrl") + "</p>" +
+      field(P + ".vidMode", "", { type: "select", re: true, options: [["", "A video that really plays"], ["still", "A still with a play button"]] }) +
+      (still ? field(P + ".vPic", "", { type: "url", ph: "Picture link (a still from the video)" }) + field(P + ".vAlt", "", { ph: "Describe it, starting with Video:" }) + field(P + ".vLand", "Landscape picture", { type: "check" }) :
+        field(P + ".vUrl", "", { type: "url", ph: "Video embed link (Vimeo, YouTube or the Internet Archive)" }) + field(P + ".vTitle", "", { ph: "The video's title" }) + field(P + ".vDesc", "", { ph: "Describe the video" })) + "</div>";
+  }
   // one tweet in a timeline or thread
   function tweetRow(b, bi, m, mi) {
     // in the order the tweet shows them: who it's replying to and the name line, then the words and what's added to them, then the date and the buttons
@@ -2195,8 +2287,7 @@
           (kind === "tap" && m.pollVote === "pick" ? pickRows(P, m) : "") + "</div>");
       }
       if (m.hasPics) h.push('<div class="fb-acct">' + pictureRows(P, bi, mi, m, 4, true) + field(P + ".warn", "Sensitive content cover", { type: "check" }) + "</div>");
-      if (m.hasVideo) h.push('<div class="fb-acct"><p class="hint">Video:' + help(P + ".vUrl") + "</p>" + field(P + ".vUrl", "", { type: "url", ph: "Video embed link (Vimeo, YouTube or the Internet Archive)" }) +
-        field(P + ".vTitle", "", { ph: "The video's title" }) + field(P + ".vDesc", "", { ph: "Describe the video" }) + "</div>");
+      if (m.hasVideo) h.push(twVideoFields(P, m));
       if (m.hasQuote) h.push('<div class="fb-acct"><p class="hint">Quote tweet:' + help(P + ".qName") + '</p><div class="fb-grid"><div>' + field(P + ".qName", "", { ph: "Their name" }) + "</div><div>" + field(P + ".qHandle", "", { ph: "Their handle" }) + "</div></div>" +
         field(P + ".qText", "", { ph: "What they said" }) + "</div>");
       if (m.hasNote) h.push('<div class="fb-acct">' + field(P + ".note", "Community note", { ph: "Readers added context: ..." }) + "</div>");
@@ -3816,6 +3907,11 @@
     if (fan) { m.fanMask = !!fan.querySelector(".ic-tw-fan"); var fc = fan.cloneNode(true); fc.querySelectorAll(".ic").forEach(function (x) { x.remove(); }); m.fan = words(fc); }
     return c;
   }
+  // a tweet's video still: one picture straight inside
+  function stillBack(p, m) {
+    var k = kids(p); if (k.length !== 1 || !is(k[0], "img")) no();
+    m.vidMode = "still"; m.vPic = k[0].getAttribute("src"); m.vAlt = k[0].getAttribute("alt") || ""; m.vLand = k[0].classList.contains("landscape");
+  }
   function tweetBack(b, div, kind) {
     var ks = kids(div), m = newMsg("", "");
     ["hasPoll", "hasQuote", "hasNote", "hasPics", "hasVideo"].forEach(function (k) { m[k] = false; });
@@ -3870,7 +3966,8 @@
       m.poll = names.map(function (x, j) { return x + " " + rows[0][j] + "%"; }).join("\n");
       m.pollPick = rows; m.pollPickInfo = infos;
     }
-    if (is(ks[0], "div.photos.video")) {
+    if (is(ks[0], "p.photos.video")) { m.hasVideo = true; stillBack(ks.shift(), m); }
+    else if (is(ks[0], "div.photos.video")) {
       m.hasVideo = true; var f = ks[0].querySelector("iframe"); if (!f) no();
       m.vUrl = f.getAttribute("src"); m.vTitle = f.getAttribute("title") || "";
       var vd = ks.shift().querySelector(".video-desc"); if (vd) m.vDesc = words(vd).replace(/^\[|\]$/g, "");
@@ -3935,6 +4032,121 @@
       if (b.msgs[0]) b.pov = b.msgs[0].from;
     }
     if (ks.length) no();
+    return b;
+  };
+
+  // ---------- reading Classic Twitter back ----------
+  function twcBack(b, div, yr, inFeed) {
+    var ks = kids(div), m = newMsg("", "");
+    ["hasPoll", "hasQuote", "hasNote", "hasPics", "hasVideo"].forEach(function (k) { m[k] = false; });
+    m.likeClick = false; m.views = "-"; m.noMenu = true;
+    m.big = div.classList.contains("big"); m.chain = div.classList.contains("link");
+    if (m.chain && yr !== "16") no();
+    function label(p) {
+      var ic = kids(p)[0], like = is(ic, "span.ic.ic-tw-like"); if (!like && !is(ic, "span.ic.ic-tw-repost")) no();
+      m.labelIcon = like ? "like" : ""; var c = p.cloneNode(true); c.querySelector(".ic").remove(); m.label = c.textContent.replace(/^\s/, "");
+    }
+    if (yr === "16" && is(ks[0], "p.tw-label")) label(ks.shift());
+    if (!is(ks[0], "p.top")) no();
+    var top = ks.shift(), menu = top.querySelector(":scope > .menu");
+    if (menu) { if (yr !== "16") no(); m.noMenu = false; menu.remove(); }
+    // a profile's hidden name and handle can differ in an older era (the name then isn't the one in their profile now)
+    var hn0 = top.querySelector(".who span.name[class*=pfp-] > .hide"), hh0 = top.querySelector(".tw-handle span.handle[class*=pfp-] > .hide");
+    var c = tweeter(top, m); m.from = c.id;
+    if (isProfile(c)) {
+      var acc0 = accOf(c, m.acc, "tw");
+      if (hn0 && hn0.textContent !== twName(c, acc0)) m.hideName = hn0.textContent;
+      if (hh0 && hh0.textContent.replace(/^@/, "") !== twHandle(c, acc0)) m.hideHandle = hh0.textContent.replace(/^@/, "");
+    }
+    if (top.querySelector(".tick, .ic-verified")) m.verified = true;
+    if (top.querySelector(".lock, .tw-account-label")) no();
+    if (yr === "16" && is(ks[0], "p.tw-replying")) {
+      var rp = ks.shift(); m.replying = Array.prototype.map.call(rp.querySelectorAll(".fake-link"), function (x) { return x.textContent; }).join(" ");
+    }
+    if (is(ks[0], "p.text")) m.text = textBack(inl(ks.shift()));
+    // pictures from 2016 only: anything else made with the extra CSS stays as it is
+    if (is(ks[0], "p.photos")) {
+      var ph = ks.shift(), im = kids(ph); if (yr !== "16" || ph.className !== "photos" || im.length !== 1 || !is(im[0], "img")) no();
+      m.hasPics = true; m.photos = [{ url: im[0].getAttribute("src"), alt: im[0].getAttribute("alt") || "", desc: "", land: im[0].classList.contains("landscape") }];
+    }
+    if (yr === "12" && is(ks[0], "p.tw-label")) label(ks.shift());
+    if (yr === "12" && is(ks[0], "p.tw-details")) { if (ks.shift().textContent !== "Details") no(); m.details = true; }
+    if (yr === "16" && is(ks[0], "div.quote")) {
+      var qk = kids(ks.shift()), qt = qk[0] && kids(qk[0]);
+      if (!is(qk[0], "p.top") || !is(qk[1], "p.text") || qk.length !== 2 || !is(qt[0], "span.who") || !is(qt[1], "span.tw-handle") || qt.length !== 2) no();
+      m.hasQuote = true; m.qName = qt[0].textContent; m.qHandle = qt[1].textContent.replace(/^@/, ""); m.qText = textBack(inl(qk[1]));
+    }
+    if (is(ks[0], "p.tw-date")) { if (!m.big) no(); m.date = ks.shift().textContent; }
+    if (is(ks[0], "p.counts")) {
+      if (!m.big) no();
+      var cn = ks.shift(), bs = cn.querySelectorAll("b");
+      Array.prototype.forEach.call(bs, function (x) { var w = x.nextSibling && x.nextSibling.nodeValue || ""; if (/Retweets/.test(w)) m.reposts = x.textContent; else m.likes = x.textContent; });
+    }
+    if (is(ks[0], "div.stats")) {
+      if (yr === "12" && !m.big) m.twcStats = true;
+      kids(ks.shift()).forEach(function (x) {
+        var ic = x.querySelector(".ic"), what = ic ? (ic.className.match(/ic-tw-(\w+)/) || [])[1] : ""; if (!what) no();
+        if (what === "reply") m.replies = m.big || yr === "12" ? "" : countOf(x);
+        else if (what === "repost") { m.reposted = x.classList.contains("reposted"); if (!m.big && yr === "16") m.reposts = countOf(x); }
+        else if (what === "like") {
+          if (is(x, "details")) { m.likeClick = true; m.liked = x.open; var off = x.querySelector(".off"); if (!m.big) m.likes = off ? words(off) : ""; }
+          else { m.liked = x.classList.contains("liked"); if (!m.big) m.likes = countOf(x); }
+        } else if (what === "share") m.twcShare = yr === "16";
+        else if (what !== "mail") no();
+      });
+    } else if (m.big) no();
+    else if (yr === "16") m.noStats = true;
+    if (yr === "12" && m.big) {
+      if (is(ks[0], "p.reply-bar")) { var rt = ks.shift().textContent; if (rt !== "Reply to " + nameOf(c)) b.barText = rt; b.bar = "empty"; }
+      else b.bar = "none";
+    }
+    if (ks.length) no();
+    if (!m.big || yr === "16") { /* the time only shows on a tweet that isn't opened */ }
+    m.time = m.time.replace(/^·\s*/, "");
+    return m;
+  }
+  READERS.twc = function (els) {
+    var el = els[0]; if (els.length !== 1) no();
+    var yr = el.classList.contains("twc12-feed") ? "12" : "16", b = newBlock("twfeed");
+    b.era = "tw20" + yr;
+    settings(b, el, "twc" + yr + "-feed", function (c) { return c === "app"; });
+    if (yr === "12" && b.theme) no();
+    var ks = kids(el), sc = ks.shift(); if (!is(sc, "div.app-screen")) no();
+    var inner = kids(sc), thread = false;
+    b.header = "none";
+    if (is(inner[0], "p.header")) {
+      var hd = inner.shift(), hk = kids(hd), ti = hd.querySelector(".twc-title"); if (!ti) no();
+      b.header = "simple";
+      thread = is(hk[0], "span.icon.ic-back");
+      if (thread) b.type = "twthread";
+      else if (yr === "16") { var ms = slugIn(hd); if (ms) b.pov = personBySlug(ms).id; else { var hit = S.cast.filter(function (c) { return hk[0] && canon(circle("tw-me", c)) === canon(hk[0].outerHTML); })[0]; if (hit) b.pov = hit.id; } }
+      var def = thread ? "Tweet" : "Home"; b.title = ti.textContent === def ? "" : ti.textContent;
+    }
+    b.bar = "none";
+    inner.forEach(function (d) {
+      if (is(d, "p.reply-bar")) {
+        var last = b.msgs[b.msgs.length - 1]; if (yr !== "16" || !last || !last.big || b.bar !== "none") no();
+        b.bar = "empty"; var rt = d.textContent; if (rt !== "Tweet your reply") b.barText = rt; return;
+      }
+      if (!is(d, "div.mob.twc" + yr + ".post")) no();
+      Array.prototype.forEach.call(d.classList, function (c) { if (["mob", "twc" + yr, "post", "big", "link"].indexOf(c) < 0) no(); });
+      b.msgs.push(twcBack(b, d, yr, true));
+    });
+    if (b.msgs.some(function (m) { return m.big; })) b.type = "twthread";
+    if (yr === "12" && !b.msgs.some(function (m) { return m.big; })) b.bar = "none";
+    b.twcNav = is(ks[0], "p.nav") ? (ks.shift(), true) : false;
+    if (t(b.badge) === "" && el.querySelector(":scope > p.nav .badge")) b.badge = words(el.querySelector(":scope > p.nav .badge")).replace(/^\(|\)$/g, "");
+    if (ks.length) no();
+    if (!b.pov && b.msgs[0]) b.pov = b.msgs[0].from;
+    return b;
+  };
+  READERS.twcone = function (els) {
+    var yr = els[0].classList.contains("twc12") ? "12" : "16", b = newBlock("twone");
+    b.era = "tw20" + yr;
+    settings(b, els[0], "twc" + yr, function (c) { return c === "post" || c === "big" || c === "link"; });
+    if (yr === "12" && b.theme) no();
+    els.forEach(function (el) { b.msgs.push(twcBack(b, el, yr, false)); });
+    b.bar = b.msgs.some(function (m) { return m.big; }) && yr === "12" ? b.bar : "none";
     return b;
   };
 
@@ -4203,6 +4415,7 @@
     povOwner = (b.type === "imsg" || b.type === "wa") && isProfile(pov) ? slugOf(pov) : "";
     if (b.type === "imsg") return imsgHTML(b);
     if (b.type === "wa") return waHTML(b);
+    if (/^tw(thread|feed|one)$/.test(b.type) && twcYear(b)) return twcFeedHTML(b);
     if (b.type === "twthread") return twThreadHTML(b);
     if (b.type === "twfeed" || b.type === "twone") return twFeedHTML(b);
     if (b.type === "twdm") return twdmHTML(b);
@@ -4220,6 +4433,8 @@
     if (is(el, ".mob.igdm")) return "igdm";
     if (is(el, ".mob.dc")) return "dc";
     if (is(el, ".tw-feed")) return "tw";
+    if (is(el, ".twc12-feed, .twc16-feed")) return "twc";
+    if (is(el, ".mob.twc12, .mob.twc16")) return "twcone";
     if (is(el, ".mob.tw")) return "twone";
     if (is(el, ".mob.ig, .ig-feed")) return "ig";
     return "";
@@ -4518,7 +4733,7 @@
       var app = n.nodeType === 1 && (appOf(n) || appOf((renamedEls([n]) || [n])[0])), last = pieces[pieces.length - 1];
       if (app && READERS[app]) {
         // single tweets and single posts are a run of boxes, one after another
-        if ((app === "twone" || app === "ig" && !n.classList.contains("ig-feed")) && !rest.trim() && last && last.els && appOf(last.els[0]) === app && !last.els[0].classList.contains("ig-feed")) last.els.push(n);
+        if ((app === "twone" || app === "twcone" && n.classList.contains("twc12") === (last && last.els && last.els[0].classList.contains("twc12")) || app === "ig" && !n.classList.contains("ig-feed")) && !rest.trim() && last && last.els && appOf(last.els[0]) === app && !last.els[0].classList.contains("ig-feed")) last.els.push(n);
         else { flush(); pieces.push({ els: [n] }); }
       } else if (n.nodeType === 1) rest += n.outerHTML;
       else if (n.nodeType === 3) rest += esc(n.nodeValue);

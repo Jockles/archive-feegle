@@ -195,7 +195,7 @@ window.FB_EXAMPLES = [
     ],
     chat: { type: "twfeed", app: "app", pov: "Ilya", povCls: true, tabs: "Metros Fans\nHockey Twitter" },
     msgs: [
-      ["Hockey Fan", "Can't believe that overtime goal.", { time: "2h", replies: "1", reposts: "3", likes: "13", views: "351", saveClick: true }],
+      ["Hockey Fan", "Can't believe that overtime goal.", { time: "2h", hasVideo: true, vidMode: "still", vPic: "https://images.squidge.org/images/2026/11/16/Goal.png", vAlt: "Video: the overtime goal, filmed off the TV", replies: "1", reposts: "3", likes: "13", views: "351", saveClick: true }],
       ["Scott Hunter", "no comment. #NoComment", { time: "5m", verified: true, qName: "Reporter", qHandle: "sportsdesk", qText: "Sources say the trade is happening.",
         note: "Readers added context: the trade has not been confirmed.", replies: "77", reposts: "912", likes: "8,204", views: "222K", saveClick: true }],
       ["Yuna", "Cat sitting again.", { time: "2h", label: "Only people in @MetrosMomager's Twitter Circle can see this Tweet.", likeClick: false,
