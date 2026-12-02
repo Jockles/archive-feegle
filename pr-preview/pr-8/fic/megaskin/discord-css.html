@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=7208c39f" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=ac51128f" id="creator-style">
 </head>
 <body>
 <header>
@@ -521,6 +521,15 @@
 <summary>How it works: lighting up the whole message</summary>
 
 <p>This is <code>:has()</code> again: "a message that has a <code>dc-mention me</code> inside it". The minus margins stretch the yellow out to both edges of the window, and the padding puts the words back where they were.</p>
+
+<pre><code>#workskin .dc .row:has(&gt; .reply.me),
+#workskin .dc .row:has(&gt; .msg:not(.msg ~ .msg) .dc-mention.me) {
+  padding-left: 3.875rem;
+  background-color: rgba(250, 168, 26, 0.1);
+  border-left: 0.125rem solid rgb(170, 114, 18);
+}</code></pre>
+
+<p>When the mention is in the first message of a row, or the row is a reply to you (<code>reply me</code>), the whole row turns yellow instead, name and all. <code>.msg:not(.msg ~ .msg)</code> means "a message with no message before it", so the first one. Any later messages in that row get the window colour back, with the same minus margins.</p>
 
 </details>
 
