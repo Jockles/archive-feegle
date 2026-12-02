@@ -71,6 +71,7 @@ window.FB_EXAMPLES = [
       ["Ilya", "cannot sleep. hotel is too quiet. but there is a cat"],
       ["Ilya", "", { photos: [{ url: CAT4, alt: "A cat curled up inside an open suitcase" }] }],
       ["Ilya", "", { photos: [{ desc: "A blurry photo of the same cat, now asleep on Ilya's hotel bed" }] }],
+      ["Ilya", "", { voice: "0:14" }],
       ["Shane", "call me?", { status: "Read 11:52 PM" }],
       ["typing", "", { by: "Ilya" }]
     ]
@@ -113,6 +114,7 @@ window.FB_EXAMPLES = [
       ["Lily", "TELL ME EVERYTHING", { time: "14:05" }],
       ["Shane", "after snacks. I'm starving", { time: "14:06", reply: 7 }],
       ["Lily", "so proud of you", { time: "14:07", reply: 6 }],
+      ["Lily", "", { time: "14:08", voice: "0:47" }],
       ["Lily", "", { time: "14:12", link: { url: "https://fakehockeynews.com", title: "Captain Mack", desc: "All the reasons Mack deserves the C",
         img: "https://64.media.tumblr.com/c3c4ecb5bfed8fa9f0590c54206ddb30/cff2318529321620-44/s1280x1920/42befcc40a517e1f202dda40783be2ffb95c1d92.pnj",
         alt: "Macklin Celebrini at the IHF Worlds, dressed in his red jersey and black helmet. He's surrounded by sparkles, a red vignette, and hearts containing the Canadian flag" } }],
@@ -302,6 +304,7 @@ window.FB_EXAMPLES = [
       ["Shane", "7. don't be late", { reply: 7 }],
       ["Ilya", "I am never late", { reply: 8 }],
       ["Shane", "", { photos: [{ url: "https://picsum.photos/id/429/600/600.jpg", alt: "A white bowl full of raspberries" }] }],
+      ["Shane", "", { voice: "0:09" }],
       ["Ilya", "are you coming or not", { status: "Seen" }],
       ["typing", "", { by: "Shane" }]
     ]

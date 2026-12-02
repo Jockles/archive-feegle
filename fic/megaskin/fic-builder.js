@@ -354,6 +354,14 @@
       (b.sub.trim() ? "<span>" + esc(b.sub.trim()) + "</span>" : "") + "</p>";
   }
 
+  // a voice message: the play button, the sound bars (drawn by the CSS) and how long it is, the same in every chat app
+  function voiceSpans(m) { return '<span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">' + esc(t(m.voice)) + "</span>"; }
+  // reading one back: the three spans and nothing else (the hidden name already taken off)
+  function voiceBack(ns) {
+    ns = ns.filter(function (n) { return n.nodeType === 1 || n.nodeValue.trim(); });
+    if (ns.length !== 3 || !is(ns[0], "span.play.ic.ic-play") || !is(ns[1], "span.wave") || ns[1].childNodes.length || !is(ns[2], "span.length")) no();
+    return ns[2].textContent;
+  }
   function imsgHTML(b) {
     var L = [], last = "";
     L.push('<div class="' + containerClass(b, "imsg") + '">');
@@ -379,6 +387,7 @@
       if (m.text.trim()) bubbles.push({ cls: "msg " + side + (m.sms ? " sms" : ""), inner: fmt(m.text) });
       var pics = shownPhotos(m);
       if (pics.length) bubbles.push({ cls: "msg " + side + " gallery", pics: pics });
+      if (t(m.voice)) bubbles.push({ cls: "msg " + side + " voice", inner: voiceSpans(m) });
       var taps = (m.reacts || []).filter(function (r) { return r.emoji.trim(); });
       // tapbacks: the message becomes a div, with a reacts line for each one first, then the message
       bubbles.forEach(function (bb, i) {
@@ -502,6 +511,8 @@
         lk.push("</div>");
         inner.push(lk.join("\n"));
         if (m.text.trim()) inner.push('<p class="wa-caption">' + fmt(m.text) + "</p>");
+      } else if (t(m.voice)) {
+        inner.push('<p class="voice">' + lab + voiceSpans(m) + "</p>");
       } else {
         inner.push("<p" + (m.big ? ' class="wa-big"' : "") + ">" + lab + fmt(m.text) + "</p>");
       }
@@ -695,11 +706,12 @@
     if (m.from === "dccall") {
       // a call in a DM: the phone, the title, how long and when, then who was in it
       var fc = (m.callFaces || []).map(char).filter(Boolean);
-      return '<div class="call' + (m.ongoing ? " ongoing" : m.missed ? " missed" : "") + '"><span class="ic ic-phone">&#128222;</span><span class="hide"> </span><b>' + fmt(t(m.text) || (m.ongoing ? "Ongoing Call" : m.missed ? "Missed call" : "Call Ended")) +
-        '</b><span class="hide"> - </span><span class="length">' + esc(t(m.callLen)) + "</span>" +
-        (fc.length ? '<span class="faces">' + fc.map(function (c) {
+      // each part is a line of its own, so AO3 doesn't wrap loose parts in a paragraph
+      return ['<div class="call' + (m.ongoing ? " ongoing" : m.missed ? " missed" : "") + '">', '  <p class="ic ic-phone">&#128222;</p>',
+        "  <p><b>" + fmt(t(m.text) || (m.ongoing ? "Ongoing Call" : m.missed ? "Missed call" : "Call Ended")) + "</b></p>",
+        '  <p class="length">' + esc(t(m.callLen)) + "</p>"].concat(fc.length && !m.missed ? ['  <p class="faces">' + fc.map(function (c) {
           return isProfile(c) ? '<span class="face"><span class="pfp pfp-' + slugOf(c) + '"></span></span>' : '<span class="face ' + colourClass(c) + '">' + esc(initials(c)) + "</span>";
-        }).join("") + "</span>" : "") + "</div>";
+        }).join("") + "</p>"] : []).concat(["</div>"]).join("\n");
     }
     if (m.from === "dcjoin") {
       var c = typer(b0, m), nm = c ? dcPlain(c) : "", tx = t(m.text) || "Welcome, " + nm + ".", i = tx.indexOf(nm);
@@ -776,7 +788,7 @@
     var ps = (b.groupPics || []).map(char).filter(Boolean);
     if (ps.length === 1) return dcAvatar(ps[0], tag);
     if (!ps.length) return "";
-    return '<span class="avatars">' + ps.map(function (c) { return dcAvatar(c); }).join("") + "</span>";
+    return "<" + tag + ' class="avatars">' + ps.map(function (c) { return dcAvatar(c); }).join("") + "</" + tag + ">";
   }
   // the start of a group: its picture(s), name and welcome, then the big option buttons
   var DC_OPTS = { members: "&#128101;", link: "&#128279;" };
@@ -1253,6 +1265,7 @@
       var story = m.shared ? (m.storyText === undefined ? m.text : m.storyText) : "", said = m.shared && m.storyText === undefined ? "" : m.text;
       if (t(story)) parts.push(["igdm-shared" + (out ? " me" : ""), fmt(story)]); // the phone owner's story box goes on the right
       if (t(said)) parts.push(["msg " + side, fmt(said)]);
+      if (t(m.voice)) parts.push(["msg " + side + " voice", voiceSpans(m)]);
       // the reactions pill is a line of its own, straight after the last bubble (or card)
       var rx = igdmReacts(m, side), last = -1;
       parts.forEach(function (x, i) { if (x[0].indexOf("igdm-shared") < 0) last = i; });
@@ -1572,6 +1585,7 @@
     "blocks.N.msgs.N.replyTo:dm": "Pick an earlier message to reply to it. It shows 'Replied to' and the name, then that message in an outlined bubble, above this one.",
     "blocks.N.msgs.N.waReacts:dm": "Emoji reactions under the bubble, then how many, like '😂 1' or '👍 😂 3'.",
     "blocks.N.msgs.N.status:dm": "The small word under the phone owner's last message: 'Sent', or 'Seen' once the other person has read it.",
+    "blocks.N.msgs.N.voice": "Makes it a voice message, with a play button and sound bars. Type how long it is, like '0:14'.",
     "blocks.N.msgs.N.voice:dm": "Adds a voice message bubble, with a play button and sound bars. Type how long it is, like '0:02'.",
     "blocks.N.msgs.N.fwd": "Puts a small grey 'Forwarded' label with an arrow at the top of the bubble, as if this message was passed on from another chat.",
     "blocks.N.msgs.N.call": "Turns the message into a call bubble, with a round phone or video icon. Its arrow shows who rang: out for the phone owner's calls, in for someone else's. The message words aren't used.",
@@ -1876,7 +1890,7 @@
             field(K + ".imgdesc", "", { ph: "Describe the video, or with no picture, describe the picture" }) + "</div>");
         }
       }
-      if (dm) h.push(field(P + ".voice", "Voice message length", { ph: "0:02" }));
+      h.push(field(P + ".voice", "Voice message length", { ph: "0:02" }));
       // under the bubble
       if (!dm && !ig) h.push(field(P + ".edited", "Edited", { type: "check" }));
       if (wa && me) h.push(field(P + ".tick", "Ticks", { type: "select", options: [["read", "Read (blue)"], ["delivered", "Delivered (grey)"], ["sent", "Sent (one tick)"], ["", "None"]] }));
@@ -2811,6 +2825,7 @@
       m = newMsg(from.id, "");
       m.reacts = taps;
       if (gal) { if (ns.length) no(); m.photos = gal.photos; }
+      else if (cl.contains("voice")) m.voice = voiceBack(ns);
       else { m.text = textBack(ns); m.sms = cl.contains("sms"); }
       b.msgs.push(m);
     });
@@ -2930,6 +2945,10 @@
         });
         m.link = lk;
         if (is(ns[0], "p.wa-caption")) m.text = textBack(inl(ns.shift()));
+      } else if (is(main, "p.voice")) {
+        var vn = inl(main);
+        if (!who) name = labelOf(vn) || no();
+        m.voice = voiceBack(vn);
       } else if (is(main, "p")) {
         if (main.className && main.className !== "wa-big") no();
         m.big = main.className === "wa-big";
@@ -3196,12 +3215,12 @@
       return c;
     }
     function groupPicsBack(el) {
-      return (is(el, "span.avatars") ? kids(el) : [el]).map(function (a) { if (!is(a, ".avatar")) no(); return dcCircleWho(a).id; });
+      return (is(el, ".avatars") ? kids(el) : [el]).map(function (a) { if (!is(a, ".avatar")) no(); return dcCircleWho(a).id; });
     }
     function callBack(n) {
-      var ck = kids(n), fs = ck[5];
-      if (!is(ck[0], "span.ic-phone") || !is(ck[1], "span.hide") || !is(ck[2], "b") || !is(ck[3], "span.hide") || !is(ck[4], "span.length") || ck.length > 6 || fs && !is(fs, "span.faces")) no();
-      b.msgs.push(m = newMsg("dccall", textBack(inl(ck[2])))); m.missed = n.classList.contains("missed"); m.ongoing = n.classList.contains("ongoing"); m.callLen = ck[4].textContent;
+      var ck = kids(n), fs = ck[3], tk = ck[1] && kids(ck[1]);
+      if (!is(ck[0], "p.ic.ic-phone") || !is(ck[1], "p:not([class])") || tk.length !== 1 || !is(tk[0], "b") || inl(ck[1]).length !== 1 || !is(ck[2], "p.length") || ck.length > 4 || fs && !is(fs, "p.faces")) no();
+      b.msgs.push(m = newMsg("dccall", textBack(inl(tk[0])))); m.missed = n.classList.contains("missed"); m.ongoing = n.classList.contains("ongoing"); m.callLen = ck[2].textContent;
       m.callFaces = fs ? kids(fs).map(function (f) {
         if (!is(f, "span.face")) no();
         return dcCircleWho(f).id;
@@ -3212,7 +3231,7 @@
       // with no header, the group's name and picture come from here
       var noHead = b.chan === "none" || b.chan === "group-none"; if (noHead) b.chan = "group-none"; else if (b.chan !== "group") no();
       var gk = kids(bk.shift());
-      if (is(gk[0], "span.avatars, p.avatar")) {
+      if (is(gk[0], "p.avatars, p.avatar")) {
         var gp = groupPicsBack(gk.shift());
         if (noHead) b.groupPics = gp; else if (gp.join() !== (b.groupPics || []).join()) no();
       }
@@ -3524,6 +3543,7 @@
       else {
         var ns = inl(p); name = labelOf(ns);
         if (sh) { m.shared = true; m.storyText = textBack(ns); }
+        else if (p.classList.contains("voice")) m.voice = voiceBack(ns);
         else m.text = textBack(ns);
       }
       if (!sh) lastBubble = { m: m, out: out };
@@ -3921,7 +3941,7 @@
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
   // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
-  var SPLIT_SAFE = ["+p.call-bar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.ig-collab", "span.ig-like-pfp", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["+p.call-bar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "-dc:p.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.ig-collab", "span.ig-like-pfp", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
@@ -4101,6 +4121,21 @@
       });
       // the picture beside a Discord name was a span: now it's a p, so AO3 doesn't wrap it in one of its own
       if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.row > span.avatar")).forEach(function (x) {
+        var p = document.createElement("p"); p.className = x.className;
+        while (x.firstChild) p.appendChild(x.firstChild);
+        x.parentNode.replaceChild(p, x); hit = true;
+      });
+      // a Discord call's parts were loose spans: now each is a line of its own (and a group's two pictures at the start are a p)
+      if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.call")).forEach(function (d) {
+        var k = Array.prototype.filter.call(d.children, function () { return true; });
+        if (!k[0] || !k[0].matches("span.ic-phone")) return;
+        var mk = function (cls, from) { var p = document.createElement("p"); if (cls) p.className = cls; if (typeof from === "string") p.innerHTML = from; else while (from.firstChild) p.appendChild(from.firstChild); return p; };
+        var parts = [mk(k[0].className, k[0])];
+        k.forEach(function (x) { if (x.matches("b")) parts.push(mk("", x.outerHTML)); else if (x.matches("span.length")) parts.push(mk("length", x)); else if (x.matches("span.faces")) parts.push(mk("faces", x)); });
+        while (d.firstChild) d.removeChild(d.firstChild);
+        parts.forEach(function (p) { d.appendChild(p); }); hit = true;
+      });
+      if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.dc-start > span.avatars")).forEach(function (x) {
         var p = document.createElement("p"); p.className = x.className;
         while (x.firstChild) p.appendChild(x.firstChild);
         x.parentNode.replaceChild(p, x); hit = true;
