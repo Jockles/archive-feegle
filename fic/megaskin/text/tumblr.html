@@ -446,6 +446,35 @@
         <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
       </div>
     </div>
+    <div class="mob tb post">
+      <p class="top">
+        <span class="avatar">
+          <span class="pfp pfp-rose"></span>
+        </span>
+        <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+        <span class="who">
+          <b><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span></b>
+          <span class="tb-detail">10y ago</span>
+        </span>
+      </p>
+      <div class="text">
+        <p class="said"><span class="handle pfp-ilya"><span class="hide">oghollanovtruther</span></span>:</p>
+        <div class="quoted">
+          <p class="said"><span class="handle pfp-shane"><span class="hide">alliknowishockey</span></span>:</p>
+          <div class="quoted">
+            <p class="said"><span class="fake-link">luca-blogs-things</span>:</p>
+            <div class="quoted">
+              <p>hot take: the zamboni driver is the most powerful person in any building</p>
+            </div>
+            <p>he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word</p>
+          </div>
+          <p>I was there. It was a very big sandwich. He was right to finish it</p>
+        </div>
+        <p>this is the content I'm here for</p>
+      </div>
+      <p class="via"><span class="ic ic-reblog">&#8644;</span> oghollanovtruther</p>
+      <p class="notes"><b>4,812 notes</b> Mar 16th, 2014</p>
+    </div>
   </div>
   <p class="nav">
     <span class="on ic ic-tb-home">&#8962;</span>
@@ -578,6 +607,35 @@
         &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 2,079&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
         &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
       &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="mob tb post"&gt;
+      &lt;p class="top"&gt;
+        &lt;span class="avatar"&gt;
+          &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+        &lt;span class="who"&gt;
+          &lt;b&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
+          &lt;span class="tb-detail"&gt;10y ago&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="text"&gt;
+        &lt;p class="said"&gt;&lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;oghollanovtruther&lt;/span&gt;&lt;/span&gt;:&lt;/p&gt;
+        &lt;div class="quoted"&gt;
+          &lt;p class="said"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;alliknowishockey&lt;/span&gt;&lt;/span&gt;:&lt;/p&gt;
+          &lt;div class="quoted"&gt;
+            &lt;p class="said"&gt;&lt;span class="fake-link"&gt;luca-blogs-things&lt;/span&gt;:&lt;/p&gt;
+            &lt;div class="quoted"&gt;
+              &lt;p&gt;hot take: the zamboni driver is the most powerful person in any building&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;p&gt;he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;p&gt;I was there. It was a very big sandwich. He was right to finish it&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;p&gt;this is the content I'm here for&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="via"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; oghollanovtruther&lt;/p&gt;
+      &lt;p class="notes"&gt;&lt;b&gt;4,812 notes&lt;/b&gt; Mar 16th, 2014&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;p class="nav"&gt;
@@ -920,6 +978,21 @@
 
 </details>
 
+<details>
+<summary>Options: via and notes, for old-style posts</summary>
+
+<p>Old-style posts had two plain lines along the bottom instead, like Rose's at the top of the chapter: who the post was reblogged from, in a <code>via</code> line after the reblog icon, then the number of notes in bold in a <code>notes</code> line, then the date. Use them in place of the <code>stats</code> row, or leave either out:</p>
+
+<div class="mob tb post">
+  <p class="via"><span class="ic ic-reblog">&#8644;</span> oghollanovtruther</p>
+  <p class="notes"><b>4,812 notes</b> Mar 16th, 2014</p>
+</div>
+
+<pre><code>&lt;p class="via"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; oghollanovtruther&lt;/p&gt;
+&lt;p class="notes"&gt;&lt;b&gt;4,812 notes&lt;/b&gt; Mar 16th, 2014&lt;/p&gt;</code></pre>
+
+</details>
+
 <h3>Normal Posts</h3>
 
 <h4>Reblog Chains</h4>
@@ -1037,6 +1110,77 @@
 &lt;/div&gt;</code></pre>
 
 <p>Use the same picture colour for the same blog every time, so the reader can keep track of who's talking.</p>
+
+<h4>Old-Style Reblog Chains</h4>
+
+<p>Before 2018, a reblog showed as a stack of quoted boxes, each one inside the last, with a grey line down the left. Old Tumblr posts still look like this on the dashboard, like the last post on the feed at the top of the chapter, where Rose has reblogged a post that's already been round Luca, Shane and Ilya.</p>
+
+<h5>One Reblog</h5>
+
+<p>All the words go in the <code>text</code> box, the same as any post. A reblog is a <code>said</code> line with the name of the blog being reblogged and a colon, then a <code>quoted</code> box holding what they posted. Anything added goes after the box. This is Shane's reblog of Luca's post, from inside Rose's:</p>
+
+<div class="mob tb post">
+  <div class="text">
+    <p class="said"><span class="fake-link">luca-blogs-things</span>:</p>
+    <div class="quoted">
+      <p>hot take: the zamboni driver is the most powerful person in any building</p>
+    </div>
+    <p>he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post"&gt;
+  &lt;div class="text"&gt;
+    &lt;p class="said"&gt;&lt;span class="fake-link"&gt;luca-blogs-things&lt;/span&gt;:&lt;/p&gt;
+    &lt;div class="quoted"&gt;
+      &lt;p&gt;hot take: the zamboni driver is the most powerful person in any building&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The name in a <code>said</code> line can be typed in a <code>fake-link</code>, like Luca's, or come from a profile, like Shane's and Ilya's (see Using a Profile, below). Either way it's underlined, the way Tumblr showed it.</p>
+
+<h5>Reblogs of Reblogs</h5>
+
+<p>Each reblog further back is a box inside a box. Put the next <code>said</code> line and <code>quoted</code> box inside the last <code>quoted</code> box, and nest them as deep as you like. Each box is in a bit further, with its own grey line down the left.</p>
+
+<p>It's easiest to build from the inside out. Start with the first post in a <code>quoted</code> box, with its blog's <code>said</code> line above it. Wrap that in the next person's <code>quoted</code> box, with their <code>said</code> line above it and their comment after the inner box, and so on. The newest comment, from the person whose post it is now, goes last, outside all the boxes, like Rose's.</p>
+
+<details>
+<summary>The full HTML for Rose's post</summary>
+
+<pre><code>&lt;div class="mob tb post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;
+      &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;b&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
+      &lt;span class="tb-detail"&gt;10y ago&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p class="said"&gt;&lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;oghollanovtruther&lt;/span&gt;&lt;/span&gt;:&lt;/p&gt;
+    &lt;div class="quoted"&gt;
+      &lt;p class="said"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;alliknowishockey&lt;/span&gt;&lt;/span&gt;:&lt;/p&gt;
+      &lt;div class="quoted"&gt;
+        &lt;p class="said"&gt;&lt;span class="fake-link"&gt;luca-blogs-things&lt;/span&gt;:&lt;/p&gt;
+        &lt;div class="quoted"&gt;
+          &lt;p&gt;hot take: the zamboni driver is the most powerful person in any building&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;p&gt;he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p&gt;I was there. It was a very big sandwich. He was right to finish it&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;this is the content I'm here for&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="via"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; oghollanovtruther&lt;/p&gt;
+  &lt;p class="notes"&gt;&lt;b&gt;4,812 notes&lt;/b&gt; Mar 16th, 2014&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
 
 <h4>Asks</h4>
 
