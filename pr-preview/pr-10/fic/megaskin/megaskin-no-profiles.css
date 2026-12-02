@@ -4605,8 +4605,10 @@
   line-height: 1;
 }
 
+/* a flex row, so the gaps are the same with or without the line breaks between the buttons in your code */
 #workskin .ig .stats {
-  display: block;
+  display: flex;
+  align-items: center;
   overflow: hidden;
   padding: 0.6em 0.9em 0.1em 0.9em;
   font-size: 1.1em;
@@ -5053,6 +5055,7 @@
 
 #workskin .ig .stat {
   display: inline-block;
+  flex: none;
   margin: 0 1.125em 0 0;
   font-size: 0.8em;
   font-weight: bold;
@@ -5088,7 +5091,7 @@
 
 /* the save button sits at the far right: add right to its stat */
 #workskin .ig .stat.right {
-  float: right;
+  margin-left: auto;
   margin-right: 0;
 }
 
