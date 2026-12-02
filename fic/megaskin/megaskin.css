@@ -8491,6 +8491,38 @@
   border-left: 2px solid rgb(170, 114, 18);
 }
 
+/* the whole message lights up, name and all, when you're mentioned in the first message of a block,
+   or when it's a reply to you: add me to the reply line, <p class="reply me"> */
+#workskin .dc .row:has(> .reply.me),
+#workskin .dc .row:has(> .msg:not(.msg ~ .msg) .dc-mention.me) {
+  padding-left: 3.875rem;
+  padding-bottom: 0;
+  background-color: rgba(250, 168, 26, 0.1);
+  border-left: 0.125rem solid rgb(170, 114, 18);
+}
+
+/* the block's later messages aren't part of it, so they go back to the window colour */
+#workskin .dc .row:has(> .reply.me) > .msg ~ .msg,
+#workskin .dc .row:has(> .reply.me) > .msg ~ .msg ~ *,
+#workskin .dc .row:has(> .msg:not(.msg ~ .msg) .dc-mention.me) > .msg ~ .msg,
+#workskin .dc .row:has(> .msg:not(.msg ~ .msg) .dc-mention.me) > .msg ~ .msg ~ * {
+  margin-left: -4rem;
+  margin-right: -1rem;
+  padding-left: 4rem;
+  padding-right: 1rem;
+  background-color: rgb(255, 255, 255);
+}
+
+#workskin .dc .row:has(> .reply.me) > :last-child,
+#workskin .dc .row:has(> .msg:not(.msg ~ .msg) .dc-mention.me) > :last-child { padding-bottom: 0.125rem; }
+
+#workskin .dc .row:has(> .reply.me) > .avatar,
+#workskin .dc .row:has(> .msg:not(.msg ~ .msg) .dc-mention.me) > .avatar { left: 0.625rem; }
+
+/* the line inside it doesn't need its own */
+#workskin .dc .row:has(> .reply.me) .msg:has(.dc-mention.me),
+#workskin .dc .row:has(> .msg:not(.msg ~ .msg) .dc-mention.me) .msg:has(.dc-mention.me) { margin: 0; padding: 0; background-color: transparent; border-left: 0; }
+
 #workskin .dc .dc-new { color: rgb(216, 60, 62); }
 
 #workskin .dc .hashtag::before { background-image: url(https://images.squidge.org/images/2026/11/15/dc-hashtag-light.png); }
@@ -8561,6 +8593,17 @@
 #workskin .dc.wide .reply::before { left: -2.25rem; }
 
 #workskin .dc.wide .msg:has(.dc-mention.me) { margin: 0 -3rem 0 -4.5rem; padding: 0 3rem 0 4.375rem; }
+
+#workskin .dc.wide .row:has(> .reply.me),
+#workskin .dc.wide .row:has(> .msg:not(.msg ~ .msg) .dc-mention.me) { padding-left: 4.375rem; }
+
+#workskin .dc.wide .row:has(> .reply.me) > .msg ~ .msg,
+#workskin .dc.wide .row:has(> .reply.me) > .msg ~ .msg ~ *,
+#workskin .dc.wide .row:has(> .msg:not(.msg ~ .msg) .dc-mention.me) > .msg ~ .msg,
+#workskin .dc.wide .row:has(> .msg:not(.msg ~ .msg) .dc-mention.me) > .msg ~ .msg ~ * { margin-left: -4.5rem; margin-right: -3rem; padding-left: 4.5rem; padding-right: 3rem; }
+
+#workskin .dc.wide .row:has(> .reply.me) > .avatar,
+#workskin .dc.wide .row:has(> .msg:not(.msg ~ .msg) .dc-mention.me) > .avatar { left: 1.125rem; }
 
 #workskin .dc.wide .who,
 #workskin .dc.wide .msg,
@@ -8706,7 +8749,14 @@
 #workskin .dc.theme-dark .dc-mention { color: rgb(222, 224, 252); background-color: rgba(88, 101, 242, 0.3); }
 
 /* message where the POV character is @mentioned */
-#workskin .dc.theme-dark .msg:has(.dc-mention.me) {
+#workskin .dc.theme-dark .row:has(> .reply.me) > .msg ~ .msg,
+#workskin .dc.theme-dark .row:has(> .reply.me) > .msg ~ .msg ~ *,
+#workskin .dc.theme-dark .row:has(> .msg:not(.msg ~ .msg) .dc-mention.me) > .msg ~ .msg,
+#workskin .dc.theme-dark .row:has(> .msg:not(.msg ~ .msg) .dc-mention.me) > .msg ~ .msg ~ * { background-color: rgb(54, 57, 63); }
+
+#workskin .dc.theme-dark .msg:has(.dc-mention.me),
+#workskin .dc.theme-dark .row:has(> .reply.me),
+#workskin .dc.theme-dark .row:has(> .msg:not(.msg ~ .msg) .dc-mention.me) {
   background-color: rgba(250, 168, 26, 0.1);
   border-left: 2px solid rgb(250, 168, 26);
 }
