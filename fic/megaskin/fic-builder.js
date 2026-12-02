@@ -2509,7 +2509,7 @@
     var what = first ? "<em>" + esc(nameOf(char(first.from))) + ":</em> " + esc(plain(first.text).trim().slice(0, 80) || "(picture)") : esc(t(b.title));
     h.push('<div class="fb-bhead"><button type="button" class="fb-fold" data-act="blk-fold:' + i + '" aria-expanded="' + !b.fold + '">' +
       (b.fold ? "&#9656; " : "&#9662; ") + "<b>" + (i + 1) + ". " + KINDS[b.type] + "</b>" + (b.fold && what ? ' <span class="hint">' + what + "</span>" : "") + "</button>" +
-      '<span class="fb-tools">' + btn("blk-up:" + i, "&uarr;", "Move up") + btn("blk-down:" + i, "&darr;", "Move down") + btn("blk-del:" + i, "&times;", "Delete this") + "</span></div>");
+      '<span class="fb-tools">' + (switchTo(b).length ? btn("blk-switch:" + i, "Switch", "Switch to another kind of chat or post") : "") + btn("blk-up:" + i, "&uarr;", "Move up") + btn("blk-down:" + i, "&darr;", "Move down") + btn("blk-del:" + i, "&times;", "Delete this") + "</span></div>");
     if (b.fold) { helpKind = ""; return h.concat(["</section>"]).join(""); }
     if (chat) h.push(b.type === "dc" ? dcSettings(b, i) : chatSettings(b, i));
     else if (/^ig/.test(b.type)) {
@@ -4420,6 +4420,9 @@
       case "blk-up": move(S.blocks, n[0], -1); break;
       case "blk-down": move(S.blocks, n[0], 1); break;
       case "blk-del": if (!confirm("Delete this chat?")) return; S.blocks.splice(n[0], 1); break;
+      case "blk-switch": askSwitch(n[0]); return;
+      case "switch-to": $("fb-switch").close(); switchBlock(S.blocks[n[0]], a[2]); break;
+      case "switch-no": $("fb-switch").close(); return;
       case "script": addScript(n[0]); return;
       case "msg-add":
         // a new message or tweet is from the last person, or else from the first person in the cast
@@ -4515,6 +4518,42 @@
     el.selectionStart = el.selectionEnd = s + out.length;
     set(el.getAttribute("data-bind"), el.value);
     refresh();
+  }
+
+  // ---------- switching a chat or post to another kind ----------
+
+  // the kinds that can swap for each other: chats with chats, and tweets and Instagram posts with each other
+  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "dc"], ["twfeed", "twthread", "twone", "igfeed", "igone"]];
+  function switchTo(b) {
+    var g = SWITCH_GROUPS.filter(function (x) { return x.indexOf(b.type) >= 0; })[0];
+    return g ? g.filter(function (k) { return k !== b.type; }) : [];
+  }
+  // each kind's own settings (the line under the name, the message box, the app screen...) are kept aside,
+  // so switching back gets them again
+  var SWITCH_OWN = ["sub", "bar", "app", "header", "headPic", "faces", "tick", "chan", "typers", "nav", "badge", "tabs", "top", "myStory", "stories", "era", "povCls"];
+  function switchBlock(b, to) {
+    var from = b.type, kept = b.kept || (b.kept = {}), fresh = newBlock(to);
+    kept[from] = {};
+    SWITCH_OWN.forEach(function (k) { if (b[k] !== undefined) kept[from][k] = b[k]; });
+    SWITCH_OWN.forEach(function (k) { if (kept[to] && k in kept[to]) b[k] = kept[to][k]; else if (fresh[k] !== undefined) b[k] = fresh[k]; else delete b[k]; });
+    // a tweet and its replies answers a person; everything else answers a message
+    var byId = {};
+    b.msgs.forEach(function (m) { byId[m.id] = m; });
+    b.msgs.forEach(function (m) {
+      if (from === "twthread") { m.keptThreadReply = m.replyTo; m.replyTo = byId[m.keptReply] ? m.keptReply : ""; }
+      else if (to === "twthread") { m.keptReply = m.replyTo; m.replyTo = byId[m.replyTo] ? byId[m.replyTo].from : m.keptThreadReply || ""; }
+    });
+    b.type = to;
+  }
+  function askSwitch(i) {
+    var b = S.blocks[i], d = $("fb-switch");
+    if (!d) { d = document.createElement("dialog"); d.id = "fb-switch"; d.className = "fb-del"; d.setAttribute("aria-labelledby", "fb-switch-title"); document.body.appendChild(d); }
+    d.innerHTML = '<h3 id="fb-switch-title">Switch this ' + esc(KINDS[b.type]) + " to:</h3>" +
+      '<p class="fb-del-btns">' + switchTo(b).map(function (k) { return btn("switch-to:" + i + ":" + k, esc(KINDS[k])); }).join("") + "</p>" +
+      "<p>It's a straight switch: the messages and settings move across as they are, with no checks. It may do strange things to the formatting and won't always work perfectly, so check the preview. Switching back gets this one's own settings back.</p>" +
+      '<p class="fb-del-btns">' + btn("switch-no", "Cancel") + "</p>";
+    d.showModal();
+    d.querySelector('[data-act="switch-no"]').focus();
   }
 
   // ---------- deleting someone from the cast ----------
