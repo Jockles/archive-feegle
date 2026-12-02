@@ -2330,6 +2330,216 @@
 
 <p>After the header comes <code>&lt;div class=&quot;mob-body&quot;&gt;</code>, which holds all of the messages.</p>
 
+<h4>The App Screen</h4>
+
+<p>To make the chat look like the whole DM screen in the app, add the top bar buttons to the header and the message bar to the bottom. Both are optional, and the chat works the same without them:</p>
+
+<div class="mob igdm">
+  <p class="mob-header">
+    <span class="back">
+      <span class="ic ic-back">&#8592;</span>
+    </span><span class="hide"> </span>
+    <span class="ig-collab">
+      <span class="avatar">
+        <span class="pfp pfp-rose"></span>
+      </span>
+      <span class="avatar">
+        <span class="pfp pfp-shane"></span>
+      </span>
+    </span>
+    <span class="chat-name">gala committee 🥂<span class="igdm-drop"></span></span><span class="hide"> - </span>
+    <span>2 active 2h ago</span><span class="hide"> </span>
+    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="hide"> </span><span class="ic ic-video">&#127909;</span></span>
+  </p>
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <p class="who">
+        <span class="handle pfp-rose"><span class="hide">RoseLandry</span></span><span class="hide">:</span>
+      </p>
+      <p class="msg in">the lasagne is still here if anyone wants it</p>
+      <p class="msg in"><span class="hide"><em>RoseLandry:</em> </span>and the garlic bread. I made too much</p>
+      <p class="reacts"><span class="hide">[Reactions: </span>😂<span class="hide"> from Shane and Hayden </span><span class="avatar"><span class="pfp pfp-shane"></span></span><span class="avatar colour4">HP</span><span class="hide">]</span></p>
+    </div>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-shane"></span>
+      </p>
+      <p class="who">
+        <span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span><span class="hide">:</span>
+      </p>
+      <p class="msg in">on my way</p>
+    </div>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <p class="reply in">RoseLandry replied to shanehollanderhockeyplayer<span class="hide">:</span></p>
+      <p class="quote in"><span class="hide">[Replying to: </span>on my way<span class="hide">]</span></p>
+      <p class="msg in">bring a tupperware</p>
+    </div>
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who">hayden.pike<span class="hide">:</span></p>
+      <p class="msg in">save me some</p>
+    </div>
+    <p class="msg out"><span class="hide"><em>Ilya:</em> </span>I already ate half of it</p>
+    <p class="reacts out"><span class="hide">[Reactions: </span>💀❤️ 3<span class="hide">]</span></p>
+    <p class="status">Seen by 3</p>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <p class="who">
+        <span class="handle pfp-rose"><span class="hide">RoseLandry</span></span><span class="hide">:</span>
+      </p>
+      <p class="msg in typing-indicator">
+        <span class="hide"><em>Rose</em> is typing...</span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </p>
+    </div>
+  </div>
+  <p class="footer">
+    <span class="igdm-cam ic ic-camera">&#128247;</span><span class="hide"> </span>
+    <span class="msgbar typed">wait who said there was garlic bread<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span>
+  </p>
+</div>
+
+
+<details>
+<summary>The full HTML for this chat</summary>
+
+<pre><code>&lt;div class="mob igdm"&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="back"&gt;
+      &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="ig-collab"&gt;
+      &lt;span class="avatar"&gt;
+        &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class="avatar"&gt;
+        &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="chat-name"&gt;gala committee 🥂&lt;span class="igdm-drop"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span&gt;2 active 2h ago&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who"&gt;
+        &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;the lasagne is still here if anyone wants it&lt;/p&gt;
+      &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;RoseLandry:&lt;/em&gt; &lt;/span&gt;and the garlic bread. I made too much&lt;/p&gt;
+      &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;😂&lt;span class="hide"&gt; from Shane and Hayden &lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="avatar colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who"&gt;
+        &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;on my way&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="reply in"&gt;RoseLandry replied to shanehollanderhockeyplayer&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="quote in"&gt;&lt;span class="hide"&gt;[Replying to: &lt;/span&gt;on my way&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;bring a tupperware&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who"&gt;hayden.pike&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;save me some&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I already ate half of it&lt;/p&gt;
+    &lt;p class="reacts out"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;💀❤️ 3&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="status"&gt;Seen by 3&lt;/p&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who"&gt;
+        &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in typing-indicator"&gt;
+        &lt;span class="hide"&gt;&lt;em&gt;Rose&lt;/em&gt; is typing...&lt;/span&gt;
+        &lt;span&gt;&lt;/span&gt;
+        &lt;span&gt;&lt;/span&gt;
+        &lt;span&gt;&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="footer"&gt;
+    &lt;span class="igdm-cam ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="msgbar typed"&gt;wait who said there was garlic bread&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<p>The back arrow goes first in the header, before the picture, and the call and video buttons go last, after the status line:</p>
+
+<div class="mob igdm">
+  <p class="mob-header">
+    <span class="back">
+      <span class="ic ic-back">&#8592;</span>
+    </span><span class="hide"> </span>
+    <span class="avatar">
+      <span class="pfp pfp-shane"></span>
+    </span>
+    <span class="chat-name">shane.h</span><span class="hide"> - </span>
+    <span>Active now</span><span class="hide"> </span>
+    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="hide"> </span><span class="ic ic-video">&#127909;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;span class="back"&gt;
+  &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="hide"&gt; &lt;/span&gt;
+&lt;span class="msgbar"&gt;Message...&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
+&lt;span class="hide"&gt; &lt;/span&gt;</code></pre>
+
+<pre><code>&lt;span class="hide"&gt; &lt;/span&gt;
+&lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;/span&gt;</code></pre>
+
+<p>The message bar goes after the <code>mob-body</code>, still inside the chat:</p>
+
+<div class="mob igdm">
+  <p class="footer">
+    <span class="igdm-cam ic ic-camera">&#128247;</span><span class="hide"> </span>
+    <span class="msgbar">Message...<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="igdm-cam ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>To show a message someone's halfway through typing, add <code>typed</code> to the <code>msgbar</code> and swap "Message..." for the words, like the group chat at the top of this section:</p>
+
+<div class="mob igdm">
+  <p class="footer">
+    <span class="igdm-cam ic ic-camera">&#128247;</span><span class="hide"> </span>
+    <span class="msgbar typed">wait who said there was garlic bread<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;span class="msgbar typed"&gt;wait who said there was garlic bread&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;</code></pre>
+
 <h4>Simple Messages</h4>
 
 <p>Messages are <code>msg in</code> and <code>msg out</code> paragraphs again. Messages you send are purple, and messages you get are grey:</p>
@@ -2792,7 +3002,7 @@
 
 <h4>Group Chats</h4>
 
-<p>For a group, put the group's name in the header, with two pictures in an <code>ig-collab</code> span (see <a href="#s12-6-3">Instagram DM Window</a>). In the chat, Instagram puts each person's name above their first message and their picture beside their last one. To do that, wrap each run of messages from one person in a <code>row</code>: the picture first, then a <code>who</code> line with their name, then their messages. For a character with a profile, the picture and the name both come from it: a <code>pfp</code> span in the picture, and a handle span in the <code>who</code> line with the name typed inside it in a <code>hide</code> span. The picture always sits at the bottom of the run, however many messages there are:</p>
+<p>For a group, put the group's name in the header, with two pictures in an <code>ig-collab</code> span (see <a href="#s12-6-4">Instagram DM Window</a>). In the chat, Instagram puts each person's name above their first message and their picture beside their last one. To do that, wrap each run of messages from one person in a <code>row</code>: the picture first, then a <code>who</code> line with their name, then their messages. For a character with a profile, the picture and the name both come from it: a <code>pfp</code> span in the picture, and a handle span in the <code>who</code> line with the name typed inside it in a <code>hide</code> span. The picture always sits at the bottom of the run, however many messages there are:</p>
 
 <div class="mob igdm">
   <div class="mob-body">
@@ -2946,216 +3156,6 @@
     &lt;span&gt;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
-
-<h4>The App Screen</h4>
-
-<p>To make the chat look like the whole DM screen in the app, add the top bar buttons to the header and the message bar to the bottom. Both are optional, and the chat works the same without them:</p>
-
-<div class="mob igdm">
-  <p class="mob-header">
-    <span class="back">
-      <span class="ic ic-back">&#8592;</span>
-    </span><span class="hide"> </span>
-    <span class="ig-collab">
-      <span class="avatar">
-        <span class="pfp pfp-rose"></span>
-      </span>
-      <span class="avatar">
-        <span class="pfp pfp-shane"></span>
-      </span>
-    </span>
-    <span class="chat-name">gala committee 🥂<span class="igdm-drop"></span></span><span class="hide"> - </span>
-    <span>2 active 2h ago</span><span class="hide"> </span>
-    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="hide"> </span><span class="ic ic-video">&#127909;</span></span>
-  </p>
-  <div class="mob-body">
-    <div class="row">
-      <p class="avatar">
-        <span class="pfp pfp-rose"></span>
-      </p>
-      <p class="who">
-        <span class="handle pfp-rose"><span class="hide">RoseLandry</span></span><span class="hide">:</span>
-      </p>
-      <p class="msg in">the lasagne is still here if anyone wants it</p>
-      <p class="msg in"><span class="hide"><em>RoseLandry:</em> </span>and the garlic bread. I made too much</p>
-      <p class="reacts"><span class="hide">[Reactions: </span>😂<span class="hide"> from Shane and Hayden </span><span class="avatar"><span class="pfp pfp-shane"></span></span><span class="avatar colour4">HP</span><span class="hide">]</span></p>
-    </div>
-    <div class="row">
-      <p class="avatar">
-        <span class="pfp pfp-shane"></span>
-      </p>
-      <p class="who">
-        <span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span><span class="hide">:</span>
-      </p>
-      <p class="msg in">on my way</p>
-    </div>
-    <div class="row">
-      <p class="avatar">
-        <span class="pfp pfp-rose"></span>
-      </p>
-      <p class="reply in">RoseLandry replied to shanehollanderhockeyplayer<span class="hide">:</span></p>
-      <p class="quote in"><span class="hide">[Replying to: </span>on my way<span class="hide">]</span></p>
-      <p class="msg in">bring a tupperware</p>
-    </div>
-    <div class="row">
-      <p class="avatar colour4">HP</p>
-      <p class="who">hayden.pike<span class="hide">:</span></p>
-      <p class="msg in">save me some</p>
-    </div>
-    <p class="msg out"><span class="hide"><em>Ilya:</em> </span>I already ate half of it</p>
-    <p class="reacts out"><span class="hide">[Reactions: </span>💀❤️ 3<span class="hide">]</span></p>
-    <p class="status">Seen by 3</p>
-    <div class="row">
-      <p class="avatar">
-        <span class="pfp pfp-rose"></span>
-      </p>
-      <p class="who">
-        <span class="handle pfp-rose"><span class="hide">RoseLandry</span></span><span class="hide">:</span>
-      </p>
-      <p class="msg in typing-indicator">
-        <span class="hide"><em>Rose</em> is typing...</span>
-        <span></span>
-        <span></span>
-        <span></span>
-      </p>
-    </div>
-  </div>
-  <p class="footer">
-    <span class="igdm-cam ic ic-camera">&#128247;</span><span class="hide"> </span>
-    <span class="msgbar typed">wait who said there was garlic bread<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span>
-  </p>
-</div>
-
-
-<details>
-<summary>The full HTML for this chat</summary>
-
-<pre><code>&lt;div class="mob igdm"&gt;
-  &lt;p class="mob-header"&gt;
-    &lt;span class="back"&gt;
-      &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
-    &lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;span class="ig-collab"&gt;
-      &lt;span class="avatar"&gt;
-        &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
-      &lt;/span&gt;
-      &lt;span class="avatar"&gt;
-        &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
-      &lt;/span&gt;
-    &lt;/span&gt;
-    &lt;span class="chat-name"&gt;gala committee 🥂&lt;span class="igdm-drop"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
-    &lt;span&gt;2 active 2h ago&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;/span&gt;
-  &lt;/p&gt;
-  &lt;div class="mob-body"&gt;
-    &lt;div class="row"&gt;
-      &lt;p class="avatar"&gt;
-        &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
-      &lt;/p&gt;
-      &lt;p class="who"&gt;
-        &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
-      &lt;/p&gt;
-      &lt;p class="msg in"&gt;the lasagne is still here if anyone wants it&lt;/p&gt;
-      &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;RoseLandry:&lt;/em&gt; &lt;/span&gt;and the garlic bread. I made too much&lt;/p&gt;
-      &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;😂&lt;span class="hide"&gt; from Shane and Hayden &lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="avatar colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="row"&gt;
-      &lt;p class="avatar"&gt;
-        &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
-      &lt;/p&gt;
-      &lt;p class="who"&gt;
-        &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
-      &lt;/p&gt;
-      &lt;p class="msg in"&gt;on my way&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="row"&gt;
-      &lt;p class="avatar"&gt;
-        &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
-      &lt;/p&gt;
-      &lt;p class="reply in"&gt;RoseLandry replied to shanehollanderhockeyplayer&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="quote in"&gt;&lt;span class="hide"&gt;[Replying to: &lt;/span&gt;on my way&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="msg in"&gt;bring a tupperware&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="row"&gt;
-      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
-      &lt;p class="who"&gt;hayden.pike&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="msg in"&gt;save me some&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I already ate half of it&lt;/p&gt;
-    &lt;p class="reacts out"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;💀❤️ 3&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
-    &lt;p class="status"&gt;Seen by 3&lt;/p&gt;
-    &lt;div class="row"&gt;
-      &lt;p class="avatar"&gt;
-        &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
-      &lt;/p&gt;
-      &lt;p class="who"&gt;
-        &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
-      &lt;/p&gt;
-      &lt;p class="msg in typing-indicator"&gt;
-        &lt;span class="hide"&gt;&lt;em&gt;Rose&lt;/em&gt; is typing...&lt;/span&gt;
-        &lt;span&gt;&lt;/span&gt;
-        &lt;span&gt;&lt;/span&gt;
-        &lt;span&gt;&lt;/span&gt;
-      &lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;p class="footer"&gt;
-    &lt;span class="igdm-cam ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;span class="msgbar typed"&gt;wait who said there was garlic bread&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
-  &lt;/p&gt;
-&lt;/div&gt;</code></pre>
-
-</details>
-
-<p>The back arrow goes first in the header, before the picture, and the call and video buttons go last, after the status line:</p>
-
-<div class="mob igdm">
-  <p class="mob-header">
-    <span class="back">
-      <span class="ic ic-back">&#8592;</span>
-    </span><span class="hide"> </span>
-    <span class="avatar">
-      <span class="pfp pfp-shane"></span>
-    </span>
-    <span class="chat-name">shane.h</span><span class="hide"> - </span>
-    <span>Active now</span><span class="hide"> </span>
-    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="hide"> </span><span class="ic ic-video">&#127909;</span></span>
-  </p>
-</div>
-
-<pre><code>&lt;span class="back"&gt;
-  &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
-&lt;/span&gt;
-&lt;span class="hide"&gt; &lt;/span&gt;
-&lt;span class="msgbar"&gt;Message...&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
-&lt;span class="hide"&gt; &lt;/span&gt;</code></pre>
-
-<pre><code>&lt;span class="hide"&gt; &lt;/span&gt;
-&lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;/span&gt;</code></pre>
-
-<p>The message bar goes after the <code>mob-body</code>, still inside the chat:</p>
-
-<div class="mob igdm">
-  <p class="footer">
-    <span class="igdm-cam ic ic-camera">&#128247;</span><span class="hide"> </span>
-    <span class="msgbar">Message...<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span>
-  </p>
-</div>
-
-<pre><code>&lt;p class="footer"&gt;
-  &lt;span class="igdm-cam ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;
-&lt;/p&gt;</code></pre>
-
-<p>To show a message someone's halfway through typing, add <code>typed</code> to the <code>msgbar</code> and swap "Message..." for the words, like the group chat at the top of this section:</p>
-
-<div class="mob igdm">
-  <p class="footer">
-    <span class="igdm-cam ic ic-camera">&#128247;</span><span class="hide"> </span>
-    <span class="msgbar typed">wait who said there was garlic bread<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span>
-  </p>
-</div>
-
-<pre><code>&lt;span class="msgbar typed"&gt;wait who said there was garlic bread&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;</code></pre>
 
 <h3>A Part on Its Own</h3>
 
