@@ -146,15 +146,18 @@
 /* ---- VIDEOS, two ways, in any chat or feed:
    A still: a picture with a play button over it. Add video to the photos (or to a link card's link-img):
    <p class="photos one video"><span class="photo"><img src="..." alt="..."></span></p>
-   In a tweet the picture goes straight in the photos: <p class="photos video"><img src="..." alt="..."></p>
+   In a Twitter/X tweet the picture goes straight in the photos: <p class="photos video"><img src="..." alt="..."></p>
+   Classic Twitter had no videos, so they're left out of it.
    A real video you can play: the video's own embed code (its iframe) or a video tag, in place of the photo span:
    <p class="photos one video"><iframe src="..."></iframe></p>
    The play button only goes over a picture, never over a real video. ---- */
 #workskin .link-img.video:has(> img),
-#workskin .photos.video:has(> img) { position: relative; }
+#workskin .tw .photos.video:has(> img),
+#workskin .tw-reply .photos.video:has(> img) { position: relative; }
 
 #workskin .photos.video .photo:has(> img)::after,
-#workskin .photos.video:has(> img)::after,
+#workskin .tw .photos.video:has(> img)::after,
+#workskin .tw-reply .photos.video:has(> img)::after,
 #workskin .link-img.video:has(> img)::after {
   content: "";
   position: absolute;
@@ -171,8 +174,8 @@
   background-size: 1.25em;
 }
 
-#workskin .photos iframe,
-#workskin .photos video,
+#workskin .msg .photos iframe,
+#workskin .msg .photos video,
 #workskin .link-img iframe,
 #workskin .link-img video {
   display: block;
@@ -182,7 +185,7 @@
   border: 0;
 }
 
-#workskin .photos iframe,
+#workskin .msg .photos iframe,
 #workskin .link-img iframe { aspect-ratio: 16 / 9; }
 
 /* text that only shows when the reader has "Hide Creator's Style" on, or in a download. */
@@ -1050,6 +1053,50 @@
 #workskin .igdm .reacts .count,
 #workskin .twdm .reacts .count { margin-left: 0.3em; font-size: 0.9em; opacity: 0.7; }
 
+/* ---------- Feed parts borrowed from another app ----------
+   Change the app on a post's top line (tw, twc12, twc16, ig, tb) and the whole post changes app.
+   Not every app has every part, so these rules give a plain look to a part in the apps that don't have their own. */
+
+/* the post's words: a tweet's text, an Instagram caption and a Tumblr post's text all swap */
+#workskin .ig .text { display: block; padding: 0.15em 0.9em; }
+
+#workskin .tw .caption,
+#workskin .tw-reply .caption { display: block; margin: 0.2em 0 0.4em 0; }
+
+#workskin .twc12 .caption,
+#workskin .twc16 .caption { display: block; margin: 0.1em 0 0.25em 0; }
+
+#workskin .tb .caption { display: block; padding: 0.3em 0.9em 0.8em 0.9em; }
+
+/* the menu at the end of the top line. Where the app has no picture for that icon, its typed symbol shows instead */
+#workskin .tw .top .menu,
+#workskin .tw-reply .top .menu,
+#workskin .twc12 .top .menu { float: right; margin-left: auto; opacity: 0.5; }
+
+#workskin .tw .menu.ic,
+#workskin .tw-reply .menu.ic,
+#workskin .twc12 .menu.ic,
+#workskin .twc16 .menu.ic:not(.ic-dropdown),
+#workskin .ig .menu.ic:not(.ic-ig-lines):not(.ic-more),
+#workskin .tb .menu.ic:not(.ic-more) {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  text-indent: 0;
+  background-image: none;
+}
+
+/* Follow in the top line */
+#workskin .tw .top .follow,
+#workskin .tw-reply .top .follow,
+#workskin .twc12 .top .follow,
+#workskin .twc16 .top .follow { margin-left: 0.3em; color: #1d9bf0; font-weight: bold; }
+
+#workskin .tw .top .follow::before,
+#workskin .tw-reply .top .follow::before,
+#workskin .twc12 .top .follow::before,
+#workskin .twc16 .top .follow::before { content: "\00b7\00a0"; color: #8899a6; font-weight: normal; }
+
 /* ---- ONE PART PER LINE: AO3 turns the line breaks in your code into <br> tags. Between the parts of these rows a line break is never wanted, so it is hidden, and the code can be written with each part on its own line. ---- */
 #workskin .top > br,
 #workskin .ig-person > br,
@@ -1057,7 +1104,6 @@
 #workskin .ig-carousel-info > br,
 #workskin .footer > br,
 #workskin .igdm-post-btns > br,
-#workskin .igdm-post-by > br,
 #workskin .typing-indicator > br,
 #workskin .voice > br,
 #workskin .tb-row > br,
@@ -1871,8 +1917,8 @@
 #workskin .wa .msg.gallery .photos.one + .time .ic.ic-delivered,
 #workskin .wa .msg.gallery .photos.one + .time .ic.ic-read { background-image: url(https://images.squidge.org/images/2026/11/20/double-tick-white.png); }
 
-/* text under a picture, a gallery or a link card: <p class="wa-caption">...</p>, after the photos or the card and before the time */
-#workskin .wa .wa-caption {
+/* text under a picture, a gallery or a link card: <p class="caption">...</p>, after the photos or the card and before the time */
+#workskin .wa .caption {
   display: block;
   padding: 0.3em 0.35em 0 0.35em;
 }
@@ -2442,8 +2488,8 @@
 #workskin .tw-reply .tog[open] .off { display: none; }
 
 /* "Replying to @someone" */
-#workskin .tw .tw-replying,
-#workskin .tw-reply .tw-replying {
+#workskin .tw .reply,
+#workskin .tw-reply .reply {
   display: block;
   color: #536471;
   font-size: 0.85em;
@@ -3365,7 +3411,7 @@
 #workskin .tw.theme-dark .tw-account-label,
 
 #workskin .tw.theme-dark .time,
-#workskin .tw.theme-dark .tw-replying {
+#workskin .tw.theme-dark .reply {
   color: #71767b;
 }
 
@@ -3434,7 +3480,7 @@
 #workskin .tw-feed.theme-dark .reply-bar { border-top-color: #2f3336; color: #71767b; }
 
 /* the tweets inside a thread take the thread's theme */
-#workskin .tw-feed.theme-dark .tw-replying,
+#workskin .tw-feed.theme-dark .reply,
 #workskin .tw-feed.theme-dark .tw-date,
 #workskin .tw-feed.theme-dark .tw-label,
 #workskin .tw-feed.theme-dark .pollinfo {
@@ -3477,7 +3523,7 @@
 #workskin .tw-reply.theme-dark .tw-account-label,
 
 #workskin .tw-reply.theme-dark .time,
-#workskin .tw-reply.theme-dark .tw-replying {
+#workskin .tw-reply.theme-dark .reply {
   color: #71767b;
 }
 
@@ -3685,16 +3731,6 @@
 
 /* the grey "Details" under a tweet: <p class="tw-details">Details</p> */
 #workskin .twc12 .tw-details { display: block; margin: 0.15em 0 0 0; color: #8899a6; font-size: 0.8em; }
-
-/* a picture in a tweet: <p class="photos"><img src="..." alt="..."></p> */
-#workskin .twc12 .photos { display: block; margin: 0.5em 0 0.3em 0; }
-
-#workskin .twc12 .photos img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  border-radius: 5px;
-}
 
 /* the buttons: reply, retweet, favorite and more, in grey with no numbers */
 #workskin .twc12 .stats {
@@ -4037,7 +4073,7 @@
 }
 
 /* "Replying to @someone", under the name line */
-#workskin .twc16 .tw-replying { display: block; margin: 0.05em 0 0 0; color: #657786; font-size: 0.9em; }
+#workskin .twc16 .reply { display: block; margin: 0.05em 0 0 0; color: #657786; font-size: 0.9em; }
 
 #workskin .twc16 .text { display: block; margin: 0.1em 0 0.25em 0; }
 
@@ -4156,7 +4192,7 @@
 
 #workskin .twc16.big .who { font-size: 1.05em; }
 
-#workskin .twc16.big .tw-replying { margin-top: 0.5em; }
+#workskin .twc16.big .reply { margin-top: 0.5em; }
 
 #workskin .twc16.big .text { margin: 0.5em 0; font-size: 1.45em; line-height: 1.3; }
 
@@ -4331,8 +4367,8 @@
 #workskin .twc16-feed.theme-dark .time,
 #workskin .twc16.theme-dark .tw-label,
 #workskin .twc16-feed.theme-dark .tw-label,
-#workskin .twc16.theme-dark .tw-replying,
-#workskin .twc16-feed.theme-dark .tw-replying,
+#workskin .twc16.theme-dark .reply,
+#workskin .twc16-feed.theme-dark .reply,
 #workskin .twc16.theme-dark .stats,
 #workskin .twc16-feed.theme-dark .stats,
 #workskin .twc16.theme-dark .tw-date,
@@ -4465,7 +4501,7 @@
 
 /* stands in for the photo: <p class="photo"><span class="img-desc">[describe the picture here]</span></p> */
 #workskin .ig .photo,
-#workskin .igdm .igdm-post .photo {
+#workskin .igdm .post .photo {
   display: block;
   background: #efefef;
   color: #737373;
@@ -4476,15 +4512,15 @@
 }
 
 /* a real photo instead: <div class="photo real"><img src="..."></div> */
-#workskin .ig .photo.real, #workskin .igdm .igdm-post .photo.real { padding: 0; }
+#workskin .ig .photo.real, #workskin .igdm .post .photo.real { padding: 0; }
 
-#workskin .ig .photo img, #workskin .igdm .igdm-post .photo img { display: block; width: 100%; height: auto; }
+#workskin .ig .photo img, #workskin .igdm .post .photo img { display: block; width: 100%; height: auto; }
 
 /* photo shapes, cut to fit. Add square for a square photo, how Instagram used to be, or portrait for a tall one (3 wide by 4 high), how it is now, nearly filling the phone */
 #workskin .ig .photo.square,
-#workskin .igdm .igdm-post .photo.square,
+#workskin .igdm .post .photo.square,
 #workskin .ig .photo.portrait,
-#workskin .igdm .igdm-post .photo.portrait {
+#workskin .igdm .post .photo.portrait {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4492,14 +4528,14 @@
   overflow: hidden;
 }
 
-#workskin .ig .photo.square, #workskin .igdm .igdm-post .photo.square { aspect-ratio: 1; }
+#workskin .ig .photo.square, #workskin .igdm .post .photo.square { aspect-ratio: 1; }
 
-#workskin .ig .photo.portrait, #workskin .igdm .igdm-post .photo.portrait { aspect-ratio: 0.75; }
+#workskin .ig .photo.portrait, #workskin .igdm .post .photo.portrait { aspect-ratio: 0.75; }
 
 #workskin .ig .photo.square img,
-#workskin .igdm .igdm-post .photo.square img,
+#workskin .igdm .post .photo.square img,
 #workskin .ig .photo.portrait img,
-#workskin .igdm .igdm-post .photo.portrait img {
+#workskin .igdm .post .photo.portrait img {
   position: absolute;
   top: 50%;
   left: 0;
@@ -4510,9 +4546,9 @@
 }
 
 #workskin .ig .photo.square img.landscape,
-#workskin .igdm .igdm-post .photo.square img.landscape,
+#workskin .igdm .post .photo.square img.landscape,
 #workskin .ig .photo.portrait img.landscape,
-#workskin .igdm .igdm-post .photo.portrait img.landscape {
+#workskin .igdm .post .photo.portrait img.landscape {
   top: 0;
   left: 50%;
   width: auto;
@@ -4562,9 +4598,9 @@
 
 #workskin .ig .counts { display: block; padding: 0.1em 0.9em; font-weight: bold; }
 
-#workskin .ig .ig-caption { display: block; padding: 0.15em 0.9em; }
+#workskin .ig .caption { display: block; padding: 0.15em 0.9em; }
 
-#workskin .ig .ig-caption b,
+#workskin .ig .caption b,
 #workskin .ig .ig-comment b {
   font-weight: bold;
 }
@@ -4697,7 +4733,7 @@
 /* ---- tagged people: the person icon in the bottom left corner of a photo. */
 #workskin .ig { position: relative; }
 
-#workskin .ig .photo, #workskin .igdm .igdm-post .photo { position: relative; }
+#workskin .ig .photo, #workskin .igdm .post .photo { position: relative; }
 
 #workskin .ig .ig-tagged { display: block; margin: 0; padding: 0; }
 
@@ -4854,7 +4890,7 @@
 
 /* ---- CAROUSEL: a post with more than one photo ---- */
 #workskin .ig .ig-carousel,
-#workskin .igdm .igdm-post .ig-carousel {
+#workskin .igdm .post .ig-carousel {
   display: block;
   position: relative;
   z-index: 0;
@@ -4864,9 +4900,9 @@
 
 /* the details and summaries take no space themselves */
 #workskin .ig .ig-carousel details,
-#workskin .igdm .igdm-post .ig-carousel details,
+#workskin .igdm .post .ig-carousel details,
 #workskin .ig .ig-carousel summary,
-#workskin .igdm .igdm-post .ig-carousel summary {
+#workskin .igdm .post .ig-carousel summary {
   display: block;
   margin: 0;
   padding: 0;
@@ -4875,16 +4911,16 @@
   list-style: none;
 }
 
-#workskin .ig .ig-carousel summary::-webkit-details-marker, #workskin .igdm .igdm-post .ig-carousel summary::-webkit-details-marker { display: none; }
-#workskin .ig .ig-carousel summary::marker, #workskin .igdm .igdm-post .ig-carousel summary::marker { content: ""; }
+#workskin .ig .ig-carousel summary::-webkit-details-marker, #workskin .igdm .post .ig-carousel summary::-webkit-details-marker { display: none; }
+#workskin .ig .ig-carousel summary::marker, #workskin .igdm .post .ig-carousel summary::marker { content: ""; }
 
 /* room at the sides of a described photo, so the words don't run under the arrows */
-#workskin .ig .ig-carousel .photo, #workskin .igdm .igdm-post .ig-carousel .photo { padding-left: 44px; padding-right: 44px; }
-#workskin .ig .ig-carousel .photo.real, #workskin .igdm .igdm-post .ig-carousel .photo.real { padding: 0; }
+#workskin .ig .ig-carousel .photo, #workskin .igdm .post .ig-carousel .photo { padding-left: 44px; padding-right: 44px; }
+#workskin .ig .ig-carousel .photo.real, #workskin .igdm .post .ig-carousel .photo.real { padding: 0; }
 
 /* every photo after the first waits just off the right-hand edge */
 #workskin .ig .ig-carousel summary .photo,
-#workskin .igdm .igdm-post .ig-carousel summary .photo {
+#workskin .igdm .post .ig-carousel summary .photo {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4900,14 +4936,14 @@
   transition: left 0.35s ease;
 }
 
-#workskin .ig .ig-carousel summary .photo.real, #workskin .igdm .igdm-post .ig-carousel summary .photo.real { display: block; }
+#workskin .ig .ig-carousel summary .photo.real, #workskin .igdm .post .ig-carousel summary .photo.real { display: block; }
 
 /* tapped: it slides in over the photo before it (and back out again when closed) */
-#workskin .ig .ig-carousel .ig-next[open] > summary .photo, #workskin .igdm .igdm-post .ig-carousel .ig-next[open] > summary .photo { left: 0; }
+#workskin .ig .ig-carousel .ig-next[open] > summary .photo, #workskin .igdm .post .ig-carousel .ig-next[open] > summary .photo { left: 0; }
 
 /* the arrows */
 #workskin .ig .ig-carousel .ig-next > summary::before,
-#workskin .igdm .igdm-post .ig-carousel .ig-next > summary::before {
+#workskin .igdm .post .ig-carousel .ig-next > summary::before {
   content: "›";
   display: flex;
   align-items: center;
@@ -4934,7 +4970,7 @@
 
 /* once tapped, the same arrow moves left and points back */
 #workskin .ig .ig-carousel .ig-next[open] > summary::before,
-#workskin .igdm .igdm-post .ig-carousel .ig-next[open] > summary::before {
+#workskin .igdm .post .ig-carousel .ig-next[open] > summary::before {
   content: "‹";
   right: auto;
   left: 10px;
@@ -4943,7 +4979,7 @@
 
 /* the counter and dots for each photo, lying over it */
 #workskin .ig .ig-carousel .ig-carousel-info,
-#workskin .igdm .igdm-post .ig-carousel .ig-carousel-info {
+#workskin .igdm .post .ig-carousel .ig-carousel-info {
   display: block;
   position: absolute;
   top: 0;
@@ -4956,7 +4992,7 @@
 
 /* the "2/3" counter at the top right: <span class="ig-carousel-count">2/3</span> */
 #workskin .ig .ig-carousel .ig-carousel-count,
-#workskin .igdm .igdm-post .ig-carousel .ig-carousel-count {
+#workskin .igdm .post .ig-carousel .ig-carousel-count {
   display: block;
   position: absolute;
   top: 10px;
@@ -4972,7 +5008,7 @@
 
 /* the dots under the photo, the one you're on in */
 #workskin .ig .ig-carousel .ig-carousel-dots,
-#workskin .igdm .igdm-post .ig-carousel .ig-carousel-dots {
+#workskin .igdm .post .ig-carousel .ig-carousel-dots {
   display: block;
   position: absolute;
   bottom: 3px;
@@ -4985,7 +5021,7 @@
   letter-spacing: 2px;
 }
 
-#workskin .ig .ig-carousel .ig-carousel-dots b, #workskin .igdm .igdm-post .ig-carousel .ig-carousel-dots b { color: #0095f6; font-weight: normal; }
+#workskin .ig .ig-carousel .ig-carousel-dots b, #workskin .igdm .post .ig-carousel .ig-carousel-dots b { color: #0095f6; font-weight: normal; }
 
 /* ---- the row of buttons with counts: <div class="stats"> holding one stat for each button, named for what it counts (likes, comments, reposts, shares, bookmarks), with the picture first and then the number:
    <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 312<span class="hide"> likes</span></p> ---- */
@@ -5394,8 +5430,16 @@
 
 #workskin .igdm .photos.one .photo .img-desc { padding: 3em 1em; }
 
-/* ---- a shared post as a card: the account at the top, then the picture, then the account name in bold and the start of the caption */
-#workskin .igdm .igdm-post {
+/* ---- a shared post as a card. It's made of the feed's own post parts, so a post copied from the feed works here too:
+   <div class="post out">
+     <p class="igdm-post-btns"> the round buttons beside it (optional) </p>
+     <p class="top"> the avatar, then the who </p>
+     <p class="photo real"><img src="..." alt="..."></p>
+     <p class="caption"><b>the account</b> the start of the caption</p>
+   </div>
+   For a picture described in words: <p class="photo"><span class="img-desc">[...]</span></p>.
+   Anything else from the feed (the location, likes, comments, the time) is left off the card. */
+#workskin .igdm .post {
   display: block;
   position: relative;
   width: 62%;
@@ -5405,9 +5449,12 @@
   color: #262626;
 }
 
-#workskin .igdm .igdm-post.out { margin: 0.2em 0 0.2em auto; }
+#workskin .igdm .post.out { margin: 0.2em 0 0.2em auto; }
 
-#workskin .igdm .igdm-post-by {
+#workskin .igdm .post > :not(.igdm-post-btns):not(.top):not(.photo):not(.caption):not(.ig-carousel),
+#workskin .igdm .post > .top > :not(.avatar):not(.who):not(b):not(.hide) { display: none; }
+
+#workskin .igdm .post > .top {
   display: flex;
   align-items: center;
   margin: 0;
@@ -5416,49 +5463,37 @@
   line-height: 1.3;
 }
 
-#workskin .igdm .igdm-post-by .avatar {
+#workskin .igdm .post > .top .avatar {
   flex: none;
   width: 30px;
   height: 30px;
   margin-right: 0.6em;
 }
 
-#workskin .igdm .igdm-post-by b {
+#workskin .igdm .post > .top .who,
+#workskin .igdm .post > .top b {
+  display: inline;
+  margin: 0;
   overflow: hidden;
+  color: inherit;
+  font-size: 1em;
+  font-weight: bold;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-#workskin .igdm .igdm-post-img {
-  display: block;
-  max-height: 320px;
-  margin: 0;
-  overflow: hidden;
-  background: #ffffff;
-}
+/* the picture: the feed's photo look, cut off if it's very tall */
+#workskin .igdm .post > .photo { max-height: 320px; margin: 0; overflow: hidden; }
+
+#workskin .igdm .post > .photo:has(> img) { padding: 0; background: #ffffff; }
 
 /* rounded corners on whichever part comes first and last */
-#workskin .igdm .igdm-post-img:first-child,
-#workskin .igdm .igdm-post-btns + .igdm-post-img { border-radius: 18px 18px 0 0; }
+#workskin .igdm .post > .photo:first-child,
+#workskin .igdm .post > .igdm-post-btns + .photo { border-radius: 18px 18px 0 0; }
 
-#workskin .igdm .igdm-post-img:last-of-type { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
+#workskin .igdm .post > .photo:last-child { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
 
-#workskin .igdm .igdm-post-img img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-#workskin .igdm .igdm-post-img.text {
-  padding: 3em 1em;
-  background: #dbdbdb;
-  color: #737373;
-  font-size: 0.85em;
-  font-style: italic;
-  text-align: center;
-}
-
-#workskin .igdm .igdm-post-caption {
+#workskin .igdm .post > .caption {
   display: block;
   max-height: 2.7em;
   margin: 0.55em 0.9em 0.65em 0.9em;
@@ -5467,7 +5502,7 @@
   line-height: 1.35;
 }
 
-#workskin .igdm .igdm-post-caption b { font-weight: bold; }
+#workskin .igdm .post > .caption b { font-weight: bold; }
 
 /* the round share and save buttons floating beside the card, halfway down */
 #workskin .igdm .igdm-post-btns {
@@ -5479,7 +5514,7 @@
   transform: translateY(-50%);
 }
 
-#workskin .igdm .igdm-post.out .igdm-post-btns,
+#workskin .igdm .post.out .igdm-post-btns,
 #workskin .igdm .link-card.out .igdm-post-btns { left: auto; right: 100%; margin: 0 0.6em 0 0; }
 
 #workskin .igdm .igdm-post-btns .ic {
@@ -5497,14 +5532,14 @@
 #workskin .igdm .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-black.png); }
 
 /* replying to a shared post or reel: the card itself is the faded quote, in place of quote, and its buttons go */
-#workskin .igdm .igdm-post.quoted { opacity: 0.45; }
+#workskin .igdm .post.quoted { opacity: 0.45; }
 
-#workskin .igdm .igdm-post.quoted .igdm-post-btns { display: none; }
+#workskin .igdm .post.quoted .igdm-post-btns { display: none; }
 
 /* a reel: tall, nine wide by sixteen high, with the account on top of the video */
-#workskin .igdm .igdm-post.reel { width: 46%; background: #000000; }
+#workskin .igdm .post.reel { width: 46%; background: #000000; }
 
-#workskin .igdm .igdm-post.reel .igdm-post-by {
+#workskin .igdm .post.reel > .top {
   position: absolute;
   top: 0;
   left: 0;
@@ -5515,26 +5550,28 @@
   color: #ffffff;
 }
 
-#workskin .igdm .igdm-post.reel .igdm-post-img {
+#workskin .igdm .post.reel > .photo {
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   max-height: none;
+  padding: 1em;
   aspect-ratio: 0.562;
   border-radius: 18px;
   background: #000000;
+  color: #a8a8a8;
 }
 
-#workskin .igdm .igdm-post.reel .igdm-post-img.text { padding: 1em; color: #a8a8a8; }
+#workskin .igdm .post.reel > .photo:has(> img) { padding: 0; }
 
-#workskin .igdm .igdm-post.reel .igdm-post-caption + .igdm-post-img,
-#workskin .igdm .igdm-post.reel .igdm-post-img:not(:last-of-type) { border-radius: 18px 18px 0 0; }
+#workskin .igdm .post.reel > .caption + .photo,
+#workskin .igdm .post.reel > .photo:not(:last-child) { border-radius: 18px 18px 0 0; }
 
-#workskin .igdm .igdm-post.reel .igdm-post-caption { color: #f5f5f5; }
+#workskin .igdm .post.reel > .caption { color: #f5f5f5; }
 
 /* the video still fills the height of the card, and anything wider is trimmed off at the sides */
-#workskin .igdm .igdm-post.reel .igdm-post-img img {
+#workskin .igdm .post.reel > .photo img {
   flex: none;
   width: auto;
   max-width: none;
@@ -5542,15 +5579,15 @@
 }
 
 /* the play button in the middle and the reel sign in the bottom corner */
-#workskin .igdm .igdm-post.reel .igdm-post-img::before,
-#workskin .igdm .igdm-post.reel .igdm-post-img::after {
+#workskin .igdm .post.reel > .photo::before,
+#workskin .igdm .post.reel > .photo::after {
   content: "";
   position: absolute;
   background-repeat: no-repeat;
   background-position: center;
 }
 
-#workskin .igdm .igdm-post.reel .igdm-post-img::before {
+#workskin .igdm .post.reel > .photo::before {
   top: 50%;
   left: 50%;
   width: 3.2em;
@@ -5561,7 +5598,7 @@
   opacity: 0.9;
 }
 
-#workskin .igdm .igdm-post.reel .igdm-post-img::after {
+#workskin .igdm .post.reel > .photo::after {
   bottom: 0.8em;
   left: 0.8em;
   width: 1.6em;
@@ -5963,7 +6000,7 @@
   color: #a8a8a8;
 }
 
-#workskin .ig.theme-dark .photo, #workskin .igdm.theme-dark .igdm-post .photo { background: #1c1c1c; color: #a8a8a8; border-bottom-color: #262626; }
+#workskin .ig.theme-dark .photo, #workskin .igdm.theme-dark .post .photo { background: #1c1c1c; color: #a8a8a8; border-bottom-color: #262626; }
 
 #workskin .ig.theme-dark .fake-link { color: #e0f1ff; }
 
@@ -5982,7 +6019,7 @@
 #workskin .ig.theme-dark .ig-person .ig-person-name { color: #a8a8a8; }
 #workskin .ig.theme-dark .ig-person .ig-following { background: #363636; color: #f5f5f5; }
 #workskin .ig.theme-dark .ig-person .ig-following.blue { background: #0095f6; color: #ffffff; }
-#workskin .ig.theme-dark .ig-carousel .ig-carousel-dots, #workskin .igdm.theme-dark .igdm-post .ig-carousel .ig-carousel-dots { color: #555555; }
+#workskin .ig.theme-dark .ig-carousel .ig-carousel-dots, #workskin .igdm.theme-dark .post .ig-carousel .ig-carousel-dots { color: #555555; }
 
 #workskin .ig-feed.theme-dark .ig-stories { border-bottom-color: #262626; }
 
@@ -6023,10 +6060,12 @@
 #workskin .igdm.theme-dark .quote.me { background: #3b2a66; color: #c9b5f2; }
 #workskin .igdm.theme-dark .quote::before { background: #363636; }
 #workskin .igdm.theme-dark .photo,
-  #workskin .igdm.theme-dark .igdm-post { background: #262626; color: #f5f5f5; }
+  #workskin .igdm.theme-dark .post { background: #262626; color: #f5f5f5; }
 #workskin .igdm.theme-dark .photo .img-desc { color: #a8a8a8; }
-#workskin .igdm.theme-dark .igdm-post-img.text { background: #363636; color: #a8a8a8; }
-#workskin .igdm.theme-dark .igdm-post.reel { background: #000000; }
+#workskin .igdm.theme-dark .post > .photo { background: #363636; color: #a8a8a8; }
+#workskin .igdm.theme-dark .post > .photo:has(> img) { background: #000000; }
+#workskin .igdm.theme-dark .post.reel,
+#workskin .igdm.theme-dark .post.reel > .photo { background: #000000; }
 #workskin .igdm.theme-dark .igdm-post-btns .ic { background-color: #262626; }
 #workskin .igdm.theme-dark .link-card { background: #262626; color: #f5f5f5; }
 #workskin .igdm.theme-dark .link-img.text { background: #363636; color: #a8a8a8; }

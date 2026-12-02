@@ -404,8 +404,8 @@
 #workskin .wa .msg.gallery .photos.one + .time .ic.ic-delivered,
 #workskin .wa .msg.gallery .photos.one + .time .ic.ic-read { background-image: url(https://images.squidge.org/images/2026/11/20/double-tick-white.png); }
 
-/* text under a picture, a gallery or a link card: <p class="wa-caption">...</p>, after the photos or the card and before the time */
-#workskin .wa .wa-caption {
+/* text under a picture, a gallery or a link card: <p class="caption">...</p>, after the photos or the card and before the time */
+#workskin .wa .caption {
   display: block;
   padding: 0.3em 0.35em 0 0.35em;
 }
