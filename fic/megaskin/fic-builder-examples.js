@@ -271,7 +271,7 @@ window.FB_EXAMPLES = [
           { url: "https://picsum.photos/id/429/600/600.jpg", alt: "A white bowl full of raspberries" },
           { url: "https://picsum.photos/id/488/600/600.jpg", alt: "A collection of uncooked vegetables in a roasting pan" },
           { url: "https://picsum.photos/id/1080/600/600.jpg", alt: "A close-up of several boxes full of ripe strawberries" }],
-        tags: [["Ilya", "none", false, false, true, "Ilya Rozanov"], ["Yuna", "following", false, false, false, "Yuna Hollander"], ["Kip Grady", "follow", false, true]],
+        tags: [["Ilya", "none", false, false, true, "Ilya Rozanov"], ["Yuna", "following", false, false, true, "Yuna Hollander"], ["Kip Grady", "follow", false, true]],
         likes: "18.6K", likesLine: "none", cmCount: "402", comments: "ilya.r: I ate the strawberries. sorry" }],
       ["Scott", "opening day. thank you all for coming", { time: "2 hours ago", verified: true, under: "New York, New York",
         photos: [{ desc: "A photo of a smoothie stand with a queue round the block" }], likes: "1,207", liked: true, saved: true, likesLine: "none", cmCount: "40" }],
@@ -316,7 +316,7 @@ window.FB_EXAMPLES = [
       ["Rose", "the lasagne is still here if anyone wants it"],
       ["Rose", "and the garlic bread. I made too much", { waReacts: "😂", faces: ["Shane", "Hayden"] }],
       ["Shane", "on my way"],
-      ["Rose", "bring a tupperware", { reply: 2, replyLine: "RoseLandry replied to shane.h" }],
+      ["Rose", "bring a tupperware", { reply: 2 }],
       ["Hayden", "save me some"],
       ["Ilya", "I already ate half of it", { status: "Seen by 3", waReacts: "💀❤️", waCount: "3" }],
       ["typing", "", { by: "Rose" }]
