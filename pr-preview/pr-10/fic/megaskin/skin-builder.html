@@ -192,6 +192,7 @@ Tutorial([
 
   function setAll(on) {
     PARTS.forEach(function (p) { $("app-" + p.id).checked = on; });
+    needs();
     build();
   }
 
@@ -209,6 +210,19 @@ Tutorial([
     a.download = "megaskin.css";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  // tick what the ticked apps need, and lock it so it can't be unticked while they're on
+  function needs() {
+    PARTS.forEach(function (p) { var b = $("app-" + p.id); if (b) { b.disabled = false; b.parentNode.title = ""; } });
+    PARTS.forEach(function (p) {
+      var b = $("app-" + p.id);
+      if (!b || !b.checked || !p.needs) return;
+      var n = $("app-" + p.needs.id);
+      n.checked = true;
+      n.disabled = true;
+      n.parentNode.title = p.label + " needs this one, so it stays in.";
+    });
   }
 
   $("all").onclick = function () { setAll(true); };
@@ -240,7 +254,13 @@ Tutorial([
     $("apps").innerHTML = PARTS.map(function (p) {
       return '<label><input type="checkbox" id="app-' + p.id + '" checked> ' + p.label.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</label>";
     }).join("");
-    PARTS.forEach(function (p) { $("app-" + p.id).addEventListener("change", build); });
+    // a module that says "needs the X module" on its title line ticks X too, and X stays ticked while it's on
+    PARTS.forEach(function (p) {
+      var m = p.css.slice(0, 600).match(/needs the (.+?) module/);
+      p.needs = !m ? null : PARTS.filter(function (q) { return q.label === m[1] || q.label.indexOf(m[1] + " (") === 0; })[0] || null;
+    });
+    PARTS.forEach(function (p) { $("app-" + p.id).addEventListener("change", function () { needs(); build(); }); });
+    needs();
     build();
   }, function () {
     $("apps").innerHTML = '<p class="warn">The skin didn\'t load. Try the page again in a minute.</p>';

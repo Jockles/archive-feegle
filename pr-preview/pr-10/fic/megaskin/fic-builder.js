@@ -85,7 +85,7 @@
     b.html = ""; // story text, written in the rich text box
     b.nav = false; b.badge = ""; // Twitter/X DMs: the row of app buttons at the bottom
     b.era = ""; b.app = type === "twfeed" ? "app" : ""; b.tabs = ""; // Twitter/X: the 2020 look, and the X app screen around a timeline
-    b.top = "new"; b.myStory = true; b.stories = ""; // Instagram feed: the top bar and the Stories row
+    b.top = "new"; b.igStories = true; b.myStory = true; b.stories = ""; // Instagram feed: the top bar and the Stories row (on unless unticked)
     // Instagram DMs: pictures in the header (and who's in them), the blue tick, and the app screen around it
     if (type === "igdm") { b.headPic = true; b.faces = []; b.tick = false; b.bar = "none"; }
     // Discord: the kind of channel (# or a locked #, or @ for a DM), its description, and who's typing at the bottom
@@ -154,7 +154,7 @@
   function starter() { loadExample(0); S.blocks.forEach(function (b) { if (b.type !== "text" && b.type !== "raw" && !b.theme) b.theme = "theme-dark"; }); }
   // a timeline saved before timelines always had the app screen becomes single tweets
   // work saved before: a timeline with no app screen is single tweets now, and the auto theme is gone (light)
-  function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; }
+  function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; if (b.type === "igfeed" && b.igStories === undefined) b.igStories = true; }
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function load() {
@@ -1088,8 +1088,7 @@
       if (t(m.reposts) || collabsOf(m).length || m.song) return true;
       return era === "igc12" && ((m.photos || []).length > 1 || m.story || m.follow || m.likesLine === "faces" || !m.noStats && (m.noShare === false || m.noSave === false) || m.saved);
     }).length;
-    var st = era === "igc12" && b.type === "igfeed" && (t(b.stories) || b.myStory);
-    return n ? n + (n === 1 ? " post has things" : " posts have things") : st ? "The feed has Stories" : "";
+    return n ? n + (n === 1 ? " post has things" : " posts have things") : "";
   }
   var OLD_LIKES = false; // the "312 likes" line, kept for an older Instagram look
   function igPostHTML(b, m) {
@@ -1188,7 +1187,7 @@
     var ico = ic === "inbox" ? '<span class="icon ic ic-inbox">&#128229;</span>' : ic === "refresh" ? '<span class="icon ic ic-refresh">&#8635;</span>' : '<span class="icon ic ic-heart">&#9825;</span>';
     if (b.top !== "none") L.push('<p class="header">' + (era && b.igAppIcon ? '<span class="app-icon"></span>' : "") + '<span class="add">+</span><span class="logo' + (b.igScript ? " script" : "") + '">Instagram</span>' + ico +
       (b.top === "new" ? '<span class="badge"><span class="hide"> (new)</span></span>' : "") + "</p>");
-    L = L.concat(igStories(b), posts, ["</div>"]);
+    L = L.concat(b.igStories && era !== "igc12" ? igStories(b) : [], posts, ["</div>"]); // 2012-16 had no Stories row
     if (era && b.igNav) L = L.concat(igcNav(b));
     return L.concat(["</div>"]).join("\n");
   }
@@ -1828,6 +1827,7 @@
     "blocks.N.label:story": "A name for this bit of the story, just for you, like 'Opening scene'. It shows when the box is folded up, and it isn't in the HTML.",
     "blocks.N.pov:ig": "Whose phone it is. Their picture goes first in the Stories row, as 'Your story'.",
     "blocks.N.top:ig": "The top bar: the +, the Instagram logo and the heart. 'With the red dot' adds the little dot that means there's something new.",
+    "blocks.N.igStories:ig": "The row of story circles under the top bar. It's on to start with. It takes up room, so untick it if the story doesn't need it.",
     "blocks.N.myStory:ig": "Puts the phone owner's own circle first in the Stories row, with a grey ring and a little +.",
     "blocks.N.stories:ig": "One circle per line, in order. Type a name from the cast to use their picture and username, or any username for a grey circle. Add '(close)' after a name for the green Close Friends ring, or '(seen)' for no ring.",
     "blocks.N.scroll:ig": "Once it's taller than a phone screen it scrolls. 'Show it all' makes it as long as it needs to be.",
@@ -2851,7 +2851,8 @@
             (b.igNav ? "<div>" + field(P + ".igTab", "Page you're on", { type: "select", options: igcTabs(b).map(function (x, k) { return [String(k), x[2]]; }) }) + "</div>" +
               (era === "igc16" ? "<div>" + field(P + ".igAdd", "+ in place of the camera", { type: "check" }) + "</div>" : "<div>" + field(P + ".igSearch", "Search in place of Explore (2015)", { type: "check", re: true }) + "</div>") : "") + "</div>");
         }
-        if (era !== "igc12") {
+        if (era !== "igc12") h.push(field(P + ".igStories", "Stories row", { type: "check", re: true })); // 2012-16 had no Stories row
+        if (era !== "igc12" && b.igStories) {
           h.push(field(P + ".myStory", "Their own story first", { type: "check" }));
           h.push(field(P + ".stories", "Stories, one name per line", { type: "area", rows: 2, ph: "Rose (close)\nShane\nscott.h (seen)" }));
         }
@@ -4443,9 +4444,10 @@
       b.igAdd = !!ks[1].querySelector(".ic-add"); b.igSearch = igEra(b) === "igc12" && !!ks[1].querySelector(".ic-search");
     } else if (ks.length !== 1) no();
     ks = kids(ks[0]);
-    b.top = "none"; b.myStory = false;
+    b.top = "none"; b.myStory = false; b.igStories = false;
     if (is(ks[0], "p.header")) { var hd = ks.shift(); var lg = hd.querySelector(".logo"); b.igScript = !!lg && lg.classList.contains("script"); b.igAppIcon = !!hd.querySelector(":scope > span.app-icon"); if (b.igAppIcon && (!igEra(b) || hd.firstElementChild.className !== "app-icon" || hd.firstElementChild.childNodes.length)) no(); b.top = hd.querySelector(".badge") ? "new" : "plain"; b.igIcon = hd.querySelector(".ic-inbox") ? "inbox" : hd.querySelector(".ic-refresh") ? "refresh" : "heart"; }
     if (is(ks[0], "div.ig-stories")) {
+      b.igStories = true;
       b.stories = Array.prototype.map.call(ks.shift().querySelectorAll("p.ig-story"), function (p) {
         var pc = p.querySelector(".avatar"), sn = p.querySelector(".ig-story-name"); if (!pc || !sn) no();
         if (p.classList.contains("me")) { b.myStory = true; b.pov = byCircle(pc).id; return ""; }
@@ -5114,7 +5116,7 @@
   }
   // each kind's own settings (the line under the name, the message box, the app screen...) are kept aside,
   // so switching back gets them again
-  var SWITCH_OWN = ["sub", "bar", "app", "header", "headPic", "faces", "tick", "chan", "typers", "nav", "badge", "tabs", "top", "myStory", "stories", "era", "povCls"];
+  var SWITCH_OWN = ["sub", "bar", "app", "header", "headPic", "faces", "tick", "chan", "typers", "nav", "badge", "tabs", "top", "igStories", "myStory", "stories", "era", "povCls"];
   function switchBlock(b, to) {
     var from = b.type, kept = b.kept || (b.kept = {}), fresh = newBlock(to);
     kept[from] = {};

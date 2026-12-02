@@ -358,7 +358,7 @@
 
 <h3>2016 to 2020</h3>
 
-<p>Instagram in 2018: white again, with a camera and a paper plane in the top bar, Stories, three dots for the menu, and no counts beside the buttons. Here's a feed, with the full HTML under it, and the rest of this half takes it apart.</p>
+<p>Instagram in 2018: white again, with the inbox in the top bar, Stories, three dots for the menu, and no counts beside the buttons. Here's a feed, with the full HTML under it, and the rest of this half takes it apart.</p>
 
 <h4>A 2016-20 Feed</h4>
 
@@ -588,7 +588,7 @@
 
 <h5>Header</h5>
 
-<p>The top bar is the same <code>header</code> line as the Instagram feed: a white bar with a thin line under it, the logo in the middle and the paper plane for messages on the right. Use the same <code>ic-inbox</code> button as the 2012-16 bar, and it shows the paper plane here. Keep the + in the code, because it keeps the logo in the middle, but it doesn't show. The red dot still works, so leave out the <code>badge</code> span if there's nothing new:</p>
+<p>The top bar is the same <code>header</code> line as the Instagram feed: a white bar with a thin line under it, the logo in the middle and the inbox on the right, in <code>ic-inbox</code>, the same as the 2012-16 bar. Keep the + in the code, because it keeps the logo in the middle, but it doesn't show. The red dot still works, so leave out the <code>badge</code> span if there's nothing new:</p>
 
 <pre><code>&lt;p class="header"&gt;
   &lt;span class="add"&gt;+&lt;/span&gt;
@@ -602,7 +602,7 @@
 <details>
 <summary>Options: the camera in the corner</summary>
 
-<p>For most of these years, the top bar had a camera in the top left corner, for posting to your story. To show it, put an empty <code>app-icon</code> span first in the <code>header</code>, before the +. It's black, or white in the dark theme, and the logo stays in the middle:</p>
+<p>For most of these years, the top bar had a camera in the top left corner, for taking a photo. To show it, put an empty <code>app-icon</code> span first in the <code>header</code>, before the +. It's black, or white in the dark theme, and the logo stays in the middle:</p>
 
 <pre><code>&lt;p class="header"&gt;
   &lt;span class="app-icon"&gt;&lt;/span&gt;
@@ -612,7 +612,7 @@
 
 </details>
 
-<p>The Stories row is the same as now (see <a href="instagram.html#heading">The Stories Row</a>):</p>
+<p>The Stories row is the same as now, and optional too: leave out the whole <code>ig-stories</code> box to save room (see <a href="instagram.html#heading">The Stories Row</a>):</p>
 
 <pre><code>&lt;div class="ig-stories"&gt;
   &lt;p class="ig-story me"&gt;
