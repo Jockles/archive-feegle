@@ -1162,13 +1162,34 @@
     });
     return L.length ? ['<div class="ig-stories">'].concat(L, ["</div>"]) : [];
   }
+  // the old looks' buttons along the bottom: one tab each, "on" for the page you're on
+  var IGC_TABS = {
+    igc12: [["home", 8962, "Home"], ["explore", 10022, "Explore"], ["camera", 128247, "Camera"], ["news", 128172, "News"], ["me", 9786, "Profile"]],
+    igc16: [["home", 8962, "Home"], ["search", 128269, "Search"], ["camera", 128247, "Camera"], ["heart", 9825, "Activity"], ["me", 9786, "Profile"]]
+  };
+  function igcTabs(b) {
+    var tabs = IGC_TABS[igEra(b)].slice();
+    if (igEra(b) === "igc16" && b.igAdd) tabs[2] = ["add", 43, "New post"];
+    return tabs;
+  }
+  function igcNav(b) {
+    var on = +b.igTab || 0;
+    return ['<p class="nav">'].concat(igcTabs(b).map(function (x, k) {
+      return '  <span class="tab' + (k === on ? " on" : "") + '"><span class="ic ic-' + x[0] + '">&#' + x[1] + ';</span><span class="hide"> ' + x[2] + "</span></span>";
+    }), ["</p>"]);
+  }
   function igFeedHTML(b) {
     var posts = b.msgs.map(function (m) { return igPostHTML(b, m).join("\n"); }).filter(Boolean);
     if (b.type === "igone") return posts.join("\n\n");
     var L = ['<div class="ig-feed' + igCls(b) + ' app' + igTheme(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '<div class="app-screen">'];
-    if (b.top !== "none") L.push('<p class="header"><span class="add">+</span><span class="logo">Instagram</span><span class="icon ic ic-heart">&#9825;</span>' +
+    // the button on the right: the old looks had the inbox (and before 2014 a refresh arrow)
+    var era = igEra(b), ic = era ? b.igIcon || "inbox" : "heart";
+    var ico = ic === "inbox" ? '<span class="icon ic ic-inbox">&#128229;</span>' : ic === "refresh" ? '<span class="icon ic ic-refresh">&#8635;</span>' : '<span class="icon ic ic-heart">&#9825;</span>';
+    if (b.top !== "none") L.push('<p class="header"><span class="add">+</span><span class="logo">Instagram</span>' + ico +
       (b.top === "new" ? '<span class="badge"><span class="hide"> (new)</span></span>' : "") + "</p>");
-    return L.concat(igStories(b), posts, ["</div>", "</div>"]).join("\n");
+    L = L.concat(igStories(b), posts, ["</div>"]);
+    if (era && b.igNav) L = L.concat(igcNav(b));
+    return L.concat(["</div>"]).join("\n");
   }
 
   // ---------- Instagram DMs ----------
@@ -1596,7 +1617,7 @@
     var L = ['<div class="twc' + yr + "-feed app" + (yr === "16" ? themeCls(b) : "") + (b.scroll ? " " + b.scroll : "") + '">', '  <div class="app-screen">'];
     if (b.header !== "none") {
       var back = '<span class="icon ic ic-back">&#8592;</span>';
-      L.push("    " + (yr === "12" ? '<p class="header">' + (thread ? back : '<span class="icon ic ic-tw-me">&#9786;</span>') + '<span class="twc-title">' + title + '</span><span class="icon ic ic-tw-search">&#128269;</span><span class="icon ic ic-tw-compose">&#9998;</span></p>' :
+      L.push("    " + (yr === "12" ? '<p class="header">' + (thread ? back : '<span class="icon ic ic-tw-me">&#9786;</span>') + '<span class="twc-title' + (b.twcBird ? " bird" : "") + '">' + title + '</span><span class="icon ic ic-tw-search">&#128269;</span><span class="icon ic ic-tw-compose">&#9998;</span></p>' :
         '<p class="header">' + (thread ? back : me ? circle("tw-me", me) : "") + '<span class="twc-title">' + title + "</span></p>"));
     }
     b.msgs.forEach(function (m) {
@@ -2343,6 +2364,7 @@
     if (b.type !== "twone") {
       h.push('<div class="fb-grid"><div>' + field(P + ".header", "Top bar", { type: "select", re: true, options: [["simple", "Shown"], ["none", "None"]] }) + "</div>" +
         (b.header !== "none" ? "<div>" + field(P + ".title", "Its title", { ph: b.type === "twthread" ? "Tweet" : "Home" }) + "</div>" : "") +
+        (yr === "12" && b.header !== "none" ? "<div>" + field(P + ".twcBird", "The bird in place of the title", { type: "check" }) + "</div>" : "") +
         "<div>" + field(P + ".twcNav", "Buttons along the bottom", { type: "check" }) + "</div>" +
         (yr === "16" ? "<div>" + field(P + ".badge", "Blue number on notifications", { ph: "3" }) + "</div>" : "") + "</div>");
       if (b.twcNav === undefined) b.twcNav = true;
@@ -2819,7 +2841,13 @@
         field(P + ".scroll", feed ? "Long feeds" : "Long posts", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>");
       if (feed) {
         h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it?", { type: "select", options: castOptions() }) + "</div><div>" +
-          field(P + ".top", "Top bar", { type: "select", options: [["new", "With the red dot"], ["plain", "No red dot"], ["none", "None"]] }) + "</div></div>");
+          field(P + ".top", "Top bar", { type: "select", options: [["new", "With the red dot"], ["plain", "No red dot"], ["none", "None"]] }) + "</div>" +
+          (era && b.top !== "none" ? "<div>" + field(P + ".igIcon", "Button on the right", { type: "select", options: [["", "Inbox"], ["heart", "Heart"]].concat(era === "igc12" ? [["refresh", "Refresh arrow (2012-13)"]] : []) }) + "</div>" : "") + "</div>");
+        if (era) {
+          h.push('<div class="fb-grid"><div>' + field(P + ".igNav", "Buttons along the bottom", { type: "check", re: true }) + "</div>" +
+            (b.igNav ? "<div>" + field(P + ".igTab", "Page you're on", { type: "select", options: igcTabs(b).map(function (x, k) { return [String(k), x[2]]; }) }) + "</div>" +
+              (era === "igc16" ? "<div>" + field(P + ".igAdd", "+ in place of the camera", { type: "check" }) + "</div>" : "") : "") + "</div>");
+        }
         if (era !== "igc12") {
           h.push(field(P + ".myStory", "Their own story first", { type: "check" }));
           h.push(field(P + ".stories", "Stories, one name per line", { type: "area", rows: 2, ph: "Rose (close)\nShane\nscott.h (seen)" }));
@@ -4215,6 +4243,7 @@
       if (thread) b.type = "twthread";
       else if (yr === "16") { var ms = slugIn(hd); if (ms) b.pov = personBySlug(ms).id; else { var hit = S.cast.filter(function (c) { return hk[0] && canon(circle("tw-me", c)) === canon(hk[0].outerHTML); })[0]; if (hit) b.pov = hit.id; } }
       var def = thread ? "Tweet" : "Home"; b.title = ti.textContent === def ? "" : ti.textContent;
+      b.twcBird = ti.classList.contains("bird");
     }
     b.bar = "none";
     inner.forEach(function (d) {
@@ -4403,10 +4432,16 @@
     if (els.length !== 1) no();
     settings(b, els[0], "ig-feed", function (c) { return c === "app" || /^igc1[26]$/.test(c) && (b.era = c); });
     if (b.era === "igc12" && b.theme) no();
-    var ks = kids(els[0]); if (ks.length !== 1 || !is(ks[0], "div.app-screen")) no();
+    var ks = kids(els[0]); if (!is(ks[0], "div.app-screen")) no();
+    // the old looks' buttons along the bottom
+    b.igNav = false;
+    if (ks.length === 2 && igEra(b) && is(ks[1], "p.nav")) {
+      var tb = kids(ks[1]); b.igNav = true; b.igTab = Math.max(0, tb.findIndex(function (x) { return x.classList.contains("on"); }));
+      b.igAdd = !!ks[1].querySelector(".ic-add");
+    } else if (ks.length !== 1) no();
     ks = kids(ks[0]);
     b.top = "none"; b.myStory = false;
-    if (is(ks[0], "p.header")) b.top = ks.shift().querySelector(".badge") ? "new" : "plain";
+    if (is(ks[0], "p.header")) { var hd = ks.shift(); b.top = hd.querySelector(".badge") ? "new" : "plain"; b.igIcon = hd.querySelector(".ic-inbox") ? "inbox" : hd.querySelector(".ic-refresh") ? "refresh" : "heart"; }
     if (is(ks[0], "div.ig-stories")) {
       b.stories = Array.prototype.map.call(ks.shift().querySelectorAll("p.ig-story"), function (p) {
         var pc = p.querySelector(".avatar"), sn = p.querySelector(".ig-story-name"); if (!pc || !sn) no();
@@ -4426,7 +4461,7 @@
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
   // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
-  var SPLIT_SAFE = ["+p.call-bar", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["+p.call-bar", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
