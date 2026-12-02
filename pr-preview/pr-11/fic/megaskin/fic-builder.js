@@ -2473,9 +2473,11 @@
       field(P + ".scroll", feed ? "Long dashboards" : "Long posts", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>");
     if (feed) {
       if (b.tbTabs === undefined) b.tbTabs = true; if (b.tbNav === undefined) b.tbNav = true;
-      h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".top", "Top bar", { type: "select", options: [["plain", "Shown"], ["none", "None"]] }) + "</div><div>" +
-        field(P + ".tbTabs", "Tabs", { type: "check", re: true }) + (b.tbTabs ? field(P + ".tbTab", "Tab you're on", { type: "select", options: TB_TABS.map(function (x, k) { return [String(k), x]; }) }) : "") + "</div><div>" +
-        field(P + ".tbNav", "Buttons along the bottom", { type: "check", re: true }) + (b.tbNav ? field(P + ".tbNavOn", "Page you're on", { type: "select", options: [["0", "Home"], ["1", "Search"], ["2", "Communities"], ["3", "Activity"], ["4", "Profile"]] }) : "") + "</div></div>");
+      h.push(grp(b, P, "grpTop", "Top bar", '<div class="fb-grid"><div>' + field(P + ".top", "Top bar", { type: "select", options: [["plain", "Shown"], ["none", "None"]] }) + "</div><div>" +
+        field(P + ".tbTabs", "Tabs", { type: "check", re: true }) + (b.tbTabs ? field(P + ".tbTab", "Tab you're on", { type: "select", options: TB_TABS.map(function (x, k) { return [String(k), x]; }) }) : "") + "</div></div>",
+        b.top === "none" || !b.tbTabs || +b.tbTab));
+      h.push(grp(b, P, "grpNav", "Buttons along the bottom", field(P + ".tbNav", "Buttons along the bottom", { type: "check", re: true }) + (b.tbNav ? field(P + ".tbNavOn", "Page you're on", { type: "select", options: [["0", "Home"], ["1", "Search"], ["2", "Communities"], ["3", "Activity"], ["4", "Profile"]] }) : ""),
+        !b.tbNav || +b.tbNavOn));
     }
     return h.join("");
   }
@@ -2626,12 +2628,13 @@
     var P = "blocks." + i, yr = twcYear(b), h = [];
     if (yr === "12") h.push('<p class="hint">Twitter had no night mode in these years, so this is always light.</p>');
     if (b.type !== "twone") {
-      h.push('<div class="fb-grid"><div>' + field(P + ".header", "Top bar", { type: "select", re: true, options: [["simple", "Shown"], ["none", "None"]] }) + "</div>" +
-        (b.header !== "none" ? "<div>" + field(P + ".title", "Its title", { ph: b.type === "twthread" ? "Tweet" : "Home" }) + "</div>" : "") +
-        (yr === "12" && b.header !== "none" ? "<div>" + field(P + ".twcBird", "The bird in place of the title", { type: "check" }) + "</div>" : "") +
-        "<div>" + field(P + ".twcNav", "Buttons along the bottom", { type: "check" }) + "</div>" +
-        (yr === "16" ? "<div>" + field(P + ".badge", "Blue number on notifications", { ph: "3" }) + "</div>" : "") + "</div>");
       if (b.twcNav === undefined) b.twcNav = true;
+      h.push(grp(b, P, "grpTop", "Top bar", '<div class="fb-grid"><div>' + field(P + ".header", "Top bar", { type: "select", re: true, options: [["simple", "Shown"], ["none", "None"]] }) + "</div>" +
+        (b.header !== "none" ? "<div>" + field(P + ".title", "Its title", { ph: b.type === "twthread" ? "Tweet" : "Home" }) + "</div>" : "") +
+        (yr === "12" && b.header !== "none" ? "<div>" + field(P + ".twcBird", "The bird in place of the title", { type: "check" }) + "</div>" : "") + "</div>",
+        b.header === "none" || t(b.title) || b.twcBird));
+      h.push(grp(b, P, "grpNav", "Buttons along the bottom", '<div class="fb-grid"><div>' + field(P + ".twcNav", "Buttons along the bottom", { type: "check" }) + "</div>" +
+        (yr === "16" ? "<div>" + field(P + ".badge", "Blue number on notifications", { ph: "3" }) + "</div>" : "") + "</div>", !b.twcNav || t(b.badge)));
     }
     if (b.msgs.some(function (m) { return m.big; })) h.push('<div class="fb-grid"><div>' + field(P + ".bar", "Reply box under the opened tweet", { type: "select", re: true, options: [["empty", "Shown"], ["none", "None"]] }) + "</div>" +
       (b.bar !== "none" ? "<div>" + field(P + ".barText", "", { ph: yr === "12" ? "Reply to (their name)" : "Tweet your reply" }) + "</div>" : "") + "</div>");
@@ -2697,6 +2700,12 @@
   // the settings for a chat: iMessage and WhatsApp
   // a chat's settings, in the order the chat shows them: the whole chat first, then the header, then the background.
   // The messages come next, and the bottom of the screen (chatFooter) goes after them.
+  // a group of less-used settings, folded up unless the block already uses one of them (or it was opened before)
+  function grp(b, P, key, title, body, used) {
+    if (!body) return "";
+    var open = b[key] !== undefined ? b[key] : !!used;
+    return '<details class="fb-group"' + (open ? " open" : "") + ' data-open="' + P + "." + key + '"><summary>' + title + "</summary>" + body + "</details>";
+  }
   function chatSettings(b, i) {
     var P = "blocks." + i, h = [], wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm";
     h.push("<details" + (b.open ? " open" : "") + ' data-open="' + P + '.open"><summary>Chat settings</summary>');
@@ -2712,34 +2721,34 @@
     h.push("<div>" + field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div>");
     h.push("<div>" + field(P + ".scroll", "Long chats", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div>");
     h.push("</div>");
-    h.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
-    // the header: folded up by default, as it's long
-    h.push('<details class="fb-acct"' + (b.headOpen ? " open" : "") + ' data-open="' + P + '.headOpen"><summary class="hint">Header</summary>');
+    // the header: folded up unless it's been filled in, as it's long
+    var hd = [];
     if (wa || ig) {
-      h.push('<div class="fb-grid">');
-      if (wa) h.push("<div>" + field(P + ".header", "Style", { type: "select", re: true, options: [["simple", "Simple"], ["bar", "With picture and icons"], ["none", "None"]] }) + "</div>");
-      if (ig) h.push("<div>" + field(P + ".app", "App screen", { type: "check" }) + field(P + ".headPic", "Pictures in the header", { type: "check", re: true }) + "</div>");
-      h.push("</div>");
+      hd.push('<div class="fb-grid">');
+      if (wa) hd.push("<div>" + field(P + ".header", "Style", { type: "select", re: true, options: [["simple", "Simple"], ["bar", "With picture and icons"], ["none", "None"]] }) + "</div>");
+      if (ig) hd.push("<div>" + field(P + ".app", "App screen", { type: "check" }) + field(P + ".headPic", "Pictures in the header", { type: "check", re: true }) + "</div>");
+      hd.push("</div>");
     }
     if (!wa || b.header !== "none") {
-      h.push('<div class="fb-grid">');
-      h.push("<div>" + field(P + ".title", "Name at the top", { ph: b.group ? "Group chat name" : ig ? "Their username" : "The other person's name" }) + "</div>");
-      if (!dm) h.push("<div>" + field(P + ".sub", "Smaller line under it", { ph: wa ? "online" : ig ? (b.group ? "2 active 2h ago" : "Active now") : "iMessage" }) + "</div>");
-      h.push("</div>");
-      if (ig) h.push(igdmHeadSettings(b, P));
-      h.push(groupPicSettings(b, P, wa, dm));
+      hd.push('<div class="fb-grid">');
+      hd.push("<div>" + field(P + ".title", "Name at the top", { ph: b.group ? "Group chat name" : ig ? "Their username" : "The other person's name" }) + "</div>");
+      if (!dm) hd.push("<div>" + field(P + ".sub", "Smaller line under it", { ph: wa ? "online" : ig ? (b.group ? "2 active 2h ago" : "Active now") : "iMessage" }) + "</div>");
+      hd.push("</div>");
+      if (ig) hd.push(igdmHeadSettings(b, P));
+      hd.push(groupPicSettings(b, P, wa, dm));
     }
-    h.push("</details>");
+    h.push(grp(b, P, "headOpen", "Header", hd.join(""), t(b.title) || wa && b.header === "bar" || ig && b.app));
     // the body: the background, and pictures by the names in a group
+    var bd = [];
     if (wa || (ig && b.group)) {
-      h.push('<div class="fb-grid">');
-      if (wa) h.push("<div>" + field(P + ".bg", "Background", { type: "select", re: true, options: BACKGROUNDS.map(function (x) { return [x, x ? x.charAt(0).toUpperCase() + x.slice(1) : "Default"]; }).concat([["custom", "Custom picture"]]) }) + "</div>");
-      if (b.group) h.push("<div>" + field(P + ".pics", "Show pictures by names", { type: "check" }) + "</div>");
-      h.push("</div>");
+      bd.push('<div class="fb-grid">');
+      if (wa) bd.push("<div>" + field(P + ".bg", "Background", { type: "select", re: true, options: BACKGROUNDS.map(function (x) { return [x, x ? x.charAt(0).toUpperCase() + x.slice(1) : "Default"]; }).concat([["custom", "Custom picture"]]) }) + "</div>");
+      if (b.group) bd.push("<div>" + field(P + ".pics", "Show pictures by names", { type: "check" }) + "</div>");
+      bd.push("</div>");
     }
-    // short, so it starts open, to show what picking the option added
-    if (wa && b.bg === "custom") h.push('<details class="fb-acct"' + (b.bgOpen !== false ? " open" : "") + ' data-open="' + P + '.bgOpen"><summary class="hint">The background</summary>' +
-      field(P + ".wall", "Picture link", { type: "url", ph: "https://..." }) + "</details>");
+    if (wa && b.bg === "custom") bd.push(field(P + ".wall", "Picture link", { type: "url", ph: "https://..." }));
+    h.push(grp(b, P, "grpBg", wa ? "Background" : "Pictures by names", bd.join(""), b.bg || b.group && b.pics === false));
+    h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }), t(b.altPics)));
     h.push("</details>");
     return h.join("");
   }
@@ -2758,67 +2767,85 @@
   // Discord: the channel at the top, how the chat looks, then (after the messages) the message box and who's typing
   function dcSettings(b, i) {
     var P = "blocks." + i, h = [], dm = dcDm(b), head = b.chan !== "none" && b.chan !== "dm-none" && b.chan !== "group-none";
-    var dmKind = b.type === "dcdm", grp = b.chan === "group" || b.chan === "group-none";
+    var dmKind = b.type === "dcdm", grpDm = b.chan === "group" || b.chan === "group-none";
     h.push("<details" + (b.open ? " open" : "") + ' data-open="' + P + '.open"><summary>Chat settings</summary>');
+    // the essentials: the header, its name, and whose screen it is
     h.push('<div class="fb-grid">');
     h.push("<div>" + field(P + ".chan", "Header", { type: "select", re: true, options: dmKind ?
       [["dm", "Their picture and name"], ["at-symbol", "@ and their name"], ["group", "A group DM"], ["group-none", "A group DM with no header"], ["dm-none", "No header"]] :
       [["hashtag", "# and the channel name"], ["locked", "A locked channel"], ["none", "No header"]] }) + "</div>");
-    if (head) h.push("<div>" + field(P + ".title", grp ? "Group name" : dm ? "Name at the top" : "Channel name", { ph: grp ? "Ilya's Car of Doom" : dm ? "The other person's username" : "general" }) + "</div>");
+    if (head || b.chan === "group-none") h.push("<div>" + field(P + ".title", grpDm ? "Group name" : dm ? "Name at the top" : "Channel name", { ph: grpDm ? "Ilya's Car of Doom" : dm ? "The other person's username" : "general" }) + "</div>");
     h.push("</div>");
-    if (b.chan === "group-none") h.push(field(P + ".title", "Group name", { ph: "Ilya's Car of Doom" }));
-    if (head && !dm && !grp) h.push(field(P + ".sub", "What the channel is for", { ph: "for general conversation (keep it clean!)" }));
+    if (head && !dm && !grpDm) h.push(field(P + ".sub", "What the channel is for", { ph: "for general conversation (keep it clean!)" }));
+    if (dm) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose screen is it?", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
+      field(P + ".dmWith", "Who is the DM with?", { type: "select", re: true, options: [["", "The other person in the chat"]].concat(castOptions()) }) + "</div></div>");
+    h.push('<div class="fb-grid">');
+    h.push("<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>");
+    h.push("<div>" + field(P + ".scroll", "Long chats", { type: "select", options: [["", "Scroll inside the window"], ["no-scroll", "Show it all"]] }) + "</div>");
+    h.push("</div>");
+    // the buttons along the top
     if (head) {
-      h.push('<div class="fb-row">' + field(P + ".dcBack", "Back arrow", { type: "check", re: true }) + "</div>");
-      if (b.dcBack) h.push('<div class="fb-acct">' + field(P + ".dcBadge", "Unread count on the back arrow", { ph: "12" }) + "</div>");
-      h.push('<div class="fb-row">' + field(P + ".dcHeadBtns", dmKind ? "Call and search buttons" : "Search button", { type: "check", re: true }) + "</div>");
-      if (b.dcHeadBtns) h.push('<div class="fb-grid"><div>' + field(P + ".headSet", "Which buttons", { type: "select", options: [["", "Call, video and search"], ["phone search", "Call and search"], ["phone video", "Call and video"], ["search", "Search"]] }) + "</div>" +
+      var tb = [];
+      tb.push('<div class="fb-row">' + field(P + ".dcBack", "Back arrow", { type: "check", re: true }) + "</div>");
+      if (b.dcBack) tb.push('<div class="fb-acct">' + field(P + ".dcBadge", "Unread count on the back arrow", { ph: "12" }) + "</div>");
+      tb.push('<div class="fb-row">' + field(P + ".dcHeadBtns", dmKind ? "Call and search buttons" : "Search button", { type: "check", re: true }) + "</div>");
+      if (b.dcHeadBtns) tb.push('<div class="fb-grid"><div>' + field(P + ".headSet", "Which buttons", { type: "select", options: [["", "Call, video and search"], ["phone search", "Call and search"], ["phone video", "Call and video"], ["search", "Search"]] }) + "</div>" +
         (dmKind || b.dcCall ? "<div>" + field(P + ".dcCall", "Call button", { type: "select", options: [["", "No call"], ["ongoing", "A call going on (green button)"], ["in", "In the call (hang up button)"]] }) + "</div>" : "") + "</div>");
-      if (!grp) h.push(field(P + ".nameColour", dm ? "Their name's colour" : "Name colour", { type: "select", options: [["", "Plain"]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; })) }));
+      if (!dm && !grpDm) tb.push(field(P + ".nameColour", "Name colour", { type: "select", options: [["", "Plain"]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; })) }));
+      h.push(grp(b, P, "grpTop", "Top bar buttons", tb.join(""), b.dcBack || b.dcHeadBtns || b.dcCall || !dm && b.nameColour));
     }
-    if (grp) {
-      // the group's picture: one person's, or two overlapping
+    // a DM: the other person's name colour, game and status
+    if (head && dm) {
+      var pr = [field(P + ".nameColour", "Their name's colour", { type: "select", options: [["", "Plain"]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; })) }),
+        field(P + ".dcGame", "What they're playing, under the name (a game)", { ph: "Scrivener" })];
+      if (b.chan === "dm") pr.push(field(P + ".dcStatus", "Their status", { type: "select", options: [["", "Offline"], ["online", "Online"], ["idle", "Idle"], ["dnd", "Do not disturb"]] }));
+      h.push(grp(b, P, "grpProfile", "Their profile", pr.join(""), b.nameColour || t(b.dcGame) || b.dcStatus));
+    } else if (head && t(b.dcGame)) h.push(field(P + ".dcGame", "What they're playing, under the name (a game)", { ph: "Scrivener" }));
+    // a group DM: its picture, and how many are online
+    if (grpDm) {
       if (!b.groupPics) b.groupPics = [];
-      h.push(field(P + ".online", "How many are online (under the name)", { ph: "1 Online" }) + '<p class="hint">The group\'s picture (one person, or two overlapping):' + help(P + ".groupPics") + "</p>" + b.groupPics.map(function (id, k) {
+      h.push(grp(b, P, "grpPic", "Group picture", field(P + ".online", "How many are online (under the name)", { ph: "1 Online" }) + '<p class="hint">The group\'s picture (one person, or two overlapping):' + help(P + ".groupPics") + "</p>" + b.groupPics.map(function (id, k) {
         return '<div class="fb-row">' + field(P + ".groupPics." + k, "", { type: "select", options: castOptions() }) + btn("gpic-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
-      }).join("") + (b.groupPics.length < 2 ? btn("gpic-add:" + i, "+ A picture") : ""));
-      h.push(field(P + ".dcStart", "The start of the group (its picture, name and buttons)", { type: "check", re: true }));
-      if (b.dcStart) h.push('<div class="fb-acct">' + field(P + ".startText", "Welcome line", { ph: "Welcome to your new group message! Invite friends whenever you're ready" }) +
+      }).join("") + (b.groupPics.length < 2 ? btn("gpic-add:" + i, "+ A picture") : ""), t(b.online) || b.groupPics.length));
+    }
+    if (head && (dmKind || t(b.callVideo))) h.push(grp(b, P, "grpVideo", "Video call", field(P + ".callVideo", "A video call (their video, over the top right)", { type: "url", ph: "Picture link" }) +
+      field(P + ".callVideoAlt", "", { ph: "Describe the picture" }), t(b.callVideo)));
+    // the very start of a DM or group
+    var st = [];
+    if (grpDm) {
+      st.push(field(P + ".dcStart", "The start of the group (its picture, name and buttons)", { type: "check", re: true }));
+      if (b.dcStart) st.push('<div class="fb-acct">' + field(P + ".startText", "Welcome line", { ph: "Welcome to your new group message! Invite friends whenever you're ready" }) +
         '<p class="hint">Big buttons:' + help(P + ".startOpts") + "</p>" + dcGroupOpts(b).map(function (o, k) {
           var O = P + ".startOpts." + k;
           return '<div class="fb-row">' + field(O + ".icon", "", { type: "select", options: [["members", "Members icon"], ["link", "Link icon"]] }) + field(O + ".text", "", { ph: "Add Members" }) +
             field(O + ".bottom", "", { ph: "A grey line under it" }) + btn("gopt-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
         }).join("") + btn("gopt-add:" + i, "+ A button") + "</div>");
     }
-    if (head && (dmKind || t(b.dcGame))) h.push(field(P + ".dcGame", "What they're playing, under the name (a game)", { ph: "Scrivener" }));
-    if (head && (dmKind || t(b.callVideo))) h.push(field(P + ".callVideo", "A video call (their video, over the top right)", { type: "url", ph: "Picture link" }) +
-      field(P + ".callVideoAlt", "", { ph: "Describe the picture" }));
-    if (b.chan === "dm") h.push(field(P + ".dcStatus", "Their status", { type: "select", options: [["", "Offline"], ["online", "Online"], ["idle", "Idle"], ["dnd", "Do not disturb"]] }));
-    if (dm) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose screen is it?", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
-      field(P + ".dmWith", "Who is the DM with?", { type: "select", re: true, options: [["", "The other person in the chat"]].concat(castOptions()) }) + "</div></div>");
-    if (dm) h.push(field(P + ".dcStart", "The start of the DM (their picture, name and mutual servers)", { type: "check", re: true }));
-    if (dm && b.dcStart) {
-      var sc = dcWith(b);
-      h.push('<div class="fb-acct"><div class="fb-grid"><div>' + field(P + ".startHandle", "Their username", { ph: sc ? dcStartHandle(Object.assign({}, b, { startHandle: "" }), sc) : "" }) + "</div><div>" +
-        field(P + ".startServers", "Mutual servers", { ph: "3 Mutual Servers" }) + "</div></div>" +
-        '<p class="hint">The servers\' little pictures:' + help(P + ".startFaceList") + "</p>" + dcFaces(b).map(function (f, k) {
-          var F = P + ".startFaceList." + k;
-          return '<div class="fb-row">' + field(F + ".emoji", "", { ph: "🏒", cls: "fb-emoji" }) + field(F + ".pic", "", { type: "url", ph: "Or a picture link" }) +
-            field(F + ".alt", "", { ph: "Describe the picture" }) + btn("dcface-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
-        }).join("") + btn("dcface-add:" + i, "+ A server picture") +
-        '<p class="hint">Buttons:' + help(P + ".startBtnList") + "</p>" + dcBtns(b).map(function (x, k) {
-          return '<div class="fb-row">' + field(P + ".startBtnList." + k + ".text", "", { ph: "Add Friend" }) +
-            field(P + ".startBtnList." + k + ".colour", "", { type: "select", options: [["", "Grey"], ["blue", "Blue"], ["red", "Red"]] }) + btn("dcbtn-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
-        }).join("") + btn("dcbtn-add:" + i, "+ A button") + "</div>");
+    if (dm) {
+      st.push(field(P + ".dcStart", "The start of the DM (their picture, name and mutual servers)", { type: "check", re: true }));
+      if (b.dcStart) {
+        var sc = dcWith(b);
+        st.push('<div class="fb-acct"><div class="fb-grid"><div>' + field(P + ".startHandle", "Their username", { ph: sc ? dcStartHandle(Object.assign({}, b, { startHandle: "" }), sc) : "" }) + "</div><div>" +
+          field(P + ".startServers", "Mutual servers", { ph: "3 Mutual Servers" }) + "</div></div>" +
+          '<p class="hint">The servers\' little pictures:' + help(P + ".startFaceList") + "</p>" + dcFaces(b).map(function (f, k) {
+            var F = P + ".startFaceList." + k;
+            return '<div class="fb-row">' + field(F + ".emoji", "", { ph: "🏒", cls: "fb-emoji" }) + field(F + ".pic", "", { type: "url", ph: "Or a picture link" }) +
+              field(F + ".alt", "", { ph: "Describe the picture" }) + btn("dcface-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
+          }).join("") + btn("dcface-add:" + i, "+ A server picture") +
+          '<p class="hint">Buttons:' + help(P + ".startBtnList") + "</p>" + dcBtns(b).map(function (x, k) {
+            return '<div class="fb-row">' + field(P + ".startBtnList." + k + ".text", "", { ph: "Add Friend" }) +
+              field(P + ".startBtnList." + k + ".colour", "", { type: "select", options: [["", "Grey"], ["blue", "Blue"], ["red", "Red"]] }) + btn("dcbtn-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
+          }).join("") + btn("dcbtn-add:" + i, "+ A button") + "</div>");
+      }
     }
-    h.push('<div class="fb-grid">');
-    h.push("<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>");
-    h.push("<div>" + field(P + ".scroll", "Long chats", { type: "select", options: [["", "Scroll inside the window"], ["no-scroll", "Show it all"]] }) + "</div>");
-    h.push("</div>");
+    h.push(grp(b, P, "grpStart", grpDm ? "Start of the group" : "Start of the DM", st.join(""), b.dcStart));
+    // emojis, server tags and changed pictures
+    var mo = [];
     if (b.dcTags === undefined) b.dcTags = true;
-    if (S.cast.some(function (c) { return isProfile(c) ? t(c.prof.dctag) || t(c.prof.dctagpic) : t(c.dctag); })) h.push(field(P + ".dcTags", "Server tags after names", { type: "check" }));
-    h.push(field(P + ".dcEmojis", "The server's own emojis, one per line (then type :name: in a message or a reaction)", { type: "area", rows: 2, ph: ":puck: https://..." }));
-    h.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
+    if (S.cast.some(function (c) { return isProfile(c) ? t(c.prof.dctag) || t(c.prof.dctagpic) : t(c.dctag); })) mo.push(field(P + ".dcTags", "Server tags after names", { type: "check" }));
+    mo.push(field(P + ".dcEmojis", "The server's own emojis, one per line (then type :name: in a message or a reaction)", { type: "area", rows: 2, ph: ":puck: https://..." }));
+    mo.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
+    h.push(grp(b, P, "grpMore", "Emojis, tags and pictures", mo.join(""), t(b.dcEmojis) || t(b.altPics) || b.dcTags === false));
     h.push("</details>");
     return h.join("");
   }
@@ -3111,21 +3138,21 @@
         field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
         field(P + ".scroll", feed ? "Long feeds" : "Long posts", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>");
       if (feed) {
-        h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it?", { type: "select", options: castOptions() }) + "</div><div>" +
+        h.push(field(P + ".pov", "Whose phone is it?", { type: "select", options: castOptions() }));
+        h.push(grp(b, P, "grpTop", "Top bar", '<div class="fb-grid"><div>' +
           field(P + ".top", "Top bar", { type: "select", options: [["new", "With the red dot"], ["plain", "No red dot"], ["none", "None"]] }) + "</div>" +
           (era && b.top !== "none" ? "<div>" + field(P + ".igAppIcon", era === "igc12" ? "2010 app icon" : "Camera icon on the left", { type: "check" }) + "</div>" : "") +
           (!era && b.top !== "none" || b.igScript ? "<div>" + field(P + ".igScript", "Script logo", { type: "check" }) + "</div>" : "") +
-          (era && b.top !== "none" ? "<div>" + field(P + ".igIcon", "Button on the right", { type: "select", options: [["", "Inbox"], ["heart", "Heart"]].concat(era === "igc12" ? [["refresh", "Refresh arrow (2012-13)"]] : []) }) + "</div>" : "") + "</div>");
+          (era && b.top !== "none" ? "<div>" + field(P + ".igIcon", "Button on the right", { type: "select", options: [["", "Inbox"], ["heart", "Heart"]].concat(era === "igc12" ? [["refresh", "Refresh arrow (2012-13)"]] : []) }) + "</div>" : "") + "</div>", b.top !== "new" || b.igAppIcon || b.igScript || b.igIcon));
         if (era) {
-          h.push('<div class="fb-grid"><div>' + field(P + ".igNav", "Buttons along the bottom", { type: "check", re: true }) + "</div>" +
+          h.push(grp(b, P, "grpNav", "Buttons along the bottom", '<div class="fb-grid"><div>' + field(P + ".igNav", "Buttons along the bottom", { type: "check", re: true }) + "</div>" +
             (b.igNav ? "<div>" + field(P + ".igTab", "Page you're on", { type: "select", options: igcTabs(b).map(function (x, k) { return [String(k), x[2]]; }) }) + "</div>" +
-              (era === "igc16" ? "<div>" + field(P + ".igAdd", "+ in place of the camera", { type: "check" }) + "</div>" : "<div>" + field(P + ".igSearch", "Search in place of Explore (2015)", { type: "check", re: true }) + "</div>") : "") + "</div>");
+              (era === "igc16" ? "<div>" + field(P + ".igAdd", "+ in place of the camera", { type: "check" }) + "</div>" : "<div>" + field(P + ".igSearch", "Search in place of Explore (2015)", { type: "check", re: true }) + "</div>") : "") + "</div>", b.igNav || b.igAdd || b.igSearch));
         }
-        if (era !== "igc12") h.push(field(P + ".igStories", "Stories row", { type: "check", re: true })); // 2012-16 had no Stories row
-        if (era !== "igc12" && b.igStories) {
-          h.push(field(P + ".myStory", "Their own story first", { type: "check" }));
-          h.push(field(P + ".stories", "Stories, one name per line", { type: "area", rows: 2, ph: "Rose (close)\nShane\nscott.h (seen)" }));
-        }
+        // 2012-16 had no Stories row
+        if (era !== "igc12") h.push(grp(b, P, "grpStories", "Stories", field(P + ".igStories", "Stories row", { type: "check", re: true }) +
+          (b.igStories ? field(P + ".myStory", "Their own story first", { type: "check" }) + field(P + ".stories", "Stories, one name per line", { type: "area", rows: 2, ph: "Rose (close)\nShane\nscott.h (seen)" }) : ""),
+          b.igStories === false || b.myStory === false || t(b.stories)));
       }
       if (era === "igc12") h.push('<p class="hint">Instagram had no dark mode in these years, so this is always light.</p>');
       var lost = igLost(b);
@@ -3141,9 +3168,9 @@
         (b.type === "twfeed" ? "<div>" + field(P + ".pov", "Whose phone is it? (their picture goes at the top)", { type: "select", options: castOptions() }) + "</div>" : "") + "</div>");
       if (b.type === "twfeed" && isProfile(char(b.pov))) h.push(field(P + ".povCls", "Use the names and pictures saved on this phone (from the profiles)", { type: "check" }));
       if (twcYear(b)) h.push(twcSettings(b, i));
-      else if (b.type === "twfeed" && b.era !== "tw2020") h.push(field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }));
+      else if (b.type === "twfeed" && b.era !== "tw2020") h.push(grp(b, P, "grpTop", "Top bar", field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }), t(b.tabs)));
     }
-    if (!chat) h.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
+    if (!chat) h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }), t(b.altPics)));
     var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : /^tb/.test(b.type) ? tbRow : tweetRow;
     h.push('<ol class="fb-msgs">' + b.msgs.map(function (m, mi) { return row(b, i, m, mi); }).join("") + "</ol>");
     var ph = chat ? "Ilya: are you awake\nShane: no\n-- Today 11:48 PM" : /^ig/.test(b.type) ? "Rose: made enough for the whole committee. nobody came. #galaprep\nScott: opening day" : "Zim: Reminder to everyone...\nHolster: I played all through college...";

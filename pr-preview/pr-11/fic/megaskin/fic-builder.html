@@ -68,6 +68,9 @@
     .fb-swatch { display: inline-block; width: 1.2em; height: 1.2em; border-radius: 50%; vertical-align: middle; margin-left: 4px; }
     .fb-app { display: grid; grid-template-columns: 6em 1fr 1fr 1fr; gap: 4px; align-items: center; font-size: 0.85em; margin: 3px 0; }
     .fb .fb-h { font-size: 1.45em; margin: 14px 0 4px; }
+    .fb-group { border-left: 3px solid var(--rule, #ccc); padding: 0 0 2px 8px; margin: 8px 0; }
+    .fb-group > summary { padding: 3px 0; }
+    .fb-group[open] > summary { margin-bottom: 2px; font-weight: bold; }
     .fb-acct { border-left: 3px solid var(--rule, #ccc); padding: 2px 0 4px 8px; margin: 6px 0; }
     .fb-acct > input, .fb-acct > label { margin-top: 3px; }
     .fb-acct > summary { margin: 0; }
@@ -263,7 +266,7 @@
 <script src="profile-css.js?v=4"></script>
 <script src="class-names.js?v=21"></script>
 <script src="fic-builder-examples.js?v=64"></script>
-<script src="fic-builder.js?v=169"></script>
+<script src="fic-builder.js?v=170"></script>
 <script src="tutorial.js?v=5"></script>
 <script>
 Tutorial([
