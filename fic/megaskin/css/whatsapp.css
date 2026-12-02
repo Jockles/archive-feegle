@@ -335,7 +335,7 @@
   height: auto;
 }
 
-/* an embedded video player in place of the picture: <div class="link-img video"><iframe src="..."></iframe></div> */
+/* a video in a link card: add video to the link-img, then a picture in it for a still with a play button, or the video's iframe for a real one (see VIDEOS in the Core part) */
 #workskin .wa .link-img.video {
   max-height: none;
 }

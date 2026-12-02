@@ -143,6 +143,45 @@
   margin: 0 auto;
 }
 
+/* ---- VIDEOS, two ways, in any chat app:
+   A still: a picture with a play button over it. Add video to the photos (or to a link card's link-img):
+   <p class="photos one video"><span class="photo"><img src="..." alt="..."></span></p>
+   A real video you can play: the video's own embed code (its iframe) or a video tag, in place of the photo span:
+   <p class="photos one video"><iframe src="..."></iframe></p>
+   The play button only goes over a picture, never over a real video. ---- */
+#workskin .link-img.video:has(> img) { position: relative; }
+
+#workskin .photos.video .photo:has(> img)::after,
+#workskin .link-img.video:has(> img)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3em;
+  height: 3em;
+  margin: -1.5em 0 0 -1.5em;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.25em;
+}
+
+#workskin .photos iframe,
+#workskin .photos video,
+#workskin .link-img iframe,
+#workskin .link-img video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+}
+
+#workskin .photos iframe,
+#workskin .link-img iframe { aspect-ratio: 16 / 9; }
+
 /* text that only shows when the reader has "Hide Creator's Style" on, or in a download. */
 #workskin .hide.hide.hide.hide { display: none; }
 
@@ -1941,7 +1980,7 @@
   height: auto;
 }
 
-/* an embedded video player in place of the picture: <div class="link-img video"><iframe src="..."></iframe></div> */
+/* a video in a link card: add video to the link-img, then a picture in it for a still with a play button, or the video's iframe for a real one (see VIDEOS in the Core part) */
 #workskin .wa .link-img.video {
   max-height: none;
 }
