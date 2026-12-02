@@ -41,10 +41,14 @@
     igdm: "Instagram DM",
     tbfeed: "Tumblr feed",
     tbone: "Tumblr posts",
-    dc: "Discord chat",
+    dc: "Discord channel",
+    dcdm: "Discord DM",
     raw: "HTML, as it was"
   };
-  function isChat(b) { return b.type === "imsg" || b.type === "wa" || b.type === "twdm" || b.type === "igdm" || b.type === "dc"; }
+  function isChat(b) { return b.type === "imsg" || b.type === "wa" || b.type === "twdm" || b.type === "igdm" || isDc(b); }
+  // Discord: a server channel, or a DM (one-to-one or a group)
+  function isDc(b) { return b.type === "dc" || b.type === "dcdm"; }
+  function dcDmChan(ch) { return /^(dm|at-symbol|dm-none|group|group-none)$/.test(ch || ""); }
 
   // ---------- state ----------
 
@@ -91,7 +95,7 @@
     // Instagram DMs: pictures in the header (and who's in them), the blue tick, and the app screen around it
     if (type === "igdm") { b.headPic = true; b.faces = []; b.tick = false; b.bar = "none"; }
     // Discord: the kind of channel (# or a locked #, or @ for a DM), its description, and who's typing at the bottom
-    if (type === "dc") { b.chan = "hashtag"; b.sub = ""; b.typers = []; }
+    if (type === "dc" || type === "dcdm") { b.chan = type === "dc" ? "hashtag" : "dm"; b.sub = ""; b.typers = []; }
     return b;
   }
   // load one of the tutorial's example chats (from fic-builder-examples.js)
@@ -116,7 +120,7 @@
     });
   }
   function exampleBlock(chat, msgs, ids) {
-    var b = newBlock(chat.type);
+    var b = newBlock(chat.type === "dc" && dcDmChan(chat.chan) ? "dcdm" : chat.type);
     Object.keys(chat).forEach(function (k) { if (k !== "type" && k !== "gpFrom") b[k] = chat[k]; });
     b.pov = ids[chat.pov] || (S.cast[0] && S.cast[0].id) || "";
     if (chat.from) b.from = ids[chat.from];
@@ -160,7 +164,7 @@
   function starter() { loadExample(0); S.blocks.forEach(function (b) { if (b.type !== "text" && b.type !== "raw" && !b.theme) b.theme = "theme-dark"; }); }
   // a timeline saved before timelines always had the app screen becomes single tweets
   // work saved before: a timeline with no app screen is single tweets now, and the auto theme is gone (light)
-  function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; if (b.type === "igfeed" && b.igStories === undefined) b.igStories = true; }
+  function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; if (b.type === "igfeed" && b.igStories === undefined) b.igStories = true; if (b.type === "dc" && dcDmChan(b.chan)) b.type = "dcdm"; }
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function load() {
@@ -1918,7 +1922,39 @@
     "blocks.N.msgs.N.missed": "A red icon and 'Missed voice call' or 'Missed video call', with 'Tap to call back' instead of how long it lasted.",
     "blocks.N.msgs.N.callLen": "How long the call lasted, like '44 secs', '1 min' or '1 hr'.",
     // Discord (helpKind "dc"; anything not here uses the chat help)
-    "blocks.N.chan:dc": "A server channel has a # before its name, and a locked one has a padlock. A DM has the other person's name, with their little picture or an @. 'No header' leaves the top off, for a few messages on their own.",
+    "blocks.N.chan:dc": "A server channel has a # before its name, and a locked one has a padlock. 'No header' leaves the top off, for a few messages on their own.",
+    "blocks.N.chan:dcdm": "A DM has the other person's name at the top, with their little picture or an @. A group DM has the group's name and picture. 'No header' leaves the top off, for a few messages on their own.",
+    "blocks.N.title:dcdm": "The name at the top. Leave it empty to use the other person's name. In a group, it's the group's name.",
+    "blocks.N.dcBack:dc": "The back arrow at the top left, like on a phone. Type a number in the box beside it for a red unread badge.",
+    "blocks.N.dcHeadBtns:dc": "The search button at the top right of the header.",
+    "blocks.N.dcHeadBtns:dcdm": "The call, video and search buttons at the top right of the header. Pick which ones show.",
+    "blocks.N.headSet:dc": "Which of the header's buttons show, from left to right.",
+    "blocks.N.dcCall:dc": "Turns the call button green for a call that's going on, or swaps it for a red hang up button while you're in the call.",
+    "blocks.N.nameColour:dc": "The colour of the name at the top. 'Plain' is Discord's normal colour.",
+    "blocks.N.dcGame:dc": "A small line under their name at the top, with a game controller, like 'Playing Scrivener'. Leave it empty for none.",
+    "blocks.N.callVideo:dc": "Their video in a small box over the top right, as if you're on a video call. Upload the picture somewhere first, and describe it for readers who can't see it.",
+    "blocks.N.online:dc": "The small grey line under a group's name, like '1 Online'. Leave it empty for none.",
+    "blocks.N.groupPics:dc": "The group's picture at the top: one person's, or two overlapping. Pick them from the cast.",
+    "blocks.N.startText:dc": "The line under the group's name at the very start of the group.",
+    "blocks.N.startOpts:dc": "The big buttons under the welcome line, like 'Add Members' or 'Invite Link', each with its icon and an optional grey line under it.",
+    "blocks.N.pov:dc": "Whose screen we're looking at. Their name is the one a gold @mention lights up, and the DM is with someone else.",
+    "blocks.N.dmWith:dc": "Who the DM is with: their picture and name go at the top. Leave it on 'The other person in the chat' to use whoever isn't the point-of-view character.",
+    "blocks.N.startHandle:dc": "The username under their name at the start of the DM. Leave it empty to use the one from their profile.",
+    "blocks.N.startServers:dc": "The line about the servers you're both in, like '3 Mutual Servers'. Leave it empty for none.",
+    "blocks.N.startFaceList:dc": "The little server pictures before 'Mutual Servers'. Each one is an emoji, or a picture link with a description.",
+    "blocks.N.startBtnList:dc": "The buttons under the mutual servers, like 'Add Friend' or 'Block', each grey, blue or red.",
+    "blocks.N.theme:dc": "A light or dark Discord window.",
+    "blocks.N.scroll:dc": "For a long chat. 'Scroll inside the window' keeps it a set height and readers scroll the messages, and 'Show it all' shows every message at once.",
+    "blocks.N.dcTags:dc": "Shows each person's server tag after their name, if their profile or cast box has one.",
+    "blocks.N.dcEmojis:dc": "Your own emojis, one per line: the name, then the picture link, then what it shows if the name doesn't say. Then type :name: in a message or a reaction to use it.",
+    "blocks.N.altPics": "Uses one of someone's other profile pictures in this chat only. One per line: their name, a colon, and the picture's number from their profile.",
+    "blocks.N.dcFootBtns:dc": "The gift, emoji and voice buttons beside the message box.",
+    "blocks.N.callBar:dc": "The bottom of the screen during a call: your own profile box, then the call bar with the mic, speaker and hang up buttons.",
+    "blocks.N.profBox:dc": "Your little box above the call: your picture with a dot, your name and a status line. The first box picks whose it is, the second the dot on their picture.",
+    "blocks.N.profText:dc": "A short line under your name, like a custom status.",
+    "blocks.N.callWith:dc": "Who's on the other end of the call: their picture and name go in the call bar.",
+    "blocks.N.callName:dc": "The name in the call bar. Leave it empty to use the chat's own name.",
+    "blocks.N.callMuted:dc": "Crosses out the mic button.",
     "blocks.N.dcStatus": "The dot on the corner of their picture. Offline is a grey ring.",
     "blocks.N.title:dc": "The channel's name, like 'general'. In a DM, leave it empty to use the other person's name.",
     "blocks.N.sub:dc": "The channel's description, after its name at the top. Leave it empty for none.",
@@ -1994,7 +2030,8 @@
   function help(path, kind) {
     kind = kind || helpKind;
     var base = path.replace(/\.\d+(?=\.|$)/g, ".N"), k = base + (kind ? ":" + kind : "");
-    if ((kind === "dm" || kind === "igdm" || kind === "dc") && !HELP[k]) k = base; // a DM uses the chat help unless it has its own
+    if (kind === "dcdm" && !HELP[k]) k = base + ":dc"; // a Discord DM uses the channel's help unless it has its own
+    if ((kind === "dm" || kind === "igdm" || kind === "dc" || kind === "dcdm") && !HELP[k]) k = base; // a DM uses the chat help unless it has its own
     if (!HELP[k] || helped[k]) return "";
     helped[k] = true;
     return '<span class="tut-help" tabindex="0"><span>' + HELP[k] + "</span></span>";
@@ -2105,14 +2142,14 @@
   }
 
   function speakerOptions(b) {
-    if (b.type === "dc") return castOptions().concat([["sys", "Date line"], ["dcnew", "NEW line"], ["dcjoin", "Someone joins or is added"], ["dcrenamed", "Group renamed"], ["dccall", "A call"]]);
+    if (isDc(b)) return castOptions().concat([["sys", "Date line"], ["dcnew", "NEW line"], ["dcjoin", "Someone joins or is added"], ["dcrenamed", "Group renamed"], ["dccall", "A call"]]);
     return S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov ? " (phone owner)" : "")]; })
       .concat([["sys", "Date or notice line"]]).concat([["typing", "Typing dots"]]);
   }
   function noteRow(m) { return m.from === "sys" || m.from === "typing" || m.from === "dcnew" || m.from === "dcjoin" || m.from === "dccall" || m.from === "dcrenamed"; }
 
   function msgRow(b, bi, m, mi) {
-    var P = "blocks." + bi + ".msgs." + mi, wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm", dc = b.type === "dc", h = [];
+    var P = "blocks." + bi + ".msgs." + mi, wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm", dc = isDc(b), h = [];
     var side = noteRow(m) ? " sys" : m.from === b.pov && !dc ? " out" : "";
     h.push('<li class="fb-msg' + side + '">');
     h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, help: noteRow(m) ? m.from : "", options: speakerOptions(b) }));
@@ -2720,36 +2757,41 @@
   // Discord: the channel at the top, how the chat looks, then (after the messages) the message box and who's typing
   function dcSettings(b, i) {
     var P = "blocks." + i, h = [], dm = dcDm(b), head = b.chan !== "none" && b.chan !== "dm-none" && b.chan !== "group-none";
+    var dmKind = b.type === "dcdm", grp = b.chan === "group" || b.chan === "group-none";
     h.push("<details" + (b.open ? " open" : "") + ' data-open="' + P + '.open"><summary>Chat settings</summary>');
     h.push('<div class="fb-grid">');
-    h.push("<div>" + field(P + ".chan", "Channel", { type: "select", re: true, options: [["hashtag", "# A server channel"], ["locked", "A locked channel"], ["dm", "A DM, with their picture"], ["at-symbol", "@ A DM, with an @"], ["group", "A group DM"], ["group-none", "A group DM with no header"], ["none", "No header"], ["dm-none", "A DM with no header"]] }) + "</div>");
-    var grp = b.chan === "group" || b.chan === "group-none";
+    h.push("<div>" + field(P + ".chan", "Header", { type: "select", re: true, options: dmKind ?
+      [["dm", "Their picture and name"], ["at-symbol", "@ and their name"], ["group", "A group DM"], ["group-none", "A group DM with no header"], ["dm-none", "No header"]] :
+      [["hashtag", "# and the channel name"], ["locked", "A locked channel"], ["none", "No header"]] }) + "</div>");
     if (head) h.push("<div>" + field(P + ".title", grp ? "Group name" : dm ? "Name at the top" : "Channel name", { ph: grp ? "Ilya's Car of Doom" : dm ? "The other person's username" : "general" }) + "</div>");
     h.push("</div>");
-    if (head) h.push('<div class="fb-row">' + field(P + ".dcBack", "Back arrow", { type: "check", re: true }) + (b.dcBack ? field(P + ".dcBadge", "", { ph: "Unread (like 12)", cls: "fb-time" }) : "") +
-      field(P + ".dcHeadBtns", "Call and search buttons", { type: "check", re: true }) + "</div>" +
-      (b.dcHeadBtns ? '<div class="fb-grid"><div>' + field(P + ".headSet", "Which buttons", { type: "select", options: [["", "Call, video and search"], ["phone search", "Call and search"], ["phone video", "Call and video"], ["search", "Search"]] }) + "</div><div>" +
-        field(P + ".dcCall", "Call button", { type: "select", options: [["", "No call"], ["ongoing", "A call going on (green button)"], ["in", "In the call (hang up button)"]] }) + "</div></div>" : "") +
-      (grp ? "" : field(P + ".nameColour", "Name colour", { type: "select", options: [["", "Plain"]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; })) })));
     if (b.chan === "group-none") h.push(field(P + ".title", "Group name", { ph: "Ilya's Car of Doom" }));
+    if (head && !dm && !grp) h.push(field(P + ".sub", "What the channel is for", { ph: "for general conversation (keep it clean!)" }));
+    if (head) {
+      h.push('<div class="fb-row">' + field(P + ".dcBack", "Back arrow", { type: "check", re: true }) + (b.dcBack ? field(P + ".dcBadge", "", { ph: "Unread (like 12)", cls: "fb-time" }) : "") + "</div>");
+      h.push('<div class="fb-row">' + field(P + ".dcHeadBtns", dmKind ? "Call and search buttons" : "Search button", { type: "check", re: true }) + "</div>");
+      if (b.dcHeadBtns) h.push('<div class="fb-grid"><div>' + field(P + ".headSet", "Which buttons", { type: "select", options: [["", "Call, video and search"], ["phone search", "Call and search"], ["phone video", "Call and video"], ["search", "Search"]] }) + "</div>" +
+        (dmKind || b.dcCall ? "<div>" + field(P + ".dcCall", "Call button", { type: "select", options: [["", "No call"], ["ongoing", "A call going on (green button)"], ["in", "In the call (hang up button)"]] }) + "</div>" : "") + "</div>");
+      if (!grp) h.push(field(P + ".nameColour", dm ? "Their name's colour" : "Name colour", { type: "select", options: [["", "Plain"]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; })) }));
+    }
     if (grp) {
       // the group's picture: one person's, or two overlapping
       if (!b.groupPics) b.groupPics = [];
-      h.push(field(P + ".online", "How many are online (under the name)", { ph: "1 Online" }) + '<p class="hint">The group\'s picture (one person, or two overlapping):</p>' + b.groupPics.map(function (id, k) {
+      h.push(field(P + ".online", "How many are online (under the name)", { ph: "1 Online" }) + '<p class="hint">The group\'s picture (one person, or two overlapping):' + help(P + ".groupPics") + "</p>" + b.groupPics.map(function (id, k) {
         return '<div class="fb-row">' + field(P + ".groupPics." + k, "", { type: "select", options: castOptions() }) + btn("gpic-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
       }).join("") + (b.groupPics.length < 2 ? btn("gpic-add:" + i, "+ A picture") : ""));
       h.push(field(P + ".dcStart", "The start of the group (its picture, name and buttons)", { type: "check", re: true }));
-      if (b.dcStart) h.push('<div class="fb-acct">' + field(P + ".startText", "Welcome line", { ph: "Welcome to your new group message! Invite friends whenever you're ready", wrap: true }) +
-        '<p class="hint">Big buttons:</p>' + dcGroupOpts(b).map(function (o, k) {
+      if (b.dcStart) h.push('<div class="fb-acct">' + field(P + ".startText", "Welcome line", { ph: "Welcome to your new group message! Invite friends whenever you're ready" }) +
+        '<p class="hint">Big buttons:' + help(P + ".startOpts") + "</p>" + dcGroupOpts(b).map(function (o, k) {
           var O = P + ".startOpts." + k;
           return '<div class="fb-row">' + field(O + ".icon", "", { type: "select", options: [["members", "Members icon"], ["link", "Link icon"]] }) + field(O + ".text", "", { ph: "Add Members" }) +
             field(O + ".bottom", "", { ph: "A grey line under it" }) + btn("gopt-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
         }).join("") + btn("gopt-add:" + i, "+ A button") + "</div>");
     }
-    if (head) h.push(field(P + ".dcGame", "What they're playing, under the name (a game)", { ph: "Scrivener" }) +
-      '<div class="fb-row">' + field(P + ".callVideo", "A video call (their video, over the top right)", { type: "url", ph: "Picture link" }) + field(P + ".callVideoAlt", "", { ph: "Describe the picture" }) + "</div>");
+    if (head && (dmKind || t(b.dcGame))) h.push(field(P + ".dcGame", "What they're playing, under the name (a game)", { ph: "Scrivener" }));
+    if (head && (dmKind || t(b.callVideo))) h.push(field(P + ".callVideo", "A video call (their video, over the top right)", { type: "url", ph: "Picture link" }) +
+      field(P + ".callVideoAlt", "", { ph: "Describe the picture" }));
     if (b.chan === "dm") h.push(field(P + ".dcStatus", "Their status", { type: "select", options: [["", "Offline"], ["online", "Online"], ["idle", "Idle"], ["dnd", "Do not disturb"]] }));
-    if (head && !dm && !grp) h.push(field(P + ".sub", "What the channel is for", { ph: "for general conversation (keep it clean!)" }));
     if (dm) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose screen is it?", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
       field(P + ".dmWith", "Who is the DM with?", { type: "select", re: true, options: [["", "The other person in the chat"]].concat(castOptions()) }) + "</div></div>");
     if (dm) h.push(field(P + ".dcStart", "The start of the DM (their picture, name and mutual servers)", { type: "check", re: true }));
@@ -2757,12 +2799,12 @@
       var sc = dcWith(b);
       h.push('<div class="fb-acct"><div class="fb-grid"><div>' + field(P + ".startHandle", "Their username", { ph: sc ? dcStartHandle(Object.assign({}, b, { startHandle: "" }), sc) : "" }) + "</div><div>" +
         field(P + ".startServers", "Mutual servers", { ph: "3 Mutual Servers" }) + "</div></div>" +
-        '<p class="hint">The servers\' little pictures:</p>' + dcFaces(b).map(function (f, k) {
+        '<p class="hint">The servers\' little pictures:' + help(P + ".startFaceList") + "</p>" + dcFaces(b).map(function (f, k) {
           var F = P + ".startFaceList." + k;
           return '<div class="fb-row">' + field(F + ".emoji", "", { ph: "🏒", cls: "fb-emoji" }) + field(F + ".pic", "", { type: "url", ph: "Or a picture link" }) +
             field(F + ".alt", "", { ph: "Describe the picture" }) + btn("dcface-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
         }).join("") + btn("dcface-add:" + i, "+ A server picture") +
-        '<p class="hint">Buttons:</p>' + dcBtns(b).map(function (x, k) {
+        '<p class="hint">Buttons:' + help(P + ".startBtnList") + "</p>" + dcBtns(b).map(function (x, k) {
           return '<div class="fb-row">' + field(P + ".startBtnList." + k + ".text", "", { ph: "Add Friend" }) +
             field(P + ".startBtnList." + k + ".colour", "", { type: "select", options: [["", "Grey"], ["blue", "Blue"], ["red", "Red"]] }) + btn("dcbtn-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
         }).join("") + btn("dcbtn-add:" + i, "+ A button") + "</div>");
@@ -2784,7 +2826,7 @@
     h.push('<details class="fb-foot"' + (b.footOpen !== false ? " open" : "") + ' data-open="' + P + '.footOpen"><summary>Footer</summary>');
     h.push(field(P + ".bar", "Message box", { type: "select", re: true, options: [["none", "None"], ["empty", "Yes"]] }));
     if (b.bar === "empty") h.push(field(P + ".dcFootBtns", "Gift, emoji and voice buttons beside it", { type: "check" }));
-    h.push(field(P + ".callBar", "In a call (your profile box, then the call bar with the mic, speaker and hang up buttons)", { type: "check", re: true }));
+    if (b.type === "dcdm" || b.callBar) h.push(field(P + ".callBar", "In a call (your profile box, then the call bar with the mic, speaker and hang up buttons)", { type: "check", re: true }));
     if (b.callBar) {
       if (b.profBox === undefined) b.profBox = true;
       h.push('<div class="fb-acct">' + field(P + ".profBox", "Your profile box, above the call", { type: "check", re: true }) + (b.profBox === false ? "" : '<div class="fb-row">' + field(P + ".callBarWho", "", { type: "select", options: [["", "Whose screen it is"]].concat(castOptions()) }) +
@@ -3026,7 +3068,7 @@
 
   function blockCard(b, i) {
     var P = "blocks." + i, h = [], chat = isChat(b);
-    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : b.type === "dc" ? "dc" : chat ? "" : /^ig/.test(b.type) ? "ig" : "tw";
+    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : /^ig/.test(b.type) ? "ig" : "tw";
     h.push('<section class="fb-block" data-i="' + i + '">');
     if (b.type === "raw") {
       // HTML that couldn't be read into boxes, kept just as it was
@@ -3058,7 +3100,7 @@
       (b.fold ? "&#9656; " : "&#9662; ") + "<b>" + (i + 1) + ". " + KINDS[b.type] + "</b>" + (b.fold && what ? ' <span class="hint">' + what + "</span>" : "") + "</button>" +
       '<span class="fb-tools">' + (switchTo(b).length ? btn("blk-switch:" + i, "Switch", "Switch to another kind of chat or post") : "") + btn("blk-up:" + i, "&uarr;", "Move up") + btn("blk-down:" + i, "&darr;", "Move down") + btn("blk-del:" + i, "&times;", "Delete this") + "</span></div>");
     if (b.fold) { helpKind = ""; return h.concat(["</section>"]).join(""); }
-    if (chat) h.push(b.type === "dc" ? dcSettings(b, i) : chatSettings(b, i));
+    if (chat) h.push(isDc(b) ? dcSettings(b, i) : chatSettings(b, i));
     else if (/^tb/.test(b.type)) h.push(tbSettings(b, i));
     else if (/^ig/.test(b.type)) {
       var feed = b.type === "igfeed", era = igEra(b);
@@ -3110,7 +3152,7 @@
       '<p class="hint">' + (SCRIPT_HINTS[chat ? "chat" : b.type]) + "</p>" +
       btn("script:" + i, chat ? "Add these messages" : /^(ig|tb)/.test(b.type) ? "Add these posts" : "Add these tweets") + "</div>");
     // the footer comes after everything in it
-    if (chat) h.push(b.type === "dc" ? dcFooter(b, i) : chatFooter(b, i));
+    if (chat) h.push(isDc(b) ? dcFooter(b, i) : chatFooter(b, i));
     if (b.type === "twthread") h.push('<div class="fb-grid"><div>' + field(P + ".bar", "Tweet your reply bar at the bottom", { type: "select", options: [["empty", "Yes"], ["none", "No"]] }) + "</div></div>");
     h.push("</section>");
     helpKind = "";
@@ -4021,6 +4063,7 @@
       b.callName = b._callName === dcCallNameDefault(b) ? "" : b._callName; delete b._callName;
       if (b.callWith === "custom" && b.callInitials === initials({ kind: "oneoff", name: dcCallName(b), initials: "" })) b.callInitials = "";
     }
+    if (dcDmChan(b.chan)) b.type = "dcdm"; // a DM or group DM, by its header
     return b;
   };
 
@@ -4979,7 +5022,7 @@
     if (b.type === "tbfeed" || b.type === "tbone") return tbFeedHTML(b);
     if (b.type === "text") return storyHTML(b.html);
     if (b.type === "igdm") return igdmHTML(b);
-    if (b.type === "dc") return dcHTML(b);
+    if (isDc(b)) return dcHTML(b);
     return "";
   }
   // which app a piece of HTML is from, by the Megaskin's classes
@@ -5427,13 +5470,13 @@
         // a new message or tweet is from the last person, or else from the first person in the cast
         var lastM = b.msgs[b.msgs.length - 1], who = lastM && char(lastM.from) ? lastM.from : char(b.pov) ? b.pov : S.cast[0] && S.cast[0].id;
         if (!who) { var someone = newChar("Someone"); S.cast.push(someone); who = someone.id; }
-        b.msgs.push(newMsg(who, "", lastM && b.type !== "dc" ? lastM.time : ""));
+        b.msgs.push(newMsg(who, "", lastM && !isDc(b) ? lastM.time : ""));
         // in a thread, the button at the bottom starts a new reply to the original tweet
         // and the tweet it answers gets one more reply
         if (b.type === "twthread" && b.msgs.length > 1) { b.msgs[b.msgs.length - 1].replyTo = b.msgs[0].from; b.msgs[0].replies = bumpCount(b.msgs[0].replies); }
         break;
       case "msg-ins":
-        b.msgs.splice(n[1] + 1, 0, newMsg(m.from, "", b.type === "dc" ? "" : m.time));
+        b.msgs.splice(n[1] + 1, 0, newMsg(m.from, "", isDc(b) ? "" : m.time));
         if (b.type === "twthread") m.replies = bumpCount(m.replies); // a reply to this tweet
         break;
       case "msg-up": move(b.msgs, n[1], -1); break;
@@ -5528,7 +5571,7 @@
   // ---------- switching a chat or post to another kind ----------
 
   // the kinds that can swap for each other: chats with chats, and tweets and Instagram posts with each other
-  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "dc"], ["twfeed", "twthread", "twone", "igfeed", "igone"], ["tbfeed", "tbone"]];
+  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "dc", "dcdm"], ["twfeed", "twthread", "twone", "igfeed", "igone"], ["tbfeed", "tbone"]];
   function switchTo(b) {
     var g = SWITCH_GROUPS.filter(function (x) { return x.indexOf(b.type) >= 0; })[0];
     return g ? g.filter(function (k) { return k !== b.type; }) : [];
