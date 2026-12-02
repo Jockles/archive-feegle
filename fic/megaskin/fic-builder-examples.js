@@ -30,7 +30,7 @@
 //          and link cards (link: url, title, img, alt, imgdesc; linkInfo and linkShare for the buttons). The chat can set tick, headPic,
 //          faces (cast names for the header pictures), app (the app screen) and bar.
 //          Discord channels ("dc") can set chan ("hashtag", "locked" or "none"); Discord DMs ("dcdm") can set chan ("dm" for their picture,
-//          "at-symbol" for an @, "group", "group-none" or "dm-none"). Both can set dmWith (a cast name), title, sub (the channel's description), nameColour, dcEmojis (the server's own emojis, one per line: ":name: link", or "name link" for alt text without colons, or "name link alt text"; type :name: in a message or reaction), dcBack and dcBadge (a back arrow and its count), dcHeadBtns and dcFootBtns
+//          "at-symbol" for an @, "group", "group-none" or "dm-none"). Both can set dmWith (a cast name), title, sub (the channel's description), nameColour, dcEmojis (server emoji you reuse, one per line: ":name: link", or "name link" for alt text without colons, or "name link alt text"; type :name: in a message or reaction), dcBack and dcBadge (a back arrow and its count), dcHeadBtns and dcFootBtns
 //          (the buttons in the header and by the message box), dcStatus ("online", "idle" or "dnd"), dcStart with
 //          startHandle, startServers, startFaces (emojis; or startFaceList, { emoji } or { pic, alt } each) and startBtnList ({ text, colour: "", "blue" or "red" }; or startBtns, typed with commas) (the start of a DM) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
 //          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt; for a video, thumb, caption, dcVideo and bottom), dcVideo (the picture is a video's), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited (with editedFrom, what it said before), jumbo (a big emoji) and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
@@ -432,10 +432,10 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Tumblr: an old-style reblog chain",
-    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
+    cast: [{name: "Shane", profile: "shane"}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
     chat: {type: "tbone"},
     msgs: [
-      ["rinkrat", "this is the content I'm here for", {time: "2h ago", likes: "240", tbChain: [{who: "luca-blogs-things", text: "hot take: the zamboni driver is the most powerful person in any building"}, {who: "Shane", text: "he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word"}, {who: "Ilya", text: "I was there. It was a very big sandwich. He was right to finish it"}], oldStyle: true, reblog: true, rbFrom: "oghollanovtruther", title: "I just noticed something", tbTags: "#zamboni #sandwich", noReplies: true, noShare: true, reblogs: "61", via: "oghollanovtruther", notes: "4,812", notesDate: "Mar 16th, 2014"}]
+      ["Shane", "he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word", {tbChain: [{who: "luca-blogs-things", text: "hot take: the zamboni driver is the most powerful person in any building"}], oldStyle: true, noTop: true, noStats: true}]
     ]
   },
   {
