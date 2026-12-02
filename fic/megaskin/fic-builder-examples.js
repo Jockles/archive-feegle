@@ -71,6 +71,9 @@ window.FB_EXAMPLES = [
       ["Ilya", "cannot sleep. hotel is too quiet. but there is a cat"],
       ["Ilya", "", { photos: [{ url: CAT4, alt: "A cat curled up inside an open suitcase" }] }],
       ["Ilya", "", { photos: [{ desc: "A blurry photo of the same cat, now asleep on Ilya's hotel bed" }] }],
+      ["Shane", "", { link: { url: "nhl.com", title: "How to sleep the night before a game", img: HOCKEYBLUR, alt: "A blurred photo of a hockey game" } }],
+      ["Ilya", "you go to sleep. I am busy with cat", { reply: 4 }],
+      ["Ilya", "", { voice: "0:14" }],
       ["Shane", "call me?", { status: "Read 11:52 PM" }],
       ["typing", "", { by: "Ilya" }]
     ]
@@ -113,6 +116,8 @@ window.FB_EXAMPLES = [
       ["Lily", "TELL ME EVERYTHING", { time: "14:05" }],
       ["Shane", "after snacks. I'm starving", { time: "14:06", reply: 7 }],
       ["Lily", "so proud of you", { time: "14:07", reply: 6 }],
+      ["Lily", "", { time: "14:08", voice: "0:47" }],
+      ["Lily", "", { time: "14:09", vidMode: "still", photos: [{ url: CAT3, alt: "Video: a black and white cat holding out a paw daintily, on a beige and green cat tree" }] }],
       ["Lily", "", { time: "14:12", link: { url: "https://fakehockeynews.com", title: "Captain Mack", desc: "All the reasons Mack deserves the C",
         img: "https://64.media.tumblr.com/c3c4ecb5bfed8fa9f0590c54206ddb30/cff2318529321620-44/s1280x1920/42befcc40a517e1f202dda40783be2ffb95c1d92.pnj",
         alt: "Macklin Celebrini at the IHF Worlds, dressed in his red jersey and black helmet. He's surrounded by sparkles, a red vignette, and hearts containing the Canadian flag" } }],
@@ -219,12 +224,13 @@ window.FB_EXAMPLES = [
       ["Shane", "saw your tweet"],
       ["Ilya", "it was meant to be funny"],
       ["Shane", "it wasn't"],
-      ["Ilya", "it was a little bit funny"],
+      ["Ilya", "it was a little bit funny", { edited: true, editedFrom: "it was the funniest thing I have ever tweeted" }],
       ["Shane", "ok it was a little bit funny", { waReacts: "😏 1" }],
       ["Ilya", "I am always funny", { waReacts: "🙄 1" }],
       ["sys", "Today 09:02"],
       ["Shane", "", { photos: [{ url: MACK, alt: MACKALT }] }],
       ["Ilya", "", { photos: [{ desc: "A photo of Ilya pulling a face at the camera" }] }],
+      ["Shane", "read this before you tweet again <<nhl.com/news/rivalry-week>>", { link: { url: "nhl.com", title: "Rivalry week: the five games to watch", img: HOCKEYBLUR, alt: "A blurred photo of a hockey game" } }],
       ["Ilya", "you laughed. I heard you", { reply: 3 }],
       ["Ilya", "", { voice: "0:02", status: "Seen" }],
       ["typing", "", { by: "Shane" }]
@@ -296,12 +302,13 @@ window.FB_EXAMPLES = [
       ["Shane", "", { shared: true, storyText: "Shared a story from @shane.h: \"6am skate. Again.\"" }],
       ["Ilya", "", { shared: true, storyText: "Shared a story from @ilya.r: \"Morning skate. Better than yours.\"" }],
       ["Shane", "this story. you replied with a heart"],
-      ["Ilya", "ok maybe I did"],
+      ["Ilya", "ok maybe I did", { edited: true, editedFrom: "ok maybe I did. it was a good skate" }],
       ["Ilya", "", { hasPost: true, postShare: true, postSave: false, postBy: "Shane", postDesc: "The post's picture: Shane on the ice at 6am, alone, with the arena lights half on", postCap: "6am skate. Again." }],
       ["Ilya", "what time on saturday?"],
       ["Shane", "7. don't be late", { reply: 7 }],
       ["Ilya", "I am never late", { reply: 8 }],
       ["Shane", "", { photos: [{ url: "https://picsum.photos/id/429/600/600.jpg", alt: "A white bowl full of raspberries" }] }],
+      ["Shane", "", { voice: "0:09" }],
       ["Ilya", "are you coming or not", { status: "Seen" }],
       ["typing", "", { by: "Shane" }]
     ]

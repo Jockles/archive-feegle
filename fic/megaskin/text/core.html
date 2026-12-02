@@ -193,7 +193,7 @@
 
 <p>Each button is a <code>stat</code>, with a word for what it counts, like <code>likes</code> or <code>reposts</code>. Those words are the same in every app (only Tumblr says <code>reblogs</code>), so a post can change app too. The icons belong to each app, so change those if you move a post.</p>
 
-<p><strong>A part only one app has starts with the app's name</strong>, like <code>wa-call</code> for a WhatsApp call or <code>tb-ask</code> for a Tumblr ask.</p>
+<p><strong>A part only one app has starts with the app's name</strong>, like <code>wa-contact</code> for a WhatsApp contact card or <code>tb-ask</code> for a Tumblr ask.</p>
 
 <p><strong>A plain word next to a class is a setting.</strong> It changes how that part looks, like <code>out</code> for your own message, <code>liked</code> for a red heart, or <code>wide</code> for a full-width container.</p>
 
@@ -1295,7 +1295,7 @@
 
 <h5>Their Phone</h5>
 
-<p>When a chat is on one character's phone, add <code>pov-</code> and their profile name to the chat's container, like <code>pov-shane</code>. In WhatsApp, the chat gets their wallpaper, and people show up with whatever name and picture that character has saved for them. It works in any app, but to keep it true to life, use it in iMessage and WhatsApp chats and Discord DMs (names only, in Discord). Everywhere else - Twitter/X, Instagram, Tumblr and email - people are stuck with their account's own name and picture in the real apps. Here's the same chat on Shane's phone, where Ilya is saved as Lily, and on Ilya's, where Shane is Jane:</p>
+<p>When a chat is on one character's phone, add <code>pov-</code> and their profile name to the chat's container, like <code>pov-shane</code>. In WhatsApp, the chat also gets their wallpaper, if their profile sets one. People show up with whatever name and picture that character has saved for them. It works in any app, but to keep it true to life, use it in iMessage and WhatsApp chats and Discord DMs (names only, in Discord). Everywhere else - Twitter/X, Instagram, Tumblr and email - people are stuck with their account's own name and picture in the real apps. Here's the same chat on Shane's phone, where Ilya is saved as Lily, and on Ilya's, where Shane is Jane:</p>
 
 <p><em>On Shane's phone:</em></p>
 
@@ -1349,7 +1349,22 @@
 &lt;div class="mob wa theme-dark pov-ilya"&gt;
   &lt;p class="mob-header"&gt;&lt;span class="name pfp-shane"&gt;&lt;span class="hide"&gt;Jane&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;online&lt;/span&gt;&lt;/p&gt;</code></pre>
 
-<p>A profile can't pick a theme for you, so choose one for each character's phone and stick with it - Shane's is <code>theme-light</code> and Ilya's is <code>theme-dark</code>. With the wallpaper and the theme, readers can tell whose phone it is before they've read a word.</p>
+<p>A profile can't pick a theme for you, so choose one for each character's phone and stick with it - Shane's is <code>theme-light</code> and Ilya's is <code>theme-dark</code>. With the theme, readers can tell whose phone it is before they've read a word.</p>
+
+<p>Shane and Ilya keep WhatsApp's own wallpaper, so their chats show the plain one for their theme. A character whose profile sets a wallpaper gets it on every WhatsApp chat on their phone, like Luca's peach gradient:</p>
+
+<div class="mob wa theme-light pov-luca">
+  <div class="mob-body">
+    <div class="msg out">
+      <p><span class="hide"><em>Luca:</em> </span>the cats are ready for the car</p>
+      <p class="time">09:00</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob wa theme-light pov-luca"&gt;</code></pre>
+
+<p>Setting a wallpaper is one of the profile options (see Character Profiles, above).</p>
 
 <details>
 <summary>How it works: saved names</summary>
@@ -1371,6 +1386,31 @@
 <p><a href="https://archiveofourown.org/faq/posting-and-editing?language_id=en#embedimage">AO3 Help - Embed Images</a></p>
 
 <p>Every picture needs alt text too - a short description for screen readers, which goes in <code>alt</code>. It's all explained in Alt Text, in the Accessibility section above, along with Video Descriptions for videos. Every example with a picture already has its alt text, so you can just swap in your own link and description.</p>
+
+<h4 id="videos">Videos</h4>
+
+<p>A video in a chat can be done two ways: a still with a play button, which is quick, or the real video, which takes a bit more effort. Both go in a message the same way as a photo, in a <code>photos one</code> box with <code>video</code> added to it.</p>
+
+<p>For the still, put a picture from the video in a <code>photo</code> span, and the play button goes over it. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is:</p>
+
+<pre><code>&lt;div class="msg in gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;span class="photo"&gt;&lt;img src="..." alt="Video: what's in the video"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>For the real video, put the video's embed code (its <code>&lt;iframe&gt;</code>) in place of the <code>photo</code> span. Most video sites give you the code under Share, then Embed. Keep the whole <code>src</code> link, including everything after the <code>?</code>. A <code>&lt;video&gt;</code> tag works too, if the video file is hosted somewhere. The player has its own play button, so the skin doesn't add one. Add a video description after it (see Video Descriptions, above):</p>
+
+<pre><code>&lt;div class="msg in gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;
+  &lt;/p&gt;
+  &lt;p class="video-desc"&gt;[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>A link card can hold a video too, either way. Add <code>video</code> to its <code>link-img</code>, and put the picture or the embed code inside.</p>
 
 <h4>Pictures in Boxes and Circles</h4>
 

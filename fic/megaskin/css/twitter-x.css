@@ -959,7 +959,9 @@
   color: #536471;
 }
 
-#workskin .twdm .reply.in { background: transparent; color: #536471; }
+#workskin .twdm .reply.in,
+#workskin .twdm .edited.in,
+#workskin .twdm .edited.out { background: transparent; color: #536471; }
 
 #workskin .twdm .reply.out { background: transparent; color: #536471; text-align: right; }
 
@@ -981,35 +983,6 @@
 #workskin .twdm .photo .img-desc { font-size: 1em; }
 
 #workskin .twdm .photos.one .photo .img-desc { padding: 2.25em 1.25em; }
-
-/* a voice message:
-   <p class="msg out voice"><span class="twdm-play ic ic-play">&#9654;</span><span class="twdm-wave"></span><span class="twdm-length">0:02</span></p> */
-#workskin .twdm .msg.voice { min-width: 55%; }
-
-#workskin .twdm .voice .twdm-play,
-#workskin .twdm .voice .twdm-wave,
-#workskin .twdm .voice .twdm-length {
-  display: inline-block;
-  vertical-align: middle;
-}
-
-#workskin .twdm .voice .twdm-play { margin-right: 0.5em; }
-
-#workskin .twdm .voice .twdm-wave {
-  width: 90px;
-  overflow: hidden;
-  white-space: nowrap;
-  opacity: 0.7;
-}
-
-/* the sound bars are drawn with text characters (AO3 won't accept a repeating gradient) */
-#workskin .twdm .voice .twdm-wave::before {
-  content: "\2583\2585\2587\2586\2584\2582\2583\2586\2587\2585\2583\2582\2584\2586\2585\2583\2582\2584\2583\2582";
-  font-size: 0.8em;
-  letter-spacing: 1px;
-}
-
-#workskin .twdm .voice .twdm-length { margin-left: 0.5em; font-size: 0.85em; }
 
 /* the message bar at the bottom: goes after the mob-body, inside the chat, all on one line */
 #workskin .twdm .footer {
@@ -1110,6 +1083,26 @@
   background-color: #eff3f4;
   box-shadow: 0 0 0 0.35em #eff3f4;
 }
+
+/* a link card under a DM: the page's picture, then its title and address, in a box with a thin border. The same on both sides.
+   <div class="link-card out">
+     <p class="link-img"><img src="..." alt="..."></p>
+     <p class="link-title">The page's title</p>
+     <p class="link-url">nhl.com</p>
+   </div> */
+#workskin .twdm .link-card.in,
+#workskin .twdm .link-card.out {
+  max-width: 70%;
+  margin-top: 0.3em;
+  border: 1px solid #cfd9de;
+  border-radius: 1em;
+  background: #ffffff;
+  color: #0f1419;
+}
+
+#workskin .twdm .link-card .link-title { padding-top: 0.5em; font-size: 0.9em; font-weight: normal; }
+
+#workskin .twdm .link-card .link-url { padding-bottom: 0.55em; font-size: 0.8em; color: #536471; opacity: 1; }
 
 /* ---------- Twitter/X: Links ---------- */
 
@@ -1301,6 +1294,11 @@
 
 #workskin .twdm.theme-dark { background: #000000; color: #e7e9ea; border-color: #2f3336; }
 
+#workskin .twdm.theme-dark .link-card.in,
+#workskin .twdm.theme-dark .link-card.out { border-color: #2f3336; background: #000000; color: #e7e9ea; }
+
+#workskin .twdm.theme-dark .link-card .link-url { color: #71767b; }
+
 #workskin .twdm.theme-dark .mob-header { background: #000000; color: #e7e9ea; border-bottom-color: #2f3336; }
 
 #workskin .twdm.theme-dark .mob-sys,
@@ -1311,7 +1309,9 @@
 
 #workskin .twdm.theme-dark .in { background: #202327; color: #e7e9ea; }
 
-#workskin .twdm.theme-dark .reply.in { background: transparent; color: #71767b; }
+#workskin .twdm.theme-dark .reply.in,
+#workskin .twdm.theme-dark .edited.in,
+#workskin .twdm.theme-dark .edited.out { background: transparent; color: #71767b; }
 
 #workskin .twdm.theme-dark p.quote { background: transparent; color: #71767b; border-color: #2f3336; }
 

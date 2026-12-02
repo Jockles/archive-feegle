@@ -274,6 +274,44 @@
   text-align: center;
 }
 
+/* ---------- iMessage: Link cards and replies ---------- */
+
+/* a link card: the page's picture, then its title and address on a grey strip. It's grey on both sides.
+   <div class="link-card out">
+     <p class="link-img"><img src="..." alt="..."></p>
+     <p class="link-title">The page's title</p>
+     <p class="link-url">nhl.com</p>
+   </div> */
+#workskin .imsg .link-card.in,
+#workskin .imsg .link-card.out {
+  max-width: 70%;
+  border-radius: 18px;
+  background: #e9e9eb;
+  color: #000000;
+}
+
+#workskin .imsg .link-card .link-title { padding-top: 0.5em; font-size: 0.9em; }
+
+#workskin .imsg .link-card .link-url { padding-bottom: 0.55em; font-size: 0.8em; color: #8e8e93; opacity: 1; }
+
+/* a reply: the message being replied to sits above as a small faded bubble, in its own colour.
+   <p class="quote out"><span class="hide">[Replying to: </span>the old message<span class="hide">]</span></p>
+   then the reply as a normal msg. The "Shane replied" reply line above it is optional. */
+#workskin .imsg p.quote.in,
+#workskin .imsg p.quote.out {
+  max-width: 65%;
+  margin: 0.4em 0 0.15em;
+  padding: 0.35em 0.75em;
+  border: 0;
+  border-radius: 18px;
+  font-size: 0.85em;
+  opacity: 0.5;
+}
+
+#workskin .imsg p.quote.in { margin-right: auto; background: #e9e9eb; color: #000000; }
+
+#workskin .imsg p.quote.out { margin-left: auto; background: #0a84ff; color: #ffffff; }
+
 /* ---------- iMessage: Links ---------- */
 
 #workskin .imsg .in .fake-link, #workskin .imsg .in a:not(.tl) { color: #0a84ff; }
@@ -290,6 +328,10 @@
   background: #262628;
   color: #ffffff;
 }
+
+#workskin .imsg.theme-dark .link-card.in,
+#workskin .imsg.theme-dark .link-card.out,
+#workskin .imsg.theme-dark p.quote.in { background: #262628; color: #ffffff; }
 
 #workskin .imsg.theme-dark .reacts,
 #workskin .imsg.theme-dark .reacts::before,
@@ -324,9 +366,12 @@
 #workskin .imsg .imsg-send.ic { width: 1.7em; height: 1.7em; vertical-align: baseline; background-color: transparent; background-size: 100%; }
 
 #workskin .imsg .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-black.png); }
+#workskin .imsg .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-black.png); }
+#workskin .imsg .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 #workskin .imsg .ic.ic-imsg-send { background-image: url(https://images.squidge.org/images/2026/11/15/imessage-send.png); }
 
 /* iMessage icons, dark */
 #workskin .imsg.theme-dark .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }
+#workskin .imsg.theme-dark .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 
 /* <<<<<<<<<< MODULE: iMessage (end) <<<<<<<<<< */

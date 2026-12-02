@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=8ef375a3" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=c328bf41" id="creator-style">
 </head>
 <body>
 <header>
@@ -1002,34 +1002,7 @@
 
 <h4 id="s9-8-5">9.8.5 Voice Messages</h4>
 
-<pre><code>#workskin .twdm .voice .twdm-wave {
-  width: 90px;
-  overflow: hidden;
-  white-space: nowrap;
-  opacity: 0.7;
-}
-
-#workskin .twdm .voice .twdm-wave::before {
-  content: "\2583\2585\2587\2586\2584\2582\2583\2586\2587\2585\2583\2582\2584\2586\2585\2583\2582\2584\2583\2582";
-  font-size: 0.8em;
-  letter-spacing: 1px;
-}</code></pre>
-
-<p>The sound wave is made of text.</p>
-
-<details>
-<summary>Options: changing the shape of the wave</summary>
-
-<p>To change the shape, change the order of the codes: <code>\2581</code> is the shortest block and <code>\2588</code> the tallest.</p>
-
-</details>
-
-<details>
-<summary>How it works: a wave made of block characters</summary>
-
-<p>Each <code>\258x</code> is a block character - ▃▅▇▆▄▂ - of a different height, and twenty of them in a row look like a wave. (The usual way to draw stripes in CSS is a repeating gradient, but AO3 won't accept one.)</p>
-
-</details>
+<p>Voice notes are the same in every chat app, so their CSS is in the core (see <a href="core-css.html#s3-13">Voice Notes</a>). Twitter/X only adds a white play button in your own blue bubbles.</p>
 
 <h3 id="s9-9">9.9 Links</h3>
 

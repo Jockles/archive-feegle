@@ -930,7 +930,9 @@
 
 /* in and out only set the side here, not a bubble */
 #workskin .igdm .reply.in,
-#workskin .igdm .reply.out { background: none; color: #737373; }
+#workskin .igdm .reply.out,
+#workskin .igdm .edited.in,
+#workskin .igdm .edited.out { background: none; color: #737373; }
 
 #workskin .igdm .quote {
   display: table;
@@ -1603,7 +1605,9 @@
 #workskin .igdm.theme-dark .msgbar.typed { color: #f5f5f5; }
 #workskin .igdm.theme-dark .reacts { background: #262626; color: #f5f5f5; border-color: #0c1014; }
 #workskin .igdm.theme-dark .reply.in,
-  #workskin .igdm.theme-dark .reply.out { background: none; color: #a8a8a8; }
+  #workskin .igdm.theme-dark .reply.out,
+  #workskin .igdm.theme-dark .edited.in,
+  #workskin .igdm.theme-dark .edited.out { background: none; color: #a8a8a8; }
 #workskin .igdm.theme-dark .quote { background: #1c1c1c; color: #8e8e8e; }
 #workskin .igdm.theme-dark .quote.me { background: #3b2a66; color: #c9b5f2; }
 #workskin .igdm.theme-dark .quote::before { background: #363636; }
@@ -1674,6 +1678,8 @@
 #workskin .igdm .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-black.png); }
 #workskin .igdm .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-black.png); }
 #workskin .igdm .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-black.png); }
+#workskin .igdm .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-black.png); }
+#workskin .igdm .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 #workskin .ig .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png); }
 #workskin .ig .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-black.png); }
 #workskin .ig .ic.ic-verified, #workskin .igdm .ic.ic-verified { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); }
@@ -1691,6 +1697,7 @@
 #workskin .igdm.theme-dark .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
 #workskin .igdm.theme-dark .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
 #workskin .igdm.theme-dark .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }
+#workskin .igdm.theme-dark .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 #workskin .ig.theme-dark .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
 #workskin .ig.theme-dark .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-white.png); }
 #workskin .ig.theme-dark .stat.saved .ic.ic-save,

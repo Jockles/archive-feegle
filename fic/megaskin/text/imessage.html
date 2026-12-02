@@ -39,6 +39,21 @@
         </span>
       </p>
     </div>
+    <div class="link-card out">
+      <p class="hide"><em>Shane:</em></p>
+      <p class="link-img"><img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="A blurred photo of a hockey game"></p>
+      <p class="link-title">How to sleep the night before a game</p>
+      <p class="link-url">nhl.com</p>
+    </div>
+    <p class="reply in">Ilya replied</p>
+    <p class="quote out"><span class="hide">[Replying to: </span>ok yes. go to sleep, you have a game tomorrow<span class="hide">]</span></p>
+    <p class="msg in"><span class="hide"><em>Ilya:</em> </span>you go to sleep. I am busy with cat</p>
+    <p class="msg in voice">
+      <span class="hide"><em>Ilya:</em> </span>
+      <span class="play ic ic-play">&#9654;</span>
+      <span class="wave"></span>
+      <span class="length">0:14</span>
+    </p>
     <p class="msg out"><span class="hide"><em>Shane:</em> </span>call me?</p>
     <p class="status">Read 11:52 PM</p>
     <p class="msg in typing-indicator">
@@ -86,6 +101,21 @@
         &lt;/span&gt;
       &lt;/p&gt;
     &lt;/div&gt;
+    &lt;div class="link-card out"&gt;
+      &lt;p class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt;&lt;/p&gt;
+      &lt;p class="link-img"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="A blurred photo of a hockey game"&gt;&lt;/p&gt;
+      &lt;p class="link-title"&gt;How to sleep the night before a game&lt;/p&gt;
+      &lt;p class="link-url"&gt;nhl.com&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p class="reply in"&gt;Ilya replied&lt;/p&gt;
+    &lt;p class="quote out"&gt;&lt;span class="hide"&gt;[Replying to: &lt;/span&gt;ok yes. go to sleep, you have a game tomorrow&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;you go to sleep. I am busy with cat&lt;/p&gt;
+    &lt;p class="msg in voice"&gt;
+      &lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;
+      &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+      &lt;span class="wave"&gt;&lt;/span&gt;
+      &lt;span class="length"&gt;0:14&lt;/span&gt;
+    &lt;/p&gt;
     &lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;call me?&lt;/p&gt;
     &lt;p class="status"&gt;Read 11:52 PM&lt;/p&gt;
     &lt;p class="msg in typing-indicator"&gt;
@@ -596,6 +626,24 @@
 
 </details>
 
+<h4>Replies</h4>
+
+<p>When someone replies to a particular message, iMessage shows the message they're replying to as a small faded bubble above the reply, in the colour of whoever sent it. Add a <code>quote</code> line with the old message, then the reply as a normal message. The <code>quote</code> gets <code>out</code> if your point-of-view character sent the old message, so it's blue, or <code>in</code> if the other person did, so it's grey. The hidden words round it are for readers with the workskin off. The small <code>reply</code> line above it is optional:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <p class="reply in">Ilya replied</p>
+    <p class="quote out"><span class="hide">[Replying to: </span>ok yes. go to sleep, you have a game tomorrow<span class="hide">]</span></p>
+    <p class="msg in"><span class="hide"><em>Ilya:</em> </span>you go to sleep. I am busy with cat</p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="reply in"&gt;Ilya replied&lt;/p&gt;
+&lt;p class="quote out"&gt;&lt;span class="hide"&gt;[Replying to: &lt;/span&gt;ok yes. go to sleep, you have a game tomorrow&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+&lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;you go to sleep. I am busy with cat&lt;/p&gt;</code></pre>
+
+<p>If the quoted message is long, cut it short with "..." the way the app does.</p>
+
 <h4>Delivered and Read</h4>
 
 <p>iMessage shows a little status line under your last message. Add it with <code>status</code>, straight after the message it belongs to, and write "Delivered", "Read 11:52 PM" or whatever you like:</p>
@@ -659,7 +707,31 @@
 
 <p>Only sent messages turn green, the same as on a real phone. Messages from someone without an iPhone are grey like everyone else's, so they don't need anything extra.</p>
 
-<h3>Pictures</h3>
+<h4>Voice Messages</h4>
+
+<p>A voice message is a message with <code>voice</code> on it, holding a play button in <code>play</code>, an empty <code>wave</code> span (the CSS draws the sound bars) and the length in <code>length</code>. Here's Ilya's from the chat at the top of the chapter:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <p class="msg in voice">
+      <span class="hide"><em>Ilya:</em> </span>
+      <span class="play ic ic-play">&#9654;</span>
+      <span class="wave"></span>
+      <span class="length">0:14</span>
+    </p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="msg in voice"&gt;
+  &lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;
+  &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+  &lt;span class="wave"&gt;&lt;/span&gt;
+  &lt;span class="length"&gt;0:14&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>Voice notes are built the same way in every chat app (see <a href="core-css.html#heading">Voice Notes</a> in the core CSS). Use <code>out</code> for one your pov character sent, and the play button turns white in the blue bubble.</p>
+
+<h3>Images, Videos and Links</h3>
 
 <p>A picture is built the same way in every chat app. Add <code>gallery</code> to the message, then put a <code>photos one</code> line inside it, with one <code>photo</code> holding the picture tag. The corners are rounded for you. The picture has to be hosted somewhere else (see <a href="core.html#heading">Pictures and Alt Text</a>), and your link goes in <code>src</code>, with your description in <code>alt</code>:</p>
 
@@ -722,6 +794,32 @@
 </ul>
 
 </details>
+
+<p>A video goes in the same way, with <code>video</code> added to the <code>photos one</code> line. It can be a still with a play button, or the real video (see <a href="core.html#videos">Videos</a>).</p>
+
+<h4>Link Cards</h4>
+
+<p>When someone sends a link, iMessage turns it into a card with the page's picture, then its title and website on a grey strip. It's grey whoever sent it. Add a <code>link-card</code> in place of a message, with <code>in</code> or <code>out</code> for the side it sits on. Inside go a hidden name line for readers with the workskin off, the picture in a <code>link-img</code> line, the title in <code>link-title</code>, and the website in <code>link-url</code>:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <div class="link-card out">
+      <p class="hide"><em>Shane:</em></p>
+      <p class="link-img"><img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="A blurred photo of a hockey game"></p>
+      <p class="link-title">How to sleep the night before a game</p>
+      <p class="link-url">nhl.com</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="link-card out"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="link-img"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="A blurred photo of a hockey game"&gt;&lt;/p&gt;
+  &lt;p class="link-title"&gt;How to sleep the night before a game&lt;/p&gt;
+  &lt;p class="link-url"&gt;nhl.com&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The picture has to be hosted somewhere else, like any other picture, with a description in its <code>alt</code>.</p>
 
 <h3>Characters</h3>
 
