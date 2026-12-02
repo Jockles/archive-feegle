@@ -38,6 +38,8 @@ CHAPTERS = [
     ("twitter-classic-css", "Classic Twitter CSS"),
     ("instagram", "Instagram"),
     ("instagram-css", "Instagram CSS"),
+    ("instagram-classic", "Classic Instagram"),
+    ("instagram-classic-css", "Classic Instagram CSS"),
     ("tumblr", "Tumblr"),
     ("tumblr-css", "Tumblr CSS"),
     ("email", "Email"),
