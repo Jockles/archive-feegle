@@ -1088,7 +1088,7 @@
       if (t(m.reposts) || collabsOf(m).length || m.song) return true;
       return era === "igc12" && ((m.photos || []).length > 1 || m.story || m.follow || m.likesLine === "faces" || !m.noStats && (m.noShare === false || m.noSave === false) || m.saved);
     }).length;
-    var st = era === "igc12" && b.type === "igfeed" && (t(b.stories) || b.myStory);
+    var st = b.type === "igfeed" && (t(b.stories) || b.myStory);
     return n ? n + (n === 1 ? " post has things" : " posts have things") : st ? "The feed has Stories" : "";
   }
   var OLD_LIKES = false; // the "312 likes" line, kept for an older Instagram look
@@ -2851,7 +2851,7 @@
             (b.igNav ? "<div>" + field(P + ".igTab", "Page you're on", { type: "select", options: igcTabs(b).map(function (x, k) { return [String(k), x[2]]; }) }) + "</div>" +
               (era === "igc16" ? "<div>" + field(P + ".igAdd", "+ in place of the camera", { type: "check" }) + "</div>" : "<div>" + field(P + ".igSearch", "Search in place of Explore (2015)", { type: "check", re: true }) + "</div>") : "") + "</div>");
         }
-        if (era !== "igc12") {
+        if (!era || b.myStory || t(b.stories)) { // the classic looks had no Stories row, so it only shows here to clear what's kept
           h.push(field(P + ".myStory", "Their own story first", { type: "check" }));
           h.push(field(P + ".stories", "Stories, one name per line", { type: "area", rows: 2, ph: "Rose (close)\nShane\nscott.h (seen)" }));
         }
