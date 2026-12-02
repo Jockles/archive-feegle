@@ -91,7 +91,7 @@
 }
 
 /* "Replying to @someone", under the name line */
-#workskin .twc16 .tw-replying { display: block; margin: 0.05em 0 0 0; color: #657786; font-size: 0.9em; }
+#workskin .twc16 .reply { display: block; margin: 0.05em 0 0 0; color: #657786; font-size: 0.9em; }
 
 #workskin .twc16 .text { display: block; margin: 0.1em 0 0.25em 0; }
 
@@ -210,7 +210,7 @@
 
 #workskin .twc16.big .who { font-size: 1.05em; }
 
-#workskin .twc16.big .tw-replying { margin-top: 0.5em; }
+#workskin .twc16.big .reply { margin-top: 0.5em; }
 
 #workskin .twc16.big .text { margin: 0.5em 0; font-size: 1.45em; line-height: 1.3; }
 
@@ -385,8 +385,8 @@
 #workskin .twc16-feed.theme-dark .time,
 #workskin .twc16.theme-dark .tw-label,
 #workskin .twc16-feed.theme-dark .tw-label,
-#workskin .twc16.theme-dark .tw-replying,
-#workskin .twc16-feed.theme-dark .tw-replying,
+#workskin .twc16.theme-dark .reply,
+#workskin .twc16-feed.theme-dark .reply,
 #workskin .twc16.theme-dark .stats,
 #workskin .twc16-feed.theme-dark .stats,
 #workskin .twc16.theme-dark .tw-date,

@@ -104,16 +104,6 @@
 /* the grey "Details" under a tweet: <p class="tw-details">Details</p> */
 #workskin .twc12 .tw-details { display: block; margin: 0.15em 0 0 0; color: #8899a6; font-size: 0.8em; }
 
-/* a picture in a tweet: <p class="photos"><img src="..." alt="..."></p> */
-#workskin .twc12 .photos { display: block; margin: 0.5em 0 0.3em 0; }
-
-#workskin .twc12 .photos img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  border-radius: 5px;
-}
-
 /* the buttons: reply, retweet, favorite and more, in grey with no numbers */
 #workskin .twc12 .stats {
   display: flex;
