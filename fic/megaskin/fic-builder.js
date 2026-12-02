@@ -1925,7 +1925,8 @@
     "blocks.N.chan:dc": "A server channel has a # before its name, and a locked one has a padlock. 'No header' leaves the top off, for a few messages on their own.",
     "blocks.N.chan:dcdm": "A DM has the other person's name at the top, with their little picture or an @. A group DM has the group's name and picture. 'No header' leaves the top off, for a few messages on their own.",
     "blocks.N.title:dcdm": "The name at the top. Leave it empty to use the other person's name. In a group, it's the group's name.",
-    "blocks.N.dcBack:dc": "The back arrow at the top left, like on a phone. Type a number in the box beside it for a red unread badge.",
+    "blocks.N.dcBack:dc": "The back arrow at the top left, like on a phone.",
+    "blocks.N.dcBadge:dc": "A red badge on the back arrow with how many unread messages there are, like 12. Leave it empty for none.",
     "blocks.N.dcHeadBtns:dc": "The search button at the top right of the header.",
     "blocks.N.dcHeadBtns:dcdm": "The call, video and search buttons at the top right of the header. Pick which ones show.",
     "blocks.N.headSet:dc": "Which of the header's buttons show, from left to right.",
@@ -2768,7 +2769,8 @@
     if (b.chan === "group-none") h.push(field(P + ".title", "Group name", { ph: "Ilya's Car of Doom" }));
     if (head && !dm && !grp) h.push(field(P + ".sub", "What the channel is for", { ph: "for general conversation (keep it clean!)" }));
     if (head) {
-      h.push('<div class="fb-row">' + field(P + ".dcBack", "Back arrow", { type: "check", re: true }) + (b.dcBack ? field(P + ".dcBadge", "", { ph: "Unread (like 12)", cls: "fb-time" }) : "") + "</div>");
+      h.push('<div class="fb-row">' + field(P + ".dcBack", "Back arrow", { type: "check", re: true }) + "</div>");
+      if (b.dcBack) h.push('<div class="fb-acct">' + field(P + ".dcBadge", "Unread count on the back arrow", { ph: "12" }) + "</div>");
       h.push('<div class="fb-row">' + field(P + ".dcHeadBtns", dmKind ? "Call and search buttons" : "Search button", { type: "check", re: true }) + "</div>");
       if (b.dcHeadBtns) h.push('<div class="fb-grid"><div>' + field(P + ".headSet", "Which buttons", { type: "select", options: [["", "Call, video and search"], ["phone search", "Call and search"], ["phone video", "Call and video"], ["search", "Search"]] }) + "</div>" +
         (dmKind || b.dcCall ? "<div>" + field(P + ".dcCall", "Call button", { type: "select", options: [["", "No call"], ["ongoing", "A call going on (green button)"], ["in", "In the call (hang up button)"]] }) + "</div>" : "") + "</div>");
