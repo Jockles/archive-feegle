@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 19: Discord CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=f0950493" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=fb76f1c9" id="creator-style">
 </head>
 <body>
 <header>
@@ -713,6 +713,14 @@
 #workskin .dc .call.missed b { color: rgb(218, 55, 60); }</code></pre>
 
 <p>A call is a grey box of its own between the messages, almost as wide as the chat. The big padding on each side leaves room for the phone on the left and the little pictures on the right, which are placed in those gaps with <code>position: absolute</code>. <code>missed</code> turns the bold line red.</p>
+
+<pre><code>#workskin .dc .call.ongoing &gt; .ic.ic-phone { background-image: url(.../dc-phone-green.png); opacity: 1; }
+
+#workskin .dc .call-bar .ic.ic-hangup.red { background-color: rgb(218, 55, 60); ... }
+
+#workskin .dc .call-video { position: absolute; z-index: 101; top: 68px; right: 0.75rem; width: 50%; ... }</code></pre>
+
+<p><code>ongoing</code> swaps the grey phone for a green one, on a call box or on the call button in the header. The call bar sits under the message box: the picture is placed in its padding on the left and the buttons on the right, each a rounded square with its icon drawn smaller in the middle (<code>background-size</code>), and <code>red</code> makes the hang up button red with a white icon. A video call's picture is taken out of the flow with <code>position: absolute</code> and placed over the top right of the chat, just under the header.</p>
 
 <h3 id="s19-5">19.5 Images and Links</h3>
 
