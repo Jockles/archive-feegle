@@ -6200,6 +6200,18 @@
   background-image: url(https://images.squidge.org/images/2026/12/02/ig12-inbox-white.png);
 }
 
+/* the 2010-11 app icon in the top left corner, if you want it: an empty app-icon span first in the header.
+   <span class="app-icon"></span> */
+#workskin .ig-feed.igc12 .app-icon {
+  display: block;
+  flex: none;
+  width: 1.9em;
+  height: 1.9em;
+  background: url(https://images.squidge.org/images/2026/12/02/Instagram-icon-2010.png) no-repeat center / contain;
+}
+
+#workskin .ig-feed.igc12 .header:has(> .app-icon) .logo { margin-left: 0; margin-right: 0.3em; }
+
 /* before 2014 the button on the right was a refresh arrow: give the icon ic-refresh */
 #workskin .ig-feed.igc12 .header .icon.ic-refresh { background-image: url(https://images.squidge.org/images/2026/12/02/ig12-refresh-white.png); }
 
