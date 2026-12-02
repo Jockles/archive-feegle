@@ -90,8 +90,7 @@
 
 <h4 id="s15-1-3">15.1.3 The 2012-16 Top Bar</h4>
 
-<pre><code>#workskin .ig-feed.igc12 .header,
-#workskin .ig-feed.igc16 .header {
+<pre><code>#workskin .ig-feed.igc12 .header {
   position: sticky;
   top: 0;
   z-index: 3;
@@ -134,7 +133,7 @@
 <details>
 <summary>How it works: keeping the bar at the top</summary>
 
-<p><code>position: sticky</code> with <code>top: 0</code> keeps the bar at the top of the screen while the posts scroll under it, and <code>z-index</code> puts it over the photos as they go past. The first rule covers both old looks, so the 2016-20 bar stays put too.</p>
+<p><code>position: sticky</code> with <code>top: 0</code> keeps the bar at the top of the screen while the posts scroll under it, and <code>z-index</code> puts it over the photos as they go past.</p>
 
 </details>
 
@@ -445,7 +444,14 @@
 
 <h4 id="s15-2-3">15.2.3 The 2016-20 Top Bar</h4>
 
-<pre><code>#workskin .ig-feed.igc16 .header { padding: 0.45em 0.8em; border-bottom: 1px solid #dbdbdb; }
+<pre><code>#workskin .ig-feed.igc16 .header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 0.45em 0.8em;
+  border-bottom: 1px solid #dbdbdb;
+  background: #ffffff;
+}
 
 #workskin .ig-feed.igc16 .add { width: 1.6em; visibility: hidden; font-size: 1em; }
 
@@ -457,7 +463,7 @@
 
 #workskin .ig-feed.igc16 .badge { margin: -1.1em 0 0 -0.45em; }</code></pre>
 
-<p>A white bar with a thin line under it, the logo in the middle and the inbox on the right, with the red dot moved to sit on the inbox.</p>
+<p>A white bar with a thin line under it, the logo in the middle and the inbox on the right, with the red dot moved to sit on the inbox. Like the 2012-16 bar, it stays at the top of the screen while the posts scroll under it (see The 2012-16 Top Bar, above).</p>
 
 <details>
 <summary>How it works: an invisible +</summary>
@@ -569,6 +575,7 @@
 <pre><code>#workskin .ig-feed.igc16.theme-dark .header,
 #workskin .ig-feed.igc16.theme-dark .nav { border-color: #262626; }
 
+#workskin .ig-feed.igc16.theme-dark .header,
 #workskin .ig-feed.igc16.theme-dark .nav { background: #000000; }
 
 #workskin .ig-feed.igc16.theme-dark .header .icon { background-image: url(https://images.squidge.org/images/2026/12/02/ig12-inbox-white.png); }
