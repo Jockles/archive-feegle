@@ -824,6 +824,13 @@
 
 #workskin .face:first-child { margin-left: 0; }
 
+/* in WhatsApp the time sits under the voice note in the same bubble, so voice goes on the bubble's first paragraph */
+#workskin .wa p.voice {
+  display: flex;
+  align-items: center;
+  min-width: 14em;
+}
+
 /* ---- CHAT PHOTOS: pictures sent in a message. They are built the same way in every chat app, with the app's own first word (imsg-, wa-, igdm-, twdm-, dc-):
    <div class="msg in gallery">
      <p class="photos one">
@@ -1539,10 +1546,13 @@
 #workskin .imsg .imsg-send.ic { width: 1.7em; height: 1.7em; vertical-align: baseline; background-color: transparent; background-size: 100%; }
 
 #workskin .imsg .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-black.png); }
+#workskin .imsg .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-black.png); }
+#workskin .imsg .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 #workskin .imsg .ic.ic-imsg-send { background-image: url(https://images.squidge.org/images/2026/11/15/imessage-send.png); }
 
 /* iMessage icons, dark */
 #workskin .imsg.theme-dark .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }
+#workskin .imsg.theme-dark .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 
 /* <<<<<<<<<< MODULE: iMessage (end) <<<<<<<<<< */
 
@@ -2238,6 +2248,8 @@
 #workskin .wa .ic.ic-sent { background-image: url(https://images.squidge.org/images/2026/11/15/tick-grey-light.png); }
 #workskin .wa .ic.ic-delivered { background-image: url(https://images.squidge.org/images/2026/11/15/double-tick-grey-light.png); }
 #workskin .wa .ic.ic-wa-mic { background-image: url(https://images.squidge.org/images/2026/11/15/whatsapp-mic.png); }
+#workskin .wa .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-black.png); }
+#workskin .wa.theme-dark .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 #workskin .wa .ic.ic-wa-send { background-image: url(https://images.squidge.org/images/2026/11/15/whatsapp-send.png); }
 
 /* the call icons sit in their round box, a little smaller than it. They're grey (or red for a missed call) in every theme */
@@ -3252,35 +3264,6 @@
 #workskin .twdm .photo .img-desc { font-size: 1em; }
 
 #workskin .twdm .photos.one .photo .img-desc { padding: 2.25em 1.25em; }
-
-/* a voice message:
-   <p class="msg out voice"><span class="twdm-play ic ic-play">&#9654;</span><span class="twdm-wave"></span><span class="twdm-length">0:02</span></p> */
-#workskin .twdm .msg.voice { min-width: 55%; }
-
-#workskin .twdm .voice .twdm-play,
-#workskin .twdm .voice .twdm-wave,
-#workskin .twdm .voice .twdm-length {
-  display: inline-block;
-  vertical-align: middle;
-}
-
-#workskin .twdm .voice .twdm-play { margin-right: 0.5em; }
-
-#workskin .twdm .voice .twdm-wave {
-  width: 90px;
-  overflow: hidden;
-  white-space: nowrap;
-  opacity: 0.7;
-}
-
-/* the sound bars are drawn with text characters (AO3 won't accept a repeating gradient) */
-#workskin .twdm .voice .twdm-wave::before {
-  content: "\2583\2585\2587\2586\2584\2582\2583\2586\2587\2585\2583\2582\2584\2586\2585\2583\2582\2584\2583\2582";
-  font-size: 0.8em;
-  letter-spacing: 1px;
-}
-
-#workskin .twdm .voice .twdm-length { margin-left: 0.5em; font-size: 0.85em; }
 
 /* the message bar at the bottom: goes after the mob-body, inside the chat, all on one line */
 #workskin .twdm .footer {
@@ -6167,6 +6150,8 @@
 #workskin .igdm .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-black.png); }
 #workskin .igdm .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-black.png); }
 #workskin .igdm .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-black.png); }
+#workskin .igdm .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-black.png); }
+#workskin .igdm .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 #workskin .ig .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png); }
 #workskin .ig .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-black.png); }
 #workskin .ig .ic.ic-verified, #workskin .igdm .ic.ic-verified { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); }
@@ -6184,6 +6169,7 @@
 #workskin .igdm.theme-dark .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
 #workskin .igdm.theme-dark .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
 #workskin .igdm.theme-dark .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }
+#workskin .igdm.theme-dark .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 #workskin .ig.theme-dark .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
 #workskin .ig.theme-dark .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-white.png); }
 #workskin .ig.theme-dark .stat.saved .ic.ic-save,

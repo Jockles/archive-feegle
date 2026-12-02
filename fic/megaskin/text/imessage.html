@@ -39,6 +39,12 @@
         </span>
       </p>
     </div>
+    <p class="msg in voice">
+      <span class="hide"><em>Ilya:</em> </span>
+      <span class="play ic ic-play">&#9654;</span>
+      <span class="wave"></span>
+      <span class="length">0:14</span>
+    </p>
     <p class="msg out"><span class="hide"><em>Shane:</em> </span>call me?</p>
     <p class="status">Read 11:52 PM</p>
     <p class="msg in typing-indicator">
@@ -86,6 +92,12 @@
         &lt;/span&gt;
       &lt;/p&gt;
     &lt;/div&gt;
+    &lt;p class="msg in voice"&gt;
+      &lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;
+      &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+      &lt;span class="wave"&gt;&lt;/span&gt;
+      &lt;span class="length"&gt;0:14&lt;/span&gt;
+    &lt;/p&gt;
     &lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;call me?&lt;/p&gt;
     &lt;p class="status"&gt;Read 11:52 PM&lt;/p&gt;
     &lt;p class="msg in typing-indicator"&gt;
@@ -658,6 +670,30 @@
 &lt;p class="msg out sms"&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;these are going as texts. it's like 2009 in here&lt;/p&gt;</code></pre>
 
 <p>Only sent messages turn green, the same as on a real phone. Messages from someone without an iPhone are grey like everyone else's, so they don't need anything extra.</p>
+
+<h4>Voice Messages</h4>
+
+<p>A voice message is a message with <code>voice</code> on it, holding a play button in <code>play</code>, an empty <code>wave</code> span (the CSS draws the sound bars) and the length in <code>length</code>. Here's Ilya's from the chat at the top of the chapter:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <p class="msg in voice">
+      <span class="hide"><em>Ilya:</em> </span>
+      <span class="play ic ic-play">&#9654;</span>
+      <span class="wave"></span>
+      <span class="length">0:14</span>
+    </p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="msg in voice"&gt;
+  &lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;
+  &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+  &lt;span class="wave"&gt;&lt;/span&gt;
+  &lt;span class="length"&gt;0:14&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>Voice notes are built the same way in every chat app (see <a href="core-css.html#heading">Voice Notes</a> in the core CSS). Use <code>out</code> for one your pov character sent, and the play button turns white in the blue bubble.</p>
 
 <h3>Pictures</h3>
 

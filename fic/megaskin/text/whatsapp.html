@@ -58,6 +58,15 @@
       <p><span class="hide"><em>Lily:</em> </span>so proud of you</p>
       <p class="time">14:07</p>
     </div>
+    <div class="msg in tail">
+      <p class="voice">
+        <span class="hide"><em>Lily:</em> </span>
+        <span class="play ic ic-play">&#9654;</span>
+        <span class="wave"></span>
+        <span class="length">0:47</span>
+      </p>
+      <p class="time">14:08</p>
+    </div>
     <div class="msg in share">
       <p class="hide"><em>Lily:</em></p>
       <div class="link-card">
@@ -187,6 +196,15 @@
       &lt;p class="quote colour8"&gt;&lt;span class="hide"&gt;[Replying to &lt;/span&gt;&lt;b&gt;You&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;br&gt;it's done. I'm alive&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
       &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt; &lt;/span&gt;so proud of you&lt;/p&gt;
       &lt;p class="time"&gt;14:07&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg in tail"&gt;
+      &lt;p class="voice"&gt;
+        &lt;span class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt; &lt;/span&gt;
+        &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+        &lt;span class="wave"&gt;&lt;/span&gt;
+        &lt;span class="length"&gt;0:47&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="time"&gt;14:08&lt;/p&gt;
     &lt;/div&gt;
     &lt;div class="msg in share"&gt;
       &lt;p class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt;&lt;/p&gt;
@@ -1528,6 +1546,36 @@
 </div>
 
 <pre><code>&lt;p class="mob-sys"&gt;Rose changed this group's icon&lt;/p&gt;</code></pre>
+
+<h4>Voice Messages</h4>
+
+<p>A voice message is a message whose first paragraph has <code>voice</code> on it. That paragraph holds a play button in <code>play</code>, an empty <code>wave</code> span (the CSS draws the sound bars) and the length in <code>length</code>, and the time goes underneath as usual. Here's Lily's from the chat at the top of the chapter:</p>
+
+<div class="mob wa">
+  <div class="mob-body">
+    <div class="msg in tail">
+      <p class="voice">
+        <span class="hide"><em>Lily:</em> </span>
+        <span class="play ic ic-play">&#9654;</span>
+        <span class="wave"></span>
+        <span class="length">0:47</span>
+      </p>
+      <p class="time">14:08</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg in tail"&gt;
+  &lt;p class="voice"&gt;
+    &lt;span class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt; &lt;/span&gt;
+    &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+    &lt;span class="wave"&gt;&lt;/span&gt;
+    &lt;span class="length"&gt;0:47&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="time"&gt;14:08&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Voice notes are built the same way in every chat app (see <a href="core-css.html#heading">Voice Notes</a> in the core CSS). Use <code>out</code> for one your pov character sent, with the read ticks after the time.</p>
 
 <h3>Contacts and Calls</h3>
 

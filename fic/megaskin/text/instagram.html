@@ -1762,6 +1762,12 @@
         <span class="photo"><img src="https://picsum.photos/id/429/600/600.jpg" alt="A white bowl full of raspberries"></span>
       </p>
     </div>
+    <p class="msg in voice">
+      <span class="hide"><em>Shane:</em> </span>
+      <span class="play ic ic-play">&#9654;</span>
+      <span class="wave"></span>
+      <span class="length">0:09</span>
+    </p>
     <p class="msg out"><span class="hide"><em>Ilya:</em> </span>are you coming or not</p>
     <p class="status">Seen</p>
     <p class="msg in typing-indicator">
@@ -1825,6 +1831,12 @@
         &lt;span class="photo"&gt;&lt;img src="https://picsum.photos/id/429/600/600.jpg" alt="A white bowl full of raspberries"&gt;&lt;/span&gt;
       &lt;/p&gt;
     &lt;/div&gt;
+    &lt;p class="msg in voice"&gt;
+      &lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;
+      &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+      &lt;span class="wave"&gt;&lt;/span&gt;
+      &lt;span class="length"&gt;0:09&lt;/span&gt;
+    &lt;/p&gt;
     &lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;are you coming or not&lt;/p&gt;
     &lt;p class="status"&gt;Seen&lt;/p&gt;
     &lt;p class="msg in typing-indicator"&gt;
@@ -2628,6 +2640,30 @@
     &lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
+
+<h4>Voice Messages</h4>
+
+<p>A voice message is a message with <code>voice</code> on it, holding a play button in <code>play</code>, an empty <code>wave</code> span (the CSS draws the sound bars) and the length in <code>length</code>. Here's Shane's from the DM at the top of this section:</p>
+
+<div class="mob igdm">
+  <div class="mob-body">
+    <p class="msg in voice">
+      <span class="hide"><em>Shane:</em> </span>
+      <span class="play ic ic-play">&#9654;</span>
+      <span class="wave"></span>
+      <span class="length">0:09</span>
+    </p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="msg in voice"&gt;
+  &lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;
+  &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+  &lt;span class="wave"&gt;&lt;/span&gt;
+  &lt;span class="length"&gt;0:09&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>Voice notes are built the same way in every chat app (see <a href="core-css.html#heading">Voice Notes</a> in the core CSS). Use <code>out</code> for one your pov character sent, and the play button turns white in the purple bubble.</p>
 
 <h4>Replies</h4>
 

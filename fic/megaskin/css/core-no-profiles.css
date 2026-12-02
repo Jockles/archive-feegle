@@ -628,6 +628,13 @@
 
 #workskin .face:first-child { margin-left: 0; }
 
+/* in WhatsApp the time sits under the voice note in the same bubble, so voice goes on the bubble's first paragraph */
+#workskin .wa p.voice {
+  display: flex;
+  align-items: center;
+  min-width: 14em;
+}
+
 /* ---- CHAT PHOTOS: pictures sent in a message. They are built the same way in every chat app, with the app's own first word (imsg-, wa-, igdm-, twdm-, dc-):
    <div class="msg in gallery">
      <p class="photos one">
