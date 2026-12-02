@@ -1225,10 +1225,13 @@
     return ['<p class="' + cls + '">'].concat(L, ["</p>"]);
   }
   // pictures in rows: "1 2" is one on its own, then two side by side
+  // a video: the still (the first picture) with a play button, or the real video, in a photos box marked video
   function tbPhotos(m) {
+    if (m.vidMode === "real" && t(m.dcVideoSrc)) return ['<div class="photos video">', '<p class="tb-row">', '<span class="photo">' + dcVideoTag(m.dcVideoSrc, m.dcVideoTitle) + "</span>", "</p>", "</div>"];
     var ps = (m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); });
     if (!ps.length) return [];
-    var sizes = t(m.rows).split(/\s+/).map(Number).filter(function (n) { return n > 0 && n < 4; }), L = ['<div class="photos">'], k = 0;
+    if (m.vidMode === "still") ps = ps.slice(0, 1);
+    var sizes = t(m.rows).split(/\s+/).map(Number).filter(function (n) { return n > 0 && n < 4; }), L = ['<div class="photos' + (m.vidMode === "still" ? " video" : "") + '">'], k = 0;
     while (k < ps.length) {
       var n = Math.min(sizes.length ? sizes.shift() : 1, ps.length - k);
       L.push('<p class="tb-row' + (n === 2 ? " two" : n === 3 ? " three" : "") + '">');
@@ -1252,10 +1255,10 @@
   function tbSaid(c, a) { return '<p class="said">' + (isProfile(c) ? pSpan("handle", c, a, tbName(c, a)) : '<span class="fake-link">' + esc(tbName(c)) + "</span>") + ":</p>"; }
   function tbNest(chain, own) {
     if (!chain.length) return own;
-    var inner = tbParas(chain[0].text);
+    var inner = tbParas(chain[0].text, tbPhotos(chain[0]));
     for (var k = 1; k <= chain.length; k++) {
       var p = chain[k - 1], c = char(p.who);
-      inner = [tbSaid(c, accOf(c, p.acc, "tb")), '<div class="quoted">'].concat(inner, ["</div>"], k < chain.length ? tbParas(chain[k].text) : own);
+      inner = [tbSaid(c, accOf(c, p.acc, "tb")), '<div class="quoted">'].concat(inner, ["</div>"], k < chain.length ? tbParas(chain[k].text, tbPhotos(chain[k])) : own);
     }
     return inner;
   }
@@ -1273,7 +1276,7 @@
     if (m.oldStyle) { T = T.concat(tbNest(chain, own)); own = []; }
     else chain.forEach(function (e) {
       T.push('<div class="tb-reblog">');
-      T = T.concat(tbBlogLine("tb-blog", e, esc(t(e.time))), tbParas(e.text), ["</div>"]);
+      T = T.concat(tbBlogLine("tb-blog", e, esc(t(e.time))), tbParas(e.text, tbPhotos(e)), ["</div>"]);
     });
     if (!m.oldStyle) (m.asks || []).forEach(function (q) {
       var qc = char(q.who); if (!qc) return;
@@ -2359,6 +2362,24 @@
       field(X + ".checks", "", { type: "select", options: [["", "No checkmarks"], ["2", "2 checkmarks"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"], ["blue", "2 blue"]] }) + "</div>" +
       (isProfile(c) ? accField(X + ".acc", c, "tb") : "");
   }
+  // a video: none, a still (the first picture, with a play button) or the real thing
+  function tbVidFields(P, x) {
+    var h = field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button (the first picture)"], ["real", "A video that really plays (its embed code or link)"]] });
+    if (x.vidMode === "real") h += '<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>";
+    return h;
+  }
+  // pictures in one blog's part of a reblog chain
+  function tbEntryPics(X, bi, mi, k, e) {
+    if (!e.photos) e.photos = [];
+    var h = e.photos.map(function (p, j) {
+      var K = X + ".photos." + j;
+      return '<div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)" }) +
+        field(K + ".land", "Landscape", { type: "check" }) + btn("tbrp-del:" + bi + ":" + mi + ":" + k + ":" + j, "&times;", "Remove") + "</div>";
+    }).join("");
+    h += btn("tbrp-add:" + bi + ":" + mi + ":" + k, "+ Picture");
+    if (e.photos.length > 1 && e.vidMode !== "still") h += field(X + ".rows", "", { ph: "Pictures per row: 1 2" });
+    return h + tbVidFields(X, e);
+  }
   function tbRow(b, bi, m, mi) {
     var P = "blocks." + bi + ".msgs." + mi, h = [], old = !!m.oldStyle;
     if (!m.tbChain) m.tbChain = []; if (!m.asks) m.asks = [];
@@ -2366,7 +2387,8 @@
       field(P + ".time", "", { ph: "2h ago", cls: "fb-time" }) + field(P + ".noTop", "No name line at the top", { type: "check", re: true }) + rowTools(bi, mi, m, true) + "</div>");
     h.push(field(P + ".text", "", { type: "area", rows: 2, ph: "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }));
     h.push(pictureRows(P, bi, mi, m, 10, true));
-    if (m.photos.length > 1) h.push(field(P + ".rows", "Pictures per row", { ph: "1 2 (one, then two side by side)" }));
+    h.push(tbVidFields(P, m));
+    if (m.photos.length > 1 && m.vidMode !== "still") h.push(field(P + ".rows", "Pictures per row", { ph: "1 2 (one, then two side by side)" }));
     if (m.open) {
       var c = char(m.from);
       h.push('<div class="fb-extras">' + fmtButtons());
@@ -2379,7 +2401,8 @@
       m.tbChain.forEach(function (e, k) {
         var X = P + ".tbChain." + k;
         h.push('<div class="fb-acct">' + (old ? '<div class="fb-row">' + field(X + ".who", "", { type: "select", options: castOptions() }) + "</div>" : tbBlogFields(X, e, "5h ago")) +
-          '<div class="fb-row">' + field(X + ".text", "", { type: "area", rows: 2, ph: k === 0 ? "The first post, one paragraph per line" : "What they added" }) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div></div>");
+          '<div class="fb-row">' + field(X + ".text", "", { type: "area", rows: 2, ph: k === 0 ? "The first post, one paragraph per line. A line saying [photos] is where the pictures go" : "What they added" }) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
+          tbEntryPics(X, bi, mi, k, e) + "</div>");
       });
       h.push(btn("tbr-add:" + bi + ":" + mi, "+ Reblog"));
       if (!old) {
@@ -4704,10 +4727,10 @@
   }
   // plain paragraphs (and one photos box, marked [photos] in the words)
   function tbParasBack(ns, m) {
-    var lines = [];
+    var lines = [], seen = false;
     ns.forEach(function (n) {
       if (is(n, "p") && !n.className) lines.push(textBack(inl(n)));
-      else if (m && is(n, "div.photos") && !m.photos.length) { tbPhotosBack(n, m); lines.push("[photos]"); }
+      else if (m && is(n, "div.photos") && !seen) { seen = true; tbPhotosBack(n, m); lines.push("[photos]"); }
       else no();
     });
     // pictures at the very end need no marker
@@ -4716,6 +4739,13 @@
   }
   function tbPhotosBack(div, m) {
     var rows = [];
+    m.photos = m.photos || [];
+    if (div.classList.contains("video")) {
+      var vr = kids(div), vs = vr[0] && kids(vr[0]);
+      if (vr.length !== 1 || !is(vr[0], "p.tb-row") || vr[0].className !== "tb-row" || vs.length !== 1 || !is(vs[0], "span.photo")) no();
+      if (vs[0].querySelector(":scope > img")) m.vidMode = "still";
+      else { dcVideoBack(vs[0], m, "dcVideoSrc", "dcVideoTitle"); m.vidMode = "real"; return; }
+    }
     kids(div).forEach(function (r) {
       if (!is(r, "p.tb-row")) no();
       var ps = kids(r); rows.push(ps.length);
@@ -4734,8 +4764,9 @@
     if (is(ns[0], "p.said") && is(ns[1], "div.quoted")) {
       var sk = inl(ns[0]), nm = sk[0], colon = sk[1];
       if (sk.length !== 2 || !is(nm, "span.fake-link, span.handle") || colon.nodeType !== 3 || colon.nodeValue !== ":") no();
-      var c = tbBlog(nm, null), sub = tbNestBack(kids(ns[1]));
-      return { chain: sub.chain.concat([{ who: c.id, acc: tbAccOf(nm), text: tbParasBack(sub.rest) }]), rest: ns.slice(2) };
+      var c = tbBlog(nm, null), sub = tbNestBack(kids(ns[1])), e = { who: c.id, acc: tbAccOf(nm), photos: [] };
+      e.text = tbParasBack(sub.rest, e);
+      return { chain: sub.chain.concat([e]), rest: ns.slice(2) };
     }
     return { chain: [], rest: ns };
   }
@@ -4763,7 +4794,7 @@
       }
       while (is(T[0], "div.tb-reblog")) {
         var rk = kids(T.shift()), e = {}; if (!is(rk[0], "p.tb-blog")) no();
-        var d2 = tbLineBack(rk.shift(), e); e.time = d2 ? d2.textContent : ""; e.text = tbParasBack(rk);
+        var d2 = tbLineBack(rk.shift(), e); e.time = d2 ? d2.textContent : ""; e.photos = []; e.text = tbParasBack(rk, e);
         m.tbChain.push(e);
       }
       while (is(T[0], "div.tb-ask")) {
@@ -5431,6 +5462,8 @@
       case "face-del": m.faces.splice(n[2], 1); break;
       case "tbr-add": (m.tbChain = m.tbChain || []).push({ who: S.cast[0] ? S.cast[0].id : "", time: "", text: "", reblog: m.tbChain.length > 0 }); break;
       case "tbr-del": m.tbChain.splice(n[2], 1); break;
+      case "tbrp-add": (m.tbChain[n[2]].photos = m.tbChain[n[2]].photos || []).push({ url: "", alt: "", desc: "", land: false }); break;
+      case "tbrp-del": m.tbChain[n[2]].photos.splice(n[3], 1); break;
       case "tba-add": (m.asks = m.asks || []).push({ who: S.cast[0] ? S.cast[0].id : "", verb: "asked", text: "" }); break;
       case "tba-del": m.asks.splice(n[2], 1); break;
       case "collab-add": collabsOf(m).push({ who: S.cast[0] ? S.cast[0].id : "", tick: false }); break;
