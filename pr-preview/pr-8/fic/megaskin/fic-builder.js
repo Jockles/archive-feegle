@@ -3040,10 +3040,11 @@
     if (is(ks[k], "p.call-video")) { var vi = ks[k++].querySelector("img"); if (!vi) no(); b.callVideo = vi.getAttribute("src"); b.callVideoAlt = vi.getAttribute("alt") || ""; }
     var body = is(ks[k], "div.mob-body") ? ks[k++] : null;
     if (is(ks[k], "p.footer")) {
-      var ft = ks[k++], mb = ft.querySelector(".msgbar"), mt = mb && mb.textContent.match(/^Message ([#@])(.*)$/); b.bar = "empty";
+      var ft = ks[k++], mb = ft.querySelector(".msgbar"), mt = mb && mb.textContent.match(/^Message ([#@]?)(.*)$/); b.bar = "empty";
       b.dcFootBtns = !!ft.querySelector(":scope > span.btns");
       // with no header, the name in the message box is the channel's (or, after an @, the DM's)
-      if (mt && b.chan === "none") { if (mt[1] === "@") b.chan = "dm-none"; if (mt[2] !== "general") b.title = mt[2]; }
+      // and with neither, a group's name
+      if (mt && b.chan === "none") { if (mt[1] === "@") b.chan = "dm-none"; else if (!mt[1]) b.chan = "group-none"; if (mt[2] !== "general" || !mt[1]) b.title = mt[2]; }
     }
     // who's typing: their names as typed, matched to a profile's Discord name where there is one
     if (is(ks[k], "p.dc-typing")) b.typers = Array.prototype.map.call(ks[k++].querySelectorAll(":scope > b"), function (x) {
@@ -3102,7 +3103,7 @@
     var bk = body ? kids(body) : [];
     if (is(bk[0], "div.dc-start.group")) {
       // with no header, the group's name and picture come from here
-      var noHead = b.chan === "none"; if (noHead) b.chan = "group-none"; else if (b.chan !== "group") no();
+      var noHead = b.chan === "none" || b.chan === "group-none"; if (noHead) b.chan = "group-none"; else if (b.chan !== "group") no();
       var gk = kids(bk.shift());
       if (is(gk[0], "span.avatars, p.avatar")) {
         var gp = groupPicsBack(gk.shift());
