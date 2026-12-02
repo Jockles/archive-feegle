@@ -329,7 +329,7 @@ window.FB_EXAMPLES = [
       ["Scott", "opening day. thank you all for coming", { time: "2 hours ago", verified: true, under: "New York, New York",
         photos: [{ desc: "A photo of a smoothie stand with a queue round the block" }], likes: "1,207", liked: true, saved: true, likesLine: "none", cmCount: "40" }],
       ["Hayden", "game day. the crew is ready, the coffee is not", { time: "1 hour ago", follow: "button", under: "Montreal, Quebec",
-        photos: [{ desc: "A photo of four kids in matching Montreal jerseys, all pulling faces at the camera" }], likes: "3,482", likesLine: "none", cmCount: "156", more: true }],
+        photos: [{ url: HOCKEYBLUR, alt: "Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus" }], vidMode: "still", likes: "3,482", likesLine: "none", cmCount: "156", more: true }],
       ["Shane", "pierogi night. the kitchen will recover", { time: "3 hours ago", collabs: [["Ilya"]], shape: "portrait", under: "Montreal, Quebec", capName: "shanehollanderhockeyplayer",
         photos: [{ desc: "A tall photo of Shane and Ilya in matching aprons, both covered in flour" }], likes: "52.3K", likesLine: "none", cmCount: "1,876", noCut: true }],
       ["Kip Grady", "my favourite model, who will never know about this post", { time: "5 hours ago", locked: true, shape: "sq", under: "Toronto, Ontario",
@@ -337,6 +337,32 @@ window.FB_EXAMPLES = [
       ["gemma_bakes", "it's a puck. it's bread. it's a pread <<#sourdough>>", { time: "1 hour ago", under: "Toronto, Ontario",
         photos: [{ desc: "A photo of a sourdough loaf shaped like a hockey puck" }], noStats: true, likesLine: "faces", faces: ["Sam", "Ash", "Mar"], likedBy: "samthecat",
         comments: "ash.lilies: please never say pread again\nmarlavender: pread 🏒" }]
+    ]
+  },
+  {
+    label: "Instagram: an old feed (2012 to 2016)",
+    cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife", handle: "hollanderswife" }] }, { name: "Shane", profile: "shane" }],
+    chat: { type: "igfeed", era: "igc12", pov: "Ilya", top: "new", myStory: false },
+    msgs: [
+      ["Shane", "first time making borscht. mom says it's wrong <<#homecooking>>", { time: "5h", under: "Montreal, Quebec", capName: "shanehollanderhockeyplayer",
+        photos: [{ url: "https://picsum.photos/id/292/600/800.jpg", alt: "Chopped onion and other veg on a wooden board" }], likes: "48", likesLine: "count", cmCount: "2",
+        comments: "MetrosMomager: it's not wrong, it's different ❤️\nilya.r: It is wrong" }],
+      ["Ilya", "watched it 40 times. will watch it 40 more <<#shanehollander>>", { time: "10w", acc: "shanewife", story: true, under: "Bell Centre", capName: "hollanderswife",
+        photos: [{ url: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Video: Shane's overtime goal, filmed off the TV", land: true }], vidMode: "still",
+        likes: "131", likeClick: false, likesLine: "count", cmCount: "9" }]
+    ]
+  },
+  {
+    label: "Instagram: an old feed (2016 to 2020)",
+    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
+    chat: { type: "igfeed", era: "igc16", pov: "Ilya", top: "new", myStory: true, stories: "Rose\nShane" },
+    msgs: [
+      ["Rose", "night shoots. send snacks", { time: "2 hours ago", under: "Los Angeles, California", capName: "RoseLandry",
+        photos: [{ desc: "A photo of a film set at night, with a ring of lights round an empty chair" }], likes: "9,804", likesLine: "count", cmCount: "210", comments: "shane.h: on their way" }],
+      ["Shane", "market haul 🍓 <<#offseason>>", { time: "1 day ago", under: "Ottawa, Ontario", capName: "shanehollanderhockeyplayer",
+        photos: [{ url: "https://picsum.photos/id/429/600/600.jpg", alt: "A white bowl full of raspberries" },
+          { url: "https://picsum.photos/id/1080/600/600.jpg", alt: "A close-up of several boxes full of ripe strawberries" }],
+        likes: "12.1K", likesLine: "count", likesCount: "12,140", cmCount: "288" }]
     ]
   },
   {
