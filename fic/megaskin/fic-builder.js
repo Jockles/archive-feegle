@@ -356,6 +356,9 @@
 
   // a voice message: the play button, the sound bars (drawn by the CSS) and how long it is, the same in every chat app
   function voiceSpans(m) { return '<span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">' + esc(t(m.voice)) + "</span>"; }
+  // an edited message's words: with what it said before, the words become an easter egg hiding the old ones
+  function editedWords(m, text) { return m.edited && t(m.editedFrom) && t(text) ? "{{" + t(text) + "|" + t(m.editedFrom) + "}}" : text; }
+  function editedBack(m) { var ef = m.text.match(/^\{\{([^}|]+)\|([^}]+)\}\}$/); if (ef) { m.text = ef[1]; m.editedFrom = ef[2]; } }
   // reading one back: the three spans and nothing else (the hidden name already taken off)
   function voiceBack(ns) {
     ns = ns.filter(function (n) { return n.nodeType === 1 || n.nodeValue.trim(); });
@@ -383,6 +386,12 @@
       if (showWho) body.push('<p class="who">' + (isProfile(c) ? profileName(c) : esc(nameOf(c))) + '<span class="hide">:</span></p>');
       last = out ? "" : m.from;
       var label = b.group && !out ? "" : hideLabel(nameOf(c));
+      // a reply: "Ilya replied" (unless it's taken off), then the message it answers, faded, in the colour of whoever sent it
+      var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo && char(x.from); })[0];
+      if (q) {
+        if (!m.noReplyLine) body.push('<p class="reply ' + side + '">' + esc(t(m.replyLine) || (out ? "You replied" : nameOf(c) + " replied")) + "</p>");
+        body.push('<p class="quote ' + (q.from === b.pov ? "out" : "in") + '"><span class="hide">[Replying to: </span>' + esc(quoteOf(q)) + '<span class="hide">]</span></p>');
+      }
       var bubbles = [];
       if (m.text.trim()) bubbles.push({ cls: "msg " + side + (m.sms ? " sms" : ""), inner: fmt(m.text) });
       var pics = shownPhotos(m);
@@ -399,6 +408,7 @@
         else if (rs.length) body = body.concat(['<div class="' + bb.cls + '">'], ind(rs, 1), ["  <p>" + label + bb.inner + "</p>", "</div>"]);
         else body.push('<p class="' + bb.cls + '">' + label + bb.inner + "</p>");
       });
+      if (hasLink(m)) body = body.concat(chatLinkCard(m, side, m.text.trim() ? "" : nameOf(c)));
       if (m.edited) body.push('<p class="' + (out ? "edited" : "imsg-edited-in") + '">Edited</p>');
       if (m.status.trim()) body.push('<p class="status">' + esc(m.status.trim()) + "</p>");
     });
@@ -589,8 +599,8 @@
       }
       var bubbles = [], pics = shownPhotos(m);
       if (pics.length) bubbles.push([side + " gallery", pics]);
-      if (t(m.text)) bubbles.push([side, fmt(m.text)]);
-      if (t(m.voice)) bubbles.push([side + " voice", '<span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">' + esc(t(m.voice)) + "</span>"]);
+      if (t(m.text)) bubbles.push([side, fmt(editedWords(m, m.text))]);
+      if (t(m.voice)) bubbles.push([side + " voice", voiceSpans(m)]);
       bubbles.forEach(function (bb) {
         // the first message under a name in a group needs no hidden name: the name is just above it
         var lbl = grouped && row.first ? "" : hideLabel(nameOf(c));
@@ -598,6 +608,8 @@
         else to.push('<p class="msg ' + bb[0] + '">' + lbl + bb[1] + "</p>");
         if (grouped) row.first = false;
       });
+      if (hasLink(m)) chatLinkCard(m, side, t(m.text) || pics.length ? "" : nameOf(c)).forEach(function (l) { to.push(l); });
+      if (m.edited) to.push('<p class="edited ' + side + '">Edited</p>'); // under the message it's about
       if (t(m.waReacts)) to.push('<p class="reacts' + (out ? " out" : "") + '"><span class="hide">[Reactions: </span>' + esc(t(m.waReacts)) + '<span class="hide">]</span></p>');
       // in a group, Sent or Seen goes under the row (older chats had it inside)
       if (t(m.status)) { if (grouped && !m.statusIn) { close(); to = body; } to.push('<p class="status">' + esc(t(m.status)) + "</p>"); }
@@ -1185,6 +1197,33 @@
   // a link sent in the chat, as a card: the info and share buttons, the page's picture, its title and the website
   // which one thing a DM message shares, if any
   function igdmKind(m) { return m.link ? "link" : m.hasPost ? (m.postReel ? "reel" : "post") : m.shared ? "story" : ""; }
+  // a link card in an iMessage or Twitter/X DM: the page's picture, its title and its website, each on a line.
+  // A card on its own has a hidden name line first; one under the person's own words doesn't need it
+  function hasLink(m) { var k = m.link; return !!(k && (t(k.title) || t(k.url) || picUrl(k.img || "") || t(k.imgdesc))); }
+  function chatLinkCard(m, side, name) {
+    var k = m.link, u = picUrl(k.img || ""), L = [];
+    if (name) L.push('<p class="hide"><em>' + esc(name) + ":</em></p>");
+    if (u) L.push('<p class="link-img"><img src="' + esc(u) + '" alt="' + esc(t(k.alt)) + '"></p>');
+    else if (t(k.imgdesc)) L.push('<p class="link-img text">[' + esc(t(k.imgdesc)) + "]</p>");
+    if (t(k.title)) L.push('<p class="link-title">' + esc(t(k.title)) + "</p>");
+    if (t(k.url)) L.push('<p class="link-url">' + esc(t(k.url).replace(/^https?:\/\//, "").replace(/\/.*$/, "")) + "</p>");
+    return ['<div class="link-card ' + side + '">'].concat(ind(L, 1), ["</div>"]);
+  }
+  function chatLinkBack(d) {
+    var ks = kids(d), name = "", k = { url: "", showUrl: false, title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" };
+    if (is(ks[0], "p.hide")) { var em = ks.shift().querySelector("em"); if (!em) no(); name = em.textContent.replace(/:$/, ""); }
+    if (is(ks[0], "p.link-img.text")) k.imgdesc = words(ks.shift()).replace(/^\[|\]$/g, "");
+    else if (is(ks[0], "p.link-img")) { var im = ks.shift().querySelector("img"); if (!im) no(); k.img = im.getAttribute("src"); k.alt = im.getAttribute("alt") || ""; }
+    if (is(ks[0], "p.link-title")) k.title = ks.shift().textContent;
+    if (is(ks[0], "p.link-url")) k.url = ks.shift().textContent;
+    if (ks.length) no();
+    return { name: name, link: k };
+  }
+  // what a reply quotes: the words, or what was sent, cut short when it's long
+  function quoteOf(q) {
+    var qt = plain(q.text).trim() || (q.photos.length ? "Photo" : t(q.voice) ? "Voice message" : hasLink(q) ? t(q.link.title) || t(q.link.url) : "");
+    return qt.length > 60 ? qt.slice(0, 57).trim() + "..." : qt;
+  }
   function igdmLink(m, side, label) {
     var k = m.link, u = picUrl(k.img || ""), L = [];
     var btns = (m.linkInfo !== false ? '<span class="ic ic-info"></span>' : "") + (m.linkShare !== false ? '<span class="ic ic-share"></span>' : "");
@@ -1229,7 +1268,7 @@
         var tc = typer(b, m); if (!tc) return;
         var tOut = tc.id === b.pov, tg = b.group && !tOut;
         if (!tg || (row && row.from !== tc.id)) close();
-        if (tg && !row) row = { from: tc.id, first: true, lines: (b.pics !== false ? [circle("avatar", tc, null)] : []).concat(['<p class="who">' + igNameHTML(tc, null) + '<span class="hide">:</span></p>']) };
+        if (tg && !row) row = { from: tc.id, first: true, lines: (b.pics !== false ? [circle("avatar", tc, null).replace(/^<span/, "<p").replace(/<\/span>$/, "</p>")] : []).concat(['<p class="who">' + igNameHTML(tc, null) + '<span class="hide">:</span></p>']) };
         if (tg) row.first = false;
         (tg ? row.lines : body).push('<p class="msg ' + (tOut ? "out" : "in") + ' typing-indicator"><span class="hide">' + typingHide(tc, true) + "</span><span></span><span></span><span></span></p>");
         return;
@@ -1239,7 +1278,8 @@
       var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo && char(x.from); })[0];
       if (!grouped || (row && row.from !== m.from)) close();
       if (grouped && !row) {
-        row = { from: m.from, first: true, lines: b.pics !== false ? [circle("avatar", c, null)] : [] };
+        // the picture is a p of its own, so AO3 doesn't wrap it in one
+        row = { from: m.from, first: true, lines: b.pics !== false ? [circle("avatar", c, null).replace(/^<span/, "<p").replace(/<\/span>$/, "</p>")] : [] };
         // a reply's "replied to" line takes the place of the name line
         if (!q) row.lines.push('<p class="who">' + igNameHTML(c, null) + '<span class="hide">:</span></p>');
       }
@@ -1264,7 +1304,7 @@
       // a shared story: the story in an outlined box, then the words sent with it (work saved before had only the box, in the text)
       var story = m.shared ? (m.storyText === undefined ? m.text : m.storyText) : "", said = m.shared && m.storyText === undefined ? "" : m.text;
       if (t(story)) parts.push(["igdm-shared" + (out ? " me" : ""), fmt(story)]); // the phone owner's story box goes on the right
-      if (t(said)) parts.push(["msg " + side, fmt(said)]);
+      if (t(said)) parts.push(["msg " + side, fmt(editedWords(m, said))]);
       if (t(m.voice)) parts.push(["msg " + side + " voice", voiceSpans(m)]);
       // the reactions pill is a line of its own, straight after the last bubble (or card)
       var rx = igdmReacts(m, side), last = -1;
@@ -1273,6 +1313,7 @@
         if (x[0] === "link") igdmLink(m, side, label()).forEach(function (l) { to.push(l); });
         else if (x[0] === "gallery") chatGallery("igdm", "msg " + side + " gallery", label(), pics).forEach(function (l) { to.push(l); });
         else if (x[0] === "post") { label(); igdmPost(m, side, grouped ? igName(c) : nameOf(c)).forEach(function (l) { to.push(l); }); }
+        else if (x[0] === "msg " + side && m.edited) to.push('<p class="edited ' + side + '">Edited</p>', '<p class="' + x[0] + '">' + label() + x[1] + "</p>");
         else to.push('<p class="' + x[0] + '">' + label() + x[1] + "</p>");
         if (i === last && rx) to.push(rx);
       });
@@ -1818,7 +1859,8 @@
         h.push(btn("tap-add:" + bi + ":" + mi, "+ Tapback"));
       }
       if (wa) h.push(field(P + ".fwd", "Forwarded", { type: "check" }));
-      if (!imsg) h.push(replyField(b, P, mi));
+      h.push(replyField(b, P, mi));
+      if (imsg && m.replyTo) h.push('<div class="fb-row">' + field(P + ".noReplyLine", "No 'replied' line above it", { type: "check" }) + field(P + ".replyLine", "", { ph: me ? "You replied" : nameOf(char(m.from)) + " replied" }) + "</div>");
       // the bubble
       if (imsg) h.push(field(P + ".sms", "Green SMS bubble", { type: "check" }));
       if (wa) {
@@ -1878,6 +1920,17 @@
             field(K + ".imgdesc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + "</div>");
         }
       }
+      if (imsg || dm) {
+        // a link card: the page's picture, title and website
+        if (!m.link) h.push(btn("link-add:" + bi + ":" + mi, "+ Link card"));
+        else {
+          var LK = P + ".link";
+          h.push('<div class="fb-acct"><p class="hint">Link card (under the message, or on its own with no words): ' + btn("link-del:" + bi + ":" + mi, "Remove") + "</p>" +
+            field(LK + ".url", "", { ph: "Web address", wrap: true }) + field(LK + ".title", "", { ph: "The page's title", wrap: true }) +
+            field(LK + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(LK + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) +
+            field(LK + ".imgdesc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + "</div>");
+        }
+      }
       if (wa) {
         if (!m.link) h.push(btn("link-add:" + bi + ":" + mi, "+ Link preview"));
         else {
@@ -1892,7 +1945,8 @@
       }
       h.push(field(P + ".voice", "Voice message length", { ph: "0:02" }));
       // under the bubble
-      if (!dm && !ig) h.push(field(P + ".edited", "Edited", { type: "check" }));
+      h.push(field(P + ".edited", "Edited", { type: "check", re: true }));
+      if ((dm || ig) && m.edited) h.push(field(P + ".editedFrom", "What it said before (hidden, shown on a click)", {}));
       if (wa && me) h.push(field(P + ".tick", "Ticks", { type: "select", options: [["read", "Read (blue)"], ["delivered", "Delivered (grey)"], ["sent", "Sent (one tick)"], ["", "None"]] }));
       if (imsg) h.push(field(P + ".status", "Line under it (e.g. Delivered, or Read 11:52 PM)", {}));
       if (wa) h.push('<div class="fb-row">' + field(P + ".waReacts", "Reactions", { ph: "❤️ 😂" }) + field(P + ".waCount", "Count", { ph: "2", cls: "fb-time" }) + "</div>");
@@ -2790,8 +2844,28 @@
     b.bar = "none";
     if (is(ks[k], "p.footer")) { var f = ks[k++].querySelector(".msgbar"); if (!f) no(); barBack(b, f, 2); }
     if (ks[k]) no();
-    var who = null, m = null;
+    var who = null, m = null, pend = null;
+    // a reply: the "replied" line (if there is one) and the quote wait for the message they belong to
+    function answer(x) {
+      if (!pend) return;
+      if (!pend.quote) no();
+      var mine = x.from === b.pov, q = b.msgs.slice().reverse().filter(function (y) { return char(y.from) && y !== x && (y.from === b.pov ? "out" : "in") === pend.quote.side && quoteOf(y) === pend.quote.text; })[0];
+      if (!q) no();
+      x.replyTo = q.id;
+      if (pend.line == null) x.noReplyLine = true;
+      else { if (pend.side !== (mine ? "out" : "in")) no(); if (pend.line !== (mine ? "You replied" : nameOf(char(x.from)) + " replied")) x.replyLine = pend.line; }
+      pend = null;
+    }
     kids(body).forEach(function (p) {
+      if (is(p, "p.reply")) { if (pend) no(); pend = { line: p.textContent, side: p.classList.contains("out") ? "out" : "in" }; return; }
+      if (is(p, "p.quote")) { if (pend && pend.quote) no(); pend = pend || { line: null }; pend.quote = { side: p.classList.contains("out") ? "out" : "in", text: noHide(p).textContent }; return; }
+      if (is(p, "div.link-card")) {
+        var lc = chatLinkBack(p), lout = p.classList.contains("out"); if (!lout && !p.classList.contains("in")) no();
+        if (!lc.name) { if (!m || !char(m.from) || hasLink(m) || !m.text || (m.from === b.pov) !== lout || pend) no(); m.link = lc.link; return; }
+        var lf = lout ? owner(b, lc.name) : personByName(lc.name, true);
+        b.msgs.push(m = newMsg(lf.id, "")); m.link = lc.link; answer(m); who = null; return;
+      }
+      if (pend && !is(p, "p.msg, div.msg")) no();
       // tapbacks: reacts lines first, then the message (in its own p, or the pictures)
       var taps = [];
       if (is(p, "div.msg")) {
@@ -2827,7 +2901,7 @@
       if (gal) { if (ns.length) no(); m.photos = gal.photos; }
       else if (cl.contains("voice")) m.voice = voiceBack(ns);
       else { m.text = textBack(ns); m.sms = cl.contains("sms"); }
-      b.msgs.push(m);
+      b.msgs.push(m); answer(m);
     });
     return b;
   };
@@ -3028,6 +3102,13 @@
         if (is(p, "p.mob-sys")) { b.msgs.push(m = newMsg("sys", textBack(inl(p)))); return; }
         if (is(p, "p.reply")) { quote = { to: p.textContent.replace(/^Replied to /, "") }; return; }
         if (is(p, "p.quote")) { if (!quote) no(); var qc = p.cloneNode(true); qc.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); quote.text = qc.textContent; return; }
+        if (is(p, "div.link-card")) {
+          var lc = chatLinkBack(p), lout = p.classList.contains("out"); if (!lout && !p.classList.contains("in")) no();
+          if (!lc.name) { if (!m || !char(m.from) || hasLink(m) || !(m.text || m.photos.length) || (m.from === b.pov) !== lout || quote) no(); m.link = lc.link; return; }
+          var lf = lout ? owner(b, lc.name) : personByName(lc.name, true);
+          b.msgs.push(m = newMsg(lf.id, "")); m.link = lc.link; return;
+        }
+        if (is(p, "p.edited")) { if (!m || !m.text || m.edited || p.classList.contains("out") !== (m.from === b.pov) || p.textContent !== "Edited") no(); m.edited = true; editedBack(m); return; }
         if (is(p, "p.reacts")) { if (!m) no(); var rc = p.cloneNode(true); rc.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); m.waReacts = rc.textContent; return; }
         if (is(p, "p.status")) { if (!m) no(); m.status = p.textContent; m.statusIn = !!who; return; }
         if (is(p, "p.msg.typing-indicator")) {
@@ -3505,8 +3586,11 @@
     // two pictures at the top, or rows with names: a group, even with no one else talking yet
     b.group = !!(head.querySelector("span.ig-collab") || body.querySelector("div.row"));
     // the messages first, so the people in the header pictures are already in the cast
-    var m = null, shared = [], replies = [], quote = null, lastBubble = null;
+    var m = null, shared = [], replies = [], quote = null, lastBubble = null, editNext = null;
     function line(p, who) {
+      // "Edited" goes just above the words it's about
+      if (is(p, "p.edited")) { if (editNext || p.textContent !== "Edited") no(); editNext = p.classList.contains("out") ? "out" : "in"; return; }
+      if (editNext && !(is(p, "p.msg:not(.voice):not(.typing-indicator)") && p.classList.contains(editNext))) no();
       // a reactions pill belongs to the bubble (or card) just before it, on the same side
       if (is(p, "p.reacts")) {
         if (!lastBubble || quote || p.classList.contains("out") !== lastBubble.out) no();
@@ -3544,7 +3628,7 @@
         var ns = inl(p); name = labelOf(ns);
         if (sh) { m.shared = true; m.storyText = textBack(ns); }
         else if (p.classList.contains("voice")) m.voice = voiceBack(ns);
-        else m.text = textBack(ns);
+        else { m.text = textBack(ns); if (editNext) { m.edited = true; editedBack(m); editNext = null; } }
       }
       if (!sh) lastBubble = { m: m, out: out };
       if (who) m.from = who.id;
@@ -3557,7 +3641,7 @@
     }
     kids(body).forEach(function (n) {
       if (!is(n, "div.row")) { line(n, null); return; }
-      var rk = kids(n), pf = is(rk[0], "span.avatar") ? rk.shift() : null, wp = rk[0], who;
+      var rk = kids(n), pf = is(rk[0], "p.avatar") ? rk.shift() : null, wp = rk[0], who;
       if (!pf) b.pics = false;
       if (is(wp, "p.who")) { rk.shift(); who = igPerson(wp); }
       else if (is(wp, "p.reply")) {
@@ -4119,8 +4203,8 @@
       if (c.matches(".mob.igdm, .mob.twdm")) Array.prototype.slice.call(c.querySelectorAll(".avatar, .avatar")).forEach(function (x) {
         x.setAttribute("class", x.getAttribute("class").replace(/(^|\s)(ig|tw)-pfp(?=\s|$)/, "$1avatar")); hit = true;
       });
-      // the picture beside a Discord name was a span: now it's a p, so AO3 doesn't wrap it in one of its own
-      if (c.matches(".mob.dc")) Array.prototype.slice.call(c.querySelectorAll("div.row > span.avatar")).forEach(function (x) {
+      // the picture beside a Discord or Instagram DM name was a span: now it's a p, so AO3 doesn't wrap it in one of its own
+      if (c.matches(".mob.dc, .mob.igdm")) Array.prototype.slice.call(c.querySelectorAll("div.row > span.avatar")).forEach(function (x) {
         var p = document.createElement("p"); p.className = x.className;
         while (x.firstChild) p.appendChild(x.firstChild);
         x.parentNode.replaceChild(p, x); hit = true;
