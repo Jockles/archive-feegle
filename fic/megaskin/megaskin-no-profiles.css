@@ -1318,6 +1318,44 @@
   text-align: center;
 }
 
+/* ---------- iMessage: Link cards and replies ---------- */
+
+/* a link card: the page's picture, then its title and address on a grey strip. It's grey on both sides.
+   <div class="link-card out">
+     <p class="link-img"><img src="..." alt="..."></p>
+     <p class="link-title">The page's title</p>
+     <p class="link-url">nhl.com</p>
+   </div> */
+#workskin .imsg .link-card.in,
+#workskin .imsg .link-card.out {
+  max-width: 70%;
+  border-radius: 18px;
+  background: #e9e9eb;
+  color: #000000;
+}
+
+#workskin .imsg .link-card .link-title { padding-top: 0.5em; font-size: 0.9em; }
+
+#workskin .imsg .link-card .link-url { padding-bottom: 0.55em; font-size: 0.8em; color: #8e8e93; opacity: 1; }
+
+/* a reply: the message being replied to sits above as a small faded bubble, in its own colour.
+   <p class="quote out"><span class="hide">[Replying to: </span>the old message<span class="hide">]</span></p>
+   then the reply as a normal msg. The "Shane replied" reply line above it is optional. */
+#workskin .imsg p.quote.in,
+#workskin .imsg p.quote.out {
+  max-width: 65%;
+  margin: 0.4em 0 0.15em;
+  padding: 0.35em 0.75em;
+  border: 0;
+  border-radius: 18px;
+  font-size: 0.85em;
+  opacity: 0.5;
+}
+
+#workskin .imsg p.quote.in { margin-right: auto; background: #e9e9eb; color: #000000; }
+
+#workskin .imsg p.quote.out { margin-left: auto; background: #0a84ff; color: #ffffff; }
+
 /* ---------- iMessage: Links ---------- */
 
 #workskin .imsg .in .fake-link, #workskin .imsg .in a:not(.tl) { color: #0a84ff; }
@@ -1334,6 +1372,10 @@
   background: #262628;
   color: #ffffff;
 }
+
+#workskin .imsg.theme-dark .link-card.in,
+#workskin .imsg.theme-dark .link-card.out,
+#workskin .imsg.theme-dark p.quote.in { background: #262628; color: #ffffff; }
 
 #workskin .imsg.theme-dark .reacts,
 #workskin .imsg.theme-dark .reacts::before,
@@ -3189,6 +3231,26 @@
   box-shadow: 0 0 0 0.35em #eff3f4;
 }
 
+/* a link card under a DM: the page's picture, then its title and address, in a box with a thin border. The same on both sides.
+   <div class="link-card out">
+     <p class="link-img"><img src="..." alt="..."></p>
+     <p class="link-title">The page's title</p>
+     <p class="link-url">nhl.com</p>
+   </div> */
+#workskin .twdm .link-card.in,
+#workskin .twdm .link-card.out {
+  max-width: 70%;
+  margin-top: 0.3em;
+  border: 1px solid #cfd9de;
+  border-radius: 1em;
+  background: #ffffff;
+  color: #0f1419;
+}
+
+#workskin .twdm .link-card .link-title { padding-top: 0.5em; font-size: 0.9em; font-weight: normal; }
+
+#workskin .twdm .link-card .link-url { padding-bottom: 0.55em; font-size: 0.8em; color: #536471; opacity: 1; }
+
 /* ---------- Twitter/X: Links ---------- */
 
 #workskin .tw .fake-link, #workskin .tw a:not(.tl),
@@ -3378,6 +3440,11 @@
 }
 
 #workskin .twdm.theme-dark { background: #000000; color: #e7e9ea; border-color: #2f3336; }
+
+#workskin .twdm.theme-dark .link-card.in,
+#workskin .twdm.theme-dark .link-card.out { border-color: #2f3336; background: #000000; color: #e7e9ea; }
+
+#workskin .twdm.theme-dark .link-card .link-url { color: #71767b; }
 
 #workskin .twdm.theme-dark .mob-header { background: #000000; color: #e7e9ea; border-bottom-color: #2f3336; }
 

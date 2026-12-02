@@ -1084,6 +1084,26 @@
   box-shadow: 0 0 0 0.35em #eff3f4;
 }
 
+/* a link card under a DM: the page's picture, then its title and address, in a box with a thin border. The same on both sides.
+   <div class="link-card out">
+     <p class="link-img"><img src="..." alt="..."></p>
+     <p class="link-title">The page's title</p>
+     <p class="link-url">nhl.com</p>
+   </div> */
+#workskin .twdm .link-card.in,
+#workskin .twdm .link-card.out {
+  max-width: 70%;
+  margin-top: 0.3em;
+  border: 1px solid #cfd9de;
+  border-radius: 1em;
+  background: #ffffff;
+  color: #0f1419;
+}
+
+#workskin .twdm .link-card .link-title { padding-top: 0.5em; font-size: 0.9em; font-weight: normal; }
+
+#workskin .twdm .link-card .link-url { padding-bottom: 0.55em; font-size: 0.8em; color: #536471; opacity: 1; }
+
 /* ---------- Twitter/X: Links ---------- */
 
 #workskin .tw .fake-link, #workskin .tw a:not(.tl),
@@ -1273,6 +1293,11 @@
 }
 
 #workskin .twdm.theme-dark { background: #000000; color: #e7e9ea; border-color: #2f3336; }
+
+#workskin .twdm.theme-dark .link-card.in,
+#workskin .twdm.theme-dark .link-card.out { border-color: #2f3336; background: #000000; color: #e7e9ea; }
+
+#workskin .twdm.theme-dark .link-card .link-url { color: #71767b; }
 
 #workskin .twdm.theme-dark .mob-header { background: #000000; color: #e7e9ea; border-bottom-color: #2f3336; }
 
