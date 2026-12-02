@@ -1185,7 +1185,7 @@
     // the button on the right: the old looks had the inbox (and before 2014 a refresh arrow)
     var era = igEra(b), ic = era ? b.igIcon || "inbox" : "heart";
     var ico = ic === "inbox" ? '<span class="icon ic ic-inbox">&#128229;</span>' : ic === "refresh" ? '<span class="icon ic ic-refresh">&#8635;</span>' : '<span class="icon ic ic-heart">&#9825;</span>';
-    if (b.top !== "none") L.push('<p class="header">' + (era === "igc12" && b.igAppIcon ? '<span class="app-icon"></span>' : "") + '<span class="add">+</span><span class="logo">Instagram</span>' + ico +
+    if (b.top !== "none") L.push('<p class="header">' + (era && b.igAppIcon ? '<span class="app-icon"></span>' : "") + '<span class="add">+</span><span class="logo">Instagram</span>' + ico +
       (b.top === "new" ? '<span class="badge"><span class="hide"> (new)</span></span>' : "") + "</p>");
     L = L.concat(igStories(b), posts, ["</div>"]);
     if (era && b.igNav) L = L.concat(igcNav(b));
@@ -2842,7 +2842,7 @@
       if (feed) {
         h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it?", { type: "select", options: castOptions() }) + "</div><div>" +
           field(P + ".top", "Top bar", { type: "select", options: [["new", "With the red dot"], ["plain", "No red dot"], ["none", "None"]] }) + "</div>" +
-          (era === "igc12" && b.top !== "none" ? "<div>" + field(P + ".igAppIcon", "2010 app icon", { type: "check" }) + "</div>" : "") +
+          (era && b.top !== "none" ? "<div>" + field(P + ".igAppIcon", era === "igc12" ? "2010 app icon" : "Camera icon on the left", { type: "check" }) + "</div>" : "") +
           (era && b.top !== "none" ? "<div>" + field(P + ".igIcon", "Button on the right", { type: "select", options: [["", "Inbox"], ["heart", "Heart"]].concat(era === "igc12" ? [["refresh", "Refresh arrow (2012-13)"]] : []) }) + "</div>" : "") + "</div>");
         if (era) {
           h.push('<div class="fb-grid"><div>' + field(P + ".igNav", "Buttons along the bottom", { type: "check", re: true }) + "</div>" +
@@ -4442,7 +4442,7 @@
     } else if (ks.length !== 1) no();
     ks = kids(ks[0]);
     b.top = "none"; b.myStory = false;
-    if (is(ks[0], "p.header")) { var hd = ks.shift(); b.igAppIcon = !!hd.querySelector(":scope > span.app-icon"); if (b.igAppIcon && (igEra(b) !== "igc12" || hd.firstElementChild.className !== "app-icon" || hd.firstElementChild.childNodes.length)) no(); b.top = hd.querySelector(".badge") ? "new" : "plain"; b.igIcon = hd.querySelector(".ic-inbox") ? "inbox" : hd.querySelector(".ic-refresh") ? "refresh" : "heart"; }
+    if (is(ks[0], "p.header")) { var hd = ks.shift(); b.igAppIcon = !!hd.querySelector(":scope > span.app-icon"); if (b.igAppIcon && (!igEra(b) || hd.firstElementChild.className !== "app-icon" || hd.firstElementChild.childNodes.length)) no(); b.top = hd.querySelector(".badge") ? "new" : "plain"; b.igIcon = hd.querySelector(".ic-inbox") ? "inbox" : hd.querySelector(".ic-refresh") ? "refresh" : "heart"; }
     if (is(ks[0], "div.ig-stories")) {
       b.stories = Array.prototype.map.call(ks.shift().querySelectorAll("p.ig-story"), function (p) {
         var pc = p.querySelector(".avatar"), sn = p.querySelector(".ig-story-name"); if (!pc || !sn) no();
