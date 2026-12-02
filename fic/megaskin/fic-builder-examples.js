@@ -362,13 +362,16 @@ window.FB_EXAMPLES = [
     label: "Discord: a group DM",
     cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }],
     chat: { type: "dc", chan: "group", title: "Ilya's Car of Doom", groupPics: ["Rose", "haydenpike"], online: "1 Online", dcBack: true, dcBadge: "4",
-      dcHeadBtns: true, headSet: "phone search", dcFootBtns: true, dcStart: true, pov: "Ilya" },
+      dcHeadBtns: true, headSet: "phone search", dcCall: "in", dcFootBtns: true, dcStart: true, pov: "Ilya", callBar: true },
     msgs: [
       ["dcjoin", "irozanov added haydenpike to the group.", { by: "haydenpike", plainB: true, time: "06/10/2026 10:02" }],
       ["dccall", "Call Ended", { callLen: "20 minutes – 06/10/2026 10:31", callFaces: ["Ilya", "Rose"] }],
       ["dcrenamed", "PoseyRosey changed the group name: **Ilya's Car of Doom**. <<Edit group>>", { time: "06/10/2026 10:34" }],
       ["Rose", "it's a term of endearment", { time: "06/10/2026 10:34" }],
-      ["Ilya", "I do not endear. I drive", { time: "06/10/2026 10:35" }]
+      ["Ilya", "I do not endear. I drive", { time: "06/10/2026 10:35" }],
+      ["dccall", "Ongoing Call", { ongoing: true, callLen: "00:07:48", callFaces: ["Ilya", "Rose"] }],
+      ["haydenpike", "why are you two on a call. you're in the same car", { time: "06/10/2026 10:43" }],
+      ["Ilya", "Rose is in back seat. she is navigator. I cannot hear her over music", { time: "06/10/2026 10:44" }]
     ]
   },
   {
