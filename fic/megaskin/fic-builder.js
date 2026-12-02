@@ -120,6 +120,8 @@
     if (chat.faces) b.faces = chat.faces.map(function (n) { return ids[n]; });
     if (chat.typers) b.typers = chat.typers.map(function (n) { return ids[n]; });
     if (chat.dmWith) b.dmWith = ids[chat.dmWith];
+    if (chat.callWith) b.callWith = ids[chat.callWith] || chat.callWith;
+    if (chat.callBarWho) b.callBarWho = ids[chat.callBarWho];
     if (chat.startFaceList) b.startFaceList = chat.startFaceList.map(function (x) { return { emoji: x.emoji || "", pic: x.pic || "", alt: x.alt || "" }; });
     if (chat.groupPics) b.groupPics = chat.groupPics.map(function (n) { return ids[n]; });
     if (chat.startBtnList) b.startBtnList = chat.startBtnList.map(function (x) { return { text: x.text, colour: x.colour || "" }; });
@@ -773,6 +775,14 @@
     L.push("</div>");
     return L;
   }
+  // who or what the call is with: someone in the cast, or a name and picture typed in (a new group, a voice channel)
+  function dcCallDefault(b) { return dcDm(b) ? dcWith(b) : b.chan === "group" || b.chan === "group-none" ? char((b.groupPics || [])[0]) : null; }
+  function dcCallWho(b) {
+    var c = b.callWith !== "custom" && (char(b.callWith) || dcCallDefault(b));
+    return c || { kind: "oneoff", name: dcCallName(b), colour: b.callColour || "1", initials: t(b.callInitials), pic: t(b.callPic), alt: t(b.callPicAlt), showInitials: true };
+  }
+  function dcCallNameDefault(b) { return dcDm(b) ? (dcWith(b) ? dcPlain(dcWith(b)) : "Someone") : t(b.title) || (b.chan === "group" || b.chan === "group-none" ? "Group" : "General"); }
+  function dcCallName(b) { return t(b.callName) || dcCallNameDefault(b); }
   function dcHTML(b) {
     b0 = b;
     var dm = dcDm(b), grp = b.chan === "group" || b.chan === "group-none", L = ['<div class="' + containerClass(b, "dc") + '">'];
@@ -866,10 +876,16 @@
     var ty = (b.typers || []).map(char).filter(Boolean);
     if (ty.length) L.push('  <p class="dc-typing typing-indicator"><span></span><span></span><span></span>' + (ty.length > 3 ? "Several people are typing..." :
       ty.map(function (c) { return "<b>" + esc(dcPlain(c)) + "</b>"; }).reduce(function (s, x, i, a) { return s + (i ? (i === a.length - 1 ? " and " : ", ") : "") + x; }, "") + (ty.length > 1 ? " are typing..." : " is typing...")) + "</p>");
-    // in a call: your picture and name at the very bottom, then the mic, speaker and hang up buttons
-    var cb = b.callBar && (char(b.callBarWho) || char(b.pov) || S.cast[0]);
-    if (cb) L.push('  <p class="call-bar">' + dcAvatar(cb) + '<span class="hide"> </span>' + esc(dcPlain(cb)) +
-      '<span class="btns"><span class="ic ic-mic">&#127908;</span><span class="ic ic-speaker">&#128266;</span><span class="ic ic-hangup red">&#128222;</span></span></p>');
+    // in a call: your own profile box, then the call (who or what you're calling) with the mic, speaker and hang up buttons
+    var me = b.callBar && (char(b.callBarWho) || char(b.pov) || S.cast[0]);
+    if (me) {
+      var st = /^(online|idle|dnd)$/.test(b.profDot) ? " " + b.profDot : "";
+      if (b.profBox !== false) L.push('  <div class="profile-bar">', "    " + dcAvatar(me, "p").replace('class="avatar', 'class="avatar' + st),
+        '    <p class="who ' + dcColour(me) + '">' + dcNameHTML(me) + dcTag(me) + "</p>",
+        '    <p class="status"><span class="ic ic-voice-channel">&#128264;</span>' + (t(b.profText) ? " • " + esc(t(b.profText)) : "") + "</p>", "  </div>");
+      L.push('  <p class="call-bar">' + circle("avatar", dcCallWho(b)) + '<span class="hide"> </span>\n<span class="ic ic-voice-channel">&#128264;</span> ' + esc(dcCallName(b)) +
+        '\n<span class="btns"><span class="ic ic-mic' + (b.callMuted ? " muted" : "") + '">&#127908;</span><span class="ic ic-speaker">&#128266;</span><span class="ic ic-hangup red">&#128222;</span></span></p>');
+    }
     L.push("</div>");
     return L.join("\n");
   }
@@ -2210,8 +2226,18 @@
     h.push('<details class="fb-foot"' + (b.footOpen !== false ? " open" : "") + ' data-open="' + P + '.footOpen"><summary>Footer</summary>');
     h.push(field(P + ".bar", "Message box", { type: "select", re: true, options: [["none", "None"], ["empty", "Yes"]] }));
     if (b.bar === "empty") h.push(field(P + ".dcFootBtns", "Gift, emoji and voice buttons beside it", { type: "check" }));
-    h.push('<div class="fb-row">' + field(P + ".callBar", "In a call (a bar at the bottom with the mic, speaker and hang up buttons)", { type: "check", re: true }) +
-      (b.callBar ? field(P + ".callBarWho", "", { type: "select", options: [["", "Whose screen it is"]].concat(castOptions()) }) : "") + "</div>");
+    h.push(field(P + ".callBar", "In a call (your profile box, then the call bar with the mic, speaker and hang up buttons)", { type: "check", re: true }));
+    if (b.callBar) {
+      if (b.profBox === undefined) b.profBox = true;
+      h.push('<div class="fb-acct">' + field(P + ".profBox", "Your profile box, above the call", { type: "check", re: true }) + (b.profBox === false ? "" : '<div class="fb-row">' + field(P + ".callBarWho", "", { type: "select", options: [["", "Whose screen it is"]].concat(castOptions()) }) +
+        field(P + ".profDot", "", { type: "select", options: [["", "No dot"], ["online", "Online"], ["idle", "Idle"], ["dnd", "Do not disturb"]] }) + "</div>" +
+        field(P + ".profText", "Your status", { ph: "🚗 driving everyone to thanksgiving" })) +
+        '<p class="hint">The call:</p><div class="fb-row">' + field(P + ".callWith", "Who are you calling?", { type: "select", re: true, options: [["", "Who the chat is with (a group: its first picture)"], ["custom", "Someone else, or a new group (type a name, add a picture)"]].concat(castOptions()) }) +
+        field(P + ".callName", "The call's name", { ph: dcCallNameDefault(b) }) + "</div>" +
+        (b.callWith === "custom" ? '<div class="fb-row">' + field(P + ".callPic", "", { type: "url", ph: "Picture link (upload it somewhere first)" }) + field(P + ".callPicAlt", "", { ph: "Describe the picture" }) +
+          (picUrl(b.callPic || "") ? "" : field(P + ".callColour", "", { type: "select", options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; }) }) + field(P + ".callInitials", "", { ph: "Initials", cls: "fb-time" })) + "</div>" : "") +
+        field(P + ".callMuted", "Mic muted", { type: "check" }) + "</div>");
+    }
     h.push('<p class="hint">Who\'s typing, under the message box:' + help(P + ".typers") + "</p>");
     b.typers.forEach(function (x, k) {
       h.push('<div class="fb-row">' + field(P + ".typers." + k, "", { type: "select", options: castOptions() }) + btn("typer-del:" + i + ":" + k, "&times;", "Remove") + "</div>");
@@ -3056,15 +3082,9 @@
       var pc = !x.children.length && S.cast.filter(function (c) { return isProfile(c) && dcPlain(c) === x.textContent; })[0];
       return (pc || dcWho(x)).id;
     });
-    // the call bar: whose picture and name it is
-    if (is(ks[k], "p.call-bar")) {
-      var cbp = ks[k++], cbk = kids(cbp), cpp = cbk[0] && cbk[0].querySelector(":scope > span.pfp[class*=pfp-]"); if (!is(cbk[0], "span.avatar")) no();
-      var cbx = cbp.cloneNode(true); cbx.querySelectorAll(":scope > span").forEach(function (y) { y.remove(); });
-      var cbc = cpp ? personBySlug(cpp.className.match(/pfp-([a-z0-9-]+)/)[1]) : personByName(words(cbx), true);
-      if (!cpp) looks(cbc, cbk[0]);
-      b.callBar = true; b.callBarWho = cbc.id;
-    }
-    if (ks[k]) no();
+    // in a call: your profile box and the call bar, read once the messages are in (so their people are known)
+    var pbar = is(ks[k], "div.profile-bar") ? ks[k++] : null, cbar = is(ks[k], "p.call-bar") ? ks[k++] : null;
+    if (ks[k] || pbar && !cbar) no();
     var m = null;
     function sys(n) {
       if (n.classList.contains("dc-new")) {
@@ -3258,10 +3278,35 @@
         else { b.msgs[start].dcReplyWho = quote.who.id; b.msgs[start].dcReplyText = quote.text; }
       }
     });
+    if (cbar) {
+      b.callBar = true; b.profBox = !!pbar;
+      if (pbar) {
+        var pk = kids(pbar); if (pk.length !== 3 || !is(pk[0], "p.avatar") || !is(pk[1], "p.who") || !is(pk[2], "p.status")) no();
+        var pc = dcWho(pk[1]); looks(pc, pk[0]);
+        b.callBarWho = pc.id; b.profDot = ["online", "idle", "dnd"].filter(function (x) { return pk[0].classList.contains(x); })[0] || "";
+        var sx = pk[2].cloneNode(true); sx.querySelectorAll("span").forEach(function (y) { y.remove(); }); b.profText = sx.textContent.replace(/^\s*•\s*/, "").trim();
+      }
+      var ck2 = kids(cbar), ca = ck2[0]; if (!is(ca, "span.avatar") || !is(ck2[2], "span.ic-voice-channel") || !is(ck2[ck2.length - 1], "span.btns")) no();
+      b.callMuted = !!cbar.querySelector(".ic-mic.muted");
+      var nx = cbar.cloneNode(true); nx.querySelectorAll(":scope > span").forEach(function (y) { y.remove(); }); var cname = nx.textContent.trim();
+      // who it's with: a profile, or someone in the chat with that picture, or else a name and picture of its own
+      var cpf = ca.querySelector(":scope > span.pfp[class*=pfp-]"), cim = ca.querySelector("img"), cw = null;
+      if (cpf) cw = personBySlug(cpf.className.match(/pfp-([a-z0-9-]+)/)[1]);
+      else if (!cim) { var ctx = ca.textContent.trim(), ccol = (ca.className.match(/(?:^|\s)colour(\d+)/) || [])[1]; cw = S.cast.filter(function (x) { return !isProfile(x) && !picUrl(x.pic) && initials(x) === ctx && x.colour === ccol; })[0] || null; }
+      b._callName = cname;
+      if (cw) b.callWith = cw.id;
+      else { b.callWith = "custom"; b.callPic = cim ? cim.getAttribute("src") : ""; b.callPicAlt = cim ? cim.getAttribute("alt") || "" : ""; b.callColour = (ca.className.match(/(?:^|\s)colour(\d+)/) || [])[1] || "1"; b.callInitials = cim ? "" : ca.textContent.trim(); }
+    }
     if (dcDm(b)) {
       var title = b.title, me = b.msgs.filter(function (x) { var c = char(x.from); return c && (other ? c !== other : dcPlain(c) !== title); })[0];
       b.pov = me ? me.from : "";
       if (other) b.dmWith = other.id;
+    }
+    // the call's picture and name: left as the chat's own when they're the same
+    if (cbar) {
+      if (b.callWith !== "custom" && dcCallDefault(b) && b.callWith === dcCallDefault(b).id) b.callWith = "";
+      b.callName = b._callName === dcCallNameDefault(b) ? "" : b._callName; delete b._callName;
+      if (b.callWith === "custom" && b.callInitials === initials({ kind: "oneoff", name: dcCallName(b), initials: "" })) b.callInitials = "";
     }
     return b;
   };
@@ -3759,7 +3804,11 @@
   // stays on one line; one with a block inside puts every child on its own line, two spaces in; one with only inline
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
-  var SPLIT_SAFE = ["div.call", "div.row", "p.call-bar", "p.call-video", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.ig-collab", "span.ig-like-pfp", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
+  var SPLIT_SAFE = ["+p.call-bar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "div.call", "div.call.missed", "div.call.ongoing", "div.profile-bar", "div.row", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.ig-collab", "span.ig-like-pfp", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-"; }).map(function (x) { return x.replace(/^\+/, ""); });
+  var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
+  var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
   var FMT_BOXES = "mob dc tw-feed ig-feed tb-feed twc12-feed twc16-feed tw tw-reply ig igdm tb gm mail twdm wa imsg twc12 twc16".split(" ");
   var FMT_BLOCK = "div p table thead tbody tr td th ul ol li details summary blockquote h1 h2 h3 h4 h5 h6 pre hr".split(" ");
   var FMT_VOID = ["img", "br", "hr", "input"];
@@ -3796,7 +3845,7 @@
     if (!c) return app;
     return { "tw-reply": "tw", twdm: "tw", igdm: "ig", twc12: "twc", twc16: "twc" }[c] || c.replace("-feed", "").replace(/^twc1[26]$/, "twc");
   }
-  function fmtLines(n, ind, app) {
+  function fmtLines(n, ind, app, parent) {
     app = fmtApp(n, app || "");
     var pad = new Array(ind + 1).join(" ");
     if (n.kind === "text") return [pad + fmtOne(n).trim()];
@@ -3805,15 +3854,24 @@
     var blocky = kids.some(function (k) { return k.kind === "el" && FMT_BLOCK.indexOf(k.tag) >= 0; });
     if (n.tag === "pre") return null;
     var named = kids.some(function (k) { return k.kind === "el" && k.classes.length; });
-    if (!kids.length || words && !blocky || !words && !blocky && (SPLIT_SAFE.indexOf(fmtSig(n)) < 0 && SPLIT_SAFE.indexOf(app + ":" + fmtSig(n)) < 0 || !named)) return [pad + fmtOne(n).trim()];
-    if (words) return null;
-    var out = [pad + n.raw], gap = [];
-    for (var j = 0; j + 1 < n.kids.length; j++) { var a = n.kids[j]; if (fmtWs(a) && (a.raw.match(/\n/g) || []).length > 1 && j > 0) gap.push(n.kids[j + 1]); }
+    function on(list, x) { return list.indexOf(x) >= 0 || list.indexOf(app + ":" + x) >= 0; }
+    var sig = fmtSig(n), safe = on(FMT_SAFE, sig), wsafe = on(FMT_WORDS, sig);
+    if (parent && on(FMT_ONE, parent + " > " + sig)) return [pad + fmtOne(n).trim()];
+    if (!kids.length || words && !blocky && !(wsafe && named) || !words && !blocky && (!safe || !named)) return [pad + fmtOne(n).trim()];
+    if (words && blocky) return null;
+    var out = [pad + n.raw], gap = [], glued = [];
+    for (var j = 0; j + 1 < n.kids.length; j++) {
+      var a = n.kids[j], b2 = n.kids[j + 1];
+      if (fmtWs(a) && (a.raw.match(/\n/g) || []).length > 1 && j > 0) gap.push(b2);
+      // words in a row: only break where there was a space
+      if (words && a.kind === "text" && a.raw.trim() && !/\s$/.test(a.raw)) glued.push(b2);
+      if (words && b2.kind === "text" && b2.raw.trim() && !/^\s/.test(b2.raw) && !fmtWs(a)) glued.push(b2);
+    }
     for (var k = 0; k < kids.length; k++) {
       var c = kids[k];
       if (gap.indexOf(c) >= 0 && out.length > 1) out.push("");
-      if (k && c.tag === "span" && c.classes.indexOf("hide") >= 0 && out.length > 1) { out[out.length - 1] += fmtOne(c); continue; }
-      var sub = fmtLines(c, ind + 2, app);
+      if (k && (c.tag === "span" && c.classes.indexOf("hide") >= 0 || glued.indexOf(c) >= 0) && out.length > 1) { out[out.length - 1] += c.kind === "text" ? fmtOne(c).replace(/\s+$/, "") : fmtOne(c); continue; }
+      var sub = fmtLines(c, ind + 2, app, sig);
       if (!sub) return null;
       out = out.concat(sub);
     }
