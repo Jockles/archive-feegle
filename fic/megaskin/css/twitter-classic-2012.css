@@ -88,8 +88,10 @@
 
 #workskin .twc12 .text { display: block; margin: 0.1em 0 0.15em 0; }
 
-/* #hashtags, @mentions, links */
-#workskin .twc12 .fake-link { color: #2b9bd8; }
+/* #hashtags, @mentions, links: plain black in the timeline, and only blue once the tweet is opened (big) */
+#workskin .twc12 .fake-link { color: inherit; }
+
+#workskin .twc12.big .fake-link { color: #2b9bd8; }
 
 /* "Retweeted by Shane" under the words: <p class="tw-label"><span class="ic ic-tw-repost">&#8644;</span> Retweeted by Shane</p> */
 #workskin .twc12 .tw-label {
@@ -103,16 +105,6 @@
 
 /* the grey "Details" under a tweet: <p class="tw-details">Details</p> */
 #workskin .twc12 .tw-details { display: block; margin: 0.15em 0 0 0; color: #8899a6; font-size: 0.8em; }
-
-/* a picture in a tweet: <p class="photos"><img src="..." alt="..."></p> */
-#workskin .twc12 .photos { display: block; margin: 0.5em 0 0.3em 0; }
-
-#workskin .twc12 .photos img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  border-radius: 5px;
-}
 
 /* the buttons: reply, retweet, favorite and more, in grey with no numbers */
 #workskin .twc12 .stats {
@@ -240,14 +232,23 @@
 
 #workskin .twc12-feed.no-scroll .app-screen { max-height: none; overflow-y: visible; }
 
+/* the tweets sit in a white box with rounded corners, on a pale grey-blue background */
+#workskin .twc12-feed .app-screen { background: #e4eaee; }
+
 #workskin .twc12-feed .twc12 {
   width: auto;
-  margin: 0;
-  border: 0;
-  border-bottom: 1px solid #e1e8ed;
+  margin: 0 0.6em;
+  border: 1px solid #c9d3da;
+  border-top: 0;
   border-radius: 0;
   font-size: 1em;
 }
+
+#workskin .twc12-feed .header + .twc12 { margin-top: 0.6em; border-top: 1px solid #c9d3da; border-radius: 5px 5px 0 0; }
+
+#workskin .twc12-feed .twc12:last-child { margin-bottom: 0.6em; border-radius: 0 0 5px 5px; }
+
+#workskin .twc12-feed .header + .twc12:last-child { border-radius: 5px; }
 
 /* the blue bar along the top: a back arrow or the page's buttons, the page name in the middle, search and write a tweet on the right.
    <p class="header"><span class="icon ic ic-back">&#8592;</span><span class="twc-title">Tweet</span><span class="icon ic ic-tw-search">&#128269;</span><span class="icon ic ic-tw-compose">&#9998;</span></p> */
@@ -277,7 +278,28 @@
   font-size: 1.15em;
 }
 
-#workskin .twc12-feed .header .icon { flex: none; width: 1.4em; height: 1.4em; }
+/* the bird in place of the page name, as on the home timeline: add bird to the twc-title. The word stays for readers with the workskin off.
+   <span class="twc-title bird">Home</span> */
+#workskin .twc12-feed .twc-title.bird {
+  height: 1.5em;
+  overflow: hidden;
+  text-indent: -100em;
+  white-space: nowrap;
+  background: url(https://images.squidge.org/images/2026/12/02/twc-bird-white.png) no-repeat center / contain;
+}
+
+/* each button in the bar sits in its own darker blue box */
+#workskin .twc12-feed .header .icon {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  padding: 0.2em 0.35em;
+  background-color: #2a7fc4;
+  background-origin: content-box;
+  border: 1px solid #1d5f96;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
 
 #workskin .twc12-feed .twc-title + .icon { margin-left: auto; }
 

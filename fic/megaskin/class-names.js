@@ -263,7 +263,17 @@ var MEGASKIN_RENAMES = [
   ["ig-link", "fake-link"],
   ["tb-link", "fake-link"],
   ["tw-reply-bar", "reply-bar"],
-  ["twc-reply-bar", "reply-bar"]
+  ["twc-reply-bar", "reply-bar"],
+  ["wa-caption", "caption"],
+  ["ig-caption", "caption"],
+  ["igdm-post-caption", "caption"],
+  ["tw-replying", "reply"],
+  ["igdm-post-by", "top"],
+  ["igdm-post-img", "photo"],
+  ["igdm-post", "post"],
+  ["ig-collab", "avatars"],
+  ["ig-like-pfps", "faces"],
+  ["ig-like-pfp", "face"]
 ];
 
 // Names that did nothing and were taken out.

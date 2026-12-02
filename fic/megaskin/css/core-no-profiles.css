@@ -103,7 +103,7 @@
 }
 
 /* the tiny circles in Instagram's "Liked by" line get smaller initials */
-#workskin .ig .ig-like-pfp .pfp::before { font-size: 0.75em; }
+#workskin .ig .face .pfp::before { font-size: 0.75em; }
 
 /* Instagram's account picture is bigger than its text, so its initials need a bigger size */
 #workskin .ig .top .avatar .pfp::before { font-size: 1.4em; }
@@ -128,15 +128,23 @@
   margin: 0 auto;
 }
 
-/* ---- VIDEOS, two ways, in any chat app:
+/* ---- VIDEOS, two ways, in any chat or feed:
    A still: a picture with a play button over it. Add video to the photos (or to a link card's link-img):
    <p class="photos one video"><span class="photo"><img src="..." alt="..."></span></p>
+   In a Twitter/X tweet the picture goes straight in the photos: <p class="photos video"><img src="..." alt="..."></p>
+   In an Instagram post it goes straight in the photo: <p class="photo real video"><img src="..." alt="..."></p>
+   Classic Twitter had no videos, so they're left out of it.
    A real video you can play: the video's own embed code (its iframe) or a video tag, in place of the photo span:
    <p class="photos one video"><iframe src="..."></iframe></p>
    The play button only goes over a picture, never over a real video. ---- */
-#workskin .link-img.video:has(> img) { position: relative; }
+#workskin .link-img.video:has(> img),
+#workskin .tw .photos.video:has(> img),
+#workskin .tw-reply .photos.video:has(> img) { position: relative; }
 
 #workskin .photos.video .photo:has(> img)::after,
+#workskin .tw .photos.video:has(> img)::after,
+#workskin .tw-reply .photos.video:has(> img)::after,
+#workskin .ig .photo.video:has(> img)::after,
 #workskin .link-img.video:has(> img)::after {
   content: "";
   position: absolute;
@@ -153,8 +161,10 @@
   background-size: 1.25em;
 }
 
-#workskin .photos iframe,
-#workskin .photos video,
+#workskin .msg .photos iframe,
+#workskin .msg .photos video,
+#workskin .ig .photo iframe,
+#workskin .ig .photo video,
 #workskin .link-img iframe,
 #workskin .link-img video {
   display: block;
@@ -164,7 +174,8 @@
   border: 0;
 }
 
-#workskin .photos iframe,
+#workskin .msg .photos iframe,
+#workskin .ig .photo iframe,
 #workskin .link-img iframe { aspect-ratio: 16 / 9; }
 
 /* text that only shows when the reader has "Hide Creator's Style" on, or in a download. */
@@ -348,8 +359,7 @@
 #workskin .gm .gm-pfp.colour1,
 #workskin .ig .avatar.colour1,
 #workskin .ig-feed .avatar.colour1,
-#workskin .face.colour1,
-#workskin .ig .ig-like-pfp.colour1 { background-color: #b5733a; }
+#workskin .face.colour1 { background-color: #b5733a; }
 
 #workskin .mob .avatar.colour2,
 #workskin .tw .avatar.colour2,
@@ -361,8 +371,7 @@
 #workskin .gm .gm-pfp.colour2,
 #workskin .ig .avatar.colour2,
 #workskin .ig-feed .avatar.colour2,
-#workskin .face.colour2,
-#workskin .ig .ig-like-pfp.colour2 { background-color: #3a3a3c; }
+#workskin .face.colour2 { background-color: #3a3a3c; }
 
 #workskin .mob .avatar.colour3,
 #workskin .tw .avatar.colour3,
@@ -374,8 +383,7 @@
 #workskin .gm .gm-pfp.colour3,
 #workskin .ig .avatar.colour3,
 #workskin .ig-feed .avatar.colour3,
-#workskin .face.colour3,
-#workskin .ig .ig-like-pfp.colour3 { background-color: #7a2b4e; }
+#workskin .face.colour3 { background-color: #7a2b4e; }
 
 #workskin .mob .avatar.colour4,
 #workskin .tw .avatar.colour4,
@@ -387,8 +395,7 @@
 #workskin .gm .gm-pfp.colour4,
 #workskin .ig .avatar.colour4,
 #workskin .ig-feed .avatar.colour4,
-#workskin .face.colour4,
-#workskin .ig .ig-like-pfp.colour4 { background-color: #2f7d6b; }
+#workskin .face.colour4 { background-color: #2f7d6b; }
 
 #workskin .mob .avatar.colour5,
 #workskin .tw .avatar.colour5,
@@ -400,8 +407,7 @@
 #workskin .gm .gm-pfp.colour5,
 #workskin .ig .avatar.colour5,
 #workskin .ig-feed .avatar.colour5,
-#workskin .face.colour5,
-#workskin .ig .ig-like-pfp.colour5 { background-color: #3b5ea8; }
+#workskin .face.colour5 { background-color: #3b5ea8; }
 
 #workskin .mob .avatar.colour6,
 #workskin .tw .avatar.colour6,
@@ -413,8 +419,7 @@
 #workskin .gm .gm-pfp.colour6,
 #workskin .ig .avatar.colour6,
 #workskin .ig-feed .avatar.colour6,
-#workskin .face.colour6,
-#workskin .ig .ig-like-pfp.colour6 { background-color: #6b4fa0; }
+#workskin .face.colour6 { background-color: #6b4fa0; }
 
 #workskin .mob .avatar.colour7,
 #workskin .tw .avatar.colour7,
@@ -426,8 +431,7 @@
 #workskin .gm .gm-pfp.colour7,
 #workskin .ig .avatar.colour7,
 #workskin .ig-feed .avatar.colour7,
-#workskin .face.colour7,
-#workskin .ig .ig-like-pfp.colour7 { background-color: #a8383b; }
+#workskin .face.colour7 { background-color: #a8383b; }
 
 #workskin .mob .avatar.colour8,
 #workskin .tw .avatar.colour8,
@@ -439,8 +443,7 @@
 #workskin .gm .gm-pfp.colour8,
 #workskin .ig .avatar.colour8,
 #workskin .ig-feed .avatar.colour8,
-#workskin .face.colour8,
-#workskin .ig .ig-like-pfp.colour8 { background-color: #4e7a2c; }
+#workskin .face.colour8 { background-color: #4e7a2c; }
 
 #workskin .mob .avatar.colour9,
 #workskin .tw .avatar.colour9,
@@ -452,8 +455,7 @@
 #workskin .gm .gm-pfp.colour9,
 #workskin .ig .avatar.colour9,
 #workskin .ig-feed .avatar.colour9,
-#workskin .face.colour9,
-#workskin .ig .ig-like-pfp.colour9 { background-color: #8c6d1f; }
+#workskin .face.colour9 { background-color: #8c6d1f; }
 
 #workskin .mob .avatar.colour10,
 #workskin .tw .avatar.colour10,
@@ -465,8 +467,7 @@
 #workskin .gm .gm-pfp.colour10,
 #workskin .ig .avatar.colour10,
 #workskin .ig-feed .avatar.colour10,
-#workskin .face.colour10,
-#workskin .ig .ig-like-pfp.colour10 { background-color: #2a7390; }
+#workskin .face.colour10 { background-color: #2a7390; }
 
 /* names: a bit brighter than the circles, so they are easy to read as text.
    In a WhatsApp quoted reply, the colour goes on the line down the side and the name. */
@@ -1032,6 +1033,50 @@
 #workskin .igdm .reacts .count,
 #workskin .twdm .reacts .count { margin-left: 0.3em; font-size: 0.9em; opacity: 0.7; }
 
+/* ---------- Feed parts borrowed from another app ----------
+   Change the app on a post's top line (tw, twc12, twc16, ig, tb) and the whole post changes app.
+   Not every app has every part, so these rules give a plain look to a part in the apps that don't have their own. */
+
+/* the post's words: a tweet's text, an Instagram caption and a Tumblr post's text all swap */
+#workskin .ig .text { display: block; padding: 0.15em 0.9em; }
+
+#workskin .tw .caption,
+#workskin .tw-reply .caption { display: block; margin: 0.2em 0 0.4em 0; }
+
+#workskin .twc12 .caption,
+#workskin .twc16 .caption { display: block; margin: 0.1em 0 0.25em 0; }
+
+#workskin .tb .caption { display: block; padding: 0.3em 0.9em 0.8em 0.9em; }
+
+/* the menu at the end of the top line. Where the app has no picture for that icon, its typed symbol shows instead */
+#workskin .tw .top .menu,
+#workskin .tw-reply .top .menu,
+#workskin .twc12 .top .menu { float: right; margin-left: auto; opacity: 0.5; }
+
+#workskin .tw .menu.ic,
+#workskin .tw-reply .menu.ic,
+#workskin .twc12 .menu.ic,
+#workskin .twc16 .menu.ic:not(.ic-dropdown),
+#workskin .ig .menu.ic:not(.ic-ig-lines):not(.ic-more),
+#workskin .tb .menu.ic:not(.ic-more) {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  text-indent: 0;
+  background-image: none;
+}
+
+/* Follow in the top line */
+#workskin .tw .top .follow,
+#workskin .tw-reply .top .follow,
+#workskin .twc12 .top .follow,
+#workskin .twc16 .top .follow { margin-left: 0.3em; color: #1d9bf0; font-weight: bold; }
+
+#workskin .tw .top .follow::before,
+#workskin .tw-reply .top .follow::before,
+#workskin .twc12 .top .follow::before,
+#workskin .twc16 .top .follow::before { content: "\00b7\00a0"; color: #8899a6; font-weight: normal; }
+
 /* ---- ONE PART PER LINE: AO3 turns the line breaks in your code into <br> tags. Between the parts of these rows a line break is never wanted, so it is hidden, and the code can be written with each part on its own line. ---- */
 #workskin .top > br,
 #workskin .ig-person > br,
@@ -1039,7 +1084,6 @@
 #workskin .ig-carousel-info > br,
 #workskin .footer > br,
 #workskin .igdm-post-btns > br,
-#workskin .igdm-post-by > br,
 #workskin .typing-indicator > br,
 #workskin .voice > br,
 #workskin .tb-row > br,
@@ -1052,8 +1096,6 @@
 #workskin .dc-option > br,
 #workskin .who > br,
 #workskin .mob-header > br,
-#workskin .ig-collab > br,
-#workskin .avatar > br,
 #workskin .avatar > br,
 #workskin .photo > br,
 #workskin .back > br,

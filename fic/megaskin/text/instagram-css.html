@@ -130,7 +130,7 @@
 
 #workskin .ig .top:has(&gt; .avatar.story) { min-height: 36px; padding-left: 57px; }
 
-#workskin .ig .top:has(&gt; .ig-collab) { min-height: 32px; padding-left: 57px; }
+#workskin .ig .top:has(&gt; .avatars) { min-height: 32px; padding-left: 57px; }
 
 #workskin .ig .top:has(&gt; .menu) { padding-right: 2.6em; }
 
@@ -163,7 +163,7 @@
 <details>
 <summary>How it works: the small grey line and the other lines</summary>
 
-<p>The account line is a row that wraps. Each account name is an <code>who</code> span in bold, and the last, plain span drops onto its own line in small grey (a lighter grey in dark mode), for the song or the place. The other lines - <code>counts</code>, <code>ig-caption</code>, <code>ig-comment</code>, <code>ig-view-all</code> and <code>time</code> - are just the same thing with different sizes and greys.</p>
+<p>The account line is a row that wraps. Each account name is an <code>who</code> span in bold, and the last, plain span drops onto its own line in small grey (a lighter grey in dark mode), for the song or the place. The other lines - <code>counts</code>, <code>caption</code>, <code>ig-comment</code>, <code>ig-view-all</code> and <code>time</code> - are just the same thing with different sizes and greys.</p>
 
 </details>
 
@@ -172,7 +172,8 @@
 <h4>The Buttons</h4>
 
 <pre><code>#workskin .ig .stats {
-  display: block;
+  display: flex;
+  align-items: center;
   overflow: hidden;
   padding: 0.6em 0.9em 0.1em 0.9em;
   font-size: 1.1em;
@@ -189,6 +190,7 @@
 
 #workskin .ig .stat {
   display: inline-block;
+  flex: none;
   margin: 0 1.125em 0 0;
   font-size: 0.8em;
   font-weight: bold;
@@ -245,7 +247,7 @@
 </details>
 
 <pre><code>#workskin .ig .stat.right {
-  float: right;
+  margin-left: auto;
   margin-right: 0;
 }
 
@@ -255,33 +257,13 @@
 #workskin .ig .stat.saved .ic.ic-save,
 #workskin .ig .tog[open] .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-filled-black.png); }</code></pre>
 
-<p>The save button floats to the far right. A liked heart swaps its picture for Instagram's red one, and a saved bookmark for a filled-in one, either when the reader clicks or when the button has <code>liked</code> or <code>saved</code> on it.</p>
+<p>The row is a flex row, so the gaps between buttons are the same whether or not there are line breaks between them in your code (AO3 takes those out). <code>margin-left: auto</code> pushes the save button to the far right. A liked heart swaps its picture for Instagram's red one, and a saved bookmark for a filled-in one, either when the reader clicks or when the button has <code>liked</code> or <code>saved</code> on it.</p>
 
 <h4>Liked By, With Faces</h4>
 
-<pre><code>#workskin .ig .ig-like-pfp {
-  display: inline-block;
-  position: relative;
-  box-sizing: content-box;
-  width: 18px;
-  height: 18px;
-  margin-left: -8px;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  overflow: hidden;
-  vertical-align: middle;
-}
+<pre><code>#workskin .ig .counts.liked-by { font-weight: normal; }</code></pre>
 
-#workskin .ig .ig-like-pfp:first-child { margin-left: 0; }</code></pre>
-
-<p>Each face is a tiny circle with a white edge, and the <em>negative</em> left margin pulls each one <code>8px</code> back over the one before, so they overlap.</p>
-
-<details>
-<summary>How it works: keeping each face's edge on top</summary>
-
-<p>The first one doesn't need pulling back. <code>position: relative</code> keeps each face's edge on top of the picture before it: the picture inside a <code>pfp</code> span is placed with <code>position</code>, and without it the pictures would be drawn over every edge. This is why the faces have to be on one line of code with no gaps: a space between two inline things takes up room, and would push them apart again.</p>
-
-</details>
+<p>The little faces are the same <code>faces</code> row every app uses, so their CSS is in the Core (see Faces in the Core CSS chapter). Instagram only makes the "Liked by" words normal weight, with the names in bold.</p>
 
 <h3>Photos</h3>
 
@@ -757,7 +739,7 @@
 
 <p>A collab post's two pictures sit in a 36px box.</p>
 
-<pre><code>#workskin .ig .top .ig-collab {
+<pre><code>#workskin .ig .top .avatars {
   position: absolute;
   top: 0.875em;
   left: 1.125em;
@@ -766,7 +748,7 @@
   margin: -2px 0 0 0;
 }
 
-#workskin .ig .top .ig-collab .avatar {
+#workskin .ig .top .avatars .avatar {
   position: absolute;
   top: 0;
   right: 0;
@@ -775,7 +757,7 @@
   margin: 0;
 }
 
-#workskin .ig .top .ig-collab .avatar + .avatar {
+#workskin .ig .top .avatars .avatar + .avatar {
   top: auto;
   right: auto;
   bottom: 0;
@@ -786,7 +768,7 @@
   border: 2px solid #ffffff;
 }
 
-#workskin .ig .top .ig-collab .avatar + .avatar + .avatar { display: none; }</code></pre>
+#workskin .ig .top .avatars .avatar + .avatar + .avatar { display: none; }</code></pre>
 
 <p>Only two pictures fit in the circle, so if a third one sneaks in, it's hidden.</p>
 
@@ -936,7 +918,7 @@
   <li><strong>DMs:</strong> everything starting <code>.igdm</code>.</li>
   <li><strong>The top bar and Stories row:</strong> <code>header</code>, <code>add</code>, <code>logo</code>, <code>icon</code>, <code>badge</code>, <code>ig-stories</code>, <code>ig-story</code> and <code>ig-story-name</code>. Keep the <code>ig-feed</code> rules, because they hold the posts.</li>
   <li><strong>Clickable buttons:</strong> <code>tog</code>, and the <code>.on</code> and <code>.off</code> rules. Keep <code>stat</code> for plain buttons.</li>
-  <li><strong>Liked-by faces:</strong> <code>liked-by</code>, <code>ig-like-pfps</code> and <code>ig-like-pfp</code>.</li>
+  <li><strong>Liked-by faces:</strong> <code>liked-by</code>, <code>faces</code> and <code>face</code>.</li>
   <li><strong>Stories ring:</strong> the two <code>.story</code> rules.</li>
   <li><strong>Account line extras:</strong> <code>menu</code>, <code>tick</code>, <code>follow</code> (and its <code>btn</code> rules) each come out on their own.</li>
 </ul>

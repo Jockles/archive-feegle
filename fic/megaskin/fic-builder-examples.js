@@ -195,7 +195,7 @@ window.FB_EXAMPLES = [
     ],
     chat: { type: "twfeed", app: "app", pov: "Ilya", povCls: true, tabs: "Metros Fans\nHockey Twitter" },
     msgs: [
-      ["Hockey Fan", "Can't believe that overtime goal.", { time: "2h", replies: "1", reposts: "3", likes: "13", views: "351", saveClick: true }],
+      ["Hockey Fan", "Can't believe that overtime goal.", { time: "2h", hasVideo: true, vidMode: "still", vPic: "https://images.squidge.org/images/2026/11/16/Goal.png", vAlt: "Video: the overtime goal, filmed off the TV", replies: "1", reposts: "3", likes: "13", views: "351", saveClick: true }],
       ["Scott Hunter", "no comment. #NoComment", { time: "5m", verified: true, qName: "Reporter", qHandle: "sportsdesk", qText: "Sources say the trade is happening.",
         note: "Readers added context: the trade has not been confirmed.", replies: "77", reposts: "912", likes: "8,204", views: "222K", saveClick: true }],
       ["Yuna", "Cat sitting again.", { time: "2h", label: "Only people in @MetrosMomager's Twitter Circle can see this Tweet.", likeClick: false,
@@ -213,6 +213,53 @@ window.FB_EXAMPLES = [
       ["Geri", "Rink at night vs rink in the morning. Guess which one I prefer", { time: "4h", warn: true,
         photos: [{ desc: "A photo of the empty rink at night" }, { desc: "A photo of the same rink at 6am, full of children in helmets" }],
         likeClick: false, replies: "31", reposts: "145", likes: "1.2K", views: "22K", saveClick: true }]
+    ]
+  },
+  {
+    label: "Classic Twitter: a 2012-15 timeline",
+    cast: [{ name: "Stan", profile: "stan" }, { name: "Zim", profile: "zim" }, { name: "Luca", profile: "luca" }, { name: "Rose", profile: "rose" }],
+    chat: { type: "twfeed", era: "tw2012", pov: "Stan", twcNav: true, twcBird: true },
+    msgs: [
+      ["Stan", "Shane Hollander on the ice in practice today. The rookie looks fast #hockey", { time: "33m" }],
+      ["Zim", "Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate", { time: "1h", label: "Retweeted by Holster" }],
+      ["Luca", "my cat has learnt to open the fridge. send help <<twitpic.com/c4tfr1dg3>>", { time: "2h", hideName: "Luca" }],
+      ["Rose", "Table read done. Coffee count: four. Scenes I cried in: also four", { time: "3h" }]
+    ]
+  },
+  {
+    label: "Classic Twitter: a 2012-15 tweet and its replies",
+    cast: [{ name: "Stan", profile: "stan" }, { name: "Ilya", profile: "ilya" }, { name: "Zim", profile: "zim" }],
+    chat: { type: "twthread", era: "tw2012", pov: "Stan", bar: "empty", barText: "Reply to Ilya Rozanov", twcNav: true },
+    msgs: [
+      ["Stan", "Shane Hollander on the ice in practice today. The rookie looks fast #hockey", { time: "33m" }],
+      ["Ilya", "@PuckStan he is not that fast. I have seen faster. I am faster", { big: true, date: "8/2/13, 2:26 PM", reposts: "11", likes: "17" }],
+      ["Zim", "@irozanov @PuckStan said the man who fell over at the blue line yesterday", { time: "16m" }],
+      ["Stan", "@irozanov sure mate", { time: "9m" }]
+    ]
+  },
+  {
+    label: "Classic Twitter: a 2016-19 timeline",
+    cast: [{ name: "Shane", profile: "shane" }, { name: "Zim", profile: "zim" }, { name: "Holster", profile: "holster" }, { name: "Rose", profile: "rose" }, { name: "Stan", profile: "stan" }],
+    chat: { type: "twfeed", era: "tw2016", pov: "Shane", badge: "3", twcNav: true },
+    msgs: [
+      ["Zim", "Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. #preseason", { time: "3h", label: "Shane Hollander Retweeted",
+        hasPics: true, photos: [{ url: "https://images.squidge.org/images/2026/11/16/HockeyBlur.png", alt: "A blurry photo of rookie camp on the ice" }], replies: "14", reposts: "52", likes: "310" }],
+      ["Holster", "nearly lost my lunch watching Shane try and swing a baseball bat", { time: "33m", chain: true, replies: "7", reposts: "27", likes: "173" }],
+      ["Rose", "now you know how it feels watching you try to play defence", { time: "27s", replying: "@HolsterInLaw", reposts: "1", likes: "8", liked: true }],
+      ["Stan", "If there's one thing I've learnt it's that you're always right", { time: "5h", label: "Rose Landry liked", labelIcon: "like",
+        hasQuote: true, qName: "Zim", qHandle: "ZimBits", qText: "Biggest robbery of the season. That was offside and everyone in the building knew it", replies: "21", reposts: "160", likes: "593" }]
+    ]
+  },
+  {
+    label: "Classic Twitter: a 2016-19 tweet and its replies",
+    cast: [{ name: "Stan", profile: "stan" }, { name: "Zim", profile: "zim" }, { name: "Holster", profile: "holster" }, { name: "Ilya", profile: "ilya" }],
+    chat: { type: "twthread", era: "tw2016", pov: "Stan", bar: "empty", badge: "3", twcNav: true },
+    msgs: [
+      ["Stan", "If there's one thing I've learnt it's that you're always right", { time: "5m", chain: true,
+        hasQuote: true, qName: "Zim", qHandle: "ZimBits", qText: "Biggest robbery of the season. That was offside and everyone in the building knew it", replies: "21", reposts: "160", likes: "593" }],
+      ["Zim", "love you too, Stan", { big: true, replying: "@PuckStan", date: "10:09 PM · 4/3/18 · Twitter for iPhone", reposts: "88", likes: "1,204" }],
+      ["Holster", "this is the most romantic thing that has ever happened on this website", { time: "2m", replying: "@ZimBits @PuckStan", replies: "1", likes: "42" }],
+      ["Ilya", "it was not offside", { time: "1m", replying: "@ZimBits @PuckStan", replies: "4", reposts: "2", likes: "9" }]
     ]
   },
   {
@@ -264,7 +311,7 @@ window.FB_EXAMPLES = [
       { name: "Sam", colour: "8", pic: CAT2, alt: "Profile picture of Sam, a black and white cat screaming at the camera" },
       { name: "Ash", colour: "9", pic: LILYPIC, alt: "Profile picture of Ash, a close-up photo of an Asiatic lily", land: true },
       { name: "Mar", colour: "10", pic: LAVPIC, alt: "Profile picture of Mar, a lavender flower", land: true }],
-    chat: { type: "igfeed", pov: "Ilya", top: "new", myStory: true, stories: "Rose (close)\nShane\nLuca\nScott" },
+    chat: { type: "igfeed", pov: "Ilya", top: "new", igStories: true, myStory: true, stories: "Rose (close)\nShane\nLuca\nScott" },
     msgs: [
       ["Rose", "made enough for the whole committee. nobody came. <<#galaprep>>", { time: "20 minutes ago", under: "Ottawa, Ontario", capName: "RoseLandry",
         photos: [{ desc: "A photo of a very large lasagne, with one corner already missing" }], likes: "312", likeClick: false, likesLine: "count", noSave: true,
@@ -282,7 +329,7 @@ window.FB_EXAMPLES = [
       ["Scott", "opening day. thank you all for coming", { time: "2 hours ago", verified: true, under: "New York, New York",
         photos: [{ desc: "A photo of a smoothie stand with a queue round the block" }], likes: "1,207", liked: true, saved: true, likesLine: "none", cmCount: "40" }],
       ["Hayden", "game day. the crew is ready, the coffee is not", { time: "1 hour ago", follow: "button", under: "Montreal, Quebec",
-        photos: [{ desc: "A photo of four kids in matching Montreal jerseys, all pulling faces at the camera" }], likes: "3,482", likesLine: "none", cmCount: "156", more: true }],
+        photos: [{ url: HOCKEYBLUR, alt: "Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus" }], vidMode: "still", likes: "3,482", likesLine: "none", cmCount: "156", more: true }],
       ["Shane", "pierogi night. the kitchen will recover", { time: "3 hours ago", collabs: [["Ilya"]], shape: "portrait", under: "Montreal, Quebec", capName: "shanehollanderhockeyplayer",
         photos: [{ desc: "A tall photo of Shane and Ilya in matching aprons, both covered in flour" }], likes: "52.3K", likesLine: "none", cmCount: "1,876", noCut: true }],
       ["Kip Grady", "my favourite model, who will never know about this post", { time: "5 hours ago", locked: true, shape: "sq", under: "Toronto, Ontario",
@@ -290,6 +337,32 @@ window.FB_EXAMPLES = [
       ["gemma_bakes", "it's a puck. it's bread. it's a pread <<#sourdough>>", { time: "1 hour ago", under: "Toronto, Ontario",
         photos: [{ desc: "A photo of a sourdough loaf shaped like a hockey puck" }], noStats: true, likesLine: "faces", faces: ["Sam", "Ash", "Mar"], likedBy: "samthecat",
         comments: "ash.lilies: please never say pread again\nmarlavender: pread 🏒" }]
+    ]
+  },
+  {
+    label: "Classic Instagram: a 2012-16 feed",
+    cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife", handle: "hollanderswife" }] }, { name: "Shane", profile: "shane" }],
+    chat: { type: "igfeed", era: "igc12", pov: "Ilya", top: "new", myStory: false, igNav: true },
+    msgs: [
+      ["Shane", "first time making borscht. mom says it's wrong <<#homecooking>>", { time: "5h", under: "Montreal, Quebec", capName: "shanehollanderhockeyplayer",
+        photos: [{ url: "https://picsum.photos/id/292/600/800.jpg", alt: "Chopped onion and other veg on a wooden board" }], likes: "48", likesLine: "count", cmCount: "2",
+        comments: "MetrosMomager: it's not wrong, it's different ❤️\nilya.r: It is wrong" }],
+      ["Ilya", "watched it 40 times. will watch it 40 more <<#shanehollander>>", { time: "10w", acc: "shanewife", story: true, under: "Bell Centre", capName: "hollanderswife",
+        photos: [{ url: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Video: Shane's overtime goal, filmed off the TV", land: true }], vidMode: "still",
+        likes: "131", likeClick: false, likesLine: "count", cmCount: "9" }]
+    ]
+  },
+  {
+    label: "Classic Instagram: a 2016-20 feed",
+    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
+    chat: { type: "igfeed", era: "igc16", pov: "Ilya", top: "new", igStories: true, myStory: true, stories: "Rose\nShane", igNav: true },
+    msgs: [
+      ["Rose", "night shoots. send snacks", { time: "2 hours ago", under: "Los Angeles, California", capName: "RoseLandry",
+        photos: [{ desc: "A photo of a film set at night, with a ring of lights round an empty chair" }], likes: "9,804", likesLine: "count", cmCount: "210", comments: "shane.h: on their way" }],
+      ["Shane", "market haul 🍓 <<#offseason>>", { time: "1 day ago", under: "Ottawa, Ontario", capName: "shanehollanderhockeyplayer",
+        photos: [{ url: "https://picsum.photos/id/429/600/600.jpg", alt: "A white bowl full of raspberries" },
+          { url: "https://picsum.photos/id/1080/600/600.jpg", alt: "A close-up of several boxes full of ripe strawberries" }],
+        likes: "12.1K", likesLine: "count", likesCount: "12,140", cmCount: "288" }]
     ]
   },
   {

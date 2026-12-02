@@ -1,0 +1,46 @@
+<p>This chapter goes through the CSS for the two Classic Instagram looks in the last chapter. Each one is a switch on top of the Instagram module, so it only has the rules that change how a post or the feed looks, and you only need the one for your fic's years.</p>
+
+<!-- contents -->
+
+<p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
+
+<h3>The 2012-16 CSS</h3>
+
+<h4>Getting the 2012-16 CSS</h4>
+
+<p>The 2012-16 CSS is here: <a href="css/instagram-classic-2012.css">jockles.com/fic/megaskin/css/instagram-classic-2012.css</a>. It needs the core and the Instagram CSS too, so paste the <a href="core-css.html">core</a> into your work skin first, then the <a href="instagram-css.html">Instagram CSS</a>, and this underneath them.</p>
+
+<h4>How the 2012-16 Module is Laid Out</h4>
+
+<p>The feed comes first, with the top bar and the row of buttons along the bottom, then a post, and the icons for the bottom row at the end. Every rule starts with <code>.ig-feed.igc12</code> or <code>.ig.igc12</code>, so it only changes posts and feeds that have the switch on, and everything else in the Instagram module stays as it is.</p>
+
+<h4>Taking Parts Out of 2012-16</h4>
+
+<ul>
+  <li><strong>The blue top bar:</strong> the rules starting <code>.ig-feed.igc12 .header</code> and <code>.ig-feed.igc12 .logo</code>.</li>
+  <li><strong>The row of buttons along the bottom:</strong> the <code>.nav</code> and <code>.tab</code> rules, and the Icons part at the end.</li>
+  <li><strong>Blue names:</strong> the rule that sets the blue <code>color</code> on <code>.counts</code>, <code>.caption b</code>, <code>.ig-comment b</code> and <code>.fake-link</code>, and the <code>.top .who</code> rule.</li>
+  <li><strong>The faded grey buttons:</strong> the <code>.stats</code> and <code>.stat</code> rules.</li>
+  <li><strong>The time in the corner:</strong> the <code>.time</code> rules.</li>
+  <li><strong>Square photos:</strong> the <code>.photo</code> rules.</li>
+</ul>
+
+<h3>The 2016-20 CSS</h3>
+
+<h4>Getting the 2016-20 CSS</h4>
+
+<p>The 2016-20 CSS is here: <a href="css/instagram-classic-2016.css">jockles.com/fic/megaskin/css/instagram-classic-2016.css</a>. It needs the core and the Instagram CSS too, so paste the <a href="core-css.html">core</a> into your work skin first, then the <a href="instagram-css.html">Instagram CSS</a>, and this underneath them.</p>
+
+<h4>How the 2016-20 Module is Laid Out</h4>
+
+<p>The feed comes first, with the top bar and the row of buttons along the bottom, then a post, then the icons and the dark theme. Every rule starts with <code>.ig-feed.igc16</code> or <code>.ig.igc16</code>, so it only changes posts and feeds that have the switch on.</p>
+
+<h4>Taking Parts Out of 2016-20</h4>
+
+<ul>
+  <li><strong>The white top bar:</strong> the rules starting <code>.ig-feed.igc16 .header</code>.</li>
+  <li><strong>The row of buttons along the bottom:</strong> the <code>.nav</code> and <code>.tab</code> rules, and their icons.</li>
+  <li><strong>Buttons without counts:</strong> the <code>.stat</code> rule.</li>
+  <li><strong>The heart before the likes line:</strong> the <code>.counts</code> rules.</li>
+  <li><strong>Small capitals for the time:</strong> the <code>.time</code> rule.</li>
+</ul>
