@@ -253,8 +253,8 @@
 #workskin .tw-reply .tog[open] .off { display: none; }
 
 /* "Replying to @someone" */
-#workskin .tw .tw-replying,
-#workskin .tw-reply .tw-replying {
+#workskin .tw .reply,
+#workskin .tw-reply .reply {
   display: block;
   color: #536471;
   font-size: 0.85em;
@@ -1176,7 +1176,7 @@
 #workskin .tw.theme-dark .tw-account-label,
 
 #workskin .tw.theme-dark .time,
-#workskin .tw.theme-dark .tw-replying {
+#workskin .tw.theme-dark .reply {
   color: #71767b;
 }
 
@@ -1245,7 +1245,7 @@
 #workskin .tw-feed.theme-dark .reply-bar { border-top-color: #2f3336; color: #71767b; }
 
 /* the tweets inside a thread take the thread's theme */
-#workskin .tw-feed.theme-dark .tw-replying,
+#workskin .tw-feed.theme-dark .reply,
 #workskin .tw-feed.theme-dark .tw-date,
 #workskin .tw-feed.theme-dark .tw-label,
 #workskin .tw-feed.theme-dark .pollinfo {
@@ -1288,7 +1288,7 @@
 #workskin .tw-reply.theme-dark .tw-account-label,
 
 #workskin .tw-reply.theme-dark .time,
-#workskin .tw-reply.theme-dark .tw-replying {
+#workskin .tw-reply.theme-dark .reply {
   color: #71767b;
 }
 

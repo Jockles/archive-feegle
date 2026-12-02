@@ -131,15 +131,18 @@
 /* ---- VIDEOS, two ways, in any chat or feed:
    A still: a picture with a play button over it. Add video to the photos (or to a link card's link-img):
    <p class="photos one video"><span class="photo"><img src="..." alt="..."></span></p>
-   In a tweet the picture goes straight in the photos: <p class="photos video"><img src="..." alt="..."></p>
+   In a Twitter/X tweet the picture goes straight in the photos: <p class="photos video"><img src="..." alt="..."></p>
+   Classic Twitter had no videos, so they're left out of it.
    A real video you can play: the video's own embed code (its iframe) or a video tag, in place of the photo span:
    <p class="photos one video"><iframe src="..."></iframe></p>
    The play button only goes over a picture, never over a real video. ---- */
 #workskin .link-img.video:has(> img),
-#workskin .photos.video:has(> img) { position: relative; }
+#workskin .tw .photos.video:has(> img),
+#workskin .tw-reply .photos.video:has(> img) { position: relative; }
 
 #workskin .photos.video .photo:has(> img)::after,
-#workskin .photos.video:has(> img)::after,
+#workskin .tw .photos.video:has(> img)::after,
+#workskin .tw-reply .photos.video:has(> img)::after,
 #workskin .link-img.video:has(> img)::after {
   content: "";
   position: absolute;
@@ -156,8 +159,8 @@
   background-size: 1.25em;
 }
 
-#workskin .photos iframe,
-#workskin .photos video,
+#workskin .msg .photos iframe,
+#workskin .msg .photos video,
 #workskin .link-img iframe,
 #workskin .link-img video {
   display: block;
@@ -167,7 +170,7 @@
   border: 0;
 }
 
-#workskin .photos iframe,
+#workskin .msg .photos iframe,
 #workskin .link-img iframe { aspect-ratio: 16 / 9; }
 
 /* text that only shows when the reader has "Hide Creator's Style" on, or in a download. */
@@ -1214,6 +1217,50 @@
 #workskin .igdm .reacts .count,
 #workskin .twdm .reacts .count { margin-left: 0.3em; font-size: 0.9em; opacity: 0.7; }
 
+/* ---------- Feed parts borrowed from another app ----------
+   Change the app on a post's top line (tw, twc12, twc16, ig, tb) and the whole post changes app.
+   Not every app has every part, so these rules give a plain look to a part in the apps that don't have their own. */
+
+/* the post's words: a tweet's text, an Instagram caption and a Tumblr post's text all swap */
+#workskin .ig .text { display: block; padding: 0.15em 0.9em; }
+
+#workskin .tw .caption,
+#workskin .tw-reply .caption { display: block; margin: 0.2em 0 0.4em 0; }
+
+#workskin .twc12 .caption,
+#workskin .twc16 .caption { display: block; margin: 0.1em 0 0.25em 0; }
+
+#workskin .tb .caption { display: block; padding: 0.3em 0.9em 0.8em 0.9em; }
+
+/* the menu at the end of the top line. Where the app has no picture for that icon, its typed symbol shows instead */
+#workskin .tw .top .menu,
+#workskin .tw-reply .top .menu,
+#workskin .twc12 .top .menu { float: right; margin-left: auto; opacity: 0.5; }
+
+#workskin .tw .menu.ic,
+#workskin .tw-reply .menu.ic,
+#workskin .twc12 .menu.ic,
+#workskin .twc16 .menu.ic:not(.ic-dropdown),
+#workskin .ig .menu.ic:not(.ic-ig-lines):not(.ic-more),
+#workskin .tb .menu.ic:not(.ic-more) {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  text-indent: 0;
+  background-image: none;
+}
+
+/* Follow in the top line */
+#workskin .tw .top .follow,
+#workskin .tw-reply .top .follow,
+#workskin .twc12 .top .follow,
+#workskin .twc16 .top .follow { margin-left: 0.3em; color: #1d9bf0; font-weight: bold; }
+
+#workskin .tw .top .follow::before,
+#workskin .tw-reply .top .follow::before,
+#workskin .twc12 .top .follow::before,
+#workskin .twc16 .top .follow::before { content: "\00b7\00a0"; color: #8899a6; font-weight: normal; }
+
 /* ---- ONE PART PER LINE: AO3 turns the line breaks in your code into <br> tags. Between the parts of these rows a line break is never wanted, so it is hidden, and the code can be written with each part on its own line. ---- */
 #workskin .top > br,
 #workskin .ig-person > br,
@@ -1221,7 +1268,6 @@
 #workskin .ig-carousel-info > br,
 #workskin .footer > br,
 #workskin .igdm-post-btns > br,
-#workskin .igdm-post-by > br,
 #workskin .typing-indicator > br,
 #workskin .voice > br,
 #workskin .tb-row > br,
