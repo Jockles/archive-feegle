@@ -521,12 +521,12 @@
         inner.push('<p class="wa-contact"><span' + pf.slice(2, -4) + "</span>" + esc(nameOf(cc)) + "</p>");
       } else if (vreal) {
         inner = inner.concat(videoLines(m, [], "wa"));
-        if (m.text.trim()) inner.push('<p class="wa-caption">' + fmt(m.text) + "</p>");
+        if (m.text.trim()) inner.push('<p class="caption">' + fmt(m.text) + "</p>");
       } else if (photos.length) {
         var pl = photoLines("wa", photos);
         if (vmode === "still" && photos.length === 1) pl[0] = pl[0].replace('<p class="photos one">', '<p class="photos one video">');
         inner = inner.concat(pl);
-        if (m.text.trim()) inner.push('<p class="wa-caption">' + fmt(m.text) + "</p>");
+        if (m.text.trim()) inner.push('<p class="caption">' + fmt(m.text) + "</p>");
       } else if (link) {
         if (link.url.trim() && link.showUrl) inner.push('<p><span class="fake-link">' + esc(link.url.trim()) + "</span></p>");
         var lk = ['<div class="link-card">'];
@@ -540,7 +540,7 @@
         if (link.url.trim()) lk.push('  <p class="link-url">' + esc(link.url.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "")) + "</p>");
         lk.push("</div>");
         inner.push(lk.join("\n"));
-        if (m.text.trim()) inner.push('<p class="wa-caption">' + fmt(m.text) + "</p>");
+        if (m.text.trim()) inner.push('<p class="caption">' + fmt(m.text) + "</p>");
       } else if (t(m.voice)) {
         inner.push('<p class="voice">' + lab + voiceSpans(m) + "</p>");
       } else {
@@ -1127,7 +1127,7 @@
     // unless a post read in from older HTML has it
     else if ((OLD_LIKES ? (m.likesLine || "count") === "count" : m.likesLine === "count") && t(m.likes)) L.push('<p class="counts">' + esc(t(m.likes)) + " " + plural(m.likes, "like", "likes") + "</p>");
     // the name before the caption: from the profile, or typed
-    if (t(m.text)) L.push('<p class="ig-caption"><b>' + (t(m.capName) ? esc(t(m.capName)) : igNameHTML(c, a)) + "</b> " + igCaption(m.text) + (m.more ? (m.moreDots === false ? "" : "... ") + '<span class="ig-more">more</span>' : "") + "</p>");
+    if (t(m.text)) L.push('<p class="caption"><b>' + (t(m.capName) ? esc(t(m.capName)) : igNameHTML(c, a)) + "</b> " + igCaption(m.text) + (m.more ? (m.moreDots === false ? "" : "... ") + '<span class="ig-more">more</span>' : "") + "</p>");
     if (m.viewAll && t(m.cmCount)) L.push('<p class="ig-view-all">View all ' + esc(t(m.cmCount)) + " comments</p>");
     t(m.comments).split(/\n/).map(t).filter(Boolean).forEach(function (line) { L.push(igComment(line)); });
     if (t(m.time)) L.push('<p class="time">' + esc(t(m.time)) + "</p>");
@@ -1209,15 +1209,15 @@
     var pic = acc ? circle("avatar", acc, null) : '<span class="avatar' + (m.postCol ? " colour" + m.postCol : "") + '">' + esc(t(m.postIni) || (t(m.postAcc) || "s").charAt(0).toUpperCase()) + "</span>";
     var L = [], btns = quoted ? "" : (m.postShare !== false ? '<span class="ic ic-share"></span>' : "") + (m.postSave !== false ? '<span class="ic ic-save"></span>' : "");
     if (btns) L.push('<p class="igdm-post-btns">' + btns + "</p>");
-    L.push('<p class="igdm-post-by">' + pic + (quoted ? '<span class="hide">[Replying to a ' + (reel ? "reel" : "post") + " from </span><b>" + who + '</b><span class="hide">]</span>' :
-      '<span class="hide"><em>' + esc(sender) + "</em> shared a " + (reel ? "reel" : "post") + " from </span><b>" + who + '</b><span class="hide">:</span>') + "</p>");
+    L.push('<p class="top">' + pic + (quoted ? '<span class="hide">[Replying to a ' + (reel ? "reel" : "post") + ' from </span><span class="who">' + who + '</span><span class="hide">]</span>' :
+      '<span class="hide"><em>' + esc(sender) + "</em> shared a " + (reel ? "reel" : "post") + ' from </span><span class="who">' + who + '</span><span class="hide">:</span>') + "</p>");
     var more = reel ? [] : (m.postMore || []).filter(function (x) { return picUrl(x.url) || t(x.desc); });
     // more than one picture: a carousel, the same as a feed post's
     if (more.length) L = L.concat(igPhotos({ photos: [{ url: u, alt: m.postAlt || "", desc: m.postDesc || "", land: !!m.postLand }].concat(more), shape: "" }));
-    else if (u) L.push('<p class="igdm-post-img"><img ' + (m.postLand && !reel ? 'class="landscape" ' : "") + 'src="' + esc(u) + '" alt="' + esc(t(m.postAlt)) + '"></p>');
-    else if (t(m.postDesc)) L.push('<p class="igdm-post-img text">[' + esc(t(m.postDesc)) + "]</p>");
-    if (t(m.postCap)) L.push('<p class="igdm-post-caption"><b>' + who + "</b> " + fmt(m.postCap) + "</p>");
-    return ['<div class="igdm-post ' + (reel ? "reel " : "") + side + (quoted ? " quoted" : "") + '">'].concat(ind(L, 1), ["</div>"]);
+    else if (u) L.push('<p class="photo real"><img ' + (m.postLand && !reel ? 'class="landscape" ' : "") + 'src="' + esc(u) + '" alt="' + esc(t(m.postAlt)) + '"></p>');
+    else if (t(m.postDesc)) L.push('<p class="photo"><span class="img-desc">[' + esc(t(m.postDesc)) + "]</span></p>");
+    if (t(m.postCap)) L.push('<p class="caption"><b>' + who + "</b> " + fmt(m.postCap) + "</p>");
+    return ['<div class="post ' + (reel ? "reel " : "") + side + (quoted ? " quoted" : "") + '">'].concat(ind(L, 1), ["</div>"]);
   }
   // a link sent in the chat, as a card: the info and share buttons, the page's picture, its title and the website
   // which one thing a DM message shares, if any
@@ -1473,7 +1473,7 @@
       // replying to someone further up the thread: by default, whoever posted the tweet just above
       var i = b.msgs.indexOf(m), above = b.msgs.slice(0, i).filter(function (x) { return char(x.from); });
       var to = above.filter(function (x) { return x.from === m.replyTo; }).pop() || above[above.length - 1], qc = to && char(to.from);
-      if (qc) L.push('<p class="tw-replying">Replying to <span class="fake-link">@' + esc(twHandle(qc, accOf(qc, to.acc, "tw"))) + "</span></p>");
+      if (qc) L.push('<p class="reply">Replying to <span class="fake-link">@' + esc(twHandle(qc, accOf(qc, to.acc, "tw"))) + "</span></p>");
     }
     // a typed name sits in its own span, so a long one ends in "..."
     L.push('<p class="top">' + circle("avatar", c, a) + '<span class="hide"> </span><span class="who">' + (isProfile(c) ? twNameHTML(c, a) : m.nameSpan ? "<span>" + esc(nameOf(c)) + "</span>" : esc(nameOf(c))) +
@@ -1548,7 +1548,7 @@
       (m.verified ? ' <span class="tick ic ic-verified">&#10004;</span>' : "") + '</span> <span class="tw-handle">' + (isProfile(c) ? pSpan("handle", c, a, "@" + (noAt(m.hideHandle) || twHandle(c, a))) : twHandleHTML(c, a)) + "</span>" +
       (!big && t(m.time) ? ' <span class="time">' + (yr === "16" ? "· " : "") + esc(t(m.time)) + "</span>" : "") +
       (yr === "16" && !m.noMenu ? ' <span class="menu ic ic-dropdown">&#8964;</span>' : "") + "</p>");
-    if (yr === "16" && t(m.replying)) L.push('<p class="tw-replying">Replying to ' + t(m.replying).split(/\s+/).map(function (h) { return '<span class="fake-link">@' + esc(noAt(h)) + "</span>"; }).join(" ") + "</p>");
+    if (yr === "16" && t(m.replying)) L.push('<p class="reply">Replying to ' + t(m.replying).split(/\s+/).map(function (h) { return '<span class="fake-link">@' + esc(noAt(h)) + "</span>"; }).join(" ") + "</p>");
     if (t(m.text)) L.push('<p class="text">' + twText(m.text) + "</p>");
     // pictures from 2016 only (before then they were twitpic links), and no videos in either
     if (yr === "16" && has(m, "hasPics")) { var ph = (m.photos || []).filter(function (p) { return picUrl(p.url); })[0]; if (ph) L.push('<p class="photos"><img ' + (ph.land ? 'class="landscape" ' : "") + 'src="' + esc(picUrl(ph.url)) + '" alt="' + esc(t(ph.alt)) + '"></p>'); }
@@ -2247,6 +2247,7 @@
   }
   // one tweet in a timeline or thread
   function tweetRow(b, bi, m, mi) {
+    if (twcYear(b)) return twcTweetRow(b, bi, m, mi);
     // in the order the tweet shows them: who it's replying to and the name line, then the words and what's added to them, then the date and the buttons
     var P = "blocks." + bi + ".msgs." + mi, h = [], thread = b.type === "twthread", c = char(m.from), old = b.era === "tw2020";
     h.push('<li class="fb-msg' + (thread && mi === 0 ? " out" : "") + '">');
@@ -2302,6 +2303,62 @@
         field(P + ".liked", m.likeClick ? "Already liked" : "Liked", { type: "check" }) + "</div>" +
         (old ? "" : "<div>" + field(P + ".views", "Views", { ph: "71K" }) + "</div><div>" +
           field(P + ".saveClick", "Clickable bookmark", { type: "check", re: true }) + field(P + ".saved", m.saveClick ? "Already bookmarked" : "Bookmarked", { type: "check" }) + "</div>") + "</div>");
+      h.push("</div>");
+    }
+    h.push("</li>");
+    return h.join("");
+  }
+  // a Classic screen: the top bar, the reply box and the bar along the bottom, and what Classic can't show
+  function twcSettings(b, i) {
+    var P = "blocks." + i, yr = twcYear(b), h = [];
+    if (yr === "12") h.push('<p class="hint">Twitter had no night mode in these years, so this is always light.</p>');
+    if (b.type !== "twone") {
+      h.push('<div class="fb-grid"><div>' + field(P + ".header", "Top bar", { type: "select", re: true, options: [["simple", "Shown"], ["none", "None"]] }) + "</div>" +
+        (b.header !== "none" ? "<div>" + field(P + ".title", "Its title", { ph: b.type === "twthread" ? "Tweet" : "Home" }) + "</div>" : "") +
+        "<div>" + field(P + ".twcNav", "Buttons along the bottom", { type: "check" }) + "</div>" +
+        (yr === "16" ? "<div>" + field(P + ".badge", "Blue number on notifications", { ph: "3" }) + "</div>" : "") + "</div>");
+      if (b.twcNav === undefined) b.twcNav = true;
+    }
+    if (b.msgs.some(function (m) { return m.big; })) h.push('<div class="fb-grid"><div>' + field(P + ".bar", "Reply box under the opened tweet", { type: "select", re: true, options: [["empty", "Shown"], ["none", "None"]] }) + "</div>" +
+      (b.bar !== "none" ? "<div>" + field(P + ".barText", "", { ph: yr === "12" ? "Reply to (their name)" : "Tweet your reply" }) + "</div>" : "") + "</div>");
+    // what X tweets had that this era can't show: kept, and back when the look goes back
+    var lost = b.msgs.filter(function (m) { return has(m, "hasPoll") || has(m, "hasVideo") || has(m, "hasNote") || (yr === "12" ? has(m, "hasPics") || has(m, "hasQuote") : (m.photos || []).length > 1); }).length;
+    if (lost) h.push('<p class="hint fb-warn">' + lost + (lost === 1 ? " tweet has" : " tweets have") + " things this look can't show (" + (yr === "12" ? "pictures, videos, polls, quote tweets or notes" : "videos, polls, notes or more than one picture") +
+      "). They're kept, and come back if you switch the look back.</p>");
+    return h.join("");
+  }
+  // one Classic tweet: the parts each era had
+  function twcTweetRow(b, bi, m, mi) {
+    var P = "blocks." + bi + ".msgs." + mi, h = [], yr = twcYear(b), c = char(m.from);
+    h.push('<li class="fb-msg' + (m.big ? " out" : "") + '">');
+    h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) + field(P + ".verified", "Verified", { type: "check" }) +
+      (m.big ? "" : field(P + ".time", "", { ph: yr === "12" ? "33m" : "3h", cls: "fb-time" })) + rowTools(bi, mi, m, true) + "</div>");
+    h.push('<div class="fb-row">' + field(P + ".big", "Opened (tapped on)", { type: "check", re: true }) +
+      (yr === "16" ? field(P + ".chain", "Joined to the tweet below", { type: "check" }) : "") + "</div>");
+    if (yr === "16") h.push(field(P + ".replying", "Replying to", { ph: "@HolsterInLaw @PuckStan" }));
+    h.push(field(P + ".text", "", { type: "area", rows: 2, ph: "#hashtags and @mentions go blue by themselves" + (yr === "12" ? ". A picture was a twitpic link back then" : "") }));
+    if (m.open) {
+      h.push('<div class="fb-extras">' + fmtButtons() + accField(P + ".acc", c, "tw"));
+      h.push('<div class="fb-row">' + field(P + ".label", yr === "12" ? "Retweeted line under it" : "Grey line over it", { ph: yr === "12" ? "Retweeted by Holster" : "Shane Hollander Retweeted" }) +
+        (yr === "16" ? field(P + ".labelIcon", "", { type: "select", options: [["", "Retweet arrow"], ["like", "Heart (a friend liked it)"]] }) : "") + "</div>");
+      if (yr === "12") h.push(field(P + ".details", "Details link", { type: "check" }));
+      if (yr === "16") {
+        if (m.hasPics === undefined) m.hasPics = has(m, "hasPics");
+        if (m.hasQuote === undefined) m.hasQuote = has(m, "hasQuote");
+        h.push("<div>" + field(P + ".hasPics", "A picture", { type: "check", re: true }) + " " + field(P + ".hasQuote", "Quote tweet", { type: "check", re: true }) + "</div>");
+        if (m.hasPics) h.push('<div class="fb-acct">' + pictureRows(P, bi, mi, m, 1, false) + "</div>");
+        if (m.hasQuote) h.push('<div class="fb-acct"><div class="fb-grid"><div>' + field(P + ".qName", "", { ph: "Their name" }) + "</div><div>" + field(P + ".qHandle", "", { ph: "Their handle" }) + "</div></div>" +
+          field(P + ".qText", "", { ph: "What they said" }) + "</div>");
+      }
+      if (m.big) h.push(field(P + ".date", "Date", { ph: yr === "12" ? "8/2/13, 2:26 PM" : "10:09 PM · 4/3/18 · Twitter for iPhone" }));
+      if (yr === "12" && !m.big) h.push(field(P + ".twcStats", "Buttons under it (the app only showed them on an opened tweet)", { type: "check", re: true }));
+      if (yr === "16" || m.big || m.twcStats) {
+        h.push('<div class="fb-grid">' + (yr === "16" && !m.big ? "<div>" + field(P + ".replies", "Replies", { ph: "14" }) + "</div>" : "") +
+          "<div>" + field(P + ".reposts", "Retweets", { ph: "52" }) + field(P + ".reposted", "Retweeted", { type: "check" }) + "</div>" +
+          "<div>" + field(P + ".likes", yr === "12" ? "Favorites" : "Likes", { ph: "310" }) + (yr === "16" ? field(P + ".likeClick", "Clickable like", { type: "check", re: true }) : "") +
+          field(P + ".liked", yr === "12" ? "Favorited" : "Liked", { type: "check" }) + "</div></div>");
+        if (yr === "16") h.push('<div class="fb-row">' + field(P + ".twcShare", "Share button instead of the envelope", { type: "check" }) + field(P + ".noStats", "No buttons", { type: "check", re: true }) + field(P + ".noMenu", "No little arrow", { type: "check" }) + "</div>");
+      }
       h.push("</div>");
     }
     h.push("</li>");
@@ -2738,14 +2795,16 @@
         h.push(field(P + ".stories", "Stories, one name per line", { type: "area", rows: 2, ph: "Rose (close)\nShane\nscott.h (seen)" }));
       }
     } else {
-      h.push('<div class="fb-grid"><div>' + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div><div>" +
-        field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div>" +
-        "<div>" + field(P + ".era", "Which look", { type: "select", re: true, options: [["", "X (from mid-2023)"], ["tw2020", "Twitter (2020 to mid-2023)"]] }) + "</div>" +
+      // 2012-15 had no night mode, and the Classic looks are always phone width
+      h.push('<div class="fb-grid">' + (twcYear(b) === "12" ? "" : "<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>") +
+        (twcYear(b) ? "" : "<div>" + field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div>") +
+        "<div>" + field(P + ".era", "Which look", { type: "select", re: true, options: [["", "X (from mid-2023)"], ["tw2020", "Twitter (2020 to mid-2023)"], ["tw2016", "Twitter (2016 to 2019)"], ["tw2012", "Twitter (2012 to 2015)"]] }) + "</div>" +
         (b.type !== "twone" ? "<div>" + field(P + ".scroll", b.type === "twfeed" ? "Long timelines" : "Long threads", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div>" : "") +
         (b.type === "twone" ? "<div>" + field(P + ".scroll", "Long tweets", { type: "select", options: [["", "Scroll inside the box"], ["no-scroll", "Show it all"]] }) + "</div>" : "") +
         (b.type === "twfeed" ? "<div>" + field(P + ".pov", "Whose phone is it? (their picture goes at the top)", { type: "select", options: castOptions() }) + "</div>" : "") + "</div>");
       if (b.type === "twfeed" && isProfile(char(b.pov))) h.push(field(P + ".povCls", "Use the names and pictures saved on this phone (from the profiles)", { type: "check" }));
-      if (b.type === "twfeed" && b.era !== "tw2020") h.push(field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }));
+      if (twcYear(b)) h.push(twcSettings(b, i));
+      else if (b.type === "twfeed" && b.era !== "tw2020") h.push(field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }));
     }
     if (!chat) h.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
     var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : tweetRow;
@@ -3168,10 +3227,10 @@
       } else if (is(main, "p.photos.one.video") && main.querySelector(":scope > iframe, :scope > video")) {
         dcVideoBack(main, m, "dcVideoSrc", "dcVideoTitle"); m.vidMode = "real";
         if (is(ns[0], "p.video-desc")) m.vDesc = words(ns.shift()).replace(/^\[|\]$/g, "");
-        if (is(ns[0], "p.wa-caption")) m.text = textBack(inl(ns.shift()));
+        if (is(ns[0], "p.caption")) m.text = textBack(inl(ns.shift()));
       } else if (is(main, "p.photos")) {
         m.photos = photosBack(main, "wa"); if (main.classList.contains("video")) { if (m.photos.length !== 1) no(); m.vidMode = "still"; }
-        if (is(ns[0], "p.wa-caption")) m.text = textBack(inl(ns.shift()));
+        if (is(ns[0], "p.caption")) m.text = textBack(inl(ns.shift()));
       } else if (is(main, "div.link-card") || is(main, "p") && main.querySelector(".fake-link")) {
         var lk = { url: "", title: "", desc: "", img: "", alt: "", imgdesc: "", video: "", showUrl: false };
         if (!is(main, "div.link-card")) { lk.url = words(main); lk.showUrl = true; main = ns.shift(); if (!is(main, "div.link-card")) no(); }
@@ -3185,7 +3244,7 @@
           else no();
         });
         m.link = lk;
-        if (is(ns[0], "p.wa-caption")) m.text = textBack(inl(ns.shift()));
+        if (is(ns[0], "p.caption")) m.text = textBack(inl(ns.shift()));
       } else if (is(main, "p.voice")) {
         var vn = inl(main);
         if (!who) name = labelOf(vn) || no();
@@ -3705,9 +3764,9 @@
       if (quoted) no();
       kids(ks.shift()).forEach(function (x) { if (is(x, "span.ic-share")) m.postShare = true; else if (is(x, "span.ic-save")) m.postSave = true; else no(); });
     }
-    var by = ks.shift(); if (!is(by, "p.igdm-post-by")) no();
+    var by = ks.shift(); if (!is(by, "p.top")) no();
     var bk = kids(by), pf = bk.shift(), h = bk.shift(), acc = bk.shift(), end = bk.shift();
-    if (!is(pf, "span.avatar") || !is(h, "span.hide") || !is(acc, "b") || !is(end, "span.hide") || bk.length) no();
+    if (!is(pf, "span.avatar") || !is(h, "span.hide") || !is(acc, "span.who") || !is(end, "span.hide") || bk.length) no();
     var kind = reel ? "reel" : "post", em = h.querySelector("em"), name = "";
     if (quoted) { if (h.textContent !== "[Replying to a " + kind + " from " || end.textContent !== "]") no(); }
     else { if (!em || h.textContent !== em.textContent + " shared a " + kind + " from " || end.textContent !== ":") no(); name = em.textContent; }
@@ -3724,13 +3783,13 @@
       });
       if (phs.length < 2) no();
       var f = phs.shift(); m.postImg = f.url; m.postAlt = f.alt; m.postDesc = f.desc; m.postLand = f.land; m.postMore = phs;
-    } else if (is(ks[0], "p.igdm-post-img")) {
-      var im = ks.shift(), img = im.querySelector("img");
-      if (img) { m.postImg = img.getAttribute("src"); m.postAlt = img.getAttribute("alt") || ""; m.postLand = img.classList.contains("landscape"); }
-      else if (im.classList.contains("text")) m.postDesc = words(im).replace(/^\[|\]$/g, "");
+    } else if (is(ks[0], "p.photo")) {
+      var im = ks.shift(), img = im.querySelector(":scope > img"), dsc = im.querySelector(":scope > span.img-desc");
+      if (img && im.classList.contains("real")) { m.postImg = img.getAttribute("src"); m.postAlt = img.getAttribute("alt") || ""; m.postLand = img.classList.contains("landscape"); }
+      else if (dsc && !im.classList.contains("real")) m.postDesc = words(dsc).replace(/^\[|\]$/g, "");
       else no();
     }
-    if (is(ks[0], "p.igdm-post-caption")) { var cn = inl(ks.shift()); if (!is(cn[0], "b")) no(); cn.shift(); m.postCap = textBack(cn); }
+    if (is(ks[0], "p.caption")) { var cn = inl(ks.shift()); if (!is(cn[0], "b")) no(); cn.shift(); m.postCap = textBack(cn); }
     if (ks.length) no();
     return name;
   }
@@ -3776,7 +3835,7 @@
       if (is(p, "p.status")) { if (!m || quote) no(); m.status = p.textContent; return; }
       // a reply: "Shane replied to you", then the message it answers, faded
       if (is(p, "p.reply")) { if (quote) no(); quote = { side: p.classList.contains("out") ? "out" : "in", line: noHide(p).textContent }; return; }
-      if (is(p, "div.igdm-post.quoted")) {
+      if (is(p, "div.post.quoted")) {
         if (!quote || quote.text != null || !p.classList.contains(quote.side)) no();
         var qp = newMsg("", ""); cardBack(p, qp, true); quote.post = qp; quote.text = ""; return;
       }
@@ -3789,7 +3848,7 @@
         var tby = who || (tout ? owner(b, tem.textContent) : personByName(tem.textContent, true)); if (!tby) no();
         b.msgs.push(m = newMsg("typing", "")); m.by = tby.id; return;
       }
-      var card = is(p, "div.igdm-post"), lnk = is(p, "div.link-card"), sh = is(p, "p.igdm-shared"), out = p.classList.contains(sh ? "me" : "out");
+      var card = is(p, "div.post"), lnk = is(p, "div.link-card"), sh = is(p, "p.igdm-shared"), out = p.classList.contains(sh ? "me" : "out");
       var gal = is(p, "div.msg.gallery") ? galleryBack(p, "igdm") : null;
       if (!card && !lnk && !sh && !gal && !is(p, "p.msg")) no();
       if (!sh && !out && !p.classList.contains("in")) no();
@@ -3916,7 +3975,7 @@
     var ks = kids(div), m = newMsg("", "");
     ["hasPoll", "hasQuote", "hasNote", "hasPics", "hasVideo"].forEach(function (k) { m[k] = false; });
     m.likeClick = false; m.views = "-";
-    var replying = kind === "reply" && is(ks[0], "p.tw-replying") ? ks.shift().textContent.replace(/^Replying to @/, "") : null;
+    var replying = kind === "reply" && is(ks[0], "p.reply") ? ks.shift().textContent.replace(/^Replying to @/, "") : null;
     if (!is(ks[0], "p.top")) no();
     var c = tweeter(ks.shift(), m); m.from = c.id;
     if (replying !== null) {
@@ -4060,7 +4119,7 @@
     }
     if (top.querySelector(".tick, .ic-verified")) m.verified = true;
     if (top.querySelector(".lock, .tw-account-label")) no();
-    if (yr === "16" && is(ks[0], "p.tw-replying")) {
+    if (yr === "16" && is(ks[0], "p.reply")) {
       var rp = ks.shift(); m.replying = Array.prototype.map.call(rp.querySelectorAll(".fake-link"), function (x) { return x.textContent; }).join(" ");
     }
     if (is(ks[0], "p.text")) m.text = textBack(inl(ks.shift()));
@@ -4270,7 +4329,7 @@
         m.likedBy = !lb || lb.querySelector("[class*=pfp-]") || f0 && !isProfile(f0) && words(lb) === igName(f0) ? "" : words(lb);
       }
     } else if (t(m.likes)) m.likesLine = "none";
-    if (is(ks[0], "p.ig-caption")) {
+    if (is(ks[0], "p.caption")) {
       var cn = inl(ks.shift()); if (!is(cn[0], "b")) no();
       var cb = cn.shift(), au = char(m.from);
       m.capName = cb.querySelector("[class*=pfp-]") || !isProfile(au) && words(cb) === igName(au, accOf(au, m.acc, "ig")) ? "" : words(cb);
@@ -4508,6 +4567,14 @@
         var d = document.createElement("div"); d.className = "call";
         d.innerHTML = '<p class="' + ic.className.replace(/(^|\s)wa-call-ic(?=\s|$)/, "").trim() + '">' + ic.innerHTML + "</p><p>" + bb.outerHTML + '</p><p class="length">' + (ln ? ln.innerHTML : "") + "</p>";
         w.parentNode.classList.remove("call"); w.parentNode.replaceChild(d, w); hit = true;
+      });
+      // an Instagram DM's shared post: the account was in a b, and the picture had no "real" (a description was "text")
+      if (c.matches(".mob.igdm")) Array.prototype.slice.call(c.querySelectorAll("div.post > p.top > b")).forEach(function (x) {
+        var w = document.createElement("span"); w.className = "who"; while (x.firstChild) w.appendChild(x.firstChild); x.parentNode.replaceChild(w, x); hit = true;
+      });
+      if (c.matches(".mob.igdm")) Array.prototype.slice.call(c.querySelectorAll("div.post > p.photo")).forEach(function (x) {
+        if (x.querySelector(":scope > img") && !x.classList.contains("real")) { x.classList.add("real"); hit = true; }
+        else if (x.classList.contains("text") && !x.querySelector("span.img-desc")) { var d = document.createElement("span"); d.className = "img-desc"; while (x.firstChild) d.appendChild(x.firstChild); x.appendChild(d); x.classList.remove("text"); hit = true; }
       });
       // a missed WhatsApp call box has "missed" on it too, like Discord's
       if (c.matches(".mob.wa")) Array.prototype.slice.call(c.querySelectorAll("div.call:not(.missed) > p.ic")).forEach(function (ic) {
