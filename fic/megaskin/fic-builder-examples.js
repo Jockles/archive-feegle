@@ -340,7 +340,7 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Instagram: an old feed (2012 to 2016)",
+    label: "Classic Instagram: a 2012-16 feed",
     cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife", handle: "hollanderswife" }] }, { name: "Shane", profile: "shane" }],
     chat: { type: "igfeed", era: "igc12", pov: "Ilya", top: "new", myStory: false },
     msgs: [
@@ -353,7 +353,7 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Instagram: an old feed (2016 to 2020)",
+    label: "Classic Instagram: a 2016-20 feed",
     cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
     chat: { type: "igfeed", era: "igc16", pov: "Ilya", top: "new", myStory: true, stories: "Rose\nShane" },
     msgs: [
