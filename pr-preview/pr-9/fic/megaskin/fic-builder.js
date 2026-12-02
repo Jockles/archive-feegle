@@ -315,10 +315,19 @@
     return ['<p class="photos' + (word ? " " + word : "") + '">'].concat(ind(ph, 1), ["</p>"]);
   }
   // a bubble of pictures: the hidden name (from a hideLabel, or none), the pictures, then anything after them
-  function chatGallery(pre, cls, lbl, photos, after, before) {
+  function chatGallery(pre, cls, lbl, photos, after, before, m) {
     var L = ['<div class="' + cls + '">'].concat(ind(before || [], 1));
     if (lbl) L.push("  " + lbl.replace('<span class="hide">', '<p class="hide">').replace(":</em> </span>", ":</em></p>"));
-    return L.concat(ind(photoLines(pre, photos), 1), after ? ["  " + after] : [], ["</div>"]);
+    return L.concat(ind(m ? videoLines(m, photos, pre) : photoLines(pre, photos), 1), after ? ["  " + after] : [], ["</div>"]);
+  }
+  // a video in a chat, either way: the real one (its embed code, then the description), or a still with a play button
+  function realVideo(m) { return m.vidMode === "real" ? waVideoTag(m.dcVideoSrc, m.dcVideoTitle) : ""; }
+  function videoLines(m, photos, pre) {
+    var v = realVideo(m);
+    if (v) return ['<p class="photos one video">', "  " + v, "</p>"].concat(t(m.vDesc) ? ['<p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>"] : []);
+    var L = photoLines(pre, photos);
+    if (m.vidMode === "still" && photos.length === 1) L[0] = L[0].replace('<p class="photos one">', '<p class="photos one video">');
+    return L;
   }
   function shownPhotos(m) { return (m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); }).slice(0, 4); }
   function ind(lines, n) { var pad = new Array(n + 1).join("  "); return lines.map(function (l) { return pad + l; }); }
@@ -395,7 +404,7 @@
       var bubbles = [];
       if (m.text.trim()) bubbles.push({ cls: "msg " + side + (m.sms ? " sms" : ""), inner: fmt(m.text) });
       var pics = shownPhotos(m);
-      if (pics.length) bubbles.push({ cls: "msg " + side + " gallery", pics: pics });
+      if (pics.length || realVideo(m)) bubbles.push({ cls: "msg " + side + " gallery", pics: pics });
       if (t(m.voice)) bubbles.push({ cls: "msg " + side + " voice", inner: voiceSpans(m) });
       var taps = (m.reacts || []).filter(function (r) { return r.emoji.trim(); });
       // tapbacks: the message becomes a div, with a reacts line for each one first, then the message
@@ -404,7 +413,7 @@
           return '<p class="reacts' + (r.by === b.pov ? " me" : "") + '"><span class="hide">[' + esc(nameOf(char(r.by))) +
             " reacted </span>" + esc(r.emoji.trim()) + '<span class="hide">]</span></p>';
         }) : [];
-        if (bb.pics) body = body.concat(chatGallery("imsg", bb.cls, label, bb.pics, "", rs));
+        if (bb.pics) body = body.concat(chatGallery("imsg", bb.cls, label, bb.pics, "", rs, m));
         else if (rs.length) body = body.concat(['<div class="' + bb.cls + '">'], ind(rs, 1), ["  <p>" + label + bb.inner + "</p>", "</div>"]);
         else body.push('<p class="' + bb.cls + '">' + label + bb.inner + "</p>");
       });
@@ -485,27 +494,37 @@
       // a call or a shared contact is a bubble of its own, instead of the words and pictures
       var card = m.call ? "call" : char(m.contact) ? "contact" : "";
       if (card) { photos = []; link = null; }
-      var cls = "msg " + side + (first ? " tail" : "") + (card ? " " + card : photos.length ? " gallery" : link ? " share" : "");
+      // a video in the message: a still (its picture, with a play button) or a real one that plays
+      var vmode = m.vidMode || "", vreal = vmode === "real" && !card ? waVideoTag(m.dcVideoSrc, m.dcVideoTitle) : "";
+      if (vreal) photos = [];
+      // the little tail goes on the first message in a run, unless the writer moved it
+      var tail = typeof m.tail === "boolean" ? m.tail : first;
+      var cls = "msg " + side + (tail ? " tail" : "") + (card === "contact" ? " contact" : photos.length || vreal ? " gallery" : link && !card ? " share" : "");
       var label = hideLabel(plainName(c, true));
       var inner = [];
       var open = '<div class="' + cls + '">';
       if (showWho && m.call) showWho = false; // a call has no words from anyone, so no name
       if (showWho) inner.push('<p class="who ' + (isProfile(c) ? "pfp-" + slugOf(c) : colourClass(c)) + '">' + waName(c) + '<span class="hide">:</span></p>');
-      else if (photos.length || link || card === "contact") open += '<p class="hide"><em>' + esc(plainName(c, true)) + ":</em></p>";
-      if (m.fwd && !m.call) inner.push('<p class="wa-fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>');
+      else if (photos.length || vreal || link || card === "contact") open += '<p class="hide"><em>' + esc(plainName(c, true)) + ":</em></p>";
+      if (m.fwd && !m.call) inner.push('<p class="fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>');
       if (m.replyTo && !card) { var q = waQuote(b, m); if (q) inner.push(q); }
       var lab = showWho ? "" : label;
       if (card === "call") {
         var video = m.call === "video", miss = m.missed, icon = video ? "&#127909;" : "&#128222;";
         var what = (miss ? "Missed " : "") + (video ? "video call" : "voice call");
-        inner.push('<p class="wa-call"><span class="wa-call-ic ic ic-wa-' + (video ? "video" : "call") + "-" + (miss ? "missed" : out ? "out" : "in") + '">' + icon +
-          '</span><span class="hide"> </span><b>' + what.charAt(0).toUpperCase() + what.slice(1) + '</b><span class="hide"> - </span><span class="wa-call-length">' +
-          esc(miss ? "Tap to call back" : t(m.callLen)) + "</span></p>");
+        // each part of the call on a line of its own
+        inner.push('<div class="call">', '  <p class="ic ic-wa-' + (video ? "video" : "call") + "-" + (miss ? "missed" : out ? "out" : "in") + '">' + icon + "</p>",
+          "  <p><b>" + what.charAt(0).toUpperCase() + what.slice(1) + "</b></p>", '  <p class="length">' + esc(miss ? "Tap to call back" : t(m.callLen)) + "</p>", "</div>");
       } else if (card === "contact") {
         var cc = char(m.contact), pf = waPfp(cc);
         inner.push('<p class="wa-contact"><span' + pf.slice(2, -4) + "</span>" + esc(nameOf(cc)) + "</p>");
+      } else if (vreal) {
+        inner = inner.concat(videoLines(m, [], "wa"));
+        if (m.text.trim()) inner.push('<p class="wa-caption">' + fmt(m.text) + "</p>");
       } else if (photos.length) {
-        inner = inner.concat(photoLines("wa", photos));
+        var pl = photoLines("wa", photos);
+        if (vmode === "still" && photos.length === 1) pl[0] = pl[0].replace('<p class="photos one">', '<p class="photos one video">');
+        inner = inner.concat(pl);
         if (m.text.trim()) inner.push('<p class="wa-caption">' + fmt(m.text) + "</p>");
       } else if (link) {
         if (link.url.trim() && link.showUrl) inner.push('<p><span class="fake-link">' + esc(link.url.trim()) + "</span></p>");
@@ -513,7 +532,7 @@
         var li = picUrl(link.img), vid = picUrl(link.video || "");
         if (vid) lk.push('  <div class="link-img video"><iframe src="' + esc(vid) + '" frameborder="0" title="' + esc(link.title.trim()) + '"></iframe>' +
           (link.imgdesc.trim() ? '<p class="video-desc">[' + esc(link.imgdesc.trim()) + "]</p>" : "") + "</div>");
-        else if (li) lk.push('  <p class="link-img"><img src="' + esc(li) + '" alt="' + esc(link.alt) + '"></p>');
+        else if (li) lk.push('  <p class="link-img' + (link.vidMode === "still" ? " video" : "") + '"><img src="' + esc(li) + '" alt="' + esc(link.alt) + '"></p>');
         else if (link.imgdesc.trim()) lk.push('  <p class="link-img text">[' + esc(link.imgdesc.trim()) + "]</p>");
         if (link.title.trim()) lk.push('  <p class="link-title">' + esc(link.title.trim()) + "</p>");
         if (link.desc.trim()) lk.push('  <p class="link-desc">' + esc(link.desc.trim()) + "</p>");
@@ -598,13 +617,13 @@
           '<p class="quote ' + side + '"><span class="hide">(</span>' + esc(qt) + '<span class="hide">)</span></p>');
       }
       var bubbles = [], pics = shownPhotos(m);
-      if (pics.length) bubbles.push([side + " gallery", pics]);
+      if (pics.length || realVideo(m)) bubbles.push([side + " gallery", pics]);
       if (t(m.text)) bubbles.push([side, fmt(editedWords(m, m.text))]);
       if (t(m.voice)) bubbles.push([side + " voice", voiceSpans(m)]);
       bubbles.forEach(function (bb) {
         // the first message under a name in a group needs no hidden name: the name is just above it
         var lbl = grouped && row.first ? "" : hideLabel(nameOf(c));
-        if (typeof bb[1] !== "string") chatGallery("twdm", "msg " + bb[0], lbl, bb[1]).forEach(function (l) { to.push(l); });
+        if (typeof bb[1] !== "string") chatGallery("twdm", "msg " + bb[0], lbl, bb[1], "", null, m).forEach(function (l) { to.push(l); });
         else to.push('<p class="msg ' + bb[0] + '">' + lbl + bb[1] + "</p>");
         if (grouped) row.first = false;
       });
@@ -684,6 +703,11 @@
     var url = picUrl(m ? m[2].replace(/&amp;/g, "&") : x); if (!url) return "";
     var kind = m ? m[1].toLowerCase() : /\.(mp4|webm|mov|m4v|ogv)([?#]|$)/i.test(url) ? "video" : "iframe";
     return kind === "video" ? '<video src="' + esc(url) + '" controls title="' + esc(t(title) || "Video") + '"></video>' : '<iframe src="' + esc(url) + '" title="' + esc(t(title) || "Video") + '"></iframe>';
+  }
+  // WhatsApp's real video: the embed code's iframe, as the video sites give it, or a video tag for a video file
+  function waVideoTag(src, title) {
+    var v = dcVideoTag(src, title);
+    return v.replace(/^<iframe src="([^"]*)" title=/, '<iframe src="$1" frameborder="0" title=');
   }
   function dcVideoBack(el, o, srcK, titleK) {
     var v = el.querySelector(":scope > iframe, :scope > video"); if (!v || el.children.length !== 1) no();
@@ -1298,7 +1322,7 @@
       // the bubbles: photos, then a shared post card, then the words. Reactions go on the last one.
       var parts = [];
       var pics = shownPhotos(m);
-      if (pics.length) parts.push(["gallery"]);
+      if (pics.length || realVideo(m)) parts.push(["gallery"]);
       if (m.hasPost) parts.push(["post"]);
       if (m.link) parts.push(["link"]);
       // a shared story: the story in an outlined box, then the words sent with it (work saved before had only the box, in the text)
@@ -1311,7 +1335,7 @@
       parts.forEach(function (x, i) { if (x[0].indexOf("igdm-shared") < 0) last = i; });
       parts.forEach(function (x, i) {
         if (x[0] === "link") igdmLink(m, side, label()).forEach(function (l) { to.push(l); });
-        else if (x[0] === "gallery") chatGallery("igdm", "msg " + side + " gallery", label(), pics).forEach(function (l) { to.push(l); });
+        else if (x[0] === "gallery") chatGallery("igdm", "msg " + side + " gallery", label(), pics, "", null, m).forEach(function (l) { to.push(l); });
         else if (x[0] === "post") { label(); igdmPost(m, side, grouped ? igName(c) : nameOf(c)).forEach(function (l) { to.push(l); }); }
         else if (x[0] === "msg " + side && m.edited) to.push('<p class="edited ' + side + '">Edited</p>', '<p class="' + x[0] + '">' + label() + x[1] + "</p>");
         else to.push('<p class="' + x[0] + '">' + label() + x[1] + "</p>");
@@ -1877,6 +1901,10 @@
           field(K + ".land", "Landscape picture", { type: "check" }) + "</div>");
       });
       if (m.photos.length < 4) h.push(btn("photo-add:" + bi + ":" + mi, "+ Picture"));
+      // a video, either way, in every chat
+      h.push(field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button (one picture)"], ["real", "A video that really plays (its embed code or link)"]] }));
+      if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
+        field(P + ".vDesc", "", { ph: "Describe the video, for readers who can't play it", wrap: true }));
       if (ig) {
         // what's shared in the message: only one of these, and picking one brings up its boxes
         var kind = igdmKind(m);
@@ -2789,7 +2817,20 @@
     var ks = kids(d), name = "";
     if (is(ks[0], "p.hide")) { var em = ks.shift().querySelector("em"); if (!em) no(); name = em.textContent.replace(/:$/, ""); }
     if (!is(ks[0], "p.photos")) no();
-    return { name: name, photos: photosBack(ks.shift(), pre), rest: ks };
+    var ph = ks.shift(), g = { name: name, photos: [], rest: ks, vidMode: "" };
+    if (ph.classList.contains("video") && ph.querySelector(":scope > iframe, :scope > video")) {
+      dcVideoBack(ph, g, "dcVideoSrc", "dcVideoTitle"); g.vidMode = "real";
+      if (is(ks[0], "p.video-desc")) g.vDesc = words(ks.shift()).replace(/^\[|\]$/g, "");
+    } else {
+      g.photos = photosBack(ph, pre);
+      if (ph.classList.contains("video")) { if (g.photos.length !== 1) no(); g.vidMode = "still"; }
+    }
+    return g;
+  }
+  function galleryInto(m, g) {
+    m.photos = g.photos;
+    if (g.vidMode) m.vidMode = g.vidMode;
+    if (g.vidMode === "real") { m.dcVideoSrc = g.dcVideoSrc; m.dcVideoTitle = g.dcVideoTitle; if (g.vDesc) m.vDesc = g.vDesc; }
   }
   function labelOf(nodes) {
     var n = nodes[0];
@@ -2898,7 +2939,7 @@
       if (!from) no();
       m = newMsg(from.id, "");
       m.reacts = taps;
-      if (gal) { if (ns.length) no(); m.photos = gal.photos; }
+      if (gal) { if (ns.length) no(); galleryInto(m, gal); }
       else if (cl.contains("voice")) m.voice = voiceBack(ns);
       else { m.text = textBack(ns); m.sms = cl.contains("sms"); }
       b.msgs.push(m); answer(m);
@@ -2977,7 +3018,7 @@
       }
       if (!is(n, "div.msg")) no();
       var out = n.classList.contains("out"); if (!out && !n.classList.contains("in")) no();
-      var ns = kids(n), who = null, name = "";
+      var tailCls = n.classList.contains("tail"), ns = kids(n), who = null, name = "";
       if (is(ns[0], "p.who")) { who = waWho(ns.shift()); b.group = true; looks(who, rowPfp); }
       if (n.classList.contains("typing-indicator")) {
         var em = n.querySelector(".hide em");
@@ -2987,14 +3028,14 @@
       }
       if (is(ns[0], "p.hide")) name = ns.shift().textContent.replace(/:$/, "");
       m = newMsg("", "");
-      if (is(ns[0], "p.wa-fwd")) { m.fwd = true; ns.shift(); }
+      if (is(ns[0], "p.fwd")) { m.fwd = true; ns.shift(); }
       var quote = is(ns[0], "p.quote") ? ns.shift() : null;
       var main = ns.shift();
       if (!main) no();
-      if (is(main, "p.wa-call")) {
-        var ic = main.querySelector(".wa-call-ic"), cm = ic && ic.className.match(/ic-wa-(video|call)-(missed|out|in)/); if (!cm) no();
-        m.call = cm[1] === "video" ? "video" : "voice"; m.missed = cm[2] === "missed";
-        var len = main.querySelector(".wa-call-length"); m.callLen = m.missed || !len ? "" : len.textContent;
+      if (is(main, "div.call")) {
+        var ck = kids(main), ic = ck[0], cm = is(ic, "p.ic") && ic.className.match(/^ic ic-wa-(video|call)-(missed|out|in)$/), cb = ck[1] && kids(ck[1]);
+        if (!cm || !is(ck[1], "p:not([class])") || cb.length !== 1 || !is(cb[0], "b") || !is(ck[2], "p.length") || ck.length !== 3) no();
+        m.call = cm[1] === "video" ? "video" : "voice"; m.missed = cm[2] === "missed"; m.callLen = m.missed ? "" : ck[2].textContent;
       } else if (is(main, "p.wa-contact")) {
         var cp = main.querySelector("span.avatar, span"); if (!cp) no();
         var cslug = cp.className.match(/(?:^|\s)pfp-([a-z0-9-]+)/) || (cp.querySelector("[class*=pfp-]") || {}).className && cp.querySelector("[class*=pfp-]").className.match(/(?:^|\s)pfp-([a-z0-9-]+)/);
@@ -3002,8 +3043,12 @@
         looks(cc, cp); m.contact = cc.id;
         if (!is(ns[ns.length - 1], "p.wa-contact-btn")) no();
         ns.pop();
+      } else if (is(main, "p.photos.one.video") && main.querySelector(":scope > iframe, :scope > video")) {
+        dcVideoBack(main, m, "dcVideoSrc", "dcVideoTitle"); m.vidMode = "real";
+        if (is(ns[0], "p.video-desc")) m.vDesc = words(ns.shift()).replace(/^\[|\]$/g, "");
+        if (is(ns[0], "p.wa-caption")) m.text = textBack(inl(ns.shift()));
       } else if (is(main, "p.photos")) {
-        m.photos = photosBack(main, "wa");
+        m.photos = photosBack(main, "wa"); if (main.classList.contains("video")) { if (m.photos.length !== 1) no(); m.vidMode = "still"; }
         if (is(ns[0], "p.wa-caption")) m.text = textBack(inl(ns.shift()));
       } else if (is(main, "div.link-card") || is(main, "p") && main.querySelector(".fake-link")) {
         var lk = { url: "", title: "", desc: "", img: "", alt: "", imgdesc: "", video: "", showUrl: false };
@@ -3011,7 +3056,7 @@
         kids(main).forEach(function (x) {
           if (is(x, ".link-img.video")) { var f = x.querySelector("iframe"); if (!f) no(); lk.video = f.getAttribute("src"); var vd = x.querySelector(".video-desc"); if (vd) lk.imgdesc = words(vd).replace(/^\[|\]$/g, ""); }
           else if (is(x, "p.link-img.text")) lk.imgdesc = words(x).replace(/^\[|\]$/g, "");
-          else if (is(x, "p.link-img")) { var im = x.querySelector("img"); if (!im) no(); lk.img = im.getAttribute("src"); lk.alt = im.getAttribute("alt") || ""; }
+          else if (is(x, "p.link-img")) { var im = x.querySelector("img"); if (!im) no(); lk.img = im.getAttribute("src"); lk.alt = im.getAttribute("alt") || ""; if (x.classList.contains("video")) lk.vidMode = "still"; }
           else if (is(x, "p.link-title")) lk.title = x.textContent;
           else if (is(x, "p.link-desc")) lk.desc = x.textContent;
           else if (is(x, "p.link-url")) { if (!lk.url) lk.url = x.textContent; }
@@ -3042,7 +3087,7 @@
       var from = out ? owner(b, name) : who || (name ? personByName(name.replace(/^~ /, ""), true) : lastIn || (!b.group && b.title ? personByName(b.title, true) : null));
       if (!from) no();
       if (!out) { looks(from, rowPfp); lastIn = from; }
-      m.from = from.id;
+      m.from = from.id; m.tailCls = tailCls;
       if (quote) {
         var qb = quote.querySelector("b"), qw = quote.cloneNode(true); qw.querySelectorAll(".hide, b").forEach(function (x) { x.remove(); });
         var qtext = words(qw), qyou = qb && qb.textContent === "You";
@@ -3069,6 +3114,14 @@
         }
       } else looks(others(b)[0], gp);
     }
+    // keep a tail the writer moved
+    var lastBy = "";
+    b.msgs.forEach(function (x) {
+      if (x.from === "sys" || x.from === "typing") { lastBy = ""; return; }
+      if (!("tailCls" in x)) { lastBy = x.from; return; }
+      if (x.tailCls !== (lastBy !== x.from)) x.tail = x.tailCls;
+      lastBy = x.from; delete x.tailCls;
+    });
     return b;
   };
 
@@ -3123,7 +3176,7 @@
         var from = out ? owner(b, name) : name ? personByName(name, true) : who;
         if (!from) no();
         m = newMsg(from.id, "");
-        if (gal) { if (ns.length) no(); m.photos = gal.photos; }
+        if (gal) { if (ns.length) no(); galleryInto(m, gal); }
         else if (cl.contains("voice")) {
           var d = p.querySelector(".length"); if (!d) no(); m.voice = d.textContent;
         } else m.text = textBack(ns);
@@ -3623,7 +3676,7 @@
       var name = "";
       if (card) name = cardBack(p, m);
       else if (lnk) name = linkBack(p, m);
-      else if (gal) { if (gal.rest.length) no(); name = gal.name; m.photos = gal.photos; }
+      else if (gal) { if (gal.rest.length) no(); name = gal.name; galleryInto(m, gal); }
       else {
         var ns = inl(p); name = labelOf(ns);
         if (sh) { m.shared = true; m.storyText = textBack(ns); }
@@ -4202,6 +4255,13 @@
       // a picture circle in an Instagram or Twitter DM was avatar or avatar: now it's avatar, like every chat's
       if (c.matches(".mob.igdm, .mob.twdm")) Array.prototype.slice.call(c.querySelectorAll(".avatar, .avatar")).forEach(function (x) {
         x.setAttribute("class", x.getAttribute("class").replace(/(^|\s)(ig|tw)-pfp(?=\s|$)/, "$1avatar")); hit = true;
+      });
+      // a WhatsApp call was a "call" message holding p.wa-call; now it's an ordinary message holding a div.call, each part on its own line
+      if (c.matches(".mob.wa")) Array.prototype.slice.call(c.querySelectorAll("div.msg.call > p.wa-call")).forEach(function (w) {
+        var ic = w.querySelector(".wa-call-ic"), bb = w.querySelector(":scope > b"), ln = w.querySelector(".wa-call-length"); if (!ic || !bb) return;
+        var d = document.createElement("div"); d.className = "call";
+        d.innerHTML = '<p class="' + ic.className.replace(/(^|\s)wa-call-ic(?=\s|$)/, "").trim() + '">' + ic.innerHTML + "</p><p>" + bb.outerHTML + '</p><p class="length">' + (ln ? ln.innerHTML : "") + "</p>";
+        w.parentNode.classList.remove("call"); w.parentNode.replaceChild(d, w); hit = true;
       });
       // the picture beside a Discord or Instagram DM name was a span: now it's a p, so AO3 doesn't wrap it in one of its own
       if (c.matches(".mob.dc, .mob.igdm")) Array.prototype.slice.call(c.querySelectorAll("div.row > span.avatar")).forEach(function (x) {

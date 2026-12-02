@@ -79,6 +79,7 @@ var MEGASKIN_RENAMES = [
   ["twdm-wave", "wave"],
   ["twdm-length", "length"],
   ["wa-call-len", "wa-call-length"],
+  ["wa-fwd", "fwd"],
   ["tw2020", "twc20"],
   ["igdm-chev", "igdm-drop"],
   ["ig-viewall", "ig-view-all"],
