@@ -121,7 +121,7 @@
 #workskin .dc .footer .ic,
 #workskin .dc .call > .ic,
 #workskin .dc .call-bar > .ic,
-#workskin .dc .profile-bar .status .ic,
+#workskin .dc .dc-profile-bar .status .ic,
 #workskin .dc .dc-option > .ic {
   display: inline-block;
   width: 1.25rem;
@@ -163,7 +163,7 @@
   line-height: 1;
 }
 
-#workskin .dc .profile-bar .avatar::after,
+#workskin .dc .dc-profile-bar .avatar::after,
 #workskin .dc .mob-header .avatar::after {
   content: "";
   position: absolute;
@@ -177,17 +177,17 @@
   box-shadow: inset 0 0 0 0.125rem rgb(128, 132, 142);
 }
 
-#workskin .dc .profile-bar .avatar.online::after,
+#workskin .dc .dc-profile-bar .avatar.online::after,
 #workskin .dc .mob-header .avatar.online::after { background-color: rgb(35, 165, 90); box-shadow: none; }
-#workskin .dc .profile-bar .avatar.idle::after,
+#workskin .dc .dc-profile-bar .avatar.idle::after,
 #workskin .dc .mob-header .avatar.idle::after { background-color: rgb(240, 178, 50); box-shadow: none; }
-#workskin .dc .profile-bar .avatar.dnd::after,
+#workskin .dc .dc-profile-bar .avatar.dnd::after,
 #workskin .dc .mob-header .avatar.dnd::after { background-color: rgb(242, 63, 67); box-shadow: none; }
 
 /* the bite out of the idle moon, and the bar across do not disturb */
 #workskin .dc .mob-header .avatar.idle::before,
-#workskin .dc .profile-bar .avatar.idle::before,
-#workskin .dc .profile-bar .avatar.dnd::before,
+#workskin .dc .dc-profile-bar .avatar.idle::before,
+#workskin .dc .dc-profile-bar .avatar.dnd::before,
 #workskin .dc .mob-header .avatar.dnd::before {
   content: "";
   position: absolute;
@@ -196,9 +196,9 @@
   background-color: rgb(255, 255, 255);
 }
 
-#workskin .dc .profile-bar .avatar.idle::before,
+#workskin .dc .dc-profile-bar .avatar.idle::before,
 #workskin .dc .mob-header .avatar.idle::before { right: 0.156rem; bottom: 0.156rem; width: 0.313rem; height: 0.313rem; }
-#workskin .dc .profile-bar .avatar.dnd::before,
+#workskin .dc .dc-profile-bar .avatar.dnd::before,
 #workskin .dc .mob-header .avatar.dnd::before { right: 0.031rem; bottom: 0.125rem; width: 0.313rem; height: 0.125rem; border-radius: 0.063rem; }
 
 /* during a call: add ongoing to the call button to turn it green (a call is going on and you're not in it),
@@ -586,12 +586,12 @@
 #workskin .dc .call-bar .btns .ic.ic-hangup.red { background-color: rgb(218, 55, 60); background-image: url(https://images.squidge.org/images/2026/12/02/dc-hangup-white.png); }
 
 /* your own picture, name and status, in a rounded box above the call bar.
-   <div class="profile-bar">
+   <div class="dc-profile-bar">
      <p class="avatar online"> ... </p>
      <p class="who pfp-ilya"> your name and server tag </p>
      <p class="status"><span class="ic ic-voice-channel">&#128264;</span> &#8226; &#128663; your own status</p>
    </div> */
-#workskin .dc .profile-bar {
+#workskin .dc .dc-profile-bar {
   position: relative;
   margin: 0.75rem 0.75rem 0;
   padding: 0.5rem 0.75rem 0.5rem 4rem;
@@ -599,24 +599,24 @@
   background-color: rgb(235, 237, 239);
 }
 
-#workskin .dc .profile-bar > .avatar { position: absolute; left: 0.75rem; top: 50%; margin-top: -1.25rem; overflow: visible; }
+#workskin .dc .dc-profile-bar > .avatar { position: absolute; left: 0.75rem; top: 50%; margin-top: -1.25rem; overflow: visible; }
 
 /* the dot's ring and cut-outs match the box */
-#workskin .dc .profile-bar .avatar::after { border-color: rgb(235, 237, 239); }
+#workskin .dc .dc-profile-bar .avatar::after { border-color: rgb(235, 237, 239); }
 
-#workskin .dc .profile-bar .avatar:not(.online):not(.idle):not(.dnd)::after,
-#workskin .dc .profile-bar .avatar.idle::before,
-#workskin .dc .profile-bar .avatar.dnd::before { background-color: rgb(235, 237, 239); }
+#workskin .dc .dc-profile-bar .avatar:not(.online):not(.idle):not(.dnd)::after,
+#workskin .dc .dc-profile-bar .avatar.idle::before,
+#workskin .dc .dc-profile-bar .avatar.dnd::before { background-color: rgb(235, 237, 239); }
 
-#workskin .dc .profile-bar .who { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+#workskin .dc .dc-profile-bar .who { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
 
 /* the little arrow after the name */
-#workskin .dc .profile-bar .who::after { content: "\203A"; display: inline-block; margin-left: 0.375rem; transform: rotate(90deg); color: rgb(94, 103, 114); }
+#workskin .dc .dc-profile-bar .who::after { content: "\203A"; display: inline-block; margin-left: 0.375rem; transform: rotate(90deg); color: rgb(94, 103, 114); }
 
-#workskin .dc .profile-bar .status { margin: 0; text-align: left; opacity: 1; font-size: 0.75rem; line-height: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgb(94, 103, 114); }
+#workskin .dc .dc-profile-bar .status { margin: 0; text-align: left; opacity: 1; font-size: 0.75rem; line-height: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgb(94, 103, 114); }
 
 /* the green voice icon at the start of the status line */
-#workskin .dc .profile-bar .status .ic.ic-voice-channel { width: 1rem; height: 1rem; vertical-align: -0.25rem; opacity: 1; background-image: url(https://images.squidge.org/images/2026/12/02/dc-voice-channel-green.png); }
+#workskin .dc .dc-profile-bar .status .ic.ic-voice-channel { width: 1rem; height: 1rem; vertical-align: -0.25rem; opacity: 1; background-image: url(https://images.squidge.org/images/2026/12/02/dc-voice-channel-green.png); }
 
 /* a video call: their video, small, over the top right of the chat. Put it straight after the header.
    <p class="call-video"><img src="..." alt="..."></p> */
@@ -1378,7 +1378,7 @@
 #workskin .dc.wide .call { margin-left: 1rem; margin-right: 1rem; }
 
 #workskin .dc.wide .call-bar,
-#workskin .dc.wide .profile-bar { margin-left: 1rem; margin-right: 1rem; }
+#workskin .dc.wide .dc-profile-bar { margin-left: 1rem; margin-right: 1rem; }
 
 #workskin .dc.wide .dc-new-user .time,
 #workskin .dc.wide .dc-renamed .time { display: inline; margin-left: 0.25rem; }
@@ -1520,16 +1520,16 @@
 #workskin .dc.theme-dark .footer { background-color: rgb(64, 68, 75); }
 
 #workskin .dc.theme-dark .call-bar .btns .ic,
-#workskin .dc.theme-dark .profile-bar { background-color: rgb(64, 68, 75); }
+#workskin .dc.theme-dark .dc-profile-bar { background-color: rgb(64, 68, 75); }
 
-#workskin .dc.theme-dark .profile-bar .avatar::after { border-color: rgb(64, 68, 75); }
+#workskin .dc.theme-dark .dc-profile-bar .avatar::after { border-color: rgb(64, 68, 75); }
 
-#workskin .dc.theme-dark .profile-bar .avatar:not(.online):not(.idle):not(.dnd)::after,
-#workskin .dc.theme-dark .profile-bar .avatar.idle::before,
-#workskin .dc.theme-dark .profile-bar .avatar.dnd::before { background-color: rgb(64, 68, 75); }
+#workskin .dc.theme-dark .dc-profile-bar .avatar:not(.online):not(.idle):not(.dnd)::after,
+#workskin .dc.theme-dark .dc-profile-bar .avatar.idle::before,
+#workskin .dc.theme-dark .dc-profile-bar .avatar.dnd::before { background-color: rgb(64, 68, 75); }
 
-#workskin .dc.theme-dark .profile-bar .status,
-#workskin .dc.theme-dark .profile-bar .who::after { color: rgb(163, 166, 170); }
+#workskin .dc.theme-dark .dc-profile-bar .status,
+#workskin .dc.theme-dark .dc-profile-bar .who::after { color: rgb(163, 166, 170); }
 
 
 #workskin .dc.theme-dark .hashtag::before { background-image: url(https://images.squidge.org/images/2026/11/15/dc-hashtag-dark.png); }
