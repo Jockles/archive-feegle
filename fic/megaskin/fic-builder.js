@@ -824,6 +824,14 @@
   // the buttons at the top right: call, video and search, or fewer
   // during a call: the call button turns green, or (when you're in it) a hang up button takes the place of call and video
   var DC_HEAD_BTNS = { phone: "&#128222;", video: "&#127909;", search: "&#128269;", hangup: "&#128222;" };
+  // a voice call with no video: someone's round picture on a grey tile, with a green ring if they're talking
+  function dcCallBox(b) { return b.callBox !== undefined ? !!b.callBox : !!t(b.callVideo); } // older saves: on if it had a picture
+  function dcVoiceWho(b) { return b.callVoiceWho === "me" ? char(b.pov) : char(b.callVoiceWho) || dcWith(b); }
+  function dcVoiceHTML(b) {
+    var c = dcVoiceWho(b), sp = !!b.callSpeaking && !!c;
+    return '<p class="call-video no-video">' + (c ? circle("avatar" + (sp ? " speaking" : ""), c) : '<span class="avatar"></span>') +
+      '<span class="hide"> [Voice call' + (sp ? ": " + esc(dcPlain(c)) + " talking" : "") + "]</span></p>";
+  }
   function dcHeadBtnsHTML(b) {
     if (!b.dcHeadBtns) return "";
     var xs = t(b.headSet || (b.type === "dc" ? "search" : "phone video search")).split(/\s+/); // a channel has just search
@@ -879,7 +887,12 @@
       (!dm && t(b.sub) ? '<span class="hide"> - </span><span>' + esc(t(b.sub)) + "</span>" : "") +
       dcStatusHTML(b) + dcHeadBtnsHTML(b) + "</p>");
     // a video call: their video, over the top right of the chat
-    if (picUrl(b.callVideo || "")) L.push('  <p class="call-video"><img src="' + esc(picUrl(b.callVideo)) + '" alt="' + esc(t(b.callVideoAlt)) + '"></p>');
+    // the call box over the top right: a grey box with someone's picture, a picture of their video, or a real video
+    if (dcCallBox(b)) {
+      if (b.callMode === "voice") L.push("  " + dcVoiceHTML(b));
+      else if (b.callMode === "real") { var cv = dcVideoTag(b.callVideoSrc, b.callVideoTitle); if (cv) L.push('  <p class="call-video">' + cv + "</p>"); }
+      else if (picUrl(b.callVideo || "")) L.push('  <p class="call-video"><img src="' + esc(picUrl(b.callVideo)) + '" alt="' + esc(t(b.callVideoAlt)) + '"></p>');
+    }
     // a blank line between the rows and the lines between them, to make the code easier to read
     var body = [], row = null;
     function add(lines) { body = body.concat(body.length ? [""] : [], lines); }
@@ -1939,7 +1952,12 @@
     "blocks.N.dcCall:dc": "Turns the call button green for a call that's going on, or swaps it for a red hang up button while you're in the call.",
     "blocks.N.nameColour:dc": "The colour of the name at the top. 'Plain' is Discord's normal colour.",
     "blocks.N.dcGame:dc": "A small line under their name at the top, with a game controller, like 'Playing Scrivener'. Leave it empty for none.",
-    "blocks.N.callVideo:dc": "Their video in a small box over the top right, as if you're on a video call. Upload the picture somewhere first, and describe it for readers who can't see it.",
+    "blocks.N.callVideo:dc": "Their video in a small box over the top right, as if you're on a video call. Upload the picture somewhere first, and describe it for readers who can't see it, starting with 'Video:'.",
+    "blocks.N.callBox:dc": "A box over the top right of the chat, as if a call is going on.",
+    "blocks.N.callMode:dc": "'Grey box with a picture' is someone's round picture on a grey tile, for a call with the camera off. 'A picture' is a still of their video. 'A real video' plays: paste a video site's embed code, or a link to a video file.",
+    "blocks.N.callVideoSrc:dc": "Paste the embed code from the video site's Share button, or a link to a video file. The second box says what the video is, for readers using a screen reader.",
+    "blocks.N.callVoiceWho:dc": "Whose round picture shows on the tile: the other person, the one whose screen it is, or anyone from the cast.",
+    "blocks.N.callSpeaking:dc": "A green ring round the picture, for whoever's talking.",
     "blocks.N.online:dc": "The small grey line under a group's name, like '1 Online'. Leave it empty for none.",
     "blocks.N.groupPics:dc": "The group's picture at the top: one person's, or two overlapping. Pick them from the cast.",
     "blocks.N.startText:dc": "The line under the group's name at the very start of the group.",
@@ -2825,8 +2843,17 @@
         return '<div class="fb-row">' + field(P + ".groupPics." + k, "", { type: "select", options: castOptions() }) + btn("gpic-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
       }).join("") + (b.groupPics.length < 2 ? btn("gpic-add:" + i, "+ A picture") : ""), t(b.online) || b.groupPics.length));
     }
-    if (head && (dmKind || t(b.callVideo))) h.push(grp(b, P, "grpVideo", "Video call", field(P + ".callVideo", "A video call (their video, over the top right)", { type: "url", ph: "Picture link" }) +
-      field(P + ".callVideoAlt", "", { ph: "Describe the picture" }), t(b.callVideo)));
+    // the call box over the top right, on any Discord screen
+    if (b.callBox === undefined && dcCallBox(b)) b.callBox = true;
+    var cb = [field(P + ".callBox", "Call box (top right)", { type: "check", re: true })];
+    if (b.callBox) {
+      cb.push(field(P + ".callMode", "What's in it", { type: "select", re: true, options: [["voice", "Grey box with a picture"], ["", "A picture (a still of their video)"], ["real", "A real video"]] }));
+      if (b.callMode === "voice") cb.push('<div class="fb-grid"><div>' + field(P + ".callVoiceWho", "Whose picture", { type: "select", re: true, options: [["", dm ? "Who the DM is with" : "The first person in the chat"], ["me", "Whose screen it is"]].concat(castOptions()) }) + "</div><div>" +
+        field(P + ".callSpeaking", "Talking (green ring)", { type: "check" }) + "</div></div>");
+      else if (b.callMode === "real") cb.push(field(P + ".callVideoSrc", "The video", { ph: "Embed code, or a video's link" }) + field(P + ".callVideoTitle", "", { ph: "What the video is (for screen readers)" }));
+      else cb.push(field(P + ".callVideo", "Picture link", { type: "url", ph: "https://..." }) + field(P + ".callVideoAlt", "", { ph: "Describe it, starting with 'Video:'" }));
+    }
+    h.push(grp(b, P, "grpVideo", "Call box", cb.join(""), b.callBox));
     // the very start of a DM or group
     var st = [];
     if (grpDm) {
@@ -3863,7 +3890,16 @@
       var other = hp ? personBySlug(hp.className.match(/pfp-([a-z0-9-]+)/)[1]) : np ? personBySlug(np[1]) : (hav || hk[1].querySelector(".handle, .name")) ? dcWho(hk[1]) : null;
       if (hav && !hp) looks(other, hav);
     }
-    if (is(ks[k], "p.call-video")) { var vi = ks[k++].querySelector("img"); if (!vi) no(); b.callVideo = vi.getAttribute("src"); b.callVideoAlt = vi.getAttribute("alt") || ""; }
+    if (is(ks[k], "p.call-video.no-video")) {
+      // a voice call: whose picture, and whether they're talking (checked against what the builder writes once the DM is known)
+      var vk = kids(ks[k]); if (vk.length !== 2 || !is(vk[0], "span.avatar") || !is(vk[1], "span.hide")) no();
+      b.callBox = true; b.callMode = "voice"; b.callSpeaking = vk[0].classList.contains("speaking");
+      var va = vk[0].cloneNode(true); va.classList.remove("speaking"); b._voice = { who: vk[0].children.length || t(va.textContent) ? byCircle(va).id : "", html: ks[k++].outerHTML };
+    } else if (is(ks[k], "p.call-video")) {
+      var cvp = ks[k++], vi = cvp.querySelector(":scope > img"); b.callBox = true;
+      if (vi) { if (cvp.children.length !== 1) no(); b.callVideo = vi.getAttribute("src"); b.callVideoAlt = vi.getAttribute("alt") || ""; }
+      else { b.callMode = "real"; dcVideoBack(cvp, b, "callVideoSrc", "callVideoTitle"); }
+    }
     var body = is(ks[k], "div.mob-body") ? ks[k++] : null;
     if (is(ks[k], "p.footer")) {
       var ft = ks[k++], mb = ft.querySelector(".msgbar"), mt = mb && mb.textContent.match(/^Message ([#@]?)(.*)$/); b.bar = "empty";
@@ -4108,6 +4144,11 @@
       if (b.callWith !== "custom" && dcCallDefault(b) && b.callWith === dcCallDefault(b).id) b.callWith = "";
       b.callName = b._callName === dcCallNameDefault(b) ? "" : b._callName; delete b._callName;
       if (b.callWith === "custom" && b.callInitials === initials({ kind: "oneoff", name: dcCallName(b), initials: "" })) b.callInitials = "";
+    }
+    if (b._voice) {
+      // the picture: the other person in the DM unless it's someone else
+      var vw = b._voice.who; b.callVoiceWho = vw && vw === b.pov ? "me" : vw && dcWith(b) && vw === dcWith(b).id ? "" : vw;
+      var vh = b._voice.html; delete b._voice; if (canon(dcVoiceHTML(b)) !== canon(vh)) no();
     }
     if (dcDmChan(b.chan)) b.type = "dcdm"; // a DM or group DM, by its header
     else if (b.dcHeadBtns) b.headSet = b.headSet === "" ? "phone video search" : b.headSet === "search" ? "" : b.headSet; // a channel's own default is search on its own
