@@ -545,6 +545,8 @@
       '<span class="chat-name">' + name + '</span><span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-phone">&#128222;</span></span></p>',
       '  <div class="mob-body">'];
     // in a group, each run of messages from one person goes in a row, with their picture and name first
+    // (a profile's name from the profile, or typed as it is in the cast)
+    function rowName(c) { return b.plainNames && isProfile(c) ? esc(nameOf(c)) : dmName(c); }
     var body = [], row = null;
     function close() { if (row) body = body.concat(['<div class="row">'], ind(row.lines, 1), ["</div>"]); row = null; }
     b.msgs.forEach(function (m) {
@@ -554,7 +556,7 @@
         var tc = typer(b, m); if (!tc) return;
         var tOut = tc.id === b.pov, tg = b.group && !tOut;
         if (!tg || (row && row.from !== tc.id)) close();
-        if (tg && !row) row = { from: tc.id, first: true, lines: [pfpLine(tc), '<p class="who">' + dmName(tc) + '<span class="hide">:</span></p>'] };
+        if (tg && !row) row = { from: tc.id, first: true, lines: [pfpLine(tc), '<p class="who">' + rowName(tc) + '<span class="hide">:</span></p>'] };
         if (tg) row.first = false;
         (tg ? row.lines : body).push('<p class="msg ' + (tOut ? "out" : "in") + ' typing-indicator"><span class="hide">' + typingHide(tc, true) + "</span><span></span><span></span><span></span></p>");
         return;
@@ -562,7 +564,7 @@
       var c = char(m.from); if (!c) return;
       var out = m.from === b.pov, side = out ? "out" : "in", grouped = b.group && !out;
       if (!grouped || (row && row.from !== m.from)) close();
-      if (grouped && !row) row = { from: m.from, first: true, lines: [pfpLine(c), '<p class="who">' + dmName(c) + '<span class="hide">:</span></p>'] };
+      if (grouped && !row) row = { from: m.from, first: true, lines: [pfpLine(c), '<p class="who">' + rowName(c) + '<span class="hide">:</span></p>'] };
       var to = grouped ? row.lines : body;
       var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo; })[0];
       if (q && char(q.from)) {
@@ -583,7 +585,8 @@
         if (grouped) row.first = false;
       });
       if (t(m.waReacts)) to.push('<p class="reacts' + (out ? " out" : "") + '"><span class="hide">[Reactions: </span>' + esc(t(m.waReacts)) + '<span class="hide">]</span></p>');
-      if (t(m.status)) to.push('<p class="status">' + esc(t(m.status)) + "</p>");
+      // in a group, Sent or Seen goes under the row (older chats had it inside)
+      if (t(m.status)) { if (grouped && !m.statusIn) { close(); to = body; } to.push('<p class="status">' + esc(t(m.status)) + "</p>"); }
     });
     close();
     L = L.concat(ind(body, 2));
@@ -1379,7 +1382,7 @@
       if (qc) L.push('<p class="tw-replying">Replying to <span class="fake-link">@' + esc(twHandle(qc, accOf(qc, to.acc, "tw"))) + "</span></p>");
     }
     // a typed name sits in its own span, so a long one ends in "..."
-    L.push('<p class="top">' + circle("avatar", c, a) + '<span class="hide"> </span><span class="who">' + (isProfile(c) ? twNameHTML(c, a) : "<span>" + esc(nameOf(c)) + "</span>") +
+    L.push('<p class="top">' + circle("avatar", c, a) + '<span class="hide"> </span><span class="who">' + (isProfile(c) ? twNameHTML(c, a) : m.nameSpan ? "<span>" + esc(nameOf(c)) + "</span>" : esc(nameOf(c))) +
       (m.verified ? ' <span class="tick ic ic-verified">&#10004;</span>' : "") + '</span> <span class="tw-handle">' + twHandleHTML(c, a) + "</span>" +
       (m.locked ? ' <span class="lock ic ic-tw-lock">&#128274;</span>' : "") + (t(m.time) ? ' <span class="time">· ' + esc(t(m.time)) + "</span>" : "") +
       (t(m.fan) ? ' <span class="tw-account-label">' + (fanMask(m) ? '<span class="ic ic-tw-fan">&#127917;</span> ' : "") + esc(t(m.fan)) + "</span>" : "") + "</p>");
@@ -1400,7 +1403,7 @@
     if (b.type === "twone") return tweets.join("\n\n"); // each tweet in its own box, not in a feed
     // the X app screen: the pov character's picture and the logo, then the tabs, then the tweets
     var me = char(b.pov) || S.cast[0], old = b.era === "tw2020";
-    var L = ['<div class="tw-feed app' + (old ? " twc20" : "") + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '  <div class="app-screen">',
+    var L = ['<div class="tw-feed app' + (old ? " twc20" : "") + (b.povCls && isProfile(me) ? " pov-" + slugOf(me) : "") + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '  <div class="app-screen">',
       '  <p class="header">' + (me ? circle("tw-me", me) + " " : "") + '<span class="logo">' + (old ? "Twitter" : "X") + "</span></p>"];
     if (!old) L.push('  <p class="tabs"><span class="tab on">For you<span class="tw-drop"></span></span> <span class="tab">Following</span>' +
       t(b.tabs).split(/\n/).map(t).filter(Boolean).map(function (x) { return ' <span class="tab">' + esc(x) + "</span>"; }).join("") + ' <span class="add">+</span></p>');
@@ -2175,6 +2178,7 @@
     var P = "blocks." + i, h = [], dm = b.type === "twdm";
     h.push('<details class="fb-foot"' + (b.footOpen !== false ? " open" : "") + ' data-open="' + P + '.footOpen"><summary>Footer</summary><div class="fb-grid">');
     h.push("<div>" + field(P + ".bar", "Message bar", { type: "select", re: true, options: [["none", "None"], ["empty", "Empty"], ["typed", "Something half-typed"]] }) + "</div>");
+    if (dm && b.group) h.push("<div>" + field(P + ".plainNames", "Type the names (not the profiles' names)", { type: "check" }) + "</div>");
     if (dm) h.push("<div>" + field(P + ".nav", "App buttons", { type: "check", re: true }) + (b.nav ? field(P + ".badge", "Notifications number", { ph: "3" }) : "") + "</div>");
     h.push("</div>");
     if (b.bar === "typed") h.push('<div class="fb-acct">' + field(P + ".barText", "Half-typed message", {}) + field(P + ".cursor", "Flashing cursor", { type: "check" }) + "</div>");
@@ -2473,6 +2477,7 @@
         (b.type !== "twone" ? "<div>" + field(P + ".scroll", b.type === "twfeed" ? "Long timelines" : "Long threads", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div>" : "") +
         (b.type === "twone" ? "<div>" + field(P + ".scroll", "Long tweets", { type: "select", options: [["", "Scroll inside the box"], ["no-scroll", "Show it all"]] }) + "</div>" : "") +
         (b.type === "twfeed" ? "<div>" + field(P + ".pov", "Whose phone is it? (their picture goes at the top)", { type: "select", options: castOptions() }) + "</div>" : "") + "</div>");
+      if (b.type === "twfeed" && isProfile(char(b.pov))) h.push(field(P + ".povCls", "Use the names and pictures saved on this phone (from the profiles)", { type: "check" }));
       if (b.type === "twfeed" && b.era !== "tw2020") h.push(field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }));
     }
     if (!chat) h.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
@@ -2683,11 +2688,11 @@
       if (/^theme-(light|dark)$/.test(c)) b.theme = c;
       else if (c === "wide") b.width = c;
       else if (c === "no-scroll") b.scroll = c;
-      else if (/^pov-/.test(c) && (app === "imsg" || app === "wa")) { b.pov = personBySlug(c.slice(4)).id; povOwner = c.slice(4); }
+      else if (/^pov-/.test(c) && (app === "imsg" || app === "wa" || app === "tw-feed")) { b.pov = personBySlug(c.slice(4)).id; povOwner = c.slice(4); }
       else if (!(more && more(c))) no();
     });
     // no pov- class: the phone's own names and pictures are off
-    if (app === "imsg" || app === "wa") b.povCls = !!povOwner;
+    if (app === "imsg" || app === "wa" || app === "tw-feed") b.povCls = !!povOwner;
   }
   // the name and the line under it at the top of a chat
   function headBack(b, p) {
@@ -2952,7 +2957,7 @@
         if (is(p, "p.reply")) { quote = { to: p.textContent.replace(/^Replied to /, "") }; return; }
         if (is(p, "p.quote")) { if (!quote) no(); var qc = p.cloneNode(true); qc.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); quote.text = qc.textContent; return; }
         if (is(p, "p.reacts")) { if (!m) no(); var rc = p.cloneNode(true); rc.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); m.waReacts = rc.textContent; return; }
-        if (is(p, "p.status")) { if (!m) no(); m.status = p.textContent; return; }
+        if (is(p, "p.status")) { if (!m) no(); m.status = p.textContent; m.statusIn = !!who; return; }
         if (is(p, "p.msg.typing-indicator")) {
           var tem = p.querySelector("span.hide em"), tout = p.classList.contains("out"); if (!tem || quote) no();
           var tby = who || (tout ? owner(b, tem.textContent) : personByName(tem.textContent, true)); if (!tby) no();
@@ -2986,7 +2991,9 @@
       if (is(n, "div.row")) {
         var rk = kids(n); b.group = true;
         var pf = rk.shift(), wp = rk.shift(); if (!is(pf, "p.avatar") || !is(wp, "p.who")) no();
-        var who = personIn(wp); looks(who, pf);
+        var pps = pf.querySelector(":scope > span.pfp[class*=pfp-]"), who;
+        if (pps && !wp.querySelector("span.name")) { who = personBySlug(pps.className.match(/pfp-([a-z0-9-]+)/)[1]); b.plainNames = true; }
+        else { who = personIn(wp); looks(who, pf); }
         bubbles(rk, who);
       } else bubbles([n], null);
     });
@@ -3552,8 +3559,9 @@
         if (hh && hh.textContent.replace(/^@/, "") !== twHandle(c)) learn(c, "tw", "handle", hh.textContent.replace(/^@/, ""));
       }
     } else {
-      var sp = nm.querySelector("span"); if (!sp) no();
-      c = personByName(sp.textContent, false);
+      // the name typed in a plain span (cut short with ... when it's long), or just typed
+      var sp = nm.querySelector(":scope > span:not([class])"), nx = nm.cloneNode(true); nx.querySelectorAll(".ic, .tick, .hide").forEach(function (x) { x.remove(); });
+      m.nameSpan = !!sp; c = personByName(sp ? sp.textContent : nx.textContent.trim(), false);
       var h = hd.textContent.replace(/^@/, "");
       if (fresh.indexOf(c.id) >= 0 && h !== nameOf(c).replace(/\s+/g, "")) c.handle = h;
       looks(c, pf);
@@ -3603,6 +3611,21 @@
         if (bar.querySelector(".voted")) m.pollVote = String(i);
         return noHide(bar).textContent.replace(/\s*✓$/, "") + " " + pct.textContent;
       }).join("\n");
+    }
+    // a poll where the reader picks: each option opens its own copy of the results
+    if (is(ks[0], "div.poll")) {
+      m.hasPoll = true; m.pollKind = "tap"; m.pollTap = true; m.pollVote = "pick";
+      var pk = kids(ks.shift()), tail = is(pk[pk.length - 1], "p.pollinfo") ? pk.pop() : null; m.pollinfo = tail ? tail.textContent : "";
+      var names = [], rows = [], infos = [];
+      pk.forEach(function (d, i) {
+        var dk = kids(d); if (!is(d, "details.pick") || !is(dk[0], "summary.opt") || !is(dk[1], "div.poll-results") || dk.length !== 2) no();
+        names.push(dk[0].textContent);
+        var rk = kids(dk[1]), inf = is(rk[rk.length - 1], "p.pollinfo") ? rk.pop().textContent : "";
+        infos.push(inf === (m.pollinfo ? m.pollinfo.replace(/\d[\d,]*/, bumpCount) : "") ? "" : inf);
+        rows.push(rk.map(function (o) { var pc = o.querySelector(".pct"); if (!is(o, "p.opt.results") || !pc) no(); return pc.textContent.replace(/%$/, ""); }));
+      });
+      m.poll = names.map(function (x, j) { return x + " " + rows[0][j] + "%"; }).join("\n");
+      m.pollPick = rows; m.pollPickInfo = infos;
     }
     if (is(ks[0], "div.photos.video")) {
       m.hasVideo = true; var f = ks[0].querySelector("iframe"); if (!f) no();
@@ -3892,6 +3915,7 @@
       // words in a row: only break where there was a space
       if (words && a.kind === "text" && a.raw.trim() && !/\s$/.test(a.raw)) glued.push(b2);
       if (words && b2.kind === "text" && b2.raw.trim() && !/^\s/.test(b2.raw) && !fmtWs(a)) glued.push(b2);
+      if (words && b2.kind === "text" && b2.raw.trim() && a.kind === "el" && a.classes.indexOf("ic") >= 0) glued.push(b2); // an icon keeps its words
     }
     for (var k = 0; k < kids.length; k++) {
       var c = kids[k];
