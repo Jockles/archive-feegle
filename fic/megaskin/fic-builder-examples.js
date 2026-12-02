@@ -58,7 +58,7 @@ window.FB_EXAMPLES = [
   {
     label: "iMessage: a one-to-one chat",
     cast: [{ name: "Shane", profile: "shane" }, { name: "Ilya", profile: "ilya" }],
-    chat: { type: "imsg", pov: "Shane", title: "Ilya", sub: "iMessage", bar: "empty" },
+    chat: { povCls: false, type: "imsg", pov: "Shane", title: "Ilya", sub: "iMessage", bar: "empty" },
     msgs: [
       ["sys", "Today 11:48 PM"],
       ["Ilya", "are you awake"],
@@ -75,7 +75,7 @@ window.FB_EXAMPLES = [
   {
     label: "iMessage: a group chat",
     cast: [{ name: "Shane", profile: "shane" }, { name: "Hayden" }, { name: "Scott" }, { name: "Max" }, { name: "Ryan" }, { name: "Wyatt" }, { name: "Ilya" }],
-    chat: { type: "imsg", pov: "Shane", group: true, title: "gays and europeans (and hayden)", sub: "iMessage group", bar: "typed", barText: "he cried because he scored. happy tears" },
+    chat: { povCls: false, type: "imsg", pov: "Shane", group: true, title: "gays and europeans (and hayden)", sub: "iMessage group", bar: "typed", barText: "he cried because he scored. happy tears" },
     msgs: [
       ["sys", "Today 6:12 AM"],
       ["Hayden", "day two of camp. who's awake"],
@@ -98,7 +98,7 @@ window.FB_EXAMPLES = [
   {
     label: "WhatsApp: a one-to-one chat",
     cast: [{ name: "Shane", profile: "shane" }, { name: "Lily", colour: "2" }], // Ilya, saved as Lily on Shane's phone
-    chat: { type: "wa", pov: "Shane", header: "bar", title: "Lily", sub: "online", bar: "empty" },
+    chat: { povCls: false, type: "wa", pov: "Shane", header: "bar", title: "Lily", sub: "online", bar: "empty" },
     msgs: [
       ["sys", "YESTERDAY"],
       ["Lily", "are you still up?", { time: "23:41" }],
@@ -136,7 +136,7 @@ window.FB_EXAMPLES = [
         alt: "Profile picture of Jane, a lavender flower" }, // Shane, saved as Jane on Ilya's phone
       { name: "Jackie Pike", colour: "9", initials: "JP" } // only in the chat as a shared contact
     ],
-    chat: { type: "wa", pov: "Ilya", group: true, header: "bar", title: "dinner", sub: "Rose, Jane, Hayden, You", bar: "empty" },
+    chat: { povCls: false, type: "wa", pov: "Ilya", group: true, header: "bar", title: "dinner", sub: "Rose, Jane, Hayden, You", bar: "empty" },
     msgs: [
       ["sys", "TODAY"],
       ["sys", "Rose changed this group's icon"],

@@ -329,7 +329,7 @@
     if (b.width) c.push(b.width);
     if (b.scroll) c.push(b.scroll);
     var pov = char(b.pov);
-    if (isProfile(pov) && (app === "imsg" || app === "wa")) c.push("pov-" + slugOf(pov)); // per-phone names and pictures: iMessage and WhatsApp only
+    if (isProfile(pov) && (app === "imsg" || app === "wa") && b.povCls !== false) c.push("pov-" + slugOf(pov)); // per-phone names and pictures: iMessage and WhatsApp only
     return c.join(" ");
   }
   function others(b) {
@@ -2094,6 +2094,8 @@
     h.push("<div>" + field(P + ".pov", "Whose phone is it?", { type: "select", re: true, options: castOptions() }) + "</div>");
     h.push("<div>" + field(P + ".group", "Group chat", { type: "check", re: true }) + "</div>");
     h.push("</div>");
+    if (b.povCls === undefined) b.povCls = true;
+    if (isProfile(char(b.pov))) h.push(field(P + ".povCls", "Use the names and pictures saved on this phone (from the profiles)", { type: "check" }));
     h.push('<div class="fb-grid fb-grid3">');
     h.push("<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>");
     h.push("<div>" + field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div>");
@@ -2636,6 +2638,8 @@
       else if (/^pov-/.test(c) && (app === "imsg" || app === "wa")) { b.pov = personBySlug(c.slice(4)).id; povOwner = c.slice(4); }
       else if (!(more && more(c))) no();
     });
+    // no pov- class: the phone's own names and pictures are off
+    if (app === "imsg" || app === "wa") b.povCls = !!povOwner;
   }
   // the name and the line under it at the top of a chat
   function headBack(b, p) {
