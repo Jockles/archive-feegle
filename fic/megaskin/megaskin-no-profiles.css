@@ -7907,9 +7907,9 @@
 
 #workskin .dc .link-img img { display: block; max-width: 100%; border-radius: 0.25rem; }
 
-/* a video: a picture with a play button in the middle.
+/* a video, two ways. A still: a picture with a play button in the middle.
    <p class="photos one video"> in a message, or <p class="link-img video"> in a link card.
-   The button only goes over a picture, never over a real video player */
+   The button only goes over a picture, never over a real video (see below) */
 #workskin .dc .link-img.video { position: relative; display: inline-block; }
 
 #workskin .dc .photos.video .photo:has(> img)::after,
@@ -7928,6 +7928,26 @@
   background-position: center;
   background-size: 1.25rem;
 }
+
+/* a real video you can play: put the video's own embed code (its iframe) or a video tag in the box, in place of the picture.
+   <p class="photos one video"><iframe src="..."></iframe></p> in a message, or <p class="link-img video"><iframe src="..."></iframe></p> in a link card */
+#workskin .dc .link-img.video:has(> iframe),
+#workskin .dc .link-img.video:has(> video) { display: block; }
+
+#workskin .dc .photos iframe,
+#workskin .dc .photos video,
+#workskin .dc .link-img iframe,
+#workskin .dc .link-img video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0.25rem;
+}
+
+#workskin .dc .photos iframe,
+#workskin .dc .link-img iframe { aspect-ratio: 16 / 9; }
 
 /* a small picture at the top right of a link card, first in the card: <p class="link-thumb"><img src="..." alt=""></p> */
 #workskin .dc .link-thumb {
@@ -8439,8 +8459,6 @@
 
 #workskin .dc .msg.typing-indicator span:empty { float: none; display: inline-block; }
 
-/* a video in a link card fits the card */
-#workskin .dc .link-img iframe { max-width: 100%; }
 
 /* other apps' buttons in the header and the message bar */
 #workskin .dc .mob-header .btns .ic:not(.ic-phone):not(.ic-video):not(.ic-search):not(.ic-hangup),
