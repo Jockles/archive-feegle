@@ -163,13 +163,13 @@ window.FB_EXAMPLES = [
     chat: { type: "twthread", bar: "empty" },
     msgs: [
       ["Zim", "Reminder to everyone that there could be (and likely are) queer players on many of the teams that didn't pledge. Thoughts go out to them. #HunterShortlist @SHunter",
-        { time: "3h", date: "8:23 AM · 11 May 23", replies: "10", reposts: "580", reposted: true, likes: "2,614", views: "71K", saved: true }],
-      ["Holster", "I played all through college with a guy whose boyfriend was also on the team. That man now plays professionally. This is not the whole story of queer hockey.", { time: "2h", replies: "1", likes: "12", views: "324" }],
-      ["Sam", "this is lovely. anyway feed me", { time: "1h", likes: "3", views: "81" }],
+        { time: "3h", date: "8:23 AM · 11 May 23", replies: "10", reposts: "580", reposted: true, likes: "2,615", liked: true, likeClick: false, views: "71K", saved: true }],
+      ["Holster", "I played all through college with a guy whose boyfriend was also on the team. That man now plays professionally. This is not the whole story of queer hockey.", { time: "2h", replies: "1", likes: "12", views: "324", saveClick: true }],
+      ["Sam", "this is lovely. anyway feed me", { time: "1h", likes: "3", views: "81", saveClick: true }],
       ["Stan", "Settle something for me while we're all here. Who's got the cup this year?", { time: "45m", reply: 0, poll: "Montreal 58%\nBoston 31%\nToronto 11%",
-        pollinfo: "179 votes · 13 minutes left", pollKind: "tap", pollVote: "0", replies: "4", reposts: "2", likes: "9", views: "243" }],
-      ["Rose", "The Ottawa crowd last night 🏳️‍🌈", { time: "30m", reply: 0, photos: [{ url: CAT1, alt: ALT1 }, { url: CAT2, alt: ALT2 }], likes: "31", views: "837" }],
-      ["Stan", "Rose those are cats.", { time: "20m", replies: "1", likes: "57", views: "1.5K" }]
+        pollinfo: "179 votes · 13 minutes left", pollKind: "tap", pollVote: "pick", replies: "4", reposts: "2", likes: "9", views: "243", saveClick: true }],
+      ["Rose", "The Ottawa crowd last night 🏳️‍🌈", { time: "30m", reply: 0, photos: [{ url: CAT1, alt: ALT1 }, { url: CAT2, alt: ALT2 }], likes: "31", views: "837", saveClick: true }],
+      ["Stan", "Rose those are cats.", { time: "20m", replies: "1", likes: "57", views: "1.5K", saveClick: true }]
     ]
   },
   {
@@ -182,32 +182,35 @@ window.FB_EXAMPLES = [
       { name: "Shane Hollander is my babygirl", handle: "SharksSwim", pic: "https://images.squidge.org/images/2026/11/16/Goalie.png", alt: "Profile picture of SharksSwim, a hockey goalie" },
       { name: "Pace Off", handle: "Pace_Off_Puckers", pic: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Profile picture of Pace_Off_Puckers, a hockey goal" },
       { name: "Jockles", handle: "jockles25", colour: "8", initials: "J" },
-      { name: "Geri", handle: "Geronimum", colour: "2", showInitials: false }
+      { name: "Geri", handle: "Geronimum", colour: "2", showInitials: false },
+      { name: "hayley", handle: "hockeyhayley", colour: "2" }
     ],
-    chat: { type: "twfeed", app: "app", pov: "Ilya", tabs: "Metros Fans\nHockey Twitter" },
+    chat: { type: "twfeed", app: "app", pov: "Ilya", povCls: true, tabs: "Metros Fans\nHockey Twitter" },
     msgs: [
-      ["Hockey Fan", "Can't believe that overtime goal.", { time: "2h", replies: "1", reposts: "3", likes: "13", views: "351" }],
+      ["Hockey Fan", "Can't believe that overtime goal.", { time: "2h", replies: "1", reposts: "3", likes: "13", views: "351", saveClick: true }],
       ["Scott Hunter", "no comment. #NoComment", { time: "5m", verified: true, qName: "Reporter", qHandle: "sportsdesk", qText: "Sources say the trade is happening.",
-        note: "Readers added context: the trade has not been confirmed.", replies: "77", reposts: "912", likes: "8,204", views: "222K" }],
+        note: "Readers added context: the trade has not been confirmed.", replies: "77", reposts: "912", likes: "8,204", views: "222K", saveClick: true }],
       ["Yuna", "Cat sitting again.", { time: "2h", label: "Only people in @MetrosMomager's Twitter Circle can see this Tweet.", likeClick: false,
         photos: [{ url: CAT1, alt: ALT1, land: true }, { url: CAT2, alt: ALT2 }, { url: CAT3, alt: ALT3, land: true }, { url: CAT4, alt: ALT4 }],
-        replies: "3", noRepost: true, likes: "41", views: "512" }],
-      ["Shane Hollander is my babygirl", "My Captain.", { time: "2h", photos: [{ url: MACK, alt: MACKALT }], locked: true, likeClick: false, replies: "12", likes: "230", views: "3.1K" }],
+        replies: "3", noRepost: true, likes: "41", views: "512", saveClick: true }],
+      ["Shane Hollander is my babygirl", "My Captain.", { time: "2h", photos: [{ url: MACK, alt: MACKALT }], locked: true, nameSpan: true, likeClick: false, replies: "12", likes: "230", views: "3.1K", saveClick: true }],
       ["Pace Off", "Last Metros game of the regular season and @SHollanderHockeyPlayer looks miserable.", { time: "3h", photos: [{ desc: "Shane Hollander looking tired at a press conference" }],
-        likeClick: false, replies: "88", reposts: "402", likes: "2.4K", views: "61K" }],
+        likeClick: false, replies: "88", reposts: "402", likes: "2.4K", views: "61K", saveClick: true }],
       ["Jockles", "Ilya Rozanov you will always be famous to me", { time: "2h", vUrl: "https://player.vimeo.com/video/1169167060?badge=0&autopause=0&player_id=0&app_id=58479",
         vTitle: "Ilya Rozanov | Come Home", vDesc: "Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to \"Would You Come Home\" by Tyler Blackburn",
-        likeClick: false, replies: "5", reposts: "19", likes: "210", views: "4K" }],
-      ["Hockey Fan", "Who's got the cup this year?", { time: "1d", poll: "Montreal 75%\nBoston 25%", pollinfo: "97 votes · Final results", likeClick: false, replies: "2", reposts: "1", likes: "9", views: "260" }],
+        likeClick: false, replies: "5", reposts: "19", likes: "210", views: "4K", saveClick: true }],
+      ["hayley", "my cat has watched every Metros game this season. she has opinions", { time: "18h", verified: true, fan: "Fan account", fanMask: true,
+        photos: [{ url: CAT1, alt: ALT1 }, { url: CAT2, alt: ALT2 }, { url: CAT3, alt: ALT3, land: true }], replies: "3", reposts: "8", likes: "61", views: "1.2K", saveClick: true }],
+      ["Hockey Fan", "Who's got the cup this year?", { time: "1d", poll: "Montreal 75%\nBoston 25%", pollinfo: "97 votes · Final results", likeClick: false, replies: "2", reposts: "1", likes: "9", views: "260", saveClick: true }],
       ["Geri", "Rink at night vs rink in the morning. Guess which one I prefer", { time: "4h", warn: true,
         photos: [{ desc: "A photo of the empty rink at night" }, { desc: "A photo of the same rink at 6am, full of children in helmets" }],
-        likeClick: false, replies: "31", reposts: "145", likes: "1.2K", views: "22K" }]
+        likeClick: false, replies: "31", reposts: "145", likes: "1.2K", views: "22K", saveClick: true }]
     ]
   },
   {
     label: "Twitter/X: a one-to-one DM",
     cast: [{ name: "Ilya", profile: "ilya" }, { name: "Shane", profile: "shane" }],
-    chat: { type: "twdm", pov: "Ilya", bar: "empty", nav: true, badge: "3" },
+    chat: { type: "twdm", pov: "Ilya", title: "Shane Hollander", bar: "empty", nav: true, badge: "3" },
     msgs: [
       ["sys", "Thu 17 Sep at 22:14"],
       ["Shane", "saw your tweet"],
@@ -218,6 +221,7 @@ window.FB_EXAMPLES = [
       ["Ilya", "I am always funny", { waReacts: "🙄 1" }],
       ["sys", "Today 09:02"],
       ["Shane", "", { photos: [{ url: MACK, alt: MACKALT }] }],
+      ["Ilya", "", { photos: [{ desc: "A photo of Ilya pulling a face at the camera" }] }],
       ["Ilya", "you laughed. I heard you", { reply: 3 }],
       ["Ilya", "", { voice: "0:02", status: "Seen" }],
       ["typing", "", { by: "Shane" }]
@@ -227,15 +231,15 @@ window.FB_EXAMPLES = [
     label: "Twitter/X: a group DM",
     cast: [{ name: "Ilya", profile: "ilya" }, { name: "Hayden", colour: "4", initials: "HP" }, { name: "Shane", profile: "shane" },
       { name: "Scott", colour: "7", initials: "SH" }],
-    chat: { type: "twdm", pov: "Ilya", group: true, title: "Rookie Dinner", gp: { colour: "3", showInitials: true, initials: "RD", pic: "", alt: "", land: false }, bar: "empty", nav: true, badge: "3" },
+    chat: { type: "twdm", pov: "Ilya", group: true, title: "Rookie Dinner", gp: { colour: "3", showInitials: true, initials: "RD", pic: "", alt: "", land: false }, plainNames: true,
+      bar: "typed", barText: "still not agreeing", cursor: true, nav: true, badge: "3" },
     msgs: [
       ["sys", "Today 18:55"],
       ["Hayden", "are we still going out?"],
       ["Hayden", "Jackie says I'm allowed"],
       ["Shane", "yes. Ilya is paying", { waReacts: "👍 😂 3" }],
-      ["Ilya", "I did not agree to this", { reply: 3, status: "Sent" }],
-      ["Scott", "you did, actually. there are witnesses"],
-      ["typing", "", { by: "Hayden" }]
+      ["Ilya", "I did not agree to this", { reply: 3 }],
+      ["Scott", "you did, actually. there are witnesses", { status: "Sent" }]
     ]
   },
   {
