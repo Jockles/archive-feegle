@@ -354,6 +354,14 @@
       (b.sub.trim() ? "<span>" + esc(b.sub.trim()) + "</span>" : "") + "</p>";
   }
 
+  // a voice message: the play button, the sound bars (drawn by the CSS) and how long it is, the same in every chat app
+  function voiceSpans(m) { return '<span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">' + esc(t(m.voice)) + "</span>"; }
+  // reading one back: the three spans and nothing else (the hidden name already taken off)
+  function voiceBack(ns) {
+    ns = ns.filter(function (n) { return n.nodeType === 1 || n.nodeValue.trim(); });
+    if (ns.length !== 3 || !is(ns[0], "span.play.ic.ic-play") || !is(ns[1], "span.wave") || ns[1].childNodes.length || !is(ns[2], "span.length")) no();
+    return ns[2].textContent;
+  }
   function imsgHTML(b) {
     var L = [], last = "";
     L.push('<div class="' + containerClass(b, "imsg") + '">');
@@ -379,6 +387,7 @@
       if (m.text.trim()) bubbles.push({ cls: "msg " + side + (m.sms ? " sms" : ""), inner: fmt(m.text) });
       var pics = shownPhotos(m);
       if (pics.length) bubbles.push({ cls: "msg " + side + " gallery", pics: pics });
+      if (t(m.voice)) bubbles.push({ cls: "msg " + side + " voice", inner: voiceSpans(m) });
       var taps = (m.reacts || []).filter(function (r) { return r.emoji.trim(); });
       // tapbacks: the message becomes a div, with a reacts line for each one first, then the message
       bubbles.forEach(function (bb, i) {
@@ -502,6 +511,8 @@
         lk.push("</div>");
         inner.push(lk.join("\n"));
         if (m.text.trim()) inner.push('<p class="wa-caption">' + fmt(m.text) + "</p>");
+      } else if (t(m.voice)) {
+        inner.push('<p class="voice">' + lab + voiceSpans(m) + "</p>");
       } else {
         inner.push("<p" + (m.big ? ' class="wa-big"' : "") + ">" + lab + fmt(m.text) + "</p>");
       }
@@ -1253,6 +1264,7 @@
       var story = m.shared ? (m.storyText === undefined ? m.text : m.storyText) : "", said = m.shared && m.storyText === undefined ? "" : m.text;
       if (t(story)) parts.push(["igdm-shared" + (out ? " me" : ""), fmt(story)]); // the phone owner's story box goes on the right
       if (t(said)) parts.push(["msg " + side, fmt(said)]);
+      if (t(m.voice)) parts.push(["msg " + side + " voice", voiceSpans(m)]);
       // the reactions pill is a line of its own, straight after the last bubble (or card)
       var rx = igdmReacts(m, side), last = -1;
       parts.forEach(function (x, i) { if (x[0].indexOf("igdm-shared") < 0) last = i; });
@@ -1572,6 +1584,7 @@
     "blocks.N.msgs.N.replyTo:dm": "Pick an earlier message to reply to it. It shows 'Replied to' and the name, then that message in an outlined bubble, above this one.",
     "blocks.N.msgs.N.waReacts:dm": "Emoji reactions under the bubble, then how many, like '😂 1' or '👍 😂 3'.",
     "blocks.N.msgs.N.status:dm": "The small word under the phone owner's last message: 'Sent', or 'Seen' once the other person has read it.",
+    "blocks.N.msgs.N.voice": "Makes it a voice message, with a play button and sound bars. Type how long it is, like '0:14'.",
     "blocks.N.msgs.N.voice:dm": "Adds a voice message bubble, with a play button and sound bars. Type how long it is, like '0:02'.",
     "blocks.N.msgs.N.fwd": "Puts a small grey 'Forwarded' label with an arrow at the top of the bubble, as if this message was passed on from another chat.",
     "blocks.N.msgs.N.call": "Turns the message into a call bubble, with a round phone or video icon. Its arrow shows who rang: out for the phone owner's calls, in for someone else's. The message words aren't used.",
@@ -1876,7 +1889,7 @@
             field(K + ".imgdesc", "", { ph: "Describe the video, or with no picture, describe the picture" }) + "</div>");
         }
       }
-      if (dm) h.push(field(P + ".voice", "Voice message length", { ph: "0:02" }));
+      h.push(field(P + ".voice", "Voice message length", { ph: "0:02" }));
       // under the bubble
       if (!dm && !ig) h.push(field(P + ".edited", "Edited", { type: "check" }));
       if (wa && me) h.push(field(P + ".tick", "Ticks", { type: "select", options: [["read", "Read (blue)"], ["delivered", "Delivered (grey)"], ["sent", "Sent (one tick)"], ["", "None"]] }));
@@ -2811,6 +2824,7 @@
       m = newMsg(from.id, "");
       m.reacts = taps;
       if (gal) { if (ns.length) no(); m.photos = gal.photos; }
+      else if (cl.contains("voice")) m.voice = voiceBack(ns);
       else { m.text = textBack(ns); m.sms = cl.contains("sms"); }
       b.msgs.push(m);
     });
@@ -2930,6 +2944,10 @@
         });
         m.link = lk;
         if (is(ns[0], "p.wa-caption")) m.text = textBack(inl(ns.shift()));
+      } else if (is(main, "p.voice")) {
+        var vn = inl(main);
+        if (!who) name = labelOf(vn) || no();
+        m.voice = voiceBack(vn);
       } else if (is(main, "p")) {
         if (main.className && main.className !== "wa-big") no();
         m.big = main.className === "wa-big";
@@ -3524,6 +3542,7 @@
       else {
         var ns = inl(p); name = labelOf(ns);
         if (sh) { m.shared = true; m.storyText = textBack(ns); }
+        else if (p.classList.contains("voice")) m.voice = voiceBack(ns);
         else m.text = textBack(ns);
       }
       if (!sh) lastBubble = { m: m, out: out };
