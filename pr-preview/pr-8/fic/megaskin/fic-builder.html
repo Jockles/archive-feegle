@@ -52,6 +52,15 @@
     .fb-card details, .fb-block details { margin-top: 6px; }
     .fb-card > summary { margin: -2px 0; }
     .fb-card[open] > summary { margin-bottom: 6px; }
+    .fb-card > summary .fb-x { float: right; padding: 0 7px; line-height: 1.4; }
+    .fb-card[open] > summary .fb-x { display: none; }
+    .fb-del { max-width: min(30em, calc(100vw - 32px)); border: 1px solid var(--box-edge); border-radius: 8px; padding: 14px 18px; background: var(--page); color: var(--ink); }
+    .fb-del::backdrop { background: rgba(0, 0, 0, 0.45); }
+    .fb-del h3 { margin: 0 0 8px; }
+    .fb-del textarea { width: 100%; box-sizing: border-box; font: 12px/1.4 monospace; background: var(--box-fill); color: var(--ink); border: 1px solid var(--rule); }
+    .fb-del-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
+    .fb-del-btns button { font: inherit; padding: 4px 12px; cursor: pointer; }
+    .fb-del .fb-danger { background: var(--header); color: var(--header-text); border: 1px solid var(--header); }
     .fb summary { cursor: pointer; font-size: 0.9em; }
     .fb #workskin summary { font-size: inherit; } /* the preview keeps the skin's own sizes */
     .fb-swatch { display: inline-block; width: 1.2em; height: 1.2em; border-radius: 50%; vertical-align: middle; margin-left: 4px; }
@@ -227,8 +236,8 @@
 </footer>
 <script src="profile-css.js?v=4"></script>
 <script src="class-names.js?v=17"></script>
-<script src="fic-builder-examples.js?v=47"></script>
-<script src="fic-builder.js?v=137"></script>
+<script src="fic-builder-examples.js?v=48"></script>
+<script src="fic-builder.js?v=138"></script>
 <script src="tutorial.js?v=5"></script>
 <script>
 Tutorial([

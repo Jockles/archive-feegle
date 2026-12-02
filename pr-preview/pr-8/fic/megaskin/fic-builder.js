@@ -1691,9 +1691,10 @@
     var P = "cast." + i, h = [];
     // each character folds up to just their name
     var kinds = { oneoff: "one-off", "new": "new profile", example: changed(c) ? "changed profile" : "profile" };
-    h.push('<details class="fb-card" data-open="' + P + '.open"' + (c.open !== false ? " open" : "") + "><summary><b>" + esc(nameOf(c)) + "</b> <span class=\"hint\">(" + kinds[c.kind] + ")</span></summary>");
+    h.push('<details class="fb-card" data-open="' + P + '.open"' + (c.open !== false ? " open" : "") + "><summary><b>" + esc(nameOf(c)) + "</b> <span class=\"hint\">(" + kinds[c.kind] + ")</span>" +
+      btn("cast-ask:" + i, "&times;", "Delete " + nameOf(c), ' class="fb-x"') + "</summary>");
     h.push('<div class="fb-row">' + field(P + ".name", "", { ph: "Name", re: true }) +
-      btn("cast-del:" + i, "&times;", "Remove " + nameOf(c)) + "</div>");
+      btn("cast-ask:" + i, "&times;", "Delete " + nameOf(c)) + "</div>");
     h.push(field(P + ".kind", "", { type: "select", re: true, wrap: true, options: [["oneoff", "One-off: no profile"], ["new", "New profile"], ["example", "Edit an existing profile"]] }));
     if (c.kind === "oneoff") {
       // picture circle: a colour, initials yes or no, then an optional picture
@@ -4355,9 +4356,10 @@
         $("fb-paste-box").hidden = true;
         addPasted();
         break;
-      case "cast-del":
-        if (!confirm("Remove " + nameOf(S.cast[n[0]]) + " from the cast? Their messages will disappear too.")) return;
-        S.cast.splice(n[0], 1); break;
+      case "cast-ask": e.preventDefault(); askDelete(n[0]); return;
+      case "del-copy": copy("fb-del-css", t); return;
+      case "del-no": $("fb-del").close(); return;
+      case "cast-del": $("fb-del").close(); dropChar(S.cast[n[0]].id); S.cast.splice(n[0], 1); break;
       case "saved-add": S.cast[n[0]].prof.saved.push({ owner: "", as: "", pic: "" }); break;
       case "saved-new": {
         // a new profile for the phone's owner, named as typed, so it goes in the profile CSS
@@ -4471,6 +4473,46 @@
     el.selectionStart = el.selectionEnd = s + out.length;
     set(el.getAttribute("data-bind"), el.value);
     refresh();
+  }
+
+  // ---------- deleting someone from the cast ----------
+
+  // does this chat use them anywhere (a message, a reaction, a picture in the header...)
+  function usesChar(x, id) {
+    if (x === id) return true;
+    if (Array.isArray(x)) return x.some(function (y) { return usesChar(y, id); });
+    if (x && typeof x === "object") return Object.keys(x).some(function (k) { return k !== "id" && usesChar(x[k], id); });
+    return false;
+  }
+  // take them out of every chat: their messages go, and anywhere else they're picked is cleared
+  function dropChar(id) {
+    function clean(x) {
+      if (Array.isArray(x)) {
+        for (var i = x.length - 1; i >= 0; i--) {
+          var y = x[i];
+          if (y === id || (y && typeof y === "object" && (y.from === id || y.who === id || y.by === id))) x.splice(i, 1);
+          else clean(y);
+        }
+      } else if (x && typeof x === "object") Object.keys(x).forEach(function (k) { if (x[k] === id) x[k] = ""; else clean(x[k]); });
+    }
+    clean(S.blocks);
+  }
+  // "are you sure", with their profile CSS to copy first when there is some
+  function askDelete(i) {
+    var c = S.cast[i], d = $("fb-del"), name = esc(nameOf(c) || "this person");
+    if (!d) { d = document.createElement("dialog"); d.id = "fb-del"; d.className = "fb-del"; d.setAttribute("aria-labelledby", "fb-del-title"); document.body.appendChild(d); }
+    var css = c.kind === "new" || changed(c) ? MP.css(profileData(c)).css : "";
+    var used = S.blocks.map(function (b, k) { return usesChar(b, c.id) ? k + 1 + ". " + (KINDS[b.type] || b.type) : ""; }).filter(Boolean);
+    var h = ['<h3 id="fb-del-title">Delete ' + name + "?</h3>"];
+    if (css) h.push("<p><b>Copy their profile CSS first</b> and keep it somewhere safe. Once they're deleted, it's gone for good.</p>",
+      '<textarea id="fb-del-css" rows="4" readonly aria-label="Profile CSS for ' + name + '">' + esc(css) + "</textarea>");
+    else if (c.kind === "example") h.push("<p>Their profile is still in the Megaskin, so you can add them again later.</p>");
+    else h.push("<p>This can't be undone.</p>");
+    if (used.length) h.push("<p>They're in " + (used.length === 1 ? "this chat" : "these chats") + ": " + esc(used.join(", ")) + ". Their messages there will be deleted too.</p>");
+    h.push('<p class="fb-del-btns">' + (css ? btn("del-copy", "Copy profile CSS") : "") + btn("cast-del:" + i, "Delete", "", ' class="fb-danger"') + btn("del-no", "Cancel") + "</p>");
+    d.innerHTML = h.join("");
+    d.showModal();
+    d.querySelector('[data-act="del-no"]').focus();
   }
 
   function copy(id, button) {
