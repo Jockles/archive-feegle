@@ -141,7 +141,7 @@
       if (x.tbChain) m.tbChain = x.tbChain.map(function (e) { return Object.assign({}, e, { who: ids[e.who] || e.who }); });
       if (x.asks) m.asks = x.asks.map(function (e) { return Object.assign({}, e, { who: ids[e.who] || e.who }); });
       if (x.pollVoter) m.pollVoter = ids[x.pollVoter];
-      if (x.dcReacts) m.dcReacts = x.dcReacts.map(function (r) { return { emoji: r.emoji, count: r.count || "1", me: !!r.me }; });
+      if (x.dcReacts) m.dcReacts = x.dcReacts.map(function (r) { var o = { emoji: r.emoji || "", count: r.count || "1", me: !!r.me }; if (r.pic) { o.pic = r.pic; o.alt = r.alt || ""; } return o; });
       if (x.by) m.by = ids[x.by];
       if (x.callFaces) m.callFaces = x.callFaces.map(function (n) { return ids[n]; });
       if (x.contact) m.contact = ids[x.contact];
@@ -678,7 +678,7 @@
   }
   function dcColour(c) { return isProfile(c) ? "pfp-" + slugOf(c) : colourClass(c); }
   // Discord's own ways of marking up words: ||spoiler||, `code`, <@someone>, <@!you>, <@&role>, <#channel>, **bold** and *italics*
-  // the chat's own emojis, one per line: :name: (or the name without colons, for alt text without them), the picture's link,
+  // server emoji you reuse, one per line: :name: (or the name without colons, for alt text without them), the picture's link,
   // and, if it isn't the name, the alt text
   function dcEmojiMap(b) {
     var o = {};
@@ -688,7 +688,12 @@
     });
     return o;
   }
-  function dcEmojiImg(name, cls) { var e = dcEmojiMap(b0)[name]; return e ? '<img class="' + cls + '" src="' + esc(picUrl(e.url)) + '" alt="' + esc(e.alt) + '">' : ""; }
+  // :1:, :2:... is the message's own server emoji (added with "+ A server emoji"), and any other :name: is one from the chat's list
+  var dcNow = null;
+  function dcEmojiImg(name, cls) {
+    var e = /^\d+$/.test(name) ? dcNow && (dcNow.dcEmo || [])[name - 1] : dcEmojiMap(b0)[name];
+    return e && t(e.url) ? '<img class="' + cls + '" src="' + esc(picUrl(e.url)) + '" alt="' + esc(e.alt) + '">' : "";
+  }
   function dcFmt(text) {
     return fmt(text).replace(/:([A-Za-z0-9_]+):/g, function (x, n) { return dcEmojiImg(n, "dc-inline-emoji") || x; })
       .replace(/`([^`]+)`/g, '<span class="dc-code">$1</span>')
@@ -701,10 +706,10 @@
       .replace(/\*(.+?)\*/g, "<i>$1</i>");
   }
   function dcReacts(m) {
-    var rs = (m.dcReacts || []).filter(function (r) { return t(r.emoji); });
+    var rs = (m.dcReacts || []).filter(function (r) { return t(r.emoji) || t(r.pic); });
     if (!rs.length) return "";
     return '<p class="reacts"><span class="hide">[Reactions: </span>' + rs.map(function (r) {
-      var ce = t(r.emoji).match(/^:([A-Za-z0-9_]+):$/), img = ce && dcEmojiImg(ce[1], "dc-inline-emoji");
+      var ce = t(r.emoji).match(/^:([A-Za-z0-9_]+):$/), img = t(r.pic) ? '<img class="dc-inline-emoji" src="' + esc(picUrl(r.pic)) + '" alt="' + esc(r.alt || "") + '">' : ce && dcEmojiImg(ce[1], "dc-inline-emoji");
       return '<span class="dc-reaction' + (r.me ? " me" : "") + '">' + (img || esc(t(r.emoji))) + ' <span class="count">' + esc(t(r.count) || "1") + "</span></span>";
     }).join(" ") + '<span class="hide">]</span></p>';
   }
@@ -791,7 +796,7 @@
     delete b.startBtns;
     return b.startBtnList;
   }
-  // the shared servers' little pictures: each an emoji, or a picture (older saves typed the emojis in one box)
+  // the shared servers' icons: each an emoji, or a picture (older saves typed the emojis in one box)
   function dcFaces(b) {
     if (!b.startFaceList) b.startFaceList = emojis(b.startFaces).map(function (e) { return { emoji: e, pic: "", alt: "" }; });
     delete b.startFaces;
@@ -821,7 +826,7 @@
   var DC_HEAD_BTNS = { phone: "&#128222;", video: "&#127909;", search: "&#128269;", hangup: "&#128222;" };
   function dcHeadBtnsHTML(b) {
     if (!b.dcHeadBtns) return "";
-    var xs = t(b.headSet || "phone video search").split(/\s+/);
+    var xs = t(b.headSet || (b.type === "dc" ? "search" : "phone video search")).split(/\s+/); // a channel has just search
     if (b.dcCall === "in") xs = ["hangup"].concat(xs.filter(function (x) { return x === "search"; }));
     return '<span class="btns">' + xs.map(function (x) { return '<span class="ic ic-' + x + (x === "phone" && b.dcCall === "ongoing" ? " ongoing" : "") + '">' + DC_HEAD_BTNS[x] + "</span>"; }).join("") + "</span>";
   }
@@ -882,6 +887,7 @@
     if (dm && b.dcStart) add(dcStart(b));
     if (grp && b.dcStart) add(dcGroupStart(b));
     b.msgs.forEach(function (m) {
+      dcNow = m;
       if (m.from === "sys" || m.from === "dcnew" || m.from === "dcjoin" || m.from === "dccall" || m.from === "dcrenamed") { close(); add([dcSys(m)]); return; }
       var c = char(m.from); if (!c) return;
       var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo; })[0];
@@ -902,7 +908,7 @@
           (t(m.time) ? '<span class="hide"> (</span><span class="time">' + esc(t(m.time)) + '</span><span class="hide">):</span>' : '<span class="hide">:</span>') + "</p>");
       }
       var lbl = hideLabel(dcPlain(c)), cls = "msg in" + (m.dcQuote ? " dc-quote" : "") + (m.jumbo ? " jumbo" : ""), pics = shownPhotos(m);
-      // one of the chat's own emojis on its own is a big one
+      // a server emoji on its own is a big one
       var big = t(m.text).match(/^:([A-Za-z0-9_]+):$/), words = (big && dcEmojiImg(big[1], "dc-emoji") ||
         dcFmt(m.edited && t(m.editedFrom) && t(m.text) ? "{{" + t(m.text) + "|" + t(m.editedFrom) + "}}" : m.text)) + (m.edited ? '<span class="edited"> (edited)</span>' : "");
       var vmode = m.vidMode !== undefined ? m.vidMode : t(m.dcVideoSrc) ? "real" : m.dcVideo ? "still" : "";
@@ -1942,12 +1948,13 @@
     "blocks.N.dmWith:dc": "Who the DM is with: their picture and name go at the top. Leave it on 'The other person in the chat' to use whoever isn't the point-of-view character.",
     "blocks.N.startHandle:dc": "The username under their name at the start of the DM. Leave it empty to use the one from their profile.",
     "blocks.N.startServers:dc": "The line about the servers you're both in, like '3 Mutual Servers'. Leave it empty for none.",
-    "blocks.N.startFaceList:dc": "The little server pictures before 'Mutual Servers'. Each one is an emoji, or a picture link with a description.",
+    "blocks.N.startFaceList:dc": "The server icons before 'Mutual Servers'. Each one is an emoji, or a picture link with a description.",
     "blocks.N.startBtnList:dc": "The buttons under the mutual servers, like 'Add Friend' or 'Block', each grey, blue or red.",
     "blocks.N.theme:dc": "A light or dark Discord window.",
     "blocks.N.scroll:dc": "For a long chat. 'Scroll inside the window' keeps it a set height and readers scroll the messages, and 'Show it all' shows every message at once.",
     "blocks.N.dcTags:dc": "Shows each person's server tag after their name, if their profile or cast box has one.",
-    "blocks.N.dcEmojis:dc": "Your own emojis, one per line: the name, then the picture link, then what it shows if the name doesn't say. Then type :name: in a message or a reaction to use it.",
+    "blocks.N.dcEmojis:dc": "Only for server emoji you use again and again. One per line: a name, the picture link, then a description if the name doesn't say what it is. Then type :name: in a message or a reaction. For one-offs, use '+ A server emoji' on the message instead.",
+    "blocks.N.msgs.N.dcEmo:dc": "A server emoji is a little picture in place of a normal emoji. '+ A server emoji' adds one: paste the picture's link and describe it for readers who can't see it. It goes where :1: (or :2:...) is in the message, so move that anywhere in the words. On its own, it's a big one.",
     "blocks.N.altPics": "Uses one of someone's other profile pictures in this chat only. One per line: their name, a colon, and the picture's number from their profile.",
     "blocks.N.dcFootBtns:dc": "The gift, emoji and voice buttons beside the message box.",
     "blocks.N.callBar:dc": "The bottom of the screen during a call: your own profile box, then the call bar with the mic, speaker and hang up buttons.",
@@ -1973,7 +1980,7 @@
     "blocks.N.msgs.N.replyTo:dc": "Pick an earlier message to reply to. Its picture, name and the start of what it said go in a line above this message's name.",
     "blocks.N.msgs.N.dcQuote:dc": "Shows the message as a quote, with a grey bar down the side, like typing > first in Discord.",
     "blocks.N.msgs.N.link.site:dc": "The box Discord adds under a message with a link in it. Every line is optional: the website, who made it in bold, the title, a description, and a picture. Put the link itself in the message, as a fake link.",
-    "blocks.N.msgs.N.dcReacts:dc": "Each reaction is an emoji and how many people used it. Tick 'Yours' if the point-of-view character reacted with it too, which gives it a blue outline.",
+    "blocks.N.msgs.N.dcReacts:dc": "Each reaction is an emoji, or a server emoji picture, and how many people used it. Tick 'Yours' if the point-of-view character reacted with it too, which gives it a blue outline.",
     // Instagram DMs (helpKind "igdm"; anything not here uses the chat help)
     "blocks.N.group:igdm": "Tick this for a group chat. Each run of messages from one person gets their name above it and their picture beside it.",
     "blocks.N.pics:igdm": "In a group, puts each person's round picture beside the last of their messages in a row, like the real app.",
@@ -2344,13 +2351,21 @@
     h.push(field(P + ".jumbo", "A big emoji on its own", { type: "check" }));
     h.push(field(P + ".fwd", "Forwarded", { type: "check", re: true }));
     if (m.fwd) h.push(field(P + ".fwdFrom", "Where it came from", { ph: "📚 Fic Rec Corner • 06:33" }));
+    h.push('<p class="hint">Server emoji in this message:' + help(P + ".dcEmo") + "</p>");
+    (m.dcEmo || []).forEach(function (e, k) {
+      var E = P + ".dcEmo." + k;
+      h.push('<div class="fb-row"><span class="hint">:' + (k + 1) + ":</span>" + field(E + ".url", "", { type: "url", ph: "Picture link" }) + field(E + ".alt", "", { ph: "Describe it, like :puck:" }) +
+        btn("dce-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
+    });
+    h.push(btn("dce-add:" + bi + ":" + mi, "+ A server emoji"));
     h.push('<p class="hint">Reactions:' + help(P + ".dcReacts") + "</p>");
     (m.dcReacts || []).forEach(function (r, k) {
       var K = P + ".dcReacts." + k;
-      h.push('<div class="fb-row">' + field(K + ".emoji", "", { ph: "😂", cls: "fb-emoji" }) + field(K + ".count", "", { ph: "1", cls: "fb-time" }) +
-        field(K + ".me", "Yours", { type: "check" }) + btn("dcr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
+      var pic = r.pic !== undefined;
+      h.push('<div class="fb-row">' + (pic ? field(K + ".pic", "", { type: "url", ph: "Server emoji picture link" }) + field(K + ".alt", "", { ph: "Describe it, like :puck:" }) : field(K + ".emoji", "", { ph: "😂", cls: "fb-emoji" })) +
+        field(K + ".count", "", { ph: "1", cls: "fb-time" }) + field(K + ".me", "Yours", { type: "check" }) + btn("dcr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
     });
-    h.push(btn("dcr-add:" + bi + ":" + mi, "+ Reaction"));
+    h.push(btn("dcr-add:" + bi + ":" + mi, "+ Reaction") + " " + btn("dcre-add:" + bi + ":" + mi, "+ A server emoji reaction"));
     h.push("</div>");
     return h.join("");
   }
@@ -2789,7 +2804,9 @@
       tb.push('<div class="fb-row">' + field(P + ".dcBack", "Back arrow", { type: "check", re: true }) + "</div>");
       if (b.dcBack) tb.push('<div class="fb-acct">' + field(P + ".dcBadge", "Unread count on the back arrow", { ph: "12" }) + "</div>");
       tb.push('<div class="fb-row">' + field(P + ".dcHeadBtns", dmKind ? "Call and search buttons" : "Search button", { type: "check", re: true }) + "</div>");
-      if (b.dcHeadBtns) tb.push('<div class="fb-grid"><div>' + field(P + ".headSet", "Which buttons", { type: "select", options: [["", "Call, video and search"], ["phone search", "Call and search"], ["phone video", "Call and video"], ["search", "Search"]] }) + "</div>" +
+      // a channel only shows its other buttons when it already has them, so they can be taken off
+      if (b.dcHeadBtns && (dmKind || b.headSet || b.dcCall)) tb.push('<div class="fb-grid"><div>' + field(P + ".headSet", "Which buttons", { type: "select", options: dmKind ? [["", "Call, video and search"], ["phone search", "Call and search"], ["phone video", "Call and video"], ["search", "Search"]] :
+        [["", "Search"], ["phone video search", "Call, video and search"], ["phone search", "Call and search"], ["phone video", "Call and video"]] }) + "</div>" +
         (dmKind || b.dcCall ? "<div>" + field(P + ".dcCall", "Call button", { type: "select", options: [["", "No call"], ["ongoing", "A call going on (green button)"], ["in", "In the call (hang up button)"]] }) + "</div>" : "") + "</div>");
       if (!dm && !grpDm) tb.push(field(P + ".nameColour", "Name colour", { type: "select", options: [["", "Plain"]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; })) }));
       h.push(grp(b, P, "grpTop", "Top bar buttons", tb.join(""), b.dcBack || b.dcHeadBtns || b.dcCall || !dm && b.nameColour));
@@ -2827,11 +2844,11 @@
         var sc = dcWith(b);
         st.push('<div class="fb-acct"><div class="fb-grid"><div>' + field(P + ".startHandle", "Their username", { ph: sc ? dcStartHandle(Object.assign({}, b, { startHandle: "" }), sc) : "" }) + "</div><div>" +
           field(P + ".startServers", "Mutual servers", { ph: "3 Mutual Servers" }) + "</div></div>" +
-          '<p class="hint">The servers\' little pictures:' + help(P + ".startFaceList") + "</p>" + dcFaces(b).map(function (f, k) {
+          '<p class="hint">Server icons:' + help(P + ".startFaceList") + "</p>" + dcFaces(b).map(function (f, k) {
             var F = P + ".startFaceList." + k;
             return '<div class="fb-row">' + field(F + ".emoji", "", { ph: "🏒", cls: "fb-emoji" }) + field(F + ".pic", "", { type: "url", ph: "Or a picture link" }) +
               field(F + ".alt", "", { ph: "Describe the picture" }) + btn("dcface-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
-          }).join("") + btn("dcface-add:" + i, "+ A server picture") +
+          }).join("") + btn("dcface-add:" + i, "+ A server icon") +
           '<p class="hint">Buttons:' + help(P + ".startBtnList") + "</p>" + dcBtns(b).map(function (x, k) {
             return '<div class="fb-row">' + field(P + ".startBtnList." + k + ".text", "", { ph: "Add Friend" }) +
               field(P + ".startBtnList." + k + ".colour", "", { type: "select", options: [["", "Grey"], ["blue", "Blue"], ["red", "Red"]] }) + btn("dcbtn-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
@@ -2843,9 +2860,9 @@
     var mo = [];
     if (b.dcTags === undefined) b.dcTags = true;
     if (S.cast.some(function (c) { return isProfile(c) ? t(c.prof.dctag) || t(c.prof.dctagpic) : t(c.dctag); })) mo.push(field(P + ".dcTags", "Server tags after names", { type: "check" }));
-    mo.push(field(P + ".dcEmojis", "The server's own emojis, one per line (then type :name: in a message or a reaction)", { type: "area", rows: 2, ph: ":puck: https://..." }));
     mo.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
-    h.push(grp(b, P, "grpMore", "Emojis, tags and pictures", mo.join(""), t(b.dcEmojis) || t(b.altPics) || b.dcTags === false));
+    h.push(grp(b, P, "grpEmoji", "Server emoji you reuse", field(P + ".dcEmojis", "Server emoji, one per line (then type :name: in a message or a reaction)", { type: "area", rows: 2, ph: ":puck: https://..." }), t(b.dcEmojis)));
+    h.push(grp(b, P, "grpMore", "More", mo.join(""), t(b.altPics) || b.dcTags === false));
     h.push("</details>");
     return h.join("");
   }
@@ -3755,15 +3772,13 @@
   // ---------- reading Discord back ----------
 
   // a message's words, with Discord's own marks put back: **bold**, *italics*, ||spoiler||, `code` and the @mentions
-  // one of the chat's own emojis: added to its list (the same name can't have two pictures)
+  // (a reaction's server emoji is read as its picture and description)
+  // a server emoji in a message: one of the message's own, written :1:, :2:... in its words
   function dcEmojiBack(img) {
-    var a = img.getAttribute("alt") || "", u = img.getAttribute("src"), n = a.replace(/^:|:$/g, ""), named = /^[A-Za-z0-9_]+$/.test(n);
-    // alt text that isn't a name, like Rainbow Cheer, gets a name made from it (rainbowcheer)
-    if (!named) n = a.toLowerCase().replace(/[^a-z0-9_]/g, "");
-    var have = dcEmojiMap(b0)[n];
-    if (!n || have && (have.url !== u || have.alt !== a)) no();
-    if (!have) b0.dcEmojis = (t(b0.dcEmojis) ? t(b0.dcEmojis) + "\n" : "") + (!named || a === n ? n : ":" + n + ":") + " " + u + (named ? "" : " " + a);
-    return ":" + n + ":";
+    var a = img.getAttribute("alt") || "", u = img.getAttribute("src") || "", m = b0.msgs[b0.msgs.length - 1]; if (!m || !u) no();
+    var es = m.dcEmo || (m.dcEmo = []), k = es.findIndex(function (e) { return e.url === u && e.alt === a; });
+    if (k < 0) { es.push({ url: u, alt: a }); k = es.length - 1; }
+    return ":" + (k + 1) + ":";
   }
   function dcTextBack(nodes) {
     return nodes.map(function (n) {
@@ -3880,7 +3895,7 @@
       if (n.classList.contains("dc-renamed")) {
         var rs = inl(n), rt = "";
         if (is(rs[rs.length - 1], "span.hide") && is(rs[rs.length - 2], "span.time")) { rs.pop(); rt = rs.pop().textContent; rs.pop(); }
-        b.msgs.push(m = newMsg("dcrenamed", dcTextBack(rs).trim(), rt)); return;
+        b.msgs.push(m = newMsg("dcrenamed", "", rt)); m.text = dcTextBack(rs).trim(); return;
       }
       b.msgs.push(m = newMsg("sys", textBack(inl(n))));
     }
@@ -3981,7 +3996,9 @@
           if (!m || b.msgs.length === start) no();
           m.dcReacts = Array.prototype.map.call(p.querySelectorAll(":scope > span.dc-reaction"), function (r) {
             var cn = r.querySelector(".count"), x = r.cloneNode(true), ei = r.querySelector(":scope > img.dc-inline-emoji"); x.querySelector(".count").remove();
-            return { emoji: ei ? dcEmojiBack(ei) : x.textContent.trim(), count: cn ? cn.textContent : "", me: r.classList.contains("me") };
+            if (ei && !ei.getAttribute("src")) no();
+            return ei ? { emoji: "", pic: ei.getAttribute("src"), alt: ei.getAttribute("alt") || "", count: cn ? cn.textContent : "", me: r.classList.contains("me") } :
+              { emoji: x.textContent.trim(), count: cn ? cn.textContent : "", me: r.classList.contains("me") };
           });
           return;
         }
@@ -4093,6 +4110,7 @@
       if (b.callWith === "custom" && b.callInitials === initials({ kind: "oneoff", name: dcCallName(b), initials: "" })) b.callInitials = "";
     }
     if (dcDmChan(b.chan)) b.type = "dcdm"; // a DM or group DM, by its header
+    else if (b.dcHeadBtns) b.headSet = b.headSet === "" ? "phone video search" : b.headSet === "search" ? "" : b.headSet; // a channel's own default is search on its own
     return b;
   };
 
@@ -5515,6 +5533,10 @@
       case "tap-add": m.reacts.push({ by: b.pov, emoji: "" }); break;
       case "tap-del": m.reacts.splice(n[2], 1); break;
       case "dcr-add": (m.dcReacts = m.dcReacts || []).push({ emoji: "", count: "1", me: false }); break;
+      case "dcre-add": (m.dcReacts = m.dcReacts || []).push({ emoji: "", pic: "", alt: "", count: "1", me: false }); break;
+      // a server emoji in the message: its picture and description, and :1: (or :2:...) where it goes in the words
+      case "dce-add": (m.dcEmo = m.dcEmo || []).push({ url: "", alt: "" }); m.text = (String(m.text || "").trim() ? String(m.text).trim() + " " : "") + ":" + m.dcEmo.length + ":"; break;
+      case "dce-del": m.dcEmo[n[2]] = { url: "", alt: "" }; while (m.dcEmo.length && !(m.dcEmo[m.dcEmo.length - 1].url || "").trim() && !(m.dcEmo[m.dcEmo.length - 1].alt || "").trim()) m.dcEmo.pop(); break;
       case "dcr-del": m.dcReacts.splice(n[2], 1); break;
       case "typer-add": (b.typers = b.typers || []).push((others(b)[0] || S.cast[0] || {}).id || ""); break;
       case "typer-del": b.typers.splice(n[1], 1); break;
@@ -5607,7 +5629,7 @@
   }
   // each kind's own settings (the line under the name, the message box, the app screen...) are kept aside,
   // so switching back gets them again
-  var SWITCH_OWN = ["sub", "bar", "app", "header", "headPic", "faces", "tick", "chan", "typers", "nav", "badge", "tabs", "top", "igStories", "myStory", "stories", "era", "povCls"];
+  var SWITCH_OWN = ["sub", "bar", "app", "header", "headPic", "faces", "tick", "chan", "typers", "nav", "badge", "tabs", "top", "igStories", "myStory", "stories", "era", "povCls", "headSet", "dcCall"];
   function switchBlock(b, to) {
     var from = b.type, kept = b.kept || (b.kept = {}), fresh = newBlock(to);
     kept[from] = {};

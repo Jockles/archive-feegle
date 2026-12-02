@@ -42,10 +42,11 @@
     .fb input[type=text], .fb input[type=url], .fb select, .fb textarea { width: 100%; box-sizing: border-box; padding: 5px 7px; font: inherit; }
     .fb input[type=color] { width: 3em; height: 2em; padding: 0; vertical-align: middle; }
     .fb textarea { font-size: 0.95em; }
-    .fb .hint { font-size: 0.8em; opacity: 0.75; margin: 6px 0 2px; }
+    .fb .hint { font-size: 0.8em; color: var(--muted, #6b6b6b); margin: 6px 0 2px; } /* a colour, not see-through, so a ? in it pops up solid */
     .fb button { font: inherit; padding: 3px 9px; cursor: pointer; }
     .fb-row { display: flex; gap: 6px; align-items: center; }
-    .fb-row > input, .fb-row > select { flex: 1; min-width: 0; }
+    .fb-row > input, .fb-row > select { flex: 1 1 10em; min-width: 0; }
+    .fb-acct > .fb-row { flex-wrap: wrap; } /* lists of boxes (pictures, buttons) wrap, so nothing is cut off and the x stays in view */
     .fb-row > input[type=color] { flex: none; }
     .fb-row label { margin: 0; }
     .fb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0 12px; }
@@ -82,7 +83,7 @@
     .fb-msgs { list-style: none; padding: 0; margin: 10px 0; }
     .fb-msg { margin: 0 0 5px; padding: 4px 6px; border-radius: 6px; background: var(--box-fill, #f4f8f7); border-left: 4px solid #8a9a9a; }
     .fb-msg.out { border-left-color: #2f68c8; margin-left: 1.5em; }
-    .fb-msg.sys { border-left-color: transparent; opacity: 0.85; }
+    .fb-msg.sys { border-left-color: transparent; color: var(--muted, #6b6b6b); }
     .fb-msg > .fb-row { flex-wrap: wrap; }
     .fb-msg select { flex: 0 1 9em; }
     .fb-msg .fb-text { flex: 1 1 12em; }
@@ -265,9 +266,9 @@
 </footer>
 <script src="profile-css.js?v=4"></script>
 <script src="class-names.js?v=21"></script>
-<script src="fic-builder-examples.js?v=64"></script>
-<script src="fic-builder.js?v=170"></script>
-<script src="tutorial.js?v=5"></script>
+<script src="fic-builder-examples.js?v=66"></script>
+<script src="fic-builder.js?v=172"></script>
+<script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
   { title: "Make a simple text chat",
