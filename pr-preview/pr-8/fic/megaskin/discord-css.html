@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=c44834f8" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=147b5765" id="creator-style">
 </head>
 <body>
 <header>
@@ -799,6 +799,21 @@
 <p>A picture with <code>video</code> on its <code>photos</code> line, or on a link card's <code>link-img</code>, gets a round dark button in the middle with the play arrow on it. It's drawn with <code>::after</code>, so there's nothing extra in your HTML. <code>:has(&gt; img)</code> means it only goes over a picture, so a real video player from another app never gets a button on top. The negative margins pull the button back by half its size, so its middle sits on the middle of the picture. (I've cut the lines that add the arrow picture.)</p>
 
 <p>The other video card parts are small rules after it: <code>link-thumb</code> floats its picture to the top right, and <code>bottom</code> is the small grey line at the end of the card.</p>
+
+<pre><code>#workskin .dc .photos iframe,
+#workskin .dc .photos video,
+#workskin .dc .link-img iframe,
+#workskin .dc .link-img video {
+  display: block;
+  width: 100%;
+  height: auto;
+  ...
+}
+
+#workskin .dc .photos iframe,
+#workskin .dc .link-img iframe { aspect-ratio: 16 / 9; }</code></pre>
+
+<p>A real video (an embed code's <code>iframe</code>, or a <code>video</code> tag) fills the width of its box, in a message or a link card. An iframe doesn't know how tall its video is, so <code>aspect-ratio</code> keeps it the usual widescreen shape. The play button rule only matches a box with a picture in it (<code>:has(&gt; img)</code>), so a real video never gets a second button.</p>
 
 <h4 id="s19-5-3">19.5.3 Links</h4>
 
