@@ -147,6 +147,7 @@
         <span class="time">· 2h</span>
       </p>
       <p class="text">Can't believe that overtime goal.</p>
+      <p class="photos video"><img src="https://images.squidge.org/images/2026/11/16/Goal.png" alt="Video: the overtime goal, filmed off the TV"></p>
       <div class="stats">
         <p class="stat comments"><span class="ic ic-tw-reply">&#9993;</span> 1<span class="hide"> reply</span></p>
         <p class="stat reposts"><span class="ic ic-tw-repost">&#8644;</span> 3<span class="hide"> reposts</span></p>
@@ -433,6 +434,7 @@
         &lt;span class="time"&gt;· 2h&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="text"&gt;Can't believe that overtime goal.&lt;/p&gt;
+      &lt;p class="photos video"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Goal.png" alt="Video: the overtime goal, filmed off the TV"&gt;&lt;/p&gt;
       &lt;div class="stats"&gt;
         &lt;p class="stat comments"&gt;&lt;span class="ic ic-tw-reply"&gt;&amp;#9993;&lt;/span&gt; 1&lt;span class="hide"&gt; reply&lt;/span&gt;&lt;/p&gt;
         &lt;p class="stat reposts"&gt;&lt;span class="ic ic-tw-repost"&gt;&amp;#8644;&lt;/span&gt; 3&lt;span class="hide"&gt; reposts&lt;/span&gt;&lt;/p&gt;
@@ -2047,10 +2049,22 @@
   &lt;span class="img-desc"&gt;[Shane Hollander looking tired at a press conference]&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<details>
-<summary>Options: videos</summary>
+<p>A video can be done two ways: a still with a play button, which is quick, or the real video, which takes a bit more effort. For the still, add <code>video</code> to the <code>photos</code> box and put a picture from the video in it, like Hockey Fan's at the top of the chapter. The play button goes over it. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is:</p>
 
-<p>For a video, use the embed code from a video site like Vimeo or YouTube. Add <code>video</code> to the box, which gives the player the right size, and put the embed code inside it. Keep the <strong>whole</strong> <code>src</code> link, including everything after the <code>?</code> (Vimeo needs all of it to play the video), plus <code>frameborder</code> and a <code>title</code> that names the video for screen readers. You can leave out the width and height, because the box sets the size:</p>
+<div class="tw-feed app">
+  <div class="app-screen">
+    <div class="mob tw post">
+      <p class="photos video"><img src="https://images.squidge.org/images/2026/11/16/Goal.png" alt="Video: the overtime goal, filmed off the TV"></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="photos video"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Goal.png" alt="Video: the overtime goal, filmed off the TV"&gt;&lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: the real video</summary>
+
+<p>For a video that really plays, use the embed code from a video site like Vimeo or YouTube. Add <code>video</code> to the box, which gives the player the right size, and put the embed code inside it, in place of the picture. Keep the <strong>whole</strong> <code>src</code> link, including everything after the <code>?</code> (Vimeo needs all of it to play the video), plus <code>frameborder</code> and a <code>title</code> that names the video for screen readers. You can leave out the width and height, because the box sets the size:</p>
 
 <div class="tw-feed app">
   <div class="app-screen">
