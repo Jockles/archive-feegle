@@ -963,7 +963,10 @@
   opacity: 0.65;
 }
 
-/* Edited */
+/* Edited: a small grey "Edited" line by the message. in or out puts it on that side.
+   For the old words as a hidden easter egg, wrap the message's words in an egg translation, like Discord:
+   <p class="edited out">Edited</p>
+   <p class="msg out"><a class="tl egg" href="#t1"><span class="orig">the new words</span><span class="tltn"><span class="hide"> (</span>the old words<span class="hide">)</span></span></a></p> */
 #workskin .wa .edited,
 #workskin .igdm .edited,
 #workskin .twdm .edited {
