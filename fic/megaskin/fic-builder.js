@@ -1252,13 +1252,13 @@
     return put ? L : L.concat(photos || []);
   }
   // an old-style chain: each reblog's name line, then the post they reblogged in a quoted box, then what they added
-  function tbSaid(c, a) { return '<p class="said">' + (isProfile(c) ? pSpan("handle", c, a, tbName(c, a)) : '<span class="fake-link">' + esc(tbName(c)) + "</span>") + ":</p>"; }
+  function tbSaid(c, a) { return '<p class="who">' + (isProfile(c) ? pSpan("handle", c, a, tbName(c, a)) : '<span class="fake-link">' + esc(tbName(c)) + "</span>") + ":</p>"; }
   function tbNest(chain, own) {
     if (!chain.length) return own;
     var inner = tbParas(chain[0].text, tbPhotos(chain[0]));
     for (var k = 1; k <= chain.length; k++) {
       var p = chain[k - 1], c = char(p.who);
-      inner = [tbSaid(c, accOf(c, p.acc, "tb")), '<div class="quoted">'].concat(inner, ["</div>"], k < chain.length ? tbParas(chain[k].text, tbPhotos(chain[k])) : own);
+      inner = [tbSaid(c, accOf(c, p.acc, "tb")), '<div class="tb-quoted">'].concat(inner, ["</div>"], k < chain.length ? tbParas(chain[k].text, tbPhotos(chain[k])) : own);
     }
     return inner;
   }
@@ -1294,8 +1294,8 @@
     var tags = t(m.tbTags).split(/\s*(?=#)/).map(t).filter(Boolean);
     if (tags.length) L.push('<p class="tb-tags">' + tags.map(esc).join(" &nbsp;") + "</p>");
     var foot = [];
-    if (t(m.via)) foot.push('<p class="via"><span class="ic ic-reblog">&#8644;</span> ' + esc(t(m.via)) + "</p>");
-    if (t(m.notes) || t(m.notesDate)) foot.push('<p class="notes">' + (t(m.notes) ? "<b>" + esc(t(m.notes)) + " " + plural(m.notes, "note", "notes") + "</b>" : "") + (t(m.notes) && t(m.notesDate) ? " " : "") + esc(t(m.notesDate)) + "</p>");
+    if (t(m.via)) foot.push('<p class="tb-via"><span class="ic ic-reblog">&#8644;</span> ' + esc(t(m.via)) + "</p>");
+    if (t(m.notes) || t(m.notesDate)) foot.push('<p class="tb-notes">' + (t(m.notes) ? "<b>" + esc(t(m.notes)) + " " + plural(m.notes, "note", "notes") + "</b>" : "") + (t(m.notes) && t(m.notesDate) ? " " : "") + esc(t(m.notesDate)) + "</p>");
     var st = [];
     if (!m.noStats) {
       st.push('<div class="stats">');
@@ -4759,9 +4759,9 @@
     });
     m.rows = rows.every(function (n) { return n === 1; }) ? "" : rows.join(" ");
   }
-  // an old-style chain: a said line and a quoted box, then what was added; the box can hold another the same way
+  // an old-style chain: a who line and a tb-quoted box, then what was added; the box can hold another the same way
   function tbNestBack(ns) {
-    if (is(ns[0], "p.said") && is(ns[1], "div.quoted")) {
+    if (is(ns[0], "p.who") && is(ns[1], "div.tb-quoted")) {
       var sk = inl(ns[0]), nm = sk[0], colon = sk[1];
       if (sk.length !== 2 || !is(nm, "span.fake-link, span.handle") || colon.nodeType !== 3 || colon.nodeValue !== ":") no();
       var c = tbBlog(nm, null), sub = tbNestBack(kids(ns[1])), e = { who: c.id, acc: tbAccOf(nm), photos: [] };
@@ -4788,7 +4788,7 @@
     if (is(ks[0], "div.text")) {
       var T = kids(ks.shift());
       if (is(T[0], "p.title")) m.title = textBack(inl(T.shift()));
-      if (is(T[0], "p.said")) {
+      if (is(T[0], "p.who")) {
         var r = tbNestBack(T); m.oldStyle = true; m.tbChain = r.chain;
         m.text = tbParasBack(r.rest, m); T = [];
       }
@@ -4825,13 +4825,13 @@
     }
     if (is(ks[0], "p.tb-tags")) m.tbTags = ks.shift().textContent.split(/\s* \s*/).map(t).filter(Boolean).join(" ");
     function foot() {
-      while (is(ks[0], "p.via") || is(ks[0], "p.notes")) {
+      while (is(ks[0], "p.tb-via") || is(ks[0], "p.tb-notes")) {
         var f = ks.shift();
-        if (f.classList.contains("via")) { var vk = inl(f); if (!is(vk[0], "span.ic-reblog") || vk.length !== 2 || vk[1].nodeType !== 3) no(); m.via = vk[1].nodeValue.trim(); }
+        if (f.classList.contains("tb-via")) { var vk = inl(f); if (!is(vk[0], "span.ic-reblog") || vk.length !== 2 || vk[1].nodeType !== 3) no(); m.via = vk[1].nodeValue.trim(); }
         else { var nb = f.querySelector(":scope > b"); m.notes = nb ? nb.textContent.replace(/ notes?$/, "") : ""; var nc = f.cloneNode(true); if (nc.querySelector("b")) nc.querySelector("b").remove(); m.notesDate = nc.textContent.trim(); }
       }
     }
-    m.viaFirst = is(ks[0], "p.via, p.notes"); foot();
+    m.viaFirst = is(ks[0], "p.tb-via, p.tb-notes"); foot();
     m.noStats = !is(ks[0], "div.stats");
     if (!m.noStats) {
       var sk = kids(ks.shift());
