@@ -143,15 +143,18 @@
   margin: 0 auto;
 }
 
-/* ---- VIDEOS, two ways, in any chat app:
+/* ---- VIDEOS, two ways, in any chat or feed:
    A still: a picture with a play button over it. Add video to the photos (or to a link card's link-img):
    <p class="photos one video"><span class="photo"><img src="..." alt="..."></span></p>
+   In a tweet the picture goes straight in the photos: <p class="photos video"><img src="..." alt="..."></p>
    A real video you can play: the video's own embed code (its iframe) or a video tag, in place of the photo span:
    <p class="photos one video"><iframe src="..."></iframe></p>
    The play button only goes over a picture, never over a real video. ---- */
-#workskin .link-img.video:has(> img) { position: relative; }
+#workskin .link-img.video:has(> img),
+#workskin .photos.video:has(> img) { position: relative; }
 
 #workskin .photos.video .photo:has(> img)::after,
+#workskin .photos.video:has(> img)::after,
 #workskin .link-img.video:has(> img)::after {
   content: "";
   position: absolute;
