@@ -278,6 +278,11 @@ Tutorial([
         tw: '<div class="mob tw post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="hide"> </span>' +
           '<span class="who"><span class="name ' + c + '"></span></span> <span class="tw-handle"><span class="handle ' + c + '"></span></span> <span class="time">· 2h</span></p>' +
           '<p class="text">and this is me on Twitter/X</p></div>',
+        twc: ['twc12', 'twc16'].map(function (era) {
+          return '<div class="mob ' + era + ' post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="hide"> </span>' +
+            '<span class="who"><span class="name ' + c + '"></span></span> <span class="tw-handle"><span class="handle ' + c + '"></span></span> <span class="time">2h</span></p>' +
+            '<p class="text">and on ' + (era == 'twc12' ? '2012' : '2016') + ' Twitter</p></div>';
+        }).join(''),
         ig: '<div class="mob ig post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
           '<span class="who"><span class="handle ' + c + '"></span></span></p></div>',
         tb: '<div class="mob tb ' + t + '"><p class="tb-header"><span class="tb-pfp"><span class="pfp ' + c + '"></span></span>' +
@@ -298,7 +303,7 @@ Tutorial([
       };
     }
     var b = blocks(p);
-    var html = b.wa + b.imsg + b.tw + b.ig + b.tb + b.gm + b.dc +
+    var html = b.wa + b.imsg + b.tw + b.twc + b.ig + b.tb + b.gm + b.dc +
       accounts().map(function (x) {
         return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + blocks(p + " " + x.acc)[x.app.key];
       }).join("") +
