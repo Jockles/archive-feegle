@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 13: Instagram CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=f22b23fb" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=a5340dea" id="creator-style">
 </head>
 <body>
 <header>
@@ -252,7 +252,8 @@
 <h4 id="s13-4-1">13.4.1 The Buttons</h4>
 
 <pre><code>#workskin .ig .stats {
-  display: block;
+  display: flex;
+  align-items: center;
   overflow: hidden;
   padding: 0.6em 0.9em 0.1em 0.9em;
   font-size: 1.1em;
@@ -269,6 +270,7 @@
 
 #workskin .ig .stat {
   display: inline-block;
+  flex: none;
   margin: 0 1.125em 0 0;
   font-size: 0.8em;
   font-weight: bold;
@@ -325,7 +327,7 @@
 </details>
 
 <pre><code>#workskin .ig .stat.right {
-  float: right;
+  margin-left: auto;
   margin-right: 0;
 }
 
@@ -335,7 +337,7 @@
 #workskin .ig .stat.saved .ic.ic-save,
 #workskin .ig .tog[open] .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-filled-black.png); }</code></pre>
 
-<p>The save button floats to the far right. A liked heart swaps its picture for Instagram's red one, and a saved bookmark for a filled-in one, either when the reader clicks or when the button has <code>liked</code> or <code>saved</code> on it.</p>
+<p>The row is a flex row, so the gaps between buttons are the same whether or not there are line breaks between them in your code (AO3 takes those out). <code>margin-left: auto</code> pushes the save button to the far right. A liked heart swaps its picture for Instagram's red one, and a saved bookmark for a filled-in one, either when the reader clicks or when the button has <code>liked</code> or <code>saved</code> on it.</p>
 
 <h4 id="s13-4-3">13.4.3 Liked By, With Faces</h4>
 
