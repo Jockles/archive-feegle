@@ -579,7 +579,7 @@
       var bubbles = [], pics = shownPhotos(m);
       if (pics.length) bubbles.push([side + " gallery", pics]);
       if (t(m.text)) bubbles.push([side, fmt(m.text)]);
-      if (t(m.voice)) bubbles.push([side + " voice", '<span class="twdm-play ic ic-play">&#9654;</span><span class="twdm-wave"></span><span class="twdm-length">' + esc(t(m.voice)) + "</span>"]);
+      if (t(m.voice)) bubbles.push([side + " voice", '<span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">' + esc(t(m.voice)) + "</span>"]);
       bubbles.forEach(function (bb) {
         // the first message under a name in a group needs no hidden name: the name is just above it
         var lbl = grouped && row.first ? "" : hideLabel(nameOf(c));
@@ -3025,7 +3025,7 @@
         m = newMsg(from.id, "");
         if (gal) { if (ns.length) no(); m.photos = gal.photos; }
         else if (cl.contains("voice")) {
-          var d = p.querySelector(".twdm-length"); if (!d) no(); m.voice = d.textContent;
+          var d = p.querySelector(".length"); if (!d) no(); m.voice = d.textContent;
         } else m.text = textBack(ns);
         if (quote) {
           var q = b.msgs.slice().reverse().filter(function (x) {
