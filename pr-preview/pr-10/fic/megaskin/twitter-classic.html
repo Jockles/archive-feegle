@@ -541,6 +541,65 @@
 
 <pre><code>&lt;p class="text"&gt;my cat has learnt to open the fridge. send help &lt;span class="fake-link"&gt;twitpic.com/c4tfr1dg3&lt;/span&gt;&lt;/p&gt;</code></pre>
 
+<details>
+<summary>Options: pictures and video with extra CSS</summary>
+
+<p>Twitter didn't show pictures or videos in tweets in these years. If you still want them, add this CSS to the end of your workskin. It isn't part of the module, because the app didn't have it then:</p>
+
+<pre><code>/* Pictures in 2012-15 tweets. Twitter didn't show them in the timeline then (pictures were twitpic links), so this isn't part of the module.
+   &lt;p class="photos"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt; */
+#workskin .twc12 .photos { display: block; margin: 0.5em 0 0.3em 0; }
+
+#workskin .twc12 .photos img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+/* Videos in Classic tweets (both eras). Twitter didn't have them, so this isn't part of the module either.
+   A still with a play button: &lt;p class="photos video"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt;
+   A real video: &lt;p class="photos video"&gt;&lt;iframe src="..."&gt;&lt;/iframe&gt;&lt;/p&gt; */
+#workskin .twc12 .photos.video:has(&gt; img),
+#workskin .twc16 .photos.video:has(&gt; img) { display: table; position: relative; }
+
+#workskin .twc12 .photos.video:has(&gt; img)::after,
+#workskin .twc16 .photos.video:has(&gt; img)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3em;
+  height: 3em;
+  margin: -1.5em 0 0 -1.5em;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.25em;
+}
+
+#workskin .twc12 .photos iframe,
+#workskin .twc12 .photos video,
+#workskin .twc16 .photos iframe,
+#workskin .twc16 .photos video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 5px;
+}</code></pre>
+
+<p>Then build them the same way as on Twitter/X (see <a href="twitter-x.html#s8-5-1">Pictures and Videos</a>), under the words:</p>
+
+<pre><code>&lt;p class="photos"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt;
+&lt;p class="photos video"&gt;&lt;img src="..." alt="Video: ..."&gt;&lt;/p&gt;
+&lt;p class="photos video"&gt;&lt;iframe src="..." frameborder="0" title="..."&gt;&lt;/iframe&gt;&lt;/p&gt;</code></pre>
+
+</details>
+
 <h4 id="s10-1-9">10.1.9 2012-15 Buttons</h4>
 
 <p>The buttons were reply (a curved arrow), retweet, favorite (a star) and three dots for more, all in grey with no numbers next to them. In the app they only showed up on an opened tweet, but you can add them to any tweet:</p>
@@ -1346,6 +1405,53 @@
 
 <p>Hashtags, @mentions and links go in <code>fake-link</code> to make them blue, like the <code>#preseason</code> in Zim's tweet.</p>
 
+<details>
+<summary>Options: video with extra CSS</summary>
+
+<p>The 2016-19 module has pictures, but not video. If you still want them, add this CSS to the end of your workskin. It isn't part of the module, because the app didn't have it then:</p>
+
+<pre><code>/* Videos in Classic tweets (both eras). Twitter didn't have them, so this isn't part of the module either.
+   A still with a play button: &lt;p class="photos video"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt;
+   A real video: &lt;p class="photos video"&gt;&lt;iframe src="..."&gt;&lt;/iframe&gt;&lt;/p&gt; */
+#workskin .twc12 .photos.video:has(&gt; img),
+#workskin .twc16 .photos.video:has(&gt; img) { display: table; position: relative; }
+
+#workskin .twc12 .photos.video:has(&gt; img)::after,
+#workskin .twc16 .photos.video:has(&gt; img)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3em;
+  height: 3em;
+  margin: -1.5em 0 0 -1.5em;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.25em;
+}
+
+#workskin .twc12 .photos iframe,
+#workskin .twc12 .photos video,
+#workskin .twc16 .photos iframe,
+#workskin .twc16 .photos video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 5px;
+}</code></pre>
+
+<p>Then build them the same way as on Twitter/X (see <a href="twitter-x.html#s8-5-1">Pictures and Videos</a>), under the words:</p>
+
+<pre><code>&lt;p class="photos video"&gt;&lt;img src="..." alt="Video: ..."&gt;&lt;/p&gt;
+&lt;p class="photos video"&gt;&lt;iframe src="..." frameborder="0" title="..."&gt;&lt;/iframe&gt;&lt;/p&gt;</code></pre>
+
+</details>
+
 <h4 id="s10-2-13">10.2.13 2016-19 Buttons</h4>
 
 <p>The row along the bottom of a tweet is reply, retweet, like and message, with the number after each icon. The like is clickable: readers can tap it to like the tweet, and it turns into a red heart and the number goes up by one. Tap it again to take it back.</p>
@@ -1391,7 +1497,7 @@
     <span class="time">· 1m</span>
     <span class="menu ic ic-dropdown">&#8964;</span>
   </p>
-  <p class="tw-replying">Replying to <span class="fake-link">@ZimBits</span> <span class="fake-link">@PuckStan</span></p>
+  <p class="reply">Replying to <span class="fake-link">@ZimBits</span> <span class="fake-link">@PuckStan</span></p>
   <p class="text">it was not offside</p>
   <div class="stats">
     <p class="stat comments"><span class="ic ic-tw-reply">&#128172;</span> 4<span class="hide"> replies</span></p>
@@ -1415,7 +1521,7 @@
     &lt;span class="time"&gt;· 1m&lt;/span&gt;
     &lt;span class="menu ic ic-dropdown"&gt;&amp;#8964;&lt;/span&gt;
   &lt;/p&gt;
-  &lt;p class="tw-replying"&gt;Replying to &lt;span class="fake-link"&gt;@ZimBits&lt;/span&gt; &lt;span class="fake-link"&gt;@PuckStan&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="reply"&gt;Replying to &lt;span class="fake-link"&gt;@ZimBits&lt;/span&gt; &lt;span class="fake-link"&gt;@PuckStan&lt;/span&gt;&lt;/p&gt;
   &lt;p class="text"&gt;it was not offside&lt;/p&gt;
   &lt;div class="stats"&gt;
     &lt;p class="stat comments"&gt;&lt;span class="ic ic-tw-reply"&gt;&amp;#128172;&lt;/span&gt; 4&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
