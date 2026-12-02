@@ -975,6 +975,10 @@
   opacity: 0.65;
 }
 
+/* Forwarded: a small grey line at the top of a forwarded message. Each app sets its own size and colour.
+   <p class="fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p> */
+#workskin .fwd { display: block; font-style: italic; }
+
 /* "Replied to Shane" above a reply */
 #workskin .imsg .reply,
 #workskin .wa .reply {
@@ -1181,7 +1185,6 @@
 #workskin .typing-indicator > br,
 #workskin .voice > br,
 #workskin .tb-row > br,
-#workskin .wa-call > br,
 #workskin .call-bar > br,
 #workskin .dc-profile-bar > br,
 #workskin .call-video > br,
