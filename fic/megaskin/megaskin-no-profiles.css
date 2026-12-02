@@ -5896,7 +5896,7 @@
   background: #ff3040;
 }
 
-/* the Stories row: as many circles as fit, and the rest are cut off at the edge */
+/* the Stories row (optional: leave the whole div out to save space): as many circles as fit, and the rest are cut off at the edge */
 #workskin .ig-feed .ig-stories {
   display: flex;
   overflow: hidden;
