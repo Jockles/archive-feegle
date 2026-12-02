@@ -2695,6 +2695,56 @@
 
 </details>
 
+<details>
+<summary>Options: calls with no video</summary>
+
+<p>When someone's camera is off, Discord shows their round picture on a grey tile instead. Add <code>no-video</code> to the <code>call-video</code>, and put their picture in it as an <code>avatar</code> span in place of the <code>img</code>. Add <code>speaking</code> to the picture for the green ring round whoever's talking:</p>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="avatar idle"><span class="pfp pfp-ilya"></span></span><span class="hide">@ </span>
+    <span class="chat-name pfp-ilya">irozanov</span>
+    <span class="btns"><span class="ic ic-hangup">&#128222;</span><span class="ic ic-search">&#128269;</span></span>
+  </p>
+  <p class="call-video no-video"><span class="avatar speaking"><span class="pfp pfp-ilya"></span></span><span class="hide"> [Voice call: irozanov talking]</span></p>
+  <div class="mob-body">
+    <div class="call ongoing">
+      <p class="ic ic-phone">&#128222;</p>
+      <p><b>Ongoing Call</b></p>
+      <p class="length">00:00:12</p>
+      <p class="faces"><span class="face"><span class="pfp pfp-ilya"></span></span><span class="face colour4">HP</span></p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 11:02 PM</span><span class="hide">):</span></p>
+      <p class="msg in">why are you whispering</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Today at 11:02 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">Shane is asleep. camera is off so he does not see me on phone</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="call-video no-video"&gt;&lt;span class="avatar speaking"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; [Voice call: irozanov talking]&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<p>Leave out <code>speaking</code> when nobody's talking. For someone without a profile, put their initials in the <code>avatar</code> with a colour, like this:</p>
+
+<pre><code>&lt;p class="call-video no-video"&gt;&lt;span class="avatar colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt; [Voice call: haydenpike]&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<p>The <code>hide</code> span says it's a voice call and who's talking, for readers with the workskin switched off.</p>
+
+</details>
+
 <h3 id="s20-4">20.4 Images, Videos and Links</h3>
 
 <h4 id="s20-4-1">20.4.1 Images and Emoji</h4>
