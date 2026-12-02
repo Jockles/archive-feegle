@@ -7579,7 +7579,8 @@
 #workskin .dc .avatars .avatar ~ .avatar ~ .avatar { display: none; }
 
 /* the start of a group: add group to the dc-start box and it all goes in the middle.
-   <div class="dc-start group"> the picture(s), who, a plain p, then dc-option lines </div> */
+   <div class="dc-start group"> the picture(s), who, a plain p, then dc-option lines </div>
+   Here the two pictures go in a p: <p class="avatars"> ... </p> */
 #workskin .dc .dc-start.group { text-align: center; }
 
 #workskin .dc .dc-start.group .who { justify-content: center; }
@@ -7638,7 +7639,13 @@
 
 /* a call in a DM, between the messages: a grey box with the phone, what happened,
    how long and when, and the pictures of who joined on the right.
-   <div class="call"><span class="ic ic-phone">&#128222;</span> <b>Call Ended</b> <span class="length">an hour - 07:19</span> <span class="faces"> ... </span></div>
+   Each part is its own line, so AO3 leaves the box alone:
+   <div class="call">
+     <p class="ic ic-phone">&#128222;</p>
+     <p><b>Call Ended</b></p>
+     <p class="length">an hour - 07:19</p>
+     <p class="faces"> ... </p>
+   </div>
    Add missed for a missed call, in red: <div class="call missed"> */
 #workskin .dc .call {
   position: relative;
@@ -7674,7 +7681,7 @@
 
 /* a call going on now: add ongoing for the green phone. The grey line can be the running time,
    with " - Tap to join" when you're not in it, and the faces are whoever is in the call.
-   <div class="call ongoing"> ... <b>Ongoing Call</b> ... <span class="length">00:00:06</span> ... </div> */
+   <div class="call ongoing"> ... <p><b>Ongoing Call</b></p> <p class="length">00:00:06</p> ... </div> */
 #workskin .dc .call.ongoing > .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/12/02/dc-phone-green.png); opacity: 1; }
 
 /* the bar at the very bottom while you're in a call, under the message box: the call's picture and name
