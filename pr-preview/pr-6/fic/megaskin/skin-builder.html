@@ -187,7 +187,7 @@ Tutorial([
     var out = top + head + core + "\n\n" + picked.map(function (p) { return p.css; }).join("\n\n");
     out = out.replace(/\s+$/, "") + "\n";
     $("skin").value = out;
-    $("size").textContent = "About " + Math.round(out.length / 1000) + " KB, " + out.split("\n").length + " lines.";
+    $("size").textContent = out.length.toLocaleString("en-GB") + " characters.";
   }
 
   function setAll(on) {
