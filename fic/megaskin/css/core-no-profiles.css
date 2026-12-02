@@ -102,8 +102,7 @@
   top: 0; /* nudges the initials down (1px, 2px) or up (-1px, -2px) */
 }
 
-/* the tiny circles in Discord replies and Instagram's "Liked by" line get smaller initials */
-#workskin .dc .reply .pfp::before { font-size: 0.4em; }
+/* the tiny circles in Instagram's "Liked by" line get smaller initials */
 #workskin .ig .ig-like-pfp .pfp::before { font-size: 0.75em; }
 
 /* Instagram's account picture is bigger than its text, so its initials need a bigger size */
@@ -310,6 +309,7 @@
 #workskin .gm .gm-pfp.colour1,
 #workskin .ig .avatar.colour1,
 #workskin .ig-feed .avatar.colour1,
+#workskin .face.colour1,
 #workskin .ig .ig-like-pfp.colour1 { background-color: #b5733a; }
 
 #workskin .mob .avatar.colour2,
@@ -322,6 +322,7 @@
 #workskin .gm .gm-pfp.colour2,
 #workskin .ig .avatar.colour2,
 #workskin .ig-feed .avatar.colour2,
+#workskin .face.colour2,
 #workskin .ig .ig-like-pfp.colour2 { background-color: #3a3a3c; }
 
 #workskin .mob .avatar.colour3,
@@ -334,6 +335,7 @@
 #workskin .gm .gm-pfp.colour3,
 #workskin .ig .avatar.colour3,
 #workskin .ig-feed .avatar.colour3,
+#workskin .face.colour3,
 #workskin .ig .ig-like-pfp.colour3 { background-color: #7a2b4e; }
 
 #workskin .mob .avatar.colour4,
@@ -346,6 +348,7 @@
 #workskin .gm .gm-pfp.colour4,
 #workskin .ig .avatar.colour4,
 #workskin .ig-feed .avatar.colour4,
+#workskin .face.colour4,
 #workskin .ig .ig-like-pfp.colour4 { background-color: #2f7d6b; }
 
 #workskin .mob .avatar.colour5,
@@ -358,6 +361,7 @@
 #workskin .gm .gm-pfp.colour5,
 #workskin .ig .avatar.colour5,
 #workskin .ig-feed .avatar.colour5,
+#workskin .face.colour5,
 #workskin .ig .ig-like-pfp.colour5 { background-color: #3b5ea8; }
 
 #workskin .mob .avatar.colour6,
@@ -370,6 +374,7 @@
 #workskin .gm .gm-pfp.colour6,
 #workskin .ig .avatar.colour6,
 #workskin .ig-feed .avatar.colour6,
+#workskin .face.colour6,
 #workskin .ig .ig-like-pfp.colour6 { background-color: #6b4fa0; }
 
 #workskin .mob .avatar.colour7,
@@ -382,6 +387,7 @@
 #workskin .gm .gm-pfp.colour7,
 #workskin .ig .avatar.colour7,
 #workskin .ig-feed .avatar.colour7,
+#workskin .face.colour7,
 #workskin .ig .ig-like-pfp.colour7 { background-color: #a8383b; }
 
 #workskin .mob .avatar.colour8,
@@ -394,6 +400,7 @@
 #workskin .gm .gm-pfp.colour8,
 #workskin .ig .avatar.colour8,
 #workskin .ig-feed .avatar.colour8,
+#workskin .face.colour8,
 #workskin .ig .ig-like-pfp.colour8 { background-color: #4e7a2c; }
 
 #workskin .mob .avatar.colour9,
@@ -406,6 +413,7 @@
 #workskin .gm .gm-pfp.colour9,
 #workskin .ig .avatar.colour9,
 #workskin .ig-feed .avatar.colour9,
+#workskin .face.colour9,
 #workskin .ig .ig-like-pfp.colour9 { background-color: #8c6d1f; }
 
 #workskin .mob .avatar.colour10,
@@ -418,6 +426,7 @@
 #workskin .gm .gm-pfp.colour10,
 #workskin .ig .avatar.colour10,
 #workskin .ig-feed .avatar.colour10,
+#workskin .face.colour10,
 #workskin .ig .ig-like-pfp.colour10 { background-color: #2a7390; }
 
 /* names: a bit brighter than the circles, so they are easy to read as text.
@@ -561,6 +570,63 @@
 #workskin .typing-indicator span:empty ~ span:empty { opacity: 0.7; }
 
 #workskin .typing-indicator span:empty ~ span:empty ~ span:empty { opacity: 1; margin-right: 0; }
+
+/* ---- voice notes: a message with voice on it, holding a play button, an empty wave span and the length. The same in every chat app:
+   <p class="msg in voice"><span class="hide"><em>Rose:</em> </span><span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">0:02</span></p> */
+#workskin .msg.voice { min-width: 55%; }
+
+#workskin .voice .play,
+#workskin .voice .wave,
+#workskin .voice .length {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+#workskin .voice .play { margin-right: 0.5em; }
+
+#workskin .voice .wave {
+  width: 90px;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+/* the sound bars are drawn with text characters (AO3 won't accept a repeating gradient) */
+#workskin .voice .wave::before {
+  content: "\2583\2585\2587\2586\2584\2582\2583\2586\2587\2585\2583\2582\2584\2586\2585\2583\2582\2584\2583\2582";
+  font-size: 0.8em;
+  letter-spacing: 1px;
+}
+
+#workskin .voice .length { margin-left: 0.5em; font-size: 0.85em; }
+
+/* ---- FACES: little round pictures that overlap, in a row. The same in every app:
+   <span class="faces"><span class="face">picture, initials or emoji</span><span class="face">...</span></span> */
+#workskin .faces {
+  display: inline-block;
+  margin-right: 0.4em;
+  vertical-align: middle;
+}
+
+#workskin .face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: content-box;
+  width: 18px;
+  height: 18px;
+  margin-left: -8px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  overflow: hidden;
+  vertical-align: middle;
+  font-size: 0.55em;
+  color: #ffffff;
+  background-color: #8a8a8a;
+}
+
+#workskin .face:first-child { margin-left: 0; }
 
 /* ---- CHAT PHOTOS: pictures sent in a message. They are built the same way in every chat app, with the app's own first word (imsg-, wa-, igdm-, twdm-, dc-):
    <div class="msg in gallery">
@@ -922,9 +988,16 @@
 #workskin .igdm-post-btns > br,
 #workskin .igdm-post-by > br,
 #workskin .typing-indicator > br,
-#workskin .msg.voice > br,
+#workskin .voice > br,
 #workskin .tb-row > br,
 #workskin .wa-call > br,
+#workskin .call-bar > br,
+#workskin .dc-profile-bar > br,
+#workskin .call-video > br,
+#workskin .status > br,
+#workskin .call > br,
+#workskin .avatars > br,
+#workskin .dc-option > br,
 #workskin .who > br,
 #workskin .mob-header > br,
 #workskin .ig-collab > br,

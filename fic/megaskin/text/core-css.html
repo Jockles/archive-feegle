@@ -316,7 +316,7 @@
 <details>
 <summary>How it works: initials from a profile</summary>
 
-<p>A profile can have initials too, set in the CSS instead of typed into each circle. This rule centres them in the circle in white, the second one makes them smaller in the tiny circles in Discord replies and Instagram's "Liked by" line, and the third makes them a bit bigger in Instagram's account picture:</p>
+<p>A profile can have initials too, set in the CSS instead of typed into each circle. This rule centres them in the circle in white, the second one makes them smaller in the tiny circles in Instagram's "Liked by" line, and the third makes them a bit bigger in Instagram's account picture:</p>
 
 <pre><code>#workskin .pfp::before {
   display: flex;
@@ -332,7 +332,6 @@
   top: 0; /* nudges the initials down (1px, 2px) or up (-1px, -2px) */
 }
 
-#workskin .dc .reply .pfp::before { font-size: 0.4em; }
 #workskin .ig .ig-like-pfp .pfp::before { font-size: 0.75em; }
 
 #workskin .ig .top .avatar .pfp::before { font-size: 1.4em; }</code></pre>
@@ -423,6 +422,61 @@
   <li><code>border-radius: 50%</code> makes each one a circle.</li>
   <li><code>+</code> means "straight after". So <code>span:empty + span:empty</code> is the second and third dot, and the last rule is the third. They get darker from left to right, so it looks like the dots are mid-bounce.</li>
 </ul>
+
+</details>
+
+<h3>Voice Notes</h3>
+
+<pre><code>#workskin .voice .wave {
+  width: 90px;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+#workskin .voice .wave::before {
+  content: "\2583\2585\2587\2586\2584\2582\2583\2586\2587\2585\2583\2582\2584\2586\2585\2583\2582\2584\2583\2582";
+  font-size: 0.8em;
+  letter-spacing: 1px;
+}</code></pre>
+
+<p>A voice note is a message with <code>voice</code> on it, holding a play button, an empty <code>wave</code> span and the length. It's built the same way in every chat app, so it lives here, and each app only adds its own look. The sound wave is made of text, and it takes the colour of the message's words.</p>
+
+<details>
+<summary>Options: changing the shape of the wave</summary>
+
+<p>To change the shape, change the order of the codes: <code>\2581</code> is the shortest block and <code>\2588</code> the tallest.</p>
+
+</details>
+
+<details>
+<summary>How it works: a wave made of block characters</summary>
+
+<p>Each <code>\258x</code> is a block character - ▃▅▇▆▄▂ - of a different height, and twenty of them in a row look like a wave. (The usual way to draw stripes in CSS is a repeating gradient, but AO3 won't accept one.)</p>
+
+</details>
+
+<h3>Faces</h3>
+
+<pre><code>#workskin .face {
+  display: inline-flex;
+  box-sizing: content-box;
+  width: 18px;
+  height: 18px;
+  margin-left: -8px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  ...
+}
+
+#workskin .face:first-child { margin-left: 0; }</code></pre>
+
+<p>Little round pictures in a row that overlap, like the people who liked a post or the servers you share with someone. They go in a <code>faces</code> span, one <code>face</code> span each, holding a picture, initials or an emoji. Each app can change their size, corners and border colour.</p>
+
+<details>
+<summary>How it works: the overlap</summary>
+
+<p>The minus left margin pulls each face back over the one before it, and the border, in the colour of the box behind, draws the thin gap between them. The first face has no minus margin, so the row starts in the right place.</p>
 
 </details>
 
@@ -545,7 +599,7 @@
 
 <pre><code>/* PROFILE: Stan */
 #workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); }
-#workskin .wa .who.pfp-stan, #workskin .dc .who.pfp-stan { color: #d2782a; }
+#workskin .wa .who.pfp-stan, #workskin .dc .who.pfp-stan, #workskin .dc .chat-name.pfp-stan { color: #d2782a; }
 #workskin .name.pfp-stan::before { content: "Stan"; }
 #workskin .handle.pfp-stan::after { content: "PuckStan"; }
 #workskin .email.pfp-stan::after { content: "Puckstan@gmail.com"; }</code></pre>
@@ -554,7 +608,7 @@
 
 <ol>
   <li><strong>The picture.</strong> Any <code>pfp</code> span that also has <code>pfp-stan</code> gets this picture, in every app, so you only add the link once - however many times he turns up. Swap the link for your character's picture, ending in <code>.jpg</code>, <code>.png</code> or <code>.gif</code>. For a plain colour instead, use <code>background-color: #7d4fb0;</code>, like Yuna's. To put initials in the circle, add a line like <code>#workskin .pfp.pfp-stan::before { content: &quot;S&quot;; }</code>, like Holster's.</li>
-  <li><strong>The name colour.</strong> WhatsApp group names and Discord usernames are coloured, so this is Stan's colour in both. It does the same job as <code>colour1</code> to <code>colour10</code>, just for one character, so you don't need a colour class as well. Pick a colour you can read on white and on black, because readers will see it in both themes.</li>
+  <li><strong>The name colour.</strong> WhatsApp group names, Discord usernames and the name at the top of a Discord DM are coloured, so this is Stan's colour in all of them. It does the same job as <code>colour1</code> to <code>colour10</code>, just for one character, so you don't need a colour class as well. Pick a colour you can read on white and on black, because readers will see it in both themes.</li>
   <li><strong>The name.</strong> <code>&lt;span class=&quot;name pfp-stan&quot;&gt;&lt;/span&gt;</code> is an empty span, and <code>::before</code> with <code>content</code> fills it in with "Stan".</li>
   <li><strong>The handle.</strong> The same idea for <code>&lt;span class=&quot;handle pfp-stan&quot;&gt;&lt;/span&gt;</code>, but with <code>::after</code>. Leave the @ off - Twitter/X adds it for you (there's more on why in line 8 of Luca's, below).</li>
   <li><strong>The email address.</strong> The same again, for <code>&lt;span class=&quot;email pfp-stan&quot;&gt;&lt;/span&gt;</code>.</li>
@@ -614,13 +668,13 @@
 
 <p><strong>3. Name colour (every profile)</strong></p>
 
-<pre><code>#workskin .wa .who.pfp-luca, #workskin .dc .who.pfp-luca { color: #1f9e89; }</code></pre>
+<pre><code>#workskin .wa .who.pfp-luca, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }</code></pre>
 
-<p>WhatsApp group names and Discord usernames are coloured, so this sets Luca's colour in both. Pick one that you can read on white and on black, because readers will see it in both themes.</p>
+<p>WhatsApp group names, Discord usernames and the name at the top of a Discord DM are coloured, so this sets Luca's colour in all of them. Pick one that you can read on white and on black, because readers will see it in both themes.</p>
 
 <p><strong>4. A different name colour for one app</strong></p>
 
-<pre><code>#workskin .dc .who.pfp-luca { color: #e8734a; }</code></pre>
+<pre><code>#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #e8734a; }</code></pre>
 
 <p>Like line 2, a line for one app comes after the general line and wins there.</p>
 
