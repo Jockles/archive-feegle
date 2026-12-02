@@ -218,7 +218,7 @@ window.FB_EXAMPLES = [
   {
     label: "Classic Twitter: a 2012-15 timeline",
     cast: [{ name: "Stan", profile: "stan" }, { name: "Zim", profile: "zim" }, { name: "Luca", profile: "luca" }, { name: "Rose", profile: "rose" }],
-    chat: { type: "twfeed", era: "tw2012", pov: "Stan", twcNav: true },
+    chat: { type: "twfeed", era: "tw2012", pov: "Stan", twcNav: true, twcBird: true },
     msgs: [
       ["Stan", "Shane Hollander on the ice in practice today. The rookie looks fast #hockey", { time: "33m" }],
       ["Zim", "Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate", { time: "1h", label: "Retweeted by Holster" }],
@@ -342,7 +342,7 @@ window.FB_EXAMPLES = [
   {
     label: "Classic Instagram: a 2012-16 feed",
     cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife", handle: "hollanderswife" }] }, { name: "Shane", profile: "shane" }],
-    chat: { type: "igfeed", era: "igc12", pov: "Ilya", top: "new", myStory: false },
+    chat: { type: "igfeed", era: "igc12", pov: "Ilya", top: "new", myStory: false, igNav: true },
     msgs: [
       ["Shane", "first time making borscht. mom says it's wrong <<#homecooking>>", { time: "5h", under: "Montreal, Quebec", capName: "shanehollanderhockeyplayer",
         photos: [{ url: "https://picsum.photos/id/292/600/800.jpg", alt: "Chopped onion and other veg on a wooden board" }], likes: "48", likesLine: "count", cmCount: "2",
@@ -355,7 +355,7 @@ window.FB_EXAMPLES = [
   {
     label: "Classic Instagram: a 2016-20 feed",
     cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
-    chat: { type: "igfeed", era: "igc16", pov: "Ilya", top: "new", myStory: true, stories: "Rose\nShane" },
+    chat: { type: "igfeed", era: "igc16", pov: "Ilya", top: "new", myStory: true, stories: "Rose\nShane", igNav: true },
     msgs: [
       ["Rose", "night shoots. send snacks", { time: "2 hours ago", under: "Los Angeles, California", capName: "RoseLandry",
         photos: [{ desc: "A photo of a film set at night, with a ring of lights round an empty chair" }], likes: "9,804", likesLine: "count", cmCount: "210", comments: "shane.h: on their way" }],
