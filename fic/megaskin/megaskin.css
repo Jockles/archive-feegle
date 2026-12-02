@@ -6989,6 +6989,55 @@
 
 #workskin .tb .text > .tb-reblog:first-child { border-top: 0; }
 
+/* OLD-STYLE REBLOG CHAINS (before 2018), with grey bars down the side.
+   Each reblog is a name line, then that blog's post in a quoted box, then what they added.
+   Put a box inside a box for each reblog further back, as deep as you like.
+   <p class="said"><span class="fake-link">name</span>:</p>
+   <div class="quoted">
+     ...the post they reblogged...
+   </div>
+   <p>what they added</p> */
+#workskin .tb .text .said { margin: 0.6em 0 0.3em 0; }
+#workskin .tb .said .fake-link,
+#workskin .tb .said .handle { color: inherit; text-decoration: underline; font-weight: normal; }
+#workskin .tb .quoted {
+  display: block;
+  margin: 0.4em 0.9em 0.4em 0.9em;
+  border-left: 3px solid #e5e5e5;
+  line-height: 1.55;
+}
+/* inside a box, the text sits a little in from the bar */
+#workskin .tb .quoted p { padding: 0 0 0 0.9em; }
+#workskin .tb .quoted .quoted { margin-left: 0.9em; margin-right: 0; }
+
+/* the old-style bottom of a post: the "via" line, then notes and the date.
+   Use them in place of stats, or as well.
+   <p class="via"><span class="ic ic-reblog">&#8644;</span> name</p>
+   <p class="notes"><b>189,411 notes</b> Mar 16th, 2023</p> */
+#workskin .tb .via,
+#workskin .tb .notes {
+  margin: 0;
+  padding: 0 0.9em;
+  color: #a7a7a7;
+  font-size: 0.8em;
+}
+#workskin .tb .via { padding-top: 0.4em; }
+#workskin .tb .via .ic {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.4;
+}
+#workskin .tb .notes { padding-top: 1.1em; }
+#workskin .tb .notes b { margin-right: 0.9em; color: #999999; }
+/* whichever comes last gets the space at the bottom of the card */
+#workskin .tb > .via:last-child,
+#workskin .tb > .notes:last-child { padding-bottom: 0.9em; }
+
 /* the ask and answer boxes: <div class="tb-ask"> */
 #workskin .tb .tb-ask {
   display: block;
@@ -7453,6 +7502,14 @@
   background-position: center;
   background-size: 8px 8px;
 }
+
+/* old-style reblog chains, dark */
+#workskin .tb.theme-dark .quoted { border-left-color: #444444; }
+#workskin .tb.theme-dark .said .fake-link,
+#workskin .tb.theme-dark .said .handle { color: inherit; }
+#workskin .tb.theme-dark .via,
+#workskin .tb.theme-dark .notes,
+#workskin .tb.theme-dark .notes b { color: #8a8a8a; }
 
 /* Tumblr icons, dark */
 #workskin .tb.theme-dark .ic.ic-share-up { background-image: url(https://images.squidge.org/images/2026/11/15/share-up-white.png); }
