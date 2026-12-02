@@ -285,6 +285,12 @@
 #workskin .tb .quoted p { padding: 0 0 0 0.9em; }
 #workskin .tb .quoted .quoted { margin-left: 0.9em; margin-right: 0; }
 
+/* pictures and videos in a quoted box sit in from the bar like the text */
+#workskin .tb .quoted .photos { margin-left: 0.9em; }
+
+/* a real video in a Tumblr post fills the width, 16:9 unless it's a video tag with its own size */
+#workskin .tb .photo iframe { aspect-ratio: 16 / 9; }
+
 /* the old-style bottom of a post: the "via" line, then notes and the date.
    Use them in place of stats, or as well.
    <p class="via"><span class="ic ic-reblog">&#8644;</span> name</p>

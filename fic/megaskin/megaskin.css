@@ -148,6 +148,7 @@
    <p class="photos one video"><span class="photo"><img src="..." alt="..."></span></p>
    In a Twitter/X tweet the picture goes straight in the photos: <p class="photos video"><img src="..." alt="..."></p>
    In an Instagram post it goes straight in the photo: <p class="photo real video"><img src="..." alt="..."></p>
+   In a Tumblr post, add video to the photos box: <div class="photos video"><p class="tb-row"><span class="photo"><img src="..." alt="..."></span></p></div>
    Classic Twitter had no videos, so they're left out of it.
    A real video you can play: the video's own embed code (its iframe) or a video tag, in place of the photo span:
    <p class="photos one video"><iframe src="..."></iframe></p>
@@ -180,6 +181,8 @@
 #workskin .msg .photos video,
 #workskin .ig .photo iframe,
 #workskin .ig .photo video,
+#workskin .tb .photo iframe,
+#workskin .tb .photo video,
 #workskin .link-img iframe,
 #workskin .link-img video {
   display: block;
@@ -7009,6 +7012,12 @@
 /* inside a box, the text sits a little in from the bar */
 #workskin .tb .quoted p { padding: 0 0 0 0.9em; }
 #workskin .tb .quoted .quoted { margin-left: 0.9em; margin-right: 0; }
+
+/* pictures and videos in a quoted box sit in from the bar like the text */
+#workskin .tb .quoted .photos { margin-left: 0.9em; }
+
+/* a real video in a Tumblr post fills the width, 16:9 unless it's a video tag with its own size */
+#workskin .tb .photo iframe { aspect-ratio: 16 / 9; }
 
 /* the old-style bottom of a post: the "via" line, then notes and the date.
    Use them in place of stats, or as well.
