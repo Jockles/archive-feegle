@@ -230,7 +230,7 @@ Tutorial([
   });
 
   // the apps are read from the skin's own start lines, so new ones show up here by themselves
-  fetch("megaskin.css").then(function (r) { return r.text(); }).then(function (t) {
+  fetch("megaskin.css", { cache: "no-cache" }).then(function (r) { return r.text(); }).then(function (t) {
     SKIN = t;
     var re = /\/\* >>>>>>>>>> MODULE: (.+?) \(start\) >>>>>>>>>> \*\//g, m;
     while ((m = re.exec(SKIN))) {
