@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 7: WhatsApp CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=ce8d7d08" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=ca16b4b7" id="creator-style">
 </head>
 <body>
 <header>
@@ -493,16 +493,13 @@
 
 <h4 id="s7-4-6">7.4.6 Forwarded Label</h4>
 
-<pre><code>#workskin .wa .wa-fwd {
-  display: block;
-  font-size: 0.8em;
-  font-style: italic;
-  color: #667781;
-}
+<pre><code>#workskin .fwd { display: block; font-style: italic; }
 
-#workskin .wa .wa-fwd .ic { opacity: 0.6; }</code></pre>
+#workskin .wa .fwd { font-size: 0.8em; color: #667781; }
 
-<p>Small, grey and italic, with the forward arrow from the icon set made see-through so it matches the grey of the words.</p>
+#workskin .wa .fwd .ic { opacity: 0.6; }</code></pre>
+
+<p>The <code>fwd</code> line is shared: the core makes it a line of its own, in italics, and each app gives it a size and colour. Here it's small and grey, with the forward arrow from the icon set made see-through so it matches the grey of the words.</p>
 
 <h3 id="s7-5">7.5 Contacts and Calls</h3>
 
@@ -554,14 +551,13 @@
 
 <h4 id="s7-5-2">7.5.2 Calls</h4>
 
-<pre><code>#workskin .wa .msg.call {
+<pre><code>#workskin .wa .msg:has(&gt; .call) {
   position: relative;
   min-width: 13em;
   padding: 0.25em;
 }
 
-/* the call sits in a slightly darker box inside the bubble */
-#workskin .wa .wa-call {
+#workskin .wa .call {
   display: block;
   overflow: hidden;
   padding: 0.4em 3.4em 0.4em 0.4em;
@@ -570,45 +566,37 @@
   line-height: 1.3;
 }
 
-#workskin .wa .wa-call .wa-call-ic {
+#workskin .wa .call &gt; .ic {
+  display: block;
   float: left;
   width: 2.6em;
   height: 2.6em;
   margin: 0 0.65em 0 0;
   border-radius: 50%;
   background-color: rgba(0, 0, 0, 0.06);
-  line-height: 2.6em;
-  text-align: center;
+  background-size: 1.8em;
+  vertical-align: baseline;
 }
 
-#workskin .wa .wa-call b {
-  display: block;
-  overflow: hidden;
-  padding-top: 0.15em;
-}
+#workskin .wa .call &gt; p { overflow: hidden; margin: 0; padding: 0; }
 
-#workskin .wa .wa-call .wa-call-length {
-  display: block;
-  overflow: hidden;
-  font-size: 0.9em;
-  color: #667781;
-}
+#workskin .wa .call b { display: block; padding-top: 0.15em; }
 
-#workskin .wa .msg.call .time {
+#workskin .wa .call .length { font-size: 0.9em; color: #667781; }
+
+#workskin .wa .msg:has(&gt; .call) .time {
   position: absolute;
   right: 0.85em;
   bottom: 0.75em;
   margin: 0;
-}
-
-#workskin .wa .wa-call .ic { display: block; float: left; width: 2.6em; height: 2.6em; vertical-align: baseline; background-size: 1.8em; }</code></pre>
+}</code></pre>
 
 <p>A call bubble is a normal bubble with a little padding, and the call itself sits in a slightly darker box inside it, with room kept on its right for the time.</p>
 
 <details>
 <summary>How it works: the round box, the words and the time</summary>
 
-<p>The round box floats left, and the words beside it have <code>overflow: hidden</code>, which keeps them lined up beside the box even if they run onto a second line. The time is pinned to the bottom right with <code>position: absolute</code>, so it sits beside the length instead of on a line of its own - the bubble has <code>position: relative</code> so the time knows which box to pin itself to. The last line is from the Icons section: the icon picture is a little smaller than its box, so it sits in the middle of the circle.</p>
+<p>The round box floats left, and the words beside it have <code>overflow: hidden</code>, which keeps them lined up beside the box even if they run onto a second line. The time is pinned to the bottom right with <code>position: absolute</code>, so it sits beside the length instead of on a line of its own - the bubble has <code>position: relative</code> so the time knows which box to pin itself to. The icon is the <code>ic</code> paragraph itself: its picture is set a little smaller than the round box, so it sits in the middle of the circle.</p>
 
 </details>
 
@@ -873,9 +861,9 @@
   <li><strong>Message bar:</strong> <code>footer</code>, <code>msgbar</code>, <code>wa-placeholder</code>, <code>mic</code>.</li>
   <li><strong>Link cards:</strong> <code>share</code>, and everything starting <code>link-card</code>.</li>
   <li><strong>Photos:</strong> <code>gallery</code>, <code>photos</code>, <code>photo</code>, <code>img-desc</code>.</li>
-  <li><strong>Calls:</strong> <code>call</code>, and everything starting <code>wa-call</code>, including the <code>ic-wa-call</code> and <code>ic-wa-video</code> icons.</li>
+  <li><strong>Calls:</strong> <code>call</code>, <code>length</code>, and the <code>ic-wa-call</code> and <code>ic-wa-video</code> icons.</li>
   <li><strong>Contact cards:</strong> <code>contact</code>, <code>wa-contact</code> and <code>wa-contact-btn</code>.</li>
-  <li><strong>Forwarded label:</strong> <code>wa-fwd</code> and <code>ic-forward</code>.</li>
+  <li><strong>Forwarded label:</strong> <code>fwd</code> and <code>ic-forward</code>.</li>
   <li><strong>Wallpapers:</strong> any <code>bg-</code> line you don't use.</li>
 </ul>
 

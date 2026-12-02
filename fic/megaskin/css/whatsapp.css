@@ -335,7 +335,7 @@
   height: auto;
 }
 
-/* an embedded video player in place of the picture: <div class="link-img video"><iframe src="..."></iframe></div> */
+/* a video in a link card: add video to the link-img, then a picture in it for a still with a play button, or the video's iframe for a real one (see VIDEOS in the Core part) */
 #workskin .wa .link-img.video {
   max-height: none;
 }
@@ -410,15 +410,23 @@
   padding: 0.3em 0.35em 0 0.35em;
 }
 
-/* ---- CALLS: a voice or video call, in a bubble of its own ---- */
-#workskin .wa .msg.call {
+/* ---- CALLS: a voice or video call, in a bubble of its own. It's the same call box as Discord, one part per line:
+   <div class="msg out tail">
+     <div class="call">
+       <p class="ic ic-wa-call-out">&#128222;</p>
+       <p><b>Voice call</b></p>
+       <p class="length">44 secs</p>
+     </div>
+     <p class="time">09:47</p>
+   </div> */
+#workskin .wa .msg:has(> .call) {
   position: relative;
   min-width: 13em;
   padding: 0.25em;
 }
 
 /* the call sits in a slightly darker box inside the bubble */
-#workskin .wa .wa-call {
+#workskin .wa .call {
   display: block;
   overflow: hidden;
   padding: 0.4em 3.4em 0.4em 0.4em;
@@ -427,33 +435,28 @@
   line-height: 1.3;
 }
 
-#workskin .wa .wa-call .wa-call-ic {
+/* the icon in a round box on the left */
+#workskin .wa .call > .ic {
+  display: block;
   float: left;
   width: 2.6em;
   height: 2.6em;
   margin: 0 0.65em 0 0;
   border-radius: 50%;
   background-color: rgba(0, 0, 0, 0.06);
-  line-height: 2.6em;
-  text-align: center;
+  background-size: 1.8em;
+  vertical-align: baseline;
 }
 
 /* overflow: hidden keeps the words beside the icon, even when they run onto two lines */
-#workskin .wa .wa-call b {
-  display: block;
-  overflow: hidden;
-  padding-top: 0.15em;
-}
+#workskin .wa .call > p { overflow: hidden; margin: 0; padding: 0; }
 
-#workskin .wa .wa-call .wa-call-length {
-  display: block;
-  overflow: hidden;
-  font-size: 0.9em;
-  color: #667781;
-}
+#workskin .wa .call b { display: block; padding-top: 0.15em; }
+
+#workskin .wa .call .length { font-size: 0.9em; color: #667781; }
 
 /* the time sits beside the length instead of on a line of its own */
-#workskin .wa .msg.call .time {
+#workskin .wa .msg:has(> .call) .time {
   position: absolute;
   right: 0.85em;
   bottom: 0.75em;
@@ -497,14 +500,9 @@
   text-align: center;
 }
 
-/* ---- FORWARDED: the small grey label at the top of a forwarded message ----
-   <p class="wa-fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>, first in the bubble */
-#workskin .wa .wa-fwd {
-  display: block;
-  font-size: 0.8em;
-  font-style: italic;
-  color: #667781;
-}
+/* ---- FORWARDED: the small grey label at the top of a forwarded message (the shared fwd line)
+   <p class="fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>, first in the bubble */
+#workskin .wa .fwd { font-size: 0.8em; color: #667781; }
 
 /* ---------- WhatsApp: Links ---------- */
 
@@ -558,12 +556,12 @@
 
 #workskin .wa.theme-dark .fake-link, #workskin .wa.theme-dark a:not(.tl) { color: #53bdeb; }
 
-#workskin .wa.theme-dark .wa-call { background: rgba(0, 0, 0, 0.18); }
+#workskin .wa.theme-dark .call { background: rgba(0, 0, 0, 0.18); }
 
-#workskin .wa.theme-dark .wa-call .wa-call-ic { background-color: rgba(255, 255, 255, 0.08); }
+#workskin .wa.theme-dark .call > .ic { background-color: rgba(255, 255, 255, 0.08); }
 
-#workskin .wa.theme-dark .wa-call .wa-call-length,
-#workskin .wa.theme-dark .wa-fwd { color: #8696a0; }
+#workskin .wa.theme-dark .call .length,
+#workskin .wa.theme-dark .fwd { color: #8696a0; }
 
 #workskin .wa.theme-dark .wa-contact,
 #workskin .wa.theme-dark .wa-contact-btn { color: #21c063; }
@@ -695,7 +693,6 @@
 #workskin .wa .ic.ic-wa-send { background-image: url(https://images.squidge.org/images/2026/11/15/whatsapp-send.png); }
 
 /* the call icons sit in their round box, a little smaller than it. They're grey (or red for a missed call) in every theme */
-#workskin .wa .wa-call .ic { display: block; float: left; width: 2.6em; height: 2.6em; vertical-align: baseline; background-size: 1.8em; }
 #workskin .wa .ic.ic-wa-call-out { background-image: url(https://images.squidge.org/images/2026/11/20/wa-call-out-grey.png); }
 #workskin .wa .ic.ic-wa-call-in { background-image: url(https://images.squidge.org/images/2026/11/20/wa-call-in-grey.png); }
 #workskin .wa .ic.ic-wa-call-missed { background-image: url(https://images.squidge.org/images/2026/11/20/wa-call-missed-red.png); }
@@ -704,7 +701,7 @@
 #workskin .wa .ic.ic-wa-video-missed { background-image: url(https://images.squidge.org/images/2026/11/20/wa-video-missed-red.png); }
 
 /* the Forwarded arrow is the same grey as its words */
-#workskin .wa .wa-fwd .ic { opacity: 0.6; }
+#workskin .wa .fwd .ic { opacity: 0.6; }
 #workskin .wa .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }
 
 /* WhatsApp icons, dark */
