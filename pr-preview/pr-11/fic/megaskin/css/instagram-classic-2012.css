@@ -12,16 +12,11 @@
 
 /* the blue bar: the logo in the middle and the inbox on the right */
 /* the top bar stays at the top of the screen while the posts scroll under it */
-#workskin .ig-feed.igc12 .header,
-#workskin .ig-feed.igc16 .header {
+#workskin .ig-feed.igc12 .header {
   position: sticky;
   top: 0;
   z-index: 3;
 }
-
-#workskin .ig-feed.igc16 .header { background: #ffffff; }
-
-#workskin .ig-feed.igc16.theme-dark .header { background: #000000; }
 
 #workskin .ig-feed.igc12 .header {
   min-height: 2.4em;

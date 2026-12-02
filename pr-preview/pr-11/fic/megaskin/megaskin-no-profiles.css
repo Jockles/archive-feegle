@@ -6189,16 +6189,11 @@
 
 /* the blue bar: the logo in the middle and the inbox on the right */
 /* the top bar stays at the top of the screen while the posts scroll under it */
-#workskin .ig-feed.igc12 .header,
-#workskin .ig-feed.igc16 .header {
+#workskin .ig-feed.igc12 .header {
   position: sticky;
   top: 0;
   z-index: 3;
 }
-
-#workskin .ig-feed.igc16 .header { background: #ffffff; }
-
-#workskin .ig-feed.igc16.theme-dark .header { background: #000000; }
 
 #workskin .ig-feed.igc12 .header {
   min-height: 2.4em;
@@ -6443,14 +6438,22 @@
 
 /* ---------- MODULE: CLASSIC INSTAGRAM 2016-20   (classes: igc16, needs the Instagram module) ---------- */
 
-/* Instagram from mid-2016 to 2020: white, with the paper plane in the top bar, no counts beside the buttons, the time in small capitals and the white row of buttons along the bottom.
+/* Instagram from mid-2016 to 2020: white, with the inbox in the top bar, no counts beside the buttons, the time in small capitals and the white row of buttons along the bottom.
    It's a switch on the normal Instagram code, so keep the Instagram module in your skin too. Add igc16 beside ig on each post, and beside ig-feed on the feed:
    <div class="ig-feed igc16 app"> ... <div class="mob ig igc16 post"> ... </div>
    Only what the app had then shows: no reposts. */
 
 /* ---- the feed ---- */
-/* the white bar with a thin line under it: the logo in the middle and the paper plane for messages on the right (the + is kept, unseen, so the logo stays in the middle) */
-#workskin .ig-feed.igc16 .header { padding: 0.45em 0.8em; border-bottom: 1px solid #dbdbdb; }
+/* the white bar with a thin line under it: the logo in the middle and the inbox for messages on the right (the + is kept, unseen, so the logo stays in the middle).
+   It stays at the top of the screen while the posts scroll under it. */
+#workskin .ig-feed.igc16 .header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 0.45em 0.8em;
+  border-bottom: 1px solid #dbdbdb;
+  background: #ffffff;
+}
 
 #workskin .ig-feed.igc16 .add { width: 1.6em; visibility: hidden; font-size: 1em; }
 
@@ -6542,6 +6545,7 @@
 #workskin .ig-feed.igc16.theme-dark .header,
 #workskin .ig-feed.igc16.theme-dark .nav { border-color: #262626; }
 
+#workskin .ig-feed.igc16.theme-dark .header,
 #workskin .ig-feed.igc16.theme-dark .nav { background: #000000; }
 
 #workskin .ig-feed.igc16.theme-dark .header .icon { background-image: url(https://images.squidge.org/images/2026/12/02/ig12-inbox-white.png); }
