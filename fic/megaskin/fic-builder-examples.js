@@ -29,8 +29,8 @@
 //          postImg, postAlt, postLand, postDesc, postMore (more pictures for a carousel: url, alt, desc, land), postCap,
 //          and link cards (link: url, title, img, alt, imgdesc; linkInfo and linkShare for the buttons). The chat can set tick, headPic,
 //          faces (cast names for the header pictures), app (the app screen) and bar.
-//          Discord chats ("dc") can set chan ("hashtag", "locked", "dm" for a DM with their picture, "at-symbol" for one with an @,
-//          "none", or "dm-none"), dmWith (a cast name), title, sub (the channel's description), nameColour, dcEmojis (the server's own emojis, one per line: ":name: link", or "name link" for alt text without colons, or "name link alt text"; type :name: in a message or reaction), dcBack and dcBadge (a back arrow and its count), dcHeadBtns and dcFootBtns
+//          Discord channels ("dc") can set chan ("hashtag", "locked" or "none"); Discord DMs ("dcdm") can set chan ("dm" for their picture,
+//          "at-symbol" for an @, "group", "group-none" or "dm-none"). Both can set dmWith (a cast name), title, sub (the channel's description), nameColour, dcEmojis (the server's own emojis, one per line: ":name: link", or "name link" for alt text without colons, or "name link alt text"; type :name: in a message or reaction), dcBack and dcBadge (a back arrow and its count), dcHeadBtns and dcFootBtns
 //          (the buttons in the header and by the message box), dcStatus ("online", "idle" or "dnd"), dcStart with
 //          startHandle, startServers, startFaces (emojis; or startFaceList, { emoji } or { pic, alt } each) and startBtnList ({ text, colour: "", "blue" or "red" }; or startBtns, typed with commas) (the start of a DM) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
 //          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt; for a video, thumb, caption, dcVideo and bottom), dcVideo (the picture is a video's), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited (with editedFrom, what it said before), jumbo (a big emoji) and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
@@ -439,7 +439,7 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Discord: a server channel",
+    label: "Discord channel: a server channel",
     cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "jackiepike", colour: "8", pic: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Profile picture of jackiepike, a hockey goal" },
       { name: "RideBot", colour: "7", showInitials: false }, { name: "Ilya", profile: "ilya" }, { name: "Luca", profile: "luca" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
     chat: { type: "dc", title: "thanksgiving-rides", sub: "who's driving who to the cottage", dcEmojis: "pleading " + PLEADING, typers: ["Luca", "haydenpike"] },
@@ -483,9 +483,9 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Discord: a DM",
+    label: "Discord DM: a one-to-one DM",
     cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }],
-    chat: { type: "dc", chan: "dm", dcStatus: "idle", dcEmojis: "rainbowcheer https://images.squidge.org/images/2026/12/01/RainbowCheer.gif Rainbow Cheer", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya",
+    chat: { type: "dcdm", chan: "dm", dcStatus: "idle", dcEmojis: "rainbowcheer https://images.squidge.org/images/2026/12/01/RainbowCheer.gif Rainbow Cheer", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya",
       dcStart: true, startServers: "2 Mutual Servers",
       startFaceList: [{ pic: PUCKPRIDE, alt: "Server picture: rainbow crossed hockey sticks" }, { pic: PUCK, alt: "Server picture: a hockey puck" }],
       startBtnList: [{ text: "Add Friend", colour: "blue" }, { text: "Block", colour: "" }, { text: "Report Spam", colour: "red" }] },
@@ -507,9 +507,9 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Discord: a group DM",
+    label: "Discord DM: a group DM",
     cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }],
-    chat: { type: "dc", chan: "group", title: "Ilya's Car of Doom", groupPics: ["Rose", "haydenpike"], online: "1 Online", dcBack: true, dcBadge: "4",
+    chat: { type: "dcdm", chan: "group", title: "Ilya's Car of Doom", groupPics: ["Rose", "haydenpike"], online: "1 Online", dcBack: true, dcBadge: "4",
       dcHeadBtns: true, headSet: "phone search", dcCall: "in", dcFootBtns: true, dcStart: true, pov: "Ilya", callBar: true,
       profDot: "online", profText: "🚗 driving everyone to thanksgiving", callWith: "haydenpike" },
     msgs: [
