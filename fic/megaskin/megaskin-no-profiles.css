@@ -6205,9 +6205,6 @@
 #workskin .ig-feed.igc12 .badge,
 #workskin .ig-feed.igc12 .ig-stories { display: none; }
 
-/* no stories row in the classic looks */
-#workskin .ig-feed.igc16 .ig-stories { display: none; }
-
 #workskin .ig-feed.igc12 .logo {
   height: 2.1em;
   margin-left: 1.6em;
