@@ -1372,6 +1372,31 @@
 
 <p>Every picture needs alt text too - a short description for screen readers, which goes in <code>alt</code>. It's all explained in Alt Text, in the Accessibility section above, along with Video Descriptions for videos. Every example with a picture already has its alt text, so you can just swap in your own link and description.</p>
 
+<h4 id="videos">Videos</h4>
+
+<p>A video in a chat can be done two ways: a still with a play button, which is quick, or the real video, which takes a bit more effort. Both go in a message the same way as a photo, in a <code>photos one</code> box with <code>video</code> added to it.</p>
+
+<p>For the still, put a picture from the video in a <code>photo</code> span, and the play button goes over it. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is:</p>
+
+<pre><code>&lt;div class="msg in gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;span class="photo"&gt;&lt;img src="..." alt="Video: what's in the video"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>For the real video, put the video's embed code (its <code>&lt;iframe&gt;</code>) in place of the <code>photo</code> span. Most video sites give you the code under Share, then Embed. Keep the whole <code>src</code> link, including everything after the <code>?</code>. A <code>&lt;video&gt;</code> tag works too, if the video file is hosted somewhere. The player has its own play button, so the skin doesn't add one. Add a video description after it (see Video Descriptions, above):</p>
+
+<pre><code>&lt;div class="msg in gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;
+  &lt;/p&gt;
+  &lt;p class="video-desc"&gt;[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>A link card can hold a video too, either way. Add <code>video</code> to its <code>link-img</code>, and put the picture or the embed code inside.</p>
+
 <h4>Pictures in Boxes and Circles</h4>
 
 <p>Some pictures are cropped to fit a box or a circle: the photo galleries in WhatsApp and Twitter/X, and profile pictures everywhere. AO3 can't crop pictures automatically, so the skin needs extra guidance if you're using a landscape picture:</p>

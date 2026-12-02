@@ -83,7 +83,8 @@
     <ul>
       <li><a href="#s6-5-1">6.5.1 Photos and Captions</a></li>
       <li><a href="#s6-5-2">6.5.2 Photo Galleries</a></li>
-      <li><a href="#s6-5-3">6.5.3 Shared Links</a></li>
+      <li><a href="#videos">6.5.3 Videos</a></li>
+      <li><a href="#s6-5-4">6.5.4 Shared Links</a></li>
     </ul>
   </li>
   <li><a href="#s6-6">6.6 Characters</a>
@@ -161,6 +162,13 @@
         <span class="length">0:47</span>
       </p>
       <p class="time">14:08</p>
+    </div>
+    <div class="msg in tail gallery">
+      <p class="hide"><em>Lily:</em></p>
+      <p class="photos one video">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Video: a black and white cat holding out a paw daintily, on a beige and green cat tree"></span>
+      </p>
+      <p class="time">14:09</p>
     </div>
     <div class="msg in share">
       <p class="hide"><em>Lily:</em></p>
@@ -300,6 +308,13 @@
         &lt;span class="length"&gt;0:47&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="time"&gt;14:08&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg in tail gallery"&gt;
+      &lt;p class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt;&lt;/p&gt;
+      &lt;p class="photos one video"&gt;
+        &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Video: a black and white cat holding out a paw daintily, on a beige and green cat tree"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="time"&gt;14:09&lt;/p&gt;
     &lt;/div&gt;
     &lt;div class="msg in share"&gt;
       &lt;p class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt;&lt;/p&gt;
@@ -1715,7 +1730,7 @@
 
 <h4 id="s6-4-2">6.4.2 Calls</h4>
 
-<p>A call shows up in the chat as a bubble of its own, with a round icon, what kind of call it was, and how long it lasted. Put a <code>call</code> box in the message, the same one Discord uses, with one line for each part:</p>
+<p>A call shows up in the chat as a bubble of its own, with a round icon, what kind of call it was, and how long it lasted. Put a <code>call</code> box in the message, with one line for each part:</p>
 
 <div class="mob wa">
   <div class="mob-body">
@@ -1739,7 +1754,7 @@
   &lt;p class="time"&gt;09:47&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The icon goes first, then the kind of call in <code>&lt;b&gt;</code>, then the length in <code>length</code>. The time sits beside the length on its own. The arrow on the icon shows who rang who: <code>ic-wa-call-out</code> for a call the pov character made, and <code>ic-wa-call-in</code> for one they picked up.</p>
+<p>The icon goes first, then the kind of call in <code>&lt;b&gt;</code>, then the length in <code>length</code>. The time sits beside the length on its own. The arrow on the icon shows who rang who: <code>ic-wa-call-out</code> for a call your point-of-view character made, and <code>ic-wa-call-in</code> for one they picked up.</p>
 
 <details>
 <summary>Options: video calls and missed calls</summary>
@@ -1888,7 +1903,7 @@
   &lt;p class="time"&gt;14:22 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Each photo is cropped to fit its space without getting squashed. In the four-photo layout, and for the two small photos in the three-photo layout, add <code>class=&quot;landscape&quot;</code> to the picture tag of any photo that's wider than it is tall (see <a href="core.html#s2-6-2">Pictures in Boxes and Circles</a>). WhatsApp only has these layouts, so if you want more than four photos, send a second gallery.</p>
+<p>Each photo is cropped to fit its space without getting squashed. In the four-photo layout, and for the two small photos in the three-photo layout, add <code>class=&quot;landscape&quot;</code> to the picture tag of any photo that's wider than it is tall (see <a href="core.html#s2-6-3">Pictures in Boxes and Circles</a>). WhatsApp only has these layouts, so if you want more than four photos, send a second gallery.</p>
 
 <details>
 <summary>Options: three photos</summary>
@@ -2009,7 +2024,48 @@
 
 </details>
 
-<h4 id="s6-5-3">6.5.3 Shared Links</h4>
+<h4 id="videos"><span id="s6-5-3"></span>6.5.3 Videos</h4>
+
+<p>A video can be done two ways: a still with a play button, which is quick, or the real video, which takes a bit more effort. For the still, put a picture from the video in a <code>photos one</code> box, the same as a photo, and add <code>video</code> to it, which puts the play button in the middle. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is:</p>
+
+<div class="mob wa">
+  <div class="mob-body">
+    <div class="msg in tail gallery">
+      <p class="hide"><em>Lily:</em></p>
+      <p class="photos one video">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Video: a black and white cat holding out a paw daintily, on a beige and green cat tree"></span>
+      </p>
+      <p class="time">14:09</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg in tail gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Video: a black and white cat holding out a paw daintily, on a beige and green cat tree"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="time"&gt;14:09&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: the real video</summary>
+
+<p>For a video that really plays, put the video's embed code (its <code>&lt;iframe&gt;</code>) in the <code>photos one video</code> box, in place of the <code>photo</code> span. Most video sites give you the code under Share, then Embed. Keep the whole <code>src</code> link, including everything after the <code>?</code>. A <code>&lt;video&gt;</code> tag works too, if the video file is hosted somewhere. The player has its own play button, so the skin doesn't add one:</p>
+
+<pre><code>&lt;div class="msg in tail gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;
+  &lt;/p&gt;
+  &lt;p class="time"&gt;14:09&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Add a <code>video-desc</code> paragraph after the iframe to describe it for screen readers (see <a href="core.html#s2-2-5">Video Descriptions</a>).</p>
+
+</details>
+
+<h4 id="s6-5-4">6.5.4 Shared Links</h4>
 
 <p>To show a link the way WhatsApp previews it, add <code>share</code> to the message and put a <code>link-card</code> inside it, above the time. The card holds a picture (<code>link-img</code>), the title (<code>link-title</code>), an optional short description (<code>link-desc</code>) and the web address (<code>link-url</code>), which gets a little link symbol in front of it automatically. The <code>hide</code> paragraph at the start holds the hidden label, as there's no message text to put it in. Don't forget the alt text on the picture:</p>
 
@@ -2042,7 +2098,11 @@
 <details>
 <summary>Options: a video in the card</summary>
 
-<p>To share a video link with the video actually playing in the card, put the embed code from the video site in the picture box, and add <code>video</code> to it. Keep the whole <code>src</code> link, including everything after the <code>?</code>:</p>
+<p>A video link can have a video in the card, done either of the two ways (see <a href="#videos">Videos</a>). For a still with a play button, add <code>video</code> to the picture box and keep the picture in it:</p>
+
+<pre><code>&lt;p class="link-img video"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: a blurred photo of a hockey game"&gt;&lt;/p&gt;</code></pre>
+
+<p>For the real video, put the embed code from the video site in the picture box instead, like Lily's. Keep the whole <code>src</code> link, including everything after the <code>?</code>:</p>
 
 <div class="mob wa">
   <div class="mob-body">
