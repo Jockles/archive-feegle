@@ -1962,7 +1962,7 @@
     "blocks.N.groupPics:dc": "The group's picture at the top: one person's, or two overlapping. Pick them from the cast.",
     "blocks.N.startText:dc": "The line under the group's name at the very start of the group.",
     "blocks.N.startOpts:dc": "The big buttons under the welcome line, like 'Add Members' or 'Invite Link', each with its icon and an optional grey line under it.",
-    "blocks.N.pov:dc": "Whose screen we're looking at. Their name is the one a gold @mention lights up, and the DM is with someone else.",
+    "blocks.N.pov:dc": "Whose screen we're looking at. Their messages are marked in the builder, a gold @mention lights up for them, and in a DM the chat is with someone else.",
     "blocks.N.dmWith:dc": "Who the DM is with: their picture and name go at the top. Leave it on 'The other person in the chat' to use whoever isn't the point-of-view character.",
     "blocks.N.startHandle:dc": "The username under their name at the start of the DM. Leave it empty to use the one from their profile.",
     "blocks.N.startServers:dc": "The line about the servers you're both in, like '3 Mutual Servers'. Leave it empty for none.",
@@ -2176,7 +2176,7 @@
 
   function msgRow(b, bi, m, mi) {
     var P = "blocks." + bi + ".msgs." + mi, wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm", dc = isDc(b), h = [];
-    var side = noteRow(m) ? " sys" : m.from === b.pov && !dc ? " out" : "";
+    var side = noteRow(m) ? " sys" : m.from === b.pov ? " out" : "";
     h.push('<li class="fb-msg' + side + '">');
     h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, help: noteRow(m) ? m.from : "", options: speakerOptions(b) }));
     if (m.from === "typing" || m.from === "dcjoin") { typer(b, m); h.push(field(P + ".by", "", { type: "select", re: true, options: S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov && !dc ? " (phone owner)" : "")]; }) })); }
@@ -2810,6 +2810,7 @@
     if (head || b.chan === "group-none") h.push("<div>" + field(P + ".title", grpDm ? "Group name" : dm ? "Name at the top" : "Channel name", { ph: grpDm ? "Ilya's Car of Doom" : dm ? "The other person's username" : "general" }) + "</div>");
     h.push("</div>");
     if (head && !dm && !grpDm) h.push(field(P + ".sub", "What the channel is for", { ph: "for general conversation (keep it clean!)" }));
+    if (!dm) h.push(field(P + ".pov", "Whose screen is it?", { type: "select", re: true, options: castOptions() }));
     if (dm) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose screen is it?", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
       field(P + ".dmWith", "Who is the DM with?", { type: "select", re: true, options: [["", "The other person in the chat"]].concat(castOptions()) }) + "</div></div>");
     h.push('<div class="fb-grid">');
