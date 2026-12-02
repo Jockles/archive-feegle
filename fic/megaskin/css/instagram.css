@@ -930,7 +930,9 @@
 
 /* in and out only set the side here, not a bubble */
 #workskin .igdm .reply.in,
-#workskin .igdm .reply.out { background: none; color: #737373; }
+#workskin .igdm .reply.out,
+#workskin .igdm .edited.in,
+#workskin .igdm .edited.out { background: none; color: #737373; }
 
 #workskin .igdm .quote {
   display: table;
@@ -1603,7 +1605,9 @@
 #workskin .igdm.theme-dark .msgbar.typed { color: #f5f5f5; }
 #workskin .igdm.theme-dark .reacts { background: #262626; color: #f5f5f5; border-color: #0c1014; }
 #workskin .igdm.theme-dark .reply.in,
-  #workskin .igdm.theme-dark .reply.out { background: none; color: #a8a8a8; }
+  #workskin .igdm.theme-dark .reply.out,
+  #workskin .igdm.theme-dark .edited.in,
+  #workskin .igdm.theme-dark .edited.out { background: none; color: #a8a8a8; }
 #workskin .igdm.theme-dark .quote { background: #1c1c1c; color: #8e8e8e; }
 #workskin .igdm.theme-dark .quote.me { background: #3b2a66; color: #c9b5f2; }
 #workskin .igdm.theme-dark .quote::before { background: #363636; }

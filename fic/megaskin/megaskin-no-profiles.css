@@ -797,7 +797,10 @@
   opacity: 0.65;
 }
 
-/* Edited */
+/* Edited: a small grey "Edited" line by the message. in or out puts it on that side.
+   For the old words as a hidden easter egg, wrap the message's words in an egg translation, like Discord:
+   <p class="edited out">Edited</p>
+   <p class="msg out"><a class="tl egg" href="#t1"><span class="orig">the new words</span><span class="tltn"><span class="hide"> (</span>the old words<span class="hide">)</span></span></a></p> */
 #workskin .wa .edited,
 #workskin .igdm .edited,
 #workskin .twdm .edited {
@@ -3061,7 +3064,9 @@
   color: #536471;
 }
 
-#workskin .twdm .reply.in { background: transparent; color: #536471; }
+#workskin .twdm .reply.in,
+#workskin .twdm .edited.in,
+#workskin .twdm .edited.out { background: transparent; color: #536471; }
 
 #workskin .twdm .reply.out { background: transparent; color: #536471; text-align: right; }
 
@@ -3384,7 +3389,9 @@
 
 #workskin .twdm.theme-dark .in { background: #202327; color: #e7e9ea; }
 
-#workskin .twdm.theme-dark .reply.in { background: transparent; color: #71767b; }
+#workskin .twdm.theme-dark .reply.in,
+#workskin .twdm.theme-dark .edited.in,
+#workskin .twdm.theme-dark .edited.out { background: transparent; color: #71767b; }
 
 #workskin .twdm.theme-dark p.quote { background: transparent; color: #71767b; border-color: #2f3336; }
 
@@ -5225,7 +5232,9 @@
 
 /* in and out only set the side here, not a bubble */
 #workskin .igdm .reply.in,
-#workskin .igdm .reply.out { background: none; color: #737373; }
+#workskin .igdm .reply.out,
+#workskin .igdm .edited.in,
+#workskin .igdm .edited.out { background: none; color: #737373; }
 
 #workskin .igdm .quote {
   display: table;
@@ -5898,7 +5907,9 @@
 #workskin .igdm.theme-dark .msgbar.typed { color: #f5f5f5; }
 #workskin .igdm.theme-dark .reacts { background: #262626; color: #f5f5f5; border-color: #0c1014; }
 #workskin .igdm.theme-dark .reply.in,
-  #workskin .igdm.theme-dark .reply.out { background: none; color: #a8a8a8; }
+  #workskin .igdm.theme-dark .reply.out,
+  #workskin .igdm.theme-dark .edited.in,
+  #workskin .igdm.theme-dark .edited.out { background: none; color: #a8a8a8; }
 #workskin .igdm.theme-dark .quote { background: #1c1c1c; color: #8e8e8e; }
 #workskin .igdm.theme-dark .quote.me { background: #3b2a66; color: #c9b5f2; }
 #workskin .igdm.theme-dark .quote::before { background: #363636; }

@@ -959,7 +959,9 @@
   color: #536471;
 }
 
-#workskin .twdm .reply.in { background: transparent; color: #536471; }
+#workskin .twdm .reply.in,
+#workskin .twdm .edited.in,
+#workskin .twdm .edited.out { background: transparent; color: #536471; }
 
 #workskin .twdm .reply.out { background: transparent; color: #536471; text-align: right; }
 
@@ -1282,7 +1284,9 @@
 
 #workskin .twdm.theme-dark .in { background: #202327; color: #e7e9ea; }
 
-#workskin .twdm.theme-dark .reply.in { background: transparent; color: #71767b; }
+#workskin .twdm.theme-dark .reply.in,
+#workskin .twdm.theme-dark .edited.in,
+#workskin .twdm.theme-dark .edited.out { background: transparent; color: #71767b; }
 
 #workskin .twdm.theme-dark p.quote { background: transparent; color: #71767b; border-color: #2f3336; }
 
