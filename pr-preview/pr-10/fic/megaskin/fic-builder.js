@@ -1170,6 +1170,7 @@
   function igcTabs(b) {
     var tabs = IGC_TABS[igEra(b)].slice();
     if (igEra(b) === "igc16" && b.igAdd) tabs[2] = ["add", 43, "New post"];
+    if (igEra(b) === "igc12" && b.igSearch) tabs[1] = ["search", 128269, "Search"];
     return tabs;
   }
   function igcNav(b) {
@@ -2847,7 +2848,7 @@
         if (era) {
           h.push('<div class="fb-grid"><div>' + field(P + ".igNav", "Buttons along the bottom", { type: "check", re: true }) + "</div>" +
             (b.igNav ? "<div>" + field(P + ".igTab", "Page you're on", { type: "select", options: igcTabs(b).map(function (x, k) { return [String(k), x[2]]; }) }) + "</div>" +
-              (era === "igc16" ? "<div>" + field(P + ".igAdd", "+ in place of the camera", { type: "check" }) + "</div>" : "") : "") + "</div>");
+              (era === "igc16" ? "<div>" + field(P + ".igAdd", "+ in place of the camera", { type: "check" }) + "</div>" : "<div>" + field(P + ".igSearch", "Search in place of Explore (2015)", { type: "check", re: true }) + "</div>") : "") + "</div>");
         }
         if (era !== "igc12") {
           h.push(field(P + ".myStory", "Their own story first", { type: "check" }));
@@ -4438,7 +4439,7 @@
     b.igNav = false;
     if (ks.length === 2 && igEra(b) && is(ks[1], "p.nav")) {
       var tb = kids(ks[1]); b.igNav = true; b.igTab = Math.max(0, tb.findIndex(function (x) { return x.classList.contains("on"); }));
-      b.igAdd = !!ks[1].querySelector(".ic-add");
+      b.igAdd = !!ks[1].querySelector(".ic-add"); b.igSearch = igEra(b) === "igc12" && !!ks[1].querySelector(".ic-search");
     } else if (ks.length !== 1) no();
     ks = kids(ks[0]);
     b.top = "none"; b.myStory = false;
