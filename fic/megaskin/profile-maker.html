@@ -269,15 +269,17 @@ Tutorial([
     if (first && slugify(first.value)) owner = slugify(first.value);
     function blocks(c) {
       return {
-        wa: '<div class="mob wa ' + t + '"><div class="mob-body"><div class="wa-row">' +
-          '<p class="wa-pfp"><span class="pfp ' + c + '"></span></p>' +
+        wa: '<div class="mob wa ' + t + '"><div class="mob-body"><div class="row">' +
+          '<p class="avatar"><span class="pfp ' + c + '"></span></p>' +
           '<div class="msg in tail"><p class="who ' + c + '"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
-          '<p>this is what my messages look like in a group</p><p class="wa-time">09:15</p></div></div></div></div>',
-        tw: '<div class="mob tw ' + t + '"><p class="tw-top"><span class="tw-pfp"><span class="pfp ' + c + '"></span></span>' +
-          '<span class="tw-name"><span class="name ' + c + '"></span></span> <span class="tw-handle"><span class="handle ' + c + '"></span> · 2h</span></p>' +
-          '<p class="tw-text">and this is me on Twitter/X</p></div>',
-        ig: '<div class="mob ig ' + t + '"><p class="ig-top"><span class="ig-pfp"><span class="pfp ' + c + '"></span></span>' +
-          '<span class="handle ' + c + '"></span></p></div>',
+          '<p>this is what my messages look like in a group</p><p class="time">09:15</p></div></div></div></div>',
+        imsg: '<div class="mob imsg ' + t + '"><div class="mob-body"><p class="who"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
+          '<p class="msg in">and on iMessage</p></div></div>',
+        tw: '<div class="mob tw post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="hide"> </span>' +
+          '<span class="who"><span class="name ' + c + '"></span></span> <span class="tw-handle"><span class="handle ' + c + '"></span></span> <span class="time">· 2h</span></p>' +
+          '<p class="text">and this is me on Twitter/X</p></div>',
+        ig: '<div class="mob ig post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
+          '<span class="who"><span class="handle ' + c + '"></span></span></p></div>',
         tb: '<div class="mob tb ' + t + '"><p class="tb-header"><span class="tb-pfp"><span class="pfp ' + c + '"></span></span>' +
           '<span class="tb-name"><b><span class="handle ' + c + '"></span></b><span class="tb-subline">18m ago</span></span></p>' +
           '<div class="tb-body"><p>and on Tumblr</p></div></div>',
@@ -296,16 +298,16 @@ Tutorial([
       };
     }
     var b = blocks(p);
-    var html = b.wa + b.tw + b.ig + b.tb + b.gm + b.dc +
+    var html = b.wa + b.imsg + b.tw + b.ig + b.tb + b.gm + b.dc +
       accounts().map(function (x) {
         return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + blocks(p + " " + x.acc)[x.app.key];
       }).join("") +
       (owner ? '<p><em>On ' + esc(owner) + "'s phone (pov-" + esc(owner) + '):</em></p>' +
         '<div class="mob wa ' + t + ' pov-' + owner + '"><p class="mob-header"><span class="name ' + p + '"></span><span class="hide"> - </span><span>online</span></p>' +
-        '<div class="mob-body"><div class="msg in"><p>hey it\'s me</p><p class="wa-time">10:02</p></div></div></div>' : '') +
+        '<div class="mob-body"><div class="msg in"><p>hey it\'s me</p><p class="time">10:02</p></div></div></div>' : '') +
       '<p><em>On ' + nm + "'s own phone (pov-" + esc(r.slug) + '):</em></p>' +
       '<div class="mob wa ' + t + ' pov-' + r.slug + '"><p class="mob-header">Someone<span class="hide"> - </span><span>online</span></p>' +
-        '<div class="mob-body"><div class="msg out"><p>my wallpaper</p><p class="wa-time">10:03 <span class="wa-read">✓✓</span></p></div></div></div>';
+        '<div class="mob-body"><div class="msg out"><p>my wallpaper</p><p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span></p></div></div></div>';
     $("workskin").innerHTML = html;
   }
 
