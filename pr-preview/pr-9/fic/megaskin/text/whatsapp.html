@@ -588,7 +588,7 @@
   <div class="mob-body">
     <p class="mob-sys">TODAY</p>
     <div class="msg in tail">
-      <div class="call">
+      <div class="call missed">
         <p class="ic ic-wa-video-missed">&#127909;</p>
         <p><b>Missed video call</b></p>
         <p class="length">Tap to call back</p>
@@ -659,7 +659,7 @@
   &lt;div class="mob-body"&gt;
     &lt;p class="mob-sys"&gt;TODAY&lt;/p&gt;
     &lt;div class="msg in tail"&gt;
-      &lt;div class="call"&gt;
+      &lt;div class="call missed"&gt;
         &lt;p class="ic ic-wa-video-missed"&gt;&amp;#127909;&lt;/p&gt;
         &lt;p&gt;&lt;b&gt;Missed video call&lt;/b&gt;&lt;/p&gt;
         &lt;p class="length"&gt;Tap to call back&lt;/p&gt;
@@ -1663,12 +1663,12 @@
 <details>
 <summary>Options: video calls and missed calls</summary>
 
-<p>For a missed call, use <code>ic-wa-call-missed</code>, which is red, and put "Missed voice call" and "Tap to call back" in place of the kind and the length. Video calls work the same way, with <code>ic-wa-video-out</code>, <code>ic-wa-video-in</code> and <code>ic-wa-video-missed</code>:</p>
+<p>For a missed call, add <code>missed</code> to the <code>call</code> box and use the red <code>ic-wa-call-missed</code> icon, and put "Missed voice call" and "Tap to call back" in place of the kind and the length. Video calls work the same way, with <code>ic-wa-video-out</code>, <code>ic-wa-video-in</code> and <code>ic-wa-video-missed</code>:</p>
 
 <div class="mob wa">
   <div class="mob-body">
     <div class="msg in tail">
-      <div class="call">
+      <div class="call missed">
         <p class="ic ic-wa-video-missed">&#127909;</p>
         <p><b>Missed video call</b></p>
         <p class="length">Tap to call back</p>
@@ -1679,7 +1679,7 @@
 </div>
 
 <pre><code>&lt;div class="msg in tail"&gt;
-  &lt;div class="call"&gt;
+  &lt;div class="call missed"&gt;
     &lt;p class="ic ic-wa-video-missed"&gt;&amp;#127909;&lt;/p&gt;
     &lt;p&gt;&lt;b&gt;Missed video call&lt;/b&gt;&lt;/p&gt;
     &lt;p class="length"&gt;Tap to call back&lt;/p&gt;
