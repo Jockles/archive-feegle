@@ -609,11 +609,11 @@
     return tag === "p" ? "<p" + h.slice(5, -7) + "</p>" : h;
   }
   // a profile's Discord server tag (its picture and letters are in the profile CSS), unless the chat leaves tags off
-  // a typed tag for someone with no profile goes on their name lines only, not in replies
+  // tags go on name lines only, not in replies
   function dcTag(c, reply) {
-    if (!b0 || b0.dcTags === false) return "";
+    if (!b0 || b0.dcTags === false || reply) return "";
     if (isProfile(c)) return t(c.prof.dctag) || t(c.prof.dctagpic) ? '<span class="dc-tag pfp-' + slugOf(c) + '"></span>' : "";
-    return !reply && t(c.dctag) ? ' <span class="dc-tag">' + esc(t(c.dctag)) + "</span>" : "";
+    return t(c.dctag) ? ' <span class="dc-tag">' + esc(t(c.dctag)) + "</span>" : "";
   }
   function dcColour(c) { return isProfile(c) ? "pfp-" + slugOf(c) : colourClass(c); }
   // Discord's own ways of marking up words: ||spoiler||, `code`, <@someone>, <@!you>, <@&role>, <#channel>, **bold** and *italics*
@@ -805,7 +805,7 @@
         row = { from: m.from, first: true, lines: [] };
         if (q) {
           var qc = char(q.from);
-          row.lines.push('<p class="reply">' + dcAvatar(qc) + '<span class="hide">Replying to </span><b class="who ' + dcColour(qc) + '">' + dcNameHTML(qc) + dcTag(qc, true) + '</b><span class="hide">:</span></p>',
+          row.lines.push('<p class="reply' + (m.dcReplyMe ? " me" : "") + '">' + dcAvatar(qc) + '<span class="hide">Replying to </span><b class="who ' + dcColour(qc) + '">' + dcNameHTML(qc) + dcTag(qc, true) + '</b><span class="hide">:</span></p>',
             '<p class="quote">' + esc(dcQuoteText(q)) + "</p>");
         }
         row.lines.push(dcAvatar(c, "p"), '<p class="who ' + dcColour(c) + '">' + dcNameHTML(c) + dcTag(c) +
@@ -1862,6 +1862,7 @@
     h.push(replyField(b, P, mi));
     if (!m.replyTo) h.push('<div class="fb-row">' + field(P + ".dcReplyWho", "Or replying to", { type: "select", re: true, options: [["", "Nobody"]].concat(castOptions()) }) +
       (char(m.dcReplyWho) ? field(P + ".dcReplyText", "", { ph: "What they said, from before this chat starts" }) : "") + "</div>");
+    if (m.replyTo || char(m.dcReplyWho)) h.push(field(P + ".dcReplyMe", "A reply to you (lights up the message)", { type: "check" }));
     h.push(field(P + ".dcQuote", "The whole message is a quote (with a bar down the side)", { type: "check" }));
     h.push(field(P + ".dcQuoteText", "A longer quote, after the message's words (one paragraph per line)", { type: "area", rows: 3 }));
     if (t(m.dcQuoteText)) h.push(field(P + ".dcAfter", "Words after the quote", {}));
@@ -3149,9 +3150,10 @@
       if (is(n, "div.call")) { callBack(n); return; }
       if (!is(n, "div.row")) no();
       var rk = kids(n), quote = null;
+      var rk0me = is(rk[0], "p.reply") && rk[0].classList.contains("me");
       if (is(rk[0], "p.reply")) {
         var rb = rk.shift().querySelector(":scope > b"), rq = rk.shift(); if (!rb || !is(rq, "p.quote")) no();
-        quote = { who: dcWho(rb), text: rq.textContent };
+        quote = { who: dcWho(rb), text: rq.textContent, me: rk0me };
       }
       var av = rk.shift(), wl = rk.shift(); if (!is(av, "p.avatar") || !is(wl, "p.who")) no();
       var c = dcWho(wl); looks(c, av);
@@ -3247,6 +3249,7 @@
       if (b.msgs.length === start) no();
       if (quote) {
         var q = b.msgs.slice(0, start).reverse().filter(function (x) { return x.from === quote.who.id && dcQuoteText(x) === quote.text; })[0];
+        if (quote.me) b.msgs[start].dcReplyMe = true;
         if (q) b.msgs[start].replyTo = q.id;
         else { b.msgs[start].dcReplyWho = quote.who.id; b.msgs[start].dcReplyText = quote.text; }
       }
