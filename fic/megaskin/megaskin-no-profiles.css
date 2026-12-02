@@ -6016,6 +6016,11 @@
 
 #workskin .ig-feed.theme-dark .logo { background-image: url(https://images.squidge.org/images/2026/11/19/ig-logo-white.png); }
 
+/* the script logo Instagram used until recently, if you want it: add script to the logo. <span class="logo script">Instagram</span> */
+#workskin .ig-feed .logo.script { background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-Logo-text.png); }
+
+#workskin .ig-feed.theme-dark .logo.script { background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-Logo-text-white.png); }
+
 #workskin .ig.theme-dark .top .avatar.story .pfp { border-color: #0c1014; }
 #workskin .ig.theme-dark .top .avatars .avatar + .avatar { border-color: #0c1014; }
 #workskin .ig.theme-dark .top .avatar { color: #ffffff; }
