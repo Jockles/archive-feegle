@@ -1151,6 +1151,27 @@
 
 </details>
 
+<details>
+<summary>Options: playing a game</summary>
+
+<p>If they're playing a game, put a <code>status</code> line after the name with the controller icon and the game's name in it. The controller takes the place of the green dot. Only use it when someone's actually playing something:</p>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="avatar"><span class="pfp pfp-shane"></span></span><span class="hide">@ </span>
+    <span class="chat-name pfp-shane">shanehollander</span><span class="hide"> - </span>
+    <span class="status"><span class="ic ic-game">&#127918;</span> Mario Kart 8</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="avatar"&gt;&lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
+  &lt;span class="chat-name pfp-shane"&gt;shanehollander&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+  &lt;span class="status"&gt;&lt;span class="ic ic-game"&gt;&amp;#127918;&lt;/span&gt; Mario Kart 8&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+</details>
+
 <h4>The Start of a DM</h4>
 
 <p>A DM can open the way Discord does when a chat is new: the person's big picture, their name and username, a line of text, then the servers you share and the buttons. Put a <code>dc-start</code> box first in the <code>mob-body</code>. It holds an <code>avatar</code>, a <code>who</code> line, a <code>handle</code> line, a plain paragraph, and a <code>dc-servers</code> line. Ilya has a profile, so his picture, name, name colour and username come from it, the same as a message row. The rest is typed, so change the number of servers and the words on the buttons to suit. Hayden and Ilya aren't friends on Discord, so the buttons are Add Friend, Block and Report Spam. Add <code>blue</code> or <code>red</code> to a <code>btn</code> span to colour it. With no word it stays grey:</p>
@@ -2100,6 +2121,144 @@
   &lt;b&gt;Missed call from irozanov&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
   &lt;span class="length"&gt;05/10/2026 14:10&lt;/span&gt;
 &lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: a call going on now</summary>
+
+<p>Add <code>ongoing</code> to the <code>call</code> box and the phone turns green. Put the running time in <code>length</code>, with "Tap to join" if you're not in it, and whoever's in the call in the <code>faces</code>:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="call ongoing">
+      <span class="ic ic-phone">&#128222;</span><span class="hide"> </span>
+      <b>Ongoing Call</b><span class="hide"> - </span>
+      <span class="length">00:00:06 – Tap to join</span>
+      <span class="faces"><span class="face"><span class="pfp pfp-ilya"></span></span></span>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="call ongoing"&gt;
+  &lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  &lt;b&gt;Ongoing Call&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+  &lt;span class="length"&gt;00:00:06 – Tap to join&lt;/span&gt;
+  &lt;span class="faces"&gt;&lt;span class="face"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The call button in the header turns green too, if you add <code>ongoing</code> to it:</p>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="avatar idle"><span class="pfp pfp-ilya"></span></span><span class="hide">@ </span>
+    <span class="chat-name pfp-ilya">irozanov</span>
+    <span class="btns"><span class="ic ic-phone ongoing">&#128222;</span><span class="ic ic-video">&#127909;</span><span class="ic ic-search">&#128269;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="avatar idle"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
+  &lt;span class="chat-name pfp-ilya"&gt;irozanov&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-phone ongoing"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: being in the call, and video calls</summary>
+
+<p>Once your point-of-view character is in the call, three things change. In the header, swap the call and video buttons for a red <code>ic-hangup</code> one. After the <code>footer</code>, at the very end, add a <code>call-bar</code> with your own picture, your name and the buttons. And for a video call, add a <code>call-video</code> with a picture in it, straight after the header, which sits over the top right of the chat. Here's Hayden on a video call with Ilya:</p>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="avatar idle"><span class="pfp pfp-ilya"></span></span><span class="hide">@ </span>
+    <span class="chat-name pfp-ilya">irozanov</span>
+    <span class="btns"><span class="ic ic-hangup">&#128222;</span><span class="ic ic-search">&#128269;</span></span>
+  </p>
+  <p class="call-video"><img src="https://images.squidge.org/images/2026/11/16/IlyaHelmet.png" alt="Video: Ilya, still in his helmet"></p>
+  <div class="mob-body">
+    <div class="call ongoing">
+      <span class="ic ic-phone">&#128222;</span><span class="hide"> </span>
+      <b>Ongoing Call</b><span class="hide"> - </span>
+      <span class="length">00:02:41</span>
+      <span class="faces"><span class="face"><span class="pfp pfp-ilya"></span></span><span class="face colour4">HP</span></span>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 2:24 PM</span><span class="hide">):</span></p>
+      <p class="msg in">you're frozen</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Today at 2:24 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">no. I am being very still. Shane is in next room</p>
+    </div>
+  </div>
+  <p class="footer">
+    <span class="plus">+</span><span class="hide"> </span>
+    <span class="msgbar">Message @irozanov</span>
+  </p>
+  <p class="call-bar">
+    <span class="avatar colour4">HP</span><span class="hide"> </span>
+    haydenpike
+    <span class="btns"><span class="ic ic-mic">&#127908;</span><span class="ic ic-speaker">&#128266;</span><span class="ic ic-hangup red">&#128222;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;div class="mob dc"&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="avatar idle"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
+    &lt;span class="chat-name pfp-ilya"&gt;irozanov&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-hangup"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="call-video"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/IlyaHelmet.png" alt="Video: Ilya, still in his helmet"&gt;&lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="call ongoing"&gt;
+      &lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+      &lt;b&gt;Ongoing Call&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+      &lt;span class="length"&gt;00:02:41&lt;/span&gt;
+      &lt;span class="faces"&gt;&lt;span class="face"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="face colour4"&gt;HP&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 2:24 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;you're frozen&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-ilya"&gt;
+        &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 2:24 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;no. I am being very still. Shane is in next room&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="footer"&gt;
+    &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="msgbar"&gt;Message @irozanov&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="call-bar"&gt;
+    &lt;span class="avatar colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    haydenpike
+    &lt;span class="btns"&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;span class="ic ic-speaker"&gt;&amp;#128266;&lt;/span&gt;&lt;span class="ic ic-hangup red"&gt;&amp;#128222;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The <code>call-video</code> picture is a still of their video, so give it alt text starting with "Video:".</p>
 
 </details>
 
