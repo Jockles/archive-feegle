@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 13: Instagram CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=2ca45bbd" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=f22b23fb" id="creator-style">
 </head>
 <body>
 <header>
@@ -210,7 +210,7 @@
 
 #workskin .ig .top:has(&gt; .avatar.story) { min-height: 36px; padding-left: 57px; }
 
-#workskin .ig .top:has(&gt; .ig-collab) { min-height: 32px; padding-left: 57px; }
+#workskin .ig .top:has(&gt; .avatars) { min-height: 32px; padding-left: 57px; }
 
 #workskin .ig .top:has(&gt; .menu) { padding-right: 2.6em; }
 
@@ -339,29 +339,9 @@
 
 <h4 id="s13-4-3">13.4.3 Liked By, With Faces</h4>
 
-<pre><code>#workskin .ig .ig-like-pfp {
-  display: inline-block;
-  position: relative;
-  box-sizing: content-box;
-  width: 18px;
-  height: 18px;
-  margin-left: -8px;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  overflow: hidden;
-  vertical-align: middle;
-}
+<pre><code>#workskin .ig .counts.liked-by { font-weight: normal; }</code></pre>
 
-#workskin .ig .ig-like-pfp:first-child { margin-left: 0; }</code></pre>
-
-<p>Each face is a tiny circle with a white edge, and the <em>negative</em> left margin pulls each one <code>8px</code> back over the one before, so they overlap.</p>
-
-<details>
-<summary>How it works: keeping each face's edge on top</summary>
-
-<p>The first one doesn't need pulling back. <code>position: relative</code> keeps each face's edge on top of the picture before it: the picture inside a <code>pfp</code> span is placed with <code>position</code>, and without it the pictures would be drawn over every edge. This is why the faces have to be on one line of code with no gaps: a space between two inline things takes up room, and would push them apart again.</p>
-
-</details>
+<p>The little faces are the same <code>faces</code> row every app uses, so their CSS is in the Core (see Faces in the Core CSS chapter). Instagram only makes the "Liked by" words normal weight, with the names in bold.</p>
 
 <h3 id="s13-5">13.5 Photos</h3>
 
@@ -837,7 +817,7 @@
 
 <p>A collab post's two pictures sit in a 36px box.</p>
 
-<pre><code>#workskin .ig .top .ig-collab {
+<pre><code>#workskin .ig .top .avatars {
   position: absolute;
   top: 0.875em;
   left: 1.125em;
@@ -846,7 +826,7 @@
   margin: -2px 0 0 0;
 }
 
-#workskin .ig .top .ig-collab .avatar {
+#workskin .ig .top .avatars .avatar {
   position: absolute;
   top: 0;
   right: 0;
@@ -855,7 +835,7 @@
   margin: 0;
 }
 
-#workskin .ig .top .ig-collab .avatar + .avatar {
+#workskin .ig .top .avatars .avatar + .avatar {
   top: auto;
   right: auto;
   bottom: 0;
@@ -866,7 +846,7 @@
   border: 2px solid #ffffff;
 }
 
-#workskin .ig .top .ig-collab .avatar + .avatar + .avatar { display: none; }</code></pre>
+#workskin .ig .top .avatars .avatar + .avatar + .avatar { display: none; }</code></pre>
 
 <p>Only two pictures fit in the circle, so if a third one sneaks in, it's hidden.</p>
 
@@ -1016,7 +996,7 @@
   <li><strong>DMs:</strong> everything starting <code>.igdm</code>.</li>
   <li><strong>The top bar and Stories row:</strong> <code>header</code>, <code>add</code>, <code>logo</code>, <code>icon</code>, <code>badge</code>, <code>ig-stories</code>, <code>ig-story</code> and <code>ig-story-name</code>. Keep the <code>ig-feed</code> rules, because they hold the posts.</li>
   <li><strong>Clickable buttons:</strong> <code>tog</code>, and the <code>.on</code> and <code>.off</code> rules. Keep <code>stat</code> for plain buttons.</li>
-  <li><strong>Liked-by faces:</strong> <code>liked-by</code>, <code>ig-like-pfps</code> and <code>ig-like-pfp</code>.</li>
+  <li><strong>Liked-by faces:</strong> <code>liked-by</code>, <code>faces</code> and <code>face</code>.</li>
   <li><strong>Stories ring:</strong> the two <code>.story</code> rules.</li>
   <li><strong>Account line extras:</strong> <code>menu</code>, <code>tick</code>, <code>follow</code> (and its <code>btn</code> rules) each come out on their own.</li>
 </ul>

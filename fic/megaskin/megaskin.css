@@ -118,7 +118,7 @@
 }
 
 /* the tiny circles in Instagram's "Liked by" line get smaller initials */
-#workskin .ig .ig-like-pfp .pfp::before { font-size: 0.75em; }
+#workskin .ig .face .pfp::before { font-size: 0.75em; }
 
 /* Instagram's account picture is bigger than its text, so its initials need a bigger size */
 #workskin .ig .top .avatar .pfp::before { font-size: 1.4em; }
@@ -147,6 +147,7 @@
    A still: a picture with a play button over it. Add video to the photos (or to a link card's link-img):
    <p class="photos one video"><span class="photo"><img src="..." alt="..."></span></p>
    In a Twitter/X tweet the picture goes straight in the photos: <p class="photos video"><img src="..." alt="..."></p>
+   In an Instagram post it goes straight in the photo: <p class="photo real video"><img src="..." alt="..."></p>
    Classic Twitter had no videos, so they're left out of it.
    A real video you can play: the video's own embed code (its iframe) or a video tag, in place of the photo span:
    <p class="photos one video"><iframe src="..."></iframe></p>
@@ -158,6 +159,7 @@
 #workskin .photos.video .photo:has(> img)::after,
 #workskin .tw .photos.video:has(> img)::after,
 #workskin .tw-reply .photos.video:has(> img)::after,
+#workskin .ig .photo.video:has(> img)::after,
 #workskin .link-img.video:has(> img)::after {
   content: "";
   position: absolute;
@@ -176,6 +178,8 @@
 
 #workskin .msg .photos iframe,
 #workskin .msg .photos video,
+#workskin .ig .photo iframe,
+#workskin .ig .photo video,
 #workskin .link-img iframe,
 #workskin .link-img video {
   display: block;
@@ -186,6 +190,7 @@
 }
 
 #workskin .msg .photos iframe,
+#workskin .ig .photo iframe,
 #workskin .link-img iframe { aspect-ratio: 16 / 9; }
 
 /* text that only shows when the reader has "Hide Creator's Style" on, or in a download. */
@@ -548,8 +553,7 @@
 #workskin .gm .gm-pfp.colour1,
 #workskin .ig .avatar.colour1,
 #workskin .ig-feed .avatar.colour1,
-#workskin .face.colour1,
-#workskin .ig .ig-like-pfp.colour1 { background-color: #b5733a; }
+#workskin .face.colour1 { background-color: #b5733a; }
 
 #workskin .mob .avatar.colour2,
 #workskin .tw .avatar.colour2,
@@ -561,8 +565,7 @@
 #workskin .gm .gm-pfp.colour2,
 #workskin .ig .avatar.colour2,
 #workskin .ig-feed .avatar.colour2,
-#workskin .face.colour2,
-#workskin .ig .ig-like-pfp.colour2 { background-color: #3a3a3c; }
+#workskin .face.colour2 { background-color: #3a3a3c; }
 
 #workskin .mob .avatar.colour3,
 #workskin .tw .avatar.colour3,
@@ -574,8 +577,7 @@
 #workskin .gm .gm-pfp.colour3,
 #workskin .ig .avatar.colour3,
 #workskin .ig-feed .avatar.colour3,
-#workskin .face.colour3,
-#workskin .ig .ig-like-pfp.colour3 { background-color: #7a2b4e; }
+#workskin .face.colour3 { background-color: #7a2b4e; }
 
 #workskin .mob .avatar.colour4,
 #workskin .tw .avatar.colour4,
@@ -587,8 +589,7 @@
 #workskin .gm .gm-pfp.colour4,
 #workskin .ig .avatar.colour4,
 #workskin .ig-feed .avatar.colour4,
-#workskin .face.colour4,
-#workskin .ig .ig-like-pfp.colour4 { background-color: #2f7d6b; }
+#workskin .face.colour4 { background-color: #2f7d6b; }
 
 #workskin .mob .avatar.colour5,
 #workskin .tw .avatar.colour5,
@@ -600,8 +601,7 @@
 #workskin .gm .gm-pfp.colour5,
 #workskin .ig .avatar.colour5,
 #workskin .ig-feed .avatar.colour5,
-#workskin .face.colour5,
-#workskin .ig .ig-like-pfp.colour5 { background-color: #3b5ea8; }
+#workskin .face.colour5 { background-color: #3b5ea8; }
 
 #workskin .mob .avatar.colour6,
 #workskin .tw .avatar.colour6,
@@ -613,8 +613,7 @@
 #workskin .gm .gm-pfp.colour6,
 #workskin .ig .avatar.colour6,
 #workskin .ig-feed .avatar.colour6,
-#workskin .face.colour6,
-#workskin .ig .ig-like-pfp.colour6 { background-color: #6b4fa0; }
+#workskin .face.colour6 { background-color: #6b4fa0; }
 
 #workskin .mob .avatar.colour7,
 #workskin .tw .avatar.colour7,
@@ -626,8 +625,7 @@
 #workskin .gm .gm-pfp.colour7,
 #workskin .ig .avatar.colour7,
 #workskin .ig-feed .avatar.colour7,
-#workskin .face.colour7,
-#workskin .ig .ig-like-pfp.colour7 { background-color: #a8383b; }
+#workskin .face.colour7 { background-color: #a8383b; }
 
 #workskin .mob .avatar.colour8,
 #workskin .tw .avatar.colour8,
@@ -639,8 +637,7 @@
 #workskin .gm .gm-pfp.colour8,
 #workskin .ig .avatar.colour8,
 #workskin .ig-feed .avatar.colour8,
-#workskin .face.colour8,
-#workskin .ig .ig-like-pfp.colour8 { background-color: #4e7a2c; }
+#workskin .face.colour8 { background-color: #4e7a2c; }
 
 #workskin .mob .avatar.colour9,
 #workskin .tw .avatar.colour9,
@@ -652,8 +649,7 @@
 #workskin .gm .gm-pfp.colour9,
 #workskin .ig .avatar.colour9,
 #workskin .ig-feed .avatar.colour9,
-#workskin .face.colour9,
-#workskin .ig .ig-like-pfp.colour9 { background-color: #8c6d1f; }
+#workskin .face.colour9 { background-color: #8c6d1f; }
 
 #workskin .mob .avatar.colour10,
 #workskin .tw .avatar.colour10,
@@ -665,8 +661,7 @@
 #workskin .gm .gm-pfp.colour10,
 #workskin .ig .avatar.colour10,
 #workskin .ig-feed .avatar.colour10,
-#workskin .face.colour10,
-#workskin .ig .ig-like-pfp.colour10 { background-color: #2a7390; }
+#workskin .face.colour10 { background-color: #2a7390; }
 
 /* names: a bit brighter than the circles, so they are easy to read as text.
    In a WhatsApp quoted reply, the colour goes on the line down the side and the name. */
@@ -1295,8 +1290,6 @@
 #workskin .dc-option > br,
 #workskin .who > br,
 #workskin .mob-header > br,
-#workskin .ig-collab > br,
-#workskin .avatar > br,
 #workskin .avatar > br,
 #workskin .photo > br,
 #workskin .back > br,
@@ -3895,8 +3888,10 @@
 
 #workskin .twc12 .text { display: block; margin: 0.1em 0 0.15em 0; }
 
-/* #hashtags, @mentions, links */
-#workskin .twc12 .fake-link { color: #2b9bd8; }
+/* #hashtags, @mentions, links: plain black in the timeline, and only blue once the tweet is opened (big) */
+#workskin .twc12 .fake-link { color: inherit; }
+
+#workskin .twc12.big .fake-link { color: #2b9bd8; }
 
 /* "Retweeted by Shane" under the words: <p class="tw-label"><span class="ic ic-tw-repost">&#8644;</span> Retweeted by Shane</p> */
 #workskin .twc12 .tw-label {
@@ -4037,14 +4032,23 @@
 
 #workskin .twc12-feed.no-scroll .app-screen { max-height: none; overflow-y: visible; }
 
+/* the tweets sit in a white box with rounded corners, on a pale grey-blue background */
+#workskin .twc12-feed .app-screen { background: #e4eaee; }
+
 #workskin .twc12-feed .twc12 {
   width: auto;
-  margin: 0;
-  border: 0;
-  border-bottom: 1px solid #e1e8ed;
+  margin: 0 0.6em;
+  border: 1px solid #c9d3da;
+  border-top: 0;
   border-radius: 0;
   font-size: 1em;
 }
+
+#workskin .twc12-feed .header + .twc12 { margin-top: 0.6em; border-top: 1px solid #c9d3da; border-radius: 5px 5px 0 0; }
+
+#workskin .twc12-feed .twc12:last-child { margin-bottom: 0.6em; border-radius: 0 0 5px 5px; }
+
+#workskin .twc12-feed .header + .twc12:last-child { border-radius: 5px; }
 
 /* the blue bar along the top: a back arrow or the page's buttons, the page name in the middle, search and write a tweet on the right.
    <p class="header"><span class="icon ic ic-back">&#8592;</span><span class="twc-title">Tweet</span><span class="icon ic ic-tw-search">&#128269;</span><span class="icon ic ic-tw-compose">&#9998;</span></p> */
@@ -4074,7 +4078,18 @@
   font-size: 1.15em;
 }
 
-#workskin .twc12-feed .header .icon { flex: none; width: 1.4em; height: 1.4em; }
+/* each button in the bar sits in its own darker blue box */
+#workskin .twc12-feed .header .icon {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  padding: 0.2em 0.35em;
+  background-color: #2a7fc4;
+  background-origin: content-box;
+  border: 1px solid #1d5f96;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
 
 #workskin .twc12-feed .twc-title + .icon { margin-left: auto; }
 
@@ -4650,7 +4665,7 @@
 
 #workskin .ig .top:has(> .avatar.story) { min-height: 36px; padding-left: 57px; }
 
-#workskin .ig .top:has(> .ig-collab) { min-height: 32px; padding-left: 57px; }
+#workskin .ig .top:has(> .avatars) { min-height: 32px; padding-left: 57px; }
 
 #workskin .ig .top:has(> .menu) { padding-right: 2.6em; }
 
@@ -4724,6 +4739,11 @@
   transform: translateY(-50%);
 }
 
+#workskin .ig .photo.square iframe,
+#workskin .ig .photo.square video,
+#workskin .ig .photo.portrait iframe,
+#workskin .ig .photo.portrait video { height: 100%; aspect-ratio: auto; }
+
 #workskin .ig .photo.square img.landscape,
 #workskin .igdm .post .photo.square img.landscape,
 #workskin .ig .photo.portrait img.landscape,
@@ -4751,13 +4771,10 @@
 
 /* the grey circle when there's no colour class. It's kept less specific than the colour classes, so they win */
 #workskin .ig .avatar,
-#workskin .igdm .avatar,
-#workskin .ig-like-pfp { background-color: #8a8a8a; }
+#workskin .igdm .avatar { background-color: #8a8a8a; }
 
-/* initials instead of a picture: <span class="avatar colour3">RL</span>, and the same in
-   ig-like-pfp. With no colour class the circle is grey. */
-#workskin .ig .top .avatar,
-#workskin .ig .ig-like-pfp {
+/* initials instead of a picture: <span class="avatar colour3">RL</span>. With no colour class the circle is grey. */
+#workskin .ig .top .avatar {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4876,8 +4893,8 @@
   border: 2px solid #ffffff;
 }
 
-/* a post made by two accounts together (a collab): wrap both pictures in an ig-collab span, as the first picture in the line. */
-#workskin .ig .top .ig-collab {
+/* a post made by two accounts together (a collab): wrap both pictures in an avatars span, as the first picture in the line. */
+#workskin .ig .top .avatars {
   position: absolute;
   top: 0.875em;
   left: 1.125em;
@@ -4886,7 +4903,7 @@
   margin: -2px 0 0 0;
 }
 
-#workskin .ig .top .ig-collab .avatar {
+#workskin .ig .top .avatars .avatar {
   position: absolute;
   top: 0;
   right: 0;
@@ -4895,7 +4912,7 @@
   margin: 0;
 }
 
-#workskin .ig .top .ig-collab .avatar + .avatar {
+#workskin .ig .top .avatars .avatar + .avatar {
   top: auto;
   right: auto;
   bottom: 0;
@@ -4907,7 +4924,7 @@
 }
 
 /* only two pictures fit in the circle, so a third one (or more) is hidden */
-#workskin .ig .top .ig-collab .avatar + .avatar + .avatar { display: none; }
+#workskin .ig .top .avatars .avatar + .avatar + .avatar { display: none; }
 
 /* ---- tagged people: the person icon in the bottom left corner of a photo. */
 #workskin .ig { position: relative; }
@@ -5263,32 +5280,10 @@
 #workskin .ig .stat.saved .ic.ic-save,
 #workskin .ig .tog[open] .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-filled-black.png); }
 
-/* ---- "Liked by" with little overlapping faces ---- */
+/* ---- "Liked by" with little overlapping faces (FACES in the Core part):
+   <p class="counts liked-by"><span class="faces"><span class="face">...</span></span>Liked by <b>shane.h</b> and <b>others</b></p> ---- */
 #workskin .ig .counts.liked-by { font-weight: normal; }
 
-#workskin .ig .ig-like-pfps {
-  display: inline-block;
-  margin-right: 0.4em;
-  vertical-align: middle;
-}
-
-#workskin .ig .ig-like-pfp {
-  display: inline-block;
-  position: relative;
-  box-sizing: content-box;
-  width: 18px;
-  height: 18px;
-  margin-left: -8px;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  overflow: hidden;
-  vertical-align: middle;
-}
-
-#workskin .ig .ig-like-pfp:first-child { margin-left: 0; }
-
-/* initials in a face: inline-flex keeps them in the middle of the little circle */
-#workskin .ig .ig-like-pfp { display: inline-flex; font-size: 0.55em; }
 
 #workskin .igdm {
   background: #ffffff;
@@ -5444,7 +5439,7 @@
   font-size: 0.8em;
 }
 
-#workskin .igdm .mob-header .ig-collab {
+#workskin .igdm .mob-header .avatars {
   display: block;
   float: left;
   position: relative;
@@ -5453,7 +5448,7 @@
   margin: -1px 0.7em -1px 0;
 }
 
-#workskin .igdm .mob-header .ig-collab .avatar {
+#workskin .igdm .mob-header .avatars .avatar {
   position: absolute;
   top: 0;
   left: 0;
@@ -5464,7 +5459,7 @@
   font-size: 0.6em;
 }
 
-#workskin .igdm .mob-header .ig-collab .avatar ~ .avatar {
+#workskin .igdm .mob-header .avatars .avatar ~ .avatar {
   top: auto;
   left: auto;
   bottom: 0;
@@ -5476,7 +5471,7 @@
 }
 
 /* only two pictures fit, so a third one (or more) is hidden */
-#workskin .igdm .mob-header .ig-collab .avatar ~ .avatar ~ .avatar { display: none; }
+#workskin .igdm .mob-header .avatars .avatar ~ .avatar ~ .avatar { display: none; }
 
 /* ---- a run of messages from one person in a group, with their picture beside the last one. */
 #workskin .igdm .row {
@@ -5906,7 +5901,7 @@
 #workskin .igdm .mob-header .btns .ic ~ .ic { margin-left: 1.2em; }
 
 /* with the back arrow there, a header with two pictures lines up the same as one with one */
-#workskin .igdm .mob-header .back ~ .ig-collab { margin-left: 0; }
+#workskin .igdm .mob-header .back ~ .avatars { margin-left: 0; }
 
 #workskin .igdm .footer {
   display: flex;
@@ -6161,6 +6156,143 @@
   text-align: center;
 }
 
+/* ---------- Instagram: Old looks (igc12, igc16) ---------- */
+/* Switches for how Instagram used to look. Add one beside ig on each post, and beside ig-feed on the feed:
+   igc12 is 2012 to spring 2016: the blue bar, square photos, the time in the top corner and blue names.
+   igc16 is mid-2016 to 2020: white, with the ... menu, no counts beside the buttons and the time in small capitals.
+   <div class="ig-feed igc12 app"> ... <div class="mob ig igc12 post"> ... </div>
+   Only what the app had then shows: no Stories, reposts, share, save, carousels or liked-by faces in igc12, and no reposts in igc16. */
+
+/* ---- igc12: the feed ---- */
+#workskin .ig-feed.igc12 .header {
+  padding: 0.3em 0.9em;
+  background: #125688;
+  color: #ffffff;
+}
+
+#workskin .ig-feed.igc12 .logo {
+  margin-left: 1.6em;
+  background-image: url(https://images.squidge.org/images/2026/11/19/ig-logo-white.png);
+}
+
+#workskin .ig-feed.igc12 .add,
+#workskin .ig-feed.igc12 .badge,
+#workskin .ig-feed.igc12 .ig-stories { display: none; }
+
+#workskin .ig-feed.igc12 .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
+
+/* ---- igc12: a post ---- */
+#workskin .ig.igc12 .top .who,
+#workskin .ig.igc12 .caption b,
+#workskin .ig.igc12 .ig-comment b,
+#workskin .ig.igc12 .fake-link,
+#workskin .ig.igc12 .counts { color: #125688; }
+
+#workskin .ig.igc12 .top span:not(.who):not(.avatar):not(.pfp):not(.hide):not(.handle) { color: #3897f0; }
+
+/* the time moves to the top right corner, after a little clock. Short times fit best: 38m, 5h, 10w */
+#workskin .ig.igc12 .top { padding-right: 7em; }
+
+#workskin .ig.igc12 .time {
+  position: absolute;
+  top: 1.2em;
+  right: 0.9em;
+  padding: 0;
+  white-space: nowrap;
+}
+
+#workskin .ig.igc12 .time::before { content: "\25F7\00a0"; }
+
+/* no menu, follow link or stories ring on the name line yet */
+#workskin .ig.igc12 .top .menu,
+#workskin .ig.igc12 .top .follow { display: none; }
+
+#workskin .ig.igc12 .top .avatar.story { padding: 0; background: none; }
+
+#workskin .ig.igc12 .top .avatar.story .pfp { border: 0; }
+
+/* every photo is square, cut to fit (add landscape to a wide picture's img, as for square photos) */
+#workskin .ig.igc12 .photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+#workskin .ig.igc12 .photo img,
+#workskin .ig.igc12 .photo img.landscape {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  transform: translateY(-50%);
+}
+
+#workskin .ig.igc12 .photo img.landscape { top: 0; left: 50%; width: auto; height: 100%; transform: translateX(-50%); }
+
+#workskin .ig.igc12 .photo iframe,
+#workskin .ig.igc12 .photo video { position: absolute; top: 0; left: 0; height: 100%; aspect-ratio: auto; }
+
+/* one photo per post: a carousel shows only its first photo */
+#workskin .ig.igc12 .ig-next,
+#workskin .ig.igc12 .ig-carousel-info { display: none; }
+
+/* just the like and comment buttons, without counts, and the likes line underneath with a heart */
+#workskin .ig.igc12 .stat.reposts,
+#workskin .ig.igc12 .stat.shares,
+#workskin .ig.igc12 .stat.bookmarks,
+#workskin .ig.igc12 .faces { display: none; }
+
+#workskin .ig.igc12 .counts::before { content: "\2665\00a0"; }
+
+/* ---- igc16: the feed ---- */
+/* the camera on the left and the paper plane on the right */
+#workskin .ig-feed.igc16 .add {
+  overflow: hidden;
+  text-indent: -100em;
+  height: 1.6em;
+  background-image: url(https://images.squidge.org/images/2026/11/15/camera-black.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.1em;
+  font-size: 1.1em;
+}
+
+#workskin .ig-feed.igc16 .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/share-black.png); }
+
+#workskin .ig-feed.igc16 .badge { display: none; }
+
+/* ---- igc16: a post ---- */
+#workskin .ig.igc16 .top .menu.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-black.png); }
+
+/* the buttons without their counts: the likes line under them gives the number */
+#workskin .ig.igc16 .stat,
+#workskin .ig.igc12 .stat {
+  width: 1.5625em;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+#workskin .ig.igc16 .stat.reposts { display: none; }
+
+#workskin .ig.igc16 .time {
+  font-size: 0.65em;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* igc16 in the dark theme (Instagram had one from 2019) */
+#workskin .ig-feed.igc16.theme-dark .add { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }
+
+#workskin .ig-feed.igc16.theme-dark .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/share-white.png); }
+
+#workskin .ig.igc16.theme-dark .top .menu.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
+
 /* ---------- Instagram: Dark theme (theme-dark) ---------- */
 
 #workskin .ig.theme-dark .fake-link, #workskin .ig.theme-dark a:not(.tl) { color: #e0f1ff; }
@@ -6188,10 +6320,10 @@
 #workskin .ig-feed.theme-dark .logo { background-image: url(https://images.squidge.org/images/2026/11/19/ig-logo-white.png); }
 
 #workskin .ig.theme-dark .top .avatar.story .pfp { border-color: #0c1014; }
-#workskin .ig.theme-dark .top .ig-collab .avatar + .avatar { border-color: #0c1014; }
+#workskin .ig.theme-dark .top .avatars .avatar + .avatar { border-color: #0c1014; }
 #workskin .ig.theme-dark .top .avatar { color: #ffffff; }
 
-#workskin .ig.theme-dark .ig-like-pfp { border-color: #0c1014; }
+#workskin .ig.theme-dark .face { border-color: #0c1014; }
 #workskin .ig.theme-dark .ig-sheet { background: #262626; }
 #workskin .ig.theme-dark .ig-tagged[open] summary { border-bottom-color: #363636; background: #262626; }
 #workskin .ig.theme-dark .ig-tagged[open] summary::before { background: #555555; }
@@ -6225,7 +6357,7 @@
 
 #workskin .igdm.theme-dark .igdm-shared { border-color: #363636; color: #a8a8a8; }
 
-#workskin .igdm.theme-dark .mob-header .ig-collab .avatar ~ .avatar { border-color: #0c1014; }
+#workskin .igdm.theme-dark .mob-header .avatars .avatar ~ .avatar { border-color: #0c1014; }
 
 #workskin .igdm.theme-dark .footer { background: #262626; }
 #workskin .igdm.theme-dark .msgbar { color: #a8a8a8; }
