@@ -1029,7 +1029,10 @@
   // one photo, or a carousel: each photo after the first goes inside the one before it
   function igPhotos(m) {
     var ps = m.photos || [], cls = m.shape ? " " + ({ sq: "square", portrait: "portrait" }[m.shape] || "") : "";
+    // a video: a still with a play button (the one photo), or the real video in place of the photos
+    if (m.vidMode === "real" && t(m.dcVideoSrc)) return ['<p class="photo real video' + cls + '">' + waVideoTag(m.dcVideoSrc, m.dcVideoTitle) + "</p>"];
     if (!ps.length) return [];
+    if (m.vidMode === "still" && ps.length === 1 && picUrl(ps[0].url)) return [igPhoto(ps[0], cls, "p").replace('class="photo real', 'class="photo real video')];
     if (ps.length === 1) return [igPhoto(ps[0], cls, "p")];
     var real = ps.every(function (ph) { return picUrl(ph.url); }), n = ps.length;
     var info = function (i) {
@@ -1078,6 +1081,16 @@
     if (!m.collabs) m.collabs = m.collab ? [{ who: m.collab, tick: !!m.collabTick }] : [];
     return m.collabs;
   }
+  // how many posts (or the feed) have what the chosen old look didn't have yet
+  function igLost(b) {
+    var era = igEra(b); if (!era) return "";
+    var n = b.msgs.filter(function (m) {
+      if (t(m.reposts) || collabsOf(m).length || m.song) return true;
+      return era === "igc12" && ((m.photos || []).length > 1 || m.story || m.follow || m.likesLine === "faces" || !m.noStats && !m.noSave || m.saved);
+    }).length;
+    var st = era === "igc12" && b.type === "igfeed" && (t(b.stories) || b.myStory);
+    return n ? n + (n === 1 ? " post has things" : " posts have things") : st ? "The feed has Stories" : "";
+  }
   var OLD_LIKES = false; // the "312 likes" line, kept for an older Instagram look
   function igPostHTML(b, m) {
     var c = char(m.from); if (!c) return [];
@@ -1100,7 +1113,7 @@
         var room = 19 - (m.verified ? 2 : 0) - (cos[0].tick ? 2 : 0);
         while (nA + nB > room && (nA > 6 || nB > 6)) { if (nA >= nB && nA > 6 || nB <= 6) nA--; else nB--; }
       }
-      top += '<span class="ig-collab">' + circle("avatar", c, a) + circle("avatar", co, null) + "</span>" + shown(fullA, t(m.nameAs), Math.max(nA, 6), igNameHTML(c, a)) + (m.verified ? TICK : "") + (m.locked ? LOCK : "") + and;
+      top += '<span class="avatars">' + circle("avatar", c, a) + circle("avatar", co, null) + "</span>" + shown(fullA, t(m.nameAs), Math.max(nA, 6), igNameHTML(c, a)) + (m.verified ? TICK : "") + (m.locked ? LOCK : "") + and;
       if (cos.length === 1) top += shown(fullB, t(cos[0].as), Math.max(nB, 6), igNameHTML(co, null)) + (cos[0].tick ? TICK : "");
       else { top += cos.length + " others"; pend = " (" + cos.map(function (g) { return esc(igName(char(g.who))); }).join(", ") + ")"; }
     } else top += circle("avatar" + (m.story ? " story" : ""), c, a) + shown(fullA, t(m.nameAs), m.follow === "link" ? 20 : m.verified ? 24 : 27, igNameHTML(c, a)) + (m.verified ? TICK : "") + (m.locked ? LOCK : "");
@@ -1121,7 +1134,7 @@
     if (!m.noSave) btns.push(igSaveTog(m.saved));
     if (!m.noStats) L = L.concat(['<div class="stats">'], btns, ["</div>"]); // a post can leave the buttons out
     var faces = (m.faces || []).map(char).filter(Boolean);
-    if (m.likesLine === "faces" && faces.length) L.push('<p class="counts liked-by"><span class="ig-like-pfps">' + faces.map(function (f) { return circle("ig-like-pfp", f, null); }).join("") +
+    if (m.likesLine === "faces" && faces.length) L.push('<p class="counts liked-by"><span class="faces">' + faces.map(function (f) { return circle("face", f, null); }).join("") +
       "</span>Liked by <b>" + (t(m.likedBy) ? esc(t(m.likedBy)) : igNameHTML(faces[0], null)) + "</b> and <b>others</b></p>");
     // "312 likes" under the buttons is from an older Instagram, so the builder leaves it out for now (OLD_LIKES),
     // unless a post read in from older HTML has it
@@ -1131,7 +1144,7 @@
     if (m.viewAll && t(m.cmCount)) L.push('<p class="ig-view-all">View all ' + esc(t(m.cmCount)) + " comments</p>");
     t(m.comments).split(/\n/).map(t).filter(Boolean).forEach(function (line) { L.push(igComment(line)); });
     if (t(m.time)) L.push('<p class="time">' + esc(t(m.time)) + "</p>");
-    var open = b.type === "igone" ? '<div class="mob ig post' + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : '<div class="mob ig post' + themeCls(b) + '">'; // a post in a feed has the feed's colours too
+    var open = b.type === "igone" ? '<div class="mob ig' + igCls(b) + ' post' + igTheme(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : '<div class="mob ig' + igCls(b) + ' post' + igTheme(b) + '">'; // a post in a feed has the feed's colours too
     return [open].concat(L, ["</div>"]);
   }
   // the Stories row: "Your story" first if ticked, then one circle per line ("close" for a green ring, "seen" for none)
@@ -1150,7 +1163,7 @@
   function igFeedHTML(b) {
     var posts = b.msgs.map(function (m) { return igPostHTML(b, m).join("\n"); }).filter(Boolean);
     if (b.type === "igone") return posts.join("\n\n");
-    var L = ['<div class="ig-feed app' + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '<div class="app-screen">'];
+    var L = ['<div class="ig-feed' + igCls(b) + ' app' + igTheme(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '<div class="app-screen">'];
     if (b.top !== "none") L.push('<p class="header"><span class="add">+</span><span class="logo">Instagram</span><span class="icon ic ic-heart">&#9825;</span>' +
       (b.top === "new" ? '<span class="badge"><span class="hide"> (new)</span></span>' : "") + "</p>");
     return L.concat(igStories(b), posts, ["</div>", "</div>"]).join("\n");
@@ -1265,7 +1278,7 @@
     var pic = false;
     if (b.headPic !== false) {
       var f = igdmFaces(b); pic = f.length > 0;
-      if (f.length === 2) head += '<span class="ig-collab">' + circle("avatar", f[0], null) + circle("avatar", f[1], null) + "</span>";
+      if (f.length === 2) head += '<span class="avatars">' + circle("avatar", f[0], null) + circle("avatar", f[1], null) + "</span>";
       else if (f.length) head += circle("avatar", f[0], null);
     }
     // a long name in a chat between two is cut short with "…" to fit on one line at phone width (AO3 won't let the skin do it)
@@ -1513,6 +1526,10 @@
   }
 
   // ---------- Classic Twitter: 2012-15 and 2016-19 ----------
+  // Instagram's old looks: igc12 (2012 to 2016) or igc16 (2016 to 2020), a class beside ig or ig-feed. 2012-16 had no dark mode
+  function igEra(b) { return b.era === "igc12" || b.era === "igc16" ? b.era : ""; }
+  function igCls(b) { return (igEra(b) ? " " + igEra(b) : ""); }
+  function igTheme(b) { return igEra(b) === "igc12" ? "" : themeCls(b); }
   function twcYear(b) { return b.era === "tw2012" ? "12" : b.era === "tw2016" ? "16" : ""; }
   // the grey line over (2016) or under (2012) a tweet: a retweet, or (from 2018) a like
   function twcLabel(m) {
@@ -2179,26 +2196,33 @@
   // one Instagram post: who, when, the caption and the photos up top, everything else in the extras
   function igRow(b, bi, m, mi) {
     // in the order the post shows them: the account line at the top, then the photos, then the buttons, the caption, the comments and the time
-    var P = "blocks." + bi + ".msgs." + mi, h = [], c = char(m.from);
+    var P = "blocks." + bi + ".msgs." + mi, h = [], c = char(m.from), era = igEra(b);
+    // the old looks only offer what Instagram had then (anything already filled in stays, so it can be taken out)
+    var e12 = era === "igc12", old = !!era;
     h.push('<li class="fb-msg"><div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) +
-      field(P + ".verified", "Verified", { type: "check" }) + field(P + ".story", "Story ring", { type: "check" }) + field(P + ".locked", "Private", { type: "check" }) + rowTools(bi, mi, m, true) + "</div>");
+      field(P + ".verified", "Verified", { type: "check" }) + (e12 && !m.story ? "" : field(P + ".story", "Story ring", { type: "check" })) + field(P + ".locked", "Private", { type: "check" }) + rowTools(bi, mi, m, true) + "</div>");
     if (m.open) {
       h.push('<div class="fb-extras">' + accField(P + ".acc", c, "ig"));
       h.push('<h4 class="fb-h">The account line</h4><div class="fb-grid"><div>' +
         field(P + ".nameAs", "Name shown", { ph: igName(c, accOf(c, m.acc, "ig")) }) +
-        field(P + ".under", "Under the name", { ph: "Ottawa, Ontario" }) + field(P + ".song", "It's a song", { type: "check" }) + "</div><div>" +
-        field(P + ".follow", "Follow button", { type: "select", options: [["", "None"], ["link", "Follow link after the name"], ["button", "Suggested post: Follow button"]] }) + "</div></div>");
-      h.push('<p class="hint">Collab with:' + help(P + ".collabs") + "</p>");
+        field(P + ".under", "Under the name", { ph: "Ottawa, Ontario" }) + (old && !m.song ? "" : field(P + ".song", "It's a song", { type: "check" })) + "</div><div>" +
+        (e12 && !m.follow ? "" : field(P + ".follow", "Follow button", { type: "select", options: [["", "None"], ["link", "Follow link after the name"], ["button", "Suggested post: Follow button"]] })) + "</div></div>");
+      if (!old || collabsOf(m).length) h.push('<p class="hint">Collab with:' + help(P + ".collabs") + "</p>");
       collabsOf(m).forEach(function (g, k) {
         var G = P + ".collabs." + k;
         h.push('<div class="fb-row">' + field(G + ".who", "", { type: "select", options: castOptions() }) + field(G + ".as", "", { ph: "Name shown" }) + field(G + ".tick", "Verified", { type: "check" }) +
           btn("collab-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
       });
-      h.push(btn("collab-add:" + bi + ":" + mi, "+ Collaborator") + "</div>");
+      h.push((old ? "" : btn("collab-add:" + bi + ":" + mi, "+ Collaborator")) + "</div>");
     }
     if (!m.shape) m.shape = "";
     h.push(pictureRows(P, bi, mi, m, 10, true));
-    if (m.photos.length) h.push(field(P + ".shape", "Photo shape", { type: "select", options: [["", "Normal"], ["sq", "Square"], ["portrait", "Tall"]] }));
+    if (m.photos.length || m.vidMode === "real") h.push(field(P + ".shape", "Photo shape", { type: "select", options: [["", "Normal"], ["sq", "Square"], ["portrait", "Tall"]] }));
+    if (m.photos.length <= 1) {
+      h.push(field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button (the photo)"], ["real", "A video that really plays (its embed code or link)"]] }));
+      if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>");
+      else if (m.vidMode === "still" && !m.photos.length) h.push('<p class="hint">Add the still as a photo above (a link, not a description).</p>');
+    }
     if (m.open) {
       if (!m.tags) m.tags = [];
       h.push('<div class="fb-extras"><h4 class="fb-h">People tagged in the photo</h4>');
@@ -2209,13 +2233,14 @@
           field(G + ".name", "", { ph: "Full name under it (if not the profile's)" }) + field(G + ".tick", "Verified", { type: "check" }) + field(G + ".lock", "Private", { type: "check" }) + btn("tag-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
       });
       h.push(btn("tag-add:" + bi + ":" + mi, "+ Tag someone"));
-      h.push('<h4 class="fb-h">Buttons and likes</h4>' + field(P + ".noStats", "No buttons (no heart, comment, share or save)", { type: "check" }) + (m.noStats ? "" : field(P + ".noSave", "No save button", { type: "check" })) + '<div class="fb-grid"><div>' +
+      h.push('<h4 class="fb-h">Buttons and likes</h4>' + field(P + ".noStats", "No buttons (no heart, comment, share or save)", { type: "check" }) + (m.noStats || e12 ? "" : field(P + ".noSave", "No save button", { type: "check" })) + '<div class="fb-grid"><div>' +
         field(P + ".likes", "Likes", { ph: "2,431" }) + field(P + ".likeClick", "Clickable like", { type: "check", re: true }) +
         field(P + ".liked", m.likeClick !== false ? "Already liked" : "Liked", { type: "check" }) + "</div><div>" +
-        field(P + ".cmCount", "Comments", { ph: "84" }) + "</div><div>" + field(P + ".reposts", "Reposts", { ph: "12" }) + "</div><div>" +
-        field(P + ".saved", "Already saved", { type: "check" }) + "</div></div>");
+        field(P + ".cmCount", "Comments", { ph: "84" }) + "</div>" + (old && !t(m.reposts) ? "" : "<div>" + field(P + ".reposts", "Reposts", { ph: "12" }) + "</div>") +
+        (e12 && !m.saved ? "" : "<div>" + field(P + ".saved", "Already saved", { type: "check" }) + "</div>") + "</div>");
       if (!m.likesLine) m.likesLine = OLD_LIKES ? "count" : "none";
-      h.push(field(P + ".likesLine", "Line under the buttons", { type: "select", re: true, options: (OLD_LIKES || m.likesLine === "count" ? [["count", "The number of likes"]] : []).concat([["faces", "Liked by, with faces"], ["none", "Nothing"]]) }));
+      h.push(field(P + ".likesLine", "Line under the buttons", { type: "select", re: true, options: old ? [["count", "The number of likes"]].concat(!e12 || m.likesLine === "faces" ? [["faces", "Liked by, with faces"]] : [], [["none", "Nothing"]]) :
+        (OLD_LIKES || m.likesLine === "count" ? [["count", "The number of likes"]] : []).concat([["faces", "Liked by, with faces"], ["none", "Nothing"]]) }));
       if (m.likesLine === "faces") {
         if (!m.faces) m.faces = [];
         m.faces.forEach(function (f, k) {
@@ -2784,16 +2809,23 @@
     if (b.fold) { helpKind = ""; return h.concat(["</section>"]).join(""); }
     if (chat) h.push(b.type === "dc" ? dcSettings(b, i) : chatSettings(b, i));
     else if (/^ig/.test(b.type)) {
-      var feed = b.type === "igfeed";
-      h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div><div>" +
+      var feed = b.type === "igfeed", era = igEra(b);
+      h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".era", "Which look", { type: "select", re: true, options: [["", "Instagram now"], ["igc16", "Instagram (2016 to 2020)"], ["igc12", "Instagram (2012 to 2016)"]] }) + "</div>" +
+        (era === "igc12" ? "" : "<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>") + "<div>" +
         field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
         field(P + ".scroll", feed ? "Long feeds" : "Long posts", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>");
       if (feed) {
         h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it?", { type: "select", options: castOptions() }) + "</div><div>" +
           field(P + ".top", "Top bar", { type: "select", options: [["new", "With the red dot"], ["plain", "No red dot"], ["none", "None"]] }) + "</div></div>");
-        h.push(field(P + ".myStory", "Their own story first", { type: "check" }));
-        h.push(field(P + ".stories", "Stories, one name per line", { type: "area", rows: 2, ph: "Rose (close)\nShane\nscott.h (seen)" }));
+        if (era !== "igc12") {
+          h.push(field(P + ".myStory", "Their own story first", { type: "check" }));
+          h.push(field(P + ".stories", "Stories, one name per line", { type: "area", rows: 2, ph: "Rose (close)\nShane\nscott.h (seen)" }));
+        }
       }
+      if (era === "igc12") h.push('<p class="hint">Instagram had no dark mode in these years, so this is always light.</p>');
+      var lost = igLost(b);
+      if (lost) h.push('<p class="hint fb-warn">' + lost + " that this look doesn't show (" + (era === "igc12" ? "Stories, more than one photo, reposts, share and save buttons, liked-by faces, follow buttons, the menu, story rings, collabs or songs" : "reposts, collabs or songs") +
+        "). They stay in the code, hidden, and show again if you switch the look back.</p>");
     } else {
       // 2012-15 had no night mode, and the Classic looks are always phone width
       h.push('<div class="fb-grid">' + (twcYear(b) === "12" ? "" : "<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>") +
@@ -3129,7 +3161,7 @@
   function looks(c, el) {
     if (!c || isProfile(c) || fresh.indexOf(c.id) < 0 || !el) return;
     var col = el.className.match(/(?:^|\s)colour(\d+)/); if (col) c.colour = col[1];
-    if (!is(el, ".avatar, .avatar, .avatar, [class*=-pfp]")) return;
+    if (!is(el, ".avatar, .face, [class*=-pfp]")) return;
     var img = el.querySelector("img");
     if (img) { c.pic = img.getAttribute("src"); c.alt = img.getAttribute("alt") || ""; c.land = img.classList.contains("landscape"); if (c.alt === "Profile picture of " + nameOf(c)) c.alt = ""; return; }
     var txt = words(el);
@@ -3818,7 +3850,7 @@
     if (is(ks[k], "p.footer")) { var f = ks[k++].querySelector(".msgbar"); if (!f) no(); barBack(b, f, 2); }
     if (ks[k]) no();
     // two pictures at the top, or rows with names: a group, even with no one else talking yet
-    b.group = !!(head.querySelector("span.ig-collab") || body.querySelector("div.row"));
+    b.group = !!(head.querySelector("span.avatars") || body.querySelector("div.row"));
     // the messages first, so the people in the header pictures are already in the cast
     var m = null, shared = [], replies = [], quote = null, lastBubble = null, editNext = null;
     function line(p, who) {
@@ -3908,7 +3940,7 @@
       if (!is(hk[1], "span.hide") || !is(hk[hk.length - 1], "span.btns") || !is(hk[hk.length - 2], "span.hide")) no();
       b.app = true; hk = hk.slice(2, -2);
     }
-    if (is(hk[0], "span.ig-collab")) { pics = kids(hk.shift()); if (pics.length !== 2) no(); b.group = true; }
+    if (is(hk[0], "span.avatars")) { pics = kids(hk.shift()); if (pics.length !== 2) no(); b.group = true; }
     else if (is(hk[0], "span.avatar")) pics = [hk.shift()];
     b.headPic = pics.length > 0;
     if (!is(hk[0], "span.chat-name") || !is(hk[1], "span.hide") || hk[1].textContent !== " - ") no();
@@ -4242,7 +4274,7 @@
     }
     if (!take("span.menu")) no();
     if (take("span.follow.btn")) m.follow = "button";
-    var col = take("span.ig-collab"), pic = col ? col.querySelector(".avatar") : take("span.avatar"); if (!pic) no();
+    var col = take("span.avatars"), pic = col ? col.querySelector(".avatar") : take("span.avatar"); if (!pic) no();
     m.story = pic.classList.contains("story");
     var nw = take("span.who"), nm = nw && kids(nw).length === 1 ? kids(nw)[0] : no();
     // a name typed over a profile's picture (often cut short with "…") belongs to that profile
@@ -4284,7 +4316,12 @@
     var u = sepThen("span"); if (u) { u = u.textContent; m.song = /^♫ /.test(u); m.under = u.replace(/^♫ /, ""); }
     if (pend || k !== ns.length) no();
     // the photo, or a carousel of them
-    if (is(ks[0], "p.photo, div.ig-carousel")) {
+    m.vidMode = "";
+    if (is(ks[0], "p.photo.real.video") && !ks[0].querySelector(":scope > img")) {
+      var pv = ks.shift(); dcVideoBack(pv, m, "dcVideoSrc", "dcVideoTitle"); m.vidMode = "real";
+      var vs = (pv.className.match(/(?:^|\s)(square|portrait)(?:\s|$)/) || [])[1]; m.shape = vs === "square" ? "sq" : vs || ""; m.photos = [];
+    } else if (is(ks[0], "p.photo, div.ig-carousel")) {
+      if (is(ks[0], "p.photo.video")) m.vidMode = "still";
       var pe = ks.shift(), phs = is(pe, "p") ? [pe] : Array.prototype.slice.call(pe.querySelectorAll(".photo"));
       var shape = (phs[0].className.match(/(?:^|\s)(square|portrait)(?:\s|$)/) || [])[1]; m.shape = shape === "square" ? "sq" : shape || "";
       m.photos = phs.map(function (x) {
@@ -4323,7 +4360,7 @@
     if (is(ks[0], "p.counts")) {
       var ll = ks.shift();
       if (ll.classList.contains("liked-by")) {
-        m.likesLine = "faces"; m.faces = Array.prototype.map.call(ll.querySelectorAll(".ig-like-pfp"), function (f) { return byCircle(f).id; });
+        m.likesLine = "faces"; m.faces = Array.prototype.map.call(ll.querySelectorAll(".face"), function (f) { return byCircle(f).id; });
         // the name in "Liked by": the first face's own, or typed
         var lb = ll.querySelector(":scope > b"), f0 = char(m.faces[0]);
         m.likedBy = !lb || lb.querySelector("[class*=pfp-]") || f0 && !isProfile(f0) && words(lb) === igName(f0) ? "" : words(lb);
@@ -4351,12 +4388,14 @@
   READERS.ig = function (els) {
     var feed = els[0].classList.contains("ig-feed"), b = newBlock(feed ? "igfeed" : "igone");
     if (!feed) {
-      settings(b, els[0], "ig", function (c) { return c === "post"; });
+      settings(b, els[0], "ig", function (c) { return c === "post" || /^igc1[26]$/.test(c) && (b.era = c); });
+      if (b.era === "igc12" && b.theme) no();
       els.forEach(function (el) { b.msgs.push(igPostBack(b, el)); });
       return b;
     }
     if (els.length !== 1) no();
-    settings(b, els[0], "ig-feed", function (c) { return c === "app"; });
+    settings(b, els[0], "ig-feed", function (c) { return c === "app" || /^igc1[26]$/.test(c) && (b.era = c); });
+    if (b.era === "igc12" && b.theme) no();
     var ks = kids(els[0]); if (ks.length !== 1 || !is(ks[0], "div.app-screen")) no();
     ks = kids(ks[0]);
     b.top = "none"; b.myStory = false;
@@ -4380,7 +4419,7 @@
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
   // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
-  var SPLIT_SAFE = ["+p.call-bar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "-dc:p.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.ig-collab", "span.ig-like-pfp", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["+p.call-bar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "-dc:p.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.photo.real", "ig:p.photo.real.video", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.face", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
@@ -4658,7 +4697,7 @@
         var ns = Array.prototype.slice.call(hd.childNodes), dash = ns.findIndex(function (n) { return is(n, "span.hide") && n.textContent === " - "; });
         if (dash < 0) return;
         var st = 0;
-        ns.slice(0, dash).forEach(function (n, i) { if (is(n, ".avatar, .ig-collab, .btns")) st = i + 1; });
+        ns.slice(0, dash).forEach(function (n, i) { if (is(n, ".avatar, .avatars, .btns")) st = i + 1; });
         while (st < dash && ns[st].nodeType === 3 && !ns[st].nodeValue.trim()) st++;
         if (st > 0 && is(ns[st - 1], ".btns") && is(ns[st], "span.hide")) st++;
         var w = document.createElement("span"); w.className = "chat-name";
@@ -4716,7 +4755,7 @@
           hit = true;
         }
         while (is(ns[i], ".menu, .follow.btn, .ig-following")) i++;
-        if (!is(ns[i], ".avatar, .ig-collab")) return;
+        if (!is(ns[i], ".avatar, .avatars")) return;
         wrap(ns[i + 1]);
         var and = p.querySelector(":scope > span.ig-and"); if (!and) return;
         var ks = kids(p), j = ks.indexOf(and);
