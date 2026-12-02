@@ -2436,7 +2436,7 @@
     function walk(node) {
       var out = "";
       node.childNodes.forEach(function (n) {
-        if (n.nodeType === 3) { out += esc(n.nodeValue.replace(/[\s\u00a0]+/g, " ")); return; }
+        if (n.nodeType === 3) { out += esc(n.nodeValue.replace(/\u200b/g, "").replace(/[\s\u00a0]+/g, " ")); return; }
         if (n.nodeType !== 1 || /^(SCRIPT|STYLE|META|TITLE|LINK|XML)$/.test(n.tagName)) return;
         var tag = STORY_TAGS[n.tagName], inner = walk(n), st = n.getAttribute("style") || "";
         // Google Docs and Word mark bold, italic, underline and crossed-out words with styles
@@ -2453,7 +2453,9 @@
           var o = n.querySelector(".orig"), tn = n.querySelector(".tltn");
           if (!o || !tn) { out += inner; return; }
           var tc = tn.cloneNode(true); tc.querySelectorAll(".hide").forEach(function (x) { x.remove(); });
-          var ow = walk(o), tw = walk(tc);
+          // the words stay inline: a paragraph caught in them by the selection is taken out
+          var inline = function (x) { return x.replace(/<\/?(p|h3|blockquote|ul|ol|li|hr|br)>/g, " ").replace(/\s+/g, " ").trim(); };
+          var ow = inline(walk(o)), tw = inline(walk(tc));
           out += ow.trim() && tw.trim() ? tlLink(ow, tw, n.classList.contains("egg")) : ow; return;
         }
         if (tag === "a") {
@@ -2513,7 +2515,7 @@
     return h.join("");
   }
   // in the box, the words that swap in can't be typed over: the button changes them
-  function rteHTML(html) { return cleanStory(html).replace(/<span class="tltn">/g, '<span class="tltn" contenteditable="false">'); }
+  function rteHTML(html) { return cleanStory(html); }
   // the Translation and Easter egg buttons: wrap the selected words, or change or take off the one the cursor is in
   function rteTl(box, egg) {
     var sel = document.getSelection(), r = sel.rangeCount ? sel.getRangeAt(0) : null;
@@ -2523,21 +2525,39 @@
       var tn = a.querySelector(".tltn").cloneNode(true); tn.querySelectorAll(".hide").forEach(function (x) { x.remove(); });
       var now = prompt((a.classList.contains("egg") ? "The hidden text" : "The translation") + ". Change it, or empty the box to take it off:", tn.textContent);
       if (now === null) return;
-      if (!now.trim()) { var o = a.querySelector(".orig"); while (o.firstChild) a.parentNode.insertBefore(o.firstChild, a); a.remove(); }
+      if (!now.trim()) unwrapTl(a);
       else { var w = a.querySelector(".tltn"); w.innerHTML = '<span class="hide"> (</span>' + esc(now.trim()) + '<span class="hide">)</span>'; a.classList.toggle("egg", egg); }
       return true;
     }
     if (!r || r.collapsed || !box.contains(r.commonAncestorContainer) || !r.toString().trim()) { alert("Select some words first."); return; }
+    // keep it to one paragraph: a selection that runs on (like a triple click) stops at the end of the first one
+    var BLK = "p, h3, li, blockquote, div";
+    var blockOf = function (n) { var e = n.nodeType === 1 ? n : n.parentNode; e = e && e.closest(BLK); return e && e !== box && box.contains(e) ? e : null; };
+    var sb = blockOf(r.startContainer);
+    if (!sb && r.startContainer === box) { var first = box.childNodes[r.startOffset]; if (first && first.nodeType === 1 && first.matches(BLK)) { sb = first; r.setStart(first, 0); } }
+    if (sb && !sb.contains(r.endContainer)) r.setEnd(sb, sb.childNodes.length);
+    if (!r.toString().trim()) { alert("Select some words first."); return; }
     var hid = prompt(egg ? "What's the hidden text behind \"" + r.toString().trim() + "\"?" : "What does \"" + r.toString().trim() + "\" mean?");
     if (!hid || !hid.trim()) return;
     var wrap = document.createElement("span");
     wrap.innerHTML = tlLink("", esc(hid.trim()), egg);
-    var link = wrap.firstChild;
-    link.querySelector(".orig").appendChild(r.extractContents());
-    link.querySelector(".tltn").setAttribute("contenteditable", "false");
+    var link = wrap.firstChild, words = r.extractContents();
+    // only the words go in: any paragraph caught up in them is opened out
+    words.querySelectorAll && words.querySelectorAll(BLK).forEach(function (x) { while (x.firstChild) x.parentNode.insertBefore(x.firstChild, x); x.remove(); });
+    link.querySelector(".orig").appendChild(words);
     r.insertNode(link);
-    sel.removeAllRanges();
+    // somewhere to carry on typing after it, outside the hidden words
+    var after = link.nextSibling;
+    if (!after || after.nodeType !== 3 || !after.nodeValue) { after = document.createTextNode("\u200b"); link.parentNode.insertBefore(after, link.nextSibling); }
+    var c = document.createRange(); c.setStart(after, after.nodeValue === "\u200b" ? 1 : 0); c.collapse(true);
+    sel.removeAllRanges(); sel.addRange(c);
     return true;
+  }
+  // take a translation or easter egg off, keeping the words
+  function unwrapTl(a) {
+    var o = a.querySelector(".orig");
+    if (o) while (o.firstChild) a.parentNode.insertBefore(o.firstChild, a);
+    a.remove();
   }
   // the box saves as you type; the buttons work on the selected words
   document.addEventListener("input", function (e) {
@@ -2556,6 +2576,12 @@
     if (!box.contains(document.getSelection().anchorNode)) box.focus();
     document.execCommand("defaultParagraphSeparator", false, "p");
     if (cmd === "tl" || cmd === "egg") { if (!rteTl(box, cmd === "egg")) return; }
+    else if (cmd === "removeFormat") {
+      var cs = document.getSelection(), cr = cs.rangeCount ? cs.getRangeAt(0) : null;
+      if (cr) box.querySelectorAll("a.tl").forEach(function (a) { if (cr.intersectsNode(a)) unwrapTl(a); });
+      document.execCommand("removeFormat", false, null);
+      document.execCommand("unlink", false, null);
+    }
     else if (cmd === "link") {
       var url = prompt("The web address for the link:", "https://");
       if (url && /^(https?:|mailto:)/i.test(url.trim())) document.execCommand("createLink", false, url.trim());
@@ -4078,7 +4104,7 @@
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
   // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
-  var SPLIT_SAFE = ["+p.call-bar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "-dc:p.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.ig-collab", "span.ig-like-pfp", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["+p.call-bar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "-dc:p.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.ig-collab", "span.ig-like-pfp", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
@@ -4126,7 +4152,7 @@
     var words = kids.some(function (k) { return k.kind === "text"; });
     var blocky = kids.some(function (k) { return k.kind === "el" && FMT_BLOCK.indexOf(k.tag) >= 0; });
     if (n.tag === "pre") return null;
-    var named = kids.some(function (k) { return k.kind === "el" && k.classes.length; });
+    var named = kids.some(function (k) { return k.kind === "el" && (k.classes.length || k.tag === "iframe" || k.tag === "video"); }); // a part has a class, or is a real video
     function on(list, x) { return list.indexOf(x) >= 0 || list.indexOf(app + ":" + x) >= 0; }
     var sig = fmtSig(n), safe = on(FMT_SAFE, sig), wsafe = on(FMT_WORDS, sig);
     if (parent && on(FMT_ONE, parent + " > " + sig)) return [pad + fmtOne(n).trim()];
