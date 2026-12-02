@@ -403,6 +403,41 @@ window.FB_EXAMPLES = [
     ]
   },
   {
+    label: "Tumblr: a reblog chain",
+    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "fridge-enthusiast", colour: "8", initials: "FE", showInitials: true}, {name: "sleepy-teapot-82", colour: "5", showInitials: true, pic: "https://images.squidge.org/images/2026/11/16/tumblrcube.png", alt: "Profile picture of sleepy-teapot-82, Tumblr's default cube on blue", picColour: true}],
+    chat: {type: "tbone"},
+    msgs: [
+      ["fridge-enthusiast", "", {time: "18m ago", likes: "2,982", replies: "31", tbChain: [{follow: true, who: "Luca", time: "6h ago", text: "my cat has learned how to open the fridge. I am no longer in charge of this household"}, {reblog: true, who: "Ilya", time: "5h ago", text: "This is not a problem. This is a cat with ambition. Give him a job"}, {reblog: true, who: "Shane", time: "5h ago", text: "or you could put a child lock on the fridge?"}, {reblog: true, who: "Ilya", time: "4h ago", text: "coward"}, {reblog: true, who: "sleepy-teapot-82", time: "2h ago", text: "op please keep us updated on the cat's career"}], reblog: true, rbFrom: "sleepy-teapot-82", tbTags: "#cats #the cat is right #I love this website", reblogs: "1,204"}]
+    ]
+  },
+  {
+    label: "Tumblr: a poll",
+    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}],
+    chat: {type: "tbone"},
+    msgs: [
+      ["rinkrat", "how do you watch the games", {time: "1h ago", likes: "1,077", replies: "41", poll: "On the couch, screaming 52%\nAt the rink, screaming 31%\nThrough my fingers 12%\nSee Results 5%", pollinfo: "Remaining time: 6 days 23 hours", pollTap: true, pollVote: "pick", checks: "4", pollPick: [["52", "31", "12", "5"], ["52", "31", "12", "5"], ["52", "31", "12", "5"], ["52", "31", "12", "5"]], pollPickInfo: ["4,813 votes · Remaining time: 6 days 23 hours", "4,813 votes · Remaining time: 6 days 23 hours", "4,813 votes · Remaining time: 6 days 23 hours", "4,813 votes · Remaining time: 6 days 23 hours"], pollVoter: "Luca", tbTags: "#polls #the neighbours have complained", reblogs: "612"}]
+    ]
+  },
+  {
+    label: "Tumblr: a dashboard",
+    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "Rose", profile: "rose"}, {name: "benchwarmer88", colour: "3", showInitials: false}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}],
+    chat: {type: "tbfeed", top: "plain", tbTabs: true, tbTab: "0", tbNav: true, tbNavOn: "0"},
+    msgs: [
+      ["Luca", "Commissions are closed right now, sorry!\nBut a cat in armour is a very good idea and I might steal it.", {time: "37m ago", acc: "art", likes: "89", replies: "4", asks: [{who: "benchwarmer88", verb: "asked", text: "Do you take commissions? I would like a drawing of my cat as a knight"}], tbTags: "#answered #knight cat agenda", reblogs: "12"}],
+      ["Luca", "the fridge saga continues\n[photos]\nupdate: he has not learned to close the fridge. <<@oghollanovtruther>> he still does not have a job", {time: "1h ago", photos: [{url: "https://images.squidge.org/images/2026/11/16/Cat1.jpg", alt: "Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind"}, {url: "https://images.squidge.org/images/2026/11/16/Cat3.jpg", alt: "Black and white cat holding out a paw daintily, on a beige and green cat tree", land: true}, {url: "https://images.squidge.org/images/2026/11/16/Cat4.jpg", alt: "Black and white cat sitting in an opened red suitcase, on a red patterned rug"}], likes: "612", replies: "9", rows: "1 2", tbTags: "#cats #the fridge saga", reblogs: "146"}],
+      ["Rose", "", {time: "1h ago", likes: "1,307", replies: "3", quote: "I go where I want.", source: "Scott Hunter, to a very brave reporter", tbTags: "#iconic #no further questions", reblogs: "418"}],
+      ["rinkrat", "", {time: "2h ago", likes: "2,079", replies: "22", chat: "Shane: why are you awake\nIlya: thinking\nShane: that's never good", tbTags: "#hollanov #this is how I imagine every night", reblogs: "803"}]
+    ]
+  },
+  {
+    label: "Tumblr: an old-style reblog chain",
+    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
+    chat: {type: "tbone"},
+    msgs: [
+      ["rinkrat", "this is the content I'm here for", {time: "2h ago", likes: "240", tbChain: [{who: "luca-blogs-things", text: "hot take: the zamboni driver is the most powerful person in any building"}, {who: "Shane", text: "he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word"}, {who: "Ilya", text: "I was there. It was a very big sandwich. He was right to finish it"}], oldStyle: true, reblog: true, rbFrom: "oghollanovtruther", title: "I just noticed something", tbTags: "#zamboni #sandwich", noReplies: true, noShare: true, reblogs: "61", via: "oghollanovtruther", notes: "4,812", notesDate: "Mar 16th, 2014"}]
+    ]
+  },
+  {
     label: "Discord: a server channel",
     cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "jackiepike", colour: "8", pic: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Profile picture of jackiepike, a hockey goal" },
       { name: "RideBot", colour: "7", showInitials: false }, { name: "Ilya", profile: "ilya" }, { name: "Luca", profile: "luca" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
