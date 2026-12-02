@@ -311,7 +311,7 @@ window.FB_EXAMPLES = [
       { name: "Sam", colour: "8", pic: CAT2, alt: "Profile picture of Sam, a black and white cat screaming at the camera" },
       { name: "Ash", colour: "9", pic: LILYPIC, alt: "Profile picture of Ash, a close-up photo of an Asiatic lily", land: true },
       { name: "Mar", colour: "10", pic: LAVPIC, alt: "Profile picture of Mar, a lavender flower", land: true }],
-    chat: { type: "igfeed", pov: "Ilya", top: "new", myStory: true, stories: "Rose (close)\nShane\nLuca\nScott" },
+    chat: { type: "igfeed", pov: "Ilya", top: "new", igStories: true, myStory: true, stories: "Rose (close)\nShane\nLuca\nScott" },
     msgs: [
       ["Rose", "made enough for the whole committee. nobody came. <<#galaprep>>", { time: "20 minutes ago", under: "Ottawa, Ontario", capName: "RoseLandry",
         photos: [{ desc: "A photo of a very large lasagne, with one corner already missing" }], likes: "312", likeClick: false, likesLine: "count", noSave: true,
@@ -355,7 +355,7 @@ window.FB_EXAMPLES = [
   {
     label: "Classic Instagram: a 2016-20 feed",
     cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
-    chat: { type: "igfeed", era: "igc16", pov: "Ilya", top: "new", myStory: true, stories: "Rose\nShane", igNav: true },
+    chat: { type: "igfeed", era: "igc16", pov: "Ilya", top: "new", igStories: true, myStory: true, stories: "Rose\nShane", igNav: true },
     msgs: [
       ["Rose", "night shoots. send snacks", { time: "2 hours ago", under: "Los Angeles, California", capName: "RoseLandry",
         photos: [{ desc: "A photo of a film set at night, with a ring of lights round an empty chair" }], likes: "9,804", likesLine: "count", cmCount: "210", comments: "shane.h: on their way" }],
