@@ -671,7 +671,7 @@
     if (m.from === "dccall") {
       // a call in a DM: the phone, the title, how long and when, then who was in it
       var fc = (m.callFaces || []).map(char).filter(Boolean);
-      return '<div class="call' + (m.missed ? " missed" : "") + '"><span class="ic ic-phone">&#128222;</span><span class="hide"> </span><b>' + fmt(t(m.text) || (m.missed ? "Missed call" : "Call Ended")) +
+      return '<div class="call' + (m.ongoing ? " ongoing" : m.missed ? " missed" : "") + '"><span class="ic ic-phone">&#128222;</span><span class="hide"> </span><b>' + fmt(t(m.text) || (m.ongoing ? "Ongoing Call" : m.missed ? "Missed call" : "Call Ended")) +
         '</b><span class="hide"> - </span><span class="length">' + esc(t(m.callLen)) + "</span>" +
         (fc.length ? '<span class="faces">' + fc.map(function (c) {
           return isProfile(c) ? '<span class="face"><span class="pfp pfp-' + slugOf(c) + '"></span></span>' : '<span class="face ' + colourClass(c) + '">' + esc(initials(c)) + "</span>";
@@ -734,10 +734,18 @@
     return b.dcBack ? '<span class="back"><span class="ic ic-back">&#8592;</span>' + (t(b.dcBadge) ? '<span class="badge"><span class="hide"> (</span>' + esc(t(b.dcBadge)) + '<span class="hide">)</span></span>' : "") + "</span>" : "";
   }
   // the buttons at the top right: call, video and search, or fewer
-  var DC_HEAD_BTNS = { phone: "&#128222;", video: "&#127909;", search: "&#128269;" };
+  // during a call: the call button turns green, or (when you're in it) a hang up button takes the place of call and video
+  var DC_HEAD_BTNS = { phone: "&#128222;", video: "&#127909;", search: "&#128269;", hangup: "&#128222;" };
   function dcHeadBtnsHTML(b) {
     if (!b.dcHeadBtns) return "";
-    return '<span class="btns">' + t(b.headSet || "phone video search").split(/\s+/).map(function (x) { return '<span class="ic ic-' + x + '">' + DC_HEAD_BTNS[x] + "</span>"; }).join("") + "</span>";
+    var xs = t(b.headSet || "phone video search").split(/\s+/);
+    if (b.dcCall === "in") xs = ["hangup"].concat(xs.filter(function (x) { return x === "search"; }));
+    return '<span class="btns">' + xs.map(function (x) { return '<span class="ic ic-' + x + (x === "phone" && b.dcCall === "ongoing" ? " ongoing" : "") + '">' + DC_HEAD_BTNS[x] + "</span>"; }).join("") + "</span>";
+  }
+  // what they're playing, under the name at the top (in a group, in place of how many are online)
+  function dcStatusHTML(b) {
+    if (t(b.dcGame)) return '<span class="hide"> - </span><span class="status"><span class="ic ic-game">&#127918;</span> ' + esc(t(b.dcGame)) + "</span>";
+    return b.chan === "group" && t(b.online) ? '<span class="hide"> - </span><span class="status">' + esc(t(b.online)) + "</span>" : "";
   }
   // a group's picture: one person's, or two overlapping
   function dcGroupPics(b, tag) {
@@ -768,12 +776,14 @@
     var dm = dcDm(b), grp = b.chan === "group" || b.chan === "group-none", L = ['<div class="' + containerClass(b, "dc") + '">'];
     // the header: a back arrow (with a count of unread messages), the picture or symbol, the name, then the call and search buttons
     if (b.chan === "group") L.push('  <p class="mob-header">' + dcBackHTML(b) + dcGroupPics(b, "span") + '<span class="chat-name">' + esc(t(b.title) || "Group") + "</span>" +
-      (t(b.online) ? '<span class="hide"> - </span><span class="status">' + esc(t(b.online)) + "</span>" : "") + dcHeadBtnsHTML(b) + "</p>");
+      dcStatusHTML(b) + dcHeadBtnsHTML(b) + "</p>");
     else if (b.chan !== "none" && b.chan !== "dm-none" && !grp) L.push('  <p class="mob-header' + (b.chan === "dm" ? '">' : " " + b.chan + '">') +
       dcBackHTML(b) + (b.chan === "dm" ? dcHeadPic(b) : "") + '<span class="hide">' + (dm ? "@" : "#") + ' </span><span class="chat-name' + (/^\d+$/.test(b.nameColour) ? " colour" + b.nameColour : "") +
         (dm && b.namePfp !== false && dcWith(b) && isProfile(dcWith(b)) ? " pfp-" + slugOf(dcWith(b)) : "") + '">' + dcTitle(b) + "</span>" +
       (!dm && t(b.sub) ? '<span class="hide"> - </span><span>' + esc(t(b.sub)) + "</span>" : "") +
-      dcHeadBtnsHTML(b) + "</p>");
+      dcStatusHTML(b) + dcHeadBtnsHTML(b) + "</p>");
+    // a video call: their video, over the top right of the chat
+    if (picUrl(b.callVideo || "")) L.push('  <p class="call-video"><img src="' + esc(picUrl(b.callVideo)) + '" alt="' + esc(t(b.callVideoAlt)) + '"></p>');
     // a blank line between the rows and the lines between them, to make the code easier to read
     var body = [], row = null;
     function add(lines) { body = body.concat(body.length ? [""] : [], lines); }
@@ -854,6 +864,10 @@
     var ty = (b.typers || []).map(char).filter(Boolean);
     if (ty.length) L.push('  <p class="dc-typing typing-indicator"><span></span><span></span><span></span>' + (ty.length > 3 ? "Several people are typing..." :
       ty.map(function (c) { return "<b>" + esc(dcPlain(c)) + "</b>"; }).reduce(function (s, x, i, a) { return s + (i ? (i === a.length - 1 ? " and " : ", ") : "") + x; }, "") + (ty.length > 1 ? " are typing..." : " is typing...")) + "</p>");
+    // in a call: your picture and name at the very bottom, then the mic, speaker and hang up buttons
+    var cb = b.callBar && (char(b.callBarWho) || char(b.pov) || S.cast[0]);
+    if (cb) L.push('  <p class="call-bar">' + dcAvatar(cb) + '<span class="hide"> </span>' + esc(dcPlain(cb)) +
+      '<span class="btns"><span class="ic ic-mic">&#127908;</span><span class="ic ic-speaker">&#128266;</span><span class="ic ic-hangup red">&#128222;</span></span></p>');
     L.push("</div>");
     return L.join("\n");
   }
@@ -1717,7 +1731,7 @@
     if (m.from === "dccall") {
       // how long and when, missed or not, and the little faces of who was in the call
       if (!m.callFaces) m.callFaces = [];
-      h.push('<div class="fb-extras"><div class="fb-row">' + field(P + ".callLen", "", { ph: "an hour – 05/10/2026 14:40" }) + field(P + ".missed", "Missed", { type: "check", re: true }) + "</div>" +
+      h.push('<div class="fb-extras"><div class="fb-row">' + field(P + ".callLen", "", { ph: m.ongoing ? "00:00:06 – Tap to join" : "an hour – 05/10/2026 14:40" }) + (m.ongoing ? "" : field(P + ".missed", "Missed", { type: "check", re: true })) + field(P + ".ongoing", "Going on now", { type: "check", re: true }) + "</div>" +
         '<p class="hint">Who was in the call:</p>' + m.callFaces.map(function (id, k) {
           return '<div class="fb-row">' + field(P + ".callFaces." + k, "", { type: "select", options: castOptions() }) + btn("callface-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>";
         }).join("") + btn("callface-add:" + bi + ":" + mi, "+ Someone in the call") + "</div>");
@@ -2133,7 +2147,8 @@
     h.push("</div>");
     if (head) h.push('<div class="fb-row">' + field(P + ".dcBack", "Back arrow", { type: "check", re: true }) + (b.dcBack ? field(P + ".dcBadge", "", { ph: "Unread (like 12)", cls: "fb-time" }) : "") +
       field(P + ".dcHeadBtns", "Call and search buttons", { type: "check", re: true }) +
-      (b.dcHeadBtns ? field(P + ".headSet", "", { type: "select", options: [["", "Call, video and search"], ["phone search", "Call and search"], ["phone video", "Call and video"], ["search", "Search"]] }) : "") + "</div>" +
+      (b.dcHeadBtns ? field(P + ".headSet", "", { type: "select", options: [["", "Call, video and search"], ["phone search", "Call and search"], ["phone video", "Call and video"], ["search", "Search"]] }) +
+        field(P + ".dcCall", "", { type: "select", options: [["", "No call"], ["ongoing", "A call going on (green button)"], ["in", "In the call (hang up button)"]] }) : "") + "</div>" +
       (grp ? "" : field(P + ".nameColour", "Name colour", { type: "select", options: [["", "Plain"]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; })) })));
     if (b.chan === "group-none") h.push(field(P + ".title", "Group name", { ph: "Ilya's Car of Doom" }));
     if (grp) {
@@ -2150,6 +2165,8 @@
             field(O + ".bottom", "", { ph: "A grey line under it" }) + btn("gopt-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
         }).join("") + btn("gopt-add:" + i, "+ A button") + "</div>");
     }
+    if (head) h.push(field(P + ".dcGame", "What they're playing, under the name (a game)", { ph: "Scrivener" }) +
+      '<div class="fb-row">' + field(P + ".callVideo", "A video call (their video, over the top right)", { type: "url", ph: "Picture link" }) + field(P + ".callVideoAlt", "", { ph: "Describe the picture" }) + "</div>");
     if (b.chan === "dm") h.push(field(P + ".dcStatus", "Their status", { type: "select", options: [["", "Offline"], ["online", "Online"], ["idle", "Idle"], ["dnd", "Do not disturb"]] }));
     if (head && !dm && !grp) h.push(field(P + ".sub", "What the channel is for", { ph: "for general conversation (keep it clean!)" }));
     if (dm) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose screen is it?", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
@@ -2186,6 +2203,8 @@
     h.push('<details class="fb-foot"' + (b.footOpen !== false ? " open" : "") + ' data-open="' + P + '.footOpen"><summary>Footer</summary>');
     h.push(field(P + ".bar", "Message box", { type: "select", re: true, options: [["none", "None"], ["empty", "Yes"]] }));
     if (b.bar === "empty") h.push(field(P + ".dcFootBtns", "Gift, emoji and voice buttons beside it", { type: "check" }));
+    h.push('<div class="fb-row">' + field(P + ".callBar", "In a call (a bar at the bottom with the mic, speaker and hang up buttons)", { type: "check", re: true }) +
+      (b.callBar ? field(P + ".callBarWho", "", { type: "select", options: [["", "Whose screen it is"]].concat(castOptions()) }) : "") + "</div>");
     h.push('<p class="hint">Who\'s typing, under the message box:' + help(P + ".typers") + "</p>");
     b.typers.forEach(function (x, k) {
       h.push('<div class="fb-row">' + field(P + ".typers." + k, "", { type: "select", options: castOptions() }) + btn("typer-del:" + i + ":" + k, "&times;", "Remove") + "</div>");
@@ -2857,8 +2876,19 @@
         b.dcBadge = bg ? bg.textContent : "";
       }
       if (is(hk[hk.length - 1], "span.btns")) {
-        var hs = kids(hk.pop()).map(function (x) { var y = (x.className.match(/(?:^|\s)ic-([a-z]+)/) || [])[1]; if (!DC_HEAD_BTNS[y]) no(); return y; }).join(" ");
+        var hs = kids(hk.pop()).map(function (x) {
+          var y = (x.className.match(/(?:^|\s)ic-([a-z]+)/) || [])[1]; if (!DC_HEAD_BTNS[y]) no();
+          if (y === "hangup") b.dcCall = "in"; else if (x.classList.contains("ongoing")) b.dcCall = "ongoing";
+          return y;
+        }).filter(function (y) { return y !== "hangup"; }).join(" ");
+        if (b.dcCall === "in") hs = hs ? "phone video " + hs : "phone video";
         b.dcHeadBtns = true; b.headSet = hs === "phone video search" ? "" : hs;
+      }
+      // what they're playing
+      var gs = hk[hk.length - 1];
+      if (is(gs, "span.status") && is(gs.firstElementChild, "span.ic-game")) {
+        hk.pop(); if (!is(hk.pop(), "span.hide")) no();
+        var gc = gs.cloneNode(true); gc.firstElementChild.remove(); b.dcGame = gc.textContent.trim();
       }
       // a group: its picture(s) straight before the name, then how many are online
       var grpHead = !ch && (is(hk[0], "span.avatars") || is(hk[0], "span.avatar") && is(hk[1], "span.chat-name"));
@@ -2886,6 +2916,7 @@
       var other = hp ? personBySlug(hp.className.match(/pfp-([a-z0-9-]+)/)[1]) : np ? personBySlug(np[1]) : (hav || hk[1].querySelector(".handle, .name")) ? dcWho(hk[1]) : null;
       if (hav && !hp) looks(other, hav);
     }
+    if (is(ks[k], "p.call-video")) { var vi = ks[k++].querySelector("img"); if (!vi) no(); b.callVideo = vi.getAttribute("src"); b.callVideoAlt = vi.getAttribute("alt") || ""; }
     var body = is(ks[k], "div.mob-body") ? ks[k++] : null;
     if (is(ks[k], "p.footer")) {
       var ft = ks[k++], mb = ft.querySelector(".msgbar"), mt = mb && mb.textContent.match(/^Message ([#@])(.*)$/); b.bar = "empty";
@@ -2898,6 +2929,14 @@
       var pc = !x.children.length && S.cast.filter(function (c) { return isProfile(c) && dcPlain(c) === x.textContent; })[0];
       return (pc || dcWho(x)).id;
     });
+    // the call bar: whose picture and name it is
+    if (is(ks[k], "p.call-bar")) {
+      var cbp = ks[k++], cbk = kids(cbp), cpp = cbk[0] && cbk[0].querySelector(":scope > span.pfp[class*=pfp-]"); if (!is(cbk[0], "span.avatar")) no();
+      var cbx = cbp.cloneNode(true); cbx.querySelectorAll(":scope > span").forEach(function (y) { y.remove(); });
+      var cbc = cpp ? personBySlug(cpp.className.match(/pfp-([a-z0-9-]+)/)[1]) : personByName(words(cbx), true);
+      if (!cpp) looks(cbc, cbk[0]);
+      b.callBar = true; b.callBarWho = cbc.id;
+    }
     if (ks[k]) no();
     var m = null;
     function sys(n) {
@@ -2933,7 +2972,7 @@
     function callBack(n) {
       var ck = kids(n), fs = ck[5];
       if (!is(ck[0], "span.ic-phone") || !is(ck[1], "span.hide") || !is(ck[2], "b") || !is(ck[3], "span.hide") || !is(ck[4], "span.length") || ck.length > 6 || fs && !is(fs, "span.faces")) no();
-      b.msgs.push(m = newMsg("dccall", textBack(inl(ck[2])))); m.missed = n.classList.contains("missed"); m.callLen = ck[4].textContent;
+      b.msgs.push(m = newMsg("dccall", textBack(inl(ck[2])))); m.missed = n.classList.contains("missed"); m.ongoing = n.classList.contains("ongoing"); m.callLen = ck[4].textContent;
       m.callFaces = fs ? kids(fs).map(function (f) {
         if (!is(f, "span.face")) no();
         return dcCircleWho(f).id;
@@ -3591,7 +3630,7 @@
   // stays on one line; one with a block inside puts every child on its own line, two spaces in; one with only inline
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
-  var SPLIT_SAFE = ["div.call", "div.row", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.ig-collab", "span.ig-like-pfp", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["div.call", "div.row", "p.call-bar", "p.call-video", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.ig-collab", "span.ig-like-pfp", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_BOXES = "mob dc tw-feed ig-feed tb-feed twc12-feed twc16-feed tw tw-reply ig igdm tb gm mail twdm wa imsg twc12 twc16".split(" ");
   var FMT_BLOCK = "div p table thead tbody tr td th ul ol li details summary blockquote h1 h2 h3 h4 h5 h6 pre hr".split(" ");
   var FMT_VOID = ["img", "br", "hr", "input"];
