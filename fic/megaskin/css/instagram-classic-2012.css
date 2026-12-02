@@ -11,6 +11,18 @@
 #workskin .ig-feed.igc12 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
 
 /* the blue bar: the logo in the middle and the inbox on the right */
+/* the top bar stays at the top of the screen while the posts scroll under it */
+#workskin .ig-feed.igc12 .header,
+#workskin .ig-feed.igc16 .header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+#workskin .ig-feed.igc16 .header { background: #ffffff; }
+
+#workskin .ig-feed.igc16.theme-dark .header { background: #000000; }
+
 #workskin .ig-feed.igc12 .header {
   min-height: 2.4em;
   padding: 0.25em 0.7em;
@@ -51,13 +63,13 @@
 
 #workskin .ig-feed.igc12 .ig { margin-bottom: 0.9em; }
 
-/* the dark row of buttons along the bottom: home, explore, the blue camera, news and your profile. It goes after the app-screen, so it stays put.
+/* the dark row of buttons along the bottom: home, explore (or search, from 2015), the blue camera, news and your profile. It goes after the app-screen, so it stays put.
    <p class="nav"><span class="tab on"><span class="ic ic-home">&#8962;</span><span class="hide"> Home</span></span> ... </p> */
 #workskin .ig-feed.igc12 .nav {
   display: flex;
   margin: 0;
   padding: 0;
-  background: #262626;
+  background: #27282c;
   border-top: 1px solid #000000;
 }
 
@@ -71,12 +83,14 @@
   height: 3em;
 }
 
-#workskin .ig-feed.igc12 .tab.on { background: #3a3a3a; }
+#workskin .ig-feed.igc12 .tab.on { background: #17181a; }
 
 #workskin .ig-feed.igc12 .tab .ic { width: 1.6em; height: 1.6em; }
 
-/* the camera sits in a blue square */
-#workskin .ig-feed.igc12 .tab:has(> .ic-camera) { background: #3f729b; box-shadow: inset 0 0 0 1px #2c5a80; }
+/* the camera's tab is blue */
+#workskin .ig-feed.igc12 .tab:has(> .ic-camera) { background: #415b83; }
+
+#workskin .ig-feed.igc12 .tab .ic.ic-camera { width: 1.8em; height: 1.8em; }
 
 /* ---- a post ---- */
 #workskin .ig.igc12 .top { padding: 0.55em 5em 0.55em 0.6em; border-bottom: 0; }
@@ -225,12 +239,13 @@
 /* ---- Classic Instagram 2012-16: Icons (the bottom row) ---- */
 #workskin .ig-feed.igc12 .nav .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-white.png); }
 #workskin .ig-feed.igc12 .nav .ic.ic-explore { background-image: url(https://images.squidge.org/images/2026/11/15/star-white.png); }
-#workskin .ig-feed.igc12 .nav .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }
-#workskin .ig-feed.igc12 .nav .ic.ic-news { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
+#workskin .ig-feed.igc12 .nav .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/12/02/ig12-camera-tab-white.png); }
+#workskin .ig-feed.igc12 .nav .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
+#workskin .ig-feed.igc12 .nav .ic.ic-news { background-image: url(https://images.squidge.org/images/2026/12/02/ig12-news-white.png); }
 #workskin .ig-feed.igc12 .nav .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/11/19/tw12-me-white.png); }
 
 /* the page you're on has bright buttons, the rest are faded */
-#workskin .ig-feed.igc12 .nav .tab:not(.on) .ic:not(.ic-camera) { opacity: 0.5; }
+#workskin .ig-feed.igc12 .nav .tab:not(.on) .ic:not(.ic-camera) { opacity: 0.6; }
 
 
 /* <<<<<<<<<< MODULE: Classic Instagram 2012-16 (end) <<<<<<<<<< */
