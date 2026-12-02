@@ -8412,6 +8412,21 @@
 
 #workskin .dc .call-video img { display: block; width: 100%; height: auto; }
 
+/* a call with no video: add no-video, and put their round picture in it instead of a picture of the video.
+   Add speaking to the picture for the green ring round whoever is talking.
+   <p class="call-video no-video"><span class="avatar speaking"><span class="pfp pfp-ilya"></span></span><span class="hide"> [Voice call: irozanov talking]</span></p> */
+#workskin .dc .call-video.no-video {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  background-color: rgb(220, 222, 225);
+}
+
+#workskin .dc .call-video.no-video .avatar { width: 4rem; height: 4rem; font-size: 1.25rem; }
+
+#workskin .dc .call-video .avatar.speaking { box-shadow: 0 0 0 2px rgb(220, 222, 225), 0 0 0 5px rgb(35, 165, 90); }
+
 /* a picture in a message (see CHAT PHOTOS in the Core part) */
 #workskin .dc .photos { max-width: 360px; overflow: hidden; border-radius: 0.5rem; }
 
@@ -9168,6 +9183,11 @@
   background-color: rgb(54, 57, 63);
   border-color: rgb(54, 57, 63);
 }
+
+/* a voice-only call tile */
+#workskin .dc.theme-dark .call-video.no-video { background-color: rgb(43, 45, 49); }
+
+#workskin .dc.theme-dark .call-video .avatar.speaking { box-shadow: 0 0 0 2px rgb(43, 45, 49), 0 0 0 5px rgb(35, 165, 90); }
 
 #workskin .dc.theme-dark .mob-header { color: rgb(255, 255, 255); }
 
