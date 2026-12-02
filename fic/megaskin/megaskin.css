@@ -7457,10 +7457,10 @@
   background-size: contain;
 }
 
-#workskin .dc .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-black.png); }
-#workskin .dc .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-black.png); }
-#workskin .dc .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-black.png); }
-#workskin .dc .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-black.png); }
+#workskin .dc .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/12/02/dc-back-light.png); }
+#workskin .dc .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/12/02/dc-call-light.png); }
+#workskin .dc .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/12/02/dc-video-light.png); }
+#workskin .dc .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/12/02/dc-search-light.png); }
 #workskin .dc .ic.ic-gift { background-image: url(https://images.squidge.org/images/2026/12/01/dc-gift-light.png); }
 #workskin .dc .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-black.png); }
 #workskin .dc .ic.ic-voice { background-image: url(https://images.squidge.org/images/2026/12/01/dc-voice-light.png); }
@@ -8734,10 +8734,10 @@
 
 #workskin .dc.theme-dark .at-symbol::before { background-image: url(https://images.squidge.org/images/2026/11/15/dc-at-dark.png); }
 
-#workskin .dc.theme-dark .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
-#workskin .dc.theme-dark .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
-#workskin .dc.theme-dark .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
-#workskin .dc.theme-dark .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
+#workskin .dc.theme-dark .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/12/02/dc-back-dark.png); }
+#workskin .dc.theme-dark .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/12/02/dc-call-dark.png); }
+#workskin .dc.theme-dark .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/12/02/dc-video-dark.png); }
+#workskin .dc.theme-dark .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/12/02/dc-search-dark.png); }
 #workskin .dc.theme-dark .ic.ic-gift { background-image: url(https://images.squidge.org/images/2026/12/01/dc-gift-dark.png); }
 #workskin .dc.theme-dark .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-white.png); }
 #workskin .dc.theme-dark .ic.ic-voice { background-image: url(https://images.squidge.org/images/2026/12/01/dc-voice-dark.png); }
