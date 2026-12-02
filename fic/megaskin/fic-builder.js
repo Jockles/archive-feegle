@@ -1086,7 +1086,7 @@
     var era = igEra(b); if (!era) return "";
     var n = b.msgs.filter(function (m) {
       if (t(m.reposts) || collabsOf(m).length || m.song) return true;
-      return era === "igc12" && ((m.photos || []).length > 1 || m.story || m.follow || m.likesLine === "faces" || !m.noStats && !m.noSave || m.saved);
+      return era === "igc12" && ((m.photos || []).length > 1 || m.story || m.follow || m.likesLine === "faces" || !m.noStats && (m.noShare === false || m.noSave === false) || m.saved);
     }).length;
     var st = era === "igc12" && b.type === "igfeed" && (t(b.stories) || b.myStory);
     return n ? n + (n === 1 ? " post has things" : " posts have things") : st ? "The feed has Stories" : "";
@@ -1130,15 +1130,17 @@
     // a private post can't be reposted, so its repost button is faded out
     if (m.locked) btns.push(t(m.reposts) ? igStat("repost", m.reposts, " locked") : IG_LOCKED);
     else if (t(m.reposts)) btns.push(igStat("repost", m.reposts));
-    btns.push(igStat("share", ""));
-    if (!m.noSave) btns.push(igSaveTog(m.saved));
+    // 2012-16 had no share or save buttons, so they're left out there unless the post was given them
+    var e12 = igEra(b) === "igc12";
+    if (!(m.noShare !== undefined ? m.noShare : e12)) btns.push(igStat("share", ""));
+    if (!(m.noSave !== undefined ? m.noSave : e12)) btns.push(igSaveTog(m.saved));
     if (!m.noStats) L = L.concat(['<div class="stats">'], btns, ["</div>"]); // a post can leave the buttons out
     var faces = (m.faces || []).map(char).filter(Boolean);
     if (m.likesLine === "faces" && faces.length) L.push('<p class="counts liked-by"><span class="faces">' + faces.map(function (f) { return circle("face", f, null); }).join("") +
       "</span>Liked by <b>" + (t(m.likedBy) ? esc(t(m.likedBy)) : igNameHTML(faces[0], null)) + "</b> and <b>others</b></p>");
     // "312 likes" under the buttons is from an older Instagram, so the builder leaves it out for now (OLD_LIKES),
     // unless a post read in from older HTML has it
-    else if ((OLD_LIKES ? (m.likesLine || "count") === "count" : m.likesLine === "count") && t(m.likes)) L.push('<p class="counts">' + esc(t(m.likes)) + " " + plural(m.likes, "like", "likes") + "</p>");
+    else if ((OLD_LIKES ? (m.likesLine || "count") === "count" : m.likesLine === "count") && (t(m.likes) || t(m.likesCount))) L.push('<p class="counts">' + esc(t(m.likesCount) || t(m.likes)) + " " + plural(t(m.likesCount) || m.likes, "like", "likes") + "</p>");
     // the name before the caption: from the profile, or typed
     if (t(m.text)) L.push('<p class="caption"><b>' + (t(m.capName) ? esc(t(m.capName)) : igNameHTML(c, a)) + "</b> " + igCaption(m.text) + (m.more ? (m.moreDots === false ? "" : "... ") + '<span class="ig-more">more</span>' : "") + "</p>");
     if (m.viewAll && t(m.cmCount)) L.push('<p class="ig-view-all">View all ' + esc(t(m.cmCount)) + " comments</p>");
@@ -2241,6 +2243,7 @@
       if (!m.likesLine) m.likesLine = OLD_LIKES ? "count" : "none";
       h.push(field(P + ".likesLine", "Line under the buttons", { type: "select", re: true, options: old ? [["count", "The number of likes"]].concat(!e12 || m.likesLine === "faces" ? [["faces", "Liked by, with faces"]] : [], [["none", "Nothing"]]) :
         (OLD_LIKES || m.likesLine === "count" ? [["count", "The number of likes"]] : []).concat([["faces", "Liked by, with faces"], ["none", "Nothing"]]) }));
+      if (m.likesLine === "count") h.push(field(P + ".likesCount", "", { ph: "The number in full, if it isn't the same as Likes (12,140)" }));
       if (m.likesLine === "faces") {
         if (!m.faces) m.faces = [];
         m.faces.forEach(function (f, k) {
@@ -4345,7 +4348,7 @@
           gap: is(pv, "span.hide"), name: tn === dn ? "" : tn };
       });
     }
-    var act = is(ks[0], "div.stats") ? ks.shift() : null; m.noStats = !act; m.noSave = !!act && !act.querySelector(".ic-save");
+    var act = is(ks[0], "div.stats") ? ks.shift() : null; m.noStats = !act; m.noSave = !!act && !act.querySelector(".ic-save"); m.noShare = !!act && !act.querySelector(".ic-share");
     kids(act || document.createElement("div")).forEach(function (x) {
       // the number is what's left once the icon, the hidden words and the liked number are taken out
       var num = function () { var c = (x.querySelector(":scope > summary") || x).cloneNode(true); c.querySelectorAll(".ic, .hide, .on").forEach(function (r) { r.remove(); }); return c.textContent.trim(); };
@@ -4364,6 +4367,10 @@
         // the name in "Liked by": the first face's own, or typed
         var lb = ll.querySelector(":scope > b"), f0 = char(m.faces[0]);
         m.likedBy = !lb || lb.querySelector("[class*=pfp-]") || f0 && !isProfile(f0) && words(lb) === igName(f0) ? "" : words(lb);
+      } else {
+        // "312 likes": the number can be written out in full while the button has it short (12.1K)
+        var lc = ll.textContent.match(/^(.+) likes?$/); if (!lc) no();
+        m.likesCount = lc[1] === t(m.likes) ? "" : lc[1];
       }
     } else if (t(m.likes)) m.likesLine = "none";
     if (is(ks[0], "p.caption")) {
@@ -4419,7 +4426,7 @@
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
   // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
-  var SPLIT_SAFE = ["+p.call-bar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "-dc:p.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.photo.real", "ig:p.photo.real.video", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.face", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["+p.call-bar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "-dc:p.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-call", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.gm-pfp", "span.handle.acc-rpf", "span.face", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
