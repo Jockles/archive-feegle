@@ -65,14 +65,14 @@ window.Tutorial = function (steps) {
     if (a === "back") go(step - 1);
     if (a === "next") { if (step === steps.length - 1) { step = 0; toggle(false); } else go(step + 1); }
   });
-  // a ?'s pop-up help floats over the page, under the ? (or above it if there's no room)
+  // a ?'s pop-up help floats over the page, above the ? so it doesn't cover the box it's about (or under it if there's no room)
   function place(e) {
     var h = e.target.closest ? e.target.closest(".tut-help") : null;
     var pop = h && h.firstElementChild;
     if (!pop || root.classList.contains("help-on")) return;
     var r = h.getBoundingClientRect();
     pop.style.left = Math.max(16, Math.min(r.left, window.innerWidth - 16 - pop.offsetWidth)) + "px";
-    pop.style.top = (r.bottom + pop.offsetHeight > window.innerHeight - 8 ? r.top - pop.offsetHeight : r.bottom) + "px";
+    pop.style.top = (r.top - pop.offsetHeight - 4 < 8 ? r.bottom + 4 : r.top - pop.offsetHeight - 4) + "px";
   }
   document.addEventListener("mouseover", place);
   document.addEventListener("focusin", place);
