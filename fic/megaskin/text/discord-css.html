@@ -646,9 +646,17 @@
 
 #workskin .dc .call-bar .ic.ic-hangup.red { background-color: rgb(218, 55, 60); ... }
 
-#workskin .dc .call-video { position: absolute; z-index: 101; top: 68px; right: 0.75rem; width: 50%; ... }</code></pre>
+#workskin .dc .call-video { position: absolute; z-index: 101; top: 68px; right: 0.75rem; width: 50%; ... }
 
-<p><code>ongoing</code> swaps the grey phone for a green one, on a call box or on the call button in the header. The call bar sits under the message box: the picture is placed in its padding on the left and the buttons on the right, each a rounded square with its icon drawn smaller in the middle (<code>background-size</code>), and <code>red</code> makes the hang up button red with a white icon. A video call's picture is taken out of the flow with <code>position: absolute</code> and placed over the top right of the chat, just under the header.</p>
+#workskin .dc .call-video img,
+#workskin .dc .call-video video,
+#workskin .dc .call-video iframe { display: block; width: 100%; height: auto; margin: 0; border: 0; }
+
+#workskin .dc .call-video iframe { aspect-ratio: 16 / 9; }
+
+#workskin .dc .call-video video { background-color: #000000; }</code></pre>
+
+<p><code>ongoing</code> swaps the grey phone for a green one, on a call box or on the call button in the header. The call bar sits under the message box: the picture is placed in its padding on the left and the buttons on the right, each a rounded square with its icon drawn smaller in the middle (<code>background-size</code>), and <code>red</code> makes the hang up button red with a white icon. A video call's picture is taken out of the flow with <code>position: absolute</code> and placed over the top right of the chat, just under the header, in a DM or a channel. The picture, video or iframe fills its width. An iframe gets a 16 by 9 shape, since it has no size of its own, and a video tag is black until it loads.</p>
 
 <p>The call bar shows the call: its picture, then the name of the person, group or voice channel. <code>muted</code> on the mic button swaps in a red crossed-out mic on a pale red square. Your own picture and name go in the <code>dc-profile-bar</code> above it, a rounded box laid out like a message row: the picture placed in the padding on the left, with the same status dot as the header, then your name and a <code>status</code> line, where the green voice icon shows you're in a call.</p>
 
