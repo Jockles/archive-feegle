@@ -73,22 +73,24 @@
   <li><a href="#s16-2">16.2 The Container</a>
     <ul>
       <li><a href="#s16-2-1">16.2.1 Header</a></li>
-      <li><a href="#s16-2-2">16.2.2 Background</a></li>
-      <li><a href="#s16-2-3">16.2.3 Footer</a></li>
+      <li><a href="#s16-2-2">16.2.2 Footer</a></li>
     </ul>
   </li>
   <li><a href="#s16-3">16.3 Normal Posts</a>
     <ul>
-      <li><a href="#s16-3-1">16.3.1 Reblog Chains</a></li>
-      <li><a href="#s16-3-2">16.3.2 Old-Style Reblog Chains</a></li>
-      <li><a href="#s16-3-3">16.3.3 Asks</a></li>
-      <li><a href="#s16-3-4">16.3.4 Quote Posts</a></li>
-      <li><a href="#s16-3-5">16.3.5 Chat Posts</a></li>
-      <li><a href="#s16-3-6">16.3.6 Polls</a></li>
-      <li><a href="#s16-3-7">16.3.7 Mentioning a Blog</a></li>
+      <li><a href="#s16-3-1">16.3.1 The Post</a></li>
+      <li><a href="#s16-3-2">16.3.2 Picture, Name and Time</a></li>
+      <li><a href="#s16-3-3">16.3.3 Reblog Chains</a></li>
+      <li><a href="#s16-3-4">16.3.4 Old-Style Reblog Chains</a></li>
+      <li><a href="#s16-3-5">16.3.5 Asks</a></li>
+      <li><a href="#s16-3-6">16.3.6 Quote Posts</a></li>
+      <li><a href="#s16-3-7">16.3.7 Chat Posts</a></li>
+      <li><a href="#s16-3-8">16.3.8 Polls</a></li>
+      <li><a href="#s16-3-9">16.3.9 Mentioning a Blog</a></li>
+      <li><a href="#s16-3-10">16.3.10 Notes Along the Bottom</a></li>
     </ul>
   </li>
-  <li><a href="#s16-4">16.4 Images and Gifs</a></li>
+  <li><a href="#s16-4">16.4 Images, Videos and Links</a></li>
   <li><a href="#s16-5">16.5 Characters</a>
     <ul>
       <li><a href="#s16-5-1">16.5.1 Initials in a Coloured Circle</a></li>
@@ -750,10 +752,110 @@
 
 <h3 id="s16-2">16.2 The Container</h3>
 
-<p>A Tumblr post has a header with the blog's picture and name, a body, and then the tags and notes along the bottom. The module class is <code>tb</code>. Here's the outline of a post, with the parts filled in with placeholders:</p>
+<p>Tumblr posts sit in the feed, a whole phone screen like the app, as in the feed at the top of the chapter. The feed is a <code>tb-feed app</code> box, with an <code>app-screen</code> box inside it holding the top bar and your posts, and the <code>nav</code> buttons after it. It's optional: without it, each post is a card on its own, like the reblog chain.</p>
+
+<pre><code>&lt;div class="tb-feed app"&gt;
+  &lt;div class="app-screen"&gt;
+    [the top bar]
+    [your posts]
+  &lt;/div&gt;
+  [the buttons along the bottom]
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: posts on the feed background without the rest of the screen</summary>
+
+<p>To put posts on the feed background without the rest of the screen, wrap them in <code>&lt;div class=&quot;tb-feed&quot;&gt;</code> and <code>&lt;/div&gt;</code>. Give the feed the same theme as its posts: it's navy, or black with <code>theme-dark</code>.</p>
+
+</details>
+
+<details>
+<summary>Options: other feed colours</summary>
+
+<p>Add <code>black</code> for black all the time, <code>&lt;div class=&quot;tb-feed black&quot;&gt;</code>, or <code>classic</code> for the old Tumblr blue, <code>&lt;div class=&quot;tb-feed classic&quot;&gt;</code>. You can change the navy to any colour in the CSS (see <a href="tumblr-css.html#s17-3-3-1">The Feed</a>).</p>
+
+</details>
+
+<details>
+<summary>How it works: how the screen scrolls</summary>
+
+<p>The bar at the top scrolls away with the posts, and the buttons at the bottom stay put. The posts inside the screen don't scroll on their own - the whole screen scrolls instead. To show the whole feed at once, add <code>no-scroll</code> to the <code>tb-feed</code>.</p>
+
+</details>
+
+<details>
+<summary>Options: size, scrolling, and light or dark</summary>
+
+<p>These work the same way in every app, so they're explained in the core chapter:</p>
+
+<ul>
+  <li>A post on its own is the width of a phone. Add <code>wide</code> to the container to make it fill the page (see <a href="core.html#width">Phone Width or Full Width</a>).</li>
+  <li>A long post scrolls inside its box. Add <code>no-scroll</code> to the container to show the whole thing at once (see <a href="core.html#scrolling">Scrolling Long Chats</a>).</li>
+  <li>It's light unless you add <code>theme-dark</code> to the container (see <a href="core.html#themes">Light and Dark Themes</a>).</li>
+</ul>
+
+</details>
+
+<h4 id="s16-2-1">16.2.1 Header</h4>
+
+<p>The top bar is a <code>header</code> line with the logo and the shop button. Under it, the <code>tabs</code> line has the three tabs and the filter button, with <code>on</code> on the tab that's picked. Tumblr Premium is dead and I have killed it, so it's not in the skin:</p>
+
+<div class="tb-feed app">
+  <div class="app-screen">
+    <p class="header">
+      <span class="logo">t</span>
+      <span class="icon ic ic-tb-shop">&#127978;</span>
+    </p>
+    <p class="tabs">
+      <span class="tab on">Following</span>
+      <span class="tab">For you</span>
+      <span class="tab">Your tags</span>
+      <span class="icon ic ic-tb-filter">&#8801;</span>
+    </p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="header"&gt;
+  &lt;span class="logo"&gt;t&lt;/span&gt;
+  &lt;span class="icon ic ic-tb-shop"&gt;&amp;#127978;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="tabs"&gt;
+  &lt;span class="tab on"&gt;Following&lt;/span&gt;
+  &lt;span class="tab"&gt;For you&lt;/span&gt;
+  &lt;span class="tab"&gt;Your tags&lt;/span&gt;
+  &lt;span class="icon ic ic-tb-filter"&gt;&amp;#8801;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<h4 id="s16-2-2">16.2.2 Footer</h4>
+
+<p>The row of buttons along the bottom is <code>nav</code>. It goes after the <code>app-screen</code>, so it stays put while the posts scroll. Put <code>on</code> on the page you're on:</p>
+
+<div class="tb-feed app">
+  <p class="nav">
+    <span class="on ic ic-tb-home">&#8962;</span>
+    <span class="ic ic-tb-search">&#128269;</span>
+    <span class="ic ic-tb-community">&#128101;</span>
+    <span class="ic ic-tb-activity">&#9889;</span>
+    <span class="ic ic-tb-profile">&#128100;</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="nav"&gt;
+  &lt;span class="on ic ic-tb-home"&gt;&amp;#8962;&lt;/span&gt;
+  &lt;span class="ic ic-tb-search"&gt;&amp;#128269;&lt;/span&gt;
+  &lt;span class="ic ic-tb-community"&gt;&amp;#128101;&lt;/span&gt;
+  &lt;span class="ic ic-tb-activity"&gt;&amp;#9889;&lt;/span&gt;
+  &lt;span class="ic ic-tb-profile"&gt;&amp;#128100;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<h3 id="s16-3">16.3 Normal Posts</h3>
+
+<h4 id="s16-3-1">16.3.1 The Post</h4>
+
+<p>A Tumblr post has a top line with the blog's picture and name, the post itself, and then the tags and notes along the bottom. Here's the outline of a post, with the parts filled in with placeholders:</p>
 
 <div class="mob tb post">
-  <p class="top">[the header goes here]</p>
+  <p class="top">[the top line goes here]</p>
   <div class="text">
     <p>[the post goes here]</p>
   </div>
@@ -767,7 +869,7 @@
 </div>
 
 <pre><code>&lt;div class="mob tb post"&gt;
-  &lt;p class="top"&gt;[the header goes here]&lt;/p&gt;
+  &lt;p class="top"&gt;[the top line goes here]&lt;/p&gt;
   &lt;div class="text"&gt;
     &lt;p&gt;[the post goes here]&lt;/p&gt;
   &lt;/div&gt;
@@ -781,10 +883,10 @@
 &lt;/div&gt;</code></pre>
 
 <ul>
-  <li><code>top</code> is the header row at the top of the post.</li>
+  <li><code>top</code> is the line at the top of the post.</li>
   <li><code>text</code> holds the post itself, written as ordinary paragraphs.</li>
   <li><code>tb-tags</code> is the grey row of tags. Type the <code>#</code> in yourself, and use <code>&amp;nbsp;</code> to space the tags out.</li>
-  <li><code>stats</code> is the row along the bottom, with the replies, reblogs and likes. You can leave it out (see <a href="tumblr.html#s16-2-3-1">Notes Along the Bottom</a>).</li>
+  <li><code>stats</code> is the row along the bottom, with the replies, reblogs and likes. You can leave it out (see <a href="tumblr.html#s16-3-10">Notes Along the Bottom</a>).</li>
 </ul>
 
 <p>Here are the tags from the reblog chain:</p>
@@ -795,24 +897,9 @@
 
 <pre><code>&lt;p class="tb-tags"&gt;#cats &amp;nbsp;#the cat is right &amp;nbsp;#I love this website&lt;/p&gt;</code></pre>
 
-<details>
-<summary>Options: size, scrolling, and light or dark</summary>
+<h4 id="s16-3-2">16.3.2 Picture, Name and Time</h4>
 
-<p>These work the same way in every app, so they're explained in the core chapter:</p>
-
-<ul>
-  <li>A post is the width of a phone. Add <code>wide</code> to the container to make it fill the page (see <a href="core.html#width">Phone Width or Full Width</a>).</li>
-  <li>A long post scrolls inside its box. Add <code>no-scroll</code> to the container to show the whole thing at once (see <a href="core.html#scrolling">Scrolling Long Chats</a>).</li>
-  <li>It's light unless you add <code>theme-dark</code> to the container (see <a href="core.html#themes">Light and Dark Themes</a>).</li>
-</ul>
-
-</details>
-
-<h4 id="s16-2-1">16.2.1 Header</h4>
-
-<h5 id="s16-2-1-1">16.2.1.1 The Header: Picture, Name and Time</h5>
-
-<p>The header has the blog's picture, the name with a small grey line under it, and the three dots. The picture is <code>avatar</code>: with no image it shows initials, and <code>colour1</code> to <code>colour10</code> give it a colour:</p>
+<p>The top line has the blog's picture, the name with a small grey line under it, and the three dots. The picture is <code>avatar</code>: with no image it shows initials, and <code>colour1</code> to <code>colour10</code> give it a colour:</p>
 
 <div class="mob tb post">
   <p class="top">
@@ -870,7 +957,7 @@
 
 </details>
 
-<h5 id="s16-2-1-2">16.2.1.2 The Green Reblog Badge</h5>
+<h5 id="s16-3-2-1">16.3.2.1 The Green Reblog Badge</h5>
 
 <p>For a reblog, put <code>reblog</code> after <code>avatar</code> for the little green badge on the picture. The grey line usually says who it was reblogged from, with the name in <code>&lt;b&gt;</code>:</p>
 
@@ -894,7 +981,7 @@
   &lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<h5 id="s16-2-1-3">16.2.1.3 Verified Ticks and the Follow Button</h5>
+<h5 id="s16-3-2-2">16.3.2.2 Verified Ticks and the Follow Button</h5>
 
 <p>Some blogs have coloured checkmarks after their names. On Tumblr these are bought for fun, so they don't mean a blog is verified - give them to any blog you like. Put a <code>tb-checks</code> span straight after the name, with no space, and <code>ic-checks-2</code>, <code>ic-checks-4</code>, <code>ic-checks-6</code>, <code>ic-checks-8</code>, <code>ic-checks-10</code> or <code>ic-checks-12</code> for how many, or <code>ic-checks-blue</code> for two blue ones. Type the checkmarks inside it too, for readers with the workskin switched off: <code>&lt;span class=&quot;tb-checks ic ic-checks-6&quot;&gt;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&lt;/span&gt;</code>.</p>
 
@@ -975,7 +1062,7 @@
 
 </details>
 
-<p>A Follow button is <code>&lt;span class=&quot;follow&quot;&gt;Follow&lt;/span&gt;</code>, and it goes after the three dots. It's optional on every header in a reblog chain: put it in for a blog you don't follow. Leave it off the post's top header - you already follow the blog whose post is on your dash.</p>
+<p>A Follow button is <code>&lt;span class=&quot;follow&quot;&gt;Follow&lt;/span&gt;</code>, and it goes after the three dots. It's optional on every top line in a reblog chain: put it in for a blog you don't follow. Leave it off the post's own top line - you already follow the blog whose post is on your dash.</p>
 
 <div class="mob tb post">
   <div class="text">
@@ -1007,96 +1094,9 @@
   &lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<h4 id="s16-2-2">16.2.2 Background</h4>
+<h4 id="s16-3-3">16.3.3 Reblog Chains</h4>
 
-<h5 id="s16-2-2-1">16.2.2.1 The Feed Background</h5>
-
-<p>The feed at the top of the chapter is a whole phone screen, like the app. Add <code>app</code> to the feed, put a <code>app-screen</code> box inside it holding the top bar and your posts, and put the <code>nav</code> buttons after it:</p>
-
-<pre><code>&lt;div class="tb-feed app"&gt;
-  &lt;div class="app-screen"&gt;
-    &lt;p class="header"&gt;&lt;span class="logo"&gt;t&lt;/span&gt; &lt;span class="icon ic ic-tb-shop"&gt;&amp;#127978;&lt;/span&gt;&lt;/p&gt;
-    &lt;p class="tabs"&gt;&lt;span class="tab on"&gt;Following&lt;/span&gt; &lt;span class="tab"&gt;For you&lt;/span&gt; &lt;span class="tab"&gt;Your tags&lt;/span&gt; &lt;span class="icon ic ic-tb-filter"&gt;&amp;#8801;&lt;/span&gt;&lt;/p&gt;
-
-    [your posts go here]
-  &lt;/div&gt;
-  &lt;p class="nav"&gt;&lt;span class="on ic ic-tb-home"&gt;&amp;#8962;&lt;/span&gt; &lt;span class="ic ic-tb-search"&gt;&amp;#128269;&lt;/span&gt; &lt;span class="ic ic-tb-community"&gt;&amp;#128101;&lt;/span&gt; &lt;span class="ic ic-tb-activity"&gt;&amp;#9889;&lt;/span&gt; &lt;span class="ic ic-tb-profile"&gt;&amp;#128100;&lt;/span&gt;&lt;/p&gt;
-&lt;/div&gt;</code></pre>
-
-<p>Tumblr Premium is dead and I have killed it, so it's not in the skin. Move <code>on</code> to a different tab to show a different one picked.</p>
-
-<p>This is completely optional - without it, each post is just a card on its own, like the reblog chain.</p>
-
-<details>
-<summary>Options: posts on the feed background without the rest of the screen</summary>
-
-<p>To put posts on the feed background without the rest of the screen, wrap them in <code>&lt;div class=&quot;tb-feed&quot;&gt;</code> and <code>&lt;/div&gt;</code>. Give the feed the same theme as its posts: it's navy, or black with <code>theme-dark</code>.</p>
-
-</details>
-
-<details>
-<summary>Options: other feed colours</summary>
-
-<p>Add <code>black</code> for black all the time, <code>&lt;div class=&quot;tb-feed black&quot;&gt;</code>, or <code>classic</code> for the old Tumblr blue, <code>&lt;div class=&quot;tb-feed classic&quot;&gt;</code>. You can change the navy to any colour in the CSS (see <a href="tumblr-css.html#s17-3-3-1">The Feed</a>).</p>
-
-</details>
-
-<details>
-<summary>How it works: how the screen scrolls</summary>
-
-<p>The bar at the top scrolls away with the posts, and the buttons at the bottom stay put. The posts inside the screen don't scroll on their own - the whole screen scrolls instead. To show the whole feed at once, add <code>no-scroll</code> to the <code>tb-feed</code>.</p>
-
-</details>
-
-<h4 id="s16-2-3">16.2.3 Footer</h4>
-
-<h5 id="s16-2-3-1">16.2.3.1 Notes Along the Bottom</h5>
-
-<p>The bottom row is <code>stats</code>, after <code>text</code> and the tags. Each button and its count is a <code>stat</code> paragraph, the same as on a tweet or an Instagram post: the button, the number, then a <code>hide</code> span saying what the number is, for readers with the workskin switched off:</p>
-
-<div class="mob tb post">
-  <div class="stats">
-    <p class="stat comments"><span class="ic ic-comment">&#9993;</span> 31<span class="hide"> replies</span></p>
-    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 1,204<span class="hide"> reblogs</span></p>
-    <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 2,982<span class="hide"> likes</span></p>
-    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
-  </div>
-</div>
-
-<pre><code>&lt;div class="stats"&gt;
-  &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 31&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
-  &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 1,204&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
-  &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 2,982&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
-  &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
-&lt;/div&gt;</code></pre>
-
-<details>
-<summary>Options: no replies, no share button, or no row at all</summary>
-
-<p>If a post has no replies, Tumblr just shows the button, so leave out the number and its <code>hide</code> span: <code>&lt;p class=&quot;stat comments&quot;&gt;&lt;span class=&quot;ic ic-comment&quot;&gt;&amp;#9993;&lt;/span&gt;&lt;/p&gt;</code>. You can leave out the share button too, or the whole row.</p>
-
-</details>
-
-<details>
-<summary>Options: via and notes, for old-style posts</summary>
-
-<p>Old-style posts had two plain lines along the bottom instead, like Rose's at the top of the chapter: who the post was reblogged from, in a <code>tb-via</code> line after the reblog icon, then the number of notes in bold in a <code>tb-notes</code> line, then the date. Use them in place of the <code>stats</code> row, or leave either out:</p>
-
-<div class="mob tb post">
-  <p class="tb-via"><span class="ic ic-reblog">&#8644;</span> oghollanovtruther</p>
-  <p class="tb-notes"><b>4,812 notes</b> Mar 16th, 2014</p>
-</div>
-
-<pre><code>&lt;p class="tb-via"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; oghollanovtruther&lt;/p&gt;
-&lt;p class="tb-notes"&gt;&lt;b&gt;4,812 notes&lt;/b&gt; Mar 16th, 2014&lt;/p&gt;</code></pre>
-
-</details>
-
-<h3 id="s16-3">16.3 Normal Posts</h3>
-
-<h4 id="s16-3-1">16.3.1 Reblog Chains</h4>
-
-<p>Each comment in a reblog chain is its own <code>tb-reblog</code> block inside <code>text</code>, starting with a <code>tb-blog</code> header built like <code>top</code>. Put them one after another, oldest first, and the lines between them are added for you:</p>
+<p>Each comment in a reblog chain is its own <code>tb-reblog</code> block inside <code>text</code>, starting with a <code>tb-blog</code> line built like <code>top</code>. Put them one after another, oldest first, and the lines between them are added for you:</p>
 
 <div class="mob tb post">
   <div class="text">
@@ -1210,13 +1210,13 @@
 
 <p>Use the same picture colour for the same blog every time, so the reader can keep track of who's talking.</p>
 
-<h4 id="s16-3-2">16.3.2 Old-Style Reblog Chains</h4>
+<h4 id="s16-3-4">16.3.4 Old-Style Reblog Chains</h4>
 
 <p>Before 2018, a reblog showed as a stack of quoted boxes, each one inside the last, with a grey line down the left. Old Tumblr posts still look like this on the dashboard, like the last post on the feed at the top of the chapter, where Rose has reblogged a post that's already been round Luca, Shane and Ilya.</p>
 
-<h5 id="s16-3-2-1">16.3.2.1 One Reblog</h5>
+<h5 id="s16-3-4-1">16.3.4.1 One Reblog</h5>
 
-<p>All the words go in the <code>text</code> box, the same as any post. A reblog is a <code>who</code> line, with the name of the blog being reblogged and a colon, then a <code>tb-quoted</code> box holding what they posted. Anything added goes after the box. The <code>who</code> here is a whole line, a <code>&lt;p&gt;</code>, rather than the span in the header. This is Shane's reblog of Luca's post, from inside Rose's:</p>
+<p>All the words go in the <code>text</code> box, the same as any post. A reblog is a <code>who</code> line, with the name of the blog being reblogged and a colon, then a <code>tb-quoted</code> box holding what they posted. Anything added goes after the box. The <code>who</code> here is a whole line, a <code>&lt;p&gt;</code>, rather than the span in the top line. This is Shane's reblog of Luca's post, from inside Rose's:</p>
 
 <div class="mob tb post">
   <div class="text">
@@ -1240,7 +1240,7 @@
 
 <p>The name in a <code>who</code> line can be typed in a <code>fake-link</code>, like Luca's, or come from a profile, like Shane's and Ilya's (see Using a Profile, below). Either way it's underlined, the way Tumblr showed it.</p>
 
-<h5 id="s16-3-2-2">16.3.2.2 Reblogs of Reblogs</h5>
+<h5 id="s16-3-4-2">16.3.4.2 Reblogs of Reblogs</h5>
 
 <p>Each reblog further back is a box inside a box. Put the next <code>who</code> line and <code>tb-quoted</code> box inside the last <code>tb-quoted</code> box, and nest them as deep as you like. Each box is in a bit further, with its own grey line down the left.</p>
 
@@ -1281,7 +1281,7 @@
 
 </details>
 
-<h4 id="s16-3-3">16.3.3 Asks</h4>
+<h4 id="s16-3-5">16.3.5 Asks</h4>
 
 <p>An ask is a question in a grey box, <code>tb-ask</code>, inside <code>text</code>. Its <code>tb-asker</code> line has the blog's name in <code>&lt;b&gt;</code> and "asked:", and <code>tb-ask-pfp</code> is the small picture on the right.</p>
 
@@ -1409,7 +1409,7 @@
 <details>
 <summary>Options: anon asks, and pictures in an answer</summary>
 
-<p>For an anon ask, write <code>Anonymous</code> as the name and use Tumblr's anon picture, which I've put on squidge: <code>https://images.squidge.org/images/2026/11/16/tumblr-anon.png</code>. Pictures can go in an answer too, after the text, in a <code>photos</code> box (see <a href="tumblr.html#s16-4">Images and Gifs</a>).</p>
+<p>For an anon ask, write <code>Anonymous</code> as the name and use Tumblr's anon picture, which I've put on squidge: <code>https://images.squidge.org/images/2026/11/16/tumblr-anon.png</code>. Pictures can go in an answer too, after the text, in a <code>photos</code> box (see <a href="tumblr.html#s16-4">Images, Videos and Links</a>).</p>
 
 </details>
 
@@ -1420,7 +1420,7 @@
 
 </details>
 
-<h4 id="s16-3-4">16.3.4 Quote Posts</h4>
+<h4 id="s16-3-6">16.3.6 Quote Posts</h4>
 
 <p>A quote post is a big line of text with the source underneath, and the quotation marks are added for you. Put it in <code>text</code>:</p>
 
@@ -1436,7 +1436,7 @@
 
 <p><code>quote</code> is the big quoted line, and <code>tb-source</code> is the smaller line with the source.</p>
 
-<h4 id="s16-3-5">16.3.5 Chat Posts</h4>
+<h4 id="s16-3-7">16.3.7 Chat Posts</h4>
 
 <p>A chat post is a block of dialogue in a typewriter font. Each line is its own paragraph, with the speaker's name in <code>&lt;b&gt;</code>:</p>
 
@@ -1456,7 +1456,7 @@
   &lt;p&gt;&lt;b&gt;Shane:&lt;/b&gt; that's never good&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<h4 id="s16-3-6">16.3.6 Polls</h4>
+<h4 id="s16-3-8">16.3.8 Polls</h4>
 
 <p>A poll goes in <code>text</code>: the question as an ordinary paragraph, then the options in a <code>poll</code> box, then a <code>pollinfo</code> line for the time left. Here's the inside of rinkrat's poll from the top of the chapter. Tap an option to vote as Luca:</p>
 
@@ -1689,11 +1689,53 @@
 
 </details>
 
-<h4 id="s16-3-7">16.3.7 Mentioning a Blog</h4>
+<h4 id="s16-3-9">16.3.9 Mentioning a Blog</h4>
 
 <p>Put a mentioned blog's name, with its <code>@</code>, in a <code>fake-link</code> span: <code>&lt;span class=&quot;fake-link&quot;&gt;@oghollanovtruther&lt;/span&gt;</code>. It turns a slightly different colour, like Tumblr, and works anywhere in a post, a reblog or an ask.</p>
 
-<h3 id="s16-4">16.4 Images and Gifs</h3>
+<h4 id="s16-3-10">16.3.10 Notes Along the Bottom</h4>
+
+<p>The bottom row is <code>stats</code>, after <code>text</code> and the tags. Each button and its count is a <code>stat</code> paragraph, the same as on a tweet or an Instagram post: the button, the number, then a <code>hide</code> span saying what the number is, for readers with the workskin switched off:</p>
+
+<div class="mob tb post">
+  <div class="stats">
+    <p class="stat comments"><span class="ic ic-comment">&#9993;</span> 31<span class="hide"> replies</span></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 1,204<span class="hide"> reblogs</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 2,982<span class="hide"> likes</span></p>
+    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="stats"&gt;
+  &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 31&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 1,204&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 2,982&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: no replies, no share button, or no row at all</summary>
+
+<p>If a post has no replies, Tumblr just shows the button, so leave out the number and its <code>hide</code> span: <code>&lt;p class=&quot;stat comments&quot;&gt;&lt;span class=&quot;ic ic-comment&quot;&gt;&amp;#9993;&lt;/span&gt;&lt;/p&gt;</code>. You can leave out the share button too, or the whole row.</p>
+
+</details>
+
+<details>
+<summary>Options: via and notes, for old-style posts</summary>
+
+<p>Old-style posts had two plain lines along the bottom instead, like Rose's at the top of the chapter: who the post was reblogged from, in a <code>tb-via</code> line after the reblog icon, then the number of notes in bold in a <code>tb-notes</code> line, then the date. Use them in place of the <code>stats</code> row, or leave either out:</p>
+
+<div class="mob tb post">
+  <p class="tb-via"><span class="ic ic-reblog">&#8644;</span> oghollanovtruther</p>
+  <p class="tb-notes"><b>4,812 notes</b> Mar 16th, 2014</p>
+</div>
+
+<pre><code>&lt;p class="tb-via"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; oghollanovtruther&lt;/p&gt;
+&lt;p class="tb-notes"&gt;&lt;b&gt;4,812 notes&lt;/b&gt; Mar 16th, 2014&lt;/p&gt;</code></pre>
+
+</details>
+
+<h3 id="s16-4">16.4 Images, Videos and Links</h3>
 
 <p>Pictures and gifs go in a <code>photos</code> box inside <code>text</code>. Each row is a <code>tb-row</code>, and each picture goes in a <code>photo</code> span. Don't forget the alt text (see <a href="core.html#accessibility">Accessibility</a>).</p>
 
@@ -1791,14 +1833,14 @@
 
 </details>
 
-<p>Text and pictures can go in any order, as many times as you like, like Luca's post on the feed. A picture can go in a reblog too: put the <code>photos</code> box in its <code>tb-reblog</code>, after the <code>tb-blog</code> header.</p>
+<p>Text and pictures can go in any order, as many times as you like, like Luca's post on the feed. A picture can go in a reblog too: put the <code>photos</code> box in its <code>tb-reblog</code>, after the <code>tb-blog</code> line.</p>
 
 <details>
 <summary>How it works: more about pictures</summary>
 
 <p>Pictures go edge to edge across the card, the same as the app, and a gif works exactly the same way as a picture. Two side by side are cropped to two squares the same size, so they always line up - <code>landscape</code> crops the sides of a wide picture instead of the top and bottom. Real photosets come in loads of layouts, and the skin doesn't try to copy them all.</p>
 
-<p>Pictures at the very start of a post sit right up against the header, like the app. A plain <code>&lt;img&gt;</code> straight in the body, without the <code>photos</code> box, still works too - it sits inside the card with a small gap round it instead of going edge to edge.</p>
+<p>Pictures at the very start of a post sit right up against the top line, like the app. A plain <code>&lt;img&gt;</code> straight in the body, without the <code>photos</code> box, still works too - it sits inside the card with a small gap round it instead of going edge to edge.</p>
 
 </details>
 
@@ -1821,7 +1863,7 @@
 
 <h4 id="s16-5-2">16.5.2 Uploading a Profile Pic</h4>
 
-<p>For a real picture, put the picture tag inside a <code>pfp</code> span inside the <code>avatar</code>. The green reblog badge works with it too (see <a href="tumblr.html#s16-2-1-2">The Green Reblog Badge</a>):</p>
+<p>For a real picture, put the picture tag inside a <code>pfp</code> span inside the <code>avatar</code>. The green reblog badge works with it too (see <a href="tumblr.html#s16-3-2-1">The Green Reblog Badge</a>):</p>
 
 <div class="mob tb post">
   <div class="text">
@@ -1842,7 +1884,7 @@
 <details>
 <summary>Options: a whole chain of strangers</summary>
 
-<p>Most blogs in a reblog chain will be strangers without a profile. For each one, put the picture tag in the <code>avatar</code> and type the name in the <code>&lt;b&gt;</code>, in every header that blog has - here sharksorswim turns up twice:</p>
+<p>Most blogs in a reblog chain will be strangers without a profile. For each one, put the picture tag in the <code>avatar</code> and type the name in the <code>&lt;b&gt;</code>, in every top line that blog has - here sharksorswim turns up twice:</p>
 
 <div class="mob tb post">
   <div class="text">
@@ -1930,7 +1972,7 @@
   &lt;p&gt;thank you. the wedding will be held at centre ice&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The name is typed, so there's no hidden copy needed. A post's top header, <code>top</code>, works the same way.</p>
+<p>The name is typed, so there's no hidden copy needed. A post's own top line, <code>top</code>, works the same way.</p>
 
 </details>
 
