@@ -278,6 +278,16 @@
   font-size: 1.15em;
 }
 
+/* the bird in place of the page name, as on the home timeline: add bird to the twc-title. The word stays for readers with the workskin off.
+   <span class="twc-title bird">Home</span> */
+#workskin .twc12-feed .twc-title.bird {
+  height: 1.5em;
+  overflow: hidden;
+  text-indent: -100em;
+  white-space: nowrap;
+  background: url(https://images.squidge.org/images/2026/12/02/twc-bird-white.png) no-repeat center / contain;
+}
+
 /* each button in the bar sits in its own darker blue box */
 #workskin .twc12-feed .header .icon {
   flex: none;
