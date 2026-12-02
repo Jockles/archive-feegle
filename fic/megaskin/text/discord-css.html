@@ -700,6 +700,21 @@
 
 <p>The other video card parts are small rules after it: <code>link-thumb</code> floats its picture to the top right, and <code>bottom</code> is the small grey line at the end of the card.</p>
 
+<pre><code>#workskin .dc .photos iframe,
+#workskin .dc .photos video,
+#workskin .dc .link-img iframe,
+#workskin .dc .link-img video {
+  display: block;
+  width: 100%;
+  height: auto;
+  ...
+}
+
+#workskin .dc .photos iframe,
+#workskin .dc .link-img iframe { aspect-ratio: 16 / 9; }</code></pre>
+
+<p>A real video (an embed code's <code>iframe</code>, or a <code>video</code> tag) fills the width of its box, in a message or a link card. An iframe doesn't know how tall its video is, so <code>aspect-ratio</code> keeps it the usual widescreen shape. The play button rule only matches a box with a picture in it (<code>:has(&gt; img)</code>), so a real video never gets a second button.</p>
+
 <h4>Links</h4>
 
 <pre><code>#workskin .dc a:not(.tl):hover { color: rgb(0, 104, 224); text-decoration: underline; }</code></pre>
