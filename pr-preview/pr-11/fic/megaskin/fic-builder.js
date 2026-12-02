@@ -1954,9 +1954,9 @@
     "blocks.N.dcGame:dc": "A small line under their name at the top, with a game controller, like 'Playing Scrivener'. Leave it empty for none.",
     "blocks.N.callVideo:dc": "Their video in a small box over the top right, as if you're on a video call. Upload the picture somewhere first, and describe it for readers who can't see it, starting with 'Video:'.",
     "blocks.N.callBox:dc": "A box over the top right of the chat, as if a call is going on.",
-    "blocks.N.callMode:dc": "'Grey box with a picture' is someone's round picture on a grey tile, for a call with the camera off. 'A picture' is a still of their video. 'A real video' plays: paste a video site's embed code, or a link to a video file.",
+    "blocks.N.callMode:dc": "'Grey box with their avatar' is someone's round profile picture (or their initials) on a grey tile, for a call with the camera off. 'A picture' is a still of their video. 'A real video' plays: paste a video site's embed code, or a link to a video file.",
     "blocks.N.callVideoSrc:dc": "Paste the embed code from the video site's Share button, or a link to a video file. The second box says what the video is, for readers using a screen reader.",
-    "blocks.N.callVoiceWho:dc": "Whose round picture shows on the tile: the other person, the one whose screen it is, or anyone from the cast.",
+    "blocks.N.callVoiceWho:dc": "Whose avatar shows on the tile: the other person, the one whose screen it is, or anyone in the cast, including profiles you've pasted or opened. It uses their profile picture, or their colour and initials if they don't have one.",
     "blocks.N.callSpeaking:dc": "A green ring round the picture, for whoever's talking.",
     "blocks.N.online:dc": "The small grey line under a group's name, like '1 Online'. Leave it empty for none.",
     "blocks.N.groupPics:dc": "The group's picture at the top: one person's, or two overlapping. Pick them from the cast.",
@@ -2847,8 +2847,8 @@
     if (b.callBox === undefined && dcCallBox(b)) b.callBox = true;
     var cb = [field(P + ".callBox", "Call box (top right)", { type: "check", re: true })];
     if (b.callBox) {
-      cb.push(field(P + ".callMode", "What's in it", { type: "select", re: true, options: [["voice", "Grey box with a picture"], ["", "A picture (a still of their video)"], ["real", "A real video"]] }));
-      if (b.callMode === "voice") cb.push('<div class="fb-grid"><div>' + field(P + ".callVoiceWho", "Whose picture", { type: "select", re: true, options: [["", dm ? "Who the DM is with" : "The first person in the chat"], ["me", "Whose screen it is"]].concat(castOptions()) }) + "</div><div>" +
+      cb.push(field(P + ".callMode", "What's in it", { type: "select", re: true, options: [["voice", "Grey box with their avatar"], ["", "A picture (a still of their video)"], ["real", "A real video"]] }));
+      if (b.callMode === "voice") cb.push('<div class="fb-grid"><div>' + field(P + ".callVoiceWho", "Whose avatar", { type: "select", re: true, options: [["", dm ? "Who the DM is with" : "The first person in the chat"], ["me", "Whose screen it is"]].concat(castOptions()) }) + "</div><div>" +
         field(P + ".callSpeaking", "Talking (green ring)", { type: "check" }) + "</div></div>");
       else if (b.callMode === "real") cb.push(field(P + ".callVideoSrc", "The video", { ph: "Embed code, or a video's link" }) + field(P + ".callVideoTitle", "", { ph: "What the video is (for screen readers)" }));
       else cb.push(field(P + ".callVideo", "Picture link", { type: "url", ph: "https://..." }) + field(P + ".callVideoAlt", "", { ph: "Describe it, starting with 'Video:'" }));
