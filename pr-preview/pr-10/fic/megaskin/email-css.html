@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 17: Email CSS | jockles.com</title>
+  <title>Megaskin, Chapter 19: Email CSS | jockles.com</title>
   <!-- site meta -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
   <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://jockles.com/fic/megaskin/email-css.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="jockles.com">
-  <meta property="og:title" content="Megaskin, Chapter 17: Email CSS">
+  <meta property="og:title" content="Megaskin, Chapter 19: Email CSS">
   <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
   <meta property="og:url" content="https://jockles.com/fic/megaskin/email-css.html">
   <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
@@ -56,48 +56,48 @@
       <p class="chapter-nav"><a href="email.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="discord.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 17: Email CSS</h3>
+        <h3 class="chapter-title">Chapter 19: Email CSS</h3>
         <div id="workskin">
 <p>Thanks to DemigodOfAgni and La_Temperanza, whose <a href="https://archiveofourown.org/works/53302357"><em>How to insert Gmail emails in your fic</em></a> and <a href="https://archiveofourown.org/works/7953412"><em>How to Mimic Email Windows</em></a> this module is built on. Copied and adapted from them: the Gmail layout, headers and Reply buttons, and the generic email window's title bar, header lines, scrolling body, attachments and button bar.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s17-1">17.1 Getting the CSS</a></li>
-  <li><a href="#s17-2">17.2 How the Module is Laid Out</a></li>
-  <li><a href="#s17-3">17.3 Gmail Emails</a>
+  <li><a href="#s19-1">19.1 Getting the CSS</a></li>
+  <li><a href="#s19-2">19.2 How the Module is Laid Out</a></li>
+  <li><a href="#s19-3">19.3 Gmail Emails</a>
     <ul>
-      <li><a href="#s17-3-1">17.3.1 The Container</a></li>
-      <li><a href="#s17-3-2">17.3.2 Emails</a></li>
+      <li><a href="#s19-3-1">19.3.1 The Container</a></li>
+      <li><a href="#s19-3-2">19.3.2 Emails</a></li>
     </ul>
   </li>
-  <li><a href="#s17-4">17.4 Generic Emails</a>
+  <li><a href="#s19-4">19.4 Generic Emails</a>
     <ul>
-      <li><a href="#s17-4-1">17.4.1 The Container</a></li>
-      <li><a href="#s17-4-2">17.4.2 The Email</a></li>
+      <li><a href="#s19-4-1">19.4.1 The Container</a></li>
+      <li><a href="#s19-4-2">19.4.2 The Email</a></li>
     </ul>
   </li>
-  <li><a href="#s17-5">17.5 Links</a></li>
-  <li><a href="#s17-6">17.6 Scrolling</a></li>
-  <li><a href="#s17-7">17.7 Dark Theme</a></li>
-  <li><a href="#s17-8">17.8 Taking Parts Out</a></li>
+  <li><a href="#s19-5">19.5 Links</a></li>
+  <li><a href="#s19-6">19.6 Scrolling</a></li>
+  <li><a href="#s19-7">19.7 Dark Theme</a></li>
+  <li><a href="#s19-8">19.8 Taking Parts Out</a></li>
 </ul>
 
 <p>This chapter goes through the CSS for the emails in the last chapter: the Gmail thread with its tables, and the plain email window with its title bar, fields, attachments and buttons.</p>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
-<h3 id="s17-1">17.1 Getting the CSS</h3>
+<h3 id="s19-1">19.1 Getting the CSS</h3>
 
 <p>Gmail and the email window are two separate modules, so you only need the one you use. The Gmail CSS is here: <a href="css/gmail.css">jockles.com/fic/megaskin/css/gmail.css</a>, and the email window CSS is here: <a href="css/email.css">jockles.com/fic/megaskin/css/email.css</a>. They need the core CSS too, so paste the <a href="core-css.html">core</a> into your work skin first and these underneath it.</p>
 
-<h3 id="s17-2">17.2 How the Module is Laid Out</h3>
+<h3 id="s19-2">19.2 How the Module is Laid Out</h3>
 
 <p>There are two modules: Gmail (everything starting <code>.gm</code>) and the email window (everything starting <code>.mail</code>). Each one has its main rules first, then its own Links, Scrolling, Dark theme and Icons. Both kinds of email sit inside a <code>mob</code> box, so they get the core's phone width and can use <code>no-scroll</code>.</p>
 
-<h3 id="s17-3">17.3 Gmail Emails</h3>
+<h3 id="s19-3">19.3 Gmail Emails</h3>
 
-<h4 id="s17-3-1">17.3.1 The Container</h4>
+<h4 id="s19-3-1">19.3.1 The Container</h4>
 
 <pre><code>#workskin .gm {
   background: #ffffff;
@@ -116,7 +116,7 @@
 
 </details>
 
-<h5 id="s17-3-1-1">17.3.1.1 Tables</h5>
+<h5 id="s19-3-1-1">19.3.1.1 Tables</h5>
 
 <pre><code>#workskin .gm table {
   width: 100%;
@@ -153,7 +153,7 @@
 
 </details>
 
-<h5 id="s17-3-1-2">17.3.1.2 Header</h5>
+<h5 id="s19-3-1-2">19.3.1.2 Header</h5>
 
 <pre><code>#workskin .gm .gm-title { padding: 0.8em 0.4em 0.4em 0.9em; font-size: 1.35em; line-height: 1.25; }
 
@@ -185,7 +185,7 @@
 
 </details>
 
-<h5 id="s17-3-1-3">17.3.1.3 Footer</h5>
+<h5 id="s19-3-1-3">19.3.1.3 Footer</h5>
 
 <pre><code>#workskin .gm .gm-footer { display: block; padding: 0.7em 0.9em 0.9em 0.9em; border-top: 1px solid #e8eaed; }
 
@@ -218,9 +218,9 @@
 
 </details>
 
-<h4 id="s17-3-2">17.3.2 Emails</h4>
+<h4 id="s19-3-2">19.3.2 Emails</h4>
 
-<h5 id="s17-3-2-1">17.3.2.1 Sender Header</h5>
+<h5 id="s19-3-2-1">19.3.2.1 Sender Header</h5>
 
 <pre><code>#workskin .gm .gm-msg { padding: 0.7em 0.9em 0.6em 0.9em; border-top: 1px solid #e8eaed; }
 
@@ -308,7 +308,7 @@
 
 <p>The "to me" line is small and grey. The icons under the date (<code>gm-btns</code>) are spaced out with <code>letter-spacing</code> and kept on one line.</p>
 
-<h5 id="s17-3-2-2">17.3.2.2 Message Body</h5>
+<h5 id="s19-3-2-2">19.3.2.2 Message Body</h5>
 
 <pre><code>#workskin .gm .gm-body { display: block; padding: 0.6em 0 0.4em 0; line-height: 1.5; }
 
@@ -316,9 +316,9 @@
 
 <p>The message itself has taller lines and gaps between paragraphs, so it reads like an email rather than a chat.</p>
 
-<h3 id="s17-4">17.4 Generic Emails</h3>
+<h3 id="s19-4">19.4 Generic Emails</h3>
 
-<h4 id="s17-4-1">17.4.1 The Container</h4>
+<h4 id="s19-4-1">19.4.1 The Container</h4>
 
 <pre><code>#workskin .mail {
   border: 1px solid #cfcfcf;
@@ -329,7 +329,7 @@
 
 <p>A plain square window with no rounded corners, so it looks like an old desktop email program rather than any particular app.</p>
 
-<h5 id="s17-4-1-1">17.4.1.1 Header</h5>
+<h5 id="s19-4-1-1">19.4.1.1 Header</h5>
 
 <pre><code>#workskin .mail .mail-header {
   display: block;
@@ -362,7 +362,7 @@
 
 </details>
 
-<h5 id="s17-4-1-2">17.4.1.2 Footer</h5>
+<h5 id="s19-4-1-2">19.4.1.2 Footer</h5>
 
 <pre><code>#workskin .mail .mail-btns {
   display: block;
@@ -377,9 +377,9 @@
 
 <p>A light grey strip at the bottom, with a gap after each button.</p>
 
-<h4 id="s17-4-2">17.4.2 The Email</h4>
+<h4 id="s19-4-2">19.4.2 The Email</h4>
 
-<h5 id="s17-4-2-1">17.4.2.1 Header Lines</h5>
+<h5 id="s19-4-2-1">19.4.2.1 Header Lines</h5>
 
 <pre><code>#workskin .mail .mail-field {
   display: block;
@@ -413,7 +413,7 @@
 
 </details>
 
-<h5 id="s17-4-2-2">17.4.2.2 Attachments</h5>
+<h5 id="s19-4-2-2">19.4.2.2 Attachments</h5>
 
 <pre><code>#workskin .mail .mail-attachment {
   display: inline-block;
@@ -449,13 +449,13 @@
 
 </details>
 
-<h5 id="s17-4-2-3">17.4.2.3 The Message</h5>
+<h5 id="s19-4-2-3">19.4.2.3 The Message</h5>
 
 <pre><code>#workskin .mail .mail-body p { margin: 0.6em 0; }</code></pre>
 
-<p>Paragraphs get their gaps back. The message's padding, colours and scrolling are all in one rule further down (see <a href="email-css.html#s17-6">Scrolling</a>).</p>
+<p>Paragraphs get their gaps back. The message's padding, colours and scrolling are all in one rule further down (see <a href="email-css.html#s19-6">Scrolling</a>).</p>
 
-<h5 id="s17-4-2-4">17.4.2.4 Signature</h5>
+<h5 id="s19-4-2-4">19.4.2.4 Signature</h5>
 
 <pre><code>#workskin .mail .mail-signature {
   margin-top: 1.2em;
@@ -467,7 +467,7 @@
 
 <p>The signature gets a line above it and goes smaller and grey.</p>
 
-<h3 id="s17-5">17.5 Links</h3>
+<h3 id="s19-5">19.5 Links</h3>
 
 <pre><code>#workskin .gm .fake-link, #workskin .gm a:not(.tl) { color: #1a0dab; }
 
@@ -475,7 +475,7 @@
 
 <p>Gmail's links are Google's dark blue, and the email window uses a brighter blue to match the attachments.</p>
 
-<h3 id="s17-6">17.6 Scrolling</h3>
+<h3 id="s19-6">19.6 Scrolling</h3>
 
 <pre><code>#workskin .mail .mail-body {
   display: block;
@@ -506,11 +506,11 @@
 
 </details>
 
-<h3 id="s17-7">17.7 Dark Theme</h3>
+<h3 id="s19-7">19.7 Dark Theme</h3>
 
 <p>The dark theme follows Gmail's own dark mode for both kinds of email: a dark grey card (<code>#202124</code>) with light text, darker lines and chips, grey small print and a lighter blue for links (<code>#8ab4f8</code>). The email window's title bar goes almost black.</p>
 
-<h3 id="s17-8">17.8 Taking Parts Out</h3>
+<h3 id="s19-8">19.8 Taking Parts Out</h3>
 
 <p>If you only use one kind of email, you only need that module:</p>
 
