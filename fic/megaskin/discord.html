@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 18: Discord | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=ac51128f" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=c44834f8" id="creator-style">
 </head>
 <body>
 <header>
@@ -1052,9 +1052,17 @@
     <span class="msgbar">Message Ilya's Car of Doom</span>
     <span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span><span class="ic ic-voice">&#127908;</span></span>
   </p>
+  <div class="profile-bar">
+    <p class="avatar online"><span class="pfp pfp-ilya"></span></p>
+    <p class="who pfp-ilya">
+      <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+      <span class="dc-tag pfp-ilya"></span>
+    </p>
+    <p class="status"><span class="ic ic-voice-channel">&#128264;</span> • 🚗 driving everyone to thanksgiving</p>
+  </div>
   <p class="call-bar">
-    <span class="avatar"><span class="pfp pfp-ilya"></span></span><span class="hide"> </span>
-    irozanov
+    <span class="avatar colour4">HP</span><span class="hide"> </span>
+    <span class="ic ic-voice-channel">&#128264;</span> Ilya's Car of Doom
     <span class="btns"><span class="ic ic-mic">&#127908;</span><span class="ic ic-speaker">&#128266;</span><span class="ic ic-hangup red">&#128222;</span></span>
   </p>
 </div>
@@ -1153,9 +1161,17 @@
     &lt;span class="msgbar"&gt;Message Ilya's Car of Doom&lt;/span&gt;
     &lt;span class="btns"&gt;&lt;span class="ic ic-gift"&gt;&amp;#127873;&lt;/span&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="ic ic-voice"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
+  &lt;div class="profile-bar"&gt;
+    &lt;p class="avatar online"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="who pfp-ilya"&gt;
+      &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;p class="status"&gt;&lt;span class="ic ic-voice-channel"&gt;&amp;#128264;&lt;/span&gt; • 🚗 driving everyone to thanksgiving&lt;/p&gt;
+  &lt;/div&gt;
   &lt;p class="call-bar"&gt;
-    &lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    irozanov
+    &lt;span class="avatar colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="ic ic-voice-channel"&gt;&amp;#128264;&lt;/span&gt; Ilya's Car of Doom
     &lt;span class="btns"&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;span class="ic ic-speaker"&gt;&amp;#128266;&lt;/span&gt;&lt;span class="ic ic-hangup red"&gt;&amp;#128222;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
@@ -2442,7 +2458,7 @@
   &lt;span class="btns"&gt;&lt;span class="ic ic-hangup"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>And after the <code>footer</code>, at the very end of the chat, add a <code>call-bar</code> with your own picture, your name and the buttons. Ilya has a profile, so his picture is a <code>pfp</code> span in the <code>avatar</code>:</p>
+<p>And after the <code>footer</code>, at the very end of the chat, add two more parts. First a <code>profile-bar</code> box for your point-of-view character, with their picture in an <code>avatar</code>, their name line, and a <code>status</code> line with the voice icon, a dot and their own status. The <code>avatar</code> takes the same status dot words as the header: <code>online</code>, <code>idle</code> or <code>dnd</code>. Then the <code>call-bar</code>, which shows the call: a picture of who or what you're calling, the voice icon and the call's name, then the buttons. Here that's the group, so it's Hayden's picture and Ilya's Car of Doom. In a DM it's the other person, and in a server it's the voice channel's name:</p>
 
 <div class="mob dc">
   <p class="footer">
@@ -2450,9 +2466,17 @@
     <span class="msgbar">Message Ilya's Car of Doom</span>
     <span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span><span class="ic ic-voice">&#127908;</span></span>
   </p>
+  <div class="profile-bar">
+    <p class="avatar online"><span class="pfp pfp-ilya"></span></p>
+    <p class="who pfp-ilya">
+      <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+      <span class="dc-tag pfp-ilya"></span>
+    </p>
+    <p class="status"><span class="ic ic-voice-channel">&#128264;</span> • 🚗 driving everyone to thanksgiving</p>
+  </div>
   <p class="call-bar">
-    <span class="avatar"><span class="pfp pfp-ilya"></span></span><span class="hide"> </span>
-    irozanov
+    <span class="avatar colour4">HP</span><span class="hide"> </span>
+    <span class="ic ic-voice-channel">&#128264;</span> Ilya's Car of Doom
     <span class="btns"><span class="ic ic-mic">&#127908;</span><span class="ic ic-speaker">&#128266;</span><span class="ic ic-hangup red">&#128222;</span></span>
   </p>
 </div>
@@ -2462,16 +2486,45 @@
   &lt;span class="msgbar"&gt;Message Ilya's Car of Doom&lt;/span&gt;
   &lt;span class="btns"&gt;&lt;span class="ic ic-gift"&gt;&amp;#127873;&lt;/span&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="ic ic-voice"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
 &lt;/p&gt;
+&lt;div class="profile-bar"&gt;
+  &lt;p class="avatar online"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="who pfp-ilya"&gt;
+    &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="status"&gt;&lt;span class="ic ic-voice-channel"&gt;&amp;#128264;&lt;/span&gt; • 🚗 driving everyone to thanksgiving&lt;/p&gt;
+&lt;/div&gt;
 &lt;p class="call-bar"&gt;
-  &lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-  irozanov
+  &lt;span class="avatar colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  &lt;span class="ic ic-voice-channel"&gt;&amp;#128264;&lt;/span&gt; Ilya's Car of Doom
   &lt;span class="btns"&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;span class="ic ic-speaker"&gt;&amp;#128266;&lt;/span&gt;&lt;span class="ic ic-hangup red"&gt;&amp;#128222;&lt;/span&gt;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
 <details>
+<summary>Options: a muted mic</summary>
+
+<p>Add <code>muted</code> to the mic button and it turns red and crossed out:</p>
+
+<div class="mob dc">
+  <p class="call-bar">
+    <span class="avatar colour4">HP</span><span class="hide"> </span>
+    <span class="ic ic-voice-channel">&#128264;</span> Ilya's Car of Doom
+    <span class="btns"><span class="ic ic-mic muted">&#127908;</span><span class="ic ic-speaker">&#128266;</span><span class="ic ic-hangup red">&#128222;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="call-bar"&gt;
+  &lt;span class="avatar colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  &lt;span class="ic ic-voice-channel"&gt;&amp;#128264;&lt;/span&gt; Ilya's Car of Doom
+  &lt;span class="btns"&gt;&lt;span class="ic ic-mic muted"&gt;&amp;#127908;&lt;/span&gt;&lt;span class="ic ic-speaker"&gt;&amp;#128266;&lt;/span&gt;&lt;span class="ic ic-hangup red"&gt;&amp;#128222;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+</details>
+
+<details>
 <summary>Options: a call you're not in</summary>
 
-<p>If your point-of-view character isn't in the call, leave out the hang-up button and the <code>call-bar</code>. Put "Tap to join" after the running time instead:</p>
+<p>If your point-of-view character isn't in the call, leave out the hang-up button, the <code>profile-bar</code> and the <code>call-bar</code>. Put "Tap to join" after the running time instead:</p>
 
 <div class="mob dc">
   <div class="mob-body">
@@ -2551,9 +2604,14 @@
     <span class="plus">+</span><span class="hide"> </span>
     <span class="msgbar">Message @irozanov</span>
   </p>
+  <div class="profile-bar">
+    <p class="avatar online colour4">HP</p>
+    <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span></p>
+    <p class="status"><span class="ic ic-voice-channel">&#128264;</span> • 🥤 smoothie season</p>
+  </div>
   <p class="call-bar">
-    <span class="avatar colour4">HP</span><span class="hide"> </span>
-    haydenpike
+    <span class="avatar"><span class="pfp pfp-ilya"></span></span><span class="hide"> </span>
+    <span class="ic ic-voice-channel">&#128264;</span> irozanov
     <span class="btns"><span class="ic ic-mic">&#127908;</span><span class="ic ic-speaker">&#128266;</span><span class="ic ic-hangup red">&#128222;</span></span>
   </p>
 </div>
@@ -2595,9 +2653,14 @@
     &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="msgbar"&gt;Message @irozanov&lt;/span&gt;
   &lt;/p&gt;
+  &lt;div class="profile-bar"&gt;
+    &lt;p class="avatar online colour4"&gt;HP&lt;/p&gt;
+    &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="status"&gt;&lt;span class="ic ic-voice-channel"&gt;&amp;#128264;&lt;/span&gt; • 🥤 smoothie season&lt;/p&gt;
+  &lt;/div&gt;
   &lt;p class="call-bar"&gt;
-    &lt;span class="avatar colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    haydenpike
+    &lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="ic ic-voice-channel"&gt;&amp;#128264;&lt;/span&gt; irozanov
     &lt;span class="btns"&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;span class="ic ic-speaker"&gt;&amp;#128266;&lt;/span&gt;&lt;span class="ic ic-hangup red"&gt;&amp;#128222;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>

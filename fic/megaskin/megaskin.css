@@ -1188,6 +1188,7 @@
 #workskin .tb-row > br,
 #workskin .wa-call > br,
 #workskin .call-bar > br,
+#workskin .profile-bar > br,
 #workskin .call-video > br,
 #workskin .status > br,
 #workskin .call > br,
@@ -7448,6 +7449,8 @@
 #workskin .dc .mob-header .ic,
 #workskin .dc .footer .ic,
 #workskin .dc .call > .ic,
+#workskin .dc .call-bar > .ic,
+#workskin .dc .profile-bar .status .ic,
 #workskin .dc .dc-option > .ic {
   display: inline-block;
   width: 1.25rem;
@@ -7473,6 +7476,7 @@
 #workskin .dc .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/12/02/dc-mic-light.png); }
 #workskin .dc .ic.ic-speaker { background-image: url(https://images.squidge.org/images/2026/12/01/dc-speaker-light.png); }
 #workskin .dc .ic.ic-hangup { background-image: url(https://images.squidge.org/images/2026/12/02/dc-hangup-red.png); }
+#workskin .dc .ic.ic-voice-channel { background-image: url(https://images.squidge.org/images/2026/12/02/dc-voice-channel-light.png); }
 #workskin .dc .ic.ic-game { background-image: url(https://images.squidge.org/images/2026/12/02/dc-game-green.png); }
 
 /* a DM's small picture, in place of the @: <span class="avatar online"> with a colour or a pfp span.
@@ -7488,6 +7492,7 @@
   line-height: 1;
 }
 
+#workskin .dc .profile-bar .avatar::after,
 #workskin .dc .mob-header .avatar::after {
   content: "";
   position: absolute;
@@ -7501,12 +7506,17 @@
   box-shadow: inset 0 0 0 0.125rem rgb(128, 132, 142);
 }
 
+#workskin .dc .profile-bar .avatar.online::after,
 #workskin .dc .mob-header .avatar.online::after { background-color: rgb(35, 165, 90); box-shadow: none; }
+#workskin .dc .profile-bar .avatar.idle::after,
 #workskin .dc .mob-header .avatar.idle::after { background-color: rgb(240, 178, 50); box-shadow: none; }
+#workskin .dc .profile-bar .avatar.dnd::after,
 #workskin .dc .mob-header .avatar.dnd::after { background-color: rgb(242, 63, 67); box-shadow: none; }
 
 /* the bite out of the idle moon, and the bar across do not disturb */
 #workskin .dc .mob-header .avatar.idle::before,
+#workskin .dc .profile-bar .avatar.idle::before,
+#workskin .dc .profile-bar .avatar.dnd::before,
 #workskin .dc .mob-header .avatar.dnd::before {
   content: "";
   position: absolute;
@@ -7515,7 +7525,9 @@
   background-color: rgb(255, 255, 255);
 }
 
+#workskin .dc .profile-bar .avatar.idle::before,
 #workskin .dc .mob-header .avatar.idle::before { right: 0.156rem; bottom: 0.156rem; width: 0.313rem; height: 0.313rem; }
+#workskin .dc .profile-bar .avatar.dnd::before,
 #workskin .dc .mob-header .avatar.dnd::before { right: 0.031rem; bottom: 0.125rem; width: 0.313rem; height: 0.125rem; border-radius: 0.063rem; }
 
 /* during a call: add ongoing to the call button to turn it green (a call is going on and you're not in it),
@@ -7860,8 +7872,10 @@
    <div class="call ongoing"> ... <b>Ongoing Call</b> ... <span class="length">00:00:06</span> ... </div> */
 #workskin .dc .call.ongoing > .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/12/02/dc-phone-green.png); opacity: 1; }
 
-/* the bar at the very bottom while you're in a call, under the message box: your picture and name, then the buttons.
-   <p class="call-bar"><span class="avatar"> ... </span><span class="hide"> </span>WeeJock<span class="btns"><span class="ic ic-mic">&#127908;</span><span class="ic ic-speaker">&#128266;</span><span class="ic ic-hangup red">&#128222;</span></span></p> */
+/* the bar at the very bottom while you're in a call, under the message box: the call's picture and name
+   (the person, the group or the server, and the DM, group or voice channel name), then the buttons.
+   Add muted to the mic for a red crossed-out mic: <span class="ic ic-mic muted">
+   <p class="call-bar"><span class="avatar"> ... </span><span class="ic ic-voice-channel">&#128264;</span> Group Project<span class="btns"><span class="ic ic-mic">&#127908;</span><span class="ic ic-speaker">&#128266;</span><span class="ic ic-hangup red">&#128222;</span></span></p> */
 #workskin .dc .call-bar {
   position: relative;
   min-height: 2.5rem;
@@ -7872,14 +7886,18 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: rgb(94, 103, 114);
+  font-weight: 500;
 }
+
+#workskin .dc .call-bar > .ic { width: 1.25rem; height: 1.25rem; margin-right: 0.375rem; vertical-align: -0.25rem; }
+
+#workskin .dc .call-bar .btns .ic.ic-mic.muted { background-color: rgba(242, 63, 67, 0.15); background-image: url(https://images.squidge.org/images/2026/12/02/dc-mic-muted.png); opacity: 1; }
 
 #workskin .dc .call-bar > .avatar { position: absolute; left: 0.25rem; top: 0.25rem; width: 2rem; height: 2rem; font-size: 0.75rem; }
 
 #workskin .dc .call-bar > .btns { position: absolute; right: 0; top: 0; line-height: 0; }
 
-#workskin .dc .call-bar .ic {
+#workskin .dc .call-bar .btns .ic {
   display: inline-block;
   width: 2.5rem;
   height: 2.5rem;
@@ -7894,7 +7912,40 @@
 }
 
 /* red: a red button with a white icon */
-#workskin .dc .call-bar .ic.ic-hangup.red { background-color: rgb(218, 55, 60); background-image: url(https://images.squidge.org/images/2026/12/02/dc-hangup-white.png); }
+#workskin .dc .call-bar .btns .ic.ic-hangup.red { background-color: rgb(218, 55, 60); background-image: url(https://images.squidge.org/images/2026/12/02/dc-hangup-white.png); }
+
+/* your own picture, name and status, in a rounded box above the call bar.
+   <div class="profile-bar">
+     <p class="avatar online"> ... </p>
+     <p class="who pfp-ilya"> your name and server tag </p>
+     <p class="status"><span class="ic ic-voice-channel">&#128264;</span> &#8226; &#128663; your own status</p>
+   </div> */
+#workskin .dc .profile-bar {
+  position: relative;
+  margin: 0.75rem 0.75rem 0;
+  padding: 0.5rem 0.75rem 0.5rem 4rem;
+  border-radius: 1rem;
+  background-color: rgb(235, 237, 239);
+}
+
+#workskin .dc .profile-bar > .avatar { position: absolute; left: 0.75rem; top: 50%; margin-top: -1.25rem; overflow: visible; }
+
+/* the dot's ring and cut-outs match the box */
+#workskin .dc .profile-bar .avatar::after { border-color: rgb(235, 237, 239); }
+
+#workskin .dc .profile-bar .avatar:not(.online):not(.idle):not(.dnd)::after,
+#workskin .dc .profile-bar .avatar.idle::before,
+#workskin .dc .profile-bar .avatar.dnd::before { background-color: rgb(235, 237, 239); }
+
+#workskin .dc .profile-bar .who { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+
+/* the little arrow after the name */
+#workskin .dc .profile-bar .who::after { content: "\203A"; display: inline-block; margin-left: 0.375rem; transform: rotate(90deg); color: rgb(94, 103, 114); }
+
+#workskin .dc .profile-bar .status { margin: 0; text-align: left; opacity: 1; font-size: 0.75rem; line-height: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgb(94, 103, 114); }
+
+/* the green voice icon at the start of the status line */
+#workskin .dc .profile-bar .status .ic.ic-voice-channel { width: 1rem; height: 1rem; vertical-align: -0.25rem; opacity: 1; background-image: url(https://images.squidge.org/images/2026/12/02/dc-voice-channel-green.png); }
 
 /* a video call: their video, small, over the top right of the chat. Put it straight after the header.
    <p class="call-video"><img src="..." alt="..."></p> */
@@ -8637,7 +8688,8 @@
 
 #workskin .dc.wide .call { margin-left: 1rem; margin-right: 1rem; }
 
-#workskin .dc.wide .call-bar { margin-left: 1rem; margin-right: 1rem; }
+#workskin .dc.wide .call-bar,
+#workskin .dc.wide .profile-bar { margin-left: 1rem; margin-right: 1rem; }
 
 #workskin .dc.wide .dc-new-user .time,
 #workskin .dc.wide .dc-renamed .time { display: inline; margin-left: 0.25rem; }
@@ -8778,9 +8830,18 @@
 
 #workskin .dc.theme-dark .footer { background-color: rgb(64, 68, 75); }
 
-#workskin .dc.theme-dark .call-bar .ic { background-color: rgb(64, 68, 75); }
+#workskin .dc.theme-dark .call-bar .btns .ic,
+#workskin .dc.theme-dark .profile-bar { background-color: rgb(64, 68, 75); }
 
-#workskin .dc.theme-dark .call-bar { color: rgb(163, 166, 170); }
+#workskin .dc.theme-dark .profile-bar .avatar::after { border-color: rgb(64, 68, 75); }
+
+#workskin .dc.theme-dark .profile-bar .avatar:not(.online):not(.idle):not(.dnd)::after,
+#workskin .dc.theme-dark .profile-bar .avatar.idle::before,
+#workskin .dc.theme-dark .profile-bar .avatar.dnd::before { background-color: rgb(64, 68, 75); }
+
+#workskin .dc.theme-dark .profile-bar .status,
+#workskin .dc.theme-dark .profile-bar .who::after { color: rgb(163, 166, 170); }
+
 
 #workskin .dc.theme-dark .hashtag::before { background-image: url(https://images.squidge.org/images/2026/11/15/dc-hashtag-dark.png); }
 
@@ -8797,6 +8858,7 @@
 #workskin .dc.theme-dark .ic.ic-voice { background-image: url(https://images.squidge.org/images/2026/12/01/dc-voice-dark.png); }
 #workskin .dc.theme-dark .ic.ic-members { background-image: url(https://images.squidge.org/images/2026/12/02/dc-members-dark.png); }
 #workskin .dc.theme-dark .ic.ic-link { background-image: url(https://images.squidge.org/images/2026/12/02/dc-link-dark.png); }
+#workskin .dc.theme-dark .ic.ic-voice-channel { background-image: url(https://images.squidge.org/images/2026/12/02/dc-voice-channel-dark.png); }
 #workskin .dc.theme-dark .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/12/02/dc-mic-dark.png); }
 #workskin .dc.theme-dark .ic.ic-speaker { background-image: url(https://images.squidge.org/images/2026/12/01/dc-speaker-dark.png); }
 
