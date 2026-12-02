@@ -6595,6 +6595,20 @@
 
 #workskin .ig-feed.igc16 .add { width: 1.6em; visibility: hidden; font-size: 1em; }
 
+/* the camera glyph in the top left corner, if you want it: an empty app-icon span first in the header, the same as in 2012-16.
+   <span class="app-icon"></span>  It's black here, and white in the dark theme. */
+#workskin .ig-feed.igc16 .app-icon {
+  display: block;
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  background: url(https://images.squidge.org/images/2026/12/02/Instagram-glyph-black.png) no-repeat center / 1.35em;
+}
+
+#workskin .ig-feed.igc16.theme-dark .app-icon { background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-glyph-white.png); }
+
+#workskin .ig-feed.igc16 .header:has(> .app-icon) .add { display: none; }
+
 #workskin .ig-feed.igc16 .logo { height: 2.1em; margin: 0 0.2em; background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-Logo-text.png); }
 
 #workskin .ig-feed.igc16.theme-dark .logo { background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-Logo-text-white.png); }
