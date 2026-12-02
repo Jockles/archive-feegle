@@ -94,6 +94,13 @@
     .fb-rte:focus { outline: 2px solid var(--link, #2f68c8); }
     .fb-rte p, .fb-rte div { margin: 0 0 0.8em; }
     .fb-rte blockquote { margin: 0 0 0.8em 1.5em; }
+    .fb-rte a.tl { color: inherit; text-decoration: none; }
+    .fb-rte a.tl .orig { border-bottom: 2px dotted var(--link); }
+    .fb-rte a.tl.egg .orig { border-bottom-style: dashed; }
+    .fb-rte a.tl .tltn { margin-left: 3px; padding: 0 5px; border-radius: 4px; font-size: 0.85em; background: var(--tag-fill); color: var(--muted); }
+    .fb-rte a.tl .tltn::before { content: "= "; }
+    .fb-rte a.tl.egg .tltn::before { content: "\1F95A  "; }
+    .fb-rte a.tl .hide { display: none; }
     .fb-add h4 { margin: 10px 0 0; font-size: 1.45em; }
     .fb-add ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
     .fb-add li { display: flex; align-items: center; gap: 8px; margin: 0; }
@@ -237,7 +244,7 @@
 <script src="profile-css.js?v=4"></script>
 <script src="class-names.js?v=17"></script>
 <script src="fic-builder-examples.js?v=48"></script>
-<script src="fic-builder.js?v=138"></script>
+<script src="fic-builder.js?v=139"></script>
 <script src="tutorial.js?v=5"></script>
 <script>
 Tutorial([

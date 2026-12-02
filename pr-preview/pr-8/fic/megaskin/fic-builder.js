@@ -1619,7 +1619,7 @@
     "blocks.N.msgs.N.waCount:igdm": "How many people reacted. Leave it empty to count the people picked below. With one kind of emoji, only three faces fit, so anyone past three shows as '+2' (or however many).",
     "blocks.N.msgs.N.faces:igdm": "Pick everyone who reacted, from the cast. Their faces go by the emoji, and their names are hidden there for readers with the workskin off.",
     "blocks.N.msgs.N.status:igdm": "The small grey line under the message: 'Seen', 'Sent', or 'Seen by 3' in a group. Usually only on the phone owner's last message.",
-    "blocks.N.html": "Type your story here, or paste it in from Google Docs, Word or AO3. Select some words and press a button to format them. Only the formatting AO3 allows is kept, so pasted fonts and colours are taken out. The text goes in the HTML between the chats around it, in the same order as here.",
+    "blocks.N.html": "Type your story here, or paste it in from Google Docs, Word, Scrivener, Ellipsus or AO3. Select some words and press a button to format them. Only the formatting AO3 allows is kept, so pasted fonts and colours are taken out. Translation and Easter egg add words that swap in when readers hover over or tap them (see the Core chapter); click in one and press the button again to change it or take it off. The text goes in the HTML between the chats around it, in the same order as here.",
     "blocks.N.label:story": "A name for this bit of the story, just for you, like 'Opening scene'. It shows when the box is folded up, and it isn't in the HTML.",
     "blocks.N.pov:ig": "Whose phone it is. Their picture goes first in the Stories row, as 'Your story'.",
     "blocks.N.top:ig": "The top bar: the +, the Instagram logo and the heart. 'With the red dot' adds the little dot that means there's something new.",
@@ -2333,7 +2333,7 @@
   var STORY_TAGS = { P: "p", DIV: "p", BR: "br", EM: "em", I: "em", STRONG: "strong", B: "strong", U: "u", S: "s", STRIKE: "s", DEL: "s",
     A: "a", BLOCKQUOTE: "blockquote", H1: "h2", H2: "h2", H3: "h3", H4: "h4", H5: "h4", H6: "h4", UL: "ul", OL: "ol", LI: "li", HR: "hr" };
   var STORY_BLOCKS = /^(p|blockquote|h2|h3|h4|ul|ol|hr)$/;
-  // tidy up the box's HTML (or pasted HTML from Google Docs, Word or AO3)
+  // tidy up the box's HTML (or pasted HTML from Google Docs, Word, Scrivener, Ellipsus or AO3)
   function cleanStory(html) {
     var box = document.createElement("div");
     box.innerHTML = html || "";
@@ -2352,6 +2352,14 @@
           out += inner; return;
         }
         if (tag === "br" || tag === "hr") { out += "<" + tag + ">"; return; }
+        if (tag === "a" && n.classList.contains("tl")) {
+          // a translation or easter egg, written the Core chapter's way (numbered when the HTML is made)
+          var o = n.querySelector(".orig"), tn = n.querySelector(".tltn");
+          if (!o || !tn) { out += inner; return; }
+          var tc = tn.cloneNode(true); tc.querySelectorAll(".hide").forEach(function (x) { x.remove(); });
+          var ow = walk(o), tw = walk(tc);
+          out += ow.trim() && tw.trim() ? tlLink(ow, tw, n.classList.contains("egg")) : ow; return;
+        }
         if (tag === "a") {
           var href = n.getAttribute("href") || "";
           out += /^(https?:|mailto:)/i.test(href) ? '<a href="' + esc(href) + '">' + inner + "</a>" : inner; return;
@@ -2361,6 +2369,10 @@
       return out;
     }
     return walk(box);
+  }
+  // a translation, or an easter egg: the words shown, then the words that swap in on hover or tap
+  function tlLink(shown, hidden, egg) {
+    return '<a class="tl' + (egg ? " egg" : "") + '" href="#t"><span class="orig">' + shown + '</span><span class="tltn"><span class="hide"> (</span>' + hidden + '<span class="hide">)</span></span></a>';
   }
   // the story text for the HTML: each paragraph on its own line, and loose words put in paragraphs
   function storyHTML(html) {
@@ -2381,11 +2393,13 @@
       } else loose += n.nodeType === 1 ? n.outerHTML : esc(n.nodeValue);
     });
     flush();
-    return lines.join("\n");
+    // translations are numbered down the whole page, carrying on from any in the chats above
+    return lines.join("\n").replace(/href="#t\d*"/g, function () { tlCount += 1; return 'href="#t' + tlCount + '"'; });
   }
   var STORY_BUTTONS = [["bold", "<b>B</b>", "Bold"], ["italic", "<i>I</i>", "Italic"], ["underline", "<u>U</u>", "Underline"],
     ["strikeThrough", "<s>S</s>", "Strikethrough"], ["link", "Link", "Link"], ["h3", "Heading", "Heading"], ["blockquote", "Quote", "Quote block"],
     ["insertUnorderedList", "&bull; List", "List"], ["insertOrderedList", "1. List", "Numbered list"], ["p", "Normal", "Normal text"],
+    ["tl", "Translation", "Translation: select the words first, or click in one to change it"], ["egg", "Easter egg", "Easter egg: select the words first, or click in one to change it"],
     ["removeFormat", "Clear", "Clear the formatting"]];
   function storyCard(b, i, words) {
     var h = ['<section class="fb-block" data-i="' + i + '">',
@@ -2397,10 +2411,37 @@
       h.push('<div class="fb-rte-bar" role="toolbar" aria-label="Formatting">' + STORY_BUTTONS.map(function (x) {
         return '<button type="button" data-rte-cmd="' + x[0] + '" title="' + x[2] + '" aria-label="' + x[2] + '">' + x[1] + "</button>";
       }).join("") + '<span class="tut-help" tabindex="0"><span>' + HELP["blocks.N.html"] + "</span></span></div>");
-      h.push('<div class="fb-rte" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Story text" data-rte="' + i + '">' + (cleanStory(b.html) || "<p><br></p>") + "</div>");
+      h.push('<div class="fb-rte" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Story text" data-rte="' + i + '">' + (rteHTML(b.html) || "<p><br></p>") + "</div>");
     }
     h.push("</section>");
     return h.join("");
+  }
+  // in the box, the words that swap in can't be typed over: the button changes them
+  function rteHTML(html) { return cleanStory(html).replace(/<span class="tltn">/g, '<span class="tltn" contenteditable="false">'); }
+  // the Translation and Easter egg buttons: wrap the selected words, or change or take off the one the cursor is in
+  function rteTl(box, egg) {
+    var sel = document.getSelection(), r = sel.rangeCount ? sel.getRangeAt(0) : null;
+    var at = r && (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentNode);
+    var a = at && at.closest && at.closest("a.tl");
+    if (a && box.contains(a)) {
+      var tn = a.querySelector(".tltn").cloneNode(true); tn.querySelectorAll(".hide").forEach(function (x) { x.remove(); });
+      var now = prompt((a.classList.contains("egg") ? "The hidden text" : "The translation") + ". Change it, or empty the box to take it off:", tn.textContent);
+      if (now === null) return;
+      if (!now.trim()) { var o = a.querySelector(".orig"); while (o.firstChild) a.parentNode.insertBefore(o.firstChild, a); a.remove(); }
+      else { var w = a.querySelector(".tltn"); w.innerHTML = '<span class="hide"> (</span>' + esc(now.trim()) + '<span class="hide">)</span>'; a.classList.toggle("egg", egg); }
+      return true;
+    }
+    if (!r || r.collapsed || !box.contains(r.commonAncestorContainer) || !r.toString().trim()) { alert("Select some words first."); return; }
+    var hid = prompt(egg ? "What's the hidden text behind \"" + r.toString().trim() + "\"?" : "What does \"" + r.toString().trim() + "\" mean?");
+    if (!hid || !hid.trim()) return;
+    var wrap = document.createElement("span");
+    wrap.innerHTML = tlLink("", esc(hid.trim()), egg);
+    var link = wrap.firstChild;
+    link.querySelector(".orig").appendChild(r.extractContents());
+    link.querySelector(".tltn").setAttribute("contenteditable", "false");
+    r.insertNode(link);
+    sel.removeAllRanges();
+    return true;
   }
   // the box saves as you type; the buttons work on the selected words
   document.addEventListener("input", function (e) {
@@ -2418,7 +2459,8 @@
     var box = bt.closest(".fb-block").querySelector("[data-rte]"), cmd = bt.getAttribute("data-rte-cmd");
     if (!box.contains(document.getSelection().anchorNode)) box.focus();
     document.execCommand("defaultParagraphSeparator", false, "p");
-    if (cmd === "link") {
+    if (cmd === "tl" || cmd === "egg") { if (!rteTl(box, cmd === "egg")) return; }
+    else if (cmd === "link") {
       var url = prompt("The web address for the link:", "https://");
       if (url && /^(https?:|mailto:)/i.test(url.trim())) document.execCommand("createLink", false, url.trim());
     } else if (/^(h3|blockquote|p)$/.test(cmd)) document.execCommand("formatBlock", false, cmd);
