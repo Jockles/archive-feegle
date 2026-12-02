@@ -142,8 +142,7 @@
         <span class="tw-handle"><span class="handle pfp-luca"><span class="hide">@luca_tweets</span></span></span>
         <span class="time">2h</span>
       </p>
-      <p class="text">my cat has learnt to open the fridge. send help</p>
-      <p class="photos video"><img src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Video: a black and white cat holding out a paw, on her way to the fridge"></p>
+      <p class="text">my cat has learnt to open the fridge. send help <span class="fake-link">twitpic.com/c4tfr1dg3</span></p>
     </div>
     <div class="mob twc12 post">
       <p class="top">
@@ -203,8 +202,7 @@
         &lt;span class="tw-handle"&gt;&lt;span class="handle pfp-luca"&gt;&lt;span class="hide"&gt;@luca_tweets&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
         &lt;span class="time"&gt;2h&lt;/span&gt;
       &lt;/p&gt;
-      &lt;p class="text"&gt;my cat has learnt to open the fridge. send help&lt;/p&gt;
-      &lt;p class="photos video"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Video: a black and white cat holding out a paw, on her way to the fridge"&gt;&lt;/p&gt;
+      &lt;p class="text"&gt;my cat has learnt to open the fridge. send help &lt;span class="fake-link"&gt;twitpic.com/c4tfr1dg3&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
     &lt;div class="mob twc12 post"&gt;
       &lt;p class="top"&gt;
@@ -535,18 +533,13 @@
 
 <h4 id="s10-1-8">10.1.8 2012-15 Images and Links</h4>
 
-<p>A picture goes under the words in a <code>photos</code>, with the corners rounded to match the profile pictures: <code>&lt;p class=&quot;photos&quot;&gt;&lt;img src=&quot;...&quot; alt=&quot;...&quot;&gt;&lt;/p&gt;</code>. One picture per tweet.</p>
-
-<p>A video can be a still with a play button. Add <code>video</code> to the <code>photos</code> and put a picture from the video in it, like the cat video in the timeline at the top of this half. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is:</p>
+<p>Twitter didn't show pictures or videos in tweets back then. People shared a picture as a link instead, usually from Twitpic, like the cat tweet in the timeline at the top of this half. Put the link in a <code>fake-link</code>, the same as hashtags and @mentions, which makes it blue:</p>
 
 <div class="mob twc12 post">
-  <p class="text">my cat has learnt to open the fridge. send help</p>
-  <p class="photos video"><img src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Video: a black and white cat holding out a paw, on her way to the fridge"></p>
+  <p class="text">my cat has learnt to open the fridge. send help <span class="fake-link">twitpic.com/c4tfr1dg3</span></p>
 </div>
 
-<pre><code>&lt;p class="photos video"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Video: a black and white cat holding out a paw, on her way to the fridge"&gt;&lt;/p&gt;</code></pre>
-
-<p>Hashtags, @mentions and links go in <code>fake-link</code> to make them blue, like <code>&lt;span class=&quot;fake-link&quot;&gt;#hockey&lt;/span&gt;</code>.</p>
+<pre><code>&lt;p class="text"&gt;my cat has learnt to open the fridge. send help &lt;span class="fake-link"&gt;twitpic.com/c4tfr1dg3&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <h4 id="s10-1-9">10.1.9 2012-15 Buttons</h4>
 
@@ -645,7 +638,7 @@
         <span class="menu ic ic-dropdown">&#8964;</span>
       </p>
       <p class="text">Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. <span class="fake-link">#preseason</span></p>
-      <p class="photos video"><img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: a blurry clip of rookie camp on the ice"></p>
+      <p class="photos"><img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"></p>
       <div class="stats">
         <p class="stat comments"><span class="ic ic-tw-reply">&#128172;</span> 14<span class="hide"> replies</span></p>
         <p class="stat reposts"><span class="ic ic-tw-repost">&#8644;</span> 52<span class="hide"> retweets</span></p>
@@ -762,7 +755,7 @@
         &lt;span class="menu ic ic-dropdown"&gt;&amp;#8964;&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="text"&gt;Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. &lt;span class="fake-link"&gt;#preseason&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="photos video"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: a blurry clip of rookie camp on the ice"&gt;&lt;/p&gt;
+      &lt;p class="photos"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"&gt;&lt;/p&gt;
       &lt;div class="stats"&gt;
         &lt;p class="stat comments"&gt;&lt;span class="ic ic-tw-reply"&gt;&amp;#128172;&lt;/span&gt; 14&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
         &lt;p class="stat reposts"&gt;&lt;span class="ic ic-tw-repost"&gt;&amp;#8644;&lt;/span&gt; 52&lt;span class="hide"&gt; retweets&lt;/span&gt;&lt;/p&gt;
@@ -1342,18 +1335,16 @@
 
 <h4 id="s10-2-12">10.2.12 2016-19 Images and Links</h4>
 
-<p>A picture goes under the words in a <code>photos</code>, with rounded corners and a thin border: <code>&lt;p class=&quot;photos&quot;&gt;&lt;img src=&quot;...&quot; alt=&quot;...&quot;&gt;&lt;/p&gt;</code>. One picture per tweet.</p>
-
-<p>A video can be a still with a play button. Add <code>video</code> to the <code>photos</code> and put a picture from the video in it, like Zim's rookie camp video in the timeline at the top of this half. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is:</p>
+<p>A picture goes under the words in a <code>photos</code>, with rounded corners and a thin border, like Zim's rookie camp picture in the timeline at the top of this half. One picture per tweet:</p>
 
 <div class="mob twc16 post">
   <p class="text">Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. <span class="fake-link">#preseason</span></p>
-  <p class="photos video"><img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: a blurry clip of rookie camp on the ice"></p>
+  <p class="photos"><img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"></p>
 </div>
 
-<pre><code>&lt;p class="photos video"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: a blurry clip of rookie camp on the ice"&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="photos"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"&gt;&lt;/p&gt;</code></pre>
 
-<p>Hashtags, @mentions and links go in <code>fake-link</code> to make them blue, like <code>&lt;span class=&quot;fake-link&quot;&gt;#hockey&lt;/span&gt;</code>.</p>
+<p>Hashtags, @mentions and links go in <code>fake-link</code> to make them blue, like the <code>#preseason</code> in Zim's tweet.</p>
 
 <h4 id="s10-2-13">10.2.13 2016-19 Buttons</h4>
 
