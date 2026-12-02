@@ -381,7 +381,7 @@
 
 <h4 id="s10-1-3">10.1.3 The 2012-15 Container</h4>
 
-<p>To show tweets the way they looked in the app, put them inside a <code>twc12-feed app</code> box, with an <code>app-screen</code> box inside it that holds the top bar and the tweets. The row of buttons goes after the <code>app-screen</code>, so it stays put. The tweets inside lose their own borders and sit one under the other with a line between them, and the screen scrolls once it's taller than a phone.</p>
+<p>To show tweets the way they looked in the app, put them inside a <code>twc12-feed app</code> box, with an <code>app-screen</code> box inside it that holds the top bar and the tweets. The row of buttons goes after the <code>app-screen</code>, so it stays put. The tweets sit one under the other in a white box with rounded corners, on a pale grey-blue background, with a line between them. The screen scrolls once it's taller than a phone.</p>
 
 <details>
 <summary>Options: showing every tweet at once</summary>
@@ -392,7 +392,7 @@
 
 <h5 id="s10-1-3-1">10.1.3.1 Header</h5>
 
-<p>The blue bar along the top, <code>header</code>, has the page name in <code>twc-title</code>, which always sits in the middle. On the home timeline there's a person button on the left, and on an opened tweet a back arrow instead. The search and write-a-tweet buttons go on the right. Each button is a <code>icon</code>:</p>
+<p>The blue bar along the top, <code>header</code>, has the page name in <code>twc-title</code>, which always sits in the middle. On the home timeline there's a person button on the left, and on an opened tweet a back arrow instead. The search and write-a-tweet buttons go on the right. Each button is an <code>icon</code>, which puts it in its own darker blue box:</p>
 
 <pre><code>&lt;p class="header"&gt;&lt;span class="icon ic ic-tw-me"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="twc-title"&gt;Home&lt;/span&gt;&lt;span class="icon ic ic-tw-search"&gt;&amp;#128269;&lt;/span&gt;&lt;span class="icon ic ic-tw-compose"&gt;&amp;#9998;&lt;/span&gt;&lt;/p&gt;
 &lt;p class="header"&gt;&lt;span class="icon ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;span class="twc-title"&gt;Tweet&lt;/span&gt;&lt;span class="icon ic ic-tw-search"&gt;&amp;#128269;&lt;/span&gt;&lt;span class="icon ic ic-tw-compose"&gt;&amp;#9998;&lt;/span&gt;&lt;/p&gt;</code></pre>
