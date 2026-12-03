@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Megaskin, Chapter 22: Facebook | jockles.com</title>
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../theme.js"></script>
+  <link rel="stylesheet" href="megaskin.css?v=b92cf976" id="creator-style">
+</head>
+<body>
+<header>
+  <h1><a href="../../index.html">jockles.com</a></h1>
+  <p>All the Fannish things I do.</p>
+</header>
+<nav>
+  <ul>
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../index.html">Fic</a></li>
+    <li><a href="../../videos/index.html">Videos</a></li>
+    <li><a href="../../blog/index.html">Blog</a></li>
+    <li><a href="../../links.html">Links</a></li>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Tools</span>
+      <ul>
+        <li><a href="../../fic/megaskin/fic-builder.html">Megaskin Fic-Builder</a></li>
+        <li><a href="../../fic/megaskin/profile-maker.html">Megaskin Profile-Builder</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Megaskin Skin-Builder</a></li>
+      </ul>
+    </li>
+    <li><a href="../../about.html">About</a></li>
+  </ul>
+</nav>
+<main>
+      <!-- This page is made by tools/build-megaskin.py. Edit the chapter text in text/facebook.html instead. -->
+      <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
+      <p class="style-toggle"><button type="button" id="style-toggle">Hide Creator's Style</button></p>
+      <p class="chapter-nav"><a href="email-css.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="facebook-css.html">Next Chapter &rarr;</a></p>
+
+      <div class="fic">
+        <h3 class="chapter-title">Chapter 22: Facebook</h3>
+        <div id="workskin">
+<p>This chapter is Facebook as it looks now: a post with its reactions and comments, in the light or dark theme. It needs the Facebook CSS and the core.</p>
+
+<h3 id="contents">Chapter Contents</h3>
+
+<ul class="contents">
+  <li><a href="#s22-1">22.1 Facebook Posts</a></li>
+  <li><a href="#s22-2">22.2 The Parts of a Post</a>
+    <ul>
+      <li><a href="#s22-2-1">22.2.1 The Post</a></li>
+      <li><a href="#s22-2-2">22.2.2 The Top Line</a></li>
+      <li><a href="#s22-2-3">22.2.3 The Words</a></li>
+      <li><a href="#s22-2-4">22.2.4 The Photo</a></li>
+      <li><a href="#s22-2-5">22.2.5 Reactions and Buttons</a></li>
+      <li><a href="#s22-2-6">22.2.6 Comments</a></li>
+      <li><a href="#s22-2-7">22.2.7 The Comment Box</a></li>
+    </ul>
+  </li>
+</ul>
+
+<p>Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
+
+<h3 id="s22-1">22.1 Facebook Posts</h3>
+
+<p>Here's Rose's post from set, with Shane, Rose and Ilya arguing about snacks in the comments. The full HTML is under it, and the rest of the chapter takes it apart.</p>
+
+<div class="mob fb post">
+  <p class="top">
+    <span class="avatar colour3">RL</span>
+    <span class="who">Rose Landry</span><span class="hide"> - </span>
+    <span class="detail">2h &#183; &#127760;</span>
+    <span class="menu">&#8943;</span>
+  </p>
+  <div class="text">
+    <p>Night shoots all week. Someone please send snacks to set <span class="fake-link">@Shane Hollander</span></p>
+  </div>
+  <p class="photo"><span class="img-desc">[A film set at night, lit by one big lamp]</span></p>
+  <p class="counts"><span class="reacts">&#128077;&#10084;&#65039;&#128518;</span><span> 214</span><span class="hide"> reactions, </span><span>38 comments</span><span class="hide">, </span><span>12 shares</span></p>
+  <div class="stats">
+    <p class="stat likes liked">&#128077;<span class="fb-word"> Like</span><span class="count"> 214</span></p>
+    <p class="stat comments">&#128172;<span class="fb-word"> Comment</span><span class="count"> 38</span></p>
+    <p class="stat shares">&#8618;<span class="fb-word"> Share</span><span class="count"> 12</span></p>
+  </div>
+  <div class="fb-comments">
+    <p class="fb-sort">Most relevant &#8964;</p>
+    <div class="fb-comment">
+      <span class="avatar colour5">SH</span>
+      <p class="main"><span class="who">Shane Hollander</span>on my way with fruit</p>
+      <p class="bottom"><span>1h</span><span>Like</span><span>Reply</span><span class="reacts">&#10084;&#65039; 2</span></p>
+      <div class="fb-comment">
+        <span class="avatar colour3">RL</span>
+        <p class="main"><span class="who">Rose Landry<span class="fb-badge">Author</span></span>fruit is not a snack</p>
+        <p class="bottom"><span>58m</span><span>Like</span><span>Reply</span><span class="reacts">&#128518; 5</span></p>
+        <div class="fb-comment">
+          <span class="avatar colour8">IR</span>
+          <p class="main"><span class="who">Ilya Rozanov</span><span class="fake-link">@Rose Landry</span> I bring chips. Real snacks</p>
+          <p class="bottom"><span>40m</span><span>Like</span><span>Reply</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="fb-more">View 4 more replies</p>
+    <div class="fb-comment">
+      <span class="avatar colour8">IR</span>
+      <p class="main"><span class="who">Ilya Rozanov</span>I am coming too</p>
+      <p class="bottom"><span>30m</span><span>Like</span><span>Reply</span><span class="reacts">&#128077; 1</span></p>
+    </div>
+  </div>
+  <p class="footer"><span class="msgbar">Write a comment&#8230;</span></p>
+</div>
+
+<details>
+<summary>The full HTML for this post</summary>
+
+<pre><code>&lt;div class="mob fb post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar colour3"&gt;RL&lt;/span&gt;
+    &lt;span class="who"&gt;Rose Landry&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span class="detail"&gt;2h &amp;#183; &amp;#127760;&lt;/span&gt;
+    &lt;span class="menu"&gt;&amp;#8943;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p&gt;Night shoots all week. Someone please send snacks to set &lt;span class="fake-link"&gt;@Shane Hollander&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="photo"&gt;&lt;span class="img-desc"&gt;[A film set at night, lit by one big lamp]&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="counts"&gt;&lt;span class="reacts"&gt;&amp;#128077;&amp;#10084;&amp;#65039;&amp;#128518;&lt;/span&gt;&lt;span&gt; 214&lt;/span&gt;&lt;span class="hide"&gt; reactions, &lt;/span&gt;&lt;span&gt;38 comments&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;12 shares&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="stat likes liked"&gt;&amp;#128077;&lt;span class="fb-word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; 214&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat comments"&gt;&amp;#128172;&lt;span class="fb-word"&gt; Comment&lt;/span&gt;&lt;span class="count"&gt; 38&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat shares"&gt;&amp;#8618;&lt;span class="fb-word"&gt; Share&lt;/span&gt;&lt;span class="count"&gt; 12&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="fb-comments"&gt;
+    &lt;p class="fb-sort"&gt;Most relevant &amp;#8964;&lt;/p&gt;
+    &lt;div class="fb-comment"&gt;
+      &lt;span class="avatar colour5"&gt;SH&lt;/span&gt;
+      &lt;p class="main"&gt;&lt;span class="who"&gt;Shane Hollander&lt;/span&gt;on my way with fruit&lt;/p&gt;
+      &lt;p class="bottom"&gt;&lt;span&gt;1h&lt;/span&gt;&lt;span&gt;Like&lt;/span&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="reacts"&gt;&amp;#10084;&amp;#65039; 2&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="fb-comment"&gt;
+        &lt;span class="avatar colour3"&gt;RL&lt;/span&gt;
+        &lt;p class="main"&gt;&lt;span class="who"&gt;Rose Landry&lt;span class="fb-badge"&gt;Author&lt;/span&gt;&lt;/span&gt;fruit is not a snack&lt;/p&gt;
+        &lt;p class="bottom"&gt;&lt;span&gt;58m&lt;/span&gt;&lt;span&gt;Like&lt;/span&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="reacts"&gt;&amp;#128518; 5&lt;/span&gt;&lt;/p&gt;
+        &lt;div class="fb-comment"&gt;
+          &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;
+          &lt;p class="main"&gt;&lt;span class="who"&gt;Ilya Rozanov&lt;/span&gt;&lt;span class="fake-link"&gt;@Rose Landry&lt;/span&gt; I bring chips. Real snacks&lt;/p&gt;
+          &lt;p class="bottom"&gt;&lt;span&gt;40m&lt;/span&gt;&lt;span&gt;Like&lt;/span&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class="fb-more"&gt;View 4 more replies&lt;/p&gt;
+    &lt;div class="fb-comment"&gt;
+      &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;
+      &lt;p class="main"&gt;&lt;span class="who"&gt;Ilya Rozanov&lt;/span&gt;I am coming too&lt;/p&gt;
+      &lt;p class="bottom"&gt;&lt;span&gt;30m&lt;/span&gt;&lt;span&gt;Like&lt;/span&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="reacts"&gt;&amp;#128077; 1&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="footer"&gt;&lt;span class="msgbar"&gt;Write a comment&amp;#8230;&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h3 id="s22-2">22.2 The Parts of a Post</h3>
+
+<h4 id="s22-2-1">22.2.1 The Post</h4>
+
+<p>A post is a <code>mob</code> box with <code>fb</code> and <code>post</code> added. Everything in this chapter goes inside it, in this order: the top line, the words, the photo, the reactions and buttons, the comments, and the comment box at the bottom. Leave out any part you don't need.</p>
+
+<pre><code>&lt;div class="mob fb post"&gt;
+  [the parts of the post]
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: the dark theme</summary>
+
+<p>Add <code>theme-dark</code> beside <code>mob fb post</code> for Facebook's dark mode (see <a href="core.html#themes">Light and Dark Themes</a>). Here's Rose's post again:</p>
+
+<div class="mob fb post theme-dark">
+  <p class="top">
+    <span class="avatar colour3">RL</span>
+    <span class="who">Rose Landry</span><span class="hide"> - </span>
+    <span class="detail">2h &#183; &#127760;</span>
+    <span class="menu">&#8943;</span>
+  </p>
+  <div class="text">
+    <p>Night shoots all week. Someone please send snacks to set <span class="fake-link">@Shane Hollander</span></p>
+  </div>
+  <p class="photo"><span class="img-desc">[A film set at night, lit by one big lamp]</span></p>
+  <p class="counts"><span class="reacts">&#128077;&#10084;&#65039;&#128518;</span><span> 214</span><span class="hide"> reactions, </span><span>38 comments</span><span class="hide">, </span><span>12 shares</span></p>
+  <div class="stats">
+    <p class="stat likes liked">&#128077;<span class="fb-word"> Like</span><span class="count"> 214</span></p>
+    <p class="stat comments">&#128172;<span class="fb-word"> Comment</span><span class="count"> 38</span></p>
+    <p class="stat shares">&#8618;<span class="fb-word"> Share</span><span class="count"> 12</span></p>
+  </div>
+  <div class="fb-comments">
+    <p class="fb-sort">Most relevant &#8964;</p>
+    <div class="fb-comment">
+      <span class="avatar colour5">SH</span>
+      <p class="main"><span class="who">Shane Hollander</span>on my way with fruit</p>
+      <p class="bottom"><span>1h</span><span>Like</span><span>Reply</span><span class="reacts">&#10084;&#65039; 2</span></p>
+      <div class="fb-comment">
+        <span class="avatar colour3">RL</span>
+        <p class="main"><span class="who">Rose Landry<span class="fb-badge">Author</span></span>fruit is not a snack</p>
+        <p class="bottom"><span>58m</span><span>Like</span><span>Reply</span><span class="reacts">&#128518; 5</span></p>
+        <div class="fb-comment">
+          <span class="avatar colour8">IR</span>
+          <p class="main"><span class="who">Ilya Rozanov</span><span class="fake-link">@Rose Landry</span> I bring chips. Real snacks</p>
+          <p class="bottom"><span>40m</span><span>Like</span><span>Reply</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="fb-more">View 4 more replies</p>
+    <div class="fb-comment">
+      <span class="avatar colour8">IR</span>
+      <p class="main"><span class="who">Ilya Rozanov</span>I am coming too</p>
+      <p class="bottom"><span>30m</span><span>Like</span><span>Reply</span><span class="reacts">&#128077; 1</span></p>
+    </div>
+  </div>
+  <p class="footer"><span class="msgbar">Write a comment&#8230;</span></p>
+</div>
+
+<pre><code>&lt;div class="mob fb post theme-dark"&gt;</code></pre>
+
+</details>
+
+<h4 id="s22-2-2">22.2.2 The Top Line</h4>
+
+<p>The top line is the picture, the name, and a grey line under the name with how long ago it was posted and who can see it. The three dots go on the right.</p>
+
+<div class="mob fb post">
+  <p class="top">
+    <span class="avatar colour3">RL</span>
+    <span class="who">Rose Landry</span><span class="hide"> - </span>
+    <span class="detail">2h &#183; &#127760;</span>
+    <span class="menu">&#8943;</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="top"&gt;
+  &lt;span class="avatar colour3"&gt;RL&lt;/span&gt;
+  &lt;span class="who"&gt;Rose Landry&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+  &lt;span class="detail"&gt;2h &amp;#183; &amp;#127760;&lt;/span&gt;
+  &lt;span class="menu"&gt;&amp;#8943;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>Rose's picture is her initials in a coloured circle (see <a href="core.html#initials">Initials in a Coloured Circle</a>). The <code>detail</code> line is whatever you type: here it's 2 hours and a globe, for a public post.</p>
+
+<details>
+<summary>Options: who can see it</summary>
+
+<p>Facebook shows a little picture after the time for who can see the post. Swap the globe for one of these:</p>
+
+<ul>
+<li>&#127760; <code>&amp;#127760;</code>: public</li>
+<li>&#128101; <code>&amp;#128101;</code>: friends</li>
+<li>&#128274; <code>&amp;#128274;</code>: only me</li>
+</ul>
+
+</details>
+
+<h4 id="s22-2-3">22.2.3 The Words</h4>
+
+<p>The words go in a <code>text</code> div, one <code>&lt;p&gt;</code> for each paragraph. Tag someone with a <code>fake-link</code> span (see <a href="core.html#fake-links">Links That Go Nowhere</a>): Facebook shows tagged names in bold blue.</p>
+
+<div class="mob fb post">
+  <div class="text">
+    <p>Night shoots all week. Someone please send snacks to set <span class="fake-link">@Shane Hollander</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="text"&gt;
+  &lt;p&gt;Night shoots all week. Someone please send snacks to set &lt;span class="fake-link"&gt;@Shane Hollander&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h4 id="s22-2-4">22.2.4 The Photo</h4>
+
+<p>A photo goes in a <code>photo</code> line after the words, and fills the width of the post. Use an <code>img</code> for a picture, or an <code>img-desc</code> span to describe one in words, like Rose's (see <a href="core.html#s2-6-1">Pictures and Alt Text</a>):</p>
+
+<div class="mob fb post">
+  <p class="photo"><span class="img-desc">[A film set at night, lit by one big lamp]</span></p>
+</div>
+
+<pre><code>&lt;p class="photo"&gt;&lt;span class="img-desc"&gt;[A film set at night, lit by one big lamp]&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<pre><code>&lt;p class="photo"&gt;&lt;img src="https://example.com/set.jpg" alt="A film set at night, lit by one big lamp"&gt;&lt;/p&gt;</code></pre>
+
+<h4 id="s22-2-5">22.2.5 Reactions and Buttons</h4>
+
+<p>Under the photo are two lines. The <code>counts</code> line is the reactions people left, and the <code>stats</code> row is the Like, Comment and Share buttons with their numbers:</p>
+
+<div class="mob fb post">
+  <p class="counts"><span class="reacts">&#128077;&#10084;&#65039;&#128518;</span><span> 214</span><span class="hide"> reactions, </span><span>38 comments</span><span class="hide">, </span><span>12 shares</span></p>
+  <div class="stats">
+    <p class="stat likes liked">&#128077;<span class="fb-word"> Like</span><span class="count"> 214</span></p>
+    <p class="stat comments">&#128172;<span class="fb-word"> Comment</span><span class="count"> 38</span></p>
+    <p class="stat shares">&#8618;<span class="fb-word"> Share</span><span class="count"> 12</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="counts"&gt;&lt;span class="reacts"&gt;&amp;#128077;&amp;#10084;&amp;#65039;&amp;#128518;&lt;/span&gt;&lt;span&gt; 214&lt;/span&gt;&lt;span class="hide"&gt; reactions, &lt;/span&gt;&lt;span&gt;38 comments&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;12 shares&lt;/span&gt;&lt;/p&gt;
+&lt;div class="stats"&gt;
+  &lt;p class="stat likes liked"&gt;&amp;#128077;&lt;span class="fb-word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; 214&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="stat comments"&gt;&amp;#128172;&lt;span class="fb-word"&gt; Comment&lt;/span&gt;&lt;span class="count"&gt; 38&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="stat shares"&gt;&amp;#8618;&lt;span class="fb-word"&gt; Share&lt;/span&gt;&lt;span class="count"&gt; 12&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The <code>reacts</code> span holds the reaction emoji, just typed in. Facebook's reactions are &#128077; &#10084;&#65039; &#128518; &#128558; &#128546; &#128545;, and it shows the top three. Today's Facebook shows only the emoji in the counts line, on the right, and puts the numbers on the buttons instead.</p>
+
+<p>Each button is a <code>stat</code> line with its emoji, its word in an <code>fb-word</code> span, and its number in a <code>count</code> span. Add <code>liked</code> to the likes button to turn it blue, for a post the person looking at it has liked.</p>
+
+<details>
+<summary>How it works: words and numbers you can't see</summary>
+
+<p>The counts line and the buttons hold more than today's look shows: the numbers in the counts line, and the word on each button. The skin hides them in this look. They're there so the same post can be switched to an older look without changing it, and screen readers still read them all out.</p>
+
+</details>
+
+<h4 id="s22-2-6">22.2.6 Comments</h4>
+
+<p>The comments go in an <code>fb-comments</code> div, after the buttons. It starts with an <code>fb-sort</code> line, for how they're sorted, then each comment in its own <code>fb-comment</code> div.</p>
+
+<h5 id="s22-2-6-1">22.2.6.1 A Comment</h5>
+
+<p>A comment is the picture, a <code>main</code> line with the name in a <code>who</code> span and then the words, and a <code>bottom</code> line with the time, Like and Reply. Reactions on a comment go last in the bottom line, in a <code>reacts</code> span, and sit on the right:</p>
+
+<div class="mob fb post">
+  <div class="fb-comments">
+    <div class="fb-comment">
+      <span class="avatar colour5">SH</span>
+      <p class="main"><span class="who">Shane Hollander</span>on my way with fruit</p>
+      <p class="bottom"><span>1h</span><span>Like</span><span>Reply</span><span class="reacts">&#10084;&#65039; 2</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="fb-comment"&gt;
+  &lt;span class="avatar colour5"&gt;SH&lt;/span&gt;
+  &lt;p class="main"&gt;&lt;span class="who"&gt;Shane Hollander&lt;/span&gt;on my way with fruit&lt;/p&gt;
+  &lt;p class="bottom"&gt;&lt;span&gt;1h&lt;/span&gt;&lt;span&gt;Like&lt;/span&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="reacts"&gt;&amp;#10084;&amp;#65039; 2&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h5 id="s22-2-6-2">22.2.6.2 Replies</h5>
+
+<p>A reply goes inside the comment it answers, as another <code>fb-comment</code> after its bottom line. A reply to a reply goes inside that, and so on. Each one is a bit further in, with a smaller picture and a grey line down the left joining it to the comment above:</p>
+
+<div class="mob fb post">
+  <div class="fb-comments">
+    <div class="fb-comment">
+      <span class="avatar colour5">SH</span>
+      <p class="main"><span class="who">Shane Hollander</span>on my way with fruit</p>
+      <p class="bottom"><span>1h</span><span>Like</span><span>Reply</span><span class="reacts">&#10084;&#65039; 2</span></p>
+      <div class="fb-comment">
+        <span class="avatar colour3">RL</span>
+        <p class="main"><span class="who">Rose Landry<span class="fb-badge">Author</span></span>fruit is not a snack</p>
+        <p class="bottom"><span>58m</span><span>Like</span><span>Reply</span><span class="reacts">&#128518; 5</span></p>
+        <div class="fb-comment">
+          <span class="avatar colour8">IR</span>
+          <p class="main"><span class="who">Ilya Rozanov</span><span class="fake-link">@Rose Landry</span> I bring chips. Real snacks</p>
+          <p class="bottom"><span>40m</span><span>Like</span><span>Reply</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="fb-comment"&gt;
+  &lt;span class="avatar colour5"&gt;SH&lt;/span&gt;
+  &lt;p class="main"&gt;&lt;span class="who"&gt;Shane Hollander&lt;/span&gt;on my way with fruit&lt;/p&gt;
+  &lt;p class="bottom"&gt;&lt;span&gt;1h&lt;/span&gt;&lt;span&gt;Like&lt;/span&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="reacts"&gt;&amp;#10084;&amp;#65039; 2&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="fb-comment"&gt;
+    &lt;span class="avatar colour3"&gt;RL&lt;/span&gt;
+    &lt;p class="main"&gt;&lt;span class="who"&gt;Rose Landry&lt;span class="fb-badge"&gt;Author&lt;/span&gt;&lt;/span&gt;fruit is not a snack&lt;/p&gt;
+    &lt;p class="bottom"&gt;&lt;span&gt;58m&lt;/span&gt;&lt;span&gt;Like&lt;/span&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="reacts"&gt;&amp;#128518; 5&lt;/span&gt;&lt;/p&gt;
+    &lt;div class="fb-comment"&gt;
+      &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;
+      &lt;p class="main"&gt;&lt;span class="who"&gt;Ilya Rozanov&lt;/span&gt;&lt;span class="fake-link"&gt;@Rose Landry&lt;/span&gt; I bring chips. Real snacks&lt;/p&gt;
+      &lt;p class="bottom"&gt;&lt;span&gt;40m&lt;/span&gt;&lt;span&gt;Like&lt;/span&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Rose wrote the post, so her reply has an <code>fb-badge</code> span inside her <code>who</code> span, saying Author. It works on any comment, for any label you like.</p>
+
+<h5 id="s22-2-6-3">22.2.6.3 More Replies</h5>
+
+<p>Facebook doesn't show every reply. An <code>fb-more</code> line, after a comment, stands in for the ones you don't want to write out:</p>
+
+<pre><code>&lt;p class="fb-more"&gt;View 4 more replies&lt;/p&gt;</code></pre>
+
+<p>Rose's post at the top of the chapter has one after Shane's thread, then Ilya's second comment.</p>
+
+<h4 id="s22-2-7">22.2.7 The Comment Box</h4>
+
+<p>The post ends with the box for writing a comment, in a <code>footer</code> line:</p>
+
+<div class="mob fb post">
+  <p class="footer"><span class="msgbar">Write a comment&#8230;</span></p>
+</div>
+
+<pre><code>&lt;p class="footer"&gt;&lt;span class="msgbar"&gt;Write a comment&amp;#8230;&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<p>The words in the <code>msgbar</code> are whatever you type. Leave the footer out for a post with no comment box.</p>
+        </div>
+      </div>
+
+      <p class="chapter-nav"><a href="email-css.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="facebook-css.html">Next Chapter &rarr;</a></p>
+</main>
+<footer>
+  Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
+</footer>
+<script>
+  // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
+  (function () {
+    var skin = document.getElementById("creator-style");
+    var button = document.getElementById("style-toggle");
+    function show(off) {
+      skin.disabled = off;
+      button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
+    }
+    try { show(localStorage.getItem("hide-creator-style") === "yes"); } catch (e) { show(false); }
+    button.addEventListener("click", function () {
+      var off = !skin.disabled;
+      show(off);
+      try { localStorage.setItem("hide-creator-style", off ? "yes" : "no"); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

@@ -46,6 +46,8 @@ CHAPTERS = [
     ("tumblr-old-style-css", "Old Style Tumblr Posts CSS"),
     ("email", "Email"),
     ("email-css", "Email CSS"),
+    ("facebook", "Facebook"),
+    ("facebook-css", "Facebook CSS"),
     ("discord", "Discord"),
     ("discord-css", "Discord CSS"),
     ("icons", "Icons"),
