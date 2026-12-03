@@ -1371,6 +1371,45 @@
 </details>
 
 <details>
+<summary>Options: a Follow button on an old-style post</summary>
+
+<p>On an old-style post, a Follow button can go in the post's own top line, for a blog you don't follow yet. Put <code>&lt;span class=&quot;follow&quot;&gt;Follow&lt;/span&gt;</code> after the three dots, and it shows as a small grey plus after the name:</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar">
+      <span class="pfp pfp-luca"></span>
+    </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="follow">Follow</span>
+    <span class="who">
+      <b><span class="handle pfp-luca"><span class="hide">luca-blogs-things</span></span></b>
+    </span>
+  </p>
+  <div class="text">
+    <p>hot take: the zamboni driver is the most powerful person in any building</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>3 notes</b> <span class="tb-date">Mar 14th, 2014</span></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="top"&gt;
+  &lt;span class="avatar"&gt;
+    &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+  &lt;span class="follow"&gt;Follow&lt;/span&gt;
+  &lt;span class="who"&gt;
+    &lt;b&gt;&lt;span class="handle pfp-luca"&gt;&lt;span class="hide"&gt;luca-blogs-things&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
+  &lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+</details>
+
+<details>
 <summary>Options: a post with no reblogs, and titles</summary>
 
 <p>An original post, one that isn't a reblog, has no name line and no box: its name is already in the top line, so <code>text</code> just holds the post. Give it <code>old</code>: with no name line to go on, the skin can't tell it's old-style otherwise, unless it has the notes row along the bottom. A title goes first, in a <code>tb-title</code> line at the start of <code>text</code>. This is Luca's post before anyone reblogged it:</p>
