@@ -2303,7 +2303,7 @@
     "blocks.N.noHeader": "The bar at the very top, with the title and a few buttons.",
     "blocks.N.headBtns": "The little buttons in the title bar, typed in, like '_ X' or 'Inbox · Compose'. Each look starts with its own. Empty the box for none.",
     "blocks.N.title:mail": "The title in the bar at the top. On the plain email, leave it empty to use the subject.",
-    "blocks.N.from": "Who sent it. Pick someone with a profile to use the email address in their profile, or 'Type it in' for anyone else.",
+    "blocks.N.from": "Who sent it. Leave it on 'Type it in' and type any name or address, for anyone, even someone who isn't in the story. Or pick a profile to use the email address in it.",
     "blocks.N.fromAcc": "One of their extra email addresses (an extra account on the Email app in their profile), or their main one.",
     "blocks.N.fromText": "The sender's email address (or name), just as it shows. It doesn't have to be real.",
     "blocks.N.subject": "The email's subject line. Leave it empty to leave the line out.",
@@ -2326,7 +2326,8 @@
     "blocks.N.gms.N.replyDate": "When they wrote it, like '24-01' or 'Mon, Jan 24, 2026 at 9:15 PM'.",
     "blocks.N.gms.N.replyText": "What the earlier email said. Leave an empty line between paragraphs. **Two stars** make bold and *one star* italics.",
     "blocks.N.look": "Which years the look is from, for Hotmail, Yahoo Mail and Outlook. A new theme starts on its newest look.",
-    "blocks.N.mm.N.from": "Who sent this email. Pick someone with a profile to use their email address, or 'Type it in' for anyone else. With the Gmail theme, pick them from the cast for their picture.",
+    "blocks.N.mm.N.from": "Who sent this email. Leave it on 'Type it in' and type any name or address, for anyone, even someone who isn't in the story. Or pick a profile to use its email address (with the Gmail theme, anyone from the cast, for their picture).",
+    "blocks.N.mm.N.colour": "The colour of the circle with their initials, for a typed-in sender.",
     "blocks.N.mm.N.fromAcc": "One of their extra email addresses (an extra account on the Email app in their profile), or their main one.",
     "blocks.N.mm.N.fromText": "The sender's name or email address, just as it shows.",
     "blocks.N.mm.N.date": "When it was sent, on the right of the From line.",
@@ -2351,7 +2352,8 @@
     "blocks.N.noTitle": "The subject line at the top, with the star. Untick it if you're only showing replies from further down a thread.",
     "blocks.N.subject:gm": "The thread's subject, at the very top.",
     "blocks.N.gmLabel": "The little grey label after the subject, like 'Inbox' or 'Work'. Leave it empty for none.",
-    "blocks.N.gms.N.from": "Who sent this email. Their picture or coloured circle comes from the cast, and someone with a profile also gets the email address from their profile.",
+    "blocks.N.gms.N.from": "Who sent this email. Leave it on 'Type it in' and type any name and address below, for anyone, even someone who isn't in the story. Or pick someone from the cast for their picture, and someone with a profile also brings their email address.",
+    "blocks.N.gms.N.colour": "The colour of the circle with their initials, for a typed-in sender.",
     "blocks.N.gms.N.acc": "One of their extra email addresses (an extra account on the Email app in their profile), or their main one.",
     "blocks.N.gms.N.name": "Their name as the email shows it, like their full name. Leave it empty to use their name in the cast (or the name in emails from their profile).",
     "blocks.N.gms.N.addr": "Their email address, after their name. It doesn't have to be real. Leave it empty to leave it out.",
@@ -5607,10 +5609,10 @@
   // a Gmail look: the subject line, one email and the reply buttons, like a Gmail thread
   // one email in an Email with replies
   function newMailMsg() { return { from: "", fromAcc: "", fromText: "", name: "", addr: "", date: "", to: "", cc: "", atts: [], body: "", sig: "", reply: false, replyWho: "", replyDate: "", replyText: "" }; }
-  function mailGm(b) { b.gmLabel = "Inbox"; b.noTitle = false; b.noFooter = false; b.noReplyAll = false; b.gm1 = newGmEmail(S.cast[0] ? S.cast[0].id : ""); }
+  function mailGm(b) { b.gmLabel = "Inbox"; b.noTitle = false; b.noFooter = false; b.noReplyAll = false; b.gm1 = newGmEmail(""); }
   function gmView(b) {
     return { theme: b.theme, width: b.width, scroll: b.scroll, noTitle: b.noTitle, subject: b.subject, gmLabel: b.gmLabel, noFooter: b.noFooter, noReplyAll: b.noReplyAll,
-      gms: b.type === "mailre" ? b.mm.map(function (e) { return { from: e.from, acc: e.fromAcc, name: e.name, addr: e.addr, date: e.date, to: e.to, body: e.body, atts: e.atts, reply: e.reply, replyWho: e.replyWho, replyDate: e.replyDate, replyText: e.replyText }; }) : [b.gm1] };
+      gms: b.type === "mailre" ? b.mm.map(function (e) { return { from: e.from, acc: e.fromAcc, name: e.name, colour: e.colour, addr: e.addr, date: e.date, to: e.to, body: e.body, atts: e.atts, reply: e.reply, replyWho: e.replyWho, replyDate: e.replyDate, replyText: e.replyText }; }) : [b.gm1] };
   }
   var MAIL_WIDTHS = [["", "Phone width"], [MAIL_WINDOW, "Three quarter"], ["wide", "Full width"]];
   function mailButtons(key) { return key ? "Reply\nReply all\nForward" : "Reply\nForward\nDelete"; }
@@ -5785,9 +5787,10 @@
     var h = ['<ol class="fb-msgs">'];
     b.mm.forEach(function (e, k) {
       var E = "blocks." + i + ".mm." + k, c = char(e.from), af = accField(E + ".fromAcc", c, "gm");
-      var opts = gm ? [["", "Pick someone"]].concat(castOptions()) : [["", "Type it in"]].concat(S.cast.filter(isProfile).map(function (x) { return [x.id, nameOf(x)]; }));
+      var opts = gm ? [["", "Type it in"]].concat(castOptions()) : [["", "Type it in"]].concat(S.cast.filter(isProfile).map(function (x) { return [x.id, nameOf(x)]; }));
       h.push('<li class="fb-msg"><div class="fb-grid"><div>' + field(E + ".from", "From", { type: "select", re: true, options: opts }) + "</div>" + (af ? "<div>" + af + "</div>" : "") +
-        (gm ? "<div>" + field(E + ".name", "Name shown", { ph: c ? gmName(c, { name: "" }) : "" }) + "</div>" + (c && !isProfile(c) ? "<div>" + field(E + ".addr", "Email address", { ph: "shane@example.com" }) + "</div>" : "")
+        (gm ? "<div>" + field(E + ".name", c ? "Name shown" : "Their name", { ph: c ? gmName(c, { name: "" }) : "Shane Hollander" }) + "</div>" + (!isProfile(c) ? "<div>" + field(E + ".addr", "Email address", { ph: "shane@example.com" }) + "</div>" : "") +
+          (c ? "" : "<div>" + field(E + ".colour", "Circle colour", { type: "select", options: Object.keys(COLOURS).map(function (k) { return [k, COLOUR_NAMES[k]]; }) }) + "</div>")
           : isProfile(c) ? "" : "<div>" + field(E + ".fromText", "Who it's from", { ph: "Yuna Hollander" }) + "</div>") +
         "<div>" + field(E + ".date", "Date", { ph: gm ? "Jan 25, 5:38 AM" : "05-11, 09:14" }) + "</div>" +
         "<div>" + field(E + ".to", gm ? "To line" : "To", { ph: gm ? "to me, Ilya" : "Shane, Ilya" }) + "</div>" + (gm ? "" : "<div>" + field(E + ".cc", "Cc", { ph: "ilya@example.com" }) + "</div>") + "</div>" +
@@ -5900,12 +5903,14 @@
     if (!b.noTitle) L.push('<table><tbody><tr><td class="gm-title">' + esc(t(b.subject)) + (t(b.gmLabel) ? ' <span class="gm-label">' + esc(t(b.gmLabel)) + "</span>" : "") +
       '</td><td class="gm-star"><span class="ic ic-star">&#9734;</span></td></tr></tbody></table>');
     b.gms.forEach(function (e) {
-      var c = char(e.from); if (!c) return;
+      // someone from the cast, or a typed name with initials in a coloured circle
+      var c = char(e.from); if (!c && !t(e.name)) return;
       if (!e.atts) e.atts = []; // emails made before attachments
-      var a = accOf(c, e.acc, "gm");
+      var a = c && accOf(c, e.acc, "gm");
       var addr = isProfile(c) ? '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a ? t(a.handle) : t(c.prof.email)) + "</span></span>" : esc(t(e.addr));
-      L.push('<div class="gm-msg"><table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + circle("gm-pfp", c, a) + "</td>" +
-        '<td class="gm-from">' + esc(gmName(c, e)) + (addr ? ' <span class="gm-address">&lt;' + addr + "&gt;</span>" : "") + "</td>" +
+      var pic = c ? circle("gm-pfp", c, a) : circle("gm-pfp", { colour: e.colour || "2", initials: "", name: t(e.name), showInitials: true, pic: "", kind: "oneoff" });
+      L.push('<div class="gm-msg"><table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + pic + "</td>" +
+        '<td class="gm-from">' + esc(c ? gmName(c, e) : t(e.name)) + (addr ? ' <span class="gm-address">&lt;' + addr + "&gt;</span>" : "") + "</td>" +
         '<td class="gm-date">' + esc(t(e.date)) + "</td></tr>" +
         '<tr><td class="gm-to">' + esc(t(e.to)) + ' <span class="ic ic-dropdown">&#9662;</span></td><td class="gm-btns"><span class="ic ic-reply">&#8617;</span><span class="ic ic-more">&#8943;</span></td></tr></tbody></table>' +
         (t(e.body) || attSpans(e.atts) || e.reply ? '<div class="gm-body">' + (t(e.body) ? gmText(e.body).join("") : "") + (attSpans(e.atts) ? '<p class="mail-field">' + attSpans(e.atts) + "</p>" : "") +
@@ -5919,10 +5924,11 @@
   // one Gmail email's boxes. reply: "tick" in a thread, "always" on an Email with replies, "none" on an Email
   function gmEmailFields(E, e, attAdd, attDel, reply) {
     var c = char(e.from), af = accField(E + ".acc", c, "gm");
-    return '<div class="fb-grid"><div>' + field(E + ".from", "From", { type: "select", re: true, options: [["", "Pick someone"]].concat(castOptions()) }) + "</div>" +
+    return '<div class="fb-grid"><div>' + field(E + ".from", "From", { type: "select", re: true, options: [["", "Type it in"]].concat(castOptions()) }) + "</div>" +
       (af ? "<div>" + af + "</div>" : "") +
-      "<div>" + field(E + ".name", "Name shown", { ph: c ? gmName(c, { name: "" }) : "" }) + "</div>" +
-      (c && !isProfile(c) ? "<div>" + field(E + ".addr", "Email address", { ph: "shane@example.com" }) + "</div>" : "") +
+      "<div>" + field(E + ".name", c ? "Name shown" : "Their name", { ph: c ? gmName(c, { name: "" }) : "Shane Hollander" }) + "</div>" +
+      (!isProfile(c) ? "<div>" + field(E + ".addr", "Email address", { ph: "shane@example.com" }) + "</div>" : "") +
+      (c ? "" : "<div>" + field(E + ".colour", "Circle colour", { type: "select", options: Object.keys(COLOURS).map(function (k) { return [k, COLOUR_NAMES[k]]; }) }) + "</div>") +
       "<div>" + field(E + ".date", "Date", { ph: "Jan 25, 5:38 AM" }) + "</div><div>" + field(E + ".to", "To line", { ph: "to me, Ilya" }) + "</div></div>" +
       field(E + ".body", "The email", { type: "area", rows: 4, ph: "Hi both,\n\nDinner is at 6 on Sunday." }) +
       '<p class="tut-lab"><b>Attachments</b>' + help(E + ".atts") + "</p>" + attRows(E + ".atts", e.atts, attAdd, attDel) +
@@ -6507,7 +6513,7 @@
       case "blk-fold": S.blocks[n[0]].fold = !S.blocks[n[0]].fold; break;
       case "mail-att-add": b.atts.push({ name: "", kind: "" }); break;
       case "mail-att-del": b.atts.splice(n[1], 1); break;
-      case "gm-add": b.gms.push(newGmEmail(b.gms.length ? b.gms[b.gms.length - 1].from : S.cast[0] ? S.cast[0].id : "")); break;
+      case "gm-add": b.gms.push(newGmEmail("")); break;
       case "gm-del": b.gms.splice(n[1], 1); break;
       case "mm-add": b.mm.push(newMailMsg()); break;
       case "mm-del": b.mm.splice(n[1], 1); break;
