@@ -273,8 +273,7 @@ var MEGASKIN_RENAMES = [
   ["igdm-post", "post"],
   ["ig-collab", "avatars"],
   ["ig-like-pfps", "faces"],
-  ["ig-like-pfp", "face"],
-  ["three-quarter", "tab"]
+  ["ig-like-pfp", "face"]
 ];
 
 // Names that did nothing and were taken out.
