@@ -2001,7 +2001,7 @@
     // Tumblr
     "blocks.N.scroll:tb": "For a long post or dashboard. 'Scroll inside the phone' keeps it phone-sized and readers scroll. 'Show it all' makes it as long as it needs to be.",
     "blocks.N.script:tb": "The quickest way to add posts. Put each post on its own line: the blog, a colon, then the post, like 'Luca: the fridge saga continues'. Then press 'Add these posts', and they're added to the list above.",
-    "blocks.N.tbOld:tb": "New style is Tumblr from 2018 on, with each reblog under the one before. Old style is the look from before that, with each reblog in a box inside the next. Each post can still be changed on its own.",
+    "blocks.N.tbOld:tb": "New style is Tumblr from 2018 on, with each reblog under the one before. Old style is the look from before that, with each reblog in a box inside the next, and needs the Old Style Tumblr Posts CSS too. Each post can still be changed on its own.",
     "blocks.N.top:tb": "The bar along the top of the phone, with the Tumblr logo.",
     "blocks.N.tbTabs:tb": "The Following, For you and Your tags tabs under the top bar.",
     "blocks.N.tbTab:tb": "Which tab is underlined.",
@@ -2012,7 +2012,7 @@
     "blocks.N.msgs.N.time:tb": "How long ago it was posted, like '2h ago', next to the name at the top.",
     "blocks.N.msgs.N.title:tb": "A title in big letters, above the rest of the post.",
     "blocks.N.msgs.N.text:tb": "What they posted, one paragraph per line. On a reblog it's what they added at the bottom: leave it empty for a reblog with nothing added. A line saying [photos] is where the pictures go, or [picture 2] for just one of them.",
-    "blocks.N.msgs.N.oldStyle:tb": "Shows this post the old way, with each reblog in a box inside the next.",
+    "blocks.N.msgs.N.oldStyle:tb": "Shows this post the old way, with each reblog in a box inside the next. It needs the Old Style Tumblr Posts CSS too.",
     "blocks.N.msgs.N.rbQuiet:tb": "A reblog with nothing added. The top line says who reblogged it from whom, in grey. Pick both blogs here.",
     "blocks.N.msgs.N.rbFrom:tb": "The blog this was reblogged from. On new style it shows by the time. On old style the top line works it out from the reblog before, so only fill this in to change it.",
     "blocks.N.msgs.N.noTop:tb": "The line at the top with the blog's picture and name. Untick it to start the post with its words.",
