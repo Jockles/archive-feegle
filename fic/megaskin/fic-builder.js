@@ -1881,7 +1881,7 @@
   // Paths are written with N for any number. Each one shows once, by the first box it fits.
   // A message row's first box has its own help for date or notice lines (:sys) and typing lines (:typing).
   // every box for a picture link gets this reminder about hosting
-  var PIC = "Upload the picture to an image host like Squidge.org first, then paste a direct link to the picture file itself (it usually ends in .jpg or .png). Pinterest and social media links won't show. See <a href=\"core.html#pictures\">Pictures</a> in the Core chapter.";
+  var PIC = "Use a direct link to the picture file from an image host like Squidge.org (it usually ends in .jpg or .png). Links from Pinterest or some social media sites likely won't work. See <a href=\"core.html#pictures\">Pictures</a> in the Core chapter.";
   var ALT = "A few words saying what's in the picture. Screen readers read this out for anyone who can't see it.";
   var HELP = {
     "cast.N.name": "The character's name, the way you want it to show in the chats.",
@@ -2298,7 +2298,13 @@
   function field(path, label, opts) {
     opts = opts || {};
     var h = help(path, opts.help);
-    if (isPicBox(path, opts) && h.indexOf(PIC) < 0) h = h ? h.replace(/<\/span><\/span>$/, " " + PIC + "</span></span>") : '<span class="tut-help" tabindex="0"><span>' + PIC + "</span></span>";
+    // a picture link box: its ? goes right next to the box, with the hosting note
+    if (isPicBox(path, opts)) {
+      var said = h.replace(/^<span class="tut-help" tabindex="0"><span>|<\/span><\/span>$/g, "").replace(PIC, "").trim();
+      h = '<span class="tut-help" tabindex="0"><span>' + (said ? said + " " : "") + PIC + "</span></span>";
+      opts.picHelp = h;
+      return opts.wrap ? '<div class="fb-row">' + box(path, label, opts) + "</div>" : box(path, label, opts);
+    }
     if (!h) return box(path, label, opts);
     if (opts.type === "check") return '<span class="tut-row">' + box(path, label, opts) + h + "</span>";
     if (label) { opts.labHelp = h; return box(path, label, opts); }
@@ -2317,8 +2323,10 @@
         return '<option value="' + esc(o[0]) + '"' + (String(v) === String(o[0]) ? " selected" : "") + ">" + esc(o[1]) + "</option>";
       }).join("") + "</select>";
     }
-    if (type === "area") return lab + '<textarea id="' + id + '" data-bind="' + path + '" rows="' + (opts.rows || 4) + '"' + (opts.re ? " data-re" : "") + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + ">" + esc(v) + "</textarea>";
-    return lab + '<input type="' + type + '" id="' + id + '" data-bind="' + path + '" value="' + esc(v) + '"' + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + (opts.re ? " data-re" : "") + (opts.cls ? ' class="' + opts.cls + '"' : "") + ">";
+    // a picture link box keeps its ? on the same line, right beside it
+    var pic = function (x) { return opts.picHelp ? '<span class="fb-pic">' + x + opts.picHelp + "</span>" : x; };
+    if (type === "area") return lab + pic('<textarea id="' + id + '" data-bind="' + path + '" rows="' + (opts.rows || 4) + '"' + (opts.re ? " data-re" : "") + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + ">" + esc(v) + "</textarea>");
+    return lab + pic('<input type="' + type + '" id="' + id + '" data-bind="' + path + '" value="' + esc(v) + '"' + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + (opts.re ? " data-re" : "") + (opts.cls ? ' class="' + opts.cls + '"' : "") + ">");
   }
   function btn(act, text, title, extra) {
     return '<button type="button" data-act="' + act + '"' + (extra || "") + (title ? ' title="' + esc(title) + '" aria-label="' + esc(title) + '"' : "") + ">" + text + "</button>";
