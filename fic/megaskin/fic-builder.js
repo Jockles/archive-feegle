@@ -2297,6 +2297,7 @@
     "blocks.N.scroll:mail": "For a long email. 'Scroll inside the box' keeps it phone-sized and readers scroll the email. 'Show it all' makes the box as long as the email.",
     "blocks.N.photo": "The Yahoo Mail app from 2013 let you pick a photo to sit behind your email. Leave it empty for the blue background.",
     "blocks.N.photoAlt": ALT,
+    "blocks.N.darkText": "The text is white, for a dark picture. Tick this for a bright picture: the rows turn pale and the text goes dark, so it's easy to read.",
     "blocks.N.noHeader": "The bar at the very top, with the title and a few buttons.",
     "blocks.N.headBtns": "The little buttons in the title bar, typed in, like '_ X' or 'Inbox · Compose'. Each look starts with its own. Empty the box for none.",
     "blocks.N.title:mail": "The title in the bar at the top. On the plain email, leave it empty to use the subject.",
@@ -5608,6 +5609,7 @@
   function mailCls(b) {
     var l = mailLook(b.look), c = ["mob", "mail"];
     if (b.look) c.push(b.look);
+    if (b.darkText && l.can.photo) c.push("dark-text");
     if (b.theme === "theme-dark" && l.can.dark) c.push("theme-dark");
     if (b.width === "wide" || b.width === MAIL_WINDOW) c.push(b.width);
     if (b.scroll) c.push(b.scroll);
@@ -5671,7 +5673,8 @@
       if (!b.noFooter) h.push(field(P + ".noReplyAll", "Reply all button", { type: "check", inv: true }));
       return h.join("");
     }
-    if (l.can.photo) h.push(field(P + ".photo", "Photo behind the email (optional)", { type: "url", ph: "Picture link" }) + (t(b.photo) ? field(P + ".photoAlt", "", { ph: "Describe the picture (alt text)", wrap: true }) : ""));
+    if (l.can.photo) h.push(field(P + ".photo", "Photo behind the email (optional)", { type: "url", ph: "Picture link" }) + (t(b.photo) ? field(P + ".photoAlt", "", { ph: "Describe the picture (alt text)", wrap: true }) : "") +
+      field(P + ".darkText", "Dark text (for a bright picture)", { type: "check" }));
     h.push(field(P + ".noHeader", "Title bar at the top", { type: "check", inv: true, re: true }));
     if (!b.noHeader) h.push('<div class="fb-grid"><div>' + field(P + ".headBtns", "Buttons in the title bar", { ph: "_ X" }) + "</div><div>" +
       field(P + ".title", "Title", { ph: b.look ? l.title : "The subject" }) + "</div></div>");
@@ -5701,6 +5704,7 @@
       if (c === "mob" || c === "mail") return;
       if (mailLook(c) && c && c !== "gm") { if (look) no(); look = c; }
       else if (c === "theme-dark") b.theme = c;
+      else if (c === "dark-text") b.darkText = true;
       else if (c === "wide" || c === MAIL_WINDOW) b.width = c;
       else if (c === "no-scroll") b.scroll = c;
       else no();
@@ -5767,6 +5771,7 @@
     } else b.noBtns = true;
     if (ks.length) no();
     if (b.reply) b.type = "mailre";
+    if (b.darkText && !mailLook(b.look).can.photo) no();
     return b;
   };
 
