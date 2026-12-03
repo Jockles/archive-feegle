@@ -8613,6 +8613,13 @@
 
 #workskin .mail .mail-btns span { display: inline-block; margin-right: 0.9em; }
 
+/* ---------- Email window: The email being replied to (quote) ---------- */
+/* the earlier email, quoted under the reply, inside mail-body:
+   <div class="quote"><p>On 25-01, Yuna Hollander wrote:</p><p>the earlier email</p></div> */
+#workskin .mail .quote { margin: 1em 0 0 0; padding: 0 0 0 0.8em; border-left: 2px solid #cfcfcf; color: #555555; }
+#workskin .mail .quote p { margin: 0.4em 0; }
+#workskin .mail .quote p:first-child { color: #666666; font-size: 0.9em; }
+
 /* ---------- Email window: Links ---------- */
 #workskin .mail .fake-link, #workskin .mail a:not(.tl) { color: #0b57d0; }
 
@@ -8652,6 +8659,10 @@
 #workskin .mail.theme-dark .mail-signature { border-top-color: #3c4043; color: #9aa0a6; }
 
 #workskin .mail.theme-dark .mail-attachment { background: #2a2b2e; border-color: #3c4043; color: #8ab4f8; }
+
+#workskin .mail.theme-dark .quote { border-left-color: #5f6368; color: #bdc1c6; }
+
+#workskin .mail.theme-dark .quote p:first-child { color: #9aa0a6; }
 
 #workskin .mail.theme-dark .mail-btns { background: #2a2b2e; border-top-color: #3c4043; color: #e8eaed; }
 
@@ -8817,6 +8828,13 @@
   color: #5f6368;
   font-size: 0.9em;
 }
+
+/* ---------- Gmail: The email being replied to (quote) ---------- */
+/* the earlier email, quoted under the reply, inside gm-body:
+   <div class="quote"><p>On Sat, 25 Jan, Yuna Hollander wrote:</p><p>the earlier email</p></div> */
+#workskin .gm .quote { margin: 0.8em 0 0 0.6em; padding: 0 0 0 0.8em; border-left: 1px solid #cccccc; color: #5f6368; }
+#workskin .gm .quote p { margin: 0.4em 0; }
+#workskin .gm.theme-dark .quote { border-left-color: #5f6368; color: #bdc1c6; }
 
 /* ---------- Gmail: Links ---------- */
 #workskin .gm .fake-link, #workskin .gm a:not(.tl) { color: #1a0dab; }
@@ -9006,6 +9024,9 @@
   color: #000000;
 }
 #workskin .mail .mail-btns span { display: inline-block; margin-right: 0.9em; }
+#workskin .mail .quote { margin: 1em 0 0 0; padding: 0 0 0 0.8em; border-left: 2px solid #cfcfcf; color: #555555; }
+#workskin .mail .quote p { margin: 0.4em 0; }
+#workskin .mail .quote p:first-child { color: #666666; font-size: 0.9em; }
 #workskin .mail .fake-link, #workskin .mail a:not(.tl) { color: #0b57d0; }
 #workskin .mail .mail-body {
   display: block;
@@ -9016,6 +9037,7 @@
   background: #ffffff;
   color: #000000;
 }
+#workskin .mob.mail.window { width: 380px; min-width: 75%; max-width: 100%; }
 #workskin .mail.theme-dark .fake-link, #workskin .mail.theme-dark a:not(.tl) { color: #8ab4f8; }
 #workskin .mail.theme-dark { border-color: #3c4043; background: #202124; color: #e8eaed; }
 #workskin .mail.theme-dark .mail-header { background: #131314; color: #e8eaed; }
@@ -9025,6 +9047,8 @@
 #workskin .mail.theme-dark .mail-body { background: #202124; color: #e8eaed; }
 #workskin .mail.theme-dark .mail-signature { border-top-color: #3c4043; color: #9aa0a6; }
 #workskin .mail.theme-dark .mail-attachment { background: #2a2b2e; border-color: #3c4043; color: #8ab4f8; }
+#workskin .mail.theme-dark .quote { border-left-color: #5f6368; color: #bdc1c6; }
+#workskin .mail.theme-dark .quote p:first-child { color: #9aa0a6; }
 #workskin .mail.theme-dark .mail-btns { background: #2a2b2e; border-top-color: #3c4043; color: #e8eaed; }
 #workskin .mail .ic {
   display: inline-block;
@@ -9051,7 +9075,6 @@
 #workskin .mail.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
 #workskin .mail.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
 #workskin .mail.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-#workskin .mob.mail.window { width: 380px; min-width: 75%; max-width: 100%; }
 /* ---- end of the copies ---- */
 
 /* ---------- Hotmail 1996-2000 (hm97): pale yellow page, navy title, navy pill buttons ---------- */
@@ -9080,6 +9103,14 @@
 #workskin .mob.mail.hm07 .mail-field { border-bottom-color: #eef2f8; }
 #workskin .mob.mail.hm07 .mail-field b { color: #1e3a6b; font-weight: normal; }
 #workskin .mob.mail.hm07 .mail-btns { border-top-color: #d5e1f0; background: #ffffff; color: #0066cc; }
+
+/* ---- the email being replied to (quote), and attachments ---- */
+#workskin .mob.mail.hm97 .quote { border-left-color: #000080; color: #000080; }
+#workskin .mob.mail.hm97 .mail-attachment { border-color: #cccc99; background: #ffffff; color: #0000ee; }
+#workskin .mob.mail.hm01 .quote { border-left-color: #3366cc; color: #333333; }
+#workskin .mob.mail.hm01 .mail-attachment { border-color: #7f9db9; color: #003399; }
+#workskin .mob.mail.hm07 .quote { padding: 0.5em 0 0 0; border-left: 0; border-top: 1px solid #b5c4df; color: #333333; }
+#workskin .mob.mail.hm07 .mail-attachment { border-color: #d5e1f0; color: #0066cc; }
 
 /* <<<<<<<<<< MODULE: Hotmail (end) <<<<<<<<<< */
 
@@ -9160,6 +9191,9 @@
   color: #000000;
 }
 #workskin .mail .mail-btns span { display: inline-block; margin-right: 0.9em; }
+#workskin .mail .quote { margin: 1em 0 0 0; padding: 0 0 0 0.8em; border-left: 2px solid #cfcfcf; color: #555555; }
+#workskin .mail .quote p { margin: 0.4em 0; }
+#workskin .mail .quote p:first-child { color: #666666; font-size: 0.9em; }
 #workskin .mail .fake-link, #workskin .mail a:not(.tl) { color: #0b57d0; }
 #workskin .mail .mail-body {
   display: block;
@@ -9170,6 +9204,7 @@
   background: #ffffff;
   color: #000000;
 }
+#workskin .mob.mail.window { width: 380px; min-width: 75%; max-width: 100%; }
 #workskin .mail.theme-dark .fake-link, #workskin .mail.theme-dark a:not(.tl) { color: #8ab4f8; }
 #workskin .mail.theme-dark { border-color: #3c4043; background: #202124; color: #e8eaed; }
 #workskin .mail.theme-dark .mail-header { background: #131314; color: #e8eaed; }
@@ -9179,6 +9214,8 @@
 #workskin .mail.theme-dark .mail-body { background: #202124; color: #e8eaed; }
 #workskin .mail.theme-dark .mail-signature { border-top-color: #3c4043; color: #9aa0a6; }
 #workskin .mail.theme-dark .mail-attachment { background: #2a2b2e; border-color: #3c4043; color: #8ab4f8; }
+#workskin .mail.theme-dark .quote { border-left-color: #5f6368; color: #bdc1c6; }
+#workskin .mail.theme-dark .quote p:first-child { color: #9aa0a6; }
 #workskin .mail.theme-dark .mail-btns { background: #2a2b2e; border-top-color: #3c4043; color: #e8eaed; }
 #workskin .mail .ic {
   display: inline-block;
@@ -9205,7 +9242,6 @@
 #workskin .mail.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
 #workskin .mail.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
 #workskin .mail.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-#workskin .mob.mail.window { width: 380px; min-width: 75%; max-width: 100%; }
 /* ---- end of the copies ---- */
 
 /* ---------- Yahoo Mail 1997-2005 (ym01): white page, purple title, blue underlined links ---------- */
@@ -9278,6 +9314,22 @@
 #workskin .mob.mail.ym19.theme-dark .mail-field b { color: #9aa0a6; }
 #workskin .mob.mail.ym19.theme-dark .mail-body { border-top-color: #333333; }
 #workskin .mob.mail.ym19.theme-dark .mail-btns { border-top-color: #333333; background: #1d1d1f; color: #d9c6ff; }
+
+/* ---- the email being replied to (quote), and attachments ---- */
+#workskin .mob.mail.ym01 .quote { border-left-color: #1010ff; color: #333333; }
+#workskin .mob.mail.ym01 .mail-attachment { border: 0; padding: 0; background: transparent; color: #0000cc; }
+#workskin .mob.mail.ym05 .quote { border-left-color: #6a5aa8; color: #444444; }
+#workskin .mob.mail.ym05 .mail-attachment { border-color: #c8c8d4; background: #f3f3f7; color: #2c1f5c; text-decoration: none; }
+#workskin .mob.mail.ym13 .quote { border-left-color: rgba(255, 255, 255, 0.4); color: #c8d0e0; }
+#workskin .mob.mail.ym13 .quote p:first-child { color: #c8d0e0; }
+#workskin .mob.mail.ym13 .mail-attachment { border-color: rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.35); color: #ffffff; text-decoration: none; }
+#workskin .mob.mail.ym15 .quote,
+#workskin .mob.mail.ym19 .quote { border-left-color: #6001d2; color: #5b636a; }
+#workskin .mob.mail.ym15 .mail-attachment,
+#workskin .mob.mail.ym19 .mail-attachment { border-color: #e0e4e9; border-radius: 8px; background: #f5f8fa; color: #1d1d1f; text-decoration: none; }
+#workskin .mob.mail.ym19.theme-dark .quote { border-left-color: #d9c6ff; color: #b0b0b8; }
+#workskin .mob.mail.ym19.theme-dark .quote p:first-child { color: #9aa0a6; }
+#workskin .mob.mail.ym19.theme-dark .mail-attachment { border-color: #333333; background: #2c2c30; color: #f0f0f0; }
 
 /* <<<<<<<<<< MODULE: Yahoo Mail (end) <<<<<<<<<< */
 
@@ -9358,6 +9410,9 @@
   color: #000000;
 }
 #workskin .mail .mail-btns span { display: inline-block; margin-right: 0.9em; }
+#workskin .mail .quote { margin: 1em 0 0 0; padding: 0 0 0 0.8em; border-left: 2px solid #cfcfcf; color: #555555; }
+#workskin .mail .quote p { margin: 0.4em 0; }
+#workskin .mail .quote p:first-child { color: #666666; font-size: 0.9em; }
 #workskin .mail .fake-link, #workskin .mail a:not(.tl) { color: #0b57d0; }
 #workskin .mail .mail-body {
   display: block;
@@ -9368,6 +9423,7 @@
   background: #ffffff;
   color: #000000;
 }
+#workskin .mob.mail.window { width: 380px; min-width: 75%; max-width: 100%; }
 #workskin .mail.theme-dark .fake-link, #workskin .mail.theme-dark a:not(.tl) { color: #8ab4f8; }
 #workskin .mail.theme-dark { border-color: #3c4043; background: #202124; color: #e8eaed; }
 #workskin .mail.theme-dark .mail-header { background: #131314; color: #e8eaed; }
@@ -9377,6 +9433,8 @@
 #workskin .mail.theme-dark .mail-body { background: #202124; color: #e8eaed; }
 #workskin .mail.theme-dark .mail-signature { border-top-color: #3c4043; color: #9aa0a6; }
 #workskin .mail.theme-dark .mail-attachment { background: #2a2b2e; border-color: #3c4043; color: #8ab4f8; }
+#workskin .mail.theme-dark .quote { border-left-color: #5f6368; color: #bdc1c6; }
+#workskin .mail.theme-dark .quote p:first-child { color: #9aa0a6; }
 #workskin .mail.theme-dark .mail-btns { background: #2a2b2e; border-top-color: #3c4043; color: #e8eaed; }
 #workskin .mail .ic {
   display: inline-block;
@@ -9403,7 +9461,6 @@
 #workskin .mail.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
 #workskin .mail.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
 #workskin .mail.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-#workskin .mob.mail.window { width: 380px; min-width: 75%; max-width: 100%; }
 /* ---- end of the copies ---- */
 
 /* ---------- Outlook.com 2012-15 (ol12): flat blue bar, white page, grey labels ---------- */
@@ -9446,6 +9503,17 @@
 #workskin .mob.mail.ol18.theme-dark .mail-field b { color: #9aa0a6; }
 #workskin .mob.mail.ol18.theme-dark .mail-body { border-top-color: #333333; }
 #workskin .mob.mail.ol18.theme-dark .mail-btns { border-top-color: #333333; background: #1f1f1f; color: #479ef5; }
+
+/* ---- the email being replied to (quote), and attachments ---- */
+/* Outlook puts a line across above the earlier email, not down the side */
+#workskin .mob.mail.ol12 .quote,
+#workskin .mob.mail.ol15 .quote,
+#workskin .mob.mail.ol18 .quote { padding: 0.5em 0 0 0; border-left: 0; border-top: 1px solid #e1e1e1; color: #444444; }
+#workskin .mob.mail.ol12 .mail-attachment,
+#workskin .mob.mail.ol15 .mail-attachment,
+#workskin .mob.mail.ol18 .mail-attachment { border-color: #e1e1e1; border-radius: 4px; background: #f8f8f8; color: #000000; text-decoration: none; }
+#workskin .mob.mail.ol18.theme-dark .quote { border-top-color: #333333; color: #c8c8c8; }
+#workskin .mob.mail.ol18.theme-dark .mail-attachment { border-color: #333333; background: #2b2b2b; color: #f0f0f0; }
 
 /* <<<<<<<<<< MODULE: Outlook (end) <<<<<<<<<< */
 

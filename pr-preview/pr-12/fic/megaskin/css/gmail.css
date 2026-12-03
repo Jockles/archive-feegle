@@ -119,6 +119,13 @@
   font-size: 0.9em;
 }
 
+/* ---------- Gmail: The email being replied to (quote) ---------- */
+/* the earlier email, quoted under the reply, inside gm-body:
+   <div class="quote"><p>On Sat, 25 Jan, Yuna Hollander wrote:</p><p>the earlier email</p></div> */
+#workskin .gm .quote { margin: 0.8em 0 0 0.6em; padding: 0 0 0 0.8em; border-left: 1px solid #cccccc; color: #5f6368; }
+#workskin .gm .quote p { margin: 0.4em 0; }
+#workskin .gm.theme-dark .quote { border-left-color: #5f6368; color: #bdc1c6; }
+
 /* ---------- Gmail: Links ---------- */
 #workskin .gm .fake-link, #workskin .gm a:not(.tl) { color: #1a0dab; }
 
