@@ -43,6 +43,25 @@
 
 </details>
 
+<h3>Tab Size</h3>
+
+<p>Every email is the width of a phone. If your fic is read full width and you want an email that looks like it's open on a computer, add <code>tab</code> to the container. It makes the email three quarters of the width of the page, so it's wider than a phone but still narrower than your writing round it, like a browser tab:</p>
+
+<div class="mob mail tab">
+  <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Sunday dinner</p>
+  <p class="mail-field"><b>From:</b> yuna@example.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <div class="mail-body">
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Forward</span><span class="hide"> - </span><span>Delete</span></p>
+</div>
+
+<pre><code>&lt;div class="mob mail tab"&gt;</code></pre>
+
+<p>It works on every email in this chapter: the plain email, Gmail (<code>mob gm tab</code>), and every Hotmail, Yahoo Mail and Outlook look. On a phone, it's never wider than the screen. For an email that fills the whole page instead, use <code>wide</code> (see <a href="core.html#heading">Phone Width or Full Width</a>).</p>
+
 <h3>Plain Emails</h3>
 
 <p>For an email that doesn't look like any particular brand, like a work account, a school inbox, or just a plain email program, there's a simple email window. Hotmail, Yahoo Mail and Outlook are built on it too, further down. It has a dark title bar, the From, To and Subject lines, the message, and a Reply, Forward and Delete bar at the bottom. It's a good one to use if you don't want it to look like any particular brand. Here's one with everything in it:</p>
@@ -975,28 +994,6 @@
 
 </details>
 
-<details>
-<summary>Options: full width for the websites</summary>
-
-<p>Every look is the width of a phone. The website looks (<code>hm97</code>, <code>hm01</code>, <code>hm07</code>) can add <code>wide</code> to fill the width of the page, or <code>tab</code> for three quarters of it:</p>
-
-<div class="mob mail hm97 tab">
-  <p class="mail-header"><span>Inbox &#183; Compose &#183; Addresses</span><span class="hide"> - </span>Hotmail</p>
-  <p class="mail-field"><b>From:</b> yuna.hollander@hotmail.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
-  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
-  <div class="mail-body">
-    <p>Bring Ilya. And dessert, not chips.</p>
-    <p>Your father has already bought the good mustard so don't argue.</p>
-    <p class="mail-signature">Mom</p>
-  </div>
-  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
-</div>
-
-<pre><code>&lt;div class="mob mail hm97 tab"&gt;</code></pre>
-
-</details>
-
 <h3>Yahoo Mail Emails</h3>
 
 <p>Yahoo Mail, from the website in 1997 to the app now. It's the plain email with a look added beside <code>mob mail</code>, so it's built exactly the same way (see <a href="email.html#heading">Plain Emails</a>), and everything there works here too. It's a module of its own, so it only needs the core.</p>
@@ -1131,28 +1128,6 @@
 <li><code>ym15</code>: Inbox, with &#9734; &#8943; on the right</li>
 <li><code>ym19</code>: Inbox, with &#9734; &#8943; on the right</li>
 </ul>
-
-</details>
-
-<details>
-<summary>Options: full width for the websites</summary>
-
-<p>Every look is the width of a phone. The website looks (<code>ym01</code>, <code>ym05</code>) can add <code>wide</code> to fill the width of the page, or <code>tab</code> for three quarters of it:</p>
-
-<div class="mob mail ym01 tab">
-  <p class="mail-header"><span>Mail &#183; Addresses &#183; Calendar</span><span class="hide"> - </span>Yahoo! Mail</p>
-  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
-  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
-  <div class="mail-body">
-    <p>Bring Ilya. And dessert, not chips.</p>
-    <p>Your father has already bought the good mustard so don't argue.</p>
-    <p class="mail-signature">Mom</p>
-  </div>
-  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
-</div>
-
-<pre><code>&lt;div class="mob mail ym01 tab"&gt;</code></pre>
 
 </details>
 
@@ -1302,28 +1277,6 @@
 <li><code>ol15</code>: Inbox, with &#9734; &#8943; on the right</li>
 <li><code>ol18</code>: Inbox, with &#9734; &#8943; on the right</li>
 </ul>
-
-</details>
-
-<details>
-<summary>Options: full width for the websites</summary>
-
-<p>Every look is the width of a phone. The website looks (<code>ol12</code>) can add <code>wide</code> to fill the width of the page, or <code>tab</code> for three quarters of it:</p>
-
-<div class="mob mail ol12 tab">
-  <p class="mail-header"><span>&#128269; &#9881;</span><span class="hide"> - </span>Outlook</p>
-  <p class="mail-field"><b>From:</b> yuna.hollander@outlook.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
-  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
-  <div class="mail-body">
-    <p>Bring Ilya. And dessert, not chips.</p>
-    <p>Your father has already bought the good mustard so don't argue.</p>
-    <p class="mail-signature">Mom</p>
-  </div>
-  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
-</div>
-
-<pre><code>&lt;div class="mob mail ol12 tab"&gt;</code></pre>
 
 </details>
 

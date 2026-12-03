@@ -402,11 +402,11 @@
 
 <p>The Hotmail module starts with a copy of every plain email window rule (see <a href="email-css.html#heading">Plain Emails</a>), so it works with just the core. If you change one, change both. If you have the plain email window CSS in your skin too, you can delete this part, from its comment line down to "end of the copies".</p>
 
-<h4>Hotmail Width</h4>
+<h4>Hotmail Tab Size</h4>
 
 <pre><code>#workskin .mob.mail.tab { width: 380px; min-width: 75%; max-width: 100%; }</code></pre>
 
-<p>Every look is the width of a phone. Any of them can use the core's <code>wide</code> to fill the page, and this copied rule makes <code>tab</code> three quarters of it, but never narrower than a phone or wider than the screen.</p>
+<p>A copy of the <code>tab</code> rule from the plain email window (see <a href="email-css.html#heading">Tab Size</a>), so it works with just this module.</p>
 
 <h4>Hotmail 1996-2000</h4>
 
@@ -471,11 +471,11 @@
 
 <p>The Yahoo Mail module starts with a copy of every plain email window rule (see <a href="email-css.html#heading">Plain Emails</a>), so it works with just the core. If you change one, change both. If you have the plain email window CSS in your skin too, you can delete this part, from its comment line down to "end of the copies".</p>
 
-<h4>Yahoo Mail Width</h4>
+<h4>Yahoo Mail Tab Size</h4>
 
 <pre><code>#workskin .mob.mail.tab { width: 380px; min-width: 75%; max-width: 100%; }</code></pre>
 
-<p>Every look is the width of a phone. Any of them can use the core's <code>wide</code> to fill the page, and this copied rule makes <code>tab</code> three quarters of it, but never narrower than a phone or wider than the screen.</p>
+<p>A copy of the <code>tab</code> rule from the plain email window (see <a href="email-css.html#heading">Tab Size</a>), so it works with just this module.</p>
 
 <h4>Yahoo Mail Apps</h4>
 
@@ -607,11 +607,11 @@
 
 <p>The Outlook module starts with a copy of every plain email window rule (see <a href="email-css.html#heading">Plain Emails</a>), so it works with just the core. If you change one, change both. If you have the plain email window CSS in your skin too, you can delete this part, from its comment line down to "end of the copies".</p>
 
-<h4>Outlook Width</h4>
+<h4>Outlook Tab Size</h4>
 
 <pre><code>#workskin .mob.mail.tab { width: 380px; min-width: 75%; max-width: 100%; }</code></pre>
 
-<p>Every look is the width of a phone. Any of them can use the core's <code>wide</code> to fill the page, and this copied rule makes <code>tab</code> three quarters of it, but never narrower than a phone or wider than the screen.</p>
+<p>A copy of the <code>tab</code> rule from the plain email window (see <a href="email-css.html#heading">Tab Size</a>), so it works with just this module.</p>
 
 <h4>Outlook Apps</h4>
 
@@ -684,6 +684,31 @@
 <summary>Options: the colours</summary>
 
 <p>The blue is <code>#0078d4</code>, and the lighter blue <code>#479ef5</code>.</p>
+
+</details>
+
+<h3>Tab Size</h3>
+
+<pre><code>#workskin .mob.mail.tab { width: 380px; min-width: 75%; max-width: 100%; }
+
+#workskin .mob.gm.tab { width: 380px; min-width: 75%; max-width: 100%; }</code></pre>
+
+<p><code>tab</code> makes an email three quarters of the width of the page, for a computer look in a full-width fic. The first rule is in the plain email window module, and the second in Gmail, and Hotmail, Yahoo Mail and Outlook each carry a copy of the first.</p>
+
+<details>
+<summary>How it works: never too narrow or too wide</summary>
+
+<ul>
+  <li><code>min-width: 75%</code> makes it at least three quarters of the page, so on a wide screen it grows past the <code>380px</code>.</li>
+  <li><code>max-width: 100%</code> stops it going wider than the page, so on a phone it's never wider than the screen.</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Options: a different width</summary>
+
+<p>Change <code>75%</code> in both rules to make the tab wider or narrower.</p>
 
 </details>
 
