@@ -536,7 +536,7 @@ window.FB_EXAMPLES = [
     chat: { type: "mailre", headBtns: "_ X", title: "Charity gala - forms to sign", from: "Yuna", fromAcc: "work", subject: "Re: Charity gala - forms to sign", to: "shane@example.com", cc: "ilya@example.com",
       atts: [{ name: "gala-forms.doc (9 KB)", kind: "doc" }, { name: "headshot.gif (70 KB)", kind: "img" }, { name: "last-year.zip (5 MB)", kind: "" }],
       earlier: [{ date: "23-01, 10:02", who: "Yuna Hollander", text: "Shane, the gala forms are coming tomorrow. Sign all of them." },
-        { date: "24-01, 18:02", who: "Shane Hollander", text: "Do I really have to sign them all again? I signed them last year." }],
+        { date: "24-01, 18:02", who: "Shane Hollander", text: "Do I really have to sign them all again? I signed them last year.", atts: [{ name: "signed-last-year.jpg (64 KB)", kind: "img" }] }],
       body: "Hi Shane,\n\nYes. Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.",
       sig: "Yuna Hollander\nHollander Hockey Management", btns: "Reply\nForward\nDelete" },
     msgs: []
