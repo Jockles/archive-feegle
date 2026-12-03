@@ -1314,7 +1314,7 @@
     var L = [], c = char(m.from);
     // reblogged with nothing added: no words, pictures or video of their own
     var quiet = !m.noTop && m.rbQuiet && t(m.rbFrom) && !t(m.text) && !(m.photos || []).some(function (p) { return picUrl(p.url) || t(p.desc); }) && !(m.vidMode === "real" && t(m.dcVideoSrc));
-    if (!m.noTop && c) L = L.concat(tbBlogLine("top", { who: m.from, acc: m.acc, reblog: m.reblog, follow: m.follow, checks: m.checks, noMenu: m.noMenu, quiet: quiet ? m.rbFrom : "" },
+    if (!m.noTop && c) L = L.concat(tbBlogLine("top", { who: m.from, acc: m.acc, reblog: m.reblog && !tbIsOld(b, m), follow: m.follow, checks: m.checks, noMenu: m.noMenu, quiet: quiet ? m.rbFrom : "" },
       (t(m.rbFrom) && !quiet ? "Reblogged <b>" + esc(t(m.rbFrom)) + "</b> &middot; " : "") + esc(t(m.time))));
     var T = [];
     if (t(m.title)) T.push('<p class="tb-title">' + fmt(t(m.title)) + "</p>");
@@ -2501,8 +2501,9 @@
     if (m.open) {
       h.push('<div class="fb-extras">' + fmtButtons());
       h.push('<h4 class="fb-h">The name line at the top</h4>' + field(P + ".noTop", "No name line at the top", { type: "check", re: true }));
+      // old Tumblr had no green reblog badge
       if (!m.noTop) h.push('<div class="fb-row">' +
-        field(P + ".reblog", "Green reblog badge", { type: "check" }) + field(P + ".follow", "Follow button", { type: "check" }) +
+        (old ? "" : field(P + ".reblog", "Green reblog badge", { type: "check" })) + field(P + ".follow", "Follow button", { type: "check" }) +
         field(P + ".checks", "", { type: "select", options: [["", "No checkmarks"], ["2", "2 checkmarks"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"], ["blue", "2 blue"]] }) + "</div>");
       // on a dashboard (or a run of posts with one already old style) each post can be old or new style
       if (b.type === "tbfeed" || b.type === "tbone" && m.oldStyle) h.push(field(P + ".oldStyle", b.type === "tbfeed" ? (b.tbOld ? "Old style (like the rest of the dashboard)" : "Just this post in the old style") : "Old-style post: each reblog in a box, inside the one after it", { type: "check", re: true }));
