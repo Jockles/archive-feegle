@@ -126,6 +126,10 @@
 #workskin .mail.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
 #workskin .mail.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
 #workskin .mail.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
+#workskin .mail .mail-msg + .mail-msg { border-top: 3px solid #cfcfcf; }
+#workskin .mail .mail-date { float: right; margin-left: 0.8em; color: #666666; font-size: 0.85em; }
+#workskin .mail.theme-dark .mail-msg + .mail-msg { border-top-color: #5f6368; }
+#workskin .mail.theme-dark .mail-date { color: #9aa0a6; }
 /* ---- end of the copies ---- */
 
 /* ---------- Hotmail 1996-2000 (hm97): pale yellow page, navy title, navy pill buttons ---------- */
@@ -162,5 +166,11 @@
 #workskin .mob.mail.hm01 .mail-attachment { border-color: #7f9db9; color: #003399; }
 #workskin .mob.mail.hm07 .quote { padding: 0.5em 0 0 0; border-left: 0; border-top: 1px solid #b5c4df; color: #333333; }
 #workskin .mob.mail.hm07 .mail-attachment { border-color: #d5e1f0; color: #0066cc; }
+
+/* ---- replies (an email thread): the line between the emails ---- */
+#workskin .mob.mail.hm97 .mail-msg + .mail-msg { border-top: 2px solid #000066; }
+#workskin .mob.mail.hm97 .mail-date { color: #000080; font-family: Arial, Helvetica, sans-serif; }
+#workskin .mob.mail.hm01 .mail-msg + .mail-msg { border-top: 2px solid #7f9db9; }
+#workskin .mob.mail.hm07 .mail-msg + .mail-msg { border-top: 2px solid #c9dbf1; }
 
 /* <<<<<<<<<< MODULE: Hotmail (end) <<<<<<<<<< */
