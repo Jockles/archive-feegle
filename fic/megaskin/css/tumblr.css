@@ -272,18 +272,20 @@
 #workskin .tb .text > .tb-reblog:first-child { border-top: 0; }
 
 /* OLD-STYLE REBLOG CHAINS (before 2018), with grey bars down the side.
-   Each blog's name line sits on its own, and everything that blog posted goes under it in one tb-quoted box:
-   the post they reblogged (itself a name line and a box) and then what they added. Boxes go as deep as you like.
-   Only an original post has no box. A title, if there is one, goes above everything.
+   The blog doing the reblog has no name line in the post (their name is in the top line), and what they add goes last, with no bar.
+   Everyone before them gets a name line, then one tb-quoted box holding everything they posted:
+   the post they reblogged (itself a name line and a box), then what they added. Boxes go as deep as you like.
+   A title, if there is one, goes above everything.
    <p class="tb-title">title</p>
-   <p class="who"><span class="fake-link">reblogger</span></p>
+   <p class="who"><span class="fake-link">the blog they reblogged</span></p>
    <div class="tb-quoted">
      <p class="who"><span class="fake-link">original poster</span></p>
      <div class="tb-quoted">
        <p>the original post</p>
      </div>
-     <p>what the reblogger added</p>
-   </div> */
+     <p>what the blog they reblogged added</p>
+   </div>
+   <p>what the reblogger added</p> */
 #workskin .tb .text p.who { min-height: 0; margin: 0.6em 0 0.3em 0; padding: 0 0.9em; font-weight: bold; }
 #workskin .tb .tb-quoted > p.who:first-child { margin-top: 0; }
 /* a title is in the same big serif as a quote post */
