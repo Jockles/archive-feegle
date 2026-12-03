@@ -583,7 +583,7 @@
       </div>
       <p class="tb-via">via Tumblr for iPhone</p>
       <div class="stats">
-        <p class="tb-notes"><b><span class="off">4,812</span><span class="on">4,813</span> notes</b> Mar 16th, 2014</p>
+        <p class="tb-notes"><b><span class="off">4,812</span><span class="on">4,813</span> notes</b> <span class="tb-date">Mar 16th, 2014</span></p>
         <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
         <details class="stat likes tog">
           <summary><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></summary>
@@ -759,7 +759,7 @@
       &lt;/div&gt;
       &lt;p class="tb-via"&gt;via Tumblr for iPhone&lt;/p&gt;
       &lt;div class="stats"&gt;
-        &lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;4,812&lt;/span&gt;&lt;span class="on"&gt;4,813&lt;/span&gt; notes&lt;/b&gt; Mar 16th, 2014&lt;/p&gt;
+        &lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;4,812&lt;/span&gt;&lt;span class="on"&gt;4,813&lt;/span&gt; notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 16th, 2014&lt;/span&gt;&lt;/p&gt;
         &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
         &lt;details class="stat likes tog"&gt;
           &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/summary&gt;
@@ -1342,6 +1342,35 @@
 </details>
 
 <details>
+<summary>Options: buttons and date at the top</summary>
+
+<p>On very old Tumblr, the reblog and like buttons sat at the top right of the post instead of the bottom. Add <code>buttons-top</code> to the post to move them there, and the three dots go. Add <code>date-top</code> to move the date to the top right too, as long as it's in its <code>tb-date</code> span. You can use one, or both like this:</p>
+
+<div class="mob tb post old buttons-top date-top">
+  <p class="top">
+    <span class="avatar">
+      <span class="pfp pfp-luca"></span>
+    </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b><span class="handle pfp-luca"><span class="hide">luca-blogs-things</span></span></b>
+    </span>
+  </p>
+  <div class="text">
+    <p>hot take: the zamboni driver is the most powerful person in any building</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>3 notes</b> <span class="tb-date">Mar 14th, 2014</span></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old buttons-top date-top"&gt;</code></pre>
+
+</details>
+
+<details>
 <summary>Options: a post with no reblogs, and titles</summary>
 
 <p>An original post, one that isn't a reblog, has no name line and no box: its name is already in the top line, so <code>text</code> just holds the post. Give it <code>old</code>: with no name line to go on, the skin can't tell it's old-style otherwise, unless it has the notes row along the bottom. A title goes first, in a <code>tb-title</code> line at the start of <code>text</code>. This is Luca's post before anyone reblogged it:</p>
@@ -1427,7 +1456,7 @@
   &lt;/div&gt;
   &lt;p class="tb-via"&gt;via Tumblr for iPhone&lt;/p&gt;
   &lt;div class="stats"&gt;
-    &lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;4,812&lt;/span&gt;&lt;span class="on"&gt;4,813&lt;/span&gt; notes&lt;/b&gt; Mar 16th, 2014&lt;/p&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;4,812&lt;/span&gt;&lt;span class="on"&gt;4,813&lt;/span&gt; notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 16th, 2014&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
     &lt;details class="stat likes tog"&gt;
       &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/summary&gt;
@@ -1879,12 +1908,12 @@
 <details>
 <summary>Options: via and notes, for old-style posts</summary>
 
-<p>Old-style posts had a plainer bottom, like Rose's at the top of the chapter. First, a <code>tb-via</code> line says where the post came from. It isn't only for reblogs: it can name another blog, a website, or the app or tool the post was made with, like Rose's phone. Then the <code>stats</code> row starts with the notes, in a <code>tb-notes</code> line with the number in bold and then the date, followed by the reblog and like buttons with no numbers:</p>
+<p>Old-style posts had a plainer bottom, like Rose's at the top of the chapter. First, a <code>tb-via</code> line says where the post came from. It isn't only for reblogs: it can name another blog, a website, or the app or tool the post was made with, like Rose's phone. Then the <code>stats</code> row starts with the notes, in a <code>tb-notes</code> line with the number in bold and then the date in a <code>tb-date</code> span, followed by the reblog and like buttons with no numbers:</p>
 
 <div class="mob tb post old">
   <p class="tb-via">via Tumblr for iPhone</p>
   <div class="stats">
-    <p class="tb-notes"><b>4,812 notes</b> Mar 16th, 2014</p>
+    <p class="tb-notes"><b>4,812 notes</b> <span class="tb-date">Mar 16th, 2014</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
     <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
   </div>
@@ -1892,7 +1921,7 @@
 
 <pre><code>&lt;p class="tb-via"&gt;via Tumblr for iPhone&lt;/p&gt;
 &lt;div class="stats"&gt;
-  &lt;p class="tb-notes"&gt;&lt;b&gt;4,812 notes&lt;/b&gt; Mar 16th, 2014&lt;/p&gt;
+  &lt;p class="tb-notes"&gt;&lt;b&gt;4,812 notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 16th, 2014&lt;/span&gt;&lt;/p&gt;
   &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
   &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
@@ -1922,7 +1951,7 @@
 
 <div class="mob tb post old">
   <div class="stats">
-    <p class="tb-notes"><b><span class="off">4,812</span><span class="on">4,813</span> notes</b> Mar 16th, 2014</p>
+    <p class="tb-notes"><b><span class="off">4,812</span><span class="on">4,813</span> notes</b> <span class="tb-date">Mar 16th, 2014</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
     <details class="stat likes tog">
       <summary><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></summary>
@@ -1930,7 +1959,7 @@
   </div>
 </div>
 
-<pre><code>&lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;4,812&lt;/span&gt;&lt;span class="on"&gt;4,813&lt;/span&gt; notes&lt;/b&gt; Mar 16th, 2014&lt;/p&gt;
+<pre><code>&lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;4,812&lt;/span&gt;&lt;span class="on"&gt;4,813&lt;/span&gt; notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 16th, 2014&lt;/span&gt;&lt;/p&gt;
 &lt;details class="stat likes tog"&gt;
   &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/summary&gt;
 &lt;/details&gt;</code></pre>
