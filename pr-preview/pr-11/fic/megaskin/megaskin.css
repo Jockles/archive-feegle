@@ -7025,41 +7025,83 @@
    The reblogger's name line goes on top, then the post they reblogged in a tb-quoted box (with that blog's own name line first inside it), then what they added.
    Put a box inside a box for each reblog further back, as deep as you like. A title, if there is one, goes above everything.
    <p class="tb-title">title</p>
-   <p class="who"><span class="fake-link">reblogger</span>:</p>
+   <p class="who"><span class="fake-link">reblogger</span></p>
    <div class="tb-quoted">
-     <p class="who"><span class="fake-link">name</span>:</p>
+     <p class="who"><span class="fake-link">name</span></p>
      ...the post they reblogged...
    </div>
    <p>what the reblogger added</p> */
-#workskin .tb .text p.who { min-height: 0; margin: 0.6em 0 0.3em 0; padding: 0 0.9em; }
+#workskin .tb .text p.who { min-height: 0; margin: 0.6em 0 0.3em 0; padding: 0 0.9em; font-weight: bold; }
 #workskin .tb .tb-quoted > p.who:first-child { margin-top: 0; }
 /* a title is in the same big serif as a quote post */
 #workskin .tb .text .tb-title { margin: 0.3em 0 0.2em 0; padding: 0 0.47em; font-family: Georgia, serif; font-size: 1.9em; font-weight: normal; line-height: 1.25; }
 /* old Tumblr had no green badge on the picture, and no line under the header on an original post.
-   A post counts as old style when its text starts with a name line or a title, or it has a via or notes line. */
+   A post counts as old style when its text starts with a name line or a title, or it has a via or notes line (on its own or in the bottom row). */
 #workskin .tb:has(> .text > p.who:first-child) .top,
 #workskin .tb:has(> .text > .tb-title:first-child) .top,
 #workskin .tb:has(> .tb-via) .top,
-#workskin .tb:has(> .tb-notes) .top { padding-bottom: 0.3em; border-bottom: 0; }
+#workskin .tb:has(> .tb-notes) .top,
+#workskin .tb:has(> .stats > .tb-notes) .top { padding-bottom: 0.3em; border-bottom: 0; }
 #workskin .tb:has(> .text > p.who:first-child) .avatar.reblog::after,
 #workskin .tb:has(> .text > .tb-title:first-child) .avatar.reblog::after,
 #workskin .tb:has(> .tb-via) .avatar.reblog::after,
-#workskin .tb:has(> .tb-notes) .avatar.reblog::after { display: none; }
+#workskin .tb:has(> .tb-notes) .avatar.reblog::after,
+#workskin .tb:has(> .stats > .tb-notes) .avatar.reblog::after { display: none; }
 /* ...but a reblog (a who-reblogged-whom top line) keeps the line under the header. Only an original post goes without */
 #workskin .tb:has(> .text > p.who:first-child) .top:has(.tb-reblogged),
 #workskin .tb:has(> .text > .tb-title:first-child) .top:has(.tb-reblogged),
 #workskin .tb:has(> .tb-via) .top:has(.tb-reblogged),
-#workskin .tb:has(> .tb-notes) .top:has(.tb-reblogged) { padding-bottom: 0.8em; border-bottom: 1px solid #eeeeee; }
+#workskin .tb:has(> .tb-notes) .top:has(.tb-reblogged),
+#workskin .tb:has(> .stats > .tb-notes) .top:has(.tb-reblogged) { padding-bottom: 0.8em; border-bottom: 1px solid #eeeeee; }
 #workskin .tb.theme-dark:has(> .text > p.who:first-child) .top:has(.tb-reblogged),
 #workskin .tb.theme-dark:has(> .text > .tb-title:first-child) .top:has(.tb-reblogged),
 #workskin .tb.theme-dark:has(> .tb-via) .top:has(.tb-reblogged),
-#workskin .tb.theme-dark:has(> .tb-notes) .top:has(.tb-reblogged) { border-bottom-color: #2c2c2c; }
+#workskin .tb.theme-dark:has(> .tb-notes) .top:has(.tb-reblogged),
+#workskin .tb.theme-dark:has(> .stats > .tb-notes) .top:has(.tb-reblogged) { border-bottom-color: #2c2c2c; }
+/* smaller corners and square-ish pictures */
+#workskin .mob.tb:has(> .text > p.who:first-child),
+#workskin .mob.tb:has(> .text > .tb-title:first-child),
+#workskin .mob.tb:has(> .tb-via),
+#workskin .mob.tb:has(> .tb-notes),
+#workskin .mob.tb:has(> .stats > .tb-notes) { border-radius: 4px; }
+#workskin .tb:has(> .text > p.who:first-child) .avatar,
+#workskin .tb:has(> .text > .tb-title:first-child) .avatar,
+#workskin .tb:has(> .tb-via) .avatar,
+#workskin .tb:has(> .tb-notes) .avatar,
+#workskin .tb:has(> .stats > .tb-notes) .avatar,
+#workskin .tb:has(> .text > p.who:first-child) .avatar .pfp,
+#workskin .tb:has(> .text > .tb-title:first-child) .avatar .pfp,
+#workskin .tb:has(> .tb-via) .avatar .pfp,
+#workskin .tb:has(> .tb-notes) .avatar .pfp,
+#workskin .tb:has(> .stats > .tb-notes) .avatar .pfp { border-radius: 4px; }
+/* the blog name at the top is small and grey; so is the who-reblogged-whom line */
+#workskin .tb:has(> .text > p.who:first-child) .who > b,
+#workskin .tb:has(> .text > .tb-title:first-child) .who > b,
+#workskin .tb:has(> .tb-via) .who > b,
+#workskin .tb:has(> .tb-notes) .who > b,
+#workskin .tb:has(> .stats > .tb-notes) .who > b,
+#workskin .tb:has(> .text > p.who:first-child) .who > .tb-reblogged,
+#workskin .tb:has(> .text > .tb-title:first-child) .who > .tb-reblogged,
+#workskin .tb:has(> .tb-via) .who > .tb-reblogged,
+#workskin .tb:has(> .tb-notes) .who > .tb-reblogged,
+#workskin .tb:has(> .stats > .tb-notes) .who > .tb-reblogged { color: #a7a7a7; font-size: 0.9em; }
+#workskin .tb.theme-dark:has(> .text > p.who:first-child) .who > b,
+#workskin .tb.theme-dark:has(> .text > .tb-title:first-child) .who > b,
+#workskin .tb.theme-dark:has(> .tb-via) .who > b,
+#workskin .tb.theme-dark:has(> .tb-notes) .who > b,
+#workskin .tb.theme-dark:has(> .stats > .tb-notes) .who > b,
+#workskin .tb.theme-dark:has(> .text > p.who:first-child) .who > .tb-reblogged,
+#workskin .tb.theme-dark:has(> .text > .tb-title:first-child) .who > .tb-reblogged,
+#workskin .tb.theme-dark:has(> .tb-via) .who > .tb-reblogged,
+#workskin .tb.theme-dark:has(> .tb-notes) .who > .tb-reblogged,
+#workskin .tb.theme-dark:has(> .stats > .tb-notes) .who > .tb-reblogged { color: #8a8a8a; }
+/* the names in the post are bold and not underlined */
 #workskin .tb p.who .fake-link,
-#workskin .tb p.who .handle { color: inherit; text-decoration: underline; font-weight: normal; }
+#workskin .tb p.who .handle { color: inherit; text-decoration: none; font-weight: bold; }
 #workskin .tb .tb-quoted {
   display: block;
   margin: 0.4em 0.9em 0.4em 0.9em;
-  border-left: 3px solid #e5e5e5;
+  border-left: 2px solid #dddddd;
   line-height: 1.55;
 }
 /* inside a box, the text sits a little in from the bar */
@@ -7077,7 +7119,13 @@
    Use them in place of stats, or as well. The via line is plain text: another blog, a website, or the app the post came from.
    An icon can go in front of it if you want one, and shows faded.
    <p class="tb-via">via Tumblr for iPhone</p>
-   <p class="tb-notes"><b>189,411 notes</b> Mar 16th, 2023</p> */
+   <p class="tb-notes"><b>189,411 notes</b> Mar 16th, 2023</p>
+   The date is optional. For the reblog and like buttons too, put the notes first inside the stats row:
+   <div class="stats">
+     <p class="tb-notes"><b>11 notes</b></p>
+     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+     <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+   </div> */
 #workskin .tb .tb-via,
 #workskin .tb .tb-notes {
   margin: 0;
@@ -7101,6 +7149,18 @@
 /* whichever comes last gets the space at the bottom of the card */
 #workskin .tb > .tb-via:last-child,
 #workskin .tb > .tb-notes:last-child { padding-bottom: 0.9em; }
+/* notes in the bottom row: notes on the left, the buttons on the right */
+#workskin .tb .stats > .tb-notes { flex: 1 1 auto; padding: 0; font-size: 0.85em; }
+#workskin .tb .stats:has(> .tb-notes) { padding-top: 0.7em; padding-bottom: 0.8em; }
+#workskin .tb .stats:has(> .tb-notes) .stat { flex: none; margin-left: 1.1em; }
+
+/* OPTION side: the picture sits outside the post on the left, with a little pointer into the box, like old Tumblr on a computer.
+   <div class="mob tb post side"> */
+#workskin .mob.tb.side { position: relative; overflow: visible; margin-left: 58px; }
+#workskin .mob.tb.side .top .avatar { position: absolute; top: 0; left: -56px; width: 46px; height: 46px; }
+#workskin .mob.tb.side .top .who { margin-left: 0; min-height: 0; }
+#workskin .mob.tb.side::before { content: ''; position: absolute; top: 16px; left: -7px; width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 7px solid #ffffff; }
+#workskin .mob.tb.side.theme-dark::before { border-right-color: #1f1f1f; }
 
 /* the ask and answer boxes: <div class="tb-ask"> */
 #workskin .tb .tb-ask {
