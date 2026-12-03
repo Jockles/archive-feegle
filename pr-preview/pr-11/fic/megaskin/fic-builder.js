@@ -168,6 +168,7 @@
   function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; if (b.type === "igfeed" && b.igStories === undefined) b.igStories = true; if (b.type === "dc" && dcDmChan(b.chan)) b.type = "dcdm"; if (b.type === "tbone" && tbAllOld(b)) b.type = "tbold"; }
   // Tumblr: every post in it is old style (each reblog in a box, inside the one after it)
   function tbAllOld(b) { return b.msgs.length > 0 && b.msgs.every(function (m) { return m.oldStyle; }); }
+  function tbRunCls(el) { return el.className.replace(/ (old|side)\b/g, ""); }
   function tbIsOld(b, m) { return b.type === "tbold" || !!m.oldStyle; }
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -1295,16 +1296,20 @@
     return put ? L : L.concat(rest);
   }
   // an old-style chain: each reblog's name line, then the post they reblogged in a quoted box, then what they added
-  function tbSaid(c, a) { return '<p class="who">' + (isProfile(c) ? pSpan("handle", c, a, tbName(c, a)) : '<span class="fake-link">' + esc(tbName(c)) + "</span>") + "</p>"; }
+  function tbSaid(c, a) { return ['<p class="who">', isProfile(c) ? pSpan("handle", c, a, tbName(c, a)) : '<span class="fake-link">' + esc(tbName(c)) + "</span>", "</p>"]; }
   // each blog's name goes on top: the first post innermost, and each reblog puts its name above and what it added below
   // (the post's own blog is last: its name at the very top, its words at the very bottom)
+  // an original post: just its words
+  // a reblog chain: each blog's name, then a box holding the post they reblogged and what they added (the original post's words in a box of their own);
+  // the newest blog's words go last, with no name or box (the top line says who)
   function tbNest(chain, m, own) {
-    var items = chain.map(function (e) { return { who: e.who, acc: e.acc, words: tbParas(e.text, e) }; }).concat([{ who: m.from, acc: m.acc, words: own }]), inner = null;
-    items.forEach(function (x) {
-      var c = char(x.who), said = c ? [tbSaid(c, accOf(c, x.acc, "tb"))] : [];
-      inner = said.concat(inner ? ['<div class="tb-quoted">'].concat(inner, ["</div>"]) : [], x.words);
+    if (!chain.length) return own; // an original post: just its words (the top line says who)
+    var unit = [];
+    chain.forEach(function (e) {
+      var c = char(e.who);
+      unit = tbSaid(c, accOf(c, e.acc, "tb")).concat(['<div class="tb-quoted">'], unit, tbParas(e.text, e), ["</div>"]);
     });
-    return inner;
+    return unit.concat(own);
   }
   function tbAskPfp(c, a) { return tbAvatar("tb-ask-pfp", c, a); }
   function tbStat(kind, icon, ent, n, one, many, word) {
@@ -1326,7 +1331,7 @@
     if (t(m.title)) T.push('<p class="tb-title">' + fmt(t(m.title)) + "</p>");
     var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), own = dropOwn ? [] : tbParas(m.text, m), old = tbIsOld(b, m);
     // old style: with nothing added, the post is just the one they reblogged, as it was
-    if (old) { T = T.concat(quiet && nothing && chain.length ? tbNest(chain.slice(0, -1), { from: chain[chain.length - 1].who, acc: chain[chain.length - 1].acc }, tbParas(chain[chain.length - 1].text, chain[chain.length - 1])) : tbNest(chain, m, own)); own = []; }
+    if (old) { T = T.concat(tbNest(chain, m, own)); own = []; }
     else chain.forEach(function (e) {
       T.push('<div class="tb-reblog">');
       T = T.concat(tbBlogLine("tb-blog", e, esc(t(e.time))), tbParas(e.text, e), ["</div>"]);
@@ -1367,7 +1372,8 @@
     if (!L.length) return [];
     L = L.map(function (l) { return l.replace(/·/g, "&middot;"); });
     // side: an old-style post with the picture outside the box, on the left
-    var post = "post" + (old && m.side ? " side" : "");
+    // old: makes sure the skin shows the old look (left off if a hand-written post had none)
+    var post = "post" + (old && !m.noOldWord ? " old" : "") + (old && m.side ? " side" : "");
     var open = b.type !== "tbfeed" ? '<div class="mob tb ' + post + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : '<div class="mob tb ' + post + themeCls(b) + '">';
     return [open].concat(L, ["</div>"]);
   }
@@ -5016,23 +5022,29 @@
   }
   // an old-style chain: a who line and a tb-quoted box, then what was added; the box can hold another the same way
   // gives the chain inside, and this blog (who, acc) with what it added (rest)
+  // gives the chain (oldest first) and the words after it; an original post gives its blog (who, acc) instead
   function tbNestBack(ns) {
-    if (!is(ns[0], "p.who")) no();
-    // (just the name; older ones had a colon after it)
-    var sk = inl(ns[0]), nm = sk[0], colon = sk[1];
-    if (sk.length > 2 || !is(nm, "span.fake-link, span.handle") || colon && (colon.nodeType !== 3 || colon.nodeValue !== ":")) no();
-    var c = tbBlog(nm, null), chain = [], rest = ns.slice(1);
-    if (is(rest[0], "div.tb-quoted")) {
-      var sub = tbNestBack(kids(rest[0])), e = { who: sub.who, acc: sub.acc, photos: [] };
-      e.text = tbParasBack(sub.rest, e);
-      chain = sub.chain.concat([e]); rest = rest.slice(1);
+    function said(p) {
+      if (!is(p, "p.who")) no();
+      var sk = inl(p), nm = sk[0], colon = sk[1]; // (older ones had a colon after the name)
+      if (sk.length > 2 || !is(nm, "span.fake-link, span.handle") || colon && (colon.nodeType !== 3 || colon.nodeValue !== ":")) no();
+      return { who: tbBlog(nm, null).id, acc: tbAccOf(nm) };
     }
-    return { chain: chain, who: c.id, acc: tbAccOf(nm), rest: rest };
+    // one blog's part: its name, then a box with the post it reblogged (if any) and what it added
+    function unit(p, box) {
+      var e = said(p), ks = kids(box), inner = [];
+      if (is(ks[0], "p.who") && is(ks[1], "div.tb-quoted")) { inner = unit(ks[0], ks[1]); ks = ks.slice(2); }
+      e.photos = []; e.text = tbParasBack(ks, e);
+      return inner.concat([e]);
+    }
+    if (is(ns[1], "div.tb-quoted")) return { chain: unit(ns[0], ns[1]), rest: ns.slice(2) };
+    var o = said(ns[0]);
+    return { chain: [], who: o.who, acc: o.acc, rest: ns.slice(1) };
   }
   function tbPostBack(b, div) {
     var ks = kids(div), m = newMsg("", "");
-    m.tbChain = []; m.asks = []; m.photos = []; m.oldStyle = false;
-    m.side = div.classList.contains("side");
+    m.tbChain = []; m.asks = []; m.photos = [];
+    m.side = div.classList.contains("side"); m.oldStyle = div.classList.contains("old");
     if (is(ks[0], "p.top")) {
       var x = {}, det = tbLineBack(ks.shift(), x);
       m.from = x.who; m.acc = x.acc; m.reblog = x.reblog; m.follow = x.follow; m.checks = x.checks; m.noMenu = x.noMenu;
@@ -5052,13 +5064,8 @@
       if (is(T[0], "p.who")) {
         var r = tbNestBack(T), rp = r.rest.findIndex(function (n) { return is(n, "p.opt, details.vote, div.poll"); });
         m.oldStyle = true; m.tbChain = r.chain;
-        if (x && x.quiet && !r.rest.slice(0, rp >= 0 ? rp : r.rest.length).length) {
-          // reblogged with nothing added: the blog at the top of the words is the one they reblogged
-          var qe = { who: r.who, acc: r.acc, photos: [] }; qe.text = tbParasBack(rp >= 0 ? r.rest.slice(0, rp) : r.rest, qe);
-          m.tbChain = r.chain.concat([qe]); r.rest = rp >= 0 ? r.rest.slice(rp) : []; rp = r.rest.length ? 0 : -1;
-        }
-        // the post's own blog: the name at the top, if there is one, is the same blog
-        if (m.noTop) { m.from = r.who; m.acc = r.acc; }
+        // (old style written by hand: an original post's name in its text)
+        if (m.noTop && r.who) { m.from = r.who; m.acc = r.acc; }
         // a poll after the chain is read below
         m.text = tbParasBack(rp >= 0 ? r.rest.slice(0, rp) : r.rest, m); T = rp >= 0 ? r.rest.slice(rp) : [];
       }
@@ -5125,12 +5132,13 @@
     }
     foot();
     if (ks.length) no();
+    if (m.oldStyle && !div.classList.contains("old")) m.noOldWord = true;
     return m;
   }
   READERS.tb = function (els) {
     var feed = els[0].classList.contains("tb-feed"), b = newBlock(feed ? "tbfeed" : "tbone");
     if (!feed) {
-      settings(b, els[0], "tb", function (c) { return c === "post" || c === "side"; });
+      settings(b, els[0], "tb", function (c) { return c === "post" || c === "side" || c === "old"; });
       els.forEach(function (el) { b.msgs.push(tbPostBack(b, el)); });
       if (tbAllOld(b)) b.type = "tbold";
       return b;
@@ -5609,7 +5617,7 @@
       var app = n.nodeType === 1 && (appOf(n) || appOf((renamedEls([n]) || [n])[0])), last = pieces[pieces.length - 1];
       if (app && READERS[app]) {
         // single tweets and single posts are a run of boxes, one after another
-        if ((app === "twone" || app === "twcone" && n.classList.contains("twc12") === (last && last.els && last.els[0].classList.contains("twc12")) || app === "ig" && !n.classList.contains("ig-feed") || app === "tb" && !n.classList.contains("tb-feed") && n.className === (last && last.els ? last.els[0].className : "")) && !rest.trim() && last && last.els && appOf(last.els[0]) === app && !last.els[0].classList.contains("ig-feed")) last.els.push(n);
+        if ((app === "twone" || app === "twcone" && n.classList.contains("twc12") === (last && last.els && last.els[0].classList.contains("twc12")) || app === "ig" && !n.classList.contains("ig-feed") || app === "tb" && !n.classList.contains("tb-feed") && tbRunCls(n) === (last && last.els ? tbRunCls(last.els[0]) : "")) && !rest.trim() && last && last.els && appOf(last.els[0]) === app && !last.els[0].classList.contains("ig-feed")) last.els.push(n);
         else { flush(); pieces.push({ els: [n] }); }
       } else if (n.nodeType === 1) rest += n.outerHTML;
       else if (n.nodeType === 3) rest += esc(n.nodeValue);
