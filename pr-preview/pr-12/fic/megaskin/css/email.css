@@ -171,6 +171,9 @@
 #workskin .mail .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-black.png); }
 
 #workskin .mail .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }
+/* an icon inside the title bar span or a button span: <span><span class="ic ic-more">&#8943;</span></span> */
+#workskin .mail .mail-header span .ic { float: none; margin: 0 0 0 0.5em; }
+#workskin .mail .mail-btns span .ic { margin: 0 0.3em 0 0; }
 
 /* Email window icons, dark */
 #workskin .mail.theme-dark .ic.ic-star { background-image: url(https://images.squidge.org/images/2026/11/15/star-white.png); }
