@@ -18,11 +18,11 @@
   <li>Outlook: <a href="css/outlook.css">jockles.com/fic/megaskin/css/outlook.css</a></li>
 </ul>
 
-<p>Hotmail, Yahoo Mail and Outlook each carry a copy of the plain email rules, so none of them needs the plain email module.</p>
+<p>Hotmail, Yahoo Mail and Outlook are looks on top of the plain email window, so each of them needs the plain email module too, pasted above it. The Skin Builder adds it for you. Gmail works on its own.</p>
 
 <h3>How the Module is Laid Out</h3>
 
-<p>There are five modules: the plain email window (everything starting <code>.mail</code>), Gmail (everything starting <code>.gm</code>), and Hotmail, Yahoo Mail and Outlook, which add a look to the plain window. The plain window and Gmail have their main rules first, then their own Links, Scrolling, Dark theme and Icons. Each look module has its copy of the plain window first, then the width option, then each look, oldest first. Every kind of email sits inside a <code>mob</code> box, so they get the core's phone width and can use <code>no-scroll</code>.</p>
+<p>There are five modules: the plain email window (everything starting <code>.mail</code>), Gmail (everything starting <code>.gm</code>), and Hotmail, Yahoo Mail and Outlook, which add a look to the plain window. The plain window and Gmail have their main rules first, then their own Links, Scrolling, Dark theme and Icons. Each look module has the rules its looks share first, then each look, oldest first. Every kind of email sits inside a <code>mob</code> box, so they get the core's phone width and can use <code>no-scroll</code>.</p>
 
 <h3>Plain Emails</h3>
 
@@ -428,15 +428,7 @@
 
 <h3>Hotmail Emails</h3>
 
-<h4>The Copies</h4>
-
-<p>The Hotmail module starts with a copy of every plain email window rule (see <a href="email-css.html#heading">Plain Emails</a>), so it works with just the core. If you change one, change both. If you have the plain email window CSS in your skin too, you can delete this part, from its comment line down to "end of the copies".</p>
-
-<h4>Hotmail Window Size</h4>
-
-<pre><code>#workskin .mob.mail.window { width: 380px; min-width: 75%; max-width: 100%; }</code></pre>
-
-<p>A copy of the <code>window</code> rule from the plain email window (see <a href="email-css.html#heading">Window Size</a>), so it works with just this module.</p>
+<p>Hotmail needs the plain email module too, pasted above it (see <a href="email-css.html#heading">Plain Emails</a>). This module only has the rules that give each look its colours and shapes.</p>
 
 <h4>Hotmail 1996-2000</h4>
 
@@ -517,15 +509,7 @@
 
 <h3>Yahoo Mail Emails</h3>
 
-<h4>The Copies</h4>
-
-<p>The Yahoo Mail module starts with a copy of every plain email window rule (see <a href="email-css.html#heading">Plain Emails</a>), so it works with just the core. If you change one, change both. If you have the plain email window CSS in your skin too, you can delete this part, from its comment line down to "end of the copies".</p>
-
-<h4>Yahoo Mail Window Size</h4>
-
-<pre><code>#workskin .mob.mail.window { width: 380px; min-width: 75%; max-width: 100%; }</code></pre>
-
-<p>A copy of the <code>window</code> rule from the plain email window (see <a href="email-css.html#heading">Window Size</a>), so it works with just this module.</p>
+<p>Yahoo Mail needs the plain email module too, pasted above it (see <a href="email-css.html#heading">Plain Emails</a>). This module only has the rules that give each look its colours and shapes.</p>
 
 <h4>Yahoo Mail Apps</h4>
 
@@ -733,15 +717,7 @@
 
 <h3>Outlook Emails</h3>
 
-<h4>The Copies</h4>
-
-<p>The Outlook module starts with a copy of every plain email window rule (see <a href="email-css.html#heading">Plain Emails</a>), so it works with just the core. If you change one, change both. If you have the plain email window CSS in your skin too, you can delete this part, from its comment line down to "end of the copies".</p>
-
-<h4>Outlook Window Size</h4>
-
-<pre><code>#workskin .mob.mail.window { width: 380px; min-width: 75%; max-width: 100%; }</code></pre>
-
-<p>A copy of the <code>window</code> rule from the plain email window (see <a href="email-css.html#heading">Window Size</a>), so it works with just this module.</p>
+<p>Outlook needs the plain email module too, pasted above it (see <a href="email-css.html#heading">Plain Emails</a>). This module only has the rules that give each look its colours and shapes.</p>
 
 <h4>Outlook Apps</h4>
 
@@ -832,7 +808,7 @@
 
 #workskin .mob.gm.window { width: 380px; min-width: 75%; max-width: 100%; }</code></pre>
 
-<p><code>window</code> makes an email three quarters of the width of the page, for a computer look in a full-width fic. The first rule is in the plain email window module, and the second in Gmail, and Hotmail, Yahoo Mail and Outlook each carry a copy of the first.</p>
+<p><code>window</code> makes an email three quarters of the width of the page, for a computer look in a full-width fic. The first rule is in the plain email window module, which Hotmail, Yahoo Mail and Outlook use too, and the second is in Gmail.</p>
 
 <details>
 <summary>How it works: never too narrow or too wide</summary>
@@ -913,7 +889,7 @@
 <p>If you only use one kind of email, you only need that module:</p>
 
 <ul>
-  <li>Paste only the modules for the kinds of email you use. Hotmail, Yahoo Mail and Outlook work without the plain email module.</li>
+  <li>Paste only the modules for the kinds of email you use. Hotmail, Yahoo Mail and Outlook need the plain email module as well.</li>
   <li>In Hotmail, Yahoo Mail and Outlook, each look starts with a comment line. If you don't use a look, you can delete its rules, from its comment line down to the next comment. Keep the apps part if you use any app look.</li>
 </ul>
 
