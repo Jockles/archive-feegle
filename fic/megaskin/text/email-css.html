@@ -404,6 +404,14 @@
 
 <p>The message itself has taller lines and gaps between paragraphs, so it reads like an email rather than a chat.</p>
 
+<h5>Attachments in Gmail</h5>
+
+<pre><code>#workskin .gm .mail-field { margin: 0.9em 0 0 0; padding: 0.6em 0 0 0; border-top: 1px solid #e0e0e0; }
+#workskin .gm .mail-attachment { display: inline-block; margin: 0.2em 0.4em 0.2em 0; padding: 0.4em 0.8em; border: 1px solid #dadce0; border-radius: 8px; background: #ffffff; color: #3c4043; font-size: 0.9em; }
+#workskin .gm .mail-attachment::before { margin-right: 0.4em; }</code></pre>
+
+<p>Gmail's attachments are rounded cards in a row, with a thin line above them to keep them apart from the message.</p>
+
 <h5>Replying to an Email in Gmail</h5>
 
 <pre><code>#workskin .gm .quote { margin: 0.8em 0 0 0.6em; padding: 0 0 0 0.8em; border-left: 1px solid #cccccc; color: #5f6368; }

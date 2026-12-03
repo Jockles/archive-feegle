@@ -341,6 +341,7 @@
     <div class="gm-body">
       <p>Please do not bring a cake.</p>
       <p>We'll see you at 6. I'm bringing the <b>salad</b>.</p>
+      <p class="mail-field"><span class="mail-attachment img">salad.jpg</span> <span class="mail-attachment doc">recipe.doc</span></p>
       <div class="quote">
         <p>On Jan 25, 9:12 AM, Ilya Rozanov wrote:</p>
         <p>Yuna, the cake was a gift.</p>
@@ -449,6 +450,7 @@
     &lt;div class="gm-body"&gt;
       &lt;p&gt;Please do not bring a cake.&lt;/p&gt;
       &lt;p&gt;We'll see you at 6. I'm bringing the &lt;b&gt;salad&lt;/b&gt;.&lt;/p&gt;
+      &lt;p class="mail-field"&gt;&lt;span class="mail-attachment img"&gt;salad.jpg&lt;/span&gt; &lt;span class="mail-attachment doc"&gt;recipe.doc&lt;/span&gt;&lt;/p&gt;
       &lt;div class="quote"&gt;
         &lt;p&gt;On Jan 25, 9:12 AM, Ilya Rozanov wrote:&lt;/p&gt;
         &lt;p&gt;Yuna, the cake was a gift.&lt;/p&gt;
@@ -661,6 +663,7 @@
     <div class="gm-body">
       <p>Please do not bring a cake.</p>
       <p>We'll see you at 6. I'm bringing the <b>salad</b>.</p>
+      <p class="mail-field"><span class="mail-attachment img">salad.jpg</span> <span class="mail-attachment doc">recipe.doc</span></p>
       <div class="quote">
         <p>On Jan 25, 9:12 AM, Ilya Rozanov wrote:</p>
         <p>Yuna, the cake was a gift.</p>
@@ -691,6 +694,7 @@
   &lt;div class="gm-body"&gt;
     &lt;p&gt;Please do not bring a cake.&lt;/p&gt;
     &lt;p&gt;We'll see you at 6. I'm bringing the &lt;b&gt;salad&lt;/b&gt;.&lt;/p&gt;
+    &lt;p class="mail-field"&gt;&lt;span class="mail-attachment img"&gt;salad.jpg&lt;/span&gt; &lt;span class="mail-attachment doc"&gt;recipe.doc&lt;/span&gt;&lt;/p&gt;
     &lt;div class="quote"&gt;
       &lt;p&gt;On Jan 25, 9:12 AM, Ilya Rozanov wrote:&lt;/p&gt;
       &lt;p&gt;Yuna, the cake was a gift.&lt;/p&gt;
@@ -698,7 +702,9 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Shane's email is a reply, so Ilya's email is quoted under it, in a <code>quote</code> div at the end of the <code>gm-body</code>. It's built the same as in a plain email (see <a href="email.html#heading">Replying to an Email</a>), and Gmail shows it with a thin grey line down the side.</p>
+<p>Shane's email has attachments, so they go in a <code>mail-field</code> paragraph after the message, one <code>mail-attachment</code> span each. Add <code>doc</code> for a document or <code>img</code> for a picture, or neither for a paperclip, the same as a plain email but with no "Attached:" label. Gmail shows them as cards.</p>
+
+<p>It's a reply too, so Ilya's email is quoted under it, in a <code>quote</code> div at the end of the <code>gm-body</code>. It's built the same as in a plain email (see <a href="email.html#heading">Replying to an Email</a>), and Gmail shows it with a thin grey line down the side.</p>
 
 <h4>Characters</h4>
 
