@@ -41,7 +41,7 @@
     igdm: "Instagram DM",
     tbfeed: "Tumblr dashboard",
     tbone: "Tumblr post",
-    tbold: "Tumblr old-style post",
+    tbold: "Old style Tumblr post",
     dc: "Discord channel",
     dcdm: "Discord DM",
     raw: "HTML, as it was"
