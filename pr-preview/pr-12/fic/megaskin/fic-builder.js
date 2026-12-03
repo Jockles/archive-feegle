@@ -138,6 +138,7 @@
     if (chat.faces) b.faces = chat.faces.map(function (n) { return ids[n]; });
     if (chat.typers) b.typers = chat.typers.map(function (n) { return ids[n]; });
     if (chat.dmWith) b.dmWith = ids[chat.dmWith];
+    if (chat.mm) b.mm = chat.mm.map(function (e) { return Object.assign(newMailMsg(), e, { from: ids[e.from] || "" }); });
     if (chat.gms) b.gms = chat.gms.map(function (e) { return Object.assign(newGmEmail(), e, { from: ids[e.from] || "" }); });
     if (chat.callWith) b.callWith = ids[chat.callWith] || chat.callWith;
     if (chat.callBarWho) b.callBarWho = ids[chat.callBarWho];
