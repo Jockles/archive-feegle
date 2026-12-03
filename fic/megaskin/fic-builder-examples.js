@@ -533,6 +533,27 @@ window.FB_EXAMPLES = [
     msgs: []
   },
   {
+    label: "Email: Hotmail",
+    cast: [],
+    chat: { type: "mail", look: "hm07", headBtns: "Inbox \u00b7 Contacts \u00b7 Calendar", title: "Windows Live Hotmail", fromText: "yuna.hollander@hotmail.com", subject: "Sunday dinner", to: "shane@example.com", cc: "ilya@example.com",
+      body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue.", sig: "Mom", btns: "Reply\nReply all\nForward" },
+    msgs: []
+  },
+  {
+    label: "Email: Yahoo Mail",
+    cast: [],
+    chat: { type: "mail", look: "ym19", headBtns: "\u2606 \u22ef", title: "Inbox", fromText: "yunahollander@yahoo.com", subject: "Sunday dinner", to: "shane@example.com", cc: "ilya@example.com",
+      body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue.", sig: "Mom", btns: "Reply\nReply all\nForward" },
+    msgs: []
+  },
+  {
+    label: "Email: Outlook",
+    cast: [],
+    chat: { type: "mail", look: "ol18", headBtns: "\u2606 \u22ef", title: "Inbox", fromText: "yuna.hollander@outlook.com", subject: "Sunday dinner", to: "shane@example.com", cc: "ilya@example.com",
+      body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue.", sig: "Mom", btns: "Reply\nReply all\nForward" },
+    msgs: []
+  },
+  {
     // Part 7 of Ilya's Big Gay Bromance: lots of WhatsApp chats on Ilya's phone and a tweet, with the story text left out
     label: "Many Chats, different types",
     // the fic's own profiles: they go in the profile CSS box, as if pasted in
