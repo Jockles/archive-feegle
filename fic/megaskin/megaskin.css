@@ -7197,6 +7197,26 @@
 #workskin .mob.tb.side::before { content: ''; position: absolute; top: 16px; left: -7px; width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 7px solid #ffffff; }
 #workskin .mob.tb.side.theme-dark::before { border-right-color: #1f1f1f; }
 
+/* OPTION buttons-top: the reblog and like buttons sit at the top right of the post, like very old Tumblr. The notes stay at the bottom.
+   <div class="mob tb post old buttons-top"> (the dots go, as there was no menu then) */
+#workskin .mob.tb.buttons-top { position: relative; }
+#workskin .tb.buttons-top .top .menu { display: none; }
+#workskin .tb.buttons-top .top .who { margin-right: 4.2em; }
+#workskin .tb.buttons-top .stats .stat { position: absolute; top: calc(0.8em + 19px); margin: 0; transform: translateY(-50%); }
+#workskin .tb.buttons-top .stats .stat.likes { right: 0.9em; }
+#workskin .tb.buttons-top .stats .stat.reblogs { right: 2.9em; }
+#workskin .tb.side.buttons-top .stats .stat { top: 1.4em; }
+
+/* OPTION date-top: the date sits at the top right of the post instead of after the notes. Put the date in a tb-date span:
+   <p class="tb-notes"><b>4,812 notes</b> <span class="tb-date">Mar 16th, 2014</span></p>
+   <div class="mob tb post old date-top"> */
+#workskin .mob.tb.date-top { position: relative; }
+#workskin .tb.date-top .tb-date { position: absolute; top: 32px; right: 3.2em; transform: translateY(-50%); }
+#workskin .tb.date-top.buttons-top .tb-date { right: 6.4em; }
+#workskin .tb.side.date-top .tb-date { top: 1.75em; }
+#workskin .tb.date-top .top .who { margin-right: 8em; }
+#workskin .tb.date-top.buttons-top .top .who { margin-right: 11.2em; }
+
 /* the ask and answer boxes: <div class="tb-ask"> */
 #workskin .tb .tb-ask {
   display: block;
