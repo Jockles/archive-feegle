@@ -126,6 +126,10 @@
 #workskin .mail.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
 #workskin .mail.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
 #workskin .mail.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
+#workskin .mail .mail-msg + .mail-msg { border-top: 3px solid #cfcfcf; }
+#workskin .mail .mail-date { float: right; margin-left: 0.8em; color: #666666; font-size: 0.85em; }
+#workskin .mail.theme-dark .mail-msg + .mail-msg { border-top-color: #5f6368; }
+#workskin .mail.theme-dark .mail-date { color: #9aa0a6; }
 /* ---- end of the copies ---- */
 
 /* ---------- Outlook.com 2012-15 (ol12): flat blue bar, white page, grey labels ---------- */
@@ -179,5 +183,11 @@
 #workskin .mob.mail.ol18 .mail-attachment { border-color: #e1e1e1; border-radius: 4px; background: #f8f8f8; color: #000000; text-decoration: none; }
 #workskin .mob.mail.ol18.theme-dark .quote { border-top-color: #333333; color: #c8c8c8; }
 #workskin .mob.mail.ol18.theme-dark .mail-attachment { border-color: #333333; background: #2b2b2b; color: #f0f0f0; }
+
+/* ---- replies (an email thread): the line between the emails ---- */
+#workskin .mob.mail.ol12 .mail-msg + .mail-msg { border-top: 1px solid #d0d0d0; }
+#workskin .mob.mail.ol15 .mail-msg + .mail-msg { border-top: 8px solid #f0f0f0; }
+#workskin .mob.mail.ol18 .mail-msg + .mail-msg { border-top: 8px solid #f3f2f1; }
+#workskin .mob.mail.ol18.theme-dark .mail-msg + .mail-msg { border-top-color: #000000; }
 
 /* <<<<<<<<<< MODULE: Outlook (end) <<<<<<<<<< */

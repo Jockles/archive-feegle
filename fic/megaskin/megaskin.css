@@ -8799,6 +8799,12 @@
 #workskin .mail .quote p { margin: 0.4em 0; }
 #workskin .mail .quote p:first-child { color: #666666; font-size: 0.9em; }
 
+/* ---------- Email window: Replies (an email thread) ---------- */
+/* several emails in one window, oldest at the top. Each email is a mail-msg with its own From / To lines and its own mail-body.
+   Put the date first in its From line, so it sits at the right: <span class="mail-date">05-11, 09:14</span> */
+#workskin .mail .mail-msg + .mail-msg { border-top: 3px solid #cfcfcf; }
+#workskin .mail .mail-date { float: right; margin-left: 0.8em; color: #666666; font-size: 0.85em; }
+
 /* ---------- Email window: Links ---------- */
 #workskin .mail .fake-link, #workskin .mail a:not(.tl) { color: #0b57d0; }
 
@@ -8842,6 +8848,8 @@
 #workskin .mail.theme-dark .quote { border-left-color: #5f6368; color: #bdc1c6; }
 
 #workskin .mail.theme-dark .quote p:first-child { color: #9aa0a6; }
+#workskin .mail.theme-dark .mail-msg + .mail-msg { border-top-color: #5f6368; }
+#workskin .mail.theme-dark .mail-date { color: #9aa0a6; }
 
 #workskin .mail.theme-dark .mail-btns { background: #2a2b2e; border-top-color: #3c4043; color: #e8eaed; }
 
@@ -9263,6 +9271,10 @@
 #workskin .mail.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
 #workskin .mail.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
 #workskin .mail.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
+#workskin .mail .mail-msg + .mail-msg { border-top: 3px solid #cfcfcf; }
+#workskin .mail .mail-date { float: right; margin-left: 0.8em; color: #666666; font-size: 0.85em; }
+#workskin .mail.theme-dark .mail-msg + .mail-msg { border-top-color: #5f6368; }
+#workskin .mail.theme-dark .mail-date { color: #9aa0a6; }
 /* ---- end of the copies ---- */
 
 /* ---------- Hotmail 1996-2000 (hm97): pale yellow page, navy title, navy pill buttons ---------- */
@@ -9299,6 +9311,12 @@
 #workskin .mob.mail.hm01 .mail-attachment { border-color: #7f9db9; color: #003399; }
 #workskin .mob.mail.hm07 .quote { padding: 0.5em 0 0 0; border-left: 0; border-top: 1px solid #b5c4df; color: #333333; }
 #workskin .mob.mail.hm07 .mail-attachment { border-color: #d5e1f0; color: #0066cc; }
+
+/* ---- replies (an email thread): the line between the emails ---- */
+#workskin .mob.mail.hm97 .mail-msg + .mail-msg { border-top: 2px solid #000066; }
+#workskin .mob.mail.hm97 .mail-date { color: #000080; font-family: Arial, Helvetica, sans-serif; }
+#workskin .mob.mail.hm01 .mail-msg + .mail-msg { border-top: 2px solid #7f9db9; }
+#workskin .mob.mail.hm07 .mail-msg + .mail-msg { border-top: 2px solid #c9dbf1; }
 
 /* <<<<<<<<<< MODULE: Hotmail (end) <<<<<<<<<< */
 
@@ -9430,6 +9448,10 @@
 #workskin .mail.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
 #workskin .mail.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
 #workskin .mail.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
+#workskin .mail .mail-msg + .mail-msg { border-top: 3px solid #cfcfcf; }
+#workskin .mail .mail-date { float: right; margin-left: 0.8em; color: #666666; font-size: 0.85em; }
+#workskin .mail.theme-dark .mail-msg + .mail-msg { border-top-color: #5f6368; }
+#workskin .mail.theme-dark .mail-date { color: #9aa0a6; }
 /* ---- end of the copies ---- */
 
 /* ---------- Yahoo Mail 1997-2005 (ym01): white page, purple title, blue underlined links ---------- */
@@ -9528,11 +9550,13 @@
 #workskin .mob.mail.ym13 .quote,
 #workskin .mob.mail.ym13 .quote p:first-child,
 #workskin .mob.mail.ym13 .mail-attachment,
-#workskin .mob.mail.ym13 .mail-btns { color: #ffffff; }
+#workskin .mob.mail.ym13 .mail-btns,
+#workskin .mob.mail.ym13 .mail-date { color: #ffffff; }
 /* the labels, the signature and the email being replied to are a little softer */
 #workskin .mob.mail.ym13 .mail-field b,
 #workskin .mob.mail.ym13 .mail-signature,
-#workskin .mob.mail.ym13 .quote { opacity: 0.8; }
+#workskin .mob.mail.ym13 .quote,
+#workskin .mob.mail.ym13 .mail-date { opacity: 0.8; }
 
 /* dark-text: for a bright picture. Pale see-through rows with dark text. Add it beside ym13. */
 /* CHANGE THE DARK TEXT COLOUR HERE */
@@ -9546,7 +9570,8 @@
 #workskin .mob.mail.ym13.dark-text .quote,
 #workskin .mob.mail.ym13.dark-text .quote p:first-child,
 #workskin .mob.mail.ym13.dark-text .mail-attachment,
-#workskin .mob.mail.ym13.dark-text .mail-btns { color: #1a1a1a; }
+#workskin .mob.mail.ym13.dark-text .mail-btns,
+#workskin .mob.mail.ym13.dark-text .mail-date { color: #1a1a1a; }
 #workskin .mob.mail.ym13.dark-text .mail-field,
 #workskin .mob.mail.ym13.dark-text .mail-body,
 #workskin .mob.mail.ym13.dark-text .mail-attachment { background: rgba(255, 255, 255, 0.6); }
@@ -9555,6 +9580,15 @@
 #workskin .mob.mail.ym13.dark-text .mail-signature { border-top-color: rgba(0, 0, 0, 0.15); }
 #workskin .mob.mail.ym13.dark-text .quote { border-left-color: rgba(0, 0, 0, 0.3); }
 #workskin .mob.mail.ym13.dark-text .mail-attachment { border-color: rgba(0, 0, 0, 0.25); }
+
+/* ---- replies (an email thread): the line between the emails ---- */
+#workskin .mob.mail.ym01 .mail-msg + .mail-msg { border-top: 4px solid #dcdcf5; }
+#workskin .mob.mail.ym05 .mail-msg + .mail-msg { border-top: 2px solid #9a9ab0; }
+/* ym13: a gap, so the photo shows between the emails */
+#workskin .mob.mail.ym13 .mail-msg + .mail-msg { margin-top: 0.6em; border-top: 0; }
+#workskin .mob.mail.ym15 .mail-msg + .mail-msg { border-top: 8px solid #f4f4f6; }
+#workskin .mob.mail.ym19 .mail-msg + .mail-msg { border-top: 8px solid #f1f1f5; }
+#workskin .mob.mail.ym19.theme-dark .mail-msg + .mail-msg { border-top-color: #000000; }
 
 /* <<<<<<<<<< MODULE: Yahoo Mail (end) <<<<<<<<<< */
 
@@ -9686,6 +9720,10 @@
 #workskin .mail.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
 #workskin .mail.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
 #workskin .mail.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
+#workskin .mail .mail-msg + .mail-msg { border-top: 3px solid #cfcfcf; }
+#workskin .mail .mail-date { float: right; margin-left: 0.8em; color: #666666; font-size: 0.85em; }
+#workskin .mail.theme-dark .mail-msg + .mail-msg { border-top-color: #5f6368; }
+#workskin .mail.theme-dark .mail-date { color: #9aa0a6; }
 /* ---- end of the copies ---- */
 
 /* ---------- Outlook.com 2012-15 (ol12): flat blue bar, white page, grey labels ---------- */
@@ -9739,6 +9777,12 @@
 #workskin .mob.mail.ol18 .mail-attachment { border-color: #e1e1e1; border-radius: 4px; background: #f8f8f8; color: #000000; text-decoration: none; }
 #workskin .mob.mail.ol18.theme-dark .quote { border-top-color: #333333; color: #c8c8c8; }
 #workskin .mob.mail.ol18.theme-dark .mail-attachment { border-color: #333333; background: #2b2b2b; color: #f0f0f0; }
+
+/* ---- replies (an email thread): the line between the emails ---- */
+#workskin .mob.mail.ol12 .mail-msg + .mail-msg { border-top: 1px solid #d0d0d0; }
+#workskin .mob.mail.ol15 .mail-msg + .mail-msg { border-top: 8px solid #f0f0f0; }
+#workskin .mob.mail.ol18 .mail-msg + .mail-msg { border-top: 8px solid #f3f2f1; }
+#workskin .mob.mail.ol18.theme-dark .mail-msg + .mail-msg { border-top-color: #000000; }
 
 /* <<<<<<<<<< MODULE: Outlook (end) <<<<<<<<<< */
 
