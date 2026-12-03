@@ -7025,7 +7025,7 @@
    The blog doing the reblog has no name line in the post (their name is in the top line), and what they add goes last, with no bar.
    Everyone before them gets a name line, then one tb-quoted box holding everything they posted:
    the post they reblogged (itself a name line and a box), then what they added. Boxes go as deep as you like.
-   A title, if there is one, goes above everything.
+   An original post has no name line and no box, just its text. A title, if there is one, goes above everything.
    <p class="tb-title">title</p>
    <p class="who"><span class="fake-link">the blog they reblogged</span></p>
    <div class="tb-quoted">
@@ -7041,7 +7041,8 @@
 /* a title is in the same big serif as a quote post */
 #workskin .tb .text .tb-title { margin: 0.3em 0 0.2em 0; padding: 0 0.47em; font-family: Georgia, serif; font-size: 1.9em; font-weight: normal; line-height: 1.25; }
 /* old Tumblr had no green badge on the picture, and no line under the header on an original post.
-   A post counts as old style when its text starts with a name line or a title, or it has a via or notes line (on its own or in the bottom row). */
+   A post counts as old style when its text starts with a name line or a title, or it has a via or notes line (on its own or in the bottom row).
+   So give an old-style original post its notes line. */
 #workskin .tb:has(> .text > p.who:first-child) .top,
 #workskin .tb:has(> .text > .tb-title:first-child) .top,
 #workskin .tb:has(> .tb-via) .top,
