@@ -473,7 +473,7 @@
         </div>
         <p>this is the content I'm here for</p>
       </div>
-      <p class="tb-via"><span class="ic ic-reblog">&#8644;</span> oghollanovtruther</p>
+      <p class="tb-via">via Tumblr for iPhone</p>
       <p class="tb-notes"><b>4,812 notes</b> Mar 16th, 2014</p>
     </div>
   </div>
@@ -636,7 +636,7 @@
         &lt;/div&gt;
         &lt;p&gt;this is the content I'm here for&lt;/p&gt;
       &lt;/div&gt;
-      &lt;p class="tb-via"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; oghollanovtruther&lt;/p&gt;
+      &lt;p class="tb-via"&gt;via Tumblr for iPhone&lt;/p&gt;
       &lt;p class="tb-notes"&gt;&lt;b&gt;4,812 notes&lt;/b&gt; Mar 16th, 2014&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -1117,7 +1117,7 @@
 
 <h5>One Reblog</h5>
 
-<p>All the words go in the <code>text</code> box, the same as any post. A reblog is a <code>who</code> line, with the name of the blog being reblogged and a colon, then a <code>tb-quoted</code> box holding what they posted. Anything added goes after the box. The <code>who</code> here is a whole line, a <code>&lt;p&gt;</code>, rather than the span in the top line. This is Shane's reblog of Luca's post, from inside Rose's:</p>
+<p>All the words go in the <code>text</code> box, the same as any post. It starts with a <code>who</code> line, with the name of the blog reblogging and a colon. Then comes a <code>tb-quoted</code> box holding the post they reblogged, with that blog's own <code>who</code> line first inside it, and then anything they added, after the box. The box keeps the name of the person commenting apart from their comment, which is just how it worked. The <code>who</code> here is a whole line, a <code>&lt;p&gt;</code>, rather than the span in the top line. This is Shane's reblog of Luca's post, from inside Rose's:</p>
 
 <div class="mob tb post">
   <div class="text">
@@ -1145,9 +1145,28 @@
 
 <h5>Reblogs of Reblogs</h5>
 
-<p>Each reblog further back is a box inside a box. Put the next <code>who</code> line and <code>tb-quoted</code> box inside the last <code>tb-quoted</code> box, and nest them as deep as you like. Each box is in a bit further, with its own grey line down the left. A long chain squeezes the oldest posts into a thin column that's barely readable. That's not a bug: those who were there know that this is an essential part of the hellsite experience.</p>
+<p>The first post is in the middle. A reblog adds a name above it and a comment below it, then the next reblog adds a name above all of that, and a comment below all of that. So the newest reblogger's name is at the very top and their comment is at the very bottom, and you can nest the boxes as deep as you like. Each box is in a bit further, with its own grey line down the left. A long chain squeezes the oldest posts into a thin column that's barely readable. That's not a bug: those who were there know that this is an essential part of the hellsite experience.</p>
 
-<p>It's easiest to build from the inside out. Start with the first post in a <code>tb-quoted</code> box, with its blog's <code>who</code> line above it. Wrap that in the next person's <code>tb-quoted</code> box, with their <code>who</code> line above it and their comment after the inner box, and so on. The newest comment, from the person whose post it is now, goes last, outside all the boxes, like Rose's.</p>
+<p>It's easiest to build from the inside out. Start with the first post: its blog's <code>who</code> line, then the post. Wrap all of that in a <code>tb-quoted</code> box, put the next person's <code>who</code> line above the box and their comment below it, and so on. The newest reblogger's name and comment, from the person whose post it is now, stay outside all the boxes, like Rose's.</p>
+
+<details>
+<summary>Options: a post with no reblogs, and titles</summary>
+
+<p>An old-style post that hasn't been reblogged still starts with its own <code>who</code> line, with no box. A title goes above all the names, in a <code>tb-title</code> line at the start of <code>text</code>. This is Luca's post before anyone reblogged it:</p>
+
+<div class="mob tb post">
+  <div class="text">
+    <p class="tb-title">hot take</p>
+    <p class="who"><span class="fake-link">luca-blogs-things</span>:</p>
+    <p>the zamboni driver is the most powerful person in any building</p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="tb-title"&gt;hot take&lt;/p&gt;
+&lt;p class="who"&gt;&lt;span class="fake-link"&gt;luca-blogs-things&lt;/span&gt;:&lt;/p&gt;
+&lt;p&gt;the zamboni driver is the most powerful person in any building&lt;/p&gt;</code></pre>
+
+</details>
 
 <details>
 <summary>The full HTML for Rose's post</summary>
@@ -1179,7 +1198,7 @@
     &lt;/div&gt;
     &lt;p&gt;this is the content I'm here for&lt;/p&gt;
   &lt;/div&gt;
-  &lt;p class="tb-via"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; oghollanovtruther&lt;/p&gt;
+  &lt;p class="tb-via"&gt;via Tumblr for iPhone&lt;/p&gt;
   &lt;p class="tb-notes"&gt;&lt;b&gt;4,812 notes&lt;/b&gt; Mar 16th, 2014&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
@@ -1627,14 +1646,14 @@
 <details>
 <summary>Options: via and notes, for old-style posts</summary>
 
-<p>Old-style posts had two plain lines along the bottom instead, like Rose's at the top of the chapter: who the post was reblogged from, in a <code>tb-via</code> line after the reblog icon, then the number of notes in bold in a <code>tb-notes</code> line, then the date. Use them in place of the <code>stats</code> row, or leave either out:</p>
+<p>Old-style posts had two plain lines along the bottom instead, like Rose's at the top of the chapter: where the post came from, in a <code>tb-via</code> line, then the number of notes in bold in a <code>tb-notes</code> line, then the date. Use them in place of the <code>stats</code> row, or leave either out. The via line isn't only for reblogs: it can name another blog, a website, or the app or tool the post was made with, like Rose's phone:</p>
 
 <div class="mob tb post">
-  <p class="tb-via"><span class="ic ic-reblog">&#8644;</span> oghollanovtruther</p>
+  <p class="tb-via">via Tumblr for iPhone</p>
   <p class="tb-notes"><b>4,812 notes</b> Mar 16th, 2014</p>
 </div>
 
-<pre><code>&lt;p class="tb-via"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; oghollanovtruther&lt;/p&gt;
+<pre><code>&lt;p class="tb-via"&gt;via Tumblr for iPhone&lt;/p&gt;
 &lt;p class="tb-notes"&gt;&lt;b&gt;4,812 notes&lt;/b&gt; Mar 16th, 2014&lt;/p&gt;</code></pre>
 
 </details>
