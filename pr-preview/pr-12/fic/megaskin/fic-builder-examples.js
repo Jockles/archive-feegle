@@ -57,6 +57,7 @@ var LILYPIC = "https://media.istockphoto.com/id/2172051553/photo/asiatic-lily.jp
 var LAVPIC = "https://www.shutterstock.com/shutterstock/photos/1100283806/display_1500/stock-photo-beautiful-lavender-flower-in-the-dalat-flower-park-selective-focus-1100283806.jpg";
 var ALT4 = "Black and white cat sitting in an opened red suitcase, carry on size, on the floor behind a white door, and on a red patterned rug";
 
+var LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
 window.FB_EXAMPLES = [
   {
     label: "iMessage: a one-to-one chat",
@@ -522,6 +523,13 @@ window.FB_EXAMPLES = [
       ["haydenpike", "why are you two on a call. you're in the same car", { time: "06/10/2026 10:43" }],
       ["Ilya", "Rose is in back seat. she is navigator. I cannot hear her over music", { time: "06/10/2026 10:44" }]
     ]
+  },
+  {
+    label: "Email: a long email",
+    cast: [],
+    chat: { type: "mail", headBtns: "_ X", fromText: "noreply@example.com", subject: "Terms and conditions",
+      body: [LOREM, LOREM, LOREM].join(" ") + "\n\n" + [LOREM, LOREM, LOREM].join(" "), btns: "Reply\nForward\nDelete" },
+    msgs: []
   },
   {
     label: "Email: a plain email",
