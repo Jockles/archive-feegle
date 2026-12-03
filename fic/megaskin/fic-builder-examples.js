@@ -589,6 +589,18 @@ window.FB_EXAMPLES = [
     msgs: []
   },
   {
+    label: "Facebook: a post",
+    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }],
+    chat: { type: "fbone" },
+    msgs: [["Rose Landry", "Night shoots all week. Someone please send snacks to set @Shane Hollander", { time: "2h", aud: "\ud83c\udf10",
+      photos: [{ desc: "A film set at night, lit by one big lamp" }], fbReacts: "\ud83d\udc4d\u2764\ufe0f\ud83d\ude06", fbN: "214", fbC: "38", fbS: "12", liked: true,
+      sortOn: true, sortText: "Most relevant", msgbar: true, msgbarText: "Write a comment\u2026",
+      cms: [{ from: "Shane Hollander", text: "on my way with fruit", time: "1h", reacts: "\u2764\ufe0f 2", more: "View 4 more replies",
+          replies: [{ from: "Rose Landry", text: "fruit is not a snack", time: "58m", author: true, reacts: "\ud83d\ude06 5",
+            replies: [{ from: "Ilya Rozanov", text: "@Rose Landry I bring chips. Real snacks", time: "40m" }] }] },
+        { from: "Ilya Rozanov", text: "I am coming too", time: "30m", reacts: "\ud83d\udc4d 1" }] }]]
+  },
+  {
     // Part 7 of Ilya's Big Gay Bromance: lots of WhatsApp chats on Ilya's phone and a tweet, with the story text left out
     label: "Many Chats, different types",
     // the fic's own profiles: they go in the profile CSS box, as if pasted in
