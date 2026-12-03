@@ -533,6 +533,18 @@ window.FB_EXAMPLES = [
     msgs: []
   },
   {
+    label: "Email: a Gmail thread",
+    cast: [{ name: "Yuna", profile: "yuna" },
+      { name: "Ilya Rozanov", pic: "https://64.media.tumblr.com/2f5204e07f5dc3467a42508584f56c7d/188bbfab996df056-77/s400x600/e139f3e69f9be02470797bbd3505a69cc26def70.pnj" },
+      { name: "Shane Hollander", colour: "5" }],
+    chat: { type: "gm", subject: "Sunday dinner", gmLabel: "Inbox", gms: [
+      { from: "Yuna", name: "Yuna Hollander", date: "Jan 25, 5:38 AM", to: "to me, Ilya",
+        body: "Hi both,\n\nDinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have *half* of the last one.\n\nLove, Mom" },
+      { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 25, 9:12 AM", to: "to Yuna, me", body: "Yuna, the cake was a gift.\n\nI will bring a smaller one." },
+      { from: "Shane Hollander", addr: "shane@example.com", date: "Jan 25, 9:20 AM", to: "to Mom, Ilya", body: "Please do not bring a cake.\n\nWe'll see you at 6. I'm bringing the **salad**." }] },
+    msgs: []
+  },
+  {
     label: "Email: Hotmail",
     cast: [],
     chat: { type: "mail", look: "hm07", headBtns: "Inbox \u00b7 Contacts \u00b7 Calendar", title: "Windows Live Hotmail", fromText: "yuna.hollander@hotmail.com", subject: "Sunday dinner", to: "shane@example.com", cc: "ilya@example.com",

@@ -45,6 +45,7 @@
     dc: "Discord channel",
     dcdm: "Discord DM",
     mail: "Email",
+    gm: "Gmail thread",
     raw: "HTML, as it was"
   };
   function isChat(b) { return b.type === "imsg" || b.type === "wa" || b.type === "twdm" || b.type === "igdm" || isDc(b); }
@@ -99,6 +100,7 @@
     // Discord: the kind of channel (# or a locked #, or @ for a DM), its description, and who's typing at the bottom
     if (type === "dc" || type === "dcdm") { b.chan = type === "dc" ? "hashtag" : "dm"; b.sub = ""; b.typers = []; }
     if (type === "mail") newMail(b);
+    if (type === "gm") newGm(b);
     return b;
   }
   // load one of the tutorial's example chats (from fic-builder-examples.js)
@@ -130,6 +132,7 @@
     if (chat.faces) b.faces = chat.faces.map(function (n) { return ids[n]; });
     if (chat.typers) b.typers = chat.typers.map(function (n) { return ids[n]; });
     if (chat.dmWith) b.dmWith = ids[chat.dmWith];
+    if (chat.gms) b.gms = chat.gms.map(function (e) { return Object.assign(newGmEmail(), e, { from: ids[e.from] || "" }); });
     if (chat.callWith) b.callWith = ids[chat.callWith] || chat.callWith;
     if (chat.callBarWho) b.callBarWho = ids[chat.callBarWho];
     if (chat.startFaceList) b.startFaceList = chat.startFaceList.map(function (x) { return { emoji: x.emoji || "", pic: x.pic || "", alt: x.alt || "" }; });
@@ -2304,7 +2307,22 @@
     "blocks.N.body": "The email itself. Leave an empty line between paragraphs. A line on its own without an empty line above it starts a new line in the same paragraph.",
     "blocks.N.sig": "A signature under the email, smaller and grey with a thin line above it. Each line here is a line in the signature.",
     "blocks.N.noBtns": "The bar of buttons at the bottom, like Reply and Forward.",
-    "blocks.N.btns": "The buttons, typed in, one per line. Each look starts with its own."
+    "blocks.N.btns": "The buttons, typed in, one per line. Each look starts with its own.",
+    "blocks.N.theme:gm": "A light or dark look.",
+    "blocks.N.width:gm": "'Phone width' looks like a phone. 'Full width' fills the page.",
+    "blocks.N.scroll:gm": "For a long thread. 'Scroll inside the phone' keeps it phone-sized and readers scroll the emails. 'Show it all' makes it as long as the thread.",
+    "blocks.N.noTitle": "The subject line at the top, with the star. Untick it if you're only showing replies from further down a thread.",
+    "blocks.N.subject:gm": "The thread's subject, at the very top.",
+    "blocks.N.gmLabel": "The little grey label after the subject, like 'Inbox' or 'Work'. Leave it empty for none.",
+    "blocks.N.gms.N.from": "Who sent this email. Their picture or coloured circle comes from the cast, and someone with a profile also gets the email address from their profile.",
+    "blocks.N.gms.N.acc": "One of their extra email addresses (an extra account on the Email app in their profile), or their main one.",
+    "blocks.N.gms.N.name": "Their name as the email shows it, like their full name. Leave it empty to use their name in the cast (or the name in emails from their profile).",
+    "blocks.N.gms.N.addr": "Their email address, after their name. It doesn't have to be real. Leave it empty to leave it out.",
+    "blocks.N.gms.N.date": "The date and time, on the right, like 'Jan 25, 5:38 AM'.",
+    "blocks.N.gms.N.to": "Who it went to, like 'to me, Ilya'. Use 'me' for the person whose inbox this is.",
+    "blocks.N.gms.N.body": "The email itself. Leave an empty line between paragraphs. **Two stars** round words make them bold, and *one star* makes them italics.",
+    "blocks.N.noFooter": "The Reply and Forward buttons at the end of the thread.",
+    "blocks.N.noReplyAll": "The Reply all button in the middle. Untick it when the email only went to one person."
   };
   var helped = {}, helpKind = ""; // helpKind is "tw" while a Twitter/X block is drawn
   function help(path, kind) {
@@ -3491,7 +3509,7 @@
 
   function blockCard(b, i) {
     var P = "blocks." + i, h = [], chat = isChat(b);
-    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : b.type === "mail" ? "mail" : /^ig/.test(b.type) ? "ig" : /^tb/.test(b.type) ? "tb" : "tw";
+    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : b.type === "mail" ? "mail" : b.type === "gm" ? "gm" : /^ig/.test(b.type) ? "ig" : /^tb/.test(b.type) ? "tb" : "tw";
     h.push('<section class="fb-block" data-i="' + i + '">');
     if (b.type === "raw") {
       // HTML that couldn't be read into boxes, kept just as it was
@@ -3518,13 +3536,14 @@
     // the name folds the chat up, leaving just this line and its buttons
     // folded, it shows who sent the first message and what it said
     var first = b.msgs.filter(function (x) { return char(x.from) && (t(x.text) || x.photos.length); })[0];
-    if (b.type === "mail") first = null;
-    var what = b.type === "mail" ? esc(t(b.subject)) : first ? "<em>" + esc(nameOf(char(first.from))) + ":</em> " + esc(plain(first.text).trim().slice(0, 80) || "(picture)") : esc(t(b.title));
+    if (b.type === "mail" || b.type === "gm") first = null;
+    var what = b.type === "mail" || b.type === "gm" ? esc(t(b.subject)) : first ? "<em>" + esc(nameOf(char(first.from))) + ":</em> " + esc(plain(first.text).trim().slice(0, 80) || "(picture)") : esc(t(b.title));
     h.push('<div class="fb-bhead"><button type="button" class="fb-fold" data-act="blk-fold:' + i + '" aria-expanded="' + !b.fold + '">' +
       (b.fold ? "&#9656; " : "&#9662; ") + "<b>" + (i + 1) + ". " + KINDS[b.type] + "</b>" + (b.fold && what ? ' <span class="hint">' + what + "</span>" : "") + "</button>" +
       '<span class="fb-tools">' + (switchTo(b).length ? btn("blk-switch:" + i, "Switch", "Switch to another kind of chat or post") : "") + btn("blk-up:" + i, "&uarr;", "Move up") + btn("blk-down:" + i, "&darr;", "Move down") + btn("blk-del:" + i, "&times;", "Delete this") + "</span></div>");
     if (b.fold) { helpKind = ""; return h.concat(["</section>"]).join(""); }
     if (b.type === "mail") { h.push(mailSettings(b, i), "</section>"); helpKind = ""; return h.join(""); }
+    if (b.type === "gm") { h.push(gmSettings(b, i), "</section>"); helpKind = ""; return h.join(""); }
     if (chat) h.push(isDc(b) ? dcSettings(b, i) : chatSettings(b, i));
     else if (/^tb/.test(b.type)) h.push(tbSettings(b, i));
     else if (/^ig/.test(b.type)) {
@@ -5594,9 +5613,9 @@
     h.push(field(P + ".noHeader", "Title bar at the top", { type: "check", inv: true, re: true }));
     if (!b.noHeader) h.push('<div class="fb-grid"><div>' + field(P + ".headBtns", "Buttons in the title bar", { ph: "_ X" }) + "</div><div>" +
       field(P + ".title", "Title", { ph: b.look ? l.title : "The subject" }) + "</div></div>");
-    var from = char(b.from);
+    var from = char(b.from), af = accField(P + ".fromAcc", from, "gm");
     h.push('<div class="fb-grid"><div>' + field(P + ".from", "From", { type: "select", re: true, options: [["", "Type it in"]].concat(S.cast.filter(isProfile).map(function (c) { return [c.id, nameOf(c)]; })) }) + "</div>" +
-      (isProfile(from) ? (accField(P + ".fromAcc", from, "gm") ? "<div>" + accField(P + ".fromAcc", from, "gm") + "</div>" : "") : "<div>" + field(P + ".fromText", "Their email address", { ph: "yuna@example.com" }) + "</div>") + "</div>");
+      (isProfile(from) ? (af ? "<div>" + af + "</div>" : "") : "<div>" + field(P + ".fromText", "Their email address", { ph: "yuna@example.com" }) + "</div>") + "</div>");
     h.push(field(P + ".subject", "Subject", { ph: "Sunday dinner" }));
     h.push('<div class="fb-grid"><div>' + field(P + ".to", "To", { ph: "shane@example.com" }) + "</div><div>" + field(P + ".cc", "Cc", { ph: "ilya@example.com" }) + "</div></div>");
     h.push('<p class="tut-lab"><b>Attachments</b>' + help(P + ".atts") + "</p>");
@@ -5686,6 +5705,109 @@
     return b;
   };
 
+  // ---------- Gmail: a thread, with a subject line, one or more emails and the Reply buttons ----------
+
+  function newGm(b) { b.subject = ""; b.gmLabel = "Inbox"; b.noTitle = false; b.gms = []; b.noFooter = false; b.noReplyAll = false; b.width = ""; b.scroll = ""; }
+  function newGmEmail(from) { return { from: from || "", name: "", acc: "", addr: "", date: "", to: "", body: "" }; }
+  function gmName(c, e) { return t(e.name) || (isProfile(c) ? appBit(c, "gm", "name") || nameOf(c) : nameOf(c)); }
+  // the words of an email: an empty line between paragraphs, **bold** and *italics*
+  function gmText(s) {
+    return t(s).split(/\n\s*\n/).map(function (p) {
+      return "<p>" + fmt(t(p)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/\s*\n\s*/g, "<br>") + "</p>";
+    });
+  }
+  function gmTextBack(nodes) {
+    return nodes.map(function (n) {
+      if (is(n, "b") && !n.attributes.length) return "**" + textBack(inl(n)) + "**";
+      if (is(n, "i") && !n.attributes.length) return "*" + textBack(inl(n)) + "*";
+      return n.nodeType === 3 ? n.nodeValue : textBack([n]);
+    }).join("").replace(/^\s+|\s+$/g, "");
+  }
+  function gmHTML(b) {
+    var L = ['<div class="' + containerClass(b, "gm") + '">'];
+    if (!b.noTitle) L.push('<table><tbody><tr><td class="gm-title">' + esc(t(b.subject)) + (t(b.gmLabel) ? ' <span class="gm-label">' + esc(t(b.gmLabel)) + "</span>" : "") +
+      '</td><td class="gm-star"><span class="ic ic-star">&#9734;</span></td></tr></tbody></table>');
+    b.gms.forEach(function (e) {
+      var c = char(e.from); if (!c) return;
+      var a = accOf(c, e.acc, "gm");
+      var addr = isProfile(c) ? '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a ? t(a.handle) : t(c.prof.email)) + "</span></span>" : esc(t(e.addr));
+      L.push('<div class="gm-msg"><table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + circle("gm-pfp", c, a) + "</td>" +
+        '<td class="gm-from">' + esc(gmName(c, e)) + (addr ? ' <span class="gm-address">&lt;' + addr + "&gt;</span>" : "") + "</td>" +
+        '<td class="gm-date">' + esc(t(e.date)) + "</td></tr>" +
+        '<tr><td class="gm-to">' + esc(t(e.to)) + ' <span class="ic ic-dropdown">&#9662;</span></td><td class="gm-btns"><span class="ic ic-reply">&#8617;</span><span class="ic ic-more">&#8943;</span></td></tr></tbody></table>' +
+        (t(e.body) ? '<div class="gm-body">' + gmText(e.body).join("") + "</div>" : "") + "</div>");
+    });
+    if (!b.noFooter) L.push('<div class="gm-footer"><table class="gm-actions"><tbody><tr><td><span class="ic ic-reply">&#8617;</span> Reply</td>' +
+      (b.noReplyAll ? "" : '<td><span class="ic ic-reply-all">&#8617;&#8617;</span> Reply all</td>') + '<td><span class="ic ic-forward">&#8618;</span> Forward</td></tr></tbody></table></div>');
+    L.push("</div>");
+    return L.join("\n");
+  }
+  function gmSettings(b, i) {
+    var P = "blocks." + i, h = [];
+    h.push('<div class="fb-grid"><div>' + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div><div>" +
+      field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
+      field(P + ".scroll", "Long threads", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>");
+    h.push(field(P + ".noTitle", "Subject line at the top", { type: "check", inv: true, re: true }));
+    if (!b.noTitle) h.push('<div class="fb-grid"><div>' + field(P + ".subject", "Subject", { ph: "Sunday dinner" }) + "</div><div>" + field(P + ".gmLabel", "Label after it", { ph: "Inbox" }) + "</div></div>");
+    h.push('<ol class="fb-msgs">');
+    b.gms.forEach(function (e, k) {
+      var E = P + ".gms." + k, c = char(e.from), af = accField(E + ".acc", c, "gm");
+      h.push('<li class="fb-msg"><div class="fb-grid"><div>' + field(E + ".from", "From", { type: "select", re: true, options: [["", "Pick someone"]].concat(castOptions()) }) + "</div>" +
+        (af ? "<div>" + af + "</div>" : "") +
+        "<div>" + field(E + ".name", "Name shown", { ph: c ? gmName(c, { name: "" }) : "" }) + "</div>" +
+        (c && !isProfile(c) ? "<div>" + field(E + ".addr", "Email address", { ph: "shane@example.com" }) + "</div>" : "") +
+        "<div>" + field(E + ".date", "Date", { ph: "Jan 25, 5:38 AM" }) + "</div><div>" + field(E + ".to", "To line", { ph: "to me, Ilya" }) + "</div></div>" +
+        field(E + ".body", "The email", { type: "area", rows: 4, ph: "Hi both,\n\nDinner is at 6 on Sunday." }) +
+        "<p>" + btn("gm-up:" + i + ":" + k, "&uarr;", "Move up") + btn("gm-down:" + i + ":" + k, "&darr;", "Move down") + btn("gm-del:" + i + ":" + k, "&times;", "Delete this email") + "</p></li>");
+    });
+    h.push("</ol><p>" + btn("gm-add:" + i, b.gms.length ? "+ Add a reply" : "+ Add an email") + "</p>");
+    h.push(field(P + ".noFooter", "Reply buttons at the bottom", { type: "check", inv: true, re: true }));
+    if (!b.noFooter) h.push(field(P + ".noReplyAll", "Reply all button", { type: "check", inv: true }));
+    return h.join("");
+  }
+  // a Gmail thread, in just the order the builder writes it
+  READERS.gm = function (els) {
+    var el = els[0], b = newBlock("gm"); if (els.length !== 1) no();
+    settings(b, el, "gm");
+    var ks = kids(el), cell = function (tr) { return kids(tr).map(function (x) { return is(x, "td") ? x : no(); }); };
+    var rows = function (tb) { var tk = kids(tb); if (tk.length !== 1 || !is(tk[0], "tbody")) no(); return kids(tk[0]).map(function (x) { return is(x, "tr") ? cell(x) : no(); }); };
+    if (is(ks[0], "table")) {
+      var r = rows(ks.shift()); if (r.length !== 1 || r[0].length !== 2 || !is(r[0][0], "td.gm-title") || !is(r[0][1], "td.gm-star") || r[0][1].textContent.trim() !== "☆") no();
+      var tk = inl(r[0][0]);
+      if (is(tk[tk.length - 1], "span.gm-label")) b.gmLabel = tk.pop().textContent; else b.gmLabel = "";
+      b.subject = tk.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
+    } else b.noTitle = true;
+    while (is(ks[0], "div.gm-msg")) {
+      var mk = kids(ks.shift()), e = newGmEmail();
+      if (!is(mk[0], "table")) no();
+      var rr = rows(mk[0]); if (rr.length !== 2 || rr[0].length !== 3 || rr[1].length !== 2) no();
+      var pc = kids(rr[0][0]); if (!is(rr[0][0], "td.gm-pfp-cell") || pc.length !== 1 || !is(pc[0], "span.gm-pfp")) no();
+      var fk = inl(rr[0][1]), ad = is(fk[fk.length - 1], "span.gm-address") ? fk.pop() : null, sl = slugIn(pc[0]), c;
+      var name = fk.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
+      if (sl) {
+        c = personBySlug(sl);
+        var acc = pc[0].querySelector("[class*=acc-]"); e.acc = acc ? acc.className.match(/(?:^|\s)acc-([a-z0-9-]+)/)[1] : "";
+        var em = ad && ad.querySelector("span.email"); if (!em) no();
+        var hd = em.querySelector(":scope > span.hide"), addr = hd ? hd.textContent : "";
+        if (e.acc && !accOf(c, e.acc, "gm")) c.prof.accounts.push({ acc: e.acc, app: "gm", pic: "", name: "", handle: addr, sq: false });
+        else if (!e.acc && c.unknown && !t(c.prof.email)) { c.prof.email = addr; c.orig = JSON.stringify(profileData(c)); }
+      } else {
+        c = personByName(name, false); looks(c, pc[0]);
+        if (ad) e.addr = ad.textContent.replace(/^</, "").replace(/>$/, "");
+      }
+      e.from = c.id; if (name !== gmName(c, { name: "" })) e.name = name;
+      if (!is(rr[0][2], "td.gm-date") || !is(rr[1][0], "td.gm-to") || !is(rr[1][1], "td.gm-btns")) no();
+      e.date = rr[0][2].textContent.trim();
+      var tk2 = inl(rr[1][0]); if (!is(tk2[tk2.length - 1], "span.ic.ic-dropdown")) no(); tk2.pop();
+      e.to = tk2.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
+      if (mk[1]) { if (!is(mk[1], "div.gm-body") || mk.length > 2) no(); e.body = kids(mk[1]).map(function (p) { return is(p, "p") && !p.attributes.length ? gmTextBack(inl(p)) : no(); }).join("\n\n"); }
+      b.gms.push(e);
+    }
+    if (is(ks[0], "div.gm-footer")) { ks.shift(); b.noReplyAll = !el.querySelector(".gm-footer .ic-reply-all"); } else b.noFooter = true;
+    if (ks.length) no();
+    return b;
+  };
+
   function blockHTML(b) { return b.type === "raw" ? t(b.html) : b.type === "text" ? storyHTML(b.html, b.bare) : onePerLine(appHTML(b)); }
   function appHTML(b) {
     var pov = char(b.pov);
@@ -5703,6 +5825,7 @@
     if (b.type === "igdm") return igdmHTML(b);
     if (isDc(b)) return dcHTML(b);
     if (b.type === "mail") return mailHTML(b);
+    if (b.type === "gm") return gmHTML(b);
     return "";
   }
   // which app a piece of HTML is from, by the Megaskin's classes
@@ -5719,6 +5842,7 @@
     if (is(el, ".mob.ig, .ig-feed")) return "ig";
     if (is(el, ".mob.tb, .tb-feed")) return "tb";
     if (is(el, ".mob.mail")) return "mail";
+    if (is(el, ".mob.gm")) return "gm";
     return "";
   }
   function rawBlock(html) { var b = newBlock("raw"); b.html = html.trim(); return b; }
@@ -6191,6 +6315,10 @@
       case "blk-fold": S.blocks[n[0]].fold = !S.blocks[n[0]].fold; break;
       case "mail-att-add": b.atts.push({ name: "", kind: "" }); break;
       case "mail-att-del": b.atts.splice(n[1], 1); break;
+      case "gm-add": b.gms.push(newGmEmail(b.gms.length ? b.gms[b.gms.length - 1].from : S.cast[0] ? S.cast[0].id : "")); break;
+      case "gm-del": b.gms.splice(n[1], 1); break;
+      case "gm-up": move(b.gms, n[1], -1); break;
+      case "gm-down": move(b.gms, n[1], 1); break;
       case "blk-up": move(S.blocks, n[0], -1); break;
       case "blk-down": move(S.blocks, n[0], 1); break;
       case "blk-del": if (!confirm("Delete this chat?")) return; S.blocks.splice(n[0], 1); break;
