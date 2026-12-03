@@ -431,7 +431,7 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Tumblr old-style post: a reblog chain",
+    label: "Old style Tumblr post: a reblog chain",
     cast: [{name: "Shane", profile: "shane"}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
     chat: {type: "tbold"},
     msgs: [
