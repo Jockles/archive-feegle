@@ -317,7 +317,8 @@
 /* before 2014 the button on the right was a refresh arrow: give the icon ic-refresh */
 #workskin .ig-feed.igc12 .header .icon.ic-refresh { background-image: url(https://images.squidge.org/images/2026/12/02/ig12-refresh-white.png); }
 
-#workskin .ig-feed.igc12 .ig { margin-bottom: 0.9em; }
+#workskin .ig-feed.igc12 .ig,
+#workskin .ig-feed.igc12 .ig:last-child { margin-bottom: 0.9em; }
 
 /* the dark row of buttons along the bottom: home, explore (or search, from 2015), the blue camera, news and your profile. It goes after the app-screen, so it stays put.
    <p class="nav"><span class="tab on"><span class="ic ic-home">&#8962;</span><span class="hide"> Home</span></span> ... </p> */
@@ -350,6 +351,7 @@
 
 /* ---- a post ---- */
 #workskin .ig.igc12 .top { padding: 0.55em 5em 0.55em 0.6em; border-bottom: 0; }
+#workskin .ig.igc12 .top:has(> .menu) { padding-right: 5em; }
 
 #workskin .ig.igc12 .top:has(> .avatar) { min-height: 34px; padding-left: 50px; }
 

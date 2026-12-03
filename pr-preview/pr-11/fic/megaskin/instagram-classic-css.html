@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=378fdc2b" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=d2a9c111" id="creator-style">
 </head>
 <body>
 <header>
@@ -188,7 +188,8 @@
 
 <h4 id="s15-1-5">15.1.5 The 2012-16 Bottom Row</h4>
 
-<pre><code>#workskin .ig-feed.igc12 .ig { margin-bottom: 0.9em; }
+<pre><code>#workskin .ig-feed.igc12 .ig,
+#workskin .ig-feed.igc12 .ig:last-child { margin-bottom: 0.9em; }
 
 #workskin .ig-feed.igc12 .nav {
   display: flex;
@@ -244,6 +245,8 @@
 <h4 id="s15-1-6">15.1.6 The 2012-16 Name Line</h4>
 
 <pre><code>#workskin .ig.igc12 .top { padding: 0.55em 5em 0.55em 0.6em; border-bottom: 0; }
+
+#workskin .ig.igc12 .top:has(&gt; .menu) { padding-right: 5em; }
 
 #workskin .ig.igc12 .top:has(&gt; .avatar) { min-height: 34px; padding-left: 50px; }
 
