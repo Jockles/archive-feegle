@@ -526,19 +526,20 @@ window.FB_EXAMPLES = [
   {
     label: "Email: a long email",
     cast: [],
-    chat: { type: "mailre", earlier: [{ date: "02-03, 11:40", who: "Shane Hollander", text: "Nam quis nulla. Integer malesuada. In in enim a arcu imperdiet malesuada. Sed vel lectus. Donec odio urna, tempus molestie, porttitor ut, iaculis quis, sem. Phasellus rhoncus. Aenean id metus id velit ullamcorper pulvinar. Vestibulum fermentum tortor id mi. Pellentesque ipsum. Nulla non arcu lacinia neque faucibus fringilla.\n\nCurabitur sagittis hendrerit ante. Aliquam erat volutpat. Vivamus ac leo pretium faucibus. Fusce consectetuer risus a nunc. Aliquam ornare wisi eu metus. Integer pellentesque quam vel velit. Duis pulvinar. Morbi gravida libero nec velit. Morbi scelerisque luctus velit. Etiam dui sem, fermentum vitae, sagittis id, malesuada in, quam." }], headBtns: "_ X", fromText: "noreply@example.com", subject: "Terms and conditions",
-      body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus metus tortor, ultricies molestie mattis vel, sollicitudin et dui. Morbi pellentesque ipsum est, vel venenatis nisi ultrices nec. Praesent tincidunt metus purus, et ultricies magna vulputate tristique. Proin vel dolor semper metus molestie eleifend vel quis leo. Aliquam at ornare nisl. Duis egestas viverra eros, quis euismod libero varius vitae. Donec laoreet vulputate sapien at molestie. Phasellus congue commodo arcu a pulvinar. Fusce tincidunt sem ac nisl semper dignissim. Integer pulvinar tristique consequat. Mauris in mauris pretium, aliquet leo ac, pulvinar leo.\n\nMaecenas tempor, augue eget porta imperdiet, mi massa facilisis augue, sed consequat mauris nunc eu nibh. Mauris id lorem bibendum, euismod turpis nec, vulputate odio. Curabitur nec tellus sit amet nisl vehicula pellentesque sit amet id elit. Duis massa quam, fringilla eget nunc quis, cursus efficitur ligula. Duis convallis, nulla at vestibulum lobortis, orci justo suscipit mauris, at auctor purus metus vitae risus. Donec fringilla pellentesque nisl sed auctor. Nunc sit amet magna risus. Etiam eleifend nisi erat, in venenatis odio cursus ac. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.\n\nMauris auctor justo vel tortor interdum fermentum et ac lacus. Etiam tempus diam malesuada sapien venenatis, sit amet viverra justo porttitor. Donec posuere eleifend ipsum et efficitur. Nullam vel elementum dolor. Quisque ac nisl ullamcorper, hendrerit ligula quis, iaculis risus. Praesent fringilla lacinia ante, nec tristique ipsum interdum non. Phasellus blandit eu quam vel rhoncus.\n\nUt rutrum nisi id erat faucibus, sed interdum nunc tempor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nunc commodo interdum sapien id ultricies. Duis mi erat, posuere sit amet ultricies sit amet, vehicula id dolor. Cras ut nibh vitae sem hendrerit egestas a at quam. Nullam pretium mattis odio, at pretium orci commodo sit amet. Nunc tempus, erat a convallis porttitor, nisi velit malesuada eros, eget tempor est sem et purus. Duis at scelerisque eros. Morbi malesuada ex vitae nisl feugiat, et egestas mauris tristique. Duis arcu ipsum, suscipit ac mi a, aliquet tempus magna. Phasellus in commodo nulla. Vivamus bibendum risus semper commodo consequat. Suspendisse aliquet sit amet diam et sollicitudin. Nunc ultricies vulputate mi eget ullamcorper.\n\nSuspendisse suscipit malesuada sodales. Vestibulum eros mi, sodales vitae nulla eleifend, imperdiet mattis magna. Nulla facilisis sodales ex, sit amet dapibus urna aliquam et. Quisque vehicula pretium sem in laoreet. Morbi vitae sem eros. Cras quis mauris viverra, commodo massa sed, feugiat dolor. Maecenas in molestie arcu. Pellentesque malesuada felis nec dui rutrum, non finibus lacus ornare. Vivamus et lacus sed felis mollis tincidunt.", btns: "Reply\nForward\nDelete" },
+    chat: { type: "mailre", headBtns: "_ X", subject: "Terms and conditions", btns: "Reply\nForward\nDelete", mails: [
+      { fromText: "Shane Hollander", date: "02-03, 11:40", body: "Nam quis nulla. Integer malesuada. In in enim a arcu imperdiet malesuada. Sed vel lectus. Donec odio urna, tempus molestie, porttitor ut, iaculis quis, sem. Phasellus rhoncus. Aenean id metus id velit ullamcorper pulvinar. Vestibulum fermentum tortor id mi. Pellentesque ipsum. Nulla non arcu lacinia neque faucibus fringilla.\n\nCurabitur sagittis hendrerit ante. Aliquam erat volutpat. Vivamus ac leo pretium faucibus. Fusce consectetuer risus a nunc. Aliquam ornare wisi eu metus. Integer pellentesque quam vel velit. Duis pulvinar. Morbi gravida libero nec velit. Morbi scelerisque luctus velit. Etiam dui sem, fermentum vitae, sagittis id, malesuada in, quam." },
+      { fromText: "noreply@example.com", body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus metus tortor, ultricies molestie mattis vel, sollicitudin et dui. Morbi pellentesque ipsum est, vel venenatis nisi ultrices nec. Praesent tincidunt metus purus, et ultricies magna vulputate tristique. Proin vel dolor semper metus molestie eleifend vel quis leo. Aliquam at ornare nisl. Duis egestas viverra eros, quis euismod libero varius vitae. Donec laoreet vulputate sapien at molestie. Phasellus congue commodo arcu a pulvinar. Fusce tincidunt sem ac nisl semper dignissim. Integer pulvinar tristique consequat. Mauris in mauris pretium, aliquet leo ac, pulvinar leo.\n\nMaecenas tempor, augue eget porta imperdiet, mi massa facilisis augue, sed consequat mauris nunc eu nibh. Mauris id lorem bibendum, euismod turpis nec, vulputate odio. Curabitur nec tellus sit amet nisl vehicula pellentesque sit amet id elit. Duis massa quam, fringilla eget nunc quis, cursus efficitur ligula. Duis convallis, nulla at vestibulum lobortis, orci justo suscipit mauris, at auctor purus metus vitae risus. Donec fringilla pellentesque nisl sed auctor. Nunc sit amet magna risus. Etiam eleifend nisi erat, in venenatis odio cursus ac. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.\n\nMauris auctor justo vel tortor interdum fermentum et ac lacus. Etiam tempus diam malesuada sapien venenatis, sit amet viverra justo porttitor. Donec posuere eleifend ipsum et efficitur. Nullam vel elementum dolor. Quisque ac nisl ullamcorper, hendrerit ligula quis, iaculis risus. Praesent fringilla lacinia ante, nec tristique ipsum interdum non. Phasellus blandit eu quam vel rhoncus.\n\nUt rutrum nisi id erat faucibus, sed interdum nunc tempor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nunc commodo interdum sapien id ultricies. Duis mi erat, posuere sit amet ultricies sit amet, vehicula id dolor. Cras ut nibh vitae sem hendrerit egestas a at quam. Nullam pretium mattis odio, at pretium orci commodo sit amet. Nunc tempus, erat a convallis porttitor, nisi velit malesuada eros, eget tempor est sem et purus. Duis at scelerisque eros. Morbi malesuada ex vitae nisl feugiat, et egestas mauris tristique. Duis arcu ipsum, suscipit ac mi a, aliquet tempus magna. Phasellus in commodo nulla. Vivamus bibendum risus semper commodo consequat. Suspendisse aliquet sit amet diam et sollicitudin. Nunc ultricies vulputate mi eget ullamcorper.\n\nSuspendisse suscipit malesuada sodales. Vestibulum eros mi, sodales vitae nulla eleifend, imperdiet mattis magna. Nulla facilisis sodales ex, sit amet dapibus urna aliquam et. Quisque vehicula pretium sem in laoreet. Morbi vitae sem eros. Cras quis mauris viverra, commodo massa sed, feugiat dolor. Maecenas in molestie arcu. Pellentesque malesuada felis nec dui rutrum, non finibus lacus ornare. Vivamus et lacus sed felis mollis tincidunt." }] },
     msgs: []
   },
   {
     label: "Email: a plain email",
     cast: [{ name: "Yuna", profile: "yuna" }],
-    chat: { type: "mailre", headBtns: "_ X", title: "Charity gala - forms to sign", from: "Yuna", fromAcc: "work", subject: "Re: Charity gala - forms to sign", to: "shane@example.com", cc: "ilya@example.com",
-      atts: [{ name: "gala-forms.doc (9 KB)", kind: "doc" }, { name: "headshot.gif (70 KB)", kind: "img" }, { name: "last-year.zip (5 MB)", kind: "" }],
-      earlier: [{ date: "23-01, 10:02", who: "Yuna Hollander", text: "Shane, the gala forms are coming tomorrow. Sign all of them." },
-        { date: "24-01, 18:02", who: "Shane Hollander", text: "Do I really have to sign them all again? I signed them last year.", atts: [{ name: "signed-last-year.jpg (64 KB)", kind: "img" }] }],
-      body: "Hi Shane,\n\nYes. Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.",
-      sig: "Yuna Hollander\nHollander Hockey Management", btns: "Reply\nForward\nDelete" },
+    chat: { type: "mailre", headBtns: "_ X", title: "Charity gala - forms to sign", subject: "Re: Charity gala - forms to sign", sig: "Yuna Hollander\nHollander Hockey Management", btns: "Reply\nForward\nDelete", mails: [
+      { fromText: "Yuna Hollander", date: "23-01, 10:02", body: "Shane, the gala forms are coming tomorrow. Sign all of them." },
+      { fromText: "Shane Hollander", date: "24-01, 18:02", body: "Do I really have to sign them all again? I signed them last year.", atts: [{ name: "signed-last-year.jpg (64 KB)", kind: "img" }] },
+      { from: "Yuna", fromAcc: "work", to: "shane@example.com", cc: "ilya@example.com",
+        atts: [{ name: "gala-forms.doc (9 KB)", kind: "doc" }, { name: "headshot.gif (70 KB)", kind: "img" }, { name: "last-year.zip (5 MB)", kind: "" }],
+        body: "Hi Shane,\n\nYes. Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane." }] },
     msgs: []
   },
   {
@@ -557,31 +558,34 @@ window.FB_EXAMPLES = [
   {
     label: "Email: Hotmail",
     cast: [],
-    chat: { type: "mailre", look: "hm07", headBtns: "Inbox \u00b7 Contacts \u00b7 Calendar", title: "Windows Live Hotmail", fromText: "yuna.hollander@hotmail.com", subject: "Re: Sunday dinner", to: "shane@example.com", cc: "ilya@example.com",
-      atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
-      earlier: [{ date: "23-01, 08:00", who: "Yuna Hollander", text: "Dinner on Sunday at six." },
-        { date: "24-01, 20:15", who: "Shane Hollander", text: "Are we still on for Sunday? Ilya wants to know if he should bring anything." }],
-      body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue.", sig: "Mom", btns: "Reply\nReply all\nForward" },
+    chat: { type: "mailre", look: "hm07", headBtns: "Inbox \u00b7 Contacts \u00b7 Calendar", title: "Windows Live Hotmail", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
+      { fromText: "Yuna Hollander", date: "23-01, 08:00", body: "Dinner on Sunday at six." },
+      { fromText: "Shane Hollander", date: "24-01, 20:15", body: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
+      { fromText: "yuna.hollander@hotmail.com", to: "shane@example.com", cc: "ilya@example.com",
+        atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
+        body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
     msgs: []
   },
   {
     label: "Email: Yahoo Mail",
     cast: [],
-    chat: { type: "mailre", look: "ym19", headBtns: "\u2606 \u22ef", title: "Inbox", fromText: "yunahollander@yahoo.com", subject: "Re: Sunday dinner", to: "shane@example.com", cc: "ilya@example.com",
-      atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
-      earlier: [{ date: "23-01, 08:00", who: "Yuna Hollander", text: "Dinner on Sunday at six." },
-        { date: "24-01, 20:15", who: "Shane Hollander", text: "Are we still on for Sunday? Ilya wants to know if he should bring anything." }],
-      body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue.", sig: "Mom", btns: "Reply\nReply all\nForward" },
+    chat: { type: "mailre", look: "ym19", headBtns: "\u2606 \u22ef", title: "Inbox", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
+      { fromText: "Yuna Hollander", date: "23-01, 08:00", body: "Dinner on Sunday at six." },
+      { fromText: "Shane Hollander", date: "24-01, 20:15", body: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
+      { fromText: "yunahollander@yahoo.com", to: "shane@example.com", cc: "ilya@example.com",
+        atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
+        body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
     msgs: []
   },
   {
     label: "Email: Outlook",
     cast: [],
-    chat: { type: "mailre", look: "ol18", headBtns: "\u2606 \u22ef", title: "Inbox", fromText: "yuna.hollander@outlook.com", subject: "Re: Sunday dinner", to: "shane@example.com", cc: "ilya@example.com",
-      atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
-      earlier: [{ date: "23-01, 08:00", who: "Yuna Hollander", text: "Dinner on Sunday at six." },
-        { date: "24-01, 20:15", who: "Shane Hollander", text: "Are we still on for Sunday? Ilya wants to know if he should bring anything." }],
-      body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue.", sig: "Mom", btns: "Reply\nReply all\nForward" },
+    chat: { type: "mailre", look: "ol18", headBtns: "\u2606 \u22ef", title: "Inbox", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
+      { fromText: "Yuna Hollander", date: "23-01, 08:00", body: "Dinner on Sunday at six." },
+      { fromText: "Shane Hollander", date: "24-01, 20:15", body: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
+      { fromText: "yuna.hollander@outlook.com", to: "shane@example.com", cc: "ilya@example.com",
+        atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
+        body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
     msgs: []
   },
   {

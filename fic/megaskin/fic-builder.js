@@ -105,7 +105,7 @@
     // Discord: the kind of channel (# or a locked #, or @ for a DM), its description, and who's typing at the bottom
     if (type === "dc" || type === "dcdm") { b.chan = type === "dc" ? "hashtag" : "dm"; b.sub = ""; b.typers = []; }
     if (type === "mail" || type === "mailre") newMail(b);
-    if (type === "mailre") b.earlier = [newEarlier()];
+    if (type === "mailre") b.mails = [newMailItem(), newMailItem()];
     if (type === "gm") newGm(b);
     return b;
   }
@@ -138,7 +138,7 @@
     if (chat.faces) b.faces = chat.faces.map(function (n) { return ids[n]; });
     if (chat.typers) b.typers = chat.typers.map(function (n) { return ids[n]; });
     if (chat.dmWith) b.dmWith = ids[chat.dmWith];
-    if (chat.earlier) b.earlier = chat.earlier.map(function (e) { return Object.assign(newEarlier(), e); });
+    if (chat.mails) b.mails = chat.mails.map(function (e) { return Object.assign(newMailItem(), e, { from: ids[e.from] || "" }); });
     if (chat.gm1) b.gm1 = Object.assign(newGmEmail(), chat.gm1, { from: ids[chat.gm1.from] || "" });
     if (chat.gms) b.gms = chat.gms.map(function (e) { return Object.assign(newGmEmail(), e, { from: ids[e.from] || "" }); });
     if (chat.callWith) b.callWith = ids[chat.callWith] || chat.callWith;
@@ -178,7 +178,7 @@
   function starter() { loadExample(0); S.blocks.forEach(function (b) { if (b.type !== "text" && b.type !== "raw" && !b.theme) b.theme = "theme-dark"; }); }
   // a timeline saved before timelines always had the app screen becomes single tweets
   // work saved before: a timeline with no app screen is single tweets now, and the auto theme is gone (light)
-  function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; if (b.type === "igfeed" && b.igStories === undefined) b.igStories = true; if (b.type === "dc" && dcDmChan(b.chan)) b.type = "dcdm"; if (b.type === "tbone" && tbAllOld(b)) b.type = "tbold"; if (b.type === "mailre" && b.mm) mailFromStack(b); if (b.type === "mailre" && !b.earlier) { b.type = "mail"; b.reply = true; } if (isMail(b) && !b.gm1) mailGm(b); }
+  function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; if (b.type === "igfeed" && b.igStories === undefined) b.igStories = true; if (b.type === "dc" && dcDmChan(b.chan)) b.type = "dcdm"; if (b.type === "tbone" && tbAllOld(b)) b.type = "tbold"; if (b.type === "mailre" && b.mm) mailFromStack(b); if (b.type === "mailre" && b.earlier) mailFromQuotes(b); if (b.type === "mailre" && !b.mails) { b.type = "mail"; b.reply = true; } if (isMail(b) && !b.gm1) mailGm(b); }
   // Tumblr: every post in it is old style (each reblog in a box, inside the one after it)
   function tbAllOld(b) { return b.msgs.length > 0 && b.msgs.every(function (m) { return m.oldStyle; }); }
   // old style: the notes either add up the replies, reblogs and likes, or are just a total typed in
@@ -2323,14 +2323,18 @@
     "blocks.N.gms.N.atts.N.name": "The file name, like 'seating-plan.doc'.",
     "blocks.N.gms.N.atts.N.kind": "The icon beside it: a paperclip, a document or a picture.",
     "blocks.N.look": "Which years the look is from, for Hotmail, Yahoo Mail and Outlook. A new theme starts on its newest look.",
-    "blocks.N.earlier": "The emails before the newest one, oldest first. Each shows inside the newest email, above its words, starting with '(when), (who) wrote:'.",
-    "blocks.N.earlier.N.date": "When they wrote it, like '05-11, 09:14'.",
-    "blocks.N.earlier.N.who": "Who wrote it, like 'Yuna Hollander'.",
-    "blocks.N.earlier.N.text": "What they wrote. Leave an empty line between paragraphs.",
-    "blocks.N.earlier.N.atts": "Files attached to this earlier email, at the bottom of its quote. Type the file name just as it shows, and pick its icon.",
-    "blocks.N.earlier.N.atts.N.name": "The file name, like 'seating-plan.doc (9 KB)'.",
-    "blocks.N.earlier.N.atts.N.kind": "The icon beside it: a paperclip, a document or a picture.",
-    "blocks.N.earlier.N.colour": "With the Gmail theme, the colour of the circle with their initials.",
+    "blocks.N.mails": "The emails in order, oldest first, so the newest is the last one. Every email but the newest shows inside it, above its words, starting with '(when), (who) wrote:'. The newest one's From, To and Cc go at the top.",
+    "blocks.N.mails.N.from": "Who sent this email. Leave it on 'Type it in' and type any name or address, for anyone, even someone who isn't in the story. Or pick a profile to use the email address in it (with the Gmail theme, anyone from the cast, for their picture).",
+    "blocks.N.mails.N.fromAcc": "One of their extra email addresses (an extra account on the Email app in their profile), or their main one.",
+    "blocks.N.mails.N.fromText": "Who sent it, just as it shows. On the newest email this is the From line at the top, so an email address fits. On an earlier one it starts its quote, so a name fits, like 'Yuna Hollander'.",
+    "blocks.N.mails.N.date": "When it was sent, like '05-11, 09:14'. An earlier email's date starts its quote. The newest email's date only shows with the Gmail theme.",
+    "blocks.N.mails.N.to": "Who it went to, just as it should show. Only the newest email's To shows (at the top), except with the Gmail theme, where every email has one.",
+    "blocks.N.mails.N.cc": "Anyone copied in. Only the newest email's Cc shows. Leave it empty for no Cc.",
+    "blocks.N.mails.N.body": "The email itself. Leave an empty line between paragraphs.",
+    "blocks.N.mails.N.atts": "Files attached to this email. On an earlier email they go at the bottom of its quote. Type the file name just as it shows, and pick its icon.",
+    "blocks.N.mails.N.atts.N.name": "The file name, like 'seating-plan.doc (9 KB)'.",
+    "blocks.N.mails.N.atts.N.kind": "The icon beside it: a paperclip, a document or a picture.",
+    "blocks.N.mails.N.colour": "With the Gmail theme, the colour of the circle with their initials, for a typed-in sender.",
     "blocks.N.noBtns": "The bar of buttons at the bottom, like Reply and Forward.",
     "blocks.N.btns": "The buttons, typed in, one per line. Each look starts with its own.",
     "blocks.N.theme:gm": "A light or dark look.",
@@ -5594,8 +5598,20 @@
   function mailTheme(look) { return (look || "").slice(0, 2); }
   function mailThemeLook(th) { var g = MAIL_LOOKS.filter(function (x) { return x.looks[0][0].slice(0, 2) === th; })[0]; return g ? g.looks[g.looks.length - 1][0] : ""; }
   // a Gmail look: the subject line, one email and the reply buttons, like a Gmail thread
-  // an earlier email in an Email with replies, quoted above the newest one
+  // one email in an Email with replies: the last is the newest, and the others are quoted above its words
+  function newMailItem() { return { from: "", fromAcc: "", fromText: "", date: "", to: "", cc: "", body: "", atts: [], colour: "" }; }
   function newEarlier() { return { date: "", who: "", text: "", colour: "", atts: [] }; }
+  // the name that starts an earlier email's quote
+  function mailWho(e) { var c = char(e.from); return isProfile(c) ? nameOf(c) : t(e.fromText); }
+  // what the written box needs: the newest email, and the quotes above it
+  function mailNewest(b) { return b.mails[b.mails.length - 1] || newMailItem(); }
+  function mailQuotes(b) { return b.mails.slice(0, -1).map(function (e) { return { date: e.date, who: mailWho(e), text: e.body, atts: e.atts }; }); }
+  // an Email with replies saved with its earlier emails apart: one list again, oldest first
+  function mailFromQuotes(b) {
+    b.mails = b.earlier.map(function (q) { return Object.assign(newMailItem(), { fromText: q.who, date: q.date, body: q.text, atts: q.atts || [], colour: q.colour || "" }); })
+      .concat([Object.assign(newMailItem(), { from: b.from || "", fromAcc: b.fromAcc || "", fromText: b.fromText || "", to: b.to || "", cc: b.cc || "", body: b.body || "", atts: b.atts || [] })]);
+    delete b.earlier;
+  }
   // an Email with replies saved before the quotes: the last email is the newest, the others go above it
   function mailFromStack(b) {
     var mm = b.mm.slice(), e = mm.pop() || {};
@@ -5607,7 +5623,7 @@
   function mailGm(b) { b.gmLabel = "Inbox"; b.noTitle = false; b.noFooter = false; b.noReplyAll = false; b.gm1 = newGmEmail(""); }
   function gmView(b) {
     return { theme: b.theme, width: b.width, scroll: b.scroll, noTitle: b.noTitle, subject: b.subject, gmLabel: b.gmLabel, noFooter: b.noFooter, noReplyAll: b.noReplyAll,
-      gms: b.type === "mailre" ? b.earlier.map(function (e) { return { from: "", name: e.who, colour: e.colour, addr: "", date: e.date, to: "", body: e.text, atts: e.atts || [] }; }).concat([b.gm1]) : [b.gm1] };
+      gms: b.type === "mailre" ? b.mails.map(function (e) { var c = char(e.from); return { from: c ? e.from : "", acc: e.fromAcc, name: c ? "" : e.fromText, colour: e.colour, addr: "", date: e.date, to: e.to, body: e.body, atts: e.atts || [] }; }) : [b.gm1] };
   }
   var MAIL_WIDTHS = [["", "Phone width"], [MAIL_WINDOW, "Three quarter"], ["wide", "Full width"]];
   // looks with icons: these symbols in the title bar, and these buttons, get their icon
@@ -5704,10 +5720,10 @@
       var title = b.look ? t(b.title) : t(b.title) || t(b.subject);
       L.push('<p class="mail-header">' + (t(b.headBtns) ? "<span>" + mailHeadSpan(l, t(b.headBtns)) + '</span><span class="hide"> - </span>' : "") + esc(title) + "</p>");
     }
-    var from = mailFromLine(b), subject = t(b.subject) ? ['<p class="mail-field"><b>Subject:</b> ' + esc(t(b.subject)) + "</p>"] : [];
+    var nw = thread ? mailNewest(b) : b, from = mailFromLine(nw), subject = t(b.subject) ? ['<p class="mail-field"><b>Subject:</b> ' + esc(t(b.subject)) + "</p>"] : [];
     if (from) L.push(from);
     // with replies: the newest email, with the earlier emails as quotes above its words
-    L = L.concat(subject, mailTo(b), mailAtt(b), thread ? mailBody(b, false, b.earlier) : mailBody(b, b.reply));
+    L = L.concat(subject, mailTo(nw), mailAtt(nw), thread ? mailBody({ body: nw.body, sig: b.sig }, false, mailQuotes(b)) : mailBody(b, b.reply));
     var btns = b.noBtns ? [] : t(b.btns).split("\n").map(t).filter(Boolean);
     if (btns.length) L.push('<p class="mail-btns">' + btns.map(function (x) { return mailBtn(l, x); }).join('<span class="hide"> - </span>') + "</p>");
     L.push("</div>");
@@ -5728,7 +5744,7 @@
       if (!b.gm1.atts) b.gm1.atts = [];
       h.push(field(P + ".noTitle", "Subject line at the top", { type: "check", inv: true, re: true }));
       if (!b.noTitle) h.push('<div class="fb-grid"><div>' + field(P + ".subject", "Subject", { ph: "Sunday dinner" }) + "</div><div>" + field(P + ".gmLabel", "Label after it", { ph: "Inbox" }) + "</div></div>");
-      if (b.type === "mailre") h.push(earlierList(b, i, true) + '<h4 class="fb-h">The newest email</h4>' + gmEmailFields(P + ".gm1", b.gm1, "gm1-att-add:" + i, "gm1-att-del:" + i));
+      if (b.type === "mailre") h.push(mailList(b, i, true));
       else h.push(gmEmailFields(P + ".gm1", b.gm1, "gm1-att-add:" + i, "gm1-att-del:" + i));
       h.push(field(P + ".noFooter", "Reply buttons at the bottom", { type: "check", inv: true, re: true }));
       if (!b.noFooter) h.push(field(P + ".noReplyAll", "Reply all button", { type: "check", inv: true }));
@@ -5739,24 +5755,30 @@
     h.push(field(P + ".noHeader", "Title bar at the top", { type: "check", inv: true, re: true }));
     if (!b.noHeader) h.push('<div class="fb-grid"><div>' + field(P + ".headBtns", "Buttons in the title bar", { ph: "_ X" }) + "</div><div>" +
       field(P + ".title", "Title", { ph: b.look ? l.title : "The subject" }) + "</div></div>");
+    // with replies: the subject, then each email in order, then the signature and buttons
+    if (b.type === "mailre") {
+      h.push(field(P + ".subject", "Subject", { ph: "Re: Sunday dinner" }));
+      h.push(mailList(b, i, false));
+      h.push(field(P + ".sig", "Signature on the newest email (optional)", { type: "area", rows: 2, ph: "Yuna Hollander\nHollander Hockey Management" }));
+      h.push(field(P + ".noBtns", "Buttons at the bottom", { type: "check", inv: true, re: true }));
+      if (!b.noBtns) h.push(field(P + ".btns", "Buttons, one per line", { type: "area", rows: 3 }));
+      return h.join("");
+    }
     var from = char(b.from), af = accField(P + ".fromAcc", from, "gm");
     h.push('<div class="fb-grid"><div>' + field(P + ".from", "From", { type: "select", re: true, options: [["", "Type it in"]].concat(S.cast.filter(isProfile).map(function (c) { return [c.id, nameOf(c)]; })) }) + "</div>" +
       (isProfile(from) ? (af ? "<div>" + af + "</div>" : "") : "<div>" + field(P + ".fromText", "Their email address", { ph: "yuna@example.com" }) + "</div>") + "</div>");
-    var subj = field(P + ".subject", "Subject", { ph: b.type === "mailre" ? "Re: Sunday dinner" : "Sunday dinner" }),
-      to = '<div class="fb-grid"><div>' + field(P + ".to", "To", { ph: "shane@example.com" }) + "</div><div>" + field(P + ".cc", "Cc", { ph: "ilya@example.com" }) + "</div></div>";
-    if (b.type === "mailre") h.push('<h4 class="fb-h">The newest email</h4>');
-    h.push(subj + to);
+    h.push(field(P + ".subject", "Subject", { ph: "Sunday dinner" }));
+    h.push('<div class="fb-grid"><div>' + field(P + ".to", "To", { ph: "shane@example.com" }) + "</div><div>" + field(P + ".cc", "Cc", { ph: "ilya@example.com" }) + "</div></div>");
     h.push('<p class="tut-lab"><b>Attachments</b>' + help(P + ".atts") + "</p>");
     b.atts.forEach(function (x, k) {
       h.push('<div class="fb-row">' + field(P + ".atts." + k + ".name", "", { ph: "gala-forms.doc (9 KB)" }) +
         field(P + ".atts." + k + ".kind", "", { type: "select", options: [["", "Paperclip"], ["doc", "Document"], ["img", "Picture"]] }) + btn("mail-att-del:" + i + ":" + k, "&times;", "Remove") + "</div>");
     });
     h.push("<p>" + btn("mail-att-add:" + i, "+ Attachment") + "</p>");
-    if (b.type === "mailre") h.push(earlierList(b, i, false));
-    h.push(field(P + ".body", b.type === "mailre" ? "The newest email's words" : "The email", { type: "area", rows: 6, ph: "Hi Shane,\n\nPlease sign the forms before Friday." }));
+    h.push(field(P + ".body", "The email", { type: "area", rows: 6, ph: "Hi Shane,\n\nPlease sign the forms before Friday." }));
     h.push(field(P + ".sig", "Signature (optional)", { type: "area", rows: 2, ph: "Yuna Hollander\nHollander Hockey Management" }));
     // the old way of quoting, last in the body: only on emails brought in that have it
-    if (b.type !== "mailre" && b.reply) h.push(replyFields(P, b));
+    if (b.reply) h.push(replyFields(P, b));
     h.push(field(P + ".noBtns", "Buttons at the bottom", { type: "check", inv: true, re: true }));
     if (!b.noBtns) h.push(field(P + ".btns", "Buttons, one per line", { type: "area", rows: 3 }));
     return h.join("");
@@ -5773,19 +5795,24 @@
       else if (!x.fromAcc && c.unknown && !t(c.prof.email)) { c.prof.email = addr; c.orig = JSON.stringify(profileData(c)); }
     } else x.fromText = sp.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
   }
-  // the earlier emails in an Email with replies, oldest first (gm: the Gmail theme, where each has a circle colour)
-  function earlierList(b, i, gm) {
-    var h = ['<p class="tut-lab"><b>Earlier emails</b>' + help("blocks." + i + ".earlier") + '</p><ol class="fb-msgs">'];
-    b.earlier.forEach(function (e, k) {
-      var E = "blocks." + i + ".earlier." + k;
-      h.push('<li class="fb-msg"><div class="fb-grid"><div>' + field(E + ".date", "Date", { ph: gm ? "Jan 25, 5:38 AM" : "05-11, 09:14" }) + "</div><div>" +
-        field(E + ".who", "Who wrote it", { ph: "Yuna Hollander" }) + "</div>" +
-        (gm ? "<div>" + field(E + ".colour", "Circle colour", { type: "select", options: Object.keys(COLOURS).map(function (k) { return [k, COLOUR_NAMES[k]]; }) }) + "</div>" : "") + "</div>" +
-        field(E + ".text", "What they wrote", { type: "area", rows: 3, ph: "Dinner on Sunday at six." }) +
-        '<p class="tut-lab"><b>Attachments</b>' + help(E + ".atts") + "</p>" + attRows(E + ".atts", e.atts || (e.atts = []), "ea-att-add:" + i + ":" + k, "ea-att-del:" + i + ":" + k) +
-        "<p>" + btn("ea-up:" + i + ":" + k, "&uarr;", "Move up") + btn("ea-down:" + i + ":" + k, "&darr;", "Move down") + btn("ea-del:" + i + ":" + k, "&times;", "Delete this email") + "</p></li>");
+  // the emails in an Email with replies, oldest first, the newest last (gm: the Gmail theme, with anyone from the cast)
+  function mailList(b, i, gm) {
+    var h = ['<p class="tut-lab"><b>The emails, oldest first</b>' + help("blocks." + i + ".mails") + '</p><ol class="fb-msgs">'], last = b.mails.length - 1;
+    b.mails.forEach(function (e, k) {
+      var E = "blocks." + i + ".mails." + k, c = char(e.from), af = isProfile(c) ? accField(E + ".fromAcc", c, "gm") : "";
+      var opts = [["", "Type it in"]].concat(gm ? castOptions() : S.cast.filter(isProfile).map(function (x) { return [x.id, nameOf(x)]; }));
+      h.push('<li class="fb-msg">' + (k === last && last > 0 ? '<p class="hint">The newest email. The ones above it are quoted in it.</p>' : "") +
+        '<div class="fb-grid"><div>' + field(E + ".from", "From", { type: "select", re: true, options: opts }) + "</div>" + (af ? "<div>" + af + "</div>" : "") +
+        (c && (gm || isProfile(c)) ? "" : "<div>" + field(E + ".fromText", gm ? "Their name" : k === last ? "Their email address" : "Their name", { ph: k === last && !gm ? "yuna@example.com" : "Yuna Hollander" }) + "</div>") +
+        (gm && !c ? "<div>" + field(E + ".colour", "Circle colour", { type: "select", options: Object.keys(COLOURS).map(function (x) { return [x, COLOUR_NAMES[x]]; }) }) + "</div>" : "") +
+        "<div>" + field(E + ".date", "Date", { ph: gm ? "Jan 25, 5:38 AM" : "05-11, 09:14" }) + "</div>" +
+        (gm || k === last ? "<div>" + field(E + ".to", gm ? "To line" : "To", { ph: gm ? "to me, Ilya" : "shane@example.com" }) + "</div>" : "") +
+        (!gm && k === last ? "<div>" + field(E + ".cc", "Cc", { ph: "ilya@example.com" }) + "</div>" : "") + "</div>" +
+        field(E + ".body", "The email", { type: "area", rows: 4, ph: "Dinner on Sunday at six." }) +
+        '<p class="tut-lab"><b>Attachments</b>' + help(E + ".atts") + "</p>" + attRows(E + ".atts", e.atts || (e.atts = []), "ml-att-add:" + i + ":" + k, "ml-att-del:" + i + ":" + k) +
+        "<p>" + btn("ml-up:" + i + ":" + k, "&uarr;", "Move up") + btn("ml-down:" + i + ":" + k, "&darr;", "Move down") + btn("ml-del:" + i + ":" + k, "&times;", "Delete this email") + "</p></li>");
     });
-    h.push("</ol><p>" + btn("ea-add:" + i, "+ Add an earlier email") + "</p>");
+    h.push("</ol><p>" + btn("ml-add:" + i, "+ Add another email") + "</p>");
     return h.join("");
   }
   // an email window: only one in just the order the builder writes, with a look it knows
@@ -5849,7 +5876,7 @@
       });
       b.body = paras.join("\n\n");
     }
-    if (earlier.length) { b.type = "mailre"; b.earlier = earlier; }
+    if (earlier.length) { b.type = "mailre"; b.earlier = earlier; mailFromQuotes(b); ["from", "fromAcc", "fromText", "to", "cc", "body"].forEach(function (k) { b[k] = ""; }); b.atts = []; }
     if (is(ks[0], "p.mail-btns")) {
       var bt = [];
       inl(ks.shift()).forEach(function (n, k) { if (k % 2) { if (!is(n, "span.hide")) no(); } else if (is(n, "span") && !n.className) {
@@ -6518,12 +6545,12 @@
       case "mail-att-del": b.atts.splice(n[1], 1); break;
       case "gm-add": b.gms.push(newGmEmail("")); break;
       case "gm-del": b.gms.splice(n[1], 1); break;
-      case "ea-add": b.earlier.push(newEarlier()); break;
-      case "ea-del": b.earlier.splice(n[1], 1); break;
-      case "ea-up": move(b.earlier, n[1], -1); break;
-      case "ea-down": move(b.earlier, n[1], 1); break;
-      case "ea-att-add": b.earlier[n[1]].atts.push({ name: "", kind: "" }); break;
-      case "ea-att-del": b.earlier[n[1]].atts.splice(n[2], 1); break;
+      case "ml-add": b.mails.push(newMailItem()); break;
+      case "ml-del": b.mails.splice(n[1], 1); break;
+      case "ml-up": move(b.mails, n[1], -1); break;
+      case "ml-down": move(b.mails, n[1], 1); break;
+      case "ml-att-add": b.mails[n[1]].atts.push({ name: "", kind: "" }); break;
+      case "ml-att-del": b.mails[n[1]].atts.splice(n[2], 1); break;
       case "gm1-att-add": b.gm1.atts.push({ name: "", kind: "" }); break;
       case "gm1-att-del": b.gm1.atts.splice(n[1], 1); break;
       case "gm-att-add": b.gms[n[1]].atts.push({ name: "", kind: "" }); break;
@@ -6695,6 +6722,9 @@
       else if (from === "tbold") { m.oldStyle = !!m.keptOld; delete m.keptOld; }
     });
     if (to === "tbfeed") b.tbOld = tbAllOld(b) ? "old" : "";
+    // Email to Email with replies: the email becomes the newest one, and back again
+    if (to === "mailre" && !b.mails) b.mails = [newMailItem(), Object.assign(newMailItem(), { from: b.from, fromAcc: b.fromAcc, fromText: b.fromText, to: b.to, cc: b.cc, body: b.body, atts: b.atts })];
+    if (from === "mailre" && to === "mail" && b.mails && b.mails.length) { var nw = mailNewest(b); ["from", "fromAcc", "fromText", "to", "cc", "body"].forEach(function (k) { b[k] = nw[k]; }); b.atts = nw.atts; }
     b.type = to;
   }
   function askSwitch(i) {
