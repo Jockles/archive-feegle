@@ -174,7 +174,7 @@
     var n = 0; [m.replies, m.reblogs, m.likes].forEach(function (x) { var v = parseInt(String(t(x)).replace(/,/g, ""), 10); if (v > 0) n += v; });
     return String(n).replace(/\B(?=(\d{3})+$)/g, ",");
   }
-  function tbRunCls(el) { return el.className.replace(/ (old|side)\b/g, ""); }
+  function tbRunCls(el) { return el.className.replace(/ (old|side|buttons-top|date-top)\b/g, ""); }
   function tbIsOld(b, m) { return b.type === "tbold" || !!m.oldStyle; }
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -1365,7 +1365,7 @@
     if (nv === "0" && m.noStats) nv = ""; // no row: no "0 notes" either
     // a clickable like on an old-style post adds one to the notes too
     var nb = nv && old && m.tbLike && !m.noStats ? '<span class="off">' + esc(nv) + '</span><span class="on">' + esc(bumpCount(nv)) + "</span> notes" : esc(nv) + " " + plural(nv, "note", "notes");
-    if (nv || t(m.notesDate)) notes.push('<p class="tb-notes">' + (nv ? "<b>" + nb + "</b>" : "") + (nv && t(m.notesDate) ? " " : "") + esc(t(m.notesDate)) + "</p>");
+    if (nv || t(m.notesDate)) notes.push('<p class="tb-notes">' + (nv ? "<b>" + nb + "</b>" : "") + (nv && t(m.notesDate) ? " " : "") + (t(m.notesDate) && !m.bareDate ? '<span class="tb-date">' + esc(t(m.notesDate)) + "</span>" : esc(t(m.notesDate))) + "</p>");
     var st = [];
     // old style: the notes start the row, then reblog and like buttons with no numbers
     // a like readers can click: the heart fills in, and the number goes up by one
@@ -1387,7 +1387,7 @@
     L = L.map(function (l) { return l.replace(/·/g, "&middot;"); });
     // side: an old-style post with the picture outside the box, on the left
     // old: makes sure the skin shows the old look (left off if a hand-written post had none)
-    var post = "post" + (old && !m.noOldWord ? " old" : "") + (old && m.side ? " side" : "");
+    var post = "post" + (old && !m.noOldWord ? " old" : "") + (old && m.side ? " side" : "") + (old && m.btnsTop ? " buttons-top" : "") + (old && m.dateTop ? " date-top" : "");
     var open = b.type !== "tbfeed" ? '<div class="mob tb ' + post + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : '<div class="mob tb ' + post + themeCls(b) + '">';
     return [open].concat(L, ["</div>"]);
   }
@@ -1973,6 +1973,8 @@
     "blocks.N.msgs.N.label:tw": "A small grey line above the tweet, like 'Promoted', or 'Only people in @name's Twitter Circle can see this Tweet'.",
     "blocks.N.msgs.N.reposted:tw": "Turns the repost button green, as if the phone owner has reposted it.",
     "blocks.N.msgs.N.noRepost:tw": "Fades out the repost button, like on a Twitter Circle tweet, which can't be reposted.",
+    "blocks.N.msgs.N.btnsTop": "Very old Tumblr: the reblog and like buttons sit at the top right of the post, not the bottom.",
+    "blocks.N.msgs.N.dateTop": "Very old Tumblr: the date sits at the top right of the post.",
     "blocks.N.msgs.N.tbLike": "Readers can click the heart to like the post: it fills in red, and the likes (or on an old-style post, the notes) go up by one.",
     "blocks.N.msgs.N.likeClick:tw": "Readers can click the heart to like the tweet: it turns red and the number goes up by one.",
     "blocks.N.msgs.N.liked:tw": "Shows the heart already red, as if the phone owner has liked it. If readers can click it, a click un-likes it.",
@@ -2617,6 +2619,7 @@
         '<p class="fb-note" data-sum="' + P + '">' + esc(tbNotesSum(m)) + " " + plural(tbNotesSum(m), "note", "notes") + "</p>");
       h.push(field(P + ".via", "Where it came from", { ph: "via Tumblr for iPhone" }));
       if (!m.noStats) h.push('<div class="fb-row">' + field(P + ".tbLike", "Clickable like", { type: "check", re: true }) + (m.tbLike ? field(P + ".liked", "Already liked", { type: "check" }) : "") + "</div>");
+      h.push('<div class="fb-row">' + field(P + ".btnsTop", "Buttons at the top", { type: "check" }) + field(P + ".dateTop", "Date at the top", { type: "check" }) + "</div>");
     } else {
     if (!m.noStats) h.push('<div class="fb-grid"><div>' + field(P + ".replies", "Replies", { ph: "31" }) + field(P + ".noReplies", "No replies button", { type: "check" }) + "</div><div>" +
         field(P + ".reblogs", "Reblogs", { ph: "1,204" }) + "</div><div>" + field(P + ".likes", "Likes", { ph: "2,982" }) + "</div><div>" + field(P + ".noShare", "No share button", { type: "check" }) + "</div></div>");
@@ -5075,7 +5078,7 @@
   function tbPostBack(b, div) {
     var ks = kids(div), m = newMsg("", "");
     m.tbChain = []; m.asks = []; m.photos = []; m.tbLike = false; m.liked = false;
-    m.side = div.classList.contains("side"); m.oldStyle = div.classList.contains("old");
+    m.side = div.classList.contains("side"); m.btnsTop = div.classList.contains("buttons-top"); m.dateTop = div.classList.contains("date-top"); m.oldStyle = div.classList.contains("old");
     if (is(ks[0], "p.top")) {
       var x = {}, det = tbLineBack(ks.shift(), x);
       m.from = x.who; m.acc = x.acc; m.reblog = x.reblog; m.follow = x.follow; m.checks = x.checks; m.noMenu = x.noMenu;
@@ -5141,7 +5144,8 @@
       while (is(ks[0], "p.tb-via") || is(ks[0], "p.tb-notes")) {
         var f = ks.shift();
         if (f.classList.contains("tb-via")) { if (f.children.length) no(); m.via = f.textContent.trim(); }
-        else { var nb = f.querySelector(":scope > b"), noff = nb && nb.querySelector(":scope > span.off"); m.notes = noff ? noff.textContent : nb ? nb.textContent.replace(/ notes?$/, "") : ""; var nc = f.cloneNode(true); if (nc.querySelector("b")) nc.querySelector("b").remove(); m.notesDate = nc.textContent.trim(); }
+        else { var nb = f.querySelector(":scope > b"), noff = nb && nb.querySelector(":scope > span.off"); m.notes = noff ? noff.textContent : nb ? nb.textContent.replace(/ notes?$/, "") : ""; var nc = f.cloneNode(true); if (nc.querySelector("b")) nc.querySelector("b").remove(); m.notesDate = nc.textContent.trim();
+          var dt = f.querySelector(":scope > span.tb-date"); m.bareDate = !!m.notesDate && !dt; if (dt && dt.textContent.trim() !== m.notesDate) no(); }
       }
     }
     m.viaFirst = is(ks[0], "p.tb-via, p.tb-notes"); foot();
@@ -5174,7 +5178,7 @@
   READERS.tb = function (els) {
     var feed = els[0].classList.contains("tb-feed"), b = newBlock(feed ? "tbfeed" : "tbone");
     if (!feed) {
-      settings(b, els[0], "tb", function (c) { return c === "post" || c === "side" || c === "old"; });
+      settings(b, els[0], "tb", function (c) { return /^(post|side|old|buttons-top|date-top)$/.test(c); });
       els.forEach(function (el) { b.msgs.push(tbPostBack(b, el)); });
       if (tbAllOld(b)) b.type = "tbold";
       return b;
