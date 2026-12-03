@@ -533,7 +533,7 @@ window.FB_EXAMPLES = [
   {
     label: "Email: a plain email",
     cast: [{ name: "Yuna", profile: "yuna" }],
-    chat: { type: "mail", from: "Yuna", fromAcc: "work", headBtns: "_ X", subject: "Charity gala - forms to sign", to: "shane@example.com", cc: "ilya@example.com",
+    chat: { type: "mailre", from: "Yuna", fromAcc: "work", headBtns: "_ X", subject: "Charity gala - forms to sign", to: "shane@example.com", cc: "ilya@example.com",
       atts: [{ name: "gala-forms.doc (9 KB)", kind: "doc" }, { name: "headshot.gif (70 KB)", kind: "img" }, { name: "last-year.zip (5 MB)", kind: "" }],
       body: "Hi Shane,\n\nPlease sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.",
       sig: "Yuna Hollander\nHollander Hockey Management", btns: "Reply\nForward\nDelete",
@@ -557,7 +557,7 @@ window.FB_EXAMPLES = [
   {
     label: "Email: Hotmail",
     cast: [],
-    chat: { type: "mail", look: "hm07", headBtns: "Inbox \u00b7 Contacts \u00b7 Calendar", title: "Windows Live Hotmail", fromText: "yuna.hollander@hotmail.com", subject: "Sunday dinner", to: "shane@example.com", cc: "ilya@example.com",
+    chat: { type: "mailre", look: "hm07", headBtns: "Inbox \u00b7 Contacts \u00b7 Calendar", title: "Windows Live Hotmail", fromText: "yuna.hollander@hotmail.com", subject: "Sunday dinner", to: "shane@example.com", cc: "ilya@example.com",
       body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue.", sig: "Mom", btns: "Reply\nReply all\nForward",
       atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
       reply: true, replyWho: "Shane Hollander", replyDate: "24-01", replyText: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
@@ -566,7 +566,7 @@ window.FB_EXAMPLES = [
   {
     label: "Email: Yahoo Mail",
     cast: [],
-    chat: { type: "mail", look: "ym19", headBtns: "\u2606 \u22ef", title: "Inbox", fromText: "yunahollander@yahoo.com", subject: "Sunday dinner", to: "shane@example.com", cc: "ilya@example.com",
+    chat: { type: "mailre", look: "ym19", headBtns: "\u2606 \u22ef", title: "Inbox", fromText: "yunahollander@yahoo.com", subject: "Sunday dinner", to: "shane@example.com", cc: "ilya@example.com",
       body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue.", sig: "Mom", btns: "Reply\nReply all\nForward",
       atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
       reply: true, replyWho: "Shane Hollander", replyDate: "24-01", replyText: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
@@ -575,7 +575,7 @@ window.FB_EXAMPLES = [
   {
     label: "Email: Outlook",
     cast: [],
-    chat: { type: "mail", look: "ol18", headBtns: "\u2606 \u22ef", title: "Inbox", fromText: "yuna.hollander@outlook.com", subject: "Sunday dinner", to: "shane@example.com", cc: "ilya@example.com",
+    chat: { type: "mailre", look: "ol18", headBtns: "\u2606 \u22ef", title: "Inbox", fromText: "yuna.hollander@outlook.com", subject: "Sunday dinner", to: "shane@example.com", cc: "ilya@example.com",
       body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue.", sig: "Mom", btns: "Reply\nReply all\nForward",
       atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
       reply: true, replyWho: "Shane Hollander", replyDate: "24-01", replyText: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
