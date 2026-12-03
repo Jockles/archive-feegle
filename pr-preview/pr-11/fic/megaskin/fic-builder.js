@@ -2430,9 +2430,9 @@
 
 
   // one Tumblr post: who posted it, the words and pictures up top; the reblog chain, asks and everything else in the extras
-  function tbBlogFields(X, x, timePh) {
+  function tbBlogFields(X, x, timePh, noWho) {
     var c = char(x.who);
-    return '<div class="fb-row">' + field(X + ".who", "", { type: "select", re: true, options: castOptions() }) + field(X + ".time", "", { ph: timePh, cls: "fb-time" }) +
+    return '<div class="fb-row">' + (noWho ? "" : field(X + ".who", "", { type: "select", re: true, options: castOptions() })) + field(X + ".time", "", { ph: timePh, cls: "fb-time" }) +
       field(X + ".reblog", "Green reblog badge", { type: "check" }) + field(X + ".follow", "Follow button", { type: "check" }) +
       field(X + ".checks", "", { type: "select", options: [["", "No checkmarks"], ["2", "2 checkmarks"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"], ["blue", "2 blue"]] }) + "</div>" +
       (isProfile(c) ? accField(X + ".acc", c, "tb") : "");
@@ -2459,41 +2459,40 @@
     if (e.photos.length > 1 && e.vidMode !== "still") h += field(X + ".rows", "", { ph: "Pictures per row: 1 2" });
     return h + tbVidFields(X, e, bi + ":" + mi + ":" + k);
   }
-  // in the order things were added to it: the original post first, then each reblog, then this blog's own comment last
+  // in the order things were added to it: the original post first, then each reblog (the last one is the blog at the top)
   function tbRow(b, bi, m, mi) {
     var P = "blocks." + bi + ".msgs." + mi, h = [], old = tbIsOld(b, m), c = char(m.from);
     if (!m.tbChain) m.tbChain = []; if (!m.asks) m.asks = [];
     var chain = m.tbChain.length > 0;
-    h.push('<li class="fb-msg"><div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) +
-      field(P + ".time", "", { ph: "2h ago", cls: "fb-time" }) + field(P + ".noTop", "No name line at the top", { type: "check", re: true }) + rowTools(bi, mi, m, true) + "</div>");
+    h.push('<li class="fb-msg"><div class="fb-row"><p class="hint"><b>Post ' + (mi + 1) + "</b></p>" + rowTools(bi, mi, m, true) + "</div>");
     if (m.open) {
       h.push('<div class="fb-extras">' + fmtButtons());
-      if (!m.noTop) h.push('<h4 class="fb-h">The name line</h4>' + (isProfile(c) ? accField(P + ".acc", c, "tb") : "") + '<div class="fb-row">' +
+      h.push('<h4 class="fb-h">The name line at the top</h4>' + '<div class="fb-row">' + field(P + ".time", "", { ph: "2h ago", cls: "fb-time" }) + field(P + ".noTop", "No name line at the top", { type: "check", re: true }) + "</div>");
+      if (!m.noTop) h.push((isProfile(c) ? accField(P + ".acc", c, "tb") : "") + '<div class="fb-row">' +
         field(P + ".reblog", "Green reblog badge", { type: "check" }) + field(P + ".follow", "Follow button", { type: "check" }) +
         field(P + ".checks", "", { type: "select", options: [["", "No checkmarks"], ["2", "2 checkmarks"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"], ["blue", "2 blue"]] }) + "</div>" +
         field(P + ".rbFrom", "Reblogged from", { ph: "sleepy-teapot-82" }));
-      h.push(field(P + ".title", "", { ph: "A title, in big letters at the top (optional)" }));
       // on a dashboard (or a run of posts with one already old style) each post can be old or new style
       if (b.type === "tbfeed" || b.type === "tbone" && m.oldStyle) h.push(field(P + ".oldStyle", "Old-style post: each reblog in a box, inside the one after it", { type: "check", re: true }));
       h.push("</div>");
     }
-    // the reblog chain, oldest first: the original post, then what each blog added
-    if (chain || m.open) {
-      h.push('<div class="fb-extras"><h4 class="fb-h">' + (chain ? "Original post and reblogs" : "Reblogs") + "</h4>");
-      m.tbChain.forEach(function (e, k) {
-        var X = P + ".tbChain." + k;
-        h.push('<div class="fb-acct"><p class="hint"><b>' + (k === 0 ? "The original post" : "Reblog " + k) + "</b></p>" + (old ? '<div class="fb-row">' + field(X + ".who", "", { type: "select", options: castOptions() }) + "</div>" : tbBlogFields(X, e, "5h ago")) +
-          '<div class="fb-row">' + field(X + ".text", "", { type: "area", rows: 2, ph: k === 0 ? "The first post, one paragraph per line. A line saying [photos] is where the pictures go" : "What they added" }) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
-          tbEntryPics(X, bi, mi, k, e) + "</div>");
-      });
-      h.push(btn("tbr-add:" + bi + ":" + mi, "+ Reblog") + "</div>");
-    }
-    // this blog's own words: the post itself, or (with reblogs above) what they added last
-    if (chain) h.push('<p class="hint"><b>' + esc(c ? nameOf(c) : "Their") + (c ? "'s" : "") + " reblog, added last</b></p>");
-    h.push(field(P + ".text", "", { type: "area", rows: 2, ph: chain ? "What they added when they reblogged it, one paragraph per line" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }));
-    h.push(pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi));
-    h.push(tbVidFields(P, m, bi + ":" + mi));
-    if (m.photos.length > 1 && m.vidMode !== "still") h.push(field(P + ".rows", "Pictures per row", { ph: "1 2 (one, then two side by side)" }));
+    h.push(field(P + ".title", "", { ph: "A title, in big letters at the top (optional)" }));
+    // the original post, then each reblog: a name, what they wrote, and their pictures or video
+    m.tbChain.forEach(function (e, k) {
+      var X = P + ".tbChain." + k;
+      h.push('<div class="fb-acct"><p class="hint"><b>' + (k === 0 ? "Original post" : "Reblog") + "</b></p>" +
+        '<div class="fb-row">' + field(X + ".who", "", { type: "select", re: true, options: castOptions() }) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
+        (m.open && !old ? tbBlogFields(X, e, "5h ago", true) : "") +
+        field(X + ".text", "", { type: "area", rows: 2, ph: k === 0 ? "The first post, one paragraph per line. A line saying [photos] is where the pictures go" : "What they added" }) +
+        tbEntryPics(X, bi, mi, k, e) + "</div>");
+    });
+    // the last one: the blog whose name is at the top of the post
+    h.push('<div class="fb-acct"><p class="hint"><b>' + (chain ? "Reblog" : "Original post") + "</b></p>" +
+      '<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div>" +
+      field(P + ".text", "", { type: "area", rows: 2, ph: chain ? "What they added" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }) +
+      pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi) + tbVidFields(P, m, bi + ":" + mi) +
+      (m.photos.length > 1 && m.vidMode !== "still" ? field(P + ".rows", "Pictures per row", { ph: "1 2 (one, then two side by side)" }) : "") + "</div>");
+    h.push(btn("tbr-add:" + bi + ":" + mi, "+ Reblog"));
     if (m.open) {
       h.push('<div class="fb-extras">');
       if (!old) {
@@ -2515,14 +2514,15 @@
         if (old) h.push('<p class="hint">Polls weren\'t on old Tumblr, but this one stays as it is.</p>');
         if (m.hasPoll) h.push(pollFields(P, m, true));
       }
-      h.push('<h4 class="fb-h">Tags</h4>' + field(P + ".tbTags", "", { ph: "#cats #the cat is right" }));
-      h.push('<h4 class="fb-h">Notes, reblogs and likes</h4>' + field(P + ".noStats", "No replies, reblogs and likes row", { type: "check", re: true }));
-      if (!m.noStats) h.push('<div class="fb-grid"><div>' + field(P + ".replies", "Replies", { ph: "31" }) + field(P + ".noReplies", "No replies button", { type: "check" }) + "</div><div>" +
-        field(P + ".reblogs", "Reblogs", { ph: "1,204" }) + "</div><div>" + field(P + ".likes", "Likes", { ph: "2,982" }) + "</div><div>" + field(P + ".noShare", "No share button", { type: "check" }) + "</div></div>");
-      h.push('<div class="fb-grid"><div>' + field(P + ".via", "Via (old style)", { ph: "oghollanovtruther" }) + "</div><div>" + field(P + ".notes", "Notes", { ph: "4,812" }) + "</div><div>" +
-        field(P + ".notesDate", "Date after the notes", { ph: "Mar 16th, 2014" }) + "</div></div>");
       h.push("</div>");
     }
+    // the tags, then the notes, after every reblog
+    h.push('<h4 class="fb-h">Tags</h4>' + field(P + ".tbTags", "", { ph: "#cats #the cat is right" }));
+    h.push('<h4 class="fb-h">Notes, reblogs and likes</h4>' + field(P + ".noStats", "No replies, reblogs and likes row", { type: "check", re: true }));
+    if (!m.noStats) h.push('<div class="fb-grid"><div>' + field(P + ".replies", "Replies", { ph: "31" }) + field(P + ".noReplies", "No replies button", { type: "check" }) + "</div><div>" +
+        field(P + ".reblogs", "Reblogs", { ph: "1,204" }) + "</div><div>" + field(P + ".likes", "Likes", { ph: "2,982" }) + "</div><div>" + field(P + ".noShare", "No share button", { type: "check" }) + "</div></div>");
+    h.push('<div class="fb-grid"><div>' + field(P + ".via", "Via (old style)", { ph: "oghollanovtruther" }) + "</div><div>" + field(P + ".notes", "Notes", { ph: "4,812" }) + "</div><div>" +
+        field(P + ".notesDate", "Date after the notes", { ph: "Mar 16th, 2014" }) + "</div></div>");
     h.push("</li>");
     return h.join("");
   }
@@ -5680,8 +5680,23 @@
       case "photo-del": m.photos.splice(n[2], 1); break;
       case "face-add": (m.faces = m.faces || []).push(S.cast[0] ? S.cast[0].id : ""); break;
       case "face-del": m.faces.splice(n[2], 1); break;
-      case "tbr-add": (m.tbChain = m.tbChain || []).push({ who: S.cast[0] ? S.cast[0].id : "", time: "", text: "", reblog: m.tbChain.length > 0 }); break;
-      case "tbr-del": m.tbChain.splice(n[2], 1); break;
+      case "tbr-add": {
+        // what's in the post so far moves up into the chain, and the new reblog is added at the bottom
+        m.tbChain = m.tbChain || [];
+        m.tbChain.push({ who: m.from, acc: m.acc, time: "", text: m.text, photos: m.photos.map(function (p) { return { url: p.url, alt: p.alt, desc: p.desc, land: p.land }; }),
+          rows: m.rows, vidMode: m.vidMode, dcVideoSrc: m.dcVideoSrc, dcVideoTitle: m.dcVideoTitle, reblog: m.tbChain.length > 0 });
+        m.text = ""; m.photos = []; m.rows = ""; m.vidMode = ""; m.dcVideoSrc = ""; m.dcVideoTitle = "";
+        break;
+      }
+      case "tbr-del":
+        if (n[2] < m.tbChain.length) m.tbChain.splice(n[2], 1);
+        else {
+          // removing the last reblog: the one before it is the last again
+          var lr = m.tbChain.pop();
+          m.from = lr.who; m.acc = lr.acc || ""; m.text = lr.text || ""; m.photos = lr.photos || []; m.rows = lr.rows || "";
+          m.vidMode = lr.vidMode || ""; m.dcVideoSrc = lr.dcVideoSrc || ""; m.dcVideoTitle = lr.dcVideoTitle || "";
+        }
+        break;
       case "tbv-add": (n.length > 2 ? m.tbChain[n[2]] : m).vidMode = "still"; break;
       case "tbv-del": (n.length > 2 ? m.tbChain[n[2]] : m).vidMode = ""; break;
       case "tbrp-add": (m.tbChain[n[2]].photos = m.tbChain[n[2]].photos || []).push({ url: "", alt: "", desc: "", land: false }); break;
