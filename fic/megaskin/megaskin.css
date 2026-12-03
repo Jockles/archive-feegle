@@ -7912,51 +7912,57 @@
 #workskin .mob.tb.side::before { content: ''; position: absolute; top: 16px; left: -7px; width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 7px solid #ffffff; }
 #workskin .mob.tb.side.theme-dark::before { border-right-color: #1f1f1f; }
 
-/* old style: Follow is a small grey square with a plus, right after the name. Same markup: <span class="follow">Follow</span> */
-#workskin .tb:has(> .text > p.who:first-child) .top:has(> .follow),
-#workskin .tb:has(> .text > .tb-title:first-child) .top:has(> .follow),
-#workskin .tb:has(> .tb-via) .top:has(> .follow),
-#workskin .tb:has(> .tb-notes) .top:has(> .follow),
-#workskin .tb:has(> .stats > .tb-notes) .top:has(> .follow),
-#workskin .tb.old .top:has(> .follow) { display: flex; align-items: center; }
-#workskin .tb:has(> .text > p.who:first-child) .top:has(> .follow) .avatar,
-#workskin .tb:has(> .text > .tb-title:first-child) .top:has(> .follow) .avatar,
-#workskin .tb:has(> .tb-via) .top:has(> .follow) .avatar,
-#workskin .tb:has(> .tb-notes) .top:has(> .follow) .avatar,
-#workskin .tb:has(> .stats > .tb-notes) .top:has(> .follow) .avatar,
-#workskin .tb.old .top:has(> .follow) .avatar { flex: none; order: 1; }
-#workskin .tb:has(> .text > p.who:first-child) .top:has(> .follow) .who,
-#workskin .tb:has(> .text > .tb-title:first-child) .top:has(> .follow) .who,
-#workskin .tb:has(> .tb-via) .top:has(> .follow) .who,
-#workskin .tb:has(> .tb-notes) .top:has(> .follow) .who,
-#workskin .tb:has(> .stats > .tb-notes) .top:has(> .follow) .who,
-#workskin .tb.old .top:has(> .follow) .who { flex: 0 1 auto; order: 2; min-width: 0; margin-left: 10px; }
-#workskin .tb:has(> .text > p.who:first-child) .top:has(> .follow) .menu,
-#workskin .tb:has(> .text > .tb-title:first-child) .top:has(> .follow) .menu,
-#workskin .tb:has(> .tb-via) .top:has(> .follow) .menu,
-#workskin .tb:has(> .tb-notes) .top:has(> .follow) .menu,
-#workskin .tb:has(> .stats > .tb-notes) .top:has(> .follow) .menu,
-#workskin .tb.old .top:has(> .follow) .menu { order: 4; margin-left: auto; }
+/* old style: the header is one row, everything centred top to bottom: picture, name, Follow, then the dots on the far right */
+#workskin .tb:has(> .text > p.who:first-child) .top,
+#workskin .tb:has(> .text > .tb-title:first-child) .top,
+#workskin .tb:has(> .tb-via) .top,
+#workskin .tb:has(> .tb-notes) .top,
+#workskin .tb:has(> .stats > .tb-notes) .top,
+#workskin .tb.old .top { display: flex; align-items: center; }
+#workskin .tb:has(> .text > p.who:first-child) .top .avatar,
+#workskin .tb:has(> .text > .tb-title:first-child) .top .avatar,
+#workskin .tb:has(> .tb-via) .top .avatar,
+#workskin .tb:has(> .tb-notes) .top .avatar,
+#workskin .tb:has(> .stats > .tb-notes) .top .avatar,
+#workskin .tb.old .top .avatar { flex: none; order: 1; }
+#workskin .tb:has(> .text > p.who:first-child) .top .who,
+#workskin .tb:has(> .text > .tb-title:first-child) .top .who,
+#workskin .tb:has(> .tb-via) .top .who,
+#workskin .tb:has(> .tb-notes) .top .who,
+#workskin .tb:has(> .stats > .tb-notes) .top .who,
+#workskin .tb.old .top .who { flex: 0 1 auto; order: 2; min-width: 0; margin: 0 7px 0 10px; }
+#workskin .tb:has(> .text > p.who:first-child) .top .menu,
+#workskin .tb:has(> .text > .tb-title:first-child) .top .menu,
+#workskin .tb:has(> .tb-via) .top .menu,
+#workskin .tb:has(> .tb-notes) .top .menu,
+#workskin .tb:has(> .stats > .tb-notes) .top .menu,
+#workskin .tb.old .top .menu { order: 4; margin-left: auto; }
+#workskin .tb:has(> .text > p.who:first-child).side .top .who,
+#workskin .tb:has(> .text > .tb-title:first-child).side .top .who,
+#workskin .tb:has(> .tb-via).side .top .who,
+#workskin .tb:has(> .tb-notes).side .top .who,
+#workskin .tb:has(> .stats > .tb-notes).side .top .who,
+#workskin .tb.old.side .top .who { margin-left: 0; }
+/* Follow is a small grey square with a plus, with a little gap either side. Same markup: <span class="follow">Follow</span> */
 #workskin .tb:has(> .text > p.who:first-child) .top .follow,
 #workskin .tb:has(> .text > .tb-title:first-child) .top .follow,
 #workskin .tb:has(> .tb-via) .top .follow,
 #workskin .tb:has(> .tb-notes) .top .follow,
 #workskin .tb:has(> .stats > .tb-notes) .top .follow,
-#workskin .tb.old .top .follow { flex: none; order: 3; float: none; width: 13px; height: 13px; margin: 0 0 0 0.4em; padding: 0; overflow: hidden; border-radius: 2px; background: #c4c4c4; color: #ffffff; font-size: 0; line-height: 13px; text-align: center; }
+#workskin .tb.old .top .follow { flex: none; order: 3; float: none; width: 13px; height: 13px; margin: 0 8px 0 0; padding: 0; overflow: hidden; border-radius: 2px; background: #c4c4c4; color: #ffffff; font-size: 0; line-height: 13px; text-align: center; }
 #workskin .tb:has(> .text > p.who:first-child) .top .follow::after,
 #workskin .tb:has(> .text > .tb-title:first-child) .top .follow::after,
 #workskin .tb:has(> .tb-via) .top .follow::after,
 #workskin .tb:has(> .tb-notes) .top .follow::after,
 #workskin .tb:has(> .stats > .tb-notes) .top .follow::after,
 #workskin .tb.old .top .follow::after { content: "+"; font-size: 12px; font-weight: bold; }
-#workskin .mob.tb.side .top:has(> .follow) .who { margin-left: 0; }
 
 /* OPTION buttons-top: the reblog and like buttons sit at the top right of the post, like very old Tumblr. The notes stay at the bottom.
    <div class="mob tb post old buttons-top"> (the dots go, as there was no menu then) */
 #workskin .mob.tb.buttons-top { position: relative; }
 #workskin .tb.buttons-top .top .menu { display: none; }
 #workskin .tb.buttons-top .top { padding-right: 5.1em; }
-#workskin .tb.buttons-top .stats .stat { position: absolute; top: calc(0.8em + 19px); margin: 0; transform: translateY(-50%); }
+#workskin .tb.buttons-top .stats .stat { position: absolute; top: 31px; margin: 0; transform: translateY(-50%); }
 #workskin .tb.buttons-top .stats .stat.likes { right: 0.9em; }
 #workskin .tb.buttons-top .stats .stat.reblogs { right: 2.9em; }
 #workskin .tb.side.buttons-top .stats .stat { top: 1.4em; }
