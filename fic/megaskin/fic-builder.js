@@ -2267,6 +2267,15 @@
     "blocks.N.msgs.N.viewAll:ig": "A grey 'View all 84 comments' line above the comments, using the number of comments from the buttons.",
     "blocks.N.msgs.N.comments:ig": "One comment per line, starting with who's commenting and a colon. A name from the cast uses their username, and any other name is typed as it is.",
     "blocks.N.msgs.N.tags.N.who:ig": "People tagged in the photo. A little person icon goes on the photo, and clicking it opens the 'In this photo' list. Pick each person and their button: 'Following', a blue 'Follow' for someone the phone owner doesn't follow, or none. The phone owner never gets a button. 'Private' adds a padlock after their name.",
+    "cast.N.handle": "Their Twitter/X handle. Leave it empty to use their name with the spaces taken out.",
+    "cast.N.tbhandle": "Their Tumblr blog name. Leave it empty to use their name in small letters, with dashes for spaces.",
+    "cast.N.tbsq": "Tumblr pictures are round by default. Tick this for a square with rounded corners instead, like some Tumblr blogs.",
+    "cast.N.dctag": "The little badge after their name on Discord: an emoji, then 3 or 4 letters, like ❤️ PUCK. Leave it empty for no tag.",
+    "cast.N.prof.apps.tw.name": "Their name on Twitter/X, if it isn't the same as above. Leave a box empty to use the one above.",
+    "cast.N.prof.apps.ig.name": "Their name on Instagram, if it isn't the same as above. Leave a box empty to use the one above.",
+    "cast.N.prof.apps.tb.name": "Their name on Tumblr, if it isn't the same as above. Leave a box empty to use the one above.",
+    "cast.N.prof.apps.gm.name": "Their name in emails, if it isn't the same as above. Leave it empty to use the one above.",
+    "cast.N.prof.apps.dc.name": "Their name on Discord, if it isn't the same as above. Leave a box empty to use the one above.",
     "cast.N.ighandle": "Their username on Instagram. Leave it empty to use their name in small letters.",
     "blocks.N.msgs.N.contact": "Shares someone's contact: a card with their picture and name, and a 'Message' button. Pick them from the cast. The message words aren't used."
   };
