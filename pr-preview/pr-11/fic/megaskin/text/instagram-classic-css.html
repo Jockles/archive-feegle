@@ -12,7 +12,7 @@
 
 <h4>How the 2012-16 Module is Laid Out</h4>
 
-<p>The feed comes first, with the top bar and the row of buttons along the bottom, then a post, and the icons for the bottom row at the end. Every rule starts with <code>.ig-feed.igc12</code> or <code>.ig.igc12</code>, so it only changes posts and feeds that have the switch on, and everything else in the Instagram module stays as it is. The font is set once on the whole feed:</p>
+<p>The module starts with copies of the Instagram rules it uses, so it works with just the core. They're taught in the <a href="instagram-css.html">Instagram CSS</a> chapter, and if you change one, change both. Then the feed comes first, with the top bar and the row of buttons along the bottom, then a post, and the icons for the bottom row at the end. Every rule starts with <code>.ig-feed.igc12</code> or <code>.ig.igc12</code>, so it only changes posts and feeds that have the switch on. The font is set once on the whole feed:</p>
 
 <pre><code>#workskin .ig-feed.igc12 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }</code></pre>
 
@@ -68,7 +68,7 @@
 <details>
 <summary>How it works: the logo and the inbox are pictures</summary>
 
-<p>The logo and the button are pictures, set with <code>background-image</code>. The Instagram module already pushes the typed word "Instagram" out of sight and sizes the picture to fit, so these rules only swap in the white pictures and set the size. The typed word is still there for readers with the workskin off.</p>
+<p>The logo and the button are pictures, set with <code>background-image</code>. The copied Instagram rules already push the typed word "Instagram" out of sight and sizes the picture to fit, so these rules only swap in the white pictures and set the size. The typed word is still there for readers with the workskin off.</p>
 
 </details>
 
@@ -190,7 +190,7 @@
 
 #workskin .ig.igc12 .top .avatar.story .pfp { border: 0; }</code></pre>
 
-<p>The picture is smaller, the name is blue and not bold, and the place is light blue after a map pin. The menu, the Follow link and the story ring are hidden. The right of the line is kept clear for the time.</p>
+<p>The picture is smaller, the name is blue and not bold, and the place is light blue after a map pin. The menu, the Follow link and the story ring are hidden. The right of the line is kept clear for the time, even on a post with a menu.</p>
 
 <details>
 <summary>How it works: finding the place</summary>
@@ -263,7 +263,7 @@
 #workskin .ig.igc12 .ig-next,
 #workskin .ig.igc12 .ig-carousel-info { display: none; }</code></pre>
 
-<p>Every photo is a square, cut to fit, the same way as <code>square</code> in the Instagram module. A carousel only shows its first photo, because the arrows and the counter are hidden. The extra CSS in the last chapter turns them back on.</p>
+<p>Every photo is a square, cut to fit, the same way as <code>square</code> in the Instagram chapter. A carousel only shows its first photo, because the arrows and the counter are hidden. The extra CSS in the last chapter turns them back on.</p>
 
 <details>
 <summary>How it works: cutting a picture to a square</summary>
@@ -371,7 +371,7 @@
 
 <h4>How the 2016-20 Module is Laid Out</h4>
 
-<p>The feed comes first, with the top bar and the row of buttons along the bottom, then a post, then the icons and the dark theme. Every rule starts with <code>.ig-feed.igc16</code> or <code>.ig.igc16</code>, so it only changes posts and feeds that have the switch on. The Stories row isn't touched, so it looks the same as now.</p>
+<p>The module starts with copies of the Instagram rules it uses, the same as 2012-16. Then the feed comes first, with the top bar and the row of buttons along the bottom, then a post, then the icons and the dark theme. Every rule starts with <code>.ig-feed.igc16</code> or <code>.ig.igc16</code>, so it only changes posts and feeds that have the switch on. The Stories row isn't touched, so it looks the same as now.</p>
 
 <h4>The 2016-20 Top Bar</h4>
 
@@ -527,7 +527,7 @@
 #workskin .ig-feed.igc16.theme-dark .nav .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
 #workskin .ig-feed.igc16.theme-dark .nav .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-profile-white.png); }</code></pre>
 
-<p>Instagram had a dark theme from 2019. The lines go dark grey, the bottom row black, and every icon swaps for a white one. The rest of the dark theme comes from the Instagram module.</p>
+<p>Instagram had a dark theme from 2019. The lines go dark grey, the bottom row black, and every icon swaps for a white one. The rest of the dark theme is in the copied Instagram rules.</p>
 
 <h4>Taking Parts Out of 2016-20</h4>
 
