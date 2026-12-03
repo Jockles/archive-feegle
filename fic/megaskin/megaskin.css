@@ -7048,8 +7048,9 @@
 #workskin .tb .photo iframe { aspect-ratio: 16 / 9; }
 
 /* the old-style bottom of a post: the "via" line, then notes and the date.
-   Use them in place of stats, or as well.
-   <p class="tb-via"><span class="ic ic-reblog">&#8644;</span> name</p>
+   Use them in place of stats, or as well. The via line is plain text: another blog, a website, or the app the post came from.
+   An icon can go in front of it if you want one, and shows faded.
+   <p class="tb-via">via Tumblr for iPhone</p>
    <p class="tb-notes"><b>189,411 notes</b> Mar 16th, 2023</p> */
 #workskin .tb .tb-via,
 #workskin .tb .tb-notes {
