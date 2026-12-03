@@ -4,7 +4,7 @@
 
 /* Hotmail through the years, on the Email window markup: an opened email with mail-header, mail-field lines, mail-body and mail-btns. Add the look beside mob mail:
    hm97 Hotmail 1996-2000, hm01 MSN Hotmail 2001-07, hm07 Windows Live Hotmail 2007-12.
-   <div class="mob mail hm01"> ... </div>   Phone width by default. Add wide for the full page, or three-quarter for 3/4 of it. */
+   <div class="mob mail hm01"> ... </div>   Phone width by default. Add tab for 3/4 of the page, or wide for all of it. */
 
 /* COPIES OF EMAIL WINDOW RULES: the whole plain email window, light and dark.
    These are copies of the same rules in the Email window module, so these looks work with just the core. If you change one, change both. */
@@ -120,12 +120,8 @@
 #workskin .mail.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
 #workskin .mail.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
 #workskin .mail.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
+#workskin .mob.mail.tab { width: 380px; min-width: 75%; max-width: 100%; }
 /* ---- end of the copies ---- */
-
-/* ---- phone width by default. The web looks from before the apps can be full width (wide) or three-quarter ---- */
-#workskin .mob.mail.hm97.three-quarter,
-#workskin .mob.mail.hm01.three-quarter,
-#workskin .mob.mail.hm07.three-quarter { width: 75%; max-width: 100%; }
 
 /* ---------- Hotmail 1996-2000 (hm97): pale yellow page, navy title, navy pill buttons ---------- */
 #workskin .mob.mail.hm97 { border-color: #808080; background: #ffffcc; font-family: "Times New Roman", Times, serif; }
