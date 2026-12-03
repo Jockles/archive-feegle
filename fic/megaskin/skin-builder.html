@@ -81,7 +81,8 @@
     <div class="sb-out">
       <h3>Your skin <span class="tut-help" tabindex="0"><span>This is the whole skin, made from what you've picked. It changes as you go. Copy all of it, from the first /* to the last */.</span></span></h3>
       <p><button type="button" id="copy">Copy the skin</button> <button type="button" id="save">Download the skin</button> <span id="copied"></span></p>
-      <p class="hint">All the notes between /* and */ are taken out by AO3 when you save the skin, so the skin you see on AO3 will be a lot shorter than this. That's normal. Keep a copy of this one if you want the notes.</p>
+      <p><label><input type="checkbox" id="bare"> Without the notes (as AO3 saves it) <span class="tut-help" tabindex="0"><span>Takes out all the notes between /* and */, like AO3 does when you save the skin. Copy and Download then give you this shorter skin.</span></span></label></p>
+      <p class="hint" id="notes-hint">All the notes between /* and */ are taken out by AO3 when you save the skin, so the skin you see on AO3 will be a lot shorter than this. That's normal. Keep a copy of this one if you want the notes.</p>
       <p class="hint" id="size"></p>
       <textarea id="skin" aria-label="Your skin" readonly></textarea>
     </div>
@@ -168,8 +169,31 @@ Tutorial([
     var head = SKIN.slice(0, SKIN.indexOf("/* >>>>>>>>>> CORE (start)"));
     var out = top + head + core + "\n\n" + picked.map(function (p) { return p.css; }).join("\n\n");
     out = out.replace(/\s+$/, "") + "\n";
+    var bare = $("bare").checked;
+    if (bare) out = noNotes(out);
     $("skin").value = out;
-    $("size").textContent = out.length.toLocaleString("en-GB") + " characters.";
+    $("notes-hint").hidden = bare;
+    var n = function (x) { return x.toLocaleString("en-GB"); };
+    $("size").textContent = n(out.length) + " characters in the box. Saved on AO3, it comes to about " + n(ao3Size(out)) + " of the " + n(AO3_MAX) + " characters a work skin can hold.";
+  }
+
+  // take out every note between /* and */, and the empty lines they leave
+  function noNotes(css) {
+    return css.replace(/\/\*[\s\S]*?\*\//g, "").split("\n").map(function (l) { return l.replace(/\s+$/, ""); })
+      .filter(function (l) { return l; }).join("\n").replace(/\}\n/g, "}\n\n").trim() + "\n";
+  }
+
+  // AO3 saves a skin with no notes, one rule after another: the selectors, then each line inside on its own line with two spaces in front
+  var AO3_MAX = 510000;
+  function ao3Size(css) {
+    var total = 0, re = /([^{}]+)\{([^{}]*)\}/g, m;
+    css = css.replace(/\/\*[\s\S]*?\*\//g, "");
+    while ((m = re.exec(css))) {
+      var sel = m[1].split(",").map(function (x) { return x.trim().replace(/\s+/g, " "); }).join(", ");
+      var lines = m[2].split(";").map(function (x) { return x.trim().replace(/\s+/g, " ").replace(/\s*:\s*/, ": "); }).filter(function (x) { return x; });
+      total += (sel + " {\n" + lines.map(function (x) { return "  " + x + ";\n"; }).join("") + "}\n\n").length;
+    }
+    return total;
   }
 
   function setAll(on) {
@@ -211,6 +235,7 @@ Tutorial([
   $("none").onclick = function () { setAll(false); };
   $("copy").onclick = copy;
   $("save").onclick = save;
+  $("bare").addEventListener("change", build);
   $("profiles").addEventListener("input", build);
   $("open-css").addEventListener("change", function () {
     var f = this.files[0], input = this;
