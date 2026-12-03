@@ -7088,6 +7088,12 @@
 #workskin .tb:has(> .tb-via) .who > .tb-reblogged,
 #workskin .tb:has(> .tb-notes) .who > .tb-reblogged,
 #workskin .tb:has(> .stats > .tb-notes) .who > .tb-reblogged { color: #a7a7a7; font-size: 0.9em; }
+/* a link in the top name stays grey too */
+#workskin .tb:has(> .text > p.who:first-child) .top .who > b .fake-link,
+#workskin .tb:has(> .text > .tb-title:first-child) .top .who > b .fake-link,
+#workskin .tb:has(> .tb-via) .top .who > b .fake-link,
+#workskin .tb:has(> .tb-notes) .top .who > b .fake-link,
+#workskin .tb:has(> .stats > .tb-notes) .top .who > b .fake-link { color: inherit; }
 #workskin .tb.theme-dark:has(> .text > p.who:first-child) .who > b,
 #workskin .tb.theme-dark:has(> .text > .tb-title:first-child) .who > b,
 #workskin .tb.theme-dark:has(> .tb-via) .who > b,
