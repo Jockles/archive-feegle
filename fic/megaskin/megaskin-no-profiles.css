@@ -6856,7 +6856,7 @@
 #workskin .tb .tb-quoted > p.who:first-child { margin-top: 0; }
 /* a title is in the same big serif as a quote post */
 #workskin .tb .text .tb-title { margin: 0.3em 0 0.2em 0; padding: 0 0.47em; font-family: Georgia, serif; font-size: 1.9em; font-weight: normal; line-height: 1.25; }
-/* old Tumblr had no line under the header and no green badge on the picture.
+/* old Tumblr had no green badge on the picture, and no line under the header on an original post.
    A post counts as old style when its text starts with a name line or a title, or it has a via or notes line. */
 #workskin .tb:has(> .text > p.who:first-child) .top,
 #workskin .tb:has(> .text > .tb-title:first-child) .top,
@@ -6866,6 +6866,15 @@
 #workskin .tb:has(> .text > .tb-title:first-child) .avatar.reblog::after,
 #workskin .tb:has(> .tb-via) .avatar.reblog::after,
 #workskin .tb:has(> .tb-notes) .avatar.reblog::after { display: none; }
+/* ...but a reblog (a who-reblogged-whom top line) keeps the line under the header. Only an original post goes without */
+#workskin .tb:has(> .text > p.who:first-child) .top:has(.tb-reblogged),
+#workskin .tb:has(> .text > .tb-title:first-child) .top:has(.tb-reblogged),
+#workskin .tb:has(> .tb-via) .top:has(.tb-reblogged),
+#workskin .tb:has(> .tb-notes) .top:has(.tb-reblogged) { padding-bottom: 0.8em; border-bottom: 1px solid #eeeeee; }
+#workskin .tb.theme-dark:has(> .text > p.who:first-child) .top:has(.tb-reblogged),
+#workskin .tb.theme-dark:has(> .text > .tb-title:first-child) .top:has(.tb-reblogged),
+#workskin .tb.theme-dark:has(> .tb-via) .top:has(.tb-reblogged),
+#workskin .tb.theme-dark:has(> .tb-notes) .top:has(.tb-reblogged) { border-bottom-color: #2c2c2c; }
 #workskin .tb p.who .fake-link,
 #workskin .tb p.who .handle { color: inherit; text-decoration: underline; font-weight: normal; }
 #workskin .tb .tb-quoted {
