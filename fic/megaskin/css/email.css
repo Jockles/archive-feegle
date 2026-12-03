@@ -95,10 +95,9 @@
 #workskin .mail .quote p:first-child { color: #666666; font-size: 0.9em; }
 
 /* ---------- Email window: Replies (an email thread) ---------- */
-/* several emails in one window, oldest at the top. Each email is a mail-msg with its own From / To lines and its own mail-body.
-   Put the date first in its From line, so it sits at the right: <span class="mail-date">05-11, 09:14</span> */
-#workskin .mail .mail-msg + .mail-msg { border-top: 3px solid #cfcfcf; }
-#workskin .mail .mail-date { float: right; margin-left: 0.8em; color: #666666; font-size: 0.85em; }
+/* the From / To / Subject lines are the newest email's. The earlier emails go first in mail-body, oldest first,
+   each in its own quote (not inside each other), then the newest email's own words at the bottom. */
+#workskin .mail .quote + p { margin-top: 1.2em; }
 
 /* ---------- Email window: Links ---------- */
 #workskin .mail .fake-link, #workskin .mail a:not(.tl) { color: #0b57d0; }
@@ -143,8 +142,6 @@
 #workskin .mail.theme-dark .quote { border-left-color: #5f6368; color: #bdc1c6; }
 
 #workskin .mail.theme-dark .quote p:first-child { color: #9aa0a6; }
-#workskin .mail.theme-dark .mail-msg + .mail-msg { border-top-color: #5f6368; }
-#workskin .mail.theme-dark .mail-date { color: #9aa0a6; }
 
 #workskin .mail.theme-dark .mail-btns { background: #2a2b2e; border-top-color: #3c4043; color: #e8eaed; }
 

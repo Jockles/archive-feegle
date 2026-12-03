@@ -58,10 +58,4 @@
 #workskin .mob.mail.ol18.theme-dark .quote { border-top-color: #333333; color: #c8c8c8; }
 #workskin .mob.mail.ol18.theme-dark .mail-attachment { border-color: #333333; background: #2b2b2b; color: #f0f0f0; }
 
-/* ---- replies (an email thread): the line between the emails ---- */
-#workskin .mob.mail.ol12 .mail-msg + .mail-msg { border-top: 1px solid #d0d0d0; }
-#workskin .mob.mail.ol15 .mail-msg + .mail-msg { border-top: 8px solid #f0f0f0; }
-#workskin .mob.mail.ol18 .mail-msg + .mail-msg { border-top: 8px solid #f3f2f1; }
-#workskin .mob.mail.ol18.theme-dark .mail-msg + .mail-msg { border-top-color: #000000; }
-
 /* <<<<<<<<<< MODULE: Outlook (end) <<<<<<<<<< */
