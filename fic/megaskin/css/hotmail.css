@@ -75,6 +75,9 @@
   color: #000000;
 }
 #workskin .mail .mail-btns span { display: inline-block; margin-right: 0.9em; }
+#workskin .mail .quote { margin: 1em 0 0 0; padding: 0 0 0 0.8em; border-left: 2px solid #cfcfcf; color: #555555; }
+#workskin .mail .quote p { margin: 0.4em 0; }
+#workskin .mail .quote p:first-child { color: #666666; font-size: 0.9em; }
 #workskin .mail .fake-link, #workskin .mail a:not(.tl) { color: #0b57d0; }
 #workskin .mail .mail-body {
   display: block;
@@ -85,6 +88,7 @@
   background: #ffffff;
   color: #000000;
 }
+#workskin .mob.mail.window { width: 380px; min-width: 75%; max-width: 100%; }
 #workskin .mail.theme-dark .fake-link, #workskin .mail.theme-dark a:not(.tl) { color: #8ab4f8; }
 #workskin .mail.theme-dark { border-color: #3c4043; background: #202124; color: #e8eaed; }
 #workskin .mail.theme-dark .mail-header { background: #131314; color: #e8eaed; }
@@ -94,6 +98,8 @@
 #workskin .mail.theme-dark .mail-body { background: #202124; color: #e8eaed; }
 #workskin .mail.theme-dark .mail-signature { border-top-color: #3c4043; color: #9aa0a6; }
 #workskin .mail.theme-dark .mail-attachment { background: #2a2b2e; border-color: #3c4043; color: #8ab4f8; }
+#workskin .mail.theme-dark .quote { border-left-color: #5f6368; color: #bdc1c6; }
+#workskin .mail.theme-dark .quote p:first-child { color: #9aa0a6; }
 #workskin .mail.theme-dark .mail-btns { background: #2a2b2e; border-top-color: #3c4043; color: #e8eaed; }
 #workskin .mail .ic {
   display: inline-block;
@@ -120,7 +126,6 @@
 #workskin .mail.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
 #workskin .mail.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
 #workskin .mail.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-#workskin .mob.mail.window { width: 380px; min-width: 75%; max-width: 100%; }
 /* ---- end of the copies ---- */
 
 /* ---------- Hotmail 1996-2000 (hm97): pale yellow page, navy title, navy pill buttons ---------- */
@@ -149,5 +154,13 @@
 #workskin .mob.mail.hm07 .mail-field { border-bottom-color: #eef2f8; }
 #workskin .mob.mail.hm07 .mail-field b { color: #1e3a6b; font-weight: normal; }
 #workskin .mob.mail.hm07 .mail-btns { border-top-color: #d5e1f0; background: #ffffff; color: #0066cc; }
+
+/* ---- the email being replied to (quote), and attachments ---- */
+#workskin .mob.mail.hm97 .quote { border-left-color: #000080; color: #000080; }
+#workskin .mob.mail.hm97 .mail-attachment { border-color: #cccc99; background: #ffffff; color: #0000ee; }
+#workskin .mob.mail.hm01 .quote { border-left-color: #3366cc; color: #333333; }
+#workskin .mob.mail.hm01 .mail-attachment { border-color: #7f9db9; color: #003399; }
+#workskin .mob.mail.hm07 .quote { padding: 0.5em 0 0 0; border-left: 0; border-top: 1px solid #b5c4df; color: #333333; }
+#workskin .mob.mail.hm07 .mail-attachment { border-color: #d5e1f0; color: #0066cc; }
 
 /* <<<<<<<<<< MODULE: Hotmail (end) <<<<<<<<<< */
