@@ -1314,13 +1314,15 @@
     var L = [], c = char(m.from);
     // reblogged with nothing added: no words, pictures or video of their own
     // (old style always shows a reblog's top line that way, comment or not)
-    var nothing = !t(m.text) && !(m.photos || []).some(function (p) { return picUrl(p.url) || t(p.desc); }) && !(m.vidMode === "real" && t(m.dcVideoSrc));
+    // (ticked "without commentary" with reblogs above, any words of their own are left out)
+    var dropOwn = !m.noTop && m.rbQuiet && t(m.rbFrom) && (m.tbChain || []).some(function (e) { return char(e.who); });
+    var nothing = dropOwn || !t(m.text) && !(m.photos || []).some(function (p) { return picUrl(p.url) || t(p.desc); }) && !(m.vidMode === "real" && t(m.dcVideoSrc));
     var quiet = !m.noTop && t(m.rbFrom) && (tbIsOld(b, m) || m.rbQuiet && nothing);
     if (!m.noTop && c) L = L.concat(tbBlogLine("top", { who: m.from, acc: m.acc, reblog: m.reblog && !tbIsOld(b, m), follow: m.follow, checks: m.checks, noMenu: m.noMenu, quiet: quiet ? m.rbFrom : "" },
       (t(m.rbFrom) && !quiet ? "Reblogged <b>" + esc(t(m.rbFrom)) + "</b> &middot; " : "") + esc(t(m.time))));
     var T = [];
     if (t(m.title)) T.push('<p class="tb-title">' + fmt(t(m.title)) + "</p>");
-    var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), own = tbParas(m.text, m), old = tbIsOld(b, m);
+    var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), own = dropOwn ? [] : tbParas(m.text, m), old = tbIsOld(b, m);
     // old style: with nothing added, the post is just the one they reblogged, as it was
     if (old) { T = T.concat(quiet && nothing && chain.length ? tbNest(chain.slice(0, -1), { from: chain[chain.length - 1].who, acc: chain[chain.length - 1].acc }, tbParas(chain[chain.length - 1].text, chain[chain.length - 1])) : tbNest(chain, m, own)); own = []; }
     else chain.forEach(function (e) {
@@ -2501,15 +2503,21 @@
       var words = gist("", t(first.text) || t(m.quote) || t(m.chat) || (m.asks[0] ? m.asks[0].text : "") || m.poll);
       return esc(names.join(", ")) + (names.length && words ? ": " : "") + words;
     }
-    h.push('<li class="fb-msg"><div class="fb-row">' + foldBtn("tbp-fold:" + bi + ":" + mi, !m.fold, "Post " + (mi + 1), postGist()) + rowTools(bi, mi, m, !m.fold) + "</div>");
+    h.push('<li class="fb-msg"><div class="fb-row">' + foldBtn("tbp-fold:" + bi + ":" + mi, !m.fold, "Post " + (mi + 1), postGist()) +
+      (m.fold || m.noTop ? "" : field(P + ".time", "", { ph: "2h ago", cls: "fb-time" })) + rowTools(bi, mi, m, !m.fold) + "</div>");
     if (m.fold) return h.concat(["</li>"]).join("");
-    // who the post is from: the blog at the top (the last one to reblog it, or who posted it)
-    h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) + (m.noTop ? "" : field(P + ".time", "", { ph: "2h ago", cls: "fb-time" })) + "</div>" +
-      (isProfile(c) ? accField(P + ".acc", c, "tb") : "") + (m.noTop ? "" : field(P + ".rbFrom", "Reblogged from", { ph: "sleepy-teapot-82", re: true }) +
-        (t(m.rbFrom) && !old ? field(P + ".rbQuiet", "Reblogged with nothing added: the top line says who reblogged who, in grey", { type: "check", re: true }) : "")));
+    // reblogged without commentary: the top line says who reblogged it from whom (picked here), and there's no comment of their own
+    var quietBox = !m.noTop && !!m.rbQuiet, blogs = S.cast.map(function (x) { return tbName(x, null); });
+    if (t(m.rbFrom) && blogs.indexOf(t(m.rbFrom)) < 0) blogs.push(t(m.rbFrom));
+    var rbFields = m.noTop ? "" : '<div class="fb-acct">' + field(P + ".rbQuiet", "Reblogged without commentary", { type: "check", re: true }) +
+      (quietBox ? '<div class="fb-row"><label for="f-' + P.replace(/\./g, "-") + '-from">Reblogged by</label>' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) +
+        '<label for="f-' + P.replace(/\./g, "-") + '-rbFrom">from</label>' + field(P + ".rbFrom", "", { type: "select", re: true, options: [["", "(pick a blog)"]].concat(blogs.map(function (x) { return [x, x]; })) }) + "</div>" +
+        (isProfile(c) ? accField(P + ".acc", c, "tb") : "")
+      // a "Reblogged X" line from before (with a comment) can still be changed or cleared
+      : t(m.rbFrom) ? field(P + ".rbFrom", old ? "Reblogged from (in the top line)" : "Reblogged from (shown by the time)", { re: true }) : "") + "</div>";
     if (m.open) {
       h.push('<div class="fb-extras">' + fmtButtons());
-      h.push('<h4 class="fb-h">The name line at the top</h4>' + field(P + ".noTop", "No name line at the top", { type: "check", re: true }));
+      h.push('<h4 class="fb-h">The name line at the top</h4>' + '<p class="hint">It\'s the blog of the last reblog below (or of the original post).</p>' + field(P + ".noTop", "No name line at the top", { type: "check", re: true }));
       // old Tumblr had no green reblog badge
       if (!m.noTop) h.push('<div class="fb-row">' +
         (old ? "" : field(P + ".reblog", "Green reblog badge", { type: "check" })) + field(P + ".follow", "Follow button", { type: "check" }) +
@@ -2522,6 +2530,7 @@
     // the original post, then each reblog: a name, what they wrote, and their pictures or video
     m.tbChain.forEach(function (e, k) {
       var X = P + ".tbChain." + k;
+      if (k === 1) h.push('<div class="fb-reblogs">');
       if (e.fold) { h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn("tbe-fold:" + bi + ":" + mi + ":" + k, false, k === 0 ? "Original post" : "Reblog", gist(e.who, e.text)) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div></div>"); return; }
       h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn("tbe-fold:" + bi + ":" + mi + ":" + k, true, k === 0 ? "Original post" : "Reblog") + "</div>" +
         '<div class="fb-row">' + field(X + ".who", "", { type: "select", re: true, options: castOptions() }) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
@@ -2530,14 +2539,17 @@
         tbEntryPics(X, bi, mi, k, e) + "</div>");
     });
     // the last one: the blog whose name is at the top of the post
+    // (the reblogs sit under the original post)
     var lastAct = "tbe-fold:" + bi + ":" + mi + ":" + m.tbChain.length, lastName = chain ? "Reblog" : "Original post";
-    if (m.ownFold) h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, false, lastName, gist(m.from, m.text)) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div></div>");
+    if (m.tbChain.length === 1) h.push('<div class="fb-reblogs">');
+    if (quietBox && chain) { /* reblogged without commentary: no entry of their own */ }
+    else if (m.ownFold) h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, false, lastName, gist(m.from, m.text)) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div></div>");
     else h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, true, lastName) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div>" +
-      '<p class="hint">By ' + esc(c ? nameOf(c) : "the blog picked at the top") + ", the blog at the top of the post.</p>" +
+      (quietBox ? "" : '<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) + "</div>" + (isProfile(c) ? accField(P + ".acc", c, "tb") : "")) +
       field(P + ".text", "", { type: "area", rows: 2, ph: chain ? "What they added (leave it empty for a reblog with no comment)" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }) +
       pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi) + tbVidFields(P, m, bi + ":" + mi) +
       (m.photos.length > 1 && m.vidMode !== "still" ? field(P + ".rows", "Pictures per row", { ph: "1 2 (one, then two side by side)" }) : "") + "</div>");
-    h.push(btn("tbr-add:" + bi + ":" + mi, "+ Reblog"));
+    h.push(btn("tbr-add:" + bi + ":" + mi, "+ Reblog") + (chain ? "</div>" : "") + rbFields);
     if (m.open) {
       h.push('<div class="fb-extras">');
       if (!old) {
@@ -5068,6 +5080,8 @@
         try { pollBack(pn, m); if (pn.length) no(); m.pollVoter = pollTb.who ? pollTb.who.id : ""; } finally { pollTb = null; }
       }
       if (T.length) m.text = tbParasBack(T, m);
+      // a reblogged-by line with words of their own (old style) isn't "without commentary"
+      if (m.rbQuiet && (t(m.text) || m.photos.length || m.vidMode)) m.rbQuiet = false;
     }
     if (is(ks[0], "p.tb-tags")) m.tbTags = ks.shift().textContent.split(/\s* \s*/).map(t).filter(Boolean).join(" ");
     function foot() {
@@ -5763,6 +5777,9 @@
           rows: m.rows, vidMode: m.vidMode, dcVideoSrc: m.dcVideoSrc, dcVideoTitle: m.dcVideoTitle, reblog: m.tbChain.length > 0, fold: !!m.ownFold });
         m.ownFold = false;
         m.text = ""; m.photos = []; m.rows = ""; m.vidMode = ""; m.dcVideoSrc = ""; m.dcVideoTitle = "";
+        // the new reblog is by someone else
+        var nextC = S.cast.filter(function (x) { return x.id !== m.from; })[0];
+        if (nextC) { m.from = nextC.id; m.acc = ""; }
         break;
       }
       case "tbr-del":
