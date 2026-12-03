@@ -71,6 +71,7 @@ CSS_FILES = {
     "MODULE: Yahoo Mail": "yahoo-mail.css",
     "MODULE: Outlook": "outlook.css",
     "MODULE: Discord": "discord.css",
+    "MODULE: Facebook": "facebook.css",
 }
 
 NAV = """<nav>
