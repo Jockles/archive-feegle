@@ -306,7 +306,7 @@
 
 #workskin .tb .tb-asker b { font-weight: bold; color: #6b6b6b; }
 
-#workskin .tb .tb-ask p { margin: 0.5em 0; padding: 0; }
+#workskin .tb .text .tb-ask p { margin: 0.5em 0; padding: 0; }
 
 /* small square picture at the top right of an ask box */
 #workskin .tb .tb-ask-pfp {
