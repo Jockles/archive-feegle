@@ -85,13 +85,10 @@
       <li><a href="#s21-7-2">21.7.2 Outlook.com 2012-15</a></li>
       <li><a href="#s21-7-3">21.7.3 Outlook App 2015-18</a></li>
       <li><a href="#s21-7-4">21.7.4 Outlook App 2018 On</a></li>
+      <li><a href="#s21-7-5">21.7.5 Outlook Replies and Attachments</a></li>
     </ul>
   </li>
-  <li><a href="#s21-8">21.8 Window Size</a>
-    <ul>
-      <li><a href="#s21-8-1">21.8.1 Outlook Replies and Attachments</a></li>
-    </ul>
-  </li>
+  <li><a href="#s21-8">21.8 Window Size</a></li>
   <li><a href="#s21-9">21.9 Links</a></li>
   <li><a href="#s21-10">21.10 Scrolling</a></li>
   <li><a href="#s21-11">21.11 Dark Theme</a></li>
@@ -814,9 +811,20 @@
 #workskin .mob.mail.ol12 .mail-header span { color: #ffffff; }
 #workskin .mob.mail.ol12 .mail-field { border-bottom: 0; }
 #workskin .mob.mail.ol12 .mail-field b { color: #666666; font-weight: normal; }
-#workskin .mob.mail.ol12 .mail-btns { border-top: 0; background: #f4f4f4; color: #333333; font-size: 0.9em; }</code></pre>
+#workskin .mob.mail.ol12 .mail-btns { border-top: 0; background: #f4f4f4; color: #333333; font-size: 0.9em; }
+/* the white icons on the blue bar: search, and the ... menu where the settings cog was:
+   &lt;span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;&lt;/span&gt; */
+#workskin .mob.mail.ol12 .mail-header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
+#workskin .mob.mail.ol12 .mail-header .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }</code></pre>
 
-<p>A flat blue bar, no lines between the header lines, and grey labels.</p>
+<p>A flat blue bar, no lines between the header lines, and grey labels. The last two rules turn the search and &#8943; icons white, so they show on the blue bar.</p>
+
+<p>The icons sit inside the title bar and button spans, so the plain email window module has these to space them out:</p>
+
+<pre><code>#workskin .mail .mail-header span .ic { float: none; margin: 0 0 0 0.5em; }
+#workskin .mail .mail-btns span .ic { margin: 0 0.3em 0 0; }</code></pre>
+
+<p>The reply, reply all and forward arrows on the buttons are the plain window's own black icons.</p>
 
 <details>
 <summary>Options: the colours</summary>
@@ -864,6 +872,20 @@
 
 </details>
 
+<h4 id="s21-7-5">21.7.5 Outlook Replies and Attachments</h4>
+
+<pre><code>/* Outlook puts a line across above the earlier email, not down the side */
+#workskin .mob.mail.ol12 .quote,
+#workskin .mob.mail.ol15 .quote,
+#workskin .mob.mail.ol18 .quote { padding: 0.5em 0 0 0; border-left: 0; border-top: 1px solid #e1e1e1; color: #444444; }
+#workskin .mob.mail.ol12 .mail-attachment,
+#workskin .mob.mail.ol15 .mail-attachment,
+#workskin .mob.mail.ol18 .mail-attachment { border-color: #e1e1e1; border-radius: 4px; background: #f8f8f8; color: #000000; text-decoration: none; }
+#workskin .mob.mail.ol18.theme-dark .quote { border-top-color: #333333; color: #c8c8c8; }
+#workskin .mob.mail.ol18.theme-dark .mail-attachment { border-color: #333333; background: #2b2b2b; color: #f0f0f0; }</code></pre>
+
+<p>The last part gives each look its own colours for the email being replied to and the attachments. Every Outlook look swaps the bar for a line across the top.</p>
+
 <h3 id="s21-8">21.8 Window Size</h3>
 
 <pre><code>#workskin .mob.mail.window { width: 380px; min-width: 75%; max-width: 100%; }
@@ -888,20 +910,6 @@
 <p>Change <code>75%</code> in both rules to make the window wider or narrower.</p>
 
 </details>
-
-<h4 id="s21-8-1">21.8.1 Outlook Replies and Attachments</h4>
-
-<pre><code>/* Outlook puts a line across above the earlier email, not down the side */
-#workskin .mob.mail.ol12 .quote,
-#workskin .mob.mail.ol15 .quote,
-#workskin .mob.mail.ol18 .quote { padding: 0.5em 0 0 0; border-left: 0; border-top: 1px solid #e1e1e1; color: #444444; }
-#workskin .mob.mail.ol12 .mail-attachment,
-#workskin .mob.mail.ol15 .mail-attachment,
-#workskin .mob.mail.ol18 .mail-attachment { border-color: #e1e1e1; border-radius: 4px; background: #f8f8f8; color: #000000; text-decoration: none; }
-#workskin .mob.mail.ol18.theme-dark .quote { border-top-color: #333333; color: #c8c8c8; }
-#workskin .mob.mail.ol18.theme-dark .mail-attachment { border-color: #333333; background: #2b2b2b; color: #f0f0f0; }</code></pre>
-
-<p>The last part gives each look its own colours for the email being replied to and the attachments. Every Outlook look swaps the bar for a line across the top.</p>
 
 <h3 id="s21-9">21.9 Links</h3>
 
