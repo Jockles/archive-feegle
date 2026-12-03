@@ -1253,9 +1253,9 @@
   }
   // pictures in rows: "1 2" is one on its own, then two side by side
   // a video: the still (the first picture) with a play button, or the real video, in a photos box marked video
-  function tbPhotos(m) {
+  function tbPhotos(m, only) {
     if (m.vidMode === "real" && t(m.dcVideoSrc)) return ['<div class="photos video">', '<p class="tb-row">', '<span class="photo">' + dcVideoTag(m.dcVideoSrc, m.dcVideoTitle) + "</span>", "</p>", "</div>"];
-    var ps = (m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); });
+    var ps = (only || m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); });
     if (!ps.length) return [];
     if (m.vidMode === "still") ps = ps.slice(0, 1);
     var sizes = t(m.rows).split(/\s+/).map(Number).filter(function (n) { return n > 0 && n < 4; }), L = ['<div class="photos' + (m.vidMode === "still" ? " video" : "") + '">'], k = 0;
@@ -1270,23 +1270,38 @@
     return L.concat(["</div>"]);
   }
   // paragraphs, one per line; a line "[photos]" is where the pictures go (at the end if it isn't there)
-  function tbParas(text, photos) {
-    var L = [], put = false;
-    t(text).split(/\n/).map(t).filter(Boolean).forEach(function (line) {
-      if (line === "[photos]") { L = L.concat(photos || []); put = true; }
+  // a line "[picture 2]" puts just that picture there, on its own (the rest go together at [photos], or at the end)
+  // a reblog's pictures: a new one gets a [picture N] line at the end of the words (gone: 0), and a removed one's line goes, with the others renumbered
+  function tbMark(x, gone) {
+    var lines = t(x.text) ? t(x.text).split(/\n/) : [];
+    if (!gone) lines.push("[picture " + x.photos.length + "]");
+    else lines = lines.filter(function (l) { return t(l) !== "[picture " + gone + "]"; }).map(function (l) {
+      var k = t(l).match(/^\[picture (\d+)\]$/); return k && +k[1] > gone ? "[picture " + (k[1] - 1) + "]" : l;
+    });
+    x.text = lines.join("\n");
+  }
+  function tbParas(text, x) {
+    var L = [], put = false, lines = t(text).split(/\n/).map(t).filter(Boolean), all = x && !(x.vidMode === "real" && t(x.dcVideoSrc)) && x.vidMode !== "still" ? x.photos || [] : [], used = [];
+    lines.forEach(function (line) { var k = line.match(/^\[picture (\d+)\]$/); if (k && all[k[1] - 1]) used.push(all[k[1] - 1]); });
+    var rest = x ? tbPhotos(x, used.length ? all.filter(function (p) { return used.indexOf(p) < 0; }) : null) : [];
+    lines.forEach(function (line) {
+      var k = line.match(/^\[picture (\d+)\]$/);
+      if (line === "[photos]") { L = L.concat(rest); put = true; }
+      else if (k) { if (all[k[1] - 1]) L = L.concat(tbPhotos({}, [all[k[1] - 1]])); }
       else L.push("<p>" + fmt(line) + "</p>");
     });
-    return put ? L : L.concat(photos || []);
+    return put ? L : L.concat(rest);
   }
   // an old-style chain: each reblog's name line, then the post they reblogged in a quoted box, then what they added
   function tbSaid(c, a) { return '<p class="who">' + (isProfile(c) ? pSpan("handle", c, a, tbName(c, a)) : '<span class="fake-link">' + esc(tbName(c)) + "</span>") + ":</p>"; }
-  function tbNest(chain, own) {
-    if (!chain.length) return own;
-    var inner = tbParas(chain[0].text, tbPhotos(chain[0]));
-    for (var k = 1; k <= chain.length; k++) {
-      var p = chain[k - 1], c = char(p.who);
-      inner = [tbSaid(c, accOf(c, p.acc, "tb")), '<div class="tb-quoted">'].concat(inner, ["</div>"], k < chain.length ? tbParas(chain[k].text, tbPhotos(chain[k])) : own);
-    }
+  // each blog's name goes on top: the first post innermost, and each reblog puts its name above and what it added below
+  // (the post's own blog is last: its name at the very top, its words at the very bottom)
+  function tbNest(chain, m, own) {
+    var items = chain.map(function (e) { return { who: e.who, acc: e.acc, words: tbParas(e.text, e) }; }).concat([{ who: m.from, acc: m.acc, words: own }]), inner = null;
+    items.forEach(function (x) {
+      var c = char(x.who), said = c ? [tbSaid(c, accOf(c, x.acc, "tb"))] : [];
+      inner = said.concat(inner ? ['<div class="tb-quoted">'].concat(inner, ["</div>"]) : [], x.words);
+    });
     return inner;
   }
   function tbAskPfp(c, a) { return tbAvatar("tb-ask-pfp", c, a); }
@@ -1298,12 +1313,12 @@
     if (!m.noTop && c) L = L.concat(tbBlogLine("top", { who: m.from, acc: m.acc, reblog: m.reblog, follow: m.follow, checks: m.checks, noMenu: m.noMenu },
       (t(m.rbFrom) ? "Reblogged <b>" + esc(t(m.rbFrom)) + "</b> &middot; " : "") + esc(t(m.time))));
     var T = [];
-    if (t(m.title)) T.push('<p class="title">' + fmt(t(m.title)) + "</p>");
-    var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), own = tbParas(m.text, tbPhotos(m)), old = tbIsOld(b, m);
-    if (old) { T = T.concat(tbNest(chain, own)); own = []; }
+    if (t(m.title)) T.push('<p class="' + (tbIsOld(b, m) ? "tb-title" : "title") + '">' + fmt(t(m.title)) + "</p>");
+    var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), own = tbParas(m.text, m), old = tbIsOld(b, m);
+    if (old) { T = T.concat(tbNest(chain, m, own)); own = []; }
     else chain.forEach(function (e) {
       T.push('<div class="tb-reblog">');
-      T = T.concat(tbBlogLine("tb-blog", e, esc(t(e.time))), tbParas(e.text, tbPhotos(e)), ["</div>"]);
+      T = T.concat(tbBlogLine("tb-blog", e, esc(t(e.time))), tbParas(e.text, e), ["</div>"]);
     });
     if (!old) (m.asks || []).forEach(function (q) {
       var qc = char(q.who); if (!qc) return;
@@ -2464,16 +2479,17 @@
     var P = "blocks." + bi + ".msgs." + mi, h = [], old = tbIsOld(b, m), c = char(m.from);
     if (!m.tbChain) m.tbChain = []; if (!m.asks) m.asks = [];
     var chain = m.tbChain.length > 0;
-    h.push('<li class="fb-msg"><div class="fb-row"><p class="hint"><b>Post ' + (mi + 1) + "</b></p>" + rowTools(bi, mi, m, true) + "</div>");
+    // the top row: the post, when it was posted (by the last blog below), and its buttons
+    h.push('<li class="fb-msg"><div class="fb-row"><p class="hint"><b>Post ' + (mi + 1) + "</b></p>" + (m.noTop ? "" : field(P + ".time", "", { ph: "2h ago", cls: "fb-time" })) + rowTools(bi, mi, m, true) + "</div>");
     if (m.open) {
       h.push('<div class="fb-extras">' + fmtButtons());
-      h.push('<h4 class="fb-h">The name line at the top</h4>' + '<div class="fb-row">' + field(P + ".time", "", { ph: "2h ago", cls: "fb-time" }) + field(P + ".noTop", "No name line at the top", { type: "check", re: true }) + "</div>");
+      h.push('<h4 class="fb-h">The name line at the top</h4>' + (c ? '<p class="hint">' + esc(nameOf(c)) + (chain ? ", the last reblog below" : ", who posted it") + ".</p>" : "") + field(P + ".noTop", "No name line at the top", { type: "check", re: true }));
       if (!m.noTop) h.push((isProfile(c) ? accField(P + ".acc", c, "tb") : "") + '<div class="fb-row">' +
         field(P + ".reblog", "Green reblog badge", { type: "check" }) + field(P + ".follow", "Follow button", { type: "check" }) +
         field(P + ".checks", "", { type: "select", options: [["", "No checkmarks"], ["2", "2 checkmarks"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"], ["blue", "2 blue"]] }) + "</div>" +
         field(P + ".rbFrom", "Reblogged from", { ph: "sleepy-teapot-82" }));
       // on a dashboard (or a run of posts with one already old style) each post can be old or new style
-      if (b.type === "tbfeed" || b.type === "tbone" && m.oldStyle) h.push(field(P + ".oldStyle", "Old-style post: each reblog in a box, inside the one after it", { type: "check", re: true }));
+      if (b.type === "tbfeed" || b.type === "tbone" && m.oldStyle) h.push(field(P + ".oldStyle", b.type === "tbfeed" ? (b.tbOld ? "Old style (like the rest of the dashboard)" : "Just this post in the old style") : "Old-style post: each reblog in a box, inside the one after it", { type: "check", re: true }));
       h.push("</div>");
     }
     h.push(field(P + ".title", "", { ph: "A title, in big letters at the top (optional)" }));
@@ -2483,7 +2499,7 @@
       h.push('<div class="fb-acct"><p class="hint"><b>' + (k === 0 ? "Original post" : "Reblog") + "</b></p>" +
         '<div class="fb-row">' + field(X + ".who", "", { type: "select", re: true, options: castOptions() }) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
         (m.open && !old ? tbBlogFields(X, e, "5h ago", true) : "") +
-        field(X + ".text", "", { type: "area", rows: 2, ph: k === 0 ? "The first post, one paragraph per line. A line saying [photos] is where the pictures go" : "What they added" }) +
+        field(X + ".text", "", { type: "area", rows: 2, ph: k === 0 ? "The first post, one paragraph per line. A line saying [photos] is where the pictures go" : "What they added. Move a [picture 1] line to where that picture goes" }) +
         tbEntryPics(X, bi, mi, k, e) + "</div>");
     });
     // the last one: the blog whose name is at the top of the post
@@ -4895,9 +4911,15 @@
   }
   // plain paragraphs (and one photos box, marked [photos] in the words)
   function tbParasBack(ns, m) {
-    var lines = [], seen = false;
-    ns.forEach(function (n) {
+    var lines = [], seen = false, boxes = ns.filter(function (n) { return is(n, "div.photos"); });
+    ns.forEach(function (n, i) {
       if (is(n, "p") && !n.className) lines.push(textBack(inl(n)));
+      // more than one picture box: each one before the last box at the end is a single picture, at a [picture N] line
+      else if (m && is(n, "div.photos") && boxes.length > 1 && !(n === boxes[boxes.length - 1] && i === ns.length - 1)) {
+        if (n.className !== "photos") no();
+        var one = { photos: [] }; tbPhotosBack(n, one); if (one.photos.length !== 1) no();
+        m.photos = (m.photos || []).concat(one.photos); lines.push("[picture " + m.photos.length + "]");
+      }
       else if (m && is(n, "div.photos") && !seen) { seen = true; tbPhotosBack(n, m); lines.push("[photos]"); }
       else no();
     });
@@ -4928,15 +4950,18 @@
     m.rows = rows.every(function (n) { return n === 1; }) ? "" : rows.join(" ");
   }
   // an old-style chain: a who line and a tb-quoted box, then what was added; the box can hold another the same way
+  // gives the chain inside, and this blog (who, acc) with what it added (rest)
   function tbNestBack(ns) {
-    if (is(ns[0], "p.who") && is(ns[1], "div.tb-quoted")) {
-      var sk = inl(ns[0]), nm = sk[0], colon = sk[1];
-      if (sk.length !== 2 || !is(nm, "span.fake-link, span.handle") || colon.nodeType !== 3 || colon.nodeValue !== ":") no();
-      var c = tbBlog(nm, null), sub = tbNestBack(kids(ns[1])), e = { who: c.id, acc: tbAccOf(nm), photos: [] };
+    if (!is(ns[0], "p.who")) no();
+    var sk = inl(ns[0]), nm = sk[0], colon = sk[1];
+    if (sk.length !== 2 || !is(nm, "span.fake-link, span.handle") || colon.nodeType !== 3 || colon.nodeValue !== ":") no();
+    var c = tbBlog(nm, null), chain = [], rest = ns.slice(1);
+    if (is(rest[0], "div.tb-quoted")) {
+      var sub = tbNestBack(kids(rest[0])), e = { who: sub.who, acc: sub.acc, photos: [] };
       e.text = tbParasBack(sub.rest, e);
-      return { chain: sub.chain.concat([e]), rest: ns.slice(2) };
+      chain = sub.chain.concat([e]); rest = rest.slice(1);
     }
-    return { chain: [], rest: ns };
+    return { chain: chain, who: c.id, acc: tbAccOf(nm), rest: rest };
   }
   function tbPostBack(b, div) {
     var ks = kids(div), m = newMsg("", "");
@@ -4955,10 +4980,12 @@
     } else m.noTop = true;
     if (is(ks[0], "div.text")) {
       var T = kids(ks.shift());
-      if (is(T[0], "p.title")) m.title = textBack(inl(T.shift()));
+      if (is(T[0], "p.title, p.tb-title")) m.title = textBack(inl(T.shift()));
       if (is(T[0], "p.who")) {
         var r = tbNestBack(T), rp = r.rest.findIndex(function (n) { return is(n, "p.opt, details.vote, div.poll"); });
         m.oldStyle = true; m.tbChain = r.chain;
+        // the post's own blog: the name at the top, if there is one, is the same blog
+        if (m.noTop) { m.from = r.who; m.acc = r.acc; }
         // a poll after the chain is read below
         m.text = tbParasBack(rp >= 0 ? r.rest.slice(0, rp) : r.rest, m); T = rp >= 0 ? r.rest.slice(rp) : [];
       }
@@ -5502,7 +5529,7 @@
       var app = n.nodeType === 1 && (appOf(n) || appOf((renamedEls([n]) || [n])[0])), last = pieces[pieces.length - 1];
       if (app && READERS[app]) {
         // single tweets and single posts are a run of boxes, one after another
-        if ((app === "twone" || app === "twcone" && n.classList.contains("twc12") === (last && last.els && last.els[0].classList.contains("twc12")) || app === "ig" && !n.classList.contains("ig-feed") || app === "tb" && !n.classList.contains("tb-feed")) && !rest.trim() && last && last.els && appOf(last.els[0]) === app && !last.els[0].classList.contains("ig-feed")) last.els.push(n);
+        if ((app === "twone" || app === "twcone" && n.classList.contains("twc12") === (last && last.els && last.els[0].classList.contains("twc12")) || app === "ig" && !n.classList.contains("ig-feed") || app === "tb" && !n.classList.contains("tb-feed") && n.className === (last && last.els ? last.els[0].className : "")) && !rest.trim() && last && last.els && appOf(last.els[0]) === app && !last.els[0].classList.contains("ig-feed")) last.els.push(n);
         else { flush(); pieces.push({ els: [n] }); }
       } else if (n.nodeType === 1) rest += n.outerHTML;
       else if (n.nodeType === 3) rest += esc(n.nodeValue);
@@ -5676,8 +5703,8 @@
       case "dcface-add": dcFaces(b).push({ emoji: "", pic: "", alt: "" }); break;
       case "dcface-del": dcFaces(b).splice(n[1], 1); break;
       case "dcbtn-del": dcBtns(b).splice(n[1], 1); break;
-      case "photo-add": m.photos.push({ url: "", alt: "", desc: "", land: false }); break;
-      case "photo-del": m.photos.splice(n[2], 1); break;
+      case "photo-add": m.photos.push({ url: "", alt: "", desc: "", land: false }); if (/^tb/.test(b.type) && (m.tbChain || []).length) tbMark(m, 0); break;
+      case "photo-del": m.photos.splice(n[2], 1); if (/^tb/.test(b.type)) tbMark(m, n[2] + 1); break;
       case "face-add": (m.faces = m.faces || []).push(S.cast[0] ? S.cast[0].id : ""); break;
       case "face-del": m.faces.splice(n[2], 1); break;
       case "tbr-add": {
@@ -5699,8 +5726,8 @@
         break;
       case "tbv-add": (n.length > 2 ? m.tbChain[n[2]] : m).vidMode = "still"; break;
       case "tbv-del": (n.length > 2 ? m.tbChain[n[2]] : m).vidMode = ""; break;
-      case "tbrp-add": (m.tbChain[n[2]].photos = m.tbChain[n[2]].photos || []).push({ url: "", alt: "", desc: "", land: false }); break;
-      case "tbrp-del": m.tbChain[n[2]].photos.splice(n[3], 1); break;
+      case "tbrp-add": (m.tbChain[n[2]].photos = m.tbChain[n[2]].photos || []).push({ url: "", alt: "", desc: "", land: false }); tbMark(m.tbChain[n[2]], 0); break;
+      case "tbrp-del": m.tbChain[n[2]].photos.splice(n[3], 1); tbMark(m.tbChain[n[2]], n[3] + 1); break;
       case "tba-add": (m.asks = m.asks || []).push({ who: S.cast[0] ? S.cast[0].id : "", verb: "asked", text: "" }); break;
       case "tba-del": m.asks.splice(n[2], 1); break;
       case "collab-add": collabsOf(m).push({ who: S.cast[0] ? S.cast[0].id : "", tick: false }); break;
