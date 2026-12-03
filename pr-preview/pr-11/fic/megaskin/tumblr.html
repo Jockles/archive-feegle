@@ -554,7 +554,7 @@
         </span>
         <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
         <span class="who">
-          <b><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span></b>
+          <span class="tb-reblogged"><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span> <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> oghollanovtruther</span>
           <span class="tb-detail">10y ago</span>
         </span>
       </p>
@@ -717,7 +717,7 @@
         &lt;/span&gt;
         &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
         &lt;span class="who"&gt;
-          &lt;b&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
+          &lt;span class="tb-reblogged"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt; &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; oghollanovtruther&lt;/span&gt;
           &lt;span class="tb-detail"&gt;10y ago&lt;/span&gt;
         &lt;/span&gt;
       &lt;/p&gt;
@@ -985,9 +985,9 @@
 
 <p>Old-style posts (see <a href="tumblr.html#s16-3-4">Old-Style Reblog Chains</a>) never show the badge or the line between the top line and the post, the way old Tumblr looked, so leave <code>reblog</code> off the picture there.</p>
 
-<h5 id="s16-3-2-2">16.3.2.2 A Reblog With Nothing Added</h5>
+<h5 id="s16-3-2-2">16.3.2.2 Who Reblogged Whom</h5>
 
-<p>When someone reblogs a post without adding anything, the top line shows both names, with the reblog icon between them, in bold grey. Put a <code>tb-reblogged</code> span in <code>who</code>, in place of the bold name. The <code>hide</code> span says "reblogged" for readers with the workskin switched off. Rose's quote post on the feed at the top of the chapter is a reblog of Shane's:</p>
+<p>When someone reblogs a post without adding anything, the top line shows both names, with the reblog icon between them, in bold grey. On an old-style post, it's the top line for every reblog, whether they added anything or not, like Rose's old-style post at the top of the chapter. Put a <code>tb-reblogged</code> span in <code>who</code>, in place of the bold name. The <code>hide</code> span says "reblogged" for readers with the workskin switched off. Rose's quote post on the feed at the top of the chapter is a reblog of Shane's with nothing added:</p>
 
 <div class="mob tb post">
   <p class="top">
@@ -1013,7 +1013,7 @@
   &lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>The <code>tb-detail</code> line under it is optional. The post itself goes in <code>text</code> just as it was, with nothing added: on an old-style post, that means no <code>who</code> line or <code>tb-quoted</code> box for the person reblogging.</p>
+<p>The <code>tb-detail</code> line under it is optional. With nothing added, the post itself goes in <code>text</code> just as it was: on an old-style post, that means no <code>who</code> line or <code>tb-quoted</code> box for the person reblogging.</p>
 
 <h5 id="s16-3-2-3">16.3.2.3 Verified Ticks and the Follow Button</h5>
 
@@ -1246,7 +1246,7 @@
 
 <h4 id="s16-3-4">16.3.4 Old-Style Reblog Chains</h4>
 
-<p>Before 2018, a reblog showed as a stack of quoted boxes, each one inside the last, with a grey line down the left. Old Tumblr posts still look like this on the dashboard, like the last post on the feed at the top of the chapter, where Rose has reblogged a post that's already been round Luca, Shane and Ilya.</p>
+<p>Before 2018, a reblog showed as a stack of quoted boxes, each one inside the last, with a grey line down the left. Old Tumblr posts still look like this on the dashboard, like the last post on the feed at the top of the chapter, where Rose has reblogged a post that's already been round Luca, Shane and Ilya. Its top line says who reblogged whom, with a <code>tb-reblogged</code> span (see <a href="tumblr.html#s16-3-2-2">Who Reblogged Whom</a>).</p>
 
 <h5 id="s16-3-4-1">16.3.4.1 One Reblog</h5>
 
@@ -1311,7 +1311,7 @@
     &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
-      &lt;b&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
+      &lt;span class="tb-reblogged"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt; &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; oghollanovtruther&lt;/span&gt;
       &lt;span class="tb-detail"&gt;10y ago&lt;/span&gt;
     &lt;/span&gt;
   &lt;/p&gt;
