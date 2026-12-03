@@ -6805,6 +6805,13 @@
 
 #workskin .tb .tb-detail b { color: #555555; }
 
+/* a reblog with nothing added: the top line says who reblogged whom, in bold grey, with the reblog icon between the names.
+   <span class="tb-reblogged">PoseyRosey <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> oghollanovtruther</span>
+   It goes in the who part instead of the name. */
+#workskin .tb .who > .tb-reblogged { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #999999; font-size: 1.08em; font-weight: bold; line-height: 1.3; }
+#workskin .tb .who > .tb-reblogged:only-child { line-height: 38px; }
+#workskin .tb .tb-reblogged .ic { margin: 0 0.2em; opacity: 0.45; }
+
 /* round profile picture (initials), colour1-colour10 for colours; add "rb" for the green reblog badge */
 /* initials by default; colour1-colour10 are the colours (set in the CORE), or put a picture
    or a profile inside it with a pfp span */
@@ -7438,6 +7445,7 @@
 }
 
 #workskin .tb.theme-dark .tb-detail b { color: #cfcfcf; }
+#workskin .tb.theme-dark .who > .tb-reblogged { color: #8a8a8a; }
 
 #workskin .tb.theme-dark .stats { color: #bdbdbd; }
 
