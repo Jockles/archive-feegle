@@ -8829,6 +8829,15 @@
   font-size: 0.9em;
 }
 
+/* ---------- Gmail: Attachments ---------- */
+/* Gmail shows attachments as cards under the email. Put them in a line of their own at the end of gm-body:
+   <p class="mail-field"><span class="mail-attachment doc">seating-plan.doc</span> <span class="mail-attachment img">mustard.jpg</span></p> */
+#workskin .gm .mail-field { margin: 0.9em 0 0 0; padding: 0.6em 0 0 0; border-top: 1px solid #e0e0e0; }
+#workskin .gm .mail-attachment { display: inline-block; margin: 0.2em 0.4em 0.2em 0; padding: 0.4em 0.8em; border: 1px solid #dadce0; border-radius: 8px; background: #ffffff; color: #3c4043; font-size: 0.9em; }
+#workskin .gm .mail-attachment::before { margin-right: 0.4em; }
+#workskin .gm.theme-dark .mail-field { border-top-color: #3c4043; }
+#workskin .gm.theme-dark .mail-attachment { border-color: #5f6368; background: #2d2e30; color: #e8eaed; }
+
 /* ---------- Gmail: The email being replied to (quote) ---------- */
 /* the earlier email, quoted under the reply, inside gm-body:
    <div class="quote"><p>On Sat, 25 Jan, Yuna Hollander wrote:</p><p>the earlier email</p></div> */
