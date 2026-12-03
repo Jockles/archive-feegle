@@ -3014,10 +3014,14 @@
     return '<a class="tl' + (egg ? " egg" : "") + '" href="#t"><span class="orig">' + shown + '</span><span class="tltn"><span class="hide"> (</span>' + hidden + '<span class="hide">)</span></span></a>';
   }
   // the story text for the HTML: each paragraph on its own line, and loose words put in paragraphs
-  function storyHTML(html) {
+  // bare: words typed straight into the HTML without paragraphs stay that way
+  function storyHTML(html, bare) {
     var box = document.createElement("div"), lines = [], loose = "";
     box.innerHTML = cleanStory(html);
-    function flush() { if (loose.replace(/<br>/g, "").trim()) lines.push("<p>" + loose.trim().replace(/^(<br>)+|(<br>)+$/g, "") + "</p>"); loose = ""; }
+    function flush() {
+      if (loose.replace(/<br>/g, "").trim()) lines.push(bare ? loose.trim().replace(/<br>\s*/g, "<br>\n") : "<p>" + loose.trim().replace(/^(<br>)+|(<br>)+$/g, "") + "</p>");
+      loose = "";
+    }
     box.childNodes.forEach(function (n) {
       var tag = n.nodeType === 1 ? n.tagName.toLowerCase() : "";
       if (STORY_BLOCKS.test(tag)) {
@@ -3151,9 +3155,9 @@
       var gist = b.html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 80);
       h.push('<div class="fb-bhead"><button type="button" class="fb-fold" data-act="blk-fold:' + i + '" aria-expanded="' + !b.fold + '">' +
         (b.fold ? "&#9656; " : "&#9662; ") + "<b>" + (i + 1) + ". " + KINDS.raw + "</b>" + (b.fold && gist ? ' <span class="hint">' + esc(gist) + "</span>" : "") + "</button>" +
-        '<span class="fb-tools">' + btn("blk-up:" + i, "&uarr;", "Move up") + btn("blk-down:" + i, "&darr;", "Move down") + btn("blk-del:" + i, "&times;", "Delete this") + "</span></div>");
+        '<span class="fb-tools">' + btn("raw-story:" + i, "Make this story text", "Turn this into a story text box") + btn("blk-up:" + i, "&uarr;", "Move up") + btn("blk-down:" + i, "&darr;", "Move down") + btn("blk-del:" + i, "&times;", "Delete this") + "</span></div>");
       if (!b.fold) h.push(field(P + ".html", "The HTML", { type: "area", rows: 8 }) +
-        '<p class="hint">This HTML goes out just as it is. It\'s something the builder can\'t make in boxes, like a chat from another skin or a chat changed by hand. You can change it here, and if it becomes a chat the builder makes, it turns into boxes.</p>');
+        '<p class="hint">This HTML goes out just as it is. It\'s something the builder can\'t make in boxes, like a chat from another skin or a chat changed by hand. You can change it here, and if it becomes a chat the builder makes, it turns into boxes. If it\'s really your story (pasted from Ellipsus, Google Docs or the like), press <b>Make this story text</b>.</p>');
       h.push("</section>");
       return h.join("");
     }
@@ -5096,7 +5100,7 @@
     reps.sort(function (x, y) { return y[0] - x[0]; }).forEach(function (r) { text = text.slice(0, r[0]) + r[2] + text.slice(r[1]); });
     return text;
   }
-  function blockHTML(b) { return b.type === "raw" ? t(b.html) : b.type === "text" ? storyHTML(b.html) : onePerLine(appHTML(b)); }
+  function blockHTML(b) { return b.type === "raw" ? t(b.html) : b.type === "text" ? storyHTML(b.html, b.bare) : onePerLine(appHTML(b)); }
   function appHTML(b) {
     var pov = char(b.pov);
     curAlts = altsOf(b);
@@ -5109,7 +5113,7 @@
     if (b.type === "twdm") return twdmHTML(b);
     if (b.type === "igfeed" || b.type === "igone") return igFeedHTML(b);
     if (b.type === "tbfeed" || b.type === "tbone") return tbFeedHTML(b);
-    if (b.type === "text") return storyHTML(b.html);
+    if (b.type === "text") return storyHTML(b.html, b.bare);
     if (b.type === "igdm") return igdmHTML(b);
     if (isDc(b)) return dcHTML(b);
     return "";
@@ -5130,6 +5134,33 @@
     return "";
   }
   function rawBlock(html) { var b = newBlock("raw"); b.html = html.trim(); return b; }
+  // HTML with the bits that change nothing taken out: plain spans and divs, b and i, and empty paragraphs
+  function plainer(html) {
+    var box = document.createElement("div");
+    box.innerHTML = html;
+    box.querySelectorAll("span, div, b, i").forEach(function (n) {
+      if (n.attributes.length) return;
+      if (n.tagName === "SPAN") { n.replaceWith.apply(n, Array.prototype.slice.call(n.childNodes)); return; }
+      var to = document.createElement({ DIV: "p", B: "strong", I: "em" }[n.tagName]);
+      while (n.firstChild) to.appendChild(n.firstChild);
+      n.replaceWith(to);
+    });
+    box.querySelectorAll("p").forEach(function (n) { if (!n.attributes.length && !n.textContent.replace(/\u00a0/g, " ").trim() && !n.querySelector("img, a")) n.remove(); });
+    return box.innerHTML;
+  }
+  // the tags a story text box would take out, keeping just their words
+  function notStory(html) {
+    var box = document.createElement("div"), seen = [];
+    box.innerHTML = html;
+    box.querySelectorAll("*").forEach(function (n) {
+      var tag = n.tagName.toLowerCase(), cls = n.getAttribute("class");
+      if (n.closest("a.tl")) return; // translations and easter eggs are kept
+      if (!cls && (STORY_TAGS[n.tagName] || tag === "span")) return;
+      var name = "<" + tag + (cls ? ' class="' + cls + '"' : "") + ">";
+      if (seen.indexOf(name) < 0) seen.push(name);
+    });
+    return seen;
+  }
   // one chat's HTML into a block, or null if it isn't one this builder makes in just that way
   // a one-off already in the cast who looks different here (another colour or picture) is read as someone new
   var ownLooks = false;
@@ -5422,9 +5453,13 @@
     var pieces = [], rest = "";
     function flush() { if (rest.trim()) pieces.push({ html: rest }); rest = ""; }
     // writing between the chats: story text, if a story text box gives back the same HTML, or else kept as it was
+    // plain spans, b and i, and empty paragraphs (like a paste from Ellipsus) make no difference to how it looks
     function story(html) {
-      var b = newBlock("text"); b.html = cleanStory(html);
-      return canon(storyHTML(b.html)) === canon(html) ? b : null;
+      var b = newBlock("text"), c = canon(plainer(html));
+      b.html = cleanStory(html);
+      if (canon(storyHTML(b.html)) === c) return b;
+      b.bare = true;
+      return canon(storyHTML(b.html, true)) === c ? b : null;
     }
     box.childNodes.forEach(function (n) {
       // a chat from before a container's class was renamed is found by its new name
@@ -5448,7 +5483,8 @@
       box.innerHTML = b.html;
       box.childNodes.forEach(function (n) {
         var h = n.nodeType === 1 ? n.outerHTML : n.nodeType === 3 ? esc(n.nodeValue) : "", last = out[out.length - 1];
-        if (!h.trim()) { if (last) last.h += h; return; }
+        // a line break goes with the words around it
+        if (!h.trim() || h === "<br>" && last) { if (last) last.h += h; return; }
         var kind = story(h) ? "text" : "raw";
         if (last && last.kind === kind) last.h += h; else out.push({ kind: kind, h: h });
       });
@@ -5546,6 +5582,13 @@
         // new chats, feeds and posts start in dark mode
         var nb = newBlock(a[1]); if (nb.type !== "text" && nb.type !== "raw") nb.theme = "theme-dark";
         S.blocks.push(nb); break;
+      }
+      case "raw-story": {
+        // HTML pasted in the wrong place: it becomes story text, keeping the words and simple formatting
+        var rb = S.blocks[n[0]], lost = notStory(rb.html);
+        if (lost.length && !confirm("Story text can't keep these, so they'll be taken out and only their words kept:\n\n" + lost.join("\n") + "\n\nMake this story text anyway?")) return;
+        rb.type = "text"; rb.html = cleanStory(rb.html); delete rb.bare; rb.fold = false;
+        break;
       }
       case "blk-fold": S.blocks[n[0]].fold = !S.blocks[n[0]].fold; break;
       case "blk-up": move(S.blocks, n[0], -1); break;
