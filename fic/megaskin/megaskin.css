@@ -7015,14 +7015,18 @@
 #workskin .tb .text > .tb-reblog:first-child { border-top: 0; }
 
 /* OLD-STYLE REBLOG CHAINS (before 2018), with grey bars down the side.
-   Each reblog is a name line, then that blog's post in a tb-quoted box, then what they added.
-   Put a box inside a box for each reblog further back, as deep as you like.
-   <p class="who"><span class="fake-link">name</span>:</p>
+   The reblogger's name line goes on top, then the post they reblogged in a tb-quoted box (with that blog's own name line first inside it), then what they added.
+   Put a box inside a box for each reblog further back, as deep as you like. A title, if there is one, goes above everything.
+   <p class="tb-title">title</p>
+   <p class="who"><span class="fake-link">reblogger</span>:</p>
    <div class="tb-quoted">
+     <p class="who"><span class="fake-link">name</span>:</p>
      ...the post they reblogged...
    </div>
-   <p>what they added</p> */
+   <p>what the reblogger added</p> */
 #workskin .tb .text p.who { min-height: 0; margin: 0.6em 0 0.3em 0; padding: 0 0.9em; }
+#workskin .tb .tb-quoted > p.who:first-child { margin-top: 0; }
+#workskin .tb .text .tb-title { margin: 0.6em 0 0.4em 0; padding: 0 0.9em; font-size: 1.3em; font-weight: bold; line-height: 1.3; }
 #workskin .tb p.who .fake-link,
 #workskin .tb p.who .handle { color: inherit; text-decoration: underline; font-weight: normal; }
 #workskin .tb .tb-quoted {
