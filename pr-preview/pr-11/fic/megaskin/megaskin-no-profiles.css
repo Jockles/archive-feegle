@@ -6615,12 +6615,13 @@
 #workskin .tb .stats > p { margin: 0; padding: 0; }
 
 #workskin .tb .who { display: block; min-height: 38px; margin-left: 48px; overflow: hidden; }
+#workskin .tb .top .who,
+#workskin .tb .tb-blog .who { display: flex; flex-direction: column; justify-content: center; }
 
 /* the name stays on one line, and checkmarks that run out of room are cut off where the menu starts, like the app */
 #workskin .tb .who > b { display: block; overflow: hidden; white-space: nowrap; font-weight: bold; line-height: 1.3; }
 
-/* a name with no line under it sits level with the middle of the picture */
-#workskin .tb .who > b:only-child { line-height: 38px; }
+/* (the who part is a column centred on the picture, so a name with no line under it sits level with the middle) */
 
 #workskin .tb .tb-detail { display: block; font-size: 0.85em; color: #6c7a8b; }
 
@@ -6630,7 +6631,6 @@
    <span class="tb-reblogged">PoseyRosey <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> oghollanovtruther</span>
    It goes in the who part instead of the name. */
 #workskin .tb .who > .tb-reblogged { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #999999; font-size: 1.08em; font-weight: bold; line-height: 1.3; }
-#workskin .tb .who > .tb-reblogged:only-child { line-height: 38px; }
 #workskin .tb .tb-reblogged .ic { margin: 0 0.2em; opacity: 0.45; }
 
 /* round profile picture (initials), colour1-colour10 for colours; add "rb" for the green reblog badge */
@@ -6996,16 +6996,25 @@
 #workskin .tb > .tb-notes:last-child { padding-bottom: 0.9em; }
 /* notes in the bottom row: notes on the left, the buttons on the right */
 #workskin .tb .stats > .tb-notes { flex: 1 1 auto; padding: 0; font-size: 0.85em; }
-#workskin .tb .stats:has(> .tb-notes) { padding-top: 0.7em; padding-bottom: 0.8em; }
-#workskin .tb .stats:has(> .tb-notes) .stat { flex: none; margin-left: 1.1em; }
+/* on an old-style post the buttons sit together on the right, with or without notes */
+#workskin .tb:has(> .text > p.who:first-child) .stats,
+#workskin .tb:has(> .text > .tb-title:first-child) .stats,
+#workskin .tb:has(> .tb-via) .stats,
+#workskin .tb:has(> .tb-notes) .stats,
+#workskin .tb:has(> .stats > .tb-notes) .stats,
+#workskin .tb.old .stats { justify-content: flex-end; padding-top: 0.7em; padding-bottom: 0.8em; }
+#workskin .tb:has(> .text > p.who:first-child) .stats .stat,
+#workskin .tb:has(> .text > .tb-title:first-child) .stats .stat,
+#workskin .tb:has(> .tb-via) .stats .stat,
+#workskin .tb:has(> .tb-notes) .stats .stat,
+#workskin .tb:has(> .stats > .tb-notes) .stats .stat,
+#workskin .tb.old .stats .stat { flex: none; margin-left: 1.1em; }
 
 /* OPTION side: the picture sits outside the post on the left, with a little pointer into the box, like old Tumblr on a computer.
    <div class="mob tb post side"> */
 #workskin .mob.tb.side { position: relative; overflow: visible; margin-left: 58px; }
 #workskin .mob.tb.side .top .avatar { position: absolute; top: 0; left: -56px; width: 46px; height: 46px; }
 #workskin .mob.tb.side .top .who { margin-left: 0; min-height: 0; }
-#workskin .mob.tb.side .who > b,
-#workskin .mob.tb.side .who > .tb-reblogged { line-height: 1.3; }
 #workskin .mob.tb.side::before { content: ''; position: absolute; top: 16px; left: -7px; width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 7px solid #ffffff; }
 #workskin .mob.tb.side.theme-dark::before { border-right-color: #1f1f1f; }
 
