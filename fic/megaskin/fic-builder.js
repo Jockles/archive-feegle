@@ -2288,7 +2288,7 @@
     "blocks.N.msgs.N.contact": "Shares someone's contact: a card with their picture and name, and a 'Message' button. Pick them from the cast. The message words aren't used.",
     "blocks.N.look": "The plain email window, or an email site or app from the years. Every look except the plain one needs its own CSS too (Hotmail, Yahoo Mail or Outlook), as well as the Email CSS.",
     "blocks.N.theme:mail": "A light or dark look. Only the plain email, the Outlook app from 2018 and the Yahoo Mail app from 2019 have a dark mode.",
-    "blocks.N.width:mail": "'Phone width' is a phone-sized box. 'Full width' fills the page, and 'Three-quarter width' fills three-quarters of it. The apps are always phone width.",
+    "blocks.N.width:mail": "'Phone width' is the size of a phone. 'Three quarter' makes it three-quarters of the page, like a window or tab open on a computer: wider than a phone, but narrower than the story. On a screen narrower than a phone, it shrinks to fit. 'Full width' fills the page. (In the code, three quarter is the class tab.)",
     "blocks.N.scroll:mail": "For a long email. 'Scroll inside the box' keeps it phone-sized and readers scroll the email. 'Show it all' makes the box as long as the email.",
     "blocks.N.photo": "The Yahoo Mail app from 2013 let you pick a photo to sit behind your email. Leave it empty for the blue background.",
     "blocks.N.photoAlt": ALT,
@@ -2309,7 +2309,7 @@
     "blocks.N.noBtns": "The bar of buttons at the bottom, like Reply and Forward.",
     "blocks.N.btns": "The buttons, typed in, one per line. Each look starts with its own.",
     "blocks.N.theme:gm": "A light or dark look.",
-    "blocks.N.width:gm": "'Phone width' looks like a phone. 'Full width' fills the page.",
+    "blocks.N.width:gm": "'Phone width' is the size of a phone. 'Three quarter' makes it three-quarters of the page, like a window or tab open on a computer: wider than a phone, but narrower than the story. On a screen narrower than a phone, it shrinks to fit. 'Full width' fills the page. (In the code, three quarter is the class tab.)",
     "blocks.N.scroll:gm": "For a long thread. 'Scroll inside the phone' keeps it phone-sized and readers scroll the emails. 'Show it all' makes it as long as the thread.",
     "blocks.N.noTitle": "The subject line at the top, with the star. Untick it if you're only showing replies from further down a thread.",
     "blocks.N.subject:gm": "The thread's subject, at the very top.",
@@ -5544,6 +5544,8 @@
     MAIL_LOOKS.forEach(function (g) { g.looks.forEach(function (l) { if (l[0] === (key || "")) f = { key: l[0], label: l[1], btns: l[2], title: l[3], can: l[4], group: g.group }; }); });
     return f;
   }
+  // tab is the Three quarter size: like a window on a computer
+  var MAIL_WIDTHS = [["", "Phone width"], ["tab", "Three quarter"], ["wide", "Full width"]];
   function mailButtons(key) { return key ? "Reply\nReply all\nForward" : "Reply\nForward\nDelete"; }
   function newMail(b) {
     b.look = ""; b.headBtns = "_ X"; b.title = ""; b.noHeader = false; b.from = ""; b.fromAcc = ""; b.fromText = "";
@@ -5561,7 +5563,7 @@
     var l = mailLook(b.look), c = ["mob", "mail"];
     if (b.look) c.push(b.look);
     if (b.theme === "theme-dark" && l.can.dark) c.push("theme-dark");
-    if (b.width === "wide" && (l.can.web || l.can.wide) || b.width === "three-quarter" && l.can.web) c.push(b.width);
+    if (b.width === "wide" || b.width === "tab") c.push(b.width);
     if (b.scroll) c.push(b.scroll);
     return c.join(" ");
   }
@@ -5605,7 +5607,7 @@
     var looks = MAIL_LOOKS.map(function (g) { return { group: g.group, options: g.looks.map(function (x) { return [x[0], x[1]]; }) }; });
     h.push('<div class="fb-grid"><div>' + field(P + ".look", "Which look", { type: "select", re: true, options: looks }) + "</div>" +
       (l.can.dark ? "<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>" : "") +
-      (l.can.web || l.can.wide ? "<div>" + field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]].concat(l.can.web ? [["three-quarter", "Three-quarter width"]] : []) }) + "</div>" : "") +
+      "<div>" + field(P + ".width", "Width", { type: "select", options: MAIL_WIDTHS }) + "</div>" +
       "<div>" + field(P + ".scroll", "Long emails", { type: "select", options: [["", "Scroll inside the box"], ["no-scroll", "Show it all"]] }) + "</div></div>");
     if (b.look) h.push('<p class="hint">This look needs the ' + l.group + " CSS too.</p>");
     if (!l.can.dark && b.theme === "theme-dark") h.push('<p class="hint">This look has no dark mode, so it\'s always light.</p>');
@@ -5638,7 +5640,7 @@
       if (c === "mob" || c === "mail") return;
       if (mailLook(c) && c) { if (look) no(); look = c; }
       else if (c === "theme-dark") b.theme = c;
-      else if (c === "wide" || c === "three-quarter") b.width = c;
+      else if (c === "wide" || c === "tab") b.width = c;
       else if (c === "no-scroll") b.scroll = c;
       else no();
     });
@@ -5745,7 +5747,7 @@
   function gmSettings(b, i) {
     var P = "blocks." + i, h = [];
     h.push('<div class="fb-grid"><div>' + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div><div>" +
-      field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
+      field(P + ".width", "Width", { type: "select", options: MAIL_WIDTHS }) + "</div><div>" +
       field(P + ".scroll", "Long threads", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>");
     h.push(field(P + ".noTitle", "Subject line at the top", { type: "check", inv: true, re: true }));
     if (!b.noTitle) h.push('<div class="fb-grid"><div>' + field(P + ".subject", "Subject", { ph: "Sunday dinner" }) + "</div><div>" + field(P + ".gmLabel", "Label after it", { ph: "Inbox" }) + "</div></div>");
@@ -5768,7 +5770,7 @@
   // a Gmail thread, in just the order the builder writes it
   READERS.gm = function (els) {
     var el = els[0], b = newBlock("gm"); if (els.length !== 1) no();
-    settings(b, el, "gm");
+    settings(b, el, "gm", function (c) { if (c === "tab") { b.width = c; return true; } });
     var ks = kids(el), cell = function (tr) { return kids(tr).map(function (x) { return is(x, "td") ? x : no(); }); };
     var rows = function (tb) { var tk = kids(tb); if (tk.length !== 1 || !is(tk[0], "tbody")) no(); return kids(tk[0]).map(function (x) { return is(x, "tr") ? cell(x) : no(); }); };
     if (is(ks[0], "table")) {
