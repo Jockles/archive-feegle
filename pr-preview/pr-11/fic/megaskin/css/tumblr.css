@@ -283,6 +283,7 @@
 }
 /* inside a box, the text sits a little in from the bar */
 #workskin .tb .tb-quoted p { padding: 0 0 0 0.9em; }
+/* every level steps in again, with no limit: a long chain squeezes the text, like real old Tumblr. That's on purpose */
 #workskin .tb .tb-quoted .tb-quoted { margin-left: 0.9em; margin-right: 0; }
 
 /* pictures and videos in a quoted box sit in from the bar like the text */
