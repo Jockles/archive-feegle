@@ -1313,7 +1313,7 @@
     if (!m.noTop && c) L = L.concat(tbBlogLine("top", { who: m.from, acc: m.acc, reblog: m.reblog, follow: m.follow, checks: m.checks, noMenu: m.noMenu },
       (t(m.rbFrom) ? "Reblogged <b>" + esc(t(m.rbFrom)) + "</b> &middot; " : "") + esc(t(m.time))));
     var T = [];
-    if (t(m.title)) T.push('<p class="' + (tbIsOld(b, m) ? "tb-title" : "title") + '">' + fmt(t(m.title)) + "</p>");
+    if (t(m.title)) T.push('<p class="tb-title">' + fmt(t(m.title)) + "</p>");
     var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), own = tbParas(m.text, m), old = tbIsOld(b, m);
     if (old) { T = T.concat(tbNest(chain, m, own)); own = []; }
     else chain.forEach(function (e) {
@@ -1336,7 +1336,8 @@
     var tags = t(m.tbTags).split(/\s*(?=#)/).map(t).filter(Boolean);
     if (tags.length) L.push('<p class="tb-tags">' + tags.map(esc).join(" &nbsp;") + "</p>");
     var foot = [];
-    if (t(m.via)) foot.push('<p class="tb-via"><span class="ic ic-reblog">&#8644;</span> ' + esc(t(m.via)) + "</p>");
+    // where it came from: a blog, a website, or the app it was posted with
+    if (t(m.via)) foot.push('<p class="tb-via">' + esc(t(m.via)) + "</p>");
     if (t(m.notes) || t(m.notesDate)) foot.push('<p class="tb-notes">' + (t(m.notes) ? "<b>" + esc(t(m.notes)) + " " + plural(m.notes, "note", "notes") + "</b>" : "") + (t(m.notes) && t(m.notesDate) ? " " : "") + esc(t(m.notesDate)) + "</p>");
     var st = [];
     if (!m.noStats) {
@@ -2537,7 +2538,7 @@
     h.push('<h4 class="fb-h">Notes, reblogs and likes</h4>' + field(P + ".noStats", "No replies, reblogs and likes row", { type: "check", re: true }));
     if (!m.noStats) h.push('<div class="fb-grid"><div>' + field(P + ".replies", "Replies", { ph: "31" }) + field(P + ".noReplies", "No replies button", { type: "check" }) + "</div><div>" +
         field(P + ".reblogs", "Reblogs", { ph: "1,204" }) + "</div><div>" + field(P + ".likes", "Likes", { ph: "2,982" }) + "</div><div>" + field(P + ".noShare", "No share button", { type: "check" }) + "</div></div>");
-    h.push('<div class="fb-grid"><div>' + field(P + ".via", "Via (old style)", { ph: "oghollanovtruther" }) + "</div><div>" + field(P + ".notes", "Notes", { ph: "4,812" }) + "</div><div>" +
+    h.push('<div class="fb-grid"><div>' + field(P + ".via", "Where it came from", { ph: "via Tumblr for iPhone" }) + "</div><div>" + field(P + ".notes", "Notes", { ph: "4,812" }) + "</div><div>" +
         field(P + ".notesDate", "Date after the notes", { ph: "Mar 16th, 2014" }) + "</div></div>");
     h.push("</li>");
     return h.join("");
@@ -4980,7 +4981,7 @@
     } else m.noTop = true;
     if (is(ks[0], "div.text")) {
       var T = kids(ks.shift());
-      if (is(T[0], "p.title, p.tb-title")) m.title = textBack(inl(T.shift()));
+      if (is(T[0], "p.tb-title")) m.title = textBack(inl(T.shift()));
       if (is(T[0], "p.who")) {
         var r = tbNestBack(T), rp = r.rest.findIndex(function (n) { return is(n, "p.opt, details.vote, div.poll"); });
         m.oldStyle = true; m.tbChain = r.chain;
@@ -5024,7 +5025,7 @@
     function foot() {
       while (is(ks[0], "p.tb-via") || is(ks[0], "p.tb-notes")) {
         var f = ks.shift();
-        if (f.classList.contains("tb-via")) { var vk = inl(f); if (!is(vk[0], "span.ic-reblog") || vk.length !== 2 || vk[1].nodeType !== 3) no(); m.via = vk[1].nodeValue.trim(); }
+        if (f.classList.contains("tb-via")) { if (f.children.length) no(); m.via = f.textContent.trim(); }
         else { var nb = f.querySelector(":scope > b"); m.notes = nb ? nb.textContent.replace(/ notes?$/, "") : ""; var nc = f.cloneNode(true); if (nc.querySelector("b")) nc.querySelector("b").remove(); m.notesDate = nc.textContent.trim(); }
       }
     }
