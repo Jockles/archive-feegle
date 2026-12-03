@@ -9470,19 +9470,17 @@
 /* ---------- Yahoo app 2013-15 (ym13): the photo theme behind dark see-through rows ---------- */
 /* put <p class="mail-photo"><img src="..." alt="..."></p> first in the box. Without it, the blue gradient shows. Other looks hide it. */
 #workskin .mob.mail .mail-photo { display: none; }
-#workskin .mob.mail.ym13 { position: relative; border-color: #333333; background: #1d2b4c; background-image: linear-gradient(180deg, #2d4677 0%, #1a2440 100%); color: #ffffff; font-family: "Helvetica Neue", Arial, sans-serif; }
+#workskin .mob.mail.ym13 { position: relative; border-color: #333333; background: #1d2b4c; background-image: linear-gradient(180deg, #2d4677 0%, #1a2440 100%); font-family: "Helvetica Neue", Arial, sans-serif; }
 #workskin .mob.mail.ym13 > * { position: relative; z-index: 1; }
 #workskin .mob.mail.ym13 > .mail-photo { display: block; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; margin: 0; }
 #workskin .mob.mail.ym13 .mail-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 #workskin .mob.mail.ym13 .mail-header { background: transparent; text-align: center; }
-#workskin .mob.mail.ym13 .mail-header span { color: #ffffff; letter-spacing: 0; }
+#workskin .mob.mail.ym13 .mail-header span { letter-spacing: 0; }
 #workskin .mob.mail.ym13 .mail-field,
-#workskin .mob.mail.ym13 .mail-body { background: rgba(0, 0, 0, 0.35); color: #ffffff; }
-#workskin .mob.mail.ym13 .mail-field b,
-#workskin .mob.mail.ym13 .mail-signature { color: #c8d0e0; }
+#workskin .mob.mail.ym13 .mail-body { background: rgba(0, 0, 0, 0.35); }
 #workskin .mob.mail.ym13 .mail-body,
 #workskin .mob.mail.ym13 .mail-signature { border-top-color: rgba(255, 255, 255, 0.15); }
-#workskin .mob.mail.ym13 .mail-btns { border-top-color: rgba(255, 255, 255, 0.15); background: rgba(0, 0, 0, 0.5); color: #ffffff; }
+#workskin .mob.mail.ym13 .mail-btns { border-top-color: rgba(255, 255, 255, 0.15); background: rgba(0, 0, 0, 0.5); }
 
 /* ---------- Yahoo app 2015-19 (ym15): white, grey bar, purple buttons ---------- */
 #workskin .mob.mail.ym15 { font-family: Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -9508,9 +9506,8 @@
 #workskin .mob.mail.ym01 .mail-attachment { border: 0; padding: 0; background: transparent; color: #0000cc; }
 #workskin .mob.mail.ym05 .quote { border-left-color: #6a5aa8; color: #444444; }
 #workskin .mob.mail.ym05 .mail-attachment { border-color: #c8c8d4; background: #f3f3f7; color: #2c1f5c; text-decoration: none; }
-#workskin .mob.mail.ym13 .quote { border-left-color: rgba(255, 255, 255, 0.4); color: #c8d0e0; }
-#workskin .mob.mail.ym13 .quote p:first-child { color: #c8d0e0; }
-#workskin .mob.mail.ym13 .mail-attachment { border-color: rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.35); color: #ffffff; text-decoration: none; }
+#workskin .mob.mail.ym13 .quote { border-left-color: rgba(255, 255, 255, 0.4); }
+#workskin .mob.mail.ym13 .mail-attachment { border-color: rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.35); text-decoration: none; }
 #workskin .mob.mail.ym15 .quote,
 #workskin .mob.mail.ym19 .quote { border-left-color: #6001d2; color: #5b636a; }
 #workskin .mob.mail.ym15 .mail-attachment,
@@ -9518,6 +9515,46 @@
 #workskin .mob.mail.ym19.theme-dark .quote { border-left-color: #d9c6ff; color: #b0b0b8; }
 #workskin .mob.mail.ym19.theme-dark .quote p:first-child { color: #9aa0a6; }
 #workskin .mob.mail.ym19.theme-dark .mail-attachment { border-color: #333333; background: #2c2c30; color: #f0f0f0; }
+
+/* ---------- Yahoo app 2013-15 (ym13): the text colour over the photo ---------- */
+/* CHANGE THE TEXT COLOUR OVER THE PHOTO HERE. Every word over the picture uses this one colour. */
+#workskin .mob.mail.ym13,
+#workskin .mob.mail.ym13 .mail-header,
+#workskin .mob.mail.ym13 .mail-header span,
+#workskin .mob.mail.ym13 .mail-field,
+#workskin .mob.mail.ym13 .mail-field b,
+#workskin .mob.mail.ym13 .mail-body,
+#workskin .mob.mail.ym13 .mail-signature,
+#workskin .mob.mail.ym13 .quote,
+#workskin .mob.mail.ym13 .quote p:first-child,
+#workskin .mob.mail.ym13 .mail-attachment,
+#workskin .mob.mail.ym13 .mail-btns { color: #ffffff; }
+/* the labels, the signature and the email being replied to are a little softer */
+#workskin .mob.mail.ym13 .mail-field b,
+#workskin .mob.mail.ym13 .mail-signature,
+#workskin .mob.mail.ym13 .quote { opacity: 0.8; }
+
+/* dark-text: for a bright picture. Pale see-through rows with dark text. Add it beside ym13. */
+/* CHANGE THE DARK TEXT COLOUR HERE */
+#workskin .mob.mail.ym13.dark-text,
+#workskin .mob.mail.ym13.dark-text .mail-header,
+#workskin .mob.mail.ym13.dark-text .mail-header span,
+#workskin .mob.mail.ym13.dark-text .mail-field,
+#workskin .mob.mail.ym13.dark-text .mail-field b,
+#workskin .mob.mail.ym13.dark-text .mail-body,
+#workskin .mob.mail.ym13.dark-text .mail-signature,
+#workskin .mob.mail.ym13.dark-text .quote,
+#workskin .mob.mail.ym13.dark-text .quote p:first-child,
+#workskin .mob.mail.ym13.dark-text .mail-attachment,
+#workskin .mob.mail.ym13.dark-text .mail-btns { color: #1a1a1a; }
+#workskin .mob.mail.ym13.dark-text .mail-field,
+#workskin .mob.mail.ym13.dark-text .mail-body,
+#workskin .mob.mail.ym13.dark-text .mail-attachment { background: rgba(255, 255, 255, 0.6); }
+#workskin .mob.mail.ym13.dark-text .mail-btns { border-top-color: rgba(0, 0, 0, 0.15); background: rgba(255, 255, 255, 0.75); }
+#workskin .mob.mail.ym13.dark-text .mail-body,
+#workskin .mob.mail.ym13.dark-text .mail-signature { border-top-color: rgba(0, 0, 0, 0.15); }
+#workskin .mob.mail.ym13.dark-text .quote { border-left-color: rgba(0, 0, 0, 0.3); }
+#workskin .mob.mail.ym13.dark-text .mail-attachment { border-color: rgba(0, 0, 0, 0.25); }
 
 /* <<<<<<<<<< MODULE: Yahoo Mail (end) <<<<<<<<<< */
 
