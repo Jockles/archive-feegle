@@ -1974,9 +1974,74 @@
     "blocks.N.msgs.N.label:tw": "A small grey line above the tweet, like 'Promoted', or 'Only people in @name's Twitter Circle can see this Tweet'.",
     "blocks.N.msgs.N.reposted:tw": "Turns the repost button green, as if the phone owner has reposted it.",
     "blocks.N.msgs.N.noRepost:tw": "Fades out the repost button, like on a Twitter Circle tweet, which can't be reposted.",
-    "blocks.N.msgs.N.btnsTop": "Very old Tumblr: the reblog and like buttons sit at the top right of the post, not the bottom.",
-    "blocks.N.msgs.N.dateTop": "Very old Tumblr: the date sits at the top right of the post.",
-    "blocks.N.msgs.N.tbLike": "Readers can click the heart to like the post: it fills in red, and the likes (or on an old-style post, the notes) go up by one.",
+    // Tumblr
+    "blocks.N.scroll:tb": "For a long post or dashboard. 'Scroll inside the phone' keeps it phone-sized and readers scroll. 'Show it all' makes it as long as it needs to be.",
+    "blocks.N.script:tb": "The quickest way to add posts. Put each post on its own line: the blog, a colon, then the post, like 'Luca: the fridge saga continues'. Then press 'Add these posts', and they're added to the list above.",
+    "blocks.N.tbOld:tb": "New style is Tumblr from 2018 on, with each reblog under the one before. Old style is the look from before that, with each reblog in a box inside the next. Each post can still be changed on its own.",
+    "blocks.N.top:tb": "The bar along the top of the phone, with the Tumblr logo.",
+    "blocks.N.tbTabs:tb": "The Following, For you and Your tags tabs under the top bar.",
+    "blocks.N.tbTab:tb": "Which tab is underlined.",
+    "blocks.N.tbNav:tb": "The row of buttons along the bottom of the phone: home, search, communities, activity and profile.",
+    "blocks.N.tbNavOn:tb": "Which button is lit up, for the page the phone owner is on.",
+    "blocks.N.msgs.N.from:tb": "Who posted it (for a reblog, who reblogged it), from the cast list above. Their blog goes in the line at the top. The buttons: 'Extras' has more options, the arrows move the post, + adds a new post under it, and × deletes it.",
+    "blocks.N.msgs.N.acc:tb": "If this character has more than one Tumblr blog in their profile, pick which one posted this.",
+    "blocks.N.msgs.N.time:tb": "How long ago it was posted, like '2h ago', next to the name at the top.",
+    "blocks.N.msgs.N.title:tb": "A title in big letters, above the rest of the post.",
+    "blocks.N.msgs.N.text:tb": "What they posted, one paragraph per line. On a reblog it's what they added at the bottom: leave it empty for a reblog with nothing added. A line saying [photos] is where the pictures go, or [picture 2] for just one of them.",
+    "blocks.N.msgs.N.oldStyle:tb": "Shows this post the old way, with each reblog in a box inside the next.",
+    "blocks.N.msgs.N.rbQuiet:tb": "A reblog with nothing added. The top line says who reblogged it from whom, in grey. Pick both blogs here.",
+    "blocks.N.msgs.N.rbFrom:tb": "The blog this was reblogged from. On new style it shows by the time. On old style the top line works it out from the reblog before, so only fill this in to change it.",
+    "blocks.N.msgs.N.noTop:tb": "The line at the top with the blog's picture and name. Untick it to start the post with its words.",
+    "blocks.N.msgs.N.reblog:tb": "A little green reblog arrow on their picture, for a reblog. New style only.",
+    "blocks.N.msgs.N.follow:tb": "A Follow button by the name. On old style it's a small grey plus.",
+    "blocks.N.msgs.N.checks:tb": "Checkmarks after the name, like the ones bought from Tumblr's shop. New style only.",
+    "blocks.N.msgs.N.side:tb": "On a wide screen, the blog's picture sits outside the post, on the left, like the old desktop dashboard.",
+    "blocks.N.msgs.N.tbChain.N.who:tb": "Who wrote this part. The first one is the original post, and each one after it reblogged the one before and added something. The blog at the top of the post comes last.",
+    "blocks.N.msgs.N.tbChain.N.text:tb": "What they wrote, one paragraph per line. A line saying [photos] is where the pictures go, or [picture 2] for just one of them.",
+    "blocks.N.msgs.N.tbChain.N.time:tb": "How long ago they posted it, next to their name.",
+    "blocks.N.msgs.N.tbChain.N.reblog:tb": "A little green reblog arrow on their picture.",
+    "blocks.N.msgs.N.tbChain.N.follow:tb": "A Follow button by their name.",
+    "blocks.N.msgs.N.tbChain.N.checks:tb": "Checkmarks after their name, like the ones bought from Tumblr's shop.",
+    "blocks.N.msgs.N.photos.N.url:tb": "A picture in the post. " + PIC,
+    "blocks.N.msgs.N.photos.N.alt:tb": ALT,
+    "blocks.N.msgs.N.photos.N.land:tb": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
+    "blocks.N.msgs.N.tbChain.N.photos.N.url:tb": "A picture in this part of the post. " + PIC,
+    "blocks.N.msgs.N.tbChain.N.photos.N.alt:tb": ALT,
+    "blocks.N.msgs.N.tbChain.N.photos.N.land:tb": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
+    "blocks.N.msgs.N.rows:tb": "How many pictures go in each row, top to bottom. '1 2' is one big picture, then two side by side.",
+    "blocks.N.msgs.N.tbChain.N.rows:tb": "How many pictures go in each row, top to bottom. '1 2' is one big picture, then two side by side.",
+    "blocks.N.msgs.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below.",
+    "blocks.N.msgs.N.tbChain.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below.",
+    "blocks.N.msgs.N.dcVideoSrc:tb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
+    "blocks.N.msgs.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
+    "blocks.N.msgs.N.tbChain.N.dcVideoSrc:tb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
+    "blocks.N.msgs.N.tbChain.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
+    "blocks.N.msgs.N.asks.N.who:tb": "An ask: who sent it, and whether they asked or answered. Their words go in the box below. New style only.",
+    "blocks.N.msgs.N.asks.N.text:tb": "What they asked, one paragraph per line.",
+    "blocks.N.msgs.N.quote:tb": "A quote post: the quote in big letters, then who said it. New style only.",
+    "blocks.N.msgs.N.chat:tb": "A chat post: one line each, with the name, a colon, then what they said. New style only.",
+    "blocks.N.msgs.N.hasPoll:tb": "Adds a poll after the words. Polls are new style only: an old style post keeps one it already has.",
+    "blocks.N.msgs.N.poll:tb": "One option per line. For a finished or tappable poll, put the percentage after each one, like 'At the rink 31%'.",
+    "blocks.N.msgs.N.pollinfo:tb": "The grey line under the poll, like '179 votes · 13 minutes left'.",
+    "blocks.N.msgs.N.pollKind:tb": "'Still open' shows just the options. 'Finished' shows the results. 'Tappable' starts open, and readers tap an option to vote and see the results.",
+    "blocks.N.msgs.N.pollShowVote:tb": "Marks the option this blog voted for. Pick it underneath.",
+    "blocks.N.msgs.N.pollVote:tb": "Which option gets the reader's vote. Pick 'Whichever one the reader picks' to let them choose, then set the results for each choice.",
+    "blocks.N.msgs.N.pollVoter:tb": "A little picture by the option that got the vote, for whoever voted.",
+    "blocks.N.msgs.N.pollPick.N.N:tb": "Each option the reader might pick gets its own results, so they don't have to match. An empty box uses the poll's own percentage.",
+    "blocks.N.msgs.N.pollPickInfo.N:tb": "The votes line under this pick's results. Leave it empty to use the line under the poll, with one more vote.",
+    "blocks.N.msgs.N.tbTags:tb": "Tags along the bottom of the post, each starting with #.",
+    "blocks.N.msgs.N.noStats:tb": "The row along the bottom with the buttons (and on old style, the notes).",
+    "blocks.N.msgs.N.noReplies:tb": "The replies button in the bottom row.",
+    "blocks.N.msgs.N.noShare:tb": "The share arrow on the right of the bottom row.",
+    "blocks.N.msgs.N.replies:tb": "The numbers by the buttons. Leave one empty to show the button with no number. On old style the buttons have no numbers, and the three add up to the notes.",
+    "blocks.N.msgs.N.notesWay:tb": "'Add up' works out the notes from the replies, reblogs and likes, so the post switches to new style easily. 'Just a total' is one notes number, for a post copied from old Tumblr.",
+    "blocks.N.msgs.N.notes:tb": "How many notes, like '4,812'. Leave it empty for no notes.",
+    "blocks.N.msgs.N.notesDate:tb": "The date after the notes, like 'Mar 16th, 2014'.",
+    "blocks.N.msgs.N.via:tb": "A grey line saying where the post came from: another blog, a website, or the app it was posted with, like 'via Tumblr for iPhone'.",
+    "blocks.N.msgs.N.tbLike:tb": "Readers can click the heart to like the post: it fills in red, and the likes (on old style, the notes) go up by one.",
+    "blocks.N.msgs.N.liked:tb": "Starts with the heart already red, as if the phone owner has liked it. A click un-likes it.",
+    "blocks.N.msgs.N.btnsTop:tb": "Very old Tumblr: the reblog and like buttons sit at the top right of the post, not the bottom.",
+    "blocks.N.msgs.N.dateTop:tb": "Very old Tumblr: the date sits at the top right of the post.",
     "blocks.N.msgs.N.likeClick:tw": "Readers can click the heart to like the tweet: it turns red and the number goes up by one.",
     "blocks.N.msgs.N.liked:tw": "Shows the heart already red, as if the phone owner has liked it. If readers can click it, a click un-likes it.",
     "blocks.N.msgs.N.views:tw": "The number of views at the end of the row of buttons, like '71K' or '0'. Leave it empty for the views button with no number, or type a dash '-' to leave the views button out.",
@@ -2560,7 +2625,7 @@
         (old ? "" : field(P + ".checks", "", { type: "select", options: [["", "No checkmarks"], ["2", "2 checkmarks"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"], ["blue", "2 blue"]] })) + "</div>");
       // on a dashboard (or a run of posts with one already old style) each post can be old or new style
       if (old) h.push(field(P + ".side", "Picture outside the box, on the left", { type: "check" }));
-      if (b.type === "tbfeed" || b.type === "tbone" && m.oldStyle) h.push(field(P + ".oldStyle", b.type === "tbfeed" ? (b.tbOld ? "Old style (like the rest of the dashboard)" : "Just this post in the old style") : "Old-style post: each reblog in a box, inside the one after it", { type: "check", re: true }));
+      if (b.type === "tbfeed" || b.type === "tbone" && m.oldStyle) h.push(field(P + ".oldStyle", b.type === "tbfeed" ? (b.tbOld ? "Old style (like the rest of the dashboard)" : "Just this post in the old style") : "Old style: each reblog in a box inside the next", { type: "check", re: true }));
       h.push("</div>");
     }
     h.push(field(P + ".title", "", { ph: "A title, in big letters at the top (optional)" }));
@@ -3289,7 +3354,7 @@
 
   function blockCard(b, i) {
     var P = "blocks." + i, h = [], chat = isChat(b);
-    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : /^ig/.test(b.type) ? "ig" : "tw";
+    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : /^ig/.test(b.type) ? "ig" : /^tb/.test(b.type) ? "tb" : "tw";
     h.push('<section class="fb-block" data-i="' + i + '">');
     if (b.type === "raw") {
       // HTML that couldn't be read into boxes, kept just as it was
@@ -3365,7 +3430,7 @@
     if (!chat) h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }), t(b.altPics)));
     var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : /^tb/.test(b.type) ? tbRow : tweetRow;
     h.push('<ol class="fb-msgs">' + b.msgs.map(function (m, mi) { return row(b, i, m, mi); }).join("") + "</ol>");
-    var ph = chat ? "Ilya: are you awake\nShane: no\n-- Today 11:48 PM" : /^ig/.test(b.type) ? "Rose: made enough for the whole committee. nobody came. #galaprep\nScott: opening day" : "Zim: Reminder to everyone...\nHolster: I played all through college...";
+    var ph = chat ? "Ilya: are you awake\nShane: no\n-- Today 11:48 PM" : /^ig/.test(b.type) ? "Rose: made enough for the whole committee. nobody came. #galaprep\nScott: opening day" : /^tb/.test(b.type) ? "Luca: the fridge saga continues\nRose: this is the content I'm here for" : "Zim: Reminder to everyone...\nHolster: I played all through college...";
     // the add button goes straight under the list, apart from the box for typing lots at once
     var addOne = btn("msg-add:" + i, chat ? "+ Add a message" : b.type === "twthread" ? (b.msgs.length ? "+ Add a reply" : "+ Add the tweet") : /^(ig|tb)/.test(b.type) ? "+ Add a post" : "+ Add a tweet");
     h.push("<p>" + addOne + "</p>");
