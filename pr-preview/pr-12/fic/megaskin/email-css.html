@@ -85,6 +85,7 @@
       <li><a href="#s21-5-4">21.5.4 MSN Hotmail 2001-07</a></li>
       <li><a href="#s21-5-5">21.5.5 Windows Live Hotmail 2007-12</a></li>
       <li><a href="#s21-5-6">21.5.6 Hotmail Replies and Attachments</a></li>
+      <li><a href="#s21-5-7">21.5.7 Hotmail Threads</a></li>
     </ul>
   </li>
   <li><a href="#s21-6">21.6 Yahoo Mail Emails</a>
@@ -99,6 +100,7 @@
       <li><a href="#s21-6-8">21.6.8 Yahoo App 2015-19</a></li>
       <li><a href="#s21-6-9">21.6.9 Yahoo App 2019 On</a></li>
       <li><a href="#s21-6-10">21.6.10 Yahoo Mail Replies and Attachments</a></li>
+      <li><a href="#s21-6-11">21.6.11 Yahoo Mail Threads</a></li>
     </ul>
   </li>
   <li><a href="#s21-7">21.7 Outlook Emails</a>
@@ -109,6 +111,7 @@
       <li><a href="#s21-7-4">21.7.4 Outlook.com 2012-15</a></li>
       <li><a href="#s21-7-5">21.7.5 Outlook App 2015-18</a></li>
       <li><a href="#s21-7-6">21.7.6 Outlook App 2018 On</a></li>
+      <li><a href="#s21-7-7">21.7.7 Outlook Threads</a></li>
     </ul>
   </li>
   <li><a href="#s21-8">21.8 Window Size</a>
@@ -302,6 +305,13 @@
 #workskin .mail .quote p:first-child { color: #666666; font-size: 0.9em; }</code></pre>
 
 <p>The email being replied to sits a little below the message, with a grey bar down its left and greyer text. Its first paragraph, the "wrote:" line, is smaller.</p>
+
+<h5 id="s21-3-2-6">21.3.2.6 Email Threads</h5>
+
+<pre><code>#workskin .mail .mail-msg + .mail-msg { border-top: 3px solid #cfcfcf; }
+#workskin .mail .mail-date { float: right; margin-left: 0.8em; color: #666666; font-size: 0.85em; }</code></pre>
+
+<p>Every email after the first gets a thick grey line above it, and the date floats to the right of its From line, small and grey.</p>
 
 <h3 id="s21-4">21.4 Gmail Emails</h3>
 
@@ -619,6 +629,15 @@
 
 <p>The last part gives each look its own colours for the email being replied to and the attachments. The 1996 and 2001 looks keep the bar down the side, and Windows Live Hotmail swaps it for a line across the top.</p>
 
+<h4 id="s21-5-7">21.5.7 Hotmail Threads</h4>
+
+<pre><code>#workskin .mob.mail.hm97 .mail-msg + .mail-msg { border-top: 2px solid #000066; }
+#workskin .mob.mail.hm97 .mail-date { color: #000080; font-family: Arial, Helvetica, sans-serif; }
+#workskin .mob.mail.hm01 .mail-msg + .mail-msg { border-top: 2px solid #7f9db9; }
+#workskin .mob.mail.hm07 .mail-msg + .mail-msg { border-top: 2px solid #c9dbf1; }</code></pre>
+
+<p>The last part draws each look's own line between the emails in a thread.</p>
+
 <h3 id="s21-6">21.6 Yahoo Mail Emails</h3>
 
 <h4 id="s21-6-1">21.6.1 The Copies</h4>
@@ -726,11 +745,13 @@
 #workskin .mob.mail.ym13 .quote,
 #workskin .mob.mail.ym13 .quote p:first-child,
 #workskin .mob.mail.ym13 .mail-attachment,
-#workskin .mob.mail.ym13 .mail-btns { color: #ffffff; }
+#workskin .mob.mail.ym13 .mail-btns,
+#workskin .mob.mail.ym13 .mail-date { color: #ffffff; }
 
 #workskin .mob.mail.ym13 .mail-field b,
 #workskin .mob.mail.ym13 .mail-signature,
-#workskin .mob.mail.ym13 .quote { opacity: 0.8; }</code></pre>
+#workskin .mob.mail.ym13 .quote,
+#workskin .mob.mail.ym13 .mail-date { opacity: 0.8; }</code></pre>
 
 <p>Every word over the 2013 photo takes its colour from this one rule, near the end of the module, under the comment <code>CHANGE THE TEXT COLOUR OVER THE PHOTO HERE</code>. The labels, the signature and the email being replied to are a little see-through, so they look softer but still follow the same colour.</p>
 
@@ -744,7 +765,8 @@
 #workskin .mob.mail.ym13.dark-text .quote,
 #workskin .mob.mail.ym13.dark-text .quote p:first-child,
 #workskin .mob.mail.ym13.dark-text .mail-attachment,
-#workskin .mob.mail.ym13.dark-text .mail-btns { color: #1a1a1a; }
+#workskin .mob.mail.ym13.dark-text .mail-btns,
+#workskin .mob.mail.ym13.dark-text .mail-date { color: #1a1a1a; }
 #workskin .mob.mail.ym13.dark-text .mail-field,
 #workskin .mob.mail.ym13.dark-text .mail-body,
 #workskin .mob.mail.ym13.dark-text .mail-attachment { background: rgba(255, 255, 255, 0.6); }
@@ -819,6 +841,18 @@
 #workskin .mob.mail.ym19.theme-dark .mail-attachment { border-color: #333333; background: #2c2c30; color: #f0f0f0; }</code></pre>
 
 <p>The last part gives each look its own colours for the email being replied to and the attachments. Every Yahoo look keeps the bar down the side.</p>
+
+<h4 id="s21-6-11">21.6.11 Yahoo Mail Threads</h4>
+
+<pre><code>#workskin .mob.mail.ym01 .mail-msg + .mail-msg { border-top: 4px solid #dcdcf5; }
+#workskin .mob.mail.ym05 .mail-msg + .mail-msg { border-top: 2px solid #9a9ab0; }
+/* ym13: a gap, so the photo shows between the emails */
+#workskin .mob.mail.ym13 .mail-msg + .mail-msg { margin-top: 0.6em; border-top: 0; }
+#workskin .mob.mail.ym15 .mail-msg + .mail-msg { border-top: 8px solid #f4f4f6; }
+#workskin .mob.mail.ym19 .mail-msg + .mail-msg { border-top: 8px solid #f1f1f5; }
+#workskin .mob.mail.ym19.theme-dark .mail-msg + .mail-msg { border-top-color: #000000; }</code></pre>
+
+<p>The last part draws each look's own line between the emails in a thread.</p>
 
 <h3 id="s21-7">21.7 Outlook Emails</h3>
 
@@ -905,6 +939,15 @@
 <p>The blue is <code>#0078d4</code>, and the lighter blue <code>#479ef5</code>.</p>
 
 </details>
+
+<h4 id="s21-7-7">21.7.7 Outlook Threads</h4>
+
+<pre><code>#workskin .mob.mail.ol12 .mail-msg + .mail-msg { border-top: 1px solid #d0d0d0; }
+#workskin .mob.mail.ol15 .mail-msg + .mail-msg { border-top: 8px solid #f0f0f0; }
+#workskin .mob.mail.ol18 .mail-msg + .mail-msg { border-top: 8px solid #f3f2f1; }
+#workskin .mob.mail.ol18.theme-dark .mail-msg + .mail-msg { border-top-color: #000000; }</code></pre>
+
+<p>The last part draws each look's own line between the emails in a thread.</p>
 
 <h3 id="s21-8">21.8 Window Size</h3>
 

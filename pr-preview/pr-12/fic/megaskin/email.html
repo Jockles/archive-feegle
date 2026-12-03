@@ -83,20 +83,23 @@
   <li><a href="#s20-5">20.5 Hotmail Emails</a>
     <ul>
       <li><a href="#s20-5-1">20.5.1 A Hotmail Email</a></li>
-      <li><a href="#s20-5-2">20.5.2 Hotmail Looks</a></li>
+      <li><a href="#s20-5-2">20.5.2 A Hotmail Thread</a></li>
+      <li><a href="#s20-5-3">20.5.3 Hotmail Looks</a></li>
     </ul>
   </li>
   <li><a href="#s20-6">20.6 Yahoo Mail Emails</a>
     <ul>
       <li><a href="#s20-6-1">20.6.1 A Yahoo Mail Email</a></li>
-      <li><a href="#s20-6-2">20.6.2 Yahoo Mail Looks</a></li>
-      <li><a href="#s20-6-3">20.6.3 Photo Themes</a></li>
+      <li><a href="#s20-6-2">20.6.2 A Yahoo Mail Thread</a></li>
+      <li><a href="#s20-6-3">20.6.3 Yahoo Mail Looks</a></li>
+      <li><a href="#s20-6-4">20.6.4 Photo Themes</a></li>
     </ul>
   </li>
   <li><a href="#s20-7">20.7 Outlook Emails</a>
     <ul>
       <li><a href="#s20-7-1">20.7.1 An Outlook Email</a></li>
-      <li><a href="#s20-7-2">20.7.2 Outlook Looks</a></li>
+      <li><a href="#s20-7-2">20.7.2 An Outlook Thread</a></li>
+      <li><a href="#s20-7-3">20.7.3 Outlook Looks</a></li>
     </ul>
   </li>
 </ul>
@@ -355,6 +358,68 @@
 &lt;/div&gt;</code></pre>
 
 <p>It's the same <code>quote</code> as a replied-to message in iMessage, WhatsApp and Twitter DMs. Every look in this chapter shows it the way its own app did: a grey bar down the side, or a line across the top.</p>
+
+<h5 id="s20-3-3-6">20.3.3.6 Email Threads</h5>
+
+<p>For a conversation of several emails in one window, put each email in its own <code>mail-msg</code> div, oldest at the top and newest at the bottom. The subject goes once, above them all. Each email has its own From and To lines and its own <code>mail-body</code>, and its date goes first in the From line, in a <code>mail-date</code> span, so it sits on the right:</p>
+
+<div class="mob mail">
+  <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Sunday dinner</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <div class="mail-msg">
+    <p class="mail-field"><span class="mail-date">05-11, 09:14</span><b>From:</b> Yuna Hollander</p>
+    <p class="mail-field"><b>To:</b> Shane, Ilya</p>
+    <div class="mail-body">
+      <p>Dinner on Sunday at six. Bring dessert, not chips.</p>
+    </div>
+  </div>
+  <div class="mail-msg">
+    <p class="mail-field"><span class="mail-date">06-11, 18:02</span><b>From:</b> Shane Hollander</p>
+    <p class="mail-field"><b>To:</b> Yuna, Ilya</p>
+    <div class="mail-body">
+      <p>We'll be there. Ilya wants to know if he should bring anything else.</p>
+    </div>
+  </div>
+  <div class="mail-msg">
+    <p class="mail-field"><span class="mail-date">19-11, 08:30</span><b>From:</b> Ilya Rozanov</p>
+    <p class="mail-field"><b>To:</b> Yuna, Shane</p>
+    <div class="mail-body">
+      <p>I am bringing the good mustard. Do not argue.</p>
+      <p class="mail-signature">Ilya</p>
+    </div>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<pre><code>&lt;div class="mob mail"&gt;
+  &lt;p class="mail-header"&gt;&lt;span&gt;_ X&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;Sunday dinner&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Sunday dinner&lt;/p&gt;
+  &lt;div class="mail-msg"&gt;
+    &lt;p class="mail-field"&gt;&lt;span class="mail-date"&gt;05-11, 09:14&lt;/span&gt;&lt;b&gt;From:&lt;/b&gt; Yuna Hollander&lt;/p&gt;
+    &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; Shane, Ilya&lt;/p&gt;
+    &lt;div class="mail-body"&gt;
+      &lt;p&gt;Dinner on Sunday at six. Bring dessert, not chips.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="mail-msg"&gt;
+    &lt;p class="mail-field"&gt;&lt;span class="mail-date"&gt;06-11, 18:02&lt;/span&gt;&lt;b&gt;From:&lt;/b&gt; Shane Hollander&lt;/p&gt;
+    &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; Yuna, Ilya&lt;/p&gt;
+    &lt;div class="mail-body"&gt;
+      &lt;p&gt;We'll be there. Ilya wants to know if he should bring anything else.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="mail-msg"&gt;
+    &lt;p class="mail-field"&gt;&lt;span class="mail-date"&gt;19-11, 08:30&lt;/span&gt;&lt;b&gt;From:&lt;/b&gt; Ilya Rozanov&lt;/p&gt;
+    &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; Yuna, Shane&lt;/p&gt;
+    &lt;div class="mail-body"&gt;
+      &lt;p&gt;I am bringing the good mustard. Do not argue.&lt;/p&gt;
+      &lt;p class="mail-signature"&gt;Ilya&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="mail-btns"&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Reply all&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Forward&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The buttons go once, at the bottom. Each look draws its own line between the emails, and if one email is really long, its body scrolls on its own.</p>
 
 <h3 id="s20-4">20.4 Gmail Emails</h3>
 
@@ -1107,7 +1172,72 @@
 
 <p>The attachments and the email being replied to are built the same as in a plain email (see <a href="email.html#s20-3-3-2">Attachments</a> and <a href="email.html#s20-3-3-5">Replying to an Email</a>). Each look shows them its own way.</p>
 
-<h4 id="s20-5-2">20.5.2 Hotmail Looks</h4>
+<h4 id="s20-5-2">20.5.2 A Hotmail Thread</h4>
+
+<p>A thread of several emails is built the same as in a plain email (see <a href="email.html#s20-3-3-6">Email Threads</a>). Each Hotmail look draws a coloured line between the emails.</p>
+
+<div class="mob mail hm07">
+  <p class="mail-header"><span>Inbox &#183; Contacts &#183; Calendar</span><span class="hide"> - </span>Windows Live Hotmail</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <div class="mail-msg">
+    <p class="mail-field"><span class="mail-date">05-11, 09:14</span><b>From:</b> Yuna Hollander</p>
+    <p class="mail-field"><b>To:</b> Shane, Ilya</p>
+    <div class="mail-body">
+      <p>Dinner on Sunday at six. Bring dessert, not chips.</p>
+    </div>
+  </div>
+  <div class="mail-msg">
+    <p class="mail-field"><span class="mail-date">06-11, 18:02</span><b>From:</b> Shane Hollander</p>
+    <p class="mail-field"><b>To:</b> Yuna, Ilya</p>
+    <div class="mail-body">
+      <p>We'll be there. Ilya wants to know if he should bring anything else.</p>
+    </div>
+  </div>
+  <div class="mail-msg">
+    <p class="mail-field"><span class="mail-date">19-11, 08:30</span><b>From:</b> Ilya Rozanov</p>
+    <p class="mail-field"><b>To:</b> Yuna, Shane</p>
+    <div class="mail-body">
+      <p>I am bringing the good mustard. Do not argue.</p>
+      <p class="mail-signature">Ilya</p>
+    </div>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<details>
+<summary>The full HTML for this thread</summary>
+
+<pre><code>&lt;div class="mob mail hm07"&gt;
+  &lt;p class="mail-header"&gt;&lt;span&gt;Inbox &amp;#183; Contacts &amp;#183; Calendar&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;Windows Live Hotmail&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Sunday dinner&lt;/p&gt;
+  &lt;div class="mail-msg"&gt;
+    &lt;p class="mail-field"&gt;&lt;span class="mail-date"&gt;05-11, 09:14&lt;/span&gt;&lt;b&gt;From:&lt;/b&gt; Yuna Hollander&lt;/p&gt;
+    &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; Shane, Ilya&lt;/p&gt;
+    &lt;div class="mail-body"&gt;
+      &lt;p&gt;Dinner on Sunday at six. Bring dessert, not chips.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="mail-msg"&gt;
+    &lt;p class="mail-field"&gt;&lt;span class="mail-date"&gt;06-11, 18:02&lt;/span&gt;&lt;b&gt;From:&lt;/b&gt; Shane Hollander&lt;/p&gt;
+    &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; Yuna, Ilya&lt;/p&gt;
+    &lt;div class="mail-body"&gt;
+      &lt;p&gt;We'll be there. Ilya wants to know if he should bring anything else.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="mail-msg"&gt;
+    &lt;p class="mail-field"&gt;&lt;span class="mail-date"&gt;19-11, 08:30&lt;/span&gt;&lt;b&gt;From:&lt;/b&gt; Ilya Rozanov&lt;/p&gt;
+    &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; Yuna, Shane&lt;/p&gt;
+    &lt;div class="mail-body"&gt;
+      &lt;p&gt;I am bringing the good mustard. Do not argue.&lt;/p&gt;
+      &lt;p class="mail-signature"&gt;Ilya&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="mail-btns"&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Reply all&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Forward&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4 id="s20-5-3">20.5.3 Hotmail Looks</h4>
 
 <p>To change the look, change the class beside <code>mob mail</code>:</p>
 
@@ -1239,7 +1369,72 @@
 
 <p>The attachments and the email being replied to are built the same as in a plain email (see <a href="email.html#s20-3-3-2">Attachments</a> and <a href="email.html#s20-3-3-5">Replying to an Email</a>). Each look shows them its own way.</p>
 
-<h4 id="s20-6-2">20.6.2 Yahoo Mail Looks</h4>
+<h4 id="s20-6-2">20.6.2 A Yahoo Mail Thread</h4>
+
+<p>A thread of several emails is built the same as in a plain email (see <a href="email.html#s20-3-3-6">Email Threads</a>). The 1997 look puts a lilac band between the emails, the 2013 app leaves a gap for the photo to show through, and the later apps leave a thick grey gap.</p>
+
+<div class="mob mail ym19">
+  <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <div class="mail-msg">
+    <p class="mail-field"><span class="mail-date">05-11, 09:14</span><b>From:</b> Yuna Hollander</p>
+    <p class="mail-field"><b>To:</b> Shane, Ilya</p>
+    <div class="mail-body">
+      <p>Dinner on Sunday at six. Bring dessert, not chips.</p>
+    </div>
+  </div>
+  <div class="mail-msg">
+    <p class="mail-field"><span class="mail-date">06-11, 18:02</span><b>From:</b> Shane Hollander</p>
+    <p class="mail-field"><b>To:</b> Yuna, Ilya</p>
+    <div class="mail-body">
+      <p>We'll be there. Ilya wants to know if he should bring anything else.</p>
+    </div>
+  </div>
+  <div class="mail-msg">
+    <p class="mail-field"><span class="mail-date">19-11, 08:30</span><b>From:</b> Ilya Rozanov</p>
+    <p class="mail-field"><b>To:</b> Yuna, Shane</p>
+    <div class="mail-body">
+      <p>I am bringing the good mustard. Do not argue.</p>
+      <p class="mail-signature">Ilya</p>
+    </div>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<details>
+<summary>The full HTML for this thread</summary>
+
+<pre><code>&lt;div class="mob mail ym19"&gt;
+  &lt;p class="mail-header"&gt;&lt;span&gt;&amp;#9734; &amp;#8943;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;Inbox&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Sunday dinner&lt;/p&gt;
+  &lt;div class="mail-msg"&gt;
+    &lt;p class="mail-field"&gt;&lt;span class="mail-date"&gt;05-11, 09:14&lt;/span&gt;&lt;b&gt;From:&lt;/b&gt; Yuna Hollander&lt;/p&gt;
+    &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; Shane, Ilya&lt;/p&gt;
+    &lt;div class="mail-body"&gt;
+      &lt;p&gt;Dinner on Sunday at six. Bring dessert, not chips.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="mail-msg"&gt;
+    &lt;p class="mail-field"&gt;&lt;span class="mail-date"&gt;06-11, 18:02&lt;/span&gt;&lt;b&gt;From:&lt;/b&gt; Shane Hollander&lt;/p&gt;
+    &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; Yuna, Ilya&lt;/p&gt;
+    &lt;div class="mail-body"&gt;
+      &lt;p&gt;We'll be there. Ilya wants to know if he should bring anything else.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="mail-msg"&gt;
+    &lt;p class="mail-field"&gt;&lt;span class="mail-date"&gt;19-11, 08:30&lt;/span&gt;&lt;b&gt;From:&lt;/b&gt; Ilya Rozanov&lt;/p&gt;
+    &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; Yuna, Shane&lt;/p&gt;
+    &lt;div class="mail-body"&gt;
+      &lt;p&gt;I am bringing the good mustard. Do not argue.&lt;/p&gt;
+      &lt;p class="mail-signature"&gt;Ilya&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="mail-btns"&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Reply all&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Forward&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4 id="s20-6-3">20.6.3 Yahoo Mail Looks</h4>
 
 <p>To change the look, change the class beside <code>mob mail</code>:</p>
 
@@ -1389,7 +1584,7 @@
 
 </details>
 
-<h4 id="s20-6-3">20.6.3 Photo Themes</h4>
+<h4 id="s20-6-4">20.6.4 Photo Themes</h4>
 
 <p>The 2013 Yahoo app let you pick a photo to go behind your email. Put a <code>mail-photo</code> paragraph with a picture in it first in the box:</p>
 
@@ -1481,7 +1676,72 @@
 
 <p>The attachments and the email being replied to are built the same as in a plain email (see <a href="email.html#s20-3-3-2">Attachments</a> and <a href="email.html#s20-3-3-5">Replying to an Email</a>). Each look shows them its own way.</p>
 
-<h4 id="s20-7-2">20.7.2 Outlook Looks</h4>
+<h4 id="s20-7-2">20.7.2 An Outlook Thread</h4>
+
+<p>A thread of several emails is built the same as in a plain email (see <a href="email.html#s20-3-3-6">Email Threads</a>). Outlook.com draws a thin grey line between the emails, and the apps leave a thick grey gap, black in the dark theme.</p>
+
+<div class="mob mail ol18">
+  <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <div class="mail-msg">
+    <p class="mail-field"><span class="mail-date">05-11, 09:14</span><b>From:</b> Yuna Hollander</p>
+    <p class="mail-field"><b>To:</b> Shane, Ilya</p>
+    <div class="mail-body">
+      <p>Dinner on Sunday at six. Bring dessert, not chips.</p>
+    </div>
+  </div>
+  <div class="mail-msg">
+    <p class="mail-field"><span class="mail-date">06-11, 18:02</span><b>From:</b> Shane Hollander</p>
+    <p class="mail-field"><b>To:</b> Yuna, Ilya</p>
+    <div class="mail-body">
+      <p>We'll be there. Ilya wants to know if he should bring anything else.</p>
+    </div>
+  </div>
+  <div class="mail-msg">
+    <p class="mail-field"><span class="mail-date">19-11, 08:30</span><b>From:</b> Ilya Rozanov</p>
+    <p class="mail-field"><b>To:</b> Yuna, Shane</p>
+    <div class="mail-body">
+      <p>I am bringing the good mustard. Do not argue.</p>
+      <p class="mail-signature">Ilya</p>
+    </div>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<details>
+<summary>The full HTML for this thread</summary>
+
+<pre><code>&lt;div class="mob mail ol18"&gt;
+  &lt;p class="mail-header"&gt;&lt;span&gt;&amp;#9734; &amp;#8943;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;Inbox&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Sunday dinner&lt;/p&gt;
+  &lt;div class="mail-msg"&gt;
+    &lt;p class="mail-field"&gt;&lt;span class="mail-date"&gt;05-11, 09:14&lt;/span&gt;&lt;b&gt;From:&lt;/b&gt; Yuna Hollander&lt;/p&gt;
+    &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; Shane, Ilya&lt;/p&gt;
+    &lt;div class="mail-body"&gt;
+      &lt;p&gt;Dinner on Sunday at six. Bring dessert, not chips.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="mail-msg"&gt;
+    &lt;p class="mail-field"&gt;&lt;span class="mail-date"&gt;06-11, 18:02&lt;/span&gt;&lt;b&gt;From:&lt;/b&gt; Shane Hollander&lt;/p&gt;
+    &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; Yuna, Ilya&lt;/p&gt;
+    &lt;div class="mail-body"&gt;
+      &lt;p&gt;We'll be there. Ilya wants to know if he should bring anything else.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="mail-msg"&gt;
+    &lt;p class="mail-field"&gt;&lt;span class="mail-date"&gt;19-11, 08:30&lt;/span&gt;&lt;b&gt;From:&lt;/b&gt; Ilya Rozanov&lt;/p&gt;
+    &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; Yuna, Shane&lt;/p&gt;
+    &lt;div class="mail-body"&gt;
+      &lt;p&gt;I am bringing the good mustard. Do not argue.&lt;/p&gt;
+      &lt;p class="mail-signature"&gt;Ilya&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="mail-btns"&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Reply all&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Forward&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4 id="s20-7-3">20.7.3 Outlook Looks</h4>
 
 <p>To change the look, change the class beside <code>mob mail</code>:</p>
 
