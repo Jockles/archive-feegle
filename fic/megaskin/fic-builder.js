@@ -2312,6 +2312,9 @@
     "blocks.N.replyWho": "Who wrote the earlier email, like 'Shane Hollander'.",
     "blocks.N.replyDate": "When they wrote it, like '24-01' or 'Mon, Jan 24, 2026 at 9:15 PM'.",
     "blocks.N.replyText": "What the earlier email said. Leave an empty line between paragraphs.",
+    "blocks.N.gms.N.atts": "Files attached to this email, shown as cards under it. Type the file name just as it shows, and pick its icon.",
+    "blocks.N.gms.N.atts.N.name": "The file name, like 'seating-plan.doc'.",
+    "blocks.N.gms.N.atts.N.kind": "The icon beside it: a paperclip, a document or a picture.",
     "blocks.N.gms.N.reply": "Tick this to show the email it's answering, under this one, the way Gmail quotes the one before. It starts with 'On (when), (who) wrote:'.",
     "blocks.N.gms.N.replyWho": "Who wrote the earlier email, like 'Shane Hollander'.",
     "blocks.N.gms.N.replyDate": "When they wrote it, like '24-01' or 'Mon, Jan 24, 2026 at 9:15 PM'.",
@@ -5737,7 +5740,7 @@
   // ---------- Gmail: a thread, with a subject line, one or more emails and the Reply buttons ----------
 
   function newGm(b) { b.subject = ""; b.gmLabel = "Inbox"; b.noTitle = false; b.gms = []; b.noFooter = false; b.noReplyAll = false; b.width = ""; b.scroll = ""; }
-  function newGmEmail(from) { return { from: from || "", name: "", acc: "", addr: "", date: "", to: "", body: "", reply: false, replyWho: "", replyDate: "", replyText: "" }; }
+  function newGmEmail(from) { return { from: from || "", name: "", acc: "", addr: "", date: "", to: "", body: "", atts: [], reply: false, replyWho: "", replyDate: "", replyText: "" }; }
   function gmName(c, e) { return t(e.name) || (isProfile(c) ? appBit(c, "gm", "name") || nameOf(c) : nameOf(c)); }
   // the words of an email: an empty line between paragraphs, **bold** and *italics*
   function gmText(s) {
@@ -5752,19 +5755,42 @@
       return n.nodeType === 3 ? n.nodeValue : textBack([n]);
     }).join("").replace(/^\s+|\s+$/g, "");
   }
+  function attSpans(atts) {
+    return atts.filter(function (x) { return t(x.name); }).map(function (x) { return '<span class="mail-attachment' + (x.kind ? " " + x.kind : "") + '">' + esc(t(x.name)) + "</span>"; }).join(" ");
+  }
+  function attsBack(nodes, into) {
+    nodes.forEach(function (n) {
+      if (is(n, "span.mail-attachment")) {
+        var k = Array.prototype.filter.call(n.classList, function (x) { return x !== "mail-attachment"; });
+        if (k.length > 1 || k[0] && k[0] !== "doc" && k[0] !== "img" || n.children.length) no();
+        into.push({ name: n.textContent, kind: k[0] || "" });
+      } else if (n.nodeType !== 3 || n.nodeValue.trim()) no();
+    });
+    if (!into.length) no();
+  }
+  function attRows(P, list, add, del) {
+    var h = [];
+    list.forEach(function (x, k) {
+      h.push('<div class="fb-row">' + field(P + "." + k + ".name", "", { ph: "seating-plan.doc" }) +
+        field(P + "." + k + ".kind", "", { type: "select", options: [["", "Paperclip"], ["doc", "Document"], ["img", "Picture"]] }) + btn(del + ":" + k, "&times;", "Remove") + "</div>");
+    });
+    return h.join("") + "<p>" + btn(add, "+ Attachment") + "</p>";
+  }
   function gmHTML(b) {
     var L = ['<div class="' + containerClass(b, "gm") + '">'];
     if (!b.noTitle) L.push('<table><tbody><tr><td class="gm-title">' + esc(t(b.subject)) + (t(b.gmLabel) ? ' <span class="gm-label">' + esc(t(b.gmLabel)) + "</span>" : "") +
       '</td><td class="gm-star"><span class="ic ic-star">&#9734;</span></td></tr></tbody></table>');
     b.gms.forEach(function (e) {
       var c = char(e.from); if (!c) return;
+      if (!e.atts) e.atts = []; // emails made before attachments
       var a = accOf(c, e.acc, "gm");
       var addr = isProfile(c) ? '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a ? t(a.handle) : t(c.prof.email)) + "</span></span>" : esc(t(e.addr));
       L.push('<div class="gm-msg"><table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + circle("gm-pfp", c, a) + "</td>" +
         '<td class="gm-from">' + esc(gmName(c, e)) + (addr ? ' <span class="gm-address">&lt;' + addr + "&gt;</span>" : "") + "</td>" +
         '<td class="gm-date">' + esc(t(e.date)) + "</td></tr>" +
         '<tr><td class="gm-to">' + esc(t(e.to)) + ' <span class="ic ic-dropdown">&#9662;</span></td><td class="gm-btns"><span class="ic ic-reply">&#8617;</span><span class="ic ic-more">&#8943;</span></td></tr></tbody></table>' +
-        (t(e.body) || e.reply ? '<div class="gm-body">' + (t(e.body) ? gmText(e.body).join("") : "") + (e.reply ? quoteHTML(e, gmText).join("") : "") + "</div>" : "") + "</div>");
+        (t(e.body) || attSpans(e.atts) || e.reply ? '<div class="gm-body">' + (t(e.body) ? gmText(e.body).join("") : "") + (attSpans(e.atts) ? '<p class="mail-field">' + attSpans(e.atts) + "</p>" : "") +
+          (e.reply ? quoteHTML(e, gmText).join("") : "") + "</div>" : "") + "</div>");
     });
     if (!b.noFooter) L.push('<div class="gm-footer"><table class="gm-actions"><tbody><tr><td><span class="ic ic-reply">&#8617;</span> Reply</td>' +
       (b.noReplyAll ? "" : '<td><span class="ic ic-reply-all">&#8617;&#8617;</span> Reply all</td>') + '<td><span class="ic ic-forward">&#8618;</span> Forward</td></tr></tbody></table></div>');
@@ -5780,13 +5806,15 @@
     if (!b.noTitle) h.push('<div class="fb-grid"><div>' + field(P + ".subject", "Subject", { ph: "Sunday dinner" }) + "</div><div>" + field(P + ".gmLabel", "Label after it", { ph: "Inbox" }) + "</div></div>");
     h.push('<ol class="fb-msgs">');
     b.gms.forEach(function (e, k) {
+      if (!e.atts) e.atts = [];
       var E = P + ".gms." + k, c = char(e.from), af = accField(E + ".acc", c, "gm");
       h.push('<li class="fb-msg"><div class="fb-grid"><div>' + field(E + ".from", "From", { type: "select", re: true, options: [["", "Pick someone"]].concat(castOptions()) }) + "</div>" +
         (af ? "<div>" + af + "</div>" : "") +
         "<div>" + field(E + ".name", "Name shown", { ph: c ? gmName(c, { name: "" }) : "" }) + "</div>" +
         (c && !isProfile(c) ? "<div>" + field(E + ".addr", "Email address", { ph: "shane@example.com" }) + "</div>" : "") +
         "<div>" + field(E + ".date", "Date", { ph: "Jan 25, 5:38 AM" }) + "</div><div>" + field(E + ".to", "To line", { ph: "to me, Ilya" }) + "</div></div>" +
-        field(E + ".body", "The email", { type: "area", rows: 4, ph: "Hi both,\n\nDinner is at 6 on Sunday." }) + replyFields(E, e) +
+        field(E + ".body", "The email", { type: "area", rows: 4, ph: "Hi both,\n\nDinner is at 6 on Sunday." }) +
+        '<p class="tut-lab"><b>Attachments</b>' + help(E + ".atts") + "</p>" + attRows(E + ".atts", e.atts, "gm-att-add:" + i + ":" + k, "gm-att-del:" + i + ":" + k) + replyFields(E, e) +
         "<p>" + btn("gm-up:" + i + ":" + k, "&uarr;", "Move up") + btn("gm-down:" + i + ":" + k, "&darr;", "Move down") + btn("gm-del:" + i + ":" + k, "&times;", "Delete this email") + "</p></li>");
     });
     h.push("</ol><p>" + btn("gm-add:" + i, b.gms.length ? "+ Add a reply" : "+ Add an email") + "</p>");
@@ -5829,7 +5857,7 @@
       e.date = rr[0][2].textContent.trim();
       var tk2 = inl(rr[1][0]); if (!is(tk2[tk2.length - 1], "span.ic.ic-dropdown")) no(); tk2.pop();
       e.to = tk2.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
-      if (mk[1]) { if (!is(mk[1], "div.gm-body") || mk.length > 2) no(); var gb = kids(mk[1]); if (is(gb[gb.length - 1], "div.quote")) quoteBack(e, gb.pop(), gmTextBack); e.body = gb.map(function (p) { return is(p, "p") && !p.attributes.length ? gmTextBack(inl(p)) : no(); }).join("\n\n"); }
+      if (mk[1]) { if (!is(mk[1], "div.gm-body") || mk.length > 2) no(); var gb = kids(mk[1]); if (is(gb[gb.length - 1], "div.quote")) quoteBack(e, gb.pop(), gmTextBack); if (is(gb[gb.length - 1], "p.mail-field")) attsBack(inl(gb.pop()), e.atts); e.body = gb.map(function (p) { return is(p, "p") && !p.attributes.length ? gmTextBack(inl(p)) : no(); }).join("\n\n"); }
       b.gms.push(e);
     }
     if (is(ks[0], "div.gm-footer")) { ks.shift(); b.noReplyAll = !el.querySelector(".gm-footer .ic-reply-all"); } else b.noFooter = true;
@@ -6346,6 +6374,8 @@
       case "mail-att-del": b.atts.splice(n[1], 1); break;
       case "gm-add": b.gms.push(newGmEmail(b.gms.length ? b.gms[b.gms.length - 1].from : S.cast[0] ? S.cast[0].id : "")); break;
       case "gm-del": b.gms.splice(n[1], 1); break;
+      case "gm-att-add": b.gms[n[1]].atts.push({ name: "", kind: "" }); break;
+      case "gm-att-del": b.gms[n[1]].atts.splice(n[2], 1); break;
       case "gm-up": move(b.gms, n[1], -1); break;
       case "gm-down": move(b.gms, n[1], 1); break;
       case "blk-up": move(S.blocks, n[0], -1); break;
