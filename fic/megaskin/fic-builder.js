@@ -39,10 +39,17 @@
     igfeed: "Instagram feed",
     igone: "Instagram single posts",
     igdm: "Instagram DM",
-    dc: "Discord chat",
+    tbfeed: "Tumblr dashboard",
+    tbone: "Tumblr post",
+    tbold: "Old style Tumblr post",
+    dc: "Discord channel",
+    dcdm: "Discord DM",
     raw: "HTML, as it was"
   };
-  function isChat(b) { return b.type === "imsg" || b.type === "wa" || b.type === "twdm" || b.type === "igdm" || b.type === "dc"; }
+  function isChat(b) { return b.type === "imsg" || b.type === "wa" || b.type === "twdm" || b.type === "igdm" || isDc(b); }
+  // Discord: a server channel, or a DM (one-to-one or a group)
+  function isDc(b) { return b.type === "dc" || b.type === "dcdm"; }
+  function dcDmChan(ch) { return /^(dm|at-symbol|dm-none|group|group-none)$/.test(ch || ""); }
 
   // ---------- state ----------
 
@@ -89,7 +96,7 @@
     // Instagram DMs: pictures in the header (and who's in them), the blue tick, and the app screen around it
     if (type === "igdm") { b.headPic = true; b.faces = []; b.tick = false; b.bar = "none"; }
     // Discord: the kind of channel (# or a locked #, or @ for a DM), its description, and who's typing at the bottom
-    if (type === "dc") { b.chan = "hashtag"; b.sub = ""; b.typers = []; }
+    if (type === "dc" || type === "dcdm") { b.chan = type === "dc" ? "hashtag" : "dm"; b.sub = ""; b.typers = []; }
     return b;
   }
   // load one of the tutorial's example chats (from fic-builder-examples.js)
@@ -100,7 +107,7 @@
       var c = newChar(p.name, p.profile ? "example" : "oneoff");
       if (p.profile) c.example = p.profile;
       c.open = false; // examples load with the cast folded up
-      ["colour", "initials", "showInitials", "pic", "alt", "num", "land", "handle", "ighandle", "dctag"].forEach(function (k) { if (p[k] !== undefined) c[k] = p[k]; });
+      ["colour", "initials", "showInitials", "pic", "alt", "num", "land", "handle", "ighandle", "tbhandle", "tbsq", "picColour", "dctag"].forEach(function (k) { if (p[k] !== undefined) c[k] = p[k]; });
       if (p.accounts) c.addAcc = p.accounts; // more accounts for a profile, added once it loads
       S.cast.push(c);
       ids[p.name] = c.id;
@@ -114,7 +121,7 @@
     });
   }
   function exampleBlock(chat, msgs, ids) {
-    var b = newBlock(chat.type);
+    var b = newBlock(chat.type === "dc" && dcDmChan(chat.chan) ? "dcdm" : chat.type);
     Object.keys(chat).forEach(function (k) { if (k !== "type" && k !== "gpFrom") b[k] = chat[k]; });
     b.pov = ids[chat.pov] || (S.cast[0] && S.cast[0].id) || "";
     if (chat.from) b.from = ids[chat.from];
@@ -130,8 +137,12 @@
     b.msgs = msgs.map(function (line) {
       var x = line[2] || {};
       var m = newMsg(ids[line[0]] || line[0], line[1], x.time);
-      Object.keys(x).forEach(function (k) { if (["reacts", "photos", "link", "reply", "time", "by", "contact", "postBy", "collabs", "faces", "tags", "dcReacts", "callFaces"].indexOf(k) < 0) m[k] = x[k]; });
-      if (x.dcReacts) m.dcReacts = x.dcReacts.map(function (r) { return { emoji: r.emoji, count: r.count || "1", me: !!r.me }; });
+      Object.keys(x).forEach(function (k) { if (["reacts", "photos", "link", "reply", "time", "by", "contact", "postBy", "collabs", "faces", "tags", "dcReacts", "callFaces", "asks", "pollVoter"].indexOf(k) < 0 && k !== "tbChain") m[k] = x[k]; });
+      // Tumblr: the reblog chain and asks name their blogs
+      if (x.tbChain) m.tbChain = x.tbChain.map(function (e) { return Object.assign({}, e, { who: ids[e.who] || e.who }); });
+      if (x.asks) m.asks = x.asks.map(function (e) { return Object.assign({}, e, { who: ids[e.who] || e.who }); });
+      if (x.pollVoter) m.pollVoter = ids[x.pollVoter];
+      if (x.dcReacts) m.dcReacts = x.dcReacts.map(function (r) { var o = { emoji: r.emoji || "", count: r.count || "1", me: !!r.me }; if (r.pic) { o.pic = r.pic; o.alt = r.alt || ""; } return o; });
       if (x.by) m.by = ids[x.by];
       if (x.callFaces) m.callFaces = x.callFaces.map(function (n) { return ids[n]; });
       if (x.contact) m.contact = ids[x.contact];
@@ -154,7 +165,17 @@
   function starter() { loadExample(0); S.blocks.forEach(function (b) { if (b.type !== "text" && b.type !== "raw" && !b.theme) b.theme = "theme-dark"; }); }
   // a timeline saved before timelines always had the app screen becomes single tweets
   // work saved before: a timeline with no app screen is single tweets now, and the auto theme is gone (light)
-  function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; if (b.type === "igfeed" && b.igStories === undefined) b.igStories = true; }
+  function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; if (b.type === "igfeed" && b.igStories === undefined) b.igStories = true; if (b.type === "dc" && dcDmChan(b.chan)) b.type = "dcdm"; if (b.type === "tbone" && tbAllOld(b)) b.type = "tbold"; }
+  // Tumblr: every post in it is old style (each reblog in a box, inside the one after it)
+  function tbAllOld(b) { return b.msgs.length > 0 && b.msgs.every(function (m) { return m.oldStyle; }); }
+  // old style: the notes either add up the replies, reblogs and likes, or are just a total typed in
+  function tbNotesWay(m) { return m.notesWay != null ? m.notesWay : t(m.notes) && !t(m.replies) && !t(m.reblogs) && !t(m.likes) ? "total" : ""; }
+  function tbNotesSum(m) {
+    var n = 0; [m.replies, m.reblogs, m.likes].forEach(function (x) { var v = parseInt(String(t(x)).replace(/,/g, ""), 10); if (v > 0) n += v; });
+    return String(n).replace(/\B(?=(\d{3})+$)/g, ",");
+  }
+  function tbRunCls(el) { return el.className.replace(/ (old|side|buttons-top|date-top)\b/g, ""); }
+  function tbIsOld(b, m) { return b.type === "tbold" || !!m.oldStyle; }
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function load() {
@@ -668,7 +689,7 @@
   }
   function dcColour(c) { return isProfile(c) ? "pfp-" + slugOf(c) : colourClass(c); }
   // Discord's own ways of marking up words: ||spoiler||, `code`, <@someone>, <@!you>, <@&role>, <#channel>, **bold** and *italics*
-  // the chat's own emojis, one per line: :name: (or the name without colons, for alt text without them), the picture's link,
+  // server emoji you reuse, one per line: :name: (or the name without colons, for alt text without them), the picture's link,
   // and, if it isn't the name, the alt text
   function dcEmojiMap(b) {
     var o = {};
@@ -678,7 +699,12 @@
     });
     return o;
   }
-  function dcEmojiImg(name, cls) { var e = dcEmojiMap(b0)[name]; return e ? '<img class="' + cls + '" src="' + esc(picUrl(e.url)) + '" alt="' + esc(e.alt) + '">' : ""; }
+  // :1:, :2:... is the message's own server emoji (added with "+ A server emoji"), and any other :name: is one from the chat's list
+  var dcNow = null;
+  function dcEmojiImg(name, cls) {
+    var e = /^\d+$/.test(name) ? dcNow && (dcNow.dcEmo || [])[name - 1] : dcEmojiMap(b0)[name];
+    return e && t(e.url) ? '<img class="' + cls + '" src="' + esc(picUrl(e.url)) + '" alt="' + esc(e.alt) + '">' : "";
+  }
   function dcFmt(text) {
     return fmt(text).replace(/:([A-Za-z0-9_]+):/g, function (x, n) { return dcEmojiImg(n, "dc-inline-emoji") || x; })
       .replace(/`([^`]+)`/g, '<span class="dc-code">$1</span>')
@@ -691,10 +717,10 @@
       .replace(/\*(.+?)\*/g, "<i>$1</i>");
   }
   function dcReacts(m) {
-    var rs = (m.dcReacts || []).filter(function (r) { return t(r.emoji); });
+    var rs = (m.dcReacts || []).filter(function (r) { return t(r.emoji) || t(r.pic); });
     if (!rs.length) return "";
     return '<p class="reacts"><span class="hide">[Reactions: </span>' + rs.map(function (r) {
-      var ce = t(r.emoji).match(/^:([A-Za-z0-9_]+):$/), img = ce && dcEmojiImg(ce[1], "dc-inline-emoji");
+      var ce = t(r.emoji).match(/^:([A-Za-z0-9_]+):$/), img = t(r.pic) ? '<img class="dc-inline-emoji" src="' + esc(picUrl(r.pic)) + '" alt="' + esc(r.alt || "") + '">' : ce && dcEmojiImg(ce[1], "dc-inline-emoji");
       return '<span class="dc-reaction' + (r.me ? " me" : "") + '">' + (img || esc(t(r.emoji))) + ' <span class="count">' + esc(t(r.count) || "1") + "</span></span>";
     }).join(" ") + '<span class="hide">]</span></p>';
   }
@@ -781,7 +807,7 @@
     delete b.startBtns;
     return b.startBtnList;
   }
-  // the shared servers' little pictures: each an emoji, or a picture (older saves typed the emojis in one box)
+  // the shared servers' icons: each an emoji, or a picture (older saves typed the emojis in one box)
   function dcFaces(b) {
     if (!b.startFaceList) b.startFaceList = emojis(b.startFaces).map(function (e) { return { emoji: e, pic: "", alt: "" }; });
     delete b.startFaces;
@@ -809,9 +835,17 @@
   // the buttons at the top right: call, video and search, or fewer
   // during a call: the call button turns green, or (when you're in it) a hang up button takes the place of call and video
   var DC_HEAD_BTNS = { phone: "&#128222;", video: "&#127909;", search: "&#128269;", hangup: "&#128222;" };
+  // a voice call with no video: someone's round picture on a grey tile, with a green ring if they're talking
+  function dcCallBox(b) { return b.callBox !== undefined ? !!b.callBox : !!t(b.callVideo); } // older saves: on if it had a picture
+  function dcVoiceWho(b) { return b.callVoiceWho === "me" ? char(b.pov) : char(b.callVoiceWho) || dcWith(b); }
+  function dcVoiceHTML(b) {
+    var c = dcVoiceWho(b), sp = !!b.callSpeaking && !!c;
+    return '<p class="call-video no-video">' + (c ? circle("avatar" + (sp ? " speaking" : ""), c) : '<span class="avatar"></span>') +
+      '<span class="hide"> [Voice call' + (sp ? ": " + esc(dcPlain(c)) + " talking" : "") + "]</span></p>";
+  }
   function dcHeadBtnsHTML(b) {
     if (!b.dcHeadBtns) return "";
-    var xs = t(b.headSet || "phone video search").split(/\s+/);
+    var xs = t(b.headSet || (b.type === "dc" ? "search" : "phone video search")).split(/\s+/); // a channel has just search
     if (b.dcCall === "in") xs = ["hangup"].concat(xs.filter(function (x) { return x === "search"; }));
     return '<span class="btns">' + xs.map(function (x) { return '<span class="ic ic-' + x + (x === "phone" && b.dcCall === "ongoing" ? " ongoing" : "") + '">' + DC_HEAD_BTNS[x] + "</span>"; }).join("") + "</span>";
   }
@@ -864,7 +898,12 @@
       (!dm && t(b.sub) ? '<span class="hide"> - </span><span>' + esc(t(b.sub)) + "</span>" : "") +
       dcStatusHTML(b) + dcHeadBtnsHTML(b) + "</p>");
     // a video call: their video, over the top right of the chat
-    if (picUrl(b.callVideo || "")) L.push('  <p class="call-video"><img src="' + esc(picUrl(b.callVideo)) + '" alt="' + esc(t(b.callVideoAlt)) + '"></p>');
+    // the call box over the top right: a grey box with someone's picture, a picture of their video, or a real video
+    if (dcCallBox(b)) {
+      if (b.callMode === "voice") L.push("  " + dcVoiceHTML(b));
+      else if (b.callMode === "real") { var cv = dcVideoTag(b.callVideoSrc, b.callVideoTitle); if (cv) L.push('  <p class="call-video">' + cv + "</p>"); }
+      else if (picUrl(b.callVideo || "")) L.push('  <p class="call-video"><img src="' + esc(picUrl(b.callVideo)) + '" alt="' + esc(t(b.callVideoAlt)) + '"></p>');
+    }
     // a blank line between the rows and the lines between them, to make the code easier to read
     var body = [], row = null;
     function add(lines) { body = body.concat(body.length ? [""] : [], lines); }
@@ -872,6 +911,7 @@
     if (dm && b.dcStart) add(dcStart(b));
     if (grp && b.dcStart) add(dcGroupStart(b));
     b.msgs.forEach(function (m) {
+      dcNow = m;
       if (m.from === "sys" || m.from === "dcnew" || m.from === "dcjoin" || m.from === "dccall" || m.from === "dcrenamed") { close(); add([dcSys(m)]); return; }
       var c = char(m.from); if (!c) return;
       var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo; })[0];
@@ -892,7 +932,7 @@
           (t(m.time) ? '<span class="hide"> (</span><span class="time">' + esc(t(m.time)) + '</span><span class="hide">):</span>' : '<span class="hide">:</span>') + "</p>");
       }
       var lbl = hideLabel(dcPlain(c)), cls = "msg in" + (m.dcQuote ? " dc-quote" : "") + (m.jumbo ? " jumbo" : ""), pics = shownPhotos(m);
-      // one of the chat's own emojis on its own is a big one
+      // a server emoji on its own is a big one
       var big = t(m.text).match(/^:([A-Za-z0-9_]+):$/), words = (big && dcEmojiImg(big[1], "dc-emoji") ||
         dcFmt(m.edited && t(m.editedFrom) && t(m.text) ? "{{" + t(m.text) + "|" + t(m.editedFrom) + "}}" : m.text)) + (m.edited ? '<span class="edited"> (edited)</span>' : "");
       var vmode = m.vidMode !== undefined ? m.vidMode : t(m.dcVideoSrc) ? "real" : m.dcVideo ? "still" : "";
@@ -990,7 +1030,7 @@
   function circle(cls, c, a) {
     if (isProfile(c)) return '<span class="' + cls + '"><span class="pfp pfp-' + slugOf(c) + accCls(a) + altCls(c) + '"></span></span>';
     var u = picUrl(c.pic);
-    if (u) return '<span class="' + cls + '"><span class="pfp"><img ' + (c.land ? 'class="landscape" ' : "") + 'src="' + esc(u) + '" alt="' + esc(t(c.alt) || ("Profile picture of " + nameOf(c))) + '"></span></span>';
+    if (u) return '<span class="' + cls + (c.picColour ? " " + colourClass(c) : "") + '"><span class="pfp"><img ' + (c.land ? 'class="landscape" ' : "") + 'src="' + esc(u) + '" alt="' + esc(t(c.alt) || ("Profile picture of " + nameOf(c))) + '"></span></span>';
     return '<span class="' + cls + " " + colourClass(c) + '">' + (c.showInitials !== false ? esc(initials(c)) : "") + "</span>";
   }
   function plural(n, one, many) { return t(n) === "1" ? one : many; }
@@ -1189,6 +1229,178 @@
       (b.top === "new" ? '<span class="badge"><span class="hide"> (new)</span></span>' : "") + "</p>");
     L = L.concat(b.igStories && era !== "igc12" ? igStories(b) : [], posts, ["</div>"]); // 2012-16 had no Stories row
     if (era && b.igNav) L = L.concat(igcNav(b));
+    return L.concat(["</div>"]).join("\n");
+  }
+
+  // ---------- Tumblr ----------
+
+  // a blog's name: from the profile, or typed (a one-off's name in small letters with dashes)
+  function tbName(c, a) {
+    if (isProfile(c)) return (a && noAt(a.handle)) || noAt(appBit(c, "tb", "handle")) || noAt(c.prof.handle) || slugOf(c);
+    return noAt(c.tbhandle) || nameOf(c).toLowerCase().replace(/\s+/g, "-");
+  }
+  function tbNameHTML(c, a) { return isProfile(c) ? pSpan("handle", c, a, tbName(c, a)) : esc(tbName(c)); }
+  // the checkmarks after a name: 2 to 12, or the two blue ones
+  function tbChecks(n) {
+    if (!t(n)) return "";
+    return '<span class="tb-checks ic ic-checks-' + esc(t(n)) + '">' + new Array((n === "blue" ? 2 : +n || 0) + 1).join("&#10003;") + "</span>";
+  }
+  function tbAvatar(cls, c, a) { return circle(cls + (!isProfile(c) && c.tbsq ? " square" : ""), c, a); }
+  // a blog's line (the post's top, or one in a reblog chain): the picture, the dots, a Follow button, then the name and the grey line
+  function tbBlogLine(cls, x, detail) {
+    var c = char(x.who); if (!c) return [];
+    var a = accOf(c, x.acc, "tb");
+    var L = [tbAvatar("avatar" + (x.reblog ? " reblog" : ""), c, a)];
+    if (!x.noMenu) L.push('<span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>');
+    if (x.follow) L.push('<span class="follow">Follow</span>');
+    // a reblog with nothing added: "blog (reblog icon) blog" in grey, in place of the bold name
+    if (x.quiet) L.push('<span class="who">', '<span class="tb-reblogged">' + tbNameHTML(c, a) + ' <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> ' + esc(t(x.quiet)) + "</span>");
+    else L.push('<span class="who">', "<b>" + tbNameHTML(c, a) + tbChecks(x.checks) + "</b>");
+    if (detail) L.push('<span class="tb-detail">' + detail + "</span>");
+    L.push("</span>");
+    return ['<p class="' + cls + '">'].concat(L, ["</p>"]);
+  }
+  // pictures in rows: "1 2" is one on its own, then two side by side
+  // a video: the still (the first picture) with a play button, or the real video, in a photos box marked video
+  function tbPhotos(m, only) {
+    if (m.vidMode === "real" && t(m.dcVideoSrc)) return ['<div class="photos video">', '<p class="tb-row">', '<span class="photo">' + dcVideoTag(m.dcVideoSrc, m.dcVideoTitle) + "</span>", "</p>", "</div>"];
+    var ps = (only || m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); });
+    if (!ps.length) return [];
+    if (m.vidMode === "still") ps = ps.slice(0, 1);
+    var sizes = t(m.rows).split(/\s+/).map(Number).filter(function (n) { return n > 0 && n < 4; }), L = ['<div class="photos' + (m.vidMode === "still" ? " video" : "") + '">'], k = 0;
+    while (k < ps.length) {
+      var n = Math.min(sizes.length ? sizes.shift() : 1, ps.length - k);
+      L.push('<p class="tb-row' + (n === 2 ? " two" : n === 3 ? " three" : "") + '">');
+      ps.slice(k, k + n).forEach(function (p) {
+        L.push('<span class="photo">' + (picUrl(p.url) ? "<img " + (p.land ? 'class="landscape" ' : "") + 'src="' + esc(picUrl(p.url)) + '" alt="' + esc(t(p.alt)) + '">' : '<span class="img-desc">[' + esc(t(p.desc)) + "]</span>") + "</span>");
+      });
+      L.push("</p>"); k += n;
+    }
+    return L.concat(["</div>"]);
+  }
+  // paragraphs, one per line; a line "[photos]" is where the pictures go (at the end if it isn't there)
+  // a line "[picture 2]" puts just that picture there, on its own (the rest go together at [photos], or at the end)
+  // a reblog's pictures: a new one gets a [picture N] line at the end of the words (gone: 0), and a removed one's line goes, with the others renumbered
+  function tbMark(x, gone) {
+    var lines = t(x.text) ? t(x.text).split(/\n/) : [];
+    if (!gone) lines.push("[picture " + x.photos.length + "]");
+    else lines = lines.filter(function (l) { return t(l) !== "[picture " + gone + "]"; }).map(function (l) {
+      var k = t(l).match(/^\[picture (\d+)\]$/); return k && +k[1] > gone ? "[picture " + (k[1] - 1) + "]" : l;
+    });
+    x.text = lines.join("\n");
+  }
+  function tbParas(text, x) {
+    var L = [], put = false, lines = t(text).split(/\n/).map(t).filter(Boolean), all = x && !(x.vidMode === "real" && t(x.dcVideoSrc)) && x.vidMode !== "still" ? x.photos || [] : [], used = [];
+    lines.forEach(function (line) { var k = line.match(/^\[picture (\d+)\]$/); if (k && all[k[1] - 1]) used.push(all[k[1] - 1]); });
+    var rest = x ? tbPhotos(x, used.length ? all.filter(function (p) { return used.indexOf(p) < 0; }) : null) : [];
+    lines.forEach(function (line) {
+      var k = line.match(/^\[picture (\d+)\]$/);
+      if (line === "[photos]") { L = L.concat(rest); put = true; }
+      else if (k) { if (all[k[1] - 1]) L = L.concat(tbPhotos({}, [all[k[1] - 1]])); }
+      else L.push("<p>" + fmt(line) + "</p>");
+    });
+    return put ? L : L.concat(rest);
+  }
+  // an old-style chain: each reblog's name line, then the post they reblogged in a quoted box, then what they added
+  function tbSaid(c, a) { return ['<p class="who">', isProfile(c) ? pSpan("handle", c, a, tbName(c, a)) : '<span class="fake-link">' + esc(tbName(c)) + "</span>", "</p>"]; }
+  // each blog's name goes on top: the first post innermost, and each reblog puts its name above and what it added below
+  // (the post's own blog is last: its name at the very top, its words at the very bottom)
+  // an original post: just its words
+  // a reblog chain: each blog's name, then a box holding the post they reblogged and what they added (the original post's words in a box of their own);
+  // the newest blog's words go last, with no name or box (the top line says who)
+  function tbNest(chain, m, own) {
+    if (!chain.length) return own; // an original post: just its words (the top line says who)
+    var unit = [];
+    chain.forEach(function (e) {
+      var c = char(e.who);
+      unit = tbSaid(c, accOf(c, e.acc, "tb")).concat(['<div class="tb-quoted">'], unit, tbParas(e.text, e), ["</div>"]);
+    });
+    return unit.concat(own);
+  }
+  function tbAskPfp(c, a) { return tbAvatar("tb-ask-pfp", c, a); }
+  function tbStat(kind, icon, ent, n, one, many, word) {
+    return '<p class="stat ' + kind + '"><span class="ic ic-' + icon + '">&#' + ent + ";</span>" + (t(n) ? " " + esc(t(n)) + '<span class="hide"> ' + plural(n, one, many) + "</span>" : '<span class="hide"> ' + word + "</span>") + "</p>";
+  }
+  function tbPostHTML(b, m) {
+    var L = [], c = char(m.from);
+    // reblogged with nothing added: no words, pictures or video of their own
+    // (old style always shows a reblog's top line that way, comment or not)
+    // (ticked "without commentary" with reblogs above, any words of their own are left out)
+    var dropOwn = !m.noTop && m.rbQuiet && t(m.rbFrom) && (m.tbChain || []).some(function (e) { return char(e.who); });
+    var nothing = dropOwn || !t(m.text) && !(m.photos || []).some(function (p) { return picUrl(p.url) || t(p.desc); }) && !(m.vidMode === "real" && t(m.dcVideoSrc));
+    // old style: every reblog's top line says who reblogged whom; unless it's typed in, it's the blog of the reblog before
+    var lastE = (m.tbChain || []).filter(function (e) { return char(e.who); }).pop(), rbFrom = t(m.rbFrom) || (tbIsOld(b, m) && lastE ? tbName(char(lastE.who), accOf(char(lastE.who), lastE.acc, "tb")) : "");
+    var quiet = !m.noTop && rbFrom && (tbIsOld(b, m) || m.rbQuiet && nothing);
+    if (!m.noTop && c) L = L.concat(tbBlogLine("top", { who: m.from, acc: m.acc, reblog: m.reblog && !tbIsOld(b, m), follow: m.follow, checks: tbIsOld(b, m) ? "" : m.checks, noMenu: m.noMenu, quiet: quiet ? rbFrom : "" },
+      (t(m.rbFrom) && !quiet ? "Reblogged <b>" + esc(t(m.rbFrom)) + "</b> &middot; " : "") + esc(t(m.time))));
+    var T = [];
+    if (t(m.title)) T.push('<p class="tb-title">' + fmt(t(m.title)) + "</p>");
+    var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), own = dropOwn ? [] : tbParas(m.text, m), old = tbIsOld(b, m);
+    // old style: with nothing added, the post is just the one they reblogged, as it was
+    if (old) { T = T.concat(tbNest(chain, m, own)); own = []; }
+    else chain.forEach(function (e) {
+      T.push('<div class="tb-reblog">');
+      T = T.concat(tbBlogLine("tb-blog", e, esc(t(e.time))), tbParas(e.text, e), ["</div>"]);
+    });
+    if (!old) (m.asks || []).forEach(function (q) {
+      var qc = char(q.who); if (!qc) return;
+      var qa = accOf(qc, q.acc, "tb");
+      T.push('<div class="tb-ask">', '<p class="tb-asker">' + tbAskPfp(qc, qa) + '<span class="hide"> </span><b>' + tbNameHTML(qc, qa) + "</b> " + esc(t(q.verb) || "asked") + ":</p>");
+      T = T.concat(tbParas(q.text), ["</div>"]);
+    });
+    if (t(m.quote) && !old) { T.push('<p class="quote">' + fmt(t(m.quote)) + "</p>"); if (t(m.source)) T.push('<p class="tb-source">&mdash; ' + fmt(t(m.source)) + "</p>"); }
+    var chat = t(m.chat).split(/\n/).map(t).filter(Boolean);
+    if (chat.length && !old) T = T.concat(['<div class="tb-chat">'], chat.map(function (l) { var k = l.match(/^([^:]+):\s*(.*)$/); return k ? "<p><b>" + esc(k[1]) + ":</b> " + fmt(k[2]) + "</p>" : "<p>" + fmt(l) + "</p>"; }), ["</div>"]);
+    T = T.concat(own);
+    // a poll goes last, after the words (old Tumblr had no polls, but one can still go on an old-style post)
+    if (t(m.poll) && has(m, "hasPoll")) { pollTb = { who: char(m.pollVoter) }; try { T = T.concat(twPoll(m)); } finally { pollTb = null; } }
+    if (T.length) L = L.concat(['<div class="text">'], T, ["</div>"]);
+    var tags = t(m.tbTags).split(/\s*(?=#)/).map(t).filter(Boolean);
+    if (tags.length) L.push('<p class="tb-tags">' + tags.map(esc).join(" &nbsp;") + "</p>");
+    var foot = [];
+    // where it came from: a blog, a website, or the app it was posted with
+    if (t(m.via)) foot.push('<p class="tb-via">' + esc(t(m.via)) + "</p>");
+    var notes = [];
+    var nv = old && tbNotesWay(m) !== "total" ? tbNotesSum(m) : t(m.notes);
+    if (nv === "0" && m.noStats) nv = ""; // no row: no "0 notes" either
+    // a clickable like on an old-style post adds one to the notes too
+    var nb = nv && old && m.tbLike && !m.noStats ? '<span class="off">' + esc(nv) + '</span><span class="on">' + esc(bumpCount(nv)) + "</span> notes" : esc(nv) + " " + plural(nv, "note", "notes");
+    if (nv || t(m.notesDate)) notes.push('<p class="tb-notes">' + (nv ? "<b>" + nb + "</b>" : "") + (nv && t(m.notesDate) ? " " : "") + (t(m.notesDate) && !m.bareDate ? '<span class="tb-date">' + esc(t(m.notesDate)) + "</span>" : esc(t(m.notesDate))) + "</p>");
+    var st = [];
+    // old style: the notes start the row, then reblog and like buttons with no numbers
+    // a like readers can click: the heart fills in, and the number goes up by one
+    var tog = '<details class="stat likes tog"' + (m.liked ? " open" : "") + '><summary><span class="ic ic-heart">&#9825;</span>';
+    var likeOld = m.tbLike ? tog + '<span class="hide"> like</span></summary></details>' : tbStat("likes", "heart", 9825, "", "", "", "like");
+    var likeNew = m.tbLike ? tog + '<span class="off">' + (t(m.likes) ? " " + esc(t(m.likes)) : "") + '</span><span class="hide"> likes (</span><span class="on"> ' + esc(bumpCount(m.likes)) + '</span><span class="hide"> once liked)</span></summary></details>' : tbStat("likes", "heart", 9825, m.likes, "like", "likes", "Like");
+    if (old && !m.noStats) { st = ['<div class="stats">'].concat(notes, [tbStat("reblogs", "reblog", 8644, "", "", "", "reblog"), likeOld, "</div>"]); notes = []; }
+    foot = foot.concat(notes);
+    if (old && !m.noStats) L = L.concat(foot, st);
+    else if (!m.noStats) {
+      st.push('<div class="stats">');
+      if (!m.noReplies) st.push(tbStat("comments", "comment", 9993, m.replies, "reply", "replies", "Reply"));
+      st.push(tbStat("reblogs", "reblog", 8644, m.reblogs, "reblog", "reblogs", "Reblog"), likeNew);
+      if (!m.noShare) st.push('<p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>');
+      st.push("</div>");
+      L = L.concat(m.viaFirst ? foot.concat(st) : st.concat(foot));
+    } else L = L.concat(foot);
+    if (!L.length) return [];
+    L = L.map(function (l) { return l.replace(/·/g, "&middot;"); });
+    // side: an old-style post with the picture outside the box, on the left
+    // old: makes sure the skin shows the old look (left off if a hand-written post had none)
+    var post = "post" + (old && !m.noOldWord ? " old" : "") + (old && m.side ? " side" : "") + (old && m.btnsTop ? " buttons-top" : "") + (old && m.dateTop ? " date-top" : "");
+    var open = b.type !== "tbfeed" ? '<div class="mob tb ' + post + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : '<div class="mob tb ' + post + themeCls(b) + '">';
+    return [open].concat(L, ["</div>"]);
+  }
+  var TB_NAV = [["home", 8962], ["search", 128269], ["community", 128101], ["activity", 9889], ["profile", 128100]];
+  var TB_TABS = ["Following", "For you", "Your tags"];
+  function tbFeedHTML(b) {
+    var posts = b.msgs.map(function (m) { return tbPostHTML(b, m).join("\n"); }).filter(Boolean);
+    if (b.type !== "tbfeed") return posts.join("\n\n");
+    var L = ['<div class="tb-feed app' + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '<div class="app-screen">'];
+    if (b.top !== "none") L.push('<p class="header"><span class="logo">t</span><span class="icon ic ic-tb-shop">&#127978;</span></p>');
+    if (b.tbTabs !== false) L.push('<p class="tabs">' + TB_TABS.map(function (x, k) { return '<span class="tab' + (k === (+b.tbTab || 0) ? " on" : "") + '">' + x + "</span>"; }).join("") + '<span class="icon ic ic-tb-filter">&#8801;</span></p>');
+    L = L.concat(posts, ["</div>"]);
+    if (b.tbNav !== false) L.push('<p class="nav">' + TB_NAV.map(function (x, k) { return '<span class="' + (k === (+b.tbNavOn || 0) ? "on " : "") + "ic ic-tb-" + x[0] + '">&#' + x[1] + ";</span>"; }).join("") + "</p>");
     return L.concat(["</div>"]).join("\n");
   }
 
@@ -1411,12 +1623,16 @@
     var row = (m.pollPick || [])[i] || [];
     return opts.map(function (o, j) { var v = t(row[j]).replace(/%$/, ""); return /^\d{1,3}(\.\d+)?$/.test(v) ? +v : o.pct || 0; });
   }
+  // a Tumblr poll: the bar is tb-bar, and the vote shows the voter's picture after it (set while a Tumblr post is written or read)
+  var pollTb = null;
   function pollResults(opts, pcts, tap, vote, tick) {
     var top = Math.max.apply(null, pcts), won = false;
     return opts.map(function (o, i) {
-      var pct = pcts[i], size = POLL_SIZES.reduce(function (a, b) { return Math.abs(b - pct) < Math.abs(a - pct) ? b : a; });
+      var pct = pcts[i], size = (pollTb ? POLL_SIZES.concat([5]) : POLL_SIZES).reduce(function (a, b) { return Math.abs(b - pct) < Math.abs(a - pct) ? b : a; });
       var win = !tap && !won && pct === top; if (win) won = true;
-      var voted = (tap || tick) && i === vote ? '<span class="hide"> - voted </span><span class="voted">&#10003;</span>' : "";
+      var on = (tap || tick) && i === vote;
+      if (pollTb) return '<p class="opt results' + (win ? " win" : "") + " p" + size + '"><span class="tb-bar">' + esc(o.text) + '</span><span class="hide"> - </span>' + (on && pollTb.who ? circle("voted", pollTb.who, null) : "") + '<span class="pct">' + pct + "%</span></p>";
+      var voted = on ? '<span class="hide"> - voted </span><span class="voted">&#10003;</span>' : "";
       return '<p class="opt results' + (win ? " win" : "") + " p" + size + '"><span class="tw-bar">' + esc(o.text) + voted + '</span><span class="hide"> - </span><span class="pct">' + pct + "%</span></p>";
     });
   }
@@ -1433,7 +1649,8 @@
     var info = t(m.pollinfo);
     if (!done) return opts.map(function (o) { return '<p class="opt">' + esc(o.text) + "</p>"; }).concat(info ? ['<p class="pollinfo">' + esc(info) + "</p>"] : []);
     if (!tap) return res.concat(info ? ['<p class="pollinfo">' + esc(info) + "</p>"] : []);
-    var after = info ? ['<p class="pollinfo">' + esc(info.replace(/\d[\d,]*/, bumpCount)) + "</p>"] : [];
+    // the line once tapped: the votes go up by one, unless it was typed
+    var after = t(m.pollAfter) ? ['<p class="pollinfo">' + esc(t(m.pollAfter)) + "</p>"] : info ? ['<p class="pollinfo">' + esc(info.replace(/\d[\d,]*/, bumpCount)) + "</p>"] : [];
     if (m.pollVote === "pick") {
       // the reader picks: each option opens its own copy of the results, with the tick on it
       var L = ['<div class="poll">'];
@@ -1663,7 +1880,8 @@
   // help under each box, shown when Help text is pressed (tutorial.js and tutorial.css).
   // Paths are written with N for any number. Each one shows once, by the first box it fits.
   // A message row's first box has its own help for date or notice lines (:sys) and typing lines (:typing).
-  var PIC = "Upload the picture somewhere like squidge.org first, then copy the link to the picture itself (it usually ends in .jpg or .png) and paste it here.";
+  // every box for a picture link gets this reminder about hosting
+  var PIC = "Use a direct link to the picture file from an image host like Squidge.org (it usually ends in .jpg or .png). Links from Pinterest or some social media sites likely won't work. See <a href=\"core.html#pictures\">Pictures</a> in the Core chapter.";
   var ALT = "A few words saying what's in the picture. Screen readers read this out for anyone who can't see it.";
   var HELP = {
     "cast.N.name": "The character's name, the way you want it to show in the chats.",
@@ -1720,7 +1938,31 @@
     "blocks.N.theme:tw": "A light or dark look.",
     "blocks.N.width:tw": "'Phone width' looks like a phone. 'Full width' fills the page.",
     "blocks.N.bar:tw": "The 'Tweet your reply' box under the last reply.",
-    "blocks.N.era:tw": "'X' is how it looks now. 'Twitter' is the 2020 look, with the blue bird, 'Retweets' instead of 'Reposts', and no views.",
+    "blocks.N.era:tw": "'X' is how it looks now. 'Twitter (2020 to mid-2023)' has the blue bird, 'Retweets' in place of 'Reposts', and no views. The 2016 and 2012 looks are Classic Twitter, which needs the Classic Twitter CSS too.",
+    "blocks.N.header:tw": "The bar along the top of the phone. 'None' leaves it off, for when the tweets carry on after a bit of story.",
+    "blocks.N.title:tw": "The title in the top bar, like 'Home' or 'Tweet'.",
+    "blocks.N.twcBird:tw": "The little bird logo in the top bar, in place of the title.",
+    "blocks.N.twcNav:tw": "The row of buttons along the bottom of the phone.",
+    "blocks.N.badge:tw": "The blue number on the notifications button, for new notifications. Leave it empty for none.",
+    "blocks.N.barText:tw": "The words in the reply box, like 'Reply to Holster'.",
+    "blocks.N.povCls:tw": "Shows the names and pictures as the phone owner has them saved, if their profile has any. Untick it to use everyone's own names and pictures.",
+    "blocks.N.msgs.N.big:tw": "The tweet opened up, as if it's been tapped on: bigger words, with the full date and the numbers on their own lines.",
+    "blocks.N.msgs.N.chain:tw": "Joins this tweet to the one below it with a line between their pictures, like a thread.",
+    "blocks.N.msgs.N.replying:tw": "The 'Replying to' line above the tweet. Type the handles, like '@HolsterInLaw @PuckStan'.",
+    "blocks.N.msgs.N.details:tw": "The grey 'Details' link under the tweet, from the 2012 app.",
+    "blocks.N.msgs.N.twcStats:tw": "The reply, retweet and favorite buttons under the tweet. The 2012 app only showed them on an opened tweet.",
+    "blocks.N.msgs.N.twcShare:tw": "A share button in place of the envelope at the end of the row of buttons.",
+    "blocks.N.msgs.N.noStats:tw": "The row of buttons under the tweet.",
+    "blocks.N.msgs.N.noMenu:tw": "The little arrow at the top right of the tweet.",
+    "blocks.N.msgs.N.labelIcon:tw": "The icon before the grey line above the tweet: the retweet arrow, or a heart for a tweet a friend liked.",
+    "blocks.N.msgs.N.qHandle:tw": "The quoted tweet's handle, like '@HolsterInLaw'.",
+    "blocks.N.msgs.N.qText:tw": "What the quoted tweet said.",
+    "blocks.N.msgs.N.pollinfo:tw": "The grey line under the poll, like '179 votes · 13 minutes left'.",
+    "blocks.N.msgs.N.vidMode:tw": "'A video that really plays' puts a real video in the tweet. 'A still with a play button' shows a picture from the video instead.",
+    "blocks.N.msgs.N.vAlt:tw": "Describes the still for readers who can't see it, starting with 'Video:'.",
+    "blocks.N.msgs.N.vLand:tw": "Tick this if the still is wider than it is tall, so it isn't squashed.",
+    "blocks.N.msgs.N.vTitle:tw": "The video's title, for readers using a screen reader.",
+    "blocks.N.msgs.N.vDesc:tw": "What happens in the video, for readers who can't play it.",
     "blocks.N.pov:tw": "Whose phone it is. Their picture goes in the top corner.",
     "blocks.N.tabs:tw": "The tabs along the top are 'For you' and 'Following'. Add any communities after them, one per line.",
     "blocks.N.script:tw": "The quickest way to add tweets. Put each tweet on its own line: the name, a colon, then the tweet, like 'Zim: Reminder to everyone...'. Then press 'Add these tweets', and they're added to the list above.",
@@ -1753,9 +1995,79 @@
     "blocks.N.msgs.N.locked:tw": "A padlock after the name, for an account only its followers can see. Private tweets can't be reposted, so the repost button fades out.",
     "blocks.N.msgs.N.fan:tw": "A small grey line under the name, like a label the account gives itself. Tick 'Fan account mask' to put the theatre mask before it, the way X marks fan accounts.",
     "blocks.N.msgs.N.fanMask:tw": "The little theatre mask X puts before 'Fan account'. Only tick it when the grey line says 'Fan account'.",
-    "blocks.N.msgs.N.label:tw": "A small grey line above the tweet, like 'Promoted', or 'Only people in @name's Twitter Circle can see this Tweet'.",
+    "blocks.N.msgs.N.label:tw": "A small grey line above the tweet, like 'Promoted', 'Holster Retweeted', or 'Only people in @name's Twitter Circle can see this Tweet'.",
     "blocks.N.msgs.N.reposted:tw": "Turns the repost button green, as if the phone owner has reposted it.",
     "blocks.N.msgs.N.noRepost:tw": "Fades out the repost button, like on a Twitter Circle tweet, which can't be reposted.",
+    // Tumblr
+    "blocks.N.scroll:tb": "For a long post or dashboard. 'Scroll inside the phone' keeps it phone-sized and readers scroll. 'Show it all' makes it as long as it needs to be.",
+    "blocks.N.script:tb": "The quickest way to add posts. Put each post on its own line: the blog, a colon, then the post, like 'Luca: the fridge saga continues'. Then press 'Add these posts', and they're added to the list above.",
+    "blocks.N.tbOld:tb": "New style is Tumblr from 2018 on, with each reblog under the one before. Old style is the look from before that, with each reblog in a box inside the next, and needs the Old Style Tumblr Posts CSS too. Each post can still be changed on its own.",
+    "blocks.N.top:tb": "The bar along the top of the phone, with the Tumblr logo.",
+    "blocks.N.tbTabs:tb": "The Following, For you and Your tags tabs under the top bar.",
+    "blocks.N.tbTab:tb": "Which tab is underlined.",
+    "blocks.N.tbNav:tb": "The row of buttons along the bottom of the phone: home, search, communities, activity and profile.",
+    "blocks.N.tbNavOn:tb": "Which button is lit up, for the page the phone owner is on.",
+    "blocks.N.msgs.N.from:tb": "Who posted it (for a reblog, who reblogged it), from the cast list above. Their blog goes in the line at the top. The buttons: 'Extras' has more options, the arrows move the post, + adds a new post under it, and × deletes it.",
+    "blocks.N.msgs.N.acc:tb": "If this character has more than one Tumblr blog in their profile, pick which one posted this.",
+    "blocks.N.msgs.N.time:tb": "How long ago it was posted, like '2h ago', next to the name at the top.",
+    "blocks.N.msgs.N.title:tb": "A title in big letters, above the rest of the post.",
+    "blocks.N.msgs.N.text:tb": "What they posted, one paragraph per line. On a reblog it's what they added at the bottom: leave it empty for a reblog with nothing added. A line saying [photos] is where the pictures go, or [picture 2] for just one of them.",
+    "blocks.N.msgs.N.oldStyle:tb": "Shows this post the old way, with each reblog in a box inside the next. It needs the Old Style Tumblr Posts CSS too.",
+    "blocks.N.msgs.N.rbQuiet:tb": "A reblog with nothing added. The top line says who reblogged it from whom, in grey. Pick both blogs here.",
+    "blocks.N.msgs.N.rbFrom:tb": "The blog this was reblogged from. On new style it shows by the time. On old style the top line works it out from the reblog before, so only fill this in to change it.",
+    "blocks.N.msgs.N.noTop:tb": "The line at the top with the blog's picture and name. Untick it to start the post with its words.",
+    "blocks.N.msgs.N.reblog:tb": "A little green reblog arrow on their picture, for a reblog. New style only.",
+    "blocks.N.msgs.N.follow:tb": "A Follow button by the name. On old style it's a small grey plus.",
+    "blocks.N.msgs.N.checks:tb": "Checkmarks after the name, like the ones bought from Tumblr's shop. New style only.",
+    "blocks.N.msgs.N.side:tb": "On a wide screen, the blog's picture sits outside the post, on the left, like the old desktop dashboard.",
+    "blocks.N.msgs.N.tbChain.N.who:tb": "Who wrote this part. The first one is the original post, and each one after it reblogged the one before and added something. The blog at the top of the post comes last.",
+    "blocks.N.msgs.N.tbChain.N.text:tb": "What they wrote, one paragraph per line. A line saying [photos] is where the pictures go, or [picture 2] for just one of them.",
+    "blocks.N.msgs.N.tbChain.N.time:tb": "How long ago they posted it, next to their name.",
+    "blocks.N.msgs.N.tbChain.N.reblog:tb": "A little green reblog arrow on their picture.",
+    "blocks.N.msgs.N.tbChain.N.follow:tb": "A Follow button by their name.",
+    "blocks.N.msgs.N.tbChain.N.checks:tb": "Checkmarks after their name, like the ones bought from Tumblr's shop.",
+    "blocks.N.msgs.N.photos.N.url:tb": "A picture in the post. " + PIC,
+    "blocks.N.msgs.N.photos.N.alt:tb": ALT,
+    "blocks.N.msgs.N.photos.N.land:tb": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
+    "blocks.N.msgs.N.tbChain.N.photos.N.url:tb": "A picture in this part of the post. " + PIC,
+    "blocks.N.msgs.N.tbChain.N.photos.N.alt:tb": ALT,
+    "blocks.N.msgs.N.tbChain.N.photos.N.land:tb": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
+    "blocks.N.msgs.N.rows:tb": "How many pictures go in each row, top to bottom. '1 2' is one big picture, then two side by side.",
+    "blocks.N.msgs.N.tbChain.N.rows:tb": "How many pictures go in each row, top to bottom. '1 2' is one big picture, then two side by side.",
+    "blocks.N.msgs.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below.",
+    "blocks.N.msgs.N.tbChain.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below.",
+    "blocks.N.msgs.N.dcVideoSrc:tb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
+    "blocks.N.msgs.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
+    "blocks.N.msgs.N.tbChain.N.dcVideoSrc:tb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
+    "blocks.N.msgs.N.tbChain.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
+    "blocks.N.msgs.N.asks.N.who:tb": "An ask: who sent it, and whether they asked or answered. Their words go in the box below. New style only.",
+    "blocks.N.msgs.N.asks.N.text:tb": "What they asked, one paragraph per line.",
+    "blocks.N.msgs.N.quote:tb": "A quote post: the quote in big letters, then who said it. New style only.",
+    "blocks.N.msgs.N.chat:tb": "A chat post: one line each, with the name, a colon, then what they said. New style only.",
+    "blocks.N.msgs.N.hasPoll:tb": "Adds a poll after the words. Polls are new style only: an old style post keeps one it already has.",
+    "blocks.N.msgs.N.poll:tb": "One option per line. For a finished or tappable poll, put the percentage after each one, like 'At the rink 31%'.",
+    "blocks.N.msgs.N.pollinfo:tb": "The grey line under the poll, like '179 votes · 13 minutes left'.",
+    "blocks.N.msgs.N.pollKind:tb": "'Still open' shows just the options. 'Finished' shows the results. 'Tappable' starts open, and readers tap an option to vote and see the results.",
+    "blocks.N.msgs.N.pollShowVote:tb": "Marks the option this blog voted for. Pick it underneath.",
+    "blocks.N.msgs.N.pollVote:tb": "Which option gets the reader's vote. Pick 'Whichever one the reader picks' to let them choose, then set the results for each choice.",
+    "blocks.N.msgs.N.pollVoter:tb": "A little picture by the option that got the vote, for whoever voted.",
+    "blocks.N.msgs.N.pollPick.N.N:tb": "Each option the reader might pick gets its own results, so they don't have to match. An empty box uses the poll's own percentage.",
+    "blocks.N.msgs.N.pollPickInfo.N:tb": "The votes line under this pick's results. Leave it empty to use the line under the poll, with one more vote.",
+    "blocks.N.msgs.N.tbChain.N.acc:tb": "If this character has more than one Tumblr blog in their profile, pick which one wrote this part.",
+    "blocks.N.msgs.N.source:tb": "Who said the quote, shown under it after a dash.",
+    "blocks.N.msgs.N.tbTags:tb": "Tags along the bottom of the post, each starting with #.",
+    "blocks.N.msgs.N.noStats:tb": "The row along the bottom with the buttons (and on old style, the notes).",
+    "blocks.N.msgs.N.noReplies:tb": "The replies button in the bottom row.",
+    "blocks.N.msgs.N.noShare:tb": "The share arrow on the right of the bottom row.",
+    "blocks.N.msgs.N.replies:tb": "The numbers by the buttons. Leave one empty to show the button with no number. On old style the buttons have no numbers, and the three add up to the notes.",
+    "blocks.N.msgs.N.notesWay:tb": "'Add up' works out the notes from the replies, reblogs and likes, so the post switches to new style easily. 'Just a total' is one notes number, for a post copied from old Tumblr.",
+    "blocks.N.msgs.N.notes:tb": "How many notes, like '4,812'. Leave it empty for no notes.",
+    "blocks.N.msgs.N.notesDate:tb": "The date after the notes, like 'Mar 16th, 2014'.",
+    "blocks.N.msgs.N.via:tb": "A grey line saying where the post came from: another blog, a website, or the app it was posted with, like 'via Tumblr for iPhone'.",
+    "blocks.N.msgs.N.tbLike:tb": "Readers can click the heart to like the post: it fills in red, and the likes (on old style, the notes) go up by one.",
+    "blocks.N.msgs.N.liked:tb": "Starts with the heart already red, as if the phone owner has liked it. A click un-likes it.",
+    "blocks.N.msgs.N.btnsTop:tb": "Very old Tumblr: the reblog and like buttons sit at the top right of the post, not the bottom.",
+    "blocks.N.msgs.N.dateTop:tb": "Very old Tumblr: the date sits at the top right of the post.",
     "blocks.N.msgs.N.likeClick:tw": "Readers can click the heart to like the tweet: it turns red and the number goes up by one.",
     "blocks.N.msgs.N.liked:tw": "Shows the heart already red, as if the phone owner has liked it. If readers can click it, a click un-likes it.",
     "blocks.N.msgs.N.views:tw": "The number of views at the end of the row of buttons, like '71K' or '0'. Leave it empty for the views button with no number, or type a dash '-' to leave the views button out.",
@@ -1782,7 +2094,46 @@
     "blocks.N.msgs.N.missed": "A red icon and 'Missed voice call' or 'Missed video call', with 'Tap to call back' instead of how long it lasted.",
     "blocks.N.msgs.N.callLen": "How long the call lasted, like '44 secs', '1 min' or '1 hr'.",
     // Discord (helpKind "dc"; anything not here uses the chat help)
-    "blocks.N.chan:dc": "A server channel has a # before its name, and a locked one has a padlock. A DM has the other person's name, with their little picture or an @. 'No header' leaves the top off, for a few messages on their own.",
+    "blocks.N.chan:dc": "A server channel has a # before its name, and a locked one has a padlock. 'No header' leaves the top off, for a few messages on their own.",
+    "blocks.N.chan:dcdm": "A DM has the other person's name at the top, with their little picture or an @. A group DM has the group's name and picture. 'No header' leaves the top off, for a few messages on their own.",
+    "blocks.N.title:dcdm": "The name at the top. Leave it empty to use the other person's name. In a group, it's the group's name.",
+    "blocks.N.dcBack:dc": "The back arrow at the top left, like on a phone.",
+    "blocks.N.dcBadge:dc": "A red badge on the back arrow with how many unread messages there are, like 12. Leave it empty for none.",
+    "blocks.N.dcHeadBtns:dc": "The search button at the top right of the header.",
+    "blocks.N.dcHeadBtns:dcdm": "The call, video and search buttons at the top right of the header. Pick which ones show.",
+    "blocks.N.headSet:dc": "Which of the header's buttons show, from left to right.",
+    "blocks.N.dcCall:dc": "Turns the call button green for a call that's going on, or swaps it for a red hang up button while you're in the call.",
+    "blocks.N.nameColour:dc": "The colour of the name at the top. 'Plain' is Discord's normal colour.",
+    "blocks.N.dcGame:dc": "A small line under their name at the top, with a game controller, like 'Playing Scrivener'. Leave it empty for none.",
+    "blocks.N.callVideo:dc": "Their video in a small box over the top right, as if you're on a video call. Upload the picture somewhere first, and describe it for readers who can't see it, starting with 'Video:'.",
+    "blocks.N.callBox:dc": "A box over the top right of the chat, as if a call is going on.",
+    "blocks.N.callMode:dc": "'Grey box with their avatar' is someone's round profile picture (or their initials) on a grey tile, for a call with the camera off. 'A picture' is a still of their video. 'A real video' plays: paste a video site's embed code, or a link to a video file.",
+    "blocks.N.callVideoSrc:dc": "Paste the embed code from the video site's Share button, or a link to a video file. The second box says what the video is, for readers using a screen reader.",
+    "blocks.N.callVoiceWho:dc": "Whose avatar shows on the tile: the other person, the one whose screen it is, or anyone in the cast, including profiles you've pasted or opened. It uses their profile picture, or their colour and initials if they don't have one.",
+    "blocks.N.callSpeaking:dc": "A green ring round the picture, for whoever's talking.",
+    "blocks.N.online:dc": "The small grey line under a group's name, like '1 Online'. Leave it empty for none.",
+    "blocks.N.groupPics:dc": "The group's picture at the top: one person's, or two overlapping. Pick them from the cast.",
+    "blocks.N.startText:dc": "The line under the group's name at the very start of the group.",
+    "blocks.N.startOpts:dc": "The big buttons under the welcome line, like 'Add Members' or 'Invite Link', each with its icon and an optional grey line under it.",
+    "blocks.N.pov:dc": "Whose screen we're looking at. Their messages are marked in the builder, a gold @mention lights up for them, and in a DM the chat is with someone else.",
+    "blocks.N.dmWith:dc": "Who the DM is with: their picture and name go at the top. Leave it on 'The other person in the chat' to use whoever isn't the point-of-view character.",
+    "blocks.N.startHandle:dc": "The username under their name at the start of the DM. Leave it empty to use the one from their profile.",
+    "blocks.N.startServers:dc": "The line about the servers you're both in, like '3 Mutual Servers'. Leave it empty for none.",
+    "blocks.N.startFaceList:dc": "The server icons before 'Mutual Servers'. Each one is an emoji, or a picture link with a description.",
+    "blocks.N.startBtnList:dc": "The buttons under the mutual servers, like 'Add Friend' or 'Block', each grey, blue or red.",
+    "blocks.N.theme:dc": "A light or dark Discord window.",
+    "blocks.N.scroll:dc": "For a long chat. 'Scroll inside the window' keeps it a set height and readers scroll the messages, and 'Show it all' shows every message at once.",
+    "blocks.N.dcTags:dc": "Shows each person's server tag after their name, if their profile or cast box has one.",
+    "blocks.N.dcEmojis:dc": "Only for server emoji you use again and again. One per line: a name, the picture link, then a description if the name doesn't say what it is. Then type :name: in a message or a reaction. For one-offs, use '+ A server emoji' on the message instead.",
+    "blocks.N.msgs.N.dcEmo:dc": "A server emoji is a little picture in place of a normal emoji. '+ A server emoji' adds one: paste the picture's link and describe it for readers who can't see it. It goes where :1: (or :2:...) is in the message, so move that anywhere in the words. On its own, it's a big one.",
+    "blocks.N.altPics": "Uses one of someone's other profile pictures in this chat only. One per line: their name, a colon, and the picture's number from their profile.",
+    "blocks.N.dcFootBtns:dc": "The gift, emoji and voice buttons beside the message box.",
+    "blocks.N.callBar:dc": "The bottom of the screen during a call: your own profile box, then the call bar with the mic, speaker and hang up buttons.",
+    "blocks.N.profBox:dc": "Your little box above the call: your picture with a dot, your name and a status line. The first box picks whose it is, the second the dot on their picture.",
+    "blocks.N.profText:dc": "A short line under your name, like a custom status.",
+    "blocks.N.callWith:dc": "Who's on the other end of the call: their picture and name go in the call bar.",
+    "blocks.N.callName:dc": "The name in the call bar. Leave it empty to use the chat's own name.",
+    "blocks.N.callMuted:dc": "Crosses out the mic button.",
     "blocks.N.dcStatus": "The dot on the corner of their picture. Offline is a grey ring.",
     "blocks.N.title:dc": "The channel's name, like 'general'. In a DM, leave it empty to use the other person's name.",
     "blocks.N.sub:dc": "The channel's description, after its name at the top. Leave it empty for none.",
@@ -1800,7 +2151,7 @@
     "blocks.N.msgs.N.replyTo:dc": "Pick an earlier message to reply to. Its picture, name and the start of what it said go in a line above this message's name.",
     "blocks.N.msgs.N.dcQuote:dc": "Shows the message as a quote, with a grey bar down the side, like typing > first in Discord.",
     "blocks.N.msgs.N.link.site:dc": "The box Discord adds under a message with a link in it. Every line is optional: the website, who made it in bold, the title, a description, and a picture. Put the link itself in the message, as a fake link.",
-    "blocks.N.msgs.N.dcReacts:dc": "Each reaction is an emoji and how many people used it. Tick 'Yours' if the point-of-view character reacted with it too, which gives it a blue outline.",
+    "blocks.N.msgs.N.dcReacts:dc": "Each reaction is an emoji, or a server emoji picture, and how many people used it. Tick 'Yours' if the point-of-view character reacted with it too, which gives it a blue outline.",
     // Instagram DMs (helpKind "igdm"; anything not here uses the chat help)
     "blocks.N.group:igdm": "Tick this for a group chat. Each run of messages from one person gets their name above it and their picture beside it.",
     "blocks.N.pics:igdm": "In a group, puts each person's round picture beside the last of their messages in a row, like the real app.",
@@ -1837,13 +2188,81 @@
     "blocks.N.msgs.N.photos.N.alt:ig": ALT,
     "blocks.N.msgs.N.photos.N.desc:ig": "No picture? Describe it here instead, and the words show in a grey box where the photo would be.",
     "blocks.N.msgs.N.photos.N.land:ig": "Tick this if the picture is wider than it is tall, so it fills the shape without squashing.",
+    "blocks.N.era:ig": "'Instagram now' is today's look. The 2016 and 2012 looks are Classic Instagram, which needs the Classic Instagram CSS too.",
+    "blocks.N.script:ig": "The quickest way to add posts. Put each post on its own line: the name, a colon, then the caption, like 'Rose: made enough for the whole committee'. Then press 'Add these posts', and they're added to the list above.",
+    "blocks.N.igScript:ig": "The old Instagram logo, in joined-up handwriting, in place of today's.",
+    "blocks.N.igAppIcon:ig": "The little camera on the left of the top bar (on the 2012 look, the 2010 app icon).",
+    "blocks.N.igIcon:ig": "The button on the right of the top bar.",
+    "blocks.N.igNav:ig": "The row of buttons along the bottom of the phone.",
+    "blocks.N.igTab:ig": "Which button is lit up, for the page the phone owner is on.",
+    "blocks.N.igSearch:ig": "A magnifying glass in place of the Explore star, like the app from 2015.",
+    "blocks.N.igAdd:ig": "A + in the middle in place of the camera.",
+    "blocks.N.povCls": "Shows the names and pictures as the phone owner has them saved, if their profile has any. Untick it to use everyone's own names and pictures.",
+    "blocks.N.msgs.N.song:ig": "Puts a music note before the line under the name, for a song. Type it like 'Boney M. - Rasputin'.",
+    "blocks.N.msgs.N.noStats:ig": "The row of buttons under the photo.",
+    "blocks.N.msgs.N.noSave:ig": "The save button on the right of the row of buttons.",
+    "blocks.N.msgs.N.liked:ig": "Shows the heart already red, as if the phone owner has liked it.",
+    "blocks.N.msgs.N.likesCount:ig": "The number in the likes line under the buttons, in full, like '12,140', if it isn't the same as Likes.",
+    "blocks.N.msgs.N.faces.N:ig": "Whose little pictures go in the 'Liked by' line, up to three.",
+    "blocks.N.msgs.N.likedBy:ig": "The name after 'Liked by'. Leave it empty to use the first face's username.",
+    "blocks.N.msgs.N.capName:ig": "The name before the caption. Leave it empty to use their username.",
+    "blocks.N.msgs.N.collabs.N.as:ig": "The name shown for this account. Leave it empty to use their username.",
+    "blocks.N.msgs.N.collabs.N.tick:ig": "A blue tick after their name, for a verified account.",
+    "blocks.N.msgs.N.vidMode:igdm": "'A still with a play button' shows the picture with a play button over it. 'A video that really plays' puts a real video in: paste its embed code or link below.",
+    "blocks.N.msgs.N.storyText:igdm": "A story someone shared into the chat, shown as a grey line.",
+    "blocks.N.msgs.N.editedFrom:igdm": "What the message said before it was edited. Readers hover over or tap the message to see it.",
+    "blocks.N.msgs.N.postBy:igdm": "Whose post or reel was shared. Their picture and name go at the top of it.",
+    "blocks.N.msgs.N.postShare:igdm": "A share button beside the shared post.",
+    "blocks.N.msgs.N.postSave:igdm": "A save button beside the shared post.",
+    "blocks.N.msgs.N.postImg:igdm": "The shared post's picture. " + PIC,
+    "blocks.N.msgs.N.postAlt:igdm": ALT,
+    "blocks.N.msgs.N.postDesc:igdm": "No picture? Describe it here instead, and the words show where the picture would be.",
+    "blocks.N.msgs.N.postCap:igdm": "The shared post's caption, under the picture. Reels usually have none.",
+    "blocks.N.msgs.N.faces.N:igdm": "Who reacted, picked one by one. Their faces show by the emoji.",
+    // video, in any app
+    // Discord
+    "blocks.N.msgs.N.callLen:dc": "The grey line under the call: how long it lasted and when, like 'an hour – 05/10/2026 14:40'. For a call going on now, like '00:00:06 – Tap to join'.",
+    "blocks.N.msgs.N.ongoing:dc": "A call that's still going on, with a green phone and a Join button, in place of one that's ended.",
+    "blocks.N.msgs.N.callFaces.N:dc": "Who was in the call. Their little pictures go under it.",
+    "blocks.N.msgs.N.dcReplyWho:dc": "A reply to a message from before the chat starts: pick who sent it, and type what they said in the box beside it.",
+    "blocks.N.msgs.N.dcReplyText:dc": "What they said in the message being replied to.",
+    "blocks.N.msgs.N.dcReplyMe:dc": "For a reply to the person whose screen it is: the message lights up gold, like a ping.",
+    "blocks.N.msgs.N.dcQuoteText:dc": "A quote after the message's words, with a grey bar down the side, like typing > first. One paragraph per line.",
+    "blocks.N.msgs.N.dcAfter:dc": "More words after the quote, back to normal.",
+    "blocks.N.msgs.N.jumbo:dc": "For a message that's just an emoji or two: shows them big.",
+    "blocks.N.msgs.N.editedFrom:dc": "What the message said before it was edited. Readers hover over or tap the message to see it.",
+    "blocks.N.msgs.N.photos.N.spoiler:dc": "Blurs the picture until readers click it.",
+    "blocks.N.msgs.N.link.siteCls:dc": "The coloured bar down the side of the preview, for the site it's from.",
+    "blocks.N.msgs.N.link.alt:dc": ALT,
+    "blocks.N.msgs.N.link.vidMode:dc": "'A still with a play button' shows the picture with a play button over it. 'A video that really plays' puts a real video in: paste its embed code or link below.",
+    "blocks.N.startFaceList.N.emoji:dc": "A server icon: an emoji, or a picture link with a description.",
+    "blocks.N.startFaceList.N.alt:dc": ALT,
+    "blocks.N.startBtnList.N.text:dc": "A button at the start of the DM, like 'Add Friend'. Pick its colour beside it.",
+    // chats
+    "blocks.N.gp.showInitials": "Letters in the group's coloured circle. Leave the box empty to use the first letter of the group's name, or untick it for an empty circle.",
+    "blocks.N.gp.initials": "The letters in the group's circle, like 'RD'.",
+    "blocks.N.gp.alt": "A few words saying what's in the group's picture, for screen readers.",
+    "blocks.N.plainNames": "Writes the cast list's names by the messages as plain words, in place of the names from the profiles.",
+    "blocks.N.msgs.N.noReplyLine": "The small grey line above a reply, like 'Ilya replied'. Type your own words in the box beside it, or leave it empty for the usual line.",
+    "blocks.N.msgs.N.editedFrom": "What the message said before it was edited. Readers hover over or tap the message to see it.",
+    "blocks.N.msgs.N.link.title": "The page's title, in bold on the card.",
+    "blocks.N.msgs.N.link.desc": "A line or two from the page, under the title.",
+    "blocks.N.msgs.N.link.img": "The card's picture. " + PIC,
+    "blocks.N.msgs.N.link.alt": ALT,
+    "blocks.N.msgs.N.link.video": "A video in the card, in place of the picture: paste an embed link from Vimeo, YouTube or the Internet Archive.",
+    "blocks.N.msgs.N.link.imgdesc": "No picture? Describe it here (or describe the video), and the words show where the picture would be.",
+    "blocks.N.msgs.N.vidMode": "'A still with a play button' shows the picture with a play button over it. 'A video that really plays' puts a real video in: paste its embed code or link below.",
+    "blocks.N.msgs.N.photos.N.vidMode": "'A still with a play button' shows the picture with a play button over it. 'A video that really plays' puts a real video in: paste its embed code or link below.",
+    "blocks.N.msgs.N.dcVideoSrc": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
+    "blocks.N.msgs.N.dcVideoTitle": "What the video is, for readers using a screen reader.",
+    "blocks.N.msgs.N.photos.N.video": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
     "blocks.N.msgs.N.shape:ig": "'Square' is Instagram's old square photos, and 'Tall' fills more of the phone (3 wide by 4 high). The picture is cut to fit, so you don't need to crop it. In a carousel every photo gets the same shape.",
     "blocks.N.msgs.N.acc:ig": "If this character has more than one Instagram account in their profile, pick which one posted this.",
     "blocks.N.msgs.N.locked:ig": "A padlock after the name, for a private account only its followers can see. Private posts can't be reposted, so the repost button fades out.",
     "blocks.N.msgs.N.under:ig": "The small grey line under the name: a place, like 'Ottawa, Ontario', or a song. Tick 'It's a song' to put a music note in front, and type it like 'Boney M. - Rasputin'.",
     "blocks.N.msgs.N.follow:ig": "'Follow link' puts a blue 'Follow' after the name. 'Suggested post' is for an account the phone owner doesn't follow, with a Follow button by the menu.",
-    "blocks.N.msgs.N.collabs:ig": "A post made by more than one account. The first two pictures go in the circle. With one collaborator both names go at the top with 'and' between them, and with more it says 'and 2 others' (or however many).",
-    "blocks.N.msgs.N.likes:ig": "The numbers by the buttons. The share and save buttons are always there. Leave a number empty to show the button with no number, or for reposts, no button at all.",
+    "blocks.N.msgs.N.collabs.N.who:ig": "A post made by more than one account. The first two pictures go in the circle. With one collaborator both names go at the top with 'and' between them, and with more it says 'and 2 others' (or however many).",
+    "blocks.N.msgs.N.likes:ig": "The numbers by the buttons. Leave a number empty to show the button with no number, or for reposts, no button at all.",
     "blocks.N.msgs.N.likeClick:ig": "Readers can click the heart to like the post: it turns red and the number goes up by one.",
     "blocks.N.msgs.N.saved:ig": "Readers can always click the bookmark to save the post. Tick this to start it already saved.",
     "blocks.N.msgs.N.likesLine:ig": "'Liked by, with faces' shows up to three little pictures and 'Liked by' the first one 'and others'.",
@@ -1851,6 +2270,15 @@
     "blocks.N.msgs.N.viewAll:ig": "A grey 'View all 84 comments' line above the comments, using the number of comments from the buttons.",
     "blocks.N.msgs.N.comments:ig": "One comment per line, starting with who's commenting and a colon. A name from the cast uses their username, and any other name is typed as it is.",
     "blocks.N.msgs.N.tags.N.who:ig": "People tagged in the photo. A little person icon goes on the photo, and clicking it opens the 'In this photo' list. Pick each person and their button: 'Following', a blue 'Follow' for someone the phone owner doesn't follow, or none. The phone owner never gets a button. 'Private' adds a padlock after their name.",
+    "cast.N.handle": "Their Twitter/X handle. Leave it empty to use their name with the spaces taken out.",
+    "cast.N.tbhandle": "Their Tumblr blog name. Leave it empty to use their name in small letters, with dashes for spaces.",
+    "cast.N.tbsq": "Tumblr pictures are round by default. Tick this for a square with rounded corners instead, like some Tumblr blogs.",
+    "cast.N.dctag": "The little badge after their name on Discord: an emoji, then 3 or 4 letters, like ❤️ PUCK. Leave it empty for no tag.",
+    "cast.N.prof.apps.tw.name": "Their name on Twitter/X, if it isn't the same as above. Leave a box empty to use the one above.",
+    "cast.N.prof.apps.ig.name": "Their name on Instagram, if it isn't the same as above. Leave a box empty to use the one above.",
+    "cast.N.prof.apps.tb.name": "Their name on Tumblr, if it isn't the same as above. Leave a box empty to use the one above.",
+    "cast.N.prof.apps.gm.name": "Their name in emails, if it isn't the same as above. Leave it empty to use the one above.",
+    "cast.N.prof.apps.dc.name": "Their name on Discord, if it isn't the same as above. Leave a box empty to use the one above.",
     "cast.N.ighandle": "Their username on Instagram. Leave it empty to use their name in small letters.",
     "blocks.N.msgs.N.contact": "Shares someone's contact: a card with their picture and name, and a 'Message' button. Pick them from the cast. The message words aren't used."
   };
@@ -1858,16 +2286,25 @@
   function help(path, kind) {
     kind = kind || helpKind;
     var base = path.replace(/\.\d+(?=\.|$)/g, ".N"), k = base + (kind ? ":" + kind : "");
-    if ((kind === "dm" || kind === "igdm" || kind === "dc") && !HELP[k]) k = base; // a DM uses the chat help unless it has its own
+    if (kind === "dcdm" && !HELP[k]) k = base + ":dc"; // a Discord DM uses the channel's help unless it has its own
+    if (!HELP[k]) k = base; // otherwise the help every chat shares
     if (!HELP[k] || helped[k]) return "";
     helped[k] = true;
     return '<span class="tut-help" tabindex="0"><span>' + HELP[k] + "</span></span>";
   }
   // the help's ? goes on the same line as the box's label, or at the end of its row
   // (wrap: true puts a box with no label in a row of its own, so the ? can sit beside it)
+  function isPicBox(path, opts) { return opts.type === "url" && !/(vUrl|Src|\.video)$/.test(path) || /\.dcEmojis$/.test(path); }
   function field(path, label, opts) {
     opts = opts || {};
     var h = help(path, opts.help);
+    // a picture link box: its ? goes right next to the box, with the hosting note
+    if (isPicBox(path, opts)) {
+      var said = h.replace(/^<span class="tut-help" tabindex="0"><span>|<\/span><\/span>$/g, "").replace(PIC, "").trim();
+      h = '<span class="tut-help" tabindex="0"><span>' + (said ? said + " " : "") + PIC + "</span></span>";
+      opts.picHelp = h;
+      return opts.wrap ? '<div class="fb-row">' + box(path, label, opts) + "</div>" : box(path, label, opts);
+    }
     if (!h) return box(path, label, opts);
     if (opts.type === "check") return '<span class="tut-row">' + box(path, label, opts) + h + "</span>";
     if (label) { opts.labHelp = h; return box(path, label, opts); }
@@ -1879,14 +2316,17 @@
     var type = opts.type || "text";
     var lab = label ? '<label for="' + id + '">' + label + "</label>" : "";
     if (lab && opts.labHelp) lab = '<div class="tut-lab">' + lab + opts.labHelp + "</div>";
-    if (type === "check") return '<label class="ck"><input type="checkbox" id="' + id + '" data-bind="' + path + '"' + (v ? " checked" : "") + (opts.re ? " data-re" : "") + "> " + label + "</label>";
+    // inv: the tick shows the thing, and the setting behind it says "no ..." (ticked means it's there)
+    if (type === "check") return '<label class="ck"><input type="checkbox" id="' + id + '" data-bind="' + path + '"' + ((opts.inv ? !v : v) ? " checked" : "") + (opts.inv ? " data-inv" : "") + (opts.re ? " data-re" : "") + "> " + label + "</label>";
     if (type === "select") {
       return lab + '<select id="' + id + '" data-bind="' + path + '"' + (opts.re ? " data-re" : "") + ">" + opts.options.map(function (o) {
         return '<option value="' + esc(o[0]) + '"' + (String(v) === String(o[0]) ? " selected" : "") + ">" + esc(o[1]) + "</option>";
       }).join("") + "</select>";
     }
-    if (type === "area") return lab + '<textarea id="' + id + '" data-bind="' + path + '" rows="' + (opts.rows || 4) + '"' + (opts.re ? " data-re" : "") + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + ">" + esc(v) + "</textarea>";
-    return lab + '<input type="' + type + '" id="' + id + '" data-bind="' + path + '" value="' + esc(v) + '"' + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + (opts.re ? " data-re" : "") + (opts.cls ? ' class="' + opts.cls + '"' : "") + ">";
+    // a picture link box keeps its ? on the same line, right beside it
+    var pic = function (x) { return opts.picHelp ? '<span class="fb-pic">' + x + opts.picHelp + "</span>" : x; };
+    if (type === "area") return lab + pic('<textarea id="' + id + '" data-bind="' + path + '" rows="' + (opts.rows || 4) + '"' + (opts.re ? " data-re" : "") + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + ">" + esc(v) + "</textarea>");
+    return lab + pic('<input type="' + type + '" id="' + id + '" data-bind="' + path + '" value="' + esc(v) + '"' + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + (opts.re ? " data-re" : "") + (opts.cls ? ' class="' + opts.cls + '"' : "") + ">");
   }
   function btn(act, text, title, extra) {
     return '<button type="button" data-act="' + act + '"' + (extra || "") + (title ? ' title="' + esc(title) + '" aria-label="' + esc(title) + '"' : "") + ">" + text + "</button>";
@@ -1915,6 +2355,7 @@
       var has = function (re) { return S.blocks.some(function (b) { return re.test(b.type); }); };
       if (has(/^tw/)) h.push(field(P + ".handle", "Twitter/X handle", { ph: "@" + twHandle(c) }));
       if (has(/^ig/)) h.push(field(P + ".ighandle", "Instagram username", { ph: igName(c) }));
+      if (has(/^tb/)) h.push(field(P + ".tbhandle", "Tumblr blog name", { ph: tbName(c) }) + field(P + ".tbsq", "Square Tumblr picture", { type: "check" }));
       if (has(/^dc$/)) h.push(field(P + ".dctag", "Discord server tag", { ph: "❤️ PUCK" }));
     } else {
       var Q = P + ".prof";
@@ -1968,15 +2409,15 @@
   }
 
   function speakerOptions(b) {
-    if (b.type === "dc") return castOptions().concat([["sys", "Date line"], ["dcnew", "NEW line"], ["dcjoin", "Someone joins or is added"], ["dcrenamed", "Group renamed"], ["dccall", "A call"]]);
+    if (isDc(b)) return castOptions().concat([["sys", "Date line"], ["dcnew", "NEW line"], ["dcjoin", "Someone joins or is added"], ["dcrenamed", "Group renamed"], ["dccall", "A call"]]);
     return S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov ? " (phone owner)" : "")]; })
       .concat([["sys", "Date or notice line"]]).concat([["typing", "Typing dots"]]);
   }
   function noteRow(m) { return m.from === "sys" || m.from === "typing" || m.from === "dcnew" || m.from === "dcjoin" || m.from === "dccall" || m.from === "dcrenamed"; }
 
   function msgRow(b, bi, m, mi) {
-    var P = "blocks." + bi + ".msgs." + mi, wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm", dc = b.type === "dc", h = [];
-    var side = noteRow(m) ? " sys" : m.from === b.pov && !dc ? " out" : "";
+    var P = "blocks." + bi + ".msgs." + mi, wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm", dc = isDc(b), h = [];
+    var side = noteRow(m) ? " sys" : m.from === b.pov ? " out" : "";
     h.push('<li class="fb-msg' + side + '">');
     h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, help: noteRow(m) ? m.from : "", options: speakerOptions(b) }));
     if (m.from === "typing" || m.from === "dcjoin") { typer(b, m); h.push(field(P + ".by", "", { type: "select", re: true, options: S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov && !dc ? " (phone owner)" : "")]; }) })); }
@@ -2010,7 +2451,7 @@
       }
       if (wa) h.push(field(P + ".fwd", "Forwarded", { type: "check" }));
       h.push(replyField(b, P, mi));
-      if (imsg && m.replyTo) h.push('<div class="fb-row">' + field(P + ".noReplyLine", "No 'replied' line above it", { type: "check" }) + field(P + ".replyLine", "", { ph: me ? "You replied" : nameOf(char(m.from)) + " replied" }) + "</div>");
+      if (imsg && m.replyTo) h.push('<div class="fb-row">' + field(P + ".noReplyLine", "'Replied' line above it", { type: "check", inv: true }) + field(P + ".replyLine", "", { ph: me ? "You replied" : nameOf(char(m.from)) + " replied" }) + "</div>");
       // the bubble
       if (imsg) h.push(field(P + ".sms", "Green SMS bubble", { type: "check" }));
       if (wa) {
@@ -2100,7 +2541,7 @@
       h.push(field(P + ".voice", "Voice message length", { ph: "0:02" }));
       // under the bubble
       h.push(field(P + ".edited", "Edited", { type: "check", re: true }));
-      if ((dm || ig) && m.edited) h.push(field(P + ".editedFrom", "What it said before (hidden, shown on a click)", {}));
+      if ((dm || ig) && m.edited) h.push(field(P + ".editedFrom", "What it said before (shown when readers hover or tap)", {}));
       if (wa && me) h.push(field(P + ".tick", "Ticks", { type: "select", options: [["read", "Read (blue)"], ["delivered", "Delivered (grey)"], ["sent", "Sent (one tick)"], ["", "None"]] }));
       if (imsg) h.push(field(P + ".status", "Line under it (e.g. Delivered, or Read 11:52 PM)", {}));
       if (wa) h.push('<div class="fb-row">' + field(P + ".waReacts", "Reactions", { ph: "❤️ 😂" }) + field(P + ".waCount", "Count", { ph: "2", cls: "fb-time" }) + "</div>");
@@ -2165,17 +2606,25 @@
       (t(m.voice) ? field(P + ".voiceLen", "", { type: "select", options: [["short", "Short"], ["", "Medium"], ["long", "Long"]] }) +
         field(P + ".voiceHeard", "", { type: "select", options: [["", "Not listened to"], ["half", "Half listened to"], ["played", "Listened to"]] }) : "") + "</div>");
     h.push(field(P + ".edited", "Edited", { type: "check", re: true }));
-    if (m.edited) h.push(field(P + ".editedFrom", "What it said before (hidden, shown on a click)", {}));
+    if (m.edited) h.push(field(P + ".editedFrom", "What it said before (shown when readers hover or tap)", {}));
     h.push(field(P + ".jumbo", "A big emoji on its own", { type: "check" }));
     h.push(field(P + ".fwd", "Forwarded", { type: "check", re: true }));
     if (m.fwd) h.push(field(P + ".fwdFrom", "Where it came from", { ph: "📚 Fic Rec Corner • 06:33" }));
+    h.push('<p class="hint">Server emoji in this message:' + help(P + ".dcEmo") + "</p>");
+    (m.dcEmo || []).forEach(function (e, k) {
+      var E = P + ".dcEmo." + k;
+      h.push('<div class="fb-row"><span class="hint">:' + (k + 1) + ":</span>" + field(E + ".url", "", { type: "url", ph: "Picture link" }) + field(E + ".alt", "", { ph: "Describe it, like :puck:" }) +
+        btn("dce-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
+    });
+    h.push(btn("dce-add:" + bi + ":" + mi, "+ A server emoji"));
     h.push('<p class="hint">Reactions:' + help(P + ".dcReacts") + "</p>");
     (m.dcReacts || []).forEach(function (r, k) {
       var K = P + ".dcReacts." + k;
-      h.push('<div class="fb-row">' + field(K + ".emoji", "", { ph: "😂", cls: "fb-emoji" }) + field(K + ".count", "", { ph: "1", cls: "fb-time" }) +
-        field(K + ".me", "Yours", { type: "check" }) + btn("dcr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
+      var pic = r.pic !== undefined;
+      h.push('<div class="fb-row">' + (pic ? field(K + ".pic", "", { type: "url", ph: "Server emoji picture link" }) + field(K + ".alt", "", { ph: "Describe it, like :puck:" }) : field(K + ".emoji", "", { ph: "😂", cls: "fb-emoji" })) +
+        field(K + ".count", "", { ph: "1", cls: "fb-time" }) + field(K + ".me", "Yours", { type: "check" }) + btn("dcr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
     });
-    h.push(btn("dcr-add:" + bi + ":" + mi, "+ Reaction"));
+    h.push(btn("dcr-add:" + bi + ":" + mi, "+ Reaction") + " " + btn("dcre-add:" + bi + ":" + mi, "+ A server emoji reaction"));
     h.push("</div>");
     return h.join("");
   }
@@ -2207,7 +2656,7 @@
   }
   function rowTools(bi, mi, m, extras) {
     var ty = S.blocks[bi].type;
-    var plus = ty === "twthread" ? "Add a reply below this" : ty === "twfeed" || ty === "twone" ? "Add a tweet below this" : /^ig/.test(ty) ? "Add a post below this" : "Add a message below this";
+    var plus = ty === "twthread" ? "Add a reply below this" : ty === "twfeed" || ty === "twone" ? "Add a tweet below this" : /^(ig|tb)/.test(ty) ? "Add a post below this" : "Add a message below this";
     return '<span class="fb-tools">' + (extras ? btn("msg-more:" + bi + ":" + mi, m.open ? "Less" : "Extras", "Extras") : "") +
       btn("msg-up:" + bi + ":" + mi, "&uarr;", "Move up") + btn("msg-down:" + bi + ":" + mi, "&darr;", "Move down") +
       btn("msg-ins:" + bi + ":" + mi, "+", plus) + btn("msg-del:" + bi + ":" + mi, "&times;", "Delete") + "</span>";
@@ -2216,6 +2665,169 @@
     return '<p class="hint">Select some words in the text, then: ' + btn("fmt:tl", "Translation") + " " + btn("fmt:egg", "Easter egg") + " " + btn("fmt:link", "Fake link") + "</p>";
   }
 
+
+  // one Tumblr post: who posted it, the words and pictures up top; the reblog chain, asks and everything else in the extras
+  function tbBlogFields(X, x, timePh, noWho) {
+    var c = char(x.who);
+    return '<div class="fb-row">' + (noWho ? "" : field(X + ".who", "", { type: "select", re: true, options: castOptions() })) + field(X + ".time", "", { ph: timePh, cls: "fb-time" }) +
+      field(X + ".reblog", "Green reblog badge", { type: "check" }) + field(X + ".follow", "Follow button", { type: "check" }) +
+      field(X + ".checks", "", { type: "select", options: [["", "No checkmarks"], ["2", "2 checkmarks"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"], ["blue", "2 blue"]] }) + "</div>" +
+      (isProfile(c) ? accField(X + ".acc", c, "tb") : "");
+  }
+  // a video, added like a picture: a still (the first picture, with a play button) or the real thing
+  // act is the end of the buttons' names (the post, or which reblog)
+  function tbVidBtn(x, act) { return x.vidMode ? "" : " " + btn("tbv-add:" + act, "+ Video"); }
+  function tbVidFields(P, x, act) {
+    if (!x.vidMode) return "";
+    var h = '<div class="fb-row">' + field(P + ".vidMode", "Video", { type: "select", re: true, options: [["still", "A still with a play button (the first picture)"], ["real", "A video that really plays (its embed code or link)"]] }) +
+      btn("tbv-del:" + act, "&times;", "Remove the video") + "</div>";
+    if (x.vidMode === "real") h += '<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>";
+    return h;
+  }
+  // pictures in one blog's part of a reblog chain
+  function tbEntryPics(X, bi, mi, k, e) {
+    if (!e.photos) e.photos = [];
+    var h = e.photos.map(function (p, j) {
+      var K = X + ".photos." + j;
+      return '<div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)" }) +
+        field(K + ".land", "Landscape", { type: "check" }) + btn("tbrp-del:" + bi + ":" + mi + ":" + k + ":" + j, "&times;", "Remove") + "</div>";
+    }).join("");
+    h += btn("tbrp-add:" + bi + ":" + mi + ":" + k, "+ Picture") + tbVidBtn(e, bi + ":" + mi + ":" + k);
+    if (e.photos.length > 1 && e.vidMode !== "still") h += field(X + ".rows", "", { ph: "Pictures per row: 1 2" });
+    return h + tbVidFields(X, e, bi + ":" + mi + ":" + k);
+  }
+  // in the order things were added to it: the original post first, then each reblog (the last one is the blog at the top)
+  function tbRow(b, bi, m, mi) {
+    var P = "blocks." + bi + ".msgs." + mi, h = [], old = tbIsOld(b, m), c = char(m.from);
+    if (!m.tbChain) m.tbChain = []; if (!m.asks) m.asks = [];
+    var chain = m.tbChain.length > 0;
+    // the top row: the post, when it was posted (by the last blog below), and its buttons
+    // a folded post (or part of one) is just its name line: who, and the start of what they wrote (only while editing, the HTML stays the same)
+    function gist(who, text) { var w = char(who); return (w ? esc(nameOf(w)) + ": " : "") + esc(plain(t(text)).replace(/\[(photos|picture \d+)\]/g, "").replace(/\s+/g, " ").trim().slice(0, 60)); }
+    function foldBtn(act, open, label, sum) {
+      return '<button type="button" class="fb-fold" data-act="' + act + '" aria-expanded="' + open + '">' + (open ? "&#9662; " : "&#9656; ") + "<b>" + label + "</b>" + (!open && sum ? ' <span class="hint">' + sum + "</span>" : "") + "</button>";
+    }
+    var first = chain ? m.tbChain[0] : m;
+    // folded: every blog in it, newest first, then the original post's words
+    function postGist() {
+      var names = [];
+      [m.from].concat(m.tbChain.map(function (e) { return e.who; }).reverse()).forEach(function (id) { var w = char(id); if (w && names[names.length - 1] !== nameOf(w)) names.push(nameOf(w)); });
+      var words = gist("", t(first.text) || t(m.quote) || t(m.chat) || (m.asks[0] ? m.asks[0].text : "") || m.poll);
+      return esc(names.join(", ")) + (names.length && words ? ": " : "") + words;
+    }
+    h.push('<li class="fb-msg"><div class="fb-row">' + foldBtn("tbp-fold:" + bi + ":" + mi, !m.fold, "Post " + (mi + 1), postGist()) +
+      (m.fold || m.noTop ? "" : field(P + ".time", "", { ph: "2h ago", cls: "fb-time" })) + rowTools(bi, mi, m, !m.fold) + "</div>");
+    if (m.fold) return h.concat(["</li>"]).join("");
+    // reblogged without commentary: the top line says who reblogged it from whom (picked here), and there's no comment of their own
+    var quietBox = !m.noTop && !!m.rbQuiet, blogs = S.cast.map(function (x) { return tbName(x, null); });
+    if (t(m.rbFrom) && blogs.indexOf(t(m.rbFrom)) < 0) blogs.push(t(m.rbFrom));
+    var rbFields = m.noTop ? "" : '<div class="fb-acct">' + field(P + ".rbQuiet", "Reblogged without commentary", { type: "check", re: true }) +
+      (quietBox ? '<div class="fb-row"><label for="f-' + P.replace(/\./g, "-") + '-from">Reblogged by</label>' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) +
+        '<label for="f-' + P.replace(/\./g, "-") + '-rbFrom">from</label>' + field(P + ".rbFrom", "", { type: "select", re: true, options: [["", "(pick a blog)"]].concat(blogs.map(function (x) { return [x, x]; })) }) + "</div>" +
+        (isProfile(c) ? accField(P + ".acc", c, "tb") : "")
+      // a "Reblogged X" line from before (with a comment) can still be changed or cleared
+      : t(m.rbFrom) ? field(P + ".rbFrom", old ? "Reblogged from (in the top line)" : "Reblogged from (shown by the time)", { re: true }) : "") + "</div>";
+    if (m.open) {
+      h.push('<div class="fb-extras">' + fmtButtons());
+      h.push('<h4 class="fb-h">The name line at the top</h4>' + '<p class="hint">It\'s the blog of the last reblog below (or of the original post).</p>' + field(P + ".noTop", "Name line at the top", { type: "check", re: true, inv: true }));
+      // old Tumblr had no green reblog badge
+      if (!m.noTop) h.push('<div class="fb-row">' +
+        (old ? "" : field(P + ".reblog", "Green reblog badge", { type: "check" })) + field(P + ".follow", "Follow button", { type: "check" }) +
+        (old ? "" : field(P + ".checks", "", { type: "select", options: [["", "No checkmarks"], ["2", "2 checkmarks"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"], ["blue", "2 blue"]] })) + "</div>");
+      // on a dashboard (or a run of posts with one already old style) each post can be old or new style
+      if (old) h.push(field(P + ".side", "Picture outside the box, on the left", { type: "check" }));
+      if (b.type === "tbfeed" || b.type === "tbone" && m.oldStyle) h.push(field(P + ".oldStyle", b.type === "tbfeed" ? (b.tbOld ? "Old style (like the rest of the dashboard)" : "Just this post in the old style") : "Old style: each reblog in a box inside the next", { type: "check", re: true }));
+      h.push("</div>");
+    }
+    h.push(field(P + ".title", "", { ph: "A title, in big letters at the top (optional)" }));
+    // the original post, then each reblog: a name, what they wrote, and their pictures or video
+    m.tbChain.forEach(function (e, k) {
+      var X = P + ".tbChain." + k;
+      if (k === 1) h.push('<div class="fb-reblogs">');
+      if (e.fold) { h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn("tbe-fold:" + bi + ":" + mi + ":" + k, false, k === 0 ? "Original post" : "Reblog", gist(e.who, e.text)) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div></div>"); return; }
+      h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn("tbe-fold:" + bi + ":" + mi + ":" + k, true, k === 0 ? "Original post" : "Reblog") + "</div>" +
+        '<div class="fb-row">' + field(X + ".who", "", { type: "select", re: true, options: castOptions() }) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
+        (m.open && !old ? tbBlogFields(X, e, "5h ago", true) : "") +
+        field(X + ".text", "", { type: "area", rows: 2, ph: k === 0 ? "The first post, one paragraph per line. A line saying [photos] is where the pictures go" : "What they added. Move a [picture 1] line to where that picture goes" }) +
+        tbEntryPics(X, bi, mi, k, e) + "</div>");
+    });
+    // the last one: the blog whose name is at the top of the post
+    // (the reblogs sit under the original post)
+    var lastAct = "tbe-fold:" + bi + ":" + mi + ":" + m.tbChain.length, lastName = chain ? "Reblog" : "Original post";
+    if (m.tbChain.length === 1) h.push('<div class="fb-reblogs">');
+    if (quietBox && chain) { /* reblogged without commentary: no entry of their own */ }
+    else if (m.ownFold) h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, false, lastName, gist(m.from, m.text)) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div></div>");
+    else h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, true, lastName) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div>" +
+      (quietBox ? "" : '<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) + "</div>" + (isProfile(c) ? accField(P + ".acc", c, "tb") : "")) +
+      field(P + ".text", "", { type: "area", rows: 2, ph: chain ? "What they added (leave it empty for a reblog with no comment)" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }) +
+      pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi) + tbVidFields(P, m, bi + ":" + mi) +
+      (m.photos.length > 1 && m.vidMode !== "still" ? field(P + ".rows", "Pictures per row", { ph: "1 2 (one, then two side by side)" }) : "") + "</div>");
+    h.push(btn("tbr-add:" + bi + ":" + mi, "+ Reblog") + (chain ? "</div>" : "") + rbFields);
+    if (m.open) {
+      h.push('<div class="fb-extras">');
+      if (!old) {
+        h.push('<h4 class="fb-h">Asks</h4>');
+        m.asks.forEach(function (q, k) {
+          var X = P + ".asks." + k, qc = char(q.who);
+          h.push('<div class="fb-acct"><div class="fb-row">' + field(X + ".who", "", { type: "select", re: true, options: castOptions() }) +
+            field(X + ".verb", "", { type: "select", options: [["asked", "asked"], ["answered", "answered"]] }) + btn("tba-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
+            (isProfile(qc) ? accField(X + ".acc", qc, "tb") : "") + field(X + ".text", "", { type: "area", rows: 2, ph: "What they said" }) + "</div>");
+        });
+        h.push(btn("tba-add:" + bi + ":" + mi, "+ Ask"));
+        h.push('<h4 class="fb-h">Quote or chat post</h4>' + field(P + ".quote", "", { ph: "A quote, in big letters" }) + field(P + ".source", "", { ph: "Who said it" }) +
+          field(P + ".chat", "", { type: "area", rows: 2, ph: "A chat post, one line each:\nShane: why are you awake" }));
+      }
+      // polls are only on new Tumblr: an old-style post only shows one that's already there
+      if (m.hasPoll === undefined) m.hasPoll = has(m, "hasPoll");
+      if (!old || m.hasPoll) {
+        h.push('<h4 class="fb-h">Poll</h4>' + field(P + ".hasPoll", "A poll", { type: "check", re: true }));
+        if (old) h.push('<p class="hint">Polls weren\'t on old Tumblr, but this one stays as it is.</p>');
+        if (m.hasPoll) h.push(pollFields(P, m, true));
+      }
+      h.push("</div>");
+    }
+    // the tags, then the notes, after every reblog
+    h.push('<h4 class="fb-h">Tags</h4>' + field(P + ".tbTags", "", { ph: "#cats #the cat is right" }));
+    h.push('<h4 class="fb-h">Notes, reblogs and likes</h4>' + field(P + ".noStats", tbIsOld(b, m) ? "Notes, reblog and like row" : "Replies, reblogs and likes row", { type: "check", re: true, inv: true }));
+    if (tbIsOld(b, m)) {
+      // old style: the notes add up the three numbers (easy to switch to the new style), or are just a total (copied from an old post)
+      if (m.notesWay == null) m.notesWay = tbNotesWay(m);
+      h.push(field(P + ".notesWay", "", { type: "select", re: true, wrap: true, options: [["", "Notes: add up replies, reblogs, likes"], ["total", "Notes: just a total"]] }));
+      if (m.notesWay === "total") h.push('<div class="fb-grid"><div>' + field(P + ".notes", "Notes", { ph: "4,812" }) + "</div><div>" + field(P + ".notesDate", "Date after the notes", { ph: "Mar 16th, 2014" }) + "</div></div>");
+      else h.push('<div class="fb-grid"><div>' + field(P + ".replies", "Replies", { ph: "31" }) + "</div><div>" + field(P + ".reblogs", "Reblogs", { ph: "1,204" }) + "</div><div>" +
+        field(P + ".likes", "Likes", { ph: "2,982" }) + "</div><div>" + field(P + ".notesDate", "Date after the notes", { ph: "Mar 16th, 2014" }) + "</div></div>" +
+        '<p class="fb-note" data-sum="' + P + '">' + esc(tbNotesSum(m)) + " " + plural(tbNotesSum(m), "note", "notes") + "</p>");
+      h.push(field(P + ".via", "Where it came from", { ph: "via Tumblr for iPhone" }));
+      if (!m.noStats) h.push('<div class="fb-row">' + field(P + ".tbLike", "Clickable like", { type: "check", re: true }) + (m.tbLike ? field(P + ".liked", "Already liked", { type: "check" }) : "") + "</div>");
+      h.push('<div class="fb-row">' + field(P + ".btnsTop", "Buttons at the top", { type: "check" }) + field(P + ".dateTop", "Date at the top", { type: "check" }) + "</div>");
+    } else {
+    if (!m.noStats) h.push('<div class="fb-grid"><div>' + field(P + ".replies", "Replies", { ph: "31" }) + field(P + ".noReplies", "Replies button", { type: "check", inv: true }) + "</div><div>" +
+        field(P + ".reblogs", "Reblogs", { ph: "1,204" }) + "</div><div>" + field(P + ".likes", "Likes", { ph: "2,982" }) + "</div><div>" + field(P + ".noShare", "Share button", { type: "check", inv: true }) + "</div></div>");
+    if (!m.noStats) h.push('<div class="fb-row">' + field(P + ".tbLike", "Clickable like", { type: "check", re: true }) + (m.tbLike ? field(P + ".liked", "Already liked", { type: "check" }) : "") + "</div>");
+    h.push('<div class="fb-grid"><div>' + field(P + ".via", "Where it came from", { ph: "via Tumblr for iPhone" }) + "</div><div>" + field(P + ".notes", "Notes", { ph: "4,812" }) + "</div><div>" +
+        field(P + ".notesDate", "Date after the notes", { ph: "Mar 16th, 2014" }) + "</div></div>");
+    }
+    h.push("</li>");
+    return h.join("");
+  }
+  function tbSettings(b, i) {
+    var P = "blocks." + i, feed = b.type === "tbfeed", h = [];
+    h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div><div>" +
+      field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
+      field(P + ".scroll", feed ? "Long dashboards" : "Long posts", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>");
+    if (feed) {
+      if (b.tbTabs === undefined) b.tbTabs = true; if (b.tbNav === undefined) b.tbNav = true;
+      if (b.tbOld === undefined) b.tbOld = tbAllOld(b) ? "old" : "";
+      h.push(field(P + ".tbOld", "Posts on this dashboard", { type: "select", re: true, options: [["", "New style"], ["old", "Old style (each reblog in a box)"]] }) +
+        (b.tbOld && b.msgs.some(function (m) { return t(m.poll); }) ? '<p class="hint">Polls weren\'t on old Tumblr, but any polls here stay as they are.</p>' : ""));
+      h.push(grp(b, P, "grpTop", "Top bar", '<div class="fb-grid"><div>' + field(P + ".top", "Top bar", { type: "select", options: [["plain", "Shown"], ["none", "None"]] }) + "</div><div>" +
+        field(P + ".tbTabs", "Tabs", { type: "check", re: true }) + (b.tbTabs ? field(P + ".tbTab", "Tab you're on", { type: "select", options: TB_TABS.map(function (x, k) { return [String(k), x]; }) }) : "") + "</div></div>",
+        b.top === "none" || !b.tbTabs || +b.tbTab));
+      h.push(grp(b, P, "grpNav", "Buttons along the bottom", field(P + ".tbNav", "Buttons along the bottom", { type: "check", re: true }) + (b.tbNav ? field(P + ".tbNavOn", "Page you're on", { type: "select", options: [["0", "Home"], ["1", "Search"], ["2", "Communities"], ["3", "Activity"], ["4", "Profile"]] }) : ""),
+        !b.tbNav || +b.tbNavOn));
+    }
+    return h.join("");
+  }
 
   // one Instagram post: who, when, the caption and the photos up top, everything else in the extras
   function igRow(b, bi, m, mi) {
@@ -2257,7 +2869,7 @@
           field(G + ".name", "", { ph: "Full name under it (if not the profile's)" }) + field(G + ".tick", "Verified", { type: "check" }) + field(G + ".lock", "Private", { type: "check" }) + btn("tag-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
       });
       h.push(btn("tag-add:" + bi + ":" + mi, "+ Tag someone"));
-      h.push('<h4 class="fb-h">Buttons and likes</h4>' + field(P + ".noStats", "No buttons (no heart, comment, share or save)", { type: "check" }) + (m.noStats || e12 ? "" : field(P + ".noSave", "No save button", { type: "check" })) + '<div class="fb-grid"><div>' +
+      h.push('<h4 class="fb-h">Buttons and likes</h4>' + field(P + ".noStats", "Buttons (heart, comment, share and save)", { type: "check", re: true, inv: true }) + (m.noStats || e12 ? "" : field(P + ".noSave", "Save button", { type: "check", inv: true })) + '<div class="fb-grid"><div>' +
         field(P + ".likes", "Likes", { ph: "2,431" }) + field(P + ".likeClick", "Clickable like", { type: "check", re: true }) +
         field(P + ".liked", m.likeClick !== false ? "Already liked" : "Liked", { type: "check" }) + "</div><div>" +
         field(P + ".cmCount", "Comments", { ph: "84" }) + "</div>" + (old && !t(m.reposts) ? "" : "<div>" + field(P + ".reposts", "Reposts", { ph: "12" }) + "</div>") +
@@ -2325,18 +2937,7 @@
       // the bigger extras only open up when they're ticked
       TW_ADDS.forEach(function (a) { if (m[a[0]] === undefined) m[a[0]] = has(m, a[0]); });
       h.push('<p class="hint">Add to this tweet:</p><div>' + TW_ADDS.map(function (a) { return field(P + "." + a[0], a[1], { type: "check", re: true }); }).join(" ") + "</div>");
-      if (m.hasPoll) {
-        // open, finished (the results), or tapped to vote: the tick goes on the vote
-        var kind = pollKind(m), names = pollOpts(m).slice(0, 4).map(function (o, k) { return [String(k), o.text]; });
-        if (!names.length) names = [["0", "The first option"]];
-        h.push('<div class="fb-acct">' + field(P + ".poll", "Poll options", { type: "area", rows: 2 }) +
-          field(P + ".pollinfo", "Under the poll", { ph: kind === "results" ? "97 votes · Final results" : "179 votes · 13 minutes left" }) +
-          field(P + ".pollKind", "This poll is", { type: "select", re: true, options: [["open", "Still open: just the options"], ["results", "Finished: showing the results"], ["tap", "Tappable: readers tap it to vote and see the results"]] }) +
-          (kind === "results" ? field(P + ".pollShowVote", "Show their vote", { type: "check", re: true }) +
-            (m.pollShowVote ? field(P + ".pollVoted", "They voted for", { type: "select", options: names }) : "") : "") +
-          (kind === "tap" ? field(P + ".pollVote", "The vote goes to", { type: "select", re: true, options: names.concat([["pick", "Whichever one the reader picks"]]) }) : "") +
-          (kind === "tap" && m.pollVote === "pick" ? pickRows(P, m) : "") + "</div>");
-      }
+      if (m.hasPoll) h.push(pollFields(P, m));
       if (m.hasPics) h.push('<div class="fb-acct">' + pictureRows(P, bi, mi, m, 4, true) + field(P + ".warn", "Sensitive content cover", { type: "check" }) + "</div>");
       if (m.hasVideo) h.push(twVideoFields(P, m));
       if (m.hasQuote) h.push('<div class="fb-acct"><p class="hint">Quote tweet:' + help(P + ".qName") + '</p><div class="fb-grid"><div>' + field(P + ".qName", "", { ph: "Their name" }) + "</div><div>" + field(P + ".qHandle", "", { ph: "Their handle" }) + "</div></div>" +
@@ -2363,12 +2964,13 @@
     var P = "blocks." + i, yr = twcYear(b), h = [];
     if (yr === "12") h.push('<p class="hint">Twitter had no night mode in these years, so this is always light.</p>');
     if (b.type !== "twone") {
-      h.push('<div class="fb-grid"><div>' + field(P + ".header", "Top bar", { type: "select", re: true, options: [["simple", "Shown"], ["none", "None"]] }) + "</div>" +
-        (b.header !== "none" ? "<div>" + field(P + ".title", "Its title", { ph: b.type === "twthread" ? "Tweet" : "Home" }) + "</div>" : "") +
-        (yr === "12" && b.header !== "none" ? "<div>" + field(P + ".twcBird", "The bird in place of the title", { type: "check" }) + "</div>" : "") +
-        "<div>" + field(P + ".twcNav", "Buttons along the bottom", { type: "check" }) + "</div>" +
-        (yr === "16" ? "<div>" + field(P + ".badge", "Blue number on notifications", { ph: "3" }) + "</div>" : "") + "</div>");
       if (b.twcNav === undefined) b.twcNav = true;
+      h.push(grp(b, P, "grpTop", "Top bar", '<div class="fb-grid"><div>' + field(P + ".header", "Top bar", { type: "select", re: true, options: [["simple", "Shown"], ["none", "None"]] }) + "</div>" +
+        (b.header !== "none" ? "<div>" + field(P + ".title", "Its title", { ph: b.type === "twthread" ? "Tweet" : "Home" }) + "</div>" : "") +
+        (yr === "12" && b.header !== "none" ? "<div>" + field(P + ".twcBird", "The bird in place of the title", { type: "check" }) + "</div>" : "") + "</div>",
+        b.header === "none" || t(b.title) || b.twcBird));
+      h.push(grp(b, P, "grpNav", "Buttons along the bottom", '<div class="fb-grid"><div>' + field(P + ".twcNav", "Buttons along the bottom", { type: "check" }) + "</div>" +
+        (yr === "16" ? "<div>" + field(P + ".badge", "Blue number on notifications", { ph: "3" }) + "</div>" : "") + "</div>", !b.twcNav || t(b.badge)));
     }
     if (b.msgs.some(function (m) { return m.big; })) h.push('<div class="fb-grid"><div>' + field(P + ".bar", "Reply box under the opened tweet", { type: "select", re: true, options: [["empty", "Shown"], ["none", "None"]] }) + "</div>" +
       (b.bar !== "none" ? "<div>" + field(P + ".barText", "", { ph: yr === "12" ? "Reply to (their name)" : "Tweet your reply" }) + "</div>" : "") + "</div>");
@@ -2408,7 +3010,7 @@
           "<div>" + field(P + ".reposts", "Retweets", { ph: "52" }) + field(P + ".reposted", "Retweeted", { type: "check" }) + "</div>" +
           "<div>" + field(P + ".likes", yr === "12" ? "Favorites" : "Likes", { ph: "310" }) + (yr === "16" ? field(P + ".likeClick", "Clickable like", { type: "check", re: true }) : "") +
           field(P + ".liked", yr === "12" ? "Favorited" : "Liked", { type: "check" }) + "</div></div>");
-        if (yr === "16") h.push('<div class="fb-row">' + field(P + ".twcShare", "Share button instead of the envelope", { type: "check" }) + field(P + ".noStats", "No buttons", { type: "check", re: true }) + field(P + ".noMenu", "No little arrow", { type: "check" }) + "</div>");
+        if (yr === "16") h.push('<div class="fb-row">' + field(P + ".twcShare", "Share button instead of the envelope", { type: "check" }) + field(P + ".noStats", "Buttons", { type: "check", re: true, inv: true }) + field(P + ".noMenu", "Little arrow", { type: "check", inv: true }) + "</div>");
       }
       h.push("</div>");
     }
@@ -2416,6 +3018,19 @@
     return h.join("");
   }
   // the reader-picks poll: what the results say after each pick (an empty box uses the poll's own percentage)
+  // a poll's boxes, on a tweet or a Tumblr post: open, finished (the results), or tapped to vote (the tick goes on the vote)
+  function pollFields(P, m, tb) {
+    var kind = pollKind(m), names = pollOpts(m).slice(0, 4).map(function (o, k) { return [String(k), o.text]; });
+    if (!names.length) names = [["0", "The first option"]];
+    return '<div class="fb-acct">' + field(P + ".poll", "Poll options", { type: "area", rows: 2, ph: tb ? "On the couch, screaming 52%\nAt the rink, screaming 31%" : "" }) +
+      field(P + ".pollinfo", "Under the poll", { ph: kind === "results" ? "97 votes · Final results" : "179 votes · 13 minutes left" }) +
+      field(P + ".pollKind", "This poll is", { type: "select", re: true, options: [["open", "Still open: just the options"], ["results", "Finished: showing the results"], ["tap", "Tappable: readers tap it to vote and see the results"]] }) +
+      (kind === "results" ? field(P + ".pollShowVote", "Show their vote", { type: "check", re: true }) +
+        (m.pollShowVote ? field(P + ".pollVoted", "They voted for", { type: "select", options: names }) : "") : "") +
+      (kind === "tap" ? field(P + ".pollVote", "The vote goes to", { type: "select", re: true, options: names.concat([["pick", "Whichever one the reader picks"]]) }) : "") +
+      (kind === "tap" && m.pollVote === "pick" ? pickRows(P, m) : "") +
+      (tb ? field(P + ".pollVoter", "Whose picture shows by the vote", { type: "select", options: [["", "No one's"]].concat(castOptions()) }) : "") + "</div>";
+  }
   function pickRows(P, m) {
     var opts = pollOpts(m), h = ['<p class="hint">The results the reader sees after each pick. An empty box uses the poll\'s own percentage:</p>'];
     if (!Array.isArray(m.pollPick)) m.pollPick = [];
@@ -2434,6 +3049,12 @@
   // the settings for a chat: iMessage and WhatsApp
   // a chat's settings, in the order the chat shows them: the whole chat first, then the header, then the background.
   // The messages come next, and the bottom of the screen (chatFooter) goes after them.
+  // a group of less-used settings, folded up unless the block already uses one of them (or it was opened before)
+  function grp(b, P, key, title, body, used) {
+    if (!body) return "";
+    var open = b[key] !== undefined ? b[key] : !!used;
+    return '<details class="fb-group"' + (open ? " open" : "") + ' data-open="' + P + "." + key + '"><summary>' + title + "</summary>" + body + "</details>";
+  }
   function chatSettings(b, i) {
     var P = "blocks." + i, h = [], wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm";
     h.push("<details" + (b.open ? " open" : "") + ' data-open="' + P + '.open"><summary>Chat settings</summary>');
@@ -2449,34 +3070,34 @@
     h.push("<div>" + field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div>");
     h.push("<div>" + field(P + ".scroll", "Long chats", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div>");
     h.push("</div>");
-    h.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
-    // the header: folded up by default, as it's long
-    h.push('<details class="fb-acct"' + (b.headOpen ? " open" : "") + ' data-open="' + P + '.headOpen"><summary class="hint">Header</summary>');
+    // the header: folded up unless it's been filled in, as it's long
+    var hd = [];
     if (wa || ig) {
-      h.push('<div class="fb-grid">');
-      if (wa) h.push("<div>" + field(P + ".header", "Style", { type: "select", re: true, options: [["simple", "Simple"], ["bar", "With picture and icons"], ["none", "None"]] }) + "</div>");
-      if (ig) h.push("<div>" + field(P + ".app", "App screen", { type: "check" }) + field(P + ".headPic", "Pictures in the header", { type: "check", re: true }) + "</div>");
-      h.push("</div>");
+      hd.push('<div class="fb-grid">');
+      if (wa) hd.push("<div>" + field(P + ".header", "Style", { type: "select", re: true, options: [["simple", "Simple"], ["bar", "With picture and icons"], ["none", "None"]] }) + "</div>");
+      if (ig) hd.push("<div>" + field(P + ".app", "App screen", { type: "check" }) + field(P + ".headPic", "Pictures in the header", { type: "check", re: true }) + "</div>");
+      hd.push("</div>");
     }
     if (!wa || b.header !== "none") {
-      h.push('<div class="fb-grid">');
-      h.push("<div>" + field(P + ".title", "Name at the top", { ph: b.group ? "Group chat name" : ig ? "Their username" : "The other person's name" }) + "</div>");
-      if (!dm) h.push("<div>" + field(P + ".sub", "Smaller line under it", { ph: wa ? "online" : ig ? (b.group ? "2 active 2h ago" : "Active now") : "iMessage" }) + "</div>");
-      h.push("</div>");
-      if (ig) h.push(igdmHeadSettings(b, P));
-      h.push(groupPicSettings(b, P, wa, dm));
+      hd.push('<div class="fb-grid">');
+      hd.push("<div>" + field(P + ".title", "Name at the top", { ph: b.group ? "Group chat name" : ig ? "Their username" : "The other person's name" }) + "</div>");
+      if (!dm) hd.push("<div>" + field(P + ".sub", "Smaller line under it", { ph: wa ? "online" : ig ? (b.group ? "2 active 2h ago" : "Active now") : "iMessage" }) + "</div>");
+      hd.push("</div>");
+      if (ig) hd.push(igdmHeadSettings(b, P));
+      hd.push(groupPicSettings(b, P, wa, dm));
     }
-    h.push("</details>");
+    h.push(grp(b, P, "headOpen", "Header", hd.join(""), t(b.title) || wa && b.header === "bar" || ig && b.app));
     // the body: the background, and pictures by the names in a group
+    var bd = [];
     if (wa || (ig && b.group)) {
-      h.push('<div class="fb-grid">');
-      if (wa) h.push("<div>" + field(P + ".bg", "Background", { type: "select", re: true, options: BACKGROUNDS.map(function (x) { return [x, x ? x.charAt(0).toUpperCase() + x.slice(1) : "Default"]; }).concat([["custom", "Custom picture"]]) }) + "</div>");
-      if (b.group) h.push("<div>" + field(P + ".pics", "Show pictures by names", { type: "check" }) + "</div>");
-      h.push("</div>");
+      bd.push('<div class="fb-grid">');
+      if (wa) bd.push("<div>" + field(P + ".bg", "Background", { type: "select", re: true, options: BACKGROUNDS.map(function (x) { return [x, x ? x.charAt(0).toUpperCase() + x.slice(1) : "Default"]; }).concat([["custom", "Custom picture"]]) }) + "</div>");
+      if (b.group) bd.push("<div>" + field(P + ".pics", "Show pictures by names", { type: "check" }) + "</div>");
+      bd.push("</div>");
     }
-    // short, so it starts open, to show what picking the option added
-    if (wa && b.bg === "custom") h.push('<details class="fb-acct"' + (b.bgOpen !== false ? " open" : "") + ' data-open="' + P + '.bgOpen"><summary class="hint">The background</summary>' +
-      field(P + ".wall", "Picture link", { type: "url", ph: "https://..." }) + "</details>");
+    if (wa && b.bg === "custom") bd.push(field(P + ".wall", "Picture link", { type: "url", ph: "https://..." }));
+    h.push(grp(b, P, "grpBg", wa ? "Background" : "Pictures by names", bd.join(""), b.bg || b.group && b.pics === false));
+    h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }), t(b.altPics)));
     h.push("</details>");
     return h.join("");
   }
@@ -2495,61 +3116,97 @@
   // Discord: the channel at the top, how the chat looks, then (after the messages) the message box and who's typing
   function dcSettings(b, i) {
     var P = "blocks." + i, h = [], dm = dcDm(b), head = b.chan !== "none" && b.chan !== "dm-none" && b.chan !== "group-none";
+    var dmKind = b.type === "dcdm", grpDm = b.chan === "group" || b.chan === "group-none";
     h.push("<details" + (b.open ? " open" : "") + ' data-open="' + P + '.open"><summary>Chat settings</summary>');
+    // the essentials: the header, its name, and whose screen it is
     h.push('<div class="fb-grid">');
-    h.push("<div>" + field(P + ".chan", "Channel", { type: "select", re: true, options: [["hashtag", "# A server channel"], ["locked", "A locked channel"], ["dm", "A DM, with their picture"], ["at-symbol", "@ A DM, with an @"], ["group", "A group DM"], ["group-none", "A group DM with no header"], ["none", "No header"], ["dm-none", "A DM with no header"]] }) + "</div>");
-    var grp = b.chan === "group" || b.chan === "group-none";
-    if (head) h.push("<div>" + field(P + ".title", grp ? "Group name" : dm ? "Name at the top" : "Channel name", { ph: grp ? "Ilya's Car of Doom" : dm ? "The other person's username" : "general" }) + "</div>");
+    h.push("<div>" + field(P + ".chan", "Header", { type: "select", re: true, options: dmKind ?
+      [["dm", "Their picture and name"], ["at-symbol", "@ and their name"], ["group", "A group DM"], ["group-none", "A group DM with no header"], ["dm-none", "No header"]] :
+      [["hashtag", "# and the channel name"], ["locked", "A locked channel"], ["none", "No header"]] }) + "</div>");
+    if (head || b.chan === "group-none") h.push("<div>" + field(P + ".title", grpDm ? "Group name" : dm ? "Name at the top" : "Channel name", { ph: grpDm ? "Ilya's Car of Doom" : dm ? "The other person's username" : "general" }) + "</div>");
     h.push("</div>");
-    if (head) h.push('<div class="fb-row">' + field(P + ".dcBack", "Back arrow", { type: "check", re: true }) + (b.dcBack ? field(P + ".dcBadge", "", { ph: "Unread (like 12)", cls: "fb-time" }) : "") +
-      field(P + ".dcHeadBtns", "Call and search buttons", { type: "check", re: true }) +
-      (b.dcHeadBtns ? field(P + ".headSet", "", { type: "select", options: [["", "Call, video and search"], ["phone search", "Call and search"], ["phone video", "Call and video"], ["search", "Search"]] }) +
-        field(P + ".dcCall", "", { type: "select", options: [["", "No call"], ["ongoing", "A call going on (green button)"], ["in", "In the call (hang up button)"]] }) : "") + "</div>" +
-      (grp ? "" : field(P + ".nameColour", "Name colour", { type: "select", options: [["", "Plain"]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; })) })));
-    if (b.chan === "group-none") h.push(field(P + ".title", "Group name", { ph: "Ilya's Car of Doom" }));
-    if (grp) {
-      // the group's picture: one person's, or two overlapping
+    if (head && !dm && !grpDm) h.push(field(P + ".sub", "What the channel is for", { ph: "for general conversation (keep it clean!)" }));
+    if (!dm) h.push(field(P + ".pov", "Whose screen is it?", { type: "select", re: true, options: castOptions() }));
+    if (dm) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose screen is it?", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
+      field(P + ".dmWith", "Who is the DM with?", { type: "select", re: true, options: [["", "The other person in the chat"]].concat(castOptions()) }) + "</div></div>");
+    h.push('<div class="fb-grid">');
+    h.push("<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>");
+    h.push("<div>" + field(P + ".scroll", "Long chats", { type: "select", options: [["", "Scroll inside the window"], ["no-scroll", "Show it all"]] }) + "</div>");
+    h.push("</div>");
+    // the buttons along the top
+    if (head) {
+      var tb = [];
+      tb.push('<div class="fb-row">' + field(P + ".dcBack", "Back arrow", { type: "check", re: true }) + "</div>");
+      if (b.dcBack) tb.push('<div class="fb-acct">' + field(P + ".dcBadge", "Unread count on the back arrow", { ph: "12" }) + "</div>");
+      tb.push('<div class="fb-row">' + field(P + ".dcHeadBtns", dmKind ? "Call and search buttons" : "Search button", { type: "check", re: true }) + "</div>");
+      // a channel only shows its other buttons when it already has them, so they can be taken off
+      if (b.dcHeadBtns && (dmKind || b.headSet || b.dcCall)) tb.push('<div class="fb-grid"><div>' + field(P + ".headSet", "Which buttons", { type: "select", options: dmKind ? [["", "Call, video and search"], ["phone search", "Call and search"], ["phone video", "Call and video"], ["search", "Search"]] :
+        [["", "Search"], ["phone video search", "Call, video and search"], ["phone search", "Call and search"], ["phone video", "Call and video"]] }) + "</div>" +
+        (dmKind || b.dcCall ? "<div>" + field(P + ".dcCall", "Call button", { type: "select", options: [["", "No call"], ["ongoing", "A call going on (green button)"], ["in", "In the call (hang up button)"]] }) + "</div>" : "") + "</div>");
+      if (!dm && !grpDm) tb.push(field(P + ".nameColour", "Name colour", { type: "select", options: [["", "Plain"]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; })) }));
+      h.push(grp(b, P, "grpTop", "Top bar buttons", tb.join(""), b.dcBack || b.dcHeadBtns || b.dcCall || !dm && b.nameColour));
+    }
+    // a DM: the other person's name colour, game and status
+    if (head && dm) {
+      var pr = [field(P + ".nameColour", "Their name's colour", { type: "select", options: [["", "Plain"]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; })) }),
+        field(P + ".dcGame", "What they're playing, under the name (a game)", { ph: "Scrivener" })];
+      if (b.chan === "dm") pr.push(field(P + ".dcStatus", "Their status", { type: "select", options: [["", "Offline"], ["online", "Online"], ["idle", "Idle"], ["dnd", "Do not disturb"]] }));
+      h.push(grp(b, P, "grpProfile", "Their profile", pr.join(""), b.nameColour || t(b.dcGame) || b.dcStatus));
+    } else if (head && t(b.dcGame)) h.push(field(P + ".dcGame", "What they're playing, under the name (a game)", { ph: "Scrivener" }));
+    // a group DM: its picture, and how many are online
+    if (grpDm) {
       if (!b.groupPics) b.groupPics = [];
-      h.push(field(P + ".online", "How many are online (under the name)", { ph: "1 Online" }) + '<p class="hint">The group\'s picture (one person, or two overlapping):</p>' + b.groupPics.map(function (id, k) {
+      h.push(grp(b, P, "grpPic", "Group picture", field(P + ".online", "How many are online (under the name)", { ph: "1 Online" }) + '<p class="hint">The group\'s picture (one person, or two overlapping):' + help(P + ".groupPics") + "</p>" + b.groupPics.map(function (id, k) {
         return '<div class="fb-row">' + field(P + ".groupPics." + k, "", { type: "select", options: castOptions() }) + btn("gpic-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
-      }).join("") + (b.groupPics.length < 2 ? btn("gpic-add:" + i, "+ A picture") : ""));
-      h.push(field(P + ".dcStart", "The start of the group (its picture, name and buttons)", { type: "check", re: true }));
-      if (b.dcStart) h.push('<div class="fb-acct">' + field(P + ".startText", "Welcome line", { ph: "Welcome to your new group message! Invite friends whenever you're ready", wrap: true }) +
-        '<p class="hint">Big buttons:</p>' + dcGroupOpts(b).map(function (o, k) {
+      }).join("") + (b.groupPics.length < 2 ? btn("gpic-add:" + i, "+ A picture") : ""), t(b.online) || b.groupPics.length));
+    }
+    // the call box over the top right, on any Discord screen
+    if (b.callBox === undefined && dcCallBox(b)) b.callBox = true;
+    var cb = [field(P + ".callBox", "Call box (top right)", { type: "check", re: true })];
+    if (b.callBox) {
+      cb.push(field(P + ".callMode", "What's in it", { type: "select", re: true, options: [["voice", "Grey box with their avatar"], ["", "A picture (a still of their video)"], ["real", "A real video"]] }));
+      if (b.callMode === "voice") cb.push('<div class="fb-grid"><div>' + field(P + ".callVoiceWho", "Whose avatar", { type: "select", re: true, options: [["", dm ? "Who the DM is with" : "The first person in the chat"], ["me", "Whose screen it is"]].concat(castOptions()) }) + "</div><div>" +
+        field(P + ".callSpeaking", "Talking (green ring)", { type: "check" }) + "</div></div>");
+      else if (b.callMode === "real") cb.push(field(P + ".callVideoSrc", "The video", { ph: "Embed code, or a video's link" }) + field(P + ".callVideoTitle", "", { ph: "What the video is (for screen readers)" }));
+      else cb.push(field(P + ".callVideo", "Picture link", { type: "url", ph: "https://..." }) + field(P + ".callVideoAlt", "", { ph: "Describe it, starting with 'Video:'" }));
+    }
+    h.push(grp(b, P, "grpVideo", "Call box", cb.join(""), b.callBox));
+    // the very start of a DM or group
+    var st = [];
+    if (grpDm) {
+      st.push(field(P + ".dcStart", "The start of the group (its picture, name and buttons)", { type: "check", re: true }));
+      if (b.dcStart) st.push('<div class="fb-acct">' + field(P + ".startText", "Welcome line", { ph: "Welcome to your new group message! Invite friends whenever you're ready" }) +
+        '<p class="hint">Big buttons:' + help(P + ".startOpts") + "</p>" + dcGroupOpts(b).map(function (o, k) {
           var O = P + ".startOpts." + k;
           return '<div class="fb-row">' + field(O + ".icon", "", { type: "select", options: [["members", "Members icon"], ["link", "Link icon"]] }) + field(O + ".text", "", { ph: "Add Members" }) +
             field(O + ".bottom", "", { ph: "A grey line under it" }) + btn("gopt-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
         }).join("") + btn("gopt-add:" + i, "+ A button") + "</div>");
     }
-    if (head) h.push(field(P + ".dcGame", "What they're playing, under the name (a game)", { ph: "Scrivener" }) +
-      '<div class="fb-row">' + field(P + ".callVideo", "A video call (their video, over the top right)", { type: "url", ph: "Picture link" }) + field(P + ".callVideoAlt", "", { ph: "Describe the picture" }) + "</div>");
-    if (b.chan === "dm") h.push(field(P + ".dcStatus", "Their status", { type: "select", options: [["", "Offline"], ["online", "Online"], ["idle", "Idle"], ["dnd", "Do not disturb"]] }));
-    if (head && !dm && !grp) h.push(field(P + ".sub", "What the channel is for", { ph: "for general conversation (keep it clean!)" }));
-    if (dm) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose screen is it?", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
-      field(P + ".dmWith", "Who is the DM with?", { type: "select", re: true, options: [["", "The other person in the chat"]].concat(castOptions()) }) + "</div></div>");
-    if (dm) h.push(field(P + ".dcStart", "The start of the DM (their picture, name and mutual servers)", { type: "check", re: true }));
-    if (dm && b.dcStart) {
-      var sc = dcWith(b);
-      h.push('<div class="fb-acct"><div class="fb-grid"><div>' + field(P + ".startHandle", "Their username", { ph: sc ? dcStartHandle(Object.assign({}, b, { startHandle: "" }), sc) : "" }) + "</div><div>" +
-        field(P + ".startServers", "Mutual servers", { ph: "3 Mutual Servers" }) + "</div></div>" +
-        '<p class="hint">The servers\' little pictures:</p>' + dcFaces(b).map(function (f, k) {
-          var F = P + ".startFaceList." + k;
-          return '<div class="fb-row">' + field(F + ".emoji", "", { ph: "🏒", cls: "fb-emoji" }) + field(F + ".pic", "", { type: "url", ph: "Or a picture link" }) +
-            field(F + ".alt", "", { ph: "Describe the picture" }) + btn("dcface-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
-        }).join("") + btn("dcface-add:" + i, "+ A server picture") +
-        '<p class="hint">Buttons:</p>' + dcBtns(b).map(function (x, k) {
-          return '<div class="fb-row">' + field(P + ".startBtnList." + k + ".text", "", { ph: "Add Friend" }) +
-            field(P + ".startBtnList." + k + ".colour", "", { type: "select", options: [["", "Grey"], ["blue", "Blue"], ["red", "Red"]] }) + btn("dcbtn-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
-        }).join("") + btn("dcbtn-add:" + i, "+ A button") + "</div>");
+    if (dm) {
+      st.push(field(P + ".dcStart", "The start of the DM (their picture, name and mutual servers)", { type: "check", re: true }));
+      if (b.dcStart) {
+        var sc = dcWith(b);
+        st.push('<div class="fb-acct"><div class="fb-grid"><div>' + field(P + ".startHandle", "Their username", { ph: sc ? dcStartHandle(Object.assign({}, b, { startHandle: "" }), sc) : "" }) + "</div><div>" +
+          field(P + ".startServers", "Mutual servers", { ph: "3 Mutual Servers" }) + "</div></div>" +
+          '<p class="hint">Server icons:' + help(P + ".startFaceList") + "</p>" + dcFaces(b).map(function (f, k) {
+            var F = P + ".startFaceList." + k;
+            return '<div class="fb-row">' + field(F + ".emoji", "", { ph: "🏒", cls: "fb-emoji" }) + field(F + ".pic", "", { type: "url", ph: "Or a picture link" }) +
+              field(F + ".alt", "", { ph: "Describe the picture" }) + btn("dcface-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
+          }).join("") + btn("dcface-add:" + i, "+ A server icon") +
+          '<p class="hint">Buttons:' + help(P + ".startBtnList") + "</p>" + dcBtns(b).map(function (x, k) {
+            return '<div class="fb-row">' + field(P + ".startBtnList." + k + ".text", "", { ph: "Add Friend" }) +
+              field(P + ".startBtnList." + k + ".colour", "", { type: "select", options: [["", "Grey"], ["blue", "Blue"], ["red", "Red"]] }) + btn("dcbtn-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
+          }).join("") + btn("dcbtn-add:" + i, "+ A button") + "</div>");
+      }
     }
-    h.push('<div class="fb-grid">');
-    h.push("<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>");
-    h.push("<div>" + field(P + ".scroll", "Long chats", { type: "select", options: [["", "Scroll inside the window"], ["no-scroll", "Show it all"]] }) + "</div>");
-    h.push("</div>");
+    h.push(grp(b, P, "grpStart", grpDm ? "Start of the group" : "Start of the DM", st.join(""), b.dcStart));
+    // emojis, server tags and changed pictures
+    var mo = [];
     if (b.dcTags === undefined) b.dcTags = true;
-    if (S.cast.some(function (c) { return isProfile(c) ? t(c.prof.dctag) || t(c.prof.dctagpic) : t(c.dctag); })) h.push(field(P + ".dcTags", "Server tags after names", { type: "check" }));
-    h.push(field(P + ".dcEmojis", "The server's own emojis, one per line (then type :name: in a message or a reaction)", { type: "area", rows: 2, ph: ":puck: https://..." }));
-    h.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
+    if (S.cast.some(function (c) { return isProfile(c) ? t(c.prof.dctag) || t(c.prof.dctagpic) : t(c.dctag); })) mo.push(field(P + ".dcTags", "Server tags after names", { type: "check" }));
+    mo.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
+    h.push(grp(b, P, "grpEmoji", "Server emoji you reuse", field(P + ".dcEmojis", "Server emoji, one per line (then type :name: in a message or a reaction)", { type: "area", rows: 2, ph: ":puck: https://..." }), t(b.dcEmojis)));
+    h.push(grp(b, P, "grpMore", "More", mo.join(""), t(b.altPics) || b.dcTags === false));
     h.push("</details>");
     return h.join("");
   }
@@ -2559,7 +3216,7 @@
     h.push('<details class="fb-foot"' + (b.footOpen !== false ? " open" : "") + ' data-open="' + P + '.footOpen"><summary>Footer</summary>');
     h.push(field(P + ".bar", "Message box", { type: "select", re: true, options: [["none", "None"], ["empty", "Yes"]] }));
     if (b.bar === "empty") h.push(field(P + ".dcFootBtns", "Gift, emoji and voice buttons beside it", { type: "check" }));
-    h.push(field(P + ".callBar", "In a call (your profile box, then the call bar with the mic, speaker and hang up buttons)", { type: "check", re: true }));
+    if (b.type === "dcdm" || b.callBar) h.push(field(P + ".callBar", "In a call (your profile box, then the call bar with the mic, speaker and hang up buttons)", { type: "check", re: true }));
     if (b.callBar) {
       if (b.profBox === undefined) b.profBox = true;
       h.push('<div class="fb-acct">' + field(P + ".profBox", "Your profile box, above the call", { type: "check", re: true }) + (b.profBox === false ? "" : '<div class="fb-row">' + field(P + ".callBarWho", "", { type: "select", options: [["", "Whose screen it is"]].concat(castOptions()) }) +
@@ -2621,7 +3278,10 @@
     twfeed: "One tweet per line, starting with who's posting and a colon. New names are added to the cast.",
     twone: "One tweet per line, starting with who's posting and a colon. Each tweet gets its own box. New names are added to the cast.",
     igfeed: "One post per line, starting with who's posting and a colon, then the caption. New names are added to the cast.",
-    igone: "One post per line, starting with who's posting and a colon, then the caption. Each post gets its own box. New names are added to the cast."
+    igone: "One post per line, starting with who's posting and a colon, then the caption. Each post gets its own box. New names are added to the cast.",
+    tbfeed: "One post per line, starting with who's posting and a colon, then the post. New names are added to the cast.",
+    tbone: "One post per line, starting with who's posting and a colon, then the post. Each post gets its own box. New names are added to the cast.",
+    tbold: "One post per line, starting with who's posting and a colon, then the post. Each post gets its own box. New names are added to the cast.",
   };
   // ---------- story text: a rich text box like AO3's ----------
 
@@ -2673,10 +3333,14 @@
     return '<a class="tl' + (egg ? " egg" : "") + '" href="#t"><span class="orig">' + shown + '</span><span class="tltn"><span class="hide"> (</span>' + hidden + '<span class="hide">)</span></span></a>';
   }
   // the story text for the HTML: each paragraph on its own line, and loose words put in paragraphs
-  function storyHTML(html) {
+  // bare: words typed straight into the HTML without paragraphs stay that way
+  function storyHTML(html, bare) {
     var box = document.createElement("div"), lines = [], loose = "";
     box.innerHTML = cleanStory(html);
-    function flush() { if (loose.replace(/<br>/g, "").trim()) lines.push("<p>" + loose.trim().replace(/^(<br>)+|(<br>)+$/g, "") + "</p>"); loose = ""; }
+    function flush() {
+      if (loose.replace(/<br>/g, "").trim()) lines.push(bare ? loose.trim().replace(/<br>\s*/g, "<br>\n") : "<p>" + loose.trim().replace(/^(<br>)+|(<br>)+$/g, "") + "</p>");
+      loose = "";
+    }
     box.childNodes.forEach(function (n) {
       var tag = n.nodeType === 1 ? n.tagName.toLowerCase() : "";
       if (STORY_BLOCKS.test(tag)) {
@@ -2801,7 +3465,7 @@
 
   function blockCard(b, i) {
     var P = "blocks." + i, h = [], chat = isChat(b);
-    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : b.type === "dc" ? "dc" : chat ? "" : /^ig/.test(b.type) ? "ig" : "tw";
+    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : /^ig/.test(b.type) ? "ig" : /^tb/.test(b.type) ? "tb" : "tw";
     h.push('<section class="fb-block" data-i="' + i + '">');
     if (b.type === "raw") {
       // HTML that couldn't be read into boxes, kept just as it was
@@ -2810,9 +3474,9 @@
       var gist = b.html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 80);
       h.push('<div class="fb-bhead"><button type="button" class="fb-fold" data-act="blk-fold:' + i + '" aria-expanded="' + !b.fold + '">' +
         (b.fold ? "&#9656; " : "&#9662; ") + "<b>" + (i + 1) + ". " + KINDS.raw + "</b>" + (b.fold && gist ? ' <span class="hint">' + esc(gist) + "</span>" : "") + "</button>" +
-        '<span class="fb-tools">' + btn("blk-up:" + i, "&uarr;", "Move up") + btn("blk-down:" + i, "&darr;", "Move down") + btn("blk-del:" + i, "&times;", "Delete this") + "</span></div>");
+        '<span class="fb-tools">' + btn("raw-story:" + i, "Make this story text", "Turn this into a story text box") + btn("blk-up:" + i, "&uarr;", "Move up") + btn("blk-down:" + i, "&darr;", "Move down") + btn("blk-del:" + i, "&times;", "Delete this") + "</span></div>");
       if (!b.fold) h.push(field(P + ".html", "The HTML", { type: "area", rows: 8 }) +
-        '<p class="hint">This HTML goes out just as it is. It\'s something the builder can\'t make in boxes, like a chat from another skin or a chat changed by hand. You can change it here, and if it becomes a chat the builder makes, it turns into boxes.</p>');
+        '<p class="hint">This HTML goes out just as it is. It\'s something the builder can\'t make in boxes, like a chat from another skin or a chat changed by hand. You can change it here, and if it becomes a chat the builder makes, it turns into boxes. If it\'s really your story (pasted from Ellipsus, Google Docs or the like), press <b>Make this story text</b>.</p>');
       h.push("</section>");
       return h.join("");
     }
@@ -2833,7 +3497,8 @@
       (b.fold ? "&#9656; " : "&#9662; ") + "<b>" + (i + 1) + ". " + KINDS[b.type] + "</b>" + (b.fold && what ? ' <span class="hint">' + what + "</span>" : "") + "</button>" +
       '<span class="fb-tools">' + (switchTo(b).length ? btn("blk-switch:" + i, "Switch", "Switch to another kind of chat or post") : "") + btn("blk-up:" + i, "&uarr;", "Move up") + btn("blk-down:" + i, "&darr;", "Move down") + btn("blk-del:" + i, "&times;", "Delete this") + "</span></div>");
     if (b.fold) { helpKind = ""; return h.concat(["</section>"]).join(""); }
-    if (chat) h.push(b.type === "dc" ? dcSettings(b, i) : chatSettings(b, i));
+    if (chat) h.push(isDc(b) ? dcSettings(b, i) : chatSettings(b, i));
+    else if (/^tb/.test(b.type)) h.push(tbSettings(b, i));
     else if (/^ig/.test(b.type)) {
       var feed = b.type === "igfeed", era = igEra(b);
       h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".era", "Which look", { type: "select", re: true, options: [["", "Instagram now"], ["igc16", "Instagram (2016 to 2020)"], ["igc12", "Instagram (2012 to 2016)"]] }) + "</div>" +
@@ -2841,21 +3506,21 @@
         field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
         field(P + ".scroll", feed ? "Long feeds" : "Long posts", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>");
       if (feed) {
-        h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it?", { type: "select", options: castOptions() }) + "</div><div>" +
+        h.push(field(P + ".pov", "Whose phone is it?", { type: "select", options: castOptions() }));
+        h.push(grp(b, P, "grpTop", "Top bar", '<div class="fb-grid"><div>' +
           field(P + ".top", "Top bar", { type: "select", options: [["new", "With the red dot"], ["plain", "No red dot"], ["none", "None"]] }) + "</div>" +
           (era && b.top !== "none" ? "<div>" + field(P + ".igAppIcon", era === "igc12" ? "2010 app icon" : "Camera icon on the left", { type: "check" }) + "</div>" : "") +
           (!era && b.top !== "none" || b.igScript ? "<div>" + field(P + ".igScript", "Script logo", { type: "check" }) + "</div>" : "") +
-          (era && b.top !== "none" ? "<div>" + field(P + ".igIcon", "Button on the right", { type: "select", options: [["", "Inbox"], ["heart", "Heart"]].concat(era === "igc12" ? [["refresh", "Refresh arrow (2012-13)"]] : []) }) + "</div>" : "") + "</div>");
+          (era && b.top !== "none" ? "<div>" + field(P + ".igIcon", "Button on the right", { type: "select", options: [["", "Inbox"], ["heart", "Heart"]].concat(era === "igc12" ? [["refresh", "Refresh arrow (2012-13)"]] : []) }) + "</div>" : "") + "</div>", b.top !== "new" || b.igAppIcon || b.igScript || b.igIcon));
         if (era) {
-          h.push('<div class="fb-grid"><div>' + field(P + ".igNav", "Buttons along the bottom", { type: "check", re: true }) + "</div>" +
+          h.push(grp(b, P, "grpNav", "Buttons along the bottom", '<div class="fb-grid"><div>' + field(P + ".igNav", "Buttons along the bottom", { type: "check", re: true }) + "</div>" +
             (b.igNav ? "<div>" + field(P + ".igTab", "Page you're on", { type: "select", options: igcTabs(b).map(function (x, k) { return [String(k), x[2]]; }) }) + "</div>" +
-              (era === "igc16" ? "<div>" + field(P + ".igAdd", "+ in place of the camera", { type: "check" }) + "</div>" : "<div>" + field(P + ".igSearch", "Search in place of Explore (2015)", { type: "check", re: true }) + "</div>") : "") + "</div>");
+              (era === "igc16" ? "<div>" + field(P + ".igAdd", "+ in place of the camera", { type: "check" }) + "</div>" : "<div>" + field(P + ".igSearch", "Search in place of Explore (2015)", { type: "check", re: true }) + "</div>") : "") + "</div>", b.igNav || b.igAdd || b.igSearch));
         }
-        if (era !== "igc12") h.push(field(P + ".igStories", "Stories row", { type: "check", re: true })); // 2012-16 had no Stories row
-        if (era !== "igc12" && b.igStories) {
-          h.push(field(P + ".myStory", "Their own story first", { type: "check" }));
-          h.push(field(P + ".stories", "Stories, one name per line", { type: "area", rows: 2, ph: "Rose (close)\nShane\nscott.h (seen)" }));
-        }
+        // 2012-16 had no Stories row
+        if (era !== "igc12") h.push(grp(b, P, "grpStories", "Stories", field(P + ".igStories", "Stories row", { type: "check", re: true }) +
+          (b.igStories ? field(P + ".myStory", "Their own story first", { type: "check" }) + field(P + ".stories", "Stories, one name per line", { type: "area", rows: 2, ph: "Rose (close)\nShane\nscott.h (seen)" }) : ""),
+          b.igStories === false || b.myStory === false || t(b.stories)));
       }
       if (era === "igc12") h.push('<p class="hint">Instagram had no dark mode in these years, so this is always light.</p>');
       var lost = igLost(b);
@@ -2871,20 +3536,20 @@
         (b.type === "twfeed" ? "<div>" + field(P + ".pov", "Whose phone is it? (their picture goes at the top)", { type: "select", options: castOptions() }) + "</div>" : "") + "</div>");
       if (b.type === "twfeed" && isProfile(char(b.pov))) h.push(field(P + ".povCls", "Use the names and pictures saved on this phone (from the profiles)", { type: "check" }));
       if (twcYear(b)) h.push(twcSettings(b, i));
-      else if (b.type === "twfeed" && b.era !== "tw2020") h.push(field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }));
+      else if (b.type === "twfeed" && b.era !== "tw2020") h.push(grp(b, P, "grpTop", "Top bar", field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }), t(b.tabs)));
     }
-    if (!chat) h.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
-    var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : tweetRow;
+    if (!chat) h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }), t(b.altPics)));
+    var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : /^tb/.test(b.type) ? tbRow : tweetRow;
     h.push('<ol class="fb-msgs">' + b.msgs.map(function (m, mi) { return row(b, i, m, mi); }).join("") + "</ol>");
-    var ph = chat ? "Ilya: are you awake\nShane: no\n-- Today 11:48 PM" : /^ig/.test(b.type) ? "Rose: made enough for the whole committee. nobody came. #galaprep\nScott: opening day" : "Zim: Reminder to everyone...\nHolster: I played all through college...";
+    var ph = chat ? "Ilya: are you awake\nShane: no\n-- Today 11:48 PM" : /^ig/.test(b.type) ? "Rose: made enough for the whole committee. nobody came. #galaprep\nScott: opening day" : /^tb/.test(b.type) ? "Luca: the fridge saga continues\nRose: this is the content I'm here for" : "Zim: Reminder to everyone...\nHolster: I played all through college...";
     // the add button goes straight under the list, apart from the box for typing lots at once
-    var addOne = btn("msg-add:" + i, chat ? "+ Add a message" : b.type === "twthread" ? (b.msgs.length ? "+ Add a reply" : "+ Add the tweet") : /^ig/.test(b.type) ? "+ Add a post" : "+ Add a tweet");
+    var addOne = btn("msg-add:" + i, chat ? "+ Add a message" : b.type === "twthread" ? (b.msgs.length ? "+ Add a reply" : "+ Add the tweet") : /^(ig|tb)/.test(b.type) ? "+ Add a post" : "+ Add a tweet");
     h.push("<p>" + addOne + "</p>");
-    h.push('<div class="fb-script">' + field(P + ".script", chat ? "Type or paste messages" : /^ig/.test(b.type) ? "Type or paste posts" : "Type or paste tweets", { type: "area", rows: 4, ph: ph }) +
+    h.push('<div class="fb-script">' + field(P + ".script", chat ? "Type or paste messages" : /^(ig|tb)/.test(b.type) ? "Type or paste posts" : "Type or paste tweets", { type: "area", rows: 4, ph: ph }) +
       '<p class="hint">' + (SCRIPT_HINTS[chat ? "chat" : b.type]) + "</p>" +
-      btn("script:" + i, chat ? "Add these messages" : /^ig/.test(b.type) ? "Add these posts" : "Add these tweets") + "</div>");
+      btn("script:" + i, chat ? "Add these messages" : /^(ig|tb)/.test(b.type) ? "Add these posts" : "Add these tweets") + "</div>");
     // the footer comes after everything in it
-    if (chat) h.push(b.type === "dc" ? dcFooter(b, i) : chatFooter(b, i));
+    if (chat) h.push(isDc(b) ? dcFooter(b, i) : chatFooter(b, i));
     if (b.type === "twthread") h.push('<div class="fb-grid"><div>' + field(P + ".bar", "Tweet your reply bar at the bottom", { type: "select", options: [["empty", "Yes"], ["none", "No"]] }) + "</div></div>");
     h.push("</section>");
     helpKind = "";
@@ -3198,7 +3863,7 @@
     var col = el.className.match(/(?:^|\s)colour(\d+)/); if (col) c.colour = col[1];
     if (!is(el, ".avatar, .face, [class*=-pfp]")) return;
     var img = el.querySelector("img");
-    if (img) { c.pic = img.getAttribute("src"); c.alt = img.getAttribute("alt") || ""; c.land = img.classList.contains("landscape"); if (c.alt === "Profile picture of " + nameOf(c)) c.alt = ""; return; }
+    if (img) { c.picColour = !!col; c.pic = img.getAttribute("src"); c.alt = img.getAttribute("alt") || ""; c.land = img.classList.contains("landscape"); if (c.alt === "Profile picture of " + nameOf(c)) c.alt = ""; return; }
     var txt = words(el);
     c.showInitials = !!txt;
     if (txt) c.initials = txt === initials(Object.assign({}, c, { initials: "" })) ? "" : txt;
@@ -3458,15 +4123,13 @@
   // ---------- reading Discord back ----------
 
   // a message's words, with Discord's own marks put back: **bold**, *italics*, ||spoiler||, `code` and the @mentions
-  // one of the chat's own emojis: added to its list (the same name can't have two pictures)
+  // (a reaction's server emoji is read as its picture and description)
+  // a server emoji in a message: one of the message's own, written :1:, :2:... in its words
   function dcEmojiBack(img) {
-    var a = img.getAttribute("alt") || "", u = img.getAttribute("src"), n = a.replace(/^:|:$/g, ""), named = /^[A-Za-z0-9_]+$/.test(n);
-    // alt text that isn't a name, like Rainbow Cheer, gets a name made from it (rainbowcheer)
-    if (!named) n = a.toLowerCase().replace(/[^a-z0-9_]/g, "");
-    var have = dcEmojiMap(b0)[n];
-    if (!n || have && (have.url !== u || have.alt !== a)) no();
-    if (!have) b0.dcEmojis = (t(b0.dcEmojis) ? t(b0.dcEmojis) + "\n" : "") + (!named || a === n ? n : ":" + n + ":") + " " + u + (named ? "" : " " + a);
-    return ":" + n + ":";
+    var a = img.getAttribute("alt") || "", u = img.getAttribute("src") || "", m = b0.msgs[b0.msgs.length - 1]; if (!m || !u) no();
+    var es = m.dcEmo || (m.dcEmo = []), k = es.findIndex(function (e) { return e.url === u && e.alt === a; });
+    if (k < 0) { es.push({ url: u, alt: a }); k = es.length - 1; }
+    return ":" + (k + 1) + ":";
   }
   function dcTextBack(nodes) {
     return nodes.map(function (n) {
@@ -3551,7 +4214,16 @@
       var other = hp ? personBySlug(hp.className.match(/pfp-([a-z0-9-]+)/)[1]) : np ? personBySlug(np[1]) : (hav || hk[1].querySelector(".handle, .name")) ? dcWho(hk[1]) : null;
       if (hav && !hp) looks(other, hav);
     }
-    if (is(ks[k], "p.call-video")) { var vi = ks[k++].querySelector("img"); if (!vi) no(); b.callVideo = vi.getAttribute("src"); b.callVideoAlt = vi.getAttribute("alt") || ""; }
+    if (is(ks[k], "p.call-video.no-video")) {
+      // a voice call: whose picture, and whether they're talking (checked against what the builder writes once the DM is known)
+      var vk = kids(ks[k]); if (vk.length !== 2 || !is(vk[0], "span.avatar") || !is(vk[1], "span.hide")) no();
+      b.callBox = true; b.callMode = "voice"; b.callSpeaking = vk[0].classList.contains("speaking");
+      var va = vk[0].cloneNode(true); va.classList.remove("speaking"); b._voice = { who: vk[0].children.length || t(va.textContent) ? byCircle(va).id : "", html: ks[k++].outerHTML };
+    } else if (is(ks[k], "p.call-video")) {
+      var cvp = ks[k++], vi = cvp.querySelector(":scope > img"); b.callBox = true;
+      if (vi) { if (cvp.children.length !== 1) no(); b.callVideo = vi.getAttribute("src"); b.callVideoAlt = vi.getAttribute("alt") || ""; }
+      else { b.callMode = "real"; dcVideoBack(cvp, b, "callVideoSrc", "callVideoTitle"); }
+    }
     var body = is(ks[k], "div.mob-body") ? ks[k++] : null;
     if (is(ks[k], "p.footer")) {
       var ft = ks[k++], mb = ft.querySelector(".msgbar"), mt = mb && mb.textContent.match(/^Message ([#@]?)(.*)$/); b.bar = "empty";
@@ -3583,7 +4255,7 @@
       if (n.classList.contains("dc-renamed")) {
         var rs = inl(n), rt = "";
         if (is(rs[rs.length - 1], "span.hide") && is(rs[rs.length - 2], "span.time")) { rs.pop(); rt = rs.pop().textContent; rs.pop(); }
-        b.msgs.push(m = newMsg("dcrenamed", dcTextBack(rs).trim(), rt)); return;
+        b.msgs.push(m = newMsg("dcrenamed", "", rt)); m.text = dcTextBack(rs).trim(); return;
       }
       b.msgs.push(m = newMsg("sys", textBack(inl(n))));
     }
@@ -3684,7 +4356,9 @@
           if (!m || b.msgs.length === start) no();
           m.dcReacts = Array.prototype.map.call(p.querySelectorAll(":scope > span.dc-reaction"), function (r) {
             var cn = r.querySelector(".count"), x = r.cloneNode(true), ei = r.querySelector(":scope > img.dc-inline-emoji"); x.querySelector(".count").remove();
-            return { emoji: ei ? dcEmojiBack(ei) : x.textContent.trim(), count: cn ? cn.textContent : "", me: r.classList.contains("me") };
+            if (ei && !ei.getAttribute("src")) no();
+            return ei ? { emoji: "", pic: ei.getAttribute("src"), alt: ei.getAttribute("alt") || "", count: cn ? cn.textContent : "", me: r.classList.contains("me") } :
+              { emoji: x.textContent.trim(), count: cn ? cn.textContent : "", me: r.classList.contains("me") };
           });
           return;
         }
@@ -3795,6 +4469,13 @@
       b.callName = b._callName === dcCallNameDefault(b) ? "" : b._callName; delete b._callName;
       if (b.callWith === "custom" && b.callInitials === initials({ kind: "oneoff", name: dcCallName(b), initials: "" })) b.callInitials = "";
     }
+    if (b._voice) {
+      // the picture: the other person in the DM unless it's someone else
+      var vw = b._voice.who; b.callVoiceWho = vw && vw === b.pov ? "me" : vw && dcWith(b) && vw === dcWith(b).id ? "" : vw;
+      var vh = b._voice.html; delete b._voice; if (canon(dcVoiceHTML(b)) !== canon(vh)) no();
+    }
+    if (dcDmChan(b.chan)) b.type = "dcdm"; // a DM or group DM, by its header
+    else if (b.dcHeadBtns) b.headSet = b.headSet === "" ? "phone video search" : b.headSet === "search" ? "" : b.headSet; // a channel's own default is search on its own
     return b;
   };
 
@@ -4052,46 +4733,7 @@
     }
     if (is(ks[0], "p.tw-label")) m.label = ks.shift().textContent;
     if (kind === "reply" ? is(ks[0], "p") && !ks[0].className : is(ks[0], "p.text")) m.text = textBack(inl(ks.shift()));
-    // a poll: still open, or with its results
-    if (is(ks[0], "p.opt")) {
-      m.hasPoll = true;
-      var lines = [], res = ks[0].classList.contains("results");
-      while (is(ks[0], "p.opt")) {
-        var o = ks.shift();
-        if (!res) { lines.push(o.textContent); continue; }
-        var bar = o.querySelector(".tw-bar"), pct = o.querySelector(".pct"); if (!bar || !pct) no();
-        if (bar.querySelector(".voted")) { m.pollShowVote = true; m.pollVoted = String(lines.length); }
-        lines.push(noHide(bar).textContent.replace(/\s*✓$/, "") + " " + pct.textContent);
-      }
-      m.poll = lines.join("\n"); m.pollKind = res ? "results" : "open";
-      if (is(ks[0], "p.pollinfo")) m.pollinfo = ks.shift().textContent;
-    }
-    // a poll readers can tap: the open poll, and the results with their vote once tapped
-    if (is(ks[0], "details.vote")) {
-      m.hasPoll = true; m.pollKind = "tap"; m.pollTap = true;
-      var dv = ks.shift(), sum = dv.querySelector("summary"); if (!sum) no();
-      var si = sum.querySelector(".pollinfo"); if (si) m.pollinfo = si.textContent;
-      m.poll = Array.prototype.map.call(dv.querySelectorAll(":scope > p.opt"), function (o, i) {
-        var bar = o.querySelector(".tw-bar"), pct = o.querySelector(".pct"); if (!bar || !pct) no();
-        if (bar.querySelector(".voted")) m.pollVote = String(i);
-        return noHide(bar).textContent.replace(/\s*✓$/, "") + " " + pct.textContent;
-      }).join("\n");
-    }
-    // a poll where the reader picks: each option opens its own copy of the results
-    if (is(ks[0], "div.poll")) {
-      m.hasPoll = true; m.pollKind = "tap"; m.pollTap = true; m.pollVote = "pick";
-      var pk = kids(ks.shift()), tail = is(pk[pk.length - 1], "p.pollinfo") ? pk.pop() : null; m.pollinfo = tail ? tail.textContent : "";
-      var names = [], rows = [], infos = [];
-      pk.forEach(function (d, i) {
-        var dk = kids(d); if (!is(d, "details.pick") || !is(dk[0], "summary.opt") || !is(dk[1], "div.poll-results") || dk.length !== 2) no();
-        names.push(dk[0].textContent);
-        var rk = kids(dk[1]), inf = is(rk[rk.length - 1], "p.pollinfo") ? rk.pop().textContent : "";
-        infos.push(inf === (m.pollinfo ? m.pollinfo.replace(/\d[\d,]*/, bumpCount) : "") ? "" : inf);
-        rows.push(rk.map(function (o) { var pc = o.querySelector(".pct"); if (!is(o, "p.opt.results") || !pc) no(); return pc.textContent.replace(/%$/, ""); }));
-      });
-      m.poll = names.map(function (x, j) { return x + " " + rows[0][j] + "%"; }).join("\n");
-      m.pollPick = rows; m.pollPickInfo = infos;
-    }
+    pollBack(ks, m);
     if (is(ks[0], "p.photos.video")) { m.hasVideo = true; stillBack(ks.shift(), m); }
     else if (is(ks[0], "div.photos.video")) {
       m.hasVideo = true; var f = ks[0].querySelector("iframe"); if (!f) no();
@@ -4130,6 +4772,55 @@
       else if (what !== "share") no();
     });
     return m;
+  }
+  // a poll in a tweet or a Tumblr post: still open, finished, tappable, or the reader picks
+  function votedIn(o, bar) {
+    if (!pollTb) return !!bar.querySelector(".voted");
+    var v = o.querySelector(":scope > .voted"); if (!v) return false;
+    var c = slugIn(v) ? personBySlug(slugIn(v)) : byCircle(v); if (pollTb.who && pollTb.who !== c) no(); pollTb.who = c; return true;
+  }
+  function pollBack(ks, m) {
+    // a poll: still open, or with its results
+    if (is(ks[0], "p.opt")) {
+      m.hasPoll = true;
+      var lines = [], res = ks[0].classList.contains("results");
+      while (is(ks[0], "p.opt")) {
+        var o = ks.shift();
+        if (!res) { lines.push(o.textContent); continue; }
+        var bar = o.querySelector(pollTb ? ".tb-bar" : ".tw-bar"), pct = o.querySelector(".pct"); if (!bar || !pct) no();
+        if (votedIn(o, bar)) { m.pollShowVote = true; m.pollVoted = String(lines.length); }
+        lines.push(noHide(bar).textContent.replace(/\s*✓$/, "") + " " + pct.textContent);
+      }
+      m.poll = lines.join("\n"); m.pollKind = res ? "results" : "open";
+      if (is(ks[0], "p.pollinfo")) m.pollinfo = ks.shift().textContent;
+    }
+    // a poll readers can tap: the open poll, and the results with their vote once tapped
+    if (is(ks[0], "details.vote")) {
+      m.hasPoll = true; m.pollKind = "tap"; m.pollTap = true;
+      var dv = ks.shift(), sum = dv.querySelector("summary"); if (!sum) no();
+      var si = sum.querySelector(".pollinfo"); if (si) m.pollinfo = si.textContent;
+      var ai = dv.querySelector(":scope > p.pollinfo"); m.pollAfter = ai && ai.textContent !== (m.pollinfo ? m.pollinfo.replace(/\d[\d,]*/, bumpCount) : "") ? ai.textContent : "";
+      m.poll = Array.prototype.map.call(dv.querySelectorAll(":scope > p.opt"), function (o, i) {
+        var bar = o.querySelector(pollTb ? ".tb-bar" : ".tw-bar"), pct = o.querySelector(".pct"); if (!bar || !pct) no();
+        if (votedIn(o, bar)) m.pollVote = String(i);
+        return noHide(bar).textContent.replace(/\s*✓$/, "") + " " + pct.textContent;
+      }).join("\n");
+    }
+    // a poll where the reader picks: each option opens its own copy of the results
+    if (is(ks[0], "div.poll")) {
+      m.hasPoll = true; m.pollKind = "tap"; m.pollTap = true; m.pollVote = "pick";
+      var pk = kids(ks.shift()), tail = is(pk[pk.length - 1], "p.pollinfo") ? pk.pop() : null; m.pollinfo = tail ? tail.textContent : "";
+      var names = [], rows = [], infos = [];
+      pk.forEach(function (d, i) {
+        var dk = kids(d); if (!is(d, "details.pick") || !is(dk[0], "summary.opt") || !is(dk[1], "div.poll-results") || dk.length !== 2) no();
+        names.push(dk[0].textContent);
+        var rk = kids(dk[1]), inf = is(rk[rk.length - 1], "p.pollinfo") ? rk.pop().textContent : "";
+        infos.push(inf === (m.pollinfo ? m.pollinfo.replace(/\d[\d,]*/, bumpCount) : "") ? "" : inf);
+        rows.push(rk.map(function (o) { var pc = o.querySelector(".pct"); if (!is(o, "p.opt.results") || !pc) no(); if (pollTb) votedIn(o, o.querySelector(".tb-bar")); return pc.textContent.replace(/%$/, ""); }));
+      });
+      m.poll = names.map(function (x, j) { return x + " " + rows[0][j] + "%"; }).join("\n");
+      m.pollPick = rows; m.pollPickInfo = infos;
+    }
   }
   function twLook(b, c) { if (c === "twc20") { b.era = "tw2020"; return true; } }
   READERS.twone = function (els) {
@@ -4460,6 +5151,233 @@
     return b;
   };
 
+  // ---------- reading Tumblr back ----------
+
+  // a blog from its name and picture: a profile by its class, or a one-off by its name (and looks)
+  function tbBlog(nameEl, pic, cls) {
+    var sp = nameEl.matches("[class*=pfp-]") ? nameEl : nameEl.querySelector("[class*=pfp-]"), sm = sp && sp.className.match(/(?:^|\s)pfp-([a-z0-9-]+)/), slug = sm ? sm[1] : "";
+    if (slug) { var p = personBySlug(slug); if (pic) looks(p, pic); return p; }
+    var n = words(nameEl);
+    var c = S.cast.filter(function (x) { return x.kind === "oneoff" && tbName(x) === n && (!pic || canon(cls === "ask" ? tbAskPfp(x, null) : tbAvatar(pic.className.replace(/\s*(colour\d+|square)/g, ""), x, null)) === canon(pic.outerHTML)); })[0];
+    if (c) return c;
+    c = freshChar(n); if (tbName(c) !== n) c.tbhandle = n;
+    if (pic) { looks(c, pic); if (pic.classList.contains("square")) c.tbsq = true; }
+    return c;
+  }
+  function tbAccOf(el) { var h = el.matches("[class*=acc-]") ? el : el.querySelector("[class*=acc-]"), k = h && h.className.match(/(?:^|\s)acc-([a-z0-9-]+)/); return k ? k[1] : ""; }
+  // a blog line into x: who, the badge, Follow, the checkmarks and the grey line (returned)
+  function tbLineBack(p, x) {
+    var ks = kids(p), av = ks.shift(); if (!is(av, "span.avatar")) no();
+    x.reblog = av.classList.contains("reblog");
+    x.noMenu = !is(ks[0], "span.menu"); if (!x.noMenu) ks.shift();
+    x.follow = is(ks[0], "span.follow"); if (x.follow) ks.shift();
+    var who = ks.shift(); if (!is(who, "span.who") || ks.length) no();
+    var wk = kids(who), bn = wk.shift();
+    if (is(bn, "span.tb-reblogged")) {
+      // "blog (icon) blog": the name before the icon, the blog they reblogged after it
+      var rn = Array.prototype.slice.call(bn.childNodes), ii = rn.findIndex(function (n) { return is(n, "span.ic-reblog"); });
+      if (ii < 1 || !is(rn[ii + 1], "span.hide") || rn[ii + 1].textContent !== " reblogged" || rn.length !== ii + 3 || rn[ii + 2].nodeType !== 3 || !/^ /.test(rn[ii + 2].nodeValue)) no();
+      var nm = document.createElement("span"), before = rn.slice(0, ii);
+      if (before[before.length - 1].nodeType !== 3 || !/ $/.test(before[before.length - 1].nodeValue)) no();
+      before.forEach(function (n) { nm.appendChild(n.cloneNode(true)); }); nm.lastChild.nodeValue = nm.lastChild.nodeValue.replace(/ $/, "");
+      if (!nm.lastChild.nodeValue) nm.removeChild(nm.lastChild);
+      var only = nm.childNodes.length === 1 && nm.firstChild.nodeType === 1 ? nm.firstChild : nm;
+      var qc = tbBlog(only, av); x.who = qc.id; x.acc = tbAccOf(only); x.checks = ""; x.quiet = rn[ii + 2].nodeValue.slice(1);
+      var qd = wk.shift(); if (wk.length || qd && !is(qd, "span.tb-detail")) no();
+      return qd || null;
+    }
+    if (!is(bn, "b")) no();
+    var ck = bn.querySelector(":scope > .tb-checks"), cm = ck && ck.className.match(/ic-checks-(\w+)/);
+    x.checks = cm ? cm[1] : "";
+    var nb = bn.cloneNode(true); if (ck) nb.querySelector(".tb-checks").remove();
+    var c = tbBlog(nb, av); x.who = c.id; x.acc = tbAccOf(nb);
+    var det = wk.shift(); if (wk.length || det && !is(det, "span.tb-detail")) no();
+    return det || null;
+  }
+  // plain paragraphs (and one photos box, marked [photos] in the words)
+  function tbParasBack(ns, m) {
+    var lines = [], seen = false, boxes = ns.filter(function (n) { return is(n, "div.photos"); });
+    ns.forEach(function (n, i) {
+      if (is(n, "p") && !n.className) lines.push(textBack(inl(n)));
+      // more than one picture box: each one before the last box at the end is a single picture, at a [picture N] line
+      else if (m && is(n, "div.photos") && boxes.length > 1 && !(n === boxes[boxes.length - 1] && i === ns.length - 1)) {
+        if (n.className !== "photos") no();
+        var one = { photos: [] }; tbPhotosBack(n, one); if (one.photos.length !== 1) no();
+        m.photos = (m.photos || []).concat(one.photos); lines.push("[picture " + m.photos.length + "]");
+      }
+      else if (m && is(n, "div.photos") && !seen) { seen = true; tbPhotosBack(n, m); lines.push("[photos]"); }
+      else no();
+    });
+    // pictures at the very end need no marker
+    if (lines[lines.length - 1] === "[photos]") lines.pop();
+    return lines.join("\n");
+  }
+  function tbPhotosBack(div, m) {
+    var rows = [];
+    m.photos = m.photos || [];
+    if (div.classList.contains("video")) {
+      var vr = kids(div), vs = vr[0] && kids(vr[0]);
+      if (vr.length !== 1 || !is(vr[0], "p.tb-row") || vr[0].className !== "tb-row" || vs.length !== 1 || !is(vs[0], "span.photo")) no();
+      if (vs[0].querySelector(":scope > img")) m.vidMode = "still";
+      else { dcVideoBack(vs[0], m, "dcVideoSrc", "dcVideoTitle"); m.vidMode = "real"; return; }
+    }
+    kids(div).forEach(function (r) {
+      if (!is(r, "p.tb-row")) no();
+      var ps = kids(r); rows.push(ps.length);
+      ps.forEach(function (s) {
+        if (!is(s, "span.photo") || kids(s).length !== 1) no();
+        var img = s.querySelector(":scope > img"), d = s.querySelector(":scope > span.img-desc");
+        if (img) m.photos.push({ url: img.getAttribute("src"), alt: img.getAttribute("alt") || "", desc: "", land: img.classList.contains("landscape") });
+        else if (d) m.photos.push({ url: "", alt: "", desc: words(d).replace(/^\[|\]$/g, ""), land: false });
+        else no();
+      });
+    });
+    m.rows = rows.every(function (n) { return n === 1; }) ? "" : rows.join(" ");
+  }
+  // an old-style chain: a who line and a tb-quoted box, then what was added; the box can hold another the same way
+  // gives the chain inside, and this blog (who, acc) with what it added (rest)
+  // gives the chain (oldest first) and the words after it; an original post gives its blog (who, acc) instead
+  function tbNestBack(ns) {
+    function said(p) {
+      if (!is(p, "p.who")) no();
+      var sk = inl(p), nm = sk[0], colon = sk[1]; // (older ones had a colon after the name)
+      if (sk.length > 2 || !is(nm, "span.fake-link, span.handle") || colon && (colon.nodeType !== 3 || colon.nodeValue !== ":")) no();
+      return { who: tbBlog(nm, null).id, acc: tbAccOf(nm) };
+    }
+    // one blog's part: its name, then a box with the post it reblogged (if any) and what it added
+    function unit(p, box) {
+      var e = said(p), ks = kids(box), inner = [];
+      if (is(ks[0], "p.who") && is(ks[1], "div.tb-quoted")) { inner = unit(ks[0], ks[1]); ks = ks.slice(2); }
+      e.photos = []; e.text = tbParasBack(ks, e);
+      return inner.concat([e]);
+    }
+    if (is(ns[1], "div.tb-quoted")) return { chain: unit(ns[0], ns[1]), rest: ns.slice(2) };
+    var o = said(ns[0]);
+    return { chain: [], who: o.who, acc: o.acc, rest: ns.slice(1) };
+  }
+  function tbPostBack(b, div) {
+    var ks = kids(div), m = newMsg("", "");
+    m.tbChain = []; m.asks = []; m.photos = []; m.tbLike = false; m.liked = false;
+    m.side = div.classList.contains("side"); m.btnsTop = div.classList.contains("buttons-top"); m.dateTop = div.classList.contains("date-top"); m.oldStyle = div.classList.contains("old");
+    if (is(ks[0], "p.top")) {
+      var x = {}, det = tbLineBack(ks.shift(), x);
+      m.from = x.who; m.acc = x.acc; m.reblog = x.reblog; m.follow = x.follow; m.checks = x.checks; m.noMenu = x.noMenu;
+      if (x.quiet) { m.rbFrom = x.quiet; m.rbQuiet = true; m.time = det ? det.textContent : ""; }
+      else if (det) {
+        var dk = inl(det);
+        if (is(dk[1], "b") && dk[0].nodeType === 3 && dk[0].nodeValue === "Reblogged ") {
+          m.rbFrom = words(dk[1]);
+          if (dk.length !== 3 || dk[2].nodeType !== 3 || !/^ · /.test(dk[2].nodeValue)) no();
+          m.time = dk[2].nodeValue.replace(/^ · /, "");
+        } else m.time = det.textContent;
+      }
+    } else m.noTop = true;
+    if (is(ks[0], "div.text")) {
+      var T = kids(ks.shift());
+      if (is(T[0], "p.tb-title")) m.title = textBack(inl(T.shift()));
+      if (is(T[0], "p.who")) {
+        var r = tbNestBack(T), rp = r.rest.findIndex(function (n) { return is(n, "p.opt, details.vote, div.poll"); });
+        m.oldStyle = true; m.tbChain = r.chain;
+        // (old style written by hand: an original post's name in its text)
+        if (m.noTop && r.who) { m.from = r.who; m.acc = r.acc; }
+        // a poll after the chain is read below
+        m.text = tbParasBack(rp >= 0 ? r.rest.slice(0, rp) : r.rest, m); T = rp >= 0 ? r.rest.slice(rp) : [];
+      }
+      while (is(T[0], "div.tb-reblog")) {
+        var rk = kids(T.shift()), e = {}; if (!is(rk[0], "p.tb-blog")) no();
+        var d2 = tbLineBack(rk.shift(), e); e.time = d2 ? d2.textContent : ""; e.photos = []; e.text = tbParasBack(rk, e);
+        m.tbChain.push(e);
+      }
+      while (is(T[0], "div.tb-ask")) {
+        var ak = kids(T.shift()), asker = ak.shift(); if (!is(asker, "p.tb-asker")) no();
+        var an = inl(asker), pf = an[0], bn = an[2], vb = an[3];
+        if (an.length !== 4 || !is(pf, "span.tb-ask-pfp") || !is(an[1], "span.hide") || !is(bn, "b") || vb.nodeType !== 3) no();
+        var vm = vb.nodeValue.match(/^ (\w+):$/); if (!vm) no();
+        var qc = tbBlog(bn, pf, "ask");
+        m.asks.push({ who: qc.id, acc: tbAccOf(bn), verb: vm[1], text: tbParasBack(ak) });
+      }
+      if (is(T[0], "p.quote")) {
+        m.quote = textBack(inl(T.shift()));
+        if (is(T[0], "p.tb-source")) { var src = inl(T.shift()); if (src[0].nodeType !== 3 || !/^— /.test(src[0].nodeValue)) no(); src[0].nodeValue = src[0].nodeValue.slice(2); m.source = textBack(src); }
+      }
+      if (is(T[0], "div.tb-chat")) {
+        m.chat = kids(T.shift()).map(function (p) {
+          var pk = inl(p); if (!is(p, "p")) no();
+          if (is(pk[0], "b")) { var who = pk.shift().textContent; if (!/:$/.test(who)) no(); if (pk[0] && pk[0].nodeType === 3) pk[0].nodeValue = pk[0].nodeValue.replace(/^ /, ""); return who + " " + textBack(pk); }
+          return textBack(pk);
+        }).join("\n");
+      }
+      var pi = T.findIndex(function (n) { return is(n, "p.opt, details.vote, div.poll"); });
+      if (pi >= 0) {
+        var pn = T.slice(pi); T = T.slice(0, pi); pollTb = { who: null };
+        try { pollBack(pn, m); if (pn.length) no(); m.pollVoter = pollTb.who ? pollTb.who.id : ""; } finally { pollTb = null; }
+      }
+      if (T.length) m.text = tbParasBack(T, m);
+      // a reblogged-by line with words of their own (old style) isn't "without commentary"
+      if (m.rbQuiet && (t(m.text) || m.photos.length || m.vidMode)) m.rbQuiet = false;
+      // old style: a top line naming the reblog before is worked out, so it needn't be typed in
+      var lastR = m.oldStyle && !m.rbQuiet && m.tbChain[m.tbChain.length - 1], lastRC = lastR && char(lastR.who);
+      if (lastRC && m.rbFrom === tbName(lastRC, accOf(lastRC, lastR.acc, "tb"))) m.rbFrom = "";
+    }
+    if (is(ks[0], "p.tb-tags")) m.tbTags = ks.shift().textContent.split(/\s* \s*/).map(t).filter(Boolean).join(" ");
+    function foot() {
+      while (is(ks[0], "p.tb-via") || is(ks[0], "p.tb-notes")) {
+        var f = ks.shift();
+        if (f.classList.contains("tb-via")) { if (f.children.length) no(); m.via = f.textContent.trim(); }
+        else { var nb = f.querySelector(":scope > b"), noff = nb && nb.querySelector(":scope > span.off"); m.notes = noff ? noff.textContent : nb ? nb.textContent.replace(/ notes?$/, "") : ""; var nc = f.cloneNode(true); if (nc.querySelector("b")) nc.querySelector("b").remove(); m.notesDate = nc.textContent.trim();
+          var dt = f.querySelector(":scope > span.tb-date"); m.bareDate = !!m.notesDate && !dt; if (dt && dt.textContent.trim() !== m.notesDate) no(); }
+      }
+    }
+    m.viaFirst = is(ks[0], "p.tb-via, p.tb-notes"); foot();
+    m.noStats = !is(ks[0], "div.stats");
+    if (!m.noStats) {
+      var sk = kids(ks.shift());
+      var num = function (x) { var c = x.cloneNode(true); c.querySelectorAll(".ic, .hide").forEach(function (r) { r.remove(); }); return c.textContent.trim(); };
+      m.noReplies = true; m.noShare = true;
+      // old style: the notes first in the row
+      if (is(sk[0], "p.tb-notes")) { ks.unshift(sk.shift()); foot(); m.oldStyle = true; }
+      sk.forEach(function (x) {
+        if (is(x, "details.stat.likes.tog")) {
+          var off = x.querySelector(".off"); m.tbLike = true; m.liked = x.open; m.likes = off ? off.textContent.trim() : ""; return;
+        }
+        if (!is(x, "p.stat")) no();
+        if (x.classList.contains("comments")) { m.noReplies = false; m.replies = num(x); }
+        else if (x.classList.contains("reblogs")) m.reblogs = num(x);
+        else if (x.classList.contains("likes")) m.likes = num(x);
+        else if (x.classList.contains("shares")) m.noShare = false;
+        else no();
+      });
+    }
+    foot();
+    if (ks.length) no();
+    if (m.oldStyle && !div.classList.contains("old")) m.noOldWord = true;
+    // old style: "0 notes" is what the three empty numbers add up to; any other notes are just a total
+    if (m.oldStyle) { if (m.notes === "0") { m.notes = ""; m.notesWay = ""; } else m.notesWay = "total"; }
+    return m;
+  }
+  READERS.tb = function (els) {
+    var feed = els[0].classList.contains("tb-feed"), b = newBlock(feed ? "tbfeed" : "tbone");
+    if (!feed) {
+      settings(b, els[0], "tb", function (c) { return /^(post|side|old|buttons-top|date-top)$/.test(c); });
+      els.forEach(function (el) { b.msgs.push(tbPostBack(b, el)); });
+      if (tbAllOld(b)) b.type = "tbold";
+      return b;
+    }
+    if (els.length !== 1) no();
+    settings(b, els[0], "tb-feed", function (c) { return c === "app"; });
+    var ks = kids(els[0]); if (!is(ks[0], "div.app-screen")) no();
+    b.tbNav = false;
+    if (is(ks[1], "p.nav")) { b.tbNav = true; b.tbNavOn = String(Math.max(0, kids(ks[1]).findIndex(function (x) { return x.classList.contains("on"); }))); }
+    if (ks.length > (b.tbNav ? 2 : 1)) no();
+    ks = kids(ks[0]);
+    b.top = "none"; b.tbTabs = false;
+    if (is(ks[0], "p.header")) { ks.shift(); b.top = "plain"; }
+    if (is(ks[0], "p.tabs")) { b.tbTabs = true; b.tbTab = String(Math.max(0, kids(ks.shift()).findIndex(function (x) { return x.classList.contains("on"); }))); }
+    ks.forEach(function (d) { if (!is(d, "div.mob.tb")) no(); b.msgs.push(tbPostBack(b, d)); });
+    b.tbOld = tbAllOld(b) ? "old" : "";
+    return b;
+  };
+
   // ---------- one part per line ----------
   // Each chat is laid out the same way as the tutorial's examples (the Megaskin's fmt.py): an element with words in it
   // stays on one line; one with a block inside puts every child on its own line, two spaces in; one with only inline
@@ -4553,7 +5471,7 @@
     reps.sort(function (x, y) { return y[0] - x[0]; }).forEach(function (r) { text = text.slice(0, r[0]) + r[2] + text.slice(r[1]); });
     return text;
   }
-  function blockHTML(b) { return b.type === "raw" ? t(b.html) : b.type === "text" ? storyHTML(b.html) : onePerLine(appHTML(b)); }
+  function blockHTML(b) { return b.type === "raw" ? t(b.html) : b.type === "text" ? storyHTML(b.html, b.bare) : onePerLine(appHTML(b)); }
   function appHTML(b) {
     var pov = char(b.pov);
     curAlts = altsOf(b);
@@ -4565,9 +5483,10 @@
     if (b.type === "twfeed" || b.type === "twone") return twFeedHTML(b);
     if (b.type === "twdm") return twdmHTML(b);
     if (b.type === "igfeed" || b.type === "igone") return igFeedHTML(b);
-    if (b.type === "text") return storyHTML(b.html);
+    if (/^tb(feed|one|old)$/.test(b.type)) return tbFeedHTML(b);
+    if (b.type === "text") return storyHTML(b.html, b.bare);
     if (b.type === "igdm") return igdmHTML(b);
-    if (b.type === "dc") return dcHTML(b);
+    if (isDc(b)) return dcHTML(b);
     return "";
   }
   // which app a piece of HTML is from, by the Megaskin's classes
@@ -4582,14 +5501,44 @@
     if (is(el, ".mob.twc12, .mob.twc16")) return "twcone";
     if (is(el, ".mob.tw")) return "twone";
     if (is(el, ".mob.ig, .ig-feed")) return "ig";
+    if (is(el, ".mob.tb, .tb-feed")) return "tb";
     return "";
   }
   function rawBlock(html) { var b = newBlock("raw"); b.html = html.trim(); return b; }
+  // HTML with the bits that change nothing taken out: plain spans and divs, b and i, and empty paragraphs
+  function plainer(html) {
+    var box = document.createElement("div");
+    box.innerHTML = html;
+    box.querySelectorAll("span, div, b, i").forEach(function (n) {
+      if (n.attributes.length) return;
+      if (n.tagName === "SPAN") { n.replaceWith.apply(n, Array.prototype.slice.call(n.childNodes)); return; }
+      var to = document.createElement({ DIV: "p", B: "strong", I: "em" }[n.tagName]);
+      while (n.firstChild) to.appendChild(n.firstChild);
+      n.replaceWith(to);
+    });
+    box.querySelectorAll("p").forEach(function (n) { if (!n.attributes.length && !n.textContent.replace(/\u00a0/g, " ").trim() && !n.querySelector("img, a")) n.remove(); });
+    return box.innerHTML;
+  }
+  // the tags a story text box would take out, keeping just their words
+  function notStory(html) {
+    var box = document.createElement("div"), seen = [];
+    box.innerHTML = html;
+    box.querySelectorAll("*").forEach(function (n) {
+      var tag = n.tagName.toLowerCase(), cls = n.getAttribute("class");
+      if (n.closest("a.tl")) return; // translations and easter eggs are kept
+      if (!cls && (STORY_TAGS[n.tagName] || tag === "span")) return;
+      var name = "<" + tag + (cls ? ' class="' + cls + '"' : "") + ">";
+      if (seen.indexOf(name) < 0) seen.push(name);
+    });
+    return seen;
+  }
   // one chat's HTML into a block, or null if it isn't one this builder makes in just that way
   // a one-off already in the cast who looks different here (another colour or picture) is read as someone new
   var ownLooks = false;
   function readChat(els, own) {
     ownLooks = !!own;
+    // old style Tumblr had no checkmarks: any on an old post are left out
+    els.forEach(function (e) { if (e.matches(".tb.post.old")) e.querySelectorAll(".tb-checks").forEach(function (x) { x.remove(); }); });
     var keep = JSON.stringify(S.cast), html = els.map(function (e) { return e.outerHTML; }).join("\n");
     fresh = [];
     try {
@@ -4877,16 +5826,20 @@
     var pieces = [], rest = "";
     function flush() { if (rest.trim()) pieces.push({ html: rest }); rest = ""; }
     // writing between the chats: story text, if a story text box gives back the same HTML, or else kept as it was
+    // plain spans, b and i, and empty paragraphs (like a paste from Ellipsus) make no difference to how it looks
     function story(html) {
-      var b = newBlock("text"); b.html = cleanStory(html);
-      return canon(storyHTML(b.html)) === canon(html) ? b : null;
+      var b = newBlock("text"), c = canon(plainer(html));
+      b.html = cleanStory(html);
+      if (canon(storyHTML(b.html)) === c) return b;
+      b.bare = true;
+      return canon(storyHTML(b.html, true)) === c ? b : null;
     }
     box.childNodes.forEach(function (n) {
       // a chat from before a container's class was renamed is found by its new name
       var app = n.nodeType === 1 && (appOf(n) || appOf((renamedEls([n]) || [n])[0])), last = pieces[pieces.length - 1];
       if (app && READERS[app]) {
         // single tweets and single posts are a run of boxes, one after another
-        if ((app === "twone" || app === "twcone" && n.classList.contains("twc12") === (last && last.els && last.els[0].classList.contains("twc12")) || app === "ig" && !n.classList.contains("ig-feed")) && !rest.trim() && last && last.els && appOf(last.els[0]) === app && !last.els[0].classList.contains("ig-feed")) last.els.push(n);
+        if ((app === "twone" || app === "twcone" && n.classList.contains("twc12") === (last && last.els && last.els[0].classList.contains("twc12")) || app === "ig" && !n.classList.contains("ig-feed") || app === "tb" && !n.classList.contains("tb-feed") && tbRunCls(n) === (last && last.els ? tbRunCls(last.els[0]) : "")) && !rest.trim() && last && last.els && appOf(last.els[0]) === app && !last.els[0].classList.contains("ig-feed")) last.els.push(n);
         else { flush(); pieces.push({ els: [n] }); }
       } else if (n.nodeType === 1) rest += n.outerHTML;
       else if (n.nodeType === 3) rest += esc(n.nodeValue);
@@ -4903,7 +5856,8 @@
       box.innerHTML = b.html;
       box.childNodes.forEach(function (n) {
         var h = n.nodeType === 1 ? n.outerHTML : n.nodeType === 3 ? esc(n.nodeValue) : "", last = out[out.length - 1];
-        if (!h.trim()) { if (last) last.h += h; return; }
+        // a line break goes with the words around it
+        if (!h.trim() || h === "<br>" && last) { if (last) last.h += h; return; }
         var kind = story(h) ? "text" : "raw";
         if (last && last.kind === kind) last.h += h; else out.push({ kind: kind, h: h });
       });
@@ -4939,8 +5893,14 @@
   function onInput(e) {
     var el = e.target, path = el.getAttribute("data-bind");
     if (!path) return;
-    var v = el.type === "checkbox" ? el.checked : el.value;
+    var v = el.type === "checkbox" ? el.hasAttribute("data-inv") ? !el.checked : el.checked : el.value;
     set(path, v);
+    // a dashboard's style sets every post on it (each can still be changed on its own)
+    var dash = path.match(/^blocks\.(\d+)\.tbOld$/);
+    if (dash && e.type === "change") S.blocks[+dash[1]].msgs.forEach(function (m) { m.oldStyle = !!v; });
+    // old-style Tumblr: the notes add up as the numbers are typed
+    var sum = path.match(/^(blocks\.\d+\.msgs\.\d+)\.(replies|reblogs|likes)$/), sumEl = sum && document.querySelector('.fb-note[data-sum="' + sum[1] + '"]');
+    if (sumEl) { var sn = tbNotesSum(get(sum[1])); sumEl.textContent = sn + " " + plural(sn, "note", "notes"); }
     if (/^cast\.\d+\.prof\.slug$/.test(path)) get(path.replace(/slug$/, "")).slugTouched = true;
     var raw = path.match(/^blocks\.(\d+)\.html$/);
     if (raw && e.type === "change" && S.blocks[+raw[1]].type === "raw") {
@@ -5002,6 +5962,13 @@
         var nb = newBlock(a[1]); if (nb.type !== "text" && nb.type !== "raw") nb.theme = "theme-dark";
         S.blocks.push(nb); break;
       }
+      case "raw-story": {
+        // HTML pasted in the wrong place: it becomes story text, keeping the words and simple formatting
+        var rb = S.blocks[n[0]], lost = notStory(rb.html);
+        if (lost.length && !confirm("Story text can't keep these, so they'll be taken out and only their words kept:\n\n" + lost.join("\n") + "\n\nMake this story text anyway?")) return;
+        rb.type = "text"; rb.html = cleanStory(rb.html); delete rb.bare; rb.fold = false;
+        break;
+      }
       case "blk-fold": S.blocks[n[0]].fold = !S.blocks[n[0]].fold; break;
       case "blk-up": move(S.blocks, n[0], -1); break;
       case "blk-down": move(S.blocks, n[0], 1); break;
@@ -5014,13 +5981,15 @@
         // a new message or tweet is from the last person, or else from the first person in the cast
         var lastM = b.msgs[b.msgs.length - 1], who = lastM && char(lastM.from) ? lastM.from : char(b.pov) ? b.pov : S.cast[0] && S.cast[0].id;
         if (!who) { var someone = newChar("Someone"); S.cast.push(someone); who = someone.id; }
-        b.msgs.push(newMsg(who, "", lastM && b.type !== "dc" ? lastM.time : ""));
+        b.msgs.push(newMsg(who, "", lastM && !isDc(b) ? lastM.time : ""));
+        if (b.type === "tbfeed" && b.tbOld) b.msgs[b.msgs.length - 1].oldStyle = true; // the dashboard's style
         // in a thread, the button at the bottom starts a new reply to the original tweet
         // and the tweet it answers gets one more reply
         if (b.type === "twthread" && b.msgs.length > 1) { b.msgs[b.msgs.length - 1].replyTo = b.msgs[0].from; b.msgs[0].replies = bumpCount(b.msgs[0].replies); }
         break;
       case "msg-ins":
-        b.msgs.splice(n[1] + 1, 0, newMsg(m.from, "", b.type === "dc" ? "" : m.time));
+        b.msgs.splice(n[1] + 1, 0, newMsg(m.from, "", isDc(b) ? "" : m.time));
+        if (b.type === "tbfeed" && b.tbOld) b.msgs[n[1] + 1].oldStyle = true;
         if (b.type === "twthread") m.replies = bumpCount(m.replies); // a reply to this tweet
         break;
       case "msg-up": move(b.msgs, n[1], -1); break;
@@ -5030,6 +5999,10 @@
       case "tap-add": m.reacts.push({ by: b.pov, emoji: "" }); break;
       case "tap-del": m.reacts.splice(n[2], 1); break;
       case "dcr-add": (m.dcReacts = m.dcReacts || []).push({ emoji: "", count: "1", me: false }); break;
+      case "dcre-add": (m.dcReacts = m.dcReacts || []).push({ emoji: "", pic: "", alt: "", count: "1", me: false }); break;
+      // a server emoji in the message: its picture and description, and :1: (or :2:...) where it goes in the words
+      case "dce-add": (m.dcEmo = m.dcEmo || []).push({ url: "", alt: "" }); m.text = (String(m.text || "").trim() ? String(m.text).trim() + " " : "") + ":" + m.dcEmo.length + ":"; break;
+      case "dce-del": m.dcEmo[n[2]] = { url: "", alt: "" }; while (m.dcEmo.length && !(m.dcEmo[m.dcEmo.length - 1].url || "").trim() && !(m.dcEmo[m.dcEmo.length - 1].alt || "").trim()) m.dcEmo.pop(); break;
       case "dcr-del": m.dcReacts.splice(n[2], 1); break;
       case "typer-add": (b.typers = b.typers || []).push((others(b)[0] || S.cast[0] || {}).id || ""); break;
       case "typer-del": b.typers.splice(n[1], 1); break;
@@ -5043,10 +6016,39 @@
       case "dcface-add": dcFaces(b).push({ emoji: "", pic: "", alt: "" }); break;
       case "dcface-del": dcFaces(b).splice(n[1], 1); break;
       case "dcbtn-del": dcBtns(b).splice(n[1], 1); break;
-      case "photo-add": m.photos.push({ url: "", alt: "", desc: "", land: false }); break;
-      case "photo-del": m.photos.splice(n[2], 1); break;
+      case "photo-add": m.photos.push({ url: "", alt: "", desc: "", land: false }); if (/^tb/.test(b.type) && (m.tbChain || []).length) tbMark(m, 0); break;
+      case "photo-del": m.photos.splice(n[2], 1); if (/^tb/.test(b.type)) tbMark(m, n[2] + 1); break;
       case "face-add": (m.faces = m.faces || []).push(S.cast[0] ? S.cast[0].id : ""); break;
       case "face-del": m.faces.splice(n[2], 1); break;
+      case "tbr-add": {
+        // what's in the post so far moves up into the chain, and the new reblog is added at the bottom
+        m.tbChain = m.tbChain || [];
+        m.tbChain.push({ who: m.from, acc: m.acc, time: "", text: m.text, photos: m.photos.map(function (p) { return { url: p.url, alt: p.alt, desc: p.desc, land: p.land }; }),
+          rows: m.rows, vidMode: m.vidMode, dcVideoSrc: m.dcVideoSrc, dcVideoTitle: m.dcVideoTitle, reblog: m.tbChain.length > 0, fold: !!m.ownFold });
+        m.ownFold = false;
+        m.text = ""; m.photos = []; m.rows = ""; m.vidMode = ""; m.dcVideoSrc = ""; m.dcVideoTitle = "";
+        // the new reblog is by someone else
+        var nextC = S.cast.filter(function (x) { return x.id !== m.from; })[0];
+        if (nextC) { m.from = nextC.id; m.acc = ""; }
+        break;
+      }
+      case "tbr-del":
+        if (n[2] < m.tbChain.length) m.tbChain.splice(n[2], 1);
+        else {
+          // removing the last reblog: the one before it is the last again
+          var lr = m.tbChain.pop();
+          m.from = lr.who; m.acc = lr.acc || ""; m.text = lr.text || ""; m.photos = lr.photos || []; m.rows = lr.rows || "";
+          m.vidMode = lr.vidMode || ""; m.dcVideoSrc = lr.dcVideoSrc || ""; m.dcVideoTitle = lr.dcVideoTitle || ""; m.ownFold = !!lr.fold;
+        }
+        break;
+      case "tbp-fold": m.fold = !m.fold; break;
+      case "tbe-fold": if (n[2] < m.tbChain.length) m.tbChain[n[2]].fold = !m.tbChain[n[2]].fold; else m.ownFold = !m.ownFold; break;
+      case "tbv-add": (n.length > 2 ? m.tbChain[n[2]] : m).vidMode = "still"; break;
+      case "tbv-del": (n.length > 2 ? m.tbChain[n[2]] : m).vidMode = ""; break;
+      case "tbrp-add": (m.tbChain[n[2]].photos = m.tbChain[n[2]].photos || []).push({ url: "", alt: "", desc: "", land: false }); tbMark(m.tbChain[n[2]], 0); break;
+      case "tbrp-del": m.tbChain[n[2]].photos.splice(n[3], 1); tbMark(m.tbChain[n[2]], n[3] + 1); break;
+      case "tba-add": (m.asks = m.asks || []).push({ who: S.cast[0] ? S.cast[0].id : "", verb: "asked", text: "" }); break;
+      case "tba-del": m.asks.splice(n[2], 1); break;
       case "collab-add": collabsOf(m).push({ who: S.cast[0] ? S.cast[0].id : "", tick: false }); break;
       case "collab-del": m.collabs.splice(n[2], 1); break;
       case "tag-add": (m.tags = m.tags || []).push({ who: S.cast[0] ? S.cast[0].id : "", fol: "following", tick: false }); break;
@@ -5109,14 +6111,14 @@
   // ---------- switching a chat or post to another kind ----------
 
   // the kinds that can swap for each other: chats with chats, and tweets and Instagram posts with each other
-  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "dc"], ["twfeed", "twthread", "twone", "igfeed", "igone"]];
+  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "dc", "dcdm"], ["twfeed", "twthread", "twone", "igfeed", "igone"], ["tbfeed", "tbone", "tbold"]];
   function switchTo(b) {
     var g = SWITCH_GROUPS.filter(function (x) { return x.indexOf(b.type) >= 0; })[0];
     return g ? g.filter(function (k) { return k !== b.type; }) : [];
   }
   // each kind's own settings (the line under the name, the message box, the app screen...) are kept aside,
   // so switching back gets them again
-  var SWITCH_OWN = ["sub", "bar", "app", "header", "headPic", "faces", "tick", "chan", "typers", "nav", "badge", "tabs", "top", "igStories", "myStory", "stories", "era", "povCls"];
+  var SWITCH_OWN = ["sub", "bar", "app", "header", "headPic", "faces", "tick", "chan", "typers", "nav", "badge", "tabs", "top", "igStories", "myStory", "stories", "era", "povCls", "headSet", "dcCall"];
   function switchBlock(b, to) {
     var from = b.type, kept = b.kept || (b.kept = {}), fresh = newBlock(to);
     kept[from] = {};
@@ -5128,7 +6130,11 @@
     b.msgs.forEach(function (m) {
       if (from === "twthread") { m.keptThreadReply = m.replyTo; m.replyTo = byId[m.keptReply] ? m.keptReply : ""; }
       else if (to === "twthread") { m.keptReply = m.replyTo; m.replyTo = byId[m.replyTo] ? byId[m.replyTo].from : m.keptThreadReply || ""; }
+      // an old-style post: every post goes old style, and back again when it's switched away
+      if (to === "tbold") { m.keptOld = !!m.oldStyle; m.oldStyle = true; }
+      else if (from === "tbold") { m.oldStyle = !!m.keptOld; delete m.keptOld; }
     });
+    if (to === "tbfeed") b.tbOld = tbAllOld(b) ? "old" : "";
     b.type = to;
   }
   function askSwitch(i) {

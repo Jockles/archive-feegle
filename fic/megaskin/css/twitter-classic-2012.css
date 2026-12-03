@@ -285,7 +285,10 @@
   overflow: hidden;
   text-indent: -100em;
   white-space: nowrap;
-  background: url(https://images.squidge.org/images/2026/12/02/twc-bird-white.png) no-repeat center / contain;
+  background-image: url(https://images.squidge.org/images/2026/12/02/twc-bird-white.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
 /* each button in the bar sits in its own darker blue box */

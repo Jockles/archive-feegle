@@ -29,8 +29,8 @@
 //          postImg, postAlt, postLand, postDesc, postMore (more pictures for a carousel: url, alt, desc, land), postCap,
 //          and link cards (link: url, title, img, alt, imgdesc; linkInfo and linkShare for the buttons). The chat can set tick, headPic,
 //          faces (cast names for the header pictures), app (the app screen) and bar.
-//          Discord chats ("dc") can set chan ("hashtag", "locked", "dm" for a DM with their picture, "at-symbol" for one with an @,
-//          "none", or "dm-none"), dmWith (a cast name), title, sub (the channel's description), nameColour, dcEmojis (the server's own emojis, one per line: ":name: link", or "name link" for alt text without colons, or "name link alt text"; type :name: in a message or reaction), dcBack and dcBadge (a back arrow and its count), dcHeadBtns and dcFootBtns
+//          Discord channels ("dc") can set chan ("hashtag", "locked" or "none"); Discord DMs ("dcdm") can set chan ("dm" for their picture,
+//          "at-symbol" for an @, "group", "group-none" or "dm-none"). Both can set dmWith (a cast name), title, sub (the channel's description), nameColour, dcEmojis (server emoji you reuse, one per line: ":name: link", or "name link" for alt text without colons, or "name link alt text"; type :name: in a message or reaction), dcBack and dcBadge (a back arrow and its count), dcHeadBtns and dcFootBtns
 //          (the buttons in the header and by the message box), dcStatus ("online", "idle" or "dnd"), dcStart with
 //          startHandle, startServers, startFaces (emojis; or startFaceList, { emoji } or { pic, alt } each) and startBtnList ({ text, colour: "", "blue" or "red" }; or startBtns, typed with commas) (the start of a DM) and typers (cast names). Their messages take time (a new name line), bot, reply, dcQuote, photos (with spoiler),
 //          link (siteCls: "youtube", "tumblr", "ao3" or "twitter" for the colour down the side; site, author, title, desc, img, alt; for a video, thumb, caption, dcVideo and bottom), dcVideo (the picture is a video's), dcQuoteText (a longer quote, one paragraph per line) and dcAfter (words after it), voice (a voice message's length, with voiceLen "short" or "long" and voiceHeard "half" or "played"), fwd and fwdFrom (a forwarded message, and the line at its bottom), edited (with editedFrom, what it said before), jumbo (a big emoji) and dcReacts ({ emoji, count, me }). "dcnew" is a NEW line (its text is
@@ -403,7 +403,43 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Discord: a server channel",
+    label: "Tumblr post: a reblog chain",
+    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "fridge-enthusiast", colour: "8", initials: "FE", showInitials: true}, {name: "sleepy-teapot-82", colour: "5", showInitials: true, pic: "https://images.squidge.org/images/2026/11/16/tumblrcube.png", alt: "Profile picture of sleepy-teapot-82, Tumblr's default cube on blue", picColour: true}],
+    chat: {type: "tbone"},
+    msgs: [
+      ["fridge-enthusiast", "", {time: "18m ago", likes: "2,982", replies: "31", tbChain: [{follow: true, who: "Luca", time: "6h ago", text: "my cat has learned how to open the fridge. I am no longer in charge of this household"}, {reblog: true, who: "Ilya", time: "5h ago", text: "This is not a problem. This is a cat with ambition. Give him a job"}, {reblog: true, who: "Shane", time: "5h ago", text: "or you could put a child lock on the fridge?"}, {reblog: true, who: "Ilya", time: "4h ago", text: "coward"}, {reblog: true, who: "sleepy-teapot-82", time: "2h ago", text: "op please keep us updated on the cat's career"}], reblog: true, rbFrom: "sleepy-teapot-82", tbTags: "#cats #the cat is right #I love this website", reblogs: "1,204"}]
+    ]
+  },
+  {
+    label: "Tumblr post: a poll",
+    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}],
+    chat: {type: "tbone"},
+    msgs: [
+      ["rinkrat", "how do you watch the games", {time: "1h ago", likes: "1,077", replies: "41", poll: "On the couch, screaming 52%\nAt the rink, screaming 31%\nThrough my fingers 12%\nSee Results 5%", pollinfo: "Remaining time: 6 days 23 hours", pollTap: true, pollVote: "pick", checks: "4", pollPick: [["52", "31", "12", "5"], ["52", "31", "12", "5"], ["52", "31", "12", "5"], ["52", "31", "12", "5"]], pollPickInfo: ["4,813 votes · Remaining time: 6 days 23 hours", "4,813 votes · Remaining time: 6 days 23 hours", "4,813 votes · Remaining time: 6 days 23 hours", "4,813 votes · Remaining time: 6 days 23 hours"], pollVoter: "Luca", tbTags: "#polls #the neighbours have complained", reblogs: "612"}]
+    ]
+  },
+  {
+    label: "Tumblr dashboard",
+    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "Rose", profile: "rose"}, {name: "benchwarmer88", colour: "3", showInitials: false}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
+    chat: {type: "tbfeed", top: "plain", tbTabs: true, tbTab: "0", tbNav: true, tbNavOn: "0"},
+    msgs: [
+      ["Luca", "Commissions are closed right now, sorry!\nBut a cat in armour is a very good idea and I might steal it.", {time: "37m ago", acc: "art", likes: "89", replies: "4", asks: [{who: "benchwarmer88", verb: "asked", text: "Do you take commissions? I would like a drawing of my cat as a knight"}], tbTags: "#answered #knight cat agenda", reblogs: "12"}],
+      ["Luca", "the fridge saga continues\n[photos]\nupdate: he has not learned to close the fridge. <<@oghollanovtruther>> he still does not have a job", {time: "1h ago", photos: [{url: "https://images.squidge.org/images/2026/11/16/Cat1.jpg", alt: "Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind"}, {url: "https://images.squidge.org/images/2026/11/16/Cat3.jpg", alt: "Black and white cat holding out a paw daintily, on a beige and green cat tree", land: true}, {url: "https://images.squidge.org/images/2026/11/16/Cat4.jpg", alt: "Black and white cat sitting in an opened red suitcase, on a red patterned rug"}], likes: "612", replies: "9", rows: "1 2", tbTags: "#cats #the fridge saga", reblogs: "146"}],
+      ["Rose", "", {time: "1h ago", reblog: true, rbFrom: "alliknowishockey", rbQuiet: true, likes: "1,307", tbLike: true, replies: "3", quote: "I go where I want.", source: "Scott Hunter, to a very brave reporter", tbTags: "#iconic #no further questions", reblogs: "418"}],
+      ["rinkrat", "", {time: "2h ago", likes: "2,079", replies: "22", chat: "Shane: why are you awake\nIlya: thinking\nShane: that's never good", tbTags: "#hollanov #this is how I imagine every night", reblogs: "803"}]
+    ]
+  },
+  {
+    label: "Old style Tumblr post: a reblog chain",
+    cast: [{name: "Rose", profile: "rose"}, {name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
+    chat: {type: "tbold"},
+    msgs: [
+      ["Rose", "this is the content I'm here for", {time: "10y ago", tbChain: [{who: "luca-blogs-things", text: "hot take: the zamboni driver is the most powerful person in any building"}, {who: "Shane", text: "he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word"}, {who: "Ilya", text: "I was there. It was a very big sandwich. He was right to finish it"}], oldStyle: true, viaFirst: true, via: "via Tumblr for iPhone", notes: "4,812", tbLike: true, notesDate: "Mar 16th, 2014", side: true}],
+      ["Luca", "the zamboni driver is the most powerful person in any building", {title: "hot take", follow: true, oldStyle: true, side: true, btnsTop: true, dateTop: true, notes: "3", tbLike: true, notesDate: "Mar 14th, 2014"}]
+    ]
+  },
+  {
+    label: "Discord channel: a server channel",
     cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "jackiepike", colour: "8", pic: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Profile picture of jackiepike, a hockey goal" },
       { name: "RideBot", colour: "7", showInitials: false }, { name: "Ilya", profile: "ilya" }, { name: "Luca", profile: "luca" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
     chat: { type: "dc", title: "thanksgiving-rides", sub: "who's driving who to the cottage", dcEmojis: "pleading " + PLEADING, typers: ["Luca", "haydenpike"] },
@@ -447,11 +483,11 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Discord: a DM",
+    label: "Discord DM: a one-to-one DM",
     cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }],
-    chat: { type: "dc", chan: "dm", dcStatus: "idle", dcEmojis: "rainbowcheer https://images.squidge.org/images/2026/12/01/RainbowCheer.gif Rainbow Cheer", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya",
+    chat: { type: "dcdm", chan: "dm", dcStatus: "idle", dcEmojis: "rainbowcheer https://images.squidge.org/images/2026/12/01/RainbowCheer.gif Rainbow Cheer", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya",
       dcStart: true, startServers: "2 Mutual Servers",
-      startFaceList: [{ pic: PUCKPRIDE, alt: "Server picture: rainbow crossed hockey sticks" }, { pic: PUCK, alt: "Server picture: a hockey puck" }],
+      startFaceList: [{ pic: PUCKPRIDE, alt: "Server icon: rainbow crossed hockey sticks" }, { pic: PUCK, alt: "Server icon: a hockey puck" }],
       startBtnList: [{ text: "Add Friend", colour: "blue" }, { text: "Block", colour: "" }, { text: "Report Spam", colour: "red" }] },
     msgs: [
       ["sys", "October 5, 2026"],
@@ -471,9 +507,9 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Discord: a group DM",
+    label: "Discord DM: a group DM",
     cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }],
-    chat: { type: "dc", chan: "group", title: "Ilya's Car of Doom", groupPics: ["Rose", "haydenpike"], online: "1 Online", dcBack: true, dcBadge: "4",
+    chat: { type: "dcdm", chan: "group", title: "Ilya's Car of Doom", groupPics: ["Rose", "haydenpike"], online: "1 Online", dcBack: true, dcBadge: "4",
       dcHeadBtns: true, headSet: "phone search", dcCall: "in", dcFootBtns: true, dcStart: true, pov: "Ilya", callBar: true,
       profDot: "online", profText: "🚗 driving everyone to thanksgiving", callWith: "haydenpike" },
     msgs: [

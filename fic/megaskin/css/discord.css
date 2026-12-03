@@ -625,8 +625,8 @@
 /* the green voice icon at the start of the status line */
 #workskin .dc .dc-profile-bar .status .ic.ic-voice-channel { width: 1rem; height: 1rem; vertical-align: -0.25rem; opacity: 1; background-image: url(https://images.squidge.org/images/2026/12/02/dc-voice-channel-green.png); }
 
-/* a video call: their video, small, over the top right of the chat. Put it straight after the header.
-   <p class="call-video"><img src="..." alt="..."></p> */
+/* a call: their video, small, over the top right of the chat, in a DM or a channel. Put it straight after the header.
+   <p class="call-video"><img src="..." alt="..."></p>, or the video's iframe or a video tag in place of the img */
 #workskin .dc .call-video {
   position: absolute;
   z-index: 101;
@@ -641,7 +641,28 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
-#workskin .dc .call-video img { display: block; width: 100%; height: auto; }
+#workskin .dc .call-video img,
+#workskin .dc .call-video video,
+#workskin .dc .call-video iframe { display: block; width: 100%; height: auto; margin: 0; border: 0; }
+
+/* a real video (its iframe, or a video tag) instead of a picture: 16:9 */
+#workskin .dc .call-video iframe { aspect-ratio: 16 / 9; }
+#workskin .dc .call-video video { background-color: #000000; }
+
+/* a call with no video: add no-video, and put their round picture in it instead of a picture of the video.
+   Add speaking to the picture for the green ring round whoever is talking.
+   <p class="call-video no-video"><span class="avatar speaking"><span class="pfp pfp-ilya"></span></span><span class="hide"> [Voice call: irozanov talking]</span></p> */
+#workskin .dc .call-video.no-video {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  background-color: rgb(220, 222, 225);
+}
+
+#workskin .dc .call-video.no-video .avatar { width: 4rem; height: 4rem; font-size: 1.25rem; }
+
+#workskin .dc .call-video .avatar.speaking { box-shadow: 0 0 0 2px rgb(220, 222, 225), 0 0 0 5px rgb(35, 165, 90); }
 
 /* a picture in a message (see CHAT PHOTOS in the Core part) */
 #workskin .dc .photos { max-width: 360px; overflow: hidden; border-radius: 0.5rem; }
@@ -1399,6 +1420,11 @@
   background-color: rgb(54, 57, 63);
   border-color: rgb(54, 57, 63);
 }
+
+/* a voice-only call tile */
+#workskin .dc.theme-dark .call-video.no-video { background-color: rgb(43, 45, 49); }
+
+#workskin .dc.theme-dark .call-video .avatar.speaking { box-shadow: 0 0 0 2px rgb(43, 45, 49), 0 0 0 5px rgb(35, 165, 90); }
 
 #workskin .dc.theme-dark .mob-header { color: rgb(255, 255, 255); }
 

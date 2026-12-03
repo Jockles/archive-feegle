@@ -44,16 +44,23 @@
 #workskin .tb .stats > p { margin: 0; padding: 0; }
 
 #workskin .tb .who { display: block; min-height: 38px; margin-left: 48px; overflow: hidden; }
+#workskin .tb .top .who,
+#workskin .tb .tb-blog .who { display: flex; flex-direction: column; justify-content: center; }
 
 /* the name stays on one line, and checkmarks that run out of room are cut off where the menu starts, like the app */
 #workskin .tb .who > b { display: block; overflow: hidden; white-space: nowrap; font-weight: bold; line-height: 1.3; }
 
-/* a name with no line under it sits level with the middle of the picture */
-#workskin .tb .who > b:only-child { line-height: 38px; }
+/* (the who part is a column centred on the picture, so a name with no line under it sits level with the middle) */
 
 #workskin .tb .tb-detail { display: block; font-size: 0.85em; color: #6c7a8b; }
 
 #workskin .tb .tb-detail b { color: #555555; }
+
+/* the usual old-style reblog top line, with or without a comment: who reblogged whom, in bold grey, with the reblog icon between the names.
+   <span class="tb-reblogged">PoseyRosey <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> oghollanovtruther</span>
+   It goes in the who part instead of the name. */
+#workskin .tb .who > .tb-reblogged { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #999999; font-size: 1.08em; font-weight: bold; line-height: 1.3; }
+#workskin .tb .tb-reblogged .ic { margin: 0 0.2em; }
 
 /* round profile picture (initials), colour1-colour10 for colours; add "rb" for the green reblog badge */
 /* initials by default; colour1-colour10 are the colours (set in the CORE), or put a picture
@@ -264,6 +271,9 @@
 
 #workskin .tb .text > .tb-reblog:first-child { border-top: 0; }
 
+/* a real video in a Tumblr post fills the width, 16:9 unless it's a video tag with its own size */
+#workskin .tb .photo iframe { aspect-ratio: 16 / 9; }
+
 /* the ask and answer boxes: <div class="tb-ask"> */
 #workskin .tb .tb-ask {
   display: block;
@@ -296,7 +306,7 @@
 
 #workskin .tb .tb-asker b { font-weight: bold; color: #6b6b6b; }
 
-#workskin .tb .tb-ask p { margin: 0.5em 0; padding: 0; }
+#workskin .tb .text .tb-ask p { margin: 0.5em 0; padding: 0; }
 
 /* small square picture at the top right of an ask box */
 #workskin .tb .tb-ask-pfp {
@@ -626,6 +636,7 @@
 }
 
 #workskin .tb.theme-dark .tb-detail b { color: #cfcfcf; }
+#workskin .tb.theme-dark .who > .tb-reblogged { color: #8a8a8a; }
 
 #workskin .tb.theme-dark .stats { color: #bdbdbd; }
 
@@ -733,6 +744,7 @@
 #workskin .tb.theme-dark .ic.ic-share-up { background-image: url(https://images.squidge.org/images/2026/11/15/share-up-white.png); }
 #workskin .tb.theme-dark .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
 #workskin .tb.theme-dark .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/11/15/reblog-white.png); }
+#workskin .tb .tb-reblogged .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/12/03/reblog-grey.png); }
 #workskin .tb.theme-dark .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
 #workskin .tb.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
 

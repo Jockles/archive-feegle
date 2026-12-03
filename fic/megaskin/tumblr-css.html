@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=3741dfad" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=d2a9c111" id="creator-style">
 </head>
 <body>
 <header>
@@ -53,7 +53,7 @@
       <!-- This page is made by tools/build-megaskin.py. Edit the chapter text in text/tumblr-css.html instead. -->
       <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
       <p class="style-toggle"><button type="button" id="style-toggle">Hide Creator's Style</button></p>
-      <p class="chapter-nav"><a href="tumblr.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="email.html">Next Chapter &rarr;</a></p>
+      <p class="chapter-nav"><a href="tumblr.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="tumblr-old-style.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
         <h3 class="chapter-title">Chapter 17: Tumblr CSS</h3>
@@ -168,7 +168,8 @@
 
 #workskin .tb .who &gt; b { display: block; overflow: hidden; white-space: nowrap; font-weight: bold; line-height: 1.3; }
 
-#workskin .tb .who &gt; b:only-child { line-height: 38px; }
+#workskin .tb .top .who,
+#workskin .tb .tb-blog .who { display: flex; flex-direction: column; justify-content: center; }
 
 #workskin .tb .tb-detail { display: block; font-size: 0.85em; color: #6c7a8b; }</code></pre>
 
@@ -179,7 +180,7 @@
 
 <ul>
   <li>The picture floats left, and the name is pushed <code>48px</code> in from the left to clear it - the picture's <code>38px</code> and a gap. <code>min-height</code> makes the name block at least as tall as the picture, so the next thing always starts below both.</li>
-  <li><code>:only-child</code> catches a name with no grey line under it, and makes its line as tall as the picture, which centres it from top to bottom beside the picture.</li>
+  <li>In the headers the name part is a column (<code>flex-direction: column</code>) centred top to bottom, so a name with no grey line under it sits level with the middle of the picture.</li>
   <li>The name never wraps onto a second line (<code>nowrap</code>), and <code>overflow: hidden</code> on both cuts off anything that doesn't fit. That's for blogs with lots of checkmarks: like the app, they run up to the Follow button or the three dots and get cut off sharply there, however wide the screen is.</li>
 </ul>
 
@@ -251,7 +252,7 @@
 <details>
 <summary>How it works: the arrows and the white edge</summary>
 
-<p><code>\21C4</code> is the ⇄ arrows, in white on Tumblr's green, with a white edge to separate it from the picture. With the icons on, the Icons section swaps the arrows for the white reblog picture (see <a href="icons.html#s22-3">Taking the Icons Out</a>).</p>
+<p><code>\21C4</code> is the ⇄ arrows, in white on Tumblr's green, with a white edge to separate it from the picture. With the icons on, the Icons section swaps the arrows for the white reblog picture (see <a href="icons.html#s24-3">Taking the Icons Out</a>).</p>
 
 </details>
 
@@ -741,7 +742,7 @@
         </div>
       </div>
 
-      <p class="chapter-nav"><a href="tumblr.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="email.html">Next Chapter &rarr;</a></p>
+      <p class="chapter-nav"><a href="tumblr.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="tumblr-old-style.html">Next Chapter &rarr;</a></p>
 </main>
 <footer>
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>

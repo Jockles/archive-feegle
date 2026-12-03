@@ -37,13 +37,16 @@
     .fb legend { font-weight: bold; padding: 0 4px; }
     .fb label { display: block; margin: 6px 0 2px; font-size: 0.9em; }
     .fb label.ck { display: inline-block; margin-right: 10px; }
+    .fb .tut-row > label.ck { margin-right: 0; } /* the ? sits right beside its tick */
+    .fb .tut-row { margin-right: 10px; }
     .fb input[type=text], .fb input[type=url], .fb select, .fb textarea { width: 100%; box-sizing: border-box; padding: 5px 7px; font: inherit; }
     .fb input[type=color] { width: 3em; height: 2em; padding: 0; vertical-align: middle; }
     .fb textarea { font-size: 0.95em; }
-    .fb .hint { font-size: 0.8em; opacity: 0.75; margin: 6px 0 2px; }
+    .fb .hint { font-size: 0.8em; color: var(--muted, #6b6b6b); margin: 6px 0 2px; } /* a colour, not see-through, so a ? in it pops up solid */
     .fb button { font: inherit; padding: 3px 9px; cursor: pointer; }
     .fb-row { display: flex; gap: 6px; align-items: center; }
-    .fb-row > input, .fb-row > select { flex: 1; min-width: 0; }
+    .fb-row > input, .fb-row > select { flex: 1 1 10em; min-width: 0; }
+    .fb-acct > .fb-row { flex-wrap: wrap; } /* lists of boxes (pictures, buttons) wrap, so nothing is cut off and the x stays in view */
     .fb-row > input[type=color] { flex: none; }
     .fb-row label { margin: 0; }
     .fb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0 12px; }
@@ -66,7 +69,15 @@
     .fb-swatch { display: inline-block; width: 1.2em; height: 1.2em; border-radius: 50%; vertical-align: middle; margin-left: 4px; }
     .fb-app { display: grid; grid-template-columns: 6em 1fr 1fr 1fr; gap: 4px; align-items: center; font-size: 0.85em; margin: 3px 0; }
     .fb .fb-h { font-size: 1.45em; margin: 14px 0 4px; }
+    .fb-group { border-left: 3px solid var(--rule, #ccc); padding: 0 0 2px 8px; margin: 8px 0; }
+    .fb-group > summary { padding: 3px 0; }
+    .fb-group[open] > summary { margin-bottom: 2px; font-weight: bold; }
     .fb-acct { border-left: 3px solid var(--rule, #ccc); padding: 2px 0 4px 8px; margin: 6px 0; }
+    .fb-note { margin: 4px 0 8px; opacity: 0.8; }
+    .fb-pic { display: flex; align-items: center; gap: 6px; flex: 1 1 100%; min-width: 0; } /* a picture link box with its ? beside it */
+    .fb-pic > input, .fb-pic > textarea { flex: 1; min-width: 0; width: auto; }
+    .tut-help a { color: inherit; text-decoration: underline; } /* a link inside a help note */
+    .fb-reblogs { margin-left: 14px; } /* Tumblr: the reblogs sit under the original post */
     .fb-acct > input, .fb-acct > label { margin-top: 3px; }
     .fb-acct > summary { margin: 0; }
     .fb-acct[open] > summary { margin-bottom: 4px; }
@@ -77,7 +88,7 @@
     .fb-msgs { list-style: none; padding: 0; margin: 10px 0; }
     .fb-msg { margin: 0 0 5px; padding: 4px 6px; border-radius: 6px; background: var(--box-fill, #f4f8f7); border-left: 4px solid #8a9a9a; }
     .fb-msg.out { border-left-color: #2f68c8; margin-left: 1.5em; }
-    .fb-msg.sys { border-left-color: transparent; opacity: 0.85; }
+    .fb-msg.sys { border-left-color: transparent; color: var(--muted, #6b6b6b); }
     .fb-msg > .fb-row { flex-wrap: wrap; }
     .fb-msg select { flex: 0 1 9em; }
     .fb-msg .fb-text { flex: 1 1 12em; }
@@ -112,7 +123,18 @@
     .fb .fb-files th label { font-size: inherit; margin: 0; display: inline; }
     .fb .fb-nowrap { display: flex; gap: 6px; }
     .fb .fb-nowrap select { flex: 1; width: auto; min-width: 0; }
-    @media (max-width: 600px) { .fb-files th, .fb-files td { display: block; width: auto; padding: 2px 0; } .fb-files th { padding-top: 8px; } }
+    @media (max-width: 600px) { .fb-files, .fb-files tbody, .fb-files tr, .fb-files th, .fb-files td { display: block; width: auto; padding: 2px 0; } .fb-files th { padding-top: 8px; } }
+    /* phones: rows wrap, and each box or menu gets a line of its own */
+    @media (max-width: 600px) {
+      .fb-row { flex-wrap: wrap; }
+      .fb-row > input, .fb-row > select, .fb-row > textarea, .fb-row > label:not(.ck), .fb-row > .tut-lab { flex: 1 1 100%; }
+      .fb-row > input[type=color] { flex: none; }
+      .fb-msg .fb-text { flex: 1 1 100%; }
+      .fb-msg .fb-time, .fb-msg .fb-dctime { flex: 1 1 8em; }
+      .fb-grid3 { grid-template-columns: 1fr; }
+      .fb .fb-row > label:not(.ck) { margin-top: 8px; }
+      .fb label.ck { margin: 4px 14px 4px 0; }
+    }
     .fb-preview { border: 1px dashed var(--rule, #ccc); padding: 10px; border-radius: 6px; }
     @media (max-width: 860px) { .fb-out { position: static; max-height: none; } .fb-app { grid-template-columns: 1fr 1fr; } }
   </style>
@@ -211,9 +233,16 @@
             <li><button type="button" data-act="add:igone" aria-label="Add single Instagram posts, not in a feed">+</button> Single posts</li>
             <li><button type="button" data-act="add:igdm" aria-label="Add an Instagram DM">+</button> DM or group DM</li>
           </ul>
+          <h4>Tumblr</h4>
+          <ul>
+            <li><button type="button" data-act="add:tbfeed" aria-label="Add a Tumblr dashboard">+</button> Dashboard</li>
+            <li><button type="button" data-act="add:tbone" aria-label="Add a Tumblr post, not on a dashboard">+</button> Post</li>
+            <li><button type="button" data-act="add:tbold" aria-label="Add an old style Tumblr post, with each reblog in a box">+</button> Old style Tumblr post <span class="tut-help" tabindex="0"><span>Tumblr posts from before 2018, with each reblog in a box inside the next. They need the Old Style Tumblr Posts CSS too.</span></span></li>
+          </ul>
           <h4>Discord</h4>
           <ul>
-            <li><button type="button" data-act="add:dc" aria-label="Add a Discord chat">+</button> Channel or DM</li>
+            <li><button type="button" data-act="add:dc" aria-label="Add a Discord server channel">+</button> Channel</li>
+            <li><button type="button" data-act="add:dcdm" aria-label="Add a Discord DM or group DM">+</button> DM</li>
           </ul>
         </div>
       </fieldset>
@@ -243,9 +272,9 @@
 </footer>
 <script src="profile-css.js?v=4"></script>
 <script src="class-names.js?v=21"></script>
-<script src="fic-builder-examples.js?v=60"></script>
-<script src="fic-builder.js?v=162"></script>
-<script src="tutorial.js?v=5"></script>
+<script src="fic-builder-examples.js?v=75"></script>
+<script src="fic-builder.js?v=210"></script>
+<script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
   { title: "Make a simple text chat",
