@@ -7773,6 +7773,19 @@
 #workskin .tb:has(> .tb-notes) .avatar.reblog::after,
 #workskin .tb:has(> .stats > .tb-notes) .avatar.reblog::after,
 #workskin .tb.old .avatar.reblog::after { display: none; }
+/* ...and no checkmarks: old Tumblr didn't have them (the class is repeated to beat the profile lines) */
+#workskin .tb:has(> .text > p.who:first-child) .tb-checks,
+#workskin .tb:has(> .text > .tb-title:first-child) .tb-checks,
+#workskin .tb:has(> .tb-via) .tb-checks,
+#workskin .tb:has(> .tb-notes) .tb-checks,
+#workskin .tb:has(> .stats > .tb-notes) .tb-checks,
+#workskin .tb.old .tb-checks { display: none; }
+#workskin .tb:has(> .text > p.who:first-child) .handle.handle.handle.handle::after,
+#workskin .tb:has(> .text > .tb-title:first-child) .handle.handle.handle.handle::after,
+#workskin .tb:has(> .tb-via) .handle.handle.handle.handle::after,
+#workskin .tb:has(> .tb-notes) .handle.handle.handle.handle::after,
+#workskin .tb:has(> .stats > .tb-notes) .handle.handle.handle.handle::after,
+#workskin .tb.old .handle.handle.handle.handle::after { background-image: none; padding-right: 0; }
 /* ...but a reblog (a who-reblogged-whom top line) keeps the line under the header. Only an original post goes without */
 #workskin .tb:has(> .text > p.who:first-child) .top:has(.tb-reblogged),
 #workskin .tb:has(> .text > .tb-title:first-child) .top:has(.tb-reblogged),
