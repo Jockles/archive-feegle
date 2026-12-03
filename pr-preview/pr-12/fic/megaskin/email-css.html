@@ -296,9 +296,12 @@
 
 <h5 id="s21-3-2-6">21.3.2.6 Replies</h5>
 
-<pre><code>#workskin .mail .quote + p { margin-top: 1.2em; }</code></pre>
+<pre><code>#workskin .mail .quote + p { margin-top: 1.2em; }
+/* an earlier email's own attachments: its Attached line goes last inside its quote, plain, with no box of its own */
+#workskin .mail .mail-body .quote p.mail-field,
+#workskin .mob.mail .mail-body .quote p.mail-field { margin: 0.4em 0; padding: 0; border: 0; background: transparent; color: inherit; font-size: inherit; }</code></pre>
 
-<p>The earlier emails in a reply sit in <code>quote</code> divs, and this leaves a little space between the last of them and the newest email's own words.</p>
+<p>The earlier emails in a reply sit in <code>quote</code> divs. The first rule leaves a little space between the last of them and the newest email's own words. The second is for an earlier email's attachments: its Attached line sits plain inside its quote, without the line and colours the header lines have.</p>
 
 <h3 id="s21-4">21.4 Gmail Emails</h3>
 
