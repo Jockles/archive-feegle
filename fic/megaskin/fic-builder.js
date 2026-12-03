@@ -1313,14 +1313,16 @@
   function tbPostHTML(b, m) {
     var L = [], c = char(m.from);
     // reblogged with nothing added: no words, pictures or video of their own
-    var quiet = !m.noTop && m.rbQuiet && t(m.rbFrom) && !t(m.text) && !(m.photos || []).some(function (p) { return picUrl(p.url) || t(p.desc); }) && !(m.vidMode === "real" && t(m.dcVideoSrc));
+    // (old style always shows a reblog's top line that way, comment or not)
+    var nothing = !t(m.text) && !(m.photos || []).some(function (p) { return picUrl(p.url) || t(p.desc); }) && !(m.vidMode === "real" && t(m.dcVideoSrc));
+    var quiet = !m.noTop && t(m.rbFrom) && (tbIsOld(b, m) || m.rbQuiet && nothing);
     if (!m.noTop && c) L = L.concat(tbBlogLine("top", { who: m.from, acc: m.acc, reblog: m.reblog && !tbIsOld(b, m), follow: m.follow, checks: m.checks, noMenu: m.noMenu, quiet: quiet ? m.rbFrom : "" },
       (t(m.rbFrom) && !quiet ? "Reblogged <b>" + esc(t(m.rbFrom)) + "</b> &middot; " : "") + esc(t(m.time))));
     var T = [];
     if (t(m.title)) T.push('<p class="tb-title">' + fmt(t(m.title)) + "</p>");
     var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), own = tbParas(m.text, m), old = tbIsOld(b, m);
     // old style: with nothing added, the post is just the one they reblogged, as it was
-    if (old) { T = T.concat(quiet && chain.length ? tbNest(chain.slice(0, -1), { from: chain[chain.length - 1].who, acc: chain[chain.length - 1].acc }, tbParas(chain[chain.length - 1].text, chain[chain.length - 1])) : tbNest(chain, m, own)); own = []; }
+    if (old) { T = T.concat(quiet && nothing && chain.length ? tbNest(chain.slice(0, -1), { from: chain[chain.length - 1].who, acc: chain[chain.length - 1].acc }, tbParas(chain[chain.length - 1].text, chain[chain.length - 1])) : tbNest(chain, m, own)); own = []; }
     else chain.forEach(function (e) {
       T.push('<div class="tb-reblog">');
       T = T.concat(tbBlogLine("tb-blog", e, esc(t(e.time))), tbParas(e.text, e), ["</div>"]);
@@ -2497,7 +2499,7 @@
     // who the post is from: the blog at the top (the last one to reblog it, or who posted it)
     h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) + (m.noTop ? "" : field(P + ".time", "", { ph: "2h ago", cls: "fb-time" })) + "</div>" +
       (isProfile(c) ? accField(P + ".acc", c, "tb") : "") + (m.noTop ? "" : field(P + ".rbFrom", "Reblogged from", { ph: "sleepy-teapot-82", re: true }) +
-        (t(m.rbFrom) ? field(P + ".rbQuiet", "Reblogged with nothing added: the top line says who reblogged who, in grey", { type: "check", re: true }) : "")));
+        (t(m.rbFrom) && !old ? field(P + ".rbQuiet", "Reblogged with nothing added: the top line says who reblogged who, in grey", { type: "check", re: true }) : "")));
     if (m.open) {
       h.push('<div class="fb-extras">' + fmtButtons());
       h.push('<h4 class="fb-h">The name line at the top</h4>' + field(P + ".noTop", "No name line at the top", { type: "check", re: true }));
@@ -5019,7 +5021,7 @@
       if (is(T[0], "p.who")) {
         var r = tbNestBack(T), rp = r.rest.findIndex(function (n) { return is(n, "p.opt, details.vote, div.poll"); });
         m.oldStyle = true; m.tbChain = r.chain;
-        if (x && x.quiet) {
+        if (x && x.quiet && !r.rest.slice(0, rp >= 0 ? rp : r.rest.length).length) {
           // reblogged with nothing added: the blog at the top of the words is the one they reblogged
           var qe = { who: r.who, acc: r.acc, photos: [] }; qe.text = tbParasBack(rp >= 0 ? r.rest.slice(0, rp) : r.rest, qe);
           m.tbChain = r.chain.concat([qe]); r.rest = rp >= 0 ? r.rest.slice(rp) : []; rp = r.rest.length ? 0 : -1;
