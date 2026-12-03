@@ -2308,6 +2308,14 @@
     "blocks.N.atts.N.kind": "The icon beside it: a paperclip, a document or a picture.",
     "blocks.N.body": "The email itself. Leave an empty line between paragraphs. A line on its own without an empty line above it starts a new line in the same paragraph.",
     "blocks.N.sig": "A signature under the email, smaller and grey with a thin line above it. Each line here is a line in the signature.",
+    "blocks.N.reply": "Tick this to show the email it's answering, under the new one, the way emails quote the one before. It starts with 'On (when), (who) wrote:'.",
+    "blocks.N.replyWho": "Who wrote the earlier email, like 'Shane Hollander'.",
+    "blocks.N.replyDate": "When they wrote it, like '24-01' or 'Mon, Jan 24, 2026 at 9:15 PM'.",
+    "blocks.N.replyText": "What the earlier email said. Leave an empty line between paragraphs.",
+    "blocks.N.gms.N.reply": "Tick this to show the email it's answering, under this one, the way Gmail quotes the one before. It starts with 'On (when), (who) wrote:'.",
+    "blocks.N.gms.N.replyWho": "Who wrote the earlier email, like 'Shane Hollander'.",
+    "blocks.N.gms.N.replyDate": "When they wrote it, like '24-01' or 'Mon, Jan 24, 2026 at 9:15 PM'.",
+    "blocks.N.gms.N.replyText": "What the earlier email said. Leave an empty line between paragraphs. **Two stars** make bold and *one star* italics.",
     "blocks.N.noBtns": "The bar of buttons at the bottom, like Reply and Forward.",
     "blocks.N.btns": "The buttons, typed in, one per line. Each look starts with its own.",
     "blocks.N.theme:gm": "A light or dark look.",
@@ -5520,6 +5528,21 @@
     reps.sort(function (x, y) { return y[0] - x[0]; }).forEach(function (r) { text = text.slice(0, r[0]) + r[2] + text.slice(r[1]); });
     return text;
   }
+  // the email being replied to, last in the body: "On (date), (who) wrote:" and then their words
+  function quoteHTML(x, text) {
+    return ['<div class="quote">', "  <p>On " + esc(t(x.replyDate)) + ", " + esc(t(x.replyWho)) + " wrote:</p>"].concat(text(x.replyText).map(function (p) { return "  " + p; })).concat(["</div>"]);
+  }
+  function quoteBack(x, q, back) {
+    var ps = kids(q); if (!ps.length || ps.some(function (p) { return !is(p, "p") || p.attributes.length; })) no();
+    var m = ps.shift().textContent.match(/^On (.*), (.*?) wrote:$/); if (!m) no();
+    x.reply = true; x.replyDate = m[1]; x.replyWho = m[2]; x.replyText = ps.map(function (p) { return back(inl(p)); }).join("\n\n");
+  }
+  function mailParas(s) { return t(s) ? t(s).split(/\n\s*\n/).map(function (p) { return "<p>" + fmt(t(p)).replace(/\s*\n\s*/g, "<br>") + "</p>"; }) : []; }
+  function replyFields(P, x, gm) {
+    return field(P + ".reply", "Replying to an earlier email", { type: "check", re: true }) + (x.reply ? '<div class="fb-grid"><div>' + field(P + ".replyWho", "Who wrote it", { ph: "Shane Hollander" }) + "</div><div>" +
+      field(P + ".replyDate", "When", { ph: "24-01" }) + "</div></div>" + field(P + ".replyText", "What they wrote", { type: "area", rows: 3, ph: "Are we still on for Sunday?" }) : "");
+  }
+
   // ---------- email: one opened email, in the plain email window or one of the looks through the years ----------
 
   // each look: its class, its name in the list, the words at the top (the span, then the title), and what it can do
@@ -5550,7 +5573,7 @@
   function mailButtons(key) { return key ? "Reply\nReply all\nForward" : "Reply\nForward\nDelete"; }
   function newMail(b) {
     b.look = ""; b.headBtns = "_ X"; b.title = ""; b.noHeader = false; b.from = ""; b.fromAcc = ""; b.fromText = "";
-    b.subject = ""; b.to = ""; b.cc = ""; b.atts = []; b.body = ""; b.sig = ""; b.btns = mailButtons(""); b.noBtns = false; b.photo = ""; b.photoAlt = "";
+    b.subject = ""; b.to = ""; b.cc = ""; b.atts = []; b.body = ""; b.sig = ""; b.reply = false; b.replyWho = ""; b.replyDate = ""; b.replyText = ""; b.btns = mailButtons(""); b.noBtns = false; b.photo = ""; b.photoAlt = "";
   }
   // a new look swaps in its own words at the top and its buttons, unless they were changed by hand
   function mailLookChange(b, to) {
@@ -5591,11 +5614,12 @@
     if (to.length) L.push('<p class="mail-field">' + to.join("<br>") + "</p>");
     var atts = b.atts.filter(function (x) { return t(x.name); });
     if (atts.length) L.push('<p class="mail-field"><b>Attached:</b> ' + atts.map(function (x) { return '<span class="mail-attachment' + (x.kind ? " " + x.kind : "") + '">' + esc(t(x.name)) + "</span>"; }).join(" ") + "</p>");
-    var paras = t(b.body) ? t(b.body).split(/\n\s*\n/) : [];
-    if (paras.length || t(b.sig)) {
+    var paras = mailParas(b.body);
+    if (paras.length || t(b.sig) || b.reply) {
       L.push('<div class="mail-body">');
-      paras.forEach(function (p) { L.push("  <p>" + fmt(t(p)).replace(/\s*\n\s*/g, "<br>") + "</p>"); });
+      paras.forEach(function (p) { L.push("  " + p); });
       if (t(b.sig)) L.push('  <p class="mail-signature">' + fmt(t(b.sig)).replace(/\s*\n\s*/g, "<br>") + "</p>");
+      if (b.reply) quoteHTML(b, mailParas).forEach(function (l) { L.push("  " + l); });
       L.push("</div>");
     }
     var btns = b.noBtns ? [] : t(b.btns).split("\n").map(t).filter(Boolean);
@@ -5629,6 +5653,7 @@
     h.push("<p>" + btn("mail-att-add:" + i, "+ Attachment") + "</p>");
     h.push(field(P + ".body", "The email", { type: "area", rows: 6, ph: "Hi Shane,\n\nPlease sign the forms before Friday." }));
     h.push(field(P + ".sig", "Signature (optional)", { type: "area", rows: 2, ph: "Yuna Hollander\nHollander Hockey Management" }));
+    h.push(replyFields(P, b));
     h.push(field(P + ".noBtns", "Buttons at the bottom", { type: "check", inv: true, re: true }));
     if (!b.noBtns) h.push(field(P + ".btns", "Buttons, one per line", { type: "area", rows: 3 }));
     return h.join("");
@@ -5692,6 +5717,7 @@
     });
     if (is(ks[0], "div.mail-body")) {
       var ps = kids(ks.shift()), paras = [];
+      if (is(ps[ps.length - 1], "div.quote")) quoteBack(b, ps.pop(), textBack);
       ps.forEach(function (p, k) {
         if (is(p, "p.mail-signature") && k === ps.length - 1) b.sig = textBack(inl(p));
         else if (is(p, "p") && !p.className) paras.push(textBack(inl(p)));
@@ -5711,7 +5737,7 @@
   // ---------- Gmail: a thread, with a subject line, one or more emails and the Reply buttons ----------
 
   function newGm(b) { b.subject = ""; b.gmLabel = "Inbox"; b.noTitle = false; b.gms = []; b.noFooter = false; b.noReplyAll = false; b.width = ""; b.scroll = ""; }
-  function newGmEmail(from) { return { from: from || "", name: "", acc: "", addr: "", date: "", to: "", body: "" }; }
+  function newGmEmail(from) { return { from: from || "", name: "", acc: "", addr: "", date: "", to: "", body: "", reply: false, replyWho: "", replyDate: "", replyText: "" }; }
   function gmName(c, e) { return t(e.name) || (isProfile(c) ? appBit(c, "gm", "name") || nameOf(c) : nameOf(c)); }
   // the words of an email: an empty line between paragraphs, **bold** and *italics*
   function gmText(s) {
@@ -5738,7 +5764,7 @@
         '<td class="gm-from">' + esc(gmName(c, e)) + (addr ? ' <span class="gm-address">&lt;' + addr + "&gt;</span>" : "") + "</td>" +
         '<td class="gm-date">' + esc(t(e.date)) + "</td></tr>" +
         '<tr><td class="gm-to">' + esc(t(e.to)) + ' <span class="ic ic-dropdown">&#9662;</span></td><td class="gm-btns"><span class="ic ic-reply">&#8617;</span><span class="ic ic-more">&#8943;</span></td></tr></tbody></table>' +
-        (t(e.body) ? '<div class="gm-body">' + gmText(e.body).join("") + "</div>" : "") + "</div>");
+        (t(e.body) || e.reply ? '<div class="gm-body">' + (t(e.body) ? gmText(e.body).join("") : "") + (e.reply ? quoteHTML(e, gmText).join("") : "") + "</div>" : "") + "</div>");
     });
     if (!b.noFooter) L.push('<div class="gm-footer"><table class="gm-actions"><tbody><tr><td><span class="ic ic-reply">&#8617;</span> Reply</td>' +
       (b.noReplyAll ? "" : '<td><span class="ic ic-reply-all">&#8617;&#8617;</span> Reply all</td>') + '<td><span class="ic ic-forward">&#8618;</span> Forward</td></tr></tbody></table></div>');
@@ -5760,7 +5786,7 @@
         "<div>" + field(E + ".name", "Name shown", { ph: c ? gmName(c, { name: "" }) : "" }) + "</div>" +
         (c && !isProfile(c) ? "<div>" + field(E + ".addr", "Email address", { ph: "shane@example.com" }) + "</div>" : "") +
         "<div>" + field(E + ".date", "Date", { ph: "Jan 25, 5:38 AM" }) + "</div><div>" + field(E + ".to", "To line", { ph: "to me, Ilya" }) + "</div></div>" +
-        field(E + ".body", "The email", { type: "area", rows: 4, ph: "Hi both,\n\nDinner is at 6 on Sunday." }) +
+        field(E + ".body", "The email", { type: "area", rows: 4, ph: "Hi both,\n\nDinner is at 6 on Sunday." }) + replyFields(E, e) +
         "<p>" + btn("gm-up:" + i + ":" + k, "&uarr;", "Move up") + btn("gm-down:" + i + ":" + k, "&darr;", "Move down") + btn("gm-del:" + i + ":" + k, "&times;", "Delete this email") + "</p></li>");
     });
     h.push("</ol><p>" + btn("gm-add:" + i, b.gms.length ? "+ Add a reply" : "+ Add an email") + "</p>");
@@ -5803,7 +5829,7 @@
       e.date = rr[0][2].textContent.trim();
       var tk2 = inl(rr[1][0]); if (!is(tk2[tk2.length - 1], "span.ic.ic-dropdown")) no(); tk2.pop();
       e.to = tk2.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
-      if (mk[1]) { if (!is(mk[1], "div.gm-body") || mk.length > 2) no(); e.body = kids(mk[1]).map(function (p) { return is(p, "p") && !p.attributes.length ? gmTextBack(inl(p)) : no(); }).join("\n\n"); }
+      if (mk[1]) { if (!is(mk[1], "div.gm-body") || mk.length > 2) no(); var gb = kids(mk[1]); if (is(gb[gb.length - 1], "div.quote")) quoteBack(e, gb.pop(), gmTextBack); e.body = gb.map(function (p) { return is(p, "p") && !p.attributes.length ? gmTextBack(inl(p)) : no(); }).join("\n\n"); }
       b.gms.push(e);
     }
     if (is(ks[0], "div.gm-footer")) { ks.shift(); b.noReplyAll = !el.querySelector(".gm-footer .ic-reply-all"); } else b.noFooter = true;
