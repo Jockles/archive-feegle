@@ -7056,7 +7056,7 @@
 
 #workskin .tb .tb-asker b { font-weight: bold; color: #6b6b6b; }
 
-#workskin .tb .tb-ask p { margin: 0.5em 0; padding: 0; }
+#workskin .tb .text .tb-ask p { margin: 0.5em 0; padding: 0; }
 
 /* small square picture at the top right of an ask box */
 #workskin .tb .tb-ask-pfp {
@@ -7501,8 +7501,243 @@
 
 /* >>>>>>>>>> MODULE: Old Style Tumblr Posts (start) >>>>>>>>>> */
 
-/* ---------- MODULE: OLD STYLE TUMBLR POSTS   (classes: old, side, buttons-top, date-top on a tb post, needs the Tumblr module) ---------- */
-/* Only the old-style post rules are here. The posts themselves, and the feed or dashboard they sit on (tb-feed), come from the Tumblr module, so you need both. */
+/* ---------- MODULE: OLD STYLE TUMBLR POSTS   (classes: old, side, buttons-top, date-top on a tb post; add the Tumblr module for a dash or feed) ---------- */
+/* An old-style post works with just this module. To put posts on a dash or feed (tb-feed), add the Tumblr module too. */
+
+/* THE POST ITSELF: the card, header, text, pictures, tags, buttons and icons.
+   These are copies of the same rules in the Tumblr module, so a post works without it. If you change one, change both. */
+#workskin .tb {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #e3e3e3;
+  border-radius: 14px;
+  overflow: hidden;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+#workskin .tb .top,
+#workskin .tb .tb-blog {
+  display: block;
+  overflow: hidden;
+  padding: 0.8em 0.9em 0.3em 0.9em;
+  font-weight: normal;
+}
+#workskin .tb .top { padding-bottom: 0.8em; border-bottom: 1px solid #eeeeee; }
+#workskin .tb .top > p,
+#workskin .tb .text .tb-blog > p,
+#workskin .tb .stats > p { margin: 0; padding: 0; }
+#workskin .tb .who { display: block; min-height: 38px; margin-left: 48px; overflow: hidden; }
+#workskin .tb .top .who,
+#workskin .tb .tb-blog .who { display: flex; flex-direction: column; justify-content: center; }
+#workskin .tb .who > b { display: block; overflow: hidden; white-space: nowrap; font-weight: bold; line-height: 1.3; }
+#workskin .tb .tb-detail { display: block; font-size: 0.85em; color: #6c7a8b; }
+#workskin .tb .tb-detail b { color: #555555; }
+#workskin .tb .who > .tb-reblogged { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #999999; font-size: 1.08em; font-weight: bold; line-height: 1.3; }
+#workskin .tb .tb-reblogged .ic { margin: 0 0.2em; opacity: 0.45; }
+#workskin .tb .avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  float: left;
+  position: relative;
+  width: 38px;
+  height: 38px;
+  line-height: 1;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #8a8a8a;
+  font-family: Arial, Helvetica, sans-serif;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+#workskin .tb .tb-checks { margin-left: 0.25em; color: #52b5f9; font-size: 0.85em; }
+#workskin .tb .handle::after { background-repeat: no-repeat; background-position: right center; background-size: auto 0.9em; }
+#workskin .tb .follow {
+  display: block;
+  float: right;
+  margin: 2px 0 0 0.55em;
+  padding: 0 1.1em;
+  line-height: 34px;
+  border-radius: 2em;
+  background: #ececec;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+#workskin .tb .menu {
+  display: block;
+  float: right;
+  height: 38px;
+  line-height: 38px;
+  margin: 0 0 0 0.6em;
+  color: #777777;
+  letter-spacing: 0.05em;
+  font-size: 0.8em;
+}
+#workskin .tb .menu.ic {
+  width: 1.9em;
+  height: 38px;
+  opacity: 0.55;
+}
+#workskin .tb .text { display: block; padding: 0.3em 0 0.8em 0; }
+#workskin .tb .text p { margin: 0.5em 0; padding: 0 0.9em; }
+#workskin .tb :not(.pfp) > img {
+  display: block;
+  max-width: 92%;
+  height: auto;
+  margin: 0.6em auto;
+  border-radius: 4px;
+}
+#workskin .tb .photos { display: block; margin: 0.6em 0; }
+#workskin .tb .text > .photos:first-child,
+#workskin .tb .tb-reblog > .tb-blog + .photos { margin-top: -0.3em; }
+#workskin .tb .text .tb-row {
+  display: flex;
+  margin: 0 0 4px 0;
+  padding: 0;
+}
+#workskin .tb .text .tb-row:last-child { margin-bottom: 0; }
+#workskin .tb .photo {
+  display: block;
+  position: relative;
+  flex: 1 1 0;
+  overflow: hidden;
+  background: #e8e8e8;
+}
+#workskin .tb .photo img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+}
+#workskin .tb .tb-row.two .photo {
+  height: 0;
+  padding: 50% 0 0 0;
+}
+#workskin .tb .tb-row.two .photo ~ .photo { margin-left: 4px; }
+#workskin .tb .tb-row.two .photo img {
+  position: absolute;
+  top: -9999px;
+  bottom: -9999px;
+  left: 0;
+  margin: auto 0;
+}
+#workskin .tb .tb-row.two .photo img.landscape {
+  top: 0;
+  bottom: auto;
+  right: -9999px;
+  left: -9999px;
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
+}
+#workskin .tb .tb-tags {
+  display: block;
+  margin: 0;
+  padding: 0.2em 0.9em 0.6em 0.9em;
+  color: #777777;
+  font-size: 0.88em;
+}
+#workskin .tb .stats {
+  display: flex;
+  align-items: center;
+  padding: 0.6em 0.9em 0.9em 0.9em;
+  color: #555555;
+}
+#workskin .tb .stat {
+  display: block;
+  flex: 1 1 0;
+  margin: 0;
+  white-space: nowrap;
+}
+#workskin .tb .stats .ic {
+  display: inline-block;
+  margin-right: 0.3em;
+  font-size: 1.3em;
+  line-height: 1;
+  vertical-align: -0.15em;
+}
+#workskin .tb .tog summary {
+  display: inline-block;
+  list-style: none;
+  cursor: pointer;
+  color: inherit;
+}
+#workskin .tb .tog summary::-webkit-details-marker { display: none; }
+#workskin .tb .tog summary::marker { content: ""; }
+#workskin .tb .tog .on { display: none; }
+#workskin .tb .tog[open] .on { display: inline; }
+#workskin .tb .tog[open] .off { display: none; }
+#workskin .tb .stat.liked .ic.ic-heart,
+#workskin .tb .tog[open] .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png); }
+#workskin .tb .quote { font-family: Georgia, serif; font-size: 1.9em; line-height: 1.25; }
+#workskin .tb .quote::before { content: "\201C"; }
+#workskin .tb .quote::after { content: "\201D"; }
+#workskin .tb .tb-source { font-size: 0.9em; }
+#workskin .tb .tb-chat {
+  display: block;
+  margin: 0.6em 0.9em;
+  font-family: Courier, monospace;
+  line-height: 1.4;
+}
+#workskin .tb .tb-chat p { margin: 0; padding: 0.35em 0; }
+#workskin .tb .tb-chat b { font-weight: bold; }
+#workskin .tb .fake-link, #workskin .tb a:not(.tl) { color: #0070b8; }
+#workskin .tb {
+  max-height: 700px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+#workskin .tb.theme-dark .fake-link, #workskin .tb.theme-dark a:not(.tl) { color: #00b8ff; }
+#workskin .tb.theme-dark { background: #1f1f1f; color: #e8e8e8; border-color: #1f1f1f; }
+#workskin .tb.theme-dark .tb-detail,
+#workskin .tb.theme-dark .menu,
+#workskin .tb.theme-dark .tb-tags {
+  color: #9a9a9a;
+}
+#workskin .tb.theme-dark .tb-detail b { color: #cfcfcf; }
+#workskin .tb.theme-dark .who > .tb-reblogged { color: #8a8a8a; }
+#workskin .tb.theme-dark .stats { color: #bdbdbd; }
+#workskin .tb.theme-dark .follow { background: #2e2e2e; }
+#workskin .tb.theme-dark .photo { background: #2e2e2e; }
+#workskin .tb.theme-dark .top { border-bottom-color: #2c2c2c; }
+#workskin .tb .ic {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  text-indent: -100em;
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: -0.15em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+#workskin .tb .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/11/15/reblog-black.png); }
+#workskin .tb .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-black.png); }
+#workskin .tb .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-black.png); }
+#workskin .tb .tb-checks.ic {
+  height: 0.9em;
+  margin-left: 0;
+  font-size: 1em;
+  vertical-align: -0.05em;
+  background-position: right center;
+  background-size: auto 100%;
+}
+#workskin .tb .ic.ic-checks-2 { width: 2.15em; background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-2.png); }
+#workskin .tb .ic.ic-checks-4 { width: 3.95em; background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-4.png); }
+#workskin .tb .ic.ic-checks-blue { width: 2.15em; background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-blue.png); }
+#workskin .tb.theme-dark .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/11/15/reblog-white.png); }
+#workskin .tb.theme-dark .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
+#workskin .tb.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
+
+/* ---- the old style ---- */
+
 
 /* OLD-STYLE REBLOG CHAINS (before 2018), with grey bars down the side.
    The blog doing the reblog has no name line in the post (their name is in the top line), and what they add goes last, with no bar.
