@@ -1,0 +1,169 @@
+/* >>>>>>>>>> MODULE: Outlook (start) >>>>>>>>>> */
+
+/* ---------- MODULE: OUTLOOK   (classes: ol12, ol15, ol18, beside mob mail) ---------- */
+
+/* Outlook through the years, on the Email window markup: an opened email with mail-header, mail-field lines, mail-body and mail-btns. Add the look beside mob mail:
+   ol12 Outlook.com 2012-15 (web), ol15 Outlook phone app 2015-18, ol18 Outlook phone app 2018 on (theme-dark too).
+   <div class="mob mail ol18"> ... </div>   Phone width by default. ol12 can take wide for the full page, or three-quarter for 3/4 of it. */
+
+/* COPIES OF EMAIL WINDOW RULES: the whole plain email window, light and dark.
+   These are copies of the same rules in the Email window module, so these looks work with just the core. If you change one, change both. */
+#workskin .mail {
+  border: 1px solid #cfcfcf;
+  background: #ffffff;
+  color: #000000;
+  font-family: Arial, Helvetica, sans-serif;
+}
+#workskin .mail .mail-header {
+  display: block;
+  overflow: hidden;
+  margin: 0;
+  padding: 0.3em 0.7em;
+  background: #404040;
+  color: #ffffff;
+  font-weight: bold;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#workskin .mail .mail-header span {
+  float: right;
+  margin-left: 0.8em;
+  color: #cfcfcf;
+  letter-spacing: 0.4em;
+}
+#workskin .mail .mail-field {
+  display: block;
+  margin: 0;
+  padding: 0.3em 0.7em;
+  border-bottom: 1px solid #e3e3e3;
+  background: #ffffff;
+  color: #000000;
+}
+#workskin .mail .mail-field b {
+  display: inline-block;
+  min-width: 4.2em;
+  color: #666666;
+  font-weight: bold;
+}
+#workskin .mail .mail-body p { margin: 0.6em 0; }
+#workskin .mail .mail-signature {
+  margin-top: 1.2em;
+  padding-top: 0.5em;
+  border-top: 1px solid #e3e3e3;
+  color: #666666;
+  font-size: 0.9em;
+}
+#workskin .mail .mail-attachment {
+  display: inline-block;
+  margin: 0.15em 0.2em 0.15em 0;
+  padding: 0.15em 0.5em;
+  border: 1px solid #cfcfcf;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #0b57d0;
+  text-decoration: underline;
+}
+#workskin .mail .mail-attachment::before { content: "\1F4CE"; margin-right: 0.3em; }
+#workskin .mail .mail-attachment.doc::before { content: "\1F5BA"; }
+#workskin .mail .mail-attachment.img::before { content: "\1F5BC"; }
+#workskin .mail .mail-btns {
+  display: block;
+  margin: 0;
+  padding: 0.4em 0.7em;
+  border-top: 1px solid #cfcfcf;
+  background: #f5f5f5;
+  color: #000000;
+}
+#workskin .mail .mail-btns span { display: inline-block; margin-right: 0.9em; }
+#workskin .mail .fake-link, #workskin .mail a:not(.tl) { color: #0b57d0; }
+#workskin .mail .mail-body {
+  display: block;
+  max-height: 480px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.5em 0.7em;
+  background: #ffffff;
+  color: #000000;
+}
+#workskin .mail.theme-dark .fake-link, #workskin .mail.theme-dark a:not(.tl) { color: #8ab4f8; }
+#workskin .mail.theme-dark { border-color: #3c4043; background: #202124; color: #e8eaed; }
+#workskin .mail.theme-dark .mail-header { background: #131314; color: #e8eaed; }
+#workskin .mail.theme-dark .mail-header span { color: #9aa0a6; }
+#workskin .mail.theme-dark .mail-field { background: #202124; color: #e8eaed; border-bottom-color: #3c4043; }
+#workskin .mail.theme-dark .mail-field b { color: #9aa0a6; }
+#workskin .mail.theme-dark .mail-body { background: #202124; color: #e8eaed; }
+#workskin .mail.theme-dark .mail-signature { border-top-color: #3c4043; color: #9aa0a6; }
+#workskin .mail.theme-dark .mail-attachment { background: #2a2b2e; border-color: #3c4043; color: #8ab4f8; }
+#workskin .mail.theme-dark .mail-btns { background: #2a2b2e; border-top-color: #3c4043; color: #e8eaed; }
+#workskin .mail .ic {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  text-indent: -100em;
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: -0.15em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+#workskin .mail .ic.ic-star { background-image: url(https://images.squidge.org/images/2026/11/15/star-black.png); }
+#workskin .mail .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-black.png); }
+#workskin .mail .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-black.png); }
+#workskin .mail .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-black.png); }
+#workskin .mail .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-black.png); }
+#workskin .mail .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }
+#workskin .mail.theme-dark .ic.ic-star { background-image: url(https://images.squidge.org/images/2026/11/15/star-white.png); }
+#workskin .mail.theme-dark .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-white.png); }
+#workskin .mail.theme-dark .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-white.png); }
+#workskin .mail.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
+#workskin .mail.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
+#workskin .mail.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
+/* ---- end of the copies ---- */
+
+/* ---- phone width by default. Outlook.com (ol12) can be full width (wide) or three-quarter ---- */
+#workskin .mob.mail.ol12.three-quarter { width: 75%; max-width: 100%; }
+
+/* ---------- Outlook.com 2012-15 (ol12): flat blue bar, white page, grey labels ---------- */
+#workskin .mob.mail.ol12 { border-color: #d0d0d0; font-family: "Segoe UI", Arial, sans-serif; }
+#workskin .mob.mail.ol12 .mail-header { background: #0072c6; font-weight: normal; font-size: 1.2em; }
+#workskin .mob.mail.ol12 .mail-header span { color: #ffffff; }
+#workskin .mob.mail.ol12 .mail-field { border-bottom: 0; }
+#workskin .mob.mail.ol12 .mail-field b { color: #666666; font-weight: normal; }
+#workskin .mob.mail.ol12 .mail-btns { border-top: 0; background: #f4f4f4; color: #333333; font-size: 0.9em; }
+
+/* ---------- the phone apps: a taller bar, small grey labels, the buttons spread along the bottom ---------- */
+#workskin .mob.mail.ol15 .mail-header,
+#workskin .mob.mail.ol18 .mail-header { padding: 0.6em 0.8em; font-weight: normal; font-size: 1.05em; }
+#workskin .mob.mail.ol15 .mail-field,
+#workskin .mob.mail.ol18 .mail-field { padding: 0.25em 0.8em; border-bottom: 0; font-size: 0.9em; }
+#workskin .mob.mail.ol15 .mail-field b,
+#workskin .mob.mail.ol18 .mail-field b { min-width: 0; margin-right: 0.3em; color: #777777; font-weight: normal; }
+#workskin .mob.mail.ol15 .mail-body,
+#workskin .mob.mail.ol18 .mail-body { padding: 0.5em 0.8em; border-top: 1px solid #e1e1e1; }
+#workskin .mob.mail.ol15 .mail-btns,
+#workskin .mob.mail.ol18 .mail-btns { display: flex; justify-content: space-around; padding: 0.6em 0.8em; border-top-color: #e1e1e1; background: #ffffff; }
+#workskin .mob.mail.ol15 .mail-btns span,
+#workskin .mob.mail.ol18 .mail-btns span { margin-right: 0; }
+
+/* ---------- Outlook phone app 2015-18 (ol15): white, centred title, blue buttons ---------- */
+#workskin .mob.mail.ol15 { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+#workskin .mob.mail.ol15 .mail-header { border-bottom: 1px solid #e1e1e1; background: #f8f8f8; color: #000000; text-align: center; }
+#workskin .mob.mail.ol15 .mail-header span { color: #0072c6; letter-spacing: 0; }
+#workskin .mob.mail.ol15 .mail-btns { color: #0072c6; }
+
+/* ---------- Outlook phone app 2018 on (ol18): blue bar, blue buttons. Dark with theme-dark ---------- */
+#workskin .mob.mail.ol18 { font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+#workskin .mob.mail.ol18 .mail-header { background: #0078d4; color: #ffffff; }
+#workskin .mob.mail.ol18 .mail-header span { color: #ffffff; letter-spacing: 0; }
+#workskin .mob.mail.ol18 .mail-btns { color: #0078d4; }
+#workskin .mob.mail.ol18.theme-dark { border-color: #333333; background: #1f1f1f; color: #f0f0f0; }
+#workskin .mob.mail.ol18.theme-dark .mail-header { background: #2b2b2b; }
+#workskin .mob.mail.ol18.theme-dark .mail-field,
+#workskin .mob.mail.ol18.theme-dark .mail-body { background: #1f1f1f; color: #f0f0f0; }
+#workskin .mob.mail.ol18.theme-dark .mail-field b { color: #9aa0a6; }
+#workskin .mob.mail.ol18.theme-dark .mail-body { border-top-color: #333333; }
+#workskin .mob.mail.ol18.theme-dark .mail-btns { border-top-color: #333333; background: #1f1f1f; color: #479ef5; }
+
+/* <<<<<<<<<< MODULE: Outlook (end) <<<<<<<<<< */
