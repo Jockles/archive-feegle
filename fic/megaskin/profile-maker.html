@@ -306,14 +306,20 @@ Tutorial([
         tb: '<div class="mob tb post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
           '<span class="who"><b><span class="handle ' + c + '"></span></b><span class="tb-detail">18m ago</span></span></p>' +
           '<div class="text"><p>and on Tumblr</p></div></div>',
-        gm: '<div class="mob gm ' + t + '"><div class="gm-msg"><table class="gm-head"><tbody><tr>' +
+        gm: '<div class="mob gm ' + t + '"><div class="gm-msg"><table><tbody><tr>' +
           '<td rowspan="2" class="gm-pfp-cell"><span class="gm-pfp"><span class="pfp ' + c + '"></span></span></td>' +
           '<td class="gm-from"><span class="name ' + c + '"></span> <span class="gm-address">&lt;<span class="email ' + c + '"></span>&gt;</span></td>' +
-          '<td class="gm-date">9:15 AM</td></tr><tr><td class="gm-to">to me &#9662;</td><td class="gm-tools">&#8617; &#8943;</td></tr></tbody></table>' +
+          '<td class="gm-date">9:15 AM</td></tr><tr><td class="gm-to">to me &#9662;</td><td class="gm-btns">&#8617; &#8943;</td></tr></tbody></table>' +
           '<div class="gm-body"><p>and this is me in Gmail</p></div></div></div>' +
           '<div class="mob mail ' + t + '"><p class="mail-header"><span>_ X</span><span class="hide"> - </span>Hello</p>' +
           '<p class="mail-field"><b>From:</b> <span class="email ' + c + '"></span></p><p class="mail-field"><b>Subject:</b> Hello</p>' +
-          '<div class="mail-body"><p>and in any other email</p></div></div>',
+          '<div class="mail-body"><p>and in any other email</p></div></div>' +
+          // one look from each of the Hotmail, Yahoo Mail and Outlook modules (Hotmail had no dark mode)
+          [['hm07', 'Hotmail', '', 'Inbox &#183; Contacts'], ['ym19', 'Yahoo Mail', t, '&#9734; &#8943;'], ['ol18', 'Outlook', t, '&#9734; &#8943;']].map(function (l) {
+            return '<div class="mob mail ' + l[0] + (l[2] ? ' ' + l[2] : '') + '"><p class="mail-header"><span>' + l[3] + '</span><span class="hide"> - </span>' + l[1] + '</p>' +
+              '<p class="mail-field"><b>From:</b> <span class="email ' + c + '"></span></p>' +
+              '<div class="mail-body"><p>and on ' + l[1] + '</p></div></div>';
+          }).join(''),
         // Discord shows the username (the handle), or the name if there isn't one
         dc: '<div class="mob dc ' + t + '"><div class="mob-body"><div class="row"><p class="avatar"><span class="pfp ' + c + '"></span></p>' +
           '<p class="who ' + c + '"><span class="' + (/\.handle\./.test(r.css) ? "handle " : "name ") + c + '"></span>' + (/\.dc-tag\./.test(r.css) ? '<span class="dc-tag ' + c + '"></span>' : "") + '<span class="hide"> (</span><span class="time">Today at 9:15 AM</span><span class="hide">):</span></p>' +

@@ -2,7 +2,295 @@
 
 <!-- contents -->
 
-<p>There are two kinds of email in this chapter: Gmail, and a plain email window that doesn't look like any particular brand. Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
+<p>There are five kinds of email in this chapter: a plain email window that doesn't look like any particular brand, then Gmail, Hotmail, Yahoo Mail and Outlook. Each one is its own module, so you only need the ones you use. Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
+
+<h3>Plain Emails</h3>
+
+<p>For an email that doesn't look like any particular brand, like a work account, a school inbox, or just a plain email program, there's a simple email window. Hotmail, Yahoo Mail and Outlook are built on it too, further down. It has a dark title bar, the From, To and Subject lines, the message, and a Reply, Forward and Delete bar at the bottom. It's a good one to use if you don't want it to look like any particular brand. Here's one with everything in it: Yuna's reply to Shane, with attachments, and the emails before it quoted above her answer:</p>
+
+<h4>A Basic Email</h4>
+
+<div class="mob mail">
+  <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Charity gala - forms to sign</p>
+  <p class="mail-field"><b>From:</b> <span class="email pfp-yuna acc-work"><span class="hide">Yuna@HollanderHockey.com</span></span></p>
+  <p class="mail-field"><b>Subject:</b> Re: Charity gala - forms to sign</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">gala-forms.doc (9 KB)</span> <span class="mail-attachment img">headshot.gif (70 KB)</span> <span class="mail-attachment">last-year.zip (5 MB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>23-01, 10:02, Yuna Hollander wrote:</p>
+      <p>Shane, the gala forms are coming tomorrow. Sign all of them.</p>
+    </div>
+    <div class="quote">
+      <p>24-01, 18:02, Shane Hollander wrote:</p>
+      <p>Do I really have to sign them all again? I signed them last year.</p>
+      <p class="mail-field"><b>Attached:</b> <span class="mail-attachment img">signed-last-year.jpg (64 KB)</span></p>
+    </div>
+    <p>Hi Shane,</p>
+    <p>Yes. Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.</p>
+    <p class="mail-signature">Yuna Hollander<br>Hollander Hockey Management</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Forward</span><span class="hide"> - </span><span>Delete</span></p>
+</div>
+
+<details>
+<summary>The full HTML for this email</summary>
+
+<pre><code>&lt;div class="mob mail"&gt;
+  &lt;p class="mail-header"&gt;&lt;span&gt;_ X&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;Charity gala - forms to sign&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;From:&lt;/b&gt; &lt;span class="email pfp-yuna acc-work"&gt;&lt;span class="hide"&gt;Yuna@HollanderHockey.com&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Re: Charity gala - forms to sign&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; shane@example.com&lt;br&gt;&lt;b&gt;Cc:&lt;/b&gt; ilya@example.com&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;Attached:&lt;/b&gt; &lt;span class="mail-attachment doc"&gt;gala-forms.doc (9 KB)&lt;/span&gt; &lt;span class="mail-attachment img"&gt;headshot.gif (70 KB)&lt;/span&gt; &lt;span class="mail-attachment"&gt;last-year.zip (5 MB)&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="mail-body"&gt;
+    &lt;div class="quote"&gt;
+      &lt;p&gt;23-01, 10:02, Yuna Hollander wrote:&lt;/p&gt;
+      &lt;p&gt;Shane, the gala forms are coming tomorrow. Sign all of them.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="quote"&gt;
+      &lt;p&gt;24-01, 18:02, Shane Hollander wrote:&lt;/p&gt;
+      &lt;p&gt;Do I really have to sign them all again? I signed them last year.&lt;/p&gt;
+      &lt;p class="mail-field"&gt;&lt;b&gt;Attached:&lt;/b&gt; &lt;span class="mail-attachment img"&gt;signed-last-year.jpg (64 KB)&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Hi Shane,&lt;/p&gt;
+    &lt;p&gt;Yes. Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.&lt;/p&gt;
+    &lt;p class="mail-signature"&gt;Yuna Hollander&lt;br&gt;Hollander Hockey Management&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="mail-btns"&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Forward&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Delete&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>The Container</h4>
+
+<p>The window is a container with the module class <code>mail</code>. The title bar, the header lines, the body and the button bar all go inside it:</p>
+
+<pre><code>&lt;div class="mob mail"&gt;[title bar, header lines, body and button bar go here]&lt;/div&gt;</code></pre>
+
+<h5>Header</h5>
+
+<p>The dark title bar is a paragraph with <code>mail-header</code>. The little minimise and close marks go in a span <em>first</em>, so they sit on the right, and then the title:</p>
+
+<div class="mob mail">
+  <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Charity gala - forms to sign</p>
+</div>
+
+<pre><code>&lt;p class="mail-header"&gt;&lt;span&gt;_ X&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;Charity gala - forms to sign&lt;/p&gt;</code></pre>
+
+<p>You can change the title to anything, like the subject line. If it's too long for the window, it gets cut off rather than wrapping onto a second line.</p>
+
+<h5>Footer</h5>
+
+<p>To finish off the window, add the bar of buttons with <code>mail-btns</code>. Each button is a span:</p>
+
+<div class="mob mail">
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Forward</span><span class="hide"> - </span><span>Delete</span></p>
+</div>
+
+<pre><code>&lt;p class="mail-btns"&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Forward&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Delete&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>The Email</h4>
+
+<h5>Header Lines</h5>
+
+<p>For the From, To, Cc and Subject lines, use a paragraph for each one with <code>mail-field</code>, and put the label in <code>&lt;b&gt;</code> so all the labels line up:</p>
+
+<div class="mob mail">
+  <p class="mail-field"><b>From:</b> yuna@example.com</p>
+  <p class="mail-field"><b>Subject:</b> Charity gala - forms to sign</p>
+</div>
+
+<pre><code>&lt;p class="mail-field"&gt;&lt;b&gt;From:&lt;/b&gt; yuna@example.com&lt;/p&gt;
+&lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Charity gala - forms to sign&lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: To and Cc in the same box</summary>
+
+<p>To put To and Cc in the same box, separate them with a line break:</p>
+
+<div class="mob mail">
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+</div>
+
+<pre><code>&lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; shane@example.com&lt;br&gt;&lt;b&gt;Cc:&lt;/b&gt; ilya@example.com&lt;/p&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: an address from a profile</summary>
+
+<p>The From address here is Yuna's work email, which is a second account in her profile (<code>acc-work</code>), with the address typed inside in a <code>hide</code> span for readers with the workskin off:</p>
+
+<div class="mob mail">
+  <p class="mail-field"><b>From:</b> <span class="email pfp-yuna acc-work"><span class="hide">Yuna@HollanderHockey.com</span></span></p>
+  <p class="mail-field"><b>Subject:</b> Charity gala - forms to sign</p>
+</div>
+
+<pre><code>&lt;p class="mail-field"&gt;&lt;b&gt;From:&lt;/b&gt; &lt;span class="email pfp-yuna acc-work"&gt;&lt;span class="hide"&gt;Yuna@HollanderHockey.com&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Charity gala - forms to sign&lt;/p&gt;</code></pre>
+
+</details>
+
+<h5>Attachments</h5>
+
+<p>Attachments go in a header line, as spans with <code>mail-attachment</code>. Add <code>doc</code> for a document icon or <code>img</code> for a picture icon - with neither, you get a paperclip:</p>
+
+<div class="mob mail">
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">gala-forms.doc (9 KB)</span> <span class="mail-attachment img">headshot.gif (70 KB)</span> <span class="mail-attachment">last-year.zip (5 MB)</span></p>
+</div>
+
+<pre><code>&lt;p class="mail-field"&gt;&lt;b&gt;Attached:&lt;/b&gt; &lt;span class="mail-attachment doc"&gt;gala-forms.doc (9 KB)&lt;/span&gt; &lt;span class="mail-attachment img"&gt;headshot.gif (70 KB)&lt;/span&gt; &lt;span class="mail-attachment"&gt;last-year.zip (5 MB)&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h5>The Message</h5>
+
+<p>The message itself is your paragraphs inside a <code>div</code> with <code>mail-body</code>:</p>
+
+<div class="mob mail">
+  <div class="mail-body">
+    <p>Hi Shane,</p>
+    <p>Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.</p>
+    <p class="mail-signature">Yuna Hollander<br>Hollander Hockey Management</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mail-body"&gt;
+  &lt;p&gt;Hi Shane,&lt;/p&gt;
+  &lt;p&gt;Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.&lt;/p&gt;
+  &lt;p class="mail-signature"&gt;Yuna Hollander&lt;br&gt;Hollander Hockey Management&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>If the email is really long, the body stops growing and scrolls, so the window stays about the height of a phone.</p>
+
+<h5>Signature</h5>
+
+<p>For a signature under the message, use <code>mail-signature</code> as the last paragraph in the body. It's smaller and grey, with a thin line above it:</p>
+
+<div class="mob mail">
+  <div class="mail-body">
+    <p class="mail-signature">Yuna Hollander<br>Hollander Hockey Management</p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="mail-signature"&gt;Yuna Hollander&lt;br&gt;Hollander Hockey Management&lt;/p&gt;</code></pre>
+
+<h5>Replying to an Email</h5>
+
+<p>When an email is a reply, the email it's replying to is quoted in the body, above the reply's own words. Put it in a <code>quote</code> div at the start of the <code>mail-body</code>, with a "wrote:" line as its first paragraph:</p>
+
+<div class="mob mail">
+  <div class="mail-body">
+    <div class="quote">
+      <p>24-01, 18:02, Shane Hollander wrote:</p>
+      <p>Do I really have to sign them all again? I signed them last year.</p>
+      <p class="mail-field"><b>Attached:</b> <span class="mail-attachment img">signed-last-year.jpg (64 KB)</span></p>
+    </div>
+    <p>Hi Shane,</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="quote"&gt;
+  &lt;p&gt;24-01, 18:02, Shane Hollander wrote:&lt;/p&gt;
+  &lt;p&gt;Do I really have to sign them all again? I signed them last year.&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;Attached:&lt;/b&gt; &lt;span class="mail-attachment img"&gt;signed-last-year.jpg (64 KB)&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>If the earlier email had attachments, its Attached line goes at the bottom of its own text, as the last paragraph inside its <code>quote</code>. It's built the same as the Attached line at the top, and sits plain inside the quote, with no line or box of its own.</p>
+
+<p>It's the same <code>quote</code> as a replied-to message in iMessage, WhatsApp and Twitter DMs. Every look in this chapter shows it the way its own app did: a grey bar down the side, or a line across the top.</p>
+
+<h5>Email Threads</h5>
+
+<p>A thread is a reply with more than one email quoted, like the top example. The From, To and Subject lines are the newest email's. In the body, the earlier emails go first, oldest at the top, each in its own <code>quote</code> div. Put them side by side, never one inside another. Each quoted email keeps its own attachments at the bottom of its quote, like Shane's photo in the top example. Then the newest email's own words and signature go underneath:</p>
+
+<pre><code>&lt;div class="mail-body"&gt;
+  &lt;div class="quote"&gt;
+    &lt;p&gt;23-01, 10:02, Yuna Hollander wrote:&lt;/p&gt;
+    &lt;p&gt;Shane, the gala forms are coming tomorrow. Sign all of them.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="quote"&gt;
+    &lt;p&gt;24-01, 18:02, Shane Hollander wrote:&lt;/p&gt;
+    &lt;p&gt;Do I really have to sign them all again? I signed them last year.&lt;/p&gt;
+    &lt;p class="mail-field"&gt;&lt;b&gt;Attached:&lt;/b&gt; &lt;span class="mail-attachment img"&gt;signed-last-year.jpg (64 KB)&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p&gt;Hi Shane,&lt;/p&gt;
+  [the rest of Yuna's reply]
+&lt;/div&gt;</code></pre>
+
+<p>For a single reply, quote just the one email.</p>
+
+<h3>Long Emails</h3>
+
+<p>Every email scrolls once it gets long, in every look, the same as the chats. Here's a really long one, so you can see the scroll bar:</p>
+
+<div class="mob mail">
+  <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Terms and conditions</p>
+  <p class="mail-field"><b>From:</b> noreply@example.com</p>
+  <p class="mail-field"><b>Subject:</b> Terms and conditions</p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>02-03, 11:40, Shane Hollander wrote:</p>
+      <p>Nam quis nulla. Integer malesuada. In in enim a arcu imperdiet malesuada. Sed vel lectus. Donec odio urna, tempus molestie, porttitor ut, iaculis quis, sem. Phasellus rhoncus. Aenean id metus id velit ullamcorper pulvinar. Vestibulum fermentum tortor id mi. Pellentesque ipsum. Nulla non arcu lacinia neque faucibus fringilla.</p>
+      <p>Curabitur sagittis hendrerit ante. Aliquam erat volutpat. Vivamus ac leo pretium faucibus. Fusce consectetuer risus a nunc. Aliquam ornare wisi eu metus. Integer pellentesque quam vel velit. Duis pulvinar. Morbi gravida libero nec velit. Morbi scelerisque luctus velit. Etiam dui sem, fermentum vitae, sagittis id, malesuada in, quam.</p>
+    </div>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus metus tortor, ultricies molestie mattis vel, sollicitudin et dui. Morbi pellentesque ipsum est, vel venenatis nisi ultrices nec. Praesent tincidunt metus purus, et ultricies magna vulputate tristique. Proin vel dolor semper metus molestie eleifend vel quis leo. Aliquam at ornare nisl. Duis egestas viverra eros, quis euismod libero varius vitae. Donec laoreet vulputate sapien at molestie. Phasellus congue commodo arcu a pulvinar. Fusce tincidunt sem ac nisl semper dignissim. Integer pulvinar tristique consequat. Mauris in mauris pretium, aliquet leo ac, pulvinar leo.</p>
+    <p>Maecenas tempor, augue eget porta imperdiet, mi massa facilisis augue, sed consequat mauris nunc eu nibh. Mauris id lorem bibendum, euismod turpis nec, vulputate odio. Curabitur nec tellus sit amet nisl vehicula pellentesque sit amet id elit. Duis massa quam, fringilla eget nunc quis, cursus efficitur ligula. Duis convallis, nulla at vestibulum lobortis, orci justo suscipit mauris, at auctor purus metus vitae risus. Donec fringilla pellentesque nisl sed auctor. Nunc sit amet magna risus. Etiam eleifend nisi erat, in venenatis odio cursus ac. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p>
+    <p>Mauris auctor justo vel tortor interdum fermentum et ac lacus. Etiam tempus diam malesuada sapien venenatis, sit amet viverra justo porttitor. Donec posuere eleifend ipsum et efficitur. Nullam vel elementum dolor. Quisque ac nisl ullamcorper, hendrerit ligula quis, iaculis risus. Praesent fringilla lacinia ante, nec tristique ipsum interdum non. Phasellus blandit eu quam vel rhoncus.</p>
+    <p>Ut rutrum nisi id erat faucibus, sed interdum nunc tempor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nunc commodo interdum sapien id ultricies. Duis mi erat, posuere sit amet ultricies sit amet, vehicula id dolor. Cras ut nibh vitae sem hendrerit egestas a at quam. Nullam pretium mattis odio, at pretium orci commodo sit amet. Nunc tempus, erat a convallis porttitor, nisi velit malesuada eros, eget tempor est sem et purus. Duis at scelerisque eros. Morbi malesuada ex vitae nisl feugiat, et egestas mauris tristique. Duis arcu ipsum, suscipit ac mi a, aliquet tempus magna. Phasellus in commodo nulla. Vivamus bibendum risus semper commodo consequat. Suspendisse aliquet sit amet diam et sollicitudin. Nunc ultricies vulputate mi eget ullamcorper.</p>
+    <p>Suspendisse suscipit malesuada sodales. Vestibulum eros mi, sodales vitae nulla eleifend, imperdiet mattis magna. Nulla facilisis sodales ex, sit amet dapibus urna aliquam et. Quisque vehicula pretium sem in laoreet. Morbi vitae sem eros. Cras quis mauris viverra, commodo massa sed, feugiat dolor. Maecenas in molestie arcu. Pellentesque malesuada felis nec dui rutrum, non finibus lacus ornare. Vivamus et lacus sed felis mollis tincidunt.</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Forward</span><span class="hide"> - </span><span>Delete</span></p>
+</div>
+
+<pre><code>&lt;div class="mob mail"&gt;
+  &lt;p class="mail-header"&gt;&lt;span&gt;_ X&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;Terms and conditions&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;From:&lt;/b&gt; noreply@example.com&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Terms and conditions&lt;/p&gt;
+  &lt;div class="mail-body"&gt;
+    &lt;div class="quote"&gt;
+      &lt;p&gt;02-03, 11:40, Shane Hollander wrote:&lt;/p&gt;
+      &lt;p&gt;Nam quis nulla. Integer malesuada. In in enim a arcu imperdiet malesuada. Sed vel lectus. Donec odio urna, tempus molestie, porttitor ut, iaculis quis, sem. Phasellus rhoncus. Aenean id metus id velit ullamcorper pulvinar. Vestibulum fermentum tortor id mi. Pellentesque ipsum. Nulla non arcu lacinia neque faucibus fringilla.&lt;/p&gt;
+      &lt;p&gt;Curabitur sagittis hendrerit ante. Aliquam erat volutpat. Vivamus ac leo pretium faucibus. Fusce consectetuer risus a nunc. Aliquam ornare wisi eu metus. Integer pellentesque quam vel velit. Duis pulvinar. Morbi gravida libero nec velit. Morbi scelerisque luctus velit. Etiam dui sem, fermentum vitae, sagittis id, malesuada in, quam.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus metus tortor, ultricies molestie mattis vel, sollicitudin et dui. Morbi pellentesque ipsum est, vel venenatis nisi ultrices nec. Praesent tincidunt metus purus, et ultricies magna vulputate tristique. Proin vel dolor semper metus molestie eleifend vel quis leo. Aliquam at ornare nisl. Duis egestas viverra eros, quis euismod libero varius vitae. Donec laoreet vulputate sapien at molestie. Phasellus congue commodo arcu a pulvinar. Fusce tincidunt sem ac nisl semper dignissim. Integer pulvinar tristique consequat. Mauris in mauris pretium, aliquet leo ac, pulvinar leo.&lt;/p&gt;
+    &lt;p&gt;Maecenas tempor, augue eget porta imperdiet, mi massa facilisis augue, sed consequat mauris nunc eu nibh. Mauris id lorem bibendum, euismod turpis nec, vulputate odio. Curabitur nec tellus sit amet nisl vehicula pellentesque sit amet id elit. Duis massa quam, fringilla eget nunc quis, cursus efficitur ligula. Duis convallis, nulla at vestibulum lobortis, orci justo suscipit mauris, at auctor purus metus vitae risus. Donec fringilla pellentesque nisl sed auctor. Nunc sit amet magna risus. Etiam eleifend nisi erat, in venenatis odio cursus ac. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.&lt;/p&gt;
+    &lt;p&gt;Mauris auctor justo vel tortor interdum fermentum et ac lacus. Etiam tempus diam malesuada sapien venenatis, sit amet viverra justo porttitor. Donec posuere eleifend ipsum et efficitur. Nullam vel elementum dolor. Quisque ac nisl ullamcorper, hendrerit ligula quis, iaculis risus. Praesent fringilla lacinia ante, nec tristique ipsum interdum non. Phasellus blandit eu quam vel rhoncus.&lt;/p&gt;
+    &lt;p&gt;Ut rutrum nisi id erat faucibus, sed interdum nunc tempor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nunc commodo interdum sapien id ultricies. Duis mi erat, posuere sit amet ultricies sit amet, vehicula id dolor. Cras ut nibh vitae sem hendrerit egestas a at quam. Nullam pretium mattis odio, at pretium orci commodo sit amet. Nunc tempus, erat a convallis porttitor, nisi velit malesuada eros, eget tempor est sem et purus. Duis at scelerisque eros. Morbi malesuada ex vitae nisl feugiat, et egestas mauris tristique. Duis arcu ipsum, suscipit ac mi a, aliquet tempus magna. Phasellus in commodo nulla. Vivamus bibendum risus semper commodo consequat. Suspendisse aliquet sit amet diam et sollicitudin. Nunc ultricies vulputate mi eget ullamcorper.&lt;/p&gt;
+    &lt;p&gt;Suspendisse suscipit malesuada sodales. Vestibulum eros mi, sodales vitae nulla eleifend, imperdiet mattis magna. Nulla facilisis sodales ex, sit amet dapibus urna aliquam et. Quisque vehicula pretium sem in laoreet. Morbi vitae sem eros. Cras quis mauris viverra, commodo massa sed, feugiat dolor. Maecenas in molestie arcu. Pellentesque malesuada felis nec dui rutrum, non finibus lacus ornare. Vivamus et lacus sed felis mollis tincidunt.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="mail-btns"&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Forward&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Delete&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Shane's earlier email is quoted above the message, the same as in the basic email above, and the quoted reply chain scrolls with the rest of the message. You don't need to add anything for it. In the plain email and in Hotmail, Yahoo Mail and Outlook, only the message scrolls, so the title bar, the header lines and the buttons stay where they are. A Gmail thread scrolls as a whole.</p>
+
+<details>
+<summary>Options: switching scrolling off</summary>
+
+<p>To switch scrolling off for one email, so it grows as tall as it needs to, add <code>no-scroll</code> to the container:</p>
+
+<pre><code>&lt;div class="mob mail no-scroll"&gt;[a very long email goes here]&lt;/div&gt;</code></pre>
+
+<p>It works on every kind of email in this chapter. There's more on this in <a href="core.html#heading">Scrolling Long Chats</a>, in the Core chapter.</p>
+
+</details>
+
+<h3>Window Size</h3>
+
+<p>Every email is the width of a phone. If your fic is read full width and you want an email that looks like it's open on a computer, add <code>window</code> to the container. It makes the email three quarters of the width of the page, so it's wider than a phone but still narrower than your writing round it, like a browser window:</p>
+
+<div class="mob mail window">
+  <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Sunday dinner</p>
+  <p class="mail-field"><b>From:</b> yuna@example.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <div class="mail-body">
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Forward</span><span class="hide"> - </span><span>Delete</span></p>
+</div>
+
+<pre><code>&lt;div class="mob mail window"&gt;</code></pre>
+
+<p>It works on every email in this chapter: the plain email, Gmail (<code>mob gm window</code>), and every Hotmail, Yahoo Mail and Outlook look. On a phone, it's never wider than the screen. For an email that fills the whole page instead, use <code>wide</code> (see <a href="core.html#heading">Phone Width or Full Width</a>).</p>
 
 <h3>Gmail Emails</h3>
 
@@ -98,6 +386,7 @@
     <div class="gm-body">
       <p>Please do not bring a cake.</p>
       <p>We'll see you at 6. I'm bringing the <b>salad</b>.</p>
+      <p class="mail-field"><span class="mail-attachment img">salad.jpg</span> <span class="mail-attachment doc">recipe.doc</span></p>
     </div>
   </div>
   <div class="gm-footer">
@@ -202,6 +491,7 @@
     &lt;div class="gm-body"&gt;
       &lt;p&gt;Please do not bring a cake.&lt;/p&gt;
       &lt;p&gt;We'll see you at 6. I'm bringing the &lt;b&gt;salad&lt;/b&gt;.&lt;/p&gt;
+      &lt;p class="mail-field"&gt;&lt;span class="mail-attachment img"&gt;salad.jpg&lt;/span&gt; &lt;span class="mail-attachment doc"&gt;recipe.doc&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;div class="gm-footer"&gt;
@@ -410,6 +700,7 @@
     <div class="gm-body">
       <p>Please do not bring a cake.</p>
       <p>We'll see you at 6. I'm bringing the <b>salad</b>.</p>
+      <p class="mail-field"><span class="mail-attachment img">salad.jpg</span> <span class="mail-attachment doc">recipe.doc</span></p>
     </div>
   </div>
 </div>
@@ -436,8 +727,11 @@
   &lt;div class="gm-body"&gt;
     &lt;p&gt;Please do not bring a cake.&lt;/p&gt;
     &lt;p&gt;We'll see you at 6. I'm bringing the &lt;b&gt;salad&lt;/b&gt;.&lt;/p&gt;
+    &lt;p class="mail-field"&gt;&lt;span class="mail-attachment img"&gt;salad.jpg&lt;/span&gt; &lt;span class="mail-attachment doc"&gt;recipe.doc&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+
+<p>Shane's email has attachments, so they go in a <code>mail-field</code> paragraph after the message, one <code>mail-attachment</code> span each. Add <code>doc</code> for a document or <code>img</code> for a picture, or neither for a paperclip, the same as a plain email but with no "Attached:" label. Gmail shows them as cards.</p>
 
 <h4>Characters</h4>
 
@@ -625,7 +919,7 @@
 <ul>
   <li>The name and address are typed, so they show whether the workskin is on or off, with no hidden copy needed.</li>
   <li>A wide picture needs <code>class=&quot;landscape&quot;</code> on the picture tag, like Mar's, or it won't fill its circle.</li>
-  <li>The generic email has no pictures, so there the name and address are just typed into the header lines.</li>
+  <li>The plain email has no pictures, so there the name and address are just typed into the header lines.</li>
 </ul>
 
 </details>
@@ -680,153 +974,559 @@
   &lt;/tbody&gt;
 &lt;/table&gt;</code></pre>
 
-<h3>Generic Emails</h3>
+<h3>Hotmail Emails</h3>
 
-<p>For emails that aren't from Gmail - a work account, a school inbox, or just a plain email program - there's a simple email window. It has a dark title bar, the From, To and Subject lines, the message, and a Reply, Forward and Delete bar at the bottom. It's a good one to use if you don't want it to look like any particular brand. Here's one with everything in it:</p>
+<p>Hotmail from its first years to 2012, before it turned into Outlook. It's the plain email with a look added beside <code>mob mail</code>, so it's built exactly the same way (see <a href="email.html#heading">Plain Emails</a>), and everything there works here too. It needs the plain email module too, as it's built on top of it.</p>
 
-<h4>A Work Email</h4>
+<h4>A Hotmail Email</h4>
 
-<div class="mob mail">
-  <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Charity gala - forms to sign</p>
-  <p class="mail-field"><b>From:</b> <span class="email pfp-yuna acc-work"><span class="hide">Yuna@HollanderHockey.com</span></span></p>
-  <p class="mail-field"><b>Subject:</b> Charity gala - forms to sign</p>
+<p>Here's Yuna's reply to Shane, with the emails before it quoted, in Windows Live Hotmail, from around 2009:</p>
+
+<div class="mob mail hm07">
+  <p class="mail-header"><span>Inbox &#183; Contacts &#183; Calendar</span><span class="hide"> - </span>Windows Live Hotmail</p>
+  <p class="mail-field"><b>From:</b> yuna.hollander@hotmail.com</p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
   <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
-  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">gala-forms.doc (9 KB)</span> <span class="mail-attachment img">headshot.gif (70 KB)</span> <span class="mail-attachment">last-year.zip (5 MB)</span></p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
   <div class="mail-body">
-    <p>Hi Shane,</p>
-    <p>Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.</p>
-    <p class="mail-signature">Yuna Hollander<br>Hollander Hockey Management</p>
+    <div class="quote">
+      <p>23-01, 08:00, Yuna Hollander wrote:</p>
+      <p>Dinner on Sunday at six.</p>
+    </div>
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
   </div>
-  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Forward</span><span class="hide"> - </span><span>Delete</span></p>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
 </div>
 
 <details>
 <summary>The full HTML for this email</summary>
 
-<pre><code>&lt;div class="mob mail"&gt;
-  &lt;p class="mail-header"&gt;&lt;span&gt;_ X&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;Charity gala - forms to sign&lt;/p&gt;
-  &lt;p class="mail-field"&gt;&lt;b&gt;From:&lt;/b&gt; &lt;span class="email pfp-yuna acc-work"&gt;&lt;span class="hide"&gt;Yuna@HollanderHockey.com&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
-  &lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Charity gala - forms to sign&lt;/p&gt;
+<pre><code>&lt;div class="mob mail hm07"&gt;
+  &lt;p class="mail-header"&gt;&lt;span&gt;Inbox &amp;#183; Contacts &amp;#183; Calendar&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;Windows Live Hotmail&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;From:&lt;/b&gt; yuna.hollander@hotmail.com&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Re: Sunday dinner&lt;/p&gt;
   &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; shane@example.com&lt;br&gt;&lt;b&gt;Cc:&lt;/b&gt; ilya@example.com&lt;/p&gt;
-  &lt;p class="mail-field"&gt;&lt;b&gt;Attached:&lt;/b&gt; &lt;span class="mail-attachment doc"&gt;gala-forms.doc (9 KB)&lt;/span&gt; &lt;span class="mail-attachment img"&gt;headshot.gif (70 KB)&lt;/span&gt; &lt;span class="mail-attachment"&gt;last-year.zip (5 MB)&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;Attached:&lt;/b&gt; &lt;span class="mail-attachment doc"&gt;seating-plan.doc (9 KB)&lt;/span&gt; &lt;span class="mail-attachment img"&gt;mustard.jpg (70 KB)&lt;/span&gt;&lt;/p&gt;
   &lt;div class="mail-body"&gt;
-    &lt;p&gt;Hi Shane,&lt;/p&gt;
-    &lt;p&gt;Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.&lt;/p&gt;
-    &lt;p class="mail-signature"&gt;Yuna Hollander&lt;br&gt;Hollander Hockey Management&lt;/p&gt;
+    &lt;div class="quote"&gt;
+      &lt;p&gt;23-01, 08:00, Yuna Hollander wrote:&lt;/p&gt;
+      &lt;p&gt;Dinner on Sunday at six.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="quote"&gt;
+      &lt;p&gt;24-01, 20:15, Shane Hollander wrote:&lt;/p&gt;
+      &lt;p&gt;Are we still on for Sunday? Ilya wants to know if he should bring anything.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Bring Ilya. And dessert, not chips.&lt;/p&gt;
+    &lt;p&gt;Your father has already bought the good mustard so don't argue.&lt;/p&gt;
+    &lt;p class="mail-signature"&gt;Mom&lt;/p&gt;
   &lt;/div&gt;
-  &lt;p class="mail-btns"&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Forward&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Delete&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="mail-btns"&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Reply all&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Forward&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 </details>
 
-<h4>The Container</h4>
+<p>The thread, the attachments and the email being replied to are all built the same as in a plain email (see <a href="email.html#heading">Email Threads</a>, <a href="email.html#heading">Attachments</a> and <a href="email.html#heading">Replying to an Email</a>). Each look shows them its own way.</p>
 
-<p>The window is a container with the module class <code>mail</code>. The title bar, the header lines, the body and the button bar all go inside it:</p>
+<h4>Hotmail Looks</h4>
 
-<pre><code>&lt;div class="mob mail"&gt;[title bar, header lines, body and button bar go here]&lt;/div&gt;</code></pre>
+<p>To change the look, change the class beside <code>mob mail</code>:</p>
 
-<h5>Header</h5>
+<pre><code>&lt;div class="mob mail hm07"&gt;</code></pre>
 
-<p>The dark title bar is a paragraph with <code>mail-header</code>. The little minimise and close marks go in a span <em>first</em>, so they sit on the right, and then the title:</p>
+<p>Here's the same email in each one:</p>
 
-<div class="mob mail">
-  <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Charity gala - forms to sign</p>
-</div>
+<p><code>hm97</code> is Hotmail from 1996 to 2000: a pale yellow page, a navy title bar, and round blue buttons.</p>
 
-<pre><code>&lt;p class="mail-header"&gt;&lt;span&gt;_ X&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;Charity gala - forms to sign&lt;/p&gt;</code></pre>
-
-<p>You can change the title to anything, like the subject line. If it's too long for the window, it gets cut off rather than wrapping onto a second line.</p>
-
-<h5>Footer</h5>
-
-<p>To finish off the window, add the bar of buttons with <code>mail-btns</code>. Each button is a span:</p>
-
-<div class="mob mail">
-  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Forward</span><span class="hide"> - </span><span>Delete</span></p>
-</div>
-
-<pre><code>&lt;p class="mail-btns"&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Forward&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Delete&lt;/span&gt;&lt;/p&gt;</code></pre>
-
-<h4>The Email</h4>
-
-<h5>Header Lines</h5>
-
-<p>For the From, To, Cc and Subject lines, use a paragraph for each one with <code>mail-field</code>, and put the label in <code>&lt;b&gt;</code> so all the labels line up:</p>
-
-<div class="mob mail">
-  <p class="mail-field"><b>From:</b> yuna@example.com</p>
-  <p class="mail-field"><b>Subject:</b> Charity gala - forms to sign</p>
-</div>
-
-<pre><code>&lt;p class="mail-field"&gt;&lt;b&gt;From:&lt;/b&gt; yuna@example.com&lt;/p&gt;
-&lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Charity gala - forms to sign&lt;/p&gt;</code></pre>
-
-<details>
-<summary>Options: To and Cc in the same box</summary>
-
-<p>To put To and Cc in the same box, separate them with a line break:</p>
-
-<div class="mob mail">
+<div class="mob mail hm97">
+  <p class="mail-header"><span>Inbox &#183; Compose &#183; Addresses</span><span class="hide"> - </span>Hotmail</p>
+  <p class="mail-field"><b>From:</b> yuna.hollander@hotmail.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
   <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
 </div>
 
-<pre><code>&lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; shane@example.com&lt;br&gt;&lt;b&gt;Cc:&lt;/b&gt; ilya@example.com&lt;/p&gt;</code></pre>
+<p><code>hm01</code> is MSN Hotmail from 2001 to 2007: white, with the blue Hotmail tab along the top.</p>
+
+<div class="mob mail hm01">
+  <p class="mail-header"><span>Hotmail</span><span class="hide"> - </span>msn Hotmail</p>
+  <p class="mail-field"><b>From:</b> yuna.hollander@hotmail.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<p><code>hm07</code> is Windows Live Hotmail from 2007 to 2012: a pale blue bar, and plain blue buttons.</p>
+
+<div class="mob mail hm07">
+  <p class="mail-header"><span>Inbox &#183; Contacts &#183; Calendar</span><span class="hide"> - </span>Windows Live Hotmail</p>
+  <p class="mail-field"><b>From:</b> yuna.hollander@hotmail.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<details>
+<summary>Options: what each look had in its title bar</summary>
+
+<p>The title and the span on the right are whatever you type. These are the ones above, if you want to match the real thing:</p>
+
+<ul>
+<li><code>hm97</code>: Hotmail, with Inbox &#183; Compose &#183; Addresses on the right</li>
+<li><code>hm01</code>: msn Hotmail, with Hotmail on the right</li>
+<li><code>hm07</code>: Windows Live Hotmail, with Inbox &#183; Contacts &#183; Calendar on the right</li>
+</ul>
+
+</details>
+
+<h3>Yahoo Mail Emails</h3>
+
+<p>Yahoo Mail, from the website in 1997 to the app now. It's the plain email with a look added beside <code>mob mail</code>, so it's built exactly the same way (see <a href="email.html#heading">Plain Emails</a>), and everything there works here too. It needs the plain email module too, as it's built on top of it.</p>
+
+<h4>A Yahoo Mail Email</h4>
+
+<p>Here's Yuna's reply to Shane, with the emails before it quoted, in the Yahoo Mail app from 2019 on:</p>
+
+<div class="mob mail ym19">
+  <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
+  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>23-01, 08:00, Yuna Hollander wrote:</p>
+      <p>Dinner on Sunday at six.</p>
+    </div>
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<details>
+<summary>The full HTML for this email</summary>
+
+<pre><code>&lt;div class="mob mail ym19"&gt;
+  &lt;p class="mail-header"&gt;&lt;span&gt;&amp;#9734; &amp;#8943;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;Inbox&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;From:&lt;/b&gt; yunahollander@yahoo.com&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Re: Sunday dinner&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; shane@example.com&lt;br&gt;&lt;b&gt;Cc:&lt;/b&gt; ilya@example.com&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;Attached:&lt;/b&gt; &lt;span class="mail-attachment doc"&gt;seating-plan.doc (9 KB)&lt;/span&gt; &lt;span class="mail-attachment img"&gt;mustard.jpg (70 KB)&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="mail-body"&gt;
+    &lt;div class="quote"&gt;
+      &lt;p&gt;23-01, 08:00, Yuna Hollander wrote:&lt;/p&gt;
+      &lt;p&gt;Dinner on Sunday at six.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="quote"&gt;
+      &lt;p&gt;24-01, 20:15, Shane Hollander wrote:&lt;/p&gt;
+      &lt;p&gt;Are we still on for Sunday? Ilya wants to know if he should bring anything.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Bring Ilya. And dessert, not chips.&lt;/p&gt;
+    &lt;p&gt;Your father has already bought the good mustard so don't argue.&lt;/p&gt;
+    &lt;p class="mail-signature"&gt;Mom&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="mail-btns"&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Reply all&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Forward&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<p>The thread, the attachments and the email being replied to are all built the same as in a plain email (see <a href="email.html#heading">Email Threads</a>, <a href="email.html#heading">Attachments</a> and <a href="email.html#heading">Replying to an Email</a>). Each look shows them its own way.</p>
+
+<h4>Yahoo Mail Looks</h4>
+
+<p>To change the look, change the class beside <code>mob mail</code>:</p>
+
+<pre><code>&lt;div class="mob mail ym19"&gt;</code></pre>
+
+<p>Here's the same email in each one:</p>
+
+<p><code>ym01</code> is Yahoo Mail from 1997 to 2005: a white page, the purple Yahoo! Mail title, and blue underlined links.</p>
+
+<div class="mob mail ym01">
+  <p class="mail-header"><span>Mail &#183; Addresses &#183; Calendar</span><span class="hide"> - </span>Yahoo! Mail</p>
+  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<p><code>ym05</code> is Yahoo Mail from 2005 to 2013: a dark purple bar and a grey toolbar.</p>
+
+<div class="mob mail ym05">
+  <p class="mail-header"><span>Search Mail</span><span class="hide"> - </span>YAHOO! MAIL</p>
+  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<p><code>ym13</code> is the Yahoo Mail app from 2013 to 2015: dark see-through lines over a photo, or a blue background with no photo (see Photo Themes, below).</p>
+
+<div class="mob mail ym13">
+  <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
+  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<p><code>ym15</code> is the Yahoo Mail app from 2015 to 2019: white, with a grey bar and purple buttons.</p>
+
+<div class="mob mail ym15">
+  <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
+  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<p><code>ym19</code> is the Yahoo Mail app from 2019 on: a purple bar with a big title, and a dark theme.</p>
+
+<div class="mob mail ym19">
+  <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
+  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<details>
+<summary>Options: what each look had in its title bar</summary>
+
+<p>The title and the span on the right are whatever you type. These are the ones above, if you want to match the real thing:</p>
+
+<ul>
+<li><code>ym01</code>: Yahoo! Mail, with Mail &#183; Addresses &#183; Calendar on the right</li>
+<li><code>ym05</code>: YAHOO! MAIL, with Search Mail on the right</li>
+<li><code>ym13</code>: Inbox, with &#9734; &#8943; on the right</li>
+<li><code>ym15</code>: Inbox, with &#9734; &#8943; on the right</li>
+<li><code>ym19</code>: Inbox, with &#9734; &#8943; on the right</li>
+</ul>
 
 </details>
 
 <details>
-<summary>Options: an address from a profile</summary>
+<summary>Options: dark theme</summary>
 
-<p>The From address here is Yuna's work email, which is a second account in her profile (<code>acc-work</code>), with the address typed inside in a <code>hide</code> span for readers with the workskin off:</p>
+<p>The 2019 Yahoo app has a dark theme. Add <code>theme-dark</code> beside the look:</p>
 
-<div class="mob mail">
-  <p class="mail-field"><b>From:</b> <span class="email pfp-yuna acc-work"><span class="hide">Yuna@HollanderHockey.com</span></span></p>
-  <p class="mail-field"><b>Subject:</b> Charity gala - forms to sign</p>
+<div class="mob mail ym19 theme-dark">
+  <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
+  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
 </div>
 
-<pre><code>&lt;p class="mail-field"&gt;&lt;b&gt;From:&lt;/b&gt; &lt;span class="email pfp-yuna acc-work"&gt;&lt;span class="hide"&gt;Yuna@HollanderHockey.com&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
-&lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Charity gala - forms to sign&lt;/p&gt;</code></pre>
+<pre><code>&lt;div class="mob mail ym19 theme-dark"&gt;</code></pre>
 
 </details>
 
-<h5>Attachments</h5>
+<h4>Photo Themes</h4>
 
-<p>Attachments go in a header line, as spans with <code>mail-attachment</code>. Add <code>doc</code> for a document icon or <code>img</code> for a picture icon - with neither, you get a paperclip:</p>
+<p>The 2013 Yahoo app let you pick a photo to go behind your email. Put a <code>mail-photo</code> paragraph with a picture in it first in the box:</p>
 
-<div class="mob mail">
-  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">gala-forms.doc (9 KB)</span> <span class="mail-attachment img">headshot.gif (70 KB)</span> <span class="mail-attachment">last-year.zip (5 MB)</span></p>
-</div>
-
-<pre><code>&lt;p class="mail-field"&gt;&lt;b&gt;Attached:&lt;/b&gt; &lt;span class="mail-attachment doc"&gt;gala-forms.doc (9 KB)&lt;/span&gt; &lt;span class="mail-attachment img"&gt;headshot.gif (70 KB)&lt;/span&gt; &lt;span class="mail-attachment"&gt;last-year.zip (5 MB)&lt;/span&gt;&lt;/p&gt;</code></pre>
-
-<h5>The Message</h5>
-
-<p>The message itself is your paragraphs inside a <code>div</code> with <code>mail-body</code>:</p>
-
-<div class="mob mail">
+<div class="mob mail ym13">
+  <p class="mail-photo"><img src="https://images.squidge.org/images/2026/12/03/starrysky.jpg" alt="A starry night sky"></p>
+  <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
+  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
   <div class="mail-body">
-    <p>Hi Shane,</p>
-    <p>Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.</p>
-    <p class="mail-signature">Yuna Hollander<br>Hollander Hockey Management</p>
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
   </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
 </div>
 
-<pre><code>&lt;div class="mail-body"&gt;
-  &lt;p&gt;Hi Shane,&lt;/p&gt;
-  &lt;p&gt;Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.&lt;/p&gt;
-  &lt;p class="mail-signature"&gt;Yuna Hollander&lt;br&gt;Hollander Hockey Management&lt;/p&gt;
+<pre><code>&lt;p class="mail-photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/03/starrysky.jpg" alt="A starry night sky"&gt;&lt;/p&gt;</code></pre>
+
+<p>Without a photo, the 2013 app shows a blue background. The other looks hide the photo, so you can leave it in if you switch looks.</p>
+
+<details>
+<summary>Options: the text colour over the photo</summary>
+
+<p>Pictures are all different, so if the words are hard to read over yours, there are two ways to fix it:</p>
+
+<ul>
+  <li>For a bright picture, add <code>dark-text</code> beside <code>ym13</code>. The lines go pale and see-through, with dark text: <code>&lt;div class="mob mail ym13 dark-text"&gt;</code></li>
+  <li>For any other colour, find the rule marked <code>CHANGE THE TEXT COLOUR OVER THE PHOTO HERE</code> near the end of the Yahoo Mail CSS, and change <code>#ffffff</code> to the colour you want. Every word over the picture follows it. With <code>dark-text</code>, change <code>#1a1a1a</code> in the rule marked <code>CHANGE THE DARK TEXT COLOUR HERE</code> instead.</li>
+</ul>
+
+<p>As a rule, pick light text for a dark picture, and dark text for a light one.</p>
+
+</details>
+
+<h3>Outlook Emails</h3>
+
+<p>Outlook, from when Hotmail became Outlook.com in 2012 to the app now. It's the plain email with a look added beside <code>mob mail</code>, so it's built exactly the same way (see <a href="email.html#heading">Plain Emails</a>), and everything there works here too. It needs the plain email module too, as it's built on top of it.</p>
+
+<h4>An Outlook Email</h4>
+
+<p>Here's Yuna's reply to Shane, with the emails before it quoted, in the Outlook app from 2018 on:</p>
+
+<div class="mob mail ol18">
+  <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
+  <p class="mail-field"><b>From:</b> yuna.hollander@outlook.com</p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>23-01, 08:00, Yuna Hollander wrote:</p>
+      <p>Dinner on Sunday at six.</p>
+    </div>
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<details>
+<summary>The full HTML for this email</summary>
+
+<pre><code>&lt;div class="mob mail ol18"&gt;
+  &lt;p class="mail-header"&gt;&lt;span&gt;&amp;#9734; &amp;#8943;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;Inbox&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;From:&lt;/b&gt; yuna.hollander@outlook.com&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Re: Sunday dinner&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;To:&lt;/b&gt; shane@example.com&lt;br&gt;&lt;b&gt;Cc:&lt;/b&gt; ilya@example.com&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;Attached:&lt;/b&gt; &lt;span class="mail-attachment doc"&gt;seating-plan.doc (9 KB)&lt;/span&gt; &lt;span class="mail-attachment img"&gt;mustard.jpg (70 KB)&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="mail-body"&gt;
+    &lt;div class="quote"&gt;
+      &lt;p&gt;23-01, 08:00, Yuna Hollander wrote:&lt;/p&gt;
+      &lt;p&gt;Dinner on Sunday at six.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="quote"&gt;
+      &lt;p&gt;24-01, 20:15, Shane Hollander wrote:&lt;/p&gt;
+      &lt;p&gt;Are we still on for Sunday? Ilya wants to know if he should bring anything.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Bring Ilya. And dessert, not chips.&lt;/p&gt;
+    &lt;p&gt;Your father has already bought the good mustard so don't argue.&lt;/p&gt;
+    &lt;p class="mail-signature"&gt;Mom&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="mail-btns"&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Reply all&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Forward&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>If the email is really long, the body stops growing and scrolls, so the window stays about the height of a phone.</p>
+</details>
 
-<h5>Signature</h5>
+<p>The thread, the attachments and the email being replied to are all built the same as in a plain email (see <a href="email.html#heading">Email Threads</a>, <a href="email.html#heading">Attachments</a> and <a href="email.html#heading">Replying to an Email</a>). Each look shows them its own way.</p>
 
-<p>For a signature under the message, use <code>mail-signature</code> as the last paragraph in the body. It's smaller and grey, with a thin line above it:</p>
+<h4>Outlook Looks</h4>
 
-<div class="mob mail">
+<p>To change the look, change the class beside <code>mob mail</code>:</p>
+
+<pre><code>&lt;div class="mob mail ol18"&gt;</code></pre>
+
+<p>Here's the same email in each one:</p>
+
+<p><code>ol12</code> is Outlook.com from 2012 to 2015: a flat blue bar and grey labels.</p>
+
+<div class="mob mail ol12">
+  <p class="mail-header"><span><span class="ic ic-search">&#128269;</span><span class="ic ic-more">&#8943;</span></span><span class="hide"> - </span>Outlook</p>
+  <p class="mail-field"><b>From:</b> yuna.hollander@outlook.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
   <div class="mail-body">
-    <p class="mail-signature">Yuna Hollander<br>Hollander Hockey Management</p>
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
   </div>
+  <p class="mail-btns"><span><span class="ic ic-reply">&#8617;</span>Reply</span><span class="hide"> - </span><span><span class="ic ic-reply-all">&#8617;&#8617;</span>Reply all</span><span class="hide"> - </span><span><span class="ic ic-forward">&#8618;</span>Forward</span></p>
 </div>
 
-<pre><code>&lt;p class="mail-signature"&gt;Yuna Hollander&lt;br&gt;Hollander Hockey Management&lt;/p&gt;</code></pre>
+<p><code>ol15</code> is the Outlook app from 2015 to 2018: a white bar with the title in the middle, and blue buttons.</p>
+
+<div class="mob mail ol15">
+  <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
+  <p class="mail-field"><b>From:</b> yuna.hollander@outlook.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<p><code>ol18</code> is the Outlook app from 2018 on: a blue bar, blue buttons, and a dark theme.</p>
+
+<div class="mob mail ol18">
+  <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
+  <p class="mail-field"><b>From:</b> yuna.hollander@outlook.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<details>
+<summary>Options: what each look had in its title bar</summary>
+
+<p>The title and the span on the right are whatever you type. These are the ones above, if you want to match the real thing:</p>
+
+<ul>
+<li><code>ol12</code>: Outlook, with search and &#8943; icons on the right, and arrow icons on the buttons: <code>&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;</code></li>
+<li><code>ol15</code>: Inbox, with &#9734; &#8943; on the right</li>
+<li><code>ol18</code>: Inbox, with &#9734; &#8943; on the right</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Options: dark theme</summary>
+
+<p>The 2018 Outlook app has a dark theme. Add <code>theme-dark</code> beside the look:</p>
+
+<div class="mob mail ol18 theme-dark">
+  <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
+  <p class="mail-field"><b>From:</b> yuna.hollander@outlook.com</p>
+  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@example.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>24-01, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Ilya. And dessert, not chips.</p>
+    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p class="mail-signature">Mom</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
+
+<pre><code>&lt;div class="mob mail ol18 theme-dark"&gt;</code></pre>
+
+</details>
