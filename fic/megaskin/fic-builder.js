@@ -1295,7 +1295,7 @@
     return put ? L : L.concat(rest);
   }
   // an old-style chain: each reblog's name line, then the post they reblogged in a quoted box, then what they added
-  function tbSaid(c, a) { return '<p class="who">' + (isProfile(c) ? pSpan("handle", c, a, tbName(c, a)) : '<span class="fake-link">' + esc(tbName(c)) + "</span>") + ":</p>"; }
+  function tbSaid(c, a) { return '<p class="who">' + (isProfile(c) ? pSpan("handle", c, a, tbName(c, a)) : '<span class="fake-link">' + esc(tbName(c)) + "</span>") + "</p>"; }
   // each blog's name goes on top: the first post innermost, and each reblog puts its name above and what it added below
   // (the post's own blog is last: its name at the very top, its words at the very bottom)
   function tbNest(chain, m, own) {
@@ -1317,8 +1317,10 @@
     // (ticked "without commentary" with reblogs above, any words of their own are left out)
     var dropOwn = !m.noTop && m.rbQuiet && t(m.rbFrom) && (m.tbChain || []).some(function (e) { return char(e.who); });
     var nothing = dropOwn || !t(m.text) && !(m.photos || []).some(function (p) { return picUrl(p.url) || t(p.desc); }) && !(m.vidMode === "real" && t(m.dcVideoSrc));
-    var quiet = !m.noTop && t(m.rbFrom) && (tbIsOld(b, m) || m.rbQuiet && nothing);
-    if (!m.noTop && c) L = L.concat(tbBlogLine("top", { who: m.from, acc: m.acc, reblog: m.reblog && !tbIsOld(b, m), follow: m.follow, checks: m.checks, noMenu: m.noMenu, quiet: quiet ? m.rbFrom : "" },
+    // old style: every reblog's top line says who reblogged whom; unless it's typed in, it's the blog of the reblog before
+    var lastE = (m.tbChain || []).filter(function (e) { return char(e.who); }).pop(), rbFrom = t(m.rbFrom) || (tbIsOld(b, m) && lastE ? tbName(char(lastE.who), accOf(char(lastE.who), lastE.acc, "tb")) : "");
+    var quiet = !m.noTop && rbFrom && (tbIsOld(b, m) || m.rbQuiet && nothing);
+    if (!m.noTop && c) L = L.concat(tbBlogLine("top", { who: m.from, acc: m.acc, reblog: m.reblog && !tbIsOld(b, m), follow: m.follow, checks: m.checks, noMenu: m.noMenu, quiet: quiet ? rbFrom : "" },
       (t(m.rbFrom) && !quiet ? "Reblogged <b>" + esc(t(m.rbFrom)) + "</b> &middot; " : "") + esc(t(m.time))));
     var T = [];
     if (t(m.title)) T.push('<p class="tb-title">' + fmt(t(m.title)) + "</p>");
@@ -1347,19 +1349,26 @@
     var foot = [];
     // where it came from: a blog, a website, or the app it was posted with
     if (t(m.via)) foot.push('<p class="tb-via">' + esc(t(m.via)) + "</p>");
-    if (t(m.notes) || t(m.notesDate)) foot.push('<p class="tb-notes">' + (t(m.notes) ? "<b>" + esc(t(m.notes)) + " " + plural(m.notes, "note", "notes") + "</b>" : "") + (t(m.notes) && t(m.notesDate) ? " " : "") + esc(t(m.notesDate)) + "</p>");
+    var notes = [];
+    if (t(m.notes) || t(m.notesDate)) notes.push('<p class="tb-notes">' + (t(m.notes) ? "<b>" + esc(t(m.notes)) + " " + plural(m.notes, "note", "notes") + "</b>" : "") + (t(m.notes) && t(m.notesDate) ? " " : "") + esc(t(m.notesDate)) + "</p>");
     var st = [];
-    if (!m.noStats) {
+    // old style: the notes start the row, then reblog and like buttons with no numbers
+    if (old && !m.noStats) { st = ['<div class="stats">'].concat(notes, [tbStat("reblogs", "reblog", 8644, "", "", "", "reblog"), tbStat("likes", "heart", 9825, "", "", "", "like"), "</div>"]); notes = []; }
+    foot = foot.concat(notes);
+    if (old && !m.noStats) L = L.concat(foot, st);
+    else if (!m.noStats) {
       st.push('<div class="stats">');
       if (!m.noReplies) st.push(tbStat("comments", "comment", 9993, m.replies, "reply", "replies", "Reply"));
       st.push(tbStat("reblogs", "reblog", 8644, m.reblogs, "reblog", "reblogs", "Reblog"), tbStat("likes", "heart", 9825, m.likes, "like", "likes", "Like"));
       if (!m.noShare) st.push('<p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>');
       st.push("</div>");
-    }
-    L = L.concat(m.viaFirst ? foot.concat(st) : st.concat(foot));
+      L = L.concat(m.viaFirst ? foot.concat(st) : st.concat(foot));
+    } else L = L.concat(foot);
     if (!L.length) return [];
     L = L.map(function (l) { return l.replace(/·/g, "&middot;"); });
-    var open = b.type !== "tbfeed" ? '<div class="mob tb post' + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : '<div class="mob tb post' + themeCls(b) + '">';
+    // side: an old-style post with the picture outside the box, on the left
+    var post = "post" + (old && m.side ? " side" : "");
+    var open = b.type !== "tbfeed" ? '<div class="mob tb ' + post + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : '<div class="mob tb ' + post + themeCls(b) + '">';
     return [open].concat(L, ["</div>"]);
   }
   var TB_NAV = [["home", 8962], ["search", 128269], ["community", 128101], ["activity", 9889], ["profile", 128100]];
@@ -2523,6 +2532,7 @@
         (old ? "" : field(P + ".reblog", "Green reblog badge", { type: "check" })) + field(P + ".follow", "Follow button", { type: "check" }) +
         field(P + ".checks", "", { type: "select", options: [["", "No checkmarks"], ["2", "2 checkmarks"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"], ["blue", "2 blue"]] }) + "</div>");
       // on a dashboard (or a run of posts with one already old style) each post can be old or new style
+      if (old) h.push(field(P + ".side", "Picture outside the box, on the left", { type: "check" }));
       if (b.type === "tbfeed" || b.type === "tbone" && m.oldStyle) h.push(field(P + ".oldStyle", b.type === "tbfeed" ? (b.tbOld ? "Old style (like the rest of the dashboard)" : "Just this post in the old style") : "Old-style post: each reblog in a box, inside the one after it", { type: "check", re: true }));
       h.push("</div>");
     }
@@ -5008,8 +5018,9 @@
   // gives the chain inside, and this blog (who, acc) with what it added (rest)
   function tbNestBack(ns) {
     if (!is(ns[0], "p.who")) no();
+    // (just the name; older ones had a colon after it)
     var sk = inl(ns[0]), nm = sk[0], colon = sk[1];
-    if (sk.length !== 2 || !is(nm, "span.fake-link, span.handle") || colon.nodeType !== 3 || colon.nodeValue !== ":") no();
+    if (sk.length > 2 || !is(nm, "span.fake-link, span.handle") || colon && (colon.nodeType !== 3 || colon.nodeValue !== ":")) no();
     var c = tbBlog(nm, null), chain = [], rest = ns.slice(1);
     if (is(rest[0], "div.tb-quoted")) {
       var sub = tbNestBack(kids(rest[0])), e = { who: sub.who, acc: sub.acc, photos: [] };
@@ -5021,6 +5032,7 @@
   function tbPostBack(b, div) {
     var ks = kids(div), m = newMsg("", "");
     m.tbChain = []; m.asks = []; m.photos = []; m.oldStyle = false;
+    m.side = div.classList.contains("side");
     if (is(ks[0], "p.top")) {
       var x = {}, det = tbLineBack(ks.shift(), x);
       m.from = x.who; m.acc = x.acc; m.reblog = x.reblog; m.follow = x.follow; m.checks = x.checks; m.noMenu = x.noMenu;
@@ -5082,6 +5094,9 @@
       if (T.length) m.text = tbParasBack(T, m);
       // a reblogged-by line with words of their own (old style) isn't "without commentary"
       if (m.rbQuiet && (t(m.text) || m.photos.length || m.vidMode)) m.rbQuiet = false;
+      // old style: a top line naming the reblog before is worked out, so it needn't be typed in
+      var lastR = m.oldStyle && !m.rbQuiet && m.tbChain[m.tbChain.length - 1], lastRC = lastR && char(lastR.who);
+      if (lastRC && m.rbFrom === tbName(lastRC, accOf(lastRC, lastR.acc, "tb"))) m.rbFrom = "";
     }
     if (is(ks[0], "p.tb-tags")) m.tbTags = ks.shift().textContent.split(/\s* \s*/).map(t).filter(Boolean).join(" ");
     function foot() {
@@ -5097,6 +5112,8 @@
       var sk = kids(ks.shift());
       var num = function (x) { var c = x.cloneNode(true); c.querySelectorAll(".ic, .hide").forEach(function (r) { r.remove(); }); return c.textContent.trim(); };
       m.noReplies = true; m.noShare = true;
+      // old style: the notes first in the row
+      if (is(sk[0], "p.tb-notes")) { ks.unshift(sk.shift()); foot(); m.oldStyle = true; }
       sk.forEach(function (x) {
         if (!is(x, "p.stat")) no();
         if (x.classList.contains("comments")) { m.noReplies = false; m.replies = num(x); }
@@ -5113,7 +5130,7 @@
   READERS.tb = function (els) {
     var feed = els[0].classList.contains("tb-feed"), b = newBlock(feed ? "tbfeed" : "tbone");
     if (!feed) {
-      settings(b, els[0], "tb", function (c) { return c === "post"; });
+      settings(b, els[0], "tb", function (c) { return c === "post" || c === "side"; });
       els.forEach(function (el) { b.msgs.push(tbPostBack(b, el)); });
       if (tbAllOld(b)) b.type = "tbold";
       return b;
