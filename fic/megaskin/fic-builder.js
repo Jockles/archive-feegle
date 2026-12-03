@@ -1880,7 +1880,8 @@
   // help under each box, shown when Help text is pressed (tutorial.js and tutorial.css).
   // Paths are written with N for any number. Each one shows once, by the first box it fits.
   // A message row's first box has its own help for date or notice lines (:sys) and typing lines (:typing).
-  var PIC = "Upload the picture somewhere like squidge.org first, then copy the link to the picture itself (it usually ends in .jpg or .png) and paste it here.";
+  // every box for a picture link gets this reminder about hosting
+  var PIC = "Upload the picture to an image host like Squidge.org first, then paste a direct link to the picture file itself (it usually ends in .jpg or .png). Pinterest and social media links won't show. See <a href=\"core.html#pictures\">Pictures</a> in the Core chapter.";
   var ALT = "A few words saying what's in the picture. Screen readers read this out for anyone who can't see it.";
   var HELP = {
     "cast.N.name": "The character's name, the way you want it to show in the chats.",
@@ -2118,16 +2119,18 @@
     kind = kind || helpKind;
     var base = path.replace(/\.\d+(?=\.|$)/g, ".N"), k = base + (kind ? ":" + kind : "");
     if (kind === "dcdm" && !HELP[k]) k = base + ":dc"; // a Discord DM uses the channel's help unless it has its own
-    if ((kind === "dm" || kind === "igdm" || kind === "dc" || kind === "dcdm") && !HELP[k]) k = base; // a DM uses the chat help unless it has its own
+    if (!HELP[k]) k = base; // otherwise the help every chat shares
     if (!HELP[k] || helped[k]) return "";
     helped[k] = true;
     return '<span class="tut-help" tabindex="0"><span>' + HELP[k] + "</span></span>";
   }
   // the help's ? goes on the same line as the box's label, or at the end of its row
   // (wrap: true puts a box with no label in a row of its own, so the ? can sit beside it)
+  function isPicBox(path, opts) { return opts.type === "url" && !/(vUrl|Src|\.video)$/.test(path) || /\.dcEmojis$/.test(path); }
   function field(path, label, opts) {
     opts = opts || {};
     var h = help(path, opts.help);
+    if (isPicBox(path, opts) && h.indexOf(PIC) < 0) h = h ? h.replace(/<\/span><\/span>$/, " " + PIC + "</span></span>") : '<span class="tut-help" tabindex="0"><span>' + PIC + "</span></span>";
     if (!h) return box(path, label, opts);
     if (opts.type === "check") return '<span class="tut-row">' + box(path, label, opts) + h + "</span>";
     if (label) { opts.labHelp = h; return box(path, label, opts); }
