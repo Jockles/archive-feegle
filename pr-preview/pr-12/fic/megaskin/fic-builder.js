@@ -182,6 +182,8 @@
     return String(n).replace(/\B(?=(\d{3})+$)/g, ",");
   }
   function tbRunCls(el) { return el.className.replace(/ (old|side|buttons-top|date-top)\b/g, ""); }
+  // a dashboard: the Tumblr dashboard kind, or two or more old-style posts with "Put these in a dashboard" ticked
+  function tbDash(b) { return b.type === "tbfeed" || b.type === "tbold" && !!b.tbDash && b.msgs.length > 1; }
   function tbIsOld(b, m) { return b.type === "tbold" || !!m.oldStyle; }
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -1395,14 +1397,14 @@
     // side: an old-style post with the picture outside the box, on the left
     // old: makes sure the skin shows the old look (left off if a hand-written post had none)
     var post = "post" + (old && !m.noOldWord ? " old" : "") + (old && m.side ? " side" : "") + (old && m.btnsTop ? " buttons-top" : "") + (old && m.dateTop ? " date-top" : "");
-    var open = b.type !== "tbfeed" ? '<div class="mob tb ' + post + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : '<div class="mob tb ' + post + themeCls(b) + '">';
+    var open = !tbDash(b) ? '<div class="mob tb ' + post + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : '<div class="mob tb ' + post + themeCls(b) + '">';
     return [open].concat(L, ["</div>"]);
   }
   var TB_NAV = [["home", 8962], ["search", 128269], ["community", 128101], ["activity", 9889], ["profile", 128100]];
   var TB_TABS = ["Following", "For you", "Your tags"];
   function tbFeedHTML(b) {
     var posts = b.msgs.map(function (m) { return tbPostHTML(b, m).join("\n"); }).filter(Boolean);
-    if (b.type !== "tbfeed") return posts.join("\n\n");
+    if (!tbDash(b)) return posts.join("\n\n");
     var L = ['<div class="tb-feed app' + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '<div class="app-screen">'];
     if (b.top !== "none") L.push('<p class="header"><span class="logo">t</span><span class="icon ic ic-tb-shop">&#127978;</span></p>');
     if (b.tbTabs !== false) L.push('<p class="tabs">' + TB_TABS.map(function (x, k) { return '<span class="tab' + (k === (+b.tbTab || 0) ? " on" : "") + '">' + x + "</span>"; }).join("") + '<span class="icon ic ic-tb-filter">&#8801;</span></p>');
@@ -2008,6 +2010,7 @@
     // Tumblr
     "blocks.N.scroll:tb": "For a long post or dashboard. 'Scroll inside the phone' keeps it phone-sized and readers scroll. 'Show it all' makes it as long as it needs to be.",
     "blocks.N.script:tb": "The quickest way to add posts. Put each post on its own line: the blog, a colon, then the post, like 'Luca: the fridge saga continues'. Then press 'Add these posts', and they're added to the list above.",
+    "blocks.N.tbDash:tb": "Puts these posts in the Tumblr app's dashboard, one under another, with the top bar and the buttons along the bottom. It needs the main Tumblr CSS (the Tumblr module) as well as Old Style Tumblr Posts.",
     "blocks.N.tbOld:tb": "New style is Tumblr from 2018 on, with each reblog under the one before. Old style is the look from before that, with each reblog in a box inside the next, and needs the Old Style Tumblr Posts CSS too. Each post can still be changed on its own.",
     "blocks.N.top:tb": "The bar along the top of the phone, with the Tumblr logo.",
     "blocks.N.tbTabs:tb": "The Following, For you and Your tags tabs under the top bar.",
@@ -2871,14 +2874,15 @@
     return h.join("");
   }
   function tbSettings(b, i) {
-    var P = "blocks." + i, feed = b.type === "tbfeed", h = [];
+    var P = "blocks." + i, feed = tbDash(b), h = [];
     h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div><div>" +
       field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
       field(P + ".scroll", feed ? "Long dashboards" : "Long posts", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>");
+    if (b.type === "tbold" && b.msgs.length > 1) h.push(field(P + ".tbDash", "Put these in a dashboard", { type: "check", re: true }));
     if (feed) {
       if (b.tbTabs === undefined) b.tbTabs = true; if (b.tbNav === undefined) b.tbNav = true;
       if (b.tbOld === undefined) b.tbOld = tbAllOld(b) ? "old" : "";
-      h.push(field(P + ".tbOld", "Posts on this dashboard", { type: "select", re: true, options: [["", "New style"], ["old", "Old style (each reblog in a box)"]] }) +
+      if (b.type === "tbfeed") h.push(field(P + ".tbOld", "Posts on this dashboard", { type: "select", re: true, options: [["", "New style"], ["old", "Old style (each reblog in a box)"]] }) +
         (b.tbOld && b.msgs.some(function (m) { return t(m.poll); }) ? '<p class="hint">Polls weren\'t on old Tumblr, but any polls here stay as they are.</p>' : ""));
       h.push(grp(b, P, "grpTop", "Top bar", '<div class="fb-grid"><div>' + field(P + ".top", "Top bar", { type: "select", options: [["plain", "Shown"], ["none", "None"]] }) + "</div><div>" +
         field(P + ".tbTabs", "Tabs", { type: "check", re: true }) + (b.tbTabs ? field(P + ".tbTab", "Tab you're on", { type: "select", options: TB_TABS.map(function (x, k) { return [String(k), x]; }) }) : "") + "</div></div>",
@@ -5437,6 +5441,8 @@
     if (is(ks[0], "p.tabs")) { b.tbTabs = true; b.tbTab = String(Math.max(0, kids(ks.shift()).findIndex(function (x) { return x.classList.contains("on"); }))); }
     ks.forEach(function (d) { if (!is(d, "div.mob.tb")) no(); b.msgs.push(tbPostBack(b, d)); });
     b.tbOld = tbAllOld(b) ? "old" : "";
+    // a dashboard of old-style posts: Old style Tumblr posts, put in a dashboard
+    if (b.tbOld && b.msgs.length > 1) { b.type = "tbold"; b.tbDash = true; }
     return b;
   };
 
