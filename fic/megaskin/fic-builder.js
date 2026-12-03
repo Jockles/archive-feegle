@@ -2272,7 +2272,7 @@
       }
       if (wa) h.push(field(P + ".fwd", "Forwarded", { type: "check" }));
       h.push(replyField(b, P, mi));
-      if (imsg && m.replyTo) h.push('<div class="fb-row">' + field(P + ".noReplyLine", "No 'replied' line above it", { type: "check" }) + field(P + ".replyLine", "", { ph: me ? "You replied" : nameOf(char(m.from)) + " replied" }) + "</div>");
+      if (imsg && m.replyTo) h.push('<div class="fb-row">' + field(P + ".noReplyLine", "'Replied' line above it", { type: "check", inv: true }) + field(P + ".replyLine", "", { ph: me ? "You replied" : nameOf(char(m.from)) + " replied" }) + "</div>");
       // the bubble
       if (imsg) h.push(field(P + ".sms", "Green SMS bubble", { type: "check" }));
       if (wa) {
@@ -2690,7 +2690,7 @@
           field(G + ".name", "", { ph: "Full name under it (if not the profile's)" }) + field(G + ".tick", "Verified", { type: "check" }) + field(G + ".lock", "Private", { type: "check" }) + btn("tag-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
       });
       h.push(btn("tag-add:" + bi + ":" + mi, "+ Tag someone"));
-      h.push('<h4 class="fb-h">Buttons and likes</h4>' + field(P + ".noStats", "No buttons (no heart, comment, share or save)", { type: "check" }) + (m.noStats || e12 ? "" : field(P + ".noSave", "No save button", { type: "check" })) + '<div class="fb-grid"><div>' +
+      h.push('<h4 class="fb-h">Buttons and likes</h4>' + field(P + ".noStats", "Buttons (heart, comment, share and save)", { type: "check", re: true, inv: true }) + (m.noStats || e12 ? "" : field(P + ".noSave", "Save button", { type: "check", inv: true })) + '<div class="fb-grid"><div>' +
         field(P + ".likes", "Likes", { ph: "2,431" }) + field(P + ".likeClick", "Clickable like", { type: "check", re: true }) +
         field(P + ".liked", m.likeClick !== false ? "Already liked" : "Liked", { type: "check" }) + "</div><div>" +
         field(P + ".cmCount", "Comments", { ph: "84" }) + "</div>" + (old && !t(m.reposts) ? "" : "<div>" + field(P + ".reposts", "Reposts", { ph: "12" }) + "</div>") +
@@ -2831,7 +2831,7 @@
           "<div>" + field(P + ".reposts", "Retweets", { ph: "52" }) + field(P + ".reposted", "Retweeted", { type: "check" }) + "</div>" +
           "<div>" + field(P + ".likes", yr === "12" ? "Favorites" : "Likes", { ph: "310" }) + (yr === "16" ? field(P + ".likeClick", "Clickable like", { type: "check", re: true }) : "") +
           field(P + ".liked", yr === "12" ? "Favorited" : "Liked", { type: "check" }) + "</div></div>");
-        if (yr === "16") h.push('<div class="fb-row">' + field(P + ".twcShare", "Share button instead of the envelope", { type: "check" }) + field(P + ".noStats", "No buttons", { type: "check", re: true }) + field(P + ".noMenu", "No little arrow", { type: "check" }) + "</div>");
+        if (yr === "16") h.push('<div class="fb-row">' + field(P + ".twcShare", "Share button instead of the envelope", { type: "check" }) + field(P + ".noStats", "Buttons", { type: "check", re: true, inv: true }) + field(P + ".noMenu", "Little arrow", { type: "check", inv: true }) + "</div>");
       }
       h.push("</div>");
     }
