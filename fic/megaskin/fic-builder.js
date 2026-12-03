@@ -2311,11 +2311,11 @@
     "blocks.N.atts.N.name": "The file name, like 'gala-forms.doc (9 KB)'.",
     "blocks.N.atts.N.kind": "The icon beside it: a paperclip, a document or a picture.",
     "blocks.N.body": "The email itself. Leave an empty line between paragraphs. A line on its own without an empty line above it starts a new line in the same paragraph.",
-    "blocks.N.sig": "A signature under the email, smaller and grey with a thin line above it. Each line here is a line in the signature.",
+    "blocks.N.sig": "A signature under the email, smaller and grey with a thin line above it. Each line here is a line in the signature. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.reply": "Tick this to show the email it's answering, under the new one, the way emails quote the one before. It starts with 'On (when), (who) wrote:'.",
     "blocks.N.replyWho": "Who wrote the earlier email, like 'Shane Hollander'.",
     "blocks.N.replyDate": "When they wrote it, like '24-01' or 'Mon, Jan 24, 2026 at 9:15 PM'.",
-    "blocks.N.replyText": "What the earlier email said. Leave an empty line between paragraphs.",
+    "blocks.N.replyText": "What the earlier email said. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.look": "Which years the look is from, for Hotmail, Yahoo Mail and Outlook. A new theme starts on its newest look.",
     "blocks.N.mails": "One email, or a chain of them, oldest first, so the newest is the last one. With more than one, every email but the newest shows inside it, above its words, starting with '(when), (who) wrote:', and the newest one's From, To and Cc go at the top. With the Gmail theme, they show one under another, like a Gmail thread.",
     "blocks.N.mails.N.from": "Who sent this email. Leave it on 'Type it in' and type any name or address, for anyone, even someone who isn't in the story. Or pick a profile to use the email address in it (with the Gmail theme, anyone from the cast, for their picture).",
@@ -2324,7 +2324,7 @@
     "blocks.N.mails.N.date": "When it was sent, like '05-11, 09:14'. An earlier email's date starts its quote. The newest email's date only shows with the Gmail theme.",
     "blocks.N.mails.N.to": "Who it went to, just as it should show. Only the newest email's To shows (at the top), except with the Gmail theme, where every email has one.",
     "blocks.N.mails.N.cc": "Anyone copied in. Only the newest email's Cc shows. Leave it empty for no Cc.",
-    "blocks.N.mails.N.body": "The email itself. Leave an empty line between paragraphs. With the Gmail theme, **two stars** round words make them bold, and *one star* makes them italics.",
+    "blocks.N.mails.N.body": "The email itself. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.mails.N.atts": "Files attached to this email. On an earlier email they go at the bottom of its quote. Type the file name just as it shows, and pick its icon.",
     "blocks.N.mails.N.atts.N.name": "The file name, like 'seating-plan.doc (9 KB)'.",
     "blocks.N.mails.N.atts.N.kind": "The icon beside it: a paperclip, a document or a picture.",
@@ -5548,10 +5548,12 @@
     var m = ps.shift().textContent.match(/^On (.*), (.*?) wrote:$/); if (!m) no();
     x.reply = true; x.replyDate = m[1]; x.replyWho = m[2]; x.replyText = ps.map(function (p) { return back(inl(p)); }).join("\n\n");
   }
-  function mailParas(s) { return t(s) ? t(s).split(/\n\s*\n/).map(function (p) { return "<p>" + fmt(t(p)).replace(/\s*\n\s*/g, "<br>") + "</p>"; }) : []; }
-  // forced: an Email with replies always has it, so there's no tick
-  function replyFields(P, x, forced) {
-    return (forced ? "" : field(P + ".reply", "Replying to an earlier email", { type: "check", re: true })) + (x.reply || forced ? '<div class="fb-grid"><div>' + field(P + ".replyWho", "Who wrote it", { ph: "Shane Hollander" }) + "</div><div>" +
+  // the words of an email in every look: **bold**, *italics*, __underline__ and ~~crossed out~~
+  function mailFmt(s) { return fmt(s.replace(/~~(.+?)~~/g, "\u0001$1\u0002")).replace(/\u0001/g, "<s>").replace(/\u0002/g, "</s>").replace(/\*\*\*(.+?)\*\*\*/g, "<b><i>$1</i></b>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/__(.+?)__/g, "<u>$1</u>").replace(/\*(.+?)\*/g, "<i>$1</i>"); }
+  function mailParas(s) { return t(s) ? t(s).split(/\n\s*\n/).map(function (p) { return "<p>" + mailFmt(t(p)).replace(/\s*\n\s*/g, "<br>") + "</p>"; }) : []; }
+  // the old way of quoting, last in the body: only shown on an email brought in with it, and the tick takes it off
+  function replyFields(P, x) {
+    return field(P + ".reply", "Replying to an earlier email", { type: "check", re: true }) + (x.reply ? '<div class="fb-grid"><div>' + field(P + ".replyWho", "Who wrote it", { ph: "Shane Hollander" }) + "</div><div>" +
       field(P + ".replyDate", "When", { ph: "24-01" }) + "</div></div>" + field(P + ".replyText", "What they wrote", { type: "area", rows: 3, ph: "Are we still on for Sunday?" }) : "");
   }
 
@@ -5705,7 +5707,7 @@
     if (!ps.length || ps.some(function (p) { return !is(p, "p") || p.attributes.length; })) no();
     var line = ps.shift().textContent, m = line.match(/^(.*), (.*?) wrote:$/);
     if (m) { e.date = m[1]; e.who = m[2]; } else if ((m = line.match(/^(.*) wrote:$/))) e.who = m[1]; else no();
-    e.text = ps.map(function (p) { return textBack(inl(p)); }).join("\n\n");
+    e.text = ps.map(function (p) { return gmTextBack(inl(p)); }).join("\n\n");
     return e;
   }
   function mailBody(e, reply, earlier) {
@@ -5715,7 +5717,7 @@
       L.push('<div class="mail-body">');
       qs.forEach(function (l) { L.push("  " + l); });
       paras.forEach(function (p) { L.push("  " + p); });
-      if (t(e.sig)) L.push('  <p class="mail-signature">' + fmt(t(e.sig)).replace(/\s*\n\s*/g, "<br>") + "</p>");
+      if (t(e.sig)) L.push('  <p class="mail-signature">' + mailFmt(t(e.sig)).replace(/\s*\n\s*/g, "<br>") + "</p>");
       if (reply) quoteHTML(e, mailParas).forEach(function (l) { L.push("  " + l); });
       L.push("</div>");
     }
@@ -5864,10 +5866,10 @@
       // the old way: one quote and nothing else, starting "On", is an email quoting the one it answers
       var onlyOn = ps.length === 1 && is(ps[0], "div.quote") && /^On /.test((kids(ps[0])[0] || {}).textContent || "");
       if (!onlyOn) while (is(ps[0], "div.quote")) earlier.push(earlierBack(ps.shift()));
-      if (!earlier.length && is(ps[ps.length - 1], "div.quote")) quoteBack(b, ps.pop(), textBack);
+      if (!earlier.length && is(ps[ps.length - 1], "div.quote")) quoteBack(b, ps.pop(), gmTextBack);
       ps.forEach(function (p, k) {
-        if (is(p, "p.mail-signature") && k === ps.length - 1) b.sig = textBack(inl(p));
-        else if (is(p, "p") && !p.className) paras.push(textBack(inl(p)));
+        if (is(p, "p.mail-signature") && k === ps.length - 1) b.sig = gmTextBack(inl(p));
+        else if (is(p, "p") && !p.className) paras.push(gmTextBack(inl(p)));
         else no();
       });
       b.body = paras.join("\n\n");
@@ -5891,16 +5893,20 @@
 
   function newGmEmail(from) { return { from: from || "", name: "", acc: "", addr: "", date: "", to: "", body: "", atts: [] }; }
   function gmName(c, e) { return t(e.name) || (isProfile(c) ? appBit(c, "gm", "name") || nameOf(c) : nameOf(c)); }
-  // the words of an email: an empty line between paragraphs, **bold** and *italics*
+  // the words of a Gmail email: an empty line between paragraphs, **bold**, *italics*, __underline__ and ~~crossed out~~
   function gmText(s) {
     return t(s).split(/\n\s*\n/).map(function (p) {
-      return "<p>" + fmt(t(p)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/\s*\n\s*/g, "<br>") + "</p>";
+      return "<p>" + mailFmt(t(p)).replace(/\s*\n\s*/g, "<br>") + "</p>";
     });
   }
+  // and back: <b>, <i>, <u> and <s> as their shortcuts (every email look uses this)
   function gmTextBack(nodes) {
     return nodes.map(function (n) {
-      if (is(n, "b") && !n.attributes.length) return "**" + textBack(inl(n)) + "**";
-      if (is(n, "i") && !n.attributes.length) return "*" + textBack(inl(n)) + "*";
+      if (is(n, "b") && !n.attributes.length) return "**" + gmTextBack(inl(n)) + "**";
+      if (is(n, "i") && !n.attributes.length) return "*" + gmTextBack(inl(n)) + "*";
+      if (is(n, "u") && !n.attributes.length) return "__" + gmTextBack(inl(n)) + "__";
+      if (is(n, "s") && !n.attributes.length) return "~~" + gmTextBack(inl(n)) + "~~";
+      if (is(n, "br")) return "\n";
       return n.nodeType === 3 ? n.nodeValue : textBack([n]);
     }).join("").replace(/^\s+|\s+$/g, "");
   }
