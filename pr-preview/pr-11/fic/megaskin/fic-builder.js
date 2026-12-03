@@ -2481,14 +2481,23 @@
     if (!m.tbChain) m.tbChain = []; if (!m.asks) m.asks = [];
     var chain = m.tbChain.length > 0;
     // the top row: the post, when it was posted (by the last blog below), and its buttons
-    h.push('<li class="fb-msg"><div class="fb-row"><p class="hint"><b>Post ' + (mi + 1) + "</b></p>" + (m.noTop ? "" : field(P + ".time", "", { ph: "2h ago", cls: "fb-time" })) + rowTools(bi, mi, m, true) + "</div>");
+    // a folded post (or part of one) is just its name line: who, and the start of what they wrote (only while editing, the HTML stays the same)
+    function gist(who, text) { var w = char(who); return (w ? esc(nameOf(w)) + ": " : "") + esc(plain(t(text)).replace(/\[(photos|picture \d+)\]/g, "").replace(/\s+/g, " ").trim().slice(0, 60)); }
+    function foldBtn(act, open, label, sum) {
+      return '<button type="button" class="fb-fold" data-act="' + act + '" aria-expanded="' + open + '">' + (open ? "&#9662; " : "&#9656; ") + "<b>" + label + "</b>" + (!open && sum ? ' <span class="hint">' + sum + "</span>" : "") + "</button>";
+    }
+    var first = chain ? m.tbChain[0] : m;
+    h.push('<li class="fb-msg"><div class="fb-row">' + foldBtn("tbp-fold:" + bi + ":" + mi, !m.fold, "Post " + (mi + 1), gist(m.from, first.text)) + rowTools(bi, mi, m, !m.fold) + "</div>");
+    if (m.fold) return h.concat(["</li>"]).join("");
+    // who the post is from: the blog at the top (the last one to reblog it, or who posted it)
+    h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) + (m.noTop ? "" : field(P + ".time", "", { ph: "2h ago", cls: "fb-time" })) + "</div>" +
+      (isProfile(c) ? accField(P + ".acc", c, "tb") : "") + (m.noTop ? "" : field(P + ".rbFrom", "Reblogged from (shown in grey at the top)", { ph: "sleepy-teapot-82" })));
     if (m.open) {
       h.push('<div class="fb-extras">' + fmtButtons());
-      h.push('<h4 class="fb-h">The name line at the top</h4>' + (c ? '<p class="hint">' + esc(nameOf(c)) + (chain ? ", the last reblog below" : ", who posted it") + ".</p>" : "") + field(P + ".noTop", "No name line at the top", { type: "check", re: true }));
-      if (!m.noTop) h.push((isProfile(c) ? accField(P + ".acc", c, "tb") : "") + '<div class="fb-row">' +
+      h.push('<h4 class="fb-h">The name line at the top</h4>' + field(P + ".noTop", "No name line at the top", { type: "check", re: true }));
+      if (!m.noTop) h.push('<div class="fb-row">' +
         field(P + ".reblog", "Green reblog badge", { type: "check" }) + field(P + ".follow", "Follow button", { type: "check" }) +
-        field(P + ".checks", "", { type: "select", options: [["", "No checkmarks"], ["2", "2 checkmarks"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"], ["blue", "2 blue"]] }) + "</div>" +
-        field(P + ".rbFrom", "Reblogged from", { ph: "sleepy-teapot-82" }));
+        field(P + ".checks", "", { type: "select", options: [["", "No checkmarks"], ["2", "2 checkmarks"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"], ["blue", "2 blue"]] }) + "</div>");
       // on a dashboard (or a run of posts with one already old style) each post can be old or new style
       if (b.type === "tbfeed" || b.type === "tbone" && m.oldStyle) h.push(field(P + ".oldStyle", b.type === "tbfeed" ? (b.tbOld ? "Old style (like the rest of the dashboard)" : "Just this post in the old style") : "Old-style post: each reblog in a box, inside the one after it", { type: "check", re: true }));
       h.push("</div>");
@@ -2497,16 +2506,19 @@
     // the original post, then each reblog: a name, what they wrote, and their pictures or video
     m.tbChain.forEach(function (e, k) {
       var X = P + ".tbChain." + k;
-      h.push('<div class="fb-acct"><p class="hint"><b>' + (k === 0 ? "Original post" : "Reblog") + "</b></p>" +
+      if (e.fold) { h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn("tbe-fold:" + bi + ":" + mi + ":" + k, false, k === 0 ? "Original post" : "Reblog", gist(e.who, e.text)) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div></div>"); return; }
+      h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn("tbe-fold:" + bi + ":" + mi + ":" + k, true, k === 0 ? "Original post" : "Reblog") + "</div>" +
         '<div class="fb-row">' + field(X + ".who", "", { type: "select", re: true, options: castOptions() }) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
         (m.open && !old ? tbBlogFields(X, e, "5h ago", true) : "") +
         field(X + ".text", "", { type: "area", rows: 2, ph: k === 0 ? "The first post, one paragraph per line. A line saying [photos] is where the pictures go" : "What they added. Move a [picture 1] line to where that picture goes" }) +
         tbEntryPics(X, bi, mi, k, e) + "</div>");
     });
     // the last one: the blog whose name is at the top of the post
-    h.push('<div class="fb-acct"><p class="hint"><b>' + (chain ? "Reblog" : "Original post") + "</b></p>" +
-      '<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div>" +
-      field(P + ".text", "", { type: "area", rows: 2, ph: chain ? "What they added" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }) +
+    var lastAct = "tbe-fold:" + bi + ":" + mi + ":" + m.tbChain.length, lastName = chain ? "Reblog" : "Original post";
+    if (m.ownFold) h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, false, lastName, gist(m.from, m.text)) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div></div>");
+    else h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, true, lastName) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div>" +
+      '<p class="hint">By ' + esc(c ? nameOf(c) : "the blog picked at the top") + ", the blog at the top of the post.</p>" +
+      field(P + ".text", "", { type: "area", rows: 2, ph: chain ? "What they added (leave it empty for a reblog with no comment)" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }) +
       pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi) + tbVidFields(P, m, bi + ":" + mi) +
       (m.photos.length > 1 && m.vidMode !== "still" ? field(P + ".rows", "Pictures per row", { ph: "1 2 (one, then two side by side)" }) : "") + "</div>");
     h.push(btn("tbr-add:" + bi + ":" + mi, "+ Reblog"));
@@ -5712,7 +5724,8 @@
         // what's in the post so far moves up into the chain, and the new reblog is added at the bottom
         m.tbChain = m.tbChain || [];
         m.tbChain.push({ who: m.from, acc: m.acc, time: "", text: m.text, photos: m.photos.map(function (p) { return { url: p.url, alt: p.alt, desc: p.desc, land: p.land }; }),
-          rows: m.rows, vidMode: m.vidMode, dcVideoSrc: m.dcVideoSrc, dcVideoTitle: m.dcVideoTitle, reblog: m.tbChain.length > 0 });
+          rows: m.rows, vidMode: m.vidMode, dcVideoSrc: m.dcVideoSrc, dcVideoTitle: m.dcVideoTitle, reblog: m.tbChain.length > 0, fold: !!m.ownFold });
+        m.ownFold = false;
         m.text = ""; m.photos = []; m.rows = ""; m.vidMode = ""; m.dcVideoSrc = ""; m.dcVideoTitle = "";
         break;
       }
@@ -5722,9 +5735,11 @@
           // removing the last reblog: the one before it is the last again
           var lr = m.tbChain.pop();
           m.from = lr.who; m.acc = lr.acc || ""; m.text = lr.text || ""; m.photos = lr.photos || []; m.rows = lr.rows || "";
-          m.vidMode = lr.vidMode || ""; m.dcVideoSrc = lr.dcVideoSrc || ""; m.dcVideoTitle = lr.dcVideoTitle || "";
+          m.vidMode = lr.vidMode || ""; m.dcVideoSrc = lr.dcVideoSrc || ""; m.dcVideoTitle = lr.dcVideoTitle || ""; m.ownFold = !!lr.fold;
         }
         break;
+      case "tbp-fold": m.fold = !m.fold; break;
+      case "tbe-fold": if (n[2] < m.tbChain.length) m.tbChain[n[2]].fold = !m.tbChain[n[2]].fold; else m.ownFold = !m.ownFold; break;
       case "tbv-add": (n.length > 2 ? m.tbChain[n[2]] : m).vidMode = "still"; break;
       case "tbv-del": (n.length > 2 ? m.tbChain[n[2]] : m).vidMode = ""; break;
       case "tbrp-add": (m.tbChain[n[2]].photos = m.tbChain[n[2]].photos || []).push({ url: "", alt: "", desc: "", land: false }); tbMark(m.tbChain[n[2]], 0); break;
