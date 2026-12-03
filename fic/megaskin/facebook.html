@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 22: Facebook | jockles.com</title>
+  <title>Megaskin, Chapter 24: Facebook | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="megaskin.css?v=b92cf976" id="creator-style">
@@ -35,33 +35,33 @@
       <!-- This page is made by tools/build-megaskin.py. Edit the chapter text in text/facebook.html instead. -->
       <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
       <p class="style-toggle"><button type="button" id="style-toggle">Hide Creator's Style</button></p>
-      <p class="chapter-nav"><a href="email-css.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="facebook-css.html">Next Chapter &rarr;</a></p>
+      <p class="chapter-nav"><a href="discord-css.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="facebook-css.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 22: Facebook</h3>
+        <h3 class="chapter-title">Chapter 24: Facebook</h3>
         <div id="workskin">
 <p>This chapter is Facebook as it looks now: a post with its reactions and comments, in the light or dark theme. It needs the Facebook CSS and the core.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s22-1">22.1 Facebook Posts</a></li>
-  <li><a href="#s22-2">22.2 The Parts of a Post</a>
+  <li><a href="#s24-1">24.1 Facebook Posts</a></li>
+  <li><a href="#s24-2">24.2 The Parts of a Post</a>
     <ul>
-      <li><a href="#s22-2-1">22.2.1 The Post</a></li>
-      <li><a href="#s22-2-2">22.2.2 The Top Line</a></li>
-      <li><a href="#s22-2-3">22.2.3 The Words</a></li>
-      <li><a href="#s22-2-4">22.2.4 The Photo</a></li>
-      <li><a href="#s22-2-5">22.2.5 Reactions and Buttons</a></li>
-      <li><a href="#s22-2-6">22.2.6 Comments</a></li>
-      <li><a href="#s22-2-7">22.2.7 The Comment Box</a></li>
+      <li><a href="#s24-2-1">24.2.1 The Post</a></li>
+      <li><a href="#s24-2-2">24.2.2 The Top Line</a></li>
+      <li><a href="#s24-2-3">24.2.3 The Words</a></li>
+      <li><a href="#s24-2-4">24.2.4 The Photo</a></li>
+      <li><a href="#s24-2-5">24.2.5 Reactions and Buttons</a></li>
+      <li><a href="#s24-2-6">24.2.6 Comments</a></li>
+      <li><a href="#s24-2-7">24.2.7 The Comment Box</a></li>
     </ul>
   </li>
 </ul>
 
 <p>Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
 
-<h3 id="s22-1">22.1 Facebook Posts</h3>
+<h3 id="s24-1">24.1 Facebook Posts</h3>
 
 <p>Here's Rose's post from set, with Shane, Rose and Ilya arguing about snacks in the comments. The full HTML is under it, and the rest of the chapter takes it apart.</p>
 
@@ -158,9 +158,9 @@
 
 </details>
 
-<h3 id="s22-2">22.2 The Parts of a Post</h3>
+<h3 id="s24-2">24.2 The Parts of a Post</h3>
 
-<h4 id="s22-2-1">22.2.1 The Post</h4>
+<h4 id="s24-2-1">24.2.1 The Post</h4>
 
 <p>A post is a <code>mob</code> box with <code>fb</code> and <code>post</code> added. Everything in this chapter goes inside it, in this order: the top line, the words, the photo, the reactions and buttons, the comments, and the comment box at the bottom. Leave out any part you don't need.</p>
 
@@ -221,7 +221,7 @@
 
 </details>
 
-<h4 id="s22-2-2">22.2.2 The Top Line</h4>
+<h4 id="s24-2-2">24.2.2 The Top Line</h4>
 
 <p>The top line is the picture, the name, and a grey line under the name with how long ago it was posted and who can see it. The three dots go on the right.</p>
 
@@ -256,7 +256,7 @@
 
 </details>
 
-<h4 id="s22-2-3">22.2.3 The Words</h4>
+<h4 id="s24-2-3">24.2.3 The Words</h4>
 
 <p>The words go in a <code>text</code> div, one <code>&lt;p&gt;</code> for each paragraph. Tag someone with a <code>fake-link</code> span (see <a href="core.html#fake-links">Links That Go Nowhere</a>): Facebook shows tagged names in bold blue.</p>
 
@@ -270,7 +270,7 @@
   &lt;p&gt;Night shoots all week. Someone please send snacks to set &lt;span class="fake-link"&gt;@Shane Hollander&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<h4 id="s22-2-4">22.2.4 The Photo</h4>
+<h4 id="s24-2-4">24.2.4 The Photo</h4>
 
 <p>A photo goes in a <code>photo</code> line after the words, and fills the width of the post. Use an <code>img</code> for a picture, or an <code>img-desc</code> span to describe one in words, like Rose's (see <a href="core.html#s2-6-1">Pictures and Alt Text</a>):</p>
 
@@ -282,7 +282,7 @@
 
 <pre><code>&lt;p class="photo"&gt;&lt;img src="https://example.com/set.jpg" alt="A film set at night, lit by one big lamp"&gt;&lt;/p&gt;</code></pre>
 
-<h4 id="s22-2-5">22.2.5 Reactions and Buttons</h4>
+<h4 id="s24-2-5">24.2.5 Reactions and Buttons</h4>
 
 <p>Under the photo are two lines. The <code>counts</code> line is the reactions people left, and the <code>stats</code> row is the Like, Comment and Share buttons with their numbers:</p>
 
@@ -313,11 +313,11 @@
 
 </details>
 
-<h4 id="s22-2-6">22.2.6 Comments</h4>
+<h4 id="s24-2-6">24.2.6 Comments</h4>
 
 <p>The comments go in an <code>fb-comments</code> div, after the buttons. It starts with an <code>fb-sort</code> line, for how they're sorted, then each comment in its own <code>fb-comment</code> div.</p>
 
-<h5 id="s22-2-6-1">22.2.6.1 A Comment</h5>
+<h5 id="s24-2-6-1">24.2.6.1 A Comment</h5>
 
 <p>A comment is the picture, a <code>main</code> line with the name in a <code>who</code> span and then the words, and a <code>bottom</code> line with the time, Like and Reply. Reactions on a comment go last in the bottom line, in a <code>reacts</code> span, and sit on the right:</p>
 
@@ -337,7 +337,7 @@
   &lt;p class="bottom"&gt;&lt;span&gt;1h&lt;/span&gt;&lt;span&gt;Like&lt;/span&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="reacts"&gt;&amp;#10084;&amp;#65039; 2&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<h5 id="s22-2-6-2">22.2.6.2 Replies</h5>
+<h5 id="s24-2-6-2">24.2.6.2 Replies</h5>
 
 <p>A reply goes inside the comment it answers, as another <code>fb-comment</code> after its bottom line. A reply to a reply goes inside that, and so on. Each one is a bit further in, with a smaller picture and a grey line down the left joining it to the comment above:</p>
 
@@ -379,7 +379,7 @@
 
 <p>Rose wrote the post, so her reply has an <code>fb-badge</code> span inside her <code>who</code> span, saying Author. It works on any comment, for any label you like.</p>
 
-<h5 id="s22-2-6-3">22.2.6.3 More Replies</h5>
+<h5 id="s24-2-6-3">24.2.6.3 More Replies</h5>
 
 <p>Facebook doesn't show every reply. An <code>fb-more</code> line, after a comment, stands in for the ones you don't want to write out:</p>
 
@@ -387,7 +387,7 @@
 
 <p>Rose's post at the top of the chapter has one after Shane's thread, then Ilya's second comment.</p>
 
-<h4 id="s22-2-7">22.2.7 The Comment Box</h4>
+<h4 id="s24-2-7">24.2.7 The Comment Box</h4>
 
 <p>The post ends with the box for writing a comment, in a <code>footer</code> line:</p>
 
@@ -401,7 +401,7 @@
         </div>
       </div>
 
-      <p class="chapter-nav"><a href="email-css.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="facebook-css.html">Next Chapter &rarr;</a></p>
+      <p class="chapter-nav"><a href="discord-css.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="facebook-css.html">Next Chapter &rarr;</a></p>
 </main>
 <footer>
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>

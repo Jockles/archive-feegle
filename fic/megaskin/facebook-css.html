@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 23: Facebook CSS | jockles.com</title>
+  <title>Megaskin, Chapter 25: Facebook CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="megaskin.css?v=b92cf976" id="creator-style">
@@ -35,50 +35,50 @@
       <!-- This page is made by tools/build-megaskin.py. Edit the chapter text in text/facebook-css.html instead. -->
       <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
       <p class="style-toggle"><button type="button" id="style-toggle">Hide Creator's Style</button></p>
-      <p class="chapter-nav"><a href="facebook.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="discord.html">Next Chapter &rarr;</a></p>
+      <p class="chapter-nav"><a href="facebook.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="icons.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 23: Facebook CSS</h3>
+        <h3 class="chapter-title">Chapter 25: Facebook CSS</h3>
         <div id="workskin">
 <p>This chapter goes through the CSS for the Facebook posts in the last chapter.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s23-1">23.1 Getting the CSS</a></li>
-  <li><a href="#s23-2">23.2 How the Module is Laid Out</a></li>
-  <li><a href="#s23-3">23.3 The Post</a>
+  <li><a href="#s25-1">25.1 Getting the CSS</a></li>
+  <li><a href="#s25-2">25.2 How the Module is Laid Out</a></li>
+  <li><a href="#s25-3">25.3 The Post</a>
     <ul>
-      <li><a href="#s23-3-1">23.3.1 The Top Line</a></li>
-      <li><a href="#s23-3-2">23.3.2 The Words and the Photo</a></li>
+      <li><a href="#s25-3-1">25.3.1 The Top Line</a></li>
+      <li><a href="#s25-3-2">25.3.2 The Words and the Photo</a></li>
     </ul>
   </li>
-  <li><a href="#s23-4">23.4 Reactions and Buttons</a></li>
-  <li><a href="#s23-5">23.5 Comments</a>
+  <li><a href="#s25-4">25.4 Reactions and Buttons</a></li>
+  <li><a href="#s25-5">25.5 Comments</a>
     <ul>
-      <li><a href="#s23-5-1">23.5.1 The Comment Box</a></li>
+      <li><a href="#s25-5-1">25.5.1 The Comment Box</a></li>
     </ul>
   </li>
-  <li><a href="#s23-6">23.6 Dark Theme</a></li>
+  <li><a href="#s25-6">25.6 Dark Theme</a></li>
 </ul>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
-<h3 id="s23-1">23.1 Getting the CSS</h3>
+<h3 id="s25-1">25.1 Getting the CSS</h3>
 
 <p>The CSS is here: <a href="css/facebook.css">jockles.com/fic/megaskin/css/facebook.css</a>. Paste the <a href="core-css.html">core</a> into your work skin first, then this underneath.</p>
 
-<h3 id="s23-2">23.2 How the Module is Laid Out</h3>
+<h3 id="s25-2">25.2 How the Module is Laid Out</h3>
 
 <p>The post comes first: the box, the top line, the words and the photo. Then the reactions and buttons, then the comments and the comment box, and the dark theme at the end.</p>
 
-<h3 id="s23-3">23.3 The Post</h3>
+<h3 id="s25-3">25.3 The Post</h3>
 
 <pre><code>#workskin .mob.fb { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }</code></pre>
 
 <p>The post is white with a thin grey edge, in Facebook's plain sans-serif.</p>
 
-<h4 id="s23-3-1">23.3.1 The Top Line</h4>
+<h4 id="s25-3-1">25.3.1 The Top Line</h4>
 
 <pre><code>/* top: picture, name, time, and the ... menu on the right */
 #workskin .fb .top { position: relative; min-height: 40px; margin: 0; padding: 0.75em 2.6em 0.5em 3.95em; }
@@ -101,7 +101,7 @@
 
 </details>
 
-<h4 id="s23-3-2">23.3.2 The Words and the Photo</h4>
+<h4 id="s25-3-2">25.3.2 The Words and the Photo</h4>
 
 <pre><code>/* the words, and a photo the width of the post */
 #workskin .fb .text { margin: 0; padding: 0 0.8em 0.1em 0.8em; }
@@ -124,7 +124,7 @@
 
 </details>
 
-<h3 id="s23-4">23.4 Reactions and Buttons</h3>
+<h3 id="s25-4">25.4 Reactions and Buttons</h3>
 
 <pre><code>/* counts: the reaction emoji, then the numbers. Now, only the emoji show, on the right; the buttons below show the numbers */
 #workskin .fb .counts { float: right; margin: 0; padding: 0.55em 0.8em; color: #65676b; font-size: 0.85em; }
@@ -150,7 +150,7 @@
 
 </details>
 
-<h3 id="s23-5">23.5 Comments</h3>
+<h3 id="s25-5">25.5 Comments</h3>
 
 <pre><code>/* each comment: picture, a main line (name and words), and a bottom line (time, Like, Reply, reactions on the right).
    A reply goes inside the comment it answers, and every level in gets a little smaller */
@@ -179,7 +179,7 @@
 
 </details>
 
-<h4 id="s23-5-1">23.5.1 The Comment Box</h4>
+<h4 id="s25-5-1">25.5.1 The Comment Box</h4>
 
 <pre><code>/* the comment box at the bottom */
 #workskin .fb .footer { margin: 0; padding: 0.5em 0.8em; border-top: 1px solid #ced0d4; color: #65676b; }
@@ -187,7 +187,7 @@
 
 <p>A grey line across, then a rounded grey box for writing in.</p>
 
-<h3 id="s23-6">23.6 Dark Theme</h3>
+<h3 id="s25-6">25.6 Dark Theme</h3>
 
 <pre><code>#workskin .mob.fb.theme-dark { border-color: #3e4042; background: #242526; color: #e4e6eb; }
 #workskin .fb.theme-dark .top .detail,
@@ -211,7 +211,7 @@
         </div>
       </div>
 
-      <p class="chapter-nav"><a href="facebook.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="discord.html">Next Chapter &rarr;</a></p>
+      <p class="chapter-nav"><a href="facebook.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="icons.html">Next Chapter &rarr;</a></p>
 </main>
 <footer>
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
