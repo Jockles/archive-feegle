@@ -565,6 +565,12 @@
 
 #workskin .tb .tog[open] .off { display: none; }
 
+/* the notes count can go up with the like too: put both numbers in the notes line.
+   <p class="tb-notes"><b><span class="off">4,217</span><span class="on">4,218</span> notes</b></p> */
+#workskin .tb .tb-notes .on { display: none; }
+#workskin .tb:has(.tog[open]) .tb-notes .on { display: inline; }
+#workskin .tb:has(.tog[open]) .tb-notes .off { display: none; }
+
 /* a liked heart is red and filled in: add liked to the stat, or let the reader click a tog */
 #workskin .tb .stat.liked .ic.ic-heart,
 #workskin .tb .tog[open] .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png); }
