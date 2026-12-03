@@ -2327,6 +2327,9 @@
     "blocks.N.earlier.N.date": "When they wrote it, like '05-11, 09:14'.",
     "blocks.N.earlier.N.who": "Who wrote it, like 'Yuna Hollander'.",
     "blocks.N.earlier.N.text": "What they wrote. Leave an empty line between paragraphs.",
+    "blocks.N.earlier.N.atts": "Files attached to this earlier email, at the bottom of its quote. Type the file name just as it shows, and pick its icon.",
+    "blocks.N.earlier.N.atts.N.name": "The file name, like 'seating-plan.doc (9 KB)'.",
+    "blocks.N.earlier.N.atts.N.kind": "The icon beside it: a paperclip, a document or a picture.",
     "blocks.N.earlier.N.colour": "With the Gmail theme, the colour of the circle with their initials.",
     "blocks.N.noBtns": "The bar of buttons at the bottom, like Reply and Forward.",
     "blocks.N.btns": "The buttons, typed in, one per line. Each look starts with its own.",
@@ -5592,19 +5595,19 @@
   function mailThemeLook(th) { var g = MAIL_LOOKS.filter(function (x) { return x.looks[0][0].slice(0, 2) === th; })[0]; return g ? g.looks[g.looks.length - 1][0] : ""; }
   // a Gmail look: the subject line, one email and the reply buttons, like a Gmail thread
   // an earlier email in an Email with replies, quoted above the newest one
-  function newEarlier() { return { date: "", who: "", text: "", colour: "" }; }
+  function newEarlier() { return { date: "", who: "", text: "", colour: "", atts: [] }; }
   // an Email with replies saved before the quotes: the last email is the newest, the others go above it
   function mailFromStack(b) {
     var mm = b.mm.slice(), e = mm.pop() || {};
     ["from", "fromAcc", "fromText", "to", "cc", "body", "sig"].forEach(function (k) { b[k] = e[k] || ""; });
     b.atts = e.atts || [];
-    b.earlier = mm.map(function (x) { var c = char(x.from); return { date: x.date || "", who: t(x.fromText) || t(x.name) || (c ? nameOf(c) : ""), text: x.body || "", colour: x.colour || "" }; });
+    b.earlier = mm.map(function (x) { var c = char(x.from); return { date: x.date || "", who: t(x.fromText) || t(x.name) || (c ? nameOf(c) : ""), text: x.body || "", colour: x.colour || "", atts: x.atts || [] }; });
     delete b.mm;
   }
   function mailGm(b) { b.gmLabel = "Inbox"; b.noTitle = false; b.noFooter = false; b.noReplyAll = false; b.gm1 = newGmEmail(""); }
   function gmView(b) {
     return { theme: b.theme, width: b.width, scroll: b.scroll, noTitle: b.noTitle, subject: b.subject, gmLabel: b.gmLabel, noFooter: b.noFooter, noReplyAll: b.noReplyAll,
-      gms: b.type === "mailre" ? b.earlier.map(function (e) { return { from: "", name: e.who, colour: e.colour, addr: "", date: e.date, to: "", body: e.text, atts: [] }; }).concat([b.gm1]) : [b.gm1] };
+      gms: b.type === "mailre" ? b.earlier.map(function (e) { return { from: "", name: e.who, colour: e.colour, addr: "", date: e.date, to: "", body: e.text, atts: e.atts || [] }; }).concat([b.gm1]) : [b.gm1] };
   }
   var MAIL_WIDTHS = [["", "Phone width"], [MAIL_WINDOW, "Three quarter"], ["wide", "Full width"]];
   // looks with icons: these symbols in the title bar, and these buttons, get their icon
@@ -5664,12 +5667,16 @@
   }
   // an earlier email: "(date), (who) wrote:" and then their words
   function earlierHTML(q) {
-    if (!t(q.date) && !t(q.who) && !t(q.text)) return [];
-    return ['<div class="quote">', "  <p>" + esc([t(q.date), t(q.who)].filter(Boolean).join(", ") + " wrote:") + "</p>"].concat(mailParas(q.text).map(function (p) { return "  " + p; })).concat(["</div>"]);
+    var att = mailAtt(q);
+    if (!t(q.date) && !t(q.who) && !t(q.text) && !att.length) return [];
+    return ['<div class="quote">', "  <p>" + esc([t(q.date), t(q.who)].filter(Boolean).join(", ") + " wrote:") + "</p>"].concat(mailParas(q.text).concat(att).map(function (p) { return "  " + p; })).concat(["</div>"]);
   }
   function earlierBack(q) {
-    var ps = kids(q); if (!ps.length || ps.some(function (p) { return !is(p, "p") || p.attributes.length; })) no();
-    var line = ps.shift().textContent, m = line.match(/^(.*), (.*?) wrote:$/), e = newEarlier();
+    var ps = kids(q), e = newEarlier();
+    // its attachments, last in the quote
+    if (ps.length > 1 && is(ps[ps.length - 1], "p.mail-field") && (kids(ps[ps.length - 1])[0] || {}).textContent === "Attached:") attsBack(inl(ps.pop()).slice(1), e.atts);
+    if (!ps.length || ps.some(function (p) { return !is(p, "p") || p.attributes.length; })) no();
+    var line = ps.shift().textContent, m = line.match(/^(.*), (.*?) wrote:$/);
     if (m) { e.date = m[1]; e.who = m[2]; } else if ((m = line.match(/^(.*) wrote:$/))) e.who = m[1]; else no();
     e.text = ps.map(function (p) { return textBack(inl(p)); }).join("\n\n");
     return e;
@@ -5775,6 +5782,7 @@
         field(E + ".who", "Who wrote it", { ph: "Yuna Hollander" }) + "</div>" +
         (gm ? "<div>" + field(E + ".colour", "Circle colour", { type: "select", options: Object.keys(COLOURS).map(function (k) { return [k, COLOUR_NAMES[k]]; }) }) + "</div>" : "") + "</div>" +
         field(E + ".text", "What they wrote", { type: "area", rows: 3, ph: "Dinner on Sunday at six." }) +
+        '<p class="tut-lab"><b>Attachments</b>' + help(E + ".atts") + "</p>" + attRows(E + ".atts", e.atts || (e.atts = []), "ea-att-add:" + i + ":" + k, "ea-att-del:" + i + ":" + k) +
         "<p>" + btn("ea-up:" + i + ":" + k, "&uarr;", "Move up") + btn("ea-down:" + i + ":" + k, "&darr;", "Move down") + btn("ea-del:" + i + ":" + k, "&times;", "Delete this email") + "</p></li>");
     });
     h.push("</ol><p>" + btn("ea-add:" + i, "+ Add an earlier email") + "</p>");
@@ -6514,6 +6522,8 @@
       case "ea-del": b.earlier.splice(n[1], 1); break;
       case "ea-up": move(b.earlier, n[1], -1); break;
       case "ea-down": move(b.earlier, n[1], 1); break;
+      case "ea-att-add": b.earlier[n[1]].atts.push({ name: "", kind: "" }); break;
+      case "ea-att-del": b.earlier[n[1]].atts.splice(n[2], 1); break;
       case "gm1-att-add": b.gm1.atts.push({ name: "", kind: "" }); break;
       case "gm1-att-del": b.gm1.atts.splice(n[1], 1); break;
       case "gm-att-add": b.gms[n[1]].atts.push({ name: "", kind: "" }); break;
