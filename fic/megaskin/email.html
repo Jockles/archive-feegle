@@ -105,6 +105,7 @@
     <div class="quote">
       <p>24-01, 18:02, Shane Hollander wrote:</p>
       <p>Do I really have to sign them all again? I signed them last year.</p>
+      <p><span class="mail-attachment img">signed-last-year.jpg (64 KB)</span></p>
     </div>
     <p>Hi Shane,</p>
     <p>Yes. Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.</p>
@@ -130,6 +131,7 @@
     &lt;div class="quote"&gt;
       &lt;p&gt;24-01, 18:02, Shane Hollander wrote:&lt;/p&gt;
       &lt;p&gt;Do I really have to sign them all again? I signed them last year.&lt;/p&gt;
+      &lt;p&gt;&lt;span class="mail-attachment img"&gt;signed-last-year.jpg (64 KB)&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
     &lt;p&gt;Hi Shane,&lt;/p&gt;
     &lt;p&gt;Yes. Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.&lt;/p&gt;
@@ -261,6 +263,7 @@
     <div class="quote">
       <p>24-01, 18:02, Shane Hollander wrote:</p>
       <p>Do I really have to sign them all again? I signed them last year.</p>
+      <p><span class="mail-attachment img">signed-last-year.jpg (64 KB)</span></p>
     </div>
     <p>Hi Shane,</p>
   </div>
@@ -269,13 +272,16 @@
 <pre><code>&lt;div class="quote"&gt;
   &lt;p&gt;24-01, 18:02, Shane Hollander wrote:&lt;/p&gt;
   &lt;p&gt;Do I really have to sign them all again? I signed them last year.&lt;/p&gt;
+  &lt;p&gt;&lt;span class="mail-attachment img"&gt;signed-last-year.jpg (64 KB)&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+
+<p>If the earlier email had attachments, they go at the bottom of its own text, inside its <code>quote</code>, in a paragraph of their own. Use the same <code>mail-attachment</code> spans as the Attached line, with no "Attached:" label.</p>
 
 <p>It's the same <code>quote</code> as a replied-to message in iMessage, WhatsApp and Twitter DMs. Every look in this chapter shows it the way its own app did: a grey bar down the side, or a line across the top.</p>
 
 <h5 id="s20-1-3-6">20.1.3.6 Email Threads</h5>
 
-<p>A thread is a reply with more than one email quoted, like the top example. The From, To and Subject lines are the newest email's. In the body, the earlier emails go first, oldest at the top, each in its own <code>quote</code> div. Put them side by side, never one inside another. Then the newest email's own words and signature go underneath:</p>
+<p>A thread is a reply with more than one email quoted, like the top example. The From, To and Subject lines are the newest email's. In the body, the earlier emails go first, oldest at the top, each in its own <code>quote</code> div. Put them side by side, never one inside another. Each quoted email keeps its own attachments at the bottom of its quote, like Shane's photo in the top example. Then the newest email's own words and signature go underneath:</p>
 
 <pre><code>&lt;div class="mail-body"&gt;
   &lt;div class="quote"&gt;
@@ -285,6 +291,7 @@
   &lt;div class="quote"&gt;
     &lt;p&gt;24-01, 18:02, Shane Hollander wrote:&lt;/p&gt;
     &lt;p&gt;Do I really have to sign them all again? I signed them last year.&lt;/p&gt;
+    &lt;p&gt;&lt;span class="mail-attachment img"&gt;signed-last-year.jpg (64 KB)&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
   &lt;p&gt;Hi Shane,&lt;/p&gt;
   [the rest of Yuna's reply]
