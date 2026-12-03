@@ -74,6 +74,9 @@
     .fb-group[open] > summary { margin-bottom: 2px; font-weight: bold; }
     .fb-acct { border-left: 3px solid var(--rule, #ccc); padding: 2px 0 4px 8px; margin: 6px 0; }
     .fb-note { margin: 4px 0 8px; opacity: 0.8; }
+    .fb-pic { display: flex; align-items: center; gap: 6px; flex: 1 1 100%; min-width: 0; } /* a picture link box with its ? beside it */
+    .fb-pic > input, .fb-pic > textarea { flex: 1; min-width: 0; width: auto; }
+    .tut-help a { color: inherit; text-decoration: underline; } /* a link inside a help note */
     .fb-reblogs { margin-left: 14px; } /* Tumblr: the reblogs sit under the original post */
     .fb-acct > input, .fb-acct > label { margin-top: 3px; }
     .fb-acct > summary { margin: 0; }
@@ -270,7 +273,7 @@
 <script src="profile-css.js?v=4"></script>
 <script src="class-names.js?v=21"></script>
 <script src="fic-builder-examples.js?v=75"></script>
-<script src="fic-builder.js?v=208"></script>
+<script src="fic-builder.js?v=210"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
