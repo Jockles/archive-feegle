@@ -1388,6 +1388,20 @@
 
 <p>Without a photo, the 2013 app shows a blue background. The other looks hide the photo, so you can leave it in if you switch looks.</p>
 
+<details>
+<summary>Options: the text colour over the photo</summary>
+
+<p>Pictures are all different, so if the words are hard to read over yours, there are two ways to fix it:</p>
+
+<ul>
+  <li>For a bright picture, add <code>dark-text</code> beside <code>ym13</code>. The lines go pale and see-through, with dark text: <code>&lt;div class="mob mail ym13 dark-text"&gt;</code></li>
+  <li>For any other colour, find the rule marked <code>CHANGE THE TEXT COLOUR OVER THE PHOTO HERE</code> near the end of the Yahoo Mail CSS, and change <code>#ffffff</code> to the colour you want. Every word over the picture follows it. With <code>dark-text</code>, change <code>#1a1a1a</code> in the rule marked <code>CHANGE THE DARK TEXT COLOUR HERE</code> instead.</li>
+</ul>
+
+<p>As a rule, pick light text for a dark picture, and dark text for a light one.</p>
+
+</details>
+
 <h3 id="s20-7">20.7 Outlook Emails</h3>
 
 <p>Outlook, from when Hotmail became Outlook.com in 2012 to the app now. It's the plain email with a look added beside <code>mob mail</code>, so it's built exactly the same way (see <a href="email.html#s20-3">Plain Emails</a>), and everything there works here too. It's a module of its own, so it only needs the core.</p>
