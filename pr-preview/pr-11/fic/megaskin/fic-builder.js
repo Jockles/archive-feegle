@@ -2139,7 +2139,8 @@
     var type = opts.type || "text";
     var lab = label ? '<label for="' + id + '">' + label + "</label>" : "";
     if (lab && opts.labHelp) lab = '<div class="tut-lab">' + lab + opts.labHelp + "</div>";
-    if (type === "check") return '<label class="ck"><input type="checkbox" id="' + id + '" data-bind="' + path + '"' + (v ? " checked" : "") + (opts.re ? " data-re" : "") + "> " + label + "</label>";
+    // inv: the tick shows the thing, and the setting behind it says "no ..." (ticked means it's there)
+    if (type === "check") return '<label class="ck"><input type="checkbox" id="' + id + '" data-bind="' + path + '"' + ((opts.inv ? !v : v) ? " checked" : "") + (opts.inv ? " data-inv" : "") + (opts.re ? " data-re" : "") + "> " + label + "</label>";
     if (type === "select") {
       return lab + '<select id="' + id + '" data-bind="' + path + '"' + (opts.re ? " data-re" : "") + ">" + opts.options.map(function (o) {
         return '<option value="' + esc(o[0]) + '"' + (String(v) === String(o[0]) ? " selected" : "") + ">" + esc(o[1]) + "</option>";
@@ -2549,7 +2550,7 @@
       : t(m.rbFrom) ? field(P + ".rbFrom", old ? "Reblogged from (in the top line)" : "Reblogged from (shown by the time)", { re: true }) : "") + "</div>";
     if (m.open) {
       h.push('<div class="fb-extras">' + fmtButtons());
-      h.push('<h4 class="fb-h">The name line at the top</h4>' + '<p class="hint">It\'s the blog of the last reblog below (or of the original post).</p>' + field(P + ".noTop", "No name line at the top", { type: "check", re: true }));
+      h.push('<h4 class="fb-h">The name line at the top</h4>' + '<p class="hint">It\'s the blog of the last reblog below (or of the original post).</p>' + field(P + ".noTop", "Name line at the top", { type: "check", re: true, inv: true }));
       // old Tumblr had no green reblog badge
       if (!m.noTop) h.push('<div class="fb-row">' +
         (old ? "" : field(P + ".reblog", "Green reblog badge", { type: "check" })) + field(P + ".follow", "Follow button", { type: "check" }) +
@@ -2608,7 +2609,7 @@
     }
     // the tags, then the notes, after every reblog
     h.push('<h4 class="fb-h">Tags</h4>' + field(P + ".tbTags", "", { ph: "#cats #the cat is right" }));
-    h.push('<h4 class="fb-h">Notes, reblogs and likes</h4>' + field(P + ".noStats", "No replies, reblogs and likes row", { type: "check", re: true }));
+    h.push('<h4 class="fb-h">Notes, reblogs and likes</h4>' + field(P + ".noStats", tbIsOld(b, m) ? "Notes, reblog and like row" : "Replies, reblogs and likes row", { type: "check", re: true, inv: true }));
     if (tbIsOld(b, m)) {
       // old style: the notes add up the three numbers (easy to switch to the new style), or are just a total (copied from an old post)
       if (m.notesWay == null) m.notesWay = tbNotesWay(m);
@@ -2621,8 +2622,8 @@
       if (!m.noStats) h.push('<div class="fb-row">' + field(P + ".tbLike", "Clickable like", { type: "check", re: true }) + (m.tbLike ? field(P + ".liked", "Already liked", { type: "check" }) : "") + "</div>");
       h.push('<div class="fb-row">' + field(P + ".btnsTop", "Buttons at the top", { type: "check" }) + field(P + ".dateTop", "Date at the top", { type: "check" }) + "</div>");
     } else {
-    if (!m.noStats) h.push('<div class="fb-grid"><div>' + field(P + ".replies", "Replies", { ph: "31" }) + field(P + ".noReplies", "No replies button", { type: "check" }) + "</div><div>" +
-        field(P + ".reblogs", "Reblogs", { ph: "1,204" }) + "</div><div>" + field(P + ".likes", "Likes", { ph: "2,982" }) + "</div><div>" + field(P + ".noShare", "No share button", { type: "check" }) + "</div></div>");
+    if (!m.noStats) h.push('<div class="fb-grid"><div>' + field(P + ".replies", "Replies", { ph: "31" }) + field(P + ".noReplies", "Replies button", { type: "check", inv: true }) + "</div><div>" +
+        field(P + ".reblogs", "Reblogs", { ph: "1,204" }) + "</div><div>" + field(P + ".likes", "Likes", { ph: "2,982" }) + "</div><div>" + field(P + ".noShare", "Share button", { type: "check", inv: true }) + "</div></div>");
     if (!m.noStats) h.push('<div class="fb-row">' + field(P + ".tbLike", "Clickable like", { type: "check", re: true }) + (m.tbLike ? field(P + ".liked", "Already liked", { type: "check" }) : "") + "</div>");
     h.push('<div class="fb-grid"><div>' + field(P + ".via", "Where it came from", { ph: "via Tumblr for iPhone" }) + "</div><div>" + field(P + ".notes", "Notes", { ph: "4,812" }) + "</div><div>" +
         field(P + ".notesDate", "Date after the notes", { ph: "Mar 16th, 2014" }) + "</div></div>");
@@ -5711,7 +5712,7 @@
   function onInput(e) {
     var el = e.target, path = el.getAttribute("data-bind");
     if (!path) return;
-    var v = el.type === "checkbox" ? el.checked : el.value;
+    var v = el.type === "checkbox" ? el.hasAttribute("data-inv") ? !el.checked : el.checked : el.value;
     set(path, v);
     // a dashboard's style sets every post on it (each can still be changed on its own)
     var dash = path.match(/^blocks\.(\d+)\.tbOld$/);
