@@ -403,7 +403,7 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Tumblr: a reblog chain",
+    label: "Tumblr post: a reblog chain",
     cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "fridge-enthusiast", colour: "8", initials: "FE", showInitials: true}, {name: "sleepy-teapot-82", colour: "5", showInitials: true, pic: "https://images.squidge.org/images/2026/11/16/tumblrcube.png", alt: "Profile picture of sleepy-teapot-82, Tumblr's default cube on blue", picColour: true}],
     chat: {type: "tbone"},
     msgs: [
@@ -411,7 +411,7 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Tumblr: a poll",
+    label: "Tumblr post: a poll",
     cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}],
     chat: {type: "tbone"},
     msgs: [
@@ -419,7 +419,7 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Tumblr: a dashboard",
+    label: "Tumblr dashboard",
     cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "Rose", profile: "rose"}, {name: "benchwarmer88", colour: "3", showInitials: false}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
     chat: {type: "tbfeed", top: "plain", tbTabs: true, tbTab: "0", tbNav: true, tbNavOn: "0"},
     msgs: [
@@ -431,9 +431,9 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Tumblr: an old-style reblog chain",
+    label: "Tumblr old-style post: a reblog chain",
     cast: [{name: "Shane", profile: "shane"}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
-    chat: {type: "tbone"},
+    chat: {type: "tbold"},
     msgs: [
       ["Shane", "he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word", {tbChain: [{who: "luca-blogs-things", text: "hot take: the zamboni driver is the most powerful person in any building"}], oldStyle: true, noTop: true, noStats: true}]
     ]

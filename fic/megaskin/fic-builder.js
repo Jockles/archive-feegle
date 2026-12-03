@@ -39,8 +39,9 @@
     igfeed: "Instagram feed",
     igone: "Instagram single posts",
     igdm: "Instagram DM",
-    tbfeed: "Tumblr feed",
-    tbone: "Tumblr posts",
+    tbfeed: "Tumblr dashboard",
+    tbone: "Tumblr post",
+    tbold: "Tumblr old-style post",
     dc: "Discord channel",
     dcdm: "Discord DM",
     raw: "HTML, as it was"
@@ -164,7 +165,10 @@
   function starter() { loadExample(0); S.blocks.forEach(function (b) { if (b.type !== "text" && b.type !== "raw" && !b.theme) b.theme = "theme-dark"; }); }
   // a timeline saved before timelines always had the app screen becomes single tweets
   // work saved before: a timeline with no app screen is single tweets now, and the auto theme is gone (light)
-  function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; if (b.type === "igfeed" && b.igStories === undefined) b.igStories = true; if (b.type === "dc" && dcDmChan(b.chan)) b.type = "dcdm"; }
+  function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; if (b.type === "igfeed" && b.igStories === undefined) b.igStories = true; if (b.type === "dc" && dcDmChan(b.chan)) b.type = "dcdm"; if (b.type === "tbone" && tbAllOld(b)) b.type = "tbold"; }
+  // Tumblr: every post in it is old style (each reblog in a box, inside the one after it)
+  function tbAllOld(b) { return b.msgs.length > 0 && b.msgs.every(function (m) { return m.oldStyle; }); }
+  function tbIsOld(b, m) { return b.type === "tbold" || !!m.oldStyle; }
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function load() {
@@ -1295,24 +1299,24 @@
       (t(m.rbFrom) ? "Reblogged <b>" + esc(t(m.rbFrom)) + "</b> &middot; " : "") + esc(t(m.time))));
     var T = [];
     if (t(m.title)) T.push('<p class="title">' + fmt(t(m.title)) + "</p>");
-    var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), own = tbParas(m.text, tbPhotos(m));
-    if (m.oldStyle) { T = T.concat(tbNest(chain, own)); own = []; }
+    var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), own = tbParas(m.text, tbPhotos(m)), old = tbIsOld(b, m);
+    if (old) { T = T.concat(tbNest(chain, own)); own = []; }
     else chain.forEach(function (e) {
       T.push('<div class="tb-reblog">');
       T = T.concat(tbBlogLine("tb-blog", e, esc(t(e.time))), tbParas(e.text, tbPhotos(e)), ["</div>"]);
     });
-    if (!m.oldStyle) (m.asks || []).forEach(function (q) {
+    if (!old) (m.asks || []).forEach(function (q) {
       var qc = char(q.who); if (!qc) return;
       var qa = accOf(qc, q.acc, "tb");
       T.push('<div class="tb-ask">', '<p class="tb-asker">' + tbAskPfp(qc, qa) + '<span class="hide"> </span><b>' + tbNameHTML(qc, qa) + "</b> " + esc(t(q.verb) || "asked") + ":</p>");
       T = T.concat(tbParas(q.text), ["</div>"]);
     });
-    if (t(m.quote) && !m.oldStyle) { T.push('<p class="quote">' + fmt(t(m.quote)) + "</p>"); if (t(m.source)) T.push('<p class="tb-source">&mdash; ' + fmt(t(m.source)) + "</p>"); }
+    if (t(m.quote) && !old) { T.push('<p class="quote">' + fmt(t(m.quote)) + "</p>"); if (t(m.source)) T.push('<p class="tb-source">&mdash; ' + fmt(t(m.source)) + "</p>"); }
     var chat = t(m.chat).split(/\n/).map(t).filter(Boolean);
-    if (chat.length && !m.oldStyle) T = T.concat(['<div class="tb-chat">'], chat.map(function (l) { var k = l.match(/^([^:]+):\s*(.*)$/); return k ? "<p><b>" + esc(k[1]) + ":</b> " + fmt(k[2]) + "</p>" : "<p>" + fmt(l) + "</p>"; }), ["</div>"]);
+    if (chat.length && !old) T = T.concat(['<div class="tb-chat">'], chat.map(function (l) { var k = l.match(/^([^:]+):\s*(.*)$/); return k ? "<p><b>" + esc(k[1]) + ":</b> " + fmt(k[2]) + "</p>" : "<p>" + fmt(l) + "</p>"; }), ["</div>"]);
     T = T.concat(own);
-    // a poll goes last, after the words
-    if (t(m.poll) && !m.oldStyle) { pollTb = { who: char(m.pollVoter) }; try { T = T.concat(twPoll(m)); } finally { pollTb = null; } }
+    // a poll goes last, after the words (old Tumblr had no polls, but one can still go on an old-style post)
+    if (t(m.poll) && has(m, "hasPoll")) { pollTb = { who: char(m.pollVoter) }; try { T = T.concat(twPoll(m)); } finally { pollTb = null; } }
     if (T.length) L = L.concat(['<div class="text">'], T, ["</div>"]);
     var tags = t(m.tbTags).split(/\s*(?=#)/).map(t).filter(Boolean);
     if (tags.length) L.push('<p class="tb-tags">' + tags.map(esc).join(" &nbsp;") + "</p>");
@@ -1330,14 +1334,14 @@
     L = L.concat(m.viaFirst ? foot.concat(st) : st.concat(foot));
     if (!L.length) return [];
     L = L.map(function (l) { return l.replace(/·/g, "&middot;"); });
-    var open = b.type === "tbone" ? '<div class="mob tb post' + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : '<div class="mob tb post' + themeCls(b) + '">';
+    var open = b.type !== "tbfeed" ? '<div class="mob tb post' + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : '<div class="mob tb post' + themeCls(b) + '">';
     return [open].concat(L, ["</div>"]);
   }
   var TB_NAV = [["home", 8962], ["search", 128269], ["community", 128101], ["activity", 9889], ["profile", 128100]];
   var TB_TABS = ["Following", "For you", "Your tags"];
   function tbFeedHTML(b) {
     var posts = b.msgs.map(function (m) { return tbPostHTML(b, m).join("\n"); }).filter(Boolean);
-    if (b.type === "tbone") return posts.join("\n\n");
+    if (b.type !== "tbfeed") return posts.join("\n\n");
     var L = ['<div class="tb-feed app' + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '<div class="app-screen">'];
     if (b.top !== "none") L.push('<p class="header"><span class="logo">t</span><span class="icon ic ic-tb-shop">&#127978;</span></p>');
     if (b.tbTabs !== false) L.push('<p class="tabs">' + TB_TABS.map(function (x, k) { return '<span class="tab' + (k === (+b.tbTab || 0) ? " on" : "") + '">' + x + "</span>"; }).join("") + '<span class="icon ic ic-tb-filter">&#8801;</span></p>');
@@ -2433,9 +2437,13 @@
       field(X + ".checks", "", { type: "select", options: [["", "No checkmarks"], ["2", "2 checkmarks"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"], ["blue", "2 blue"]] }) + "</div>" +
       (isProfile(c) ? accField(X + ".acc", c, "tb") : "");
   }
-  // a video: none, a still (the first picture, with a play button) or the real thing
-  function tbVidFields(P, x) {
-    var h = field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button (the first picture)"], ["real", "A video that really plays (its embed code or link)"]] });
+  // a video, added like a picture: a still (the first picture, with a play button) or the real thing
+  // act is the end of the buttons' names (the post, or which reblog)
+  function tbVidBtn(x, act) { return x.vidMode ? "" : " " + btn("tbv-add:" + act, "+ Video"); }
+  function tbVidFields(P, x, act) {
+    if (!x.vidMode) return "";
+    var h = '<div class="fb-row">' + field(P + ".vidMode", "Video", { type: "select", re: true, options: [["still", "A still with a play button (the first picture)"], ["real", "A video that really plays (its embed code or link)"]] }) +
+      btn("tbv-del:" + act, "&times;", "Remove the video") + "</div>";
     if (x.vidMode === "real") h += '<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>";
     return h;
   }
@@ -2447,35 +2455,47 @@
       return '<div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)" }) +
         field(K + ".land", "Landscape", { type: "check" }) + btn("tbrp-del:" + bi + ":" + mi + ":" + k + ":" + j, "&times;", "Remove") + "</div>";
     }).join("");
-    h += btn("tbrp-add:" + bi + ":" + mi + ":" + k, "+ Picture");
+    h += btn("tbrp-add:" + bi + ":" + mi + ":" + k, "+ Picture") + tbVidBtn(e, bi + ":" + mi + ":" + k);
     if (e.photos.length > 1 && e.vidMode !== "still") h += field(X + ".rows", "", { ph: "Pictures per row: 1 2" });
-    return h + tbVidFields(X, e);
+    return h + tbVidFields(X, e, bi + ":" + mi + ":" + k);
   }
+  // in the order things were added to it: the original post first, then each reblog, then this blog's own comment last
   function tbRow(b, bi, m, mi) {
-    var P = "blocks." + bi + ".msgs." + mi, h = [], old = !!m.oldStyle;
+    var P = "blocks." + bi + ".msgs." + mi, h = [], old = tbIsOld(b, m), c = char(m.from);
     if (!m.tbChain) m.tbChain = []; if (!m.asks) m.asks = [];
+    var chain = m.tbChain.length > 0;
     h.push('<li class="fb-msg"><div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) +
       field(P + ".time", "", { ph: "2h ago", cls: "fb-time" }) + field(P + ".noTop", "No name line at the top", { type: "check", re: true }) + rowTools(bi, mi, m, true) + "</div>");
-    h.push(field(P + ".text", "", { type: "area", rows: 2, ph: "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }));
-    h.push(pictureRows(P, bi, mi, m, 10, true));
-    h.push(tbVidFields(P, m));
-    if (m.photos.length > 1 && m.vidMode !== "still") h.push(field(P + ".rows", "Pictures per row", { ph: "1 2 (one, then two side by side)" }));
     if (m.open) {
-      var c = char(m.from);
       h.push('<div class="fb-extras">' + fmtButtons());
       if (!m.noTop) h.push('<h4 class="fb-h">The name line</h4>' + (isProfile(c) ? accField(P + ".acc", c, "tb") : "") + '<div class="fb-row">' +
         field(P + ".reblog", "Green reblog badge", { type: "check" }) + field(P + ".follow", "Follow button", { type: "check" }) +
         field(P + ".checks", "", { type: "select", options: [["", "No checkmarks"], ["2", "2 checkmarks"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"], ["blue", "2 blue"]] }) + "</div>" +
         field(P + ".rbFrom", "Reblogged from", { ph: "sleepy-teapot-82" }));
       h.push(field(P + ".title", "", { ph: "A title, in big letters at the top (optional)" }));
-      h.push('<h4 class="fb-h">The reblog chain, oldest first</h4>' + field(P + ".oldStyle", "Old style: each reblog in a box, inside the one after it", { type: "check", re: true }));
+      // on a dashboard (or a run of posts with one already old style) each post can be old or new style
+      if (b.type === "tbfeed" || b.type === "tbone" && m.oldStyle) h.push(field(P + ".oldStyle", "Old-style post: each reblog in a box, inside the one after it", { type: "check", re: true }));
+      h.push("</div>");
+    }
+    // the reblog chain, oldest first: the original post, then what each blog added
+    if (chain || m.open) {
+      h.push('<div class="fb-extras"><h4 class="fb-h">' + (chain ? "Original post and reblogs" : "Reblogs") + "</h4>");
       m.tbChain.forEach(function (e, k) {
         var X = P + ".tbChain." + k;
-        h.push('<div class="fb-acct">' + (old ? '<div class="fb-row">' + field(X + ".who", "", { type: "select", options: castOptions() }) + "</div>" : tbBlogFields(X, e, "5h ago")) +
+        h.push('<div class="fb-acct"><p class="hint"><b>' + (k === 0 ? "The original post" : "Reblog " + k) + "</b></p>" + (old ? '<div class="fb-row">' + field(X + ".who", "", { type: "select", options: castOptions() }) + "</div>" : tbBlogFields(X, e, "5h ago")) +
           '<div class="fb-row">' + field(X + ".text", "", { type: "area", rows: 2, ph: k === 0 ? "The first post, one paragraph per line. A line saying [photos] is where the pictures go" : "What they added" }) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
           tbEntryPics(X, bi, mi, k, e) + "</div>");
       });
-      h.push(btn("tbr-add:" + bi + ":" + mi, "+ Reblog"));
+      h.push(btn("tbr-add:" + bi + ":" + mi, "+ Reblog") + "</div>");
+    }
+    // this blog's own words: the post itself, or (with reblogs above) what they added last
+    if (chain) h.push('<p class="hint"><b>' + esc(c ? nameOf(c) : "Their") + (c ? "'s" : "") + " reblog, added last</b></p>");
+    h.push(field(P + ".text", "", { type: "area", rows: 2, ph: chain ? "What they added when they reblogged it, one paragraph per line" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }));
+    h.push(pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi));
+    h.push(tbVidFields(P, m, bi + ":" + mi));
+    if (m.photos.length > 1 && m.vidMode !== "still") h.push(field(P + ".rows", "Pictures per row", { ph: "1 2 (one, then two side by side)" }));
+    if (m.open) {
+      h.push('<div class="fb-extras">');
       if (!old) {
         h.push('<h4 class="fb-h">Asks</h4>');
         m.asks.forEach(function (q, k) {
@@ -2488,8 +2508,15 @@
         h.push('<h4 class="fb-h">Quote or chat post</h4>' + field(P + ".quote", "", { ph: "A quote, in big letters" }) + field(P + ".source", "", { ph: "Who said it" }) +
           field(P + ".chat", "", { type: "area", rows: 2, ph: "A chat post, one line each:\nShane: why are you awake" }));
       }
-      h.push('<h4 class="fb-h">Along the bottom</h4>' + field(P + ".tbTags", "", { ph: "#cats #the cat is right" }) +
-        field(P + ".noStats", "No replies, reblogs and likes row", { type: "check", re: true }));
+      // polls are only on new Tumblr: an old-style post only shows one that's already there
+      if (m.hasPoll === undefined) m.hasPoll = has(m, "hasPoll");
+      if (!old || m.hasPoll) {
+        h.push('<h4 class="fb-h">Poll</h4>' + field(P + ".hasPoll", "A poll", { type: "check", re: true }));
+        if (old) h.push('<p class="hint">Polls weren\'t on old Tumblr, but this one stays as it is.</p>');
+        if (m.hasPoll) h.push(pollFields(P, m, true));
+      }
+      h.push('<h4 class="fb-h">Tags</h4>' + field(P + ".tbTags", "", { ph: "#cats #the cat is right" }));
+      h.push('<h4 class="fb-h">Notes, reblogs and likes</h4>' + field(P + ".noStats", "No replies, reblogs and likes row", { type: "check", re: true }));
       if (!m.noStats) h.push('<div class="fb-grid"><div>' + field(P + ".replies", "Replies", { ph: "31" }) + field(P + ".noReplies", "No replies button", { type: "check" }) + "</div><div>" +
         field(P + ".reblogs", "Reblogs", { ph: "1,204" }) + "</div><div>" + field(P + ".likes", "Likes", { ph: "2,982" }) + "</div><div>" + field(P + ".noShare", "No share button", { type: "check" }) + "</div></div>");
       h.push('<div class="fb-grid"><div>' + field(P + ".via", "Via (old style)", { ph: "oghollanovtruther" }) + "</div><div>" + field(P + ".notes", "Notes", { ph: "4,812" }) + "</div><div>" +
@@ -2506,6 +2533,9 @@
       field(P + ".scroll", feed ? "Long dashboards" : "Long posts", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>");
     if (feed) {
       if (b.tbTabs === undefined) b.tbTabs = true; if (b.tbNav === undefined) b.tbNav = true;
+      if (b.tbOld === undefined) b.tbOld = tbAllOld(b) ? "old" : "";
+      h.push(field(P + ".tbOld", "Posts on this dashboard", { type: "select", re: true, options: [["", "New style"], ["old", "Old style (each reblog in a box)"]] }) +
+        (b.tbOld && b.msgs.some(function (m) { return t(m.poll); }) ? '<p class="hint">Polls weren\'t on old Tumblr, but any polls here stay as they are.</p>' : ""));
       h.push(grp(b, P, "grpTop", "Top bar", '<div class="fb-grid"><div>' + field(P + ".top", "Top bar", { type: "select", options: [["plain", "Shown"], ["none", "None"]] }) + "</div><div>" +
         field(P + ".tbTabs", "Tabs", { type: "check", re: true }) + (b.tbTabs ? field(P + ".tbTab", "Tab you're on", { type: "select", options: TB_TABS.map(function (x, k) { return [String(k), x]; }) }) : "") + "</div></div>",
         b.top === "none" || !b.tbTabs || +b.tbTab));
@@ -2623,18 +2653,7 @@
       // the bigger extras only open up when they're ticked
       TW_ADDS.forEach(function (a) { if (m[a[0]] === undefined) m[a[0]] = has(m, a[0]); });
       h.push('<p class="hint">Add to this tweet:</p><div>' + TW_ADDS.map(function (a) { return field(P + "." + a[0], a[1], { type: "check", re: true }); }).join(" ") + "</div>");
-      if (m.hasPoll) {
-        // open, finished (the results), or tapped to vote: the tick goes on the vote
-        var kind = pollKind(m), names = pollOpts(m).slice(0, 4).map(function (o, k) { return [String(k), o.text]; });
-        if (!names.length) names = [["0", "The first option"]];
-        h.push('<div class="fb-acct">' + field(P + ".poll", "Poll options", { type: "area", rows: 2 }) +
-          field(P + ".pollinfo", "Under the poll", { ph: kind === "results" ? "97 votes · Final results" : "179 votes · 13 minutes left" }) +
-          field(P + ".pollKind", "This poll is", { type: "select", re: true, options: [["open", "Still open: just the options"], ["results", "Finished: showing the results"], ["tap", "Tappable: readers tap it to vote and see the results"]] }) +
-          (kind === "results" ? field(P + ".pollShowVote", "Show their vote", { type: "check", re: true }) +
-            (m.pollShowVote ? field(P + ".pollVoted", "They voted for", { type: "select", options: names }) : "") : "") +
-          (kind === "tap" ? field(P + ".pollVote", "The vote goes to", { type: "select", re: true, options: names.concat([["pick", "Whichever one the reader picks"]]) }) : "") +
-          (kind === "tap" && m.pollVote === "pick" ? pickRows(P, m) : "") + "</div>");
-      }
+      if (m.hasPoll) h.push(pollFields(P, m));
       if (m.hasPics) h.push('<div class="fb-acct">' + pictureRows(P, bi, mi, m, 4, true) + field(P + ".warn", "Sensitive content cover", { type: "check" }) + "</div>");
       if (m.hasVideo) h.push(twVideoFields(P, m));
       if (m.hasQuote) h.push('<div class="fb-acct"><p class="hint">Quote tweet:' + help(P + ".qName") + '</p><div class="fb-grid"><div>' + field(P + ".qName", "", { ph: "Their name" }) + "</div><div>" + field(P + ".qHandle", "", { ph: "Their handle" }) + "</div></div>" +
@@ -2715,6 +2734,19 @@
     return h.join("");
   }
   // the reader-picks poll: what the results say after each pick (an empty box uses the poll's own percentage)
+  // a poll's boxes, on a tweet or a Tumblr post: open, finished (the results), or tapped to vote (the tick goes on the vote)
+  function pollFields(P, m, tb) {
+    var kind = pollKind(m), names = pollOpts(m).slice(0, 4).map(function (o, k) { return [String(k), o.text]; });
+    if (!names.length) names = [["0", "The first option"]];
+    return '<div class="fb-acct">' + field(P + ".poll", "Poll options", { type: "area", rows: 2, ph: tb ? "On the couch, screaming 52%\nAt the rink, screaming 31%" : "" }) +
+      field(P + ".pollinfo", "Under the poll", { ph: kind === "results" ? "97 votes · Final results" : "179 votes · 13 minutes left" }) +
+      field(P + ".pollKind", "This poll is", { type: "select", re: true, options: [["open", "Still open: just the options"], ["results", "Finished: showing the results"], ["tap", "Tappable: readers tap it to vote and see the results"]] }) +
+      (kind === "results" ? field(P + ".pollShowVote", "Show their vote", { type: "check", re: true }) +
+        (m.pollShowVote ? field(P + ".pollVoted", "They voted for", { type: "select", options: names }) : "") : "") +
+      (kind === "tap" ? field(P + ".pollVote", "The vote goes to", { type: "select", re: true, options: names.concat([["pick", "Whichever one the reader picks"]]) }) : "") +
+      (kind === "tap" && m.pollVote === "pick" ? pickRows(P, m) : "") +
+      (tb ? field(P + ".pollVoter", "Whose picture shows by the vote", { type: "select", options: [["", "No one's"]].concat(castOptions()) }) : "") + "</div>";
+  }
   function pickRows(P, m) {
     var opts = pollOpts(m), h = ['<p class="hint">The results the reader sees after each pick. An empty box uses the poll\'s own percentage:</p>'];
     if (!Array.isArray(m.pollPick)) m.pollPick = [];
@@ -4925,8 +4957,10 @@
       var T = kids(ks.shift());
       if (is(T[0], "p.title")) m.title = textBack(inl(T.shift()));
       if (is(T[0], "p.who")) {
-        var r = tbNestBack(T); m.oldStyle = true; m.tbChain = r.chain;
-        m.text = tbParasBack(r.rest, m); T = [];
+        var r = tbNestBack(T), rp = r.rest.findIndex(function (n) { return is(n, "p.opt, details.vote, div.poll"); });
+        m.oldStyle = true; m.tbChain = r.chain;
+        // a poll after the chain is read below
+        m.text = tbParasBack(rp >= 0 ? r.rest.slice(0, rp) : r.rest, m); T = rp >= 0 ? r.rest.slice(rp) : [];
       }
       while (is(T[0], "div.tb-reblog")) {
         var rk = kids(T.shift()), e = {}; if (!is(rk[0], "p.tb-blog")) no();
@@ -4991,6 +5025,7 @@
     if (!feed) {
       settings(b, els[0], "tb", function (c) { return c === "post"; });
       els.forEach(function (el) { b.msgs.push(tbPostBack(b, el)); });
+      if (tbAllOld(b)) b.type = "tbold";
       return b;
     }
     if (els.length !== 1) no();
@@ -5004,6 +5039,7 @@
     if (is(ks[0], "p.header")) { ks.shift(); b.top = "plain"; }
     if (is(ks[0], "p.tabs")) { b.tbTabs = true; b.tbTab = String(Math.max(0, kids(ks.shift()).findIndex(function (x) { return x.classList.contains("on"); }))); }
     ks.forEach(function (d) { if (!is(d, "div.mob.tb")) no(); b.msgs.push(tbPostBack(b, d)); });
+    b.tbOld = tbAllOld(b) ? "old" : "";
     return b;
   };
 
@@ -5112,7 +5148,7 @@
     if (b.type === "twfeed" || b.type === "twone") return twFeedHTML(b);
     if (b.type === "twdm") return twdmHTML(b);
     if (b.type === "igfeed" || b.type === "igone") return igFeedHTML(b);
-    if (b.type === "tbfeed" || b.type === "tbone") return tbFeedHTML(b);
+    if (/^tb(feed|one|old)$/.test(b.type)) return tbFeedHTML(b);
     if (b.type === "text") return storyHTML(b.html, b.bare);
     if (b.type === "igdm") return igdmHTML(b);
     if (isDc(b)) return dcHTML(b);
@@ -5522,6 +5558,9 @@
     if (!path) return;
     var v = el.type === "checkbox" ? el.checked : el.value;
     set(path, v);
+    // a dashboard's style sets every post on it (each can still be changed on its own)
+    var dash = path.match(/^blocks\.(\d+)\.tbOld$/);
+    if (dash && e.type === "change") S.blocks[+dash[1]].msgs.forEach(function (m) { m.oldStyle = !!v; });
     if (/^cast\.\d+\.prof\.slug$/.test(path)) get(path.replace(/slug$/, "")).slugTouched = true;
     var raw = path.match(/^blocks\.(\d+)\.html$/);
     if (raw && e.type === "change" && S.blocks[+raw[1]].type === "raw") {
@@ -5603,12 +5642,14 @@
         var lastM = b.msgs[b.msgs.length - 1], who = lastM && char(lastM.from) ? lastM.from : char(b.pov) ? b.pov : S.cast[0] && S.cast[0].id;
         if (!who) { var someone = newChar("Someone"); S.cast.push(someone); who = someone.id; }
         b.msgs.push(newMsg(who, "", lastM && !isDc(b) ? lastM.time : ""));
+        if (b.type === "tbfeed" && b.tbOld) b.msgs[b.msgs.length - 1].oldStyle = true; // the dashboard's style
         // in a thread, the button at the bottom starts a new reply to the original tweet
         // and the tweet it answers gets one more reply
         if (b.type === "twthread" && b.msgs.length > 1) { b.msgs[b.msgs.length - 1].replyTo = b.msgs[0].from; b.msgs[0].replies = bumpCount(b.msgs[0].replies); }
         break;
       case "msg-ins":
         b.msgs.splice(n[1] + 1, 0, newMsg(m.from, "", isDc(b) ? "" : m.time));
+        if (b.type === "tbfeed" && b.tbOld) b.msgs[n[1] + 1].oldStyle = true;
         if (b.type === "twthread") m.replies = bumpCount(m.replies); // a reply to this tweet
         break;
       case "msg-up": move(b.msgs, n[1], -1); break;
@@ -5641,6 +5682,8 @@
       case "face-del": m.faces.splice(n[2], 1); break;
       case "tbr-add": (m.tbChain = m.tbChain || []).push({ who: S.cast[0] ? S.cast[0].id : "", time: "", text: "", reblog: m.tbChain.length > 0 }); break;
       case "tbr-del": m.tbChain.splice(n[2], 1); break;
+      case "tbv-add": (n.length > 2 ? m.tbChain[n[2]] : m).vidMode = "still"; break;
+      case "tbv-del": (n.length > 2 ? m.tbChain[n[2]] : m).vidMode = ""; break;
       case "tbrp-add": (m.tbChain[n[2]].photos = m.tbChain[n[2]].photos || []).push({ url: "", alt: "", desc: "", land: false }); break;
       case "tbrp-del": m.tbChain[n[2]].photos.splice(n[3], 1); break;
       case "tba-add": (m.asks = m.asks || []).push({ who: S.cast[0] ? S.cast[0].id : "", verb: "asked", text: "" }); break;
@@ -5707,7 +5750,7 @@
   // ---------- switching a chat or post to another kind ----------
 
   // the kinds that can swap for each other: chats with chats, and tweets and Instagram posts with each other
-  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "dc", "dcdm"], ["twfeed", "twthread", "twone", "igfeed", "igone"], ["tbfeed", "tbone"]];
+  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "dc", "dcdm"], ["twfeed", "twthread", "twone", "igfeed", "igone"], ["tbfeed", "tbone", "tbold"]];
   function switchTo(b) {
     var g = SWITCH_GROUPS.filter(function (x) { return x.indexOf(b.type) >= 0; })[0];
     return g ? g.filter(function (k) { return k !== b.type; }) : [];
@@ -5726,7 +5769,11 @@
     b.msgs.forEach(function (m) {
       if (from === "twthread") { m.keptThreadReply = m.replyTo; m.replyTo = byId[m.keptReply] ? m.keptReply : ""; }
       else if (to === "twthread") { m.keptReply = m.replyTo; m.replyTo = byId[m.replyTo] ? byId[m.replyTo].from : m.keptThreadReply || ""; }
+      // an old-style post: every post goes old style, and back again when it's switched away
+      if (to === "tbold") { m.keptOld = !!m.oldStyle; m.oldStyle = true; }
+      else if (from === "tbold") { m.oldStyle = !!m.keptOld; delete m.keptOld; }
     });
+    if (to === "tbfeed") b.tbOld = tbAllOld(b) ? "old" : "";
     b.type = to;
   }
   function askSwitch(i) {
