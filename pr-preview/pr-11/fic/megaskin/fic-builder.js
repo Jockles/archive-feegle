@@ -2218,6 +2218,18 @@
     "blocks.N.msgs.N.postCap:igdm": "The shared post's caption, under the picture. Reels usually have none.",
     "blocks.N.msgs.N.faces.N:igdm": "Who reacted, picked one by one. Their faces show by the emoji.",
     // video, in any app
+    // chats
+    "blocks.N.gp.showInitials": "Letters in the group's coloured circle. Leave the box empty to use the first letter of the group's name, or untick it for an empty circle.",
+    "blocks.N.gp.initials": "The letters in the group's circle, like 'RD'.",
+    "blocks.N.gp.alt": "A few words saying what's in the group's picture, for screen readers.",
+    "blocks.N.plainNames": "Writes the cast list's names by the messages as plain words, in place of the names from the profiles.",
+    "blocks.N.msgs.N.noReplyLine": "The small grey line above a reply, like 'Ilya replied'. Type your own words in the box beside it, or leave it empty for the usual line.",
+    "blocks.N.msgs.N.link.title": "The page's title, in bold on the card.",
+    "blocks.N.msgs.N.link.desc": "A line or two from the page, under the title.",
+    "blocks.N.msgs.N.link.img": "The card's picture. " + PIC,
+    "blocks.N.msgs.N.link.alt": ALT,
+    "blocks.N.msgs.N.link.video": "A video in the card, in place of the picture: paste an embed link from Vimeo, YouTube or the Internet Archive.",
+    "blocks.N.msgs.N.link.imgdesc": "No picture? Describe it here (or describe the video), and the words show where the picture would be.",
     "blocks.N.msgs.N.vidMode": "'A still with a play button' shows the picture with a play button over it. 'A video that really plays' puts a real video in: paste its embed code or link below.",
     "blocks.N.msgs.N.photos.N.vidMode": "'A still with a play button' shows the picture with a play button over it. 'A video that really plays' puts a real video in: paste its embed code or link below.",
     "blocks.N.msgs.N.dcVideoSrc": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
