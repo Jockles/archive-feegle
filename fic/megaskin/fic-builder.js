@@ -2494,7 +2494,14 @@
       return '<button type="button" class="fb-fold" data-act="' + act + '" aria-expanded="' + open + '">' + (open ? "&#9662; " : "&#9656; ") + "<b>" + label + "</b>" + (!open && sum ? ' <span class="hint">' + sum + "</span>" : "") + "</button>";
     }
     var first = chain ? m.tbChain[0] : m;
-    h.push('<li class="fb-msg"><div class="fb-row">' + foldBtn("tbp-fold:" + bi + ":" + mi, !m.fold, "Post " + (mi + 1), gist(m.from, first.text)) + rowTools(bi, mi, m, !m.fold) + "</div>");
+    // folded: every blog in it, newest first, then the original post's words
+    function postGist() {
+      var names = [];
+      [m.from].concat(m.tbChain.map(function (e) { return e.who; }).reverse()).forEach(function (id) { var w = char(id); if (w && names[names.length - 1] !== nameOf(w)) names.push(nameOf(w)); });
+      var words = gist("", t(first.text) || t(m.quote) || t(m.chat) || (m.asks[0] ? m.asks[0].text : "") || m.poll);
+      return esc(names.join(", ")) + (names.length && words ? ": " : "") + words;
+    }
+    h.push('<li class="fb-msg"><div class="fb-row">' + foldBtn("tbp-fold:" + bi + ":" + mi, !m.fold, "Post " + (mi + 1), postGist()) + rowTools(bi, mi, m, !m.fold) + "</div>");
     if (m.fold) return h.concat(["</li>"]).join("");
     // who the post is from: the blog at the top (the last one to reblog it, or who posted it)
     h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) + (m.noTop ? "" : field(P + ".time", "", { ph: "2h ago", cls: "fb-time" })) + "</div>" +
