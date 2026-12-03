@@ -55,7 +55,7 @@
 
 #workskin .tb .tb-detail b { color: #555555; }
 
-/* a reblog with nothing added: the top line says who reblogged whom, in bold grey, with the reblog icon between the names.
+/* the usual old-style reblog top line, with or without a comment: who reblogged whom, in bold grey, with the reblog icon between the names.
    <span class="tb-reblogged">PoseyRosey <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> oghollanovtruther</span>
    It goes in the who part instead of the name. */
 #workskin .tb .who > .tb-reblogged { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #999999; font-size: 1.08em; font-weight: bold; line-height: 1.3; }
