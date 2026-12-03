@@ -2208,7 +2208,7 @@
     "blocks.N.msgs.N.collabs.N.tick:ig": "A blue tick after their name, for a verified account.",
     "blocks.N.msgs.N.vidMode:igdm": "'A still with a play button' shows the picture with a play button over it. 'A video that really plays' puts a real video in: paste its embed code or link below.",
     "blocks.N.msgs.N.storyText:igdm": "A story someone shared into the chat, shown as a grey line.",
-    "blocks.N.msgs.N.editedFrom:igdm": "What the message said before it was edited. Readers click 'Edited' to see it.",
+    "blocks.N.msgs.N.editedFrom:igdm": "What the message said before it was edited. Readers hover over or tap the message to see it.",
     "blocks.N.msgs.N.postBy:igdm": "Whose post or reel was shared. Their picture and name go at the top of it.",
     "blocks.N.msgs.N.postShare:igdm": "A share button beside the shared post.",
     "blocks.N.msgs.N.postSave:igdm": "A save button beside the shared post.",
@@ -2218,6 +2218,24 @@
     "blocks.N.msgs.N.postCap:igdm": "The shared post's caption, under the picture. Reels usually have none.",
     "blocks.N.msgs.N.faces.N:igdm": "Who reacted, picked one by one. Their faces show by the emoji.",
     // video, in any app
+    // Discord
+    "blocks.N.msgs.N.callLen:dc": "The grey line under the call: how long it lasted and when, like 'an hour – 05/10/2026 14:40'. For a call going on now, like '00:00:06 – Tap to join'.",
+    "blocks.N.msgs.N.ongoing:dc": "A call that's still going on, with a green phone and a Join button, in place of one that's ended.",
+    "blocks.N.msgs.N.callFaces.N:dc": "Who was in the call. Their little pictures go under it.",
+    "blocks.N.msgs.N.dcReplyWho:dc": "A reply to a message from before the chat starts: pick who sent it, and type what they said in the box beside it.",
+    "blocks.N.msgs.N.dcReplyText:dc": "What they said in the message being replied to.",
+    "blocks.N.msgs.N.dcReplyMe:dc": "For a reply to the person whose screen it is: the message lights up gold, like a ping.",
+    "blocks.N.msgs.N.dcQuoteText:dc": "A quote after the message's words, with a grey bar down the side, like typing > first. One paragraph per line.",
+    "blocks.N.msgs.N.dcAfter:dc": "More words after the quote, back to normal.",
+    "blocks.N.msgs.N.jumbo:dc": "For a message that's just an emoji or two: shows them big.",
+    "blocks.N.msgs.N.editedFrom:dc": "What the message said before it was edited. Readers hover over or tap the message to see it.",
+    "blocks.N.msgs.N.photos.N.spoiler:dc": "Blurs the picture until readers click it.",
+    "blocks.N.msgs.N.link.siteCls:dc": "The coloured bar down the side of the preview, for the site it's from.",
+    "blocks.N.msgs.N.link.alt:dc": ALT,
+    "blocks.N.msgs.N.link.vidMode:dc": "'A still with a play button' shows the picture with a play button over it. 'A video that really plays' puts a real video in: paste its embed code or link below.",
+    "blocks.N.startFaceList.N.emoji:dc": "A server icon: an emoji, or a picture link with a description.",
+    "blocks.N.startFaceList.N.alt:dc": ALT,
+    "blocks.N.startBtnList.N.text:dc": "A button at the start of the DM, like 'Add Friend'. Pick its colour beside it.",
     // chats
     "blocks.N.gp.showInitials": "Letters in the group's coloured circle. Leave the box empty to use the first letter of the group's name, or untick it for an empty circle.",
     "blocks.N.gp.initials": "The letters in the group's circle, like 'RD'.",
@@ -2503,7 +2521,7 @@
       h.push(field(P + ".voice", "Voice message length", { ph: "0:02" }));
       // under the bubble
       h.push(field(P + ".edited", "Edited", { type: "check", re: true }));
-      if ((dm || ig) && m.edited) h.push(field(P + ".editedFrom", "What it said before (hidden, shown on a click)", {}));
+      if ((dm || ig) && m.edited) h.push(field(P + ".editedFrom", "What it said before (shown when readers hover or tap)", {}));
       if (wa && me) h.push(field(P + ".tick", "Ticks", { type: "select", options: [["read", "Read (blue)"], ["delivered", "Delivered (grey)"], ["sent", "Sent (one tick)"], ["", "None"]] }));
       if (imsg) h.push(field(P + ".status", "Line under it (e.g. Delivered, or Read 11:52 PM)", {}));
       if (wa) h.push('<div class="fb-row">' + field(P + ".waReacts", "Reactions", { ph: "❤️ 😂" }) + field(P + ".waCount", "Count", { ph: "2", cls: "fb-time" }) + "</div>");
@@ -2568,7 +2586,7 @@
       (t(m.voice) ? field(P + ".voiceLen", "", { type: "select", options: [["short", "Short"], ["", "Medium"], ["long", "Long"]] }) +
         field(P + ".voiceHeard", "", { type: "select", options: [["", "Not listened to"], ["half", "Half listened to"], ["played", "Listened to"]] }) : "") + "</div>");
     h.push(field(P + ".edited", "Edited", { type: "check", re: true }));
-    if (m.edited) h.push(field(P + ".editedFrom", "What it said before (hidden, shown on a click)", {}));
+    if (m.edited) h.push(field(P + ".editedFrom", "What it said before (shown when readers hover or tap)", {}));
     h.push(field(P + ".jumbo", "A big emoji on its own", { type: "check" }));
     h.push(field(P + ".fwd", "Forwarded", { type: "check", re: true }));
     if (m.fwd) h.push(field(P + ".fwdFrom", "Where it came from", { ph: "📚 Fic Rec Corner • 06:33" }));
