@@ -175,6 +175,14 @@
 
 <p>The signature gets a line above it and goes smaller and grey.</p>
 
+<h5>Replying to an Email</h5>
+
+<pre><code>#workskin .mail .quote { margin: 1em 0 0 0; padding: 0 0 0 0.8em; border-left: 2px solid #cfcfcf; color: #555555; }
+#workskin .mail .quote p { margin: 0.4em 0; }
+#workskin .mail .quote p:first-child { color: #666666; font-size: 0.9em; }</code></pre>
+
+<p>The email being replied to sits a little below the message, with a grey bar down its left and greyer text. Its first paragraph, the "wrote:" line, is smaller.</p>
+
 <h3>Gmail Emails</h3>
 
 <h4>The Container</h4>
@@ -396,6 +404,13 @@
 
 <p>The message itself has taller lines and gaps between paragraphs, so it reads like an email rather than a chat.</p>
 
+<h5>Replying to an Email in Gmail</h5>
+
+<pre><code>#workskin .gm .quote { margin: 0.8em 0 0 0.6em; padding: 0 0 0 0.8em; border-left: 1px solid #cccccc; color: #5f6368; }
+#workskin .gm .quote p { margin: 0.4em 0; }</code></pre>
+
+<p>In Gmail, the email being replied to has a thin grey line down its left, and is a little in from the message.</p>
+
 <h3>Hotmail Emails</h3>
 
 <h4>The Copies</h4>
@@ -464,6 +479,17 @@
 <p>The title bar fades from <code>#eef4fb</code> to <code>#c9dbf1</code>, and the buttons are <code>#0066cc</code>.</p>
 
 </details>
+
+<h4>Hotmail Replies and Attachments</h4>
+
+<pre><code>#workskin .mob.mail.hm97 .quote { border-left-color: #000080; color: #000080; }
+#workskin .mob.mail.hm97 .mail-attachment { border-color: #cccc99; background: #ffffff; color: #0000ee; }
+#workskin .mob.mail.hm01 .quote { border-left-color: #3366cc; color: #333333; }
+#workskin .mob.mail.hm01 .mail-attachment { border-color: #7f9db9; color: #003399; }
+#workskin .mob.mail.hm07 .quote { padding: 0.5em 0 0 0; border-left: 0; border-top: 1px solid #b5c4df; color: #333333; }
+#workskin .mob.mail.hm07 .mail-attachment { border-color: #d5e1f0; color: #0066cc; }</code></pre>
+
+<p>The last part gives each look its own colours for the email being replied to and the attachments. The 1996 and 2001 looks keep the bar down the side, and Windows Live Hotmail swaps it for a line across the top.</p>
 
 <h3>Yahoo Mail Emails</h3>
 
@@ -601,6 +627,25 @@
 
 </details>
 
+<h4>Yahoo Mail Replies and Attachments</h4>
+
+<pre><code>#workskin .mob.mail.ym01 .quote { border-left-color: #1010ff; color: #333333; }
+#workskin .mob.mail.ym01 .mail-attachment { border: 0; padding: 0; background: transparent; color: #0000cc; }
+#workskin .mob.mail.ym05 .quote { border-left-color: #6a5aa8; color: #444444; }
+#workskin .mob.mail.ym05 .mail-attachment { border-color: #c8c8d4; background: #f3f3f7; color: #2c1f5c; text-decoration: none; }
+#workskin .mob.mail.ym13 .quote { border-left-color: rgba(255, 255, 255, 0.4); color: #c8d0e0; }
+#workskin .mob.mail.ym13 .quote p:first-child { color: #c8d0e0; }
+#workskin .mob.mail.ym13 .mail-attachment { border-color: rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.35); color: #ffffff; text-decoration: none; }
+#workskin .mob.mail.ym15 .quote,
+#workskin .mob.mail.ym19 .quote { border-left-color: #6001d2; color: #5b636a; }
+#workskin .mob.mail.ym15 .mail-attachment,
+#workskin .mob.mail.ym19 .mail-attachment { border-color: #e0e4e9; border-radius: 8px; background: #f5f8fa; color: #1d1d1f; text-decoration: none; }
+#workskin .mob.mail.ym19.theme-dark .quote { border-left-color: #d9c6ff; color: #b0b0b8; }
+#workskin .mob.mail.ym19.theme-dark .quote p:first-child { color: #9aa0a6; }
+#workskin .mob.mail.ym19.theme-dark .mail-attachment { border-color: #333333; background: #2c2c30; color: #f0f0f0; }</code></pre>
+
+<p>The last part gives each look its own colours for the email being replied to and the attachments. Every Yahoo look keeps the bar down the side.</p>
+
 <h3>Outlook Emails</h3>
 
 <h4>The Copies</h4>
@@ -711,6 +756,20 @@
 <p>Change <code>75%</code> in both rules to make the window wider or narrower.</p>
 
 </details>
+
+<h4>Outlook Replies and Attachments</h4>
+
+<pre><code>/* Outlook puts a line across above the earlier email, not down the side */
+#workskin .mob.mail.ol12 .quote,
+#workskin .mob.mail.ol15 .quote,
+#workskin .mob.mail.ol18 .quote { padding: 0.5em 0 0 0; border-left: 0; border-top: 1px solid #e1e1e1; color: #444444; }
+#workskin .mob.mail.ol12 .mail-attachment,
+#workskin .mob.mail.ol15 .mail-attachment,
+#workskin .mob.mail.ol18 .mail-attachment { border-color: #e1e1e1; border-radius: 4px; background: #f8f8f8; color: #000000; text-decoration: none; }
+#workskin .mob.mail.ol18.theme-dark .quote { border-top-color: #333333; color: #c8c8c8; }
+#workskin .mob.mail.ol18.theme-dark .mail-attachment { border-color: #333333; background: #2b2b2b; color: #f0f0f0; }</code></pre>
+
+<p>The last part gives each look its own colours for the email being replied to and the attachments. Every Outlook look swaps the bar for a line across the top.</p>
 
 <h3>Links</h3>
 
