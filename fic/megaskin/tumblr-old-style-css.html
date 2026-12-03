@@ -40,7 +40,7 @@
       <div class="fic">
         <h3 class="chapter-title">Chapter 19: Old Style Tumblr Posts CSS</h3>
         <div id="workskin">
-<p>This chapter goes through the CSS for the old-style Tumblr posts in the last chapter. It only has the rules that change how a post looks, so it's short.</p>
+<p>This chapter goes through the CSS for the old-style Tumblr posts in the last chapter. The module starts with a copy of the Tumblr post rules, so a single post works on its own, then the rules that give it the old look.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
@@ -68,7 +68,7 @@
 
 <h3 id="s19-2">19.2 How the Module is Laid Out</h3>
 
-<p>The reblog chain comes first, then the rules that give a post the old look, then the bottom of the post, then the options (<code>side</code>, the Follow plus, <code>buttons-top</code> and <code>date-top</code>), and the dark theme at the end.</p>
+<p>The post itself comes first: a copy of the post rules from the Tumblr module, taught in the <a href="tumblr-css.html">Tumblr CSS</a> chapter. If you change one, change both. Then the reblog chain, then the rules that give a post the old look, then the bottom of the post, then the options (<code>side</code>, the Follow plus, <code>buttons-top</code> and <code>date-top</code>), and the dark theme at the end.</p>
 
 <h3 id="s19-3">19.3 Reblog Chains</h3>
 
@@ -114,7 +114,7 @@
 #workskin .tb:has(&gt; .stats &gt; .tb-notes) .top,
 #workskin .tb.old .top { padding-bottom: 0.3em; border-bottom: 0; }</code></pre>
 
-<p>This takes the line away from under the top line. The other old-look rules all start with the same list: the square-ish pictures and <code>4px</code> corners, no green badge on the picture, the small grey name at the top, and the line kept under a reblog's top line.</p>
+<p>This takes the line away from under the top line. The other old-look rules all start with the same list: the square-ish pictures and <code>4px</code> corners, no green badge on the picture, the small grey name at the top, no checkmarks, the line kept under a reblog's top line, and the top line laid out as one row: picture, name, Follow plus, then the dots on the right.</p>
 
 <details>
 <summary>How it works: how the skin tells a post is old-style</summary>
@@ -197,7 +197,7 @@
 
 <h3 id="s19-8">19.8 Taking Parts Out</h3>
 
-<p>Each option starts with an <code>OPTION</code> comment line. If you don't use <code>side</code>, <code>buttons-top</code> or <code>date-top</code>, you can delete its rules, from its comment line down to the next comment.</p>
+<p>Each option starts with an <code>OPTION</code> comment line. If you don't use <code>side</code>, <code>buttons-top</code> or <code>date-top</code>, you can delete its rules, from its comment line down to the next comment. If you have the Tumblr CSS in your skin too, you can delete THE POST ITSELF section, as it's a copy.</p>
         </div>
       </div>
 
