@@ -560,29 +560,24 @@
       </p>
       <div class="text">
         <p class="who">
-          <span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span>
+          <span class="handle pfp-ilya"><span class="hide">oghollanovtruther</span></span>
         </p>
         <div class="tb-quoted">
           <p class="who">
-            <span class="handle pfp-ilya"><span class="hide">oghollanovtruther</span></span>
+            <span class="handle pfp-shane"><span class="hide">alliknowishockey</span></span>
           </p>
           <div class="tb-quoted">
             <p class="who">
-              <span class="handle pfp-shane"><span class="hide">alliknowishockey</span></span>
+              <span class="fake-link">luca-blogs-things</span>
             </p>
             <div class="tb-quoted">
-              <p class="who">
-                <span class="fake-link">luca-blogs-things</span>
-              </p>
-              <div class="tb-quoted">
-                <p>hot take: the zamboni driver is the most powerful person in any building</p>
-              </div>
-              <p>he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word</p>
+              <p>hot take: the zamboni driver is the most powerful person in any building</p>
             </div>
-            <p>I was there. It was a very big sandwich. He was right to finish it</p>
+            <p>he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word</p>
           </div>
-          <p>this is the content I'm here for</p>
+          <p>I was there. It was a very big sandwich. He was right to finish it</p>
         </div>
+        <p>this is the content I'm here for</p>
       </div>
       <p class="tb-via">via Tumblr for iPhone</p>
       <div class="stats">
@@ -737,29 +732,24 @@
       &lt;/p&gt;
       &lt;div class="text"&gt;
         &lt;p class="who"&gt;
-          &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;
+          &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;oghollanovtruther&lt;/span&gt;&lt;/span&gt;
         &lt;/p&gt;
         &lt;div class="tb-quoted"&gt;
           &lt;p class="who"&gt;
-            &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;oghollanovtruther&lt;/span&gt;&lt;/span&gt;
+            &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;alliknowishockey&lt;/span&gt;&lt;/span&gt;
           &lt;/p&gt;
           &lt;div class="tb-quoted"&gt;
             &lt;p class="who"&gt;
-              &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;alliknowishockey&lt;/span&gt;&lt;/span&gt;
+              &lt;span class="fake-link"&gt;luca-blogs-things&lt;/span&gt;
             &lt;/p&gt;
             &lt;div class="tb-quoted"&gt;
-              &lt;p class="who"&gt;
-                &lt;span class="fake-link"&gt;luca-blogs-things&lt;/span&gt;
-              &lt;/p&gt;
-              &lt;div class="tb-quoted"&gt;
-                &lt;p&gt;hot take: the zamboni driver is the most powerful person in any building&lt;/p&gt;
-              &lt;/div&gt;
-              &lt;p&gt;he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word&lt;/p&gt;
+              &lt;p&gt;hot take: the zamboni driver is the most powerful person in any building&lt;/p&gt;
             &lt;/div&gt;
-            &lt;p&gt;I was there. It was a very big sandwich. He was right to finish it&lt;/p&gt;
+            &lt;p&gt;he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word&lt;/p&gt;
           &lt;/div&gt;
-          &lt;p&gt;this is the content I'm here for&lt;/p&gt;
+          &lt;p&gt;I was there. It was a very big sandwich. He was right to finish it&lt;/p&gt;
         &lt;/div&gt;
+        &lt;p&gt;this is the content I'm here for&lt;/p&gt;
       &lt;/div&gt;
       &lt;p class="tb-via"&gt;via Tumblr for iPhone&lt;/p&gt;
       &lt;div class="stats"&gt;
@@ -1041,7 +1031,7 @@
   &lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>The <code>tb-detail</code> line under it is optional. With nothing added, the post itself goes in <code>text</code> just as it was: on an old-style post, that's the name line and box of the blog being reblogged, with no name line or box for the person reblogging.</p>
+<p>The <code>tb-detail</code> line under it is optional. With nothing added, the post itself goes in <code>text</code> just as it was: on an old-style post, that's the name line and box of the blog being reblogged, with nothing after it.</p>
 
 <h5 id="s16-3-2-3">16.3.2.3 Verified Ticks and the Follow Button</h5>
 
@@ -1278,39 +1268,29 @@
 
 <h5 id="s16-3-4-1">16.3.4.1 One Reblog</h5>
 
-<p>All the words go in the <code>text</code> box, the same as any post. Every name gets a <code>who</code> line, then one <code>tb-quoted</code> box under it holding everything that blog posted. For a reblog, that's the post they reblogged (its own name line and box), then their comment, both inside their box. The first post works the same way: its name line, then its text in a box. The box keeps the name of the person commenting apart from their comment, which is just how it worked. The <code>who</code> here is a whole line, a <code>&lt;p&gt;</code>, rather than the span in the top line. This is Shane's reblog of Luca's post, from inside Rose's:</p>
+<p>All the words go in the <code>text</code> box, the same as any post. The blog doing the reblog is already named in the top line, so their name isn't in the text, and their comment goes last, with no box, the same as an original post. Everyone before them gets a <code>who</code> line, then one <code>tb-quoted</code> box under it holding everything that blog posted: the post they reblogged, if there was one, then their comment. The box keeps the name of the person commenting apart from their comment, which is just how it worked. The <code>who</code> here is a whole line, a <code>&lt;p&gt;</code>, rather than the span in the top line. This is Shane's reblog of Luca's post, the way it showed on Shane's blog:</p>
 
 <div class="mob tb post">
   <div class="text">
     <p class="who">
-      <span class="handle pfp-shane"><span class="hide">alliknowishockey</span></span>
+      <span class="fake-link">luca-blogs-things</span>
     </p>
     <div class="tb-quoted">
-      <p class="who">
-        <span class="fake-link">luca-blogs-things</span>
-      </p>
-      <div class="tb-quoted">
-        <p>hot take: the zamboni driver is the most powerful person in any building</p>
-      </div>
-      <p>he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word</p>
+      <p>hot take: the zamboni driver is the most powerful person in any building</p>
     </div>
+    <p>he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word</p>
   </div>
 </div>
 
 <pre><code>&lt;div class="mob tb post"&gt;
   &lt;div class="text"&gt;
     &lt;p class="who"&gt;
-      &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;alliknowishockey&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="fake-link"&gt;luca-blogs-things&lt;/span&gt;
     &lt;/p&gt;
     &lt;div class="tb-quoted"&gt;
-      &lt;p class="who"&gt;
-        &lt;span class="fake-link"&gt;luca-blogs-things&lt;/span&gt;
-      &lt;/p&gt;
-      &lt;div class="tb-quoted"&gt;
-        &lt;p&gt;hot take: the zamboni driver is the most powerful person in any building&lt;/p&gt;
-      &lt;/div&gt;
-      &lt;p&gt;he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word&lt;/p&gt;
+      &lt;p&gt;hot take: the zamboni driver is the most powerful person in any building&lt;/p&gt;
     &lt;/div&gt;
+    &lt;p&gt;he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
@@ -1318,9 +1298,9 @@
 
 <h5 id="s16-3-4-2">16.3.4.2 Reblogs of Reblogs</h5>
 
-<p>The first post is in the middle. A reblog adds a name above it and a comment below it, then the next reblog adds a name above all of that, and a comment below all of that. So the newest reblogger's name is at the very top and their comment is at the very bottom, in the outermost box, and you can nest the boxes as deep as you like. Each box is in a bit further, with its own grey line down the left. A long chain squeezes the oldest posts into a thin column that's barely readable. That's not a bug: those who were there know that this is an essential part of the hellsite experience.</p>
+<p>The first post is in the middle. A reblog adds a name above it and a comment below it, then the next reblog adds a name above all of that, and a comment below all of that. The outermost box belongs to the blog they reblogged, and the newest reblogger's comment sits last, with no box. You can nest the boxes as deep as you like. Each box is in a bit further, with its own grey line down the left. A long chain squeezes the oldest posts into a thin column that's barely readable. That's not a bug: those who were there know that this is an essential part of the hellsite experience.</p>
 
-<p>It's easiest to build from the inside out. Start with the first post: its blog's <code>who</code> line, then its text in a <code>tb-quoted</code> box. For the next reblog, add their comment after all of that, wrap the lot in a new <code>tb-quoted</code> box, and put their <code>who</code> line above it. Keep going until you get to the person whose post it is now, like Rose.</p>
+<p>It's easiest to build from the inside out. Start with the first post: its blog's <code>who</code> line, then its text in a <code>tb-quoted</code> box. Add the next reblogger's comment after the box, then wrap all of that in a new <code>tb-quoted</code> box with their <code>who</code> line above it, and so on. Stop wrapping when you get to the person whose post it is now: their comment goes last with no name or box, like Rose's.</p>
 
 <details>
 <summary>Options: the picture outside the post</summary>
@@ -1393,29 +1373,24 @@
   &lt;/p&gt;
   &lt;div class="text"&gt;
     &lt;p class="who"&gt;
-      &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;oghollanovtruther&lt;/span&gt;&lt;/span&gt;
     &lt;/p&gt;
     &lt;div class="tb-quoted"&gt;
       &lt;p class="who"&gt;
-        &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;oghollanovtruther&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;alliknowishockey&lt;/span&gt;&lt;/span&gt;
       &lt;/p&gt;
       &lt;div class="tb-quoted"&gt;
         &lt;p class="who"&gt;
-          &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;alliknowishockey&lt;/span&gt;&lt;/span&gt;
+          &lt;span class="fake-link"&gt;luca-blogs-things&lt;/span&gt;
         &lt;/p&gt;
         &lt;div class="tb-quoted"&gt;
-          &lt;p class="who"&gt;
-            &lt;span class="fake-link"&gt;luca-blogs-things&lt;/span&gt;
-          &lt;/p&gt;
-          &lt;div class="tb-quoted"&gt;
-            &lt;p&gt;hot take: the zamboni driver is the most powerful person in any building&lt;/p&gt;
-          &lt;/div&gt;
-          &lt;p&gt;he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word&lt;/p&gt;
+          &lt;p&gt;hot take: the zamboni driver is the most powerful person in any building&lt;/p&gt;
         &lt;/div&gt;
-        &lt;p&gt;I was there. It was a very big sandwich. He was right to finish it&lt;/p&gt;
+        &lt;p&gt;he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word&lt;/p&gt;
       &lt;/div&gt;
-      &lt;p&gt;this is the content I'm here for&lt;/p&gt;
+      &lt;p&gt;I was there. It was a very big sandwich. He was right to finish it&lt;/p&gt;
     &lt;/div&gt;
+    &lt;p&gt;this is the content I'm here for&lt;/p&gt;
   &lt;/div&gt;
   &lt;p class="tb-via"&gt;via Tumblr for iPhone&lt;/p&gt;
   &lt;div class="stats"&gt;
