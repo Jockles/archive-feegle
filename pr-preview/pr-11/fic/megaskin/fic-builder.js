@@ -168,6 +168,12 @@
   function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; if (b.type === "igfeed" && b.igStories === undefined) b.igStories = true; if (b.type === "dc" && dcDmChan(b.chan)) b.type = "dcdm"; if (b.type === "tbone" && tbAllOld(b)) b.type = "tbold"; }
   // Tumblr: every post in it is old style (each reblog in a box, inside the one after it)
   function tbAllOld(b) { return b.msgs.length > 0 && b.msgs.every(function (m) { return m.oldStyle; }); }
+  // old style: the notes either add up the replies, reblogs and likes, or are just a total typed in
+  function tbNotesWay(m) { return m.notesWay != null ? m.notesWay : t(m.notes) && !t(m.replies) && !t(m.reblogs) && !t(m.likes) ? "total" : ""; }
+  function tbNotesSum(m) {
+    var n = 0; [m.replies, m.reblogs, m.likes].forEach(function (x) { var v = parseInt(String(t(x)).replace(/,/g, ""), 10); if (v > 0) n += v; });
+    return String(n).replace(/\B(?=(\d{3})+$)/g, ",");
+  }
   function tbRunCls(el) { return el.className.replace(/ (old|side)\b/g, ""); }
   function tbIsOld(b, m) { return b.type === "tbold" || !!m.oldStyle; }
 
@@ -1355,16 +1361,24 @@
     // where it came from: a blog, a website, or the app it was posted with
     if (t(m.via)) foot.push('<p class="tb-via">' + esc(t(m.via)) + "</p>");
     var notes = [];
-    if (t(m.notes) || t(m.notesDate)) notes.push('<p class="tb-notes">' + (t(m.notes) ? "<b>" + esc(t(m.notes)) + " " + plural(m.notes, "note", "notes") + "</b>" : "") + (t(m.notes) && t(m.notesDate) ? " " : "") + esc(t(m.notesDate)) + "</p>");
+    var nv = old && tbNotesWay(m) !== "total" ? tbNotesSum(m) : t(m.notes);
+    if (nv === "0" && m.noStats) nv = ""; // no row: no "0 notes" either
+    // a clickable like on an old-style post adds one to the notes too
+    var nb = nv && old && m.tbLike && !m.noStats ? '<span class="off">' + esc(nv) + '</span><span class="on">' + esc(bumpCount(nv)) + "</span> notes" : esc(nv) + " " + plural(nv, "note", "notes");
+    if (nv || t(m.notesDate)) notes.push('<p class="tb-notes">' + (nv ? "<b>" + nb + "</b>" : "") + (nv && t(m.notesDate) ? " " : "") + esc(t(m.notesDate)) + "</p>");
     var st = [];
     // old style: the notes start the row, then reblog and like buttons with no numbers
-    if (old && !m.noStats) { st = ['<div class="stats">'].concat(notes, [tbStat("reblogs", "reblog", 8644, "", "", "", "reblog"), tbStat("likes", "heart", 9825, "", "", "", "like"), "</div>"]); notes = []; }
+    // a like readers can click: the heart fills in, and the number goes up by one
+    var tog = '<details class="stat likes tog"' + (m.liked ? " open" : "") + '><summary><span class="ic ic-heart">&#9825;</span>';
+    var likeOld = m.tbLike ? tog + '<span class="hide"> like</span></summary></details>' : tbStat("likes", "heart", 9825, "", "", "", "like");
+    var likeNew = m.tbLike ? tog + '<span class="off">' + (t(m.likes) ? " " + esc(t(m.likes)) : "") + '</span><span class="hide"> likes (</span><span class="on"> ' + esc(bumpCount(m.likes)) + '</span><span class="hide"> once liked)</span></summary></details>' : tbStat("likes", "heart", 9825, m.likes, "like", "likes", "Like");
+    if (old && !m.noStats) { st = ['<div class="stats">'].concat(notes, [tbStat("reblogs", "reblog", 8644, "", "", "", "reblog"), likeOld, "</div>"]); notes = []; }
     foot = foot.concat(notes);
     if (old && !m.noStats) L = L.concat(foot, st);
     else if (!m.noStats) {
       st.push('<div class="stats">');
       if (!m.noReplies) st.push(tbStat("comments", "comment", 9993, m.replies, "reply", "replies", "Reply"));
-      st.push(tbStat("reblogs", "reblog", 8644, m.reblogs, "reblog", "reblogs", "Reblog"), tbStat("likes", "heart", 9825, m.likes, "like", "likes", "Like"));
+      st.push(tbStat("reblogs", "reblog", 8644, m.reblogs, "reblog", "reblogs", "Reblog"), likeNew);
       if (!m.noShare) st.push('<p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>');
       st.push("</div>");
       L = L.concat(m.viaFirst ? foot.concat(st) : st.concat(foot));
@@ -1959,6 +1973,7 @@
     "blocks.N.msgs.N.label:tw": "A small grey line above the tweet, like 'Promoted', or 'Only people in @name's Twitter Circle can see this Tweet'.",
     "blocks.N.msgs.N.reposted:tw": "Turns the repost button green, as if the phone owner has reposted it.",
     "blocks.N.msgs.N.noRepost:tw": "Fades out the repost button, like on a Twitter Circle tweet, which can't be reposted.",
+    "blocks.N.msgs.N.tbLike": "Readers can click the heart to like the post: it fills in red, and the likes (or on an old-style post, the notes) go up by one.",
     "blocks.N.msgs.N.likeClick:tw": "Readers can click the heart to like the tweet: it turns red and the number goes up by one.",
     "blocks.N.msgs.N.liked:tw": "Shows the heart already red, as if the phone owner has liked it. If readers can click it, a click un-likes it.",
     "blocks.N.msgs.N.views:tw": "The number of views at the end of the row of buttons, like '71K' or '0'. Leave it empty for the views button with no number, or type a dash '-' to leave the views button out.",
@@ -2592,10 +2607,23 @@
     // the tags, then the notes, after every reblog
     h.push('<h4 class="fb-h">Tags</h4>' + field(P + ".tbTags", "", { ph: "#cats #the cat is right" }));
     h.push('<h4 class="fb-h">Notes, reblogs and likes</h4>' + field(P + ".noStats", "No replies, reblogs and likes row", { type: "check", re: true }));
+    if (tbIsOld(b, m)) {
+      // old style: the notes add up the three numbers (easy to switch to the new style), or are just a total (copied from an old post)
+      if (m.notesWay == null) m.notesWay = tbNotesWay(m);
+      h.push(field(P + ".notesWay", "", { type: "select", re: true, wrap: true, options: [["", "Notes: add up replies, reblogs, likes"], ["total", "Notes: just a total"]] }));
+      if (m.notesWay === "total") h.push('<div class="fb-grid"><div>' + field(P + ".notes", "Notes", { ph: "4,812" }) + "</div><div>" + field(P + ".notesDate", "Date after the notes", { ph: "Mar 16th, 2014" }) + "</div></div>");
+      else h.push('<div class="fb-grid"><div>' + field(P + ".replies", "Replies", { ph: "31" }) + "</div><div>" + field(P + ".reblogs", "Reblogs", { ph: "1,204" }) + "</div><div>" +
+        field(P + ".likes", "Likes", { ph: "2,982" }) + "</div><div>" + field(P + ".notesDate", "Date after the notes", { ph: "Mar 16th, 2014" }) + "</div></div>" +
+        '<p class="fb-note" data-sum="' + P + '">' + esc(tbNotesSum(m)) + " " + plural(tbNotesSum(m), "note", "notes") + "</p>");
+      h.push(field(P + ".via", "Where it came from", { ph: "via Tumblr for iPhone" }));
+      if (!m.noStats) h.push('<div class="fb-row">' + field(P + ".tbLike", "Clickable like", { type: "check", re: true }) + (m.tbLike ? field(P + ".liked", "Already liked", { type: "check" }) : "") + "</div>");
+    } else {
     if (!m.noStats) h.push('<div class="fb-grid"><div>' + field(P + ".replies", "Replies", { ph: "31" }) + field(P + ".noReplies", "No replies button", { type: "check" }) + "</div><div>" +
         field(P + ".reblogs", "Reblogs", { ph: "1,204" }) + "</div><div>" + field(P + ".likes", "Likes", { ph: "2,982" }) + "</div><div>" + field(P + ".noShare", "No share button", { type: "check" }) + "</div></div>");
+    if (!m.noStats) h.push('<div class="fb-row">' + field(P + ".tbLike", "Clickable like", { type: "check", re: true }) + (m.tbLike ? field(P + ".liked", "Already liked", { type: "check" }) : "") + "</div>");
     h.push('<div class="fb-grid"><div>' + field(P + ".via", "Where it came from", { ph: "via Tumblr for iPhone" }) + "</div><div>" + field(P + ".notes", "Notes", { ph: "4,812" }) + "</div><div>" +
         field(P + ".notesDate", "Date after the notes", { ph: "Mar 16th, 2014" }) + "</div></div>");
+    }
     h.push("</li>");
     return h.join("");
   }
@@ -3067,7 +3095,10 @@
     twfeed: "One tweet per line, starting with who's posting and a colon. New names are added to the cast.",
     twone: "One tweet per line, starting with who's posting and a colon. Each tweet gets its own box. New names are added to the cast.",
     igfeed: "One post per line, starting with who's posting and a colon, then the caption. New names are added to the cast.",
-    igone: "One post per line, starting with who's posting and a colon, then the caption. Each post gets its own box. New names are added to the cast."
+    igone: "One post per line, starting with who's posting and a colon, then the caption. Each post gets its own box. New names are added to the cast.",
+    tbfeed: "One post per line, starting with who's posting and a colon, then the post. New names are added to the cast.",
+    tbone: "One post per line, starting with who's posting and a colon, then the post. Each post gets its own box. New names are added to the cast.",
+    tbold: "One post per line, starting with who's posting and a colon, then the post. Each post gets its own box. New names are added to the cast.",
   };
   // ---------- story text: a rich text box like AO3's ----------
 
@@ -5043,7 +5074,7 @@
   }
   function tbPostBack(b, div) {
     var ks = kids(div), m = newMsg("", "");
-    m.tbChain = []; m.asks = []; m.photos = [];
+    m.tbChain = []; m.asks = []; m.photos = []; m.tbLike = false; m.liked = false;
     m.side = div.classList.contains("side"); m.oldStyle = div.classList.contains("old");
     if (is(ks[0], "p.top")) {
       var x = {}, det = tbLineBack(ks.shift(), x);
@@ -5110,7 +5141,7 @@
       while (is(ks[0], "p.tb-via") || is(ks[0], "p.tb-notes")) {
         var f = ks.shift();
         if (f.classList.contains("tb-via")) { if (f.children.length) no(); m.via = f.textContent.trim(); }
-        else { var nb = f.querySelector(":scope > b"); m.notes = nb ? nb.textContent.replace(/ notes?$/, "") : ""; var nc = f.cloneNode(true); if (nc.querySelector("b")) nc.querySelector("b").remove(); m.notesDate = nc.textContent.trim(); }
+        else { var nb = f.querySelector(":scope > b"), noff = nb && nb.querySelector(":scope > span.off"); m.notes = noff ? noff.textContent : nb ? nb.textContent.replace(/ notes?$/, "") : ""; var nc = f.cloneNode(true); if (nc.querySelector("b")) nc.querySelector("b").remove(); m.notesDate = nc.textContent.trim(); }
       }
     }
     m.viaFirst = is(ks[0], "p.tb-via, p.tb-notes"); foot();
@@ -5122,6 +5153,9 @@
       // old style: the notes first in the row
       if (is(sk[0], "p.tb-notes")) { ks.unshift(sk.shift()); foot(); m.oldStyle = true; }
       sk.forEach(function (x) {
+        if (is(x, "details.stat.likes.tog")) {
+          var off = x.querySelector(".off"); m.tbLike = true; m.liked = x.open; m.likes = off ? off.textContent.trim() : ""; return;
+        }
         if (!is(x, "p.stat")) no();
         if (x.classList.contains("comments")) { m.noReplies = false; m.replies = num(x); }
         else if (x.classList.contains("reblogs")) m.reblogs = num(x);
@@ -5133,6 +5167,8 @@
     foot();
     if (ks.length) no();
     if (m.oldStyle && !div.classList.contains("old")) m.noOldWord = true;
+    // old style: "0 notes" is what the three empty numbers add up to; any other notes are just a total
+    if (m.oldStyle) { if (m.notes === "0") { m.notes = ""; m.notesWay = ""; } else m.notesWay = "total"; }
     return m;
   }
   READERS.tb = function (els) {
@@ -5676,6 +5712,9 @@
     // a dashboard's style sets every post on it (each can still be changed on its own)
     var dash = path.match(/^blocks\.(\d+)\.tbOld$/);
     if (dash && e.type === "change") S.blocks[+dash[1]].msgs.forEach(function (m) { m.oldStyle = !!v; });
+    // old-style Tumblr: the notes add up as the numbers are typed
+    var sum = path.match(/^(blocks\.\d+\.msgs\.\d+)\.(replies|reblogs|likes)$/), sumEl = sum && document.querySelector('.fb-note[data-sum="' + sum[1] + '"]');
+    if (sumEl) { var sn = tbNotesSum(get(sum[1])); sumEl.textContent = sn + " " + plural(sn, "note", "notes"); }
     if (/^cast\.\d+\.prof\.slug$/.test(path)) get(path.replace(/slug$/, "")).slugTouched = true;
     var raw = path.match(/^blocks\.(\d+)\.html$/);
     if (raw && e.type === "change" && S.blocks[+raw[1]].type === "raw") {
