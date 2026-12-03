@@ -63,6 +63,7 @@ CSS_FILES = {
     "MODULE: Classic Instagram 2012-16": "instagram-classic-2012.css",
     "MODULE: Classic Instagram 2016-20": "instagram-classic-2016.css",
     "MODULE: Tumblr": "tumblr.css",
+    "MODULE: Old Style Tumblr Posts": "tumblr-old-style-posts.css",
     "MODULE: Gmail": "gmail.css",
     "MODULE: Email window": "email.css",
     "MODULE: Discord": "discord.css",
