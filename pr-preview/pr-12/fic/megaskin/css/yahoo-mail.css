@@ -102,13 +102,11 @@
 #workskin .mob.mail.ym13 .quote,
 #workskin .mob.mail.ym13 .quote p:first-child,
 #workskin .mob.mail.ym13 .mail-attachment,
-#workskin .mob.mail.ym13 .mail-btns,
-#workskin .mob.mail.ym13 .mail-date { color: #ffffff; }
+#workskin .mob.mail.ym13 .mail-btns { color: #ffffff; }
 /* the labels, the signature and the email being replied to are a little softer */
 #workskin .mob.mail.ym13 .mail-field b,
 #workskin .mob.mail.ym13 .mail-signature,
-#workskin .mob.mail.ym13 .quote,
-#workskin .mob.mail.ym13 .mail-date { opacity: 0.8; }
+#workskin .mob.mail.ym13 .quote { opacity: 0.8; }
 
 /* dark-text: for a bright picture. Pale see-through rows with dark text. Add it beside ym13. */
 /* CHANGE THE DARK TEXT COLOUR HERE */
@@ -122,8 +120,7 @@
 #workskin .mob.mail.ym13.dark-text .quote,
 #workskin .mob.mail.ym13.dark-text .quote p:first-child,
 #workskin .mob.mail.ym13.dark-text .mail-attachment,
-#workskin .mob.mail.ym13.dark-text .mail-btns,
-#workskin .mob.mail.ym13.dark-text .mail-date { color: #1a1a1a; }
+#workskin .mob.mail.ym13.dark-text .mail-btns { color: #1a1a1a; }
 #workskin .mob.mail.ym13.dark-text .mail-field,
 #workskin .mob.mail.ym13.dark-text .mail-body,
 #workskin .mob.mail.ym13.dark-text .mail-attachment { background: rgba(255, 255, 255, 0.6); }
@@ -132,14 +129,5 @@
 #workskin .mob.mail.ym13.dark-text .mail-signature { border-top-color: rgba(0, 0, 0, 0.15); }
 #workskin .mob.mail.ym13.dark-text .quote { border-left-color: rgba(0, 0, 0, 0.3); }
 #workskin .mob.mail.ym13.dark-text .mail-attachment { border-color: rgba(0, 0, 0, 0.25); }
-
-/* ---- replies (an email thread): the line between the emails ---- */
-#workskin .mob.mail.ym01 .mail-msg + .mail-msg { border-top: 4px solid #dcdcf5; }
-#workskin .mob.mail.ym05 .mail-msg + .mail-msg { border-top: 2px solid #9a9ab0; }
-/* ym13: a gap, so the photo shows between the emails */
-#workskin .mob.mail.ym13 .mail-msg + .mail-msg { margin-top: 0.6em; border-top: 0; }
-#workskin .mob.mail.ym15 .mail-msg + .mail-msg { border-top: 8px solid #f4f4f6; }
-#workskin .mob.mail.ym19 .mail-msg + .mail-msg { border-top: 8px solid #f1f1f5; }
-#workskin .mob.mail.ym19.theme-dark .mail-msg + .mail-msg { border-top-color: #000000; }
 
 /* <<<<<<<<<< MODULE: Yahoo Mail (end) <<<<<<<<<< */

@@ -41,10 +41,4 @@
 #workskin .mob.mail.hm07 .quote { padding: 0.5em 0 0 0; border-left: 0; border-top: 1px solid #b5c4df; color: #333333; }
 #workskin .mob.mail.hm07 .mail-attachment { border-color: #d5e1f0; color: #0066cc; }
 
-/* ---- replies (an email thread): the line between the emails ---- */
-#workskin .mob.mail.hm97 .mail-msg + .mail-msg { border-top: 2px solid #000066; }
-#workskin .mob.mail.hm97 .mail-date { color: #000080; font-family: Arial, Helvetica, sans-serif; }
-#workskin .mob.mail.hm01 .mail-msg + .mail-msg { border-top: 2px solid #7f9db9; }
-#workskin .mob.mail.hm07 .mail-msg + .mail-msg { border-top: 2px solid #c9dbf1; }
-
 /* <<<<<<<<<< MODULE: Hotmail (end) <<<<<<<<<< */
