@@ -8803,6 +8803,9 @@
 /* the From / To / Subject lines are the newest email's. The earlier emails go first in mail-body, oldest first,
    each in its own quote (not inside each other), then the newest email's own words at the bottom. */
 #workskin .mail .quote + p { margin-top: 1.2em; }
+/* an earlier email's own attachments: its Attached line goes last inside its quote, plain, with no box of its own */
+#workskin .mail .mail-body .quote p.mail-field,
+#workskin .mob.mail .mail-body .quote p.mail-field { margin: 0.4em 0; padding: 0; border: 0; background: transparent; color: inherit; font-size: inherit; }
 
 /* ---------- Email window: Links ---------- */
 #workskin .mail .fake-link, #workskin .mail a:not(.tl) { color: #0b57d0; }
