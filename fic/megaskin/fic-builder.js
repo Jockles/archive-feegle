@@ -44,6 +44,7 @@
     tbold: "Old style Tumblr post",
     dc: "Discord channel",
     dcdm: "Discord DM",
+    mail: "Email",
     raw: "HTML, as it was"
   };
   function isChat(b) { return b.type === "imsg" || b.type === "wa" || b.type === "twdm" || b.type === "igdm" || isDc(b); }
@@ -97,6 +98,7 @@
     if (type === "igdm") { b.headPic = true; b.faces = []; b.tick = false; b.bar = "none"; }
     // Discord: the kind of channel (# or a locked #, or @ for a DM), its description, and who's typing at the bottom
     if (type === "dc" || type === "dcdm") { b.chan = type === "dc" ? "hashtag" : "dm"; b.sub = ""; b.typers = []; }
+    if (type === "mail") newMail(b);
     return b;
   }
   // load one of the tutorial's example chats (from fic-builder-examples.js)
@@ -2280,7 +2282,29 @@
     "cast.N.prof.apps.gm.name": "Their name in emails, if it isn't the same as above. Leave it empty to use the one above.",
     "cast.N.prof.apps.dc.name": "Their name on Discord, if it isn't the same as above. Leave a box empty to use the one above.",
     "cast.N.ighandle": "Their username on Instagram. Leave it empty to use their name in small letters.",
-    "blocks.N.msgs.N.contact": "Shares someone's contact: a card with their picture and name, and a 'Message' button. Pick them from the cast. The message words aren't used."
+    "blocks.N.msgs.N.contact": "Shares someone's contact: a card with their picture and name, and a 'Message' button. Pick them from the cast. The message words aren't used.",
+    "blocks.N.look": "The plain email window, or an email site or app from the years. Every look except the plain one needs its own CSS too (Hotmail, Yahoo Mail or Outlook), as well as the Email CSS.",
+    "blocks.N.theme:mail": "A light or dark look. Only the plain email, the Outlook app from 2018 and the Yahoo Mail app from 2019 have a dark mode.",
+    "blocks.N.width:mail": "'Phone width' is a phone-sized box. 'Full width' fills the page, and 'Three-quarter width' fills three-quarters of it. The apps are always phone width.",
+    "blocks.N.scroll:mail": "For a long email. 'Scroll inside the box' keeps it phone-sized and readers scroll the email. 'Show it all' makes the box as long as the email.",
+    "blocks.N.photo": "The Yahoo Mail app from 2013 let you pick a photo to sit behind your email. Leave it empty for the blue background.",
+    "blocks.N.photoAlt": ALT,
+    "blocks.N.noHeader": "The bar at the very top, with the title and a few buttons.",
+    "blocks.N.headBtns": "The little buttons in the title bar, typed in, like '_ X' or 'Inbox · Compose'. Each look starts with its own. Empty the box for none.",
+    "blocks.N.title:mail": "The title in the bar at the top. On the plain email, leave it empty to use the subject.",
+    "blocks.N.from": "Who sent it. Pick someone with a profile to use the email address in their profile, or 'Type it in' for anyone else.",
+    "blocks.N.fromAcc": "One of their extra email addresses (an extra account on the Email app in their profile), or their main one.",
+    "blocks.N.fromText": "The sender's email address (or name), just as it shows. It doesn't have to be real.",
+    "blocks.N.subject": "The email's subject line. Leave it empty to leave the line out.",
+    "blocks.N.to": "Who it went to. Type the addresses or names just as they should show, with commas between them. Leave To and Cc empty to leave the line out.",
+    "blocks.N.cc": "Anyone copied in. Leave it empty for no Cc.",
+    "blocks.N.atts": "Files attached to the email. Type the file name (and its size, if you like) just as it shows, and pick its icon.",
+    "blocks.N.atts.N.name": "The file name, like 'gala-forms.doc (9 KB)'.",
+    "blocks.N.atts.N.kind": "The icon beside it: a paperclip, a document or a picture.",
+    "blocks.N.body": "The email itself. Leave an empty line between paragraphs. A line on its own without an empty line above it starts a new line in the same paragraph.",
+    "blocks.N.sig": "A signature under the email, smaller and grey with a thin line above it. Each line here is a line in the signature.",
+    "blocks.N.noBtns": "The bar of buttons at the bottom, like Reply and Forward.",
+    "blocks.N.btns": "The buttons, typed in, one per line. Each look starts with its own."
   };
   var helped = {}, helpKind = ""; // helpKind is "tw" while a Twitter/X block is drawn
   function help(path, kind) {
@@ -2319,8 +2343,10 @@
     // inv: the tick shows the thing, and the setting behind it says "no ..." (ticked means it's there)
     if (type === "check") return '<label class="ck"><input type="checkbox" id="' + id + '" data-bind="' + path + '"' + ((opts.inv ? !v : v) ? " checked" : "") + (opts.inv ? " data-inv" : "") + (opts.re ? " data-re" : "") + "> " + label + "</label>";
     if (type === "select") {
+      var one = function (o) { return '<option value="' + esc(o[0]) + '"' + (String(v) === String(o[0]) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; };
       return lab + '<select id="' + id + '" data-bind="' + path + '"' + (opts.re ? " data-re" : "") + ">" + opts.options.map(function (o) {
-        return '<option value="' + esc(o[0]) + '"' + (String(v) === String(o[0]) ? " selected" : "") + ">" + esc(o[1]) + "</option>";
+        if (o.group) return '<optgroup label="' + esc(o.group) + '">' + o.options.map(one).join("") + "</optgroup>";
+        return one(o);
       }).join("") + "</select>";
     }
     // a picture link box keeps its ? on the same line, right beside it
@@ -3465,7 +3491,7 @@
 
   function blockCard(b, i) {
     var P = "blocks." + i, h = [], chat = isChat(b);
-    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : /^ig/.test(b.type) ? "ig" : /^tb/.test(b.type) ? "tb" : "tw";
+    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : b.type === "mail" ? "mail" : /^ig/.test(b.type) ? "ig" : /^tb/.test(b.type) ? "tb" : "tw";
     h.push('<section class="fb-block" data-i="' + i + '">');
     if (b.type === "raw") {
       // HTML that couldn't be read into boxes, kept just as it was
@@ -3492,11 +3518,13 @@
     // the name folds the chat up, leaving just this line and its buttons
     // folded, it shows who sent the first message and what it said
     var first = b.msgs.filter(function (x) { return char(x.from) && (t(x.text) || x.photos.length); })[0];
-    var what = first ? "<em>" + esc(nameOf(char(first.from))) + ":</em> " + esc(plain(first.text).trim().slice(0, 80) || "(picture)") : esc(t(b.title));
+    if (b.type === "mail") first = null;
+    var what = b.type === "mail" ? esc(t(b.subject)) : first ? "<em>" + esc(nameOf(char(first.from))) + ":</em> " + esc(plain(first.text).trim().slice(0, 80) || "(picture)") : esc(t(b.title));
     h.push('<div class="fb-bhead"><button type="button" class="fb-fold" data-act="blk-fold:' + i + '" aria-expanded="' + !b.fold + '">' +
       (b.fold ? "&#9656; " : "&#9662; ") + "<b>" + (i + 1) + ". " + KINDS[b.type] + "</b>" + (b.fold && what ? ' <span class="hint">' + what + "</span>" : "") + "</button>" +
       '<span class="fb-tools">' + (switchTo(b).length ? btn("blk-switch:" + i, "Switch", "Switch to another kind of chat or post") : "") + btn("blk-up:" + i, "&uarr;", "Move up") + btn("blk-down:" + i, "&darr;", "Move down") + btn("blk-del:" + i, "&times;", "Delete this") + "</span></div>");
     if (b.fold) { helpKind = ""; return h.concat(["</section>"]).join(""); }
+    if (b.type === "mail") { h.push(mailSettings(b, i), "</section>"); helpKind = ""; return h.join(""); }
     if (chat) h.push(isDc(b) ? dcSettings(b, i) : chatSettings(b, i));
     else if (/^tb/.test(b.type)) h.push(tbSettings(b, i));
     else if (/^ig/.test(b.type)) {
@@ -5471,6 +5499,193 @@
     reps.sort(function (x, y) { return y[0] - x[0]; }).forEach(function (r) { text = text.slice(0, r[0]) + r[2] + text.slice(r[1]); });
     return text;
   }
+  // ---------- email: one opened email, in the plain email window or one of the looks through the years ----------
+
+  // each look: its class, its name in the list, the words at the top (the span, then the title), and what it can do
+  // (web: wide or three-quarter; dark: a dark mode)
+  var MAIL_LOOKS = [
+    { group: "Plain email", looks: [["", "Plain email", "_ X", "", { wide: true, dark: true }]] },
+    { group: "Hotmail", looks: [
+      ["hm97", "Hotmail (1996 to 2000)", "Inbox · Compose · Addresses", "Hotmail", { web: true }],
+      ["hm01", "MSN Hotmail (2001 to 2007)", "Hotmail", "msn Hotmail", { web: true }],
+      ["hm07", "Windows Live Hotmail (2007 to 2012)", "Inbox · Contacts · Calendar", "Windows Live Hotmail", { web: true }]] },
+    { group: "Yahoo Mail", looks: [
+      ["ym01", "Yahoo! Mail (1997 to 2005)", "Mail · Addresses · Calendar", "Yahoo! Mail", { web: true }],
+      ["ym05", "Yahoo! Mail (2005 to 2013)", "Search Mail", "YAHOO! MAIL", { web: true }],
+      ["ym13", "Yahoo Mail app (2013 to 2015)", "☆ ⋯", "Inbox", { photo: true }],
+      ["ym15", "Yahoo Mail app (2015 to 2019)", "☆ ⋯", "Inbox", {}],
+      ["ym19", "Yahoo Mail app (2019 on)", "☆ ⋯", "Inbox", { dark: true }]] },
+    { group: "Outlook", looks: [
+      ["ol12", "Outlook.com (2012 to 2015)", "🔍 ⚙", "Outlook", { web: true }],
+      ["ol15", "Outlook app (2015 to 2018)", "☆ ⋯", "Inbox", {}],
+      ["ol18", "Outlook app (2018 on)", "☆ ⋯", "Inbox", { dark: true }]] }
+  ];
+  function mailLook(key) {
+    var f = null;
+    MAIL_LOOKS.forEach(function (g) { g.looks.forEach(function (l) { if (l[0] === (key || "")) f = { key: l[0], label: l[1], btns: l[2], title: l[3], can: l[4], group: g.group }; }); });
+    return f;
+  }
+  function mailButtons(key) { return key ? "Reply\nReply all\nForward" : "Reply\nForward\nDelete"; }
+  function newMail(b) {
+    b.look = ""; b.headBtns = "_ X"; b.title = ""; b.noHeader = false; b.from = ""; b.fromAcc = ""; b.fromText = "";
+    b.subject = ""; b.to = ""; b.cc = ""; b.atts = []; b.body = ""; b.sig = ""; b.btns = mailButtons(""); b.noBtns = false; b.photo = ""; b.photoAlt = "";
+  }
+  // a new look swaps in its own words at the top and its buttons, unless they were changed by hand
+  function mailLookChange(b, to) {
+    var was = mailLook(b.look), now = mailLook(to);
+    if (!now) return;
+    if (!was || b.headBtns === was.btns) b.headBtns = now.btns;
+    if (!was || b.title === was.title) b.title = now.title;
+    if (!was || b.btns === mailButtons(was.key)) b.btns = mailButtons(now.key);
+  }
+  function mailCls(b) {
+    var l = mailLook(b.look), c = ["mob", "mail"];
+    if (b.look) c.push(b.look);
+    if (b.theme === "theme-dark" && l.can.dark) c.push("theme-dark");
+    if (b.width === "wide" && (l.can.web || l.can.wide) || b.width === "three-quarter" && l.can.web) c.push(b.width);
+    if (b.scroll) c.push(b.scroll);
+    return c.join(" ");
+  }
+  function mailFrom(b) {
+    var c = char(b.from);
+    if (!isProfile(c)) return esc(t(b.fromText));
+    var a = accOf(c, b.fromAcc, "gm");
+    return '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a ? t(a.handle) : t(c.prof.email)) + "</span></span>";
+  }
+  // symbols (not letters) written as codes, the way the tutorial shows them
+  function symbols(s) { return s.replace(/[^\x00-\x7f\p{L}]/gu, function (c) { return "&#" + c.codePointAt(0) + ";"; }); }
+  function mailHTML(b) {
+    var l = mailLook(b.look); if (!l) return "";
+    var L = ['<div class="' + mailCls(b) + '">'];
+    if (l.can.photo && t(b.photo)) L.push('<p class="mail-photo"><img src="' + esc(t(b.photo)) + '" alt="' + esc(t(b.photoAlt)) + '"></p>');
+    if (!b.noHeader) {
+      var title = b.look ? t(b.title) : t(b.title) || t(b.subject);
+      L.push('<p class="mail-header">' + (t(b.headBtns) ? "<span>" + symbols(esc(t(b.headBtns))) + '</span><span class="hide"> - </span>' : "") + esc(title) + "</p>");
+    }
+    var from = mailFrom(b);
+    if (from) L.push('<p class="mail-field"><b>From:</b> ' + from + "</p>");
+    if (t(b.subject)) L.push('<p class="mail-field"><b>Subject:</b> ' + esc(t(b.subject)) + "</p>");
+    var to = [t(b.to) ? "<b>To:</b> " + esc(t(b.to)) : "", t(b.cc) ? "<b>Cc:</b> " + esc(t(b.cc)) : ""].filter(Boolean);
+    if (to.length) L.push('<p class="mail-field">' + to.join("<br>") + "</p>");
+    var atts = b.atts.filter(function (x) { return t(x.name); });
+    if (atts.length) L.push('<p class="mail-field"><b>Attached:</b> ' + atts.map(function (x) { return '<span class="mail-attachment' + (x.kind ? " " + x.kind : "") + '">' + esc(t(x.name)) + "</span>"; }).join(" ") + "</p>");
+    var paras = t(b.body) ? t(b.body).split(/\n\s*\n/) : [];
+    if (paras.length || t(b.sig)) {
+      L.push('<div class="mail-body">');
+      paras.forEach(function (p) { L.push("  <p>" + fmt(t(p)).replace(/\s*\n\s*/g, "<br>") + "</p>"); });
+      if (t(b.sig)) L.push('  <p class="mail-signature">' + fmt(t(b.sig)).replace(/\s*\n\s*/g, "<br>") + "</p>");
+      L.push("</div>");
+    }
+    var btns = b.noBtns ? [] : t(b.btns).split("\n").map(t).filter(Boolean);
+    if (btns.length) L.push('<p class="mail-btns">' + btns.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join('<span class="hide"> - </span>') + "</p>");
+    L.push("</div>");
+    return L.join("\n");
+  }
+  function mailSettings(b, i) {
+    var P = "blocks." + i, h = [], l = mailLook(b.look) || mailLook("");
+    var looks = MAIL_LOOKS.map(function (g) { return { group: g.group, options: g.looks.map(function (x) { return [x[0], x[1]]; }) }; });
+    h.push('<div class="fb-grid"><div>' + field(P + ".look", "Which look", { type: "select", re: true, options: looks }) + "</div>" +
+      (l.can.dark ? "<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>" : "") +
+      (l.can.web || l.can.wide ? "<div>" + field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]].concat(l.can.web ? [["three-quarter", "Three-quarter width"]] : []) }) + "</div>" : "") +
+      "<div>" + field(P + ".scroll", "Long emails", { type: "select", options: [["", "Scroll inside the box"], ["no-scroll", "Show it all"]] }) + "</div></div>");
+    if (b.look) h.push('<p class="hint">This look needs the ' + l.group + " CSS too.</p>");
+    if (!l.can.dark && b.theme === "theme-dark") h.push('<p class="hint">This look has no dark mode, so it\'s always light.</p>');
+    if (l.can.photo) h.push(field(P + ".photo", "Photo behind the email (optional)", { type: "url", ph: "Picture link" }) + (t(b.photo) ? field(P + ".photoAlt", "", { ph: "Describe the picture (alt text)", wrap: true }) : ""));
+    h.push(field(P + ".noHeader", "Title bar at the top", { type: "check", inv: true, re: true }));
+    if (!b.noHeader) h.push('<div class="fb-grid"><div>' + field(P + ".headBtns", "Buttons in the title bar", { ph: "_ X" }) + "</div><div>" +
+      field(P + ".title", "Title", { ph: b.look ? l.title : "The subject" }) + "</div></div>");
+    var from = char(b.from);
+    h.push('<div class="fb-grid"><div>' + field(P + ".from", "From", { type: "select", re: true, options: [["", "Type it in"]].concat(S.cast.filter(isProfile).map(function (c) { return [c.id, nameOf(c)]; })) }) + "</div>" +
+      (isProfile(from) ? (accField(P + ".fromAcc", from, "gm") ? "<div>" + accField(P + ".fromAcc", from, "gm") + "</div>" : "") : "<div>" + field(P + ".fromText", "Their email address", { ph: "yuna@example.com" }) + "</div>") + "</div>");
+    h.push(field(P + ".subject", "Subject", { ph: "Sunday dinner" }));
+    h.push('<div class="fb-grid"><div>' + field(P + ".to", "To", { ph: "shane@example.com" }) + "</div><div>" + field(P + ".cc", "Cc", { ph: "ilya@example.com" }) + "</div></div>");
+    h.push('<p class="tut-lab"><b>Attachments</b>' + help(P + ".atts") + "</p>");
+    b.atts.forEach(function (x, k) {
+      h.push('<div class="fb-row">' + field(P + ".atts." + k + ".name", "", { ph: "gala-forms.doc (9 KB)" }) +
+        field(P + ".atts." + k + ".kind", "", { type: "select", options: [["", "Paperclip"], ["doc", "Document"], ["img", "Picture"]] }) + btn("mail-att-del:" + i + ":" + k, "&times;", "Remove") + "</div>");
+    });
+    h.push("<p>" + btn("mail-att-add:" + i, "+ Attachment") + "</p>");
+    h.push(field(P + ".body", "The email", { type: "area", rows: 6, ph: "Hi Shane,\n\nPlease sign the forms before Friday." }));
+    h.push(field(P + ".sig", "Signature (optional)", { type: "area", rows: 2, ph: "Yuna Hollander\nHollander Hockey Management" }));
+    h.push(field(P + ".noBtns", "Buttons at the bottom", { type: "check", inv: true, re: true }));
+    if (!b.noBtns) h.push(field(P + ".btns", "Buttons, one per line", { type: "area", rows: 3 }));
+    return h.join("");
+  }
+  // an email window: only one in just the order the builder writes, with a look it knows
+  READERS.mail = function (els) {
+    var el = els[0], b = newBlock("mail"); if (els.length !== 1) no();
+    var look = "";
+    el.classList.forEach(function (c) {
+      if (c === "mob" || c === "mail") return;
+      if (mailLook(c) && c) { if (look) no(); look = c; }
+      else if (c === "theme-dark") b.theme = c;
+      else if (c === "wide" || c === "three-quarter") b.width = c;
+      else if (c === "no-scroll") b.scroll = c;
+      else no();
+    });
+    b.look = look; b.headBtns = mailLook(look).btns; b.title = mailLook(look).title; b.btns = mailButtons(look);
+    var ks = kids(el);
+    if (is(ks[0], "p.mail-photo")) { var im = kids(ks.shift()); if (im.length !== 1 || !is(im[0], "img")) no(); b.photo = im[0].getAttribute("src") || ""; b.photoAlt = im[0].getAttribute("alt") || ""; }
+    if (is(ks[0], "p.mail-header")) {
+      var hk = inl(ks.shift());
+      if (is(hk[0], "span") && !hk[0].className) { b.headBtns = hk[0].textContent; hk.shift(); if (!is(hk[0], "span.hide")) no(); hk.shift(); } else b.headBtns = "";
+      b.title = hk.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
+    } else b.noHeader = true;
+    var line = function (label) {
+      if (!is(ks[0], "p.mail-field")) return null;
+      var fk = inl(ks[0]); if (!is(fk[0], "b") || fk[0].textContent !== label) return null;
+      ks.shift(); return fk.slice(1);
+    };
+    var f = line("From:");
+    if (f) {
+      var sp = f.filter(function (n) { return n.nodeType === 1 || n.nodeValue.trim(); });
+      if (sp.length === 1 && is(sp[0], "span.email")) {
+        var sl = sp[0].className.match(/(?:^|\s)pfp-([a-z0-9-]+)/), acc = sp[0].className.match(/(?:^|\s)acc-([a-z0-9-]+)/), hd = sp[0].querySelector(":scope > span.hide");
+        if (!sl) no();
+        var c = personBySlug(sl[1]); b.from = c.id; b.fromAcc = acc ? acc[1] : "";
+        var addr = hd ? hd.textContent : "";
+        if (b.fromAcc && !accOf(c, b.fromAcc, "gm")) c.prof.accounts.push({ acc: b.fromAcc, app: "gm", pic: "", name: "", handle: addr, sq: false });
+        else if (!b.fromAcc && c.unknown && !t(c.prof.email)) { c.prof.email = addr; c.orig = JSON.stringify(profileData(c)); }
+      } else b.fromText = sp.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
+    }
+    f = line("Subject:"); if (f) b.subject = f.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
+    if (!look && !b.noHeader && b.title === b.subject) b.title = "";
+    if (is(ks[0], "p.mail-field") && /^(To|Cc):$/.test((kids(ks[0])[0] || {}).textContent || "")) {
+      var who = "";
+      inl(ks.shift()).forEach(function (n) {
+        if (is(n, "b") && /^(To|Cc):$/.test(n.textContent)) who = n.textContent === "To:" ? "to" : "cc";
+        else if (is(n, "br")) who = "";
+        else if (n.nodeType === 3 && who) b[who] += n.nodeValue;
+        else if (n.nodeType !== 3 || n.nodeValue.trim()) no();
+      });
+      b.to = b.to.trim(); b.cc = b.cc.trim();
+    }
+    f = line("Attached:");
+    if (f) f.forEach(function (n) {
+      if (is(n, "span.mail-attachment")) {
+        var k = Array.prototype.filter.call(n.classList, function (x) { return x !== "mail-attachment"; });
+        if (k.length > 1 || k[0] && k[0] !== "doc" && k[0] !== "img" || n.children.length) no();
+        b.atts.push({ name: n.textContent, kind: k[0] || "" });
+      } else if (n.nodeType !== 3 || n.nodeValue.trim()) no();
+    });
+    if (is(ks[0], "div.mail-body")) {
+      var ps = kids(ks.shift()), paras = [];
+      ps.forEach(function (p, k) {
+        if (is(p, "p.mail-signature") && k === ps.length - 1) b.sig = textBack(inl(p));
+        else if (is(p, "p") && !p.className) paras.push(textBack(inl(p)));
+        else no();
+      });
+      b.body = paras.join("\n\n");
+    }
+    if (is(ks[0], "p.mail-btns")) {
+      var bt = [];
+      inl(ks.shift()).forEach(function (n, k) { if (k % 2) { if (!is(n, "span.hide")) no(); } else if (is(n, "span") && !n.className) bt.push(n.textContent); else no(); });
+      b.btns = bt.join("\n");
+    } else b.noBtns = true;
+    if (ks.length) no();
+    return b;
+  };
+
   function blockHTML(b) { return b.type === "raw" ? t(b.html) : b.type === "text" ? storyHTML(b.html, b.bare) : onePerLine(appHTML(b)); }
   function appHTML(b) {
     var pov = char(b.pov);
@@ -5487,6 +5702,7 @@
     if (b.type === "text") return storyHTML(b.html, b.bare);
     if (b.type === "igdm") return igdmHTML(b);
     if (isDc(b)) return dcHTML(b);
+    if (b.type === "mail") return mailHTML(b);
     return "";
   }
   // which app a piece of HTML is from, by the Megaskin's classes
@@ -5502,6 +5718,7 @@
     if (is(el, ".mob.tw")) return "twone";
     if (is(el, ".mob.ig, .ig-feed")) return "ig";
     if (is(el, ".mob.tb, .tb-feed")) return "tb";
+    if (is(el, ".mob.mail")) return "mail";
     return "";
   }
   function rawBlock(html) { var b = newBlock("raw"); b.html = html.trim(); return b; }
@@ -5894,6 +6111,8 @@
     var el = e.target, path = el.getAttribute("data-bind");
     if (!path) return;
     var v = el.type === "checkbox" ? el.hasAttribute("data-inv") ? !el.checked : el.checked : el.value;
+    var lk = path.match(/^blocks\.(\d+)\.look$/);
+    if (lk && S.blocks[+lk[1]].type === "mail") mailLookChange(S.blocks[+lk[1]], v);
     set(path, v);
     // a dashboard's style sets every post on it (each can still be changed on its own)
     var dash = path.match(/^blocks\.(\d+)\.tbOld$/);
@@ -5970,6 +6189,8 @@
         break;
       }
       case "blk-fold": S.blocks[n[0]].fold = !S.blocks[n[0]].fold; break;
+      case "mail-att-add": b.atts.push({ name: "", kind: "" }); break;
+      case "mail-att-del": b.atts.splice(n[1], 1); break;
       case "blk-up": move(S.blocks, n[0], -1); break;
       case "blk-down": move(S.blocks, n[0], 1); break;
       case "blk-del": if (!confirm("Delete this chat?")) return; S.blocks.splice(n[0], 1); break;

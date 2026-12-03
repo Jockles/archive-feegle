@@ -524,6 +524,15 @@ window.FB_EXAMPLES = [
     ]
   },
   {
+    label: "Email: a plain email",
+    cast: [{ name: "Yuna", profile: "yuna" }],
+    chat: { type: "mail", from: "Yuna", fromAcc: "work", headBtns: "_ X", subject: "Charity gala - forms to sign", to: "shane@example.com", cc: "ilya@example.com",
+      atts: [{ name: "gala-forms.doc (9 KB)", kind: "doc" }, { name: "headshot.gif (70 KB)", kind: "img" }, { name: "last-year.zip (5 MB)", kind: "" }],
+      body: "Hi Shane,\n\nPlease sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.",
+      sig: "Yuna Hollander\nHollander Hockey Management", btns: "Reply\nForward\nDelete" },
+    msgs: []
+  },
+  {
     // Part 7 of Ilya's Big Gay Bromance: lots of WhatsApp chats on Ilya's phone and a tweet, with the story text left out
     label: "Many Chats, different types",
     // the fic's own profiles: they go in the profile CSS box, as if pasted in
