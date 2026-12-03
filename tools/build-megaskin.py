@@ -43,6 +43,7 @@ CHAPTERS = [
     ("tumblr", "Tumblr"),
     ("tumblr-css", "Tumblr CSS"),
     ("tumblr-old-style", "Old Style Tumblr Posts"),
+    ("tumblr-old-style-css", "Old Style Tumblr Posts CSS"),
     ("email", "Email"),
     ("email-css", "Email CSS"),
     ("discord", "Discord"),
