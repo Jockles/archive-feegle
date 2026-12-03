@@ -52,7 +52,6 @@
   font-size: 0.85em;
   font-weight: bold;
 }
-#workskin .tb .tb-checks { margin-left: 0.25em; color: #52b5f9; font-size: 0.85em; }
 #workskin .tb .handle::after { background-repeat: no-repeat; background-position: right center; background-size: auto 0.9em; }
 #workskin .tb .follow {
   display: block;
@@ -203,6 +202,7 @@
 #workskin .tb.theme-dark .stats { color: #bdbdbd; }
 #workskin .tb.theme-dark .follow { background: #2e2e2e; }
 #workskin .tb.theme-dark .photo { background: #2e2e2e; }
+#workskin .tb .photo iframe { aspect-ratio: 16 / 9; }
 #workskin .tb.theme-dark .top { border-bottom-color: #2c2c2c; }
 #workskin .tb .ic {
   display: inline-block;
@@ -220,17 +220,6 @@
 #workskin .tb .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/11/15/reblog-black.png); }
 #workskin .tb .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-black.png); }
 #workskin .tb .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-black.png); }
-#workskin .tb .tb-checks.ic {
-  height: 0.9em;
-  margin-left: 0;
-  font-size: 1em;
-  vertical-align: -0.05em;
-  background-position: right center;
-  background-size: auto 100%;
-}
-#workskin .tb .ic.ic-checks-2 { width: 2.15em; background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-2.png); }
-#workskin .tb .ic.ic-checks-4 { width: 3.95em; background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-4.png); }
-#workskin .tb .ic.ic-checks-blue { width: 2.15em; background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-blue.png); }
 #workskin .tb.theme-dark .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/11/15/reblog-white.png); }
 #workskin .tb.theme-dark .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
 #workskin .tb.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
