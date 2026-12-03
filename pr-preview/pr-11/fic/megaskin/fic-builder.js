@@ -1246,7 +1246,9 @@
     var L = [tbAvatar("avatar" + (x.reblog ? " reblog" : ""), c, a)];
     if (!x.noMenu) L.push('<span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>');
     if (x.follow) L.push('<span class="follow">Follow</span>');
-    L.push('<span class="who">', "<b>" + tbNameHTML(c, a) + tbChecks(x.checks) + "</b>");
+    // a reblog with nothing added: "blog (reblog icon) blog" in grey, in place of the bold name
+    if (x.quiet) L.push('<span class="who">', '<span class="tb-reblogged">' + tbNameHTML(c, a) + ' <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> ' + esc(t(x.quiet)) + "</span>");
+    else L.push('<span class="who">', "<b>" + tbNameHTML(c, a) + tbChecks(x.checks) + "</b>");
     if (detail) L.push('<span class="tb-detail">' + detail + "</span>");
     L.push("</span>");
     return ['<p class="' + cls + '">'].concat(L, ["</p>"]);
@@ -1310,12 +1312,15 @@
   }
   function tbPostHTML(b, m) {
     var L = [], c = char(m.from);
-    if (!m.noTop && c) L = L.concat(tbBlogLine("top", { who: m.from, acc: m.acc, reblog: m.reblog, follow: m.follow, checks: m.checks, noMenu: m.noMenu },
-      (t(m.rbFrom) ? "Reblogged <b>" + esc(t(m.rbFrom)) + "</b> &middot; " : "") + esc(t(m.time))));
+    // reblogged with nothing added: no words, pictures or video of their own
+    var quiet = !m.noTop && m.rbQuiet && t(m.rbFrom) && !t(m.text) && !(m.photos || []).some(function (p) { return picUrl(p.url) || t(p.desc); }) && !(m.vidMode === "real" && t(m.dcVideoSrc));
+    if (!m.noTop && c) L = L.concat(tbBlogLine("top", { who: m.from, acc: m.acc, reblog: m.reblog, follow: m.follow, checks: m.checks, noMenu: m.noMenu, quiet: quiet ? m.rbFrom : "" },
+      (t(m.rbFrom) && !quiet ? "Reblogged <b>" + esc(t(m.rbFrom)) + "</b> &middot; " : "") + esc(t(m.time))));
     var T = [];
     if (t(m.title)) T.push('<p class="tb-title">' + fmt(t(m.title)) + "</p>");
     var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), own = tbParas(m.text, m), old = tbIsOld(b, m);
-    if (old) { T = T.concat(tbNest(chain, m, own)); own = []; }
+    // old style: with nothing added, the post is just the one they reblogged, as it was
+    if (old) { T = T.concat(quiet && chain.length ? tbNest(chain.slice(0, -1), { from: chain[chain.length - 1].who, acc: chain[chain.length - 1].acc }, tbParas(chain[chain.length - 1].text, chain[chain.length - 1])) : tbNest(chain, m, own)); own = []; }
     else chain.forEach(function (e) {
       T.push('<div class="tb-reblog">');
       T = T.concat(tbBlogLine("tb-blog", e, esc(t(e.time))), tbParas(e.text, e), ["</div>"]);
@@ -2491,7 +2496,8 @@
     if (m.fold) return h.concat(["</li>"]).join("");
     // who the post is from: the blog at the top (the last one to reblog it, or who posted it)
     h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) + (m.noTop ? "" : field(P + ".time", "", { ph: "2h ago", cls: "fb-time" })) + "</div>" +
-      (isProfile(c) ? accField(P + ".acc", c, "tb") : "") + (m.noTop ? "" : field(P + ".rbFrom", "Reblogged from (shown in grey at the top)", { ph: "sleepy-teapot-82" })));
+      (isProfile(c) ? accField(P + ".acc", c, "tb") : "") + (m.noTop ? "" : field(P + ".rbFrom", "Reblogged from", { ph: "sleepy-teapot-82", re: true }) +
+        (t(m.rbFrom) ? field(P + ".rbQuiet", "Reblogged with nothing added: the top line says who reblogged who, in grey", { type: "check", re: true }) : "")));
     if (m.open) {
       h.push('<div class="fb-extras">' + fmtButtons());
       h.push('<h4 class="fb-h">The name line at the top</h4>' + field(P + ".noTop", "No name line at the top", { type: "check", re: true }));
@@ -4914,7 +4920,21 @@
     x.noMenu = !is(ks[0], "span.menu"); if (!x.noMenu) ks.shift();
     x.follow = is(ks[0], "span.follow"); if (x.follow) ks.shift();
     var who = ks.shift(); if (!is(who, "span.who") || ks.length) no();
-    var wk = kids(who), bn = wk.shift(); if (!is(bn, "b")) no();
+    var wk = kids(who), bn = wk.shift();
+    if (is(bn, "span.tb-reblogged")) {
+      // "blog (icon) blog": the name before the icon, the blog they reblogged after it
+      var rn = Array.prototype.slice.call(bn.childNodes), ii = rn.findIndex(function (n) { return is(n, "span.ic-reblog"); });
+      if (ii < 1 || !is(rn[ii + 1], "span.hide") || rn[ii + 1].textContent !== " reblogged" || rn.length !== ii + 3 || rn[ii + 2].nodeType !== 3 || !/^ /.test(rn[ii + 2].nodeValue)) no();
+      var nm = document.createElement("span"), before = rn.slice(0, ii);
+      if (before[before.length - 1].nodeType !== 3 || !/ $/.test(before[before.length - 1].nodeValue)) no();
+      before.forEach(function (n) { nm.appendChild(n.cloneNode(true)); }); nm.lastChild.nodeValue = nm.lastChild.nodeValue.replace(/ $/, "");
+      if (!nm.lastChild.nodeValue) nm.removeChild(nm.lastChild);
+      var only = nm.childNodes.length === 1 && nm.firstChild.nodeType === 1 ? nm.firstChild : nm;
+      var qc = tbBlog(only, av); x.who = qc.id; x.acc = tbAccOf(only); x.checks = ""; x.quiet = rn[ii + 2].nodeValue.slice(1);
+      var qd = wk.shift(); if (wk.length || qd && !is(qd, "span.tb-detail")) no();
+      return qd || null;
+    }
+    if (!is(bn, "b")) no();
     var ck = bn.querySelector(":scope > .tb-checks"), cm = ck && ck.className.match(/ic-checks-(\w+)/);
     x.checks = cm ? cm[1] : "";
     var nb = bn.cloneNode(true); if (ck) nb.querySelector(".tb-checks").remove();
@@ -4982,7 +5002,8 @@
     if (is(ks[0], "p.top")) {
       var x = {}, det = tbLineBack(ks.shift(), x);
       m.from = x.who; m.acc = x.acc; m.reblog = x.reblog; m.follow = x.follow; m.checks = x.checks; m.noMenu = x.noMenu;
-      if (det) {
+      if (x.quiet) { m.rbFrom = x.quiet; m.rbQuiet = true; m.time = det ? det.textContent : ""; }
+      else if (det) {
         var dk = inl(det);
         if (is(dk[1], "b") && dk[0].nodeType === 3 && dk[0].nodeValue === "Reblogged ") {
           m.rbFrom = words(dk[1]);
@@ -4997,6 +5018,11 @@
       if (is(T[0], "p.who")) {
         var r = tbNestBack(T), rp = r.rest.findIndex(function (n) { return is(n, "p.opt, details.vote, div.poll"); });
         m.oldStyle = true; m.tbChain = r.chain;
+        if (x && x.quiet) {
+          // reblogged with nothing added: the blog at the top of the words is the one they reblogged
+          var qe = { who: r.who, acc: r.acc, photos: [] }; qe.text = tbParasBack(rp >= 0 ? r.rest.slice(0, rp) : r.rest, qe);
+          m.tbChain = r.chain.concat([qe]); r.rest = rp >= 0 ? r.rest.slice(rp) : []; rp = r.rest.length ? 0 : -1;
+        }
         // the post's own blog: the name at the top, if there is one, is the same blog
         if (m.noTop) { m.from = r.who; m.acc = r.acc; }
         // a poll after the chain is read below
