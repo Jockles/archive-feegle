@@ -13,6 +13,10 @@
 #workskin .mob.mail.ol12 .mail-field { border-bottom: 0; }
 #workskin .mob.mail.ol12 .mail-field b { color: #666666; font-weight: normal; }
 #workskin .mob.mail.ol12 .mail-btns { border-top: 0; background: #f4f4f4; color: #333333; font-size: 0.9em; }
+/* the white icons on the blue bar: search, and the ... menu where the settings cog was:
+   <span><span class="ic ic-search">&#128269;</span><span class="ic ic-more">&#8943;</span></span> */
+#workskin .mob.mail.ol12 .mail-header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
+#workskin .mob.mail.ol12 .mail-header .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
 
 /* ---------- the phone apps: a taller bar, small grey labels, the buttons spread along the bottom ---------- */
 #workskin .mob.mail.ol15 .mail-header,
