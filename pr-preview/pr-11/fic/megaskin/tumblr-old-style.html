@@ -220,14 +220,14 @@
 
 <h4 id="s18-2-1">18.2.1 The Post</h4>
 
-<p>An old-style post is built like any Tumblr post, with <code>old</code> added for the old look: square-ish pictures, names in bold, and no badge on the picture or line under the top line. The skin can usually tell on its own, but <code>old</code> makes sure.</p>
+<p>An old-style post is built like any Tumblr post, with <code>old</code> added for the old look: square-ish pictures, the name at the top small and grey, and no badge on the picture or checkmarks after the name. An original post has no line under its top line either. The skin can usually tell on its own, but <code>old</code> makes sure.</p>
 
 <pre><code>&lt;div class="mob tb post old"&gt;</code></pre>
 
 <details>
 <summary>Options: the picture outside the post</summary>
 
-<p>On the old dashboard, the blog's picture sat outside the post, on the left, with a little point on the post's edge towards it. Add <code>side</code> to the post as well as <code>old</code> for this, like Rose's old-style post at the top of the chapter. Here it's on one of Luca's original posts:</p>
+<p>On the old dashboard, the blog's picture sat outside the post, on the left, with a little point on the post's edge towards it. Add <code>side</code> to the post as well as <code>old</code> for this, like Rose's at the top of the chapter. Here it's on one of Luca's original posts:</p>
 
 <div class="mob tb post old side">
   <p class="top">
@@ -355,7 +355,7 @@
 
 <h5 id="s18-2-3-1">18.2.3.1 One Reblog</h5>
 
-<p>All the words go in the <code>text</code> box, the same as any post. The blog doing the reblog is already named in the top line, so their name isn't in the text, and their comment goes last, with no box, the same as an original post. Everyone before them gets a <code>who</code> line, then one <code>tb-quoted</code> box under it holding everything that blog posted: the post they reblogged, if there was one, then their comment. The box keeps the name of the person commenting apart from their comment, which is just how it worked. The <code>who</code> here is a whole line, a <code>&lt;p&gt;</code>, rather than the span in the top line. This is Shane's reblog of Luca's post, the way it showed on Shane's blog:</p>
+<p>All the words go in the <code>text</code> box, the same as any post. The blog doing the reblog is already named in the top line, so their name isn't in the text, and their comment goes last, with no box, the same as an original post. Everyone before them gets a <code>who</code> line, then one <code>tb-quoted</code> box under it holding everything that blog posted: the post they reblogged, if there was one, then their comment. The <code>who</code> here is a whole line, a <code>&lt;p&gt;</code>, rather than the span in the top line. This is Shane's reblog of Luca's post, the way it showed on Shane's blog:</p>
 
 <div class="mob tb post old">
   <div class="text">
@@ -381,7 +381,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The name in a <code>who</code> line can be typed in a <code>fake-link</code>, like Luca's, or come from a profile, like Shane's and Ilya's (see Using a Profile, below). Either way it's in bold, the way Tumblr showed it.</p>
+<p>The name in a <code>who</code> line can be typed in a <code>fake-link</code>, like Luca's, or come from a profile, like Shane's and Ilya's (see <a href="tumblr.html#s16-5-3">Using a Profile</a> in the Tumblr chapter). Either way it's in bold, the way Tumblr showed it.</p>
 
 <h5 id="s18-2-3-2">18.2.3.2 Reblogs of Reblogs</h5>
 
@@ -392,7 +392,7 @@
 <details>
 <summary>Options: a post with no reblogs, and titles</summary>
 
-<p>An original post, one that isn't a reblog, has no name line and no box: its name is already in the top line, so <code>text</code> just holds the post. Give it <code>old</code>: with no name line to go on, the skin can't tell it's old-style otherwise, unless it has the notes row along the bottom. A title goes first, in a <code>tb-title</code> line at the start of <code>text</code>. This is Luca's post before anyone reblogged it:</p>
+<p>An original post, one that isn't a reblog, has no name line and no box: its name is already in the top line, so <code>text</code> just holds the post. Give it <code>old</code>, so the skin knows it's old-style. A title goes first, in a <code>tb-title</code> line at the start of <code>text</code>. This is Luca's post before anyone reblogged it:</p>
 
 <div class="mob tb post old">
   <p class="top">
@@ -463,7 +463,7 @@
 <details>
 <summary>Options: a like button readers can click</summary>
 
-<p>Readers can click the heart to like a post: it fills in red, the same as in the Tumblr chapter (see <a href="tumblr.html#s16-3-9">Notes Along the Bottom</a>). An old-style like has no number of its own. Put both numbers in the notes line instead, and the notes go up by one when it's clicked, like Rose's old-style post:</p>
+<p>Readers can click the heart to like a post: it fills in red, the same as in the Tumblr chapter (see <a href="tumblr.html#s16-3-9">Notes Along the Bottom</a>). An old-style like has no number of its own. Put both numbers in the notes line instead, and the notes go up by one when it's clicked, like Rose's:</p>
 
 <div class="mob tb post old">
   <div class="stats">
