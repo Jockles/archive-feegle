@@ -2322,10 +2322,6 @@
     "blocks.N.gms.N.atts": "Files attached to this email, shown as cards under it. Type the file name just as it shows, and pick its icon.",
     "blocks.N.gms.N.atts.N.name": "The file name, like 'seating-plan.doc'.",
     "blocks.N.gms.N.atts.N.kind": "The icon beside it: a paperclip, a document or a picture.",
-    "blocks.N.gms.N.reply": "Tick this to show the email it's answering, under this one, the way Gmail quotes the one before. It starts with 'On (when), (who) wrote:'.",
-    "blocks.N.gms.N.replyWho": "Who wrote the earlier email, like 'Shane Hollander'.",
-    "blocks.N.gms.N.replyDate": "When they wrote it, like '24-01' or 'Mon, Jan 24, 2026 at 9:15 PM'.",
-    "blocks.N.gms.N.replyText": "What the earlier email said. Leave an empty line between paragraphs. **Two stars** make bold and *one star* italics.",
     "blocks.N.look": "Which years the look is from, for Hotmail, Yahoo Mail and Outlook. A new theme starts on its newest look.",
     "blocks.N.earlier": "The emails before the newest one, oldest first. Each shows inside the newest email, above its words, starting with '(when), (who) wrote:'.",
     "blocks.N.earlier.N.date": "When they wrote it, like '05-11, 09:14'.",
@@ -5725,8 +5721,8 @@
       if (!b.gm1.atts) b.gm1.atts = [];
       h.push(field(P + ".noTitle", "Subject line at the top", { type: "check", inv: true, re: true }));
       if (!b.noTitle) h.push('<div class="fb-grid"><div>' + field(P + ".subject", "Subject", { ph: "Sunday dinner" }) + "</div><div>" + field(P + ".gmLabel", "Label after it", { ph: "Inbox" }) + "</div></div>");
-      if (b.type === "mailre") h.push(earlierList(b, i, true) + '<h4 class="fb-h">The newest email</h4>' + gmEmailFields(P + ".gm1", b.gm1, "gm1-att-add:" + i, "gm1-att-del:" + i, "none"));
-      else h.push(gmEmailFields(P + ".gm1", b.gm1, "gm1-att-add:" + i, "gm1-att-del:" + i, "tick"));
+      if (b.type === "mailre") h.push(earlierList(b, i, true) + '<h4 class="fb-h">The newest email</h4>' + gmEmailFields(P + ".gm1", b.gm1, "gm1-att-add:" + i, "gm1-att-del:" + i));
+      else h.push(gmEmailFields(P + ".gm1", b.gm1, "gm1-att-add:" + i, "gm1-att-del:" + i));
       h.push(field(P + ".noFooter", "Reply buttons at the bottom", { type: "check", inv: true, re: true }));
       if (!b.noFooter) h.push(field(P + ".noReplyAll", "Reply all button", { type: "check", inv: true }));
       return h.join("");
@@ -5863,7 +5859,7 @@
   // ---------- Gmail: a thread, with a subject line, one or more emails and the Reply buttons ----------
 
   function newGm(b) { b.subject = ""; b.gmLabel = "Inbox"; b.noTitle = false; b.gms = []; b.noFooter = false; b.noReplyAll = false; b.width = ""; b.scroll = ""; }
-  function newGmEmail(from) { return { from: from || "", name: "", acc: "", addr: "", date: "", to: "", body: "", atts: [], reply: false, replyWho: "", replyDate: "", replyText: "" }; }
+  function newGmEmail(from) { return { from: from || "", name: "", acc: "", addr: "", date: "", to: "", body: "", atts: [] }; }
   function gmName(c, e) { return t(e.name) || (isProfile(c) ? appBit(c, "gm", "name") || nameOf(c) : nameOf(c)); }
   // the words of an email: an empty line between paragraphs, **bold** and *italics*
   function gmText(s) {
@@ -5914,16 +5910,15 @@
         '<td class="gm-from">' + esc(c ? gmName(c, e) : t(e.name)) + (addr ? ' <span class="gm-address">&lt;' + addr + "&gt;</span>" : "") + "</td>" +
         '<td class="gm-date">' + esc(t(e.date)) + "</td></tr>" +
         '<tr><td class="gm-to">' + esc(t(e.to)) + ' <span class="ic ic-dropdown">&#9662;</span></td><td class="gm-btns"><span class="ic ic-reply">&#8617;</span><span class="ic ic-more">&#8943;</span></td></tr></tbody></table>' +
-        (t(e.body) || attSpans(e.atts) || e.reply ? '<div class="gm-body">' + (t(e.body) ? gmText(e.body).join("") : "") + (attSpans(e.atts) ? '<p class="mail-field">' + attSpans(e.atts) + "</p>" : "") +
-          (e.reply ? quoteHTML(e, gmText).join("") : "") + "</div>" : "") + "</div>");
+        (t(e.body) || attSpans(e.atts) ? '<div class="gm-body">' + (t(e.body) ? gmText(e.body).join("") : "") + (attSpans(e.atts) ? '<p class="mail-field">' + attSpans(e.atts) + "</p>" : "") + "</div>" : "") + "</div>");
     });
     if (!b.noFooter) L.push('<div class="gm-footer"><table class="gm-actions"><tbody><tr><td><span class="ic ic-reply">&#8617;</span> Reply</td>' +
       (b.noReplyAll ? "" : '<td><span class="ic ic-reply-all">&#8617;&#8617;</span> Reply all</td>') + '<td><span class="ic ic-forward">&#8618;</span> Forward</td></tr></tbody></table></div>');
     L.push("</div>");
     return L.join("\n");
   }
-  // one Gmail email's boxes. reply: "tick" in a thread, "always" on an Email with replies, "none" on an Email
-  function gmEmailFields(E, e, attAdd, attDel, reply) {
+  // one Gmail email's boxes (no quote: the thread is already the chain of replies)
+  function gmEmailFields(E, e, attAdd, attDel) {
     var c = char(e.from), af = accField(E + ".acc", c, "gm");
     return '<div class="fb-grid"><div>' + field(E + ".from", "From", { type: "select", re: true, options: [["", "Type it in"]].concat(castOptions()) }) + "</div>" +
       (af ? "<div>" + af + "</div>" : "") +
@@ -5932,8 +5927,7 @@
       (c ? "" : "<div>" + field(E + ".colour", "Circle colour", { type: "select", options: Object.keys(COLOURS).map(function (k) { return [k, COLOUR_NAMES[k]]; }) }) + "</div>") +
       "<div>" + field(E + ".date", "Date", { ph: "Jan 25, 5:38 AM" }) + "</div><div>" + field(E + ".to", "To line", { ph: "to me, Ilya" }) + "</div></div>" +
       field(E + ".body", "The email", { type: "area", rows: 4, ph: "Hi both,\n\nDinner is at 6 on Sunday." }) +
-      '<p class="tut-lab"><b>Attachments</b>' + help(E + ".atts") + "</p>" + attRows(E + ".atts", e.atts, attAdd, attDel) +
-      (reply === "always" ? '<h4 class="fb-h">The email it\'s replying to</h4>' + replyFields(E, e, true) : reply === "tick" ? replyFields(E, e) : "");
+      '<p class="tut-lab"><b>Attachments</b>' + help(E + ".atts") + "</p>" + attRows(E + ".atts", e.atts, attAdd, attDel);
   }
   function gmSettings(b, i) {
     var P = "blocks." + i, h = [];
@@ -5945,7 +5939,7 @@
     h.push('<ol class="fb-msgs">');
     b.gms.forEach(function (e, k) {
       if (!e.atts) e.atts = [];
-      h.push('<li class="fb-msg">' + gmEmailFields(P + ".gms." + k, e, "gm-att-add:" + i + ":" + k, "gm-att-del:" + i + ":" + k, "tick") +
+      h.push('<li class="fb-msg">' + gmEmailFields(P + ".gms." + k, e, "gm-att-add:" + i + ":" + k, "gm-att-del:" + i + ":" + k) +
         "<p>" + btn("gm-up:" + i + ":" + k, "&uarr;", "Move up") + btn("gm-down:" + i + ":" + k, "&darr;", "Move down") + btn("gm-del:" + i + ":" + k, "&times;", "Delete this email") + "</p></li>");
     });
     h.push("</ol><p>" + btn("gm-add:" + i, b.gms.length ? "+ Add a reply" : "+ Add an email") + "</p>");
@@ -5988,7 +5982,7 @@
       e.date = rr[0][2].textContent.trim();
       var tk2 = inl(rr[1][0]); if (!is(tk2[tk2.length - 1], "span.ic.ic-dropdown")) no(); tk2.pop();
       e.to = tk2.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
-      if (mk[1]) { if (!is(mk[1], "div.gm-body") || mk.length > 2) no(); var gb = kids(mk[1]); if (is(gb[gb.length - 1], "div.quote")) quoteBack(e, gb.pop(), gmTextBack); if (is(gb[gb.length - 1], "p.mail-field")) attsBack(inl(gb.pop()), e.atts); e.body = gb.map(function (p) { return is(p, "p") && !p.attributes.length ? gmTextBack(inl(p)) : no(); }).join("\n\n"); }
+      if (mk[1]) { if (!is(mk[1], "div.gm-body") || mk.length > 2) no(); var gb = kids(mk[1]); if (is(gb[gb.length - 1], "p.mail-field")) attsBack(inl(gb.pop()), e.atts); e.body = gb.map(function (p) { return is(p, "p") && !p.attributes.length ? gmTextBack(inl(p)) : no(); }).join("\n\n"); }
       b.gms.push(e);
     }
     if (is(ks[0], "div.gm-footer")) { ks.shift(); b.noReplyAll = !el.querySelector(".gm-footer .ic-reply-all"); } else b.noFooter = true;

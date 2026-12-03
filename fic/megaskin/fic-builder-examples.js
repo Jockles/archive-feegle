@@ -551,8 +551,7 @@ window.FB_EXAMPLES = [
         body: "Hi both,\n\nDinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have *half* of the last one.\n\nLove, Mom" },
       { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 25, 9:12 AM", to: "to Yuna, me", body: "Yuna, the cake was a gift.\n\nI will bring a smaller one." },
       { from: "Shane Hollander", addr: "shane@example.com", date: "Jan 25, 9:20 AM", to: "to Mom, Ilya", body: "Please do not bring a cake.\n\nWe'll see you at 6. I'm bringing the **salad**.",
-        atts: [{ name: "salad.jpg", kind: "img" }, { name: "recipe.doc", kind: "doc" }],
-        reply: true, replyWho: "Ilya Rozanov", replyDate: "Jan 25, 9:12 AM", replyText: "Yuna, the cake was a gift." }] },
+        atts: [{ name: "salad.jpg", kind: "img" }, { name: "recipe.doc", kind: "doc" }] }] },
     msgs: []
   },
   {
