@@ -7783,7 +7783,7 @@
 #workskin .mob.tb.buttons-top { position: relative; }
 #workskin .tb.buttons-top .top .menu { display: none; }
 #workskin .tb.buttons-top .top { padding-right: 5.1em; }
-#workskin .tb.buttons-top .stats .stat { position: absolute; top: calc(0.8em + 19px); margin: 0; transform: translateY(-50%); }
+#workskin .tb.buttons-top .stats .stat { position: absolute; top: 31px; margin: 0; transform: translateY(-50%); }
 #workskin .tb.buttons-top .stats .stat.likes { right: 0.9em; }
 #workskin .tb.buttons-top .stats .stat.reblogs { right: 2.9em; }
 #workskin .tb.side.buttons-top .stats .stat { top: 1.4em; }
