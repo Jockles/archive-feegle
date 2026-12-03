@@ -5581,7 +5581,7 @@
       ["ym15", "Yahoo Mail app (2015 to 2019)", "☆ ⋯", "Inbox", {}],
       ["ym19", "Yahoo Mail app (2019 on)", "☆ ⋯", "Inbox", { dark: true }]] },
     { group: "Outlook", looks: [
-      ["ol12", "Outlook.com (2012 to 2015)", "🔍 ⚙", "Outlook", {}],
+      ["ol12", "Outlook.com (2012 to 2015)", "🔍 ⋯", "Outlook", { icons: true }],
       ["ol15", "Outlook app (2015 to 2018)", "☆ ⋯", "Inbox", {}],
       ["ol18", "Outlook app (2018 on)", "☆ ⋯", "Inbox", { dark: true }]] }
   ];
@@ -5611,6 +5611,17 @@
       gms: b.type === "mailre" ? b.earlier.map(function (e) { return { from: "", name: e.who, colour: e.colour, addr: "", date: e.date, to: "", body: e.text, atts: [] }; }).concat([b.gm1]) : [b.gm1] };
   }
   var MAIL_WIDTHS = [["", "Phone width"], [MAIL_WINDOW, "Three quarter"], ["wide", "Full width"]];
+  // looks with icons: these symbols in the title bar, and these buttons, get their icon
+  var MAIL_ICONS = { "🔍": "ic-search", "⋯": "ic-more" }, MAIL_BTN_ICONS = { "Reply": ["ic-reply", "↩"], "Reply all": ["ic-reply-all", "↩↩"], "Forward": ["ic-forward", "↪"] };
+  function mailHeadSpan(l, s) {
+    var bits = s.split(/\s+/);
+    if (l.can.icons && bits.every(function (x) { return MAIL_ICONS[x]; })) return bits.map(function (x) { return '<span class="ic ' + MAIL_ICONS[x] + '">' + symbols(x) + "</span>"; }).join("");
+    return symbols(esc(s));
+  }
+  function mailBtn(l, x) {
+    var ic = l.can.icons && MAIL_BTN_ICONS[x];
+    return "<span>" + (ic ? '<span class="ic ' + ic[0] + '">' + symbols(ic[1]) + "</span>" : "") + esc(x) + "</span>";
+  }
   function mailButtons(key) { return key ? "Reply\nReply all\nForward" : "Reply\nForward\nDelete"; }
   function newMail(b) {
     b.look = ""; b.headBtns = "_ X"; b.title = ""; b.noHeader = false; b.from = ""; b.fromAcc = ""; b.fromText = "";
@@ -5688,14 +5699,14 @@
     if (l.can.photo && t(b.photo)) L.push('<p class="mail-photo"><img src="' + esc(t(b.photo)) + '" alt="' + esc(t(b.photoAlt)) + '"></p>');
     if (!b.noHeader) {
       var title = b.look ? t(b.title) : t(b.title) || t(b.subject);
-      L.push('<p class="mail-header">' + (t(b.headBtns) ? "<span>" + symbols(esc(t(b.headBtns))) + '</span><span class="hide"> - </span>' : "") + esc(title) + "</p>");
+      L.push('<p class="mail-header">' + (t(b.headBtns) ? "<span>" + mailHeadSpan(l, t(b.headBtns)) + '</span><span class="hide"> - </span>' : "") + esc(title) + "</p>");
     }
     var from = mailFromLine(b), subject = t(b.subject) ? ['<p class="mail-field"><b>Subject:</b> ' + esc(t(b.subject)) + "</p>"] : [];
     if (from) L.push(from);
     // with replies: the newest email, with the earlier emails as quotes above its words
     L = L.concat(subject, mailTo(b), mailAtt(b), thread ? mailBody(b, false, b.earlier) : mailBody(b, b.reply));
     var btns = b.noBtns ? [] : t(b.btns).split("\n").map(t).filter(Boolean);
-    if (btns.length) L.push('<p class="mail-btns">' + btns.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join('<span class="hide"> - </span>') + "</p>");
+    if (btns.length) L.push('<p class="mail-btns">' + btns.map(function (x) { return mailBtn(l, x); }).join('<span class="hide"> - </span>') + "</p>");
     L.push("</div>");
     return L.join("\n");
   }
@@ -5791,7 +5802,11 @@
     if (is(ks[0], "p.mail-photo")) { var im = kids(ks.shift()); if (im.length !== 1 || !is(im[0], "img")) no(); b.photo = im[0].getAttribute("src") || ""; b.photoAlt = im[0].getAttribute("alt") || ""; }
     if (is(ks[0], "p.mail-header")) {
       var hk = inl(ks.shift());
-      if (is(hk[0], "span") && !hk[0].className) { b.headBtns = hk[0].textContent; hk.shift(); if (!is(hk[0], "span.hide")) no(); hk.shift(); } else b.headBtns = "";
+      if (is(hk[0], "span") && !hk[0].className) {
+        var ics = Array.prototype.slice.call(hk[0].children);
+        if (ics.length && kids(hk[0]).length !== ics.length) no();
+        b.headBtns = ics.length ? ics.map(function (n) { var k = Object.keys(MAIL_ICONS).filter(function (x) { return is(n, "span.ic." + MAIL_ICONS[x]) && n.textContent === x; })[0]; return k || no(); }).join(" ") : hk[0].textContent;
+        hk.shift(); if (!is(hk[0], "span.hide")) no(); hk.shift(); } else b.headBtns = "";
       b.title = hk.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
     } else b.noHeader = true;
     var line = function (label) {
@@ -5833,7 +5848,11 @@
     if (earlier.length) { b.type = "mailre"; b.earlier = earlier; }
     if (is(ks[0], "p.mail-btns")) {
       var bt = [];
-      inl(ks.shift()).forEach(function (n, k) { if (k % 2) { if (!is(n, "span.hide")) no(); } else if (is(n, "span") && !n.className) bt.push(n.textContent); else no(); });
+      inl(ks.shift()).forEach(function (n, k) { if (k % 2) { if (!is(n, "span.hide")) no(); } else if (is(n, "span") && !n.className) {
+        var ic = n.children[0], lab = n.textContent;
+        if (ic) { lab = lab.slice(ic.textContent.length); var want = MAIL_BTN_ICONS[lab]; if (n.firstChild !== ic || n.children.length > 1 || !want || !is(ic, "span.ic." + want[0]) || ic.textContent !== want[1]) no(); }
+        bt.push(lab);
+      } else no(); });
       b.btns = bt.join("\n");
     } else b.noBtns = true;
     if (ks.length) no();
