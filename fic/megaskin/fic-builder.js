@@ -48,6 +48,8 @@
     gm: "Gmail thread",
     raw: "HTML, as it was"
   };
+  // email's Three quarter size, like a window on a computer: its class is only written here
+  var MAIL_WINDOW = "window";
   function isChat(b) { return b.type === "imsg" || b.type === "wa" || b.type === "twdm" || b.type === "igdm" || isDc(b); }
   // Discord: a server channel, or a DM (one-to-one or a group)
   function isDc(b) { return b.type === "dc" || b.type === "dcdm"; }
@@ -2288,7 +2290,7 @@
     "blocks.N.msgs.N.contact": "Shares someone's contact: a card with their picture and name, and a 'Message' button. Pick them from the cast. The message words aren't used.",
     "blocks.N.look": "The plain email window, or an email site or app from the years. Every look except the plain one needs its own CSS too (Hotmail, Yahoo Mail or Outlook), as well as the Email CSS.",
     "blocks.N.theme:mail": "A light or dark look. Only the plain email, the Outlook app from 2018 and the Yahoo Mail app from 2019 have a dark mode.",
-    "blocks.N.width:mail": "'Phone width' is the size of a phone. 'Three quarter' makes it three-quarters of the page, like a window or tab open on a computer: wider than a phone, but narrower than the story. On a screen narrower than a phone, it shrinks to fit. 'Full width' fills the page. (In the code, three quarter is the class tab.)",
+    "blocks.N.width:mail": "'Phone width' is the size of a phone. 'Three quarter' makes it three-quarters of the page, like a window or tab open on a computer: wider than a phone, but narrower than the story. On a screen narrower than a phone, it shrinks to fit. 'Full width' fills the page. (In the code, three quarter is the class " + MAIL_WINDOW + ".)",
     "blocks.N.scroll:mail": "For a long email. 'Scroll inside the box' keeps it phone-sized and readers scroll the email. 'Show it all' makes the box as long as the email.",
     "blocks.N.photo": "The Yahoo Mail app from 2013 let you pick a photo to sit behind your email. Leave it empty for the blue background.",
     "blocks.N.photoAlt": ALT,
@@ -2309,7 +2311,7 @@
     "blocks.N.noBtns": "The bar of buttons at the bottom, like Reply and Forward.",
     "blocks.N.btns": "The buttons, typed in, one per line. Each look starts with its own.",
     "blocks.N.theme:gm": "A light or dark look.",
-    "blocks.N.width:gm": "'Phone width' is the size of a phone. 'Three quarter' makes it three-quarters of the page, like a window or tab open on a computer: wider than a phone, but narrower than the story. On a screen narrower than a phone, it shrinks to fit. 'Full width' fills the page. (In the code, three quarter is the class tab.)",
+    "blocks.N.width:gm": "'Phone width' is the size of a phone. 'Three quarter' makes it three-quarters of the page, like a window or tab open on a computer: wider than a phone, but narrower than the story. On a screen narrower than a phone, it shrinks to fit. 'Full width' fills the page. (In the code, three quarter is the class " + MAIL_WINDOW + ".)",
     "blocks.N.scroll:gm": "For a long thread. 'Scroll inside the phone' keeps it phone-sized and readers scroll the emails. 'Show it all' makes it as long as the thread.",
     "blocks.N.noTitle": "The subject line at the top, with the star. Untick it if you're only showing replies from further down a thread.",
     "blocks.N.subject:gm": "The thread's subject, at the very top.",
@@ -5521,21 +5523,21 @@
   // ---------- email: one opened email, in the plain email window or one of the looks through the years ----------
 
   // each look: its class, its name in the list, the words at the top (the span, then the title), and what it can do
-  // (web: wide or three-quarter; dark: a dark mode)
+  // (dark: a dark mode; photo: the photo behind it). Every look can be phone width, three quarter or full width
   var MAIL_LOOKS = [
-    { group: "Plain email", looks: [["", "Plain email", "_ X", "", { wide: true, dark: true }]] },
+    { group: "Plain email", looks: [["", "Plain email", "_ X", "", { dark: true }]] },
     { group: "Hotmail", looks: [
-      ["hm97", "Hotmail (1996 to 2000)", "Inbox · Compose · Addresses", "Hotmail", { web: true }],
-      ["hm01", "MSN Hotmail (2001 to 2007)", "Hotmail", "msn Hotmail", { web: true }],
-      ["hm07", "Windows Live Hotmail (2007 to 2012)", "Inbox · Contacts · Calendar", "Windows Live Hotmail", { web: true }]] },
+      ["hm97", "Hotmail (1996 to 2000)", "Inbox · Compose · Addresses", "Hotmail", {}],
+      ["hm01", "MSN Hotmail (2001 to 2007)", "Hotmail", "msn Hotmail", {}],
+      ["hm07", "Windows Live Hotmail (2007 to 2012)", "Inbox · Contacts · Calendar", "Windows Live Hotmail", {}]] },
     { group: "Yahoo Mail", looks: [
-      ["ym01", "Yahoo! Mail (1997 to 2005)", "Mail · Addresses · Calendar", "Yahoo! Mail", { web: true }],
-      ["ym05", "Yahoo! Mail (2005 to 2013)", "Search Mail", "YAHOO! MAIL", { web: true }],
+      ["ym01", "Yahoo! Mail (1997 to 2005)", "Mail · Addresses · Calendar", "Yahoo! Mail", {}],
+      ["ym05", "Yahoo! Mail (2005 to 2013)", "Search Mail", "YAHOO! MAIL", {}],
       ["ym13", "Yahoo Mail app (2013 to 2015)", "☆ ⋯", "Inbox", { photo: true }],
       ["ym15", "Yahoo Mail app (2015 to 2019)", "☆ ⋯", "Inbox", {}],
       ["ym19", "Yahoo Mail app (2019 on)", "☆ ⋯", "Inbox", { dark: true }]] },
     { group: "Outlook", looks: [
-      ["ol12", "Outlook.com (2012 to 2015)", "🔍 ⚙", "Outlook", { web: true }],
+      ["ol12", "Outlook.com (2012 to 2015)", "🔍 ⚙", "Outlook", {}],
       ["ol15", "Outlook app (2015 to 2018)", "☆ ⋯", "Inbox", {}],
       ["ol18", "Outlook app (2018 on)", "☆ ⋯", "Inbox", { dark: true }]] }
   ];
@@ -5544,8 +5546,7 @@
     MAIL_LOOKS.forEach(function (g) { g.looks.forEach(function (l) { if (l[0] === (key || "")) f = { key: l[0], label: l[1], btns: l[2], title: l[3], can: l[4], group: g.group }; }); });
     return f;
   }
-  // tab is the Three quarter size: like a window on a computer
-  var MAIL_WIDTHS = [["", "Phone width"], ["tab", "Three quarter"], ["wide", "Full width"]];
+  var MAIL_WIDTHS = [["", "Phone width"], [MAIL_WINDOW, "Three quarter"], ["wide", "Full width"]];
   function mailButtons(key) { return key ? "Reply\nReply all\nForward" : "Reply\nForward\nDelete"; }
   function newMail(b) {
     b.look = ""; b.headBtns = "_ X"; b.title = ""; b.noHeader = false; b.from = ""; b.fromAcc = ""; b.fromText = "";
@@ -5563,7 +5564,7 @@
     var l = mailLook(b.look), c = ["mob", "mail"];
     if (b.look) c.push(b.look);
     if (b.theme === "theme-dark" && l.can.dark) c.push("theme-dark");
-    if (b.width === "wide" || b.width === "tab") c.push(b.width);
+    if (b.width === "wide" || b.width === MAIL_WINDOW) c.push(b.width);
     if (b.scroll) c.push(b.scroll);
     return c.join(" ");
   }
@@ -5640,7 +5641,7 @@
       if (c === "mob" || c === "mail") return;
       if (mailLook(c) && c) { if (look) no(); look = c; }
       else if (c === "theme-dark") b.theme = c;
-      else if (c === "wide" || c === "tab") b.width = c;
+      else if (c === "wide" || c === MAIL_WINDOW) b.width = c;
       else if (c === "no-scroll") b.scroll = c;
       else no();
     });
@@ -5770,7 +5771,7 @@
   // a Gmail thread, in just the order the builder writes it
   READERS.gm = function (els) {
     var el = els[0], b = newBlock("gm"); if (els.length !== 1) no();
-    settings(b, el, "gm", function (c) { if (c === "tab") { b.width = c; return true; } });
+    settings(b, el, "gm", function (c) { if (c === MAIL_WINDOW) { b.width = c; return true; } });
     var ks = kids(el), cell = function (tr) { return kids(tr).map(function (x) { return is(x, "td") ? x : no(); }); };
     var rows = function (tb) { var tk = kids(tb); if (tk.length !== 1 || !is(tk[0], "tbody")) no(); return kids(tk[0]).map(function (x) { return is(x, "tr") ? cell(x) : no(); }); };
     if (is(ks[0], "table")) {
