@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 31: Reddit CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=df4b50c5" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=51a44a10" id="creator-style">
 </head>
 <body>
 <header>
@@ -147,7 +147,13 @@
 <pre><code>/* the bottom bar: "Join the conversation" */
 #workskin .rd .footer { margin: 0; padding: 0.5em 0.6em 0.6em 0.6em; }
 #workskin .rd .rd-join { display: flex; align-items: center; padding: 0.65em 1em; border: 1px solid #e5ebee; border-radius: 2em; color: #576f76; }
-#workskin .rd .rd-join .ic { width: 1.1em; height: 1.1em; margin-right: 0.5em; }</code></pre>
+#workskin .rd .rd-join .ic { width: 1.1em; height: 1.1em; margin-right: 0.5em; }
+/* a typed comment: add typed, and a send button at the end: &lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;.
+   It opens into a box, with an optional &lt;span class="rd-on"&gt;Commenting on &lt;b&gt;the title&lt;/b&gt;&lt;/span&gt; line first */
+#workskin .rd .rd-join.typed { flex-wrap: wrap; border-radius: 1em; color: #181c1f; }
+#workskin .rd .rd-join .rd-on { flex: 1 1 100%; margin-bottom: 0.6em; color: #576f76; font-size: 0.85em; }
+#workskin .rd .rd-join .rd-on b { color: #181c1f; }
+#workskin .rd .rd-join .send.ic { align-self: flex-end; width: 2.2em; height: 2.2em; margin: -0.4em -0.6em -0.4em auto; }</code></pre>
 
 <p>The "Join the conversation" box is a rounded outline across the bottom, with the + in front.</p>
 

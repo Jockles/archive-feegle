@@ -2535,6 +2535,7 @@
 #workskin .gr-profile .footer { flex-wrap: nowrap; }
 #workskin .gr .gr-minus { display: flex; flex: none; align-items: center; justify-content: center; width: 2.6em; height: 2.6em; margin-right: 0.6em; border-radius: 50%; background: #1b1b1b; }
 #workskin .gr-profile .footer .msgbar { color: #ffcc00; }
+#workskin .gr-profile .footer .msgbar.typed { color: #ffffff; }
 #workskin .gr-profile .footer .msgbar ~ .ic { margin-left: 0.9em; }
 
 /* ---------- Grindr: People nearby ---------- */
