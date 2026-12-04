@@ -1,10 +1,12 @@
-<p>This chapter is Facebook as it looks now: a post with its reactions and comments, in the light or dark theme. It needs the Facebook CSS and the core.</p>
+<p>This chapter is Facebook as it looks now: a post with its reactions and comments, the home screen feed, and a Messenger chat, in the light or dark theme. It needs the Facebook CSS and the core.</p>
 
 <!-- contents -->
 
 <p>Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
 
-<h3>Facebook Posts</h3>
+<h3>Facebook Posts and Chats</h3>
+
+<h4>A Post with Comments</h4>
 
 <p>Here's Rose's post from set, with Shane, Rose and Ilya arguing about snacks in the comments. The full HTML is under it, and the rest of the chapter takes it apart.</p>
 
@@ -100,6 +102,385 @@
 &lt;/div&gt;</code></pre>
 
 </details>
+
+<h4>Posts on the Feed</h4>
+
+<p>Here's Ilya's home screen, with Rose's post from set and one of Shane's under it. The full HTML is under it too.</p>
+
+<div class="mob fb-feed app">
+  <div class="app-screen">
+    <p class="header">
+      <span class="ic ic-ig-lines">&#8801;</span>
+      <span class="logo">facebook</span>
+      <span class="ic ic-add">+</span>
+      <span class="ic ic-search">&#128269;</span>
+      <span class="ic ic-x-chat-outline">&#128172;</span>
+    </p>
+    <p class="fb-composer">
+      <span class="avatar colour8">IR</span>
+      <span class="msgbar">What's on your mind?</span>
+      <span class="ic ic-image">&#128444;</span>
+    </p>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar colour3">RL</span>
+        <span class="who">Rose Landry</span><span class="hide"> - </span>
+        <span class="detail">2h &#183; &#127760;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <div class="text">
+        <p>Night shoots all week. Someone please send snacks to set</p>
+      </div>
+      <p class="photo"><span class="img-desc">[A film set at night, lit by one big lamp]</span></p>
+      <p class="counts"><span class="reacts">&#128077;&#10084;&#65039;</span><span> 24</span><span class="hide"> reactions, </span><span>3 comments</span><span class="hide">, </span><span>2 shares</span></p>
+      <div class="stats">
+        <p class="stat likes">&#128077;<span class="fb-word"> Like</span><span class="count"> 24</span></p>
+        <p class="stat comments">&#128172;<span class="fb-word"> Comment</span><span class="count"> 3</span></p>
+        <p class="stat shares">&#8618;<span class="fb-word"> Share</span><span class="count"> 2</span></p>
+      </div>
+    </div>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar colour5">SH</span>
+        <span class="who">Shane Hollander</span><span class="hide"> - </span>
+        <span class="detail">3h &#183; &#127760;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <div class="text">
+        <p>Rink at 7. Bring skates, not excuses.</p>
+      </div>
+      <p class="counts"><span class="reacts">&#128077;</span><span> 9</span><span class="hide"> reactions, </span><span>1 comment</span></p>
+      <div class="stats">
+        <p class="stat likes liked">&#128077;<span class="fb-word"> Like</span><span class="count"> 9</span></p>
+        <p class="stat comments">&#128172;<span class="fb-word"> Comment</span><span class="count"> 1</span></p>
+        <p class="stat shares">&#8618;<span class="fb-word"> Share</span><span class="count"></span></p>
+      </div>
+    </div>
+  </div>
+  <p class="nav">
+    <span class="on"><span class="ic ic-home">&#8962;</span>Home</span>
+    <span><span class="ic ic-ig-follow">&#128101;</span>Friends</span>
+    <span><span class="ic ic-video">&#127909;</span>Video</span>
+    <span><span class="ic ic-tw-bell">&#128276;</span>Notifications</span>
+    <span><span class="ic ic-me">&#128100;</span>Profile</span>
+  </p>
+</div>
+
+<details>
+<summary>The full HTML for this feed</summary>
+
+<pre><code>&lt;div class="mob fb-feed app"&gt;
+  &lt;div class="app-screen"&gt;
+    &lt;p class="header"&gt;
+      &lt;span class="ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
+      &lt;span class="logo"&gt;facebook&lt;/span&gt;
+      &lt;span class="ic ic-add"&gt;+&lt;/span&gt;
+      &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;
+      &lt;span class="ic ic-x-chat-outline"&gt;&amp;#128172;&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;p class="fb-composer"&gt;
+      &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;
+      &lt;span class="msgbar"&gt;What's on your mind?&lt;/span&gt;
+      &lt;span class="ic ic-image"&gt;&amp;#128444;&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;div class="mob fb post"&gt;
+      &lt;p class="top"&gt;
+        &lt;span class="avatar colour3"&gt;RL&lt;/span&gt;
+        &lt;span class="who"&gt;Rose Landry&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span class="detail"&gt;2h &amp;#183; &amp;#127760;&lt;/span&gt;
+        &lt;span class="menu"&gt;&amp;#8943;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="text"&gt;
+        &lt;p&gt;Night shoots all week. Someone please send snacks to set&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="photo"&gt;&lt;span class="img-desc"&gt;[A film set at night, lit by one big lamp]&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="counts"&gt;&lt;span class="reacts"&gt;&amp;#128077;&amp;#10084;&amp;#65039;&lt;/span&gt;&lt;span&gt; 24&lt;/span&gt;&lt;span class="hide"&gt; reactions, &lt;/span&gt;&lt;span&gt;3 comments&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;2 shares&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="stats"&gt;
+        &lt;p class="stat likes"&gt;&amp;#128077;&lt;span class="fb-word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; 24&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat comments"&gt;&amp;#128172;&lt;span class="fb-word"&gt; Comment&lt;/span&gt;&lt;span class="count"&gt; 3&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat shares"&gt;&amp;#8618;&lt;span class="fb-word"&gt; Share&lt;/span&gt;&lt;span class="count"&gt; 2&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="mob fb post"&gt;
+      &lt;p class="top"&gt;
+        &lt;span class="avatar colour5"&gt;SH&lt;/span&gt;
+        &lt;span class="who"&gt;Shane Hollander&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span class="detail"&gt;3h &amp;#183; &amp;#127760;&lt;/span&gt;
+        &lt;span class="menu"&gt;&amp;#8943;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="text"&gt;
+        &lt;p&gt;Rink at 7. Bring skates, not excuses.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="counts"&gt;&lt;span class="reacts"&gt;&amp;#128077;&lt;/span&gt;&lt;span&gt; 9&lt;/span&gt;&lt;span class="hide"&gt; reactions, &lt;/span&gt;&lt;span&gt;1 comment&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="stats"&gt;
+        &lt;p class="stat likes liked"&gt;&amp;#128077;&lt;span class="fb-word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; 9&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat comments"&gt;&amp;#128172;&lt;span class="fb-word"&gt; Comment&lt;/span&gt;&lt;span class="count"&gt; 1&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat shares"&gt;&amp;#8618;&lt;span class="fb-word"&gt; Share&lt;/span&gt;&lt;span class="count"&gt;&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="nav"&gt;
+    &lt;span class="on"&gt;&lt;span class="ic ic-home"&gt;&amp;#8962;&lt;/span&gt;Home&lt;/span&gt;
+    &lt;span&gt;&lt;span class="ic ic-ig-follow"&gt;&amp;#128101;&lt;/span&gt;Friends&lt;/span&gt;
+    &lt;span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;Video&lt;/span&gt;
+    &lt;span&gt;&lt;span class="ic ic-tw-bell"&gt;&amp;#128276;&lt;/span&gt;Notifications&lt;/span&gt;
+    &lt;span&gt;&lt;span class="ic ic-me"&gt;&amp;#128100;&lt;/span&gt;Profile&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>A Messenger Chat</h4>
+
+<p>Here's Ilya and Rose in Messenger, sorting out the snacks. The full HTML is under it.</p>
+
+<div class="mob fbm">
+  <p class="mob-header">
+    <span class="back"><span class="ic ic-back">&#8592;</span></span>
+    <span class="avatar colour3 online">RL</span>
+    <span class="chat-name">Rose Landry<span class="hide"> - </span><small>Active now</small></span>
+    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span></span>
+  </p>
+  <div class="mob-body">
+    <p class="mob-sys">Today 09:41</p>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>are you coming to set tonight</p>
+    </div>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>bring snacks. real ones</p>
+    </div>
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>I bring chips</p>
+      <span class="reacts"><span class="hide">[Reaction: </span>&#128518;<span class="hide">]</span></span>
+    </div>
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>and Shane, who is also a snack</p>
+    </div>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>absolutely not</p>
+      <span class="reacts"><span class="hide">[Reaction: </span>&#10084;&#65039;<span class="hide">]</span></span>
+    </div>
+  </div>
+  <p class="footer">
+    <span class="ic ic-camera">&#128247;</span>
+    <span class="ic ic-image">&#128444;</span>
+    <span class="ic ic-mic">&#127908;</span>
+    <span class="msgbar">Aa</span>
+    <span class="fbm-like">&#128077;</span>
+  </p>
+</div>
+
+<details>
+<summary>The full HTML for this chat</summary>
+
+<pre><code>&lt;div class="mob fbm"&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="avatar colour3 online"&gt;RL&lt;/span&gt;
+    &lt;span class="chat-name"&gt;Rose Landry&lt;span class="hide"&gt; - &lt;/span&gt;&lt;small&gt;Active now&lt;/small&gt;&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;p class="mob-sys"&gt;Today 09:41&lt;/p&gt;
+    &lt;div class="msg in"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;are you coming to set tonight&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg in"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;bring snacks. real ones&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg out"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I bring chips&lt;/p&gt;
+      &lt;span class="reacts"&gt;&lt;span class="hide"&gt;[Reaction: &lt;/span&gt;&amp;#128518;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="msg out"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;and Shane, who is also a snack&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg in"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;absolutely not&lt;/p&gt;
+      &lt;span class="reacts"&gt;&lt;span class="hide"&gt;[Reaction: &lt;/span&gt;&amp;#10084;&amp;#65039;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="footer"&gt;
+    &lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;
+    &lt;span class="ic ic-image"&gt;&amp;#128444;&lt;/span&gt;
+    &lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;
+    &lt;span class="msgbar"&gt;Aa&lt;/span&gt;
+    &lt;span class="fbm-like"&gt;&amp;#128077;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h3>The Feed</h3>
+
+<p>Facebook posts can sit in the feed, a whole phone screen like the app, as in the feed at the top of the chapter. The feed is an <code>fb-feed app</code> box, with an <code>app-screen</code> box inside it holding the top bar, the "What's on your mind?" box and your posts, and the <code>nav</code> tabs after it. It's optional: without it, each post is a card on its own, like Rose's post with comments.</p>
+
+<pre><code>&lt;div class="mob fb-feed app"&gt;
+  &lt;div class="app-screen"&gt;
+    [the top bar]
+    [the "What's on your mind?" box]
+    [your posts]
+  &lt;/div&gt;
+  [the tabs along the bottom]
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>How it works: how the screen scrolls</summary>
+
+<p>The top bar and the "What's on your mind?" box scroll away with the posts, and the tabs at the bottom stay put. To show the whole feed at once, add <code>no-scroll</code> to the feed:</p>
+
+<pre><code>&lt;div class="mob fb-feed app no-scroll"&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: the dark theme</summary>
+
+<p>Add <code>theme-dark</code> to the feed, and the posts in it follow, so they don't need it too:</p>
+
+<div class="mob fb-feed app theme-dark">
+  <div class="app-screen">
+    <p class="header">
+      <span class="ic ic-ig-lines">&#8801;</span>
+      <span class="logo">facebook</span>
+      <span class="ic ic-add">+</span>
+      <span class="ic ic-search">&#128269;</span>
+      <span class="ic ic-x-chat-outline">&#128172;</span>
+    </p>
+    <p class="fb-composer">
+      <span class="avatar colour8">IR</span>
+      <span class="msgbar">What's on your mind?</span>
+      <span class="ic ic-image">&#128444;</span>
+    </p>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar colour3">RL</span>
+        <span class="who">Rose Landry</span><span class="hide"> - </span>
+        <span class="detail">2h &#183; &#127760;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <div class="text">
+        <p>Night shoots all week. Someone please send snacks to set</p>
+      </div>
+      <p class="photo"><span class="img-desc">[A film set at night, lit by one big lamp]</span></p>
+      <p class="counts"><span class="reacts">&#128077;&#10084;&#65039;</span><span> 24</span><span class="hide"> reactions, </span><span>3 comments</span><span class="hide">, </span><span>2 shares</span></p>
+      <div class="stats">
+        <p class="stat likes">&#128077;<span class="fb-word"> Like</span><span class="count"> 24</span></p>
+        <p class="stat comments">&#128172;<span class="fb-word"> Comment</span><span class="count"> 3</span></p>
+        <p class="stat shares">&#8618;<span class="fb-word"> Share</span><span class="count"> 2</span></p>
+      </div>
+    </div>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar colour5">SH</span>
+        <span class="who">Shane Hollander</span><span class="hide"> - </span>
+        <span class="detail">3h &#183; &#127760;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <div class="text">
+        <p>Rink at 7. Bring skates, not excuses.</p>
+      </div>
+      <p class="counts"><span class="reacts">&#128077;</span><span> 9</span><span class="hide"> reactions, </span><span>1 comment</span></p>
+      <div class="stats">
+        <p class="stat likes liked">&#128077;<span class="fb-word"> Like</span><span class="count"> 9</span></p>
+        <p class="stat comments">&#128172;<span class="fb-word"> Comment</span><span class="count"> 1</span></p>
+        <p class="stat shares">&#8618;<span class="fb-word"> Share</span><span class="count"></span></p>
+      </div>
+    </div>
+  </div>
+  <p class="nav">
+    <span class="on"><span class="ic ic-home">&#8962;</span>Home</span>
+    <span><span class="ic ic-ig-follow">&#128101;</span>Friends</span>
+    <span><span class="ic ic-video">&#127909;</span>Video</span>
+    <span><span class="ic ic-tw-bell">&#128276;</span>Notifications</span>
+    <span><span class="ic ic-me">&#128100;</span>Profile</span>
+  </p>
+</div>
+
+<pre><code>&lt;div class="mob fb-feed app theme-dark"&gt;</code></pre>
+
+</details>
+
+<h4>Header</h4>
+
+<p>The top bar is a <code>header</code> line: the menu lines, the <code>logo</code>, then the add, search and Messenger buttons on the right. Under it, the <code>fb-composer</code> line is the "What's on your mind?" box, with the picture of whoever's phone it is, here Ilya's, and the photo button:</p>
+
+<div class="mob fb-feed app no-scroll">
+  <div class="app-screen">
+    <p class="header">
+      <span class="ic ic-ig-lines">&#8801;</span>
+      <span class="logo">facebook</span>
+      <span class="ic ic-add">+</span>
+      <span class="ic ic-search">&#128269;</span>
+      <span class="ic ic-x-chat-outline">&#128172;</span>
+    </p>
+    <p class="fb-composer">
+      <span class="avatar colour8">IR</span>
+      <span class="msgbar">What's on your mind?</span>
+      <span class="ic ic-image">&#128444;</span>
+    </p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="header"&gt;
+  &lt;span class="ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
+  &lt;span class="logo"&gt;facebook&lt;/span&gt;
+  &lt;span class="ic ic-add"&gt;+&lt;/span&gt;
+  &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;
+  &lt;span class="ic ic-x-chat-outline"&gt;&amp;#128172;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="fb-composer"&gt;
+  &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;
+  &lt;span class="msgbar"&gt;What's on your mind?&lt;/span&gt;
+  &lt;span class="ic ic-image"&gt;&amp;#128444;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>The buttons are the skin's icons, each with a symbol inside for readers with the workskin off. A few were first drawn for other apps, which is why they have names like <code>ic-ig-lines</code>. The logo and the words in the box are whatever you type.</p>
+
+<h4>Posts in the Feed</h4>
+
+<p>The posts go after the "What's on your mind?" box, still inside <code>app-screen</code>. They're ordinary posts, built the same way as the rest of this chapter, and in the feed they sit edge to edge with a grey band between them. Posts on the feed usually stop at the buttons, with no comments, like Shane's:</p>
+
+<pre><code>&lt;div class="mob fb post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar colour5"&gt;SH&lt;/span&gt;
+    &lt;span class="who"&gt;Shane Hollander&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span class="detail"&gt;3h &amp;#183; &amp;#127760;&lt;/span&gt;
+    &lt;span class="menu"&gt;&amp;#8943;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p&gt;Rink at 7. Bring skates, not excuses.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="counts"&gt;&lt;span class="reacts"&gt;&amp;#128077;&lt;/span&gt;&lt;span&gt; 9&lt;/span&gt;&lt;span class="hide"&gt; reactions, &lt;/span&gt;&lt;span&gt;1 comment&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="stat likes liked"&gt;&amp;#128077;&lt;span class="fb-word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; 9&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat comments"&gt;&amp;#128172;&lt;span class="fb-word"&gt; Comment&lt;/span&gt;&lt;span class="count"&gt; 1&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat shares"&gt;&amp;#8618;&lt;span class="fb-word"&gt; Share&lt;/span&gt;&lt;span class="count"&gt;&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<h4>Footer</h4>
+
+<p>The tabs along the bottom are <code>nav</code>, after the <code>app-screen</code>, so they stay put while the posts scroll. Each tab is a span with its icon and its word. Put <code>on</code> on the tab that's open:</p>
+
+<div class="mob fb-feed app">
+  <div class="app-screen"></div>
+  <p class="nav">
+    <span class="on"><span class="ic ic-home">&#8962;</span>Home</span>
+    <span><span class="ic ic-ig-follow">&#128101;</span>Friends</span>
+    <span><span class="ic ic-video">&#127909;</span>Video</span>
+    <span><span class="ic ic-tw-bell">&#128276;</span>Notifications</span>
+    <span><span class="ic ic-me">&#128100;</span>Profile</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="nav"&gt;
+  &lt;span class="on"&gt;&lt;span class="ic ic-home"&gt;&amp;#8962;&lt;/span&gt;Home&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-ig-follow"&gt;&amp;#128101;&lt;/span&gt;Friends&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;Video&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-tw-bell"&gt;&amp;#128276;&lt;/span&gt;Notifications&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-me"&gt;&amp;#128100;&lt;/span&gt;Profile&lt;/span&gt;
+&lt;/p&gt;</code></pre>
 
 <h3>The Parts of a Post</h3>
 
@@ -341,3 +722,181 @@
 <pre><code>&lt;p class="footer"&gt;&lt;span class="msgbar"&gt;Write a comment&amp;#8230;&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <p>The words in the <code>msgbar</code> are whatever you type. Leave the footer out for a post with no comment box.</p>
+
+<h3>Messenger</h3>
+
+<h4>The Chat</h4>
+
+<p>A Messenger chat has the same three parts as the other chat apps: a container, a header and a body, plus the message bar at the bottom. The module class is <code>fbm</code>, so the container is <code>&lt;div class=&quot;mob fbm&quot;&gt;</code> and everything else goes inside it:</p>
+
+<pre><code>&lt;div class="mob fbm"&gt;
+  [the header]
+  [the messages]
+  [the message bar]
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: the dark theme</summary>
+
+<p>Add <code>theme-dark</code> beside <code>mob fbm</code> for Messenger's dark mode, which is black:</p>
+
+<div class="mob fbm theme-dark">
+  <p class="mob-header">
+    <span class="back"><span class="ic ic-back">&#8592;</span></span>
+    <span class="avatar colour3 online">RL</span>
+    <span class="chat-name">Rose Landry<span class="hide"> - </span><small>Active now</small></span>
+    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span></span>
+  </p>
+  <div class="mob-body">
+    <p class="mob-sys">Today 09:41</p>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>are you coming to set tonight</p>
+    </div>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>bring snacks. real ones</p>
+    </div>
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>I bring chips</p>
+      <span class="reacts"><span class="hide">[Reaction: </span>&#128518;<span class="hide">]</span></span>
+    </div>
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>and Shane, who is also a snack</p>
+    </div>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>absolutely not</p>
+      <span class="reacts"><span class="hide">[Reaction: </span>&#10084;&#65039;<span class="hide">]</span></span>
+    </div>
+  </div>
+  <p class="footer">
+    <span class="ic ic-camera">&#128247;</span>
+    <span class="ic ic-image">&#128444;</span>
+    <span class="ic ic-mic">&#127908;</span>
+    <span class="msgbar">Aa</span>
+    <span class="fbm-like">&#128077;</span>
+  </p>
+</div>
+
+<pre><code>&lt;div class="mob fbm theme-dark"&gt;</code></pre>
+
+</details>
+
+<h4>Header</h4>
+
+<p>The header is a <code>mob-header</code> line: the back arrow, the picture, the name, and the call buttons on the right. Under the name, in a <code>&lt;small&gt;</code>, is whatever Messenger says about them, like "Active now". Add <code>online</code> to the picture for the green dot:</p>
+
+<div class="mob fbm">
+  <p class="mob-header">
+    <span class="back"><span class="ic ic-back">&#8592;</span></span>
+    <span class="avatar colour3 online">RL</span>
+    <span class="chat-name">Rose Landry<span class="hide"> - </span><small>Active now</small></span>
+    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="avatar colour3 online"&gt;RL&lt;/span&gt;
+  &lt;span class="chat-name"&gt;Rose Landry&lt;span class="hide"&gt; - &lt;/span&gt;&lt;small&gt;Active now&lt;/small&gt;&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>The <code>hide</code> span keeps the name and "Active now" apart for readers with the workskin off.</p>
+
+<h4>Messages</h4>
+
+<p>The messages go in a <code>mob-body</code> div. Each one is a <code>msg</code> div, with <code>in</code> for a message you got, grey on the left, or <code>out</code> for one you sent, blue on the right. The words go in a <code>&lt;p&gt;</code> inside it, starting with the speaker's name in a <code>hide</code> span, the same as WhatsApp (see <a href="core.html#heading">Who's Talking</a>):</p>
+
+<div class="mob fbm">
+  <div class="mob-body">
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>are you coming to set tonight</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg in"&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;are you coming to set tonight&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>A <code>mob-sys</code> line, like "Today 09:41" at the top of Rose's chat, is a time in the middle, between messages.</p>
+
+<h5>Reactions</h5>
+
+<p>A reaction sits on the bottom corner of a message. Put a <code>reacts</code> span last inside the message, after the <code>&lt;p&gt;</code>, with the emoji in it. The <code>hide</code> spans around the emoji say it's a reaction, for readers with the workskin off:</p>
+
+<div class="mob fbm">
+  <div class="mob-body">
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>I bring chips</p>
+      <span class="reacts"><span class="hide">[Reaction: </span>&#128518;<span class="hide">]</span></span>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out"&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I bring chips&lt;/p&gt;
+  &lt;span class="reacts"&gt;&lt;span class="hide"&gt;[Reaction: &lt;/span&gt;&amp;#128518;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: names in a group chat</summary>
+
+<p>In a group chat, Messenger shows the name over a message from someone else. Put a <code>who</code> line before their message, with the name in it:</p>
+
+<div class="mob fbm">
+  <div class="mob-body">
+    <p class="who">Rose</p>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>who is bringing snacks</p>
+    </div>
+    <p class="who">Shane</p>
+    <div class="msg in">
+      <p><span class="hide"><em>Shane:</em> </span>fruit</p>
+    </div>
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>chips</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob-body"&gt;
+  &lt;p class="who"&gt;Rose&lt;/p&gt;
+  &lt;div class="msg in"&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;who is bringing snacks&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="who"&gt;Shane&lt;/p&gt;
+  &lt;div class="msg in"&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;fruit&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="msg out"&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;chips&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Keep the hidden name in the message too, so it still reads right with the workskin off.</p>
+
+</details>
+
+<h4>Footer</h4>
+
+<p>The message bar is a <code>footer</code> line at the bottom: the camera, photo and microphone buttons, the <code>msgbar</code> box with "Aa" in it, and the thumbs up in an <code>fbm-like</code> span:</p>
+
+<div class="mob fbm">
+  <p class="footer">
+    <span class="ic ic-camera">&#128247;</span>
+    <span class="ic ic-image">&#128444;</span>
+    <span class="ic ic-mic">&#127908;</span>
+    <span class="msgbar">Aa</span>
+    <span class="fbm-like">&#128077;</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;
+  &lt;span class="ic ic-image"&gt;&amp;#128444;&lt;/span&gt;
+  &lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;
+  &lt;span class="msgbar"&gt;Aa&lt;/span&gt;
+  &lt;span class="fbm-like"&gt;&amp;#128077;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>Change "Aa" to show a message someone is halfway through typing, and leave the footer out for a chat with no message bar.</p>
