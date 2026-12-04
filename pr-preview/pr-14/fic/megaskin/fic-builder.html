@@ -90,6 +90,8 @@
     .fb-msg.out { border-left-color: #2f68c8; margin-left: 1.5em; }
     .fb-msg.sys { border-left-color: transparent; color: var(--muted, #6b6b6b); }
     .fb-msg > .fb-row { flex-wrap: wrap; }
+    /* with Help text off, each ? stays right after its own box, even when the row wraps */
+    html:not(.help-on) .fb-row > .tut-help { order: 0; }
     .fb-msg select { flex: 0 1 9em; }
     .fb-msg .fb-text { flex: 1 1 12em; }
     .fb-msg .fb-time { flex: 0 0 4.5em; }
@@ -141,6 +143,8 @@
       .fb-row > input[type=color] { flex: none; }
       .fb-msg .fb-text { flex: 1 1 100%; }
       .fb-msg .fb-time, .fb-msg .fb-dctime { flex: 1 1 8em; }
+      /* with Help text off, a box with a ? after it leaves room for the ? on its line */
+      html:not(.help-on) .fb-row > :is(input, select, textarea):has(+ .tut-help) { flex-basis: calc(100% - 30px); }
       .fb-grid3 { grid-template-columns: 1fr; }
       .fb .fb-row > label:not(.ck) { margin-top: 8px; }
       .fb label.ck { margin: 4px 14px 4px 0; }
@@ -261,7 +265,7 @@
 <script src="profile-css.js?v=7"></script>
 <script src="class-names.js?v=26"></script>
 <script src="fic-builder-examples.js?v=109"></script>
-<script src="fic-builder.js?v=269"></script>
+<script src="fic-builder.js?v=270"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([

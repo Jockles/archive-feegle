@@ -1656,7 +1656,7 @@
         h.push(field(P + ".fbPortrait", "Filmed upright (portrait)", { type: "check" }));
         if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>");
         else h.push(pictureRows(P, bi, mi, m, 1));
-        h.push(field(P + ".vDesc", "", { ph: "What happens in the video (optional)", wrap: true }));
+        if (m.vidMode === "real" || m.photos.length) h.push(field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video (optional)" }));
       } else h.push(field(P + ".fbCarousel", "Photos in a carousel", { type: "check", re: true }));
       if (!m.vidMode) h.push(pictureRows(P, bi, mi, m, m.fbCarousel ? 10 : 4, m.fbCarousel || m.photos.length > 1, m.fbCarousel));
       if (m.photos.length > 1 && !m.fbCarousel && !m.vidMode) h.push('<div class="fb-grid">' + (m.photos.length === 3 ? "<div>" + field(P + ".fbTall", "Tall photo on the left", { type: "check" }) + "</div>" : "") +
@@ -1905,7 +1905,7 @@
       h.push(field(P + ".fbPortrait", "Filmed upright (portrait)", { type: "check" }));
       if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>");
       else h.push(pictureRows(P, bi, mi, m, 1));
-      h.push(field(P + ".vDesc", "", { ph: "What happens in the video (optional)", wrap: true }));
+      if (m.vidMode === "real" || m.photos.length) h.push(field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video (optional)" }));
     } else {
       h.push(field(P + ".fbCarousel", "Photos in a gallery", { type: "check", re: true }));
       h.push(pictureRows(P, bi, mi, m, m.fbCarousel ? 10 : 4, m.fbCarousel || m.photos.length > 1, m.fbCarousel));
@@ -2077,22 +2077,22 @@
   function grExtras(b, bi, m, mi, P) {
     var h = ['<div class="fb-extras">'], gal = grGallery(m);
     if (!gal) h.push('<p class="hint">Select some words in the message, then: ' + btn("fmt:tl", "Translation") + " " + btn("fmt:egg", "Easter egg") + " " + btn("fmt:link", "Fake link") + "</p>" + replyField(b, P, mi) +
-      ('<div class="fb-grid"><div>' + field(P + ".grQWho", "Or replying to someone's earlier message: who", { ph: "Luca" }) + "</div><div>" + field(P + ".grQText", "What it said", { ph: "lol are you watching me right now" }) + "</div></div>"));
+      field(P + ".grQWho", "Or replying to someone's earlier message: who", { ph: "Luca" }) + field(P + ".grQText", "What it said", { ph: "lol are you watching me right now" }));
     h.push('<p class="hint">A photo or a map (the message\'s words don\'t show with one):</p>');
-    m.photos.slice(0, 1).forEach(function (p, k) {
+    photoBoxes(m).slice(0, 1).forEach(function (p, k) {
       var K = P + ".photos." + k;
-      h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + btn("photo-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
+      h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + photoDel(bi, mi, k, p) + "</div>" +
         field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + field(K + ".land", "Landscape picture", { type: "check" }) + "</div>");
     });
     if (!m.photos.length) {
-      h.push(btn("photo-add:" + bi + ":" + mi, "+ Picture"));
-      h.push(field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["real", "A video that really plays (its embed code or link)"]] }));
+      h.push(field(P + ".vidMode", "", { type: "select", re: true, wrap: true, options: [["", "No video"], ["real", "A video that really plays (its embed code or link)"]] }));
       if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
-        field(P + ".vDesc", "", { ph: "Describe the video, for readers who can't play it", wrap: true }));
+        field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" }));
     }
-    h.push('<div class="fb-grid"><div>' + field(P + ".grOnce", "View Once (photo or video)", { type: "check" }) + "</div><div>" + field(P + ".grMap", "A location (map pin on the photo)", { type: "check" }) + "</div></div>");
-    h.push('<div class="fb-grid">' + (m.from !== b.pov ? "<div>" + field(P + ".grLike", "Double tap to like (after the time)", { type: "check" }) + "</div>" : "") +
-      "<div>" + field(P + ".grTail", "Tail", { type: "select", options: [["", "On the last in a row"], ["1", "Always"], ["0", "Never"]] }) + "</div></div>");
+    // the photo's ticks, then the like and the tail, each on its own line
+    h.push("<div>" + field(P + ".grOnce", "View Once (photo or video)", { type: "check" }) + "</div><div>" + field(P + ".grMap", "A location (map pin on the photo)", { type: "check" }) + "</div>");
+    if (m.from !== b.pov) h.push("<div>" + field(P + ".grLike", "Double tap to like (after the time)", { type: "check" }) + "</div>");
+    h.push(field(P + ".grTail", "Tail", { type: "select", options: [["", "On the last in a row"], ["1", "Always"], ["0", "Never"]] }));
     return h.concat(["</div>"]).join("");
   }
   function grProfSettings(b, i) {
@@ -3470,17 +3470,17 @@
         h.push(field(P + ".contact", "Shared contact", { type: "select", re: true, options: [["", "None"]].concat(castOptions()) }));
       }
       h.push('<p class="hint">Pictures (up to four' + (wa ? "; with pictures, the message text becomes the caption" : "") + "):</p>");
-      m.photos.forEach(function (p, k) {
+      photoBoxes(m).forEach(function (p, k) {
         var K = P + ".photos." + k;
-        h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + btn("photo-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
+        h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + photoDel(bi, mi, k, p) + "</div>" +
           field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) +
           field(K + ".land", "Landscape picture", { type: "check" }) + "</div>");
       });
-      if (m.photos.length < 4) h.push(btn("photo-add:" + bi + ":" + mi, "+ Picture"));
+      h.push(photoAdd(bi, mi, m, 4));
       // a video, either way, in every chat
       h.push(field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button (one picture)"], ["real", "A video that really plays (its embed code or link)"]] }));
       if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
-        field(P + ".vDesc", "", { ph: "Describe the video, for readers who can't play it", wrap: true }));
+        field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" }));
       if (ig) {
         // what's shared in the message: only one of these, and picking one brings up its boxes
         var kind = igdmKind(m);
@@ -3587,13 +3587,13 @@
     h.push(field(P + ".dcQuoteText", "A longer quote, after the message's words (one paragraph per line)", { type: "area", rows: 3 }));
     if (t(m.dcQuoteText)) h.push(field(P + ".dcAfter", "Words after the quote", {}));
     h.push('<p class="hint">Pictures (up to four):</p>');
-    m.photos.forEach(function (ph, k) {
+    photoBoxes(m).forEach(function (ph, k) {
       var K = P + ".photos." + k;
-      h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + btn("photo-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
+      h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + photoDel(bi, mi, k, ph) + "</div>" +
         field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) +
         '<div class="fb-row">' + field(K + ".land", "Landscape picture", { type: "check" }) + field(K + ".spoiler", "Spoiler (hidden until clicked)", { type: "check" }) + "</div></div>");
     });
-    if (m.photos.length < 4) h.push(btn("photo-add:" + bi + ":" + mi, "+ Picture"));
+    h.push(photoAdd(bi, mi, m, 4));
     if (!m.link) h.push(" " + btn("link-add:" + bi + ":" + mi, "+ Link preview"));
     else {
       var K = P + ".link";
@@ -3652,15 +3652,19 @@
       return [MP.slugify(a.acc), "acc-" + MP.slugify(a.acc) + (t(a.handle) ? " (" + t(a.handle) + ")" : "")]; })) });
   }
   function castOptions() { return S.cast.map(function (c) { return [c.id, nameOf(c)]; }); }
+  // the picture boxes: with no pictures yet, the first box is already there to type a link in, and "+ Picture" adds more
+  function photoBoxes(m) { return m.photos.length ? m.photos : [null]; }
+  function photoDel(bi, mi, k, p) { return p ? btn("photo-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") : ""; }
+  function photoAdd(bi, mi, m, max) { return m.photos.length && m.photos.length < max ? btn("photo-add:" + bi + ":" + mi, "+ Picture") : ""; }
   function pictureRows(P, bi, mi, m, max, land, title) {
     var h = ['<p class="hint">Pictures' + (max ? " (up to " + max + ")" : "") + ":</p>"];
-    m.photos.forEach(function (p, k) {
+    photoBoxes(m).forEach(function (p, k) {
       var K = P + ".photos." + k;
-      h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + btn("photo-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
+      h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + photoDel(bi, mi, k, p) + "</div>" +
         field(K + ".alt", "", { ph: "Describe the picture (alt text)" }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words" }) +
         (land ? field(K + ".land", "Landscape picture", { type: "check" }) : "") + (title ? field(K + ".title", "", { ph: "A title under it (optional)" }) : "") + "</div>");
     });
-    if (!max || m.photos.length < max) h.push(btn("photo-add:" + bi + ":" + mi, "+ Picture"));
+    h.push(photoAdd(bi, mi, m, max || 99));
     return h.join("");
   }
   function rowTools(bi, mi, m, extras) {
@@ -3915,7 +3919,7 @@
     return '<div class="fb-acct"><p class="hint">Video:' + help(P + ".vUrl") + "</p>" +
       field(P + ".vidMode", "", { type: "select", re: true, options: [["", "A video that really plays"], ["still", "A still with a play button"]] }) +
       (still ? field(P + ".vPic", "", { type: "url", ph: "Picture link (a still from the video)" }) + field(P + ".vAlt", "", { ph: "Describe it, starting with Video:" }) + field(P + ".vLand", "Landscape picture", { type: "check" }) :
-        field(P + ".vUrl", "", { type: "url", ph: "Video embed link (Vimeo, YouTube or the Internet Archive)" }) + field(P + ".vTitle", "", { ph: "The video's title" }) + field(P + ".vDesc", "", { ph: "Describe the video" })) + "</div>";
+        field(P + ".vUrl", "", { type: "url", ph: "Video embed link (Vimeo, YouTube or the Internet Archive)" }) + field(P + ".vTitle", "", { ph: "The video's title" }) + field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" })) + "</div>";
   }
   // one tweet in a timeline or thread
   function tweetRow(b, bi, m, mi) {
