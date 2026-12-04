@@ -33,9 +33,12 @@
 #workskin .rd .footer { margin: 0; padding: 0.5em 0.6em 0.6em 0.6em; }
 #workskin .rd .rd-join { display: flex; align-items: center; padding: 0.65em 1em; border: 1px solid #e5ebee; border-radius: 2em; color: #576f76; }
 #workskin .rd .rd-join .ic { width: 1.1em; height: 1.1em; margin-right: 0.5em; }
-/* a typed comment: add typed, and a send button at the end: <span class="send ic ic-send">&#8593;</span> */
-#workskin .rd .rd-join.typed { color: #181c1f; }
-#workskin .rd .rd-join .send.ic { width: 1.7em; height: 1.7em; margin: -0.3em -0.5em -0.3em auto; }
+/* a typed comment: add typed, and a send button at the end: <span class="send ic ic-send">&#10148;</span>.
+   It opens into a box, with an optional <span class="rd-on">Commenting on <b>the title</b></span> line first */
+#workskin .rd .rd-join.typed { flex-wrap: wrap; border-radius: 1em; color: #181c1f; }
+#workskin .rd .rd-join .rd-on { flex: 1 1 100%; margin-bottom: 0.6em; color: #576f76; font-size: 0.85em; }
+#workskin .rd .rd-join .rd-on b { color: #181c1f; }
+#workskin .rd .rd-join .send.ic { align-self: flex-end; width: 2.2em; height: 2.2em; margin: -0.4em -0.6em -0.4em auto; }
 /* the round "jump to the next comment" button, over the bottom right of the screen: <p class="rd-jump"><span class="ic ic-dropdown">&#8964;</span></p> after the app-screen */
 #workskin .rd .rd-jump { position: relative; z-index: 2; float: right; width: 2.4em; height: 2.4em; margin: -3em 0.8em 0 0; border: 1px solid #e5ebee; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); text-align: center; }
 #workskin .rd .rd-jump .ic { width: 1.1em; height: 100%; }
@@ -278,7 +281,9 @@
 #workskin .rd .header:has(> .rd-banner) .ic:first-child { margin-left: 0; }
 #workskin .rd.pale-bar .header:has(> .rd-banner) .ic { background-color: rgba(255, 255, 255, 0.6); }
 #workskin .rd.theme-dark .rd-join { border-color: #2a3236; background: #181c1f; color: #8ba2ad; }
-#workskin .rd.theme-dark .rd-join.typed { color: #f2f4f5; }
+#workskin .rd.theme-dark .rd-join.typed,
+#workskin .rd.theme-dark .rd-join .rd-on b { color: #f2f4f5; }
+#workskin .rd.theme-dark .rd-join .rd-on { color: #8ba2ad; }
 #workskin .rd.theme-dark .rd-jump { border-color: #2a3236; background: #181c1f; }
 #workskin .rd.theme-dark .post .top .detail,
 #workskin .rd.theme-dark .top .menu,
@@ -352,7 +357,8 @@
 #workskin .rd .header .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
 #workskin .rd .header .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
 #workskin .rd .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-black.png); }
-#workskin .rd .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/05/rd-send-blue.png); }
+#workskin .rd .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/05/rd-send-black.png); }
+#workskin .rd.theme-dark .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/05/rd-send-white.png); }
 #workskin .rd .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-black.png); }
 #workskin .rd.theme-dark .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-white.png); }
 #workskin .rd.theme-dark .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
