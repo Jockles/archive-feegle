@@ -12052,6 +12052,15 @@
 #workskin .rd.theme-dark .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
 #workskin .rd.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
 
+/* a pale bar: add pale-bar to the box (<div class="mob rd pale-bar">) and the bar's words and icons turn black */
+#workskin .rd.pale-bar .header { color: #000000; }
+#workskin .rd.pale-bar .header .ic.ic-close { background-image: url(https://images.squidge.org/images/2026/12/04/rd-close-black.png); }
+#workskin .rd.pale-bar .header .ic.ic-rd-filter { background-image: url(https://images.squidge.org/images/2026/12/04/rd-filter-black.png); }
+#workskin .rd.pale-bar .header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-black.png); }
+#workskin .rd.pale-bar .header .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-black.png); }
+#workskin .rd.pale-bar .header .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-black.png); }
+#workskin .rd.pale-bar .header .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }
+
 /* <<<<<<<<<< MODULE: Reddit (end) <<<<<<<<<< */
 
 /* >>>>>>>>>> MODULE: Grindr (start) >>>>>>>>>> */
