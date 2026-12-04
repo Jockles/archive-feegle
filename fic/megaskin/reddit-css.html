@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 31: Reddit CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=f6fc48eb" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=b262de6a" id="creator-style">
 </head>
 <body>
 <header>
@@ -143,8 +143,8 @@
 
 <p>The top line is a flex row: the picture, then the subreddit and the name under it, which take the spare room, then the menu, pushed to the right with <code>margin-left: auto</code>. All the pictures are circles, with a letter in the middle.</p>
 
-<pre><code>/* the title, and a grey flair pill under it: &lt;p class="title"&gt;...&lt;/p&gt; &lt;p class="rd-flair"&gt;Discussion&lt;/p&gt; */
-#workskin .rd .title { margin: 0 0 0.45em 0; font-size: 1.2em; font-weight: bold; line-height: 1.25; text-align: left; }
+<pre><code>/* the title, and a grey flair pill under it: &lt;p class="rd-title"&gt;...&lt;/p&gt; &lt;p class="rd-flair"&gt;Discussion&lt;/p&gt; */
+#workskin .rd .rd-title { margin: 0 0 0.45em 0; font-size: 1.2em; font-weight: bold; line-height: 1.25; text-align: left; }
 #workskin .rd .rd-flair { display: table; margin: 0 0 0.6em 0; padding: 0.15em 0.6em; border-radius: 1em; background: #e5ebee; font-size: 0.78em; }
 #workskin .rd .text p { margin: 0 0 0.8em 0; }</code></pre>
 
@@ -174,7 +174,7 @@
 <p>The photos line has round corners, and <code>overflow: hidden</code> cuts the picture's corners to match. A described photo is a grey box with the words in the middle.</p>
 
 <pre><code>/* two to four photos as tiles: &lt;p class="photos two"&gt; with a photo span for each one. The word after photos says how many: two, three or four.
-   Put &lt;span class="rd-more"&gt;+3&lt;/span&gt; in the last photo for more photos than show. Add class="landscape" to a picture wider than tall. */
+   Put &lt;span class="more"&gt;+3&lt;/span&gt; in the last photo for more photos than show. Add class="landscape" to a picture wider than tall. */
 #workskin .rd .photos .photo { display: block; position: relative; float: left; width: 49.75%; height: 0; margin: 0 0.5% 0.5% 0; padding: 49.75% 0 0 0; overflow: hidden; background: #e5ebee; }
 #workskin .rd .photos .photo:nth-of-type(2n) { margin-right: 0; }
 #workskin .rd .photos .photo:nth-of-type(n+3) { margin-bottom: 0; }
@@ -182,7 +182,7 @@
 #workskin .rd .photos .photo img.landscape,
 #workskin .rd .photos.two .photo img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
 #workskin .rd .photos .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .rd .photos .rd-more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
+#workskin .rd .photos .more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
 #workskin .rd .photos.two .photo { padding-top: 99.5%; margin-bottom: 0; }
 #workskin .rd .photos.three .photo:first-of-type { width: 100%; margin: 0 0 0.5% 0; padding-top: 66%; }
 #workskin .rd .photos.three .photo:first-of-type img { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
@@ -200,18 +200,18 @@
 
 <p>The tiles are built the same way as Facebook's (see <a href="facebook-css.html#s27-3-2">The Words and the Photo</a>). Each tile floats half the width, and stays square because padding in percent is measured from the width. The picture fills its tile, and the overflow is cut off. <code>one</code> sets a single photo back to the full width, at its own height, and <code>portrait</code> makes it a tall box.</p>
 
-<pre><code>/* a gallery readers can swipe: &lt;div class="rd-carousel"&gt; with &lt;p class="rd-card"&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;/p&gt; for each photo.
-   A caption under a photo if you want one: &lt;span class="rd-card-title"&gt;...&lt;/span&gt; after the photo */
-#workskin .rd .rd-carousel { display: flex; margin: 0 0 0.7em 0; overflow-x: auto; overflow-y: hidden; }
-#workskin .rd .rd-carousel &gt; br { display: none; }
-#workskin .rd .rd-card { display: block; flex: 0 0 85%; margin: 0 0.5em 0 0; overflow: hidden; border-radius: 12px; background: #e5ebee; line-height: 1.3; }
-#workskin .rd .rd-card:last-of-type { margin-right: 0; }
-#workskin .rd .rd-card &gt; br { display: none; }
-#workskin .rd .rd-card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; line-height: 0; }
-#workskin .rd .rd-card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
-#workskin .rd .rd-card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .rd .rd-card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .rd .rd-card .rd-card-title { display: block; padding: 0.55em 0.7em; font-size: 0.85em; }</code></pre>
+<pre><code>/* a gallery readers can swipe: &lt;div class="carousel"&gt; with &lt;p class="card"&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;/p&gt; for each photo.
+   A caption under a photo if you want one: &lt;span class="card-title"&gt;...&lt;/span&gt; after the photo */
+#workskin .rd .carousel { display: flex; margin: 0 0 0.7em 0; overflow-x: auto; overflow-y: hidden; }
+#workskin .rd .carousel &gt; br { display: none; }
+#workskin .rd .card { display: block; flex: 0 0 85%; margin: 0 0.5em 0 0; overflow: hidden; border-radius: 12px; background: #e5ebee; line-height: 1.3; }
+#workskin .rd .card:last-of-type { margin-right: 0; }
+#workskin .rd .card &gt; br { display: none; }
+#workskin .rd .card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; line-height: 0; }
+#workskin .rd .card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
+#workskin .rd .card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
+#workskin .rd .card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
+#workskin .rd .card .card-title { display: block; padding: 0.55em 0.7em; font-size: 0.85em; }</code></pre>
 
 <p>The gallery is a flex row that scrolls sideways. Each card is <code>85%</code> of the width and won't shrink, so the next one peeks in. Change <code>85%</code> to show more or less of it.</p>
 
@@ -254,7 +254,7 @@
 <h3 id="s31-6">31.6 The Subreddit</h3>
 
 <pre><code>/* a subreddit's page: &lt;div class="mob rd rd-feed app"&gt; with a header (the banner: back, search, share, menu), then the app-screen:
-   the rd-about (picture, r/sub, members and who's online, Join, a line about it), the rd-sort row, then a &lt;div class="post"&gt; for each post.
+   the rd-about (picture, r/sub, members and who's online, Join, a line about it), the sort row, then a &lt;div class="post"&gt; for each post.
    The banner is the same colour as the thread's bar (CHANGE THE BAR COLOUR HERE). Long words in a post are cut after four lines. */
 #workskin .rd-feed .header { align-items: flex-start; padding-bottom: 3.6em; }
 #workskin .rd-feed .header .ic.ic-back { margin-right: auto; }
@@ -280,10 +280,10 @@
 
 <p>Join is a blue pill. <code>joined</code> makes it an outline instead.</p>
 
-<pre><code>/* the sort row: &lt;p class="rd-sort"&gt;&lt;span class="rd-word"&gt;Best&lt;/span&gt;&lt;span class="ic ic-dropdown"&gt;&amp;#8964;&lt;/span&gt;&lt;/p&gt; */
-#workskin .rd .rd-sort { display: flex; align-items: center; margin: 0; padding: 0.5em 0.9em; border-top: 1px solid #e5ebee; color: #576f76; font-size: 0.85em; font-weight: bold; }
-#workskin .rd .rd-sort &gt; br { display: none; }
-#workskin .rd .rd-sort .ic { width: 1em; height: 1em; margin-left: 0.25em; }</code></pre>
+<pre><code>/* the sort row: &lt;p class="sort"&gt;&lt;span class="word"&gt;Best&lt;/span&gt;&lt;span class="ic ic-dropdown"&gt;&amp;#8964;&lt;/span&gt;&lt;/p&gt; */
+#workskin .rd .sort { display: flex; align-items: center; margin: 0; padding: 0.5em 0.9em; border-top: 1px solid #e5ebee; color: #576f76; font-size: 0.85em; font-weight: bold; }
+#workskin .rd .sort &gt; br { display: none; }
+#workskin .rd .sort .ic { width: 1em; height: 1em; margin-left: 0.25em; }</code></pre>
 
 <p>The sort row is small grey bold words, with a line above it.</p>
 
@@ -292,7 +292,7 @@
 #workskin .rd-feed .post .text { max-height: 5.6em; overflow: hidden; color: #333d42; font-size: 0.9em; line-height: 1.4; }
 #workskin .rd-feed .post .text p { margin: 0 0 0.3em 0; }
 #workskin .rd-feed .post .text + * { margin-top: 0.6em; }
-#workskin .rd-feed .post .title { font-size: 1.05em; }</code></pre>
+#workskin .rd-feed .post .rd-title { font-size: 1.05em; }</code></pre>
 
 <p>Each post has a line above it. The words are cut off after four lines: <code>max-height: 5.6em</code> is four lines of <code>1.4</code>, and <code>overflow: hidden</code> hides the rest. Titles are a little smaller than in a thread.</p>
 
@@ -378,45 +378,45 @@
 
 <h3 id="s31-8">31.8 Comments</h3>
 
-<pre><code>/* each comment: &lt;div class="rd-comment"&gt; with a top (picture, name, time), the main words, and a bottom row (⋮, Reply, award, votes).
+<pre><code>/* each comment: &lt;div class="comment"&gt; with a top (picture, name, time), the main words, and a bottom row (⋮, Reply, award, votes).
    A reply goes inside the comment it answers, after its bottom row. Each level in gets a line down the left, and the lines are never capped.
-   OP or a moderator: &lt;span class="rd-tag op"&gt;OP&lt;/span&gt; or &lt;span class="rd-tag mod"&gt;MOD&lt;/span&gt; after the name. */
-#workskin .rd .rd-comments { padding: 0 0.9em; border-top: 0.55em solid #f2f4f5; }
-#workskin .rd .rd-comment { margin: 0; padding: 0.8em 0 0 0; }
-/* a comment on its own: &lt;div class="mob rd"&gt; straight around the rd-comment */
-#workskin .mob.rd &gt; .rd-comment { padding: 0.8em 0.9em 0.6em 0.9em; }
-#workskin .rd .rd-comment .rd-comment { margin-left: 0.55em; padding-left: 0.9em; border-left: 2px solid #e5ebee; }
-#workskin .rd .rd-comment &gt; .top { display: flex; align-items: center; margin: 0 0 0.45em 0; font-size: 0.8em; }
-#workskin .rd .rd-comment &gt; .top .avatar { width: 28px; height: 28px; margin-right: 0.55em; font-size: 0.85em; }
-#workskin .rd .rd-comment &gt; .top .who { font-weight: bold; color: #333d42; }
-#workskin .rd .rd-comment &gt; .top .detail { margin-left: 0.4em; color: #576f76; }
-#workskin .rd .rd-tag { margin-left: 0.35em; font-size: 0.9em; font-weight: bold; }
-#workskin .rd .rd-tag.op { color: #0a449b; }
-#workskin .rd .rd-tag.mod { color: #01a816; }
-#workskin .rd .rd-comment &gt; .main { margin: 0; }
-#workskin .rd .rd-comment &gt; .main p { margin: 0 0 0.6em 0; }</code></pre>
+   OP or a moderator: &lt;span class="tag op"&gt;OP&lt;/span&gt; or &lt;span class="tag mod"&gt;MOD&lt;/span&gt; after the name. */
+#workskin .rd .comment-list { padding: 0 0.9em; border-top: 0.55em solid #f2f4f5; }
+#workskin .rd .comment { margin: 0; padding: 0.8em 0 0 0; }
+/* a comment on its own: &lt;div class="mob rd"&gt; straight around the comment */
+#workskin .mob.rd &gt; .comment { padding: 0.8em 0.9em 0.6em 0.9em; }
+#workskin .rd .comment .comment { margin-left: 0.55em; padding-left: 0.9em; border-left: 2px solid #e5ebee; }
+#workskin .rd .comment &gt; .top { display: flex; align-items: center; margin: 0 0 0.45em 0; font-size: 0.8em; }
+#workskin .rd .comment &gt; .top .avatar { width: 28px; height: 28px; margin-right: 0.55em; font-size: 0.85em; }
+#workskin .rd .comment &gt; .top .who { font-weight: bold; color: #333d42; }
+#workskin .rd .comment &gt; .top .detail { margin-left: 0.4em; color: #576f76; }
+#workskin .rd .tag { margin-left: 0.35em; font-size: 0.9em; font-weight: bold; }
+#workskin .rd .tag.op { color: #0a449b; }
+#workskin .rd .tag.mod { color: #01a816; }
+#workskin .rd .comment &gt; .main { margin: 0; }
+#workskin .rd .comment &gt; .main p { margin: 0 0 0.6em 0; }</code></pre>
 
 <p>The comments start with a thick grey line under the post. Each reply is moved in and has a line down its left, and because a reply sits inside the comment it answers, every level adds another. The top line is small, with the name in bold and the time in grey. The tags are bold, blue for OP and green for MOD.</p>
 
 <pre><code>/* the bottom row sits on the right: &lt;div class="bottom"&gt; with &lt;p class="menu"&gt; ⋮, &lt;p class="reply"&gt; Reply (its word shows at the first level only), &lt;p class="award"&gt;, and &lt;p class="votes"&gt; up, number, down &lt;/div&gt; */
-#workskin .rd .rd-comment &gt; .bottom { display: flex; align-items: center; justify-content: flex-end; margin: 0.35em 0 0 0; color: #576f76; font-size: 0.82em; font-weight: bold; }
-#workskin .rd .rd-comment &gt; .bottom &gt; p { display: flex; align-items: center; margin: 0 0 0 1.4em; }
-#workskin .rd .rd-comment &gt; .bottom &gt; details { margin: 0 0 0 1.4em; }
-#workskin .rd .rd-comment &gt; .bottom .ic { width: 1.25em; height: 1.25em; }
-#workskin .rd .rd-comment &gt; .bottom .rd-word { margin-left: 0.3em; }
-#workskin .rd .rd-comment .rd-comment &gt; .bottom .rd-word { display: none; }
-#workskin .rd .rd-comment &gt; .bottom .votes .count { margin: 0 0.35em; color: #181c1f; }
-#workskin .rd .rd-comment &gt; .bottom .votes.upvoted:not([open]) .count,
-#workskin .rd .rd-comment &gt; .bottom .votes.tog[open]:not(.upvoted) .count { color: #d93900; }
-#workskin .rd .rd-comment &gt; .bottom .votes.downvoted .count { color: #6a5cff; }</code></pre>
+#workskin .rd .comment &gt; .bottom { display: flex; align-items: center; justify-content: flex-end; margin: 0.35em 0 0 0; color: #576f76; font-size: 0.82em; font-weight: bold; }
+#workskin .rd .comment &gt; .bottom &gt; p { display: flex; align-items: center; margin: 0 0 0 1.4em; }
+#workskin .rd .comment &gt; .bottom &gt; details { margin: 0 0 0 1.4em; }
+#workskin .rd .comment &gt; .bottom .ic { width: 1.25em; height: 1.25em; }
+#workskin .rd .comment &gt; .bottom .word { margin-left: 0.3em; }
+#workskin .rd .comment .comment &gt; .bottom .word { display: none; }
+#workskin .rd .comment &gt; .bottom .votes .count { margin: 0 0.35em; color: #181c1f; }
+#workskin .rd .comment &gt; .bottom .votes.upvoted:not([open]) .count,
+#workskin .rd .comment &gt; .bottom .votes.tog[open]:not(.upvoted) .count { color: #d93900; }
+#workskin .rd .comment &gt; .bottom .votes.downvoted .count { color: #6a5cff; }</code></pre>
 
-<p>The bottom row is pushed to the right, with a gap between each part. <code>.rd-comment .rd-comment</code> is a reply, so only the first level shows the word Reply. The votes' number goes orange or purple with your vote.</p>
+<p>The bottom row is pushed to the right, with a gap between each part. <code>.comment .comment</code> is a reply, so only the first level shows the word Reply. The votes' number goes orange or purple with your vote.</p>
 
 <pre><code>/* a deleted or removed comment: add deleted. Write [deleted] as the name and the reason as the words, and it all goes grey */
-#workskin .rd .rd-comment.deleted &gt; .top .who,
-#workskin .rd .rd-comment.deleted &gt; .main { color: #8ba2ad; font-weight: normal; }
-#workskin .rd .rd-comment.deleted &gt; .top .avatar { background-color: #c8d2d6; }
-#workskin .rd .rd-comment.deleted &gt; .bottom { opacity: 0.45; }</code></pre>
+#workskin .rd .comment.deleted &gt; .top .who,
+#workskin .rd .comment.deleted &gt; .main { color: #8ba2ad; font-weight: normal; }
+#workskin .rd .comment.deleted &gt; .top .avatar { background-color: #c8d2d6; }
+#workskin .rd .comment.deleted &gt; .bottom { opacity: 0.45; }</code></pre>
 
 <p>A deleted comment's name and words go grey, its picture goes pale, and its buttons fade.</p>
 
@@ -428,8 +428,8 @@
 #workskin .rd.theme-dark .rd-jump { border-color: #2a3236; background: #181c1f; }
 #workskin .rd.theme-dark .post .top .detail,
 #workskin .rd.theme-dark .top .menu,
-#workskin .rd.theme-dark .rd-comment &gt; .top .detail,
-#workskin .rd.theme-dark .rd-comment &gt; .bottom { color: #8ba2ad; }
+#workskin .rd.theme-dark .comment &gt; .top .detail,
+#workskin .rd.theme-dark .comment &gt; .bottom { color: #8ba2ad; }
 #workskin .rd.theme-dark .rd-flair { background: #2a3236; }
 #workskin .rd.theme-dark .stat,
 #workskin .rd.theme-dark .stat.votes .count { border-color: #2a3236; }
@@ -440,26 +440,26 @@
 #workskin .rd.theme-dark .stat.votes.tog[open]:not(.upvoted) .count,
 #workskin .rd.theme-dark .stat.votes.downvoted .count { border-right-color: rgba(255, 255, 255, 0.4); }
 #workskin .rd.theme-dark .fake-link, #workskin .rd.theme-dark a:not(.tl) { color: #8ab4f8; }
-#workskin .rd.theme-dark .rd-comments { border-top-color: #181c1f; }
-#workskin .rd.theme-dark .rd-comment .rd-comment { border-left-color: #2a3236; }
-#workskin .rd.theme-dark .rd-comment &gt; .top .who { color: #dbe4e9; }
-#workskin .rd.theme-dark .rd-comment &gt; .bottom .votes .count { color: #f2f4f5; }
-#workskin .rd.theme-dark .rd-comment &gt; .bottom .votes.upvoted:not([open]) .count,
-#workskin .rd.theme-dark .rd-comment &gt; .bottom .votes.tog[open]:not(.upvoted) .count { color: #ff4500; }
-#workskin .rd.theme-dark .rd-comment &gt; .bottom .votes.downvoted .count { color: #8c80ff; }
-#workskin .rd.theme-dark .rd-tag.op { color: #8ab4f8; }
-#workskin .rd.theme-dark .rd-comment.deleted &gt; .top .who,
-#workskin .rd.theme-dark .rd-comment.deleted &gt; .main { color: #6b7f88; }
-#workskin .rd.theme-dark .rd-comment.deleted &gt; .top .avatar { background-color: #3e4a50; }</code></pre>
+#workskin .rd.theme-dark .comment-list { border-top-color: #181c1f; }
+#workskin .rd.theme-dark .comment .comment { border-left-color: #2a3236; }
+#workskin .rd.theme-dark .comment &gt; .top .who { color: #dbe4e9; }
+#workskin .rd.theme-dark .comment &gt; .bottom .votes .count { color: #f2f4f5; }
+#workskin .rd.theme-dark .comment &gt; .bottom .votes.upvoted:not([open]) .count,
+#workskin .rd.theme-dark .comment &gt; .bottom .votes.tog[open]:not(.upvoted) .count { color: #ff4500; }
+#workskin .rd.theme-dark .comment &gt; .bottom .votes.downvoted .count { color: #8c80ff; }
+#workskin .rd.theme-dark .tag.op { color: #8ab4f8; }
+#workskin .rd.theme-dark .comment.deleted &gt; .top .who,
+#workskin .rd.theme-dark .comment.deleted &gt; .main { color: #6b7f88; }
+#workskin .rd.theme-dark .comment.deleted &gt; .top .avatar { background-color: #3e4a50; }</code></pre>
 
 <p>Dark is near-black with light words, and the outlines are dark grey. The bar at the top of a thread goes black too, but <code>:not(.rd-feed)</code> leaves a subreddit's banner its own colour. The votes keep their orange and purple.</p>
 
 <pre><code>#workskin .rd.theme-dark .photo .img-desc,
 #workskin .rd.theme-dark .link-img .img-desc,
 #workskin .rd.theme-dark .photos .photo,
-#workskin .rd.theme-dark .rd-card { background: #2a3236; color: #8ba2ad; }
+#workskin .rd.theme-dark .card { background: #2a3236; color: #8ba2ad; }
 #workskin .rd.theme-dark .photos .photo .img-desc,
-#workskin .rd.theme-dark .rd-card .photo .img-desc { background: none; }
+#workskin .rd.theme-dark .card .photo .img-desc { background: none; }
 #workskin .rd.theme-dark .link-card { border-color: #2a3236; }
 #workskin .rd.theme-dark .link-card .link-url,
 #workskin .rd.theme-dark .link-card .link-desc { color: #8ba2ad; }
@@ -469,11 +469,11 @@
 <p>The grey behind described photos, tiles and gallery cards goes dark, with light grey words.</p>
 
 <pre><code>#workskin .rd.theme-dark .rd-about .detail,
-#workskin .rd.theme-dark .rd-sort { color: #8ba2ad; }
+#workskin .rd.theme-dark .sort { color: #8ba2ad; }
 #workskin .rd.theme-dark .rd-btn { background: #115bca; }
 #workskin .rd.theme-dark .rd-btn.joined { border-color: #8ba2ad; background: none; color: #f2f4f5; }
 #workskin .rd-feed.theme-dark .post,
-#workskin .rd.theme-dark .rd-sort { border-top-color: #2a3236; }
+#workskin .rd.theme-dark .sort { border-top-color: #2a3236; }
 #workskin .rd-feed.theme-dark .post .text { color: #dbe4e9; }</code></pre>
 
 <p>The subreddit's details and posts get their dark greys, and the Join button a brighter blue.</p>
@@ -502,9 +502,9 @@
 #workskin .rd .stat.votes.tog[open]:not(.upvoted) .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-white.png); }
 #workskin .rd .stat.votes.downvoted .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-white.png); }
 #workskin .rd .stat.votes.downvoted .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-filled-white.png); }
-#workskin .rd .rd-comment &gt; .bottom .votes.upvoted:not([open]) .ic.ic-rd-up,
-#workskin .rd .rd-comment &gt; .bottom .votes.tog[open]:not(.upvoted) .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-filled-orange.png); }
-#workskin .rd .rd-comment &gt; .bottom .votes.downvoted .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-filled-purple.png); }
+#workskin .rd .comment &gt; .bottom .votes.upvoted:not([open]) .ic.ic-rd-up,
+#workskin .rd .comment &gt; .bottom .votes.tog[open]:not(.upvoted) .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-filled-orange.png); }
+#workskin .rd .comment &gt; .bottom .votes.downvoted .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-filled-purple.png); }
 #workskin .rd .header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
 #workskin .rd .header .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-white.png); }
 #workskin .rd .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-black.png); }

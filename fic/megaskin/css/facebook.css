@@ -3,7 +3,7 @@
 /* ---------- MODULE: FACEBOOK   (classes: fb, beside mob post; fb-feed, beside mob app; fbm) ---------- */
 
 /* Facebook as it looks now (12-2025), light and dark.
-   A post: <div class="mob fb post"> with top / text / photo / counts / stats / fb-comments / footer.
+   A post: <div class="mob fb post"> with top / text / photo / counts / stats / comment-list / footer.
    The feed: <div class="mob fb-feed app"> with app-screen (header, fb-composer, the posts) and nav.
    Messenger: <div class="mob fbm"> with mob-header, mob-body (msg in / msg out) and footer.
    Add theme-dark for the dark look. */
@@ -27,7 +27,7 @@
 #workskin .fb .photo img { display: block; width: 100%; height: auto; }
 #workskin .fb .photo .img-desc { display: block; padding: 3em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }
 /* two to four photos as tiles: <p class="photos two"> with <span class="photo"><img src="..." alt="..."></span> for each one.
-   The word after photos says how many: two, three or four. Put <span class="fb-more">+3</span> in the last photo for more photos than show.
+   The word after photos says how many: two, three or four. Put <span class="more">+3</span> in the last photo for more photos than show.
    Add class="landscape" to a picture wider than tall, so its sides are cropped instead of its top and bottom. */
 #workskin .fb .photos { display: block; margin: 0; overflow: hidden; line-height: 0; }
 #workskin .fb .photos > br { display: none; }
@@ -39,7 +39,7 @@
 #workskin .fb .photos .photo img.landscape,
 #workskin .fb .photos.two .photo img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
 #workskin .fb .photos .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .fb .photos .fb-more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
+#workskin .fb .photos .more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
 /* two: side by side, each one tall */
 #workskin .fb .photos.two .photo { padding-top: 99.5%; margin-bottom: 0; }
 /* three: one wide photo on top, two under it */
@@ -51,19 +51,19 @@
 #workskin .fb .photos.three.tall .photo:first-of-type { width: 49.75%; margin: 0 0.5% 0 0; padding-top: 100%; }
 #workskin .fb .photos.three.tall .photo:first-of-type img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
 #workskin .fb .photos.three.tall .photo:nth-of-type(2) { margin: 0 0 0.5% 0; }
-/* a carousel: photos in a row that scrolls sideways. <div class="fb-carousel"> with a <p class="fb-card"> for each photo:
-   <p class="fb-card"><span class="photo"><img src="..." alt="..."></span><span class="fb-card-title">The words under it</span></p>
+/* a carousel: photos in a row that scrolls sideways. <div class="carousel"> with a <p class="card"> for each photo:
+   <p class="card"><span class="photo"><img src="..." alt="..."></span><span class="card-title">The words under it</span></p>
    The words are optional. The photos are cropped square, so add class="landscape" to a picture wider than tall. */
-#workskin .fb .fb-carousel { display: flex; margin: 0; padding: 0.6em 0.8em; overflow-x: auto; overflow-y: hidden; }
-#workskin .fb .fb-carousel > br { display: none; }
-#workskin .fb .fb-card { display: block; flex: 0 0 72%; margin: 0 0.5em 0 0; overflow: hidden; border: 1px solid #ced0d4; border-radius: 8px; line-height: 1.3; }
-#workskin .fb .fb-card:last-of-type { margin-right: 0; }
-#workskin .fb .fb-card > br { display: none; }
-#workskin .fb .fb-card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; background: #e4e6eb; }
-#workskin .fb .fb-card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
-#workskin .fb .fb-card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .fb .fb-card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .fb .fb-card .fb-card-title { display: block; padding: 0.55em 0.7em; font-size: 0.9em; font-weight: bold; }
+#workskin .fb .carousel { display: flex; margin: 0; padding: 0.6em 0.8em; overflow-x: auto; overflow-y: hidden; }
+#workskin .fb .carousel > br { display: none; }
+#workskin .fb .card { display: block; flex: 0 0 72%; margin: 0 0.5em 0 0; overflow: hidden; border: 1px solid #ced0d4; border-radius: 8px; line-height: 1.3; }
+#workskin .fb .card:last-of-type { margin-right: 0; }
+#workskin .fb .card > br { display: none; }
+#workskin .fb .card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; background: #e4e6eb; }
+#workskin .fb .card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
+#workskin .fb .card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
+#workskin .fb .card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
+#workskin .fb .card .card-title { display: block; padding: 0.55em 0.7em; font-size: 0.9em; font-weight: bold; }
 /* a video, with photos one video: <p class="photos one video"><span class="photo"><img src="..." alt="..."></span></p> is a still with a play button.
    For a real video, put the video's embed code (its iframe) or a video tag in place of the photo span.
    Add portrait for a video filmed upright: <p class="photos one video portrait">. It shows in a tall box, the way the feed crops it. */
@@ -134,7 +134,7 @@
 /* the buttons: each holds its word and its number. Now, the number shows */
 #workskin .fb .stats { display: flex; align-items: center; height: 2.6em; margin: 0; padding: 0 0.8em; }
 #workskin .fb .stat { display: flex; align-items: center; margin: 0 1.5em 0 0; padding: 0; color: #65676b; font-size: 0.88em; }
-#workskin .fb .stat .fb-word { display: none; }
+#workskin .fb .stat .word { display: none; }
 #workskin .fb .stat.liked:not([open]),
 #workskin .fb .tog[open]:not(.liked) { color: #0866ff; }
 /* each button starts with its icon: <span class="ic ic-fb-like">&#128077;</span>, ic-comment or ic-forward. The icons are grey until Liked */
@@ -154,22 +154,22 @@
 /* ---------- Facebook: Comments ---------- */
 /* each comment: the picture (<p class="avatar colour5">SH</p>), a main line (name, words, and any reactions last: <span class="reacts">&#10084;&#65039; 2</span>), and a bottom line (time, Like, Reply).
    A reply goes inside the comment it answers, and every level in gets a little smaller */
-#workskin .fb .fb-comments { clear: both; padding: 0.2em 0.8em 0.6em 0.8em; border-top: 1px solid #ced0d4; }
-#workskin .fb .fb-sort { margin: 0.5em 0; font-weight: bold; font-size: 0.9em; }
-#workskin .fb .fb-comment { position: relative; margin: 0.6em 0 0 0; padding: 0 0 0 40px; font-size: 0.92em; }
-#workskin .fb .fb-comment > br { display: none; }
-#workskin .fb .fb-comment .avatar { position: absolute; top: 0; left: 0; width: 32px; height: 32px; font-size: 0.7em; }
-#workskin .fb .fb-comment .main { margin: 0; }
-#workskin .fb .fb-comment .main .who { display: block; font-weight: bold; font-size: 0.95em; }
-#workskin .fb .fb-badge { margin-left: 0.3em; color: #65676b; font-size: 0.85em; font-weight: normal; }
-#workskin .fb .fb-comment .bottom { margin: 0.25em 0 0 0; color: #65676b; font-size: 0.82em; font-weight: bold; }
-#workskin .fb .fb-comment .bottom span { margin-right: 1em; }
-#workskin .fb .fb-comment .main { position: relative; }
-#workskin .fb .fb-comment .main > .reacts { position: absolute; right: 0; bottom: -1.55em; color: #65676b; font-size: 0.82em; }
-#workskin .fb .fb-comment .fb-comment { margin-top: 0.7em; padding-left: 33px; font-size: 0.95em; }
-#workskin .fb .fb-comment .fb-comment .avatar { width: 26px; height: 26px; font-size: 0.6em; }
-#workskin .fb .fb-comment .fb-comment::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; border-left: 2px solid #ced0d4; }
-#workskin .fb .fb-more { margin: 0.5em 0 0 40px; color: #65676b; font-weight: bold; font-size: 0.82em; }
+#workskin .fb .comment-list { clear: both; padding: 0.2em 0.8em 0.6em 0.8em; border-top: 1px solid #ced0d4; }
+#workskin .fb .sort { margin: 0.5em 0; font-weight: bold; font-size: 0.9em; }
+#workskin .fb .comment { position: relative; margin: 0.6em 0 0 0; padding: 0 0 0 40px; font-size: 0.92em; }
+#workskin .fb .comment > br { display: none; }
+#workskin .fb .comment .avatar { position: absolute; top: 0; left: 0; width: 32px; height: 32px; font-size: 0.7em; }
+#workskin .fb .comment .main { margin: 0; }
+#workskin .fb .comment .main .who { display: block; font-weight: bold; font-size: 0.95em; }
+#workskin .fb .tag { margin-left: 0.3em; color: #65676b; font-size: 0.85em; font-weight: normal; }
+#workskin .fb .comment .bottom { margin: 0.25em 0 0 0; color: #65676b; font-size: 0.82em; font-weight: bold; }
+#workskin .fb .comment .bottom span { margin-right: 1em; }
+#workskin .fb .comment .main { position: relative; }
+#workskin .fb .comment .main > .reacts { position: absolute; right: 0; bottom: -1.55em; color: #65676b; font-size: 0.82em; }
+#workskin .fb .comment .comment { margin-top: 0.7em; padding-left: 33px; font-size: 0.95em; }
+#workskin .fb .comment .comment .avatar { width: 26px; height: 26px; font-size: 0.6em; }
+#workskin .fb .comment .comment::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; border-left: 2px solid #ced0d4; }
+#workskin .fb .more { margin: 0.5em 0 0 40px; color: #65676b; font-weight: bold; font-size: 0.82em; }
 
 /* the comment box at the bottom */
 #workskin .fb .footer { margin: 0; padding: 0.5em 0.8em; border-top: 1px solid #ced0d4; color: #65676b; }
@@ -239,12 +239,12 @@
 #workskin .fb-feed.theme-dark .fb .counts,
 #workskin .fb.theme-dark .stat,
 #workskin .fb-feed.theme-dark .fb .stat,
-#workskin .fb.theme-dark .fb-badge,
-#workskin .fb-feed.theme-dark .fb .fb-badge,
-#workskin .fb.theme-dark .fb-comment .bottom,
-#workskin .fb-feed.theme-dark .fb .fb-comment .bottom,
-#workskin .fb.theme-dark .fb-more,
-#workskin .fb-feed.theme-dark .fb .fb-more,
+#workskin .fb.theme-dark .tag,
+#workskin .fb-feed.theme-dark .fb .tag,
+#workskin .fb.theme-dark .comment .bottom,
+#workskin .fb-feed.theme-dark .fb .comment .bottom,
+#workskin .fb.theme-dark .more,
+#workskin .fb-feed.theme-dark .fb .more,
 #workskin .fb.theme-dark .footer,
 #workskin .fb-feed.theme-dark .fb .footer { color: #b0b3b8; }
 #workskin .fb.theme-dark .stat.liked:not([open]),
@@ -267,18 +267,18 @@
 #workskin .fb-feed.theme-dark .fb .link-card .link-desc { color: #b0b3b8; }
 #workskin .fb.theme-dark .link-card .link-title a,
 #workskin .fb-feed.theme-dark .fb .link-card .link-title a { color: inherit; }
-#workskin .fb.theme-dark .fb-card,
-#workskin .fb-feed.theme-dark .fb .fb-card { border-color: #3e4042; }
-#workskin .fb.theme-dark .fb-card .photo,
-#workskin .fb-feed.theme-dark .fb .fb-card .photo { background: #3a3b3c; }
+#workskin .fb.theme-dark .card,
+#workskin .fb-feed.theme-dark .fb .card { border-color: #3e4042; }
+#workskin .fb.theme-dark .card .photo,
+#workskin .fb-feed.theme-dark .fb .card .photo { background: #3a3b3c; }
 #workskin .fb.theme-dark .photos .photo,
 #workskin .fb-feed.theme-dark .fb .photos .photo { background: #3a3b3c; }
-#workskin .fb.theme-dark .fb-comments,
-#workskin .fb-feed.theme-dark .fb .fb-comments,
+#workskin .fb.theme-dark .comment-list,
+#workskin .fb-feed.theme-dark .fb .comment-list,
 #workskin .fb.theme-dark .footer,
 #workskin .fb-feed.theme-dark .fb .footer { border-top-color: #3e4042; }
-#workskin .fb.theme-dark .fb-comment .fb-comment::before,
-#workskin .fb-feed.theme-dark .fb .fb-comment .fb-comment::before { border-left-color: #3e4042; }
+#workskin .fb.theme-dark .comment .comment::before,
+#workskin .fb-feed.theme-dark .fb .comment .comment::before { border-left-color: #3e4042; }
 #workskin .fb.theme-dark .footer .msgbar,
 #workskin .fb-feed.theme-dark .fb .footer .msgbar { background: #3a3b3c; color: #b0b3b8; }
 #workskin .mob.fb-feed.theme-dark { border-color: #3e4042; background: #242526; color: #e4e6eb; }

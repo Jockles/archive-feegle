@@ -1391,7 +1391,7 @@
 #workskin .imsg .msgbar.typed { color: #000000; }
 
 /* the blue send arrow that replaces the microphone while typing */
-#workskin .imsg .imsg-send {
+#workskin .imsg .send {
   position: absolute;
   right: 0.3em;
   bottom: 0.3em;
@@ -1404,6 +1404,8 @@
   font-weight: bold;
   text-align: center;
 }
+/* old name */
+#workskin .imsg .imsg-send { position: absolute; right: 0.3em; bottom: 0.3em; width: 1.7em; height: 1.7em; line-height: 1.7em; border-radius: 50%; background: #0a84ff; color: #ffffff; font-weight: bold; text-align: center; }
 
 /* ---------- iMessage: Link cards and replies ---------- */
 
@@ -1494,7 +1496,7 @@
 }
 
 /* the send arrow is a whole round button, so the picture fills it */
-#workskin .imsg .imsg-send.ic { width: 1.7em; height: 1.7em; vertical-align: baseline; background-color: transparent; background-size: 100%; }
+#workskin .imsg .send.ic, #workskin .imsg .imsg-send.ic { width: 1.7em; height: 1.7em; vertical-align: baseline; background-color: transparent; background-size: 100%; }
 
 #workskin .imsg .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-black.png); }
 #workskin .imsg .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-black.png); }
@@ -4636,11 +4638,12 @@
 #workskin .ig .caption { display: block; padding: 0.15em 0.9em; }
 
 #workskin .ig .caption b,
+#workskin .ig .comment b,
 #workskin .ig .ig-comment b {
   font-weight: bold;
 }
 
-#workskin .ig .ig-comment { display: block; padding: 0.1em 0.9em; }
+#workskin .ig .comment, #workskin .ig .ig-comment { display: block; padding: 0.1em 0.9em; }
 
 #workskin .ig .fake-link { color: #00376b; }
 
@@ -6264,10 +6267,11 @@
 #workskin .ig .counts { display: block; padding: 0.1em 0.9em; font-weight: bold; }
 #workskin .ig .caption { display: block; padding: 0.15em 0.9em; }
 #workskin .ig .caption b,
+#workskin .ig .comment b,
 #workskin .ig .ig-comment b {
   font-weight: bold;
 }
-#workskin .ig .ig-comment { display: block; padding: 0.1em 0.9em; }
+#workskin .ig .comment, #workskin .ig .ig-comment { display: block; padding: 0.1em 0.9em; }
 #workskin .ig .fake-link { color: #00376b; }
 #workskin .ig .time {
   display: block;
@@ -6650,7 +6654,7 @@
 /* the likes line, names in the caption and comments, and hashtags: blue */
 #workskin .ig.igc12 .counts,
 #workskin .ig.igc12 .caption b,
-#workskin .ig.igc12 .ig-comment b,
+#workskin .ig.igc12 .comment b,
 #workskin .ig.igc12 .fake-link { color: #125688; }
 
 #workskin .ig.igc12 .counts { padding: 0.45em 0.6em 0.15em 0.6em; font-weight: normal; }
@@ -6675,10 +6679,14 @@
 #workskin .ig.igc12 .ig-view-all { padding: 0.15em 0.6em; color: #a0a0a0; font-size: 1em; }
 
 #workskin .ig.igc12 .caption,
-#workskin .ig.igc12 .ig-comment { padding: 0.15em 0.6em; }
+#workskin .ig.igc12 .comment { padding: 0.15em 0.6em; }
 
 #workskin .ig.igc12 .caption b,
-#workskin .ig.igc12 .ig-comment b { font-weight: normal; }
+#workskin .ig.igc12 .comment b { font-weight: normal; }
+
+/* old name */
+#workskin .ig.igc12 .ig-comment { padding: 0.15em 0.6em; }
+#workskin .ig.igc12 .ig-comment b { color: #125688; font-weight: normal; }
 
 /* ---- Classic Instagram 2012-16: Icons (the bottom row) ---- */
 #workskin .ig-feed.igc12 .nav .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-white.png); }
@@ -6782,10 +6790,11 @@
 #workskin .ig .counts { display: block; padding: 0.1em 0.9em; font-weight: bold; }
 #workskin .ig .caption { display: block; padding: 0.15em 0.9em; }
 #workskin .ig .caption b,
+#workskin .ig .comment b,
 #workskin .ig .ig-comment b {
   font-weight: bold;
 }
-#workskin .ig .ig-comment { display: block; padding: 0.1em 0.9em; }
+#workskin .ig .comment, #workskin .ig .ig-comment { display: block; padding: 0.1em 0.9em; }
 #workskin .ig .fake-link { color: #00376b; }
 #workskin .ig .time {
   display: block;
@@ -10832,7 +10841,7 @@
 /* ---------- MODULE: FACEBOOK   (classes: fb, beside mob post; fb-feed, beside mob app; fbm) ---------- */
 
 /* Facebook as it looks now (12-2025), light and dark.
-   A post: <div class="mob fb post"> with top / text / photo / counts / stats / fb-comments / footer.
+   A post: <div class="mob fb post"> with top / text / photo / counts / stats / comment-list / footer.
    The feed: <div class="mob fb-feed app"> with app-screen (header, fb-composer, the posts) and nav.
    Messenger: <div class="mob fbm"> with mob-header, mob-body (msg in / msg out) and footer.
    Add theme-dark for the dark look. */
@@ -10856,7 +10865,7 @@
 #workskin .fb .photo img { display: block; width: 100%; height: auto; }
 #workskin .fb .photo .img-desc { display: block; padding: 3em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }
 /* two to four photos as tiles: <p class="photos two"> with <span class="photo"><img src="..." alt="..."></span> for each one.
-   The word after photos says how many: two, three or four. Put <span class="fb-more">+3</span> in the last photo for more photos than show.
+   The word after photos says how many: two, three or four. Put <span class="more">+3</span> in the last photo for more photos than show.
    Add class="landscape" to a picture wider than tall, so its sides are cropped instead of its top and bottom. */
 #workskin .fb .photos { display: block; margin: 0; overflow: hidden; line-height: 0; }
 #workskin .fb .photos > br { display: none; }
@@ -10868,7 +10877,7 @@
 #workskin .fb .photos .photo img.landscape,
 #workskin .fb .photos.two .photo img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
 #workskin .fb .photos .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .fb .photos .fb-more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
+#workskin .fb .photos .more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
 /* two: side by side, each one tall */
 #workskin .fb .photos.two .photo { padding-top: 99.5%; margin-bottom: 0; }
 /* three: one wide photo on top, two under it */
@@ -10880,19 +10889,19 @@
 #workskin .fb .photos.three.tall .photo:first-of-type { width: 49.75%; margin: 0 0.5% 0 0; padding-top: 100%; }
 #workskin .fb .photos.three.tall .photo:first-of-type img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
 #workskin .fb .photos.three.tall .photo:nth-of-type(2) { margin: 0 0 0.5% 0; }
-/* a carousel: photos in a row that scrolls sideways. <div class="fb-carousel"> with a <p class="fb-card"> for each photo:
-   <p class="fb-card"><span class="photo"><img src="..." alt="..."></span><span class="fb-card-title">The words under it</span></p>
+/* a carousel: photos in a row that scrolls sideways. <div class="carousel"> with a <p class="card"> for each photo:
+   <p class="card"><span class="photo"><img src="..." alt="..."></span><span class="card-title">The words under it</span></p>
    The words are optional. The photos are cropped square, so add class="landscape" to a picture wider than tall. */
-#workskin .fb .fb-carousel { display: flex; margin: 0; padding: 0.6em 0.8em; overflow-x: auto; overflow-y: hidden; }
-#workskin .fb .fb-carousel > br { display: none; }
-#workskin .fb .fb-card { display: block; flex: 0 0 72%; margin: 0 0.5em 0 0; overflow: hidden; border: 1px solid #ced0d4; border-radius: 8px; line-height: 1.3; }
-#workskin .fb .fb-card:last-of-type { margin-right: 0; }
-#workskin .fb .fb-card > br { display: none; }
-#workskin .fb .fb-card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; background: #e4e6eb; }
-#workskin .fb .fb-card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
-#workskin .fb .fb-card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .fb .fb-card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .fb .fb-card .fb-card-title { display: block; padding: 0.55em 0.7em; font-size: 0.9em; font-weight: bold; }
+#workskin .fb .carousel { display: flex; margin: 0; padding: 0.6em 0.8em; overflow-x: auto; overflow-y: hidden; }
+#workskin .fb .carousel > br { display: none; }
+#workskin .fb .card { display: block; flex: 0 0 72%; margin: 0 0.5em 0 0; overflow: hidden; border: 1px solid #ced0d4; border-radius: 8px; line-height: 1.3; }
+#workskin .fb .card:last-of-type { margin-right: 0; }
+#workskin .fb .card > br { display: none; }
+#workskin .fb .card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; background: #e4e6eb; }
+#workskin .fb .card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
+#workskin .fb .card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
+#workskin .fb .card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
+#workskin .fb .card .card-title { display: block; padding: 0.55em 0.7em; font-size: 0.9em; font-weight: bold; }
 /* a video, with photos one video: <p class="photos one video"><span class="photo"><img src="..." alt="..."></span></p> is a still with a play button.
    For a real video, put the video's embed code (its iframe) or a video tag in place of the photo span.
    Add portrait for a video filmed upright: <p class="photos one video portrait">. It shows in a tall box, the way the feed crops it. */
@@ -10963,7 +10972,7 @@
 /* the buttons: each holds its word and its number. Now, the number shows */
 #workskin .fb .stats { display: flex; align-items: center; height: 2.6em; margin: 0; padding: 0 0.8em; }
 #workskin .fb .stat { display: flex; align-items: center; margin: 0 1.5em 0 0; padding: 0; color: #65676b; font-size: 0.88em; }
-#workskin .fb .stat .fb-word { display: none; }
+#workskin .fb .stat .word { display: none; }
 #workskin .fb .stat.liked:not([open]),
 #workskin .fb .tog[open]:not(.liked) { color: #0866ff; }
 /* each button starts with its icon: <span class="ic ic-fb-like">&#128077;</span>, ic-comment or ic-forward. The icons are grey until Liked */
@@ -10983,22 +10992,22 @@
 /* ---------- Facebook: Comments ---------- */
 /* each comment: the picture (<p class="avatar colour5">SH</p>), a main line (name, words, and any reactions last: <span class="reacts">&#10084;&#65039; 2</span>), and a bottom line (time, Like, Reply).
    A reply goes inside the comment it answers, and every level in gets a little smaller */
-#workskin .fb .fb-comments { clear: both; padding: 0.2em 0.8em 0.6em 0.8em; border-top: 1px solid #ced0d4; }
-#workskin .fb .fb-sort { margin: 0.5em 0; font-weight: bold; font-size: 0.9em; }
-#workskin .fb .fb-comment { position: relative; margin: 0.6em 0 0 0; padding: 0 0 0 40px; font-size: 0.92em; }
-#workskin .fb .fb-comment > br { display: none; }
-#workskin .fb .fb-comment .avatar { position: absolute; top: 0; left: 0; width: 32px; height: 32px; font-size: 0.7em; }
-#workskin .fb .fb-comment .main { margin: 0; }
-#workskin .fb .fb-comment .main .who { display: block; font-weight: bold; font-size: 0.95em; }
-#workskin .fb .fb-badge { margin-left: 0.3em; color: #65676b; font-size: 0.85em; font-weight: normal; }
-#workskin .fb .fb-comment .bottom { margin: 0.25em 0 0 0; color: #65676b; font-size: 0.82em; font-weight: bold; }
-#workskin .fb .fb-comment .bottom span { margin-right: 1em; }
-#workskin .fb .fb-comment .main { position: relative; }
-#workskin .fb .fb-comment .main > .reacts { position: absolute; right: 0; bottom: -1.55em; color: #65676b; font-size: 0.82em; }
-#workskin .fb .fb-comment .fb-comment { margin-top: 0.7em; padding-left: 33px; font-size: 0.95em; }
-#workskin .fb .fb-comment .fb-comment .avatar { width: 26px; height: 26px; font-size: 0.6em; }
-#workskin .fb .fb-comment .fb-comment::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; border-left: 2px solid #ced0d4; }
-#workskin .fb .fb-more { margin: 0.5em 0 0 40px; color: #65676b; font-weight: bold; font-size: 0.82em; }
+#workskin .fb .comment-list { clear: both; padding: 0.2em 0.8em 0.6em 0.8em; border-top: 1px solid #ced0d4; }
+#workskin .fb .sort { margin: 0.5em 0; font-weight: bold; font-size: 0.9em; }
+#workskin .fb .comment { position: relative; margin: 0.6em 0 0 0; padding: 0 0 0 40px; font-size: 0.92em; }
+#workskin .fb .comment > br { display: none; }
+#workskin .fb .comment .avatar { position: absolute; top: 0; left: 0; width: 32px; height: 32px; font-size: 0.7em; }
+#workskin .fb .comment .main { margin: 0; }
+#workskin .fb .comment .main .who { display: block; font-weight: bold; font-size: 0.95em; }
+#workskin .fb .tag { margin-left: 0.3em; color: #65676b; font-size: 0.85em; font-weight: normal; }
+#workskin .fb .comment .bottom { margin: 0.25em 0 0 0; color: #65676b; font-size: 0.82em; font-weight: bold; }
+#workskin .fb .comment .bottom span { margin-right: 1em; }
+#workskin .fb .comment .main { position: relative; }
+#workskin .fb .comment .main > .reacts { position: absolute; right: 0; bottom: -1.55em; color: #65676b; font-size: 0.82em; }
+#workskin .fb .comment .comment { margin-top: 0.7em; padding-left: 33px; font-size: 0.95em; }
+#workskin .fb .comment .comment .avatar { width: 26px; height: 26px; font-size: 0.6em; }
+#workskin .fb .comment .comment::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; border-left: 2px solid #ced0d4; }
+#workskin .fb .more { margin: 0.5em 0 0 40px; color: #65676b; font-weight: bold; font-size: 0.82em; }
 
 /* the comment box at the bottom */
 #workskin .fb .footer { margin: 0; padding: 0.5em 0.8em; border-top: 1px solid #ced0d4; color: #65676b; }
@@ -11068,12 +11077,12 @@
 #workskin .fb-feed.theme-dark .fb .counts,
 #workskin .fb.theme-dark .stat,
 #workskin .fb-feed.theme-dark .fb .stat,
-#workskin .fb.theme-dark .fb-badge,
-#workskin .fb-feed.theme-dark .fb .fb-badge,
-#workskin .fb.theme-dark .fb-comment .bottom,
-#workskin .fb-feed.theme-dark .fb .fb-comment .bottom,
-#workskin .fb.theme-dark .fb-more,
-#workskin .fb-feed.theme-dark .fb .fb-more,
+#workskin .fb.theme-dark .tag,
+#workskin .fb-feed.theme-dark .fb .tag,
+#workskin .fb.theme-dark .comment .bottom,
+#workskin .fb-feed.theme-dark .fb .comment .bottom,
+#workskin .fb.theme-dark .more,
+#workskin .fb-feed.theme-dark .fb .more,
 #workskin .fb.theme-dark .footer,
 #workskin .fb-feed.theme-dark .fb .footer { color: #b0b3b8; }
 #workskin .fb.theme-dark .stat.liked:not([open]),
@@ -11096,18 +11105,18 @@
 #workskin .fb-feed.theme-dark .fb .link-card .link-desc { color: #b0b3b8; }
 #workskin .fb.theme-dark .link-card .link-title a,
 #workskin .fb-feed.theme-dark .fb .link-card .link-title a { color: inherit; }
-#workskin .fb.theme-dark .fb-card,
-#workskin .fb-feed.theme-dark .fb .fb-card { border-color: #3e4042; }
-#workskin .fb.theme-dark .fb-card .photo,
-#workskin .fb-feed.theme-dark .fb .fb-card .photo { background: #3a3b3c; }
+#workskin .fb.theme-dark .card,
+#workskin .fb-feed.theme-dark .fb .card { border-color: #3e4042; }
+#workskin .fb.theme-dark .card .photo,
+#workskin .fb-feed.theme-dark .fb .card .photo { background: #3a3b3c; }
 #workskin .fb.theme-dark .photos .photo,
 #workskin .fb-feed.theme-dark .fb .photos .photo { background: #3a3b3c; }
-#workskin .fb.theme-dark .fb-comments,
-#workskin .fb-feed.theme-dark .fb .fb-comments,
+#workskin .fb.theme-dark .comment-list,
+#workskin .fb-feed.theme-dark .fb .comment-list,
 #workskin .fb.theme-dark .footer,
 #workskin .fb-feed.theme-dark .fb .footer { border-top-color: #3e4042; }
-#workskin .fb.theme-dark .fb-comment .fb-comment::before,
-#workskin .fb-feed.theme-dark .fb .fb-comment .fb-comment::before { border-left-color: #3e4042; }
+#workskin .fb.theme-dark .comment .comment::before,
+#workskin .fb-feed.theme-dark .fb .comment .comment::before { border-left-color: #3e4042; }
 #workskin .fb.theme-dark .footer .msgbar,
 #workskin .fb-feed.theme-dark .fb .footer .msgbar { background: #3a3b3c; color: #b0b3b8; }
 #workskin .mob.fb-feed.theme-dark { border-color: #3e4042; background: #242526; color: #e4e6eb; }
@@ -11234,7 +11243,7 @@
 #workskin .fb .photos .photo img.landscape,
 #workskin .fb .photos.two .photo img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
 #workskin .fb .photos .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .fb .photos .fb-more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
+#workskin .fb .photos .more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
 #workskin .fb .photos.two .photo { padding-top: 99.5%; margin-bottom: 0; }
 #workskin .fb .photos.three .photo:first-of-type { width: 100%; margin: 0 0 0.5% 0; padding-top: 66%; }
 #workskin .fb .photos.three .photo:first-of-type img { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
@@ -11243,16 +11252,16 @@
 #workskin .fb .photos.three.tall .photo:first-of-type { width: 49.75%; margin: 0 0.5% 0 0; padding-top: 100%; }
 #workskin .fb .photos.three.tall .photo:first-of-type img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
 #workskin .fb .photos.three.tall .photo:nth-of-type(2) { margin: 0 0 0.5% 0; }
-#workskin .fb .fb-carousel { display: flex; margin: 0; padding: 0.6em 0.8em; overflow-x: auto; overflow-y: hidden; }
-#workskin .fb .fb-carousel > br { display: none; }
-#workskin .fb .fb-card { display: block; flex: 0 0 72%; margin: 0 0.5em 0 0; overflow: hidden; border: 1px solid #ced0d4; border-radius: 8px; line-height: 1.3; }
-#workskin .fb .fb-card:last-of-type { margin-right: 0; }
-#workskin .fb .fb-card > br { display: none; }
-#workskin .fb .fb-card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; background: #e4e6eb; }
-#workskin .fb .fb-card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
-#workskin .fb .fb-card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .fb .fb-card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .fb .fb-card .fb-card-title { display: block; padding: 0.55em 0.7em; font-size: 0.9em; font-weight: bold; }
+#workskin .fb .carousel { display: flex; margin: 0; padding: 0.6em 0.8em; overflow-x: auto; overflow-y: hidden; }
+#workskin .fb .carousel > br { display: none; }
+#workskin .fb .card { display: block; flex: 0 0 72%; margin: 0 0.5em 0 0; overflow: hidden; border: 1px solid #ced0d4; border-radius: 8px; line-height: 1.3; }
+#workskin .fb .card:last-of-type { margin-right: 0; }
+#workskin .fb .card > br { display: none; }
+#workskin .fb .card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; background: #e4e6eb; }
+#workskin .fb .card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
+#workskin .fb .card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
+#workskin .fb .card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
+#workskin .fb .card .card-title { display: block; padding: 0.55em 0.7em; font-size: 0.9em; font-weight: bold; }
 #workskin .fb .photos.one .photo { float: none; width: 100%; height: auto; margin: 0; padding: 0; }
 #workskin .fb .photos.one .photo img { position: static; width: 100%; height: auto; margin: 0; }
 #workskin .fb .photos.one.portrait .photo { height: 0; padding: 125% 0 0 0; }
@@ -11301,7 +11310,7 @@
 #workskin .fb .counts .reacts > span:nth-child(2) { z-index: 2; }
 #workskin .fb .stats { display: flex; align-items: center; height: 2.6em; margin: 0; padding: 0 0.8em; }
 #workskin .fb .stat { display: flex; align-items: center; margin: 0 1.5em 0 0; padding: 0; color: #65676b; font-size: 0.88em; }
-#workskin .fb .stat .fb-word { display: none; }
+#workskin .fb .stat .word { display: none; }
 #workskin .fb .stat.liked:not([open]),
 #workskin .fb .tog[open]:not(.liked) { color: #0866ff; }
 #workskin .fb .stat .ic { width: 1.35em; height: 1.35em; margin-right: 0.4em; opacity: 0.6; }
@@ -11315,22 +11324,22 @@
 #workskin .fb .tog .on,
 #workskin .fb .tog[open] .off { display: none; }
 #workskin .fb .tog[open] .on { display: inline; }
-#workskin .fb .fb-comments { clear: both; padding: 0.2em 0.8em 0.6em 0.8em; border-top: 1px solid #ced0d4; }
-#workskin .fb .fb-sort { margin: 0.5em 0; font-weight: bold; font-size: 0.9em; }
-#workskin .fb .fb-comment { position: relative; margin: 0.6em 0 0 0; padding: 0 0 0 40px; font-size: 0.92em; }
-#workskin .fb .fb-comment > br { display: none; }
-#workskin .fb .fb-comment .avatar { position: absolute; top: 0; left: 0; width: 32px; height: 32px; font-size: 0.7em; }
-#workskin .fb .fb-comment .main { margin: 0; }
-#workskin .fb .fb-comment .main .who { display: block; font-weight: bold; font-size: 0.95em; }
-#workskin .fb .fb-badge { margin-left: 0.3em; color: #65676b; font-size: 0.85em; font-weight: normal; }
-#workskin .fb .fb-comment .bottom { margin: 0.25em 0 0 0; color: #65676b; font-size: 0.82em; font-weight: bold; }
-#workskin .fb .fb-comment .bottom span { margin-right: 1em; }
-#workskin .fb .fb-comment .main { position: relative; }
-#workskin .fb .fb-comment .main > .reacts { position: absolute; right: 0; bottom: -1.55em; color: #65676b; font-size: 0.82em; }
-#workskin .fb .fb-comment .fb-comment { margin-top: 0.7em; padding-left: 33px; font-size: 0.95em; }
-#workskin .fb .fb-comment .fb-comment .avatar { width: 26px; height: 26px; font-size: 0.6em; }
-#workskin .fb .fb-comment .fb-comment::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; border-left: 2px solid #ced0d4; }
-#workskin .fb .fb-more { margin: 0.5em 0 0 40px; color: #65676b; font-weight: bold; font-size: 0.82em; }
+#workskin .fb .comment-list { clear: both; padding: 0.2em 0.8em 0.6em 0.8em; border-top: 1px solid #ced0d4; }
+#workskin .fb .sort { margin: 0.5em 0; font-weight: bold; font-size: 0.9em; }
+#workskin .fb .comment { position: relative; margin: 0.6em 0 0 0; padding: 0 0 0 40px; font-size: 0.92em; }
+#workskin .fb .comment > br { display: none; }
+#workskin .fb .comment .avatar { position: absolute; top: 0; left: 0; width: 32px; height: 32px; font-size: 0.7em; }
+#workskin .fb .comment .main { margin: 0; }
+#workskin .fb .comment .main .who { display: block; font-weight: bold; font-size: 0.95em; }
+#workskin .fb .tag { margin-left: 0.3em; color: #65676b; font-size: 0.85em; font-weight: normal; }
+#workskin .fb .comment .bottom { margin: 0.25em 0 0 0; color: #65676b; font-size: 0.82em; font-weight: bold; }
+#workskin .fb .comment .bottom span { margin-right: 1em; }
+#workskin .fb .comment .main { position: relative; }
+#workskin .fb .comment .main > .reacts { position: absolute; right: 0; bottom: -1.55em; color: #65676b; font-size: 0.82em; }
+#workskin .fb .comment .comment { margin-top: 0.7em; padding-left: 33px; font-size: 0.95em; }
+#workskin .fb .comment .comment .avatar { width: 26px; height: 26px; font-size: 0.6em; }
+#workskin .fb .comment .comment::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; border-left: 2px solid #ced0d4; }
+#workskin .fb .more { margin: 0.5em 0 0 40px; color: #65676b; font-weight: bold; font-size: 0.82em; }
 #workskin .fb .footer { margin: 0; padding: 0.5em 0.8em; border-top: 1px solid #ced0d4; color: #65676b; }
 #workskin .fb .footer .msgbar { display: block; padding: 0.45em 0.9em; border-radius: 2em; background: #f0f2f5; color: #65676b; }
 #workskin .mob.fb-feed { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }
@@ -11384,22 +11393,22 @@
 #workskin .fbc13 .counts > span:not(.hide),
 #workskin .fbc17 .counts > span:not(.hide) { margin-right: 0.6em; }
 #workskin .fbc17 .counts > .fb-names + .fb-total,
-#workskin .fbc17 .counts .fb-word { display: none; }
+#workskin .fbc17 .counts .word { display: none; }
 /* the buttons share the width and show their words, not their numbers */
 #workskin .fbc13 .stats,
 #workskin .fbc17 .stats { display: flex; margin: 0 0.8em; padding: 0; border-top: 1px solid #ced0d4; }
 #workskin .fbc13 .stat,
 #workskin .fbc17 .stat { flex: 1; justify-content: center; margin: 0; font-weight: bold; }
-#workskin .fbc13 .stat .fb-word,
-#workskin .fbc17 .stat .fb-word { display: inline; }
+#workskin .fbc13 .stat .word,
+#workskin .fbc17 .stat .word { display: inline; }
 #workskin .fbc13 .stat .count,
 #workskin .fbc17 .stat .count { display: none; }
 /* replies sit in from the comment, with no line down the side */
-#workskin .fbc13 .fb-comment .fb-comment::before,
-#workskin .fbc17 .fb-comment .fb-comment::before { display: none; }
+#workskin .fbc13 .comment .comment::before,
+#workskin .fbc17 .comment .comment::before { display: none; }
 
-#workskin .fbc17 .fb-comment .main { display: table; padding: 0.45em 0.75em; border-radius: 18px; background: #f0f2f5; }
-#workskin .fbc17 .fb-comment .bottom { margin-left: 0.75em; }
+#workskin .fbc17 .comment .main { display: table; padding: 0.45em 0.75em; border-radius: 18px; background: #f0f2f5; }
+#workskin .fbc17 .comment .bottom { margin-left: 0.75em; }
 
 /* ---------- Classic Facebook 2013-16 (fbc13): the dark blue bar, posts as cards, square pictures, comments in rows ---------- */
 #workskin .mob.fb-feed.fbc13 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #141823; }
@@ -11428,12 +11437,12 @@
 #workskin .fbc13 .stat { color: #7f7f7f; font-size: 0.85em; }
 #workskin .fbc13 .stat.liked:not([open]),
 #workskin .fbc13 .tog[open]:not(.liked) { color: #5890ff; }
-#workskin .fbc13 .fb-comments { border-top-color: #e9eaed; }
-#workskin .fbc13 .fb-sort,
-#workskin .fbc13 .fb-more { color: #3b5998; font-weight: normal; }
-#workskin .fbc13 .fb-comment { padding-bottom: 0.55em; border-bottom: 1px solid #e9eaed; }
-#workskin .fbc13 .fb-comment .fb-comment { border-bottom: 0; padding-bottom: 0; }
-#workskin .fbc13 .fb-comment .bottom { color: #9197a3; font-weight: normal; }
+#workskin .fbc13 .comment-list { border-top-color: #e9eaed; }
+#workskin .fbc13 .sort,
+#workskin .fbc13 .more { color: #3b5998; font-weight: normal; }
+#workskin .fbc13 .comment { padding-bottom: 0.55em; border-bottom: 1px solid #e9eaed; }
+#workskin .fbc13 .comment .comment { border-bottom: 0; padding-bottom: 0; }
+#workskin .fbc13 .comment .bottom { color: #9197a3; font-weight: normal; }
 #workskin .fbc13 .footer { border-top-color: #e9eaed; }
 #workskin .fbc13 .footer .msgbar { border-radius: 0; background: none; color: #9197a3; }
 #workskin .fbc13 .nav { background: #f9fafb; }
@@ -11453,15 +11462,15 @@
 #workskin .fbc17 .mob.fb { color: #1d2129; }
 #workskin .fbc17 .top .detail,
 #workskin .fbc17 .counts,
-#workskin .fbc17 .fb-comment .bottom { color: #90949c; }
-#workskin .fbc17 .fb-comment .bottom { font-weight: normal; }
+#workskin .fbc17 .comment .bottom { color: #90949c; }
+#workskin .fbc17 .comment .bottom { font-weight: normal; }
 #workskin .fbc17 .stat { color: #606770; font-weight: normal; }
 #workskin .fbc17 .stat.liked:not([open]),
 #workskin .fbc17 .tog[open]:not(.liked),
 #workskin .fbc17 .nav .on { color: #4267b2; }
-#workskin .fbc17 .fb-comment .main { background: #f2f3f5; }
+#workskin .fbc17 .comment .main { background: #f2f3f5; }
 /* a comment's reactions sit in a little white pill on the bubble's corner */
-#workskin .fbc17 .fb-comment .main > .reacts { right: auto; bottom: 0.2em; left: 100%; margin-left: -0.5em; padding: 0.05em 0.4em; border-radius: 1em; background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); color: #90949c; font-size: 0.75em; white-space: nowrap; }
+#workskin .fbc17 .comment .main > .reacts { right: auto; bottom: 0.2em; left: 100%; margin-left: -0.5em; padding: 0.05em 0.4em; border-radius: 1em; background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); color: #90949c; font-size: 0.75em; white-space: nowrap; }
 /* the bar is a search box between the camera and Messenger, with the tabs as a row of icons under it.
    The bar and tabs stay put while the posts scroll under them. */
 #workskin .mob.fb-feed.fbc17 { position: relative; }
@@ -11498,8 +11507,8 @@
 #workskin .fbc17 .photos.four .photo:nth-of-type(4) { margin-right: 0; }
 
 /* carousel cards in the older looks: square corners in 2013-16, a little rounding in 2017-19 */
-#workskin .fbc13 .fb-card { border-color: #dddfe2; border-radius: 0; }
-#workskin .fbc17 .fb-card { border-color: #dddfe2; border-radius: 4px; }
+#workskin .fbc13 .card { border-color: #dddfe2; border-radius: 0; }
+#workskin .fbc17 .card { border-color: #dddfe2; border-radius: 4px; }
 
 /* link cards in 2013-16: a white box with a grey edge, and the address in plain grey letters */
 #workskin .fbc13 .link-card { margin: 0 0.6em 0.6em 0.6em; border: 1px solid #d3d6db; background: #ffffff; }
@@ -11534,11 +11543,11 @@
 
 /* >>>>>>>>>> MODULE: Reddit (start) >>>>>>>>>> */
 
-/* ---------- MODULE: REDDIT   (classes: rd, rd-feed, rd-comment) ---------- */
+/* ---------- MODULE: REDDIT   (classes: rd, rd-feed, comment) ---------- */
 
 /* Reddit's phone app, light or dark. It works with just the core.
    A thread: <div class="mob rd app"> with a header, the app-screen (the post, then the comments) and a footer.
-   A subreddit's feed: <div class="mob rd rd-feed app">. A post on its own: <div class="mob rd post">. A comment on its own: <div class="mob rd"> with a rd-comment inside it. */
+   A subreddit's feed: <div class="mob rd rd-feed app">. A post on its own: <div class="mob rd post">. A comment on its own: <div class="mob rd"> with a comment inside it. */
 
 /* ---------- Reddit: The thread ---------- */
 #workskin .mob.rd { border: 1px solid #e5ebee; background: #ffffff; color: #181c1f; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
@@ -11580,8 +11589,8 @@
 #workskin .rd .post .top .who b { display: block; }
 #workskin .rd .post .top .detail { display: block; color: #576f76; }
 #workskin .rd .top .menu { margin-left: auto; color: #576f76; }
-/* the title, and a grey flair pill under it: <p class="title">...</p> <p class="rd-flair">Discussion</p> */
-#workskin .rd .title { margin: 0 0 0.45em 0; font-size: 1.2em; font-weight: bold; line-height: 1.25; text-align: left; }
+/* the title, and a grey flair pill under it: <p class="rd-title">...</p> <p class="rd-flair">Discussion</p> */
+#workskin .rd .rd-title { margin: 0 0 0.45em 0; font-size: 1.2em; font-weight: bold; line-height: 1.25; text-align: left; }
 #workskin .rd .rd-flair { display: table; margin: 0 0 0.6em 0; padding: 0.15em 0.6em; border-radius: 1em; background: #e5ebee; font-size: 0.78em; }
 #workskin .rd .text p { margin: 0 0 0.8em 0; }
 /* @names, r/subs and links */
@@ -11595,7 +11604,7 @@
 #workskin .rd .photos::after { content: ""; display: block; clear: both; }
 #workskin .rd .photo .img-desc { display: block; padding: 3em 1em; background: #e5ebee; color: #576f76; line-height: 1.3; text-align: center; }
 /* two to four photos as tiles: <p class="photos two"> with a photo span for each one. The word after photos says how many: two, three or four.
-   Put <span class="rd-more">+3</span> in the last photo for more photos than show. Add class="landscape" to a picture wider than tall. */
+   Put <span class="more">+3</span> in the last photo for more photos than show. Add class="landscape" to a picture wider than tall. */
 #workskin .rd .photos .photo { display: block; position: relative; float: left; width: 49.75%; height: 0; margin: 0 0.5% 0.5% 0; padding: 49.75% 0 0 0; overflow: hidden; background: #e5ebee; }
 #workskin .rd .photos .photo:nth-of-type(2n) { margin-right: 0; }
 #workskin .rd .photos .photo:nth-of-type(n+3) { margin-bottom: 0; }
@@ -11603,7 +11612,7 @@
 #workskin .rd .photos .photo img.landscape,
 #workskin .rd .photos.two .photo img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
 #workskin .rd .photos .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .rd .photos .rd-more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
+#workskin .rd .photos .more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
 #workskin .rd .photos.two .photo { padding-top: 99.5%; margin-bottom: 0; }
 #workskin .rd .photos.three .photo:first-of-type { width: 100%; margin: 0 0 0.5% 0; padding-top: 66%; }
 #workskin .rd .photos.three .photo:first-of-type img { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
@@ -11618,18 +11627,18 @@
 #workskin .rd .photos.one.portrait .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; width: 100%; height: auto; margin: auto 0; }
 #workskin .rd .photos.one .photo .img-desc { position: static; height: auto; padding: 3em 1em; }
 #workskin .rd .photos.one.portrait .photo .img-desc { position: absolute; height: 100%; }
-/* a gallery readers can swipe: <div class="rd-carousel"> with <p class="rd-card"><span class="photo"><img src="..." alt="..."></span></p> for each photo.
-   A caption under a photo if you want one: <span class="rd-card-title">...</span> after the photo */
-#workskin .rd .rd-carousel { display: flex; margin: 0 0 0.7em 0; overflow-x: auto; overflow-y: hidden; }
-#workskin .rd .rd-carousel > br { display: none; }
-#workskin .rd .rd-card { display: block; flex: 0 0 85%; margin: 0 0.5em 0 0; overflow: hidden; border-radius: 12px; background: #e5ebee; line-height: 1.3; }
-#workskin .rd .rd-card:last-of-type { margin-right: 0; }
-#workskin .rd .rd-card > br { display: none; }
-#workskin .rd .rd-card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; line-height: 0; }
-#workskin .rd .rd-card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
-#workskin .rd .rd-card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .rd .rd-card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .rd .rd-card .rd-card-title { display: block; padding: 0.55em 0.7em; font-size: 0.85em; }
+/* a gallery readers can swipe: <div class="carousel"> with <p class="card"><span class="photo"><img src="..." alt="..."></span></p> for each photo.
+   A caption under a photo if you want one: <span class="card-title">...</span> after the photo */
+#workskin .rd .carousel { display: flex; margin: 0 0 0.7em 0; overflow-x: auto; overflow-y: hidden; }
+#workskin .rd .carousel > br { display: none; }
+#workskin .rd .card { display: block; flex: 0 0 85%; margin: 0 0.5em 0 0; overflow: hidden; border-radius: 12px; background: #e5ebee; line-height: 1.3; }
+#workskin .rd .card:last-of-type { margin-right: 0; }
+#workskin .rd .card > br { display: none; }
+#workskin .rd .card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; line-height: 0; }
+#workskin .rd .card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
+#workskin .rd .card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
+#workskin .rd .card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
+#workskin .rd .card .card-title { display: block; padding: 0.55em 0.7em; font-size: 0.85em; }
 /* a video: add video to the photos (see VIDEOS in the core). A real video goes straight in: <p class="photos one video"><iframe src="..."></iframe></p> */
 #workskin .rd .photos iframe,
 #workskin .rd .photos video { display: block; width: 100%; height: auto; margin: 0; border: 0; background: #000000; }
@@ -11663,7 +11672,7 @@
 
 /* ---------- Reddit: The subreddit feed ---------- */
 /* a subreddit's page: <div class="mob rd rd-feed app"> with a header (the banner: back, search, share, menu), then the app-screen:
-   the rd-about (picture, r/sub, members and who's online, Join, a line about it), the rd-sort row, then a <div class="post"> for each post.
+   the rd-about (picture, r/sub, members and who's online, Join, a line about it), the sort row, then a <div class="post"> for each post.
    The banner is the same colour as the thread's bar (CHANGE THE BAR COLOUR HERE). Long words in a post are cut after four lines. */
 #workskin .rd-feed .header { align-items: flex-start; padding-bottom: 3.6em; }
 #workskin .rd-feed .header .ic.ic-back { margin-right: auto; }
@@ -11680,16 +11689,16 @@
 #workskin .rd .rd-btn { padding: 0.4em 1em; border-radius: 2em; background: #0a449b; color: #ffffff; font-size: 0.85em; font-weight: bold; }
 #workskin .rd .rd-btn.joined { border: 1px solid #576f76; background: none; color: #181c1f; }
 #workskin .rd .rd-about .rd-desc { margin: 0.7em 0 0 0; font-size: 0.85em; }
-/* the sort row: <p class="rd-sort"><span class="rd-word">Best</span><span class="ic ic-dropdown">&#8964;</span></p> */
-#workskin .rd .rd-sort { display: flex; align-items: center; margin: 0; padding: 0.5em 0.9em; border-top: 1px solid #e5ebee; color: #576f76; font-size: 0.85em; font-weight: bold; }
-#workskin .rd .rd-sort > br { display: none; }
-#workskin .rd .rd-sort .ic { width: 1em; height: 1em; margin-left: 0.25em; }
+/* the sort row: <p class="sort"><span class="word">Best</span><span class="ic ic-dropdown">&#8964;</span></p> */
+#workskin .rd .sort { display: flex; align-items: center; margin: 0; padding: 0.5em 0.9em; border-top: 1px solid #e5ebee; color: #576f76; font-size: 0.85em; font-weight: bold; }
+#workskin .rd .sort > br { display: none; }
+#workskin .rd .sort .ic { width: 1em; height: 1em; margin-left: 0.25em; }
 /* each post in the feed, with a line between them */
 #workskin .rd-feed .post { border-top: 1px solid #e5ebee; }
 #workskin .rd-feed .post .text { max-height: 5.6em; overflow: hidden; color: #333d42; font-size: 0.9em; line-height: 1.4; }
 #workskin .rd-feed .post .text p { margin: 0 0 0.3em 0; }
 #workskin .rd-feed .post .text + * { margin-top: 0.6em; }
-#workskin .rd-feed .post .title { font-size: 1.05em; }
+#workskin .rd-feed .post .rd-title { font-size: 1.05em; }
 /* each post's top line is one line: a small picture, the r/sub (or u/name) in bold, then the time and views in grey.
    <span class="avatar colour2">R</span><span class="who"><b>r/RimWorld</b> <span class="detail">6h &#183; 3.2k views</span></span>
    Leave out the picture and the bold name on a subreddit's own page: <span class="who"><span class="detail">u/name &#183; 6h</span></span>
@@ -11739,39 +11748,39 @@
 #workskin .rd .tog[open] .on { display: inline; }
 
 /* ---------- Reddit: Comments ---------- */
-/* each comment: <div class="rd-comment"> with a top (picture, name, time), the main words, and a bottom row (⋮, Reply, award, votes).
+/* each comment: <div class="comment"> with a top (picture, name, time), the main words, and a bottom row (⋮, Reply, award, votes).
    A reply goes inside the comment it answers, after its bottom row. Each level in gets a line down the left, and the lines are never capped.
-   OP or a moderator: <span class="rd-tag op">OP</span> or <span class="rd-tag mod">MOD</span> after the name. */
-#workskin .rd .rd-comments { padding: 0 0.9em; border-top: 0.55em solid #f2f4f5; }
-#workskin .rd .rd-comment { margin: 0; padding: 0.8em 0 0 0; }
-/* a comment on its own: <div class="mob rd"> straight around the rd-comment */
-#workskin .mob.rd > .rd-comment { padding: 0.8em 0.9em 0.6em 0.9em; }
-#workskin .rd .rd-comment .rd-comment { margin-left: 0.55em; padding-left: 0.9em; border-left: 2px solid #e5ebee; }
-#workskin .rd .rd-comment > .top { display: flex; align-items: center; margin: 0 0 0.45em 0; font-size: 0.8em; }
-#workskin .rd .rd-comment > .top .avatar { width: 28px; height: 28px; margin-right: 0.55em; font-size: 0.85em; }
-#workskin .rd .rd-comment > .top .who { font-weight: bold; color: #333d42; }
-#workskin .rd .rd-comment > .top .detail { margin-left: 0.4em; color: #576f76; }
-#workskin .rd .rd-tag { margin-left: 0.35em; font-size: 0.9em; font-weight: bold; }
-#workskin .rd .rd-tag.op { color: #0a449b; }
-#workskin .rd .rd-tag.mod { color: #01a816; }
-#workskin .rd .rd-comment > .main { margin: 0; }
-#workskin .rd .rd-comment > .main p { margin: 0 0 0.6em 0; }
+   OP or a moderator: <span class="tag op">OP</span> or <span class="tag mod">MOD</span> after the name. */
+#workskin .rd .comment-list { padding: 0 0.9em; border-top: 0.55em solid #f2f4f5; }
+#workskin .rd .comment { margin: 0; padding: 0.8em 0 0 0; }
+/* a comment on its own: <div class="mob rd"> straight around the comment */
+#workskin .mob.rd > .comment { padding: 0.8em 0.9em 0.6em 0.9em; }
+#workskin .rd .comment .comment { margin-left: 0.55em; padding-left: 0.9em; border-left: 2px solid #e5ebee; }
+#workskin .rd .comment > .top { display: flex; align-items: center; margin: 0 0 0.45em 0; font-size: 0.8em; }
+#workskin .rd .comment > .top .avatar { width: 28px; height: 28px; margin-right: 0.55em; font-size: 0.85em; }
+#workskin .rd .comment > .top .who { font-weight: bold; color: #333d42; }
+#workskin .rd .comment > .top .detail { margin-left: 0.4em; color: #576f76; }
+#workskin .rd .tag { margin-left: 0.35em; font-size: 0.9em; font-weight: bold; }
+#workskin .rd .tag.op { color: #0a449b; }
+#workskin .rd .tag.mod { color: #01a816; }
+#workskin .rd .comment > .main { margin: 0; }
+#workskin .rd .comment > .main p { margin: 0 0 0.6em 0; }
 /* the bottom row sits on the right: <div class="bottom"> with <p class="menu"> ⋮, <p class="reply"> Reply (its word shows at the first level only), <p class="award">, and <p class="votes"> up, number, down </div> */
-#workskin .rd .rd-comment > .bottom { display: flex; align-items: center; justify-content: flex-end; margin: 0.35em 0 0 0; color: #576f76; font-size: 0.82em; font-weight: bold; }
-#workskin .rd .rd-comment > .bottom > p { display: flex; align-items: center; margin: 0 0 0 1.4em; }
-#workskin .rd .rd-comment > .bottom > details { margin: 0 0 0 1.4em; }
-#workskin .rd .rd-comment > .bottom .ic { width: 1.25em; height: 1.25em; }
-#workskin .rd .rd-comment > .bottom .rd-word { margin-left: 0.3em; }
-#workskin .rd .rd-comment .rd-comment > .bottom .rd-word { display: none; }
-#workskin .rd .rd-comment > .bottom .votes .count { margin: 0 0.35em; color: #181c1f; }
-#workskin .rd .rd-comment > .bottom .votes.upvoted:not([open]) .count,
-#workskin .rd .rd-comment > .bottom .votes.tog[open]:not(.upvoted) .count { color: #d93900; }
-#workskin .rd .rd-comment > .bottom .votes.downvoted .count { color: #6a5cff; }
+#workskin .rd .comment > .bottom { display: flex; align-items: center; justify-content: flex-end; margin: 0.35em 0 0 0; color: #576f76; font-size: 0.82em; font-weight: bold; }
+#workskin .rd .comment > .bottom > p { display: flex; align-items: center; margin: 0 0 0 1.4em; }
+#workskin .rd .comment > .bottom > details { margin: 0 0 0 1.4em; }
+#workskin .rd .comment > .bottom .ic { width: 1.25em; height: 1.25em; }
+#workskin .rd .comment > .bottom .word { margin-left: 0.3em; }
+#workskin .rd .comment .comment > .bottom .word { display: none; }
+#workskin .rd .comment > .bottom .votes .count { margin: 0 0.35em; color: #181c1f; }
+#workskin .rd .comment > .bottom .votes.upvoted:not([open]) .count,
+#workskin .rd .comment > .bottom .votes.tog[open]:not(.upvoted) .count { color: #d93900; }
+#workskin .rd .comment > .bottom .votes.downvoted .count { color: #6a5cff; }
 /* a deleted or removed comment: add deleted. Write [deleted] as the name and the reason as the words, and it all goes grey */
-#workskin .rd .rd-comment.deleted > .top .who,
-#workskin .rd .rd-comment.deleted > .main { color: #8ba2ad; font-weight: normal; }
-#workskin .rd .rd-comment.deleted > .top .avatar { background-color: #c8d2d6; }
-#workskin .rd .rd-comment.deleted > .bottom { opacity: 0.45; }
+#workskin .rd .comment.deleted > .top .who,
+#workskin .rd .comment.deleted > .main { color: #8ba2ad; font-weight: normal; }
+#workskin .rd .comment.deleted > .top .avatar { background-color: #c8d2d6; }
+#workskin .rd .comment.deleted > .bottom { opacity: 0.45; }
 
 /* ---------- Reddit: Dark ---------- */
 #workskin .mob.rd.theme-dark { border-color: #2a3236; background: #0e1113; color: #f2f4f5; }
@@ -11780,8 +11789,8 @@
 #workskin .rd.theme-dark .rd-jump { border-color: #2a3236; background: #181c1f; }
 #workskin .rd.theme-dark .post .top .detail,
 #workskin .rd.theme-dark .top .menu,
-#workskin .rd.theme-dark .rd-comment > .top .detail,
-#workskin .rd.theme-dark .rd-comment > .bottom { color: #8ba2ad; }
+#workskin .rd.theme-dark .comment > .top .detail,
+#workskin .rd.theme-dark .comment > .bottom { color: #8ba2ad; }
 #workskin .rd.theme-dark .rd-flair { background: #2a3236; }
 #workskin .rd.theme-dark .stat,
 #workskin .rd.theme-dark .stat.votes .count { border-color: #2a3236; }
@@ -11792,24 +11801,24 @@
 #workskin .rd.theme-dark .stat.votes.tog[open]:not(.upvoted) .count,
 #workskin .rd.theme-dark .stat.votes.downvoted .count { border-right-color: rgba(255, 255, 255, 0.4); }
 #workskin .rd.theme-dark .fake-link, #workskin .rd.theme-dark a:not(.tl) { color: #8ab4f8; }
-#workskin .rd.theme-dark .rd-comments { border-top-color: #181c1f; }
-#workskin .rd.theme-dark .rd-comment .rd-comment { border-left-color: #2a3236; }
-#workskin .rd.theme-dark .rd-comment > .top .who { color: #dbe4e9; }
-#workskin .rd.theme-dark .rd-comment > .bottom .votes .count { color: #f2f4f5; }
-#workskin .rd.theme-dark .rd-comment > .bottom .votes.upvoted:not([open]) .count,
-#workskin .rd.theme-dark .rd-comment > .bottom .votes.tog[open]:not(.upvoted) .count { color: #ff4500; }
-#workskin .rd.theme-dark .rd-comment > .bottom .votes.downvoted .count { color: #8c80ff; }
-#workskin .rd.theme-dark .rd-tag.op { color: #8ab4f8; }
-#workskin .rd.theme-dark .rd-comment.deleted > .top .who,
-#workskin .rd.theme-dark .rd-comment.deleted > .main { color: #6b7f88; }
-#workskin .rd.theme-dark .rd-comment.deleted > .top .avatar { background-color: #3e4a50; }
+#workskin .rd.theme-dark .comment-list { border-top-color: #181c1f; }
+#workskin .rd.theme-dark .comment .comment { border-left-color: #2a3236; }
+#workskin .rd.theme-dark .comment > .top .who { color: #dbe4e9; }
+#workskin .rd.theme-dark .comment > .bottom .votes .count { color: #f2f4f5; }
+#workskin .rd.theme-dark .comment > .bottom .votes.upvoted:not([open]) .count,
+#workskin .rd.theme-dark .comment > .bottom .votes.tog[open]:not(.upvoted) .count { color: #ff4500; }
+#workskin .rd.theme-dark .comment > .bottom .votes.downvoted .count { color: #8c80ff; }
+#workskin .rd.theme-dark .tag.op { color: #8ab4f8; }
+#workskin .rd.theme-dark .comment.deleted > .top .who,
+#workskin .rd.theme-dark .comment.deleted > .main { color: #6b7f88; }
+#workskin .rd.theme-dark .comment.deleted > .top .avatar { background-color: #3e4a50; }
 
 #workskin .rd.theme-dark .photo .img-desc,
 #workskin .rd.theme-dark .link-img .img-desc,
 #workskin .rd.theme-dark .photos .photo,
-#workskin .rd.theme-dark .rd-card { background: #2a3236; color: #8ba2ad; }
+#workskin .rd.theme-dark .card { background: #2a3236; color: #8ba2ad; }
 #workskin .rd.theme-dark .photos .photo .img-desc,
-#workskin .rd.theme-dark .rd-card .photo .img-desc { background: none; }
+#workskin .rd.theme-dark .card .photo .img-desc { background: none; }
 #workskin .rd.theme-dark .link-card { border-color: #2a3236; }
 #workskin .rd.theme-dark .link-card .link-url,
 #workskin .rd.theme-dark .link-card .link-desc { color: #8ba2ad; }
@@ -11817,11 +11826,11 @@
 #workskin .rd.theme-dark .link-card .link-title a { color: inherit; }
 
 #workskin .rd.theme-dark .rd-about .detail,
-#workskin .rd.theme-dark .rd-sort { color: #8ba2ad; }
+#workskin .rd.theme-dark .sort { color: #8ba2ad; }
 #workskin .rd.theme-dark .rd-btn { background: #115bca; }
 #workskin .rd.theme-dark .rd-btn.joined { border-color: #8ba2ad; background: none; color: #f2f4f5; }
 #workskin .rd-feed.theme-dark .post,
-#workskin .rd.theme-dark .rd-sort { border-top-color: #2a3236; }
+#workskin .rd.theme-dark .sort { border-top-color: #2a3236; }
 #workskin .rd-feed.theme-dark .post .text { color: #dbe4e9; }
 
 /* ---------- Reddit: Icons ---------- */
@@ -11844,9 +11853,9 @@
 #workskin .rd .stat.votes.tog[open]:not(.upvoted) .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-white.png); }
 #workskin .rd .stat.votes.downvoted .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-white.png); }
 #workskin .rd .stat.votes.downvoted .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-filled-white.png); }
-#workskin .rd .rd-comment > .bottom .votes.upvoted:not([open]) .ic.ic-rd-up,
-#workskin .rd .rd-comment > .bottom .votes.tog[open]:not(.upvoted) .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-filled-orange.png); }
-#workskin .rd .rd-comment > .bottom .votes.downvoted .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-filled-purple.png); }
+#workskin .rd .comment > .bottom .votes.upvoted:not([open]) .ic.ic-rd-up,
+#workskin .rd .comment > .bottom .votes.tog[open]:not(.upvoted) .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-filled-orange.png); }
+#workskin .rd .comment > .bottom .votes.downvoted .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-filled-purple.png); }
 #workskin .rd .header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
 #workskin .rd .header .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-white.png); }
 #workskin .rd .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-black.png); }
@@ -11950,8 +11959,8 @@
 #workskin .gr .footer .msgbar { flex: 1 1 60%; padding: 0.65em 1em; border-radius: 2em; background: #1b1b1b; color: #8d8d8d; }
 #workskin .gr .footer .btns { display: flex; flex: 1 1 100%; justify-content: space-around; margin-top: 0.6em; }
 #workskin .gr .footer .ic { width: 1.3em; height: 1.3em; }
-/* a yellow Send at the end of the bar, once there are words in it: <span class="gr-send">Send</span> after the msgbar */
-#workskin .gr .footer .gr-send { margin-left: 0.8em; color: #ffcc00; font-weight: bold; }
+/* a yellow Send at the end of the bar, once there are words in it: <span class="send">Send</span> after the msgbar */
+#workskin .gr .footer .send { margin-left: 0.8em; color: #ffcc00; font-weight: bold; }
 
 /* ---------- Grindr: A profile ---------- */
 /* <div class="mob gr gr-profile">: the top bar sits over the photo (X, then any buttons, or a yellow For You tag), then the gr-photo,
