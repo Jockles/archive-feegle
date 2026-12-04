@@ -11050,6 +11050,10 @@
 #workskin .fb .photos.three .photo:first-of-type img { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
 #workskin .fb .photos.three .photo:nth-of-type(2) { margin: 0 0.5% 0 0; }
 #workskin .fb .photos.three .photo:nth-of-type(3) { margin-right: 0; }
+/* three, the 2012 way: add tall for one tall photo on the left and two stacked on the right. <p class="photos three tall"> */
+#workskin .fb .photos.three.tall .photo:first-of-type { width: 49.75%; margin: 0 0.5% 0 0; padding-top: 100%; }
+#workskin .fb .photos.three.tall .photo:first-of-type img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
+#workskin .fb .photos.three.tall .photo:nth-of-type(2) { margin: 0 0 0.5% 0; }
 /* a coloured background post: big words on a colour, in place of the photo. <p class="fb-bg purple-pink">the words</p>
    Colours: red, purple, blue, black, yellow, pink. Gradients: purple-pink, orange-red, blue-teal. */
 #workskin .fb .fb-bg { display: flex; align-items: center; justify-content: center; min-height: 12.5em; margin: 0; padding: 1em 0.9em; background-color: #7b3fe4; color: #ffffff; font-size: 1.55em; font-weight: bold; line-height: 1.25; text-align: center; }
@@ -11343,6 +11347,9 @@
 #workskin .fb .photos.three .photo:first-of-type img { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
 #workskin .fb .photos.three .photo:nth-of-type(2) { margin: 0 0.5% 0 0; }
 #workskin .fb .photos.three .photo:nth-of-type(3) { margin-right: 0; }
+#workskin .fb .photos.three.tall .photo:first-of-type { width: 49.75%; margin: 0 0.5% 0 0; padding-top: 100%; }
+#workskin .fb .photos.three.tall .photo:first-of-type img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
+#workskin .fb .photos.three.tall .photo:nth-of-type(2) { margin: 0 0 0.5% 0; }
 #workskin .fb .fb-bg { display: flex; align-items: center; justify-content: center; min-height: 12.5em; margin: 0; padding: 1em 0.9em; background-color: #7b3fe4; color: #ffffff; font-size: 1.55em; font-weight: bold; line-height: 1.25; text-align: center; }
 #workskin .fb .fb-bg.red { background-color: #e9384f; }
 #workskin .fb .fb-bg.purple { background-color: #7b3fe4; }
