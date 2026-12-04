@@ -473,7 +473,7 @@
     L = L.concat(ind(body, 2));
     L.push("  </div>");
     if (b.bar === "empty") L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span><span class="msgbar">iMessage<span class="hide"> </span><span class="mic ic ic-mic">&#127908;</span></span></p>');
-    if (b.bar === "typed") L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span><span class="msgbar typed">' + fmt(b.barText) + (b.cursor ? CURSOR : "") + '<span class="hide"> </span><span class="imsg-send ic ic-imsg-send">&#8593;</span></span></p>');
+    if (b.bar === "typed") L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span><span class="msgbar typed">' + fmt(b.barText) + (b.cursor ? CURSOR : "") + '<span class="hide"> </span><span class="send ic ic-imsg-send">&#8593;</span></span></p>');
     L.push("</div>");
     return L.join("\n");
   }
@@ -1084,9 +1084,9 @@
   // a comment line: "name: what they said", with the name from the cast if it's someone in it
   function igComment(line) {
     var sp = line.match(/^([^:]{1,40}):\s*(.*)$/);
-    if (!sp) return '<p class="ig-comment">' + igCaption(line) + "</p>";
+    if (!sp) return '<p class="comment">' + igCaption(line) + "</p>";
     var c = findChar(sp[1]);
-    return '<p class="ig-comment"><b>' + (c ? igNameHTML(c, null) : esc(sp[1].trim())) + "</b> " + igCaption(sp[2]) + "</p>";
+    return '<p class="comment"><b>' + (c ? igNameHTML(c, null) : esc(sp[1].trim())) + "</b> " + igCaption(sp[2]) + "</p>";
   }
   function igPhoto(ph, cls, tag) {
     var u = picUrl(ph.url);
@@ -1459,20 +1459,20 @@
   function fbCommentHTML(cm) {
     var c = char(cm.from); if (!c) return [];
     var av = circle("avatar", c, null);
-    var L = ['<div class="fb-comment">', "  <p" + av.slice(5, -7) + "</p>", // the picture is a p, so AO3 keeps it where it is
-      '  <p class="main"><span class="who">' + fbName(c) + (cm.author ? '<span class="fb-badge">Author</span>' : "") + "</span>" + fbText(t(cm.text)).replace(/\s*\n\s*/g, "<br>") +
+    var L = ['<div class="comment">', "  <p" + av.slice(5, -7) + "</p>", // the picture is a p, so AO3 keeps it where it is
+      '  <p class="main"><span class="who">' + fbName(c) + (cm.author ? '<span class="tag">Author</span>' : "") + "</span>" + fbText(t(cm.text)).replace(/\s*\n\s*/g, "<br>") +
         (t(cm.reacts) ? '<span class="reacts">' + symbols(esc(t(cm.reacts))) + "</span>" : "") + "</p>", // the reactions sit at the end of the words
       '  <p class="bottom">' + (t(cm.time) ? "<span>" + esc(t(cm.time)) + "</span>" : "") + "<span>Like</span><span>Reply</span></p>"];
     (cm.replies || []).forEach(function (r) { fbCommentHTML(r).forEach(function (l) { L.push("  " + l); }); });
     L.push("</div>");
-    if (t(cm.more)) L.push('<p class="fb-more">' + esc(t(cm.more)) + "</p>");
+    if (t(cm.more)) L.push('<p class="more">' + esc(t(cm.more)) + "</p>");
     return L;
   }
   // the numbers under the post: the reaction emoji, then the numbers (each with its hidden word for readers with the style off)
   function fbCounts(m) {
     var items = [];
     // the number of reactions carries its word (only some looks show it), then comments and shares
-    if (t(m.fbN)) items.push('<span class="fb-total"> ' + esc(t(m.fbN)) + '<span class="fb-word"> ' + plural(m.fbN, "Like", "Likes") + "</span></span>");
+    if (t(m.fbN)) items.push('<span class="fb-total"> ' + esc(t(m.fbN)) + '<span class="word"> ' + plural(m.fbN, "Like", "Likes") + "</span></span>");
     if (t(m.fbC)) items.push("<span>" + esc(t(m.fbC)) + " " + plural(m.fbC, "comment", "comments") + "</span>");
     if (t(m.fbS)) items.push("<span>" + esc(t(m.fbS)) + " " + plural(m.fbS, "share", "shares") + "</span>");
     if (!t(m.fbReacts) && !t(m.fbNames) && !items.length) return "";
@@ -1488,7 +1488,7 @@
     if (typeof Intl !== "undefined" && Intl.Segmenter) return Array.from(new Intl.Segmenter().segment(s), function (x) { return x.segment; });
     return Array.from(s);
   }
-  function fbStat(cls, icon, ic, word, n) { return '<p class="stat ' + cls + '"><span class="ic ic-' + ic + '">' + symbols(icon) + '</span><span class="fb-word"> ' + word + '</span><span class="count">' + (t(n) ? " " + esc(t(n)) : "") + "</span></p>"; }
+  function fbStat(cls, icon, ic, word, n) { return '<p class="stat ' + cls + '"><span class="ic ic-' + ic + '">' + symbols(icon) + '</span><span class="word"> ' + word + '</span><span class="count">' + (t(n) ? " " + esc(t(n)) : "") + "</span></p>"; }
   // the number after a click on Like: one more, or one less if it starts liked (a number like 1.2K stays the same unless typed)
   function fbLikeOn(m) {
     if (t(m.fbOn)) return t(m.fbOn);
@@ -1498,7 +1498,7 @@
   }
   // Like is a details box: a click turns it blue (or grey again, if it starts liked) and changes the number
   function fbLike(m) {
-    return '<details class="stat likes' + (m.liked ? " liked" : "") + ' tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="fb-word"> Like</span><span class="count">' +
+    return '<details class="stat likes' + (m.liked ? " liked" : "") + ' tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count">' +
       (t(m.fbN) ? ' <span class="off">' + esc(t(m.fbN)) + '</span><span class="on">' + esc(fbLikeOn(m)) + "</span>" : "") + "</span></summary></details>";
   }
   // a real video: the embed code's iframe (with a title), or a video tag for a video file (a title only if one is typed)
@@ -1557,11 +1557,11 @@
     }
     // a carousel: one card per photo, side by side to scroll through, each with an optional title under it
     if (m.fbCarousel && phs.length) {
-      L.push('<div class="fb-carousel">');
+      L.push('<div class="carousel">');
       phs.forEach(function (ph) {
         var u = picUrl(ph.url);
-        L.push('  <p class="fb-card"><span class="photo">' + (u ? "<img" + (ph.land ? ' class="landscape"' : "") + ' src="' + esc(u) + '" alt="' + esc(t(ph.alt)) + '">' : '<span class="img-desc">[' + esc(t(ph.desc) || "A photo") + "]</span>") + "</span>" +
-          (t(ph.title) ? '<span class="fb-card-title">' + esc(t(ph.title)) + "</span>" : "") + "</p>");
+        L.push('  <p class="card"><span class="photo">' + (u ? "<img" + (ph.land ? ' class="landscape"' : "") + ' src="' + esc(u) + '" alt="' + esc(t(ph.alt)) + '">' : '<span class="img-desc">[' + esc(t(ph.desc) || "A photo") + "]</span>") + "</span>" +
+          (t(ph.title) ? '<span class="card-title">' + esc(t(ph.title)) + "</span>" : "") + "</p>");
       });
       L.push("</div>");
       phs = [];
@@ -1574,7 +1574,7 @@
     if (phs.length > 1) {
       L.push('<p class="photos ' + ["", "", "two", "three", "four"][phs.length] + (phs.length === 3 && m.fbTall ? " tall" : "") + '">');
       phs.forEach(function (ph, k) {
-        var u = picUrl(ph.url), more = k === phs.length - 1 && t(m.fbMore) ? '<span class="fb-more">' + esc(t(m.fbMore)) + "</span>" : "";
+        var u = picUrl(ph.url), more = k === phs.length - 1 && t(m.fbMore) ? '<span class="more">' + esc(t(m.fbMore)) + "</span>" : "";
         L.push('  <span class="photo">' + (u ? "<img" + (ph.land ? ' class="landscape"' : "") + ' src="' + esc(u) + '" alt="' + esc(t(ph.alt)) + '">' : '<span class="img-desc">[' + esc(t(ph.desc) || "A photo") + "]</span>") + more + "</span>");
       });
       L.push("</p>");
@@ -1586,7 +1586,7 @@
     L.push("</div>");
     var cms = [];
     (m.cms || []).forEach(function (cm) { cms = cms.concat(fbCommentHTML(cm)); });
-    if (m.sortOn || cms.length) L = L.concat(['<div class="fb-comments">'], m.sortOn ? ['<p class="fb-sort">' + esc(t(m.sortText) || "Most relevant") + " &#8964;</p>"] : [], cms, ["</div>"]);
+    if (m.sortOn || cms.length) L = L.concat(['<div class="comment-list">'], m.sortOn ? ['<p class="sort">' + esc(t(m.sortText) || "Most relevant") + " &#8964;</p>"] : [], cms, ["</div>"]);
     if (m.msgbar) L.push('<p class="footer"><span class="msgbar">' + symbols(esc(t(m.msgbarText) || "Write a comment…")) + "</span></p>");
     // a post in the feed takes its theme from the feed
     return ['<div class="mob fb post' + (b.type === "fbfeed" ? "" : fbLookCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "")) + '">'].concat(L, ["</div>"]);
@@ -1728,13 +1728,13 @@
       else if (m.vidMode === "still" && phs[0]) L.push(vcls + '<span class="photo">' + rdPic(Object.assign({}, phs[0], { land: false })) + "</span></p>");
       if (t(m.vDesc)) L.push('<p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>");
     } else if (m.fbCarousel && phs.length) {
-      L.push('<div class="rd-carousel">');
-      phs.forEach(function (ph) { L.push('  <p class="rd-card"><span class="photo">' + rdPic(ph) + "</span>" + (t(ph.title) ? '<span class="rd-card-title">' + esc(t(ph.title)) + "</span>" : "") + "</p>"); });
+      L.push('<div class="carousel">');
+      phs.forEach(function (ph) { L.push('  <p class="card"><span class="photo">' + rdPic(ph) + "</span>" + (t(ph.title) ? '<span class="card-title">' + esc(t(ph.title)) + "</span>" : "") + "</p>"); });
       L.push("</div>");
     } else if (phs.length === 1) L.push('<p class="photos one"><span class="photo">' + rdPic(phs[0]) + "</span></p>");
     else if (phs.length > 1) {
       L.push('<p class="photos ' + ["", "", "two", "three", "four"][phs.length] + (phs.length === 3 && m.fbTall ? " tall" : "") + '">');
-      phs.forEach(function (ph, k) { L.push('  <span class="photo">' + rdPic(ph) + (k === phs.length - 1 && t(m.fbMore) ? '<span class="rd-more">' + esc(t(m.fbMore)) + "</span>" : "") + "</span>"); });
+      phs.forEach(function (ph, k) { L.push('  <span class="photo">' + rdPic(ph) + (k === phs.length - 1 && t(m.fbMore) ? '<span class="more">' + esc(t(m.fbMore)) + "</span>" : "") + "</span>"); });
       L.push("</p>");
     }
     if (m.fbLink) {
@@ -1765,7 +1765,7 @@
     } else if (where === "feed") top = ['<span class="who"><span class="detail">' + when + "</span></span>", RD_MENU];
     else if (!m.rdNoTop) top = [rdSubAv(b.rdSubCol, b.rdSubIni, b.rdSub), '<span class="who"><b>r/' + esc(t(b.rdSub)) + '</b><span class="detail">' + when + "</span></span>", RD_MENU];
     if (top.length) L = L.concat(['  <p class="top">'], ind(top, 2), ["  </p>"]);
-    if (t(m.rdTitle)) L.push('  <p class="title">' + esc(t(m.rdTitle)) + "</p>");
+    if (t(m.rdTitle)) L.push('  <p class="rd-title">' + esc(t(m.rdTitle)) + "</p>");
     if (t(m.rdFlair)) L.push('  <p class="rd-flair">' + esc(t(m.rdFlair)) + "</p>");
     if (t(m.text)) L = L.concat(['  <div class="text">'], t(m.text).split(/\n\s*\n/).map(function (p) { return "    <p>" + rdText(p) + "</p>"; }), ["  </div>"]);
     L = L.concat(ind(rdMedia(m), 1));
@@ -1781,11 +1781,11 @@
   function rdCommentHTML(cm) {
     var c = char(cm.from); if (!c && !cm.deleted) return [];
     var av = cm.deleted ? '<span class="avatar">?</span>' : circle("avatar", c, null), who = cm.deleted ? "[deleted]" : rdNameHTML(c);
-    var tag = !cm.deleted && cm.rdTag ? '<span class="rd-tag ' + cm.rdTag + '">' + cm.rdTag.toUpperCase() + "</span>" : "";
-    var L = ['<div class="rd-comment' + (cm.deleted ? " deleted" : "") + '">',
+    var tag = !cm.deleted && cm.rdTag ? '<span class="tag ' + cm.rdTag + '">' + cm.rdTag.toUpperCase() + "</span>" : "";
+    var L = ['<div class="comment' + (cm.deleted ? " deleted" : "") + '">',
       '  <p class="top">' + av + '<span class="who">' + who + "</span>" + tag + (t(cm.time) ? '<span class="hide"> &#183; </span><span class="detail">' + esc(t(cm.time)) + "</span>" : "") + "</p>",
       '  <div class="main">' + t(cm.text).split(/\n\s*\n/).map(function (p) { return "<p>" + rdText(p) + "</p>"; }).join("") + "</div>",
-      '  <div class="bottom">', '    <p class="menu"><span class="ic ic-menu">&#8942;</span></p>', '    <p class="reply"><span class="ic ic-reply">&#8617;</span><span class="rd-word">Reply</span></p>'];
+      '  <div class="bottom">', '    <p class="menu"><span class="ic ic-menu">&#8942;</span></p>', '    <p class="reply"><span class="ic ic-reply">&#8617;</span><span class="word">Reply</span></p>'];
     if (!cm.noAward) L.push('    <p class="award"><span class="ic ic-rd-award">&#127941;</span></p>');
     L.push("    " + rdVotes("votes", cm.rdN, cm.rdClick, cm.rdVoted, cm.rdOn), "  </div>");
     (cm.replies || []).forEach(function (r) { L = L.concat(ind(rdCommentHTML(r), 1)); });
@@ -1807,7 +1807,7 @@
       if (m) {
         L = L.concat(ind(rdPostHTML(b, m, "thread"), 2));
         (m.cms || []).forEach(function (cm) { cms = cms.concat(rdCommentHTML(cm)); });
-        if (cms.length) L = L.concat(['    <div class="rd-comments">'], ind(cms, 3), ["    </div>"]);
+        if (cms.length) L = L.concat(['    <div class="comment-list">'], ind(cms, 3), ["    </div>"]);
       }
       L.push("  </div>");
       if (b.rdJump !== false) L.push('  <p class="rd-jump"><span class="ic ic-dropdown">&#8964;</span></p>');
@@ -1826,7 +1826,7 @@
       if (t(b.rdDesc)) L.push('      <p class="rd-desc">' + esc(t(b.rdDesc)) + "</p>");
       L.push("    </div>");
     }
-    if (t(b.rdSort)) L.push('    <p class="rd-sort"><span class="rd-word">' + esc(t(b.rdSort)) + '</span><span class="ic ic-dropdown">&#8964;</span></p>');
+    if (t(b.rdSort)) L.push('    <p class="sort"><span class="word">' + esc(t(b.rdSort)) + '</span><span class="ic ic-dropdown">&#8964;</span></p>');
     b.msgs.forEach(function (m) { L = L.concat(ind(rdPostHTML(b, m, "feed"), 2)); });
     return allEnt(L.concat(["  </div>", "</div>"]).join("\n"));
   }
@@ -1979,7 +1979,7 @@
       if (t(m.time)) body.push('<p class="time ' + side + '">' + grEsc(t(m.time)) + (!out && m.grLike ? ' <span class="gr-like">Double tap to like</span>' : "") + "</p>");
     });
     L = L.concat(ind(body, 2), ["  </div>"]);
-    if (b.bar === "empty" || b.bar === "typed") L.push('  <p class="footer">', '    <span class="msgbar">' + (b.bar === "typed" ? allEnt(mailFmt(t(b.barText))) + '</span><span class="gr-send">Send</span>' : "Say something...</span>"),
+    if (b.bar === "empty" || b.bar === "typed") L.push('  <p class="footer">', '    <span class="msgbar">' + (b.bar === "typed" ? allEnt(mailFmt(t(b.barText))) + '</span><span class="send">Send</span>' : "Say something...</span>"),
       '    <span class="btns"><span class="ic ic-camera">&#128247;</span><span class="ic ic-gr-album">&#128444;</span><span class="ic ic-gr-arrow">&#10148;</span></span>', "  </p>");
     return L.concat(["</div>"]).join("\n");
   }
@@ -4797,7 +4797,7 @@
     b.bar = "none";
     if (is(ks[2], "p.footer")) {
       var f = ks[2].querySelector(":scope > .msgbar"); if (!f) no();
-      if (ks[2].querySelector(":scope > .gr-send")) { b.bar = "typed"; b.barText = fbTextBack(inl(f)); } else b.bar = "empty";
+      if (ks[2].querySelector(":scope > .send")) { b.bar = "typed"; b.barText = fbTextBack(inl(f)); } else b.bar = "empty";
     }
     if (ks.length > (is(ks[2], "p.footer") ? 3 : 2)) no();
     var me = null, last = null;
@@ -4968,7 +4968,7 @@
         }
       } else { var w2 = tk.shift(), d2 = w2 && w2.querySelector(":scope > span.detail"); if (!d2) no(); rdWhenBack(d2, m); }
     }
-    if (is(ks[0], "p.title")) m.rdTitle = ks.shift().textContent;
+    if (is(ks[0], "p.rd-title")) m.rdTitle = ks.shift().textContent;
     if (is(ks[0], "p.rd-flair")) m.rdFlair = ks.shift().textContent;
     if (is(ks[0], "div.text")) m.text = kids(ks.shift()).map(function (p) { return is(p, "p") ? fbTextBack(inl(p)) : no(); }).join("\n\n");
     if (is(ks[0], "p.photos.video")) {
@@ -4977,12 +4977,12 @@
       if (is(vk, "span.photo")) { m.vidMode = "still"; m.photos.push(rdPicBack(kids(vk)[0])); }
       else { dcVideoBack(vp, m, "dcVideoSrc", "dcVideoTitle"); m.vidMode = "real"; }
       if (is(ks[0], "p.video-desc")) m.vDesc = ks.shift().textContent.replace(/^\[|\]$/g, "");
-    } else if (is(ks[0], "div.rd-carousel")) {
+    } else if (is(ks[0], "div.carousel")) {
       m.fbCarousel = true;
       kids(ks.shift()).forEach(function (cd) { var ck = kids(cd), ph = rdPicBack(kids(ck[0])[0]); ph.title = ck[1] ? ck[1].textContent : ""; m.photos.push(ph); });
     } else if (is(ks[0], "p.photos")) {
       var pc = ks.shift(); m.fbTall = pc.classList.contains("tall");
-      kids(pc).forEach(function (sp) { var sk = kids(sp); if (is(sk[1], "span.rd-more")) m.fbMore = sk.pop().textContent; m.photos.push(rdPicBack(sk[0])); });
+      kids(pc).forEach(function (sp) { var sk = kids(sp); if (is(sk[1], "span.more")) m.fbMore = sk.pop().textContent; m.photos.push(rdPicBack(sk[0])); });
     }
     if (is(ks[0], "div.link-card")) {
       var lk = kids(ks.shift()); m.fbLink = true; m.fbLVid = "";
@@ -5017,13 +5017,13 @@
       if (!sl) looks(c, av); else learn(c, "rd", "handle", words(who));
       cm.from = c.id;
     }
-    var tg = el.querySelector(":scope > p.top > span.rd-tag"); if (tg) cm.rdTag = tg.classList.contains("mod") ? "mod" : "op";
+    var tg = el.querySelector(":scope > p.top > span.tag"); if (tg) cm.rdTag = tg.classList.contains("mod") ? "mod" : "op";
     var dt = el.querySelector(":scope > p.top > span.detail"); cm.time = dt ? dt.textContent : "";
     cm.text = kids(ks[1]).map(function (p) { return fbTextBack(inl(p)); }).join("\n\n");
     var bk = kids(ks[2]);
     cm.noAward = !bk.some(function (x) { return is(x, "p.award"); });
     rdVotesBack(bk[bk.length - 1], cm);
-    ks.slice(3).forEach(function (k) { if (is(k, "div.rd-comment")) cm.replies.push(rdCommentBack(k)); else no(); });
+    ks.slice(3).forEach(function (k) { if (is(k, "div.comment")) cm.replies.push(rdCommentBack(k)); else no(); });
     return cm;
   }
   READERS.rd = function (els) {
@@ -5042,7 +5042,7 @@
         b.rdBtn = at[2] ? (at[2].classList.contains("joined") ? "joined" : "join") : "";
         var ds = ab.querySelector(".rd-desc"); b.rdDesc = ds ? ds.textContent : "";
       }
-      var so = sc.querySelector(":scope > p.rd-sort .rd-word"); b.rdSort = so ? so.textContent : "";
+      var so = sc.querySelector(":scope > p.sort .word"); b.rdSort = so ? so.textContent : "";
       kids(sc).forEach(function (p) { if (is(p, "div.post")) b.msgs.push(rdPostBack(p, b, "feed")); });
       return b;
     }
@@ -5057,7 +5057,7 @@
       var sk = kids(sc), post = sk[0]; if (!is(post, "div.post")) no();
       var keepSub = b.rdSub; b.rdSub = ""; var pm = rdPostBack(post, b, "thread");
       if (b.rdSub && b.rdSub !== keepSub) no(); b.rdSub = keepSub;
-      if (is(sk[1], "div.rd-comments")) kids(sk[1]).forEach(function (c) { pm.cms.push(rdCommentBack(c)); });
+      if (is(sk[1], "div.comment-list")) kids(sk[1]).forEach(function (c) { pm.cms.push(rdCommentBack(c)); });
       b.msgs.push(pm);
       b.rdJump = !!el.querySelector(":scope > p.rd-jump"); b.rdJoin = !!el.querySelector(":scope > p.footer");
       return b;
@@ -5069,7 +5069,7 @@
       if (b.theme !== keep.theme || b.scroll !== keep.scroll) no();
       var k = kids(e); if (k.length !== 1) no();
       if (e.classList.contains("post")) { if (!is(k[0], "div.post")) no(); b.msgs.push(rdPostBack(k[0], b, "one")); }
-      else if (is(k[0], "div.rd-comment")) { var cm = newMsg("", "", ""); cm.rdCm = "1"; cm.cms = [rdCommentBack(k[0])]; cm.from = cm.cms[0].from; b.msgs.push(cm); }
+      else if (is(k[0], "div.comment")) { var cm = newMsg("", "", ""); cm.rdCm = "1"; cm.cms = [rdCommentBack(k[0])]; cm.from = cm.cms[0].from; b.msgs.push(cm); }
       else no();
     });
     return b;
@@ -6397,7 +6397,7 @@
     }
     if (is(ks[0], "p.ig-view-all")) { m.viewAll = true; ks.shift(); }
     var lines = [];
-    while (is(ks[0], "p.ig-comment")) {
+    while (is(ks[0], "p.comment")) {
       var cm = inl(ks.shift()), who = is(cm[0], "b") ? cm.shift() : null;
       if (who) { var wc = who.querySelector("[class*=pfp-]") ? igPerson(who) : null; lines.push((wc ? nameOf(wc) : words(who)) + ": " + textBack(cm)); }
       else lines.push(textBack(cm));
@@ -6722,7 +6722,7 @@
     if (ks.length < 3 || !is(ks[1], "p.main") || !is(ks[2], "p.bottom")) no();
     main = inl(ks[1]); if (!is(main[0], "span.who")) no();
     var who = main.shift(), wk = inl(who);
-    if (is(wk[wk.length - 1], "span.fb-badge")) { if (wk.pop().textContent !== "Author") no(); cm.author = true; }
+    if (is(wk[wk.length - 1], "span.tag")) { if (wk.pop().textContent !== "Author") no(); cm.author = true; }
     var nameBox = document.createElement("span"); wk.forEach(function (n) { nameBox.appendChild(n.cloneNode(true)); });
     if (!is(ks[0], "p.avatar")) no();
     var avs = document.createElement("span"); Array.prototype.forEach.call(ks[0].attributes, function (a) { avs.setAttribute(a.name, a.value); }); avs.innerHTML = ks[0].innerHTML;
@@ -6733,8 +6733,8 @@
     if (bt.length === 3) cm.time = bt.shift().textContent;
     if (bt.length !== 2 || bt[0].textContent !== "Like" || bt[1].textContent !== "Reply") no();
     ks.slice(3).forEach(function (k) {
-      if (is(k, "div.fb-comment")) cm.replies.push(fbCommentBack(k));
-      else if (is(k, "p.fb-more") && cm.replies.length) cm.replies[cm.replies.length - 1].more = k.textContent;
+      if (is(k, "div.comment")) cm.replies.push(fbCommentBack(k));
+      else if (is(k, "p.more") && cm.replies.length) cm.replies[cm.replies.length - 1].more = k.textContent;
       else no();
     });
     return cm;
@@ -6774,13 +6774,13 @@
       } else { dcVideoBack(vp, m, "dcVideoSrc", "dcVideoTitle"); m.vidMode = "real"; }
       if (is(ks[0], "p.video-desc")) m.vDesc = ks.shift().textContent.replace(/^\[|\]$/g, "");
     }
-    else if (is(ks[0], "div.fb-carousel")) {
+    else if (is(ks[0], "div.carousel")) {
       var car = ks.shift(); if (car.classList.length !== 1) no();
       m.fbCarousel = true;
       kids(car).forEach(function (cd) {
-        if (!is(cd, "p.fb-card") || cd.classList.length !== 1) no();
+        if (!is(cd, "p.card") || cd.classList.length !== 1) no();
         var ck = kids(cd), sp = ck[0], tl = ck[1];
-        if (!is(sp, "span.photo") || sp.classList.length !== 1 || ck.length > 2 || (tl && !is(tl, "span.fb-card-title"))) no();
+        if (!is(sp, "span.photo") || sp.classList.length !== 1 || ck.length > 2 || (tl && !is(tl, "span.card-title"))) no();
         var x = kids(sp)[0]; if (kids(sp).length !== 1) no();
         var ph = { url: "", alt: "", desc: "", land: false, title: tl ? tl.textContent : "" };
         if (is(x, "img")) { var xc = x.className; if (xc && xc !== "landscape") no(); ph.url = x.getAttribute("src") || ""; ph.alt = x.getAttribute("alt") || ""; ph.land = xc === "landscape"; }
@@ -6797,7 +6797,7 @@
       pk.forEach(function (sp, k) {
         if (!is(sp, "span.photo") || sp.classList.length !== 1) no();
         var sk = kids(sp), x = sk[0];
-        if (k === n - 1 && sk.length === 2 && is(sk[1], "span.fb-more")) m.fbMore = sk.pop().textContent;
+        if (k === n - 1 && sk.length === 2 && is(sk[1], "span.more")) m.fbMore = sk.pop().textContent;
         if (sk.length !== 1) no();
         if (is(x, "img")) { var lc = x.className; if (lc && lc !== "landscape") no(); m.photos.push({ url: x.getAttribute("src") || "", alt: x.getAttribute("alt") || "", desc: "", land: lc === "landscape" }); }
         else if (is(x, "span.img-desc")) m.photos.push({ url: "", alt: "", desc: x.textContent.replace(/^\[|\]$/g, ""), land: false });
@@ -6816,7 +6816,7 @@
         if (is(n, "span.reacts")) { if (kids(n).some(function (x) { return !is(x, "span") || x.attributes.length; })) no(); m.fbReacts = n.textContent; }
         else if (is(n, "span.hide")) return;
         else if (is(n, "span.fb-names")) m.fbNames = n.textContent;
-        else if (is(n, "span.fb-total")) { var tw = n.querySelector(".fb-word"); m.fbN = (tw ? n.textContent.slice(0, -tw.textContent.length) : n.textContent).trim(); }
+        else if (is(n, "span.fb-total")) { var tw = n.querySelector(".word"); m.fbN = (tw ? n.textContent.slice(0, -tw.textContent.length) : n.textContent).trim(); }
         else if (is(n, "span")) {
           var x = n.textContent.trim(), r;
           if ((r = x.match(/^(.*) comments?$/))) m.fbC = r[1];
@@ -6839,12 +6839,12 @@
       if (!is(st[k + 1], "p.stat." + x[1])) no();
       var cnt = st[k + 1].querySelector(".count"); if (cnt && !t(m[x[0]])) m[x[0]] = cnt.textContent.trim();
     });
-    if (is(ks[0], "div.fb-comments")) {
+    if (is(ks[0], "div.comment-list")) {
       var ck = kids(ks.shift());
-      if (is(ck[0], "p.fb-sort")) { m.sortOn = true; m.sortText = ck.shift().textContent.replace(/\s*⌄$/, ""); }
+      if (is(ck[0], "p.sort")) { m.sortOn = true; m.sortText = ck.shift().textContent.replace(/\s*⌄$/, ""); }
       ck.forEach(function (k) {
-        if (is(k, "div.fb-comment")) m.cms.push(fbCommentBack(k));
-        else if (is(k, "p.fb-more") && m.cms.length) m.cms[m.cms.length - 1].more = k.textContent;
+        if (is(k, "div.comment")) m.cms.push(fbCommentBack(k));
+        else if (is(k, "p.more") && m.cms.length) m.cms[m.cms.length - 1].more = k.textContent;
         else no();
       });
     }
@@ -6899,7 +6899,7 @@
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
   // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
-  var SPLIT_SAFE = ["+p.call-bar", "-gr:div.gr-photo > p.photos.one", "-gr:div.gr-photo > p.photos.one.portrait", "-gr:p.mob-header > span.avatar", "-gr:p.mob-header > span.back", "-gr:div.msg.out.gallery > p.photos.one", "-gr:div.msg.out.gallery.gr-map > p.photos.one", "-gr:div.msg.out.tail.gallery > p.photos.one", "-gr:div.msg.out.tail.gallery.gr-map > p.photos.one", "-gr:div.msg.in.gallery > p.photos.one", "-gr:div.msg.in.gallery.gr-map > p.photos.one", "-gr:div.msg.in.tail.gallery > p.photos.one", "-gr:div.msg.in.tail.gallery.gr-map > p.photos.one", "~gr:span.gr-send", "-rd:div.stats > details.stat.votes.tog", "-rd:div.bottom > details.votes.tog", "-rd:div.stats > details.stat.votes.upvoted.tog", "-rd:div.bottom > details.votes.upvoted.tog", "-rd:div.stats > details.stat.votes.downvoted.tog", "-rd:div.bottom > details.votes.downvoted.tog", "-rd:div.rd-comment > p.top", "-rd:div.rd-comment > div.main", "-rd:div.rd-comment.deleted > p.top", "-rd:div.rd-comment.deleted > div.main", "-rd:div.mob.rd.app > p.footer", "-rd:div.mob.rd.app.no-scroll > p.footer", "-rd:div.post > p.photos.one", "-rd:div.post > p.photos.one.video", "-rd:div.post > p.photos.one.video.portrait", "-rd:div.link-card > p.link-img", "-rd:div.link-card > p.link-img.video", "-rd:p.photos.two > span.photo", "-rd:p.photos.three > span.photo", "-rd:p.photos.three.tall > span.photo", "-rd:p.photos.four > span.photo", "rd:p.header", "rd:p.top", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "-fb:div.stats > details.stat.tog", "-fb:div.stats > details.stat.liked.tog", "-fb:div.link-card > p.link-img", "-fb:div.link-card > p.link-img.video", "-fb:div.mob.fb.post > p.photos.one.video", "-fb:div.mob.fb.post > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide > p.photos.one.video", "-fb:div.mob.fb.post.wide > p.photos.one.video.portrait", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video.portrait", "-fb:p.photos.two > span.photo", "-fb:p.photos.three > span.photo", "-fb:p.photos.three.tall > span.photo", "-fb:p.photos.four > span.photo", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.three.tall", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["+p.call-bar", "-gr:div.gr-photo > p.photos.one", "-gr:div.gr-photo > p.photos.one.portrait", "-gr:p.mob-header > span.avatar", "-gr:p.mob-header > span.back", "-gr:div.msg.out.gallery > p.photos.one", "-gr:div.msg.out.gallery.gr-map > p.photos.one", "-gr:div.msg.out.tail.gallery > p.photos.one", "-gr:div.msg.out.tail.gallery.gr-map > p.photos.one", "-gr:div.msg.in.gallery > p.photos.one", "-gr:div.msg.in.gallery.gr-map > p.photos.one", "-gr:div.msg.in.tail.gallery > p.photos.one", "-gr:div.msg.in.tail.gallery.gr-map > p.photos.one", "~gr:span.send", "-rd:div.stats > details.stat.votes.tog", "-rd:div.bottom > details.votes.tog", "-rd:div.stats > details.stat.votes.upvoted.tog", "-rd:div.bottom > details.votes.upvoted.tog", "-rd:div.stats > details.stat.votes.downvoted.tog", "-rd:div.bottom > details.votes.downvoted.tog", "-rd:div.comment > p.top", "-rd:div.comment > div.main", "-rd:div.comment.deleted > p.top", "-rd:div.comment.deleted > div.main", "-rd:div.mob.rd.app > p.footer", "-rd:div.mob.rd.app.no-scroll > p.footer", "-rd:div.post > p.photos.one", "-rd:div.post > p.photos.one.video", "-rd:div.post > p.photos.one.video.portrait", "-rd:div.link-card > p.link-img", "-rd:div.link-card > p.link-img.video", "-rd:p.photos.two > span.photo", "-rd:p.photos.three > span.photo", "-rd:p.photos.three.tall > span.photo", "-rd:p.photos.four > span.photo", "rd:p.header", "rd:p.top", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "-fb:div.stats > details.stat.tog", "-fb:div.stats > details.stat.liked.tog", "-fb:div.link-card > p.link-img", "-fb:div.link-card > p.link-img.video", "-fb:div.mob.fb.post > p.photos.one.video", "-fb:div.mob.fb.post > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide > p.photos.one.video", "-fb:div.mob.fb.post.wide > p.photos.one.video.portrait", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video.portrait", "-fb:p.photos.two > span.photo", "-fb:p.photos.three > span.photo", "-fb:p.photos.three.tall > span.photo", "-fb:p.photos.four > span.photo", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.three.tall", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-" && x[0] !== "~"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
@@ -7567,6 +7567,10 @@
           .map(function (k) { renames.forEach(function (r) { if (k === r[0]) { hit = true; k = r[1]; } }); return k; });
         if (cls.length) x.setAttribute("class", cls.join(" ")); else x.removeAttribute("class");
       });
+      // a Reddit post's title was a plain "title" line: now it's rd-title
+      (c.matches(".mob.rd") ? [c] : []).forEach(function (r) {
+        Array.prototype.slice.call(r.querySelectorAll("div.post > p.title")).forEach(function (x) { x.className = "rd-title"; hit = true; });
+      });
       // an Instagram feed was a "mob ig" box with the posts straight inside: now it's an app box with an app-screen inside,
       // and each post has the feed's colours on it too
       if (c.matches("div.mob.ig.ig-feed")) {
@@ -7586,7 +7590,7 @@
         if (lk) {
           var lc = lk.querySelector(".count"), n = lc ? lc.textContent.trim() : "", d = document.createElement("details");
           d.className = lk.className.replace(/(^|\s)stat likes(?=\s|$)/, "$1stat likes") + " tog";
-          d.innerHTML = '<summary><span class="ic ic-fb-like">&#128077;</span><span class="fb-word"> Like</span><span class="count">' +
+          d.innerHTML = '<summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count">' +
             (n ? ' <span class="off">' + esc(n) + '</span><span class="on">' + esc(fbLikeOn({ fbN: n, liked: lk.classList.contains("liked") })) + "</span>" : "") + "</span></summary>";
           lk.parentNode.replaceChild(d, lk); hit = true;
         }
@@ -7611,7 +7615,7 @@
           var nx = ks[i + 1];
           if (!x.matches("span:not([class])") || !nx || !nx.matches("span.hide") || !/^ reactions?(, )?$/.test(nx.textContent)) return;
           var n = x.textContent.trim(), tot = document.createElement("span");
-          tot.className = "fb-total"; tot.innerHTML = " " + esc(n) + '<span class="fb-word"> ' + (n === "1" ? "Like" : "Likes") + "</span>";
+          tot.className = "fb-total"; tot.innerHTML = " " + esc(n) + '<span class="word"> ' + (n === "1" ? "Like" : "Likes") + "</span>";
           pc.replaceChild(tot, x);
           if (/, $/.test(nx.textContent)) nx.textContent = ", "; else pc.removeChild(nx);
           hit = true;
@@ -7619,11 +7623,11 @@
       });
       // pictures, reactions and videos that sat loose in a div are now in a p of their own, so AO3 keeps them in place
       var toP = function (x) { var np = document.createElement("p"); Array.prototype.forEach.call(x.attributes, function (a) { np.setAttribute(a.name, a.value); }); np.innerHTML = x.innerHTML; x.parentNode.replaceChild(np, x); hit = true; };
-      Array.prototype.slice.call(c.querySelectorAll("div.fb-comment > span.avatar")).forEach(toP);
+      Array.prototype.slice.call(c.querySelectorAll("div.comment > span.avatar")).forEach(toP);
       if (c.matches(".mob.fbm")) Array.prototype.slice.call(c.querySelectorAll("div.msg > span.reacts")).forEach(toP);
       Array.prototype.slice.call(c.querySelectorAll("div.photos.video > iframe, div.link-img.video > iframe")).forEach(function (f) { var np = document.createElement("p"); f.parentNode.replaceChild(np, f); np.appendChild(f); hit = true; });
       // a comment's reactions were last in its bottom line: now they're at the end of its words
-      Array.prototype.slice.call(c.querySelectorAll("div.fb-comment > p.bottom > span.reacts")).forEach(function (r) {
+      Array.prototype.slice.call(c.querySelectorAll("div.comment > p.bottom > span.reacts")).forEach(function (r) {
         var mn = r.parentNode.parentNode.querySelector(":scope > p.main"); if (!mn) return;
         r.parentNode.removeChild(r); mn.appendChild(r); hit = true;
       });
@@ -7871,7 +7875,7 @@
       var KINDS = [["comments", ".ic-tw-reply, .ic-comment"], ["reposts", ".ic-tw-repost, .ic-repost"], ["likes", ".ic-tw-like, .ic-heart"],
         ["views", ".ic-tw-views"], ["bookmarks", ".ic-tw-bookmark, .ic-save"], ["shares", ".ic-tw-share, .ic-share"]];
       Array.prototype.slice.call(c.querySelectorAll(".stats > .stat")).forEach(function (x) {
-        if (KINDS.some(function (k) { return x.classList.contains(k[0]); })) return;
+        if (x.closest(".mob.rd") || KINDS.some(function (k) { return x.classList.contains(k[0]); })) return; // Reddit's buttons are named their own way
         var k = KINDS.filter(function (k) { return x.querySelector(k[1]); })[0]; if (!k) return;
         x.setAttribute("class", x.getAttribute("class").replace(/(^|\s)stat(?=\s|$)/, "$1stat " + k[0])); hit = true;
       });
