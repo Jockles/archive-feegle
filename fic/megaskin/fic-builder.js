@@ -7129,7 +7129,7 @@
       case "save-html": saveHTML(); return;
       case "save-css": download("megaskin-profiles.css", allProfilesCSS(), "text/css"); return;
       case "new": if (!confirm("Start again? Everything here will be cleared, so save your HTML and CSS first if you want to keep them.")) return; S = { v: 1, pasted: "", cast: [], blocks: [] }; break;
-      case "example": if (!confirm("Load this example? Everything here will be replaced, so save your HTML and CSS first if you want to keep them.")) return; loadExample(+$("fb-example").value); break;
+      case "example": if (!confirm("Load this example? Everything here will be replaced, so save your HTML and CSS first if you want to keep them.")) return; loadExample(+$("fb-ex-" + a[1]).value); break;
       case "fmt": wrap(a[1]); return;
       default: return;
     }
@@ -7305,7 +7305,14 @@
     });
   });
 
-  $("fb-example").innerHTML = window.FB_EXAMPLES.map(function (e, i) { return '<option value="' + i + '">' + esc(e.label) + "</option>"; }).join("");
+  // the examples in three lists: feeds and posts, chats and messages, and email (by the kind of their first chat)
+  function exampleList(e) {
+    var ty = (e.chats ? e.chats[0].chat : e.chat).type;
+    return isMail({ type: ty }) || ty === "gm" ? "mail" : isChat({ type: ty }) ? "chat" : "feed";
+  }
+  ["feed", "chat", "mail"].forEach(function (k) {
+    $("fb-ex-" + k).innerHTML = window.FB_EXAMPLES.map(function (e, i) { return exampleList(e) === k ? '<option value="' + i + '">' + esc(k === "mail" ? e.label.replace(/^Email: /, "") : e.label) + "</option>" : ""; }).join("");
+  });
   load();
   rerender();
   // the skin's example profiles are read from megaskin.css
