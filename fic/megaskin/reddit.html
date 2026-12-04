@@ -481,7 +481,60 @@
   &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>The picture at the end is the same <code>avatar</code> circle as everywhere else, so it can be initials with a colour, an uploaded picture or a profile (see <a href="core.html#profiles">Character Appearances and Profiles</a>). The bar is the subreddit's own colour, and you can change it in the CSS (see <a href="reddit-css.html#s31-3">The Thread</a> in the Reddit CSS chapter).</p>
+<p>The picture at the end is the same <code>avatar</code> circle as everywhere else, so it can be initials with a colour, an uploaded picture or a profile (see <a href="core.html#profiles">Character Appearances and Profiles</a>). The bar is black, like the app's own.</p>
+
+<details>
+<summary>Options: the bar colour and a header picture</summary>
+
+<p>Every subreddit has its own colour. Add <code>bar-colour1</code> to <code>bar-colour10</code> to the box for one of the ten colours from the colour list (see <a href="core.html#profiles">Character Appearances and Profiles</a>), or <code>bar-white</code> for white. It colours a thread's bar and a subreddit's banner, in the dark theme too:</p>
+
+<div class="mob rd app bar-colour5">
+  <p class="header">
+    <span class="ic ic-close">&#10005;</span>
+    <span class="rd-sub"><b>r/hockey</b><span class="rd-here">2.1k people are here</span></span>
+    <span class="ic ic-search">&#128269;</span>
+    <span class="ic ic-rd-filter">&#9881;</span>
+    <span class="ic ic-menu">&#8942;</span>
+    <span class="avatar colour8">IR</span>
+  </p>
+</div>
+
+<pre><code>&lt;div class="mob rd app bar-colour5"&gt;</code></pre>
+
+<p>For a pale colour, like white, add <code>pale-bar</code> as well, and the bar's words and icons turn black:</p>
+
+<div class="mob rd app bar-white pale-bar">
+  <p class="header">
+    <span class="ic ic-close">&#10005;</span>
+    <span class="rd-sub"><b>r/hockey</b><span class="rd-here">2.1k people are here</span></span>
+    <span class="ic ic-search">&#128269;</span>
+    <span class="ic ic-rd-filter">&#9881;</span>
+    <span class="ic ic-menu">&#8942;</span>
+    <span class="avatar colour8">IR</span>
+  </p>
+</div>
+
+<pre><code>&lt;div class="mob rd app bar-white pale-bar"&gt;</code></pre>
+
+<p>For a picture across the bar, like a subreddit's banner, put an <code>img</code> with <code>rd-banner</code> last in the <code>header</code>. The picture fills the bar, and the icons get see-through circles so they stay easy to see. The bar colour shows if the picture doesn't load:</p>
+
+<div class="mob rd app bar-colour5">
+  <p class="header">
+    <span class="ic ic-close">&#10005;</span>
+    <span class="rd-sub"><b>r/hockey</b><span class="rd-here">2.1k people are here</span></span>
+    <span class="ic ic-search">&#128269;</span>
+    <span class="ic ic-rd-filter">&#9881;</span>
+    <span class="ic ic-menu">&#8942;</span>
+    <span class="avatar colour8">IR</span>
+    <img class="rd-banner" src="https://images.squidge.org/images/2026/12/03/centrebell.jpg" alt="">
+  </p>
+</div>
+
+<pre><code>&lt;img class="rd-banner" src="https://images.squidge.org/images/2026/12/03/centrebell.jpg" alt=""&gt;</code></pre>
+
+<p>Any other colour can go in the CSS (see <a href="reddit-css.html#s31-3">The Thread</a> in the Reddit CSS chapter).</p>
+
+</details>
 
 <h4 id="s30-2-2">30.2.2 Footer</h4>
 

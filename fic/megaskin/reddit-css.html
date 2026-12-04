@@ -92,11 +92,36 @@
 <details>
 <summary>Options: the bar colour</summary>
 
-<p>Every subreddit has its own colour. Change <code>#000000</code> under <code>CHANGE THE BAR COLOUR HERE</code> to the subreddit's colour. It changes the subreddit's banner too.</p>
+<p>The bar is black, like the app. For any colour you like, change <code>#000000</code> under <code>CHANGE THE BAR COLOUR HERE</code>. It changes the subreddit's banner too. For one of the ten colours from the colour list, you don't need to change the CSS: add <code>bar-colour1</code> to <code>bar-colour10</code>, or <code>bar-white</code>, to the box instead (see below).</p>
 
 <p>If you pick a pale colour, add <code>pale-bar</code> to the box, like <code>&lt;div class="mob rd app pale-bar"&gt;</code>, and the bar's words and icons turn black. It works on threads and subreddit pages, light or dark.</p>
 
 </details>
+
+<pre><code>/* a bar colour from the colour list: add bar-white or bar-colour1 to bar-colour10 to the box. It wins in dark mode too */
+#workskin .mob.rd.bar-white .header { background: #ffffff; }
+#workskin .mob.rd.bar-colour1 .header { background: #b8651f; }
+#workskin .mob.rd.bar-colour2 .header { background: #5f6368; }
+#workskin .mob.rd.bar-colour3 .header { background: #b03a6f; }
+#workskin .mob.rd.bar-colour4 .header { background: #1f8a72; }
+#workskin .mob.rd.bar-colour5 .header { background: #2f68c8; }
+#workskin .mob.rd.bar-colour6 .header { background: #7b52c4; }
+#workskin .mob.rd.bar-colour7 .header { background: #c0392b; }
+#workskin .mob.rd.bar-colour8 .header { background: #4a8a25; }
+#workskin .mob.rd.bar-colour9 .header { background: #9a7412; }
+#workskin .mob.rd.bar-colour10 .header { background: #1f7fa3; }</code></pre>
+
+<p>Each of these colours the bar and the banner with one of the colours from the colour list, or white. They come after the dark theme's rule for the bar, so they win in the dark theme too.</p>
+
+<pre><code>/* a header picture: &lt;img class="rd-banner" src="..." alt=""&gt; last in the header. The bar colour shows if it doesn't load */
+#workskin .rd .header:has(&gt; .rd-banner) { position: relative; overflow: hidden; }
+#workskin .rd .header &gt; .rd-banner { position: absolute; top: 50%; left: 0; width: 100%; max-width: none; height: auto; margin: 0; transform: translateY(-50%); }
+#workskin .rd .header:has(&gt; .rd-banner) &gt; span { position: relative; z-index: 1; }
+#workskin .rd .header:has(&gt; .rd-banner) .ic { width: 2em; height: 2em; margin-left: 0.5em; border-radius: 50%; background-color: rgba(0, 0, 0, 0.45); background-size: 1.2em; background-position: center; background-repeat: no-repeat; }
+#workskin .rd .header:has(&gt; .rd-banner) .ic:first-child { margin-left: 0; }
+#workskin .rd.pale-bar .header:has(&gt; .rd-banner) .ic { background-color: rgba(255, 255, 255, 0.6); }</code></pre>
+
+<p>A header picture is pinned across the bar with <code>position: absolute</code>, and centred top to bottom with <code>transform</code>. <code>overflow: hidden</code> cuts off whatever's too tall. The bar's own spans get <code>z-index: 1</code> so they sit on top of the picture, and the icons get a see-through dark circle behind them, or a white one with <code>pale-bar</code>.</p>
 
 <pre><code>/* the green dot before "17 people are here" */
 #workskin .rd .header .rd-here::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.35em; border-radius: 50%; background: #01a816; }
@@ -425,8 +450,9 @@
 <h3 id="s31-9">31.9 Dark Theme</h3>
 
 <pre><code>#workskin .mob.rd.theme-dark { border-color: #2a3236; background: #0e1113; color: #f2f4f5; }
-#workskin .rd.theme-dark:not(.rd-feed) .header { background: #0e1113; }
-#workskin .rd.theme-dark .rd-join { border-color: #2a3236; background: #181c1f; color: #8ba2ad; }
+#workskin .rd.theme-dark:not(.rd-feed) .header { background: #0e1113; }</code></pre>
+
+<pre><code>#workskin .rd.theme-dark .rd-join { border-color: #2a3236; background: #181c1f; color: #8ba2ad; }
 #workskin .rd.theme-dark .rd-jump { border-color: #2a3236; background: #181c1f; }
 #workskin .rd.theme-dark .post .top .detail,
 #workskin .rd.theme-dark .top .menu,
