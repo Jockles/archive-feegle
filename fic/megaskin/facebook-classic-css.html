@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Megaskin, Chapter 27: Classic Facebook CSS | jockles.com</title>
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../theme.js"></script>
+  <link rel="stylesheet" href="megaskin.css?v=9f32f6f5" id="creator-style">
+</head>
+<body>
+<header>
+  <h1><a href="../../index.html">jockles.com</a></h1>
+  <p>All the Fannish things I do.</p>
+</header>
+<nav>
+  <ul>
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../index.html">Fic</a></li>
+    <li><a href="../../videos/index.html">Videos</a></li>
+    <li><a href="../../blog/index.html">Blog</a></li>
+    <li><a href="../../links.html">Links</a></li>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Tools</span>
+      <ul>
+        <li><a href="../../fic/megaskin/fic-builder.html">Megaskin Fic-Builder</a></li>
+        <li><a href="../../fic/megaskin/profile-maker.html">Megaskin Profile-Builder</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Megaskin Skin-Builder</a></li>
+      </ul>
+    </li>
+    <li><a href="../../about.html">About</a></li>
+  </ul>
+</nav>
+<main>
+      <!-- This page is made by tools/build-megaskin.py. Edit the chapter text in text/facebook-classic-css.html instead. -->
+      <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
+      <p class="style-toggle"><button type="button" id="style-toggle">Hide Creator's Style</button></p>
+      <p class="chapter-nav"><a href="facebook-classic.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="icons.html">Next Chapter &rarr;</a></p>
+
+      <div class="fic">
+        <h3 class="chapter-title">Chapter 27: Classic Facebook CSS</h3>
+        <div id="workskin">
+<p>This chapter goes through the CSS for the Classic Facebook looks in the last chapter.</p>
+
+<h3 id="contents">Chapter Contents</h3>
+
+<ul class="contents">
+  <li><a href="#s27-1">27.1 Getting the CSS</a></li>
+  <li><a href="#s27-2">27.2 How the Module is Laid Out</a></li>
+  <li><a href="#s27-3">27.3 What Every Look Shares</a></li>
+  <li><a href="#s27-4">27.4 2019-25</a></li>
+  <li><a href="#s27-5">27.5 2013-16 and 2012-13</a>
+    <ul>
+      <li><a href="#s27-5-1">27.5.1 2012-13 Only</a></li>
+    </ul>
+  </li>
+  <li><a href="#s27-6">27.6 2017-19</a></li>
+  <li><a href="#s27-7">27.7 Icons</a></li>
+</ul>
+
+<p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
+
+<h3 id="s27-1">27.1 Getting the CSS</h3>
+
+<p>The CSS is here: <a href="css/facebook-classic.css">jockles.com/fic/megaskin/css/facebook-classic.css</a>. Paste the <a href="core-css.html">core</a> into your work skin first, then this underneath. You don't need the Facebook CSS as well, but it does no harm if you have both.</p>
+
+<h3 id="s27-2">27.2 How the Module is Laid Out</h3>
+
+<p>The module starts with copies of the Facebook rules it needs: the post, the comments, the feed, the dark theme and the icons, between <code>COPIES OF FACEBOOK RULES</code> and <code>end of the copies</code>. They're taught in the <a href="facebook-css.html">Facebook CSS</a> chapter. If you change one, change both. Then come the rules every older look shares, then each look, and the white icons for the blue bars at the end.</p>
+
+<p>Each look's rules start with its class, so <code>.fbc13</code> only changes the 2013-16 look.</p>
+
+<h3 id="s27-3">27.3 What Every Look Shares</h3>
+
+<pre><code>/* the counts are a line of their own: reactions on the left, comments and shares after them */
+#workskin .fbc12 .counts,
+#workskin .fbc13 .counts,
+#workskin .fbc17 .counts,
+#workskin .fbc19 .counts { float: none; padding: 0.55em 0.8em; }
+#workskin .fbc12 .counts &gt; span,
+#workskin .fbc13 .counts &gt; span,
+#workskin .fbc17 .counts &gt; span,
+#workskin .fbc19 .counts &gt; span { display: inline; }
+#workskin .fbc12 .counts &gt; span + span + span,
+#workskin .fbc13 .counts &gt; span + span + span,
+#workskin .fbc17 .counts &gt; span + span + span,
+#workskin .fbc19 .counts &gt; span + span + span { margin-left: 0.6em; }</code></pre>
+
+<p>The counts line stops floating on the right and becomes a line of its own, with every span showing: the reactions, the number, the comments and the shares, with a gap before the last two.</p>
+
+<pre><code>/* the buttons share the width and show their words, not their numbers */
+#workskin .fbc12 .stats,
+#workskin .fbc13 .stats,
+#workskin .fbc17 .stats,
+#workskin .fbc19 .stats { display: flex; margin: 0 0.8em; padding: 0; border-top: 1px solid #ced0d4; }
+#workskin .fbc12 .stat,
+#workskin .fbc13 .stat,
+#workskin .fbc17 .stat,
+#workskin .fbc19 .stat { flex: 1; margin: 0; text-align: center; font-weight: bold; }
+#workskin .fbc12 .stat .fb-word,
+#workskin .fbc13 .stat .fb-word,
+#workskin .fbc17 .stat .fb-word,
+#workskin .fbc19 .stat .fb-word { display: inline; }
+#workskin .fbc12 .stat .count,
+#workskin .fbc13 .stat .count,
+#workskin .fbc17 .stat .count,
+#workskin .fbc19 .stat .count { display: none; }</code></pre>
+
+<p>The buttons share the width equally, in bold, with a line above them. Their words show and their numbers are hidden, the other way round from today's look.</p>
+
+<pre><code>/* replies sit in from the comment, with no line down the side */
+#workskin .fbc12 .fb-comment .fb-comment::before,
+#workskin .fbc13 .fb-comment .fb-comment::before,
+#workskin .fbc17 .fb-comment .fb-comment::before,
+#workskin .fbc19 .fb-comment .fb-comment::before { display: none; }</code></pre>
+
+<p>This takes away the grey line down the left of a reply.</p>
+
+<details>
+<summary>How it works: four looks in one rule</summary>
+
+<p>Each rule lists the same thing four times, once for each look, with commas between them. A comma in a selector means "or", so the rule works on any of the four. To leave one look out, delete its line, and the comma at the end of the line before it if it's the last one.</p>
+
+</details>
+
+<h3 id="s27-4">27.4 2019-25</h3>
+
+<pre><code>#workskin .fbc19 .header .logo { color: #1877f2; }
+#workskin .fbc19 .header .ic { width: 2.1em; height: 2.1em; margin-left: 0.4em; border-radius: 50%; background-color: #e4e6eb; background-size: 55%; }
+#workskin .fbc19 .header .ic-ig-lines { margin: 0 0.4em 0 0; background-color: transparent; background-size: contain; width: 1.35em; height: 1.35em; }
+#workskin .fbc19 .stat.liked,
+#workskin .fbc19 .nav .on { color: #1877f2; }
+#workskin .fbc19 .fb-comment .main,
+#workskin .fbc17 .fb-comment .main { display: table; padding: 0.45em 0.75em; border-radius: 18px; background: #f0f2f5; }
+#workskin .fbc19 .fb-comment .bottom,
+#workskin .fbc17 .fb-comment .bottom { margin-left: 0.75em; }
+#workskin .mob.fb-feed.fbc19.theme-dark .header .ic,
+#workskin .fbc19.theme-dark .fb-comment .main { background-color: #3a3b3c; }
+#workskin .fbc19.theme-dark .stat.liked,
+#workskin .fbc19.theme-dark .nav .on { color: #2d88ff; }
+#workskin .fbc19.theme-dark .stats { border-top-color: #3e4042; }</code></pre>
+
+<p>The wordmark is a slightly different blue, and the top bar buttons sit in round grey circles, apart from the menu lines. Comments are grey bubbles that fit their words, with the bottom line lined up under the words. The dark theme makes the circles and bubbles dark grey.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>The 2019-25 blue is <code>#1877f2</code>, and the grey of the circles and bubbles is <code>#e4e6eb</code> and <code>#f0f2f5</code>.</p>
+
+</details>
+
+<h3 id="s27-5">27.5 2013-16 and 2012-13</h3>
+
+<pre><code>#workskin .mob.fb-feed.fbc12,
+#workskin .mob.fb-feed.fbc13 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #141823; }
+#workskin .fbc12 .app-screen,
+#workskin .fbc13 .app-screen { background: #d3d6db; }
+#workskin .fbc12 .header,
+#workskin .fbc13 .header { background: #3b5998; color: #ffffff; }
+#workskin .fbc12 .header .logo,
+#workskin .fbc13 .header .logo { flex: 1; margin: 0; color: #ffffff; font-size: 1.1em; letter-spacing: 0; text-align: center; }
+#workskin .fbc12 .fb-composer,
+#workskin .fbc13 .fb-composer { margin: 0; padding: 0.4em 0.5em; border-bottom: 1px solid #c4cde0; background: #f6f7f9; }
+#workskin .fbc12 .fb-composer .avatar,
+#workskin .fbc13 .fb-composer .avatar { display: none; }
+#workskin .fbc12 .fb-composer .msgbar,
+#workskin .fbc13 .fb-composer .msgbar { margin: 0 0.5em 0 0; border-color: #c4cde0; border-radius: 3px; background: #ffffff; color: #9197a3; }
+#workskin .mob.fb.fbc12,
+#workskin .fbc12 .mob.fb,
+#workskin .mob.fb.fbc13,
+#workskin .fbc13 .mob.fb { border: 1px solid #c4cde0; border-radius: 3px; color: #141823; }
+#workskin .fbc12 .fb-feed .mob.fb,
+#workskin .fb-feed.fbc12 .mob.fb,
+#workskin .fb-feed.fbc13 .mob.fb { margin: 0.55em 0.5em; }
+#workskin .fbc12 .avatar,
+#workskin .fbc13 .avatar { border-radius: 0; }
+#workskin .fbc12 .top .who,
+#workskin .fbc13 .top .who { color: #3b5998; }
+#workskin .fbc12 .top .detail,
+#workskin .fbc13 .top .detail,
+#workskin .fbc12 .counts,
+#workskin .fbc13 .counts { color: #9197a3; }
+#workskin .fbc12 .counts &gt; .reacts,
+#workskin .fbc13 .counts &gt; .reacts { display: none; }
+#workskin .fbc12 .stats,
+#workskin .fbc13 .stats { margin: 0 0.6em; border-top-color: #e9eaed; }
+#workskin .fbc12 .stat,
+#workskin .fbc13 .stat { color: #7f7f7f; font-size: 0.85em; }
+#workskin .fbc12 .stat.liked,
+#workskin .fbc13 .stat.liked { color: #5890ff; }
+#workskin .fbc12 .fb-comments,
+#workskin .fbc13 .fb-comments { border-top-color: #e9eaed; }
+#workskin .fbc12 .fb-sort,
+#workskin .fbc13 .fb-sort,
+#workskin .fbc12 .fb-more,
+#workskin .fbc13 .fb-more { color: #3b5998; font-weight: normal; }
+#workskin .fbc12 .fb-comment,
+#workskin .fbc13 .fb-comment { padding-bottom: 0.55em; border-bottom: 1px solid #e9eaed; }
+#workskin .fbc12 .fb-comment .fb-comment,
+#workskin .fbc13 .fb-comment .fb-comment { border-bottom: 0; padding-bottom: 0; }
+#workskin .fbc12 .fb-comment .bottom,
+#workskin .fbc13 .fb-comment .bottom { color: #9197a3; font-weight: normal; }
+#workskin .fbc12 .footer,
+#workskin .fbc13 .footer { border-top-color: #e9eaed; }
+#workskin .fbc12 .footer .msgbar,
+#workskin .fbc13 .footer .msgbar { border-radius: 0; background: none; color: #9197a3; }
+#workskin .fbc13 .nav { background: #f9fafb; }
+#workskin .fbc13 .nav &gt; span { color: #9197a3; }
+#workskin .fbc13 .nav .on { color: #4e86e4; }</code></pre>
+
+<p>These two looks share almost everything. The bar is dark blue, <code>#3b5998</code>, with the title in white in the middle. Each post is a white card with square corners on its pictures, sitting on a grey background with a gap round it. Names are blue, and the greys are bluer than today's. The "What's on your mind?" box loses its picture and becomes a plain box, and the comments sit in rows with a line between each one.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>The bar and the names are <code>#3b5998</code>, the grey behind the posts is <code>#d3d6db</code>, and the card edges are <code>#c4cde0</code>.</p>
+
+</details>
+
+<h4 id="s27-5-1">27.5.1 2012-13 Only</h4>
+
+<pre><code>#workskin .fbc12 .header { background-image: linear-gradient(180deg, #7f94c0 0%, #4c66a4 50%, #3b5998 51%, #2f4a85 100%); }
+#workskin .fbc12 .stats { display: block; margin: 0; padding: 0 0.8em; background: #f6f7f9; }
+#workskin .fbc12 .stat { display: inline-block; margin-right: 0.3em; text-align: left; color: #3b5998; }
+#workskin .fbc12 .stat.shares { display: none; }
+#workskin .fbc12 .stat.likes::after { content: "\00a0\00b7"; color: #9197a3; }
+#workskin .fbc12 .nav { display: none; }</code></pre>
+
+<p>2012-13 adds the glossy bar, a blend of blues from top to bottom. The buttons go back to the left, in blue, with a dot after Like and no Share, and the tabs along the bottom are hidden.</p>
+
+<details>
+<summary>How it works: the glossy bar and the dot</summary>
+
+<ul>
+  <li><code>linear-gradient</code> fades from one colour to the next down the bar. The jump from <code>#4c66a4</code> at 50% to <code>#3b5998</code> at 51% makes the shine across the middle.</li>
+  <li><code>\00a0\00b7</code> is a space then a dot, added after the Like button with <code>::after</code>.</li>
+</ul>
+
+</details>
+
+<h3 id="s27-6">27.6 2017-19</h3>
+
+<pre><code>#workskin .fbc17 .app-screen { background: #dddfe2; }
+#workskin .fbc17 .header { background: #4267b2; }
+#workskin .fbc17 .header .logo { color: #ffffff; font-size: 1.5em; }
+#workskin .mob.fb.fbc17,
+#workskin .fbc17 .mob.fb { color: #1d2129; }
+#workskin .fbc17 .top .detail,
+#workskin .fbc17 .counts,
+#workskin .fbc17 .fb-comment .bottom { color: #90949c; }
+#workskin .fbc17 .fb-comment .bottom { font-weight: normal; }
+#workskin .fbc17 .stat { color: #606770; font-weight: normal; }
+#workskin .fbc17 .stat.liked,
+#workskin .fbc17 .nav .on { color: #4267b2; }
+#workskin .fbc17 .fb-comment .main { background: #f2f3f5; }</code></pre>
+
+<p>A brighter blue bar with a bigger white wordmark, and greys that are a little warmer. The comment bubbles come from the 2019-25 rules above, with their own lighter grey here.</p>
+
+<h3 id="s27-7">27.7 Icons</h3>
+
+<pre><code>#workskin .fbc12 .header .ic.ic-ig-lines,
+#workskin .fbc13 .header .ic.ic-ig-lines,
+#workskin .fbc17 .header .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-white.png); }
+#workskin .fbc12 .header .ic.ic-add,
+#workskin .fbc13 .header .ic.ic-add,
+#workskin .fbc17 .header .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
+#workskin .fbc12 .header .ic.ic-search,
+#workskin .fbc13 .header .ic.ic-search,
+#workskin .fbc17 .header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
+#workskin .fbc12 .header .ic.ic-x-chat-outline,
+#workskin .fbc13 .header .ic.ic-x-chat-outline,
+#workskin .fbc17 .header .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-white.png); }</code></pre>
+
+<p>On the three blue bars, the top bar icons are swapped for white ones so they show up. The rest of the icons are the copies from the Facebook module.</p>
+        </div>
+      </div>
+
+      <p class="chapter-nav"><a href="facebook-classic.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="icons.html">Next Chapter &rarr;</a></p>
+</main>
+<footer>
+  Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
+</footer>
+<script>
+  // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
+  (function () {
+    var skin = document.getElementById("creator-style");
+    var button = document.getElementById("style-toggle");
+    function show(off) {
+      skin.disabled = off;
+      button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
+    }
+    try { show(localStorage.getItem("hide-creator-style") === "yes"); } catch (e) { show(false); }
+    button.addEventListener("click", function () {
+      var off = !skin.disabled;
+      show(off);
+      try { localStorage.setItem("hide-creator-style", off ? "yes" : "no"); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>
