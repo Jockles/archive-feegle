@@ -10971,7 +10971,7 @@
 #workskin .fbm .footer { display: flex; align-items: center; margin: 0; padding: 0.5em 0.6em; }
 #workskin .fbm .footer .ic { flex: none; margin-right: 0.6em; }
 #workskin .fbm .footer .msgbar { flex: 1; padding: 0.45em 0.9em; border-radius: 2em; background: #f0f2f5; color: #65676b; }
-#workskin .fbm .footer .fbm-like { flex: none; margin-left: 0.5em; font-size: 1.3em; }
+#workskin .fbm .footer .ic-fb-like { margin: 0 0 0 0.5em; }
 
 /* ---------- Facebook: Dark theme (theme-dark) ---------- */
 #workskin .mob.fb.theme-dark { border-color: #3e4042; background: #242526; color: #e4e6eb; }
@@ -11056,6 +11056,7 @@
 #workskin .fbm .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-black.png); }
 #workskin .fbm .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-black.png); }
 #workskin .fbm .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-black.png); }
+#workskin .fbm .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
 /* Facebook icons, dark */
 #workskin .fb.theme-dark .counts .reacts > span:not(.ic),
 #workskin .fb-feed.theme-dark .fb .counts .reacts > span:not(.ic) { background-color: #242526; }
