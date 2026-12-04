@@ -1271,7 +1271,7 @@
     // a reblog with nothing added: "blog (reblog icon) blog" in grey, in place of the bold name
     if (x.quiet) L.push('<span class="who">', '<span class="tb-reblogged">' + tbNameHTML(c, a) + ' <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> ' + esc(t(x.quiet)) + "</span>");
     else L.push('<span class="who">', "<b>" + tbNameHTML(c, a) + tbChecks(x.checks) + "</b>");
-    if (detail) L.push('<span class="tb-detail">' + detail + "</span>");
+    if (detail) L.push('<span class="detail">' + detail + "</span>");
     L.push("</span>");
     return ['<p class="' + cls + '">'].concat(L, ["</p>"]);
   }
@@ -5457,7 +5457,7 @@
       if (!nm.lastChild.nodeValue) nm.removeChild(nm.lastChild);
       var only = nm.childNodes.length === 1 && nm.firstChild.nodeType === 1 ? nm.firstChild : nm;
       var qc = tbBlog(only, av); x.who = qc.id; x.acc = tbAccOf(only); x.checks = ""; x.quiet = rn[ii + 2].nodeValue.slice(1);
-      var qd = wk.shift(); if (wk.length || qd && !is(qd, "span.tb-detail")) no();
+      var qd = wk.shift(); if (wk.length || qd && !is(qd, "span.detail")) no();
       return qd || null;
     }
     if (!is(bn, "b")) no();
@@ -5465,7 +5465,7 @@
     x.checks = cm ? cm[1] : "";
     var nb = bn.cloneNode(true); if (ck) nb.querySelector(".tb-checks").remove();
     var c = tbBlog(nb, av); x.who = c.id; x.acc = tbAccOf(nb);
-    var det = wk.shift(); if (wk.length || det && !is(det, "span.tb-detail")) no();
+    var det = wk.shift(); if (wk.length || det && !is(det, "span.detail")) no();
     return det || null;
   }
   // plain paragraphs (and one photos box, marked [photos] in the words)
