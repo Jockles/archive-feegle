@@ -350,6 +350,10 @@
   function typingHide(c, named) { return (named ? "<em>" + esc(nameOf(c)) + "</em> " : "") + "is typing..."; }
   // the flashing cursor at the end of a half-typed message (the skin draws it, black or white to suit the chat)
   var CURSOR = '<span class="cursor">|</span>';
+  // a message bar: shown or not, and the words typed in it (filled in, the bar gets typed and a send button)
+  function barOn(b) { return b.bar === "empty" || b.bar === "typed"; }
+  function barTyped(b) { return barOn(b) && !!t(b.barText); }
+  function sendBtn(up) { return '<span class="send ic ic-send">' + (up ? "&#8593;" : "&#10148;") + "</span>"; }
   function hideLabel(name) { return '<span class="hide"><em>' + esc(name) + ":</em> </span>"; }
   // pictures sent in a chat, built the same way in every chat app
   // The word after photos says how many: one, two, three, and none for four (WhatsApp has always written "four").
@@ -475,8 +479,8 @@
     });
     L = L.concat(ind(body, 2));
     L.push("  </div>");
-    if (b.bar === "empty") L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span><span class="msgbar">iMessage<span class="hide"> </span><span class="mic ic ic-mic">&#127908;</span></span></p>');
-    if (b.bar === "typed") L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span><span class="msgbar typed">' + fmt(b.barText) + (b.cursor ? CURSOR : "") + '<span class="hide"> </span><span class="send ic ic-imsg-send">&#8593;</span></span></p>');
+    if (barTyped(b)) L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span><span class="msgbar typed">' + fmt(b.barText) + (b.cursor ? CURSOR : "") + '<span class="hide"> </span>' + sendBtn(true) + "</span></p>");
+    else if (barOn(b)) L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span><span class="msgbar">iMessage<span class="hide"> </span><span class="mic ic ic-mic">&#127908;</span></span></p>');
     L.push("</div>");
     return L.join("\n");
   }
@@ -616,12 +620,12 @@
     });
     L = L.concat(ind(body, 2));
     L.push("  </div>");
-    if (b.bar === "empty" || b.bar === "typed") {
-      var typed = b.bar === "typed";
-      L = L.concat(ind(['<p class="footer">', '  <span class="msgbar">', '    <span class="ic ic-emoji">&#9786;</span>',
-        typed ? '    <span class="wa-placeholder typed">' + fmt(b.barText) + (b.cursor ? CURSOR : "") + "</span>" : '    <span class="wa-placeholder">Message</span>',
+    if (barOn(b)) {
+      var typed = barTyped(b);
+      L = L.concat(ind(['<p class="footer">', '  <span class="msgbar' + (typed ? " typed" : "") + '">', '    <span class="ic ic-emoji">&#9786;</span>',
+        typed ? '    <span class="wa-placeholder">' + fmt(b.barText) + (b.cursor ? CURSOR : "") + "</span>" : '    <span class="wa-placeholder">Message</span>',
         '    <span class="ic ic-paperclip">&#128206;</span>'].concat(typed ? [] : ['    <span class="ic ic-camera">&#128247;</span>'])
-        .concat(["  </span>", typed ? '  <span class="mic ic ic-wa-send">&#10148;</span>' : '  <span class="mic ic ic-wa-mic">&#127908;</span>', "</p>"]), 1));
+        .concat(["  </span>", typed ? "  " + sendBtn() : '  <span class="mic ic ic-wa-mic">&#127908;</span>', "</p>"]), 1));
     }
     L.push("</div>");
     return L.join("\n");
@@ -688,8 +692,8 @@
     close();
     L = L.concat(ind(body, 2));
     L.push("  </div>");
-    if (b.bar === "empty") L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span><span class="msgbar">Message<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span></p>');
-    if (b.bar === "typed") L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span><span class="msgbar typed">' + fmt(b.barText) + (b.cursor ? CURSOR : "") + '<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span></p>');
+    if (barTyped(b)) L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span><span class="msgbar typed">' + fmt(b.barText) + (b.cursor ? CURSOR : "") + '<span class="hide"> </span>' + sendBtn() + "</span></p>");
+    else if (barOn(b)) L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span><span class="msgbar">Message<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span></p>');
     if (b.nav) L.push('  <p class="nav"><span class="ic ic-tw-home">&#8962;</span> <span class="ic ic-tw-search">&#128269;</span> <span class="ic ic-x-grok">&#8856;</span> ' +
       '<span class="ic ic-tw-bell">&#128276;</span>' + (t(b.badge) ? '<span class="badge"><span class="hide"> (</span>' + esc(t(b.badge)) + '<span class="hide">)</span></span>' : "") +
       ' <span class="on ic ic-x-chat">&#128172;</span></p>');
@@ -1014,9 +1018,10 @@
     });
     close();
     if (body.length) L = L.concat(['  <div class="mob-body">'], ind(body, 2).map(function (l) { return l.trim() ? l : ""; }), ["  </div>"]);
-    if (b.bar === "empty") L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span><span class="msgbar">' +
-      "Message " + (grp ? t(b.title) || "Group" : dm ? "@" + (t(b.title) || (dcWith(b) ? dcPlain(dcWith(b)) : "Someone")) : "#" + (t(b.title) || "general")) + "</span>" +
-      (b.dcFootBtns ? '<span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span><span class="ic ic-voice">&#127908;</span></span>' : "") + "</p>");
+    if (barOn(b)) L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span>' + (barTyped(b) ? '<span class="msgbar typed">' + fmt(b.barText) + (b.cursor ? CURSOR : "") + "</span>" : '<span class="msgbar">' +
+      "Message " + (grp ? t(b.title) || "Group" : dm ? "@" + (t(b.title) || (dcWith(b) ? dcPlain(dcWith(b)) : "Someone")) : "#" + (t(b.title) || "general")) + "</span>") +
+      // once there are words, the voice button gives way to the send button, last in the footer
+      (b.dcFootBtns ? '<span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span>' + (barTyped(b) ? "" : '<span class="ic ic-voice">&#127908;</span>') + "</span>" : "") + (barTyped(b) ? sendBtn() : "") + "</p>");
     var ty = (b.typers || []).map(char).filter(Boolean);
     if (ty.length) L.push('  <p class="dc-typing typing-indicator"><span></span><span></span><span></span>' + (ty.length > 3 ? "Several people are typing..." :
       ty.map(function (c) { return "<b>" + esc(dcPlain(c)) + "</b>"; }).reduce(function (s, x, i, a) { return s + (i ? (i === a.length - 1 ? " and " : ", ") : "") + x; }, "") + (ty.length > 1 ? " are typing..." : " is typing...")) + "</p>");
@@ -1590,7 +1595,8 @@
     var cms = [];
     (m.cms || []).forEach(function (cm) { cms = cms.concat(fbCommentHTML(cm)); });
     if (m.sortOn || cms.length) L = L.concat(['<div class="comment-list">'], m.sortOn ? ['<p class="sort">' + esc(t(m.sortText) || "Most relevant") + " &#8964;</p>"] : [], cms, ["</div>"]);
-    if (m.msgbar) L.push('<p class="footer"><span class="msgbar">' + symbols(esc(t(m.msgbarText) || "Write a comment…")) + "</span></p>");
+    if (m.msgbar) L.push('<p class="footer">' + (t(m.msgTyped) ? '<span class="msgbar typed">' + symbols(esc(t(m.msgTyped))) + sendBtn() :
+      '<span class="msgbar">' + symbols(esc(t(m.msgbarText) || "Write a comment…"))) + "</span></p>");
     // a post in the feed takes its theme from the feed
     return ['<div class="mob fb post' + (b.type === "fbfeed" ? "" : fbLookCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "")) + '">'].concat(L, ["</div>"]);
   }
@@ -1680,7 +1686,7 @@
     h.push('<h4 class="fb-h">Comments</h4>' + field(P + ".sortOn", "Sort line above them", { type: "check", re: true }) + (m.sortOn ? field(P + ".sortText", "", { ph: "Most relevant", wrap: true }) : ""));
     if (m.cms.length) h.push(fbCommentRows(bi, mi, m.cms, P + ".cms", []));
     h.push("<p>" + btn("fbc-add:" + bi + ":" + mi, "+ Add a comment") + "</p>");
-    h.push(field(P + ".msgbar", "Write a comment box at the bottom", { type: "check", re: true }) + (m.msgbar ? field(P + ".msgbarText", "", { ph: "Write a comment…", wrap: true }) : ""));
+    h.push(field(P + ".msgbar", "Write a comment box at the bottom", { type: "check", re: true }) + (m.msgbar ? field(P + ".msgbarText", "", { ph: "Write a comment…", wrap: true }) + field(P + ".msgTyped", "Typed in the bar", { ph: "Leave empty for an empty box" }) : ""));
     return h.concat(["</li>"]).join("");
   }
   // a comment's list and place, from its path ("0-2-1": the first comment's third reply's second reply)
@@ -1826,7 +1832,7 @@
       }
       L.push("  </div>");
       if (b.rdJump !== false) L.push('  <p class="rd-jump"><span class="ic ic-dropdown">&#8964;</span></p>');
-      if (b.rdJoin !== false) L.push('  <p class="footer"><span class="rd-join"><span class="ic ic-add">+</span>Join the conversation</span></p>');
+      if (b.rdJoin !== false) L.push('  <p class="footer"><span class="rd-join' + (t(b.rdTyped) ? ' typed">' + (b.rdOn && m && t(m.rdTitle) ? '<span class="rd-on">Commenting on <b>' + esc(t(m.rdTitle)) + "</b></span>" : "") + esc(t(b.rdTyped)) + sendBtn() : '"><span class="ic ic-add">+</span>Join the conversation') + "</span></p>");
       return allEnt(L.concat(["</div>"]).join("\n"));
     }
     // a subreddit's page: the banner, the subreddit's details, how it's sorted, then the posts
@@ -1863,7 +1869,8 @@
     if (b.type === "rdthread") {
       h.push('<div class="fb-grid"><div>' + field(P + ".rdHere", "Line under the name", { ph: "2.1k people are here" }) + "</div><div>" +
         field(P + ".pov", "Whose picture is at the top right?", { type: "select", options: [["", "Nobody's"]].concat(castOptions()) }) + "</div></div>");
-      h.push('<div class="fb-grid"><div>' + field(P + ".rdJump", "Jump arrow at the bottom", { type: "check" }) + "</div><div>" + field(P + ".rdJoin", "Join the conversation bar", { type: "check" }) + "</div></div>");
+      h.push('<div class="fb-grid"><div>' + field(P + ".rdJump", "Jump arrow at the bottom", { type: "check" }) + "</div><div>" + field(P + ".rdJoin", "Join the conversation bar", { type: "check", re: true }) + "</div></div>");
+      if (b.rdJoin !== false) h.push('<div class="fb-acct">' + field(P + ".rdTyped", "Typed in the bar", { ph: "Leave empty for 'Join the conversation'" }) + field(P + ".rdOn", "'Commenting on' the post's title above it", { type: "check" }) + "</div>");
     }
     if (b.type === "rdfeed") {
       h.push(field(P + ".rdAbout", "The subreddit's details at the top", { type: "check", re: true }));
@@ -2002,7 +2009,7 @@
       if (t(m.time)) body.push('<p class="time ' + side + '">' + grEsc(t(m.time)) + (!out && m.grLike ? ' <span class="gr-like">Double tap to like</span>' : "") + "</p>");
     });
     L = L.concat(ind(body, 2), ["  </div>"]);
-    if (b.bar === "empty" || b.bar === "typed") L.push('  <p class="footer">', '    <span class="msgbar">' + (b.bar === "typed" ? allEnt(mailFmt(t(b.barText))) + '</span><span class="send">Send</span>' : "Say something...</span>"),
+    if (barOn(b)) L.push('  <p class="footer">', '    <span class="msgbar' + (barTyped(b) ? ' typed">' + allEnt(mailFmt(t(b.barText))) + '</span><span class="send">Send</span>' : '">Say something...</span>'),
       '    <span class="btns"><span class="ic ic-camera">&#128247;</span><span class="ic ic-gr-album">&#128444;</span><span class="ic ic-gr-arrow">&#10148;</span></span>', "  </p>");
     return L.concat(["</div>"]).join("\n");
   }
@@ -2022,7 +2029,8 @@
     if (b.grFoot !== false) {
       L.push('  <p class="footer">');
       if (b.grMinus !== false) L.push('    <span class="gr-minus"><span class="ic ic-gr-minus">&#8722;</span></span>');
-      L.push('    <span class="msgbar">' + grEsc(t(b.barText) || "Say something...") + "</span>");
+      // words typed in the bar show white; older fics could change the grey words instead
+      L.push('    <span class="msgbar' + (t(b.barText) ? ' typed">' + grEsc(t(b.barText)) : '">' + grEsc(t(b.grBarPh) || "Say something...")) + "</span>");
       if (b.grTapBtn !== false) L.push('    <span class="ic ic-gr-flame">&#128293;</span>');
       if (b.grChatBtn !== false) L.push('    <span class="ic ic-gr-chat">&#128172;</span>');
       L.push("  </p>");
@@ -2113,7 +2121,7 @@
     h.push('<h4 class="fb-h">The details</h4><div class="fb-grid"><div>' + field(P + ".grOnline", "Online line", { ph: "Online Now" }) + "</div><div>" + field(P + ".sub", "How far away", { ph: "282 feet away" }) + "</div></div>" +
       field(P + ".grLines", "More lines, one per line", { type: "area", rows: 2, ph: "Hockey fan · 5'11\" | 170 lb | Toned" }));
     h.push('<h4 class="fb-h">Footer</h4>' + field(P + ".grFoot", "Footer", { type: "check", re: true }));
-    if (b.grFoot !== false) h.push('<div class="fb-grid"><div>' + field(P + ".grMinus", "Minus button", { type: "check" }) + "</div><div>" + field(P + ".barText", "Message box", { ph: "Say something..." }) + "</div><div>" +
+    if (b.grFoot !== false) h.push('<div class="fb-grid"><div>' + field(P + ".grMinus", "Minus button", { type: "check" }) + "</div><div>" + field(P + ".barText", "Typed in the bar", { ph: "Leave empty for 'Say something...'" }) + "</div><div>" +
       field(P + ".grTapBtn", "Tap button", { type: "check" }) + "</div><div>" + field(P + ".grChatBtn", "Chat button", { type: "check" }) + "</div></div>");
     return h.join("");
   }
@@ -2180,8 +2188,8 @@
     endRow();
     L = L.concat(ind(body, 2));
     L.push("  </div>");
-    if (b.bar === "empty" || b.bar === "typed") L.push('  <p class="footer"><span class="ic ic-camera">&#128247;</span><span class="ic ic-image">&#128444;</span><span class="ic ic-mic">&#127908;</span>' +
-      '<span class="msgbar">' + (b.bar === "typed" ? mailFmt(t(b.barText)) : "Aa") + '</span><span class="ic ic-fb-like">&#128077;</span></p>');
+    if (barOn(b)) L.push('  <p class="footer"><span class="ic ic-camera">&#128247;</span><span class="ic ic-image">&#128444;</span><span class="ic ic-mic">&#127908;</span>' +
+      (barTyped(b) ? '<span class="msgbar typed">' + mailFmt(t(b.barText)) + (b.cursor ? CURSOR : "") + "</span>" + sendBtn() : '<span class="msgbar">Aa</span><span class="ic ic-fb-like">&#128077;</span>') + "</p>");
     L.push("</div>");
     return L.join("\n");
   }
@@ -2377,8 +2385,8 @@
     close();
     L = L.concat(ind(body, 2));
     L.push("  </div>");
-    if (b.bar === "empty" || b.bar === "typed") L.push('  <p class="footer"><span class="igdm-cam ic ic-camera">&#128247;</span><span class="hide"> </span><span class="msgbar' + (b.bar === "typed" ? " typed\">" + fmt(b.barText) + (b.cursor ? CURSOR : "") : '">Message...') +
-      '<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span></p>');
+    if (barOn(b)) L.push('  <p class="footer"><span class="igdm-cam ic ic-camera">&#128247;</span><span class="hide"> </span><span class="msgbar' + (barTyped(b) ? " typed\">" + fmt(b.barText) + (b.cursor ? CURSOR : "") +
+      '<span class="hide"> </span>' + sendBtn() : '">Message...<span class="hide"> </span><span class="ic ic-mic">&#127908;</span>') + "</span></p>");
     L.push("</div>");
     return L.join("\n");
   }
@@ -2658,6 +2666,8 @@
     var ks = path.split("."), last = ks.pop();
     var o = ks.reduce(function (o, k) { if (o[k] == null) o[k] = {}; return o[k]; }, S); // a box saved before its app was added is made when it's first typed in
     o[last] = v;
+    // a shown message bar is typed once there are words in it
+    if ((last === "bar" || last === "barText") && barOn(o)) o.bar = t(o.barText) ? "typed" : "empty";
   }
   // help under each box, shown when Help text is pressed (tutorial.js and tutorial.css).
   // Paths are written with N for any number. Each one shows once, by the first box it fits.
@@ -2697,8 +2707,8 @@
     "blocks.N.header": "'Simple' shows the name. 'With picture and icons' adds their picture and the call buttons, like the real app. 'None' leaves the top off, for when a chat carries on after a bit of story.",
     "blocks.N.bg": "What's behind the messages. 'Default' is WhatsApp's own wallpaper, or the wallpaper the phone owner has in their profile if they have one. The colours and gradients come with the skin. 'Custom picture' lets you link your own picture for just this chat.",
     "blocks.N.wall": PIC,
-    "blocks.N.bar": "The box at the bottom where you'd type. 'Empty' shows it with nothing in it. 'Something half-typed' shows a message the phone owner hasn't sent yet.",
-    "blocks.N.barText": "What the phone owner is halfway through typing.",
+    "blocks.N.bar": "The box at the bottom where you'd type.",
+    "blocks.N.barText": "Words the phone owner has typed but not sent yet. Filled in, the send button shows. Leave it empty for an empty bar.",
     "blocks.N.cursor": "Adds a flashing line at the end of the half-typed message, as if the phone owner is still typing it.",
     "blocks.N.gp.from": "Use a profile's picture for the group, so the same group can have the same picture in every chat and every fic. Make it in the Profile Maker like a person, or paste one in. Pick 'No, set one up here' to make a one-off picture just for this chat.",
     "blocks.N.gp.colour": "The group's picture works just like a character's: a coloured circle with letters in it, or a picture link, which replaces the circle and letters.",
@@ -2822,6 +2832,7 @@
     "blocks.N.msgs.N.liked:fb": "Tick this if the person reading has liked it: the Like button goes blue.",
     "blocks.N.msgs.N.sortOn:fb": "The 'Most relevant' line above the comments. Type other words in the box to change it.",
     "blocks.N.msgs.N.msgbar:fb": "The 'Write a comment…' box at the bottom of the post.",
+    "blocks.N.msgs.N.msgTyped:fb": "A comment typed in the box but not sent yet. Filled in, the send button shows.",
     "blocks.N.tbDash:tb": "Puts these posts in the Tumblr app's dashboard, one under another, with the top bar and the buttons along the bottom. It needs the main Tumblr CSS (the Tumblr module) as well as Old Style Tumblr Posts.",
     "blocks.N.tbOld:tb": "New style is Tumblr from 2018 on, with each reblog under the one before. Old style is the look from before that, with each reblog in a box inside the next, and needs the Old Style Tumblr Posts CSS too. Each post can still be changed on its own.",
     "blocks.N.top:tb": "The bar along the top of the phone, with the Tumblr logo.",
@@ -2980,7 +2991,7 @@
     "blocks.N.title:fbm": "The name at the top. In a chat between two people, leave it empty to use the other person's name. In a group, it's the group's name.",
     "blocks.N.sub:fbm": "The small grey line under the name, like 'Active now' or 'Active 2h ago'. Delete it if you don't want one.",
     "blocks.N.online:fbm": "The little green dot on the picture at the top, for someone who's online right now.",
-    "blocks.N.bar:fbm": "The message bar at the bottom, with the camera, photo and microphone buttons and the thumbs up. 'Empty' shows 'Aa' in the box. 'Something half-typed' shows a message the phone owner hasn't sent yet.",
+    "blocks.N.bar:fbm": "The message bar at the bottom, with the camera, photo and microphone buttons and the thumbs up. Empty, it shows 'Aa'.",
     "blocks.N.msgs.N.text:fbm": "The message. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.msgs.N.seenBy:fbm": "Who has seen this message, by their names in the cast, with a comma between, like 'Rose' or 'Rose, Shane'. Their little pictures show under it. Leave it empty for none.",
     "blocks.N.pics:fbm": "Puts each person's round picture beside their messages, by the last one in a run, like the real app. Untick it for just the bubbles.",
@@ -2995,7 +3006,7 @@
     "blocks.N.chev:igdm": "The little > after a group's name, which opens the group's details in the real app.",
     "blocks.N.tick:igdm": "The blue tick after the name, for a verified account.",
     "blocks.N.faces.N:igdm": "Whose pictures go at the top. Leave it on 'The next person in the chat' and it picks for you, in the order they first send a message.",
-    "blocks.N.bar:igdm": "The 'Message...' box at the bottom. 'Something half-typed' shows a message the phone owner hasn't sent yet.",
+    "blocks.N.bar:igdm": "The 'Message...' box at the bottom.",
     "blocks.N.msgs.N.from:igdm": "The first box chooses who wrote the message, from the cast list above. You can also change it to a date or notice line. The big box is the message. 'Extras' has shared posts and the Seen line.",
     "blocks.N.msgs.N.replyTo:igdm": "Pick an earlier message to reply to it. It shows who replied to who, like 'Shane replied to you', then that message faded, above this one.",
     "blocks.N.msgs.N.link.url:igdm": "A link sent in the chat, as a card: the page's picture, its title in bold, and the website under it. Only the website's name shows, so the rest of the address can be anything. The picture is optional.",
@@ -3194,6 +3205,8 @@
     "blocks.N.pov:rd": "Whose picture goes at the top right, as if it's their phone. Pick 'Nobody's' to leave it out.",
     "blocks.N.rdJump:rd": "The round arrow button near the bottom, for jumping to the next comment.",
     "blocks.N.rdJoin:rd": "The 'Join the conversation' box at the bottom of the thread.",
+    "blocks.N.rdTyped:rd": "A comment typed in the box but not sent yet. Filled in, the box opens up and the send button shows.",
+    "blocks.N.rdOn:rd": "Adds 'Commenting on' and the post's title above the typed comment, the way the app shows it.",
     "blocks.N.rdAbout:rd": "The subreddit's picture, name, members and button at the top of its page, with the line about it.",
     "blocks.N.rdMembers:rd": "How many members, like 2.1M. Leave it empty for none.",
     "blocks.N.rdOnline:rd": "How many are online now, like 4.8k. It goes after the members. Leave it empty for none.",
@@ -3240,7 +3253,7 @@
     "blocks.N.title:gr": "The name at the top. Leave it empty to use the other person's name.",
     "blocks.N.sub:gr": "How far away they are, under the name at the top, like '282 feet away'. Type anything you like. Leave it empty for none.",
     "blocks.N.online:gr": "The green dot by the name, for someone who's online now.",
-    "blocks.N.bar:gr": "The bar at the bottom, with 'Say something...' and the camera, album and send buttons. 'Something half-typed' shows words the phone owner hasn't sent yet, with a yellow Send.",
+    "blocks.N.bar:gr": "The bar at the bottom, with 'Say something...' and the camera, album and send buttons. Words typed in it get a yellow Send.",
     "blocks.N.msgs.N.time:gr": "The time under the message, like 9:41PM. Grindr shows it under the last message in a row. Leave it empty for none.",
     "blocks.N.msgs.N.text:gr": "The message. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.msgs.N.grQWho:gr": "For a reply to a message that isn't in this chat: who sent it. It shows as 'Reply to \"Luca\"'.",
@@ -3262,7 +3275,7 @@
     "blocks.N.grOnline:grprof": "The green line under the name, like 'Online Now'. Leave it empty for none.",
     "blocks.N.grLines:grprof": "Anything else, one line each, like their height and what they're into.",
     "blocks.N.grFoot:grprof": "The bar at the bottom, with the minus button, 'Say something...' and the tap and chat buttons.",
-    "blocks.N.barText:grprof": "The words in the message box. Leave it empty for 'Say something...'.",
+    "blocks.N.barText:grprof": "Words typed in the message box but not sent yet. They show white. Leave it empty for 'Say something...'.",
     "blocks.N.grMinus:grprof": "The round minus button on the left.",
     "blocks.N.grTapBtn:grprof": "The flame button, for a tap.",
     "blocks.N.grChatBtn:grprof": "The chat button.",
@@ -3316,7 +3329,7 @@
   }
   function box(path, label, opts) {
     opts = opts || {};
-    var v = get(path), id = "f-" + path.replace(/\./g, "-");
+    var v = "val" in opts ? opts.val : get(path), id = "f-" + path.replace(/\./g, "-");
     var type = opts.type || "text";
     var lab = label ? '<label for="' + id + '">' + label + "</label>" : "";
     if (lab && opts.labHelp) lab = '<div class="tut-lab">' + lab + opts.labHelp + "</div>";
@@ -4122,13 +4135,18 @@
   function chatFooter(b, i) {
     var P = "blocks." + i, h = [], dm = b.type === "twdm";
     h.push('<details class="fb-foot"' + (b.footOpen !== false ? " open" : "") + ' data-open="' + P + '.footOpen"><summary>Footer</summary><div class="fb-grid">');
-    h.push("<div>" + field(P + ".bar", "Message bar", { type: "select", re: true, options: [["none", "None"], ["empty", "Empty"], ["typed", "Something half-typed"]] }) + "</div>");
+    h.push("<div>" + field(P + ".bar", "Message bar", { type: "select", re: true, val: barOn(b) ? "empty" : "none", options: [["none", "None"], ["empty", "Shown"]] }) + "</div>");
     if (dm && b.group) h.push("<div>" + field(P + ".plainNames", "Type the names (not the profiles' names)", { type: "check" }) + "</div>");
     if (dm) h.push("<div>" + field(P + ".nav", "App buttons", { type: "check", re: true }) + (b.nav ? field(P + ".badge", "Notifications number", { ph: "3" }) : "") + "</div>");
     h.push("</div>");
-    if (b.bar === "typed") h.push('<div class="fb-acct">' + field(P + ".barText", "Half-typed message", {}) + (b.type === "fbm" || b.type === "gr" ? "" : field(P + ".cursor", "Flashing cursor", { type: "check" })) + "</div>");
+    if (barOn(b)) h.push(typedBox(b, P));
     h.push("</details>");
     return h.join("");
+  }
+  // the words typed in a message bar, and a flashing cursor after them
+  function typedBox(b, P) {
+    return '<div class="fb-acct">' + field(P + ".barText", "Typed in the bar", { ph: "Leave empty for an empty bar" }) +
+      (b.type !== "gr" ? field(P + ".cursor", "Flashing cursor", { type: "check" }) : "") + "</div>";
   }
   // Discord: the channel at the top, how the chat looks, then (after the messages) the message box and who's typing
   function dcSettings(b, i) {
@@ -4231,8 +4249,9 @@
     var P = "blocks." + i, h = [];
     if (!b.typers) b.typers = [];
     h.push('<details class="fb-foot"' + (b.footOpen !== false ? " open" : "") + ' data-open="' + P + '.footOpen"><summary>Footer</summary>');
-    h.push(field(P + ".bar", "Message box", { type: "select", re: true, options: [["none", "None"], ["empty", "Yes"]] }));
-    if (b.bar === "empty") h.push(field(P + ".dcFootBtns", "Gift, emoji and voice buttons beside it", { type: "check" }));
+    h.push(field(P + ".bar", "Message box", { type: "select", re: true, val: barOn(b) ? "empty" : "none", options: [["none", "None"], ["empty", "Yes"]] }));
+    if (barOn(b)) h.push(typedBox(b, P));
+    if (barOn(b)) h.push(field(P + ".dcFootBtns", "Gift, emoji and voice buttons beside it", { type: "check" }));
     if (b.type === "dcdm" || b.callBar) h.push(field(P + ".callBar", "In a call (your profile box, then the call bar with the mic, speaker and hang up buttons)", { type: "check", re: true }));
     if (b.callBar) {
       if (b.profBox === undefined) b.profBox = true;
@@ -4809,9 +4828,11 @@
     b.title = title.length === 1 && is(title[0], "span.name") ? "" : title.map(function (n) { return n.textContent; }).join("");
     b.sub = sub.length ? sub[0].textContent : "";
   }
+  // the words in a typed bar, without its +, hidden space and send button
+  function typedWords(el) { var x = el.cloneNode(true); x.querySelectorAll(".ic, .hide, .send").forEach(function (s) { s.remove(); }); return x.textContent; }
   // the half-typed message in a message bar
   function barBack(b, field, ends) {
-    var ns = inl(field).slice(0, -ends);
+    var ns = ends ? inl(field).slice(0, -ends) : inl(field);
     b.bar = field.classList.contains("typed") ? "typed" : "empty";
     if (b.bar === "typed") {
       if (is(ns[ns.length - 1], "span.cursor")) { b.cursor = true; ns.pop(); }
@@ -4933,7 +4954,8 @@
     b.grFoot = is(ks[3], "p.footer");
     if (b.grFoot) {
       var f = ks[3]; b.grMinus = !!f.querySelector(":scope > .gr-minus"); b.grTapBtn = !!f.querySelector(":scope > .ic-gr-flame"); b.grChatBtn = !!f.querySelector(":scope > .ic-gr-chat");
-      var mb = f.querySelector(":scope > .msgbar"); b.barText = mb && mb.textContent !== "Say something..." ? mb.textContent : "";
+      var mb = f.querySelector(":scope > .msgbar"); b.barText = ""; b.grBarPh = "";
+      if (mb && mb.classList.contains("typed")) b.barText = mb.textContent; else if (mb && mb.textContent !== "Say something...") b.grBarPh = mb.textContent;
     }
     return b;
   }
@@ -5123,6 +5145,7 @@
       if (is(sk[1], "div.comment-list")) kids(sk[1]).forEach(function (c) { pm.cms.push(rdCommentBack(c)); });
       b.msgs.push(pm);
       b.rdJump = !!el.querySelector(":scope > p.rd-jump"); b.rdJoin = !!el.querySelector(":scope > p.footer");
+      var rj = el.querySelector(":scope > p.footer > span.rd-join.typed"); if (rj) { var on = rj.querySelector(":scope > span.rd-on"); if (on) { if (on.textContent !== "Commenting on " + t(pm.rdTitle)) no(); b.rdOn = true; on.remove(); } b.rdTyped = typedWords(rj); }
       return b;
     }
     b = newBlock("rdone"); b.rdSub = "";
@@ -5250,7 +5273,8 @@
     else b.header = "none";
     var body = ks[k++]; if (!is(body, "div.mob-body")) no();
     b.bar = "none";
-    if (is(ks[k], "p.footer")) { var ph = ks[k++].querySelector(".wa-placeholder"); if (!ph) no(); b.bar = ph.classList.contains("typed") ? "typed" : "empty";
+    // typed on the msgbar, or (older fics) on the wa-placeholder
+    if (is(ks[k], "p.footer")) { var ph = ks[k].querySelector(".wa-placeholder"), wb = ks[k++].querySelector(".msgbar"); if (!ph) no(); b.bar = ph.classList.contains("typed") || wb && wb.classList.contains("typed") ? "typed" : "empty";
       if (b.bar === "typed") { var pn = inl(ph); if (is(pn[pn.length - 1], "span.cursor")) { b.cursor = true; pn.pop(); } b.barText = textBack(pn); } }
     if (ks[k]) no();
     var m = null, lastIn = null, rowless = false;
@@ -5581,6 +5605,7 @@
     var body = is(ks[k], "div.mob-body") ? ks[k++] : null;
     if (is(ks[k], "p.footer")) {
       var ft = ks[k++], mb = ft.querySelector(".msgbar"), mt = mb && mb.textContent.match(/^Message ([#@]?)(.*)$/); b.bar = "empty";
+      if (mb && mb.classList.contains("typed")) { barBack(b, mb, 0); mt = null; }
       b.dcFootBtns = !!ft.querySelector(":scope > span.btns");
       // with no header, the name in the message box is the channel's (or, after an @, the DM's)
       // and with neither, a group's name
@@ -6911,7 +6936,8 @@
         else no();
       });
     }
-    if (is(ks[0], "p.footer")) { var mb = kids(ks.shift()); if (mb.length !== 1 || !is(mb[0], "span.msgbar")) no(); m.msgbar = true; m.msgbarText = mb[0].textContent; }
+    if (is(ks[0], "p.footer")) { var mb = kids(ks.shift()); if (mb.length !== 1 || !mb[0].matches("span.msgbar, span.msgbar.typed")) no(); m.msgbar = true;
+      if (mb[0].classList.contains("typed")) m.msgTyped = typedWords(mb[0]); else m.msgbarText = mb[0].textContent; }
     if (ks.length) no();
     return m;
   }
@@ -6936,7 +6962,7 @@
     b.bar = "none";
     if (is(ks[k], "p.footer")) {
       var f = ks[k++].querySelector(".msgbar"); if (!f) no();
-      if (f.textContent === "Aa" && f.children.length === 0) b.bar = "empty"; else { b.bar = "typed"; b.barText = fbTextBack(inl(f)); }
+      if (f.textContent === "Aa" && f.children.length === 0) b.bar = "empty"; else { b.bar = "typed"; var fn = inl(f); if (is(fn[fn.length - 1], "span.cursor")) { b.cursor = true; fn.pop(); } b.barText = fbTextBack(fn); }
     }
     if (ks[k]) no();
     // a person from a little picture: their profile, or whoever in the chat has that picture

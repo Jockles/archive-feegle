@@ -166,7 +166,7 @@ window.FB_EXAMPLES = [
   {
     label: "Grindr: a chat",
     cast: [{ name: "Ilya Rozanov", colour: "8" }, { name: "Luca", colour: "6" }],
-    chat: { type: "gr", pov: "Ilya Rozanov", sub: "282 feet away", online: true, bar: "empty" },
+    chat: { type: "gr", pov: "Ilya Rozanov", sub: "282 feet away", online: true, bar: "typed", barText: "by the bar. green shirt" },
     msgs: [["sys", "Thu, Dec 4"],
       ["Ilya Rozanov", "You are in the caf\u00e9 by the rink?"],
       ["Ilya Rozanov", "I can see the back of your head", { time: "9:41PM" }],
@@ -594,7 +594,7 @@ window.FB_EXAMPLES = [
   {
     label: "Discord DM: a one-to-one DM",
     cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }],
-    chat: { type: "dcdm", chan: "dm", dcStatus: "idle", dcEmojis: "rainbowcheer https://images.squidge.org/images/2026/12/01/RainbowCheer.gif Rainbow Cheer", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya",
+    chat: { type: "dcdm", chan: "dm", dcStatus: "idle", dcEmojis: "rainbowcheer https://images.squidge.org/images/2026/12/01/RainbowCheer.gif Rainbow Cheer", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, bar: "typed", barText: "you're a legend", cursor: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya",
       dcStart: true, startServers: "2 Mutual Servers",
       startFaceList: [{ pic: PUCKPRIDE, alt: "Server icon: rainbow crossed hockey sticks" }, { pic: PUCK, alt: "Server icon: a hockey puck" }],
       startBtnList: [{ text: "Add Friend", colour: "blue" }, { text: "Block", colour: "" }, { text: "Report Spam", colour: "red" }] },
@@ -638,7 +638,7 @@ window.FB_EXAMPLES = [
     chat: { type: "fbone" },
     msgs: [["Rose Landry", "Night shoots all week. Someone please send snacks to set @Shane Hollander", { time: "2h", aud: "\ud83c\udf10",
       photos: [{ desc: "A film set at night, lit by one big lamp" }], fbReacts: "\ud83d\udc4d\u2764\ufe0f\ud83d\ude06", fbN: "214", fbC: "38", fbS: "12", liked: true,
-      sortOn: true, sortText: "Most relevant", msgbar: true, msgbarText: "Write a comment\u2026",
+      sortOn: true, sortText: "Most relevant", msgbar: true, msgTyped: "bringing churros",
       cms: [{ from: "Shane Hollander", text: "on my way with fruit", time: "1h", reacts: "\u2764\ufe0f 2", more: "View 4 more replies",
           replies: [{ from: "Rose Landry", text: "fruit is not a snack", time: "58m", author: true, reacts: "\ud83d\ude06 5",
             replies: [{ from: "Ilya Rozanov", text: "@Rose Landry I bring chips. Real snacks", time: "40m" }] }] },
@@ -664,7 +664,7 @@ window.FB_EXAMPLES = [
   {
     label: "Facebook: a Messenger chat",
     cast: [{ name: "Ilya", colour: "8" }, { name: "Rose", colour: "3", initials: "RL" }, { name: "Shane", colour: "5" }],
-    chat: { type: "fbm", pov: "Ilya", title: "Rose Landry", sub: "Active now", online: true, bar: "empty" },
+    chat: { type: "fbm", pov: "Ilya", title: "Rose Landry", sub: "Active now", online: true, bar: "typed", barText: "fine. churros", cursor: true },
     msgs: [["sys", "Today 09:41"], ["Rose", "are you coming to set tonight"], ["Rose", "bring snacks. real ones"],
       ["Ilya", "I bring chips", { waReacts: "\ud83d\ude06" }], ["Ilya", "and Shane, who is also a snack", { seenBy: "Rose" }],
       ["Rose", "absolutely not", { waReacts: "\u2764\ufe0f" }]]
@@ -692,7 +692,7 @@ window.FB_EXAMPLES = [
     chat: { type: "fbone", fbLook: "fbc17" },
     msgs: [["Rose Landry", "Night shoots all week. Someone please send snacks to set @Shane Hollander", { time: "2h", aud: "\ud83c\udf10",
       photos: [{ desc: "A film set at night, lit by one big lamp" }], fbReacts: "\ud83d\udc4d\u2764\ufe0f\ud83d\ude06", fbNames: "Ilya Rozanov and 213 others", fbN: "214", fbC: "38", fbS: "12", liked: true,
-      sortOn: true, sortText: "Most relevant", msgbar: true, msgbarText: "Write a comment\u2026",
+      sortOn: true, sortText: "Most relevant", msgbar: true, msgTyped: "bringing churros",
       cms: [{ from: "Shane Hollander", text: "on my way with fruit", time: "1h", reacts: "\u2764\ufe0f 2", more: "View 4 more replies",
           replies: [{ from: "Rose Landry", text: "fruit is not a snack", time: "58m", author: true, reacts: "\ud83d\ude06 5",
             replies: [{ from: "Ilya Rozanov", text: "@Rose Landry I bring chips. Real snacks", time: "40m" }] }] },
@@ -701,7 +701,7 @@ window.FB_EXAMPLES = [
   {
     label: "Reddit: a thread",
     cast: [{ name: "Ilya Rozanov", colour: "8" }, { name: "habs_til_i_die", colour: "2" }, { name: "puck_bunny_no_more", colour: "6" }, { name: "BostonGarlicBread", colour: "3" }, { name: "hockey-ModTeam", colour: "5", initials: "M" }],
-    chat: { type: "rdthread", pov: "Ilya Rozanov", rdSub: "hockey", rdSubCol: "4", rdHere: "2.1k people are here" },
+    chat: { type: "rdthread", pov: "Ilya Rozanov", rdSub: "hockey", rdSubCol: "4", rdHere: "2.1k people are here", rdTyped: "rule 4 is my favourite rule", rdOn: true },
     msgs: [["habs_til_i_die", "Saw them at the caf\u00e9 on Saint-Laurent this morning. Same table. LAUGHING. Rozanov bought Hollander a muffin.\n\nSince when are they friends?? Not saying anything, just asking questions.", { time: "4h",
       rdTitle: "Hollander and Rozanov were seen getting coffee together and I need answers", rdFlair: "Rumour", rdN: "892", rdClick: true, rdC: "214",
       cms: [{ from: "puck_bunny_no_more", text: "They played juniors together, they've known each other forever. Rivals are allowed to get coffee", time: "3h", rdN: "412", rdClick: true,
