@@ -5823,7 +5823,7 @@
   var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
-  var FMT_BOXES = "mob fb fb-feed fbm dc tw-feed ig-feed tb-feed twc12-feed twc16-feed tw tw-reply ig igdm tb gm mail twdm wa imsg twc12 twc16".split(" ");
+  var FMT_BOXES = "mob fb fb-feed fbm fbc12 fbc13 fbc17 fbc19 dc tw-feed ig-feed tb-feed twc12-feed twc16-feed tw tw-reply ig igdm tb gm mail twdm wa imsg twc12 twc16".split(" ");
   var FMT_BLOCK = "div p table thead tbody tr td th ul ol li details summary blockquote h1 h2 h3 h4 h5 h6 pre hr".split(" ");
   var FMT_VOID = ["img", "br", "hr", "input"];
   function fmtParse(text) {
@@ -5857,7 +5857,7 @@
   function fmtApp(n, app) {
     var c = (n.classes || []).filter(function (x) { return FMT_BOXES.indexOf(x) >= 0 && x !== "mob"; })[0];
     if (!c) return app;
-    return { "tw-reply": "tw", twdm: "tw", igdm: "ig", twc12: "twc", twc16: "twc" }[c] || c.replace("-feed", "").replace(/^twc1[26]$/, "twc");
+    return { "tw-reply": "tw", twdm: "tw", igdm: "ig", twc12: "twc", twc16: "twc", fbc12: "fb", fbc13: "fb", fbc17: "fb", fbc19: "fb" }[c] || c.replace("-feed", "").replace(/^twc1[26]$/, "twc");
   }
   function fmtLines(n, ind, app, parent) {
     app = fmtApp(n, app || "");
