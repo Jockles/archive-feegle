@@ -87,10 +87,11 @@
 #workskin .ig .counts { display: block; padding: 0.1em 0.9em; font-weight: bold; }
 #workskin .ig .caption { display: block; padding: 0.15em 0.9em; }
 #workskin .ig .caption b,
+#workskin .ig .comment b,
 #workskin .ig .ig-comment b {
   font-weight: bold;
 }
-#workskin .ig .ig-comment { display: block; padding: 0.1em 0.9em; }
+#workskin .ig .comment, #workskin .ig .ig-comment { display: block; padding: 0.1em 0.9em; }
 #workskin .ig .fake-link { color: #00376b; }
 #workskin .ig .time {
   display: block;
@@ -473,7 +474,7 @@
 /* the likes line, names in the caption and comments, and hashtags: blue */
 #workskin .ig.igc12 .counts,
 #workskin .ig.igc12 .caption b,
-#workskin .ig.igc12 .ig-comment b,
+#workskin .ig.igc12 .comment b,
 #workskin .ig.igc12 .fake-link { color: #125688; }
 
 #workskin .ig.igc12 .counts { padding: 0.45em 0.6em 0.15em 0.6em; font-weight: normal; }
@@ -498,10 +499,14 @@
 #workskin .ig.igc12 .ig-view-all { padding: 0.15em 0.6em; color: #a0a0a0; font-size: 1em; }
 
 #workskin .ig.igc12 .caption,
-#workskin .ig.igc12 .ig-comment { padding: 0.15em 0.6em; }
+#workskin .ig.igc12 .comment { padding: 0.15em 0.6em; }
 
 #workskin .ig.igc12 .caption b,
-#workskin .ig.igc12 .ig-comment b { font-weight: normal; }
+#workskin .ig.igc12 .comment b { font-weight: normal; }
+
+/* old name */
+#workskin .ig.igc12 .ig-comment { padding: 0.15em 0.6em; }
+#workskin .ig.igc12 .ig-comment b { color: #125688; font-weight: normal; }
 
 /* ---- Classic Instagram 2012-16: Icons (the bottom row) ---- */
 #workskin .ig-feed.igc12 .nav .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-white.png); }

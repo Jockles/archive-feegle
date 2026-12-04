@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=f6fc48eb" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=b262de6a" id="creator-style">
 </head>
 <body>
 <header>
@@ -95,7 +95,7 @@
 #workskin .fbc13 .counts &gt; span:not(.hide),
 #workskin .fbc17 .counts &gt; span:not(.hide) { margin-right: 0.6em; }
 #workskin .fbc17 .counts &gt; .fb-names + .fb-total,
-#workskin .fbc17 .counts .fb-word { display: none; }</code></pre>
+#workskin .fbc17 .counts .word { display: none; }</code></pre>
 
 <p>The counts line stops floating on the right and becomes a line of its own, with every span showing: the reactions, the number, the comments and the shares, with a gap after each. 2017-19 hides the word Likes, and the names line for now.</p>
 
@@ -104,8 +104,8 @@
 #workskin .fbc17 .stats { display: flex; margin: 0 0.8em; padding: 0; border-top: 1px solid #ced0d4; }
 #workskin .fbc13 .stat,
 #workskin .fbc17 .stat { flex: 1; justify-content: center; margin: 0; font-weight: bold; }
-#workskin .fbc13 .stat .fb-word,
-#workskin .fbc17 .stat .fb-word { display: inline; }
+#workskin .fbc13 .stat .word,
+#workskin .fbc17 .stat .word { display: inline; }
 #workskin .fbc13 .stat .count,
 #workskin .fbc17 .stat .count { display: none; }</code></pre>
 
@@ -117,8 +117,8 @@
 <p>The clickable Like is centred in its share of the row, the same as the other buttons.</p>
 
 <pre><code>/* replies sit in from the comment, with no line down the side */
-#workskin .fbc13 .fb-comment .fb-comment::before,
-#workskin .fbc17 .fb-comment .fb-comment::before { display: none; }</code></pre>
+#workskin .fbc13 .comment .comment::before,
+#workskin .fbc17 .comment .comment::before { display: none; }</code></pre>
 
 <p>This takes away the grey line down the left of a reply.</p>
 
@@ -135,8 +135,8 @@
 <p>Four photos become one big photo across the top and three smaller squares under it, each a third of the width.</p>
 
 <pre><code>/* carousel cards in the older looks: square corners in 2013-16, a little rounding in 2017-19 */
-#workskin .fbc13 .fb-card { border-color: #dddfe2; border-radius: 0; }
-#workskin .fbc17 .fb-card { border-color: #dddfe2; border-radius: 4px; }</code></pre>
+#workskin .fbc13 .card { border-color: #dddfe2; border-radius: 0; }
+#workskin .fbc17 .card { border-color: #dddfe2; border-radius: 4px; }</code></pre>
 
 <p>The carousel cards get a lighter edge, with square corners in 2013-16 and slightly rounded ones in 2017-19.</p>
 
@@ -183,12 +183,12 @@
 #workskin .fbc13 .stat { color: #7f7f7f; font-size: 0.85em; }
 #workskin .fbc13 .stat.liked:not([open]),
 #workskin .fbc13 .tog[open]:not(.liked) { color: #5890ff; }
-#workskin .fbc13 .fb-comments { border-top-color: #e9eaed; }
-#workskin .fbc13 .fb-sort,
-#workskin .fbc13 .fb-more { color: #3b5998; font-weight: normal; }
-#workskin .fbc13 .fb-comment { padding-bottom: 0.55em; border-bottom: 1px solid #e9eaed; }
-#workskin .fbc13 .fb-comment .fb-comment { border-bottom: 0; padding-bottom: 0; }
-#workskin .fbc13 .fb-comment .bottom { color: #9197a3; font-weight: normal; }
+#workskin .fbc13 .comment-list { border-top-color: #e9eaed; }
+#workskin .fbc13 .sort,
+#workskin .fbc13 .more { color: #3b5998; font-weight: normal; }
+#workskin .fbc13 .comment { padding-bottom: 0.55em; border-bottom: 1px solid #e9eaed; }
+#workskin .fbc13 .comment .comment { border-bottom: 0; padding-bottom: 0; }
+#workskin .fbc13 .comment .bottom { color: #9197a3; font-weight: normal; }
 #workskin .fbc13 .footer { border-top-color: #e9eaed; }
 #workskin .fbc13 .footer .msgbar { border-radius: 0; background: none; color: #9197a3; }
 #workskin .fbc13 .nav { background: #f9fafb; }
@@ -215,13 +215,13 @@
 #workskin .fbc17 .mob.fb { color: #1d2129; }
 #workskin .fbc17 .top .detail,
 #workskin .fbc17 .counts,
-#workskin .fbc17 .fb-comment .bottom { color: #90949c; }
-#workskin .fbc17 .fb-comment .bottom { font-weight: normal; }
+#workskin .fbc17 .comment .bottom { color: #90949c; }
+#workskin .fbc17 .comment .bottom { font-weight: normal; }
 #workskin .fbc17 .stat { color: #606770; font-weight: normal; }
 #workskin .fbc17 .stat.liked:not([open]),
 #workskin .fbc17 .tog[open]:not(.liked),
 #workskin .fbc17 .nav .on { color: #4267b2; }
-#workskin .fbc17 .fb-comment .main { background: #f2f3f5; }</code></pre>
+#workskin .fbc17 .comment .main { background: #f2f3f5; }</code></pre>
 
 <p>A brighter blue bar and greys that are a little warmer. A comment's reactions sit in a little white pill on the corner of its bubble. The bar becomes a search box between the send and Messenger buttons, and the tabs move up under it as a row of icons with their words hidden. The bar and the tabs are pinned to the top of the feed, so they stay put while the posts scroll under them.</p>
 
@@ -237,8 +237,8 @@
 
 </details>
 
-<pre><code>#workskin .fbc17 .fb-comment .main { display: table; padding: 0.45em 0.75em; border-radius: 18px; background: #f0f2f5; }
-#workskin .fbc17 .fb-comment .bottom { margin-left: 0.75em; }</code></pre>
+<pre><code>#workskin .fbc17 .comment .main { display: table; padding: 0.45em 0.75em; border-radius: 18px; background: #f0f2f5; }
+#workskin .fbc17 .comment .bottom { margin-left: 0.75em; }</code></pre>
 
 <p>Each comment is a grey bubble that fits its words, with the bottom line lined up under the words.</p>
 

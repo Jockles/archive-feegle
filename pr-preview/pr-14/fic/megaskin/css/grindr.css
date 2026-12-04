@@ -82,8 +82,8 @@
 #workskin .gr .footer .msgbar { flex: 1 1 60%; padding: 0.65em 1em; border-radius: 2em; background: #1b1b1b; color: #8d8d8d; }
 #workskin .gr .footer .btns { display: flex; flex: 1 1 100%; justify-content: space-around; margin-top: 0.6em; }
 #workskin .gr .footer .ic { width: 1.3em; height: 1.3em; }
-/* a yellow Send at the end of the bar, once there are words in it: <span class="gr-send">Send</span> after the msgbar */
-#workskin .gr .footer .gr-send { margin-left: 0.8em; color: #ffcc00; font-weight: bold; }
+/* a yellow Send at the end of the bar, once there are words in it: <span class="send">Send</span> after the msgbar */
+#workskin .gr .footer .send { margin-left: 0.8em; color: #ffcc00; font-weight: bold; }
 
 /* ---------- Grindr: A profile ---------- */
 /* <div class="mob gr gr-profile">: the top bar sits over the photo (X, then any buttons, or a yellow For You tag), then the gr-photo,
