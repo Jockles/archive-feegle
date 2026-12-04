@@ -114,6 +114,7 @@
 #workskin .fb-feed .fb-composer { display: flex; align-items: center; margin: 0 0 6px 0; padding: 0.5em 0.8em 0.7em 0.8em; background: #ffffff; }
 #workskin .fb-feed .fb-composer .msgbar { flex: 1; margin: 0 0.7em; padding: 0.5em 0.9em; border: 1px solid #ced0d4; border-radius: 2em; color: #65676b; }
 #workskin .fb-feed .fb-composer .ic { width: 1.4em; height: 1.4em; }
+#workskin .fb-feed .fb-composer .fb-act { display: none; }
 /* the posts sit edge to edge, with a grey band between them */
 #workskin .fb-feed .mob.fb { width: auto; max-width: none; margin: 0 0 6px 0; border: 0; font-size: 1em; }
 /* the tabs along the bottom: an icon with its word under it. Add on to the open tab */

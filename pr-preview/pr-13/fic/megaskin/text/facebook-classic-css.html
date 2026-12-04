@@ -23,8 +23,10 @@
 #workskin .fbc17 .counts &gt; .reacts { display: inline-flex; margin-right: 0.2em; vertical-align: middle; }
 #workskin .fbc13 .counts &gt; span,
 #workskin .fbc17 .counts &gt; span { display: inline; }
-#workskin .fbc13 .counts &gt; span + span + span,
-#workskin .fbc17 .counts &gt; span + span + span { margin-left: 0.6em; }</code></pre>
+#workskin .fbc13 .counts &gt; span:not(.hide),
+#workskin .fbc17 .counts &gt; span:not(.hide) { margin-right: 0.6em; }
+#workskin .fbc17 .counts &gt; .fb-names,
+#workskin .fbc17 .counts .fb-word { display: none; }</code></pre>
 
 <p>The counts line stops floating on the right and becomes a line of its own, with every span showing: the reactions, the number, the comments and the shares, with a gap before the last two.</p>
 
@@ -66,7 +68,11 @@
 #workskin .fbc13 .header .logo { flex: 1; margin: 0; color: #ffffff; font-size: 1.1em; letter-spacing: 0; text-align: center; }
 #workskin .fbc13 .fb-composer { margin: 0; padding: 0.4em 0.5em; border-bottom: 1px solid #c4cde0; background: #f6f7f9; }
 #workskin .fbc13 .fb-composer .avatar { display: none; }
-#workskin .fbc13 .fb-composer .msgbar { margin: 0 0.5em 0 0; border-color: #c4cde0; border-radius: 3px; background: #ffffff; color: #9197a3; }
+#workskin .fbc13 .fb-composer .msgbar,
+#workskin .fbc13 .fb-composer &gt; .ic { display: none; }
+#workskin .fbc13 .fb-composer .fb-act { display: flex; flex: 1; align-items: center; justify-content: center; padding: 0.35em 0; color: #4e5665; font-size: 0.9em; font-weight: bold; white-space: nowrap; }
+#workskin .fbc13 .fb-composer .fb-act + .fb-act { border-left: 1px solid #dddfe2; }
+#workskin .fbc13 .fb-composer .fb-act .ic { width: 1.3em; height: 1.3em; margin-right: 0.4em; opacity: 0.55; }
 #workskin .mob.fb.fbc13,
 #workskin .fbc13 .mob.fb { border: 1px solid #c4cde0; border-radius: 3px; color: #141823; }
 #workskin .fb-feed.fbc13 .mob.fb { margin: 0.55em 0.5em; }
@@ -74,7 +80,8 @@
 #workskin .fbc13 .top .who { color: #3b5998; }
 #workskin .fbc13 .top .detail,
 #workskin .fbc13 .counts { color: #9197a3; }
-#workskin .fbc13 .counts &gt; .reacts { display: none; }
+#workskin .fbc13 .counts &gt; .reacts,
+#workskin .fbc13 .counts &gt; .fb-names { display: none; }
 #workskin .fbc13 .stats { margin: 0 0.6em; border-top-color: #e9eaed; }
 #workskin .fbc13 .stat { color: #7f7f7f; font-size: 0.85em; }
 #workskin .fbc13 .stat.liked:not([open]),
