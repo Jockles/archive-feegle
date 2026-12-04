@@ -1,9 +1,10 @@
 /* >>>>>>>>>> MODULE: Facebook (start) >>>>>>>>>> */
 
-/* ---------- MODULE: FACEBOOK   (classes: fb, beside mob post) ---------- */
+/* ---------- MODULE: FACEBOOK   (classes: fb, beside mob post; fb-feed, beside mob app) ---------- */
 
 /* Facebook as it looks now (12-2025), light and dark.
    A post: <div class="mob fb post"> with top / text / photo / counts / stats / fb-comments / footer.
+   The feed: <div class="mob fb-feed app"> with app-screen (header, fb-composer, the posts) and nav.
    Add theme-dark for the dark look. */
 
 /* ---------- Facebook: The post ---------- */
@@ -11,7 +12,8 @@
 
 /* top: picture, name, time, and the ... menu on the right */
 #workskin .fb .top { position: relative; min-height: 40px; margin: 0; padding: 0.75em 2.6em 0.5em 3.95em; }
-#workskin .fb .avatar { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background-color: #8a8d91; color: #ffffff; font-size: 0.85em; font-weight: bold; }
+#workskin .fb .avatar,
+#workskin .fb-feed .avatar { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background-color: #8a8d91; color: #ffffff; font-size: 0.85em; font-weight: bold; }
 #workskin .fb .top .avatar { position: absolute; top: 0.75em; left: 0.8em; }
 #workskin .fb .top .who { display: block; padding-top: 0.15em; font-weight: bold; }
 #workskin .fb .top .detail { display: block; color: #65676b; font-size: 0.8em; }
@@ -61,23 +63,103 @@
 #workskin .fb .footer { margin: 0; padding: 0.5em 0.8em; border-top: 1px solid #ced0d4; color: #65676b; }
 #workskin .fb .footer .msgbar { display: block; padding: 0.45em 0.9em; border-radius: 2em; background: #f0f2f5; color: #65676b; }
 
+/* ---------- Facebook: The feed ---------- */
+/* the home screen: the top bar, the "What's on your mind?" box and the posts scroll together, and the tabs stay at the bottom */
+#workskin .mob.fb-feed { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }
+#workskin .fb-feed .app-screen { max-height: 600px; overflow-y: auto; overflow-x: hidden; background: #c9ccd1; }
+/* no-scroll switches the feed's scrolling off */
+#workskin .fb-feed.no-scroll .app-screen { max-height: none; overflow-y: visible; }
+#workskin .fb-feed .header > br,
+#workskin .fb-feed .fb-composer > br,
+#workskin .fb-feed .nav > br { display: none; }
+/* the top bar: the menu lines, the wordmark, then the icons on the right */
+#workskin .fb-feed .header { display: flex; align-items: center; margin: 0; padding: 0.45em 0.8em; background: #ffffff; }
+#workskin .fb-feed .header .logo { margin-right: auto; color: #0866ff; font-size: 1.75em; font-weight: bold; letter-spacing: -0.04em; line-height: 1.2; }
+#workskin .fb-feed .header .ic { width: 1.35em; height: 1.35em; margin-left: 0.9em; }
+#workskin .fb-feed .header .ic-ig-lines { margin: 0 0.5em 0 0; }
+/* "What's on your mind?" */
+#workskin .fb-feed .fb-composer { display: flex; align-items: center; margin: 0 0 6px 0; padding: 0.5em 0.8em 0.7em 0.8em; background: #ffffff; }
+#workskin .fb-feed .fb-composer .msgbar { flex: 1; margin: 0 0.7em; padding: 0.5em 0.9em; border: 1px solid #ced0d4; border-radius: 2em; color: #65676b; }
+#workskin .fb-feed .fb-composer .ic { width: 1.4em; height: 1.4em; }
+/* the posts sit edge to edge, with a grey band between them */
+#workskin .fb-feed .mob.fb { width: auto; max-width: none; margin: 0 0 6px 0; border: 0; }
+/* the tabs along the bottom: an icon with its word under it. Add on to the open tab */
+#workskin .fb-feed .nav { display: flex; margin: 0; border-top: 1px solid #ced0d4; background: #ffffff; }
+#workskin .fb-feed .nav > span { flex: 1; padding: 0.5em 0 0.4em 0; color: #65676b; font-size: 0.68em; text-align: center; white-space: nowrap; }
+#workskin .fb-feed .nav .ic { display: block; width: 2.1em; height: 2.1em; margin: 0 auto 0.2em auto; }
+#workskin .fb-feed .nav .on { color: #0866ff; }
+
 /* ---------- Facebook: Dark theme (theme-dark) ---------- */
 #workskin .mob.fb.theme-dark { border-color: #3e4042; background: #242526; color: #e4e6eb; }
 #workskin .fb.theme-dark .top .detail,
+#workskin .fb-feed.theme-dark .fb .top .detail,
 #workskin .fb.theme-dark .top .menu,
+#workskin .fb-feed.theme-dark .fb .top .menu,
 #workskin .fb.theme-dark .counts,
+#workskin .fb-feed.theme-dark .fb .counts,
 #workskin .fb.theme-dark .stat,
+#workskin .fb-feed.theme-dark .fb .stat,
 #workskin .fb.theme-dark .fb-badge,
+#workskin .fb-feed.theme-dark .fb .fb-badge,
 #workskin .fb.theme-dark .fb-comment .bottom,
+#workskin .fb-feed.theme-dark .fb .fb-comment .bottom,
 #workskin .fb.theme-dark .fb-more,
-#workskin .fb.theme-dark .footer { color: #b0b3b8; }
+#workskin .fb-feed.theme-dark .fb .fb-more,
+#workskin .fb.theme-dark .footer,
+#workskin .fb-feed.theme-dark .fb .footer { color: #b0b3b8; }
 #workskin .fb.theme-dark .stat.liked,
+#workskin .fb-feed.theme-dark .fb .stat.liked,
 #workskin .fb.theme-dark .fake-link,
-#workskin .fb.theme-dark a:not(.tl) { color: #2d88ff; }
-#workskin .fb.theme-dark .photo .img-desc { background: #3a3b3c; color: #b0b3b8; }
+#workskin .fb-feed.theme-dark .fb .fake-link,
+#workskin .fb.theme-dark a:not(.tl),
+#workskin .fb-feed.theme-dark .fb a:not(.tl) { color: #2d88ff; }
+#workskin .fb.theme-dark .photo .img-desc,
+#workskin .fb-feed.theme-dark .fb .photo .img-desc { background: #3a3b3c; color: #b0b3b8; }
 #workskin .fb.theme-dark .fb-comments,
-#workskin .fb.theme-dark .footer { border-top-color: #3e4042; }
-#workskin .fb.theme-dark .fb-comment .fb-comment::before { border-left-color: #3e4042; }
-#workskin .fb.theme-dark .footer .msgbar { background: #3a3b3c; color: #b0b3b8; }
+#workskin .fb-feed.theme-dark .fb .fb-comments,
+#workskin .fb.theme-dark .footer,
+#workskin .fb-feed.theme-dark .fb .footer { border-top-color: #3e4042; }
+#workskin .fb.theme-dark .fb-comment .fb-comment::before,
+#workskin .fb-feed.theme-dark .fb .fb-comment .fb-comment::before { border-left-color: #3e4042; }
+#workskin .fb.theme-dark .footer .msgbar,
+#workskin .fb-feed.theme-dark .fb .footer .msgbar { background: #3a3b3c; color: #b0b3b8; }
+#workskin .mob.fb-feed.theme-dark { border-color: #3e4042; background: #242526; color: #e4e6eb; }
+#workskin .fb-feed.theme-dark .app-screen { background: #18191a; }
+#workskin .fb-feed.theme-dark .header,
+#workskin .fb-feed.theme-dark .fb-composer,
+#workskin .fb-feed.theme-dark .nav,
+#workskin .fb-feed.theme-dark .mob.fb { border-color: #3e4042; background: #242526; color: #e4e6eb; }
+#workskin .fb-feed.theme-dark .header .logo { color: #e4e6eb; }
+#workskin .fb-feed.theme-dark .fb-composer .msgbar { border-color: #3e4042; color: #b0b3b8; }
+#workskin .fb-feed.theme-dark .nav > span { color: #b0b3b8; }
+#workskin .fb-feed.theme-dark .nav .on { color: #2d88ff; }
+
+/* ---------- Facebook: Icons ---------- */
+/* the icons are pictures, with a symbol behind them for readers with the workskin off: <span class="ic ic-search">&#128269;</span> */
+#workskin .fb .ic,
+#workskin .fb-feed .ic { display: inline-block; overflow: hidden; text-indent: -100em; white-space: nowrap; vertical-align: middle; background-repeat: no-repeat; background-position: center; background-size: contain; }
+#workskin .fb-feed .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-black.png); }
+#workskin .fb-feed .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-black.png); }
+#workskin .fb-feed .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-black.png); }
+#workskin .fb-feed .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-black.png); }
+#workskin .fb-feed .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-black.png); }
+#workskin .fb-feed .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-black.png); }
+#workskin .fb-feed .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-black.png); }
+#workskin .fb-feed .ic.ic-ig-follow { background-image: url(https://images.squidge.org/images/2026/11/19/ig-follow-black.png); }
+#workskin .fb-feed .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-black.png); }
+#workskin .fb-feed .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-black.png); }
+#workskin .fb-feed .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-profile-black.png); }
+/* Facebook icons, dark */
+#workskin .fb-feed.theme-dark .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-white.png); }
+#workskin .fb-feed.theme-dark .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-ig-follow { background-image: url(https://images.squidge.org/images/2026/11/19/ig-follow-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-profile-white.png); }
 
 /* <<<<<<<<<< MODULE: Facebook (end) <<<<<<<<<< */
