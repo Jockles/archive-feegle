@@ -2175,7 +2175,7 @@
       if (t(m.waReacts)) to.push('  <p class="reacts"><span class="hide">[Reaction: </span>' + symbols(esc(t(m.waReacts))) + '<span class="hide">]</span></p>');
       to.push("</div>");
       var seen = fbmSeen(m);
-      if (seen.length) { endRow(); last = ""; body.push('<p class="seen"><span class="hide">[Seen by </span>' + seen.map(function (x) { return circle("avatar", x); }).join('<span class="hide">, </span>') + '<span class="hide">]</span></p>'); }
+      if (seen.length) { endRow(); last = ""; body.push('<p class="status"><span class="hide">[Seen by </span>' + seen.map(function (x) { return circle("avatar", x); }).join('<span class="hide">, </span>') + '<span class="hide">]</span></p>'); }
     });
     endRow();
     L = L.concat(ind(body, 2));
@@ -6957,7 +6957,7 @@
     kids(body).forEach(function (n) {
       if (is(n, "p.mob-sys")) { b.msgs.push(newMsg("sys", textBack(inl(n)))); return; }
       if (is(n, "p.who")) { b.group = true; known.push(personIn(n)); return; }
-      if (is(n, "p.seen")) {
+      if (is(n, "p.status")) {
         var lastM = b.msgs[b.msgs.length - 1]; if (!lastM || lastM.from === "sys" || t(lastM.seenBy)) no();
         lastM.seenBy = Array.prototype.filter.call(n.children, function (x) { return !is(x, "span.hide"); }).map(function (a) { if (!is(a, "span.avatar")) no(); return nameOf(picPerson(a)); }).join(", ");
         return;
