@@ -569,8 +569,8 @@
         if (link.url.trim() && link.showUrl) inner.push('<p><span class="fake-link">' + esc(link.url.trim()) + "</span></p>");
         var lk = ['<div class="link-card">'];
         var li = picUrl(link.img), vid = picUrl(link.video || "");
-        if (vid) lk.push('  <div class="link-img video"><iframe src="' + esc(vid) + '" frameborder="0" title="' + esc(link.title.trim()) + '"></iframe>' +
-          (link.imgdesc.trim() ? '<p class="video-desc">[' + esc(link.imgdesc.trim()) + "]</p>" : "") + "</div>");
+        if (vid) lk.push('  <div class="link-img video">', '    <p><iframe src="' + esc(vid) + '" frameborder="0" title="' + esc(link.title.trim()) + '"></iframe></p>' +
+          (link.imgdesc.trim() ? '\n    <p class="video-desc">[' + esc(link.imgdesc.trim()) + "]</p>" : ""), "  </div>");
         else if (li) lk.push('  <p class="link-img' + (link.vidMode === "still" ? " video" : "") + '"><img src="' + esc(li) + '" alt="' + esc(link.alt) + '"></p>');
         else if (link.imgdesc.trim()) lk.push('  <p class="link-img text">[' + esc(link.imgdesc.trim()) + "]</p>");
         if (link.title.trim()) lk.push('  <p class="link-title">' + esc(link.title.trim()) + "</p>");
@@ -1448,7 +1448,8 @@
   function fbName(c) { return isProfile(c) ? pSpan("name", c, null, nameOf(c)) : esc(nameOf(c)); }
   function fbCommentHTML(cm) {
     var c = char(cm.from); if (!c) return [];
-    var L = ['<div class="fb-comment">', "  " + circle("avatar", c, null),
+    var av = circle("avatar", c, null);
+    var L = ['<div class="fb-comment">', "  <p" + av.slice(5, -7) + "</p>", // the picture is a p, so AO3 keeps it where it is
       '  <p class="main"><span class="who">' + fbName(c) + (cm.author ? '<span class="fb-badge">Author</span>' : "") + "</span>" + fbText(t(cm.text)).replace(/\s*\n\s*/g, "<br>") +
         (t(cm.reacts) ? '<span class="reacts">' + symbols(esc(t(cm.reacts))) + "</span>" : "") + "</p>", // the reactions sit at the end of the words
       '  <p class="bottom">' + (t(cm.time) ? "<span>" + esc(t(cm.time)) + "</span>" : "") + "<span>Like</span><span>Reply</span></p>"];
@@ -1700,7 +1701,7 @@
       if (b.group && !out && last !== m.from) body.push('<p class="who">' + fbName(c) + "</p>");
       last = m.from;
       body.push('<div class="msg ' + (out ? "out" : "in") + '">', '  <p>' + hideLabel(nameOf(c)) + symbols(mailFmt(t(m.text))) + "</p>");
-      if (t(m.waReacts)) body.push('  <span class="reacts"><span class="hide">[Reaction: </span>' + symbols(esc(t(m.waReacts))) + '<span class="hide">]</span></span>');
+      if (t(m.waReacts)) body.push('  <p class="reacts"><span class="hide">[Reaction: </span>' + symbols(esc(t(m.waReacts))) + '<span class="hide">]</span></p>');
       body.push("</div>");
     });
     L = L.concat(ind(body, 2));
@@ -1982,8 +1983,8 @@
   function twMedia(m, video, pics) {
     if (video && m.vidMode === "still") return twStill(m);
     var v = video ? picUrl(m.vUrl) : "";
-    if (v) return ['<div class="photos video"><iframe src="' + esc(v) + '" frameborder="0" title="' + esc(t(m.vTitle) || "Video") + '"></iframe>' +
-      (t(m.vDesc) ? '<p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>" : "") + "</div>"];
+    if (v) return ['<div class="photos video">', '  <p><iframe src="' + esc(v) + '" frameborder="0" title="' + esc(t(m.vTitle) || "Video") + '"></iframe></p>'].concat(
+      t(m.vDesc) ? ['  <p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>"] : [], ["</div>"]); // the video in its own p, so AO3 keeps it where it is
     var ph = pics ? (m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); }).slice(0, 4) : [];
     if (!ph.length) return [];
     function img(p) { return '<img ' + (p.land ? 'class="landscape" ' : "") + 'src="' + esc(picUrl(p.url)) + '" alt="' + esc(p.alt) + '">'; }
@@ -5869,7 +5870,9 @@
     var who = main.shift(), wk = inl(who);
     if (is(wk[wk.length - 1], "span.fb-badge")) { if (wk.pop().textContent !== "Author") no(); cm.author = true; }
     var nameBox = document.createElement("span"); wk.forEach(function (n) { nameBox.appendChild(n.cloneNode(true)); });
-    cm.from = fbWho(ks[0], nameBox).id;
+    if (!is(ks[0], "p.avatar")) no();
+    var avs = document.createElement("span"); Array.prototype.forEach.call(ks[0].attributes, function (a) { avs.setAttribute(a.name, a.value); }); avs.innerHTML = ks[0].innerHTML;
+    cm.from = fbWho(avs, nameBox).id;
     if (is(main[main.length - 1], "span.reacts")) cm.reacts = main.pop().textContent;
     cm.text = fbTextBack(main);
     var bt = inl(ks[2]);
@@ -6029,7 +6032,7 @@
       if (out && !char(b.pov)) b.pov = who(name).id;
       var from = out ? char(b.pov) : who(name);
       var m = newMsg(from.id, fbTextBack(ns));
-      if (mk[1]) { if (!is(mk[1], "span.reacts") || mk[2]) no(); var rc = mk[1].cloneNode(true); rc.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); m.waReacts = rc.textContent; }
+      if (mk[1]) { if (!is(mk[1], "p.reacts") || mk[2]) no(); var rc = mk[1].cloneNode(true); rc.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); m.waReacts = rc.textContent; }
       b.msgs.push(m);
     });
     if (b.group) gpBack(b, av); else looks(others(b)[0], av);
@@ -6755,6 +6758,11 @@
           hit = true;
         });
       });
+      // pictures, reactions and videos that sat loose in a div are now in a p of their own, so AO3 keeps them in place
+      var toP = function (x) { var np = document.createElement("p"); Array.prototype.forEach.call(x.attributes, function (a) { np.setAttribute(a.name, a.value); }); np.innerHTML = x.innerHTML; x.parentNode.replaceChild(np, x); hit = true; };
+      Array.prototype.slice.call(c.querySelectorAll("div.fb-comment > span.avatar")).forEach(toP);
+      if (c.matches(".mob.fbm")) Array.prototype.slice.call(c.querySelectorAll("div.msg > span.reacts")).forEach(toP);
+      Array.prototype.slice.call(c.querySelectorAll("div.photos.video > iframe, div.link-img.video > iframe")).forEach(function (f) { var np = document.createElement("p"); f.parentNode.replaceChild(np, f); np.appendChild(f); hit = true; });
       // a comment's reactions were last in its bottom line: now they're at the end of its words
       Array.prototype.slice.call(c.querySelectorAll("div.fb-comment > p.bottom > span.reacts")).forEach(function (r) {
         var mn = r.parentNode.parentNode.querySelector(":scope > p.main"); if (!mn) return;
