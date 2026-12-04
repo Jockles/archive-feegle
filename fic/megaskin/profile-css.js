@@ -10,6 +10,8 @@
 // and returns { css, slug, p, name }.
 (function () {
   var APPS = [
+    { key: "wa", label: "WhatsApp", sel: ["wa"], nohandle: true },
+    { key: "imsg", label: "iMessage", sel: ["imsg"], nohandle: true },
     { key: "tw", label: "Twitter/X", sel: ["tw", "tw-reply", "twc12", "twc16"], namesel: ["tw", "tw-reply", "twdm", "twc12", "twc16"] },
     { key: "ig", label: "Instagram", sel: ["ig", "igdm"] },
     { key: "tb", label: "Tumblr", sel: ["tb"] },
