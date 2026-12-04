@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=02a37239" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=580dad28" id="creator-style">
 </head>
 <body>
 <header>
@@ -149,14 +149,32 @@
 <h3 id="s25-4">25.4 Reactions and Buttons</h3>
 
 <pre><code>/* counts: the reaction emoji, then the numbers. Now, only the emoji show, on the right; the buttons below show the numbers */
-#workskin .fb .counts { float: right; margin: 0; padding: 0.55em 0.8em; color: #65676b; font-size: 0.85em; }
+#workskin .fb .counts { display: flex; align-items: center; float: right; height: 2.95em; margin: 0; padding: 0 0.8em; color: #65676b; font-size: 0.88em; }
 #workskin .fb .counts &gt; span { display: none; }
-#workskin .fb .counts &gt; .reacts { display: inline; }
+#workskin .fb .counts &gt; .reacts { display: flex; }
+/* each reaction sits in a small circle, a little over the next one: &lt;span class="reacts"&gt;&lt;span&gt;&amp;#128077;&lt;/span&gt;&lt;span&gt;&amp;#10084;&amp;#65039;&lt;/span&gt;&lt;/span&gt; */
+#workskin .fb .counts .reacts &gt; span { position: relative; width: 1.25em; height: 1.25em; overflow: hidden; margin-left: -0.3em; border: 2px solid #ffffff; border-radius: 50%; background-color: #ffffff; font-size: 1em; line-height: 1.25em; text-align: center; }
+#workskin .fb .counts .reacts &gt; span:first-child { margin-left: 0; z-index: 3; }
+#workskin .fb .counts .reacts &gt; span:nth-child(2) { z-index: 2; }
 /* the buttons: each holds its word and its number. Now, the number shows */
-#workskin .fb .stats { display: flex; margin: 0; padding: 0 0.8em; }
-#workskin .fb .stat { display: inline-block; margin: 0 1.1em 0 0; padding: 0.55em 0; color: #65676b; font-size: 0.88em; }
+#workskin .fb .stats { display: flex; align-items: center; height: 2.6em; margin: 0; padding: 0 0.8em; }
+#workskin .fb .stat { display: flex; align-items: center; margin: 0 1.5em 0 0; padding: 0; color: #65676b; font-size: 0.88em; }
 #workskin .fb .stat .fb-word { display: none; }
-#workskin .fb .stat.liked { color: #0866ff; }</code></pre>
+#workskin .fb .stat.liked:not([open]),
+#workskin .fb .tog[open]:not(.liked) { color: #0866ff; }
+/* each button starts with its icon: &lt;span class="ic ic-fb-like"&gt;&amp;#128077;&lt;/span&gt;, ic-comment or ic-forward. The icons are grey until Liked */
+#workskin .fb .stat .ic { width: 1.35em; height: 1.35em; margin-right: 0.4em; opacity: 0.6; }
+#workskin .fb .stat .ic-fb-like,
+#workskin .fb .stat.liked:not([open]) .ic,
+#workskin .fb .tog[open]:not(.liked) .ic { opacity: 1; }
+/* a Like you can click: &lt;details class="stat likes tog"&gt;&lt;summary&gt; the icon, word and count &lt;/summary&gt;&lt;/details&gt;, with the count as &lt;span class="off"&gt;214&lt;/span&gt;&lt;span class="on"&gt;215&lt;/span&gt;. A click turns it blue, or grey again if it starts liked */
+#workskin .fb .tog { display: block; }
+#workskin .fb .tog summary { display: flex; align-items: center; list-style: none; cursor: pointer; }
+#workskin .fb .tog summary::-webkit-details-marker { display: none; }
+#workskin .fb .tog summary::marker { content: ""; }
+#workskin .fb .tog .on,
+#workskin .fb .tog[open] .off { display: none; }
+#workskin .fb .tog[open] .on { display: inline; }</code></pre>
 
 <p>The counts line floats to the right, and everything in it is hidden except the reaction emoji. The buttons sit in a row below, grey, with their words hidden so only the emoji and the numbers show. <code>liked</code> turns the likes button blue.</p>
 
@@ -325,8 +343,10 @@
 #workskin .fb-feed.theme-dark .fb .fb-more,
 #workskin .fb.theme-dark .footer,
 #workskin .fb-feed.theme-dark .fb .footer { color: #b0b3b8; }
-#workskin .fb.theme-dark .stat.liked,
-#workskin .fb-feed.theme-dark .fb .stat.liked,
+#workskin .fb.theme-dark .stat.liked:not([open]),
+#workskin .fb.theme-dark .tog[open]:not(.liked),
+#workskin .fb-feed.theme-dark .fb .stat.liked:not([open]),
+#workskin .fb-feed.theme-dark .fb .tog[open]:not(.liked),
 #workskin .fb.theme-dark .fake-link,
 #workskin .fb-feed.theme-dark .fb .fake-link,
 #workskin .fb.theme-dark a:not(.tl),

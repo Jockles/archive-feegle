@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=02a37239" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=580dad28" id="creator-style">
 </head>
 <body>
 <header>
@@ -94,7 +94,11 @@
 #workskin .fbc12 .counts,
 #workskin .fbc13 .counts,
 #workskin .fbc17 .counts,
-#workskin .fbc19 .counts { float: none; padding: 0.55em 0.8em; }
+#workskin .fbc19 .counts { display: block; float: none; height: auto; padding: 0.55em 0.8em; font-size: 0.85em; }
+#workskin .fbc12 .counts &gt; .reacts,
+#workskin .fbc13 .counts &gt; .reacts,
+#workskin .fbc17 .counts &gt; .reacts,
+#workskin .fbc19 .counts &gt; .reacts { display: inline-flex; margin-right: 0.2em; vertical-align: middle; }
 #workskin .fbc12 .counts &gt; span,
 #workskin .fbc13 .counts &gt; span,
 #workskin .fbc17 .counts &gt; span,
@@ -114,7 +118,7 @@
 #workskin .fbc12 .stat,
 #workskin .fbc13 .stat,
 #workskin .fbc17 .stat,
-#workskin .fbc19 .stat { flex: 1; margin: 0; text-align: center; font-weight: bold; }
+#workskin .fbc19 .stat { flex: 1; justify-content: center; margin: 0; font-weight: bold; }
 #workskin .fbc12 .stat .fb-word,
 #workskin .fbc13 .stat .fb-word,
 #workskin .fbc17 .stat .fb-word,
@@ -146,7 +150,8 @@
 <pre><code>#workskin .fbc19 .header .logo { color: #1877f2; }
 #workskin .fbc19 .header .ic { width: 2.1em; height: 2.1em; margin-left: 0.4em; border-radius: 50%; background-color: #e4e6eb; background-size: 55%; }
 #workskin .fbc19 .header .ic-ig-lines { margin: 0 0.4em 0 0; background-color: transparent; background-size: contain; width: 1.35em; height: 1.35em; }
-#workskin .fbc19 .stat.liked,
+#workskin .fbc19 .stat.liked:not([open]),
+#workskin .fbc19 .tog[open]:not(.liked),
 #workskin .fbc19 .nav .on { color: #1877f2; }
 #workskin .fbc19 .fb-comment .main,
 #workskin .fbc17 .fb-comment .main { display: table; padding: 0.45em 0.75em; border-radius: 18px; background: #f0f2f5; }
@@ -154,7 +159,8 @@
 #workskin .fbc17 .fb-comment .bottom { margin-left: 0.75em; }
 #workskin .mob.fb-feed.fbc19.theme-dark .header .ic,
 #workskin .fbc19.theme-dark .fb-comment .main { background-color: #3a3b3c; }
-#workskin .fbc19.theme-dark .stat.liked,
+#workskin .fbc19.theme-dark .stat.liked:not([open]),
+#workskin .fbc19.theme-dark .tog[open]:not(.liked),
 #workskin .fbc19.theme-dark .nav .on { color: #2d88ff; }
 #workskin .fbc19.theme-dark .stats { border-top-color: #3e4042; }</code></pre>
 
@@ -204,8 +210,10 @@
 #workskin .fbc13 .stats { margin: 0 0.6em; border-top-color: #e9eaed; }
 #workskin .fbc12 .stat,
 #workskin .fbc13 .stat { color: #7f7f7f; font-size: 0.85em; }
-#workskin .fbc12 .stat.liked,
-#workskin .fbc13 .stat.liked { color: #5890ff; }
+#workskin .fbc12 .stat.liked:not([open]),
+#workskin .fbc12 .tog[open]:not(.liked),
+#workskin .fbc13 .stat.liked:not([open]),
+#workskin .fbc13 .tog[open]:not(.liked) { color: #5890ff; }
 #workskin .fbc12 .fb-comments,
 #workskin .fbc13 .fb-comments { border-top-color: #e9eaed; }
 #workskin .fbc12 .fb-sort,
@@ -239,7 +247,15 @@
 
 <pre><code>#workskin .fbc12 .header { background-image: linear-gradient(180deg, #7f94c0 0%, #4c66a4 50%, #3b5998 51%, #2f4a85 100%); }
 #workskin .fbc12 .stats { display: flex; margin: 0; padding: 0 0.8em; background: #f6f7f9; }
-#workskin .fbc12 .stat { flex: none; margin-right: 0.3em; text-align: left; color: #3b5998; }
+#workskin .fbc12 .stat { flex: none; justify-content: flex-start; margin-right: 0.3em; color: #3b5998; }
+#workskin .fbc12 .stat .ic { display: none; }
+#workskin .fbc12 .tog summary,
+#workskin .fbc13 .tog summary,
+#workskin .fbc17 .tog summary,
+#workskin .fbc19 .tog summary { justify-content: center; }
+#workskin .fbc12 .tog summary { justify-content: flex-start; }
+#workskin .fbc12 .stat.likes.tog::after { content: none; }
+#workskin .fbc12 .tog.likes summary::after { content: "\00a0\00b7"; color: #9197a3; }
 #workskin .fbc12 .stat.shares { display: none; }
 #workskin .fbc12 .stat.likes::after { content: "\00a0\00b7"; color: #9197a3; }
 #workskin .fbc12 .nav { display: none; }</code></pre>
@@ -268,7 +284,8 @@
 #workskin .fbc17 .fb-comment .bottom { color: #90949c; }
 #workskin .fbc17 .fb-comment .bottom { font-weight: normal; }
 #workskin .fbc17 .stat { color: #606770; font-weight: normal; }
-#workskin .fbc17 .stat.liked,
+#workskin .fbc17 .stat.liked:not([open]),
+#workskin .fbc17 .tog[open]:not(.liked),
 #workskin .fbc17 .nav .on { color: #4267b2; }
 #workskin .fbc17 .fb-comment .main { background: #f2f3f5; }</code></pre>
 
