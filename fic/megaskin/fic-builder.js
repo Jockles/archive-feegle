@@ -65,9 +65,11 @@
   var uid = 0;
   function nid(p) { uid += 1; return p + Date.now().toString(36) + uid; }
 
+  // one empty box of differences for each app the Profile Maker knows
+  function appsBlank() { var o = {}; MP.APPS.forEach(function (a) { o[a.key] = {}; }); return o; }
   function newProfile(name) {
     return { slug: "", slugTouched: false, pic: "", piccol: "#c06a1f", namecol: "#d2782a", handle: "", email: "",
-      apps: { tw: {}, ig: {}, tb: {}, gm: {}, dc: {} }, dccolon: false, dccol: "#e8734a", dctag: "", dctagemoji: "❤️", dctagpic: "", tbsq: false,
+      apps: appsBlank(), dccolon: false, dccol: "#e8734a", dctag: "", dctagemoji: "❤️", dctagpic: "", tbsq: false,
       saved: [], accounts: [], wallcolon: false, wallcol: "#dfeaf6", wallpic: "" };
   }
   function newChar(name, kind) {
@@ -2179,7 +2181,7 @@
   function get(path) { return path.split(".").reduce(function (o, k) { return o == null ? o : o[k]; }, S); }
   function set(path, v) {
     var ks = path.split("."), last = ks.pop();
-    var o = ks.reduce(function (o, k) { return o[k]; }, S);
+    var o = ks.reduce(function (o, k) { if (o[k] == null) o[k] = {}; return o[k]; }, S); // a box saved before its app was added is made when it's first typed in
     o[last] = v;
   }
   // help under each box, shown when Help text is pressed (tutorial.js and tutorial.css).
@@ -2631,6 +2633,9 @@
     "cast.N.prof.apps.ig.name": "Their name on Instagram, if it isn't the same as above. Leave a box empty to use the one above.",
     "cast.N.prof.apps.tb.name": "Their name on Tumblr, if it isn't the same as above. Leave a box empty to use the one above.",
     "cast.N.prof.apps.gm.name": "Their name in emails, if it isn't the same as above. Leave it empty to use the one above.",
+    "cast.N.prof.apps.wa.name": "Their name in WhatsApp chats, if it isn't the same as above. Leave it empty to use the one above.",
+    "cast.N.prof.apps.imsg.name": "Their name in iMessage chats, if it isn't the same as above. Leave it empty to use the one above.",
+    "cast.N.prof.apps.fb.name": "Their name on Facebook and Messenger, if it isn't the same as above. Leave it empty to use the one above.",
     "cast.N.prof.apps.dc.name": "Their name on Discord, if it isn't the same as above. Leave a box empty to use the one above.",
     "cast.N.ighandle": "Their username on Instagram. Leave it empty to use their name in small letters.",
     "blocks.N.msgs.N.contact": "Shares someone's contact: a card with their picture and name, and a 'Message' button. Pick them from the cast. The message words aren't used.",
@@ -2788,7 +2793,7 @@
       h.push('<h4 class="fb-h">Differences on specific apps</h4><p class="hint">Only fill in what\'s different.</p>');
       MP.APPS.forEach(function (a) {
         h.push('<div class="fb-app"><b>' + a.label + "</b>" + field(Q + ".apps." + a.key + ".pic", "", { type: "url", ph: "Picture link" }) +
-          field(Q + ".apps." + a.key + ".name", "", { ph: "Name" }) + (a.key === "gm" ? "" : field(Q + ".apps." + a.key + ".handle", "", { ph: "Handle" })) + "</div>");
+          field(Q + ".apps." + a.key + ".name", "", { ph: "Name" }) + (a.nohandle ? "" : field(Q + ".apps." + a.key + ".handle", "", { ph: "Handle" })) + "</div>");
       });
       h.push('<div class="fb-row">' + field(Q + ".dccolon", "Different name colour on Discord", { type: "check" }) + field(Q + ".dccol", "", { type: "color" }) + "</div>");
       h.push('<div class="fb-row">' + field(Q + ".dctag", "Discord server tag", { ph: "PUCK", cls: "fb-time" }) + field(Q + ".dctagemoji", "", { ph: "❤️", cls: "fb-emoji" }) +
