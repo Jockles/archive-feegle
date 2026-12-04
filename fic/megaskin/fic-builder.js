@@ -1969,7 +1969,7 @@
   function grName(c) { return isProfile(c) ? pSpan("name", c, null, nameOf(c)) : grEsc(nameOf(c)); }
   function grPic(u, alt, desc, land) {
     u = picUrl(u);
-    return '<span class="photo">' + (u ? "<img " + (land ? 'class="landscape" ' : "") + 'src="' + esc(u) + '" alt="' + esc(t(alt)) + '">' : '<span class="img-desc">[' + grEsc(t(desc)) + "]</span>") + "</span>";
+    return '<span class="photo">' + (u ? "<img " + (land ? 'class="landscape" ' : "") + 'src="' + esc(u) + '" alt="' + esc(t(alt)) + '">' : '<span class="img-desc">[' + (t(desc) ? grEsc(t(desc)) : "A photo") + "]</span>") + "</span>";
   }
   function grBox(b, cls) { return ["mob", "gr"].concat(cls ? [cls] : [], b.width ? [b.width] : [], b.scroll ? [b.scroll] : []).join(" "); }
   // a message with a photo, a video or a map is a gallery: no words, and no tail
