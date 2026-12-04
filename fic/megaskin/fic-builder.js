@@ -1457,13 +1457,15 @@
   // the numbers under the post: the reaction emoji, then the numbers (each with its hidden word for readers with the style off)
   function fbCounts(m) {
     var items = [];
-    if (t(m.fbN)) items.push({ h: "<span> " + esc(t(m.fbN)) + "</span>", tail: " " + plural(m.fbN, "reaction", "reactions") });
-    if (t(m.fbC)) items.push({ h: "<span>" + esc(t(m.fbC)) + " " + plural(m.fbC, "comment", "comments") + "</span>", tail: "" });
-    if (t(m.fbS)) items.push({ h: "<span>" + esc(t(m.fbS)) + " " + plural(m.fbS, "share", "shares") + "</span>", tail: "" });
-    if (!t(m.fbReacts) && !items.length) return "";
+    // the number of reactions carries its word (only some looks show it), then comments and shares
+    if (t(m.fbN)) items.push('<span class="fb-total"> ' + esc(t(m.fbN)) + '<span class="fb-word"> ' + plural(m.fbN, "Like", "Likes") + "</span></span>");
+    if (t(m.fbC)) items.push("<span>" + esc(t(m.fbC)) + " " + plural(m.fbC, "comment", "comments") + "</span>");
+    if (t(m.fbS)) items.push("<span>" + esc(t(m.fbS)) + " " + plural(m.fbS, "share", "shares") + "</span>");
+    if (!t(m.fbReacts) && !t(m.fbNames) && !items.length) return "";
     var h = t(m.fbReacts) ? '<span class="reacts">' + emojiList(t(m.fbReacts)).map(function (e) { return "<span>" + symbols(esc(e)) + "</span>"; }).join("") + "</span>" : "";
-    items.forEach(function (x, k) { if (k) h += '<span class="hide">' + items[k - 1].tail + ", </span>"; h += x.h; });
-    if (items.length && items[items.length - 1].tail) h += '<span class="hide">' + items[items.length - 1].tail + "</span>";
+    // who reacted, like "Kara Pang and 23 others" (2017-19 shows it, the other looks hide it)
+    if (t(m.fbNames)) h += '<span class="fb-names">' + symbols(esc(t(m.fbNames))) + "</span>";
+    h += items.join('<span class="hide">, </span>');
     return '<p class="counts">' + h + "</p>";
   }
   // each emoji on its own, so the skin can overlap them (spaces between them are dropped)
@@ -1516,16 +1518,21 @@
   // the coloured backgrounds a post can have; own is the writer's colours, from the skin's marked rule
   var FB_BGS = [["", "None"], ["red", "Red"], ["purple", "Purple"], ["blue", "Blue"], ["black", "Black"], ["yellow", "Yellow"], ["pink", "Pink"],
     ["purple-pink", "Purple to pink"], ["orange-red", "Orange to red"], ["blue-teal", "Blue to teal"], ["own", "My own colours"]];
+  // 2013-16: its own tabs, and Status, Photo and Check In under "What's on your mind?"
+  var FB13_TABS = [["fb-feed", 128240, "News Feed"], ["fb-requests", 128101, "Requests"], ["fb-messages", 128172, "Messages"], ["fb-globe", 127760, "Notifications"], ["ig-lines", 8801, "More"]];
+  var FB13_ACTS = [["fb-status", 9998, "Status"], ["camera", 128247, "Photo"], ["fb-checkin", 128205, "Check In"]];
   var FB_TABS = [["home", 8962, "Home"], ["ig-follow", 128101, "Friends"], ["video", 127909, "Video"], ["tw-bell", 128276, "Notifications"], ["me", 128100, "Profile"]];
   function fbHTML(b) {
     var posts = b.msgs.map(function (m) { return fbPostHTML(b, m).join("\n"); }).filter(Boolean);
     if (b.type !== "fbfeed") return posts.join("\n\n");
-    var me = char(b.pov) || S.cast[0];
+    var me = char(b.pov) || S.cast[0], fb13 = b.fbLook === "fbc13";
     var L = ['<div class="mob fb-feed app' + fbLookCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '<div class="app-screen">',
-      '<p class="header"><span class="ic ic-ig-lines">&#8801;</span><span class="logo">' + (b.fbLook === "fbc13" ? "News Feed" : "facebook") + '</span><span class="ic ic-add">+</span><span class="ic ic-search">&#128269;</span><span class="ic ic-x-chat-outline">&#128172;</span></p>',
-      '<p class="fb-composer">' + (me ? circle("avatar", me, null) : "") + '<span class="msgbar">What\'s on your mind?</span><span class="ic ic-image">&#128444;</span></p>'];
+      fb13 ? '<p class="header"><span class="ic ic-search">&#128269;</span><span class="logo">News Feed</span><span class="ic ic-fb-friend-list">&#128101;</span></p>' :
+        '<p class="header"><span class="ic ic-ig-lines">&#8801;</span><span class="logo">facebook</span><span class="ic ic-add">+</span><span class="ic ic-search">&#128269;</span><span class="ic ic-x-chat-outline">&#128172;</span></p>',
+      '<p class="fb-composer">' + (me ? circle("avatar", me, null) : "") + '<span class="msgbar">What\'s on your mind?</span><span class="ic ic-image">&#128444;</span>' +
+        (fb13 ? FB13_ACTS.map(function (x) { return '<span class="fb-act"><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("") : "") + "</p>"];
     L = L.concat(posts, ["</div>"]);
-    L.push('<p class="nav">' + FB_TABS.map(function (x, k) { return "<span" + (k === (+b.fbTab || 0) ? ' class="on"' : "") + '><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("") + "</p>");
+    L.push('<p class="nav">' + (fb13 ? FB13_TABS : FB_TABS).map(function (x, k) { return "<span" + (k === (+b.fbTab || 0) ? ' class="on"' : "") + '><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("") + "</p>");
     return L.concat(["</div>"]).join("\n");
   }
 
@@ -1558,6 +1565,7 @@
     if (!m.fbBg) h.push(pictureRows(P, bi, mi, m, 1));
     h.push('<div class="fb-grid"><div>' + field(P + ".fbReacts", "Reaction emoji", { ph: "👍❤️😆" }) + "</div><div>" + field(P + ".fbN", "Reactions", { ph: "214" }) + "</div><div>" +
       field(P + ".fbC", "Comments", { ph: "38" }) + "</div><div>" + field(P + ".fbS", "Shares", { ph: "12" }) + "</div><div>" + field(P + ".liked", "Liked", { type: "check", re: true }) + "</div><div>" + field(P + ".noShare", "No Share button", { type: "check" }) + "</div></div>");
+    h.push(field(P + ".fbNames", "Who reacted", { ph: "Kara Pang and 23 others" }));
     if (t(m.fbN)) h.push(field(P + ".fbOn", "Reactions after a click on Like", { ph: fbLikeOn(Object.assign({}, m, { fbOn: "" })) }));
     h.push('<h4 class="fb-h">Comments</h4>' + field(P + ".sortOn", "Sort line above them", { type: "check", re: true }) + (m.sortOn ? field(P + ".sortText", "", { ph: "Most relevant", wrap: true }) : ""));
     if (m.cms.length) h.push(fbCommentRows(bi, mi, m.cms, P + ".cms", []));
@@ -2212,6 +2220,7 @@
     "blocks.N.msgs.N.fbReacts:fb": "The reaction emoji beside the numbers, like 👍❤️😆. Facebook shows up to three.",
     "blocks.N.msgs.N.fbBg:fb": "Puts the post's words big and bold on a colour, like Facebook's coloured posts. It takes the place of the words and the photo. 'My own colours' uses the colours you set in the skin's CSS, in the rule marked CHANGE THE BACKGROUND HERE.",
     "blocks.N.msgs.N.noShare:fb": "Leaves the Share button out, for a post that can't be shared, like one only friends can see.",
+    "blocks.N.msgs.N.fbNames:fb": "Who reacted, by the reaction emoji, like 'Kara Pang and 23 others'. Only the 2017 to 2019 look shows it; the others keep it hidden. Leave it empty for none.",
     "blocks.N.msgs.N.fbN:fb": "How many reactions. It shows on the Like button. Leave it empty for none.",
     "blocks.N.msgs.N.liked:fb": "Starts the Like button blue, as if the phone owner has liked it. Readers can click Like to turn it on or off.",
     "blocks.N.msgs.N.fbOn:fb": "The number Like shows once a reader clicks it. Leave it empty and it's one more than the reactions, or one less if the post starts liked. Type it for numbers like 1.2K.",
@@ -3803,7 +3812,7 @@
         '<div class="fb-grid"><div>' + field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
         field(P + ".scroll", fbf ? "Long feeds" : "Long posts", { type: "select", options: [["", fbf ? "Scroll inside the phone" : "Scroll inside the box"], ["no-scroll", "Show it all"]] }) + "</div></div>");
       if (fbf) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it? (their picture goes by What's on your mind?)", { type: "select", options: castOptions() }) + "</div><div>" +
-        field(P + ".fbTab", "Tab you're on", { type: "select", options: FB_TABS.map(function (x, k) { return [String(k), x[2]]; }) }) + "</div></div>");
+        field(P + ".fbTab", "Tab you're on", { type: "select", options: (b.fbLook === "fbc13" ? FB13_TABS : FB_TABS).map(function (x, k) { return [String(k), x[2]]; }) }) + "</div></div>");
     }
     else if (/^ig/.test(b.type)) {
       var feed = b.type === "igfeed", era = igEra(b);
@@ -5782,6 +5791,8 @@
       inl(ks.shift()).forEach(function (n) {
         if (is(n, "span.reacts")) { if (kids(n).some(function (x) { return !is(x, "span") || x.attributes.length; })) no(); m.fbReacts = n.textContent; }
         else if (is(n, "span.hide")) return;
+        else if (is(n, "span.fb-names")) m.fbNames = n.textContent;
+        else if (is(n, "span.fb-total")) { var tw = n.querySelector(".fb-word"); m.fbN = (tw ? n.textContent.slice(0, -tw.textContent.length) : n.textContent).trim(); }
         else if (is(n, "span")) {
           var x = n.textContent.trim(), r;
           if ((r = x.match(/^(.*) comments?$/))) m.fbC = r[1];
@@ -6564,6 +6575,32 @@
         if (x.classList.contains("fbc12")) { x.classList.replace("fbc12", "fbc13"); hit = true; }
         if (x.classList.contains("fbc19")) { x.classList.remove("fbc19"); hit = true; }
       });
+      // a Facebook counts line had the number of reactions on its own, then a hidden " reactions": now the number carries its word
+      Array.prototype.slice.call(c.querySelectorAll(".mob.fb.post > p.counts")).forEach(function (pc) {
+        var ks = Array.prototype.slice.call(pc.children);
+        ks.forEach(function (x, i) {
+          var nx = ks[i + 1];
+          if (!x.matches("span:not([class])") || !nx || !nx.matches("span.hide") || !/^ reactions?(, )?$/.test(nx.textContent)) return;
+          var n = x.textContent.trim(), tot = document.createElement("span");
+          tot.className = "fb-total"; tot.innerHTML = " " + esc(n) + '<span class="fb-word"> ' + (n === "1" ? "Like" : "Likes") + "</span>";
+          pc.replaceChild(tot, x);
+          if (/, $/.test(nx.textContent)) nx.textContent = ", "; else pc.removeChild(nx);
+          hit = true;
+        });
+      });
+      // a 2013-16 feed had today's top bar and tabs: now it has its own, and Status, Photo and Check In
+      if (c.matches(".fb-feed.fbc13")) {
+        var hd = c.querySelector(":scope > .app-screen > p.header"), cp = c.querySelector(":scope > .app-screen > p.fb-composer"), nv = c.querySelector(":scope > p.nav");
+        if (hd && hd.querySelector(".ic-ig-lines")) {
+          hd.innerHTML = '<span class="ic ic-search">&#128269;</span><span class="logo">News Feed</span><span class="ic ic-fb-friend-list">&#128101;</span>';
+          if (cp && !cp.querySelector(".fb-act")) cp.insertAdjacentHTML("beforeend", FB13_ACTS.map(function (x) { return '<span class="fb-act"><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join(""));
+          if (nv && nv.querySelector(".ic-home")) {
+            var on = Array.prototype.findIndex.call(nv.children, function (x) { return x.classList.contains("on"); });
+            nv.innerHTML = FB13_TABS.map(function (x, k) { return "<span" + (k === on ? ' class="on"' : "") + '><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("");
+          }
+          hit = true;
+        }
+      }
       // Messenger's thumbs up at the end of the message bar was an fbm-like span (or just the emoji): now it's an icon
       if (c.matches(".mob.fbm")) Array.prototype.slice.call(c.querySelectorAll(":scope > p.footer")).forEach(function (f) {
         var ol = f.querySelector(":scope > span.fbm-like");
