@@ -199,23 +199,6 @@ window.FB_EXAMPLES = [
       ["", "", { grName: "Sam", grDesc: "Just a torso" }]]
   },
   {
-    label: "Twitter/X: a tweet and its replies",
-    cast: [{ name: "Zim", profile: "zim" }, { name: "Holster", profile: "holster" },
-      { name: "Sam", handle: "samthecat", pic: CAT2, alt: "Profile picture of samthecat, a black and white cat screaming at the camera" },
-      { name: "Stan", profile: "stan" }, { name: "Rose", profile: "rose" }],
-    chat: { type: "twthread", bar: "empty" },
-    msgs: [
-      ["Zim", "Reminder to everyone that there could be (and likely are) queer players on many of the teams that didn't pledge. Thoughts go out to them. #HunterShortlist @SHunter",
-        { time: "3h", date: "8:23 AM · 11 May 23", replies: "10", reposts: "580", reposted: true, likes: "2,615", liked: true, likeClick: false, views: "71K", saved: true }],
-      ["Holster", "I played all through college with a guy whose boyfriend was also on the team. That man now plays professionally. This is not the whole story of queer hockey.", { time: "2h", replies: "1", likes: "12", views: "324", saveClick: true }],
-      ["Sam", "this is lovely. anyway feed me", { time: "1h", likes: "3", views: "81", saveClick: true }],
-      ["Stan", "Settle something for me while we're all here. Who's got the cup this year?", { time: "45m", reply: 0, poll: "Montreal 58%\nBoston 31%\nToronto 11%",
-        pollinfo: "179 votes · 13 minutes left", pollKind: "tap", pollVote: "pick", replies: "4", reposts: "2", likes: "9", views: "243", saveClick: true }],
-      ["Rose", "The Ottawa crowd last night 🏳️‍🌈", { time: "30m", reply: 0, photos: [{ url: CAT1, alt: ALT1 }, { url: CAT2, alt: ALT2 }], likes: "31", views: "837", saveClick: true }],
-      ["Stan", "Rose those are cats.", { time: "20m", replies: "1", likes: "57", views: "1.5K", saveClick: true }]
-    ]
-  },
-  {
     label: "Twitter/X: a timeline of tweets",
     cast: [
       { name: "Ilya", profile: "ilya" },
@@ -248,6 +231,23 @@ window.FB_EXAMPLES = [
       ["Geri", "Rink at night vs rink in the morning. Guess which one I prefer", { time: "4h", warn: true,
         photos: [{ desc: "A photo of the empty rink at night" }, { desc: "A photo of the same rink at 6am, full of children in helmets" }],
         likeClick: false, replies: "31", reposts: "145", likes: "1.2K", views: "22K", saveClick: true }]
+    ]
+  },
+  {
+    label: "Twitter/X: a tweet and its replies",
+    cast: [{ name: "Zim", profile: "zim" }, { name: "Holster", profile: "holster" },
+      { name: "Sam", handle: "samthecat", pic: CAT2, alt: "Profile picture of samthecat, a black and white cat screaming at the camera" },
+      { name: "Stan", profile: "stan" }, { name: "Rose", profile: "rose" }],
+    chat: { type: "twthread", bar: "empty" },
+    msgs: [
+      ["Zim", "Reminder to everyone that there could be (and likely are) queer players on many of the teams that didn't pledge. Thoughts go out to them. #HunterShortlist @SHunter",
+        { time: "3h", date: "8:23 AM · 11 May 23", replies: "10", reposts: "580", reposted: true, likes: "2,615", liked: true, likeClick: false, views: "71K", saved: true }],
+      ["Holster", "I played all through college with a guy whose boyfriend was also on the team. That man now plays professionally. This is not the whole story of queer hockey.", { time: "2h", replies: "1", likes: "12", views: "324", saveClick: true }],
+      ["Sam", "this is lovely. anyway feed me", { time: "1h", likes: "3", views: "81", saveClick: true }],
+      ["Stan", "Settle something for me while we're all here. Who's got the cup this year?", { time: "45m", reply: 0, poll: "Montreal 58%\nBoston 31%\nToronto 11%",
+        pollinfo: "179 votes · 13 minutes left", pollKind: "tap", pollVote: "pick", replies: "4", reposts: "2", likes: "9", views: "243", saveClick: true }],
+      ["Rose", "The Ottawa crowd last night 🏳️‍🌈", { time: "30m", reply: 0, photos: [{ url: CAT1, alt: ALT1 }, { url: CAT2, alt: ALT2 }], likes: "31", views: "837", saveClick: true }],
+      ["Stan", "Rose those are cats.", { time: "20m", replies: "1", likes: "57", views: "1.5K", saveClick: true }]
     ]
   },
   {
@@ -484,14 +484,6 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Email: a long email",
-    cast: [],
-    chat: { type: "mail", headBtns: "_ X", subject: "Terms and conditions", btns: "Reply\nForward\nDelete", mails: [
-      { fromText: "Shane Hollander", date: "02-03, 11:40", body: "Nam quis nulla. Integer malesuada. In in enim a arcu imperdiet malesuada. Sed vel lectus. Donec odio urna, tempus molestie, porttitor ut, iaculis quis, sem. Phasellus rhoncus. Aenean id metus id velit ullamcorper pulvinar. Vestibulum fermentum tortor id mi. Pellentesque ipsum. Nulla non arcu lacinia neque faucibus fringilla.\n\nCurabitur sagittis hendrerit ante. Aliquam erat volutpat. Vivamus ac leo pretium faucibus. Fusce consectetuer risus a nunc. Aliquam ornare wisi eu metus. Integer pellentesque quam vel velit. Duis pulvinar. Morbi gravida libero nec velit. Morbi scelerisque luctus velit. Etiam dui sem, fermentum vitae, sagittis id, malesuada in, quam." },
-      { fromText: "noreply@example.com", body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus metus tortor, ultricies molestie mattis vel, sollicitudin et dui. Morbi pellentesque ipsum est, vel venenatis nisi ultrices nec. Praesent tincidunt metus purus, et ultricies magna vulputate tristique. Proin vel dolor semper metus molestie eleifend vel quis leo. Aliquam at ornare nisl. Duis egestas viverra eros, quis euismod libero varius vitae. Donec laoreet vulputate sapien at molestie. Phasellus congue commodo arcu a pulvinar. Fusce tincidunt sem ac nisl semper dignissim. Integer pulvinar tristique consequat. Mauris in mauris pretium, aliquet leo ac, pulvinar leo.\n\nMaecenas tempor, augue eget porta imperdiet, mi massa facilisis augue, sed consequat mauris nunc eu nibh. Mauris id lorem bibendum, euismod turpis nec, vulputate odio. Curabitur nec tellus sit amet nisl vehicula pellentesque sit amet id elit. Duis massa quam, fringilla eget nunc quis, cursus efficitur ligula. Duis convallis, nulla at vestibulum lobortis, orci justo suscipit mauris, at auctor purus metus vitae risus. Donec fringilla pellentesque nisl sed auctor. Nunc sit amet magna risus. Etiam eleifend nisi erat, in venenatis odio cursus ac. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.\n\nMauris auctor justo vel tortor interdum fermentum et ac lacus. Etiam tempus diam malesuada sapien venenatis, sit amet viverra justo porttitor. Donec posuere eleifend ipsum et efficitur. Nullam vel elementum dolor. Quisque ac nisl ullamcorper, hendrerit ligula quis, iaculis risus. Praesent fringilla lacinia ante, nec tristique ipsum interdum non. Phasellus blandit eu quam vel rhoncus.\n\nUt rutrum nisi id erat faucibus, sed interdum nunc tempor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nunc commodo interdum sapien id ultricies. Duis mi erat, posuere sit amet ultricies sit amet, vehicula id dolor. Cras ut nibh vitae sem hendrerit egestas a at quam. Nullam pretium mattis odio, at pretium orci commodo sit amet. Nunc tempus, erat a convallis porttitor, nisi velit malesuada eros, eget tempor est sem et purus. Duis at scelerisque eros. Morbi malesuada ex vitae nisl feugiat, et egestas mauris tristique. Duis arcu ipsum, suscipit ac mi a, aliquet tempus magna. Phasellus in commodo nulla. Vivamus bibendum risus semper commodo consequat. Suspendisse aliquet sit amet diam et sollicitudin. Nunc ultricies vulputate mi eget ullamcorper.\n\nSuspendisse suscipit malesuada sodales. Vestibulum eros mi, sodales vitae nulla eleifend, imperdiet mattis magna. Nulla facilisis sodales ex, sit amet dapibus urna aliquam et. Quisque vehicula pretium sem in laoreet. Morbi vitae sem eros. Cras quis mauris viverra, commodo massa sed, feugiat dolor. Maecenas in molestie arcu. Pellentesque malesuada felis nec dui rutrum, non finibus lacus ornare. Vivamus et lacus sed felis mollis tincidunt." }] },
-    msgs: []
-  },
-  {
     label: "Email: a plain email",
     cast: [{ name: "Yuna", profile: "yuna" }],
     chat: { type: "mail", headBtns: "_ X", title: "Charity gala - forms to sign", subject: "Re: Charity gala - forms to sign", sig: "Yuna Hollander\nHollander Hockey Management", btns: "Reply\nForward\nDelete", mails: [
@@ -500,6 +492,14 @@ window.FB_EXAMPLES = [
       { from: "Yuna", fromAcc: "work", to: "shane@example.com", cc: "ilya@example.com",
         atts: [{ name: "gala-forms.doc (9 KB)", kind: "doc" }, { name: "headshot.gif (70 KB)", kind: "img" }, { name: "last-year.zip (5 MB)", kind: "" }],
         body: "Hi Shane,\n\nYes. Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane." }] },
+    msgs: []
+  },
+  {
+    label: "Email: a long email",
+    cast: [],
+    chat: { type: "mail", headBtns: "_ X", subject: "Terms and conditions", btns: "Reply\nForward\nDelete", mails: [
+      { fromText: "Shane Hollander", date: "02-03, 11:40", body: "Nam quis nulla. Integer malesuada. In in enim a arcu imperdiet malesuada. Sed vel lectus. Donec odio urna, tempus molestie, porttitor ut, iaculis quis, sem. Phasellus rhoncus. Aenean id metus id velit ullamcorper pulvinar. Vestibulum fermentum tortor id mi. Pellentesque ipsum. Nulla non arcu lacinia neque faucibus fringilla.\n\nCurabitur sagittis hendrerit ante. Aliquam erat volutpat. Vivamus ac leo pretium faucibus. Fusce consectetuer risus a nunc. Aliquam ornare wisi eu metus. Integer pellentesque quam vel velit. Duis pulvinar. Morbi gravida libero nec velit. Morbi scelerisque luctus velit. Etiam dui sem, fermentum vitae, sagittis id, malesuada in, quam." },
+      { fromText: "noreply@example.com", body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus metus tortor, ultricies molestie mattis vel, sollicitudin et dui. Morbi pellentesque ipsum est, vel venenatis nisi ultrices nec. Praesent tincidunt metus purus, et ultricies magna vulputate tristique. Proin vel dolor semper metus molestie eleifend vel quis leo. Aliquam at ornare nisl. Duis egestas viverra eros, quis euismod libero varius vitae. Donec laoreet vulputate sapien at molestie. Phasellus congue commodo arcu a pulvinar. Fusce tincidunt sem ac nisl semper dignissim. Integer pulvinar tristique consequat. Mauris in mauris pretium, aliquet leo ac, pulvinar leo.\n\nMaecenas tempor, augue eget porta imperdiet, mi massa facilisis augue, sed consequat mauris nunc eu nibh. Mauris id lorem bibendum, euismod turpis nec, vulputate odio. Curabitur nec tellus sit amet nisl vehicula pellentesque sit amet id elit. Duis massa quam, fringilla eget nunc quis, cursus efficitur ligula. Duis convallis, nulla at vestibulum lobortis, orci justo suscipit mauris, at auctor purus metus vitae risus. Donec fringilla pellentesque nisl sed auctor. Nunc sit amet magna risus. Etiam eleifend nisi erat, in venenatis odio cursus ac. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.\n\nMauris auctor justo vel tortor interdum fermentum et ac lacus. Etiam tempus diam malesuada sapien venenatis, sit amet viverra justo porttitor. Donec posuere eleifend ipsum et efficitur. Nullam vel elementum dolor. Quisque ac nisl ullamcorper, hendrerit ligula quis, iaculis risus. Praesent fringilla lacinia ante, nec tristique ipsum interdum non. Phasellus blandit eu quam vel rhoncus.\n\nUt rutrum nisi id erat faucibus, sed interdum nunc tempor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nunc commodo interdum sapien id ultricies. Duis mi erat, posuere sit amet ultricies sit amet, vehicula id dolor. Cras ut nibh vitae sem hendrerit egestas a at quam. Nullam pretium mattis odio, at pretium orci commodo sit amet. Nunc tempus, erat a convallis porttitor, nisi velit malesuada eros, eget tempor est sem et purus. Duis at scelerisque eros. Morbi malesuada ex vitae nisl feugiat, et egestas mauris tristique. Duis arcu ipsum, suscipit ac mi a, aliquet tempus magna. Phasellus in commodo nulla. Vivamus bibendum risus semper commodo consequat. Suspendisse aliquet sit amet diam et sollicitudin. Nunc ultricies vulputate mi eget ullamcorper.\n\nSuspendisse suscipit malesuada sodales. Vestibulum eros mi, sodales vitae nulla eleifend, imperdiet mattis magna. Nulla facilisis sodales ex, sit amet dapibus urna aliquam et. Quisque vehicula pretium sem in laoreet. Morbi vitae sem eros. Cras quis mauris viverra, commodo massa sed, feugiat dolor. Maecenas in molestie arcu. Pellentesque malesuada felis nec dui rutrum, non finibus lacus ornare. Vivamus et lacus sed felis mollis tincidunt." }] },
     msgs: []
   },
   {
