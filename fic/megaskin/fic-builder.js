@@ -45,13 +45,16 @@
     dc: "Discord channel",
     dcdm: "Discord DM",
     mail: "Email",
+    fbone: "Facebook posts",
+    fbfeed: "Facebook feed",
+    fbm: "Messenger chat",
     raw: "HTML, as it was"
   };
   // email's Three quarter size, like a window on a computer: its class is only written here
   var MAIL_WINDOW = "window";
   // an opened email, on its own or answering an earlier one
   function isMail(b) { return b.type === "mail"; }
-  function isChat(b) { return b.type === "imsg" || b.type === "wa" || b.type === "twdm" || b.type === "igdm" || isDc(b); }
+  function isChat(b) { return b.type === "imsg" || b.type === "wa" || b.type === "twdm" || b.type === "igdm" || b.type === "fbm" || isDc(b); }
   // Discord: a server channel, or a DM (one-to-one or a group)
   function isDc(b) { return b.type === "dc" || b.type === "dcdm"; }
   function dcDmChan(ch) { return /^(dm|at-symbol|dm-none|group|group-none)$/.test(ch || ""); }
@@ -62,9 +65,11 @@
   var uid = 0;
   function nid(p) { uid += 1; return p + Date.now().toString(36) + uid; }
 
+  // one empty box of differences for each app the Profile Maker knows
+  function appsBlank() { var o = {}; MP.APPS.forEach(function (a) { o[a.key] = {}; }); return o; }
   function newProfile(name) {
     return { slug: "", slugTouched: false, pic: "", piccol: "#c06a1f", namecol: "#d2782a", handle: "", email: "",
-      apps: { tw: {}, ig: {}, tb: {}, gm: {}, dc: {} }, dccolon: false, dccol: "#e8734a", dctag: "", dctagemoji: "❤️", dctagpic: "", tbsq: false,
+      apps: appsBlank(), dccolon: false, dccol: "#e8734a", dctag: "", dctagemoji: "❤️", dctagpic: "", tbsq: false,
       saved: [], accounts: [], wallcolon: false, wallcol: "#dfeaf6", wallpic: "" };
   }
   function newChar(name, kind) {
@@ -90,7 +95,7 @@
   function newBlock(type) {
     var b = { id: nid("b"), type: type };
     var pov = S.cast[0] ? S.cast[0].id : "";
-    b.pov = pov; b.group = false; b.title = ""; b.sub = type === "imsg" ? "iMessage" : type === "igdm" ? "Active now" : "online";
+    b.pov = pov; b.group = false; b.title = ""; b.sub = type === "imsg" ? "iMessage" : type === "igdm" || type === "fbm" ? "Active now" : "online";
     b.theme = ""; b.width = ""; b.scroll = ""; b.bar = "empty"; b.barText = "";
     b.bg = ""; b.pics = true; b.header = "simple"; b.gp = newGroupPic(); b.script = ""; b.msgs = []; b.open = true;
     b.acc = "";
@@ -103,6 +108,7 @@
     // Discord: the kind of channel (# or a locked #, or @ for a DM), its description, and who's typing at the bottom
     if (type === "dc" || type === "dcdm") { b.chan = type === "dc" ? "hashtag" : "dm"; b.sub = ""; b.typers = []; }
     if (type === "mail") { newMail(b); b.mails = [newMailItem()]; }
+    if (type === "fbone" || type === "fbfeed") b.fbLook = "";
     return b;
   }
   // load one of the tutorial's example chats (from fic-builder-examples.js)
@@ -148,6 +154,8 @@
       // Tumblr: the reblog chain and asks name their blogs
       if (x.tbChain) m.tbChain = x.tbChain.map(function (e) { return Object.assign({}, e, { who: ids[e.who] || e.who }); });
       if (x.asks) m.asks = x.asks.map(function (e) { return Object.assign({}, e, { who: ids[e.who] || e.who }); });
+      // Facebook: the comments, and the replies inside them
+      if (x.cms) m.cms = x.cms.map(function cm(e) { return Object.assign(newFbComment(), e, { from: ids[e.from] || e.from, replies: (e.replies || []).map(cm) }); });
       if (x.pollVoter) m.pollVoter = ids[x.pollVoter];
       if (x.dcReacts) m.dcReacts = x.dcReacts.map(function (r) { var o = { emoji: r.emoji || "", count: r.count || "1", me: !!r.me }; if (r.pic) { o.pic = r.pic; o.alt = r.alt || ""; } return o; });
       if (x.by) m.by = ids[x.by];
@@ -158,7 +166,7 @@
       if (x.faces) m.faces = x.faces.map(function (n) { return ids[n]; });
       if (x.tags) m.tags = x.tags.map(function (g) { return { who: ids[g[0]], fol: g[1] || "following", tick: !!g[2], lock: !!g[3], gap: !!g[4], name: g[5] || "" }; });
       m.reacts = (x.reacts || []).map(function (r) { return { by: ids[r[0]], emoji: r[1] }; });
-      m.photos = (x.photos || []).map(function (p) { return { url: p.url || "", alt: p.alt || "", desc: p.desc || "", land: !!p.land, spoiler: !!p.spoiler }; });
+      m.photos = (x.photos || []).map(function (p) { return { url: p.url || "", alt: p.alt || "", desc: p.desc || "", land: !!p.land, spoiler: !!p.spoiler, title: p.title || "" }; });
       if (x.link) m.link = { url: x.link.url || "", showUrl: !!x.link.showUrl, title: x.link.title || "", desc: x.link.desc || "",
         img: x.link.img || "", alt: x.link.alt || "", video: x.link.video || "", imgdesc: x.link.imgdesc || "", site: x.link.site || "", author: x.link.author || "", siteCls: x.link.siteCls || "",
         thumb: x.link.thumb || "", caption: x.link.caption || "", dcVideo: !!x.link.dcVideo, bottom: x.link.bottom || "" };
@@ -1265,7 +1273,7 @@
     // a reblog with nothing added: "blog (reblog icon) blog" in grey, in place of the bold name
     if (x.quiet) L.push('<span class="who">', '<span class="tb-reblogged">' + tbNameHTML(c, a) + ' <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> ' + esc(t(x.quiet)) + "</span>");
     else L.push('<span class="who">', "<b>" + tbNameHTML(c, a) + tbChecks(x.checks) + "</b>");
-    if (detail) L.push('<span class="tb-detail">' + detail + "</span>");
+    if (detail) L.push('<span class="detail">' + detail + "</span>");
     L.push("</span>");
     return ['<p class="' + cls + '">'].concat(L, ["</p>"]);
   }
@@ -1411,6 +1419,296 @@
     L = L.concat(posts, ["</div>"]);
     if (b.tbNav !== false) L.push('<p class="nav">' + TB_NAV.map(function (x, k) { return '<span class="' + (k === (+b.tbNavOn || 0) ? "on " : "") + "ic ic-tb-" + x[0] + '">&#' + x[1] + ";</span>"; }).join("") + "</p>");
     return L.concat(["</div>"]).join("\n");
+  }
+
+  // ---------- Facebook posts ----------
+
+  // a comment (or a reply, inside the comment it answers)
+  function newFbComment(from) { return { id: nid("c"), from: from || "", text: "", time: "", author: false, reacts: "", more: "", replies: [] }; }
+  var FB_AUD = [["🌐", "Public (globe)"], ["👥", "Friends"], ["🔒", "Only me"], ["", "None"]];
+  // the words of a post or comment: the email shortcuts (**bold**, *italics*, __underline__, ~~crossed out~~),
+  // and @Name for anyone in the cast goes bold and blue, like a tag (or <<@anything>> for anyone at all)
+  function fbText(s) {
+    var names = S.cast.map(nameOf).filter(Boolean).sort(function (a, b) { return b.length - a.length; }), tags = [];
+    var esc2 = function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); };
+    if (names.length) s = s.replace(new RegExp("<<.*?>>|@(" + names.map(esc2).join("|") + ")", "g"), function (x, n) { if (!n) return x; tags.push(n); return "\u0003" + (tags.length - 1) + "\u0004"; });
+    // emoji and other symbols written as codes, like the chapters
+    return symbols(mailFmt(s).replace(/\u0003(\d+)\u0004/g, function (x, k) { return '<span class="fake-link">@' + esc(tags[+k]) + "</span>"; }));
+  }
+  function fbTextBack(nodes) {
+    return nodes.map(function (n) {
+      if (is(n, "span.fake-link") && /^@/.test(n.textContent) && findCast(n.textContent.slice(1)) && !n.children.length) return n.textContent;
+      if (n.nodeType === 1 && !n.attributes.length && /^(b|i|u|s)$/i.test(n.tagName)) { var w = { b: "**", i: "*", u: "__", s: "~~" }[n.tagName.toLowerCase()]; return w + fbTextBack(inl(n)) + w; }
+      if (is(n, "br")) return "\n";
+      return n.nodeType === 3 ? n.nodeValue : textBack([n]);
+    }).join("").replace(/^\s+|\s+$/g, "");
+  }
+  function findCast(name) { return S.cast.filter(function (c) { return nameOf(c) === name; })[0]; }
+  // a name: a profile's name span, or typed words
+  function fbName(c) { return isProfile(c) ? pSpan("name", c, null, nameOf(c)) : esc(nameOf(c)); }
+  function fbCommentHTML(cm) {
+    var c = char(cm.from); if (!c) return [];
+    var L = ['<div class="fb-comment">', "  " + circle("avatar", c, null),
+      '  <p class="main"><span class="who">' + fbName(c) + (cm.author ? '<span class="fb-badge">Author</span>' : "") + "</span>" + fbText(t(cm.text)).replace(/\s*\n\s*/g, "<br>") +
+        (t(cm.reacts) ? '<span class="reacts">' + symbols(esc(t(cm.reacts))) + "</span>" : "") + "</p>", // the reactions sit at the end of the words
+      '  <p class="bottom">' + (t(cm.time) ? "<span>" + esc(t(cm.time)) + "</span>" : "") + "<span>Like</span><span>Reply</span></p>"];
+    (cm.replies || []).forEach(function (r) { fbCommentHTML(r).forEach(function (l) { L.push("  " + l); }); });
+    L.push("</div>");
+    if (t(cm.more)) L.push('<p class="fb-more">' + esc(t(cm.more)) + "</p>");
+    return L;
+  }
+  // the numbers under the post: the reaction emoji, then the numbers (each with its hidden word for readers with the style off)
+  function fbCounts(m) {
+    var items = [];
+    // the number of reactions carries its word (only some looks show it), then comments and shares
+    if (t(m.fbN)) items.push('<span class="fb-total"> ' + esc(t(m.fbN)) + '<span class="fb-word"> ' + plural(m.fbN, "Like", "Likes") + "</span></span>");
+    if (t(m.fbC)) items.push("<span>" + esc(t(m.fbC)) + " " + plural(m.fbC, "comment", "comments") + "</span>");
+    if (t(m.fbS)) items.push("<span>" + esc(t(m.fbS)) + " " + plural(m.fbS, "share", "shares") + "</span>");
+    if (!t(m.fbReacts) && !t(m.fbNames) && !items.length) return "";
+    var h = t(m.fbReacts) ? '<span class="reacts">' + emojiList(t(m.fbReacts)).map(function (e) { return "<span>" + symbols(esc(e)) + "</span>"; }).join("") + "</span>" : "";
+    // who reacted, like "Kara Pang and 23 others" (2017-19 shows it, the other looks hide it)
+    if (t(m.fbNames)) h += '<span class="fb-names">' + symbols(esc(t(m.fbNames))) + "</span>";
+    h += items.join('<span class="hide">, </span>');
+    return '<p class="counts">' + h + "</p>";
+  }
+  // each emoji on its own, so the skin can overlap them (spaces between them are dropped)
+  function emojiList(s) {
+    s = s.replace(/\s+/g, "");
+    if (typeof Intl !== "undefined" && Intl.Segmenter) return Array.from(new Intl.Segmenter().segment(s), function (x) { return x.segment; });
+    return Array.from(s);
+  }
+  function fbStat(cls, icon, ic, word, n) { return '<p class="stat ' + cls + '"><span class="ic ic-' + ic + '">' + symbols(icon) + '</span><span class="fb-word"> ' + word + '</span><span class="count">' + (t(n) ? " " + esc(t(n)) : "") + "</span></p>"; }
+  // the number after a click on Like: one more, or one less if it starts liked (a number like 1.2K stays the same unless typed)
+  function fbLikeOn(m) {
+    if (t(m.fbOn)) return t(m.fbOn);
+    var n = t(m.fbN); if (!/^\d[\d,]*$/.test(n)) return n;
+    var v = +n.replace(/,/g, "") + (m.liked ? -1 : 1), out = String(Math.max(0, v));
+    return /,/.test(n) ? out.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : out;
+  }
+  // Like is a details box: a click turns it blue (or grey again, if it starts liked) and changes the number
+  function fbLike(m) {
+    return '<details class="stat likes' + (m.liked ? " liked" : "") + ' tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="fb-word"> Like</span><span class="count">' +
+      (t(m.fbN) ? ' <span class="off">' + esc(t(m.fbN)) + '</span><span class="on">' + esc(fbLikeOn(m)) + "</span>" : "") + "</span></summary></details>";
+  }
+  // a real video: the embed code's iframe (with a title), or a video tag for a video file (a title only if one is typed)
+  function fbVideoTag(m) {
+    var v = dcVideoTag(m.dcVideoSrc, m.dcVideoTitle);
+    return /^<video/.test(v) && !t(m.dcVideoTitle) ? v.replace(' title="Video"', "") : v;
+  }
+  // a link card: the picture (or a video), the address, the title (a real link if there's one to go to) and a line about the page
+  function fbLinkCard(m) {
+    var L = ['<div class="link-card">'], u = picUrl(m.fbLImg), vt = m.fbLVid === "real" ? dcVideoTag(m.fbLVideo, m.fbLVTitle) : "", href = picUrl(m.fbLHref);
+    if (vt) L.push('  <p class="link-img video">' + vt + "</p>");
+    else if (u || t(m.fbLImgDesc)) L.push('  <p class="link-img' + (m.fbLVid === "still" ? " video" : "") + '">' + (u ? '<img src="' + esc(u) + '" alt="' + esc(t(m.fbLAlt)) + '">' : '<span class="img-desc">[' + esc(t(m.fbLImgDesc)) + "]</span>") + "</p>");
+    if (t(m.fbLUrl)) L.push('  <p class="link-url">' + esc(t(m.fbLUrl)) + "</p>");
+    L.push('  <p class="link-title">' + (href ? '<a href="' + esc(href) + '">' + esc(t(m.fbLTitle)) + "</a>" : esc(t(m.fbLTitle))) + "</p>");
+    if (t(m.fbLDesc)) L.push('  <p class="link-desc">' + esc(t(m.fbLDesc)) + "</p>");
+    return L.concat(["</div>"]);
+  }
+  function fbLinkBack(el, m) {
+    if (el.classList.length !== 1) no();
+    var ks = kids(el); m.fbLink = true; m.fbLVid = "";
+    if (is(ks[0], "p.link-img")) {
+      var li = ks.shift(), lc = li.className.split(/\s+/), x = kids(li);
+      if (lc.length > 2 || (lc.length === 2 && lc[1] !== "video") || x.length !== 1) no();
+      if (is(x[0], "iframe") || is(x[0], "video")) { if (lc.length !== 2) no(); dcVideoBack(li, m, "fbLVideo", "fbLVTitle"); m.fbLVid = "real"; }
+      else {
+        if (lc.length === 2) m.fbLVid = "still";
+        if (is(x[0], "img") && !x[0].className) { m.fbLImg = x[0].getAttribute("src") || ""; m.fbLAlt = x[0].getAttribute("alt") || ""; }
+        else if (is(x[0], "span.img-desc")) m.fbLImgDesc = x[0].textContent.replace(/^\[|\]$/g, "");
+        else no();
+      }
+    }
+    if (is(ks[0], "p.link-url")) { var lu = ks.shift(); if (lu.classList.length !== 1 || lu.children.length) no(); m.fbLUrl = lu.textContent; }
+    var tl = ks.shift(); if (!is(tl, "p.link-title") || tl.classList.length !== 1) no();
+    var tk = kids(tl);
+    if (tk.length === 1 && is(tk[0], "a") && tk[0].attributes.length === 1) { m.fbLHref = tk[0].getAttribute("href") || ""; m.fbLTitle = tk[0].textContent; if (tk[0].children.length) no(); }
+    else if (!tl.children.length) m.fbLTitle = tl.textContent; else no();
+    if (is(ks[0], "p.link-desc")) { var ld = ks.shift(); if (ld.classList.length !== 1 || ld.children.length) no(); m.fbLDesc = ld.textContent; }
+    if (ks.length) no();
+  }
+  function fbPostHTML(b, m) {
+    var c = char(m.from); if (!c) return [];
+    var L = [], detail = [t(m.time), m.aud === undefined ? "🌐" : m.aud].filter(Boolean).join(" · ");
+    L.push('<p class="top">' + circle("avatar", c, null) + '<span class="who">' + fbName(c) + '</span><span class="hide"> - </span>' + (detail ? '<span class="detail">' + symbols(esc(detail)) + "</span>" : "") + '<span class="menu">&#8943;</span></p>');
+    var paras = t(m.text) ? t(m.text).split(/\n\s*\n/).map(function (p) { return "<p>" + fbText(t(p)).replace(/\s*\n\s*/g, "<br>") + "</p>"; }) : [];
+    // a coloured background: the words go big on the colour, in place of the text and the photo
+    if (m.fbBg) L.push('<p class="fb-bg ' + m.fbBg + '">' + fbText(t(m.text)).replace(/\s*\n\s*/g, "<br>") + "</p>");
+    if (paras.length && !m.fbBg) L = L.concat(['<div class="text">'], paras, ["</div>"]);
+    var phs = m.fbBg ? [] : (m.photos || []).slice(0, m.fbCarousel ? 10 : 4);
+    // a video: a still with a play button (the first photo), or one that really plays, then what happens in it
+    if (!m.fbBg && m.vidMode) {
+      var vcls = '<p class="photos one video' + (m.fbPortrait ? " portrait" : "") + '">', v1 = phs[0], vu = v1 && picUrl(v1.url), vt = fbVideoTag(m);
+      if (m.vidMode === "real" && vt) L.push(vcls + vt + "</p>");
+      else if (m.vidMode === "still" && v1) L.push(vcls + '<span class="photo">' + (vu ? '<img src="' + esc(vu) + '" alt="' + esc(t(v1.alt)) + '">' : '<span class="img-desc">[' + esc(t(v1.desc) || "A video") + "]</span>") + "</span></p>");
+      if (t(m.vDesc)) L.push('<p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>");
+      phs = [];
+    }
+    // a carousel: one card per photo, side by side to scroll through, each with an optional title under it
+    if (m.fbCarousel && phs.length) {
+      L.push('<div class="fb-carousel">');
+      phs.forEach(function (ph) {
+        var u = picUrl(ph.url);
+        L.push('  <p class="fb-card"><span class="photo">' + (u ? "<img" + (ph.land ? ' class="landscape"' : "") + ' src="' + esc(u) + '" alt="' + esc(t(ph.alt)) + '">' : '<span class="img-desc">[' + esc(t(ph.desc) || "A photo") + "]</span>") + "</span>" +
+          (t(ph.title) ? '<span class="fb-card-title">' + esc(t(ph.title)) + "</span>" : "") + "</p>");
+      });
+      L.push("</div>");
+      phs = [];
+    }
+    if (phs.length === 1) phs.forEach(function (ph) {
+      var u = picUrl(ph.url);
+      L.push('<p class="photo">' + (u ? '<img src="' + esc(u) + '" alt="' + esc(t(ph.alt)) + '">' : '<span class="img-desc">[' + esc(t(ph.desc) || "A photo") + "]</span>") + "</p>");
+    });
+    // two to four photos in tiles; three can have a tall one on the left, and the last can say how many more there are
+    if (phs.length > 1) {
+      L.push('<p class="photos ' + ["", "", "two", "three", "four"][phs.length] + (phs.length === 3 && m.fbTall ? " tall" : "") + '">');
+      phs.forEach(function (ph, k) {
+        var u = picUrl(ph.url), more = k === phs.length - 1 && t(m.fbMore) ? '<span class="fb-more">' + esc(t(m.fbMore)) + "</span>" : "";
+        L.push('  <span class="photo">' + (u ? "<img" + (ph.land ? ' class="landscape"' : "") + ' src="' + esc(u) + '" alt="' + esc(t(ph.alt)) + '">' : '<span class="img-desc">[' + esc(t(ph.desc) || "A photo") + "]</span>") + more + "</span>");
+      });
+      L.push("</p>");
+    }
+    if (m.fbLink && !m.fbBg) L = L.concat(fbLinkCard(m));
+    var counts = fbCounts(m); if (counts) L.push(counts);
+    L.push('<div class="stats">', fbLike(m), fbStat("comments", "💬", "comment", "Comment", m.fbC));
+    if (!m.noShare) L.push(fbStat("shares", "↪", "forward", "Share", m.fbS)); // some posts can't be shared
+    L.push("</div>");
+    var cms = [];
+    (m.cms || []).forEach(function (cm) { cms = cms.concat(fbCommentHTML(cm)); });
+    if (m.sortOn || cms.length) L = L.concat(['<div class="fb-comments">'], m.sortOn ? ['<p class="fb-sort">' + esc(t(m.sortText) || "Most relevant") + " &#8964;</p>"] : [], cms, ["</div>"]);
+    if (m.msgbar) L.push('<p class="footer"><span class="msgbar">' + symbols(esc(t(m.msgbarText) || "Write a comment…")) + "</span></p>");
+    // a post in the feed takes its theme from the feed
+    return ['<div class="mob fb post' + (b.type === "fbfeed" ? "" : fbLookCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "")) + '">'].concat(L, ["</div>"]);
+  }
+  // the feed: the top bar, "What's on your mind?" with the phone owner's picture, the posts, and the tabs along the bottom
+  // Classic Facebook: the look goes on the post or feed, and only Facebook now has a dark mode
+  var FB_LOOKS = [["", "Facebook now"], ["fbc17", "Facebook (2017 to 2019)"], ["fbc13", "Facebook (2013 to 2016)"]];
+  function fbDarkOk(b) { return !b.fbLook; }
+  function fbLookCls(b) { return (b.fbLook ? " " + b.fbLook : "") + (fbDarkOk(b) ? themeCls(b) : ""); }
+  // the coloured backgrounds a post can have; own is the writer's colours, from the skin's marked rule
+  var FB_BGS = [["", "None"], ["red", "Red"], ["purple", "Purple"], ["blue", "Blue"], ["black", "Black"], ["yellow", "Yellow"], ["pink", "Pink"],
+    ["purple-pink", "Purple to pink"], ["orange-red", "Orange to red"], ["blue-teal", "Blue to teal"], ["own", "My own colours"]];
+  // 2013-16: its own tabs, and Status, Photo and Check In under "What's on your mind?"
+  var FB13_TABS = [["fb-feed", 128240, "News Feed"], ["fb-requests", 128101, "Requests"], ["fb-messages", 128172, "Messages"], ["fb-globe", 127760, "Notifications"], ["ig-lines", 8801, "More"]];
+  var FB13_ACTS = [["fb-status", 9998, "Status"], ["camera", 128247, "Photo"], ["fb-checkin", 128205, "Check In"]];
+  // 2017-19: News Feed, Watch, Marketplace, Notifications and Menu
+  var FB17_TABS = [["fb-feed", 128240, "News Feed"], ["fb-video", 9654, "Watch"], ["fb-shop", 127978, "Marketplace"], ["tw-bell", 128276, "Notifications"], ["ig-lines", 8801, "Menu"]];
+  function fbTabs(b) { return b.fbLook === "fbc13" ? FB13_TABS : b.fbLook === "fbc17" ? FB17_TABS : FB_TABS; }
+  var FB_TABS = [["home", 8962, "Home"], ["ig-follow", 128101, "Friends"], ["video", 127909, "Video"], ["tw-bell", 128276, "Notifications"], ["me", 128100, "Profile"]];
+  function fbHTML(b) {
+    var posts = b.msgs.map(function (m) { return fbPostHTML(b, m).join("\n"); }).filter(Boolean);
+    if (b.type !== "fbfeed") return posts.join("\n\n");
+    var me = char(b.pov) || S.cast[0], fb13 = b.fbLook === "fbc13", fb17 = b.fbLook === "fbc17";
+    var L = ['<div class="mob fb-feed app' + fbLookCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '<div class="app-screen">',
+      fb13 ? '<p class="header"><span class="ic ic-search">&#128269;</span><span class="logo">News Feed</span><span class="ic ic-fb-friend-list">&#128101;</span></p>' :
+      fb17 ? '<p class="header"><span class="ic ic-send">&#9992;</span><span class="logo"><span class="ic ic-search">&#128269;</span>Search</span><span class="ic ic-fb-messenger">&#128172;</span></p>' :
+        '<p class="header"><span class="ic ic-ig-lines">&#8801;</span><span class="logo">facebook</span><span class="ic ic-add">+</span><span class="ic ic-search">&#128269;</span><span class="ic ic-x-chat-outline">&#128172;</span></p>',
+      '<p class="fb-composer">' + (me ? circle("avatar", me, null) : "") + '<span class="msgbar">What\'s on your mind?</span><span class="ic ic-image">&#128444;</span>' +
+        (fb13 ? FB13_ACTS.map(function (x) { return '<span class="fb-act"><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("") : "") + "</p>"];
+    L = L.concat(posts, ["</div>"]);
+    L.push('<p class="nav">' + fbTabs(b).map(function (x, k) { return "<span" + (k === (+b.fbTab || 0) ? ' class="on"' : "") + '><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("") + "</p>");
+    return L.concat(["</div>"]).join("\n");
+  }
+
+  // the form for one post, in the order it shows: the top, the words, the photo, the numbers and buttons, the comments, the comment box
+  function fbCommentRows(bi, mi, list, P, path) {
+    var h = ['<ol class="fb-msgs">'];
+    list.forEach(function (cm, k) {
+      var Q = P + "." + k, pth = path.concat([k]).join("-"), c = char(cm.from);
+      if (!cm.replies) cm.replies = [];
+      h.push('<li class="fb-msg"><div class="fb-grid"><div>' + field(Q + ".from", "Who", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
+        field(Q + ".time", "When", { ph: "1h" }) + "</div><div>" + field(Q + ".reacts", "Reactions", { ph: "❤️ 2" }) + "</div><div>" +
+        field(Q + ".author", "Author badge", { type: "check" }) + "</div></div>" +
+        field(Q + ".text", "What they said", { type: "area", rows: 2, ph: c ? "on my way with fruit" : "" }) +
+        field(Q + ".more", "Line under it (optional)", { ph: "View 4 more replies" }) +
+        (cm.replies.length ? '<p class="tut-lab"><b>Replies</b></p>' + fbCommentRows(bi, mi, cm.replies, Q + ".replies", path.concat([k])) : "") +
+        "<p>" + btn("fbc-rep:" + bi + ":" + mi + ":" + pth, "+ Add a reply") + btn("fbc-up:" + bi + ":" + mi + ":" + pth, "&uarr;", "Move up") + btn("fbc-down:" + bi + ":" + mi + ":" + pth, "&darr;", "Move down") +
+        btn("fbc-del:" + bi + ":" + mi + ":" + pth, "&times;", "Delete this comment") + "</p></li>");
+    });
+    return h.concat(["</ol>"]).join("");
+  }
+  function fbRow(b, bi, m, mi) {
+    var P = "blocks." + bi + ".msgs." + mi, h = [];
+    if (!m.cms) m.cms = [];
+    if (m.aud === undefined) m.aud = "🌐";
+    h.push('<li class="fb-msg"><div class="fb-row"><b>Post ' + (mi + 1) + "</b>" + rowTools(bi, mi, m, false) + "</div>");
+    h.push('<div class="fb-grid"><div>' + field(P + ".from", "Who's posting", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
+      field(P + ".time", "When", { ph: "2h" }) + "</div><div>" + field(P + ".aud", "Who can see it", { type: "select", options: FB_AUD }) + "</div></div>");
+    h.push(field(P + ".text", "The words", { type: "area", rows: 3, ph: "Night shoots all week. Someone please send snacks to set @Shane" }) + fmtButtons());
+    h.push(field(P + ".fbBg", "Coloured background", { type: "select", re: true, options: FB_BGS }));
+    if (!m.fbBg) {
+      h.push(field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", "A still with a play button (the first picture)"], ["real", "A video that really plays (its embed code or link)"]] }));
+      if (m.vidMode) {
+        h.push(field(P + ".fbPortrait", "Filmed upright (portrait)", { type: "check" }));
+        if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>");
+        else h.push(pictureRows(P, bi, mi, m, 1));
+        h.push(field(P + ".vDesc", "", { ph: "What happens in the video (optional)", wrap: true }));
+      } else h.push(field(P + ".fbCarousel", "Photos in a carousel", { type: "check", re: true }));
+      if (!m.vidMode) h.push(pictureRows(P, bi, mi, m, m.fbCarousel ? 10 : 4, m.fbCarousel || m.photos.length > 1, m.fbCarousel));
+      if (m.photos.length > 1 && !m.fbCarousel && !m.vidMode) h.push('<div class="fb-grid">' + (m.photos.length === 3 ? "<div>" + field(P + ".fbTall", "Tall photo on the left", { type: "check" }) + "</div>" : "") +
+        "<div>" + field(P + ".fbMore", "More photos", { ph: "+3" }) + "</div></div>");
+    }
+    if (!m.fbBg) {
+      h.push(field(P + ".fbLink", "A link card", { type: "check", re: true }));
+      if (m.fbLink) {
+        h.push('<div class="fb-acct">' + field(P + ".fbLTitle", "Title", { ph: "Montreal sells out the Bell Centre for the home opener" }) + field(P + ".fbLUrl", "Address shown", { ph: "nhl.com" }) +
+          field(P + ".fbLDesc", "A line about the page", { ph: "Fans packed the stands on Saturday night." }) + field(P + ".fbLHref", "Real link (optional)", { type: "url", ph: "https://..." }) +
+          field(P + ".fbLVid", "Video", { type: "select", re: true, options: [["", "No video"], ["still", "A still with a play button"], ["real", "A video that really plays (its embed code or link)"]] }));
+        if (m.fbLVid === "real") h.push('<div class="fb-row">' + field(P + ".fbLVideo", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".fbLVTitle", "", { ph: "The video's title" }) + "</div>");
+        else h.push(field(P + ".fbLImg", "Picture", { type: "url", ph: "Picture link" }) + field(P + ".fbLAlt", "", { ph: "Describe the picture (alt text)" }) + field(P + ".fbLImgDesc", "", { ph: "Or, with no picture, describe it in words" }));
+        h.push("</div>");
+      }
+    }
+    h.push('<div class="fb-grid"><div>' + field(P + ".fbReacts", "Reaction emoji", { ph: "👍❤️😆" }) + "</div><div>" + field(P + ".fbN", "Reactions", { ph: "214" }) + "</div><div>" +
+      field(P + ".fbC", "Comments", { ph: "38" }) + "</div><div>" + field(P + ".fbS", "Shares", { ph: "12" }) + "</div><div>" + field(P + ".liked", "Liked", { type: "check", re: true }) + "</div><div>" + field(P + ".noShare", "No Share button", { type: "check" }) + "</div></div>");
+    h.push(field(P + ".fbNames", "Who reacted", { ph: "Kara Pang and 23 others" }));
+    if (t(m.fbN)) h.push(field(P + ".fbOn", "Reactions after a click on Like", { ph: fbLikeOn(Object.assign({}, m, { fbOn: "" })) }));
+    h.push('<h4 class="fb-h">Comments</h4>' + field(P + ".sortOn", "Sort line above them", { type: "check", re: true }) + (m.sortOn ? field(P + ".sortText", "", { ph: "Most relevant", wrap: true }) : ""));
+    if (m.cms.length) h.push(fbCommentRows(bi, mi, m.cms, P + ".cms", []));
+    h.push("<p>" + btn("fbc-add:" + bi + ":" + mi, "+ Add a comment") + "</p>");
+    h.push(field(P + ".msgbar", "Write a comment box at the bottom", { type: "check", re: true }) + (m.msgbar ? field(P + ".msgbarText", "", { ph: "Write a comment…", wrap: true }) : ""));
+    return h.concat(["</li>"]).join("");
+  }
+  // a comment's list and place, from its path ("0-2-1": the first comment's third reply's second reply)
+  function fbcAt(m, pth) {
+    var ks = String(pth).split("-").map(Number), list = m.cms;
+    for (var i = 0; i < ks.length - 1; i++) list = list[ks[i]].replies;
+    return { list: list, k: ks[ks.length - 1] };
+  }
+
+  // ---------- Messenger ----------
+
+  // a Messenger chat: the header (with the green online dot if ticked), the messages and the message bar
+  function fbmAvatar(b, c) {
+    var h = c ? circle("avatar", c) : '<span class="avatar colour5">?</span>';
+    return b.online ? h.replace(/^<span class="([^"]*)"/, '<span class="$1 online"') : h;
+  }
+  function fbmHTML(b) {
+    var o = others(b), head = b.group ? groupPic(b) : o[0];
+    var name = t(b.title) ? esc(t(b.title)) : b.group ? "Group chat" : head ? fbName(head) : "Someone";
+    var L = ['<div class="' + containerClass(b, "fbm") + '">',
+      '  <p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' + fbmAvatar(b, head) +
+      '<span class="chat-name">' + name + (t(b.sub) ? '<span class="hide"> - </span><small>' + esc(t(b.sub)) + "</small>" : "") + "</span>" +
+      '<span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span></span></p>',
+      '  <div class="mob-body">'];
+    var body = [], last = "";
+    b.msgs.forEach(function (m) {
+      if (m.from === "sys") { body.push('<p class="mob-sys">' + fmt(m.text) + "</p>"); last = ""; return; }
+      var c = char(m.from); if (!c) return;
+      var out = m.from === b.pov;
+      // in a group, a name over each run of messages from someone else
+      if (b.group && !out && last !== m.from) body.push('<p class="who">' + fbName(c) + "</p>");
+      last = m.from;
+      body.push('<div class="msg ' + (out ? "out" : "in") + '">', '  <p>' + hideLabel(nameOf(c)) + symbols(mailFmt(t(m.text))) + "</p>");
+      if (t(m.waReacts)) body.push('  <span class="reacts"><span class="hide">[Reaction: </span>' + symbols(esc(t(m.waReacts))) + '<span class="hide">]</span></span>');
+      body.push("</div>");
+    });
+    L = L.concat(ind(body, 2));
+    L.push("  </div>");
+    if (b.bar === "empty" || b.bar === "typed") L.push('  <p class="footer"><span class="ic ic-camera">&#128247;</span><span class="ic ic-image">&#128444;</span><span class="ic ic-mic">&#127908;</span>' +
+      '<span class="msgbar">' + (b.bar === "typed" ? mailFmt(t(b.barText)) : "Aa") + '</span><span class="ic ic-fb-like">&#128077;</span></p>');
+    L.push("</div>");
+    return L.join("\n");
   }
 
   // ---------- Instagram DMs ----------
@@ -1883,7 +2181,7 @@
   function get(path) { return path.split(".").reduce(function (o, k) { return o == null ? o : o[k]; }, S); }
   function set(path, v) {
     var ks = path.split("."), last = ks.pop();
-    var o = ks.reduce(function (o, k) { return o[k]; }, S);
+    var o = ks.reduce(function (o, k) { if (o[k] == null) o[k] = {}; return o[k]; }, S); // a box saved before its app was added is made when it's first typed in
     o[last] = v;
   }
   // help under each box, shown when Help text is pressed (tutorial.js and tutorial.css).
@@ -2010,6 +2308,45 @@
     // Tumblr
     "blocks.N.scroll:tb": "For a long post or dashboard. 'Scroll inside the phone' keeps it phone-sized and readers scroll. 'Show it all' makes it as long as it needs to be.",
     "blocks.N.script:tb": "The quickest way to add posts. Put each post on its own line: the blog, a colon, then the post, like 'Luca: the fridge saga continues'. Then press 'Add these posts', and they're added to the list above.",
+    "blocks.N.msgs.N.from:fb": "Who's posting. Their picture and name go at the top: from their profile, or the picture and name in the cast.",
+    "blocks.N.msgs.N.time:fb": "When it was posted, like '2h' or 'Yesterday at 21:04'. It goes under their name.",
+    "blocks.N.msgs.N.aud:fb": "The little picture after the time: the globe for a public post, two people for friends only, or a lock for only them.",
+    "blocks.N.fbLook:fb": "Which Facebook to copy: the app now, or one of the older looks (Classic Facebook), 2013 to 2016 or 2017 to 2019. The posts, comments and replies are made the same way in every look. Only Facebook now has a dark mode. The older looks need the Classic Facebook CSS.",
+    "blocks.N.msgs.N.text:fb": "The post's words. Leave an empty line between paragraphs. @ and the name of anyone in the cast, like @Shane Hollander, goes bold and blue, like a tag. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
+    "blocks.N.msgs.N.fbReacts:fb": "The reaction emoji beside the numbers, like 👍❤️😆. Facebook shows up to three.",
+    "blocks.N.msgs.N.photos.N.url:fb": "A photo in the post. One photo fills the width. Two to four sit side by side in tiles, like Facebook does. " + PIC,
+    "blocks.N.msgs.N.photos.N.land:fb": "Tick this if the picture is wider than it is tall, so it fills its tile without squashing.",
+    "blocks.N.msgs.N.vidMode:fb": "'A still with a play button' shows the first picture with a play button over it. 'A video that really plays' puts a real video in the post: paste its embed code or link.",
+    "blocks.N.msgs.N.fbPortrait:fb": "Tick this for a video filmed upright. It shows in a tall box, the way the feed crops it.",
+    "blocks.N.msgs.N.vDesc:fb": "What happens in the video, in words under it, for readers who can't play it. Leave it empty for none.",
+    "blocks.N.msgs.N.dcVideoSrc:fb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
+    "blocks.N.msgs.N.dcVideoTitle:fb": "What the video is, for readers using a screen reader.",
+    "blocks.N.msgs.N.fbLink:fb": "Adds a link card under the post's words: a picture, the site's address, the page's title and a line about it, like a shared link on Facebook.",
+    "blocks.N.msgs.N.fbLTitle:fb": "The page's title, in bold on the card.",
+    "blocks.N.msgs.N.fbLUrl:fb": "The site's address, in small capitals above the title, like nhl.com. Leave it empty for none.",
+    "blocks.N.msgs.N.fbLDesc:fb": "A short line about the page, in grey under the title. Leave it empty for none.",
+    "blocks.N.msgs.N.fbLHref:fb": "Where the card really goes when it's clicked. Leave it empty and the card is a fake link that goes nowhere.",
+    "blocks.N.msgs.N.fbLVid:fb": "'A still with a play button' puts a play button over the card's picture. 'A video that really plays' puts a real video in place of the picture: paste its embed code or link.",
+    "blocks.N.msgs.N.fbLVideo:fb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
+    "blocks.N.msgs.N.fbLVTitle:fb": "What the video is, for readers using a screen reader.",
+    "blocks.N.msgs.N.fbLImg:fb": "The card's picture. " + PIC,
+    "blocks.N.msgs.N.fbLAlt:fb": ALT,
+    "blocks.N.msgs.N.fbLImgDesc:fb": "No picture? Describe it here instead, and the words show in a grey box where the picture would be.",
+    "blocks.N.msgs.N.fbCarousel:fb": "Puts the photos in a row of cards to scroll through sideways, like a Facebook carousel, in place of tiles. Up to ten, and each card can have a title under it.",
+    "blocks.N.msgs.N.photos.N.title:fb": "A short title under the photo's card in the carousel. Leave it empty for no title.",
+    "blocks.N.msgs.N.fbTall:fb": "With three photos, the first one goes tall down the left and the other two stack on the right. Without it, the first one goes wide across the top.",
+    "blocks.N.msgs.N.fbMore:fb": "Shows over the last photo, like \"+3\", when the post has more photos than the four you can see.",
+    "blocks.N.msgs.N.fbBg:fb": "Puts the post's words big and bold on a colour, like Facebook's coloured posts. It takes the place of the words and the photo. 'My own colours' uses the colours you set in the skin's CSS, in the rule marked CHANGE THE BACKGROUND HERE.",
+    "blocks.N.msgs.N.noShare:fb": "Leaves the Share button out, for a post that can't be shared, like one only friends can see.",
+    "blocks.N.msgs.N.fbNames:fb": "Who reacted, by the reaction emoji, like 'Kara Pang and 23 others'. Only the 2017 to 2019 look shows it; the others keep it hidden. Leave it empty for none.",
+    "blocks.N.msgs.N.fbN:fb": "How many reactions. It shows on the Like button. Leave it empty for none.",
+    "blocks.N.msgs.N.liked:fb": "Starts the Like button blue, as if the phone owner has liked it. Readers can click Like to turn it on or off.",
+    "blocks.N.msgs.N.fbOn:fb": "The number Like shows once a reader clicks it. Leave it empty and it's one more than the reactions, or one less if the post starts liked. Type it for numbers like 1.2K.",
+    "blocks.N.msgs.N.fbC:fb": "How many comments. It shows on the Comment button, and doesn't have to match the comments below.",
+    "blocks.N.msgs.N.fbS:fb": "How many shares. It shows on the Share button.",
+    "blocks.N.msgs.N.liked:fb": "Tick this if the person reading has liked it: the Like button goes blue.",
+    "blocks.N.msgs.N.sortOn:fb": "The 'Most relevant' line above the comments. Type other words in the box to change it.",
+    "blocks.N.msgs.N.msgbar:fb": "The 'Write a comment…' box at the bottom of the post.",
     "blocks.N.tbDash:tb": "Puts these posts in the Tumblr app's dashboard, one under another, with the top bar and the buttons along the bottom. It needs the main Tumblr CSS (the Tumblr module) as well as Old Style Tumblr Posts.",
     "blocks.N.tbOld:tb": "New style is Tumblr from 2018 on, with each reblog under the one before. Old style is the look from before that, with each reblog in a box inside the next, and needs the Old Style Tumblr Posts CSS too. Each post can still be changed on its own.",
     "blocks.N.top:tb": "The bar along the top of the phone, with the Tumblr logo.",
@@ -2163,6 +2500,14 @@
     "blocks.N.msgs.N.link.site:dc": "The box Discord adds under a message with a link in it. Every line is optional: the website, who made it in bold, the title, a description, and a picture. Put the link itself in the message, as a fake link.",
     "blocks.N.msgs.N.dcReacts:dc": "Each reaction is an emoji, or a server emoji picture, and how many people used it. Tick 'Yours' if the point-of-view character reacted with it too, which gives it a blue outline.",
     // Instagram DMs (helpKind "igdm"; anything not here uses the chat help)
+    // Messenger (helpKind "fbm"; anything not here uses the chat help)
+    "blocks.N.group:fbm": "Tick this for a group chat. Each run of messages from someone else gets their name over it, like Messenger does.",
+    "blocks.N.title:fbm": "The name at the top. In a chat between two people, leave it empty to use the other person's name. In a group, it's the group's name.",
+    "blocks.N.sub:fbm": "The small grey line under the name, like 'Active now' or 'Active 2h ago'. Delete it if you don't want one.",
+    "blocks.N.online:fbm": "The little green dot on the picture at the top, for someone who's online right now.",
+    "blocks.N.bar:fbm": "The message bar at the bottom, with the camera, photo and microphone buttons and the thumbs up. 'Empty' shows 'Aa' in the box. 'Something half-typed' shows a message the phone owner hasn't sent yet.",
+    "blocks.N.msgs.N.text:fbm": "The message. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
+    "blocks.N.msgs.N.waReacts:fbm": "An emoji reaction on the bubble, like 😆 or ❤️. It sits on the bubble's bottom corner.",
     "blocks.N.group:igdm": "Tick this for a group chat. Each run of messages from one person gets their name above it and their picture beside it.",
     "blocks.N.pics:igdm": "In a group, puts each person's round picture beside the last of their messages in a row, like the real app.",
     "blocks.N.app:igdm": "Adds the back arrow and the call buttons at the top, like the real app. Pick a message bar too, to finish it off.",
@@ -2288,6 +2633,9 @@
     "cast.N.prof.apps.ig.name": "Their name on Instagram, if it isn't the same as above. Leave a box empty to use the one above.",
     "cast.N.prof.apps.tb.name": "Their name on Tumblr, if it isn't the same as above. Leave a box empty to use the one above.",
     "cast.N.prof.apps.gm.name": "Their name in emails, if it isn't the same as above. Leave it empty to use the one above.",
+    "cast.N.prof.apps.wa.name": "Their name in WhatsApp chats, if it isn't the same as above. Leave it empty to use the one above.",
+    "cast.N.prof.apps.imsg.name": "Their name in iMessage chats, if it isn't the same as above. Leave it empty to use the one above.",
+    "cast.N.prof.apps.fb.name": "Their name on Facebook and Messenger, if it isn't the same as above. Leave it empty to use the one above.",
     "cast.N.prof.apps.dc.name": "Their name on Discord, if it isn't the same as above. Leave a box empty to use the one above.",
     "cast.N.ighandle": "Their username on Instagram. Leave it empty to use their name in small letters.",
     "blocks.N.msgs.N.contact": "Shares someone's contact: a card with their picture and name, and a 'Message' button. Pick them from the cast. The message words aren't used.",
@@ -2342,7 +2690,15 @@
     "blocks.N.noFooter": "The Reply and Forward buttons at the end of the thread.",
     "blocks.N.noReplyAll": "The Reply all button in the middle. Untick it when the email only went to one person."
   };
-  // an Email with the Gmail theme has one Gmail email, with the same help as each email in a thread
+  // a Facebook comment's help, at every depth of replies
+  ["from", "time", "reacts", "author", "text", "more"].forEach(function (k) {
+    var x = { from: "Who wrote this comment. Their picture and name come from the cast.", time: "When, like '1h' or '58m'. It goes first on the line under the comment.",
+      reacts: "The reactions on the comment, like '❤️ 2'. They show on the right of the line under it. Leave it empty for none.",
+      author: "Tick this for the 'Author' badge after their name, when the person who posted comments.",
+      text: "What they said. @ and the name of anyone in the cast goes bold and blue. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
+      more: "A line under this comment, like 'View 4 more replies'. Leave it empty for none." }[k];
+    for (var d = 0, q = "blocks.N.msgs.N.cms.N"; d < 8; d++, q += ".replies.N") HELP[q + "." + k + ":fb"] = x;
+  });
   var helped = {}, helpKind = ""; // helpKind is "tw" while a Twitter/X block is drawn
   function help(path, kind) {
     kind = kind || helpKind;
@@ -2437,7 +2793,7 @@
       h.push('<h4 class="fb-h">Differences on specific apps</h4><p class="hint">Only fill in what\'s different.</p>');
       MP.APPS.forEach(function (a) {
         h.push('<div class="fb-app"><b>' + a.label + "</b>" + field(Q + ".apps." + a.key + ".pic", "", { type: "url", ph: "Picture link" }) +
-          field(Q + ".apps." + a.key + ".name", "", { ph: "Name" }) + (a.key === "gm" ? "" : field(Q + ".apps." + a.key + ".handle", "", { ph: "Handle" })) + "</div>");
+          field(Q + ".apps." + a.key + ".name", "", { ph: "Name" }) + (a.nohandle ? "" : field(Q + ".apps." + a.key + ".handle", "", { ph: "Handle" })) + "</div>");
       });
       h.push('<div class="fb-row">' + field(Q + ".dccolon", "Different name colour on Discord", { type: "check" }) + field(Q + ".dccol", "", { type: "color" }) + "</div>");
       h.push('<div class="fb-row">' + field(Q + ".dctag", "Discord server tag", { ph: "PUCK", cls: "fb-time" }) + field(Q + ".dctagemoji", "", { ph: "❤️", cls: "fb-emoji" }) +
@@ -2474,7 +2830,7 @@
   function speakerOptions(b) {
     if (isDc(b)) return castOptions().concat([["sys", "Date line"], ["dcnew", "NEW line"], ["dcjoin", "Someone joins or is added"], ["dcrenamed", "Group renamed"], ["dccall", "A call"]]);
     return S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov ? " (phone owner)" : "")]; })
-      .concat([["sys", "Date or notice line"]]).concat([["typing", "Typing dots"]]);
+      .concat([["sys", "Date or notice line"]]).concat(b.type === "fbm" ? [] : [["typing", "Typing dots"]]);
   }
   function noteRow(m) { return m.from === "sys" || m.from === "typing" || m.from === "dcnew" || m.from === "dcjoin" || m.from === "dccall" || m.from === "dcrenamed"; }
 
@@ -2498,6 +2854,8 @@
         }).join("") + btn("callface-add:" + bi + ":" + mi, "+ Someone in the call") + "</div>");
     }
     if (m.open && dc && !noteRow(m)) h.push(dcExtras(b, bi, m, mi, P));
+    else if (m.open && b.type === "fbm" && !noteRow(m)) h.push('<div class="fb-extras"><p class="hint">Select some words in the message, then: ' + btn("fmt:tl", "Translation") + " " + btn("fmt:egg", "Easter egg") + " " + btn("fmt:link", "Fake link") + "</p>" +
+      field(P + ".waReacts", "Reaction", { ph: "😆", cls: "fb-emoji" }) + "</div>");
     else if (m.open && !noteRow(m)) {
       // in the order the message shows them: what's above the bubble, then what's in it, then what's under it
       var me = m.from === b.pov, imsg = !wa && !dm && !ig;
@@ -2706,20 +3064,20 @@
       return [MP.slugify(a.acc), "acc-" + MP.slugify(a.acc) + (t(a.handle) ? " (" + t(a.handle) + ")" : "")]; })) });
   }
   function castOptions() { return S.cast.map(function (c) { return [c.id, nameOf(c)]; }); }
-  function pictureRows(P, bi, mi, m, max, land) {
+  function pictureRows(P, bi, mi, m, max, land, title) {
     var h = ['<p class="hint">Pictures' + (max ? " (up to " + max + ")" : "") + ":</p>"];
     m.photos.forEach(function (p, k) {
       var K = P + ".photos." + k;
       h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + btn("photo-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
         field(K + ".alt", "", { ph: "Describe the picture (alt text)" }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words" }) +
-        (land ? field(K + ".land", "Landscape picture", { type: "check" }) : "") + "</div>");
+        (land ? field(K + ".land", "Landscape picture", { type: "check" }) : "") + (title ? field(K + ".title", "", { ph: "A title under it (optional)" }) : "") + "</div>");
     });
     if (!max || m.photos.length < max) h.push(btn("photo-add:" + bi + ":" + mi, "+ Picture"));
     return h.join("");
   }
   function rowTools(bi, mi, m, extras) {
     var ty = S.blocks[bi].type;
-    var plus = ty === "twthread" ? "Add a reply below this" : ty === "twfeed" || ty === "twone" ? "Add a tweet below this" : /^(ig|tb)/.test(ty) ? "Add a post below this" : "Add a message below this";
+    var plus = ty === "twthread" ? "Add a reply below this" : ty === "twfeed" || ty === "twone" ? "Add a tweet below this" : /^(ig|tb|fb)/.test(ty) ? "Add a post below this" : "Add a message below this";
     return '<span class="fb-tools">' + (extras ? btn("msg-more:" + bi + ":" + mi, m.open ? "Less" : "Extras", "Extras") : "") +
       btn("msg-up:" + bi + ":" + mi, "&uarr;", "Move up") + btn("msg-down:" + bi + ":" + mi, "&darr;", "Move down") +
       btn("msg-ins:" + bi + ":" + mi, "+", plus) + btn("msg-del:" + bi + ":" + mi, "&times;", "Delete") + "</span>";
@@ -3120,7 +3478,7 @@
     return '<details class="fb-group"' + (open ? " open" : "") + ' data-open="' + P + "." + key + '"><summary>' + title + "</summary>" + body + "</details>";
   }
   function chatSettings(b, i) {
-    var P = "blocks." + i, h = [], wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm";
+    var P = "blocks." + i, h = [], wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm", fbm = b.type === "fbm";
     h.push("<details" + (b.open ? " open" : "") + ' data-open="' + P + '.open"><summary>Chat settings</summary>');
     // the whole chat: whose phone, a group or not, and how it sits on the page
     h.push('<div class="fb-grid">');
@@ -3145,12 +3503,13 @@
     if (!wa || b.header !== "none") {
       hd.push('<div class="fb-grid">');
       hd.push("<div>" + field(P + ".title", "Name at the top", { ph: b.group ? "Group chat name" : ig ? "Their username" : "The other person's name" }) + "</div>");
-      if (!dm) hd.push("<div>" + field(P + ".sub", "Smaller line under it", { ph: wa ? "online" : ig ? (b.group ? "2 active 2h ago" : "Active now") : "iMessage" }) + "</div>");
+      if (!dm) hd.push("<div>" + field(P + ".sub", "Smaller line under it", { ph: wa ? "online" : ig ? (b.group ? "2 active 2h ago" : "Active now") : fbm ? "Active now" : "iMessage" }) + "</div>");
       hd.push("</div>");
+      if (fbm) hd.push(field(P + ".online", "Green online dot on the picture", { type: "check" }));
       if (ig) hd.push(igdmHeadSettings(b, P));
-      hd.push(groupPicSettings(b, P, wa, dm));
+      hd.push(groupPicSettings(b, P, wa, dm || fbm));
     }
-    h.push(grp(b, P, "headOpen", "Header", hd.join(""), t(b.title) || wa && b.header === "bar" || ig && b.app));
+    h.push(grp(b, P, "headOpen", "Header", hd.join(""), t(b.title) || wa && b.header === "bar" || ig && b.app || fbm && b.online));
     // the body: the background, and pictures by the names in a group
     var bd = [];
     if (wa || (ig && b.group)) {
@@ -3160,7 +3519,7 @@
       bd.push("</div>");
     }
     if (wa && b.bg === "custom") bd.push(field(P + ".wall", "Picture link", { type: "url", ph: "https://..." }));
-    h.push(grp(b, P, "grpBg", wa ? "Background" : "Pictures by names", bd.join(""), b.bg || b.group && b.pics === false));
+    if (!fbm) h.push(grp(b, P, "grpBg", wa ? "Background" : "Pictures by names", bd.join(""), b.bg || b.group && b.pics === false));
     h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }), t(b.altPics)));
     h.push("</details>");
     return h.join("");
@@ -3173,7 +3532,7 @@
     if (dm && b.group) h.push("<div>" + field(P + ".plainNames", "Type the names (not the profiles' names)", { type: "check" }) + "</div>");
     if (dm) h.push("<div>" + field(P + ".nav", "App buttons", { type: "check", re: true }) + (b.nav ? field(P + ".badge", "Notifications number", { ph: "3" }) : "") + "</div>");
     h.push("</div>");
-    if (b.bar === "typed") h.push('<div class="fb-acct">' + field(P + ".barText", "Half-typed message", {}) + field(P + ".cursor", "Flashing cursor", { type: "check" }) + "</div>");
+    if (b.bar === "typed") h.push('<div class="fb-acct">' + field(P + ".barText", "Half-typed message", {}) + (b.type === "fbm" ? "" : field(P + ".cursor", "Flashing cursor", { type: "check" })) + "</div>");
     h.push("</details>");
     return h.join("");
   }
@@ -3345,6 +3704,8 @@
     igone: "One post per line, starting with who's posting and a colon, then the caption. Each post gets its own box. New names are added to the cast.",
     tbfeed: "One post per line, starting with who's posting and a colon, then the post. New names are added to the cast.",
     tbone: "One post per line, starting with who's posting and a colon, then the post. Each post gets its own box. New names are added to the cast.",
+    fbfeed: "One post per line, starting with who's posting and a colon, then the words. New names are added to the cast.",
+    fbone: "One post per line, starting with who's posting and a colon, then the words. Each post gets its own box. New names are added to the cast.",
     tbold: "One post per line, starting with who's posting and a colon, then the post. Each post gets its own box. New names are added to the cast.",
   };
   // ---------- story text: a rich text box like AO3's ----------
@@ -3529,7 +3890,7 @@
 
   function blockCard(b, i) {
     var P = "blocks." + i, h = [], chat = isChat(b);
-    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : isMail(b) ? "mail" : b.type === "gm" ? "gm" : /^ig/.test(b.type) ? "ig" : /^tb/.test(b.type) ? "tb" : "tw";
+    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : b.type === "fbm" ? "fbm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : isMail(b) ? "mail" : b.type === "gm" ? "gm" : /^ig/.test(b.type) ? "ig" : /^tb/.test(b.type) ? "tb" : /^fb/.test(b.type) ? "fb" : "tw";
     h.push('<section class="fb-block" data-i="' + i + '">');
     if (b.type === "raw") {
       // HTML that couldn't be read into boxes, kept just as it was
@@ -3565,6 +3926,15 @@
     if (isMail(b)) { h.push(mailSettings(b, i), "</section>"); helpKind = ""; return h.join(""); }
     if (chat) h.push(isDc(b) ? dcSettings(b, i) : chatSettings(b, i));
     else if (/^tb/.test(b.type)) h.push(tbSettings(b, i));
+    else if (/^fb/.test(b.type)) {
+      var fbf = b.type === "fbfeed";
+      h.push('<div class="fb-grid"><div>' + field(P + ".fbLook", "Which look", { type: "select", re: true, options: FB_LOOKS }) + "</div>" +
+        (fbDarkOk(b) ? "<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>" : "") + "</div>" +
+        '<div class="fb-grid"><div>' + field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
+        field(P + ".scroll", fbf ? "Long feeds" : "Long posts", { type: "select", options: [["", fbf ? "Scroll inside the phone" : "Scroll inside the box"], ["no-scroll", "Show it all"]] }) + "</div></div>");
+      if (fbf) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it? (their picture goes by What's on your mind?)", { type: "select", options: castOptions() }) + "</div><div>" +
+        field(P + ".fbTab", "Tab you're on", { type: "select", options: fbTabs(b).map(function (x, k) { return [String(k), x[2]]; }) }) + "</div></div>");
+    }
     else if (/^ig/.test(b.type)) {
       var feed = b.type === "igfeed", era = igEra(b);
       h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".era", "Which look", { type: "select", re: true, options: [["", "Instagram now"], ["igc16", "Instagram (2016 to 2020)"], ["igc12", "Instagram (2012 to 2016)"]] }) + "</div>" +
@@ -3605,15 +3975,15 @@
       else if (b.type === "twfeed" && b.era !== "tw2020") h.push(grp(b, P, "grpTop", "Top bar", field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }), t(b.tabs)));
     }
     if (!chat) h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }), t(b.altPics)));
-    var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : /^tb/.test(b.type) ? tbRow : tweetRow;
+    var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : /^tb/.test(b.type) ? tbRow : /^fb/.test(b.type) ? fbRow : tweetRow;
     h.push('<ol class="fb-msgs">' + b.msgs.map(function (m, mi) { return row(b, i, m, mi); }).join("") + "</ol>");
-    var ph = chat ? "Ilya: are you awake\nShane: no\n-- Today 11:48 PM" : /^ig/.test(b.type) ? "Rose: made enough for the whole committee. nobody came. #galaprep\nScott: opening day" : /^tb/.test(b.type) ? "Luca: the fridge saga continues\nRose: this is the content I'm here for" : "Zim: Reminder to everyone...\nHolster: I played all through college...";
+    var ph = chat ? "Ilya: are you awake\nShane: no\n-- Today 11:48 PM" : /^ig/.test(b.type) ? "Rose: made enough for the whole committee. nobody came. #galaprep\nScott: opening day" : /^tb/.test(b.type) ? "Luca: the fridge saga continues\nRose: this is the content I'm here for" : /^fb/.test(b.type) ? "Rose: Night shoots all week. Someone please send snacks\nShane: made it home" : "Zim: Reminder to everyone...\nHolster: I played all through college...";
     // the add button goes straight under the list, apart from the box for typing lots at once
-    var addOne = btn("msg-add:" + i, chat ? "+ Add a message" : b.type === "twthread" ? (b.msgs.length ? "+ Add a reply" : "+ Add the tweet") : /^(ig|tb)/.test(b.type) ? "+ Add a post" : "+ Add a tweet");
+    var addOne = btn("msg-add:" + i, chat ? "+ Add a message" : b.type === "twthread" ? (b.msgs.length ? "+ Add a reply" : "+ Add the tweet") : /^(ig|tb|fb)/.test(b.type) ? "+ Add a post" : "+ Add a tweet");
     h.push("<p>" + addOne + "</p>");
-    h.push('<div class="fb-script">' + field(P + ".script", chat ? "Type or paste messages" : /^(ig|tb)/.test(b.type) ? "Type or paste posts" : "Type or paste tweets", { type: "area", rows: 4, ph: ph }) +
+    h.push('<div class="fb-script">' + field(P + ".script", chat ? "Type or paste messages" : /^(ig|tb|fb)/.test(b.type) ? "Type or paste posts" : "Type or paste tweets", { type: "area", rows: 4, ph: ph }) +
       '<p class="hint">' + (SCRIPT_HINTS[chat ? "chat" : b.type]) + "</p>" +
-      btn("script:" + i, chat ? "Add these messages" : /^(ig|tb)/.test(b.type) ? "Add these posts" : "Add these tweets") + "</div>");
+      btn("script:" + i, chat ? "Add these messages" : /^(ig|tb|fb)/.test(b.type) ? "Add these posts" : "Add these tweets") + "</div>");
     // the footer comes after everything in it
     if (chat) h.push(isDc(b) ? dcFooter(b, i) : chatFooter(b, i));
     if (b.type === "twthread") h.push('<div class="fb-grid"><div>' + field(P + ".bar", "Tweet your reply bar at the bottom", { type: "select", options: [["empty", "Yes"], ["none", "No"]] }) + "</div></div>");
@@ -5249,7 +5619,7 @@
       if (!nm.lastChild.nodeValue) nm.removeChild(nm.lastChild);
       var only = nm.childNodes.length === 1 && nm.firstChild.nodeType === 1 ? nm.firstChild : nm;
       var qc = tbBlog(only, av); x.who = qc.id; x.acc = tbAccOf(only); x.checks = ""; x.quiet = rn[ii + 2].nodeValue.slice(1);
-      var qd = wk.shift(); if (wk.length || qd && !is(qd, "span.tb-detail")) no();
+      var qd = wk.shift(); if (wk.length || qd && !is(qd, "span.detail")) no();
       return qd || null;
     }
     if (!is(bn, "b")) no();
@@ -5257,7 +5627,7 @@
     x.checks = cm ? cm[1] : "";
     var nb = bn.cloneNode(true); if (ck) nb.querySelector(".tb-checks").remove();
     var c = tbBlog(nb, av); x.who = c.id; x.acc = tbAccOf(nb);
-    var det = wk.shift(); if (wk.length || det && !is(det, "span.tb-detail")) no();
+    var det = wk.shift(); if (wk.length || det && !is(det, "span.detail")) no();
     return det || null;
   }
   // plain paragraphs (and one photos box, marked [photos] in the words)
@@ -5446,17 +5816,237 @@
     return b;
   };
 
+  // Facebook posts: a run of them, one after another
+  READERS.fb = function (els) {
+    if (els[0].classList.contains("fb-feed")) return fbFeedBack(els);
+    var b = newBlock("fbone");
+    var look = function (c) { if (/^fbc(13|17)$/.test(c)) { b.fbLook = c; return true; } return c === "post"; };
+    b.fbLook = ""; settings(b, els[0], "fb", look);
+    els.forEach(function (el) {
+      var keep = { theme: b.theme, width: b.width, scroll: b.scroll, fbLook: b.fbLook };
+      b.fbLook = ""; settings(b, el, "fb", look);
+      if (b.theme !== keep.theme || b.width !== keep.width || b.scroll !== keep.scroll || b.fbLook !== keep.fbLook || !el.classList.contains("post")) no();
+      if (b.theme && !fbDarkOk(b)) no();
+      b.msgs.push(fbPostBack(el));
+    });
+    // a tag typed before its person was met (in a comment further down) is an @Name after all
+    var untag = function (s) { return s.replace(/<<@(.+?)>>/g, function (x, n) { return findCast(n) ? "@" + n : x; }); };
+    var fix = function (cm) { cm.text = untag(cm.text); cm.replies.forEach(fix); };
+    b.msgs.forEach(function (m) { m.text = untag(m.text); m.cms.forEach(fix); });
+    return b;
+  };
+  function fbFeedBack(els) {
+    var b = newBlock("fbfeed"); if (els.length !== 1) no();
+    settings(b, els[0], "fb-feed", function (c) { if (/^fbc(13|17)$/.test(c)) { b.fbLook = c; return true; } return c === "app"; });
+    if (b.theme && !fbDarkOk(b)) no();
+    var ks = kids(els[0]); if (ks.length !== 2 || !is(ks[0], "div.app-screen") || !is(ks[1], "p.nav")) no();
+    b.fbTab = String(Math.max(0, kids(ks[1]).findIndex(function (x) { return x.classList.contains("on"); })));
+    var sk = kids(ks[0]);
+    if (!is(sk[0], "p.header") || !is(sk[1], "p.fb-composer")) no();
+    sk.slice(2).forEach(function (d) { if (!is(d, "div.mob.fb.post") || d.classList.length !== 3) no(); b.msgs.push(fbPostBack(d)); });
+    // the phone owner's picture: a profile, someone already in the posts with the same picture, or else someone new (named by the initials, to rename)
+    var av = kids(sk[1])[0]; if (!is(av, "span.avatar")) no();
+    var sl = slugIn(av), same = S.cast.filter(function (c) { return canon(circle("avatar", c, null)) === canon(av.outerHTML); })[0];
+    var me = sl ? personBySlug(sl) : same || personByName(words(av) || "Me", false);
+    if (!sl && !same) looks(me, av);
+    b.pov = me.id;
+    var untag = function (s) { return s.replace(/<<@(.+?)>>/g, function (x, n) { return findCast(n) ? "@" + n : x; }); };
+    var fix = function (cm) { cm.text = untag(cm.text); cm.replies.forEach(fix); };
+    b.msgs.forEach(function (m) { m.text = untag(m.text); m.cms.forEach(fix); });
+    return b;
+  }
+  // who: the picture (a profile's, or a one-off's) and the name beside it
+  function fbWho(av, who) {
+    if (!is(av, "span.avatar")) no();
+    var sl = slugIn(av);
+    if (sl) return personBySlug(sl);
+    var c = personByName(words(who), true); looks(c, av); return c;
+  }
+  function fbCommentBack(el) {
+    var ks = kids(el), cm = newFbComment(), main, bottom;
+    if (ks.length < 3 || !is(ks[1], "p.main") || !is(ks[2], "p.bottom")) no();
+    main = inl(ks[1]); if (!is(main[0], "span.who")) no();
+    var who = main.shift(), wk = inl(who);
+    if (is(wk[wk.length - 1], "span.fb-badge")) { if (wk.pop().textContent !== "Author") no(); cm.author = true; }
+    var nameBox = document.createElement("span"); wk.forEach(function (n) { nameBox.appendChild(n.cloneNode(true)); });
+    cm.from = fbWho(ks[0], nameBox).id;
+    if (is(main[main.length - 1], "span.reacts")) cm.reacts = main.pop().textContent;
+    cm.text = fbTextBack(main);
+    var bt = inl(ks[2]);
+    if (bt.length === 3) cm.time = bt.shift().textContent;
+    if (bt.length !== 2 || bt[0].textContent !== "Like" || bt[1].textContent !== "Reply") no();
+    ks.slice(3).forEach(function (k) {
+      if (is(k, "div.fb-comment")) cm.replies.push(fbCommentBack(k));
+      else if (is(k, "p.fb-more") && cm.replies.length) cm.replies[cm.replies.length - 1].more = k.textContent;
+      else no();
+    });
+    return cm;
+  }
+  function fbPostBack(el) {
+    var ks = kids(el), m = newMsg("", "", "");
+    m.cms = []; m.aud = ""; m.sortOn = false; m.msgbar = false;
+    if (!is(ks[0], "p.top")) no();
+    var tk = kids(ks.shift());
+    if (!is(tk[1], "span.who") || !is(tk[2], "span.hide") || !is(tk[tk.length - 1], "span.menu")) no();
+    m.from = fbWho(tk[0], tk[1]).id;
+    if (tk.length === 5) {
+      if (!is(tk[3], "span.detail")) no();
+      var d = tk[3].textContent.split(" · "), a = FB_AUD.map(function (x) { return x[0]; });
+      if (a.indexOf(d[d.length - 1]) > 0 || d[d.length - 1] === "🌐") m.aud = d.pop();
+      m.time = d.join(" · ");
+    } else if (tk.length !== 4) no();
+    if (is(ks[0], "p.fb-bg")) {
+      var bgp = ks.shift(), bc = bgp.className.split(/\s+/);
+      if (bc.length !== 2 || !FB_BGS.some(function (x) { return x[0] && x[0] === bc[1]; })) no();
+      m.fbBg = bc[1]; m.text = fbTextBack(inl(bgp));
+      if (is(ks[0], "div.text") || is(ks[0], "p.photo")) no();
+    }
+    if (is(ks[0], "div.text")) m.text = kids(ks.shift()).map(function (p) { return is(p, "p") && !p.attributes.length ? fbTextBack(inl(p)) : no(); }).join("\n\n");
+    if (is(ks[0], "p.photos.one.video")) {
+      var vp = ks.shift(), vc = vp.className.split(/\s+/);
+      if (vc.length > 4 || (vc.length === 4 && vc[3] !== "portrait")) no();
+      m.fbPortrait = vc.length === 4;
+      var vk = kids(vp);
+      if (vk.length !== 1) no();
+      if (is(vk[0], "span.photo")) {
+        var vx = kids(vk[0]); if (vx.length !== 1 || vk[0].classList.length !== 1) no();
+        if (is(vx[0], "img") && !vx[0].className) m.photos.push({ url: vx[0].getAttribute("src") || "", alt: vx[0].getAttribute("alt") || "", desc: "", land: false });
+        else if (is(vx[0], "span.img-desc")) m.photos.push({ url: "", alt: "", desc: vx[0].textContent.replace(/^\[|\]$/g, ""), land: false });
+        else no();
+        m.vidMode = "still";
+      } else { dcVideoBack(vp, m, "dcVideoSrc", "dcVideoTitle"); m.vidMode = "real"; }
+      if (is(ks[0], "p.video-desc")) m.vDesc = ks.shift().textContent.replace(/^\[|\]$/g, "");
+    }
+    else if (is(ks[0], "div.fb-carousel")) {
+      var car = ks.shift(); if (car.classList.length !== 1) no();
+      m.fbCarousel = true;
+      kids(car).forEach(function (cd) {
+        if (!is(cd, "p.fb-card") || cd.classList.length !== 1) no();
+        var ck = kids(cd), sp = ck[0], tl = ck[1];
+        if (!is(sp, "span.photo") || sp.classList.length !== 1 || ck.length > 2 || (tl && !is(tl, "span.fb-card-title"))) no();
+        var x = kids(sp)[0]; if (kids(sp).length !== 1) no();
+        var ph = { url: "", alt: "", desc: "", land: false, title: tl ? tl.textContent : "" };
+        if (is(x, "img")) { var xc = x.className; if (xc && xc !== "landscape") no(); ph.url = x.getAttribute("src") || ""; ph.alt = x.getAttribute("alt") || ""; ph.land = xc === "landscape"; }
+        else if (is(x, "span.img-desc")) ph.desc = x.textContent.replace(/^\[|\]$/g, "");
+        else no();
+        m.photos.push(ph);
+      });
+      if (!m.photos.length) no();
+    }
+    else if (is(ks[0], "p.photos")) {
+      var pc = ks.shift(), cl = pc.className.split(/\s+/), pk = kids(pc), n = ["two", "three", "four"].indexOf(cl[1]) + 2;
+      if (n < 2 || pk.length !== n || cl.length > 3 || (cl.length === 3 && (cl[2] !== "tall" || n !== 3))) no();
+      m.fbTall = cl.length === 3;
+      pk.forEach(function (sp, k) {
+        if (!is(sp, "span.photo") || sp.classList.length !== 1) no();
+        var sk = kids(sp), x = sk[0];
+        if (k === n - 1 && sk.length === 2 && is(sk[1], "span.fb-more")) m.fbMore = sk.pop().textContent;
+        if (sk.length !== 1) no();
+        if (is(x, "img")) { var lc = x.className; if (lc && lc !== "landscape") no(); m.photos.push({ url: x.getAttribute("src") || "", alt: x.getAttribute("alt") || "", desc: "", land: lc === "landscape" }); }
+        else if (is(x, "span.img-desc")) m.photos.push({ url: "", alt: "", desc: x.textContent.replace(/^\[|\]$/g, ""), land: false });
+        else no();
+      });
+    }
+    else if (is(ks[0], "p.photo")) {
+      var ph = kids(ks.shift())[0] || no();
+      if (is(ph, "img")) m.photos.push({ url: ph.getAttribute("src") || "", alt: ph.getAttribute("alt") || "", desc: "", land: false });
+      else if (is(ph, "span.img-desc")) m.photos.push({ url: "", alt: "", desc: ph.textContent.replace(/^\[|\]$/g, ""), land: false });
+      else no();
+    }
+    if (is(ks[0], "div.link-card")) fbLinkBack(ks.shift(), m);
+    if (is(ks[0], "p.counts")) {
+      inl(ks.shift()).forEach(function (n) {
+        if (is(n, "span.reacts")) { if (kids(n).some(function (x) { return !is(x, "span") || x.attributes.length; })) no(); m.fbReacts = n.textContent; }
+        else if (is(n, "span.hide")) return;
+        else if (is(n, "span.fb-names")) m.fbNames = n.textContent;
+        else if (is(n, "span.fb-total")) { var tw = n.querySelector(".fb-word"); m.fbN = (tw ? n.textContent.slice(0, -tw.textContent.length) : n.textContent).trim(); }
+        else if (is(n, "span")) {
+          var x = n.textContent.trim(), r;
+          if ((r = x.match(/^(.*) comments?$/))) m.fbC = r[1];
+          else if ((r = x.match(/^(.*) shares?$/))) m.fbS = r[1];
+          else m.fbN = x;
+        } else no();
+      });
+    }
+    if (!is(ks[0], "div.stats")) no();
+    var st = kids(ks.shift()); if (st.length !== 3 && st.length !== 2) no();
+    if (st.length === 2) m.noShare = true;
+    m.liked = st[0].classList.contains("liked");
+    // Like: a details box (or an older plain line)
+    if (is(st[0], "details.stat.likes")) {
+      var off = st[0].querySelector(".count .off"), on = st[0].querySelector(".count .on");
+      if (off) { if (!t(m.fbN)) m.fbN = off.textContent.trim(); if (on && on.textContent.trim() !== fbLikeOn(m)) m.fbOn = on.textContent.trim(); }
+    } else if (is(st[0], "p.stat.likes")) { var lc = st[0].querySelector(".count"); if (lc && !t(m.fbN)) m.fbN = lc.textContent.trim(); }
+    else no();
+    [["fbC", "comments"], ["fbS", "shares"]].slice(0, st.length - 1).forEach(function (x, k) {
+      if (!is(st[k + 1], "p.stat." + x[1])) no();
+      var cnt = st[k + 1].querySelector(".count"); if (cnt && !t(m[x[0]])) m[x[0]] = cnt.textContent.trim();
+    });
+    if (is(ks[0], "div.fb-comments")) {
+      var ck = kids(ks.shift());
+      if (is(ck[0], "p.fb-sort")) { m.sortOn = true; m.sortText = ck.shift().textContent.replace(/\s*⌄$/, ""); }
+      ck.forEach(function (k) {
+        if (is(k, "div.fb-comment")) m.cms.push(fbCommentBack(k));
+        else if (is(k, "p.fb-more") && m.cms.length) m.cms[m.cms.length - 1].more = k.textContent;
+        else no();
+      });
+    }
+    if (is(ks[0], "p.footer")) { var mb = kids(ks.shift()); if (mb.length !== 1 || !is(mb[0], "span.msgbar")) no(); m.msgbar = true; m.msgbarText = mb[0].textContent; }
+    if (ks.length) no();
+    return m;
+  }
+
+  // Messenger: the header, the messages (with a who line over each run in a group) and the message bar
+  READERS.fbm = function (els) {
+    var el = els[0]; if (els.length !== 1) no();
+    var b = newBlock("fbm"); settings(b, el, "fbm");
+    var ks = kids(el), k = 0, head = ks[k++];
+    if (!is(head, "p.mob-header")) no();
+    var hk = kids(head); if (hk.length !== 4 || !is(hk[1], "span.avatar") || !is(hk[2], "span.chat-name")) no();
+    var av = hk[1].cloneNode(true); b.online = av.classList.contains("online"); av.classList.remove("online");
+    var cn = kids(hk[2]), sm = cn.length && is(cn[cn.length - 1], "small") ? cn.pop() : null;
+    b.sub = "";
+    if (sm) { var dash = cn.pop(); if (!is(dash, "span.hide")) no(); b.sub = sm.textContent; }
+    var tn = Array.prototype.slice.call(hk[2].childNodes).filter(function (n) { return n !== sm && !(n.nodeType === 1 && is(n, "span.hide")); });
+    b.title = tn.length === 1 && tn[0].nodeType === 1 && is(tn[0], "span.name") ? "" : tn.map(function (n) { return n.textContent; }).join("");
+    // a hidden name is a profile only if the header or a who line shows that profile; otherwise it's typed
+    var known = b.title ? [] : [personIn(hk[2])];
+    var who = function (name) { return known.filter(function (c) { return nameOf(c) === name; })[0] || personByName(name, false); };
+    var body = ks[k++]; if (!is(body, "div.mob-body")) no();
+    b.bar = "none";
+    if (is(ks[k], "p.footer")) {
+      var f = ks[k++].querySelector(".msgbar"); if (!f) no();
+      if (f.textContent === "Aa" && f.children.length === 0) b.bar = "empty"; else { b.bar = "typed"; b.barText = fbTextBack(inl(f)); }
+    }
+    if (ks[k]) no();
+    kids(body).forEach(function (n) {
+      if (is(n, "p.mob-sys")) { b.msgs.push(newMsg("sys", textBack(inl(n)))); return; }
+      if (is(n, "p.who")) { b.group = true; known.push(personIn(n)); return; }
+      if (!is(n, "div.msg")) no();
+      var mk = kids(n), out = n.classList.contains("out"); if (!out && !n.classList.contains("in")) no();
+      if (!is(mk[0], "p")) no();
+      var ns = inl(mk[0]), name = labelOf(ns); if (!name) no();
+      if (out && !char(b.pov)) b.pov = who(name).id;
+      var from = out ? char(b.pov) : who(name);
+      var m = newMsg(from.id, fbTextBack(ns));
+      if (mk[1]) { if (!is(mk[1], "span.reacts") || mk[2]) no(); var rc = mk[1].cloneNode(true); rc.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); m.waReacts = rc.textContent; }
+      b.msgs.push(m);
+    });
+    if (b.group) gpBack(b, av); else looks(others(b)[0], av);
+    return b;
+  };
+
   // ---------- one part per line ----------
   // Each chat is laid out the same way as the tutorial's examples (the Megaskin's fmt.py): an element with words in it
   // stays on one line; one with a block inside puts every child on its own line, two spaces in; one with only inline
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
   // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
-  var SPLIT_SAFE = ["+p.call-bar", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["+p.call-bar", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "-fb:div.stats > details.stat.tog", "-fb:div.stats > details.stat.liked.tog", "-fb:div.link-card > p.link-img", "-fb:div.link-card > p.link-img.video", "-fb:div.mob.fb.post > p.photos.one.video", "-fb:div.mob.fb.post > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide > p.photos.one.video", "-fb:div.mob.fb.post.wide > p.photos.one.video.portrait", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video.portrait", "-fb:p.photos.two > span.photo", "-fb:p.photos.three > span.photo", "-fb:p.photos.three.tall > span.photo", "-fb:p.photos.four > span.photo", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.three.tall", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
-  var FMT_BOXES = "mob dc tw-feed ig-feed tb-feed twc12-feed twc16-feed tw tw-reply ig igdm tb gm mail twdm wa imsg twc12 twc16".split(" ");
+  var FMT_BOXES = "mob fb fb-feed fbm fbc12 fbc13 fbc17 fbc19 dc tw-feed ig-feed tb-feed twc12-feed twc16-feed tw tw-reply ig igdm tb gm mail twdm wa imsg twc12 twc16".split(" ");
   var FMT_BLOCK = "div p table thead tbody tr td th ul ol li details summary blockquote h1 h2 h3 h4 h5 h6 pre hr".split(" ");
   var FMT_VOID = ["img", "br", "hr", "input"];
   function fmtParse(text) {
@@ -5478,7 +6068,7 @@
     addText(i, text.length);
     return stack.length === 1 ? root : null;
   }
-  function fmtSig(n) { return n.tag + "." + n.classes.filter(function (c) { return !/^(colour\d+|pfp-.*|pov-.*|theme-.*|comments|reposts|reblogs|likes|views|bookmarks|shares|short|long|half|played)$/.test(c); }).join("."); }
+  function fmtSig(n) { return n.tag + "." + n.classes.filter(function (c) { return !/^(colour\d+|pfp-.*|pov-.*|theme-.*|fbc1[2379]|comments|reposts|reblogs|likes|views|bookmarks|shares|short|long|half|played)$/.test(c); }).join("."); }
   function fmtWs(n) { return n.kind === "text" && !n.raw.trim(); }
   function fmtOne(n) {
     if (n.kind === "text") return n.raw.replace(/\s*\n\s*/g, " ");
@@ -5490,7 +6080,7 @@
   function fmtApp(n, app) {
     var c = (n.classes || []).filter(function (x) { return FMT_BOXES.indexOf(x) >= 0 && x !== "mob"; })[0];
     if (!c) return app;
-    return { "tw-reply": "tw", twdm: "tw", igdm: "ig", twc12: "twc", twc16: "twc" }[c] || c.replace("-feed", "").replace(/^twc1[26]$/, "twc");
+    return { "tw-reply": "tw", twdm: "tw", igdm: "ig", twc12: "twc", twc16: "twc", fbc12: "fb", fbc13: "fb", fbc17: "fb", fbc19: "fb" }[c] || c.replace("-feed", "").replace(/^twc1[26]$/, "twc");
   }
   function fmtLines(n, ind, app, parent) {
     app = fmtApp(n, app || "");
@@ -6010,6 +6600,8 @@
     if (b.type === "twdm") return twdmHTML(b);
     if (b.type === "igfeed" || b.type === "igone") return igFeedHTML(b);
     if (/^tb(feed|one|old)$/.test(b.type)) return tbFeedHTML(b);
+    if (b.type === "fbone" || b.type === "fbfeed") return fbHTML(b);
+    if (b.type === "fbm") return fbmHTML(b);
     if (b.type === "text") return storyHTML(b.html, b.bare);
     if (b.type === "igdm") return igdmHTML(b);
     if (isDc(b)) return dcHTML(b);
@@ -6030,6 +6622,8 @@
     if (is(el, ".mob.ig, .ig-feed")) return "ig";
     if (is(el, ".mob.tb, .tb-feed")) return "tb";
     if (is(el, ".mob.mail")) return "mail";
+    if (is(el, ".mob.fbm")) return "fbm";
+    if (is(el, ".mob.fb, .fb-feed")) return "fb";
     if (is(el, ".mob.gm")) return "gm";
     return "";
   }
@@ -6121,6 +6715,83 @@
         Array.prototype.forEach.call(scr.children, function (x) { if (th && x.matches("div.mob.ig") && !/(?:^|\s)theme-/.test(x.className)) x.classList.add(th); });
         hit = true;
       }
+      // a Facebook post's buttons were plain lines with bare emoji, and its reactions one bit of text:
+      // now Like is a details box that can be clicked, the buttons have icon spans, and each reaction has its own span
+      (c.matches(".mob.fb.post") ? [c] : Array.prototype.slice.call(c.querySelectorAll(".mob.fb.post"))).forEach(function (po) {
+        var rx = po.querySelector(":scope > p.counts > span.reacts");
+        if (rx && !rx.children.length && t(rx.textContent)) { rx.innerHTML = emojiList(rx.textContent).map(function (e) { return "<span>" + esc(e) + "</span>"; }).join(""); hit = true; }
+        var lk = po.querySelector(":scope > div.stats > p.stat.likes");
+        if (lk) {
+          var lc = lk.querySelector(".count"), n = lc ? lc.textContent.trim() : "", d = document.createElement("details");
+          d.className = lk.className.replace(/(^|\s)stat likes(?=\s|$)/, "$1stat likes") + " tog";
+          d.innerHTML = '<summary><span class="ic ic-fb-like">&#128077;</span><span class="fb-word"> Like</span><span class="count">' +
+            (n ? ' <span class="off">' + esc(n) + '</span><span class="on">' + esc(fbLikeOn({ fbN: n, liked: lk.classList.contains("liked") })) + "</span>" : "") + "</span></summary>";
+          lk.parentNode.replaceChild(d, lk); hit = true;
+        }
+        [["comments", "comment"], ["shares", "forward"]].forEach(function (x) {
+          var st = po.querySelector(":scope > div.stats > p.stat." + x[0]);
+          if (st && st.firstChild && st.firstChild.nodeType === 3 && t(st.firstChild.nodeValue)) {
+            var sp = document.createElement("span"); sp.className = "ic ic-" + x[1]; sp.textContent = st.firstChild.nodeValue.trim();
+            st.replaceChild(sp, st.firstChild); hit = true;
+          }
+        });
+      });
+      // Classic Facebook kept two looks: 2012-13 posts become 2013-16, and 2019-25 ones are Facebook now (keeping dark mode)
+      [c].concat(Array.prototype.slice.call(c.querySelectorAll(".mob.fb.post, .fb-feed"))).forEach(function (x) {
+        if (!x.matches(".mob.fb.post, .fb-feed")) return;
+        if (x.classList.contains("fbc12")) { x.classList.replace("fbc12", "fbc13"); hit = true; }
+        if (x.classList.contains("fbc19")) { x.classList.remove("fbc19"); hit = true; }
+      });
+      // a Facebook counts line had the number of reactions on its own, then a hidden " reactions": now the number carries its word
+      Array.prototype.slice.call(c.querySelectorAll(".mob.fb.post > p.counts")).forEach(function (pc) {
+        var ks = Array.prototype.slice.call(pc.children);
+        ks.forEach(function (x, i) {
+          var nx = ks[i + 1];
+          if (!x.matches("span:not([class])") || !nx || !nx.matches("span.hide") || !/^ reactions?(, )?$/.test(nx.textContent)) return;
+          var n = x.textContent.trim(), tot = document.createElement("span");
+          tot.className = "fb-total"; tot.innerHTML = " " + esc(n) + '<span class="fb-word"> ' + (n === "1" ? "Like" : "Likes") + "</span>";
+          pc.replaceChild(tot, x);
+          if (/, $/.test(nx.textContent)) nx.textContent = ", "; else pc.removeChild(nx);
+          hit = true;
+        });
+      });
+      // a comment's reactions were last in its bottom line: now they're at the end of its words
+      Array.prototype.slice.call(c.querySelectorAll("div.fb-comment > p.bottom > span.reacts")).forEach(function (r) {
+        var mn = r.parentNode.parentNode.querySelector(":scope > p.main"); if (!mn) return;
+        r.parentNode.removeChild(r); mn.appendChild(r); hit = true;
+      });
+      // a 2017-19 feed had today's top bar and tabs: now it has its own
+      if (c.matches(".fb-feed.fbc17")) {
+        var h7 = c.querySelector(":scope > .app-screen > p.header"), n7 = c.querySelector(":scope > p.nav");
+        if (h7 && h7.querySelector(".ic-ig-lines")) {
+          h7.innerHTML = '<span class="ic ic-send">&#9992;</span><span class="logo"><span class="ic ic-search">&#128269;</span>Search</span><span class="ic ic-fb-messenger">&#128172;</span>';
+          if (n7 && n7.querySelector(".ic-home")) {
+            var on7 = Array.prototype.findIndex.call(n7.children, function (x) { return x.classList.contains("on"); });
+            n7.innerHTML = FB17_TABS.map(function (x, k) { return "<span" + (k === on7 ? ' class="on"' : "") + '><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("");
+          }
+          hit = true;
+        }
+      }
+      // a 2013-16 feed had today's top bar and tabs: now it has its own, and Status, Photo and Check In
+      if (c.matches(".fb-feed.fbc13")) {
+        var hd = c.querySelector(":scope > .app-screen > p.header"), cp = c.querySelector(":scope > .app-screen > p.fb-composer"), nv = c.querySelector(":scope > p.nav");
+        if (hd && hd.querySelector(".ic-ig-lines")) {
+          hd.innerHTML = '<span class="ic ic-search">&#128269;</span><span class="logo">News Feed</span><span class="ic ic-fb-friend-list">&#128101;</span>';
+          if (cp && !cp.querySelector(".fb-act")) cp.insertAdjacentHTML("beforeend", FB13_ACTS.map(function (x) { return '<span class="fb-act"><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join(""));
+          if (nv && nv.querySelector(".ic-home")) {
+            var on = Array.prototype.findIndex.call(nv.children, function (x) { return x.classList.contains("on"); });
+            nv.innerHTML = FB13_TABS.map(function (x, k) { return "<span" + (k === on ? ' class="on"' : "") + '><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("");
+          }
+          hit = true;
+        }
+      }
+      // Messenger's thumbs up at the end of the message bar was an fbm-like span (or just the emoji): now it's an icon
+      if (c.matches(".mob.fbm")) Array.prototype.slice.call(c.querySelectorAll(":scope > p.footer")).forEach(function (f) {
+        var ol = f.querySelector(":scope > span.fbm-like");
+        if (ol) { ol.className = "ic ic-fb-like"; hit = true; return; }
+        var ln = f.lastChild; while (ln && ln.nodeType === 3 && !t(ln.nodeValue)) ln = ln.previousSibling;
+        if (ln && ln.nodeType === 3 && ln.nodeValue.trim() === "👍") { var sp = document.createElement("span"); sp.className = "ic ic-fb-like"; sp.textContent = "👍"; f.replaceChild(sp, ln); hit = true; }
+      });
       // a picture circle in an Instagram or Twitter DM was avatar or avatar: now it's avatar, like every chat's
       if (c.matches(".mob.igdm, .mob.twdm")) Array.prototype.slice.call(c.querySelectorAll(".avatar, .avatar")).forEach(function (x) {
         x.setAttribute("class", x.getAttribute("class").replace(/(^|\s)(ig|tw)-pfp(?=\s|$)/, "$1avatar")); hit = true;
@@ -6315,7 +6986,8 @@
         hit = true;
       });
       // old Instagram DM reactions were a span at the end of a "reacted" bubble or card; now they're a line of their own after it
-      Array.prototype.slice.call(c.querySelectorAll("span.reacts")).forEach(function (r) {
+      // (Facebook and Messenger keep theirs as spans)
+      if (!c.matches(".mob.fb, .fb-feed, .mob.fbm")) Array.prototype.slice.call(c.querySelectorAll("span.reacts")).forEach(function (r) {
         var host = r.parentNode, p = document.createElement("p"), h = r.querySelector(":scope > span.hide");
         if (!host || !host.parentNode) return;
         host.classList.remove("reacted"); if (!host.getAttribute("class")) host.removeAttribute("class");
@@ -6368,7 +7040,7 @@
       var app = n.nodeType === 1 && (appOf(n) || appOf((renamedEls([n]) || [n])[0])), last = pieces[pieces.length - 1];
       if (app && READERS[app]) {
         // single tweets and single posts are a run of boxes, one after another
-        if ((app === "twone" || app === "twcone" && n.classList.contains("twc12") === (last && last.els && last.els[0].classList.contains("twc12")) || app === "ig" && !n.classList.contains("ig-feed") || app === "tb" && !n.classList.contains("tb-feed") && tbRunCls(n) === (last && last.els ? tbRunCls(last.els[0]) : "")) && !rest.trim() && last && last.els && appOf(last.els[0]) === app && !last.els[0].classList.contains("ig-feed")) last.els.push(n);
+        if ((app === "twone" || app === "twcone" && n.classList.contains("twc12") === (last && last.els && last.els[0].classList.contains("twc12")) || app === "ig" && !n.classList.contains("ig-feed") || app === "fb" && !n.classList.contains("fb-feed") || app === "tb" && !n.classList.contains("tb-feed") && tbRunCls(n) === (last && last.els ? tbRunCls(last.els[0]) : "")) && !rest.trim() && last && last.els && appOf(last.els[0]) === app && !last.els[0].classList.contains("ig-feed")) last.els.push(n);
         else { flush(); pieces.push({ els: [n] }); }
       } else if (n.nodeType === 1) rest += n.outerHTML;
       else if (n.nodeType === 3) rest += esc(n.nodeValue);
@@ -6491,6 +7163,7 @@
       case "saved-del": S.cast[n[0]].prof.saved.splice(n[1], 1); break;
       case "acct-add": S.cast[n[0]].prof.accounts.push({ acc: "", app: "ig", pic: "", name: "", handle: "", sq: false }); break;
       case "acct-del": S.cast[n[0]].prof.accounts.splice(n[1], 1); break;
+      case "add-pick": S.blocks.push(addPicked()); break;
       case "add": {
         // new chats, feeds and posts start in dark mode
         var nb = newBlock(a[1]); if (nb.type !== "text" && nb.type !== "raw") nb.theme = "theme-dark";
@@ -6507,6 +7180,12 @@
       case "mail-att-add": b.atts.push({ name: "", kind: "" }); break;
       case "mail-att-del": b.atts.splice(n[1], 1); break;
       case "ml-add": b.mails.push(newMailItem()); break;
+      // Facebook comments: a new one is from the last person to comment, or else the poster
+      case "fbc-add": { var lc = m.cms[m.cms.length - 1]; m.cms.push(newFbComment(lc ? lc.from : m.from)); break; }
+      case "fbc-rep": { var at = fbcAt(m, a[3]); at.list[at.k].replies.push(newFbComment(m.from)); break; }
+      case "fbc-del": { var at2 = fbcAt(m, a[3]); at2.list.splice(at2.k, 1); break; }
+      case "fbc-up": { var at3 = fbcAt(m, a[3]); move(at3.list, at3.k, -1); break; }
+      case "fbc-down": { var at4 = fbcAt(m, a[3]); move(at4.list, at4.k, 1); break; }
       case "ml-del": b.mails.splice(n[1], 1); break;
       case "ml-up": move(b.mails, n[1], -1); break;
       case "ml-down": move(b.mails, n[1], 1); break;
@@ -6613,7 +7292,7 @@
       case "save-html": saveHTML(); return;
       case "save-css": download("megaskin-profiles.css", allProfilesCSS(), "text/css"); return;
       case "new": if (!confirm("Start again? Everything here will be cleared, so save your HTML and CSS first if you want to keep them.")) return; S = { v: 1, pasted: "", cast: [], blocks: [] }; break;
-      case "example": if (!confirm("Load this example? Everything here will be replaced, so save your HTML and CSS first if you want to keep them.")) return; loadExample(+$("fb-example").value); break;
+      case "example": if (!confirm("Load this example? Everything here will be replaced, so save your HTML and CSS first if you want to keep them.")) return; loadExample(+$("fb-ex-" + a[1]).value); break;
       case "fmt": wrap(a[1]); return;
       default: return;
     }
@@ -6653,7 +7332,7 @@
   // ---------- switching a chat or post to another kind ----------
 
   // the kinds that can swap for each other: chats with chats, and tweets and Instagram posts with each other
-  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "dc", "dcdm"], ["twfeed", "twthread", "twone", "igfeed", "igone"], ["tbfeed", "tbone", "tbold"]];
+  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "fbm", "dc", "dcdm"], ["twfeed", "twthread", "twone", "igfeed", "igone"], ["tbfeed", "tbone", "tbold"], ["fbone", "fbfeed"]];
   function switchTo(b) {
     var g = SWITCH_GROUPS.filter(function (x) { return x.indexOf(b.type) >= 0; })[0];
     return g ? g.filter(function (k) { return k !== b.type; }) : [];
@@ -6789,7 +7468,56 @@
     });
   });
 
-  $("fb-example").innerHTML = window.FB_EXAMPLES.map(function (e, i) { return '<option value="' + i + '">' + esc(e.label) + "</option>"; }).join("");
+  // the examples in three lists: feeds and posts, chats and messages, and email (by the kind of their first chat)
+  function exampleList(e) {
+    var ty = (e.chats ? e.chats[0].chat : e.chat).type;
+    return isMail({ type: ty }) || ty === "gm" ? "mail" : isChat({ type: ty }) ? "chat" : "feed";
+  }
+  // the add bar: the app, what kind of chat or post, then which look (only the looks the skin has for that kind)
+  var TW_LOOKS = [["", "X (from mid-2023)"], ["tw2020", "Twitter (2020 to mid-2023)"], ["tw2016", "Twitter (2016 to 2019)"], ["tw2012", "Twitter (2012 to 2015)"]];
+  var IG_LOOKS = [["", "Instagram now"], ["igc16", "Instagram (2016 to 2020)"], ["igc12", "Instagram (2012 to 2016)"]];
+  var NOW = [["", "Now"]];
+  var ADD_APPS = [
+    ["iMessage", [["imsg", "Chat", NOW]]],
+    ["WhatsApp", [["wa", "Chat", NOW]]],
+    ["Twitter/X", [["twfeed", "Timeline", TW_LOOKS], ["twthread", "Tweet and replies", TW_LOOKS], ["twone", "Single tweets", TW_LOOKS], ["twdm", "DM or group DM", NOW]]],
+    ["Instagram", [["igfeed", "Feed", IG_LOOKS], ["igone", "Single posts", IG_LOOKS], ["igdm", "DM or group DM", NOW]]],
+    ["Tumblr", [["tbfeed", "Dashboard", NOW], ["tbone", "Post", NOW], ["tbold", "Old style post", NOW]]],
+    ["Discord", [["dc", "Channel", NOW], ["dcdm", "DM or group DM", NOW]]],
+    ["Facebook", [["fbfeed", "Feed", FB_LOOKS], ["fbone", "Post", FB_LOOKS], ["fbm", "Messenger chat", NOW]]],
+    ["Email", [["mail", "An email", [].concat.apply([], MAIL_LOOKS.map(function (g) { return g.looks.map(function (l) { return [l[0], l[1]]; }); }))]]]
+  ];
+  function addOpts(list) { return list.map(function (x, i) { return '<option value="' + i + '">' + esc(x[1]) + "</option>"; }).join(""); }
+  function addFill(keep) {
+    var app = ADD_APPS[+$("fb-add-app").value] || ADD_APPS[0], kinds = app[1];
+    if (!keep) $("fb-add-kind").innerHTML = addOpts(kinds);
+    var kind = kinds[+$("fb-add-kind").value] || kinds[0], looks = kind[2];
+    if (!keep || keep === "kind") $("fb-add-look").innerHTML = addOpts(looks);
+    $("fb-add-look").disabled = looks.length < 2;
+  }
+  function addRemember() { try { localStorage.setItem("fb-add-last", [$("fb-add-app").value, $("fb-add-kind").value, $("fb-add-look").value].join(",")); } catch (e) {} }
+  $("fb-add-app").innerHTML = ADD_APPS.map(function (x, i) { return '<option value="' + i + '">' + esc(x[0]) + "</option>"; }).join("");
+  addFill();
+  try {
+    var last = (localStorage.getItem("fb-add-last") || "").split(",");
+    if (last.length === 3 && ADD_APPS[+last[0]]) { $("fb-add-app").value = last[0]; addFill(); if (ADD_APPS[+last[0]][1][+last[1]]) { $("fb-add-kind").value = last[1]; addFill("kind"); $("fb-add-look").value = last[2]; if ($("fb-add-look").selectedIndex < 0) $("fb-add-look").selectedIndex = 0; } }
+  } catch (e) {}
+  $("fb-add-app").addEventListener("change", function () { addFill(); addRemember(); });
+  $("fb-add-kind").addEventListener("change", function () { addFill("kind"); addRemember(); });
+  $("fb-add-look").addEventListener("change", addRemember);
+  // a new box of the picked kind, already set to the picked look (looks with no dark mode start light)
+  function addPicked() {
+    var kind = ADD_APPS[+$("fb-add-app").value][1][+$("fb-add-kind").value], look = (kind[2][+$("fb-add-look").value] || kind[2][0])[0];
+    var nb = newBlock(kind[0]); nb.theme = "theme-dark";
+    if (/^tw(feed|thread|one)$/.test(nb.type)) { nb.era = look; if (look === "tw2012") nb.theme = ""; }
+    else if (nb.type === "igfeed" || nb.type === "igone") { nb.era = look; if (look === "igc12") nb.theme = ""; }
+    else if (nb.type === "fbfeed" || nb.type === "fbone") { nb.fbLook = look; if (!fbDarkOk(nb)) nb.theme = ""; }
+    else if (isMail(nb)) { mailLookChange(nb, look); nb.look = look; var ml = mailLook(look); if (!ml || !ml.can.dark) nb.theme = ""; }
+    return nb;
+  }
+  ["feed", "chat", "mail"].forEach(function (k) {
+    $("fb-ex-" + k).innerHTML = window.FB_EXAMPLES.map(function (e, i) { return exampleList(e) === k ? '<option value="' + i + '">' + esc(k === "mail" ? e.label.replace(/^Email: /, "") : e.label) + "</option>" : ""; }).join("");
+  });
   load();
   rerender();
   // the skin's example profiles are read from megaskin.css

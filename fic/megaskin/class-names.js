@@ -84,6 +84,7 @@ var MEGASKIN_RENAMES = [
   ["igdm-chev", "igdm-drop"],
   ["ig-viewall", "ig-view-all"],
   ["tb-subline", "tb-detail"],
+  ["tb-detail", "detail"],
   ["tb-at", "tb-link"],
   ["tw-fan", "tw-account-label"],
   ["mine", "me"],

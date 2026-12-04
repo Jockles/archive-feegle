@@ -340,6 +340,16 @@ window.FB_EXAMPLES = [
     ]
   },
   {
+    label: "Instagram: a post with comments",
+    cast: [{ name: "Rose", profile: "rose" }, { name: "Ilya", profile: "ilya" }],
+    chat: { type: "igone", pov: "Ilya" },
+    msgs: [
+      ["Rose", "made enough for the whole committee. nobody came. <<#galaprep>>", { time: "20 minutes ago", under: "Ottawa, Ontario", capName: "RoseLandry",
+        photos: [{ desc: "A photo of a very large lasagne, with one corner already missing" }], likes: "312", likeClick: false, likesLine: "count", noSave: true,
+        cmCount: "2", comments: "ilya.r: I am coming now" }]
+    ]
+  },
+  {
     label: "Classic Instagram: a 2012-16 feed",
     cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife", handle: "hollanderswife" }] }, { name: "Shane", profile: "shane" }],
     chat: { type: "igfeed", era: "igc12", pov: "Ilya", top: "new", myStory: false, igNav: true },
@@ -587,6 +597,72 @@ window.FB_EXAMPLES = [
         atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
         body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
     msgs: []
+  },
+  {
+    label: "Facebook: a post",
+    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }],
+    chat: { type: "fbone" },
+    msgs: [["Rose Landry", "Night shoots all week. Someone please send snacks to set @Shane Hollander", { time: "2h", aud: "\ud83c\udf10",
+      photos: [{ desc: "A film set at night, lit by one big lamp" }], fbReacts: "\ud83d\udc4d\u2764\ufe0f\ud83d\ude06", fbN: "214", fbC: "38", fbS: "12", liked: true,
+      sortOn: true, sortText: "Most relevant", msgbar: true, msgbarText: "Write a comment\u2026",
+      cms: [{ from: "Shane Hollander", text: "on my way with fruit", time: "1h", reacts: "\u2764\ufe0f 2", more: "View 4 more replies",
+          replies: [{ from: "Rose Landry", text: "fruit is not a snack", time: "58m", author: true, reacts: "\ud83d\ude06 5",
+            replies: [{ from: "Ilya Rozanov", text: "@Rose Landry I bring chips. Real snacks", time: "40m" }] }] },
+        { from: "Ilya Rozanov", text: "I am coming too", time: "30m", reacts: "\ud83d\udc4d 1" }] }]]
+  },
+  {
+    label: "Facebook: a feed",
+    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }, { name: "Hayden Pike", colour: "4" }],
+    chat: { type: "fbfeed", pov: "Ilya Rozanov" },
+    msgs: [["Rose Landry", "we wrapped!!!", { time: "20m", aud: "\ud83c\udf10", fbBg: "purple-pink", fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "24", fbC: "3", noShare: true }],
+      ["Yuna Hollander", "Best seats in the house for Shane's game tonight \u2764\ufe0f", { time: "1h", aud: "\ud83c\udf10",
+      photos: [{ url: "https://images.squidge.org/images/2026/12/03/centrebell.jpg", alt: "The inside of the Bell Centre from high in the stands, the ice lit up and every seat full", land: true },
+        { desc: "Shane waving at the stands in the warm-up" }, { desc: "Two hot dogs and a giant popcorn" }, { desc: "The scoreboard: 2-0 after the first" }], fbMore: "+5", fbReacts: "\u2764\ufe0f\ud83d\udc4d\ud83d\ude2e", fbN: "87", fbC: "12", fbS: "3", liked: true }],
+      ["Rose Landry", "Night shoots all week. Someone please send snacks to set", { time: "2h", aud: "\ud83c\udf10",
+      photos: [{ desc: "A film set at night, lit by one big lamp" }], fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "24", fbC: "3", fbS: "2" }],
+      ["Shane Hollander", "Rink at 7. Bring skates, not excuses.", { time: "3h", aud: "\ud83c\udf10", vidMode: "still",
+        photos: [{ url: HOCKEYBLUR, alt: "Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus" }], fbReacts: "\ud83d\udc4d", fbN: "9", fbC: "1", liked: true }],
+      ["Ilya Rozanov", "Someone has eaten the good mustard. I know who. He knows I know", { time: "5h", aud: "\ud83d\udc65", fbCarousel: true,
+        photos: [{ desc: "An empty mustard jar, licked clean", title: "Exhibit A" }, { desc: "Shane on the sofa, looking far too innocent", title: "The suspect" }, { desc: "A yellow smear on the fridge door", title: "The evidence" }], fbReacts: "\ud83d\ude06\ud83d\ude2e\ud83d\ude21", fbN: "41", fbC: "7" }],
+      ["Hayden Pike", "Sold out AGAIN. This city <<nhl.com/news/montreal>>", { time: "6h", aud: "\ud83c\udf10", fbLink: true, fbLImgDesc: "The Montreal bench on their feet after a goal", fbLUrl: "nhl.com",
+        fbLTitle: "Montreal sells out the Bell Centre for the home opener", fbLDesc: "Fans packed the stands on Saturday night.", fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "56", fbC: "4", fbS: "9" }]]
+  },
+  {
+    label: "Classic Facebook: a feed",
+    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }, { name: "Hayden Pike", colour: "4" }],
+    chat: { type: "fbfeed", pov: "Ilya Rozanov", fbLook: "fbc13" },
+    msgs: [["Rose Landry", "we wrapped!!!", { time: "20m", aud: "\ud83c\udf10", fbBg: "purple-pink", fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "24", fbC: "3", noShare: true }],
+      ["Yuna Hollander", "Best seats in the house for Shane's game tonight \u2764\ufe0f", { time: "1h", aud: "\ud83c\udf10",
+      photos: [{ url: "https://images.squidge.org/images/2026/12/03/centrebell.jpg", alt: "The inside of the Bell Centre from high in the stands, the ice lit up and every seat full", land: true },
+        { desc: "Shane waving at the stands in the warm-up" }, { desc: "Two hot dogs and a giant popcorn" }, { desc: "The scoreboard: 2-0 after the first" }], fbMore: "+5", fbReacts: "\u2764\ufe0f\ud83d\udc4d\ud83d\ude2e", fbN: "87", fbC: "12", fbS: "3", liked: true }],
+      ["Rose Landry", "Night shoots all week. Someone please send snacks to set", { time: "2h", aud: "\ud83c\udf10",
+      photos: [{ desc: "A film set at night, lit by one big lamp" }], fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "24", fbC: "3", fbS: "2" }],
+      ["Shane Hollander", "Rink at 7. Bring skates, not excuses.", { time: "3h", aud: "\ud83c\udf10", vidMode: "still",
+        photos: [{ url: HOCKEYBLUR, alt: "Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus" }], fbReacts: "\ud83d\udc4d", fbN: "9", fbC: "1", liked: true }],
+      ["Ilya Rozanov", "Someone has eaten the good mustard. I know who. He knows I know", { time: "5h", aud: "\ud83d\udc65", fbCarousel: true,
+        photos: [{ desc: "An empty mustard jar, licked clean", title: "Exhibit A" }, { desc: "Shane on the sofa, looking far too innocent", title: "The suspect" }, { desc: "A yellow smear on the fridge door", title: "The evidence" }], fbReacts: "\ud83d\ude06\ud83d\ude2e\ud83d\ude21", fbN: "41", fbC: "7" }],
+      ["Hayden Pike", "Sold out AGAIN. This city <<nhl.com/news/montreal>>", { time: "6h", aud: "\ud83c\udf10", fbLink: true, fbLImgDesc: "The Montreal bench on their feet after a goal", fbLUrl: "nhl.com",
+        fbLTitle: "Montreal sells out the Bell Centre for the home opener", fbLDesc: "Fans packed the stands on Saturday night.", fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "56", fbC: "4", fbS: "9" }]]
+  },
+  {
+    label: "Classic Facebook: a post",
+    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }],
+    chat: { type: "fbone", fbLook: "fbc17" },
+    msgs: [["Rose Landry", "Night shoots all week. Someone please send snacks to set @Shane Hollander", { time: "2h", aud: "\ud83c\udf10",
+      photos: [{ desc: "A film set at night, lit by one big lamp" }], fbReacts: "\ud83d\udc4d\u2764\ufe0f\ud83d\ude06", fbNames: "Ilya Rozanov and 213 others", fbN: "214", fbC: "38", fbS: "12", liked: true,
+      sortOn: true, sortText: "Most relevant", msgbar: true, msgbarText: "Write a comment\u2026",
+      cms: [{ from: "Shane Hollander", text: "on my way with fruit", time: "1h", reacts: "\u2764\ufe0f 2", more: "View 4 more replies",
+          replies: [{ from: "Rose Landry", text: "fruit is not a snack", time: "58m", author: true, reacts: "\ud83d\ude06 5",
+            replies: [{ from: "Ilya Rozanov", text: "@Rose Landry I bring chips. Real snacks", time: "40m" }] }] },
+        { from: "Ilya Rozanov", text: "I am coming too", time: "30m", reacts: "\ud83d\udc4d 1" }] }]]
+  },
+  {
+    label: "Facebook: a Messenger chat",
+    cast: [{ name: "Ilya", colour: "8" }, { name: "Rose", colour: "3", initials: "RL" }, { name: "Shane", colour: "5" }],
+    chat: { type: "fbm", pov: "Ilya", title: "Rose Landry", sub: "Active now", online: true, bar: "empty" },
+    msgs: [["sys", "Today 09:41"], ["Rose", "are you coming to set tonight"], ["Rose", "bring snacks. real ones"],
+      ["Ilya", "I bring chips", { waReacts: "\ud83d\ude06" }], ["Ilya", "and Shane, who is also a snack"],
+      ["Rose", "absolutely not", { waReacts: "\u2764\ufe0f" }]]
   },
   {
     // Part 7 of Ilya's Big Gay Bromance: lots of WhatsApp chats on Ilya's phone and a tweet, with the story text left out
