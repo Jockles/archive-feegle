@@ -2084,7 +2084,7 @@
   }
   function grExtras(b, bi, m, mi, P) {
     var h = ['<div class="fb-extras">'], gal = grGallery(m);
-    if (!gal) h.push('<p class="hint">Select some words in the message, then: ' + btn("fmt:tl", "Translation") + " " + btn("fmt:egg", "Easter egg") + " " + btn("fmt:link", "Fake link") + "</p>" + replyField(b, P, mi) +
+    if (!gal) h.push(replyField(b, P, mi) +
       field(P + ".grQWho", "Or replying to someone's earlier message: who", { ph: "Luca" }) + field(P + ".grQText", "What it said", { ph: "lol are you watching me right now" }));
     h.push('<p class="hint">A photo or a map (the message\'s words don\'t show with one):</p>');
     photoBoxes(m).slice(0, 1).forEach(function (p, k) {
@@ -3455,13 +3455,12 @@
     }
     if (m.open && dc && !noteRow(m)) h.push(dcExtras(b, bi, m, mi, P));
     else if (m.open && b.type === "gr" && !noteRow(m)) h.push(grExtras(b, bi, m, mi, P));
-    else if (m.open && b.type === "fbm" && !noteRow(m)) h.push('<div class="fb-extras"><p class="hint">Select some words in the message, then: ' + btn("fmt:tl", "Translation") + " " + btn("fmt:egg", "Easter egg") + " " + btn("fmt:link", "Fake link") + "</p>" +
+    else if (m.open && b.type === "fbm" && !noteRow(m)) h.push('<div class="fb-extras">' +
       '<div class="fb-row">' + field(P + ".waReacts", "Reaction", { ph: "😆", cls: "fb-emoji" }) + field(P + ".seenBy", "Seen by", { ph: "Rose" }) + "</div></div>");
     else if (m.open && !noteRow(m)) {
       // in the order the message shows them: what's above the bubble, then what's in it, then what's under it
       var me = m.from === b.pov, imsg = !wa && !dm && !ig;
       h.push('<div class="fb-extras">');
-      h.push('<p class="hint">Select some words in the message, then: ' + btn("fmt:tl", "Translation") + " " + btn("fmt:egg", "Easter egg") + " " + btn("fmt:link", "Fake link") + "</p>");
       // above the bubble
       if (imsg) {
         h.push('<p class="hint">Tapbacks (one emoji per person):</p>');
@@ -3589,8 +3588,7 @@
   // Discord: a message's extras, in the order it shows them
   function dcExtras(b, bi, m, mi, P) {
     var h = ['<div class="fb-extras">'];
-    h.push('<p class="hint">Select some words in the message, then press one of these:' + help(P + ".dcfmt") + '</p><div class="fb-fmt">' + [["bold", "Bold"], ["ital", "Italics"], ["spoiler", "Spoiler"], ["mention", "@mention"], ["mentionme", "@mention of you"], ["role", "@role"], ["channel", "#channel"], ["code", "Code"],
-      ["tl", "Translation"], ["egg", "Easter egg"], ["link", "Fake link"]].map(function (x) { return btn("fmt:" + x[0], x[1]); }).join(" ") + "</div>");
+    h.push('<p class="hint">Select some words in the message, then press one of these:' + help(P + ".dcfmt") + '</p><div class="fb-fmt">' + [["bold", "Bold"], ["ital", "Italics"], ["spoiler", "Spoiler"], ["mention", "@mention"], ["mentionme", "@mention of you"], ["role", "@role"], ["channel", "#channel"], ["code", "Code"]].map(function (x) { return btn("fmt:" + x[0], x[1]); }).join(" ") + "</div>");
     h.push(field(P + ".bot", "BOT tag by the name", { type: "check" }));
     h.push(replyField(b, P, mi));
     if (!m.replyTo) h.push('<div class="fb-row">' + field(P + ".dcReplyWho", "Or replying to", { type: "select", re: true, options: [["", "Nobody"]].concat(castOptions()) }) +
@@ -3688,7 +3686,7 @@
       btn("msg-ins:" + bi + ":" + mi, "+", plus) + btn("msg-del:" + bi + ":" + mi, "&times;", "Delete") + "</span>";
   }
   function fmtButtons() {
-    return '<p class="hint">Select some words in the text, then: ' + btn("fmt:tl", "Translation") + " " + btn("fmt:egg", "Easter egg") + " " + btn("fmt:link", "Fake link") + "</p>";
+    return ""; // the Translation, Easter egg and Fake link buttons are in the bar at the top of Chats and posts
   }
 
 
@@ -8314,7 +8312,7 @@
   });
   function wrap(kind) {
     var el = lastText;
-    if (!el || !document.body.contains(el)) { alert("Click in the message first, and select the words you want."); return; }
+    if (!el || !document.body.contains(el)) { alert("Click in a box first, and select the words you want."); return; }
     var s = el.selectionStart, e = el.selectionEnd, v = el.value, sel = v.slice(s, e);
     if (!sel) { alert("Select the words first, then press the button."); return; }
     var out;
