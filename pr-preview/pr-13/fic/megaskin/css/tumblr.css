@@ -52,9 +52,9 @@
 
 /* (the who part is a column centred on the picture, so a name with no line under it sits level with the middle) */
 
-#workskin .tb .tb-detail { display: block; font-size: 0.85em; color: #6c7a8b; }
+#workskin .tb .detail { display: block; font-size: 0.85em; color: #6c7a8b; }
 
-#workskin .tb .tb-detail b { color: #555555; }
+#workskin .tb .detail b { color: #555555; }
 
 /* the usual old-style reblog top line, with or without a comment: who reblogged whom, in bold grey, with the reblog icon between the names.
    <span class="tb-reblogged">PoseyRosey <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> oghollanovtruther</span>
@@ -629,13 +629,13 @@
 
 #workskin .tb.theme-dark { background: #1f1f1f; color: #e8e8e8; border-color: #1f1f1f; }
 
-#workskin .tb.theme-dark .tb-detail,
+#workskin .tb.theme-dark .detail,
 #workskin .tb.theme-dark .menu,
 #workskin .tb.theme-dark .tb-tags {
   color: #9a9a9a;
 }
 
-#workskin .tb.theme-dark .tb-detail b { color: #cfcfcf; }
+#workskin .tb.theme-dark .detail b { color: #cfcfcf; }
 #workskin .tb.theme-dark .who > .tb-reblogged { color: #8a8a8a; }
 
 #workskin .tb.theme-dark .stats { color: #bdbdbd; }
