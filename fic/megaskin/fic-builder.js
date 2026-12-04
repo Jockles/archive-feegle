@@ -1792,7 +1792,7 @@
     return L.concat(["</div>"]);
   }
   function rdHTML(b) {
-    var L, cls = (b.theme ? " " + b.theme : "") + (b.scroll ? " " + b.scroll : ""), bar = b.rdPale && b.type !== "rdone" ? " pale-bar" : "";
+    var L, cls = (b.theme ? " " + b.theme : "") + (b.scroll ? " " + b.scroll : ""), bar = b.type === "rdone" ? "" : (t(b.rdBar) ? " bar-" + (b.rdBar === "white" ? "white" : "colour" + b.rdBar) : "") + (b.rdPale ? " pale-bar" : ""); // the bar's colour (black unless one is picked), and black words and icons on it
     // on their own: a post, or a comment (with any replies)
     if (b.type === "rdone") return allEnt(b.msgs.map(function (m) {
       if (m.rdCm) return ['<div class="mob rd' + cls + '">'].concat(ind(rdCommentHTML((m.cms || [])[0] || {}), 1), ["</div>"]).join("\n");
@@ -1837,7 +1837,12 @@
     var P = "blocks." + i, h = [];
     h.push('<div class="fb-grid"><div>' + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div><div>" +
       field(P + ".scroll", b.type === "rdone" ? "Long posts" : "Long threads", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>");
-    if (b.type !== "rdone") h.push(field(P + ".rdPale", "Pale bar (black icons)", { type: "check" }));
+    if (b.type !== "rdone") {
+      // picking white ticks the black words and icons for you (they can still be unticked)
+      if ((b.rdBar || "") !== (b.rdBarWas || "")) { if (b.rdBar === "white") b.rdPale = true; b.rdBarWas = b.rdBar || ""; }
+      h.push('<div class="fb-grid"><div>' + field(P + ".rdBar", b.type === "rdfeed" ? "Banner colour" : "Bar colour", { type: "select", re: true, options: [["", "Black"], ["white", "White"]].concat(Object.keys(COLOURS).map(function (k) { return [k, "Colour " + k + ": " + COLOUR_NAMES[k]]; })) }) + "</div><div>" +
+        field(P + ".rdPale", "Black text and icons on the bar", { type: "check" }) + "</div></div>");
+    }
     h.push('<div class="fb-grid"><div>' + field(P + ".rdSub", "Subreddit (no r/)", { ph: "hockey" }) + "</div><div>" + field(P + ".rdSubCol", "Its picture's colour", { type: "select", options: Object.keys(COLOURS).map(function (k) { return [k, "Colour " + k + ": " + COLOUR_NAMES[k]]; }) }) + "</div><div>" +
       field(P + ".rdSubIni", "Letter on it", { ph: (t(b.rdSub).charAt(0) || "h").toUpperCase() }) + "</div></div>");
     if (b.type === "rdthread") {
@@ -3149,7 +3154,8 @@
     "blocks.N.rdSub:rd": "The subreddit's name, without the r/, like hockey.",
     "blocks.N.rdSubCol:rd": "The colour of the subreddit's round picture.",
     "blocks.N.rdSubIni:rd": "The letter on the subreddit's picture. Leave it empty for the first letter of its name.",
-    "blocks.N.rdPale:rd": "Turns the top bar's words and icons black, for a pale bar. Leave it unticked for white ones.",
+    "blocks.N.rdBar:rd": "The colour of the bar at the top (on a subreddit's page, the banner): black, white, or one of the cast colours.",
+    "blocks.N.rdPale:rd": "Turns the bar's words and icons black, for a pale bar or a bright one like Reddit's blue. It ticks itself when you pick white.",
     "blocks.N.rdHere:rd": "The small line under the subreddit's name at the top, like '2.1k people are here'. Leave it empty for none.",
     "blocks.N.pov:rd": "Whose picture goes at the top right, as if it's their phone. Pick 'Nobody's' to leave it out.",
     "blocks.N.rdJump:rd": "The round arrow button near the bottom, for jumping to the next comment.",
@@ -5032,7 +5038,7 @@
     var el = els[0], b, sc;
     if (el.classList.contains("rd-feed")) {
       if (els.length !== 1) no();
-      b = newBlock("rdfeed"); settings(b, el, "rd", function (c) { if (c === "pale-bar") return (b.rdPale = true); return c === "app" || c === "rd-feed"; });
+      b = newBlock("rdfeed"); settings(b, el, "rd", function (c) { var bc = c.match(/^bar-(white|colour(\d+))$/); if (bc) return (b.rdBar = b.rdBarWas = bc[2] || "white"); if (c === "pale-bar") return (b.rdPale = true); return c === "app" || c === "rd-feed"; });
       sc = el.querySelector(":scope > div.app-screen"); if (!sc) no();
       var ab = sc.querySelector(":scope > div.rd-about");
       b.rdAbout = !!ab;
@@ -5050,7 +5056,7 @@
     }
     if (el.classList.contains("app")) {
       if (els.length !== 1) no();
-      b = newBlock("rdthread"); b.rdSub = ""; settings(b, el, "rd", function (c) { if (c === "pale-bar") return (b.rdPale = true); return c === "app"; });
+      b = newBlock("rdthread"); b.rdSub = ""; settings(b, el, "rd", function (c) { var bc = c.match(/^bar-(white|colour(\d+))$/); if (bc) return (b.rdBar = b.rdBarWas = bc[2] || "white"); if (c === "pale-bar") return (b.rdPale = true); return c === "app"; });
       var hd = el.querySelector(":scope > p.header"), sb = hd && hd.querySelector(".rd-sub"); if (!sb) no();
       b.rdSub = sb.querySelector("b").textContent.replace(/^r\//, ""); var hr = sb.querySelector(".rd-here"); b.rdHere = hr ? hr.textContent : "";
       var hav = hd.querySelector(":scope > span.avatar");
