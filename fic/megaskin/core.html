@@ -1631,7 +1631,7 @@
 
 <ul>
   <li><code>tl</code> is what makes the link a translation.</li>
-  <li>Every translation you make needs its own number in the <code>href</code>. Just count up after the t - <code>#t1</code>, <code>#t2</code>, <code>#t3</code> and so on - and it'll work. Keep the numbers going across the whole fic rather than starting again each chapter, because readers can choose to see every chapter on one page.</li>
+  <li>Every translation you make needs its own number in the <code>href</code>. Just count up after the t - <code>#t1</code>, <code>#t2</code>, <code>#t3</code> and so on - and it'll work. Keep the numbers going across the whole fic rather than starting again each chapter, because readers can choose to see every chapter on one page. If you use the Fic Builder, its <strong>How many translations are in your work before this set?</strong> box carries the numbers on from the ones you already have.</li>
   <li>The link is what makes the words tappable on a phone, and the <code>#</code> means the page doesn't jump anywhere when someone taps it.</li>
 </ul>
 
@@ -1730,6 +1730,23 @@
 <pre><code>&lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I'm &lt;a class="tl egg" href="#t4"&gt;&lt;span class="orig"&gt;fine&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;not fine. not even a little bit&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</code></pre>
 
 <p>Readers with the workskin switched off still get the hidden text in brackets after the original, so nobody misses out completely. And if you'd like every translation in your fic to look like this, <a href="core-css.html#s3-16">Hover and Tap Translations</a>, in the core CSS, shows you the one line to delete instead.</p>
+
+<h4 id="s2-8-2">2.8.2 A Fake Link That's Also a Translation</h4>
+
+<p>The same words can be a fake link and a translation (or an easter egg) at once, like a hashtag in another language. A link can't go inside another link, so the <code>fake-link</code> span goes inside the <code>orig</code> span, around the words that show first. The words keep the app's link colour, and the translation swaps in on hover or tap as usual. Hover over or tap the hashtag:</p>
+
+<div class="mob tw post">
+  <p class="top">
+    <span class="who">Ilya Rozanov</span>
+    <span class="tw-handle">@irozanov</span>
+    <span class="time">· 2m</span>
+  </p>
+  <p class="text">Big game tonight in <a class="tl" href="#t5"><span class="orig"><span class="fake-link">#Caerdydd</span></span><span class="tltn"><span class="hide"> (</span>Cardiff<span class="hide">)</span></span></a></p>
+</div>
+
+<pre><code>&lt;p class="text"&gt;Big game tonight in &lt;a class="tl" href="#t5"&gt;&lt;span class="orig"&gt;&lt;span class="fake-link"&gt;#Caerdydd&lt;/span&gt;&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;Cardiff&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</code></pre>
+
+<p>For an easter egg, use <code>tl egg</code> in the class instead. It needs no extra CSS.</p>
 
 <h3 id="cursor"><span id="s2-9"></span>2.9 A Flashing Cursor</h3>
 
