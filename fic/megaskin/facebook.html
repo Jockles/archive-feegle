@@ -877,7 +877,7 @@
   &lt;p class="stat shares"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt;&lt;span class="fb-word"&gt; Share&lt;/span&gt;&lt;span class="count"&gt; 12&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The <code>reacts</code> span holds the reactions, each emoji typed into a span of its own, and the skin puts each one in a little circle, overlapping the next. Facebook's reactions are &#128077; &#10084;&#65039; &#128518; &#128558; &#128546; &#128545;, and it shows the top three. After them, the <code>fb-total</code> span holds the number of reactions, with the word Likes in an <code>fb-word</code> span, then the comments and shares in plain spans. Today's Facebook shows only the reactions in the counts line, on the right, and puts the numbers on the buttons instead. The rest is for the older looks in the <a href="facebook-classic.html">Classic Facebook</a> chapter.</p>
+<p>The <code>reacts</code> span holds the reactions, each emoji typed into a span of its own, and the skin puts each one in a little circle, overlapping the next. Facebook's reactions are &#128077; &#10084;&#65039; &#128518; &#128558; &#128546; &#128545;, and it shows the top three. After them, the <code>fb-total</code> span holds the number of reactions, with the word Likes in an <code>fb-word</code> span, then the comments and shares in plain spans. Today's Facebook shows only the reactions in the counts line, on the right, and puts the numbers on the buttons instead. The rest is for the older looks in the <a href="facebook-classic.html">Classic Facebook</a> chapter, which can also name who liked it in an <code>fb-names</code> span after the reactions.</p>
 
 <p>Each button starts with its icon, then its word in an <code>fb-word</code> span, and its number in a <code>count</code> span. The icons are the skin's own, <code>ic-fb-like</code>, <code>ic-comment</code> and <code>ic-forward</code>, with a symbol inside for readers with the workskin off. Comment and Share are <code>stat</code> lines. Like is a <code>details</code> box with <code>tog</code>, so readers can click it.</p>
 
@@ -911,7 +911,7 @@
 
 <h5 id="s24-3-7-1">24.3.7.1 A Comment</h5>
 
-<p>A comment is the picture, a <code>main</code> line with the name in a <code>who</code> span and then the words, and a <code>bottom</code> line with the time, Like and Reply. Reactions on a comment go last in the bottom line, in a <code>reacts</code> span, and sit on the right:</p>
+<p>A comment is the picture, a <code>main</code> line with the name in a <code>who</code> span and then the words, and a <code>bottom</code> line with the time, Like and Reply. Reactions on a comment go last in the main line, after the words, in a <code>reacts</code> span. Today's look shows them on the right of the bottom line:</p>
 
 <div class="mob fb post">
   <div class="fb-comments">
