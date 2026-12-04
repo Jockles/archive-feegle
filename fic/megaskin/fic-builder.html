@@ -17,6 +17,11 @@
     .fb-out { flex: 1 1 380px; min-width: 0; position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; }
     .fb fieldset { border: 1px solid var(--rule, #ccc); border-radius: 6px; margin: 0 0 16px; padding: 10px 14px 12px; min-width: 0; }
     .fb legend { font-weight: bold; padding: 0 4px; }
+    /* the Translation, Easter egg and Fake link bar stays at the top while you scroll the chats, and a box you click in scrolls to just under it */
+    .fb-marks { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 -14px 10px; padding: 6px 14px; background: var(--page, #fff); border-bottom: 1px solid var(--rule, #ccc); }
+    .fb-marks .hint { margin: 0; }
+    .fb-marks button + button { margin-left: 2px; }
+    #fb-blocks :is(input, textarea, select, .fb-rte) { scroll-margin-top: 5.5rem; }
     .fb label { display: block; margin: 6px 0 2px; font-size: 0.9em; }
     .fb label.ck { display: inline-block; margin-right: 10px; }
     .fb .tut-row > label.ck { margin-right: 0; } /* the ? sits right beside its tick */
@@ -208,6 +213,8 @@
       <fieldset>
         <legend>2. Chats and posts</legend>
         <p class="hint">Each chat or post has its own settings, a list of messages (or tweets, or comments), and a box to type or paste lots of them at once.</p>
+        <div class="fb-marks" role="toolbar" aria-label="Translation, easter egg and fake link"><span class="hint">Select some words in any box, then:</span>
+          <span><button type="button" data-act="fmt:tl">Translation</button> <button type="button" data-act="fmt:egg">Easter egg</button> <button type="button" data-act="fmt:link">Fake link</button><span class="tut-help" tabindex="0"><span>These work in every message, post, comment, caption and email box. Select the words, press a button, then type what they mean (Translation) or the words hidden behind them (Easter egg). Readers see them when they hover over or tap the words. A fake link looks like a link but goes nowhere. To change one, select it in the box and type over it. Story text has these buttons in its own bar.</span></span></span></div>
         <div id="fb-blocks"></div>
         <div class="fb-add">
           <p class="fb-add-story"><button type="button" class="fb-plus" data-act="add:text" aria-label="Add story text">+</button> Story text <span class="tut-help" tabindex="0"><span>A box for the story itself, between the chats. It's much simpler than AO3's text editor, but you can type or paste in basic text, like paragraphs, bold and italics, so you can see and test the full story with its chats if you want to.</span></span></p>
@@ -247,7 +254,7 @@
 <script src="profile-css.js?v=7"></script>
 <script src="class-names.js?v=26"></script>
 <script src="fic-builder-examples.js?v=110"></script>
-<script src="fic-builder.js?v=271"></script>
+<script src="fic-builder.js?v=272"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
