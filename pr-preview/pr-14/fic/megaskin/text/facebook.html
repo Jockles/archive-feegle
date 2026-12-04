@@ -1328,40 +1328,100 @@
   &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reaction: &lt;/span&gt;&amp;#128518;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<details>
-<summary>Options: names in a group chat</summary>
+<h5>Pictures Beside Messages</h5>
 
-<p>In a group chat, Messenger shows the name over a message from someone else. Put a <code>who</code> line before their message, with the name in it:</p>
+<p>Messenger shows the other person's picture beside their messages, next to the last bubble in a run. Wrap their run of messages in a <code>row</code> div, with an <code>avatar</code> first, and the picture sits by their last bubble:</p>
 
 <div class="mob fbm">
   <div class="mob-body">
-    <p class="who">Rose</p>
-    <div class="msg in">
-      <p><span class="hide"><em>Rose:</em> </span>who is bringing snacks</p>
-    </div>
-    <p class="who">Shane</p>
-    <div class="msg in">
-      <p><span class="hide"><em>Shane:</em> </span>fruit</p>
-    </div>
-    <div class="msg out">
-      <p><span class="hide"><em>Ilya:</em> </span>chips</p>
+    <div class="row">
+      <p class="avatar colour3">RL</p>
+      <div class="msg in">
+        <p><span class="hide"><em>Rose:</em> </span>are you coming to set tonight</p>
+      </div>
+      <div class="msg in">
+        <p><span class="hide"><em>Rose:</em> </span>bring snacks. real ones</p>
+      </div>
     </div>
   </div>
 </div>
 
-<pre><code>&lt;div class="mob-body"&gt;
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour3"&gt;RL&lt;/p&gt;
+  &lt;div class="msg in"&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;are you coming to set tonight&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="msg in"&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;bring snacks. real ones&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The picture can be initials with a colour, like Rose's, or a picture from a profile (see <a href="core.html#heading">Character Appearances and Profiles</a>). Your own messages don't get one. Messages without a <code>row</code> still work, just with no picture.</p>
+
+<h5>Seen</h5>
+
+<p>Under the last message someone has seen, Messenger shows their tiny picture. Put a <code>seen</code> line straight after that message, with an <code>avatar</code> span for each person who's seen it. The <code>hide</code> spans say who saw it, for readers with the workskin off:</p>
+
+<div class="mob fbm">
+  <div class="mob-body">
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>and Shane, who is also a snack</p>
+    </div>
+    <p class="seen"><span class="hide">[Seen by </span><span class="avatar colour3">RL</span><span class="hide">]</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out"&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;and Shane, who is also a snack&lt;/p&gt;
+&lt;/div&gt;
+&lt;p class="seen"&gt;&lt;span class="hide"&gt;[Seen by &lt;/span&gt;&lt;span class="avatar colour3"&gt;RL&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: names in a group chat</summary>
+
+<p>In a group chat, Messenger shows the name over a message from someone else. Put a <code>who</code> line before their message, with the name in it. With a picture, the <code>who</code> line goes inside the <code>row</code>, after the <code>avatar</code>. A <code>seen</code> line can hold everyone who's seen the message:</p>
+
+<div class="mob fbm">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour3">RL</p>
+      <p class="who">Rose</p>
+      <div class="msg in">
+        <p><span class="hide"><em>Rose:</em> </span>who is bringing snacks</p>
+      </div>
+    </div>
+    <div class="row">
+      <p class="avatar colour5">SH</p>
+      <p class="who">Shane</p>
+      <div class="msg in">
+        <p><span class="hide"><em>Shane:</em> </span>fruit</p>
+      </div>
+    </div>
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>chips</p>
+    </div>
+    <p class="seen"><span class="hide">[Seen by </span><span class="avatar colour3">RL</span><span class="avatar colour5">SH</span><span class="hide">]</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour3"&gt;RL&lt;/p&gt;
   &lt;p class="who"&gt;Rose&lt;/p&gt;
   &lt;div class="msg in"&gt;
     &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;who is bringing snacks&lt;/p&gt;
   &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="row"&gt;
+  &lt;p class="avatar colour5"&gt;SH&lt;/p&gt;
   &lt;p class="who"&gt;Shane&lt;/p&gt;
   &lt;div class="msg in"&gt;
     &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;fruit&lt;/p&gt;
   &lt;/div&gt;
-  &lt;div class="msg out"&gt;
-    &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;chips&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+&lt;/div&gt;
+&lt;div class="msg out"&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;chips&lt;/p&gt;
+&lt;/div&gt;
+&lt;p class="seen"&gt;&lt;span class="hide"&gt;[Seen by &lt;/span&gt;&lt;span class="avatar colour3"&gt;RL&lt;/span&gt;&lt;span class="avatar colour5"&gt;SH&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <p>Keep the hidden name in the message too, so it still reads right with the workskin off.</p>
 
