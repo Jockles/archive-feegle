@@ -32,6 +32,8 @@ CHAPTERS = [
     ("imessage-css", "iMessage CSS"),
     ("whatsapp", "WhatsApp"),
     ("whatsapp-css", "WhatsApp CSS"),
+    ("grindr", "Grindr"),
+    ("grindr-css", "Grindr CSS"),
     ("twitter-x", "Twitter/X"),
     ("twitter-x-css", "Twitter/X CSS"),
     ("twitter-classic", "Classic Twitter"),
