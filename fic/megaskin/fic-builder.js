@@ -6520,6 +6520,27 @@
         Array.prototype.forEach.call(scr.children, function (x) { if (th && x.matches("div.mob.ig") && !/(?:^|\s)theme-/.test(x.className)) x.classList.add(th); });
         hit = true;
       }
+      // a Facebook post's buttons were plain lines with bare emoji, and its reactions one bit of text:
+      // now Like is a details box that can be clicked, the buttons have icon spans, and each reaction has its own span
+      (c.matches(".mob.fb.post") ? [c] : Array.prototype.slice.call(c.querySelectorAll(".mob.fb.post"))).forEach(function (po) {
+        var rx = po.querySelector(":scope > p.counts > span.reacts");
+        if (rx && !rx.children.length && t(rx.textContent)) { rx.innerHTML = emojiList(rx.textContent).map(function (e) { return "<span>" + esc(e) + "</span>"; }).join(""); hit = true; }
+        var lk = po.querySelector(":scope > div.stats > p.stat.likes");
+        if (lk) {
+          var lc = lk.querySelector(".count"), n = lc ? lc.textContent.trim() : "", d = document.createElement("details");
+          d.className = lk.className.replace(/(^|\s)stat likes(?=\s|$)/, "$1stat likes") + " tog";
+          d.innerHTML = '<summary><span class="ic ic-fb-like">&#128077;</span><span class="fb-word"> Like</span><span class="count">' +
+            (n ? ' <span class="off">' + esc(n) + '</span><span class="on">' + esc(fbLikeOn({ fbN: n, liked: lk.classList.contains("liked") })) + "</span>" : "") + "</span></summary>";
+          lk.parentNode.replaceChild(d, lk); hit = true;
+        }
+        [["comments", "comment"], ["shares", "forward"]].forEach(function (x) {
+          var st = po.querySelector(":scope > div.stats > p.stat." + x[0]);
+          if (st && st.firstChild && st.firstChild.nodeType === 3 && t(st.firstChild.nodeValue)) {
+            var sp = document.createElement("span"); sp.className = "ic ic-" + x[1]; sp.textContent = st.firstChild.nodeValue.trim();
+            st.replaceChild(sp, st.firstChild); hit = true;
+          }
+        });
+      });
       // a picture circle in an Instagram or Twitter DM was avatar or avatar: now it's avatar, like every chat's
       if (c.matches(".mob.igdm, .mob.twdm")) Array.prototype.slice.call(c.querySelectorAll(".avatar, .avatar")).forEach(function (x) {
         x.setAttribute("class", x.getAttribute("class").replace(/(^|\s)(ig|tw)-pfp(?=\s|$)/, "$1avatar")); hit = true;
@@ -6714,7 +6735,8 @@
         hit = true;
       });
       // old Instagram DM reactions were a span at the end of a "reacted" bubble or card; now they're a line of their own after it
-      Array.prototype.slice.call(c.querySelectorAll("span.reacts")).forEach(function (r) {
+      // (Facebook and Messenger keep theirs as spans)
+      if (!c.matches(".mob.fb, .fb-feed, .mob.fbm")) Array.prototype.slice.call(c.querySelectorAll("span.reacts")).forEach(function (r) {
         var host = r.parentNode, p = document.createElement("p"), h = r.querySelector(":scope > span.hide");
         if (!host || !host.parentNode) return;
         host.classList.remove("reacted"); if (!host.getAttribute("class")) host.removeAttribute("class");
