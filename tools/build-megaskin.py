@@ -58,6 +58,7 @@ CHAPTERS = [
     ("reddit-css", "Reddit CSS"),
     ("icons", "Icons"),
     ("full-megaskin", "The Full Megaskin"),
+    ("translations", "Just the Translations"),
 ]
 
 # module name in the skin's start/end lines -> file name in css/
