@@ -10932,8 +10932,8 @@
 /* the name over a message in a group chat */
 #workskin .fbm .who { margin: 0.6em 0 0.1em 0.8em; color: #65676b; font-size: 0.72em; }
 /* a reaction: <span class="reacts">&#10084;&#65039;</span> last inside the message, on its corner */
-#workskin .fbm .msg:has(> .reacts) { position: relative; margin-bottom: 0.95em; }
-#workskin .fbm .msg > .reacts { display: flex; align-items: center; justify-content: center; position: absolute; right: -0.3em; bottom: -0.85em; width: 1.7em; height: 1.7em; overflow: hidden; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); color: #050505; font-size: 0.8em; line-height: 1; white-space: nowrap; }
+#workskin .fbm .msg:has(> .reacts) { position: relative; margin-bottom: 1.3em; }
+#workskin .fbm .msg > .reacts { display: block; position: absolute; right: -0.3em; bottom: -1.15em; width: 1.7em; height: 1.7em; overflow: hidden; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); color: #050505; font-size: 0.8em; line-height: 1.7em; text-align: center; white-space: nowrap; }
 #workskin .fbm .msg.out > .reacts { right: auto; left: -0.3em; }
 /* the message bar: camera, photos and voice, the "Aa" box, and the thumbs up */
 #workskin .fbm .footer { display: flex; align-items: center; margin: 0; padding: 0.5em 0.6em; }
