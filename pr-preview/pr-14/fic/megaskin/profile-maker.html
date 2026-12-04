@@ -372,7 +372,9 @@ Tutorial([
         return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + sentence(blocks(p + " " + x.acc)[x.app.key]);
       }).join("") +
       (owner ? '<p><em>On ' + esc(owner) + "'s phone (pov-" + esc(owner) + '):</em></p>' +
-        '<div class="mob wa ' + t + ' pov-' + owner + '"><p class="mob-header"><span class="name ' + p + '"></span><span class="hide"> - </span><span>online</span></p>' +
+        '<div class="mob wa ' + t + ' pov-' + owner + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' +
+          '<span class="avatar"><span class="pfp ' + p + '"></span></span><span class="chat-name"><span class="name ' + p + '"></span></span><span class="hide"> - </span><span>online</span>' +
+          '<span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span></p>' +
         '<div class="mob-body"><div class="msg in"><p>hey it\'s me</p><p class="time">10:02</p></div></div></div>' : '') +
       '<p><em>On ' + nm + "'s own phone (pov-" + esc(r.slug) + '):</em></p>' +
       '<div class="mob wa ' + t + ' pov-' + r.slug + '"><p class="mob-header">Someone<span class="hide"> - </span><span>online</span></p>' +
