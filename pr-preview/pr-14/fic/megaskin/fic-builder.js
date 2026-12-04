@@ -1715,8 +1715,8 @@
   function rdVotes(cls, o) {
     if (o.rdClick) {
       var x = rdNums(o);
-      return '<div class="' + cls + ' tog"><details class="up"' + (o.rdVoted === "upvoted" ? " open" : "") + "><summary>" + RD_UP + '</summary></details><details class="down"' + (o.rdVoted === "downvoted" ? " open" : "") + "><summary>" + RD_DOWN + "</summary></details>" +
-        '<p class="count"><span class="off">' + esc(x[0]) + '</span><span class="plus">' + esc(x[1]) + '</span><span class="minus">' + esc(x[2]) + "</span></p></div>";
+      return '<div class="' + cls + ' tog"><details class="rd-up"' + (o.rdVoted === "upvoted" ? " open" : "") + "><summary>" + RD_UP + '</summary></details><details class="rd-down"' + (o.rdVoted === "downvoted" ? " open" : "") + "><summary>" + RD_DOWN + "</summary></details>" +
+        '<p class="count"><span class="off">' + esc(x[0]) + '</span><span class="plus">' + esc(x[1]) + '</span><span class="rd-minus">' + esc(x[2]) + "</span></p></div>";
     }
     return '<p class="' + cls + (o.rdVoted ? " " + o.rdVoted : "") + '">' + RD_UP + '<span class="count">' + esc(t(o.rdN)) + "</span>" + RD_DOWN + "</p>";
   }
@@ -4951,8 +4951,8 @@
     o.rdClick = is(el, "div.tog");
     if (o.rdClick) {
       var ks = kids(el), up = ks[0], dn = ks[1], ct = ks[2];
-      if (!is(up, "details.up") || !is(dn, "details.down") || !is(ct, "p.count") || ks.length !== 3) no();
-      var x = ["off", "plus", "minus"].map(function (k) { var sp = ct.querySelector(":scope > span." + k); if (!sp) no(); return sp.textContent; });
+      if (!is(up, "details.rd-up") || !is(dn, "details.rd-down") || !is(ct, "p.count") || ks.length !== 3) no();
+      var x = ["off", "plus", "rd-minus"].map(function (k) { var sp = ct.querySelector(":scope > span." + k); if (!sp) no(); return sp.textContent; });
       o.rdVoted = up.hasAttribute("open") ? "upvoted" : dn.hasAttribute("open") ? "downvoted" : "";
       o.rdN = o.rdVoted === "upvoted" ? x[1] : o.rdVoted === "downvoted" ? x[2] : x[0];
       // only the numbers that aren't what they'd be anyway are kept
@@ -7606,7 +7606,7 @@
       (c.matches(".mob.rd") ? [c] : []).forEach(function (r) {
         Array.prototype.slice.call(r.querySelectorAll("div.post > p.title")).forEach(function (x) { x.className = "rd-title"; hit = true; });
         // clickable votes were one details box with the number inside (off, and on after a click): now up and down are each a details,
-        // and the number after them has off, plus and minus
+        // and the number after them has off, plus and rd-minus
         Array.prototype.slice.call(r.querySelectorAll("details.votes.tog")).forEach(function (x) {
           var off = x.querySelector(".count .off"), on = x.querySelector(".count .on"); if (!off || !on) return;
           var o = { rdClick: true, rdN: off.textContent, rdVoted: "" }; if (on.textContent !== rdAdd(off.textContent, 1)) o.rdPlus = on.textContent;
