@@ -1703,10 +1703,10 @@
   function rdNameHTML(c) { return isProfile(c) ? pSpan("handle", c, null, "u/" + rdName(c)) : esc(nameOf(c)); }
   // the subreddit's round picture: a colour and a letter
   function rdSubAv(col, ini, sub) { return '<span class="avatar colour' + esc(t(col) || "4") + '">' + esc(t(ini) || (t(sub).charAt(0) || "r").toUpperCase()) + "</span>"; }
-  // a vote count plus or minus some votes (a number like 1.2k stays the same unless typed)
+  // a vote count plus or minus some votes: it can go below zero, like -5 (a number like 1.2k stays the same unless typed)
   function rdAdd(n, d) {
-    n = t(n); if (!/^\d[\d,]*$/.test(n)) return n;
-    var out = String(Math.max(0, +n.replace(/,/g, "") + d));
+    n = t(n).replace(/^\u2212/, "-"); if (!/^-?\d[\d,]*$/.test(n)) return n;
+    var out = String(+n.replace(/,/g, "") + d);
     return /,/.test(n) ? out.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : out;
   }
   // clickable votes: the number with no vote, after an upvote, and after a downvote.
