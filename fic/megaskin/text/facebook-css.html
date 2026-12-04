@@ -210,11 +210,11 @@
 </details>
 
 <pre><code>/* a reaction: &lt;span class="reacts"&gt;&amp;#10084;&amp;#65039;&lt;/span&gt; last inside the message, on its corner */
-#workskin .fbm .msg:has(&gt; .reacts) { position: relative; margin-bottom: 0.95em; }
-#workskin .fbm .msg &gt; .reacts { display: flex; align-items: center; justify-content: center; position: absolute; right: -0.3em; bottom: -0.85em; width: 1.7em; height: 1.7em; overflow: hidden; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); color: #050505; font-size: 0.8em; line-height: 1; white-space: nowrap; }
+#workskin .fbm .msg:has(&gt; .reacts) { position: relative; margin-bottom: 1.3em; }
+#workskin .fbm .msg &gt; .reacts { display: block; position: absolute; right: -0.3em; bottom: -1.15em; width: 1.7em; height: 1.7em; overflow: hidden; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); color: #050505; font-size: 0.8em; line-height: 1.7em; text-align: center; white-space: nowrap; }
 #workskin .fbm .msg.out &gt; .reacts { right: auto; left: -0.3em; }</code></pre>
 
-<p>A message with a reaction gets a bit more room under it, and the reaction sits on its bottom edge in a small white pill with a shadow: on the right of a message you got, and on the left of one you sent.</p>
+<p>A message with a reaction gets a bit more room under it, and the reaction sits just over its bottom corner in a small white circle with a shadow: the bottom right of a message you got, and the bottom left of one you sent.</p>
 
 <pre><code>/* the message bar: camera, photos and voice, the "Aa" box, and the thumbs up */
 #workskin .fbm .footer { display: flex; align-items: center; margin: 0; padding: 0.5em 0.6em; }
