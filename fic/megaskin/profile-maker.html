@@ -275,69 +275,78 @@ Tutorial([
         wa: '<div class="mob wa ' + t + '"><div class="mob-body"><div class="row">' +
           '<p class="avatar"><span class="pfp ' + c + '"></span></p>' +
           '<div class="msg in tail"><p class="who ' + c + '"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
-          '<p>this is what my messages look like in a group</p><p class="time">09:15</p></div></div></div></div>',
+          '<p>\u0001in a WhatsApp group\u0001</p><p class="time">09:15</p></div></div></div></div>',
         // iMessage: the top of the chat with their picture on, then a message in a group
         imsg: '<div class="mob imsg ' + t + '"><p class="mob-header"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="name ' + c + '"></span><span class="hide"> - </span><span>iMessage</span></p>' +
           '<div class="mob-body"><p class="who"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
-          '<p class="msg in">and on iMessage</p></div></div>',
+          '<p class="msg in">\u0001on iMessage\u0001</p></div></div>',
         tw: '<div class="mob tw post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="hide"> </span>' +
           '<span class="who"><span class="name ' + c + '"></span></span> <span class="tw-handle"><span class="handle ' + c + '"></span></span> <span class="time">· 2h</span></p>' +
-          '<p class="text">and this is me on Twitter/X</p></div>',
+          '<p class="text">\u0001on Twitter/X\u0001</p></div>',
         twc: ['twc12', 'twc16'].map(function (era) {
           return '<div class="mob ' + era + ' post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="hide"> </span>' +
             '<span class="who"><span class="name ' + c + '"></span></span> <span class="tw-handle"><span class="handle ' + c + '"></span></span> <span class="time">2h</span></p>' +
-            '<p class="text">and on ' + (era == 'twc12' ? '2012' : '2016') + ' Twitter</p></div>';
+            '<p class="text">\u0001on Twitter in ' + (era == 'twc12' ? '2012' : '2016') + '\u0001</p></div>';
         }).join(''),
         ig: '<div class="mob ig post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
-          '<span class="who"><span class="handle ' + c + '"></span></span></p></div>' +
+          '<span class="who"><span class="handle ' + c + '"></span></span></p>' +
+          '<p class="caption"><b><span class="handle ' + c + '"></span></b> \u0001on Instagram\u0001</p></div>' +
           // Instagram DMs
           '<div class="mob igdm ' + t + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="hide"> </span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
           '<span class="chat-name"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>Active now</span></p>' +
-          '<div class="mob-body"><p class="msg in">and in Instagram DMs</p></div></div>' + (!cl ? '' :
+          '<div class="mob-body"><p class="msg in">\u0001in my Instagram DMs\u0001</p></div></div>' + (!cl ? '' :
           // Classic Instagram: 2012-16 has no dark mode, 2016-20 does
           [['igc12', '2012', ''], ['igc16', '2016', t]].map(function (l) {
             return '<div class="mob ig ' + l[0] + ' post' + (l[2] ? ' ' + l[2] : '') + '"><p class="top"><span class="menu ic ic-ig-lines">&#8801;</span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
-              '<span class="who"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>and on ' + l[1] + ' Instagram</span></p></div>';
+              '<span class="who"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>\u0001on Instagram in ' + l[1] + '\u0001</span></p></div>';
           }).join('')),
         tb: '<div class="mob tb post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
           '<span class="who"><b><span class="handle ' + c + '"></span></b><span class="detail">18m ago</span></span></p>' +
-          '<div class="text"><p>and on Tumblr</p></div></div>' + (!cl ? '' :
+          '<div class="text"><p>\u0001on Tumblr\u0001</p></div></div>' + (!cl ? '' :
           // an Old Style Tumblr Post
           '<div class="mob tb post old side ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>' +
           '<span class="who"><b><span class="handle ' + c + '"></span></b></span></p>' +
-          '<div class="text"><p>and on old style Tumblr</p></div></div>'),
+          '<div class="text"><p>\u0001on old style Tumblr\u0001</p></div></div>'),
         gm: '<div class="mob gm ' + t + '"><div class="gm-msg"><table><tbody><tr>' +
           '<td rowspan="2" class="gm-pfp-cell"><span class="gm-pfp"><span class="pfp ' + c + '"></span></span></td>' +
           '<td class="gm-from"><span class="name ' + c + '"></span> <span class="gm-address">&lt;<span class="email ' + c + '"></span>&gt;</span></td>' +
           '<td class="gm-date">9:15 AM</td></tr><tr><td class="gm-to">to me &#9662;</td><td class="gm-btns">&#8617; &#8943;</td></tr></tbody></table>' +
-          '<div class="gm-body"><p>and this is me in Gmail</p></div></div></div>',
+          '<div class="gm-body"><p>\u0001in my emails\u0001</p></div></div></div>',
         // Facebook now and Messenger, then the Classic Facebook looks (light only)
-        fb: [['', 'Facebook'], ['fbc13', 'Facebook 2013-16'], ['fbc17', 'Facebook 2017-19']].slice(0, cl ? 3 : 1).map(function (l, i) {
+        fb: [['', 'Facebook'], ['fbc13', 'Facebook in 2013'], ['fbc17', 'Facebook in 2017']].slice(0, cl ? 3 : 1).map(function (l, i) {
           return '<div class="mob fb post' + (l[0] ? ' ' + l[0] : ' ' + t) + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
             '<span class="who"><span class="name ' + c + '"></span></span><span class="hide"> - </span><span class="detail">2h &#183; &#127760;</span><span class="menu">&#8943;</span></p>' +
-            '<div class="text"><p>and on ' + l[1] + '</p></div></div>' + (i ? '' :
+            '<div class="text"><p>\u0001on ' + l[1] + '\u0001</p></div></div>' + (i ? '' :
           '<div class="mob fbm ' + t + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="avatar online"><span class="pfp ' + c + '"></span></span>' +
           '<span class="chat-name"><span class="name ' + c + '"></span><span class="hide"> - </span><small>Active now</small></span></p>' +
-          '<div class="mob-body"><p class="who"><span class="name ' + c + '"></span></p><div class="msg in"><p>and on Messenger</p></div></div></div>');
+          '<div class="mob-body"><p class="who"><span class="name ' + c + '"></span></p><div class="msg in"><p>\u0001on Messenger\u0001</p></div></div></div>');
         }).join(''),
         // Discord shows the username (the handle), or the name if there isn't one
         dc: '<div class="mob dc ' + t + '"><div class="mob-body"><div class="row"><p class="avatar"><span class="pfp ' + c + '"></span></p>' +
           '<p class="who ' + c + '"><span class="' + (/\.handle\./.test(r.css) ? "handle " : "name ") + c + '"></span>' + (/\.dc-tag\./.test(r.css) ? '<span class="dc-tag ' + c + '"></span>' : "") + '<span class="hide"> (</span><span class="time">Today at 9:15 AM</span><span class="hide">):</span></p>' +
-          '<p class="msg in">and on Discord</p></div></div></div>',
+          '<p class="msg in">\u0001on Discord\u0001</p></div></div></div>',
         // Reddit shows the username (the handle) on a comment
         rd: '<div class="mob rd post ' + t + '"><div class="comment-list"><div class="comment"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
           '<span class="who"><span class="handle ' + c + '"></span></span><span class="hide"> &#183; </span><span class="detail">3h</span></p>' +
-          '<div class="main"><p>and on Reddit</p></div></div></div></div>',
+          '<div class="main"><p>\u0001on Reddit\u0001</p></div></div></div></div>',
         // Grindr is always dark, so it has no theme class
         gr: '<div class="mob gr"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
           '<span class="chat-name online"><span class="name ' + c + '"></span></span><span class="hide"> - </span><span>282 feet away</span></p>' +
-          '<div class="mob-body"><div class="msg in tail"><p>and on Grindr</p></div></div></div>'
+          '<div class="mob-body"><div class="msg in tail"><p>\u0001on Grindr\u0001</p></div></div></div>'
       };
     }
+    // the preview lines read as one sentence down the page: "This is what I look like on iMessage, ... and on Reddit."
+    function sentence(h) {
+      var n = (h.match(/\u0001/g) || []).length / 2, i = 0;
+      return h.replace(/\u0001([^\u0001]*)\u0001/g, function (m, ph) {
+        i++;
+        return (i === 1 ? "This is what I look like " : i === n ? "and " : "") + ph + (i === n ? "." : ",");
+      });
+    }
     var b = blocks(p);
-    var html = b.imsg + b.wa + b.gr + b.tw + (cl ? b.twc : '') + b.ig + b.tb + b.gm + b.dc + b.fb + b.rd +
+    var html = sentence(b.imsg + b.wa + b.gr + b.tw + (cl ? b.twc : '') + b.ig + b.tb + b.gm + b.dc + b.fb + b.rd) +
       accounts().map(function (x) {
-        return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + blocks(p + " " + x.acc)[x.app.key];
+        return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + sentence(blocks(p + " " + x.acc)[x.app.key]);
       }).join("") +
       (owner ? '<p><em>On ' + esc(owner) + "'s phone (pov-" + esc(owner) + '):</em></p>' +
         '<div class="mob wa ' + t + ' pov-' + owner + '"><p class="mob-header"><span class="name ' + p + '"></span><span class="hide"> - </span><span>online</span></p>' +
