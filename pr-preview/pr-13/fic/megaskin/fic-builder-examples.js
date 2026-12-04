@@ -620,7 +620,8 @@ window.FB_EXAMPLES = [
         { desc: "Shane waving at the stands in the warm-up" }, { desc: "Two hot dogs and a giant popcorn" }, { desc: "The scoreboard: 2-0 after the first" }], fbMore: "+5", fbReacts: "\u2764\ufe0f\ud83d\udc4d\ud83d\ude2e", fbN: "87", fbC: "12", fbS: "3", liked: true }],
       ["Rose Landry", "Night shoots all week. Someone please send snacks to set", { time: "2h", aud: "\ud83c\udf10",
       photos: [{ desc: "A film set at night, lit by one big lamp" }], fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "24", fbC: "3", fbS: "2" }],
-      ["Shane Hollander", "Rink at 7. Bring skates, not excuses.", { time: "3h", aud: "\ud83c\udf10", fbReacts: "\ud83d\udc4d", fbN: "9", fbC: "1", liked: true }],
+      ["Shane Hollander", "Rink at 7. Bring skates, not excuses.", { time: "3h", aud: "\ud83c\udf10", vidMode: "still",
+        photos: [{ url: HOCKEYBLUR, alt: "Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus" }], fbReacts: "\ud83d\udc4d", fbN: "9", fbC: "1", liked: true }],
       ["Ilya Rozanov", "Someone has eaten the good mustard. I know who. He knows I know", { time: "5h", aud: "\ud83d\udc65", fbCarousel: true,
         photos: [{ desc: "An empty mustard jar, licked clean", title: "Exhibit A" }, { desc: "Shane on the sofa, looking far too innocent", title: "The suspect" }, { desc: "A yellow smear on the fridge door", title: "The evidence" }], fbReacts: "\ud83d\ude06\ud83d\ude2e\ud83d\ude21", fbN: "41", fbC: "7" }]]
   },
@@ -634,7 +635,8 @@ window.FB_EXAMPLES = [
         { desc: "Shane waving at the stands in the warm-up" }, { desc: "Two hot dogs and a giant popcorn" }, { desc: "The scoreboard: 2-0 after the first" }], fbMore: "+5", fbReacts: "\u2764\ufe0f\ud83d\udc4d\ud83d\ude2e", fbN: "87", fbC: "12", fbS: "3", liked: true }],
       ["Rose Landry", "Night shoots all week. Someone please send snacks to set", { time: "2h", aud: "\ud83c\udf10",
       photos: [{ desc: "A film set at night, lit by one big lamp" }], fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "24", fbC: "3", fbS: "2" }],
-      ["Shane Hollander", "Rink at 7. Bring skates, not excuses.", { time: "3h", aud: "\ud83c\udf10", fbReacts: "\ud83d\udc4d", fbN: "9", fbC: "1", liked: true }],
+      ["Shane Hollander", "Rink at 7. Bring skates, not excuses.", { time: "3h", aud: "\ud83c\udf10", vidMode: "still",
+        photos: [{ url: HOCKEYBLUR, alt: "Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus" }], fbReacts: "\ud83d\udc4d", fbN: "9", fbC: "1", liked: true }],
       ["Ilya Rozanov", "Someone has eaten the good mustard. I know who. He knows I know", { time: "5h", aud: "\ud83d\udc65", fbCarousel: true,
         photos: [{ desc: "An empty mustard jar, licked clean", title: "Exhibit A" }, { desc: "Shane on the sofa, looking far too innocent", title: "The suspect" }, { desc: "A yellow smear on the fridge door", title: "The evidence" }], fbReacts: "\ud83d\ude06\ud83d\ude2e\ud83d\ude21", fbN: "41", fbC: "7" }]]
   },
