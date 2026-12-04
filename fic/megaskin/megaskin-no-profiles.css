@@ -2749,7 +2749,7 @@
 }
 
 /* an embedded video player (such as Vimeo or YouTube): add "video" to the box,
-   <div class="photos video"><iframe src="..."></iframe></div> */
+   <div class="photos video"><p><iframe src="..."></iframe></p></div> */
 #workskin .tw .photos.video iframe,
 #workskin .tw-reply .photos.video iframe {
   display: block;
