@@ -255,6 +255,14 @@
 #workskin .mob.rd.bar-colour8 .header { background: #4a8a25; }
 #workskin .mob.rd.bar-colour9 .header { background: #9a7412; }
 #workskin .mob.rd.bar-colour10 .header { background: #1f7fa3; }
+
+/* a header picture: <img class="rd-banner" src="..." alt=""> last in the header. The bar colour shows if it doesn't load */
+#workskin .rd .header:has(> .rd-banner) { position: relative; overflow: hidden; }
+#workskin .rd .header > .rd-banner { position: absolute; top: 50%; left: 0; width: 100%; max-width: none; height: auto; margin: 0; transform: translateY(-50%); }
+#workskin .rd .header:has(> .rd-banner) > span { position: relative; z-index: 1; }
+#workskin .rd .header:has(> .rd-banner) .ic { width: 2em; height: 2em; margin-left: 0.5em; border-radius: 50%; background-color: rgba(0, 0, 0, 0.45); background-size: 1.2em; background-position: center; background-repeat: no-repeat; }
+#workskin .rd .header:has(> .rd-banner) .ic:first-child { margin-left: 0; }
+#workskin .rd.pale-bar .header:has(> .rd-banner) .ic { background-color: rgba(255, 255, 255, 0.6); }
 #workskin .rd.theme-dark .rd-join { border-color: #2a3236; background: #181c1f; color: #8ba2ad; }
 #workskin .rd.theme-dark .rd-jump { border-color: #2a3236; background: #181c1f; }
 #workskin .rd.theme-dark .post .top .detail,
