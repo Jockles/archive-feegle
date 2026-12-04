@@ -288,7 +288,7 @@
 
 <h3>Comments</h3>
 
-<pre><code>/* each comment: picture, a main line (name, words, and any reactions last: &lt;span class="reacts"&gt;&amp;#10084;&amp;#65039; 2&lt;/span&gt;), and a bottom line (time, Like, Reply).
+<pre><code>/* each comment: the picture (&lt;p class="avatar colour5"&gt;SH&lt;/p&gt;), a main line (name, words, and any reactions last: &lt;span class="reacts"&gt;&amp;#10084;&amp;#65039; 2&lt;/span&gt;), and a bottom line (time, Like, Reply).
    A reply goes inside the comment it answers, and every level in gets a little smaller */
 #workskin .fb .fb-comments { clear: both; padding: 0.2em 0.8em 0.6em 0.8em; border-top: 1px solid #ced0d4; }
 #workskin .fb .fb-sort { margin: 0.5em 0; font-weight: bold; font-size: 0.9em; }
@@ -405,7 +405,7 @@
 
 </details>
 
-<pre><code>/* a reaction: &lt;span class="reacts"&gt;&amp;#10084;&amp;#65039;&lt;/span&gt; last inside the message, on its corner */
+<pre><code>/* a reaction: &lt;p class="reacts"&gt;&amp;#10084;&amp;#65039;&lt;/p&gt; last inside the message, on its corner */
 #workskin .fbm .msg:has(&gt; .reacts) { position: relative; margin-bottom: 1.3em; }
 #workskin .fbm .msg &gt; .reacts { display: block; position: absolute; right: -0.3em; bottom: -1.15em; width: 1.7em; height: 1.7em; overflow: hidden; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); color: #050505; font-size: 0.8em; line-height: 1.7em; text-align: center; white-space: nowrap; }
 #workskin .fbm .msg.out &gt; .reacts { right: auto; left: -0.3em; }</code></pre>
