@@ -123,6 +123,12 @@
     .fb .fb-files th label { font-size: inherit; margin: 0; display: inline; }
     .fb .fb-nowrap { display: flex; gap: 6px; }
     .fb .fb-nowrap select { flex: 1; width: auto; min-width: 0; }
+    /* the three example lists side by side, each with a square + to load it; one under another on phones */
+    .fb .fb-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+    .fb .fb-ex-h { display: block; font-size: 0.9em; margin: 4px 0; }
+    .fb .fb-examples label { display: block; font-size: 0.85em; margin: 0 0 2px; }
+    .fb .fb-plus { flex: none; width: 2em; height: 2em; padding: 0; font-weight: bold; line-height: 1; }
+    @media (max-width: 900px) { .fb .fb-examples { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 600px) { .fb-files, .fb-files tbody, .fb-files tr, .fb-files th, .fb-files td { display: block; width: auto; padding: 2px 0; } .fb-files th { padding-top: 8px; } }
     /* phones: rows wrap, and each box or menu gets a line of its own */
     @media (max-width: 600px) {
@@ -179,12 +185,16 @@
   <div class="fb">
     <form class="fb-edit" autocomplete="off" onsubmit="return false">
       <fieldset>
-        <legend>Your work <span class="tut-help" tabindex="0"><span>'Download' saves your work as files on your device. 'Open' a file to carry on from where you left off. An HTML file from anywhere else is read the same way as HTML pasted in the HTML box. If you're bringing in HTML that uses your own profiles, open or paste their CSS first (with 'Open a CSS file'), so the chats come in with the right people. The examples are the chats from the tutorial, to look at or change. 'Start a new one' clears everything for a blank page.</span></span></legend>
+        <legend>Your work <span class="tut-help" tabindex="0"><span>'Download' saves your work as files on your device. 'Open' a file to carry on from where you left off. An HTML file from anywhere else is read the same way as HTML pasted in the HTML box. If you're bringing in HTML that uses your own profiles, open or paste their CSS first (with 'Open a CSS file'), so the chats come in with the right people. The examples are the chats, posts and emails from the tutorial, to look at or change. They're in three lists: pick one and press the + beside it to load it. 'Start a new one' clears everything for a blank page.</span></span></legend>
         <table class="fb-files">
           <tr><th>Download</th><td><button type="button" data-act="save-html">Download the HTML</button> <button type="button" data-act="save-css">Download the CSS</button></td></tr>
           <tr><th><label for="fb-open-html">Open an HTML file</label></th><td><input type="file" id="fb-open-html" accept=".html,.htm,text/html"></td></tr>
           <tr><th><label for="fb-open-css">Open a CSS file</label></th><td><input type="file" id="fb-open-css" class="fb-open-css" accept=".css,text/css,text/plain"></td></tr>
-          <tr><th><label for="fb-example">Load an example</label></th><td class="fb-nowrap"><select id="fb-example"></select> <button type="button" data-act="example">Load it</button></td></tr>
+          <tr><td colspan="2"><span class="fb-ex-h">Load an example</span><div class="fb-examples">
+            <div><label for="fb-ex-feed">Feeds and posts</label><div class="fb-nowrap"><select id="fb-ex-feed"></select><button type="button" class="fb-plus" data-act="example:feed" aria-label="Load this feed or post">+</button></div></div>
+            <div><label for="fb-ex-chat">Chats and messages</label><div class="fb-nowrap"><select id="fb-ex-chat"></select><button type="button" class="fb-plus" data-act="example:chat" aria-label="Load this chat">+</button></div></div>
+            <div><label for="fb-ex-mail">Email</label><div class="fb-nowrap"><select id="fb-ex-mail"></select><button type="button" class="fb-plus" data-act="example:mail" aria-label="Load this email">+</button></div></div>
+          </div></td></tr>
           <tr><th>Start again</th><td><button type="button" data-act="new">Start a new one</button></td></tr>
         </table>
         <p class="hint">The HTML file can be opened here again to carry on editing your chats. The CSS file has every profile you've used, pasted or made here, so you can open it for the next chapter. Only character profiles can be opened or pasted here. Any changes made to the rest of the skin won't show in this preview, so test those in your own AO3 drafts.</p>
@@ -283,7 +293,7 @@
 <script src="profile-css.js?v=4"></script>
 <script src="class-names.js?v=24"></script>
 <script src="fic-builder-examples.js?v=97"></script>
-<script src="fic-builder.js?v=245"></script>
+<script src="fic-builder.js?v=246"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
