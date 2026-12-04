@@ -1430,7 +1430,8 @@
     var names = S.cast.map(nameOf).filter(Boolean).sort(function (a, b) { return b.length - a.length; }), tags = [];
     var esc2 = function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); };
     if (names.length) s = s.replace(new RegExp("<<.*?>>|@(" + names.map(esc2).join("|") + ")", "g"), function (x, n) { if (!n) return x; tags.push(n); return "\u0003" + (tags.length - 1) + "\u0004"; });
-    return mailFmt(s).replace(/\u0003(\d+)\u0004/g, function (x, k) { return '<span class="fake-link">@' + esc(tags[+k]) + "</span>"; });
+    // emoji and other symbols written as codes, like the chapters
+    return symbols(mailFmt(s).replace(/\u0003(\d+)\u0004/g, function (x, k) { return '<span class="fake-link">@' + esc(tags[+k]) + "</span>"; }));
   }
   function fbTextBack(nodes) {
     return nodes.map(function (n) {
@@ -1567,7 +1568,7 @@
       // in a group, a name over each run of messages from someone else
       if (b.group && !out && last !== m.from) body.push('<p class="who">' + fbName(c) + "</p>");
       last = m.from;
-      body.push('<div class="msg ' + (out ? "out" : "in") + '">', '  <p>' + hideLabel(nameOf(c)) + mailFmt(t(m.text)) + "</p>");
+      body.push('<div class="msg ' + (out ? "out" : "in") + '">', '  <p>' + hideLabel(nameOf(c)) + symbols(mailFmt(t(m.text))) + "</p>");
       if (t(m.waReacts)) body.push('  <span class="reacts"><span class="hide">[Reaction: </span>' + symbols(esc(t(m.waReacts))) + '<span class="hide">]</span></span>');
       body.push("</div>");
     });
