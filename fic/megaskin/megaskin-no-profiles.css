@@ -9904,7 +9904,12 @@
   margin-bottom: 0.25rem;
   border: 1px solid transparent;
   height: 1.625rem;
+  font-size: 0.85em;
+  line-height: 1.25rem;
 }
+
+/* a few pixels of space between the message and its reactions */
+#workskin .dc .reacts { margin-top: 4px; }
 
 #workskin .dc .count {
   display: inline-block;
