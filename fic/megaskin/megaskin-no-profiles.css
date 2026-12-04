@@ -11732,27 +11732,27 @@
 #workskin .rd .stat.votes .count { padding-right: 0.55em; border-right: 1px solid #e5ebee; }
 #workskin .rd .stat.votes .count ~ .ic { margin-left: 0.5em; }
 #workskin .rd .votes.upvoted .count,
-#workskin .rd .votes.tog > .up[open] ~ .count { color: #d93900; }
+#workskin .rd .votes.tog > .rd-up[open] ~ .count { color: #d93900; }
 #workskin .rd .votes.downvoted .count,
-#workskin .rd .votes.tog > .down[open] ~ .count { color: #6a5cff; }
-/* votes readers can click: <div class="stat votes tog"> with <details class="up">, <details class="down"> (each a summary around its arrow),
-   then <p class="count"><span class="off">717</span><span class="plus">718</span><span class="minus">716</span></p>.
+#workskin .rd .votes.tog > .rd-down[open] ~ .count { color: #6a5cff; }
+/* votes readers can click: <div class="stat votes tog"> with <details class="rd-up">, <details class="rd-down"> (each a summary around its arrow),
+   then <p class="count"><span class="off">717</span><span class="plus">718</span><span class="rd-minus">716</span></p>.
    Up and down each click on and off. Add open to a details to start voted. Comment votes work the same way: <div class="votes tog"> */
 #workskin .rd .votes.tog { display: flex; align-items: center; }
 #workskin .rd .votes.tog > br { display: none; }
 #workskin .rd .votes.tog > details { order: 1; display: block; margin: 0; }
 #workskin .rd .votes.tog > .count { order: 2; margin: 0 0 0 0.35em; }
-#workskin .rd .votes.tog > .down { order: 3; margin-left: 0.5em; }
+#workskin .rd .votes.tog > .rd-down { order: 3; margin-left: 0.5em; }
 #workskin .rd .votes.tog summary { display: flex; align-items: center; list-style: none; cursor: pointer; }
 #workskin .rd .votes.tog summary::-webkit-details-marker { display: none; }
 #workskin .rd .votes.tog summary::marker { content: ""; }
 #workskin .rd .votes.tog .plus,
-#workskin .rd .votes.tog .minus,
-#workskin .rd .votes.tog > .up[open] ~ .count .off,
-#workskin .rd .votes.tog > .down[open] ~ .count .off,
-#workskin .rd .votes.tog > .down[open] ~ .count .plus { display: none; }
-#workskin .rd .votes.tog > .up[open] ~ .count .plus,
-#workskin .rd .votes.tog > .down[open] ~ .count .minus { display: inline; }
+#workskin .rd .votes.tog .rd-minus,
+#workskin .rd .votes.tog > .rd-up[open] ~ .count .off,
+#workskin .rd .votes.tog > .rd-down[open] ~ .count .off,
+#workskin .rd .votes.tog > .rd-down[open] ~ .count .plus { display: none; }
+#workskin .rd .votes.tog > .rd-up[open] ~ .count .plus,
+#workskin .rd .votes.tog > .rd-down[open] ~ .count .rd-minus { display: inline; }
 
 /* ---------- Reddit: Comments ---------- */
 /* each comment: <div class="comment"> with a top (picture, name, time), the main words, and a bottom row (⋮, Reply, award, votes).
@@ -11780,11 +11780,11 @@
 #workskin .rd .comment > .bottom .word { margin-left: 0.3em; }
 #workskin .rd .comment .comment > .bottom .word { display: none; }
 #workskin .rd .comment > .bottom .votes .count { margin: 0 0.35em; color: #181c1f; }
-#workskin .rd .comment > .bottom .votes.tog > .down { margin-left: 0; }
+#workskin .rd .comment > .bottom .votes.tog > .rd-down { margin-left: 0; }
 #workskin .rd .comment > .bottom .votes.upvoted .count,
-#workskin .rd .comment > .bottom .votes.tog > .up[open] ~ .count { color: #d93900; }
+#workskin .rd .comment > .bottom .votes.tog > .rd-up[open] ~ .count { color: #d93900; }
 #workskin .rd .comment > .bottom .votes.downvoted .count,
-#workskin .rd .comment > .bottom .votes.tog > .down[open] ~ .count { color: #6a5cff; }
+#workskin .rd .comment > .bottom .votes.tog > .rd-down[open] ~ .count { color: #6a5cff; }
 /* a deleted or removed comment: add deleted. Write [deleted] as the name and the reason as the words, and it all goes grey */
 #workskin .rd .comment.deleted > .top .who,
 #workskin .rd .comment.deleted > .main { color: #8ba2ad; font-weight: normal; }
@@ -11825,18 +11825,18 @@
 #workskin .rd.theme-dark .stat,
 #workskin .rd.theme-dark .stat.votes .count { border-color: #2a3236; }
 #workskin .rd.theme-dark .votes.upvoted .count,
-#workskin .rd.theme-dark .votes.tog > .up[open] ~ .count { color: #ff4500; }
+#workskin .rd.theme-dark .votes.tog > .rd-up[open] ~ .count { color: #ff4500; }
 #workskin .rd.theme-dark .votes.downvoted .count,
-#workskin .rd.theme-dark .votes.tog > .down[open] ~ .count { color: #8c80ff; }
+#workskin .rd.theme-dark .votes.tog > .rd-down[open] ~ .count { color: #8c80ff; }
 #workskin .rd.theme-dark .fake-link, #workskin .rd.theme-dark a:not(.tl) { color: #8ab4f8; }
 #workskin .rd.theme-dark .comment-list { border-top-color: #181c1f; }
 #workskin .rd.theme-dark .comment .comment { border-left-color: #2a3236; }
 #workskin .rd.theme-dark .comment > .top .who { color: #dbe4e9; }
 #workskin .rd.theme-dark .comment > .bottom .votes .count { color: #f2f4f5; }
 #workskin .rd.theme-dark .comment > .bottom .votes.upvoted .count,
-#workskin .rd.theme-dark .comment > .bottom .votes.tog > .up[open] ~ .count { color: #ff4500; }
+#workskin .rd.theme-dark .comment > .bottom .votes.tog > .rd-up[open] ~ .count { color: #ff4500; }
 #workskin .rd.theme-dark .comment > .bottom .votes.downvoted .count,
-#workskin .rd.theme-dark .comment > .bottom .votes.tog > .down[open] ~ .count { color: #8c80ff; }
+#workskin .rd.theme-dark .comment > .bottom .votes.tog > .rd-down[open] ~ .count { color: #8c80ff; }
 #workskin .rd.theme-dark .tag.op { color: #8ab4f8; }
 #workskin .rd.theme-dark .comment.deleted > .top .who,
 #workskin .rd.theme-dark .comment.deleted > .main { color: #6b7f88; }
@@ -11877,9 +11877,9 @@
 #workskin .rd.theme-dark .ic.ic-rd-crosspost { background-image: url(https://images.squidge.org/images/2026/12/04/rd-crosspost-white.png); }
 /* your vote: a filled orange up arrow or a filled purple down arrow */
 #workskin .rd .votes.upvoted .ic.ic-rd-up,
-#workskin .rd .votes.tog > .up[open] .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-filled-orange.png); }
+#workskin .rd .votes.tog > .rd-up[open] .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-filled-orange.png); }
 #workskin .rd .votes.downvoted .ic.ic-rd-down,
-#workskin .rd .votes.tog > .down[open] .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-filled-purple.png); }
+#workskin .rd .votes.tog > .rd-down[open] .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-filled-purple.png); }
 #workskin .rd .header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
 #workskin .rd .header .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-white.png); }
 #workskin .rd .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-black.png); }
