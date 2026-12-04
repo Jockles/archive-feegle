@@ -12141,6 +12141,8 @@
 #workskin .rd .comment > .top { display: flex; align-items: center; margin: 0 0 0.45em 0; font-size: 0.8em; }
 #workskin .rd .comment > .top .avatar { width: 28px; height: 28px; margin-right: 0.55em; font-size: 0.85em; }
 #workskin .rd .comment > .top .who { font-weight: bold; color: #333d42; }
+/* a profile's handle always shows as u/handle on Reddit */
+#workskin .rd .handle::before { content: "u/"; }
 #workskin .rd .comment > .top .detail { margin-left: 0.4em; color: #576f76; }
 #workskin .rd .tag { margin-left: 0.35em; font-size: 0.9em; font-weight: bold; }
 #workskin .rd .tag.op { color: #0a449b; }
