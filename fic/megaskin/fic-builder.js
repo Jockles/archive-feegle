@@ -164,7 +164,7 @@
       if (x.faces) m.faces = x.faces.map(function (n) { return ids[n]; });
       if (x.tags) m.tags = x.tags.map(function (g) { return { who: ids[g[0]], fol: g[1] || "following", tick: !!g[2], lock: !!g[3], gap: !!g[4], name: g[5] || "" }; });
       m.reacts = (x.reacts || []).map(function (r) { return { by: ids[r[0]], emoji: r[1] }; });
-      m.photos = (x.photos || []).map(function (p) { return { url: p.url || "", alt: p.alt || "", desc: p.desc || "", land: !!p.land, spoiler: !!p.spoiler }; });
+      m.photos = (x.photos || []).map(function (p) { return { url: p.url || "", alt: p.alt || "", desc: p.desc || "", land: !!p.land, spoiler: !!p.spoiler, title: p.title || "" }; });
       if (x.link) m.link = { url: x.link.url || "", showUrl: !!x.link.showUrl, title: x.link.title || "", desc: x.link.desc || "",
         img: x.link.img || "", alt: x.link.alt || "", video: x.link.video || "", imgdesc: x.link.imgdesc || "", site: x.link.site || "", author: x.link.author || "", siteCls: x.link.siteCls || "",
         thumb: x.link.thumb || "", caption: x.link.caption || "", dcVideo: !!x.link.dcVideo, bottom: x.link.bottom || "" };
@@ -1496,7 +1496,18 @@
     // a coloured background: the words go big on the colour, in place of the text and the photo
     if (m.fbBg) L.push('<p class="fb-bg ' + m.fbBg + '">' + fbText(t(m.text)).replace(/\s*\n\s*/g, "<br>") + "</p>");
     if (paras.length && !m.fbBg) L = L.concat(['<div class="text">'], paras, ["</div>"]);
-    var phs = m.fbBg ? [] : (m.photos || []).slice(0, 4);
+    var phs = m.fbBg ? [] : (m.photos || []).slice(0, m.fbCarousel ? 10 : 4);
+    // a carousel: one card per photo, side by side to scroll through, each with an optional title under it
+    if (m.fbCarousel && phs.length) {
+      L.push('<div class="fb-carousel">');
+      phs.forEach(function (ph) {
+        var u = picUrl(ph.url);
+        L.push('  <p class="fb-card"><span class="photo">' + (u ? "<img" + (ph.land ? ' class="landscape"' : "") + ' src="' + esc(u) + '" alt="' + esc(t(ph.alt)) + '">' : '<span class="img-desc">[' + esc(t(ph.desc) || "A photo") + "]</span>") + "</span>" +
+          (t(ph.title) ? '<span class="fb-card-title">' + esc(t(ph.title)) + "</span>" : "") + "</p>");
+      });
+      L.push("</div>");
+      phs = [];
+    }
     if (phs.length === 1) phs.forEach(function (ph) {
       var u = picUrl(ph.url);
       L.push('<p class="photo">' + (u ? '<img src="' + esc(u) + '" alt="' + esc(t(ph.alt)) + '">' : '<span class="img-desc">[' + esc(t(ph.desc) || "A photo") + "]</span>") + "</p>");
@@ -1578,8 +1589,9 @@
     h.push(field(P + ".text", "The words", { type: "area", rows: 3, ph: "Night shoots all week. Someone please send snacks to set @Shane" }) + fmtButtons());
     h.push(field(P + ".fbBg", "Coloured background", { type: "select", re: true, options: FB_BGS }));
     if (!m.fbBg) {
-      h.push(pictureRows(P, bi, mi, m, 4, m.photos.length > 1));
-      if (m.photos.length > 1) h.push('<div class="fb-grid">' + (m.photos.length === 3 ? "<div>" + field(P + ".fbTall", "Tall photo on the left", { type: "check" }) + "</div>" : "") +
+      h.push(field(P + ".fbCarousel", "Photos in a carousel", { type: "check", re: true }));
+      h.push(pictureRows(P, bi, mi, m, m.fbCarousel ? 10 : 4, m.fbCarousel || m.photos.length > 1, m.fbCarousel));
+      if (m.photos.length > 1 && !m.fbCarousel) h.push('<div class="fb-grid">' + (m.photos.length === 3 ? "<div>" + field(P + ".fbTall", "Tall photo on the left", { type: "check" }) + "</div>" : "") +
         "<div>" + field(P + ".fbMore", "More photos", { ph: "+3" }) + "</div></div>");
     }
     h.push('<div class="fb-grid"><div>' + field(P + ".fbReacts", "Reaction emoji", { ph: "👍❤️😆" }) + "</div><div>" + field(P + ".fbN", "Reactions", { ph: "214" }) + "</div><div>" +
@@ -2239,6 +2251,8 @@
     "blocks.N.msgs.N.fbReacts:fb": "The reaction emoji beside the numbers, like 👍❤️😆. Facebook shows up to three.",
     "blocks.N.msgs.N.photos.N.url:fb": "A photo in the post. One photo fills the width. Two to four sit side by side in tiles, like Facebook does. " + PIC,
     "blocks.N.msgs.N.photos.N.land:fb": "Tick this if the picture is wider than it is tall, so it fills its tile without squashing.",
+    "blocks.N.msgs.N.fbCarousel:fb": "Puts the photos in a row of cards to scroll through sideways, like a Facebook carousel, in place of tiles. Up to ten, and each card can have a title under it.",
+    "blocks.N.msgs.N.photos.N.title:fb": "A short title under the photo's card in the carousel. Leave it empty for no title.",
     "blocks.N.msgs.N.fbTall:fb": "With three photos, the first one goes tall down the left and the other two stack on the right. Without it, the first one goes wide across the top.",
     "blocks.N.msgs.N.fbMore:fb": "Shows over the last photo, like \"+3\", when the post has more photos than the four you can see.",
     "blocks.N.msgs.N.fbBg:fb": "Puts the post's words big and bold on a colour, like Facebook's coloured posts. It takes the place of the words and the photo. 'My own colours' uses the colours you set in the skin's CSS, in the rule marked CHANGE THE BACKGROUND HERE.",
@@ -2966,13 +2980,13 @@
       return [MP.slugify(a.acc), "acc-" + MP.slugify(a.acc) + (t(a.handle) ? " (" + t(a.handle) + ")" : "")]; })) });
   }
   function castOptions() { return S.cast.map(function (c) { return [c.id, nameOf(c)]; }); }
-  function pictureRows(P, bi, mi, m, max, land) {
+  function pictureRows(P, bi, mi, m, max, land, title) {
     var h = ['<p class="hint">Pictures' + (max ? " (up to " + max + ")" : "") + ":</p>"];
     m.photos.forEach(function (p, k) {
       var K = P + ".photos." + k;
       h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + btn("photo-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
         field(K + ".alt", "", { ph: "Describe the picture (alt text)" }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words" }) +
-        (land ? field(K + ".land", "Landscape picture", { type: "check" }) : "") + "</div>");
+        (land ? field(K + ".land", "Landscape picture", { type: "check" }) : "") + (title ? field(K + ".title", "", { ph: "A title under it (optional)" }) : "") + "</div>");
     });
     if (!max || m.photos.length < max) h.push(btn("photo-add:" + bi + ":" + mi, "+ Picture"));
     return h.join("");
@@ -5804,7 +5818,23 @@
       if (is(ks[0], "div.text") || is(ks[0], "p.photo")) no();
     }
     if (is(ks[0], "div.text")) m.text = kids(ks.shift()).map(function (p) { return is(p, "p") && !p.attributes.length ? fbTextBack(inl(p)) : no(); }).join("\n\n");
-    if (is(ks[0], "p.photos")) {
+    if (is(ks[0], "div.fb-carousel")) {
+      var car = ks.shift(); if (car.classList.length !== 1) no();
+      m.fbCarousel = true;
+      kids(car).forEach(function (cd) {
+        if (!is(cd, "p.fb-card") || cd.classList.length !== 1) no();
+        var ck = kids(cd), sp = ck[0], tl = ck[1];
+        if (!is(sp, "span.photo") || sp.classList.length !== 1 || ck.length > 2 || (tl && !is(tl, "span.fb-card-title"))) no();
+        var x = kids(sp)[0]; if (kids(sp).length !== 1) no();
+        var ph = { url: "", alt: "", desc: "", land: false, title: tl ? tl.textContent : "" };
+        if (is(x, "img")) { var xc = x.className; if (xc && xc !== "landscape") no(); ph.url = x.getAttribute("src") || ""; ph.alt = x.getAttribute("alt") || ""; ph.land = xc === "landscape"; }
+        else if (is(x, "span.img-desc")) ph.desc = x.textContent.replace(/^\[|\]$/g, "");
+        else no();
+        m.photos.push(ph);
+      });
+      if (!m.photos.length) no();
+    }
+    else if (is(ks[0], "p.photos")) {
       var pc = ks.shift(), cl = pc.className.split(/\s+/), pk = kids(pc), n = ["two", "three", "four"].indexOf(cl[1]) + 2;
       if (n < 2 || pk.length !== n || cl.length > 3 || (cl.length === 3 && (cl[2] !== "tall" || n !== 3))) no();
       m.fbTall = cl.length === 3;
