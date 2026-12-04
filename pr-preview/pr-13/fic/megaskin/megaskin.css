@@ -11077,7 +11077,7 @@
 #workskin .fb .tog[open] .on { display: inline; }
 
 /* ---------- Facebook: Comments ---------- */
-/* each comment: picture, a main line (name and words), and a bottom line (time, Like, Reply, reactions on the right).
+/* each comment: picture, a main line (name, words, and any reactions last: <span class="reacts">&#10084;&#65039; 2</span>), and a bottom line (time, Like, Reply).
    A reply goes inside the comment it answers, and every level in gets a little smaller */
 #workskin .fb .fb-comments { clear: both; padding: 0.2em 0.8em 0.6em 0.8em; border-top: 1px solid #ced0d4; }
 #workskin .fb .fb-sort { margin: 0.5em 0; font-weight: bold; font-size: 0.9em; }
@@ -11089,7 +11089,8 @@
 #workskin .fb .fb-badge { margin-left: 0.3em; color: #65676b; font-size: 0.85em; font-weight: normal; }
 #workskin .fb .fb-comment .bottom { margin: 0.25em 0 0 0; color: #65676b; font-size: 0.82em; font-weight: bold; }
 #workskin .fb .fb-comment .bottom span { margin-right: 1em; }
-#workskin .fb .fb-comment .bottom .reacts { float: right; margin-right: 0; font-weight: normal; }
+#workskin .fb .fb-comment .main { position: relative; }
+#workskin .fb .fb-comment .main > .reacts { position: absolute; right: 0; bottom: -1.55em; color: #65676b; font-size: 0.82em; }
 #workskin .fb .fb-comment .fb-comment { margin-top: 0.7em; padding-left: 33px; font-size: 0.95em; }
 #workskin .fb .fb-comment .fb-comment .avatar { width: 26px; height: 26px; font-size: 0.6em; }
 #workskin .fb .fb-comment .fb-comment::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; border-left: 2px solid #ced0d4; }
@@ -11348,7 +11349,8 @@
 #workskin .fb .fb-badge { margin-left: 0.3em; color: #65676b; font-size: 0.85em; font-weight: normal; }
 #workskin .fb .fb-comment .bottom { margin: 0.25em 0 0 0; color: #65676b; font-size: 0.82em; font-weight: bold; }
 #workskin .fb .fb-comment .bottom span { margin-right: 1em; }
-#workskin .fb .fb-comment .bottom .reacts { float: right; margin-right: 0; font-weight: normal; }
+#workskin .fb .fb-comment .main { position: relative; }
+#workskin .fb .fb-comment .main > .reacts { position: absolute; right: 0; bottom: -1.55em; color: #65676b; font-size: 0.82em; }
 #workskin .fb .fb-comment .fb-comment { margin-top: 0.7em; padding-left: 33px; font-size: 0.95em; }
 #workskin .fb .fb-comment .fb-comment .avatar { width: 26px; height: 26px; font-size: 0.6em; }
 #workskin .fb .fb-comment .fb-comment::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; border-left: 2px solid #ced0d4; }
@@ -11405,7 +11407,7 @@
 #workskin .fbc17 .counts > span { display: inline; }
 #workskin .fbc13 .counts > span:not(.hide),
 #workskin .fbc17 .counts > span:not(.hide) { margin-right: 0.6em; }
-#workskin .fbc17 .counts > .fb-names,
+#workskin .fbc17 .counts > .fb-names + .fb-total,
 #workskin .fbc17 .counts .fb-word { display: none; }
 /* the buttons share the width and show their words, not their numbers */
 #workskin .fbc13 .stats,
@@ -11482,6 +11484,20 @@
 #workskin .fbc17 .tog[open]:not(.liked),
 #workskin .fbc17 .nav .on { color: #4267b2; }
 #workskin .fbc17 .fb-comment .main { background: #f2f3f5; }
+/* a comment's reactions sit in a little white pill on the bubble's corner */
+#workskin .fbc17 .fb-comment .main > .reacts { right: auto; bottom: 0.2em; left: 100%; margin-left: -0.5em; padding: 0.05em 0.4em; border-radius: 1em; background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); color: #90949c; font-size: 0.75em; white-space: nowrap; }
+/* the bar is a search box between the camera and Messenger, with the tabs as a row of icons under it.
+   The bar and tabs stay put while the posts scroll under them. */
+#workskin .mob.fb-feed.fbc17 { position: relative; }
+#workskin .fbc17 .header { position: absolute; top: 0; right: 0; left: 0; z-index: 2; height: 48px; padding-top: 0; padding-bottom: 0; }
+#workskin .fbc17 .header .logo { display: flex; flex: 1; align-items: center; justify-content: center; margin: 0 0.9em; padding: 0.25em 0; border-bottom: 1px solid rgba(255, 255, 255, 0.45); color: rgba(255, 255, 255, 0.85); font-size: 1em; font-weight: normal; letter-spacing: 0; }
+#workskin .fbc17 .header .logo .ic { width: 1.1em; height: 1.1em; margin: 0 0.4em 0 0; }
+#workskin .fbc17 .header > .ic { margin: 0; }
+#workskin .fbc17 .nav { position: absolute; top: 48px; right: 0; left: 0; z-index: 2; border-top: 0; border-bottom: 1px solid #dddfe2; }
+#workskin .fbc17 .nav > span { padding: 8px 0; font-size: 0; }
+#workskin .fbc17 .nav .ic { width: 24px; height: 24px; margin: 0 auto; opacity: 0.55; }
+#workskin .fbc17 .nav .on .ic { opacity: 1; }
+#workskin .fbc17 .app-screen { padding-top: 89px; }
 
 /* ---------- Classic Facebook: white icons on the blue bars ---------- */
 #workskin .fbc13 .header .ic.ic-ig-lines,
@@ -11492,11 +11508,13 @@
 #workskin .fbc17 .header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
 #workskin .fbc13 .header .ic.ic-x-chat-outline,
 #workskin .fbc17 .header .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-white.png); }
+#workskin .fbc17 .header .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/11/15/send-white.png); }
 #workskin .fbc13 .fb-composer .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-black.png); }
 
 /* ---------- Classic Facebook: icons still to come ----------
    These have their class names but no picture yet, so they show as a gap:
    ic-fb-status, ic-fb-checkin (Status and Check In), ic-fb-friend-list (fbc13 bar),
-   ic-fb-feed, ic-fb-requests, ic-fb-messages, ic-fb-globe (fbc13 tabs). */
+   ic-fb-feed, ic-fb-requests, ic-fb-messages, ic-fb-globe (fbc13 tabs),
+   ic-fb-messenger (fbc17 bar), ic-fb-feed, ic-fb-video, ic-fb-shop (fbc17 tabs). */
 
 /* <<<<<<<<<< MODULE: Classic Facebook (end) <<<<<<<<<< */

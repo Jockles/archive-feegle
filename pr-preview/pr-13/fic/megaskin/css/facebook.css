@@ -74,7 +74,7 @@
 #workskin .fb .tog[open] .on { display: inline; }
 
 /* ---------- Facebook: Comments ---------- */
-/* each comment: picture, a main line (name and words), and a bottom line (time, Like, Reply, reactions on the right).
+/* each comment: picture, a main line (name, words, and any reactions last: <span class="reacts">&#10084;&#65039; 2</span>), and a bottom line (time, Like, Reply).
    A reply goes inside the comment it answers, and every level in gets a little smaller */
 #workskin .fb .fb-comments { clear: both; padding: 0.2em 0.8em 0.6em 0.8em; border-top: 1px solid #ced0d4; }
 #workskin .fb .fb-sort { margin: 0.5em 0; font-weight: bold; font-size: 0.9em; }
@@ -86,7 +86,8 @@
 #workskin .fb .fb-badge { margin-left: 0.3em; color: #65676b; font-size: 0.85em; font-weight: normal; }
 #workskin .fb .fb-comment .bottom { margin: 0.25em 0 0 0; color: #65676b; font-size: 0.82em; font-weight: bold; }
 #workskin .fb .fb-comment .bottom span { margin-right: 1em; }
-#workskin .fb .fb-comment .bottom .reacts { float: right; margin-right: 0; font-weight: normal; }
+#workskin .fb .fb-comment .main { position: relative; }
+#workskin .fb .fb-comment .main > .reacts { position: absolute; right: 0; bottom: -1.55em; color: #65676b; font-size: 0.82em; }
 #workskin .fb .fb-comment .fb-comment { margin-top: 0.7em; padding-left: 33px; font-size: 0.95em; }
 #workskin .fb .fb-comment .fb-comment .avatar { width: 26px; height: 26px; font-size: 0.6em; }
 #workskin .fb .fb-comment .fb-comment::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; border-left: 2px solid #ced0d4; }
