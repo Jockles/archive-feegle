@@ -40,7 +40,7 @@
 #workskin .fb .stat.liked:not([open]) .ic,
 #workskin .fb .tog[open]:not(.liked) .ic { opacity: 1; }
 #workskin .fb .tog { display: block; }
-#workskin .fb .tog summary { display: flex; align-items: center; list-style: none; cursor: pointer; }
+#workskin .fb .tog summary { display: flex; align-items: center; list-style: none; cursor: pointer; color: inherit; }
 #workskin .fb .tog summary::-webkit-details-marker { display: none; }
 #workskin .fb .tog summary::marker { content: ""; }
 #workskin .fb .tog .on,
