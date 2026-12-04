@@ -53,7 +53,7 @@
     <p class="time out">9:45PM</p>
   </div>
   <p class="footer">
-    <span class="msgbar">Say something...</span>
+    <span class="msgbar typed">by the bar. green shirt</span><span class="send">Send</span>
     <span class="btns"><span class="ic ic-camera">&#128247;</span><span class="ic ic-gr-album">&#128444;</span><span class="ic ic-gr-arrow">&#10148;</span></span>
   </p>
 </div>
@@ -104,7 +104,7 @@
     &lt;p class="time out"&gt;9:45PM&lt;/p&gt;
   &lt;/div&gt;
   &lt;p class="footer"&gt;
-    &lt;span class="msgbar"&gt;Say something...&lt;/span&gt;
+    &lt;span class="msgbar typed"&gt;by the bar. green shirt&lt;/span&gt;&lt;span class="send"&gt;Send&lt;/span&gt;
     &lt;span class="btns"&gt;&lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="ic ic-gr-album"&gt;&amp;#128444;&lt;/span&gt;&lt;span class="ic ic-gr-arrow"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
@@ -398,12 +398,21 @@
 <details>
 <summary>Options: a message being typed</summary>
 
-<p>Type the words in the <code>msgbar</code>, and add a <code>send</code> span after it for the yellow Send:</p>
+<p>Add <code>typed</code> to the <code>msgbar</code>, which turns the words white, type the words in place of "Say something...", and add a <code>send</code> span after it for the yellow Send:</p>
+
+<div class="mob gr">
+  <p class="footer">
+    <span class="msgbar typed">on my way</span><span class="send">Send</span>
+    <span class="btns"><span class="ic ic-camera">&#128247;</span><span class="ic ic-gr-album">&#128444;</span><span class="ic ic-gr-arrow">&#10148;</span></span>
+  </p>
+</div>
 
 <pre><code>&lt;p class="footer"&gt;
-  &lt;span class="msgbar"&gt;on my way&lt;/span&gt;&lt;span class="send"&gt;Send&lt;/span&gt;
+  &lt;span class="msgbar typed"&gt;on my way&lt;/span&gt;&lt;span class="send"&gt;Send&lt;/span&gt;
   &lt;span class="btns"&gt;&lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="ic ic-gr-album"&gt;&amp;#128444;&lt;/span&gt;&lt;span class="ic ic-gr-arrow"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
+
+<p>The chat at the top of the chapter has one.</p>
 
 </details>
 

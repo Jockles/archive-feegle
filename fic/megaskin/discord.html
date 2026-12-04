@@ -823,8 +823,9 @@
   </div>
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
-    <span class="msgbar">Message @irozanov</span>
-    <span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span><span class="ic ic-voice">&#127908;</span></span>
+    <span class="msgbar typed">you're a legend<span class="cursor">|</span></span>
+    <span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span></span>
+    <span class="send ic ic-send">&#10148;</span>
   </p>
 </div>
 
@@ -960,8 +961,9 @@
   &lt;/div&gt;
   &lt;p class="footer"&gt;
     &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;span class="msgbar"&gt;Message @irozanov&lt;/span&gt;
-    &lt;span class="btns"&gt;&lt;span class="ic ic-gift"&gt;&amp;#127873;&lt;/span&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="ic ic-voice"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="msgbar typed"&gt;you're a legend&lt;span class="cursor"&gt;|&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-gift"&gt;&amp;#127873;&lt;/span&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
@@ -1567,6 +1569,31 @@
   &lt;span class="msgbar"&gt;Message @irozanov&lt;/span&gt;
   &lt;span class="btns"&gt;&lt;span class="ic ic-gift"&gt;&amp;#127873;&lt;/span&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="ic ic-voice"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: a half-written message</summary>
+
+<p>For a message that's halfway written, add <code>typed</code> to the <code>msgbar</code>, write the words in place of "Message @irozanov", and add the flashing cursor from the core if you like. Once there are words, Discord swaps the voice button for a round purple send button, so leave out the voice button and add a <code>send</code> span at the end of the footer:</p>
+
+<div class="mob dc">
+  <p class="footer">
+    <span class="plus">+</span><span class="hide"> </span>
+    <span class="msgbar typed">you're a legend<span class="cursor">|</span></span>
+    <span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span></span>
+    <span class="send ic ic-send">&#10148;</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  &lt;span class="msgbar typed"&gt;you're a legend&lt;span class="cursor"&gt;|&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-gift"&gt;&amp;#127873;&lt;/span&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>The <code>btns</code> span is optional here too. A channel's box gets the send button the same way.</p>
 
 </details>
 
