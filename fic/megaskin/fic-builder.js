@@ -5786,6 +5786,9 @@
     if (sm) { var dash = cn.pop(); if (!is(dash, "span.hide")) no(); b.sub = sm.textContent; }
     var tn = Array.prototype.slice.call(hk[2].childNodes).filter(function (n) { return n !== sm && !(n.nodeType === 1 && is(n, "span.hide")); });
     b.title = tn.length === 1 && tn[0].nodeType === 1 && is(tn[0], "span.name") ? "" : tn.map(function (n) { return n.textContent; }).join("");
+    // a hidden name is a profile only if the header or a who line shows that profile; otherwise it's typed
+    var known = b.title ? [] : [personIn(hk[2])];
+    var who = function (name) { return known.filter(function (c) { return nameOf(c) === name; })[0] || personByName(name, false); };
     var body = ks[k++]; if (!is(body, "div.mob-body")) no();
     b.bar = "none";
     if (is(ks[k], "p.footer")) {
@@ -5795,12 +5798,13 @@
     if (ks[k]) no();
     kids(body).forEach(function (n) {
       if (is(n, "p.mob-sys")) { b.msgs.push(newMsg("sys", textBack(inl(n)))); return; }
-      if (is(n, "p.who")) { b.group = true; personIn(n); return; }
+      if (is(n, "p.who")) { b.group = true; known.push(personIn(n)); return; }
       if (!is(n, "div.msg")) no();
       var mk = kids(n), out = n.classList.contains("out"); if (!out && !n.classList.contains("in")) no();
       if (!is(mk[0], "p")) no();
       var ns = inl(mk[0]), name = labelOf(ns); if (!name) no();
-      var from = out ? owner(b, name) : personByName(name, true);
+      if (out && !char(b.pov)) b.pov = who(name).id;
+      var from = out ? char(b.pov) : who(name);
       var m = newMsg(from.id, fbTextBack(ns));
       if (mk[1]) { if (!is(mk[1], "span.reacts") || mk[2]) no(); var rc = mk[1].cloneNode(true); rc.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); m.waReacts = rc.textContent; }
       b.msgs.push(m);
