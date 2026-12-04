@@ -340,6 +340,16 @@ window.FB_EXAMPLES = [
     ]
   },
   {
+    label: "Instagram: a post with comments",
+    cast: [{ name: "Rose", profile: "rose" }, { name: "Ilya", profile: "ilya" }],
+    chat: { type: "igone", pov: "Ilya" },
+    msgs: [
+      ["Rose", "made enough for the whole committee. nobody came. <<#galaprep>>", { time: "20 minutes ago", under: "Ottawa, Ontario", capName: "RoseLandry",
+        photos: [{ desc: "A photo of a very large lasagne, with one corner already missing" }], likes: "312", likeClick: false, likesLine: "count", noSave: true,
+        cmCount: "2", comments: "ilya.r: I am coming now" }]
+    ]
+  },
+  {
     label: "Classic Instagram: a 2012-16 feed",
     cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife", handle: "hollanderswife" }] }, { name: "Shane", profile: "shane" }],
     chat: { type: "igfeed", era: "igc12", pov: "Ilya", top: "new", myStory: false, igNav: true },
