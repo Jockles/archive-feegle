@@ -63,7 +63,7 @@
     <div>
     <p>Fill in the boxes and the chats on the right update as you type, using the default megaskin. When you're happy, copy the CSS at the bottom and paste it into the PROFILES section of your work skin, next to the other profiles. Nothing you type leaves your browser.</p>
     <p>Building chats too? The <a href="fic-builder.html">Fic Builder</a> has this built in.</p>
-    <p>To edit a profile you've already made, paste its CSS into the Your CSS box at the bottom (one profile at a time). The boxes fill in from it, and you can carry on from there.</p>
+    <p>To edit a profile you've already made, paste its CSS into the Your CSS box at the bottom. The boxes fill in from it, and you can carry on from there. You can paste your whole work skin too: pick which profile to load, and switch between them as you like. Your skin isn't changed.</p>
     <p>Only the first box is essential. Leave anything you don't need empty and it won't go in the CSS. Pictures need a direct link to the image file, usually ending in .jpg or .png, from somewhere like squidge.org or Tumblr.</p>
     </div>
     <aside class="tut-box">
@@ -145,11 +145,12 @@
       </p>
       <div class="pm-preview"><div id="workskin"></div></div>
 
-      <h3>Your CSS <span class="tut-help" tabindex="0"><span>This is the code for your profile. It's made for you as you fill in the boxes, so you don't need to type anything here. To edit a profile you made before, paste its CSS in here and the boxes fill in from it.</span></span></h3>
+      <h3>Your CSS <span class="tut-help" tabindex="0"><span>This is the code for your profile. It's made for you as you fill in the boxes, so you don't need to type anything here. To edit a profile you made before, paste its CSS (or your whole work skin) in here and the boxes fill in from it.</span></span></h3>
       <p><button type="button" id="copy">Copy the CSS</button> <span id="copied"></span></p>
-      <p class="hint">Or paste a profile here to edit it.</p>
+      <p class="hint">Or paste a profile, or your whole work skin, here to edit it.</p>
       <textarea id="css" aria-label="Your CSS"></textarea>
       <p class="hint" id="pasted" role="status"></p>
+      <p id="pick" style="display:none"><label for="pick-sel">Found <span id="pick-n"></span> profiles in what you pasted:</label> <select id="pick-sel"></select> <button type="button" id="pick-load">Load</button></p>
     </div>
   </div>
 </main>
@@ -380,10 +381,30 @@ Tutorial([
     preview(r);
   }
 
-  // paste a profile into the CSS box to edit it: the boxes are filled in from it
+  // paste a profile (or a whole skin) into the CSS box to edit it: the boxes are filled in from it
+  var pastedAll = "", found = [];
   function fill(text) {
-    var m = text.replace(/\/\*[\s\S]*?\*\//g, "").match(/\.pfp-([a-z][a-z0-9-]*)/);
-    if (!m) { $("pasted").textContent = "That doesn't look like a profile, so nothing was changed."; return; }
+    var re = /\.(?:pfp|mob\.wa\.pov)-([a-z][a-z0-9-]*)/g, m;
+    found = [];
+    var bare = text.replace(/\/\*[\s\S]*?\*\//g, "");
+    while ((m = re.exec(bare))) if (found.indexOf(m[1]) < 0) found.push(m[1]);
+    $("pick").style.display = "none";
+    if (!found.length) { $("pasted").textContent = "That doesn't look like a profile, so nothing was changed."; return; }
+    pastedAll = text;
+    if (found.length > 1) {
+      $("pick-n").textContent = found.length;
+      $("pick-sel").innerHTML = "";
+      found.forEach(function (n) {
+        var o = document.createElement("option");
+        o.value = n; o.textContent = MegaskinProfile.parse(text, n).name || n;
+        $("pick-sel").appendChild(o);
+      });
+      $("pick").style.display = "";
+    }
+    load(found[0]);
+  }
+  function load(slug) {
+    var text = pastedAll, m = [null, slug];
     var d = MegaskinProfile.parse(text, m[1]);
     function set(id, v) { $(id).value = v || ""; }
     set("name", d.name || m[1]); set("slug", m[1]); slugTouched = true;
@@ -409,7 +430,10 @@ Tutorial([
     });
     $("wallcolon").checked = !!d.wallcol; if (/^#[0-9a-f]{6}$/i.test(d.wallcol)) $("wallcol").value = d.wallcol;
     set("wallpic", d.wallpic);
-    $("pasted").textContent = "Loaded " + (d.name || m[1]) + "'s profile into the boxes.";
+    $("pasted").textContent = found.length > 1
+      ? "Loaded " + (d.name || m[1]) + " (" + (found.indexOf(slug) + 1) + " of " + found.length + "). Your skin isn't changed; copy this profile's CSS when you're done. Only the Profile Maker's own rules are read."
+      : "Loaded " + (d.name || m[1]) + "'s profile into the boxes.";
+    $("pick-sel").value = slug;
     update();
   }
   // a paste replaces the whole box, so it doesn't matter what was selected
@@ -420,6 +444,7 @@ Tutorial([
     fill(text);
   });
   $("css").addEventListener("change", function () { fill(this.value); });
+  $("pick-load").onclick = function () { load($("pick-sel").value); };
 
   $("slug").addEventListener("input", function () { slugTouched = true; });
   // the classic skins tick is remembered on this browser
