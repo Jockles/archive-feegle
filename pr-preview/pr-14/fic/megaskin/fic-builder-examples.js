@@ -628,6 +628,29 @@ window.FB_EXAMPLES = [
         fbLTitle: "Montreal sells out the Bell Centre for the home opener", fbLDesc: "Fans packed the stands on Saturday night.", fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "56", fbC: "4", fbS: "9" }]]
   },
   {
+    label: "Reddit: a thread",
+    cast: [{ name: "Ilya Rozanov", colour: "8" }, { name: "habs_til_i_die", colour: "2" }, { name: "puck_bunny_no_more", colour: "6" }, { name: "BostonGarlicBread", colour: "3" }, { name: "hockey-ModTeam", colour: "5", initials: "M" }],
+    chat: { type: "rdthread", pov: "Ilya Rozanov", rdSub: "hockey", rdSubCol: "4", rdHere: "2.1k people are here" },
+    msgs: [["habs_til_i_die", "Saw them at the caf\u00e9 on Saint-Laurent this morning. Same table. LAUGHING. Rozanov bought Hollander a muffin.\n\nSince when are they friends?? Not saying anything, just asking questions.", { time: "4h",
+      rdTitle: "Hollander and Rozanov were seen getting coffee together and I need answers", rdFlair: "Rumour", rdN: "892", rdClick: true, rdC: "214",
+      cms: [{ from: "puck_bunny_no_more", text: "They played juniors together, they've known each other forever. Rivals are allowed to get coffee", time: "3h", rdN: "412", rdClick: true,
+          replies: [{ from: "BostonGarlicBread", text: "Rozanov doesn't have friends. He has people he hasn't beaten yet", time: "3h", rdN: "288",
+            replies: [{ deleted: true, text: "Comment removed by moderator", time: "2h", noAward: true, rdN: "31",
+              replies: [{ from: "habs_til_i_die", rdTag: "op", text: "lol we all saw what you wrote before it got removed", time: "2h", rdN: "57", rdVoted: "upvoted" }] }] }] },
+        { from: "hockey-ModTeam", rdTag: "mod", text: "Friendly reminder that rule 4 is no guessing about players' private lives. Keep it to hockey, please.", time: "1h", noAward: true, rdN: "120" }] }]]
+  },
+  {
+    label: "Reddit: a subreddit",
+    cast: [{ name: "habs_til_i_die", colour: "2" }, { name: "rinkside_rachel", colour: "3" }, { name: "StatsGuy99", colour: "5" }],
+    chat: { type: "rdfeed", rdSub: "hockey", rdSubCol: "4", rdMembers: "2.1M", rdOnline: "4.8k", rdBtn: "joined", rdDesc: "News, highlights and arguments about hockey, from the NHL to your local rink.", rdSort: "Best" },
+    msgs: [["habs_til_i_die", "Saw them at the caf\u00e9 on Saint-Laurent this morning. Same table. LAUGHING. Rozanov bought Hollander a muffin.\n\nSince when are they friends?? Not saying anything, just asking questions.", { time: "4h",
+      rdTitle: "Hollander and Rozanov were seen getting coffee together and I need answers", rdFlair: "Rumour", rdN: "892", rdClick: true, rdC: "214" }],
+      ["rinkside_rachel", "", { time: "6h", rdTitle: "The Bell Centre last night. You could feel it when Hollander scored",
+        photos: [{ url: "https://images.squidge.org/images/2026/12/03/centrebell.jpg", alt: "The inside of the Bell Centre from high in the stands, the ice lit up and every seat full" }], rdN: "2.1k", rdVoted: "upvoted", rdC: "96" }],
+      ["StatsGuy99", "", { time: "9h", rdTitle: "Hollander is quietly having the best season of his career", fbLink: true, fbLImgDesc: "A chart of Shane Hollander's points, season by season", fbLUrl: "nhl.com",
+        fbLTitle: "Hollander on pace for his best season yet", rdN: "640", rdC: "133" }]]
+  },
+  {
     label: "Classic Facebook: a feed",
     cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }, { name: "Hayden Pike", colour: "4" }],
     chat: { type: "fbfeed", pov: "Ilya Rozanov", fbLook: "fbc13" },
