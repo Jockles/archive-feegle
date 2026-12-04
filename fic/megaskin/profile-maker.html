@@ -69,6 +69,8 @@
     </aside>
   </div>
 
+  <p class="pm-classic"><label><input type="checkbox" id="classic" checked> Include classic skins</label> <span class="tut-help" tabindex="0"><span>Shows the older looks in the preview too: Classic Twitter, Classic Instagram, Old Style Tumblr Posts and Classic Facebook. Untick it if you're only using the apps as they look now. The CSS is the same either way.</span></span></p>
+
   <div class="pm">
     <form class="pm-form" id="pm" autocomplete="off" onsubmit="return false">
       <fieldset>
@@ -267,6 +269,7 @@ Tutorial([
     var owner = "";
     var first = $("saved").querySelector(".sv-owner");
     if (first && slugify(first.value)) owner = slugify(first.value);
+    var cl = $("classic").checked;
     function blocks(c) {
       return {
         wa: '<div class="mob wa ' + t + '"><div class="mob-body"><div class="row">' +
@@ -288,26 +291,26 @@ Tutorial([
           // Instagram DMs
           '<div class="mob igdm ' + t + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="hide"> </span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
           '<span class="chat-name"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>Active now</span></p>' +
-          '<div class="mob-body"><p class="msg in">and in Instagram DMs</p></div></div>' +
+          '<div class="mob-body"><p class="msg in">and in Instagram DMs</p></div></div>' + (!cl ? '' :
           // Classic Instagram: 2012-16 has no dark mode, 2016-20 does
           [['igc12', '2012', ''], ['igc16', '2016', t]].map(function (l) {
             return '<div class="mob ig ' + l[0] + ' post' + (l[2] ? ' ' + l[2] : '') + '"><p class="top"><span class="menu ic ic-ig-lines">&#8801;</span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
               '<span class="who"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>and on ' + l[1] + ' Instagram</span></p></div>';
-          }).join(''),
+          }).join('')),
         tb: '<div class="mob tb post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
           '<span class="who"><b><span class="handle ' + c + '"></span></b><span class="detail">18m ago</span></span></p>' +
-          '<div class="text"><p>and on Tumblr</p></div></div>' +
+          '<div class="text"><p>and on Tumblr</p></div></div>' + (!cl ? '' :
           // an Old Style Tumblr Post
           '<div class="mob tb post old side ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>' +
           '<span class="who"><b><span class="handle ' + c + '"></span></b></span></p>' +
-          '<div class="text"><p>and on old style Tumblr</p></div></div>',
+          '<div class="text"><p>and on old style Tumblr</p></div></div>'),
         gm: '<div class="mob gm ' + t + '"><div class="gm-msg"><table><tbody><tr>' +
           '<td rowspan="2" class="gm-pfp-cell"><span class="gm-pfp"><span class="pfp ' + c + '"></span></span></td>' +
           '<td class="gm-from"><span class="name ' + c + '"></span> <span class="gm-address">&lt;<span class="email ' + c + '"></span>&gt;</span></td>' +
           '<td class="gm-date">9:15 AM</td></tr><tr><td class="gm-to">to me &#9662;</td><td class="gm-btns">&#8617; &#8943;</td></tr></tbody></table>' +
           '<div class="gm-body"><p>and this is me in Gmail</p></div></div></div>',
         // Facebook now and Messenger, then the Classic Facebook looks (light only)
-        fb: [['', 'Facebook'], ['fbc13', 'Facebook 2013-16'], ['fbc17', 'Facebook 2017-19']].map(function (l, i) {
+        fb: [['', 'Facebook'], ['fbc13', 'Facebook 2013-16'], ['fbc17', 'Facebook 2017-19']].slice(0, cl ? 3 : 1).map(function (l, i) {
           return '<div class="mob fb post' + (l[0] ? ' ' + l[0] : ' ' + t) + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
             '<span class="who"><span class="name ' + c + '"></span></span><span class="hide"> - </span><span class="detail">2h &#183; &#127760;</span><span class="menu">&#8943;</span></p>' +
             '<div class="text"><p>and on ' + l[1] + '</p></div></div>' + (i ? '' :
@@ -330,7 +333,7 @@ Tutorial([
       };
     }
     var b = blocks(p);
-    var html = b.imsg + b.wa + b.gr + b.tw + b.twc + b.ig + b.tb + b.gm + b.dc + b.fb + b.rd +
+    var html = b.imsg + b.wa + b.gr + b.tw + (cl ? b.twc : '') + b.ig + b.tb + b.gm + b.dc + b.fb + b.rd +
       accounts().map(function (x) {
         return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + blocks(p + " " + x.acc)[x.app.key];
       }).join("") +
@@ -394,6 +397,9 @@ Tutorial([
   $("css").addEventListener("change", function () { fill(this.value); });
 
   $("slug").addEventListener("input", function () { slugTouched = true; });
+  // the classic skins tick is remembered on this browser
+  try { if (localStorage.getItem("pm-classic") === "0") $("classic").checked = false; } catch (e) {}
+  $("classic").addEventListener("change", function () { try { localStorage.setItem("pm-classic", this.checked ? "1" : "0"); } catch (e) {} });
   // the CSS box only changes the boxes when something is pasted in, or when you click away after typing
   function changed(e) { if (e.target.id !== "css") update(); }
   document.addEventListener("input", changed);
