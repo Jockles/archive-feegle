@@ -1490,13 +1490,17 @@
     var L = [], detail = [t(m.time), m.aud === undefined ? "🌐" : m.aud].filter(Boolean).join(" · ");
     L.push('<p class="top">' + circle("avatar", c, null) + '<span class="who">' + fbName(c) + '</span><span class="hide"> - </span>' + (detail ? '<span class="detail">' + symbols(esc(detail)) + "</span>" : "") + '<span class="menu">&#8943;</span></p>');
     var paras = t(m.text) ? t(m.text).split(/\n\s*\n/).map(function (p) { return "<p>" + fbText(t(p)).replace(/\s*\n\s*/g, "<br>") + "</p>"; }) : [];
-    if (paras.length) L = L.concat(['<div class="text">'], paras, ["</div>"]);
-    (m.photos || []).slice(0, 1).forEach(function (ph) {
+    // a coloured background: the words go big on the colour, in place of the text and the photo
+    if (m.fbBg) L.push('<p class="fb-bg ' + m.fbBg + '">' + fbText(t(m.text)).replace(/\s*\n\s*/g, "<br>") + "</p>");
+    if (paras.length && !m.fbBg) L = L.concat(['<div class="text">'], paras, ["</div>"]);
+    if (!m.fbBg) (m.photos || []).slice(0, 1).forEach(function (ph) {
       var u = picUrl(ph.url);
       L.push('<p class="photo">' + (u ? '<img src="' + esc(u) + '" alt="' + esc(t(ph.alt)) + '">' : '<span class="img-desc">[' + esc(t(ph.desc) || "A photo") + "]</span>") + "</p>");
     });
     var counts = fbCounts(m); if (counts) L.push(counts);
-    L.push('<div class="stats">', fbLike(m), fbStat("comments", "💬", "comment", "Comment", m.fbC), fbStat("shares", "↪", "forward", "Share", m.fbS), "</div>");
+    L.push('<div class="stats">', fbLike(m), fbStat("comments", "💬", "comment", "Comment", m.fbC));
+    if (!m.noShare) L.push(fbStat("shares", "↪", "forward", "Share", m.fbS)); // some posts can't be shared
+    L.push("</div>");
     var cms = [];
     (m.cms || []).forEach(function (cm) { cms = cms.concat(fbCommentHTML(cm)); });
     if (m.sortOn || cms.length) L = L.concat(['<div class="fb-comments">'], m.sortOn ? ['<p class="fb-sort">' + esc(t(m.sortText) || "Most relevant") + " &#8964;</p>"] : [], cms, ["</div>"]);
@@ -1509,6 +1513,9 @@
   var FB_LOOKS = [["", "Facebook now"], ["fbc19", "Facebook (2019 to 2025)"], ["fbc17", "Facebook (2017 to 2019)"], ["fbc13", "Facebook (2013 to 2016)"], ["fbc12", "Facebook (2012 to 2013)"]];
   function fbDarkOk(b) { return !b.fbLook || b.fbLook === "fbc19"; }
   function fbLookCls(b) { return (b.fbLook ? " " + b.fbLook : "") + (fbDarkOk(b) ? themeCls(b) : ""); }
+  // the coloured backgrounds a post can have; own is the writer's colours, from the skin's marked rule
+  var FB_BGS = [["", "None"], ["red", "Red"], ["purple", "Purple"], ["blue", "Blue"], ["black", "Black"], ["yellow", "Yellow"], ["pink", "Pink"],
+    ["purple-pink", "Purple to pink"], ["orange-red", "Orange to red"], ["blue-teal", "Blue to teal"], ["own", "My own colours"]];
   var FB_TABS = [["home", 8962, "Home"], ["ig-follow", 128101, "Friends"], ["video", 127909, "Video"], ["tw-bell", 128276, "Notifications"], ["me", 128100, "Profile"]];
   function fbHTML(b) {
     var posts = b.msgs.map(function (m) { return fbPostHTML(b, m).join("\n"); }).filter(Boolean);
@@ -1547,9 +1554,10 @@
     h.push('<div class="fb-grid"><div>' + field(P + ".from", "Who's posting", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
       field(P + ".time", "When", { ph: "2h" }) + "</div><div>" + field(P + ".aud", "Who can see it", { type: "select", options: FB_AUD }) + "</div></div>");
     h.push(field(P + ".text", "The words", { type: "area", rows: 3, ph: "Night shoots all week. Someone please send snacks to set @Shane" }) + fmtButtons());
-    h.push(pictureRows(P, bi, mi, m, 1));
+    h.push(field(P + ".fbBg", "Coloured background", { type: "select", re: true, options: FB_BGS }));
+    if (!m.fbBg) h.push(pictureRows(P, bi, mi, m, 1));
     h.push('<div class="fb-grid"><div>' + field(P + ".fbReacts", "Reaction emoji", { ph: "👍❤️😆" }) + "</div><div>" + field(P + ".fbN", "Reactions", { ph: "214" }) + "</div><div>" +
-      field(P + ".fbC", "Comments", { ph: "38" }) + "</div><div>" + field(P + ".fbS", "Shares", { ph: "12" }) + "</div><div>" + field(P + ".liked", "Liked", { type: "check", re: true }) + "</div></div>");
+      field(P + ".fbC", "Comments", { ph: "38" }) + "</div><div>" + field(P + ".fbS", "Shares", { ph: "12" }) + "</div><div>" + field(P + ".liked", "Liked", { type: "check", re: true }) + "</div><div>" + field(P + ".noShare", "No Share button", { type: "check" }) + "</div></div>");
     if (t(m.fbN)) h.push(field(P + ".fbOn", "Reactions after a click on Like", { ph: fbLikeOn(Object.assign({}, m, { fbOn: "" })) }));
     h.push('<h4 class="fb-h">Comments</h4>' + field(P + ".sortOn", "Sort line above them", { type: "check", re: true }) + (m.sortOn ? field(P + ".sortText", "", { ph: "Most relevant", wrap: true }) : ""));
     if (m.cms.length) h.push(fbCommentRows(bi, mi, m.cms, P + ".cms", []));
@@ -2202,6 +2210,8 @@
     "blocks.N.fbLook:fb": "Which Facebook to copy: the app now, or one of the older looks (Classic Facebook), from the glossy blue of 2012 to the 2019 look. The posts, comments and replies are made the same way in every look. Only now and 2019 to 2025 have a dark mode. The older looks need the Classic Facebook CSS.",
     "blocks.N.msgs.N.text:fb": "The post's words. Leave an empty line between paragraphs. @ and the name of anyone in the cast, like @Shane Hollander, goes bold and blue, like a tag. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.msgs.N.fbReacts:fb": "The reaction emoji beside the numbers, like 👍❤️😆. Facebook shows up to three.",
+    "blocks.N.msgs.N.fbBg:fb": "Puts the post's words big and bold on a colour, like Facebook's coloured posts. It takes the place of the words and the photo. 'My own colours' uses the colours you set in the skin's CSS, in the rule marked CHANGE THE BACKGROUND HERE.",
+    "blocks.N.msgs.N.noShare:fb": "Leaves the Share button out, for a post that can't be shared, like one only friends can see.",
     "blocks.N.msgs.N.fbN:fb": "How many reactions. It shows on the Like button. Leave it empty for none.",
     "blocks.N.msgs.N.liked:fb": "Starts the Like button blue, as if the phone owner has liked it. Readers can click Like to turn it on or off.",
     "blocks.N.msgs.N.fbOn:fb": "The number Like shows once a reader clicks it. Leave it empty and it's one more than the reactions, or one less if the post starts liked. Type it for numbers like 1.2K.",
@@ -5755,6 +5765,12 @@
       if (a.indexOf(d[d.length - 1]) > 0 || d[d.length - 1] === "🌐") m.aud = d.pop();
       m.time = d.join(" · ");
     } else if (tk.length !== 4) no();
+    if (is(ks[0], "p.fb-bg")) {
+      var bgp = ks.shift(), bc = bgp.className.split(/\s+/);
+      if (bc.length !== 2 || !FB_BGS.some(function (x) { return x[0] && x[0] === bc[1]; })) no();
+      m.fbBg = bc[1]; m.text = fbTextBack(inl(bgp));
+      if (is(ks[0], "div.text") || is(ks[0], "p.photo")) no();
+    }
     if (is(ks[0], "div.text")) m.text = kids(ks.shift()).map(function (p) { return is(p, "p") && !p.attributes.length ? fbTextBack(inl(p)) : no(); }).join("\n\n");
     if (is(ks[0], "p.photo")) {
       var ph = kids(ks.shift())[0] || no();
@@ -5775,7 +5791,8 @@
       });
     }
     if (!is(ks[0], "div.stats")) no();
-    var st = kids(ks.shift()); if (st.length !== 3) no();
+    var st = kids(ks.shift()); if (st.length !== 3 && st.length !== 2) no();
+    if (st.length === 2) m.noShare = true;
     m.liked = st[0].classList.contains("liked");
     // Like: a details box (or an older plain line)
     if (is(st[0], "details.stat.likes")) {
@@ -5783,7 +5800,7 @@
       if (off) { if (!t(m.fbN)) m.fbN = off.textContent.trim(); if (on && on.textContent.trim() !== fbLikeOn(m)) m.fbOn = on.textContent.trim(); }
     } else if (is(st[0], "p.stat.likes")) { var lc = st[0].querySelector(".count"); if (lc && !t(m.fbN)) m.fbN = lc.textContent.trim(); }
     else no();
-    [["fbC", "comments"], ["fbS", "shares"]].forEach(function (x, k) {
+    [["fbC", "comments"], ["fbS", "shares"]].slice(0, st.length - 1).forEach(function (x, k) {
       if (!is(st[k + 1], "p.stat." + x[1])) no();
       var cnt = st[k + 1].querySelector(".count"); if (cnt && !t(m[x[0]])) m[x[0]] = cnt.textContent.trim();
     });
