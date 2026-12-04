@@ -612,7 +612,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Facebook: a feed",
-    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }],
+    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }, { name: "Hayden Pike", colour: "4" }],
     chat: { type: "fbfeed", pov: "Ilya Rozanov" },
     msgs: [["Rose Landry", "we wrapped!!!", { time: "20m", aud: "\ud83c\udf10", fbBg: "purple-pink", fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "24", fbC: "3", noShare: true }],
       ["Yuna Hollander", "Best seats in the house for Shane's game tonight \u2764\ufe0f", { time: "1h", aud: "\ud83c\udf10",
@@ -623,11 +623,13 @@ window.FB_EXAMPLES = [
       ["Shane Hollander", "Rink at 7. Bring skates, not excuses.", { time: "3h", aud: "\ud83c\udf10", vidMode: "still",
         photos: [{ url: HOCKEYBLUR, alt: "Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus" }], fbReacts: "\ud83d\udc4d", fbN: "9", fbC: "1", liked: true }],
       ["Ilya Rozanov", "Someone has eaten the good mustard. I know who. He knows I know", { time: "5h", aud: "\ud83d\udc65", fbCarousel: true,
-        photos: [{ desc: "An empty mustard jar, licked clean", title: "Exhibit A" }, { desc: "Shane on the sofa, looking far too innocent", title: "The suspect" }, { desc: "A yellow smear on the fridge door", title: "The evidence" }], fbReacts: "\ud83d\ude06\ud83d\ude2e\ud83d\ude21", fbN: "41", fbC: "7" }]]
+        photos: [{ desc: "An empty mustard jar, licked clean", title: "Exhibit A" }, { desc: "Shane on the sofa, looking far too innocent", title: "The suspect" }, { desc: "A yellow smear on the fridge door", title: "The evidence" }], fbReacts: "\ud83d\ude06\ud83d\ude2e\ud83d\ude21", fbN: "41", fbC: "7" }],
+      ["Hayden Pike", "Sold out AGAIN. This city <<nhl.com/news/montreal>>", { time: "6h", aud: "\ud83c\udf10", fbLink: true, fbLImgDesc: "The Montreal bench on their feet after a goal", fbLUrl: "nhl.com",
+        fbLTitle: "Montreal sells out the Bell Centre for the home opener", fbLDesc: "Fans packed the stands on Saturday night.", fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "56", fbC: "4", fbS: "9" }]]
   },
   {
     label: "Classic Facebook: a feed",
-    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }],
+    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }, { name: "Hayden Pike", colour: "4" }],
     chat: { type: "fbfeed", pov: "Ilya Rozanov", fbLook: "fbc13" },
     msgs: [["Rose Landry", "we wrapped!!!", { time: "20m", aud: "\ud83c\udf10", fbBg: "purple-pink", fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "24", fbC: "3", noShare: true }],
       ["Yuna Hollander", "Best seats in the house for Shane's game tonight \u2764\ufe0f", { time: "1h", aud: "\ud83c\udf10",
@@ -638,7 +640,9 @@ window.FB_EXAMPLES = [
       ["Shane Hollander", "Rink at 7. Bring skates, not excuses.", { time: "3h", aud: "\ud83c\udf10", vidMode: "still",
         photos: [{ url: HOCKEYBLUR, alt: "Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus" }], fbReacts: "\ud83d\udc4d", fbN: "9", fbC: "1", liked: true }],
       ["Ilya Rozanov", "Someone has eaten the good mustard. I know who. He knows I know", { time: "5h", aud: "\ud83d\udc65", fbCarousel: true,
-        photos: [{ desc: "An empty mustard jar, licked clean", title: "Exhibit A" }, { desc: "Shane on the sofa, looking far too innocent", title: "The suspect" }, { desc: "A yellow smear on the fridge door", title: "The evidence" }], fbReacts: "\ud83d\ude06\ud83d\ude2e\ud83d\ude21", fbN: "41", fbC: "7" }]]
+        photos: [{ desc: "An empty mustard jar, licked clean", title: "Exhibit A" }, { desc: "Shane on the sofa, looking far too innocent", title: "The suspect" }, { desc: "A yellow smear on the fridge door", title: "The evidence" }], fbReacts: "\ud83d\ude06\ud83d\ude2e\ud83d\ude21", fbN: "41", fbC: "7" }],
+      ["Hayden Pike", "Sold out AGAIN. This city <<nhl.com/news/montreal>>", { time: "6h", aud: "\ud83c\udf10", fbLink: true, fbLImgDesc: "The Montreal bench on their feet after a goal", fbLUrl: "nhl.com",
+        fbLTitle: "Montreal sells out the Bell Centre for the home opener", fbLDesc: "Fans packed the stands on Saturday night.", fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "56", fbC: "4", fbS: "9" }]]
   },
   {
     label: "Classic Facebook: a post",
