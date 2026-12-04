@@ -106,6 +106,7 @@
     // Discord: the kind of channel (# or a locked #, or @ for a DM), its description, and who's typing at the bottom
     if (type === "dc" || type === "dcdm") { b.chan = type === "dc" ? "hashtag" : "dm"; b.sub = ""; b.typers = []; }
     if (type === "mail") { newMail(b); b.mails = [newMailItem()]; }
+    if (type === "fbone" || type === "fbfeed") b.fbLook = "";
     return b;
   }
   // load one of the tutorial's example chats (from fic-builder-examples.js)
@@ -1482,16 +1483,20 @@
     if (m.sortOn || cms.length) L = L.concat(['<div class="fb-comments">'], m.sortOn ? ['<p class="fb-sort">' + esc(t(m.sortText) || "Most relevant") + " &#8964;</p>"] : [], cms, ["</div>"]);
     if (m.msgbar) L.push('<p class="footer"><span class="msgbar">' + symbols(esc(t(m.msgbarText) || "Write a comment…")) + "</span></p>");
     // a post in the feed takes its theme from the feed
-    return ['<div class="mob fb post' + (b.type === "fbfeed" ? "" : themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "")) + '">'].concat(L, ["</div>"]);
+    return ['<div class="mob fb post' + (b.type === "fbfeed" ? "" : fbLookCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "")) + '">'].concat(L, ["</div>"]);
   }
   // the feed: the top bar, "What's on your mind?" with the phone owner's picture, the posts, and the tabs along the bottom
+  // Classic Facebook: the look goes on the post or feed, and only now and 2019-25 have a dark mode
+  var FB_LOOKS = [["", "Facebook now"], ["fbc19", "Facebook (2019 to 2025)"], ["fbc17", "Facebook (2017 to 2019)"], ["fbc13", "Facebook (2013 to 2016)"], ["fbc12", "Facebook (2012 to 2013)"]];
+  function fbDarkOk(b) { return !b.fbLook || b.fbLook === "fbc19"; }
+  function fbLookCls(b) { return (b.fbLook ? " " + b.fbLook : "") + (fbDarkOk(b) ? themeCls(b) : ""); }
   var FB_TABS = [["home", 8962, "Home"], ["ig-follow", 128101, "Friends"], ["video", 127909, "Video"], ["tw-bell", 128276, "Notifications"], ["me", 128100, "Profile"]];
   function fbHTML(b) {
     var posts = b.msgs.map(function (m) { return fbPostHTML(b, m).join("\n"); }).filter(Boolean);
     if (b.type !== "fbfeed") return posts.join("\n\n");
     var me = char(b.pov) || S.cast[0];
-    var L = ['<div class="mob fb-feed app' + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '<div class="app-screen">',
-      '<p class="header"><span class="ic ic-ig-lines">&#8801;</span><span class="logo">facebook</span><span class="ic ic-add">+</span><span class="ic ic-search">&#128269;</span><span class="ic ic-x-chat-outline">&#128172;</span></p>',
+    var L = ['<div class="mob fb-feed app' + fbLookCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '<div class="app-screen">',
+      '<p class="header"><span class="ic ic-ig-lines">&#8801;</span><span class="logo">' + (b.fbLook === "fbc12" || b.fbLook === "fbc13" ? "News Feed" : "facebook") + '</span><span class="ic ic-add">+</span><span class="ic ic-search">&#128269;</span><span class="ic ic-x-chat-outline">&#128172;</span></p>',
       '<p class="fb-composer">' + (me ? circle("avatar", me, null) : "") + '<span class="msgbar">What\'s on your mind?</span><span class="ic ic-image">&#128444;</span></p>'];
     L = L.concat(posts, ["</div>"]);
     L.push('<p class="nav">' + FB_TABS.map(function (x, k) { return "<span" + (k === (+b.fbTab || 0) ? ' class="on"' : "") + '><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("") + "</p>");
@@ -2174,6 +2179,7 @@
     "blocks.N.msgs.N.from:fb": "Who's posting. Their picture and name go at the top: from their profile, or the picture and name in the cast.",
     "blocks.N.msgs.N.time:fb": "When it was posted, like '2h' or 'Yesterday at 21:04'. It goes under their name.",
     "blocks.N.msgs.N.aud:fb": "The little picture after the time: the globe for a public post, two people for friends only, or a lock for only them.",
+    "blocks.N.fbLook:fb": "Which Facebook to copy: the app now, or one of the older looks (Classic Facebook), from the glossy blue of 2012 to the 2019 look. The posts, comments and replies are made the same way in every look. Only now and 2019 to 2025 have a dark mode. The older looks need the Classic Facebook CSS.",
     "blocks.N.msgs.N.text:fb": "The post's words. Leave an empty line between paragraphs. @ and the name of anyone in the cast, like @Shane Hollander, goes bold and blue, like a tag. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.msgs.N.fbReacts:fb": "The reaction emoji beside the numbers, like 👍❤️😆. Facebook shows up to three.",
     "blocks.N.msgs.N.fbN:fb": "How many reactions. It shows on the Like button. Leave it empty for none.",
@@ -3760,8 +3766,9 @@
     else if (/^tb/.test(b.type)) h.push(tbSettings(b, i));
     else if (/^fb/.test(b.type)) {
       var fbf = b.type === "fbfeed";
-      h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div><div>" +
-        field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
+      h.push('<div class="fb-grid"><div>' + field(P + ".fbLook", "Which look", { type: "select", re: true, options: FB_LOOKS }) + "</div>" +
+        (fbDarkOk(b) ? "<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>" : "") + "</div>" +
+        '<div class="fb-grid"><div>' + field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
         field(P + ".scroll", fbf ? "Long feeds" : "Long posts", { type: "select", options: [["", fbf ? "Scroll inside the phone" : "Scroll inside the box"], ["no-scroll", "Show it all"]] }) + "</div></div>");
       if (fbf) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it? (their picture goes by What's on your mind?)", { type: "select", options: castOptions() }) + "</div><div>" +
         field(P + ".fbTab", "Tab you're on", { type: "select", options: FB_TABS.map(function (x, k) { return [String(k), x[2]]; }) }) + "</div></div>");
@@ -5651,11 +5658,13 @@
   READERS.fb = function (els) {
     if (els[0].classList.contains("fb-feed")) return fbFeedBack(els);
     var b = newBlock("fbone");
-    settings(b, els[0], "fb", function (c) { return c === "post"; });
+    var look = function (c) { if (/^fbc(12|13|17|19)$/.test(c)) { b.fbLook = c; return true; } return c === "post"; };
+    b.fbLook = ""; settings(b, els[0], "fb", look);
     els.forEach(function (el) {
-      var keep = { theme: b.theme, width: b.width, scroll: b.scroll };
-      settings(b, el, "fb", function (c) { return c === "post"; });
-      if (b.theme !== keep.theme || b.width !== keep.width || b.scroll !== keep.scroll || !el.classList.contains("post")) no();
+      var keep = { theme: b.theme, width: b.width, scroll: b.scroll, fbLook: b.fbLook };
+      b.fbLook = ""; settings(b, el, "fb", look);
+      if (b.theme !== keep.theme || b.width !== keep.width || b.scroll !== keep.scroll || b.fbLook !== keep.fbLook || !el.classList.contains("post")) no();
+      if (b.theme && !fbDarkOk(b)) no();
       b.msgs.push(fbPostBack(el));
     });
     // a tag typed before its person was met (in a comment further down) is an @Name after all
@@ -5666,7 +5675,8 @@
   };
   function fbFeedBack(els) {
     var b = newBlock("fbfeed"); if (els.length !== 1) no();
-    settings(b, els[0], "fb-feed", function (c) { return c === "app"; });
+    settings(b, els[0], "fb-feed", function (c) { if (/^fbc(12|13|17|19)$/.test(c)) { b.fbLook = c; return true; } return c === "app"; });
+    if (b.theme && !fbDarkOk(b)) no();
     var ks = kids(els[0]); if (ks.length !== 2 || !is(ks[0], "div.app-screen") || !is(ks[1], "p.nav")) no();
     b.fbTab = String(Math.max(0, kids(ks[1]).findIndex(function (x) { return x.classList.contains("on"); })));
     var sk = kids(ks[0]);
@@ -5831,7 +5841,7 @@
     addText(i, text.length);
     return stack.length === 1 ? root : null;
   }
-  function fmtSig(n) { return n.tag + "." + n.classes.filter(function (c) { return !/^(colour\d+|pfp-.*|pov-.*|theme-.*|comments|reposts|reblogs|likes|views|bookmarks|shares|short|long|half|played)$/.test(c); }).join("."); }
+  function fmtSig(n) { return n.tag + "." + n.classes.filter(function (c) { return !/^(colour\d+|pfp-.*|pov-.*|theme-.*|fbc1[2379]|comments|reposts|reblogs|likes|views|bookmarks|shares|short|long|half|played)$/.test(c); }).join("."); }
   function fmtWs(n) { return n.kind === "text" && !n.raw.trim(); }
   function fmtOne(n) {
     if (n.kind === "text") return n.raw.replace(/\s*\n\s*/g, " ");
