@@ -773,6 +773,8 @@
 
 <p>The votes are a <code>div</code> with <code>tog</code> on it, holding a <code>details</code> for each arrow, then the number. The <code>off</code> number shows before a click, <code>plus</code> after an upvote and <code>rd-minus</code> after a downvote, so make <code>plus</code> a vote higher and <code>rd-minus</code> a vote lower.</p>
 
+<p><strong>Remember to set all three numbers yourself.</strong> The skin can't do sums, so when you change the count, change the <code>plus</code> and <code>rd-minus</code> numbers too. They're the last two spans in the <code>count</code> line: above, 892 is <code>off</code>, 893 is <code>plus</code> (one more) and 891 is <code>rd-minus</code> (one less). A post on 0 has a <code>rd-minus</code> of -1, because votes can go below zero.</p>
+
 <details>
 <summary>Options: votes that can't be clicked</summary>
 
