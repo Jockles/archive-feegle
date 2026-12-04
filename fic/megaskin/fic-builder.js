@@ -47,13 +47,14 @@
     mail: "Email",
     fbone: "Facebook posts",
     fbfeed: "Facebook feed",
+    fbm: "Messenger chat",
     raw: "HTML, as it was"
   };
   // email's Three quarter size, like a window on a computer: its class is only written here
   var MAIL_WINDOW = "window";
   // an opened email, on its own or answering an earlier one
   function isMail(b) { return b.type === "mail"; }
-  function isChat(b) { return b.type === "imsg" || b.type === "wa" || b.type === "twdm" || b.type === "igdm" || isDc(b); }
+  function isChat(b) { return b.type === "imsg" || b.type === "wa" || b.type === "twdm" || b.type === "igdm" || b.type === "fbm" || isDc(b); }
   // Discord: a server channel, or a DM (one-to-one or a group)
   function isDc(b) { return b.type === "dc" || b.type === "dcdm"; }
   function dcDmChan(ch) { return /^(dm|at-symbol|dm-none|group|group-none)$/.test(ch || ""); }
@@ -92,7 +93,7 @@
   function newBlock(type) {
     var b = { id: nid("b"), type: type };
     var pov = S.cast[0] ? S.cast[0].id : "";
-    b.pov = pov; b.group = false; b.title = ""; b.sub = type === "imsg" ? "iMessage" : type === "igdm" ? "Active now" : "online";
+    b.pov = pov; b.group = false; b.title = ""; b.sub = type === "imsg" ? "iMessage" : type === "igdm" || type === "fbm" ? "Active now" : "online";
     b.theme = ""; b.width = ""; b.scroll = ""; b.bar = "empty"; b.barText = "";
     b.bg = ""; b.pics = true; b.header = "simple"; b.gp = newGroupPic(); b.script = ""; b.msgs = []; b.open = true;
     b.acc = "";
@@ -1538,6 +1539,41 @@
     return { list: list, k: ks[ks.length - 1] };
   }
 
+  // ---------- Messenger ----------
+
+  // a Messenger chat: the header (with the green online dot if ticked), the messages and the message bar
+  function fbmAvatar(b, c) {
+    var h = c ? circle("avatar", c) : '<span class="avatar colour5">?</span>';
+    return b.online ? h.replace(/^<span class="([^"]*)"/, '<span class="$1 online"') : h;
+  }
+  function fbmHTML(b) {
+    var o = others(b), head = b.group ? groupPic(b) : o[0];
+    var name = t(b.title) ? esc(t(b.title)) : b.group ? "Group chat" : head ? fbName(head) : "Someone";
+    var L = ['<div class="' + containerClass(b, "fbm") + '">',
+      '  <p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' + fbmAvatar(b, head) +
+      '<span class="chat-name">' + name + (t(b.sub) ? '<span class="hide"> - </span><small>' + esc(t(b.sub)) + "</small>" : "") + "</span>" +
+      '<span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span></span></p>',
+      '  <div class="mob-body">'];
+    var body = [], last = "";
+    b.msgs.forEach(function (m) {
+      if (m.from === "sys") { body.push('<p class="mob-sys">' + fmt(m.text) + "</p>"); last = ""; return; }
+      var c = char(m.from); if (!c) return;
+      var out = m.from === b.pov;
+      // in a group, a name over each run of messages from someone else
+      if (b.group && !out && last !== m.from) body.push('<p class="who">' + fbName(c) + "</p>");
+      last = m.from;
+      body.push('<div class="msg ' + (out ? "out" : "in") + '">', '  <p>' + hideLabel(nameOf(c)) + mailFmt(t(m.text)) + "</p>");
+      if (t(m.waReacts)) body.push('  <span class="reacts"><span class="hide">[Reaction: </span>' + symbols(esc(t(m.waReacts))) + '<span class="hide">]</span></span>');
+      body.push("</div>");
+    });
+    L = L.concat(ind(body, 2));
+    L.push("  </div>");
+    if (b.bar === "empty" || b.bar === "typed") L.push('  <p class="footer"><span class="ic ic-camera">&#128247;</span><span class="ic ic-image">&#128444;</span><span class="ic ic-mic">&#127908;</span>' +
+      '<span class="msgbar">' + (b.bar === "typed" ? mailFmt(t(b.barText)) : "Aa") + '</span><span class="fbm-like">&#128077;</span></p>');
+    L.push("</div>");
+    return L.join("\n");
+  }
+
   // ---------- Instagram DMs ----------
 
   // the pictures at the top: the other person's, or two overlapping ones for a group (Instagram only shows two).
@@ -2299,6 +2335,14 @@
     "blocks.N.msgs.N.link.site:dc": "The box Discord adds under a message with a link in it. Every line is optional: the website, who made it in bold, the title, a description, and a picture. Put the link itself in the message, as a fake link.",
     "blocks.N.msgs.N.dcReacts:dc": "Each reaction is an emoji, or a server emoji picture, and how many people used it. Tick 'Yours' if the point-of-view character reacted with it too, which gives it a blue outline.",
     // Instagram DMs (helpKind "igdm"; anything not here uses the chat help)
+    // Messenger (helpKind "fbm"; anything not here uses the chat help)
+    "blocks.N.group:fbm": "Tick this for a group chat. Each run of messages from someone else gets their name over it, like Messenger does.",
+    "blocks.N.title:fbm": "The name at the top. In a chat between two people, leave it empty to use the other person's name. In a group, it's the group's name.",
+    "blocks.N.sub:fbm": "The small grey line under the name, like 'Active now' or 'Active 2h ago'. Delete it if you don't want one.",
+    "blocks.N.online:fbm": "The little green dot on the picture at the top, for someone who's online right now.",
+    "blocks.N.bar:fbm": "The message bar at the bottom, with the camera, photo and microphone buttons and the thumbs up. 'Empty' shows 'Aa' in the box. 'Something half-typed' shows a message the phone owner hasn't sent yet.",
+    "blocks.N.msgs.N.text:fbm": "The message. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
+    "blocks.N.msgs.N.waReacts:fbm": "An emoji reaction on the bubble, like 😆 or ❤️. It sits on the bubble's bottom corner.",
     "blocks.N.group:igdm": "Tick this for a group chat. Each run of messages from one person gets their name above it and their picture beside it.",
     "blocks.N.pics:igdm": "In a group, puts each person's round picture beside the last of their messages in a row, like the real app.",
     "blocks.N.app:igdm": "Adds the back arrow and the call buttons at the top, like the real app. Pick a message bar too, to finish it off.",
@@ -2618,7 +2662,7 @@
   function speakerOptions(b) {
     if (isDc(b)) return castOptions().concat([["sys", "Date line"], ["dcnew", "NEW line"], ["dcjoin", "Someone joins or is added"], ["dcrenamed", "Group renamed"], ["dccall", "A call"]]);
     return S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov ? " (phone owner)" : "")]; })
-      .concat([["sys", "Date or notice line"]]).concat([["typing", "Typing dots"]]);
+      .concat([["sys", "Date or notice line"]]).concat(b.type === "fbm" ? [] : [["typing", "Typing dots"]]);
   }
   function noteRow(m) { return m.from === "sys" || m.from === "typing" || m.from === "dcnew" || m.from === "dcjoin" || m.from === "dccall" || m.from === "dcrenamed"; }
 
@@ -2642,6 +2686,8 @@
         }).join("") + btn("callface-add:" + bi + ":" + mi, "+ Someone in the call") + "</div>");
     }
     if (m.open && dc && !noteRow(m)) h.push(dcExtras(b, bi, m, mi, P));
+    else if (m.open && b.type === "fbm" && !noteRow(m)) h.push('<div class="fb-extras"><p class="hint">Select some words in the message, then: ' + btn("fmt:tl", "Translation") + " " + btn("fmt:egg", "Easter egg") + " " + btn("fmt:link", "Fake link") + "</p>" +
+      field(P + ".waReacts", "Reaction", { ph: "😆", cls: "fb-emoji" }) + "</div>");
     else if (m.open && !noteRow(m)) {
       // in the order the message shows them: what's above the bubble, then what's in it, then what's under it
       var me = m.from === b.pov, imsg = !wa && !dm && !ig;
@@ -3264,7 +3310,7 @@
     return '<details class="fb-group"' + (open ? " open" : "") + ' data-open="' + P + "." + key + '"><summary>' + title + "</summary>" + body + "</details>";
   }
   function chatSettings(b, i) {
-    var P = "blocks." + i, h = [], wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm";
+    var P = "blocks." + i, h = [], wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm", fbm = b.type === "fbm";
     h.push("<details" + (b.open ? " open" : "") + ' data-open="' + P + '.open"><summary>Chat settings</summary>');
     // the whole chat: whose phone, a group or not, and how it sits on the page
     h.push('<div class="fb-grid">');
@@ -3289,12 +3335,13 @@
     if (!wa || b.header !== "none") {
       hd.push('<div class="fb-grid">');
       hd.push("<div>" + field(P + ".title", "Name at the top", { ph: b.group ? "Group chat name" : ig ? "Their username" : "The other person's name" }) + "</div>");
-      if (!dm) hd.push("<div>" + field(P + ".sub", "Smaller line under it", { ph: wa ? "online" : ig ? (b.group ? "2 active 2h ago" : "Active now") : "iMessage" }) + "</div>");
+      if (!dm) hd.push("<div>" + field(P + ".sub", "Smaller line under it", { ph: wa ? "online" : ig ? (b.group ? "2 active 2h ago" : "Active now") : fbm ? "Active now" : "iMessage" }) + "</div>");
       hd.push("</div>");
+      if (fbm) hd.push(field(P + ".online", "Green online dot on the picture", { type: "check" }));
       if (ig) hd.push(igdmHeadSettings(b, P));
-      hd.push(groupPicSettings(b, P, wa, dm));
+      hd.push(groupPicSettings(b, P, wa, dm || fbm));
     }
-    h.push(grp(b, P, "headOpen", "Header", hd.join(""), t(b.title) || wa && b.header === "bar" || ig && b.app));
+    h.push(grp(b, P, "headOpen", "Header", hd.join(""), t(b.title) || wa && b.header === "bar" || ig && b.app || fbm && b.online));
     // the body: the background, and pictures by the names in a group
     var bd = [];
     if (wa || (ig && b.group)) {
@@ -3304,7 +3351,7 @@
       bd.push("</div>");
     }
     if (wa && b.bg === "custom") bd.push(field(P + ".wall", "Picture link", { type: "url", ph: "https://..." }));
-    h.push(grp(b, P, "grpBg", wa ? "Background" : "Pictures by names", bd.join(""), b.bg || b.group && b.pics === false));
+    if (!fbm) h.push(grp(b, P, "grpBg", wa ? "Background" : "Pictures by names", bd.join(""), b.bg || b.group && b.pics === false));
     h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }), t(b.altPics)));
     h.push("</details>");
     return h.join("");
@@ -3317,7 +3364,7 @@
     if (dm && b.group) h.push("<div>" + field(P + ".plainNames", "Type the names (not the profiles' names)", { type: "check" }) + "</div>");
     if (dm) h.push("<div>" + field(P + ".nav", "App buttons", { type: "check", re: true }) + (b.nav ? field(P + ".badge", "Notifications number", { ph: "3" }) : "") + "</div>");
     h.push("</div>");
-    if (b.bar === "typed") h.push('<div class="fb-acct">' + field(P + ".barText", "Half-typed message", {}) + field(P + ".cursor", "Flashing cursor", { type: "check" }) + "</div>");
+    if (b.bar === "typed") h.push('<div class="fb-acct">' + field(P + ".barText", "Half-typed message", {}) + (b.type === "fbm" ? "" : field(P + ".cursor", "Flashing cursor", { type: "check" })) + "</div>");
     h.push("</details>");
     return h.join("");
   }
@@ -3675,7 +3722,7 @@
 
   function blockCard(b, i) {
     var P = "blocks." + i, h = [], chat = isChat(b);
-    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : isMail(b) ? "mail" : b.type === "gm" ? "gm" : /^ig/.test(b.type) ? "ig" : /^tb/.test(b.type) ? "tb" : /^fb/.test(b.type) ? "fb" : "tw";
+    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : b.type === "fbm" ? "fbm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : isMail(b) ? "mail" : b.type === "gm" ? "gm" : /^ig/.test(b.type) ? "ig" : /^tb/.test(b.type) ? "tb" : /^fb/.test(b.type) ? "fb" : "tw";
     h.push('<section class="fb-block" data-i="' + i + '">');
     if (b.type === "raw") {
       // HTML that couldn't be read into boxes, kept just as it was
@@ -5716,17 +5763,53 @@
     return m;
   }
 
+  // Messenger: the header, the messages (with a who line over each run in a group) and the message bar
+  READERS.fbm = function (els) {
+    var el = els[0]; if (els.length !== 1) no();
+    var b = newBlock("fbm"); settings(b, el, "fbm");
+    var ks = kids(el), k = 0, head = ks[k++];
+    if (!is(head, "p.mob-header")) no();
+    var hk = kids(head); if (hk.length !== 4 || !is(hk[1], "span.avatar") || !is(hk[2], "span.chat-name")) no();
+    var av = hk[1].cloneNode(true); b.online = av.classList.contains("online"); av.classList.remove("online");
+    var cn = kids(hk[2]), sm = cn.length && is(cn[cn.length - 1], "small") ? cn.pop() : null;
+    b.sub = "";
+    if (sm) { var dash = cn.pop(); if (!is(dash, "span.hide")) no(); b.sub = sm.textContent; }
+    var tn = Array.prototype.slice.call(hk[2].childNodes).filter(function (n) { return n !== sm && !(n.nodeType === 1 && is(n, "span.hide")); });
+    b.title = tn.length === 1 && tn[0].nodeType === 1 && is(tn[0], "span.name") ? "" : tn.map(function (n) { return n.textContent; }).join("");
+    var body = ks[k++]; if (!is(body, "div.mob-body")) no();
+    b.bar = "none";
+    if (is(ks[k], "p.footer")) {
+      var f = ks[k++].querySelector(".msgbar"); if (!f) no();
+      if (f.textContent === "Aa" && f.children.length === 0) b.bar = "empty"; else { b.bar = "typed"; b.barText = fbTextBack(inl(f)); }
+    }
+    if (ks[k]) no();
+    kids(body).forEach(function (n) {
+      if (is(n, "p.mob-sys")) { b.msgs.push(newMsg("sys", textBack(inl(n)))); return; }
+      if (is(n, "p.who")) { b.group = true; personIn(n); return; }
+      if (!is(n, "div.msg")) no();
+      var mk = kids(n), out = n.classList.contains("out"); if (!out && !n.classList.contains("in")) no();
+      if (!is(mk[0], "p")) no();
+      var ns = inl(mk[0]), name = labelOf(ns); if (!name) no();
+      var from = out ? owner(b, name) : personByName(name, true);
+      var m = newMsg(from.id, fbTextBack(ns));
+      if (mk[1]) { if (!is(mk[1], "span.reacts") || mk[2]) no(); var rc = mk[1].cloneNode(true); rc.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); m.waReacts = rc.textContent; }
+      b.msgs.push(m);
+    });
+    if (b.group) gpBack(b, av); else looks(others(b)[0], av);
+    return b;
+  };
+
   // ---------- one part per line ----------
   // Each chat is laid out the same way as the tutorial's examples (the Megaskin's fmt.py): an element with words in it
   // stays on one line; one with a block inside puts every child on its own line, two spaces in; one with only inline
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
   // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
-  var SPLIT_SAFE = ["+p.call-bar", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["+p.call-bar", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
-  var FMT_BOXES = "mob fb fb-feed dc tw-feed ig-feed tb-feed twc12-feed twc16-feed tw tw-reply ig igdm tb gm mail twdm wa imsg twc12 twc16".split(" ");
+  var FMT_BOXES = "mob fb fb-feed fbm dc tw-feed ig-feed tb-feed twc12-feed twc16-feed tw tw-reply ig igdm tb gm mail twdm wa imsg twc12 twc16".split(" ");
   var FMT_BLOCK = "div p table thead tbody tr td th ul ol li details summary blockquote h1 h2 h3 h4 h5 h6 pre hr".split(" ");
   var FMT_VOID = ["img", "br", "hr", "input"];
   function fmtParse(text) {
@@ -6281,6 +6364,7 @@
     if (b.type === "igfeed" || b.type === "igone") return igFeedHTML(b);
     if (/^tb(feed|one|old)$/.test(b.type)) return tbFeedHTML(b);
     if (b.type === "fbone" || b.type === "fbfeed") return fbHTML(b);
+    if (b.type === "fbm") return fbmHTML(b);
     if (b.type === "text") return storyHTML(b.html, b.bare);
     if (b.type === "igdm") return igdmHTML(b);
     if (isDc(b)) return dcHTML(b);
@@ -6301,6 +6385,7 @@
     if (is(el, ".mob.ig, .ig-feed")) return "ig";
     if (is(el, ".mob.tb, .tb-feed")) return "tb";
     if (is(el, ".mob.mail")) return "mail";
+    if (is(el, ".mob.fbm")) return "fbm";
     if (is(el, ".mob.fb, .fb-feed")) return "fb";
     if (is(el, ".mob.gm")) return "gm";
     return "";
@@ -6931,7 +7016,7 @@
   // ---------- switching a chat or post to another kind ----------
 
   // the kinds that can swap for each other: chats with chats, and tweets and Instagram posts with each other
-  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "dc", "dcdm"], ["twfeed", "twthread", "twone", "igfeed", "igone"], ["tbfeed", "tbone", "tbold"], ["fbone", "fbfeed"]];
+  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "fbm", "dc", "dcdm"], ["twfeed", "twthread", "twone", "igfeed", "igone"], ["tbfeed", "tbone", "tbold"], ["fbone", "fbfeed"]];
   function switchTo(b) {
     var g = SWITCH_GROUPS.filter(function (x) { return x.indexOf(b.type) >= 0; })[0];
     return g ? g.filter(function (k) { return k !== b.type; }) : [];
