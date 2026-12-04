@@ -80,6 +80,7 @@ CSS_FILES = {
     "MODULE: Facebook": "facebook.css",
     "MODULE: Classic Facebook": "facebook-classic.css",
     "MODULE: Reddit": "reddit.css",
+    "MODULE: Grindr": "grindr.css",
 }
 
 NAV = """<nav>
