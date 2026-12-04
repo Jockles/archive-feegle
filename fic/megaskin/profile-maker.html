@@ -69,7 +69,7 @@
     </aside>
   </div>
 
-  <p class="pm-classic"><label><input type="checkbox" id="classic" checked> Include classic skins</label> <span class="tut-help" tabindex="0"><span>Shows the older looks in the preview too: Classic Twitter, Classic Instagram, Old Style Tumblr Posts and Classic Facebook. Untick it if you're only using the apps as they look now. The CSS is the same either way.</span></span></p>
+  <p class="pm-classic"><label><input type="checkbox" id="classic"> Include classic skins</label> <span class="tut-help" tabindex="0"><span>Shows the older looks in the preview too: Classic Twitter, Classic Instagram, Old Style Tumblr Posts and Classic Facebook. Leave it unticked if you're only using the apps as they look now. The CSS is the same either way.</span></span></p>
 
   <div class="pm">
     <form class="pm-form" id="pm" autocomplete="off" onsubmit="return false">
@@ -398,7 +398,7 @@ Tutorial([
 
   $("slug").addEventListener("input", function () { slugTouched = true; });
   // the classic skins tick is remembered on this browser
-  try { if (localStorage.getItem("pm-classic") === "0") $("classic").checked = false; } catch (e) {}
+  try { if (localStorage.getItem("pm-classic") === "1") $("classic").checked = true; } catch (e) {}
   $("classic").addEventListener("change", function () { try { localStorage.setItem("pm-classic", this.checked ? "1" : "0"); } catch (e) {} });
   // the CSS box only changes the boxes when something is pasted in, or when you click away after typing
   function changed(e) { if (e.target.id !== "css") update(); }
