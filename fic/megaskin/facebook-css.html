@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 25: Facebook CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=7097599a" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=0a3a2470" id="creator-style">
 </head>
 <body>
 <header>
@@ -187,7 +187,17 @@
 #workskin .fb .photos.portrait iframe,
 #workskin .fb .photos.portrait video { aspect-ratio: 4 / 5; }</code></pre>
 
-<p>A video is a <code>photos</code> line with just one photo, so the photo is set back to the full width, at its own height. <code>portrait</code> makes it a tall box instead, <code>125%</code> as tall as it is wide, and cuts the picture to fit. A real video is the full width, with black behind it, and <code>aspect-ratio</code> makes it wide, or tall with <code>portrait</code>. The play button over a still comes from the core CSS, so every app draws it the same way.</p>
+<p>A video is a <code>photos</code> line with just one photo, so the photo is set back to the full width, at its own height. <code>portrait</code> makes it a tall box instead, <code>125%</code> as tall as it is wide, and cuts the picture to fit. A real video is the full width, with black behind it, and <code>aspect-ratio</code> makes it wide, or tall with <code>portrait</code>. The play button over a still comes from the core CSS, so every app draws it the same way. A described still gets its own button from these rules, at the top of the grey box with the words under it, in a video or a video link card.</p>
+
+<pre><code>/* a described still gets the play button too, above the words: &lt;p class="photos one video"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[...]&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;, or the img-desc in a link card's link-img */
+#workskin .fb .photos.one .photo .img-desc { position: static; height: auto; padding: 3em 1em; }
+#workskin .fb .photos.one.portrait .photo .img-desc { position: absolute; height: 100%; }
+#workskin .fb .photos.video .photo:has(&gt; .img-desc),
+#workskin .fb .link-img.video:has(&gt; .img-desc) { position: relative; }
+#workskin .fb .photos.video .photo .img-desc,
+#workskin .fb .link-img.video .img-desc { padding-top: 72px; }
+#workskin .fb .photos.video .photo:has(&gt; .img-desc)::after,
+#workskin .fb .link-img.video:has(&gt; .img-desc)::after { content: ""; position: absolute; top: 16px; left: 50%; width: 3em; height: 3em; margin: 0 0 0 -1.5em; border-radius: 50%; background-color: rgba(0, 0, 0, 0.6); background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); background-repeat: no-repeat; background-position: center; background-size: 1.25em; line-height: 1; }</code></pre>
 
 <pre><code>/* a link with a picture, after the words: the picture, the address, the title, then a line about the page if you want one.
    &lt;div class="link-card"&gt;
@@ -502,7 +512,9 @@
 #workskin .fb.theme-dark a:not(.tl),
 #workskin .fb-feed.theme-dark .fb a:not(.tl) { color: #2d88ff; }
 #workskin .fb.theme-dark .photo .img-desc,
-#workskin .fb-feed.theme-dark .fb .photo .img-desc { background: #3a3b3c; color: #b0b3b8; }
+#workskin .fb-feed.theme-dark .fb .photo .img-desc,
+#workskin .fb.theme-dark .link-img .img-desc,
+#workskin .fb-feed.theme-dark .fb .link-img .img-desc { background: #3a3b3c; color: #b0b3b8; }
 #workskin .fb.theme-dark .link-card,
 #workskin .fb-feed.theme-dark .fb .link-card { background: #3a3b3c; }
 #workskin .fb.theme-dark .link-card .link-url,

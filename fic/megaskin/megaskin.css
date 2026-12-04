@@ -11098,6 +11098,15 @@
 #workskin .fb .link-card .link-title { padding-top: 0.1em; padding-bottom: 0.65em; font-weight: bold; line-height: 1.3; }
 #workskin .fb .link-card .link-title a { color: inherit; font-weight: bold; text-decoration: none; }
 #workskin .fb .link-card .link-desc { margin-top: -0.5em; padding-bottom: 0.65em; color: #65676b; font-size: 0.85em; line-height: 1.3; }
+/* a described still gets the play button too, above the words: <p class="photos one video"><span class="photo"><span class="img-desc">[...]</span></span></p>, or the img-desc in a link card's link-img */
+#workskin .fb .photos.one .photo .img-desc { position: static; height: auto; padding: 3em 1em; }
+#workskin .fb .photos.one.portrait .photo .img-desc { position: absolute; height: 100%; }
+#workskin .fb .photos.video .photo:has(> .img-desc),
+#workskin .fb .link-img.video:has(> .img-desc) { position: relative; }
+#workskin .fb .photos.video .photo .img-desc,
+#workskin .fb .link-img.video .img-desc { padding-top: 72px; }
+#workskin .fb .photos.video .photo:has(> .img-desc)::after,
+#workskin .fb .link-img.video:has(> .img-desc)::after { content: ""; position: absolute; top: 16px; left: 50%; width: 3em; height: 3em; margin: 0 0 0 -1.5em; border-radius: 50%; background-color: rgba(0, 0, 0, 0.6); background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); background-repeat: no-repeat; background-position: center; background-size: 1.25em; line-height: 1; }
 /* a coloured background post: big words on a colour, in place of the photo. <p class="fb-bg purple-pink">the words</p>
    Colours: red, purple, blue, black, yellow, pink. Gradients: purple-pink, orange-red, blue-teal. */
 #workskin .fb .fb-bg { display: flex; align-items: center; justify-content: center; min-height: 12.5em; margin: 0; padding: 1em 0.9em; background-color: #7b3fe4; color: #ffffff; font-size: 1.55em; font-weight: bold; line-height: 1.25; text-align: center; }
@@ -11250,7 +11259,9 @@
 #workskin .fb.theme-dark a:not(.tl),
 #workskin .fb-feed.theme-dark .fb a:not(.tl) { color: #2d88ff; }
 #workskin .fb.theme-dark .photo .img-desc,
-#workskin .fb-feed.theme-dark .fb .photo .img-desc { background: #3a3b3c; color: #b0b3b8; }
+#workskin .fb-feed.theme-dark .fb .photo .img-desc,
+#workskin .fb.theme-dark .link-img .img-desc,
+#workskin .fb-feed.theme-dark .fb .link-img .img-desc { background: #3a3b3c; color: #b0b3b8; }
 #workskin .fb.theme-dark .link-card,
 #workskin .fb-feed.theme-dark .fb .link-card { background: #3a3b3c; }
 #workskin .fb.theme-dark .link-card .link-url,
@@ -11435,6 +11446,14 @@
 #workskin .fb .link-card .link-title { padding-top: 0.1em; padding-bottom: 0.65em; font-weight: bold; line-height: 1.3; }
 #workskin .fb .link-card .link-title a { color: inherit; font-weight: bold; text-decoration: none; }
 #workskin .fb .link-card .link-desc { margin-top: -0.5em; padding-bottom: 0.65em; color: #65676b; font-size: 0.85em; line-height: 1.3; }
+#workskin .fb .photos.one .photo .img-desc { position: static; height: auto; padding: 3em 1em; }
+#workskin .fb .photos.one.portrait .photo .img-desc { position: absolute; height: 100%; }
+#workskin .fb .photos.video .photo:has(> .img-desc),
+#workskin .fb .link-img.video:has(> .img-desc) { position: relative; }
+#workskin .fb .photos.video .photo .img-desc,
+#workskin .fb .link-img.video .img-desc { padding-top: 72px; }
+#workskin .fb .photos.video .photo:has(> .img-desc)::after,
+#workskin .fb .link-img.video:has(> .img-desc)::after { content: ""; position: absolute; top: 16px; left: 50%; width: 3em; height: 3em; margin: 0 0 0 -1.5em; border-radius: 50%; background-color: rgba(0, 0, 0, 0.6); background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); background-repeat: no-repeat; background-position: center; background-size: 1.25em; line-height: 1; }
 #workskin .fb .fb-bg { display: flex; align-items: center; justify-content: center; min-height: 12.5em; margin: 0; padding: 1em 0.9em; background-color: #7b3fe4; color: #ffffff; font-size: 1.55em; font-weight: bold; line-height: 1.25; text-align: center; }
 #workskin .fb .fb-bg.red { background-color: #e9384f; }
 #workskin .fb .fb-bg.purple { background-color: #7b3fe4; }
