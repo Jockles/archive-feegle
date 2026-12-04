@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=06e90a60" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=b7a73e31" id="creator-style">
 </head>
 <body>
 <header>
@@ -522,7 +522,7 @@
     <div class="msg out">
       <p><span class="hide"><em>Ilya:</em> </span>and Shane, who is also a snack</p>
     </div>
-    <p class="seen"><span class="hide">[Seen by </span><span class="avatar colour3">RL</span><span class="hide">]</span></p>
+    <p class="status"><span class="hide">[Seen by </span><span class="avatar colour3">RL</span><span class="hide">]</span></p>
     <div class="row">
       <p class="avatar colour3">RL</p>
       <div class="msg in">
@@ -568,7 +568,7 @@
     &lt;div class="msg out"&gt;
       &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;and Shane, who is also a snack&lt;/p&gt;
     &lt;/div&gt;
-    &lt;p class="seen"&gt;&lt;span class="hide"&gt;[Seen by &lt;/span&gt;&lt;span class="avatar colour3"&gt;RL&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="status"&gt;&lt;span class="hide"&gt;[Seen by &lt;/span&gt;&lt;span class="avatar colour3"&gt;RL&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
     &lt;div class="row"&gt;
       &lt;p class="avatar colour3"&gt;RL&lt;/p&gt;
       &lt;div class="msg in"&gt;
@@ -1345,7 +1345,7 @@
     <div class="msg out">
       <p><span class="hide"><em>Ilya:</em> </span>and Shane, who is also a snack</p>
     </div>
-    <p class="seen"><span class="hide">[Seen by </span><span class="avatar colour3">RL</span><span class="hide">]</span></p>
+    <p class="status"><span class="hide">[Seen by </span><span class="avatar colour3">RL</span><span class="hide">]</span></p>
     <div class="row">
       <p class="avatar colour3">RL</p>
       <div class="msg in">
@@ -1457,26 +1457,26 @@
 
 <h5 id="s26-4-3-3">26.4.3.3 Seen</h5>
 
-<p>Under the last message someone has seen, Messenger shows their tiny picture. Put a <code>seen</code> line straight after that message, with an <code>avatar</code> span for each person who's seen it. The <code>hide</code> spans say who saw it, for readers with the workskin off:</p>
+<p>Under the last message someone has seen, Messenger shows their tiny picture. Put a <code>status</code> line straight after that message, with an <code>avatar</code> span for each person who's seen it. The <code>hide</code> spans say who saw it, for readers with the workskin off:</p>
 
 <div class="mob fbm">
   <div class="mob-body">
     <div class="msg out">
       <p><span class="hide"><em>Ilya:</em> </span>and Shane, who is also a snack</p>
     </div>
-    <p class="seen"><span class="hide">[Seen by </span><span class="avatar colour3">RL</span><span class="hide">]</span></p>
+    <p class="status"><span class="hide">[Seen by </span><span class="avatar colour3">RL</span><span class="hide">]</span></p>
   </div>
 </div>
 
 <pre><code>&lt;div class="msg out"&gt;
   &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;and Shane, who is also a snack&lt;/p&gt;
 &lt;/div&gt;
-&lt;p class="seen"&gt;&lt;span class="hide"&gt;[Seen by &lt;/span&gt;&lt;span class="avatar colour3"&gt;RL&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;</code></pre>
+&lt;p class="status"&gt;&lt;span class="hide"&gt;[Seen by &lt;/span&gt;&lt;span class="avatar colour3"&gt;RL&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <details>
 <summary>Options: names in a group chat</summary>
 
-<p>In a group chat, Messenger shows the name over a message from someone else. Put a <code>who</code> line before their message, with the name in it. With a picture, the <code>who</code> line goes inside the <code>row</code>, after the <code>avatar</code>. A <code>seen</code> line can hold everyone who's seen the message:</p>
+<p>In a group chat, Messenger shows the name over a message from someone else. Put a <code>who</code> line before their message, with the name in it. With a picture, the <code>who</code> line goes inside the <code>row</code>, after the <code>avatar</code>. A <code>status</code> line can hold everyone who's seen the message:</p>
 
 <div class="mob fbm">
   <div class="mob-body">
@@ -1497,7 +1497,7 @@
     <div class="msg out">
       <p><span class="hide"><em>Ilya:</em> </span>chips</p>
     </div>
-    <p class="seen"><span class="hide">[Seen by </span><span class="avatar colour3">RL</span><span class="avatar colour5">SH</span><span class="hide">]</span></p>
+    <p class="status"><span class="hide">[Seen by </span><span class="avatar colour3">RL</span><span class="avatar colour5">SH</span><span class="hide">]</span></p>
   </div>
 </div>
 
@@ -1518,7 +1518,7 @@
 &lt;div class="msg out"&gt;
   &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;chips&lt;/p&gt;
 &lt;/div&gt;
-&lt;p class="seen"&gt;&lt;span class="hide"&gt;[Seen by &lt;/span&gt;&lt;span class="avatar colour3"&gt;RL&lt;/span&gt;&lt;span class="avatar colour5"&gt;SH&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;</code></pre>
+&lt;p class="status"&gt;&lt;span class="hide"&gt;[Seen by &lt;/span&gt;&lt;span class="avatar colour3"&gt;RL&lt;/span&gt;&lt;span class="avatar colour5"&gt;SH&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <p>Keep the hidden name in the message too, so it still reads right with the workskin off.</p>
 

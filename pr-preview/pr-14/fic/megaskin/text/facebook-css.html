@@ -397,12 +397,11 @@
 #workskin .fbm .who { margin: 0.6em 0 0.1em 0.8em; color: #65676b; font-size: 0.72em; }
 /* their picture beside their messages: &lt;div class="row"&gt; with &lt;p class="avatar"&gt;, then their messages (and a who line in a group). The picture sits by the last one */
 #workskin .fbm .row { position: relative; margin: 2px 0; padding-left: 36px; }
-#workskin .fbm .row &gt; br,
-#workskin .fbm .seen &gt; br { display: none; }
+#workskin .fbm .row &gt; br { display: none; }
 #workskin .fbm .row &gt; .avatar { position: absolute; left: 0; bottom: 0; width: 28px; height: 28px; margin: 0; font-size: 0.65em; }
-/* who has seen it: &lt;p class="seen"&gt; with a tiny &lt;span class="avatar"&gt; for each reader, under the last message they saw */
-#workskin .fbm .seen { display: flex; justify-content: flex-end; margin: 0.25em 0; }
-#workskin .fbm .seen .avatar { width: 14px; height: 14px; margin-left: 2px; font-size: 0.4em; }</code></pre>
+/* who has seen it: &lt;p class="status"&gt; with a tiny &lt;span class="avatar"&gt; for each reader, under the last message they saw */
+#workskin .fbm .status { display: flex; justify-content: flex-end; margin: 0.25em 0; }
+#workskin .fbm .status .avatar { width: 14px; height: 14px; margin-left: 2px; font-size: 0.4em; }</code></pre>
 
 <p>Each message is a rounded bubble, never wider than <code>72%</code> of the chat. A sent one is pushed to the right and turns blue with white words. A name over a message in a group chat is small and grey. Their picture sits beside the last of their messages, and tiny pictures under a message show who has seen it.</p>
 
