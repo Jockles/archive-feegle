@@ -780,7 +780,7 @@
 
 <h4 id="s30-3-5">30.3.5 Votes and Buttons</h4>
 
-<p>The buttons are a row of round outlines in a <code>stats</code> div: the votes, the comments, then crosspost and share on the right. The votes can be clicked, like the post at the top: one click upvotes it, and the button goes orange, and another click takes the vote away again:</p>
+<p>The buttons are a row of round outlines in a <code>stats</code> div: the votes, the comments, then crosspost and share on the right. The votes can be clicked, like the post at the top: a click on the up arrow upvotes it, and the arrow and the number go orange. A click on the down arrow downvotes it, in purple. Click the same arrow again to take the vote away:</p>
 
 <pre><code>&lt;div class="stats"&gt;
   &lt;div class="stat votes tog"&gt;&lt;details class="up"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;details class="down"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;p class="count"&gt;&lt;span class="off"&gt;892&lt;/span&gt;&lt;span class="plus"&gt;893&lt;/span&gt;&lt;span class="minus"&gt;891&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
@@ -794,7 +794,7 @@
 <details>
 <summary>Options: votes that can't be clicked</summary>
 
-<p>For votes that just show, use a <code>p</code> line in place of the <code>details</code>, with a plain number. Add <code>upvoted</code> for an orange upvote, or <code>downvoted</code> for a purple downvote:</p>
+<p>For votes that just show, use a <code>p</code> line in place of the <code>div</code>, with the two arrows and a plain number. Add <code>upvoted</code> for an orange upvote, or <code>downvoted</code> for a purple downvote:</p>
 
 <div class="mob rd post">
   <div class="post">
