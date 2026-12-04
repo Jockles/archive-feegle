@@ -105,7 +105,7 @@
 
 <h4>Posts on the Feed</h4>
 
-<p>Here's Ilya's home screen: Rose's news on a coloured background, Yuna's photos from Shane's game, Rose's post from set, Shane's rink reminder and Ilya's own mustard complaint. The full HTML is under it too.</p>
+<p>Here's Ilya's home screen: Rose's news on a coloured background, Yuna's photos from Shane's game, Rose's post from set, Shane's rink reminder and Ilya's mustard complaint, with pictures. The full HTML is under it too.</p>
 
 <div class="mob fb-feed app">
   <div class="app-screen">
@@ -202,6 +202,11 @@
       </p>
       <div class="text">
         <p>Someone has eaten the good mustard. I know who. He knows I know</p>
+      </div>
+      <div class="fb-carousel">
+        <p class="fb-card"><span class="photo"><span class="img-desc">[An empty mustard jar, licked clean]</span></span><span class="fb-card-title">Exhibit A</span></p>
+        <p class="fb-card"><span class="photo"><span class="img-desc">[Shane on the sofa, looking far too innocent]</span></span><span class="fb-card-title">The suspect</span></p>
+        <p class="fb-card"><span class="photo"><span class="img-desc">[A yellow smear on the fridge door]</span></span><span class="fb-card-title">The evidence</span></p>
       </div>
       <p class="counts"><span class="reacts"><span>&#128518;</span><span>&#128558;</span><span>&#128545;</span></span><span class="fb-total"> 41<span class="fb-word"> Likes</span></span><span class="hide">, </span><span>7 comments</span></p>
       <div class="stats">
@@ -318,6 +323,11 @@
       &lt;/p&gt;
       &lt;div class="text"&gt;
         &lt;p&gt;Someone has eaten the good mustard. I know who. He knows I know&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="fb-carousel"&gt;
+        &lt;p class="fb-card"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[An empty mustard jar, licked clean]&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-card-title"&gt;Exhibit A&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="fb-card"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Shane on the sofa, looking far too innocent]&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-card-title"&gt;The suspect&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="fb-card"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A yellow smear on the fridge door]&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-card-title"&gt;The evidence&lt;/span&gt;&lt;/p&gt;
       &lt;/div&gt;
       &lt;p class="counts"&gt;&lt;span class="reacts"&gt;&lt;span&gt;&amp;#128518;&lt;/span&gt;&lt;span&gt;&amp;#128558;&lt;/span&gt;&lt;span&gt;&amp;#128545;&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-total"&gt; 41&lt;span class="fb-word"&gt; Likes&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;7 comments&lt;/span&gt;&lt;/p&gt;
       &lt;div class="stats"&gt;
@@ -541,6 +551,11 @@
       </p>
       <div class="text">
         <p>Someone has eaten the good mustard. I know who. He knows I know</p>
+      </div>
+      <div class="fb-carousel">
+        <p class="fb-card"><span class="photo"><span class="img-desc">[An empty mustard jar, licked clean]</span></span><span class="fb-card-title">Exhibit A</span></p>
+        <p class="fb-card"><span class="photo"><span class="img-desc">[Shane on the sofa, looking far too innocent]</span></span><span class="fb-card-title">The suspect</span></p>
+        <p class="fb-card"><span class="photo"><span class="img-desc">[A yellow smear on the fridge door]</span></span><span class="fb-card-title">The evidence</span></p>
       </div>
       <p class="counts"><span class="reacts"><span>&#128518;</span><span>&#128558;</span><span>&#128545;</span></span><span class="fb-total"> 41<span class="fb-word"> Likes</span></span><span class="hide">, </span><span>7 comments</span></p>
       <div class="stats">
@@ -841,6 +856,29 @@
 &lt;/p&gt;</code></pre>
 
 <p>Four photos are a square of four tiles. In the <a href="facebook-classic.html">Classic Facebook</a> looks, they're one big photo on top with three under it, the same HTML.</p>
+
+</details>
+
+<details>
+<summary>Options: a row of photos that scrolls sideways</summary>
+
+<p>For a carousel, use an <code>fb-carousel</code> in place of the <code>photo</code> line, with an <code>fb-card</code> line for each photo. Each card has a <code>photo</code> span with an <code>img</code> or an <code>img-desc</code> in it, and can have an <code>fb-card-title</code> span after it, for words under the photo. Ilya's mustard post on the feed has one:</p>
+
+<div class="mob fb post">
+  <div class="fb-carousel">
+    <p class="fb-card"><span class="photo"><span class="img-desc">[An empty mustard jar, licked clean]</span></span><span class="fb-card-title">Exhibit A</span></p>
+    <p class="fb-card"><span class="photo"><span class="img-desc">[Shane on the sofa, looking far too innocent]</span></span><span class="fb-card-title">The suspect</span></p>
+    <p class="fb-card"><span class="photo"><span class="img-desc">[A yellow smear on the fridge door]</span></span><span class="fb-card-title">The evidence</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="fb-carousel"&gt;
+  &lt;p class="fb-card"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[An empty mustard jar, licked clean]&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-card-title"&gt;Exhibit A&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="fb-card"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Shane on the sofa, looking far too innocent]&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-card-title"&gt;The suspect&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="fb-card"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A yellow smear on the fridge door]&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-card-title"&gt;The evidence&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The cards are square, and each is about three quarters of the post wide, so the next one peeks in from the side. Readers scroll sideways to see the rest. Add as many cards as you like, and leave out the <code>fb-card-title</code> on any card that doesn't need words. As with the tiles, add <code>class="landscape"</code> to a picture that's wider than it is tall.</p>
 
 </details>
 
