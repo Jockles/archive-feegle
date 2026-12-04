@@ -4801,12 +4801,12 @@
     }
     if (ks.length > (is(ks[2], "p.footer") ? 3 : 2)) no();
     var me = null, last = null;
-    if (!them && cn) them = personByName(cn.textContent, true);
-    if (!them) { var fi = body.querySelector(":scope > div.msg.in .hide em"); if (fi) them = personByName(fi.textContent.replace(/:$/, ""), true); }
+    if (!them && cn) them = personByName(cn.textContent, false);
+    if (!them) { var fi = body.querySelector(":scope > div.msg.in .hide em"); if (fi) them = personByName(fi.textContent.replace(/:$/, ""), false); }
     var themName = them ? nameOf(them) : cn ? cn.textContent : "";
     function who(name, out) {
       if (out) { if (!me) { b.meLabel = name === "Me" ? "" : name; me = S.cast.filter(function (c) { return c !== them && nameOf(c) !== themName; })[0] || personByName(name, false); } return me; }
-      if (!them) them = personByName(name, true);
+      if (!them) them = personByName(name, false);
       return them;
     }
     kids(body).forEach(function (n) {
@@ -4871,7 +4871,7 @@
     var ik = kids(inf), nm = ik.shift(); if (!is(nm, "p.chat-name")) no();
     var age = nm.querySelector(".gr-age"); b.grAge = age ? age.textContent : "";
     var nc = nm.cloneNode(true); if (nc.querySelector(".gr-age")) nc.querySelector(".gr-age").remove();
-    var sl = slugIn(nm), c = sl ? personBySlug(sl) : personByName(nc.textContent.trim(), true); b.from = c.id; b.title = "";
+    var sl = slugIn(nm), c = sl ? personBySlug(sl) : personByName(nc.textContent.trim(), false); b.from = c.id; b.title = "";
     b.grOnline = ""; b.sub = "";
     if (ik[0] && (ik[0].querySelector(":scope > span.online") || ik[0].querySelector(":scope > span.ic-gr-arrow"))) {
       var ol = ik.shift(), on = ol.querySelector(":scope > span.online"); if (on) b.grOnline = on.textContent;
@@ -4937,7 +4937,7 @@
     var sl = slugIn(det), parts = det.textContent.split(" · ");
     if (/^u\//.test(parts[0])) {
       var name = parts.shift().slice(2);
-      var c = sl ? personBySlug(sl) : personByName(name, true);
+      var c = sl ? personBySlug(sl) : personByName(name, false);
       if (sl) learn(c, "rd", "handle", name);
       m.from = c.id;
     } else m.from = "";
@@ -5013,7 +5013,7 @@
     var tk = kids(ks[0]), av = tk[0], who = tk[1];
     if (!is(av, "span.avatar") || !is(who, "span.who")) no();
     if (!cm.deleted) {
-      var sl = slugIn(who) || slugIn(av), c = sl ? personBySlug(sl) : personByName(words(who), true);
+      var sl = slugIn(who) || slugIn(av), c = sl ? personBySlug(sl) : personByName(words(who), false);
       if (!sl) looks(c, av); else learn(c, "rd", "handle", words(who));
       cm.from = c.id;
     }
