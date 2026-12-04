@@ -58,15 +58,16 @@
       <div class="fic">
         <h3 class="chapter-title">Chapter 24: Facebook</h3>
         <div id="workskin">
-<p>This chapter is Facebook as it looks now: a post with its reactions and comments, and the home screen feed, in the light or dark theme. It needs the Facebook CSS and the core.</p>
+<p>This chapter is Facebook as it looks now: a post with its reactions and comments, the home screen feed, and a Messenger chat, in the light or dark theme. It needs the Facebook CSS and the core.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s24-1">24.1 Facebook Posts</a>
+  <li><a href="#s24-1">24.1 Facebook Posts and Chats</a>
     <ul>
       <li><a href="#s24-1-1">24.1.1 A Post with Comments</a></li>
       <li><a href="#s24-1-2">24.1.2 Posts on the Feed</a></li>
+      <li><a href="#s24-1-3">24.1.3 A Messenger Chat</a></li>
     </ul>
   </li>
   <li><a href="#s24-2">24.2 The Feed</a>
@@ -87,11 +88,19 @@
       <li><a href="#s24-3-7">24.3.7 The Comment Box</a></li>
     </ul>
   </li>
+  <li><a href="#s24-4">24.4 Messenger</a>
+    <ul>
+      <li><a href="#s24-4-1">24.4.1 The Chat</a></li>
+      <li><a href="#s24-4-2">24.4.2 Header</a></li>
+      <li><a href="#s24-4-3">24.4.3 Messages</a></li>
+      <li><a href="#s24-4-4">24.4.4 Footer</a></li>
+    </ul>
+  </li>
 </ul>
 
 <p>Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
 
-<h3 id="s24-1">24.1 Facebook Posts</h3>
+<h3 id="s24-1">24.1 Facebook Posts and Chats</h3>
 
 <h4 id="s24-1-1">24.1.1 A Post with Comments</h4>
 
@@ -312,6 +321,87 @@
     &lt;span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;Video&lt;/span&gt;
     &lt;span&gt;&lt;span class="ic ic-tw-bell"&gt;&amp;#128276;&lt;/span&gt;Notifications&lt;/span&gt;
     &lt;span&gt;&lt;span class="ic ic-me"&gt;&amp;#128100;&lt;/span&gt;Profile&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4 id="s24-1-3">24.1.3 A Messenger Chat</h4>
+
+<p>Here's Ilya and Rose in Messenger, sorting out the snacks. The full HTML is under it.</p>
+
+<div class="mob fbm">
+  <p class="mob-header">
+    <span class="back"><span class="ic ic-back">&#8592;</span></span>
+    <span class="avatar colour3 online">RL</span>
+    <span class="chat-name">Rose Landry<span class="hide"> - </span><small>Active now</small></span>
+    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span></span>
+  </p>
+  <div class="mob-body">
+    <p class="mob-sys">Today 09:41</p>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>are you coming to set tonight</p>
+    </div>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>bring snacks. real ones</p>
+    </div>
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>I bring chips</p>
+      <span class="reacts"><span class="hide">[Reaction: </span>&#128518;<span class="hide">]</span></span>
+    </div>
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>and Shane, who is also a snack</p>
+    </div>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>absolutely not</p>
+      <span class="reacts"><span class="hide">[Reaction: </span>&#10084;&#65039;<span class="hide">]</span></span>
+    </div>
+  </div>
+  <p class="footer">
+    <span class="ic ic-camera">&#128247;</span>
+    <span class="ic ic-image">&#128444;</span>
+    <span class="ic ic-mic">&#127908;</span>
+    <span class="msgbar">Aa</span>
+    <span class="fbm-like">&#128077;</span>
+  </p>
+</div>
+
+<details>
+<summary>The full HTML for this chat</summary>
+
+<pre><code>&lt;div class="mob fbm"&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="avatar colour3 online"&gt;RL&lt;/span&gt;
+    &lt;span class="chat-name"&gt;Rose Landry&lt;span class="hide"&gt; - &lt;/span&gt;&lt;small&gt;Active now&lt;/small&gt;&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;p class="mob-sys"&gt;Today 09:41&lt;/p&gt;
+    &lt;div class="msg in"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;are you coming to set tonight&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg in"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;bring snacks. real ones&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg out"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I bring chips&lt;/p&gt;
+      &lt;span class="reacts"&gt;&lt;span class="hide"&gt;[Reaction: &lt;/span&gt;&amp;#128518;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="msg out"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;and Shane, who is also a snack&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg in"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;absolutely not&lt;/p&gt;
+      &lt;span class="reacts"&gt;&lt;span class="hide"&gt;[Reaction: &lt;/span&gt;&amp;#10084;&amp;#65039;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="footer"&gt;
+    &lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;
+    &lt;span class="ic ic-image"&gt;&amp;#128444;&lt;/span&gt;
+    &lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;
+    &lt;span class="msgbar"&gt;Aa&lt;/span&gt;
+    &lt;span class="fbm-like"&gt;&amp;#128077;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
@@ -728,6 +818,184 @@
 <pre><code>&lt;p class="footer"&gt;&lt;span class="msgbar"&gt;Write a comment&amp;#8230;&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <p>The words in the <code>msgbar</code> are whatever you type. Leave the footer out for a post with no comment box.</p>
+
+<h3 id="s24-4">24.4 Messenger</h3>
+
+<h4 id="s24-4-1">24.4.1 The Chat</h4>
+
+<p>A Messenger chat has the same three parts as the other chat apps: a container, a header and a body, plus the message bar at the bottom. The module class is <code>fbm</code>, so the container is <code>&lt;div class=&quot;mob fbm&quot;&gt;</code> and everything else goes inside it:</p>
+
+<pre><code>&lt;div class="mob fbm"&gt;
+  [the header]
+  [the messages]
+  [the message bar]
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: the dark theme</summary>
+
+<p>Add <code>theme-dark</code> beside <code>mob fbm</code> for Messenger's dark mode, which is black:</p>
+
+<div class="mob fbm theme-dark">
+  <p class="mob-header">
+    <span class="back"><span class="ic ic-back">&#8592;</span></span>
+    <span class="avatar colour3 online">RL</span>
+    <span class="chat-name">Rose Landry<span class="hide"> - </span><small>Active now</small></span>
+    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span></span>
+  </p>
+  <div class="mob-body">
+    <p class="mob-sys">Today 09:41</p>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>are you coming to set tonight</p>
+    </div>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>bring snacks. real ones</p>
+    </div>
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>I bring chips</p>
+      <span class="reacts"><span class="hide">[Reaction: </span>&#128518;<span class="hide">]</span></span>
+    </div>
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>and Shane, who is also a snack</p>
+    </div>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>absolutely not</p>
+      <span class="reacts"><span class="hide">[Reaction: </span>&#10084;&#65039;<span class="hide">]</span></span>
+    </div>
+  </div>
+  <p class="footer">
+    <span class="ic ic-camera">&#128247;</span>
+    <span class="ic ic-image">&#128444;</span>
+    <span class="ic ic-mic">&#127908;</span>
+    <span class="msgbar">Aa</span>
+    <span class="fbm-like">&#128077;</span>
+  </p>
+</div>
+
+<pre><code>&lt;div class="mob fbm theme-dark"&gt;</code></pre>
+
+</details>
+
+<h4 id="s24-4-2">24.4.2 Header</h4>
+
+<p>The header is a <code>mob-header</code> line: the back arrow, the picture, the name, and the call buttons on the right. Under the name, in a <code>&lt;small&gt;</code>, is whatever Messenger says about them, like "Active now". Add <code>online</code> to the picture for the green dot:</p>
+
+<div class="mob fbm">
+  <p class="mob-header">
+    <span class="back"><span class="ic ic-back">&#8592;</span></span>
+    <span class="avatar colour3 online">RL</span>
+    <span class="chat-name">Rose Landry<span class="hide"> - </span><small>Active now</small></span>
+    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="avatar colour3 online"&gt;RL&lt;/span&gt;
+  &lt;span class="chat-name"&gt;Rose Landry&lt;span class="hide"&gt; - &lt;/span&gt;&lt;small&gt;Active now&lt;/small&gt;&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>The <code>hide</code> span keeps the name and "Active now" apart for readers with the workskin off.</p>
+
+<h4 id="s24-4-3">24.4.3 Messages</h4>
+
+<p>The messages go in a <code>mob-body</code> div. Each one is a <code>msg</code> div, with <code>in</code> for a message you got, grey on the left, or <code>out</code> for one you sent, blue on the right. The words go in a <code>&lt;p&gt;</code> inside it, starting with the speaker's name in a <code>hide</code> span, the same as WhatsApp (see <a href="core.html#s2-2-1">Who's Talking</a>):</p>
+
+<div class="mob fbm">
+  <div class="mob-body">
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>are you coming to set tonight</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg in"&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;are you coming to set tonight&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>A <code>mob-sys</code> line, like "Today 09:41" at the top of Rose's chat, is a time in the middle, between messages.</p>
+
+<h5 id="s24-4-3-1">24.4.3.1 Reactions</h5>
+
+<p>A reaction sits on the bottom corner of a message. Put a <code>reacts</code> span last inside the message, after the <code>&lt;p&gt;</code>, with the emoji in it. The <code>hide</code> spans around the emoji say it's a reaction, for readers with the workskin off:</p>
+
+<div class="mob fbm">
+  <div class="mob-body">
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>I bring chips</p>
+      <span class="reacts"><span class="hide">[Reaction: </span>&#128518;<span class="hide">]</span></span>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out"&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I bring chips&lt;/p&gt;
+  &lt;span class="reacts"&gt;&lt;span class="hide"&gt;[Reaction: &lt;/span&gt;&amp;#128518;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: names in a group chat</summary>
+
+<p>In a group chat, Messenger shows the name over a message from someone else. Put a <code>who</code> line before their message, with the name in it:</p>
+
+<div class="mob fbm">
+  <div class="mob-body">
+    <p class="who">Rose</p>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>who is bringing snacks</p>
+    </div>
+    <p class="who">Shane</p>
+    <div class="msg in">
+      <p><span class="hide"><em>Shane:</em> </span>fruit</p>
+    </div>
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>chips</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob-body"&gt;
+  &lt;p class="who"&gt;Rose&lt;/p&gt;
+  &lt;div class="msg in"&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;who is bringing snacks&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="who"&gt;Shane&lt;/p&gt;
+  &lt;div class="msg in"&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;fruit&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="msg out"&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;chips&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Keep the hidden name in the message too, so it still reads right with the workskin off.</p>
+
+</details>
+
+<h4 id="s24-4-4">24.4.4 Footer</h4>
+
+<p>The message bar is a <code>footer</code> line at the bottom: the camera, photo and microphone buttons, the <code>msgbar</code> box with "Aa" in it, and the thumbs up in an <code>fbm-like</code> span:</p>
+
+<div class="mob fbm">
+  <p class="footer">
+    <span class="ic ic-camera">&#128247;</span>
+    <span class="ic ic-image">&#128444;</span>
+    <span class="ic ic-mic">&#127908;</span>
+    <span class="msgbar">Aa</span>
+    <span class="fbm-like">&#128077;</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;
+  &lt;span class="ic ic-image"&gt;&amp;#128444;&lt;/span&gt;
+  &lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;
+  &lt;span class="msgbar"&gt;Aa&lt;/span&gt;
+  &lt;span class="fbm-like"&gt;&amp;#128077;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>Change "Aa" to show a message someone is halfway through typing, and leave the footer out for a chat with no message bar.</p>
         </div>
       </div>
 
