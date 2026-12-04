@@ -1,6 +1,7 @@
 # Publishes the live site. Every time something is merged into main,
 # the site files are copied to the gh-pages branch, which GitHub Pages serves.
-# Draft previews in gh-pages/pr-preview/ are left alone.
+# Draft previews in gh-pages/pr-preview/ are left alone, apart from
+# previews of closed pull requests, which get cleared out.
 name: Publish site
 
 on:
@@ -10,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: read
 
 # Its own queue, so a draft preview can never push a publish run out of
 # line. Both push to gh-pages; the deploy step rebases and retries if they
@@ -32,3 +34,24 @@ jobs:
           folder: _site
           branch: gh-pages
           clean-exclude: pr-preview/
+      - name: Clear previews of closed pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin gh-pages
+          git worktree add pages origin/gh-pages
+          cd pages
+          for dir in pr-preview/pr-*; do
+            [ -d "$dir" ] || continue
+            n=${dir#pr-preview/pr-}
+            if [ "$(gh api repos/${{ github.repository }}/pulls/$n --jq .state)" = closed ]; then
+              git rm -rq "$dir"
+            fi
+          done
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Remove old previews"
+          for try in 1 2 3; do
+            git push origin HEAD:gh-pages && exit 0
+            git pull --rebase origin gh-pages
+          done
+          exit 1
