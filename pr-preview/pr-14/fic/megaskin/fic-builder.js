@@ -1792,7 +1792,7 @@
     return L.concat(["</div>"]);
   }
   function rdHTML(b) {
-    var L, cls = (b.theme ? " " + b.theme : "") + (b.scroll ? " " + b.scroll : "");
+    var L, cls = (b.theme ? " " + b.theme : "") + (b.scroll ? " " + b.scroll : ""), bar = b.rdPale && b.type !== "rdone" ? " pale-bar" : "";
     // on their own: a post, or a comment (with any replies)
     if (b.type === "rdone") return allEnt(b.msgs.map(function (m) {
       if (m.rdCm) return ['<div class="mob rd' + cls + '">'].concat(ind(rdCommentHTML((m.cms || [])[0] || {}), 1), ["</div>"]).join("\n");
@@ -1800,7 +1800,7 @@
     }).join("\n\n"));
     if (b.type === "rdthread") {
       var me = char(b.pov), m = b.msgs[0], cms = [];
-      L = ['<div class="mob rd app' + cls + '">', '  <p class="header">', '    <span class="ic ic-close">&#10005;</span>',
+      L = ['<div class="mob rd app' + cls + bar + '">', '  <p class="header">', '    <span class="ic ic-close">&#10005;</span>',
         '    <span class="rd-sub"><b>r/' + esc(t(b.rdSub)) + "</b>" + (t(b.rdHere) ? '<span class="rd-here">' + esc(t(b.rdHere)) + "</span>" : "") + "</span>",
         '    <span class="ic ic-search">&#128269;</span>', '    <span class="ic ic-rd-filter">&#9881;</span>', '    <span class="ic ic-menu">&#8942;</span>']
         .concat(me ? ["    " + circle("avatar", me, null)] : [], ["  </p>", '  <div class="app-screen">']);
@@ -1815,7 +1815,7 @@
       return allEnt(L.concat(["</div>"]).join("\n"));
     }
     // a subreddit's page: the banner, the subreddit's details, how it's sorted, then the posts
-    L = ['<div class="mob rd rd-feed app' + cls + '">', '  <p class="header">', '    <span class="ic ic-back">&#8592;</span>', '    <span class="ic ic-search">&#128269;</span>',
+    L = ['<div class="mob rd rd-feed app' + cls + bar + '">', '  <p class="header">', '    <span class="ic ic-back">&#8592;</span>', '    <span class="ic ic-search">&#128269;</span>',
       '    <span class="ic ic-share">&#8618;</span>', '    <span class="ic ic-menu">&#8942;</span>', "  </p>", '  <div class="app-screen">'];
     if (b.rdAbout !== false) {
       var det = [t(b.rdMembers) ? esc(t(b.rdMembers)) + " members" : "", t(b.rdOnline) ? '<span class="rd-online">' + esc(t(b.rdOnline)) + " online</span>" : ""].filter(Boolean).join(" &#183; ");
@@ -1837,6 +1837,7 @@
     var P = "blocks." + i, h = [];
     h.push('<div class="fb-grid"><div>' + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div><div>" +
       field(P + ".scroll", b.type === "rdone" ? "Long posts" : "Long threads", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>");
+    if (b.type !== "rdone") h.push(field(P + ".rdPale", "Pale bar (black icons)", { type: "check" }));
     h.push('<div class="fb-grid"><div>' + field(P + ".rdSub", "Subreddit (no r/)", { ph: "hockey" }) + "</div><div>" + field(P + ".rdSubCol", "Its picture's colour", { type: "select", options: Object.keys(COLOURS).map(function (k) { return [k, "Colour " + k + ": " + COLOUR_NAMES[k]]; }) }) + "</div><div>" +
       field(P + ".rdSubIni", "Letter on it", { ph: (t(b.rdSub).charAt(0) || "h").toUpperCase() }) + "</div></div>");
     if (b.type === "rdthread") {
@@ -3148,6 +3149,7 @@
     "blocks.N.rdSub:rd": "The subreddit's name, without the r/, like hockey.",
     "blocks.N.rdSubCol:rd": "The colour of the subreddit's round picture.",
     "blocks.N.rdSubIni:rd": "The letter on the subreddit's picture. Leave it empty for the first letter of its name.",
+    "blocks.N.rdPale:rd": "Turns the top bar's words and icons black, for a pale bar. Leave it unticked for white ones.",
     "blocks.N.rdHere:rd": "The small line under the subreddit's name at the top, like '2.1k people are here'. Leave it empty for none.",
     "blocks.N.pov:rd": "Whose picture goes at the top right, as if it's their phone. Pick 'Nobody's' to leave it out.",
     "blocks.N.rdJump:rd": "The round arrow button near the bottom, for jumping to the next comment.",
@@ -5030,7 +5032,7 @@
     var el = els[0], b, sc;
     if (el.classList.contains("rd-feed")) {
       if (els.length !== 1) no();
-      b = newBlock("rdfeed"); settings(b, el, "rd", function (c) { return c === "app" || c === "rd-feed"; });
+      b = newBlock("rdfeed"); settings(b, el, "rd", function (c) { if (c === "pale-bar") return (b.rdPale = true); return c === "app" || c === "rd-feed"; });
       sc = el.querySelector(":scope > div.app-screen"); if (!sc) no();
       var ab = sc.querySelector(":scope > div.rd-about");
       b.rdAbout = !!ab;
@@ -5048,7 +5050,7 @@
     }
     if (el.classList.contains("app")) {
       if (els.length !== 1) no();
-      b = newBlock("rdthread"); b.rdSub = ""; settings(b, el, "rd", function (c) { return c === "app"; });
+      b = newBlock("rdthread"); b.rdSub = ""; settings(b, el, "rd", function (c) { if (c === "pale-bar") return (b.rdPale = true); return c === "app"; });
       var hd = el.querySelector(":scope > p.header"), sb = hd && hd.querySelector(".rd-sub"); if (!sb) no();
       b.rdSub = sb.querySelector("b").textContent.replace(/^r\//, ""); var hr = sb.querySelector(".rd-here"); b.rdHere = hr ? hr.textContent : "";
       var hav = hd.querySelector(":scope > span.avatar");
