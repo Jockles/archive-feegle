@@ -601,6 +601,14 @@ window.FB_EXAMPLES = [
         { from: "Ilya Rozanov", text: "I am coming too", time: "30m", reacts: "\ud83d\udc4d 1" }] }]]
   },
   {
+    label: "Facebook: a feed",
+    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }],
+    chat: { type: "fbfeed", pov: "Ilya Rozanov" },
+    msgs: [["Rose Landry", "Night shoots all week. Someone please send snacks to set", { time: "2h", aud: "\ud83c\udf10",
+      photos: [{ desc: "A film set at night, lit by one big lamp" }], fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "24", fbC: "3", fbS: "2" }],
+      ["Shane Hollander", "Rink at 7. Bring skates, not excuses.", { time: "3h", aud: "\ud83c\udf10", fbReacts: "\ud83d\udc4d", fbN: "9", fbC: "1", liked: true }]]
+  },
+  {
     // Part 7 of Ilya's Big Gay Bromance: lots of WhatsApp chats on Ilya's phone and a tweet, with the story text left out
     label: "Many Chats, different types",
     // the fic's own profiles: they go in the profile CSS box, as if pasted in

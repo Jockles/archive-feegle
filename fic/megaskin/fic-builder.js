@@ -46,6 +46,7 @@
     dcdm: "Discord DM",
     mail: "Email",
     fbone: "Facebook posts",
+    fbfeed: "Facebook feed",
     raw: "HTML, as it was"
   };
   // email's Three quarter size, like a window on a computer: its class is only written here
@@ -1462,7 +1463,7 @@
     if (items.length && items[items.length - 1].tail) h += '<span class="hide">' + items[items.length - 1].tail + "</span>";
     return '<p class="counts">' + h + "</p>";
   }
-  function fbStat(cls, icon, word, n) { return '<p class="stat ' + cls + '">' + symbols(icon) + '<span class="fb-word"> ' + word + "</span>" + (t(n) ? '<span class="count"> ' + esc(t(n)) + "</span>" : "") + "</p>"; }
+  function fbStat(cls, icon, word, n) { return '<p class="stat ' + cls + '">' + symbols(icon) + '<span class="fb-word"> ' + word + '</span><span class="count">' + (t(n) ? " " + esc(t(n)) : "") + "</span></p>"; }
   function fbPostHTML(b, m) {
     var c = char(m.from); if (!c) return [];
     var L = [], detail = [t(m.time), m.aud === undefined ? "🌐" : m.aud].filter(Boolean).join(" · ");
@@ -1479,9 +1480,22 @@
     (m.cms || []).forEach(function (cm) { cms = cms.concat(fbCommentHTML(cm)); });
     if (m.sortOn || cms.length) L = L.concat(['<div class="fb-comments">'], m.sortOn ? ['<p class="fb-sort">' + esc(t(m.sortText) || "Most relevant") + " &#8964;</p>"] : [], cms, ["</div>"]);
     if (m.msgbar) L.push('<p class="footer"><span class="msgbar">' + symbols(esc(t(m.msgbarText) || "Write a comment…")) + "</span></p>");
-    return ['<div class="mob fb post' + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">'].concat(L, ["</div>"]);
+    // a post in the feed takes its theme from the feed
+    return ['<div class="mob fb post' + (b.type === "fbfeed" ? "" : themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "")) + '">'].concat(L, ["</div>"]);
   }
-  function fbHTML(b) { return b.msgs.map(function (m) { return fbPostHTML(b, m).join("\n"); }).filter(Boolean).join("\n\n"); }
+  // the feed: the top bar, "What's on your mind?" with the phone owner's picture, the posts, and the tabs along the bottom
+  var FB_TABS = [["home", 8962, "Home"], ["ig-follow", 128101, "Friends"], ["video", 127909, "Video"], ["tw-bell", 128276, "Notifications"], ["me", 128100, "Profile"]];
+  function fbHTML(b) {
+    var posts = b.msgs.map(function (m) { return fbPostHTML(b, m).join("\n"); }).filter(Boolean);
+    if (b.type !== "fbfeed") return posts.join("\n\n");
+    var me = char(b.pov) || S.cast[0];
+    var L = ['<div class="mob fb-feed app' + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '<div class="app-screen">',
+      '<p class="header"><span class="ic ic-ig-lines">&#8801;</span><span class="logo">facebook</span><span class="ic ic-add">+</span><span class="ic ic-search">&#128269;</span><span class="ic ic-x-chat-outline">&#128172;</span></p>',
+      '<p class="fb-composer">' + (me ? circle("avatar", me, null) : "") + '<span class="msgbar">What\'s on your mind?</span><span class="ic ic-image">&#128444;</span></p>'];
+    L = L.concat(posts, ["</div>"]);
+    L.push('<p class="nav">' + FB_TABS.map(function (x, k) { return "<span" + (k === (+b.fbTab || 0) ? ' class="on"' : "") + '><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("") + "</p>");
+    return L.concat(["</div>"]).join("\n");
+  }
 
   // the form for one post, in the order it shows: the top, the words, the photo, the numbers and buttons, the comments, the comment box
   function fbCommentRows(bi, mi, list, P, path) {
@@ -3475,6 +3489,7 @@
     igone: "One post per line, starting with who's posting and a colon, then the caption. Each post gets its own box. New names are added to the cast.",
     tbfeed: "One post per line, starting with who's posting and a colon, then the post. New names are added to the cast.",
     tbone: "One post per line, starting with who's posting and a colon, then the post. Each post gets its own box. New names are added to the cast.",
+    fbfeed: "One post per line, starting with who's posting and a colon, then the words. New names are added to the cast.",
     fbone: "One post per line, starting with who's posting and a colon, then the words. Each post gets its own box. New names are added to the cast.",
     tbold: "One post per line, starting with who's posting and a colon, then the post. Each post gets its own box. New names are added to the cast.",
   };
@@ -3660,7 +3675,7 @@
 
   function blockCard(b, i) {
     var P = "blocks." + i, h = [], chat = isChat(b);
-    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : isMail(b) ? "mail" : b.type === "gm" ? "gm" : /^ig/.test(b.type) ? "ig" : /^tb/.test(b.type) ? "tb" : b.type === "fbone" ? "fb" : "tw";
+    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : isMail(b) ? "mail" : b.type === "gm" ? "gm" : /^ig/.test(b.type) ? "ig" : /^tb/.test(b.type) ? "tb" : /^fb/.test(b.type) ? "fb" : "tw";
     h.push('<section class="fb-block" data-i="' + i + '">');
     if (b.type === "raw") {
       // HTML that couldn't be read into boxes, kept just as it was
@@ -3696,9 +3711,14 @@
     if (isMail(b)) { h.push(mailSettings(b, i), "</section>"); helpKind = ""; return h.join(""); }
     if (chat) h.push(isDc(b) ? dcSettings(b, i) : chatSettings(b, i));
     else if (/^tb/.test(b.type)) h.push(tbSettings(b, i));
-    else if (b.type === "fbone") h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div><div>" +
-      field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
-      field(P + ".scroll", "Long posts", { type: "select", options: [["", "Scroll inside the box"], ["no-scroll", "Show it all"]] }) + "</div></div>");
+    else if (/^fb/.test(b.type)) {
+      var fbf = b.type === "fbfeed";
+      h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div><div>" +
+        field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
+        field(P + ".scroll", fbf ? "Long feeds" : "Long posts", { type: "select", options: [["", fbf ? "Scroll inside the phone" : "Scroll inside the box"], ["no-scroll", "Show it all"]] }) + "</div></div>");
+      if (fbf) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it? (their picture goes by What's on your mind?)", { type: "select", options: castOptions() }) + "</div><div>" +
+        field(P + ".fbTab", "Tab you're on", { type: "select", options: FB_TABS.map(function (x, k) { return [String(k), x[2]]; }) }) + "</div></div>");
+    }
     else if (/^ig/.test(b.type)) {
       var feed = b.type === "igfeed", era = igEra(b);
       h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".era", "Which look", { type: "select", re: true, options: [["", "Instagram now"], ["igc16", "Instagram (2016 to 2020)"], ["igc12", "Instagram (2012 to 2016)"]] }) + "</div>" +
@@ -3739,9 +3759,9 @@
       else if (b.type === "twfeed" && b.era !== "tw2020") h.push(grp(b, P, "grpTop", "Top bar", field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }), t(b.tabs)));
     }
     if (!chat) h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }), t(b.altPics)));
-    var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : /^tb/.test(b.type) ? tbRow : b.type === "fbone" ? fbRow : tweetRow;
+    var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : /^tb/.test(b.type) ? tbRow : /^fb/.test(b.type) ? fbRow : tweetRow;
     h.push('<ol class="fb-msgs">' + b.msgs.map(function (m, mi) { return row(b, i, m, mi); }).join("") + "</ol>");
-    var ph = chat ? "Ilya: are you awake\nShane: no\n-- Today 11:48 PM" : /^ig/.test(b.type) ? "Rose: made enough for the whole committee. nobody came. #galaprep\nScott: opening day" : /^tb/.test(b.type) ? "Luca: the fridge saga continues\nRose: this is the content I'm here for" : b.type === "fbone" ? "Rose: Night shoots all week. Someone please send snacks\nShane: made it home" : "Zim: Reminder to everyone...\nHolster: I played all through college...";
+    var ph = chat ? "Ilya: are you awake\nShane: no\n-- Today 11:48 PM" : /^ig/.test(b.type) ? "Rose: made enough for the whole committee. nobody came. #galaprep\nScott: opening day" : /^tb/.test(b.type) ? "Luca: the fridge saga continues\nRose: this is the content I'm here for" : /^fb/.test(b.type) ? "Rose: Night shoots all week. Someone please send snacks\nShane: made it home" : "Zim: Reminder to everyone...\nHolster: I played all through college...";
     // the add button goes straight under the list, apart from the box for typing lots at once
     var addOne = btn("msg-add:" + i, chat ? "+ Add a message" : b.type === "twthread" ? (b.msgs.length ? "+ Add a reply" : "+ Add the tweet") : /^(ig|tb|fb)/.test(b.type) ? "+ Add a post" : "+ Add a tweet");
     h.push("<p>" + addOne + "</p>");
@@ -5582,6 +5602,7 @@
 
   // Facebook posts: a run of them, one after another
   READERS.fb = function (els) {
+    if (els[0].classList.contains("fb-feed")) return fbFeedBack(els);
     var b = newBlock("fbone");
     settings(b, els[0], "fb", function (c) { return c === "post"; });
     els.forEach(function (el) {
@@ -5596,6 +5617,25 @@
     b.msgs.forEach(function (m) { m.text = untag(m.text); m.cms.forEach(fix); });
     return b;
   };
+  function fbFeedBack(els) {
+    var b = newBlock("fbfeed"); if (els.length !== 1) no();
+    settings(b, els[0], "fb-feed", function (c) { return c === "app"; });
+    var ks = kids(els[0]); if (ks.length !== 2 || !is(ks[0], "div.app-screen") || !is(ks[1], "p.nav")) no();
+    b.fbTab = String(Math.max(0, kids(ks[1]).findIndex(function (x) { return x.classList.contains("on"); })));
+    var sk = kids(ks[0]);
+    if (!is(sk[0], "p.header") || !is(sk[1], "p.fb-composer")) no();
+    sk.slice(2).forEach(function (d) { if (!is(d, "div.mob.fb.post") || d.classList.length !== 3) no(); b.msgs.push(fbPostBack(d)); });
+    // the phone owner's picture: a profile, someone already in the posts with the same picture, or else someone new (named by the initials, to rename)
+    var av = kids(sk[1])[0]; if (!is(av, "span.avatar")) no();
+    var sl = slugIn(av), same = S.cast.filter(function (c) { return canon(circle("avatar", c, null)) === canon(av.outerHTML); })[0];
+    var me = sl ? personBySlug(sl) : same || personByName(words(av) || "Me", false);
+    if (!sl && !same) looks(me, av);
+    b.pov = me.id;
+    var untag = function (s) { return s.replace(/<<@(.+?)>>/g, function (x, n) { return findCast(n) ? "@" + n : x; }); };
+    var fix = function (cm) { cm.text = untag(cm.text); cm.replies.forEach(fix); };
+    b.msgs.forEach(function (m) { m.text = untag(m.text); m.cms.forEach(fix); });
+    return b;
+  }
   // who: the picture (a profile's, or a one-off's) and the name beside it
   function fbWho(av, who) {
     if (!is(av, "span.avatar")) no();
@@ -5682,11 +5722,11 @@
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
   // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
-  var SPLIT_SAFE = ["+p.call-bar", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "fb:p.top", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["+p.call-bar", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
-  var FMT_BOXES = "mob fb dc tw-feed ig-feed tb-feed twc12-feed twc16-feed tw tw-reply ig igdm tb gm mail twdm wa imsg twc12 twc16".split(" ");
+  var FMT_BOXES = "mob fb fb-feed dc tw-feed ig-feed tb-feed twc12-feed twc16-feed tw tw-reply ig igdm tb gm mail twdm wa imsg twc12 twc16".split(" ");
   var FMT_BLOCK = "div p table thead tbody tr td th ul ol li details summary blockquote h1 h2 h3 h4 h5 h6 pre hr".split(" ");
   var FMT_VOID = ["img", "br", "hr", "input"];
   function fmtParse(text) {
@@ -6240,7 +6280,7 @@
     if (b.type === "twdm") return twdmHTML(b);
     if (b.type === "igfeed" || b.type === "igone") return igFeedHTML(b);
     if (/^tb(feed|one|old)$/.test(b.type)) return tbFeedHTML(b);
-    if (b.type === "fbone") return fbHTML(b);
+    if (b.type === "fbone" || b.type === "fbfeed") return fbHTML(b);
     if (b.type === "text") return storyHTML(b.html, b.bare);
     if (b.type === "igdm") return igdmHTML(b);
     if (isDc(b)) return dcHTML(b);
@@ -6261,7 +6301,7 @@
     if (is(el, ".mob.ig, .ig-feed")) return "ig";
     if (is(el, ".mob.tb, .tb-feed")) return "tb";
     if (is(el, ".mob.mail")) return "mail";
-    if (is(el, ".mob.fb")) return "fb";
+    if (is(el, ".mob.fb, .fb-feed")) return "fb";
     if (is(el, ".mob.gm")) return "gm";
     return "";
   }
@@ -6600,7 +6640,7 @@
       var app = n.nodeType === 1 && (appOf(n) || appOf((renamedEls([n]) || [n])[0])), last = pieces[pieces.length - 1];
       if (app && READERS[app]) {
         // single tweets and single posts are a run of boxes, one after another
-        if ((app === "twone" || app === "twcone" && n.classList.contains("twc12") === (last && last.els && last.els[0].classList.contains("twc12")) || app === "ig" && !n.classList.contains("ig-feed") || app === "fb" || app === "tb" && !n.classList.contains("tb-feed") && tbRunCls(n) === (last && last.els ? tbRunCls(last.els[0]) : "")) && !rest.trim() && last && last.els && appOf(last.els[0]) === app && !last.els[0].classList.contains("ig-feed")) last.els.push(n);
+        if ((app === "twone" || app === "twcone" && n.classList.contains("twc12") === (last && last.els && last.els[0].classList.contains("twc12")) || app === "ig" && !n.classList.contains("ig-feed") || app === "fb" && !n.classList.contains("fb-feed") || app === "tb" && !n.classList.contains("tb-feed") && tbRunCls(n) === (last && last.els ? tbRunCls(last.els[0]) : "")) && !rest.trim() && last && last.els && appOf(last.els[0]) === app && !last.els[0].classList.contains("ig-feed")) last.els.push(n);
         else { flush(); pieces.push({ els: [n] }); }
       } else if (n.nodeType === 1) rest += n.outerHTML;
       else if (n.nodeType === 3) rest += esc(n.nodeValue);
@@ -6891,7 +6931,7 @@
   // ---------- switching a chat or post to another kind ----------
 
   // the kinds that can swap for each other: chats with chats, and tweets and Instagram posts with each other
-  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "dc", "dcdm"], ["twfeed", "twthread", "twone", "igfeed", "igone"], ["tbfeed", "tbone", "tbold"]];
+  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "dc", "dcdm"], ["twfeed", "twthread", "twone", "igfeed", "igone"], ["tbfeed", "tbone", "tbold"], ["fbone", "fbfeed"]];
   function switchTo(b) {
     var g = SWITCH_GROUPS.filter(function (x) { return x.indexOf(b.type) >= 0; })[0];
     return g ? g.filter(function (k) { return k !== b.type; }) : [];
