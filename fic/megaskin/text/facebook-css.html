@@ -53,6 +53,37 @@
 
 <p>The words have a gap under each paragraph. The photo fills the width of the post, edge to edge, and a described photo is a grey box with the words in the middle.</p>
 
+<pre><code>/* a coloured background post: big words on a colour, in place of the photo. &lt;p class="fb-bg purple-pink"&gt;the words&lt;/p&gt;
+   Colours: red, purple, blue, black, yellow, pink. Gradients: purple-pink, orange-red, blue-teal. */
+#workskin .fb .fb-bg { display: flex; align-items: center; justify-content: center; min-height: 12.5em; margin: 0; padding: 1em 0.9em; background-color: #7b3fe4; color: #ffffff; font-size: 1.55em; font-weight: bold; line-height: 1.25; text-align: center; }
+#workskin .fb .fb-bg.red { background-color: #e9384f; }
+#workskin .fb .fb-bg.purple { background-color: #7b3fe4; }
+#workskin .fb .fb-bg.blue { background-color: #1877f2; }
+#workskin .fb .fb-bg.black { background-color: #1c1e21; }
+#workskin .fb .fb-bg.yellow { background-color: #ffd84d; color: #1c1e21; }
+#workskin .fb .fb-bg.pink { background-color: #ffc7d9; color: #1c1e21; }
+#workskin .fb .fb-bg.purple-pink { background-color: #b23fd6; background-image: linear-gradient(45deg, #7b2ff7 0%, #f13d8b 100%); }
+#workskin .fb .fb-bg.orange-red { background-color: #f4523b; background-image: linear-gradient(45deg, #ff9a2e 0%, #ee2a45 100%); }
+#workskin .fb .fb-bg.blue-teal { background-color: #1593c8; background-image: linear-gradient(45deg, #1f5fe0 0%, #14c8b5 100%); }</code></pre>
+
+<p>A coloured background is a big square-ish panel, at least <code>12.5em</code> tall, with the words large, bold and centred in it. Each colour word sets the colour, and the fades add a <code>linear-gradient</code> over it, so the plain colour underneath shows if the fade doesn't.</p>
+
+<pre><code>/* CHANGE THE BACKGROUND HERE: put class "own" on the panel, then pick a colour, a gradient (or both), and a text colour */
+#workskin .fb .fb-bg.own { background-color: #0f9d76; background-image: linear-gradient(135deg, #0f9d76 0%, #b6e35a 100%); color: #ffffff; }</code></pre>
+
+<p>This is <code>own</code>, for a background of your own.</p>
+
+<details>
+<summary>Options: your own background</summary>
+
+<ul>
+  <li><code>background-color</code> is a plain colour. On its own, take out the <code>background-image</code>.</li>
+  <li><code>background-image</code> is the fade: <code>135deg</code> is the direction, corner to corner, and the two colours are where it starts and ends.</li>
+  <li><code>color</code> is the words. Use a dark one on a light background.</li>
+</ul>
+
+</details>
+
 <pre><code>/* @names and links: bold and blue */
 #workskin .fb .fake-link, #workskin .fb a:not(.tl) { color: #0866ff; font-weight: bold; text-decoration: none; }</code></pre>
 
