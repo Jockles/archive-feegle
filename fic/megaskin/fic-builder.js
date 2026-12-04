@@ -1461,12 +1461,30 @@
     if (t(m.fbC)) items.push({ h: "<span>" + esc(t(m.fbC)) + " " + plural(m.fbC, "comment", "comments") + "</span>", tail: "" });
     if (t(m.fbS)) items.push({ h: "<span>" + esc(t(m.fbS)) + " " + plural(m.fbS, "share", "shares") + "</span>", tail: "" });
     if (!t(m.fbReacts) && !items.length) return "";
-    var h = t(m.fbReacts) ? '<span class="reacts">' + symbols(esc(t(m.fbReacts))) + "</span>" : "";
+    var h = t(m.fbReacts) ? '<span class="reacts">' + emojiList(t(m.fbReacts)).map(function (e) { return "<span>" + symbols(esc(e)) + "</span>"; }).join("") + "</span>" : "";
     items.forEach(function (x, k) { if (k) h += '<span class="hide">' + items[k - 1].tail + ", </span>"; h += x.h; });
     if (items.length && items[items.length - 1].tail) h += '<span class="hide">' + items[items.length - 1].tail + "</span>";
     return '<p class="counts">' + h + "</p>";
   }
-  function fbStat(cls, icon, word, n) { return '<p class="stat ' + cls + '">' + symbols(icon) + '<span class="fb-word"> ' + word + '</span><span class="count">' + (t(n) ? " " + esc(t(n)) : "") + "</span></p>"; }
+  // each emoji on its own, so the skin can overlap them (spaces between them are dropped)
+  function emojiList(s) {
+    s = s.replace(/\s+/g, "");
+    if (typeof Intl !== "undefined" && Intl.Segmenter) return Array.from(new Intl.Segmenter().segment(s), function (x) { return x.segment; });
+    return Array.from(s);
+  }
+  function fbStat(cls, icon, ic, word, n) { return '<p class="stat ' + cls + '"><span class="ic ic-' + ic + '">' + symbols(icon) + '</span><span class="fb-word"> ' + word + '</span><span class="count">' + (t(n) ? " " + esc(t(n)) : "") + "</span></p>"; }
+  // the number after a click on Like: one more, or one less if it starts liked (a number like 1.2K stays the same unless typed)
+  function fbLikeOn(m) {
+    if (t(m.fbOn)) return t(m.fbOn);
+    var n = t(m.fbN); if (!/^\d[\d,]*$/.test(n)) return n;
+    var v = +n.replace(/,/g, "") + (m.liked ? -1 : 1), out = String(Math.max(0, v));
+    return /,/.test(n) ? out.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : out;
+  }
+  // Like is a details box: a click turns it blue (or grey again, if it starts liked) and changes the number
+  function fbLike(m) {
+    return '<details class="stat likes' + (m.liked ? " liked" : "") + ' tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="fb-word"> Like</span><span class="count">' +
+      (t(m.fbN) ? ' <span class="off">' + esc(t(m.fbN)) + '</span><span class="on">' + esc(fbLikeOn(m)) + "</span>" : "") + "</span></summary></details>";
+  }
   function fbPostHTML(b, m) {
     var c = char(m.from); if (!c) return [];
     var L = [], detail = [t(m.time), m.aud === undefined ? "🌐" : m.aud].filter(Boolean).join(" · ");
@@ -1478,7 +1496,7 @@
       L.push('<p class="photo">' + (u ? '<img src="' + esc(u) + '" alt="' + esc(t(ph.alt)) + '">' : '<span class="img-desc">[' + esc(t(ph.desc) || "A photo") + "]</span>") + "</p>");
     });
     var counts = fbCounts(m); if (counts) L.push(counts);
-    L.push('<div class="stats">', fbStat("likes" + (m.liked ? " liked" : ""), "👍", "Like", m.fbN), fbStat("comments", "💬", "Comment", m.fbC), fbStat("shares", "↪", "Share", m.fbS), "</div>");
+    L.push('<div class="stats">', fbLike(m), fbStat("comments", "💬", "comment", "Comment", m.fbC), fbStat("shares", "↪", "forward", "Share", m.fbS), "</div>");
     var cms = [];
     (m.cms || []).forEach(function (cm) { cms = cms.concat(fbCommentHTML(cm)); });
     if (m.sortOn || cms.length) L = L.concat(['<div class="fb-comments">'], m.sortOn ? ['<p class="fb-sort">' + esc(t(m.sortText) || "Most relevant") + " &#8964;</p>"] : [], cms, ["</div>"]);
@@ -1531,7 +1549,8 @@
     h.push(field(P + ".text", "The words", { type: "area", rows: 3, ph: "Night shoots all week. Someone please send snacks to set @Shane" }) + fmtButtons());
     h.push(pictureRows(P, bi, mi, m, 1));
     h.push('<div class="fb-grid"><div>' + field(P + ".fbReacts", "Reaction emoji", { ph: "👍❤️😆" }) + "</div><div>" + field(P + ".fbN", "Reactions", { ph: "214" }) + "</div><div>" +
-      field(P + ".fbC", "Comments", { ph: "38" }) + "</div><div>" + field(P + ".fbS", "Shares", { ph: "12" }) + "</div><div>" + field(P + ".liked", "Liked", { type: "check" }) + "</div></div>");
+      field(P + ".fbC", "Comments", { ph: "38" }) + "</div><div>" + field(P + ".fbS", "Shares", { ph: "12" }) + "</div><div>" + field(P + ".liked", "Liked", { type: "check", re: true }) + "</div></div>");
+    if (t(m.fbN)) h.push(field(P + ".fbOn", "Reactions after a click on Like", { ph: fbLikeOn(Object.assign({}, m, { fbOn: "" })) }));
     h.push('<h4 class="fb-h">Comments</h4>' + field(P + ".sortOn", "Sort line above them", { type: "check", re: true }) + (m.sortOn ? field(P + ".sortText", "", { ph: "Most relevant", wrap: true }) : ""));
     if (m.cms.length) h.push(fbCommentRows(bi, mi, m.cms, P + ".cms", []));
     h.push("<p>" + btn("fbc-add:" + bi + ":" + mi, "+ Add a comment") + "</p>");
@@ -2184,6 +2203,8 @@
     "blocks.N.msgs.N.text:fb": "The post's words. Leave an empty line between paragraphs. @ and the name of anyone in the cast, like @Shane Hollander, goes bold and blue, like a tag. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.msgs.N.fbReacts:fb": "The reaction emoji beside the numbers, like 👍❤️😆. Facebook shows up to three.",
     "blocks.N.msgs.N.fbN:fb": "How many reactions. It shows on the Like button. Leave it empty for none.",
+    "blocks.N.msgs.N.liked:fb": "Starts the Like button blue, as if the phone owner has liked it. Readers can click Like to turn it on or off.",
+    "blocks.N.msgs.N.fbOn:fb": "The number Like shows once a reader clicks it. Leave it empty and it's one more than the reactions, or one less if the post starts liked. Type it for numbers like 1.2K.",
     "blocks.N.msgs.N.fbC:fb": "How many comments. It shows on the Comment button, and doesn't have to match the comments below.",
     "blocks.N.msgs.N.fbS:fb": "How many shares. It shows on the Share button.",
     "blocks.N.msgs.N.liked:fb": "Tick this if the person reading has liked it: the Like button goes blue.",
@@ -5743,7 +5764,7 @@
     }
     if (is(ks[0], "p.counts")) {
       inl(ks.shift()).forEach(function (n) {
-        if (is(n, "span.reacts")) m.fbReacts = n.textContent;
+        if (is(n, "span.reacts")) { if (kids(n).some(function (x) { return !is(x, "span") || x.attributes.length; })) no(); m.fbReacts = n.textContent; }
         else if (is(n, "span.hide")) return;
         else if (is(n, "span")) {
           var x = n.textContent.trim(), r;
@@ -5756,9 +5777,15 @@
     if (!is(ks[0], "div.stats")) no();
     var st = kids(ks.shift()); if (st.length !== 3) no();
     m.liked = st[0].classList.contains("liked");
-    [["fbN", "likes"], ["fbC", "comments"], ["fbS", "shares"]].forEach(function (x, k) {
-      if (!is(st[k], "p.stat." + x[1])) no();
-      var cnt = st[k].querySelector(".count"); if (cnt && !t(m[x[0]])) m[x[0]] = cnt.textContent.trim();
+    // Like: a details box (or an older plain line)
+    if (is(st[0], "details.stat.likes")) {
+      var off = st[0].querySelector(".count .off"), on = st[0].querySelector(".count .on");
+      if (off) { if (!t(m.fbN)) m.fbN = off.textContent.trim(); if (on && on.textContent.trim() !== fbLikeOn(m)) m.fbOn = on.textContent.trim(); }
+    } else if (is(st[0], "p.stat.likes")) { var lc = st[0].querySelector(".count"); if (lc && !t(m.fbN)) m.fbN = lc.textContent.trim(); }
+    else no();
+    [["fbC", "comments"], ["fbS", "shares"]].forEach(function (x, k) {
+      if (!is(st[k + 1], "p.stat." + x[1])) no();
+      var cnt = st[k + 1].querySelector(".count"); if (cnt && !t(m[x[0]])) m[x[0]] = cnt.textContent.trim();
     });
     if (is(ks[0], "div.fb-comments")) {
       var ck = kids(ks.shift());
@@ -5820,7 +5847,7 @@
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
   // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
-  var SPLIT_SAFE = ["+p.call-bar", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["+p.call-bar", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "-fb:div.stats > details.stat.tog", "-fb:div.stats > details.stat.liked.tog", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
