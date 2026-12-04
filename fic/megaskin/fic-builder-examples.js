@@ -688,6 +688,41 @@ window.FB_EXAMPLES = [
       ["Rose", "absolutely not", { waReacts: "\u2764\ufe0f" }]]
   },
   {
+    label: "Grindr: a chat",
+    cast: [{ name: "Ilya Rozanov", colour: "8" }, { name: "Luca", colour: "6" }],
+    chat: { type: "gr", pov: "Ilya Rozanov", sub: "282 feet away", online: true, bar: "empty" },
+    msgs: [["sys", "Thu, Dec 4"],
+      ["Ilya Rozanov", "You are in the caf\u00e9 by the rink?"],
+      ["Ilya Rozanov", "I can see the back of your head", { time: "9:41PM" }],
+      ["Luca", "lol are you watching me right now", { time: "9:42PM", grLike: true }],
+      ["Ilya Rozanov", "Yes. You have mustard on your sleeve", { time: "9:43PM", reply: 3 }],
+      ["grtap", "Luca tapped you"],
+      ["Ilya Rozanov", "", { photos: [{ desc: "A selfie: one raised eyebrow and a coffee cup" }], grOnce: true, time: "9:44PM" }],
+      ["Ilya Rozanov", "", { photos: [{ desc: "Location: the caf\u00e9 by the rink, Saint-Laurent" }], grMap: true }],
+      ["Ilya Rozanov", "Come say hi properly", { time: "9:45PM" }]]
+  },
+  {
+    label: "Grindr: a profile",
+    cast: [{ name: "Luca", colour: "6" }],
+    chat: { type: "grprof", from: "Luca", grAge: "27", grTag: "For You 23:59", grDesc: "Luca in a Montreal cap, grinning, a coffee in his hand",
+      grPills: [{ icon: "flame", text: "Tapped you 1min ago" }, { icon: "eye", text: "Viewed you 10min ago" }], grOnline: "Online Now", sub: "282 feet away", grLines: "Hockey fan \u00b7 5'11\" | 170 lb | Toned" },
+    msgs: []
+  },
+  {
+    label: "Grindr: people nearby",
+    cast: [{ name: "Ilya Rozanov", colour: "8" }],
+    chat: { type: "grgrid", pov: "Ilya Rozanov", grViews: "12", grRowSub: "Refreshes in 23:59" },
+    msgs: [["", "", { grName: "Matt", grDesc: "A man on a bike, squinting", grRow: "foryou" }],
+      ["", "", { grName: "Kai", grDesc: "Sunglasses on a beach", grOnline: true, grRow: "foryou" }],
+      ["", "", { grName: "Leo", grDesc: "A dog in a bandana", grRow: "foryou" }],
+      ["", "", { grName: "Luca", grDesc: "A Montreal cap and a grin", grOnline: true, grFav: true }],
+      ["", "", { grName: "Marco", grDesc: "A gym mirror selfie", grOnline: true }],
+      ["", "", { grName: "Jayson", grDesc: "A man holding a fish", grOnline: true }],
+      ["", "", { grName: "Julio", grDesc: "A sunset, no face", grNew: true, grCount: "3" }],
+      ["", "", { grName: "DJ", grDesc: "A man in a suit, by a window", grOnline: true }],
+      ["", "", { grName: "Sam", grDesc: "Just a torso" }]]
+  },
+  {
     // Part 7 of Ilya's Big Gay Bromance: lots of WhatsApp chats on Ilya's phone and a tweet, with the story text left out
     label: "Many Chats, different types",
     // the fic's own profiles: they go in the profile CSS box, as if pasted in

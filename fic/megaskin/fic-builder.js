@@ -51,13 +51,16 @@
     rdthread: "Reddit thread",
     rdfeed: "Reddit subreddit",
     rdone: "Reddit posts",
+    gr: "Grindr chat",
+    grprof: "Grindr profile",
+    grgrid: "Grindr people nearby",
     raw: "HTML, as it was"
   };
   // email's Three quarter size, like a window on a computer: its class is only written here
   var MAIL_WINDOW = "window";
   // an opened email, on its own or answering an earlier one
   function isMail(b) { return b.type === "mail"; }
-  function isChat(b) { return b.type === "imsg" || b.type === "wa" || b.type === "twdm" || b.type === "igdm" || b.type === "fbm" || isDc(b); }
+  function isChat(b) { return b.type === "imsg" || b.type === "wa" || b.type === "twdm" || b.type === "igdm" || b.type === "fbm" || b.type === "gr" || isDc(b); }
   // Discord: a server channel, or a DM (one-to-one or a group)
   function isDc(b) { return b.type === "dc" || b.type === "dcdm"; }
   function dcDmChan(ch) { return /^(dm|at-symbol|dm-none|group|group-none)$/.test(ch || ""); }
@@ -112,6 +115,9 @@
     if (type === "dc" || type === "dcdm") { b.chan = type === "dc" ? "hashtag" : "dm"; b.sub = ""; b.typers = []; }
     if (type === "mail") { newMail(b); b.mails = [newMailItem()]; }
     if (type === "fbone" || type === "fbfeed") b.fbLook = "";
+    if (type === "gr") { b.sub = ""; b.online = true; }
+    if (type === "grprof") { b.from = b.pov; b.pov = ""; b.sub = ""; b.grPortrait = true; b.grPills = []; b.grOnline = "Online Now"; }
+    if (type === "grgrid") { b.grFilters = "Online (on)\nFresh\nAge\nPosition"; b.grRowTitle = "For You"; b.grTab = "1"; }
     if (isRd(b)) { b.pov = ""; b.rdSub = "hockey"; b.rdSubCol = "4"; b.rdSubIni = ""; b.rdJump = true; b.rdJoin = true; b.rdAbout = true; b.rdBtn = "joined"; b.rdSort = "Best"; }
     return b;
   }
@@ -1918,6 +1924,197 @@
     return h.concat(["</ol>"]).join("");
   }
 
+  // ---------- Grindr ----------
+
+  // a chat, someone's profile, or the grid of people nearby (Grindr is always dark)
+  function isGr(b) { return b.type === "gr" || b.type === "grprof" || b.type === "grgrid"; }
+  // Grindr's words keep their quote marks as they are, like the chapter writes them
+  function grEsc(s) { return allEnt(String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")); }
+  function grName(c) { return isProfile(c) ? pSpan("name", c, null, nameOf(c)) : grEsc(nameOf(c)); }
+  function grPic(u, alt, desc, land) {
+    u = picUrl(u);
+    return '<span class="photo">' + (u ? "<img " + (land ? 'class="landscape" ' : "") + 'src="' + esc(u) + '" alt="' + esc(t(alt)) + '">' : '<span class="img-desc">[' + grEsc(t(desc)) + "]</span>") + "</span>";
+  }
+  function grBox(b, cls) { return ["mob", "gr"].concat(cls ? [cls] : [], b.width ? [b.width] : [], b.scroll ? [b.scroll] : []).join(" "); }
+  // a message with a photo, a video or a map is a gallery: no words, and no tail
+  function grGallery(m) { return !!(m.photos.length || m.vidMode === "real" && t(m.dcVideoSrc)); }
+  // the tail goes on the last message in a row: one with a time under it, or before someone else's
+  function grTail(b, mi) {
+    var m = b.msgs[mi], n = b.msgs[mi + 1];
+    if (m.grTail) return m.grTail === "1";
+    return !grGallery(m) && (!!t(m.time) || !n || n.from !== m.from || noteRow(n));
+  }
+  function grChatHTML(b) {
+    var o = others(b), head = o[0], me = t(b.meLabel) || "Me";
+    var name = t(b.title) ? grEsc(t(b.title)) : head ? grName(head) : "Someone";
+    var L = ['<div class="' + grBox(b) + '">'];
+    if (b.grHead !== false) {
+      L.push('  <p class="mob-header">', '    <span class="back"><span class="ic ic-back">&#8592;</span></span>');
+      if (head) L.push("    " + circle("avatar", head, null));
+      L.push('    <span class="chat-name' + (b.online ? " online" : "") + '">' + name + "</span>" + (t(b.sub) ? '<span class="hide"> - </span>' : ""));
+      if (t(b.sub)) L.push("    <span>" + grEsc(t(b.sub)) + "</span>");
+      L.push('    <span class="btns"><span class="ic ic-gr-badge">&#127941;</span><span class="ic ic-gr-album">&#128444;</span><span class="ic ic-menu">&#8943;</span></span>', "  </p>");
+    }
+    L.push('  <div class="mob-body">');
+    var body = [];
+    b.msgs.forEach(function (m, mi) {
+      if (m.from === "sys") { body.push('<p class="mob-sys">' + allEnt(fmt(m.text)) + "</p>"); return; }
+      if (m.from === "grtap") { body.push('<p class="mob-sys gr-tap"><span class="ic ic-gr-flame">&#128293;</span> ' + allEnt(fmt(m.text)) + "</p>"); return; }
+      var c = char(m.from); if (!c) return;
+      var out = m.from === b.pov, side = out ? "out" : "in", label = out ? me : nameOf(c), gal = grGallery(m);
+      body.push('<div class="msg ' + side + (grTail(b, mi) ? " tail" : "") + (gal ? " gallery" : "") + (gal && m.grMap ? " gr-map" : "") + '">');
+      if (gal) {
+        body.push('  <p class="hide"><em>' + grEsc(label) + ":</em></p>");
+        var ph = m.photos[0];
+        body.push('  <p class="photos one">' + (ph ? grPic(ph.url, ph.alt, ph.desc, ph.land) : rdFrame(fbVideoTag(m))) + "</p>");
+        if (m.grOnce) body.push('  <p class="gr-once"><span class="ic ic-gr-once">&#9201;</span> View Once</p>');
+      } else {
+        var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo; })[0];
+        if (q && char(q.from)) body.push('  <p class="quote"><b>Reply to "' + grEsc(q.from === b.pov ? me : nameOf(char(q.from))) + '"</b><br>' + grEsc(quoteOf(q)) + "</p>");
+        else if (!q && t(m.grQText)) body.push('  <p class="quote"><b>Reply to "' + grEsc(t(m.grQWho)) + '"</b><br>' + grEsc(t(m.grQText)) + "</p>"); // a message from before the chat starts
+        body.push("  <p>" + hideLabel(label) + allEnt(mailFmt(t(m.text))) + "</p>");
+      }
+      body.push("</div>");
+      if (gal && !m.photos.length && t(m.vDesc)) body.push('<p class="video-desc">[' + grEsc(t(m.vDesc)) + "]</p>");
+      if (t(m.time)) body.push('<p class="time ' + side + '">' + grEsc(t(m.time)) + (!out && m.grLike ? ' <span class="gr-like">Double tap to like</span>' : "") + "</p>");
+    });
+    L = L.concat(ind(body, 2), ["  </div>"]);
+    if (b.bar === "empty" || b.bar === "typed") L.push('  <p class="footer">', '    <span class="msgbar">' + (b.bar === "typed" ? allEnt(mailFmt(t(b.barText))) + '</span><span class="gr-send">Send</span>' : "Say something...</span>"),
+      '    <span class="btns"><span class="ic ic-camera">&#128247;</span><span class="ic ic-gr-album">&#128444;</span><span class="ic ic-gr-arrow">&#10148;</span></span>', "  </p>");
+    return L.concat(["</div>"]).join("\n");
+  }
+  var GR_PILL_ICONS = { flame: '<span class="ic ic-gr-flame">&#128293;</span> ', eye: '<span class="ic ic-gr-eye">&#128065;</span> ' };
+  function grProfHTML(b) {
+    var c = char(b.from), L = ['<div class="' + grBox(b, "gr-profile") + '">', '  <p class="mob-header">', '    <span class="ic ic-close">&#10005;</span>'];
+    if (t(b.grTag)) L.push('    <span class="btns"><span class="gr-tag">&#9733; ' + grEsc(t(b.grTag)) + "</span></span>");
+    L.push("  </p>", '  <div class="gr-photo">', '    <p class="photos one' + (b.grPortrait !== false ? " portrait" : "") + '">' + grPic(b.grImg, b.grAlt, b.grDesc, b.grLand) + "</p>");
+    var pills = (b.grPills || []).filter(function (p) { return t(p.text); });
+    if (pills.length) L.push('    <p class="gr-pills">' + pills.map(function (p) { return '<span class="gr-pill">' + (GR_PILL_ICONS[p.icon] || "") + grEsc(t(p.text)) + "</span>"; }).join("") + "</p>");
+    L.push("  </div>", '  <div class="gr-info">');
+    var name = t(b.title) ? grEsc(t(b.title)) : c ? grName(c) : "";
+    L.push('    <p class="chat-name">' + name + (t(b.grAge) ? ' <span class="gr-age">' + grEsc(t(b.grAge)) + "</span>" : "") + "</p>");
+    if (t(b.grOnline) || t(b.sub)) L.push("    <p>" + (t(b.grOnline) ? '<span class="online">' + grEsc(t(b.grOnline)) + "</span>" : "") + (t(b.sub) ? '<span class="ic ic-gr-arrow">&#10148;</span> ' + grEsc(t(b.sub)) : "") + "</p>");
+    t(b.grLines).split("\n").forEach(function (l) { if (l.trim()) L.push("    <p>" + grEsc(l.trim()) + "</p>"); });
+    L.push("  </div>");
+    if (b.grFoot !== false) {
+      L.push('  <p class="footer">');
+      if (b.grMinus !== false) L.push('    <span class="gr-minus"><span class="ic ic-gr-minus">&#8722;</span></span>');
+      L.push('    <span class="msgbar">' + grEsc(t(b.barText) || "Say something...") + "</span>");
+      if (b.grTapBtn !== false) L.push('    <span class="ic ic-gr-flame">&#128293;</span>');
+      if (b.grChatBtn !== false) L.push('    <span class="ic ic-gr-chat">&#128172;</span>');
+      L.push("  </p>");
+    }
+    return L.concat(["</div>"]).join("\n");
+  }
+  // the filters: one per line, with (on) after the one that's switched on
+  function grFilters(b) { return t(b.grFilters).split("\n").map(function (l) { var on = /\s*\(on\)\s*$/.test(l); return { on: on, text: l.replace(/\s*\(on\)\s*$/, "").trim() }; }).filter(function (f) { return f.text; }); }
+  var GR_NAV = [["gr-star", "&#9733;", "Favourites"], ["gr-mask", "&#127917;", "Right Now"], ["gr-chat", "&#128172;", "Inbox"], ["gr-xtra", "XTRA", "XTRA"]];
+  function grTile(m) {
+    return '<p class="gr-tile' + (m.grOnline ? " online" : "") + (m.grFav ? " fav" : "") + (m.grNew ? " new" : "") + '">' + grPic(m.grImg, m.grAlt, m.grDesc, m.grLand) +
+      '<span class="gr-name">' + grEsc(t(m.grName)) + "</span>" + (t(m.grCount) ? '<span class="gr-count">' + grEsc(t(m.grCount)) + "</span>" : "") + "</p>";
+  }
+  function grGridHTML(b) {
+    var me = char(b.pov), L = ['<div class="' + grBox(b, "gr-grid") + '">', '  <p class="mob-header">'];
+    if (me) L.push("    " + circle("avatar", me, null));
+    L.push('    <span class="msgbar"><span class="ic ic-gr-explore">&#128640;</span>Explore</span>');
+    if (t(b.grViews)) L.push('    <span class="gr-views"><span class="ic ic-gr-eye">&#128065;</span>' + grEsc(t(b.grViews)) + "</span>");
+    L.push("  </p>");
+    var fs = grFilters(b);
+    if (b.grFilterBar !== false) L.push('  <p class="gr-filters"><span class="ic ic-gr-filter">&#9776;</span><span class="ic ic-gr-star">&#9733;</span>' + fs.map(function (f) { return "<span" + (f.on ? ' class="on"' : "") + ">" + grEsc(f.text) + "</span>"; }).join("") + "</p>");
+    L.push('  <div class="mob-body">');
+    var fy = b.msgs.filter(function (m) { return m.grRow === "foryou"; }), grid = b.msgs.filter(function (m) { return m.grRow !== "foryou"; });
+    if (fy.length) {
+      if (t(b.grRowTitle)) L.push('    <p class="gr-row-title">' + grEsc(t(b.grRowTitle)) + (t(b.grRowSub) ? " <span>" + grEsc(t(b.grRowSub)) + "</span>" : "") + "</p>");
+      L.push('    <div class="gr-foryou">'); fy.forEach(function (m) { L.push("      " + grTile(m)); }); L.push("    </div>");
+    }
+    if (grid.length) { L.push('    <div class="gr-tiles">'); grid.forEach(function (m) { L.push("      " + grTile(m)); }); L.push("    </div>"); }
+    L.push("  </div>");
+    if (b.grBoost !== false) L.push('  <p class="gr-boost"><span class="ic ic-gr-boost">&#9889;</span></p>');
+    if (b.grNav !== false) L.push('  <p class="nav">' + GR_NAV.map(function (n, k) { return '<span class="ic ic-' + n[0] + (String(k) === String(b.grTab) ? " on" : "") + '">' + n[1] + "</span>"; }).join("") + "</p>");
+    return L.concat(["</div>"]).join("\n");
+  }
+  function grHTML(b) { return b.type === "grprof" ? grProfHTML(b) : b.type === "grgrid" ? grGridHTML(b) : grChatHTML(b); }
+
+  // ---------- Grindr: the boxes ----------
+
+  function grLook(b, P, what) {
+    return '<div class="fb-grid"><div>' + field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
+      field(P + ".scroll", what, { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>";
+  }
+  function grChatSettings(b, i) {
+    var P = "blocks." + i, h = [];
+    h.push("<details" + (b.open ? " open" : "") + ' data-open="' + P + '.open"><summary>Chat settings</summary>');
+    h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it?", { type: "select", re: true, options: castOptions() }) + "</div><div>" + field(P + ".meLabel", "Hidden label on their messages", { ph: "Me" }) + "</div></div>");
+    h.push(grLook(b, P, "Long chats"));
+    h.push('<div class="fb-grid"><div>' + field(P + ".title", "Name at the top", { ph: "The other person's name" }) + "</div><div>" + field(P + ".sub", "How far away", { ph: "282 feet away" }) + "</div><div>" +
+      field(P + ".online", "Green online dot", { type: "check" }) + "</div></div>");
+    h.push('<p class="hint">Grindr is always dark, so there\'s no light or dark choice.</p></details>');
+    return h.join("");
+  }
+  function grExtras(b, bi, m, mi, P) {
+    var h = ['<div class="fb-extras">'], gal = grGallery(m);
+    if (!gal) h.push('<p class="hint">Select some words in the message, then: ' + btn("fmt:tl", "Translation") + " " + btn("fmt:egg", "Easter egg") + " " + btn("fmt:link", "Fake link") + "</p>" + replyField(b, P, mi) +
+      ('<div class="fb-grid"><div>' + field(P + ".grQWho", "Or replying to someone's earlier message: who", { ph: "Luca" }) + "</div><div>" + field(P + ".grQText", "What it said", { ph: "lol are you watching me right now" }) + "</div></div>"));
+    h.push('<p class="hint">A photo or a map (the message\'s words don\'t show with one):</p>');
+    m.photos.slice(0, 1).forEach(function (p, k) {
+      var K = P + ".photos." + k;
+      h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + btn("photo-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
+        field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + field(K + ".land", "Landscape picture", { type: "check" }) + "</div>");
+    });
+    if (!m.photos.length) {
+      h.push(btn("photo-add:" + bi + ":" + mi, "+ Picture"));
+      h.push(field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["real", "A video that really plays (its embed code or link)"]] }));
+      if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
+        field(P + ".vDesc", "", { ph: "Describe the video, for readers who can't play it", wrap: true }));
+    }
+    h.push('<div class="fb-grid"><div>' + field(P + ".grOnce", "View Once (photo or video)", { type: "check" }) + "</div><div>" + field(P + ".grMap", "A location (map pin on the photo)", { type: "check" }) + "</div></div>");
+    h.push('<div class="fb-grid">' + (m.from !== b.pov ? "<div>" + field(P + ".grLike", "Double tap to like (after the time)", { type: "check" }) + "</div>" : "") +
+      "<div>" + field(P + ".grTail", "Tail", { type: "select", options: [["", "On the last in a row"], ["1", "Always"], ["0", "Never"]] }) + "</div></div>");
+    return h.concat(["</div>"]).join("");
+  }
+  function grProfSettings(b, i) {
+    var P = "blocks." + i, h = [];
+    if (!b.grPills) b.grPills = [];
+    h.push(grLook(b, P, "Long profiles"));
+    h.push('<div class="fb-grid"><div>' + field(P + ".from", "Whose profile", { type: "select", re: true, options: castOptions() }) + "</div><div>" + field(P + ".title", "Name shown", { ph: char(b.from) ? nameOf(char(b.from)) : "Luca" }) + "</div><div>" +
+      field(P + ".grAge", "Age", { ph: "27" }) + "</div></div>");
+    h.push(field(P + ".grTag", "Tag at the top right (after the star)", { ph: "For You 23:59" }));
+    h.push('<h4 class="fb-h">The photo</h4>' + field(P + ".grImg", "", { type: "url", ph: "Picture link" }) + field(P + ".grAlt", "", { ph: "Describe the picture (alt text)", wrap: true }) +
+      field(P + ".grDesc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + '<div class="fb-grid"><div>' + field(P + ".grPortrait", "Tall photo", { type: "check" }) + "</div><div>" + field(P + ".grLand", "Landscape picture", { type: "check" }) + "</div></div>");
+    h.push('<p class="hint">Pills over the photo:</p>');
+    b.grPills.forEach(function (p, k) {
+      var K = P + ".grPills." + k;
+      h.push('<div class="fb-row">' + field(K + ".icon", "", { type: "select", options: [["flame", "Flame"], ["eye", "Eye"], ["", "No icon"]] }) + field(K + ".text", "", { ph: "Tapped you 1min ago" }) + btn("grpill-del:" + i + ":" + k, "&times;", "Remove") + "</div>");
+    });
+    h.push(btn("grpill-add:" + i, "+ Pill"));
+    h.push('<h4 class="fb-h">The details</h4><div class="fb-grid"><div>' + field(P + ".grOnline", "Online line", { ph: "Online Now" }) + "</div><div>" + field(P + ".sub", "How far away", { ph: "282 feet away" }) + "</div></div>" +
+      field(P + ".grLines", "More lines, one per line", { type: "area", rows: 2, ph: "Hockey fan · 5'11\" | 170 lb | Toned" }));
+    h.push('<h4 class="fb-h">Footer</h4>' + field(P + ".grFoot", "Footer", { type: "check", re: true }));
+    if (b.grFoot !== false) h.push('<div class="fb-grid"><div>' + field(P + ".grMinus", "Minus button", { type: "check" }) + "</div><div>" + field(P + ".barText", "Message box", { ph: "Say something..." }) + "</div><div>" +
+      field(P + ".grTapBtn", "Tap button", { type: "check" }) + "</div><div>" + field(P + ".grChatBtn", "Chat button", { type: "check" }) + "</div></div>");
+    return h.join("");
+  }
+  function grGridSettings(b, i) {
+    var P = "blocks." + i, h = [];
+    h.push(grLook(b, P, "Long grids"));
+    h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it? (their picture goes at the top)", { type: "select", options: [["", "Nobody's"]].concat(castOptions()) }) + "</div><div>" + field(P + ".grViews", "Views", { ph: "12" }) + "</div></div>");
+    h.push(field(P + ".grFilterBar", "Filters", { type: "check", re: true }));
+    if (b.grFilterBar !== false) h.push(field(P + ".grFilters", "Filters, one per line", { type: "area", rows: 2, ph: "Online (on)\nFresh\nAge" }));
+    h.push('<div class="fb-grid"><div>' + field(P + ".grRowTitle", "For You row's title", { ph: "For You" }) + "</div><div>" + field(P + ".grRowSub", "After it", { ph: "Refreshes in 23:59" }) + "</div></div>");
+    h.push('<div class="fb-grid"><div>' + field(P + ".grBoost", "Boost button", { type: "check" }) + "</div><div>" + field(P + ".grNav", "Buttons along the bottom", { type: "check", re: true }) + "</div>" +
+      (b.grNav !== false ? "<div>" + field(P + ".grTab", "Page you're on", { type: "select", options: [["", "None"]].concat(GR_NAV.map(function (n, k) { return [String(k), n[2]]; })) }) + "</div>" : "") + "</div>");
+    return h.join("");
+  }
+  function grRow(b, bi, m, mi) {
+    var P = "blocks." + bi + ".msgs." + mi;
+    return '<li class="fb-msg"><div class="fb-row"><b>' + (m.grRow === "foryou" ? "For You " : "") + "Person " + (mi + 1) + "</b>" + rowTools(bi, mi, m, false) + "</div>" +
+      '<div class="fb-grid"><div>' + field(P + ".grName", "Name", { ph: "Luca" }) + "</div><div>" + field(P + ".grRow", "Where", { type: "select", re: true, options: [["", "The grid"], ["foryou", "The For You row"]] }) + "</div><div>" +
+      field(P + ".grCount", "Unread messages", { ph: "3" }) + "</div></div>" +
+      field(P + ".grImg", "", { type: "url", ph: "Picture link" }) + field(P + ".grAlt", "", { ph: "Describe the picture (alt text)", wrap: true }) + field(P + ".grDesc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) +
+      '<div class="fb-grid"><div>' + field(P + ".grOnline", "Online", { type: "check" }) + "</div><div>" + field(P + ".grFav", "Favourite (star)", { type: "check" }) + "</div><div>" +
+      field(P + ".grNew", "New (yellow frame)", { type: "check" }) + "</div><div>" + field(P + ".grLand", "Landscape picture", { type: "check" }) + "</div></div></li>";
+  }
+
   // ---------- Messenger ----------
 
   // a Messenger chat: the header (with the green online dot if ticked), the messages and the message bar
@@ -2993,6 +3190,58 @@
     for (var d = 0, q = "blocks.N.msgs.N.cms.N"; d < 8; d++, q += ".replies.N") HELP[q + "." + k + ":rd"] = x;
     if (/^rd(N|Voted|Click|On)$/.test(k)) HELP["blocks.N.msgs.N." + k + ":rd"] = x;
   });
+  // Grindr (helpKind "gr"; anything not here uses the chat help)
+  Object.assign(HELP, {
+    "blocks.N.meLabel:gr": "The hidden label before the phone owner's messages, for readers with the style off. Leave it empty for 'Me'.",
+    "blocks.N.title:gr": "The name at the top. Leave it empty to use the other person's name.",
+    "blocks.N.sub:gr": "How far away they are, under the name at the top, like '282 feet away'. Type anything you like. Leave it empty for none.",
+    "blocks.N.online:gr": "The green dot by the name, for someone who's online now.",
+    "blocks.N.bar:gr": "The bar at the bottom, with 'Say something...' and the camera, album and send buttons. 'Something half-typed' shows words the phone owner hasn't sent yet, with a yellow Send.",
+    "blocks.N.msgs.N.time:gr": "The time under the message, like 9:41PM. Grindr shows it under the last message in a row. Leave it empty for none.",
+    "blocks.N.msgs.N.text:gr": "The message. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
+    "blocks.N.msgs.N.grQWho:gr": "For a reply to a message that isn't in this chat: who sent it. It shows as 'Reply to \"Luca\"'.",
+    "blocks.N.msgs.N.grQText:gr": "The words of the message it's replying to.",
+    "blocks.N.msgs.N.grOnce:gr": "A 'View Once' line under the photo or video, for one that disappears after it's opened.",
+    "blocks.N.msgs.N.grMap:gr": "Makes the picture a shared location, with a yellow pin over it. Use a picture of the map, or describe the place in words.",
+    "blocks.N.msgs.N.grLike:gr": "'Double tap to like' after the time, under their message.",
+    "blocks.N.msgs.N.grTail:gr": "The little point on the bubble's bottom corner. It goes on the last message in a row by itself; pick Always or Never to change that.",
+    "blocks.N.from:grprof": "Whose profile it is. Their name comes from the cast.",
+    "blocks.N.title:grprof": "The name shown on the profile. Leave it empty to use their name from the cast.",
+    "blocks.N.grAge:grprof": "Their age, after the name. Leave it empty for none.",
+    "blocks.N.grTag:grprof": "The yellow tag at the top right, after a star, like 'For You 23:59'. Leave it empty for none.",
+    "blocks.N.grImg:grprof": "The big photo. " + PIC,
+    "blocks.N.grAlt:grprof": ALT,
+    "blocks.N.grDesc:grprof": "No picture? Describe it here instead, and the words show where the picture would be.",
+    "blocks.N.grPortrait:grprof": "A tall photo, the way Grindr shows them.",
+    "blocks.N.grLand:grprof": "Tick this if the picture is wider than it is tall.",
+    "blocks.N.grPills.N.text:grprof": "A little dark pill over the bottom of the photo, like 'Tapped you 1min ago', with a flame, an eye or no icon.",
+    "blocks.N.grOnline:grprof": "The green line under the name, like 'Online Now'. Leave it empty for none.",
+    "blocks.N.grLines:grprof": "Anything else, one line each, like their height and what they're into.",
+    "blocks.N.grFoot:grprof": "The bar at the bottom, with the minus button, 'Say something...' and the tap and chat buttons.",
+    "blocks.N.barText:grprof": "The words in the message box. Leave it empty for 'Say something...'.",
+    "blocks.N.grMinus:grprof": "The round minus button on the left.",
+    "blocks.N.grTapBtn:grprof": "The flame button, for a tap.",
+    "blocks.N.grChatBtn:grprof": "The chat button.",
+    "blocks.N.pov:grgrid": "Whose phone it is. Their round picture goes at the top left of the grid.",
+    "blocks.N.grViews:grgrid": "How many people viewed them, at the top right, with an eye. Leave it empty for none.",
+    "blocks.N.grFilterBar:grgrid": "The row of filter pills under the top bar.",
+    "blocks.N.grFilters:grgrid": "One filter per line. Put (on) after the one that's switched on, and it goes white.",
+    "blocks.N.grRowTitle:grgrid": "The title over the For You row. The row shows when someone is put in it.",
+    "blocks.N.grRowSub:grgrid": "The small words after the title, like 'Refreshes in 23:59'. Leave it empty for none.",
+    "blocks.N.grBoost:grgrid": "The round yellow Boost button over the bottom right of the grid.",
+    "blocks.N.grNav:grgrid": "The buttons along the bottom.",
+    "blocks.N.grTab:grgrid": "The button that's lit up yellow, for the page you're on.",
+    "blocks.N.msgs.N.grName:grgrid": "Their name across the bottom of the tile.",
+    "blocks.N.msgs.N.grRow:grgrid": "The grid, three to a row, or the For You row above it, which scrolls sideways.",
+    "blocks.N.msgs.N.grCount:grgrid": "A yellow number in the corner, for unread messages. Leave it empty for none.",
+    "blocks.N.msgs.N.grImg:grgrid": "Their picture. " + PIC,
+    "blocks.N.msgs.N.grAlt:grgrid": ALT,
+    "blocks.N.msgs.N.grDesc:grgrid": "No picture? Describe it here instead.",
+    "blocks.N.msgs.N.grOnline:grgrid": "The green dot before the name.",
+    "blocks.N.msgs.N.grFav:grgrid": "A yellow star after the name, for a favourite.",
+    "blocks.N.msgs.N.grNew:grgrid": "A yellow frame round the tile, for someone new.",
+    "blocks.N.msgs.N.grLand:grgrid": "Tick this if the picture is wider than it is tall."
+  });
   var helped = {}, helpKind = ""; // helpKind is "tw" while a Twitter/X block is drawn
   function help(path, kind) {
     kind = kind || helpKind;
@@ -3124,9 +3373,9 @@
   function speakerOptions(b) {
     if (isDc(b)) return castOptions().concat([["sys", "Date line"], ["dcnew", "NEW line"], ["dcjoin", "Someone joins or is added"], ["dcrenamed", "Group renamed"], ["dccall", "A call"]]);
     return S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov ? " (phone owner)" : "")]; })
-      .concat([["sys", "Date or notice line"]]).concat(b.type === "fbm" ? [] : [["typing", "Typing dots"]]);
+      .concat([["sys", "Date or notice line"]]).concat(b.type === "gr" ? [["grtap", "Tap (with a flame)"]] : b.type === "fbm" ? [] : [["typing", "Typing dots"]]);
   }
-  function noteRow(m) { return m.from === "sys" || m.from === "typing" || m.from === "dcnew" || m.from === "dcjoin" || m.from === "dccall" || m.from === "dcrenamed"; }
+  function noteRow(m) { return m.from === "sys" || m.from === "grtap" || m.from === "typing" || m.from === "dcnew" || m.from === "dcjoin" || m.from === "dccall" || m.from === "dcrenamed"; }
 
   function msgRow(b, bi, m, mi) {
     var P = "blocks." + bi + ".msgs." + mi, wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm", dc = isDc(b), h = [];
@@ -3135,7 +3384,7 @@
     h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, help: noteRow(m) ? m.from : "", options: speakerOptions(b) }));
     if (m.from === "typing" || m.from === "dcjoin") { typer(b, m); h.push(field(P + ".by", "", { type: "select", re: true, options: S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov && !dc ? " (phone owner)" : "")]; }) })); }
     if (m.from !== "typing") h.push(field(P + ".text", "", { ph: m.from === "sys" ? (dc ? "October 2, 2022" : "Today 11:48 PM") : m.from === "dcnew" ? "(a date, if you like)" : m.from === "dcrenamed" ? "PoseyRosey changed the group name: **Car of Doom**. <<Edit group>>" : m.from === "dccall" ? (m.missed ? "Missed call from irozanov" : "Call Ended") : m.from === "dcjoin" ? "Welcome, " + (char(m.by) ? dcPlain(char(m.by)) : "") + ". We hope you brought pizza." : m.photos.length || m.link ? "(no text, open extras for more)" : "Message", cls: "fb-text" }));
-    if ((wa || dc) && !noteRow(m) || m.from === "dcjoin" || m.from === "dcrenamed") h.push(field(P + ".time", "", { ph: dc ? (mi && b.msgs[mi - 1].from === m.from ? "(goes under it)" : "Today at 9:15 AM") : "09:15", cls: "fb-time" + (dc ? " fb-dctime" : "") }));
+    if ((wa || dc || b.type === "gr") && !noteRow(m) || m.from === "dcjoin" || m.from === "dcrenamed") h.push(field(P + ".time", "", { ph: dc ? (mi && b.msgs[mi - 1].from === m.from ? "(goes under it)" : "Today at 9:15 AM") : "09:15", cls: "fb-time" + (dc ? " fb-dctime" : "") }));
     h.push('<span class="fb-tools">' + (noteRow(m) ? "" : btn("msg-more:" + bi + ":" + mi, m.open ? "Less" : "Extras", "Extras for this message")) +
       btn("msg-up:" + bi + ":" + mi, "&uarr;", "Move up") + btn("msg-down:" + bi + ":" + mi, "&darr;", "Move down") +
       btn("msg-ins:" + bi + ":" + mi, "+", "Add a message under this one") + btn("msg-del:" + bi + ":" + mi, "&times;", "Delete this message") + "</span></div>");
@@ -3148,6 +3397,7 @@
         }).join("") + btn("callface-add:" + bi + ":" + mi, "+ Someone in the call") + "</div>");
     }
     if (m.open && dc && !noteRow(m)) h.push(dcExtras(b, bi, m, mi, P));
+    else if (m.open && b.type === "gr" && !noteRow(m)) h.push(grExtras(b, bi, m, mi, P));
     else if (m.open && b.type === "fbm" && !noteRow(m)) h.push('<div class="fb-extras"><p class="hint">Select some words in the message, then: ' + btn("fmt:tl", "Translation") + " " + btn("fmt:egg", "Easter egg") + " " + btn("fmt:link", "Fake link") + "</p>" +
       field(P + ".waReacts", "Reaction", { ph: "😆", cls: "fb-emoji" }) + "</div>");
     else if (m.open && !noteRow(m)) {
@@ -3826,7 +4076,7 @@
     if (dm && b.group) h.push("<div>" + field(P + ".plainNames", "Type the names (not the profiles' names)", { type: "check" }) + "</div>");
     if (dm) h.push("<div>" + field(P + ".nav", "App buttons", { type: "check", re: true }) + (b.nav ? field(P + ".badge", "Notifications number", { ph: "3" }) : "") + "</div>");
     h.push("</div>");
-    if (b.bar === "typed") h.push('<div class="fb-acct">' + field(P + ".barText", "Half-typed message", {}) + (b.type === "fbm" ? "" : field(P + ".cursor", "Flashing cursor", { type: "check" })) + "</div>");
+    if (b.bar === "typed") h.push('<div class="fb-acct">' + field(P + ".barText", "Half-typed message", {}) + (b.type === "fbm" || b.type === "gr" ? "" : field(P + ".cursor", "Flashing cursor", { type: "check" })) + "</div>");
     h.push("</details>");
     return h.join("");
   }
@@ -4184,7 +4434,7 @@
 
   function blockCard(b, i) {
     var P = "blocks." + i, h = [], chat = isChat(b);
-    helpKind = b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : b.type === "fbm" ? "fbm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : isMail(b) ? "mail" : b.type === "gm" ? "gm" : /^ig/.test(b.type) ? "ig" : /^tb/.test(b.type) ? "tb" : /^fb/.test(b.type) ? "fb" : isRd(b) ? "rd" : "tw";
+    helpKind = isGr(b) ? b.type : b.type === "twdm" ? "dm" : b.type === "igdm" ? "igdm" : b.type === "fbm" ? "fbm" : isDc(b) ? (b.type === "dcdm" ? "dcdm" : "dc") : chat ? "" : isMail(b) ? "mail" : b.type === "gm" ? "gm" : /^ig/.test(b.type) ? "ig" : /^tb/.test(b.type) ? "tb" : /^fb/.test(b.type) ? "fb" : isRd(b) ? "rd" : "tw";
     h.push('<section class="fb-block" data-i="' + i + '">');
     if (b.type === "raw") {
       // HTML that couldn't be read into boxes, kept just as it was
@@ -4218,7 +4468,9 @@
       '<span class="fb-tools">' + (switchTo(b).length ? btn("blk-switch:" + i, "Switch", "Switch to another kind of chat or post") : "") + btn("blk-up:" + i, "&uarr;", "Move up") + btn("blk-down:" + i, "&darr;", "Move down") + btn("blk-del:" + i, "&times;", "Delete this") + "</span></div>");
     if (b.fold) { helpKind = ""; return h.concat(["</section>"]).join(""); }
     if (isMail(b)) { h.push(mailSettings(b, i), "</section>"); helpKind = ""; return h.join(""); }
-    if (chat) h.push(isDc(b) ? dcSettings(b, i) : chatSettings(b, i));
+    if (chat) h.push(isDc(b) ? dcSettings(b, i) : b.type === "gr" ? grChatSettings(b, i) : chatSettings(b, i));
+    else if (b.type === "grprof") h.push(grProfSettings(b, i));
+    else if (b.type === "grgrid") h.push(grGridSettings(b, i));
     else if (/^tb/.test(b.type)) h.push(tbSettings(b, i));
     else if (isRd(b)) h.push(rdSettings(b, i));
     else if (/^fb/.test(b.type)) {
@@ -4269,14 +4521,15 @@
       if (twcYear(b)) h.push(twcSettings(b, i));
       else if (b.type === "twfeed" && b.era !== "tw2020") h.push(grp(b, P, "grpTop", "Top bar", field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }), t(b.tabs)));
     }
-    if (!chat) h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }), t(b.altPics)));
-    var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : /^tb/.test(b.type) ? tbRow : /^fb/.test(b.type) ? fbRow : isRd(b) ? rdRow : tweetRow;
+    if (!chat && b.type !== "grprof") h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }), t(b.altPics)));
+    var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : /^tb/.test(b.type) ? tbRow : /^fb/.test(b.type) ? fbRow : isRd(b) ? rdRow : b.type === "grgrid" ? grRow : tweetRow;
     h.push('<ol class="fb-msgs">' + b.msgs.map(function (m, mi) { return row(b, i, m, mi); }).join("") + "</ol>");
     var ph = chat ? "Ilya: are you awake\nShane: no\n-- Today 11:48 PM" : /^ig/.test(b.type) ? "Rose: made enough for the whole committee. nobody came. #galaprep\nScott: opening day" : /^tb/.test(b.type) ? "Luca: the fridge saga continues\nRose: this is the content I'm here for" : /^fb/.test(b.type) ? "Rose: Night shoots all week. Someone please send snacks\nShane: made it home" : "Zim: Reminder to everyone...\nHolster: I played all through college...";
     // the add button goes straight under the list, apart from the box for typing lots at once
     var addOne = btn("msg-add:" + i, chat ? "+ Add a message" : b.type === "twthread" ? (b.msgs.length ? "+ Add a reply" : "+ Add the tweet") : /^(ig|tb|fb|rd)/.test(b.type) ? "+ Add a post" : "+ Add a tweet");
-    if (!(b.type === "rdthread" && b.msgs.length)) h.push("<p>" + addOne + "</p>");
-    if (!isRd(b)) h.push('<div class="fb-script">' + field(P + ".script", chat ? "Type or paste messages" : /^(ig|tb|fb|rd)/.test(b.type) ? "Type or paste posts" : "Type or paste tweets", { type: "area", rows: 4, ph: ph }) +
+    if (b.type === "grgrid") addOne = btn("msg-add:" + i, "+ Add a person");
+    if (!(b.type === "rdthread" && b.msgs.length) && b.type !== "grprof") h.push("<p>" + addOne + "</p>");
+    if (!isRd(b) && b.type !== "grprof" && b.type !== "grgrid") h.push('<div class="fb-script">' + field(P + ".script", chat ? "Type or paste messages" : /^(ig|tb|fb|rd)/.test(b.type) ? "Type or paste posts" : "Type or paste tweets", { type: "area", rows: 4, ph: ph }) +
       '<p class="hint">' + (SCRIPT_HINTS[chat ? "chat" : b.type]) + "</p>" +
       btn("script:" + i, chat ? "Add these messages" : /^(ig|tb|fb|rd)/.test(b.type) ? "Add these posts" : "Add these tweets") + "</div>");
     // the footer comes after everything in it
@@ -4515,6 +4768,159 @@
   }
 
   var READERS = {};
+  // ---------- Grindr: reading it back ----------
+
+  function grPicBack(sp, o, k) {
+    // k: the names of the url, alt, description and landscape fields
+    var x = kids(sp); if (!is(sp, "span.photo") || x.length !== 1) no(); x = x[0];
+    if (is(x, "img")) { var cl = x.className; if (cl && cl !== "landscape") no(); o[k[0]] = x.getAttribute("src") || ""; o[k[1]] = x.getAttribute("alt") || ""; o[k[3]] = cl === "landscape"; }
+    else if (is(x, "span.img-desc")) o[k[2]] = x.textContent.replace(/^\[|\]$/g, "");
+    else no();
+  }
+  var GR_K = ["grImg", "grAlt", "grDesc", "grLand"];
+  function grChatBack(el) {
+    var b = newBlock("gr"); settings(b, el, "gr");
+    var ks = kids(el), head = ks[0], av = null, cn = null, them = null;
+    b.title = ""; b.sub = ""; b.online = false; b.grHead = is(head, "p.mob-header");
+    if (b.grHead) {
+      ks.shift();
+      var hk = kids(head);
+      if (!is(hk.shift(), "span.back")) no();
+      if (is(hk[0], "span.avatar")) av = hk.shift();
+      cn = hk.shift(); if (!is(cn, "span.chat-name")) no();
+      b.online = cn.classList.contains("online");
+      if (is(hk[0], "span.hide")) { hk.shift(); var ds = hk.shift(); if (!ds || ds.tagName !== "SPAN" || ds.attributes.length) no(); b.sub = ds.textContent; }
+      if (!is(hk[0], "span.btns") || hk.length !== 1) no();
+      them = cn.querySelector("span.name[class*=pfp-]") ? personIn(cn) : null;
+    }
+    ks.unshift(null); var body = ks[1]; if (!is(body, "div.mob-body")) no();
+    b.bar = "none";
+    if (is(ks[2], "p.footer")) {
+      var f = ks[2].querySelector(":scope > .msgbar"); if (!f) no();
+      if (ks[2].querySelector(":scope > .gr-send")) { b.bar = "typed"; b.barText = fbTextBack(inl(f)); } else b.bar = "empty";
+    }
+    if (ks.length > (is(ks[2], "p.footer") ? 3 : 2)) no();
+    var me = null, last = null;
+    if (!them && cn) them = personByName(cn.textContent, true);
+    if (!them) { var fi = body.querySelector(":scope > div.msg.in .hide em"); if (fi) them = personByName(fi.textContent.replace(/:$/, ""), true); }
+    var themName = them ? nameOf(them) : cn ? cn.textContent : "";
+    function who(name, out) {
+      if (out) { if (!me) { b.meLabel = name === "Me" ? "" : name; me = S.cast.filter(function (c) { return c !== them && nameOf(c) !== themName; })[0] || personByName(name, false); } return me; }
+      if (!them) them = personByName(name, true);
+      return them;
+    }
+    kids(body).forEach(function (n) {
+      if (is(n, "p.mob-sys.gr-tap")) {
+        var tc = n.cloneNode(true), ti = tc.firstElementChild; if (!is(ti, "span.ic") || tc.firstChild !== ti) no(); ti.remove();
+        if (tc.firstChild && tc.firstChild.nodeType === 3) tc.firstChild.nodeValue = tc.firstChild.nodeValue.replace(/^ /, "");
+        b.msgs.push(newMsg("grtap", textBack(inl(tc)))); last = null; return;
+      }
+      if (is(n, "p.mob-sys")) { b.msgs.push(newMsg("sys", textBack(inl(n)))); last = null; return; }
+      if (is(n, "p.time")) {
+        if (!last) no(); var tn = inl(n), lk = tn.length > 1 ? tn.pop() : null;
+        if (lk) { if (!is(lk, "span.gr-like")) no(); last.grLike = true; }
+        last.time = tn.map(function (x) { return x.textContent; }).join("").trim(); return;
+      }
+      if (is(n, "p.video-desc")) { if (!last) no(); last.vDesc = n.textContent.replace(/^\[|\]$/g, ""); return; }
+      if (!is(n, "div.msg")) no();
+      var out = n.classList.contains("out"); if (!out && !n.classList.contains("in")) no();
+      var mk = kids(n), m;
+      if (n.classList.contains("gallery")) {
+        if (!is(mk[0], "p.hide")) no();
+        var em = mk[0].querySelector("em"); if (!em) no();
+        m = newMsg(who(em.textContent.replace(/:$/, ""), out).id, "");
+        var pp = mk[1]; if (!is(pp, "p.photos.one")) no();
+        var pk = kids(pp)[0];
+        if (is(pk, "span.photo")) { var ph = { url: "", alt: "", desc: "", land: false }; grPicBack(pk, ph, ["url", "alt", "desc", "land"]); m.photos.push(ph); }
+        else { dcVideoBack(pp, m, "dcVideoSrc", "dcVideoTitle"); m.vidMode = "real"; }
+        m.grMap = n.classList.contains("gr-map");
+        if (is(mk[2], "p.gr-once")) m.grOnce = true;
+      } else {
+        var k = 0, q = null;
+        if (is(mk[0], "p.quote")) q = mk[k++];
+        var ns = inl(mk[k]), name = labelOf(ns); if (!name) no();
+        m = newMsg(who(name, out).id, fbTextBack(ns));
+        if (q) {
+          var qb = q.querySelector("b"), qm = qb && qb.textContent.match(/^Reply to "(.*)"$/); if (!qm) no();
+          var qt = q.cloneNode(true); qt.querySelector("b").remove(); var br = qt.querySelector("br"); if (br) br.remove();
+          var qs = qt.textContent, hit = b.msgs.filter(function (x) { return char(x.from) && quoteOf(x) === qs; }).pop();
+          if (hit && (hit.from === me && qm[1] === (t(b.meLabel) || "Me") || char(hit.from) && hit.from !== me && nameOf(char(hit.from)) === qm[1])) m.replyTo = hit.id;
+          else { m.grQWho = qm[1]; m.grQText = qs; }
+        }
+      }
+      m.grTail = "";
+      b.msgs.push(m); last = m;
+      m.grTailWas = n.classList.contains("tail");
+    });
+    b.pov = me ? me.id : (S.cast.filter(function (c) { return c !== them; })[0] || personByName("Me", false)).id;
+    if (them && av) looks(them, av);
+    // the tail: only kept when it isn't where it would go anyway
+    b.msgs.forEach(function (m, mi) { if (m.grTailWas === undefined) return; var was = m.grTailWas; delete m.grTailWas; if (grTail(b, mi) !== was) m.grTail = was ? "1" : "0"; });
+    return b;
+  }
+  function grProfBack(el) {
+    var b = newBlock("grprof"); settings(b, el, "gr", function (c) { return c === "gr-profile"; });
+    var ks = kids(el), hd = ks[0], ph = ks[1], inf = ks[2];
+    if (!is(hd, "p.mob-header") || !is(ph, "div.gr-photo") || !is(inf, "div.gr-info")) no();
+    var hk = kids(hd); if (!is(hk[0], "span.ic.ic-close")) no();
+    b.grTag = hk[1] ? hk[1].textContent.replace(/^★ /, "") : "";
+    var pk = kids(ph); if (!is(pk[0], "p.photos.one")) no();
+    b.grPortrait = pk[0].classList.contains("portrait"); grPicBack(kids(pk[0])[0], b, GR_K);
+    b.grPills = [];
+    if (pk[1]) { if (!is(pk[1], "p.gr-pills")) no(); kids(pk[1]).forEach(function (s) { var ic = s.querySelector(".ic"), x = s.cloneNode(true), xi = x.querySelector(".ic"); if (xi) xi.remove(); b.grPills.push({ icon: ic ? (ic.classList.contains("ic-gr-eye") ? "eye" : "flame") : "", text: x.textContent.replace(/^ /, "") }); }); }
+    var ik = kids(inf), nm = ik.shift(); if (!is(nm, "p.chat-name")) no();
+    var age = nm.querySelector(".gr-age"); b.grAge = age ? age.textContent : "";
+    var nc = nm.cloneNode(true); if (nc.querySelector(".gr-age")) nc.querySelector(".gr-age").remove();
+    var sl = slugIn(nm), c = sl ? personBySlug(sl) : personByName(nc.textContent.trim(), true); b.from = c.id; b.title = "";
+    b.grOnline = ""; b.sub = "";
+    if (ik[0] && (ik[0].querySelector(":scope > span.online") || ik[0].querySelector(":scope > span.ic-gr-arrow"))) {
+      var ol = ik.shift(), on = ol.querySelector(":scope > span.online"); if (on) b.grOnline = on.textContent;
+      if (ol.querySelector(":scope > span.ic-gr-arrow")) { var x2 = ol.cloneNode(true); x2.querySelectorAll("span").forEach(function (s) { s.remove(); }); b.sub = x2.textContent.replace(/^ /, ""); }
+    }
+    b.grLines = ik.map(function (p) { return p.textContent; }).join("\n");
+    b.grFoot = is(ks[3], "p.footer");
+    if (b.grFoot) {
+      var f = ks[3]; b.grMinus = !!f.querySelector(":scope > .gr-minus"); b.grTapBtn = !!f.querySelector(":scope > .ic-gr-flame"); b.grChatBtn = !!f.querySelector(":scope > .ic-gr-chat");
+      var mb = f.querySelector(":scope > .msgbar"); b.barText = mb && mb.textContent !== "Say something..." ? mb.textContent : "";
+    }
+    return b;
+  }
+  function grGridBack(el) {
+    var b = newBlock("grgrid"); settings(b, el, "gr", function (c) { return c === "gr-grid"; });
+    var ks = kids(el), k = 0, hd = ks[k++]; if (!is(hd, "p.mob-header")) no();
+    var av = hd.querySelector(":scope > span.avatar");
+    if (av) { var hs = slugIn(av), same = S.cast.filter(function (c) { return canon(circle("avatar", c, null)) === canon(av.outerHTML); })[0]; var me = hs ? personBySlug(hs) : same || personByName(words(av) || "Me", false); if (!hs && !same) looks(me, av); b.pov = me.id; } else b.pov = "";
+    var vw = hd.querySelector(":scope > span.gr-views"); if (vw) { vw = vw.cloneNode(true); vw.querySelectorAll(".ic").forEach(function (x) { x.remove(); }); } b.grViews = vw ? vw.textContent : "";
+    b.grFilterBar = is(ks[k], "p.gr-filters");
+    b.grFilters = b.grFilterBar ? kids(ks[k++]).filter(function (s) { return !s.classList.contains("ic"); }).map(function (s) { return s.textContent + (s.classList.contains("on") ? " (on)" : ""); }).join("\n") : "";
+    var bd = ks[k++]; if (!is(bd, "div.mob-body")) no();
+    b.grRowTitle = ""; b.grRowSub = "";
+    kids(bd).forEach(function (n) {
+      if (is(n, "p.gr-row-title")) { var sp = n.querySelector(":scope > span"), x = n.cloneNode(true); if (sp) { b.grRowSub = sp.textContent; x.querySelector(":scope > span").remove(); } b.grRowTitle = x.textContent.trim(); return; }
+      var row = is(n, "div.gr-foryou") ? "foryou" : is(n, "div.gr-tiles") ? "" : no();
+      kids(n).forEach(function (p) {
+        if (!is(p, "p.gr-tile")) no();
+        var m = newMsg("", ""), pk = kids(p); m.grRow = row;
+        grPicBack(pk[0], m, GR_K);
+        if (!is(pk[1], "span.gr-name")) no(); m.grName = pk[1].textContent;
+        m.grCount = is(pk[2], "span.gr-count") ? pk[2].textContent : "";
+        m.grOnline = p.classList.contains("online"); m.grFav = p.classList.contains("fav"); m.grNew = p.classList.contains("new");
+        b.msgs.push(m);
+      });
+    });
+    b.grBoost = is(ks[k], "p.gr-boost"); if (b.grBoost) k++;
+    b.grNav = is(ks[k], "p.nav"); b.grTab = "";
+    if (b.grNav) kids(ks[k++]).forEach(function (s, j) { if (s.classList.contains("on")) b.grTab = String(j); });
+    if (ks[k]) no();
+    return b;
+  }
+  READERS.gr = function (els) {
+    var el = els[0]; if (els.length !== 1) no();
+    if (el.classList.contains("gr-profile")) return grProfBack(el);
+    if (el.classList.contains("gr-grid")) return grGridBack(el);
+    return grChatBack(el);
+  };
+
   // ---------- Reddit: reading it back ----------
 
   function rdVotesBack(el, o) {
@@ -6493,11 +6899,12 @@
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
   // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
-  var SPLIT_SAFE = ["+p.call-bar", "-rd:div.stats > details.stat.votes.tog", "-rd:div.bottom > details.votes.tog", "-rd:div.stats > details.stat.votes.upvoted.tog", "-rd:div.bottom > details.votes.upvoted.tog", "-rd:div.stats > details.stat.votes.downvoted.tog", "-rd:div.bottom > details.votes.downvoted.tog", "-rd:div.rd-comment > p.top", "-rd:div.rd-comment > div.main", "-rd:div.rd-comment.deleted > p.top", "-rd:div.rd-comment.deleted > div.main", "-rd:div.mob.rd.app > p.footer", "-rd:div.mob.rd.app.no-scroll > p.footer", "-rd:div.post > p.photos.one", "-rd:div.post > p.photos.one.video", "-rd:div.post > p.photos.one.video.portrait", "-rd:div.link-card > p.link-img", "-rd:div.link-card > p.link-img.video", "-rd:p.photos.two > span.photo", "-rd:p.photos.three > span.photo", "-rd:p.photos.three.tall > span.photo", "-rd:p.photos.four > span.photo", "rd:p.header", "rd:p.top", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "-fb:div.stats > details.stat.tog", "-fb:div.stats > details.stat.liked.tog", "-fb:div.link-card > p.link-img", "-fb:div.link-card > p.link-img.video", "-fb:div.mob.fb.post > p.photos.one.video", "-fb:div.mob.fb.post > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide > p.photos.one.video", "-fb:div.mob.fb.post.wide > p.photos.one.video.portrait", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video.portrait", "-fb:p.photos.two > span.photo", "-fb:p.photos.three > span.photo", "-fb:p.photos.three.tall > span.photo", "-fb:p.photos.four > span.photo", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.three.tall", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
-  var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-"; }).map(function (x) { return x.replace(/^\+/, ""); });
+  var SPLIT_SAFE = ["+p.call-bar", "-gr:div.gr-photo > p.photos.one", "-gr:div.gr-photo > p.photos.one.portrait", "-gr:p.mob-header > span.avatar", "-gr:p.mob-header > span.back", "-gr:div.msg.out.gallery > p.photos.one", "-gr:div.msg.out.gallery.gr-map > p.photos.one", "-gr:div.msg.out.tail.gallery > p.photos.one", "-gr:div.msg.out.tail.gallery.gr-map > p.photos.one", "-gr:div.msg.in.gallery > p.photos.one", "-gr:div.msg.in.gallery.gr-map > p.photos.one", "-gr:div.msg.in.tail.gallery > p.photos.one", "-gr:div.msg.in.tail.gallery.gr-map > p.photos.one", "~gr:span.gr-send", "-rd:div.stats > details.stat.votes.tog", "-rd:div.bottom > details.votes.tog", "-rd:div.stats > details.stat.votes.upvoted.tog", "-rd:div.bottom > details.votes.upvoted.tog", "-rd:div.stats > details.stat.votes.downvoted.tog", "-rd:div.bottom > details.votes.downvoted.tog", "-rd:div.rd-comment > p.top", "-rd:div.rd-comment > div.main", "-rd:div.rd-comment.deleted > p.top", "-rd:div.rd-comment.deleted > div.main", "-rd:div.mob.rd.app > p.footer", "-rd:div.mob.rd.app.no-scroll > p.footer", "-rd:div.post > p.photos.one", "-rd:div.post > p.photos.one.video", "-rd:div.post > p.photos.one.video.portrait", "-rd:div.link-card > p.link-img", "-rd:div.link-card > p.link-img.video", "-rd:p.photos.two > span.photo", "-rd:p.photos.three > span.photo", "-rd:p.photos.three.tall > span.photo", "-rd:p.photos.four > span.photo", "rd:p.header", "rd:p.top", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "-fb:div.stats > details.stat.tog", "-fb:div.stats > details.stat.liked.tog", "-fb:div.link-card > p.link-img", "-fb:div.link-card > p.link-img.video", "-fb:div.mob.fb.post > p.photos.one.video", "-fb:div.mob.fb.post > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide > p.photos.one.video", "-fb:div.mob.fb.post.wide > p.photos.one.video.portrait", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video.portrait", "-fb:p.photos.two > span.photo", "-fb:p.photos.three > span.photo", "-fb:p.photos.three.tall > span.photo", "-fb:p.photos.four > span.photo", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.three.tall", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-" && x[0] !== "~"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
-  var FMT_BOXES = "mob fb fb-feed fbm fbc12 fbc13 fbc17 fbc19 dc tw-feed ig-feed tb-feed twc12-feed twc16-feed tw tw-reply ig igdm tb gm mail twdm wa imsg twc12 twc16 rd rd-feed".split(" ");
+  var FMT_GLUE = SPLIT_SAFE.filter(function (x) { return x[0] === "~"; }).map(function (x) { return x.slice(1); }); // "~row": stays on the end of the line before it
+  var FMT_BOXES = "mob fb fb-feed fbm fbc12 fbc13 fbc17 fbc19 dc tw-feed ig-feed tb-feed twc12-feed twc16-feed tw tw-reply ig igdm tb gm mail twdm wa imsg twc12 twc16 rd rd-feed gr".split(" ");
   var FMT_BLOCK = "div p table thead tbody tr td th ul ol li details summary blockquote h1 h2 h3 h4 h5 h6 pre hr".split(" ");
   var FMT_VOID = ["img", "br", "hr", "input"];
   function fmtParse(text) {
@@ -6559,7 +6966,7 @@
     for (var k = 0; k < kids.length; k++) {
       var c = kids[k];
       if (gap.indexOf(c) >= 0 && out.length > 1) out.push("");
-      if (k && (c.tag === "span" && c.classes.indexOf("hide") >= 0 || glued.indexOf(c) >= 0) && out.length > 1) { out[out.length - 1] += c.kind === "text" ? fmtOne(c).replace(/\s+$/, "") : fmtOne(c); continue; }
+      if (k && (c.tag === "span" && c.classes.indexOf("hide") >= 0 || glued.indexOf(c) >= 0 || c.kind === "el" && on(FMT_GLUE, fmtSig(c))) && out.length > 1) { out[out.length - 1] += c.kind === "text" ? fmtOne(c).replace(/\s+$/, "") : fmtOne(c); continue; }
       var sub = fmtLines(c, ind + 2, app, sig);
       if (!sub) return null;
       out = out.concat(sub);
@@ -7054,6 +7461,7 @@
     if (b.type === "fbone" || b.type === "fbfeed") return fbHTML(b);
     if (b.type === "fbm") return fbmHTML(b);
     if (isRd(b)) return rdHTML(b);
+    if (isGr(b)) return grHTML(b);
     if (b.type === "text") return storyHTML(b.html, b.bare);
     if (b.type === "igdm") return igdmHTML(b);
     if (isDc(b)) return dcHTML(b);
@@ -7078,6 +7486,7 @@
     if (is(el, ".mob.fb, .fb-feed")) return "fb";
     if (is(el, ".mob.gm")) return "gm";
     if (is(el, ".mob.rd")) return "rd";
+    if (is(el, ".mob.gr")) return "gr";
     return "";
   }
   function rawBlock(html) { var b = newBlock("raw"); b.html = html.trim(); return b; }
@@ -7695,6 +8104,8 @@
       case "dcface-add": dcFaces(b).push({ emoji: "", pic: "", alt: "" }); break;
       case "dcface-del": dcFaces(b).splice(n[1], 1); break;
       case "dcbtn-del": dcBtns(b).splice(n[1], 1); break;
+      case "grpill-add": (b.grPills = b.grPills || []).push({ icon: "flame", text: "" }); break;
+      case "grpill-del": b.grPills.splice(n[1], 1); break;
       case "photo-add": m.photos.push({ url: "", alt: "", desc: "", land: false }); if (/^tb/.test(b.type) && (m.tbChain || []).length) tbMark(m, 0); break;
       case "photo-del": m.photos.splice(n[2], 1); if (/^tb/.test(b.type)) tbMark(m, n[2] + 1); break;
       case "face-add": (m.faces = m.faces || []).push(S.cast[0] ? S.cast[0].id : ""); break;
@@ -7790,7 +8201,7 @@
   // ---------- switching a chat or post to another kind ----------
 
   // the kinds that can swap for each other: chats with chats, and tweets and Instagram posts with each other
-  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "fbm", "dc", "dcdm"], ["twfeed", "twthread", "twone", "igfeed", "igone"], ["tbfeed", "tbone", "tbold"], ["fbone", "fbfeed"], ["rdthread", "rdfeed", "rdone"]];
+  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "fbm", "gr", "dc", "dcdm"], ["twfeed", "twthread", "twone", "igfeed", "igone"], ["tbfeed", "tbone", "tbold"], ["fbone", "fbfeed"], ["rdthread", "rdfeed", "rdone"]];
   function switchTo(b) {
     var g = SWITCH_GROUPS.filter(function (x) { return x.indexOf(b.type) >= 0; })[0];
     return g ? g.filter(function (k) { return k !== b.type; }) : [];
@@ -7944,6 +8355,7 @@
     ["Discord", [["dc", "Channel", NOW], ["dcdm", "DM or group DM", NOW]]],
     ["Facebook", [["fbfeed", "Feed", FB_LOOKS], ["fbone", "Post", FB_LOOKS], ["fbm", "Messenger chat", NOW]]],
     ["Reddit", [["rdthread", "Post with comments", NOW], ["rdfeed", "Subreddit feed", NOW], ["rdone", "Posts on their own", NOW]]],
+    ["Grindr", [["gr", "Chat", NOW], ["grprof", "Profile", NOW], ["grgrid", "People nearby", NOW]]],
     ["Email", [["mail", "An email", [].concat.apply([], MAIL_LOOKS.map(function (g) { return g.looks.map(function (l) { return [l[0], l[1]]; }); }))]]]
   ];
   function addOpts(list) { return list.map(function (x, i) { return '<option value="' + i + '">' + esc(x[1]) + "</option>"; }).join(""); }
@@ -7967,7 +8379,7 @@
   // a new box of the picked kind, already set to the picked look (looks with no dark mode start light)
   function addPicked() {
     var kind = ADD_APPS[+$("fb-add-app").value][1][+$("fb-add-kind").value], look = (kind[2][+$("fb-add-look").value] || kind[2][0])[0];
-    var nb = newBlock(kind[0]); nb.theme = "theme-dark";
+    var nb = newBlock(kind[0]); nb.theme = isGr(nb) ? "" : "theme-dark";
     if (/^tw(feed|thread|one)$/.test(nb.type)) { nb.era = look; if (look === "tw2012") nb.theme = ""; }
     else if (nb.type === "igfeed" || nb.type === "igone") { nb.era = look; if (look === "igc12") nb.theme = ""; }
     else if (nb.type === "fbfeed" || nb.type === "fbone") { nb.fbLook = look; if (!fbDarkOk(nb)) nb.theme = ""; }
