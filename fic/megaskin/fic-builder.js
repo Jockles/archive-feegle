@@ -408,7 +408,10 @@
     return isProfile(o[0]) ? profileName(o[0]) : esc(nameOf(o[0]));
   }
   function mobHead(b) {
-    return '<p class="mob-header">' + headTitle(b) + '<span class="hide"> - </span>' +
+    // iMessage can have the other person's picture above their name (one-to-one chats only)
+    var o = b.type === "imsg" && b.headPic && !b.group ? others(b) : [];
+    var pic = !o.length ? "" : isProfile(o[0]) || picUrl(o[0].pic) ? circle("avatar", o[0]) : '<span class="avatar">' + esc(initials(o[0])) + '</span><span class="hide"> </span>';
+    return '<p class="mob-header">' + pic + headTitle(b) + '<span class="hide"> - </span>' +
       (b.sub.trim() ? "<span>" + esc(b.sub.trim()) + "</span>" : "") + "</p>";
   }
 
@@ -2969,6 +2972,7 @@
     "blocks.N.group:igdm": "Tick this for a group chat. Each run of messages from one person gets their name above it and their picture beside it.",
     "blocks.N.pics:igdm": "In a group, puts each person's round picture beside the last of their messages in a row, like the real app.",
     "blocks.N.app:igdm": "Adds the back arrow and the call buttons at the top, like the real app. Pick a message bar too, to finish it off.",
+    "blocks.N.headPic:imsg": "Puts their round picture above their name at the top, from their profile. Leave it unticked for just the name.",
     "blocks.N.headPic:igdm": "Puts a round picture before the name at the top. A group gets two, overlapping, like Instagram does.",
     "blocks.N.title:igdm": "The name at the top. In a chat between two people, leave it empty to use the other person's username. In a group, it's the group's name.",
     "blocks.N.sub:igdm": "The small line under the name, like 'Active now' or 'Active 2h ago'. In a group it's like '2 active 2h ago' or 'rose.landry was active 2h ago'. Delete it if you don't want one.",
@@ -4071,13 +4075,14 @@
     if (!wa || b.header !== "none") {
       hd.push('<div class="fb-grid">');
       hd.push("<div>" + field(P + ".title", "Name at the top", { ph: b.group ? "Group chat name" : ig ? "Their username" : "The other person's name" }) + "</div>");
+      if (b.type === "imsg" && !b.group) hd.push("<div>" + field(P + ".headPic", "Picture in the header", { type: "check" }) + "</div>");
       if (!dm) hd.push("<div>" + field(P + ".sub", "Smaller line under it", { ph: wa ? "online" : ig ? (b.group ? "2 active 2h ago" : "Active now") : fbm ? "Active now" : "iMessage" }) + "</div>");
       hd.push("</div>");
       if (fbm) hd.push(field(P + ".online", "Green online dot on the picture", { type: "check" }));
       if (ig) hd.push(igdmHeadSettings(b, P));
       hd.push(groupPicSettings(b, P, wa, dm || fbm));
     }
-    h.push(grp(b, P, "headOpen", "Header", hd.join(""), t(b.title) || wa && b.header === "bar" || ig && b.app || fbm && b.online));
+    h.push(grp(b, P, "headOpen", "Header", hd.join(""), t(b.title) || b.type === "imsg" && b.headPic || wa && b.header === "bar" || ig && b.app || fbm && b.online));
     // the body: the background, and pictures by the names in a group
     var bd = [];
     if (wa || (ig && b.group)) {
@@ -4774,8 +4779,10 @@
     if (app === "imsg" || app === "wa" || app === "tw-feed") b.povCls = !!povOwner;
   }
   // the name and the line under it at the top of a chat
-  function headBack(b, p) {
-    var ks = kids(p), i = ks.findIndex(function (n) { return is(n, "span.hide") && n.textContent === " - "; });
+  function headBack(b, p, pic) {
+    var ks = kids(p);
+    if (pic && is(ks[0], "span.avatar")) { b.headPic = true; ks = ks.slice(is(ks[1], "span.hide") && ks[1].textContent === " " ? 2 : 1); }
+    var i = ks.findIndex(function (n) { return is(n, "span.hide") && n.textContent === " - "; });
     if (i < 0) no();
     var title = ks.slice(0, i), sub = ks.slice(i + 1);
     b.title = title.length === 1 && is(title[0], "span.name") ? "" : title.map(function (n) { return n.textContent; }).join("");
@@ -5115,7 +5122,7 @@
     var b = newBlock("imsg"); settings(b, el, "imsg");
     var ks = kids(el), k = 0;
     if (!is(ks[k], "p.mob-header")) no();
-    headBack(b, ks[k++]);
+    headBack(b, ks[k++], true);
     var body = ks[k++]; if (!is(body, "div.mob-body")) no();
     b.bar = "none";
     if (is(ks[k], "p.footer")) { var f = ks[k++].querySelector(".msgbar"); if (!f) no(); barBack(b, f, 2); }
@@ -6987,6 +6994,13 @@
     function on(list, x) { return list.indexOf(x) >= 0 || list.indexOf(app + ":" + x) >= 0; }
     var sig = fmtSig(n), safe = on(FMT_SAFE, sig), wsafe = on(FMT_WORDS, sig);
     if (parent && on(FMT_ONE, parent + " > " + sig)) return [pad + fmtOne(n).trim()];
+    // an iMessage header with a picture: the picture on its own line, then the name and the line under it
+    if (app === "imsg" && sig === "p.mob-header" && kids[0] && kids[0].kind === "el" && fmtSig(kids[0]) === "span.avatar") {
+      var hk = n.kids.slice(n.kids.indexOf(kids[0]) + 1), first = fmtOne(kids[0]);
+      if (hk[0] && hk[0].kind === "el" && fmtSig(hk[0]) === "span.hide") first += fmtOne(hk.shift());
+      var rest = hk.map(fmtOne).join("").trim();
+      return [pad + n.raw, pad + "  " + first].concat(rest ? [pad + "  " + rest] : []).concat([pad + n.close]);
+    }
     if (!kids.length || words && !blocky && !(wsafe && named) || !words && !blocky && (!safe || !named)) return [pad + fmtOne(n).trim()];
     if (words && blocky) return null;
     var out = [pad + n.raw], gap = [], glued = [];

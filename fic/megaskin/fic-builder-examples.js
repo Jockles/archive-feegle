@@ -61,7 +61,7 @@ window.FB_EXAMPLES = [
   {
     label: "iMessage: a one-to-one chat",
     cast: [{ name: "Shane", profile: "shane" }, { name: "Ilya", profile: "ilya" }],
-    chat: { povCls: false, type: "imsg", pov: "Shane", title: "Ilya", sub: "iMessage", bar: "empty" },
+    chat: { povCls: false, type: "imsg", pov: "Shane", title: "Ilya", sub: "iMessage", headPic: true, bar: "empty" },
     msgs: [
       ["sys", "Today 11:48 PM"],
       ["Ilya", "are you awake"],
