@@ -36,7 +36,7 @@
 #workskin .fb .counts > span { display: none; }
 #workskin .fb .counts > .reacts { display: inline; }
 /* the buttons: each holds its word and its number. Now, the number shows */
-#workskin .fb .stats { margin: 0; padding: 0 0.8em; }
+#workskin .fb .stats { display: flex; margin: 0; padding: 0 0.8em; }
 #workskin .fb .stat { display: inline-block; margin: 0 1.1em 0 0; padding: 0.55em 0; color: #65676b; font-size: 0.88em; }
 #workskin .fb .stat .fb-word { display: none; }
 #workskin .fb .stat.liked { color: #0866ff; }
