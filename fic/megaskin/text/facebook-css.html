@@ -223,7 +223,15 @@
 #workskin .fb-feed.theme-dark .header .logo { color: #e4e6eb; }
 #workskin .fb-feed.theme-dark .fb-composer .msgbar { border-color: #3e4042; color: #b0b3b8; }
 #workskin .fb-feed.theme-dark .nav &gt; span { color: #b0b3b8; }
-#workskin .fb-feed.theme-dark .nav .on { color: #2d88ff; }</code></pre>
+#workskin .fb-feed.theme-dark .nav .on { color: #2d88ff; }
+#workskin .mob.fbm.theme-dark { border-color: #333333; background: #000000; color: #e4e6eb; }
+#workskin .fbm.theme-dark .mob-header { border-bottom-color: #2f3031; }
+#workskin .fbm.theme-dark .mob-header .chat-name small,
+#workskin .fbm.theme-dark .who { color: #b0b3b8; }
+#workskin .fbm.theme-dark .msg.in,
+#workskin .fbm.theme-dark .footer .msgbar { background: #303030; color: #e4e6eb; }
+#workskin .fbm.theme-dark .msg &gt; .reacts { background: #303030; box-shadow: none; color: #e4e6eb; }
+#workskin .fbm.theme-dark .avatar.online::after { border-color: #000000; }</code></pre>
 
 <p>With <code>theme-dark</code>, the post or feed goes dark grey with light text. The greys get lighter, the blue gets brighter, and the lines and boxes get darker to match. Each rule is there twice, once for a post on its own and once for a post in a dark feed, which is why the posts in a feed don't need <code>theme-dark</code> of their own.</p>
 
@@ -232,7 +240,8 @@
 <pre><code>/* ---------- Facebook: Icons ---------- */
 /* the icons are pictures, with a symbol behind them for readers with the workskin off: &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt; */
 #workskin .fb .ic,
-#workskin .fb-feed .ic { display: inline-block; overflow: hidden; text-indent: -100em; white-space: nowrap; vertical-align: middle; background-repeat: no-repeat; background-position: center; background-size: contain; }
+#workskin .fb-feed .ic,
+#workskin .fbm .ic { display: inline-block; overflow: hidden; text-indent: -100em; white-space: nowrap; vertical-align: middle; background-repeat: no-repeat; background-position: center; background-size: contain; }
 #workskin .fb-feed .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-black.png); }
 #workskin .fb-feed .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-black.png); }
 #workskin .fb-feed .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-black.png); }
@@ -258,7 +267,13 @@
 #workskin .fb-feed.theme-dark .ic.ic-ig-follow { background-image: url(https://images.squidge.org/images/2026/11/19/ig-follow-white.png); }
 #workskin .fb-feed.theme-dark .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
 #workskin .fb-feed.theme-dark .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-white.png); }
-#workskin .fb-feed.theme-dark .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-profile-white.png); }</code></pre>
+#workskin .fb-feed.theme-dark .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-profile-white.png); }
+#workskin .fbm.theme-dark .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
+#workskin .fbm.theme-dark .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
+#workskin .fbm.theme-dark .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
+#workskin .fbm.theme-dark .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }
+#workskin .fbm.theme-dark .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-white.png); }
+#workskin .fbm.theme-dark .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }</code></pre>
 
 <p>The dark feed swaps each picture for a white one.</p>
 
