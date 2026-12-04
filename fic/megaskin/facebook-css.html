@@ -137,8 +137,23 @@
 /* each reaction sits in a small circle, a little over the next one: &lt;span class="reacts"&gt;&lt;span&gt;&amp;#128077;&lt;/span&gt;&lt;span&gt;&amp;#10084;&amp;#65039;&lt;/span&gt;&lt;/span&gt; */
 #workskin .fb .counts .reacts &gt; span { position: relative; width: 1.25em; height: 1.25em; overflow: hidden; margin-left: -0.3em; border: 2px solid #ffffff; border-radius: 50%; background-color: #ffffff; font-size: 1em; line-height: 1.25em; text-align: center; }
 #workskin .fb .counts .reacts &gt; span:first-child { margin-left: 0; z-index: 3; }
-#workskin .fb .counts .reacts &gt; span:nth-child(2) { z-index: 2; }
-/* the buttons: each holds its word and its number. Now, the number shows */
+#workskin .fb .counts .reacts &gt; span:nth-child(2) { z-index: 2; }</code></pre>
+
+<p>The counts line floats to the right, and everything in it is hidden except the reactions. Each reaction is a small white circle, pulled a little over the one before it, and the first is on top.</p>
+
+<details>
+<summary>How it works: the overlapping circles</summary>
+
+<ul>
+  <li><code>border-radius: 50%</code> makes each span round, and <code>overflow: hidden</code> trims the emoji to the circle.</li>
+  <li><code>margin-left: -0.3em</code> pulls each circle back over the one before it. The first one doesn't need it.</li>
+  <li><code>z-index</code> says which goes on top: the first, then the second, then the third.</li>
+  <li>The white <code>border</code> is the gap between them. In the dark theme it's dark grey, to match the post.</li>
+</ul>
+
+</details>
+
+<pre><code>/* the buttons: each holds its word and its number. Now, the number shows */
 #workskin .fb .stats { display: flex; align-items: center; height: 2.6em; margin: 0; padding: 0 0.8em; }
 #workskin .fb .stat { display: flex; align-items: center; margin: 0 1.5em 0 0; padding: 0; color: #65676b; font-size: 0.88em; }
 #workskin .fb .stat .fb-word { display: none; }
@@ -148,8 +163,23 @@
 #workskin .fb .stat .ic { width: 1.35em; height: 1.35em; margin-right: 0.4em; opacity: 0.6; }
 #workskin .fb .stat .ic-fb-like,
 #workskin .fb .stat.liked:not([open]) .ic,
-#workskin .fb .tog[open]:not(.liked) .ic { opacity: 1; }
-/* a Like you can click: &lt;details class="stat likes tog"&gt;&lt;summary&gt; the icon, word and count &lt;/summary&gt;&lt;/details&gt;, with the count as &lt;span class="off"&gt;214&lt;/span&gt;&lt;span class="on"&gt;215&lt;/span&gt;. A click turns it blue, or grey again if it starts liked */
+#workskin .fb .tog[open]:not(.liked) .ic { opacity: 1; }</code></pre>
+
+<p>The buttons sit in a row below, grey, with their words hidden so only the icons and the numbers show. The icons are see-through grey, apart from the Like icon, which is already a grey picture. A liked post's Like button is blue, icon and all.</p>
+
+<details>
+<summary>How it works: hiding the words and numbers</summary>
+
+<ul>
+  <li><code>.counts &gt; span { display: none; }</code> hides every span in the counts line, then <code>.counts &gt; .reacts { display: flex; }</code> brings back just the reactions.</li>
+  <li><code>.stat .fb-word { display: none; }</code> hides the word on each button, leaving the icon and the <code>count</code>.</li>
+</ul>
+
+<p>Take out a <code>display: none</code> to show what it hides.</p>
+
+</details>
+
+<pre><code>/* a Like you can click: &lt;details class="stat likes tog"&gt;&lt;summary&gt; the icon, word and count &lt;/summary&gt;&lt;/details&gt;, with the count as &lt;span class="off"&gt;214&lt;/span&gt;&lt;span class="on"&gt;215&lt;/span&gt;. A click turns it blue, or grey again if it starts liked */
 #workskin .fb .tog { display: block; }
 #workskin .fb .tog summary { display: flex; align-items: center; list-style: none; cursor: pointer; }
 #workskin .fb .tog summary::-webkit-details-marker { display: none; }
@@ -158,17 +188,17 @@
 #workskin .fb .tog[open] .off { display: none; }
 #workskin .fb .tog[open] .on { display: inline; }</code></pre>
 
-<p>The counts line floats to the right, and everything in it is hidden except the reaction emoji. The buttons sit in a row below, grey, with their words hidden so only the emoji and the numbers show. <code>liked</code> turns the likes button blue.</p>
+<p>This is the clickable Like. It's the same <code>tog</code> as the clickable buttons in the other apps: clicking the <code>summary</code> opens the <code>details</code>, which swaps the <code>off</code> number for the <code>on</code> one. The rules above turn it blue when it's open, or grey when it started <code>liked</code>.</p>
 
 <details>
-<summary>How it works: hiding the words and numbers</summary>
+<summary>How it works: the click</summary>
 
 <ul>
-  <li><code>.counts &gt; span { display: none; }</code> hides every span in the counts line, then <code>.counts &gt; .reacts { display: inline; }</code> brings back just the emoji.</li>
-  <li><code>.stat .fb-word { display: none; }</code> hides the word on each button, leaving the emoji and the <code>count</code>.</li>
+  <li>A <code>details</code> box opens and closes when its <code>summary</code> is clicked, with no code needed. When it's open, it has <code>[open]</code>.</li>
+  <li><code>list-style: none</code> and the two <code>marker</code> rules take away the little arrow browsers put in front of a <code>summary</code>.</li>
+  <li><code>.tog .on</code> is hidden until the box is open, and <code>.tog[open] .off</code> is hidden once it is.</li>
+  <li><code>:not(.liked)</code> means "unless it has <code>liked</code>", so a liked post goes blue while it's closed instead.</li>
 </ul>
-
-<p>Take out a <code>display: none</code> to show what it hides.</p>
 
 </details>
 
@@ -371,7 +401,15 @@
 #workskin .fb .ic,
 #workskin .fb-feed .ic,
 #workskin .fbm .ic { display: inline-block; overflow: hidden; text-indent: -100em; white-space: nowrap; vertical-align: middle; background-repeat: no-repeat; background-position: center; background-size: contain; }
-#workskin .fb-feed .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-black.png); }
+#workskin .fb .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-grey.png); }
+#workskin .fb .liked:not([open]) .ic.ic-fb-like,
+#workskin .fb .tog[open]:not(.liked) .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
+#workskin .fb .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png); }
+#workskin .fb .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }</code></pre>
+
+<p>Each icon is a picture, and the symbol typed inside it is pushed out of sight. The Like icon is a grey picture that swaps for a blue one when the post is liked. Comment and Share are black pictures, turned grey by the button rules above.</p>
+
+<pre><code>#workskin .fb-feed .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-black.png); }
 #workskin .fb-feed .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-black.png); }
 #workskin .fb-feed .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-black.png); }
 #workskin .fb-feed .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-black.png); }
@@ -383,7 +421,7 @@
 #workskin .fb-feed .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-black.png); }
 #workskin .fb-feed .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-profile-black.png); }</code></pre>
 
-<p>Each icon is a picture, and the symbol typed inside it is pushed out of sight. The open Home tab gets the filled-in house.</p>
+<p>The feed's own icons. The open Home tab gets the filled-in house.</p>
 
 <pre><code>#workskin .fbm .ic { width: 1.35em; height: 1.35em; }
 #workskin .fbm .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-black.png); }
@@ -396,6 +434,26 @@
 <p>Messenger's icons are all the same size, a little bigger than the words.</p>
 
 <pre><code>/* Facebook icons, dark */
+#workskin .fb.theme-dark .counts .reacts &gt; span:not(.ic),
+#workskin .fb-feed.theme-dark .fb .counts .reacts &gt; span:not(.ic) { background-color: #242526; }
+#workskin .fb.theme-dark .counts .reacts &gt; span,
+#workskin .fb-feed.theme-dark .fb .counts .reacts &gt; span { border-color: #242526; }
+#workskin .fb.theme-dark .stat .ic,
+#workskin .fb-feed.theme-dark .fb .stat .ic { opacity: 0.7; }
+#workskin .fb.theme-dark .stat.liked:not([open]) .ic,
+#workskin .fb.theme-dark .tog[open]:not(.liked) .ic,
+#workskin .fb-feed.theme-dark .fb .stat.liked:not([open]) .ic,
+#workskin .fb-feed.theme-dark .fb .tog[open]:not(.liked) .ic { opacity: 1; }
+#workskin .fb.theme-dark .ic.ic-fb-like,
+#workskin .fb-feed.theme-dark .fb .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-white.png); }
+#workskin .fb.theme-dark .liked:not([open]) .ic.ic-fb-like,
+#workskin .fb.theme-dark .tog[open]:not(.liked) .ic.ic-fb-like,
+#workskin .fb-feed.theme-dark .fb .liked:not([open]) .ic.ic-fb-like,
+#workskin .fb-feed.theme-dark .fb .tog[open]:not(.liked) .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
+#workskin .fb.theme-dark .ic.ic-comment,
+#workskin .fb-feed.theme-dark .fb .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
+#workskin .fb.theme-dark .ic.ic-forward,
+#workskin .fb-feed.theme-dark .fb .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
 #workskin .fb-feed.theme-dark .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-white.png); }
 #workskin .fb-feed.theme-dark .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
 #workskin .fb-feed.theme-dark .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
@@ -414,7 +472,7 @@
 #workskin .fbm.theme-dark .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-white.png); }
 #workskin .fbm.theme-dark .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }</code></pre>
 
-<p>The dark feed swaps each picture for a white one.</p>
+<p>In the dark theme, the reaction circles and their edges go dark grey, the button icons are a little less see-through, and each picture swaps for a white one. A liked post's Like stays blue.</p>
 
 <details>
 <summary>Options: your own icons</summary>
