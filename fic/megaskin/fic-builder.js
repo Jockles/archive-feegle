@@ -2643,8 +2643,10 @@
     if (!/^\d+$/.test(n)) return t(v); // 2.6k and so on stay as they are
     return String(+n + 1).replace(/\B(?=(\d{3})+(?!\d))/g, t(v).indexOf(",") >= 0 ? "," : "");
   }
+  // translations and easter eggs share one count down the whole work, carrying on from any in earlier chapters
+  function tlStart() { var n = parseInt(S.tlStart, 10); return n > 0 ? n : 0; }
   function allHTML() {
-    tlCount = 0;
+    tlCount = tlStart();
     return S.blocks.map(blockHTML).filter(Boolean).join("\n\n");
   }
   function profileData(c) {
@@ -4645,7 +4647,7 @@
     if (!this.readOnly && this.value.trim() !== allProfilesCSS().trim()) pasteProfiles(this.value);
   });
   // redraw the boxes on the left too (after adding, removing or moving something)
-  function rerender() { renderEditor(); refresh(); }
+  function rerender() { renderEditor(); refresh(); if ($("fb-tl-start") && document.activeElement !== $("fb-tl-start")) $("fb-tl-start").value = tlStart(); }
 
   // ---------- script box ----------
 
@@ -8082,6 +8084,9 @@
     var blocks = readPieces(text);
     if (!fromBox) blocks.forEach(function (b, k) { b.fold = k > 0; });
     S.blocks = blocks;
+    // the first translation's number says how many came before it
+    var tn = (text.match(/href="#t\d+"/g) || []).map(function (x) { return +x.match(/\d+/)[0]; });
+    if (tn.length) S.tlStart = String(Math.min.apply(null, tn) - 1);
     if (fromBox) {
       var raw = blocks.filter(function (b) { return b.type === "raw"; }).length;
       $("fb-html-status").textContent = raw ? raw + (raw === 1 ? " bit" : " bits") + " of this HTML couldn't be read into boxes, so " + (raw === 1 ? "it's" : "they're") + " kept just as " + (raw === 1 ? "it is" : "they are") + ", in 'HTML, as it was'." : "";
@@ -8304,17 +8309,27 @@
 
   // inline extras: wrap the selected words in the last text box used
   var lastText = null;
+  // how many translations the work has before this set
+  document.addEventListener("input", function (e) { if (e.target.id === "fb-tl-start") { S.tlStart = String(Math.max(0, parseInt(e.target.value, 10) || 0)); save(); refresh(); } });
   document.addEventListener("focusin", function (e) {
     var el = e.target;
     if (el.getAttribute && el.getAttribute("data-bind") && (el.tagName === "TEXTAREA" || el.type === "text")) {
       lastText = el;
+      var bar = document.querySelector(".fb-marks"); if (bar) bar.classList.toggle("off", !speechBox(el)); // faded in a box they don't go in
     }
   });
+  // only the bigger boxes where people talk: messages, posts, comments, replies, captions, quotes and email bodies
+  function speechBox(el) {
+    var p = el.getAttribute("data-bind") || "";
+    return /\.(text|body|replyText|script|chat|postCap|qText|quote)$/.test(p) && !/\.(grPills|startBtnList|startOpts)\./.test(p);
+  }
+  function marksNote(msg) { var n = $("fb-marks-note"); if (!n) return; n.textContent = msg; clearTimeout(marksNote.t); marksNote.t = setTimeout(function () { n.textContent = ""; }, 5000); }
   function wrap(kind) {
     var el = lastText;
-    if (!el || !document.body.contains(el)) { alert("Click in a box first, and select the words you want."); return; }
+    if (!el || !document.body.contains(el)) { marksNote("Click in a message, post, comment or email first, and select the words."); return; }
+    if (!speechBox(el)) { marksNote("These go in messages, posts, comments, captions and emails. Anywhere else, add them to the HTML by hand."); return; }
     var s = el.selectionStart, e = el.selectionEnd, v = el.value, sel = v.slice(s, e);
-    if (!sel) { alert("Select the words first, then press the button."); return; }
+    if (!sel) { marksNote("Select the words first, then press the button."); return; }
     var out;
     if (kind === "tl" || kind === "egg") {
       var t = prompt(kind === "tl" ? "What does \"" + sel + "\" mean?" : "What's the hidden text behind \"" + sel + "\"?");
