@@ -53,7 +53,8 @@
   </li>
   <li><a href="#s26-2">26.2 The Looks</a>
     <ul>
-      <li><a href="#s26-2-1">26.2.1 What Changes Between the Looks</a></li>
+      <li><a href="#s26-2-1">26.2.1 The 2013-16 Feed</a></li>
+      <li><a href="#s26-2-2">26.2.2 What Changes Between the Looks</a></li>
     </ul>
   </li>
 </ul>
@@ -64,21 +65,22 @@
 
 <h4 id="s26-1-1">26.1.1 A 2013-16 Feed</h4>
 
-<p>Here's Ilya's home screen in 2014, with posts from Rose, Yuna, Shane and Ilya himself, and "News Feed" as the title. The full HTML is under it.</p>
+<p>Here's Ilya's home screen in 2014, with posts from Rose, Yuna, Shane and Ilya himself, "News Feed" as the title, and the Status, Photo and Check In row along the top. The full HTML is under it.</p>
 
 <div class="mob fb-feed app fbc13">
   <div class="app-screen">
     <p class="header">
-      <span class="ic ic-ig-lines">&#8801;</span>
-      <span class="logo">News Feed</span>
-      <span class="ic ic-add">+</span>
       <span class="ic ic-search">&#128269;</span>
-      <span class="ic ic-x-chat-outline">&#128172;</span>
+      <span class="logo">News Feed</span>
+      <span class="ic ic-fb-friend-list">&#128101;</span>
     </p>
     <p class="fb-composer">
       <span class="avatar colour8">IR</span>
       <span class="msgbar">What's on your mind?</span>
       <span class="ic ic-image">&#128444;</span>
+      <span class="fb-act"><span class="ic ic-fb-status">&#9998;</span>Status</span>
+      <span class="fb-act"><span class="ic ic-camera">&#128247;</span>Photo</span>
+      <span class="fb-act"><span class="ic ic-fb-checkin">&#128205;</span>Check In</span>
     </p>
     <div class="mob fb post">
       <p class="top">
@@ -166,11 +168,11 @@
     </div>
   </div>
   <p class="nav">
-    <span class="on"><span class="ic ic-home">&#8962;</span>Home</span>
-    <span><span class="ic ic-ig-follow">&#128101;</span>Friends</span>
-    <span><span class="ic ic-video">&#127909;</span>Video</span>
-    <span><span class="ic ic-tw-bell">&#128276;</span>Notifications</span>
-    <span><span class="ic ic-me">&#128100;</span>Profile</span>
+    <span class="on"><span class="ic ic-fb-feed">&#128240;</span>News Feed</span>
+    <span><span class="ic ic-fb-requests">&#128101;</span>Requests</span>
+    <span><span class="ic ic-fb-messages">&#128172;</span>Messages</span>
+    <span><span class="ic ic-fb-globe">&#127760;</span>Notifications</span>
+    <span><span class="ic ic-ig-lines">&#8801;</span>More</span>
   </p>
 </div>
 
@@ -180,16 +182,17 @@
 <pre><code>&lt;div class="mob fb-feed app fbc13"&gt;
   &lt;div class="app-screen"&gt;
     &lt;p class="header"&gt;
-      &lt;span class="ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
-      &lt;span class="logo"&gt;News Feed&lt;/span&gt;
-      &lt;span class="ic ic-add"&gt;+&lt;/span&gt;
       &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;
-      &lt;span class="ic ic-x-chat-outline"&gt;&amp;#128172;&lt;/span&gt;
+      &lt;span class="logo"&gt;News Feed&lt;/span&gt;
+      &lt;span class="ic ic-fb-friend-list"&gt;&amp;#128101;&lt;/span&gt;
     &lt;/p&gt;
     &lt;p class="fb-composer"&gt;
       &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;
       &lt;span class="msgbar"&gt;What's on your mind?&lt;/span&gt;
       &lt;span class="ic ic-image"&gt;&amp;#128444;&lt;/span&gt;
+      &lt;span class="fb-act"&gt;&lt;span class="ic ic-fb-status"&gt;&amp;#9998;&lt;/span&gt;Status&lt;/span&gt;
+      &lt;span class="fb-act"&gt;&lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;Photo&lt;/span&gt;
+      &lt;span class="fb-act"&gt;&lt;span class="ic ic-fb-checkin"&gt;&amp;#128205;&lt;/span&gt;Check In&lt;/span&gt;
     &lt;/p&gt;
     &lt;div class="mob fb post"&gt;
       &lt;p class="top"&gt;
@@ -277,11 +280,11 @@
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;p class="nav"&gt;
-    &lt;span class="on"&gt;&lt;span class="ic ic-home"&gt;&amp;#8962;&lt;/span&gt;Home&lt;/span&gt;
-    &lt;span&gt;&lt;span class="ic ic-ig-follow"&gt;&amp;#128101;&lt;/span&gt;Friends&lt;/span&gt;
-    &lt;span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;Video&lt;/span&gt;
-    &lt;span&gt;&lt;span class="ic ic-tw-bell"&gt;&amp;#128276;&lt;/span&gt;Notifications&lt;/span&gt;
-    &lt;span&gt;&lt;span class="ic ic-me"&gt;&amp;#128100;&lt;/span&gt;Profile&lt;/span&gt;
+    &lt;span class="on"&gt;&lt;span class="ic ic-fb-feed"&gt;&amp;#128240;&lt;/span&gt;News Feed&lt;/span&gt;
+    &lt;span&gt;&lt;span class="ic ic-fb-requests"&gt;&amp;#128101;&lt;/span&gt;Requests&lt;/span&gt;
+    &lt;span&gt;&lt;span class="ic ic-fb-messages"&gt;&amp;#128172;&lt;/span&gt;Messages&lt;/span&gt;
+    &lt;span&gt;&lt;span class="ic ic-fb-globe"&gt;&amp;#127760;&lt;/span&gt;Notifications&lt;/span&gt;
+    &lt;span&gt;&lt;span class="ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;More&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
@@ -396,7 +399,7 @@
 
 <p>Here's Rose's post in each:</p>
 
-<p><code>fbc13</code> is 2013 to 2016: a flat dark blue bar with the title in the middle, posts as white cards with square pictures, and the comments in rows with a line between them. Reactions only arrived in 2016, so the counts line shows just the numbers.</p>
+<p><code>fbc13</code> is 2013 to 2016: a flat dark blue bar with the title in the middle, posts as white cards with square pictures, and the comments in rows with a line between them. Reactions only arrived in 2016, so the counts line says how many Likes in words.</p>
 
 <div class="mob fb post fbc13">
   <p class="top">
@@ -605,12 +608,51 @@
 
 </details>
 
-<h4 id="s26-2-1">26.2.1 What Changes Between the Looks</h4>
+<h4 id="s26-2-1">26.2.1 The 2013-16 Feed</h4>
+
+<p>The 2013-16 app had its own top bar, its own row under it and its own tabs. The feed above uses them: they're built the same as in the <a href="facebook.html#s24-2">The Feed</a> part of the Facebook chapter, with different icons and words.</p>
+
+<h5 id="s26-2-1-1">26.2.1.1 Header</h5>
+
+<p>The bar has search on the left, the title in the middle, and the friend list on the right:</p>
+
+<pre><code>&lt;p class="header"&gt;
+  &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;
+  &lt;span class="logo"&gt;News Feed&lt;/span&gt;
+  &lt;span class="ic ic-fb-friend-list"&gt;&amp;#128101;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>Under it, instead of the "What's on your mind?" box, 2013-16 had a row of three buttons: Status, Photo and Check In. Each one is an <code>fb-act</code> span with its icon, after the rest of the <code>fb-composer</code> line:</p>
+
+<pre><code>&lt;p class="fb-composer"&gt;
+  &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;
+  &lt;span class="msgbar"&gt;What's on your mind?&lt;/span&gt;
+  &lt;span class="ic ic-image"&gt;&amp;#128444;&lt;/span&gt;
+  &lt;span class="fb-act"&gt;&lt;span class="ic ic-fb-status"&gt;&amp;#9998;&lt;/span&gt;Status&lt;/span&gt;
+  &lt;span class="fb-act"&gt;&lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;Photo&lt;/span&gt;
+  &lt;span class="fb-act"&gt;&lt;span class="ic ic-fb-checkin"&gt;&amp;#128205;&lt;/span&gt;Check In&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>Only <code>fbc13</code> shows the <code>fb-act</code> buttons, and it hides the picture, the box and the photo button instead. The other looks hide the <code>fb-act</code> buttons, so the same line works in all of them.</p>
+
+<h5 id="s26-2-1-2">26.2.1.2 Footer</h5>
+
+<p>The tabs were News Feed, Requests, Messages, Notifications and More:</p>
+
+<pre><code>&lt;p class="nav"&gt;
+  &lt;span class="on"&gt;&lt;span class="ic ic-fb-feed"&gt;&amp;#128240;&lt;/span&gt;News Feed&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-fb-requests"&gt;&amp;#128101;&lt;/span&gt;Requests&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-fb-messages"&gt;&amp;#128172;&lt;/span&gt;Messages&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-fb-globe"&gt;&amp;#127760;&lt;/span&gt;Notifications&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;More&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<h4 id="s26-2-2">26.2.2 What Changes Between the Looks</h4>
 
 <p>The HTML holds everything every look needs, and each look shows its own part of it:</p>
 
 <ul>
-  <li>The counts line shows the reactions, then the numbers, like "&#128077;&#10084;&#65039; 214 38 comments 12 shares". Before 2016 there were no reactions, so <code>fbc13</code> shows just the numbers.</li>
+  <li>The counts line is a line of its own. <code>fbc17</code> shows the reactions, then the numbers, like "&#128077;&#10084;&#65039; 214 38 comments 12 shares". Before 2016 there were no reactions, so <code>fbc13</code> shows the number in words instead, like "214 Likes 38 comments 12 shares", using the hidden Likes in the <code>fb-total</code> span.</li>
   <li>The buttons show their words, Like, Comment and Share, and not their numbers. That's what the <code>fb-word</code> and <code>count</code> spans in each button are for. The clickable Like still works, and turns blue when it's clicked.</li>
   <li>Replies sit in from the comment they answer, without the grey line down the side.</li>
 </ul>
