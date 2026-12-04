@@ -128,7 +128,19 @@
 #workskin .fbc17 .nav .on { color: #4267b2; }
 #workskin .fbc17 .fb-comment .main { background: #f2f3f5; }</code></pre>
 
-<p>A brighter blue bar with a bigger white wordmark, and greys that are a little warmer.</p>
+<p>A brighter blue bar and greys that are a little warmer. A comment's reactions sit in a little white pill on the corner of its bubble. The bar becomes a search box between the send and Messenger buttons, and the tabs move up under it as a row of icons with their words hidden. The bar and the tabs are pinned to the top of the feed, so they stay put while the posts scroll under them.</p>
+
+<details>
+<summary>How it works: pinning the bar and the tabs</summary>
+
+<ul>
+  <li><code>position: relative</code> on the feed lets things inside it be pinned to its edges.</li>
+  <li><code>position: absolute</code> pins the bar to the top, <code>48px</code> tall, and the tabs straight under it, at <code>top: 48px</code>.</li>
+  <li><code>padding-top: 89px</code> on the screen leaves room for both, so the first post starts underneath them.</li>
+  <li><code>font-size: 0</code> on the tabs hides their words, while the icons keep their own size in <code>px</code>.</li>
+</ul>
+
+</details>
 
 <pre><code>#workskin .fbc17 .fb-comment .main { display: table; padding: 0.45em 0.75em; border-radius: 18px; background: #f0f2f5; }
 #workskin .fbc17 .fb-comment .bottom { margin-left: 0.75em; }</code></pre>
