@@ -12,6 +12,7 @@
   <style id="live-profile"></style>
   <style>
     /* the wallpaper preview is a whole phone screen tall, so a tall picture shows in full */
+    #workskin .wa .mob-header > .avatar.pm-jockles, #workskin .wa .mob-header > .avatar.pm-jockles .pfp { background: #ffffff; }
     #workskin .pm-tall .mob-body { height: 580px; box-sizing: border-box; }
     .pm { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
     .pm-form, .pm-out { flex: 1 1 380px; min-width: 0; }
@@ -361,7 +362,9 @@ Tutorial([
           '<span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span></p>' +
         '<div class="mob-body"><div class="msg in"><p>hey it\'s me</p><p class="time">10:02</p></div></div></div>' : '') +
       '<p><em>On ' + nm + "'s own phone (pov-" + esc(r.slug) + '):</em></p>' +
-      '<div class="mob wa pm-tall ' + t + ' pov-' + r.slug + '"><p class="mob-header">Jockles<span class="hide"> - </span><span>online</span></p>' +
+      '<div class="mob wa pm-tall ' + t + ' pov-' + r.slug + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' +
+        '<span class="avatar pm-jockles"><span class="pfp"><img src="https://images.squidge.org/images/2026/12/04/Jockles.webp" alt="Profile picture of Jockles"></span></span>' +
+        '<span class="chat-name">Jockles</span><span class="hide"> - </span><span>online</span></p>' +
         '<div class="mob-body"><div class="msg out"><p>my wallpaper</p><p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span></p></div></div></div>';
     $("workskin").innerHTML = html;
   }
