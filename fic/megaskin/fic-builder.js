@@ -2145,6 +2145,10 @@
     var h = c ? circle("avatar", c) : '<span class="avatar colour5">?</span>';
     return b.online ? h.replace(/^<span class="([^"]*)"/, '<span class="$1 online"') : h;
   }
+  // who has seen a message: the names typed in its "Seen by" box, from the cast
+  function fbmSeen(m) {
+    return t(m.seenBy).split(/\s*,\s*/).map(function (n) { return S.cast.filter(function (c) { return n && nameOf(c) === n; })[0]; }).filter(Boolean);
+  }
   function fbmHTML(b) {
     var o = others(b), head = b.group ? groupPic(b) : o[0];
     var name = t(b.title) ? esc(t(b.title)) : b.group ? "Group chat" : head ? fbName(head) : "Someone";
@@ -2153,18 +2157,27 @@
       '<span class="chat-name">' + name + (t(b.sub) ? '<span class="hide"> - </span><small>' + esc(t(b.sub)) + "</small>" : "") + "</span>" +
       '<span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span></span></p>',
       '  <div class="mob-body">'];
-    var body = [], last = "";
+    // each run of someone else's messages can sit in a row with their picture (on unless unticked),
+    // and a "seen" line with the readers' little pictures goes under the last message they saw
+    var body = [], last = "", row = null, pics = b.pics !== false;
+    function endRow() { if (row) { body.push('<div class="row">'); body = body.concat(ind(row, 1)); body.push("</div>"); row = null; } }
     b.msgs.forEach(function (m) {
-      if (m.from === "sys") { body.push('<p class="mob-sys">' + fmt(m.text) + "</p>"); last = ""; return; }
+      if (m.from === "sys") { endRow(); body.push('<p class="mob-sys">' + fmt(m.text) + "</p>"); last = ""; return; }
       var c = char(m.from); if (!c) return;
       var out = m.from === b.pov;
+      if (out || last !== m.from) endRow();
+      var to = body;
+      if (!out && pics) { if (!row) row = [pfpLine(c)].concat(b.group ? ['<p class="who">' + fbName(c) + "</p>"] : []); to = row; }
       // in a group, a name over each run of messages from someone else
-      if (b.group && !out && last !== m.from) body.push('<p class="who">' + fbName(c) + "</p>");
+      else if (b.group && !out && last !== m.from) body.push('<p class="who">' + fbName(c) + "</p>");
       last = m.from;
-      body.push('<div class="msg ' + (out ? "out" : "in") + '">', '  <p>' + hideLabel(nameOf(c)) + symbols(mailFmt(t(m.text))) + "</p>");
-      if (t(m.waReacts)) body.push('  <p class="reacts"><span class="hide">[Reaction: </span>' + symbols(esc(t(m.waReacts))) + '<span class="hide">]</span></p>');
-      body.push("</div>");
+      to.push('<div class="msg ' + (out ? "out" : "in") + '">', '  <p>' + hideLabel(nameOf(c)) + symbols(mailFmt(t(m.text))) + "</p>");
+      if (t(m.waReacts)) to.push('  <p class="reacts"><span class="hide">[Reaction: </span>' + symbols(esc(t(m.waReacts))) + '<span class="hide">]</span></p>');
+      to.push("</div>");
+      var seen = fbmSeen(m);
+      if (seen.length) { endRow(); last = ""; body.push('<p class="seen"><span class="hide">[Seen by </span>' + seen.map(function (x) { return circle("avatar", x); }).join('<span class="hide">, </span>') + '<span class="hide">]</span></p>'); }
     });
+    endRow();
     L = L.concat(ind(body, 2));
     L.push("  </div>");
     if (b.bar === "empty" || b.bar === "typed") L.push('  <p class="footer"><span class="ic ic-camera">&#128247;</span><span class="ic ic-image">&#128444;</span><span class="ic ic-mic">&#127908;</span>' +
@@ -2969,6 +2982,8 @@
     "blocks.N.online:fbm": "The little green dot on the picture at the top, for someone who's online right now.",
     "blocks.N.bar:fbm": "The message bar at the bottom, with the camera, photo and microphone buttons and the thumbs up. 'Empty' shows 'Aa' in the box. 'Something half-typed' shows a message the phone owner hasn't sent yet.",
     "blocks.N.msgs.N.text:fbm": "The message. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
+    "blocks.N.msgs.N.seenBy:fbm": "Who has seen this message, by their names in the cast, with a comma between, like 'Rose' or 'Rose, Shane'. Their little pictures show under it. Leave it empty for none.",
+    "blocks.N.pics:fbm": "Puts each person's round picture beside their messages, by the last one in a run, like the real app. Untick it for just the bubbles.",
     "blocks.N.msgs.N.waReacts:fbm": "An emoji reaction on the bubble, like 😆 or ❤️. It sits on the bubble's bottom corner.",
     "blocks.N.group:igdm": "Tick this for a group chat. Each run of messages from one person gets their name above it and their picture beside it.",
     "blocks.N.pics:igdm": "In a group, puts each person's round picture beside the last of their messages in a row, like the real app.",
@@ -3428,7 +3443,7 @@
     if (m.open && dc && !noteRow(m)) h.push(dcExtras(b, bi, m, mi, P));
     else if (m.open && b.type === "gr" && !noteRow(m)) h.push(grExtras(b, bi, m, mi, P));
     else if (m.open && b.type === "fbm" && !noteRow(m)) h.push('<div class="fb-extras"><p class="hint">Select some words in the message, then: ' + btn("fmt:tl", "Translation") + " " + btn("fmt:egg", "Easter egg") + " " + btn("fmt:link", "Fake link") + "</p>" +
-      field(P + ".waReacts", "Reaction", { ph: "😆", cls: "fb-emoji" }) + "</div>");
+      '<div class="fb-row">' + field(P + ".waReacts", "Reaction", { ph: "😆", cls: "fb-emoji" }) + field(P + ".seenBy", "Seen by", { ph: "Rose" }) + "</div></div>");
     else if (m.open && !noteRow(m)) {
       // in the order the message shows them: what's above the bubble, then what's in it, then what's under it
       var me = m.from === b.pov, imsg = !wa && !dm && !ig;
@@ -4093,6 +4108,7 @@
       bd.push("</div>");
     }
     if (wa && b.bg === "custom") bd.push(field(P + ".wall", "Picture link", { type: "url", ph: "https://..." }));
+    if (fbm) h.push(grp(b, P, "grpBg", "Pictures by messages", field(P + ".pics", "Show pictures by messages", { type: "check" }), b.pics === false));
     if (!fbm) h.push(grp(b, P, "grpBg", wa ? "Background" : "Pictures by names", bd.join(""), b.bg || b.group && b.pics === false));
     h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }), t(b.altPics)));
     h.push("</details>");
@@ -6919,9 +6935,14 @@
       if (f.textContent === "Aa" && f.children.length === 0) b.bar = "empty"; else { b.bar = "typed"; b.barText = fbTextBack(inl(f)); }
     }
     if (ks[k]) no();
-    kids(body).forEach(function (n) {
-      if (is(n, "p.mob-sys")) { b.msgs.push(newMsg("sys", textBack(inl(n)))); return; }
-      if (is(n, "p.who")) { b.group = true; known.push(personIn(n)); return; }
+    // a person from a little picture: their profile, or whoever in the chat has that picture
+    function picPerson(a) {
+      var sl = slugIn(a); if (sl) return personBySlug(sl);
+      var same = S.cast.filter(function (c) { return canon(circle("avatar", c, null)) === canon(a.outerHTML); })[0];
+      return same || no();
+    }
+    var rows = 0, plainIn = 0, rowWho = null;
+    function msgBack(n) {
       if (!is(n, "div.msg")) no();
       var mk = kids(n), out = n.classList.contains("out"); if (!out && !n.classList.contains("in")) no();
       if (!is(mk[0], "p")) no();
@@ -6930,8 +6951,31 @@
       var from = out ? char(b.pov) : who(name);
       var m = newMsg(from.id, fbTextBack(ns));
       if (mk[1]) { if (!is(mk[1], "p.reacts") || mk[2]) no(); var rc = mk[1].cloneNode(true); rc.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); m.waReacts = rc.textContent; }
+      if (rowWho) { if (out || from !== rowWho) no(); } else if (!out) plainIn++;
       b.msgs.push(m);
+    }
+    kids(body).forEach(function (n) {
+      if (is(n, "p.mob-sys")) { b.msgs.push(newMsg("sys", textBack(inl(n)))); return; }
+      if (is(n, "p.who")) { b.group = true; known.push(personIn(n)); return; }
+      if (is(n, "p.seen")) {
+        var lastM = b.msgs[b.msgs.length - 1]; if (!lastM || lastM.from === "sys" || t(lastM.seenBy)) no();
+        lastM.seenBy = Array.prototype.filter.call(n.children, function (x) { return !is(x, "span.hide"); }).map(function (a) { if (!is(a, "span.avatar")) no(); return nameOf(picPerson(a)); }).join(", ");
+        return;
+      }
+      if (is(n, "div.row")) {
+        var rk = kids(n), j = 0, av = rk[j++]; if (!is(av, "p.avatar")) no();
+        if (is(rk[j], "p.who")) { b.group = true; known.push(personIn(rk[j++])); }
+        var first = rk[j]; if (!is(first, "div.msg.in")) no();
+        var fl = labelOf(inl(kids(first)[0])); if (!fl) no();
+        rowWho = who(fl); looks(rowWho, av); rows++;
+        if (canon(pfpLine(rowWho)) !== canon(av.outerHTML)) no();
+        rk.slice(j).forEach(msgBack); rowWho = null;
+        return;
+      }
+      msgBack(n);
     });
+    if (rows && plainIn) no();
+    b.pics = rows > 0 || !plainIn;
     if (b.group) gpBack(b, av); else looks(others(b)[0], av);
     return b;
   };
