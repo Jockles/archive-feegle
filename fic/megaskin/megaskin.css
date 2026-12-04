@@ -11039,7 +11039,7 @@
 #workskin .fb .counts > span { display: none; }
 #workskin .fb .counts > .reacts { display: inline; }
 /* the buttons: each holds its word and its number. Now, the number shows */
-#workskin .fb .stats { margin: 0; padding: 0 0.8em; }
+#workskin .fb .stats { display: flex; margin: 0; padding: 0 0.8em; }
 #workskin .fb .stat { display: inline-block; margin: 0 1.1em 0 0; padding: 0.55em 0; color: #65676b; font-size: 0.88em; }
 #workskin .fb .stat .fb-word { display: none; }
 #workskin .fb .stat.liked { color: #0866ff; }
@@ -11246,7 +11246,7 @@
 #workskin .fb .counts { float: right; margin: 0; padding: 0.55em 0.8em; color: #65676b; font-size: 0.85em; }
 #workskin .fb .counts > span { display: none; }
 #workskin .fb .counts > .reacts { display: inline; }
-#workskin .fb .stats { margin: 0; padding: 0 0.8em; }
+#workskin .fb .stats { display: flex; margin: 0; padding: 0 0.8em; }
 #workskin .fb .stat { display: inline-block; margin: 0 1.1em 0 0; padding: 0.55em 0; color: #65676b; font-size: 0.88em; }
 #workskin .fb .stat .fb-word { display: none; }
 #workskin .fb .stat.liked { color: #0866ff; }
@@ -11468,8 +11468,8 @@
 
 /* 2012-13 only: the glossy bar, Like · Comment on the left under the post, and no tabs along the bottom */
 #workskin .fbc12 .header { background-image: linear-gradient(180deg, #7f94c0 0%, #4c66a4 50%, #3b5998 51%, #2f4a85 100%); }
-#workskin .fbc12 .stats { display: block; margin: 0; padding: 0 0.8em; background: #f6f7f9; }
-#workskin .fbc12 .stat { display: inline-block; margin-right: 0.3em; text-align: left; color: #3b5998; }
+#workskin .fbc12 .stats { display: flex; margin: 0; padding: 0 0.8em; background: #f6f7f9; }
+#workskin .fbc12 .stat { flex: none; margin-right: 0.3em; text-align: left; color: #3b5998; }
 #workskin .fbc12 .stat.shares { display: none; }
 #workskin .fbc12 .stat.likes::after { content: "\00a0\00b7"; color: #9197a3; }
 #workskin .fbc12 .nav { display: none; }
