@@ -92,7 +92,10 @@
 <h4 id="s4-1-1">4.1.1 A One-to-One Chat</h4>
 
 <div class="mob imsg">
-  <p class="mob-header">Ilya<span class="hide"> - </span><span>iMessage</span></p>
+  <p class="mob-header">
+    <span class="avatar"><span class="pfp pfp-ilya"></span></span>
+    Ilya<span class="hide"> - </span><span>iMessage</span>
+  </p>
   <div class="mob-body">
     <p class="mob-sys">Today 11:48 PM</p>
     <p class="msg in"><span class="hide"><em>Ilya:</em> </span>are you awake</p>
@@ -154,7 +157,10 @@
 <summary>The full HTML for this chat</summary>
 
 <pre><code>&lt;div class="mob imsg"&gt;
-  &lt;p class="mob-header"&gt;Ilya&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;
+    Ilya&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage&lt;/span&gt;
+  &lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;p class="mob-sys"&gt;Today 11:48 PM&lt;/p&gt;
     &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;are you awake&lt;/p&gt;
@@ -388,6 +394,41 @@
 <pre><code>&lt;p class="mob-header"&gt;Ilya&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <p>For a group chat, put the name of the group in the header, and use the span for the members or "iMessage group".</p>
+
+</details>
+
+<details>
+<summary>Options: a picture above the name</summary>
+
+<p>Since 2020, iMessage shows the contact's picture above their name. Add an <code>avatar</code> span at the start of the header, with the character's picture from their profile inside it (see <a href="core.html#character-profiles">Character Profiles</a>):</p>
+
+<div class="mob imsg">
+  <p class="mob-header">
+    <span class="avatar"><span class="pfp pfp-ilya"></span></span>
+    Ilya
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;
+  Ilya
+&lt;/p&gt;</code></pre>
+
+<p>For someone without a picture, type their initials in the span instead, and they sit in a grey circle, like a contact with no photo on an iPhone:</p>
+
+<div class="mob imsg">
+  <p class="mob-header">
+    <span class="avatar">HR</span><span class="hide"> </span>
+    Hayden
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="avatar"&gt;HR&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  Hayden
+&lt;/p&gt;</code></pre>
+
+<p>Leave the span out for an older iPhone, or a chat with just the name.</p>
 
 </details>
 
@@ -904,7 +945,7 @@
 
 <h3 id="s4-5">4.5 Characters</h3>
 
-<p>iMessage doesn't show profile pictures, so the name is all anyone needs. There are two ways to do it: type the name, or have it come from a character's profile (see <a href="core.html#character-profiles">Character Profiles</a>).</p>
+<p>iMessage only shows a picture in the header (see <a href="imessage.html#s4-2-1">Header</a>), so the name is what matters most. There are two ways to do it: type the name, or have it come from a character's profile (see <a href="core.html#character-profiles">Character Profiles</a>).</p>
 
 <h4 id="s4-5-1">4.5.1 The Name in the Header</h4>
 
