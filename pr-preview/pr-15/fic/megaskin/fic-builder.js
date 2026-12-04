@@ -327,11 +327,13 @@
   function fmt(text) {
     var s = tlMarks(esc(text));
     s = s.replace(/~~(.+?)~~/g, "$1"); // crossed-out text left over from older saved work
-    s = s.replace(/&lt;&lt;(.+?)&gt;&gt;/g, '<span class="fake-link">$1</span>');
-    return s;
+    return fakeLinks(s);
   }
+  function fakeLinks(s) { return s.replace(/&lt;&lt;(.+?)&gt;&gt;/g, '<span class="fake-link">$1</span>'); }
   // translations and easter eggs, in words already made safe for HTML
   function tlMarks(s) {
+    // <<[[shown|meaning]]>> is the same as [[<<shown>>|meaning]]: the fake link goes on the shown words
+    s = s.replace(/&lt;&lt;(\[\[[^\]|]+\|[^\]]+\]\]|\{\{[^}|]+\|[^}]+\}\})&gt;&gt;/g, function (m, x) { return x.slice(0, 2) + "&lt;&lt;" + x.slice(2, x.indexOf("|")) + "&gt;&gt;" + x.slice(x.indexOf("|")); });
     s = s.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, function (m, a, b) {
       tlCount += 1;
       return '<a class="tl" href="#t' + tlCount + '"><span class="orig">' + a + '</span><span class="tltn"><span class="hide"> (</span>' + b + '<span class="hide">)</span></span></a>';
@@ -4722,16 +4724,20 @@
   // a translation or easter egg back into the words typed for it
   function tlToText(a) {
     var o = a.querySelector(":scope > .orig"), tn = a.querySelector(":scope > .tltn"); if (!o || !tn) return;
+    a.replaceWith(document.createTextNode(tlTyped(a, o, tn)));
+  }
+  // what was typed for one: [[shown|meaning]] or {{shown|hidden}}, with a fake link on the shown words as << >>
+  function tlTyped(a, o, tn) {
+    var oc = o.cloneNode(true); oc.querySelectorAll("span.fake-link").forEach(function (f) { f.replaceWith(document.createTextNode("<<" + f.textContent + ">>")); });
     var c = tn.cloneNode(true); c.querySelectorAll(".hide").forEach(function (x) { x.remove(); });
-    a.replaceWith(document.createTextNode(a.classList.contains("egg") ? "{{" + o.textContent + "|" + c.textContent + "}}" : "[[" + o.textContent + "|" + c.textContent + "]]"));
+    return a.classList.contains("egg") ? "{{" + oc.textContent + "|" + c.textContent + "}}" : "[[" + oc.textContent + "|" + c.textContent + "]]";
   }
   function textBack(nodes) {
     return nodes.map(function (n) {
       if (n.nodeType === 3) return n.nodeValue;
       if (is(n, "a.tl")) {
         var o = n.querySelector(".orig"), tl = n.querySelector(".tltn"); if (!o || !tl) no();
-        var c = tl.cloneNode(true); c.querySelectorAll(".hide").forEach(function (x) { x.remove(); });
-        return n.classList.contains("egg") ? "{{" + o.textContent + "|" + c.textContent + "}}" : "[[" + o.textContent + "|" + c.textContent + "]]";
+        return tlTyped(n, o, tl);
       }
       if (is(n, "span.fake-link")) return "<<" + n.textContent + ">>";
       if (is(n, "span.fake-link, span.fake-link")) return n.textContent; // a hashtag or @mention goes blue by itself
@@ -7583,7 +7589,7 @@
   // any [[shown|meaning]] or {{shown|hidden}} left in a chat's words (names, titles, times, counts and so on) becomes a translation or easter egg,
   // then they're all numbered in the order they come, carrying on the count
   function tlAll(html, start) {
-    html = html.split(/(<[^>]*>)/).map(function (bit) { return bit.charAt(0) === "<" ? bit : tlMarks(bit); }).join("");
+    html = html.split(/(<[^>]*>)/).map(function (bit) { return bit.charAt(0) === "<" ? bit : fakeLinks(tlMarks(bit)); }).join("");
     tlCount = start;
     return html.replace(/(<a class="tl(?: egg)?" href="#t)\d*"/g, function (m, a) { tlCount += 1; return a + tlCount + '"'; });
   }
