@@ -37,7 +37,9 @@
 <details>
 <summary>Options: the bar colour</summary>
 
-<p>Every subreddit has its own colour. Change <code>#75641e</code> under <code>CHANGE THE BAR COLOUR HERE</code> to the subreddit's colour. It changes the subreddit's banner too. Pick a dark one, so the white words and buttons show up.</p>
+<p>Every subreddit has its own colour. Change <code>#75641e</code> under <code>CHANGE THE BAR COLOUR HERE</code> to the subreddit's colour. It changes the subreddit's banner too.</p>
+
+<p>If you pick a pale colour, add <code>pale-bar</code> to the box, like <code>&lt;div class="mob rd app pale-bar"&gt;</code>, and the bar's words and icons turn black. It works on threads and subreddit pages, light or dark.</p>
 
 </details>
 
@@ -468,6 +470,17 @@
 #workskin .rd.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }</code></pre>
 
 <p>Your vote swaps in filled arrows: white on an orange or purple button, or orange or purple on a comment. The rest are the skin's shared icons, black, or white on the bar and in the dark theme.</p>
+
+<pre><code>/* a pale bar: add pale-bar to the box (&lt;div class="mob rd pale-bar"&gt;) and the bar's words and icons turn black */
+#workskin .rd.pale-bar .header { color: #000000; }
+#workskin .rd.pale-bar .header .ic.ic-close { background-image: url(https://images.squidge.org/images/2026/12/04/rd-close-black.png); }
+#workskin .rd.pale-bar .header .ic.ic-rd-filter { background-image: url(https://images.squidge.org/images/2026/12/04/rd-filter-black.png); }
+#workskin .rd.pale-bar .header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-black.png); }
+#workskin .rd.pale-bar .header .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-black.png); }
+#workskin .rd.pale-bar .header .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-black.png); }
+#workskin .rd.pale-bar .header .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }</code></pre>
+
+<p><code>pale-bar</code> turns the bar's words black and swaps its icons for black ones, for a pale bar colour.</p>
 
 <details>
 <summary>Options: your own icons</summary>
