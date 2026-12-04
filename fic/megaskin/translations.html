@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Megaskin, Chapter 34: Just the Translations | jockles.com</title>
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../theme.js"></script>
+  <link rel="stylesheet" href="megaskin.css?v=db5e9261" id="creator-style">
+</head>
+<body>
+<header>
+  <h1><a href="../../index.html">jockles.com</a></h1>
+  <p>All the Fannish things I do.</p>
+</header>
+<nav>
+  <ul>
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../index.html">Fic</a></li>
+    <li><a href="../../videos/index.html">Videos</a></li>
+    <li><a href="../../blog/index.html">Blog</a></li>
+    <li><a href="../../links.html">Links</a></li>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Tools</span>
+      <ul>
+        <li><a href="../../fic/megaskin/fic-builder.html">Megaskin Fic-Builder</a></li>
+        <li><a href="../../fic/megaskin/profile-maker.html">Megaskin Profile-Builder</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Megaskin Skin-Builder</a></li>
+      </ul>
+    </li>
+    <li><a href="../../about.html">About</a></li>
+  </ul>
+</nav>
+<main>
+      <!-- This page is made by tools/build-megaskin.py. Edit the chapter text in text/translations.html instead. -->
+      <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
+      <p class="style-toggle"><button type="button" id="style-toggle">Hide Creator's Style</button></p>
+      <p class="chapter-nav"><a href="full-megaskin.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a></p>
+
+      <div class="fic">
+        <h3 class="chapter-title">Chapter 34: Just the Translations</h3>
+        <div id="workskin">
+<p>Just want the hover and tap translations, without any of the social media? This chapter is everything you need for them, the HTML and the CSS together, and it works in any fic, even one with no chats or posts at all. If you already use the full megaskin, or the core, you have all of this already.</p>
+
+<h3 id="contents">Chapter Contents</h3>
+
+<ul class="contents">
+  <li><a href="#s34-1">34.1 Credits</a></li>
+  <li><a href="#s34-2">34.2 What It Looks Like</a></li>
+  <li><a href="#s34-3">34.3 The HTML</a>
+    <ul>
+      <li><a href="#s34-3-1">34.3.1 A Translation</a></li>
+      <li><a href="#s34-3-2">34.3.2 An Easter Egg</a></li>
+      <li><a href="#s34-3-3">34.3.3 Keeping the Numbers Unique</a></li>
+    </ul>
+  </li>
+  <li><a href="#s34-4">34.4 The CSS</a></li>
+</ul>
+
+<h3 id="s34-1">34.1 Credits</h3>
+
+<p>Thanks to La_Temperanza, whose <a href="https://archiveofourown.org/works/10957056"><em>How To Change Text on AO3 When the Cursor is Hovering Over It (Or Clicked on Mobile)</em></a> the translations are built on. Copied and adapted from it: swapping the text on hover or tap, the brackets for readers with Creator's Style off, and the link that makes tapping work on phones.</p>
+
+<h3 id="s34-2">34.2 What It Looks Like</h3>
+
+<p>The reader sees the original words with a dotted line under them, and the translation swaps in when they hover over them on a computer, or tap them on a phone. Try it:</p>
+
+<p>"<a class="tl" href="#t1"><span class="orig">Diolch yn fawr</span><span class="tltn"><span class="hide"> (</span>Thank you very much<span class="hide">)</span></span></a>," he said.</p>
+
+<p>An easter egg works the same way, but there's no dotted line, so it looks like ordinary text until someone finds it. Hover over or tap the word "fine":</p>
+
+<p>"I'm <a class="tl egg" href="#t2"><span class="orig">fine</span><span class="tltn"><span class="hide"> (</span>not fine. not even a little bit<span class="hide">)</span></span></a>," Ilya said, and went back to his tea.</p>
+
+<h3 id="s34-3">34.3 The HTML</h3>
+
+<h4 id="s34-3-1">34.3.1 A Translation</h4>
+
+<p>Put this in your story text wherever the words go, in the HTML tab on AO3:</p>
+
+<pre><code>&lt;p&gt;"&lt;a class="tl" href="#t1"&gt;&lt;span class="orig"&gt;Diolch yn fawr&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;Thank you very much&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;," he said.&lt;/p&gt;</code></pre>
+
+<ul>
+  <li><code>orig</code> is the text the reader sees first, and <code>tltn</code> is the translation.</li>
+  <li>Every translation needs its own number in the <code>href</code>: <code>#t1</code>, <code>#t2</code>, <code>#t3</code> and so on.</li>
+  <li>The two <code>hide</code> spans add " (" and ")" for readers with Creator's Style off, so they see "Diolch yn fawr (Thank you very much)".</li>
+  <li>Keep the whole thing on one line of code, because a line break inside it can leave a gap in the middle of your sentence.</li>
+</ul>
+
+<h4 id="s34-3-2">34.3.2 An Easter Egg</h4>
+
+<p>Add <code>egg</code> to the class. It takes the next number along, the same as any translation:</p>
+
+<pre><code>&lt;p&gt;"I'm &lt;a class="tl egg" href="#t2"&gt;&lt;span class="orig"&gt;fine&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;not fine. not even a little bit&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;," Ilya said, and went back to his tea.&lt;/p&gt;</code></pre>
+
+<p>The words take on everything about the text around them, like the colour, bold and italics, so nobody knows it's there until they stumble on it. The text that swaps in can be anything: a private thought, a joke, or a hint about a later chapter.</p>
+
+<h4 id="s34-3-3">34.3.3 Keeping the Numbers Unique</h4>
+
+<p>Keep the numbers going across the whole fic rather than starting again each chapter, because readers can choose to see every chapter on one page. Two translations with the same number still work, but tapping one on a phone can open the other.</p>
+
+<p>If you make some of them with the Fic Builder, fill in its <strong>How many translations are in your work before this set?</strong> box with how many you've already used, and its numbers carry on from yours. So if your fic already has <code>#t1</code> to <code>#t12</code>, put 12, and the Fic Builder starts at <code>#t13</code>.</p>
+
+<h3 id="s34-4">34.4 The CSS</h3>
+
+<p>Copy this into a new work skin (or the end of your own), then pick that skin on your work. It needs nothing else:</p>
+
+<pre><code>/* ---------- Hover and tap translations ---------- */
+
+/* ---- hover / tap translations ---- */
+#workskin a.tl,
+#workskin a.tl:link,
+#workskin a.tl:visited,
+#workskin a.tl:hover,
+#workskin a.tl:focus,
+#workskin a.tl:active {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted; /* delete this line to hide the dotted line on every translation (for just one, use the egg class below) */
+}
+
+#workskin a.tl,
+#workskin a.tl:link,
+#workskin a.tl:visited,
+#workskin a.tl:hover,
+#workskin a.tl:focus,
+#workskin a.tl:active { cursor: help; }
+
+#workskin a.tl span.orig {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+/* the translation and the brackets are hidden until needed */
+#workskin a.tl span.tltn {
+  display: none;
+  margin: 0;
+  padding: 0;
+}
+
+#workskin a.tl span.hide { display: none; }
+
+/* on hover (computer) or focus (a tap on a phone): swap them over. */
+#workskin a.tl:hover,
+#workskin a.tl:focus {
+  display: inline-block;
+}
+
+#workskin a.tl:hover span.orig,
+#workskin a.tl:focus span.orig {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+#workskin a.tl:hover span.tltn,
+#workskin a.tl:focus span.tltn {
+  display: block;
+}
+
+/* ---- easter eggs: &lt;a class="tl egg" href="#t4"&gt; ---- */
+#workskin a.tl.egg,
+#workskin a.tl.egg:link,
+#workskin a.tl.egg:visited,
+#workskin a.tl.egg:hover,
+#workskin a.tl.egg:focus,
+#workskin a.tl.egg:active {
+  border-bottom: 0;
+  outline: 0;
+}
+
+#workskin a.tl.egg,
+#workskin a.tl.egg:link,
+#workskin a.tl.egg:visited,
+#workskin a.tl.egg:hover,
+#workskin a.tl.egg:focus,
+#workskin a.tl.egg:active { cursor: text; }</code></pre>
+
+<details>
+<summary>Options: no dotted line on any translation</summary>
+
+<p>If you want every translation to look like an easter egg, delete <code>border-bottom: 1px dotted;</code> from the first rule, comment and all. Nothing else needs changing.</p>
+
+</details>
+
+<details>
+<summary>How it works: the swap</summary>
+
+<ul>
+  <li>The first rules stop the link looking like a link: <code>color: inherit</code> gives it the colour of the text around it, and the dotted line is the only clue.</li>
+  <li>The translation and the brackets are hidden to start with.</li>
+  <li>On hover (a computer) or focus (a tap on a phone), the original is hidden and the translation shows in its place.</li>
+  <li>The <code>egg</code> rules take the dotted line away.</li>
+</ul>
+
+<p>The whole thing is explained line by line in <a href="core-css.html#s3-16">Hover and Tap Translations</a>, in the Core CSS chapter.</p>
+
+</details>
+
+<p>It's a good idea to add a line to your author's note telling readers they can hover over or tap the dotted words, so they know to try.</p>
+        </div>
+      </div>
+
+      <p class="chapter-nav"><a href="full-megaskin.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a></p>
+</main>
+<footer>
+  Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
+</footer>
+<script>
+  // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
+  (function () {
+    var skin = document.getElementById("creator-style");
+    var button = document.getElementById("style-toggle");
+    function show(off) {
+      skin.disabled = off;
+      button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
+    }
+    try { show(localStorage.getItem("hide-creator-style") === "yes"); } catch (e) { show(false); }
+    button.addEventListener("click", function () {
+      var off = !skin.disabled;
+      show(off);
+      try { localStorage.setItem("hide-creator-style", off ? "yes" : "no"); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>
