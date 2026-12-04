@@ -325,7 +325,13 @@
   // inline extras inside any text: [[shown|translation]], {{shown|hidden}}, ~~crossed out~~, <<fake link>>
   var tlCount = 0;
   function fmt(text) {
-    var s = esc(text);
+    var s = tlMarks(esc(text));
+    s = s.replace(/~~(.+?)~~/g, "$1"); // crossed-out text left over from older saved work
+    s = s.replace(/&lt;&lt;(.+?)&gt;&gt;/g, '<span class="fake-link">$1</span>');
+    return s;
+  }
+  // translations and easter eggs, in words already made safe for HTML
+  function tlMarks(s) {
     s = s.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, function (m, a, b) {
       tlCount += 1;
       return '<a class="tl" href="#t' + tlCount + '"><span class="orig">' + a + '</span><span class="tltn"><span class="hide"> (</span>' + b + '<span class="hide">)</span></span></a>';
@@ -334,8 +340,6 @@
       tlCount += 1;
       return '<a class="tl egg" href="#t' + tlCount + '"><span class="orig">' + a + '</span><span class="tltn"><span class="hide"> (</span>' + b + '<span class="hide">)</span></span></a>';
     });
-    s = s.replace(/~~(.+?)~~/g, "$1"); // crossed-out text left over from older saved work
-    s = s.replace(/&lt;&lt;(.+?)&gt;&gt;/g, '<span class="fake-link">$1</span>');
     return s;
   }
   function plain(text) {
@@ -4715,6 +4719,12 @@
   function is(n, sel) { return !!n && n.nodeType === 1 && n.matches(sel); }
   function words(n) { return n.textContent.replace(/\s+/g, " ").trim(); }
   // the words of a message, with translations, easter eggs and fake links put back as [[ ]], {{ }} and << >>
+  // a translation or easter egg back into the words typed for it
+  function tlToText(a) {
+    var o = a.querySelector(":scope > .orig"), tn = a.querySelector(":scope > .tltn"); if (!o || !tn) return;
+    var c = tn.cloneNode(true); c.querySelectorAll(".hide").forEach(function (x) { x.remove(); });
+    a.replaceWith(document.createTextNode(a.classList.contains("egg") ? "{{" + o.textContent + "|" + c.textContent + "}}" : "[[" + o.textContent + "|" + c.textContent + "]]"));
+  }
   function textBack(nodes) {
     return nodes.map(function (n) {
       if (n.nodeType === 3) return n.nodeValue;
@@ -7569,7 +7579,14 @@
     return b;
   };
 
-  function blockHTML(b) { return b.type === "raw" ? t(b.html) : b.type === "text" ? storyHTML(b.html, b.bare) : onePerLine(appHTML(b)); }
+  function blockHTML(b) { if (b.type === "raw") return t(b.html); if (b.type === "text") return storyHTML(b.html, b.bare); var start = tlCount; return onePerLine(tlAll(appHTML(b), start)); }
+  // any [[shown|meaning]] or {{shown|hidden}} left in a chat's words (names, titles, times, counts and so on) becomes a translation or easter egg,
+  // then they're all numbered in the order they come, carrying on the count
+  function tlAll(html, start) {
+    html = html.split(/(<[^>]*>)/).map(function (bit) { return bit.charAt(0) === "<" ? bit : tlMarks(bit); }).join("");
+    tlCount = start;
+    return html.replace(/(<a class="tl(?: egg)?" href="#t)\d*"/g, function (m, a) { tlCount += 1; return a + tlCount + '"'; });
+  }
   function appHTML(b) {
     var pov = char(b.pov);
     curAlts = altsOf(b);
@@ -7648,7 +7665,8 @@
     ownLooks = !!own;
     // old style Tumblr had no checkmarks: any on an old post are left out
     els.forEach(function (e) { if (e.matches(".tb.post.old")) e.querySelectorAll(".tb-checks").forEach(function (x) { x.remove(); }); });
-    var keep = JSON.stringify(S.cast), html = els.map(function (e) { return e.outerHTML; }).join("\n");
+    var keep = JSON.stringify(S.cast), html = els.map(function (e) { return e.outerHTML; }).join("\n"), given = els;
+    els = els.map(function (e) { var c = e.cloneNode(true); c.querySelectorAll("a.tl").forEach(tlToText); return c; });
     fresh = [];
     try {
       // everyone with a profile class comes first, so a name typed in a hidden label can be matched to them
@@ -7675,7 +7693,7 @@
       if (canon(blockHTML(b)) === canon(html)) { ownLooks = false; return b; }
     } catch (e) { /* not one we can read */ }
     S.cast = JSON.parse(keep);
-    return own ? (ownLooks = false, null) : readChat(els, true);
+    return own ? (ownLooks = false, null) : readChat(given, true);
   }
   // a chat made before the skin's class names changed: the same chat with each old name swapped for its new one
   // (from class-names.js), or null if it has none of the old names
@@ -8318,16 +8336,18 @@
       var bar = document.querySelector(".fb-marks"); if (bar) bar.classList.toggle("off", !speechBox(el)); // faded in a box they don't go in
     }
   });
-  // only the bigger boxes where people talk: messages, posts, comments, replies, captions, quotes and email bodies
+  // every box of words shown in the skin, but not links, picture or video descriptions, emoji and letter picks,
+  // or the cast (a profile's names go in its CSS, which can't hold them)
+  var NOT_WORDS = /^(url|pic|wallpic|dctagpic|alt|grAlt|fbLAlt|vAlt|postAlt|photoAlt|callVideoAlt|desc|grDesc|fbLImgDesc|vDesc|postDesc|imgdesc|altPics|dcEmojis|emoji|dctagemoji|fbReacts|reacts|waReacts|initials|rdSubIni|postIni|rows|fbLHref|fbLImg|grImg|rdBanner|vUrl|vPic|dcVideoSrc|callVideo|callVideoSrc|photo)$/;
   function speechBox(el) {
     var p = el.getAttribute("data-bind") || "";
-    return /\.(text|body|replyText|script|chat|postCap|qText|quote)$/.test(p) && !/\.(grPills|startBtnList|startOpts)\./.test(p);
+    return el.type !== "url" && !/^cast\./.test(p) && !NOT_WORDS.test(p.split(".").pop());
   }
   function marksNote(msg) { var n = $("fb-marks-note"); if (!n) return; n.textContent = msg; clearTimeout(marksNote.t); marksNote.t = setTimeout(function () { n.textContent = ""; }, 5000); }
   function wrap(kind) {
     var el = lastText;
-    if (!el || !document.body.contains(el)) { marksNote("Click in a message, post, comment or email first, and select the words."); return; }
-    if (!speechBox(el)) { marksNote("These go in messages, posts, comments, captions and emails. Anywhere else, add them to the HTML by hand."); return; }
+    if (!el || !document.body.contains(el)) { marksNote("Click in a box first, and select the words."); return; }
+    if (!speechBox(el)) { marksNote("These don't go in links, picture or video descriptions, emoji boxes or the cast. Add them to the HTML by hand there if you need to."); return; }
     var s = el.selectionStart, e = el.selectionEnd, v = el.value, sel = v.slice(s, e);
     if (!sel) { marksNote("Select the words first, then press the button."); return; }
     var out;
