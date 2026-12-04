@@ -11067,6 +11067,18 @@
 #workskin .fb .fb-card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
 #workskin .fb .fb-card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
 #workskin .fb .fb-card .fb-card-title { display: block; padding: 0.55em 0.7em; font-size: 0.9em; font-weight: bold; }
+/* a video, with photos one video: <p class="photos one video"><span class="photo"><img src="..." alt="..."></span></p> is a still with a play button.
+   For a real video, put the video's embed code (its iframe) or a video tag in place of the photo span.
+   Add portrait for a video filmed upright: <p class="photos one video portrait">. It shows in a tall box, the way the feed crops it. */
+#workskin .fb .photos.one .photo { float: none; width: 100%; height: auto; margin: 0; padding: 0; }
+#workskin .fb .photos.one .photo img { position: static; width: 100%; height: auto; margin: 0; }
+#workskin .fb .photos.one.portrait .photo { height: 0; padding: 125% 0 0 0; }
+#workskin .fb .photos.one.portrait .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; width: 100%; height: auto; margin: auto 0; }
+#workskin .fb .photos iframe,
+#workskin .fb .photos video { display: block; width: 100%; height: auto; margin: 0; border: 0; background: #000000; }
+#workskin .fb .photos iframe { aspect-ratio: 16 / 9; }
+#workskin .fb .photos.portrait iframe,
+#workskin .fb .photos.portrait video { aspect-ratio: 4 / 5; }
 /* a coloured background post: big words on a colour, in place of the photo. <p class="fb-bg purple-pink">the words</p>
    Colours: red, purple, blue, black, yellow, pink. Gradients: purple-pink, orange-red, blue-teal. */
 #workskin .fb .fb-bg { display: flex; align-items: center; justify-content: center; min-height: 12.5em; margin: 0; padding: 1em 0.9em; background-color: #7b3fe4; color: #ffffff; font-size: 1.55em; font-weight: bold; line-height: 1.25; text-align: center; }
@@ -11377,6 +11389,15 @@
 #workskin .fb .fb-card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
 #workskin .fb .fb-card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
 #workskin .fb .fb-card .fb-card-title { display: block; padding: 0.55em 0.7em; font-size: 0.9em; font-weight: bold; }
+#workskin .fb .photos.one .photo { float: none; width: 100%; height: auto; margin: 0; padding: 0; }
+#workskin .fb .photos.one .photo img { position: static; width: 100%; height: auto; margin: 0; }
+#workskin .fb .photos.one.portrait .photo { height: 0; padding: 125% 0 0 0; }
+#workskin .fb .photos.one.portrait .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; width: 100%; height: auto; margin: auto 0; }
+#workskin .fb .photos iframe,
+#workskin .fb .photos video { display: block; width: 100%; height: auto; margin: 0; border: 0; background: #000000; }
+#workskin .fb .photos iframe { aspect-ratio: 16 / 9; }
+#workskin .fb .photos.portrait iframe,
+#workskin .fb .photos.portrait video { aspect-ratio: 4 / 5; }
 #workskin .fb .fb-bg { display: flex; align-items: center; justify-content: center; min-height: 12.5em; margin: 0; padding: 1em 0.9em; background-color: #7b3fe4; color: #ffffff; font-size: 1.55em; font-weight: bold; line-height: 1.25; text-align: center; }
 #workskin .fb .fb-bg.red { background-color: #e9384f; }
 #workskin .fb .fb-bg.purple { background-color: #7b3fe4; }
