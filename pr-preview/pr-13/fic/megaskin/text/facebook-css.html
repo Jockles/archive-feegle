@@ -10,7 +10,7 @@
 
 <h3>How the Module is Laid Out</h3>
 
-<p>The post comes first: the box, the top line, the words and the photo. Then the reactions and buttons, then the comments and the comment box, and the dark theme at the end.</p>
+<p>The post comes first: the box, the top line, the words and the photo. Then the reactions and buttons, then the comments and the comment box, then the feed. The dark theme comes next, and the icons are at the end.</p>
 
 <h3>The Post</h3>
 
@@ -22,7 +22,8 @@
 
 <pre><code>/* top: picture, name, time, and the ... menu on the right */
 #workskin .fb .top { position: relative; min-height: 40px; margin: 0; padding: 0.75em 2.6em 0.5em 3.95em; }
-#workskin .fb .avatar { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background-color: #8a8d91; color: #ffffff; font-size: 0.85em; font-weight: bold; }
+#workskin .fb .avatar,
+#workskin .fb-feed .avatar { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background-color: #8a8d91; color: #ffffff; font-size: 0.85em; font-weight: bold; }
 #workskin .fb .top .avatar { position: absolute; top: 0.75em; left: 0.8em; }
 #workskin .fb .top .who { display: block; padding-top: 0.15em; font-weight: bold; }
 #workskin .fb .top .detail { display: block; color: #65676b; font-size: 0.8em; }
@@ -127,24 +128,158 @@
 
 <p>A grey line across, then a rounded grey box for writing in.</p>
 
+<h3>The Feed</h3>
+
+<pre><code>/* the home screen: the top bar, the "What's on your mind?" box and the posts scroll together, and the tabs stay at the bottom */
+#workskin .mob.fb-feed { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }
+#workskin .fb-feed .app-screen { max-height: 600px; overflow-y: auto; overflow-x: hidden; background: #c9ccd1; }
+/* no-scroll switches the feed's scrolling off */
+#workskin .fb-feed.no-scroll .app-screen { max-height: none; overflow-y: visible; }</code></pre>
+
+<p>The screen scrolls once it's taller than <code>600px</code>, and the grey behind the posts shows between them. <code>no-scroll</code> takes the limit off.</p>
+
+<details>
+<summary>Options: a taller or shorter screen</summary>
+
+<p>Change the <code>600px</code> in <code>max-height</code>.</p>
+
+</details>
+
+<pre><code>/* the top bar: the menu lines, the wordmark, then the icons on the right */
+#workskin .fb-feed .header { display: flex; align-items: center; margin: 0; padding: 0.45em 0.8em; background: #ffffff; }
+#workskin .fb-feed .header .logo { margin-right: auto; color: #0866ff; font-size: 1.75em; font-weight: bold; letter-spacing: -0.04em; line-height: 1.2; }
+#workskin .fb-feed .header .ic { width: 1.35em; height: 1.35em; margin-left: 0.9em; }
+#workskin .fb-feed .header .ic-ig-lines { margin: 0 0.5em 0 0; }
+/* "What's on your mind?" */
+#workskin .fb-feed .fb-composer { display: flex; align-items: center; margin: 0 0 6px 0; padding: 0.5em 0.8em 0.7em 0.8em; background: #ffffff; }
+#workskin .fb-feed .fb-composer .msgbar { flex: 1; margin: 0 0.7em; padding: 0.5em 0.9em; border: 1px solid #ced0d4; border-radius: 2em; color: #65676b; }
+#workskin .fb-feed .fb-composer .ic { width: 1.4em; height: 1.4em; }</code></pre>
+
+<p>The top bar is a row: the menu lines, the blue wordmark, then the icons pushed to the right. The "What's on your mind?" box is a rounded box between the picture and the photo button, with a grey gap under it.</p>
+
+<pre><code>/* the posts sit edge to edge, with a grey band between them */
+#workskin .fb-feed .mob.fb { width: auto; max-width: none; margin: 0 0 6px 0; border: 0; }
+/* the tabs along the bottom: an icon with its word under it. Add on to the open tab */
+#workskin .fb-feed .nav { display: flex; margin: 0; border-top: 1px solid #ced0d4; background: #ffffff; }
+#workskin .fb-feed .nav &gt; span { flex: 1; padding: 0.5em 0 0.4em 0; color: #65676b; font-size: 0.68em; text-align: center; white-space: nowrap; }
+#workskin .fb-feed .nav .ic { display: block; width: 2.1em; height: 2.1em; margin: 0 auto 0.2em auto; }
+#workskin .fb-feed .nav .on { color: #0866ff; }</code></pre>
+
+<p>A post in the feed loses its edge and fills the width, with a <code>6px</code> gap under it. The tabs share the bottom row equally, each an icon with its word under it, and the open one is blue.</p>
+
+<details>
+<summary>How it works: the rows</summary>
+
+<ul>
+  <li><code>display: flex</code> lays a line's parts out in a row, side by side.</li>
+  <li><code>margin-right: auto</code> on the logo pushes everything after it to the right.</li>
+  <li><code>flex: 1</code> makes each tab, and the "What's on your mind?" box, take an equal share of the space left.</li>
+</ul>
+
+</details>
+
 <h3>Dark Theme</h3>
 
-<pre><code>#workskin .mob.fb.theme-dark { border-color: #3e4042; background: #242526; color: #e4e6eb; }
+<pre><code>/* ---------- Facebook: Dark theme (theme-dark) ---------- */
+#workskin .mob.fb.theme-dark { border-color: #3e4042; background: #242526; color: #e4e6eb; }
 #workskin .fb.theme-dark .top .detail,
+#workskin .fb-feed.theme-dark .fb .top .detail,
 #workskin .fb.theme-dark .top .menu,
+#workskin .fb-feed.theme-dark .fb .top .menu,
 #workskin .fb.theme-dark .counts,
+#workskin .fb-feed.theme-dark .fb .counts,
 #workskin .fb.theme-dark .stat,
+#workskin .fb-feed.theme-dark .fb .stat,
 #workskin .fb.theme-dark .fb-badge,
+#workskin .fb-feed.theme-dark .fb .fb-badge,
 #workskin .fb.theme-dark .fb-comment .bottom,
+#workskin .fb-feed.theme-dark .fb .fb-comment .bottom,
 #workskin .fb.theme-dark .fb-more,
-#workskin .fb.theme-dark .footer { color: #b0b3b8; }
+#workskin .fb-feed.theme-dark .fb .fb-more,
+#workskin .fb.theme-dark .footer,
+#workskin .fb-feed.theme-dark .fb .footer { color: #b0b3b8; }
 #workskin .fb.theme-dark .stat.liked,
+#workskin .fb-feed.theme-dark .fb .stat.liked,
 #workskin .fb.theme-dark .fake-link,
-#workskin .fb.theme-dark a:not(.tl) { color: #2d88ff; }
-#workskin .fb.theme-dark .photo .img-desc { background: #3a3b3c; color: #b0b3b8; }
+#workskin .fb-feed.theme-dark .fb .fake-link,
+#workskin .fb.theme-dark a:not(.tl),
+#workskin .fb-feed.theme-dark .fb a:not(.tl) { color: #2d88ff; }
+#workskin .fb.theme-dark .photo .img-desc,
+#workskin .fb-feed.theme-dark .fb .photo .img-desc { background: #3a3b3c; color: #b0b3b8; }
 #workskin .fb.theme-dark .fb-comments,
-#workskin .fb.theme-dark .footer { border-top-color: #3e4042; }
-#workskin .fb.theme-dark .fb-comment .fb-comment::before { border-left-color: #3e4042; }
-#workskin .fb.theme-dark .footer .msgbar { background: #3a3b3c; color: #b0b3b8; }</code></pre>
+#workskin .fb-feed.theme-dark .fb .fb-comments,
+#workskin .fb.theme-dark .footer,
+#workskin .fb-feed.theme-dark .fb .footer { border-top-color: #3e4042; }
+#workskin .fb.theme-dark .fb-comment .fb-comment::before,
+#workskin .fb-feed.theme-dark .fb .fb-comment .fb-comment::before { border-left-color: #3e4042; }
+#workskin .fb.theme-dark .footer .msgbar,
+#workskin .fb-feed.theme-dark .fb .footer .msgbar { background: #3a3b3c; color: #b0b3b8; }
+#workskin .mob.fb-feed.theme-dark { border-color: #3e4042; background: #242526; color: #e4e6eb; }
+#workskin .fb-feed.theme-dark .app-screen { background: #18191a; }
+#workskin .fb-feed.theme-dark .header,
+#workskin .fb-feed.theme-dark .fb-composer,
+#workskin .fb-feed.theme-dark .nav,
+#workskin .fb-feed.theme-dark .mob.fb { border-color: #3e4042; background: #242526; color: #e4e6eb; }
+#workskin .fb-feed.theme-dark .header .logo { color: #e4e6eb; }
+#workskin .fb-feed.theme-dark .fb-composer .msgbar { border-color: #3e4042; color: #b0b3b8; }
+#workskin .fb-feed.theme-dark .nav &gt; span { color: #b0b3b8; }
+#workskin .fb-feed.theme-dark .nav .on { color: #2d88ff; }
+#workskin .mob.fbm.theme-dark { border-color: #333333; background: #000000; color: #e4e6eb; }
+#workskin .fbm.theme-dark .mob-header { border-bottom-color: #2f3031; }
+#workskin .fbm.theme-dark .mob-header .chat-name small,
+#workskin .fbm.theme-dark .who { color: #b0b3b8; }
+#workskin .fbm.theme-dark .msg.in,
+#workskin .fbm.theme-dark .footer .msgbar { background: #303030; color: #e4e6eb; }
+#workskin .fbm.theme-dark .msg &gt; .reacts { background: #303030; box-shadow: none; color: #e4e6eb; }
+#workskin .fbm.theme-dark .avatar.online::after { border-color: #000000; }</code></pre>
 
-<p>With <code>theme-dark</code>, the post goes dark grey with light text. The greys get lighter, the blue gets brighter, and the lines and boxes get darker to match.</p>
+<p>With <code>theme-dark</code>, the post or feed goes dark grey with light text. The greys get lighter, the blue gets brighter, and the lines and boxes get darker to match. Each rule is there twice, once for a post on its own and once for a post in a dark feed, which is why the posts in a feed don't need <code>theme-dark</code> of their own.</p>
+
+<h3>Icons</h3>
+
+<pre><code>/* ---------- Facebook: Icons ---------- */
+/* the icons are pictures, with a symbol behind them for readers with the workskin off: &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt; */
+#workskin .fb .ic,
+#workskin .fb-feed .ic,
+#workskin .fbm .ic { display: inline-block; overflow: hidden; text-indent: -100em; white-space: nowrap; vertical-align: middle; background-repeat: no-repeat; background-position: center; background-size: contain; }
+#workskin .fb-feed .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-black.png); }
+#workskin .fb-feed .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-black.png); }
+#workskin .fb-feed .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-black.png); }
+#workskin .fb-feed .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-black.png); }
+#workskin .fb-feed .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-black.png); }
+#workskin .fb-feed .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-black.png); }
+#workskin .fb-feed .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-black.png); }
+#workskin .fb-feed .ic.ic-ig-follow { background-image: url(https://images.squidge.org/images/2026/11/19/ig-follow-black.png); }
+#workskin .fb-feed .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-black.png); }
+#workskin .fb-feed .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-black.png); }
+#workskin .fb-feed .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-profile-black.png); }</code></pre>
+
+<p>Each icon is a picture, and the symbol typed inside it is pushed out of sight. The open Home tab gets the filled-in house.</p>
+
+<pre><code>/* Facebook icons, dark */
+#workskin .fb-feed.theme-dark .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-white.png); }
+#workskin .fb-feed.theme-dark .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-ig-follow { background-image: url(https://images.squidge.org/images/2026/11/19/ig-follow-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-white.png); }
+#workskin .fb-feed.theme-dark .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-profile-white.png); }
+#workskin .fbm.theme-dark .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
+#workskin .fbm.theme-dark .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
+#workskin .fbm.theme-dark .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
+#workskin .fbm.theme-dark .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }
+#workskin .fbm.theme-dark .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-white.png); }
+#workskin .fbm.theme-dark .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }</code></pre>
+
+<p>The dark feed swaps each picture for a white one.</p>
+
+<details>
+<summary>Options: your own icons</summary>
+
+<p>Change the link in <code>url(...)</code> to any picture you've uploaded. Use one with a see-through background.</p>
+
+</details>
