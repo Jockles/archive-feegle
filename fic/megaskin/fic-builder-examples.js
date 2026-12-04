@@ -61,7 +61,7 @@ window.FB_EXAMPLES = [
   {
     label: "iMessage: a one-to-one chat",
     cast: [{ name: "Shane", profile: "shane" }, { name: "Ilya", profile: "ilya" }],
-    chat: { povCls: false, type: "imsg", pov: "Shane", title: "Ilya", sub: "iMessage", bar: "empty" },
+    chat: { povCls: false, type: "imsg", pov: "Shane", title: "Ilya", sub: "iMessage", headPic: true, bar: "empty" },
     msgs: [
       ["sys", "Today 11:48 PM"],
       ["Ilya", "are you awake"],
@@ -164,6 +164,75 @@ window.FB_EXAMPLES = [
     ]
   },
   {
+    label: "Grindr: a chat",
+    cast: [{ name: "Ilya Rozanov", colour: "8" }, { name: "Luca", colour: "6" }],
+    chat: { type: "gr", pov: "Ilya Rozanov", sub: "282 feet away", online: true, bar: "empty" },
+    msgs: [["sys", "Thu, Dec 4"],
+      ["Ilya Rozanov", "You are in the caf\u00e9 by the rink?"],
+      ["Ilya Rozanov", "I can see the back of your head", { time: "9:41PM" }],
+      ["Luca", "lol are you watching me right now", { time: "9:42PM", grLike: true }],
+      ["Ilya Rozanov", "Yes. You have mustard on your sleeve", { time: "9:43PM", reply: 3 }],
+      ["grtap", "Luca tapped you"],
+      ["Ilya Rozanov", "", { photos: [{ desc: "A selfie: one raised eyebrow and a coffee cup" }], grOnce: true, time: "9:44PM" }],
+      ["Ilya Rozanov", "", { photos: [{ desc: "Location: the caf\u00e9 by the rink, Saint-Laurent" }], grMap: true }],
+      ["Ilya Rozanov", "Come say hi properly", { time: "9:45PM" }]]
+  },
+  {
+    label: "Grindr: a profile",
+    cast: [{ name: "Luca", colour: "6" }],
+    chat: { type: "grprof", from: "Luca", grAge: "27", grTag: "For You 23:59", grDesc: "Luca in a Montreal cap, grinning, a coffee in his hand",
+      grPills: [{ icon: "flame", text: "Tapped you 1min ago" }, { icon: "eye", text: "Viewed you 10min ago" }], grOnline: "Online Now", sub: "282 feet away", grLines: "Hockey fan \u00b7 5'11\" | 170 lb | Toned" },
+    msgs: []
+  },
+  {
+    label: "Grindr: people nearby",
+    cast: [{ name: "Ilya Rozanov", colour: "8" }],
+    chat: { type: "grgrid", pov: "Ilya Rozanov", grViews: "12", grRowSub: "Refreshes in 23:59" },
+    msgs: [["", "", { grName: "Matt", grDesc: "A man on a bike, squinting", grRow: "foryou" }],
+      ["", "", { grName: "Kai", grDesc: "Sunglasses on a beach", grOnline: true, grRow: "foryou" }],
+      ["", "", { grName: "Leo", grDesc: "A dog in a bandana", grRow: "foryou" }],
+      ["", "", { grName: "Luca", grDesc: "A Montreal cap and a grin", grOnline: true, grFav: true }],
+      ["", "", { grName: "Marco", grDesc: "A gym mirror selfie", grOnline: true }],
+      ["", "", { grName: "Jayson", grDesc: "A man holding a fish", grOnline: true }],
+      ["", "", { grName: "Julio", grDesc: "A sunset, no face", grNew: true, grCount: "3" }],
+      ["", "", { grName: "DJ", grDesc: "A man in a suit, by a window", grOnline: true }],
+      ["", "", { grName: "Sam", grDesc: "Just a torso" }]]
+  },
+  {
+    label: "Twitter/X: a timeline of tweets",
+    cast: [
+      { name: "Ilya", profile: "ilya" },
+      { name: "Hockey Fan", handle: "hockeyfan", pic: "https://images.squidge.org/images/2026/11/16/HockeyBlur.png", alt: "Profile picture of hockeyfan, a blurred photo of a hockey game" },
+      { name: "Scott Hunter", handle: "SHunter", colour: "6", initials: "SH" },
+      { name: "Yuna", profile: "yuna" },
+      { name: "Shane Hollander is my babygirl", handle: "SharksSwim", pic: "https://images.squidge.org/images/2026/11/16/Goalie.png", alt: "Profile picture of SharksSwim, a hockey goalie" },
+      { name: "Pace Off", handle: "Pace_Off_Puckers", pic: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Profile picture of Pace_Off_Puckers, a hockey goal" },
+      { name: "Geri", handle: "Geronimum", colour: "2", showInitials: false },
+      { name: "hayley", handle: "hockeyhayley", colour: "2" }
+    ],
+    chat: { type: "twfeed", app: "app", pov: "Ilya", povCls: true, tabs: "Metros Fans\nHockey Twitter" },
+    msgs: [
+      ["Hockey Fan", "Can't believe that overtime goal.", { time: "2h", hasVideo: true, vidMode: "still", vPic: "https://images.squidge.org/images/2026/11/16/Goal.png", vAlt: "Video: the overtime goal, filmed off the TV", replies: "1", reposts: "3", likes: "13", views: "351", saveClick: true }],
+      ["Scott Hunter", "no comment. #NoComment", { time: "5m", verified: true, qName: "Reporter", qHandle: "sportsdesk", qText: "Sources say the trade is happening.",
+        note: "Readers added context: the trade has not been confirmed.", replies: "77", reposts: "912", likes: "8,204", views: "222K", saveClick: true }],
+      ["Yuna", "Cat sitting again.", { time: "2h", label: "Only people in @MetrosMomager's Twitter Circle can see this Tweet.", likeClick: false,
+        photos: [{ url: CAT1, alt: ALT1, land: true }, { url: CAT2, alt: ALT2 }, { url: CAT3, alt: ALT3, land: true }, { url: CAT4, alt: ALT4 }],
+        replies: "3", noRepost: true, likes: "41", views: "512", saveClick: true }],
+      ["Shane Hollander is my babygirl", "My Captain.", { time: "2h", photos: [{ url: MACK, alt: MACKALT }], locked: true, nameSpan: true, likeClick: false, replies: "12", likes: "230", views: "3.1K", saveClick: true }],
+      ["Pace Off", "Last Metros game of the regular season and @SHollanderHockeyPlayer looks miserable.", { time: "3h", photos: [{ desc: "Shane Hollander looking tired at a press conference" }],
+        likeClick: false, replies: "88", reposts: "402", likes: "2.4K", views: "61K", saveClick: true }],
+      ["Hockey Fan", "Ilya Rozanov you will always be famous to me", { time: "1h", vUrl: "https://player.vimeo.com/video/1169167060?badge=0&autopause=0&player_id=0&app_id=58479",
+        vTitle: "Ilya Rozanov | Come Home", vDesc: "Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to \"Would You Come Home\" by Tyler Blackburn",
+        likeClick: false, replies: "5", reposts: "19", likes: "210", views: "4K", saveClick: true }],
+      ["hayley", "my cat has watched every Metros game this season. she has opinions", { time: "18h", verified: true, fan: "Fan account", fanMask: true,
+        photos: [{ url: CAT1, alt: ALT1 }, { url: CAT2, alt: ALT2 }, { url: CAT3, alt: ALT3, land: true }], replies: "3", reposts: "8", likes: "61", views: "1.2K", saveClick: true }],
+      ["Hockey Fan", "Who's got the cup this year?", { time: "1d", poll: "Montreal 75%\nBoston 25%", pollinfo: "97 votes · Final results", likeClick: false, replies: "2", reposts: "1", likes: "9", views: "260", saveClick: true }],
+      ["Geri", "Rink at night vs rink in the morning. Guess which one I prefer", { time: "4h", warn: true,
+        photos: [{ desc: "A photo of the empty rink at night" }, { desc: "A photo of the same rink at 6am, full of children in helmets" }],
+        likeClick: false, replies: "31", reposts: "145", likes: "1.2K", views: "22K", saveClick: true }]
+    ]
+  },
+  {
     label: "Twitter/X: a tweet and its replies",
     cast: [{ name: "Zim", profile: "zim" }, { name: "Holster", profile: "holster" },
       { name: "Sam", handle: "samthecat", pic: CAT2, alt: "Profile picture of samthecat, a black and white cat screaming at the camera" },
@@ -181,38 +250,39 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Twitter/X: a timeline of tweets",
-    cast: [
-      { name: "Ilya", profile: "ilya" },
-      { name: "Hockey Fan", handle: "hockeyfan", pic: "https://images.squidge.org/images/2026/11/16/HockeyBlur.png", alt: "Profile picture of hockeyfan, a blurred photo of a hockey game" },
-      { name: "Scott Hunter", handle: "SHunter", colour: "6", initials: "SH" },
-      { name: "Yuna", profile: "yuna" },
-      { name: "Shane Hollander is my babygirl", handle: "SharksSwim", pic: "https://images.squidge.org/images/2026/11/16/Goalie.png", alt: "Profile picture of SharksSwim, a hockey goalie" },
-      { name: "Pace Off", handle: "Pace_Off_Puckers", pic: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Profile picture of Pace_Off_Puckers, a hockey goal" },
-      { name: "Jockles", handle: "jockles25", colour: "8", initials: "J" },
-      { name: "Geri", handle: "Geronimum", colour: "2", showInitials: false },
-      { name: "hayley", handle: "hockeyhayley", colour: "2" }
-    ],
-    chat: { type: "twfeed", app: "app", pov: "Ilya", povCls: true, tabs: "Metros Fans\nHockey Twitter" },
+    label: "Twitter/X: a one-to-one DM",
+    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Shane", profile: "shane" }],
+    chat: { type: "twdm", pov: "Ilya", title: "Shane Hollander", bar: "empty", nav: true, badge: "3" },
     msgs: [
-      ["Hockey Fan", "Can't believe that overtime goal.", { time: "2h", hasVideo: true, vidMode: "still", vPic: "https://images.squidge.org/images/2026/11/16/Goal.png", vAlt: "Video: the overtime goal, filmed off the TV", replies: "1", reposts: "3", likes: "13", views: "351", saveClick: true }],
-      ["Scott Hunter", "no comment. #NoComment", { time: "5m", verified: true, qName: "Reporter", qHandle: "sportsdesk", qText: "Sources say the trade is happening.",
-        note: "Readers added context: the trade has not been confirmed.", replies: "77", reposts: "912", likes: "8,204", views: "222K", saveClick: true }],
-      ["Yuna", "Cat sitting again.", { time: "2h", label: "Only people in @MetrosMomager's Twitter Circle can see this Tweet.", likeClick: false,
-        photos: [{ url: CAT1, alt: ALT1, land: true }, { url: CAT2, alt: ALT2 }, { url: CAT3, alt: ALT3, land: true }, { url: CAT4, alt: ALT4 }],
-        replies: "3", noRepost: true, likes: "41", views: "512", saveClick: true }],
-      ["Shane Hollander is my babygirl", "My Captain.", { time: "2h", photos: [{ url: MACK, alt: MACKALT }], locked: true, nameSpan: true, likeClick: false, replies: "12", likes: "230", views: "3.1K", saveClick: true }],
-      ["Pace Off", "Last Metros game of the regular season and @SHollanderHockeyPlayer looks miserable.", { time: "3h", photos: [{ desc: "Shane Hollander looking tired at a press conference" }],
-        likeClick: false, replies: "88", reposts: "402", likes: "2.4K", views: "61K", saveClick: true }],
-      ["Jockles", "Ilya Rozanov you will always be famous to me", { time: "2h", vUrl: "https://player.vimeo.com/video/1169167060?badge=0&autopause=0&player_id=0&app_id=58479",
-        vTitle: "Ilya Rozanov | Come Home", vDesc: "Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to \"Would You Come Home\" by Tyler Blackburn",
-        likeClick: false, replies: "5", reposts: "19", likes: "210", views: "4K", saveClick: true }],
-      ["hayley", "my cat has watched every Metros game this season. she has opinions", { time: "18h", verified: true, fan: "Fan account", fanMask: true,
-        photos: [{ url: CAT1, alt: ALT1 }, { url: CAT2, alt: ALT2 }, { url: CAT3, alt: ALT3, land: true }], replies: "3", reposts: "8", likes: "61", views: "1.2K", saveClick: true }],
-      ["Hockey Fan", "Who's got the cup this year?", { time: "1d", poll: "Montreal 75%\nBoston 25%", pollinfo: "97 votes · Final results", likeClick: false, replies: "2", reposts: "1", likes: "9", views: "260", saveClick: true }],
-      ["Geri", "Rink at night vs rink in the morning. Guess which one I prefer", { time: "4h", warn: true,
-        photos: [{ desc: "A photo of the empty rink at night" }, { desc: "A photo of the same rink at 6am, full of children in helmets" }],
-        likeClick: false, replies: "31", reposts: "145", likes: "1.2K", views: "22K", saveClick: true }]
+      ["sys", "Thu 17 Sep at 22:14"],
+      ["Shane", "saw your tweet"],
+      ["Ilya", "it was meant to be funny"],
+      ["Shane", "it wasn't"],
+      ["Ilya", "it was a little bit funny", { edited: true, editedFrom: "it was the funniest thing I have ever tweeted" }],
+      ["Shane", "ok it was a little bit funny", { waReacts: "😏 1" }],
+      ["Ilya", "I am always funny", { waReacts: "🙄 1" }],
+      ["sys", "Today 09:02"],
+      ["Shane", "", { photos: [{ url: MACK, alt: MACKALT }] }],
+      ["Ilya", "", { photos: [{ desc: "A photo of Ilya pulling a face at the camera" }] }],
+      ["Shane", "read this before you tweet again <<nhl.com/news/rivalry-week>>", { link: { url: "nhl.com", title: "Rivalry week: the five games to watch", img: HOCKEYBLUR, alt: "A blurred photo of a hockey game" } }],
+      ["Ilya", "you laughed. I heard you", { reply: 3 }],
+      ["Ilya", "", { voice: "0:02", status: "Seen" }],
+      ["typing", "", { by: "Shane" }]
+    ]
+  },
+  {
+    label: "Twitter/X: a group DM",
+    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Hayden", colour: "4", initials: "HP" }, { name: "Shane", profile: "shane" },
+      { name: "Scott", colour: "7", initials: "SH" }],
+    chat: { type: "twdm", pov: "Ilya", group: true, title: "Rookie Dinner", gp: { colour: "3", showInitials: true, initials: "RD", pic: "", alt: "", land: false }, plainNames: true,
+      bar: "typed", barText: "still not agreeing", cursor: true, nav: true, badge: "3" },
+    msgs: [
+      ["sys", "Today 18:55"],
+      ["Hayden", "are we still going out?"],
+      ["Hayden", "Jackie says I'm allowed"],
+      ["Shane", "yes. Ilya is paying", { waReacts: "👍 😂 3" }],
+      ["Ilya", "I did not agree to this", { reply: 3 }],
+      ["Scott", "you did, actually. there are witnesses", { status: "Sent" }]
     ]
   },
   {
@@ -260,42 +330,6 @@ window.FB_EXAMPLES = [
       ["Zim", "love you too, Stan", { big: true, replying: "@PuckStan", date: "10:09 PM · 4/3/18 · Twitter for iPhone", reposts: "88", likes: "1,204" }],
       ["Holster", "this is the most romantic thing that has ever happened on this website", { time: "2m", replying: "@ZimBits @PuckStan", replies: "1", likes: "42" }],
       ["Ilya", "it was not offside", { time: "1m", replying: "@ZimBits @PuckStan", replies: "4", reposts: "2", likes: "9" }]
-    ]
-  },
-  {
-    label: "Twitter/X: a one-to-one DM",
-    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Shane", profile: "shane" }],
-    chat: { type: "twdm", pov: "Ilya", title: "Shane Hollander", bar: "empty", nav: true, badge: "3" },
-    msgs: [
-      ["sys", "Thu 17 Sep at 22:14"],
-      ["Shane", "saw your tweet"],
-      ["Ilya", "it was meant to be funny"],
-      ["Shane", "it wasn't"],
-      ["Ilya", "it was a little bit funny", { edited: true, editedFrom: "it was the funniest thing I have ever tweeted" }],
-      ["Shane", "ok it was a little bit funny", { waReacts: "😏 1" }],
-      ["Ilya", "I am always funny", { waReacts: "🙄 1" }],
-      ["sys", "Today 09:02"],
-      ["Shane", "", { photos: [{ url: MACK, alt: MACKALT }] }],
-      ["Ilya", "", { photos: [{ desc: "A photo of Ilya pulling a face at the camera" }] }],
-      ["Shane", "read this before you tweet again <<nhl.com/news/rivalry-week>>", { link: { url: "nhl.com", title: "Rivalry week: the five games to watch", img: HOCKEYBLUR, alt: "A blurred photo of a hockey game" } }],
-      ["Ilya", "you laughed. I heard you", { reply: 3 }],
-      ["Ilya", "", { voice: "0:02", status: "Seen" }],
-      ["typing", "", { by: "Shane" }]
-    ]
-  },
-  {
-    label: "Twitter/X: a group DM",
-    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Hayden", colour: "4", initials: "HP" }, { name: "Shane", profile: "shane" },
-      { name: "Scott", colour: "7", initials: "SH" }],
-    chat: { type: "twdm", pov: "Ilya", group: true, title: "Rookie Dinner", gp: { colour: "3", showInitials: true, initials: "RD", pic: "", alt: "", land: false }, plainNames: true,
-      bar: "typed", barText: "still not agreeing", cursor: true, nav: true, badge: "3" },
-    msgs: [
-      ["sys", "Today 18:55"],
-      ["Hayden", "are we still going out?"],
-      ["Hayden", "Jackie says I'm allowed"],
-      ["Shane", "yes. Ilya is paying", { waReacts: "👍 😂 3" }],
-      ["Ilya", "I did not agree to this", { reply: 3 }],
-      ["Scott", "you did, actually. there are witnesses", { status: "Sent" }]
     ]
   },
   {
@@ -350,32 +384,6 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Classic Instagram: a 2012-16 feed",
-    cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife", handle: "hollanderswife" }] }, { name: "Shane", profile: "shane" }],
-    chat: { type: "igfeed", era: "igc12", pov: "Ilya", top: "new", myStory: false, igNav: true },
-    msgs: [
-      ["Shane", "first time making borscht. mom says it's wrong <<#homecooking>>", { time: "5h", under: "Montreal, Quebec", capName: "shanehollanderhockeyplayer",
-        photos: [{ url: "https://picsum.photos/id/292/600/800.jpg", alt: "Chopped onion and other veg on a wooden board" }], likes: "48", likesLine: "count", cmCount: "2",
-        comments: "MetrosMomager: it's not wrong, it's different ❤️\nilya.r: It is wrong" }],
-      ["Ilya", "watched it 40 times. will watch it 40 more <<#shanehollander>>", { time: "10w", acc: "shanewife", story: true, under: "Bell Centre", capName: "hollanderswife",
-        photos: [{ url: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Video: Shane's overtime goal, filmed off the TV", land: true }], vidMode: "still",
-        likes: "131", likeClick: false, likesLine: "count", cmCount: "9" }]
-    ]
-  },
-  {
-    label: "Classic Instagram: a 2016-20 feed",
-    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
-    chat: { type: "igfeed", era: "igc16", pov: "Ilya", top: "new", igStories: true, myStory: true, stories: "Rose\nShane", igNav: true },
-    msgs: [
-      ["Rose", "night shoots. send snacks", { time: "2 hours ago", under: "Los Angeles, California", capName: "RoseLandry",
-        photos: [{ desc: "A photo of a film set at night, with a ring of lights round an empty chair" }], likes: "9,804", likesLine: "count", cmCount: "210", comments: "shane.h: on their way" }],
-      ["Shane", "market haul 🍓 <<#offseason>>", { time: "1 day ago", under: "Ottawa, Ontario", capName: "shanehollanderhockeyplayer",
-        photos: [{ url: "https://picsum.photos/id/429/600/600.jpg", alt: "A white bowl full of raspberries" },
-          { url: "https://picsum.photos/id/1080/600/600.jpg", alt: "A close-up of several boxes full of ripe strawberries" }],
-        likes: "12.1K", likesLine: "count", likesCount: "12,140", cmCount: "288" }]
-    ]
-  },
-  {
     label: "Instagram: a one-to-one DM",
     cast: [{ name: "Ilya", profile: "ilya" }, { name: "Shane", profile: "shane" }],
     chat: { type: "igdm", pov: "Ilya", title: "shane.h", sub: "Active now", app: true, bar: "empty" },
@@ -413,6 +421,32 @@ window.FB_EXAMPLES = [
     ]
   },
   {
+    label: "Classic Instagram: a 2012-16 feed",
+    cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife", handle: "hollanderswife" }] }, { name: "Shane", profile: "shane" }],
+    chat: { type: "igfeed", era: "igc12", pov: "Ilya", top: "new", myStory: false, igNav: true },
+    msgs: [
+      ["Shane", "first time making borscht. mom says it's wrong <<#homecooking>>", { time: "5h", under: "Montreal, Quebec", capName: "shanehollanderhockeyplayer",
+        photos: [{ url: "https://picsum.photos/id/292/600/800.jpg", alt: "Chopped onion and other veg on a wooden board" }], likes: "48", likesLine: "count", cmCount: "2",
+        comments: "MetrosMomager: it's not wrong, it's different ❤️\nilya.r: It is wrong" }],
+      ["Ilya", "watched it 40 times. will watch it 40 more <<#shanehollander>>", { time: "10w", acc: "shanewife", story: true, under: "Bell Centre", capName: "hollanderswife",
+        photos: [{ url: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Video: Shane's overtime goal, filmed off the TV", land: true }], vidMode: "still",
+        likes: "131", likeClick: false, likesLine: "count", cmCount: "9" }]
+    ]
+  },
+  {
+    label: "Classic Instagram: a 2016-20 feed",
+    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
+    chat: { type: "igfeed", era: "igc16", pov: "Ilya", top: "new", igStories: true, myStory: true, stories: "Rose\nShane", igNav: true },
+    msgs: [
+      ["Rose", "night shoots. send snacks", { time: "2 hours ago", under: "Los Angeles, California", capName: "RoseLandry",
+        photos: [{ desc: "A photo of a film set at night, with a ring of lights round an empty chair" }], likes: "9,804", likesLine: "count", cmCount: "210", comments: "shane.h: on their way" }],
+      ["Shane", "market haul 🍓 <<#offseason>>", { time: "1 day ago", under: "Ottawa, Ontario", capName: "shanehollanderhockeyplayer",
+        photos: [{ url: "https://picsum.photos/id/429/600/600.jpg", alt: "A white bowl full of raspberries" },
+          { url: "https://picsum.photos/id/1080/600/600.jpg", alt: "A close-up of several boxes full of ripe strawberries" }],
+        likes: "12.1K", likesLine: "count", likesCount: "12,140", cmCount: "288" }]
+    ]
+  },
+  {
     label: "Tumblr post: a reblog chain",
     cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "fridge-enthusiast", colour: "8", initials: "FE", showInitials: true}, {name: "sleepy-teapot-82", colour: "5", showInitials: true, pic: "https://images.squidge.org/images/2026/11/16/tumblrcube.png", alt: "Profile picture of sleepy-teapot-82, Tumblr's default cube on blue", picColour: true}],
     chat: {type: "tbone"},
@@ -447,6 +481,71 @@ window.FB_EXAMPLES = [
       ["Rose", "this is the content I'm here for", {time: "10y ago", tbChain: [{who: "luca-blogs-things", text: "hot take: the zamboni driver is the most powerful person in any building"}, {who: "Shane", text: "he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word"}, {who: "Ilya", text: "I was there. It was a very big sandwich. He was right to finish it"}], oldStyle: true, viaFirst: true, via: "via Tumblr for iPhone", notes: "4,812", tbLike: true, notesDate: "Mar 16th, 2014", side: true}],
       ["Luca", "the zamboni driver is the most powerful person in any building", {title: "hot take", follow: true, oldStyle: true, side: true, btnsTop: true, dateTop: true, notes: "3", tbLike: true, notesDate: "Mar 14th, 2014"}]
     ]
+  },
+  {
+    label: "Email: a plain email",
+    cast: [{ name: "Yuna", profile: "yuna" }],
+    chat: { type: "mail", headBtns: "_ X", title: "Charity gala - forms to sign", subject: "Re: Charity gala - forms to sign", sig: "Yuna Hollander\nHollander Hockey Management", btns: "Reply\nForward\nDelete", mails: [
+      { fromText: "Yuna Hollander", date: "23-01, 10:02", body: "Shane, the gala forms are coming tomorrow. Sign all of them." },
+      { fromText: "Shane Hollander", date: "24-01, 18:02", body: "Do I really have to sign them all again? I signed them last year.", atts: [{ name: "signed-last-year.jpg (64 KB)", kind: "img" }] },
+      { from: "Yuna", fromAcc: "work", to: "shane@example.com", cc: "ilya@example.com",
+        atts: [{ name: "gala-forms.doc (9 KB)", kind: "doc" }, { name: "headshot.gif (70 KB)", kind: "img" }, { name: "last-year.zip (5 MB)", kind: "" }],
+        body: "Hi Shane,\n\nYes. Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane." }] },
+    msgs: []
+  },
+  {
+    label: "Email: a long email",
+    cast: [],
+    chat: { type: "mail", headBtns: "_ X", subject: "Terms and conditions", btns: "Reply\nForward\nDelete", mails: [
+      { fromText: "Shane Hollander", date: "02-03, 11:40", body: "Nam quis nulla. Integer malesuada. In in enim a arcu imperdiet malesuada. Sed vel lectus. Donec odio urna, tempus molestie, porttitor ut, iaculis quis, sem. Phasellus rhoncus. Aenean id metus id velit ullamcorper pulvinar. Vestibulum fermentum tortor id mi. Pellentesque ipsum. Nulla non arcu lacinia neque faucibus fringilla.\n\nCurabitur sagittis hendrerit ante. Aliquam erat volutpat. Vivamus ac leo pretium faucibus. Fusce consectetuer risus a nunc. Aliquam ornare wisi eu metus. Integer pellentesque quam vel velit. Duis pulvinar. Morbi gravida libero nec velit. Morbi scelerisque luctus velit. Etiam dui sem, fermentum vitae, sagittis id, malesuada in, quam." },
+      { fromText: "noreply@example.com", body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus metus tortor, ultricies molestie mattis vel, sollicitudin et dui. Morbi pellentesque ipsum est, vel venenatis nisi ultrices nec. Praesent tincidunt metus purus, et ultricies magna vulputate tristique. Proin vel dolor semper metus molestie eleifend vel quis leo. Aliquam at ornare nisl. Duis egestas viverra eros, quis euismod libero varius vitae. Donec laoreet vulputate sapien at molestie. Phasellus congue commodo arcu a pulvinar. Fusce tincidunt sem ac nisl semper dignissim. Integer pulvinar tristique consequat. Mauris in mauris pretium, aliquet leo ac, pulvinar leo.\n\nMaecenas tempor, augue eget porta imperdiet, mi massa facilisis augue, sed consequat mauris nunc eu nibh. Mauris id lorem bibendum, euismod turpis nec, vulputate odio. Curabitur nec tellus sit amet nisl vehicula pellentesque sit amet id elit. Duis massa quam, fringilla eget nunc quis, cursus efficitur ligula. Duis convallis, nulla at vestibulum lobortis, orci justo suscipit mauris, at auctor purus metus vitae risus. Donec fringilla pellentesque nisl sed auctor. Nunc sit amet magna risus. Etiam eleifend nisi erat, in venenatis odio cursus ac. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.\n\nMauris auctor justo vel tortor interdum fermentum et ac lacus. Etiam tempus diam malesuada sapien venenatis, sit amet viverra justo porttitor. Donec posuere eleifend ipsum et efficitur. Nullam vel elementum dolor. Quisque ac nisl ullamcorper, hendrerit ligula quis, iaculis risus. Praesent fringilla lacinia ante, nec tristique ipsum interdum non. Phasellus blandit eu quam vel rhoncus.\n\nUt rutrum nisi id erat faucibus, sed interdum nunc tempor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nunc commodo interdum sapien id ultricies. Duis mi erat, posuere sit amet ultricies sit amet, vehicula id dolor. Cras ut nibh vitae sem hendrerit egestas a at quam. Nullam pretium mattis odio, at pretium orci commodo sit amet. Nunc tempus, erat a convallis porttitor, nisi velit malesuada eros, eget tempor est sem et purus. Duis at scelerisque eros. Morbi malesuada ex vitae nisl feugiat, et egestas mauris tristique. Duis arcu ipsum, suscipit ac mi a, aliquet tempus magna. Phasellus in commodo nulla. Vivamus bibendum risus semper commodo consequat. Suspendisse aliquet sit amet diam et sollicitudin. Nunc ultricies vulputate mi eget ullamcorper.\n\nSuspendisse suscipit malesuada sodales. Vestibulum eros mi, sodales vitae nulla eleifend, imperdiet mattis magna. Nulla facilisis sodales ex, sit amet dapibus urna aliquam et. Quisque vehicula pretium sem in laoreet. Morbi vitae sem eros. Cras quis mauris viverra, commodo massa sed, feugiat dolor. Maecenas in molestie arcu. Pellentesque malesuada felis nec dui rutrum, non finibus lacus ornare. Vivamus et lacus sed felis mollis tincidunt." }] },
+    msgs: []
+  },
+  {
+    label: "Email: a Gmail thread",
+    cast: [{ name: "Yuna", profile: "yuna" },
+      { name: "Ilya Rozanov", pic: "https://64.media.tumblr.com/2f5204e07f5dc3467a42508584f56c7d/188bbfab996df056-77/s400x600/e139f3e69f9be02470797bbd3505a69cc26def70.pnj" },
+      { name: "Shane Hollander", colour: "5" }],
+    chat: { type: "mail", look: "gm", headBtns: "", title: "", btns: "Reply\nReply all\nForward", subject: "Sunday dinner", gmLabel: "Inbox", mails: [
+      { from: "Yuna", name: "Yuna Hollander", date: "Jan 25, 5:38 AM", to: "to me, Ilya",
+        body: "Hi both,\n\nDinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have *half* of the last one.\n\nLove, Mom" },
+      { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 25, 9:12 AM", to: "to Yuna, me", body: "Yuna, the cake was a gift.\n\nI will bring a smaller one." },
+      { from: "Shane Hollander", addr: "shane@example.com", date: "Jan 25, 9:20 AM", to: "to Mom, Ilya", body: "Please do not bring a cake.\n\nWe'll see you at 6. I'm bringing the **salad**.",
+        atts: [{ name: "salad.jpg", kind: "img" }, { name: "recipe.doc", kind: "doc" }] }] },
+    msgs: []
+  },
+  {
+    label: "Email: Hotmail",
+    cast: [],
+    chat: { type: "mail", look: "hm07", headBtns: "Inbox \u00b7 Contacts \u00b7 Calendar", title: "Windows Live Hotmail", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
+      { fromText: "Yuna Hollander", date: "23-01, 08:00", body: "Dinner on Sunday at six." },
+      { fromText: "Shane Hollander", date: "24-01, 20:15", body: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
+      { fromText: "yuna.hollander@hotmail.com", to: "shane@example.com", cc: "ilya@example.com",
+        atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
+        body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
+    msgs: []
+  },
+  {
+    label: "Email: Yahoo Mail",
+    cast: [],
+    chat: { type: "mail", look: "ym19", headBtns: "\u2606 \u22ef", title: "Inbox", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
+      { fromText: "Yuna Hollander", date: "23-01, 08:00", body: "Dinner on Sunday at six." },
+      { fromText: "Shane Hollander", date: "24-01, 20:15", body: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
+      { fromText: "yunahollander@yahoo.com", to: "shane@example.com", cc: "ilya@example.com",
+        atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
+        body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
+    msgs: []
+  },
+  {
+    label: "Email: Outlook",
+    cast: [],
+    chat: { type: "mail", look: "ol18", headBtns: "\u2606 \u22ef", title: "Inbox", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
+      { fromText: "Yuna Hollander", date: "23-01, 08:00", body: "Dinner on Sunday at six." },
+      { fromText: "Shane Hollander", date: "24-01, 20:15", body: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
+      { fromText: "yuna.hollander@outlook.com", to: "shane@example.com", cc: "ilya@example.com",
+        atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
+        body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
+    msgs: []
   },
   {
     label: "Discord channel: a server channel",
@@ -534,71 +633,6 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Email: a long email",
-    cast: [],
-    chat: { type: "mail", headBtns: "_ X", subject: "Terms and conditions", btns: "Reply\nForward\nDelete", mails: [
-      { fromText: "Shane Hollander", date: "02-03, 11:40", body: "Nam quis nulla. Integer malesuada. In in enim a arcu imperdiet malesuada. Sed vel lectus. Donec odio urna, tempus molestie, porttitor ut, iaculis quis, sem. Phasellus rhoncus. Aenean id metus id velit ullamcorper pulvinar. Vestibulum fermentum tortor id mi. Pellentesque ipsum. Nulla non arcu lacinia neque faucibus fringilla.\n\nCurabitur sagittis hendrerit ante. Aliquam erat volutpat. Vivamus ac leo pretium faucibus. Fusce consectetuer risus a nunc. Aliquam ornare wisi eu metus. Integer pellentesque quam vel velit. Duis pulvinar. Morbi gravida libero nec velit. Morbi scelerisque luctus velit. Etiam dui sem, fermentum vitae, sagittis id, malesuada in, quam." },
-      { fromText: "noreply@example.com", body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus metus tortor, ultricies molestie mattis vel, sollicitudin et dui. Morbi pellentesque ipsum est, vel venenatis nisi ultrices nec. Praesent tincidunt metus purus, et ultricies magna vulputate tristique. Proin vel dolor semper metus molestie eleifend vel quis leo. Aliquam at ornare nisl. Duis egestas viverra eros, quis euismod libero varius vitae. Donec laoreet vulputate sapien at molestie. Phasellus congue commodo arcu a pulvinar. Fusce tincidunt sem ac nisl semper dignissim. Integer pulvinar tristique consequat. Mauris in mauris pretium, aliquet leo ac, pulvinar leo.\n\nMaecenas tempor, augue eget porta imperdiet, mi massa facilisis augue, sed consequat mauris nunc eu nibh. Mauris id lorem bibendum, euismod turpis nec, vulputate odio. Curabitur nec tellus sit amet nisl vehicula pellentesque sit amet id elit. Duis massa quam, fringilla eget nunc quis, cursus efficitur ligula. Duis convallis, nulla at vestibulum lobortis, orci justo suscipit mauris, at auctor purus metus vitae risus. Donec fringilla pellentesque nisl sed auctor. Nunc sit amet magna risus. Etiam eleifend nisi erat, in venenatis odio cursus ac. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.\n\nMauris auctor justo vel tortor interdum fermentum et ac lacus. Etiam tempus diam malesuada sapien venenatis, sit amet viverra justo porttitor. Donec posuere eleifend ipsum et efficitur. Nullam vel elementum dolor. Quisque ac nisl ullamcorper, hendrerit ligula quis, iaculis risus. Praesent fringilla lacinia ante, nec tristique ipsum interdum non. Phasellus blandit eu quam vel rhoncus.\n\nUt rutrum nisi id erat faucibus, sed interdum nunc tempor. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nunc commodo interdum sapien id ultricies. Duis mi erat, posuere sit amet ultricies sit amet, vehicula id dolor. Cras ut nibh vitae sem hendrerit egestas a at quam. Nullam pretium mattis odio, at pretium orci commodo sit amet. Nunc tempus, erat a convallis porttitor, nisi velit malesuada eros, eget tempor est sem et purus. Duis at scelerisque eros. Morbi malesuada ex vitae nisl feugiat, et egestas mauris tristique. Duis arcu ipsum, suscipit ac mi a, aliquet tempus magna. Phasellus in commodo nulla. Vivamus bibendum risus semper commodo consequat. Suspendisse aliquet sit amet diam et sollicitudin. Nunc ultricies vulputate mi eget ullamcorper.\n\nSuspendisse suscipit malesuada sodales. Vestibulum eros mi, sodales vitae nulla eleifend, imperdiet mattis magna. Nulla facilisis sodales ex, sit amet dapibus urna aliquam et. Quisque vehicula pretium sem in laoreet. Morbi vitae sem eros. Cras quis mauris viverra, commodo massa sed, feugiat dolor. Maecenas in molestie arcu. Pellentesque malesuada felis nec dui rutrum, non finibus lacus ornare. Vivamus et lacus sed felis mollis tincidunt." }] },
-    msgs: []
-  },
-  {
-    label: "Email: a plain email",
-    cast: [{ name: "Yuna", profile: "yuna" }],
-    chat: { type: "mail", headBtns: "_ X", title: "Charity gala - forms to sign", subject: "Re: Charity gala - forms to sign", sig: "Yuna Hollander\nHollander Hockey Management", btns: "Reply\nForward\nDelete", mails: [
-      { fromText: "Yuna Hollander", date: "23-01, 10:02", body: "Shane, the gala forms are coming tomorrow. Sign all of them." },
-      { fromText: "Shane Hollander", date: "24-01, 18:02", body: "Do I really have to sign them all again? I signed them last year.", atts: [{ name: "signed-last-year.jpg (64 KB)", kind: "img" }] },
-      { from: "Yuna", fromAcc: "work", to: "shane@example.com", cc: "ilya@example.com",
-        atts: [{ name: "gala-forms.doc (9 KB)", kind: "doc" }, { name: "headshot.gif (70 KB)", kind: "img" }, { name: "last-year.zip (5 MB)", kind: "" }],
-        body: "Hi Shane,\n\nYes. Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane." }] },
-    msgs: []
-  },
-  {
-    label: "Email: a Gmail thread",
-    cast: [{ name: "Yuna", profile: "yuna" },
-      { name: "Ilya Rozanov", pic: "https://64.media.tumblr.com/2f5204e07f5dc3467a42508584f56c7d/188bbfab996df056-77/s400x600/e139f3e69f9be02470797bbd3505a69cc26def70.pnj" },
-      { name: "Shane Hollander", colour: "5" }],
-    chat: { type: "mail", look: "gm", headBtns: "", title: "", btns: "Reply\nReply all\nForward", subject: "Sunday dinner", gmLabel: "Inbox", mails: [
-      { from: "Yuna", name: "Yuna Hollander", date: "Jan 25, 5:38 AM", to: "to me, Ilya",
-        body: "Hi both,\n\nDinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have *half* of the last one.\n\nLove, Mom" },
-      { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 25, 9:12 AM", to: "to Yuna, me", body: "Yuna, the cake was a gift.\n\nI will bring a smaller one." },
-      { from: "Shane Hollander", addr: "shane@example.com", date: "Jan 25, 9:20 AM", to: "to Mom, Ilya", body: "Please do not bring a cake.\n\nWe'll see you at 6. I'm bringing the **salad**.",
-        atts: [{ name: "salad.jpg", kind: "img" }, { name: "recipe.doc", kind: "doc" }] }] },
-    msgs: []
-  },
-  {
-    label: "Email: Hotmail",
-    cast: [],
-    chat: { type: "mail", look: "hm07", headBtns: "Inbox \u00b7 Contacts \u00b7 Calendar", title: "Windows Live Hotmail", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
-      { fromText: "Yuna Hollander", date: "23-01, 08:00", body: "Dinner on Sunday at six." },
-      { fromText: "Shane Hollander", date: "24-01, 20:15", body: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
-      { fromText: "yuna.hollander@hotmail.com", to: "shane@example.com", cc: "ilya@example.com",
-        atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
-        body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
-    msgs: []
-  },
-  {
-    label: "Email: Yahoo Mail",
-    cast: [],
-    chat: { type: "mail", look: "ym19", headBtns: "\u2606 \u22ef", title: "Inbox", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
-      { fromText: "Yuna Hollander", date: "23-01, 08:00", body: "Dinner on Sunday at six." },
-      { fromText: "Shane Hollander", date: "24-01, 20:15", body: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
-      { fromText: "yunahollander@yahoo.com", to: "shane@example.com", cc: "ilya@example.com",
-        atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
-        body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
-    msgs: []
-  },
-  {
-    label: "Email: Outlook",
-    cast: [],
-    chat: { type: "mail", look: "ol18", headBtns: "\u2606 \u22ef", title: "Inbox", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
-      { fromText: "Yuna Hollander", date: "23-01, 08:00", body: "Dinner on Sunday at six." },
-      { fromText: "Shane Hollander", date: "24-01, 20:15", body: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
-      { fromText: "yuna.hollander@outlook.com", to: "shane@example.com", cc: "ilya@example.com",
-        atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
-        body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
-    msgs: []
-  },
-  {
     label: "Facebook: a post",
     cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }],
     chat: { type: "fbone" },
@@ -626,6 +660,14 @@ window.FB_EXAMPLES = [
         photos: [{ desc: "An empty mustard jar, licked clean", title: "Exhibit A" }, { desc: "Shane on the sofa, looking far too innocent", title: "The suspect" }, { desc: "A yellow smear on the fridge door", title: "The evidence" }], fbReacts: "\ud83d\ude06\ud83d\ude2e\ud83d\ude21", fbN: "41", fbC: "7" }],
       ["Hayden Pike", "Sold out AGAIN. This city <<nhl.com/news/montreal>>", { time: "6h", aud: "\ud83c\udf10", fbLink: true, fbLImgDesc: "The Montreal bench on their feet after a goal", fbLUrl: "nhl.com",
         fbLTitle: "Montreal sells out the Bell Centre for the home opener", fbLDesc: "Fans packed the stands on Saturday night.", fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "56", fbC: "4", fbS: "9" }]]
+  },
+  {
+    label: "Facebook: a Messenger chat",
+    cast: [{ name: "Ilya", colour: "8" }, { name: "Rose", colour: "3", initials: "RL" }, { name: "Shane", colour: "5" }],
+    chat: { type: "fbm", pov: "Ilya", title: "Rose Landry", sub: "Active now", online: true, bar: "empty" },
+    msgs: [["sys", "Today 09:41"], ["Rose", "are you coming to set tonight"], ["Rose", "bring snacks. real ones"],
+      ["Ilya", "I bring chips", { waReacts: "\ud83d\ude06" }], ["Ilya", "and Shane, who is also a snack", { seenBy: "Rose" }],
+      ["Rose", "absolutely not", { waReacts: "\u2764\ufe0f" }]]
   },
   {
     label: "Classic Facebook: a feed",
@@ -657,12 +699,27 @@ window.FB_EXAMPLES = [
         { from: "Ilya Rozanov", text: "I am coming too", time: "30m", reacts: "\ud83d\udc4d 1" }] }]]
   },
   {
-    label: "Facebook: a Messenger chat",
-    cast: [{ name: "Ilya", colour: "8" }, { name: "Rose", colour: "3", initials: "RL" }, { name: "Shane", colour: "5" }],
-    chat: { type: "fbm", pov: "Ilya", title: "Rose Landry", sub: "Active now", online: true, bar: "empty" },
-    msgs: [["sys", "Today 09:41"], ["Rose", "are you coming to set tonight"], ["Rose", "bring snacks. real ones"],
-      ["Ilya", "I bring chips", { waReacts: "\ud83d\ude06" }], ["Ilya", "and Shane, who is also a snack"],
-      ["Rose", "absolutely not", { waReacts: "\u2764\ufe0f" }]]
+    label: "Reddit: a thread",
+    cast: [{ name: "Ilya Rozanov", colour: "8" }, { name: "habs_til_i_die", colour: "2" }, { name: "puck_bunny_no_more", colour: "6" }, { name: "BostonGarlicBread", colour: "3" }, { name: "hockey-ModTeam", colour: "5", initials: "M" }],
+    chat: { type: "rdthread", pov: "Ilya Rozanov", rdSub: "hockey", rdSubCol: "4", rdHere: "2.1k people are here" },
+    msgs: [["habs_til_i_die", "Saw them at the caf\u00e9 on Saint-Laurent this morning. Same table. LAUGHING. Rozanov bought Hollander a muffin.\n\nSince when are they friends?? Not saying anything, just asking questions.", { time: "4h",
+      rdTitle: "Hollander and Rozanov were seen getting coffee together and I need answers", rdFlair: "Rumour", rdN: "892", rdClick: true, rdC: "214",
+      cms: [{ from: "puck_bunny_no_more", text: "They played juniors together, they've known each other forever. Rivals are allowed to get coffee", time: "3h", rdN: "412", rdClick: true,
+          replies: [{ from: "BostonGarlicBread", text: "Rozanov doesn't have friends. He has people he hasn't beaten yet", time: "3h", rdN: "288",
+            replies: [{ deleted: true, text: "Comment removed by moderator", time: "2h", noAward: true, rdN: "31",
+              replies: [{ from: "habs_til_i_die", rdTag: "op", text: "lol we all saw what you wrote before it got removed", time: "2h", rdN: "57", rdVoted: "upvoted" }] }] }] },
+        { from: "hockey-ModTeam", rdTag: "mod", text: "Friendly reminder that rule 4 is no guessing about players' private lives. Keep it to hockey, please.", time: "1h", noAward: true, rdN: "120" }] }]]
+  },
+  {
+    label: "Reddit: a subreddit",
+    cast: [{ name: "habs_til_i_die", colour: "2" }, { name: "rinkside_rachel", colour: "3" }, { name: "StatsGuy99", colour: "5" }],
+    chat: { type: "rdfeed", rdSub: "hockey", rdSubCol: "4", rdMembers: "2.1M", rdOnline: "4.8k", rdBtn: "joined", rdDesc: "News, highlights and arguments about hockey, from the NHL to your local rink.", rdSort: "Best" },
+    msgs: [["habs_til_i_die", "Saw them at the caf\u00e9 on Saint-Laurent this morning. Same table. LAUGHING. Rozanov bought Hollander a muffin.\n\nSince when are they friends?? Not saying anything, just asking questions.", { time: "4h",
+      rdTitle: "Hollander and Rozanov were seen getting coffee together and I need answers", rdFlair: "Rumour", rdN: "892", rdClick: true, rdC: "214" }],
+      ["rinkside_rachel", "", { time: "6h", rdTitle: "The Bell Centre last night. You could feel it when Hollander scored",
+        photos: [{ url: "https://images.squidge.org/images/2026/12/03/centrebell.jpg", alt: "The inside of the Bell Centre from high in the stands, the ice lit up and every seat full" }], rdN: "2.1k", rdVoted: "upvoted", rdC: "96" }],
+      ["StatsGuy99", "", { time: "9h", rdTitle: "Hollander is quietly having the best season of his career", fbLink: true, fbLImgDesc: "A chart of Shane Hollander's points, season by season", fbLUrl: "nhl.com",
+        fbLTitle: "Hollander on pace for his best season yet", rdN: "640", rdC: "133" }]]
   },
   {
     // Part 7 of Ilya's Big Gay Bromance: lots of WhatsApp chats on Ilya's phone and a tweet, with the story text left out

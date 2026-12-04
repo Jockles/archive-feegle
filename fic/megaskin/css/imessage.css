@@ -260,7 +260,7 @@
 #workskin .imsg .msgbar.typed { color: #000000; }
 
 /* the blue send arrow that replaces the microphone while typing */
-#workskin .imsg .imsg-send {
+#workskin .imsg .send {
   position: absolute;
   right: 0.3em;
   bottom: 0.3em;
@@ -273,6 +273,8 @@
   font-weight: bold;
   text-align: center;
 }
+/* old name */
+#workskin .imsg .imsg-send { position: absolute; right: 0.3em; bottom: 0.3em; width: 1.7em; height: 1.7em; line-height: 1.7em; border-radius: 50%; background: #0a84ff; color: #ffffff; font-weight: bold; text-align: center; }
 
 /* ---------- iMessage: Link cards and replies ---------- */
 
@@ -363,7 +365,7 @@
 }
 
 /* the send arrow is a whole round button, so the picture fills it */
-#workskin .imsg .imsg-send.ic { width: 1.7em; height: 1.7em; vertical-align: baseline; background-color: transparent; background-size: 100%; }
+#workskin .imsg .send.ic, #workskin .imsg .imsg-send.ic { width: 1.7em; height: 1.7em; vertical-align: baseline; background-color: transparent; background-size: 100%; }
 
 #workskin .imsg .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-black.png); }
 #workskin .imsg .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-black.png); }

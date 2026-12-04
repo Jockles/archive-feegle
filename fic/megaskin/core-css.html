@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=0a3a2470" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=b7a73e31" id="creator-style">
 </head>
 <body>
 <header>
@@ -169,12 +169,19 @@
 <ul>
   <li><strong>iMessage</strong> is the plain order, with no Scrolling, because it uses the core's.</li>
   <li><strong>WhatsApp</strong> has Wallpapers after the themes, so a wallpaper beats the background the dark theme sets, and a dark chat can still have a pale wallpaper.</li>
+  <li><strong>Grindr</strong> goes the box, the chat, a profile, then people nearby. It has no Dark theme, because Grindr is always dark.</li>
   <li><strong>Twitter/X</strong> has its DMs in a part of their own after the tweets, because a DM is a chat, not a post. It has Scrolling because a tweet has no <code>mob-body</code> for the core's scrolling to use.</li>
   <li><strong>Classic Twitter</strong> is two blocks, one for each era. Each goes tweet, opened tweet, then app screen, because a tweet on its own is how they're used most. The link colours are in with the tweet, and 2012-15 has no themes, because Twitter had no night mode yet.</li>
   <li><strong>Instagram</strong> has Scrolling for the same reason as Twitter/X. Its main rules go posts, DMs, then the app screen.</li>
+  <li><strong>Classic Instagram</strong> is two blocks, one for each era. Each starts with copies of the Instagram rules it needs, so it works with just the core, then goes the feed, a post, then Icons. 2016-20 has a Dark theme after its Icons, because Instagram only got one in 2019.</li>
   <li><strong>Tumblr</strong> is the plain order, with Scrolling because a post has no <code>mob-body</code>.</li>
-  <li><strong>Gmail</strong> and the <strong>email window</strong> are two blocks, each in the plain order. They have Scrolling because a long email scrolls inside the window rather than in a <code>mob-body</code>.</li>
+  <li><strong>Old Style Tumblr Posts</strong> starts with the whole Tumblr post, so a single post works with just the core, then has one part for the old style on top of it.</li>
+  <li>The <strong>email window</strong> and <strong>Gmail</strong> are two blocks, each in the plain order. They have Scrolling because a long email scrolls inside the window rather than in a <code>mob-body</code>.</li>
+  <li><strong>Hotmail</strong>, <strong>Yahoo Mail</strong> and <strong>Outlook</strong> are one part per era, on top of the email window, so they need the Email window module. Yahoo Mail's and Outlook's phone apps share a part of rules, just before their eras.</li>
   <li><strong>Discord</strong> splits its main rules into Header, Footer and Messages. After Links it has an extra part for parts that only the other chat apps use, so a chat swapped to Discord still looks right. It has no Icons part, because its icons are pictures set in the main rules.</li>
+  <li><strong>Facebook</strong> goes the post, reactions and buttons, comments, the feed, then Messenger, with no separate Links part.</li>
+  <li><strong>Classic Facebook</strong> starts with copies of the Facebook rules it needs, so it works with just the core. Then it has what both eras share, one part for each era, and white icons for the blue bars before the Icons.</li>
+  <li><strong>Reddit</strong> goes the thread, the post, photos/videos/links, the subreddit feed, the buttons, then comments. The bar colours sit inside its Dark part, after the dark start, so a bar colour wins in dark mode too.</li>
 </ul>
 
 <details>
@@ -691,7 +698,7 @@
 <p>To make a profile for one of your characters, you only need five lines. Here they are for Stan, the simplest profile in the skin. Copy his block into the core CSS, then change <code>stan</code> to your character's name everywhere in it, and swap in their picture, name colour, name, handle and email address:</p>
 
 <pre><code>/* PROFILE: Stan */
-#workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); }
+#workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/12/04/stanpfp.png); }
 #workskin .wa .who.pfp-stan, #workskin .dc .who.pfp-stan, #workskin .dc .chat-name.pfp-stan { color: #d2782a; }
 #workskin .name.pfp-stan::before { content: "Stan"; }
 #workskin .handle.pfp-stan::after { content: "PuckStan"; }
@@ -788,7 +795,7 @@
 
 <p>This is "Luca's name, inside a chat on Shane's phone". <code>pov-shane</code> goes on the chat's container, so every name in that chat changes to what Shane has saved. One line per phone, and it goes in the profile of the person being named, so everything about how Luca shows up is in Luca's block.</p>
 
-<p>The CSS works in any chat with <code>pov-</code> on it, but in the real apps you can only rename people in iMessage, WhatsApp and Discord DMs. On Twitter/X, Instagram, Tumblr and email, everyone shows up as their account's own name whatever phone it's on, so that's where to use it if you want it to look true to life.</p>
+<p>The CSS works in any chat with <code>pov-</code> on it, but in the real apps you can only rename people in iMessage, WhatsApp, Discord DMs and Messenger. On Grindr, Twitter/X, Instagram, Tumblr, email, Facebook and Reddit, everyone shows up as their account's own name whatever phone it's on, so that's where to use it if you want it to look true to life.</p>
 
 <p>A picture can be different on one phone too, the same way. Rose has her private picture on Shane's phone, so this goes in Rose's profile:</p>
 
@@ -843,13 +850,13 @@
 #workskin .tb .handle.pfp-luca.acc-art::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-6.png); padding-right: 5.75em; }
 #workskin .tb .handle.pfp-luca.acc-rpf::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-4.png); padding-right: 3.95em; }</code></pre>
 
-<p>The coloured checkmarks after a Tumblr name, set once so they follow the blog everywhere. Luca's main blog has two, his art blog six and his RPF blog four. Use <code>tb-checks-2.png</code>, <code>tb-checks-4.png</code> or <code>tb-checks-6.png</code>, with the padding that goes with it: 2.15em, 3.95em or 5.75em. An extra account without its own line gets the main blog's checkmarks. There's more in <a href="tumblr.html#s16-3-2-3">Verified Ticks and the Follow Button</a>.</p>
+<p>The coloured checkmarks after a Tumblr name, set once so they follow the blog everywhere. Luca's main blog has two, his art blog six and his RPF blog four. Use <code>tb-checks-2.png</code>, <code>tb-checks-4.png</code> or <code>tb-checks-6.png</code>, with the padding that goes with it: 2.15em, 3.95em or 5.75em. An extra account without its own line gets the main blog's checkmarks. There's more in <a href="tumblr.html#s18-3-2-3">Verified Ticks and the Follow Button</a>.</p>
 
 <p><strong>15. A square Tumblr picture</strong></p>
 
 <pre><code>#workskin .tb .pfp.pfp-luca.acc-art { border-radius: 15%; }</code></pre>
 
-<p>Tumblr lets each blog show its picture as a circle or a square with rounded corners. Luca's art blog is square, so this makes it square everywhere it shows up on Tumblr: headers, reblogs and asks. There's more in <a href="tumblr.html#s16-5-4">Round or Square Pictures</a>.</p>
+<p>Tumblr lets each blog show its picture as a circle or a square with rounded corners. Luca's art blog is square, so this makes it square everywhere it shows up on Tumblr: headers, reblogs and asks. There's more in <a href="tumblr.html#s18-5-4">Round or Square Pictures</a>.</p>
 
 <p><strong>16. A picture that changes partway through the fic</strong></p>
 

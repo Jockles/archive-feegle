@@ -29,6 +29,9 @@
   <link rel="stylesheet" href="tutorial.css?v=17">
   <style id="live-profile"></style>
   <style>
+    /* the wallpaper preview is a whole phone screen tall, so a tall picture shows in full */
+    #workskin .wa .mob-header > .avatar.pm-jockles, #workskin .wa .mob-header > .avatar.pm-jockles .pfp { background: #ffffff; }
+    #workskin .pm-tall .mob-body { height: 580px; box-sizing: border-box; }
     .pm { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
     .pm-form, .pm-out { flex: 1 1 380px; min-width: 0; }
     .pm .acct { border-top: 1px dashed var(--rule, #ccc); margin-top: 10px; padding-top: 6px; }
@@ -87,6 +90,8 @@
     </aside>
   </div>
 
+  <p class="pm-classic"><label><input type="checkbox" id="classic"> Include classic skins</label> <span class="tut-help" tabindex="0"><span>Shows the older looks in the preview too: Classic Twitter, Classic Instagram, Old Style Tumblr Posts and Classic Facebook. Leave it unticked if you're only using the apps as they look now. The CSS is the same either way.</span></span></p>
+
   <div class="pm">
     <form class="pm-form" id="pm" autocomplete="off" onsubmit="return false">
       <fieldset>
@@ -97,7 +102,7 @@
         <div class="row"><span>pfp-</span><input type="text" id="slug" value="stan"></div>
         <p class="hint">Small letters, numbers and hyphens only. It's filled in from the name until you change it.</p>
         <div class="tut-lab"><label for="pic">Picture link</label> <span class="tut-help" tabindex="0"><span>Optional. A picture for their circle in every app. Upload the picture somewhere like squidge.org first, then copy the link to the picture itself (it usually ends in .jpg or .png) and paste it here.</span></span></div>
-        <input type="url" id="pic" placeholder="https://...">
+        <input type="url" id="pic" placeholder="https://..." value="https://images.squidge.org/images/2026/12/04/stanpfp.png">
         <label for="piccol">Circle colour (shows when there's no picture, or while it loads)</label>
         <div class="tut-row"><input type="color" id="piccol" value="#c06a1f"> <span class="tut-help" tabindex="0"><span>Press the colour to pick a new one. With no picture, the circle shows this colour with their first letter in it.</span></span></div>
         <label for="namecol">Name colour (WhatsApp group names and Discord usernames)</label>
@@ -124,7 +129,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>Saved as <span class="tut-help" tabindex="0"><span>Optional. For example, if Shane has Stan saved as Stan from the bar, type 'shane' in 'Phone owner' and 'Stan from the bar' in 'Saved as'. Press &times; to remove a row.</span></span></legend>
+        <legend>Saved as <span class="tut-help" tabindex="0"><span>Optional. For example, if Jockles has Stan saved as Stan from the bar, type 'jockles' in 'Phone owner' and 'Stan from the bar' in 'Saved as'. Press &times; to remove a row.</span></span></legend>
         <p class="hint">What other characters have them saved as on their phones, and a different picture on that phone if you want one. The phone owner is the other character's profile class, without pfp-. This only works in iMessage and WhatsApp messages, and only the name works in Discord DMs. Everywhere else they show the account's default.</p>
         <table>
           <thead><tr><th>Phone owner</th><th>Saved as</th><th>Picture on their phone (optional)</th><th></th></tr></thead>
@@ -170,7 +175,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=4"></script>
+<script src="profile-css.js?v=7"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -250,7 +255,7 @@ Tutorial([
     });
     return out;
   }
-  addSaved("shane", "Stan from the bar");
+  addSaved("jockles", "Stan from the bar");
 
   var slugify = MegaskinProfile.slugify;
   function esc(v) { return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -285,66 +290,101 @@ Tutorial([
     var owner = "";
     var first = $("saved").querySelector(".sv-owner");
     if (first && slugify(first.value)) owner = slugify(first.value);
+    var cl = $("classic").checked;
+    // a whole Instagram post with no picture: the top line with a place under the name, the buttons, the likes, the caption and the time
+    function igPost(c, era, th, words) {
+      return '<div class="mob ig ' + (era ? era + ' ' : '') + 'post' + (th ? ' ' + th : '') + '"><p class="top"><span class="menu ic ic-ig-lines">&#8801;</span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
+        '<span class="who"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>Ynysgynwraidd, Wales</span></p>' +
+        '<div class="stats"><p class="stat likes"><span class="ic ic-heart">&#9825;</span> 12<span class="hide"> likes</span></p>' +
+        '<p class="stat comments"><span class="ic ic-comment">&#128172;</span> 1<span class="hide"> comments</span></p>' +
+        (era === 'igc12' ? '' : '<p class="stat shares"><span class="ic ic-share">&#10148;</span><span class="hide"> Share</span></p>') + '</div>' +
+        '<p class="counts">12 likes</p><p class="caption"><b><span class="handle ' + c + '"></span></b> \u0001' + words + '\u0001</p><p class="time">2h</p></div>';
+    }
     function blocks(c) {
       return {
         wa: '<div class="mob wa ' + t + '"><div class="mob-body"><div class="row">' +
           '<p class="avatar"><span class="pfp ' + c + '"></span></p>' +
           '<div class="msg in tail"><p class="who ' + c + '"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
-          '<p>this is what my messages look like in a group</p><p class="time">09:15</p></div></div></div></div>',
-        imsg: '<div class="mob imsg ' + t + '"><div class="mob-body"><p class="who"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
-          '<p class="msg in">and on iMessage</p></div></div>',
+          '<p>\u0001in a WhatsApp group\u0001</p><p class="time">09:15</p></div></div></div></div>',
+        // iMessage: the top of the chat with their picture on, then a message in a group
+        imsg: '<div class="mob imsg ' + t + '"><p class="mob-header"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="name ' + c + '"></span><span class="hide"> - </span><span>iMessage</span></p>' +
+          '<div class="mob-body"><p class="who"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
+          '<p class="msg in">\u0001on iMessage\u0001</p></div></div>',
         tw: '<div class="mob tw post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="hide"> </span>' +
           '<span class="who"><span class="name ' + c + '"></span></span> <span class="tw-handle"><span class="handle ' + c + '"></span></span> <span class="time">· 2h</span></p>' +
-          '<p class="text">and this is me on Twitter/X</p></div>',
+          '<p class="text">\u0001on Twitter/X\u0001</p></div>',
         twc: ['twc12', 'twc16'].map(function (era) {
           return '<div class="mob ' + era + ' post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="hide"> </span>' +
             '<span class="who"><span class="name ' + c + '"></span></span> <span class="tw-handle"><span class="handle ' + c + '"></span></span> <span class="time">2h</span></p>' +
-            '<p class="text">and on ' + (era == 'twc12' ? '2012' : '2016') + ' Twitter</p></div>';
+            '<p class="text">\u0001on Twitter in ' + (era == 'twc12' ? '2012' : '2016') + '\u0001</p></div>';
         }).join(''),
-        ig: '<div class="mob ig post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
-          '<span class="who"><span class="handle ' + c + '"></span></span></p></div>',
+        // an Instagram post with no picture, then (with classic skins on) the 2012 and 2016 looks
+        ig: igPost(c, '', t, 'on Instagram') +
+          // Instagram DMs
+          '<div class="mob igdm ' + t + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="hide"> </span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
+          '<span class="chat-name"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>Active now</span></p>' +
+          '<div class="mob-body"><p class="msg in">\u0001in my Instagram DMs\u0001</p></div></div>' + (!cl ? '' :
+          // Classic Instagram: 2012-16 has no dark mode, 2016-20 does
+          [['igc12', '2012', ''], ['igc16', '2016', t]].map(function (l) { return igPost(c, l[0], l[2], 'on Instagram in ' + l[1]); }).join('')),
         tb: '<div class="mob tb post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
           '<span class="who"><b><span class="handle ' + c + '"></span></b><span class="detail">18m ago</span></span></p>' +
-          '<div class="text"><p>and on Tumblr</p></div></div>',
+          '<div class="text"><p>\u0001on Tumblr\u0001</p></div></div>' + (!cl ? '' :
+          // an Old Style Tumblr Post
+          '<div class="mob tb post old side ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>' +
+          '<span class="who"><b><span class="handle ' + c + '"></span></b></span></p>' +
+          '<div class="text"><p>\u0001on old style Tumblr\u0001</p></div></div>'),
         gm: '<div class="mob gm ' + t + '"><div class="gm-msg"><table><tbody><tr>' +
           '<td rowspan="2" class="gm-pfp-cell"><span class="gm-pfp"><span class="pfp ' + c + '"></span></span></td>' +
           '<td class="gm-from"><span class="name ' + c + '"></span> <span class="gm-address">&lt;<span class="email ' + c + '"></span>&gt;</span></td>' +
           '<td class="gm-date">9:15 AM</td></tr><tr><td class="gm-to">to me &#9662;</td><td class="gm-btns">&#8617; &#8943;</td></tr></tbody></table>' +
-          '<div class="gm-body"><p>and this is me in Gmail</p></div></div></div>' +
-          '<div class="mob mail ' + t + '"><p class="mail-header"><span>_ X</span><span class="hide"> - </span>Hello</p>' +
-          '<p class="mail-field"><b>From:</b> <span class="email ' + c + '"></span></p><p class="mail-field"><b>Subject:</b> Hello</p>' +
-          '<div class="mail-body"><p>and in any other email</p></div></div>' +
-          // one look from each of the Hotmail, Yahoo Mail and Outlook modules (Hotmail had no dark mode)
-          [['hm07', 'Hotmail', '', 'Inbox &#183; Contacts'], ['ym19', 'Yahoo Mail', t, '&#9734; &#8943;'], ['ol18', 'Outlook', t, '&#9734; &#8943;']].map(function (l) {
-            return '<div class="mob mail ' + l[0] + (l[2] ? ' ' + l[2] : '') + '"><p class="mail-header"><span>' + l[3] + '</span><span class="hide"> - </span>' + l[1] + '</p>' +
-              '<p class="mail-field"><b>From:</b> <span class="email ' + c + '"></span></p>' +
-              '<div class="mail-body"><p>and on ' + l[1] + '</p></div></div>';
-          }).join(''),
-        // Facebook now and one Classic Facebook look (light only), then Messenger
-        fb: [['', 'Facebook'], ['fbc17', 'Classic Facebook']].map(function (l) {
+          '<div class="gm-body"><p>\u0001in my emails\u0001</p></div></div></div>',
+        // Facebook now and Messenger, then the Classic Facebook looks (light only)
+        fb: [['', 'Facebook'], ['fbc13', 'Facebook in 2013'], ['fbc17', 'Facebook in 2017']].slice(0, cl ? 3 : 1).map(function (l, i) {
           return '<div class="mob fb post' + (l[0] ? ' ' + l[0] : ' ' + t) + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
             '<span class="who"><span class="name ' + c + '"></span></span><span class="hide"> - </span><span class="detail">2h &#183; &#127760;</span><span class="menu">&#8943;</span></p>' +
-            '<div class="text"><p>and on ' + l[1] + '</p></div></div>';
-        }).join('') +
+            '<div class="text"><p>\u0001on ' + l[1] + '\u0001</p></div></div>' + (i ? '' :
           '<div class="mob fbm ' + t + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="avatar online"><span class="pfp ' + c + '"></span></span>' +
           '<span class="chat-name"><span class="name ' + c + '"></span><span class="hide"> - </span><small>Active now</small></span></p>' +
-          '<div class="mob-body"><p class="who"><span class="name ' + c + '"></span></p><div class="msg in"><p>and on Messenger</p></div></div></div>',
+          '<div class="mob-body"><p class="who"><span class="name ' + c + '"></span></p><div class="msg in"><p>\u0001on Messenger\u0001</p></div></div></div>');
+        }).join(''),
         // Discord shows the username (the handle), or the name if there isn't one
         dc: '<div class="mob dc ' + t + '"><div class="mob-body"><div class="row"><p class="avatar"><span class="pfp ' + c + '"></span></p>' +
           '<p class="who ' + c + '"><span class="' + (/\.handle\./.test(r.css) ? "handle " : "name ") + c + '"></span>' + (/\.dc-tag\./.test(r.css) ? '<span class="dc-tag ' + c + '"></span>' : "") + '<span class="hide"> (</span><span class="time">Today at 9:15 AM</span><span class="hide">):</span></p>' +
-          '<p class="msg in">and on Discord</p></div></div></div>'
+          '<p class="msg in">\u0001on Discord\u0001</p></div></div></div>',
+        // Reddit shows the username (the handle) on a comment
+        rd: '<div class="mob rd post ' + t + '"><div class="comment-list"><div class="comment"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
+          '<span class="who"><span class="handle ' + c + '"></span></span><span class="hide"> &#183; </span><span class="detail">3h</span></p>' +
+          '<div class="main"><p>\u0001on Reddit\u0001</p></div></div></div></div>',
+        // Grindr is always dark, so it has no theme class
+        gr: '<div class="mob gr"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
+          '<span class="chat-name online"><span class="name ' + c + '"></span></span><span class="hide"> - </span><span>282 feet away</span></p>' +
+          '<div class="mob-body"><div class="msg in tail"><p>\u0001on Grindr\u0001</p></div></div></div>'
       };
     }
+    // the preview lines read as one sentence down the page: "This is what I look like on iMessage, ... and on Reddit."
+    function sentence(h) {
+      var n = (h.match(/\u0001/g) || []).length / 2, i = 0;
+      return h.replace(/\u0001([^\u0001]*)\u0001/g, function (m, ph) {
+        i++;
+        return (i === 1 ? "This is what I look like " : i === n ? "and " : "") + ph + (i === n ? "." : ",");
+      });
+    }
+    // "Jockles' phone", "Stan's phone"
+    function whose(n) { return esc(n) + (/s$/i.test(n) ? "'" : "'s"); }
     var b = blocks(p);
-    var html = b.wa + b.imsg + b.tw + b.twc + b.ig + b.tb + b.gm + b.fb + b.dc +
+    var html = sentence(b.imsg + b.wa + b.gr + b.tw + (cl ? b.twc : '') + b.ig + b.tb + b.gm + b.dc + b.fb + b.rd) +
       accounts().map(function (x) {
-        return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + blocks(p + " " + x.acc)[x.app.key];
+        return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + sentence(blocks(p + " " + x.acc)[x.app.key]);
       }).join("") +
-      (owner ? '<p><em>On ' + esc(owner) + "'s phone (pov-" + esc(owner) + '):</em></p>' +
-        '<div class="mob wa ' + t + ' pov-' + owner + '"><p class="mob-header"><span class="name ' + p + '"></span><span class="hide"> - </span><span>online</span></p>' +
+      (owner ? '<p><em>On ' + whose(owner.charAt(0).toUpperCase() + owner.slice(1)) + " phone (pov-" + esc(owner) + '):</em></p>' +
+        '<div class="mob wa ' + t + ' pov-' + owner + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' +
+          '<span class="avatar"><span class="pfp ' + p + '"></span></span><span class="chat-name"><span class="name ' + p + '"></span></span><span class="hide"> - </span><span>online</span>' +
+          '<span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span></p>' +
         '<div class="mob-body"><div class="msg in"><p>hey it\'s me</p><p class="time">10:02</p></div></div></div>' : '') +
-      '<p><em>On ' + nm + "'s own phone (pov-" + esc(r.slug) + '):</em></p>' +
-      '<div class="mob wa ' + t + ' pov-' + r.slug + '"><p class="mob-header">Someone<span class="hide"> - </span><span>online</span></p>' +
+      '<p><em>On ' + whose(r.name) + " own phone (pov-" + esc(r.slug) + '):</em></p>' +
+      '<div class="mob wa pm-tall ' + t + ' pov-' + r.slug + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' +
+        '<span class="avatar pm-jockles"><span class="pfp"><img src="https://images.squidge.org/images/2026/12/04/Jockles.webp" alt="Profile picture of Jockles"></span></span>' +
+        '<span class="chat-name">Jockles</span><span class="hide"> - </span><span>online</span></p>' +
         '<div class="mob-body"><div class="msg out"><p>my wallpaper</p><p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span></p></div></div></div>';
     $("workskin").innerHTML = html;
   }
@@ -400,6 +440,9 @@ Tutorial([
   $("css").addEventListener("change", function () { fill(this.value); });
 
   $("slug").addEventListener("input", function () { slugTouched = true; });
+  // the classic skins tick is remembered on this browser
+  try { if (localStorage.getItem("pm-classic") === "1") $("classic").checked = true; } catch (e) {}
+  $("classic").addEventListener("change", function () { try { localStorage.setItem("pm-classic", this.checked ? "1" : "0"); } catch (e) {} });
   // the CSS box only changes the boxes when something is pasted in, or when you click away after typing
   function changed(e) { if (e.target.id !== "css") update(); }
   document.addEventListener("input", changed);

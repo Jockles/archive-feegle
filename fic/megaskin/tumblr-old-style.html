@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 18: Old Style Tumblr Posts | jockles.com</title>
+  <title>Megaskin, Chapter 20: Old Style Tumblr Posts | jockles.com</title>
   <!-- site meta -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
   <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://jockles.com/fic/megaskin/tumblr-old-style.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="jockles.com">
-  <meta property="og:title" content="Megaskin, Chapter 18: Old Style Tumblr Posts">
+  <meta property="og:title" content="Megaskin, Chapter 20: Old Style Tumblr Posts">
   <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
   <meta property="og:url" content="https://jockles.com/fic/megaskin/tumblr-old-style.html">
   <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=0a3a2470" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=b7a73e31" id="creator-style">
 </head>
 <body>
 <header>
@@ -56,28 +56,28 @@
       <p class="chapter-nav"><a href="tumblr-css.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="tumblr-old-style-css.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 18: Old Style Tumblr Posts</h3>
+        <h3 class="chapter-title">Chapter 20: Old Style Tumblr Posts</h3>
         <div id="workskin">
-<p>This chapter is Tumblr posts from before 2018, when a reblog was a stack of quoted boxes with grey lines down the side. Single posts need just the Old Style Tumblr Posts CSS. To put them on a dash, add the Tumblr CSS too, and use its feed (see <a href="tumblr.html#s16-2">The Container</a> in the Tumblr chapter).</p>
+<p>This chapter is Tumblr posts from before 2018, when a reblog was a stack of quoted boxes with grey lines down the side. Single posts need just the Old Style Tumblr Posts CSS. To put them on a dash, add the Tumblr CSS too, and use its feed (see <a href="tumblr.html#s18-2">The Container</a> in the Tumblr chapter).</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s18-1">18.1 Old Style Tumblr Posts</a></li>
-  <li><a href="#s18-2">18.2 The Parts of a Post</a>
+  <li><a href="#s20-1">20.1 Old Style Tumblr Posts</a></li>
+  <li><a href="#s20-2">20.2 The Parts of a Post</a>
     <ul>
-      <li><a href="#s18-2-1">18.2.1 The Post</a></li>
-      <li><a href="#s18-2-2">18.2.2 The Top Line</a></li>
-      <li><a href="#s18-2-3">18.2.3 Reblog Chains</a></li>
-      <li><a href="#s18-2-4">18.2.4 Along the Bottom</a></li>
+      <li><a href="#s20-2-1">20.2.1 The Post</a></li>
+      <li><a href="#s20-2-2">20.2.2 The Top Line</a></li>
+      <li><a href="#s20-2-3">20.2.3 Reblog Chains</a></li>
+      <li><a href="#s20-2-4">20.2.4 Along the Bottom</a></li>
     </ul>
   </li>
-  <li><a href="#s18-3">18.3 Everything Else</a></li>
+  <li><a href="#s20-3">20.3 Everything Else</a></li>
 </ul>
 
 <p>Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
 
-<h3 id="s18-1">18.1 Old Style Tumblr Posts</h3>
+<h3 id="s20-1">20.1 Old Style Tumblr Posts</h3>
 
 <p>Here's Rose's reblog of a post that's already been round Luca, Shane and Ilya, and Luca's first post from a couple of days before. The full HTML is under it, and the rest of the chapter takes it apart.</p>
 
@@ -216,9 +216,9 @@
 
 </details>
 
-<h3 id="s18-2">18.2 The Parts of a Post</h3>
+<h3 id="s20-2">20.2 The Parts of a Post</h3>
 
-<h4 id="s18-2-1">18.2.1 The Post</h4>
+<h4 id="s20-2-1">20.2.1 The Post</h4>
 
 <p>An old-style post is built like any Tumblr post, with <code>old</code> added for the old look: square-ish pictures, the name at the top small and grey, and no badge on the picture or checkmarks after the name. An original post has no line under its top line either. The skin can usually tell on its own, but <code>old</code> makes sure.</p>
 
@@ -253,9 +253,9 @@
 
 </details>
 
-<h4 id="s18-2-2">18.2.2 The Top Line</h4>
+<h4 id="s20-2-2">20.2.2 The Top Line</h4>
 
-<p>On an old-style reblog, the top line always says who reblogged whom, whether they added anything or not. It's a <code>tb-reblogged</code> span in <code>who</code>, in place of the bold name, the same as a reblog with nothing added in the Tumblr chapter (see <a href="tumblr.html#s16-3-2-2">Who Reblogged Whom</a>). This is Rose's:</p>
+<p>On an old-style reblog, the top line always says who reblogged whom, whether they added anything or not. It's a <code>tb-reblogged</code> span in <code>who</code>, in place of the bold name, the same as a reblog with nothing added in the Tumblr chapter (see <a href="tumblr.html#s18-3-2-2">Who Reblogged Whom</a>). This is Rose's:</p>
 
 <div class="mob tb post old">
   <p class="top">
@@ -349,11 +349,11 @@
 
 </details>
 
-<h4 id="s18-2-3">18.2.3 Reblog Chains</h4>
+<h4 id="s20-2-3">20.2.3 Reblog Chains</h4>
 
 <p>A reblog shows as a stack of quoted boxes, each one inside the last, with a grey line down the left. Only an original post has no box.</p>
 
-<h5 id="s18-2-3-1">18.2.3.1 One Reblog</h5>
+<h5 id="s20-2-3-1">20.2.3.1 One Reblog</h5>
 
 <p>All the words go in the <code>text</code> box, the same as any post. The blog doing the reblog is already named in the top line, so their name isn't in the text, and their comment goes last, with no box, the same as an original post. Everyone before them gets a <code>who</code> line, then one <code>tb-quoted</code> box under it holding everything that blog posted: the post they reblogged, if there was one, then their comment. The <code>who</code> here is a whole line, a <code>&lt;p&gt;</code>, rather than the span in the top line. This is Shane's reblog of Luca's post, the way it showed on Shane's blog:</p>
 
@@ -381,9 +381,9 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The name in a <code>who</code> line can be typed in a <code>fake-link</code>, like Luca's, or come from a profile, like Shane's and Ilya's (see <a href="tumblr.html#s16-5-3">Using a Profile</a> in the Tumblr chapter). Either way it's in bold, the way Tumblr showed it.</p>
+<p>The name in a <code>who</code> line can be typed in a <code>fake-link</code>, like Luca's, or come from a profile, like Shane's and Ilya's (see <a href="tumblr.html#s18-5-3">Using a Profile</a> in the Tumblr chapter). Either way it's in bold, the way Tumblr showed it.</p>
 
-<h5 id="s18-2-3-2">18.2.3.2 Reblogs of Reblogs</h5>
+<h5 id="s20-2-3-2">20.2.3.2 Reblogs of Reblogs</h5>
 
 <p>The first post is in the middle. A reblog adds a name above it and a comment below it, then the next reblog adds a name above all of that, and a comment below all of that. The outermost box belongs to the blog they reblogged, and the newest reblogger's comment sits last, with no box. You can nest the boxes as deep as you like. Each box is in a bit further, with its own grey line down the left. A long chain squeezes the oldest posts into a thin column that's barely readable. That's not a bug: those who were there know that this is an essential part of the hellsite experience.</p>
 
@@ -438,7 +438,7 @@
 
 </details>
 
-<h4 id="s18-2-4">18.2.4 Along the Bottom</h4>
+<h4 id="s20-2-4">20.2.4 Along the Bottom</h4>
 
 <p>Old-style posts had a plainer bottom, like Rose's at the top of the chapter. First, a <code>tb-via</code> line says where the post came from. It isn't only for reblogs: it can name another blog, a website, or the app or tool the post was made with, like Rose's phone. Then the <code>stats</code> row starts with the notes, in a <code>tb-notes</code> line with the number in bold and then the date in a <code>tb-date</code> span, followed by the reblog and like buttons with no numbers:</p>
 
@@ -463,7 +463,7 @@
 <details>
 <summary>Options: a like button readers can click</summary>
 
-<p>Readers can click the heart to like a post: it fills in red, the same as in the Tumblr chapter (see <a href="tumblr.html#s16-3-9">Notes Along the Bottom</a>). An old-style like has no number of its own. Put both numbers in the notes line instead, and the notes go up by one when it's clicked, like Rose's:</p>
+<p>Readers can click the heart to like a post: it fills in red, the same as in the Tumblr chapter (see <a href="tumblr.html#s18-3-9">Notes Along the Bottom</a>). An old-style like has no number of its own. Put both numbers in the notes line instead, and the notes go up by one when it's clicked, like Rose's:</p>
 
 <div class="mob tb post old">
   <div class="stats">
@@ -482,7 +482,7 @@
 
 </details>
 
-<h3 id="s18-3">18.3 Everything Else</h3>
+<h3 id="s20-3">20.3 Everything Else</h3>
 
 <p>The dash, asks and polls need the Tumblr CSS. Pictures, videos, quote and chat posts and tags work with this module alone. They're all explained in the <a href="tumblr.html">Tumblr</a> chapter. Add <code>old</code> to the post, and use the old top line, chain and bottom from this chapter.</p>
         </div>

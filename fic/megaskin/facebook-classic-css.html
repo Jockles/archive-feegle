@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 27: Classic Facebook CSS | jockles.com</title>
+  <title>Megaskin, Chapter 29: Classic Facebook CSS | jockles.com</title>
   <!-- site meta -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
   <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://jockles.com/fic/megaskin/facebook-classic-css.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="jockles.com">
-  <meta property="og:title" content="Megaskin, Chapter 27: Classic Facebook CSS">
+  <meta property="og:title" content="Megaskin, Chapter 29: Classic Facebook CSS">
   <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
   <meta property="og:url" content="https://jockles.com/fic/megaskin/facebook-classic-css.html">
   <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=0a3a2470" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=b7a73e31" id="creator-style">
 </head>
 <body>
 <header>
@@ -53,37 +53,37 @@
       <!-- This page is made by tools/build-megaskin.py. Edit the chapter text in text/facebook-classic-css.html instead. -->
       <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
       <p class="style-toggle"><button type="button" id="style-toggle">Hide Creator's Style</button></p>
-      <p class="chapter-nav"><a href="facebook-classic.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="icons.html">Next Chapter &rarr;</a></p>
+      <p class="chapter-nav"><a href="facebook-classic.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="reddit.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 27: Classic Facebook CSS</h3>
+        <h3 class="chapter-title">Chapter 29: Classic Facebook CSS</h3>
         <div id="workskin">
 <p>This chapter goes through the CSS for the Classic Facebook looks in the last chapter.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s27-1">27.1 Getting the CSS</a></li>
-  <li><a href="#s27-2">27.2 How the Module is Laid Out</a></li>
-  <li><a href="#s27-3">27.3 What Both Looks Share</a></li>
-  <li><a href="#s27-4">27.4 2013-16</a></li>
-  <li><a href="#s27-5">27.5 2017-19</a></li>
-  <li><a href="#s27-6">27.6 Icons</a></li>
+  <li><a href="#s29-1">29.1 Getting the CSS</a></li>
+  <li><a href="#s29-2">29.2 How the Module is Laid Out</a></li>
+  <li><a href="#s29-3">29.3 What Both Looks Share</a></li>
+  <li><a href="#s29-4">29.4 2013-16</a></li>
+  <li><a href="#s29-5">29.5 2017-19</a></li>
+  <li><a href="#s29-6">29.6 Icons</a></li>
 </ul>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
-<h3 id="s27-1">27.1 Getting the CSS</h3>
+<h3 id="s29-1">29.1 Getting the CSS</h3>
 
 <p>The CSS is here: <a href="css/facebook-classic.css">jockles.com/fic/megaskin/css/facebook-classic.css</a>. Paste the <a href="core-css.html">core</a> into your work skin first, then this underneath. You don't need the Facebook CSS as well, but it does no harm if you have both.</p>
 
-<h3 id="s27-2">27.2 How the Module is Laid Out</h3>
+<h3 id="s29-2">29.2 How the Module is Laid Out</h3>
 
 <p>The module starts with copies of the Facebook rules it needs: the post, the comments, the feed and the icons, between <code>COPIES OF FACEBOOK RULES</code> and <code>end of the copies</code>. They're taught in the <a href="facebook-css.html">Facebook CSS</a> chapter. If you change one, change both. Then come the rules both looks share, then each look, and the white icons for the blue bars at the end.</p>
 
 <p>Each look's rules start with its class, so <code>.fbc13</code> only changes the 2013-16 look.</p>
 
-<h3 id="s27-3">27.3 What Both Looks Share</h3>
+<h3 id="s29-3">29.3 What Both Looks Share</h3>
 
 <pre><code>/* the counts are a line of their own: reactions on the left, comments and shares after them */
 #workskin .fbc13 .counts,
@@ -95,7 +95,7 @@
 #workskin .fbc13 .counts &gt; span:not(.hide),
 #workskin .fbc17 .counts &gt; span:not(.hide) { margin-right: 0.6em; }
 #workskin .fbc17 .counts &gt; .fb-names + .fb-total,
-#workskin .fbc17 .counts .fb-word { display: none; }</code></pre>
+#workskin .fbc17 .counts .word { display: none; }</code></pre>
 
 <p>The counts line stops floating on the right and becomes a line of its own, with every span showing: the reactions, the number, the comments and the shares, with a gap after each. 2017-19 hides the word Likes, and the names line for now.</p>
 
@@ -104,8 +104,8 @@
 #workskin .fbc17 .stats { display: flex; margin: 0 0.8em; padding: 0; border-top: 1px solid #ced0d4; }
 #workskin .fbc13 .stat,
 #workskin .fbc17 .stat { flex: 1; justify-content: center; margin: 0; font-weight: bold; }
-#workskin .fbc13 .stat .fb-word,
-#workskin .fbc17 .stat .fb-word { display: inline; }
+#workskin .fbc13 .stat .word,
+#workskin .fbc17 .stat .word { display: inline; }
 #workskin .fbc13 .stat .count,
 #workskin .fbc17 .stat .count { display: none; }</code></pre>
 
@@ -117,8 +117,8 @@
 <p>The clickable Like is centred in its share of the row, the same as the other buttons.</p>
 
 <pre><code>/* replies sit in from the comment, with no line down the side */
-#workskin .fbc13 .fb-comment .fb-comment::before,
-#workskin .fbc17 .fb-comment .fb-comment::before { display: none; }</code></pre>
+#workskin .fbc13 .comment .comment::before,
+#workskin .fbc17 .comment .comment::before { display: none; }</code></pre>
 
 <p>This takes away the grey line down the left of a reply.</p>
 
@@ -135,8 +135,8 @@
 <p>Four photos become one big photo across the top and three smaller squares under it, each a third of the width.</p>
 
 <pre><code>/* carousel cards in the older looks: square corners in 2013-16, a little rounding in 2017-19 */
-#workskin .fbc13 .fb-card { border-color: #dddfe2; border-radius: 0; }
-#workskin .fbc17 .fb-card { border-color: #dddfe2; border-radius: 4px; }</code></pre>
+#workskin .fbc13 .card { border-color: #dddfe2; border-radius: 0; }
+#workskin .fbc17 .card { border-color: #dddfe2; border-radius: 4px; }</code></pre>
 
 <p>The carousel cards get a lighter edge, with square corners in 2013-16 and slightly rounded ones in 2017-19.</p>
 
@@ -155,7 +155,7 @@
 
 </details>
 
-<h3 id="s27-4">27.4 2013-16</h3>
+<h3 id="s29-4">29.4 2013-16</h3>
 
 <pre><code>#workskin .mob.fb-feed.fbc13 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #141823; }
 #workskin .fbc13 .app-screen { background: #d3d6db; }
@@ -183,12 +183,12 @@
 #workskin .fbc13 .stat { color: #7f7f7f; font-size: 0.85em; }
 #workskin .fbc13 .stat.liked:not([open]),
 #workskin .fbc13 .tog[open]:not(.liked) { color: #5890ff; }
-#workskin .fbc13 .fb-comments { border-top-color: #e9eaed; }
-#workskin .fbc13 .fb-sort,
-#workskin .fbc13 .fb-more { color: #3b5998; font-weight: normal; }
-#workskin .fbc13 .fb-comment { padding-bottom: 0.55em; border-bottom: 1px solid #e9eaed; }
-#workskin .fbc13 .fb-comment .fb-comment { border-bottom: 0; padding-bottom: 0; }
-#workskin .fbc13 .fb-comment .bottom { color: #9197a3; font-weight: normal; }
+#workskin .fbc13 .comment-list { border-top-color: #e9eaed; }
+#workskin .fbc13 .sort,
+#workskin .fbc13 .more { color: #3b5998; font-weight: normal; }
+#workskin .fbc13 .comment { padding-bottom: 0.55em; border-bottom: 1px solid #e9eaed; }
+#workskin .fbc13 .comment .comment { border-bottom: 0; padding-bottom: 0; }
+#workskin .fbc13 .comment .bottom { color: #9197a3; font-weight: normal; }
 #workskin .fbc13 .footer { border-top-color: #e9eaed; }
 #workskin .fbc13 .footer .msgbar { border-radius: 0; background: none; color: #9197a3; }
 #workskin .fbc13 .nav { background: #f9fafb; }
@@ -206,7 +206,7 @@
 
 </details>
 
-<h3 id="s27-5">27.5 2017-19</h3>
+<h3 id="s29-5">29.5 2017-19</h3>
 
 <pre><code>#workskin .fbc17 .app-screen { background: #dddfe2; }
 #workskin .fbc17 .header { background: #4267b2; }
@@ -215,13 +215,13 @@
 #workskin .fbc17 .mob.fb { color: #1d2129; }
 #workskin .fbc17 .top .detail,
 #workskin .fbc17 .counts,
-#workskin .fbc17 .fb-comment .bottom { color: #90949c; }
-#workskin .fbc17 .fb-comment .bottom { font-weight: normal; }
+#workskin .fbc17 .comment .bottom { color: #90949c; }
+#workskin .fbc17 .comment .bottom { font-weight: normal; }
 #workskin .fbc17 .stat { color: #606770; font-weight: normal; }
 #workskin .fbc17 .stat.liked:not([open]),
 #workskin .fbc17 .tog[open]:not(.liked),
 #workskin .fbc17 .nav .on { color: #4267b2; }
-#workskin .fbc17 .fb-comment .main { background: #f2f3f5; }</code></pre>
+#workskin .fbc17 .comment .main { background: #f2f3f5; }</code></pre>
 
 <p>A brighter blue bar and greys that are a little warmer. A comment's reactions sit in a little white pill on the corner of its bubble. The bar becomes a search box between the send and Messenger buttons, and the tabs move up under it as a row of icons with their words hidden. The bar and the tabs are pinned to the top of the feed, so they stay put while the posts scroll under them.</p>
 
@@ -237,8 +237,8 @@
 
 </details>
 
-<pre><code>#workskin .fbc17 .fb-comment .main { display: table; padding: 0.45em 0.75em; border-radius: 18px; background: #f0f2f5; }
-#workskin .fbc17 .fb-comment .bottom { margin-left: 0.75em; }</code></pre>
+<pre><code>#workskin .fbc17 .comment .main { display: table; padding: 0.45em 0.75em; border-radius: 18px; background: #f0f2f5; }
+#workskin .fbc17 .comment .bottom { margin-left: 0.75em; }</code></pre>
 
 <p>Each comment is a grey bubble that fits its words, with the bottom line lined up under the words.</p>
 
@@ -249,7 +249,7 @@
 
 </details>
 
-<h3 id="s27-6">27.6 Icons</h3>
+<h3 id="s29-6">29.6 Icons</h3>
 
 <pre><code>#workskin .fbc13 .header .ic.ic-ig-lines,
 #workskin .fbc17 .header .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-white.png); }
@@ -264,7 +264,7 @@
         </div>
       </div>
 
-      <p class="chapter-nav"><a href="facebook-classic.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="icons.html">Next Chapter &rarr;</a></p>
+      <p class="chapter-nav"><a href="facebook-classic.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="reddit.html">Next Chapter &rarr;</a></p>
 </main>
 <footer>
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>

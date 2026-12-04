@@ -86,10 +86,11 @@
 #workskin .ig .counts { display: block; padding: 0.1em 0.9em; font-weight: bold; }
 #workskin .ig .caption { display: block; padding: 0.15em 0.9em; }
 #workskin .ig .caption b,
+#workskin .ig .comment b,
 #workskin .ig .ig-comment b {
   font-weight: bold;
 }
-#workskin .ig .ig-comment { display: block; padding: 0.1em 0.9em; }
+#workskin .ig .comment, #workskin .ig .ig-comment { display: block; padding: 0.1em 0.9em; }
 #workskin .ig .fake-link { color: #00376b; }
 #workskin .ig .time {
   display: block;

@@ -274,7 +274,18 @@ var MEGASKIN_RENAMES = [
   ["igdm-post", "post"],
   ["ig-collab", "avatars"],
   ["ig-like-pfps", "faces"],
-  ["ig-like-pfp", "face"]
+  ["ig-like-pfp", "face"],
+  ["fb-card-title", "card-title"],
+  ["fb-carousel", "carousel"],
+  ["fb-card", "card"],
+  ["fb-comments", "comment-list"],
+  ["fb-comment", "comment"],
+  ["ig-comment", "comment"],
+  ["fb-sort", "sort"],
+  ["fb-more", "more"],
+  ["imsg-send", "send"],
+  ["fb-word", "word"],
+  ["fb-badge", "tag"]
 ];
 
 // Names that did nothing and were taken out.

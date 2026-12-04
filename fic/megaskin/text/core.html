@@ -51,14 +51,23 @@
 <ul>
   <li><code>imsg</code>: iMessage</li>
   <li><code>wa</code>: WhatsApp</li>
-  <li><code>tw</code>: a Twitter/X post, and <code>tw-reply</code>: a reply stacked under it</li>
+  <li><code>gr</code>: a Grindr chat, <code>gr-profile</code>: a Grindr profile, and <code>gr-grid</code>: a grid of people nearby</li>
+  <li><code>tw</code>: a Twitter/X post, <code>tw-reply</code>: a reply stacked under it, and <code>tw-feed</code>: a timeline</li>
   <li><code>twdm</code>: Twitter/X direct messages</li>
   <li><code>twc12</code> and <code>twc16</code>: classic Twitter tweets from 2012-15 and 2016-19, and <code>twc12-feed</code> and <code>twc16-feed</code>: timelines of them</li>
-  <li><code>ig</code>: an Instagram post, and <code>igdm</code>: Instagram direct messages</li>
-  <li><code>tb</code>: a Tumblr post</li>
+  <li><code>ig</code>: an Instagram post, <code>ig-feed</code>: a feed, and <code>igdm</code>: Instagram direct messages</li>
+  <li><code>igc12</code> and <code>igc16</code>: classic Instagram from 2012-16 and 2016-20, added next to <code>ig</code> or <code>ig-feed</code></li>
+  <li><code>tb</code>: a Tumblr post, and <code>tb-feed</code>: a dashboard</li>
+  <li><code>old</code>: an old style Tumblr post, added next to <code>tb</code></li>
+  <li><code>mail</code>: an email window</li>
   <li><code>gm</code>: a Gmail email, or a whole email thread</li>
-  <li><code>mail</code>: a generic email window</li>
+  <li><code>hm97</code>, <code>hm01</code> and <code>hm07</code>: Hotmail, added next to <code>mail</code></li>
+  <li><code>ym01</code>, <code>ym05</code>, <code>ym13</code>, <code>ym15</code> and <code>ym19</code>: Yahoo Mail, added next to <code>mail</code></li>
+  <li><code>ol12</code>, <code>ol15</code> and <code>ol18</code>: Outlook, added next to <code>mail</code></li>
   <li><code>dc</code>: Discord</li>
+  <li><code>fb</code>: a Facebook post, <code>fb-feed</code>: a news feed, and <code>fbm</code>: Messenger</li>
+  <li><code>fbc13</code> and <code>fbc17</code>: classic Facebook from 2013-16 and 2017-19, added next to <code>fb</code> or <code>fb-feed</code></li>
+  <li><code>rd</code>: a Reddit thread, and <code>rd-feed</code>: a subreddit feed, added next to <code>rd</code></li>
 </ul>
 
 <p>On a wide screen every chat is held to the width of a phone, and on a small screen it fills the width of the screen.</p>
@@ -256,7 +265,7 @@
   <p><em>Ilya:</em> always working I do not rest</p>
 </blockquote>
 
-<p>You only need speaker labels in chats: iMessage, WhatsApp, Twitter/X DMs, Instagram DMs and Discord. Tweets, posts and emails have the name written out already.</p>
+<p>You only need speaker labels in chats: iMessage, WhatsApp, Grindr, Twitter/X DMs, Instagram DMs, Discord and Messenger. Tweets, posts and emails have the name written out already.</p>
 
 <p>In a group chat, the name above someone's bubble (the <code>who</code> line) shows whether the workskin is on or off, so it only needs a hidden colon after it: <code>&lt;span class=&quot;hide&quot;&gt;:&lt;/span&gt;</code>. Your own messages have no name above them, so they still need the full label.</p>
 
@@ -325,19 +334,22 @@
 
 <div class="mob tw post">
   <p class="top">
-    <span class="who">Jockles</span>
-    <span class="tw-handle">@jockles25</span>
-    <span class="time">· 2h</span>
+    <span class="avatar">
+      <span class="pfp"><img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Profile picture of hockeyfan, a blurred photo of a hockey game"></span>
+    </span><span class="hide"> </span>
+    <span class="who">Hockey Fan</span>
+    <span class="tw-handle">@hockeyfan</span>
+    <span class="time">· 1h</span>
   </p>
   <p class="text">Ilya Rozanov you will always be famous to me</p>
   <div class="photos video">
-    <iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"></iframe>
+    <p><iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"></iframe></p>
     <p class="video-desc">[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]</p>
   </div>
 </div>
 
 <pre><code>&lt;div class="photos video"&gt;
-  &lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;
+  &lt;p&gt;&lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;&lt;/p&gt;
   &lt;p class="video-desc"&gt;[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
@@ -392,12 +404,12 @@
 <div class="mob dc">
   <div class="mob-body">
     <div class="row">
-      <span class="avatar colour1"></span>
+      <p class="avatar colour1"></p>
       <p class="who colour1">SwankyUsername<span class="hide"> (</span><span class="time">Today at 9:20 AM</span><span class="hide">):</span></p>
       <p class="msg in">phone width, the usual</p>
     </div>
     <div class="row">
-      <span class="avatar colour6"></span>
+      <p class="avatar colour6"></p>
       <p class="who colour6">DropSomeKnowledge<span class="hide"> (</span><span class="time">Today at 9:21 AM</span><span class="hide">):</span></p>
       <p class="msg in">like the app on a phone</p>
     </div>
@@ -407,12 +419,12 @@
 <div class="mob dc wide">
   <div class="mob-body">
     <div class="row">
-      <span class="avatar colour1"></span>
+      <p class="avatar colour1"></p>
       <p class="who colour1">SwankyUsername<span class="hide"> (</span><span class="time">Today at 9:20 AM</span><span class="hide">):</span></p>
       <p class="msg in">wide</p>
     </div>
     <div class="row">
-      <span class="avatar colour6"></span>
+      <p class="avatar colour6"></p>
       <p class="who colour6">DropSomeKnowledge<span class="hide"> (</span><span class="time">Today at 9:21 AM</span><span class="hide">):</span></p>
       <p class="msg in">fills the page, like Discord on a computer</p>
     </div>
@@ -476,7 +488,7 @@
 <summary>How it works: what scrolls in each app</summary>
 
 <ul>
-  <li>iMessage, WhatsApp, Twitter/X DMs, Instagram DMs and Discord keep the header and the bottom bar where they are, and scroll the messages in between.</li>
+  <li>iMessage, WhatsApp, Grindr, Twitter/X DMs, Instagram DMs, Discord and Messenger keep the header and the bottom bar where they are, and scroll the messages in between.</li>
   <li>Twitter/X posts, Instagram posts, Tumblr posts and Gmail emails scroll as a whole.</li>
 </ul>
 
@@ -855,7 +867,7 @@
   <p class="mob-header hashtag"><span class="hide"># </span><span class="chat-name">general</span></p>
   <div class="mob-body">
     <div class="row">
-      <span class="avatar colour1"></span>
+      <p class="avatar colour1"></p>
       <p class="who colour1">Mark | Brother-in-law-Elect<span class="hide"> (</span><span class="time">10/01/2022</span><span class="hide">):</span></p>
       <p class="msg in">Jackie, you there?</p>
     </div>
@@ -870,7 +882,7 @@
   <p class="mob-header hashtag"><span class="hide"># </span><span class="chat-name">general</span></p>
   <div class="mob-body">
     <div class="row">
-      <span class="avatar colour1"></span>
+      <p class="avatar colour1"></p>
       <p class="who colour1">Mark | Brother-in-law-Elect<span class="hide"> (</span><span class="time">10/01/2022</span><span class="hide">):</span></p>
       <p class="msg in">Jackie, you there?</p>
     </div>
@@ -887,7 +899,7 @@
   &lt;p class="mob-header hashtag"&gt;&lt;span class="hide"&gt;# &lt;/span&gt;&lt;span class="chat-name"&gt;general&lt;/span&gt;&lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;div class="row"&gt;
-      &lt;span class="avatar colour1"&gt;&lt;/span&gt;
+      &lt;p class="avatar colour1"&gt;&lt;/p&gt;
       &lt;p class="who colour1"&gt;Mark | Brother-in-law-Elect&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;10/01/2022&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
       &lt;p class="msg in"&gt;Jackie, you there?&lt;/p&gt;
     &lt;/div&gt;
@@ -907,13 +919,13 @@
 <p>Here are two Instagram comments with no post above them:</p>
 
 <div class="mob ig post">
-  <p class="ig-comment"><b>ilya.r</b> I am coming now</p>
-  <p class="ig-comment"><b>shane.h</b> you said that an hour ago</p>
+  <p class="comment"><b>ilya.r</b> I am coming now</p>
+  <p class="comment"><b>shane.h</b> you said that an hour ago</p>
 </div>
 
 <pre><code>&lt;div class="mob ig post"&gt;
-  &lt;p class="ig-comment"&gt;&lt;b&gt;ilya.r&lt;/b&gt; I am coming now&lt;/p&gt;
-  &lt;p class="ig-comment"&gt;&lt;b&gt;shane.h&lt;/b&gt; you said that an hour ago&lt;/p&gt;
+  &lt;p class="comment"&gt;&lt;b&gt;ilya.r&lt;/b&gt; I am coming now&lt;/p&gt;
+  &lt;p class="comment"&gt;&lt;b&gt;shane.h&lt;/b&gt; you said that an hour ago&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 <p>A message bar by itself, with something half typed in it:</p>
@@ -940,11 +952,11 @@
 <p>A container is as wide as a phone, which can look too big around one small thing. Add <code>loose</code> to the container and it shrinks to fit whatever's inside it:</p>
 
 <div class="mob ig post loose">
-  <p class="ig-comment"><b>ilya.r</b> I am coming now</p>
+  <p class="comment"><b>ilya.r</b> I am coming now</p>
 </div>
 
 <pre><code>&lt;div class="mob ig post loose"&gt;
-  &lt;p class="ig-comment"&gt;&lt;b&gt;ilya.r&lt;/b&gt; I am coming now&lt;/p&gt;
+  &lt;p class="comment"&gt;&lt;b&gt;ilya.r&lt;/b&gt; I am coming now&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 <div class="mob imsg loose">
@@ -1105,7 +1117,7 @@
 <p>Here's Stan's. It's the simplest profile in this tutorial, and it's all most characters need. His picture link is in it once, and every circle with his profile in it shows that picture, so you never have to add it again:</p>
 
 <pre><code>/* PROFILE: Stan */
-#workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); }
+#workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/12/04/stanpfp.png); }
 #workskin .wa .who.pfp-stan, #workskin .dc .who.pfp-stan, #workskin .dc .chat-name.pfp-stan { color: #d2782a; }
 #workskin .name.pfp-stan::before { content: "Stan"; }
 #workskin .handle.pfp-stan::after { content: "PuckStan"; }
@@ -1140,7 +1152,7 @@
   <li><strong>Picture:</strong> the colour or picture in their circle.</li>
   <li><strong>Name colour:</strong> the colour of their name in WhatsApp groups and on Discord. Pick one that reads on both light and dark backgrounds.</li>
   <li><strong>Name:</strong> their name, in quotes.</li>
-  <li><strong>Handle:</strong> their handle, in quotes, used on every app. Leave off the @ - Twitter/X adds it for you.</li>
+  <li><strong>Handle:</strong> their handle, in quotes, used on every app. Leave off the @ and the u/ - Twitter/X adds the @ for you, and Reddit adds the u/.</li>
   <li><strong>Email:</strong> their email address, in quotes, for Gmail and the email window.</li>
 </ul>
 
@@ -1226,9 +1238,9 @@
 <div class="mob dc">
   <div class="mob-body">
     <div class="row">
-      <span class="avatar">
+      <p class="avatar">
         <span class="pfp pfp-stan"></span>
-      </span>
+      </p>
       <p class="who pfp-stan">Stan<span class="hide"> (</span><span class="time">Today at 9:15 AM</span><span class="hide">):</span></p>
       <p class="msg in">same picture everywhere now</p>
     </div>
@@ -1682,14 +1694,14 @@
 <div class="mob imsg">
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
-    <span class="msgbar typed">ok so about last night<span class="cursor">|</span><span class="hide"> </span><span class="imsg-send ic ic-imsg-send">&#8593;</span></span>
+    <span class="msgbar typed">ok so about last night<span class="cursor">|</span><span class="hide"> </span><span class="send ic ic-imsg-send">&#8593;</span></span>
   </p>
 </div>
 
 <pre><code>&lt;div class="mob imsg"&gt;
   &lt;p class="footer"&gt;
     &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;span class="msgbar typed"&gt;ok so about last night&lt;span class="cursor"&gt;|&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="imsg-send ic ic-imsg-send"&gt;&amp;#8593;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="msgbar typed"&gt;ok so about last night&lt;span class="cursor"&gt;|&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="send ic ic-imsg-send"&gt;&amp;#8593;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 

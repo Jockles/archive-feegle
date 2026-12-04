@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 11: Classic Twitter CSS | jockles.com</title>
+  <title>Megaskin, Chapter 13: Classic Twitter CSS | jockles.com</title>
   <!-- site meta -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
   <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://jockles.com/fic/megaskin/twitter-classic-css.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="jockles.com">
-  <meta property="og:title" content="Megaskin, Chapter 11: Classic Twitter CSS">
+  <meta property="og:title" content="Megaskin, Chapter 13: Classic Twitter CSS">
   <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
   <meta property="og:url" content="https://jockles.com/fic/megaskin/twitter-classic-css.html">
   <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=0a3a2470" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=b7a73e31" id="creator-style">
 </head>
 <body>
 <header>
@@ -56,48 +56,48 @@
       <p class="chapter-nav"><a href="twitter-classic.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="instagram.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 11: Classic Twitter CSS</h3>
+        <h3 class="chapter-title">Chapter 13: Classic Twitter CSS</h3>
         <div id="workskin">
 <p>This chapter goes through the CSS for the two classic Twitter modules in the last chapter. They're completely separate, so each has its own section and its own CSS, and you only need the one for your fic's years.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s11-1">11.1 The 2012-15 CSS</a>
+  <li><a href="#s13-1">13.1 The 2012-15 CSS</a>
     <ul>
-      <li><a href="#s11-1-1">11.1.1 Getting the 2012-15 CSS</a></li>
-      <li><a href="#s11-1-2">11.1.2 How the 2012-15 Module is Laid Out</a></li>
-      <li><a href="#s11-1-3">11.1.3 The 2012-15 Bars</a></li>
-      <li><a href="#s11-1-4">11.1.4 The 2012-15 Picture Column</a></li>
-      <li><a href="#s11-1-5">11.1.5 Taking Parts Out of 2012-15</a></li>
+      <li><a href="#s13-1-1">13.1.1 Getting the 2012-15 CSS</a></li>
+      <li><a href="#s13-1-2">13.1.2 How the 2012-15 Module is Laid Out</a></li>
+      <li><a href="#s13-1-3">13.1.3 The 2012-15 Bars</a></li>
+      <li><a href="#s13-1-4">13.1.4 The 2012-15 Picture Column</a></li>
+      <li><a href="#s13-1-5">13.1.5 Taking Parts Out of 2012-15</a></li>
     </ul>
   </li>
-  <li><a href="#s11-2">11.2 The 2016-19 CSS</a>
+  <li><a href="#s13-2">13.2 The 2016-19 CSS</a>
     <ul>
-      <li><a href="#s11-2-1">11.2.1 Getting the 2016-19 CSS</a></li>
-      <li><a href="#s11-2-2">11.2.2 How the 2016-19 Module is Laid Out</a></li>
-      <li><a href="#s11-2-3">11.2.3 The 2016-19 Bars</a></li>
-      <li><a href="#s11-2-4">11.2.4 2016-19 Dark Theme</a></li>
-      <li><a href="#s11-2-5">11.2.5 The 2016-19 Picture Column</a></li>
-      <li><a href="#s11-2-6">11.2.6 The Conversation Line</a></li>
-      <li><a href="#s11-2-7">11.2.7 Taking Parts Out of 2016-19</a></li>
+      <li><a href="#s13-2-1">13.2.1 Getting the 2016-19 CSS</a></li>
+      <li><a href="#s13-2-2">13.2.2 How the 2016-19 Module is Laid Out</a></li>
+      <li><a href="#s13-2-3">13.2.3 The 2016-19 Bars</a></li>
+      <li><a href="#s13-2-4">13.2.4 2016-19 Dark Theme</a></li>
+      <li><a href="#s13-2-5">13.2.5 The 2016-19 Picture Column</a></li>
+      <li><a href="#s13-2-6">13.2.6 The Conversation Line</a></li>
+      <li><a href="#s13-2-7">13.2.7 Taking Parts Out of 2016-19</a></li>
     </ul>
   </li>
 </ul>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
-<h3 id="s11-1">11.1 The 2012-15 CSS</h3>
+<h3 id="s13-1">13.1 The 2012-15 CSS</h3>
 
-<h4 id="s11-1-1">11.1.1 Getting the 2012-15 CSS</h4>
+<h4 id="s13-1-1">13.1.1 Getting the 2012-15 CSS</h4>
 
 <p>The 2012-15 CSS is here: <a href="css/twitter-classic-2012.css">jockles.com/fic/megaskin/css/twitter-classic-2012.css</a>. It needs the core CSS too, so paste the <a href="core-css.html">core</a> into your work skin first and this underneath it.</p>
 
-<h4 id="s11-1-2">11.1.2 How the 2012-15 Module is Laid Out</h4>
+<h4 id="s13-1-2">13.1.2 How the 2012-15 Module is Laid Out</h4>
 
 <p>The tweet comes first, then an opened tweet, then the app screen with its two bars, and Icons at the end. There's no Dark section, because Twitter had no night mode yet. Every rule starts with <code>.twc12</code> or <code>.twc12-feed</code>, so even though the parts inside have the same names as other Twitter modules (<code>top</code>, <code>stats</code> and so on), nothing gets in anything else's way.</p>
 
-<h4 id="s11-1-3">11.1.3 The 2012-15 Bars</h4>
+<h4 id="s13-1-3">13.1.3 The 2012-15 Bars</h4>
 
 <pre><code>#workskin .twc12-feed .header {
   display: flex;
@@ -140,7 +140,7 @@
 
 #workskin .twc12-feed.no-scroll .app-screen { max-height: none; overflow-y: visible; }</code></pre>
 
-<h4 id="s11-1-4">11.1.4 The 2012-15 Picture Column</h4>
+<h4 id="s13-1-4">13.1.4 The 2012-15 Picture Column</h4>
 
 <pre><code>#workskin .twc12 {
   position: relative;
@@ -178,7 +178,7 @@
 
 </details>
 
-<h4 id="s11-1-5">11.1.5 Taking Parts Out of 2012-15</h4>
+<h4 id="s13-1-5">13.1.5 Taking Parts Out of 2012-15</h4>
 
 <ul>
   <li><strong>The app screen:</strong> everything starting <code>.twc12-feed</code>.</li>
@@ -186,17 +186,17 @@
   <li><strong>Details:</strong> the <code>tw-details</code> rule.</li>
 </ul>
 
-<h3 id="s11-2">11.2 The 2016-19 CSS</h3>
+<h3 id="s13-2">13.2 The 2016-19 CSS</h3>
 
-<h4 id="s11-2-1">11.2.1 Getting the 2016-19 CSS</h4>
+<h4 id="s13-2-1">13.2.1 Getting the 2016-19 CSS</h4>
 
 <p>The 2016-19 CSS is here: <a href="css/twitter-classic-2016.css">jockles.com/fic/megaskin/css/twitter-classic-2016.css</a>. It needs the core CSS too, so paste the <a href="core-css.html">core</a> into your work skin first and this underneath it.</p>
 
-<h4 id="s11-2-2">11.2.2 How the 2016-19 Module is Laid Out</h4>
+<h4 id="s13-2-2">13.2.2 How the 2016-19 Module is Laid Out</h4>
 
 <p>The tweet comes first, then conversations, an opened tweet, the app screen with its two bars, the Dark theme, and Icons at the end. Every rule starts with <code>.twc16</code> or <code>.twc16-feed</code>, so even though the parts inside have the same names as other Twitter modules (<code>top</code>, <code>stats</code> and so on), nothing gets in anything else's way.</p>
 
-<h4 id="s11-2-3">11.2.3 The 2016-19 Bars</h4>
+<h4 id="s13-2-3">13.2.3 The 2016-19 Bars</h4>
 
 <p>The bars work the same way as the 2012-15 ones: <code>position: sticky</code> keeps the top bar in place while the tweets scroll under it, the row of buttons sits after the <code>app-screen</code> box, and the page name is stretched across the middle of the top bar so it always stays centred.</p>
 
@@ -214,11 +214,11 @@
 
 #workskin .twc16-feed.no-scroll .app-screen { max-height: none; overflow-y: visible; }</code></pre>
 
-<h4 id="s11-2-4">11.2.4 2016-19 Dark Theme</h4>
+<h4 id="s13-2-4">13.2.4 2016-19 Dark Theme</h4>
 
 <p>Night mode is <code>#15202b</code> for the background, white for the text, <code>#8899a6</code> for grey and <code>#38444d</code> for the lines.</p>
 
-<h4 id="s11-2-5">11.2.5 The 2016-19 Picture Column</h4>
+<h4 id="s13-2-5">13.2.5 The 2016-19 Picture Column</h4>
 
 <pre><code>#workskin .twc16 {
   position: relative;
@@ -243,7 +243,7 @@
 
 </details>
 
-<h4 id="s11-2-6">11.2.6 The Conversation Line</h4>
+<h4 id="s13-2-6">13.2.6 The Conversation Line</h4>
 
 <pre><code>#workskin .twc16-feed .twc16.link::before,
 #workskin .twc16-feed .twc16.link + .twc16::before {
@@ -268,7 +268,7 @@
 
 </details>
 
-<h4 id="s11-2-7">11.2.7 Taking Parts Out of 2016-19</h4>
+<h4 id="s13-2-7">13.2.7 Taking Parts Out of 2016-19</h4>
 
 <ul>
   <li><strong>The app screen:</strong> everything starting <code>.twc16-feed</code>.</li>

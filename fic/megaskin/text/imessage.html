@@ -11,7 +11,10 @@
 <h4>A One-to-One Chat</h4>
 
 <div class="mob imsg">
-  <p class="mob-header">Ilya<span class="hide"> - </span><span>iMessage</span></p>
+  <p class="mob-header">
+    <span class="avatar"><span class="pfp pfp-ilya"></span></span>
+    Ilya<span class="hide"> - </span><span>iMessage</span>
+  </p>
   <div class="mob-body">
     <p class="mob-sys">Today 11:48 PM</p>
     <p class="msg in"><span class="hide"><em>Ilya:</em> </span>are you awake</p>
@@ -73,7 +76,10 @@
 <summary>The full HTML for this chat</summary>
 
 <pre><code>&lt;div class="mob imsg"&gt;
-  &lt;p class="mob-header"&gt;Ilya&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;
+    Ilya&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage&lt;/span&gt;
+  &lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;p class="mob-sys"&gt;Today 11:48 PM&lt;/p&gt;
     &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;are you awake&lt;/p&gt;
@@ -180,7 +186,7 @@
   </div>
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
-    <span class="msgbar typed">he cried because he scored. happy tears<span class="hide"> </span><span class="imsg-send ic ic-imsg-send">&#8593;</span></span>
+    <span class="msgbar typed">he cried because he scored. happy tears<span class="hide"> </span><span class="send ic ic-imsg-send">&#8593;</span></span>
   </p>
 </div>
 
@@ -232,7 +238,7 @@
   &lt;/div&gt;
   &lt;p class="footer"&gt;
     &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;span class="msgbar typed"&gt;he cried because he scored. happy tears&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="imsg-send ic ic-imsg-send"&gt;&amp;#8593;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="msgbar typed"&gt;he cried because he scored. happy tears&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="send ic ic-imsg-send"&gt;&amp;#8593;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
@@ -311,6 +317,41 @@
 </details>
 
 <details>
+<summary>Options: a picture above the name</summary>
+
+<p>Since 2020, iMessage shows the contact's picture above their name. Add an <code>avatar</code> span at the start of the header, with the character's picture from their profile inside it (see <a href="core.html#heading">Character Profiles</a>):</p>
+
+<div class="mob imsg">
+  <p class="mob-header">
+    <span class="avatar"><span class="pfp pfp-ilya"></span></span>
+    Ilya
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;
+  Ilya
+&lt;/p&gt;</code></pre>
+
+<p>For someone without a picture, type their initials in the span instead, and they sit in a grey circle, like a contact with no photo on an iPhone:</p>
+
+<div class="mob imsg">
+  <p class="mob-header">
+    <span class="avatar">HR</span><span class="hide"> </span>
+    Hayden
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="avatar"&gt;HR&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  Hayden
+&lt;/p&gt;</code></pre>
+
+<p>Leave the span out for an older iPhone, or a chat with just the name.</p>
+
+</details>
+
+<details>
 <summary>How it works: the hidden dash</summary>
 
 <p><code>&lt;span class=&quot;hide&quot;&gt; - &lt;/span&gt;</code> is <strong>only for readers with the workskin off.</strong> Without it the two lines would run together as "IlyaiMessage". With it, they read "Ilya - iMessage".</p>
@@ -346,18 +387,18 @@
 <details>
 <summary>Options: a message that's halfway written</summary>
 
-<p>For a message someone is halfway through writing, add <code>typed</code> to the box so the words go black, swap "iMessage" for what they're typing, and swap the microphone for the blue send arrow, <code>imsg-send</code>. Long messages wrap onto more lines, the same as on the phone:</p>
+<p>For a message someone is halfway through writing, add <code>typed</code> to the box so the words go black, swap "iMessage" for what they're typing, and swap the microphone for the blue send arrow, <code>send</code>. Long messages wrap onto more lines, the same as on the phone:</p>
 
 <div class="mob imsg">
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
-    <span class="msgbar typed">he cried because he scored. happy tears<span class="hide"> </span><span class="imsg-send ic ic-imsg-send">&#8593;</span></span>
+    <span class="msgbar typed">he cried because he scored. happy tears<span class="hide"> </span><span class="send ic ic-imsg-send">&#8593;</span></span>
   </p>
 </div>
 
 <pre><code>&lt;p class="footer"&gt;
   &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-  &lt;span class="msgbar typed"&gt;he cried because he scored. happy tears&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="imsg-send ic ic-imsg-send"&gt;&amp;#8593;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="msgbar typed"&gt;he cried because he scored. happy tears&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="send ic ic-imsg-send"&gt;&amp;#8593;&lt;/span&gt;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
 <p>To show the flashing line after the last word, see <a href="core.html#heading">A Flashing Cursor</a>.</p>
@@ -823,7 +864,7 @@
 
 <h3>Characters</h3>
 
-<p>iMessage doesn't show profile pictures, so the name is all anyone needs. There are two ways to do it: type the name, or have it come from a character's profile (see <a href="core.html#heading">Character Profiles</a>).</p>
+<p>iMessage only shows a picture in the header (see <a href="#heading">Header</a>), so the name is what matters most. There are two ways to do it: type the name, or have it come from a character's profile (see <a href="core.html#heading">Character Profiles</a>).</p>
 
 <h4>The Name in the Header</h4>
 

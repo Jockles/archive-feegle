@@ -54,7 +54,7 @@
 <p>The words have a gap under each paragraph. The photo fills the width of the post, edge to edge, and a described photo is a grey box with the words in the middle.</p>
 
 <pre><code>/* two to four photos as tiles: &lt;p class="photos two"&gt; with &lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt; for each one.
-   The word after photos says how many: two, three or four. Put &lt;span class="fb-more"&gt;+3&lt;/span&gt; in the last photo for more photos than show.
+   The word after photos says how many: two, three or four. Put &lt;span class="more"&gt;+3&lt;/span&gt; in the last photo for more photos than show.
    Add class="landscape" to a picture wider than tall, so its sides are cropped instead of its top and bottom. */
 #workskin .fb .photos { display: block; margin: 0; overflow: hidden; line-height: 0; }
 #workskin .fb .photos &gt; br { display: none; }
@@ -66,7 +66,7 @@
 #workskin .fb .photos .photo img.landscape,
 #workskin .fb .photos.two .photo img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
 #workskin .fb .photos .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .fb .photos .fb-more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
+#workskin .fb .photos .more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
 /* two: side by side, each one tall */
 #workskin .fb .photos.two .photo { padding-top: 99.5%; margin-bottom: 0; }
 /* three: one wide photo on top, two under it */
@@ -75,7 +75,7 @@
 #workskin .fb .photos.three .photo:nth-of-type(2) { margin: 0 0.5% 0 0; }
 #workskin .fb .photos.three .photo:nth-of-type(3) { margin-right: 0; }</code></pre>
 
-<p>Photo tiles float side by side, two to a row, with a thin gap between them. Each tile is half the width, and the same height as its width, so it's square. Two photos are twice as tall, and the first of three takes the whole row. The picture fills its tile and the overflow is cut off, so a tall picture loses its top and bottom, and a <code>landscape</code> one loses its sides. <code>fb-more</code> covers the last tile in a dark see-through layer with the number in the middle.</p>
+<p>Photo tiles float side by side, two to a row, with a thin gap between them. Each tile is half the width, and the same height as its width, so it's square. Two photos are twice as tall, and the first of three takes the whole row. The picture fills its tile and the overflow is cut off, so a tall picture loses its top and bottom, and a <code>landscape</code> one loses its sides. <code>more</code> covers the last tile in a dark see-through layer with the number in the middle.</p>
 
 <pre><code>/* three, the 2012 way: add tall for one tall photo on the left and two stacked on the right. &lt;p class="photos three tall"&gt; */
 #workskin .fb .photos.three.tall .photo:first-of-type { width: 49.75%; margin: 0 0.5% 0 0; padding-top: 100%; }
@@ -84,19 +84,19 @@
 
 <p><code>tall</code> makes the first of three a tall half-width tile on the left, and the other two stack on the right.</p>
 
-<pre><code>/* a carousel: photos in a row that scrolls sideways. &lt;div class="fb-carousel"&gt; with a &lt;p class="fb-card"&gt; for each photo:
-   &lt;p class="fb-card"&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;span class="fb-card-title"&gt;The words under it&lt;/span&gt;&lt;/p&gt;
+<pre><code>/* a carousel: photos in a row that scrolls sideways. &lt;div class="carousel"&gt; with a &lt;p class="card"&gt; for each photo:
+   &lt;p class="card"&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;span class="card-title"&gt;The words under it&lt;/span&gt;&lt;/p&gt;
    The words are optional. The photos are cropped square, so add class="landscape" to a picture wider than tall. */
-#workskin .fb .fb-carousel { display: flex; margin: 0; padding: 0.6em 0.8em; overflow-x: auto; overflow-y: hidden; }
-#workskin .fb .fb-carousel &gt; br { display: none; }
-#workskin .fb .fb-card { display: block; flex: 0 0 72%; margin: 0 0.5em 0 0; overflow: hidden; border: 1px solid #ced0d4; border-radius: 8px; line-height: 1.3; }
-#workskin .fb .fb-card:last-of-type { margin-right: 0; }
-#workskin .fb .fb-card &gt; br { display: none; }
-#workskin .fb .fb-card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; background: #e4e6eb; }
-#workskin .fb .fb-card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
-#workskin .fb .fb-card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .fb .fb-card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .fb .fb-card .fb-card-title { display: block; padding: 0.55em 0.7em; font-size: 0.9em; font-weight: bold; }</code></pre>
+#workskin .fb .carousel { display: flex; margin: 0; padding: 0.6em 0.8em; overflow-x: auto; overflow-y: hidden; }
+#workskin .fb .carousel &gt; br { display: none; }
+#workskin .fb .card { display: block; flex: 0 0 72%; margin: 0 0.5em 0 0; overflow: hidden; border: 1px solid #ced0d4; border-radius: 8px; line-height: 1.3; }
+#workskin .fb .card:last-of-type { margin-right: 0; }
+#workskin .fb .card &gt; br { display: none; }
+#workskin .fb .card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; background: #e4e6eb; }
+#workskin .fb .card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
+#workskin .fb .card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
+#workskin .fb .card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
+#workskin .fb .card .card-title { display: block; padding: 0.55em 0.7em; font-size: 0.9em; font-weight: bold; }</code></pre>
 
 <p>The carousel lays its cards in a row with <code>display: flex</code>, and <code>overflow-x: auto</code> lets the row scroll sideways when it's wider than the post. Each card is <code>72%</code> of the width and won't shrink, so the next one peeks in. The photo is a square, made the same way as the tiles, and the title is bold under it.</p>
 
@@ -240,7 +240,7 @@
 <pre><code>/* the buttons: each holds its word and its number. Now, the number shows */
 #workskin .fb .stats { display: flex; align-items: center; height: 2.6em; margin: 0; padding: 0 0.8em; }
 #workskin .fb .stat { display: flex; align-items: center; margin: 0 1.5em 0 0; padding: 0; color: #65676b; font-size: 0.88em; }
-#workskin .fb .stat .fb-word { display: none; }
+#workskin .fb .stat .word { display: none; }
 #workskin .fb .stat.liked:not([open]),
 #workskin .fb .tog[open]:not(.liked) { color: #0866ff; }
 /* each button starts with its icon: &lt;span class="ic ic-fb-like"&gt;&amp;#128077;&lt;/span&gt;, ic-comment or ic-forward. The icons are grey until Liked */
@@ -256,7 +256,7 @@
 
 <ul>
   <li><code>.counts &gt; span { display: none; }</code> hides every span in the counts line, then <code>.counts &gt; .reacts { display: flex; }</code> brings back just the reactions.</li>
-  <li><code>.stat .fb-word { display: none; }</code> hides the word on each button, leaving the icon and the <code>count</code>.</li>
+  <li><code>.stat .word { display: none; }</code> hides the word on each button, leaving the icon and the <code>count</code>.</li>
 </ul>
 
 <p>Take out a <code>display: none</code> to show what it hides.</p>
@@ -288,24 +288,24 @@
 
 <h3>Comments</h3>
 
-<pre><code>/* each comment: picture, a main line (name, words, and any reactions last: &lt;span class="reacts"&gt;&amp;#10084;&amp;#65039; 2&lt;/span&gt;), and a bottom line (time, Like, Reply).
+<pre><code>/* each comment: the picture (&lt;p class="avatar colour5"&gt;SH&lt;/p&gt;), a main line (name, words, and any reactions last: &lt;span class="reacts"&gt;&amp;#10084;&amp;#65039; 2&lt;/span&gt;), and a bottom line (time, Like, Reply).
    A reply goes inside the comment it answers, and every level in gets a little smaller */
-#workskin .fb .fb-comments { clear: both; padding: 0.2em 0.8em 0.6em 0.8em; border-top: 1px solid #ced0d4; }
-#workskin .fb .fb-sort { margin: 0.5em 0; font-weight: bold; font-size: 0.9em; }
-#workskin .fb .fb-comment { position: relative; margin: 0.6em 0 0 0; padding: 0 0 0 40px; font-size: 0.92em; }
-#workskin .fb .fb-comment &gt; br { display: none; }
-#workskin .fb .fb-comment .avatar { position: absolute; top: 0; left: 0; width: 32px; height: 32px; font-size: 0.7em; }
-#workskin .fb .fb-comment .main { margin: 0; }
-#workskin .fb .fb-comment .main .who { display: block; font-weight: bold; font-size: 0.95em; }
-#workskin .fb .fb-badge { margin-left: 0.3em; color: #65676b; font-size: 0.85em; font-weight: normal; }
-#workskin .fb .fb-comment .bottom { margin: 0.25em 0 0 0; color: #65676b; font-size: 0.82em; font-weight: bold; }
-#workskin .fb .fb-comment .bottom span { margin-right: 1em; }
-#workskin .fb .fb-comment .main { position: relative; }
-#workskin .fb .fb-comment .main &gt; .reacts { position: absolute; right: 0; bottom: -1.55em; color: #65676b; font-size: 0.82em; }
-#workskin .fb .fb-comment .fb-comment { margin-top: 0.7em; padding-left: 33px; font-size: 0.95em; }
-#workskin .fb .fb-comment .fb-comment .avatar { width: 26px; height: 26px; font-size: 0.6em; }
-#workskin .fb .fb-comment .fb-comment::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; border-left: 2px solid #ced0d4; }
-#workskin .fb .fb-more { margin: 0.5em 0 0 40px; color: #65676b; font-weight: bold; font-size: 0.82em; }</code></pre>
+#workskin .fb .comment-list { clear: both; padding: 0.2em 0.8em 0.6em 0.8em; border-top: 1px solid #ced0d4; }
+#workskin .fb .sort { margin: 0.5em 0; font-weight: bold; font-size: 0.9em; }
+#workskin .fb .comment { position: relative; margin: 0.6em 0 0 0; padding: 0 0 0 40px; font-size: 0.92em; }
+#workskin .fb .comment &gt; br { display: none; }
+#workskin .fb .comment .avatar { position: absolute; top: 0; left: 0; width: 32px; height: 32px; font-size: 0.7em; }
+#workskin .fb .comment .main { margin: 0; }
+#workskin .fb .comment .main .who { display: block; font-weight: bold; font-size: 0.95em; }
+#workskin .fb .tag { margin-left: 0.3em; color: #65676b; font-size: 0.85em; font-weight: normal; }
+#workskin .fb .comment .bottom { margin: 0.25em 0 0 0; color: #65676b; font-size: 0.82em; font-weight: bold; }
+#workskin .fb .comment .bottom span { margin-right: 1em; }
+#workskin .fb .comment .main { position: relative; }
+#workskin .fb .comment .main &gt; .reacts { position: absolute; right: 0; bottom: -1.55em; color: #65676b; font-size: 0.82em; }
+#workskin .fb .comment .comment { margin-top: 0.7em; padding-left: 33px; font-size: 0.95em; }
+#workskin .fb .comment .comment .avatar { width: 26px; height: 26px; font-size: 0.6em; }
+#workskin .fb .comment .comment::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; border-left: 2px solid #ced0d4; }
+#workskin .fb .more { margin: 0.5em 0 0 40px; color: #65676b; font-weight: bold; font-size: 0.82em; }</code></pre>
 
 <p>The comments start with a grey line across, and the sort line in bold. Each comment has a <code>32px</code> picture pinned to its left, the name in bold above the words, and a small grey bold bottom line, with the reactions floated to the right. A reply steps in, gets a <code>26px</code> picture and slightly smaller text, and a grey line down its left. A reply inside a reply gets smaller again, because each size is a share of the one around it.</p>
 
@@ -394,9 +394,16 @@
 #workskin .fbm .msg { display: table; max-width: 72%; margin: 2px 0; padding: 0.5em 0.8em; border-radius: 18px; background: #f0f0f0; line-height: 1.3; }
 #workskin .fbm .msg.out { margin-left: auto; background: #0a7cff; color: #ffffff; }
 /* the name over a message in a group chat */
-#workskin .fbm .who { margin: 0.6em 0 0.1em 0.8em; color: #65676b; font-size: 0.72em; }</code></pre>
+#workskin .fbm .who { margin: 0.6em 0 0.1em 0.8em; color: #65676b; font-size: 0.72em; }
+/* their picture beside their messages: &lt;div class="row"&gt; with &lt;p class="avatar"&gt;, then their messages (and a who line in a group). The picture sits by the last one */
+#workskin .fbm .row { position: relative; margin: 2px 0; padding-left: 36px; }
+#workskin .fbm .row &gt; br { display: none; }
+#workskin .fbm .row &gt; .avatar { position: absolute; left: 0; bottom: 0; width: 28px; height: 28px; margin: 0; font-size: 0.65em; }
+/* who has seen it: &lt;p class="status"&gt; with a tiny &lt;span class="avatar"&gt; for each reader, under the last message they saw */
+#workskin .fbm .status { display: flex; justify-content: flex-end; margin: 0.25em 0; }
+#workskin .fbm .status .avatar { width: 14px; height: 14px; margin-left: 2px; font-size: 0.4em; }</code></pre>
 
-<p>Each message is a rounded bubble, never wider than <code>72%</code> of the chat. A sent one is pushed to the right and turns blue with white words. A name over a message in a group chat is small and grey.</p>
+<p>Each message is a rounded bubble, never wider than <code>72%</code> of the chat. A sent one is pushed to the right and turns blue with white words. A name over a message in a group chat is small and grey. Their picture sits beside the last of their messages, and tiny pictures under a message show who has seen it.</p>
 
 <details>
 <summary>Options: the colours</summary>
@@ -405,7 +412,7 @@
 
 </details>
 
-<pre><code>/* a reaction: &lt;span class="reacts"&gt;&amp;#10084;&amp;#65039;&lt;/span&gt; last inside the message, on its corner */
+<pre><code>/* a reaction: &lt;p class="reacts"&gt;&amp;#10084;&amp;#65039;&lt;/p&gt; last inside the message, on its corner */
 #workskin .fbm .msg:has(&gt; .reacts) { position: relative; margin-bottom: 1.3em; }
 #workskin .fbm .msg &gt; .reacts { display: block; position: absolute; right: -0.3em; bottom: -1.15em; width: 1.7em; height: 1.7em; overflow: hidden; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); color: #050505; font-size: 0.8em; line-height: 1.7em; text-align: center; white-space: nowrap; }
 #workskin .fbm .msg.out &gt; .reacts { right: auto; left: -0.3em; }</code></pre>
@@ -432,12 +439,12 @@
 #workskin .fb-feed.theme-dark .fb .counts,
 #workskin .fb.theme-dark .stat,
 #workskin .fb-feed.theme-dark .fb .stat,
-#workskin .fb.theme-dark .fb-badge,
-#workskin .fb-feed.theme-dark .fb .fb-badge,
-#workskin .fb.theme-dark .fb-comment .bottom,
-#workskin .fb-feed.theme-dark .fb .fb-comment .bottom,
-#workskin .fb.theme-dark .fb-more,
-#workskin .fb-feed.theme-dark .fb .fb-more,
+#workskin .fb.theme-dark .tag,
+#workskin .fb-feed.theme-dark .fb .tag,
+#workskin .fb.theme-dark .comment .bottom,
+#workskin .fb-feed.theme-dark .fb .comment .bottom,
+#workskin .fb.theme-dark .more,
+#workskin .fb-feed.theme-dark .fb .more,
 #workskin .fb.theme-dark .footer,
 #workskin .fb-feed.theme-dark .fb .footer { color: #b0b3b8; }
 #workskin .fb.theme-dark .stat.liked:not([open]),
@@ -460,18 +467,18 @@
 #workskin .fb-feed.theme-dark .fb .link-card .link-desc { color: #b0b3b8; }
 #workskin .fb.theme-dark .link-card .link-title a,
 #workskin .fb-feed.theme-dark .fb .link-card .link-title a { color: inherit; }
-#workskin .fb.theme-dark .fb-card,
-#workskin .fb-feed.theme-dark .fb .fb-card { border-color: #3e4042; }
-#workskin .fb.theme-dark .fb-card .photo,
-#workskin .fb-feed.theme-dark .fb .fb-card .photo { background: #3a3b3c; }
+#workskin .fb.theme-dark .card,
+#workskin .fb-feed.theme-dark .fb .card { border-color: #3e4042; }
+#workskin .fb.theme-dark .card .photo,
+#workskin .fb-feed.theme-dark .fb .card .photo { background: #3a3b3c; }
 #workskin .fb.theme-dark .photos .photo,
 #workskin .fb-feed.theme-dark .fb .photos .photo { background: #3a3b3c; }
-#workskin .fb.theme-dark .fb-comments,
-#workskin .fb-feed.theme-dark .fb .fb-comments,
+#workskin .fb.theme-dark .comment-list,
+#workskin .fb-feed.theme-dark .fb .comment-list,
 #workskin .fb.theme-dark .footer,
 #workskin .fb-feed.theme-dark .fb .footer { border-top-color: #3e4042; }
-#workskin .fb.theme-dark .fb-comment .fb-comment::before,
-#workskin .fb-feed.theme-dark .fb .fb-comment .fb-comment::before { border-left-color: #3e4042; }
+#workskin .fb.theme-dark .comment .comment::before,
+#workskin .fb-feed.theme-dark .fb .comment .comment::before { border-left-color: #3e4042; }
 #workskin .fb.theme-dark .footer .msgbar,
 #workskin .fb-feed.theme-dark .fb .footer .msgbar { background: #3a3b3c; color: #b0b3b8; }
 #workskin .mob.fb-feed.theme-dark { border-color: #3e4042; background: #242526; color: #e4e6eb; }
