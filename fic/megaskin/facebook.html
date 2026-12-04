@@ -184,7 +184,7 @@
 
 <h4 id="s24-1-2">24.1.2 Posts on the Feed</h4>
 
-<p>Here's Ilya's home screen: Rose's news on a coloured background, Yuna's photos from Shane's game, Rose's post from set, Shane's rink reminder and Ilya's mustard complaint, with pictures. The full HTML is under it too.</p>
+<p>Here's Ilya's home screen: Rose's news on a coloured background, Yuna's photos from Shane's game, Rose's post from set, Shane's rink reminder with a video and Ilya's mustard complaint, with pictures. The full HTML is under it too.</p>
 
 <div class="mob fb-feed app">
   <div class="app-screen">
@@ -265,6 +265,7 @@
       <div class="text">
         <p>Rink at 7. Bring skates, not excuses.</p>
       </div>
+      <p class="photos one video"><span class="photo"><img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"></span></p>
       <p class="counts"><span class="reacts"><span>&#128077;</span></span><span class="fb-total"> 9<span class="fb-word"> Likes</span></span><span class="hide">, </span><span>1 comment</span></p>
       <div class="stats">
         <details class="stat likes liked tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="fb-word"> Like</span><span class="count"> <span class="off">9</span><span class="on">8</span></span></summary></details>
@@ -386,6 +387,7 @@
       &lt;div class="text"&gt;
         &lt;p&gt;Rink at 7. Bring skates, not excuses.&lt;/p&gt;
       &lt;/div&gt;
+      &lt;p class="photos one video"&gt;&lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"&gt;&lt;/span&gt;&lt;/p&gt;
       &lt;p class="counts"&gt;&lt;span class="reacts"&gt;&lt;span&gt;&amp;#128077;&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-total"&gt; 9&lt;span class="fb-word"&gt; Likes&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;1 comment&lt;/span&gt;&lt;/p&gt;
       &lt;div class="stats"&gt;
         &lt;details class="stat likes liked tog"&gt;&lt;summary&gt;&lt;span class="ic ic-fb-like"&gt;&amp;#128077;&lt;/span&gt;&lt;span class="fb-word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; &lt;span class="off"&gt;9&lt;/span&gt;&lt;span class="on"&gt;8&lt;/span&gt;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
@@ -614,6 +616,7 @@
       <div class="text">
         <p>Rink at 7. Bring skates, not excuses.</p>
       </div>
+      <p class="photos one video"><span class="photo"><img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"></span></p>
       <p class="counts"><span class="reacts"><span>&#128077;</span></span><span class="fb-total"> 9<span class="fb-word"> Likes</span></span><span class="hide">, </span><span>1 comment</span></p>
       <div class="stats">
         <details class="stat likes liked tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="fb-word"> Like</span><span class="count"> <span class="off">9</span><span class="on">8</span></span></summary></details>
@@ -707,6 +710,7 @@
   &lt;div class="text"&gt;
     &lt;p&gt;Rink at 7. Bring skates, not excuses.&lt;/p&gt;
   &lt;/div&gt;
+  &lt;p class="photos one video"&gt;&lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"&gt;&lt;/span&gt;&lt;/p&gt;
   &lt;p class="counts"&gt;&lt;span class="reacts"&gt;&lt;span&gt;&amp;#128077;&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-total"&gt; 9&lt;span class="fb-word"&gt; Likes&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;1 comment&lt;/span&gt;&lt;/p&gt;
   &lt;div class="stats"&gt;
     &lt;details class="stat likes liked tog"&gt;&lt;summary&gt;&lt;span class="ic ic-fb-like"&gt;&amp;#128077;&lt;/span&gt;&lt;span class="fb-word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; &lt;span class="off"&gt;9&lt;/span&gt;&lt;span class="on"&gt;8&lt;/span&gt;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
@@ -958,6 +962,43 @@
 &lt;/div&gt;</code></pre>
 
 <p>The cards are square, and each is about three quarters of the post wide, so the next one peeks in from the side. Readers scroll sideways to see the rest. Add as many cards as you like, and leave out the <code>fb-card-title</code> on any card that doesn't need words. As with the tiles, add <code>class="landscape"</code> to a picture that's wider than it is tall.</p>
+
+</details>
+
+<details>
+<summary>Options: a video</summary>
+
+<p>A video can be a still with a play button, which is quick, or the real video. For the still, use a <code>photos one video</code> line in place of the <code>photo</code> line, with a picture from the video in a <code>photo</code> span. The play button goes over it. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is. Shane's rink reminder on the feed has one:</p>
+
+<div class="mob fb post">
+  <p class="photos one video"><span class="photo"><img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"></span></p>
+</div>
+
+<pre><code>&lt;p class="photos one video"&gt;&lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<p>For a video filmed upright, add <code>portrait</code>. The feed shows it in a tall box and cuts off the top and bottom, the way Facebook does:</p>
+
+<div class="mob fb post">
+  <p class="photos one video portrait"><span class="photo"><span class="img-desc">[Video: Rose dancing between takes, filmed upright]</span></span></p>
+</div>
+
+<pre><code>&lt;p class="photos one video portrait"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Video: Rose dancing between takes, filmed upright]&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<p>For a video that really plays, put the video's embed code from a site like Vimeo or YouTube in the same line, in place of the <code>photo</code> span. Keep the <strong>whole</strong> <code>src</code> link, plus <code>frameborder</code> and a <code>title</code> that names the video for screen readers. You can leave out the width and height, because the box sets the size. Videos don't get alt text on AO3, so add a video description straight after it (see <a href="core.html#s2-2-5">Video Descriptions</a>):</p>
+
+<div class="mob fb post">
+  <p class="photos one video"><iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"></iframe></p>
+  <p class="video-desc">[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]</p>
+</div>
+
+<pre><code>&lt;p class="photos one video"&gt;&lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;&lt;/p&gt;
+&lt;p class="video-desc"&gt;[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]&lt;/p&gt;</code></pre>
+
+<p>A video file you host yourself can go in a <code>video</code> tag with <code>controls</code>, in place of the embed code. AO3 only allows embeds from certain sites, so check AO3's FAQ for the current list.</p>
+
+<pre><code>&lt;p class="photos one video"&gt;&lt;video src="https://example.com/rink.mp4" controls&gt;&lt;/video&gt;&lt;/p&gt;</code></pre>
+
+<p>A real video plays in a wide box, or a tall one with <code>portrait</code>, with black behind it.</p>
 
 </details>
 
