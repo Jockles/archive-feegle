@@ -602,19 +602,25 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Facebook: a feed",
-    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }],
+    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }],
     chat: { type: "fbfeed", pov: "Ilya Rozanov" },
-    msgs: [["Rose Landry", "Night shoots all week. Someone please send snacks to set", { time: "2h", aud: "\ud83c\udf10",
+    msgs: [["Yuna Hollander", "Best seats in the house for Shane's game tonight \u2764\ufe0f", { time: "1h", aud: "\ud83c\udf10",
+      photos: [{ url: "https://images.squidge.org/images/2026/12/03/centrebell.jpg", alt: "The inside of the Bell Centre from high in the stands, the ice lit up and every seat full" }], fbReacts: "\u2764\ufe0f\ud83d\udc4d\ud83d\ude2e", fbN: "87", fbC: "12", fbS: "3", liked: true }],
+      ["Rose Landry", "Night shoots all week. Someone please send snacks to set", { time: "2h", aud: "\ud83c\udf10",
       photos: [{ desc: "A film set at night, lit by one big lamp" }], fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "24", fbC: "3", fbS: "2" }],
-      ["Shane Hollander", "Rink at 7. Bring skates, not excuses.", { time: "3h", aud: "\ud83c\udf10", fbReacts: "\ud83d\udc4d", fbN: "9", fbC: "1", liked: true }]]
+      ["Shane Hollander", "Rink at 7. Bring skates, not excuses.", { time: "3h", aud: "\ud83c\udf10", fbReacts: "\ud83d\udc4d", fbN: "9", fbC: "1", liked: true }],
+      ["Ilya Rozanov", "Someone has eaten the good mustard. I know who. He knows I know", { time: "5h", aud: "\ud83d\udc65", fbReacts: "\ud83d\ude06\ud83d\ude2e\ud83d\ude21", fbN: "41", fbC: "7" }]]
   },
   {
     label: "Classic Facebook: a feed",
-    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }],
+    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }],
     chat: { type: "fbfeed", pov: "Ilya Rozanov", fbLook: "fbc13" },
-    msgs: [["Rose Landry", "Night shoots all week. Someone please send snacks to set", { time: "2h", aud: "\ud83c\udf10",
+    msgs: [["Yuna Hollander", "Best seats in the house for Shane's game tonight \u2764\ufe0f", { time: "1h", aud: "\ud83c\udf10",
+      photos: [{ url: "https://images.squidge.org/images/2026/12/03/centrebell.jpg", alt: "The inside of the Bell Centre from high in the stands, the ice lit up and every seat full" }], fbReacts: "\u2764\ufe0f\ud83d\udc4d\ud83d\ude2e", fbN: "87", fbC: "12", fbS: "3", liked: true }],
+      ["Rose Landry", "Night shoots all week. Someone please send snacks to set", { time: "2h", aud: "\ud83c\udf10",
       photos: [{ desc: "A film set at night, lit by one big lamp" }], fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "24", fbC: "3", fbS: "2" }],
-      ["Shane Hollander", "Rink at 7. Bring skates, not excuses.", { time: "3h", aud: "\ud83c\udf10", fbReacts: "\ud83d\udc4d", fbN: "9", fbC: "1", liked: true }]]
+      ["Shane Hollander", "Rink at 7. Bring skates, not excuses.", { time: "3h", aud: "\ud83c\udf10", fbReacts: "\ud83d\udc4d", fbN: "9", fbC: "1", liked: true }],
+      ["Ilya Rozanov", "Someone has eaten the good mustard. I know who. He knows I know", { time: "5h", aud: "\ud83d\udc65", fbReacts: "\ud83d\ude06\ud83d\ude2e\ud83d\ude21", fbN: "41", fbC: "7" }]]
   },
   {
     label: "Classic Facebook: a post",
