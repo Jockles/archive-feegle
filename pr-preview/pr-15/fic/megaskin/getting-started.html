@@ -63,24 +63,31 @@
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s1-1">1.1 Setting Up Your Work</a></li>
-  <li><a href="#credits">1.2 Credits and Sources</a>
+  <li><a href="#s1-1">1.1 What You Need</a></li>
+  <li><a href="#s1-2">1.2 Make Your Skin</a></li>
+  <li><a href="#s1-3">1.3 Your First Chat</a></li>
+  <li><a href="#s1-4">1.4 Put It in Your Fic</a></li>
+  <li><a href="#s1-5">1.5 Check It</a></li>
+  <li><a href="#s1-6">1.6 If It Looks Wrong</a></li>
+  <li><a href="#s1-7">1.7 Where Next</a></li>
+  <li><a href="#s1-8">1.8 Setting Up Your Work</a></li>
+  <li><a href="#credits">1.9 Credits and Sources</a>
     <ul>
-      <li><a href="#s1-2-1">1.2.1 Hover and Tap Translations</a></li>
-      <li><a href="#s1-2-2">1.2.2 iMessage</a></li>
-      <li><a href="#s1-2-3">1.2.3 WhatsApp</a></li>
-      <li><a href="#s1-2-4">1.2.4 Grindr</a></li>
-      <li><a href="#s1-2-5">1.2.5 Twitter/X</a></li>
-      <li><a href="#s1-2-6">1.2.6 Classic Twitter</a></li>
-      <li><a href="#s1-2-7">1.2.7 Instagram</a></li>
-      <li><a href="#s1-2-8">1.2.8 Classic Instagram</a></li>
-      <li><a href="#s1-2-9">1.2.9 Tumblr</a></li>
-      <li><a href="#s1-2-10">1.2.10 Old Style Tumblr Posts</a></li>
-      <li><a href="#s1-2-11">1.2.11 Email</a></li>
-      <li><a href="#s1-2-12">1.2.12 Discord</a></li>
-      <li><a href="#s1-2-13">1.2.13 Facebook</a></li>
-      <li><a href="#s1-2-14">1.2.14 Classic Facebook</a></li>
-      <li><a href="#s1-2-15">1.2.15 Reddit</a></li>
+      <li><a href="#s1-9-1">1.9.1 Hover and Tap Translations</a></li>
+      <li><a href="#s1-9-2">1.9.2 iMessage</a></li>
+      <li><a href="#s1-9-3">1.9.3 WhatsApp</a></li>
+      <li><a href="#s1-9-4">1.9.4 Grindr</a></li>
+      <li><a href="#s1-9-5">1.9.5 Twitter/X</a></li>
+      <li><a href="#s1-9-6">1.9.6 Classic Twitter</a></li>
+      <li><a href="#s1-9-7">1.9.7 Instagram</a></li>
+      <li><a href="#s1-9-8">1.9.8 Classic Instagram</a></li>
+      <li><a href="#s1-9-9">1.9.9 Tumblr</a></li>
+      <li><a href="#s1-9-10">1.9.10 Old Style Tumblr Posts</a></li>
+      <li><a href="#s1-9-11">1.9.11 Email</a></li>
+      <li><a href="#s1-9-12">1.9.12 Discord</a></li>
+      <li><a href="#s1-9-13">1.9.13 Facebook</a></li>
+      <li><a href="#s1-9-14">1.9.14 Classic Facebook</a></li>
+      <li><a href="#s1-9-15">1.9.15 Reddit</a></li>
     </ul>
   </li>
 </ul>
@@ -109,6 +116,378 @@
 <p><strong>About the pictures.</strong> The pictures in the examples are a mix of stock photos and photos from my own collection, which are hosted on my tumblr. All of the cat pictures are of my own cat. Holster's Twitter/X picture is from the <a href="https://omgcheckplease.fandom.com/wiki/Adam_Birkholtz">Check Please! Wiki</a>. If a stock photo is broken, it's probably been taken down from wherever it was hosted.</p>
 
 <p><strong>Why this exists.</strong> I made this after several work skin newbies asked me how to combine multiple work skins in a complex fic with lots of different social media formats, since AO3 only lets a work use one skin at a time. I wanted something I could simply hand to them, so that it all just works: one skin that covers every format, with one tutorial to go with it.</p>
+
+<h2>Start Here</h2>
+
+<p>Never used a work skin before? These steps get your first chat into your fic in about five minutes, and you can come back for everything else later.</p>
+
+<h3 id="s1-1">1.1 What You Need</h3>
+
+<p>An AO3 work (a draft is fine), and about five minutes. You'll paste things in two places: your work skin, and the <em>HTML</em> tab of your chapter (not <em>Rich Text</em>).</p>
+
+<h3 id="s1-2">1.2 Make Your Skin</h3>
+
+<p>On AO3, go to your dashboard, then <em>Skins</em>, then <em>My Work Skins</em>, and create a new work skin. Give it a title, then paste the CSS into the CSS box and submit it. There are two ways to get the CSS:</p>
+
+<ul>
+  <li><strong>The easiest:</strong> the <a href="skin-builder.html">Skin Builder</a>. Tick the apps you want, and copy what it gives you.</li>
+  <li><strong>Everything:</strong> copy the whole megaskin from <a href="full-megaskin.html">The Full Megaskin</a>, the chapter near the end.</li>
+</ul>
+
+<h3 id="s1-3">1.3 Your First Chat</h3>
+
+<p>Here's a short iMessage chat. Copy the HTML under it:</p>
+
+<div class="mob imsg">
+  <p class="mob-header">Ilya<span class="hide"> - </span><span>iMessage</span></p>
+  <div class="mob-body">
+    <p class="msg in"><span class="hide"><em>Ilya:</em> </span>are you awake</p>
+    <p class="msg out"><span class="hide"><em>Shane:</em> </span>no. go to sleep</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob imsg"&gt;
+  &lt;p class="mob-header"&gt;Ilya&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;are you awake&lt;/p&gt;
+    &lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;no. go to sleep&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>There are only a few parts to it:</p>
+
+<ul>
+  <li><code>mob imsg</code> is the box. <code>mob</code> makes it phone-sized, and <code>imsg</code> makes it look like iMessage.</li>
+  <li><code>mob-header</code> is the name at the top. The <code>&lt;span&gt;</code> after it is the small grey line under the name.</li>
+  <li>Inside <code>mob-body</code>, each message is a <code>msg</code> line: <code>in</code> for one they sent (grey, on the left) and <code>out</code> for one you sent (blue, on the right).</li>
+  <li>The <code>hide</code> span at the start of each message is the speaker's name. It only shows for readers with the workskin off, so they can still tell who's talking.</li>
+</ul>
+
+<p>Change the names and the words to your own, and add more <code>msg</code> lines for more messages. That's a whole chat.</p>
+
+<p>Want a different app for your first one? Each of these is just as short:</p>
+
+<details>
+<summary>Your first WhatsApp</summary>
+
+<div class="mob wa">
+  <p class="mob-header">
+    <span class="avatar colour2">L</span>
+    <span class="chat-name">Lily</span><span class="hide"> - </span>
+    <span>online</span>
+  </p>
+  <div class="mob-body">
+    <div class="msg in tail">
+      <p><span class="hide"><em>Lily:</em> </span>are you still up?</p>
+      <p class="time">23:41</p>
+    </div>
+    <div class="msg out tail">
+      <p><span class="hide"><em>Shane:</em> </span>unfortunately</p>
+      <p class="time">23:42</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob wa"&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="avatar colour2"&gt;L&lt;/span&gt;
+    &lt;span class="chat-name"&gt;Lily&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span&gt;online&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="msg in tail"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt; &lt;/span&gt;are you still up?&lt;/p&gt;
+      &lt;p class="time"&gt;23:41&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg out tail"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;unfortunately&lt;/p&gt;
+      &lt;p class="time"&gt;23:42&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Change the their name, their message, your name and your message to your own. It needs the WhatsApp module in your skin, and the <a href="whatsapp.html">WhatsApp</a> chapter has everything else it can do.</p>
+
+</details>
+
+<details>
+<summary>Your first Grindr</summary>
+
+<div class="mob gr">
+  <p class="mob-header">
+    <span class="avatar colour6">L</span>
+    <span class="chat-name online">Luca</span><span class="hide"> - </span>
+    <span>282 feet away</span>
+  </p>
+  <div class="mob-body">
+    <div class="msg out tail">
+      <p><span class="hide"><em>Me:</em> </span>I can see the back of your head</p>
+    </div>
+    <div class="msg in tail">
+      <p><span class="hide"><em>Luca:</em> </span>lol are you watching me right now</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob gr"&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="avatar colour6"&gt;L&lt;/span&gt;
+    &lt;span class="chat-name online"&gt;Luca&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span&gt;282 feet away&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="msg out tail"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Me:&lt;/em&gt; &lt;/span&gt;I can see the back of your head&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg in tail"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Luca:&lt;/em&gt; &lt;/span&gt;lol are you watching me right now&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Change the their name, their message, your name and your message to your own. It needs the Grindr module in your skin, and the <a href="grindr.html">Grindr</a> chapter has everything else it can do.</p>
+
+</details>
+
+<details>
+<summary>Your first Twitter/X</summary>
+
+<div class="mob tw post">
+  <p class="top">
+    <span class="avatar colour8">IR</span><span class="hide"> </span>
+    <span class="who">Ilya Rozanov</span>
+    <span class="tw-handle">@irozanov</span>
+    <span class="time">· 7m</span>
+  </p>
+  <p class="text">I am learning Welsh now. Do not ask why.</p>
+</div>
+
+<pre><code>&lt;div class="mob tw post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="who"&gt;Ilya Rozanov&lt;/span&gt;
+    &lt;span class="tw-handle"&gt;@irozanov&lt;/span&gt;
+    &lt;span class="time"&gt;· 7m&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="text"&gt;I am learning Welsh now. Do not ask why.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Change the name, handle (no @) and the tweet to your own. It needs the Twitter/X module in your skin, and the <a href="twitter-x.html">Twitter/X</a> chapter has everything else it can do.</p>
+
+<p><strong>Classic Twitter:</strong> For a tweet from 2012-15 or 2016-19, swap <code>tw</code> for <code>twc12</code> or <code>twc16</code>, and add the Classic Twitter module to your skin.</p>
+
+</details>
+
+<details>
+<summary>Your first Instagram</summary>
+
+<div class="mob ig post">
+  <p class="top">
+    <span class="avatar colour3">R</span>
+    <span class="who">RoseLandry</span>
+  </p>
+  <p class="photo"><span class="img-desc">[A photo of a very large lasagne]</span></p>
+  <p class="caption"><b>RoseLandry</b> made enough for the whole committee. nobody came.</p>
+</div>
+
+<pre><code>&lt;div class="mob ig post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar colour3"&gt;R&lt;/span&gt;
+    &lt;span class="who"&gt;RoseLandry&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="photo"&gt;&lt;span class="img-desc"&gt;[A photo of a very large lasagne]&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="caption"&gt;&lt;b&gt;RoseLandry&lt;/b&gt; made enough for the whole committee. nobody came.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Change the account name, what's in the photo and the caption to your own. It needs the Instagram module in your skin, and the <a href="instagram.html">Instagram</a> chapter has everything else it can do.</p>
+
+<p><strong>Classic Instagram:</strong> For a post from 2012-16 or 2016-20, add <code>igc12</code> or <code>igc16</code> next to <code>ig</code>, and add the Classic Instagram module to your skin.</p>
+
+</details>
+
+<details>
+<summary>Your first Tumblr</summary>
+
+<div class="mob tb post">
+  <p class="top">
+    <span class="avatar colour2">R</span>
+    <span class="who">
+      <b>rinkrat</b>
+      <span class="detail">2h ago</span>
+    </span>
+  </p>
+  <div class="text">
+    <p>the cat is right and you should all listen to the cat</p>
+  </div>
+  <p class="tb-tags">#cats</p>
+</div>
+
+<pre><code>&lt;div class="mob tb post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar colour2"&gt;R&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;b&gt;rinkrat&lt;/b&gt;
+      &lt;span class="detail"&gt;2h ago&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p&gt;the cat is right and you should all listen to the cat&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="tb-tags"&gt;#cats&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Change the blog name, the post and tags to your own. It needs the Tumblr module in your skin, and the <a href="tumblr.html">Tumblr</a> chapter has everything else it can do.</p>
+
+<p><strong>Old Style Tumblr Posts:</strong> For a post from before 2018, add <code>old</code> next to <code>tb</code>, and add the Old Style Tumblr Posts module to your skin.</p>
+
+</details>
+
+<details>
+<summary>Your first Email</summary>
+
+<div class="mob mail">
+  <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Charity gala - forms to sign</p>
+  <p class="mail-field"><b>From:</b> Yuna Hollander</p>
+  <p class="mail-field"><b>Subject:</b> Charity gala - forms to sign</p>
+  <div class="mail-body">
+    <p>Please sign the forms before Friday.</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob mail"&gt;
+  &lt;p class="mail-header"&gt;&lt;span&gt;_ X&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;Charity gala - forms to sign&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;From:&lt;/b&gt; Yuna Hollander&lt;/p&gt;
+  &lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Charity gala - forms to sign&lt;/p&gt;
+  &lt;div class="mail-body"&gt;
+    &lt;p&gt;Please sign the forms before Friday.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Change the who it's from, subject and the email to your own. It needs the Email module in your skin, and the <a href="email.html">Email</a> chapter has everything else it can do.</p>
+
+<p><strong>Gmail, Hotmail, Yahoo Mail and Outlook:</strong> For Gmail, or Hotmail, Yahoo Mail and Outlook through the years, see the Email chapter: each one is a class added next to <code>mail</code>, like <code>hm97</code>, with its own module.</p>
+
+</details>
+
+<details>
+<summary>Your first Discord</summary>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">H</p>
+      <p class="who colour4">haydenpike<span class="hide"> (</span><span class="time">10/05/2026</span><span class="hide">):</span></p>
+      <p class="msg in">ok who's driving up to the cottage on saturday</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob dc"&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;H&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;10/05/2026&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;ok who's driving up to the cottage on saturday&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Change the their username and their message to your own. It needs the Discord module in your skin, and the <a href="discord.html">Discord</a> chapter has everything else it can do.</p>
+
+</details>
+
+<details>
+<summary>Your first Facebook</summary>
+
+<div class="mob fb post">
+  <p class="top">
+    <span class="avatar colour3">RL</span>
+    <span class="who">Rose Landry</span><span class="hide"> - </span>
+    <span class="detail">2h &#183; &#127760;</span>
+  </p>
+  <div class="text">
+    <p>Night shoots all week. Someone please send snacks to set</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob fb post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar colour3"&gt;RL&lt;/span&gt;
+    &lt;span class="who"&gt;Rose Landry&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span class="detail"&gt;2h &amp;#183; &amp;#127760;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p&gt;Night shoots all week. Someone please send snacks to set&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Change the name and the post to your own. It needs the Facebook module in your skin, and the <a href="facebook.html">Facebook</a> chapter has everything else it can do.</p>
+
+<p><strong>Classic Facebook:</strong> For a post from 2013-16 or 2017-19, add <code>fbc13</code> or <code>fbc17</code> next to <code>fb</code>, and add the Classic Facebook module to your skin.</p>
+
+</details>
+
+<details>
+<summary>Your first Reddit</summary>
+
+<div class="mob rd post">
+  <div class="post">
+    <p class="top">
+      <span class="avatar colour4">H</span>
+      <span class="who"><b>r/hockey</b><span class="detail">u/habs_til_i_die &#183; 4h</span></span>
+    </p>
+    <p class="rd-title">Hollander and Rozanov were seen getting coffee together</p>
+    <div class="text">
+      <p>Since when are they friends??</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob rd post"&gt;
+  &lt;div class="post"&gt;
+    &lt;p class="top"&gt;
+      &lt;span class="avatar colour4"&gt;H&lt;/span&gt;
+      &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="detail"&gt;u/habs_til_i_die &amp;#183; 4h&lt;/span&gt;&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;p class="rd-title"&gt;Hollander and Rozanov were seen getting coffee together&lt;/p&gt;
+    &lt;div class="text"&gt;
+      &lt;p&gt;Since when are they friends??&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Change the subreddit (no r/), username (no u/), title and the post to your own. It needs the Reddit module in your skin, and the <a href="reddit.html">Reddit</a> chapter has everything else it can do.</p>
+
+</details>
+
+<h3 id="s1-4">1.4 Put It in Your Fic</h3>
+
+<p>Open your chapter, switch to the <em>HTML</em> tab, and paste the chat where you want it in the story. Then, on the same page, pick your new skin under <em>Select Work Skin</em>, and press <em>Preview</em>.</p>
+
+<h3 id="s1-5">1.5 Check It</h3>
+
+<p>Look at the preview on your phone as well as a computer. Then try it with <em>Hide Creator's Style</em> on, at the top of the work: that's what readers who turn the skin off see, and the chat should still read clearly as plain text, with everyone's names.</p>
+
+<h3 id="s1-6">1.6 If It Looks Wrong</h3>
+
+<p>It's nearly always one of these:</p>
+
+<ul>
+  <li><strong>It's plain text with no bubbles:</strong> the skin isn't picked under <em>Select Work Skin</em>, or that app's module isn't in your skin.</li>
+  <li><strong>Some of it looks broken or jumbled:</strong> the chat was pasted or edited in <em>Rich Text</em>, which can strip the classes. Paste it again in the <em>HTML</em> tab.</li>
+  <li><strong>Everything after the chat looks odd:</strong> a closing <code>&lt;/div&gt;</code> went missing in the copy. Copy the whole example again.</li>
+</ul>
+
+<h3 id="s1-7">1.7 Where Next</h3>
+
+<ul>
+  <li><strong>A group chat, dark mode or a wider chat:</strong> the app's own chapter, and <a href="core.html">The Core, Themes, and Extras</a>.</li>
+  <li><strong>The same characters in every chat:</strong> <a href="core.html#profiles">Character Appearances and Profiles</a>, and the <a href="profile-maker.html">Profile Maker</a>.</li>
+  <li><strong>Building chats without writing the HTML:</strong> the <a href="fic-builder.html">Fic Builder</a>.</li>
+  <li><strong>Translations in your story:</strong> <a href="core.html#translations">Hover and Tap Translations</a>.</li>
+</ul>
+
+<p>The rest of this chapter is the longer version, with the contents and credits.</p>
 
 <h2>Contents</h2>
 
@@ -153,7 +532,7 @@
 
 <h2>Getting Started</h2>
 
-<h3 id="s1-1">1.1 Setting Up Your Work</h3>
+<h3 id="s1-8">1.8 Setting Up Your Work</h3>
 
 <p>First you will have to create the workskin for yourself in your own workskin lists. I have a megaskin for myself that has every module, and if you pick only a few modules I'd recommend reminding yourself which ones you've added in the description.</p>
 
@@ -183,25 +562,25 @@
 
 </details>
 
-<h3 id="credits"><span id="s1-2"></span>1.2 Credits and Sources</h3>
+<h3 id="credits"><span id="s1-9"></span>1.9 Credits and Sources</h3>
 
 <p>The megaskin stands on the shoulders of the work skins and tutorials below, which I used as references and adapted in many places. Please visit them, leave kudos and thank their creators - I truly couldn't have done it without their guidance and much greater css fuckery skills than mine. Under each one, <strong>Added by me</strong> is the part I built myself.</p>
 
 <p><strong>Added by me, across every app:</strong> character profiles and the ten shared colours, light and dark themes, and phone or full width.</p>
 
-<h4 id="s1-2-1">1.2.1 Hover and Tap Translations</h4>
+<h4 id="s1-9-1">1.9.1 Hover and Tap Translations</h4>
 
 <p><strong>Based on:</strong> <a href="https://archiveofourown.org/works/10957056"><em>How To Change Text on AO3 When the Cursor is Hovering Over It (Or Clicked on Mobile)</em></a> by La_Temperanza - the hover and tap swap, the brackets when Creator's Style is off, and the link trick that makes tapping work on phones.</p>
 
 <p><strong>Added by me:</strong> every translation is written in the HTML, so there's no new CSS for each one, plus hidden easter eggs.</p>
 
-<h4 id="s1-2-2">1.2.2 iMessage</h4>
+<h4 id="s1-9-2">1.9.2 iMessage</h4>
 
 <p><strong>Based on:</strong> <a href="https://archiveofourown.org/works/6434845"><em>How to Make iOS Text Messages on AO3</em></a> by CodenameCarrot and La_Temperanza - picture messages, typing dots, and hidden text for readers with the style off.</p>
 
 <p><strong>Added by me:</strong> tapback reactions, delivered and read, date and time lines, group chats, green text messages and the message bar.</p>
 
-<h4 id="s1-2-3">1.2.3 WhatsApp</h4>
+<h4 id="s1-9-3">1.9.3 WhatsApp</h4>
 
 <p><strong>Based on:</strong></p>
 
@@ -213,21 +592,21 @@
 
 <p><strong>Added by me:</strong> read ticks, replies and quotes, large emoji, shared links, photo galleries, phone numbers and nicknames, and system notices.</p>
 
-<h4 id="s1-2-4">1.2.4 Grindr</h4>
+<h4 id="s1-9-4">1.9.4 Grindr</h4>
 
 <p><strong>Added by me:</strong> the whole module, built from screenshots of the Grindr app: the chat, profiles and the grid of people nearby.</p>
 
-<h4 id="s1-2-5">1.2.5 Twitter/X</h4>
+<h4 id="s1-9-5">1.9.5 Twitter/X</h4>
 
 <p><strong>Based on:</strong> <a href="https://archiveofourown.org/works/47803507"><em>Twitter Work Skin Template</em></a> by worlds_end_valentine - the timestamp line, liked and reposted counts, labels, the sensitive content warning, polls, pictures and videos, scrollable threads, and DM reactions, group DMs, voice messages and the DM window.</p>
 
 <p><strong>Added by me:</strong> quote tweets and Community Notes.</p>
 
-<h4 id="s1-2-6">1.2.6 Classic Twitter</h4>
+<h4 id="s1-9-6">1.9.6 Classic Twitter</h4>
 
 <p><strong>Added by me:</strong> the whole module, built from screenshots of Twitter between 2012 and 2019.</p>
 
-<h4 id="s1-2-7">1.2.7 Instagram</h4>
+<h4 id="s1-9-7">1.9.7 Instagram</h4>
 
 <p><strong>Based on:</strong></p>
 
@@ -239,11 +618,11 @@
 
 <p><strong>Added by me:</strong> Instagram DMs, with shared posts and reels, seen status and group DMs.</p>
 
-<h4 id="s1-2-8">1.2.8 Classic Instagram</h4>
+<h4 id="s1-9-8">1.9.8 Classic Instagram</h4>
 
 <p><strong>Added by me:</strong> the whole module, built from screenshots of Instagram between 2012 and 2020.</p>
 
-<h4 id="s1-2-9">1.2.9 Tumblr</h4>
+<h4 id="s1-9-9">1.9.9 Tumblr</h4>
 
 <p><strong>Based on:</strong></p>
 
@@ -254,11 +633,11 @@
 
 <p><strong>Added by me:</strong> the green reblog badge, verified ticks and the Follow button, the notes and buttons along the bottom, and the feed background.</p>
 
-<h4 id="s1-2-10">1.2.10 Old Style Tumblr Posts</h4>
+<h4 id="s1-9-10">1.9.10 Old Style Tumblr Posts</h4>
 
 <p><strong>Added by me:</strong> the whole module, built from screenshots of Tumblr before 2018, with the old reblog chains.</p>
 
-<h4 id="s1-2-11">1.2.11 Email</h4>
+<h4 id="s1-9-11">1.9.11 Email</h4>
 
 <p><strong>Based on:</strong></p>
 
@@ -269,7 +648,7 @@
 
 <p><strong>Added by me:</strong> the email signature, and the Hotmail, Yahoo Mail and Outlook looks through the years.</p>
 
-<h4 id="s1-2-12">1.2.12 Discord</h4>
+<h4 id="s1-9-12">1.9.12 Discord</h4>
 
 <p><strong>Based on:</strong></p>
 
@@ -280,15 +659,15 @@
 
 <p><strong>Added by me:</strong> spoiler images, and the Discord DM window.</p>
 
-<h4 id="s1-2-13">1.2.13 Facebook</h4>
+<h4 id="s1-9-13">1.9.13 Facebook</h4>
 
 <p><strong>Added by me:</strong> the whole module, built from screenshots of the Facebook app: posts, comments, the feed and Messenger.</p>
 
-<h4 id="s1-2-14">1.2.14 Classic Facebook</h4>
+<h4 id="s1-9-14">1.9.14 Classic Facebook</h4>
 
 <p><strong>Added by me:</strong> the whole module, built from screenshots of Facebook between 2013 and 2019.</p>
 
-<h4 id="s1-2-15">1.2.15 Reddit</h4>
+<h4 id="s1-9-15">1.9.15 Reddit</h4>
 
 <p><strong>Based on:</strong></p>
 
