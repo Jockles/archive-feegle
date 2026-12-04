@@ -1447,8 +1447,9 @@
   function fbCommentHTML(cm) {
     var c = char(cm.from); if (!c) return [];
     var L = ['<div class="fb-comment">', "  " + circle("avatar", c, null),
-      '  <p class="main"><span class="who">' + fbName(c) + (cm.author ? '<span class="fb-badge">Author</span>' : "") + "</span>" + fbText(t(cm.text)).replace(/\s*\n\s*/g, "<br>") + "</p>",
-      '  <p class="bottom">' + (t(cm.time) ? "<span>" + esc(t(cm.time)) + "</span>" : "") + "<span>Like</span><span>Reply</span>" + (t(cm.reacts) ? '<span class="reacts">' + symbols(esc(t(cm.reacts))) + "</span>" : "") + "</p>"];
+      '  <p class="main"><span class="who">' + fbName(c) + (cm.author ? '<span class="fb-badge">Author</span>' : "") + "</span>" + fbText(t(cm.text)).replace(/\s*\n\s*/g, "<br>") +
+        (t(cm.reacts) ? '<span class="reacts">' + symbols(esc(t(cm.reacts))) + "</span>" : "") + "</p>", // the reactions sit at the end of the words
+      '  <p class="bottom">' + (t(cm.time) ? "<span>" + esc(t(cm.time)) + "</span>" : "") + "<span>Like</span><span>Reply</span></p>"];
     (cm.replies || []).forEach(function (r) { fbCommentHTML(r).forEach(function (l) { L.push("  " + l); }); });
     L.push("</div>");
     if (t(cm.more)) L.push('<p class="fb-more">' + esc(t(cm.more)) + "</p>");
@@ -1521,18 +1522,22 @@
   // 2013-16: its own tabs, and Status, Photo and Check In under "What's on your mind?"
   var FB13_TABS = [["fb-feed", 128240, "News Feed"], ["fb-requests", 128101, "Requests"], ["fb-messages", 128172, "Messages"], ["fb-globe", 127760, "Notifications"], ["ig-lines", 8801, "More"]];
   var FB13_ACTS = [["fb-status", 9998, "Status"], ["camera", 128247, "Photo"], ["fb-checkin", 128205, "Check In"]];
+  // 2017-19: News Feed, Watch, Marketplace, Notifications and Menu
+  var FB17_TABS = [["fb-feed", 128240, "News Feed"], ["fb-video", 9654, "Watch"], ["fb-shop", 127978, "Marketplace"], ["tw-bell", 128276, "Notifications"], ["ig-lines", 8801, "Menu"]];
+  function fbTabs(b) { return b.fbLook === "fbc13" ? FB13_TABS : b.fbLook === "fbc17" ? FB17_TABS : FB_TABS; }
   var FB_TABS = [["home", 8962, "Home"], ["ig-follow", 128101, "Friends"], ["video", 127909, "Video"], ["tw-bell", 128276, "Notifications"], ["me", 128100, "Profile"]];
   function fbHTML(b) {
     var posts = b.msgs.map(function (m) { return fbPostHTML(b, m).join("\n"); }).filter(Boolean);
     if (b.type !== "fbfeed") return posts.join("\n\n");
-    var me = char(b.pov) || S.cast[0], fb13 = b.fbLook === "fbc13";
+    var me = char(b.pov) || S.cast[0], fb13 = b.fbLook === "fbc13", fb17 = b.fbLook === "fbc17";
     var L = ['<div class="mob fb-feed app' + fbLookCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '<div class="app-screen">',
       fb13 ? '<p class="header"><span class="ic ic-search">&#128269;</span><span class="logo">News Feed</span><span class="ic ic-fb-friend-list">&#128101;</span></p>' :
+      fb17 ? '<p class="header"><span class="ic ic-send">&#9992;</span><span class="logo"><span class="ic ic-search">&#128269;</span>Search</span><span class="ic ic-fb-messenger">&#128172;</span></p>' :
         '<p class="header"><span class="ic ic-ig-lines">&#8801;</span><span class="logo">facebook</span><span class="ic ic-add">+</span><span class="ic ic-search">&#128269;</span><span class="ic ic-x-chat-outline">&#128172;</span></p>',
       '<p class="fb-composer">' + (me ? circle("avatar", me, null) : "") + '<span class="msgbar">What\'s on your mind?</span><span class="ic ic-image">&#128444;</span>' +
         (fb13 ? FB13_ACTS.map(function (x) { return '<span class="fb-act"><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("") : "") + "</p>"];
     L = L.concat(posts, ["</div>"]);
-    L.push('<p class="nav">' + (fb13 ? FB13_TABS : FB_TABS).map(function (x, k) { return "<span" + (k === (+b.fbTab || 0) ? ' class="on"' : "") + '><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("") + "</p>");
+    L.push('<p class="nav">' + fbTabs(b).map(function (x, k) { return "<span" + (k === (+b.fbTab || 0) ? ' class="on"' : "") + '><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("") + "</p>");
     return L.concat(["</div>"]).join("\n");
   }
 
@@ -3812,7 +3817,7 @@
         '<div class="fb-grid"><div>' + field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
         field(P + ".scroll", fbf ? "Long feeds" : "Long posts", { type: "select", options: [["", fbf ? "Scroll inside the phone" : "Scroll inside the box"], ["no-scroll", "Show it all"]] }) + "</div></div>");
       if (fbf) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it? (their picture goes by What's on your mind?)", { type: "select", options: castOptions() }) + "</div><div>" +
-        field(P + ".fbTab", "Tab you're on", { type: "select", options: (b.fbLook === "fbc13" ? FB13_TABS : FB_TABS).map(function (x, k) { return [String(k), x[2]]; }) }) + "</div></div>");
+        field(P + ".fbTab", "Tab you're on", { type: "select", options: fbTabs(b).map(function (x, k) { return [String(k), x[2]]; }) }) + "</div></div>");
     }
     else if (/^ig/.test(b.type)) {
       var feed = b.type === "igfeed", era = igEra(b);
@@ -5749,9 +5754,9 @@
     if (is(wk[wk.length - 1], "span.fb-badge")) { if (wk.pop().textContent !== "Author") no(); cm.author = true; }
     var nameBox = document.createElement("span"); wk.forEach(function (n) { nameBox.appendChild(n.cloneNode(true)); });
     cm.from = fbWho(ks[0], nameBox).id;
+    if (is(main[main.length - 1], "span.reacts")) cm.reacts = main.pop().textContent;
     cm.text = fbTextBack(main);
     var bt = inl(ks[2]);
-    if (is(bt[bt.length - 1], "span.reacts")) cm.reacts = bt.pop().textContent;
     if (bt.length === 3) cm.time = bt.shift().textContent;
     if (bt.length !== 2 || bt[0].textContent !== "Like" || bt[1].textContent !== "Reply") no();
     ks.slice(3).forEach(function (k) {
@@ -6588,6 +6593,23 @@
           hit = true;
         });
       });
+      // a comment's reactions were last in its bottom line: now they're at the end of its words
+      Array.prototype.slice.call(c.querySelectorAll("div.fb-comment > p.bottom > span.reacts")).forEach(function (r) {
+        var mn = r.parentNode.parentNode.querySelector(":scope > p.main"); if (!mn) return;
+        r.parentNode.removeChild(r); mn.appendChild(r); hit = true;
+      });
+      // a 2017-19 feed had today's top bar and tabs: now it has its own
+      if (c.matches(".fb-feed.fbc17")) {
+        var h7 = c.querySelector(":scope > .app-screen > p.header"), n7 = c.querySelector(":scope > p.nav");
+        if (h7 && h7.querySelector(".ic-ig-lines")) {
+          h7.innerHTML = '<span class="ic ic-send">&#9992;</span><span class="logo"><span class="ic ic-search">&#128269;</span>Search</span><span class="ic ic-fb-messenger">&#128172;</span>';
+          if (n7 && n7.querySelector(".ic-home")) {
+            var on7 = Array.prototype.findIndex.call(n7.children, function (x) { return x.classList.contains("on"); });
+            n7.innerHTML = FB17_TABS.map(function (x, k) { return "<span" + (k === on7 ? ' class="on"' : "") + '><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("");
+          }
+          hit = true;
+        }
+      }
       // a 2013-16 feed had today's top bar and tabs: now it has its own, and Status, Photo and Check In
       if (c.matches(".fb-feed.fbc13")) {
         var hd = c.querySelector(":scope > .app-screen > p.header"), cp = c.querySelector(":scope > .app-screen > p.fb-composer"), nv = c.querySelector(":scope > p.nav");
