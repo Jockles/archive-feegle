@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Megaskin, Chapter 21: Email CSS | jockles.com</title>
+  <!-- site meta -->
+  <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
+  <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
+  <meta name="theme-color" content="#6c392a">
+  <meta name="description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
+  <link rel="canonical" href="https://jockles.com/fic/megaskin/email-css.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="jockles.com">
+  <meta property="og:title" content="Megaskin, Chapter 21: Email CSS">
+  <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
+  <meta property="og:url" content="https://jockles.com/fic/megaskin/email-css.html">
+  <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /site meta -->
+  <link rel="stylesheet" href="../../style.css?v=c31c06ea">
+  <script src="../../theme.js?v=c50fd7c2"></script>
+  <link rel="stylesheet" href="megaskin.css?v=b92cf976" id="creator-style">
+</head>
+<body>
+<header>
+  <h1><a href="../../index.html">jockles.com</a></h1>
+  <p>All the Fannish things I do.</p>
+</header>
+<nav>
+  <ul>
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../index.html">Fic</a></li>
+    <li><a href="../../videos/index.html">Videos</a></li>
+    <li><a href="../../blog/index.html">Blog</a></li>
+    <li><a href="../../links.html">Links</a></li>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Tools</span>
+      <ul>
+        <li><a href="../../fic/megaskin/fic-builder.html">Megaskin Fic-Builder</a></li>
+        <li><a href="../../fic/megaskin/profile-maker.html">Megaskin Profile-Builder</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Megaskin Skin-Builder</a></li>
+      </ul>
+    </li>
+    <li><a href="../../about.html">About</a></li>
+  </ul>
+</nav>
+<main>
+      <!-- This page is made by tools/build-megaskin.py. Edit the chapter text in text/email-css.html instead. -->
+      <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
+      <p class="style-toggle"><button type="button" id="style-toggle">Hide Creator's Style</button></p>
+      <p class="chapter-nav"><a href="email.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="discord.html">Next Chapter &rarr;</a></p>
+
+      <div class="fic">
+        <h3 class="chapter-title">Chapter 21: Email CSS</h3>
+        <div id="workskin">
+<p>Thanks to DemigodOfAgni and La_Temperanza, whose <a href="https://archiveofourown.org/works/53302357"><em>How to insert Gmail emails in your fic</em></a> and <a href="https://archiveofourown.org/works/7953412"><em>How to Mimic Email Windows</em></a> this module is built on. Copied and adapted from them: the Gmail layout, headers and Reply buttons, and the generic email window's title bar, header lines, scrolling body, attachments and button bar.</p>
+
+<h3 id="contents">Chapter Contents</h3>
+
+<ul class="contents">
+  <li><a href="#s21-1">21.1 Getting the CSS</a></li>
+  <li><a href="#s21-2">21.2 How the Module is Laid Out</a></li>
+  <li><a href="#s21-3">21.3 Plain Emails</a>
+    <ul>
+      <li><a href="#s21-3-1">21.3.1 The Container</a></li>
+      <li><a href="#s21-3-2">21.3.2 The Email</a></li>
+    </ul>
+  </li>
+  <li><a href="#s21-4">21.4 Gmail Emails</a>
+    <ul>
+      <li><a href="#s21-4-1">21.4.1 The Container</a></li>
+      <li><a href="#s21-4-2">21.4.2 Emails</a></li>
+    </ul>
+  </li>
+  <li><a href="#s21-5">21.5 Hotmail Emails</a>
+    <ul>
+      <li><a href="#s21-5-1">21.5.1 Hotmail 1996-2000</a></li>
+      <li><a href="#s21-5-2">21.5.2 MSN Hotmail 2001-07</a></li>
+      <li><a href="#s21-5-3">21.5.3 Windows Live Hotmail 2007-12</a></li>
+      <li><a href="#s21-5-4">21.5.4 Hotmail Replies and Attachments</a></li>
+    </ul>
+  </li>
+  <li><a href="#s21-6">21.6 Yahoo Mail Emails</a>
+    <ul>
+      <li><a href="#s21-6-1">21.6.1 Yahoo Mail Apps</a></li>
+      <li><a href="#s21-6-2">21.6.2 Yahoo Mail 1997-2005</a></li>
+      <li><a href="#s21-6-3">21.6.3 Yahoo Mail 2005-13</a></li>
+      <li><a href="#s21-6-4">21.6.4 Yahoo App 2013-15</a></li>
+      <li><a href="#s21-6-5">21.6.5 Text Over the Photo</a></li>
+      <li><a href="#s21-6-6">21.6.6 Yahoo App 2015-19</a></li>
+      <li><a href="#s21-6-7">21.6.7 Yahoo App 2019 On</a></li>
+      <li><a href="#s21-6-8">21.6.8 Yahoo Mail Replies and Attachments</a></li>
+    </ul>
+  </li>
+  <li><a href="#s21-7">21.7 Outlook Emails</a>
+    <ul>
+      <li><a href="#s21-7-1">21.7.1 Outlook Apps</a></li>
+      <li><a href="#s21-7-2">21.7.2 Outlook.com 2012-15</a></li>
+      <li><a href="#s21-7-3">21.7.3 Outlook App 2015-18</a></li>
+      <li><a href="#s21-7-4">21.7.4 Outlook App 2018 On</a></li>
+      <li><a href="#s21-7-5">21.7.5 Outlook Replies and Attachments</a></li>
+    </ul>
+  </li>
+  <li><a href="#s21-8">21.8 Window Size</a></li>
+  <li><a href="#s21-9">21.9 Links</a></li>
+  <li><a href="#s21-10">21.10 Scrolling</a></li>
+  <li><a href="#s21-11">21.11 Dark Theme</a></li>
+  <li><a href="#s21-12">21.12 Taking Parts Out</a></li>
+</ul>
+
+<p>This chapter goes through the CSS for the emails in the last chapter: the plain email window with its title bar, fields, attachments and buttons, the Gmail thread with its tables, and the Hotmail, Yahoo Mail and Outlook looks.</p>
+
+<p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
+
+<h3 id="s21-1">21.1 Getting the CSS</h3>
+
+<p>Each kind of email is its own module, so you only need the ones you use. Each one needs the core CSS too, so paste the <a href="core-css.html">core</a> into your work skin first and these underneath it:</p>
+
+<ul>
+  <li>Plain emails: <a href="css/email.css">jockles.com/fic/megaskin/css/email.css</a></li>
+  <li>Gmail: <a href="css/gmail.css">jockles.com/fic/megaskin/css/gmail.css</a></li>
+  <li>Hotmail: <a href="css/hotmail.css">jockles.com/fic/megaskin/css/hotmail.css</a></li>
+  <li>Yahoo Mail: <a href="css/yahoo-mail.css">jockles.com/fic/megaskin/css/yahoo-mail.css</a></li>
+  <li>Outlook: <a href="css/outlook.css">jockles.com/fic/megaskin/css/outlook.css</a></li>
+</ul>
+
+<p>Hotmail, Yahoo Mail and Outlook are looks on top of the plain email window, so each of them needs the plain email module too, pasted above it. The Skin Builder adds it for you. Gmail works on its own.</p>
+
+<h3 id="s21-2">21.2 How the Module is Laid Out</h3>
+
+<p>There are five modules: the plain email window (everything starting <code>.mail</code>), Gmail (everything starting <code>.gm</code>), and Hotmail, Yahoo Mail and Outlook, which add a look to the plain window. The plain window and Gmail have their main rules first, then their own Links, Scrolling, Dark theme and Icons. Each look module has the rules its looks share first, then each look, oldest first. Every kind of email sits inside a <code>mob</code> box, so they get the core's phone width and can use <code>no-scroll</code>.</p>
+
+<h3 id="s21-3">21.3 Plain Emails</h3>
+
+<h4 id="s21-3-1">21.3.1 The Container</h4>
+
+<pre><code>#workskin .mail {
+  border: 1px solid #cfcfcf;
+  background: #ffffff;
+  color: #000000;
+  font-family: Arial, Helvetica, sans-serif;
+}</code></pre>
+
+<p>A plain square window with no rounded corners, so it looks like an old desktop email program rather than any particular app.</p>
+
+<h5 id="s21-3-1-1">21.3.1.1 Header</h5>
+
+<pre><code>#workskin .mail .mail-header {
+  display: block;
+  overflow: hidden;
+  margin: 0;
+  padding: 0.3em 0.7em;
+  background: #404040;
+  color: #ffffff;
+  font-weight: bold;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#workskin .mail .mail-header span {
+  float: right;
+  margin-left: 0.8em;
+  color: #cfcfcf;
+  letter-spacing: 0.4em;
+}</code></pre>
+
+<p>The title bar is dark grey and stays on one line, with the window controls ("_ X") on the right.</p>
+
+<details>
+<summary>How it works: long titles, and the window controls</summary>
+
+<ul>
+  <li>The title bar is dark grey and stays on one line. If the title is too long, <code>text-overflow: ellipsis</code> cuts it off with "..." instead of spilling out (it needs <code>overflow: hidden</code> and <code>nowrap</code> to work).</li>
+  <li>The window controls ("_ X") go in a span that floats to the right. That's why the span goes first in the HTML - a float only moves things that come after it, so it has to be before the title.</li>
+</ul>
+
+</details>
+
+<h5 id="s21-3-1-2">21.3.1.2 Footer</h5>
+
+<pre><code>#workskin .mail .mail-btns {
+  display: block;
+  margin: 0;
+  padding: 0.4em 0.7em;
+  border-top: 1px solid #cfcfcf;
+  background: #f5f5f5;
+  color: #000000;
+}
+
+#workskin .mail .mail-btns span { display: inline-block; margin-right: 0.9em; }</code></pre>
+
+<p>A light grey strip at the bottom, with a gap after each button.</p>
+
+<h4 id="s21-3-2">21.3.2 The Email</h4>
+
+<h5 id="s21-3-2-1">21.3.2.1 Header Lines</h5>
+
+<pre><code>#workskin .mail .mail-field {
+  display: block;
+  margin: 0;
+  padding: 0.3em 0.7em;
+  border-bottom: 1px solid #e3e3e3;
+  background: #ffffff;
+  color: #000000;
+}
+
+#workskin .mail .mail-field b {
+  display: inline-block;
+  min-width: 4.2em;
+  color: #666666;
+  font-weight: bold;
+}</code></pre>
+
+<p>Each From, To and Subject line is its own strip with a line under it.</p>
+
+<details>
+<summary>Options: longer labels</summary>
+
+<p>If you add a label that's longer than "Subject:", make the <code>4.2em</code> bigger until it fits.</p>
+
+</details>
+
+<details>
+<summary>How it works: lining up the labels</summary>
+
+<p>The label in bold is given a <code>min-width</code>, so "To:" takes up as much room as "Subject:" and everything after the labels lines up in a neat column.</p>
+
+</details>
+
+<h5 id="s21-3-2-2">21.3.2.2 Attachments</h5>
+
+<pre><code>#workskin .mail .mail-attachment {
+  display: inline-block;
+  margin: 0.15em 0.2em 0.15em 0;
+  padding: 0.15em 0.5em;
+  border: 1px solid #cfcfcf;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #0b57d0;
+  text-decoration: underline;
+}
+
+#workskin .mail .mail-attachment::before { content: "\1F4CE"; margin-right: 0.3em; }
+
+#workskin .mail .mail-attachment.doc::before { content: "\1F5BA"; }
+
+#workskin .mail .mail-attachment.img::before { content: "\1F5BC"; }</code></pre>
+
+<p>Each attachment is a small box with a blue underlined name, so it looks clickable. Adding <code>doc</code> or <code>img</code> to the class swaps the paperclip for a document or a framed picture.</p>
+
+<details>
+<summary>Options: using a different emoji</summary>
+
+<p>The megaskin uses the emoji's code with a <code>\</code> in front, rather than the emoji itself, which keeps the CSS plain text. To find a code, search for the emoji on <a href="https://emojipedia.org/">Emojipedia</a> and look for "Codepoints" - it'll say something like U+1F4CE. Drop the "U+" and put <code>\</code> in front.</p>
+<p>The emoji will look different depending on the reader's device, because each phone and computer draws its own.</p>
+
+</details>
+
+<details>
+<summary>How it works: where the icon comes from</summary>
+
+<p>The icon in front comes from the CSS, not the HTML: <code>::before</code> adds an emoji before the name. <code>\1F4CE</code> is the code for the paperclip &#128206;, <code>\1F5BA</code> is a document &#128442; and <code>\1F5BC</code> is a framed picture &#128444;.</p>
+
+</details>
+
+<h5 id="s21-3-2-3">21.3.2.3 The Message</h5>
+
+<pre><code>#workskin .mail .mail-body p { margin: 0.6em 0; }</code></pre>
+
+<p>Paragraphs get their gaps back. The message's padding, colours and scrolling are all in one rule further down (see <a href="email-css.html#s21-10">Scrolling</a>).</p>
+
+<h5 id="s21-3-2-4">21.3.2.4 Signature</h5>
+
+<pre><code>#workskin .mail .mail-signature {
+  margin-top: 1.2em;
+  padding-top: 0.5em;
+  border-top: 1px solid #e3e3e3;
+  color: #666666;
+  font-size: 0.9em;
+}</code></pre>
+
+<p>The signature gets a line above it and goes smaller and grey.</p>
+
+<h5 id="s21-3-2-5">21.3.2.5 Replying to an Email</h5>
+
+<pre><code>#workskin .mail .quote { margin: 1em 0 0 0; padding: 0 0 0 0.8em; border-left: 2px solid #cfcfcf; color: #555555; }
+#workskin .mail .quote p { margin: 0.4em 0; }
+#workskin .mail .quote p:first-child { color: #666666; font-size: 0.9em; }</code></pre>
+
+<p>The email being replied to sits a little below the message, with a grey bar down its left and greyer text. Its first paragraph, the "wrote:" line, is smaller.</p>
+
+<h5 id="s21-3-2-6">21.3.2.6 Replies</h5>
+
+<pre><code>#workskin .mail .quote + p { margin-top: 1.2em; }
+/* an earlier email's own attachments: its Attached line goes last inside its quote, plain, with no box of its own */
+#workskin .mail .mail-body .quote p.mail-field,
+#workskin .mob.mail .mail-body .quote p.mail-field { margin: 0.4em 0; padding: 0; border: 0; background: transparent; color: inherit; font-size: inherit; }</code></pre>
+
+<p>The earlier emails in a reply sit in <code>quote</code> divs. The first rule leaves a little space between the last of them and the newest email's own words. The second is for an earlier email's attachments: its Attached line sits plain inside its quote, without the line and colours the header lines have.</p>
+
+<h3 id="s21-4">21.4 Gmail Emails</h3>
+
+<h4 id="s21-4-1">21.4.1 The Container</h4>
+
+<pre><code>#workskin .gm {
+  background: #ffffff;
+  color: #202124;
+  border: 1px solid #dadce0;
+  border-radius: 14px;
+  font-family: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}</code></pre>
+
+<p>A white card with Gmail's pale grey edge and rounded corners. Roboto is Google's font - readers who don't have it get Helvetica or Arial instead.</p>
+
+<details>
+<summary>Options: the corners and the edge</summary>
+
+<p>Change <code>14px</code> for rounder or squarer corners (<code>0</code> is square), and <code>#dadce0</code> for the colour of the edge.</p>
+
+</details>
+
+<h5 id="s21-4-1-1">21.4.1.1 Tables</h5>
+
+<pre><code>#workskin .gm table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 0;
+}
+
+#workskin .gm td {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  vertical-align: top;
+}</code></pre>
+
+<p>AO3's own site skin gives tables borders, padding and its own colours, which would make the email look like a spreadsheet. These two rules wipe all of that, so the table is just an invisible grid.</p>
+
+<details>
+<summary>How it works: why Gmail uses tables</summary>
+
+<p>The top of a Gmail email has a lot going on in one row: a picture on the left, the name and address in the middle, the date on the right, then a "to me" line under the name. Floats can do it, but they fall apart easily when names are long. A table keeps everything in its own column whatever the text is, and AO3 handles tables reliably, so the headers are real <code>&lt;table&gt;</code>s.</p>
+
+</details>
+
+<details>
+<summary>How it works: the reset</summary>
+
+<p><code>vertical-align: top</code> lines every cell up along the top, so the date sits level with the name.</p>
+
+<p><code>color: inherit</code> and <code>font: inherit</code> make the cells take the email's colours and font, instead of whatever the reader's AO3 skin says tables should look like. Without them, a reader with a dark site skin could end up with light text on the white card.</p>
+
+</details>
+
+<h5 id="s21-4-1-2">21.4.1.2 Header</h5>
+
+<pre><code>#workskin .gm .gm-title { padding: 0.8em 0.4em 0.4em 0.9em; font-size: 1.35em; line-height: 1.25; }
+
+#workskin .gm .gm-label {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0.1em 0.5em;
+  border-radius: 4px;
+  background: #e8eaed;
+  color: #5f6368;
+  font-size: 0.55em;
+  vertical-align: middle;
+}
+
+#workskin .gm .gm-star {
+  width: 38px;
+  padding-top: 1em;
+  text-align: center;
+  color: #5f6368;
+  font-size: 1.2em;
+}</code></pre>
+
+<p>The subject is big, like it is in Gmail. The label ("Inbox") is a small grey chip, and the star gets its own narrow column (<code>38px</code>) on the right.</p>
+
+<details>
+<summary>How it works: the size of the label</summary>
+
+<p>The label sits inside the title, so its <code>0.55em</code> is a little over half of the already big title text, which brings it back down to a bit smaller than normal text. <code>vertical-align: middle</code> lines it up with the middle of the subject.</p>
+
+</details>
+
+<h5 id="s21-4-1-3">21.4.1.3 Footer</h5>
+
+<pre><code>#workskin .gm .gm-footer { display: block; padding: 0.7em 0.9em 0.9em 0.9em; border-top: 1px solid #e8eaed; }
+
+#workskin .gm table.gm-actions {
+  border-collapse: separate;
+  border-spacing: 0.4em 0;
+  margin: 0 -0.4em;
+  width: 100%;
+}
+
+#workskin .gm table.gm-actions td {
+  border: 1px solid #dadce0;
+  border-radius: 18px;
+  padding: 0.55em 0.2em;
+  text-align: center;
+  color: #5f6368;
+  font-size: 0.9em;
+}</code></pre>
+
+<p>Reply, Reply all and Forward are another table, one cell each, so they share the width evenly and never wrap onto two lines.</p>
+
+<details>
+<summary>How it works: turning table cells into pills</summary>
+
+<ul>
+  <li><code>border-collapse: separate</code> undoes the reset above for this table only, so each cell keeps its own border, and <code>border-radius: 18px</code> rounds each one into a pill.</li>
+  <li><code>border-spacing: 0.4em 0</code> puts a gap between the pills side to side, but none above or below.</li>
+  <li>Border spacing also adds a gap at the outside edges, so the pills wouldn't line up with the email above. <code>margin: 0 -0.4em</code> pulls the table out by the same amount on both sides, which cancels it.</li>
+</ul>
+
+</details>
+
+<h4 id="s21-4-2">21.4.2 Emails</h4>
+
+<h5 id="s21-4-2-1">21.4.2.1 Sender Header</h5>
+
+<pre><code>#workskin .gm .gm-msg { padding: 0.7em 0.9em 0.6em 0.9em; border-top: 1px solid #e8eaed; }
+
+#workskin .gm .gm-pfp-cell { width: 46px; }</code></pre>
+
+<p>Each email in the thread has a thin line above it, and the round picture gets a column of its own.</p>
+
+<details>
+<summary>How it works: the picture column</summary>
+
+<p>The picture column is <code>46px</code> wide - the picture's <code>36px</code> and a gap - and in the HTML it has <code>rowspan="2"</code>, so it stretches down beside both the name row and the "to me" row.</p>
+
+</details>
+
+<pre><code>#workskin .gm .gm-pfp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  line-height: 1;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #5f6368;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  font-size: 0.85em;
+  font-weight: bold;
+}</code></pre>
+
+<p>A round picture. With no picture in it, it shows initials in white.</p>
+
+<details>
+<summary>Options: colours and pictures</summary>
+
+<ul>
+  <li><code>colour1</code> to <code>colour10</code> change the circle's colour. The colours are in the core, shared with every app (see <a href="core-css.html#s3-18">The Ten Colours</a>).</li>
+  <li>You can put a <code>pfp</code> span inside instead of initials, for a picture or one of the profiles from the core.</li>
+</ul>
+
+</details>
+
+<details>
+<summary>How it works: initials in the middle of the circle</summary>
+
+<p><code>display: flex</code> with <code>align-items: center</code> and <code>justify-content: center</code> puts the letters in the middle of the circle, up and down and side to side. <code>border-radius: 50%</code> is what makes a square into a circle.</p>
+
+</details>
+
+<pre><code>#workskin .gm .gm-from { font-weight: bold; line-height: 1.3; padding-top: 1px; }
+
+#workskin .gm .gm-address { font-weight: normal; color: #5f6368; font-size: 0.82em; }
+
+#workskin .gm .gm-date {
+  width: 1%;
+  white-space: nowrap;
+  padding-top: 3px;
+  text-align: right;
+  color: #5f6368;
+  font-size: 0.75em;
+  line-height: 1.3;
+}</code></pre>
+
+<p>The name is bold and the address after it is smaller and grey. The date is the clever one, because its column is only ever as wide as the date.</p>
+
+<details>
+<summary>How it works: the date column</summary>
+
+<ul>
+  <li><code>width: 1%</code> asks for a column almost no width at all, and <code>white-space: nowrap</code> stops the date from wrapping. Together they make the column exactly as wide as the date and no wider, so the name gets all the space that's left.</li>
+  <li>The little <code>padding-top</code> nudges the smaller date text down so it lines up with the name.</li>
+</ul>
+
+</details>
+
+<pre><code>#workskin .gm .gm-to { color: #5f6368; font-size: 0.82em; line-height: 1.3; }
+
+#workskin .gm .gm-btns {
+  text-align: right;
+  color: #5f6368;
+  letter-spacing: 0.3em;
+  white-space: nowrap;
+}</code></pre>
+
+<p>The "to me" line is small and grey. The icons under the date (<code>gm-btns</code>) are spaced out with <code>letter-spacing</code> and kept on one line.</p>
+
+<h5 id="s21-4-2-2">21.4.2.2 Message Body</h5>
+
+<pre><code>#workskin .gm .gm-body { display: block; padding: 0.6em 0 0.4em 0; line-height: 1.5; }
+
+#workskin .gm .gm-body p { margin: 0.5em 0; }</code></pre>
+
+<p>The message itself has taller lines and gaps between paragraphs, so it reads like an email rather than a chat.</p>
+
+<h5 id="s21-4-2-3">21.4.2.3 Attachments in Gmail</h5>
+
+<pre><code>#workskin .gm .mail-field { margin: 0.9em 0 0 0; padding: 0.6em 0 0 0; border-top: 1px solid #e0e0e0; }
+#workskin .gm .mail-attachment { display: inline-block; margin: 0.2em 0.4em 0.2em 0; padding: 0.4em 0.8em; border: 1px solid #dadce0; border-radius: 8px; background: #ffffff; color: #3c4043; font-size: 0.9em; }
+#workskin .gm .mail-attachment::before { margin-right: 0.4em; }</code></pre>
+
+<p>Gmail's attachments are rounded cards in a row, with a thin line above them to keep them apart from the message.</p>
+
+<h3 id="s21-5">21.5 Hotmail Emails</h3>
+
+<p>Hotmail needs the plain email module too, pasted above it (see <a href="email-css.html#s21-3">Plain Emails</a>). This module only has the rules that give each look its colours and shapes.</p>
+
+<h4 id="s21-5-1">21.5.1 Hotmail 1996-2000</h4>
+
+<pre><code>#workskin .mob.mail.hm97 { border-color: #808080; background: #ffffcc; font-family: "Times New Roman", Times, serif; }
+#workskin .mob.mail.hm97 .mail-header { background: #000066; color: #ffffff; font-family: Arial, Helvetica, sans-serif; }
+#workskin .mob.mail.hm97 .mail-header span { color: #ffffcc; letter-spacing: 0; font-size: 0.8em; }
+#workskin .mob.mail.hm97 .mail-field { border-bottom-color: #cccc99; background: #ffffcc; color: #000000; }
+#workskin .mob.mail.hm97 .mail-field b { color: #000080; font-family: Arial, Helvetica, sans-serif; }
+#workskin .mob.mail.hm97 .mail-body { background: #ffffcc; color: #000000; }
+#workskin .mob.mail.hm97 .mail-signature { border-top-color: #cccc99; }
+#workskin .mob.mail.hm97 .mail-btns { border-top-color: #cccc99; background: #ffffcc; }
+#workskin .mob.mail.hm97 .mail-btns span:not(.hide) { padding: 0.05em 0.8em; border-radius: 1em; background: #3366cc; color: #ffffff; font-family: Arial, Helvetica, sans-serif; font-size: 0.8em; font-weight: bold; }</code></pre>
+
+<p>A pale yellow page in a serif font, a navy title bar, and every button a round blue pill.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>The yellow is <code>#ffffcc</code>, the navy <code>#000066</code> and the buttons <code>#3366cc</code>.</p>
+
+</details>
+
+<h4 id="s21-5-2">21.5.2 MSN Hotmail 2001-07</h4>
+
+<pre><code>#workskin .mob.mail.hm01 { border-color: #7f9db9; font-family: Verdana, Arial, sans-serif; font-size: 0.85em; }
+#workskin .mob.mail.hm01 .mail-header { border-bottom: 3px solid #3366cc; background: #ffffff; color: #003399; font-size: 1.2em; }
+#workskin .mob.mail.hm01 .mail-header span { padding: 0.1em 0.6em; border-radius: 4px 4px 0 0; background: #3366cc; color: #ffffff; letter-spacing: 0; font-size: 0.65em; }
+#workskin .mob.mail.hm01 .mail-field { border-bottom-color: #e6ecf7; background: #f0f4fb; }
+#workskin .mob.mail.hm01 .mail-field b { color: #003399; }
+#workskin .mob.mail.hm01 .mail-btns { border-top-color: #7f9db9; background: #dbe4f5; color: #003399; }</code></pre>
+
+<p>White, with a blue line under the title and the Hotmail tab sitting on it, and pale blue header lines.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>The blue is <code>#3366cc</code>, and the header lines are <code>#f0f4fb</code>.</p>
+
+</details>
+
+<h4 id="s21-5-3">21.5.3 Windows Live Hotmail 2007-12</h4>
+
+<pre><code>#workskin .mob.mail.hm07 { border-color: #a5b9d6; font-family: "Segoe UI", Verdana, sans-serif; font-size: 0.9em; }
+#workskin .mob.mail.hm07 .mail-header { background: #dbe7f6; background-image: linear-gradient(180deg, #eef4fb 0%, #c9dbf1 100%); color: #1e3a6b; font-weight: normal; font-size: 1.15em; }
+#workskin .mob.mail.hm07 .mail-header span { color: #1e3a6b; letter-spacing: 0; font-size: 0.75em; }
+#workskin .mob.mail.hm07 .mail-field { border-bottom-color: #eef2f8; }
+#workskin .mob.mail.hm07 .mail-field b { color: #1e3a6b; font-weight: normal; }
+#workskin .mob.mail.hm07 .mail-btns { border-top-color: #d5e1f0; background: #ffffff; color: #0066cc; }</code></pre>
+
+<p>A pale blue gradient across the title bar, with plain labels and blue buttons.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>The title bar fades from <code>#eef4fb</code> to <code>#c9dbf1</code>, and the buttons are <code>#0066cc</code>.</p>
+
+</details>
+
+<h4 id="s21-5-4">21.5.4 Hotmail Replies and Attachments</h4>
+
+<pre><code>#workskin .mob.mail.hm97 .quote { border-left-color: #000080; color: #000080; }
+#workskin .mob.mail.hm97 .mail-attachment { border-color: #cccc99; background: #ffffff; color: #0000ee; }
+#workskin .mob.mail.hm01 .quote { border-left-color: #3366cc; color: #333333; }
+#workskin .mob.mail.hm01 .mail-attachment { border-color: #7f9db9; color: #003399; }
+#workskin .mob.mail.hm07 .quote { padding: 0.5em 0 0 0; border-left: 0; border-top: 1px solid #b5c4df; color: #333333; }
+#workskin .mob.mail.hm07 .mail-attachment { border-color: #d5e1f0; color: #0066cc; }</code></pre>
+
+<p>The last part gives each look its own colours for the email being replied to and the attachments. The 1996 and 2001 looks keep the bar down the side, and Windows Live Hotmail swaps it for a line across the top.</p>
+
+<h3 id="s21-6">21.6 Yahoo Mail Emails</h3>
+
+<p>Yahoo Mail needs the plain email module too, pasted above it (see <a href="email-css.html#s21-3">Plain Emails</a>). This module only has the rules that give each look its colours and shapes.</p>
+
+<h4 id="s21-6-1">21.6.1 Yahoo Mail Apps</h4>
+
+<pre><code>#workskin .mob.mail.ym13 .mail-header,
+#workskin .mob.mail.ym15 .mail-header,
+#workskin .mob.mail.ym19 .mail-header { padding: 0.6em 0.8em; font-weight: normal; font-size: 1.05em; }
+#workskin .mob.mail.ym13 .mail-field,
+#workskin .mob.mail.ym15 .mail-field,
+#workskin .mob.mail.ym19 .mail-field { padding: 0.25em 0.8em; border-bottom: 0; font-size: 0.9em; }
+#workskin .mob.mail.ym13 .mail-field b,
+#workskin .mob.mail.ym15 .mail-field b,
+#workskin .mob.mail.ym19 .mail-field b { min-width: 0; margin-right: 0.3em; color: #777777; font-weight: normal; }
+#workskin .mob.mail.ym13 .mail-body,
+#workskin .mob.mail.ym15 .mail-body,
+#workskin .mob.mail.ym19 .mail-body { padding: 0.5em 0.8em; border-top: 1px solid #e1e1e1; }
+#workskin .mob.mail.ym13 .mail-btns,
+#workskin .mob.mail.ym15 .mail-btns,
+#workskin .mob.mail.ym19 .mail-btns { display: flex; justify-content: space-around; padding: 0.6em 0.8em; border-top-color: #e1e1e1; background: #ffffff; }
+#workskin .mob.mail.ym13 .mail-btns span,
+#workskin .mob.mail.ym15 .mail-btns span,
+#workskin .mob.mail.ym19 .mail-btns span { margin-right: 0; }</code></pre>
+
+<p>The app looks share these: a taller bar, small grey labels with no lines between them, and the buttons spread out along the bottom.</p>
+
+<h4 id="s21-6-2">21.6.2 Yahoo Mail 1997-2005</h4>
+
+<pre><code>#workskin .mob.mail.ym01 { border-color: #999999; font-family: Arial, Helvetica, sans-serif; font-size: 0.85em; }
+#workskin .mob.mail.ym01 .mail-header { border-bottom: 1px solid #dcdcf5; background: #ffffff; color: #7b0099; font-style: italic; font-size: 1.4em; }
+#workskin .mob.mail.ym01 .mail-header span { color: #0000cc; font-style: normal; font-weight: normal; letter-spacing: 0; font-size: 0.6em; text-decoration: underline; }
+#workskin .mob.mail.ym01 .mail-field { border-bottom-color: #ffffff; background: #dcdcf5; }
+#workskin .mob.mail.ym01 .mail-field b { color: #333333; }
+#workskin .mob.mail.ym01 .mail-btns { border-top-color: #dcdcf5; background: #ffffff; color: #0000cc; text-decoration: underline; }</code></pre>
+
+<p>White, with the title in purple italics, lilac header lines, and blue underlined links and buttons.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>The purple is <code>#7b0099</code>, the blue <code>#0000cc</code> and the lilac <code>#dcdcf5</code>.</p>
+
+</details>
+
+<h4 id="s21-6-3">21.6.3 Yahoo Mail 2005-13</h4>
+
+<pre><code>#workskin .mob.mail.ym05 { border-color: #9a9ab0; font-family: Arial, Helvetica, sans-serif; font-size: 0.9em; }
+#workskin .mob.mail.ym05 .mail-header { background: #2c1f5c; background-image: linear-gradient(180deg, #4a3c86 0%, #24194d 100%); }
+#workskin .mob.mail.ym05 .mail-header span { color: #ffffff; letter-spacing: 0; font-weight: normal; font-size: 0.85em; }
+#workskin .mob.mail.ym05 .mail-field { border-bottom-color: #e3e3ea; }
+#workskin .mob.mail.ym05 .mail-btns { border-top-color: #c8c8d4; background: #e3e3ea; background-image: linear-gradient(180deg, #f3f3f7 0%, #d9d9e2 100%); font-size: 0.9em; }</code></pre>
+
+<p>A dark purple gradient across the title bar, and the buttons in a grey toolbar.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>The title bar fades from <code>#4a3c86</code> to <code>#24194d</code>.</p>
+
+</details>
+
+<h4 id="s21-6-4">21.6.4 Yahoo App 2013-15</h4>
+
+<pre><code>/* put &lt;p class="mail-photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt; first in the box. Without it, the blue gradient shows. Other looks hide it. */
+#workskin .mob.mail .mail-photo { display: none; }
+#workskin .mob.mail.ym13 { position: relative; border-color: #333333; background: #1d2b4c; background-image: linear-gradient(180deg, #2d4677 0%, #1a2440 100%); font-family: "Helvetica Neue", Arial, sans-serif; }
+#workskin .mob.mail.ym13 &gt; * { position: relative; z-index: 1; }
+#workskin .mob.mail.ym13 &gt; .mail-photo { display: block; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; margin: 0; overflow: hidden; }
+#workskin .mob.mail.ym13 .mail-photo img { display: block; position: absolute; top: -9999px; right: -9999px; bottom: -9999px; left: -9999px; margin: auto; min-width: 100%; min-height: 100%; max-width: none; max-height: none; }
+#workskin .mob.mail.ym13 .mail-header { background: transparent; text-align: center; }
+#workskin .mob.mail.ym13 .mail-header span { letter-spacing: 0; }
+#workskin .mob.mail.ym13 .mail-field,
+#workskin .mob.mail.ym13 .mail-body { background: rgba(0, 0, 0, 0.35); }
+#workskin .mob.mail.ym13 .mail-body,
+#workskin .mob.mail.ym13 .mail-signature { border-top-color: rgba(255, 255, 255, 0.15); }
+#workskin .mob.mail.ym13 .mail-btns { border-top-color: rgba(255, 255, 255, 0.15); background: rgba(0, 0, 0, 0.5); }</code></pre>
+
+<p>A blue gradient behind everything, with the header lines and the message dark and see-through on top. The photo theme is here too: the <code>mail-photo</code> is hidden in every look, then on this one it's stretched to fill the whole box, behind everything else.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>The gradient fades from <code>#2d4677</code> to <code>#1a2440</code>. The <code>0.35</code> in <code>rgba(0, 0, 0, 0.35)</code> is how dark the lines are: higher is darker.</p>
+
+</details>
+
+<h4 id="s21-6-5">21.6.5 Text Over the Photo</h4>
+
+<pre><code>#workskin .mob.mail.ym13,
+#workskin .mob.mail.ym13 .mail-header,
+#workskin .mob.mail.ym13 .mail-header span,
+#workskin .mob.mail.ym13 .mail-field,
+#workskin .mob.mail.ym13 .mail-field b,
+#workskin .mob.mail.ym13 .mail-body,
+#workskin .mob.mail.ym13 .mail-signature,
+#workskin .mob.mail.ym13 .quote,
+#workskin .mob.mail.ym13 .quote p:first-child,
+#workskin .mob.mail.ym13 .mail-attachment,
+#workskin .mob.mail.ym13 .mail-btns { color: #ffffff; }
+
+#workskin .mob.mail.ym13 .mail-field b,
+#workskin .mob.mail.ym13 .mail-signature,
+#workskin .mob.mail.ym13 .quote { opacity: 0.8; }</code></pre>
+
+<p>Every word over the 2013 photo takes its colour from this one rule, near the end of the module, under the comment <code>CHANGE THE TEXT COLOUR OVER THE PHOTO HERE</code>. The labels, the signature and the email being replied to are a little see-through, so they look softer but still follow the same colour.</p>
+
+<pre><code>#workskin .mob.mail.ym13.dark-text,
+#workskin .mob.mail.ym13.dark-text .mail-header,
+#workskin .mob.mail.ym13.dark-text .mail-header span,
+#workskin .mob.mail.ym13.dark-text .mail-field,
+#workskin .mob.mail.ym13.dark-text .mail-field b,
+#workskin .mob.mail.ym13.dark-text .mail-body,
+#workskin .mob.mail.ym13.dark-text .mail-signature,
+#workskin .mob.mail.ym13.dark-text .quote,
+#workskin .mob.mail.ym13.dark-text .quote p:first-child,
+#workskin .mob.mail.ym13.dark-text .mail-attachment,
+#workskin .mob.mail.ym13.dark-text .mail-btns { color: #1a1a1a; }
+#workskin .mob.mail.ym13.dark-text .mail-field,
+#workskin .mob.mail.ym13.dark-text .mail-body,
+#workskin .mob.mail.ym13.dark-text .mail-attachment { background: rgba(255, 255, 255, 0.6); }
+#workskin .mob.mail.ym13.dark-text .mail-btns { border-top-color: rgba(0, 0, 0, 0.15); background: rgba(255, 255, 255, 0.75); }
+#workskin .mob.mail.ym13.dark-text .mail-body,
+#workskin .mob.mail.ym13.dark-text .mail-signature { border-top-color: rgba(0, 0, 0, 0.15); }
+#workskin .mob.mail.ym13.dark-text .quote { border-left-color: rgba(0, 0, 0, 0.3); }
+#workskin .mob.mail.ym13.dark-text .mail-attachment { border-color: rgba(0, 0, 0, 0.25); }</code></pre>
+
+<p><code>dark-text</code> is for a bright picture. It turns the text dark, under the comment <code>CHANGE THE DARK TEXT COLOUR HERE</code>, and makes the lines pale and see-through instead of dark.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>Change <code>#ffffff</code> in the first rule for the normal text, and <code>#1a1a1a</code> for <code>dark-text</code>. The <code>0.6</code> in <code>rgba(255, 255, 255, 0.6)</code> is how pale the lines are with <code>dark-text</code>: higher is paler.</p>
+
+</details>
+
+<h4 id="s21-6-6">21.6.6 Yahoo App 2015-19</h4>
+
+<pre><code>#workskin .mob.mail.ym15 { font-family: Roboto, "Helvetica Neue", Arial, sans-serif; }
+#workskin .mob.mail.ym15 .mail-header { background: #f4f4f6; color: #333333; }
+#workskin .mob.mail.ym15 .mail-header span { color: #6001d2; letter-spacing: 0; }
+#workskin .mob.mail.ym15 .mail-btns { color: #6001d2; }</code></pre>
+
+<p>White, with a grey bar and purple buttons.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>The purple is <code>#6001d2</code>, and the bar is <code>#f4f4f6</code>.</p>
+
+</details>
+
+<h4 id="s21-6-7">21.6.7 Yahoo App 2019 On</h4>
+
+<pre><code>#workskin .mob.mail.ym19 { font-family: "Helvetica Neue", Roboto, Arial, sans-serif; }
+#workskin .mob.mail.ym19 .mail-header { padding: 0.8em 0.8em 1em 0.8em; background: #6001d2; color: #ffffff; font-size: 1.3em; }
+#workskin .mob.mail.ym19 .mail-header span { color: #ffffff; letter-spacing: 0; font-size: 0.7em; }
+#workskin .mob.mail.ym19 .mail-btns { color: #6001d2; }
+#workskin .mob.mail.ym19.theme-dark { border-color: #333333; background: #1d1d1f; color: #f0f0f0; }
+#workskin .mob.mail.ym19.theme-dark .mail-header { background: #2c2c30; }
+#workskin .mob.mail.ym19.theme-dark .mail-field,
+#workskin .mob.mail.ym19.theme-dark .mail-body { background: #1d1d1f; color: #f0f0f0; }
+#workskin .mob.mail.ym19.theme-dark .mail-field b { color: #9aa0a6; }
+#workskin .mob.mail.ym19.theme-dark .mail-body { border-top-color: #333333; }
+#workskin .mob.mail.ym19.theme-dark .mail-btns { border-top-color: #333333; background: #1d1d1f; color: #d9c6ff; }</code></pre>
+
+<p>A purple bar with a big title, and purple buttons. With <code>theme-dark</code>, everything goes dark grey, and the buttons go pale purple.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>The purple is <code>#6001d2</code>, and the dark grey <code>#2c2c30</code>.</p>
+
+</details>
+
+<h4 id="s21-6-8">21.6.8 Yahoo Mail Replies and Attachments</h4>
+
+<pre><code>#workskin .mob.mail.ym01 .quote { border-left-color: #1010ff; color: #333333; }
+#workskin .mob.mail.ym01 .mail-attachment { border: 0; padding: 0; background: transparent; color: #0000cc; }
+#workskin .mob.mail.ym05 .quote { border-left-color: #6a5aa8; color: #444444; }
+#workskin .mob.mail.ym05 .mail-attachment { border-color: #c8c8d4; background: #f3f3f7; color: #2c1f5c; text-decoration: none; }
+#workskin .mob.mail.ym13 .quote { border-left-color: rgba(255, 255, 255, 0.4); }
+#workskin .mob.mail.ym13 .mail-attachment { border-color: rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.35); text-decoration: none; }
+#workskin .mob.mail.ym15 .quote,
+#workskin .mob.mail.ym19 .quote { border-left-color: #6001d2; color: #5b636a; }
+#workskin .mob.mail.ym15 .mail-attachment,
+#workskin .mob.mail.ym19 .mail-attachment { border-color: #e0e4e9; border-radius: 8px; background: #f5f8fa; color: #1d1d1f; text-decoration: none; }
+#workskin .mob.mail.ym19.theme-dark .quote { border-left-color: #d9c6ff; color: #b0b0b8; }
+#workskin .mob.mail.ym19.theme-dark .quote p:first-child { color: #9aa0a6; }
+#workskin .mob.mail.ym19.theme-dark .mail-attachment { border-color: #333333; background: #2c2c30; color: #f0f0f0; }</code></pre>
+
+<p>The last part gives each look its own colours for the email being replied to and the attachments. Every Yahoo look keeps the bar down the side.</p>
+
+<h3 id="s21-7">21.7 Outlook Emails</h3>
+
+<p>Outlook needs the plain email module too, pasted above it (see <a href="email-css.html#s21-3">Plain Emails</a>). This module only has the rules that give each look its colours and shapes.</p>
+
+<h4 id="s21-7-1">21.7.1 Outlook Apps</h4>
+
+<pre><code>#workskin .mob.mail.ol15 .mail-header,
+#workskin .mob.mail.ol18 .mail-header { padding: 0.6em 0.8em; font-weight: normal; font-size: 1.05em; }
+#workskin .mob.mail.ol15 .mail-field,
+#workskin .mob.mail.ol18 .mail-field { padding: 0.25em 0.8em; border-bottom: 0; font-size: 0.9em; }
+#workskin .mob.mail.ol15 .mail-field b,
+#workskin .mob.mail.ol18 .mail-field b { min-width: 0; margin-right: 0.3em; color: #777777; font-weight: normal; }
+#workskin .mob.mail.ol15 .mail-body,
+#workskin .mob.mail.ol18 .mail-body { padding: 0.5em 0.8em; border-top: 1px solid #e1e1e1; }
+#workskin .mob.mail.ol15 .mail-btns,
+#workskin .mob.mail.ol18 .mail-btns { display: flex; justify-content: space-around; padding: 0.6em 0.8em; border-top-color: #e1e1e1; background: #ffffff; }
+#workskin .mob.mail.ol15 .mail-btns span,
+#workskin .mob.mail.ol18 .mail-btns span { margin-right: 0; }</code></pre>
+
+<p>The app looks share these: a taller bar, small grey labels with no lines between them, and the buttons spread out along the bottom.</p>
+
+<h4 id="s21-7-2">21.7.2 Outlook.com 2012-15</h4>
+
+<pre><code>#workskin .mob.mail.ol12 { border-color: #d0d0d0; font-family: "Segoe UI", Arial, sans-serif; }
+#workskin .mob.mail.ol12 .mail-header { background: #0072c6; font-weight: normal; font-size: 1.2em; }
+#workskin .mob.mail.ol12 .mail-header span { color: #ffffff; }
+#workskin .mob.mail.ol12 .mail-field { border-bottom: 0; }
+#workskin .mob.mail.ol12 .mail-field b { color: #666666; font-weight: normal; }
+#workskin .mob.mail.ol12 .mail-btns { border-top: 0; background: #f4f4f4; color: #333333; font-size: 0.9em; }
+/* the white icons on the blue bar: search, and the ... menu where the settings cog was:
+   &lt;span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;&lt;/span&gt; */
+#workskin .mob.mail.ol12 .mail-header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
+#workskin .mob.mail.ol12 .mail-header .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }</code></pre>
+
+<p>A flat blue bar, no lines between the header lines, and grey labels. The last two rules turn the search and &#8943; icons white, so they show on the blue bar.</p>
+
+<p>The icons sit inside the title bar and button spans, so the plain email window module has these to space them out:</p>
+
+<pre><code>#workskin .mail .mail-header span .ic { float: none; margin: 0 0 0 0.5em; }
+#workskin .mail .mail-btns span .ic { margin: 0 0.3em 0 0; }</code></pre>
+
+<p>The reply, reply all and forward arrows on the buttons are the plain window's own black icons.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>The blue is <code>#0072c6</code>.</p>
+
+</details>
+
+<h4 id="s21-7-3">21.7.3 Outlook App 2015-18</h4>
+
+<pre><code>#workskin .mob.mail.ol15 { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+#workskin .mob.mail.ol15 .mail-header { border-bottom: 1px solid #e1e1e1; background: #f8f8f8; color: #000000; text-align: center; }
+#workskin .mob.mail.ol15 .mail-header span { color: #0072c6; letter-spacing: 0; }
+#workskin .mob.mail.ol15 .mail-btns { color: #0072c6; }</code></pre>
+
+<p>A white bar with the title in the middle, and blue buttons.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>The blue is <code>#0072c6</code>, and the bar is <code>#f8f8f8</code>.</p>
+
+</details>
+
+<h4 id="s21-7-4">21.7.4 Outlook App 2018 On</h4>
+
+<pre><code>#workskin .mob.mail.ol18 { font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+#workskin .mob.mail.ol18 .mail-header { background: #0078d4; color: #ffffff; }
+#workskin .mob.mail.ol18 .mail-header span { color: #ffffff; letter-spacing: 0; }
+#workskin .mob.mail.ol18 .mail-btns { color: #0078d4; }
+#workskin .mob.mail.ol18.theme-dark { border-color: #333333; background: #1f1f1f; color: #f0f0f0; }
+#workskin .mob.mail.ol18.theme-dark .mail-header { background: #2b2b2b; }
+#workskin .mob.mail.ol18.theme-dark .mail-field,
+#workskin .mob.mail.ol18.theme-dark .mail-body { background: #1f1f1f; color: #f0f0f0; }
+#workskin .mob.mail.ol18.theme-dark .mail-field b { color: #9aa0a6; }
+#workskin .mob.mail.ol18.theme-dark .mail-body { border-top-color: #333333; }
+#workskin .mob.mail.ol18.theme-dark .mail-btns { border-top-color: #333333; background: #1f1f1f; color: #479ef5; }</code></pre>
+
+<p>A blue bar and blue buttons. With <code>theme-dark</code>, everything goes dark grey, and the buttons go a lighter blue.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>The blue is <code>#0078d4</code>, and the lighter blue <code>#479ef5</code>.</p>
+
+</details>
+
+<h4 id="s21-7-5">21.7.5 Outlook Replies and Attachments</h4>
+
+<pre><code>/* Outlook puts a line across above the earlier email, not down the side */
+#workskin .mob.mail.ol12 .quote,
+#workskin .mob.mail.ol15 .quote,
+#workskin .mob.mail.ol18 .quote { padding: 0.5em 0 0 0; border-left: 0; border-top: 1px solid #e1e1e1; color: #444444; }
+#workskin .mob.mail.ol12 .mail-attachment,
+#workskin .mob.mail.ol15 .mail-attachment,
+#workskin .mob.mail.ol18 .mail-attachment { border-color: #e1e1e1; border-radius: 4px; background: #f8f8f8; color: #000000; text-decoration: none; }
+#workskin .mob.mail.ol18.theme-dark .quote { border-top-color: #333333; color: #c8c8c8; }
+#workskin .mob.mail.ol18.theme-dark .mail-attachment { border-color: #333333; background: #2b2b2b; color: #f0f0f0; }</code></pre>
+
+<p>The last part gives each look its own colours for the email being replied to and the attachments. Every Outlook look swaps the bar for a line across the top.</p>
+
+<h3 id="s21-8">21.8 Window Size</h3>
+
+<pre><code>#workskin .mob.mail.window { width: 380px; min-width: 75%; max-width: 100%; }
+
+#workskin .mob.gm.window { width: 380px; min-width: 75%; max-width: 100%; }</code></pre>
+
+<p><code>window</code> makes an email three quarters of the width of the page, for a computer look in a full-width fic. The first rule is in the plain email window module, which Hotmail, Yahoo Mail and Outlook use too, and the second is in Gmail.</p>
+
+<details>
+<summary>How it works: never too narrow or too wide</summary>
+
+<ul>
+  <li><code>min-width: 75%</code> makes it at least three quarters of the page, so on a wide screen it grows past the <code>380px</code>.</li>
+  <li><code>max-width: 100%</code> stops it going wider than the page, so on a phone it's never wider than the screen.</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Options: a different width</summary>
+
+<p>Change <code>75%</code> in both rules to make the window wider or narrower.</p>
+
+</details>
+
+<h3 id="s21-9">21.9 Links</h3>
+
+<pre><code>#workskin .gm .fake-link, #workskin .gm a:not(.tl) { color: #1a0dab; }
+
+#workskin .mail .fake-link, #workskin .mail a:not(.tl) { color: #0b57d0; }</code></pre>
+
+<p>Gmail's links are Google's dark blue, and the email window uses a brighter blue to match the attachments.</p>
+
+<h3 id="s21-10">21.10 Scrolling</h3>
+
+<pre><code>#workskin .mail .mail-body {
+  display: block;
+  max-height: 480px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.5em 0.7em;
+  background: #ffffff;
+  color: #000000;
+}
+
+#workskin .gm {
+  max-height: 700px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}</code></pre>
+
+<p>In the email window, only the message scrolls, and the title bar, the fields and the buttons stay where they are, like a real window. A Gmail thread scrolls as a whole, with the same thin grey scrollbar as the rest of the megaskin.</p>
+
+<details>
+<summary>Options: taller, shorter or no scrolling</summary>
+
+<ul>
+  <li>The message in the email window scrolls once it's taller than <code>480px</code>, and a Gmail thread once it's taller than <code>700px</code>. Change those numbers to move the cut-off.</li>
+  <li>The email window's padding and colours live in the first rule too, so this is the rule to change if you want more space round the message.</li>
+  <li>Adding <code>no-scroll</code> to the email's box switches the scrolling off for either kind.</li>
+</ul>
+
+</details>
+
+<h3 id="s21-11">21.11 Dark Theme</h3>
+
+<p>The dark theme follows Gmail's own dark mode for the plain window and Gmail (Hotmail, Yahoo Mail and Outlook have their own, above): a dark grey card (<code>#202124</code>) with light text, darker lines and chips, grey small print and a lighter blue for links (<code>#8ab4f8</code>). The email window's title bar goes almost black.</p>
+
+<h3 id="s21-12">21.12 Taking Parts Out</h3>
+
+<p>If you only use one kind of email, you only need that module:</p>
+
+<ul>
+  <li>Paste only the modules for the kinds of email you use. Hotmail, Yahoo Mail and Outlook need the plain email module as well.</li>
+  <li>In Hotmail, Yahoo Mail and Outlook, each look starts with a comment line. If you don't use a look, you can delete its rules, from its comment line down to the next comment. Keep the apps part if you use any app look.</li>
+</ul>
+
+<p>Within Gmail, you can also take out the subject line (<code>gm-title</code>, <code>gm-label</code> and <code>gm-star</code>) or the reply buttons (<code>gm-footer</code> and <code>gm-actions</code>) if you never use them. In the email window, attachments (<code>mail-attachment</code>), the signature (<code>mail-signature</code>) and the buttons (<code>mail-btns</code>) can all go on their own. Keep the table reset - every Gmail header needs it.</p>
+        </div>
+      </div>
+
+      <p class="chapter-nav"><a href="email.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="discord.html">Next Chapter &rarr;</a></p>
+</main>
+<footer>
+  Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
+</footer>
+<script>
+  // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
+  (function () {
+    var skin = document.getElementById("creator-style");
+    var button = document.getElementById("style-toggle");
+    function show(off) {
+      skin.disabled = off;
+      button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
+    }
+    try { show(localStorage.getItem("hide-creator-style") === "yes"); } catch (e) { show(false); }
+    button.addEventListener("click", function () {
+      var off = !skin.disabled;
+      show(off);
+      try { localStorage.setItem("hide-creator-style", off ? "yes" : "no"); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

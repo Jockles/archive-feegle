@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Megaskin, Chapter 25: Facebook CSS | jockles.com</title>
+  <!-- site meta -->
+  <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
+  <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
+  <meta name="theme-color" content="#6c392a">
+  <meta name="description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
+  <link rel="canonical" href="https://jockles.com/fic/megaskin/facebook-css.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="jockles.com">
+  <meta property="og:title" content="Megaskin, Chapter 25: Facebook CSS">
+  <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
+  <meta property="og:url" content="https://jockles.com/fic/megaskin/facebook-css.html">
+  <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /site meta -->
+  <link rel="stylesheet" href="../../style.css?v=c31c06ea">
+  <script src="../../theme.js?v=c50fd7c2"></script>
+  <link rel="stylesheet" href="megaskin.css?v=b92cf976" id="creator-style">
+</head>
+<body>
+<header>
+  <h1><a href="../../index.html">jockles.com</a></h1>
+  <p>All the Fannish things I do.</p>
+</header>
+<nav>
+  <ul>
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../index.html">Fic</a></li>
+    <li><a href="../../videos/index.html">Videos</a></li>
+    <li><a href="../../blog/index.html">Blog</a></li>
+    <li><a href="../../links.html">Links</a></li>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Tools</span>
+      <ul>
+        <li><a href="../../fic/megaskin/fic-builder.html">Megaskin Fic-Builder</a></li>
+        <li><a href="../../fic/megaskin/profile-maker.html">Megaskin Profile-Builder</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Megaskin Skin-Builder</a></li>
+      </ul>
+    </li>
+    <li><a href="../../about.html">About</a></li>
+  </ul>
+</nav>
+<main>
+      <!-- This page is made by tools/build-megaskin.py. Edit the chapter text in text/facebook-css.html instead. -->
+      <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
+      <p class="style-toggle"><button type="button" id="style-toggle">Hide Creator's Style</button></p>
+      <p class="chapter-nav"><a href="facebook.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="icons.html">Next Chapter &rarr;</a></p>
+
+      <div class="fic">
+        <h3 class="chapter-title">Chapter 25: Facebook CSS</h3>
+        <div id="workskin">
+<p>This chapter goes through the CSS for the Facebook posts in the last chapter.</p>
+
+<h3 id="contents">Chapter Contents</h3>
+
+<ul class="contents">
+  <li><a href="#s25-1">25.1 Getting the CSS</a></li>
+  <li><a href="#s25-2">25.2 How the Module is Laid Out</a></li>
+  <li><a href="#s25-3">25.3 The Post</a>
+    <ul>
+      <li><a href="#s25-3-1">25.3.1 The Top Line</a></li>
+      <li><a href="#s25-3-2">25.3.2 The Words and the Photo</a></li>
+    </ul>
+  </li>
+  <li><a href="#s25-4">25.4 Reactions and Buttons</a></li>
+  <li><a href="#s25-5">25.5 Comments</a>
+    <ul>
+      <li><a href="#s25-5-1">25.5.1 The Comment Box</a></li>
+    </ul>
+  </li>
+  <li><a href="#s25-6">25.6 Dark Theme</a></li>
+</ul>
+
+<p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
+
+<h3 id="s25-1">25.1 Getting the CSS</h3>
+
+<p>The CSS is here: <a href="css/facebook.css">jockles.com/fic/megaskin/css/facebook.css</a>. Paste the <a href="core-css.html">core</a> into your work skin first, then this underneath.</p>
+
+<h3 id="s25-2">25.2 How the Module is Laid Out</h3>
+
+<p>The post comes first: the box, the top line, the words and the photo. Then the reactions and buttons, then the comments and the comment box, and the dark theme at the end.</p>
+
+<h3 id="s25-3">25.3 The Post</h3>
+
+<pre><code>#workskin .mob.fb { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }</code></pre>
+
+<p>The post is white with a thin grey edge, in Facebook's plain sans-serif.</p>
+
+<h4 id="s25-3-1">25.3.1 The Top Line</h4>
+
+<pre><code>/* top: picture, name, time, and the ... menu on the right */
+#workskin .fb .top { position: relative; min-height: 40px; margin: 0; padding: 0.75em 2.6em 0.5em 3.95em; }
+#workskin .fb .avatar { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background-color: #8a8d91; color: #ffffff; font-size: 0.85em; font-weight: bold; }
+#workskin .fb .top .avatar { position: absolute; top: 0.75em; left: 0.8em; }
+#workskin .fb .top .who { display: block; padding-top: 0.15em; font-weight: bold; }
+#workskin .fb .top .detail { display: block; color: #65676b; font-size: 0.8em; }
+#workskin .fb .top .menu { position: absolute; top: 0.9em; right: 0.8em; color: #65676b; }</code></pre>
+
+<p>The picture is a <code>40px</code> circle, pinned to the left, and the name and the grey detail line sit beside it, one above the other. The three dots are pinned to the right.</p>
+
+<details>
+<summary>How it works: pinning the picture and the dots</summary>
+
+<ul>
+  <li><code>position: relative</code> on the top line lets the things inside it be pinned to its corners.</li>
+  <li><code>position: absolute</code> on the picture and the dots takes them out of the line and pins them, using <code>top</code>, <code>left</code> and <code>right</code>.</li>
+  <li>The top line's <code>padding</code> leaves room for them: <code>3.95em</code> on the left for the picture, and <code>2.6em</code> on the right for the dots.</li>
+</ul>
+
+</details>
+
+<h4 id="s25-3-2">25.3.2 The Words and the Photo</h4>
+
+<pre><code>/* the words, and a photo the width of the post */
+#workskin .fb .text { margin: 0; padding: 0 0.8em 0.1em 0.8em; }
+#workskin .fb .text p { margin: 0 0 0.6em 0; }
+#workskin .fb .photo { margin: 0; line-height: 0; }
+#workskin .fb .photo img { display: block; width: 100%; height: auto; }
+#workskin .fb .photo .img-desc { display: block; padding: 3em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }</code></pre>
+
+<p>The words have a gap under each paragraph. The photo fills the width of the post, edge to edge, and a described photo is a grey box with the words in the middle.</p>
+
+<pre><code>/* @names and links: bold and blue */
+#workskin .fb .fake-link, #workskin .fb a:not(.tl) { color: #0866ff; font-weight: bold; text-decoration: none; }</code></pre>
+
+<p>Tagged names and links are bold and blue, with no underline.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>Facebook's blue is <code>#0866ff</code>, its black text is <code>#050505</code>, and its grey is <code>#65676b</code>. The grey edges and lines are <code>#ced0d4</code>.</p>
+
+</details>
+
+<h3 id="s25-4">25.4 Reactions and Buttons</h3>
+
+<pre><code>/* counts: the reaction emoji, then the numbers. Now, only the emoji show, on the right; the buttons below show the numbers */
+#workskin .fb .counts { float: right; margin: 0; padding: 0.55em 0.8em; color: #65676b; font-size: 0.85em; }
+#workskin .fb .counts &gt; span { display: none; }
+#workskin .fb .counts &gt; .reacts { display: inline; }
+/* the buttons: each holds its word and its number. Now, the number shows */
+#workskin .fb .stats { margin: 0; padding: 0 0.8em; }
+#workskin .fb .stat { display: inline-block; margin: 0 1.1em 0 0; padding: 0.55em 0; color: #65676b; font-size: 0.88em; }
+#workskin .fb .stat .fb-word { display: none; }
+#workskin .fb .stat.liked { color: #0866ff; }</code></pre>
+
+<p>The counts line floats to the right, and everything in it is hidden except the reaction emoji. The buttons sit in a row below, grey, with their words hidden so only the emoji and the numbers show. <code>liked</code> turns the likes button blue.</p>
+
+<details>
+<summary>How it works: hiding the words and numbers</summary>
+
+<ul>
+  <li><code>.counts &gt; span { display: none; }</code> hides every span in the counts line, then <code>.counts &gt; .reacts { display: inline; }</code> brings back just the emoji.</li>
+  <li><code>.stat .fb-word { display: none; }</code> hides the word on each button, leaving the emoji and the <code>count</code>.</li>
+</ul>
+
+<p>Take out a <code>display: none</code> to show what it hides.</p>
+
+</details>
+
+<h3 id="s25-5">25.5 Comments</h3>
+
+<pre><code>/* each comment: picture, a main line (name and words), and a bottom line (time, Like, Reply, reactions on the right).
+   A reply goes inside the comment it answers, and every level in gets a little smaller */
+#workskin .fb .fb-comments { clear: both; padding: 0.2em 0.8em 0.6em 0.8em; border-top: 1px solid #ced0d4; }
+#workskin .fb .fb-sort { margin: 0.5em 0; font-weight: bold; font-size: 0.9em; }
+#workskin .fb .fb-comment { position: relative; margin: 0.6em 0 0 0; padding: 0 0 0 40px; font-size: 0.92em; }
+#workskin .fb .fb-comment &gt; br { display: none; }
+#workskin .fb .fb-comment .avatar { position: absolute; top: 0; left: 0; width: 32px; height: 32px; font-size: 0.7em; }
+#workskin .fb .fb-comment .main { margin: 0; }
+#workskin .fb .fb-comment .main .who { display: block; font-weight: bold; font-size: 0.95em; }
+#workskin .fb .fb-badge { margin-left: 0.3em; color: #65676b; font-size: 0.85em; font-weight: normal; }
+#workskin .fb .fb-comment .bottom { margin: 0.25em 0 0 0; color: #65676b; font-size: 0.82em; font-weight: bold; }
+#workskin .fb .fb-comment .bottom span { margin-right: 1em; }
+#workskin .fb .fb-comment .bottom .reacts { float: right; margin-right: 0; font-weight: normal; }
+#workskin .fb .fb-comment .fb-comment { margin-top: 0.7em; padding-left: 33px; font-size: 0.95em; }
+#workskin .fb .fb-comment .fb-comment .avatar { width: 26px; height: 26px; font-size: 0.6em; }
+#workskin .fb .fb-comment .fb-comment::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; border-left: 2px solid #ced0d4; }
+#workskin .fb .fb-more { margin: 0.5em 0 0 40px; color: #65676b; font-weight: bold; font-size: 0.82em; }</code></pre>
+
+<p>The comments start with a grey line across, and the sort line in bold. Each comment has a <code>32px</code> picture pinned to its left, the name in bold above the words, and a small grey bold bottom line, with the reactions floated to the right. A reply steps in, gets a <code>26px</code> picture and slightly smaller text, and a grey line down its left. A reply inside a reply gets smaller again, because each size is a share of the one around it.</p>
+
+<details>
+<summary>How it works: the line down the left of a reply</summary>
+
+<p>The line is a <code>::before</code>: a part the skin adds to every reply, with nothing in it (<code>content: ""</code>). It's pinned to the reply's own top and bottom, <code>24px</code> to the left of it, and drawn with a <code>2px</code> grey <code>border-left</code>. That puts it under the picture of the comment it answers.</p>
+
+</details>
+
+<h4 id="s25-5-1">25.5.1 The Comment Box</h4>
+
+<pre><code>/* the comment box at the bottom */
+#workskin .fb .footer { margin: 0; padding: 0.5em 0.8em; border-top: 1px solid #ced0d4; color: #65676b; }
+#workskin .fb .footer .msgbar { display: block; padding: 0.45em 0.9em; border-radius: 2em; background: #f0f2f5; color: #65676b; }</code></pre>
+
+<p>A grey line across, then a rounded grey box for writing in.</p>
+
+<h3 id="s25-6">25.6 Dark Theme</h3>
+
+<pre><code>#workskin .mob.fb.theme-dark { border-color: #3e4042; background: #242526; color: #e4e6eb; }
+#workskin .fb.theme-dark .top .detail,
+#workskin .fb.theme-dark .top .menu,
+#workskin .fb.theme-dark .counts,
+#workskin .fb.theme-dark .stat,
+#workskin .fb.theme-dark .fb-badge,
+#workskin .fb.theme-dark .fb-comment .bottom,
+#workskin .fb.theme-dark .fb-more,
+#workskin .fb.theme-dark .footer { color: #b0b3b8; }
+#workskin .fb.theme-dark .stat.liked,
+#workskin .fb.theme-dark .fake-link,
+#workskin .fb.theme-dark a:not(.tl) { color: #2d88ff; }
+#workskin .fb.theme-dark .photo .img-desc { background: #3a3b3c; color: #b0b3b8; }
+#workskin .fb.theme-dark .fb-comments,
+#workskin .fb.theme-dark .footer { border-top-color: #3e4042; }
+#workskin .fb.theme-dark .fb-comment .fb-comment::before { border-left-color: #3e4042; }
+#workskin .fb.theme-dark .footer .msgbar { background: #3a3b3c; color: #b0b3b8; }</code></pre>
+
+<p>With <code>theme-dark</code>, the post goes dark grey with light text. The greys get lighter, the blue gets brighter, and the lines and boxes get darker to match.</p>
+        </div>
+      </div>
+
+      <p class="chapter-nav"><a href="facebook.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="icons.html">Next Chapter &rarr;</a></p>
+</main>
+<footer>
+  Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
+</footer>
+<script>
+  // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
+  (function () {
+    var skin = document.getElementById("creator-style");
+    var button = document.getElementById("style-toggle");
+    function show(off) {
+      skin.disabled = off;
+      button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
+    }
+    try { show(localStorage.getItem("hide-creator-style") === "yes"); } catch (e) { show(false); }
+    button.addEventListener("click", function () {
+      var off = !skin.disabled;
+      show(off);
+      try { localStorage.setItem("hide-creator-style", off ? "yes" : "no"); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>
