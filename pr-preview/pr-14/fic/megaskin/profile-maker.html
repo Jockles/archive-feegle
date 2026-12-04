@@ -294,7 +294,9 @@ Tutorial([
           '<p class="avatar"><span class="pfp ' + c + '"></span></p>' +
           '<div class="msg in tail"><p class="who ' + c + '"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
           '<p>this is what my messages look like in a group</p><p class="time">09:15</p></div></div></div></div>',
-        imsg: '<div class="mob imsg ' + t + '"><div class="mob-body"><p class="who"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
+        // iMessage: the top of the chat with their picture on, then a message in a group
+        imsg: '<div class="mob imsg ' + t + '"><p class="mob-header"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="name ' + c + '"></span><span class="hide"> - </span><span>iMessage</span></p>' +
+          '<div class="mob-body"><p class="who"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
           '<p class="msg in">and on iMessage</p></div></div>',
         tw: '<div class="mob tw post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="hide"> </span>' +
           '<span class="who"><span class="name ' + c + '"></span></span> <span class="tw-handle"><span class="handle ' + c + '"></span></span> <span class="time">· 2h</span></p>' +
