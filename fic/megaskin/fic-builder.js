@@ -1791,6 +1791,9 @@
     (cm.replies || []).forEach(function (r) { L = L.concat(ind(rdCommentHTML(r), 1)); });
     return L.concat(["</div>"]);
   }
+  // a picture over the bar, last in the header (the bar's colour shows if it doesn't load)
+  function rdBanner(b) { var u = picUrl(b.rdBanner); return u ? ['    <img class="rd-banner" src="' + esc(u) + '" alt="">'] : []; }
+  function rdBannerBack(b, hd) { var im = hd && hd.querySelector(":scope > img.rd-banner"); b.rdBanner = im ? im.getAttribute("src") || "" : ""; }
   function rdHTML(b) {
     var L, cls = (b.theme ? " " + b.theme : "") + (b.scroll ? " " + b.scroll : ""), bar = b.type === "rdone" ? "" : (t(b.rdBar) ? " bar-" + (b.rdBar === "white" ? "white" : "colour" + b.rdBar) : "") + (b.rdPale ? " pale-bar" : ""); // the bar's colour (black unless one is picked), and black words and icons on it
     // on their own: a post, or a comment (with any replies)
@@ -1803,7 +1806,7 @@
       L = ['<div class="mob rd app' + cls + bar + '">', '  <p class="header">', '    <span class="ic ic-close">&#10005;</span>',
         '    <span class="rd-sub"><b>r/' + esc(t(b.rdSub)) + "</b>" + (t(b.rdHere) ? '<span class="rd-here">' + esc(t(b.rdHere)) + "</span>" : "") + "</span>",
         '    <span class="ic ic-search">&#128269;</span>', '    <span class="ic ic-rd-filter">&#9881;</span>', '    <span class="ic ic-menu">&#8942;</span>']
-        .concat(me ? ["    " + circle("avatar", me, null)] : [], ["  </p>", '  <div class="app-screen">']);
+        .concat(me ? ["    " + circle("avatar", me, null)] : [], rdBanner(b), ["  </p>", '  <div class="app-screen">']);
       if (m) {
         L = L.concat(ind(rdPostHTML(b, m, "thread"), 2));
         (m.cms || []).forEach(function (cm) { cms = cms.concat(rdCommentHTML(cm)); });
@@ -1816,7 +1819,7 @@
     }
     // a subreddit's page: the banner, the subreddit's details, how it's sorted, then the posts
     L = ['<div class="mob rd rd-feed app' + cls + bar + '">', '  <p class="header">', '    <span class="ic ic-back">&#8592;</span>', '    <span class="ic ic-search">&#128269;</span>',
-      '    <span class="ic ic-share">&#8618;</span>', '    <span class="ic ic-menu">&#8942;</span>', "  </p>", '  <div class="app-screen">'];
+      '    <span class="ic ic-share">&#8618;</span>', '    <span class="ic ic-menu">&#8942;</span>'].concat(rdBanner(b), ["  </p>", '  <div class="app-screen">']);
     if (b.rdAbout !== false) {
       var det = [t(b.rdMembers) ? esc(t(b.rdMembers)) + " members" : "", t(b.rdOnline) ? '<span class="rd-online">' + esc(t(b.rdOnline)) + " online</span>" : ""].filter(Boolean).join(" &#183; ");
       L.push('    <div class="rd-about">', '      <p class="top">', "        " + rdSubAv(b.rdSubCol, b.rdSubIni, b.rdSub),
@@ -1841,7 +1844,7 @@
       // picking white ticks the black words and icons for you (they can still be unticked)
       if ((b.rdBar || "") !== (b.rdBarWas || "")) { if (b.rdBar === "white") b.rdPale = true; b.rdBarWas = b.rdBar || ""; }
       h.push('<div class="fb-grid"><div>' + field(P + ".rdBar", b.type === "rdfeed" ? "Banner colour" : "Bar colour", { type: "select", re: true, options: [["", "Black"], ["white", "White"]].concat(Object.keys(COLOURS).map(function (k) { return [k, "Colour " + k + ": " + COLOUR_NAMES[k]]; })) }) + "</div><div>" +
-        field(P + ".rdPale", "Black text and icons on the bar", { type: "check" }) + "</div></div>");
+        field(P + ".rdPale", "Black text and icons on the bar", { type: "check" }) + "</div></div>" + field(P + ".rdBanner", "Header picture URL", { type: "url", ph: "https://..." }));
     }
     h.push('<div class="fb-grid"><div>' + field(P + ".rdSub", "Subreddit (no r/)", { ph: "hockey" }) + "</div><div>" + field(P + ".rdSubCol", "Its picture's colour", { type: "select", options: Object.keys(COLOURS).map(function (k) { return [k, "Colour " + k + ": " + COLOUR_NAMES[k]]; }) }) + "</div><div>" +
       field(P + ".rdSubIni", "Letter on it", { ph: (t(b.rdSub).charAt(0) || "h").toUpperCase() }) + "</div></div>");
@@ -3154,6 +3157,7 @@
     "blocks.N.rdSub:rd": "The subreddit's name, without the r/, like hockey.",
     "blocks.N.rdSubCol:rd": "The colour of the subreddit's round picture.",
     "blocks.N.rdSubIni:rd": "The letter on the subreddit's picture. Leave it empty for the first letter of its name.",
+    "blocks.N.rdBanner:rd": "A picture over the bar at the top, like a subreddit's banner. It's cut to fit, and the bar's colour shows if it doesn't load. Leave it empty for just the colour.",
     "blocks.N.rdBar:rd": "The colour of the bar at the top (on a subreddit's page, the banner): black, white, or one of the cast colours.",
     "blocks.N.rdPale:rd": "Turns the bar's words and icons black, for a pale bar or a bright one like Reddit's blue. It ticks itself when you pick white.",
     "blocks.N.rdHere:rd": "The small line under the subreddit's name at the top, like '2.1k people are here'. Leave it empty for none.",
@@ -5039,6 +5043,7 @@
     if (el.classList.contains("rd-feed")) {
       if (els.length !== 1) no();
       b = newBlock("rdfeed"); settings(b, el, "rd", function (c) { var bc = c.match(/^bar-(white|colour(\d+))$/); if (bc) return (b.rdBar = b.rdBarWas = bc[2] || "white"); if (c === "pale-bar") return (b.rdPale = true); return c === "app" || c === "rd-feed"; });
+      rdBannerBack(b, el.querySelector(":scope > p.header"));
       sc = el.querySelector(":scope > div.app-screen"); if (!sc) no();
       var ab = sc.querySelector(":scope > div.rd-about");
       b.rdAbout = !!ab;
@@ -5059,6 +5064,7 @@
       b = newBlock("rdthread"); b.rdSub = ""; settings(b, el, "rd", function (c) { var bc = c.match(/^bar-(white|colour(\d+))$/); if (bc) return (b.rdBar = b.rdBarWas = bc[2] || "white"); if (c === "pale-bar") return (b.rdPale = true); return c === "app"; });
       var hd = el.querySelector(":scope > p.header"), sb = hd && hd.querySelector(".rd-sub"); if (!sb) no();
       b.rdSub = sb.querySelector("b").textContent.replace(/^r\//, ""); var hr = sb.querySelector(".rd-here"); b.rdHere = hr ? hr.textContent : "";
+      rdBannerBack(b, hd);
       var hav = hd.querySelector(":scope > span.avatar");
       if (hav) { var hs = slugIn(hav), same = S.cast.filter(function (c) { return canon(circle("avatar", c, null)) === canon(hav.outerHTML); })[0]; var me = hs ? personBySlug(hs) : same || personByName(words(hav) || "Me", false); if (!hs && !same) looks(me, hav); b.pov = me.id; } else b.pov = "";
       sc = el.querySelector(":scope > div.app-screen"); if (!sc) no();
