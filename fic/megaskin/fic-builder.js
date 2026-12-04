@@ -1509,9 +1509,9 @@
     return ['<div class="mob fb post' + (b.type === "fbfeed" ? "" : fbLookCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "")) + '">'].concat(L, ["</div>"]);
   }
   // the feed: the top bar, "What's on your mind?" with the phone owner's picture, the posts, and the tabs along the bottom
-  // Classic Facebook: the look goes on the post or feed, and only now and 2019-25 have a dark mode
-  var FB_LOOKS = [["", "Facebook now"], ["fbc19", "Facebook (2019 to 2025)"], ["fbc17", "Facebook (2017 to 2019)"], ["fbc13", "Facebook (2013 to 2016)"], ["fbc12", "Facebook (2012 to 2013)"]];
-  function fbDarkOk(b) { return !b.fbLook || b.fbLook === "fbc19"; }
+  // Classic Facebook: the look goes on the post or feed, and only Facebook now has a dark mode
+  var FB_LOOKS = [["", "Facebook now"], ["fbc17", "Facebook (2017 to 2019)"], ["fbc13", "Facebook (2013 to 2016)"]];
+  function fbDarkOk(b) { return !b.fbLook; }
   function fbLookCls(b) { return (b.fbLook ? " " + b.fbLook : "") + (fbDarkOk(b) ? themeCls(b) : ""); }
   // the coloured backgrounds a post can have; own is the writer's colours, from the skin's marked rule
   var FB_BGS = [["", "None"], ["red", "Red"], ["purple", "Purple"], ["blue", "Blue"], ["black", "Black"], ["yellow", "Yellow"], ["pink", "Pink"],
@@ -1522,7 +1522,7 @@
     if (b.type !== "fbfeed") return posts.join("\n\n");
     var me = char(b.pov) || S.cast[0];
     var L = ['<div class="mob fb-feed app' + fbLookCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '<div class="app-screen">',
-      '<p class="header"><span class="ic ic-ig-lines">&#8801;</span><span class="logo">' + (b.fbLook === "fbc12" || b.fbLook === "fbc13" ? "News Feed" : "facebook") + '</span><span class="ic ic-add">+</span><span class="ic ic-search">&#128269;</span><span class="ic ic-x-chat-outline">&#128172;</span></p>',
+      '<p class="header"><span class="ic ic-ig-lines">&#8801;</span><span class="logo">' + (b.fbLook === "fbc13" ? "News Feed" : "facebook") + '</span><span class="ic ic-add">+</span><span class="ic ic-search">&#128269;</span><span class="ic ic-x-chat-outline">&#128172;</span></p>',
       '<p class="fb-composer">' + (me ? circle("avatar", me, null) : "") + '<span class="msgbar">What\'s on your mind?</span><span class="ic ic-image">&#128444;</span></p>'];
     L = L.concat(posts, ["</div>"]);
     L.push('<p class="nav">' + FB_TABS.map(function (x, k) { return "<span" + (k === (+b.fbTab || 0) ? ' class="on"' : "") + '><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("") + "</p>");
@@ -2207,7 +2207,7 @@
     "blocks.N.msgs.N.from:fb": "Who's posting. Their picture and name go at the top: from their profile, or the picture and name in the cast.",
     "blocks.N.msgs.N.time:fb": "When it was posted, like '2h' or 'Yesterday at 21:04'. It goes under their name.",
     "blocks.N.msgs.N.aud:fb": "The little picture after the time: the globe for a public post, two people for friends only, or a lock for only them.",
-    "blocks.N.fbLook:fb": "Which Facebook to copy: the app now, or one of the older looks (Classic Facebook), from the glossy blue of 2012 to the 2019 look. The posts, comments and replies are made the same way in every look. Only now and 2019 to 2025 have a dark mode. The older looks need the Classic Facebook CSS.",
+    "blocks.N.fbLook:fb": "Which Facebook to copy: the app now, or one of the older looks (Classic Facebook), 2013 to 2016 or 2017 to 2019. The posts, comments and replies are made the same way in every look. Only Facebook now has a dark mode. The older looks need the Classic Facebook CSS.",
     "blocks.N.msgs.N.text:fb": "The post's words. Leave an empty line between paragraphs. @ and the name of anyone in the cast, like @Shane Hollander, goes bold and blue, like a tag. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.msgs.N.fbReacts:fb": "The reaction emoji beside the numbers, like 👍❤️😆. Facebook shows up to three.",
     "blocks.N.msgs.N.fbBg:fb": "Puts the post's words big and bold on a colour, like Facebook's coloured posts. It takes the place of the words and the photo. 'My own colours' uses the colours you set in the skin's CSS, in the rule marked CHANGE THE BACKGROUND HERE.",
@@ -5690,7 +5690,7 @@
   READERS.fb = function (els) {
     if (els[0].classList.contains("fb-feed")) return fbFeedBack(els);
     var b = newBlock("fbone");
-    var look = function (c) { if (/^fbc(12|13|17|19)$/.test(c)) { b.fbLook = c; return true; } return c === "post"; };
+    var look = function (c) { if (/^fbc(13|17)$/.test(c)) { b.fbLook = c; return true; } return c === "post"; };
     b.fbLook = ""; settings(b, els[0], "fb", look);
     els.forEach(function (el) {
       var keep = { theme: b.theme, width: b.width, scroll: b.scroll, fbLook: b.fbLook };
@@ -5707,7 +5707,7 @@
   };
   function fbFeedBack(els) {
     var b = newBlock("fbfeed"); if (els.length !== 1) no();
-    settings(b, els[0], "fb-feed", function (c) { if (/^fbc(12|13|17|19)$/.test(c)) { b.fbLook = c; return true; } return c === "app"; });
+    settings(b, els[0], "fb-feed", function (c) { if (/^fbc(13|17)$/.test(c)) { b.fbLook = c; return true; } return c === "app"; });
     if (b.theme && !fbDarkOk(b)) no();
     var ks = kids(els[0]); if (ks.length !== 2 || !is(ks[0], "div.app-screen") || !is(ks[1], "p.nav")) no();
     b.fbTab = String(Math.max(0, kids(ks[1]).findIndex(function (x) { return x.classList.contains("on"); })));
@@ -6557,6 +6557,12 @@
             st.replaceChild(sp, st.firstChild); hit = true;
           }
         });
+      });
+      // Classic Facebook kept two looks: 2012-13 posts become 2013-16, and 2019-25 ones are Facebook now (keeping dark mode)
+      [c].concat(Array.prototype.slice.call(c.querySelectorAll(".mob.fb.post, .fb-feed"))).forEach(function (x) {
+        if (!x.matches(".mob.fb.post, .fb-feed")) return;
+        if (x.classList.contains("fbc12")) { x.classList.replace("fbc12", "fbc13"); hit = true; }
+        if (x.classList.contains("fbc19")) { x.classList.remove("fbc19"); hit = true; }
       });
       // Messenger's thumbs up at the end of the message bar was an fbm-like span (or just the emoji): now it's an icon
       if (c.matches(".mob.fbm")) Array.prototype.slice.call(c.querySelectorAll(":scope > p.footer")).forEach(function (f) {
