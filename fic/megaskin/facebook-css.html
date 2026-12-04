@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 25: Facebook CSS | jockles.com</title>
+  <title>Megaskin, Chapter 27: Facebook CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="megaskin.css?v=f6fc48eb" id="creator-style">
@@ -38,50 +38,50 @@
       <p class="chapter-nav"><a href="facebook.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="facebook-classic.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 25: Facebook CSS</h3>
+        <h3 class="chapter-title">Chapter 27: Facebook CSS</h3>
         <div id="workskin">
 <p>This chapter goes through the CSS for the Facebook posts in the last chapter.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s25-1">25.1 Getting the CSS</a></li>
-  <li><a href="#s25-2">25.2 How the Module is Laid Out</a></li>
-  <li><a href="#s25-3">25.3 The Post</a>
+  <li><a href="#s27-1">27.1 Getting the CSS</a></li>
+  <li><a href="#s27-2">27.2 How the Module is Laid Out</a></li>
+  <li><a href="#s27-3">27.3 The Post</a>
     <ul>
-      <li><a href="#s25-3-1">25.3.1 The Top Line</a></li>
-      <li><a href="#s25-3-2">25.3.2 The Words and the Photo</a></li>
+      <li><a href="#s27-3-1">27.3.1 The Top Line</a></li>
+      <li><a href="#s27-3-2">27.3.2 The Words and the Photo</a></li>
     </ul>
   </li>
-  <li><a href="#s25-4">25.4 Reactions and Buttons</a></li>
-  <li><a href="#s25-5">25.5 Comments</a>
+  <li><a href="#s27-4">27.4 Reactions and Buttons</a></li>
+  <li><a href="#s27-5">27.5 Comments</a>
     <ul>
-      <li><a href="#s25-5-1">25.5.1 The Comment Box</a></li>
+      <li><a href="#s27-5-1">27.5.1 The Comment Box</a></li>
     </ul>
   </li>
-  <li><a href="#s25-6">25.6 The Feed</a></li>
-  <li><a href="#s25-7">25.7 Messenger</a></li>
-  <li><a href="#s25-8">25.8 Dark Theme</a></li>
-  <li><a href="#s25-9">25.9 Icons</a></li>
+  <li><a href="#s27-6">27.6 The Feed</a></li>
+  <li><a href="#s27-7">27.7 Messenger</a></li>
+  <li><a href="#s27-8">27.8 Dark Theme</a></li>
+  <li><a href="#s27-9">27.9 Icons</a></li>
 </ul>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
-<h3 id="s25-1">25.1 Getting the CSS</h3>
+<h3 id="s27-1">27.1 Getting the CSS</h3>
 
 <p>The CSS is here: <a href="css/facebook.css">jockles.com/fic/megaskin/css/facebook.css</a>. Paste the <a href="core-css.html">core</a> into your work skin first, then this underneath.</p>
 
-<h3 id="s25-2">25.2 How the Module is Laid Out</h3>
+<h3 id="s27-2">27.2 How the Module is Laid Out</h3>
 
 <p>The post comes first: the box, the top line, the words and the photo. Then the reactions and buttons, then the comments and the comment box, then the feed, then Messenger. The dark theme comes next, and the icons are at the end.</p>
 
-<h3 id="s25-3">25.3 The Post</h3>
+<h3 id="s27-3">27.3 The Post</h3>
 
 <pre><code>#workskin .mob.fb { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }</code></pre>
 
 <p>The post is white with a thin grey edge, in Facebook's plain sans-serif.</p>
 
-<h4 id="s25-3-1">25.3.1 The Top Line</h4>
+<h4 id="s27-3-1">27.3.1 The Top Line</h4>
 
 <pre><code>/* top: picture, name, time, and the ... menu on the right */
 #workskin .fb .top { position: relative; min-height: 40px; margin: 0; padding: 0.75em 2.6em 0.5em 3.95em; }
@@ -105,7 +105,7 @@
 
 </details>
 
-<h4 id="s25-3-2">25.3.2 The Words and the Photo</h4>
+<h4 id="s27-3-2">27.3.2 The Words and the Photo</h4>
 
 <pre><code>/* the words, and a photo the width of the post */
 #workskin .fb .text { margin: 0; padding: 0 0.8em 0.1em 0.8em; }
@@ -275,7 +275,7 @@
 
 </details>
 
-<h3 id="s25-4">25.4 Reactions and Buttons</h3>
+<h3 id="s27-4">27.4 Reactions and Buttons</h3>
 
 <pre><code>/* counts: the reaction emoji, then the numbers. Now, only the emoji show, on the right; the buttons below show the numbers */
 #workskin .fb .counts { display: flex; align-items: center; float: right; height: 2.95em; margin: 0; padding: 0 0.8em; color: #65676b; font-size: 0.88em; }
@@ -349,7 +349,7 @@
 
 </details>
 
-<h3 id="s25-5">25.5 Comments</h3>
+<h3 id="s27-5">27.5 Comments</h3>
 
 <pre><code>/* each comment: the picture (&lt;p class="avatar colour5"&gt;SH&lt;/p&gt;), a main line (name, words, and any reactions last: &lt;span class="reacts"&gt;&amp;#10084;&amp;#65039; 2&lt;/span&gt;), and a bottom line (time, Like, Reply).
    A reply goes inside the comment it answers, and every level in gets a little smaller */
@@ -379,7 +379,7 @@
 
 </details>
 
-<h4 id="s25-5-1">25.5.1 The Comment Box</h4>
+<h4 id="s27-5-1">27.5.1 The Comment Box</h4>
 
 <pre><code>/* the comment box at the bottom */
 #workskin .fb .footer { margin: 0; padding: 0.5em 0.8em; border-top: 1px solid #ced0d4; color: #65676b; }
@@ -387,7 +387,7 @@
 
 <p>A grey line across, then a rounded grey box for writing in.</p>
 
-<h3 id="s25-6">25.6 The Feed</h3>
+<h3 id="s27-6">27.6 The Feed</h3>
 
 <pre><code>/* the home screen: the top bar, the "What's on your mind?" box and the posts scroll together, and the tabs stay at the bottom */
 #workskin .mob.fb-feed { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }
@@ -437,7 +437,7 @@
 
 </details>
 
-<h3 id="s25-7">25.7 Messenger</h3>
+<h3 id="s27-7">27.7 Messenger</h3>
 
 <pre><code>/* a chat: the top bar (back, picture, name and "Active now", call buttons), the messages, and the message bar */
 #workskin .mob.fbm { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }
@@ -483,7 +483,7 @@
 
 <p>The message bar is a row: the buttons, the rounded grey "Aa" box taking up the space in the middle, then the blue thumbs up.</p>
 
-<h3 id="s25-8">25.8 Dark Theme</h3>
+<h3 id="s27-8">27.8 Dark Theme</h3>
 
 <pre><code>/* ---------- Facebook: Dark theme (theme-dark) ---------- */
 #workskin .mob.fb.theme-dark { border-color: #3e4042; background: #242526; color: #e4e6eb; }
@@ -558,7 +558,7 @@
 
 <p>With <code>theme-dark</code>, a post or the feed goes dark grey with light text, and a Messenger chat goes black. The greys get lighter, the blue gets brighter, and the lines and boxes get darker to match. Each rule is there twice, once for a post on its own and once for a post in a dark feed, which is why the posts in a feed don't need <code>theme-dark</code> of their own.</p>
 
-<h3 id="s25-9">25.9 Icons</h3>
+<h3 id="s27-9">27.9 Icons</h3>
 
 <pre><code>/* ---------- Facebook: Icons ---------- */
 /* the icons are pictures, with a symbol behind them for readers with the workskin off: &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt; */

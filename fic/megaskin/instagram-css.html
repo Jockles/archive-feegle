@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 13: Instagram CSS | jockles.com</title>
+  <title>Megaskin, Chapter 15: Instagram CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="megaskin.css?v=f6fc48eb" id="creator-style">
@@ -38,65 +38,65 @@
       <p class="chapter-nav"><a href="instagram.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="instagram-classic.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 13: Instagram CSS</h3>
+        <h3 class="chapter-title">Chapter 15: Instagram CSS</h3>
         <div id="workskin">
 <p>Thanks to gadaursan and shysonata, whose <a href="https://archiveofourown.org/works/8631214"><em>Repository: Work Skins</em></a> and <a href="https://archiveofourown.org/works/79674881"><em>Work Skin - Instagram Image Post</em></a> this module is built on, and to mystyrust, whose fic <a href="https://archiveofourown.org/works/62188714"><em>chat, is this real?</em></a> I used as a reference throughout. Copied and adapted from them: the post layout, hidden-text emojis, the Follow link, verified tick, stories ring, button counts and &#8220;liked by&#8221; faces from shysonata, and the clickable like button and the idea for the photo carousel (with sliding added) from mystyrust.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s13-1">13.1 Getting the CSS</a></li>
-  <li><a href="#s13-2">13.2 How the Module is Laid Out</a></li>
-  <li><a href="#s13-3">13.3 The Container</a>
+  <li><a href="#s15-1">15.1 Getting the CSS</a></li>
+  <li><a href="#s15-2">15.2 How the Module is Laid Out</a></li>
+  <li><a href="#s15-3">15.3 The Container</a>
     <ul>
-      <li><a href="#s13-3-1">13.3.1 The Feed</a></li>
-      <li><a href="#s13-3-2">13.3.2 The Post</a></li>
+      <li><a href="#s15-3-1">15.3.1 The Feed</a></li>
+      <li><a href="#s15-3-2">15.3.2 The Post</a></li>
     </ul>
   </li>
-  <li><a href="#s13-4">13.4 Normal Posts</a>
+  <li><a href="#s15-4">15.4 Normal Posts</a>
     <ul>
-      <li><a href="#s13-4-1">13.4.1 The Buttons</a></li>
-      <li><a href="#s13-4-2">13.4.2 Clickable Buttons</a></li>
-      <li><a href="#s13-4-3">13.4.3 Liked By, With Faces</a></li>
+      <li><a href="#s15-4-1">15.4.1 The Buttons</a></li>
+      <li><a href="#s15-4-2">15.4.2 Clickable Buttons</a></li>
+      <li><a href="#s15-4-3">15.4.3 Liked By, With Faces</a></li>
     </ul>
   </li>
-  <li><a href="#s13-5">13.5 Photos</a>
+  <li><a href="#s15-5">15.5 Photos</a>
     <ul>
-      <li><a href="#s13-5-1">13.5.1 The Photo</a></li>
-      <li><a href="#s13-5-2">13.5.2 Square and Tall Photos</a></li>
-      <li><a href="#s13-5-3">13.5.3 The Carousel</a></li>
-      <li><a href="#s13-5-4">13.5.4 Tagged People</a></li>
+      <li><a href="#s15-5-1">15.5.1 The Photo</a></li>
+      <li><a href="#s15-5-2">15.5.2 Square and Tall Photos</a></li>
+      <li><a href="#s15-5-3">15.5.3 The Carousel</a></li>
+      <li><a href="#s15-5-4">15.5.4 Tagged People</a></li>
     </ul>
   </li>
-  <li><a href="#s13-6">13.6 Characters</a>
+  <li><a href="#s15-6">15.6 Characters</a>
     <ul>
-      <li><a href="#s13-6-1">13.6.1 The Account Line Extras</a></li>
-      <li><a href="#s13-6-2">13.6.2 The Stories Ring</a></li>
-      <li><a href="#s13-6-3">13.6.3 Collab Posts</a></li>
-      <li><a href="#s13-6-4">13.6.4 Private Accounts</a></li>
+      <li><a href="#s15-6-1">15.6.1 The Account Line Extras</a></li>
+      <li><a href="#s15-6-2">15.6.2 The Stories Ring</a></li>
+      <li><a href="#s15-6-3">15.6.3 Collab Posts</a></li>
+      <li><a href="#s15-6-4">15.6.4 Private Accounts</a></li>
     </ul>
   </li>
-  <li><a href="#s13-7">13.7 DMs</a></li>
-  <li><a href="#s13-8">13.8 Links, Scrolling and Themes</a></li>
-  <li><a href="#s13-9">13.9 Switching Parts Off for the Whole Fic</a></li>
-  <li><a href="#s13-10">13.10 Taking Parts Out</a></li>
+  <li><a href="#s15-7">15.7 DMs</a></li>
+  <li><a href="#s15-8">15.8 Links, Scrolling and Themes</a></li>
+  <li><a href="#s15-9">15.9 Switching Parts Off for the Whole Fic</a></li>
+  <li><a href="#s15-10">15.10 Taking Parts Out</a></li>
 </ul>
 
 <p>This chapter goes through the CSS for the Instagram posts and DMs in the last chapter. Posts (<code>ig</code>) sit in the feed (<code>ig-feed</code>), and they're the interesting part, with the clickable like and save buttons and the icons drawn in CSS. DMs (<code>igdm</code>) are built like iMessage, so they're quick. At the end there's a section on switching parts of every post off for your whole fic, without editing each one.</p>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together. The longest bits of CSS are folded away in boxes of their own.</p>
 
-<h3 id="s13-1">13.1 Getting the CSS</h3>
+<h3 id="s15-1">15.1 Getting the CSS</h3>
 
 <p>The Instagram CSS is here: <a href="css/instagram.css">jockles.com/fic/megaskin/css/instagram.css</a>. It needs the core CSS too, so paste the <a href="core-css.html">core</a> into your work skin first and this underneath it.</p>
 
-<h3 id="s13-2">13.2 How the Module is Laid Out</h3>
+<h3 id="s15-2">15.2 How the Module is Laid Out</h3>
 
 <p>The usual order - the main rules, Links and Dark theme - with a <strong>Scrolling</strong> section before the themes, like Twitter/X, and Icons at the end. A post has no <code>mob-body</code>, so the core's scrolling doesn't reach it, and it gets its own.</p>
 
-<h3 id="s13-3">13.3 The Container</h3>
+<h3 id="s15-3">15.3 The Container</h3>
 
-<h4 id="s13-3-1">13.3.1 The Feed</h4>
+<h4 id="s15-3-1">15.3.1 The Feed</h4>
 
 <pre><code>#workskin .ig-feed .ig {
   width: auto;
@@ -186,7 +186,7 @@
 
 </details>
 
-<h4 id="s13-3-2">13.3.2 The Post</h4>
+<h4 id="s15-3-2">15.3.2 The Post</h4>
 
 <pre><code>#workskin .ig {
   background: #ffffff;
@@ -247,9 +247,9 @@
 
 </details>
 
-<h3 id="s13-4">13.4 Normal Posts</h3>
+<h3 id="s15-4">15.4 Normal Posts</h3>
 
-<h4 id="s13-4-1">13.4.1 The Buttons</h4>
+<h4 id="s15-4-1">15.4.1 The Buttons</h4>
 
 <pre><code>#workskin .ig .stats {
   display: flex;
@@ -294,7 +294,7 @@
 
 </details>
 
-<h4 id="s13-4-2">13.4.2 Clickable Buttons</h4>
+<h4 id="s15-4-2">15.4.2 Clickable Buttons</h4>
 
 <p>This is the part that comes from mystyrust's fic <em>chat, is this real?</em> (see the credits). There's no way to run a script on AO3, so nothing can react to a click - except the <code>&lt;details&gt;</code> tag. A details tag is a box that opens and closes when you click its <code>&lt;summary&gt;</code>, and when it's open, the browser gives it an <code>open</code> attribute. CSS can see that, so it can show one thing when it's closed and another when it's open:</p>
 
@@ -339,15 +339,15 @@
 
 <p>The row is a flex row, so the gaps between buttons are the same whether or not there are line breaks between them in your code (AO3 takes those out). <code>margin-left: auto</code> pushes the save button to the far right. A liked heart swaps its picture for Instagram's red one, and a saved bookmark for a filled-in one, either when the reader clicks or when the button has <code>liked</code> or <code>saved</code> on it.</p>
 
-<h4 id="s13-4-3">13.4.3 Liked By, With Faces</h4>
+<h4 id="s15-4-3">15.4.3 Liked By, With Faces</h4>
 
 <pre><code>#workskin .ig .counts.liked-by { font-weight: normal; }</code></pre>
 
 <p>The little faces are the same <code>faces</code> row every app uses, so their CSS is in the Core (see Faces in the Core CSS chapter). Instagram only makes the "Liked by" words normal weight, with the names in bold.</p>
 
-<h3 id="s13-5">13.5 Photos</h3>
+<h3 id="s15-5">15.5 Photos</h3>
 
-<h4 id="s13-5-1">13.5.1 The Photo</h4>
+<h4 id="s15-5-1">15.5.1 The Photo</h4>
 
 <pre><code>#workskin .ig .photo {
   display: block;
@@ -365,7 +365,7 @@
 
 <p>Without <code>real</code>, it's a grey box with lots of padding, for a description. <code>real</code> takes the padding away so the picture goes right to the edges, at its own shape.</p>
 
-<h4 id="s13-5-2">13.5.2 Square and Tall Photos</h4>
+<h4 id="s15-5-2">15.5.2 Square and Tall Photos</h4>
 
 <p>The shape comes from <code>aspect-ratio</code>: <code>1</code> for square, and <code>0.75</code> (3 wide by 4 high) for tall.</p>
 
@@ -409,7 +409,7 @@
 
 </details>
 
-<h4 id="s13-5-3">13.5.3 The Carousel</h4>
+<h4 id="s15-5-3">15.5.3 The Carousel</h4>
 
 <p>The carousel uses the same trick as the clickable like button: a <code>&lt;details&gt;</code> block that opens when you tap it.</p>
 
@@ -548,7 +548,7 @@
 
 </details>
 
-<h4 id="s13-5-4">13.5.4 Tagged People</h4>
+<h4 id="s15-5-4">15.5.4 Tagged People</h4>
 
 <p>The tagged people list is a <code>&lt;details&gt;</code> block, so it opens and closes with a click.</p>
 
@@ -732,9 +732,9 @@
 
 </details>
 
-<h3 id="s13-6">13.6 Characters</h3>
+<h3 id="s15-6">15.6 Characters</h3>
 
-<h4 id="s13-6-1">13.6.1 The Account Line Extras</h4>
+<h4 id="s15-6-1">15.6.1 The Account Line Extras</h4>
 
 <pre><code>#workskin .ig .top .menu {
   position: absolute;
@@ -792,7 +792,7 @@
 
 </details>
 
-<h4 id="s13-6-2">13.6.2 The Stories Ring</h4>
+<h4 id="s15-6-2">15.6.2 The Stories Ring</h4>
 
 <pre><code>#workskin .ig .top .avatar.story {
   box-sizing: content-box;
@@ -815,7 +815,7 @@
 
 </details>
 
-<h4 id="s13-6-3">13.6.3 Collab Posts</h4>
+<h4 id="s15-6-3">15.6.3 Collab Posts</h4>
 
 <p>A collab post's two pictures sit in a 36px box.</p>
 
@@ -859,7 +859,7 @@
 
 </details>
 
-<h4 id="s13-6-4">13.6.4 Private Accounts</h4>
+<h4 id="s15-6-4">15.6.4 Private Accounts</h4>
 
 <pre><code>#workskin .ig .top .lock,
 #workskin .ig .ig-person .lock {
@@ -883,7 +883,7 @@
 
 </details>
 
-<h3 id="s13-7">13.7 DMs</h3>
+<h3 id="s15-7">15.7 DMs</h3>
 
 <pre><code>#workskin .igdm .out {
   margin-left: auto;
@@ -903,7 +903,7 @@
 
 </details>
 
-<h3 id="s13-8">13.8 Links, Scrolling and Themes</h3>
+<h3 id="s15-8">15.8 Links, Scrolling and Themes</h3>
 
 <pre><code>#workskin .ig .fake-link, #workskin .ig a:not(.tl) { color: #00376b; }
 
@@ -963,7 +963,7 @@
 
 #workskin .ig-feed.theme-dark .logo.script { background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-Logo-text-white.png); }</code></pre>
 
-<h3 id="s13-9">13.9 Switching Parts Off for the Whole Fic</h3>
+<h3 id="s15-9">15.9 Switching Parts Off for the Whole Fic</h3>
 
 <p>You can leave anything out of a single post's HTML. But if you never want something on <em>any</em> post, it's quicker to switch it off once in the CSS. Paste any of these at the very bottom of your work skin - below everything else, so they win:</p>
 
@@ -996,7 +996,7 @@
 
 <p>Readers with the workskin switched off will still see anything you've switched off this way, because it's still in your HTML. That's usually what you want - a "Follow" or a count doesn't hurt anyone - but if it isn't, leave it out of the HTML instead.</p>
 
-<h3 id="s13-10">13.10 Taking Parts Out</h3>
+<h3 id="s15-10">15.10 Taking Parts Out</h3>
 
 <p>To make your skin shorter, search the Instagram part of the skin for the class names and delete every rule with them in, including in the dark block. Names like <code>header</code> and <code>tick</code> are shared with other apps, so only delete the rules that start <code>#workskin .ig</code>:</p>
 

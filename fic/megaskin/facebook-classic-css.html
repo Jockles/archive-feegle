@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 27: Classic Facebook CSS | jockles.com</title>
+  <title>Megaskin, Chapter 29: Classic Facebook CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="megaskin.css?v=f6fc48eb" id="creator-style">
@@ -38,34 +38,34 @@
       <p class="chapter-nav"><a href="facebook-classic.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="reddit.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 27: Classic Facebook CSS</h3>
+        <h3 class="chapter-title">Chapter 29: Classic Facebook CSS</h3>
         <div id="workskin">
 <p>This chapter goes through the CSS for the Classic Facebook looks in the last chapter.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s27-1">27.1 Getting the CSS</a></li>
-  <li><a href="#s27-2">27.2 How the Module is Laid Out</a></li>
-  <li><a href="#s27-3">27.3 What Both Looks Share</a></li>
-  <li><a href="#s27-4">27.4 2013-16</a></li>
-  <li><a href="#s27-5">27.5 2017-19</a></li>
-  <li><a href="#s27-6">27.6 Icons</a></li>
+  <li><a href="#s29-1">29.1 Getting the CSS</a></li>
+  <li><a href="#s29-2">29.2 How the Module is Laid Out</a></li>
+  <li><a href="#s29-3">29.3 What Both Looks Share</a></li>
+  <li><a href="#s29-4">29.4 2013-16</a></li>
+  <li><a href="#s29-5">29.5 2017-19</a></li>
+  <li><a href="#s29-6">29.6 Icons</a></li>
 </ul>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
-<h3 id="s27-1">27.1 Getting the CSS</h3>
+<h3 id="s29-1">29.1 Getting the CSS</h3>
 
 <p>The CSS is here: <a href="css/facebook-classic.css">jockles.com/fic/megaskin/css/facebook-classic.css</a>. Paste the <a href="core-css.html">core</a> into your work skin first, then this underneath. You don't need the Facebook CSS as well, but it does no harm if you have both.</p>
 
-<h3 id="s27-2">27.2 How the Module is Laid Out</h3>
+<h3 id="s29-2">29.2 How the Module is Laid Out</h3>
 
 <p>The module starts with copies of the Facebook rules it needs: the post, the comments, the feed and the icons, between <code>COPIES OF FACEBOOK RULES</code> and <code>end of the copies</code>. They're taught in the <a href="facebook-css.html">Facebook CSS</a> chapter. If you change one, change both. Then come the rules both looks share, then each look, and the white icons for the blue bars at the end.</p>
 
 <p>Each look's rules start with its class, so <code>.fbc13</code> only changes the 2013-16 look.</p>
 
-<h3 id="s27-3">27.3 What Both Looks Share</h3>
+<h3 id="s29-3">29.3 What Both Looks Share</h3>
 
 <pre><code>/* the counts are a line of their own: reactions on the left, comments and shares after them */
 #workskin .fbc13 .counts,
@@ -137,7 +137,7 @@
 
 </details>
 
-<h3 id="s27-4">27.4 2013-16</h3>
+<h3 id="s29-4">29.4 2013-16</h3>
 
 <pre><code>#workskin .mob.fb-feed.fbc13 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #141823; }
 #workskin .fbc13 .app-screen { background: #d3d6db; }
@@ -188,7 +188,7 @@
 
 </details>
 
-<h3 id="s27-5">27.5 2017-19</h3>
+<h3 id="s29-5">29.5 2017-19</h3>
 
 <pre><code>#workskin .fbc17 .app-screen { background: #dddfe2; }
 #workskin .fbc17 .header { background: #4267b2; }
@@ -231,7 +231,7 @@
 
 </details>
 
-<h3 id="s27-6">27.6 Icons</h3>
+<h3 id="s29-6">29.6 Icons</h3>
 
 <pre><code>#workskin .fbc13 .header .ic.ic-ig-lines,
 #workskin .fbc17 .header .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-white.png); }
