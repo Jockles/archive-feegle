@@ -1699,18 +1699,26 @@
   function rdNameHTML(c) { return isProfile(c) ? pSpan("handle", c, null, rdName(c)) : esc(nameOf(c)); }
   // the subreddit's round picture: a colour and a letter
   function rdSubAv(col, ini, sub) { return '<span class="avatar colour' + esc(t(col) || "4") + '">' + esc(t(ini) || (t(sub).charAt(0) || "r").toUpperCase()) + "</span>"; }
-  // the number after a click on the up arrow: one more, or one less if it starts upvoted (a number like 1.2k stays the same unless typed)
-  function rdOn(n, voted, on) {
-    if (t(on)) return t(on);
+  // a vote count plus or minus some votes (a number like 1.2k stays the same unless typed)
+  function rdAdd(n, d) {
     n = t(n); if (!/^\d[\d,]*$/.test(n)) return n;
-    var v = +n.replace(/,/g, "") + (voted === "upvoted" ? -1 : 1), out = String(Math.max(0, v));
+    var out = String(Math.max(0, +n.replace(/,/g, "") + d));
     return /,/.test(n) ? out.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : out;
   }
-  // votes: a details box that changes the number when it's clicked, or a line that just shows it
-  function rdVotes(cls, n, click, voted, on) {
-    var c = cls + (voted ? " " + voted : "");
-    if (click) return '<details class="' + c + ' tog"><summary>' + RD_UP + '<span class="count"><span class="off">' + esc(t(n)) + '</span><span class="on">' + esc(rdOn(n, voted, on)) + "</span></span>" + RD_DOWN + "</summary></details>";
-    return '<p class="' + c + '">' + RD_UP + '<span class="count">' + esc(t(n)) + "</span>" + RD_DOWN + "</p>";
+  // clickable votes: the number with no vote, after an upvote, and after a downvote.
+  // rdN is the number shown at the start, so a post that starts upvoted shows the upvoted number
+  function rdNums(o) {
+    var d = o.rdVoted === "upvoted" ? -1 : o.rdVoted === "downvoted" ? 1 : 0, off = rdAdd(o.rdN, d);
+    return [t(o.rdOff) || off, t(o.rdPlus) || rdAdd(off, 1), t(o.rdMinus) || rdAdd(off, -1)];
+  }
+  // votes: up and down buttons that change the number when they're clicked (open to start voted), or a line that just shows it
+  function rdVotes(cls, o) {
+    if (o.rdClick) {
+      var x = rdNums(o);
+      return '<div class="' + cls + ' tog"><details class="up"' + (o.rdVoted === "upvoted" ? " open" : "") + "><summary>" + RD_UP + '</summary></details><details class="down"' + (o.rdVoted === "downvoted" ? " open" : "") + "><summary>" + RD_DOWN + "</summary></details>" +
+        '<p class="count"><span class="off">' + esc(x[0]) + '</span><span class="plus">' + esc(x[1]) + '</span><span class="minus">' + esc(x[2]) + "</span></p></div>";
+    }
+    return '<p class="' + cls + (o.rdVoted ? " " + o.rdVoted : "") + '">' + RD_UP + '<span class="count">' + esc(t(o.rdN)) + "</span>" + RD_DOWN + "</p>";
   }
   // an embedded video gets frameborder="0", like the chapter's
   function rdFrame(v) { return v.replace(/^<iframe src="([^"]*)" title=/, '<iframe src="$1" frameborder="0" title='); }
@@ -1770,7 +1778,7 @@
     if (t(m.text)) L = L.concat(['  <div class="text">'], t(m.text).split(/\n\s*\n/).map(function (p) { return "    <p>" + rdText(p) + "</p>"; }), ["  </div>"]);
     L = L.concat(ind(rdMedia(m), 1));
     if (!m.rdNoStats) {
-      L.push('  <div class="stats">', "    " + rdVotes("stat votes", m.rdN, m.rdClick, m.rdVoted, m.rdOn),
+      L.push('  <div class="stats">', "    " + rdVotes("stat votes", m),
         '    <p class="stat comments"><span class="ic ic-comment">&#128172;</span>' + (t(m.rdC) ? '<span class="count">' + esc(t(m.rdC)) + "</span>" : "") + "</p>",
         m.rdAward ? '    <p class="stat award"><span class="ic ic-rd-award">&#127941;</span></p>' : '    <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span></p>',
         '    <p class="stat share"><span class="ic ic-share">&#8618;</span></p>', "  </div>");
@@ -1787,7 +1795,7 @@
       '  <div class="main">' + t(cm.text).split(/\n\s*\n/).map(function (p) { return "<p>" + rdText(p) + "</p>"; }).join("") + "</div>",
       '  <div class="bottom">', '    <p class="menu"><span class="ic ic-menu">&#8942;</span></p>', '    <p class="reply"><span class="ic ic-reply">&#8617;</span><span class="word">Reply</span></p>'];
     if (!cm.noAward) L.push('    <p class="award"><span class="ic ic-rd-award">&#127941;</span></p>');
-    L.push("    " + rdVotes("votes", cm.rdN, cm.rdClick, cm.rdVoted, cm.rdOn), "  </div>");
+    L.push("    " + rdVotes("votes", cm), "  </div>");
     (cm.replies || []).forEach(function (r) { L = L.concat(ind(rdCommentHTML(r), 1)); });
     return L.concat(["</div>"]);
   }
@@ -1864,7 +1872,9 @@
   var RD_VOTED = [["", "Not voted"], ["upvoted", "Upvoted"], ["downvoted", "Downvoted"]];
   function rdVoteRow(Q, o) {
     return '<div class="fb-grid"><div>' + field(Q + ".rdN", "Votes", { ph: "892" }) + "</div><div>" + field(Q + ".rdVoted", "Their vote", { type: "select", re: true, options: RD_VOTED }) + "</div><div>" +
-      field(Q + ".rdClick", "Readers can click it", { type: "check", re: true }) + "</div>" + (o.rdClick && t(o.rdN) ? "<div>" + field(Q + ".rdOn", "Votes after a click", { ph: rdOn(o.rdN, o.rdVoted, "") }) + "</div>" : "") + "</div>";
+      field(Q + ".rdClick", "Readers can click it", { type: "check", re: true }) + "</div></div>" +
+      (o.rdClick && t(o.rdN) ? '<div class="fb-grid"><div>' + field(Q + ".rdOff", "With no vote", { ph: rdAdd(o.rdN, o.rdVoted === "upvoted" ? -1 : o.rdVoted === "downvoted" ? 1 : 0) }) + "</div><div>" +
+        field(Q + ".rdPlus", "After an upvote", { ph: rdNums({ rdN: o.rdN, rdVoted: o.rdVoted, rdOff: o.rdOff })[1] }) + "</div><div>" + field(Q + ".rdMinus", "After a downvote", { ph: rdNums({ rdN: o.rdN, rdVoted: o.rdVoted, rdOff: o.rdOff })[2] }) + "</div></div>" : "");
   }
   function rdRow(b, bi, m, mi) {
     var P = "blocks." + bi + ".msgs." + mi, h = [], feed = b.type === "rdfeed";
@@ -3189,7 +3199,7 @@
     "blocks.N.msgs.N.rdC:rd": "How many comments. It shows on the comment button, and doesn't have to match the comments below. Leave it empty for just the button.",
     "blocks.N.msgs.N.rdAward:rd": "Swaps the crosspost button for the award button."
   });
-  ["from", "time", "deleted", "rdTag", "noAward", "text", "rdN", "rdVoted", "rdClick", "rdOn"].forEach(function (k) {
+  ["from", "time", "deleted", "rdTag", "noAward", "text", "rdN", "rdVoted", "rdClick", "rdOff", "rdPlus", "rdMinus"].forEach(function (k) {
     var x = { from: "Who wrote this comment. Their username comes from their profile, or the name in the cast.", time: "When, like 3h. It goes after their name.",
       deleted: "A deleted comment: a grey ? and [deleted] in place of who wrote it. Type what it says in the box, like 'Comment removed by moderator'.",
       rdTag: "OP marks the person who posted, and MOD a moderator. It goes after their name.",
@@ -3198,9 +3208,11 @@
       rdN: "How many votes, like 412 or 2.1k.",
       rdVoted: "Starts it upvoted or downvoted, as if the person reading voted.",
       rdClick: "Readers can click the votes to vote, and the number changes.",
-      rdOn: "The number once a reader clicks. Leave it empty and it's one more, or one less if it starts upvoted." }[k];
+      rdOff: "The number with no vote. Leave it empty to work it out from the votes above.",
+      rdPlus: "The number once a reader upvotes. Leave it empty for one more than with no vote.",
+      rdMinus: "The number once a reader downvotes. Leave it empty for one less than with no vote." }[k];
     for (var d = 0, q = "blocks.N.msgs.N.cms.N"; d < 8; d++, q += ".replies.N") HELP[q + "." + k + ":rd"] = x;
-    if (/^rd(N|Voted|Click|On)$/.test(k)) HELP["blocks.N.msgs.N." + k + ":rd"] = x;
+    if (/^rd(N|Voted|Click|Off|Plus|Minus)$/.test(k)) HELP["blocks.N.msgs.N." + k + ":rd"] = x;
   });
   // Grindr (helpKind "gr"; anything not here uses the chat help)
   Object.assign(HELP, {
@@ -4936,13 +4948,22 @@
   // ---------- Reddit: reading it back ----------
 
   function rdVotesBack(el, o) {
-    var cl = el.className.split(/\s+/);
-    o.rdVoted = cl.indexOf("upvoted") >= 0 ? "upvoted" : cl.indexOf("downvoted") >= 0 ? "downvoted" : "";
-    o.rdClick = is(el, "details");
+    o.rdClick = is(el, "div.tog");
     if (o.rdClick) {
-      var off = el.querySelector(".count .off"), on = el.querySelector(".count .on"); if (!off || !on) no();
-      o.rdN = off.textContent; if (on.textContent !== rdOn(o.rdN, o.rdVoted, "")) o.rdOn = on.textContent;
-    } else { var cn = el.querySelector(".count"); if (!cn) no(); o.rdN = cn.textContent; }
+      var ks = kids(el), up = ks[0], dn = ks[1], ct = ks[2];
+      if (!is(up, "details.up") || !is(dn, "details.down") || !is(ct, "p.count") || ks.length !== 3) no();
+      var x = ["off", "plus", "minus"].map(function (k) { var sp = ct.querySelector(":scope > span." + k); if (!sp) no(); return sp.textContent; });
+      o.rdVoted = up.hasAttribute("open") ? "upvoted" : dn.hasAttribute("open") ? "downvoted" : "";
+      o.rdN = o.rdVoted === "upvoted" ? x[1] : o.rdVoted === "downvoted" ? x[2] : x[0];
+      // only the numbers that aren't what they'd be anyway are kept
+      o.rdOff = ""; o.rdPlus = ""; o.rdMinus = "";
+      var want = rdNums(o); if (want[0] !== x[0]) o.rdOff = x[0];
+      want = rdNums(o); if (want[1] !== x[1]) o.rdPlus = x[1]; if (want[2] !== x[2]) o.rdMinus = x[2];
+    } else {
+      var cl = el.className.split(/\s+/);
+      o.rdVoted = cl.indexOf("upvoted") >= 0 ? "upvoted" : cl.indexOf("downvoted") >= 0 ? "downvoted" : "";
+      var cn = el.querySelector(".count"); if (!cn) no(); o.rdN = cn.textContent;
+    }
   }
   // who posted: "u/name · 4h", with a profile's handle span or a typed name
   function rdWhenBack(det, m) {
@@ -6913,7 +6934,7 @@
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
   // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
-  var SPLIT_SAFE = ["+p.call-bar", "-gr:div.gr-photo > p.photos.one", "-gr:div.gr-photo > p.photos.one.portrait", "-gr:p.mob-header > span.avatar", "-gr:p.mob-header > span.back", "-gr:div.msg.out.gallery > p.photos.one", "-gr:div.msg.out.gallery.gr-map > p.photos.one", "-gr:div.msg.out.tail.gallery > p.photos.one", "-gr:div.msg.out.tail.gallery.gr-map > p.photos.one", "-gr:div.msg.in.gallery > p.photos.one", "-gr:div.msg.in.gallery.gr-map > p.photos.one", "-gr:div.msg.in.tail.gallery > p.photos.one", "-gr:div.msg.in.tail.gallery.gr-map > p.photos.one", "~gr:span.send", "-rd:div.stats > details.stat.votes.tog", "-rd:div.bottom > details.votes.tog", "-rd:div.stats > details.stat.votes.upvoted.tog", "-rd:div.bottom > details.votes.upvoted.tog", "-rd:div.stats > details.stat.votes.downvoted.tog", "-rd:div.bottom > details.votes.downvoted.tog", "-rd:div.comment > p.top", "-rd:div.comment > div.main", "-rd:div.comment.deleted > p.top", "-rd:div.comment.deleted > div.main", "-rd:div.mob.rd.app > p.footer", "-rd:div.mob.rd.app.no-scroll > p.footer", "-rd:div.post > p.photos.one", "-rd:div.post > p.photos.one.video", "-rd:div.post > p.photos.one.video.portrait", "-rd:div.link-card > p.link-img", "-rd:div.link-card > p.link-img.video", "-rd:p.photos.two > span.photo", "-rd:p.photos.three > span.photo", "-rd:p.photos.three.tall > span.photo", "-rd:p.photos.four > span.photo", "rd:p.header", "rd:p.top", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "-fb:div.stats > details.stat.tog", "-fb:div.stats > details.stat.liked.tog", "-fb:div.link-card > p.link-img", "-fb:div.link-card > p.link-img.video", "-fb:div.mob.fb.post > p.photos.one.video", "-fb:div.mob.fb.post > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide > p.photos.one.video", "-fb:div.mob.fb.post.wide > p.photos.one.video.portrait", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video.portrait", "-fb:p.photos.two > span.photo", "-fb:p.photos.three > span.photo", "-fb:p.photos.three.tall > span.photo", "-fb:p.photos.four > span.photo", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.three.tall", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["+p.call-bar", "-rd:div.stats > div.stat.votes.tog", "-rd:div.bottom > div.votes.tog", "-gr:div.gr-photo > p.photos.one", "-gr:div.gr-photo > p.photos.one.portrait", "-gr:p.mob-header > span.avatar", "-gr:p.mob-header > span.back", "-gr:div.msg.out.gallery > p.photos.one", "-gr:div.msg.out.gallery.gr-map > p.photos.one", "-gr:div.msg.out.tail.gallery > p.photos.one", "-gr:div.msg.out.tail.gallery.gr-map > p.photos.one", "-gr:div.msg.in.gallery > p.photos.one", "-gr:div.msg.in.gallery.gr-map > p.photos.one", "-gr:div.msg.in.tail.gallery > p.photos.one", "-gr:div.msg.in.tail.gallery.gr-map > p.photos.one", "~gr:span.send", "-rd:div.stats > details.stat.votes.tog", "-rd:div.bottom > details.votes.tog", "-rd:div.stats > details.stat.votes.upvoted.tog", "-rd:div.bottom > details.votes.upvoted.tog", "-rd:div.stats > details.stat.votes.downvoted.tog", "-rd:div.bottom > details.votes.downvoted.tog", "-rd:div.comment > p.top", "-rd:div.comment > div.main", "-rd:div.comment.deleted > p.top", "-rd:div.comment.deleted > div.main", "-rd:div.mob.rd.app > p.footer", "-rd:div.mob.rd.app.no-scroll > p.footer", "-rd:div.post > p.photos.one", "-rd:div.post > p.photos.one.video", "-rd:div.post > p.photos.one.video.portrait", "-rd:div.link-card > p.link-img", "-rd:div.link-card > p.link-img.video", "-rd:p.photos.two > span.photo", "-rd:p.photos.three > span.photo", "-rd:p.photos.three.tall > span.photo", "-rd:p.photos.four > span.photo", "rd:p.header", "rd:p.top", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "-fb:div.stats > details.stat.tog", "-fb:div.stats > details.stat.liked.tog", "-fb:div.link-card > p.link-img", "-fb:div.link-card > p.link-img.video", "-fb:div.mob.fb.post > p.photos.one.video", "-fb:div.mob.fb.post > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide > p.photos.one.video", "-fb:div.mob.fb.post.wide > p.photos.one.video.portrait", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video.portrait", "-fb:p.photos.two > span.photo", "-fb:p.photos.three > span.photo", "-fb:p.photos.three.tall > span.photo", "-fb:p.photos.four > span.photo", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.three.tall", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-" && x[0] !== "~"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
@@ -7584,6 +7605,14 @@
       // a Reddit post's title was a plain "title" line: now it's rd-title
       (c.matches(".mob.rd") ? [c] : []).forEach(function (r) {
         Array.prototype.slice.call(r.querySelectorAll("div.post > p.title")).forEach(function (x) { x.className = "rd-title"; hit = true; });
+        // clickable votes were one details box with the number inside (off, and on after a click): now up and down are each a details,
+        // and the number after them has off, plus and minus
+        Array.prototype.slice.call(r.querySelectorAll("details.votes.tog")).forEach(function (x) {
+          var off = x.querySelector(".count .off"), on = x.querySelector(".count .on"); if (!off || !on) return;
+          var o = { rdClick: true, rdN: off.textContent, rdVoted: "" }; if (on.textContent !== rdAdd(off.textContent, 1)) o.rdPlus = on.textContent;
+          var d = document.createElement("div"); d.innerHTML = rdVotes(x.classList.contains("stat") ? "stat votes" : "votes", o);
+          x.parentNode.replaceChild(d.firstChild, x); hit = true;
+        });
       });
       // an Instagram feed was a "mob ig" box with the posts straight inside: now it's an app box with an app-screen inside,
       // and each post has the feed's colours on it too
