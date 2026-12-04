@@ -11559,7 +11559,7 @@
 /* the top bar: X, the subreddit and how many people are here, then search, filter, menu and your own picture.
    It's the subreddit's own colour: */
 /* CHANGE THE BAR COLOUR HERE */
-#workskin .rd .header { background: #75641e; }
+#workskin .rd .header { background: #000000; }
 #workskin .rd .header { display: flex; align-items: center; margin: 0; padding: 0.55em 0.8em; color: #ffffff; }
 #workskin .rd .header .rd-sub { flex: 1; margin-left: 0.9em; line-height: 1.2; }
 #workskin .rd .header .rd-sub b { display: block; font-size: 1em; }
@@ -11785,6 +11785,19 @@
 /* ---------- Reddit: Dark ---------- */
 #workskin .mob.rd.theme-dark { border-color: #2a3236; background: #0e1113; color: #f2f4f5; }
 #workskin .rd.theme-dark:not(.rd-feed) .header { background: #0e1113; }
+
+/* a bar colour from the colour list: add bar-white or bar-colour1 to bar-colour10 to the box. It wins in dark mode too */
+#workskin .mob.rd.bar-white .header { background: #ffffff; }
+#workskin .mob.rd.bar-colour1 .header { background: #b8651f; }
+#workskin .mob.rd.bar-colour2 .header { background: #5f6368; }
+#workskin .mob.rd.bar-colour3 .header { background: #b03a6f; }
+#workskin .mob.rd.bar-colour4 .header { background: #1f8a72; }
+#workskin .mob.rd.bar-colour5 .header { background: #2f68c8; }
+#workskin .mob.rd.bar-colour6 .header { background: #7b52c4; }
+#workskin .mob.rd.bar-colour7 .header { background: #c0392b; }
+#workskin .mob.rd.bar-colour8 .header { background: #4a8a25; }
+#workskin .mob.rd.bar-colour9 .header { background: #9a7412; }
+#workskin .mob.rd.bar-colour10 .header { background: #1f7fa3; }
 #workskin .rd.theme-dark .rd-join { border-color: #2a3236; background: #181c1f; color: #8ba2ad; }
 #workskin .rd.theme-dark .rd-jump { border-color: #2a3236; background: #181c1f; }
 #workskin .rd.theme-dark .post .top .detail,
