@@ -187,7 +187,7 @@ Tutorial([
     tr.innerHTML = "<td>" + a.label + "</td>" +
       '<td><input type="url" id="pic-' + a.key + '" placeholder="https://..."></td>' +
       '<td><input type="text" id="name-' + a.key + '"></td>' +
-      (a.key === "gm" ? "<td></td>" : '<td><input type="text" id="handle-' + a.key + '"></td>');
+      (a.nohandle ? "<td></td>" : '<td><input type="text" id="handle-' + a.key + '"></td>');
     apps.appendChild(tr);
   });
 

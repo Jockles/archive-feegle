@@ -13,8 +13,9 @@
     { key: "tw", label: "Twitter/X", sel: ["tw", "tw-reply"], namesel: ["tw", "tw-reply", "twdm"] },
     { key: "ig", label: "Instagram", sel: ["ig", "igdm"] },
     { key: "tb", label: "Tumblr", sel: ["tb"] },
-    { key: "gm", label: "Email", sel: ["gm"] },
-    { key: "dc", label: "Discord", sel: ["dc"] }
+    { key: "gm", label: "Email", sel: ["gm"], nohandle: true },
+    { key: "dc", label: "Discord", sel: ["dc"] },
+    { key: "fb", label: "Facebook", sel: ["fb", "fb-feed", "fbm"], nohandle: true }
   ];
 
   // keep values safe inside CSS
@@ -67,7 +68,7 @@
     var hd = h(d.handle);
     if (hd) L.push("#workskin .handle." + p + "::after { content: " + str(hd) + "; }");
     APPS.forEach(function (a) {
-      var hh = a.key === "gm" ? "" : h((apps[a.key] || {}).handle);
+      var hh = a.nohandle ? "" : h((apps[a.key] || {}).handle);
       if (hh) L.push(list(a.namesel || a.sel, ".handle." + p + "::after") + " { content: " + str(hh) + "; }");
     });
     var e = t(d.email);
@@ -94,10 +95,14 @@
   // so it can be edited. Anything it doesn't recognise is left out.
   function parse(text, slug) {
     var d = { name: "", slug: slug, pic: "", piccol: "#888888", namecol: "#666666", handle: "", email: "",
-      apps: { tw: {}, ig: {}, tb: {}, gm: {}, dc: {} }, dccol: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, saved: [], accounts: [], wallcol: "", wallpic: "" };
+      apps: {}, dccol: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, saved: [], accounts: [], wallcol: "", wallpic: "" };
     var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
     var wall = new RegExp("\\.mob\\.wa\\.pov-" + slug + "(?![a-z0-9-])");
-    var appOf = { tw: "tw", "tw-reply": "tw", twdm: "tw", ig: "ig", igdm: "ig", tb: "tb", gm: "gm", dc: "dc" };
+    var appOf = {};
+    APPS.forEach(function (a) {
+      d.apps[a.key] = {};
+      a.sel.concat(a.namesel || []).forEach(function (c) { appOf[c] = a.key; });
+    });
     function prop(body, name) { var m = body.match(new RegExp("(?:^|;)\\s*" + name + ":\\s*([^;]+)")); return m ? m[1].trim() : ""; }
     function content(body) { var m = body.match(/content:\s*"((?:[^"\\]|\\.)*)"/); return m ? m[1].replace(/\\(.)/g, "$1") : ""; }
     function link(body) { var m = body.match(/background-image:\s*url\(([^)]+)\)/); return m ? m[1].trim() : ""; }
