@@ -32,14 +32,32 @@
 
 /* ---------- Facebook: Reactions and buttons ---------- */
 /* counts: the reaction emoji, then the numbers. Now, only the emoji show, on the right; the buttons below show the numbers */
-#workskin .fb .counts { float: right; margin: 0; padding: 0.55em 0.8em; color: #65676b; font-size: 0.85em; }
+#workskin .fb .counts { display: flex; align-items: center; float: right; height: 2.95em; margin: 0; padding: 0 0.8em; color: #65676b; font-size: 0.88em; }
 #workskin .fb .counts > span { display: none; }
-#workskin .fb .counts > .reacts { display: inline; }
+#workskin .fb .counts > .reacts { display: flex; }
+/* each reaction sits in a small circle, a little over the next one: <span class="reacts"><span>&#128077;</span><span>&#10084;&#65039;</span></span> */
+#workskin .fb .counts .reacts > span { position: relative; width: 1.25em; height: 1.25em; overflow: hidden; margin-left: -0.3em; border: 2px solid #ffffff; border-radius: 50%; background-color: #ffffff; font-size: 1em; line-height: 1.25em; text-align: center; }
+#workskin .fb .counts .reacts > span:first-child { margin-left: 0; z-index: 3; }
+#workskin .fb .counts .reacts > span:nth-child(2) { z-index: 2; }
 /* the buttons: each holds its word and its number. Now, the number shows */
-#workskin .fb .stats { display: flex; margin: 0; padding: 0 0.8em; }
-#workskin .fb .stat { display: inline-block; margin: 0 1.1em 0 0; padding: 0.55em 0; color: #65676b; font-size: 0.88em; }
+#workskin .fb .stats { display: flex; align-items: center; height: 2.6em; margin: 0; padding: 0 0.8em; }
+#workskin .fb .stat { display: flex; align-items: center; margin: 0 1.5em 0 0; padding: 0; color: #65676b; font-size: 0.88em; }
 #workskin .fb .stat .fb-word { display: none; }
-#workskin .fb .stat.liked { color: #0866ff; }
+#workskin .fb .stat.liked:not([open]),
+#workskin .fb .tog[open]:not(.liked) { color: #0866ff; }
+/* each button starts with its icon: <span class="ic ic-fb-like">&#128077;</span>, ic-comment or ic-forward. The icons are grey until Liked */
+#workskin .fb .stat .ic { width: 1.35em; height: 1.35em; margin-right: 0.4em; opacity: 0.6; }
+#workskin .fb .stat .ic-fb-like,
+#workskin .fb .stat.liked:not([open]) .ic,
+#workskin .fb .tog[open]:not(.liked) .ic { opacity: 1; }
+/* a Like you can click: <details class="stat likes tog"><summary> the icon, word and count </summary></details>, with the count as <span class="off">214</span><span class="on">215</span>. A click turns it blue, or grey again if it starts liked */
+#workskin .fb .tog { display: block; }
+#workskin .fb .tog summary { display: flex; align-items: center; list-style: none; cursor: pointer; }
+#workskin .fb .tog summary::-webkit-details-marker { display: none; }
+#workskin .fb .tog summary::marker { content: ""; }
+#workskin .fb .tog .on,
+#workskin .fb .tog[open] .off { display: none; }
+#workskin .fb .tog[open] .on { display: inline; }
 
 /* ---------- Facebook: Comments ---------- */
 /* each comment: picture, a main line (name and words), and a bottom line (time, Like, Reply, reactions on the right).
@@ -135,8 +153,10 @@
 #workskin .fb-feed.theme-dark .fb .fb-more,
 #workskin .fb.theme-dark .footer,
 #workskin .fb-feed.theme-dark .fb .footer { color: #b0b3b8; }
-#workskin .fb.theme-dark .stat.liked,
-#workskin .fb-feed.theme-dark .fb .stat.liked,
+#workskin .fb.theme-dark .stat.liked:not([open]),
+#workskin .fb.theme-dark .tog[open]:not(.liked),
+#workskin .fb-feed.theme-dark .fb .stat.liked:not([open]),
+#workskin .fb-feed.theme-dark .fb .tog[open]:not(.liked),
 #workskin .fb.theme-dark .fake-link,
 #workskin .fb-feed.theme-dark .fb .fake-link,
 #workskin .fb.theme-dark a:not(.tl),
@@ -175,6 +195,11 @@
 #workskin .fb .ic,
 #workskin .fb-feed .ic,
 #workskin .fbm .ic { display: inline-block; overflow: hidden; text-indent: -100em; white-space: nowrap; vertical-align: middle; background-repeat: no-repeat; background-position: center; background-size: contain; }
+#workskin .fb .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-grey.png); }
+#workskin .fb .liked:not([open]) .ic.ic-fb-like,
+#workskin .fb .tog[open]:not(.liked) .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
+#workskin .fb .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png); }
+#workskin .fb .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }
 #workskin .fb-feed .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-black.png); }
 #workskin .fb-feed .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-black.png); }
 #workskin .fb-feed .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-black.png); }
@@ -194,6 +219,26 @@
 #workskin .fbm .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-black.png); }
 #workskin .fbm .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-black.png); }
 /* Facebook icons, dark */
+#workskin .fb.theme-dark .counts .reacts > span:not(.ic),
+#workskin .fb-feed.theme-dark .fb .counts .reacts > span:not(.ic) { background-color: #242526; }
+#workskin .fb.theme-dark .counts .reacts > span,
+#workskin .fb-feed.theme-dark .fb .counts .reacts > span { border-color: #242526; }
+#workskin .fb.theme-dark .stat .ic,
+#workskin .fb-feed.theme-dark .fb .stat .ic { opacity: 0.7; }
+#workskin .fb.theme-dark .stat.liked:not([open]) .ic,
+#workskin .fb.theme-dark .tog[open]:not(.liked) .ic,
+#workskin .fb-feed.theme-dark .fb .stat.liked:not([open]) .ic,
+#workskin .fb-feed.theme-dark .fb .tog[open]:not(.liked) .ic { opacity: 1; }
+#workskin .fb.theme-dark .ic.ic-fb-like,
+#workskin .fb-feed.theme-dark .fb .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-white.png); }
+#workskin .fb.theme-dark .liked:not([open]) .ic.ic-fb-like,
+#workskin .fb.theme-dark .tog[open]:not(.liked) .ic.ic-fb-like,
+#workskin .fb-feed.theme-dark .fb .liked:not([open]) .ic.ic-fb-like,
+#workskin .fb-feed.theme-dark .fb .tog[open]:not(.liked) .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
+#workskin .fb.theme-dark .ic.ic-comment,
+#workskin .fb-feed.theme-dark .fb .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
+#workskin .fb.theme-dark .ic.ic-forward,
+#workskin .fb-feed.theme-dark .fb .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
 #workskin .fb-feed.theme-dark .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-white.png); }
 #workskin .fb-feed.theme-dark .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
 #workskin .fb-feed.theme-dark .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
