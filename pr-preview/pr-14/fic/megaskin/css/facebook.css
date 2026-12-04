@@ -223,6 +223,14 @@
 #workskin .fbm .msg:has(> .reacts) { position: relative; margin-bottom: 1.3em; }
 #workskin .fbm .msg > .reacts { display: block; position: absolute; right: -0.3em; bottom: -1.15em; width: 1.7em; height: 1.7em; overflow: hidden; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); color: #050505; font-size: 0.8em; line-height: 1.7em; text-align: center; white-space: nowrap; }
 #workskin .fbm .msg.out > .reacts { right: auto; left: -0.3em; }
+/* their picture beside their messages: <div class="row"> with <p class="avatar">, then their messages (and a who line in a group). The picture sits by the last one */
+#workskin .fbm .row { position: relative; margin: 2px 0; padding-left: 36px; }
+#workskin .fbm .row > br,
+#workskin .fbm .seen > br { display: none; }
+#workskin .fbm .row > .avatar { position: absolute; left: 0; bottom: 0; width: 28px; height: 28px; margin: 0; font-size: 0.65em; }
+/* who has seen it: <p class="seen"> with a tiny <span class="avatar"> for each reader, under the last message they saw */
+#workskin .fbm .seen { display: flex; justify-content: flex-end; margin: 0.25em 0; }
+#workskin .fbm .seen .avatar { width: 14px; height: 14px; margin-left: 2px; font-size: 0.4em; }
 /* the message bar: camera, photos and voice, the "Aa" box, and the thumbs up */
 #workskin .fbm .footer { display: flex; align-items: center; margin: 0; padding: 0.5em 0.6em; }
 #workskin .fbm .footer .ic { flex: none; margin-right: 0.6em; }
