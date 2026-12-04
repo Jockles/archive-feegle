@@ -39,7 +39,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git fetch origin gh-pages
-          git worktree add pages origin/gh-pages
+          git worktree add pages FETCH_HEAD
           cd pages
           for dir in pr-preview/pr-*; do
             [ -d "$dir" ] || continue
@@ -49,7 +49,7 @@ jobs:
             fi
           done
           git diff --cached --quiet && exit 0
-          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Remove old previews"
+          git -c user.name="${{ github.actor }}" -c user.email="${{ github.actor }}@users.noreply.github.com" commit -qm "Remove old previews"
           for try in 1 2 3; do
             git push origin HEAD:gh-pages && exit 0
             git pull --rebase origin gh-pages
