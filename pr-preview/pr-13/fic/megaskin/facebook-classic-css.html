@@ -97,7 +97,7 @@
 #workskin .fbc17 .counts &gt; .fb-names,
 #workskin .fbc17 .counts .fb-word { display: none; }</code></pre>
 
-<p>The counts line stops floating on the right and becomes a line of its own, with every span showing: the reactions, the number, the comments and the shares, with a gap before the last two.</p>
+<p>The counts line stops floating on the right and becomes a line of its own, with every span showing: the reactions, the number, the comments and the shares, with a gap after each. 2017-19 hides the word Likes, and the names line for now.</p>
 
 <pre><code>/* the buttons share the width and show their words, not their numbers */
 #workskin .fbc13 .stats,
@@ -135,8 +135,10 @@
 #workskin .fbc13 .app-screen { background: #d3d6db; }
 #workskin .fbc13 .header { background: #3b5998; color: #ffffff; }
 #workskin .fbc13 .header .logo { flex: 1; margin: 0; color: #ffffff; font-size: 1.1em; letter-spacing: 0; text-align: center; }
+#workskin .fbc13 .header .ic:first-child { margin-left: 0; }
 #workskin .fbc13 .fb-composer { margin: 0; padding: 0.4em 0.5em; border-bottom: 1px solid #c4cde0; background: #f6f7f9; }
 #workskin .fbc13 .fb-composer .avatar { display: none; }
+/* Status, Photo and Check In take the place of the box: &lt;span class="fb-act"&gt;&lt;span class="ic ic-fb-status"&gt;&amp;#9998;&lt;/span&gt;Status&lt;/span&gt; */
 #workskin .fbc13 .fb-composer .msgbar,
 #workskin .fbc13 .fb-composer &gt; .ic { display: none; }
 #workskin .fbc13 .fb-composer .fb-act { display: flex; flex: 1; align-items: center; justify-content: center; padding: 0.35em 0; color: #4e5665; font-size: 0.9em; font-weight: bold; white-space: nowrap; }
@@ -165,9 +167,11 @@
 #workskin .fbc13 .footer .msgbar { border-radius: 0; background: none; color: #9197a3; }
 #workskin .fbc13 .nav { background: #f9fafb; }
 #workskin .fbc13 .nav &gt; span { color: #9197a3; }
-#workskin .fbc13 .nav .on { color: #4e86e4; }</code></pre>
+#workskin .fbc13 .nav .on { color: #4e86e4; }
+#workskin .fbc13 .nav .ic { opacity: 0.45; }
+#workskin .fbc13 .nav .on .ic { opacity: 1; }</code></pre>
 
-<p>The bar is dark blue, <code>#3b5998</code>, with the title in white in the middle. Each post is a white card with square corners on its pictures, sitting on a grey background with a gap round it. Names are blue, and the greys are bluer than today's. The "What's on your mind?" box loses its picture and becomes a plain box, the reactions are hidden, and the comments sit in rows with a line between each one.</p>
+<p>The bar is dark blue, <code>#3b5998</code>, with the title in white in the middle. Each post is a white card with square corners on its pictures, sitting on a grey background with a gap round it. Names are blue, and the greys are bluer than today's. The "What's on your mind?" box, its picture and its photo button are hidden, and the Status, Photo and Check In buttons share the row instead, with a thin line between them. The reactions are hidden, so the counts line reads "24 Likes", and the comments sit in rows with a line between each one.</p>
 
 <details>
 <summary>Options: the colours</summary>
