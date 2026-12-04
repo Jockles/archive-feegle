@@ -1602,7 +1602,7 @@
     L = L.concat(ind(body, 2));
     L.push("  </div>");
     if (b.bar === "empty" || b.bar === "typed") L.push('  <p class="footer"><span class="ic ic-camera">&#128247;</span><span class="ic ic-image">&#128444;</span><span class="ic ic-mic">&#127908;</span>' +
-      '<span class="msgbar">' + (b.bar === "typed" ? mailFmt(t(b.barText)) : "Aa") + '</span><span class="fbm-like">&#128077;</span></p>');
+      '<span class="msgbar">' + (b.bar === "typed" ? mailFmt(t(b.barText)) : "Aa") + '</span><span class="ic ic-fb-like">&#128077;</span></p>');
     L.push("</div>");
     return L.join("\n");
   }
@@ -6557,6 +6557,13 @@
             st.replaceChild(sp, st.firstChild); hit = true;
           }
         });
+      });
+      // Messenger's thumbs up at the end of the message bar was an fbm-like span (or just the emoji): now it's an icon
+      if (c.matches(".mob.fbm")) Array.prototype.slice.call(c.querySelectorAll(":scope > p.footer")).forEach(function (f) {
+        var ol = f.querySelector(":scope > span.fbm-like");
+        if (ol) { ol.className = "ic ic-fb-like"; hit = true; return; }
+        var ln = f.lastChild; while (ln && ln.nodeType === 3 && !t(ln.nodeValue)) ln = ln.previousSibling;
+        if (ln && ln.nodeType === 3 && ln.nodeValue.trim() === "👍") { var sp = document.createElement("span"); sp.className = "ic ic-fb-like"; sp.textContent = "👍"; f.replaceChild(sp, ln); hit = true; }
       });
       // a picture circle in an Instagram or Twitter DM was avatar or avatar: now it's avatar, like every chat's
       if (c.matches(".mob.igdm, .mob.twdm")) Array.prototype.slice.call(c.querySelectorAll(".avatar, .avatar")).forEach(function (x) {
