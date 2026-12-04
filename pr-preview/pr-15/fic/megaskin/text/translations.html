@@ -39,6 +39,12 @@
 
 <p>The words take on everything about the text around them, like the colour, bold and italics, so nobody knows it's there until they stumble on it. The text that swaps in can be anything: a private thought, a joke, or a hint about a later chapter.</p>
 
+<h4>With a Fake Link</h4>
+
+<p>If you use the megaskin's fake links too (see <a href="core.html#heading">Links That Go Nowhere</a>), the same words can be both: put the <code>fake-link</code> span inside the <code>orig</code> span. The fake link's colour comes from the megaskin's app modules, so in a fic with only this chapter's CSS, it just looks like the text around it.</p>
+
+<pre><code>&lt;a class="tl" href="#t3"&gt;&lt;span class="orig"&gt;&lt;span class="fake-link"&gt;bore-da.example&lt;/span&gt;&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;good-morning.example&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;</code></pre>
+
 <h4>Keeping the Numbers Unique</h4>
 
 <p>Keep the numbers going across the whole fic rather than starting again each chapter, because readers can choose to see every chapter on one page. Two translations with the same number still work, but tapping one on a phone can open the other.</p>
