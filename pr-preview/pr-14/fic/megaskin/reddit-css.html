@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 29: Reddit CSS | jockles.com</title>
+  <title>Megaskin, Chapter 31: Reddit CSS | jockles.com</title>
   <!-- site meta -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
   <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://jockles.com/fic/megaskin/reddit-css.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="jockles.com">
-  <meta property="og:title" content="Megaskin, Chapter 29: Reddit CSS">
+  <meta property="og:title" content="Megaskin, Chapter 31: Reddit CSS">
   <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
   <meta property="og:url" content="https://jockles.com/fic/megaskin/reddit-css.html">
   <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
@@ -56,36 +56,36 @@
       <p class="chapter-nav"><a href="reddit.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="icons.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 29: Reddit CSS</h3>
+        <h3 class="chapter-title">Chapter 31: Reddit CSS</h3>
         <div id="workskin">
 <p>This chapter goes through the CSS for the Reddit threads and subreddits in the last chapter.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s29-1">29.1 Getting the CSS</a></li>
-  <li><a href="#s29-2">29.2 How the Module is Laid Out</a></li>
-  <li><a href="#s29-3">29.3 The Thread</a></li>
-  <li><a href="#s29-4">29.4 The Post</a></li>
-  <li><a href="#s29-5">29.5 Photos, Videos and Links</a></li>
-  <li><a href="#s29-6">29.6 The Subreddit</a></li>
-  <li><a href="#s29-7">29.7 The Buttons</a></li>
-  <li><a href="#s29-8">29.8 Comments</a></li>
-  <li><a href="#s29-9">29.9 Dark Theme</a></li>
-  <li><a href="#s29-10">29.10 Icons</a></li>
+  <li><a href="#s31-1">31.1 Getting the CSS</a></li>
+  <li><a href="#s31-2">31.2 How the Module is Laid Out</a></li>
+  <li><a href="#s31-3">31.3 The Thread</a></li>
+  <li><a href="#s31-4">31.4 The Post</a></li>
+  <li><a href="#s31-5">31.5 Photos, Videos and Links</a></li>
+  <li><a href="#s31-6">31.6 The Subreddit</a></li>
+  <li><a href="#s31-7">31.7 The Buttons</a></li>
+  <li><a href="#s31-8">31.8 Comments</a></li>
+  <li><a href="#s31-9">31.9 Dark Theme</a></li>
+  <li><a href="#s31-10">31.10 Icons</a></li>
 </ul>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
-<h3 id="s29-1">29.1 Getting the CSS</h3>
+<h3 id="s31-1">31.1 Getting the CSS</h3>
 
 <p>The CSS is here: <a href="css/reddit.css">jockles.com/fic/megaskin/css/reddit.css</a>. Paste the <a href="core-css.html">core</a> into your work skin first, then this underneath.</p>
 
-<h3 id="s29-2">29.2 How the Module is Laid Out</h3>
+<h3 id="s31-2">31.2 How the Module is Laid Out</h3>
 
 <p>The thread comes first: the box, the bar at the top, the scrolling screen and the bottom bar. Then the post, then photos, videos and links, then the subreddit's page, then the buttons, then the comments. The dark theme comes next, and the icons are at the end.</p>
 
-<h3 id="s29-3">29.3 The Thread</h3>
+<h3 id="s31-3">31.3 The Thread</h3>
 
 <pre><code>#workskin .mob.rd { border: 1px solid #e5ebee; background: #ffffff; color: #181c1f; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
 #workskin .rd .header &gt; br,
@@ -148,7 +148,7 @@
 
 <p>The jump button is a white circle with a shadow. It floats on the right, and the negative top margin pulls it up over the bottom of the screen.</p>
 
-<h3 id="s29-4">29.4 The Post</h3>
+<h3 id="s31-4">31.4 The Post</h3>
 
 <pre><code>/* top: the subreddit's picture, r/sub (and a flair picture if you want one), then u/name · time under it, and the ⋮ menu */
 #workskin .rd .post { padding: 0.8em 0.9em 0.3em 0.9em; }
@@ -180,7 +180,7 @@
 
 </details>
 
-<h3 id="s29-5">29.5 Photos, Videos and Links</h3>
+<h3 id="s31-5">31.5 Photos, Videos and Links</h3>
 
 <pre><code>/* a photo after the words, with round corners: &lt;p class="photos one"&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;/p&gt;
    Add portrait for a tall photo (it's cropped to 4:5). No picture? Put the words in its place: &lt;span class="photo"&gt;&lt;span class="img-desc"&gt;A photo of Harold&lt;/span&gt;&lt;/span&gt; */
@@ -216,7 +216,7 @@
 #workskin .rd .photos.one .photo .img-desc { position: static; height: auto; padding: 3em 1em; }
 #workskin .rd .photos.one.portrait .photo .img-desc { position: absolute; height: 100%; }</code></pre>
 
-<p>The tiles are built the same way as Facebook's (see <a href="facebook-css.html#s25-3-2">The Words and the Photo</a>). Each tile floats half the width, and stays square because padding in percent is measured from the width. The picture fills its tile, and the overflow is cut off. <code>one</code> sets a single photo back to the full width, at its own height, and <code>portrait</code> makes it a tall box.</p>
+<p>The tiles are built the same way as Facebook's (see <a href="facebook-css.html#s27-3-2">The Words and the Photo</a>). Each tile floats half the width, and stays square because padding in percent is measured from the width. The picture fills its tile, and the overflow is cut off. <code>one</code> sets a single photo back to the full width, at its own height, and <code>portrait</code> makes it a tall box.</p>
 
 <pre><code>/* a gallery readers can swipe: &lt;div class="rd-carousel"&gt; with &lt;p class="rd-card"&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;/p&gt; for each photo.
    A caption under a photo if you want one: &lt;span class="rd-card-title"&gt;...&lt;/span&gt; after the photo */
@@ -269,7 +269,7 @@
 
 <p>The link card is a rounded box with a grey outline. The picture fills the top, then the address is small and grey under it, with the title in bold. A real link keeps the same colour, so it looks the same as a fake one.</p>
 
-<h3 id="s29-6">29.6 The Subreddit</h3>
+<h3 id="s31-6">31.6 The Subreddit</h3>
 
 <pre><code>/* a subreddit's page: &lt;div class="mob rd rd-feed app"&gt; with a header (the banner: back, search, share, menu), then the app-screen:
    the rd-about (picture, r/sub, members and who's online, Join, a line about it), the rd-sort row, then a &lt;div class="post"&gt; for each post.
@@ -336,7 +336,7 @@
 
 <p>In the feed, the top line is one line, with a smaller picture and the name and time side by side. The Join button sits before the menu.</p>
 
-<h3 id="s29-7">29.7 The Buttons</h3>
+<h3 id="s31-7">31.7 The Buttons</h3>
 
 <pre><code>/* a row of round outlined buttons: the votes, the comments, then crosspost and share on the right.
    &lt;div class="stats"&gt; &lt;p class="stat votes"&gt; up, number, down &lt;/p&gt; &lt;p class="stat comments"&gt; icon, number &lt;/p&gt; &lt;p class="stat crosspost"&gt; (or award) &lt;p class="stat share"&gt; &lt;/div&gt;
@@ -394,7 +394,7 @@
 
 </details>
 
-<h3 id="s29-8">29.8 Comments</h3>
+<h3 id="s31-8">31.8 Comments</h3>
 
 <pre><code>/* each comment: &lt;div class="rd-comment"&gt; with a top (picture, name, time), the main words, and a bottom row (⋮, Reply, award, votes).
    A reply goes inside the comment it answers, after its bottom row. Each level in gets a line down the left, and the lines are never capped.
@@ -438,7 +438,7 @@
 
 <p>A deleted comment's name and words go grey, its picture goes pale, and its buttons fade.</p>
 
-<h3 id="s29-9">29.9 Dark Theme</h3>
+<h3 id="s31-9">31.9 Dark Theme</h3>
 
 <pre><code>#workskin .mob.rd.theme-dark { border-color: #2a3236; background: #0e1113; color: #f2f4f5; }
 #workskin .rd.theme-dark:not(.rd-feed) .header { background: #0e1113; }
@@ -496,7 +496,7 @@
 
 <p>The subreddit's details and posts get their dark greys, and the Join button a brighter blue.</p>
 
-<h3 id="s29-10">29.10 Icons</h3>
+<h3 id="s31-10">31.10 Icons</h3>
 
 <pre><code>/* the icons are pictures, with a symbol behind them for readers with the workskin off: &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt; */
 #workskin .rd .ic { display: inline-block; overflow: hidden; text-indent: -100em; white-space: nowrap; vertical-align: middle; background-repeat: no-repeat; background-position: center; background-size: contain; }

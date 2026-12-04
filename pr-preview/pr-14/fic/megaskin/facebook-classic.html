@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 26: Classic Facebook | jockles.com</title>
+  <title>Megaskin, Chapter 28: Classic Facebook | jockles.com</title>
   <!-- site meta -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
   <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://jockles.com/fic/megaskin/facebook-classic.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="jockles.com">
-  <meta property="og:title" content="Megaskin, Chapter 26: Classic Facebook">
+  <meta property="og:title" content="Megaskin, Chapter 28: Classic Facebook">
   <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
   <meta property="og:url" content="https://jockles.com/fic/megaskin/facebook-classic.html">
   <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
@@ -56,32 +56,32 @@
       <p class="chapter-nav"><a href="facebook-css.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="facebook-classic-css.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 26: Classic Facebook</h3>
+        <h3 class="chapter-title">Chapter 28: Classic Facebook</h3>
         <div id="workskin">
 <p>This chapter is Facebook's app as it looked from 2013 to 2019, in two looks. They use exactly the same HTML as the <a href="facebook.html">Facebook</a> chapter, with one class added for the look, so anything you've built there can go back in time. The Classic Facebook CSS works on its own with just the core: it doesn't need the Facebook CSS. Messenger and the dark theme only come in today's look, in the Facebook chapter.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s26-1">26.1 Classic Facebook Posts</a>
+  <li><a href="#s28-1">28.1 Classic Facebook Posts</a>
     <ul>
-      <li><a href="#s26-1-1">26.1.1 A 2013-16 Feed</a></li>
-      <li><a href="#s26-1-2">26.1.2 A 2017-19 Post with Comments</a></li>
+      <li><a href="#s28-1-1">28.1.1 A 2013-16 Feed</a></li>
+      <li><a href="#s28-1-2">28.1.2 A 2017-19 Post with Comments</a></li>
     </ul>
   </li>
-  <li><a href="#s26-2">26.2 The Looks</a>
+  <li><a href="#s28-2">28.2 The Looks</a>
     <ul>
-      <li><a href="#s26-2-1">26.2.1 The 2013-16 Feed</a></li>
-      <li><a href="#s26-2-2">26.2.2 What Changes Between the Looks</a></li>
+      <li><a href="#s28-2-1">28.2.1 The 2013-16 Feed</a></li>
+      <li><a href="#s28-2-2">28.2.2 What Changes Between the Looks</a></li>
     </ul>
   </li>
 </ul>
 
 <p>Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
 
-<h3 id="s26-1">26.1 Classic Facebook Posts</h3>
+<h3 id="s28-1">28.1 Classic Facebook Posts</h3>
 
-<h4 id="s26-1-1">26.1.1 A 2013-16 Feed</h4>
+<h4 id="s28-1-1">28.1.1 A 2013-16 Feed</h4>
 
 <p>Here's Ilya's home screen in 2014, with posts from Rose, Yuna, Shane, Ilya himself and Hayden, "News Feed" as the title, and the Status, Photo and Check In row along the top. The full HTML is under it.</p>
 
@@ -376,7 +376,7 @@
 
 </details>
 
-<h4 id="s26-1-2">26.1.2 A 2017-19 Post with Comments</h4>
+<h4 id="s28-1-2">28.1.2 A 2017-19 Post with Comments</h4>
 
 <p>Here's Rose's post from set, and the snack argument in the comments, in 2018, with "Ilya Rozanov and 213 others" on the likes. The full HTML is under it.</p>
 
@@ -473,7 +473,7 @@
 
 </details>
 
-<h3 id="s26-2">26.2 The Looks</h3>
+<h3 id="s28-2">28.2 The Looks</h3>
 
 <p>To pick a look, add its class beside <code>fb-feed</code> on a feed, or beside <code>fb</code> on a post on its own:</p>
 
@@ -481,7 +481,7 @@
 
 <pre><code>&lt;div class="mob fb post fbc17"&gt;</code></pre>
 
-<p>Everything inside is built the same as in the Facebook chapter (see <a href="facebook.html#s24-2">The Feed</a> and <a href="facebook.html#s24-3">The Parts of a Post</a>). The posts in a feed take the feed's look, so they don't need a class of their own.</p>
+<p>Everything inside is built the same as in the Facebook chapter (see <a href="facebook.html#s26-2">The Feed</a> and <a href="facebook.html#s26-3">The Parts of a Post</a>). The posts in a feed take the feed's look, so they don't need a class of their own.</p>
 
 <p>Here's Rose's post in each:</p>
 
@@ -740,11 +740,11 @@
 
 </details>
 
-<h4 id="s26-2-1">26.2.1 The 2013-16 Feed</h4>
+<h4 id="s28-2-1">28.2.1 The 2013-16 Feed</h4>
 
-<p>The 2013-16 app had its own top bar, its own row under it and its own tabs. The feed above uses them: they're built the same as in the <a href="facebook.html#s24-2">The Feed</a> part of the Facebook chapter, with different icons and words.</p>
+<p>The 2013-16 app had its own top bar, its own row under it and its own tabs. The feed above uses them: they're built the same as in the <a href="facebook.html#s26-2">The Feed</a> part of the Facebook chapter, with different icons and words.</p>
 
-<h5 id="s26-2-1-1">26.2.1.1 Header</h5>
+<h5 id="s28-2-1-1">28.2.1.1 Header</h5>
 
 <p>The bar has search on the left, the title in the middle, and the friend list on the right:</p>
 
@@ -767,7 +767,7 @@
 
 <p>Only <code>fbc13</code> shows the <code>fb-act</code> buttons, and it hides the picture, the box and the photo button instead. The other looks hide the <code>fb-act</code> buttons, so the same line works in all of them.</p>
 
-<h5 id="s26-2-1-2">26.2.1.2 Footer</h5>
+<h5 id="s28-2-1-2">28.2.1.2 Footer</h5>
 
 <p>The tabs were News Feed, Requests, Messages, Notifications and More:</p>
 
@@ -779,7 +779,7 @@
   &lt;span&gt;&lt;span class="ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;More&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<h4 id="s26-2-2">26.2.2 What Changes Between the Looks</h4>
+<h4 id="s28-2-2">28.2.2 What Changes Between the Looks</h4>
 
 <p>The HTML holds everything every look needs, and each look shows its own part of it:</p>
 
@@ -788,7 +788,7 @@
   <li>In 2017-19, the counts can name who liked it, like "Ilya Rozanov and 213 others", in an <code>fb-names</code> span straight after the reactions. It then hides the number. The other looks ignore it.</li>
   <li>A comment's reactions go last in its <code>main</code> line. 2017-19 shows them as a pill on the edge of the bubble.</li>
   <li>The buttons show their words, Like, Comment and Share, and not their numbers. That's what the <code>fb-word</code> and <code>count</code> spans in each button are for. The clickable Like still works, and turns blue when it's clicked.</li>
-  <li>Four photos are one big photo on top with three under it, like Yuna's post in the feed, not a square of four. Two and three photos are the same as today's look (see <a href="facebook.html#s24-3-4">The Photo</a>).</li>
+  <li>Four photos are one big photo on top with three under it, like Yuna's post in the feed, not a square of four. Two and three photos are the same as today's look (see <a href="facebook.html#s26-3-4">The Photo</a>).</li>
   <li>Link cards, like Hayden's, are a white box with a grey edge in 2013-16, with the address in plain grey letters. 2017-19 has a grey strip like today's.</li>
   <li>Carousel cards, like the ones on Ilya's mustard post, have square corners in 2013-16 and a little rounding in 2017-19.</li>
   <li>Replies sit in from the comment they answer, without the grey line down the side.</li>

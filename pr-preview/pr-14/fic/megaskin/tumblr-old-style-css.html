@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 19: Old Style Tumblr Posts CSS | jockles.com</title>
+  <title>Megaskin, Chapter 21: Old Style Tumblr Posts CSS | jockles.com</title>
   <!-- site meta -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
   <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://jockles.com/fic/megaskin/tumblr-old-style-css.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="jockles.com">
-  <meta property="og:title" content="Megaskin, Chapter 19: Old Style Tumblr Posts CSS">
+  <meta property="og:title" content="Megaskin, Chapter 21: Old Style Tumblr Posts CSS">
   <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
   <meta property="og:url" content="https://jockles.com/fic/megaskin/tumblr-old-style-css.html">
   <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
@@ -56,39 +56,39 @@
       <p class="chapter-nav"><a href="tumblr-old-style.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="email.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 19: Old Style Tumblr Posts CSS</h3>
+        <h3 class="chapter-title">Chapter 21: Old Style Tumblr Posts CSS</h3>
         <div id="workskin">
 <p>This chapter goes through the CSS for the old-style Tumblr posts in the last chapter. The module starts with a copy of the Tumblr post rules, so a single post works on its own, then the rules that give it the old look.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s19-1">19.1 Getting the CSS</a></li>
-  <li><a href="#s19-2">19.2 How the Module is Laid Out</a></li>
-  <li><a href="#s19-3">19.3 Reblog Chains</a></li>
-  <li><a href="#s19-4">19.4 The Old Look</a></li>
-  <li><a href="#s19-5">19.5 Along the Bottom</a></li>
-  <li><a href="#s19-6">19.6 Options</a>
+  <li><a href="#s21-1">21.1 Getting the CSS</a></li>
+  <li><a href="#s21-2">21.2 How the Module is Laid Out</a></li>
+  <li><a href="#s21-3">21.3 Reblog Chains</a></li>
+  <li><a href="#s21-4">21.4 The Old Look</a></li>
+  <li><a href="#s21-5">21.5 Along the Bottom</a></li>
+  <li><a href="#s21-6">21.6 Options</a>
     <ul>
-      <li><a href="#s19-6-1">19.6.1 The Picture Outside the Post</a></li>
-      <li><a href="#s19-6-2">19.6.2 Buttons and Date at the Top</a></li>
+      <li><a href="#s21-6-1">21.6.1 The Picture Outside the Post</a></li>
+      <li><a href="#s21-6-2">21.6.2 Buttons and Date at the Top</a></li>
     </ul>
   </li>
-  <li><a href="#s19-7">19.7 Dark Theme</a></li>
-  <li><a href="#s19-8">19.8 Taking Parts Out</a></li>
+  <li><a href="#s21-7">21.7 Dark Theme</a></li>
+  <li><a href="#s21-8">21.8 Taking Parts Out</a></li>
 </ul>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
-<h3 id="s19-1">19.1 Getting the CSS</h3>
+<h3 id="s21-1">21.1 Getting the CSS</h3>
 
 <p>The CSS is here: <a href="css/tumblr-old-style-posts.css">jockles.com/fic/megaskin/css/tumblr-old-style-posts.css</a>. Paste the <a href="core-css.html">core</a> into your work skin first, then this underneath. That's all you need for single posts. To put them on a dash, paste the <a href="tumblr-css.html">Tumblr CSS</a> in before this one too.</p>
 
-<h3 id="s19-2">19.2 How the Module is Laid Out</h3>
+<h3 id="s21-2">21.2 How the Module is Laid Out</h3>
 
 <p>The post itself comes first: a copy of the post rules from the Tumblr module, taught in the <a href="tumblr-css.html">Tumblr CSS</a> chapter. If you change one, change both. Then the reblog chain, then the rules that give a post the old look, then the bottom of the post, then the options (<code>side</code>, the Follow plus, <code>buttons-top</code> and <code>date-top</code>), and the dark theme at the end.</p>
 
-<h3 id="s19-3">19.3 Reblog Chains</h3>
+<h3 id="s21-3">21.3 Reblog Chains</h3>
 
 <pre><code>#workskin .tb .text p.who { min-height: 0; margin: 0.6em 0 0.3em 0; padding: 0 0.9em; font-weight: bold; }
 
@@ -123,7 +123,7 @@
 
 </details>
 
-<h3 id="s19-4">19.4 The Old Look</h3>
+<h3 id="s21-4">21.4 The Old Look</h3>
 
 <pre><code>#workskin .tb:has(&gt; .text &gt; p.who:first-child) .top,
 #workskin .tb:has(&gt; .text &gt; .tb-title:first-child) .top,
@@ -141,7 +141,7 @@
 
 </details>
 
-<h3 id="s19-5">19.5 Along the Bottom</h3>
+<h3 id="s21-5">21.5 Along the Bottom</h3>
 
 <pre><code>#workskin .tb .tb-via,
 #workskin .tb .tb-notes {
@@ -174,9 +174,9 @@
 
 <p>The notes line hides its <code>on</code> number until the like button is clicked, then swaps the two over.</p>
 
-<h3 id="s19-6">19.6 Options</h3>
+<h3 id="s21-6">21.6 Options</h3>
 
-<h4 id="s19-6-1">19.6.1 The Picture Outside the Post</h4>
+<h4 id="s21-6-1">21.6.1 The Picture Outside the Post</h4>
 
 <pre><code>#workskin .mob.tb.side { position: relative; overflow: visible; margin-left: 58px; }
 
@@ -193,7 +193,7 @@
 
 </details>
 
-<h4 id="s19-6-2">19.6.2 Buttons and Date at the Top</h4>
+<h4 id="s21-6-2">21.6.2 Buttons and Date at the Top</h4>
 
 <pre><code>#workskin .tb.buttons-top .top .menu { display: none; }
 
@@ -203,7 +203,7 @@
 
 <p><code>buttons-top</code> hides the three dots and lifts the buttons up to the top right, and <code>date-top</code> does the same for the date. The top line gets extra padding on the right, so a long name doesn't run under them.</p>
 
-<h3 id="s19-7">19.7 Dark Theme</h3>
+<h3 id="s21-7">21.7 Dark Theme</h3>
 
 <pre><code>#workskin .tb.theme-dark .tb-quoted { border-left-color: #444444; }
 
@@ -213,7 +213,7 @@
 
 <p>With <code>theme-dark</code>, the grey line and the grey text are a little darker.</p>
 
-<h3 id="s19-8">19.8 Taking Parts Out</h3>
+<h3 id="s21-8">21.8 Taking Parts Out</h3>
 
 <p>Each option starts with an <code>OPTION</code> comment line. If you don't use <code>side</code>, <code>buttons-top</code> or <code>date-top</code>, you can delete its rules, from its comment line down to the next comment. If you have the Tumblr CSS in your skin too, you can delete THE POST ITSELF section, as it's a copy.</p>
         </div>
