@@ -1699,7 +1699,8 @@
   function allEnt(s) { return s.replace(/[^\x00-\x7f]/gu, function (c) { return "&#" + c.codePointAt(0) + ";"; }); }
   // a username: a profile's Reddit handle (with a typed copy for readers with the style off), or the one-off's name
   function rdName(c) { return isProfile(c) ? noAt(appBit(c, "rd", "handle")) || noAt(c.prof.handle) || slugOf(c) : nameOf(c); }
-  function rdNameHTML(c) { return isProfile(c) ? pSpan("handle", c, null, rdName(c)) : esc(nameOf(c)); }
+  // the skin puts "u/" before a profile's handle, so it's only in the hidden words
+  function rdNameHTML(c) { return isProfile(c) ? pSpan("handle", c, null, "u/" + rdName(c)) : esc(nameOf(c)); }
   // the subreddit's round picture: a colour and a letter
   function rdSubAv(col, ini, sub) { return '<span class="avatar colour' + esc(t(col) || "4") + '">' + esc(t(ini) || (t(sub).charAt(0) || "r").toUpperCase()) + "</span>"; }
   // a vote count plus or minus some votes (a number like 1.2k stays the same unless typed)
@@ -1766,7 +1767,7 @@
   // where: "thread" or "one" (the subreddit, then who posted it and when), or "feed" (on the subreddit's page: who and when)
   function rdPostHTML(b, m, where) {
     var c = char(m.from), L = ['<div class="post">'], top = [];
-    var when = [c ? "u/" + rdNameHTML(c) : "", esc(t(m.time))].filter(Boolean).join(" &#183; ");
+    var when = [c ? (isProfile(c) ? "" : "u/") + rdNameHTML(c) : "", esc(t(m.time))].filter(Boolean).join(" &#183; ");
     if (where === "feed" && m.rdHome) {
       // the home feed: the post's own subreddit, the time and views, and a Join button
       var sub = t(m.rdPSub) || t(b.rdSub);
@@ -5054,7 +5055,7 @@
     if (!is(av, "span.avatar") || !is(who, "span.who")) no();
     if (!cm.deleted) {
       var sl = slugIn(who) || slugIn(av), c = sl ? personBySlug(sl) : personByName(words(who), false);
-      if (!sl) looks(c, av); else learn(c, "rd", "handle", words(who));
+      if (!sl) looks(c, av); else learn(c, "rd", "handle", words(who).replace(/^u\//, ""));
       cm.from = c.id;
     }
     var tg = el.querySelector(":scope > p.top > span.tag"); if (tg) cm.rdTag = tg.classList.contains("mod") ? "mod" : "op";
