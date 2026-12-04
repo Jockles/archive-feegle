@@ -1026,6 +1026,7 @@
 }
 
 #workskin .twdm .msgbar.typed { color: #0f1419; }
+/* the send button that replaces the mic once there are words: <span class="send ic ic-send">&#10148;</span> */
 
 /* the app's buttons along the very bottom (optional), in DMs and on the app screen. */
 #workskin .twdm .nav,
@@ -1369,6 +1370,7 @@
 #workskin .twdm .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-black.png); }
 #workskin .twdm .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-black.png); }
 #workskin .twdm .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-black.png); }
+#workskin .twdm .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/05/x-send-blue.png); }
 #workskin .twdm .ic.ic-tw-home, #workskin .tw-feed .ic.ic-tw-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-black.png); }
 #workskin .twdm .ic.ic-tw-home-filled, #workskin .tw-feed .ic.ic-tw-home-filled { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-black.png); }
 #workskin .twdm .ic.ic-tw-search, #workskin .tw-feed .ic.ic-tw-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-black.png); }

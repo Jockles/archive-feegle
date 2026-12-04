@@ -174,6 +174,9 @@
 /* the comment box at the bottom */
 #workskin .fb .footer { margin: 0; padding: 0.5em 0.8em; border-top: 1px solid #ced0d4; color: #65676b; }
 #workskin .fb .footer .msgbar { display: block; padding: 0.45em 0.9em; border-radius: 2em; background: #f0f2f5; color: #65676b; }
+/* a typed comment, with a send button at the end of the bar: <span class="send ic ic-send">&#10148;</span> inside the msgbar */
+#workskin .fb .footer .msgbar.typed { color: #050505; }
+#workskin .fb .footer .msgbar .send.ic { float: right; width: 1.2em; height: 1.2em; margin-left: 0.5em; background-image: url(https://images.squidge.org/images/2026/12/05/fbm-send-blue.png); }
 
 /* ---------- Facebook: The feed ---------- */
 /* the home screen: the top bar, the "What's on your mind?" box and the posts scroll together, and the tabs stay at the bottom */
@@ -235,6 +238,9 @@
 #workskin .fbm .footer .ic { flex: none; margin-right: 0.6em; }
 #workskin .fbm .footer .msgbar { flex: 1; padding: 0.45em 0.9em; border-radius: 2em; background: #f0f2f5; color: #65676b; }
 #workskin .fbm .footer .ic-fb-like { margin: 0 0 0 0.5em; }
+/* typed words, and the send button in the like's place: <span class="send ic ic-send">&#10148;</span> */
+#workskin .fbm .footer .msgbar.typed { color: #050505; }
+#workskin .fbm .footer .send { margin: 0 0 0 0.5em; }
 
 /* ---------- Facebook: Dark theme (theme-dark) ---------- */
 #workskin .mob.fb.theme-dark { border-color: #3e4042; background: #242526; color: #e4e6eb; }
@@ -288,6 +294,7 @@
 #workskin .fb-feed.theme-dark .fb .comment .comment::before { border-left-color: #3e4042; }
 #workskin .fb.theme-dark .footer .msgbar,
 #workskin .fb-feed.theme-dark .fb .footer .msgbar { background: #3a3b3c; color: #b0b3b8; }
+#workskin .fb.theme-dark .footer .msgbar.typed { color: #e4e6eb; }
 #workskin .mob.fb-feed.theme-dark { border-color: #3e4042; background: #242526; color: #e4e6eb; }
 #workskin .fb-feed.theme-dark .app-screen { background: #18191a; }
 #workskin .fb-feed.theme-dark .header,
@@ -304,6 +311,7 @@
 #workskin .fbm.theme-dark .who { color: #b0b3b8; }
 #workskin .fbm.theme-dark .msg.in,
 #workskin .fbm.theme-dark .footer .msgbar { background: #303030; color: #e4e6eb; }
+#workskin .fbm.theme-dark .footer .msgbar.typed { color: #ffffff; }
 #workskin .fbm.theme-dark .msg > .reacts { background: #303030; box-shadow: none; color: #e4e6eb; }
 #workskin .fbm.theme-dark .avatar.online::after { border-color: #000000; }
 
@@ -336,6 +344,7 @@
 #workskin .fbm .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-black.png); }
 #workskin .fbm .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-black.png); }
 #workskin .fbm .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
+#workskin .fbm .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/05/fbm-send-blue.png); }
 /* Facebook icons, dark */
 #workskin .fb.theme-dark .counts .reacts > span:not(.ic),
 #workskin .fb-feed.theme-dark .fb .counts .reacts > span:not(.ic) { background-color: #242526; }

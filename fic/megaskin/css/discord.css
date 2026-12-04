@@ -142,6 +142,7 @@
 #workskin .dc .ic.ic-gift { background-image: url(https://images.squidge.org/images/2026/12/01/dc-gift-light.png); }
 #workskin .dc .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-black.png); }
 #workskin .dc .ic.ic-voice { background-image: url(https://images.squidge.org/images/2026/12/01/dc-voice-light.png); }
+#workskin .dc .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/05/dc-send-purple.png); }
 #workskin .dc .ic.ic-members { background-image: url(https://images.squidge.org/images/2026/12/02/dc-members-light.png); }
 #workskin .dc .ic.ic-link { background-image: url(https://images.squidge.org/images/2026/12/02/dc-link-light.png); }
 #workskin .dc .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/12/02/dc-mic-light.png); }
@@ -293,6 +294,13 @@
 }
 
 #workskin .dc .footer .btns .ic + .ic { margin-left: 0.75rem; }
+
+/* typed words in the box, and the round send button on its right: <span class="send ic ic-send">&#10148;</span> after the msgbar */
+#workskin .dc .footer .msgbar.typed { color: rgb(6, 6, 7); }
+#workskin .dc .footer:has(> .send) { padding-right: 3.25rem; }
+#workskin .dc .footer:has(> .send):has(> .btns) { padding-right: 9rem; }
+#workskin .dc .footer:has(> .send) > .btns { right: 3.25rem; }
+#workskin .dc .footer > .send { position: absolute; right: 0.5rem; top: 50%; margin-top: -1rem; width: 2rem; height: 2rem; opacity: 1; }
 
 /* the round + on the left of the message box */
 #workskin .dc .footer .plus {
@@ -1556,6 +1564,7 @@
 #workskin .dc.theme-dark .typing-indicator span:empty { background-color: rgb(220, 221, 222); }
 
 #workskin .dc.theme-dark .footer { background-color: rgb(64, 68, 75); }
+#workskin .dc.theme-dark .footer .msgbar.typed { color: rgb(219, 222, 225); }
 
 #workskin .dc.theme-dark .call-bar .btns .ic,
 #workskin .dc.theme-dark .dc-profile-bar { background-color: rgb(64, 68, 75); }

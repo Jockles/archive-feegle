@@ -1303,6 +1303,8 @@
 }
 
 #workskin .igdm .msgbar.typed { color: #262626; }
+/* the round send button that replaces the mic once there are words: <span class="send ic ic-send">&#10148;</span> */
+#workskin .igdm .msgbar .send.ic { right: 0.3em; margin-top: -0.85em; width: 1.7em; height: 1.7em; }
 
 /* ---------- Instagram: Links ---------- */
 
@@ -1670,6 +1672,7 @@
 #workskin .igdm .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-black.png); }
 #workskin .igdm .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-black.png); }
 #workskin .igdm .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-black.png); }
+#workskin .igdm .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/05/ig-send-blue.png); }
 #workskin .igdm .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-black.png); }
 #workskin .igdm .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 #workskin .ig .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png); }

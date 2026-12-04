@@ -87,6 +87,7 @@
 #workskin .gr .footer .ic { width: 1.3em; height: 1.3em; }
 /* a yellow Send at the end of the bar, once there are words in it: <span class="send">Send</span> after the msgbar */
 #workskin .gr .footer .send { margin-left: 0.8em; color: #ffcc00; font-weight: bold; }
+#workskin .gr .footer .msgbar.typed { color: #ffffff; }
 
 /* ---------- Grindr: A profile ---------- */
 /* <div class="mob gr gr-profile">: the top bar sits over the photo (X, then any buttons, or a yellow For You tag), then the gr-photo,
