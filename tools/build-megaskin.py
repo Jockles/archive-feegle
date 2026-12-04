@@ -65,6 +65,7 @@ CSS_FILES = {
     "CORE": "core.css",
     "MODULE: iMessage": "imessage.css",
     "MODULE: WhatsApp": "whatsapp.css",
+    "MODULE: Grindr": "grindr.css",
     "MODULE: Twitter/X (posts, replies, DMs)": "twitter-x.css",
     "MODULE: Classic Twitter 2012-15": "twitter-classic-2012.css",
     "MODULE: Classic Twitter 2016-19": "twitter-classic-2016.css",
@@ -82,7 +83,6 @@ CSS_FILES = {
     "MODULE: Facebook": "facebook.css",
     "MODULE: Classic Facebook": "facebook-classic.css",
     "MODULE: Reddit": "reddit.css",
-    "MODULE: Grindr": "grindr.css",
 }
 
 NAV = """<nav>

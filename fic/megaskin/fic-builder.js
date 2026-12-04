@@ -31,29 +31,29 @@
   var KINDS = {
     imsg: "iMessage chat",
     wa: "WhatsApp chat",
+    gr: "Grindr chat",
+    grprof: "Grindr profile",
+    grgrid: "Grindr people nearby",
     twfeed: "Twitter/X timeline",
     twthread: "Twitter/X tweet and replies",
     twone: "Twitter/X single tweets",
     twdm: "Twitter/X DM",
-    text: "Story text",
     igfeed: "Instagram feed",
     igone: "Instagram single posts",
     igdm: "Instagram DM",
     tbfeed: "Tumblr dashboard",
     tbone: "Tumblr post",
     tbold: "Old style Tumblr post",
+    mail: "Email",
     dc: "Discord channel",
     dcdm: "Discord DM",
-    mail: "Email",
-    fbone: "Facebook posts",
     fbfeed: "Facebook feed",
+    fbone: "Facebook posts",
     fbm: "Messenger chat",
     rdthread: "Reddit thread",
     rdfeed: "Reddit subreddit",
     rdone: "Reddit posts",
-    gr: "Grindr chat",
-    grprof: "Grindr profile",
-    grgrid: "Grindr people nearby",
+    text: "Story text",
     raw: "HTML, as it was"
   };
   // email's Three quarter size, like a window on a computer: its class is only written here
@@ -1593,7 +1593,7 @@
   }
   // the feed: the top bar, "What's on your mind?" with the phone owner's picture, the posts, and the tabs along the bottom
   // Classic Facebook: the look goes on the post or feed, and only Facebook now has a dark mode
-  var FB_LOOKS = [["", "Facebook now"], ["fbc17", "Facebook (2017 to 2019)"], ["fbc13", "Facebook (2013 to 2016)"]];
+  var FB_LOOKS = [["", "Facebook now"], ["fbc13", "Facebook (2013 to 2016)"], ["fbc17", "Facebook (2017 to 2019)"]];
   function fbDarkOk(b) { return !b.fbLook; }
   function fbLookCls(b) { return (b.fbLook ? " " + b.fbLook : "") + (fbDarkOk(b) ? themeCls(b) : ""); }
   // the coloured backgrounds a post can have; own is the writer's colours, from the skin's marked rule
@@ -4508,7 +4508,7 @@
     }
     else if (/^ig/.test(b.type)) {
       var feed = b.type === "igfeed", era = igEra(b);
-      h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".era", "Which look", { type: "select", re: true, options: [["", "Instagram now"], ["igc16", "Instagram (2016 to 2020)"], ["igc12", "Instagram (2012 to 2016)"]] }) + "</div>" +
+      h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".era", "Which look", { type: "select", re: true, options: [["", "Instagram now"], ["igc12", "Instagram (2012 to 2016)"], ["igc16", "Instagram (2016 to 2020)"]] }) + "</div>" +
         (era === "igc12" ? "" : "<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>") + "<div>" +
         field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
         field(P + ".scroll", feed ? "Long feeds" : "Long posts", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>");
@@ -4537,7 +4537,7 @@
       // 2012-15 had no night mode, and the Classic looks are always phone width
       h.push('<div class="fb-grid">' + (twcYear(b) === "12" ? "" : "<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>") +
         (twcYear(b) ? "" : "<div>" + field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div>") +
-        "<div>" + field(P + ".era", "Which look", { type: "select", re: true, options: [["", "X (from mid-2023)"], ["tw2020", "Twitter (2020 to mid-2023)"], ["tw2016", "Twitter (2016 to 2019)"], ["tw2012", "Twitter (2012 to 2015)"]] }) + "</div>" +
+        "<div>" + field(P + ".era", "Which look", { type: "select", re: true, options: [["", "X (from mid-2023)"], ["tw2020", "Twitter (2020 to mid-2023)"], ["tw2012", "Twitter (2012 to 2015)"], ["tw2016", "Twitter (2016 to 2019)"]] }) + "</div>" +
         (b.type !== "twone" ? "<div>" + field(P + ".scroll", b.type === "twfeed" ? "Long timelines" : "Long threads", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div>" : "") +
         (b.type === "twone" ? "<div>" + field(P + ".scroll", "Long tweets", { type: "select", options: [["", "Scroll inside the box"], ["no-scroll", "Show it all"]] }) + "</div>" : "") +
         (b.type === "twfeed" ? "<div>" + field(P + ".pov", "Whose phone is it? (their picture goes at the top)", { type: "select", options: castOptions() }) + "</div>" : "") + "</div>");
@@ -8248,7 +8248,7 @@
   // ---------- switching a chat or post to another kind ----------
 
   // the kinds that can swap for each other: chats with chats, and tweets and Instagram posts with each other
-  var SWITCH_GROUPS = [["imsg", "wa", "twdm", "igdm", "fbm", "gr", "dc", "dcdm"], ["twfeed", "twthread", "twone", "igfeed", "igone"], ["tbfeed", "tbone", "tbold"], ["fbone", "fbfeed"], ["rdthread", "rdfeed", "rdone"]];
+  var SWITCH_GROUPS = [["imsg", "wa", "gr", "twdm", "igdm", "dc", "dcdm", "fbm"], ["twfeed", "twthread", "twone", "igfeed", "igone"], ["tbfeed", "tbone", "tbold"], ["fbfeed", "fbone"], ["rdthread", "rdfeed", "rdone"]];
   function switchTo(b) {
     var g = SWITCH_GROUPS.filter(function (x) { return x.indexOf(b.type) >= 0; })[0];
     return g ? g.filter(function (k) { return k !== b.type; }) : [];
@@ -8390,20 +8390,20 @@
     return isMail({ type: ty }) || ty === "gm" ? "mail" : isChat({ type: ty }) ? "chat" : "feed";
   }
   // the add bar: the app, what kind of chat or post, then which look (only the looks the skin has for that kind)
-  var TW_LOOKS = [["", "X (from mid-2023)"], ["tw2020", "Twitter (2020 to mid-2023)"], ["tw2016", "Twitter (2016 to 2019)"], ["tw2012", "Twitter (2012 to 2015)"]];
-  var IG_LOOKS = [["", "Instagram now"], ["igc16", "Instagram (2016 to 2020)"], ["igc12", "Instagram (2012 to 2016)"]];
+  var TW_LOOKS = [["", "X (from mid-2023)"], ["tw2020", "Twitter (2020 to mid-2023)"], ["tw2012", "Twitter (2012 to 2015)"], ["tw2016", "Twitter (2016 to 2019)"]];
+  var IG_LOOKS = [["", "Instagram now"], ["igc12", "Instagram (2012 to 2016)"], ["igc16", "Instagram (2016 to 2020)"]];
   var NOW = [["", "Now"]];
   var ADD_APPS = [
     ["iMessage", [["imsg", "Chat", NOW]]],
     ["WhatsApp", [["wa", "Chat", NOW]]],
+    ["Grindr", [["gr", "Chat", NOW], ["grprof", "Profile", NOW], ["grgrid", "People nearby", NOW]]],
     ["Twitter/X", [["twfeed", "Timeline", TW_LOOKS], ["twthread", "Tweet and replies", TW_LOOKS], ["twone", "Single tweets", TW_LOOKS], ["twdm", "DM or group DM", NOW]]],
     ["Instagram", [["igfeed", "Feed", IG_LOOKS], ["igone", "Single posts", IG_LOOKS], ["igdm", "DM or group DM", NOW]]],
     ["Tumblr", [["tbfeed", "Dashboard", NOW], ["tbone", "Post", NOW], ["tbold", "Old style post", NOW]]],
+    ["Email", [["mail", "An email", [].concat.apply([], MAIL_LOOKS.map(function (g) { return g.looks.map(function (l) { return [l[0], l[1]]; }); }))]]],
     ["Discord", [["dc", "Channel", NOW], ["dcdm", "DM or group DM", NOW]]],
     ["Facebook", [["fbfeed", "Feed", FB_LOOKS], ["fbone", "Post", FB_LOOKS], ["fbm", "Messenger chat", NOW]]],
-    ["Reddit", [["rdthread", "Post with comments", NOW], ["rdfeed", "Subreddit feed", NOW], ["rdone", "Posts on their own", NOW]]],
-    ["Grindr", [["gr", "Chat", NOW], ["grprof", "Profile", NOW], ["grgrid", "People nearby", NOW]]],
-    ["Email", [["mail", "An email", [].concat.apply([], MAIL_LOOKS.map(function (g) { return g.looks.map(function (l) { return [l[0], l[1]]; }); }))]]]
+    ["Reddit", [["rdthread", "Post with comments", NOW], ["rdfeed", "Subreddit feed", NOW], ["rdone", "Posts on their own", NOW]]]
   ];
   function addOpts(list) { return list.map(function (x, i) { return '<option value="' + i + '">' + esc(x[1]) + "</option>"; }).join(""); }
   function addFill(keep) {

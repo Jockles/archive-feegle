@@ -69,6 +69,8 @@
     </aside>
   </div>
 
+  <p class="pm-classic"><label><input type="checkbox" id="classic"> Include classic skins</label> <span class="tut-help" tabindex="0"><span>Shows the older looks in the preview too: Classic Twitter, Classic Instagram, Old Style Tumblr Posts and Classic Facebook. Leave it unticked if you're only using the apps as they look now. The CSS is the same either way.</span></span></p>
+
   <div class="pm">
     <form class="pm-form" id="pm" autocomplete="off" onsubmit="return false">
       <fieldset>
@@ -152,7 +154,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=4"></script>
+<script src="profile-css.js?v=7"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -267,6 +269,7 @@ Tutorial([
     var owner = "";
     var first = $("saved").querySelector(".sv-owner");
     if (first && slugify(first.value)) owner = slugify(first.value);
+    var cl = $("classic").checked;
     function blocks(c) {
       return {
         wa: '<div class="mob wa ' + t + '"><div class="mob-body"><div class="row">' +
@@ -285,45 +288,36 @@ Tutorial([
         }).join(''),
         ig: '<div class="mob ig post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
           '<span class="who"><span class="handle ' + c + '"></span></span></p></div>' +
+          // Instagram DMs
+          '<div class="mob igdm ' + t + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="hide"> </span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
+          '<span class="chat-name"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>Active now</span></p>' +
+          '<div class="mob-body"><p class="msg in">and in Instagram DMs</p></div></div>' + (!cl ? '' :
           // Classic Instagram: 2012-16 has no dark mode, 2016-20 does
           [['igc12', '2012', ''], ['igc16', '2016', t]].map(function (l) {
             return '<div class="mob ig ' + l[0] + ' post' + (l[2] ? ' ' + l[2] : '') + '"><p class="top"><span class="menu ic ic-ig-lines">&#8801;</span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
               '<span class="who"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>and on ' + l[1] + ' Instagram</span></p></div>';
-          }).join('') +
-          // Instagram DMs
-          '<div class="mob igdm ' + t + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="hide"> </span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
-          '<span class="chat-name"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>Active now</span></p>' +
-          '<div class="mob-body"><p class="msg in">and in Instagram DMs</p></div></div>',
+          }).join('')),
         tb: '<div class="mob tb post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
           '<span class="who"><b><span class="handle ' + c + '"></span></b><span class="detail">18m ago</span></span></p>' +
-          '<div class="text"><p>and on Tumblr</p></div></div>' +
+          '<div class="text"><p>and on Tumblr</p></div></div>' + (!cl ? '' :
           // an Old Style Tumblr Post
           '<div class="mob tb post old side ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>' +
           '<span class="who"><b><span class="handle ' + c + '"></span></b></span></p>' +
-          '<div class="text"><p>and on old style Tumblr</p></div></div>',
+          '<div class="text"><p>and on old style Tumblr</p></div></div>'),
         gm: '<div class="mob gm ' + t + '"><div class="gm-msg"><table><tbody><tr>' +
           '<td rowspan="2" class="gm-pfp-cell"><span class="gm-pfp"><span class="pfp ' + c + '"></span></span></td>' +
           '<td class="gm-from"><span class="name ' + c + '"></span> <span class="gm-address">&lt;<span class="email ' + c + '"></span>&gt;</span></td>' +
           '<td class="gm-date">9:15 AM</td></tr><tr><td class="gm-to">to me &#9662;</td><td class="gm-btns">&#8617; &#8943;</td></tr></tbody></table>' +
-          '<div class="gm-body"><p>and this is me in Gmail</p></div></div></div>' +
-          '<div class="mob mail ' + t + '"><p class="mail-header"><span>_ X</span><span class="hide"> - </span>Hello</p>' +
-          '<p class="mail-field"><b>From:</b> <span class="email ' + c + '"></span></p><p class="mail-field"><b>Subject:</b> Hello</p>' +
-          '<div class="mail-body"><p>and in any other email</p></div></div>' +
-          // one look from each of the Hotmail, Yahoo Mail and Outlook modules (Hotmail had no dark mode)
-          [['hm07', 'Hotmail', '', 'Inbox &#183; Contacts'], ['ym19', 'Yahoo Mail', t, '&#9734; &#8943;'], ['ol18', 'Outlook', t, '&#9734; &#8943;']].map(function (l) {
-            return '<div class="mob mail ' + l[0] + (l[2] ? ' ' + l[2] : '') + '"><p class="mail-header"><span>' + l[3] + '</span><span class="hide"> - </span>' + l[1] + '</p>' +
-              '<p class="mail-field"><b>From:</b> <span class="email ' + c + '"></span></p>' +
-              '<div class="mail-body"><p>and on ' + l[1] + '</p></div></div>';
-          }).join(''),
-        // Facebook now and one Classic Facebook look (light only), then Messenger
-        fb: [['', 'Facebook'], ['fbc17', 'Classic Facebook']].map(function (l) {
+          '<div class="gm-body"><p>and this is me in Gmail</p></div></div></div>',
+        // Facebook now and Messenger, then the Classic Facebook looks (light only)
+        fb: [['', 'Facebook'], ['fbc13', 'Facebook 2013-16'], ['fbc17', 'Facebook 2017-19']].slice(0, cl ? 3 : 1).map(function (l, i) {
           return '<div class="mob fb post' + (l[0] ? ' ' + l[0] : ' ' + t) + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
             '<span class="who"><span class="name ' + c + '"></span></span><span class="hide"> - </span><span class="detail">2h &#183; &#127760;</span><span class="menu">&#8943;</span></p>' +
-            '<div class="text"><p>and on ' + l[1] + '</p></div></div>';
-        }).join('') +
+            '<div class="text"><p>and on ' + l[1] + '</p></div></div>' + (i ? '' :
           '<div class="mob fbm ' + t + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="avatar online"><span class="pfp ' + c + '"></span></span>' +
           '<span class="chat-name"><span class="name ' + c + '"></span><span class="hide"> - </span><small>Active now</small></span></p>' +
-          '<div class="mob-body"><p class="who"><span class="name ' + c + '"></span></p><div class="msg in"><p>and on Messenger</p></div></div></div>',
+          '<div class="mob-body"><p class="who"><span class="name ' + c + '"></span></p><div class="msg in"><p>and on Messenger</p></div></div></div>');
+        }).join(''),
         // Discord shows the username (the handle), or the name if there isn't one
         dc: '<div class="mob dc ' + t + '"><div class="mob-body"><div class="row"><p class="avatar"><span class="pfp ' + c + '"></span></p>' +
           '<p class="who ' + c + '"><span class="' + (/\.handle\./.test(r.css) ? "handle " : "name ") + c + '"></span>' + (/\.dc-tag\./.test(r.css) ? '<span class="dc-tag ' + c + '"></span>' : "") + '<span class="hide"> (</span><span class="time">Today at 9:15 AM</span><span class="hide">):</span></p>' +
@@ -339,7 +333,7 @@ Tutorial([
       };
     }
     var b = blocks(p);
-    var html = b.wa + b.imsg + b.tw + b.twc + b.ig + b.tb + b.gm + b.fb + b.dc + b.rd + b.gr +
+    var html = b.imsg + b.wa + b.gr + b.tw + (cl ? b.twc : '') + b.ig + b.tb + b.gm + b.dc + b.fb + b.rd +
       accounts().map(function (x) {
         return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + blocks(p + " " + x.acc)[x.app.key];
       }).join("") +
@@ -403,6 +397,9 @@ Tutorial([
   $("css").addEventListener("change", function () { fill(this.value); });
 
   $("slug").addEventListener("input", function () { slugTouched = true; });
+  // the classic skins tick is remembered on this browser
+  try { if (localStorage.getItem("pm-classic") === "1") $("classic").checked = true; } catch (e) {}
+  $("classic").addEventListener("change", function () { try { localStorage.setItem("pm-classic", this.checked ? "1" : "0"); } catch (e) {} });
   // the CSS box only changes the boxes when something is pasted in, or when you click away after typing
   function changed(e) { if (e.target.id !== "css") update(); }
   document.addEventListener("input", changed);
