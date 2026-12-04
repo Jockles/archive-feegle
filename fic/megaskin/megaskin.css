@@ -11705,3 +11705,335 @@
 #workskin .fbc17 .nav .on .ic.ic-fb-shop { background-image: url(https://images.squidge.org/images/2026/12/04/fbc17-shop-blue.png); }
 
 /* <<<<<<<<<< MODULE: Classic Facebook (end) <<<<<<<<<< */
+
+/* >>>>>>>>>> MODULE: Reddit (start) >>>>>>>>>> */
+
+/* ---------- MODULE: REDDIT   (classes: rd, rd-feed, rd-comment) ---------- */
+
+/* Reddit's phone app, light or dark. It works with just the core.
+   A thread: <div class="mob rd app"> with a header, the app-screen (the post, then the comments) and a footer.
+   A subreddit's feed: <div class="mob rd rd-feed app">. A post on its own: <div class="mob rd post">. A comment on its own: <div class="mob rd"> with a rd-comment inside it. */
+
+/* ---------- Reddit: The thread ---------- */
+#workskin .mob.rd { border: 1px solid #e5ebee; background: #ffffff; color: #181c1f; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+#workskin .rd .header > br,
+#workskin .rd .top > br,
+#workskin .rd .stats > br,
+#workskin .rd .bottom > br,
+#workskin .rd .footer > br { display: none; }
+/* the top bar: X, the subreddit and how many people are here, then search, filter, menu and your own picture.
+   It's the subreddit's own colour: */
+/* CHANGE THE BAR COLOUR HERE */
+#workskin .rd .header { background: #75641e; }
+#workskin .rd .header { display: flex; align-items: center; margin: 0; padding: 0.55em 0.8em; color: #ffffff; }
+#workskin .rd .header .rd-sub { flex: 1; margin-left: 0.9em; line-height: 1.2; }
+#workskin .rd .header .rd-sub b { display: block; font-size: 1em; }
+#workskin .rd .header .rd-here { display: block; font-size: 0.75em; }
+/* the green dot before "17 people are here" */
+#workskin .rd .header .rd-here::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.35em; border-radius: 50%; background: #01a816; }
+#workskin .rd .header .ic { width: 1.35em; height: 1.35em; margin-left: 1em; }
+#workskin .rd .header .ic:first-child { margin-left: 0; }
+#workskin .rd .header .avatar { width: 32px; height: 32px; margin-left: 1em; }
+/* the post and comments scroll */
+#workskin .rd .app-screen { position: relative; max-height: 600px; overflow-y: auto; overflow-x: hidden; }
+#workskin .rd.no-scroll .app-screen { max-height: none; overflow-y: visible; }
+/* the bottom bar: "Join the conversation" */
+#workskin .rd .footer { margin: 0; padding: 0.5em 0.6em 0.6em 0.6em; }
+#workskin .rd .rd-join { display: flex; align-items: center; padding: 0.65em 1em; border: 1px solid #e5ebee; border-radius: 2em; color: #576f76; }
+#workskin .rd .rd-join .ic { width: 1.1em; height: 1.1em; margin-right: 0.5em; }
+/* the round "jump to the next comment" button, over the bottom right of the screen: <p class="rd-jump"><span class="ic ic-dropdown">&#8964;</span></p> after the app-screen */
+#workskin .rd .rd-jump { position: relative; z-index: 2; float: right; width: 2.4em; height: 2.4em; margin: -3em 0.8em 0 0; border: 1px solid #e5ebee; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); text-align: center; }
+#workskin .rd .rd-jump .ic { width: 1.1em; height: 100%; }
+
+/* ---------- Reddit: The post ---------- */
+/* top: the subreddit's picture, r/sub (and a flair picture if you want one), then u/name · time under it, and the ⋮ menu */
+#workskin .rd .post { padding: 0.8em 0.9em 0.3em 0.9em; }
+#workskin .rd .post .top { display: flex; align-items: center; margin: 0 0 0.6em 0; }
+#workskin .rd .avatar { display: flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background-color: #576f76; color: #ffffff; font-size: 0.8em; font-weight: bold; }
+#workskin .rd .post .top .who { flex: 1; margin-left: 0.6em; font-size: 0.8em; line-height: 1.25; }
+#workskin .rd .post .top .who b { display: block; }
+#workskin .rd .post .top .detail { display: block; color: #576f76; }
+#workskin .rd .top .menu { margin-left: auto; color: #576f76; }
+/* the title, and a grey flair pill under it: <p class="title">...</p> <p class="rd-flair">Discussion</p> */
+#workskin .rd .title { margin: 0 0 0.45em 0; font-size: 1.2em; font-weight: bold; line-height: 1.25; }
+#workskin .rd .rd-flair { display: table; margin: 0 0 0.6em 0; padding: 0.15em 0.6em; border-radius: 1em; background: #e5ebee; font-size: 0.78em; }
+#workskin .rd .text p { margin: 0 0 0.8em 0; }
+/* @names, r/subs and links */
+#workskin .rd .fake-link, #workskin .rd a:not(.tl) { color: #0a449b; text-decoration: none; }
+
+/* ---------- Reddit: Photos, videos and links ---------- */
+/* a photo after the words, with round corners: <p class="photos one"><span class="photo"><img src="..." alt="..."></span></p>
+   Add portrait for a tall photo (it's cropped to 4:5). No picture? Put the words in its place: <span class="photo"><span class="img-desc">A photo of Harold</span></span> */
+#workskin .rd .photos { display: block; margin: 0 0 0.7em 0; overflow: hidden; border-radius: 12px; line-height: 0; }
+#workskin .rd .photos > br { display: none; }
+#workskin .rd .photos::after { content: ""; display: block; clear: both; }
+#workskin .rd .photo .img-desc { display: block; padding: 3em 1em; background: #e5ebee; color: #576f76; line-height: 1.3; text-align: center; }
+/* two to four photos as tiles: <p class="photos two"> with a photo span for each one. The word after photos says how many: two, three or four.
+   Put <span class="rd-more">+3</span> in the last photo for more photos than show. Add class="landscape" to a picture wider than tall. */
+#workskin .rd .photos .photo { display: block; position: relative; float: left; width: 49.75%; height: 0; margin: 0 0.5% 0.5% 0; padding: 49.75% 0 0 0; overflow: hidden; background: #e5ebee; }
+#workskin .rd .photos .photo:nth-of-type(2n) { margin-right: 0; }
+#workskin .rd .photos .photo:nth-of-type(n+3) { margin-bottom: 0; }
+#workskin .rd .photos .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; min-width: 0; min-height: 0; max-width: none; max-height: none; margin: auto 0; }
+#workskin .rd .photos .photo img.landscape,
+#workskin .rd .photos.two .photo img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
+#workskin .rd .photos .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
+#workskin .rd .photos .rd-more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
+#workskin .rd .photos.two .photo { padding-top: 99.5%; margin-bottom: 0; }
+#workskin .rd .photos.three .photo:first-of-type { width: 100%; margin: 0 0 0.5% 0; padding-top: 66%; }
+#workskin .rd .photos.three .photo:first-of-type img { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
+#workskin .rd .photos.three .photo:nth-of-type(2) { margin: 0 0.5% 0 0; }
+#workskin .rd .photos.three .photo:nth-of-type(3) { margin-right: 0; }
+#workskin .rd .photos.three.tall .photo:first-of-type { width: 49.75%; margin: 0 0.5% 0 0; padding-top: 100%; }
+#workskin .rd .photos.three.tall .photo:first-of-type img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
+#workskin .rd .photos.three.tall .photo:nth-of-type(2) { margin: 0 0 0.5% 0; }
+#workskin .rd .photos.one .photo { float: none; width: 100%; height: auto; margin: 0; padding: 0; }
+#workskin .rd .photos.one .photo img { position: static; width: 100%; height: auto; margin: 0; }
+#workskin .rd .photos.one.portrait .photo { height: 0; padding: 125% 0 0 0; }
+#workskin .rd .photos.one.portrait .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; width: 100%; height: auto; margin: auto 0; }
+#workskin .rd .photos.one .photo .img-desc { position: static; height: auto; padding: 3em 1em; }
+#workskin .rd .photos.one.portrait .photo .img-desc { position: absolute; height: 100%; }
+/* a gallery readers can swipe: <div class="rd-carousel"> with <p class="rd-card"><span class="photo"><img src="..." alt="..."></span></p> for each photo.
+   A caption under a photo if you want one: <span class="rd-card-title">...</span> after the photo */
+#workskin .rd .rd-carousel { display: flex; margin: 0 0 0.7em 0; overflow-x: auto; overflow-y: hidden; }
+#workskin .rd .rd-carousel > br { display: none; }
+#workskin .rd .rd-card { display: block; flex: 0 0 85%; margin: 0 0.5em 0 0; overflow: hidden; border-radius: 12px; background: #e5ebee; line-height: 1.3; }
+#workskin .rd .rd-card:last-of-type { margin-right: 0; }
+#workskin .rd .rd-card > br { display: none; }
+#workskin .rd .rd-card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; line-height: 0; }
+#workskin .rd .rd-card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
+#workskin .rd .rd-card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
+#workskin .rd .rd-card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
+#workskin .rd .rd-card .rd-card-title { display: block; padding: 0.55em 0.7em; font-size: 0.85em; }
+/* a video: add video to the photos (see VIDEOS in the core). A real video goes straight in: <p class="photos one video"><iframe src="..."></iframe></p> */
+#workskin .rd .photos iframe,
+#workskin .rd .photos video { display: block; width: 100%; height: auto; margin: 0; border: 0; background: #000000; }
+#workskin .rd .photos iframe { aspect-ratio: 16 / 9; }
+#workskin .rd .photos.portrait iframe,
+#workskin .rd .photos.portrait video { aspect-ratio: 4 / 5; }
+#workskin .rd .photos.video .photo:has(> .img-desc),
+#workskin .rd .link-img.video:has(> .img-desc) { position: relative; }
+#workskin .rd .photos.video .photo .img-desc,
+#workskin .rd .link-img.video .img-desc { padding-top: 72px; }
+#workskin .rd .photos.video .photo:has(> .img-desc)::after,
+#workskin .rd .link-img.video:has(> .img-desc)::after { content: ""; position: absolute; top: 16px; left: 50%; width: 3em; height: 3em; margin: 0 0 0 -1.5em; border-radius: 50%; background-color: rgba(0, 0, 0, 0.6); background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); background-repeat: no-repeat; background-position: center; background-size: 1.25em; line-height: 1; }
+/* a link with a picture: the picture, then the address under it (and a title or a line about the page if you want them).
+   <div class="link-card">
+     <p class="link-img"><img src="..." alt="..."></p>
+     <p class="link-url">ludeon.com</p>
+   </div>
+   It goes nowhere. To make it a real link, put the address in a link: <p class="link-url"><a href="https://...">ludeon.com</a></p> */
+#workskin .rd .link-card { display: block; margin: 0 0 0.7em 0; overflow: hidden; border: 1px solid #e5ebee; border-radius: 12px; }
+#workskin .rd .link-card > br { display: none; }
+#workskin .rd .link-card p { margin: 0; padding: 0 12px; }
+#workskin .rd .link-card .link-img { padding: 0; line-height: 0; }
+#workskin .rd .link-card .link-img img { display: block; width: 100%; height: auto; }
+#workskin .rd .link-card .link-img .img-desc { display: block; padding: 3em 1em; background: #e5ebee; color: #576f76; line-height: 1.3; text-align: center; }
+#workskin .rd .link-card .link-url { padding-top: 0.55em; padding-bottom: 0.55em; color: #576f76; font-size: 0.8em; }
+#workskin .rd .link-card .link-url a { color: inherit; text-decoration: none; }
+#workskin .rd .link-card .link-title { padding-bottom: 0.55em; font-weight: bold; line-height: 1.3; }
+#workskin .rd .link-card .link-title a { color: inherit; text-decoration: none; }
+#workskin .rd .link-card .link-desc { margin-top: -0.3em; padding-bottom: 0.65em; color: #576f76; font-size: 0.85em; line-height: 1.3; }
+#workskin .rd .link-card .link-url + .link-title { margin-top: -0.3em; }
+
+/* ---------- Reddit: The subreddit feed ---------- */
+/* a subreddit's page: <div class="mob rd rd-feed app"> with a header (the banner: back, search, share, menu), then the app-screen:
+   the rd-about (picture, r/sub, members and who's online, Join, a line about it), the rd-sort row, then a <div class="post"> for each post.
+   The banner is the same colour as the thread's bar (CHANGE THE BAR COLOUR HERE). Long words in a post are cut after four lines. */
+#workskin .rd-feed .header { align-items: flex-start; padding-bottom: 3.6em; }
+#workskin .rd-feed .header .ic.ic-back { margin-right: auto; }
+#workskin .rd .rd-about { padding: 0.8em 0.9em 0.4em 0.9em; }
+#workskin .rd .rd-about > br { display: none; }
+#workskin .rd .rd-about .top { display: flex; align-items: center; margin: 0; }
+#workskin .rd .rd-about .avatar { width: 48px; height: 48px; font-size: 1em; }
+#workskin .rd .rd-about .who { flex: 1; margin-left: 0.7em; line-height: 1.3; }
+#workskin .rd .rd-about .who b { display: block; font-size: 1.15em; }
+#workskin .rd .rd-about .detail { display: block; color: #576f76; font-size: 0.8em; }
+/* the green dot before how many are online: <span class="rd-online">1.2k online</span> */
+#workskin .rd .rd-online::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin: 0 0.3em 0 0.2em; border-radius: 50%; background: #01a816; }
+/* the Join button. Add joined once you're in: <span class="rd-btn joined">Joined</span> */
+#workskin .rd .rd-btn { padding: 0.4em 1em; border-radius: 2em; background: #0a449b; color: #ffffff; font-size: 0.85em; font-weight: bold; }
+#workskin .rd .rd-btn.joined { border: 1px solid #576f76; background: none; color: #181c1f; }
+#workskin .rd .rd-about .rd-desc { margin: 0.7em 0 0 0; font-size: 0.85em; }
+/* the sort row: <p class="rd-sort"><span class="rd-word">Best</span><span class="ic ic-dropdown">&#8964;</span></p> */
+#workskin .rd .rd-sort { display: flex; align-items: center; margin: 0; padding: 0.5em 0.9em; border-top: 1px solid #e5ebee; color: #576f76; font-size: 0.85em; font-weight: bold; }
+#workskin .rd .rd-sort > br { display: none; }
+#workskin .rd .rd-sort .ic { width: 1em; height: 1em; margin-left: 0.25em; }
+/* each post in the feed, with a line between them */
+#workskin .rd-feed .post { border-top: 1px solid #e5ebee; }
+#workskin .rd-feed .post .text { max-height: 5.6em; overflow: hidden; color: #333d42; font-size: 0.9em; line-height: 1.4; }
+#workskin .rd-feed .post .text p { margin: 0 0 0.3em 0; }
+#workskin .rd-feed .post .text + * { margin-top: 0.6em; }
+#workskin .rd-feed .post .title { font-size: 1.05em; }
+/* each post's top line is one line: a small picture, the r/sub (or u/name) in bold, then the time and views in grey.
+   <span class="avatar colour2">R</span><span class="who"><b>r/RimWorld</b> <span class="detail">6h &#183; 3.2k views</span></span>
+   Leave out the picture and the bold name on a subreddit's own page: <span class="who"><span class="detail">u/name &#183; 6h</span></span>
+   A blue Join button can go before the menu: <span class="rd-btn">Join</span> */
+#workskin .rd .post .top .who:first-child { margin-left: 0; }
+#workskin .rd-feed .post .top { margin-bottom: 0.4em; }
+#workskin .rd-feed .post .top .avatar { width: 22px; height: 22px; font-size: 0.6em; }
+#workskin .rd-feed .post .top .who { margin-left: 0.45em; font-size: 0.78em; }
+#workskin .rd-feed .post .top .who b,
+#workskin .rd-feed .post .top .detail { display: inline; }
+#workskin .rd-feed .post .top .rd-btn { margin-left: auto; padding: 0.3em 0.8em; font-size: 0.75em; }
+#workskin .rd-feed .post .top .rd-btn ~ .menu { margin-left: 0.8em; }
+
+/* ---------- Reddit: The buttons ---------- */
+/* a row of round outlined buttons: the votes, the comments, then crosspost and share on the right.
+   <div class="stats"> <p class="stat votes"> up, number, down </p> <p class="stat comments"> icon, number </p> <p class="stat crosspost"> (or award) <p class="stat share"> </div>
+   Add upvoted or downvoted to the votes to show your vote (orange or purple). */
+#workskin .rd .stats { display: flex; align-items: center; margin: 0; padding: 0.3em 0 0.7em 0; }
+#workskin .rd .stat { display: flex; align-items: center; height: 2.2em; margin: 0 0.5em 0 0; padding: 0 0.75em; border: 1px solid #e5ebee; border-radius: 2em; font-size: 0.85em; font-weight: bold; }
+/* the home feed has an award button where the thread has crosspost: <p class="stat award"><span class="ic ic-rd-award">&#127941;</span></p> */
+#workskin .rd .stat.crosspost,
+#workskin .rd .stat.award { margin-left: auto; }
+#workskin .rd .stat.crosspost,
+#workskin .rd .stat.award,
+#workskin .rd .stat.share { width: 2.2em; padding: 0; justify-content: center; }
+#workskin .rd .stat:last-child { margin-right: 0; }
+#workskin .rd .stat .ic { width: 1.25em; height: 1.25em; }
+#workskin .rd .stat .ic ~ .count { margin-left: 0.35em; }
+#workskin .rd .stat .count ~ .ic { margin-left: 0.35em; }
+/* a thin line between the number and the down arrow */
+#workskin .rd .stat.votes .count { padding-right: 0.55em; border-right: 1px solid #e5ebee; }
+#workskin .rd .stat.votes .count ~ .ic { margin-left: 0.5em; }
+#workskin .rd .stat.votes.upvoted:not([open]),
+#workskin .rd .stat.votes.tog[open]:not(.upvoted) { border-color: #d93900; background: #d93900; color: #ffffff; }
+#workskin .rd .stat.votes.downvoted { border-color: #6a5cff; background: #6a5cff; color: #ffffff; }
+#workskin .rd .stat.votes.upvoted:not([open]) .count,
+#workskin .rd .stat.votes.tog[open]:not(.upvoted) .count,
+#workskin .rd .stat.votes.downvoted .count { border-right-color: rgba(255, 255, 255, 0.4); }
+/* votes readers can click: <details class="stat votes tog"><summary> up, number, down </summary></details>, with the number as <span class="count"><span class="off">717</span><span class="on">718</span></span>.
+   A click upvotes it, or takes the upvote away if it starts upvoted. Comment votes work the same way: <details class="votes tog"> */
+#workskin .rd .tog { display: block; }
+#workskin .rd .tog summary { display: flex; align-items: center; height: 100%; list-style: none; cursor: pointer; color: inherit; }
+#workskin .rd .tog summary::-webkit-details-marker { display: none; }
+#workskin .rd .tog summary::marker { content: ""; }
+#workskin .rd .tog .on,
+#workskin .rd .tog[open] .off { display: none; }
+#workskin .rd .tog[open] .on { display: inline; }
+
+/* ---------- Reddit: Comments ---------- */
+/* each comment: <div class="rd-comment"> with a top (picture, name, time), the main words, and a bottom row (⋮, Reply, award, votes).
+   A reply goes inside the comment it answers, after its bottom row. Each level in gets a line down the left, and the lines are never capped.
+   OP or a moderator: <span class="rd-tag op">OP</span> or <span class="rd-tag mod">MOD</span> after the name. */
+#workskin .rd .rd-comments { padding: 0 0.9em; border-top: 0.55em solid #f2f4f5; }
+#workskin .rd .rd-comment { margin: 0; padding: 0.8em 0 0 0; }
+#workskin .rd .rd-comment .rd-comment { margin-left: 0.55em; padding-left: 0.9em; border-left: 2px solid #e5ebee; }
+#workskin .rd .rd-comment > .top { display: flex; align-items: center; margin: 0 0 0.45em 0; font-size: 0.8em; }
+#workskin .rd .rd-comment > .top .avatar { width: 28px; height: 28px; margin-right: 0.55em; font-size: 0.85em; }
+#workskin .rd .rd-comment > .top .who { font-weight: bold; color: #333d42; }
+#workskin .rd .rd-comment > .top .detail { margin-left: 0.4em; color: #576f76; }
+#workskin .rd .rd-tag { margin-left: 0.35em; font-size: 0.9em; font-weight: bold; }
+#workskin .rd .rd-tag.op { color: #0a449b; }
+#workskin .rd .rd-tag.mod { color: #01a816; }
+#workskin .rd .rd-comment > .main { margin: 0; }
+#workskin .rd .rd-comment > .main p { margin: 0 0 0.6em 0; }
+/* the bottom row sits on the right: <div class="bottom"> with <p class="menu"> ⋮, <p class="reply"> Reply (its word shows at the first level only), <p class="award">, and <p class="votes"> up, number, down </div> */
+#workskin .rd .rd-comment > .bottom { display: flex; align-items: center; justify-content: flex-end; margin: 0.35em 0 0 0; color: #576f76; font-size: 0.82em; font-weight: bold; }
+#workskin .rd .rd-comment > .bottom > p { display: flex; align-items: center; margin: 0 0 0 1.4em; }
+#workskin .rd .rd-comment > .bottom > details { margin: 0 0 0 1.4em; }
+#workskin .rd .rd-comment > .bottom .ic { width: 1.25em; height: 1.25em; }
+#workskin .rd .rd-comment > .bottom .rd-word { margin-left: 0.3em; }
+#workskin .rd .rd-comment .rd-comment > .bottom .rd-word { display: none; }
+#workskin .rd .rd-comment > .bottom .votes .count { margin: 0 0.35em; color: #181c1f; }
+#workskin .rd .rd-comment > .bottom .votes.upvoted:not([open]) .count,
+#workskin .rd .rd-comment > .bottom .votes.tog[open]:not(.upvoted) .count { color: #d93900; }
+#workskin .rd .rd-comment > .bottom .votes.downvoted .count { color: #6a5cff; }
+/* a deleted or removed comment: add deleted. Write [deleted] as the name and the reason as the words, and it all goes grey */
+#workskin .rd .rd-comment.deleted > .top .who,
+#workskin .rd .rd-comment.deleted > .main { color: #8ba2ad; font-weight: normal; }
+#workskin .rd .rd-comment.deleted > .top .avatar { background-color: #c8d2d6; }
+#workskin .rd .rd-comment.deleted > .bottom { opacity: 0.45; }
+
+/* ---------- Reddit: Dark ---------- */
+#workskin .mob.rd.theme-dark { border-color: #2a3236; background: #0e1113; color: #f2f4f5; }
+#workskin .rd.theme-dark:not(.rd-feed) .header { background: #0e1113; }
+#workskin .rd.theme-dark .rd-join { border-color: #2a3236; background: #181c1f; color: #8ba2ad; }
+#workskin .rd.theme-dark .rd-jump { border-color: #2a3236; background: #181c1f; }
+#workskin .rd.theme-dark .post .top .detail,
+#workskin .rd.theme-dark .top .menu,
+#workskin .rd.theme-dark .rd-comment > .top .detail,
+#workskin .rd.theme-dark .rd-comment > .bottom { color: #8ba2ad; }
+#workskin .rd.theme-dark .rd-flair { background: #2a3236; }
+#workskin .rd.theme-dark .stat,
+#workskin .rd.theme-dark .stat.votes .count { border-color: #2a3236; }
+#workskin .rd.theme-dark .stat.votes.upvoted:not([open]),
+#workskin .rd.theme-dark .stat.votes.tog[open]:not(.upvoted) { border-color: #d93900; }
+#workskin .rd.theme-dark .stat.votes.downvoted { border-color: #6a5cff; }
+#workskin .rd.theme-dark .stat.votes.upvoted:not([open]) .count,
+#workskin .rd.theme-dark .stat.votes.tog[open]:not(.upvoted) .count,
+#workskin .rd.theme-dark .stat.votes.downvoted .count { border-right-color: rgba(255, 255, 255, 0.4); }
+#workskin .rd.theme-dark .fake-link, #workskin .rd.theme-dark a:not(.tl) { color: #8ab4f8; }
+#workskin .rd.theme-dark .rd-comments { border-top-color: #181c1f; }
+#workskin .rd.theme-dark .rd-comment .rd-comment { border-left-color: #2a3236; }
+#workskin .rd.theme-dark .rd-comment > .top .who { color: #dbe4e9; }
+#workskin .rd.theme-dark .rd-comment > .bottom .votes .count { color: #f2f4f5; }
+#workskin .rd.theme-dark .rd-comment > .bottom .votes.upvoted:not([open]) .count,
+#workskin .rd.theme-dark .rd-comment > .bottom .votes.tog[open]:not(.upvoted) .count { color: #ff4500; }
+#workskin .rd.theme-dark .rd-comment > .bottom .votes.downvoted .count { color: #8c80ff; }
+#workskin .rd.theme-dark .rd-tag.op { color: #8ab4f8; }
+#workskin .rd.theme-dark .rd-comment.deleted > .top .who,
+#workskin .rd.theme-dark .rd-comment.deleted > .main { color: #6b7f88; }
+#workskin .rd.theme-dark .rd-comment.deleted > .top .avatar { background-color: #3e4a50; }
+
+#workskin .rd.theme-dark .photo .img-desc,
+#workskin .rd.theme-dark .link-img .img-desc,
+#workskin .rd.theme-dark .photos .photo,
+#workskin .rd.theme-dark .rd-card { background: #2a3236; color: #8ba2ad; }
+#workskin .rd.theme-dark .photos .photo .img-desc,
+#workskin .rd.theme-dark .rd-card .photo .img-desc { background: none; }
+#workskin .rd.theme-dark .link-card { border-color: #2a3236; }
+#workskin .rd.theme-dark .link-card .link-url,
+#workskin .rd.theme-dark .link-card .link-desc { color: #8ba2ad; }
+#workskin .rd.theme-dark .link-card .link-url a,
+#workskin .rd.theme-dark .link-card .link-title a { color: inherit; }
+
+#workskin .rd.theme-dark .rd-about .detail,
+#workskin .rd.theme-dark .rd-sort { color: #8ba2ad; }
+#workskin .rd.theme-dark .rd-btn { background: #115bca; }
+#workskin .rd.theme-dark .rd-btn.joined { border-color: #8ba2ad; background: none; color: #f2f4f5; }
+#workskin .rd-feed.theme-dark .post,
+#workskin .rd.theme-dark .rd-sort { border-top-color: #2a3236; }
+#workskin .rd-feed.theme-dark .post .text { color: #dbe4e9; }
+
+/* ---------- Reddit: Icons ---------- */
+/* the icons are pictures, with a symbol behind them for readers with the workskin off: <span class="ic ic-search">&#128269;</span> */
+#workskin .rd .ic { display: inline-block; overflow: hidden; text-indent: -100em; white-space: nowrap; vertical-align: middle; background-repeat: no-repeat; background-position: center; background-size: contain; }
+#workskin .rd .header .ic.ic-close { background-image: url(https://images.squidge.org/images/2026/12/04/rd-close-white.png); }
+#workskin .rd .header .ic.ic-rd-filter { background-image: url(https://images.squidge.org/images/2026/12/04/rd-filter-white.png); }
+#workskin .rd .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-black.png); }
+#workskin .rd .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-black.png); }
+#workskin .rd .ic.ic-rd-award { background-image: url(https://images.squidge.org/images/2026/12/04/rd-award-black.png); }
+#workskin .rd .ic.ic-rd-crosspost { background-image: url(https://images.squidge.org/images/2026/12/04/rd-crosspost-black.png); }
+#workskin .rd.theme-dark .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-white.png); }
+#workskin .rd.theme-dark .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-white.png); }
+#workskin .rd.theme-dark .ic.ic-rd-award { background-image: url(https://images.squidge.org/images/2026/12/04/rd-award-white.png); }
+#workskin .rd.theme-dark .ic.ic-rd-crosspost { background-image: url(https://images.squidge.org/images/2026/12/04/rd-crosspost-white.png); }
+/* your vote: filled white arrows on an orange or purple button, or a filled orange or purple arrow on a comment */
+#workskin .rd .stat.votes.upvoted:not([open]) .ic.ic-rd-up,
+#workskin .rd .stat.votes.tog[open]:not(.upvoted) .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-filled-white.png); }
+#workskin .rd .stat.votes.upvoted:not([open]) .ic.ic-rd-down,
+#workskin .rd .stat.votes.tog[open]:not(.upvoted) .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-white.png); }
+#workskin .rd .stat.votes.downvoted .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-white.png); }
+#workskin .rd .stat.votes.downvoted .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-filled-white.png); }
+#workskin .rd .rd-comment > .bottom .votes.upvoted:not([open]) .ic.ic-rd-up,
+#workskin .rd .rd-comment > .bottom .votes.tog[open]:not(.upvoted) .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-filled-orange.png); }
+#workskin .rd .rd-comment > .bottom .votes.downvoted .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-filled-purple.png); }
+#workskin .rd .header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
+#workskin .rd .header .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-white.png); }
+#workskin .rd .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-black.png); }
+#workskin .rd .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png); }
+#workskin .rd .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }
+#workskin .rd .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-black.png); }
+#workskin .rd .header .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
+#workskin .rd .header .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
+#workskin .rd .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-black.png); }
+#workskin .rd .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-black.png); }
+#workskin .rd.theme-dark .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-white.png); }
+#workskin .rd.theme-dark .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
+#workskin .rd.theme-dark .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
+#workskin .rd.theme-dark .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-white.png); }
+#workskin .rd.theme-dark .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
+#workskin .rd.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
+
+/* <<<<<<<<<< MODULE: Reddit (end) <<<<<<<<<< */

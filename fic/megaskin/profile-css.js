@@ -17,7 +17,8 @@
     { key: "tb", label: "Tumblr", sel: ["tb"] },
     { key: "gm", label: "Email", sel: ["gm", "mail"], nohandle: true },
     { key: "dc", label: "Discord", sel: ["dc"] },
-    { key: "fb", label: "Facebook", sel: ["fb", "fb-feed", "fbm"], nohandle: true }
+    { key: "fb", label: "Facebook", sel: ["fb", "fb-feed", "fbm"], nohandle: true },
+    { key: "rd", label: "Reddit", sel: ["rd", "rd-feed"] }
   ];
 
   // keep values safe inside CSS
