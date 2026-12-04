@@ -11437,7 +11437,7 @@
 #workskin .fbc13 .fb-composer .msgbar,
 #workskin .fbc13 .fb-composer > .ic { display: none; }
 #workskin .fbc13 .fb-composer .fb-act { display: flex; flex: 1; align-items: center; justify-content: center; padding: 0.35em 0; color: #4e5665; font-size: 0.9em; font-weight: bold; white-space: nowrap; }
-#workskin .fbc13 .fb-composer .fb-act + .fb-act { border-left: 1px solid #dddfe2; }
+#workskin .fbc13 .fb-composer .fb-act ~ .fb-act { border-left: 1px solid #dddfe2; }
 #workskin .fbc13 .fb-composer .fb-act .ic { width: 1.3em; height: 1.3em; margin-right: 0.4em; opacity: 0.55; }
 #workskin .mob.fb.fbc13,
 #workskin .fbc13 .mob.fb { border: 1px solid #c4cde0; border-radius: 3px; color: #141823; }
@@ -11511,10 +11511,27 @@
 #workskin .fbc17 .header .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/11/15/send-white.png); }
 #workskin .fbc13 .fb-composer .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-black.png); }
 
-/* ---------- Classic Facebook: icons still to come ----------
-   These have their class names but no picture yet, so they show as a gap:
-   ic-fb-status, ic-fb-checkin (Status and Check In), ic-fb-friend-list (fbc13 bar),
-   ic-fb-feed, ic-fb-requests, ic-fb-messages, ic-fb-globe (fbc13 tabs),
-   ic-fb-messenger (fbc17 bar), ic-fb-feed, ic-fb-video, ic-fb-shop (fbc17 tabs). */
+/* ---------- Classic Facebook icons ---------- */
+#workskin .fbc13 .fb-composer .ic.ic-fb-status { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-status-black.png); }
+#workskin .fbc13 .fb-composer .ic.ic-fb-checkin { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-checkin-black.png); }
+#workskin .fbc13 .header .ic.ic-fb-friend-list { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-friend-list-white.png); }
+#workskin .fbc13 .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-like-grey.png); }
+#workskin .fbc13 .stat .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-comment-grey.png); }
+#workskin .fbc13 .stat .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-share-grey.png); }
+#workskin .fbc13 .nav .ic.ic-fb-feed { background-image: url(https://images.squidge.org/images/2026/12/04/fbc13-feed-black.png); }
+#workskin .fbc13 .nav .on .ic.ic-fb-feed { background-image: url(https://images.squidge.org/images/2026/12/04/fbc13-feed-blue.png); }
+#workskin .fbc13 .nav .ic.ic-fb-requests { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-requests-black.png); }
+#workskin .fbc13 .nav .on .ic.ic-fb-requests { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-requests-blue.png); }
+#workskin .fbc13 .nav .ic.ic-fb-messages { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-messages-black.png); }
+#workskin .fbc13 .nav .on .ic.ic-fb-messages { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-messages-blue.png); }
+#workskin .fbc13 .nav .ic.ic-fb-globe { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-globe-black.png); }
+#workskin .fbc13 .nav .on .ic.ic-fb-globe { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-globe-blue.png); }
+#workskin .fbc17 .header .ic.ic-fb-messenger { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-messenger-white.png); }
+#workskin .fbc17 .nav .ic.ic-fb-feed { background-image: url(https://images.squidge.org/images/2026/12/04/fbc17-feed-black.png); }
+#workskin .fbc17 .nav .on .ic.ic-fb-feed { background-image: url(https://images.squidge.org/images/2026/12/04/fbc17-feed-blue.png); }
+#workskin .fbc17 .nav .ic.ic-fb-video { background-image: url(https://images.squidge.org/images/2026/12/04/fbc17-video-black.png); }
+#workskin .fbc17 .nav .on .ic.ic-fb-video { background-image: url(https://images.squidge.org/images/2026/12/04/fbc17-video-blue.png); }
+#workskin .fbc17 .nav .ic.ic-fb-shop { background-image: url(https://images.squidge.org/images/2026/12/04/fbc17-shop-black.png); }
+#workskin .fbc17 .nav .on .ic.ic-fb-shop { background-image: url(https://images.squidge.org/images/2026/12/04/fbc17-shop-blue.png); }
 
 /* <<<<<<<<<< MODULE: Classic Facebook (end) <<<<<<<<<< */
