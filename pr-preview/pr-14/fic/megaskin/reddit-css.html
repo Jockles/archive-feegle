@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=c31c06ea">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=84fbc3c9" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=79a6f091" id="creator-style">
 </head>
 <body>
 <header>
@@ -367,7 +367,7 @@
 
 <pre><code>/* a row of round outlined buttons: the votes, the comments, then crosspost and share on the right.
    &lt;div class="stats"&gt; &lt;p class="stat votes"&gt; up, number, down &lt;/p&gt; &lt;p class="stat comments"&gt; icon, number &lt;/p&gt; &lt;p class="stat crosspost"&gt; (or award) &lt;p class="stat share"&gt; &lt;/div&gt;
-   Add upvoted or downvoted to the votes to show your vote (orange or purple). */
+   Add upvoted or downvoted to the votes to show your vote (an orange or purple arrow and number). */
 #workskin .rd .stats { display: flex; align-items: center; margin: 0; padding: 0.3em 0 0.7em 0; }
 #workskin .rd .stat { display: flex; align-items: center; height: 2.2em; margin: 0 0.5em 0 0; padding: 0 0.75em; border: 1px solid #e5ebee; border-radius: 2em; font-size: 0.85em; font-weight: bold; }</code></pre>
 
@@ -389,33 +389,40 @@
 <pre><code>/* a thin line between the number and the down arrow */
 #workskin .rd .stat.votes .count { padding-right: 0.55em; border-right: 1px solid #e5ebee; }
 #workskin .rd .stat.votes .count ~ .ic { margin-left: 0.5em; }
-#workskin .rd .stat.votes.upvoted:not([open]),
-#workskin .rd .stat.votes.tog[open]:not(.upvoted) { border-color: #d93900; background: #d93900; color: #ffffff; }
-#workskin .rd .stat.votes.downvoted { border-color: #6a5cff; background: #6a5cff; color: #ffffff; }
-#workskin .rd .stat.votes.upvoted:not([open]) .count,
-#workskin .rd .stat.votes.tog[open]:not(.upvoted) .count,
-#workskin .rd .stat.votes.downvoted .count { border-right-color: rgba(255, 255, 255, 0.4); }</code></pre>
+#workskin .rd .votes.upvoted .count,
+#workskin .rd .votes.tog &gt; .up[open] ~ .count { color: #d93900; }
+#workskin .rd .votes.downvoted .count,
+#workskin .rd .votes.tog &gt; .down[open] ~ .count { color: #6a5cff; }</code></pre>
 
-<p>The votes have a thin line between the number and the down arrow. An upvote fills the button orange, and a downvote purple, with white words.</p>
+<p>The votes have a thin line between the number and the down arrow. The button stays outlined: an upvote turns the number orange, and a downvote purple.</p>
 
-<pre><code>/* votes readers can click: &lt;details class="stat votes tog"&gt;&lt;summary&gt; up, number, down &lt;/summary&gt;&lt;/details&gt;, with the number as &lt;span class="count"&gt;&lt;span class="off"&gt;717&lt;/span&gt;&lt;span class="on"&gt;718&lt;/span&gt;&lt;/span&gt;.
-   A click upvotes it, or takes the upvote away if it starts upvoted. Comment votes work the same way: &lt;details class="votes tog"&gt; */
-#workskin .rd .tog { display: block; }
-#workskin .rd .tog summary { display: flex; align-items: center; height: 100%; list-style: none; cursor: pointer; color: inherit; }
-#workskin .rd .tog summary::-webkit-details-marker { display: none; }
-#workskin .rd .tog summary::marker { content: ""; }
-#workskin .rd .tog .on,
-#workskin .rd .tog[open] .off { display: none; }
-#workskin .rd .tog[open] .on { display: inline; }</code></pre>
+<pre><code>/* votes readers can click: &lt;div class="stat votes tog"&gt; with &lt;details class="up"&gt;, &lt;details class="down"&gt; (each a summary around its arrow),
+   then &lt;p class="count"&gt;&lt;span class="off"&gt;717&lt;/span&gt;&lt;span class="plus"&gt;718&lt;/span&gt;&lt;span class="minus"&gt;716&lt;/span&gt;&lt;/p&gt;.
+   Up and down each click on and off. Add open to a details to start voted. Comment votes work the same way: &lt;div class="votes tog"&gt; */
+#workskin .rd .votes.tog { display: flex; align-items: center; }
+#workskin .rd .votes.tog &gt; br { display: none; }
+#workskin .rd .votes.tog &gt; details { order: 1; display: block; margin: 0; }
+#workskin .rd .votes.tog &gt; .count { order: 2; margin: 0 0 0 0.35em; }
+#workskin .rd .votes.tog &gt; .down { order: 3; margin-left: 0.5em; }
+#workskin .rd .votes.tog summary { display: flex; align-items: center; list-style: none; cursor: pointer; }
+#workskin .rd .votes.tog summary::-webkit-details-marker { display: none; }
+#workskin .rd .votes.tog summary::marker { content: ""; }
+#workskin .rd .votes.tog .plus,
+#workskin .rd .votes.tog .minus,
+#workskin .rd .votes.tog &gt; .up[open] ~ .count .off,
+#workskin .rd .votes.tog &gt; .down[open] ~ .count .off,
+#workskin .rd .votes.tog &gt; .down[open] ~ .count .plus { display: none; }
+#workskin .rd .votes.tog &gt; .up[open] ~ .count .plus,
+#workskin .rd .votes.tog &gt; .down[open] ~ .count .minus { display: inline; }</code></pre>
 
-<p>The clickable votes are a <code>details</code>, which opens when it's clicked. The rules hide the little arrow a <code>details</code> usually has, and swap the <code>off</code> number for the <code>on</code> one when it's open.</p>
+<p>The clickable votes are a row with two <code>details</code>, one for each arrow, which open when they're clicked. The rules hide the little arrow a <code>details</code> usually has, put the number between the two arrows, and swap the <code>off</code> number for <code>plus</code> or <code>minus</code> when one is open.</p>
 
 <details>
 <summary>How it works: the click</summary>
 
 <ul>
   <li>A <code>details</code> starts closed, and clicking its <code>summary</code> opens it, which adds <code>[open]</code> to it. Clicking again closes it.</li>
-  <li><code>.tog[open]:not(.upvoted)</code> is a vote that started plain and has been clicked, so it goes orange. <code>.upvoted:not([open])</code> is one that started upvoted and hasn't been clicked, so it's orange until it is.</li>
+  <li>The number comes after both arrows in the code, so <code>.up[open] ~ .count</code> can reach it: the <code>~</code> means a later part in the same row. <code>order</code> then moves it back between the arrows.</li>
   <li>No JavaScript is needed, which is why it works on AO3.</li>
 </ul>
 
@@ -446,14 +453,16 @@
 <pre><code>/* the bottom row sits on the right: &lt;div class="bottom"&gt; with &lt;p class="menu"&gt; ⋮, &lt;p class="reply"&gt; Reply (its word shows at the first level only), &lt;p class="award"&gt;, and &lt;p class="votes"&gt; up, number, down &lt;/div&gt; */
 #workskin .rd .comment &gt; .bottom { display: flex; align-items: center; justify-content: flex-end; margin: 0.35em 0 0 0; color: #576f76; font-size: 0.82em; font-weight: bold; }
 #workskin .rd .comment &gt; .bottom &gt; p { display: flex; align-items: center; margin: 0 0 0 1.4em; }
-#workskin .rd .comment &gt; .bottom &gt; details { margin: 0 0 0 1.4em; }
+#workskin .rd .comment &gt; .bottom &gt; div { margin: 0 0 0 1.4em; }
 #workskin .rd .comment &gt; .bottom .ic { width: 1.25em; height: 1.25em; }
 #workskin .rd .comment &gt; .bottom .word { margin-left: 0.3em; }
 #workskin .rd .comment .comment &gt; .bottom .word { display: none; }
 #workskin .rd .comment &gt; .bottom .votes .count { margin: 0 0.35em; color: #181c1f; }
-#workskin .rd .comment &gt; .bottom .votes.upvoted:not([open]) .count,
-#workskin .rd .comment &gt; .bottom .votes.tog[open]:not(.upvoted) .count { color: #d93900; }
-#workskin .rd .comment &gt; .bottom .votes.downvoted .count { color: #6a5cff; }</code></pre>
+#workskin .rd .comment &gt; .bottom .votes.tog &gt; .down { margin-left: 0; }
+#workskin .rd .comment &gt; .bottom .votes.upvoted .count,
+#workskin .rd .comment &gt; .bottom .votes.tog &gt; .up[open] ~ .count { color: #d93900; }
+#workskin .rd .comment &gt; .bottom .votes.downvoted .count,
+#workskin .rd .comment &gt; .bottom .votes.tog &gt; .down[open] ~ .count { color: #6a5cff; }</code></pre>
 
 <p>The bottom row is pushed to the right, with a gap between each part. <code>.comment .comment</code> is a reply, so only the first level shows the word Reply. The votes' number goes orange or purple with your vote.</p>
 
@@ -479,20 +488,19 @@
 #workskin .rd.theme-dark .rd-flair { background: #2a3236; }
 #workskin .rd.theme-dark .stat,
 #workskin .rd.theme-dark .stat.votes .count { border-color: #2a3236; }
-#workskin .rd.theme-dark .stat.votes.upvoted:not([open]),
-#workskin .rd.theme-dark .stat.votes.tog[open]:not(.upvoted) { border-color: #d93900; }
-#workskin .rd.theme-dark .stat.votes.downvoted { border-color: #6a5cff; }
-#workskin .rd.theme-dark .stat.votes.upvoted:not([open]) .count,
-#workskin .rd.theme-dark .stat.votes.tog[open]:not(.upvoted) .count,
-#workskin .rd.theme-dark .stat.votes.downvoted .count { border-right-color: rgba(255, 255, 255, 0.4); }
+#workskin .rd.theme-dark .votes.upvoted .count,
+#workskin .rd.theme-dark .votes.tog &gt; .up[open] ~ .count { color: #ff4500; }
+#workskin .rd.theme-dark .votes.downvoted .count,
+#workskin .rd.theme-dark .votes.tog &gt; .down[open] ~ .count { color: #8c80ff; }
 #workskin .rd.theme-dark .fake-link, #workskin .rd.theme-dark a:not(.tl) { color: #8ab4f8; }
 #workskin .rd.theme-dark .comment-list { border-top-color: #181c1f; }
 #workskin .rd.theme-dark .comment .comment { border-left-color: #2a3236; }
 #workskin .rd.theme-dark .comment &gt; .top .who { color: #dbe4e9; }
 #workskin .rd.theme-dark .comment &gt; .bottom .votes .count { color: #f2f4f5; }
-#workskin .rd.theme-dark .comment &gt; .bottom .votes.upvoted:not([open]) .count,
-#workskin .rd.theme-dark .comment &gt; .bottom .votes.tog[open]:not(.upvoted) .count { color: #ff4500; }
-#workskin .rd.theme-dark .comment &gt; .bottom .votes.downvoted .count { color: #8c80ff; }
+#workskin .rd.theme-dark .comment &gt; .bottom .votes.upvoted .count,
+#workskin .rd.theme-dark .comment &gt; .bottom .votes.tog &gt; .up[open] ~ .count { color: #ff4500; }
+#workskin .rd.theme-dark .comment &gt; .bottom .votes.downvoted .count,
+#workskin .rd.theme-dark .comment &gt; .bottom .votes.tog &gt; .down[open] ~ .count { color: #8c80ff; }
 #workskin .rd.theme-dark .tag.op { color: #8ab4f8; }
 #workskin .rd.theme-dark .comment.deleted &gt; .top .who,
 #workskin .rd.theme-dark .comment.deleted &gt; .main { color: #6b7f88; }
@@ -541,16 +549,11 @@
 
 <p>Each icon is a picture, with the typed symbol behind it pushed out of sight, so readers with the workskin off still see the symbol. Reddit's own arrows, award and crosspost have black and white versions.</p>
 
-<pre><code>/* your vote: filled white arrows on an orange or purple button, or a filled orange or purple arrow on a comment */
-#workskin .rd .stat.votes.upvoted:not([open]) .ic.ic-rd-up,
-#workskin .rd .stat.votes.tog[open]:not(.upvoted) .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-filled-white.png); }
-#workskin .rd .stat.votes.upvoted:not([open]) .ic.ic-rd-down,
-#workskin .rd .stat.votes.tog[open]:not(.upvoted) .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-white.png); }
-#workskin .rd .stat.votes.downvoted .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-white.png); }
-#workskin .rd .stat.votes.downvoted .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-filled-white.png); }
-#workskin .rd .comment &gt; .bottom .votes.upvoted:not([open]) .ic.ic-rd-up,
-#workskin .rd .comment &gt; .bottom .votes.tog[open]:not(.upvoted) .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-filled-orange.png); }
-#workskin .rd .comment &gt; .bottom .votes.downvoted .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-filled-purple.png); }
+<pre><code>/* your vote: a filled orange up arrow or a filled purple down arrow */
+#workskin .rd .votes.upvoted .ic.ic-rd-up,
+#workskin .rd .votes.tog &gt; .up[open] .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-filled-orange.png); }
+#workskin .rd .votes.downvoted .ic.ic-rd-down,
+#workskin .rd .votes.tog &gt; .down[open] .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-filled-purple.png); }
 #workskin .rd .header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
 #workskin .rd .header .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-white.png); }
 #workskin .rd .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-black.png); }
@@ -568,7 +571,7 @@
 #workskin .rd.theme-dark .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
 #workskin .rd.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }</code></pre>
 
-<p>Your vote swaps in filled arrows: white on an orange or purple button, or orange or purple on a comment. The rest are the skin's shared icons, black, or white on the bar and in the dark theme.</p>
+<p>Your vote swaps in a filled arrow: orange for up, purple for down. The rest are the skin's shared icons, black, or white on the bar and in the dark theme.</p>
 
 <pre><code>/* a pale bar: add pale-bar to the box (&lt;div class="mob rd pale-bar"&gt;) and the bar's words and icons turn black */
 #workskin .rd.pale-bar .header { color: #000000; }
