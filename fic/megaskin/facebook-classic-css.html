@@ -47,15 +47,10 @@
 <ul class="contents">
   <li><a href="#s27-1">27.1 Getting the CSS</a></li>
   <li><a href="#s27-2">27.2 How the Module is Laid Out</a></li>
-  <li><a href="#s27-3">27.3 What Every Look Shares</a></li>
-  <li><a href="#s27-4">27.4 2019-25</a></li>
-  <li><a href="#s27-5">27.5 2013-16 and 2012-13</a>
-    <ul>
-      <li><a href="#s27-5-1">27.5.1 2012-13 Only</a></li>
-    </ul>
-  </li>
-  <li><a href="#s27-6">27.6 2017-19</a></li>
-  <li><a href="#s27-7">27.7 Icons</a></li>
+  <li><a href="#s27-3">27.3 What Both Looks Share</a></li>
+  <li><a href="#s27-4">27.4 2013-16</a></li>
+  <li><a href="#s27-5">27.5 2017-19</a></li>
+  <li><a href="#s27-6">27.6 Icons</a></li>
 </ul>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
@@ -66,11 +61,11 @@
 
 <h3 id="s27-2">27.2 How the Module is Laid Out</h3>
 
-<p>The module starts with copies of the Facebook rules it needs: the post, the comments, the feed, the dark theme and the icons, between <code>COPIES OF FACEBOOK RULES</code> and <code>end of the copies</code>. They're taught in the <a href="facebook-css.html">Facebook CSS</a> chapter. If you change one, change both. Then come the rules every older look shares, then each look, and the white icons for the blue bars at the end.</p>
+<p>The module starts with copies of the Facebook rules it needs: the post, the comments, the feed and the icons, between <code>COPIES OF FACEBOOK RULES</code> and <code>end of the copies</code>. They're taught in the <a href="facebook-css.html">Facebook CSS</a> chapter. If you change one, change both. Then come the rules both looks share, then each look, and the white icons for the blue bars at the end.</p>
 
 <p>Each look's rules start with its class, so <code>.fbc13</code> only changes the 2013-16 look.</p>
 
-<h3 id="s27-3">27.3 What Every Look Shares</h3>
+<h3 id="s27-3">27.3 What Both Looks Share</h3>
 
 <pre><code>/* the counts are a line of their own: reactions on the left, comments and shares after them */
 #workskin .fbc13 .counts,
@@ -96,6 +91,11 @@
 
 <p>The buttons share the width equally, in bold, with a line above them. Their words show and their numbers are hidden, the other way round from today's look.</p>
 
+<pre><code>#workskin .fbc13 .tog summary,
+#workskin .fbc17 .tog summary { justify-content: center; }</code></pre>
+
+<p>The clickable Like is centred in its share of the row, the same as the other buttons.</p>
+
 <pre><code>/* replies sit in from the comment, with no line down the side */
 #workskin .fbc13 .fb-comment .fb-comment::before,
 #workskin .fbc17 .fb-comment .fb-comment::before { display: none; }</code></pre>
@@ -103,27 +103,13 @@
 <p>This takes away the grey line down the left of a reply.</p>
 
 <details>
-<summary>How it works: four looks in one rule</summary>
+<summary>How it works: two looks in one rule</summary>
 
-<p>Each rule lists the same thing four times, once for each look, with commas between them. A comma in a selector means "or", so the rule works on any of the four. To leave one look out, delete its line, and the comma at the end of the line before it if it's the last one.</p>
-
-</details>
-
-<h3 id="s27-4">27.4 2019-25</h3>
-
-<pre><code>#workskin .fbc17 .fb-comment .main { display: table; padding: 0.45em 0.75em; border-radius: 18px; background: #f0f2f5; }
-#workskin .fbc17 .fb-comment .bottom { margin-left: 0.75em; }</code></pre>
-
-<p>The wordmark is a slightly different blue, and the top bar buttons sit in round grey circles, apart from the menu lines. Comments are grey bubbles that fit their words, with the bottom line lined up under the words. The dark theme makes the circles and bubbles dark grey.</p>
-
-<details>
-<summary>Options: the colours</summary>
-
-<p>The 2019-25 blue is <code>#1877f2</code>, and the grey of the circles and bubbles is <code>#e4e6eb</code> and <code>#f0f2f5</code>.</p>
+<p>Each rule lists the same thing twice, once for each look, with a comma between them. A comma in a selector means "or", so the rule works on either look. To leave one look out, delete its line, and the comma at the end of the line before it.</p>
 
 </details>
 
-<h3 id="s27-5">27.5 2013-16 and 2012-13</h3>
+<h3 id="s27-4">27.4 2013-16</h3>
 
 <pre><code>#workskin .mob.fb-feed.fbc13 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #141823; }
 #workskin .fbc13 .app-screen { background: #d3d6db; }
@@ -156,7 +142,7 @@
 #workskin .fbc13 .nav &gt; span { color: #9197a3; }
 #workskin .fbc13 .nav .on { color: #4e86e4; }</code></pre>
 
-<p>These two looks share almost everything. The bar is dark blue, <code>#3b5998</code>, with the title in white in the middle. Each post is a white card with square corners on its pictures, sitting on a grey background with a gap round it. Names are blue, and the greys are bluer than today's. The "What's on your mind?" box loses its picture and becomes a plain box, and the comments sit in rows with a line between each one.</p>
+<p>The bar is dark blue, <code>#3b5998</code>, with the title in white in the middle. Each post is a white card with square corners on its pictures, sitting on a grey background with a gap round it. Names are blue, and the greys are bluer than today's. The "What's on your mind?" box loses its picture and becomes a plain box, the reactions are hidden, and the comments sit in rows with a line between each one.</p>
 
 <details>
 <summary>Options: the colours</summary>
@@ -165,24 +151,7 @@
 
 </details>
 
-<h4 id="s27-5-1">27.5.1 2012-13 Only</h4>
-
-<pre><code>#workskin .fbc13 .tog summary,
-#workskin .fbc17 .tog summary { justify-content: center; }</code></pre>
-
-<p>2012-13 adds the glossy bar, a blend of blues from top to bottom. The buttons go back to the left, in blue, with no icons, a dot after Like and no Share, and the tabs along the bottom are hidden. The clickable Like is centred in its share of the row in the other looks, the same as the other buttons, and sits on the left here.</p>
-
-<details>
-<summary>How it works: the glossy bar and the dot</summary>
-
-<ul>
-  <li><code>linear-gradient</code> fades from one colour to the next down the bar. The jump from <code>#4c66a4</code> at 50% to <code>#3b5998</code> at 51% makes the shine across the middle.</li>
-  <li><code>\00a0\00b7</code> is a space then a dot, added after the Like button with <code>::after</code>.</li>
-</ul>
-
-</details>
-
-<h3 id="s27-6">27.6 2017-19</h3>
+<h3 id="s27-5">27.5 2017-19</h3>
 
 <pre><code>#workskin .fbc17 .app-screen { background: #dddfe2; }
 #workskin .fbc17 .header { background: #4267b2; }
@@ -199,9 +168,21 @@
 #workskin .fbc17 .nav .on { color: #4267b2; }
 #workskin .fbc17 .fb-comment .main { background: #f2f3f5; }</code></pre>
 
-<p>A brighter blue bar with a bigger white wordmark, and greys that are a little warmer. The comment bubbles come from the 2019-25 rules above, with their own lighter grey here.</p>
+<p>A brighter blue bar with a bigger white wordmark, and greys that are a little warmer.</p>
 
-<h3 id="s27-7">27.7 Icons</h3>
+<pre><code>#workskin .fbc17 .fb-comment .main { display: table; padding: 0.45em 0.75em; border-radius: 18px; background: #f0f2f5; }
+#workskin .fbc17 .fb-comment .bottom { margin-left: 0.75em; }</code></pre>
+
+<p>Each comment is a grey bubble that fits its words, with the bottom line lined up under the words.</p>
+
+<details>
+<summary>Options: the colours</summary>
+
+<p>The 2017-19 blue is <code>#4267b2</code>, and the comment bubbles are <code>#f2f3f5</code>.</p>
+
+</details>
+
+<h3 id="s27-6">27.6 Icons</h3>
 
 <pre><code>#workskin .fbc13 .header .ic.ic-ig-lines,
 #workskin .fbc17 .header .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-white.png); }
@@ -212,7 +193,7 @@
 #workskin .fbc13 .header .ic.ic-x-chat-outline,
 #workskin .fbc17 .header .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-white.png); }</code></pre>
 
-<p>On the three blue bars, the top bar icons are swapped for white ones so they show up. The rest of the icons are the copies from the Facebook module.</p>
+<p>On the blue bars, the top bar icons are swapped for white ones so they show up. The rest of the icons are the copies from the Facebook module.</p>
         </div>
       </div>
 
