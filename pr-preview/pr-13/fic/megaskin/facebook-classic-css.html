@@ -122,6 +122,18 @@
 
 <p>This takes away the grey line down the left of a reply.</p>
 
+<pre><code>/* four photos in the older looks: one big photo on top, three under it */
+#workskin .fbc13 .photos.four .photo,
+#workskin .fbc17 .photos.four .photo { width: 33%; margin: 0 0.5% 0 0; padding-top: 33%; }
+#workskin .fbc13 .photos.four .photo:first-of-type,
+#workskin .fbc17 .photos.four .photo:first-of-type { width: 100%; margin: 0 0 0.5% 0; padding-top: 66%; }
+#workskin .fbc13 .photos.four .photo:first-of-type img,
+#workskin .fbc17 .photos.four .photo:first-of-type img { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
+#workskin .fbc13 .photos.four .photo:nth-of-type(4),
+#workskin .fbc17 .photos.four .photo:nth-of-type(4) { margin-right: 0; }</code></pre>
+
+<p>Four photos become one big photo across the top and three smaller squares under it, each a third of the width.</p>
+
 <details>
 <summary>How it works: two looks in one rule</summary>
 
