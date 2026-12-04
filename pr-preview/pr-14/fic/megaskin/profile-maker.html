@@ -29,6 +29,8 @@
   <link rel="stylesheet" href="tutorial.css?v=17">
   <style id="live-profile"></style>
   <style>
+    /* the wallpaper preview is a whole phone screen tall, so a tall picture shows in full */
+    #workskin .pm-tall .mob-body { height: 580px; box-sizing: border-box; }
     .pm { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
     .pm-form, .pm-out { flex: 1 1 380px; min-width: 0; }
     .pm .acct { border-top: 1px dashed var(--rule, #ccc); margin-top: 10px; padding-top: 6px; }
@@ -377,7 +379,7 @@ Tutorial([
           '<span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span></p>' +
         '<div class="mob-body"><div class="msg in"><p>hey it\'s me</p><p class="time">10:02</p></div></div></div>' : '') +
       '<p><em>On ' + nm + "'s own phone (pov-" + esc(r.slug) + '):</em></p>' +
-      '<div class="mob wa ' + t + ' pov-' + r.slug + '"><p class="mob-header">Someone<span class="hide"> - </span><span>online</span></p>' +
+      '<div class="mob wa pm-tall ' + t + ' pov-' + r.slug + '"><p class="mob-header">Jockles<span class="hide"> - </span><span>online</span></p>' +
         '<div class="mob-body"><div class="msg out"><p>my wallpaper</p><p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span></p></div></div></div>';
     $("workskin").innerHTML = html;
   }
