@@ -74,6 +74,7 @@ CSS_FILES = {
     "MODULE: Outlook": "outlook.css",
     "MODULE: Discord": "discord.css",
     "MODULE: Facebook": "facebook.css",
+    "MODULE: Classic Facebook": "facebook-classic.css",
 }
 
 NAV = """<nav>
