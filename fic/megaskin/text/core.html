@@ -51,14 +51,23 @@
 <ul>
   <li><code>imsg</code>: iMessage</li>
   <li><code>wa</code>: WhatsApp</li>
-  <li><code>tw</code>: a Twitter/X post, and <code>tw-reply</code>: a reply stacked under it</li>
+  <li><code>gr</code>: a Grindr chat, <code>gr-profile</code>: a Grindr profile, and <code>gr-grid</code>: a grid of people nearby</li>
+  <li><code>tw</code>: a Twitter/X post, <code>tw-reply</code>: a reply stacked under it, and <code>tw-feed</code>: a timeline</li>
   <li><code>twdm</code>: Twitter/X direct messages</li>
   <li><code>twc12</code> and <code>twc16</code>: classic Twitter tweets from 2012-15 and 2016-19, and <code>twc12-feed</code> and <code>twc16-feed</code>: timelines of them</li>
-  <li><code>ig</code>: an Instagram post, and <code>igdm</code>: Instagram direct messages</li>
-  <li><code>tb</code>: a Tumblr post</li>
+  <li><code>ig</code>: an Instagram post, <code>ig-feed</code>: a feed, and <code>igdm</code>: Instagram direct messages</li>
+  <li><code>igc12</code> and <code>igc16</code>: classic Instagram from 2012-16 and 2016-20, added next to <code>ig</code> or <code>ig-feed</code></li>
+  <li><code>tb</code>: a Tumblr post, and <code>tb-feed</code>: a dashboard</li>
+  <li><code>old</code>: an old style Tumblr post, added next to <code>tb</code></li>
+  <li><code>mail</code>: an email window</li>
   <li><code>gm</code>: a Gmail email, or a whole email thread</li>
-  <li><code>mail</code>: a generic email window</li>
+  <li><code>hm97</code>, <code>hm01</code> and <code>hm07</code>: Hotmail, added next to <code>mail</code></li>
+  <li><code>ym01</code>, <code>ym05</code>, <code>ym13</code>, <code>ym15</code> and <code>ym19</code>: Yahoo Mail, added next to <code>mail</code></li>
+  <li><code>ol12</code>, <code>ol15</code> and <code>ol18</code>: Outlook, added next to <code>mail</code></li>
   <li><code>dc</code>: Discord</li>
+  <li><code>fb</code>: a Facebook post, <code>fb-feed</code>: a news feed, and <code>fbm</code>: Messenger</li>
+  <li><code>fbc13</code> and <code>fbc17</code>: classic Facebook from 2013-16 and 2017-19, added next to <code>fb</code> or <code>fb-feed</code></li>
+  <li><code>rd</code>: a Reddit thread, and <code>rd-feed</code>: a subreddit feed, added next to <code>rd</code></li>
 </ul>
 
 <p>On a wide screen every chat is held to the width of a phone, and on a small screen it fills the width of the screen.</p>
@@ -256,7 +265,7 @@
   <p><em>Ilya:</em> always working I do not rest</p>
 </blockquote>
 
-<p>You only need speaker labels in chats: iMessage, WhatsApp, Twitter/X DMs, Instagram DMs and Discord. Tweets, posts and emails have the name written out already.</p>
+<p>You only need speaker labels in chats: iMessage, WhatsApp, Grindr, Twitter/X DMs, Instagram DMs, Discord and Messenger. Tweets, posts and emails have the name written out already.</p>
 
 <p>In a group chat, the name above someone's bubble (the <code>who</code> line) shows whether the workskin is on or off, so it only needs a hidden colon after it: <code>&lt;span class=&quot;hide&quot;&gt;:&lt;/span&gt;</code>. Your own messages have no name above them, so they still need the full label.</p>
 
@@ -476,7 +485,7 @@
 <summary>How it works: what scrolls in each app</summary>
 
 <ul>
-  <li>iMessage, WhatsApp, Twitter/X DMs, Instagram DMs and Discord keep the header and the bottom bar where they are, and scroll the messages in between.</li>
+  <li>iMessage, WhatsApp, Grindr, Twitter/X DMs, Instagram DMs, Discord and Messenger keep the header and the bottom bar where they are, and scroll the messages in between.</li>
   <li>Twitter/X posts, Instagram posts, Tumblr posts and Gmail emails scroll as a whole.</li>
 </ul>
 
