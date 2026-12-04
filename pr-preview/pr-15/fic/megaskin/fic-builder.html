@@ -39,6 +39,8 @@
     .fb-marks { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 -14px 10px; padding: 6px 14px; background: var(--page, #fff); border-bottom: 1px solid var(--rule, #ccc); }
     .fb-marks .hint { margin: 0; }
     .fb-marks button + button { margin-left: 2px; }
+    .fb-marks.off button { opacity: 0.5; } /* faded while the last box clicked in is one they don't go in */
+    #fb-tl-start { width: 6em; margin-right: 4px; }
     #fb-blocks :is(input, textarea, select, .fb-rte) { scroll-margin-top: 5.5rem; }
     .fb label { display: block; margin: 6px 0 2px; font-size: 0.9em; }
     .fb label.ck { display: inline-block; margin-right: 10px; }
@@ -208,6 +210,7 @@
             <div><label for="fb-ex-chat">Chats and messages</label><div class="fb-nowrap"><select id="fb-ex-chat"></select><button type="button" class="fb-plus" data-act="example:chat" aria-label="Load this chat">+</button></div></div>
             <div><label for="fb-ex-mail">Email</label><div class="fb-nowrap"><select id="fb-ex-mail"></select><button type="button" class="fb-plus" data-act="example:mail" aria-label="Load this email">+</button></div></div>
           </div></td></tr>
+          <tr><th><label for="fb-tl-start">How many translations are in your work before this set?</label></th><td><input type="number" id="fb-tl-start" min="0" step="1" value="0" inputmode="numeric"><span class="tut-help" tabindex="0"><span>Translations and easter eggs are numbered down the whole work, so tapping one never sends a reader to a different one, even when they're reading the entire work on one page. If earlier chapters have some, put how many here (count the easter eggs too), and the ones made here carry on from there. Opening or pasting HTML that has some fills this in for you.</span></span></td></tr>
           <tr><th>Start again</th><td><button type="button" data-act="new">Start a new one</button></td></tr>
         </table>
         <p class="hint">The HTML file can be opened here again to carry on editing your chats. The CSS file has every profile you've used, pasted or made here, so you can open it for the next chapter. Only character profiles can be opened or pasted here. Any changes made to the rest of the skin won't show in this preview, so test those in your own AO3 drafts.</p>
@@ -231,8 +234,8 @@
       <fieldset>
         <legend>2. Chats and posts</legend>
         <p class="hint">Each chat or post has its own settings, a list of messages (or tweets, or comments), and a box to type or paste lots of them at once.</p>
-        <div class="fb-marks" role="toolbar" aria-label="Translation, easter egg and fake link"><span class="hint">Select some words in any box, then:</span>
-          <span><button type="button" data-act="fmt:tl">Translation</button> <button type="button" data-act="fmt:egg">Easter egg</button> <button type="button" data-act="fmt:link">Fake link</button><span class="tut-help" tabindex="0"><span>These work in every message, post, comment, caption and email box. Select the words, press a button, then type what they mean (Translation) or the words hidden behind them (Easter egg). Readers see them when they hover over or tap the words. A fake link looks like a link but goes nowhere. To change one, select it in the box and type over it. Story text has these buttons in its own bar.</span></span></span></div>
+        <div class="fb-marks" role="toolbar" aria-label="Translation, easter egg and fake link"><span class="hint">Select some words in a message, post, comment or email, then:</span>
+          <span><button type="button" data-act="fmt:tl">Translation</button> <button type="button" data-act="fmt:egg">Easter egg</button> <button type="button" data-act="fmt:link">Fake link</button><span class="tut-help" tabindex="0"><span>These work in the boxes where people talk: messages, posts, comments, replies, captions and email bodies. Anywhere else, add them to the HTML by hand. Select the words, press a button, then type what they mean (Translation) or the words hidden behind them (Easter egg). Readers see them when they hover over or tap the words. A fake link looks like a link but goes nowhere. To change one, select it in the box and type over it. Story text has these buttons in its own bar.</span></span></span><span class="hint" id="fb-marks-note" role="status"></span></div>
         <div id="fb-blocks"></div>
         <div class="fb-add">
           <p class="fb-add-story"><button type="button" class="fb-plus" data-act="add:text" aria-label="Add story text">+</button> Story text <span class="tut-help" tabindex="0"><span>A box for the story itself, between the chats. It's much simpler than AO3's text editor, but you can type or paste in basic text, like paragraphs, bold and italics, so you can see and test the full story with its chats if you want to.</span></span></p>
@@ -272,7 +275,7 @@
 <script src="profile-css.js?v=7"></script>
 <script src="class-names.js?v=26"></script>
 <script src="fic-builder-examples.js?v=110"></script>
-<script src="fic-builder.js?v=272"></script>
+<script src="fic-builder.js?v=273"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
