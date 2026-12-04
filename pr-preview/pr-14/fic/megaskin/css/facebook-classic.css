@@ -1,0 +1,332 @@
+/* >>>>>>>>>> MODULE: Classic Facebook (start) >>>>>>>>>> */
+
+/* ---------- MODULE: CLASSIC FACEBOOK   (classes: fbc13, fbc17, beside fb-feed or fb) ---------- */
+
+/* Facebook's app through the years, on the same markup as the Facebook module. Add the look beside fb-feed on the feed, or beside fb on a post on its own:
+   fbc13 2013-16 (flat blue), fbc17 2017-19 (blue bar, round pictures, grey comment bubbles). Both are light only.
+   <div class="mob fb-feed app fbc13"> ... </div>   <div class="mob fb post fbc17"> ... </div>
+   Every older look shows the counts as a line, the buttons with their words, and Like · Reply under each comment.
+   It works with just the core, as the Facebook rules it uses are copied in below. */
+
+/* COPIES OF FACEBOOK RULES: the post, the comments, the feed, and the icons.
+   These are copies of the same rules in the Facebook module, so these looks work with just the core. If you change one, change both. */
+#workskin .mob.fb { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }
+#workskin .fb .top { position: relative; min-height: 40px; margin: 0; padding: 0.75em 2.6em 0.5em 3.95em; }
+#workskin .fb .avatar,
+#workskin .fb-feed .avatar { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background-color: #8a8d91; color: #ffffff; font-size: 0.85em; font-weight: bold; }
+#workskin .fb .top .avatar { position: absolute; top: 0.75em; left: 0.8em; }
+#workskin .fb .top .who { display: block; padding-top: 0.15em; font-weight: bold; }
+#workskin .fb .top .detail { display: block; color: #65676b; font-size: 0.8em; }
+#workskin .fb .top .menu { position: absolute; top: 0.9em; right: 0.8em; color: #65676b; }
+#workskin .fb .text { margin: 0; padding: 0 0.8em 0.1em 0.8em; }
+#workskin .fb .text p { margin: 0 0 0.6em 0; }
+#workskin .fb .photo { margin: 0; line-height: 0; }
+#workskin .fb .photo img { display: block; width: 100%; height: auto; }
+#workskin .fb .photo .img-desc { display: block; padding: 3em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }
+#workskin .fb .photos { display: block; margin: 0; overflow: hidden; line-height: 0; }
+#workskin .fb .photos > br { display: none; }
+#workskin .fb .photos::after { content: ""; display: block; clear: both; }
+#workskin .fb .photos .photo { display: block; position: relative; float: left; width: 49.75%; height: 0; margin: 0 0.5% 0.5% 0; padding: 49.75% 0 0 0; overflow: hidden; background: #e4e6eb; }
+#workskin .fb .photos .photo:nth-of-type(2n) { margin-right: 0; }
+#workskin .fb .photos .photo:nth-of-type(n+3) { margin-bottom: 0; }
+#workskin .fb .photos .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; min-width: 0; min-height: 0; max-width: none; max-height: none; margin: auto 0; }
+#workskin .fb .photos .photo img.landscape,
+#workskin .fb .photos.two .photo img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
+#workskin .fb .photos .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
+#workskin .fb .photos .fb-more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
+#workskin .fb .photos.two .photo { padding-top: 99.5%; margin-bottom: 0; }
+#workskin .fb .photos.three .photo:first-of-type { width: 100%; margin: 0 0 0.5% 0; padding-top: 66%; }
+#workskin .fb .photos.three .photo:first-of-type img { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
+#workskin .fb .photos.three .photo:nth-of-type(2) { margin: 0 0.5% 0 0; }
+#workskin .fb .photos.three .photo:nth-of-type(3) { margin-right: 0; }
+#workskin .fb .photos.three.tall .photo:first-of-type { width: 49.75%; margin: 0 0.5% 0 0; padding-top: 100%; }
+#workskin .fb .photos.three.tall .photo:first-of-type img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
+#workskin .fb .photos.three.tall .photo:nth-of-type(2) { margin: 0 0 0.5% 0; }
+#workskin .fb .fb-carousel { display: flex; margin: 0; padding: 0.6em 0.8em; overflow-x: auto; overflow-y: hidden; }
+#workskin .fb .fb-carousel > br { display: none; }
+#workskin .fb .fb-card { display: block; flex: 0 0 72%; margin: 0 0.5em 0 0; overflow: hidden; border: 1px solid #ced0d4; border-radius: 8px; line-height: 1.3; }
+#workskin .fb .fb-card:last-of-type { margin-right: 0; }
+#workskin .fb .fb-card > br { display: none; }
+#workskin .fb .fb-card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; background: #e4e6eb; }
+#workskin .fb .fb-card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
+#workskin .fb .fb-card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
+#workskin .fb .fb-card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
+#workskin .fb .fb-card .fb-card-title { display: block; padding: 0.55em 0.7em; font-size: 0.9em; font-weight: bold; }
+#workskin .fb .photos.one .photo { float: none; width: 100%; height: auto; margin: 0; padding: 0; }
+#workskin .fb .photos.one .photo img { position: static; width: 100%; height: auto; margin: 0; }
+#workskin .fb .photos.one.portrait .photo { height: 0; padding: 125% 0 0 0; }
+#workskin .fb .photos.one.portrait .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; width: 100%; height: auto; margin: auto 0; }
+#workskin .fb .photos iframe,
+#workskin .fb .photos video { display: block; width: 100%; height: auto; margin: 0; border: 0; background: #000000; }
+#workskin .fb .photos iframe { aspect-ratio: 16 / 9; }
+#workskin .fb .photos.portrait iframe,
+#workskin .fb .photos.portrait video { aspect-ratio: 4 / 5; }
+#workskin .fb .link-card { display: block; margin: 0; background: #f0f2f5; }
+#workskin .fb .link-card > br { display: none; }
+#workskin .fb .link-card p { margin: 0; padding: 0 12px; }
+#workskin .fb .link-card .link-img { padding: 0; line-height: 0; }
+#workskin .fb .link-card .link-img img { display: block; width: 100%; height: auto; }
+#workskin .fb .link-card .link-img .img-desc { display: block; padding: 3em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }
+#workskin .fb .link-card .link-url { padding-top: 0.65em; color: #65676b; font-size: 0.75em; text-transform: uppercase; }
+#workskin .fb .link-card .link-title { padding-top: 0.1em; padding-bottom: 0.65em; font-weight: bold; line-height: 1.3; }
+#workskin .fb .link-card .link-title a { color: inherit; font-weight: bold; text-decoration: none; }
+#workskin .fb .link-card .link-desc { margin-top: -0.5em; padding-bottom: 0.65em; color: #65676b; font-size: 0.85em; line-height: 1.3; }
+#workskin .fb .photos.one .photo .img-desc { position: static; height: auto; padding: 3em 1em; }
+#workskin .fb .photos.one.portrait .photo .img-desc { position: absolute; height: 100%; }
+#workskin .fb .photos.video .photo:has(> .img-desc),
+#workskin .fb .link-img.video:has(> .img-desc) { position: relative; }
+#workskin .fb .photos.video .photo .img-desc,
+#workskin .fb .link-img.video .img-desc { padding-top: 72px; }
+#workskin .fb .photos.video .photo:has(> .img-desc)::after,
+#workskin .fb .link-img.video:has(> .img-desc)::after { content: ""; position: absolute; top: 16px; left: 50%; width: 3em; height: 3em; margin: 0 0 0 -1.5em; border-radius: 50%; background-color: rgba(0, 0, 0, 0.6); background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); background-repeat: no-repeat; background-position: center; background-size: 1.25em; line-height: 1; }
+#workskin .fb .fb-bg { display: flex; align-items: center; justify-content: center; min-height: 12.5em; margin: 0; padding: 1em 0.9em; background-color: #7b3fe4; color: #ffffff; font-size: 1.55em; font-weight: bold; line-height: 1.25; text-align: center; }
+#workskin .fb .fb-bg.red { background-color: #e9384f; }
+#workskin .fb .fb-bg.purple { background-color: #7b3fe4; }
+#workskin .fb .fb-bg.blue { background-color: #1877f2; }
+#workskin .fb .fb-bg.black { background-color: #1c1e21; }
+#workskin .fb .fb-bg.yellow { background-color: #ffd84d; color: #1c1e21; }
+#workskin .fb .fb-bg.pink { background-color: #ffc7d9; color: #1c1e21; }
+#workskin .fb .fb-bg.purple-pink { background-color: #b23fd6; background-image: linear-gradient(45deg, #7b2ff7 0%, #f13d8b 100%); }
+#workskin .fb .fb-bg.orange-red { background-color: #f4523b; background-image: linear-gradient(45deg, #ff9a2e 0%, #ee2a45 100%); }
+#workskin .fb .fb-bg.blue-teal { background-color: #1593c8; background-image: linear-gradient(45deg, #1f5fe0 0%, #14c8b5 100%); }
+#workskin .fb .fb-bg.own { background-color: #0f9d76; background-image: linear-gradient(135deg, #0f9d76 0%, #b6e35a 100%); color: #ffffff; }
+#workskin .fb .fake-link,
+#workskin .fb a:not(.tl) { color: #0866ff; font-weight: bold; text-decoration: none; }
+#workskin .fb .counts { display: flex; align-items: center; float: right; height: 2.95em; margin: 0; padding: 0 0.8em; color: #65676b; font-size: 0.88em; }
+#workskin .fb .counts > span { display: none; }
+#workskin .fb .counts > .reacts { display: flex; }
+#workskin .fb .counts .reacts > span { position: relative; width: 1.25em; height: 1.25em; overflow: hidden; margin-left: -0.3em; border: 2px solid #ffffff; border-radius: 50%; background-color: #ffffff; font-size: 1em; line-height: 1.25em; text-align: center; }
+#workskin .fb .counts .reacts > span:first-child { margin-left: 0; z-index: 3; }
+#workskin .fb .counts .reacts > span:nth-child(2) { z-index: 2; }
+#workskin .fb .stats { display: flex; align-items: center; height: 2.6em; margin: 0; padding: 0 0.8em; }
+#workskin .fb .stat { display: flex; align-items: center; margin: 0 1.5em 0 0; padding: 0; color: #65676b; font-size: 0.88em; }
+#workskin .fb .stat .fb-word { display: none; }
+#workskin .fb .stat.liked:not([open]),
+#workskin .fb .tog[open]:not(.liked) { color: #0866ff; }
+#workskin .fb .stat .ic { width: 1.35em; height: 1.35em; margin-right: 0.4em; opacity: 0.6; }
+#workskin .fb .stat .ic-fb-like,
+#workskin .fb .stat.liked:not([open]) .ic,
+#workskin .fb .tog[open]:not(.liked) .ic { opacity: 1; }
+#workskin .fb .tog { display: block; }
+#workskin .fb .tog summary { display: flex; align-items: center; list-style: none; cursor: pointer; color: inherit; }
+#workskin .fb .tog summary::-webkit-details-marker { display: none; }
+#workskin .fb .tog summary::marker { content: ""; }
+#workskin .fb .tog .on,
+#workskin .fb .tog[open] .off { display: none; }
+#workskin .fb .tog[open] .on { display: inline; }
+#workskin .fb .fb-comments { clear: both; padding: 0.2em 0.8em 0.6em 0.8em; border-top: 1px solid #ced0d4; }
+#workskin .fb .fb-sort { margin: 0.5em 0; font-weight: bold; font-size: 0.9em; }
+#workskin .fb .fb-comment { position: relative; margin: 0.6em 0 0 0; padding: 0 0 0 40px; font-size: 0.92em; }
+#workskin .fb .fb-comment > br { display: none; }
+#workskin .fb .fb-comment .avatar { position: absolute; top: 0; left: 0; width: 32px; height: 32px; font-size: 0.7em; }
+#workskin .fb .fb-comment .main { margin: 0; }
+#workskin .fb .fb-comment .main .who { display: block; font-weight: bold; font-size: 0.95em; }
+#workskin .fb .fb-badge { margin-left: 0.3em; color: #65676b; font-size: 0.85em; font-weight: normal; }
+#workskin .fb .fb-comment .bottom { margin: 0.25em 0 0 0; color: #65676b; font-size: 0.82em; font-weight: bold; }
+#workskin .fb .fb-comment .bottom span { margin-right: 1em; }
+#workskin .fb .fb-comment .main { position: relative; }
+#workskin .fb .fb-comment .main > .reacts { position: absolute; right: 0; bottom: -1.55em; color: #65676b; font-size: 0.82em; }
+#workskin .fb .fb-comment .fb-comment { margin-top: 0.7em; padding-left: 33px; font-size: 0.95em; }
+#workskin .fb .fb-comment .fb-comment .avatar { width: 26px; height: 26px; font-size: 0.6em; }
+#workskin .fb .fb-comment .fb-comment::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; border-left: 2px solid #ced0d4; }
+#workskin .fb .fb-more { margin: 0.5em 0 0 40px; color: #65676b; font-weight: bold; font-size: 0.82em; }
+#workskin .fb .footer { margin: 0; padding: 0.5em 0.8em; border-top: 1px solid #ced0d4; color: #65676b; }
+#workskin .fb .footer .msgbar { display: block; padding: 0.45em 0.9em; border-radius: 2em; background: #f0f2f5; color: #65676b; }
+#workskin .mob.fb-feed { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }
+#workskin .fb-feed .app-screen { max-height: 600px; overflow-y: auto; overflow-x: hidden; background: #c9ccd1; }
+#workskin .fb-feed.no-scroll .app-screen { max-height: none; overflow-y: visible; }
+#workskin .fb-feed .header > br,
+#workskin .fb-feed .fb-composer > br,
+#workskin .fb-feed .nav > br { display: none; }
+#workskin .fb-feed .header { display: flex; align-items: center; margin: 0; padding: 0.45em 0.8em; background: #ffffff; }
+#workskin .fb-feed .header .logo { margin-right: auto; color: #0866ff; font-size: 1.75em; font-weight: bold; letter-spacing: -0.04em; line-height: 1.2; }
+#workskin .fb-feed .header .ic { width: 1.35em; height: 1.35em; margin-left: 0.9em; }
+#workskin .fb-feed .header .ic-ig-lines { margin: 0 0.5em 0 0; }
+#workskin .fb-feed .fb-composer { display: flex; align-items: center; margin: 0 0 6px 0; padding: 0.5em 0.8em 0.7em 0.8em; background: #ffffff; }
+#workskin .fb-feed .fb-composer .msgbar { flex: 1; margin: 0 0.7em; padding: 0.5em 0.9em; border: 1px solid #ced0d4; border-radius: 2em; color: #65676b; }
+#workskin .fb-feed .fb-composer .ic { width: 1.4em; height: 1.4em; }
+#workskin .fb-feed .fb-composer .fb-act { display: none; }
+#workskin .fb-feed .mob.fb { width: auto; max-width: none; margin: 0 0 6px 0; border: 0; font-size: 1em; }
+#workskin .fb-feed .nav { display: flex; margin: 0; border-top: 1px solid #ced0d4; background: #ffffff; }
+#workskin .fb-feed .nav > span { flex: 1; padding: 0.5em 0 0.4em 0; color: #65676b; font-size: 0.68em; text-align: center; white-space: nowrap; }
+#workskin .fb-feed .nav .ic { display: block; width: 2.1em; height: 2.1em; margin: 0 auto 0.2em auto; }
+#workskin .fb-feed .nav .on { color: #0866ff; }
+#workskin .fb .ic,
+#workskin .fb-feed .ic,
+#workskin .fbm .ic { display: inline-block; overflow: hidden; text-indent: -100em; white-space: nowrap; vertical-align: middle; background-repeat: no-repeat; background-position: center; background-size: contain; }
+#workskin .fb .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-grey.png); }
+#workskin .fb .liked:not([open]) .ic.ic-fb-like,
+#workskin .fb .tog[open]:not(.liked) .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
+#workskin .fb .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png); }
+#workskin .fb .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }
+#workskin .fb-feed .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-black.png); }
+#workskin .fb-feed .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-black.png); }
+#workskin .fb-feed .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-black.png); }
+#workskin .fb-feed .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-black.png); }
+#workskin .fb-feed .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-black.png); }
+#workskin .fb-feed .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-black.png); }
+#workskin .fb-feed .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-black.png); }
+#workskin .fb-feed .ic.ic-ig-follow { background-image: url(https://images.squidge.org/images/2026/11/19/ig-follow-black.png); }
+#workskin .fb-feed .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-black.png); }
+#workskin .fb-feed .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-black.png); }
+#workskin .fb-feed .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-profile-black.png); }
+/* ---- end of the copies ---- */
+
+/* ---------- Classic Facebook: what every older look shares ---------- */
+/* the counts are a line of their own: reactions on the left, comments and shares after them */
+#workskin .fbc13 .counts,
+#workskin .fbc17 .counts { display: block; float: none; height: auto; padding: 0.55em 0.8em; font-size: 0.85em; }
+#workskin .fbc13 .counts > .reacts,
+#workskin .fbc17 .counts > .reacts { display: inline-flex; margin-right: 0.2em; vertical-align: middle; }
+#workskin .fbc13 .counts > span,
+#workskin .fbc17 .counts > span { display: inline; }
+#workskin .fbc13 .counts > span:not(.hide),
+#workskin .fbc17 .counts > span:not(.hide) { margin-right: 0.6em; }
+#workskin .fbc17 .counts > .fb-names + .fb-total,
+#workskin .fbc17 .counts .fb-word { display: none; }
+/* the buttons share the width and show their words, not their numbers */
+#workskin .fbc13 .stats,
+#workskin .fbc17 .stats { display: flex; margin: 0 0.8em; padding: 0; border-top: 1px solid #ced0d4; }
+#workskin .fbc13 .stat,
+#workskin .fbc17 .stat { flex: 1; justify-content: center; margin: 0; font-weight: bold; }
+#workskin .fbc13 .stat .fb-word,
+#workskin .fbc17 .stat .fb-word { display: inline; }
+#workskin .fbc13 .stat .count,
+#workskin .fbc17 .stat .count { display: none; }
+/* replies sit in from the comment, with no line down the side */
+#workskin .fbc13 .fb-comment .fb-comment::before,
+#workskin .fbc17 .fb-comment .fb-comment::before { display: none; }
+
+#workskin .fbc17 .fb-comment .main { display: table; padding: 0.45em 0.75em; border-radius: 18px; background: #f0f2f5; }
+#workskin .fbc17 .fb-comment .bottom { margin-left: 0.75em; }
+
+/* ---------- Classic Facebook 2013-16 (fbc13): the dark blue bar, posts as cards, square pictures, comments in rows ---------- */
+#workskin .mob.fb-feed.fbc13 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #141823; }
+#workskin .fbc13 .app-screen { background: #d3d6db; }
+#workskin .fbc13 .header { background: #3b5998; color: #ffffff; }
+#workskin .fbc13 .header .logo { flex: 1; margin: 0; color: #ffffff; font-size: 1.1em; letter-spacing: 0; text-align: center; }
+#workskin .fbc13 .header .ic:first-child { margin-left: 0; }
+#workskin .fbc13 .fb-composer { margin: 0; padding: 0.4em 0.5em; border-bottom: 1px solid #c4cde0; background: #f6f7f9; }
+#workskin .fbc13 .fb-composer .avatar { display: none; }
+/* Status, Photo and Check In take the place of the box: <span class="fb-act"><span class="ic ic-fb-status">&#9998;</span>Status</span> */
+#workskin .fbc13 .fb-composer .msgbar,
+#workskin .fbc13 .fb-composer > .ic { display: none; }
+#workskin .fbc13 .fb-composer .fb-act { display: flex; flex: 1; align-items: center; justify-content: center; padding: 0.35em 0; color: #4e5665; font-size: 0.9em; font-weight: bold; white-space: nowrap; }
+#workskin .fbc13 .fb-composer .fb-act ~ .fb-act { border-left: 1px solid #dddfe2; }
+#workskin .fbc13 .fb-composer .fb-act .ic { width: 1.3em; height: 1.3em; margin-right: 0.4em; opacity: 0.55; }
+#workskin .mob.fb.fbc13,
+#workskin .fbc13 .mob.fb { border: 1px solid #c4cde0; border-radius: 3px; color: #141823; }
+#workskin .fb-feed.fbc13 .mob.fb { margin: 0.55em 0.5em; }
+#workskin .fbc13 .avatar { border-radius: 0; }
+#workskin .fbc13 .top .who { color: #3b5998; }
+#workskin .fbc13 .top .detail,
+#workskin .fbc13 .counts { color: #9197a3; }
+#workskin .fbc13 .counts > .reacts,
+#workskin .fbc13 .counts > .fb-names { display: none; }
+#workskin .fbc13 .stats { margin: 0 0.6em; border-top-color: #e9eaed; }
+#workskin .fbc13 .stat { color: #7f7f7f; font-size: 0.85em; }
+#workskin .fbc13 .stat.liked:not([open]),
+#workskin .fbc13 .tog[open]:not(.liked) { color: #5890ff; }
+#workskin .fbc13 .fb-comments { border-top-color: #e9eaed; }
+#workskin .fbc13 .fb-sort,
+#workskin .fbc13 .fb-more { color: #3b5998; font-weight: normal; }
+#workskin .fbc13 .fb-comment { padding-bottom: 0.55em; border-bottom: 1px solid #e9eaed; }
+#workskin .fbc13 .fb-comment .fb-comment { border-bottom: 0; padding-bottom: 0; }
+#workskin .fbc13 .fb-comment .bottom { color: #9197a3; font-weight: normal; }
+#workskin .fbc13 .footer { border-top-color: #e9eaed; }
+#workskin .fbc13 .footer .msgbar { border-radius: 0; background: none; color: #9197a3; }
+#workskin .fbc13 .nav { background: #f9fafb; }
+#workskin .fbc13 .nav > span { color: #9197a3; }
+#workskin .fbc13 .nav .on { color: #4e86e4; }
+#workskin .fbc13 .nav .ic { opacity: 0.45; }
+#workskin .fbc13 .nav .on .ic { opacity: 1; }
+
+#workskin .fbc13 .tog summary,
+#workskin .fbc17 .tog summary { justify-content: center; }
+
+/* ---------- Classic Facebook 2017-19 (fbc17): the brighter blue bar, round pictures, grey comment bubbles ---------- */
+#workskin .fbc17 .app-screen { background: #dddfe2; }
+#workskin .fbc17 .header { background: #4267b2; }
+#workskin .fbc17 .header .logo { color: #ffffff; font-size: 1.5em; }
+#workskin .mob.fb.fbc17,
+#workskin .fbc17 .mob.fb { color: #1d2129; }
+#workskin .fbc17 .top .detail,
+#workskin .fbc17 .counts,
+#workskin .fbc17 .fb-comment .bottom { color: #90949c; }
+#workskin .fbc17 .fb-comment .bottom { font-weight: normal; }
+#workskin .fbc17 .stat { color: #606770; font-weight: normal; }
+#workskin .fbc17 .stat.liked:not([open]),
+#workskin .fbc17 .tog[open]:not(.liked),
+#workskin .fbc17 .nav .on { color: #4267b2; }
+#workskin .fbc17 .fb-comment .main { background: #f2f3f5; }
+/* a comment's reactions sit in a little white pill on the bubble's corner */
+#workskin .fbc17 .fb-comment .main > .reacts { right: auto; bottom: 0.2em; left: 100%; margin-left: -0.5em; padding: 0.05em 0.4em; border-radius: 1em; background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); color: #90949c; font-size: 0.75em; white-space: nowrap; }
+/* the bar is a search box between the camera and Messenger, with the tabs as a row of icons under it.
+   The bar and tabs stay put while the posts scroll under them. */
+#workskin .mob.fb-feed.fbc17 { position: relative; }
+#workskin .fbc17 .header { position: absolute; top: 0; right: 0; left: 0; z-index: 2; height: 48px; padding-top: 0; padding-bottom: 0; }
+#workskin .fbc17 .header .logo { display: flex; flex: 1; align-items: center; justify-content: center; margin: 0 0.9em; padding: 0.25em 0; border-bottom: 1px solid rgba(255, 255, 255, 0.45); color: rgba(255, 255, 255, 0.85); font-size: 1em; font-weight: normal; letter-spacing: 0; }
+#workskin .fbc17 .header .logo .ic { width: 1.1em; height: 1.1em; margin: 0 0.4em 0 0; }
+#workskin .fbc17 .header > .ic { margin: 0; }
+#workskin .fbc17 .nav { position: absolute; top: 48px; right: 0; left: 0; z-index: 2; border-top: 0; border-bottom: 1px solid #dddfe2; }
+#workskin .fbc17 .nav > span { padding: 8px 0; font-size: 0; }
+#workskin .fbc17 .nav .ic { width: 24px; height: 24px; margin: 0 auto; opacity: 0.55; }
+#workskin .fbc17 .nav .on .ic { opacity: 1; }
+#workskin .fbc17 .app-screen { padding-top: 89px; }
+
+/* ---------- Classic Facebook: white icons on the blue bars ---------- */
+#workskin .fbc13 .header .ic.ic-ig-lines,
+#workskin .fbc17 .header .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-white.png); }
+#workskin .fbc13 .header .ic.ic-add,
+#workskin .fbc17 .header .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
+#workskin .fbc13 .header .ic.ic-search,
+#workskin .fbc17 .header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
+#workskin .fbc13 .header .ic.ic-x-chat-outline,
+#workskin .fbc17 .header .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-white.png); }
+#workskin .fbc17 .header .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/11/15/send-white.png); }
+#workskin .fbc13 .fb-composer .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-black.png); }
+
+/* four photos in the older looks: one big photo on top, three under it */
+#workskin .fbc13 .photos.four .photo,
+#workskin .fbc17 .photos.four .photo { width: 33%; margin: 0 0.5% 0 0; padding-top: 33%; }
+#workskin .fbc13 .photos.four .photo:first-of-type,
+#workskin .fbc17 .photos.four .photo:first-of-type { width: 100%; margin: 0 0 0.5% 0; padding-top: 66%; }
+#workskin .fbc13 .photos.four .photo:first-of-type img,
+#workskin .fbc17 .photos.four .photo:first-of-type img { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
+#workskin .fbc13 .photos.four .photo:nth-of-type(4),
+#workskin .fbc17 .photos.four .photo:nth-of-type(4) { margin-right: 0; }
+
+/* carousel cards in the older looks: square corners in 2013-16, a little rounding in 2017-19 */
+#workskin .fbc13 .fb-card { border-color: #dddfe2; border-radius: 0; }
+#workskin .fbc17 .fb-card { border-color: #dddfe2; border-radius: 4px; }
+
+/* link cards in 2013-16: a white box with a grey edge, and the address in plain grey letters */
+#workskin .fbc13 .link-card { margin: 0 0.6em 0.6em 0.6em; border: 1px solid #d3d6db; background: #ffffff; }
+#workskin .fbc13 .link-card .link-url { color: #9197a3; font-size: 0.8em; text-transform: none; }
+#workskin .fbc17 .link-card { background: #f2f3f5; }
+#workskin .fbc17 .link-card .link-url { color: #90949c; }
+
+/* ---------- Classic Facebook icons ---------- */
+#workskin .fbc13 .fb-composer .ic.ic-fb-status { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-status-black.png); }
+#workskin .fbc13 .fb-composer .ic.ic-fb-checkin { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-checkin-black.png); }
+#workskin .fbc13 .header .ic.ic-fb-friend-list { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-friend-list-white.png); }
+#workskin .fbc13 .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-like-grey.png); }
+#workskin .fbc13 .stat .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-comment-grey.png); }
+#workskin .fbc13 .stat .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-share-grey.png); }
+#workskin .fbc13 .nav .ic.ic-fb-feed { background-image: url(https://images.squidge.org/images/2026/12/04/fbc13-feed-black.png); }
+#workskin .fbc13 .nav .on .ic.ic-fb-feed { background-image: url(https://images.squidge.org/images/2026/12/04/fbc13-feed-blue.png); }
+#workskin .fbc13 .nav .ic.ic-fb-requests { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-requests-black.png); }
+#workskin .fbc13 .nav .on .ic.ic-fb-requests { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-requests-blue.png); }
+#workskin .fbc13 .nav .ic.ic-fb-messages { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-messages-black.png); }
+#workskin .fbc13 .nav .on .ic.ic-fb-messages { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-messages-blue.png); }
+#workskin .fbc13 .nav .ic.ic-fb-globe { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-globe-black.png); }
+#workskin .fbc13 .nav .on .ic.ic-fb-globe { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-globe-blue.png); }
+#workskin .fbc17 .header .ic.ic-fb-messenger { background-image: url(https://images.squidge.org/images/2026/12/04/fbc-messenger-white.png); }
+#workskin .fbc17 .nav .ic.ic-fb-feed { background-image: url(https://images.squidge.org/images/2026/12/04/fbc17-feed-black.png); }
+#workskin .fbc17 .nav .on .ic.ic-fb-feed { background-image: url(https://images.squidge.org/images/2026/12/04/fbc17-feed-blue.png); }
+#workskin .fbc17 .nav .ic.ic-fb-video { background-image: url(https://images.squidge.org/images/2026/12/04/fbc17-video-black.png); }
+#workskin .fbc17 .nav .on .ic.ic-fb-video { background-image: url(https://images.squidge.org/images/2026/12/04/fbc17-video-blue.png); }
+#workskin .fbc17 .nav .ic.ic-fb-shop { background-image: url(https://images.squidge.org/images/2026/12/04/fbc17-shop-black.png); }
+#workskin .fbc17 .nav .on .ic.ic-fb-shop { background-image: url(https://images.squidge.org/images/2026/12/04/fbc17-shop-blue.png); }
+
+/* <<<<<<<<<< MODULE: Classic Facebook (end) <<<<<<<<<< */
