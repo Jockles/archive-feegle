@@ -88,6 +88,7 @@
 #workskin .fb-feed .fb-composer { display: flex; align-items: center; margin: 0 0 6px 0; padding: 0.5em 0.8em 0.7em 0.8em; background: #ffffff; }
 #workskin .fb-feed .fb-composer .msgbar { flex: 1; margin: 0 0.7em; padding: 0.5em 0.9em; border: 1px solid #ced0d4; border-radius: 2em; color: #65676b; }
 #workskin .fb-feed .fb-composer .ic { width: 1.4em; height: 1.4em; }
+#workskin .fb-feed .fb-composer .fb-act { display: none; }
 #workskin .fb-feed .mob.fb { width: auto; max-width: none; margin: 0 0 6px 0; border: 0; font-size: 1em; }
 #workskin .fb-feed .nav { display: flex; margin: 0; border-top: 1px solid #ced0d4; background: #ffffff; }
 #workskin .fb-feed .nav > span { flex: 1; padding: 0.5em 0 0.4em 0; color: #65676b; font-size: 0.68em; text-align: center; white-space: nowrap; }
@@ -122,8 +123,10 @@
 #workskin .fbc17 .counts > .reacts { display: inline-flex; margin-right: 0.2em; vertical-align: middle; }
 #workskin .fbc13 .counts > span,
 #workskin .fbc17 .counts > span { display: inline; }
-#workskin .fbc13 .counts > span + span + span,
-#workskin .fbc17 .counts > span + span + span { margin-left: 0.6em; }
+#workskin .fbc13 .counts > span:not(.hide),
+#workskin .fbc17 .counts > span:not(.hide) { margin-right: 0.6em; }
+#workskin .fbc17 .counts > .fb-names,
+#workskin .fbc17 .counts .fb-word { display: none; }
 /* the buttons share the width and show their words, not their numbers */
 #workskin .fbc13 .stats,
 #workskin .fbc17 .stats { display: flex; margin: 0 0.8em; padding: 0; border-top: 1px solid #ced0d4; }
@@ -145,9 +148,15 @@
 #workskin .fbc13 .app-screen { background: #d3d6db; }
 #workskin .fbc13 .header { background: #3b5998; color: #ffffff; }
 #workskin .fbc13 .header .logo { flex: 1; margin: 0; color: #ffffff; font-size: 1.1em; letter-spacing: 0; text-align: center; }
+#workskin .fbc13 .header .ic:first-child { margin-left: 0; }
 #workskin .fbc13 .fb-composer { margin: 0; padding: 0.4em 0.5em; border-bottom: 1px solid #c4cde0; background: #f6f7f9; }
 #workskin .fbc13 .fb-composer .avatar { display: none; }
-#workskin .fbc13 .fb-composer .msgbar { margin: 0 0.5em 0 0; border-color: #c4cde0; border-radius: 3px; background: #ffffff; color: #9197a3; }
+/* Status, Photo and Check In take the place of the box: <span class="fb-act"><span class="ic ic-fb-status">&#9998;</span>Status</span> */
+#workskin .fbc13 .fb-composer .msgbar,
+#workskin .fbc13 .fb-composer > .ic { display: none; }
+#workskin .fbc13 .fb-composer .fb-act { display: flex; flex: 1; align-items: center; justify-content: center; padding: 0.35em 0; color: #4e5665; font-size: 0.9em; font-weight: bold; white-space: nowrap; }
+#workskin .fbc13 .fb-composer .fb-act + .fb-act { border-left: 1px solid #dddfe2; }
+#workskin .fbc13 .fb-composer .fb-act .ic { width: 1.3em; height: 1.3em; margin-right: 0.4em; opacity: 0.55; }
 #workskin .mob.fb.fbc13,
 #workskin .fbc13 .mob.fb { border: 1px solid #c4cde0; border-radius: 3px; color: #141823; }
 #workskin .fb-feed.fbc13 .mob.fb { margin: 0.55em 0.5em; }
@@ -155,7 +164,8 @@
 #workskin .fbc13 .top .who { color: #3b5998; }
 #workskin .fbc13 .top .detail,
 #workskin .fbc13 .counts { color: #9197a3; }
-#workskin .fbc13 .counts > .reacts { display: none; }
+#workskin .fbc13 .counts > .reacts,
+#workskin .fbc13 .counts > .fb-names { display: none; }
 #workskin .fbc13 .stats { margin: 0 0.6em; border-top-color: #e9eaed; }
 #workskin .fbc13 .stat { color: #7f7f7f; font-size: 0.85em; }
 #workskin .fbc13 .stat.liked:not([open]),
@@ -171,6 +181,8 @@
 #workskin .fbc13 .nav { background: #f9fafb; }
 #workskin .fbc13 .nav > span { color: #9197a3; }
 #workskin .fbc13 .nav .on { color: #4e86e4; }
+#workskin .fbc13 .nav .ic { opacity: 0.45; }
+#workskin .fbc13 .nav .on .ic { opacity: 1; }
 
 #workskin .fbc13 .tog summary,
 #workskin .fbc17 .tog summary { justify-content: center; }
@@ -200,5 +212,11 @@
 #workskin .fbc17 .header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
 #workskin .fbc13 .header .ic.ic-x-chat-outline,
 #workskin .fbc17 .header .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-white.png); }
+#workskin .fbc13 .fb-composer .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-black.png); }
+
+/* ---------- Classic Facebook: icons still to come ----------
+   These have their class names but no picture yet, so they show as a gap:
+   ic-fb-status, ic-fb-checkin (Status and Check In), ic-fb-friend-list (fbc13 bar),
+   ic-fb-feed, ic-fb-requests, ic-fb-messages, ic-fb-globe (fbc13 tabs). */
 
 /* <<<<<<<<<< MODULE: Classic Facebook (end) <<<<<<<<<< */
