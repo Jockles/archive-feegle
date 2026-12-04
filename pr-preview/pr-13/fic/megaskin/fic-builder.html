@@ -112,10 +112,14 @@
     .fb-rte a.tl .tltn::before { content: "= "; }
     .fb-rte a.tl.egg .tltn::before { content: "\1F95A  "; }
     .fb-rte a.tl .hide { display: none; }
-    .fb-add h4 { margin: 10px 0 0; font-size: 1.45em; }
-    .fb-add ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
-    .fb-add li { display: flex; align-items: center; gap: 8px; margin: 0; }
-    .fb-add li button { min-width: 2em; font-weight: bold; }
+    .fb-add { margin-top: 12px; }
+    .fb-add-story { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+    .fb-add .tut-lab { margin: 0; }
+    .fb-adder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 8px 12px; align-items: end; }
+    .fb-adder label { display: block; font-size: 0.85em; margin: 0 0 2px; }
+    .fb-adder select { width: 100%; }
+    .fb-adder select:disabled { opacity: 0.6; }
+    @media (max-width: 600px) { .fb-adder { grid-template-columns: minmax(0, 1fr) auto; } .fb-adder > div:nth-child(-n+2) { grid-column: 1 / -1; } }
     .fb-out textarea { width: 100%; box-sizing: border-box; height: 14em; font-family: monospace; font-size: 0.8em; }
     .fb-files { border-collapse: collapse; width: 100%; }
     .fb-files th { text-align: left; font-weight: normal; font-size: 1.1em; padding: 4px 12px 4px 0; width: 14em; vertical-align: middle; }
@@ -220,51 +224,14 @@
         <p class="hint">Each chat or post has its own settings, a list of messages (or tweets, or comments), and a box to type or paste lots of them at once.</p>
         <div id="fb-blocks"></div>
         <div class="fb-add">
-          <p class="tut-lab"><b>Add:</b><span class="tut-help" tabindex="0"><span>Each + adds a new, empty chat or post of that kind. You can have as many as you like, and the arrows at the top of each one move it up or down.</span></span></p>
-          <h4>Story</h4>
-          <ul>
-            <li><button type="button" data-act="add:text" aria-label="Add story text">+</button> Story text <span class="tut-help" tabindex="0"><span>A box for the story itself, between the chats. It's much simpler than AO3's text editor, but you can type or paste in basic text, like paragraphs, bold and italics, so you can see and test the full story with its chats if you want to.</span></span></li>
-          </ul>
-          <h4>Messaging</h4>
-          <ul>
-            <li><button type="button" data-act="add:imsg" aria-label="Add an iMessage chat">+</button> iMessage chat</li>
-            <li><button type="button" data-act="add:wa" aria-label="Add a WhatsApp chat">+</button> WhatsApp chat</li>
-            <li><button type="button" data-act="add:fbm" aria-label="Add a Messenger chat">+</button> Messenger chat</li>
-          </ul>
-          <h4>Twitter/X</h4>
-          <ul>
-            <li><button type="button" data-act="add:twfeed" aria-label="Add a Twitter/X timeline">+</button> Timeline</li>
-            <li><button type="button" data-act="add:twthread" aria-label="Add a Twitter/X tweet and replies">+</button> Tweet and replies</li>
-            <li><button type="button" data-act="add:twone" aria-label="Add single Twitter/X tweets, not in a timeline">+</button> Single tweets</li>
-            <li><button type="button" data-act="add:twdm" aria-label="Add a Twitter/X DM">+</button> DM or group DM</li>
-          </ul>
-          <h4>Instagram</h4>
-          <ul>
-            <li><button type="button" data-act="add:igfeed" aria-label="Add an Instagram feed">+</button> Feed</li>
-            <li><button type="button" data-act="add:igone" aria-label="Add single Instagram posts, not in a feed">+</button> Single posts</li>
-            <li><button type="button" data-act="add:igdm" aria-label="Add an Instagram DM">+</button> DM or group DM</li>
-          </ul>
-          <h4>Tumblr</h4>
-          <ul>
-            <li><button type="button" data-act="add:tbfeed" aria-label="Add a Tumblr dashboard">+</button> Dashboard</li>
-            <li><button type="button" data-act="add:tbone" aria-label="Add a Tumblr post, not on a dashboard">+</button> Post</li>
-            <li><button type="button" data-act="add:tbold" aria-label="Add an old style Tumblr post, with each reblog in a box">+</button> Old style Tumblr post <span class="tut-help" tabindex="0"><span>Tumblr posts from before 2018, with each reblog in a box inside the next. They need the Old Style Tumblr Posts CSS too.</span></span></li>
-          </ul>
-          <h4>Discord</h4>
-          <ul>
-            <li><button type="button" data-act="add:dc" aria-label="Add a Discord server channel">+</button> Channel</li>
-            <li><button type="button" data-act="add:dcdm" aria-label="Add a Discord DM or group DM">+</button> DM</li>
-          </ul>
-          <h4>Facebook</h4>
-          <ul>
-            <li><button type="button" data-act="add:fbone" aria-label="Add a Facebook post">+</button> Post <span class="tut-help" tabindex="0"><span>A Facebook post, as it looks now, with its reactions, comments and replies. It needs the Facebook CSS.</span></span></li>
-            <li><button type="button" data-act="add:fbfeed" aria-label="Add a Facebook feed">+</button> Feed <span class="tut-help" tabindex="0"><span>A phone screen with the Facebook feed: a header, a "What's on your mind?" box, your posts and the bottom tabs. It needs the Facebook CSS.</span></span></li>
-            <li><button type="button" data-act="add:fbm" aria-label="Add a Messenger chat">+</button> Messenger chat <span class="tut-help" tabindex="0"><span>A Messenger chat, as it looks now, with reactions and the message bar. It needs the Facebook CSS.</span></span></li>
-          </ul>
-          <h4>Email</h4>
-          <ul>
-            <li><button type="button" data-act="add:mail" aria-label="Add an email">+</button> Email <span class="tut-help" tabindex="0"><span>One opened email, or a chain of replies. It starts as one email in the Basic email window. Add more emails to quote the earlier ones in the newest, and the Theme at the top switches it to Gmail (a Gmail thread), Hotmail, Yahoo Mail or Outlook.</span></span></li>
-          </ul>
+          <p class="fb-add-story"><button type="button" class="fb-plus" data-act="add:text" aria-label="Add story text">+</button> Story text <span class="tut-help" tabindex="0"><span>A box for the story itself, between the chats. It's much simpler than AO3's text editor, but you can type or paste in basic text, like paragraphs, bold and italics, so you can see and test the full story with its chats if you want to.</span></span></p>
+          <p class="tut-lab"><span class="fb-ex-h">Add a chat or post</span><span class="tut-help" tabindex="0"><span>Pick the app, what kind of chat or post, and which look (for apps with older looks, like a 2012 tweet). The + adds it, already set to that look. You can have as many as you like, and the arrows at the top of each one move it up or down.</span></span></p>
+          <div class="fb-adder">
+            <div><label for="fb-add-app">App</label><select id="fb-add-app"></select></div>
+            <div><label for="fb-add-kind">What</label><select id="fb-add-kind"></select></div>
+            <div><label for="fb-add-look">Look</label><select id="fb-add-look"></select></div>
+            <button type="button" class="fb-plus" data-act="add-pick" aria-label="Add it">+</button>
+          </div>
         </div>
       </fieldset>
 
@@ -294,7 +261,7 @@
 <script src="profile-css.js?v=4"></script>
 <script src="class-names.js?v=24"></script>
 <script src="fic-builder-examples.js?v=102"></script>
-<script src="fic-builder.js?v=250"></script>
+<script src="fic-builder.js?v=251"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -303,7 +270,7 @@ Tutorial([
   { title: "Start with a blank page", target: ".fb-files",
     text: "<p>If there's anything here already, press <b>'Start a new one'</b> to clear it. Download anything you want to keep first!</p><p>If it's already empty, carry on.</p>" },
   { title: "Add a chat", target: ".fb-add",
-    text: "<p>Under <b>'2. Chats and posts'</b>, press the <b>+</b> next to <b>'iMessage chat'</b>. A new, empty chat appears.</p>" },
+    text: "<p>Under <b>'2. Chats and posts'</b>, go to <b>'Add a chat or post'</b>, pick <b>iMessage</b> as the app, then press the <b>+</b> beside it. A new, empty chat appears.</p>" },
   { title: "Type the messages", target: "#fb-blocks .fb-script",
     text: "<p>In the <b>'Type or paste messages'</b> box, put each message on its own line: the name, a colon, then the message. For example:</p><p><code>Ilya: are you awake<br>Shane: no<br>Ilya: liar</code></p><p>Then press <b>'Add these messages'</b>. Anyone new is added to the cast for you.</p>" },
   { title: "Whose phone is it?", target: "#fb-blocks .fb-block details", open: "#fb-blocks .fb-block details",

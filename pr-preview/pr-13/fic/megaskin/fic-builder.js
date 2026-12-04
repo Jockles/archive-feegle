@@ -7158,6 +7158,7 @@
       case "saved-del": S.cast[n[0]].prof.saved.splice(n[1], 1); break;
       case "acct-add": S.cast[n[0]].prof.accounts.push({ acc: "", app: "ig", pic: "", name: "", handle: "", sq: false }); break;
       case "acct-del": S.cast[n[0]].prof.accounts.splice(n[1], 1); break;
+      case "add-pick": S.blocks.push(addPicked()); break;
       case "add": {
         // new chats, feeds and posts start in dark mode
         var nb = newBlock(a[1]); if (nb.type !== "text" && nb.type !== "raw") nb.theme = "theme-dark";
@@ -7466,6 +7467,48 @@
   function exampleList(e) {
     var ty = (e.chats ? e.chats[0].chat : e.chat).type;
     return isMail({ type: ty }) || ty === "gm" ? "mail" : isChat({ type: ty }) ? "chat" : "feed";
+  }
+  // the add bar: the app, what kind of chat or post, then which look (only the looks the skin has for that kind)
+  var TW_LOOKS = [["", "X (from mid-2023)"], ["tw2020", "Twitter (2020 to mid-2023)"], ["tw2016", "Twitter (2016 to 2019)"], ["tw2012", "Twitter (2012 to 2015)"]];
+  var IG_LOOKS = [["", "Instagram now"], ["igc16", "Instagram (2016 to 2020)"], ["igc12", "Instagram (2012 to 2016)"]];
+  var NOW = [["", "Now"]];
+  var ADD_APPS = [
+    ["iMessage", [["imsg", "Chat", NOW]]],
+    ["WhatsApp", [["wa", "Chat", NOW]]],
+    ["Twitter/X", [["twfeed", "Timeline", TW_LOOKS], ["twthread", "Tweet and replies", TW_LOOKS], ["twone", "Single tweets", TW_LOOKS], ["twdm", "DM or group DM", NOW]]],
+    ["Instagram", [["igfeed", "Feed", IG_LOOKS], ["igone", "Single posts", IG_LOOKS], ["igdm", "DM or group DM", NOW]]],
+    ["Tumblr", [["tbfeed", "Dashboard", NOW], ["tbone", "Post", NOW], ["tbold", "Old style post", NOW]]],
+    ["Discord", [["dc", "Channel", NOW], ["dcdm", "DM or group DM", NOW]]],
+    ["Facebook", [["fbfeed", "Feed", FB_LOOKS], ["fbone", "Post", FB_LOOKS], ["fbm", "Messenger chat", NOW]]],
+    ["Email", [["mail", "An email", [].concat.apply([], MAIL_LOOKS.map(function (g) { return g.looks.map(function (l) { return [l[0], l[1]]; }); }))]]]
+  ];
+  function addOpts(list) { return list.map(function (x, i) { return '<option value="' + i + '">' + esc(x[1]) + "</option>"; }).join(""); }
+  function addFill(keep) {
+    var app = ADD_APPS[+$("fb-add-app").value] || ADD_APPS[0], kinds = app[1];
+    if (!keep) $("fb-add-kind").innerHTML = addOpts(kinds);
+    var kind = kinds[+$("fb-add-kind").value] || kinds[0], looks = kind[2];
+    if (!keep || keep === "kind") $("fb-add-look").innerHTML = addOpts(looks);
+    $("fb-add-look").disabled = looks.length < 2;
+  }
+  function addRemember() { try { localStorage.setItem("fb-add-last", [$("fb-add-app").value, $("fb-add-kind").value, $("fb-add-look").value].join(",")); } catch (e) {} }
+  $("fb-add-app").innerHTML = ADD_APPS.map(function (x, i) { return '<option value="' + i + '">' + esc(x[0]) + "</option>"; }).join("");
+  addFill();
+  try {
+    var last = (localStorage.getItem("fb-add-last") || "").split(",");
+    if (last.length === 3 && ADD_APPS[+last[0]]) { $("fb-add-app").value = last[0]; addFill(); if (ADD_APPS[+last[0]][1][+last[1]]) { $("fb-add-kind").value = last[1]; addFill("kind"); $("fb-add-look").value = last[2]; if ($("fb-add-look").selectedIndex < 0) $("fb-add-look").selectedIndex = 0; } }
+  } catch (e) {}
+  $("fb-add-app").addEventListener("change", function () { addFill(); addRemember(); });
+  $("fb-add-kind").addEventListener("change", function () { addFill("kind"); addRemember(); });
+  $("fb-add-look").addEventListener("change", addRemember);
+  // a new box of the picked kind, already set to the picked look (looks with no dark mode start light)
+  function addPicked() {
+    var kind = ADD_APPS[+$("fb-add-app").value][1][+$("fb-add-kind").value], look = (kind[2][+$("fb-add-look").value] || kind[2][0])[0];
+    var nb = newBlock(kind[0]); nb.theme = "theme-dark";
+    if (/^tw(feed|thread|one)$/.test(nb.type)) { nb.era = look; if (look === "tw2012") nb.theme = ""; }
+    else if (nb.type === "igfeed" || nb.type === "igone") { nb.era = look; if (look === "igc12") nb.theme = ""; }
+    else if (nb.type === "fbfeed" || nb.type === "fbone") { nb.fbLook = look; if (!fbDarkOk(nb)) nb.theme = ""; }
+    else if (isMail(nb)) { mailLookChange(nb, look); nb.look = look; var ml = mailLook(look); if (!ml || !ml.can.dark) nb.theme = ""; }
+    return nb;
   }
   ["feed", "chat", "mail"].forEach(function (k) {
     $("fb-ex-" + k).innerHTML = window.FB_EXAMPLES.map(function (e, i) { return exampleList(e) === k ? '<option value="' + i + '">' + esc(k === "mail" ? e.label.replace(/^Email: /, "") : e.label) + "</option>" : ""; }).join("");
