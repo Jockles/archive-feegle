@@ -1493,6 +1493,38 @@
     var v = dcVideoTag(m.dcVideoSrc, m.dcVideoTitle);
     return /^<video/.test(v) && !t(m.dcVideoTitle) ? v.replace(' title="Video"', "") : v;
   }
+  // a link card: the picture (or a video), the address, the title (a real link if there's one to go to) and a line about the page
+  function fbLinkCard(m) {
+    var L = ['<div class="link-card">'], u = picUrl(m.fbLImg), vt = m.fbLVid === "real" ? dcVideoTag(m.fbLVideo, m.fbLVTitle) : "", href = picUrl(m.fbLHref);
+    if (vt) L.push('  <p class="link-img video">' + vt + "</p>");
+    else if (u || t(m.fbLImgDesc)) L.push('  <p class="link-img' + (m.fbLVid === "still" ? " video" : "") + '">' + (u ? '<img src="' + esc(u) + '" alt="' + esc(t(m.fbLAlt)) + '">' : '<span class="img-desc">[' + esc(t(m.fbLImgDesc)) + "]</span>") + "</p>");
+    if (t(m.fbLUrl)) L.push('  <p class="link-url">' + esc(t(m.fbLUrl)) + "</p>");
+    L.push('  <p class="link-title">' + (href ? '<a href="' + esc(href) + '">' + esc(t(m.fbLTitle)) + "</a>" : esc(t(m.fbLTitle))) + "</p>");
+    if (t(m.fbLDesc)) L.push('  <p class="link-desc">' + esc(t(m.fbLDesc)) + "</p>");
+    return L.concat(["</div>"]);
+  }
+  function fbLinkBack(el, m) {
+    if (el.classList.length !== 1) no();
+    var ks = kids(el); m.fbLink = true; m.fbLVid = "";
+    if (is(ks[0], "p.link-img")) {
+      var li = ks.shift(), lc = li.className.split(/\s+/), x = kids(li);
+      if (lc.length > 2 || (lc.length === 2 && lc[1] !== "video") || x.length !== 1) no();
+      if (is(x[0], "iframe") || is(x[0], "video")) { if (lc.length !== 2) no(); dcVideoBack(li, m, "fbLVideo", "fbLVTitle"); m.fbLVid = "real"; }
+      else {
+        if (lc.length === 2) m.fbLVid = "still";
+        if (is(x[0], "img") && !x[0].className) { m.fbLImg = x[0].getAttribute("src") || ""; m.fbLAlt = x[0].getAttribute("alt") || ""; }
+        else if (is(x[0], "span.img-desc")) m.fbLImgDesc = x[0].textContent.replace(/^\[|\]$/g, "");
+        else no();
+      }
+    }
+    if (is(ks[0], "p.link-url")) { var lu = ks.shift(); if (lu.classList.length !== 1 || lu.children.length) no(); m.fbLUrl = lu.textContent; }
+    var tl = ks.shift(); if (!is(tl, "p.link-title") || tl.classList.length !== 1) no();
+    var tk = kids(tl);
+    if (tk.length === 1 && is(tk[0], "a") && tk[0].attributes.length === 1) { m.fbLHref = tk[0].getAttribute("href") || ""; m.fbLTitle = tk[0].textContent; if (tk[0].children.length) no(); }
+    else if (!tl.children.length) m.fbLTitle = tl.textContent; else no();
+    if (is(ks[0], "p.link-desc")) { var ld = ks.shift(); if (ld.classList.length !== 1 || ld.children.length) no(); m.fbLDesc = ld.textContent; }
+    if (ks.length) no();
+  }
   function fbPostHTML(b, m) {
     var c = char(m.from); if (!c) return [];
     var L = [], detail = [t(m.time), m.aud === undefined ? "🌐" : m.aud].filter(Boolean).join(" · ");
@@ -1534,6 +1566,7 @@
       });
       L.push("</p>");
     }
+    if (m.fbLink && !m.fbBg) L = L.concat(fbLinkCard(m));
     var counts = fbCounts(m); if (counts) L.push(counts);
     L.push('<div class="stats">', fbLike(m), fbStat("comments", "💬", "comment", "Comment", m.fbC));
     if (!m.noShare) L.push(fbStat("shares", "↪", "forward", "Share", m.fbS)); // some posts can't be shared
@@ -1612,6 +1645,17 @@
       if (!m.vidMode) h.push(pictureRows(P, bi, mi, m, m.fbCarousel ? 10 : 4, m.fbCarousel || m.photos.length > 1, m.fbCarousel));
       if (m.photos.length > 1 && !m.fbCarousel && !m.vidMode) h.push('<div class="fb-grid">' + (m.photos.length === 3 ? "<div>" + field(P + ".fbTall", "Tall photo on the left", { type: "check" }) + "</div>" : "") +
         "<div>" + field(P + ".fbMore", "More photos", { ph: "+3" }) + "</div></div>");
+    }
+    if (!m.fbBg) {
+      h.push(field(P + ".fbLink", "A link card", { type: "check", re: true }));
+      if (m.fbLink) {
+        h.push('<div class="fb-acct">' + field(P + ".fbLTitle", "Title", { ph: "Montreal sells out the Bell Centre for the home opener" }) + field(P + ".fbLUrl", "Address shown", { ph: "nhl.com" }) +
+          field(P + ".fbLDesc", "A line about the page", { ph: "Fans packed the stands on Saturday night." }) + field(P + ".fbLHref", "Real link (optional)", { type: "url", ph: "https://..." }) +
+          field(P + ".fbLVid", "Video", { type: "select", re: true, options: [["", "No video"], ["still", "A still with a play button"], ["real", "A video that really plays (its embed code or link)"]] }));
+        if (m.fbLVid === "real") h.push('<div class="fb-row">' + field(P + ".fbLVideo", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".fbLVTitle", "", { ph: "The video's title" }) + "</div>");
+        else h.push(field(P + ".fbLImg", "Picture", { type: "url", ph: "Picture link" }) + field(P + ".fbLAlt", "", { ph: "Describe the picture (alt text)" }) + field(P + ".fbLImgDesc", "", { ph: "Or, with no picture, describe it in words" }));
+        h.push("</div>");
+      }
     }
     h.push('<div class="fb-grid"><div>' + field(P + ".fbReacts", "Reaction emoji", { ph: "👍❤️😆" }) + "</div><div>" + field(P + ".fbN", "Reactions", { ph: "214" }) + "</div><div>" +
       field(P + ".fbC", "Comments", { ph: "38" }) + "</div><div>" + field(P + ".fbS", "Shares", { ph: "12" }) + "</div><div>" + field(P + ".liked", "Liked", { type: "check", re: true }) + "</div><div>" + field(P + ".noShare", "No Share button", { type: "check" }) + "</div></div>");
@@ -2275,6 +2319,17 @@
     "blocks.N.msgs.N.vDesc:fb": "What happens in the video, in words under it, for readers who can't play it. Leave it empty for none.",
     "blocks.N.msgs.N.dcVideoSrc:fb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
     "blocks.N.msgs.N.dcVideoTitle:fb": "What the video is, for readers using a screen reader.",
+    "blocks.N.msgs.N.fbLink:fb": "Adds a link card under the post's words: a picture, the site's address, the page's title and a line about it, like a shared link on Facebook.",
+    "blocks.N.msgs.N.fbLTitle:fb": "The page's title, in bold on the card.",
+    "blocks.N.msgs.N.fbLUrl:fb": "The site's address, in small capitals above the title, like nhl.com. Leave it empty for none.",
+    "blocks.N.msgs.N.fbLDesc:fb": "A short line about the page, in grey under the title. Leave it empty for none.",
+    "blocks.N.msgs.N.fbLHref:fb": "Where the card really goes when it's clicked. Leave it empty and the card is a fake link that goes nowhere.",
+    "blocks.N.msgs.N.fbLVid:fb": "'A still with a play button' puts a play button over the card's picture. 'A video that really plays' puts a real video in place of the picture: paste its embed code or link.",
+    "blocks.N.msgs.N.fbLVideo:fb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
+    "blocks.N.msgs.N.fbLVTitle:fb": "What the video is, for readers using a screen reader.",
+    "blocks.N.msgs.N.fbLImg:fb": "The card's picture. " + PIC,
+    "blocks.N.msgs.N.fbLAlt:fb": ALT,
+    "blocks.N.msgs.N.fbLImgDesc:fb": "No picture? Describe it here instead, and the words show in a grey box where the picture would be.",
     "blocks.N.msgs.N.fbCarousel:fb": "Puts the photos in a row of cards to scroll through sideways, like a Facebook carousel, in place of tiles. Up to ten, and each card can have a title under it.",
     "blocks.N.msgs.N.photos.N.title:fb": "A short title under the photo's card in the carousel. Leave it empty for no title.",
     "blocks.N.msgs.N.fbTall:fb": "With three photos, the first one goes tall down the left and the other two stack on the right. Without it, the first one goes wide across the top.",
@@ -5893,6 +5948,7 @@
       else if (is(ph, "span.img-desc")) m.photos.push({ url: "", alt: "", desc: ph.textContent.replace(/^\[|\]$/g, ""), land: false });
       else no();
     }
+    if (is(ks[0], "div.link-card")) fbLinkBack(ks.shift(), m);
     if (is(ks[0], "p.counts")) {
       inl(ks.shift()).forEach(function (n) {
         if (is(n, "span.reacts")) { if (kids(n).some(function (x) { return !is(x, "span") || x.attributes.length; })) no(); m.fbReacts = n.textContent; }
@@ -5981,7 +6037,7 @@
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
   // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
-  var SPLIT_SAFE = ["+p.call-bar", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "-fb:div.stats > details.stat.tog", "-fb:div.stats > details.stat.liked.tog", "-fb:div.mob.fb.post > p.photos.one.video", "-fb:div.mob.fb.post > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide > p.photos.one.video", "-fb:div.mob.fb.post.wide > p.photos.one.video.portrait", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video.portrait", "-fb:p.photos.two > span.photo", "-fb:p.photos.three > span.photo", "-fb:p.photos.three.tall > span.photo", "-fb:p.photos.four > span.photo", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.three.tall", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["+p.call-bar", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "-fb:div.stats > details.stat.tog", "-fb:div.stats > details.stat.liked.tog", "-fb:div.link-card > p.link-img", "-fb:div.link-card > p.link-img.video", "-fb:div.mob.fb.post > p.photos.one.video", "-fb:div.mob.fb.post > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide > p.photos.one.video", "-fb:div.mob.fb.post.wide > p.photos.one.video.portrait", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video.portrait", "-fb:p.photos.two > span.photo", "-fb:p.photos.three > span.photo", "-fb:p.photos.three.tall > span.photo", "-fb:p.photos.four > span.photo", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.three.tall", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
