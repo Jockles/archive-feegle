@@ -50,6 +50,8 @@ CHAPTERS = [
     ("discord-css", "Discord CSS"),
     ("facebook", "Facebook"),
     ("facebook-css", "Facebook CSS"),
+    ("facebook-classic", "Classic Facebook"),
+    ("facebook-classic-css", "Classic Facebook CSS"),
     ("icons", "Icons"),
     ("full-megaskin", "The Full Megaskin"),
 ]
@@ -74,6 +76,7 @@ CSS_FILES = {
     "MODULE: Outlook": "outlook.css",
     "MODULE: Discord": "discord.css",
     "MODULE: Facebook": "facebook.css",
+    "MODULE: Classic Facebook": "facebook-classic.css",
 }
 
 NAV = """<nav>
