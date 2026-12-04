@@ -52,6 +52,8 @@ CHAPTERS = [
     ("facebook-css", "Facebook CSS"),
     ("facebook-classic", "Classic Facebook"),
     ("facebook-classic-css", "Classic Facebook CSS"),
+    ("reddit", "Reddit"),
+    ("reddit-css", "Reddit CSS"),
     ("icons", "Icons"),
     ("full-megaskin", "The Full Megaskin"),
 ]
