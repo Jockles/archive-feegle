@@ -89,7 +89,7 @@
 <p>The top line is a flex row: the picture, then the subreddit and the name under it, which take the spare room, then the menu, pushed to the right with <code>margin-left: auto</code>. All the pictures are circles, with a letter in the middle.</p>
 
 <pre><code>/* the title, and a grey flair pill under it: &lt;p class="title"&gt;...&lt;/p&gt; &lt;p class="rd-flair"&gt;Discussion&lt;/p&gt; */
-#workskin .rd .title { margin: 0 0 0.45em 0; font-size: 1.2em; font-weight: bold; line-height: 1.25; }
+#workskin .rd .title { margin: 0 0 0.45em 0; font-size: 1.2em; font-weight: bold; line-height: 1.25; text-align: left; }
 #workskin .rd .rd-flair { display: table; margin: 0 0 0.6em 0; padding: 0.15em 0.6em; border-radius: 1em; background: #e5ebee; font-size: 0.78em; }
 #workskin .rd .text p { margin: 0 0 0.8em 0; }</code></pre>
 
@@ -328,6 +328,8 @@
    OP or a moderator: &lt;span class="rd-tag op"&gt;OP&lt;/span&gt; or &lt;span class="rd-tag mod"&gt;MOD&lt;/span&gt; after the name. */
 #workskin .rd .rd-comments { padding: 0 0.9em; border-top: 0.55em solid #f2f4f5; }
 #workskin .rd .rd-comment { margin: 0; padding: 0.8em 0 0 0; }
+/* a comment on its own: &lt;div class="mob rd"&gt; straight around the rd-comment */
+#workskin .mob.rd &gt; .rd-comment { padding: 0.8em 0.9em 0.6em 0.9em; }
 #workskin .rd .rd-comment .rd-comment { margin-left: 0.55em; padding-left: 0.9em; border-left: 2px solid #e5ebee; }
 #workskin .rd .rd-comment &gt; .top { display: flex; align-items: center; margin: 0 0 0.45em 0; font-size: 0.8em; }
 #workskin .rd .rd-comment &gt; .top .avatar { width: 28px; height: 28px; margin-right: 0.55em; font-size: 0.85em; }
