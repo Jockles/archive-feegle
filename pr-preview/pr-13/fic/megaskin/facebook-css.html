@@ -207,6 +207,28 @@
 
 <p>A video is a <code>photos</code> line with just one photo, so the photo is set back to the full width, at its own height. <code>portrait</code> makes it a tall box instead, <code>125%</code> as tall as it is wide, and cuts the picture to fit. A real video is the full width, with black behind it, and <code>aspect-ratio</code> makes it wide, or tall with <code>portrait</code>. The play button over a still comes from the core CSS, so every app draws it the same way.</p>
 
+<pre><code>/* a link with a picture, after the words: the picture, the address, the title, then a line about the page if you want one.
+   &lt;div class="link-card"&gt;
+     &lt;p class="link-img"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt;
+     &lt;p class="link-url"&gt;nhl.com&lt;/p&gt;
+     &lt;p class="link-title"&gt;The page's title&lt;/p&gt;
+     &lt;p class="link-desc"&gt;A line about the page&lt;/p&gt;
+   &lt;/div&gt;
+   It goes nowhere. To make it a real link, put the title in a link: &lt;p class="link-title"&gt;&lt;a href="https://..."&gt;The page's title&lt;/a&gt;&lt;/p&gt;
+   For a video link, add video to the link-img (see VIDEOS in the core). */
+#workskin .fb .link-card { display: block; margin: 0; background: #f0f2f5; }
+#workskin .fb .link-card &gt; br { display: none; }
+#workskin .fb .link-card p { margin: 0; padding: 0 12px; }
+#workskin .fb .link-card .link-img { padding: 0; line-height: 0; }
+#workskin .fb .link-card .link-img img { display: block; width: 100%; height: auto; }
+#workskin .fb .link-card .link-img .img-desc { display: block; padding: 3em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }
+#workskin .fb .link-card .link-url { padding-top: 0.65em; color: #65676b; font-size: 0.75em; text-transform: uppercase; }
+#workskin .fb .link-card .link-title { padding-top: 0.1em; padding-bottom: 0.65em; font-weight: bold; line-height: 1.3; }
+#workskin .fb .link-card .link-title a { color: inherit; font-weight: bold; text-decoration: none; }
+#workskin .fb .link-card .link-desc { margin-top: -0.5em; padding-bottom: 0.65em; color: #65676b; font-size: 0.85em; line-height: 1.3; }</code></pre>
+
+<p>The link card is a light grey strip the width of the post. The picture fills the top of it, the address is small, grey and in capitals, and the title is bold under it. A title that's a real link keeps the same colour as the words, so it looks the same as a fake one. The line about the page is grey and a bit smaller.</p>
+
 <details>
 <summary>How it works: square tiles</summary>
 
@@ -499,6 +521,14 @@
 #workskin .fb-feed.theme-dark .fb a:not(.tl) { color: #2d88ff; }
 #workskin .fb.theme-dark .photo .img-desc,
 #workskin .fb-feed.theme-dark .fb .photo .img-desc { background: #3a3b3c; color: #b0b3b8; }
+#workskin .fb.theme-dark .link-card,
+#workskin .fb-feed.theme-dark .fb .link-card { background: #3a3b3c; }
+#workskin .fb.theme-dark .link-card .link-url,
+#workskin .fb-feed.theme-dark .fb .link-card .link-url,
+#workskin .fb.theme-dark .link-card .link-desc,
+#workskin .fb-feed.theme-dark .fb .link-card .link-desc { color: #b0b3b8; }
+#workskin .fb.theme-dark .link-card .link-title a,
+#workskin .fb-feed.theme-dark .fb .link-card .link-title a { color: inherit; }
 #workskin .fb.theme-dark .fb-card,
 #workskin .fb-feed.theme-dark .fb .fb-card { border-color: #3e4042; }
 #workskin .fb.theme-dark .fb-card .photo,
