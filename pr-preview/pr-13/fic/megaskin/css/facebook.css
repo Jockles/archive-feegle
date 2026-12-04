@@ -76,6 +76,25 @@
 #workskin .fb .photos iframe { aspect-ratio: 16 / 9; }
 #workskin .fb .photos.portrait iframe,
 #workskin .fb .photos.portrait video { aspect-ratio: 4 / 5; }
+/* a link with a picture, after the words: the picture, the address, the title, then a line about the page if you want one.
+   <div class="link-card">
+     <p class="link-img"><img src="..." alt="..."></p>
+     <p class="link-url">nhl.com</p>
+     <p class="link-title">The page's title</p>
+     <p class="link-desc">A line about the page</p>
+   </div>
+   It goes nowhere. To make it a real link, put the title in a link: <p class="link-title"><a href="https://...">The page's title</a></p>
+   For a video link, add video to the link-img (see VIDEOS in the core). */
+#workskin .fb .link-card { display: block; margin: 0; background: #f0f2f5; }
+#workskin .fb .link-card > br { display: none; }
+#workskin .fb .link-card p { margin: 0; padding: 0 12px; }
+#workskin .fb .link-card .link-img { padding: 0; line-height: 0; }
+#workskin .fb .link-card .link-img img { display: block; width: 100%; height: auto; }
+#workskin .fb .link-card .link-img .img-desc { display: block; padding: 3em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }
+#workskin .fb .link-card .link-url { padding-top: 0.65em; color: #65676b; font-size: 0.75em; text-transform: uppercase; }
+#workskin .fb .link-card .link-title { padding-top: 0.1em; padding-bottom: 0.65em; font-weight: bold; line-height: 1.3; }
+#workskin .fb .link-card .link-title a { color: inherit; font-weight: bold; text-decoration: none; }
+#workskin .fb .link-card .link-desc { margin-top: -0.5em; padding-bottom: 0.65em; color: #65676b; font-size: 0.85em; line-height: 1.3; }
 /* a coloured background post: big words on a colour, in place of the photo. <p class="fb-bg purple-pink">the words</p>
    Colours: red, purple, blue, black, yellow, pink. Gradients: purple-pink, orange-red, blue-teal. */
 #workskin .fb .fb-bg { display: flex; align-items: center; justify-content: center; min-height: 12.5em; margin: 0; padding: 1em 0.9em; background-color: #7b3fe4; color: #ffffff; font-size: 1.55em; font-weight: bold; line-height: 1.25; text-align: center; }
@@ -229,6 +248,14 @@
 #workskin .fb-feed.theme-dark .fb a:not(.tl) { color: #2d88ff; }
 #workskin .fb.theme-dark .photo .img-desc,
 #workskin .fb-feed.theme-dark .fb .photo .img-desc { background: #3a3b3c; color: #b0b3b8; }
+#workskin .fb.theme-dark .link-card,
+#workskin .fb-feed.theme-dark .fb .link-card { background: #3a3b3c; }
+#workskin .fb.theme-dark .link-card .link-url,
+#workskin .fb-feed.theme-dark .fb .link-card .link-url,
+#workskin .fb.theme-dark .link-card .link-desc,
+#workskin .fb-feed.theme-dark .fb .link-card .link-desc { color: #b0b3b8; }
+#workskin .fb.theme-dark .link-card .link-title a,
+#workskin .fb-feed.theme-dark .fb .link-card .link-title a { color: inherit; }
 #workskin .fb.theme-dark .fb-card,
 #workskin .fb-feed.theme-dark .fb .fb-card { border-color: #3e4042; }
 #workskin .fb.theme-dark .fb-card .photo,
