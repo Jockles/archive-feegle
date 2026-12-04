@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 25: Facebook CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=42d40924" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=02a37239" id="creator-style">
 </head>
 <body>
 <header>
@@ -273,8 +273,8 @@
 </details>
 
 <pre><code>/* a reaction: &lt;span class="reacts"&gt;&amp;#10084;&amp;#65039;&lt;/span&gt; last inside the message, on its corner */
-#workskin .fbm .msg:has(&gt; .reacts) { position: relative; margin-bottom: 0.95em; }
-#workskin .fbm .msg &gt; .reacts { display: flex; align-items: center; justify-content: center; position: absolute; right: -0.3em; bottom: -0.85em; width: 1.7em; height: 1.7em; overflow: hidden; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); color: #050505; font-size: 0.8em; line-height: 1; white-space: nowrap; }
+#workskin .fbm .msg:has(&gt; .reacts) { position: relative; margin-bottom: 1.3em; }
+#workskin .fbm .msg &gt; .reacts { display: block; position: absolute; right: -0.3em; bottom: -1.15em; width: 1.7em; height: 1.7em; overflow: hidden; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); color: #050505; font-size: 0.8em; line-height: 1.7em; text-align: center; white-space: nowrap; }
 #workskin .fbm .msg.out &gt; .reacts { right: auto; left: -0.3em; }</code></pre>
 
 <p>A message with a reaction gets a bit more room under it, and the reaction sits just over its bottom corner in a small white circle with a shadow: the bottom right of a message you got, and the bottom left of one you sent.</p>
