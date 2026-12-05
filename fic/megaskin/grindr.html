@@ -23,9 +23,9 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=c31c06ea">
+  <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=b7a73e31" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=d9a33c52" id="creator-style">
 </head>
 <body>
 <header>
@@ -39,11 +39,13 @@
     <li><a href="../../videos/index.html">Videos</a></li>
     <li><a href="../../blog/index.html">Blog</a></li>
     <li><a href="../../links.html">Links</a></li>
-    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Tools</span>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Megaskin</span>
       <ul>
-        <li><a href="../../fic/megaskin/fic-builder.html">Megaskin Fic-Builder</a></li>
-        <li><a href="../../fic/megaskin/profile-maker.html">Megaskin Profile-Builder</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Megaskin Skin-Builder</a></li>
+        <li><a href="../../fic/megaskin/index.html">Megaskin (full tutorial)</a></li>
+        <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
+        <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
+        <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
       </ul>
     </li>
     <li><a href="../../about.html">About</a></li>
@@ -145,7 +147,7 @@
     <p class="time out">9:45PM</p>
   </div>
   <p class="footer">
-    <span class="msgbar">Say something...</span>
+    <span class="msgbar typed">by the bar. green shirt</span><span class="send">Send</span>
     <span class="btns"><span class="ic ic-camera">&#128247;</span><span class="ic ic-gr-album">&#128444;</span><span class="ic ic-gr-arrow">&#10148;</span></span>
   </p>
 </div>
@@ -196,7 +198,7 @@
     &lt;p class="time out"&gt;9:45PM&lt;/p&gt;
   &lt;/div&gt;
   &lt;p class="footer"&gt;
-    &lt;span class="msgbar"&gt;Say something...&lt;/span&gt;
+    &lt;span class="msgbar typed"&gt;by the bar. green shirt&lt;/span&gt;&lt;span class="send"&gt;Send&lt;/span&gt;
     &lt;span class="btns"&gt;&lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="ic ic-gr-album"&gt;&amp;#128444;&lt;/span&gt;&lt;span class="ic ic-gr-arrow"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
@@ -490,12 +492,21 @@
 <details>
 <summary>Options: a message being typed</summary>
 
-<p>Type the words in the <code>msgbar</code>, and add a <code>send</code> span after it for the yellow Send:</p>
+<p>Add <code>typed</code> to the <code>msgbar</code>, which turns the words white, type the words in place of "Say something...", and add a <code>send</code> span after it for the yellow Send:</p>
+
+<div class="mob gr">
+  <p class="footer">
+    <span class="msgbar typed">on my way</span><span class="send">Send</span>
+    <span class="btns"><span class="ic ic-camera">&#128247;</span><span class="ic ic-gr-album">&#128444;</span><span class="ic ic-gr-arrow">&#10148;</span></span>
+  </p>
+</div>
 
 <pre><code>&lt;p class="footer"&gt;
-  &lt;span class="msgbar"&gt;on my way&lt;/span&gt;&lt;span class="send"&gt;Send&lt;/span&gt;
+  &lt;span class="msgbar typed"&gt;on my way&lt;/span&gt;&lt;span class="send"&gt;Send&lt;/span&gt;
   &lt;span class="btns"&gt;&lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="ic ic-gr-album"&gt;&amp;#128444;&lt;/span&gt;&lt;span class="ic ic-gr-arrow"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
+
+<p>The chat at the top of the chapter has one.</p>
 
 </details>
 
@@ -550,6 +561,24 @@
   &lt;span class="ic ic-gr-flame"&gt;&amp;#128293;&lt;/span&gt;
   &lt;span class="ic ic-gr-chat"&gt;&amp;#128172;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: a message being typed</summary>
+
+<p>Add <code>typed</code> to the <code>msgbar</code>, which turns the words white, and type the words in place of "Say something...":</p>
+
+<div class="mob gr gr-profile">
+  <p class="footer">
+    <span class="gr-minus"><span class="ic ic-gr-minus">&#8722;</span></span>
+    <span class="msgbar typed">nice cap</span>
+    <span class="ic ic-gr-flame">&#128293;</span>
+    <span class="ic ic-gr-chat">&#128172;</span>
+  </p>
+</div>
+
+<pre><code>&lt;span class="msgbar typed"&gt;nice cap&lt;/span&gt;</code></pre>
+
+</details>
 
 <h3 id="s8-4">8.4 People Nearby</h3>
 

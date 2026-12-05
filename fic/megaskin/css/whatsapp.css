@@ -285,6 +285,9 @@
 
 /* a half-typed message: dark text that wraps onto more lines */
 #workskin .wa .msgbar .wa-placeholder.typed { white-space: normal; color: #111b21; }
+/* typed words: add typed to the msgbar, and the send button goes where the mic was: <span class="send ic ic-send">&#10148;</span> */
+#workskin .wa .msgbar.typed .wa-placeholder { white-space: normal; color: #111b21; }
+#workskin .wa .footer > .send { position: absolute; right: 0.6em; top: 50%; margin-top: -1.2em; width: 2.4em; height: 2.4em; line-height: 2.4em; border-radius: 50%; color: #ffffff; text-align: center; }
 
 /* a flashing cursor in the typed message stays in the line of words, not a cell of its own */
 #workskin .wa .msgbar .cursor { display: inline-block; width: 0.2em; padding: 0; }
@@ -543,6 +546,7 @@
 #workskin .wa.theme-dark .msgbar { background: #202c33; color: #8696a0; }
 
 #workskin .wa.theme-dark .msgbar .wa-placeholder.typed { color: #e9edef; }
+#workskin .wa.theme-dark .msgbar.typed .wa-placeholder { color: #e9edef; }
 
 #workskin .wa.theme-dark .link-card { background: rgba(0, 0, 0, 0.22); }
 
@@ -679,6 +683,7 @@
 
 /* the mic and send buttons are whole round buttons, so the picture fills them */
 #workskin .wa .mic.ic { display: block; width: 2.4em; height: 2.4em; vertical-align: baseline; background-color: transparent; background-size: 100%; }
+#workskin .wa .send.ic { display: block; width: 2.4em; height: 2.4em; vertical-align: baseline; background-color: transparent; background-size: 100%; }
 
 #workskin .wa .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-black.png); }
 #workskin .wa .ic.ic-paperclip { background-image: url(https://images.squidge.org/images/2026/11/15/paperclip-black.png); }
@@ -690,7 +695,7 @@
 #workskin .wa .ic.ic-wa-mic { background-image: url(https://images.squidge.org/images/2026/11/15/whatsapp-mic.png); }
 #workskin .wa .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-black.png); }
 #workskin .wa.theme-dark .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
-#workskin .wa .ic.ic-wa-send { background-image: url(https://images.squidge.org/images/2026/11/15/whatsapp-send.png); }
+#workskin .wa .ic.ic-send, #workskin .wa .ic.ic-wa-send { background-image: url(https://images.squidge.org/images/2026/11/15/whatsapp-send.png); }
 
 /* the call icons sit in their round box, a little smaller than it. They're grey (or red for a missed call) in every theme */
 #workskin .wa .ic.ic-wa-call-out { background-image: url(https://images.squidge.org/images/2026/11/20/wa-call-out-grey.png); }

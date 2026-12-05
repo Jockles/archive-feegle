@@ -51,7 +51,7 @@
       <p class="bottom"><span>30m</span><span>Like</span><span>Reply</span></p>
     </div>
   </div>
-  <p class="footer"><span class="msgbar">Write a comment&#8230;</span></p>
+  <p class="footer"><span class="msgbar typed">bringing churros<span class="send ic ic-send">&#10148;</span></span></p>
 </div>
 
 <details>
@@ -98,7 +98,7 @@
       &lt;p class="bottom"&gt;&lt;span&gt;30m&lt;/span&gt;&lt;span&gt;Like&lt;/span&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-  &lt;p class="footer"&gt;&lt;span class="msgbar"&gt;Write a comment&amp;#8230;&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="footer"&gt;&lt;span class="msgbar typed"&gt;bringing churros&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 </details>
@@ -438,8 +438,8 @@
     <span class="ic ic-camera">&#128247;</span>
     <span class="ic ic-image">&#128444;</span>
     <span class="ic ic-mic">&#127908;</span>
-    <span class="msgbar">Aa</span>
-    <span class="ic ic-fb-like">&#128077;</span>
+    <span class="msgbar typed">fine. churros<span class="cursor">|</span></span>
+    <span class="send ic ic-send">&#10148;</span>
   </p>
 </div>
 
@@ -484,8 +484,8 @@
     &lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;
     &lt;span class="ic ic-image"&gt;&amp;#128444;&lt;/span&gt;
     &lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;
-    &lt;span class="msgbar"&gt;Aa&lt;/span&gt;
-    &lt;span class="ic ic-fb-like"&gt;&amp;#128077;&lt;/span&gt;
+    &lt;span class="msgbar typed"&gt;fine. churros&lt;span class="cursor"&gt;|&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
@@ -1206,6 +1206,19 @@
 
 <p>The words in the <code>msgbar</code> are whatever you type. Leave the footer out for a post with no comment box.</p>
 
+<details>
+<summary>Options: a half-written comment</summary>
+
+<p>For a comment someone is halfway through writing, like the one under Rose's post, add <code>typed</code> to the <code>msgbar</code>, write the words in place of "Write a comment…", and put a <code>send</code> span last inside the <code>msgbar</code>. It sits at the end of the box as the blue send button:</p>
+
+<div class="mob fb post">
+  <p class="footer"><span class="msgbar typed">bringing churros<span class="send ic ic-send">&#10148;</span></span></p>
+</div>
+
+<pre><code>&lt;p class="footer"&gt;&lt;span class="msgbar typed"&gt;bringing churros&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+</details>
+
 <h3>Messenger</h3>
 
 <h4>The Chat</h4>
@@ -1261,8 +1274,8 @@
     <span class="ic ic-camera">&#128247;</span>
     <span class="ic ic-image">&#128444;</span>
     <span class="ic ic-mic">&#127908;</span>
-    <span class="msgbar">Aa</span>
-    <span class="ic ic-fb-like">&#128077;</span>
+    <span class="msgbar typed">fine. churros<span class="cursor">|</span></span>
+    <span class="send ic ic-send">&#10148;</span>
   </p>
 </div>
 
@@ -1449,4 +1462,29 @@
   &lt;span class="ic ic-fb-like"&gt;&amp;#128077;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>Change "Aa" to show a message someone is halfway through typing, and leave the footer out for a chat with no message bar.</p>
+<p>Leave the footer out for a chat with no message bar.</p>
+
+<details>
+<summary>Options: a half-written message</summary>
+
+<p>For a message someone is halfway through typing, like Ilya's at the top of the chapter, add <code>typed</code> to the <code>msgbar</code>, write the words in place of "Aa", and add the flashing cursor from the core if you like. Once there are words, Messenger swaps the thumbs up for the blue send button, so put a <code>send</code> span in the thumbs up's place:</p>
+
+<div class="mob fbm">
+  <p class="footer">
+    <span class="ic ic-camera">&#128247;</span>
+    <span class="ic ic-image">&#128444;</span>
+    <span class="ic ic-mic">&#127908;</span>
+    <span class="msgbar typed">fine. churros<span class="cursor">|</span></span>
+    <span class="send ic ic-send">&#10148;</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;
+  &lt;span class="ic ic-image"&gt;&amp;#128444;&lt;/span&gt;
+  &lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;
+  &lt;span class="msgbar typed"&gt;fine. churros&lt;span class="cursor"&gt;|&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+</details>

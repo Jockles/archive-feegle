@@ -23,9 +23,9 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=c31c06ea">
+  <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=b7a73e31" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=d9a33c52" id="creator-style">
 </head>
 <body>
 <header>
@@ -39,11 +39,13 @@
     <li><a href="../../videos/index.html">Videos</a></li>
     <li><a href="../../blog/index.html">Blog</a></li>
     <li><a href="../../links.html">Links</a></li>
-    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Tools</span>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Megaskin</span>
       <ul>
-        <li><a href="../../fic/megaskin/fic-builder.html">Megaskin Fic-Builder</a></li>
-        <li><a href="../../fic/megaskin/profile-maker.html">Megaskin Profile-Builder</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Megaskin Skin-Builder</a></li>
+        <li><a href="../../fic/megaskin/index.html">Megaskin (full tutorial)</a></li>
+        <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
+        <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
+        <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
       </ul>
     </li>
     <li><a href="../../about.html">About</a></li>
@@ -342,9 +344,12 @@
 <details>
 <summary>How it works: a half-typed message</summary>
 
-<p>For a half-typed message, <code>typed</code> undoes the <code>nowrap</code> so long messages wrap, and makes the words dark (light in dark mode):</p>
+<p>For a half-typed message, <code>typed</code> on the <code>msgbar</code> undoes the <code>nowrap</code> so long messages wrap, and makes the words dark (light in dark mode). The send button sits where the mic was. The first rule keeps older fics with <code>typed</code> on the <code>wa-placeholder</code> working:</p>
 
 <pre><code>#workskin .wa .msgbar .wa-placeholder.typed { white-space: normal; color: #111b21; }
+/* typed words: add typed to the msgbar, and the send button goes where the mic was: &lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt; */
+#workskin .wa .msgbar.typed .wa-placeholder { white-space: normal; color: #111b21; }
+#workskin .wa .footer &gt; .send { position: absolute; right: 0.6em; top: 50%; margin-top: -1.2em; width: 2.4em; height: 2.4em; line-height: 2.4em; border-radius: 50%; color: #ffffff; text-align: center; }
 
 #workskin .wa .msgbar .cursor { display: inline-block; width: 0.2em; padding: 0; }</code></pre>
 

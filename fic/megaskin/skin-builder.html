@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=c31c06ea">
+  <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
   <link rel="stylesheet" href="tutorial.css?v=17">
   <style>
@@ -53,11 +53,13 @@
     <li><a href="../../videos/index.html">Videos</a></li>
     <li><a href="../../blog/index.html">Blog</a></li>
     <li><a href="../../links.html">Links</a></li>
-    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Tools</span>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Megaskin</span>
       <ul>
-        <li><a href="../../fic/megaskin/fic-builder.html">Megaskin Fic-Builder</a></li>
-        <li><a href="../../fic/megaskin/profile-maker.html">Megaskin Profile-Builder</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Megaskin Skin-Builder</a></li>
+        <li><a href="../../fic/megaskin/index.html">Megaskin (full tutorial)</a></li>
+        <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
+        <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
+        <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
       </ul>
     </li>
     <li><a href="../../about.html">About</a></li>
@@ -88,7 +90,7 @@
       </fieldset>
 
       <fieldset id="profiles-box">
-        <legend>Your profiles <span class="tut-help" tabindex="0"><span>Paste the CSS for your characters here: the profiles from the Profile Builder, or the CSS file the Fic Builder saves. Leave it empty for a skin with no profiles.</span></span></legend>
+        <legend>Your profiles <span class="tut-help" tabindex="0"><span>Paste the CSS for your characters here: the profiles from the Profile Builder, or the CSS file the Fic Builder saves. If you paste a whole skin, only its profiles are kept. Leave it empty for a skin with no profiles.</span></span></legend>
         <textarea id="profiles" aria-label="Your profiles" placeholder="/* PROFILE: Stan */&#10;#workskin .pfp.pfp-stan { ... }"></textarea>
         <p><label>Or open a CSS file: <input type="file" id="open-css" accept=".css,text/css,text/plain"></label></p>
         <p class="hint" id="found" role="status"></p>
@@ -126,6 +128,7 @@ Tutorial([
   var $ = function (id) { return document.getElementById(id); };
   var SKIN = "";
   var PARTS = []; // { name, label, css } for each app, in skin order
+  var WHOLE = ""; // the note shown after a whole skin was pasted into the profiles box
 
   // the same lines tools/build-megaskin.py uses
   var START = "/* ---------- EXAMPLE PROFILES (start) ---------- */";
@@ -168,11 +171,31 @@ Tutorial([
     return names;
   }
 
+  // a whole skin pasted into the profiles box: keep only its profile rules (the ones with pfp-, pov- or acc- names)
+  function onlyProfiles(css) {
+    var out = [], last = "", re = /\.(?:pfp|pov|acc)-[a-z]/, who = /\.pfp-([a-z0-9-]+)|\.pov-([a-z0-9-]+)/;
+    noComments(css).split("}").forEach(function (r) {
+      var i = r.indexOf("{"); if (i < 0) return;
+      var sel = r.slice(0, i).trim();
+      if (!re.test(sel)) return;
+      var m = sel.match(who), name = m ? m[1] || m[2] : last;
+      if (name !== last) { out.push((out.length ? "\n" : "") + "/* PROFILE: " + name + " */"); last = name; }
+      var body = r.slice(i + 1);
+      out.push(/\n/.test(body.trim()) ? sel + " {" + body.replace(/\s+$/, "") + "\n}" : sel + " { " + body.trim() + " }");
+    });
+    return out.join("\n");
+  }
+
   function build() {
     if (!SKIN) return;
     var picked = PARTS.filter(function (p) { return $("app-" + p.id).checked; });
+    if (/>>>>>>>>>> (CORE|MODULE:)/.test($("profiles").value)) {
+      $("profiles").value = onlyProfiles($("profiles").value);
+      WHOLE = "That was a whole skin, so only its profiles were kept. Everything else is already in the skin below. ";
+    }
     var mine = $("profiles").value.trim();
     var names = checkProfiles(mine);
+    if (WHOLE) $("found").textContent = WHOLE + $("found").textContent;
 
     var core = block("CORE");
     var i = core.indexOf(START), j = core.indexOf(END);
@@ -192,7 +215,7 @@ Tutorial([
     $("skin").value = out;
     $("notes-hint").hidden = bare;
     var n = function (x) { return x.toLocaleString("en-GB"); };
-    $("size").textContent = n(out.length) + " characters in the box. Saved on AO3, it comes to about " + n(ao3Size(out)) + " of the " + n(AO3_MAX) + " characters a work skin can hold.";
+    $("size").textContent = n(out.length) + " characters in the box. Saved on AO3, it comes to about " + n(ao3Size(out)) + " of the " + n(AO3_MAX) + " characters a work skin can hold (AO3 counts each line break as two).";
   }
 
   // take out every note between /* and */, and the empty lines they leave
@@ -201,15 +224,17 @@ Tutorial([
       .filter(function (l) { return l; }).join("\n").replace(/\}\n/g, "}\n\n").trim() + "\n";
   }
 
-  // AO3 saves a skin with no notes, one rule after another: the selectors, then each line inside on its own line with two spaces in front
-  var AO3_MAX = 510000;
+  // AO3 saves a skin with no notes, one rule after another: the selectors, then each line inside on its own line with two spaces in front.
+  // Its counter counts every line break as two characters.
+  var AO3_MAX = 500000;
   function ao3Size(css) {
     var total = 0, re = /([^{}]+)\{([^{}]*)\}/g, m;
     css = css.replace(/\/\*[\s\S]*?\*\//g, "");
     while ((m = re.exec(css))) {
       var sel = m[1].split(",").map(function (x) { return x.trim().replace(/\s+/g, " "); }).join(", ");
       var lines = m[2].split(";").map(function (x) { return x.trim().replace(/\s+/g, " ").replace(/\s*:\s*/, ": "); }).filter(function (x) { return x; });
-      total += (sel + " {\n" + lines.map(function (x) { return "  " + x + ";\n"; }).join("") + "}\n\n").length;
+      var rule = sel + " {\n" + lines.map(function (x) { return "  " + x + ";\n"; }).join("") + "}\n\n";
+      total += rule.length + rule.split("\n").length - 1;
     }
     return total;
   }
@@ -254,7 +279,7 @@ Tutorial([
   $("copy").onclick = copy;
   $("save").onclick = save;
   $("bare").addEventListener("change", build);
-  $("profiles").addEventListener("input", build);
+  $("profiles").addEventListener("input", function () { WHOLE = ""; build(); });
   $("open-css").addEventListener("change", function () {
     var f = this.files[0], input = this;
     if (!f) return;

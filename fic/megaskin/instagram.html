@@ -23,9 +23,9 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=c31c06ea">
+  <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=b7a73e31" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=d9a33c52" id="creator-style">
 </head>
 <body>
 <header>
@@ -39,11 +39,13 @@
     <li><a href="../../videos/index.html">Videos</a></li>
     <li><a href="../../blog/index.html">Blog</a></li>
     <li><a href="../../links.html">Links</a></li>
-    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Tools</span>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Megaskin</span>
       <ul>
-        <li><a href="../../fic/megaskin/fic-builder.html">Megaskin Fic-Builder</a></li>
-        <li><a href="../../fic/megaskin/profile-maker.html">Megaskin Profile-Builder</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Megaskin Skin-Builder</a></li>
+        <li><a href="../../fic/megaskin/index.html">Megaskin (full tutorial)</a></li>
+        <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
+        <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
+        <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
       </ul>
     </li>
     <li><a href="../../about.html">About</a></li>
@@ -2138,7 +2140,7 @@
   </div>
   <p class="footer">
     <span class="igdm-cam ic ic-camera">&#128247;</span><span class="hide"> </span>
-    <span class="msgbar typed">wait who said there was garlic bread<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span>
+    <span class="msgbar typed">wait who said there was garlic bread<span class="hide"> </span><span class="send ic ic-send">&#10148;</span></span>
   </p>
 </div>
 
@@ -2212,7 +2214,7 @@
   &lt;/div&gt;
   &lt;p class="footer"&gt;
     &lt;span class="igdm-cam ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;span class="msgbar typed"&gt;wait who said there was garlic bread&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="msgbar typed"&gt;wait who said there was garlic bread&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
@@ -2602,7 +2604,7 @@
   </div>
   <p class="footer">
     <span class="igdm-cam ic ic-camera">&#128247;</span><span class="hide"> </span>
-    <span class="msgbar typed">wait who said there was garlic bread<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span>
+    <span class="msgbar typed">wait who said there was garlic bread<span class="hide"> </span><span class="send ic ic-send">&#10148;</span></span>
   </p>
 </div>
 
@@ -2677,7 +2679,7 @@
   &lt;/div&gt;
   &lt;p class="footer"&gt;
     &lt;span class="igdm-cam ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;span class="msgbar typed"&gt;wait who said there was garlic bread&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="msgbar typed"&gt;wait who said there was garlic bread&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
@@ -2722,16 +2724,16 @@
   &lt;span class="igdm-cam ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>To show a message someone's halfway through typing, add <code>typed</code> to the <code>msgbar</code> and swap "Message..." for the words, like the group chat at the top of this section:</p>
+<p>To show a message someone's halfway through typing, add <code>typed</code> to the <code>msgbar</code> and swap "Message..." for the words, like the group chat at the top of this section. Once there are words, the mic turns into the round blue send button, so swap the mic span for <code>&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;</code>:</p>
 
 <div class="mob igdm">
   <p class="footer">
     <span class="igdm-cam ic ic-camera">&#128247;</span><span class="hide"> </span>
-    <span class="msgbar typed">wait who said there was garlic bread<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span>
+    <span class="msgbar typed">wait who said there was garlic bread<span class="hide"> </span><span class="send ic ic-send">&#10148;</span></span>
   </p>
 </div>
 
-<pre><code>&lt;span class="msgbar typed"&gt;wait who said there was garlic bread&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;</code></pre>
+<pre><code>&lt;span class="msgbar typed"&gt;wait who said there was garlic bread&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;</code></pre>
 
 <h4 id="s14-6-6">14.6.6 Simple Messages</h4>
 
@@ -2814,7 +2816,7 @@
   &lt;p class="caption"&gt;&lt;b&gt;fakehockeynews&lt;/b&gt; Team dinner before the gala: the captain cooked, and nobody has stopped talking about the lasagne since&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>A post with more than one photo works too: put a carousel in place of the <code>photo</code> line, written exactly like the one in <a href="#s12-4-3">A Carousel of Photos</a>. The arrows move through the photos the same way:</p>
+<p>A post with more than one photo works too: put a carousel in place of the <code>photo</code> line, written exactly like the one in <a href="instagram.html#s14-4-4">A Carousel of Photos</a>. The arrows move through the photos the same way:</p>
 
 <div class="mob igdm">
   <div class="mob-body">
@@ -3195,7 +3197,7 @@
 
 <h4 id="s14-6-14">14.6.14 Group Chats</h4>
 
-<p>For a group, put the group's name in the header, with two pictures in an <code>avatars</code> span (see <a href="#s12-6-4">Instagram DM Window</a>). In the chat, Instagram puts each person's name above their first message and their picture beside their last one. To do that, wrap each run of messages from one person in a <code>row</code>: the picture first, then a <code>who</code> line with their name, then their messages. For a character with a profile, the picture and the name both come from it: a <code>pfp</code> span in the picture, and a handle span in the <code>who</code> line with the name typed inside it in a <code>hide</code> span. The picture always sits at the bottom of the run, however many messages there are:</p>
+<p>For a group, put the group's name in the header, with two pictures in an <code>avatars</code> span (see <a href="instagram.html#s14-6-4">Instagram DM Window</a>). In the chat, Instagram puts each person's name above their first message and their picture beside their last one. To do that, wrap each run of messages from one person in a <code>row</code>: the picture first, then a <code>who</code> line with their name, then their messages. For a character with a profile, the picture and the name both come from it: a <code>pfp</code> span in the picture, and a handle span in the <code>who</code> line with the name typed inside it in a <code>hide</code> span. The picture always sits at the bottom of the run, however many messages there are:</p>
 
 <div class="mob igdm">
   <div class="mob-body">
@@ -3367,14 +3369,14 @@
 <div class="mob igdm">
   <p class="footer">
     <span class="igdm-cam ic ic-camera">&#128247;</span><span class="hide"> </span>
-    <span class="msgbar typed">wait who said there was garlic bread<span class="hide"> </span><span class="ic ic-mic">&#127908;</span></span>
+    <span class="msgbar typed">wait who said there was garlic bread<span class="hide"> </span><span class="send ic ic-send">&#10148;</span></span>
   </p>
 </div>
 
 <pre><code>&lt;div class="mob igdm"&gt;
   &lt;p class="footer"&gt;
     &lt;span class="igdm-cam ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;span class="msgbar typed"&gt;wait who said there was garlic bread&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="msgbar typed"&gt;wait who said there was garlic bread&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 

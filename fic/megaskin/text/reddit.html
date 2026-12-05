@@ -91,7 +91,7 @@
     </div>
   </div>
   <p class="rd-jump"><span class="ic ic-dropdown">&#8964;</span></p>
-  <p class="footer"><span class="rd-join"><span class="ic ic-add">+</span>Join the conversation</span></p>
+  <p class="footer"><span class="rd-join typed"><span class="rd-on">Commenting on <b>Hollander and Rozanov were seen getting coffee together and I need answers</b></span>rule 4 is my favourite rule<span class="send ic ic-send">&#10148;</span></span></p>
 </div>
 
 <details>
@@ -178,7 +178,7 @@
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;p class="rd-jump"&gt;&lt;span class="ic ic-dropdown"&gt;&amp;#8964;&lt;/span&gt;&lt;/p&gt;
-  &lt;p class="footer"&gt;&lt;span class="rd-join"&gt;&lt;span class="ic ic-add"&gt;+&lt;/span&gt;Join the conversation&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="footer"&gt;&lt;span class="rd-join typed"&gt;&lt;span class="rd-on"&gt;Commenting on &lt;b&gt;Hollander and Rozanov were seen getting coffee together and I need answers&lt;/b&gt;&lt;/span&gt;rule 4 is my favourite rule&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 </details>
@@ -462,6 +462,19 @@
 &lt;p class="footer"&gt;&lt;span class="rd-join"&gt;&lt;span class="ic ic-add"&gt;+&lt;/span&gt;Join the conversation&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <p>Leave out the <code>rd-jump</code> line if you don't want the button.</p>
+
+<details>
+<summary>Options: a half-written comment</summary>
+
+<p>For a comment someone is halfway through writing, like Ilya's at the top of the chapter, add <code>typed</code> to the <code>rd-join</code>, write the words in place of "+ Join the conversation", and put a <code>send</code> span last inside it. The bar opens into a box, with the send button in its bottom corner. The <code>rd-on</code> line at the start is optional: it says which post you're replying to, with the title in <code>&lt;b&gt;</code>:</p>
+
+<div class="mob rd">
+  <p class="footer"><span class="rd-join typed"><span class="rd-on">Commenting on <b>Hollander and Rozanov were seen getting coffee together and I need answers</b></span>rule 4 is my favourite rule<span class="send ic ic-send">&#10148;</span></span></p>
+</div>
+
+<pre><code>&lt;p class="footer"&gt;&lt;span class="rd-join typed"&gt;&lt;span class="rd-on"&gt;Commenting on &lt;b&gt;Hollander and Rozanov were seen getting coffee together and I need answers&lt;/b&gt;&lt;/span&gt;rule 4 is my favourite rule&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+</details>
 
 <h3>The Parts of a Post</h3>
 

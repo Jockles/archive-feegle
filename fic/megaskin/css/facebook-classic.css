@@ -132,6 +132,9 @@
 #workskin .fb .more { margin: 0.5em 0 0 40px; color: #65676b; font-weight: bold; font-size: 0.82em; }
 #workskin .fb .footer { margin: 0; padding: 0.5em 0.8em; border-top: 1px solid #ced0d4; color: #65676b; }
 #workskin .fb .footer .msgbar { display: block; padding: 0.45em 0.9em; border-radius: 2em; background: #f0f2f5; color: #65676b; }
+/* a typed comment, with a send button at the end of the bar: <span class="send ic ic-send">&#10148;</span> inside the msgbar */
+#workskin .fb .footer .msgbar.typed { color: #050505; }
+#workskin .fb .footer .msgbar .send.ic { float: right; width: 1.2em; height: 1.2em; margin-left: 0.5em; background-image: url(https://images.squidge.org/images/2026/12/04/fbm-send-blue.png); }
 #workskin .mob.fb-feed { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }
 #workskin .fb-feed .app-screen { max-height: 600px; overflow-y: auto; overflow-x: hidden; background: #c9ccd1; }
 #workskin .fb-feed.no-scroll .app-screen { max-height: none; overflow-y: visible; }
@@ -235,6 +238,7 @@
 #workskin .fbc13 .comment .bottom { color: #9197a3; font-weight: normal; }
 #workskin .fbc13 .footer { border-top-color: #e9eaed; }
 #workskin .fbc13 .footer .msgbar { border-radius: 0; background: none; color: #9197a3; }
+#workskin .fbc13 .footer .msgbar.typed { color: #141823; }
 #workskin .fbc13 .nav { background: #f9fafb; }
 #workskin .fbc13 .nav > span { color: #9197a3; }
 #workskin .fbc13 .nav .on { color: #4e86e4; }

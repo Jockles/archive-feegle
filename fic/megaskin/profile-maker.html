@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Megaskin Profile-Builder">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=c31c06ea">
+  <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
   <link rel="stylesheet" href="megaskin.css?v=1d6b78fe">
   <link rel="stylesheet" href="tutorial.css?v=17">
@@ -64,11 +64,13 @@
     <li><a href="../../videos/index.html">Videos</a></li>
     <li><a href="../../blog/index.html">Blog</a></li>
     <li><a href="../../links.html">Links</a></li>
-    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Tools</span>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Megaskin</span>
       <ul>
-        <li><a href="../../fic/megaskin/fic-builder.html">Megaskin Fic-Builder</a></li>
-        <li><a href="../../fic/megaskin/profile-maker.html">Megaskin Profile-Builder</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Megaskin Skin-Builder</a></li>
+        <li><a href="../../fic/megaskin/index.html">Megaskin (full tutorial)</a></li>
+        <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
+        <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
+        <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
       </ul>
     </li>
     <li><a href="../../about.html">About</a></li>
@@ -81,7 +83,7 @@
     <div>
     <p>Fill in the boxes and the chats on the right update as you type, using the default megaskin. When you're happy, copy the CSS at the bottom and paste it into the PROFILES section of your work skin, next to the other profiles. Nothing you type leaves your browser.</p>
     <p>Building chats too? The <a href="fic-builder.html">Fic Builder</a> has this built in.</p>
-    <p>To edit a profile you've already made, paste its CSS into the Your CSS box at the bottom (one profile at a time). The boxes fill in from it, and you can carry on from there.</p>
+    <p>To edit a profile you've already made, paste its CSS into the Your CSS box at the bottom. The boxes fill in from it, and you can carry on from there. You can paste your whole work skin too: pick which profile to load, and switch between them as you like. Your skin isn't changed.</p>
     <p>Only the first box is essential. Leave anything you don't need empty and it won't go in the CSS. Pictures need a direct link to the image file, usually ending in .jpg or .png, from somewhere like squidge.org or Tumblr.</p>
     </div>
     <aside class="tut-box">
@@ -163,11 +165,13 @@
       </p>
       <div class="pm-preview"><div id="workskin"></div></div>
 
-      <h3>Your CSS <span class="tut-help" tabindex="0"><span>This is the code for your profile. It's made for you as you fill in the boxes, so you don't need to type anything here. To edit a profile you made before, paste its CSS in here and the boxes fill in from it.</span></span></h3>
+      <h3>Your CSS <span class="tut-help" tabindex="0"><span>This is the code for your profile. It's made for you as you fill in the boxes, so you don't need to type anything here. To edit a profile you made before, paste its CSS (or your whole work skin) in here and the boxes fill in from it.</span></span></h3>
       <p><button type="button" id="copy">Copy the CSS</button> <span id="copied"></span></p>
-      <p class="hint">Or paste a profile here to edit it.</p>
+      <p class="hint">Or paste a profile, or your whole work skin, here to edit it.</p>
       <textarea id="css" aria-label="Your CSS"></textarea>
       <p class="hint" id="pasted" role="status"></p>
+      <p id="pick" style="display:none"><label for="pick-sel">Found <span id="pick-n"></span> profiles in what you pasted:</label> <select id="pick-sel"></select> <button type="button" id="pick-load">Load</button></p>
+      <details id="dropped" class="hint" style="display:none"><summary id="dropped-sum"></summary><pre id="dropped-list" style="white-space: pre-wrap; overflow-wrap: anywhere;"></pre></details>
     </div>
   </div>
 </main>
@@ -175,7 +179,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=7"></script>
+<script src="profile-css.js?v=9"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -268,7 +272,7 @@ Tutorial([
     });
     return MegaskinProfile.css({
       name: $("name").value, slug: $("slug").value, pic: $("pic").value,
-      piccol: $("piccol").value, namecol: $("namecol").value,
+      piccol: noPiccol ? "" : $("piccol").value, namecol: $("namecol").value,
       handle: $("handle").value, email: $("email").value, apps: apps,
       dccol: $("dccolon").checked ? $("dccol").value : "", dctag: $("dctag").value, dctagemoji: $("dctagemoji").value, dctagpic: $("dctagpic").value, tbsq: $("tbsq").checked,
       saved: Array.prototype.map.call($("saved").children, function (tr) {
@@ -398,11 +402,52 @@ Tutorial([
     preview(r);
   }
 
-  // paste a profile into the CSS box to edit it: the boxes are filled in from it
+  // paste a profile (or a whole skin) into the CSS box to edit it: the boxes are filled in from it
+  var pastedAll = "", found = [];
+  var noPiccol = false; // a loaded profile with no circle colour keeps none, until a colour is picked
+  $("piccol").addEventListener("input", function () { noPiccol = false; });
+
+  // the parts of a loaded profile the maker can't make: every selector + setting in the pasted rules that the new CSS doesn't have
+  function dropped(text, slug, out) {
+    var me = new RegExp("\\.(pfp|mob\\.wa\\.pov)-" + slug + "(?![a-z0-9-])");
+    function rules(css) {
+      return css.replace(/\/\*[\s\S]*?\*\//g, "").split("}").map(function (r) {
+        var i = r.indexOf("{");
+        return i < 0 ? null : { sel: r.slice(0, i).trim(), body: r.slice(i + 1) };
+      }).filter(function (r) { return r && r.sel; });
+    }
+    function decls(body) { return body.split(";").map(function (x) { return x.trim().replace(/\s*:\s*/, ": ").replace(/\s+/g, " ").toLowerCase(); }).filter(function (x) { return x; }); }
+    function parts(sel) { return sel.split(",").map(function (x) { return x.trim().replace(/\s+/g, " "); }); }
+    var have = {};
+    rules(out).forEach(function (r) { parts(r.sel).forEach(function (s) { decls(r.body).forEach(function (d) { have[s + "|" + d] = true; }); }); });
+    return rules(text).filter(function (r) {
+      return me.test(r.sel) && parts(r.sel).some(function (s) { return decls(r.body).some(function (d) { return !have[s + "|" + d]; }); });
+    }).map(function (r) { return r.sel.replace(/\s+/g, " ") + " {" + r.body.replace(/\s+/g, " ").replace(/\s*$/, " ") + "}"; });
+  }
   function fill(text) {
-    var m = text.replace(/\/\*[\s\S]*?\*\//g, "").match(/\.pfp-([a-z][a-z0-9-]*)/);
-    if (!m) { $("pasted").textContent = "That doesn't look like a profile, so nothing was changed."; return; }
+    var re = /\.(?:pfp|mob\.wa\.pov)-([a-z][a-z0-9-]*)/g, m;
+    found = [];
+    var bare = text.replace(/\/\*[\s\S]*?\*\//g, "");
+    while ((m = re.exec(bare))) if (found.indexOf(m[1]) < 0) found.push(m[1]);
+    $("pick").style.display = "none";
+    if (!found.length) { $("pasted").textContent = "That doesn't look like a profile, so nothing was changed."; return; }
+    pastedAll = text;
+    if (found.length > 1) {
+      $("pick-n").textContent = found.length;
+      $("pick-sel").innerHTML = "";
+      found.forEach(function (n) {
+        var o = document.createElement("option");
+        o.value = n; o.textContent = MegaskinProfile.parse(text, n).name || n;
+        $("pick-sel").appendChild(o);
+      });
+      $("pick").style.display = "";
+    }
+    load(found[0]);
+  }
+  function load(slug) {
+    var text = pastedAll, m = [null, slug];
     var d = MegaskinProfile.parse(text, m[1]);
+    noPiccol = !d.piccolSet;
     function set(id, v) { $(id).value = v || ""; }
     set("name", d.name || m[1]); set("slug", m[1]); slugTouched = true;
     set("pic", d.pic); $("piccol").value = /^#[0-9a-f]{6}$/i.test(d.piccol) ? d.piccol : "#888888";
@@ -427,8 +472,15 @@ Tutorial([
     });
     $("wallcolon").checked = !!d.wallcol; if (/^#[0-9a-f]{6}$/i.test(d.wallcol)) $("wallcol").value = d.wallcol;
     set("wallpic", d.wallpic);
-    $("pasted").textContent = "Loaded " + (d.name || m[1]) + "'s profile into the boxes.";
+    $("pasted").textContent = found.length > 1
+      ? "Loaded " + (d.name || m[1]) + " (" + (found.indexOf(slug) + 1) + " of " + found.length + "). Your skin isn't changed; copy this profile's CSS when you're done. Only the Profile Maker's own rules are read."
+      : "Loaded " + (d.name || m[1]) + "'s profile into the boxes.";
+    $("pick-sel").value = slug;
     update();
+    var lost = dropped(text, slug, $("css").value);
+    $("dropped").style.display = lost.length ? "" : "none";
+    $("dropped-sum").textContent = "Heads up: " + lost.length + (lost.length === 1 ? " part" : " parts") + " of this profile can't be made here (like extra pictures, gradients, ticks or locks), so " + (lost.length === 1 ? "it's" : "they're") + " left out of the CSS below. Keep your old copy if you need them. Show them";
+    $("dropped-list").textContent = lost.join("\n");
   }
   // a paste replaces the whole box, so it doesn't matter what was selected
   $("css").addEventListener("paste", function (e) {
@@ -438,6 +490,7 @@ Tutorial([
     fill(text);
   });
   $("css").addEventListener("change", function () { fill(this.value); });
+  $("pick-load").onclick = function () { load($("pick-sel").value); };
 
   $("slug").addEventListener("input", function () { slugTouched = true; });
   // the classic skins tick is remembered on this browser

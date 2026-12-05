@@ -23,9 +23,9 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=c31c06ea">
+  <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=b7a73e31" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=d9a33c52" id="creator-style">
 </head>
 <body>
 <header>
@@ -39,11 +39,13 @@
     <li><a href="../../videos/index.html">Videos</a></li>
     <li><a href="../../blog/index.html">Blog</a></li>
     <li><a href="../../links.html">Links</a></li>
-    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Tools</span>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Megaskin</span>
       <ul>
-        <li><a href="../../fic/megaskin/fic-builder.html">Megaskin Fic-Builder</a></li>
-        <li><a href="../../fic/megaskin/profile-maker.html">Megaskin Profile-Builder</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Megaskin Skin-Builder</a></li>
+        <li><a href="../../fic/megaskin/index.html">Megaskin (full tutorial)</a></li>
+        <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
+        <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
+        <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
       </ul>
     </li>
     <li><a href="../../about.html">About</a></li>
@@ -1649,7 +1651,7 @@
 
 <ul>
   <li><code>tl</code> is what makes the link a translation.</li>
-  <li>Every translation you make needs its own number in the <code>href</code>. Just count up after the t - <code>#t1</code>, <code>#t2</code>, <code>#t3</code> and so on - and it'll work. Keep the numbers going across the whole fic rather than starting again each chapter, because readers can choose to see every chapter on one page.</li>
+  <li>Every translation you make needs its own number in the <code>href</code>. Just count up after the t - <code>#t1</code>, <code>#t2</code>, <code>#t3</code> and so on - and it'll work. Keep the numbers going across the whole fic rather than starting again each chapter, because readers can choose to see every chapter on one page. If you use the Fic Builder, its <strong>How many translations are in your work before this set?</strong> box carries the numbers on from the ones you already have.</li>
   <li>The link is what makes the words tappable on a phone, and the <code>#</code> means the page doesn't jump anywhere when someone taps it.</li>
 </ul>
 
@@ -1729,6 +1731,8 @@
   <li>I'd recommend a line in your author's note telling readers they can hover over or tap the dotted words, so they know to try.</li>
 </ul>
 
+<p>For a fic with no chats or posts at all, <a href="translations.html">Just the Translations</a>, the last chapter, has the translations on their own, with just the CSS they need.</p>
+
 <h4 id="s2-8-1">2.8.1 Hidden Text and Easter Eggs</h4>
 
 <p>A translation doesn't actually have to be a translation. The text that swaps in can be anything at all, so the same trick works for hidden text and easter eggs - a character's private thought, a joke, a hint about a later chapter, or a clue for anyone who goes looking. Put the visible words in <code>orig</code> and the surprise in <code>tltn</code>.</p>
@@ -1747,6 +1751,23 @@
 
 <p>Readers with the workskin switched off still get the hidden text in brackets after the original, so nobody misses out completely. And if you'd like every translation in your fic to look like this, <a href="core-css.html#s3-16">Hover and Tap Translations</a>, in the core CSS, shows you the one line to delete instead.</p>
 
+<h4 id="s2-8-2">2.8.2 A Fake Link That's Also a Translation</h4>
+
+<p>The same words can be a fake link and a translation (or an easter egg) at once, like a hashtag in another language. A link can't go inside another link, so the <code>fake-link</code> span goes inside the <code>orig</code> span, around the words that show first. The words keep the app's link colour, and the translation swaps in on hover or tap as usual. Hover over or tap the hashtag:</p>
+
+<div class="mob tw post">
+  <p class="top">
+    <span class="who">Ilya Rozanov</span>
+    <span class="tw-handle">@irozanov</span>
+    <span class="time">· 2m</span>
+  </p>
+  <p class="text">Big game tonight in <a class="tl" href="#t5"><span class="orig"><span class="fake-link">#Caerdydd</span></span><span class="tltn"><span class="hide"> (</span>Cardiff<span class="hide">)</span></span></a></p>
+</div>
+
+<pre><code>&lt;p class="text"&gt;Big game tonight in &lt;a class="tl" href="#t5"&gt;&lt;span class="orig"&gt;&lt;span class="fake-link"&gt;#Caerdydd&lt;/span&gt;&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;Cardiff&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</code></pre>
+
+<p>For an easter egg, use <code>tl egg</code> in the class instead. It needs no extra CSS.</p>
+
 <h3 id="cursor"><span id="s2-9"></span>2.9 A Flashing Cursor</h3>
 
 <p>For a message someone's still writing, put a <code>cursor</code> span straight after the last word, with a typed <code>|</code> inside it. It shows up as a flashing cursor, in any app - in a typing bar, a draft, a half-written comment, wherever. It's black in light chats and white in dark ones. The typed line only shows for readers with the workskin switched off:</p>
@@ -1754,14 +1775,14 @@
 <div class="mob imsg">
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
-    <span class="msgbar typed">ok so about last night<span class="cursor">|</span><span class="hide"> </span><span class="send ic ic-imsg-send">&#8593;</span></span>
+    <span class="msgbar typed">ok so about last night<span class="cursor">|</span><span class="hide"> </span><span class="send ic ic-send">&#8593;</span></span>
   </p>
 </div>
 
 <pre><code>&lt;div class="mob imsg"&gt;
   &lt;p class="footer"&gt;
     &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;span class="msgbar typed"&gt;ok so about last night&lt;span class="cursor"&gt;|&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="send ic ic-imsg-send"&gt;&amp;#8593;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="msgbar typed"&gt;ok so about last night&lt;span class="cursor"&gt;|&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="send ic ic-send"&gt;&amp;#8593;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
