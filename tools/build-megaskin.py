@@ -64,6 +64,7 @@ CHAPTERS = [
 # module name in the skin's start/end lines -> file name in css/
 CSS_FILES = {
     "CORE": "core.css",
+    "CORE 1.1: Instagram": "core-1-1-instagram.css",
     "MODULE: iMessage": "imessage.css",
     "MODULE: WhatsApp": "whatsapp.css",
     "MODULE: Grindr": "grindr.css",
