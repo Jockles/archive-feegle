@@ -458,7 +458,7 @@
 #workskin .pfp.pfp-holster { background-color: #138a72; }
 #workskin .pfp.pfp-holster::before { content: "AB"; }
 #workskin .tw .pfp.pfp-holster::before, #workskin .tw-reply .pfp.pfp-holster::before, #workskin .twdm .pfp.pfp-holster::before, #workskin .ig .pfp.pfp-holster::before, #workskin .twc12 .pfp.pfp-holster::before, #workskin .twc16 .pfp.pfp-holster::before { display: none; }
-#workskin .tw .pfp.pfp-holster, #workskin .tw-reply .pfp.pfp-holster, #workskin .twdm .pfp.pfp-holster, #workskin .twc12 .pfp.pfp-holster, #workskin .twc16 .pfp.pfp-holster { background-image: url(https://images.squidge.org/images/2026/12/05/Holster.webp); }
+#workskin .tw .pfp.pfp-holster, #workskin .tw-reply .pfp.pfp-holster, #workskin .twdm .pfp.pfp-holster, #workskin .twc12 .pfp.pfp-holster, #workskin .twc16 .pfp.pfp-holster { background-image: url(https://images.squidge.org/images/2026/12/05/Holster.png); }
 #workskin .ig .pfp.pfp-holster, #workskin .igdm .pfp.pfp-holster { background-color: #c13584; }
 #workskin .tb .pfp.pfp-holster { background-color: #35465c; }
 #workskin .dc .pfp.pfp-holster { background-color: #5865f2; }
