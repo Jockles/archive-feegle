@@ -45,7 +45,9 @@
     var L = [];
     L.push("/* PROFILE: " + (name || slug).replace(/\*\//g, "") + " */");
     var pic = url(d.pic);
-    L.push("#workskin .pfp." + p + " { background-color: " + d.piccol + ";" + (pic ? " background-image: " + pic + ";" : "") + " }");
+    // no circle colour (piccol empty) leaves background-color out
+    var circle = (d.piccol ? " background-color: " + d.piccol + ";" : "") + (pic ? " background-image: " + pic + ";" : "");
+    if (circle) L.push("#workskin .pfp." + p + " {" + circle + " }");
     APPS.forEach(function (a) {
       var u = url((apps[a.key] || {}).pic);
       if (u) L.push(list(a.sel, ".pfp." + p) + " { background-image: " + u + "; }");
@@ -160,7 +162,7 @@
         return;
       }
       if (!apps.length) {
-        if (kind === "pfp") { d.pic = link(body); d.piccol = prop(body, "background-color") || d.piccol; }
+        if (kind === "pfp") { d.pic = link(body); if (prop(body, "background-color")) { d.piccol = prop(body, "background-color"); d.piccolSet = true; } }
         else if (content(body)) d[kind] = content(body);
         return;
       }

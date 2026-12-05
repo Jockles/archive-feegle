@@ -171,6 +171,7 @@
       <textarea id="css" aria-label="Your CSS"></textarea>
       <p class="hint" id="pasted" role="status"></p>
       <p id="pick" style="display:none"><label for="pick-sel">Found <span id="pick-n"></span> profiles in what you pasted:</label> <select id="pick-sel"></select> <button type="button" id="pick-load">Load</button></p>
+      <details id="dropped" class="hint" style="display:none"><summary id="dropped-sum"></summary><pre id="dropped-list" style="white-space: pre-wrap; overflow-wrap: anywhere;"></pre></details>
     </div>
   </div>
 </main>
@@ -178,7 +179,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=8"></script>
+<script src="profile-css.js?v=9"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -271,7 +272,7 @@ Tutorial([
     });
     return MegaskinProfile.css({
       name: $("name").value, slug: $("slug").value, pic: $("pic").value,
-      piccol: $("piccol").value, namecol: $("namecol").value,
+      piccol: noPiccol ? "" : $("piccol").value, namecol: $("namecol").value,
       handle: $("handle").value, email: $("email").value, apps: apps,
       dccol: $("dccolon").checked ? $("dccol").value : "", dctag: $("dctag").value, dctagemoji: $("dctagemoji").value, dctagpic: $("dctagpic").value, tbsq: $("tbsq").checked,
       saved: Array.prototype.map.call($("saved").children, function (tr) {
@@ -403,6 +404,26 @@ Tutorial([
 
   // paste a profile (or a whole skin) into the CSS box to edit it: the boxes are filled in from it
   var pastedAll = "", found = [];
+  var noPiccol = false; // a loaded profile with no circle colour keeps none, until a colour is picked
+  $("piccol").addEventListener("input", function () { noPiccol = false; });
+
+  // the parts of a loaded profile the maker can't make: every selector + setting in the pasted rules that the new CSS doesn't have
+  function dropped(text, slug, out) {
+    var me = new RegExp("\\.(pfp|mob\\.wa\\.pov)-" + slug + "(?![a-z0-9-])");
+    function rules(css) {
+      return css.replace(/\/\*[\s\S]*?\*\//g, "").split("}").map(function (r) {
+        var i = r.indexOf("{");
+        return i < 0 ? null : { sel: r.slice(0, i).trim(), body: r.slice(i + 1) };
+      }).filter(function (r) { return r && r.sel; });
+    }
+    function decls(body) { return body.split(";").map(function (x) { return x.trim().replace(/\s*:\s*/, ": ").replace(/\s+/g, " ").toLowerCase(); }).filter(function (x) { return x; }); }
+    function parts(sel) { return sel.split(",").map(function (x) { return x.trim().replace(/\s+/g, " "); }); }
+    var have = {};
+    rules(out).forEach(function (r) { parts(r.sel).forEach(function (s) { decls(r.body).forEach(function (d) { have[s + "|" + d] = true; }); }); });
+    return rules(text).filter(function (r) {
+      return me.test(r.sel) && parts(r.sel).some(function (s) { return decls(r.body).some(function (d) { return !have[s + "|" + d]; }); });
+    }).map(function (r) { return r.sel.replace(/\s+/g, " ") + " {" + r.body.replace(/\s+/g, " ").replace(/\s*$/, " ") + "}"; });
+  }
   function fill(text) {
     var re = /\.(?:pfp|mob\.wa\.pov)-([a-z][a-z0-9-]*)/g, m;
     found = [];
@@ -426,6 +447,7 @@ Tutorial([
   function load(slug) {
     var text = pastedAll, m = [null, slug];
     var d = MegaskinProfile.parse(text, m[1]);
+    noPiccol = !d.piccolSet;
     function set(id, v) { $(id).value = v || ""; }
     set("name", d.name || m[1]); set("slug", m[1]); slugTouched = true;
     set("pic", d.pic); $("piccol").value = /^#[0-9a-f]{6}$/i.test(d.piccol) ? d.piccol : "#888888";
@@ -455,6 +477,10 @@ Tutorial([
       : "Loaded " + (d.name || m[1]) + "'s profile into the boxes.";
     $("pick-sel").value = slug;
     update();
+    var lost = dropped(text, slug, $("css").value);
+    $("dropped").style.display = lost.length ? "" : "none";
+    $("dropped-sum").textContent = "Heads up: " + lost.length + (lost.length === 1 ? " part" : " parts") + " of this profile can't be made here (like extra pictures, gradients, ticks or locks), so " + (lost.length === 1 ? "it's" : "they're") + " left out of the CSS below. Keep your old copy if you need them. Show them";
+    $("dropped-list").textContent = lost.join("\n");
   }
   // a paste replaces the whole box, so it doesn't matter what was selected
   $("css").addEventListener("paste", function (e) {
