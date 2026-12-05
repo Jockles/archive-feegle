@@ -65,6 +65,8 @@ CHAPTERS = [
 CSS_FILES = {
     "CORE": "core.css",
     "CORE 1.1: Instagram": "core-1-1-instagram.css",
+    "CORE 1.2: Tumblr": "core-1-2-tumblr.css",
+    "CORE 1.3: Facebook": "core-1-3-facebook.css",
     "MODULE: iMessage": "imessage.css",
     "MODULE: WhatsApp": "whatsapp.css",
     "MODULE: Grindr": "grindr.css",
