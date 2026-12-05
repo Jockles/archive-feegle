@@ -232,8 +232,8 @@ Tutorial([
     $("skin").value = out;
     $("notes-hint").hidden = bare;
     var n = function (x) { return x.toLocaleString("en-GB"); };
-    $("mode-size").textContent = "Only light mode saves about " + n(ao3Size(full) - ao3Size(lightOnly(full))) + " characters on AO3, only dark mode about " + n(ao3Size(full) - ao3Size(darkOnly(full))) + ".";
-    $("size").textContent = bare ? n(ao3Size(out)) + " characters" : n(out.length) + " characters (" + n(ao3Size(out)) + " without comments)";
+    $("mode-size").textContent = "Only light mode saves about " + n(ao3Size(noNotes(full)) - ao3Size(noNotes(lightOnly(full)))) + " characters on AO3, only dark mode about " + n(ao3Size(noNotes(full)) - ao3Size(noNotes(darkOnly(full)))) + ".";
+    $("size").textContent = bare ? n(ao3Size(out)) + " characters" : n(ao3Size(out)) + " characters (" + n(ao3Size(noNotes(out))) + " without comments)";
   }
 
   // only light mode: take every selector with theme-dark out of its rule, and the rule too if none are left. Notes stay.
@@ -311,20 +311,9 @@ Tutorial([
       .filter(function (l) { return l; }).join("\n").replace(/\}\n/g, "}\n\n").trim() + "\n";
   }
 
-  // AO3 saves a skin with no notes, one rule after another: the selectors, then each line inside on its own line with two spaces in front.
-  // Its counter counts every line break as two characters.
+  // AO3's box counts every line break as two characters.
   var AO3_MAX = 500000;
-  function ao3Size(css) {
-    var total = 0, re = /([^{}]+)\{([^{}]*)\}/g, m;
-    css = css.replace(/\/\*[\s\S]*?\*\//g, "");
-    while ((m = re.exec(css))) {
-      var sel = m[1].split(",").map(function (x) { return x.trim().replace(/\s+/g, " "); }).join(", ");
-      var lines = m[2].split(";").map(function (x) { return x.trim().replace(/\s+/g, " ").replace(/\s*:\s*/, ": "); }).filter(function (x) { return x; });
-      var rule = sel + " {\n" + lines.map(function (x) { return "  " + x + ";\n"; }).join("") + "}\n\n";
-      total += rule.length + rule.split("\n").length - 1;
-    }
-    return total;
-  }
+  function ao3Size(css) { return css.length + (css.match(/\n/g) || []).length; }
 
   function setAll(on) {
     PARTS.forEach(function (p) { $("app-" + p.id).checked = on; });
