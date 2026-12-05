@@ -81,11 +81,12 @@
       </fieldset>
 
       <fieldset id="mode-box">
-        <legend>Light and dark <span class="tut-help" tabindex="0"><span>Only using light mode in your fic? Pick 'Only light mode' and every dark mode rule is left out, so the skin is shorter.</span></span></legend>
+        <legend>Light and dark <span class="tut-help" tabindex="0"><span>Only using one mode in your fic? 'Only light mode' leaves out every dark mode rule. 'Only dark mode' leaves out the light colours that dark mode replaces anyway. Either way the skin is shorter.</span></span></legend>
         <label><input type="radio" name="mode" value="both" checked> Both</label>
         <label><input type="radio" name="mode" value="light"> Only light mode</label>
+        <label><input type="radio" name="mode" value="dark"> Only dark mode</label>
         <p class="hint" id="mode-size"></p>
-        <p class="hint">With only light mode, any box you mark theme-dark shows in its light colours, and some parts of it may look wrong.</p>
+        <p class="hint">With only light mode, any box you mark theme-dark shows in its light colours, and some parts of it may look wrong. With only dark mode, keep adding theme-dark to every box: a box without it may look wrong.</p>
       </fieldset>
     </form>
 
@@ -205,14 +206,15 @@ Tutorial([
     var out = top + head + core + "\n\n" + parts.map(function (c) { return c.css + "\n\n"; }).join("") + picked.map(function (p) { return p.css; }).join("\n\n");
     out = out.replace(/\s+$/, "") + "\n";
     var full = out;
-    var light = document.querySelector('input[name="mode"]:checked').value === "light";
-    if (light) out = lightOnly(out);
+    var mode = document.querySelector('input[name="mode"]:checked').value;
+    if (mode === "light") out = lightOnly(out);
+    if (mode === "dark") out = darkOnly(out);
     var bare = $("bare").checked;
     if (bare) out = noNotes(out);
     $("skin").value = out;
     $("notes-hint").hidden = bare;
     var n = function (x) { return x.toLocaleString("en-GB"); };
-    $("mode-size").textContent = "Only light mode makes this skin about " + n(ao3Size(full) - ao3Size(lightOnly(full))) + " characters shorter on AO3.";
+    $("mode-size").textContent = "On AO3, only light mode makes this skin about " + n(ao3Size(full) - ao3Size(lightOnly(full))) + " characters shorter, and only dark mode about " + n(ao3Size(full) - ao3Size(darkOnly(full))) + ".";
     $("size").textContent = n(out.length) + " characters in the box. Saved on AO3, it comes to about " + n(ao3Size(out)) + " of the " + n(AO3_MAX) + " characters a work skin can hold (AO3 counts each line break as two).";
   }
 
@@ -233,6 +235,56 @@ Tutorial([
       i = k + 1;
     }
     return out.replace(/\n{3,}/g, "\n\n");
+  }
+
+  // walk the rules (notes and @ blocks are kept as they are): fn(selectors, body) returns the new rule text, or "" to drop it
+  function eachRule(css, fn) {
+    var out = "", i = 0;
+    while (i < css.length) {
+      if (css.substr(i, 2) === "/*") { var e = css.indexOf("*/", i); e = e < 0 ? css.length : e + 2; out += css.slice(i, e); i = e; continue; }
+      var o = css.indexOf("{", i), c = css.indexOf("/*", i);
+      if (o < 0 || (c >= 0 && c < o)) { var end = c < 0 ? css.length : c; out += css.slice(i, end); i = end; continue; }
+      var d = 0, k = o;
+      for (; k < css.length; k++) { if (css[k] === "{") d++; else if (css[k] === "}" && --d === 0) break; }
+      var sel = css.slice(i, o), body = css.slice(o, k + 1);
+      if (sel.trim().charAt(0) === "@") out += sel + body;
+      else out += sel.match(/^\s*/)[0] + fn(sel.trim(), body, /\s$/.test(sel));
+      i = k + 1;
+    }
+    return out.replace(/\n{3,}/g, "\n\n");
+  }
+  function norm(x) { return x.replace(/\s+/g, " ").trim(); }
+  // only dark mode: a light setting goes when a dark rule (the same selector with theme-dark added) sets the same thing.
+  // In a dark box the dark rule always wins over it, so nothing in a dark box changes.
+  function darkOnly(css) {
+    var dark = {};
+    eachRule(css, function (sel, body) {
+      var props = body.slice(1, -1).split(";").map(function (x) { return x.split(":")[0].trim(); }).filter(Boolean);
+      sel.split(",").forEach(function (x) {
+        if (x.indexOf(".theme-dark") < 0) return;
+        var k = norm(x.replace(/\.theme-dark/g, ""));
+        dark[k] = (dark[k] || []).concat(props);
+      });
+      return "";
+    });
+    function covered(sel, prop) {
+      var p = dark[norm(sel)] || [];
+      return p.indexOf(prop) >= 0 || (prop.indexOf("background") === 0 && p.indexOf("background") >= 0);
+    }
+    return eachRule(css, function (sel, body, sp) {
+      var sels = sel.split(",");
+      if (sel.indexOf("theme-dark") >= 0 || sels.some(function (x) { return !dark[norm(x)]; })) return sel + (sp ? " " : "") + body;
+      var decls = body.slice(1, -1).split(";").filter(function (x) { return x.trim(); });
+      var keep = decls.filter(function (x) {
+        var prop = x.split(":")[0].trim();
+        if (/!important/.test(x)) return true;
+        return !sels.every(function (s1) { return covered(s1, prop); });
+      });
+      if (!keep.length) return "";
+      if (keep.length === decls.length) return sel + (sp ? " " : "") + body;
+      var multi = /\n/.test(body);
+      return sel + (sp ? " " : "") + "{" + (multi ? keep.map(function (x) { return x.replace(/\s+$/, ""); }).join(";") + ";\n}" : " " + keep.map(function (x) { return x.trim(); }).join("; ") + "; }");
+    });
   }
 
   // take out every note between /* and */, and the empty lines they leave
