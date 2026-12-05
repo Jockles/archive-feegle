@@ -377,13 +377,14 @@
 
 <h3 id="s22-4">22.4 Gmail Emails</h3>
 
-<p>This is for emails in the style of the Gmail app: a subject line, then each email in the thread with the sender, the date, who it was sent to and the message, with Reply buttons at the bottom.</p>
+<p>This is for emails in the style of the Gmail phone app: a bar along the top, a subject line, then each email in the thread on a card of its own, with the sender, the date, who it was sent to and the message, and Reply buttons at the bottom.</p>
 
 <p>Before we begin, here's a whole thread. The full HTML is underneath, which you can copy and modify yourself. The rest of this section takes the HTML apart so that you can modify all the individual parts to say exactly what you want.</p>
 
 <h4 id="s22-4-1">22.4.1 A Gmail Thread</h4>
 
 <div class="mob gm">
+  <p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span> <span class="btns"><span class="ic ic-archive">&#128229;</span><span class="ic ic-delete">&#128465;</span><span class="ic ic-unread">&#9993;</span><span class="ic ic-menu">&#8942;</span></span></p>
   <table>
     <tbody>
       <tr>
@@ -409,6 +410,7 @@
         <tr>
           <td class="gm-to">to me, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
           <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
             <span class="ic ic-reply">&#8617;</span>
             <span class="ic ic-more">&#8943;</span>
           </td>
@@ -436,6 +438,7 @@
         <tr>
           <td class="gm-to">to Yuna, me <span class="ic ic-dropdown">&#9662;</span></td>
           <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
             <span class="ic ic-reply">&#8617;</span>
             <span class="ic ic-more">&#8943;</span>
           </td>
@@ -460,6 +463,7 @@
         <tr>
           <td class="gm-to">to Mom, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
           <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
             <span class="ic ic-reply">&#8617;</span>
             <span class="ic ic-more">&#8943;</span>
           </td>
@@ -477,8 +481,8 @@
       <tbody>
         <tr>
           <td><span class="ic ic-reply">&#8617;</span> Reply</td>
-          <td><span class="ic ic-reply-all">&#8617;&#8617;</span> Reply all</td>
           <td><span class="ic ic-forward">&#8618;</span> Forward</td>
+          <td><span class="ic ic-emoji">&#9786;</span></td>
         </tr>
       </tbody>
     </table>
@@ -489,6 +493,7 @@
 <summary>The full HTML for this thread</summary>
 
 <pre><code>&lt;div class="mob gm"&gt;
+  &lt;p class="mob-header"&gt;&lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt; &lt;span class="btns"&gt;&lt;span class="ic ic-archive"&gt;&amp;#128229;&lt;/span&gt;&lt;span class="ic ic-delete"&gt;&amp;#128465;&lt;/span&gt;&lt;span class="ic ic-unread"&gt;&amp;#9993;&lt;/span&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
   &lt;table&gt;
     &lt;tbody&gt;
       &lt;tr&gt;
@@ -514,6 +519,7 @@
         &lt;tr&gt;
           &lt;td class="gm-to"&gt;to me, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
           &lt;td class="gm-btns"&gt;
+            &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
             &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
             &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
           &lt;/td&gt;
@@ -541,6 +547,7 @@
         &lt;tr&gt;
           &lt;td class="gm-to"&gt;to Yuna, me &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
           &lt;td class="gm-btns"&gt;
+            &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
             &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
             &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
           &lt;/td&gt;
@@ -565,6 +572,7 @@
         &lt;tr&gt;
           &lt;td class="gm-to"&gt;to Mom, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
           &lt;td class="gm-btns"&gt;
+            &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
             &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
             &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
           &lt;/td&gt;
@@ -582,8 +590,8 @@
       &lt;tbody&gt;
         &lt;tr&gt;
           &lt;td&gt;&lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt; Reply&lt;/td&gt;
-          &lt;td&gt;&lt;span class="ic ic-reply-all"&gt;&amp;#8617;&amp;#8617;&lt;/span&gt; Reply all&lt;/td&gt;
           &lt;td&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forward&lt;/td&gt;
+          &lt;td&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;/td&gt;
         &lt;/tr&gt;
       &lt;/tbody&gt;
     &lt;/table&gt;
@@ -629,9 +637,21 @@
 
 </details>
 
-<h5 id="s22-4-2-1">22.4.2.1 Header</h5>
+<h5 id="s22-4-2-1">22.4.2.1 Top Bar</h5>
 
-<p>The subject line at the top is a table with a <code>gm-title</code> cell for the subject and a <code>gm-star</code> cell for the star. A <code>gm-label</code> span after the subject adds the little grey label, like "Inbox" - you can leave it out if you like:</p>
+<p>The bar along the top of the app is a <code>mob-header</code>, the same as the other apps. It has a <code>back</code> arrow on the left, and a <code>btns</code> span with the archive, delete, unread and menu buttons on the right. It's optional, so leave it out if you'd rather start with the subject:</p>
+
+<div class="mob gm">
+  <p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span> <span class="btns"><span class="ic ic-archive">&#128229;</span><span class="ic ic-delete">&#128465;</span><span class="ic ic-unread">&#9993;</span><span class="ic ic-menu">&#8942;</span></span></p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;&lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt; &lt;span class="btns"&gt;&lt;span class="ic ic-archive"&gt;&amp;#128229;&lt;/span&gt;&lt;span class="ic ic-delete"&gt;&amp;#128465;&lt;/span&gt;&lt;span class="ic ic-unread"&gt;&amp;#9993;&lt;/span&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<p>It goes first in the box, before the subject line.</p>
+
+<h5 id="s22-4-2-2">22.4.2.2 Header</h5>
+
+<p>The subject line is a table with a <code>gm-title</code> cell for the subject and a <code>gm-star</code> cell for the star. A <code>gm-label</code> span after the subject adds the little label under it, like "Inbox" - you can leave it out if you like:</p>
 
 <div class="mob gm">
   <table>
@@ -659,9 +679,9 @@
 
 <p>If you're only showing the replies further down a thread, you can leave the subject line out completely.</p>
 
-<h5 id="s22-4-2-2">22.4.2.2 Footer</h5>
+<h5 id="s22-4-2-3">22.4.2.3 Footer</h5>
 
-<p>For the Reply, Reply all and Forward buttons, use a <code>gm-footer</code> around a table with the class <code>gm-actions</code>. If the email only went to one person, leave out the "Reply all" button in the middle:</p>
+<p>For the Reply, Reply all and Forward buttons, use a <code>gm-footer</code> around a table with the class <code>gm-actions</code>. Each button is a filled pill. "Reply all" is optional, so put it in or leave it out as you like:</p>
 
 <div class="mob gm">
   <div class="gm-footer">
@@ -691,13 +711,15 @@
 
 <p>The buttons go at the very end, after the last email in the thread.</p>
 
+<p>For the round emoji button at the end of the row, like the one in the thread at the top, add one more cell with only the emoji icon in it: <code>&lt;td&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;/td&gt;</code>. A cell with nothing but that icon turns into a circle.</p>
+
 <h4 id="s22-4-3">22.4.3 Emails</h4>
 
 <p>Each email in a thread is a <code>gm-msg</code>, with two parts inside it: the header, which says who sent it and when, and the body, which is the message.</p>
 
 <h5 id="s22-4-3-1">22.4.3.1 Sender Header</h5>
 
-<p>Each email starts with a header, which has two rows. The first row has the sender and the date, and the second row has the "to" line and the little reply and menu symbols:</p>
+<p>Each email starts with a header, which has two rows. The first row has the sender and the date, and the second row has the "to" line and the little emoji, reply and menu icons:</p>
 
 <div class="mob gm">
   <div class="gm-msg">
@@ -713,6 +735,7 @@
         <tr>
           <td class="gm-to">to Mom, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
           <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
             <span class="ic ic-reply">&#8617;</span>
             <span class="ic ic-more">&#8943;</span>
           </td>
@@ -734,6 +757,7 @@
     &lt;tr&gt;
       &lt;td class="gm-to"&gt;to Mom, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
       &lt;td class="gm-btns"&gt;
+        &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
         &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
         &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
       &lt;/td&gt;
@@ -743,10 +767,10 @@
 
 <ul>
   <li><code>gm-pfp</code> is the round picture. Without an image it shows initials, and <code>colour1</code> to <code>colour10</code> give it a colour. Give each person the same colour every time.</li>
-  <li><code>gm-from</code> is the sender's name, in bold. The <code>gm-address</code> span after it adds their email address in smaller grey text.</li>
-  <li><code>gm-date</code> is the date and time, on the right.</li>
+  <li><code>gm-from</code> is the sender's name. The <code>gm-address</code> span after it is their email address. The phone app doesn't show it, so it's hidden, but keep it in: readers with the workskin off still see it, and you can show it with the CSS (see the Email CSS chapter).</li>
+  <li><code>gm-date</code> is the date and time, straight after the name.</li>
   <li><code>gm-to</code> is the "to Mom, Ilya" line. Write the names of everyone it went to, with "me" for your point-of-view character - Shane sent this one, so he isn't in it.</li>
-  <li><code>gm-btns</code> holds the reply arrow and the three dots on the right.</li>
+  <li><code>gm-btns</code> holds the icons on the right: the emoji face, the reply arrow and the three dots. The emoji is optional.</li>
 </ul>
 
 <details>
@@ -758,7 +782,7 @@
 
 <h5 id="s22-4-3-2">22.4.3.2 Message Body</h5>
 
-<p>The text of the email goes in a <code>gm-body</code>, as ordinary paragraphs, and you can use bold, italics, links and line breaks as normal. The header and the body together make one email, wrapped in <code>gm-msg</code>, which also draws the thin line between one email and the next:</p>
+<p>The text of the email goes in a <code>gm-body</code>, as ordinary paragraphs, and you can use bold, italics, links and line breaks as normal. The header and the body together make one email, wrapped in <code>gm-msg</code>, which makes each email a card of its own:</p>
 
 <div class="mob gm">
   <div class="gm-msg">
@@ -774,6 +798,7 @@
         <tr>
           <td class="gm-to">to Mom, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
           <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
             <span class="ic ic-reply">&#8617;</span>
             <span class="ic ic-more">&#8943;</span>
           </td>
@@ -801,6 +826,7 @@
       &lt;tr&gt;
         &lt;td class="gm-to"&gt;to Mom, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
         &lt;td class="gm-btns"&gt;
+          &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
           &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
           &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
         &lt;/td&gt;
@@ -833,7 +859,7 @@
 <details>
 <summary>Names that are too long</summary>
 
-<p>A long name or email address goes onto a second line when it doesn't fit. That's what the Gmail app does with a long address too, so there's nothing you need to do.</p>
+<p>A long name goes onto a second line when it doesn't fit, with the date after it, so there's nothing you need to do.</p>
 </details>
 
 <h5 id="s22-4-4-2">22.4.4.2 Uploading a Profile Pic</h5>
@@ -1000,7 +1026,7 @@
 &lt;/div&gt;</code></pre>
 
 <ul>
-  <li>The name and address are typed, so they show whether the workskin is on or off, with no hidden copy needed.</li>
+  <li>The name and address are typed, so they show whether the workskin is on or off, with no hidden copy needed. The address only shows with the workskin off, as the app hides it.</li>
   <li>A wide picture needs <code>class=&quot;landscape&quot;</code> on the picture tag, like Mar's, or it won't fill its circle.</li>
   <li>The plain email has no pictures, so there the name and address are just typed into the header lines.</li>
 </ul>
