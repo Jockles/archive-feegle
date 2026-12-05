@@ -232,8 +232,8 @@ Tutorial([
     $("skin").value = out;
     $("notes-hint").hidden = bare;
     var n = function (x) { return x.toLocaleString("en-GB"); };
-    $("mode-size").textContent = "On AO3, only light mode makes this skin about " + n(ao3Size(full) - ao3Size(lightOnly(full))) + " characters shorter, and only dark mode about " + n(ao3Size(full) - ao3Size(darkOnly(full))) + ".";
-    $("size").textContent = n(out.length) + " characters in the box. Saved on AO3, it comes to about " + n(ao3Size(out)) + " of the " + n(AO3_MAX) + " characters a work skin can hold (AO3 counts each line break as two).";
+    $("mode-size").textContent = "Only light mode saves about " + n(ao3Size(full) - ao3Size(lightOnly(full))) + " characters on AO3, only dark mode about " + n(ao3Size(full) - ao3Size(darkOnly(full))) + ".";
+    $("size").textContent = "On AO3: about " + n(ao3Size(out)) + " of " + n(AO3_MAX) + " characters.";
   }
 
   // only light mode: take every selector with theme-dark out of its rule, and the rule too if none are left. Notes stay.
