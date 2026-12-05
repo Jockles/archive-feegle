@@ -39,22 +39,22 @@
 //          startText and startOpts ({ icon: "members" or "link", text, bottom }). "dccall" is a call (the text is its title;
 //          callLen, missed, and callFaces: cast names).
 (function () {
-var CAT1 = "https://images.squidge.org/images/2026/11/16/Cat1.jpg";
-var CAT2 = "https://images.squidge.org/images/2026/11/16/Cat2.jpg";
-var CAT3 = "https://images.squidge.org/images/2026/11/16/Cat3.jpg";
-var CAT4 = "https://images.squidge.org/images/2026/11/16/Cat4.jpg";
-var PUCK = "https://images.squidge.org/images/2026/11/16/Puck.png";
-var PUCKPRIDE = "https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png";
-var PLEADING = "https://64.media.tumblr.com/13f51e9c1fd706e396027ff4d5704e65/403db1b61c0166bb-bd/s400x600/c1e1148754a80afe0f8241ff886aacbd213051b3.png";
-var HOCKEYBLUR = "https://images.squidge.org/images/2026/11/16/HockeyBlur.png";
+var CAT1 = "https://images.squidge.org/images/2026/12/05/Cat1.jpg";
+var CAT2 = "https://images.squidge.org/images/2026/12/05/Cat2.jpg";
+var CAT3 = "https://images.squidge.org/images/2026/12/05/Cat3.jpg";
+var CAT4 = "https://images.squidge.org/images/2026/12/05/Cat4.jpg";
+var PUCK = "https://images.squidge.org/images/2026/12/05/Puck.png";
+var PUCKPRIDE = "https://images.squidge.org/images/2026/12/05/GayCrosedHockeySticks.png";
+var PLEADING = "https://images.squidge.org/images/2026/12/05/pleading-discord.png";
+var HOCKEYBLUR = "https://images.squidge.org/images/2026/12/05/HockeyBlur.png";
 var ALT1 = "Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind";
 var ALT2 = "Black and white cat screaming at the camera, on a red patterned rug";
 var ALT3 = "Black and white cat holding out a paw daintily, on a beige and green cat tree. The cat looks to be stepping into the frame from the left";
-var MACK = "https://64.media.tumblr.com/c3c4ecb5bfed8fa9f0590c54206ddb30/cff2318529321620-44/s1280x1920/42befcc40a517e1f202dda40783be2ffb95c1d92.pnj";
+var MACK = "https://images.squidge.org/images/2026/12/05/captainmack.jpg";
 var MACKALT = "Macklin Celebrini at the IHF Worlds, dressed in his red jersey and black helmet. He's surrounded by sparkles, a red vignette, and hearts containing the Canadian flag";
-var ROSEPIC = "https://media.istockphoto.com/id/1298570775/photo/rose.jpg?s=1024x1024&w=is&k=20&c=UFPisYCT3g2Vm04F2E5zrhtUWqDtLRLDXZisKb6Xf5s=";
-var LILYPIC = "https://media.istockphoto.com/id/2172051553/photo/asiatic-lily.jpg?s=1024x1024&w=is&k=20&c=3vCuZD234XmkXzrnzWPBdIZM0oJA1B6qe1x-06K_wDo=";
-var LAVPIC = "https://www.shutterstock.com/shutterstock/photos/1100283806/display_1500/stock-photo-beautiful-lavender-flower-in-the-dalat-flower-park-selective-focus-1100283806.jpg";
+var ROSEPIC = "https://images.squidge.org/images/2026/12/05/Roseclose.jpg";
+var LILYPIC = "https://images.squidge.org/images/2026/12/05/Neepawa_Lily.jpg";
+var LAVPIC = "https://images.squidge.org/images/2026/12/05/Lavender_Flower_Closeup.jpg";
 var ALT4 = "Black and white cat sitting in an opened red suitcase, carry on size, on the floor behind a white door, and on a red patterned rug";
 
 window.FB_EXAMPLES = [
@@ -119,7 +119,7 @@ window.FB_EXAMPLES = [
       ["Lily", "", { time: "14:08", voice: "0:47" }],
       ["Lily", "", { time: "14:09", vidMode: "still", photos: [{ url: CAT3, alt: "Video: a black and white cat holding out a paw daintily, on a beige and green cat tree" }] }],
       ["Lily", "", { time: "14:12", link: { url: "https://fakehockeynews.com", title: "Captain Mack", desc: "All the reasons Mack deserves the C",
-        img: "https://64.media.tumblr.com/c3c4ecb5bfed8fa9f0590c54206ddb30/cff2318529321620-44/s1280x1920/42befcc40a517e1f202dda40783be2ffb95c1d92.pnj",
+        img: "https://images.squidge.org/images/2026/12/05/captainmack.jpg",
         alt: "Macklin Celebrini at the IHF Worlds, dressed in his red jersey and black helmet. He's surrounded by sparkles, a red vignette, and hearts containing the Canadian flag" } }],
       ["Lily", "also someone made me a fan video. I am very handsome in it", { time: "14:13", link: { url: "https://vimeo.com", title: "Ilya Rozanov | Come Home",
         video: "https://player.vimeo.com/video/1169167060?badge=0&autopause=0&player_id=0&app_id=58479",
@@ -137,10 +137,10 @@ window.FB_EXAMPLES = [
     label: "WhatsApp: a group chat",
     cast: [
       { name: "Ilya", profile: "ilya" },
-      { name: "Rose", colour: "1", num: "+353 85 123 4567", pic: "https://media.istockphoto.com/id/1298570775/photo/rose.jpg?s=1024x1024&w=is&k=20&c=UFPisYCT3g2Vm04F2E5zrhtUWqDtLRLDXZisKb6Xf5s=",
+      { name: "Rose", colour: "1", num: "+353 85 123 4567", land: true, pic: "https://images.squidge.org/images/2026/12/05/Roseclose.jpg",
         alt: "Profile picture of Rose, a close-up photo of a rose" }, // not saved on Ilya's phone
       { name: "Hayden", colour: "4", initials: "HP" },
-      { name: "Jane", colour: "3", land: true, pic: "https://www.shutterstock.com/shutterstock/photos/1100283806/display_1500/stock-photo-beautiful-lavender-flower-in-the-dalat-flower-park-selective-focus-1100283806.jpg",
+      { name: "Jane", colour: "3", pic: "https://images.squidge.org/images/2026/12/05/Lavender_Flower_Closeup.jpg",
         alt: "Profile picture of Jane, a lavender flower" }, // Shane, saved as Jane on Ilya's phone
       { name: "Jackie Pike", colour: "9", initials: "JP" } // only in the chat as a shared contact
     ],
@@ -202,17 +202,17 @@ window.FB_EXAMPLES = [
     label: "Twitter/X: a timeline of tweets",
     cast: [
       { name: "Ilya", profile: "ilya" },
-      { name: "Hockey Fan", handle: "hockeyfan", pic: "https://images.squidge.org/images/2026/11/16/HockeyBlur.png", alt: "Profile picture of hockeyfan, a blurred photo of a hockey game" },
+      { name: "Hockey Fan", handle: "hockeyfan", pic: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", alt: "Profile picture of hockeyfan, a blurred photo of a hockey game" },
       { name: "Scott Hunter", handle: "SHunter", colour: "6", initials: "SH" },
       { name: "Yuna", profile: "yuna" },
-      { name: "Shane Hollander is my babygirl", handle: "SharksSwim", pic: "https://images.squidge.org/images/2026/11/16/Goalie.png", alt: "Profile picture of SharksSwim, a hockey goalie" },
-      { name: "Pace Off", handle: "Pace_Off_Puckers", pic: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Profile picture of Pace_Off_Puckers, a hockey goal" },
+      { name: "Shane Hollander is my babygirl", handle: "SharksSwim", pic: "https://images.squidge.org/images/2026/12/05/Goalie.png", alt: "Profile picture of SharksSwim, a hockey goalie" },
+      { name: "Pace Off", handle: "Pace_Off_Puckers", pic: "https://images.squidge.org/images/2026/12/05/Goal.png", alt: "Profile picture of Pace_Off_Puckers, a hockey goal" },
       { name: "Geri", handle: "Geronimum", colour: "2", showInitials: false },
       { name: "hayley", handle: "hockeyhayley", colour: "2" }
     ],
     chat: { type: "twfeed", app: "app", pov: "Ilya", povCls: true, tabs: "Metros Fans\nHockey Twitter" },
     msgs: [
-      ["Hockey Fan", "Can't believe that overtime goal.", { time: "2h", hasVideo: true, vidMode: "still", vPic: "https://images.squidge.org/images/2026/11/16/Goal.png", vAlt: "Video: the overtime goal, filmed off the TV", replies: "1", reposts: "3", likes: "13", views: "351", saveClick: true }],
+      ["Hockey Fan", "Can't believe that overtime goal.", { time: "2h", hasVideo: true, vidMode: "still", vPic: "https://images.squidge.org/images/2026/12/05/Goal.png", vAlt: "Video: the overtime goal, filmed off the TV", replies: "1", reposts: "3", likes: "13", views: "351", saveClick: true }],
       ["Scott Hunter", "no comment. #NoComment", { time: "5m", verified: true, qName: "Reporter", qHandle: "sportsdesk", qText: "Sources say the trade is happening.",
         note: "Readers added context: the trade has not been confirmed.", replies: "77", reposts: "912", likes: "8,204", views: "222K", saveClick: true }],
       ["Yuna", "Cat sitting again.", { time: "2h", label: "Only people in @MetrosMomager's Twitter Circle can see this Tweet.", likeClick: false,
@@ -313,7 +313,7 @@ window.FB_EXAMPLES = [
     chat: { type: "twfeed", era: "tw2016", pov: "Shane", badge: "3", twcNav: true },
     msgs: [
       ["Zim", "Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. #preseason", { time: "3h", label: "Shane Hollander Retweeted",
-        hasPics: true, photos: [{ url: "https://images.squidge.org/images/2026/11/16/HockeyBlur.png", alt: "A blurry photo of rookie camp on the ice" }], replies: "14", reposts: "52", likes: "310" }],
+        hasPics: true, photos: [{ url: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", alt: "A blurry photo of rookie camp on the ice" }], replies: "14", reposts: "52", likes: "310" }],
       ["Holster", "nearly lost my lunch watching Shane try and swing a baseball bat", { time: "33m", chain: true, replies: "7", reposts: "27", likes: "173" }],
       ["Rose", "now you know how it feels watching you try to play defence", { time: "27s", replying: "@HolsterInLaw", reposts: "1", likes: "8", liked: true }],
       ["Stan", "If there's one thing I've learnt it's that you're always right", { time: "5h", label: "Rose Landry liked", labelIcon: "like",
@@ -338,13 +338,13 @@ window.FB_EXAMPLES = [
       { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }, { name: "Luca", profile: "luca" }, { name: "Yuna", profile: "yuna" },
       { name: "Scott", colour: "6", initials: "SH", ighandle: "scott.h" }, { name: "Hayden", colour: "4", initials: "HP", ighandle: "hayden.pike" },
       { name: "Kip Grady", colour: "7", ighandle: "smudged.charcoal" },
-      { name: "gemma_bakes", colour: "5", pic: ROSEPIC, alt: "Profile picture of Gemma, a close-up photo of a rose" },
-      { name: "shane.h", colour: "1", pic: ROSEPIC, alt: "Profile picture of shane.h" },
+      { name: "gemma_bakes", colour: "5", pic: ROSEPIC, alt: "Profile picture of Gemma, a close-up photo of a rose", land: true },
+      { name: "shane.h", colour: "1", pic: ROSEPIC, alt: "Profile picture of shane.h", land: true },
       { name: "scott.h", colour: "2", pic: LILYPIC, alt: "Profile picture of scott.h", land: true },
-      { name: "jane_t", colour: "3", pic: LAVPIC, alt: "Profile picture of jane_t", land: true },
+      { name: "jane_t", colour: "3", pic: LAVPIC, alt: "Profile picture of jane_t" },
       { name: "Sam", colour: "8", pic: CAT2, alt: "Profile picture of Sam, a black and white cat screaming at the camera" },
       { name: "Ash", colour: "9", pic: LILYPIC, alt: "Profile picture of Ash, a close-up photo of an Asiatic lily", land: true },
-      { name: "Mar", colour: "10", pic: LAVPIC, alt: "Profile picture of Mar, a lavender flower", land: true }],
+      { name: "Mar", colour: "10", pic: LAVPIC, alt: "Profile picture of Mar, a lavender flower" }],
     chat: { type: "igfeed", pov: "Ilya", top: "new", igStories: true, myStory: true, stories: "Rose (close)\nShane\nLuca\nScott" },
     msgs: [
       ["Rose", "made enough for the whole committee. nobody came. <<#galaprep>>", { time: "20 minutes ago", under: "Ottawa, Ontario", capName: "RoseLandry",
@@ -354,10 +354,10 @@ window.FB_EXAMPLES = [
         under: "Boney M. - Rasputin", capName: "hollanderswife", photos: [{ url: MACK, alt: MACKALT }], likes: "2,431", cmCount: "84", reposts: "12",
         likesLine: "faces", faces: ["shane.h", "scott.h", "jane_t"], likedBy: "shane.h", viewAll: true, comments: "shane.h: why are you awake\nscott.h: I see you 👀" }],
       ["Shane", "sunday meal prep with my favourite sous chefs 🍓 <<#mealprep>>", { time: "2 hours ago", under: "Ottawa, Ontario", capName: "shanehollanderhockeyplayer",
-        photos: [{ url: "https://picsum.photos/id/292/600/600.jpg", alt: "Chopped onion and other veg on a wooden board" },
-          { url: "https://picsum.photos/id/429/600/600.jpg", alt: "A white bowl full of raspberries" },
-          { url: "https://picsum.photos/id/488/600/600.jpg", alt: "A collection of uncooked vegetables in a roasting pan" },
-          { url: "https://picsum.photos/id/1080/600/600.jpg", alt: "A close-up of several boxes full of ripe strawberries" }],
+        photos: [{ url: "https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg", alt: "Chopped onion, carrot and celery in a dish" },
+          { url: "https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg", alt: "A toasted sandwich and red cabbage on a plate" },
+          { url: "https://images.squidge.org/images/2026/12/05/Chicken_and_vegetables_roasted.jpg", alt: "Roast chicken and vegetables on a plate" },
+          { url: "https://images.squidge.org/images/2026/12/05/Garden_Strawberries_in_Germany.jpg", alt: "A glass bowl full of strawberries" }],
         tags: [["Ilya", "none", false, false, true, "Ilya Rozanov"], ["Yuna", "following", false, false, true, "Yuna Hollander"], ["Kip Grady", "follow", false, true]],
         likes: "18.6K", likesLine: "none", cmCount: "402", comments: "ilya.r: I ate the strawberries. sorry" }],
       ["Scott", "opening day. thank you all for coming", { time: "2 hours ago", verified: true, under: "New York, New York",
@@ -398,7 +398,7 @@ window.FB_EXAMPLES = [
       ["Ilya", "what time on saturday?"],
       ["Shane", "7. don't be late", { reply: 7 }],
       ["Ilya", "I am never late", { reply: 8 }],
-      ["Shane", "", { photos: [{ url: "https://picsum.photos/id/429/600/600.jpg", alt: "A white bowl full of raspberries" }] }],
+      ["Shane", "", { photos: [{ url: "https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg", alt: "A toasted sandwich and red cabbage on a plate" }] }],
       ["Shane", "", { voice: "0:09" }],
       ["Ilya", "are you coming or not", { status: "Seen" }],
       ["typing", "", { by: "Shane" }]
@@ -426,10 +426,10 @@ window.FB_EXAMPLES = [
     chat: { type: "igfeed", era: "igc12", pov: "Ilya", top: "new", myStory: false, igNav: true },
     msgs: [
       ["Shane", "first time making borscht. mom says it's wrong <<#homecooking>>", { time: "5h", under: "Montreal, Quebec", capName: "shanehollanderhockeyplayer",
-        photos: [{ url: "https://picsum.photos/id/292/600/800.jpg", alt: "Chopped onion and other veg on a wooden board" }], likes: "48", likesLine: "count", cmCount: "2",
+        photos: [{ url: "https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg", land: true, alt: "Chopped onion, carrot and celery in a dish" }], likes: "48", likesLine: "count", cmCount: "2",
         comments: "MetrosMomager: it's not wrong, it's different ❤️\nilya.r: It is wrong" }],
       ["Ilya", "watched it 40 times. will watch it 40 more <<#shanehollander>>", { time: "10w", acc: "shanewife", story: true, under: "Bell Centre", capName: "hollanderswife",
-        photos: [{ url: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Video: Shane's overtime goal, filmed off the TV", land: true }], vidMode: "still",
+        photos: [{ url: "https://images.squidge.org/images/2026/12/05/Goal.png", alt: "Video: Shane's overtime goal, filmed off the TV", land: true }], vidMode: "still",
         likes: "131", likeClick: false, likesLine: "count", cmCount: "9" }]
     ]
   },
@@ -440,9 +440,9 @@ window.FB_EXAMPLES = [
     msgs: [
       ["Rose", "night shoots. send snacks", { time: "2 hours ago", under: "Los Angeles, California", capName: "RoseLandry",
         photos: [{ desc: "A photo of a film set at night, with a ring of lights round an empty chair" }], likes: "9,804", likesLine: "count", cmCount: "210", comments: "shane.h: on their way" }],
-      ["Shane", "market haul 🍓 <<#offseason>>", { time: "1 day ago", under: "Ottawa, Ontario", capName: "shanehollanderhockeyplayer",
-        photos: [{ url: "https://picsum.photos/id/429/600/600.jpg", alt: "A white bowl full of raspberries" },
-          { url: "https://picsum.photos/id/1080/600/600.jpg", alt: "A close-up of several boxes full of ripe strawberries" }],
+      ["Shane", "lunch, then the market 🍓 <<#offseason>>", { time: "1 day ago", under: "Ottawa, Ontario", capName: "shanehollanderhockeyplayer",
+        photos: [{ url: "https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg", alt: "A toasted sandwich and red cabbage on a plate" },
+          { url: "https://images.squidge.org/images/2026/12/05/Garden_Strawberries_in_Germany.jpg", alt: "A glass bowl full of strawberries" }],
         likes: "12.1K", likesLine: "count", likesCount: "12,140", cmCount: "288" }]
     ]
   },
@@ -468,7 +468,7 @@ window.FB_EXAMPLES = [
     chat: {type: "tbfeed", top: "plain", tbTabs: true, tbTab: "0", tbNav: true, tbNavOn: "0"},
     msgs: [
       ["Luca", "Commissions are closed right now, sorry!\nBut a cat in armour is a very good idea and I might steal it.", {time: "37m ago", acc: "art", likes: "89", replies: "4", asks: [{who: "benchwarmer88", verb: "asked", text: "Do you take commissions? I would like a drawing of my cat as a knight"}], tbTags: "#answered #knight cat agenda", reblogs: "12"}],
-      ["Luca", "the fridge saga continues\n[photos]\nupdate: he has not learned to close the fridge. <<@oghollanovtruther>> he still does not have a job", {time: "1h ago", photos: [{url: "https://images.squidge.org/images/2026/11/16/Cat1.jpg", alt: "Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind"}, {url: "https://images.squidge.org/images/2026/11/16/Cat3.jpg", alt: "Black and white cat holding out a paw daintily, on a beige and green cat tree", land: true}, {url: "https://images.squidge.org/images/2026/11/16/Cat4.jpg", alt: "Black and white cat sitting in an opened red suitcase, on a red patterned rug"}], likes: "612", replies: "9", rows: "1 2", tbTags: "#cats #the fridge saga", reblogs: "146"}],
+      ["Luca", "the fridge saga continues\n[photos]\nupdate: he has not learned to close the fridge. <<@oghollanovtruther>> he still does not have a job", {time: "1h ago", photos: [{url: "https://images.squidge.org/images/2026/12/05/Cat1.jpg", alt: "Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind"}, {url: "https://images.squidge.org/images/2026/12/05/Cat3.jpg", alt: "Black and white cat holding out a paw daintily, on a beige and green cat tree", land: true}, {url: "https://images.squidge.org/images/2026/12/05/Cat4.jpg", alt: "Black and white cat sitting in an opened red suitcase, on a red patterned rug"}], likes: "612", replies: "9", rows: "1 2", tbTags: "#cats #the fridge saga", reblogs: "146"}],
       ["Rose", "", {time: "1h ago", reblog: true, rbFrom: "alliknowishockey", rbQuiet: true, likes: "1,307", tbLike: true, replies: "3", quote: "I go where I want.", source: "Scott Hunter, to a very brave reporter", tbTags: "#iconic #no further questions", reblogs: "418"}],
       ["rinkrat", "", {time: "2h ago", likes: "2,079", replies: "22", chat: "Shane: why are you awake\nIlya: thinking\nShane: that's never good", tbTags: "#hollanov #this is how I imagine every night", reblogs: "803"}]
     ]
@@ -504,7 +504,7 @@ window.FB_EXAMPLES = [
   {
     label: "Email: a Gmail thread",
     cast: [{ name: "Yuna", profile: "yuna" },
-      { name: "Ilya Rozanov", pic: "https://64.media.tumblr.com/2f5204e07f5dc3467a42508584f56c7d/188bbfab996df056-77/s400x600/e139f3e69f9be02470797bbd3505a69cc26def70.pnj" },
+      { name: "Ilya Rozanov", pic: "https://images.squidge.org/images/2026/12/05/Ilyapfp3.png" },
       { name: "Shane Hollander", colour: "5" }],
     chat: { type: "mail", look: "gm", headBtns: "", title: "", btns: "Reply\nReply all\nForward", subject: "Sunday dinner", gmLabel: "Inbox", mails: [
       { from: "Yuna", name: "Yuna Hollander", date: "Jan 25, 5:38 AM", to: "to me, Ilya",
@@ -549,7 +549,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Discord channel: a server channel",
-    cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "jackiepike", colour: "8", pic: "https://images.squidge.org/images/2026/11/16/Goal.png", alt: "Profile picture of jackiepike, a hockey goal" },
+    cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "jackiepike", colour: "8", pic: "https://images.squidge.org/images/2026/12/05/Goal.png", alt: "Profile picture of jackiepike, a hockey goal" },
       { name: "RideBot", colour: "7", showInitials: false }, { name: "Ilya", profile: "ilya" }, { name: "Luca", profile: "luca" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
     chat: { type: "dc", title: "thanksgiving-rides", sub: "who's driving who to the cottage", dcEmojis: "pleading " + PLEADING, typers: ["Luca", "haydenpike"] },
     msgs: [
@@ -594,7 +594,7 @@ window.FB_EXAMPLES = [
   {
     label: "Discord DM: a one-to-one DM",
     cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }],
-    chat: { type: "dcdm", chan: "dm", dcStatus: "idle", dcEmojis: "rainbowcheer https://images.squidge.org/images/2026/12/01/RainbowCheer.gif Rainbow Cheer", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, bar: "typed", barText: "you're a legend", cursor: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya",
+    chat: { type: "dcdm", chan: "dm", dcStatus: "idle", dcEmojis: "rainbowcheer https://images.squidge.org/images/2026/12/05/RainbowCheer.gif Rainbow Cheer", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, bar: "typed", barText: "you're a legend", cursor: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya",
       dcStart: true, startServers: "2 Mutual Servers",
       startFaceList: [{ pic: PUCKPRIDE, alt: "Server icon: rainbow crossed hockey sticks" }, { pic: PUCK, alt: "Server icon: a hockey puck" }],
       startBtnList: [{ text: "Add Friend", colour: "blue" }, { text: "Block", colour: "" }, { text: "Report Spam", colour: "red" }] },
@@ -725,7 +725,7 @@ window.FB_EXAMPLES = [
     // Part 7 of Ilya's Big Gay Bromance: lots of WhatsApp chats on Ilya's phone and a tweet, with the story text left out
     label: "Many Chats, different types",
     // the fic's own profiles: they go in the profile CSS box, as if pasted in
-    pasted: "/* PROFILE: Scott Hunter */\n#workskin .pfp.pfp-scott { background-image: url(https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png); }\n#workskin .wa .who.pfp-scott, #workskin .dc .who.pfp-scott { color: #8e5cc7; }\n#workskin .name.pfp-scott::before { content: \"Scott Hunter\"; }\n#workskin .pov-ilya .name.pfp-scott::before { content: \"Old Man Scott\"; }\n#workskin .handle.pfp-scott::after { content: \"HunterScott\"; }\n\n/* PROFILE: Ryan Price */\n#workskin .pfp.pfp-ryan { background-image: url(https://images.squidge.org/images/2026/11/20/ryan-price-pfp-1.jpg); }\n#workskin .wa .who.pfp-ryan, #workskin .dc .who.pfp-ryan { color: #1f9e5a; }\n#workskin .name.pfp-ryan::before { content: \"Ryan Price\"; }\n#workskin .pov-ilya .name.pfp-ryan::before { content: \"Hockey Bear\"; }\n#workskin .handle.pfp-ryan::after { content: \"PRyan\"; }\n/* the picture Ilya gives him when he saves him as Hockey Bear */\n#workskin .pov-ilya .pfp.pfp-ryan { background-image: url(https://images.squidge.org/images/2026/11/20/BearPrideHeart.png); }\n\n/* Shane (the Megaskin's own profile): a different picture on WhatsApp in this series */\n#workskin .wa .pfp.pfp-shane { background-image: url(https://images.squidge.org/images/2026/11/16/HockeyBlur.png); }\n\n/* GROUP: the gay hockey players' group chat (\"Canada is most gay\" / \"Canada has best gays\").\n   Use <span class=\"pfp pfp-gc-canada\"></span> in the group's header picture. */\n#workskin .name.pfp-gc-canada::before { content: \"Canada is most gay\"; }\n#workskin .pfp.pfp-gc-canada { background-image: url(https://images.squidge.org/images/2026/11/20/canadahockey.jpg); }",
+    pasted: "/* PROFILE: Scott Hunter */\n#workskin .pfp.pfp-scott { background-image: url(https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png); }\n#workskin .wa .who.pfp-scott, #workskin .dc .who.pfp-scott { color: #8e5cc7; }\n#workskin .name.pfp-scott::before { content: \"Scott Hunter\"; }\n#workskin .pov-ilya .name.pfp-scott::before { content: \"Old Man Scott\"; }\n#workskin .handle.pfp-scott::after { content: \"HunterScott\"; }\n\n/* PROFILE: Ryan Price */\n#workskin .pfp.pfp-ryan { background-image: url(https://images.squidge.org/images/2026/11/20/ryan-price-pfp-1.jpg); }\n#workskin .wa .who.pfp-ryan, #workskin .dc .who.pfp-ryan { color: #1f9e5a; }\n#workskin .name.pfp-ryan::before { content: \"Ryan Price\"; }\n#workskin .pov-ilya .name.pfp-ryan::before { content: \"Hockey Bear\"; }\n#workskin .handle.pfp-ryan::after { content: \"PRyan\"; }\n/* the picture Ilya gives him when he saves him as Hockey Bear */\n#workskin .pov-ilya .pfp.pfp-ryan { background-image: url(https://images.squidge.org/images/2026/12/05/BearPrideHeart.png); }\n\n/* Shane (the Megaskin's own profile): a different picture on WhatsApp in this series */\n#workskin .wa .pfp.pfp-shane { background-image: url(https://images.squidge.org/images/2026/12/05/HockeyBlur.png); }\n\n/* GROUP: the gay hockey players' group chat (\"Canada is most gay\" / \"Canada has best gays\").\n   Use <span class=\"pfp pfp-gc-canada\"></span> in the group's header picture. */\n#workskin .name.pfp-gc-canada::before { content: \"Canada is most gay\"; }\n#workskin .pfp.pfp-gc-canada { background-image: url(https://images.squidge.org/images/2026/11/20/canadahockey.jpg); }",
     cast: [{ name: "Ilya", profile: "ilya" }, { name: "Shane", profile: "shane" }, { name: "Scott", profile: "scott" },
       { name: "Ryan", profile: "ryan" }, { name: "Canada group", profile: "gc-canada" }],
     chats: [
