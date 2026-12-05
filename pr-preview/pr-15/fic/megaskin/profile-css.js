@@ -13,7 +13,7 @@
     { key: "imsg", label: "iMessage", sel: ["imsg"], nohandle: true },
     { key: "wa", label: "WhatsApp", sel: ["wa"], nohandle: true },
     { key: "gr", label: "Grindr", sel: ["gr"], nohandle: true },
-    { key: "tw", label: "Twitter/X", sel: ["tw", "tw-reply", "twc12", "twc16"], namesel: ["tw", "tw-reply", "twdm", "twc12", "twc16"] },
+    { key: "tw", label: "Twitter/X", sel: ["tw", "tw-reply", "twdm", "twc12", "twc16"], namesel: ["tw", "tw-reply", "twdm", "twc12", "twc16"] },
     { key: "ig", label: "Instagram", sel: ["ig", "igdm"] },
     { key: "tb", label: "Tumblr", sel: ["tb"] },
     { key: "gm", label: "Email", sel: ["gm", "mail"], nohandle: true },
