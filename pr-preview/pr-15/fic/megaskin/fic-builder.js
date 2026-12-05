@@ -8561,6 +8561,13 @@
     else if (nb.type === "igfeed" || nb.type === "igone") { nb.era = look; if (look === "igc12") nb.theme = ""; }
     else if (nb.type === "fbfeed" || nb.type === "fbone") { nb.fbLook = look; if (!fbDarkOk(nb)) nb.theme = ""; }
     else if (isMail(nb)) { mailLookChange(nb, look); nb.look = look; var ml = mailLook(look); if (!ml || !ml.can.dark) nb.theme = ""; }
+    // single tweets and posts start with one blank post, so there's something to fill in
+    if (/^(twone|igone|tbone|tbold|fbone|rdone)$/.test(nb.type) && !nb.msgs.length) {
+      var who = char(nb.pov) ? nb.pov : S.cast[0] && S.cast[0].id;
+      if (!who) { var someone = newChar("Someone"); S.cast.push(someone); who = someone.id; }
+      nb.msgs.push(newMsg(who, "", ""));
+      if (nb.type === "tbold") nb.msgs[0].oldStyle = true;
+    }
     return nb;
   }
   ["feed", "chat", "mail"].forEach(function (k) {
