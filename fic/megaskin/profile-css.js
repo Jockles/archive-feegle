@@ -6,7 +6,8 @@
 //   apps: { tw: {pic, name, handle}, ig: {...}, tb: {...}, gm: {pic, name}, dc: {...} },
 //   dccol (a colour, or empty for none), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
 //   saved: [{owner, as, pic}] (what they're saved as, and an optional picture, on someone's phone), accounts: [{acc, app, pic, name, handle, sq}],
-//   wallcol (a colour, or empty for none), wallpic
+//   wallcol (a colour, or empty for none), wallpic,
+//   only (optional: the app classes in use, so rules for other apps are left out), without (optional: app classes to leave out)
 // and returns { css, slug, p, name }.
 (function () {
   var APPS = [
@@ -43,6 +44,9 @@
     var p = "pfp-" + slug;
     var apps = d.apps || {};
     var L = [];
+    // an app's rules are only written when its class is in use
+    function use(c) { return (!d.only || d.only.indexOf(c) >= 0) && (!d.without || d.without.indexOf(c) < 0); }
+    function sel(a, names) { return (names ? a.namesel || a.sel : a.sel).filter(use); }
     L.push("/* PROFILE: " + (name || slug).replace(/\*\//g, "") + " */");
     var pic = url(d.pic);
     // no circle colour (piccol empty) leaves background-color out
@@ -50,21 +54,21 @@
     if (circle) L.push("#workskin .pfp." + p + " {" + circle + " }");
     APPS.forEach(function (a) {
       var u = url((apps[a.key] || {}).pic);
-      if (u) L.push(list(a.sel, ".pfp." + p) + " { background-image: " + u + "; }");
+      if (u && sel(a).length) L.push(list(sel(a), ".pfp." + p) + " { background-image: " + u + "; }");
     });
-    L.push("#workskin .wa .who." + p + ", #workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.namecol + "; }");
-    if (d.tbsq) L.push("#workskin .tb .pfp." + p + " { border-radius: 15%; }");
-    if (d.dccol) L.push("#workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.dccol + "; }");
+    if (use("wa") || use("dc")) L.push("#workskin .wa .who." + p + ", #workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.namecol + "; }");
+    if (d.tbsq && use("tb")) L.push("#workskin .tb .pfp." + p + " { border-radius: 15%; }");
+    if (d.dccol && use("dc")) L.push("#workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.dccol + "; }");
     // a server tag: the letters, with an emoji before them, or a picture (which needs room on the left)
     var tagpic = url(d.dctagpic), tag = t(d.dctag), tagtext = t((tagpic ? "" : t(d.dctagemoji) + " ") + tag);
-    if (tag || tagpic) {
+    if ((tag || tagpic) && use("dc")) {
       if (tagtext) L.push("#workskin .dc .dc-tag." + p + "::before { content: " + str(tagtext) + "; }");
       if (tagpic) L.push("#workskin .dc .dc-tag." + p + " { background-image: " + tagpic + "; padding-left: 1.125rem; }");
     }
     if (name) L.push("#workskin .name." + p + "::before { content: " + str(name) + "; }");
     APPS.forEach(function (a) {
       var n = t((apps[a.key] || {}).name);
-      if (n) L.push(list(a.namesel || a.sel, ".name." + p + "::before") + " { content: " + str(n) + "; }");
+      if (n && sel(a, true).length) L.push(list(sel(a, true), ".name." + p + "::before") + " { content: " + str(n) + "; }");
     });
     (d.saved || []).forEach(function (s) {
       var o = slugify(s.owner), as = t(s.as), u = url(s.pic);
@@ -75,16 +79,16 @@
     if (hd) L.push("#workskin .handle." + p + "::after { content: " + str(hd) + "; }");
     APPS.forEach(function (a) {
       var hh = a.nohandle ? "" : h((apps[a.key] || {}).handle);
-      if (hh) L.push(list(a.namesel || a.sel, ".handle." + p + "::after") + " { content: " + str(hh) + "; }");
+      if (hh && sel(a, true).length) L.push(list(sel(a, true), ".handle." + p + "::after") + " { content: " + str(hh) + "; }");
     });
     var e = t(d.email);
     if (e) L.push("#workskin .email." + p + "::after { content: " + str(e) + "; }");
     (d.accounts || []).forEach(function (x) {
       var acc = slugify(x.acc), a = app(x.app);
-      if (!acc || !a) return;
+      if (!acc || !a || !sel(a, true).length) return;
       acc = "acc-" + acc;
-      var k = "." + p + "." + acc, all = a.namesel || a.sel, u = url(x.pic), xn = t(x.name), xh = h(x.handle);
-      var shape = a.key !== "tb" ? "" : x.sq ? "15%" : d.tbsq ? "50%" : "";
+      var k = "." + p + "." + acc, all = sel(a, true), u = url(x.pic), xn = t(x.name), xh = h(x.handle);
+      var shape = a.key !== "tb" || !use("tb") ? "" : x.sq ? "15%" : d.tbsq ? "50%" : "";
       if (u || xn || xh || shape) L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s extra " + (a.key === "gm" ? "email address" : a.label + " account") + ": " + acc + " */");
       if (u) L.push(list(all, ".pfp" + k) + " { background-image: " + u + "; }");
       if (shape) L.push("#workskin .tb .pfp" + k + " { border-radius: " + shape + "; }");
@@ -92,8 +96,8 @@
       if (xh) L.push(a.key === "gm" ? "#workskin .email" + k + "::after { content: " + str(xh) + "; }" : list(all, ".handle" + k + "::after") + " { content: " + str(xh) + "; }");
     });
     var wp = url(d.wallpic);
-    if (wp) L.push("#workskin .mob.wa.pov-" + slug + " { background-color: " + (d.wallcol || d.wallcolDefault || "#dfeaf6") + "; background-image: " + wp + "; background-size: cover; background-position: center; }");
-    else if (d.wallcol) L.push("#workskin .mob.wa.pov-" + slug + " { background: " + d.wallcol + "; }");
+    if (wp && use("wa")) L.push("#workskin .mob.wa.pov-" + slug + " { background-color: " + (d.wallcol || d.wallcolDefault || "#dfeaf6") + "; background-image: " + wp + "; background-size: cover; background-position: center; }");
+    else if (d.wallcol && use("wa")) L.push("#workskin .mob.wa.pov-" + slug + " { background: " + d.wallcol + "; }");
     return { css: L.join("\n"), slug: slug, p: p, name: name || slug };
   }
 
