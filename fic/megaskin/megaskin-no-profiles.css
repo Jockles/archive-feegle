@@ -10556,7 +10556,8 @@
 #workskin .mob.fb.fbc13,
 #workskin .fbc13 .mob.fb { border: 1px solid #c4cde0; border-radius: 3px; color: #141823; }
 #workskin .fb-feed.fbc13 .mob.fb { margin: 0.55em 0.5em; }
-#workskin .fbc13 .avatar { border-radius: 0; }
+#workskin .fbc13 .avatar,
+#workskin .fbc13 .avatar .pfp { border-radius: 0; }
 #workskin .fbc13 .top .who { color: #3b5998; }
 #workskin .fbc13 .top .detail,
 #workskin .fbc13 .counts { color: #9197a3; }
