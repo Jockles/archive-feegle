@@ -506,7 +506,7 @@ window.FB_EXAMPLES = [
     cast: [{ name: "Yuna", profile: "yuna" },
       { name: "Ilya Rozanov", pic: "https://images.squidge.org/images/2026/12/05/Ilyapfp3.png" },
       { name: "Shane Hollander", colour: "5" }],
-    chat: { type: "mail", look: "gm", headBtns: "", title: "", btns: "Reply\nReply all\nForward", subject: "Sunday dinner", gmLabel: "Inbox", mails: [
+    chat: { type: "mail", look: "gm", headBtns: "", title: "", btns: "Reply\nReply all\nForward", subject: "Sunday dinner", gmLabel: "Inbox", gmTop: true, gmReact: true, gmRound: true, noReplyAll: true, mails: [
       { from: "Yuna", name: "Yuna Hollander", date: "Jan 25, 5:38 AM", to: "to me, Ilya",
         body: "Hi both,\n\nDinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have *half* of the last one.\n\nLove, Mom" },
       { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 25, 9:12 AM", to: "to Yuna, me", body: "Yuna, the cake was a gift.\n\nI will bring a smaller one." },
