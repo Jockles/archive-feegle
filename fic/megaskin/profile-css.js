@@ -52,10 +52,19 @@
     // no circle colour (piccol empty) leaves background-color out
     var circle = (d.piccol ? " background-color: " + d.piccol + ";" : "") + (pic ? " background-image: " + pic + ";" : "");
     if (circle) L.push("#workskin .pfp." + p + " {" + circle + " }");
-    APPS.forEach(function (a) {
-      var u = url((apps[a.key] || {}).pic);
-      if (u && sel(a).length) L.push(list(sel(a), ".pfp." + p) + " { background-image: " + u + "; }");
-    });
+    // apps with the same picture, name or handle share one rule, with one app per line
+    function same(get, names, tail, body) {
+      var done = [];
+      APPS.forEach(function (a) {
+        var v = get(a), cls = sel(a, names);
+        if (!v || !cls.length || done.indexOf(v) >= 0) return;
+        done.push(v);
+        var all = [], n = 0;
+        APPS.forEach(function (b) { if (get(b) === v && sel(b, names).length) { all = all.concat(sel(b, names)); n++; } });
+        L.push((n > 1 ? all.map(function (c) { return "#workskin ." + c + " " + tail; }).join(",\n") : list(all, tail)) + " { " + body(v) + " }");
+      });
+    }
+    same(function (a) { return url((apps[a.key] || {}).pic); }, false, ".pfp." + p, function (u) { return "background-image: " + u + ";"; });
     if (use("wa") || use("dc")) L.push("#workskin .wa .who." + p + ", #workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.namecol + "; }");
     if (d.tbsq && use("tb")) L.push("#workskin .tb .pfp." + p + " { border-radius: 15%; }");
     if (d.dccol && use("dc")) L.push("#workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.dccol + "; }");
@@ -66,10 +75,7 @@
       if (tagpic) L.push("#workskin .dc .dc-tag." + p + " { background-image: " + tagpic + "; padding-left: 1.125rem; }");
     }
     if (name) L.push("#workskin .name." + p + "::before { content: " + str(name) + "; }");
-    APPS.forEach(function (a) {
-      var n = t((apps[a.key] || {}).name);
-      if (n && sel(a, true).length) L.push(list(sel(a, true), ".name." + p + "::before") + " { content: " + str(n) + "; }");
-    });
+    same(function (a) { return t((apps[a.key] || {}).name); }, true, ".name." + p + "::before", function (n) { return "content: " + str(n) + ";"; });
     (d.saved || []).forEach(function (s) {
       var o = slugify(s.owner), as = t(s.as), u = url(s.pic);
       if (o && as) L.push("#workskin .pov-" + o + " .name." + p + "::before { content: " + str(as) + "; }");
@@ -77,10 +83,7 @@
     });
     var hd = h(d.handle);
     if (hd) L.push("#workskin .handle." + p + "::after { content: " + str(hd) + "; }");
-    APPS.forEach(function (a) {
-      var hh = a.nohandle ? "" : h((apps[a.key] || {}).handle);
-      if (hh && sel(a, true).length) L.push(list(sel(a, true), ".handle." + p + "::after") + " { content: " + str(hh) + "; }");
-    });
+    same(function (a) { return a.nohandle ? "" : h((apps[a.key] || {}).handle); }, true, ".handle." + p + "::after", function (hh) { return "content: " + str(hh) + ";"; });
     var e = t(d.email);
     if (e) L.push("#workskin .email." + p + "::after { content: " + str(e) + "; }");
     (d.accounts || []).forEach(function (x) {
