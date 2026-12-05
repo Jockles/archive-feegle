@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 21: Old Style Tumblr Posts CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=db5e9261" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=a7a31253" id="creator-style">
 </head>
 <body>
 <header>
@@ -162,13 +162,13 @@
 
 <h4 id="s21-6-1">21.6.1 The Picture Outside the Post</h4>
 
-<pre><code>#workskin .mob.tb.side { position: relative; overflow: visible; margin-left: 58px; }
+<pre><code>#workskin .mob.tb.side { position: relative; overflow: visible; margin-left: 58px; width: auto; max-width: 380px; }
 
 #workskin .mob.tb.side .top .avatar { position: absolute; top: 0; left: -56px; width: 46px; height: 46px; }
 
 #workskin .mob.tb.side::before { content: ''; position: absolute; top: 16px; left: -7px; width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 7px solid #ffffff; }</code></pre>
 
-<p><code>side</code> moves the post <code>58px</code> to the right and puts the picture in that gap. The little point is a triangle drawn with borders.</p>
+<p><code>side</code> moves the post <code>58px</code> to the right and puts the picture in that gap. <code>width: auto</code> lets the post shrink by that much on a phone, so it never runs off the screen. The little point is a triangle drawn with borders.</p>
 
 <details>
 <summary>How it works: the point</summary>
