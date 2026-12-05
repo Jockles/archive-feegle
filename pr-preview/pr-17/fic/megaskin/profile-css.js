@@ -1,0 +1,187 @@
+// Turns one character's profile details into megaskin profile CSS.
+// Shared by the Profile Maker and the Fic Builder, so both always write the same CSS.
+//
+// MegaskinProfile.css(p) takes:
+//   name, slug, pic, piccol, namecol, handle, email,
+//   apps: { tw: {pic, name, handle}, ig: {...}, tb: {...}, gm: {pic, name}, dc: {...} },
+//   dccol (a colour, or empty for none), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
+//   saved: [{owner, as, pic}] (what they're saved as, and an optional picture, on someone's phone), accounts: [{acc, app, pic, name, handle, sq}],
+//   wallcol (a colour, or empty for none), wallpic,
+//   only (optional: the app classes in use, so rules for other apps are left out), without (optional: app classes to leave out)
+// and returns { css, slug, p, name }.
+(function () {
+  var APPS = [
+    { key: "imsg", label: "iMessage", sel: ["imsg"], nohandle: true },
+    { key: "wa", label: "WhatsApp", sel: ["wa"], nohandle: true },
+    { key: "gr", label: "Grindr", sel: ["gr"], nohandle: true },
+    { key: "tw", label: "Twitter/X", sel: ["tw", "tw-reply", "twdm", "twc12", "twc16"], namesel: ["tw", "tw-reply", "twdm", "twc12", "twc16"] },
+    { key: "ig", label: "Instagram", sel: ["ig", "igdm"] },
+    { key: "tb", label: "Tumblr", sel: ["tb"] },
+    { key: "gm", label: "Email", sel: ["gm", "mail"], nohandle: true },
+    { key: "dc", label: "Discord", sel: ["dc"] },
+    { key: "fb", label: "Facebook", sel: ["fb", "fb-feed", "fbm"], nohandle: true },
+    { key: "rd", label: "Reddit", sel: ["rd", "rd-feed"] }
+  ];
+
+  // keep values safe inside CSS
+  function str(v) { return '"' + v.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[\r\n]+/g, " ") + '"'; }
+  function url(v) {
+    v = (v || "").trim();
+    if (!/^https?:\/\/[^\s"'()<>\\]+$/i.test(v)) return null;
+    return "url(" + v + ")";
+  }
+  function slugify(v) { return (v || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^[^a-z]+/, "").replace(/-+$/, ""); }
+  function list(classes, tail) {
+    return classes.map(function (c) { return "#workskin ." + c + " " + tail; }).join(", ");
+  }
+  function app(key) { return APPS.filter(function (a) { return a.key === key; })[0]; }
+  function t(v) { return (v || "").trim(); }
+  function h(v) { return t(v).replace(/^@/, ""); }
+
+  function css(d) {
+    var name = t(d.name);
+    var slug = slugify(d.slug) || "character";
+    var p = "pfp-" + slug;
+    var apps = d.apps || {};
+    var L = [];
+    // an app's rules are only written when its class is in use
+    function use(c) { return (!d.only || d.only.indexOf(c) >= 0) && (!d.without || d.without.indexOf(c) < 0); }
+    function sel(a, names) { return (names ? a.namesel || a.sel : a.sel).filter(use); }
+    L.push("/* PROFILE: " + (name || slug).replace(/\*\//g, "") + " */");
+    var pic = url(d.pic);
+    // no circle colour (piccol empty) leaves background-color out
+    var circle = (d.piccol ? " background-color: " + d.piccol + ";" : "") + (pic ? " background-image: " + pic + ";" : "");
+    if (circle) L.push("#workskin .pfp." + p + " {" + circle + " }");
+    // apps with the same picture, name or handle share one rule, with one app per line
+    function same(get, names, tail, body) {
+      var done = [];
+      APPS.forEach(function (a) {
+        var v = get(a), cls = sel(a, names);
+        if (!v || !cls.length || done.indexOf(v) >= 0) return;
+        done.push(v);
+        var all = [], n = 0;
+        APPS.forEach(function (b) { if (get(b) === v && sel(b, names).length) { all = all.concat(sel(b, names)); n++; } });
+        L.push((n > 1 ? all.map(function (c) { return "#workskin ." + c + " " + tail; }).join(",\n") : list(all, tail)) + " { " + body(v) + " }");
+      });
+    }
+    same(function (a) { return url((apps[a.key] || {}).pic); }, false, ".pfp." + p, function (u) { return "background-image: " + u + ";"; });
+    if (use("wa") || use("dc")) L.push("#workskin .wa .who." + p + ", #workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.namecol + "; }");
+    if (d.tbsq && use("tb")) L.push("#workskin .tb .pfp." + p + " { border-radius: 15%; }");
+    if (d.dccol && use("dc")) L.push("#workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.dccol + "; }");
+    // a server tag: the letters, with an emoji before them, or a picture (which needs room on the left)
+    var tagpic = url(d.dctagpic), tag = t(d.dctag), tagtext = t((tagpic ? "" : t(d.dctagemoji) + " ") + tag);
+    if ((tag || tagpic) && use("dc")) {
+      if (tagtext) L.push("#workskin .dc .dc-tag." + p + "::before { content: " + str(tagtext) + "; }");
+      if (tagpic) L.push("#workskin .dc .dc-tag." + p + " { background-image: " + tagpic + "; padding-left: 1.125rem; }");
+    }
+    if (name) L.push("#workskin .name." + p + "::before { content: " + str(name) + "; }");
+    same(function (a) { return t((apps[a.key] || {}).name); }, true, ".name." + p + "::before", function (n) { return "content: " + str(n) + ";"; });
+    (d.saved || []).forEach(function (s) {
+      var o = slugify(s.owner), as = t(s.as), u = url(s.pic);
+      if (o && as) L.push("#workskin .pov-" + o + " .name." + p + "::before { content: " + str(as) + "; }");
+      if (o && u) L.push("#workskin .pov-" + o + " .pfp." + p + " { background-image: " + u + "; }");
+    });
+    var hd = h(d.handle);
+    if (hd) L.push("#workskin .handle." + p + "::after { content: " + str(hd) + "; }");
+    same(function (a) { return a.nohandle ? "" : h((apps[a.key] || {}).handle); }, true, ".handle." + p + "::after", function (hh) { return "content: " + str(hh) + ";"; });
+    var e = t(d.email);
+    if (e) L.push("#workskin .email." + p + "::after { content: " + str(e) + "; }");
+    (d.accounts || []).forEach(function (x) {
+      var acc = slugify(x.acc), a = app(x.app);
+      if (!acc || !a || !sel(a, true).length) return;
+      acc = "acc-" + acc;
+      var k = "." + p + "." + acc, all = sel(a, true), u = url(x.pic), xn = t(x.name), xh = h(x.handle);
+      var shape = a.key !== "tb" || !use("tb") ? "" : x.sq ? "15%" : d.tbsq ? "50%" : "";
+      if (u || xn || xh || shape) L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s extra " + (a.key === "gm" ? "email address" : a.label + " account") + ": " + acc + " */");
+      if (u) L.push(list(all, ".pfp" + k) + " { background-image: " + u + "; }");
+      if (shape) L.push("#workskin .tb .pfp" + k + " { border-radius: " + shape + "; }");
+      if (xn) L.push(list(all, ".name" + k + "::before") + " { content: " + str(xn) + "; }");
+      if (xh) L.push(a.key === "gm" ? "#workskin .email" + k + "::after { content: " + str(xh) + "; }" : list(all, ".handle" + k + "::after") + " { content: " + str(xh) + "; }");
+    });
+    var wp = url(d.wallpic);
+    if (wp && use("wa")) L.push("#workskin .mob.wa.pov-" + slug + " { background-color: " + (d.wallcol || d.wallcolDefault || "#dfeaf6") + "; background-image: " + wp + "; background-size: cover; background-position: center; }");
+    else if (d.wallcol && use("wa")) L.push("#workskin .mob.wa.pov-" + slug + " { background: " + d.wallcol + "; }");
+    return { css: L.join("\n"), slug: slug, p: p, name: name || slug };
+  }
+
+  // The other way round: read one profile back out of some CSS (the skin, or pasted profiles),
+  // so it can be edited. Anything it doesn't recognise is left out.
+  function parse(text, slug) {
+    var d = { name: "", slug: slug, pic: "", piccol: "#888888", namecol: "#666666", handle: "", email: "",
+      apps: {}, dccol: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, saved: [], accounts: [], wallcol: "", wallpic: "" };
+    var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
+    var wall = new RegExp("\\.mob\\.wa\\.pov-" + slug + "(?![a-z0-9-])");
+    var appOf = {};
+    APPS.forEach(function (a) {
+      d.apps[a.key] = {};
+      a.sel.concat(a.namesel || []).forEach(function (c) { appOf[c] = a.key; });
+    });
+    function prop(body, name) { var m = body.match(new RegExp("(?:^|;)\\s*" + name + ":\\s*([^;]+)")); return m ? m[1].trim() : ""; }
+    function content(body) { var m = body.match(/content:\s*"((?:[^"\\]|\\.)*)"/); return m ? m[1].replace(/\\(.)/g, "$1") : ""; }
+    function link(body) { var m = body.match(/background-image:\s*url\(([^)]+)\)/); return m ? m[1].trim() : ""; }
+    function account(acc, app) {
+      var x = d.accounts.filter(function (a) { return a.acc === acc; })[0];
+      if (!x) { x = { acc: acc, app: app || "ig", pic: "", name: "", handle: "", sq: false }; d.accounts.push(x); }
+      if (app) x.app = app;
+      return x;
+    }
+    var rules = text.replace(/\/\*[\s\S]*?\*\//g, "").split("}");
+    rules.forEach(function (r) {
+      var i = r.indexOf("{"); if (i < 0) return;
+      var sel = r.slice(0, i).trim(), body = r.slice(i + 1).trim();
+      if (wall.test(sel) && !me.test(sel)) {
+        d.wallpic = link(body);
+        d.wallcol = prop(body, "background-color") || prop(body, "background");
+        return;
+      }
+      if (!me.test(sel)) return;
+      var sels = sel.split(",").map(function (x) { return x.trim(); });
+      var first = sels[0];
+      var apps = [];
+      sels.forEach(function (x) { var m = x.match(/^#workskin \.([a-z-]+) /); if (m && appOf[m[1]] && apps.indexOf(appOf[m[1]]) < 0) apps.push(appOf[m[1]]); });
+      var acc = (first.match(/\.acc-([a-z0-9-]+)/) || [])[1];
+      var pov = (first.match(/\.pov-([a-z0-9-]+) \.(name|pfp)\./) || []);
+      if (pov[1]) {
+        var sv = d.saved.filter(function (x) { return x.owner === pov[1]; })[0];
+        if (!sv) { sv = { owner: pov[1], as: "", pic: "" }; d.saved.push(sv); }
+        if (pov[2] === "name") sv.as = content(body); else sv.pic = link(body);
+        return;
+      }
+      if (/\.dc-tag\./.test(first)) {
+        if (/::before/.test(first)) {
+          var tm = content(body).match(/^(\S+) (.+)$/);
+          if (tm && !/[A-Za-z0-9]/.test(tm[1])) { d.dctagemoji = tm[1]; d.dctag = tm[2]; } else d.dctag = content(body);
+        } else d.dctagpic = link(body);
+        return;
+      }
+      if (/\.who\.|\.dc-name\./.test(first) && prop(body, "color")) {
+        if (/\.wa \.who\./.test(first)) d.namecol = prop(body, "color"); else d.dccol = prop(body, "color");
+        return;
+      }
+      var kind = /\.name\.[^ ]*::before/.test(first) ? "name" : /\.handle\.[^ ]*::after/.test(first) ? "handle" :
+        /\.email\.[^ ]*::after/.test(first) ? "email" : /\.pfp\.pfp-/.test(first) ? "pfp" : "";
+      if (kind === "email" && acc) { account(acc, "gm").handle = content(body); return; }
+      if (!kind) return;
+      if (acc) {
+        var x = account(acc, apps[0]);
+        if (kind === "pfp") { if (link(body)) x.pic = link(body); if (prop(body, "border-radius") === "15%") x.sq = true; }
+        else if (content(body)) x[kind] = content(body);
+        return;
+      }
+      if (!apps.length) {
+        if (kind === "pfp") { d.pic = link(body); if (prop(body, "background-color")) { d.piccol = prop(body, "background-color"); d.piccolSet = true; } }
+        else if (content(body)) d[kind] = content(body);
+        return;
+      }
+      apps.forEach(function (k) {
+        if (kind === "pfp") {
+          if (k === "tb" && prop(body, "border-radius") === "15%") d.tbsq = true;
+          else if (link(body)) d.apps[k].pic = link(body);
+        } else if (kind !== "email" && content(body)) d.apps[k][kind] = content(body);
+      });
+    });
+    return d;
+  }
+
+  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, url: url };
+})();

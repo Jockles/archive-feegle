@@ -1,0 +1,530 @@
+<p>This chapter goes through the CSS for the two Classic Instagram looks in the last chapter. Each one works with just the core (Core 1 and Core 1.1), and you only need the one for your fic's years.</p>
+
+<!-- contents -->
+
+<p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
+
+<h3>The 2012-16 CSS</h3>
+
+<h4>Getting the 2012-16 CSS</h4>
+
+<p>The 2012-16 CSS is here: <a href="css/instagram-classic-2012.css">jockles.com/fic/megaskin/css/instagram-classic-2012.css</a>. Paste the <a href="core-css.html">core</a> (Core 1) into your work skin first, then <a href="css/core-1-1-instagram.css">Core 1.1: Instagram</a>, then this underneath.</p>
+
+<h4>How the 2012-16 Module is Laid Out</h4>
+
+<p>The Instagram rules it uses are in Core 1.1, shared with the Instagram module, and they're taught in the <a href="instagram-css.html">Instagram CSS</a> chapter. In the module, the feed comes first, with the top bar and the row of buttons along the bottom, then a post, and the icons for the bottom row at the end. Every rule starts with <code>.ig-feed.igc12</code> or <code>.ig.igc12</code>, so it only changes posts and feeds that have the switch on. The font is set once on the whole feed:</p>
+
+<pre><code>#workskin .ig-feed.igc12 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }</code></pre>
+
+<h4>The 2012-16 Top Bar</h4>
+
+<pre><code>#workskin .ig-feed.igc12 .header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+#workskin .ig-feed.igc12 .header {
+  min-height: 2.4em;
+  padding: 0.25em 0.7em;
+  background: #125688;
+  color: #ffffff;
+}
+
+#workskin .ig-feed.igc12 .add,
+#workskin .ig-feed.igc12 .badge,
+#workskin .ig-feed.igc12 .ig-stories { display: none; }
+
+#workskin .ig-feed.igc12 .logo {
+  height: 2.1em;
+  margin-left: 1.6em;
+  background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-Logo-text-white.png);
+}
+
+#workskin .ig-feed.igc12 .header .icon {
+  width: 1.6em;
+  height: 1.6em;
+  background-image: url(https://images.squidge.org/images/2026/12/02/ig12-inbox-white.png);
+}
+
+#workskin .ig-feed.igc12 .header .icon.ic-refresh { background-image: url(https://images.squidge.org/images/2026/12/02/ig12-refresh-white.png); }</code></pre>
+
+<p>The bar is Instagram's old dark blue, with the white logo in the middle and the inbox on the right, or the refresh arrow with <code>ic-refresh</code>. The +, the red dot and the Stories row are hidden, because the app didn't have them yet.</p>
+
+<details>
+<summary>Options: a different blue</summary>
+
+<p>Change <code>#125688</code> in the <code>.header</code> rule. The same blue is used for the names and the likes line further down, so change it there too if you want them to match.</p>
+
+</details>
+
+<details>
+<summary>How it works: keeping the bar at the top</summary>
+
+<p><code>position: sticky</code> with <code>top: 0</code> keeps the bar at the top of the screen while the posts scroll under it, and <code>z-index</code> puts it over the photos as they go past.</p>
+
+</details>
+
+<details>
+<summary>How it works: the logo and the inbox are pictures</summary>
+
+<p>The logo and the button are pictures, set with <code>background-image</code>. The Instagram rules in Core 1.1 already push the typed word "Instagram" out of sight and size the picture to fit, so these rules only swap in the white pictures and set the size. The typed word is still there for readers with the workskin off.</p>
+
+</details>
+
+<h4>The App Icon in the Corner</h4>
+
+<pre><code>#workskin .ig-feed.igc12 .app-icon {
+  display: block;
+  flex: none;
+  width: 1.9em;
+  height: 1.9em;
+  background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-icon-2010.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+#workskin .ig-feed.igc12 .header:has(&gt; .app-icon) .logo { margin-left: 0; margin-right: 0.3em; }</code></pre>
+
+<p>The empty <code>app-icon</code> span becomes the 2010-11 app icon, in the top left corner of the bar. It's off unless the span is there.</p>
+
+<details>
+<summary>How it works: keeping the logo in the middle</summary>
+
+<p><code>:has(&gt; .app-icon)</code> picks out a header with the icon in it, and takes the logo's left margin away, so the logo still sits in the middle with the icon beside it. A header without the icon isn't touched.</p>
+
+</details>
+
+<h4>The 2012-16 Bottom Row</h4>
+
+<pre><code>#workskin .ig-feed.igc12 .ig,
+#workskin .ig-feed.igc12 .ig:last-child { margin-bottom: 0.9em; }
+
+#workskin .ig-feed.igc12 .nav {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  background: #27282c;
+  border-top: 1px solid #000000;
+}
+
+#workskin .ig-feed.igc12 .nav br { display: none; }
+
+#workskin .ig-feed.igc12 .tab {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  height: 3em;
+}
+
+#workskin .ig-feed.igc12 .tab.on { background: #17181a; }
+
+#workskin .ig-feed.igc12 .tab .ic { width: 1.6em; height: 1.6em; }
+
+#workskin .ig-feed.igc12 .tab:has(&gt; .ic-camera) { background: #415b83; }
+
+#workskin .ig-feed.igc12 .tab .ic.ic-camera { width: 1.8em; height: 1.8em; }</code></pre>
+
+<p>The dark row along the bottom, with the page you're on darker still, and the camera's tab in blue. Its icons are at the end of the module, apart from search and your own page, which are white pictures other apps use too, so they're set in the core, under <a href="core-css.html#heading">Icon Pictures</a>:</p>
+
+<pre><code>#workskin .ig-feed.igc12 .nav .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-white.png); }
+#workskin .ig-feed.igc12 .nav .ic.ic-explore { background-image: url(https://images.squidge.org/images/2026/11/15/star-white.png); }
+#workskin .ig-feed.igc12 .nav .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/12/02/ig12-camera-tab-white.png); }
+#workskin .ig-feed.igc12 .nav .ic.ic-news { background-image: url(https://images.squidge.org/images/2026/12/02/ig12-news-white.png); }
+
+#workskin .ig-feed.igc12 .nav .tab:not(.on) .ic:not(.ic-camera) { opacity: 0.6; }</code></pre>
+
+<details>
+<summary>Options: brighter or dimmer buttons</summary>
+
+<p>The buttons for the pages you're not on are faded with <code>opacity: 0.6</code>. Make it nearer <code>1</code> to brighten them, or nearer <code>0</code> to dim them more.</p>
+
+</details>
+
+<details>
+<summary>How it works: five buttons the same width</summary>
+
+<p>The row is a flex box, and <code>flex: 1 1 0</code> on each tab shares the width out equally, however many tabs there are. Each tab centres its icon. The <code>br</code> rule is there because AO3 can add line breaks between the tabs, and hiding them keeps the row in one line. <code>:has(&gt; .ic-camera)</code> picks out the tab holding the camera, so it can be blue without a class of its own.</p>
+
+</details>
+
+<h4>The 2012-16 Name Line</h4>
+
+<pre><code>#workskin .ig.igc12 .top { padding: 0.55em 5em 0.55em 0.6em; border-bottom: 0; }
+
+#workskin .ig.igc12 .top:has(&gt; .menu) { padding-right: 5em; }
+
+#workskin .ig.igc12 .top:has(&gt; .avatar) { min-height: 34px; padding-left: 50px; }
+
+#workskin .ig.igc12 .top &gt; .avatar { top: 0.55em; left: 0.6em; width: 34px; height: 34px; }
+
+#workskin .ig.igc12 .top .who {
+  color: #125688;
+  font-size: 1.05em;
+  font-weight: normal;
+}
+
+#workskin .ig.igc12 .top span:not(.who):not(.avatar):not(.pfp):not(.hide):not(.handle):not(.menu):not(.follow):not(.ic):not(.tick):not(.lock) { color: #1d82da; font-size: 0.95em; }
+
+#workskin .ig.igc12 .top span:not(.who):not(.avatar):not(.pfp):not(.hide):not(.handle):not(.menu):not(.follow):not(.ic):not(.tick):not(.lock)::before {
+  content: "";
+  display: inline-block;
+  width: 0.75em;
+  height: 0.95em;
+  margin-right: 0.25em;
+  vertical-align: -0.1em;
+  background-image: url(https://images.squidge.org/images/2026/12/02/ig12-pin-blue.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+#workskin .ig.igc12 .top .menu,
+#workskin .ig.igc12 .top .follow { display: none; }
+
+#workskin .ig.igc12 .top .avatar.story { padding: 0; background: none; }
+
+#workskin .ig.igc12 .top .avatar.story .pfp { border: 0; }</code></pre>
+
+<p>The picture is smaller, the name is blue and not bold, and the place is light blue after a map pin. The menu, the Follow link and the story ring are hidden. The right of the line is kept clear for the time, even on a post with a menu.</p>
+
+<details>
+<summary>How it works: finding the place</summary>
+
+<p>The place is a plain <code>span</code> with no class of its own, so the long rule picks it out by what it isn't: any span on the name line that isn't the name, the picture, a hidden bit, the menu, the Follow link, an icon, a tick or a padlock. <code>::before</code> then puts the map pin in front of it.</p>
+
+</details>
+
+<h4>The 2012-16 Time</h4>
+
+<pre><code>#workskin .ig.igc12 .time {
+  position: absolute;
+  top: 0.75em;
+  right: 0.7em;
+  padding: 0;
+  color: #a0a0a0;
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+
+#workskin .ig.igc12 .time::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.3em;
+  vertical-align: -0.1em;
+  background-image: url(https://images.squidge.org/images/2026/12/02/ig12-clock-grey.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}</code></pre>
+
+<p>The time line still comes last in the post, but it's pinned into the top right corner, after a grey clock.</p>
+
+<details>
+<summary>How it works: moving the time to the top</summary>
+
+<p>The post is the box that <code>position: absolute</code> measures from, so <code>top</code> and <code>right</code> put the time in the post's top right corner, wherever it comes in the code. <code>white-space: nowrap</code> keeps it on one line, which is why short times fit best.</p>
+
+</details>
+
+<h4>Square Photos</h4>
+
+<pre><code>#workskin .ig.igc12 .photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-bottom: 0;
+}
+
+#workskin .ig.igc12 .photo img {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  transform: translateY(-50%);
+}
+
+#workskin .ig.igc12 .photo img.landscape { top: 0; left: 50%; width: auto; height: 100%; transform: translateX(-50%); }
+
+#workskin .ig.igc12 .photo iframe,
+#workskin .ig.igc12 .photo video { position: absolute; top: 0; left: 0; height: 100%; aspect-ratio: auto; }
+
+#workskin .ig.igc12 .ig-next,
+#workskin .ig.igc12 .ig-carousel-info { display: none; }</code></pre>
+
+<p>Every photo is a square, cut to fit, the same way as <code>square</code> in the Instagram chapter. A carousel only shows its first photo, because the arrows and the counter are hidden. The extra CSS in the last chapter turns them back on.</p>
+
+<details>
+<summary>How it works: cutting a picture to a square</summary>
+
+<p><code>aspect-ratio: 1</code> makes the box as tall as it is wide, and <code>overflow: hidden</code> cuts off anything outside it. The picture fills the width and is moved up by half its own height with <code>transform</code>, so the middle of it shows. A <code>landscape</code> picture fills the height instead, and is moved left by half its width.</p>
+
+</details>
+
+<h4>The 2012-16 Buttons and Likes</h4>
+
+<pre><code>#workskin .ig.igc12 .stats { margin: 0 0.6em; padding: 0.55em 0 0.45em 0; border-bottom: 1px solid #efefef; }
+
+#workskin .ig.igc12 .stats .ic { width: 1.9em; height: 1.9em; }
+
+#workskin .ig.igc12 .stat {
+  width: 1.9em;
+  margin-right: 0.9em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#workskin .ig.igc12 .stat.reposts,
+#workskin .ig.igc12 .stat.shares,
+#workskin .ig.igc12 .stat.bookmarks,
+#workskin .ig.igc12 .faces { display: none; }
+
+#workskin .ig.igc12 .stats .ic { opacity: 0.45; }
+
+#workskin .ig.igc12 .stat.liked .ic,
+#workskin .ig.igc12 .tog[open] .ic { opacity: 1; }
+
+#workskin .ig.igc12 .stat.liked .ic.ic-heart,
+#workskin .ig.igc12 .tog[open] .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png); }</code></pre>
+
+<p>Just the like and comment buttons, bigger and faded grey, with a thin line under them. The counts beside them are cut off, and a liked heart turns red and bright. The black heart and comment pictures are shared with other apps, so they're set in the core, under <a href="core-css.html#heading">Icon Pictures</a>.</p>
+
+<details>
+<summary>How it works: hiding the counts</summary>
+
+<p>Each button is made exactly as wide as its icon, and <code>overflow: hidden</code> with <code>white-space: nowrap</code> cuts off the number after it. The number is still in the code, so it shows for readers with the workskin off.</p>
+
+</details>
+
+<pre><code>#workskin .ig.igc12 .counts,
+#workskin .ig.igc12 .caption b,
+#workskin .ig.igc12 .comment b,
+#workskin .ig.igc12 .fake-link { color: #125688; }
+
+#workskin .ig.igc12 .counts { padding: 0.45em 0.6em 0.15em 0.6em; font-weight: normal; }
+
+#workskin .ig.igc12 .counts::before { content: "\2665\00a0"; color: #c0c0c0; }
+
+#workskin .ig.igc12 .ig-view-all::before {
+  content: "";
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.35em;
+  vertical-align: -0.05em;
+  opacity: 0.35;
+  background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+#workskin .ig.igc12 .ig-view-all { padding: 0.15em 0.6em; color: #a0a0a0; font-size: 1em; }
+
+#workskin .ig.igc12 .caption,
+#workskin .ig.igc12 .comment { padding: 0.15em 0.6em; }
+
+#workskin .ig.igc12 .caption b,
+#workskin .ig.igc12 .comment b { font-weight: normal; }</code></pre>
+
+<p>The likes line, the names in the caption and comments, and hashtags are blue and not bold. The likes line gets a grey heart in front of it, and "View all" comments a faded speech bubble.</p>
+
+<details>
+<summary>How it works: the heart before the likes</summary>
+
+<p><code>content: "\2665\00a0"</code> is a heart followed by a space that won't break, written as codes: <code>2665</code> is the heart and <code>00a0</code> the space. It's added with <code>::before</code>, so it isn't in your HTML at all.</p>
+
+</details>
+
+<h4>Taking Parts Out of 2012-16</h4>
+
+<ul>
+  <li><strong>The blue top bar:</strong> the rules starting <code>.ig-feed.igc12 .header</code> and <code>.ig-feed.igc12 .logo</code>.</li>
+  <li><strong>The app icon:</strong> the two <code>.app-icon</code> rules.</li>
+  <li><strong>The row of buttons along the bottom:</strong> the <code>.nav</code> and <code>.tab</code> rules, and the Icons part at the end.</li>
+  <li><strong>Blue names:</strong> the <code>.top .who</code> rule, and the rule that sets the blue <code>color</code> on <code>.counts</code>, <code>.caption b</code>, <code>.comment b</code> and <code>.fake-link</code>.</li>
+  <li><strong>The faded grey buttons:</strong> the <code>.stats</code> and <code>.stat</code> rules.</li>
+  <li><strong>The time in the corner:</strong> the <code>.time</code> rules.</li>
+  <li><strong>Square photos:</strong> the <code>.photo</code> rules.</li>
+</ul>
+
+<h3>The 2016-20 CSS</h3>
+
+<h4>Getting the 2016-20 CSS</h4>
+
+<p>The 2016-20 CSS is here: <a href="css/instagram-classic-2016.css">jockles.com/fic/megaskin/css/instagram-classic-2016.css</a>. Paste the <a href="core-css.html">core</a> into your work skin first, then this underneath.</p>
+
+<h4>How the 2016-20 Module is Laid Out</h4>
+
+<p>It uses the Instagram rules in Core 1.1, the same as 2012-16. In the module, the feed comes first, with the top bar and the row of buttons along the bottom, then a post, then the icons and the dark theme. Every rule starts with <code>.ig-feed.igc16</code> or <code>.ig.igc16</code>, so it only changes posts and feeds that have the switch on. The Stories row isn't touched, so it looks the same as now.</p>
+
+<h4>The 2016-20 Top Bar</h4>
+
+<pre><code>#workskin .ig-feed.igc16 .header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 0.45em 0.8em;
+  border-bottom: 1px solid #dbdbdb;
+  background: #ffffff;
+}
+
+#workskin .ig-feed.igc16 .add { width: 1.6em; visibility: hidden; font-size: 1em; }
+
+#workskin .ig-feed.igc16 .logo { height: 2.1em; margin: 0 0.2em; background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-Logo-text.png); }
+
+#workskin .ig-feed.igc16.theme-dark .logo { background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-Logo-text-white.png); }
+
+#workskin .ig-feed.igc16 .header .icon { width: 1.6em; height: 1.6em; background-image: url(https://images.squidge.org/images/2026/12/02/ig16-inbox-black.png); background-size: 1.45em; }
+
+#workskin .ig-feed.igc16 .badge { margin: -1.1em 0 0 -0.45em; }</code></pre>
+
+<p>A white bar with a thin line under it, the logo in the middle and the inbox on the right, with the red dot moved to sit on the inbox. Like the 2012-16 bar, it stays at the top of the screen while the posts scroll under it (see The 2012-16 Top Bar, above).</p>
+
+<details>
+<summary>How it works: an invisible +</summary>
+
+<p><code>visibility: hidden</code> hides the + but keeps its space, unlike <code>display: none</code>. The empty space on the left balances the inbox on the right, which keeps the logo in the middle of the bar.</p>
+
+</details>
+
+<h4>The Camera in the Corner</h4>
+
+<pre><code>#workskin .ig-feed.igc16 .app-icon {
+  display: block;
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-glyph-black.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.35em;
+}
+
+#workskin .ig-feed.igc16.theme-dark .app-icon { background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-glyph-white.png); }
+
+#workskin .ig-feed.igc16 .header:has(&gt; .app-icon) .add { display: none; }</code></pre>
+
+<p>The empty <code>app-icon</code> span becomes the camera in the top left corner, black or white to match the theme. When it's there, it takes the place of the invisible +.</p>
+
+<h4>The 2016-20 Bottom Row</h4>
+
+<pre><code>#workskin .ig-feed.igc16 .nav {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  border-top: 1px solid #dbdbdb;
+}
+
+#workskin .ig-feed.igc16 .nav br { display: none; }
+
+#workskin .ig-feed.igc16 .tab {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  height: 3em;
+}
+
+#workskin .ig-feed.igc16 .tab .ic { width: 1.5em; height: 1.5em; }</code></pre>
+
+<p>The white row along the bottom, built the same way as the 2012-16 one (see The 2012-16 Bottom Row, above). The page you're on gets the filled home button.</p>
+
+<h4>The 2016-20 Post</h4>
+
+<pre><code>#workskin .ig.igc16 .stat.reposts { display: none; }
+
+#workskin .ig.igc16 .stat {
+  width: 1.5625em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#workskin .ig.igc16 .counts:not(.liked-by)::before { content: "\2665\00a0"; }
+
+#workskin .ig.igc16 .time {
+  font-size: 0.65em;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}</code></pre>
+
+<p>No reposts, the buttons lose their counts the same way as in 2012-16, the likes line gets a little heart in front, and the time is small capitals.</p>
+
+<details>
+<summary>Options: the time in normal letters</summary>
+
+<p>Take out <code>text-transform: uppercase</code> and the time is written the way you typed it.</p>
+
+</details>
+
+<details>
+<summary>How it works: small capitals</summary>
+
+<p><code>text-transform: uppercase</code> turns the letters into capitals without changing your HTML, and the smaller <code>font-size</code> with a little <code>letter-spacing</code> makes them look like the app's small grey capitals.</p>
+
+</details>
+
+<h4>2016-20 Icons</h4>
+
+<pre><code>#workskin .ig.igc16 .top .menu.ic { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-black.png); }
+#workskin .ig.igc16 .stat.liked .ic.ic-heart,
+#workskin .ig.igc16 .tog[open] .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png); }
+#workskin .ig.igc16 .stat.saved .ic.ic-save,
+#workskin .ig.igc16 .tog[open] .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-filled-black.png); }
+#workskin .ig-feed.igc16 .nav .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-black.png); }
+#workskin .ig-feed.igc16 .nav .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-black.png); }</code></pre>
+
+<p>The era's own icons: the three dots, a red heart and a filled bookmark when they're clicked, and the filled house and heart in the bottom row. The outline buttons and the rest of the bottom row are pictures other apps use too, so they're set in the core, under <a href="core-css.html#heading">Icon Pictures</a>.</p>
+
+<h4>2016-20 Dark Theme</h4>
+
+<pre><code>#workskin .ig-feed.igc16.theme-dark .header,
+#workskin .ig-feed.igc16.theme-dark .nav { border-color: #262626; }
+
+#workskin .ig-feed.igc16.theme-dark .header,
+#workskin .ig-feed.igc16.theme-dark .nav { background: #000000; }
+
+#workskin .ig-feed.igc16.theme-dark .header .icon { background-image: url(https://images.squidge.org/images/2026/12/02/ig12-inbox-white.png); }
+#workskin .ig.igc16.theme-dark .top .menu.ic, #workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .top .menu.ic { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
+#workskin .ig.igc16.theme-dark .stats .ic.ic-heart, #workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .stats .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
+#workskin .ig.igc16.theme-dark .stats .ic.ic-comment, #workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .stats .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
+#workskin .ig.igc16.theme-dark .stats .ic.ic-share, #workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .stats .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/share-white.png); }
+#workskin .ig.igc16.theme-dark .stats .ic.ic-save, #workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .stats .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-white.png); }
+#workskin .ig.igc16.theme-dark .stat.liked .ic.ic-heart,
+#workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .stat.liked .ic.ic-heart,
+#workskin .ig.igc16.theme-dark .tog[open] .ic.ic-heart,
+#workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .tog[open] .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png); }
+#workskin .ig.igc16.theme-dark .stat.saved .ic.ic-save,
+#workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .stat.saved .ic.ic-save,
+#workskin .ig.igc16.theme-dark .tog[open] .ic.ic-save,
+#workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .tog[open] .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-filled-white.png); }
+#workskin .ig-feed.igc16.theme-dark .nav .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-white.png); }
+#workskin .ig-feed.igc16.theme-dark .nav .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-white.png); }
+#workskin .ig-feed.igc16.theme-dark .nav .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
+#workskin .ig-feed.igc16.theme-dark .nav .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
+#workskin .ig-feed.igc16.theme-dark .nav .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }
+#workskin .ig-feed.igc16.theme-dark .nav .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
+#workskin .ig-feed.igc16.theme-dark .nav .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-profile-white.png); }</code></pre>
+
+<p>Instagram had a dark theme from 2019. The lines go dark grey, the bottom row black, and every icon swaps for a white one. The rest of the dark theme is in the Instagram rules in Core 1.1.</p>
+
+<h4>Taking Parts Out of 2016-20</h4>
+
+<ul>
+  <li><strong>The white top bar:</strong> the rules starting <code>.ig-feed.igc16 .header</code>, <code>.add</code>, <code>.logo</code> and <code>.badge</code>.</li>
+  <li><strong>The camera in the corner:</strong> the <code>.app-icon</code> rules.</li>
+  <li><strong>The row of buttons along the bottom:</strong> the <code>.nav</code> and <code>.tab</code> rules, and their icons.</li>
+  <li><strong>Buttons without counts:</strong> the <code>.stat</code> rule.</li>
+  <li><strong>The heart before the likes line:</strong> the <code>.counts</code> rule.</li>
+  <li><strong>Small capitals for the time:</strong> the <code>.time</code> rule.</li>
+</ul>
