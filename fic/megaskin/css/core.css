@@ -506,6 +506,12 @@
 /* PROFILE: Ilya - with two extra accounts, acc-burner (Twitter/X) and acc-shanewife (Twitter/X and Instagram). Add the
    acc- name: <span class="handle pfp-ilya acc-burner"> */
 #workskin .pfp.pfp-ilya { background-color: #b5433a; background-image: url(https://images.squidge.org/images/2026/12/05/IlyaHelmet.png); }
+#workskin .tw .pfp.pfp-ilya, #workskin .tw-reply .pfp.pfp-ilya, #workskin .twdm .pfp.pfp-ilya, #workskin .twc12 .pfp.pfp-ilya, #workskin .twc16 .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/Ilyapfp4.png); }
+#workskin .ig .pfp.pfp-ilya, #workskin .igdm .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/Ilyapfp2.jpg); }
+#workskin .tb .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/ilyapfp5.png); }
+#workskin .gm .pfp.pfp-ilya, #workskin .mail .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/Ilyapfp3.png); }
+#workskin .dc .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/ilyapfp6.png); }
+#workskin .fb .pfp.pfp-ilya, #workskin .fb-feed .pfp.pfp-ilya, #workskin .fbm .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/ilyapfp7.png); }
 #workskin .wa .who.pfp-ilya, #workskin .dc .who.pfp-ilya, #workskin .dc .chat-name.pfp-ilya { color: #d65548; }
 #workskin .name.pfp-ilya::before { content: "Ilya"; }
 #workskin .pov-shane .name.pfp-ilya::before { content: "Lily"; }
