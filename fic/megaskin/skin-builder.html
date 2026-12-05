@@ -72,7 +72,7 @@
       </fieldset>
 
       <fieldset id="profiles-box">
-        <legend>Your profiles <span class="tut-help" tabindex="0"><span>Paste the CSS for your characters here: the profiles from the Profile Builder, or the CSS file the Fic Builder saves. Leave it empty for a skin with no profiles.</span></span></legend>
+        <legend>Your profiles <span class="tut-help" tabindex="0"><span>Paste the CSS for your characters here: the profiles from the Profile Builder, or the CSS file the Fic Builder saves. If you paste a whole skin, only its profiles are kept. Leave it empty for a skin with no profiles.</span></span></legend>
         <textarea id="profiles" aria-label="Your profiles" placeholder="/* PROFILE: Stan */&#10;#workskin .pfp.pfp-stan { ... }"></textarea>
         <p><label>Or open a CSS file: <input type="file" id="open-css" accept=".css,text/css,text/plain"></label></p>
         <p class="hint" id="found" role="status"></p>
@@ -110,6 +110,7 @@ Tutorial([
   var $ = function (id) { return document.getElementById(id); };
   var SKIN = "";
   var PARTS = []; // { name, label, css } for each app, in skin order
+  var WHOLE = ""; // the note shown after a whole skin was pasted into the profiles box
 
   // the same lines tools/build-megaskin.py uses
   var START = "/* ---------- EXAMPLE PROFILES (start) ---------- */";
@@ -152,11 +153,31 @@ Tutorial([
     return names;
   }
 
+  // a whole skin pasted into the profiles box: keep only its profile rules (the ones with pfp-, pov- or acc- names)
+  function onlyProfiles(css) {
+    var out = [], last = "", re = /\.(?:pfp|pov|acc)-[a-z]/, who = /\.pfp-([a-z0-9-]+)|\.pov-([a-z0-9-]+)/;
+    noComments(css).split("}").forEach(function (r) {
+      var i = r.indexOf("{"); if (i < 0) return;
+      var sel = r.slice(0, i).trim();
+      if (!re.test(sel)) return;
+      var m = sel.match(who), name = m ? m[1] || m[2] : last;
+      if (name !== last) { out.push((out.length ? "\n" : "") + "/* PROFILE: " + name + " */"); last = name; }
+      var body = r.slice(i + 1);
+      out.push(/\n/.test(body.trim()) ? sel + " {" + body.replace(/\s+$/, "") + "\n}" : sel + " { " + body.trim() + " }");
+    });
+    return out.join("\n");
+  }
+
   function build() {
     if (!SKIN) return;
     var picked = PARTS.filter(function (p) { return $("app-" + p.id).checked; });
+    if (/>>>>>>>>>> (CORE|MODULE:)/.test($("profiles").value)) {
+      $("profiles").value = onlyProfiles($("profiles").value);
+      WHOLE = "That was a whole skin, so only its profiles were kept. Everything else is already in the skin below. ";
+    }
     var mine = $("profiles").value.trim();
     var names = checkProfiles(mine);
+    if (WHOLE) $("found").textContent = WHOLE + $("found").textContent;
 
     var core = block("CORE");
     var i = core.indexOf(START), j = core.indexOf(END);
@@ -238,7 +259,7 @@ Tutorial([
   $("copy").onclick = copy;
   $("save").onclick = save;
   $("bare").addEventListener("change", build);
-  $("profiles").addEventListener("input", build);
+  $("profiles").addEventListener("input", function () { WHOLE = ""; build(); });
   $("open-css").addEventListener("change", function () {
     var f = this.files[0], input = this;
     if (!f) return;
