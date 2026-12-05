@@ -2798,7 +2798,7 @@
     "blocks.N.msgs.N.photos.N.land": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
     "blocks.N.msgs.N.link.land": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
     "blocks.N.msgs.N.nameAs": "Leave it empty to show their username. A name too long to fit on one line at phone width is cut short with \"…\" for you, the way the app does.",
-    "blocks.N.msgs.N.verified:tw": "The blue tick after the name, for a verified account.",
+    "blocks.N.msgs.N.verified:tw": "The blue tick after the name, for a verified account. If their profile already has a tick, they'll get two. To take a tick off a profile, edit the profile itself.",
     "blocks.N.msgs.N.locked:tw": "A padlock after the name, for an account only its followers can see. Private tweets can't be reposted, so the repost button fades out.",
     "blocks.N.msgs.N.fan:tw": "A small grey line under the name, like a label the account gives itself. Tick 'Fan account mask' to put the theatre mask before it, the way X marks fan accounts.",
     "blocks.N.msgs.N.fanMask:tw": "The little theatre mask X puts before 'Fan account'. Only tick it when the grey line says 'Fan account'.",
@@ -2866,14 +2866,14 @@
     "blocks.N.msgs.N.noTop:tb": "The line at the top with the blog's picture and name. Untick it to start the post with its words.",
     "blocks.N.msgs.N.reblog:tb": "A little green reblog arrow on their picture, for a reblog. New style only.",
     "blocks.N.msgs.N.follow:tb": "A Follow button by the name. On old style it's a small grey plus.",
-    "blocks.N.msgs.N.checks:tb": "Checkmarks after the name, like the ones bought from Tumblr's shop. New style only.",
+    "blocks.N.msgs.N.checks:tb": "Checkmarks after the name, like the ones bought from Tumblr's shop. New style only. If their profile already has checkmarks, they'll show twice. To take checkmarks off a profile, edit the profile itself.",
     "blocks.N.msgs.N.side:tb": "On a wide screen, the blog's picture sits outside the post, on the left, like the old desktop dashboard.",
     "blocks.N.msgs.N.tbChain.N.who:tb": "Who wrote this part. The first one is the original post, and each one after it reblogged the one before and added something. The blog at the top of the post comes last.",
     "blocks.N.msgs.N.tbChain.N.text:tb": "What they wrote, one paragraph per line. A line saying [photos] is where the pictures go, or [picture 2] for just one of them.",
     "blocks.N.msgs.N.tbChain.N.time:tb": "How long ago they posted it, next to their name.",
     "blocks.N.msgs.N.tbChain.N.reblog:tb": "A little green reblog arrow on their picture.",
     "blocks.N.msgs.N.tbChain.N.follow:tb": "A Follow button by their name.",
-    "blocks.N.msgs.N.tbChain.N.checks:tb": "Checkmarks after their name, like the ones bought from Tumblr's shop.",
+    "blocks.N.msgs.N.tbChain.N.checks:tb": "Checkmarks after their name, like the ones bought from Tumblr's shop. If their profile already has checkmarks, they'll show twice. To take checkmarks off a profile, edit the profile itself.",
     "blocks.N.msgs.N.photos.N.url:tb": "A picture in the post. " + PIC,
     "blocks.N.msgs.N.photos.N.alt:tb": ALT,
     "blocks.N.msgs.N.photos.N.land:tb": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
@@ -3019,7 +3019,7 @@
     "blocks.N.title:igdm": "The name at the top. In a chat between two people, leave it empty to use the other person's username. In a group, it's the group's name.",
     "blocks.N.sub:igdm": "The small line under the name, like 'Active now' or 'Active 2h ago'. In a group it's like '2 active 2h ago' or 'rose.landry was active 2h ago'. Delete it if you don't want one.",
     "blocks.N.chev:igdm": "The little > after a group's name, which opens the group's details in the real app.",
-    "blocks.N.tick:igdm": "The blue tick after the name, for a verified account.",
+    "blocks.N.tick:igdm": "The blue tick after the name, for a verified account. If their profile already has a tick, they'll get two. To take a tick off a profile, edit the profile itself.",
     "blocks.N.faces.N:igdm": "Whose pictures go at the top. Leave it on 'The next person in the chat' and it picks for you, in the order they first send a message.",
     "blocks.N.bar:igdm": "The 'Message...' box at the bottom.",
     "blocks.N.msgs.N.from:igdm": "The first box chooses who wrote the message, from the cast list above. You can also change it to a date or notice line. The big box is the message. 'Extras' has shared posts and the Seen line.",
@@ -3041,7 +3041,7 @@
     "blocks.N.myStory:ig": "Puts the phone owner's own circle first in the Stories row, with a grey ring and a little +.",
     "blocks.N.stories:ig": "One circle per line, in order. Type a name from the cast to use their picture and username, or any username for a grey circle. Add '(close)' after a name for the green Close Friends ring, or '(seen)' for no ring.",
     "blocks.N.scroll:ig": "Once it's taller than a phone screen it scrolls. 'Show it all' makes it as long as it needs to be.",
-    "blocks.N.msgs.N.from:ig": "The first box chooses who posted it, from the cast list above. The second box is the little grey time at the bottom, like '2 hours ago'. 'Verified' adds the blue tick, 'Story ring' the colourful ring round their picture, and 'Private' a padlock. 'Extras' has more options. The buttons let you reorder, insert a new post underneath, and delete each post.",
+    "blocks.N.msgs.N.from:ig": "The first box chooses who posted it, from the cast list above. The second box is the little grey time at the bottom, like '2 hours ago'. 'Verified' adds the blue tick (a profile that already has one gets two, and its tick can only be taken off by editing the profile), 'Story ring' the colourful ring round their picture, and 'Private' a padlock. 'Extras' has more options. The buttons let you reorder, insert a new post underneath, and delete each post.",
     "blocks.N.msgs.N.text:ig": "The caption, under the buttons. It starts with their username by itself. #hashtags go blue, and a new line here is a new line in the caption.",
     "blocks.N.msgs.N.photos.N.url:ig": "The photo. Add more than one and the post becomes a carousel, with arrows to slide through them. " + PIC,
     "blocks.N.msgs.N.photos.N.alt:ig": ALT,
@@ -3066,7 +3066,7 @@
     "blocks.N.msgs.N.likedBy:ig": "The name after 'Liked by'. Leave it empty to use the first face's username.",
     "blocks.N.msgs.N.capName:ig": "The name before the caption. Leave it empty to use their username.",
     "blocks.N.msgs.N.collabs.N.as:ig": "The name shown for this account. Leave it empty to use their username.",
-    "blocks.N.msgs.N.collabs.N.tick:ig": "A blue tick after their name, for a verified account.",
+    "blocks.N.msgs.N.collabs.N.tick:ig": "A blue tick after their name, for a verified account. If their profile already has a tick, they'll get two. To take a tick off a profile, edit the profile itself.",
     "blocks.N.msgs.N.vidMode:igdm": "'A still with a play button' shows the picture with a play button over it. 'A video that really plays' puts a real video in: paste its embed code or link below.",
     "blocks.N.msgs.N.storyText:igdm": "A story someone shared into the chat, shown as a grey line.",
     "blocks.N.msgs.N.editedFrom:igdm": "What the message said before it was edited. Readers hover over or tap the message to see it.",
@@ -3192,6 +3192,10 @@
     "blocks.N.subject:gm": "The thread's subject, at the very top.",
     "blocks.N.gmLabel": "The little grey label after the subject, like 'Inbox' or 'Work'. Leave it empty for none.",
     "blocks.N.noFooter": "The Reply and Forward buttons at the end of the thread.",
+    "blocks.N.gmTop": "The bar at the very top, with the back arrow and the archive, delete, unread and menu buttons, like the Gmail app.",
+    "blocks.N.gmReact": "A smiley face before the reply button on every email, for adding an emoji reaction, like the newer Gmail app.",
+    "blocks.N.gmRound": "A round smiley button after Reply and Forward, like the newer Gmail app.",
+    "blocks.N.mails.N.folded": "With the Gmail theme, shows this email folded up, like an older email in a long thread: just who it's from, the date and the first two lines in grey. Everything you type is kept.",
     "blocks.N.noReplyAll": "The Reply all button in the middle. Untick it when the email only went to one person."
   };
   // a Facebook comment's help, at every depth of replies
@@ -7210,10 +7214,11 @@
   }
   function mailGm(b) { b.gmLabel = "Inbox"; b.noTitle = false; b.noFooter = false; b.noReplyAll = false; }
   // a Gmail email and an email in the list, one into the other
-  function gmToItem(e) { return Object.assign(newMailItem(), { from: e.from || "", fromAcc: e.acc || "", name: e.from ? e.name || "" : "", fromText: e.from ? "" : e.name || "", addr: e.addr || "", colour: e.colour || "", date: e.date || "", to: e.to || "", body: e.body || "", atts: e.atts || [] }); }
+  function gmToItem(e) { return Object.assign(newMailItem(), { from: e.from || "", fromAcc: e.acc || "", name: e.from ? e.name || "" : "", fromText: e.from ? "" : e.name || "", addr: e.addr || "", colour: e.colour || "", date: e.date || "", to: e.to || "", body: e.body || "", atts: e.atts || [], folded: !!e.folded }); }
   function gmView(b) {
     return { theme: b.theme, width: b.width, scroll: b.scroll, noTitle: b.noTitle, subject: b.subject, gmLabel: b.gmLabel, noFooter: b.noFooter, noReplyAll: b.noReplyAll,
-      gms: b.mails.map(function (e) { var c = char(e.from); return { from: c ? e.from : "", acc: e.fromAcc, name: c ? e.name : t(e.fromText), colour: e.colour, addr: e.addr, date: e.date, to: e.to, body: e.body, atts: e.atts || [] }; }) };
+      gmTop: b.gmTop, gmReact: b.gmReact, gmRound: b.gmRound,
+      gms: b.mails.map(function (e) { var c = char(e.from); return { from: c ? e.from : "", acc: e.fromAcc, name: c ? e.name : t(e.fromText), colour: e.colour, addr: e.addr, date: e.date, to: e.to, body: e.body, atts: e.atts || [], folded: !!e.folded }; }) };
   }
   // boxes saved before there was one Email: Email with replies and Gmail thread become an Email with its list of emails
   function mailOld(b) {
@@ -7351,11 +7356,13 @@
     if (b.look) h.push('<p class="hint">This look needs the ' + l.group + " CSS too.</p>");
     if (!l.can.dark && b.theme === "theme-dark") h.push('<p class="hint">This look has no dark mode, so it\'s always light.</p>');
     if (b.look === "gm") {
+      h.push(field(P + ".gmTop", "Top bar with the back arrow and buttons", { type: "check" }));
       h.push(field(P + ".noTitle", "Subject line at the top", { type: "check", inv: true, re: true }));
       if (!b.noTitle) h.push('<div class="fb-grid"><div>' + field(P + ".subject", "Subject", { ph: "Sunday dinner" }) + "</div><div>" + field(P + ".gmLabel", "Label after it", { ph: "Inbox" }) + "</div></div>");
+      h.push(field(P + ".gmReact", "Emoji button on each email", { type: "check" }));
       h.push(mailList(b, i, true));
       h.push(field(P + ".noFooter", "Reply buttons at the bottom", { type: "check", inv: true, re: true }));
-      if (!b.noFooter) h.push(field(P + ".noReplyAll", "Reply all button", { type: "check", inv: true }));
+      if (!b.noFooter) h.push(field(P + ".noReplyAll", "Reply all button", { type: "check", inv: true }) + field(P + ".gmRound", "Round emoji button after them", { type: "check" }));
       return h.join("");
     }
     if (l.can.photo) h.push(field(P + ".photo", "Photo behind the email (optional)", { type: "url", ph: "Picture link" }) + (t(b.photo) ? field(P + ".photoAlt", "", { ph: "Describe the picture (alt text)", wrap: true }) : "") +
@@ -7403,6 +7410,7 @@
         (k === last ? "<div>" + field(E + ".to", "To", { ph: "shane@example.com" }) + "</div><div>" + field(E + ".cc", "Cc", { ph: "ilya@example.com" }) + "</div>" : "");
       h.push('<li class="fb-msg">' + (k === last && last > 0 && !gm ? '<p class="hint">The newest email. The ones above it are quoted in it.</p>' : "") +
         '<div class="fb-grid"><div>' + field(E + ".from", "From", { type: "select", re: true, options: [["", "Type it in"]].concat(castOptions()) }) + "</div>" + head + "</div>" +
+        (gm ? field(E + ".folded", "Folded (just a short grey preview)", { type: "check" }) : "") +
         field(E + ".body", "The email", { type: "area", rows: 4, ph: gm ? "Hi both,\n\nDinner is at 6 on Sunday." : "Hi Shane,\n\nPlease sign the forms before Friday." }) +
         '<p class="tut-lab"><b>Attachments</b>' + help(E + ".atts") + "</p>" + attRows(E + ".atts", e.atts, "ml-att-add:" + i + ":" + k, "ml-att-del:" + i + ":" + k) +
         (last > 0 ? "<p>" + btn("ml-up:" + i + ":" + k, "&uarr;", "Move up") + btn("ml-down:" + i + ":" + k, "&darr;", "Move down") + btn("ml-del:" + i + ":" + k, "&times;", "Delete this email") + "</p>" : "") + "</li>");
@@ -7530,6 +7538,7 @@
   }
   function gmHTML(b) {
     var L = ['<div class="' + containerClass(b, "gm") + '">'];
+    if (b.gmTop) L.push('<p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span> <span class="btns"><span class="ic ic-archive">&#128229;</span><span class="ic ic-delete">&#128465;</span><span class="ic ic-unread">&#9993;</span><span class="ic ic-menu">&#8942;</span></span></p>');
     if (!b.noTitle) L.push('<table><tbody><tr><td class="gm-title">' + esc(t(b.subject)) + (t(b.gmLabel) ? ' <span class="gm-label">' + esc(t(b.gmLabel)) + "</span>" : "") +
       '</td><td class="gm-star"><span class="ic ic-star">&#9734;</span></td></tr></tbody></table>');
     b.gms.forEach(function (e) {
@@ -7539,14 +7548,14 @@
       var a = c && accOf(c, e.acc, "gm");
       var addr = isProfile(c) ? '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a ? t(a.handle) : t(c.prof.email)) + "</span></span>" : esc(t(e.addr));
       var pic = c ? circle("gm-pfp", c, a) : circle("gm-pfp", { colour: e.colour || "2", initials: "", name: t(e.name), showInitials: true, pic: "", kind: "oneoff" });
-      L.push('<div class="gm-msg"><table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + pic + "</td>" +
+      L.push('<div class="gm-msg' + (e.folded ? " folded" : "") + '"><table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + pic + "</td>" +
         '<td class="gm-from">' + esc(c ? gmName(c, e) : t(e.name)) + (addr ? ' <span class="gm-address">&lt;' + addr + "&gt;</span>" : "") + "</td>" +
         '<td class="gm-date">' + esc(t(e.date)) + "</td></tr>" +
-        '<tr><td class="gm-to">' + esc(t(e.to)) + ' <span class="ic ic-dropdown">&#9662;</span></td><td class="gm-btns"><span class="ic ic-reply">&#8617;</span><span class="ic ic-more">&#8943;</span></td></tr></tbody></table>' +
+        '<tr><td class="gm-to">' + esc(t(e.to)) + ' <span class="ic ic-dropdown">&#9662;</span></td><td class="gm-btns">' + (b.gmReact ? '<span class="ic ic-emoji">&#9786;</span>' : "") + '<span class="ic ic-reply">&#8617;</span><span class="ic ic-more">&#8943;</span></td></tr></tbody></table>' +
         (t(e.body) || attSpans(e.atts) ? '<div class="gm-body">' + (t(e.body) ? gmText(e.body).join("") : "") + (attSpans(e.atts) ? '<p class="mail-field">' + attSpans(e.atts) + "</p>" : "") + "</div>" : "") + "</div>");
     });
     if (!b.noFooter) L.push('<div class="gm-footer"><table class="gm-actions"><tbody><tr><td><span class="ic ic-reply">&#8617;</span> Reply</td>' +
-      (b.noReplyAll ? "" : '<td><span class="ic ic-reply-all">&#8617;&#8617;</span> Reply all</td>') + '<td><span class="ic ic-forward">&#8618;</span> Forward</td></tr></tbody></table></div>');
+      (b.noReplyAll ? "" : '<td><span class="ic ic-reply-all">&#8617;&#8617;</span> Reply all</td>') + '<td><span class="ic ic-forward">&#8618;</span> Forward</td>' + (b.gmRound ? '<td><span class="ic ic-emoji">&#9786;</span></td>' : "") + "</tr></tbody></table></div>");
     L.push("</div>");
     return L.join("\n");
   }
@@ -7556,6 +7565,10 @@
     settings(b, el, "gm", function (c) { if (c === MAIL_WINDOW) { b.width = c; return true; } });
     var ks = kids(el), cell = function (tr) { return kids(tr).map(function (x) { return is(x, "td") ? x : no(); }); };
     var rows = function (tb) { var tk = kids(tb); if (tk.length !== 1 || !is(tk[0], "tbody")) no(); return kids(tk[0]).map(function (x) { return is(x, "tr") ? cell(x) : no(); }); };
+    // the top bar is only ever the one the builder writes; anything else stays as HTML
+    b.gmTop = is(ks[0], "p.mob-header");
+    if (b.gmTop && Array.prototype.map.call(ks.shift().querySelectorAll(".ic"), function (x) { return x.className; }).join() !== "ic ic-back,ic ic-archive,ic ic-delete,ic ic-unread,ic ic-menu") no();
+    b.gmReact = false; b.gmRound = false; var reacts = [];
     if (is(ks[0], "table")) {
       var r = rows(ks.shift()); if (r.length !== 1 || r[0].length !== 2 || !is(r[0][0], "td.gm-title") || !is(r[0][1], "td.gm-star") || r[0][1].textContent.trim() !== "☆") no();
       var tk = inl(r[0][0]);
@@ -7563,7 +7576,9 @@
       b.subject = tk.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
     } else b.noTitle = true;
     while (is(ks[0], "div.gm-msg")) {
-      var mk = kids(ks.shift()), e = newGmEmail();
+      var gmEl = ks.shift(), mk = kids(gmEl), e = newGmEmail();
+      gmEl.classList.forEach(function (c) { if (c !== "gm-msg" && c !== "folded") no(); });
+      e.folded = gmEl.classList.contains("folded");
       if (!is(mk[0], "table")) no();
       var rr = rows(mk[0]); if (rr.length !== 2 || rr[0].length !== 3 || rr[1].length !== 2) no();
       var pc = kids(rr[0][0]); if (!is(rr[0][0], "td.gm-pfp-cell") || pc.length !== 1 || !is(pc[0], "span.gm-pfp")) no();
@@ -7582,14 +7597,17 @@
       }
       e.from = c.id; if (name !== gmName(c, { name: "" })) e.name = name;
       if (!is(rr[0][2], "td.gm-date") || !is(rr[1][0], "td.gm-to") || !is(rr[1][1], "td.gm-btns")) no();
+      reacts.push(!!rr[1][1].querySelector(".ic-emoji"));
       e.date = rr[0][2].textContent.trim();
       var tk2 = inl(rr[1][0]); if (!is(tk2[tk2.length - 1], "span.ic.ic-dropdown")) no(); tk2.pop();
       e.to = tk2.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
       if (mk[1]) { if (!is(mk[1], "div.gm-body") || mk.length > 2) no(); var gb = kids(mk[1]); if (is(gb[gb.length - 1], "p.mail-field")) attsBack(inl(gb.pop()), e.atts); e.body = gb.map(function (p) { return is(p, "p") && !p.attributes.length ? gmTextBack(inl(p)) : no(); }).join("\n\n"); }
       b.gms.push(e);
     }
-    if (is(ks[0], "div.gm-footer")) { ks.shift(); b.noReplyAll = !el.querySelector(".gm-footer .ic-reply-all"); } else b.noFooter = true;
+    if (is(ks[0], "div.gm-footer")) { ks.shift(); b.noReplyAll = !el.querySelector(".gm-footer .ic-reply-all"); b.gmRound = !!el.querySelector(".gm-footer .ic-emoji"); } else b.noFooter = true;
     if (ks.length) no();
+    // the emoji button is on every email or none
+    b.gmReact = reacts.indexOf(true) >= 0; if (b.gmReact && reacts.indexOf(false) >= 0) no();
     b.mails = b.gms.map(gmToItem); delete b.gms;
     return b;
   };
