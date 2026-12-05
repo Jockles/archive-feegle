@@ -97,6 +97,14 @@
         <p class="hint" id="found" role="status"></p>
         <p class="warn" id="warn" role="alert"></p>
       </fieldset>
+
+      <fieldset id="mode-box">
+        <legend>Light and dark <span class="tut-help" tabindex="0"><span>Only using light mode in your fic? Pick 'Only light mode' and every dark mode rule is left out, so the skin is shorter.</span></span></legend>
+        <label><input type="radio" name="mode" value="both" checked> Both</label>
+        <label><input type="radio" name="mode" value="light"> Only light mode</label>
+        <p class="hint" id="mode-size"></p>
+        <p class="hint">With only light mode, any box you mark theme-dark shows in its light colours, and some parts of it may look wrong.</p>
+      </fieldset>
     </form>
 
     <div class="sb-out">
@@ -214,12 +222,35 @@ Tutorial([
     var parts = CORES.filter(function (c) { return picked.some(function (p) { return p.cores.indexOf(c.num) >= 0; }); });
     var out = top + head + core + "\n\n" + parts.map(function (c) { return c.css + "\n\n"; }).join("") + picked.map(function (p) { return p.css; }).join("\n\n");
     out = out.replace(/\s+$/, "") + "\n";
+    var full = out;
+    var light = document.querySelector('input[name="mode"]:checked').value === "light";
+    if (light) out = lightOnly(out);
     var bare = $("bare").checked;
     if (bare) out = noNotes(out);
     $("skin").value = out;
     $("notes-hint").hidden = bare;
     var n = function (x) { return x.toLocaleString("en-GB"); };
+    $("mode-size").textContent = "Only light mode makes this skin about " + n(ao3Size(full) - ao3Size(lightOnly(full))) + " characters shorter on AO3.";
     $("size").textContent = n(out.length) + " characters in the box. Saved on AO3, it comes to about " + n(ao3Size(out)) + " of the " + n(AO3_MAX) + " characters a work skin can hold (AO3 counts each line break as two).";
+  }
+
+  // only light mode: take every selector with theme-dark out of its rule, and the rule too if none are left. Notes stay.
+  function lightOnly(css) {
+    var out = "", i = 0;
+    while (i < css.length) {
+      if (css.substr(i, 2) === "/*") { var e = css.indexOf("*/", i); e = e < 0 ? css.length : e + 2; out += css.slice(i, e); i = e; continue; }
+      var o = css.indexOf("{", i), c = css.indexOf("/*", i);
+      if (o < 0 || (c >= 0 && c < o)) { var end = c < 0 ? css.length : c; out += css.slice(i, end); i = end; continue; }
+      var d = 0, k = o;
+      for (; k < css.length; k++) { if (css[k] === "{") d++; else if (css[k] === "}" && --d === 0) break; }
+      var sel = css.slice(i, o), body = css.slice(o, k + 1);
+      if (sel.trim().charAt(0) === "@") { out += sel + body; i = k + 1; continue; }
+      var lead = sel.match(/^\s*/)[0];
+      var keep = sel.split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x.indexOf("theme-dark") < 0; });
+      if (keep.length) out += lead + keep.join(/\n/.test(sel.trim()) ? ",\n" : ", ") + (/\s$/.test(sel) ? " " : "") + body;
+      i = k + 1;
+    }
+    return out.replace(/\n{3,}/g, "\n\n");
   }
 
   // take out every note between /* and */, and the empty lines they leave
@@ -283,6 +314,7 @@ Tutorial([
   $("copy").onclick = copy;
   $("save").onclick = save;
   $("bare").addEventListener("change", build);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (r) { r.addEventListener("change", build); });
   $("profiles").addEventListener("input", function () { WHOLE = ""; build(); });
   $("open-css").addEventListener("change", function () {
     var f = this.files[0], input = this;
