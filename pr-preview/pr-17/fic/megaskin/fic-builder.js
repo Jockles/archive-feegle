@@ -3192,6 +3192,10 @@
     "blocks.N.subject:gm": "The thread's subject, at the very top.",
     "blocks.N.gmLabel": "The little grey label after the subject, like 'Inbox' or 'Work'. Leave it empty for none.",
     "blocks.N.noFooter": "The Reply and Forward buttons at the end of the thread.",
+    "blocks.N.gmTop": "The bar at the very top, with the back arrow and the archive, delete, unread and menu buttons, like the Gmail app.",
+    "blocks.N.gmReact": "A smiley face before the reply button on every email, for adding an emoji reaction, like the newer Gmail app.",
+    "blocks.N.gmRound": "A round smiley button after Reply and Forward, like the newer Gmail app.",
+    "blocks.N.mails.N.folded": "With the Gmail theme, shows this email folded up, like an older email in a long thread: just who it's from, the date and the first two lines in grey. Everything you type is kept.",
     "blocks.N.noReplyAll": "The Reply all button in the middle. Untick it when the email only went to one person."
   };
   // a Facebook comment's help, at every depth of replies
@@ -7210,10 +7214,11 @@
   }
   function mailGm(b) { b.gmLabel = "Inbox"; b.noTitle = false; b.noFooter = false; b.noReplyAll = false; }
   // a Gmail email and an email in the list, one into the other
-  function gmToItem(e) { return Object.assign(newMailItem(), { from: e.from || "", fromAcc: e.acc || "", name: e.from ? e.name || "" : "", fromText: e.from ? "" : e.name || "", addr: e.addr || "", colour: e.colour || "", date: e.date || "", to: e.to || "", body: e.body || "", atts: e.atts || [] }); }
+  function gmToItem(e) { return Object.assign(newMailItem(), { from: e.from || "", fromAcc: e.acc || "", name: e.from ? e.name || "" : "", fromText: e.from ? "" : e.name || "", addr: e.addr || "", colour: e.colour || "", date: e.date || "", to: e.to || "", body: e.body || "", atts: e.atts || [], folded: !!e.folded }); }
   function gmView(b) {
     return { theme: b.theme, width: b.width, scroll: b.scroll, noTitle: b.noTitle, subject: b.subject, gmLabel: b.gmLabel, noFooter: b.noFooter, noReplyAll: b.noReplyAll,
-      gms: b.mails.map(function (e) { var c = char(e.from); return { from: c ? e.from : "", acc: e.fromAcc, name: c ? e.name : t(e.fromText), colour: e.colour, addr: e.addr, date: e.date, to: e.to, body: e.body, atts: e.atts || [] }; }) };
+      gmTop: b.gmTop, gmReact: b.gmReact, gmRound: b.gmRound,
+      gms: b.mails.map(function (e) { var c = char(e.from); return { from: c ? e.from : "", acc: e.fromAcc, name: c ? e.name : t(e.fromText), colour: e.colour, addr: e.addr, date: e.date, to: e.to, body: e.body, atts: e.atts || [], folded: !!e.folded }; }) };
   }
   // boxes saved before there was one Email: Email with replies and Gmail thread become an Email with its list of emails
   function mailOld(b) {
@@ -7351,11 +7356,13 @@
     if (b.look) h.push('<p class="hint">This look needs the ' + l.group + " CSS too.</p>");
     if (!l.can.dark && b.theme === "theme-dark") h.push('<p class="hint">This look has no dark mode, so it\'s always light.</p>');
     if (b.look === "gm") {
+      h.push(field(P + ".gmTop", "Top bar with the back arrow and buttons", { type: "check" }));
       h.push(field(P + ".noTitle", "Subject line at the top", { type: "check", inv: true, re: true }));
       if (!b.noTitle) h.push('<div class="fb-grid"><div>' + field(P + ".subject", "Subject", { ph: "Sunday dinner" }) + "</div><div>" + field(P + ".gmLabel", "Label after it", { ph: "Inbox" }) + "</div></div>");
+      h.push(field(P + ".gmReact", "Emoji button on each email", { type: "check" }));
       h.push(mailList(b, i, true));
       h.push(field(P + ".noFooter", "Reply buttons at the bottom", { type: "check", inv: true, re: true }));
-      if (!b.noFooter) h.push(field(P + ".noReplyAll", "Reply all button", { type: "check", inv: true }));
+      if (!b.noFooter) h.push(field(P + ".noReplyAll", "Reply all button", { type: "check", inv: true }) + field(P + ".gmRound", "Round emoji button after them", { type: "check" }));
       return h.join("");
     }
     if (l.can.photo) h.push(field(P + ".photo", "Photo behind the email (optional)", { type: "url", ph: "Picture link" }) + (t(b.photo) ? field(P + ".photoAlt", "", { ph: "Describe the picture (alt text)", wrap: true }) : "") +
@@ -7403,6 +7410,7 @@
         (k === last ? "<div>" + field(E + ".to", "To", { ph: "shane@example.com" }) + "</div><div>" + field(E + ".cc", "Cc", { ph: "ilya@example.com" }) + "</div>" : "");
       h.push('<li class="fb-msg">' + (k === last && last > 0 && !gm ? '<p class="hint">The newest email. The ones above it are quoted in it.</p>' : "") +
         '<div class="fb-grid"><div>' + field(E + ".from", "From", { type: "select", re: true, options: [["", "Type it in"]].concat(castOptions()) }) + "</div>" + head + "</div>" +
+        (gm ? field(E + ".folded", "Folded (just a short grey preview)", { type: "check" }) : "") +
         field(E + ".body", "The email", { type: "area", rows: 4, ph: gm ? "Hi both,\n\nDinner is at 6 on Sunday." : "Hi Shane,\n\nPlease sign the forms before Friday." }) +
         '<p class="tut-lab"><b>Attachments</b>' + help(E + ".atts") + "</p>" + attRows(E + ".atts", e.atts, "ml-att-add:" + i + ":" + k, "ml-att-del:" + i + ":" + k) +
         (last > 0 ? "<p>" + btn("ml-up:" + i + ":" + k, "&uarr;", "Move up") + btn("ml-down:" + i + ":" + k, "&darr;", "Move down") + btn("ml-del:" + i + ":" + k, "&times;", "Delete this email") + "</p>" : "") + "</li>");
@@ -7530,6 +7538,7 @@
   }
   function gmHTML(b) {
     var L = ['<div class="' + containerClass(b, "gm") + '">'];
+    if (b.gmTop) L.push('<p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span> <span class="btns"><span class="ic ic-archive">&#128229;</span><span class="ic ic-delete">&#128465;</span><span class="ic ic-unread">&#9993;</span><span class="ic ic-menu">&#8942;</span></span></p>');
     if (!b.noTitle) L.push('<table><tbody><tr><td class="gm-title">' + esc(t(b.subject)) + (t(b.gmLabel) ? ' <span class="gm-label">' + esc(t(b.gmLabel)) + "</span>" : "") +
       '</td><td class="gm-star"><span class="ic ic-star">&#9734;</span></td></tr></tbody></table>');
     b.gms.forEach(function (e) {
@@ -7539,14 +7548,14 @@
       var a = c && accOf(c, e.acc, "gm");
       var addr = isProfile(c) ? '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a ? t(a.handle) : t(c.prof.email)) + "</span></span>" : esc(t(e.addr));
       var pic = c ? circle("gm-pfp", c, a) : circle("gm-pfp", { colour: e.colour || "2", initials: "", name: t(e.name), showInitials: true, pic: "", kind: "oneoff" });
-      L.push('<div class="gm-msg"><table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + pic + "</td>" +
+      L.push('<div class="gm-msg' + (e.folded ? " folded" : "") + '"><table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + pic + "</td>" +
         '<td class="gm-from">' + esc(c ? gmName(c, e) : t(e.name)) + (addr ? ' <span class="gm-address">&lt;' + addr + "&gt;</span>" : "") + "</td>" +
         '<td class="gm-date">' + esc(t(e.date)) + "</td></tr>" +
-        '<tr><td class="gm-to">' + esc(t(e.to)) + ' <span class="ic ic-dropdown">&#9662;</span></td><td class="gm-btns"><span class="ic ic-reply">&#8617;</span><span class="ic ic-more">&#8943;</span></td></tr></tbody></table>' +
+        '<tr><td class="gm-to">' + esc(t(e.to)) + ' <span class="ic ic-dropdown">&#9662;</span></td><td class="gm-btns">' + (b.gmReact ? '<span class="ic ic-emoji">&#9786;</span>' : "") + '<span class="ic ic-reply">&#8617;</span><span class="ic ic-more">&#8943;</span></td></tr></tbody></table>' +
         (t(e.body) || attSpans(e.atts) ? '<div class="gm-body">' + (t(e.body) ? gmText(e.body).join("") : "") + (attSpans(e.atts) ? '<p class="mail-field">' + attSpans(e.atts) + "</p>" : "") + "</div>" : "") + "</div>");
     });
     if (!b.noFooter) L.push('<div class="gm-footer"><table class="gm-actions"><tbody><tr><td><span class="ic ic-reply">&#8617;</span> Reply</td>' +
-      (b.noReplyAll ? "" : '<td><span class="ic ic-reply-all">&#8617;&#8617;</span> Reply all</td>') + '<td><span class="ic ic-forward">&#8618;</span> Forward</td></tr></tbody></table></div>');
+      (b.noReplyAll ? "" : '<td><span class="ic ic-reply-all">&#8617;&#8617;</span> Reply all</td>') + '<td><span class="ic ic-forward">&#8618;</span> Forward</td>' + (b.gmRound ? '<td><span class="ic ic-emoji">&#9786;</span></td>' : "") + "</tr></tbody></table></div>");
     L.push("</div>");
     return L.join("\n");
   }
@@ -7556,6 +7565,10 @@
     settings(b, el, "gm", function (c) { if (c === MAIL_WINDOW) { b.width = c; return true; } });
     var ks = kids(el), cell = function (tr) { return kids(tr).map(function (x) { return is(x, "td") ? x : no(); }); };
     var rows = function (tb) { var tk = kids(tb); if (tk.length !== 1 || !is(tk[0], "tbody")) no(); return kids(tk[0]).map(function (x) { return is(x, "tr") ? cell(x) : no(); }); };
+    // the top bar is only ever the one the builder writes; anything else stays as HTML
+    b.gmTop = is(ks[0], "p.mob-header");
+    if (b.gmTop && Array.prototype.map.call(ks.shift().querySelectorAll(".ic"), function (x) { return x.className; }).join() !== "ic ic-back,ic ic-archive,ic ic-delete,ic ic-unread,ic ic-menu") no();
+    b.gmReact = false; b.gmRound = false; var reacts = [];
     if (is(ks[0], "table")) {
       var r = rows(ks.shift()); if (r.length !== 1 || r[0].length !== 2 || !is(r[0][0], "td.gm-title") || !is(r[0][1], "td.gm-star") || r[0][1].textContent.trim() !== "☆") no();
       var tk = inl(r[0][0]);
@@ -7563,7 +7576,9 @@
       b.subject = tk.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
     } else b.noTitle = true;
     while (is(ks[0], "div.gm-msg")) {
-      var mk = kids(ks.shift()), e = newGmEmail();
+      var gmEl = ks.shift(), mk = kids(gmEl), e = newGmEmail();
+      gmEl.classList.forEach(function (c) { if (c !== "gm-msg" && c !== "folded") no(); });
+      e.folded = gmEl.classList.contains("folded");
       if (!is(mk[0], "table")) no();
       var rr = rows(mk[0]); if (rr.length !== 2 || rr[0].length !== 3 || rr[1].length !== 2) no();
       var pc = kids(rr[0][0]); if (!is(rr[0][0], "td.gm-pfp-cell") || pc.length !== 1 || !is(pc[0], "span.gm-pfp")) no();
@@ -7582,14 +7597,17 @@
       }
       e.from = c.id; if (name !== gmName(c, { name: "" })) e.name = name;
       if (!is(rr[0][2], "td.gm-date") || !is(rr[1][0], "td.gm-to") || !is(rr[1][1], "td.gm-btns")) no();
+      reacts.push(!!rr[1][1].querySelector(".ic-emoji"));
       e.date = rr[0][2].textContent.trim();
       var tk2 = inl(rr[1][0]); if (!is(tk2[tk2.length - 1], "span.ic.ic-dropdown")) no(); tk2.pop();
       e.to = tk2.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
       if (mk[1]) { if (!is(mk[1], "div.gm-body") || mk.length > 2) no(); var gb = kids(mk[1]); if (is(gb[gb.length - 1], "p.mail-field")) attsBack(inl(gb.pop()), e.atts); e.body = gb.map(function (p) { return is(p, "p") && !p.attributes.length ? gmTextBack(inl(p)) : no(); }).join("\n\n"); }
       b.gms.push(e);
     }
-    if (is(ks[0], "div.gm-footer")) { ks.shift(); b.noReplyAll = !el.querySelector(".gm-footer .ic-reply-all"); } else b.noFooter = true;
+    if (is(ks[0], "div.gm-footer")) { ks.shift(); b.noReplyAll = !el.querySelector(".gm-footer .ic-reply-all"); b.gmRound = !!el.querySelector(".gm-footer .ic-emoji"); } else b.noFooter = true;
     if (ks.length) no();
+    // the emoji button is on every email or none
+    b.gmReact = reacts.indexOf(true) >= 0; if (b.gmReact && reacts.indexOf(false) >= 0) no();
     b.mails = b.gms.map(gmToItem); delete b.gms;
     return b;
   };
