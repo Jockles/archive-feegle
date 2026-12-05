@@ -195,18 +195,6 @@
 #workskin .fb .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-grey.png); }
 #workskin .fb .liked:not([open]) .ic.ic-fb-like,
 #workskin .fb .tog[open]:not(.liked) .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
-#workskin .fb .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png); }
-#workskin .fb .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }
-#workskin .fb-feed .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-black.png); }
-#workskin .fb-feed .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-black.png); }
-#workskin .fb-feed .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-black.png); }
-#workskin .fb-feed .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-black.png); }
-#workskin .fb-feed .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-black.png); }
-#workskin .fb-feed .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-black.png); }
 #workskin .fb-feed .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-black.png); }
-#workskin .fb-feed .ic.ic-ig-follow { background-image: url(https://images.squidge.org/images/2026/11/19/ig-follow-black.png); }
-#workskin .fb-feed .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-black.png); }
-#workskin .fb-feed .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-black.png); }
-#workskin .fb-feed .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-profile-black.png); }
 
 /* <<<<<<<<<< CORE 1.3: Facebook (end) <<<<<<<<<< */

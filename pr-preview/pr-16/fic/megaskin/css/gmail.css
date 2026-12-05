@@ -200,17 +200,11 @@
   background-size: contain;
 }
 
-#workskin .gm .ic.ic-star { background-image: url(https://images.squidge.org/images/2026/11/15/star-black.png); }
 
-#workskin .gm .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-black.png); }
 
-#workskin .gm .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-black.png); }
 
-#workskin .gm .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-black.png); }
 
-#workskin .gm .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-black.png); }
 
-#workskin .gm .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }
 
 #workskin .gm .mail-attachment::before { background-image: url(https://images.squidge.org/images/2026/11/15/paperclip-black.png); }
 

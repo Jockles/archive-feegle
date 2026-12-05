@@ -395,8 +395,6 @@
 
 /* ---------- Tumblr: Icons ---------- */
 
-#workskin .tb .ic.ic-share-up { background-image: url(https://images.squidge.org/images/2026/11/15/share-up-black.png); }
-#workskin .tb .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png); }
 
 /* the app screen's top bar and bottom buttons. They always sit on the feed colour, so they don't change with the theme. */
 #workskin .tb-feed .header .ic,

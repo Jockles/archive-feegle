@@ -130,12 +130,6 @@
 
 /* ---------- Facebook: Icons ---------- */
 #workskin .fbm .ic { width: 1.35em; height: 1.35em; }
-#workskin .fbm .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-black.png); }
-#workskin .fbm .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-black.png); }
-#workskin .fbm .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-black.png); }
-#workskin .fbm .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-black.png); }
-#workskin .fbm .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-black.png); }
-#workskin .fbm .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-black.png); }
 #workskin .fbm .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
 #workskin .fbm .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/04/fbm-send-blue.png); }
 /* Facebook icons, dark */
@@ -159,10 +153,6 @@
 #workskin .fb-feed.theme-dark .fb .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
 #workskin .fb.theme-dark .ic.ic-forward,
 #workskin .fb-feed.theme-dark .fb .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-#workskin .fb-feed.theme-dark .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-white.png); }
-#workskin .fb-feed.theme-dark .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
-#workskin .fb-feed.theme-dark .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
-#workskin .fb-feed.theme-dark .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-white.png); }
 #workskin .fb-feed.theme-dark .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-white.png); }
 #workskin .fb-feed.theme-dark .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-white.png); }
 #workskin .fb-feed.theme-dark .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-white.png); }

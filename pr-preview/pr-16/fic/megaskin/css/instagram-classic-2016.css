@@ -89,21 +89,12 @@
 
 /* ---- Classic Instagram 2016-20: Icons ---- */
 #workskin .ig.igc16 .top .menu.ic { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-black.png); }
-#workskin .ig.igc16 .stats .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-black.png); }
-#workskin .ig.igc16 .stats .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png); }
-#workskin .ig.igc16 .stats .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/share-black.png); }
-#workskin .ig.igc16 .stats .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-black.png); }
 #workskin .ig.igc16 .stat.liked .ic.ic-heart,
 #workskin .ig.igc16 .tog[open] .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png); }
 #workskin .ig.igc16 .stat.saved .ic.ic-save,
 #workskin .ig.igc16 .tog[open] .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-filled-black.png); }
-#workskin .ig-feed.igc16 .nav .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-black.png); }
 #workskin .ig-feed.igc16 .nav .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-black.png); }
-#workskin .ig-feed.igc16 .nav .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-black.png); }
-#workskin .ig-feed.igc16 .nav .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-black.png); }
-#workskin .ig-feed.igc16 .nav .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-black.png); }
 #workskin .ig-feed.igc16 .nav .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-black.png); }
-#workskin .ig-feed.igc16 .nav .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-profile-black.png); }
 
 /* ---- Classic Instagram 2016-20: Dark theme (Instagram had one from 2019) ---- */
 #workskin .ig-feed.igc16.theme-dark .header,

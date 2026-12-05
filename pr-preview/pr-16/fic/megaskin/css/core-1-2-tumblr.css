@@ -191,8 +191,6 @@
 #workskin .tb .tog[open] .on { display: inline; }
 #workskin .tb .tog[open] .off { display: none; }
 /* a liked heart is red and filled in: add liked to the stat, or let the reader click a tog */
-#workskin .tb .stat.liked .ic.ic-heart,
-#workskin .tb .tog[open] .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png); }
 /* quote post: <p class="quote">text</p><p class="tb-source">&mdash; someone</p> */
 #workskin .tb .quote { font-family: Georgia, serif; font-size: 1.9em; line-height: 1.25; }
 #workskin .tb .quote::before { content: "\201C"; }
@@ -242,7 +240,6 @@
 }
 #workskin .tb .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/11/15/reblog-black.png); }
 #workskin .tb .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-black.png); }
-#workskin .tb .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-black.png); }
 #workskin .tb.theme-dark .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/11/15/reblog-white.png); }
 #workskin .tb .tb-reblogged .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/12/03/reblog-grey.png); }
 #workskin .tb.theme-dark .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
