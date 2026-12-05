@@ -8426,6 +8426,12 @@
   vertical-align: top;
 }
 
+/* top bar (optional): back on the left, and the buttons on the right.
+   <p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span> <span class="btns"><span class="ic ic-archive">&#128229;</span><span class="ic ic-delete">&#128465;</span><span class="ic ic-unread">&#9993;</span><span class="ic ic-menu">&#8942;</span></span></p> */
+#workskin .gm .mob-header { display: flex; align-items: center; margin: 0; padding: 0.9em 0.9em 0.2em 0.9em; font-size: 1.2em; font-weight: normal; }
+#workskin .gm .mob-header .btns { margin-left: auto; white-space: nowrap; }
+#workskin .gm .mob-header .btns .ic { margin-left: 1.3em; }
+
 /* subject line: title, label chip (on its own line under the title) and star */
 #workskin .gm .gm-title { padding: 0.8em 0.4em 0.6em 0.75em; font-size: 1.45em; line-height: 1.25; }
 
@@ -8454,6 +8460,7 @@
 
 /* the top of an email: the picture on the left, the icons centred on the right, the name and date on one line and "to ..." under it */
 #workskin .gm .gm-msg table { display: block; position: relative; min-height: 46px; padding: 0 5.2em 0 58px; box-sizing: border-box; }
+#workskin .gm .gm-msg table:has(.ic-emoji) { padding-right: 7.4em; }
 #workskin .gm .gm-msg tbody, #workskin .gm .gm-msg tr { display: block; }
 #workskin .gm .gm-msg td.gm-from, #workskin .gm .gm-msg td.gm-date { display: inline; }
 #workskin .gm .gm-msg td.gm-to { display: block; }
@@ -8479,12 +8486,12 @@
   font-weight: bold;
 }
 
-#workskin .gm .gm-from { font-weight: bold; line-height: 1.5; }
+#workskin .gm .gm-from { padding-right: 0.3em; font-weight: bold; line-height: 1.5; }
 
 /* the phone app doesn't show the address */
 #workskin .gm .gm-address { display: none; }
 
-#workskin .gm .gm-date { margin-left: 0.3em; color: #49454f; font-size: 0.85em; line-height: 1.5; white-space: nowrap; }
+#workskin .gm .gm-date { color: #49454f; font-size: 0.85em; line-height: 1.5; white-space: nowrap; }
 
 #workskin .gm .gm-to { padding-top: 0.15em; color: #49454f; font-size: 0.9em; line-height: 1.4; }
 
@@ -8615,7 +8622,13 @@
 #workskin .gm .mail-attachment.img::before { background-image: url(https://images.squidge.org/images/2026/11/15/image-black.png); }
 
 /* the phone app's "more" is three dots going down */
-#workskin .gm .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-black.png); }
+#workskin .gm .ic.ic-more,
+#workskin .gm .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-black.png); }
+#workskin .gm .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-black.png); }
+#workskin .gm .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-black.png); }
+#workskin .gm .ic.ic-archive { background-image: url(https://images.squidge.org/images/2026/12/05/archive-black.png); }
+#workskin .gm .ic.ic-delete { background-image: url(https://images.squidge.org/images/2026/12/05/delete-black.png); }
+#workskin .gm .ic.ic-unread { background-image: url(https://images.squidge.org/images/2026/12/05/unread-black.png); }
 
 /* Gmail icons, dark */
 #workskin .gm.theme-dark .ic.ic-star { background-image: url(https://images.squidge.org/images/2026/11/15/star-white.png); }
@@ -8624,7 +8637,13 @@
 
 #workskin .gm.theme-dark .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-white.png); }
 
-#workskin .gm.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-white.png); }
+#workskin .gm.theme-dark .ic.ic-more,
+#workskin .gm.theme-dark .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-white.png); }
+#workskin .gm.theme-dark .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
+#workskin .gm.theme-dark .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-white.png); }
+#workskin .gm.theme-dark .ic.ic-archive { background-image: url(https://images.squidge.org/images/2026/12/05/archive-white.png); }
+#workskin .gm.theme-dark .ic.ic-delete { background-image: url(https://images.squidge.org/images/2026/12/05/delete-white.png); }
+#workskin .gm.theme-dark .ic.ic-unread { background-image: url(https://images.squidge.org/images/2026/12/05/unread-white.png); }
 
 #workskin .gm.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
 
@@ -8636,10 +8655,25 @@
 
 #workskin .gm.theme-dark .mail-attachment.img::before { background-image: url(https://images.squidge.org/images/2026/11/15/image-white.png); }
 
+/* a round emoji button (optional) at the end of the Reply / Forward row: <td><span class="ic ic-emoji">&#9786;</span></td> */
+#workskin .gm table.gm-actions td:has(> .ic-emoji:only-child) { width: 2.6em; padding: 0.75em 0; }
+#workskin .gm table.gm-actions .ic.ic-emoji { width: 1.25em; height: 1.25em; }
+
+/* folded (optional): an earlier email shown shut, as a grey two-line preview. Add folded to its gm-msg: <div class="gm-msg folded"> */
+#workskin .gm .gm-msg.folded table { min-height: 0; padding-right: 0; }
+#workskin .gm .gm-msg.folded td.gm-to,
+#workskin .gm .gm-msg.folded td.gm-btns,
+#workskin .gm .gm-msg.folded .mail-field { display: none; }
+#workskin .gm .gm-msg.folded .gm-body { max-height: 3em; min-height: 1.8em; padding: 0 0 0.3em 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
+#workskin .gm .gm-msg.folded .gm-body p { display: inline; margin: 0 0.3em 0 0; }
+#workskin .gm.theme-dark .gm-msg.folded .gm-body { color: #cac4d0; }
+
 /* icons on the filled Reply / Forward pills: white in light mode, black in dark mode */
 #workskin .gm table.gm-actions .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-white.png); }
 #workskin .gm table.gm-actions .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-white.png); }
 #workskin .gm table.gm-actions .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
+#workskin .gm table.gm-actions .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-white.png); }
+#workskin .gm.theme-dark table.gm-actions .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-black.png); }
 #workskin .gm.theme-dark table.gm-actions .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-black.png); }
 #workskin .gm.theme-dark table.gm-actions .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-black.png); }
 #workskin .gm.theme-dark table.gm-actions .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }
