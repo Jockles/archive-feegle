@@ -8657,7 +8657,7 @@
 
 /* OPTION side: the picture sits outside the post on the left, with a little pointer into the box, like old Tumblr on a computer.
    <div class="mob tb post side"> */
-#workskin .mob.tb.side { position: relative; overflow: visible; margin-left: 58px; }
+#workskin .mob.tb.side { position: relative; overflow: visible; margin-left: 58px; width: auto; max-width: 380px; }
 #workskin .mob.tb.side .top .avatar { position: absolute; top: 0; left: -56px; width: 46px; height: 46px; }
 #workskin .mob.tb.side .top .who { margin-left: 0; min-height: 0; }
 #workskin .mob.tb.side::before { content: ''; position: absolute; top: 16px; left: -7px; width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 7px solid #ffffff; }

@@ -273,6 +273,8 @@ h6 { font-size: 1.1em; }
   font-size: 0.85em;
 }
 .fic code { font-family: Consolas, Monaco, "Courier New", monospace; }
+/* long addresses in inline code wrap on phones instead of making the page scroll sideways */
+.fic :not(pre) > code { overflow-wrap: anywhere; }
 .fic details { margin: 10px 0; }
 .fic summary { cursor: pointer; color: var(--link); }
 
