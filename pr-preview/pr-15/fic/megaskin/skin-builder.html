@@ -215,7 +215,7 @@ Tutorial([
     $("skin").value = out;
     $("notes-hint").hidden = bare;
     var n = function (x) { return x.toLocaleString("en-GB"); };
-    $("size").textContent = n(out.length) + " characters in the box. Saved on AO3, it comes to about " + n(ao3Size(out)) + " of the " + n(AO3_MAX) + " characters a work skin can hold.";
+    $("size").textContent = n(out.length) + " characters in the box. Saved on AO3, it comes to about " + n(ao3Size(out)) + " of the " + n(AO3_MAX) + " characters a work skin can hold (AO3 counts each line break as two).";
   }
 
   // take out every note between /* and */, and the empty lines they leave
@@ -224,15 +224,17 @@ Tutorial([
       .filter(function (l) { return l; }).join("\n").replace(/\}\n/g, "}\n\n").trim() + "\n";
   }
 
-  // AO3 saves a skin with no notes, one rule after another: the selectors, then each line inside on its own line with two spaces in front
-  var AO3_MAX = 510000;
+  // AO3 saves a skin with no notes, one rule after another: the selectors, then each line inside on its own line with two spaces in front.
+  // Its counter counts every line break as two characters.
+  var AO3_MAX = 500000;
   function ao3Size(css) {
     var total = 0, re = /([^{}]+)\{([^{}]*)\}/g, m;
     css = css.replace(/\/\*[\s\S]*?\*\//g, "");
     while ((m = re.exec(css))) {
       var sel = m[1].split(",").map(function (x) { return x.trim().replace(/\s+/g, " "); }).join(", ");
       var lines = m[2].split(";").map(function (x) { return x.trim().replace(/\s+/g, " ").replace(/\s*:\s*/, ": "); }).filter(function (x) { return x; });
-      total += (sel + " {\n" + lines.map(function (x) { return "  " + x + ";\n"; }).join("") + "}\n\n").length;
+      var rule = sel + " {\n" + lines.map(function (x) { return "  " + x + ";\n"; }).join("") + "}\n\n";
+      total += rule.length + rule.split("\n").length - 1;
     }
     return total;
   }
