@@ -163,17 +163,11 @@
   background-size: contain;
 }
 
-#workskin .mail .ic.ic-star { background-image: url(https://images.squidge.org/images/2026/11/15/star-black.png); }
 
-#workskin .mail .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-black.png); }
 
-#workskin .mail .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-black.png); }
 
-#workskin .mail .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-black.png); }
 
-#workskin .mail .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-black.png); }
 
-#workskin .mail .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }
 /* an icon inside the title bar span or a button span: <span><span class="ic ic-more">&#8943;</span></span> */
 #workskin .mail .mail-header span .ic { float: none; margin: 0 0 0 0.5em; }
 #workskin .mail .mail-btns span .ic { margin: 0 0.3em 0 0; }

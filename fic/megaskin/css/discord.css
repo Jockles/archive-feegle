@@ -140,7 +140,6 @@
 #workskin .dc .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/12/02/dc-video-light.png); }
 #workskin .dc .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/12/02/dc-search-light.png); }
 #workskin .dc .ic.ic-gift { background-image: url(https://images.squidge.org/images/2026/12/01/dc-gift-light.png); }
-#workskin .dc .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-black.png); }
 #workskin .dc .ic.ic-voice { background-image: url(https://images.squidge.org/images/2026/12/01/dc-voice-light.png); }
 #workskin .dc .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/04/dc-send-purple.png); }
 #workskin .dc .ic.ic-members { background-image: url(https://images.squidge.org/images/2026/12/02/dc-members-light.png); }
@@ -703,9 +702,20 @@
   margin-right: 0.25rem;
   margin-bottom: 0.25rem;
   border: 1px solid transparent;
-  height: 1.625rem;
+  height: 1.5rem;
   font-size: 0.85em;
-  line-height: 1.25rem;
+  line-height: 1.125rem;
+}
+
+/* a picture emoji in a reaction is small and centred, with space all round, like the app */
+#workskin .dc .dc-reaction img {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  min-height: 0;
+  padding: 0;
+  margin: 0 0.125rem 0 0;
+  vertical-align: -0.25rem;
 }
 
 /* a few pixels of space between the message and its reactions */

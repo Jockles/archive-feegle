@@ -1,6 +1,6 @@
 /* >>>>>>>>>> CORE (start) >>>>>>>>>> */
 
-/* ---------- CORE: needed by every module ---------- */
+/* ---------- CORE 1: needed by every app ---------- */
 
 /* ---------- THEMES: LIGHT / DARK ---------- */
 
@@ -352,12 +352,12 @@
    Only the lines with "every profile" need to be in yours; the rest are extras. */
 
 /* 1. Picture (every profile) */
-#workskin .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/11/16/SwedenHockey2.png); }
+#workskin .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
 
 /* 2. A different picture for one app. Each line replaces the picture on that app only. */
-#workskin .tw .pfp.pfp-luca, #workskin .tw-reply .pfp.pfp-luca, #workskin .twdm .pfp.pfp-luca, #workskin .twc12 .pfp.pfp-luca, #workskin .twc16 .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/11/16/LucaMain.png); }
-#workskin .ig .pfp.pfp-luca, #workskin .igdm .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/11/16/LucaPriv.png); }
-#workskin .tb .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/11/16/SwedenHockey.png); }
+#workskin .tw .pfp.pfp-luca, #workskin .tw-reply .pfp.pfp-luca, #workskin .twdm .pfp.pfp-luca, #workskin .twc12 .pfp.pfp-luca, #workskin .twc16 .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
+#workskin .ig .pfp.pfp-luca, #workskin .igdm .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }
+#workskin .tb .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey.png); }
 #workskin .gm .pfp.pfp-luca { background-image: linear-gradient(135deg, #f6b26b, #e06666); }
 #workskin .dc .pfp.pfp-luca { background-image: linear-gradient(135deg, #8e7cc3, #6fa8dc); }
 
@@ -386,7 +386,7 @@
 /* 9. A Discord server tag: an emoji, then 3 or 4 letters. Shows wherever you put <span class="dc-tag pfp-luca"></span> */
 #workskin .dc .dc-tag.pfp-luca::before { content: "🐱 CATS"; }
 /* or a little picture instead of the emoji: leave the emoji out of the line above and add this
-#workskin .dc .dc-tag.pfp-luca { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); padding-left: 1.125rem; } */
+#workskin .dc .dc-tag.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/GayCrosedHockeySticks.png); padding-left: 1.125rem; } */
 
 /* 9. A different handle for one app */
 #workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after, #workskin .twc12 .handle.pfp-luca::after, #workskin .twc16 .handle.pfp-luca::after { content: "luca_tweets"; }
@@ -405,9 +405,9 @@
 #workskin .mob.wa.pov-luca { background: linear-gradient(#fdf1d6, #f6d5c2); }
 /* 13. More than one account on the same app: an art Tumblr (acc-art) and a hockey RPF Tumblr
    (acc-rpf). Add the acc- name: <span class="handle pfp-luca acc-art"> */
-#workskin .tb .pfp.pfp-luca.acc-art { background-image: url(https://images.squidge.org/images/2026/11/16/LucaTumblr.png); }
+#workskin .tb .pfp.pfp-luca.acc-art { background-image: url(https://images.squidge.org/images/2026/12/05/LucaTumblr.png); }
 #workskin .tb .handle.pfp-luca.acc-art::after { content: "gremlin-sketches"; }
-#workskin .tb .pfp.pfp-luca.acc-rpf { background-image: url(https://images.squidge.org/images/2026/11/16/Hollanov1.png); }
+#workskin .tb .pfp.pfp-luca.acc-rpf { background-image: url(https://images.squidge.org/images/2026/12/05/Hollanov1.png); }
 #workskin .tb .handle.pfp-luca.acc-rpf::after { content: "rink-rivals-rpf"; }
 /* 14. Tumblr checkmarks after the blog's name. */
 #workskin .tb .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-2.png); padding-right: 2.15em; }
@@ -417,14 +417,14 @@
 #workskin .tb .pfp.pfp-luca.acc-art { border-radius: 15%; }
 /* 16. A picture that changes partway through the fic: give each new picture an alt-pfp name,
    and add that name in your HTML from the point it changes: <span class="pfp pfp-luca alt-pfp1"> */
-#workskin .pfp.pfp-luca.alt-pfp1 { background-image: url(https://images.squidge.org/images/2026/11/16/LucaMain.png); }
-#workskin .pfp.pfp-luca.alt-pfp2 { background-image: url(https://images.squidge.org/images/2026/11/16/LucaPriv.png); }
+#workskin .pfp.pfp-luca.alt-pfp1 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
+#workskin .pfp.pfp-luca.alt-pfp2 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }
 /* 17. A verified tick: on Twitter/X only. padding-right makes the space the tick sits in.
    For Instagram, use .ig .who .handle and .igdm .chat-name .handle instead (see Rose). */
 #workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
 
 /* PROFILE: Stan */
-#workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/12/04/stanpfp.png); }
+#workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/12/05/stanpfp.png); }
 #workskin .wa .who.pfp-stan, #workskin .dc .who.pfp-stan, #workskin .dc .chat-name.pfp-stan { color: #d2782a; }
 #workskin .name.pfp-stan::before { content: "Stan"; }
 #workskin .handle.pfp-stan::after { content: "PuckStan"; }
@@ -438,7 +438,7 @@
 #workskin .pov-shane .name.pfp-yuna::before { content: "Mom"; }
 #workskin .handle.pfp-yuna::after { content: "MetrosMomager"; }
 #workskin .email.pfp-yuna::after { content: "YunaHollander@gmail.com"; }
-#workskin .mob.wa.pov-yuna { background-color: #e8e8e8; background-image: url(https://64.media.tumblr.com/a1c0162c5542c5890e5fd9c13341513e/3b53694384f48caf-98/s1280x1920/8b2fcaaf7deb2b05c418f46c62ee729acb8ff8e4.jpg); background-size: cover; background-position: center; }
+#workskin .mob.wa.pov-yuna { background-color: #e8e8e8; background-image: url(https://images.squidge.org/images/2026/12/05/Pastel_clouds.jpg); background-size: cover; background-position: center; }
 /* her work email: acc-work */
 #workskin .email.pfp-yuna.acc-work::after { content: "Yuna@HollanderHockey.com"; }
 
@@ -458,7 +458,7 @@
 #workskin .pfp.pfp-holster { background-color: #138a72; }
 #workskin .pfp.pfp-holster::before { content: "AB"; }
 #workskin .tw .pfp.pfp-holster::before, #workskin .tw-reply .pfp.pfp-holster::before, #workskin .twdm .pfp.pfp-holster::before, #workskin .ig .pfp.pfp-holster::before, #workskin .twc12 .pfp.pfp-holster::before, #workskin .twc16 .pfp.pfp-holster::before { display: none; }
-#workskin .tw .pfp.pfp-holster, #workskin .tw-reply .pfp.pfp-holster, #workskin .twdm .pfp.pfp-holster, #workskin .twc12 .pfp.pfp-holster, #workskin .twc16 .pfp.pfp-holster { background-image: url(https://static.wikia.nocookie.net/omgcheckplease/images/b/b2/Holsty.png); }
+#workskin .tw .pfp.pfp-holster, #workskin .tw-reply .pfp.pfp-holster, #workskin .twdm .pfp.pfp-holster, #workskin .twc12 .pfp.pfp-holster, #workskin .twc16 .pfp.pfp-holster { background-image: url(https://images.squidge.org/images/2026/12/05/Holster.webp); }
 #workskin .ig .pfp.pfp-holster, #workskin .igdm .pfp.pfp-holster { background-color: #c13584; }
 #workskin .tb .pfp.pfp-holster { background-color: #35465c; }
 #workskin .dc .pfp.pfp-holster { background-color: #5865f2; }
@@ -468,28 +468,28 @@
 #workskin .email.pfp-holster::after { content: "birka@samwellU.edu"; }
 
 /* PROFILE: Rose - her public accounts (Twitter/X and Instagram) use her full name, and she has a private second account on Instagram, acc-private. */
-#workskin .pfp.pfp-rose { background-color: #c2416b; background-image: url(https://images.squidge.org/images/2026/11/16/RoseHeadshot.jpg); }
+#workskin .pfp.pfp-rose { background-color: #c2416b; background-image: url(https://images.squidge.org/images/2026/12/05/RoseHeadshot.jpg); }
 #workskin .wa .who.pfp-rose, #workskin .dc .who.pfp-rose, #workskin .dc .chat-name.pfp-rose { color: #d6336c; }
 #workskin .name.pfp-rose::before { content: "Rose"; }
 #workskin .tw .name.pfp-rose::before, #workskin .tw-reply .name.pfp-rose::before, #workskin .twdm .name.pfp-rose::before, #workskin .ig .name.pfp-rose::before, #workskin .igdm .name.pfp-rose::before, #workskin .twc12 .name.pfp-rose::before, #workskin .twc16 .name.pfp-rose::before { content: "Rose Landry"; }
 #workskin .handle.pfp-rose::after { content: "PoseyRosey"; }
 #workskin .tw .handle.pfp-rose::after, #workskin .tw-reply .handle.pfp-rose::after, #workskin .twdm .handle.pfp-rose::after, #workskin .ig .handle.pfp-rose::after, #workskin .igdm .handle.pfp-rose::after, #workskin .twc12 .handle.pfp-rose::after, #workskin .twc16 .handle.pfp-rose::after { content: "RoseLandry"; }
 /* her private Instagram: acc-private */
-#workskin .ig .pfp.pfp-rose.acc-private, #workskin .igdm .pfp.pfp-rose.acc-private { background-image: url(https://images.squidge.org/images/2026/11/16/RosePriv.jpg); }
+#workskin .ig .pfp.pfp-rose.acc-private, #workskin .igdm .pfp.pfp-rose.acc-private { background-image: url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg); }
 #workskin .ig .name.pfp-rose.acc-private::before, #workskin .igdm .name.pfp-rose.acc-private::before { content: "Rose"; }
 #workskin .ig .handle.pfp-rose.acc-private::after, #workskin .igdm .handle.pfp-rose.acc-private::after { content: "rosie.after.dark"; }
 /* blue ticks on her public Twitter/X and Instagram, but not on her private Instagram */
 #workskin .post .who .name.pfp-rose::after, #workskin .twdm .chat-name .name.pfp-rose::after, #workskin .ig .who .handle.pfp-rose::after, #workskin .igdm .chat-name .handle.pfp-rose::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
 #workskin .ig .who .handle.pfp-rose.acc-private::after, #workskin .igdm .chat-name .handle.pfp-rose.acc-private::after { background-image: none; padding-right: 0; }
 /* her Tumblr uses her private picture too */
-#workskin .tb .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/11/16/RosePriv.jpg); }
+#workskin .tb .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg); }
 /* her Discord server tag */
 #workskin .dc .dc-tag.pfp-rose::before { content: "❤️ PUCK"; }
 /* and on Shane's phone she has her private picture */
-#workskin .pov-shane .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/11/16/RosePriv.jpg); }
+#workskin .pov-shane .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg); }
 
 /* PROFILE: Shane */
-#workskin .pfp.pfp-shane { background-image: url(https://images.squidge.org/images/2026/11/16/ShaneHockey.png); }
+#workskin .pfp.pfp-shane { background-image: url(https://images.squidge.org/images/2026/12/05/ShaneHockey.png); }
 #workskin .wa .who.pfp-shane, #workskin .dc .who.pfp-shane, #workskin .dc .chat-name.pfp-shane { color: #3a7bd5; }
 #workskin .name.pfp-shane::before { content: "Shane"; }
 #workskin .pov-ilya .name.pfp-shane::before { content: "Jane"; }
@@ -505,7 +505,13 @@
 
 /* PROFILE: Ilya - with two extra accounts, acc-burner (Twitter/X) and acc-shanewife (Twitter/X and Instagram). Add the
    acc- name: <span class="handle pfp-ilya acc-burner"> */
-#workskin .pfp.pfp-ilya { background-color: #b5433a; background-image: url(https://images.squidge.org/images/2026/11/16/IlyaHelmet.png); }
+#workskin .pfp.pfp-ilya { background-color: #b5433a; background-image: url(https://images.squidge.org/images/2026/12/05/IlyaHelmet.png); }
+#workskin .tw .pfp.pfp-ilya, #workskin .tw-reply .pfp.pfp-ilya, #workskin .twdm .pfp.pfp-ilya, #workskin .twc12 .pfp.pfp-ilya, #workskin .twc16 .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/Ilyapfp4.png); }
+#workskin .ig .pfp.pfp-ilya, #workskin .igdm .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/Ilyapfp2.jpg); }
+#workskin .tb .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/ilyapfp5.png); }
+#workskin .gm .pfp.pfp-ilya, #workskin .mail .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/Ilyapfp3.png); }
+#workskin .dc .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/ilyapfp6.png); }
+#workskin .fb .pfp.pfp-ilya, #workskin .fb-feed .pfp.pfp-ilya, #workskin .fbm .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/ilyapfp7.png); }
 #workskin .wa .who.pfp-ilya, #workskin .dc .who.pfp-ilya, #workskin .dc .chat-name.pfp-ilya { color: #d65548; }
 #workskin .name.pfp-ilya::before { content: "Ilya"; }
 #workskin .pov-shane .name.pfp-ilya::before { content: "Lily"; }
@@ -518,11 +524,11 @@
 /* his Discord server tag */
 #workskin .dc .dc-tag.pfp-ilya::before { content: "❤️ PUCK"; }
 /* his burner Twitter/X: acc-burner */
-#workskin .tw .pfp.pfp-ilya.acc-burner, #workskin .tw-reply .pfp.pfp-ilya.acc-burner, #workskin .twdm .pfp.pfp-ilya.acc-burner, #workskin .twc12 .pfp.pfp-ilya.acc-burner, #workskin .twc16 .pfp.pfp-ilya.acc-burner { background-image: url(https://images.squidge.org/images/2026/11/16/IlyaSmoke.png); }
+#workskin .tw .pfp.pfp-ilya.acc-burner, #workskin .tw-reply .pfp.pfp-ilya.acc-burner, #workskin .twdm .pfp.pfp-ilya.acc-burner, #workskin .twc12 .pfp.pfp-ilya.acc-burner, #workskin .twc16 .pfp.pfp-ilya.acc-burner { background-image: url(https://images.squidge.org/images/2026/12/05/SureJan.jpg); }
 #workskin .tw .name.pfp-ilya.acc-burner::before, #workskin .tw-reply .name.pfp-ilya.acc-burner::before, #workskin .twdm .name.pfp-ilya.acc-burner::before, #workskin .twc12 .name.pfp-ilya.acc-burner::before, #workskin .twc16 .name.pfp-ilya.acc-burner::before { content: "hockey fan"; }
 #workskin .tw .handle.pfp-ilya.acc-burner::after, #workskin .tw-reply .handle.pfp-ilya.acc-burner::after, #workskin .twdm .handle.pfp-ilya.acc-burner::after, #workskin .twc12 .handle.pfp-ilya.acc-burner::after, #workskin .twc16 .handle.pfp-ilya.acc-burner::after { content: "definitely_not_ilya"; }
 /* his Shane fan account on Twitter/X and Instagram: acc-shanewife */
-#workskin .tw .pfp.pfp-ilya.acc-shanewife, #workskin .tw-reply .pfp.pfp-ilya.acc-shanewife, #workskin .twdm .pfp.pfp-ilya.acc-shanewife, #workskin .twc12 .pfp.pfp-ilya.acc-shanewife, #workskin .twc16 .pfp.pfp-ilya.acc-shanewife, #workskin .ig .pfp.pfp-ilya.acc-shanewife, #workskin .igdm .pfp.pfp-ilya.acc-shanewife { background-image: url(https://images.squidge.org/images/2026/11/16/WetShane.jpg); }
+#workskin .tw .pfp.pfp-ilya.acc-shanewife, #workskin .tw-reply .pfp.pfp-ilya.acc-shanewife, #workskin .twdm .pfp.pfp-ilya.acc-shanewife, #workskin .twc12 .pfp.pfp-ilya.acc-shanewife, #workskin .twc16 .pfp.pfp-ilya.acc-shanewife, #workskin .ig .pfp.pfp-ilya.acc-shanewife, #workskin .igdm .pfp.pfp-ilya.acc-shanewife { background-image: url(https://images.squidge.org/images/2026/12/05/WetShane.jpg); }
 #workskin .tw .name.pfp-ilya.acc-shanewife::before, #workskin .tw-reply .name.pfp-ilya.acc-shanewife::before, #workskin .twdm .name.pfp-ilya.acc-shanewife::before, #workskin .twc12 .name.pfp-ilya.acc-shanewife::before, #workskin .twc16 .name.pfp-ilya.acc-shanewife::before, #workskin .ig .name.pfp-ilya.acc-shanewife::before, #workskin .igdm .name.pfp-ilya.acc-shanewife::before { content: "Shane Hollander's Wife"; }
 #workskin .tw .handle.pfp-ilya.acc-shanewife::after, #workskin .tw-reply .handle.pfp-ilya.acc-shanewife::after, #workskin .twdm .handle.pfp-ilya.acc-shanewife::after, #workskin .twc12 .handle.pfp-ilya.acc-shanewife::after, #workskin .twc16 .handle.pfp-ilya.acc-shanewife::after, #workskin .ig .handle.pfp-ilya.acc-shanewife::after, #workskin .igdm .handle.pfp-ilya.acc-shanewife::after { content: "hollanderswife"; }
 
@@ -1290,5 +1296,196 @@
 #workskin .chat-name > br {
   display: none;
 }
+
+/* ---------- ICON PICTURES that more than one app uses ----------
+   Each picture is set once here for every app that shows it. Not using an app? You can take its part out of a list. */
+/* back-black: MODULE: Twitter/X, MODULE: Classic Twitter 2016-19, MODULE: Instagram, MODULE: Facebook */
+#workskin .twdm .ic.ic-back,
+#workskin .twc16-feed .ic.ic-back,
+#workskin .igdm .ic.ic-back,
+#workskin .fbm .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-black.png); }
+/* back-white: MODULE: WhatsApp, MODULE: Grindr, MODULE: Reddit */
+#workskin .wa .mob-header .ic.ic-back,
+#workskin .gr .ic.ic-back,
+#workskin .rd .header .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
+/* bookmark-black: MODULE: Twitter/X, MODULE: Instagram, MODULE: Classic Instagram 2016-20 */
+#workskin .tw .ic.ic-tw-bookmark,
+#workskin .tw-reply .ic.ic-tw-bookmark,
+#workskin .igdm .ic.ic-save,
+#workskin .ig.igc16 .stats .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-black.png); }
+/* camera-black: MODULE: WhatsApp, MODULE: Classic Instagram 2016-20, MODULE: Facebook, MODULE: Classic Facebook */
+#workskin .wa .ic.ic-camera,
+#workskin .ig-feed.igc16 .nav .ic.ic-camera,
+#workskin .fbm .ic.ic-camera,
+#workskin .fbc13 .fb-composer .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-black.png); }
+/* comment-black: Instagram, Facebook, MODULE: Twitter/X, MODULE: Classic Twitter 2016-19, MODULE: Classic Instagram 2012-16, MODULE: Classic Instagram 2016-20, MODULE: Tumblr, MODULE: Reddit */
+#workskin .ig .ic.ic-comment,
+#workskin .fb .ic.ic-comment,
+#workskin .tw .ic.ic-tw-reply,
+#workskin .tw-reply .ic.ic-tw-reply,
+#workskin .twc16 .ic.ic-tw-reply,
+#workskin .ig.igc12 .stats .ic.ic-comment,
+#workskin .ig.igc16 .stats .ic.ic-comment,
+#workskin .tb .ic.ic-comment,
+#workskin .rd .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png); }
+/* dc-lock-light: MODULE: Twitter/X, MODULE: Instagram */
+#workskin .tw .ic.ic-tw-lock,
+#workskin .tw-reply .ic.ic-tw-lock,
+#workskin .ig .ic.ic-lock { background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-light.png); }
+/* dropdown-black: MODULE: Classic Twitter 2016-19, MODULE: Email window, MODULE: Gmail, MODULE: Reddit */
+#workskin .twc16 .ic.ic-dropdown,
+#workskin .mail .ic.ic-dropdown,
+#workskin .gm .ic.ic-dropdown,
+#workskin .rd .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-black.png); }
+/* emoji-black: MODULE: WhatsApp, MODULE: Discord */
+#workskin .wa .ic.ic-emoji,
+#workskin .dc .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-black.png); }
+/* forward-black: Facebook, MODULE: WhatsApp, MODULE: Email window, MODULE: Gmail, MODULE: Reddit */
+#workskin .fb .ic.ic-forward,
+#workskin .wa .ic.ic-forward,
+#workskin .mail .ic.ic-forward,
+#workskin .gm .ic.ic-forward,
+#workskin .rd .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }
+/* gr-close-white: MODULE: Grindr, MODULE: Reddit */
+#workskin .gr .ic.ic-close,
+#workskin .rd .header .ic.ic-close { background-image: url(https://images.squidge.org/images/2026/12/04/gr-close-white.png); }
+/* heart-black: MODULE: Twitter/X, MODULE: Classic Twitter 2016-19, MODULE: Classic Instagram 2012-16, MODULE: Classic Instagram 2016-20 */
+#workskin .tw .ic.ic-tw-like,
+#workskin .tw-reply .ic.ic-tw-like,
+#workskin .twc16 .ic.ic-tw-like,
+#workskin .ig.igc12 .stats .ic.ic-heart,
+#workskin .ig.igc16 .stats .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-black.png); }
+/* heart-filled-red: Instagram, Tumblr, MODULE: Instagram */
+#workskin .ig .stat.liked .ic.ic-heart,
+#workskin .ig .tog[open] .ic.ic-heart,
+#workskin .tb .stat.liked .ic.ic-heart,
+#workskin .tb .tog[open] .ic.ic-heart,
+#workskin .ig .ic.ic-heart-red,
+#workskin .igdm .ic.ic-heart-red { background-image: url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png); }
+/* ig-follow-black: Facebook, MODULE: Instagram */
+#workskin .fb-feed .ic.ic-ig-follow,
+#workskin .ig .ic.ic-ig-follow { background-image: url(https://images.squidge.org/images/2026/11/19/ig-follow-black.png); }
+/* ig-lines-black: Instagram, Facebook */
+#workskin .ig .ic.ic-ig-lines,
+#workskin .fb-feed .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-black.png); }
+/* ig-lines-white: MODULE: Facebook, MODULE: Classic Facebook */
+#workskin .fb-feed.theme-dark .ic.ic-ig-lines,
+#workskin .fbc13 .header .ic.ic-ig-lines,
+#workskin .fbc17 .header .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-white.png); }
+/* ig16-add-black: Facebook, MODULE: Classic Instagram 2016-20, MODULE: Reddit */
+#workskin .fb-feed .ic.ic-add,
+#workskin .ig-feed.igc16 .nav .ic.ic-add,
+#workskin .rd .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-black.png); }
+/* ig16-add-white: MODULE: Facebook, MODULE: Classic Facebook */
+#workskin .fb-feed.theme-dark .ic.ic-add,
+#workskin .fbc13 .header .ic.ic-add,
+#workskin .fbc17 .header .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
+/* ig16-profile-black: Facebook, MODULE: Classic Instagram 2016-20 */
+#workskin .fb-feed .ic.ic-me,
+#workskin .ig-feed.igc16 .nav .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-profile-black.png); }
+/* image-black: Facebook, MODULE: Facebook */
+#workskin .fb-feed .ic.ic-image,
+#workskin .fbm .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-black.png); }
+/* menu-horizontal-black: Tumblr, MODULE: Instagram, MODULE: Email window, MODULE: Gmail */
+#workskin .tb .ic.ic-more,
+#workskin .ig .ic.ic-more,
+#workskin .igdm .ic.ic-more,
+#workskin .mail .ic.ic-more,
+#workskin .gm .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-black.png); }
+/* menu-horizontal-white: MODULE: Grindr, MODULE: Outlook */
+#workskin .gr .ic.ic-menu,
+#workskin .mob.mail.ol12 .mail-header .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
+/* menu-vertical-white: MODULE: WhatsApp, MODULE: Reddit */
+#workskin .wa .mob-header .ic.ic-menu,
+#workskin .rd .header .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-white.png); }
+/* mic-black: MODULE: iMessage, MODULE: Twitter/X, MODULE: Instagram, MODULE: Facebook */
+#workskin .imsg .ic.ic-mic,
+#workskin .twdm .ic.ic-mic,
+#workskin .igdm .ic.ic-mic,
+#workskin .fbm .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-black.png); }
+/* phone-black: MODULE: Twitter/X, MODULE: Instagram, MODULE: Facebook */
+#workskin .twdm .ic.ic-phone,
+#workskin .igdm .ic.ic-phone,
+#workskin .fbm .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-black.png); }
+/* play-black: MODULE: iMessage, MODULE: WhatsApp, MODULE: Twitter/X, MODULE: Instagram */
+#workskin .imsg .ic.ic-play,
+#workskin .wa .ic.ic-play,
+#workskin .tw .ic.ic-play,
+#workskin .tw-reply .ic.ic-play,
+#workskin .twdm .ic.ic-play,
+#workskin .igdm .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-black.png); }
+/* reply-all-black: MODULE: Email window, MODULE: Gmail */
+#workskin .mail .ic.ic-reply-all,
+#workskin .gm .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-black.png); }
+/* reply-black: MODULE: Email window, MODULE: Gmail, MODULE: Reddit */
+#workskin .mail .ic.ic-reply,
+#workskin .gm .ic.ic-reply,
+#workskin .rd .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-black.png); }
+/* repost-tw-black: MODULE: Twitter/X, MODULE: Classic Twitter 2016-19 */
+#workskin .tw .ic.ic-tw-repost,
+#workskin .tw-reply .ic.ic-tw-repost,
+#workskin .twc16 .ic.ic-tw-repost { background-image: url(https://images.squidge.org/images/2026/11/17/repost-tw-black.png); }
+/* share-black: Instagram, MODULE: Classic Instagram 2016-20 */
+#workskin .ig .ic.ic-share,
+#workskin .igdm .ic.ic-share,
+#workskin .ig.igc16 .stats .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/share-black.png); }
+/* share-up-black: MODULE: Twitter/X, MODULE: Classic Twitter 2016-19, MODULE: Tumblr */
+#workskin .tw .ic.ic-tw-share,
+#workskin .tw-reply .ic.ic-tw-share,
+#workskin .twc16 .ic.ic-tw-share,
+#workskin .tb .ic.ic-share-up { background-image: url(https://images.squidge.org/images/2026/11/15/share-up-black.png); }
+/* star-black: MODULE: Email window, MODULE: Gmail */
+#workskin .mail .ic.ic-star,
+#workskin .gm .ic.ic-star { background-image: url(https://images.squidge.org/images/2026/11/15/star-black.png); }
+/* tw12-me-white: MODULE: Classic Twitter 2012-15, MODULE: Classic Instagram 2012-16 */
+#workskin .twc12-feed .header .icon.ic-tw-me,
+#workskin .ig-feed.igc12 .nav .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/11/19/tw12-me-white.png); }
+/* verified-blue: MODULE: Twitter/X, MODULE: Classic Twitter 2012-15, MODULE: Classic Twitter 2016-19 */
+#workskin .tw .ic.ic-verified,
+#workskin .tw-reply .ic.ic-verified,
+#workskin .twdm .ic.ic-verified,
+#workskin .twc12 .ic.ic-verified,
+#workskin .twc16 .ic.ic-verified { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); }
+/* video-black: Facebook, MODULE: Twitter/X, MODULE: Instagram, MODULE: Facebook */
+#workskin .fb-feed .ic.ic-video,
+#workskin .twdm .ic.ic-video,
+#workskin .igdm .ic.ic-video,
+#workskin .fbm .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-black.png); }
+/* x-bell-black: Facebook, MODULE: Twitter/X, MODULE: Classic Twitter 2016-19 */
+#workskin .fb-feed .ic.ic-tw-bell,
+#workskin .twdm .ic.ic-tw-bell,
+#workskin .tw-feed .ic.ic-tw-bell,
+#workskin .twc16-feed .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-black.png); }
+/* x-chat-outline-black: Facebook, MODULE: Twitter/X */
+#workskin .fb-feed .ic.ic-x-chat-outline,
+#workskin .twdm .ic.ic-x-chat-outline,
+#workskin .tw-feed .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-black.png); }
+/* x-chat-outline-white: MODULE: Facebook, MODULE: Classic Facebook */
+#workskin .fb-feed.theme-dark .ic.ic-x-chat-outline,
+#workskin .fbc13 .header .ic.ic-x-chat-outline,
+#workskin .fbc17 .header .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-white.png); }
+/* x-home-black: Facebook, MODULE: Twitter/X, MODULE: Classic Twitter 2016-19, MODULE: Classic Instagram 2016-20 */
+#workskin .fb-feed .ic.ic-home,
+#workskin .twdm .ic.ic-tw-home,
+#workskin .tw-feed .ic.ic-tw-home,
+#workskin .twc16-feed .ic.ic-tw-home,
+#workskin .ig-feed.igc16 .nav .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-black.png); }
+/* x-home-filled-black: MODULE: Twitter/X, MODULE: Classic Twitter 2016-19 */
+#workskin .twdm .ic.ic-tw-home-filled,
+#workskin .tw-feed .ic.ic-tw-home-filled,
+#workskin .twc16-feed .ic.ic-tw-home-filled { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-black.png); }
+/* x-search-black: Facebook, MODULE: Twitter/X, MODULE: Classic Twitter 2016-19, MODULE: Classic Instagram 2016-20 */
+#workskin .fb-feed .ic.ic-search,
+#workskin .twdm .ic.ic-tw-search,
+#workskin .tw-feed .ic.ic-tw-search,
+#workskin .twc16-feed .ic.ic-tw-search,
+#workskin .ig-feed.igc16 .nav .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-black.png); }
+/* x-search-white: MODULE: Classic Instagram 2012-16, MODULE: Outlook, MODULE: Facebook, MODULE: Classic Facebook, MODULE: Reddit */
+#workskin .ig-feed.igc12 .nav .ic.ic-search,
+#workskin .mob.mail.ol12 .mail-header .ic.ic-search,
+#workskin .fb-feed.theme-dark .ic.ic-search,
+#workskin .fbc13 .header .ic.ic-search,
+#workskin .fbc17 .header .ic.ic-search,
+#workskin .rd .header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
 
 /* <<<<<<<<<< CORE (end) <<<<<<<<<< */

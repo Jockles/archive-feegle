@@ -84,7 +84,8 @@
     <form class="sb-form" autocomplete="off" onsubmit="return false">
       <fieldset id="apps-box">
         <legend>Apps <span class="tut-help" tabindex="0"><span>Tick every app you use in your fic. You can come back and make the skin again with more apps later.</span></span></legend>
-        <label><input type="checkbox" checked disabled> Core (always in)</label>
+        <label><input type="checkbox" checked disabled> Core 1 (always in)</label>
+        <p class="hint">Some apps share a second core part, like Core 1.1 for the Instagram looks. It's put in for you when an app needs it.</p>
         <div id="apps"><p class="hint">Loading the apps...</p></div>
         <p><button type="button" id="all">Tick all</button> <button type="button" id="none">Untick all</button></p>
       </fieldset>
@@ -95,6 +96,15 @@
         <p><label>Or open a CSS file: <input type="file" id="open-css" accept=".css,text/css,text/plain"></label></p>
         <p class="hint" id="found" role="status"></p>
         <p class="warn" id="warn" role="alert"></p>
+      </fieldset>
+
+      <fieldset id="mode-box">
+        <legend>Light and dark <span class="tut-help" tabindex="0"><span>Only using one mode in your fic? 'Only light mode' leaves out every dark mode rule. 'Only dark mode' leaves out the light colours that dark mode replaces anyway. Either way the skin is shorter.</span></span></legend>
+        <label><input type="radio" name="mode" value="both" checked> Both</label>
+        <label><input type="radio" name="mode" value="light"> Only light mode</label>
+        <label><input type="radio" name="mode" value="dark"> Only dark mode</label>
+        <p class="hint" id="mode-size"></p>
+        <p class="hint">With only light mode, any box you mark theme-dark shows in its light colours, and some parts of it may look wrong. With only dark mode, keep adding theme-dark to every box: a box without it may look wrong.</p>
       </fieldset>
     </form>
 
@@ -128,6 +138,7 @@ Tutorial([
   var $ = function (id) { return document.getElementById(id); };
   var SKIN = "";
   var PARTS = []; // { name, label, css } for each app, in skin order
+  var CORES = []; // { num, label, css } for each numbered core part (Core 1.1 and on), in skin order
   var WHOLE = ""; // the note shown after a whole skin was pasted into the profiles box
 
   // the same lines tools/build-megaskin.py uses
@@ -208,14 +219,90 @@ Tutorial([
       "   Apps: " + (picked.length ? picked.map(function (p) { return p.label; }).join(", ") : "none, just the core") + "\n" +
       "   Profiles: " + (names.length ? names.join(", ") : "none") + " */\n\n";
     var head = SKIN.slice(0, SKIN.indexOf("/* >>>>>>>>>> CORE (start)"));
-    var out = top + head + core + "\n\n" + picked.map(function (p) { return p.css; }).join("\n\n");
+    // the numbered core parts the ticked apps need ("needs Core 1.1" on an app's title lines)
+    var parts = CORES.filter(function (c) { return picked.some(function (p) { return p.cores.indexOf(c.num) >= 0; }); });
+    var out = top + head + core + "\n\n" + parts.map(function (c) { return c.css + "\n\n"; }).join("") + picked.map(function (p) { return p.css; }).join("\n\n");
     out = out.replace(/\s+$/, "") + "\n";
+    var full = out;
+    var mode = document.querySelector('input[name="mode"]:checked').value;
+    if (mode === "light") out = lightOnly(out);
+    if (mode === "dark") out = darkOnly(out);
     var bare = $("bare").checked;
     if (bare) out = noNotes(out);
     $("skin").value = out;
     $("notes-hint").hidden = bare;
     var n = function (x) { return x.toLocaleString("en-GB"); };
-    $("size").textContent = n(out.length) + " characters in the box. Saved on AO3, it comes to about " + n(ao3Size(out)) + " of the " + n(AO3_MAX) + " characters a work skin can hold (AO3 counts each line break as two).";
+    $("mode-size").textContent = "Only light mode saves about " + n(ao3Size(noNotes(full)) - ao3Size(noNotes(lightOnly(full)))) + " characters on AO3, only dark mode about " + n(ao3Size(noNotes(full)) - ao3Size(noNotes(darkOnly(full)))) + ".";
+    $("size").textContent = bare ? n(ao3Size(out)) + " characters" : n(ao3Size(out)) + " characters (" + n(ao3Size(noNotes(out))) + " without comments)";
+  }
+
+  // only light mode: take every selector with theme-dark out of its rule, and the rule too if none are left. Notes stay.
+  function lightOnly(css) {
+    var out = "", i = 0;
+    while (i < css.length) {
+      if (css.substr(i, 2) === "/*") { var e = css.indexOf("*/", i); e = e < 0 ? css.length : e + 2; out += css.slice(i, e); i = e; continue; }
+      var o = css.indexOf("{", i), c = css.indexOf("/*", i);
+      if (o < 0 || (c >= 0 && c < o)) { var end = c < 0 ? css.length : c; out += css.slice(i, end); i = end; continue; }
+      var d = 0, k = o;
+      for (; k < css.length; k++) { if (css[k] === "{") d++; else if (css[k] === "}" && --d === 0) break; }
+      var sel = css.slice(i, o), body = css.slice(o, k + 1);
+      if (sel.trim().charAt(0) === "@") { out += sel + body; i = k + 1; continue; }
+      var lead = sel.match(/^\s*/)[0];
+      var keep = sel.split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x.indexOf("theme-dark") < 0; });
+      if (keep.length) out += lead + keep.join(/\n/.test(sel.trim()) ? ",\n" : ", ") + (/\s$/.test(sel) ? " " : "") + body;
+      i = k + 1;
+    }
+    return out.replace(/\n{3,}/g, "\n\n");
+  }
+
+  // walk the rules (notes and @ blocks are kept as they are): fn(selectors, body) returns the new rule text, or "" to drop it
+  function eachRule(css, fn) {
+    var out = "", i = 0;
+    while (i < css.length) {
+      if (css.substr(i, 2) === "/*") { var e = css.indexOf("*/", i); e = e < 0 ? css.length : e + 2; out += css.slice(i, e); i = e; continue; }
+      var o = css.indexOf("{", i), c = css.indexOf("/*", i);
+      if (o < 0 || (c >= 0 && c < o)) { var end = c < 0 ? css.length : c; out += css.slice(i, end); i = end; continue; }
+      var d = 0, k = o;
+      for (; k < css.length; k++) { if (css[k] === "{") d++; else if (css[k] === "}" && --d === 0) break; }
+      var sel = css.slice(i, o), body = css.slice(o, k + 1);
+      if (sel.trim().charAt(0) === "@") out += sel + body;
+      else out += sel.match(/^\s*/)[0] + fn(sel.trim(), body, /\s$/.test(sel));
+      i = k + 1;
+    }
+    return out.replace(/\n{3,}/g, "\n\n");
+  }
+  function norm(x) { return x.replace(/\s+/g, " ").trim(); }
+  // only dark mode: a light setting goes when a dark rule (the same selector with theme-dark added) sets the same thing.
+  // In a dark box the dark rule always wins over it, so nothing in a dark box changes.
+  function darkOnly(css) {
+    var dark = {};
+    eachRule(css, function (sel, body) {
+      var props = body.slice(1, -1).split(";").map(function (x) { return x.split(":")[0].trim(); }).filter(Boolean);
+      sel.split(",").forEach(function (x) {
+        if (x.indexOf(".theme-dark") < 0) return;
+        var k = norm(x.replace(/\.theme-dark/g, ""));
+        dark[k] = (dark[k] || []).concat(props);
+      });
+      return "";
+    });
+    function covered(sel, prop) {
+      var p = dark[norm(sel)] || [];
+      return p.indexOf(prop) >= 0 || (prop.indexOf("background") === 0 && p.indexOf("background") >= 0);
+    }
+    return eachRule(css, function (sel, body, sp) {
+      var sels = sel.split(",");
+      if (sel.indexOf("theme-dark") >= 0 || sels.some(function (x) { return !dark[norm(x)]; })) return sel + (sp ? " " : "") + body;
+      var decls = body.slice(1, -1).split(";").filter(function (x) { return x.trim(); });
+      var keep = decls.filter(function (x) {
+        var prop = x.split(":")[0].trim();
+        if (/!important/.test(x)) return true;
+        return !sels.every(function (s1) { return covered(s1, prop); });
+      });
+      if (!keep.length) return "";
+      if (keep.length === decls.length) return sel + (sp ? " " : "") + body;
+      var multi = /\n/.test(body);
+      return sel + (sp ? " " : "") + "{" + (multi ? keep.map(function (x) { return x.replace(/\s+$/, ""); }).join(";") + ";\n}" : " " + keep.map(function (x) { return x.trim(); }).join("; ") + "; }");
+    });
   }
 
   // take out every note between /* and */, and the empty lines they leave
@@ -224,20 +311,9 @@ Tutorial([
       .filter(function (l) { return l; }).join("\n").replace(/\}\n/g, "}\n\n").trim() + "\n";
   }
 
-  // AO3 saves a skin with no notes, one rule after another: the selectors, then each line inside on its own line with two spaces in front.
-  // Its counter counts every line break as two characters.
+  // AO3's box counts every line break as two characters.
   var AO3_MAX = 500000;
-  function ao3Size(css) {
-    var total = 0, re = /([^{}]+)\{([^{}]*)\}/g, m;
-    css = css.replace(/\/\*[\s\S]*?\*\//g, "");
-    while ((m = re.exec(css))) {
-      var sel = m[1].split(",").map(function (x) { return x.trim().replace(/\s+/g, " "); }).join(", ");
-      var lines = m[2].split(";").map(function (x) { return x.trim().replace(/\s+/g, " ").replace(/\s*:\s*/, ": "); }).filter(function (x) { return x; });
-      var rule = sel + " {\n" + lines.map(function (x) { return "  " + x + ";\n"; }).join("") + "}\n\n";
-      total += rule.length + rule.split("\n").length - 1;
-    }
-    return total;
-  }
+  function ao3Size(css) { return css.length + (css.match(/\n/g) || []).length; }
 
   function setAll(on) {
     PARTS.forEach(function (p) { $("app-" + p.id).checked = on; });
@@ -279,6 +355,7 @@ Tutorial([
   $("copy").onclick = copy;
   $("save").onclick = save;
   $("bare").addEventListener("change", build);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (r) { r.addEventListener("change", build); });
   $("profiles").addEventListener("input", function () { WHOLE = ""; build(); });
   $("open-css").addEventListener("change", function () {
     var f = this.files[0], input = this;
@@ -301,6 +378,12 @@ Tutorial([
       var name = "MODULE: " + m[1];
       PARTS.push({ id: PARTS.length, name: name, label: m[1], css: block(name) });
     }
+    var cre = /\/\* >>>>>>>>>> (CORE (1\.\d+): (.+?)) \(start\) >>>>>>>>>> \*\//g, c;
+    while ((c = cre.exec(SKIN))) CORES.push({ num: c[2], label: c[3], css: block(c[1]) });
+    PARTS.forEach(function (p) {
+      p.cores = []; var n, nre = /needs Core (1\.\d+)/g, head = p.css.slice(0, 1200);
+      while ((n = nre.exec(head))) if (p.cores.indexOf(n[1]) < 0) p.cores.push(n[1]);
+    });
     $("apps").innerHTML = PARTS.map(function (p) {
       return '<label><input type="checkbox" id="app-' + p.id + '" checked> ' + p.label.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</label>";
     }).join("");

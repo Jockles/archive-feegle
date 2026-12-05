@@ -92,7 +92,7 @@
     </aside>
   </div>
 
-  <p class="pm-classic"><label><input type="checkbox" id="classic"> Include classic skins</label> <span class="tut-help" tabindex="0"><span>Shows the older looks in the preview too: Classic Twitter, Classic Instagram, Old Style Tumblr Posts and Classic Facebook. Leave it unticked if you're only using the apps as they look now. The CSS is the same either way.</span></span></p>
+  <p class="pm-classic"><label><input type="checkbox" id="classic"> Include classic skins</label> <span class="tut-help" tabindex="0"><span>Shows the older looks in the preview too: Classic Twitter, Classic Instagram, Old Style Tumblr Posts and Classic Facebook. Leave it unticked if you're only using the apps as they look now. Ticked, the CSS also has the classic Twitter names and pictures.</span></span></p>
 
   <div class="pm">
     <form class="pm-form" id="pm" autocomplete="off" onsubmit="return false">
@@ -104,7 +104,7 @@
         <div class="row"><span>pfp-</span><input type="text" id="slug" value="stan"></div>
         <p class="hint">Small letters, numbers and hyphens only. It's filled in from the name until you change it.</p>
         <div class="tut-lab"><label for="pic">Picture link</label> <span class="tut-help" tabindex="0"><span>Optional. A picture for their circle in every app. Upload the picture somewhere like squidge.org first, then copy the link to the picture itself (it usually ends in .jpg or .png) and paste it here.</span></span></div>
-        <input type="url" id="pic" placeholder="https://..." value="https://images.squidge.org/images/2026/12/04/stanpfp.png">
+        <input type="url" id="pic" placeholder="https://..." value="https://images.squidge.org/images/2026/12/05/stanpfp.png">
         <label for="piccol">Circle colour (shows when there's no picture, or while it loads)</label>
         <div class="tut-row"><input type="color" id="piccol" value="#c06a1f"> <span class="tut-help" tabindex="0"><span>Press the colour to pick a new one. With no picture, the circle shows this colour with their first letter in it.</span></span></div>
         <label for="namecol">Name colour (WhatsApp group names and Discord usernames)</label>
@@ -179,7 +179,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=9"></script>
+<script src="profile-css.js?v=11"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -284,7 +284,8 @@ Tutorial([
           handle: d.querySelector(".ac-handle").value, sq: d.querySelector(".ac-sq").checked };
       }),
       wallcol: $("wallcolon").checked ? $("wallcol").value : "", wallcolDefault: $("wallcol").value,
-      wallpic: $("wallpic").value
+      wallpic: $("wallpic").value,
+      without: $("classic").checked ? null : ["twc12", "twc16"]
     });
   }
 
@@ -387,7 +388,7 @@ Tutorial([
         '<div class="mob-body"><div class="msg in"><p>hey it\'s me</p><p class="time">10:02</p></div></div></div>' : '') +
       '<p><em>On ' + whose(r.name) + " own phone (pov-" + esc(r.slug) + '):</em></p>' +
       '<div class="mob wa pm-tall ' + t + ' pov-' + r.slug + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' +
-        '<span class="avatar pm-jockles"><span class="pfp"><img src="https://images.squidge.org/images/2026/12/04/Jockles.webp" alt="Profile picture of Jockles"></span></span>' +
+        '<span class="avatar pm-jockles"><span class="pfp"><img src="https://images.squidge.org/images/2026/12/05/Jockles.webp" alt="Profile picture of Jockles"></span></span>' +
         '<span class="chat-name">Jockles</span><span class="hide"> - </span><span>online</span></p>' +
         '<div class="mob-body"><div class="msg out"><p>my wallpaper</p><p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span></p></div></div></div>';
     $("workskin").innerHTML = html;
@@ -476,6 +477,8 @@ Tutorial([
       ? "Loaded " + (d.name || m[1]) + " (" + (found.indexOf(slug) + 1) + " of " + found.length + "). Your skin isn't changed; copy this profile's CSS when you're done. Only the Profile Maker's own rules are read."
       : "Loaded " + (d.name || m[1]) + "'s profile into the boxes.";
     $("pick-sel").value = slug;
+    // a profile with classic Twitter rules keeps them
+    if (new RegExp("\\.twc1[26] [^{},]*\\.pfp-" + slug + "(?![a-z0-9-])").test(text.replace(/\/\*[\s\S]*?\*\//g, ""))) $("classic").checked = true;
     update();
     var lost = dropped(text, slug, $("css").value);
     $("dropped").style.display = lost.length ? "" : "none";

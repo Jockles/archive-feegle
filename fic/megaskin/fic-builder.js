@@ -2663,8 +2663,15 @@
   }
   // an existing profile is only copied out if it's been changed
   function changed(c) { return c.kind === "example" && !!c.orig && c.orig !== JSON.stringify(profileData(c)); }
-  function profilesCSS() {
-    return S.cast.filter(function (c) { return c.kind === "new" || changed(c); }).map(function (c) { return MP.css(profileData(c)).css; }).join("\n\n");
+  // every class in the chats, so a profile only gets rules for the apps in this fic
+  function classesIn(html) {
+    var o = [];
+    html.replace(/class="([^"]*)"/g, function (m, c) { c.split(/\s+/).forEach(function (x) { if (x && o.indexOf(x) < 0) o.push(x); }); return m; });
+    return o;
+  }
+  function profilesCSS(html) {
+    var only = classesIn(html == null ? allHTML() : html);
+    return S.cast.filter(function (c) { return c.kind === "new" || changed(c); }).map(function (c) { var d = profileData(c); d.only = only; return MP.css(d).css; }).join("\n\n");
   }
 
   // ---------- editor ----------
@@ -4626,7 +4633,7 @@
   // remake the preview and the copy boxes (after every change)
   function refresh() {
     save();
-    var html = allHTML(), css = profilesCSS(), all = allProfilesCSS().trim();
+    var html = allHTML(), css = profilesCSS(html), all = allProfilesCSS(html).trim();
     $("fb-live").textContent = (S.pasted || "") + "\n\n" + css;
     $("workskin").innerHTML = html;
     if (document.activeElement !== $("fb-html")) $("fb-html").value = html; // not while it's being typed in
@@ -8478,13 +8485,13 @@
     download("megaskin-chats.html", allHTML() + "\n\n<!-- " + MARK + data + " -->\n", "text/html");
   }
   // the CSS file has every profile: the ones pasted in (minus any that were changed) and the new or changed ones
-  function allProfilesCSS() {
+  function allProfilesCSS(html) {
     var redone = S.cast.filter(function (c) { return c.kind === "new" || changed(c); }).map(slugOf);
     var kept = (S.pasted || "").split(/(?=\/\* PROFILE:)/).filter(function (chunk) {
       var m = chunk.match(/\.pfp\.pfp-([a-z0-9-]+)/);
       return chunk.trim() && !(m && redone.indexOf(m[1]) >= 0);
     }).map(function (x) { return x.trim(); });
-    return kept.concat([profilesCSS()]).filter(Boolean).join("\n\n") + "\n";
+    return kept.concat([profilesCSS(html)]).filter(Boolean).join("\n\n") + "\n";
   }
   function openFile(input, read) {
     var f = input.files[0]; if (!f) return;
