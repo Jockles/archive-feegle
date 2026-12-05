@@ -367,8 +367,6 @@
 /* the send arrow is a whole round button, so the picture fills it */
 #workskin .imsg .send.ic, #workskin .imsg .imsg-send.ic { width: 1.7em; height: 1.7em; vertical-align: baseline; background-color: transparent; background-size: 100%; }
 
-#workskin .imsg .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-black.png); }
-#workskin .imsg .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-black.png); }
 #workskin .imsg .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 #workskin .imsg .ic.ic-send, #workskin .imsg .ic.ic-imsg-send { background-image: url(https://images.squidge.org/images/2026/11/15/imessage-send.png); }
 

@@ -112,16 +112,7 @@
 #workskin .fbc17 .app-screen { padding-top: 89px; }
 
 /* ---------- Classic Facebook: white icons on the blue bars ---------- */
-#workskin .fbc13 .header .ic.ic-ig-lines,
-#workskin .fbc17 .header .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-white.png); }
-#workskin .fbc13 .header .ic.ic-add,
-#workskin .fbc17 .header .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
-#workskin .fbc13 .header .ic.ic-search,
-#workskin .fbc17 .header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
-#workskin .fbc13 .header .ic.ic-x-chat-outline,
-#workskin .fbc17 .header .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-white.png); }
 #workskin .fbc17 .header .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/11/15/send-white.png); }
-#workskin .fbc13 .fb-composer .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-black.png); }
 
 /* four photos in the older looks: one big photo on top, three under it */
 #workskin .fbc13 .photos.four .photo,

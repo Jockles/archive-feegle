@@ -361,7 +361,6 @@
   background-size: contain;
 }
 
-#workskin .twc12 .ic.ic-verified { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); }
 #workskin .twc12 .ic.ic-tw-reply { background-image: url(https://images.squidge.org/images/2026/11/19/tw12-reply-grey.png); }
 #workskin .twc12 .ic.ic-tw-repost { background-image: url(https://images.squidge.org/images/2026/11/19/tw12-retweet-grey.png); }
 #workskin .twc12 .ic.ic-tw-like { background-image: url(https://images.squidge.org/images/2026/11/19/tw12-star-grey.png); }
@@ -369,7 +368,6 @@
 #workskin .twc12-feed .header .icon.ic-back { background-image: url(https://images.squidge.org/images/2026/11/19/tw12-back-white.png); }
 #workskin .twc12-feed .header .icon.ic-tw-search { background-image: url(https://images.squidge.org/images/2026/11/19/tw12-search-white.png); }
 #workskin .twc12-feed .header .icon.ic-tw-compose { background-image: url(https://images.squidge.org/images/2026/11/19/tw12-compose-white.png); }
-#workskin .twc12-feed .header .icon.ic-tw-me { background-image: url(https://images.squidge.org/images/2026/11/19/tw12-me-white.png); }
 #workskin .twc12-feed .nav .ic.ic-tw-home-filled { background-image: url(https://images.squidge.org/images/2026/11/19/tw12-home-grey.png); }
 #workskin .twc12-feed .nav .ic.ic-tw-at { background-image: url(https://images.squidge.org/images/2026/11/19/tw12-at-grey.png); }
 #workskin .twc12-feed .nav .ic.ic-tw-hash { background-image: url(https://images.squidge.org/images/2026/11/19/tw12-hash-grey.png); }
