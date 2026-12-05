@@ -8301,7 +8301,7 @@
   font-weight: bold;
 }
 
-#workskin .gm .gm-from { padding-right: 0.3em; font-weight: bold; line-height: 1.5; }
+#workskin .gm .gm-from { padding-right: 0.3em; font-size: 1.05em; font-weight: normal; line-height: 1.5; }
 
 /* the phone app doesn't show the address */
 #workskin .gm .gm-address { display: none; }
