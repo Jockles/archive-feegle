@@ -469,7 +469,6 @@
 
 <pre><code>/* the icons are pictures, with a symbol behind them for readers with the workskin off: &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt; */
 #workskin .rd .ic { display: inline-block; overflow: hidden; text-indent: -100em; white-space: nowrap; vertical-align: middle; background-repeat: no-repeat; background-position: center; background-size: contain; }
-#workskin .rd .header .ic.ic-close { background-image: url(https://images.squidge.org/images/2026/12/04/gr-close-white.png); }
 #workskin .rd .header .ic.ic-rd-filter { background-image: url(https://images.squidge.org/images/2026/12/04/rd-filter-white.png); }
 #workskin .rd .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-black.png); }
 #workskin .rd .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-black.png); }
@@ -480,23 +479,17 @@
 #workskin .rd.theme-dark .ic.ic-rd-award { background-image: url(https://images.squidge.org/images/2026/12/04/rd-award-white.png); }
 #workskin .rd.theme-dark .ic.ic-rd-crosspost { background-image: url(https://images.squidge.org/images/2026/12/04/rd-crosspost-white.png); }</code></pre>
 
-<p>Each icon is a picture, with the typed symbol behind it pushed out of sight, so readers with the workskin off still see the symbol. Reddit's own arrows, award and crosspost have black and white versions.</p>
+<p>Each icon is a picture, with the typed symbol behind it pushed out of sight, so readers with the workskin off still see the symbol. Reddit's own arrows, award and crosspost have black and white versions. The pictures other apps use too, like the back arrow, search, the close cross, comment and reply, are set in the core, under <a href="core-css.html#heading">Icon Pictures</a>.</p>
 
 <pre><code>/* your vote: a filled orange up arrow or a filled purple down arrow */
 #workskin .rd .votes.upvoted .ic.ic-rd-up,
 #workskin .rd .votes.tog &gt; .rd-up[open] .ic.ic-rd-up { background-image: url(https://images.squidge.org/images/2026/12/04/rd-up-filled-orange.png); }
 #workskin .rd .votes.downvoted .ic.ic-rd-down,
 #workskin .rd .votes.tog &gt; .rd-down[open] .ic.ic-rd-down { background-image: url(https://images.squidge.org/images/2026/12/04/rd-down-filled-purple.png); }
-#workskin .rd .header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
-#workskin .rd .header .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-white.png); }
 #workskin .rd .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-black.png); }
-#workskin .rd .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png); }
-#workskin .rd .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }
-#workskin .rd .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-black.png); }
-#workskin .rd .header .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
 #workskin .rd .header .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-#workskin .rd .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-black.png); }
-#workskin .rd .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-black.png); }
+#workskin .rd .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/04/rd-send-black.png); }
+#workskin .rd.theme-dark .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/04/rd-send-white.png); }
 #workskin .rd.theme-dark .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-white.png); }
 #workskin .rd.theme-dark .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
 #workskin .rd.theme-dark .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
@@ -504,7 +497,7 @@
 #workskin .rd.theme-dark .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
 #workskin .rd.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }</code></pre>
 
-<p>Your vote swaps in a filled arrow: orange for up, purple for down. The rest are the skin's shared icons, black, or white on the bar and in the dark theme.</p>
+<p>Your vote swaps in a filled arrow: orange for up, purple for down. The rest are the skin's shared icons, black, or white on the bar and in the dark theme. The ones that other apps use in the same colour, like the white back arrow, search and menu on the bar, and the black comment, share and reply, are set in the core, under <a href="core-css.html#heading">Icon Pictures</a>.</p>
 
 <pre><code>/* a pale bar: add pale-bar to the box (&lt;div class="mob rd pale-bar"&gt;) and the bar's words and icons turn black */
 #workskin .rd.pale-bar .header { color: #000000; }

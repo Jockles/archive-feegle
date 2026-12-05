@@ -6,7 +6,9 @@
 
 <h3>Getting the CSS</h3>
 
-<p>The CSS is here: <a href="css/facebook.css">jockles.com/fic/megaskin/css/facebook.css</a>. Paste the <a href="core-css.html">core</a> into your work skin first, then this underneath.</p>
+<p>The CSS is here: <a href="css/facebook.css">jockles.com/fic/megaskin/css/facebook.css</a>. Paste the <a href="core-css.html">core</a> (Core 1) into your work skin first, then <a href="css/core-1-3-facebook.css">Core 1.3: Facebook</a>, then this underneath.</p>
+
+<p>Core 1.3 holds the post, the comments, the feed and their icons, because the Classic Facebook looks use the same rules. They're taught here all the same. Icons other apps use too are in Core 1, under <a href="core-css.html#heading">Icon Pictures</a>.</p>
 
 <h3>How the Module is Laid Out</h3>
 
@@ -510,42 +512,26 @@
 
 <h3>Icons</h3>
 
-<pre><code>/* ---------- Facebook: Icons ---------- */
-/* the icons are pictures, with a symbol behind them for readers with the workskin off: &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt; */
+<pre><code>/* the icons are pictures, with a symbol behind them for readers with the workskin off: &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt; */
 #workskin .fb .ic,
 #workskin .fb-feed .ic,
 #workskin .fbm .ic { display: inline-block; overflow: hidden; text-indent: -100em; white-space: nowrap; vertical-align: middle; background-repeat: no-repeat; background-position: center; background-size: contain; }
 #workskin .fb .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-grey.png); }
 #workskin .fb .liked:not([open]) .ic.ic-fb-like,
-#workskin .fb .tog[open]:not(.liked) .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
-#workskin .fb .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-black.png); }
-#workskin .fb .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }</code></pre>
+#workskin .fb .tog[open]:not(.liked) .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }</code></pre>
 
-<p>Each icon is a picture, and the symbol typed inside it is pushed out of sight. The Like icon is a grey picture that swaps for a blue one when the post is liked. Comment and Share are black pictures, turned grey by the button rules above.</p>
+<p>Each icon is a picture, and the symbol typed inside it is pushed out of sight. The Like icon is a grey picture that swaps for a blue one when the post is liked. These rules are in Core 1.3, as the Classic Facebook looks use them too. Comment and Share are black pictures that other apps use as well, so they're set once in the core, under <a href="core-css.html#heading">Icon Pictures</a>, and turned grey by the button rules above.</p>
 
-<pre><code>#workskin .fb-feed .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-black.png); }
-#workskin .fb-feed .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-black.png); }
-#workskin .fb-feed .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-black.png); }
-#workskin .fb-feed .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-black.png); }
-#workskin .fb-feed .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-black.png); }
-#workskin .fb-feed .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-black.png); }
-#workskin .fb-feed .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-black.png); }
-#workskin .fb-feed .ic.ic-ig-follow { background-image: url(https://images.squidge.org/images/2026/11/19/ig-follow-black.png); }
-#workskin .fb-feed .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-black.png); }
-#workskin .fb-feed .ic.ic-tw-bell { background-image: url(https://images.squidge.org/images/2026/11/19/x-bell-black.png); }
-#workskin .fb-feed .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-profile-black.png); }</code></pre>
+<pre><code>#workskin .fb-feed .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-black.png); }</code></pre>
 
-<p>The feed's own icons. The open Home tab gets the filled-in house.</p>
+<p>The feed's icons (the menu lines, add, search, chat, photo, home, friends, video, bell and your picture) are shared with other apps too, so they're in the core, under <a href="core-css.html#heading">Icon Pictures</a>. The open Home tab gets the filled-in house, in Core 1.3.</p>
 
-<pre><code>#workskin .fbm .ic { width: 1.35em; height: 1.35em; }
-#workskin .fbm .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-black.png); }
-#workskin .fbm .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-black.png); }
-#workskin .fbm .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-black.png); }
-#workskin .fbm .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-black.png); }
-#workskin .fbm .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-black.png); }
-#workskin .fbm .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-black.png); }</code></pre>
+<pre><code>/* ---------- Facebook: Icons ---------- */
+#workskin .fbm .ic { width: 1.35em; height: 1.35em; }
+#workskin .fbm .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
+#workskin .fbm .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/04/fbm-send-blue.png); }</code></pre>
 
-<p>Messenger's icons are all the same size, a little bigger than the words.</p>
+<p>Messenger's icons are all the same size, a little bigger than the words. Its Like and send arrow are blue. Its other pictures (back, phone, video, camera, photo and mic) are in the core, under <a href="core-css.html#heading">Icon Pictures</a>.</p>
 
 <pre><code>/* Facebook icons, dark */
 #workskin .fb.theme-dark .counts .reacts &gt; span:not(.ic),
@@ -568,10 +554,6 @@
 #workskin .fb-feed.theme-dark .fb .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
 #workskin .fb.theme-dark .ic.ic-forward,
 #workskin .fb-feed.theme-dark .fb .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
-#workskin .fb-feed.theme-dark .ic.ic-ig-lines { background-image: url(https://images.squidge.org/images/2026/11/19/ig-lines-white.png); }
-#workskin .fb-feed.theme-dark .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
-#workskin .fb-feed.theme-dark .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
-#workskin .fb-feed.theme-dark .ic.ic-x-chat-outline { background-image: url(https://images.squidge.org/images/2026/11/19/x-chat-outline-white.png); }
 #workskin .fb-feed.theme-dark .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-white.png); }
 #workskin .fb-feed.theme-dark .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-white.png); }
 #workskin .fb-feed.theme-dark .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-white.png); }
@@ -582,11 +564,9 @@
 #workskin .fbm.theme-dark .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
 #workskin .fbm.theme-dark .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
 #workskin .fbm.theme-dark .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
-#workskin .fbm.theme-dark .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }
-#workskin .fbm.theme-dark .ic.ic-image { background-image: url(https://images.squidge.org/images/2026/11/15/image-white.png); }
-#workskin .fbm.theme-dark .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }</code></pre>
+#workskin .fbm.theme-dark .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }</code></pre>
 
-<p>In the dark theme, the reaction circles and their edges go dark grey, the button icons are a little less see-through, and each picture swaps for a white one. A liked post's Like stays blue.</p>
+<p>In the dark theme, the reaction circles and their edges go dark grey, the button icons are a little less see-through, and each picture swaps for a white one. A liked post's Like stays blue. The dark feed's white menu lines, add, search and chat are in the core, under <a href="core-css.html#heading">Icon Pictures</a>.</p>
 
 <details>
 <summary>Options: your own icons</summary>
