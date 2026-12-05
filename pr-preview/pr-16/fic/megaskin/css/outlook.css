@@ -1,0 +1,65 @@
+/* >>>>>>>>>> MODULE: Outlook (start) >>>>>>>>>> */
+
+/* ---------- MODULE: OUTLOOK   (classes: ol12, ol15, ol18, beside mob mail; needs the Email window module) ---------- */
+
+/* Outlook through the years, on the Email window markup: an opened email with mail-header, mail-field lines, mail-body and mail-btns. Add the look beside mob mail:
+   ol12 Outlook.com 2012-15 (web), ol15 Outlook phone app 2015-18, ol18 Outlook phone app 2018 on (theme-dark too).
+   <div class="mob mail ol18"> ... </div>   Phone width by default. Add window for 3/4 of the page, or wide for all of it. */
+
+/* ---------- Outlook.com 2012-15 (ol12): flat blue bar, white page, grey labels ---------- */
+#workskin .mob.mail.ol12 { border-color: #d0d0d0; font-family: "Segoe UI", Arial, sans-serif; }
+#workskin .mob.mail.ol12 .mail-header { background: #0072c6; font-weight: normal; font-size: 1.2em; }
+#workskin .mob.mail.ol12 .mail-header span { color: #ffffff; }
+#workskin .mob.mail.ol12 .mail-field { border-bottom: 0; }
+#workskin .mob.mail.ol12 .mail-field b { color: #666666; font-weight: normal; }
+#workskin .mob.mail.ol12 .mail-btns { border-top: 0; background: #f4f4f4; color: #333333; font-size: 0.9em; }
+/* the white icons on the blue bar: search, and the ... menu where the settings cog was:
+   <span><span class="ic ic-search">&#128269;</span><span class="ic ic-more">&#8943;</span></span> */
+#workskin .mob.mail.ol12 .mail-header .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
+#workskin .mob.mail.ol12 .mail-header .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
+
+/* ---------- the phone apps: a taller bar, small grey labels, the buttons spread along the bottom ---------- */
+#workskin .mob.mail.ol15 .mail-header,
+#workskin .mob.mail.ol18 .mail-header { padding: 0.6em 0.8em; font-weight: normal; font-size: 1.05em; }
+#workskin .mob.mail.ol15 .mail-field,
+#workskin .mob.mail.ol18 .mail-field { padding: 0.25em 0.8em; border-bottom: 0; font-size: 0.9em; }
+#workskin .mob.mail.ol15 .mail-field b,
+#workskin .mob.mail.ol18 .mail-field b { min-width: 0; margin-right: 0.3em; color: #777777; font-weight: normal; }
+#workskin .mob.mail.ol15 .mail-body,
+#workskin .mob.mail.ol18 .mail-body { padding: 0.5em 0.8em; border-top: 1px solid #e1e1e1; }
+#workskin .mob.mail.ol15 .mail-btns,
+#workskin .mob.mail.ol18 .mail-btns { display: flex; justify-content: space-around; padding: 0.6em 0.8em; border-top-color: #e1e1e1; background: #ffffff; }
+#workskin .mob.mail.ol15 .mail-btns span,
+#workskin .mob.mail.ol18 .mail-btns span { margin-right: 0; }
+
+/* ---------- Outlook phone app 2015-18 (ol15): white, centred title, blue buttons ---------- */
+#workskin .mob.mail.ol15 { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+#workskin .mob.mail.ol15 .mail-header { border-bottom: 1px solid #e1e1e1; background: #f8f8f8; color: #000000; text-align: center; }
+#workskin .mob.mail.ol15 .mail-header span { color: #0072c6; letter-spacing: 0; }
+#workskin .mob.mail.ol15 .mail-btns { color: #0072c6; }
+
+/* ---------- Outlook phone app 2018 on (ol18): blue bar, blue buttons. Dark with theme-dark ---------- */
+#workskin .mob.mail.ol18 { font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+#workskin .mob.mail.ol18 .mail-header { background: #0078d4; color: #ffffff; }
+#workskin .mob.mail.ol18 .mail-header span { color: #ffffff; letter-spacing: 0; }
+#workskin .mob.mail.ol18 .mail-btns { color: #0078d4; }
+#workskin .mob.mail.ol18.theme-dark { border-color: #333333; background: #1f1f1f; color: #f0f0f0; }
+#workskin .mob.mail.ol18.theme-dark .mail-header { background: #2b2b2b; }
+#workskin .mob.mail.ol18.theme-dark .mail-field,
+#workskin .mob.mail.ol18.theme-dark .mail-body { background: #1f1f1f; color: #f0f0f0; }
+#workskin .mob.mail.ol18.theme-dark .mail-field b { color: #9aa0a6; }
+#workskin .mob.mail.ol18.theme-dark .mail-body { border-top-color: #333333; }
+#workskin .mob.mail.ol18.theme-dark .mail-btns { border-top-color: #333333; background: #1f1f1f; color: #479ef5; }
+
+/* ---- the email being replied to (quote), and attachments ---- */
+/* Outlook puts a line across above the earlier email, not down the side */
+#workskin .mob.mail.ol12 .quote,
+#workskin .mob.mail.ol15 .quote,
+#workskin .mob.mail.ol18 .quote { padding: 0.5em 0 0 0; border-left: 0; border-top: 1px solid #e1e1e1; color: #444444; }
+#workskin .mob.mail.ol12 .mail-attachment,
+#workskin .mob.mail.ol15 .mail-attachment,
+#workskin .mob.mail.ol18 .mail-attachment { border-color: #e1e1e1; border-radius: 4px; background: #f8f8f8; color: #000000; text-decoration: none; }
+#workskin .mob.mail.ol18.theme-dark .quote { border-top-color: #333333; color: #c8c8c8; }
+#workskin .mob.mail.ol18.theme-dark .mail-attachment { border-color: #333333; background: #2b2b2b; color: #f0f0f0; }
+
+/* <<<<<<<<<< MODULE: Outlook (end) <<<<<<<<<< */

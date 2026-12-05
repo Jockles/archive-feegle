@@ -1,0 +1,3201 @@
+<p>Thanks to BookKeep, whose <a href="https://archiveofourown.org/works/42027846"><em>Discord Work Skin &amp; Tutorial</em></a> this module is mostly adapted from (BookKeep asks to be credited in your author's notes if you use it), and to TrojanTeapot for <a href="https://archiveofourown.org/works/46815217"><em>2023 Discord Theme Workskin</em></a>. Copied and adapted from them: the window and channel header, message layout, replies, reactions, spoilers, mentions, link cards, bots, and code blocks.</p>
+
+<!-- contents -->
+
+<p>Each part of this chapter starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
+
+<h3>Discord Chats</h3>
+
+<p>Before we begin, here's the two kinds of chat you can build: a server channel, or a direct message. The full HTML is underneath each, which you can copy and modify yourself. The rest of the chapter takes the HTML apart so that you can modify all the individual parts to say exactly what you want.</p>
+
+<h4>A Server Channel</h4>
+
+<div class="mob dc">
+  <p class="mob-header hashtag"><span class="hide"># </span><span class="chat-name">thanksgiving-rides</span><span class="hide"> - </span><span>who's driving who to the cottage</span></p>
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">10/05/2026</span><span class="hide">):</span></p>
+      <p class="msg in">ok who's driving up to the cottage on saturday</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">10/05/2026</span><span class="hide">):</span></p>
+      <p class="msg in">I've got the minivan, so I can take <b>four</b>.</p>
+      <p class="msg in"><span class="hide"><em>haydenpike:</em> </span>Jackie says I can only take <i>three</i>, because of the car seats.</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">10/05/2026</span><span class="hide">):</span></p>
+      <p class="msg in"><a class="tl egg" href="#t7"><span class="orig">fine. three</span><span class="tltn"><span class="hide"> (</span>fine. three. the car seats can go on the roof<span class="hide">)</span></span></a><span class="edited"> (edited)</span></p>
+    </div>
+
+    <p class="mob-sys">October 6, 2026</p>
+
+    <p class="mob-sys dc-new-user">Welcome, <b class="colour8">jackiepike</b>. We hope you brought pie. <span class="hide">(</span><span class="time">Yesterday at 8:02 AM</span><span class="hide">)</span></p>
+
+    <div class="row">
+      <p class="avatar colour7"></p>
+      <p class="who colour7">RideBot <span class="dc-bot"></span><span class="hide"> [Verified Bot] </span><span class="hide"> (</span><span class="time">Yesterday at 8:03 AM</span><span class="hide">):</span></p>
+      <p class="msg in">🚗 Ride sign-ups are open! Drivers, react with 🚗. Need a seat? React with 🙋.</p>
+      <p class="reacts"><span class="hide">[Reactions: </span><span class="dc-reaction me">🚗 <span class="count">3</span></span> <span class="dc-reaction">🙋 <span class="count">5</span></span><span class="hide">]</span></p>
+    </div>
+
+    <div class="row">
+      <p class="reply"><span class="avatar colour4">HP</span><span class="hide">Replying to </span><b class="who colour4">haydenpike</b><span class="hide">:</span></p>
+      <p class="quote">Jackie says I can only take three, because of the car seats.</p>
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Yesterday at 9:40 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">I will drive. is only two hours if you drive like me</p>
+      <p class="reacts"><span class="hide">[Reactions: </span><span class="dc-reaction me">🚗 <span class="count">3</span></span> <span class="dc-reaction">😬 <span class="count">6</span></span> <span class="dc-reaction">🙏 <span class="count">2</span></span><span class="hide">]</span></p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Yesterday at 9:41 AM</span><span class="hide">):</span></p>
+      <p class="msg in">also I got Shane a present. it's <span class="dc-spoiler-text">a secret, shane</span></p>
+    </div>
+
+    <div class="row">
+      <p class="reply me"><span class="avatar"><span class="pfp pfp-ilya"></span></span><span class="hide">Replying to </span><b class="who pfp-ilya"><span class="handle pfp-ilya"><span class="hide">irozanov</span></span></b><span class="hide">:</span></p>
+      <p class="quote">I will drive. is only two hours if you drive like me</p>
+      <p class="avatar">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <p class="who pfp-rose">
+        <span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span>
+        <span class="dc-tag pfp-rose"></span><span class="hide"> (</span>
+        <span class="time">Yesterday at 9:41 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">it's four hours, ilya</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <p class="who pfp-luca">
+        <span class="name pfp-luca"><span class="hide">lucaaa</span></span>
+        <span class="dc-tag pfp-luca"></span><span class="hide"> (</span>
+        <span class="time">Yesterday at 9:42 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">the cats are coming. this is how they feel about car rides</p>
+      <div class="msg in gallery">
+        <p class="hide"><em>lucaaa:</em></p>
+        <p class="photos one">
+          <span class="photo dc-spoiler"><img src="https://images.squidge.org/images/2026/11/16/Cat2.jpg" alt="Black and white cat screaming at the camera, on a red patterned rug"></span>
+        </p>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Yesterday at 11:15 PM</span><span class="hide">):</span></p>
+      <p class="msg in">hey <span class="dc-mention">@lucaaa</span> the cats ride with you. directions are in <span class="dc-mention">#cottage-info</span></p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Yesterday at 11:20 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in"><span class="dc-mention">@shanehollander</span> tell Hayden I am excellent driver 🏎️</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Yesterday at 11:21 PM</span><span class="hide">):</span></p>
+      <p class="msg in"><span class="dc-role-mention">@drivers</span> we leave from mine at 9, don't be late</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Yesterday at 11:34 PM</span><span class="hide">):</span></p>
+      <p class="msg in">and no racing</p>
+      <p class="msg in"><span class="hide"><em>haydenpike:</em> </span><span class="dc-mention me">@irozanov</span> that means you</p>
+    </div>
+
+    <p class="mob-sys dc-new"><span>October 7, 2026</span><span class="hide"> - </span><span class="dc-new-tag">New</span></p>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <p class="who pfp-luca">
+        <span class="name pfp-luca"><span class="hide">lucaaa</span></span>
+        <span class="dc-tag pfp-luca"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:02 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">packing is going well</p>
+      <div class="msg in gallery">
+        <p class="hide"><em>lucaaa:</em></p>
+        <p class="photos one">
+          <span class="photo"><img src="https://images.squidge.org/images/2026/11/16/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"></span>
+        </p>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <p class="who pfp-luca">
+        <span class="name pfp-luca"><span class="hide">lucaaa</span></span>
+        <span class="dc-tag pfp-luca"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:03 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">she's practising her wave for the car window</p>
+      <div class="msg in gallery">
+        <p class="hide"><em>lucaaa:</em></p>
+        <p class="photos one video">
+          <span class="photo">
+            <img class="landscape" src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Video: a black and white cat holding out a paw daintily, on a beige and green cat tree">
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <p class="who pfp-rose">
+        <span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span>
+        <span class="dc-tag pfp-rose"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:10 AM</span><span class="hide">):</span>
+      </p>
+      <div class="msg in">
+        <p>made us a playlist for the drive <span class="fake-link">https://youtube.com/playlist?list=cottage</span></p>
+        <div class="link-card youtube">
+          <p class="link-desc">YouTube</p>
+          <p class="link-desc"><b>Rose Landry</b></p>
+          <p class="link-title">Songs to Survive Ilya's Driving</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 9:11 AM</span><span class="hide">):</span></p>
+      <div class="msg in">
+        <p>this is going to be us on saturday <span class="fake-link">https://tiktok.com/@hockeyroadtrips</span></p>
+        <div class="link-card">
+          <p class="link-title">Hockey Road Trips (<span class="fake-link">@hockeyroadtrips</span>)</p>
+          <p>rookies vs the team minivan 🚐 #nhl #roadtrip #thanksgiving</p>
+          <p class="link-img video"><img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: a blurred photo of a hockey game"></p>
+          <p class="bottom">🎵 TikTok • a month ago • <span class="fake-link">Link</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 9:12 AM</span><span class="hide">):</span></p>
+      <div class="msg in">
+        <p>Yuna's rules for saturday:</p>
+        <div class="dc-quote">
+          <p>Be at the cottage by 4pm.</p>
+          <p>No hockey talk at the dinner table. I mean it, Shane.</p>
+        </div>
+        <p>she means it</p>
+      </div>
+      <p class="msg in"><span class="hide"><em>haydenpike:</em> </span><span class="dc-code">47 Lakeshore Road, gate code 2468</span></p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:13 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in voice half">
+        <span class="play ic ic-play">&#9654;</span>
+        <span class="wave"></span>
+        <span class="length">0:15</span>
+      </p>
+      <p class="msg in"><span class="hide"><em>irozanov:</em> </span>is me singing to Rose's playlist. you are welcome</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 9:14 AM</span><span class="hide">):</span></p>
+      <div class="msg in dc-fwd">
+        <p class="fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
+        <p>Reminder for Saturday:</p>
+        <div class="dc-quote">
+          <p>Parking is on the lawn.</p>
+          <p>NOT in my flower beds.</p>
+        </div>
+        <p>See you all soon! 🦃</p>
+        <p class="bottom">🏒 Metros Families • 06:33</p>
+      </div>
+      <p class="reacts"><span class="hide">[Reactions: </span><span class="dc-reaction me">😂 <span class="count">3</span></span><span class="hide">]</span></p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <p class="who pfp-rose">
+        <span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span>
+        <span class="dc-tag pfp-rose"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:14 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in jumbo">🦃</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-shane"></span>
+      </p>
+      <p class="who pfp-shane">
+        <span class="handle pfp-shane"><span class="hide">shanehollander</span></span>
+        <span class="dc-tag pfp-shane"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:15 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">I'm driving myself. nobody is getting in a car with <span class="dc-mention me">@irozanov</span></p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:15 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in"><img class="dc-emoji" src="https://64.media.tumblr.com/13f51e9c1fd706e396027ff4d5704e65/403db1b61c0166bb-bd/s400x600/c1e1148754a80afe0f8241ff886aacbd213051b3.png" alt="pleading"></p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp"><img src="https://images.squidge.org/images/2026/11/16/Goal.png" alt="Profile picture of jackiepike, a hockey goal"></span>
+      </p>
+      <p class="who colour8">jackiepike<span class="hide"> (</span><span class="time">Today at 9:16 AM</span><span class="hide">):</span></p>
+      <p class="msg in">I made three pies. who has room in their car</p>
+    </div>
+  </div>
+  <p class="footer">
+    <span class="plus">+</span><span class="hide"> </span>
+    <span class="msgbar">Message #thanksgiving-rides</span>
+  </p>
+  <p class="dc-typing typing-indicator"><span></span><span></span><span></span><b>lucaaa</b> and <b>haydenpike</b> are typing...</p>
+</div>
+
+<details>
+<summary>The full HTML for this chat</summary>
+
+<pre><code>&lt;div class="mob dc"&gt;
+  &lt;p class="mob-header hashtag"&gt;&lt;span class="hide"&gt;# &lt;/span&gt;&lt;span class="chat-name"&gt;thanksgiving-rides&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;who's driving who to the cottage&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;10/05/2026&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;ok who's driving up to the cottage on saturday&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;10/05/2026&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;I've got the minivan, so I can take &lt;b&gt;four&lt;/b&gt;.&lt;/p&gt;
+      &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;haydenpike:&lt;/em&gt; &lt;/span&gt;Jackie says I can only take &lt;i&gt;three&lt;/i&gt;, because of the car seats.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;10/05/2026&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;&lt;a class="tl egg" href="#t7"&gt;&lt;span class="orig"&gt;fine. three&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;fine. three. the car seats can go on the roof&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;span class="edited"&gt; (edited)&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;p class="mob-sys"&gt;October 6, 2026&lt;/p&gt;
+
+    &lt;p class="mob-sys dc-new-user"&gt;Welcome, &lt;b class="colour8"&gt;jackiepike&lt;/b&gt;. We hope you brought pie. &lt;span class="hide"&gt;(&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 8:02 AM&lt;/span&gt;&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/p&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour7"&gt;&lt;/p&gt;
+      &lt;p class="who colour7"&gt;RideBot &lt;span class="dc-bot"&gt;&lt;/span&gt;&lt;span class="hide"&gt; [Verified Bot] &lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 8:03 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;🚗 Ride sign-ups are open! Drivers, react with 🚗. Need a seat? React with 🙋.&lt;/p&gt;
+      &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;&lt;span class="dc-reaction me"&gt;🚗 &lt;span class="count"&gt;3&lt;/span&gt;&lt;/span&gt; &lt;span class="dc-reaction"&gt;🙋 &lt;span class="count"&gt;5&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="reply"&gt;&lt;span class="avatar colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt;Replying to &lt;/span&gt;&lt;b class="who colour4"&gt;haydenpike&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="quote"&gt;Jackie says I can only take three, because of the car seats.&lt;/p&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-ilya"&gt;
+        &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Yesterday at 9:40 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;I will drive. is only two hours if you drive like me&lt;/p&gt;
+      &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;&lt;span class="dc-reaction me"&gt;🚗 &lt;span class="count"&gt;3&lt;/span&gt;&lt;/span&gt; &lt;span class="dc-reaction"&gt;😬 &lt;span class="count"&gt;6&lt;/span&gt;&lt;/span&gt; &lt;span class="dc-reaction"&gt;🙏 &lt;span class="count"&gt;2&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 9:41 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;also I got Shane a present. it's &lt;span class="dc-spoiler-text"&gt;a secret, shane&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="reply me"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;Replying to &lt;/span&gt;&lt;b class="who pfp-ilya"&gt;&lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="quote"&gt;I will drive. is only two hours if you drive like me&lt;/p&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-rose"&gt;
+        &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-rose"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Yesterday at 9:41 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;it's four hours, ilya&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-luca"&gt;
+        &lt;span class="name pfp-luca"&gt;&lt;span class="hide"&gt;lucaaa&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-luca"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Yesterday at 9:42 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;the cats are coming. this is how they feel about car rides&lt;/p&gt;
+      &lt;div class="msg in gallery"&gt;
+        &lt;p class="hide"&gt;&lt;em&gt;lucaaa:&lt;/em&gt;&lt;/p&gt;
+        &lt;p class="photos one"&gt;
+          &lt;span class="photo dc-spoiler"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat2.jpg" alt="Black and white cat screaming at the camera, on a red patterned rug"&gt;&lt;/span&gt;
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 11:15 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;hey &lt;span class="dc-mention"&gt;@lucaaa&lt;/span&gt; the cats ride with you. directions are in &lt;span class="dc-mention"&gt;#cottage-info&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-ilya"&gt;
+        &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Yesterday at 11:20 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;&lt;span class="dc-mention"&gt;@shanehollander&lt;/span&gt; tell Hayden I am excellent driver 🏎️&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 11:21 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;&lt;span class="dc-role-mention"&gt;@drivers&lt;/span&gt; we leave from mine at 9, don't be late&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 11:34 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;and no racing&lt;/p&gt;
+      &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;haydenpike:&lt;/em&gt; &lt;/span&gt;&lt;span class="dc-mention me"&gt;@irozanov&lt;/span&gt; that means you&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;p class="mob-sys dc-new"&gt;&lt;span&gt;October 7, 2026&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="dc-new-tag"&gt;New&lt;/span&gt;&lt;/p&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-luca"&gt;
+        &lt;span class="name pfp-luca"&gt;&lt;span class="hide"&gt;lucaaa&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-luca"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 9:02 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;packing is going well&lt;/p&gt;
+      &lt;div class="msg in gallery"&gt;
+        &lt;p class="hide"&gt;&lt;em&gt;lucaaa:&lt;/em&gt;&lt;/p&gt;
+        &lt;p class="photos one"&gt;
+          &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"&gt;&lt;/span&gt;
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-luca"&gt;
+        &lt;span class="name pfp-luca"&gt;&lt;span class="hide"&gt;lucaaa&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-luca"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 9:03 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;she's practising her wave for the car window&lt;/p&gt;
+      &lt;div class="msg in gallery"&gt;
+        &lt;p class="hide"&gt;&lt;em&gt;lucaaa:&lt;/em&gt;&lt;/p&gt;
+        &lt;p class="photos one video"&gt;
+          &lt;span class="photo"&gt;
+            &lt;img class="landscape" src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Video: a black and white cat holding out a paw daintily, on a beige and green cat tree"&gt;
+          &lt;/span&gt;
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-rose"&gt;
+        &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-rose"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 9:10 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="msg in"&gt;
+        &lt;p&gt;made us a playlist for the drive &lt;span class="fake-link"&gt;https://youtube.com/playlist?list=cottage&lt;/span&gt;&lt;/p&gt;
+        &lt;div class="link-card youtube"&gt;
+          &lt;p class="link-desc"&gt;YouTube&lt;/p&gt;
+          &lt;p class="link-desc"&gt;&lt;b&gt;Rose Landry&lt;/b&gt;&lt;/p&gt;
+          &lt;p class="link-title"&gt;Songs to Survive Ilya's Driving&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:11 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="msg in"&gt;
+        &lt;p&gt;this is going to be us on saturday &lt;span class="fake-link"&gt;https://tiktok.com/@hockeyroadtrips&lt;/span&gt;&lt;/p&gt;
+        &lt;div class="link-card"&gt;
+          &lt;p class="link-title"&gt;Hockey Road Trips (&lt;span class="fake-link"&gt;@hockeyroadtrips&lt;/span&gt;)&lt;/p&gt;
+          &lt;p&gt;rookies vs the team minivan 🚐 #nhl #roadtrip #thanksgiving&lt;/p&gt;
+          &lt;p class="link-img video"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: a blurred photo of a hockey game"&gt;&lt;/p&gt;
+          &lt;p class="bottom"&gt;🎵 TikTok • a month ago • &lt;span class="fake-link"&gt;Link&lt;/span&gt;&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:12 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="msg in"&gt;
+        &lt;p&gt;Yuna's rules for saturday:&lt;/p&gt;
+        &lt;div class="dc-quote"&gt;
+          &lt;p&gt;Be at the cottage by 4pm.&lt;/p&gt;
+          &lt;p&gt;No hockey talk at the dinner table. I mean it, Shane.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;p&gt;she means it&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;haydenpike:&lt;/em&gt; &lt;/span&gt;&lt;span class="dc-code"&gt;47 Lakeshore Road, gate code 2468&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-ilya"&gt;
+        &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 9:13 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in voice half"&gt;
+        &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+        &lt;span class="wave"&gt;&lt;/span&gt;
+        &lt;span class="length"&gt;0:15&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;irozanov:&lt;/em&gt; &lt;/span&gt;is me singing to Rose's playlist. you are welcome&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:14 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="msg in dc-fwd"&gt;
+        &lt;p class="fwd"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forwarded&lt;/p&gt;
+        &lt;p&gt;Reminder for Saturday:&lt;/p&gt;
+        &lt;div class="dc-quote"&gt;
+          &lt;p&gt;Parking is on the lawn.&lt;/p&gt;
+          &lt;p&gt;NOT in my flower beds.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;p&gt;See you all soon! 🦃&lt;/p&gt;
+        &lt;p class="bottom"&gt;🏒 Metros Families • 06:33&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;&lt;span class="dc-reaction me"&gt;😂 &lt;span class="count"&gt;3&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-rose"&gt;
+        &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-rose"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 9:14 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in jumbo"&gt;🦃&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-shane"&gt;
+        &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollander&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-shane"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 9:15 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;I'm driving myself. nobody is getting in a car with &lt;span class="dc-mention me"&gt;@irozanov&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-ilya"&gt;
+        &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 9:15 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;&lt;img class="dc-emoji" src="https://64.media.tumblr.com/13f51e9c1fd706e396027ff4d5704e65/403db1b61c0166bb-bd/s400x600/c1e1148754a80afe0f8241ff886aacbd213051b3.png" alt="pleading"&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Goal.png" alt="Profile picture of jackiepike, a hockey goal"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who colour8"&gt;jackiepike&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:16 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;I made three pies. who has room in their car&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="footer"&gt;
+    &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="msgbar"&gt;Message #thanksgiving-rides&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="dc-typing typing-indicator"&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;b&gt;lucaaa&lt;/b&gt; and &lt;b&gt;haydenpike&lt;/b&gt; are typing...&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>A Direct Message</h4>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="back">
+      <span class="ic ic-back">&#8592;</span>
+      <span class="badge"><span class="hide"> (</span>12<span class="hide">)</span></span>
+    </span>
+    <span class="avatar idle"><span class="pfp pfp-ilya"></span></span><span class="hide">@ </span>
+    <span class="chat-name pfp-ilya">irozanov</span>
+    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span><span class="ic ic-search">&#128269;</span></span>
+  </p>
+  <div class="mob-body">
+    <div class="dc-start">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="name pfp-ilya"><span class="hide">Ilya</span></span>
+      </p>
+      <p class="handle pfp-ilya"><span class="hide">irozanov</span></p>
+      <p>This is the beginning of your direct message history with <b>Ilya</b>.</p>
+      <p class="dc-servers"><span class="faces"><span class="face"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png" alt="Server icon: rainbow crossed hockey sticks"></span></span><span class="face"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/16/Puck.png" alt="Server icon: a hockey puck"></span></span></span>2 Mutual Servers<span class="dc-dot"> • </span><span class="btn blue">Add Friend</span><span class="btn">Block</span><span class="btn red">Report Spam</span></p>
+    </div>
+
+    <p class="mob-sys">October 5, 2026</p>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 2:14 PM</span><span class="hide">):</span></p>
+      <p class="msg in">ok I need your help and you can't tell Shane</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Today at 2:15 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">I am very good at secrets</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 2:15 PM</span><span class="hide">):</span></p>
+      <p class="msg in">does he already have a Vitamix</p>
+      <p class="msg in"><span class="hide"><em>haydenpike:</em> </span>the smoothie maker. the really expensive one</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Today at 2:17 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">no. he has NutriBullet. is small and very loud</p>
+      <p class="msg in voice short played">
+        <span class="hide"><em>irozanov:</em> </span>
+        <span class="play ic ic-play">&#9654;</span>
+        <span class="wave"></span>
+        <span class="length">0:07</span>
+      </p>
+      <p class="msg in"><span class="hide"><em>irozanov:</em> </span>this is it at 6am. every day.</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 2:18 PM</span><span class="hide">):</span></p>
+      <div class="msg in">
+        <p>this one? <span class="fake-link">https://vitamix.com/ascent</span></p>
+        <div class="link-card">
+          <p class="link-desc">Vitamix</p>
+          <p class="link-title">Ascent Series Smart Blender</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <p class="reply"><span class="avatar colour4">HP</span><span class="hide">Replying to </span><b class="who colour4">haydenpike</b><span class="hide">:</span></p>
+      <p class="quote">this one? https://vitamix.com/ascent</p>
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Today at 2:19 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">yes. he will cry. then he will make smoothie for every person at dinner</p>
+      <p class="reacts"><span class="hide">[Reactions: </span><span class="dc-reaction me">😂 <span class="count">1</span></span><span class="hide">]</span></p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 2:19 PM</span><span class="hide">):</span></p>
+      <p class="msg in"><img class="dc-emoji" src="https://images.squidge.org/images/2026/12/01/RainbowCheer.gif" alt="Rainbow Cheer"></p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 2:20 PM</span><span class="hide">):</span></p>
+      <p class="msg in"><a class="tl egg" href="#t8"><span class="orig">ok ordered. it's getting delivered to yours</span><span class="tltn"><span class="hide"> (</span>ok ordered. it was $700, never tell Jackie<span class="hide">)</span></span></a><span class="edited"> (edited)</span></p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Today at 2:21 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">I will hide it in <span class="dc-spoiler-text">my hockey bag</span>. he never looks in there</p>
+    </div>
+
+    <div class="call">
+      <p class="ic ic-phone">&#128222;</p>
+      <p><b>Call Ended</b></p>
+      <p class="length">12 minutes – 05/10/2026 14:34</p>
+      <p class="faces"><span class="face colour4">HP</span><span class="face"><span class="pfp pfp-ilya"></span></span></p>
+    </div>
+  </div>
+  <p class="footer">
+    <span class="plus">+</span><span class="hide"> </span>
+    <span class="msgbar typed">you're a legend<span class="cursor">|</span></span>
+    <span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span></span>
+    <span class="send ic ic-send">&#10148;</span>
+  </p>
+</div>
+
+<details>
+<summary>The full HTML for this chat</summary>
+
+<pre><code>&lt;div class="mob dc"&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="back"&gt;
+      &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
+      &lt;span class="badge"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;12&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="avatar idle"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
+    &lt;span class="chat-name pfp-ilya"&gt;irozanov&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="dc-start"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-ilya"&gt;
+        &lt;span class="name pfp-ilya"&gt;&lt;span class="hide"&gt;Ilya&lt;/span&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/p&gt;
+      &lt;p&gt;This is the beginning of your direct message history with &lt;b&gt;Ilya&lt;/b&gt;.&lt;/p&gt;
+      &lt;p class="dc-servers"&gt;&lt;span class="faces"&gt;&lt;span class="face"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png" alt="Server icon: rainbow crossed hockey sticks"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="face"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Puck.png" alt="Server icon: a hockey puck"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;2 Mutual Servers&lt;span class="dc-dot"&gt; • &lt;/span&gt;&lt;span class="btn blue"&gt;Add Friend&lt;/span&gt;&lt;span class="btn"&gt;Block&lt;/span&gt;&lt;span class="btn red"&gt;Report Spam&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;p class="mob-sys"&gt;October 5, 2026&lt;/p&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 2:14 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;ok I need your help and you can't tell Shane&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-ilya"&gt;
+        &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 2:15 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;I am very good at secrets&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 2:15 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;does he already have a Vitamix&lt;/p&gt;
+      &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;haydenpike:&lt;/em&gt; &lt;/span&gt;the smoothie maker. the really expensive one&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-ilya"&gt;
+        &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 2:17 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;no. he has NutriBullet. is small and very loud&lt;/p&gt;
+      &lt;p class="msg in voice short played"&gt;
+        &lt;span class="hide"&gt;&lt;em&gt;irozanov:&lt;/em&gt; &lt;/span&gt;
+        &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+        &lt;span class="wave"&gt;&lt;/span&gt;
+        &lt;span class="length"&gt;0:07&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;irozanov:&lt;/em&gt; &lt;/span&gt;this is it at 6am. every day.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 2:18 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="msg in"&gt;
+        &lt;p&gt;this one? &lt;span class="fake-link"&gt;https://vitamix.com/ascent&lt;/span&gt;&lt;/p&gt;
+        &lt;div class="link-card"&gt;
+          &lt;p class="link-desc"&gt;Vitamix&lt;/p&gt;
+          &lt;p class="link-title"&gt;Ascent Series Smart Blender&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="reply"&gt;&lt;span class="avatar colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt;Replying to &lt;/span&gt;&lt;b class="who colour4"&gt;haydenpike&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="quote"&gt;this one? https://vitamix.com/ascent&lt;/p&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-ilya"&gt;
+        &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 2:19 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;yes. he will cry. then he will make smoothie for every person at dinner&lt;/p&gt;
+      &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;&lt;span class="dc-reaction me"&gt;😂 &lt;span class="count"&gt;1&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 2:19 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;&lt;img class="dc-emoji" src="https://images.squidge.org/images/2026/12/01/RainbowCheer.gif" alt="Rainbow Cheer"&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 2:20 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;&lt;a class="tl egg" href="#t8"&gt;&lt;span class="orig"&gt;ok ordered. it's getting delivered to yours&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;ok ordered. it was $700, never tell Jackie&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;span class="edited"&gt; (edited)&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-ilya"&gt;
+        &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 2:21 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;I will hide it in &lt;span class="dc-spoiler-text"&gt;my hockey bag&lt;/span&gt;. he never looks in there&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="call"&gt;
+      &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;Call Ended&lt;/b&gt;&lt;/p&gt;
+      &lt;p class="length"&gt;12 minutes – 05/10/2026 14:34&lt;/p&gt;
+      &lt;p class="faces"&gt;&lt;span class="face colour4"&gt;HP&lt;/span&gt;&lt;span class="face"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="footer"&gt;
+    &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="msgbar typed"&gt;you're a legend&lt;span class="cursor"&gt;|&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-gift"&gt;&amp;#127873;&lt;/span&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>A Group DM</h4>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="back">
+      <span class="ic ic-back">&#8592;</span>
+      <span class="badge"><span class="hide"> (</span>4<span class="hide">)</span></span>
+    </span>
+    <span class="avatars">
+      <span class="avatar"><span class="pfp pfp-rose"></span></span>
+      <span class="avatar colour4">HP</span>
+    </span>
+    <span class="chat-name">Ilya's Car of Doom</span><span class="hide"> - </span>
+    <span class="status">1 Online</span>
+    <span class="btns"><span class="ic ic-hangup">&#128222;</span><span class="ic ic-search">&#128269;</span></span>
+  </p>
+  <div class="mob-body">
+    <div class="dc-start group">
+      <p class="avatars">
+        <span class="avatar"><span class="pfp pfp-rose"></span></span>
+        <span class="avatar colour4">HP</span>
+      </p>
+      <p class="who">Ilya's Car of Doom</p>
+      <p>Welcome to your new group message! Invite friends whenever you're ready</p>
+      <p class="dc-option"><span class="ic ic-members">&#128101;</span> Add Members</p>
+      <p class="dc-option"><span class="ic ic-link">&#128279;</span> Copy Invite Link <span class="bottom">Invite links expire in 24 hours</span></p>
+    </div>
+
+    <p class="mob-sys dc-new-user">irozanov added <b>haydenpike</b> to the group. <span class="hide">(</span><span class="time">06/10/2026 10:02</span><span class="hide">)</span></p>
+
+    <div class="call">
+      <p class="ic ic-phone">&#128222;</p>
+      <p><b>Call Ended</b></p>
+      <p class="length">20 minutes – 06/10/2026 10:31</p>
+      <p class="faces"><span class="face"><span class="pfp pfp-ilya"></span></span><span class="face"><span class="pfp pfp-rose"></span></span></p>
+    </div>
+
+    <p class="mob-sys dc-renamed">PoseyRosey changed the group name: <b>Ilya's Car of Doom</b>. <span class="fake-link">Edit group</span> <span class="hide">(</span><span class="time">06/10/2026 10:34</span><span class="hide">)</span></p>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <p class="who pfp-rose">
+        <span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span>
+        <span class="dc-tag pfp-rose"></span><span class="hide"> (</span>
+        <span class="time">06/10/2026 10:34</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">it's a term of endearment</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">06/10/2026 10:35</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">I do not endear. I drive</p>
+    </div>
+
+    <div class="call ongoing">
+      <p class="ic ic-phone">&#128222;</p>
+      <p><b>Ongoing Call</b></p>
+      <p class="length">00:07:48</p>
+      <p class="faces"><span class="face"><span class="pfp pfp-ilya"></span></span><span class="face"><span class="pfp pfp-rose"></span></span></p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">06/10/2026 10:43</span><span class="hide">):</span></p>
+      <p class="msg in">why are you two on a call. you're in the same car</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">06/10/2026 10:44</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">Rose is in back seat. she is navigator. I cannot hear her over music</p>
+    </div>
+  </div>
+  <p class="footer">
+    <span class="plus">+</span><span class="hide"> </span>
+    <span class="msgbar">Message Ilya's Car of Doom</span>
+    <span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span><span class="ic ic-voice">&#127908;</span></span>
+  </p>
+  <div class="dc-profile-bar">
+    <p class="avatar online"><span class="pfp pfp-ilya"></span></p>
+    <p class="who pfp-ilya">
+      <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+      <span class="dc-tag pfp-ilya"></span>
+    </p>
+    <p class="status"><span class="ic ic-voice-channel">&#128264;</span> • 🚗 driving everyone to thanksgiving</p>
+  </div>
+  <p class="call-bar">
+    <span class="avatar colour4">HP</span><span class="hide"> </span>
+    <span class="ic ic-voice-channel">&#128264;</span> Ilya's Car of Doom
+    <span class="btns"><span class="ic ic-mic">&#127908;</span><span class="ic ic-speaker">&#128266;</span><span class="ic ic-hangup red">&#128222;</span></span>
+  </p>
+</div>
+
+<details>
+<summary>The full HTML for this chat</summary>
+
+<pre><code>&lt;div class="mob dc"&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="back"&gt;
+      &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
+      &lt;span class="badge"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;4&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="avatars"&gt;
+      &lt;span class="avatar"&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="avatar colour4"&gt;HP&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="chat-name"&gt;Ilya's Car of Doom&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span class="status"&gt;1 Online&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-hangup"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="dc-start group"&gt;
+      &lt;p class="avatars"&gt;
+        &lt;span class="avatar"&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="avatar colour4"&gt;HP&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who"&gt;Ilya's Car of Doom&lt;/p&gt;
+      &lt;p&gt;Welcome to your new group message! Invite friends whenever you're ready&lt;/p&gt;
+      &lt;p class="dc-option"&gt;&lt;span class="ic ic-members"&gt;&amp;#128101;&lt;/span&gt; Add Members&lt;/p&gt;
+      &lt;p class="dc-option"&gt;&lt;span class="ic ic-link"&gt;&amp;#128279;&lt;/span&gt; Copy Invite Link &lt;span class="bottom"&gt;Invite links expire in 24 hours&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;p class="mob-sys dc-new-user"&gt;irozanov added &lt;b&gt;haydenpike&lt;/b&gt; to the group. &lt;span class="hide"&gt;(&lt;/span&gt;&lt;span class="time"&gt;06/10/2026 10:02&lt;/span&gt;&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/p&gt;
+
+    &lt;div class="call"&gt;
+      &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;Call Ended&lt;/b&gt;&lt;/p&gt;
+      &lt;p class="length"&gt;20 minutes – 06/10/2026 10:31&lt;/p&gt;
+      &lt;p class="faces"&gt;&lt;span class="face"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="face"&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;p class="mob-sys dc-renamed"&gt;PoseyRosey changed the group name: &lt;b&gt;Ilya's Car of Doom&lt;/b&gt;. &lt;span class="fake-link"&gt;Edit group&lt;/span&gt; &lt;span class="hide"&gt;(&lt;/span&gt;&lt;span class="time"&gt;06/10/2026 10:34&lt;/span&gt;&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/p&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-rose"&gt;
+        &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-rose"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;06/10/2026 10:34&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;it's a term of endearment&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-ilya"&gt;
+        &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;06/10/2026 10:35&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;I do not endear. I drive&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="call ongoing"&gt;
+      &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;Ongoing Call&lt;/b&gt;&lt;/p&gt;
+      &lt;p class="length"&gt;00:07:48&lt;/p&gt;
+      &lt;p class="faces"&gt;&lt;span class="face"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="face"&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;06/10/2026 10:43&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;why are you two on a call. you're in the same car&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-ilya"&gt;
+        &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;06/10/2026 10:44&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;Rose is in back seat. she is navigator. I cannot hear her over music&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="footer"&gt;
+    &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="msgbar"&gt;Message Ilya's Car of Doom&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-gift"&gt;&amp;#127873;&lt;/span&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="ic ic-voice"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="dc-profile-bar"&gt;
+    &lt;p class="avatar online"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="who pfp-ilya"&gt;
+      &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;p class="status"&gt;&lt;span class="ic ic-voice-channel"&gt;&amp;#128264;&lt;/span&gt; • 🚗 driving everyone to thanksgiving&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="call-bar"&gt;
+    &lt;span class="avatar colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="ic ic-voice-channel"&gt;&amp;#128264;&lt;/span&gt; Ilya's Car of Doom
+    &lt;span class="btns"&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;span class="ic ic-speaker"&gt;&amp;#128266;&lt;/span&gt;&lt;span class="ic ic-hangup red"&gt;&amp;#128222;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h3>The Container</h3>
+
+<p>The first step is a container for the Discord window:</p>
+
+<div class="mob dc"></div>
+<div class="mob dc"></div>
+
+<pre><code>&lt;div class="mob dc"&gt;&lt;/div&gt;
+&lt;div class="mob dc"&gt;&lt;/div&gt;</code></pre>
+
+<p><code>dc</code> is the module class for Discord. Everything else in this chapter goes inside this container.</p>
+
+<details>
+<summary>Options: light or dark</summary>
+
+<p>Add <code>theme-dark</code> for Discord's dark mode (see <a href="core.html#heading">Light and Dark Themes</a>).</p>
+
+</details>
+
+<details>
+<summary>Options: Discord at full width</summary>
+
+<p>Discord is the width of a phone like every other chat, but it's the one skin that's optimised for working full width too. Add <code>wide</code> to the container for Discord on a computer (see <a href="core.html#width">Phone Width or Full Width</a>).</p>
+
+</details>
+
+<h4>Header</h4>
+
+<h5>Channel Header</h5>
+
+<p>For a channel header, use this:</p>
+
+<div class="mob dc">
+  <p class="mob-header hashtag"><span class="hide"># </span><span class="chat-name">thanksgiving-rides</span><span class="hide"> - </span><span>who's driving who to the cottage</span></p>
+</div>
+
+<pre><code>&lt;p class="mob-header hashtag"&gt;&lt;span class="hide"&gt;# &lt;/span&gt;&lt;span class="chat-name"&gt;thanksgiving-rides&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;who's driving who to the cottage&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<p>The header is a <code>mob-header</code> line, the same as every other chat app, and the channel name goes in <code>chat-name</code>. Adding <code>hashtag</code> puts the <code>#</code> symbol before the channel name.</p>
+
+<details>
+<summary>Options: locked channels, and no description</summary>
+
+<ul>
+  <li>Use <code>locked</code> instead of <code>hashtag</code> for a locked channel - the icon is added for you.</li>
+  <li>You can leave the description out if you don't need it. Take out everything after the <code>chat-name</code> span.</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Options: a back arrow</summary>
+
+<p>A channel header on a phone can have the same back arrow and red count as a DM header (see <a href="#dm-header">Direct Message Header</a>). Put the <code>back</code> span first, before the <code>#</code>. Leave out the <code>badge</code> for just the arrow. <code>wide</code> always hides it:</p>
+
+<div class="mob dc">
+  <p class="mob-header hashtag">
+    <span class="back">
+      <span class="ic ic-back">&#8592;</span>
+      <span class="badge"><span class="hide"> (</span>3<span class="hide">)</span></span>
+    </span>
+    <span class="hide"># </span><span class="chat-name">thanksgiving-rides</span><span class="hide"> - </span><span>who's driving who to the cottage</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header hashtag"&gt;
+  &lt;span class="back"&gt;
+    &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
+    &lt;span class="badge"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;3&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class="hide"&gt;# &lt;/span&gt;&lt;span class="chat-name"&gt;thanksgiving-rides&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;who's driving who to the cottage&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>How it works: the spans in the header</summary>
+
+<p>The plain span after the channel name is the grey description, and the thin line before it is drawn for you. It sits where the other chat apps put "online" or "last seen". The spans with <code>hide</code> hold text that only shows if a reader has the workskin switched off, like the <code>#</code> and the dash, so the header still makes sense without the styling.</p>
+
+</details>
+
+<h5 id="dm-header">Direct Message Header</h5>
+
+<p>For a DM, put the person's little picture first in the header, as an <code>avatar</code> span, with their name in <code>chat-name</code>, like the direct message at the top of the chapter. Ilya has a profile, so his <code>pfp</code> span goes inside the <code>avatar</code>, and his profile name on the <code>chat-name</code> gives it his name colour. Put their name in the chat box too. A word on the picture sets the dot at its corner: <code>online</code> (green), <code>idle</code> (a yellow moon), <code>dnd</code> (red, do not disturb), or no word for offline (a grey ring). On a phone, a small &gt; follows the name for you:</p>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="back">
+      <span class="ic ic-back">&#8592;</span>
+      <span class="badge"><span class="hide"> (</span>12<span class="hide">)</span></span>
+    </span>
+    <span class="avatar idle"><span class="pfp pfp-ilya"></span></span><span class="hide">@ </span>
+    <span class="chat-name pfp-ilya">irozanov</span>
+    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span><span class="ic ic-search">&#128269;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="back"&gt;
+    &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
+    &lt;span class="badge"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;12&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class="avatar idle"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
+  &lt;span class="chat-name pfp-ilya"&gt;irozanov&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: the back arrow and the buttons</summary>
+
+<p>Both are optional. The <code>back</code> span goes first in the header, with the arrow icon and a red <code>badge</code> for the number of unread messages. Leave the <code>badge</code> out for just the arrow. The <code>btns</code> span goes last, with the call, video and search buttons. The symbols inside the icons are for readers with the workskin switched off.</p>
+
+<p>The back arrow is a phone thing, so <code>wide</code> hides it, along with the &gt; after the name.</p>
+
+</details>
+
+<details>
+<summary>Options: a coloured circle, or an @ instead of a picture</summary>
+
+<p>For someone without a profile, type their initials in the <code>avatar</code> span and give it a colour class. Add the same colour class to the <code>chat-name</code> to colour the name too:</p>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="avatar dnd colour4">HP</span><span class="hide">@ </span>
+    <span class="chat-name colour4">haydenpike</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="avatar dnd colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
+  &lt;span class="chat-name colour4"&gt;haydenpike&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>For a plain @ symbol instead of the picture, leave out the <code>avatar</code> span and add <code>at-symbol</code> to the header:</p>
+
+<div class="mob dc">
+  <p class="mob-header at-symbol"><span class="hide">@ </span><span class="chat-name">haydenpike</span></p>
+</div>
+
+<pre><code>&lt;p class="mob-header at-symbol"&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;&lt;span class="chat-name"&gt;haydenpike&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: a DM on one character's account</summary>
+
+<p>If the DM is on one character's account, add <code>pov-</code> and their profile name to the container, like <code>&lt;div class=&quot;mob dc pov-shane&quot;&gt;</code>, and anyone with a profile shows up under whatever nickname Shane has given them. Their pictures stay the same - Discord doesn't let you change someone else's (see <a href="core.html#heading">Their Phone</a>).</p>
+
+</details>
+
+<h5>Group DM Header</h5>
+
+<p>A group DM shows two of its people's pictures, overlapping. Put two <code>avatar</code> spans in an <code>avatars</code> span, in place of the one picture, like Ilya's Car of Doom at the top of the chapter. Each one can hold a profile picture, or initials with a colour. Only the first two show. Put the group's name in <code>chat-name</code>, and add a <code>status</code> line after it, here for how many people are online:</p>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="back">
+      <span class="ic ic-back">&#8592;</span>
+      <span class="badge"><span class="hide"> (</span>4<span class="hide">)</span></span>
+    </span>
+    <span class="avatars">
+      <span class="avatar"><span class="pfp pfp-rose"></span></span>
+      <span class="avatar colour4">HP</span>
+    </span>
+    <span class="chat-name">Ilya's Car of Doom</span><span class="hide"> - </span>
+    <span class="status">1 Online</span>
+    <span class="btns"><span class="ic ic-hangup">&#128222;</span><span class="ic ic-search">&#128269;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="back"&gt;
+    &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
+    &lt;span class="badge"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;4&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class="avatars"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="avatar colour4"&gt;HP&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class="chat-name"&gt;Ilya's Car of Doom&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+  &lt;span class="status"&gt;1 Online&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-hangup"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: a group with its own picture</summary>
+
+<p>If the group has its own picture, use one <code>avatar</code> as normal, without the <code>avatars</code>.</p>
+
+</details>
+
+<details>
+<summary>Options: playing a game</summary>
+
+<p>If they're playing a game, put a <code>status</code> line after the name with the controller icon and the game's name in it. The controller takes the place of the green dot. Only use it when someone's actually playing something:</p>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="avatar"><span class="pfp pfp-shane"></span></span><span class="hide">@ </span>
+    <span class="chat-name pfp-shane">shanehollander</span><span class="hide"> - </span>
+    <span class="status"><span class="ic ic-game">&#127918;</span> Mario Kart 8</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="avatar"&gt;&lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
+  &lt;span class="chat-name pfp-shane"&gt;shanehollander&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+  &lt;span class="status"&gt;&lt;span class="ic ic-game"&gt;&amp;#127918;&lt;/span&gt; Mario Kart 8&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+</details>
+
+<h4>The Start of a DM</h4>
+
+<p>A DM can open the way Discord does when a chat is new: the person's big picture, their name and username, a line of text, then the servers you share and the buttons. Put a <code>dc-start</code> box first in the <code>mob-body</code>. It holds an <code>avatar</code>, a <code>who</code> line, a <code>handle</code> line, a plain paragraph, and a <code>dc-servers</code> line. Ilya has a profile, so his picture, name, name colour and username come from it, the same as a message row. The rest is typed, so change the number of servers and the words on the buttons to suit. Hayden and Ilya aren't friends on Discord, so the buttons are Add Friend, Block and Report Spam. Add <code>blue</code> or <code>red</code> to a <code>btn</code> span to colour it. With no word it stays grey:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="dc-start">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="name pfp-ilya"><span class="hide">Ilya</span></span>
+      </p>
+      <p class="handle pfp-ilya"><span class="hide">irozanov</span></p>
+      <p>This is the beginning of your direct message history with <b>Ilya</b>.</p>
+      <p class="dc-servers"><span class="faces"><span class="face"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png" alt="Server icon: rainbow crossed hockey sticks"></span></span><span class="face"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/16/Puck.png" alt="Server icon: a hockey puck"></span></span></span>2 Mutual Servers<span class="dc-dot"> • </span><span class="btn blue">Add Friend</span><span class="btn">Block</span><span class="btn red">Report Spam</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="dc-start"&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who pfp-ilya"&gt;
+    &lt;span class="name pfp-ilya"&gt;&lt;span class="hide"&gt;Ilya&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;This is the beginning of your direct message history with &lt;b&gt;Ilya&lt;/b&gt;.&lt;/p&gt;
+  &lt;p class="dc-servers"&gt;&lt;span class="faces"&gt;&lt;span class="face"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png" alt="Server icon: rainbow crossed hockey sticks"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="face"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Puck.png" alt="Server icon: a hockey puck"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;2 Mutual Servers&lt;span class="dc-dot"&gt; • &lt;/span&gt;&lt;span class="btn blue"&gt;Add Friend&lt;/span&gt;&lt;span class="btn"&gt;Block&lt;/span&gt;&lt;span class="btn red"&gt;Report Spam&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: without a profile</summary>
+
+<p>For someone without a profile, type their name and username, and give the picture and the name line the same colour class, with their initials in the picture:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="dc-start">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike</p>
+      <p class="handle">haydenpike</p>
+      <p>This is the beginning of your direct message history with <b>haydenpike</b>.</p>
+      <p class="dc-servers"><span class="faces"><span class="face"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png" alt="Server icon: rainbow crossed hockey sticks"></span></span><span class="face"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/16/Puck.png" alt="Server icon: a hockey puck"></span></span></span>2 Mutual Servers<span class="dc-dot"> • </span><span class="btn blue">Add Friend</span><span class="btn">Block</span><span class="btn red">Report Spam</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="dc-start"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike&lt;/p&gt;
+  &lt;p class="handle"&gt;haydenpike&lt;/p&gt;
+  &lt;p&gt;This is the beginning of your direct message history with &lt;b&gt;haydenpike&lt;/b&gt;.&lt;/p&gt;
+  &lt;p class="dc-servers"&gt;&lt;span class="faces"&gt;&lt;span class="face"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png" alt="Server icon: rainbow crossed hockey sticks"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="face"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Puck.png" alt="Server icon: a hockey puck"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;2 Mutual Servers&lt;span class="dc-dot"&gt; • &lt;/span&gt;&lt;span class="btn blue"&gt;Add Friend&lt;/span&gt;&lt;span class="btn"&gt;Block&lt;/span&gt;&lt;span class="btn red"&gt;Report Spam&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: a friend's buttons</summary>
+
+<p>Once you're friends, Discord shows Remove Friend and Block instead, both grey:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="dc-start">
+      <p class="avatar colour3"></p>
+      <p class="who colour3">metrosfan_87</p>
+      <p class="handle">metrosfan_87</p>
+      <p>This is the beginning of your direct message history with <b>metrosfan_87</b>.</p>
+      <p class="dc-servers"><span class="faces"><span class="face">🏒</span></span>1 Mutual Server<span class="dc-dot"> • </span><span class="btn">Remove Friend</span><span class="btn">Block</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="dc-start"&gt;
+  &lt;p class="avatar colour3"&gt;&lt;/p&gt;
+  &lt;p class="who colour3"&gt;metrosfan_87&lt;/p&gt;
+  &lt;p class="handle"&gt;metrosfan_87&lt;/p&gt;
+  &lt;p&gt;This is the beginning of your direct message history with &lt;b&gt;metrosfan_87&lt;/b&gt;.&lt;/p&gt;
+  &lt;p class="dc-servers"&gt;&lt;span class="faces"&gt;&lt;span class="face"&gt;🏒&lt;/span&gt;&lt;/span&gt;1 Mutual Server&lt;span class="dc-dot"&gt; • &lt;/span&gt;&lt;span class="btn"&gt;Remove Friend&lt;/span&gt;&lt;span class="btn"&gt;Block&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: the server icons</summary>
+
+<p>The server icons go in a <code>faces</code> span, with one <code>face</code> span for each picture. They're the same little overlapping faces as anywhere else in the skin. Put a <code>pfp</code> span with a picture tag in each one, like the two hockey servers Hayden and Ilya share, or just an emoji, as many as you like. Give each picture alt text. The date line under the box is an ordinary <code>mob-sys</code> line.</p>
+
+</details>
+
+<h4>The Start of a Group DM</h4>
+
+<p>A new group DM opens differently. Add <code>group</code> to the <code>dc-start</code> box, which puts everything in the middle. Inside go the pictures (an <code>avatars</code>, or one <code>avatar</code>), the group name in a <code>who</code> line, a plain paragraph, and a <code>dc-option</code> line for each button. The &gt; on the right of each button is added for you:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="dc-start group">
+      <p class="avatars">
+        <span class="avatar"><span class="pfp pfp-rose"></span></span>
+        <span class="avatar colour4">HP</span>
+      </p>
+      <p class="who">Ilya's Car of Doom</p>
+      <p>Welcome to your new group message! Invite friends whenever you're ready</p>
+      <p class="dc-option"><span class="ic ic-members">&#128101;</span> Add Members</p>
+      <p class="dc-option"><span class="ic ic-link">&#128279;</span> Copy Invite Link <span class="bottom">Invite links expire in 24 hours</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="dc-start group"&gt;
+  &lt;p class="avatars"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="avatar colour4"&gt;HP&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who"&gt;Ilya's Car of Doom&lt;/p&gt;
+  &lt;p&gt;Welcome to your new group message! Invite friends whenever you're ready&lt;/p&gt;
+  &lt;p class="dc-option"&gt;&lt;span class="ic ic-members"&gt;&amp;#128101;&lt;/span&gt; Add Members&lt;/p&gt;
+  &lt;p class="dc-option"&gt;&lt;span class="ic ic-link"&gt;&amp;#128279;&lt;/span&gt; Copy Invite Link &lt;span class="bottom"&gt;Invite links expire in 24 hours&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: the grey line under a button</summary>
+
+<p>The <code>bottom</code> span in Copy Invite Link is the small grey line under it. It's optional, and works in any <code>dc-option</code>.</p>
+
+</details>
+
+<h4>Footer</h4>
+
+<h5>Chat Box</h5>
+
+<p>For the "Message #thanksgiving-rides" box at the bottom of the window, use this, with your own channel name in place of the text. It goes after all of the messages:</p>
+
+<div class="mob dc">
+  <p class="footer">
+    <span class="plus">+</span><span class="hide"> </span>
+    <span class="msgbar">Message #thanksgiving-rides</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  &lt;span class="msgbar"&gt;Message #thanksgiving-rides&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>It's the same <code>footer</code> line as the other chat apps: <code>plus</code> is the round + button and <code>msgbar</code> is the box you type in.</p>
+
+<details>
+<summary>Options: the gift, emoji and voice buttons</summary>
+
+<p>For the buttons on the right of the box, add a <code>btns</code> span after the <code>msgbar</code>, like the direct message at the top of the chapter:</p>
+
+<div class="mob dc">
+  <p class="footer">
+    <span class="plus">+</span><span class="hide"> </span>
+    <span class="msgbar">Message @irozanov</span>
+    <span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span><span class="ic ic-voice">&#127908;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  &lt;span class="msgbar"&gt;Message @irozanov&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-gift"&gt;&amp;#127873;&lt;/span&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="ic ic-voice"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: a half-written message</summary>
+
+<p>For a message that's halfway written, add <code>typed</code> to the <code>msgbar</code>, write the words in place of "Message @irozanov", and add the flashing cursor from the core if you like. Once there are words, Discord swaps the voice button for a round purple send button, so leave out the voice button and add a <code>send</code> span at the end of the footer:</p>
+
+<div class="mob dc">
+  <p class="footer">
+    <span class="plus">+</span><span class="hide"> </span>
+    <span class="msgbar typed">you're a legend<span class="cursor">|</span></span>
+    <span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span></span>
+    <span class="send ic ic-send">&#10148;</span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  &lt;span class="msgbar typed"&gt;you're a legend&lt;span class="cursor"&gt;|&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-gift"&gt;&amp;#127873;&lt;/span&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>The <code>btns</code> span is optional here too. A channel's box gets the send button the same way.</p>
+
+</details>
+
+<h5>Typing Indicator</h5>
+
+<p>To show that one or more people are typing, add this <em>after</em> the chat box:</p>
+
+<div class="mob dc">
+  <p class="dc-typing typing-indicator"><span></span><span></span><span></span><b>lucaaa</b> and <b>haydenpike</b> are typing...</p>
+</div>
+
+<pre><code>&lt;p class="dc-typing typing-indicator"&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;b&gt;lucaaa&lt;/b&gt; and &lt;b&gt;haydenpike&lt;/b&gt; are typing...&lt;/p&gt;</code></pre>
+
+<p>The three empty spans are the dots. Put the names of everyone who's typing after them.</p>
+
+<h4>Long Chats</h4>
+
+<p>Once a Discord chat gets long, the window stops growing at about the height of a phone screen and scrolls instead, so one long conversation doesn't take over the page - like the server channel at the top of the chapter. There's nothing to add - it just happens.</p>
+
+<details>
+<summary>Options: showing the whole conversation</summary>
+
+<p>If you'd rather show the whole conversation at once, add <code>no-scroll</code> to the container: <code>&lt;div class=&quot;mob dc no-scroll&quot;&gt;</code>. The window then grows as tall as it needs to. That's worth doing for a short burst of messages in the middle of a scene, so nobody misses a message tucked away in a scroll box (see <a href="core.html#heading">Scrolling Long Chats</a>).</p>
+
+</details>
+
+<details>
+<summary>How it works: what scrolls</summary>
+
+<p>Only the messages in the <code>mob-body</code> scroll. The channel header and the chat box stay where they are, the same as the other chat apps.</p>
+
+</details>
+
+<h3>Normal Messages</h3>
+
+<h4>Simple Message</h4>
+
+<p>A Discord message needs four things: a profile picture, a name, a timestamp and the message itself. They all go inside a <code>row</code>, the same as a group chat in the other apps:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">10/05/2026</span><span class="hide">):</span></p>
+      <p class="msg in">ok who's driving up to the cottage on saturday</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;10/05/2026&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in"&gt;ok who's driving up to the cottage on saturday&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Names that are too long</summary>
+
+<p>A long username goes onto a second line when it doesn't fit beside the time. Discord usernames can only be 32 characters long, so most fit at phone width. If one doesn't, and you'd rather it stayed on one line, use a shorter display name.</p>
+</details>
+
+<h4>Message Timestamp</h4>
+
+<p><code>avatar</code> is the round profile picture and <code>who</code> is the name line (see <a href="#characters">Characters</a>). Each message has a timestamp next to the name, in a span with <code>time</code>. You can write anything in it, like "10/05/2026", "Yesterday at 9:40 AM" or "Today at 9:15 AM".</p>
+
+<h4>Message Text</h4>
+
+<p>The message itself goes in <code>msg in</code>. Discord doesn't draw bubbles, so it's just text, but it's built the same as the other apps. To write a message over several lines, give each line its own <code>msg in</code>, with the name again in a <code>hide</code> span for readers without the workskin:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">10/05/2026</span><span class="hide">):</span></p>
+      <p class="msg in">I've got the minivan, so I can take <b>four</b>.</p>
+      <p class="msg in"><span class="hide"><em>haydenpike:</em> </span>Jackie says I can only take <i>three</i>, because of the car seats.</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;10/05/2026&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in"&gt;I've got the minivan, so I can take &lt;b&gt;four&lt;/b&gt;.&lt;/p&gt;
+  &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;haydenpike:&lt;/em&gt; &lt;/span&gt;Jackie says I can only take &lt;i&gt;three&lt;/i&gt;, because of the car seats.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>You can use bold, italics and strikethrough inside the text as normal.</p>
+
+<h4>Reply to Message</h4>
+
+<p>To reply to a message, add a <code>reply</code> line and a <code>quote</code> line at the start of the <code>row</code>, <em>before</em> the picture and name:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="reply"><span class="avatar colour4">HP</span><span class="hide">Replying to </span><b class="who colour4">haydenpike</b><span class="hide">:</span></p>
+      <p class="quote">Jackie says I can only take three, because of the car seats.</p>
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Yesterday at 9:40 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">I will drive. is only two hours if you drive like me</p>
+      <p class="reacts"><span class="hide">[Reactions: </span><span class="dc-reaction me">🚗 <span class="count">3</span></span> <span class="dc-reaction">😬 <span class="count">6</span></span> <span class="dc-reaction">🙏 <span class="count">2</span></span><span class="hide">]</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="reply"&gt;&lt;span class="avatar colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt;Replying to &lt;/span&gt;&lt;b class="who colour4"&gt;haydenpike&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="quote"&gt;Jackie says I can only take three, because of the car seats.&lt;/p&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who pfp-ilya"&gt;
+    &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+    &lt;span class="time"&gt;Yesterday at 9:40 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in"&gt;I will drive. is only two hours if you drive like me&lt;/p&gt;
+  &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;&lt;span class="dc-reaction me"&gt;🚗 &lt;span class="count"&gt;3&lt;/span&gt;&lt;/span&gt; &lt;span class="dc-reaction"&gt;😬 &lt;span class="count"&gt;6&lt;/span&gt;&lt;/span&gt; &lt;span class="dc-reaction"&gt;🙏 &lt;span class="count"&gt;2&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>It draws the curved line and the little preview of the message being replied to. Long previews get cut short with "..." automatically.</p>
+
+<details>
+<summary>Options: matching the little picture</summary>
+
+<p>The name in the reply line is a <code>&lt;b&gt;</code> with <code>who</code> on it, like the name line of a message. Give it the same look as the original sender's, so the tiny picture and the name match: the same colour class (<code>&lt;b class=&quot;who colour4&quot;&gt;</code>), or, if they have a profile, their profile on both (<code>&lt;b class=&quot;who pfp-shane&quot;&gt;</code> with the handle span inside, and the same <code>avatar</code> span with their picture).</p>
+
+</details>
+
+<details>
+<summary>Options: a reply to your point-of-view character</summary>
+
+<p>When someone replies to your point-of-view character, add <code>me</code> to the reply line, and the whole row lights up, reply line included. Here Rose replies to Ilya:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="reply me"><span class="avatar"><span class="pfp pfp-ilya"></span></span><span class="hide">Replying to </span><b class="who pfp-ilya"><span class="handle pfp-ilya"><span class="hide">irozanov</span></span></b><span class="hide">:</span></p>
+      <p class="quote">I will drive. is only two hours if you drive like me</p>
+      <p class="avatar">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <p class="who pfp-rose">
+        <span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span>
+        <span class="dc-tag pfp-rose"></span><span class="hide"> (</span>
+        <span class="time">Yesterday at 9:41 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">it's four hours, ilya</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="reply me"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;Replying to &lt;/span&gt;&lt;b class="who pfp-ilya"&gt;&lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="quote"&gt;I will drive. is only two hours if you drive like me&lt;/p&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who pfp-rose"&gt;
+    &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="dc-tag pfp-rose"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+    &lt;span class="time"&gt;Yesterday at 9:41 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in"&gt;it's four hours, ilya&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4 id="edited">Edited Message</h4>
+
+<p>For the little "(edited)" tag at the end of a message, add an <code>edited</code> span inside the <code>msg</code>. Hover over or tap Hayden's message to see what it said before he changed it:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">10/05/2026</span><span class="hide">):</span></p>
+      <p class="msg in"><a class="tl egg" href="#t7"><span class="orig">fine. three</span><span class="tltn"><span class="hide"> (</span>fine. three. the car seats can go on the roof<span class="hide">)</span></span></a><span class="edited"> (edited)</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;10/05/2026&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in"&gt;&lt;a class="tl egg" href="#t7"&gt;&lt;span class="orig"&gt;fine. three&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;fine. three. the car seats can go on the roof&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;span class="edited"&gt; (edited)&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The old wording is a hidden easter egg, an <code>egg</code> translation wrapped round the words in the message (see <a href="core.html#translations">Hidden Text and Easter Eggs</a>). Keep the <code>edited</code> span outside it. Readers with the workskin off see the old message in brackets after the new one. It's optional, so leave the egg out for a plain edited message.</p>
+
+
+<h4>Emoji Reactions</h4>
+
+<p>Reactions go on a line of their own under the message, a <code>reacts</code> paragraph. Put each one in a span with <code>dc-reaction</code>, with the emoji first and the count in <code>count</code>:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="reacts"><span class="hide">[Reactions: </span><span class="dc-reaction me">🚗 <span class="count">3</span></span> <span class="dc-reaction">😬 <span class="count">6</span></span> <span class="dc-reaction">🙏 <span class="count">2</span></span><span class="hide">]</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;&lt;span class="dc-reaction me"&gt;🚗 &lt;span class="count"&gt;3&lt;/span&gt;&lt;/span&gt; &lt;span class="dc-reaction"&gt;😬 &lt;span class="count"&gt;6&lt;/span&gt;&lt;/span&gt; &lt;span class="dc-reaction"&gt;🙏 &lt;span class="count"&gt;2&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<p>To add more than one reaction to a message, put them all in the same <code>reacts</code> line.</p>
+
+<details>
+<summary>Options: your own reaction</summary>
+
+<p>Add the class <code>me</code> to a reaction if you want it to look like your point-of-view character reacted too, which gives it a blue outline. The server channel is seen from Ilya's side, so his reactions are the <code>me</code> ones: the 🚗 on his own offer to drive, and on RideBot's sign-up post.</p>
+
+</details>
+
+<details>
+<summary>Options: a server emoji reaction</summary>
+
+<p>For a server emoji, put a picture tag with <code>dc-inline-emoji</code> in place of the emoji, as in <code>&lt;span class="dc-reaction"&gt;&lt;img class="dc-inline-emoji" src="..." alt=":puck:"&gt; &lt;span class="count"&gt;2&lt;/span&gt;&lt;/span&gt;</code> (see <a href="#server-emoji">server emoji</a>).</p>
+
+</details>
+
+<details>
+<summary>How it works: the hide span, and screen readers</summary>
+
+<p>The <code>hide</code> spans put <em>[Reactions: ]</em> round the line for anyone reading with the workskin switched off, the same as in the other chats. Standard emojis are read out by screen readers, so they don't need a description. Custom ones do, in their <code>alt</code> text.</p>
+
+</details>
+
+<h4>Spoiler Text</h4>
+
+<p>To hide a word until the reader clicks it, wrap it in <code>dc-spoiler-text</code>:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Yesterday at 9:41 AM</span><span class="hide">):</span></p>
+      <p class="msg in">also I got Shane a present. it's <span class="dc-spoiler-text">a secret, shane</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 9:41 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in"&gt;also I got Shane a present. it's &lt;span class="dc-spoiler-text"&gt;a secret, shane&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h4>User Mentions</h4>
+
+<p>For an @mention, wrap it in a span with <code>dc-mention</code>, inside the <code>msg</code>. A #channel works the same way:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Yesterday at 11:15 PM</span><span class="hide">):</span></p>
+      <p class="msg in">hey <span class="dc-mention">@lucaaa</span> the cats ride with you</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 11:15 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in"&gt;hey &lt;span class="dc-mention"&gt;@lucaaa&lt;/span&gt; the cats ride with you&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: mentioning a channel</summary>
+
+<p>A channel mention uses the same <code>dc-mention</code> span. Type a <code>#</code> before the channel name instead of an <code>@</code>:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Yesterday at 11:16 PM</span><span class="hide">):</span></p>
+      <p class="msg in">directions are in <span class="dc-mention">#cottage-info</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 11:16 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in"&gt;directions are in &lt;span class="dc-mention"&gt;#cottage-info&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: mentioning your point-of-view character</summary>
+
+<p>If you want it to look like your point-of-view character is the one being mentioned, add the class <code>me</code>, and the message lights up with a gold bar down the side. The server channel is seen from Ilya's side, so his @irozanov mentions are the ones that light up. When the mention is in the row's first message, like Shane's, the whole row lights up, picture and name included:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-shane"></span>
+      </p>
+      <p class="who pfp-shane">
+        <span class="handle pfp-shane"><span class="hide">shanehollander</span></span>
+        <span class="dc-tag pfp-shane"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:15 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">I'm driving myself. nobody is getting in a car with <span class="dc-mention me">@irozanov</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who pfp-shane"&gt;
+    &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollander&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="dc-tag pfp-shane"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+    &lt;span class="time"&gt;Today at 9:15 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in"&gt;I'm driving myself. nobody is getting in a car with &lt;span class="dc-mention me"&gt;@irozanov&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>When it's in a later message of the row, like Hayden's, just that line lights up:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Yesterday at 11:34 PM</span><span class="hide">):</span></p>
+      <p class="msg in">and no racing</p>
+      <p class="msg in"><span class="hide"><em>haydenpike:</em> </span><span class="dc-mention me">@irozanov</span> that means you</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 11:34 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in"&gt;and no racing&lt;/p&gt;
+  &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;haydenpike:&lt;/em&gt; &lt;/span&gt;&lt;span class="dc-mention me"&gt;@irozanov&lt;/span&gt; that means you&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: mentioning a role</summary>
+
+<p>You can mention a role too, like @drivers, with <code>dc-role-mention</code>:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Yesterday at 11:21 PM</span><span class="hide">):</span></p>
+      <p class="msg in"><span class="dc-role-mention">@drivers</span> we leave from mine at 9, don't be late</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 11:21 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in"&gt;&lt;span class="dc-role-mention"&gt;@drivers&lt;/span&gt; we leave from mine at 9, don't be late&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>Blockquotes and Code Blocks</h4>
+
+<p>To make it look like a character has quoted someone, or sent something for everyone to copy, use these.</p>
+
+<p>A quote goes in a <code>dc-quote</code> box inside the message, with one <code>&lt;p&gt;</code> for each paragraph. Any text before or after the quote goes in its own <code>&lt;p&gt;</code>, outside the box. If the whole message is one short quote, you can put <code>dc-quote</code> straight on the message instead: <code>&lt;p class="msg in dc-quote"&gt;</code>.</p>
+
+<p>A code block is a grey box in a typewriter font: wrap the text in a <code>dc-code</code> span. On Discord it's handy for anything people will want to copy, like the cottage's address and gate code here.</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 9:12 AM</span><span class="hide">):</span></p>
+      <div class="msg in">
+        <p>Yuna's rules for saturday:</p>
+        <div class="dc-quote">
+          <p>Be at the cottage by 4pm.</p>
+          <p>No hockey talk at the dinner table. I mean it, Shane.</p>
+        </div>
+        <p>she means it</p>
+      </div>
+      <p class="msg in"><span class="hide"><em>haydenpike:</em> </span><span class="dc-code">47 Lakeshore Road, gate code 2468</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:12 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="msg in"&gt;
+    &lt;p&gt;Yuna's rules for saturday:&lt;/p&gt;
+    &lt;div class="dc-quote"&gt;
+      &lt;p&gt;Be at the cottage by 4pm.&lt;/p&gt;
+      &lt;p&gt;No hockey talk at the dinner table. I mean it, Shane.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;she means it&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;haydenpike:&lt;/em&gt; &lt;/span&gt;&lt;span class="dc-code"&gt;47 Lakeshore Road, gate code 2468&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h4>Dividers</h4>
+
+<p>To show time passing, add a date divider between the rows. It's a <code>mob-sys</code> line, the same as the date lines in the other chat apps:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <p class="mob-sys">October 6, 2026</p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="mob-sys"&gt;October 6, 2026&lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: a NEW line</summary>
+
+<p>To split old messages from new ones, add a red line with a NEW tag. There's only ever one in a chat, where the new messages start. In the server channel at the top of the chapter it sits on a date line:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <p class="mob-sys dc-new"><span>October 7, 2026</span><span class="hide"> - </span><span class="dc-new-tag">New</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="mob-sys dc-new"&gt;&lt;span&gt;October 7, 2026&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="dc-new-tag"&gt;New&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<p>If the date hasn't changed, leave out the date and the dash:</p>
+
+<pre><code>&lt;p class="mob-sys dc-new"&gt;&lt;span class="dc-new-tag"&gt;New&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+</details>
+
+<h4>New Member Announcement</h4>
+
+<p>To show that someone has joined the server, add a <code>mob-sys</code> line with <code>dc-new-user</code> between the rows:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <p class="mob-sys dc-new-user">Welcome, <b class="colour8">jackiepike</b>. We hope you brought pie. <span class="hide">(</span><span class="time">Yesterday at 8:02 AM</span><span class="hide">)</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="mob-sys dc-new-user"&gt;Welcome, &lt;b class="colour8"&gt;jackiepike&lt;/b&gt;. We hope you brought pie. &lt;span class="hide"&gt;(&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 8:02 AM&lt;/span&gt;&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: someone added to a group</summary>
+
+<p>The same line works when someone's added to a group DM, with the time after it:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <p class="mob-sys dc-new-user">irozanov added <b>haydenpike</b> to the group. <span class="hide">(</span><span class="time">06/10/2026 10:02</span><span class="hide">)</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="mob-sys dc-new-user"&gt;irozanov added &lt;b&gt;haydenpike&lt;/b&gt; to the group. &lt;span class="hide"&gt;(&lt;/span&gt;&lt;span class="time"&gt;06/10/2026 10:02&lt;/span&gt;&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+</details>
+
+<h4>Group Name Changes</h4>
+
+<p>When someone changes a group DM's name, add a <code>mob-sys</code> line with <code>dc-renamed</code>, which puts a pencil in front. The Edit group link is just a <code>fake-link</code>:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <p class="mob-sys dc-renamed">PoseyRosey changed the group name: <b>Ilya's Car of Doom</b>. <span class="fake-link">Edit group</span> <span class="hide">(</span><span class="time">06/10/2026 10:34</span><span class="hide">)</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="mob-sys dc-renamed"&gt;PoseyRosey changed the group name: &lt;b&gt;Ilya's Car of Doom&lt;/b&gt;. &lt;span class="fake-link"&gt;Edit group&lt;/span&gt; &lt;span class="hide"&gt;(&lt;/span&gt;&lt;span class="time"&gt;06/10/2026 10:34&lt;/span&gt;&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<p>On a phone the time sits under the words, and with <code>wide</code> it sits beside them.</p>
+
+<h4>Bots</h4>
+
+<p>To give a user the BOT tag, add an empty span with the class <code>dc-bot</code> after their name in the <code>who</code> line:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour7"></p>
+      <p class="who colour7">RideBot <span class="dc-bot"></span><span class="hide"> [Verified Bot] </span><span class="hide"> (</span><span class="time">Yesterday at 8:03 AM</span><span class="hide">):</span></p>
+      <p class="msg in">🚗 Ride sign-ups are open! Drivers, react with 🚗. Need a seat? React with 🙋.</p>
+      <p class="reacts"><span class="hide">[Reactions: </span><span class="dc-reaction me">🚗 <span class="count">3</span></span> <span class="dc-reaction">🙋 <span class="count">5</span></span><span class="hide">]</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour7"&gt;&lt;/p&gt;
+  &lt;p class="who colour7"&gt;RideBot &lt;span class="dc-bot"&gt;&lt;/span&gt;&lt;span class="hide"&gt; [Verified Bot] &lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Yesterday at 8:03 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in"&gt;🚗 Ride sign-ups are open! Drivers, react with 🚗. Need a seat? React with 🙋.&lt;/p&gt;
+  &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;&lt;span class="dc-reaction me"&gt;🚗 &lt;span class="count"&gt;3&lt;/span&gt;&lt;/span&gt; &lt;span class="dc-reaction"&gt;🙋 &lt;span class="count"&gt;5&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h4 id="server-tags">Server Tags</h4>
+
+<p>A server tag is the little box after someone's name, with an emoji or picture and 3 or 4 letters. Each person only has one, so it lives in their <a href="#characters">profile</a>. Add an empty span with <code>dc-tag</code> and their profile name after their name, in the name line or in a reply line, and it shows the emoji and letters from their profile. It's the same box as the BOT tag:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-shane"></span>
+      </p>
+      <p class="who pfp-shane">
+        <span class="handle pfp-shane"><span class="hide">shanehollander</span></span>
+        <span class="dc-tag pfp-shane"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:15 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">I'm driving myself. nobody is getting in a car with <span class="dc-mention me">@irozanov</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who pfp-shane"&gt;
+    &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollander&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="dc-tag pfp-shane"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+    &lt;span class="time"&gt;Today at 9:15 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in"&gt;I'm driving myself. nobody is getting in a car with &lt;span class="dc-mention me"&gt;@irozanov&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Several people can have the same tag, like Shane, Ilya, Rose and Hayden in the server channel at the top of the chapter. Tags show in DMs too, so Ilya and Hayden have theirs in the direct message.</p>
+
+<details>
+<summary>Options: a tag for someone without a profile</summary>
+
+<p>Hayden has no profile, so his tag is typed straight into the span, after a space:</p>
+
+<pre><code>&lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 2:14 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<p>Typed tags show when the workskin is off as well.</p>
+
+</details>
+
+<details>
+<summary>Options: making a server tag</summary>
+
+<p>Discord only lets you pick from a small set of pictures for a server tag, but here it's just an emoji or a picture, so use whatever you like. In the profile, one line sets the emoji and the letters:</p>
+
+<pre><code>#workskin .dc .dc-tag.pfp-shane::before { content: "❤️ PUCK"; }</code></pre>
+
+<p>For a little picture instead of an emoji, leave the emoji out of that line and add one more, with the picture's web address. The extra padding makes room for the picture:</p>
+
+<pre><code>#workskin .dc .dc-tag.pfp-shane { background-image: url(https://images.squidge.org/images/2026/11/15/GayCrosedHockeySticks.png); padding-left: 1.125rem; }</code></pre>
+
+</details>
+
+<h4>Voice Messages</h4>
+
+<p>A voice message is a message with <code>voice</code> on it, holding a <code>play</code> button, an empty <code>wave</code> span and the <code>length</code>. It's the same markup as the other chat apps. The skin draws it as Discord's wide pill, and adds the 1X button and the speaker:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:13 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in voice half">
+        <span class="play ic ic-play">&#9654;</span>
+        <span class="wave"></span>
+        <span class="length">0:15</span>
+      </p>
+      <p class="msg in"><span class="hide"><em>irozanov:</em> </span>is me singing to Rose's playlist. you are welcome</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who pfp-ilya"&gt;
+    &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+    &lt;span class="time"&gt;Today at 9:13 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in voice half"&gt;
+    &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+    &lt;span class="wave"&gt;&lt;/span&gt;
+    &lt;span class="length"&gt;0:15&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;irozanov:&lt;/em&gt; &lt;/span&gt;is me singing to Rose's playlist. you are welcome&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: length, and how much has been listened to</summary>
+
+<p>Add a word to the voice message for how long the sound bars are: <code>short</code> or <code>long</code>, or no word for a medium one. Add another for how much of it has been listened to: no word if nobody has played it yet, <code>half</code> for part of the way, or <code>played</code> for all of it. The played part of the bars is bright and the rest is dim:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 9:20 AM</span><span class="hide">):</span></p>
+      <p class="msg in voice short">
+        <span class="play ic ic-play">&#9654;</span>
+        <span class="wave"></span>
+        <span class="length">0:02</span>
+      </p>
+      <p class="msg in voice half">
+        <span class="hide"><em>haydenpike:</em> </span>
+        <span class="play ic ic-play">&#9654;</span>
+        <span class="wave"></span>
+        <span class="length">0:15</span>
+      </p>
+      <p class="msg in voice long played">
+        <span class="hide"><em>haydenpike:</em> </span>
+        <span class="play ic ic-play">&#9654;</span>
+        <span class="wave"></span>
+        <span class="length">0:41</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:20 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in voice short"&gt;
+    &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+    &lt;span class="wave"&gt;&lt;/span&gt;
+    &lt;span class="length"&gt;0:02&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in voice half"&gt;
+    &lt;span class="hide"&gt;&lt;em&gt;haydenpike:&lt;/em&gt; &lt;/span&gt;
+    &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+    &lt;span class="wave"&gt;&lt;/span&gt;
+    &lt;span class="length"&gt;0:15&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in voice long played"&gt;
+    &lt;span class="hide"&gt;&lt;em&gt;haydenpike:&lt;/em&gt; &lt;/span&gt;
+    &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+    &lt;span class="wave"&gt;&lt;/span&gt;
+    &lt;span class="length"&gt;0:41&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>How it works: the sound bars</summary>
+
+<p>The <code>wave</code> span is left empty and the skin fills it with a picture of the bars, twice: a dim copy underneath and a bright copy on top. <code>half</code> and <code>played</code> just change how much of the bright copy shows.</p>
+
+</details>
+
+<h4>Forwarded Messages</h4>
+
+<p>A forwarded message is a message of its own, with <code>dc-fwd</code> on it, and a grey bar down its side like a quote. Its first line, <code>fwd</code>, says Forwarded. After that, put anything a normal message can have: text, quotes, pictures, voice messages, links and link cards. A <code>bottom</code> line for the server it came from is optional, and it's just text, so it can hold a time or a date. Start it with an emoji for the server's picture:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 9:14 AM</span><span class="hide">):</span></p>
+      <div class="msg in dc-fwd">
+        <p class="fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
+        <p>Reminder for Saturday:</p>
+        <div class="dc-quote">
+          <p>Parking is on the lawn.</p>
+          <p>NOT in my flower beds.</p>
+        </div>
+        <p>See you all soon! 🦃</p>
+        <p class="bottom">🏒 Metros Families • 06:33</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:14 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="msg in dc-fwd"&gt;
+    &lt;p class="fwd"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forwarded&lt;/p&gt;
+    &lt;p&gt;Reminder for Saturday:&lt;/p&gt;
+    &lt;div class="dc-quote"&gt;
+      &lt;p&gt;Parking is on the lawn.&lt;/p&gt;
+      &lt;p&gt;NOT in my flower beds.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;See you all soon! 🦃&lt;/p&gt;
+    &lt;p class="bottom"&gt;🏒 Metros Families • 06:33&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: forwarding a voice message</summary>
+
+<p>Put the voice message inside, with <code>voice</code> on a plain paragraph. Reactions go after the forward, outside the grey bar:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 9:14 AM</span><span class="hide">):</span></p>
+      <div class="msg in dc-fwd">
+        <p class="fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
+        <p class="voice short played">
+          <span class="play ic ic-play">&#9654;</span>
+          <span class="wave"></span>
+          <span class="length">0:15</span>
+        </p>
+      </div>
+      <p class="reacts"><span class="hide">[Reactions: </span><span class="dc-reaction me">😂 <span class="count">3</span></span><span class="hide">]</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:14 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="msg in dc-fwd"&gt;
+    &lt;p class="fwd"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forwarded&lt;/p&gt;
+    &lt;p class="voice short played"&gt;
+      &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+      &lt;span class="wave"&gt;&lt;/span&gt;
+      &lt;span class="length"&gt;0:15&lt;/span&gt;
+    &lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;&lt;span class="dc-reaction me"&gt;😂 &lt;span class="count"&gt;3&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: several forwards in a row</summary>
+
+<p>Each forward is its own message with its own bar, so put them one after the other under the name line. As with any message after the first, start each later one with the hidden name, in a <code>hide</code> paragraph just inside it:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 9:14 AM</span><span class="hide">):</span></p>
+      <div class="msg in dc-fwd">
+        <p class="fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
+        <p class="voice short played">
+          <span class="play ic ic-play">&#9654;</span>
+          <span class="wave"></span>
+          <span class="length">0:15</span>
+        </p>
+      </div>
+      <div class="msg in dc-fwd">
+        <p class="hide"><em>haydenpike:</em></p>
+        <p class="fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>
+        <p>pie count so far: 3 pumpkin, 1 pecan</p>
+        <p class="bottom">🏒 Metros Families • 10/04/2026</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:14 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="msg in dc-fwd"&gt;
+    &lt;p class="fwd"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forwarded&lt;/p&gt;
+    &lt;p class="voice short played"&gt;
+      &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+      &lt;span class="wave"&gt;&lt;/span&gt;
+      &lt;span class="length"&gt;0:15&lt;/span&gt;
+    &lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="msg in dc-fwd"&gt;
+    &lt;p class="hide"&gt;&lt;em&gt;haydenpike:&lt;/em&gt;&lt;/p&gt;
+    &lt;p class="fwd"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forwarded&lt;/p&gt;
+    &lt;p&gt;pie count so far: 3 pumpkin, 1 pecan&lt;/p&gt;
+    &lt;p class="bottom"&gt;🏒 Metros Families • 10/04/2026&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>Calls</h4>
+
+<p>In a DM or group DM, a call shows as a grey box between the messages. Put a <code>call</code> box between the rows, with one line for each part: the phone icon, a bold line for what happened, and a <code>length</code> line for how long it was and when it ended. The <code>faces</code> at the end are whoever joined, one <code>face</code> each, with initials and a colour or a profile picture inside:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="call">
+      <p class="ic ic-phone">&#128222;</p>
+      <p><b>Call Ended</b></p>
+      <p class="length">12 minutes – 05/10/2026 14:34</p>
+      <p class="faces"><span class="face colour4">HP</span><span class="face"><span class="pfp pfp-ilya"></span></span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="call"&gt;
+  &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Call Ended&lt;/b&gt;&lt;/p&gt;
+  &lt;p class="length"&gt;12 minutes – 05/10/2026 14:34&lt;/p&gt;
+  &lt;p class="faces"&gt;&lt;span class="face colour4"&gt;HP&lt;/span&gt;&lt;span class="face"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: a missed call</summary>
+
+<p>Add <code>missed</code> to the box and the bold line turns red. Just give the time, and leave out the faces, because nobody joined:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="call missed">
+      <p class="ic ic-phone">&#128222;</p>
+      <p><b>Missed call from irozanov</b></p>
+      <p class="length">05/10/2026 14:10</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="call missed"&gt;
+  &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Missed call from irozanov&lt;/b&gt;&lt;/p&gt;
+  &lt;p class="length"&gt;05/10/2026 14:10&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>Calls Going On Now</h4>
+
+<p>Add <code>ongoing</code> to the <code>call</code> box while a call is still going, and the phone turns green. Put the running time in <code>length</code>, and whoever's in the call in the <code>faces</code>, like Ilya and Rose in Ilya's Car of Doom at the top of the chapter:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="call ongoing">
+      <p class="ic ic-phone">&#128222;</p>
+      <p><b>Ongoing Call</b></p>
+      <p class="length">00:07:48</p>
+      <p class="faces"><span class="face"><span class="pfp pfp-ilya"></span></span><span class="face"><span class="pfp pfp-rose"></span></span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="call ongoing"&gt;
+  &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Ongoing Call&lt;/b&gt;&lt;/p&gt;
+  &lt;p class="length"&gt;00:07:48&lt;/p&gt;
+  &lt;p class="faces"&gt;&lt;span class="face"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="face"&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The card goes where the call started, and the chat carries on underneath it, because people keep typing while they're on a call. Hayden isn't in this one, so he messages instead.</p>
+
+<p>When your point-of-view character is in the call, two more things change. In the header, swap the call button for a red <code>ic-hangup</code> one:</p>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="back">
+      <span class="ic ic-back">&#8592;</span>
+      <span class="badge"><span class="hide"> (</span>4<span class="hide">)</span></span>
+    </span>
+    <span class="avatars">
+      <span class="avatar"><span class="pfp pfp-rose"></span></span>
+      <span class="avatar colour4">HP</span>
+    </span>
+    <span class="chat-name">Ilya's Car of Doom</span><span class="hide"> - </span>
+    <span class="status">1 Online</span>
+    <span class="btns"><span class="ic ic-hangup">&#128222;</span><span class="ic ic-search">&#128269;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="back"&gt;
+    &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
+    &lt;span class="badge"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;4&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class="avatars"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="avatar colour4"&gt;HP&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class="chat-name"&gt;Ilya's Car of Doom&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+  &lt;span class="status"&gt;1 Online&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-hangup"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>And after the <code>footer</code>, at the very end of the chat, add two more parts. First a <code>dc-profile-bar</code> box for your point-of-view character, with their picture in an <code>avatar</code>, their name line, and a <code>status</code> line with the voice icon, a dot and their own status. The <code>avatar</code> takes the same status dot words as the header: <code>online</code>, <code>idle</code> or <code>dnd</code>. Then the <code>call-bar</code>, which shows the call: a picture of who or what you're calling, the voice icon and the call's name, then the buttons. Here that's the group, so it's Hayden's picture and Ilya's Car of Doom. In a DM it's the other person, and in a server it's the voice channel's name:</p>
+
+<div class="mob dc">
+  <p class="footer">
+    <span class="plus">+</span><span class="hide"> </span>
+    <span class="msgbar">Message Ilya's Car of Doom</span>
+    <span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span><span class="ic ic-voice">&#127908;</span></span>
+  </p>
+  <div class="dc-profile-bar">
+    <p class="avatar online"><span class="pfp pfp-ilya"></span></p>
+    <p class="who pfp-ilya">
+      <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+      <span class="dc-tag pfp-ilya"></span>
+    </p>
+    <p class="status"><span class="ic ic-voice-channel">&#128264;</span> • 🚗 driving everyone to thanksgiving</p>
+  </div>
+  <p class="call-bar">
+    <span class="avatar colour4">HP</span><span class="hide"> </span>
+    <span class="ic ic-voice-channel">&#128264;</span> Ilya's Car of Doom
+    <span class="btns"><span class="ic ic-mic">&#127908;</span><span class="ic ic-speaker">&#128266;</span><span class="ic ic-hangup red">&#128222;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  &lt;span class="msgbar"&gt;Message Ilya's Car of Doom&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-gift"&gt;&amp;#127873;&lt;/span&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="ic ic-voice"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;div class="dc-profile-bar"&gt;
+  &lt;p class="avatar online"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="who pfp-ilya"&gt;
+    &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="status"&gt;&lt;span class="ic ic-voice-channel"&gt;&amp;#128264;&lt;/span&gt; • 🚗 driving everyone to thanksgiving&lt;/p&gt;
+&lt;/div&gt;
+&lt;p class="call-bar"&gt;
+  &lt;span class="avatar colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  &lt;span class="ic ic-voice-channel"&gt;&amp;#128264;&lt;/span&gt; Ilya's Car of Doom
+  &lt;span class="btns"&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;span class="ic ic-speaker"&gt;&amp;#128266;&lt;/span&gt;&lt;span class="ic ic-hangup red"&gt;&amp;#128222;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: a muted mic</summary>
+
+<p>Add <code>muted</code> to the mic button and it turns red and crossed out:</p>
+
+<div class="mob dc">
+  <p class="call-bar">
+    <span class="avatar colour4">HP</span><span class="hide"> </span>
+    <span class="ic ic-voice-channel">&#128264;</span> Ilya's Car of Doom
+    <span class="btns"><span class="ic ic-mic muted">&#127908;</span><span class="ic ic-speaker">&#128266;</span><span class="ic ic-hangup red">&#128222;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="call-bar"&gt;
+  &lt;span class="avatar colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  &lt;span class="ic ic-voice-channel"&gt;&amp;#128264;&lt;/span&gt; Ilya's Car of Doom
+  &lt;span class="btns"&gt;&lt;span class="ic ic-mic muted"&gt;&amp;#127908;&lt;/span&gt;&lt;span class="ic ic-speaker"&gt;&amp;#128266;&lt;/span&gt;&lt;span class="ic ic-hangup red"&gt;&amp;#128222;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: a call you're not in</summary>
+
+<p>If your point-of-view character isn't in the call, leave out the hang-up button, the <code>dc-profile-bar</code> and the <code>call-bar</code>. Put "Tap to join" after the running time instead:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="call ongoing">
+      <p class="ic ic-phone">&#128222;</p>
+      <p><b>Ongoing Call</b></p>
+      <p class="length">00:00:06 – Tap to join</p>
+      <p class="faces"><span class="face"><span class="pfp pfp-ilya"></span></span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="call ongoing"&gt;
+  &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Ongoing Call&lt;/b&gt;&lt;/p&gt;
+  &lt;p class="length"&gt;00:00:06 – Tap to join&lt;/p&gt;
+  &lt;p class="faces"&gt;&lt;span class="face"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The call button in the header turns green too, if you add <code>ongoing</code> to it:</p>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="avatar idle"><span class="pfp pfp-ilya"></span></span><span class="hide">@ </span>
+    <span class="chat-name pfp-ilya">irozanov</span>
+    <span class="btns"><span class="ic ic-phone ongoing">&#128222;</span><span class="ic ic-video">&#127909;</span><span class="ic ic-search">&#128269;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="avatar idle"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
+  &lt;span class="chat-name pfp-ilya"&gt;irozanov&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-phone ongoing"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: video calls</summary>
+
+<p>For a video call, add a <code>call-video</code> with a picture in it, straight after the header, which sits over the top right of the chat. Here's Hayden on a video call with Ilya:</p>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="avatar idle"><span class="pfp pfp-ilya"></span></span><span class="hide">@ </span>
+    <span class="chat-name pfp-ilya">irozanov</span>
+    <span class="btns"><span class="ic ic-hangup">&#128222;</span><span class="ic ic-search">&#128269;</span></span>
+  </p>
+  <p class="call-video"><img src="https://images.squidge.org/images/2026/11/16/IlyaHelmet.png" alt="Video: Ilya, still in his helmet"></p>
+  <div class="mob-body">
+    <div class="call ongoing">
+      <p class="ic ic-phone">&#128222;</p>
+      <p><b>Ongoing Call</b></p>
+      <p class="length">00:02:41</p>
+      <p class="faces"><span class="face"><span class="pfp pfp-ilya"></span></span><span class="face colour4">HP</span></p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 2:24 PM</span><span class="hide">):</span></p>
+      <p class="msg in">you're frozen</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Today at 2:24 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">no. I am being very still. Shane is in next room</p>
+    </div>
+  </div>
+  <p class="footer">
+    <span class="plus">+</span><span class="hide"> </span>
+    <span class="msgbar">Message @irozanov</span>
+  </p>
+  <div class="dc-profile-bar">
+    <p class="avatar online colour4">HP</p>
+    <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span></p>
+    <p class="status"><span class="ic ic-voice-channel">&#128264;</span> • 🥤 smoothie season</p>
+  </div>
+  <p class="call-bar">
+    <span class="avatar"><span class="pfp pfp-ilya"></span></span><span class="hide"> </span>
+    <span class="ic ic-voice-channel">&#128264;</span> irozanov
+    <span class="btns"><span class="ic ic-mic">&#127908;</span><span class="ic ic-speaker">&#128266;</span><span class="ic ic-hangup red">&#128222;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;div class="mob dc"&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="avatar idle"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;@ &lt;/span&gt;
+    &lt;span class="chat-name pfp-ilya"&gt;irozanov&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-hangup"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="call-video"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/IlyaHelmet.png" alt="Video: Ilya, still in his helmet"&gt;&lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="call ongoing"&gt;
+      &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;Ongoing Call&lt;/b&gt;&lt;/p&gt;
+      &lt;p class="length"&gt;00:02:41&lt;/p&gt;
+      &lt;p class="faces"&gt;&lt;span class="face"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="face colour4"&gt;HP&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 2:24 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;you're frozen&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-ilya"&gt;
+        &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;irozanov&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-ilya"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 2:24 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;no. I am being very still. Shane is in next room&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="footer"&gt;
+    &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="msgbar"&gt;Message @irozanov&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="dc-profile-bar"&gt;
+    &lt;p class="avatar online colour4"&gt;HP&lt;/p&gt;
+    &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="status"&gt;&lt;span class="ic ic-voice-channel"&gt;&amp;#128264;&lt;/span&gt; • 🥤 smoothie season&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="call-bar"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="ic ic-voice-channel"&gt;&amp;#128264;&lt;/span&gt; irozanov
+    &lt;span class="btns"&gt;&lt;span class="ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;span class="ic ic-speaker"&gt;&amp;#128266;&lt;/span&gt;&lt;span class="ic ic-hangup red"&gt;&amp;#128222;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The <code>call-video</code> picture is a still of their video, so give it alt text starting with "Video:". For a video that plays, swap the <code>img</code> for the video's iframe or a <code>video</code> tag, like videos anywhere else in the skin (see <a href="core.html#heading">Videos</a>). It works on any Discord screen, a channel as well as a DM.</p>
+
+</details>
+
+<details>
+<summary>Options: calls with no video</summary>
+
+<p>When someone's camera is off, Discord shows their round picture on a grey tile instead. Add <code>no-video</code> to the <code>call-video</code>, and put their picture in it as an <code>avatar</code> span in place of the <code>img</code>. Add <code>speaking</code> to the picture for the green ring round whoever's talking:</p>
+
+<div class="mob dc">
+  <p class="mob-header">
+    <span class="avatar idle"><span class="pfp pfp-ilya"></span></span><span class="hide">@ </span>
+    <span class="chat-name pfp-ilya">irozanov</span>
+    <span class="btns"><span class="ic ic-hangup">&#128222;</span><span class="ic ic-search">&#128269;</span></span>
+  </p>
+  <p class="call-video no-video"><span class="avatar speaking"><span class="pfp pfp-ilya"></span></span><span class="hide"> [Voice call: irozanov talking]</span></p>
+  <div class="mob-body">
+    <div class="call ongoing">
+      <p class="ic ic-phone">&#128222;</p>
+      <p><b>Ongoing Call</b></p>
+      <p class="length">00:00:12</p>
+      <p class="faces"><span class="face"><span class="pfp pfp-ilya"></span></span><span class="face colour4">HP</span></p>
+    </div>
+
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 11:02 PM</span><span class="hide">):</span></p>
+      <p class="msg in">why are you whispering</p>
+    </div>
+
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="handle pfp-ilya"><span class="hide">irozanov</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Today at 11:02 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">Shane is asleep. camera is off so he does not see me on phone</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="call-video no-video"&gt;&lt;span class="avatar speaking"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; [Voice call: irozanov talking]&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<p>Leave out <code>speaking</code> when nobody's talking. For someone without a profile, put their initials in the <code>avatar</code> with a colour, like this:</p>
+
+<pre><code>&lt;p class="call-video no-video"&gt;&lt;span class="avatar colour4"&gt;HP&lt;/span&gt;&lt;span class="hide"&gt; [Voice call: haydenpike]&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<p>The <code>hide</code> span says it's a voice call and who's talking, for readers with the workskin switched off.</p>
+
+</details>
+
+<h3>Images, Videos and Links</h3>
+
+<h4>Images and Emoji</h4>
+
+<p>To send a picture, put a <code>photos one</code> line in a message, with one <code>photo</code> inside it holding the image tag, the same as in every chat app. The web address of the image goes in <code>src</code>. Always fill in the <code>alt</code> text, so anyone using a screen reader knows what's in the picture:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <p class="who pfp-luca">
+        <span class="name pfp-luca"><span class="hide">lucaaa</span></span>
+        <span class="dc-tag pfp-luca"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:02 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">packing is going well</p>
+      <div class="msg in gallery">
+        <p class="hide"><em>lucaaa:</em></p>
+        <p class="photos one">
+          <span class="photo"><img src="https://images.squidge.org/images/2026/11/16/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"></span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who pfp-luca"&gt;
+    &lt;span class="name pfp-luca"&gt;&lt;span class="hide"&gt;lucaaa&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="dc-tag pfp-luca"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+    &lt;span class="time"&gt;Today at 9:02 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in"&gt;packing is going well&lt;/p&gt;
+  &lt;div class="msg in gallery"&gt;
+    &lt;p class="hide"&gt;&lt;em&gt;lucaaa:&lt;/em&gt;&lt;/p&gt;
+    &lt;p class="photos one"&gt;
+      &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"&gt;&lt;/span&gt;
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<details id="server-emoji">
+<summary>Options: server emoji</summary>
+
+<p>Server emoji are pictures, hosted somewhere else like any other picture. Give the picture tag <code>dc-emoji</code> for a big one sent on its own, like Ilya's reply to Shane:</p>
+
+<pre><code>&lt;p class="msg in"&gt;&lt;img class="dc-emoji" src="https://64.media.tumblr.com/13f51e9c1fd706e396027ff4d5704e65/403db1b61c0166bb-bd/s400x600/c1e1148754a80afe0f8241ff886aacbd213051b3.png" alt="pleading"&gt;&lt;/p&gt;</code></pre>
+
+<p>For a small one in a line of text, or in place of the emoji in a reaction, use <code>dc-inline-emoji</code> on the picture tag instead:</p>
+
+<pre><code>&lt;p class="msg in"&gt;we leave at 9 &lt;img class="dc-inline-emoji" src="..." alt=":puck:"&gt;&lt;/p&gt;</code></pre>
+
+<p>Fill in the <code>alt</code> text, so screen readers have something to read out. Discord uses the emoji's name between colons, like <code>:puck:</code>.</p>
+
+</details>
+
+<h4>Big Emoji</h4>
+
+<p>A message that's only an emoji shows it big, the way Discord does. Hayden's is a server emoji, a moving picture, so it's a picture tag with <code>dc-emoji</code> (see <a href="#server-emoji">server emoji</a>):</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 2:19 PM</span><span class="hide">):</span></p>
+      <p class="msg in"><img class="dc-emoji" src="https://images.squidge.org/images/2026/12/01/RainbowCheer.gif" alt="Rainbow Cheer"></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 2:19 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in"&gt;&lt;img class="dc-emoji" src="https://images.squidge.org/images/2026/12/01/RainbowCheer.gif" alt="Rainbow Cheer"&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p><strong>NB:</strong> Discord draws its own emoji. For emoji that look exactly like Discord's, upload Discord's emoji pictures and use them as server emoji, like Hayden's. Or just type ordinary emoji, but they'll show in the reader's phone or computer style, not Discord's.</p>
+
+<details>
+<summary>Options: a big ordinary emoji</summary>
+
+<p>For an ordinary emoji sent on its own, type it in the message and add <code>jumbo</code>, like Rose's turkey in the server channel:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <p class="who pfp-rose">
+        <span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span>
+        <span class="dc-tag pfp-rose"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:14 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in jumbo">🦃</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who pfp-rose"&gt;
+    &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="dc-tag pfp-rose"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+    &lt;span class="time"&gt;Today at 9:14 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in jumbo"&gt;🦃&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4 id="videos">Videos</h4>
+
+<p>A video can be done two ways: a still with a play button, which is quick, or the real video, which takes a bit more effort. For the still, put a picture from the video in a <code>photo</code>, the same as a picture, and add <code>video</code> to the <code>photos</code> line, which puts the play button in the middle. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <p class="who pfp-luca">
+        <span class="name pfp-luca"><span class="hide">lucaaa</span></span>
+        <span class="dc-tag pfp-luca"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:03 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">she's practising her wave for the car window</p>
+      <div class="msg in gallery">
+        <p class="hide"><em>lucaaa:</em></p>
+        <p class="photos one video">
+          <span class="photo">
+            <img class="landscape" src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Video: a black and white cat holding out a paw daintily, on a beige and green cat tree">
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who pfp-luca"&gt;
+    &lt;span class="name pfp-luca"&gt;&lt;span class="hide"&gt;lucaaa&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="dc-tag pfp-luca"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+    &lt;span class="time"&gt;Today at 9:03 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in"&gt;she's practising her wave for the car window&lt;/p&gt;
+  &lt;div class="msg in gallery"&gt;
+    &lt;p class="hide"&gt;&lt;em&gt;lucaaa:&lt;/em&gt;&lt;/p&gt;
+    &lt;p class="photos one video"&gt;
+      &lt;span class="photo"&gt;
+        &lt;img class="landscape" src="https://images.squidge.org/images/2026/11/16/Cat3.jpg" alt="Video: a black and white cat holding out a paw daintily, on a beige and green cat tree"&gt;
+      &lt;/span&gt;
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: the real video</summary>
+
+<p>For a video that really plays, put the video's embed code (its <code>&lt;iframe&gt;</code>) in the <code>photos one video</code> line, in place of the <code>photo</code> span. Most video sites give you the code under Share, then Embed. A <code>&lt;video&gt;</code> tag works too, if the video file is hosted somewhere. The player has its own play button, so the skin doesn't add one:</p>
+
+<pre><code>&lt;div class="msg in gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;lucaaa:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Real videos work in link cards too (see <a href="#video-cards">Videos in Link Cards</a>).</p>
+
+</details>
+
+<h4>Spoiler Image</h4>
+
+<p>You can hide an image the same way. Add <code>dc-spoiler</code> to the <code>photo</code>, and the word SPOILER is added on top for you:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <p class="who pfp-luca">
+        <span class="name pfp-luca"><span class="hide">lucaaa</span></span>
+        <span class="dc-tag pfp-luca"></span><span class="hide"> (</span>
+        <span class="time">Yesterday at 9:42 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">the cats are coming. this is how they feel about car rides</p>
+      <div class="msg in gallery">
+        <p class="hide"><em>lucaaa:</em></p>
+        <p class="photos one">
+          <span class="photo dc-spoiler"><img src="https://images.squidge.org/images/2026/11/16/Cat2.jpg" alt="Black and white cat screaming at the camera, on a red patterned rug"></span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who pfp-luca"&gt;
+    &lt;span class="name pfp-luca"&gt;&lt;span class="hide"&gt;lucaaa&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="dc-tag pfp-luca"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+    &lt;span class="time"&gt;Yesterday at 9:42 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in"&gt;the cats are coming. this is how they feel about car rides&lt;/p&gt;
+  &lt;div class="msg in gallery"&gt;
+    &lt;p class="hide"&gt;&lt;em&gt;lucaaa:&lt;/em&gt;&lt;/p&gt;
+    &lt;p class="photos one"&gt;
+      &lt;span class="photo dc-spoiler"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Cat2.jpg" alt="Black and white cat screaming at the camera, on a red patterned rug"&gt;&lt;/span&gt;
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<h4>Link Cards</h4>
+
+<p>For the preview box Discord makes when someone posts a link, add a <code>link-card</code> after the line with the link in it. The small lines are <code>link-desc</code> and the title is <code>link-title</code>:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <p class="who pfp-rose">
+        <span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span>
+        <span class="dc-tag pfp-rose"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:10 AM</span><span class="hide">):</span>
+      </p>
+      <div class="msg in">
+        <p>made us a playlist for the drive <span class="fake-link">https://youtube.com/playlist?list=cottage</span></p>
+        <div class="link-card youtube">
+          <p class="link-desc">YouTube</p>
+          <p class="link-desc"><b>Rose Landry</b></p>
+          <p class="link-title">Songs to Survive Ilya's Driving</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who pfp-rose"&gt;
+    &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="dc-tag pfp-rose"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+    &lt;span class="time"&gt;Today at 9:10 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="msg in"&gt;
+    &lt;p&gt;made us a playlist for the drive &lt;span class="fake-link"&gt;https://youtube.com/playlist?list=cottage&lt;/span&gt;&lt;/p&gt;
+    &lt;div class="link-card youtube"&gt;
+      &lt;p class="link-desc"&gt;YouTube&lt;/p&gt;
+      &lt;p class="link-desc"&gt;&lt;b&gt;Rose Landry&lt;/b&gt;&lt;/p&gt;
+      &lt;p class="link-title"&gt;Songs to Survive Ilya's Driving&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: real links, fake links and a preview picture</summary>
+
+<p>Use a real link with the <code>&lt;a&gt;</code> tag, or write it as ordinary text with the class <code>fake-link</code> to make it look like one. To add a preview picture, put it in a <code>link-img</code> paragraph at the end of the card.</p>
+
+<p>The coloured line down the left of the card is set by the website: <code>youtube</code>, <code>tumblr</code>, <code>ao3</code> or <code>twitter</code>, as in <code>&lt;div class="link-card tumblr"&gt;</code>. Leave it off for a plain grey line. For any other colour, copy one of those lines in the CSS and change the name and colour.</p>
+
+</details>
+
+<h4 id="video-cards">Videos in Link Cards</h4>
+
+<p>A link to TikTok, YouTube or another video site gets a bigger card with the video in it. The account goes in <code>link-title</code>, the caption in a plain <code>&lt;p&gt;</code>, and a still from the video in a <code>link-img</code> line with <code>video</code> on it, which adds the play button. The <code>bottom</code> line at the end is optional, for the site, the date and the Link:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 9:11 AM</span><span class="hide">):</span></p>
+      <div class="msg in">
+        <p>this is going to be us on saturday <span class="fake-link">https://tiktok.com/@hockeyroadtrips</span></p>
+        <div class="link-card">
+          <p class="link-title">Hockey Road Trips (<span class="fake-link">@hockeyroadtrips</span>)</p>
+          <p>rookies vs the team minivan 🚐 #nhl #roadtrip #thanksgiving</p>
+          <p class="link-img video"><img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: a blurred photo of a hockey game"></p>
+          <p class="bottom">🎵 TikTok • a month ago • <span class="fake-link">Link</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:11 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="msg in"&gt;
+    &lt;p&gt;this is going to be us on saturday &lt;span class="fake-link"&gt;https://tiktok.com/@hockeyroadtrips&lt;/span&gt;&lt;/p&gt;
+    &lt;div class="link-card"&gt;
+      &lt;p class="link-title"&gt;Hockey Road Trips (&lt;span class="fake-link"&gt;@hockeyroadtrips&lt;/span&gt;)&lt;/p&gt;
+      &lt;p&gt;rookies vs the team minivan 🚐 #nhl #roadtrip #thanksgiving&lt;/p&gt;
+      &lt;p class="link-img video"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: a blurred photo of a hockey game"&gt;&lt;/p&gt;
+      &lt;p class="bottom"&gt;🎵 TikTok • a month ago • &lt;span class="fake-link"&gt;Link&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: a small picture at the top right</summary>
+
+<p>Some cards have a small picture at the top right. Put it in a <code>link-thumb</code> line, first in the card, so the lines after it sit beside it:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 9:11 AM</span><span class="hide">):</span></p>
+      <div class="msg in">
+        <p>this is going to be us on saturday <span class="fake-link">https://tiktok.com/@hockeyroadtrips</span></p>
+        <div class="link-card">
+          <p class="link-thumb"><img src="https://images.squidge.org/images/2026/11/16/Puck.png" alt=""></p>
+          <p class="link-title">Hockey Road Trips (<span class="fake-link">@hockeyroadtrips</span>)</p>
+          <p>rookies vs the team minivan 🚐 #nhl #roadtrip #thanksgiving</p>
+          <p class="link-img video"><img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: a blurred photo of a hockey game"></p>
+          <p class="bottom">🎵 TikTok • a month ago • <span class="fake-link">Link</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:11 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="msg in"&gt;
+    &lt;p&gt;this is going to be us on saturday &lt;span class="fake-link"&gt;https://tiktok.com/@hockeyroadtrips&lt;/span&gt;&lt;/p&gt;
+    &lt;div class="link-card"&gt;
+      &lt;p class="link-thumb"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Puck.png" alt=""&gt;&lt;/p&gt;
+      &lt;p class="link-title"&gt;Hockey Road Trips (&lt;span class="fake-link"&gt;@hockeyroadtrips&lt;/span&gt;)&lt;/p&gt;
+      &lt;p&gt;rookies vs the team minivan 🚐 #nhl #roadtrip #thanksgiving&lt;/p&gt;
+      &lt;p class="link-img video"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/HockeyBlur.png" alt="Video: a blurred photo of a hockey game"&gt;&lt;/p&gt;
+      &lt;p class="bottom"&gt;🎵 TikTok • a month ago • &lt;span class="fake-link"&gt;Link&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: the real video in a link card</summary>
+
+<p>The card can hold the real video in place of the still. Put the video's embed code in the <code>link-img video</code> line instead of the picture (see <a href="#videos">Videos</a>):</p>
+
+<pre><code>&lt;p class="link-img video"&gt;&lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;&lt;/p&gt;</code></pre>
+
+</details>
+
+<h3 id="characters">Characters</h3>
+
+<p>Each row starts with the round profile picture, an <code>avatar</code> span, and then the <code>who</code> line with the name, the same as a group chat in the other apps. There are three ways to fill them: a plain coloured circle, a picture you upload, or a character profile (see <a href="core.html#heading">Character Appearances and Profiles</a>). Profiles are optional, and a busy server is full of people who only post once.</p>
+
+<h4>A Coloured Circle</h4>
+
+<p>Add the same one of <code>colour1</code> to <code>colour10</code> to the <code>avatar</code> and to the <code>who</code> line. It colours the circle and the name. Type their initials inside the <code>avatar</code>, like Hayden's HP, or leave it empty for a plain coloured circle:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">10/05/2026</span><span class="hide">):</span></p>
+      <p class="msg in">ok who's driving up to the cottage on saturday</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;10/05/2026&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in"&gt;ok who's driving up to the cottage on saturday&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Give every character in your chat their own colour, and always use the same one for the same character.</p>
+
+<details>
+<summary>Options: no colour, or your own colours</summary>
+
+<ul>
+  <li>With no colour class, the name is plain and the circle is Discord blue.</li>
+  <li>The colours for <code>colour1</code> to <code>colour10</code> are set in the core CSS and shared with every app, so you can change them there.</li>
+</ul>
+
+</details>
+
+<details>
+<summary>How it works: light and dark name colours</summary>
+
+<p>These are the same ten colours as the picture circles in the other apps, with the names in their own light and dark shades so they're easy to read in either mode.</p>
+
+</details>
+
+<h4>Uploading a Profile Pic</h4>
+
+<p>For an uploaded picture, put the picture tag in a <code>pfp</code> span inside the <code>avatar</code>, with alt text. Add a colour class to the <code>who</code> line for the name colour:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp"><img src="https://images.squidge.org/images/2026/11/16/Goal.png" alt="Profile picture of jackiepike, a hockey goal"></span>
+      </p>
+      <p class="who colour8">jackiepike<span class="hide"> (</span><span class="time">Today at 9:16 AM</span><span class="hide">):</span></p>
+      <p class="msg in">I made three pies. who has room in their car</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Goal.png" alt="Profile picture of jackiepike, a hockey goal"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who colour8"&gt;jackiepike&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:16 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in"&gt;I made three pies. who has room in their car&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<ul>
+  <li>The username is typed, so it shows whether the workskin is on or off, with no hidden copy needed.</li>
+  <li>A wide picture needs <code>class=&quot;landscape&quot;</code> on the picture tag, or it won't fill its circle.</li>
+</ul>
+
+<details>
+<summary>Options: a picture in a reply</summary>
+
+<p>Replies show a little picture too, so copy the same <code>avatar</code> into the start of the <code>reply</code> line:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp"><img src="https://images.squidge.org/images/2026/11/16/Goal.png" alt="Profile picture of jackiepike, a hockey goal"></span>
+      </p>
+      <p class="who colour8">jackiepike<span class="hide"> (</span><span class="time">Today at 9:16 AM</span><span class="hide">):</span></p>
+      <p class="msg in">I made three pies. who has room in their car</p>
+    </div>
+    <div class="row">
+      <p class="reply"><span class="avatar"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/16/Goal.png" alt="Profile picture of jackiepike, a hockey goal"></span></span><span class="hide">Replying to </span><b class="who colour8">jackiepike</b><span class="hide">:</span></p>
+      <p class="quote">I made three pies. who has room in their car</p>
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">Today at 9:18 AM</span><span class="hide">):</span></p>
+      <p class="msg in">the pies get their own seat</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Goal.png" alt="Profile picture of jackiepike, a hockey goal"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who colour8"&gt;jackiepike&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:16 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in"&gt;I made three pies. who has room in their car&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="row"&gt;
+  &lt;p class="reply"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/16/Goal.png" alt="Profile picture of jackiepike, a hockey goal"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;Replying to &lt;/span&gt;&lt;b class="who colour8"&gt;jackiepike&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="quote"&gt;I made three pies. who has room in their car&lt;/p&gt;
+  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 9:18 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="msg in"&gt;the pies get their own seat&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>Using a Profile</h4>
+
+<p>To use a character's profile, put their profile in the <code>avatar</code>, the same as the other modules, and add their profile name to the <code>who</code> line for their name colour. That gives them the picture and the name colour from their profile, so you can leave out the colour class:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-shane"></span>
+      </p>
+      <p class="who pfp-shane">
+        <span class="handle pfp-shane"><span class="hide">shanehollander</span></span>
+        <span class="dc-tag pfp-shane"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:15 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">I'm driving myself. nobody is getting in a car with <span class="dc-mention me">@irozanov</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="who pfp-shane"&gt;
+    &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollander&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="dc-tag pfp-shane"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+    &lt;span class="time"&gt;Today at 9:15 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="msg in"&gt;I'm driving myself. nobody is getting in a car with &lt;span class="dc-mention me"&gt;@irozanov&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>How it works: where the name comes from</summary>
+
+<p>The name can come from their profile as well - here it's Shane's Discord username, with the <code>hide</code> span so readers with the workskin off still know who's talking. Or just type their name in.</p>
+
+</details>
+
+<p>The little box after Shane's name is his server tag, which comes from his profile too. See <a href="#server-tags">Server Tags</a>.</p>
+
+<h3>A Part on Its Own</h3>
+
+<p>You don't need a whole channel. Any part works by itself inside its container. Here's one row in a <code>mob-body</code>, with no header and no message box:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar colour4">HP</p>
+      <p class="who colour4">haydenpike <span class="dc-tag">❤️ PUCK</span><span class="hide"> (</span><span class="time">10/05/2026</span><span class="hide">):</span></p>
+      <p class="msg in">ok who's driving up to the cottage on saturday</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob dc"&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+      &lt;p class="who colour4"&gt;haydenpike &lt;span class="dc-tag"&gt;❤️ PUCK&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;10/05/2026&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="msg in"&gt;ok who's driving up to the cottage on saturday&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>There's more on this in <a href="core.html#heading">A Part on Its Own</a>, in the Core chapter.</p>
