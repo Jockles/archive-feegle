@@ -120,7 +120,11 @@
       <li>Inside <code>mob-body</code>, each message is a <code>msg</code> line: <code>in</code> for one they sent (grey, on the left) and <code>out</code> for one you sent (blue, on the right).</li>
       <li>The <code>hide</code> span at the start of each message is the speaker's name. It only shows for readers with the workskin off, so they can still tell who's talking.</li>
     </ul>
-    <p>It needs the iMessage module in your skin. For everything else it can do, see the <a href="imessage.html">iMessage</a> chapter.</p>
+    <p>For everything else it can do, see the <a href="imessage.html">iMessage</a> chapter. The CSS it needs, in this order:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>iMessage: <a href="css/imessage.css">imessage.css</a></li>
+    </ul>
   </details>
 
   <details class="sh-app" id="app-wa" data-app="wa">
@@ -177,7 +181,11 @@
       <li>The header has their picture (<code>avatar</code>, here their initial in a coloured circle), their name in <code>chat-name</code>, and a line under it.</li>
       <li>Each message is a <code>msg</code> div with the words in the first <code>&lt;p&gt;</code> and the <code>time</code> in the second. <code>in</code> is theirs and <code>out</code> is yours.</li>
     </ul>
-    <p>It needs the WhatsApp module in your skin. For everything else it can do, see the <a href="whatsapp.html">WhatsApp</a> chapter.</p>
+    <p>For everything else it can do, see the <a href="whatsapp.html">WhatsApp</a> chapter. The CSS it needs, in this order:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>WhatsApp: <a href="css/whatsapp.css">whatsapp.css</a></li>
+    </ul>
   </details>
 
   <details class="sh-app" id="app-gr" data-app="gr">
@@ -230,7 +238,11 @@
       <li>The header has their picture, their name in <code>chat-name</code> (<code>online</code> adds the green dot), and how far away they are.</li>
       <li>Each message is a <code>msg</code> div: <code>out</code> is yours, in yellow, and <code>in</code> is theirs.</li>
     </ul>
-    <p>It needs the Grindr module in your skin. For everything else it can do, see the <a href="grindr.html">Grindr</a> chapter.</p>
+    <p>For everything else it can do, see the <a href="grindr.html">Grindr</a> chapter. The CSS it needs, in this order:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Grindr: <a href="css/grindr.css">grindr.css</a></li>
+    </ul>
   </details>
 
   <details class="sh-app" id="app-tw" data-app="tw">
@@ -270,8 +282,17 @@
       <li>The <code>top</code> line has the picture, the name in <code>who</code>, the <code>tw-handle</code> and the <code>time</code>.</li>
       <li><code>text</code> is the tweet itself.</li>
     </ul>
-    <p>It needs the Twitter/X module in your skin. For everything else it can do, see the <a href="twitter-x.html">Twitter/X</a> chapter.</p>
-    <p class="sh-classic"><strong>Classic Twitter:</strong> For a tweet from 2012-15 or 2016-19, swap <code>tw</code> for <code>twc12</code> or <code>twc16</code>, and add the Classic Twitter module to your skin. See <a href="twitter-classic.html">Classic Twitter</a>.</p>
+    <p>For everything else it can do, see the <a href="twitter-x.html">Twitter/X</a> chapter. The CSS it needs, in this order:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Twitter/X: <a href="css/twitter-x.css">twitter-x.css</a></li>
+    </ul>
+    <p class="sh-classic"><strong>Classic Twitter:</strong> For a tweet from 2012-15 or 2016-19, swap <code>tw</code> for <code>twc12</code> or <code>twc16</code>, and add that look's CSS to your skin. You don't need the Twitter/X CSS for these. See <a href="twitter-classic.html">Classic Twitter</a>. The CSS:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Classic Twitter 2012-15: <a href="css/twitter-classic-2012.css">twitter-classic-2012.css</a></li>
+      <li>Classic Twitter 2016-19: <a href="css/twitter-classic-2016.css">twitter-classic-2016.css</a></li>
+    </ul>
   </details>
 
   <details class="sh-app" id="app-ig" data-app="ig">
@@ -310,8 +331,19 @@
       <li><code>photo</code> holds the picture. Here it's described in words in an <code>img-desc</code> span, so there's nothing to upload. The Instagram chapter shows how to use a real photo.</li>
       <li><code>caption</code> is the words under the photo, starting with the account name in <code>&lt;b&gt;</code>.</li>
     </ul>
-    <p>It needs Core 1.1 and the Instagram module in your skin. For everything else it can do, see the <a href="instagram.html">Instagram</a> chapter.</p>
-    <p class="sh-classic"><strong>Classic Instagram:</strong> For a post from 2012-16 or 2016-20, add <code>igc12</code> or <code>igc16</code> next to <code>ig</code>, and add the Classic Instagram module to your skin. See <a href="instagram-classic.html">Classic Instagram</a>.</p>
+    <p>For everything else it can do, see the <a href="instagram.html">Instagram</a> chapter. The CSS it needs, in this order:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Core 1.1: Instagram: <a href="css/core-1-1-instagram.css">core-1-1-instagram.css</a></li>
+      <li>Instagram: <a href="css/instagram.css">instagram.css</a></li>
+    </ul>
+    <p class="sh-classic"><strong>Classic Instagram:</strong> For a post from 2012-16 or 2016-20, add <code>igc12</code> or <code>igc16</code> next to <code>ig</code>, and add that look's CSS to your skin. You don't need the Instagram CSS for these. See <a href="instagram-classic.html">Classic Instagram</a>. The CSS:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Core 1.1: Instagram: <a href="css/core-1-1-instagram.css">core-1-1-instagram.css</a></li>
+      <li>Classic Instagram 2012-16: <a href="css/instagram-classic-2012.css">instagram-classic-2012.css</a></li>
+      <li>Classic Instagram 2016-20: <a href="css/instagram-classic-2016.css">instagram-classic-2016.css</a></li>
+    </ul>
   </details>
 
   <details class="sh-app" id="app-tb" data-app="tb">
@@ -360,8 +392,18 @@
       <li><code>text</code> holds the post, as ordinary paragraphs.</li>
       <li><code>tb-tags</code> is the grey row of tags. Type the # yourself.</li>
     </ul>
-    <p>It needs Core 1.2 and the Tumblr module in your skin. For everything else it can do, see the <a href="tumblr.html">Tumblr</a> chapter.</p>
-    <p class="sh-classic"><strong>Old Style Tumblr Posts:</strong> For a post from before 2018, add <code>old</code> next to <code>tb</code>, and add the Old Style Tumblr Posts module to your skin. See <a href="tumblr-old-style.html">Old Style Tumblr Posts</a>.</p>
+    <p>For everything else it can do, see the <a href="tumblr.html">Tumblr</a> chapter. The CSS it needs, in this order:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Core 1.2: Tumblr: <a href="css/core-1-2-tumblr.css">core-1-2-tumblr.css</a></li>
+      <li>Tumblr: <a href="css/tumblr.css">tumblr.css</a></li>
+    </ul>
+    <p class="sh-classic"><strong>Old Style Tumblr Posts:</strong> For a post from before 2018, add <code>old</code> next to <code>tb</code>, and add its CSS to your skin. A single post doesn't need the Tumblr CSS. See <a href="tumblr-old-style.html">Old Style Tumblr Posts</a>. The CSS:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Core 1.2: Tumblr: <a href="css/core-1-2-tumblr.css">core-1-2-tumblr.css</a></li>
+      <li>Old Style Tumblr Posts: <a href="css/tumblr-old-style-posts.css">tumblr-old-style-posts.css</a></li>
+    </ul>
   </details>
 
   <details class="sh-app" id="app-mail" data-app="mail">
@@ -400,8 +442,20 @@
       <li>Each <code>mail-field</code> is one line of the header, like From or Subject.</li>
       <li><code>mail-body</code> holds the email itself, as ordinary paragraphs.</li>
     </ul>
-    <p>It needs the Email module in your skin. For everything else it can do, see the <a href="email.html">Email</a> chapter.</p>
-    <p class="sh-classic"><strong>Gmail, Hotmail, Yahoo Mail and Outlook:</strong> For Gmail, or Hotmail, Yahoo Mail and Outlook through the years, see the Email chapter: each one is a class added next to <code>mail</code>, like <code>hm97</code>, with its own module.</p>
+    <p>For everything else it can do, see the <a href="email.html">Email</a> chapter. The CSS it needs, in this order:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Email window: <a href="css/email.css">email.css</a></li>
+    </ul>
+    <p class="sh-classic"><strong>Gmail, Hotmail, Yahoo Mail and Outlook:</strong> For Gmail, or Hotmail, Yahoo Mail and Outlook through the years, see the Email chapter: each one is a class added next to <code>mail</code>, like <code>hm97</code>, with its own CSS. Gmail needs only Core 1 and its own CSS. Hotmail, Yahoo Mail and Outlook need the Email window CSS too, before their own:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Email window: <a href="css/email.css">email.css</a></li>
+      <li>Gmail: <a href="css/gmail.css">gmail.css</a></li>
+      <li>Hotmail: <a href="css/hotmail.css">hotmail.css</a></li>
+      <li>Yahoo Mail: <a href="css/yahoo-mail.css">yahoo-mail.css</a></li>
+      <li>Outlook: <a href="css/outlook.css">outlook.css</a></li>
+    </ul>
   </details>
 
   <details class="sh-app" id="app-dc" data-app="dc">
@@ -440,7 +494,11 @@
       <li>Each message goes in a <code>row</code>: the picture (<code>avatar</code>), then the name and time in <code>who</code>, then the message in <code>msg in</code>.</li>
       <li>The <code>colourN</code> classes pick the colour of the picture and the name, from 1 to 10.</li>
     </ul>
-    <p>It needs the Discord module in your skin. For everything else it can do, see the <a href="discord.html">Discord</a> chapter.</p>
+    <p>For everything else it can do, see the <a href="discord.html">Discord</a> chapter. The CSS it needs, in this order:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Discord: <a href="css/discord.css">discord.css</a></li>
+    </ul>
   </details>
 
   <details class="sh-app" id="app-fb" data-app="fb">
@@ -481,8 +539,18 @@
       <li>The <code>top</code> line has the picture, the name in <code>who</code>, and a grey <code>detail</code> line with the time and a globe for a public post.</li>
       <li><code>text</code> holds the post, as ordinary paragraphs.</li>
     </ul>
-    <p>It needs Core 1.3 and the Facebook module in your skin. For everything else it can do, see the <a href="facebook.html">Facebook</a> chapter.</p>
-    <p class="sh-classic"><strong>Classic Facebook:</strong> For a post from 2013-16 or 2017-19, add <code>fbc13</code> or <code>fbc17</code> next to <code>fb</code>, and add the Classic Facebook module to your skin. See <a href="facebook-classic.html">Classic Facebook</a>.</p>
+    <p>For everything else it can do, see the <a href="facebook.html">Facebook</a> chapter. The CSS it needs, in this order:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Core 1.3: Facebook: <a href="css/core-1-3-facebook.css">core-1-3-facebook.css</a></li>
+      <li>Facebook: <a href="css/facebook.css">facebook.css</a></li>
+    </ul>
+    <p class="sh-classic"><strong>Classic Facebook:</strong> For a post from 2013-16 or 2017-19, add <code>fbc13</code> or <code>fbc17</code> next to <code>fb</code>, and add its CSS to your skin. You don't need the Facebook CSS for these. See <a href="facebook-classic.html">Classic Facebook</a>. The CSS:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Core 1.3: Facebook: <a href="css/core-1-3-facebook.css">core-1-3-facebook.css</a></li>
+      <li>Classic Facebook: <a href="css/facebook-classic.css">facebook-classic.css</a></li>
+    </ul>
   </details>
 
   <details class="sh-app" id="app-rd" data-app="rd">
@@ -529,7 +597,11 @@
       <li>The <code>top</code> line has the subreddit's picture, its name in <code>&lt;b&gt;</code>, and a <code>detail</code> line with who posted it and when.</li>
       <li><code>rd-title</code> is the big title, and <code>text</code> holds the post.</li>
     </ul>
-    <p>It needs the Reddit module in your skin. For everything else it can do, see the <a href="reddit.html">Reddit</a> chapter.</p>
+    <p>For everything else it can do, see the <a href="reddit.html">Reddit</a> chapter. The CSS it needs, in this order:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Reddit: <a href="css/reddit.css">reddit.css</a></li>
+    </ul>
   </details>
   </div>
 
