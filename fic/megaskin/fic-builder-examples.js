@@ -521,6 +521,15 @@ window.FB_EXAMPLES = [
     ]
   },
   {
+    label: "Old style Tumblr post: a video",
+    cast: [{name: "Shane", profile: "shane"}],
+    chat: {type: "tbold"},
+    msgs: [
+      ["Shane", "[photos]\nthe under-8s at the outdoor rink this morning. the future of the league", {oldStyle: true, noReplies: true, noShare: true, notes: "608", notesWay: "total", vidMode: "still",
+        photos: [{url: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", alt: "Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"}]}]
+    ]
+  },
+  {
     label: "Email: a plain email",
     cast: [{ name: "Yuna", profile: "yuna" }],
     chat: { type: "mail", headBtns: "_ X", title: "Charity gala - forms to sign", subject: "Re: Charity gala - forms to sign", sig: "Yuna Hollander\nHollander Hockey Management", btns: "Reply\nForward\nDelete", mails: [
