@@ -7124,6 +7124,8 @@
     var named = kids.some(function (k) { return k.kind === "el" && (k.classes.length || k.tag === "iframe" || k.tag === "video"); }); // a part has a class, or is a real video
     function on(list, x) { return list.indexOf(x) >= 0 || list.indexOf(app + ":" + x) >= 0; }
     var sig = fmtSig(n), safe = on(FMT_SAFE, sig), wsafe = on(FMT_WORDS, sig);
+    // a Tumblr name line: the bold name goes on its own line, even with nothing after it
+    if (app === "tb" && sig === "span.who" && kids.length === 1 && kids[0].kind === "el" && kids[0].tag === "b") named = true;
     if (parent && on(FMT_ONE, parent + " > " + sig)) return [pad + fmtOne(n).trim()];
     // an iMessage header with a picture: the picture on its own line, then the name and the line under it
     if (app === "imsg" && sig === "p.mob-header" && kids[0] && kids[0].kind === "el" && fmtSig(kids[0]) === "span.avatar") {
