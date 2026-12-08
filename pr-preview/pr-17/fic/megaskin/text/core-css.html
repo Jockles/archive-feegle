@@ -613,6 +613,30 @@
 
 </details>
 
+<details>
+<summary>How it works: pictures</summary>
+
+<pre><code>#workskin a.tl.pic,
+#workskin a.tl.pic:link,
+#workskin a.tl.pic:visited,
+#workskin a.tl.pic:hover,
+#workskin a.tl.pic:focus,
+#workskin a.tl.pic:active {
+  border-bottom: 0;
+  outline: 0;
+  cursor: pointer;
+}
+
+#workskin a.tl.pic img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}</code></pre>
+
+<p><code>pic</code> is for a picture that swaps for another one, like a still that turns into a GIF (see <a href="translations.html#s34-3-4">Just the Translations</a>). It takes away the dotted line and the tap box like an egg, but keeps the pointing-hand cursor so readers know to try it. <code>max-width: 100%</code> shrinks the pictures to fit a phone, and <code>vertical-align: bottom</code> stops a little gap showing under them.</p>
+
+</details>
+
 <h3>Character Profiles, Line by Line</h3>
 
 <p>A profile is a block of CSS for one character. The trick behind it is that CSS can't put text on a page by itself, but it <em>can</em> add text before or after something with <code>::before</code> and <code>::after</code>. So <code>&lt;span class=&quot;handle pfp-luca&quot;&gt;&lt;/span&gt;</code> is an empty span, and the profile fills it in. Because the words come from the CSS, they disappear when the skin is off, which is why every example has a <code>hide</code> copy typed inside.</p>
