@@ -465,7 +465,7 @@
       </div>
     </div>
     <div class="msg out tail">
-      <p class="quote colour5"><span class="hide">[Replying to </span><b>Hayden</b><span class="hide">:</span><br>should I bring the kids?<span class="hide">]</span></p>
+      <p class="quote"><span class="hide">[Replying to </span><b><span class="name pfp-hayden"><span class="hide">Hayden</span></span></b><span class="hide">:</span><br>should I bring the kids?<span class="hide">]</span></p>
       <p><span class="hide"><em>Ilya:</em> </span>yes. they are better company than you</p>
       <p class="time">09:14 <span class="wa-read ic ic-read">✓✓</span></p>
     </div>
@@ -612,7 +612,7 @@
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="msg out tail"&gt;
-      &lt;p class="quote colour5"&gt;&lt;span class="hide"&gt;[Replying to &lt;/span&gt;&lt;b&gt;Hayden&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;br&gt;should I bring the kids?&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="quote"&gt;&lt;span class="hide"&gt;[Replying to &lt;/span&gt;&lt;b&gt;&lt;span class="name pfp-hayden"&gt;&lt;span class="hide"&gt;Hayden&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;br&gt;should I bring the kids?&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
       &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;yes. they are better company than you&lt;/p&gt;
       &lt;p class="time"&gt;09:14 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
@@ -1525,12 +1525,12 @@
 <details>
 <summary>Options: quote colours in a group</summary>
 
-<p>In a group, the coloured bar and name in the quote take the colour of the person being quoted, so add their colour class to the <code>quote</code>:</p>
+<p>In a group, the coloured bar and name in the quote take the colour of the person being quoted. For someone with a profile, put their name span inside the <code>&lt;b&gt;</code> and the quote picks up their colour by itself. For anyone else, add their colour class to the <code>quote</code> instead, like <code>quote colour1</code>:</p>
 
 <div class="mob wa">
   <div class="mob-body">
     <div class="msg out tail">
-      <p class="quote colour5"><span class="hide">[Replying to </span><b>Hayden</b><span class="hide">:</span><br>should I bring the kids?<span class="hide">]</span></p>
+      <p class="quote"><span class="hide">[Replying to </span><b><span class="name pfp-hayden"><span class="hide">Hayden</span></span></b><span class="hide">:</span><br>should I bring the kids?<span class="hide">]</span></p>
       <p><span class="hide"><em>Ilya:</em> </span>yes. they are better company than you</p>
       <p class="time">09:14 <span class="wa-read ic ic-read">✓✓</span></p>
     </div>
@@ -1538,7 +1538,7 @@
 </div>
 
 <pre><code>&lt;div class="msg out tail"&gt;
-  &lt;p class="quote colour5"&gt;&lt;span class="hide"&gt;[Replying to &lt;/span&gt;&lt;b&gt;Hayden&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;br&gt;should I bring the kids?&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="quote"&gt;&lt;span class="hide"&gt;[Replying to &lt;/span&gt;&lt;b&gt;&lt;span class="name pfp-hayden"&gt;&lt;span class="hide"&gt;Hayden&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;br&gt;should I bring the kids?&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
   &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;yes. they are better company than you&lt;/p&gt;
   &lt;p class="time"&gt;09:14 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
@@ -1623,7 +1623,7 @@
 <div class="mob wa">
   <div class="mob-body">
     <div class="msg out tail">
-      <p class="quote colour5"><span class="hide">[Replying to </span><b>Hayden</b><span class="hide">:</span><br>should I bring the kids?<span class="hide">]</span></p>
+      <p class="quote"><span class="hide">[Replying to </span><b><span class="name pfp-hayden"><span class="hide">Hayden</span></span></b><span class="hide">:</span><br>should I bring the kids?<span class="hide">]</span></p>
       <p><span class="hide"><em>Ilya:</em> </span>yes. they are better company than you</p>
       <p class="time">09:14 <span class="wa-read ic ic-read">✓✓</span></p>
     </div>
@@ -1632,7 +1632,7 @@
 </div>
 
 <pre><code>&lt;div class="msg out tail"&gt;
-  &lt;p class="quote colour5"&gt;&lt;span class="hide"&gt;[Replying to &lt;/span&gt;&lt;b&gt;Hayden&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;br&gt;should I bring the kids?&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="quote"&gt;&lt;span class="hide"&gt;[Replying to &lt;/span&gt;&lt;b&gt;&lt;span class="name pfp-hayden"&gt;&lt;span class="hide"&gt;Hayden&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;br&gt;should I bring the kids?&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
   &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;yes. they are better company than you&lt;/p&gt;
   &lt;p class="time"&gt;09:14 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;
