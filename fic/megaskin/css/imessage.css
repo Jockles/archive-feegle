@@ -23,6 +23,9 @@
   font-size: 0.85em;
 }
 
+/* the header's grey text mustn't reach the initials */
+#workskin .imsg .mob-header .avatar { color: #000000; font-weight: bold; }
+
 #workskin .imsg .msg {
   display: table;
   max-width: 75%;

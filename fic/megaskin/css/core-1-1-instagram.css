@@ -67,13 +67,13 @@
 }
 /* the grey circle when there's no colour class. It's kept less specific than the colour classes, so they win */
 #workskin .ig .avatar,
-#workskin .igdm .avatar { background-color: #8a8a8a; }
+#workskin .igdm .avatar { background-color: #8a8a8a; color: #000000; }
 /* initials instead of a picture: <span class="avatar colour3">RL</span>. With no colour class the circle is grey. */
 #workskin .ig .top .avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: #000000;
   font-weight: bold;
   font-size: 0.8em;
   line-height: 1;
@@ -115,9 +115,10 @@
 #workskin .ig .top .avatar.story {
   box-sizing: content-box;
   padding: 2px;
-  background-color: #d62976;
   background-image: linear-gradient(45deg, #fcaf45 0%, #fd1d1d 45%, #c13584 70%, #833ab4 100%);
 }
+/* initials with a story ring: the circle keeps its colour and the ring goes round the outside */
+#workskin .ig .top .avatar.story:not(:has(.pfp)) { padding: 0; background-image: none; box-shadow: 0 0 0 2px #d62976; }
 #workskin .ig .top .avatar.story .pfp {
   box-sizing: border-box;
   border: 2px solid #ffffff;
@@ -411,7 +412,7 @@
   border: 0.18em solid #ffffff;
   border-radius: 50%;
   background-color: #8a8a8a;
-  color: #ffffff;
+  color: #000000;
   font-weight: bold;
   font-size: 1em;
   line-height: 1;
@@ -462,7 +463,7 @@
 #workskin .ig.theme-dark .photo, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .photo, #workskin .igdm.theme-dark .post .photo { background: #1c1c1c; color: #a8a8a8; border-bottom-color: #262626; }
 #workskin .ig.theme-dark .fake-link, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .fake-link { color: #e0f1ff; }
 #workskin .ig-feed.theme-dark .logo { background-image: url(https://images.squidge.org/images/2026/11/19/ig-logo-white.png); }
-#workskin .ig.theme-dark .top .avatar, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .top .avatar { color: #ffffff; }
+#workskin .ig.theme-dark .top .avatar, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .top .avatar { color: #000000; }
 #workskin .ig-feed.theme-dark .ig-stories { border-bottom-color: #262626; }
 #workskin .ig-feed.theme-dark .ig-story .avatar { border-color: #0c1014; }
 #workskin .ig-feed.theme-dark .ig-story.me .ig-story-name { color: #a8a8a8; }
@@ -492,5 +493,41 @@
 #workskin .ig-feed.theme-dark .ig:not(.theme-light) .stat.saved .ic.ic-save,
 #workskin .ig.theme-dark .tog[open] .ic.ic-save,
 #workskin .ig-feed.theme-dark .ig:not(.theme-light) .tog[open] .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-filled-white.png); }
+
+/* a verified tick, typed after the name: <span class="tick ic ic-verified">&#10003;</span>
+   A blue circle with a white tick, or the tick picture below */
+#workskin .ig .top .tick,
+#workskin .ig .ig-person .tick {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0 0.5em 0 0.3em;
+  border-radius: 50%;
+  background: #0095f6;
+  color: #ffffff;
+  font-size: 0.7em;
+  font-weight: bold;
+  line-height: 1.25em;
+  text-align: center;
+  vertical-align: middle;
+}
+
+#workskin .ig .top .who ~ .tick,
+#workskin .ig .ig-person .who ~ .tick,
+#workskin .ig .top .who ~ .lock,
+#workskin .ig .ig-person .who ~ .lock { margin-left: 0; }
+
+#workskin .ig .top .ic.ic-verified,
+#workskin .ig .ig-person .ic.ic-verified {
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+#workskin .ig .ic.ic-verified { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); }
 
 /* <<<<<<<<<< CORE 1.1: Instagram (end) <<<<<<<<<< */

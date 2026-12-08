@@ -62,7 +62,7 @@
   overflow: hidden;
   text-align: center;
   background-color: #8b98a5;
-  color: #ffffff;
+  color: #000000;
   font-size: 0.85em;
   font-weight: bold;
 }
@@ -702,14 +702,21 @@
 
 #workskin .tw-feed .header { padding: 0.8em 1em 0.3em 1em; }
 
-/* the reader's own picture, top left */
+/* the reader's own picture, top left: a profile, a picture in a pfp span, or initials */
 #workskin .tw-feed .tw-me {
-  display: block;
+  display: flex;
   flex: none;
-  width: 2.2em;
-  height: 2.2em;
+  align-items: center;
+  justify-content: center;
+  width: 2.75em;
+  height: 2.75em;
   overflow: hidden;
   border-radius: 50%;
+  background-color: #8b98a5;
+  color: #000000;
+  font-size: 0.8em;
+  font-weight: bold;
+  line-height: 1;
 }
 
 /* the X in the middle: the margin on the right balances the picture on the left */
@@ -938,7 +945,7 @@
 }
 
 /* group DMs: one person's run of messages, with their picture beside the last bubble
-   <div class="row"><p class="avatar colour4">HP</p><p class="who">Hayden<span class="hide">:</span></p><p class="msg in">...</p></div> */
+   <div class="row"><p class="avatar"><span class="pfp pfp-hayden"></span></p><p class="who"><span class="name pfp-hayden"></span><span class="hide">:</span></p><p class="msg in">...</p></div> */
 #workskin .twdm .row { position: relative; padding-left: 36px; margin: 0.25em 0; }
 
 #workskin .twdm .row .avatar {

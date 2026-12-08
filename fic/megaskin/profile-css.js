@@ -36,6 +36,13 @@
   }
   function app(key) { return APPS.filter(function (a) { return a.key === key; })[0]; }
   function t(v) { return (v || "").trim(); }
+  // black or white text for a #rrggbb colour: the one with more contrast (WCAG)
+  function ink(col) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(t(col)); if (!m) return "#ffffff";
+    var l = [0, 2, 4].map(function (i) { var v = parseInt(m[1].substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    var L = 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
+    return (L + 0.05) / 0.05 >= 1.05 / (L + 0.05) ? "#000000" : "#ffffff";
+  }
   function h(v) { return t(v).replace(/^@/, ""); }
 
   function css(d) {
@@ -50,7 +57,8 @@
     L.push("/* PROFILE: " + (name || slug).replace(/\*\//g, "") + " */");
     var pic = url(d.pic);
     // no circle colour (piccol empty) leaves background-color out
-    var circle = (d.piccol ? " background-color: " + d.piccol + ";" : "") + (pic ? " background-image: " + pic + ";" : "");
+    // initials on it in black or white, whichever is easier to read on that colour
+    var circle = (d.piccol ? " background-color: " + d.piccol + "; color: " + ink(d.piccol) + ";" : "") + (pic ? " background-image: " + pic + ";" : "");
     if (circle) L.push("#workskin .pfp." + p + " {" + circle + " }");
     // apps with the same picture, name or handle share one rule, with one app per line
     function same(get, names, tail, body) {

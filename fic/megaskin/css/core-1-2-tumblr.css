@@ -56,7 +56,7 @@
   font-family: Arial, Helvetica, sans-serif;
   background-size: cover;
   background-position: center;
-  color: #ffffff;
+  color: #000000;
   font-size: 0.85em;
   font-weight: bold;
 }
@@ -243,6 +243,86 @@
 #workskin .tb.theme-dark .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/11/15/reblog-white.png); }
 #workskin .tb .tb-reblogged .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/12/03/reblog-grey.png); }
 #workskin .tb.theme-dark .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
+#workskin .tb.theme-dark .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
+#workskin .tb.theme-dark .ic.ic-share-up { background-image: url(https://images.squidge.org/images/2026/11/15/share-up-white.png); }
 #workskin .tb.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
+
+/* the ask and answer boxes: <div class="tb-ask"> */
+#workskin .tb .tb-ask {
+  display: block;
+  position: relative;
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 0.8em 0.9em 0.4em 0.9em;
+  margin: 0.6em 50px 0.6em 0.9em;
+}
+
+/* little pointer on the right edge of an ask box, towards the square picture */
+#workskin .tb .tb-ask::after {
+  content: '';
+  position: absolute;
+  top: 1.2em;
+  right: -6px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 6px 0 6px 7px;
+  border-color: transparent transparent transparent #f5f5f5;
+}
+
+#workskin .tb .tb-asker {
+  display: block;
+  margin: 0 0 0.6em 0;
+  padding-right: 2.8em;
+  color: #6b6b6b;
+}
+
+#workskin .tb .tb-asker b { font-weight: bold; color: #6b6b6b; }
+
+#workskin .tb .text .tb-ask p { margin: 0.5em 0; padding: 0; }
+
+/* small square picture at the top right of an ask box */
+#workskin .tb .tb-ask-pfp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0.8em;
+  right: -36px;
+  width: 28px;
+  height: 28px;
+  line-height: 1;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #8a8a8a;
+  font-family: Arial, Helvetica, sans-serif;
+  background-size: cover;
+  background-position: center;
+  color: #000000;
+  font-size: 0.75em;
+  font-weight: bold;
+}
+
+/* ROUNDED SQUARE PICTURES: on Tumblr, each blog picks a circle or a rounded square for its picture, and it's the same everywhere that blog shows up. */
+#workskin .tb .avatar.square,
+#workskin .tb .tb-ask-pfp.square,
+#workskin .tb .square .pfp { border-radius: 15%; }
+
+/* the share button only takes the room it needs, at the right-hand end: add right to its stat */
+#workskin .tb .stat.right { flex: none; }
+
+#workskin .tb .stat.right .ic { margin-right: 0; }
+
+/* asks, dark */
+#workskin .tb.theme-dark .tb-ask { background: #272727; }
+#workskin .tb.theme-dark .tb-asker,
+#workskin .tb.theme-dark .tb-asker b {
+  color: #a8a8a8;
+}
+#workskin .tb.theme-dark .tb-ask::after { border-left-color: #272727; }
+
+/* a heading in a post: <h2>A heading</h2>. Set in full here, so it looks the same on AO3 as on the site */
+#workskin .tb .text h2 { margin: 0.83em 0; padding: 0 0 4px 0; border: 0; border-bottom: 1px solid #e0d6cc; background: none; color: inherit; font-family: Georgia, "Times New Roman", serif; font-size: 2em; font-style: normal; font-weight: normal; line-height: 1.5; letter-spacing: normal; text-align: left; text-transform: none; }
+#workskin .tb.theme-dark .text h2 { border-bottom-color: #352c27; }
 
 /* <<<<<<<<<< CORE 1.2: Tumblr (end) <<<<<<<<<< */

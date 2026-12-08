@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=1d6b78fe">
+  <link rel="stylesheet" href="megaskin.css?v=72984f2e">
   <link rel="stylesheet" href="tutorial.css?v=17">
   <style id="fb-live"></style>
   <style>
@@ -111,6 +111,7 @@
     .fb-rte-bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 4px 0; }
     .fb-rte-bar button { padding: 2px 8px; min-width: 2em; }
     .fb-rte { min-height: 8em; max-height: 28em; overflow: auto; border: 1px solid var(--rule, #ccc); border-radius: 4px; padding: 6px 10px; background: var(--page); color: var(--ink); line-height: 1.5; }
+    .fb-rte img { max-width: 100%; max-height: 12em; vertical-align: middle; }
     .fb-rte:focus { outline: 2px solid var(--link, #2f68c8); }
     .fb-rte p, .fb-rte div { margin: 0 0 0.8em; }
     .fb-rte blockquote { margin: 0 0 0.8em 1.5em; }
@@ -179,6 +180,7 @@
         <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
         <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
     <li><a href="../../about.html">About</a></li>
@@ -220,7 +222,7 @@
 
       <fieldset>
         <legend>1. Cast <span class="tut-help" tabindex="0"><span>'Add a character' gives you a new box to fill in. You don't have to add everyone here first: anyone named in a chat's 'Type or paste messages' box is added for you. Press a character's name to fold their box up or open it again.</span></span></legend>
-        <p class="hint">Everyone who sends a message. One-offs are typed straight into the chat. Profiles keep a character the same in every chat and every app, and the profile CSS goes into your work skin (see <a href="core.html#character-profiles">Character Profiles</a>). The example profiles are already in the skin.</p>
+        <p class="hint">Everyone who sends a message. One-offs are written straight into the chat, so they need no CSS. Profiles keep a character the same in every chat and every app, and the profile CSS goes into your work skin (see <a href="core.html#character-profiles">Character Profiles</a>). The example profiles are already in the skin.</p>
         <p class="hint">For an easier way to make a full character profile, with every option and a preview of it in every app, use the <a href="profile-maker.html">Profile Maker</a>. Then paste or open its CSS here with "+ Add existing profiles".</p>
         <div id="fb-cast"></div>
         <p id="fb-cast-btns"><button type="button" data-act="cast-add">+ Add a character</button>
@@ -237,7 +239,7 @@
         <legend>2. Chats and posts</legend>
         <p class="hint">Each chat or post has its own settings, a list of messages (or tweets, or comments), and a box to type or paste lots of them at once.</p>
         <div class="fb-marks" role="toolbar" aria-label="Translation, easter egg and fake link"><span class="hint">Select some words in any box, then:</span>
-          <span><button type="button" data-act="fmt:tl">Translation</button> <button type="button" data-act="fmt:egg">Easter egg</button> <button type="button" data-act="fmt:link">Fake link</button><span class="tut-help" tabindex="0"><span>These work in every box of words that shows in the skin: messages, names, titles, times and the rest. They don't go in links, picture or video descriptions, emoji boxes or the cast. Select the words, press a button, then type what they mean (Translation) or the words hidden behind them (Easter egg). Readers see them when they hover over or tap the words. A fake link looks like a link but goes nowhere. To change one, select it in the box and type over it. Story text has these buttons in its own bar.</span></span></span><span class="hint" id="fb-marks-note" role="status"></span></div>
+          <span><button type="button" data-act="fmt:tl">Translation</button> <button type="button" data-act="fmt:egg">Easter egg</button> <button type="button" data-act="fmt:link">Fake link</button><span class="tut-help" tabindex="0"><span>These work in every box of words that shows in the skin: messages, names, titles, times and the rest. They don't go in links, picture or video descriptions, emoji boxes or the cast. Select the words, press a button, then type what they mean (Translation) or the words hidden behind them (Easter egg). Readers see them when they hover over or tap the words. A fake link looks like a link but goes nowhere. To change one, select it in the box and type over it. Story text has these buttons in its own bar. Any alphabet works in either half, like Привет (Russian) or ⴰⵣⵓⵍ (Tifinagh), both meaning Hello, and straight and curly quotes stay just as you type them. In the boxes a translation shows as [[shown words|meaning]] and an easter egg as {{shown words|hidden words}}, so a translation's words can't have ] or | in them, and an easter egg's words can't have } or |.</span></span></span><span class="hint" id="fb-marks-note" role="status"></span></div>
         <div id="fb-blocks"></div>
         <div class="fb-add">
           <p class="fb-add-story"><button type="button" class="fb-plus" data-act="add:text" aria-label="Add story text">+</button> Story text <span class="tut-help" tabindex="0"><span>A box for the story itself, between the chats. It's much simpler than AO3's text editor, but you can type or paste in basic text, like paragraphs, bold and italics, so you can see and test the full story with its chats if you want to.</span></span></p>
@@ -274,10 +276,10 @@
 <footer>
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
-<script src="profile-css.js?v=11"></script>
+<script src="profile-css.js?v=12"></script>
 <script src="class-names.js?v=26"></script>
-<script src="fic-builder-examples.js?v=110"></script>
-<script src="fic-builder.js?v=279"></script>
+<script src="fic-builder-examples.js?v=119"></script>
+<script src="fic-builder.js?v=296"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -289,7 +291,7 @@ Tutorial([
     text: "<p>Under <b>'2. Chats and posts'</b>, go to <b>'Add a chat or post'</b>, pick <b>iMessage</b> as the app, then press the <b>+</b> beside it. A new, empty chat appears.</p>" },
   { title: "Type the messages", target: "#fb-blocks .fb-script",
     text: "<p>In the <b>'Type or paste messages'</b> box, put each message on its own line: the name, a colon, then the message. For example:</p><p><code>Ilya: are you awake<br>Shane: no<br>Ilya: liar</code></p><p>Then press <b>'Add these messages'</b>. Anyone new is added to the cast for you.</p>" },
-  { title: "Whose phone is it?", target: "#fb-blocks .fb-block details", open: "#fb-blocks .fb-block details",
+  { title: "Whose phone is it?", target: "#fb-blocks .fb-block div:has(> * > [data-bind$='.pov']), #fb-blocks .fb-block div:has(> [data-bind$='.pov'])", open: "#fb-blocks .fb-block details:has([data-bind$='.pov'])",
     text: "<p>In <b>'Chat settings'</b>, pick whose phone we're looking at. Their messages go on the right in blue, and the other person's go on the left in grey.</p><p>Try swapping whose phone it is, and watch the preview: the messages swap sides. Then pick the one you want.</p><p>The other person's name goes at the top of the chat for you. To show something else there, like a nickname, type it in <b>'Name at the top'</b>.</p>" },
   { title: "Check the messages", target: "#fb-blocks .fb-msgs",
     text: "<p>Your messages are in a list now. Change any words right in the boxes. The arrows move a message, + adds one under it, and &times; deletes it.</p><p><b>'Extras'</b> has more: pictures, reactions, and words like 'Delivered' under a message.</p>" },

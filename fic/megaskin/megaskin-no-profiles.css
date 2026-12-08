@@ -103,14 +103,15 @@
 }
 
 /* initials from a profile: #workskin .pfp.pfp-holster::before { content: "AB"; } puts AB in the
-   middle of the circle, in white, sized to fit whichever app it's in */
+   middle of the circle, sized to fit whichever app it's in. They take the circle's text colour:
+   set color: #ffffff or #000000 on the profile's .pfp rule along with its background-color */
 #workskin .pfp::before {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
-  color: #ffffff;
+  color: inherit;
   font-weight: bold;
   font-size: 0.8em;
   line-height: 1;
@@ -323,6 +324,24 @@
 #workskin a.tl.egg:focus,
 #workskin a.tl.egg:active { cursor: text; }
 
+/* ---- pictures: <a class="tl pic" href="#t7">, a still that turns into a GIF ---- */
+#workskin a.tl.pic,
+#workskin a.tl.pic:link,
+#workskin a.tl.pic:visited,
+#workskin a.tl.pic:hover,
+#workskin a.tl.pic:focus,
+#workskin a.tl.pic:active {
+  border-bottom: 0;
+  outline: 0;
+  cursor: pointer;
+}
+
+#workskin a.tl.pic img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
 /* ---------- PROFILES: one character, set once, used in every module ---------- */
 
 /* a handle, name or email address looks like the text around it, whatever it sits inside */
@@ -367,7 +386,8 @@
 
 /* ---------- COLOURS: colour1 to colour10 ---------- */
 
-/* picture circles (the same in light and dark) */
+/* picture circles (the same in light and dark). The initials in each one are black or white, whichever stands out more
+   against that colour. !important makes sure they win over each app's own initials colour. */
 #workskin .mob .avatar.colour1,
 #workskin .tw .avatar.colour1,
 #workskin .tw-reply .avatar.colour1,
@@ -378,7 +398,10 @@
 #workskin .gm .gm-pfp.colour1,
 #workskin .ig .avatar.colour1,
 #workskin .ig-feed .avatar.colour1,
-#workskin .face.colour1 { background-color: #b5733a; }
+#workskin .tw-feed .tw-me.colour1,
+#workskin .twc16-feed .tw-me.colour1,
+#workskin .tb .voted.colour1,
+#workskin .face.colour1 { background-color: #b5733a; color: #000000 !important; }
 
 #workskin .mob .avatar.colour2,
 #workskin .tw .avatar.colour2,
@@ -390,7 +413,10 @@
 #workskin .gm .gm-pfp.colour2,
 #workskin .ig .avatar.colour2,
 #workskin .ig-feed .avatar.colour2,
-#workskin .face.colour2 { background-color: #3a3a3c; }
+#workskin .tw-feed .tw-me.colour2,
+#workskin .twc16-feed .tw-me.colour2,
+#workskin .tb .voted.colour2,
+#workskin .face.colour2 { background-color: #3a3a3c; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour3,
 #workskin .tw .avatar.colour3,
@@ -402,7 +428,10 @@
 #workskin .gm .gm-pfp.colour3,
 #workskin .ig .avatar.colour3,
 #workskin .ig-feed .avatar.colour3,
-#workskin .face.colour3 { background-color: #7a2b4e; }
+#workskin .tw-feed .tw-me.colour3,
+#workskin .twc16-feed .tw-me.colour3,
+#workskin .tb .voted.colour3,
+#workskin .face.colour3 { background-color: #7a2b4e; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour4,
 #workskin .tw .avatar.colour4,
@@ -414,7 +443,10 @@
 #workskin .gm .gm-pfp.colour4,
 #workskin .ig .avatar.colour4,
 #workskin .ig-feed .avatar.colour4,
-#workskin .face.colour4 { background-color: #2f7d6b; }
+#workskin .tw-feed .tw-me.colour4,
+#workskin .twc16-feed .tw-me.colour4,
+#workskin .tb .voted.colour4,
+#workskin .face.colour4 { background-color: #2f7d6b; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour5,
 #workskin .tw .avatar.colour5,
@@ -426,7 +458,10 @@
 #workskin .gm .gm-pfp.colour5,
 #workskin .ig .avatar.colour5,
 #workskin .ig-feed .avatar.colour5,
-#workskin .face.colour5 { background-color: #3b5ea8; }
+#workskin .tw-feed .tw-me.colour5,
+#workskin .twc16-feed .tw-me.colour5,
+#workskin .tb .voted.colour5,
+#workskin .face.colour5 { background-color: #3b5ea8; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour6,
 #workskin .tw .avatar.colour6,
@@ -438,7 +473,10 @@
 #workskin .gm .gm-pfp.colour6,
 #workskin .ig .avatar.colour6,
 #workskin .ig-feed .avatar.colour6,
-#workskin .face.colour6 { background-color: #6b4fa0; }
+#workskin .tw-feed .tw-me.colour6,
+#workskin .twc16-feed .tw-me.colour6,
+#workskin .tb .voted.colour6,
+#workskin .face.colour6 { background-color: #6b4fa0; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour7,
 #workskin .tw .avatar.colour7,
@@ -450,7 +488,10 @@
 #workskin .gm .gm-pfp.colour7,
 #workskin .ig .avatar.colour7,
 #workskin .ig-feed .avatar.colour7,
-#workskin .face.colour7 { background-color: #a8383b; }
+#workskin .tw-feed .tw-me.colour7,
+#workskin .twc16-feed .tw-me.colour7,
+#workskin .tb .voted.colour7,
+#workskin .face.colour7 { background-color: #a8383b; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour8,
 #workskin .tw .avatar.colour8,
@@ -462,7 +503,10 @@
 #workskin .gm .gm-pfp.colour8,
 #workskin .ig .avatar.colour8,
 #workskin .ig-feed .avatar.colour8,
-#workskin .face.colour8 { background-color: #4e7a2c; }
+#workskin .tw-feed .tw-me.colour8,
+#workskin .twc16-feed .tw-me.colour8,
+#workskin .tb .voted.colour8,
+#workskin .face.colour8 { background-color: #4e7a2c; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour9,
 #workskin .tw .avatar.colour9,
@@ -474,7 +518,10 @@
 #workskin .gm .gm-pfp.colour9,
 #workskin .ig .avatar.colour9,
 #workskin .ig-feed .avatar.colour9,
-#workskin .face.colour9 { background-color: #8c6d1f; }
+#workskin .tw-feed .tw-me.colour9,
+#workskin .twc16-feed .tw-me.colour9,
+#workskin .tb .voted.colour9,
+#workskin .face.colour9 { background-color: #8c6d1f; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour10,
 #workskin .tw .avatar.colour10,
@@ -486,7 +533,10 @@
 #workskin .gm .gm-pfp.colour10,
 #workskin .ig .avatar.colour10,
 #workskin .ig-feed .avatar.colour10,
-#workskin .face.colour10 { background-color: #2a7390; }
+#workskin .tw-feed .tw-me.colour10,
+#workskin .twc16-feed .tw-me.colour10,
+#workskin .tb .voted.colour10,
+#workskin .face.colour10 { background-color: #2a7390; color: #ffffff !important; }
 
 /* names: a bit brighter than the circles, so they are easy to read as text.
    In a WhatsApp quoted reply, the colour goes on the line down the side and the name. */
@@ -681,7 +731,8 @@
   overflow: hidden;
   vertical-align: middle;
   font-size: 0.55em;
-  color: #ffffff;
+  font-weight: bold;
+  color: #000000;
   background-color: #8a8a8a;
 }
 
@@ -975,12 +1026,13 @@
   margin: 0;
   border-radius: 50%;
   overflow: hidden;
-  background-color: #8e8e93;
-  color: #ffffff;
   font-size: 0.72em;
   font-weight: bold;
   line-height: 1;
 }
+
+/* the grey circle on its own, so a colour word still works in the header */
+#workskin .imsg .avatar { background-color: #8e8e93; color: #000000; }
 
 #workskin .imsg .mob-header .avatar {
   width: 40px;
@@ -1390,13 +1442,13 @@
 }
 /* the grey circle when there's no colour class. It's kept less specific than the colour classes, so they win */
 #workskin .ig .avatar,
-#workskin .igdm .avatar { background-color: #8a8a8a; }
+#workskin .igdm .avatar { background-color: #8a8a8a; color: #000000; }
 /* initials instead of a picture: <span class="avatar colour3">RL</span>. With no colour class the circle is grey. */
 #workskin .ig .top .avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: #000000;
   font-weight: bold;
   font-size: 0.8em;
   line-height: 1;
@@ -1438,9 +1490,10 @@
 #workskin .ig .top .avatar.story {
   box-sizing: content-box;
   padding: 2px;
-  background-color: #d62976;
   background-image: linear-gradient(45deg, #fcaf45 0%, #fd1d1d 45%, #c13584 70%, #833ab4 100%);
 }
+/* initials with a story ring: the circle keeps its colour and the ring goes round the outside */
+#workskin .ig .top .avatar.story:not(:has(.pfp)) { padding: 0; background-image: none; box-shadow: 0 0 0 2px #d62976; }
 #workskin .ig .top .avatar.story .pfp {
   box-sizing: border-box;
   border: 2px solid #ffffff;
@@ -1734,7 +1787,7 @@
   border: 0.18em solid #ffffff;
   border-radius: 50%;
   background-color: #8a8a8a;
-  color: #ffffff;
+  color: #000000;
   font-weight: bold;
   font-size: 1em;
   line-height: 1;
@@ -1785,7 +1838,7 @@
 #workskin .ig.theme-dark .photo, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .photo, #workskin .igdm.theme-dark .post .photo { background: #1c1c1c; color: #a8a8a8; border-bottom-color: #262626; }
 #workskin .ig.theme-dark .fake-link, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .fake-link { color: #e0f1ff; }
 #workskin .ig-feed.theme-dark .logo { background-image: url(https://images.squidge.org/images/2026/11/19/ig-logo-white.png); }
-#workskin .ig.theme-dark .top .avatar, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .top .avatar { color: #ffffff; }
+#workskin .ig.theme-dark .top .avatar, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .top .avatar { color: #000000; }
 #workskin .ig-feed.theme-dark .ig-stories { border-bottom-color: #262626; }
 #workskin .ig-feed.theme-dark .ig-story .avatar { border-color: #0c1014; }
 #workskin .ig-feed.theme-dark .ig-story.me .ig-story-name { color: #a8a8a8; }
@@ -1815,6 +1868,42 @@
 #workskin .ig-feed.theme-dark .ig:not(.theme-light) .stat.saved .ic.ic-save,
 #workskin .ig.theme-dark .tog[open] .ic.ic-save,
 #workskin .ig-feed.theme-dark .ig:not(.theme-light) .tog[open] .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-filled-white.png); }
+
+/* a verified tick, typed after the name: <span class="tick ic ic-verified">&#10003;</span>
+   A blue circle with a white tick, or the tick picture below */
+#workskin .ig .top .tick,
+#workskin .ig .ig-person .tick {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0 0.5em 0 0.3em;
+  border-radius: 50%;
+  background: #0095f6;
+  color: #ffffff;
+  font-size: 0.7em;
+  font-weight: bold;
+  line-height: 1.25em;
+  text-align: center;
+  vertical-align: middle;
+}
+
+#workskin .ig .top .who ~ .tick,
+#workskin .ig .ig-person .who ~ .tick,
+#workskin .ig .top .who ~ .lock,
+#workskin .ig .ig-person .who ~ .lock { margin-left: 0; }
+
+#workskin .ig .top .ic.ic-verified,
+#workskin .ig .ig-person .ic.ic-verified {
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+#workskin .ig .ic.ic-verified { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); }
 
 /* <<<<<<<<<< CORE 1.1: Instagram (end) <<<<<<<<<< */
 
@@ -1876,7 +1965,7 @@
   font-family: Arial, Helvetica, sans-serif;
   background-size: cover;
   background-position: center;
-  color: #ffffff;
+  color: #000000;
   font-size: 0.85em;
   font-weight: bold;
 }
@@ -2063,7 +2152,87 @@
 #workskin .tb.theme-dark .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/11/15/reblog-white.png); }
 #workskin .tb .tb-reblogged .ic.ic-reblog { background-image: url(https://images.squidge.org/images/2026/12/03/reblog-grey.png); }
 #workskin .tb.theme-dark .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
+#workskin .tb.theme-dark .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
+#workskin .tb.theme-dark .ic.ic-share-up { background-image: url(https://images.squidge.org/images/2026/11/15/share-up-white.png); }
 #workskin .tb.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
+
+/* the ask and answer boxes: <div class="tb-ask"> */
+#workskin .tb .tb-ask {
+  display: block;
+  position: relative;
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 0.8em 0.9em 0.4em 0.9em;
+  margin: 0.6em 50px 0.6em 0.9em;
+}
+
+/* little pointer on the right edge of an ask box, towards the square picture */
+#workskin .tb .tb-ask::after {
+  content: '';
+  position: absolute;
+  top: 1.2em;
+  right: -6px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 6px 0 6px 7px;
+  border-color: transparent transparent transparent #f5f5f5;
+}
+
+#workskin .tb .tb-asker {
+  display: block;
+  margin: 0 0 0.6em 0;
+  padding-right: 2.8em;
+  color: #6b6b6b;
+}
+
+#workskin .tb .tb-asker b { font-weight: bold; color: #6b6b6b; }
+
+#workskin .tb .text .tb-ask p { margin: 0.5em 0; padding: 0; }
+
+/* small square picture at the top right of an ask box */
+#workskin .tb .tb-ask-pfp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0.8em;
+  right: -36px;
+  width: 28px;
+  height: 28px;
+  line-height: 1;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #8a8a8a;
+  font-family: Arial, Helvetica, sans-serif;
+  background-size: cover;
+  background-position: center;
+  color: #000000;
+  font-size: 0.75em;
+  font-weight: bold;
+}
+
+/* ROUNDED SQUARE PICTURES: on Tumblr, each blog picks a circle or a rounded square for its picture, and it's the same everywhere that blog shows up. */
+#workskin .tb .avatar.square,
+#workskin .tb .tb-ask-pfp.square,
+#workskin .tb .square .pfp { border-radius: 15%; }
+
+/* the share button only takes the room it needs, at the right-hand end: add right to its stat */
+#workskin .tb .stat.right { flex: none; }
+
+#workskin .tb .stat.right .ic { margin-right: 0; }
+
+/* asks, dark */
+#workskin .tb.theme-dark .tb-ask { background: #272727; }
+#workskin .tb.theme-dark .tb-asker,
+#workskin .tb.theme-dark .tb-asker b {
+  color: #a8a8a8;
+}
+#workskin .tb.theme-dark .tb-ask::after { border-left-color: #272727; }
+
+/* a heading in a post: <h2>A heading</h2>. Set in full here, so it looks the same on AO3 as on the site */
+#workskin .tb .text h2 { margin: 0.83em 0; padding: 0 0 4px 0; border: 0; border-bottom: 1px solid #e0d6cc; background: none; color: inherit; font-family: Georgia, "Times New Roman", serif; font-size: 2em; font-style: normal; font-weight: normal; line-height: 1.5; letter-spacing: normal; text-align: left; text-transform: none; }
+#workskin .tb.theme-dark .text h2 { border-bottom-color: #352c27; }
 
 /* <<<<<<<<<< CORE 1.2: Tumblr (end) <<<<<<<<<< */
 
@@ -2076,7 +2245,7 @@
 /* top: picture, name, time, and the ... menu on the right */
 #workskin .fb .top { position: relative; min-height: 40px; margin: 0; padding: 0.75em 2.6em 0.5em 3.95em; }
 #workskin .fb .avatar,
-#workskin .fb-feed .avatar { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background-color: #8a8d91; color: #ffffff; font-size: 0.85em; font-weight: bold; }
+#workskin .fb-feed .avatar { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background-color: #8a8d91; color: #000000; font-size: 0.85em; font-weight: bold; }
 #workskin .fb .top .avatar { position: absolute; top: 0.75em; left: 0.8em; }
 #workskin .fb .top .who { display: block; padding-top: 0.15em; font-weight: bold; }
 #workskin .fb .top .detail { display: block; color: #65676b; font-size: 0.8em; }
@@ -2292,6 +2461,9 @@
   color: #8e8e93;
   font-size: 0.85em;
 }
+
+/* the header's grey text mustn't reach the initials */
+#workskin .imsg .mob-header .avatar { color: #000000; font-weight: bold; }
 
 #workskin .imsg .msg {
   display: table;
@@ -2807,7 +2979,7 @@
   background-color: #8696a0;
   background-size: cover;
   background-position: center;
-  color: #ffffff;
+  color: #000000;
   font-size: 0.72em;
   font-weight: bold;
   overflow: hidden;
@@ -3387,7 +3559,7 @@
 #workskin .gr .nav > br { display: none; }
 /* the picture in the top bar: initials by default, or a picture inside it. It has round corners, not a circle */
 #workskin .gr .avatar { display: flex; flex: none; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 6px; overflow: hidden; background-color: #555555; color: #ffffff; font-size: 0.8em; font-weight: bold; }
-#workskin .gr .avatar img { display: block; width: 100%; height: 100%; }
+#workskin .gr .avatar > img { display: block; width: 100%; height: 100%; }
 #workskin .gr .avatar .pfp { border-radius: inherit; }
 
 /* ---------- Grindr: The chat ---------- */
@@ -3629,7 +3801,7 @@
   overflow: hidden;
   text-align: center;
   background-color: #8b98a5;
-  color: #ffffff;
+  color: #000000;
   font-size: 0.85em;
   font-weight: bold;
 }
@@ -4269,14 +4441,21 @@
 
 #workskin .tw-feed .header { padding: 0.8em 1em 0.3em 1em; }
 
-/* the reader's own picture, top left */
+/* the reader's own picture, top left: a profile, a picture in a pfp span, or initials */
 #workskin .tw-feed .tw-me {
-  display: block;
+  display: flex;
   flex: none;
-  width: 2.2em;
-  height: 2.2em;
+  align-items: center;
+  justify-content: center;
+  width: 2.75em;
+  height: 2.75em;
   overflow: hidden;
   border-radius: 50%;
+  background-color: #8b98a5;
+  color: #000000;
+  font-size: 0.8em;
+  font-weight: bold;
+  line-height: 1;
 }
 
 /* the X in the middle: the margin on the right balances the picture on the left */
@@ -4505,7 +4684,7 @@
 }
 
 /* group DMs: one person's run of messages, with their picture beside the last bubble
-   <div class="row"><p class="avatar colour4">HP</p><p class="who">Hayden<span class="hide">:</span></p><p class="msg in">...</p></div> */
+   <div class="row"><p class="avatar"><span class="pfp pfp-hayden"></span></p><p class="who"><span class="name pfp-hayden"></span><span class="hide">:</span></p><p class="msg in">...</p></div> */
 #workskin .twdm .row { position: relative; padding-left: 36px; margin: 0.25em 0; }
 
 #workskin .twdm .row .avatar {
@@ -5023,7 +5202,7 @@
   border-radius: 5px;
   overflow: hidden;
   background-color: #ccd6dd;
-  color: #ffffff;
+  color: #000000;
   font-size: 0.9em;
   font-weight: bold;
 }
@@ -5417,7 +5596,7 @@
   border-radius: 50%;
   overflow: hidden;
   background-color: #aab8c2;
-  color: #ffffff;
+  color: #000000;
   font-size: 0.9em;
   font-weight: bold;
 }
@@ -5615,12 +5794,19 @@
 }
 
 #workskin .twc16-feed .tw-me {
-  display: block;
+  display: flex;
   flex: none;
-  width: 2em;
-  height: 2em;
+  align-items: center;
+  justify-content: center;
+  width: 2.5em;
+  height: 2.5em;
   overflow: hidden;
   border-radius: 50%;
+  background-color: #aab8c2;
+  color: #000000;
+  font-size: 0.8em;
+  font-weight: bold;
+  line-height: 1;
 }
 
 #workskin .twc16-feed .twc-title {
@@ -5853,27 +6039,6 @@
 
 /* ---- more for the top line (put these inside top) ---- */
 
-#workskin .ig .top .tick,
-#workskin .ig .ig-person .tick {
-  flex: none;
-  width: 1.25em;
-  height: 1.25em;
-  margin: 0 0.5em 0 0.3em;
-  border-radius: 50%;
-  background: #0095f6;
-  color: #ffffff;
-  font-size: 0.7em;
-  font-weight: bold;
-  line-height: 1.25em;
-  text-align: center;
-  vertical-align: middle;
-}
-
-#workskin .ig .top .who ~ .tick,
-#workskin .ig .ig-person .who ~ .tick,
-#workskin .ig .top .who ~ .lock,
-#workskin .ig .ig-person .who ~ .lock { margin-left: 0; }
-
 #workskin .ig .top .follow {
   flex: none;
   color: #0095f6;
@@ -6064,9 +6229,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: #000000;
   font-size: 0.9em;
   line-height: 1;
+  font-weight: bold;
 }
 
 #workskin .ig .ig-person .avatar .pfp::before { font-size: 1.2em; }
@@ -6244,20 +6410,31 @@
   height: 28px;
   border-radius: 50%;
   overflow: hidden;
-  color: #ffffff;
+  color: #000000;
   font-weight: bold;
   font-size: 0.72em;
   line-height: 1;
 }
 
+/* the header circle: initials sit in the middle, in bold */
 #workskin .igdm .mob-header .avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   float: left;
   width: 36px;
   height: 36px;
   margin: 0 0.7em 0 0;
-  color: #ffffff;
+  color: #000000;
   font-size: 0.8em;
+  font-weight: bold;
+  line-height: 1;
 }
+
+/* the header's grey text colour mustn't reach the initials */
+#workskin .igdm.theme-dark .mob-header .avatar { color: #000000; }
+#workskin .igdm .mob-header .avatar .pfp,
+#workskin .igdm.theme-dark .mob-header .avatar .pfp { color: inherit; }
 
 #workskin .igdm .mob-header .avatars {
   display: block;
@@ -6312,7 +6489,7 @@
    (or the photo, or the post card) it belongs to. Add "out" under one of your own. While everyone has used the same emoji,
    the pill shows their faces:
    <p class="msg in">see you there</p>
-   <p class="reacts"><span class="hide">[Reactions: </span>❤️<span class="hide"> from Rose and Hayden </span><span class="avatar"><span class="pfp pfp-rose"></span></span><span class="avatar colour4">HP</span><span class="hide">]</span></p>
+   <p class="reacts"><span class="hide">[Reactions: </span>❤️<span class="hide"> from Rose and Hayden </span><span class="avatar"><span class="pfp pfp-rose"></span></span><span class="avatar"><span class="pfp pfp-hayden"></span></span><span class="hide">]</span></p>
    Once there are two different emojis, it shows the emojis and a number instead:
    <p class="reacts out"><span class="hide">[Reactions: </span>❤️🫒 11<span class="hide">]</span></p>
    After three faces Instagram adds the rest as a number, like +2: type it straight after the last face. */
@@ -6858,18 +7035,6 @@
 
 /* ---------- Instagram: Icons ---------- */
 
-/* the verified tick is a picture too, in place of the blue circle drawn above */
-#workskin .ig .top .ic.ic-verified,
-#workskin .ig .ig-person .ic.ic-verified {
-  width: 1.5em;
-  height: 1.5em;
-  border-radius: 0;
-  background-color: transparent;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-}
-
 /* a private account's padlock: <span class="hide"> </span><span class="lock ic ic-lock">&#128274;</span>
    straight after the name (after the verified tick, if there is one), in the top line or a tagged person */
 #workskin .ig .top .lock,
@@ -6889,7 +7054,7 @@
 #workskin .ig .ic.ic-repost, #workskin .igdm .ic.ic-repost { background-image: url(https://images.squidge.org/images/2026/11/15/repost-black.png); }
 #workskin .igdm .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/04/ig-send-blue.png); }
 #workskin .igdm .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
-#workskin .ig .ic.ic-verified, #workskin .igdm .ic.ic-verified { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); }
+#workskin .igdm .ic.ic-verified { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); }
 
 /* Instagram icons, dark */
 #workskin .ig.theme-dark .ic.ic-more, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ic.ic-more, #workskin .igdm.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
@@ -7031,7 +7196,7 @@
 #workskin .ig.igc12 .top .menu,
 #workskin .ig.igc12 .top .follow { display: none; }
 
-#workskin .ig.igc12 .top .avatar.story { padding: 0; background: none; }
+#workskin .ig.igc12 .top .avatar.story { padding: 0; background-image: none; box-shadow: none; }
 
 #workskin .ig.igc12 .top .avatar.story .pfp { border: 0; }
 
@@ -7399,72 +7564,6 @@
 
 #workskin .tb .text > .tb-reblog:first-child { border-top: 0; }
 
-/* the ask and answer boxes: <div class="tb-ask"> */
-#workskin .tb .tb-ask {
-  display: block;
-  position: relative;
-  background: #f5f5f5;
-  border-radius: 8px;
-  padding: 0.8em 0.9em 0.4em 0.9em;
-  margin: 0.6em 50px 0.6em 0.9em;
-}
-
-/* little pointer on the right edge of an ask box, towards the square picture */
-#workskin .tb .tb-ask::after {
-  content: '';
-  position: absolute;
-  top: 1.2em;
-  right: -6px;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 6px 0 6px 7px;
-  border-color: transparent transparent transparent #f5f5f5;
-}
-
-#workskin .tb .tb-asker {
-  display: block;
-  margin: 0 0 0.6em 0;
-  padding-right: 2.8em;
-  color: #6b6b6b;
-}
-
-#workskin .tb .tb-asker b { font-weight: bold; color: #6b6b6b; }
-
-#workskin .tb .text .tb-ask p { margin: 0.5em 0; padding: 0; }
-
-/* small square picture at the top right of an ask box */
-#workskin .tb .tb-ask-pfp {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  top: 0.8em;
-  right: -36px;
-  width: 28px;
-  height: 28px;
-  line-height: 1;
-  text-align: center;
-  border-radius: 50%;
-  background-color: #8a8a8a;
-  font-family: Arial, Helvetica, sans-serif;
-  background-size: cover;
-  background-position: center;
-  color: #ffffff;
-  font-size: 0.75em;
-  font-weight: bold;
-}
-
-/* ROUNDED SQUARE PICTURES: on Tumblr, each blog picks a circle or a rounded square for its picture, and it's the same everywhere that blog shows up. */
-#workskin .tb .avatar.square,
-#workskin .tb .tb-ask-pfp.square,
-#workskin .tb .square .pfp { border-radius: 15%; }
-
-/* the share button only takes the room it needs, at the right-hand end: add right to its stat */
-#workskin .tb .stat.right { flex: none; }
-
-#workskin .tb .stat.right .ic { margin-right: 0; }
-
 /* ---- clickable buttons: <details class="stat likes tog"> with the button in its summary ---- */
 
 /* poll: in text, the question as a paragraph, then each option as */
@@ -7543,7 +7642,7 @@
 
 #workskin .tb .poll-results { display: block; position: absolute; top: 0; left: 0; right: 0; z-index: 1; background: #ffffff; }
 
-#workskin .tb .voted { display: block; flex: none; width: 1.3em; height: 1.3em; margin-left: auto; }
+#workskin .tb .voted { display: flex; flex: none; align-items: center; justify-content: center; width: 2.17em; height: 2.17em; margin-left: auto; overflow: hidden; border-radius: 50%; background-color: #8a8a8a; color: #000000; font-size: 0.6em; font-weight: bold; line-height: 1; }
 
 #workskin .tb .opt .voted + .pct { margin-left: 0; }
 
@@ -7670,8 +7769,6 @@
 
 #workskin .tb.theme-dark .tb-reblog { border-top-color: #2c2c2c; }
 
-#workskin .tb.theme-dark .tb-ask { background: #272727; }
-
 #workskin .tb.theme-dark .text .opt.results { background-color: #2a2a2a; }
 
 #workskin .tb.theme-dark .text .opt.results { background-image: linear-gradient(#404040, #404040); }
@@ -7682,15 +7779,7 @@
 
 #workskin .tb.theme-dark .poll-results { background: #1f1f1f; }
 
-#workskin .tb.theme-dark .tb-asker,
-#workskin .tb.theme-dark .tb-asker b {
-  color: #a8a8a8;
-}
-
-#workskin .tb.theme-dark .tb-ask::after { border-left-color: #272727; }
-
 /* ---------- Tumblr: Icons ---------- */
-
 
 /* the app screen's top bar and bottom buttons. They always sit on the feed colour, so they don't change with the theme. */
 #workskin .tb-feed .header .ic,
@@ -7743,8 +7832,6 @@
 }
 
 /* Tumblr icons, dark */
-#workskin .tb.theme-dark .ic.ic-share-up { background-image: url(https://images.squidge.org/images/2026/11/15/share-up-white.png); }
-#workskin .tb.theme-dark .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
 
 /* <<<<<<<<<< MODULE: Tumblr (end) <<<<<<<<<< */
 
@@ -7934,12 +8021,23 @@
 #workskin .tb.old .stats .stat { flex: none; margin-left: 1.1em; }
 
 /* OPTION side: the picture sits outside the post on the left, with a little pointer into the box, like old Tumblr on a computer.
-   <div class="mob tb post side"> */
+   <div class="mob tb post side">
+   Not using side? Delete this whole block. The picture inside the top line is the default and needs nothing extra. */
 #workskin .mob.tb.side { position: relative; overflow: visible; margin-left: 58px; width: auto; max-width: 380px; }
 #workskin .mob.tb.side .top .avatar { position: absolute; top: 0; left: -56px; width: 46px; height: 46px; }
 #workskin .mob.tb.side .top .who { margin-left: 0; min-height: 0; }
 #workskin .mob.tb.side::before { content: ''; position: absolute; top: 16px; left: -7px; width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 7px solid #ffffff; }
 #workskin .mob.tb.side.theme-dark::before { border-right-color: #1f1f1f; }
+/* old style posts: no gap before the name, as the picture is outside */
+#workskin .tb:has(> .text > p.who:first-child).side .top .who,
+#workskin .tb:has(> .text > .tb-title:first-child).side .top .who,
+#workskin .tb:has(> .tb-via).side .top .who,
+#workskin .tb:has(> .tb-notes).side .top .who,
+#workskin .tb:has(> .stats > .tb-notes).side .top .who,
+#workskin .tb.old.side .top .who { margin-left: 0; }
+/* with buttons-top or date-top, they line up with the name */
+#workskin .tb.side.buttons-top .stats .stat { top: 1.4em; }
+#workskin .tb.side.date-top .tb-date { top: 1.75em; }
 
 /* old style: the header is one row, everything centred top to bottom: picture, name, Follow, then the dots on the far right */
 #workskin .tb:has(> .text > p.who:first-child) .top,
@@ -7966,12 +8064,6 @@
 #workskin .tb:has(> .tb-notes) .top .menu,
 #workskin .tb:has(> .stats > .tb-notes) .top .menu,
 #workskin .tb.old .top .menu { order: 4; margin-left: auto; }
-#workskin .tb:has(> .text > p.who:first-child).side .top .who,
-#workskin .tb:has(> .text > .tb-title:first-child).side .top .who,
-#workskin .tb:has(> .tb-via).side .top .who,
-#workskin .tb:has(> .tb-notes).side .top .who,
-#workskin .tb:has(> .stats > .tb-notes).side .top .who,
-#workskin .tb.old.side .top .who { margin-left: 0; }
 /* Follow is a small grey square with a plus, with a little gap either side. Same markup: <span class="follow">Follow</span> */
 #workskin .tb:has(> .text > p.who:first-child) .top .follow,
 #workskin .tb:has(> .text > .tb-title:first-child) .top .follow,
@@ -7994,7 +8086,6 @@
 #workskin .tb.buttons-top .stats .stat { position: absolute; top: 31px; margin: 0; transform: translateY(-50%); }
 #workskin .tb.buttons-top .stats .stat.likes { right: 0.9em; }
 #workskin .tb.buttons-top .stats .stat.reblogs { right: 2.9em; }
-#workskin .tb.side.buttons-top .stats .stat { top: 1.4em; }
 
 /* OPTION date-top: the date sits at the top right of the post instead of after the notes. Put the date in a tb-date span:
    <p class="tb-notes"><b>4,812 notes</b> <span class="tb-date">Mar 16th, 2014</span></p>
@@ -8002,7 +8093,6 @@
 #workskin .mob.tb.date-top { position: relative; }
 #workskin .tb.date-top .tb-date { position: absolute; top: 32px; right: 3.2em; transform: translateY(-50%); }
 #workskin .tb.date-top.buttons-top .tb-date { right: 6.4em; }
-#workskin .tb.side.date-top .tb-date { top: 1.75em; }
 #workskin .tb.date-top .top { padding-right: 8.9em; }
 #workskin .tb.date-top.buttons-top .top { padding-right: 12.1em; }
 
@@ -8216,9 +8306,10 @@
 /* ---------- MODULE: GMAIL   (classes: gm) ---------- */
 
 #workskin .gm {
-  background: #ffffff;
-  color: #202124;
-  border: 1px solid #dadce0;
+  padding-bottom: 0.4em;
+  background: #f2ecf6;
+  color: #1d1b20;
+  border: 1px solid #e3dde8;
   border-radius: 14px;
   font-family: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -8240,32 +8331,46 @@
   vertical-align: top;
 }
 
-/* subject line: title, label chip and star */
-#workskin .gm .gm-title { padding: 0.8em 0.4em 0.4em 0.9em; font-size: 1.35em; line-height: 1.25; }
+/* top bar (optional): back on the left, and the buttons on the right.
+   <p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span> <span class="btns"><span class="ic ic-archive">&#128229;</span><span class="ic ic-delete">&#128465;</span><span class="ic ic-unread">&#9993;</span><span class="ic ic-menu">&#8942;</span></span></p> */
+#workskin .gm .mob-header { display: flex; align-items: center; margin: 0; padding: 0.9em 0.9em 0.2em 0.9em; font-size: 1.2em; font-weight: normal; }
+#workskin .gm .mob-header .btns { margin-left: auto; white-space: nowrap; }
+#workskin .gm .mob-header .btns .ic { margin-left: 1.3em; }
+
+/* subject line: title, label chip (on its own line under the title) and star */
+#workskin .gm .gm-title { padding: 0.8em 0.4em 0.6em 0.75em; font-size: 1.45em; line-height: 1.25; }
 
 #workskin .gm .gm-label {
-  display: inline-block;
-  margin-left: 0.4em;
-  padding: 0.1em 0.5em;
+  display: table;
+  margin: 0.35em 0 0 0;
+  padding: 0.25em 0.6em;
   border-radius: 4px;
-  background: #e8eaed;
-  color: #5f6368;
+  background: #e1e2ff;
+  color: #2f3070;
   font-size: 0.55em;
-  vertical-align: middle;
 }
 
 #workskin .gm .gm-star {
-  width: 38px;
-  padding-top: 1em;
+  width: 42px;
+  padding-top: 1.3em;
   text-align: center;
-  color: #5f6368;
+  color: #49454f;
   font-size: 1.2em;
 }
 
-/* one email */
-#workskin .gm .gm-msg { padding: 0.7em 0.9em 0.6em 0.9em; border-top: 1px solid #e8eaed; }
+/* one email: each one is its own card. The first card has round top corners, the last one round bottom corners. */
+#workskin .gm .gm-msg { margin: 0 0.4em 3px 0.4em; padding: 0.9em 0.9em 0.6em 0.9em; border-radius: 4px; background: #fdf7ff; }
+#workskin .gm .gm-msg:first-of-type { border-top-left-radius: 18px; border-top-right-radius: 18px; }
+#workskin .gm .gm-msg:last-child, #workskin .gm .gm-msg:has(+ .gm-footer) { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
 
-#workskin .gm .gm-pfp-cell { width: 46px; }
+/* the top of an email: the picture on the left, the icons centred on the right, the name and date on one line and "to ..." under it */
+#workskin .gm .gm-msg table { display: block; position: relative; min-height: 46px; padding: 0 5.2em 0 58px; box-sizing: border-box; }
+#workskin .gm .gm-msg table:has(.ic-emoji) { padding-right: 7.4em; }
+#workskin .gm .gm-msg tbody, #workskin .gm .gm-msg tr { display: block; }
+#workskin .gm .gm-msg td.gm-from, #workskin .gm .gm-msg td.gm-date { display: inline; }
+#workskin .gm .gm-msg td.gm-to { display: block; }
+
+#workskin .gm .gm-pfp-cell { position: absolute; top: 0; left: 0; width: 46px; }
 
 /* initials by default; colour1-colour10 are the colours (set in the CORE), or put a picture
    or a profile inside it with a pfp span */
@@ -8273,8 +8378,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 46px;
+  height: 46px;
   line-height: 1;
   text-align: center;
   border-radius: 50%;
@@ -8286,50 +8391,50 @@
   font-weight: bold;
 }
 
-#workskin .gm .gm-from { font-weight: bold; line-height: 1.3; padding-top: 1px; }
+#workskin .gm .gm-from { padding-right: 0.3em; font-size: 1.05em; font-weight: normal; line-height: 1.5; }
 
-#workskin .gm .gm-address { font-weight: normal; color: #5f6368; font-size: 0.82em; }
+/* the phone app doesn't show the address */
+#workskin .gm .gm-address { display: none; }
 
-#workskin .gm .gm-date {
-  width: 1%;
-  white-space: nowrap;
-  padding-top: 3px;
-  text-align: right;
-  color: #5f6368;
-  font-size: 0.75em;
-  line-height: 1.3;
-}
+#workskin .gm .gm-date { color: #49454f; font-size: 0.85em; line-height: 1.5; white-space: nowrap; }
 
-#workskin .gm .gm-to { color: #5f6368; font-size: 0.82em; line-height: 1.3; }
+#workskin .gm .gm-to { padding-top: 0.15em; color: #49454f; font-size: 0.9em; line-height: 1.4; }
 
 #workskin .gm .gm-btns {
-  text-align: right;
-  color: #5f6368;
-  letter-spacing: 0.3em;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  color: #49454f;
+  font-size: 1.2em;
+  letter-spacing: 0.6em;
   white-space: nowrap;
 }
+
+#workskin .gm .gm-btns .ic:last-child { margin-right: -0.6em; }
 
 #workskin .gm .gm-body { display: block; padding: 0.6em 0 0.4em 0; line-height: 1.5; }
 
 #workskin .gm .gm-body p { margin: 0.5em 0; }
 
-/* Reply / Reply all / Forward buttons */
-#workskin .gm .gm-footer { display: block; padding: 0.7em 0.9em 0.9em 0.9em; border-top: 1px solid #e8eaed; }
+/* Reply / Reply all / Forward buttons: filled pills */
+#workskin .gm .gm-footer { display: block; padding: 0.6em 0 0.5em 0; }
 
 #workskin .gm table.gm-actions {
   border-collapse: separate;
   border-spacing: 0.4em 0;
-  margin: 0 -0.4em;
+  margin: 0;
   width: 100%;
 }
 
 #workskin .gm table.gm-actions td {
-  border: 1px solid #dadce0;
-  border-radius: 18px;
-  padding: 0.55em 0.2em;
+  border-radius: 999px;
+  padding: 0.75em 0.2em;
+  background: #5d5e73;
   text-align: center;
-  color: #5f6368;
-  font-size: 0.9em;
+  color: #ffffff;
+  font-size: 0.95em;
+  font-weight: bold;
 }
 
 /* ---------- Gmail: Attachments ---------- */
@@ -8368,24 +8473,20 @@
 /* ---------- Gmail: Dark theme (theme-dark) ---------- */
 #workskin .gm.theme-dark .fake-link, #workskin .gm.theme-dark a:not(.tl) { color: #8ab4f8; }
 
-#workskin .gm.theme-dark { background: #202124; color: #e8eaed; border-color: #3c4043; }
+#workskin .gm.theme-dark { background: #201f27; color: #e6e1e5; border-color: #2e2d35; }
 
-#workskin .gm.theme-dark .gm-label { background: #3c4043; color: #bdc1c6; }
+#workskin .gm.theme-dark .gm-label { background: #404275; color: #e0e0ff; }
 
 #workskin .gm.theme-dark .gm-star,
-#workskin .gm.theme-dark .gm-address,
 #workskin .gm.theme-dark .gm-date,
 #workskin .gm.theme-dark .gm-to,
 #workskin .gm.theme-dark .gm-btns {
-  color: #9aa0a6;
+  color: #cac4d0;
 }
 
-#workskin .gm.theme-dark .gm-msg,
-#workskin .gm.theme-dark .gm-footer {
-  border-top-color: #3c4043;
-}
+#workskin .gm.theme-dark .gm-msg { background: #151419; }
 
-#workskin .gm.theme-dark table.gm-actions td { border-color: #5f6368; color: #bdc1c6; }
+#workskin .gm.theme-dark table.gm-actions td { background: #c5c5dd; color: #2e2f42; }
 
 /* ---------- Gmail: Icons ---------- */
 #workskin .gm .ic {
@@ -8425,6 +8526,15 @@
 
 #workskin .gm .mail-attachment.img::before { background-image: url(https://images.squidge.org/images/2026/11/15/image-black.png); }
 
+/* the phone app's "more" is three dots going down */
+#workskin .gm .ic.ic-more,
+#workskin .gm .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-black.png); }
+#workskin .gm .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-black.png); }
+#workskin .gm .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-black.png); }
+#workskin .gm .ic.ic-archive { background-image: url(https://images.squidge.org/images/2026/12/05/archive-black.png); }
+#workskin .gm .ic.ic-delete { background-image: url(https://images.squidge.org/images/2026/12/05/delete-black.png); }
+#workskin .gm .ic.ic-unread { background-image: url(https://images.squidge.org/images/2026/12/05/unread-black.png); }
+
 /* Gmail icons, dark */
 #workskin .gm.theme-dark .ic.ic-star { background-image: url(https://images.squidge.org/images/2026/11/15/star-white.png); }
 
@@ -8432,7 +8542,13 @@
 
 #workskin .gm.theme-dark .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-white.png); }
 
-#workskin .gm.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
+#workskin .gm.theme-dark .ic.ic-more,
+#workskin .gm.theme-dark .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-white.png); }
+#workskin .gm.theme-dark .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
+#workskin .gm.theme-dark .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-white.png); }
+#workskin .gm.theme-dark .ic.ic-archive { background-image: url(https://images.squidge.org/images/2026/12/05/archive-white.png); }
+#workskin .gm.theme-dark .ic.ic-delete { background-image: url(https://images.squidge.org/images/2026/12/05/delete-white.png); }
+#workskin .gm.theme-dark .ic.ic-unread { background-image: url(https://images.squidge.org/images/2026/12/05/unread-white.png); }
 
 #workskin .gm.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
 
@@ -8443,6 +8559,29 @@
 #workskin .gm.theme-dark .mail-attachment.doc::before { background-image: url(https://images.squidge.org/images/2026/11/15/document-white.png); }
 
 #workskin .gm.theme-dark .mail-attachment.img::before { background-image: url(https://images.squidge.org/images/2026/11/15/image-white.png); }
+
+/* a round emoji button (optional) at the end of the Reply / Forward row: <td><span class="ic ic-emoji">&#9786;</span></td> */
+#workskin .gm table.gm-actions td:has(> .ic-emoji:only-child) { width: 2.6em; padding: 0.75em 0; }
+#workskin .gm table.gm-actions .ic.ic-emoji { width: 1.25em; height: 1.25em; }
+
+/* folded (optional): an earlier email shown shut, as a grey two-line preview. Add folded to its gm-msg: <div class="gm-msg folded"> */
+#workskin .gm .gm-msg.folded table { min-height: 0; padding-right: 0; }
+#workskin .gm .gm-msg.folded td.gm-to,
+#workskin .gm .gm-msg.folded td.gm-btns,
+#workskin .gm .gm-msg.folded .mail-field { display: none; }
+#workskin .gm .gm-msg.folded .gm-body { max-height: 3em; min-height: 1.8em; padding: 0 0 0.3em 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
+#workskin .gm .gm-msg.folded .gm-body p { display: inline; margin: 0 0.3em 0 0; }
+#workskin .gm.theme-dark .gm-msg.folded .gm-body { color: #cac4d0; }
+
+/* icons on the filled Reply / Forward pills: white in light mode, black in dark mode */
+#workskin .gm table.gm-actions .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-white.png); }
+#workskin .gm table.gm-actions .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-white.png); }
+#workskin .gm table.gm-actions .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
+#workskin .gm table.gm-actions .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-white.png); }
+#workskin .gm.theme-dark table.gm-actions .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-black.png); }
+#workskin .gm.theme-dark table.gm-actions .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-black.png); }
+#workskin .gm.theme-dark table.gm-actions .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-black.png); }
+#workskin .gm.theme-dark table.gm-actions .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }
 
 /* <<<<<<<<<< MODULE: Gmail (end) <<<<<<<<<< */
 
@@ -9052,7 +9191,7 @@
 }
 
 /* the round picture: a plain Discord blue circle, a colour from colour1 to colour10, or a pfp span inside it.
-   Initials work the same as every other app: <p class="avatar colour4">HP</p> */
+   Initials work the same as every other app: <p class="avatar colour7">KG</p> */
 #workskin .dc .avatar {
   display: flex;
   align-items: center;
@@ -9062,16 +9201,14 @@
   border-radius: 50%;
   overflow: hidden;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: bold;
   line-height: 1;
   background-color: rgb(88, 101, 242);
 }
 
-/* initials are white on every circle, light or dark */
+/* initials are white on the blue circle, light or dark */
 #workskin .dc .avatar,
-#workskin .dc.theme-dark .avatar,
-#workskin .dc .face,
-#workskin .dc.theme-dark .face { color: #ffffff; }
+#workskin .dc.theme-dark .avatar { color: #ffffff; }
 
 #workskin .dc .who .time { margin-left: 0.5rem; }
 
@@ -9126,7 +9263,7 @@
 /* ---- Group DMs
    Two people's pictures overlapping, in the header or at the start. Put them in a avatars span,
    in place of the one avatar. A group with its own picture uses one avatar as usual.
-   <span class="avatars"><span class="avatar"><span class="pfp pfp-ilya"></span></span><span class="avatar colour4">HP</span></span> */
+   <span class="avatars"><span class="avatar"><span class="pfp pfp-ilya"></span></span><span class="avatar"><span class="pfp pfp-hayden"></span></span></span> */
 #workskin .dc .avatars { display: block; position: relative; }
 
 #workskin .dc .avatars .avatar { position: absolute; top: 0; left: 0; margin: 0; }
@@ -10354,7 +10491,7 @@
 /* a chat: the top bar (back, picture, name and "Active now", call buttons), the messages, and the message bar */
 #workskin .mob.fbm { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }
 #workskin .fbm .mob-header { display: flex; align-items: center; padding: 0.55em 0.8em; border-bottom: 1px solid #e4e6eb; font-weight: normal; text-align: left; }
-#workskin .fbm .avatar { display: flex; flex: none; align-items: center; justify-content: center; position: relative; width: 36px; height: 36px; border-radius: 50%; background-color: #8a8d91; color: #ffffff; font-size: 0.8em; font-weight: bold; }
+#workskin .fbm .avatar { display: flex; flex: none; align-items: center; justify-content: center; position: relative; width: 36px; height: 36px; border-radius: 50%; background-color: #8a8d91; color: #000000; font-size: 0.8em; font-weight: bold; }
 #workskin .fbm .avatar .pfp { border-radius: 50%; }
 /* the green dot: add online to the picture */
 #workskin .fbm .avatar.online::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border: 2px solid #ffffff; border-radius: 50%; background: #31a24c; }
@@ -10556,7 +10693,8 @@
 #workskin .mob.fb.fbc13,
 #workskin .fbc13 .mob.fb { border: 1px solid #c4cde0; border-radius: 3px; color: #141823; }
 #workskin .fb-feed.fbc13 .mob.fb { margin: 0.55em 0.5em; }
-#workskin .fbc13 .avatar { border-radius: 0; }
+#workskin .fbc13 .avatar,
+#workskin .fbc13 .avatar .pfp { border-radius: 0; }
 #workskin .fbc13 .top .who { color: #3b5998; }
 #workskin .fbc13 .top .detail,
 #workskin .fbc13 .counts { color: #9197a3; }
@@ -10917,7 +11055,7 @@
 /* a deleted or removed comment: add deleted. Write [deleted] as the name and the reason as the words, and it all goes grey */
 #workskin .rd .comment.deleted > .top .who,
 #workskin .rd .comment.deleted > .main { color: #8ba2ad; font-weight: normal; }
-#workskin .rd .comment.deleted > .top .avatar { background-color: #c8d2d6; }
+#workskin .rd .comment.deleted > .top .avatar { background-color: #c8d2d6; color: #000000 !important; }
 #workskin .rd .comment.deleted > .bottom { opacity: 0.45; }
 
 /* ---------- Reddit: Dark ---------- */
@@ -10972,7 +11110,7 @@
 #workskin .rd.theme-dark .tag.op { color: #8ab4f8; }
 #workskin .rd.theme-dark .comment.deleted > .top .who,
 #workskin .rd.theme-dark .comment.deleted > .main { color: #6b7f88; }
-#workskin .rd.theme-dark .comment.deleted > .top .avatar { background-color: #3e4a50; }
+#workskin .rd.theme-dark .comment.deleted > .top .avatar { background-color: #3e4a50; color: #ffffff !important; }
 
 #workskin .rd.theme-dark .photo .img-desc,
 #workskin .rd.theme-dark .link-img .img-desc,

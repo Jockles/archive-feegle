@@ -87,14 +87,15 @@
 }
 
 /* initials from a profile: #workskin .pfp.pfp-holster::before { content: "AB"; } puts AB in the
-   middle of the circle, in white, sized to fit whichever app it's in */
+   middle of the circle, sized to fit whichever app it's in. They take the circle's text colour:
+   set color: #ffffff or #000000 on the profile's .pfp rule along with its background-color */
 #workskin .pfp::before {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
-  color: #ffffff;
+  color: inherit;
   font-weight: bold;
   font-size: 0.8em;
   line-height: 1;
@@ -307,6 +308,24 @@
 #workskin a.tl.egg:focus,
 #workskin a.tl.egg:active { cursor: text; }
 
+/* ---- pictures: <a class="tl pic" href="#t7">, a still that turns into a GIF ---- */
+#workskin a.tl.pic,
+#workskin a.tl.pic:link,
+#workskin a.tl.pic:visited,
+#workskin a.tl.pic:hover,
+#workskin a.tl.pic:focus,
+#workskin a.tl.pic:active {
+  border-bottom: 0;
+  outline: 0;
+  cursor: pointer;
+}
+
+#workskin a.tl.pic img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
 /* ---------- PROFILES: one character, set once, used in every module ---------- */
 
 /* a handle, name or email address looks like the text around it, whatever it sits inside */
@@ -455,17 +474,25 @@
 
 /* PROFILE: Holster - initials in his circle, a different circle colour on each app, and a picture on Twitter/X
    (picture from the Check Please! Wiki: https://omgcheckplease.fandom.com/wiki/Adam_Birkholtz) */
-#workskin .pfp.pfp-holster { background-color: #138a72; }
+#workskin .pfp.pfp-holster { background-color: #138a72; color: #000000; }
 #workskin .pfp.pfp-holster::before { content: "AB"; }
 #workskin .tw .pfp.pfp-holster::before, #workskin .tw-reply .pfp.pfp-holster::before, #workskin .twdm .pfp.pfp-holster::before, #workskin .ig .pfp.pfp-holster::before, #workskin .twc12 .pfp.pfp-holster::before, #workskin .twc16 .pfp.pfp-holster::before { display: none; }
-#workskin .tw .pfp.pfp-holster, #workskin .tw-reply .pfp.pfp-holster, #workskin .twdm .pfp.pfp-holster, #workskin .twc12 .pfp.pfp-holster, #workskin .twc16 .pfp.pfp-holster { background-image: url(https://images.squidge.org/images/2026/12/05/Holster.webp); }
-#workskin .ig .pfp.pfp-holster, #workskin .igdm .pfp.pfp-holster { background-color: #c13584; }
-#workskin .tb .pfp.pfp-holster { background-color: #35465c; }
-#workskin .dc .pfp.pfp-holster { background-color: #5865f2; }
+#workskin .tw .pfp.pfp-holster, #workskin .tw-reply .pfp.pfp-holster, #workskin .twdm .pfp.pfp-holster, #workskin .twc12 .pfp.pfp-holster, #workskin .twc16 .pfp.pfp-holster { background-image: url(https://images.squidge.org/images/2026/12/05/Holster.png); }
+#workskin .ig .pfp.pfp-holster, #workskin .igdm .pfp.pfp-holster { background-color: #c13584; color: #ffffff; }
+#workskin .tb .pfp.pfp-holster { background-color: #35465c; color: #ffffff; }
+#workskin .dc .pfp.pfp-holster { background-color: #5865f2; color: #ffffff; }
 #workskin .wa .who.pfp-holster, #workskin .dc .who.pfp-holster, #workskin .dc .chat-name.pfp-holster { color: #1aa386; }
 #workskin .name.pfp-holster::before { content: "Holster"; }
 #workskin .handle.pfp-holster::after { content: "HolsterInLaw"; }
 #workskin .email.pfp-holster::after { content: "birka@samwellU.edu"; }
+
+/* PROFILE: Hayden - no picture, just his initials in a blue circle */
+#workskin .pfp.pfp-hayden { background-color: #3b5ea8; color: #ffffff; }
+#workskin .pfp.pfp-hayden::before { content: "HP"; }
+#workskin .wa .who.pfp-hayden, #workskin .dc .who.pfp-hayden, #workskin .dc .chat-name.pfp-hayden { color: #4f74c4; }
+#workskin .name.pfp-hayden::before { content: "Hayden"; }
+#workskin .handle.pfp-hayden::after { content: "haydenpike"; }
+#workskin .ig .handle.pfp-hayden::after, #workskin .igdm .handle.pfp-hayden::after { content: "hayden.pike"; }
 
 /* PROFILE: Rose - her public accounts (Twitter/X and Instagram) use her full name, and she has a private second account on Instagram, acc-private. */
 #workskin .pfp.pfp-rose { background-color: #c2416b; background-image: url(https://images.squidge.org/images/2026/12/05/RoseHeadshot.jpg); }
@@ -536,7 +563,8 @@
 
 /* ---------- COLOURS: colour1 to colour10 ---------- */
 
-/* picture circles (the same in light and dark) */
+/* picture circles (the same in light and dark). The initials in each one are black or white, whichever stands out more
+   against that colour. !important makes sure they win over each app's own initials colour. */
 #workskin .mob .avatar.colour1,
 #workskin .tw .avatar.colour1,
 #workskin .tw-reply .avatar.colour1,
@@ -547,7 +575,10 @@
 #workskin .gm .gm-pfp.colour1,
 #workskin .ig .avatar.colour1,
 #workskin .ig-feed .avatar.colour1,
-#workskin .face.colour1 { background-color: #b5733a; }
+#workskin .tw-feed .tw-me.colour1,
+#workskin .twc16-feed .tw-me.colour1,
+#workskin .tb .voted.colour1,
+#workskin .face.colour1 { background-color: #b5733a; color: #000000 !important; }
 
 #workskin .mob .avatar.colour2,
 #workskin .tw .avatar.colour2,
@@ -559,7 +590,10 @@
 #workskin .gm .gm-pfp.colour2,
 #workskin .ig .avatar.colour2,
 #workskin .ig-feed .avatar.colour2,
-#workskin .face.colour2 { background-color: #3a3a3c; }
+#workskin .tw-feed .tw-me.colour2,
+#workskin .twc16-feed .tw-me.colour2,
+#workskin .tb .voted.colour2,
+#workskin .face.colour2 { background-color: #3a3a3c; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour3,
 #workskin .tw .avatar.colour3,
@@ -571,7 +605,10 @@
 #workskin .gm .gm-pfp.colour3,
 #workskin .ig .avatar.colour3,
 #workskin .ig-feed .avatar.colour3,
-#workskin .face.colour3 { background-color: #7a2b4e; }
+#workskin .tw-feed .tw-me.colour3,
+#workskin .twc16-feed .tw-me.colour3,
+#workskin .tb .voted.colour3,
+#workskin .face.colour3 { background-color: #7a2b4e; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour4,
 #workskin .tw .avatar.colour4,
@@ -583,7 +620,10 @@
 #workskin .gm .gm-pfp.colour4,
 #workskin .ig .avatar.colour4,
 #workskin .ig-feed .avatar.colour4,
-#workskin .face.colour4 { background-color: #2f7d6b; }
+#workskin .tw-feed .tw-me.colour4,
+#workskin .twc16-feed .tw-me.colour4,
+#workskin .tb .voted.colour4,
+#workskin .face.colour4 { background-color: #2f7d6b; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour5,
 #workskin .tw .avatar.colour5,
@@ -595,7 +635,10 @@
 #workskin .gm .gm-pfp.colour5,
 #workskin .ig .avatar.colour5,
 #workskin .ig-feed .avatar.colour5,
-#workskin .face.colour5 { background-color: #3b5ea8; }
+#workskin .tw-feed .tw-me.colour5,
+#workskin .twc16-feed .tw-me.colour5,
+#workskin .tb .voted.colour5,
+#workskin .face.colour5 { background-color: #3b5ea8; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour6,
 #workskin .tw .avatar.colour6,
@@ -607,7 +650,10 @@
 #workskin .gm .gm-pfp.colour6,
 #workskin .ig .avatar.colour6,
 #workskin .ig-feed .avatar.colour6,
-#workskin .face.colour6 { background-color: #6b4fa0; }
+#workskin .tw-feed .tw-me.colour6,
+#workskin .twc16-feed .tw-me.colour6,
+#workskin .tb .voted.colour6,
+#workskin .face.colour6 { background-color: #6b4fa0; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour7,
 #workskin .tw .avatar.colour7,
@@ -619,7 +665,10 @@
 #workskin .gm .gm-pfp.colour7,
 #workskin .ig .avatar.colour7,
 #workskin .ig-feed .avatar.colour7,
-#workskin .face.colour7 { background-color: #a8383b; }
+#workskin .tw-feed .tw-me.colour7,
+#workskin .twc16-feed .tw-me.colour7,
+#workskin .tb .voted.colour7,
+#workskin .face.colour7 { background-color: #a8383b; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour8,
 #workskin .tw .avatar.colour8,
@@ -631,7 +680,10 @@
 #workskin .gm .gm-pfp.colour8,
 #workskin .ig .avatar.colour8,
 #workskin .ig-feed .avatar.colour8,
-#workskin .face.colour8 { background-color: #4e7a2c; }
+#workskin .tw-feed .tw-me.colour8,
+#workskin .twc16-feed .tw-me.colour8,
+#workskin .tb .voted.colour8,
+#workskin .face.colour8 { background-color: #4e7a2c; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour9,
 #workskin .tw .avatar.colour9,
@@ -643,7 +695,10 @@
 #workskin .gm .gm-pfp.colour9,
 #workskin .ig .avatar.colour9,
 #workskin .ig-feed .avatar.colour9,
-#workskin .face.colour9 { background-color: #8c6d1f; }
+#workskin .tw-feed .tw-me.colour9,
+#workskin .twc16-feed .tw-me.colour9,
+#workskin .tb .voted.colour9,
+#workskin .face.colour9 { background-color: #8c6d1f; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour10,
 #workskin .tw .avatar.colour10,
@@ -655,7 +710,10 @@
 #workskin .gm .gm-pfp.colour10,
 #workskin .ig .avatar.colour10,
 #workskin .ig-feed .avatar.colour10,
-#workskin .face.colour10 { background-color: #2a7390; }
+#workskin .tw-feed .tw-me.colour10,
+#workskin .twc16-feed .tw-me.colour10,
+#workskin .tb .voted.colour10,
+#workskin .face.colour10 { background-color: #2a7390; color: #ffffff !important; }
 
 /* names: a bit brighter than the circles, so they are easy to read as text.
    In a WhatsApp quoted reply, the colour goes on the line down the side and the name. */
@@ -850,7 +908,8 @@
   overflow: hidden;
   vertical-align: middle;
   font-size: 0.55em;
-  color: #ffffff;
+  font-weight: bold;
+  color: #000000;
   background-color: #8a8a8a;
 }
 
@@ -1144,12 +1203,13 @@
   margin: 0;
   border-radius: 50%;
   overflow: hidden;
-  background-color: #8e8e93;
-  color: #ffffff;
   font-size: 0.72em;
   font-weight: bold;
   line-height: 1;
 }
+
+/* the grey circle on its own, so a colour word still works in the header */
+#workskin .imsg .avatar { background-color: #8e8e93; color: #000000; }
 
 #workskin .imsg .mob-header .avatar {
   width: 40px;

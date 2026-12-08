@@ -103,72 +103,6 @@
 
 #workskin .tb .text > .tb-reblog:first-child { border-top: 0; }
 
-/* the ask and answer boxes: <div class="tb-ask"> */
-#workskin .tb .tb-ask {
-  display: block;
-  position: relative;
-  background: #f5f5f5;
-  border-radius: 8px;
-  padding: 0.8em 0.9em 0.4em 0.9em;
-  margin: 0.6em 50px 0.6em 0.9em;
-}
-
-/* little pointer on the right edge of an ask box, towards the square picture */
-#workskin .tb .tb-ask::after {
-  content: '';
-  position: absolute;
-  top: 1.2em;
-  right: -6px;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 6px 0 6px 7px;
-  border-color: transparent transparent transparent #f5f5f5;
-}
-
-#workskin .tb .tb-asker {
-  display: block;
-  margin: 0 0 0.6em 0;
-  padding-right: 2.8em;
-  color: #6b6b6b;
-}
-
-#workskin .tb .tb-asker b { font-weight: bold; color: #6b6b6b; }
-
-#workskin .tb .text .tb-ask p { margin: 0.5em 0; padding: 0; }
-
-/* small square picture at the top right of an ask box */
-#workskin .tb .tb-ask-pfp {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  top: 0.8em;
-  right: -36px;
-  width: 28px;
-  height: 28px;
-  line-height: 1;
-  text-align: center;
-  border-radius: 50%;
-  background-color: #8a8a8a;
-  font-family: Arial, Helvetica, sans-serif;
-  background-size: cover;
-  background-position: center;
-  color: #ffffff;
-  font-size: 0.75em;
-  font-weight: bold;
-}
-
-/* ROUNDED SQUARE PICTURES: on Tumblr, each blog picks a circle or a rounded square for its picture, and it's the same everywhere that blog shows up. */
-#workskin .tb .avatar.square,
-#workskin .tb .tb-ask-pfp.square,
-#workskin .tb .square .pfp { border-radius: 15%; }
-
-/* the share button only takes the room it needs, at the right-hand end: add right to its stat */
-#workskin .tb .stat.right { flex: none; }
-
-#workskin .tb .stat.right .ic { margin-right: 0; }
-
 /* ---- clickable buttons: <details class="stat likes tog"> with the button in its summary ---- */
 
 /* poll: in text, the question as a paragraph, then each option as */
@@ -247,7 +181,7 @@
 
 #workskin .tb .poll-results { display: block; position: absolute; top: 0; left: 0; right: 0; z-index: 1; background: #ffffff; }
 
-#workskin .tb .voted { display: block; flex: none; width: 1.3em; height: 1.3em; margin-left: auto; }
+#workskin .tb .voted { display: flex; flex: none; align-items: center; justify-content: center; width: 2.17em; height: 2.17em; margin-left: auto; overflow: hidden; border-radius: 50%; background-color: #8a8a8a; color: #000000; font-size: 0.6em; font-weight: bold; line-height: 1; }
 
 #workskin .tb .opt .voted + .pct { margin-left: 0; }
 
@@ -374,8 +308,6 @@
 
 #workskin .tb.theme-dark .tb-reblog { border-top-color: #2c2c2c; }
 
-#workskin .tb.theme-dark .tb-ask { background: #272727; }
-
 #workskin .tb.theme-dark .text .opt.results { background-color: #2a2a2a; }
 
 #workskin .tb.theme-dark .text .opt.results { background-image: linear-gradient(#404040, #404040); }
@@ -386,15 +318,7 @@
 
 #workskin .tb.theme-dark .poll-results { background: #1f1f1f; }
 
-#workskin .tb.theme-dark .tb-asker,
-#workskin .tb.theme-dark .tb-asker b {
-  color: #a8a8a8;
-}
-
-#workskin .tb.theme-dark .tb-ask::after { border-left-color: #272727; }
-
 /* ---------- Tumblr: Icons ---------- */
-
 
 /* the app screen's top bar and bottom buttons. They always sit on the feed colour, so they don't change with the theme. */
 #workskin .tb-feed .header .ic,
@@ -447,7 +371,5 @@
 }
 
 /* Tumblr icons, dark */
-#workskin .tb.theme-dark .ic.ic-share-up { background-image: url(https://images.squidge.org/images/2026/11/15/share-up-white.png); }
-#workskin .tb.theme-dark .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
 
 /* <<<<<<<<<< MODULE: Tumblr (end) <<<<<<<<<< */

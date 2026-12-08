@@ -21,7 +21,7 @@
 
   var EXAMPLES = [
     ["shane", "Shane"], ["ilya", "Ilya"], ["luca", "Luca"], ["rose", "Rose"],
-    ["yuna", "Yuna"], ["zim", "Jack Zimmerman"], ["holster", "Holster"], ["stan", "Stan"]
+    ["yuna", "Yuna"], ["hayden", "Hayden"], ["zim", "Jack Zimmerman"], ["holster", "Holster"], ["stan", "Stan"]
   ];
   var COLOURS = { 1: "#b8651f", 2: "#5f6368", 3: "#b03a6f", 4: "#1f8a72", 5: "#2f68c8",
     6: "#7b52c4", 7: "#c0392b", 8: "#4a8a25", 9: "#9a7412", 10: "#1f7fa3" };
@@ -420,7 +420,9 @@
   function mobHead(b) {
     // iMessage can have the other person's picture above their name (one-to-one chats only)
     var o = b.type === "imsg" && b.headPic && !b.group ? others(b) : [];
-    var pic = !o.length ? "" : isProfile(o[0]) || picUrl(o[0].pic) ? circle("avatar", o[0]) : '<span class="avatar">' + esc(initials(o[0])) + '</span><span class="hide"> </span>';
+    var pic = !o.length ? "" : isProfile(o[0]) || picUrl(o[0].pic) ? circle("avatar", o[0]) :
+      // initials: in their colour (older chats had a plain grey circle, and keep it)
+      (b.headGrey ? '<span class="avatar">' + esc(initials(o[0])) + "</span>" : circle("avatar", o[0])) + '<span class="hide"> </span>';
     return '<p class="mob-header">' + pic + headTitle(b) + '<span class="hide"> - </span>' +
       (b.sub.trim() ? "<span>" + esc(b.sub.trim()) + "</span>" : "") + "</p>";
   }
@@ -813,7 +815,7 @@
       return ['<div class="call' + (m.ongoing ? " ongoing" : m.missed ? " missed" : "") + '">', '  <p class="ic ic-phone">&#128222;</p>',
         "  <p><b>" + fmt(t(m.text) || (m.ongoing ? "Ongoing Call" : m.missed ? "Missed call" : "Call Ended")) + "</b></p>",
         '  <p class="length">' + esc(t(m.callLen)) + "</p>"].concat(fc.length && !m.missed ? ['  <p class="faces">' + fc.map(function (c) {
-          return isProfile(c) ? '<span class="face"><span class="pfp pfp-' + slugOf(c) + '"></span></span>' : '<span class="face ' + colourClass(c) + '">' + esc(initials(c)) + "</span>";
+          return isProfile(c) ? '<span class="face"><span class="pfp pfp-' + slugOf(c) + '"></span></span>' : circle("face", c);
         }).join("") + "</p>"] : []).concat(["</div>"]).join("\n");
     }
     if (m.from === "dcjoin") {
@@ -1304,7 +1306,7 @@
   // pictures in rows: "1 2" is one on its own, then two side by side
   // a video: the still (the first picture) with a play button, or the real video, in a photos box marked video
   function tbPhotos(m, only) {
-    if (m.vidMode === "real" && t(m.dcVideoSrc)) return ['<div class="photos video">', '<p class="tb-row">', '<span class="photo">' + dcVideoTag(m.dcVideoSrc, m.dcVideoTitle) + "</span>", "</p>", "</div>"];
+    if (m.vidMode === "real" && t(m.dcVideoSrc)) return ['<div class="photos video">', '<p class="tb-row">', '<span class="photo">' + waVideoTag(m.dcVideoSrc, m.dcVideoTitle) + "</span>", "</p>", "</div>"].concat(t(m.vDesc) ? ['<p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>"] : []);
     var ps = (only || m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); });
     if (!ps.length) return [];
     if (m.vidMode === "still") ps = ps.slice(0, 1);
@@ -1330,6 +1332,8 @@
     });
     x.text = lines.join("\n");
   }
+  // Tumblr words: **bold** and *italics* as well
+  function tbFmt(text) { return fmt(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>"); }
   function tbParas(text, x) {
     var L = [], put = false, lines = t(text).split(/\n/).map(t).filter(Boolean), all = x && !(x.vidMode === "real" && t(x.dcVideoSrc)) && x.vidMode !== "still" ? x.photos || [] : [], used = [];
     lines.forEach(function (line) { var k = line.match(/^\[picture (\d+)\]$/); if (k && all[k[1] - 1]) used.push(all[k[1] - 1]); });
@@ -1338,7 +1342,7 @@
       var k = line.match(/^\[picture (\d+)\]$/);
       if (line === "[photos]") { L = L.concat(rest); put = true; }
       else if (k) { if (all[k[1] - 1]) L = L.concat(tbPhotos({}, [all[k[1] - 1]])); }
-      else L.push("<p>" + fmt(line) + "</p>");
+      else L.push("<p>" + tbFmt(line) + "</p>");
     });
     return put ? L : L.concat(rest);
   }
@@ -1349,12 +1353,14 @@
   // an original post: just its words
   // a reblog chain: each blog's name, then a box holding the post they reblogged and what they added (the original post's words in a box of their own);
   // the newest blog's words go last, with no name or box (the top line says who)
-  function tbNest(chain, m, own) {
-    if (!chain.length) return own; // an original post: just its words (the top line says who)
+  // (orig: an ask, quote or chat, which goes with the first post: innermost, before its words)
+  function tbNest(chain, m, own, orig) {
+    orig = orig || [];
+    if (!chain.length) return orig.concat(own); // an original post: just its words (the top line says who)
     var unit = [];
-    chain.forEach(function (e) {
+    chain.forEach(function (e, i) {
       var c = char(e.who);
-      unit = tbSaid(c, accOf(c, e.acc, "tb")).concat(['<div class="tb-quoted">'], unit, tbParas(e.text, e), ["</div>"]);
+      unit = tbSaid(c, accOf(c, e.acc, "tb")).concat(['<div class="tb-quoted">'], unit, i ? [] : orig, tbParas(e.text, e), ["</div>"]);
     });
     return unit.concat(own);
   }
@@ -1375,23 +1381,25 @@
     if (!m.noTop && c) L = L.concat(tbBlogLine("top", { who: m.from, acc: m.acc, reblog: m.reblog && !tbIsOld(b, m), follow: m.follow, checks: tbIsOld(b, m) ? "" : m.checks, noMenu: m.noMenu, quiet: quiet ? rbFrom : "" },
       (t(m.rbFrom) && !quiet ? "Reblogged <b>" + esc(t(m.rbFrom)) + "</b> &middot; " : "") + esc(t(m.time))));
     var T = [];
-    if (t(m.title)) T.push('<p class="tb-title">' + fmt(t(m.title)) + "</p>");
+    if (t(m.title)) T.push('<p class="tb-title">' + tbFmt(t(m.title)) + "</p>");
     var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), own = dropOwn ? [] : tbParas(m.text, m), old = tbIsOld(b, m);
     // old style: with nothing added, the post is just the one they reblogged, as it was
-    if (old) { T = T.concat(tbNest(chain, m, own)); own = []; }
-    else chain.forEach(function (e) {
+    if (!old) chain.forEach(function (e) {
       T.push('<div class="tb-reblog">');
       T = T.concat(tbBlogLine("tb-blog", e, esc(t(e.time))), tbParas(e.text, e), ["</div>"]);
     });
-    if (!old) (m.asks || []).forEach(function (q) {
+    // an ask, quote or chat: after any reblogs on a new-style post; with the first post on an old-style one
+    var T0 = T; T = [];
+    (m.asks || []).forEach(function (q) {
       var qc = char(q.who); if (!qc) return;
       var qa = accOf(qc, q.acc, "tb");
       T.push('<div class="tb-ask">', '<p class="tb-asker">' + tbAskPfp(qc, qa) + '<span class="hide"> </span><b>' + tbNameHTML(qc, qa) + "</b> " + esc(t(q.verb) || "asked") + ":</p>");
       T = T.concat(tbParas(q.text), ["</div>"]);
     });
-    if (t(m.quote) && !old) { T.push('<p class="quote">' + fmt(t(m.quote)) + "</p>"); if (t(m.source)) T.push('<p class="tb-source">&mdash; ' + fmt(t(m.source)) + "</p>"); }
+    if (t(m.quote)) { T.push('<p class="quote">' + tbFmt(t(m.quote)) + "</p>"); if (t(m.source)) T.push('<p class="tb-source">&mdash; ' + tbFmt(t(m.source)) + "</p>"); }
     var chat = t(m.chat).split(/\n/).map(t).filter(Boolean);
-    if (chat.length && !old) T = T.concat(['<div class="tb-chat">'], chat.map(function (l) { var k = l.match(/^([^:]+):\s*(.*)$/); return k ? "<p><b>" + esc(k[1]) + ":</b> " + fmt(k[2]) + "</p>" : "<p>" + fmt(l) + "</p>"; }), ["</div>"]);
+    if (chat.length) T = T.concat(['<div class="tb-chat">'], chat.map(function (l) { var k = l.match(/^([^:]+):\s*(.*)$/); return k ? "<p><b>" + esc(k[1]) + ":</b> " + tbFmt(k[2]) + "</p>" : "<p>" + tbFmt(l) + "</p>"; }), ["</div>"]);
+    if (old) { T = T0.concat(tbNest(chain, m, own, T)); own = []; } else T = T0.concat(T);
     T = T.concat(own);
     // a poll goes last, after the words (old Tumblr had no polls, but one can still go on an old-style post)
     if (t(m.poll) && has(m, "hasPoll")) { pollTb = { who: char(m.pollVoter) }; try { T = T.concat(twPoll(m)); } finally { pollTb = null; } }
@@ -2692,18 +2700,18 @@
   var ALT = "A few words saying what's in the picture. Screen readers read this out for anyone who can't see it.";
   var HELP = {
     "cast.N.name": "The character's name, the way you want it to show in the chats.",
-    "cast.N.kind": "'One-off' is the quickest: they just get a coloured circle. Pick 'New profile' if they turn up in lots of chats or apps, so they look the same everywhere. 'Edit an existing profile' uses one of the tutorial's example characters, or a profile you've added through the CSS upload.",
+    "cast.N.kind": "'One-off' is the quickest: a coloured circle with their initials, or a picture, written straight into the chat, with no CSS. Pick 'New profile' if they turn up in lots of chats or apps, so they look the same everywhere. 'Edit an existing profile' uses one of the tutorial's example characters, or a profile you've added through the CSS upload.",
     "cast.N.colour": "The colour of their circle, which shows their initials. If you add a picture link below, the picture is used instead.",
     "cast.N.showInitials": "The letters in the coloured circle. Leave the box empty to use the first letter of their name, or untick it for an empty circle. A picture link replaces the circle and its letters.",
     "cast.N.pic": "Optional. A picture replaces the coloured circle and initials as their profile picture, so the colour and initials above won't show. " + PIC,
     "cast.N.alt": ALT,
     "cast.N.land": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
     "cast.N.num": "Only for WhatsApp. Someone who isn't saved in the phone shows as a phone number instead of a name. Leave it empty otherwise.",
-    "cast.N.example": "Pick which profile to use. Your own profiles (from the profile CSS box) come first, then the skin's examples, marked '(example)'.",
+    "cast.N.example": "Pick which profile to use. Your own profiles (added with '+ Add existing profiles') come first, then the skin's examples, marked '(example)'.",
     "ownOnly": "Takes the skin's example profiles, like 'Ilya (example)', out of the 'Which one' lists, so you only pick from the profiles in your profile CSS box.",
     "cast.N.prof.slug": "A short label for this profile that the skin uses to find it. Small letters, numbers and dashes only, no spaces. It's filled in from the name for you.",
     "cast.N.prof.pic": "A picture for their circle in every app. " + PIC,
-    "cast.N.prof.piccol": "The circle's colour when there's no picture, or while the picture loads.",
+    "cast.N.prof.piccol": "The circle's colour when there's no picture, or while the picture loads. Their initials on it are black or white, whichever is easier to read on that colour.",
     "cast.N.prof.namecol": "The colour of their name in WhatsApp groups and on Discord.",
     "cast.N.prof.handle": "Their username on apps like Instagram and Tumblr, without the @.",
     "cast.N.prof.email": "Their email address, for the email apps. It doesn't have to be real.",
@@ -2798,7 +2806,7 @@
     "blocks.N.msgs.N.photos.N.land": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
     "blocks.N.msgs.N.link.land": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
     "blocks.N.msgs.N.nameAs": "Leave it empty to show their username. A name too long to fit on one line at phone width is cut short with \"…\" for you, the way the app does.",
-    "blocks.N.msgs.N.verified:tw": "The blue tick after the name, for a verified account.",
+    "blocks.N.msgs.N.verified:tw": "The blue tick after the name, for a verified account. If their profile already has a tick, they'll get two. To take a tick off a profile, edit the profile itself.",
     "blocks.N.msgs.N.locked:tw": "A padlock after the name, for an account only its followers can see. Private tweets can't be reposted, so the repost button fades out.",
     "blocks.N.msgs.N.fan:tw": "A small grey line under the name, like a label the account gives itself. Tick 'Fan account mask' to put the theatre mask before it, the way X marks fan accounts.",
     "blocks.N.msgs.N.fanMask:tw": "The little theatre mask X puts before 'Fan account'. Only tick it when the grey line says 'Fan account'.",
@@ -2808,6 +2816,9 @@
     // Tumblr
     "blocks.N.scroll:tb": "For a long post or dashboard. 'Scroll inside the phone' keeps it phone-sized and readers scroll. 'Show it all' makes it as long as it needs to be.",
     "blocks.N.script:tb": "The quickest way to add posts. Put each post on its own line: the blog, a colon, then the post, like 'Luca: the fridge saga continues'. Then press 'Add these posts', and they're added to the list above.",
+    "blocks.N.pov:fb": "Whose phone it is. Their picture goes by 'What's on your mind?' at the top of the feed.",
+    "blocks.N.scroll:fb": "For a long feed or post. Scrolling inside keeps it a set height and readers scroll inside it. 'Show it all' makes it as long as it needs to be.",
+    "blocks.N.script:fb": "The quickest way to add posts. Put each post on its own line: the name, a colon, then the post, like 'Rose: Night shoots all week. Someone please send snacks'. Then press 'Add these posts', and they're added to the list above.",
     "blocks.N.msgs.N.from:fb": "Who's posting. Their picture and name go at the top: from their profile, or the picture and name in the cast.",
     "blocks.N.msgs.N.time:fb": "When it was posted, like '2h' or 'Yesterday at 21:04'. It goes under their name.",
     "blocks.N.msgs.N.aud:fb": "The little picture after the time: the globe for a public post, two people for friends only, or a lock for only them.",
@@ -2844,7 +2855,6 @@
     "blocks.N.msgs.N.fbOn:fb": "The number Like shows once a reader clicks it. Leave it empty and it's one more than the reactions, or one less if the post starts liked. Type it for numbers like 1.2K.",
     "blocks.N.msgs.N.fbC:fb": "How many comments. It shows on the Comment button, and doesn't have to match the comments below.",
     "blocks.N.msgs.N.fbS:fb": "How many shares. It shows on the Share button.",
-    "blocks.N.msgs.N.liked:fb": "Tick this if the person reading has liked it: the Like button goes blue.",
     "blocks.N.msgs.N.sortOn:fb": "The 'Most relevant' line above the comments. Type other words in the box to change it.",
     "blocks.N.msgs.N.msgbar:fb": "The 'Write a comment…' box at the bottom of the post.",
     "blocks.N.msgs.N.msgTyped:fb": "A comment typed in the box but not sent yet. Filled in, the send button shows.",
@@ -2859,21 +2869,21 @@
     "blocks.N.msgs.N.acc:tb": "If this character has more than one Tumblr blog in their profile, pick which one posted this.",
     "blocks.N.msgs.N.time:tb": "How long ago it was posted, like '2h ago', next to the name at the top.",
     "blocks.N.msgs.N.title:tb": "A title in big letters, above the rest of the post.",
-    "blocks.N.msgs.N.text:tb": "What they posted, one paragraph per line. On a reblog it's what they added at the bottom: leave it empty for a reblog with nothing added. A line saying [photos] is where the pictures go, or [picture 2] for just one of them.",
+    "blocks.N.msgs.N.text:tb": "What they posted, one paragraph per line. On a reblog it's what they added at the bottom: leave it empty for a reblog with nothing added. A line saying [photos] is where the pictures go, or [picture 2] for just one of them. **Two stars** round words make them bold, *one star* italics.",
     "blocks.N.msgs.N.oldStyle:tb": "Shows this post the old way, with each reblog in a box inside the next. It needs the Old Style Tumblr Posts CSS too.",
     "blocks.N.msgs.N.rbQuiet:tb": "A reblog with nothing added. The top line says who reblogged it from whom, in grey. Pick both blogs here.",
     "blocks.N.msgs.N.rbFrom:tb": "The blog this was reblogged from. On new style it shows by the time. On old style the top line works it out from the reblog before, so only fill this in to change it.",
     "blocks.N.msgs.N.noTop:tb": "The line at the top with the blog's picture and name. Untick it to start the post with its words.",
     "blocks.N.msgs.N.reblog:tb": "A little green reblog arrow on their picture, for a reblog. New style only.",
     "blocks.N.msgs.N.follow:tb": "A Follow button by the name. On old style it's a small grey plus.",
-    "blocks.N.msgs.N.checks:tb": "Checkmarks after the name, like the ones bought from Tumblr's shop. New style only.",
+    "blocks.N.msgs.N.checks:tb": "Checkmarks after the name, like the ones bought from Tumblr's shop. New style only. If their profile already has checkmarks, they'll show twice. To take checkmarks off a profile, edit the profile itself.",
     "blocks.N.msgs.N.side:tb": "On a wide screen, the blog's picture sits outside the post, on the left, like the old desktop dashboard.",
     "blocks.N.msgs.N.tbChain.N.who:tb": "Who wrote this part. The first one is the original post, and each one after it reblogged the one before and added something. The blog at the top of the post comes last.",
-    "blocks.N.msgs.N.tbChain.N.text:tb": "What they wrote, one paragraph per line. A line saying [photos] is where the pictures go, or [picture 2] for just one of them.",
+    "blocks.N.msgs.N.tbChain.N.text:tb": "What they wrote, one paragraph per line. A line saying [photos] is where the pictures go, or [picture 2] for just one of them. **Two stars** round words make them bold, *one star* italics.",
     "blocks.N.msgs.N.tbChain.N.time:tb": "How long ago they posted it, next to their name.",
     "blocks.N.msgs.N.tbChain.N.reblog:tb": "A little green reblog arrow on their picture.",
     "blocks.N.msgs.N.tbChain.N.follow:tb": "A Follow button by their name.",
-    "blocks.N.msgs.N.tbChain.N.checks:tb": "Checkmarks after their name, like the ones bought from Tumblr's shop.",
+    "blocks.N.msgs.N.tbChain.N.checks:tb": "Checkmarks after their name, like the ones bought from Tumblr's shop. If their profile already has checkmarks, they'll show twice. To take checkmarks off a profile, edit the profile itself.",
     "blocks.N.msgs.N.photos.N.url:tb": "A picture in the post. " + PIC,
     "blocks.N.msgs.N.photos.N.alt:tb": ALT,
     "blocks.N.msgs.N.photos.N.land:tb": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
@@ -2882,16 +2892,18 @@
     "blocks.N.msgs.N.tbChain.N.photos.N.land:tb": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
     "blocks.N.msgs.N.rows:tb": "How many pictures go in each row, top to bottom. '1 2' is one big picture, then two side by side.",
     "blocks.N.msgs.N.tbChain.N.rows:tb": "How many pictures go in each row, top to bottom. '1 2' is one big picture, then two side by side.",
-    "blocks.N.msgs.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below.",
-    "blocks.N.msgs.N.tbChain.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below.",
+    "blocks.N.msgs.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below. On Tumblr only the original post can have a video, not a reblog.",
+    "blocks.N.msgs.N.vDesc:tb": "What happens in the video, in words under it, for readers who can't play it. Leave it empty for none.",
+    "blocks.N.msgs.N.tbChain.N.vDesc:tb": "What happens in the video, in words under it, for readers who can't play it. Leave it empty for none.",
+    "blocks.N.msgs.N.tbChain.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below. On Tumblr only the original post can have a video, not a reblog.",
     "blocks.N.msgs.N.dcVideoSrc:tb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
     "blocks.N.msgs.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
     "blocks.N.msgs.N.tbChain.N.dcVideoSrc:tb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
     "blocks.N.msgs.N.tbChain.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
-    "blocks.N.msgs.N.asks.N.who:tb": "An ask: who sent it, and whether they asked or answered. Their words go in the box below. New style only.",
+    "blocks.N.msgs.N.asks.N.who:tb": "An ask: who sent it, and whether they asked or answered. Their words go in the box below. On an old-style reblog it goes in the first post's box.",
     "blocks.N.msgs.N.asks.N.text:tb": "What they asked, one paragraph per line.",
-    "blocks.N.msgs.N.quote:tb": "A quote post: the quote in big letters, then who said it. New style only.",
-    "blocks.N.msgs.N.chat:tb": "A chat post: one line each, with the name, a colon, then what they said. New style only.",
+    "blocks.N.msgs.N.quote:tb": "A quote post: the quote in big letters, then who said it. On an old-style reblog it goes in the first post's box.",
+    "blocks.N.msgs.N.chat:tb": "A chat post: one line each, with the name, a colon, then what they said. On an old-style reblog it goes in the first post's box.",
     "blocks.N.msgs.N.hasPoll:tb": "Adds a poll after the words. Polls are new style only: an old style post keeps one it already has.",
     "blocks.N.msgs.N.poll:tb": "One option per line. For a finished or tappable poll, put the percentage after each one, like 'At the rink 31%'.",
     "blocks.N.msgs.N.pollinfo:tb": "The grey line under the poll, like '179 votes · 13 minutes left'.",
@@ -2908,7 +2920,7 @@
     "blocks.N.msgs.N.noReplies:tb": "The replies button in the bottom row.",
     "blocks.N.msgs.N.noShare:tb": "The share arrow on the right of the bottom row.",
     "blocks.N.msgs.N.replies:tb": "The numbers by the buttons. Leave one empty to show the button with no number. On old style the buttons have no numbers, and the three add up to the notes.",
-    "blocks.N.msgs.N.notesWay:tb": "'Add up' works out the notes from the replies, reblogs and likes, so the post switches to new style easily. 'Just a total' is one notes number, for a post copied from old Tumblr.",
+    "blocks.N.msgs.N.notesWay:tb": "'Add up replies, reblogs, likes' works out the notes from those three numbers, so the post switches to new style easily. 'Just a total' is one notes number, for a post copied from old Tumblr.",
     "blocks.N.msgs.N.notes:tb": "How many notes, like '4,812'. Leave it empty for no notes.",
     "blocks.N.msgs.N.notesDate:tb": "The date after the notes, like 'Mar 16th, 2014'.",
     "blocks.N.msgs.N.via:tb": "A grey line saying where the post came from: another blog, a website, or the app it was posted with, like 'via Tumblr for iPhone'.",
@@ -2990,6 +3002,8 @@
     "blocks.N.msgs.N.from:dc": "The first box chooses who wrote the message, from the cast list above. You can also change it to a date line, a red NEW line, or someone joining the server. The big box is the message. The last box is the time by the name, like 'Today at 9:15 AM': leave it empty and the message goes under the one before, if it's from the same person. 'Extras' has pictures, link previews, replies, reactions and more.",
     "blocks.N.msgs.N.from:dcnew": "A red line with NEW on it, to show where the new messages start. Type a date in the box to put it on the same line, or leave it empty.",
     "blocks.N.msgs.N.from:dcjoin": "Discord's line when someone joins the server, like 'Welcome, BugsPunny. We hope you brought pizza.' Pick who joined, then type the line with their name in it, and the name is coloured for you. The last box is the time.",
+    "blocks.N.msgs.N.from:dccall": "A call in a DM, with a phone icon. The box is its title, like 'Call Ended' or 'Missed call from irozanov'. Under it go how long it lasted and when, and who was in it.",
+    "blocks.N.msgs.N.from:dcrenamed": "Discord's line when someone renames the group. Type it just as it shows, like 'PoseyRosey changed the group name: **Car of Doom**.' The last box is the time.",
     "blocks.N.msgs.N.dcfmt:dc": "Discord's own marks work in the message too: **bold**, *italics*, ||spoiler|| (hidden until clicked), `code`, and &lt;@name&gt; for an @mention. &lt;@!name&gt; is a mention of the point-of-view character, which lights the message up in gold, &lt;@&amp;name&gt; mentions a role, and &lt;#name&gt; links a channel.",
     "blocks.N.dcStart:dc": "What Discord shows at the very top of a DM: the other person's picture, name and username, 'This is the beginning of your direct message history', then the servers you share and the buttons. Their picture, name and colour come from the cast. It usually comes before a date line.",
     "blocks.N.msgs.N.voice:dc": "Makes it a voice message, with a play button and sound bars. Type how long it is, like '0:15'. Any words in the message go above it. The two choices set how long the sound bars are, and how much of it has been listened to.",
@@ -3004,6 +3018,7 @@
     // Messenger (helpKind "fbm"; anything not here uses the chat help)
     "blocks.N.group:fbm": "Tick this for a group chat. Each run of messages from someone else gets their name over it, like Messenger does.",
     "blocks.N.title:fbm": "The name at the top. In a chat between two people, leave it empty to use the other person's name. In a group, it's the group's name.",
+    "blocks.N.msgs.N.from:fbm": "The first box chooses who wrote the message, from the cast list above. You can also change it to a date or notice line. The big box is the message. 'Extras' has a reaction and who's seen it, the arrows move the message, + adds a new message under it, and &times; deletes it.",
     "blocks.N.sub:fbm": "The small grey line under the name, like 'Active now' or 'Active 2h ago'. Delete it if you don't want one.",
     "blocks.N.online:fbm": "The little green dot on the picture at the top, for someone who's online right now.",
     "blocks.N.bar:fbm": "The message bar at the bottom, with the camera, photo and microphone buttons and the thumbs up. Empty, it shows 'Aa'.",
@@ -3014,12 +3029,12 @@
     "blocks.N.group:igdm": "Tick this for a group chat. Each run of messages from one person gets their name above it and their picture beside it.",
     "blocks.N.pics:igdm": "In a group, puts each person's round picture beside the last of their messages in a row, like the real app.",
     "blocks.N.app:igdm": "Adds the back arrow and the call buttons at the top, like the real app. Pick a message bar too, to finish it off.",
-    "blocks.N.headPic:imsg": "Puts their round picture above their name at the top, from their profile. Leave it unticked for just the name.",
+    "blocks.N.headPic:imsg": "Puts their round picture above their name at the top: their profile picture, or their colour and initials from the cast. Leave it unticked for just the name.",
     "blocks.N.headPic:igdm": "Puts a round picture before the name at the top. A group gets two, overlapping, like Instagram does.",
     "blocks.N.title:igdm": "The name at the top. In a chat between two people, leave it empty to use the other person's username. In a group, it's the group's name.",
     "blocks.N.sub:igdm": "The small line under the name, like 'Active now' or 'Active 2h ago'. In a group it's like '2 active 2h ago' or 'rose.landry was active 2h ago'. Delete it if you don't want one.",
     "blocks.N.chev:igdm": "The little > after a group's name, which opens the group's details in the real app.",
-    "blocks.N.tick:igdm": "The blue tick after the name, for a verified account.",
+    "blocks.N.tick:igdm": "The blue tick after the name, for a verified account. If their profile already has a tick, they'll get two. To take a tick off a profile, edit the profile itself.",
     "blocks.N.faces.N:igdm": "Whose pictures go at the top. Leave it on 'The next person in the chat' and it picks for you, in the order they first send a message.",
     "blocks.N.bar:igdm": "The 'Message...' box at the bottom.",
     "blocks.N.msgs.N.from:igdm": "The first box chooses who wrote the message, from the cast list above. You can also change it to a date or notice line. The big box is the message. 'Extras' has shared posts and the Seen line.",
@@ -3033,15 +3048,15 @@
     "blocks.N.msgs.N.waCount:igdm": "How many people reacted. Leave it empty to count the people picked below. With one kind of emoji, only three faces fit, so anyone past three shows as '+2' (or however many).",
     "blocks.N.msgs.N.faces:igdm": "Pick everyone who reacted, from the cast. Their faces go by the emoji, and their names are hidden there for readers with the workskin off.",
     "blocks.N.msgs.N.status:igdm": "The small grey line under the message: 'Seen', 'Sent', or 'Seen by 3' in a group. Usually only on the phone owner's last message.",
-    "blocks.N.html": "Type your story here, or paste it in from Google Docs, Word, Scrivener, Ellipsus or AO3. Select some words and press a button to format them. Only the formatting AO3 allows is kept, so pasted fonts and colours are taken out. Translation and Easter egg add words that swap in when readers hover over or tap them (see the Core chapter); click in one and press the button again to change it or take it off. The text goes in the HTML between the chats around it, in the same order as here.",
+    "blocks.N.html": "Type your story here, or paste it in from Google Docs, Word, Scrivener, Ellipsus or AO3. Select some words and press a button to format them. Only the formatting AO3 allows is kept, so pasted fonts and colours are taken out. Picture puts a picture in its own paragraph, after the one the cursor is in. It needs a link from an image host like Squidge, and a description for readers who can't see it. Picture swap is a still that turns into a GIF when readers hover over or tap it. Click a picture in the box to change it or take it off. Translation and Easter egg add words that swap in when readers hover over or tap them (see the Core chapter); click in one and press the button again to change it or take it off. The text goes in the HTML between the chats around it, in the same order as here.",
     "blocks.N.label:story": "A name for this bit of the story, just for you, like 'Opening scene'. It shows when the box is folded up, and it isn't in the HTML.",
     "blocks.N.pov:ig": "Whose phone it is. Their picture goes first in the Stories row, as 'Your story'.",
     "blocks.N.top:ig": "The top bar: the +, the Instagram logo and the heart. 'With the red dot' adds the little dot that means there's something new.",
     "blocks.N.igStories:ig": "The row of story circles under the top bar. It's on to start with. It takes up room, so untick it if the story doesn't need it.",
     "blocks.N.myStory:ig": "Puts the phone owner's own circle first in the Stories row, with a grey ring and a little +.",
-    "blocks.N.stories:ig": "One circle per line, in order. Type a name from the cast to use their picture and username, or any username for a grey circle. Add '(close)' after a name for the green Close Friends ring, or '(seen)' for no ring.",
+    "blocks.N.stories:ig": "One circle per line, in order. Type a name from the cast to use their picture and username, or any username for a grey circle with its first letter. Add '(close)' after a name for the green Close Friends ring, or '(seen)' for no ring.",
     "blocks.N.scroll:ig": "Once it's taller than a phone screen it scrolls. 'Show it all' makes it as long as it needs to be.",
-    "blocks.N.msgs.N.from:ig": "The first box chooses who posted it, from the cast list above. The second box is the little grey time at the bottom, like '2 hours ago'. 'Verified' adds the blue tick, 'Story ring' the colourful ring round their picture, and 'Private' a padlock. 'Extras' has more options. The buttons let you reorder, insert a new post underneath, and delete each post.",
+    "blocks.N.msgs.N.from:ig": "The first box chooses who posted it, from the cast list above. The second box is the little grey time at the bottom, like '2 hours ago'. 'Verified' adds the blue tick, 'Story ring' the colourful ring round their picture, and 'Private' a padlock. If their profile already has a tick, they'll get two. To take a tick off a profile, edit the profile itself. 'Extras' has more options. The buttons let you reorder, insert a new post underneath, and delete each post.",
     "blocks.N.msgs.N.text:ig": "The caption, under the buttons. It starts with their username by itself. #hashtags go blue, and a new line here is a new line in the caption.",
     "blocks.N.msgs.N.photos.N.url:ig": "The photo. Add more than one and the post becomes a carousel, with arrows to slide through them. " + PIC,
     "blocks.N.msgs.N.photos.N.alt:ig": ALT,
@@ -3066,9 +3081,9 @@
     "blocks.N.msgs.N.likedBy:ig": "The name after 'Liked by'. Leave it empty to use the first face's username.",
     "blocks.N.msgs.N.capName:ig": "The name before the caption. Leave it empty to use their username.",
     "blocks.N.msgs.N.collabs.N.as:ig": "The name shown for this account. Leave it empty to use their username.",
-    "blocks.N.msgs.N.collabs.N.tick:ig": "A blue tick after their name, for a verified account.",
+    "blocks.N.msgs.N.collabs.N.tick:ig": "A blue tick after their name, for a verified account. If their profile already has a tick, they'll get two. To take a tick off a profile, edit the profile itself.",
     "blocks.N.msgs.N.vidMode:igdm": "'A still with a play button' shows the picture with a play button over it. 'A video that really plays' puts a real video in: paste its embed code or link below.",
-    "blocks.N.msgs.N.storyText:igdm": "A story someone shared into the chat, shown as a grey line.",
+    "blocks.N.msgs.N.storyText:igdm": "A story someone shared into the chat, in an outlined box. Anything typed in the message box goes in a bubble under it.",
     "blocks.N.msgs.N.editedFrom:igdm": "What the message said before it was edited. Readers hover over or tap the message to see it.",
     "blocks.N.msgs.N.postBy:igdm": "Whose post or reel was shared. Their picture and name go at the top of it.",
     "blocks.N.msgs.N.postShare:igdm": "A share button beside the shared post.",
@@ -3083,6 +3098,7 @@
     "blocks.N.msgs.N.callLen:dc": "The grey line under the call: how long it lasted and when, like 'an hour – 05/10/2026 14:40'. For a call going on now, like '00:00:06 – Tap to join'.",
     "blocks.N.msgs.N.ongoing:dc": "A call that's still going on, with a green phone and a Join button, in place of one that's ended.",
     "blocks.N.msgs.N.callFaces.N:dc": "Who was in the call. Their little pictures go under it.",
+    "blocks.N.msgs.N.missed:dc": "A missed call: the phone goes red, and the pictures of who was in it are left off.",
     "blocks.N.msgs.N.dcReplyWho:dc": "A reply to a message from before the chat starts: pick who sent it, and type what they said in the box beside it.",
     "blocks.N.msgs.N.dcReplyText:dc": "What they said in the message being replied to.",
     "blocks.N.msgs.N.dcReplyMe:dc": "For a reply to the person whose screen it is: the message lights up gold, like a ping.",
@@ -3128,7 +3144,7 @@
     "blocks.N.msgs.N.more:ig": "Ends the caption with '... more' in grey, like a long caption cut short in the feed. Type only the part that shows.",
     "blocks.N.msgs.N.viewAll:ig": "A grey 'View all 84 comments' line above the comments, using the number of comments from the buttons.",
     "blocks.N.msgs.N.comments:ig": "One comment per line, starting with who's commenting and a colon. A name from the cast uses their username, and any other name is typed as it is.",
-    "blocks.N.msgs.N.tags.N.who:ig": "People tagged in the photo. A little person icon goes on the photo, and clicking it opens the 'In this photo' list. Pick each person and their button: 'Following', a blue 'Follow' for someone the phone owner doesn't follow, or none. The phone owner never gets a button. 'Private' adds a padlock after their name.",
+    "blocks.N.msgs.N.tags.N.who:ig": "People tagged in the photo. A little person icon goes on the photo, and clicking it opens the 'In this photo' list. Pick each person and their button: 'Following', a blue 'Follow' for someone the phone owner doesn't follow, or none. The phone owner never gets a button. 'Verified' adds a blue tick after their name, and 'Private' a padlock. If their profile already has a tick, they'll get two. To take a tick off a profile, edit the profile itself.",
     "cast.N.handle": "Their Twitter/X handle. Leave it empty to use their name with the spaces taken out.",
     "cast.N.tbhandle": "Their Tumblr blog name. Leave it empty to use their name in small letters, with dashes for spaces.",
     "cast.N.tbsq": "Tumblr pictures are round by default. Tick this for a square with rounded corners instead, like some Tumblr blogs.",
@@ -3140,11 +3156,13 @@
     "cast.N.prof.apps.wa.name": "Their name in WhatsApp chats, if it isn't the same as above. Leave it empty to use the one above.",
     "cast.N.prof.apps.imsg.name": "Their name in iMessage chats, if it isn't the same as above. Leave it empty to use the one above.",
     "cast.N.prof.apps.fb.name": "Their name on Facebook and Messenger, if it isn't the same as above. Leave it empty to use the one above.",
+    "cast.N.prof.apps.gr.name": "Their name on Grindr, if it isn't the same as above. Leave it empty to use the one above.",
+    "cast.N.prof.apps.rd.name": "Their name on Reddit, if it isn't the same as above. Leave a box empty to use the one above.",
     "cast.N.prof.apps.dc.name": "Their name on Discord, if it isn't the same as above. Leave a box empty to use the one above.",
     "cast.N.ighandle": "Their username on Instagram. Leave it empty to use their name in small letters.",
     "blocks.N.msgs.N.contact": "Shares someone's contact: a card with their picture and name, and a 'Message' button. Pick them from the cast. The message words aren't used.",
     "blocks.N.mtheme": "The email's style. Basic is the simple email window. Gmail looks like the Gmail app, and Hotmail, Yahoo Mail and Outlook each have their looks through the years. Every theme but Basic needs its own CSS too, as well as the Email CSS.",
-    "blocks.N.theme:mail": "A light or dark look. Only the plain email, the Outlook app from 2018 and the Yahoo Mail app from 2019 have a dark mode.",
+    "blocks.N.theme:mail": "A light or dark look. Only Basic, Gmail, the Outlook app from 2018 and the Yahoo Mail app from 2019 have a dark mode.",
     "blocks.N.width:mail": "'Phone width' is the size of a phone. 'Three quarter' makes it three-quarters of the page, like a window or tab open on a computer: wider than a phone, but narrower than the story. On a screen narrower than a phone, it shrinks to fit. 'Full width' fills the page. (In the code, three quarter is the class " + MAIL_WINDOW + ".)",
     "blocks.N.scroll:mail": "For a long email. 'Scroll inside the box' keeps it phone-sized and readers scroll the email. 'Show it all' makes the box as long as the email.",
     "blocks.N.photo": "The Yahoo Mail app from 2013 let you pick a photo to sit behind your email. Leave it empty for the blue background.",
@@ -3185,13 +3203,13 @@
     "blocks.N.mails.N.colour": "With the Gmail theme, the colour of the circle with their initials, for a typed-in sender.",
     "blocks.N.noBtns": "The bar of buttons at the bottom, like Reply and Forward.",
     "blocks.N.btns": "The buttons, typed in, one per line. Each look starts with its own.",
-    "blocks.N.theme:gm": "A light or dark look.",
-    "blocks.N.width:gm": "'Phone width' is the size of a phone. 'Three quarter' makes it three-quarters of the page, like a window or tab open on a computer: wider than a phone, but narrower than the story. On a screen narrower than a phone, it shrinks to fit. 'Full width' fills the page. (In the code, three quarter is the class " + MAIL_WINDOW + ".)",
-    "blocks.N.scroll:gm": "For a long thread. 'Scroll inside the phone' keeps it phone-sized and readers scroll the emails. 'Show it all' makes it as long as the thread.",
     "blocks.N.noTitle": "The subject line at the top, with the star. Untick it if you're only showing replies from further down a thread.",
-    "blocks.N.subject:gm": "The thread's subject, at the very top.",
     "blocks.N.gmLabel": "The little grey label after the subject, like 'Inbox' or 'Work'. Leave it empty for none.",
     "blocks.N.noFooter": "The Reply and Forward buttons at the end of the thread.",
+    "blocks.N.gmTop": "The bar at the very top, with the back arrow and the archive, delete, unread and menu buttons, like the Gmail app.",
+    "blocks.N.gmReact": "A smiley face before the reply button on every email, for adding an emoji reaction, like the newer Gmail app.",
+    "blocks.N.gmRound": "A round smiley button after Reply and Forward, like the newer Gmail app.",
+    "blocks.N.mails.N.folded": "With the Gmail theme, shows this email folded up, like an older email in a long thread: just who it's from, the date and the first two lines in grey. Everything you type is kept.",
     "blocks.N.noReplyAll": "The Reply all button in the middle. Untick it when the email only went to one person."
   };
   // a Facebook comment's help, at every depth of replies
@@ -3267,6 +3285,8 @@
     "blocks.N.meLabel:gr": "The hidden label before the phone owner's messages, for readers with the style off. Leave it empty for 'Me'.",
     "blocks.N.title:gr": "The name at the top. Leave it empty to use the other person's name.",
     "blocks.N.sub:gr": "How far away they are, under the name at the top, like '282 feet away'. Type anything you like. Leave it empty for none.",
+    "blocks.N.msgs.N.from:gr": "The first box chooses who wrote the message, from the cast list above. You can also change it to a date or notice line, or a Tap with a flame. The big box is the message, and the last box is its time. 'Extras' has more options (pictures, replies and more), the arrows move the message, + adds a new message under it, and &times; deletes it.",
+    "blocks.N.msgs.N.from:grtap": "Grindr's line when someone sends a tap, with a flame, like 'Luca tapped you'. Type it just as it shows.",
     "blocks.N.online:gr": "The green dot by the name, for someone who's online now.",
     "blocks.N.bar:gr": "The bar at the bottom, with 'Say something...' and the camera, album and send buttons. Words typed in it get a yellow Send.",
     "blocks.N.msgs.N.time:gr": "The time under the message, like 9:41PM. Grindr shows it under the last message in a row. Leave it empty for none.",
@@ -3287,6 +3307,8 @@
     "blocks.N.grPortrait:grprof": "A tall photo, the way Grindr shows them.",
     "blocks.N.grLand:grprof": "Tick this if the picture is wider than it is tall.",
     "blocks.N.grPills.N.text:grprof": "A little dark pill over the bottom of the photo, like 'Tapped you 1min ago', with a flame, an eye or no icon.",
+    "blocks.N.scroll:grprof": "For a long profile. 'Scroll inside the phone' keeps it phone-sized and readers scroll the profile. 'Show it all' makes the phone as long as the profile.",
+    "blocks.N.sub:grprof": "How far away they are, in the details, like '282 feet away'. Type anything you like. Leave it empty for none.",
     "blocks.N.grOnline:grprof": "The green line under the name, like 'Online Now'. Leave it empty for none.",
     "blocks.N.grLines:grprof": "Anything else, one line each, like their height and what they're into.",
     "blocks.N.grFoot:grprof": "The bar at the bottom, with the minus button, 'Say something...' and the tap and chat buttons.",
@@ -3295,6 +3317,7 @@
     "blocks.N.grTapBtn:grprof": "The flame button, for a tap.",
     "blocks.N.grChatBtn:grprof": "The chat button.",
     "blocks.N.pov:grgrid": "Whose phone it is. Their round picture goes at the top left of the grid.",
+    "blocks.N.scroll:grgrid": "For a long grid. 'Scroll inside the phone' keeps it phone-sized and readers scroll the grid. 'Show it all' makes the phone as long as the grid.",
     "blocks.N.grViews:grgrid": "How many people viewed them, at the top right, with an eye. Leave it empty for none.",
     "blocks.N.grFilterBar:grgrid": "The row of filter pills under the top bar.",
     "blocks.N.grFilters:grgrid": "One filter per line. Put (on) after the one that's switched on, and it goes white.",
@@ -3714,13 +3737,15 @@
       (isProfile(c) ? accField(X + ".acc", c, "tb") : "");
   }
   // a video, added like a picture: a still (the first picture, with a play button) or the real thing
+  // (only an original post can have one: op; one already there stays, so it can be taken off)
   // act is the end of the buttons' names (the post, or which reblog)
-  function tbVidBtn(x, act) { return x.vidMode ? "" : " " + btn("tbv-add:" + act, "+ Video"); }
+  function tbVidBtn(x, act, op) { return x.vidMode || !op ? "" : " " + btn("tbv-add:" + act, "+ Video"); }
   function tbVidFields(P, x, act) {
     if (!x.vidMode) return "";
     var h = '<div class="fb-row">' + field(P + ".vidMode", "Video", { type: "select", re: true, options: [["still", "A still with a play button (the first picture)"], ["real", "A video that really plays (its embed code or link)"]] }) +
       btn("tbv-del:" + act, "&times;", "Remove the video") + "</div>";
-    if (x.vidMode === "real") h += '<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>";
+    if (x.vidMode === "real") h += '<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
+      field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video (optional)" });
     return h;
   }
   // pictures in one blog's part of a reblog chain
@@ -3731,7 +3756,7 @@
       return '<div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)" }) +
         field(K + ".land", "Landscape", { type: "check" }) + btn("tbrp-del:" + bi + ":" + mi + ":" + k + ":" + j, "&times;", "Remove") + "</div>";
     }).join("");
-    h += btn("tbrp-add:" + bi + ":" + mi + ":" + k, "+ Picture") + tbVidBtn(e, bi + ":" + mi + ":" + k);
+    h += btn("tbrp-add:" + bi + ":" + mi + ":" + k, "+ Picture") + tbVidBtn(e, bi + ":" + mi + ":" + k, k === 0);
     if (e.photos.length > 1 && e.vidMode !== "still") h += field(X + ".rows", "", { ph: "Pictures per row: 1 2" });
     return h + tbVidFields(X, e, bi + ":" + mi + ":" + k);
   }
@@ -3799,12 +3824,12 @@
     else h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, true, lastName) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div>" +
       (quietBox ? "" : '<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) + "</div>" + (isProfile(c) ? accField(P + ".acc", c, "tb") : "")) +
       field(P + ".text", "", { type: "area", rows: 2, ph: chain ? "What they added (leave it empty for a reblog with no comment)" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }) +
-      pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi) + tbVidFields(P, m, bi + ":" + mi) +
+      pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi, !chain) + tbVidFields(P, m, bi + ":" + mi) +
       (m.photos.length > 1 && m.vidMode !== "still" ? field(P + ".rows", "Pictures per row", { ph: "1 2 (one, then two side by side)" }) : "") + "</div>");
     h.push(btn("tbr-add:" + bi + ":" + mi, "+ Reblog") + (chain ? "</div>" : "") + rbFields);
     if (m.open) {
       h.push('<div class="fb-extras">');
-      if (!old) {
+      {
         h.push('<h4 class="fb-h">Asks</h4>');
         m.asks.forEach(function (q, k) {
           var X = P + ".asks." + k, qc = char(q.who);
@@ -4349,7 +4374,20 @@
       node.childNodes.forEach(function (n) {
         if (n.nodeType === 3) { out += esc(n.nodeValue.replace(/\u200b/g, "").replace(/[\s\u00a0]+/g, " ")); return; }
         if (n.nodeType !== 1 || /^(SCRIPT|STYLE|META|TITLE|LINK|XML)$/.test(n.tagName)) return;
+        // a picture: just its link and its description (only one from a web address)
+        if (n.tagName === "IMG") {
+          var src = n.getAttribute("src") || "";
+          if (/^https?:/i.test(src)) out += '<img src="' + esc(src) + '" alt="' + esc(n.getAttribute("alt") || "") + '">';
+          return;
+        }
         var tag = STORY_TAGS[n.tagName], inner = walk(n), st = n.getAttribute("style") || "";
+        // a still picture that turns into a GIF, from another skin (two pictures, in a paragraph or a gif-container)
+        var gs = /^(DIV|P)$/.test(n.tagName) && n.querySelectorAll("img.gif-static"), ga = gs && n.querySelectorAll("img.gif-animated");
+        if (gs && gs.length === 1 && ga.length === 1 && !n.textContent.trim()) {
+          var im = function (x) { var src = x.getAttribute("src") || ""; return /^https?:/i.test(src) ? '<img src="' + esc(src) + '" alt="' + esc(x.getAttribute("alt") || "") + '">' : ""; };
+          var still = im(gs[0]), gif = im(ga[0]);
+          if (still && gif) { out += "<p>" + tlLink(still, gif, "pic") + "</p>"; return; }
+        }
         // Google Docs and Word mark bold, italic, underline and crossed-out words with styles
         if (!tag || tag === "strong" && /font-weight:\s*(normal|400)/.test(st)) {
           if (/font-weight:\s*(bold|[6-9]00)/.test(st)) inner = "<strong>" + inner + "</strong>";
@@ -4365,9 +4403,9 @@
           if (!o || !tn) { out += inner; return; }
           var tc = tn.cloneNode(true); tc.querySelectorAll(".hide").forEach(function (x) { x.remove(); });
           // the words stay inline: a paragraph caught in them by the selection is taken out
-          var inline = function (x) { return x.replace(/<\/?(p|h3|blockquote|ul|ol|li|hr|br)>/g, " ").replace(/\s+/g, " ").trim(); };
+          var inline = function (x) { return x.replace(/<\/?(p|h2|h3|h4|blockquote|ul|ol|li|hr|br)>/g, " ").replace(/\s+/g, " ").trim(); };
           var ow = inline(walk(o)), tw = inline(walk(tc));
-          out += ow.trim() && tw.trim() ? tlLink(ow, tw, n.classList.contains("egg")) : ow; return;
+          out += ow.trim() && tw.trim() ? tlLink(ow, tw, n.classList.contains("pic") ? "pic" : n.classList.contains("egg") ? "egg" : "") : ow; return;
         }
         if (tag === "a") {
           var href = n.getAttribute("href") || "";
@@ -4379,9 +4417,9 @@
     }
     return walk(box);
   }
-  // a translation, or an easter egg: the words shown, then the words that swap in on hover or tap
-  function tlLink(shown, hidden, egg) {
-    return '<a class="tl' + (egg ? " egg" : "") + '" href="#t"><span class="orig">' + shown + '</span><span class="tltn"><span class="hide"> (</span>' + hidden + '<span class="hide">)</span></span></a>';
+  // a translation, an easter egg ("egg") or a picture swap ("pic"): what's shown, then what swaps in on hover or tap
+  function tlLink(shown, hidden, kind) {
+    return '<a class="tl' + (kind ? " " + kind : "") + '" href="#t"><span class="orig">' + shown + '</span><span class="tltn"><span class="hide"> (</span>' + hidden + '<span class="hide">)</span></span></a>';
   }
   // the story text for the HTML: each paragraph on its own line, and loose words put in paragraphs
   // bare: words typed straight into the HTML without paragraphs stay that way
@@ -4396,11 +4434,11 @@
       var tag = n.nodeType === 1 ? n.tagName.toLowerCase() : "";
       if (STORY_BLOCKS.test(tag)) {
         flush();
-        if (tag !== "hr" && !n.textContent.trim()) return; // an empty paragraph
+        if (tag !== "hr" && !n.textContent.trim() && !n.querySelector("img")) return; // an empty paragraph
         // lists and quotes get a line for each part inside them
         if (/^(ul|ol|blockquote)$/.test(tag) && n.querySelector("li, p")) {
           lines.push("<" + tag + ">");
-          n.childNodes.forEach(function (k) { if (k.nodeType === 1 && k.textContent.trim()) lines.push("  " + k.outerHTML); });
+          n.childNodes.forEach(function (k) { if (k.nodeType === 1 && (k.textContent.trim() || k.querySelector("img"))) lines.push("  " + k.outerHTML); });
           lines.push("</" + tag + ">");
         } else lines.push(n.outerHTML);
       } else loose += n.nodeType === 1 ? n.outerHTML : esc(n.nodeValue);
@@ -4411,7 +4449,7 @@
   }
   var STORY_BUTTONS = [["bold", "<b>B</b>", "Bold"], ["italic", "<i>I</i>", "Italic"], ["underline", "<u>U</u>", "Underline"],
     ["strikeThrough", "<s>S</s>", "Strikethrough"], ["link", "Link", "Link"], ["h3", "Heading", "Heading"], ["blockquote", "Quote", "Quote block"],
-    ["insertUnorderedList", "&bull; List", "List"], ["insertOrderedList", "1. List", "Numbered list"], ["p", "Normal", "Normal text"],
+    ["insertUnorderedList", "&bull; List", "List"], ["insertOrderedList", "1. List", "Numbered list"], ["p", "Normal", "Normal text"], ["img", "Picture", "Picture: its link and a description (click a picture to change it)"], ["pic", "Picture swap", "Picture swap: a still that turns into a GIF on hover or tap"],
     ["tl", "Translation", "Translation: select the words first, or click in one to change it"], ["egg", "Easter egg", "Easter egg: select the words first, or click in one to change it"],
     ["removeFormat", "Clear", "Clear the formatting"]];
   function storyCard(b, i, words) {
@@ -4455,7 +4493,7 @@
     var hid = prompt(egg ? "What's the hidden text behind \"" + r.toString().trim() + "\"?" : "What does \"" + r.toString().trim() + "\" mean?");
     if (!hid || !hid.trim()) return;
     var wrap = document.createElement("span");
-    wrap.innerHTML = tlLink("", esc(hid.trim()), egg);
+    wrap.innerHTML = tlLink("", esc(hid.trim()), egg ? "egg" : "");
     var link = wrap.firstChild, words = r.extractContents();
     // only the words go in: any paragraph caught up in them is opened out
     words.querySelectorAll && words.querySelectorAll(BLK).forEach(function (x) { while (x.firstChild) x.parentNode.insertBefore(x.firstChild, x); x.remove(); });
@@ -4468,6 +4506,41 @@
     sel.removeAllRanges(); sel.addRange(c);
     return true;
   }
+  // a picture, or a picture swap (a still that turns into a GIF): put one in after the paragraph the cursor is in, or change el
+  function rtePic(box, el, swap) {
+    var i1 = el && (el.tagName === "IMG" ? el : el.querySelector(".orig img")), i2 = el && el.tagName !== "IMG" && el.querySelector(".tltn img");
+    var ask = function (q, v) { var a = prompt(q, v); return a === null ? null : a.trim(); };
+    var still = ask((swap ? "The still picture's link" : "The picture's link") + " (from an image host like Squidge)" + (el ? ". Empty the box to take it off:" : ":"), i1 ? i1.getAttribute("src") : "https://");
+    if (still === null) return;
+    if (el && !still) { el.remove(); return true; }
+    if (!/^https?:\/\/\S+$/i.test(still)) { alert("Picture links need to start with https://"); return; }
+    var gif = "";
+    if (swap) { gif = ask("The link to the GIF (or other picture) it turns into:", i2 ? i2.getAttribute("src") : "https://"); if (gif === null) return; if (!/^https?:\/\/\S+$/i.test(gif)) { alert("Picture links need to start with https://"); return; } }
+    var alt = ask("Describe the picture for readers who can't see it:", i1 ? i1.getAttribute("alt") : ""); if (alt === null) return;
+    var img = function (src) { return '<img src="' + esc(src) + '" alt="' + esc(alt) + '">'; };
+    var w = document.createElement("span");
+    w.innerHTML = swap ? tlLink(img(still), img(gif), "pic") : img(still);
+    var pic = w.firstChild;
+    if (el) { el.replaceWith(pic); return true; }
+    // a picture gets its own paragraph, after the one the cursor is in
+    var sel = document.getSelection(), r = sel.rangeCount ? sel.getRangeAt(0) : null;
+    var at = r && box.contains(r.startContainer) && (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentNode);
+    var blk = at && at.closest("p, h2, h3, h4, li, blockquote");
+    if (!blk || !box.contains(blk)) blk = box.lastElementChild;
+    var para = document.createElement("p"); para.appendChild(pic);
+    if (blk && !blk.textContent.trim() && !blk.querySelector("img")) blk.replaceWith(para);
+    else if (blk) blk.parentNode.insertBefore(para, blk.nextSibling);
+    else box.appendChild(para);
+    return true;
+  }
+  // clicking a picture in the box changes it (or takes it off)
+  document.addEventListener("click", function (e) {
+    var box = e.target.closest && e.target.closest("[data-rte]");
+    if (!box || e.target.tagName !== "IMG") return;
+    e.preventDefault();
+    var a = e.target.closest("a.tl.pic");
+    if (rtePic(box, a || e.target, !!a)) box.dispatchEvent(new Event("input", { bubbles: true }));
+  });
   // take a translation or easter egg off, keeping the words
   function unwrapTl(a) {
     var o = a.querySelector(".orig");
@@ -4497,6 +4570,7 @@
       document.execCommand("removeFormat", false, null);
       document.execCommand("unlink", false, null);
     }
+    else if (cmd === "img" || cmd === "pic") { if (!rtePic(box, null, cmd === "pic")) return; }
     else if (cmd === "link") {
       var url = prompt("The web address for the link:", "https://");
       if (url && /^(https?:|mailto:)/i.test(url.trim())) document.execCommand("createLink", false, url.trim());
@@ -4844,7 +4918,7 @@
   // the name and the line under it at the top of a chat
   function headBack(b, p, pic) {
     var ks = kids(p);
-    if (pic && is(ks[0], "span.avatar")) { b.headPic = true; ks = ks.slice(is(ks[1], "span.hide") && ks[1].textContent === " " ? 2 : 1); }
+    if (pic && is(ks[0], "span.avatar")) { b.headPic = true; b.headAv = ks[0]; ks = ks.slice(is(ks[1], "span.hide") && ks[1].textContent === " " ? 2 : 1); }
     var i = ks.findIndex(function (n) { return is(n, "span.hide") && n.textContent === " - "; });
     if (i < 0) no();
     var title = ks.slice(0, i), sub = ks.slice(i + 1);
@@ -5255,6 +5329,9 @@
       else { m.text = textBack(ns); m.sms = cl.contains("sms"); }
       b.msgs.push(m); answer(m);
     });
+    // the picture above the name: a one-off's colour and initials come from it
+    if (b.headAv) { var ho = others(b); if (ho.length && !b.group) looks(ho[0], b.headAv); if (b.headAv.className === "avatar" && !b.headAv.querySelector("*")) b.headGrey = true; }
+    delete b.headAv;
     return b;
   };
 
@@ -5263,7 +5340,7 @@
   function looks(c, el) {
     if (!c || isProfile(c) || fresh.indexOf(c.id) < 0 || !el) return;
     var col = el.className.match(/(?:^|\s)colour(\d+)/); if (col) c.colour = col[1];
-    if (!is(el, ".avatar, .face, [class*=-pfp]")) return;
+    if (!is(el, ".avatar, .face, .voted, .tw-me, [class*=-pfp]")) return;
     var img = el.querySelector("img");
     if (img) { c.picColour = !!col; c.pic = img.getAttribute("src"); c.alt = img.getAttribute("alt") || ""; c.land = img.classList.contains("landscape"); if (c.alt === "Profile picture of " + nameOf(c)) c.alt = ""; return; }
     var txt = words(el);
@@ -5663,9 +5740,16 @@
       }
       b.msgs.push(m = newMsg("sys", textBack(inl(n))));
     }
-    // whose little circle this is: a profile's picture, or initials and a colour (whoever in the cast has them, or someone new)
+    // whose little circle this is: a profile's picture, a one-off's picture, or initials and a colour (whoever in the cast has them, or someone new)
     function dcCircleWho(f) {
       var pp = f.querySelector(":scope > span.pfp[class*=pfp-]"); if (pp) return personBySlug(pp.className.match(/pfp-([a-z0-9-]+)/)[1]);
+      var im = f.querySelector(":scope > span.pfp:only-child > img:only-child");
+      if (im && f.children.length === 1 && !words(f)) {
+        var src = im.getAttribute("src"), alt = im.getAttribute("alt") || "", lnd = im.classList.contains("landscape");
+        var pc = S.cast.filter(function (x) { return !isProfile(x) && picUrl(x.pic) === src && !!x.land === lnd && (t(x.alt) || "Profile picture of " + nameOf(x)) === alt; })[0];
+        if (!pc) { pc = freshChar(alt.replace(/^Profile picture of /, "") || "?"); looks(pc, f); }
+        return pc;
+      }
       if (f.children.length) no();
       var tx = f.textContent.trim(), col = (f.className.match(/(?:^|\s)colour(\d+)/) || [])[1];
       var c = S.cast.filter(function (x) { return !isProfile(x) && initials(x) === tx && (!col || x.colour === col); })[0];
@@ -5923,7 +6007,11 @@
     if (quoted) { if (h.textContent !== "[Replying to a " + kind + " from " || end.textContent !== "]") no(); }
     else { if (!em || h.textContent !== em.textContent + " shared a " + kind + " from " || end.textContent !== ":") no(); name = em.textContent; }
     if (acc.querySelector("[class*=pfp-]")) m.postBy = igPerson(acc).id;
-    else {
+    else if (pf.querySelector("img")) {
+      var pb = S.cast.filter(function (x) { return !isProfile(x) && igName(x) === words(acc) && canon(circle("avatar", x, null)) === canon(pf.outerHTML); })[0];
+      if (!pb) { pb = freshChar(words(acc)); looks(pb, pf); }
+      m.postBy = pb.id;
+    } else {
       m.postAcc = words(acc);
       var col = pf.className.match(/(?:^|\s)colour(\d+)/); m.postCol = col ? col[1] : "";
       m.postIni = words(pf) === m.postAcc.charAt(0).toUpperCase() ? "" : words(pf);
@@ -5998,6 +6086,7 @@
       if (is(p, "p.msg.typing-indicator")) {
         var tem = p.querySelector("span.hide em"), tout = p.classList.contains("out"); if (quote || !tem) no();
         var tby = who || (tout ? owner(b, tem.textContent) : personByName(tem.textContent, true)); if (!tby) no();
+        if (who && !isProfile(who) && fresh.indexOf(who.id) >= 0 && nameOf(who) !== tem.textContent) { var thd = igName(who); who.name = tem.textContent; if (igName(who) !== thd) who.ighandle = thd; }
         b.msgs.push(m = newMsg("typing", "")); m.by = tby.id; return;
       }
       var card = is(p, "div.post"), lnk = is(p, "div.link-card"), sh = is(p, "p.igdm-shared"), out = p.classList.contains(sh ? "me" : "out");
@@ -6246,7 +6335,7 @@
       // whose phone: a profile from its class, or whoever has that picture
       var ms = me && slugIn(me);
       if (ms) b.pov = personBySlug(ms).id;
-      else if (me) { var hit = S.cast.filter(function (c) { return canon(circle("tw-me", c)) === canon(me.outerHTML); })[0]; if (hit) b.pov = hit.id; }
+      else if (me) b.pov = byCircle(me).id;
     } else {
       inner.forEach(function (d, i) { if (!is(d, i ? "div.mob.tw-reply" : "div.mob.tw")) no(); b.msgs.push(tweetBack(b, d, i ? "reply" : "main")); });
       b.bar = is(ks[0], "p.reply-bar") ? (ks.shift(), "empty") : "none";
@@ -6340,7 +6429,7 @@
       b.header = "simple";
       thread = is(hk[0], "span.icon.ic-back");
       if (thread) b.type = "twthread";
-      else if (yr === "16") { var ms = slugIn(hd); if (ms) b.pov = personBySlug(ms).id; else { var hit = S.cast.filter(function (c) { return hk[0] && canon(circle("tw-me", c)) === canon(hk[0].outerHTML); })[0]; if (hit) b.pov = hit.id; } }
+      else if (yr === "16") { var ms = slugIn(hd); if (ms) b.pov = personBySlug(ms).id; else if (is(hk[0], "span.tw-me")) b.pov = byCircle(hk[0]).id; }
       var def = thread ? "Tweet" : "Home"; b.title = ti.textContent === def ? "" : ti.textContent;
       b.twcBird = ti.classList.contains("bird");
     }
@@ -6548,6 +6637,7 @@
         if (p.classList.contains("me")) { b.myStory = true; b.pov = byCircle(pc).id; return ""; }
         var ring = p.classList.contains("close") ? " (close)" : p.classList.contains("plain") ? " (seen)" : "";
         var c = S.cast.filter(function (x) { return igName(x) === sn.textContent; })[0];
+        if (!c && canon(pc.outerHTML) !== canon('<span class="avatar">' + esc(sn.textContent.charAt(0).toUpperCase()) + "</span>")) { c = freshChar(sn.textContent); looks(c, pc); }
         return (c ? nameOf(c) : sn.textContent) + ring;
       }).filter(Boolean).join("\n");
     }
@@ -6598,11 +6688,22 @@
     var det = wk.shift(); if (wk.length || det && !is(det, "span.detail")) no();
     return det || null;
   }
+  // and back: <b> and <i> as their shortcuts
+  function tbTextBack(nodes) {
+    return nodes.map(function (n) {
+      if (n.nodeType === 3) return n.nodeValue;
+      if (is(n, "b") && !n.attributes.length) return "**" + tbTextBack(inl(n)) + "**";
+      if (is(n, "i") && !n.attributes.length) return "*" + tbTextBack(inl(n)) + "*";
+      return textBack([n]);
+    }).join("").replace(/^\s+|\s+$/g, "");
+  }
   // plain paragraphs (and one photos box, marked [photos] in the words)
   function tbParasBack(ns, m) {
     var lines = [], seen = false, boxes = ns.filter(function (n) { return is(n, "div.photos"); });
     ns.forEach(function (n, i) {
-      if (is(n, "p") && !n.className) lines.push(textBack(inl(n)));
+      if (is(n, "p") && !n.className) lines.push(tbTextBack(inl(n)));
+      // a real video's description, just after it
+      else if (m && is(n, "p.video-desc") && m.vidMode === "real" && is(ns[i - 1], "div.photos.video") && !m.vDesc) m.vDesc = words(n).replace(/^\[|\]$/g, "");
       // more than one picture box: each one before the last box at the end is a single picture, at a [picture N] line
       else if (m && is(n, "div.photos") && boxes.length > 1 && !(n === boxes[boxes.length - 1] && i === ns.length - 1)) {
         if (n.className !== "photos") no();
@@ -6641,7 +6742,7 @@
   // an old-style chain: a who line and a tb-quoted box, then what was added; the box can hold another the same way
   // gives the chain inside, and this blog (who, acc) with what it added (rest)
   // gives the chain (oldest first) and the words after it; an original post gives its blog (who, acc) instead
-  function tbNestBack(ns) {
+  function tbNestBack(ns, m) {
     function said(p) {
       if (!is(p, "p.who")) no();
       var sk = inl(p), nm = sk[0], colon = sk[1]; // (older ones had a colon after the name)
@@ -6652,12 +6753,35 @@
     function unit(p, box) {
       var e = said(p), ks = kids(box), inner = [];
       if (is(ks[0], "p.who") && is(ks[1], "div.tb-quoted")) { inner = unit(ks[0], ks[1]); ks = ks.slice(2); }
+      else if (m) origBack(ks, m);
       e.photos = []; e.text = tbParasBack(ks, e);
       return inner.concat([e]);
     }
     if (is(ns[1], "div.tb-quoted")) return { chain: unit(ns[0], ns[1]), rest: ns.slice(2) };
-    var o = said(ns[0]);
-    return { chain: [], who: o.who, acc: o.acc, rest: ns.slice(1) };
+    var o = said(ns[0]), rest = ns.slice(1); if (m) origBack(rest, m);
+    return { chain: [], who: o.who, acc: o.acc, rest: rest };
+  }
+  // an original post's ask, quote and chat (old style: inside the oldest blog's box)
+  function origBack(T, m) {
+    while (is(T[0], "div.tb-ask")) {
+      var ak = kids(T.shift()), asker = ak.shift(); if (!is(asker, "p.tb-asker")) no();
+      var an = inl(asker), pf = an[0], bn = an[2], vb = an[3];
+      if (an.length !== 4 || !is(pf, "span.tb-ask-pfp") || !is(an[1], "span.hide") || !is(bn, "b") || vb.nodeType !== 3) no();
+      var vm = vb.nodeValue.match(/^ (\w+):$/); if (!vm) no();
+      var qc = tbBlog(bn, pf, "ask");
+      m.asks.push({ who: qc.id, acc: tbAccOf(bn), verb: vm[1], text: tbParasBack(ak) });
+    }
+    if (is(T[0], "p.quote")) {
+      m.quote = tbTextBack(inl(T.shift()));
+      if (is(T[0], "p.tb-source")) { var src = inl(T.shift()); if (src[0].nodeType !== 3 || !/^— /.test(src[0].nodeValue)) no(); src[0].nodeValue = src[0].nodeValue.slice(2); m.source = tbTextBack(src); }
+    }
+    if (is(T[0], "div.tb-chat")) {
+      m.chat = kids(T.shift()).map(function (p) {
+        var pk = inl(p); if (!is(p, "p")) no();
+        if (is(pk[0], "b")) { var who = pk.shift().textContent; if (!/:$/.test(who)) no(); if (pk[0] && pk[0].nodeType === 3) pk[0].nodeValue = pk[0].nodeValue.replace(/^ /, ""); return who + " " + tbTextBack(pk); }
+        return tbTextBack(pk);
+      }).join("\n");
+    }
   }
   function tbPostBack(b, div) {
     var ks = kids(div), m = newMsg("", "");
@@ -6678,9 +6802,9 @@
     } else m.noTop = true;
     if (is(ks[0], "div.text")) {
       var T = kids(ks.shift());
-      if (is(T[0], "p.tb-title")) m.title = textBack(inl(T.shift()));
+      if (is(T[0], "p.tb-title")) m.title = tbTextBack(inl(T.shift()));
       if (is(T[0], "p.who")) {
-        var r = tbNestBack(T), rp = r.rest.findIndex(function (n) { return is(n, "p.opt, details.vote, div.poll"); });
+        var r = tbNestBack(T, m), rp = r.rest.findIndex(function (n) { return is(n, "p.opt, details.vote, div.poll"); });
         m.oldStyle = true; m.tbChain = r.chain;
         // (old style written by hand: an original post's name in its text)
         if (m.noTop && r.who) { m.from = r.who; m.acc = r.acc; }
@@ -6692,25 +6816,7 @@
         var d2 = tbLineBack(rk.shift(), e); e.time = d2 ? d2.textContent : ""; e.photos = []; e.text = tbParasBack(rk, e);
         m.tbChain.push(e);
       }
-      while (is(T[0], "div.tb-ask")) {
-        var ak = kids(T.shift()), asker = ak.shift(); if (!is(asker, "p.tb-asker")) no();
-        var an = inl(asker), pf = an[0], bn = an[2], vb = an[3];
-        if (an.length !== 4 || !is(pf, "span.tb-ask-pfp") || !is(an[1], "span.hide") || !is(bn, "b") || vb.nodeType !== 3) no();
-        var vm = vb.nodeValue.match(/^ (\w+):$/); if (!vm) no();
-        var qc = tbBlog(bn, pf, "ask");
-        m.asks.push({ who: qc.id, acc: tbAccOf(bn), verb: vm[1], text: tbParasBack(ak) });
-      }
-      if (is(T[0], "p.quote")) {
-        m.quote = textBack(inl(T.shift()));
-        if (is(T[0], "p.tb-source")) { var src = inl(T.shift()); if (src[0].nodeType !== 3 || !/^— /.test(src[0].nodeValue)) no(); src[0].nodeValue = src[0].nodeValue.slice(2); m.source = textBack(src); }
-      }
-      if (is(T[0], "div.tb-chat")) {
-        m.chat = kids(T.shift()).map(function (p) {
-          var pk = inl(p); if (!is(p, "p")) no();
-          if (is(pk[0], "b")) { var who = pk.shift().textContent; if (!/:$/.test(who)) no(); if (pk[0] && pk[0].nodeType === 3) pk[0].nodeValue = pk[0].nodeValue.replace(/^ /, ""); return who + " " + textBack(pk); }
-          return textBack(pk);
-        }).join("\n");
-      }
+      origBack(T, m);
       var pi = T.findIndex(function (n) { return is(n, "p.opt, details.vote, div.poll"); });
       if (pi >= 0) {
         var pn = T.slice(pi); T = T.slice(0, pi); pollTb = { who: null };
@@ -7051,7 +7157,8 @@
   var FMT_VOID = ["img", "br", "hr", "input"];
   function fmtParse(text) {
     var root = { kind: "root", kids: [] }, stack = [root], i = 0, re = /<!--[\s\S]*?-->|<[^>]+>/g, m;
-    function addText(a, b) { if (b > a) stack[stack.length - 1].kids.push({ kind: "text", raw: text.slice(a, b), start: a, end: b }); }
+    // straight quotes in the words are written as they are (only a class or link needs them made safe)
+    function addText(a, b) { if (b > a) stack[stack.length - 1].kids.push({ kind: "text", raw: text.slice(a, b).replace(/&quot;/g, '"'), start: a, end: b }); }
     while ((m = re.exec(text))) {
       addText(i, m.index); i = re.lastIndex; var tk = m[0];
       if (/^<!/.test(tk)) { stack[stack.length - 1].kids.push({ kind: "text", raw: tk, start: m.index, end: i }); continue; }
@@ -7093,6 +7200,8 @@
     var named = kids.some(function (k) { return k.kind === "el" && (k.classes.length || k.tag === "iframe" || k.tag === "video"); }); // a part has a class, or is a real video
     function on(list, x) { return list.indexOf(x) >= 0 || list.indexOf(app + ":" + x) >= 0; }
     var sig = fmtSig(n), safe = on(FMT_SAFE, sig), wsafe = on(FMT_WORDS, sig);
+    // a Tumblr name line: the bold name goes on its own line, even with nothing after it
+    if (app === "tb" && sig === "span.who" && kids.length === 1 && kids[0].kind === "el" && kids[0].tag === "b") named = true;
     if (parent && on(FMT_ONE, parent + " > " + sig)) return [pad + fmtOne(n).trim()];
     // an iMessage header with a picture: the picture on its own line, then the name and the line under it
     if (app === "imsg" && sig === "p.mob-header" && kids[0] && kids[0].kind === "el" && fmtSig(kids[0]) === "span.avatar") {
@@ -7210,10 +7319,11 @@
   }
   function mailGm(b) { b.gmLabel = "Inbox"; b.noTitle = false; b.noFooter = false; b.noReplyAll = false; }
   // a Gmail email and an email in the list, one into the other
-  function gmToItem(e) { return Object.assign(newMailItem(), { from: e.from || "", fromAcc: e.acc || "", name: e.from ? e.name || "" : "", fromText: e.from ? "" : e.name || "", addr: e.addr || "", colour: e.colour || "", date: e.date || "", to: e.to || "", body: e.body || "", atts: e.atts || [] }); }
+  function gmToItem(e) { return Object.assign(newMailItem(), { from: e.from || "", fromAcc: e.acc || "", name: e.from ? e.name || "" : "", fromText: e.from ? "" : e.name || "", addr: e.addr || "", colour: e.colour || "", date: e.date || "", to: e.to || "", body: e.body || "", atts: e.atts || [], folded: !!e.folded }); }
   function gmView(b) {
     return { theme: b.theme, width: b.width, scroll: b.scroll, noTitle: b.noTitle, subject: b.subject, gmLabel: b.gmLabel, noFooter: b.noFooter, noReplyAll: b.noReplyAll,
-      gms: b.mails.map(function (e) { var c = char(e.from); return { from: c ? e.from : "", acc: e.fromAcc, name: c ? e.name : t(e.fromText), colour: e.colour, addr: e.addr, date: e.date, to: e.to, body: e.body, atts: e.atts || [] }; }) };
+      gmTop: b.gmTop, gmReact: b.gmReact, gmRound: b.gmRound,
+      gms: b.mails.map(function (e) { var c = char(e.from); return { from: c ? e.from : "", acc: e.fromAcc, name: c ? e.name : t(e.fromText), colour: e.colour, addr: e.addr, date: e.date, to: e.to, body: e.body, atts: e.atts || [], folded: !!e.folded }; }) };
   }
   // boxes saved before there was one Email: Email with replies and Gmail thread become an Email with its list of emails
   function mailOld(b) {
@@ -7351,11 +7461,13 @@
     if (b.look) h.push('<p class="hint">This look needs the ' + l.group + " CSS too.</p>");
     if (!l.can.dark && b.theme === "theme-dark") h.push('<p class="hint">This look has no dark mode, so it\'s always light.</p>');
     if (b.look === "gm") {
+      h.push(field(P + ".gmTop", "Top bar with the back arrow and buttons", { type: "check" }));
       h.push(field(P + ".noTitle", "Subject line at the top", { type: "check", inv: true, re: true }));
       if (!b.noTitle) h.push('<div class="fb-grid"><div>' + field(P + ".subject", "Subject", { ph: "Sunday dinner" }) + "</div><div>" + field(P + ".gmLabel", "Label after it", { ph: "Inbox" }) + "</div></div>");
+      h.push(field(P + ".gmReact", "Emoji button on each email", { type: "check" }));
       h.push(mailList(b, i, true));
       h.push(field(P + ".noFooter", "Reply buttons at the bottom", { type: "check", inv: true, re: true }));
-      if (!b.noFooter) h.push(field(P + ".noReplyAll", "Reply all button", { type: "check", inv: true }));
+      if (!b.noFooter) h.push(field(P + ".noReplyAll", "Reply all button", { type: "check", inv: true }) + field(P + ".gmRound", "Round emoji button after them", { type: "check" }));
       return h.join("");
     }
     if (l.can.photo) h.push(field(P + ".photo", "Photo behind the email (optional)", { type: "url", ph: "Picture link" }) + (t(b.photo) ? field(P + ".photoAlt", "", { ph: "Describe the picture (alt text)", wrap: true }) : "") +
@@ -7403,6 +7515,7 @@
         (k === last ? "<div>" + field(E + ".to", "To", { ph: "shane@example.com" }) + "</div><div>" + field(E + ".cc", "Cc", { ph: "ilya@example.com" }) + "</div>" : "");
       h.push('<li class="fb-msg">' + (k === last && last > 0 && !gm ? '<p class="hint">The newest email. The ones above it are quoted in it.</p>' : "") +
         '<div class="fb-grid"><div>' + field(E + ".from", "From", { type: "select", re: true, options: [["", "Type it in"]].concat(castOptions()) }) + "</div>" + head + "</div>" +
+        (gm ? field(E + ".folded", "Folded (just a short grey preview)", { type: "check" }) : "") +
         field(E + ".body", "The email", { type: "area", rows: 4, ph: gm ? "Hi both,\n\nDinner is at 6 on Sunday." : "Hi Shane,\n\nPlease sign the forms before Friday." }) +
         '<p class="tut-lab"><b>Attachments</b>' + help(E + ".atts") + "</p>" + attRows(E + ".atts", e.atts, "ml-att-add:" + i + ":" + k, "ml-att-del:" + i + ":" + k) +
         (last > 0 ? "<p>" + btn("ml-up:" + i + ":" + k, "&uarr;", "Move up") + btn("ml-down:" + i + ":" + k, "&darr;", "Move down") + btn("ml-del:" + i + ":" + k, "&times;", "Delete this email") + "</p>" : "") + "</li>");
@@ -7530,6 +7643,7 @@
   }
   function gmHTML(b) {
     var L = ['<div class="' + containerClass(b, "gm") + '">'];
+    if (b.gmTop) L.push('<p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span> <span class="btns"><span class="ic ic-archive">&#128229;</span><span class="ic ic-delete">&#128465;</span><span class="ic ic-unread">&#9993;</span><span class="ic ic-menu">&#8942;</span></span></p>');
     if (!b.noTitle) L.push('<table><tbody><tr><td class="gm-title">' + esc(t(b.subject)) + (t(b.gmLabel) ? ' <span class="gm-label">' + esc(t(b.gmLabel)) + "</span>" : "") +
       '</td><td class="gm-star"><span class="ic ic-star">&#9734;</span></td></tr></tbody></table>');
     b.gms.forEach(function (e) {
@@ -7539,14 +7653,14 @@
       var a = c && accOf(c, e.acc, "gm");
       var addr = isProfile(c) ? '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a ? t(a.handle) : t(c.prof.email)) + "</span></span>" : esc(t(e.addr));
       var pic = c ? circle("gm-pfp", c, a) : circle("gm-pfp", { colour: e.colour || "2", initials: "", name: t(e.name), showInitials: true, pic: "", kind: "oneoff" });
-      L.push('<div class="gm-msg"><table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + pic + "</td>" +
+      L.push('<div class="gm-msg' + (e.folded ? " folded" : "") + '"><table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + pic + "</td>" +
         '<td class="gm-from">' + esc(c ? gmName(c, e) : t(e.name)) + (addr ? ' <span class="gm-address">&lt;' + addr + "&gt;</span>" : "") + "</td>" +
         '<td class="gm-date">' + esc(t(e.date)) + "</td></tr>" +
-        '<tr><td class="gm-to">' + esc(t(e.to)) + ' <span class="ic ic-dropdown">&#9662;</span></td><td class="gm-btns"><span class="ic ic-reply">&#8617;</span><span class="ic ic-more">&#8943;</span></td></tr></tbody></table>' +
+        '<tr><td class="gm-to">' + esc(t(e.to)) + ' <span class="ic ic-dropdown">&#9662;</span></td><td class="gm-btns">' + (b.gmReact ? '<span class="ic ic-emoji">&#9786;</span>' : "") + '<span class="ic ic-reply">&#8617;</span><span class="ic ic-more">&#8943;</span></td></tr></tbody></table>' +
         (t(e.body) || attSpans(e.atts) ? '<div class="gm-body">' + (t(e.body) ? gmText(e.body).join("") : "") + (attSpans(e.atts) ? '<p class="mail-field">' + attSpans(e.atts) + "</p>" : "") + "</div>" : "") + "</div>");
     });
     if (!b.noFooter) L.push('<div class="gm-footer"><table class="gm-actions"><tbody><tr><td><span class="ic ic-reply">&#8617;</span> Reply</td>' +
-      (b.noReplyAll ? "" : '<td><span class="ic ic-reply-all">&#8617;&#8617;</span> Reply all</td>') + '<td><span class="ic ic-forward">&#8618;</span> Forward</td></tr></tbody></table></div>');
+      (b.noReplyAll ? "" : '<td><span class="ic ic-reply-all">&#8617;&#8617;</span> Reply all</td>') + '<td><span class="ic ic-forward">&#8618;</span> Forward</td>' + (b.gmRound ? '<td><span class="ic ic-emoji">&#9786;</span></td>' : "") + "</tr></tbody></table></div>");
     L.push("</div>");
     return L.join("\n");
   }
@@ -7556,6 +7670,10 @@
     settings(b, el, "gm", function (c) { if (c === MAIL_WINDOW) { b.width = c; return true; } });
     var ks = kids(el), cell = function (tr) { return kids(tr).map(function (x) { return is(x, "td") ? x : no(); }); };
     var rows = function (tb) { var tk = kids(tb); if (tk.length !== 1 || !is(tk[0], "tbody")) no(); return kids(tk[0]).map(function (x) { return is(x, "tr") ? cell(x) : no(); }); };
+    // the top bar is only ever the one the builder writes; anything else stays as HTML
+    b.gmTop = is(ks[0], "p.mob-header");
+    if (b.gmTop && Array.prototype.map.call(ks.shift().querySelectorAll(".ic"), function (x) { return x.className; }).join() !== "ic ic-back,ic ic-archive,ic ic-delete,ic ic-unread,ic ic-menu") no();
+    b.gmReact = false; b.gmRound = false; var reacts = [];
     if (is(ks[0], "table")) {
       var r = rows(ks.shift()); if (r.length !== 1 || r[0].length !== 2 || !is(r[0][0], "td.gm-title") || !is(r[0][1], "td.gm-star") || r[0][1].textContent.trim() !== "☆") no();
       var tk = inl(r[0][0]);
@@ -7563,7 +7681,9 @@
       b.subject = tk.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
     } else b.noTitle = true;
     while (is(ks[0], "div.gm-msg")) {
-      var mk = kids(ks.shift()), e = newGmEmail();
+      var gmEl = ks.shift(), mk = kids(gmEl), e = newGmEmail();
+      gmEl.classList.forEach(function (c) { if (c !== "gm-msg" && c !== "folded") no(); });
+      e.folded = gmEl.classList.contains("folded");
       if (!is(mk[0], "table")) no();
       var rr = rows(mk[0]); if (rr.length !== 2 || rr[0].length !== 3 || rr[1].length !== 2) no();
       var pc = kids(rr[0][0]); if (!is(rr[0][0], "td.gm-pfp-cell") || pc.length !== 1 || !is(pc[0], "span.gm-pfp")) no();
@@ -7582,14 +7702,17 @@
       }
       e.from = c.id; if (name !== gmName(c, { name: "" })) e.name = name;
       if (!is(rr[0][2], "td.gm-date") || !is(rr[1][0], "td.gm-to") || !is(rr[1][1], "td.gm-btns")) no();
+      reacts.push(!!rr[1][1].querySelector(".ic-emoji"));
       e.date = rr[0][2].textContent.trim();
       var tk2 = inl(rr[1][0]); if (!is(tk2[tk2.length - 1], "span.ic.ic-dropdown")) no(); tk2.pop();
       e.to = tk2.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
       if (mk[1]) { if (!is(mk[1], "div.gm-body") || mk.length > 2) no(); var gb = kids(mk[1]); if (is(gb[gb.length - 1], "p.mail-field")) attsBack(inl(gb.pop()), e.atts); e.body = gb.map(function (p) { return is(p, "p") && !p.attributes.length ? gmTextBack(inl(p)) : no(); }).join("\n\n"); }
       b.gms.push(e);
     }
-    if (is(ks[0], "div.gm-footer")) { ks.shift(); b.noReplyAll = !el.querySelector(".gm-footer .ic-reply-all"); } else b.noFooter = true;
+    if (is(ks[0], "div.gm-footer")) { ks.shift(); b.noReplyAll = !el.querySelector(".gm-footer .ic-reply-all"); b.gmRound = !!el.querySelector(".gm-footer .ic-emoji"); } else b.noFooter = true;
     if (ks.length) no();
+    // the emoji button is on every email or none
+    b.gmReact = reacts.indexOf(true) >= 0; if (b.gmReact && reacts.indexOf(false) >= 0) no();
     b.mails = b.gms.map(gmToItem); delete b.gms;
     return b;
   };
@@ -7667,7 +7790,7 @@
     box.querySelectorAll("*").forEach(function (n) {
       var tag = n.tagName.toLowerCase(), cls = n.getAttribute("class");
       if (n.closest("a.tl")) return; // translations and easter eggs are kept
-      if (!cls && (STORY_TAGS[n.tagName] || tag === "span")) return;
+      if (!cls && (STORY_TAGS[n.tagName] || tag === "span" || tag === "img")) return;
       var name = "<" + tag + (cls ? ' class="' + cls + '"' : "") + ">";
       if (seen.indexOf(name) < 0) seen.push(name);
     });

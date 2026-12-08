@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=af9e0caa" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=7b26f645" id="creator-style">
 </head>
 <body>
 <header>
@@ -46,6 +46,7 @@
         <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
         <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
     <li><a href="../../about.html">About</a></li>
@@ -446,6 +447,20 @@
 <pre><code>&lt;p class="mob-header"&gt;
   &lt;span class="avatar"&gt;HR&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
   Hayden
+&lt;/p&gt;</code></pre>
+
+<p>Add one of <code>colour1</code> to <code>colour10</code> to the span for a coloured circle instead of the grey one, like <code>&lt;span class="avatar colour4"&gt;HR&lt;/span&gt;</code>. For someone with a picture but no profile, put the picture in a <code>pfp</code> span instead of the initials, with alt text (see <a href="core.html#no-profile">Uploading a Profile Pic</a>):</p>
+
+<div class="mob imsg">
+  <p class="mob-header">
+    <span class="avatar"><span class="pfp"><img src="https://images.squidge.org/images/2026/12/05/Cat2.jpg" alt="Profile picture of Sam, a black and white cat screaming at the camera"></span></span><span class="hide"> </span>
+    Sam
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat2.jpg" alt="Profile picture of Sam, a black and white cat screaming at the camera"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  Sam
 &lt;/p&gt;</code></pre>
 
 <p>Leave the span out for an older iPhone, or a chat with just the name.</p>

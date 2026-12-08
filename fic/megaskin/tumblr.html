@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=af9e0caa" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=7b26f645" id="creator-style">
 </head>
 <body>
 <header>
@@ -46,6 +46,7 @@
         <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
         <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
     <li><a href="../../about.html">About</a></li>
@@ -93,7 +94,11 @@
       <li><a href="#s18-3-9">18.3.9 Notes Along the Bottom</a></li>
     </ul>
   </li>
-  <li><a href="#s18-4">18.4 Images, Videos and Links</a></li>
+  <li><a href="#s18-4">18.4 Images, Videos and Links</a>
+    <ul>
+      <li><a href="#s18-4-1">18.4.1 Videos</a></li>
+    </ul>
+  </li>
   <li><a href="#s18-5">18.5 Characters</a>
     <ul>
       <li><a href="#s18-5-1">18.5.1 Initials in a Coloured Circle</a></li>
@@ -1468,7 +1473,7 @@
 
 <p>Before anyone's voted, the options are blue outlines. Each option gets its own <code>&lt;details class=&quot;pick&quot;&gt;</code>, with the option in a <code>&lt;summary class=&quot;opt&quot;&gt;</code> and a full copy of the results in a <code>poll-results</code> box. Whichever option is tapped, its results cover the poll. It's a lot of HTML, but it's mostly copy and paste - only the voter's picture moves.</p>
 
-<p>In the results, each option has <code>results</code> and a bar size from <code>p0</code> to <code>p100</code>. The words go in a <code>tb-bar</code> span and the percentage in a <code>pct</code> span, the same as a poll on a tweet, with a <code>hide</code> span between them for readers with the workskin switched off. The voter's picture goes on the option they picked, in a <code>voted</code> span with a <code>pfp</code> span inside like any other picture.</p>
+<p>In the results, each option has <code>results</code> and a bar size from <code>p0</code> to <code>p100</code>. The words go in a <code>tb-bar</code> span and the percentage in a <code>pct</code> span, the same as a poll on a tweet, with a <code>hide</code> span between them for readers with the workskin switched off. The voter's picture goes on the option they picked, in a <code>voted</code> span with a <code>pfp</code> span inside like any other picture. It can be initials with a colour instead, like any circle: <code>&lt;span class="voted colour2"&gt;RL&lt;/span&gt;</code>.</p>
 
 <p>Once a vote is in, it can't be taken back, the same as Tumblr. Refreshing the page resets it.</p>
 
@@ -1755,6 +1760,55 @@
 <p>Pictures go edge to edge across the card, the same as the app, and a gif works exactly the same way as a picture. Two side by side are cropped to two squares the same size, so they always line up - <code>landscape</code> crops the sides of a wide picture instead of the top and bottom. Real photosets come in loads of layouts, and the skin doesn't try to copy them all.</p>
 
 <p>Pictures at the very start of a post sit right up against the top line, like the app. A plain <code>&lt;img&gt;</code> straight in the body, without the <code>photos</code> box, still works too - it sits inside the card with a small gap round it instead of going edge to edge.</p>
+
+</details>
+
+<h4 id="s18-4-1">18.4.1 Videos</h4>
+
+<p>A video can be done two ways: a still with a play button, which is quick, or the real video, which takes a bit more effort. Both go in a <code>photos</code> box with <code>video</code> added. Tumblr only lets you add a video to an original post, not to a reblog's comment.</p>
+
+<p>For the still, put a picture from the video in the <code>photo</code> span, and the play button goes over it. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is:</p>
+
+<div class="mob tb post">
+  <div class="text">
+    <div class="photos video">
+      <p class="tb-row">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"></span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="photos video"&gt;
+  &lt;p class="tb-row"&gt;
+    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+
+<details>
+<summary>Options: a real video</summary>
+
+<p>For a video that really plays, put the video's embed code (its <code>&lt;iframe&gt;</code>) in the <code>photo</code> span, in place of the picture. Most video sites give you the code under Share, then Embed. Keep the whole <code>src</code> link, including everything after the <code>?</code>. Add a <code>video-desc</code> line straight after the <code>photos</code> box, describing the video for anyone using a screen reader (see <a href="core.html#s2-2-5">Video Descriptions</a>):</p>
+
+<div class="mob tb post">
+  <div class="text">
+    <div class="photos video">
+      <p class="tb-row">
+        <span class="photo"><iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"></iframe></span>
+      </p>
+    </div>
+    <p class="video-desc">[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="photos video"&gt;
+  &lt;p class="tb-row"&gt;
+    &lt;span class="photo"&gt;&lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;
+&lt;p class="video-desc"&gt;[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]&lt;/p&gt;
+</code></pre>
 
 </details>
 

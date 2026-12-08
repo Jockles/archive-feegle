@@ -197,19 +197,20 @@
 <h4>The Container</h4>
 
 <pre><code>#workskin .gm {
-  background: #ffffff;
-  color: #202124;
-  border: 1px solid #dadce0;
+  padding-bottom: 0.4em;
+  background: #f2ecf6;
+  color: #1d1b20;
+  border: 1px solid #e3dde8;
   border-radius: 14px;
   font-family: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }</code></pre>
 
-<p>A white card with Gmail's pale grey edge and rounded corners. Roboto is Google's font - readers who don't have it get Helvetica or Arial instead.</p>
+<p>A pale lilac box with rounded corners, the colour of the Gmail app behind its emails. Roboto is Google's font - readers who don't have it get Helvetica or Arial instead. Each email sits on it as a lighter card of its own (see <a href="#heading">Sender Header</a>).</p>
 
 <details>
-<summary>Options: the corners and the edge</summary>
+<summary>Options: the corners and the colours</summary>
 
-<p>Change <code>14px</code> for rounder or squarer corners (<code>0</code> is square), and <code>#dadce0</code> for the colour of the edge.</p>
+<p>Change <code>14px</code> for rounder or squarer corners (<code>0</code> is square), <code>#f2ecf6</code> for the colour behind the emails, and <code>#e3dde8</code> for the colour of the edge.</p>
 
 </details>
 
@@ -237,98 +238,136 @@
 <details>
 <summary>How it works: why Gmail uses tables</summary>
 
-<p>The top of a Gmail email has a lot going on in one row: a picture on the left, the name and address in the middle, the date on the right, then a "to me" line under the name. Floats can do it, but they fall apart easily when names are long. A table keeps everything in its own column whatever the text is, and AO3 handles tables reliably, so the headers are real <code>&lt;table&gt;</code>s.</p>
+<p>The subject line has the subject on the left and the star on the right, and the Reply buttons share one row. A table keeps each part in its own box whatever the text is, and AO3 handles tables reliably, so those are real <code>&lt;table&gt;</code>s. The header of each email is a table too, so that the HTML stays the same as it's always been, but the CSS lays it out without the grid (see <a href="#heading">Sender Header</a>).</p>
 
 </details>
 
 <details>
 <summary>How it works: the reset</summary>
 
-<p><code>vertical-align: top</code> lines every cell up along the top, so the date sits level with the name.</p>
+<p><code>vertical-align: top</code> lines every cell up along the top.</p>
 
-<p><code>color: inherit</code> and <code>font: inherit</code> make the cells take the email's colours and font, instead of whatever the reader's AO3 skin says tables should look like. Without them, a reader with a dark site skin could end up with light text on the white card.</p>
+<p><code>color: inherit</code> and <code>font: inherit</code> make the cells take the email's colours and font, instead of whatever the reader's AO3 skin says tables should look like. Without them, a reader with a dark site skin could end up with light text on the pale card.</p>
 
 </details>
 
+<h5>Top Bar</h5>
+
+<pre><code>/* top bar (optional): back on the left, and the buttons on the right.
+   &lt;p class="mob-header"&gt;&lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt; &lt;span class="btns"&gt;&lt;span class="ic ic-archive"&gt;&amp;#128229;&lt;/span&gt;&lt;span class="ic ic-delete"&gt;&amp;#128465;&lt;/span&gt;&lt;span class="ic ic-unread"&gt;&amp;#9993;&lt;/span&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt; */
+#workskin .gm .mob-header { display: flex; align-items: center; margin: 0; padding: 0.9em 0.9em 0.2em 0.9em; font-size: 1.2em; font-weight: normal; }
+#workskin .gm .mob-header .btns { margin-left: auto; white-space: nowrap; }
+#workskin .gm .mob-header .btns .ic { margin-left: 1.3em; }</code></pre>
+
+<p>The optional bar across the top, like the app's: the back arrow on the left, and the archive, delete, unread and menu buttons pushed over to the right by <code>margin-left: auto</code>.</p>
+
 <h5>Header</h5>
 
-<pre><code>#workskin .gm .gm-title { padding: 0.8em 0.4em 0.4em 0.9em; font-size: 1.35em; line-height: 1.25; }
+<pre><code>#workskin .gm .gm-title { padding: 0.8em 0.4em 0.6em 0.75em; font-size: 1.45em; line-height: 1.25; }
 
 #workskin .gm .gm-label {
-  display: inline-block;
-  margin-left: 0.4em;
-  padding: 0.1em 0.5em;
+  display: table;
+  margin: 0.35em 0 0 0;
+  padding: 0.25em 0.6em;
   border-radius: 4px;
-  background: #e8eaed;
-  color: #5f6368;
+  background: #e1e2ff;
+  color: #2f3070;
   font-size: 0.55em;
-  vertical-align: middle;
 }
 
 #workskin .gm .gm-star {
-  width: 38px;
-  padding-top: 1em;
+  width: 42px;
+  padding-top: 1.3em;
   text-align: center;
-  color: #5f6368;
+  color: #49454f;
   font-size: 1.2em;
 }</code></pre>
 
-<p>The subject is big, like it is in Gmail. The label ("Inbox") is a small grey chip, and the star gets its own narrow column (<code>38px</code>) on the right.</p>
+<p>The subject is big, like it is in the app. The label ("Inbox") is a small lilac chip on its own line under the subject, and the star gets its own narrow column (<code>42px</code>) on the right.</p>
 
 <details>
-<summary>How it works: the size of the label</summary>
+<summary>How it works: the label under the subject</summary>
 
-<p>The label sits inside the title, so its <code>0.55em</code> is a little over half of the already big title text, which brings it back down to a bit smaller than normal text. <code>vertical-align: middle</code> lines it up with the middle of the subject.</p>
+<p>The label sits inside the title, so its <code>0.55em</code> is a little over half of the already big title text, which brings it back down to a bit smaller than normal text. <code>display: table</code> puts it on a line of its own, but only as wide as its word, so it stays a chip rather than stretching across.</p>
 
 </details>
 
 <h5>Footer</h5>
 
-<pre><code>#workskin .gm .gm-footer { display: block; padding: 0.7em 0.9em 0.9em 0.9em; border-top: 1px solid #e8eaed; }
+<pre><code>#workskin .gm .gm-footer { display: block; padding: 0.6em 0 0.5em 0; }
 
 #workskin .gm table.gm-actions {
   border-collapse: separate;
   border-spacing: 0.4em 0;
-  margin: 0 -0.4em;
+  margin: 0;
   width: 100%;
 }
 
 #workskin .gm table.gm-actions td {
-  border: 1px solid #dadce0;
-  border-radius: 18px;
-  padding: 0.55em 0.2em;
+  border-radius: 999px;
+  padding: 0.75em 0.2em;
+  background: #5d5e73;
   text-align: center;
-  color: #5f6368;
-  font-size: 0.9em;
+  color: #ffffff;
+  font-size: 0.95em;
+  font-weight: bold;
 }</code></pre>
 
-<p>Reply, Reply all and Forward are another table, one cell each, so they share the width evenly and never wrap onto two lines.</p>
+<p>Reply, Reply all and Forward are another table, one cell each, so they share the width evenly and never wrap onto two lines. Each one is a filled grey pill with white words.</p>
 
 <details>
 <summary>How it works: turning table cells into pills</summary>
 
 <ul>
-  <li><code>border-collapse: separate</code> undoes the reset above for this table only, so each cell keeps its own border, and <code>border-radius: 18px</code> rounds each one into a pill.</li>
+  <li><code>border-collapse: separate</code> undoes the reset above for this table only, so each cell keeps its own shape, and <code>border-radius: 999px</code> rounds each one into a pill, however tall it is.</li>
   <li><code>border-spacing: 0.4em 0</code> puts a gap between the pills side to side, but none above or below.</li>
-  <li>Border spacing also adds a gap at the outside edges, so the pills wouldn't line up with the email above. <code>margin: 0 -0.4em</code> pulls the table out by the same amount on both sides, which cancels it.</li>
 </ul>
 
 </details>
+
+<pre><code>/* a round emoji button (optional) at the end of the Reply / Forward row: &lt;td&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;/td&gt; */
+#workskin .gm table.gm-actions td:has(&gt; .ic-emoji:only-child) { width: 2.6em; padding: 0.75em 0; }
+#workskin .gm table.gm-actions .ic.ic-emoji { width: 1.25em; height: 1.25em; }</code></pre>
+
+<p>The optional emoji button at the end of the row. A cell with nothing in it but the emoji icon is made narrow, so it's a circle instead of a pill.</p>
 
 <h4>Emails</h4>
 
 <h5>Sender Header</h5>
 
-<pre><code>#workskin .gm .gm-msg { padding: 0.7em 0.9em 0.6em 0.9em; border-top: 1px solid #e8eaed; }
+<pre><code>/* one email: each one is its own card. The first card has round top corners, the last one round bottom corners. */
+#workskin .gm .gm-msg { margin: 0 0.4em 3px 0.4em; padding: 0.9em 0.9em 0.6em 0.9em; border-radius: 4px; background: #fdf7ff; }
+#workskin .gm .gm-msg:first-of-type { border-top-left-radius: 18px; border-top-right-radius: 18px; }
+#workskin .gm .gm-msg:last-child, #workskin .gm .gm-msg:has(+ .gm-footer) { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }</code></pre>
 
-#workskin .gm .gm-pfp-cell { width: 46px; }</code></pre>
-
-<p>Each email in the thread has a thin line above it, and the round picture gets a column of its own.</p>
+<p>Each email in the thread is its own card, with a small gap between one and the next. The cards have slightly rounded corners, and the top of the first card and the bottom of the last one are rounder, so the thread looks like one rounded block.</p>
 
 <details>
-<summary>How it works: the picture column</summary>
+<summary>How it works: the first and last cards</summary>
 
-<p>The picture column is <code>46px</code> wide - the picture's <code>36px</code> and a gap - and in the HTML it has <code>rowspan="2"</code>, so it stretches down beside both the name row and the "to me" row.</p>
+<p><code>:first-of-type</code> picks the first <code>gm-msg</code> in the box. The last one is either the last thing in the box (<code>:last-child</code>) or the one just before the Reply buttons (<code>:has(+ .gm-footer)</code>, "the one with a <code>gm-footer</code> right after it").</p>
+
+</details>
+
+<pre><code>/* the top of an email: the picture on the left, the icons centred on the right, the name and date on one line and "to ..." under it */
+#workskin .gm .gm-msg table { display: block; position: relative; min-height: 46px; padding: 0 5.2em 0 58px; box-sizing: border-box; }
+#workskin .gm .gm-msg table:has(.ic-emoji) { padding-right: 7.4em; }
+#workskin .gm .gm-msg tbody, #workskin .gm .gm-msg tr { display: block; }
+#workskin .gm .gm-msg td.gm-from, #workskin .gm .gm-msg td.gm-date { display: inline; }
+#workskin .gm .gm-msg td.gm-to { display: block; }
+
+#workskin .gm .gm-pfp-cell { position: absolute; top: 0; left: 0; width: 46px; }</code></pre>
+
+<p>The top of each email is still a table in the HTML, but here it stops acting like one. The name and the date sit on one line, with "to ..." under them, the picture sits on the left, and the icons sit on the right.</p>
+
+<details>
+<summary>How it works: a table that isn't a grid</summary>
+
+<ul>
+  <li><code>display: block</code> on the table, its rows and the "to" cell, and <code>display: inline</code> on the name and date, make them flow like ordinary lines of text, so the date follows straight after the name.</li>
+  <li>The table's padding leaves room on the left for the picture (<code>58px</code>) and on the right for the icons (<code>5.2em</code>, or <code>7.4em</code> when there's an emoji icon too). The picture's cell is then placed in that gap with <code>position: absolute</code>.</li>
+  <li><code>min-height: 46px</code> keeps the header at least as tall as the picture.</li>
+</ul>
 
 </details>
 
@@ -336,8 +375,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 46px;
+  height: 46px;
   line-height: 1;
   text-align: center;
   border-radius: 50%;
@@ -368,42 +407,45 @@
 
 </details>
 
-<pre><code>#workskin .gm .gm-from { font-weight: bold; line-height: 1.3; padding-top: 1px; }
+<pre><code>#workskin .gm .gm-from { padding-right: 0.3em; font-size: 1.05em; font-weight: normal; line-height: 1.5; }
 
-#workskin .gm .gm-address { font-weight: normal; color: #5f6368; font-size: 0.82em; }
+/* the phone app doesn't show the address */
+#workskin .gm .gm-address { display: none; }
 
-#workskin .gm .gm-date {
-  width: 1%;
-  white-space: nowrap;
-  padding-top: 3px;
-  text-align: right;
-  color: #5f6368;
-  font-size: 0.75em;
-  line-height: 1.3;
-}</code></pre>
+#workskin .gm .gm-date { color: #49454f; font-size: 0.85em; line-height: 1.5; white-space: nowrap; }</code></pre>
 
-<p>The name is bold and the address after it is smaller and grey. The date is the clever one, because its column is only ever as wide as the date.</p>
+<p>The name is in plain weight, and the date follows it in smaller grey text. The app doesn't show the email address, so <code>gm-address</code> is hidden. It can stay in your HTML all the same, and readers with the workskin off still see it.</p>
 
 <details>
-<summary>How it works: the date column</summary>
+<summary>Options: showing the address</summary>
 
-<ul>
-  <li><code>width: 1%</code> asks for a column almost no width at all, and <code>white-space: nowrap</code> stops the date from wrapping. Together they make the column exactly as wide as the date and no wider, so the name gets all the space that's left.</li>
-  <li>The little <code>padding-top</code> nudges the smaller date text down so it lines up with the name.</li>
-</ul>
+<p>To show the address after the name, like Gmail on a computer, delete the <code>gm-address</code> rule, or change <code>display: none</code> to <code>display: inline</code> and add a colour and size, like <code>color: #49454f; font-size: 0.85em;</code>.</p>
 
 </details>
 
-<pre><code>#workskin .gm .gm-to { color: #5f6368; font-size: 0.82em; line-height: 1.3; }
+<pre><code>#workskin .gm .gm-to { padding-top: 0.15em; color: #49454f; font-size: 0.9em; line-height: 1.4; }
 
 #workskin .gm .gm-btns {
-  text-align: right;
-  color: #5f6368;
-  letter-spacing: 0.3em;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  color: #49454f;
+  font-size: 1.2em;
+  letter-spacing: 0.6em;
   white-space: nowrap;
-}</code></pre>
+}
 
-<p>The "to me" line is small and grey. The icons under the date (<code>gm-btns</code>) are spaced out with <code>letter-spacing</code> and kept on one line.</p>
+#workskin .gm .gm-btns .ic:last-child { margin-right: -0.6em; }</code></pre>
+
+<p>The "to me" line is small and grey. The icons (<code>gm-btns</code>) sit on the right, halfway down the header, spaced out with <code>letter-spacing</code> and kept on one line.</p>
+
+<details>
+<summary>How it works: centring the icons</summary>
+
+<p><code>position: absolute</code> with <code>top: 50%</code> puts the top of the icons halfway down the header, and <code>transform: translateY(-50%)</code> pulls them back up by half their own height, so their middle is in the middle. The last icon's negative margin takes off the letter spacing after it, so it lines up with the right-hand edge.</p>
+
+</details>
 
 <h5>Message Body</h5>
 
@@ -420,6 +462,19 @@
 #workskin .gm .mail-attachment::before { margin-right: 0.4em; }</code></pre>
 
 <p>Gmail's attachments are rounded cards in a row, with a thin line above them to keep them apart from the message.</p>
+
+<h5>Gmail Icons</h5>
+
+<pre><code>/* the phone app's "more" is three dots going down */
+#workskin .gm .ic.ic-more,
+#workskin .gm .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-black.png); }
+#workskin .gm .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-black.png); }
+#workskin .gm .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-black.png); }
+#workskin .gm .ic.ic-archive { background-image: url(https://images.squidge.org/images/2026/12/05/archive-black.png); }
+#workskin .gm .ic.ic-delete { background-image: url(https://images.squidge.org/images/2026/12/05/delete-black.png); }
+#workskin .gm .ic.ic-unread { background-image: url(https://images.squidge.org/images/2026/12/05/unread-black.png); }</code></pre>
+
+<p>Gmail's own icons. The app's "more" is three dots going down, so both <code>ic-more</code> and <code>ic-menu</code> use the up-and-down dots. The icons on the filled Reply and Forward pills are white, and black in the dark theme, so they show up on the pill.</p>
 
 <h3>Hotmail Emails</h3>
 
@@ -855,6 +910,8 @@
 
 <p>The dark theme follows Gmail's own dark mode for the plain window and Gmail (Hotmail, Yahoo Mail and Outlook have their own, above): a dark grey card (<code>#202124</code>) with light text, darker lines and chips, grey small print and a lighter blue for links (<code>#8ab4f8</code>). The email window's title bar goes almost black.</p>
 
+<p>Gmail's own dark mode is a little different: the box behind the emails goes a dark purple-grey (<code>#201f27</code>), each email's card goes nearly black (<code>#151419</code>), and the Reply and Forward pills turn pale with dark words. Every icon swaps for a white one, apart from the ones on the pale pills, which go black.</p>
+
 <h3>Taking Parts Out</h3>
 
 <p>If you only use one kind of email, you only need that module:</p>
@@ -864,4 +921,4 @@
   <li>In Hotmail, Yahoo Mail and Outlook, each look starts with a comment line. If you don't use a look, you can delete its rules, from its comment line down to the next comment. Keep the apps part if you use any app look.</li>
 </ul>
 
-<p>Within Gmail, you can also take out the subject line (<code>gm-title</code>, <code>gm-label</code> and <code>gm-star</code>) or the reply buttons (<code>gm-footer</code> and <code>gm-actions</code>) if you never use them. In the email window, attachments (<code>mail-attachment</code>), the signature (<code>mail-signature</code>) and the buttons (<code>mail-btns</code>) can all go on their own. Keep the table reset - every Gmail header needs it.</p>
+<p>Within Gmail, you can also take out the top bar (<code>mob-header</code>), the subject line (<code>gm-title</code>, <code>gm-label</code> and <code>gm-star</code>) or the reply buttons (<code>gm-footer</code> and <code>gm-actions</code>) if you never use them. In the email window, attachments (<code>mail-attachment</code>), the signature (<code>mail-signature</code>) and the buttons (<code>mail-btns</code>) can all go on their own. Keep the table reset - every Gmail header needs it.</p>

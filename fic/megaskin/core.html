@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=af9e0caa" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=7b26f645" id="creator-style">
 </head>
 <body>
 <header>
@@ -46,6 +46,7 @@
         <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
         <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
     <li><a href="../../about.html">About</a></li>
@@ -1056,7 +1057,7 @@
   <li><a href="#character-profiles"><strong>A full character profile</strong></a>, that you can refer back to every time they appear, meaning you don't have to upload the same profile pic 1000 times.</li>
 </ol>
 
-<p>You can mix all three in the same chat. iMessage, Twitter/X DMs and Instagram DMs don't show profile pictures at all, so there you only need the name.</p>
+<p>You can mix all three in the same chat. iMessage only shows a picture in its header, if you add one, and Twitter/X DMs and Instagram DMs don't show profile pictures beside the messages, so there you mostly only need the name.</p>
 
 <h4 id="initials"><span id="s2-5-1"></span>2.5.1 Initials in a Coloured Circle</h4>
 
@@ -1065,10 +1066,10 @@
 <div class="mob wa">
   <div class="mob-body">
     <div class="row">
-      <p class="avatar colour4">HP</p>
+      <p class="avatar colour7">KG</p>
       <div class="msg in tail">
-        <p class="who colour4">Hayden<span class="hide">:</span></p>
-        <p>should I bring the kids?</p>
+        <p class="who colour7">Kip<span class="hide">:</span></p>
+        <p>can I get a lift?</p>
         <p class="time">09:13</p>
       </div>
     </div>
@@ -1076,10 +1077,10 @@
 </div>
 
 <pre><code>&lt;div class="row"&gt;
-  &lt;p class="avatar colour4"&gt;HP&lt;/p&gt;
+  &lt;p class="avatar colour7"&gt;KG&lt;/p&gt;
   &lt;div class="msg in tail"&gt;
-    &lt;p class="who colour4"&gt;Hayden&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
-    &lt;p&gt;should I bring the kids?&lt;/p&gt;
+    &lt;p class="who colour7"&gt;Kip&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
+    &lt;p&gt;can I get a lift?&lt;/p&gt;
     &lt;p class="time"&gt;09:13&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -1139,7 +1140,7 @@
     <div class="row">
       <p class="avatar colour2">
         <span class="pfp">
-          <img class="landscape" src="https://images.squidge.org/images/2026/12/05/Neepawa_Lily.jpg" alt="Profile picture of Ash, a close-up photo of an Asiatic lily">
+          <img class="landscape" src="https://images.squidge.org/images/2026/12/07/waterlily.jpg" alt="Profile picture of Ash, a close-up photo of a water lily">
         </span>
       </p>
       <div class="msg in tail">
@@ -1164,7 +1165,7 @@
 &lt;div class="row"&gt;
   &lt;p class="avatar colour2"&gt;
     &lt;span class="pfp"&gt;
-      &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Neepawa_Lily.jpg" alt="Profile picture of Ash, a close-up photo of an Asiatic lily"&gt;
+      &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/07/waterlily.jpg" alt="Profile picture of Ash, a close-up photo of a water lily"&gt;
     &lt;/span&gt;
   &lt;/p&gt;
   &lt;div class="msg in tail"&gt;
@@ -1503,7 +1504,7 @@
 
 <p>Here's a WhatsApp four-photo gallery with two landscape cat pictures in it (top left and bottom left), first without <code>landscape</code> and then with it, followed by the code:</p>
 
-<p><em>Without land:</em></p>
+<p><em>Without <code>landscape</code>:</em></p>
 
 <div class="mob wa">
   <div class="mob-body">
@@ -1520,7 +1521,7 @@
   </div>
 </div>
 
-<p><em>With land on the two landscape pictures:</em></p>
+<p><em>With <code>landscape</code> on the two landscape pictures:</em></p>
 
 <div class="mob wa">
   <div class="mob-body">
@@ -1558,13 +1559,13 @@
 
 <p>It works the same way for profile pictures. Jane's and Lily's pictures are both landscape, so here they are first without <code>landscape</code> and then with it, followed by the code for one of them:</p>
 
-<p><em>Without land:</em></p>
+<p><em>Without <code>landscape</code>:</em></p>
 
 <div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <p class="avatar colour3">
-        <span class="pfp"><img src="https://images.squidge.org/images/2026/12/05/Lavender_Flower_Closeup.jpg" alt="Profile picture of Jane, a lavender flower"></span>
+        <span class="pfp"><img src="https://images.squidge.org/images/2026/12/07/lilac.jpg" alt="Profile picture of Jane, a sprig of lilac"></span>
       </p>
       <div class="msg in tail">
         <p class="who colour3">Jane<span class="hide">:</span></p>
@@ -1574,7 +1575,7 @@
     </div>
     <div class="row">
       <p class="avatar colour2">
-        <span class="pfp"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Neepawa_Lily.jpg" alt="Profile picture of Lily, a close-up photo of an Asiatic lily"></span>
+        <span class="pfp"><img src="https://images.squidge.org/images/2026/12/07/waterlily.jpg" alt="Profile picture of Lily, a close-up photo of a water lily"></span>
       </p>
       <div class="msg in tail">
         <p class="who colour2">Lily<span class="hide">:</span></p>
@@ -1585,14 +1586,14 @@
   </div>
 </div>
 
-<p><em>With land:</em></p>
+<p><em>With <code>landscape</code>:</em></p>
 
 <div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <p class="avatar colour3">
         <span class="pfp">
-          <img src="https://images.squidge.org/images/2026/12/05/Lavender_Flower_Closeup.jpg" alt="Profile picture of Jane, a lavender flower">
+          <img class="landscape" src="https://images.squidge.org/images/2026/12/07/lilac.jpg" alt="Profile picture of Jane, a sprig of lilac">
         </span>
       </p>
       <div class="msg in tail">
@@ -1604,7 +1605,7 @@
     <div class="row">
       <p class="avatar colour2">
         <span class="pfp">
-          <img class="landscape" src="https://images.squidge.org/images/2026/12/05/Neepawa_Lily.jpg" alt="Profile picture of Lily, a close-up photo of an Asiatic lily">
+          <img class="landscape" src="https://images.squidge.org/images/2026/12/07/waterlily.jpg" alt="Profile picture of Lily, a close-up photo of a water lily">
         </span>
       </p>
       <div class="msg in tail">
@@ -1618,14 +1619,14 @@
 
 <pre><code>&lt;p class="avatar colour3"&gt;
   &lt;span class="pfp"&gt;
-    &lt;img src="https://images.squidge.org/images/2026/12/05/Lavender_Flower_Closeup.jpg" alt="Profile picture of Jane, a lavender flower"&gt;
+    &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/07/lilac.jpg" alt="Profile picture of Jane, a sprig of lilac"&gt;
   &lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
 <details>
-<summary>How it works: what happens if you forget land</summary>
+<summary>How it works: what happens if you forget <code>landscape</code></summary>
 
-<p>If you forget <code>landscape</code>, nothing is squashed or stretched, but a wide picture won't fill its box, so a strip of the box's colour shows above and below it. The tall boxes in two-photo and three-photo galleries always crop the sides, so they never need <code>landscape</code>.</p>
+<p>If you forget <code>landscape</code>, nothing is squashed or stretched, but a wide picture won't fill its box, so a strip of the box's colour shows below it (the top of the picture always sits at the top of the box). The tall boxes in two-photo and three-photo galleries always crop the sides, so they never need <code>landscape</code>.</p>
 
 </details>
 
@@ -1727,11 +1728,27 @@
 
 </details>
 
+<p>Other alphabets work the same way. Here's Russian, Tamazight written in Tifinagh, and Hebrew, which reads right to left inside the dotted line:</p>
+
+<p>"<a class="tl" href="#t7"><span class="orig">Привет</span><span class="tltn"><span class="hide"> (</span>Hello<span class="hide">)</span></span></a>," Ilya said.</p>
+
+<p>The sign on the door said <a class="tl" href="#t8"><span class="orig">ⴰⵣⵓⵍ</span><span class="tltn"><span class="hide"> (</span>Hello<span class="hide">)</span></span></a>.</p>
+
+<p>"<a class="tl" href="#t9"><span class="orig">שלום</span><span class="tltn"><span class="hide"> (</span>Hello<span class="hide">)</span></span></a>," Rose said, and waved.</p>
+
+<pre><code>&lt;p&gt;"&lt;a class="tl" href="#t7"&gt;&lt;span class="orig"&gt;Привет&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;Hello&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;," Ilya said.&lt;/p&gt;
+
+&lt;p&gt;The sign on the door said &lt;a class="tl" href="#t8"&gt;&lt;span class="orig"&gt;ⴰⵣⵓⵍ&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;Hello&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;"&lt;a class="tl" href="#t9"&gt;&lt;span class="orig"&gt;שלום&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;Hello&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;," Rose said, and waved.&lt;/p&gt;</code></pre>
+
 <p>A few things worth knowing:</p>
 
 <ul>
   <li>A translation can have formatting inside it, like <code>&lt;em&gt;</code> for italics, because it's just ordinary HTML.</li>
   <li>A chat bubble or box will grow or shrink a little to fit the translation when it swaps in. That's normal.</li>
+  <li>A translation too long to fit on the rest of the line jumps onto a line of its own while it's showing, until the reader taps away. Keep translated bits short if you'd rather it stayed in place.</li>
+  <li>Any alphabet works, in either half, and so do straight and curly quotes. The reader just needs a font with those letters, which most devices have (see <a href="translations.html#s34-3-4">Other Alphabets</a>).</li>
   <li>I'd recommend a line in your author's note telling readers they can hover over or tap the dotted words, so they know to try.</li>
 </ul>
 
@@ -1799,7 +1816,7 @@
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
     </span>
-    <span class="avatar colour7">SH</span>
+    <span class="avatar"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"></span></span>
     <span class="chat-name">Scott</span>
     <span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-phone">&#128222;</span></span>
   </p>
@@ -1820,7 +1837,7 @@
     &lt;span class="back"&gt;
       &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
     &lt;/span&gt;
-    &lt;span class="avatar colour7"&gt;SH&lt;/span&gt;
+    &lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"&gt;&lt;/span&gt;&lt;/span&gt;
     &lt;span class="chat-name"&gt;Scott&lt;/span&gt;
     &lt;span class="btns"&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
