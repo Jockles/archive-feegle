@@ -495,6 +495,32 @@ window.FB_EXAMPLES = [
     ]
   },
   {
+    label: "Old style Tumblr post: an ask, reblogged",
+    cast: [{name: "Ilya", profile: "ilya"}, {name: "rinkrat", colour: "2", initials: "RR"}, {name: "benchwarmer88", colour: "3", showInitials: false}],
+    chat: {type: "tbold"},
+    msgs: [
+      ["rinkrat", "he got two", {time: "9y ago", oldStyle: true, noReplies: true, noShare: true, notes: "1,047", notesWay: "total", tbTags: "#he got two #I was in the car",
+        asks: [{who: "benchwarmer88", verb: "asked", text: "is it true you got a speeding ticket on the way to practice"}],
+        tbChain: [{who: "Ilya", text: "No. Is lie. I was not speeding, I was *early*."}]}]
+    ]
+  },
+  {
+    label: "Old style Tumblr post: a quote",
+    cast: [{name: "Rose", profile: "rose"}],
+    chat: {type: "tbold"},
+    msgs: [
+      ["Rose", "", {oldStyle: true, noReplies: true, noShare: true, notes: "3,982", notesWay: "total", quote: "I go where I want.", source: "Scott Hunter, to a very brave reporter", tbTags: "#iconic #no further questions"}]
+    ]
+  },
+  {
+    label: "Old style Tumblr post: a chat",
+    cast: [{name: "penalty-box-art", colour: "6", initials: "PB", tbsq: true}],
+    chat: {type: "tbold"},
+    msgs: [
+      ["penalty-box-art", "", {oldStyle: true, noReplies: true, noShare: true, notes: "512", notesWay: "total", chat: "coach: who drew on the whiteboard\neveryone: ...\ncoach: it's a good likeness. that's not the point", tbTags: "#it was me #it's always me"}]
+    ]
+  },
+  {
     label: "Email: a plain email",
     cast: [{ name: "Yuna", profile: "yuna" }],
     chat: { type: "mail", headBtns: "_ X", title: "Charity gala - forms to sign", subject: "Re: Charity gala - forms to sign", sig: "Yuna Hollander\nHollander Hockey Management", btns: "Reply\nForward\nDelete", mails: [
