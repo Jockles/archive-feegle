@@ -103,6 +103,7 @@ NAV = """<nav>
         <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
         <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
     <li><a href="../../about.html">About</a></li>
