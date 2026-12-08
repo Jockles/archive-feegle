@@ -11172,7 +11172,7 @@
 /* a deleted or removed comment: add deleted. Write [deleted] as the name and the reason as the words, and it all goes grey */
 #workskin .rd .comment.deleted > .top .who,
 #workskin .rd .comment.deleted > .main { color: #8ba2ad; font-weight: normal; }
-#workskin .rd .comment.deleted > .top .avatar { background-color: #c8d2d6; color: #000000; }
+#workskin .rd .comment.deleted > .top .avatar { background-color: #c8d2d6; color: #000000 !important; }
 #workskin .rd .comment.deleted > .bottom { opacity: 0.45; }
 
 /* ---------- Reddit: Dark ---------- */
@@ -11227,7 +11227,7 @@
 #workskin .rd.theme-dark .tag.op { color: #8ab4f8; }
 #workskin .rd.theme-dark .comment.deleted > .top .who,
 #workskin .rd.theme-dark .comment.deleted > .main { color: #6b7f88; }
-#workskin .rd.theme-dark .comment.deleted > .top .avatar { background-color: #3e4a50; color: #ffffff; }
+#workskin .rd.theme-dark .comment.deleted > .top .avatar { background-color: #3e4a50; color: #ffffff !important; }
 
 #workskin .rd.theme-dark .photo .img-desc,
 #workskin .rd.theme-dark .link-img .img-desc,
