@@ -81,7 +81,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "iMessage: a group chat",
-    cast: [{ name: "Shane", profile: "shane" }, { name: "Hayden" }, { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter" }, { name: "Max" }, { name: "Ryan" }, { name: "Wyatt" }, { name: "Ilya" }],
+    cast: [{ name: "Shane", profile: "shane" }, { name: "Hayden", profile: "hayden" }, { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter" }, { name: "Max" }, { name: "Ryan" }, { name: "Wyatt" }, { name: "Ilya" }],
     chat: { povCls: false, type: "imsg", pov: "Shane", group: true, title: "gays and europeans (and hayden)", sub: "iMessage group", bar: "typed", barText: "he cried because he scored. happy tears" },
     msgs: [
       ["sys", "Today 6:12 AM"],
@@ -140,7 +140,7 @@ window.FB_EXAMPLES = [
       { name: "Ilya", profile: "ilya" },
       { name: "Rose", colour: "1", num: "+353 85 123 4567", land: true, pic: "https://images.squidge.org/images/2026/12/05/Roseclose.jpg",
         alt: "Profile picture of Rose, a close-up photo of a rose" }, // not saved on Ilya's phone
-      { name: "Hayden", colour: "4", initials: "HP" },
+      { name: "Hayden", profile: "hayden" },
       { name: "Jane", colour: "3", pic: "https://images.squidge.org/images/2026/12/05/Lavender_Flower_Closeup.jpg",
         alt: "Profile picture of Jane, a lavender flower" }, // Shane, saved as Jane on Ilya's phone
       { name: "Jackie Pike", colour: "9", initials: "JP" } // only in the chat as a shared contact
@@ -273,7 +273,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Twitter/X: a group DM",
-    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Hayden", colour: "4", initials: "HP" }, { name: "Shane", profile: "shane" },
+    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Hayden", profile: "hayden" }, { name: "Shane", profile: "shane" },
       { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter" }],
     chat: { type: "twdm", pov: "Ilya", group: true, title: "Rookie Dinner", gp: { colour: "3", showInitials: true, initials: "RD", pic: "", alt: "", land: false }, plainNames: true,
       bar: "typed", barText: "still not agreeing", cursor: true, nav: true, badge: "3" },
@@ -337,7 +337,7 @@ window.FB_EXAMPLES = [
     label: "Instagram: a feed",
     cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife", handle: "hollanderswife" }] },
       { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }, { name: "Luca", profile: "luca" }, { name: "Yuna", profile: "yuna" },
-      { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter", ighandle: "scott.h" }, { name: "Hayden", colour: "4", initials: "HP", ighandle: "hayden.pike" },
+      { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter", ighandle: "scott.h" }, { name: "Hayden", profile: "hayden" },
       { name: "Kip Grady", colour: "7", ighandle: "smudged.charcoal" },
       { name: "gemma_bakes", colour: "5", pic: ROSEPIC, alt: "Profile picture of Gemma, a close-up photo of a rose", land: true },
       { name: "shane.h", colour: "1", pic: ROSEPIC, alt: "Profile picture of shane.h", land: true },
@@ -408,7 +408,7 @@ window.FB_EXAMPLES = [
   {
     label: "Instagram: a group DM",
     cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" },
-      { name: "Hayden", colour: "4", initials: "HP", ighandle: "hayden.pike" }],
+      { name: "Hayden", profile: "hayden" }],
     chat: { type: "igdm", pov: "Ilya", group: true, title: "gala committee 🥂", sub: "2 active 2h ago", app: true, chev: true,
       bar: "typed", barText: "wait who said there was garlic bread" },
     msgs: [
