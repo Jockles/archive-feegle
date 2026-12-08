@@ -324,6 +324,24 @@
 #workskin a.tl.egg:focus,
 #workskin a.tl.egg:active { cursor: text; }
 
+/* ---- pictures: <a class="tl pic" href="#t7">, a still that turns into a GIF ---- */
+#workskin a.tl.pic,
+#workskin a.tl.pic:link,
+#workskin a.tl.pic:visited,
+#workskin a.tl.pic:hover,
+#workskin a.tl.pic:focus,
+#workskin a.tl.pic:active {
+  border-bottom: 0;
+  outline: 0;
+  cursor: pointer;
+}
+
+#workskin a.tl.pic img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
 /* ---------- PROFILES: one character, set once, used in every module ---------- */
 
 /* a handle, name or email address looks like the text around it, whatever it sits inside */

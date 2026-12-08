@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 34: Just the Translations | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=5971b8ea" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=efb1082c" id="creator-style">
 </head>
 <body>
 <header>
@@ -55,8 +55,9 @@
       <li><a href="#s34-3-1">34.3.1 A Translation</a></li>
       <li><a href="#s34-3-2">34.3.2 An Easter Egg</a></li>
       <li><a href="#s34-3-3">34.3.3 With a Fake Link</a></li>
-      <li><a href="#s34-3-4">34.3.4 Other Alphabets</a></li>
-      <li><a href="#s34-3-5">34.3.5 Keeping the Numbers Unique</a></li>
+      <li><a href="#s34-3-4">34.3.4 A Picture That Turns Into a GIF</a></li>
+      <li><a href="#s34-3-5">34.3.5 Other Alphabets</a></li>
+      <li><a href="#s34-3-6">34.3.6 Keeping the Numbers Unique</a></li>
     </ul>
   </li>
   <li><a href="#s34-4">34.4 The CSS</a></li>
@@ -65,6 +66,8 @@
 <h3 id="s34-1">34.1 Credits</h3>
 
 <p>Thanks to La_Temperanza, whose <a href="https://archiveofourown.org/works/10957056"><em>How To Change Text on AO3 When the Cursor is Hovering Over It (Or Clicked on Mobile)</em></a> the translations are built on. Copied and adapted from it: swapping the text on hover or tap, the brackets for readers with Creator's Style off, and the link that makes tapping work on phones.</p>
+
+<p>Thanks to smugrobotics, whose <a href="https://archiveofourown.org/works/78140651"><em>Hover to Translate Workskin for Text and Images</em></a> gave me the idea of a still picture that turns into a GIF.</p>
 
 <h3 id="s34-2">34.2 What It Looks Like</h3>
 
@@ -106,7 +109,15 @@
 
 <pre><code>&lt;a class="tl" href="#t3"&gt;&lt;span class="orig"&gt;&lt;span class="fake-link"&gt;bore-da.example&lt;/span&gt;&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;good-morning.example&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;</code></pre>
 
-<h4 id="s34-3-4">34.3.4 Other Alphabets</h4>
+<h4 id="s34-3-4">34.3.4 A Picture That Turns Into a GIF</h4>
+
+<p>A translation can be a picture too. Put a still in <code>orig</code> and the GIF in <code>tltn</code>, and add <code>pic</code> to the class. The still turns into the GIF when readers hover over or tap it. There's no dotted line, and the pictures shrink to fit small screens. It takes the next number along, like any translation.</p>
+
+<pre><code>&lt;p&gt;&lt;a class="tl pic" href="#t7"&gt;&lt;span class="orig"&gt;&lt;img src="https://example.com/still.png" alt="Ilya waving"&gt;&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;img src="https://example.com/wave.gif" alt="Ilya waving"&gt;&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</code></pre>
+
+<p>Readers with Creator's Style off see both pictures, one after the other. Any two pictures work, not only a still and its GIF.</p>
+
+<h4 id="s34-3-5">34.3.5 Other Alphabets</h4>
 
 <p>Any letters work, in either half: Cyrillic, Greek, Arabic, Chinese, Tifinagh, emoji, anything that's a standard Unicode character. The skin only swaps the two spans, so it doesn't care what's in them. Type or paste the words in as they are. Here's Russian, then Tamazight written in Tifinagh:</p>
 
@@ -128,7 +139,7 @@
 
 <p>The one thing that depends on the reader is the font: their phone or computer needs a font with those letters in it, or they'll see empty boxes instead. Almost every device has fonts for the common alphabets. For rarer ones, like Tifinagh, it depends on the device, though most recent phones and computers have them.</p>
 
-<h4 id="s34-3-5">34.3.5 Keeping the Numbers Unique</h4>
+<h4 id="s34-3-6">34.3.6 Keeping the Numbers Unique</h4>
 
 <p>Keep the numbers going across the whole fic rather than starting again each chapter, because readers can choose to see every chapter on one page. Two translations with the same number still work, but tapping one on a phone can open the other.</p>
 
@@ -209,7 +220,25 @@
 #workskin a.tl.egg:visited,
 #workskin a.tl.egg:hover,
 #workskin a.tl.egg:focus,
-#workskin a.tl.egg:active { cursor: text; }</code></pre>
+#workskin a.tl.egg:active { cursor: text; }
+
+/* ---- pictures: &lt;a class="tl pic" href="#t7"&gt;, a still that turns into a GIF ---- */
+#workskin a.tl.pic,
+#workskin a.tl.pic:link,
+#workskin a.tl.pic:visited,
+#workskin a.tl.pic:hover,
+#workskin a.tl.pic:focus,
+#workskin a.tl.pic:active {
+  border-bottom: 0;
+  outline: 0;
+  cursor: pointer;
+}
+
+#workskin a.tl.pic img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}</code></pre>
 
 <details>
 <summary>Options: no dotted line on any translation</summary>

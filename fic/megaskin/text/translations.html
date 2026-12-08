@@ -6,6 +6,8 @@
 
 <p>Thanks to La_Temperanza, whose <a href="https://archiveofourown.org/works/10957056"><em>How To Change Text on AO3 When the Cursor is Hovering Over It (Or Clicked on Mobile)</em></a> the translations are built on. Copied and adapted from it: swapping the text on hover or tap, the brackets for readers with Creator's Style off, and the link that makes tapping work on phones.</p>
 
+<p>Thanks to smugrobotics, whose <a href="https://archiveofourown.org/works/78140651"><em>Hover to Translate Workskin for Text and Images</em></a> gave me the idea of a still picture that turns into a GIF.</p>
+
 <h3>What It Looks Like</h3>
 
 <p>The reader sees the original words with a dotted line under them, and the translation swaps in when they hover over them on a computer, or tap them on a phone. Try it:</p>
@@ -45,6 +47,14 @@
 <p>If you use the megaskin's fake links too (see <a href="core.html#heading">Links That Go Nowhere</a>), the same words can be both: put the <code>fake-link</code> span inside the <code>orig</code> span. The fake link's colour comes from the megaskin's app modules, so in a fic with only this chapter's CSS, it just looks like the text around it.</p>
 
 <pre><code>&lt;a class="tl" href="#t3"&gt;&lt;span class="orig"&gt;&lt;span class="fake-link"&gt;bore-da.example&lt;/span&gt;&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;good-morning.example&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;</code></pre>
+
+<h4>A Picture That Turns Into a GIF</h4>
+
+<p>A translation can be a picture too. Put a still in <code>orig</code> and the GIF in <code>tltn</code>, and add <code>pic</code> to the class. The still turns into the GIF when readers hover over or tap it. There's no dotted line, and the pictures shrink to fit small screens. It takes the next number along, like any translation.</p>
+
+<pre><code>&lt;p&gt;&lt;a class="tl pic" href="#t7"&gt;&lt;span class="orig"&gt;&lt;img src="https://example.com/still.png" alt="Ilya waving"&gt;&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;img src="https://example.com/wave.gif" alt="Ilya waving"&gt;&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</code></pre>
+
+<p>Readers with Creator's Style off see both pictures, one after the other. Any two pictures work, not only a still and its GIF.</p>
 
 <h4>Other Alphabets</h4>
 
@@ -149,7 +159,25 @@
 #workskin a.tl.egg:visited,
 #workskin a.tl.egg:hover,
 #workskin a.tl.egg:focus,
-#workskin a.tl.egg:active { cursor: text; }</code></pre>
+#workskin a.tl.egg:active { cursor: text; }
+
+/* ---- pictures: &lt;a class="tl pic" href="#t7"&gt;, a still that turns into a GIF ---- */
+#workskin a.tl.pic,
+#workskin a.tl.pic:link,
+#workskin a.tl.pic:visited,
+#workskin a.tl.pic:hover,
+#workskin a.tl.pic:focus,
+#workskin a.tl.pic:active {
+  border-bottom: 0;
+  outline: 0;
+  cursor: pointer;
+}
+
+#workskin a.tl.pic img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}</code></pre>
 
 <details>
 <summary>Options: no dotted line on any translation</summary>

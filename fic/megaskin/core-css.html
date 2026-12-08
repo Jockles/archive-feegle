@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 3: The Core CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=5971b8ea" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=efb1082c" id="creator-style">
 </head>
 <body>
 <header>
@@ -693,6 +693,30 @@
 #workskin a.tl.egg:active { cursor: text; }</code></pre>
 
 <p><code>egg</code> takes away the dotted line, and the box browsers draw around a tapped link (<code>outline: 0</code>). The cursor becomes the ordinary text cursor, so not even the mouse gives it away.</p>
+
+</details>
+
+<details>
+<summary>How it works: pictures</summary>
+
+<pre><code>#workskin a.tl.pic,
+#workskin a.tl.pic:link,
+#workskin a.tl.pic:visited,
+#workskin a.tl.pic:hover,
+#workskin a.tl.pic:focus,
+#workskin a.tl.pic:active {
+  border-bottom: 0;
+  outline: 0;
+  cursor: pointer;
+}
+
+#workskin a.tl.pic img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}</code></pre>
+
+<p><code>pic</code> is for a picture that swaps for another one, like a still that turns into a GIF (see <a href="translations.html#s34-3-4">Just the Translations</a>). It takes away the dotted line and the tap box like an egg, but keeps the pointing-hand cursor so readers know to try it. <code>max-width: 100%</code> shrinks the pictures to fit a phone, and <code>vertical-align: bottom</code> stops a little gap showing under them.</p>
 
 </details>
 
