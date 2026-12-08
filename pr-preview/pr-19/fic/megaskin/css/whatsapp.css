@@ -1,0 +1,720 @@
+/* >>>>>>>>>> MODULE: WhatsApp (start) >>>>>>>>>> */
+
+/* ---------- MODULE: WHATSAPP   (classes: wa) ---------- */
+
+#workskin .wa {
+  background-color: #efeae2;
+  background-image: url(https://images.squidge.org/images/2026/11/18/whatsapp-bck-light.jpg);
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  color: #111b21;
+  border: 1px solid #d1d7db;
+  border-radius: 10px;
+}
+
+#workskin .wa .mob-header {
+  background: #008069;
+  color: #ffffff;
+  text-align: left;
+  padding: 0.7em 1em;
+}
+
+#workskin .wa .mob-header > span {
+  display: block;
+  font-weight: normal;
+  font-size: 0.8em;
+  opacity: 0.85;
+}
+
+#workskin .wa .msg {
+  display: table;
+  max-width: 80%;
+  min-width: 90px;
+  margin: 0.2em 0;
+  padding: 0.35em 0.6em 0.3em 0.6em;
+  border-radius: 8px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.13);
+}
+
+#workskin .wa .out { margin-left: auto; background: #d9fdd3; }
+
+#workskin .wa .in { margin-right: auto; background: #ffffff; }
+
+/* sender name in group chats; add colour1 to colour10 for a colour, the same number as their picture */
+#workskin .wa .who {
+  display: block;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: inherit;
+}
+
+/* time + ticks sit at the end of the bubble */
+#workskin .wa .time {
+  display: block;
+  text-align: right;
+  font-size: 0.68em;
+  color: #667781;
+  margin-top: 0.1em;
+}
+
+#workskin .wa .wa-read { color: #53bdeb; font-weight: bold; }
+
+/* quoted/replied-to message inside a bubble */
+#workskin .wa .quote {
+  display: block;
+  background: rgba(0, 0, 0, 0.06);
+  border-left: 4px solid #06cf9c;
+  border-radius: 5px;
+  padding: 0.25em 0.5em;
+  margin-bottom: 0.3em;
+  font-size: 0.85em;
+  color: #54656f;
+}
+
+#workskin .wa .mob-sys {
+  display: table;
+  margin: 0.7em auto;
+  padding: 0.25em 0.7em;
+  background: #ffffff;
+  border-radius: 7px;
+  color: #54656f;
+  opacity: 1;
+}
+
+/* full header: back arrow, picture, title + subtitle, icons.
+   <p class="mob-header"> with a back span, an avatar span, the chat-name, a plain span for the status and a btns span */
+#workskin .wa .mob-header:has(> .back),
+#workskin .wa .mob-header:has(> .avatar) {
+  display: flow-root;
+  position: relative;
+  padding: 0.55em 0.8em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+#workskin .wa .mob-header > .back {
+  float: left;
+  height: 38px;
+  margin-right: 0.6em;
+  font-size: 1.3em;
+  line-height: 38px;
+  opacity: 1;
+}
+
+#workskin .wa .mob-header > .avatar {
+  display: flex;
+  float: left;
+  width: 38px;
+  height: 38px;
+  margin-right: 0.6em;
+  font-size: 0.85em;
+  font-weight: bold;
+  opacity: 1;
+}
+
+/* the name, and the status line under it: too long, and they end in "..." */
+#workskin .wa .mob-header > .chat-name {
+  padding-top: 0.25em;
+  font-size: 1em;
+  font-weight: bold;
+  opacity: 1;
+}
+
+#workskin .wa .mob-header > .chat-name,
+#workskin .wa .mob-header > .chat-name ~ span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#workskin .wa .mob-header:has(> .btns) { padding-right: 68px; }
+
+#workskin .wa .mob-header > .btns {
+  position: absolute;
+  top: 50%;
+  right: 0.8em;
+  margin-top: -0.6em;
+  font-size: 1em;
+  opacity: 1;
+}
+
+#workskin .wa .mob-header .ic {
+  display: inline-block;
+  font-size: 1em;
+  opacity: 1;
+}
+
+#workskin .wa .mob-header .btns .ic ~ .ic { margin-left: 0.6em; }
+
+/* round profile picture: initials by default; add a number class colour1-colour10 for a colour (the colours are
+   in the COLOURS section of the CORE), or put a picture or a profile inside it with a pfp span */
+#workskin .wa .avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  line-height: 1;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #8696a0;
+  background-size: cover;
+  background-position: center;
+  color: #000000;
+  font-size: 0.72em;
+  font-weight: bold;
+  overflow: hidden;
+}
+
+/* a message with a profile picture beside it (group chats) */
+#workskin .wa .row { position: relative; padding-left: 38px; margin: 0.2em 0; }
+
+#workskin .wa .row .avatar { position: absolute; left: 0; top: 0; }
+
+#workskin .wa .row .msg { margin: 0; }
+
+/* later messages from the same person: no picture, but still indented */
+#workskin .wa .row.same { padding-left: 38px; }
+
+/* sender name with the phone number at the right: <p class="who colour1">~ Name<span class="wa-no">+353...</span></p>
+   also works inside a quote's <b> */
+#workskin .wa .wa-no {
+  float: right;
+  margin-left: 1em;
+  font-weight: normal;
+  color: #667781;
+}
+
+/* the little pointed corner on the first bubble of a run: add "tail" next to in or out */
+#workskin .wa .msg.tail { position: relative; }
+
+#workskin .wa .in.tail { border-top-left-radius: 0; }
+
+#workskin .wa .out.tail { border-top-right-radius: 0; }
+
+#workskin .wa .in.tail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -8px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 8px 10px 0;
+  border-color: transparent #ffffff transparent transparent;
+}
+
+#workskin .wa .out.tail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -8px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 10px 8px;
+  border-color: transparent transparent transparent #d9fdd3;
+}
+
+/* a message that is only an emoji: <p class="wa-big">&#128514;</p>
+   (AO3 removes style="" attributes, so this is a class) */
+#workskin .wa .wa-big { font-size: 2.2em; line-height: 1.2; }
+
+/* emoji reactions under a bubble: <p class="reacts">❤️ 😂 <span class="count">2</span></p>
+   add "out" to put it under one of your own messages; add "pad" under a bubble that has a picture beside it */
+#workskin .wa .reacts {
+  display: table;
+  position: relative;
+  margin: -0.55em 0 0.3em 0.7em;
+  padding: 0.1em 0.5em;
+  border-radius: 1em;
+  background: #ffffff;
+  color: #111b21;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  font-size: 0.85em;
+}
+
+#workskin .wa .reacts .count { margin-left: 0.35em; font-size: 0.9em; color: #667781; }
+
+#workskin .wa .reacts.out { margin-left: auto; margin-right: 0.7em; }
+
+#workskin .wa .reacts.indent { margin-left: 46px; }
+
+/* a reacts line written the iMessage way (first inside the message) hangs off the bottom of the bubble as well */
+#workskin .wa .msg:has(> .reacts) { position: relative; margin-bottom: 1.6em; }
+
+#workskin .wa .msg > .reacts { position: absolute; top: 100%; left: 0; margin: -0.5em 0 0 0; white-space: nowrap; }
+
+#workskin .wa .msg.out > .reacts { left: auto; right: 0; }
+
+#workskin .wa .msg > .reacts + .reacts { left: 2.6em; }
+
+#workskin .wa .msg.out > .reacts + .reacts { left: auto; right: 2.6em; }
+
+/* the three typing dots, in a message bubble from whoever is typing (out for the phone's owner, in for anyone else, with the row picture and who line in a group, like any message) */
+#workskin .wa .msg.typing-indicator { min-width: 0; padding-top: 0.7em; padding-bottom: 0.55em; line-height: 1; }
+
+#workskin .wa .typing-indicator span:empty { background: #8696a0; }
+
+/* the message bar at the bottom */
+#workskin .wa .footer { position: relative; padding: 0.5em 3.4em 0.5em 0.6em; }
+
+/* AO3 turns line breaks in your HTML into <br /> tags: keep them out of the message bar */
+#workskin .wa .footer br { display: none; }
+
+#workskin .wa .msgbar {
+  display: table;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45em 0.8em;
+  border-radius: 2em;
+  background: #ffffff;
+  color: #667781;
+}
+
+#workskin .wa .msgbar span {
+  display: table-cell;
+  vertical-align: middle;
+  white-space: nowrap;
+  width: 1%;
+  padding-left: 0.5em;
+}
+
+#workskin .wa .msgbar span:first-of-type { padding-left: 0; }
+
+#workskin .wa .msgbar .wa-placeholder { width: auto; padding-left: 0.5em; }
+
+/* a half-typed message: dark text that wraps onto more lines */
+#workskin .wa .msgbar .wa-placeholder.typed { white-space: normal; color: #111b21; }
+/* typed words: add typed to the msgbar, and the send button goes where the mic was: <span class="send ic ic-send">&#10148;</span> */
+#workskin .wa .msgbar.typed .wa-placeholder { white-space: normal; color: #111b21; }
+#workskin .wa .footer > .send { position: absolute; right: 0.6em; top: 50%; margin-top: -1.2em; width: 2.4em; height: 2.4em; line-height: 2.4em; border-radius: 50%; color: #ffffff; text-align: center; }
+
+/* a flashing cursor in the typed message stays in the line of words, not a cell of its own */
+#workskin .wa .msgbar .cursor { display: inline-block; width: 0.2em; padding: 0; }
+
+#workskin .wa .mic {
+  position: absolute;
+  right: 0.6em;
+  top: 50%;
+  margin-top: -1.2em;
+  width: 2.4em;
+  height: 2.4em;
+  line-height: 2.4em;
+  text-align: center;
+  border-radius: 50%;
+  background: #00a884;
+  color: #ffffff;
+}
+
+/* a bubble holding a link card or a photo gallery is wider than a normal one */
+#workskin .wa .msg.share,
+#workskin .wa .msg.gallery {
+  width: 80%;
+  padding: 0.25em 0.25em 0.3em 0.25em;
+}
+
+#workskin .wa .msg.share .time,
+#workskin .wa .msg.gallery .time {
+  padding-right: 0.35em;
+}
+
+/* link card: <div class="link-card"> picture, title, description, address </div> */
+#workskin .wa .link-card {
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+#workskin .wa .link-img {
+  display: block;
+  max-height: 190px;
+  overflow: hidden;
+}
+
+#workskin .wa .link-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* a video in a link card: add video to the link-img, then a picture in it for a still with a play button, or the video's iframe for a real one (see VIDEOS in the Core part) */
+#workskin .wa .link-img.video {
+  max-height: none;
+}
+
+#workskin .wa .link-img.video iframe {
+  display: block;
+  width: 100%;
+  height: 190px;
+  margin: 0;
+  border: 0;
+}
+
+/* a description standing in for the picture: <div class="link-img text">[...]</div> */
+#workskin .wa .link-img.text {
+  padding: 2.5em 1em;
+  background: rgba(0, 0, 0, 0.08);
+  color: #667781;
+  font-style: italic;
+  text-align: center;
+}
+
+#workskin .wa .link-title {
+  display: block;
+  padding: 0.5em 0.6em 0 0.6em;
+  font-weight: bold;
+}
+
+#workskin .wa .link-desc {
+  display: block;
+  padding: 0.15em 0.6em 0 0.6em;
+  color: #667781;
+  font-size: 0.85em;
+}
+
+#workskin .wa .link-url {
+  display: block;
+  padding: 0.4em 0.6em 0.5em 0.6em;
+  color: #667781;
+  font-size: 0.85em;
+}
+
+#workskin .wa .link-url::before {
+  content: "\1F517";
+  margin-right: 0.4em;
+}
+
+/* photos: the grid is in the Core part, under CHAT PHOTOS */
+#workskin .wa .photo .img-desc { color: #667781; }
+
+/* one photo with no caption: the time sits on the photo, white on a dark fade, the same in every theme */
+#workskin .wa .msg.gallery { position: relative; }
+
+#workskin .wa .msg.gallery .photos.one + .time {
+  position: absolute;
+  right: 0.25em;
+  bottom: 0.3em;
+  margin: 0;
+  padding: 3em 0.6em 0.35em 6em;
+  border-bottom-right-radius: 6px;
+  background: radial-gradient(farthest-side at 100% 100%, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0));
+  color: #ffffff;
+}
+/* ticks on the fade are white, and stay white once read */
+#workskin .wa .msg.gallery .photos.one + .time .wa-read { color: #ffffff; }
+#workskin .wa .msg.gallery .photos.one + .time .ic.ic-sent { background-image: url(https://images.squidge.org/images/2026/11/20/tick-white.png); }
+#workskin .wa .msg.gallery .photos.one + .time .ic.ic-delivered,
+#workskin .wa .msg.gallery .photos.one + .time .ic.ic-read { background-image: url(https://images.squidge.org/images/2026/11/20/double-tick-white.png); }
+
+/* text under a picture, a gallery or a link card: <p class="caption">...</p>, after the photos or the card and before the time */
+#workskin .wa .caption {
+  display: block;
+  padding: 0.3em 0.35em 0 0.35em;
+}
+
+/* ---- CALLS: a voice or video call, in a bubble of its own. It's the same call box as Discord, one part per line:
+   <div class="msg out tail">
+     <div class="call">
+       <p class="ic ic-wa-call-out">&#128222;</p>
+       <p><b>Voice call</b></p>
+       <p class="length">44 secs</p>
+     </div>
+     <p class="time">09:47</p>
+   </div> */
+#workskin .wa .msg:has(> .call) {
+  position: relative;
+  min-width: 13em;
+  padding: 0.25em;
+}
+
+/* the call sits in a slightly darker box inside the bubble */
+#workskin .wa .call {
+  display: block;
+  overflow: hidden;
+  padding: 0.4em 3.4em 0.4em 0.4em;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.05);
+  line-height: 1.3;
+}
+
+/* the icon in a round box on the left */
+#workskin .wa .call > .ic {
+  display: block;
+  float: left;
+  width: 2.6em;
+  height: 2.6em;
+  margin: 0 0.65em 0 0;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.06);
+  background-size: 1.8em;
+  vertical-align: baseline;
+}
+
+/* overflow: hidden keeps the words beside the icon, even when they run onto two lines */
+#workskin .wa .call > p { overflow: hidden; margin: 0; padding: 0; }
+
+#workskin .wa .call b { display: block; padding-top: 0.15em; }
+
+#workskin .wa .call .length { font-size: 0.9em; color: #667781; }
+
+/* the time sits beside the length instead of on a line of its own */
+#workskin .wa .msg:has(> .call) .time {
+  position: absolute;
+  right: 0.85em;
+  bottom: 0.75em;
+  margin: 0;
+}
+
+/* ---- CONTACT CARDS: a shared contact, with a Message button along the bottom ---- */
+#workskin .wa .msg.contact {
+  width: 70%;
+  padding: 0;
+}
+
+#workskin .wa .wa-contact {
+  display: flex;
+  align-items: center;
+  padding: 0.6em 0.7em 0 0.7em;
+  color: #00a884;
+  font-weight: bold;
+}
+
+#workskin .wa .wa-contact .avatar {
+  position: static;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  margin-right: 0.7em;
+  font-size: 0.9em;
+}
+
+#workskin .wa .msg.contact .time { padding: 0 0.7em 0.35em 0.7em; }
+
+/* in a group, the sender's name sits at the top of the card */
+#workskin .wa .msg.contact .who { padding: 0.35em 0.7em 0 0.7em; }
+
+#workskin .wa .wa-contact-btn {
+  display: block;
+  padding: 0.5em 0.7em;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  color: #00a884;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ---- FORWARDED: the small grey label at the top of a forwarded message (the shared fwd line)
+   <p class="fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>, first in the bubble */
+#workskin .wa .fwd { font-size: 0.8em; color: #667781; }
+
+/* ---------- WhatsApp: Links ---------- */
+
+#workskin .wa .fake-link, #workskin .wa a:not(.tl) { color: #027eb5; }
+
+/* ---------- WhatsApp: Dark theme (theme-dark) ---------- */
+
+#workskin .wa.theme-dark { background-color: #0b141a; background-image: url(https://images.squidge.org/images/2026/11/18/whatsapp-bck-dark.png); color: #e9edef; border-color: #222d34; }
+
+#workskin .wa.theme-dark .mob-header {
+  background: #202c33;
+}
+
+#workskin .wa.theme-dark .out { background: #005c4b; color: #e9edef; }
+
+#workskin .wa.theme-dark .in { background: #202c33; color: #e9edef; }
+
+#workskin .wa.theme-dark .time { color: #8696a0; }
+
+#workskin .wa.theme-dark .quote { background: rgba(255, 255, 255, 0.06); color: #8696a0; }
+
+#workskin .wa.theme-dark .mob-sys { background: #182229; color: #8696a0; }
+
+#workskin .wa.theme-dark .wa-no { color: #8696a0; }
+
+#workskin .wa.theme-dark .in.tail::before { border-color: transparent #202c33 transparent transparent; }
+
+#workskin .wa.theme-dark .out.tail::before { border-color: transparent transparent transparent #005c4b; }
+
+#workskin .wa.theme-dark .reacts {
+  background: #202c33;
+  color: #e9edef;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+#workskin .wa.theme-dark .reacts .count { color: #8696a0; }
+
+#workskin .wa.theme-dark .msgbar { background: #202c33; color: #8696a0; }
+
+#workskin .wa.theme-dark .msgbar .wa-placeholder.typed { color: #e9edef; }
+#workskin .wa.theme-dark .msgbar.typed .wa-placeholder { color: #e9edef; }
+
+#workskin .wa.theme-dark .link-card { background: rgba(0, 0, 0, 0.22); }
+
+#workskin .wa.theme-dark .link-img.text { background: rgba(0, 0, 0, 0.2); color: #8696a0; }
+
+#workskin .wa.theme-dark .link-desc,
+#workskin .wa.theme-dark .link-url,
+#workskin .wa.theme-dark .photo .img-desc { color: #8696a0; }
+
+#workskin .wa.theme-dark .photo { background: rgba(0, 0, 0, 0.3); }
+
+#workskin .wa.theme-dark .fake-link, #workskin .wa.theme-dark a:not(.tl) { color: #53bdeb; }
+
+#workskin .wa.theme-dark .call { background: rgba(0, 0, 0, 0.18); }
+
+#workskin .wa.theme-dark .call > .ic { background-color: rgba(255, 255, 255, 0.08); }
+
+#workskin .wa.theme-dark .call .length,
+#workskin .wa.theme-dark .fwd { color: #8696a0; }
+
+#workskin .wa.theme-dark .wa-contact,
+#workskin .wa.theme-dark .wa-contact-btn { color: #21c063; }
+
+#workskin .wa.theme-dark .wa-contact-btn { border-top-color: rgba(255, 255, 255, 0.1); }
+
+/* ---------- WhatsApp: Wallpapers ---------- */
+
+/* "div.mob" makes these beat a phone owner's wallpaper (pov-...), so a bg- class always shows. */
+
+/* plain colours */
+#workskin div.mob.wa.bg-beige { background: #efeae2; }
+
+#workskin div.mob.wa.bg-white { background: #ffffff; }
+
+#workskin div.mob.wa.bg-sage { background: #d5e6d0; }
+
+#workskin div.mob.wa.bg-sky { background: #d3e7f3; }
+
+#workskin div.mob.wa.bg-blush { background: #f3dfe2; }
+
+#workskin div.mob.wa.bg-lilac { background: #e4dcf1; }
+
+#workskin div.mob.wa.bg-slate { background: #2b3238; }
+
+#workskin div.mob.wa.bg-navy { background: #0d1b2a; }
+
+#workskin div.mob.wa.bg-forest { background: #10281c; }
+
+#workskin div.mob.wa.bg-plum { background: #2a1631; }
+
+#workskin div.mob.wa.bg-black { background: #000000; }
+
+/* gradients */
+#workskin div.mob.wa.bg-sunset { background-color: #f6a56d; background-image: linear-gradient(#f6d365, #fda085); }
+
+#workskin div.mob.wa.bg-ocean { background-color: #4a90c2; background-image: linear-gradient(#a1c4fd, #4a90c2); }
+
+#workskin div.mob.wa.bg-night { background-color: #232526; background-image: linear-gradient(#414345, #232526); }
+
+#workskin div.mob.wa.bg-dusk { background-color: #4b3a6e; background-image: linear-gradient(#7b5ea7, #2c2145); }
+
+/* YOUR OWN WALLPAPER (a photo or pattern from the web) 1. */
+#workskin div.mob.wa.bg-image1 {
+  background-color: #1c1c1c;
+  background-image: url(https://example.com/my-wallpaper.jpg);
+  background-size: cover;
+  background-position: center;
+}
+
+/* A ONE-OFF WALLPAPER IN THE HTML: <p class="wa-wall"><img src="..." alt=""></p> as the first thing in the container.
+   The picture sits behind the header, messages and message bar, filling the chat and cropping what doesn't fit. */
+#workskin .mob.wa { position: relative; }
+
+#workskin .wa .wa-wall {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+#workskin .wa .wa-wall img {
+  position: absolute;
+  top: -9999px;
+  right: -9999px;
+  bottom: -9999px;
+  left: -9999px;
+  margin: auto;
+  min-width: 100%;
+  min-height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+#workskin .wa .mob-header,
+#workskin .wa .mob-body,
+#workskin .wa .footer { position: relative; }
+
+/* ---------- WhatsApp: Icons ---------- */
+#workskin .wa .ic {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  text-indent: -100em;
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: -0.15em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+#workskin .wa .link-url::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* the icons in the message box sit in table cells, so they keep a set width */
+#workskin .wa .msgbar .ic { display: table-cell; width: 1.6em; background-size: 1.15em; }
+
+/* the double ticks are wider than one symbol. The grey sent and delivered ticks are
+   the same grey as the time, so they change with the theme. */
+#workskin .wa .ic.ic-read,
+#workskin .wa .ic.ic-delivered { width: 1.25em; }
+
+/* the mic and send buttons are whole round buttons, so the picture fills them */
+#workskin .wa .mic.ic { display: block; width: 2.4em; height: 2.4em; vertical-align: baseline; background-color: transparent; background-size: 100%; }
+#workskin .wa .send.ic { display: block; width: 2.4em; height: 2.4em; vertical-align: baseline; background-color: transparent; background-size: 100%; }
+
+#workskin .wa .ic.ic-paperclip { background-image: url(https://images.squidge.org/images/2026/11/15/paperclip-black.png); }
+#workskin .wa .link-url::before { background-image: url(https://images.squidge.org/images/2026/11/15/link-black.png); }
+#workskin .wa .ic.ic-read { background-image: url(https://images.squidge.org/images/2026/11/15/double-tick-blue.png); }
+#workskin .wa .ic.ic-sent { background-image: url(https://images.squidge.org/images/2026/11/15/tick-grey-light.png); }
+#workskin .wa .ic.ic-delivered { background-image: url(https://images.squidge.org/images/2026/11/15/double-tick-grey-light.png); }
+#workskin .wa .ic.ic-wa-mic { background-image: url(https://images.squidge.org/images/2026/11/15/whatsapp-mic.png); }
+#workskin .wa.theme-dark .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
+#workskin .wa .ic.ic-send, #workskin .wa .ic.ic-wa-send { background-image: url(https://images.squidge.org/images/2026/11/15/whatsapp-send.png); }
+
+/* the call icons sit in their round box, a little smaller than it. They're grey (or red for a missed call) in every theme */
+#workskin .wa .ic.ic-wa-call-out { background-image: url(https://images.squidge.org/images/2026/11/20/wa-call-out-grey.png); }
+#workskin .wa .ic.ic-wa-call-in { background-image: url(https://images.squidge.org/images/2026/11/20/wa-call-in-grey.png); }
+#workskin .wa .ic.ic-wa-call-missed { background-image: url(https://images.squidge.org/images/2026/11/20/wa-call-missed-red.png); }
+#workskin .wa .ic.ic-wa-video-out { background-image: url(https://images.squidge.org/images/2026/11/20/wa-video-out-grey.png); }
+#workskin .wa .ic.ic-wa-video-in { background-image: url(https://images.squidge.org/images/2026/11/20/wa-video-in-grey.png); }
+#workskin .wa .ic.ic-wa-video-missed { background-image: url(https://images.squidge.org/images/2026/11/20/wa-video-missed-red.png); }
+
+/* the Forwarded arrow is the same grey as its words */
+#workskin .wa .fwd .ic { opacity: 0.6; }
+
+/* WhatsApp icons, dark */
+#workskin .wa.theme-dark .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-white.png); }
+#workskin .wa.theme-dark .ic.ic-paperclip { background-image: url(https://images.squidge.org/images/2026/11/15/paperclip-white.png); }
+#workskin .wa.theme-dark .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }
+#workskin .wa.theme-dark .link-url::before { background-image: url(https://images.squidge.org/images/2026/11/15/link-white.png); }
+#workskin .wa.theme-dark .ic.ic-sent { background-image: url(https://images.squidge.org/images/2026/11/15/tick-grey-dark.png); }
+#workskin .wa.theme-dark .ic.ic-delivered { background-image: url(https://images.squidge.org/images/2026/11/15/double-tick-grey-dark.png); }
+#workskin .wa.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
+
+/* the top bar is coloured in every theme, so its icons are white */
+#workskin .wa .mob-header .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
+
+/* <<<<<<<<<< MODULE: WhatsApp (end) <<<<<<<<<< */

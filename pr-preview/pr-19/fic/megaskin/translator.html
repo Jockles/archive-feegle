@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add Translations | jockles.com</title>
+  <!-- site meta -->
+  <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
+  <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
+  <meta name="theme-color" content="#6c392a">
+  <meta name="description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
+  <link rel="canonical" href="https://jockles.com/fic/megaskin/translator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="jockles.com">
+  <meta property="og:title" content="Add Translations">
+  <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
+  <meta property="og:url" content="https://jockles.com/fic/megaskin/translator.html">
+  <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /site meta -->
+  <link rel="stylesheet" href="../../style.css?v=fa88ad95">
+  <script src="../../theme.js?v=c50fd7c2"></script>
+  <link rel="stylesheet" href="megaskin.css?v=7b26f645">
+  <style>
+    .tb button { font: inherit; padding: 2px 8px; cursor: pointer; }
+    .tb-bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 4px 0; }
+    .tb-bar button { min-width: 2em; }
+    #tb-box { min-height: 12em; max-height: 32em; overflow: auto; border: 1px solid var(--rule, #ccc); border-radius: 4px; padding: 6px 10px; background: var(--page); color: var(--ink); line-height: 1.5; }
+    #tb-box:focus { outline: 2px solid var(--link, #2f68c8); }
+    #tb-box p, #tb-box div { margin: 0 0 0.8em; }
+    #tb-box blockquote { margin: 0 0 0.8em 1.5em; }
+    #tb-box a.tl { color: inherit; text-decoration: none; }
+    #tb-box a.tl .orig { border-bottom: 2px dotted var(--link); }
+    #tb-box a.tl.egg .orig { border-bottom-style: dashed; }
+    #tb-box a.tl .tltn { margin-left: 3px; padding: 0 5px; border-radius: 4px; font-size: 0.85em; background: var(--tag-fill); color: var(--muted); }
+    #tb-box a.tl .tltn::before { content: "= "; }
+    #tb-box a.tl.egg .tltn::before { content: "\1F95A  "; }
+    #tb-box a.tl .hide { display: none; }
+    #tb-box a.tl.pic .orig { border: 0; }
+    #tb-box img { max-width: 160px; height: auto; vertical-align: middle; cursor: pointer; }
+    #tb-box a.tl.pic img { max-width: 160px; height: auto; vertical-align: middle; cursor: pointer; }
+    #tb-box a.tl.pic .tltn::before { content: "\2192  "; }
+    #tb-panel, #tb-pic { margin: 6px 0; padding: 8px 10px; border: 1px solid var(--rule, #ccc); border-radius: 4px; background: var(--tag-fill); }
+    #tb-panel input[type=text], #tb-pic input[type=text] { width: 100%; box-sizing: border-box; font: inherit; padding: 3px 6px; margin: 4px 0; }
+    #tb-msg, #tb-pic-msg, #tb-copied, #tb-count { font-size: 0.9em; color: var(--muted); }
+    #tb-start { width: 5em; font: inherit; }
+    #tb-html { width: 100%; box-sizing: border-box; height: 14em; font-family: monospace; font-size: 0.8em; }
+    #workskin { border: 1px solid var(--rule, #ccc); border-radius: 4px; padding: 6px 10px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1><a href="../../index.html">jockles.com</a></h1>
+  <p>All the Fannish things I do.</p>
+</header>
+<nav>
+  <ul>
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../index.html">Fic</a></li>
+    <li><a href="../../videos/index.html">Videos</a></li>
+    <li><a href="../../blog/index.html">Blog</a></li>
+    <li><a href="../../links.html">Links</a></li>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Megaskin</span>
+      <ul>
+        <li><a href="../../fic/megaskin/index.html">Megaskin (full tutorial)</a></li>
+        <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
+        <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
+        <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
+      </ul>
+    </li>
+    <li><a href="../../about.html">About</a></li>
+  </ul>
+</nav>
+<main class="tb">
+  <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
+  <h2>Add Translations</h2>
+  <p>For hover and tap translations without the rest of the megaskin. Paste your work in, select the words that need a translation, and add it. The HTML at the bottom goes in your chapter, and the CSS is in <a href="https://archiveofourown.org/works/97523076#s34-4">the translations work</a>.</p>
+
+  <h3>1. Your work</h3>
+  <p>Paste it from Google Docs, Word, AO3 or the like, or paste in a chapter's HTML. Only the formatting AO3 allows is kept. To change or take off a translation, click in it and press <b>Translation</b> again. Pictures need a link to where they're hosted. To change one, click on it.</p>
+  <div class="tb-bar" role="toolbar" aria-label="Formatting">
+    <button type="button" data-cmd="bold" title="Bold"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italic"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Underline"><u>U</u></button>
+    <button type="button" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+    <button type="button" data-cmd="link" title="Link">Link</button>
+    <button type="button" data-cmd="h3" title="Heading">Heading</button>
+    <button type="button" data-cmd="blockquote" title="Quote block">Quote</button>
+    <button type="button" data-cmd="insertUnorderedList" title="List">&bull; List</button>
+    <button type="button" data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+    <button type="button" data-cmd="p" title="Normal text">Normal</button>
+    <button type="button" data-cmd="tl" title="Translation: select the words first, or click in one to change it"><b>Translation</b></button>
+    <button type="button" data-cmd="egg" title="Easter egg: select the words first, or click in one to change it"><b>Easter egg</b></button>
+    <button type="button" data-cmd="img" title="Picture">Picture</button>
+    <button type="button" data-cmd="pic" title="Picture swap: a still that turns into a GIF on hover or tap"><b>Picture swap</b></button>
+    <button type="button" data-cmd="removeFormat" title="Clear the formatting">Clear</button>
+    <span id="tb-msg" aria-live="polite"></span>
+  </div>
+  <div id="tb-panel" hidden>
+    <label for="tb-tl">The translation of &ldquo;<span id="tb-words"></span>&rdquo;:</label>
+    <input type="text" id="tb-tl" autocomplete="off">
+    <label><input type="checkbox" id="tb-egg"> Easter egg (no dotted line)</label>
+    <p><button type="button" id="tb-add">Done</button> <button type="button" id="tb-off" hidden>Take it off</button> <button type="button" id="tb-cancel">Cancel</button></p>
+  </div>
+  <div id="tb-pic" hidden>
+    <p id="tb-pic-what"></p>
+    <label for="tb-still" id="tb-still-label">Link to the picture:</label>
+    <input type="text" id="tb-still" placeholder="https://" autocomplete="off">
+    <div id="tb-gif-row">
+      <label for="tb-gif">Link to the GIF:</label>
+      <input type="text" id="tb-gif" placeholder="https://" autocomplete="off">
+    </div>
+    <label for="tb-alt">Describe it, for readers who can't see it:</label>
+    <input type="text" id="tb-alt" autocomplete="off">
+    <p><button type="button" id="tb-pic-add">Done</button> <button type="button" id="tb-pic-off" hidden>Take it out</button> <button type="button" id="tb-pic-cancel">Cancel</button> <span id="tb-pic-msg" aria-live="polite"></span></p>
+  </div>
+  <div id="tb-box" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Your work"><p><br></p></div>
+
+  <h3>2. Numbers</h3>
+  <p><label for="tb-start">How many translations are in your work before this set?</label> <input type="number" id="tb-start" min="0" value="0"></p>
+  <p>Leave it at 0 for a new work. If earlier chapters already have <code>#t1</code> to <code>#t12</code>, put 12 and these start at <code>#t13</code>. <span id="tb-count"></span></p>
+
+  <h3>3. Your HTML</h3>
+  <p>Paste this into your chapter's HTML. You can paste it back in here later to carry on.</p>
+  <textarea id="tb-html" spellcheck="false" aria-label="Your HTML"></textarea>
+  <p><button type="button" id="tb-copy">Copy</button> <span id="tb-copied" aria-live="polite"></span> <button type="button" id="tb-clear">Start again</button></p>
+
+  <h3>4. Try it</h3>
+  <p>Hover over or tap the translations to check them.</p>
+  <div id="workskin"><div id="tb-preview"></div></div>
+</main>
+<script src="translator.js?v=2"></script>
+</body>
+</html>

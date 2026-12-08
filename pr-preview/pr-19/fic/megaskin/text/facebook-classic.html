@@ -1,0 +1,725 @@
+<p>This chapter is Facebook's app as it looked from 2013 to 2019, in two looks. They use exactly the same HTML as the <a href="facebook.html">Facebook</a> chapter, with one class added for the look, so anything you've built there can go back in time. The Classic Facebook CSS works with just the core (Core 1 and Core 1.3): it doesn't need the Facebook CSS. Messenger and the dark theme only come in today's look, in the Facebook chapter.</p>
+
+<!-- contents -->
+
+<p>Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
+
+<h3>Classic Facebook Posts</h3>
+
+<h4>A 2013-16 Feed</h4>
+
+<p>Here's Ilya's home screen in 2014, with posts from Rose, Yuna, Shane, Ilya himself and Hayden, "News Feed" as the title, and the Status, Photo and Check In row along the top. The full HTML is under it.</p>
+
+<div class="mob fb-feed app fbc13">
+  <div class="app-screen">
+    <p class="header">
+      <span class="ic ic-search">&#128269;</span>
+      <span class="logo">News Feed</span>
+      <span class="ic ic-fb-friend-list">&#128101;</span>
+    </p>
+    <p class="fb-composer">
+      <span class="avatar colour8">IR</span>
+      <span class="msgbar">What's on your mind?</span>
+      <span class="ic ic-image">&#128444;</span>
+      <span class="fb-act"><span class="ic ic-fb-status">&#9998;</span>Status</span>
+      <span class="fb-act"><span class="ic ic-camera">&#128247;</span>Photo</span>
+      <span class="fb-act"><span class="ic ic-fb-checkin">&#128205;</span>Check In</span>
+    </p>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar colour3">RL</span>
+        <span class="who">Rose Landry</span><span class="hide"> - </span>
+        <span class="detail">20m &#183; &#127760;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <p class="fb-bg purple-pink">we wrapped!!!</p>
+      <p class="counts"><span class="reacts"><span>&#128077;</span><span>&#10084;&#65039;</span></span><span class="fb-total"> 24<span class="word"> Likes</span></span><span class="hide">, </span><span>3 comments</span></p>
+      <div class="stats">
+        <details class="stat likes tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count"> <span class="off">24</span><span class="on">25</span></span></summary></details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="word"> Comment</span><span class="count"> 3</span></p>
+      </div>
+    </div>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar colour2">YH</span>
+        <span class="who">Yuna Hollander</span><span class="hide"> - </span>
+        <span class="detail">1h &#183; &#127760;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <div class="text">
+        <p>Best seats in the house for Shane's game tonight &#10084;&#65039;</p>
+      </div>
+      <p class="photos four">
+        <span class="photo"><img class="landscape" src="https://images.squidge.org/images/2026/12/03/centrebell.jpg" alt="The inside of the Bell Centre from high in the stands, the ice lit up and every seat full"></span>
+        <span class="photo"><span class="img-desc">[Shane waving at the stands in the warm-up]</span></span>
+        <span class="photo"><span class="img-desc">[Two hot dogs and a giant popcorn]</span></span>
+        <span class="photo"><span class="img-desc">[The scoreboard: 2-0 after the first]</span><span class="more">+5</span></span>
+      </p>
+      <p class="counts"><span class="reacts"><span>&#10084;&#65039;</span><span>&#128077;</span><span>&#128558;</span></span><span class="fb-total"> 87<span class="word"> Likes</span></span><span class="hide">, </span><span>12 comments</span><span class="hide">, </span><span>3 shares</span></p>
+      <div class="stats">
+        <details class="stat likes liked tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count"> <span class="off">87</span><span class="on">86</span></span></summary></details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="word"> Comment</span><span class="count"> 12</span></p>
+        <p class="stat shares"><span class="ic ic-forward">&#8618;</span><span class="word"> Share</span><span class="count"> 3</span></p>
+      </div>
+    </div>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar colour3">RL</span>
+        <span class="who">Rose Landry</span><span class="hide"> - </span>
+        <span class="detail">2h &#183; &#127760;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <div class="text">
+        <p>Night shoots all week. Someone please send snacks to set</p>
+      </div>
+      <p class="photo"><span class="img-desc">[A film set at night, lit by one big lamp]</span></p>
+      <p class="counts"><span class="reacts"><span>&#128077;</span><span>&#10084;&#65039;</span></span><span class="fb-total"> 24<span class="word"> Likes</span></span><span class="hide">, </span><span>3 comments</span><span class="hide">, </span><span>2 shares</span></p>
+      <div class="stats">
+        <details class="stat likes tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count"> <span class="off">24</span><span class="on">25</span></span></summary></details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="word"> Comment</span><span class="count"> 3</span></p>
+        <p class="stat shares"><span class="ic ic-forward">&#8618;</span><span class="word"> Share</span><span class="count"> 2</span></p>
+      </div>
+    </div>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar colour5">SH</span>
+        <span class="who">Shane Hollander</span><span class="hide"> - </span>
+        <span class="detail">3h &#183; &#127760;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <div class="text">
+        <p>Rink at 7. Bring skates, not excuses.</p>
+      </div>
+      <p class="photos one video"><span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"></span></p>
+      <p class="counts"><span class="reacts"><span>&#128077;</span></span><span class="fb-total"> 9<span class="word"> Likes</span></span><span class="hide">, </span><span>1 comment</span></p>
+      <div class="stats">
+        <details class="stat likes liked tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count"> <span class="off">9</span><span class="on">8</span></span></summary></details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="word"> Comment</span><span class="count"> 1</span></p>
+        <p class="stat shares"><span class="ic ic-forward">&#8618;</span><span class="word"> Share</span><span class="count"></span></p>
+      </div>
+    </div>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar colour8">IR</span>
+        <span class="who">Ilya Rozanov</span><span class="hide"> - </span>
+        <span class="detail">5h &#183; &#128101;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <div class="text">
+        <p>Someone has eaten the good mustard. I know who. He knows I know</p>
+      </div>
+      <div class="carousel">
+        <p class="card"><span class="photo"><span class="img-desc">[An empty mustard jar, licked clean]</span></span><span class="card-title">Exhibit A</span></p>
+        <p class="card"><span class="photo"><span class="img-desc">[Shane on the sofa, looking far too innocent]</span></span><span class="card-title">The suspect</span></p>
+        <p class="card"><span class="photo"><span class="img-desc">[A yellow smear on the fridge door]</span></span><span class="card-title">The evidence</span></p>
+      </div>
+      <p class="counts"><span class="reacts"><span>&#128518;</span><span>&#128558;</span><span>&#128545;</span></span><span class="fb-total"> 41<span class="word"> Likes</span></span><span class="hide">, </span><span>7 comments</span></p>
+      <div class="stats">
+        <details class="stat likes tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count"> <span class="off">41</span><span class="on">42</span></span></summary></details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="word"> Comment</span><span class="count"> 7</span></p>
+        <p class="stat shares"><span class="ic ic-forward">&#8618;</span><span class="word"> Share</span><span class="count"></span></p>
+      </div>
+    </div>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar"><span class="pfp pfp-hayden"></span></span>
+        <span class="who">Hayden Pike</span><span class="hide"> - </span>
+        <span class="detail">6h &#183; &#127760;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <div class="text">
+        <p>Sold out AGAIN. This city <span class="fake-link">nhl.com/news/montreal</span></p>
+      </div>
+      <div class="link-card">
+        <p class="link-img"><span class="img-desc">[The Montreal bench on their feet after a goal]</span></p>
+        <p class="link-url">nhl.com</p>
+        <p class="link-title">Montreal sells out the Bell Centre for the home opener</p>
+        <p class="link-desc">Fans packed the stands on Saturday night.</p>
+      </div>
+      <p class="counts"><span class="reacts"><span>&#128077;</span><span>&#10084;&#65039;</span></span><span class="fb-total"> 56<span class="word"> Likes</span></span><span class="hide">, </span><span>4 comments</span><span class="hide">, </span><span>9 shares</span></p>
+      <div class="stats">
+        <details class="stat likes tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count"> <span class="off">56</span><span class="on">57</span></span></summary></details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="word"> Comment</span><span class="count"> 4</span></p>
+        <p class="stat shares"><span class="ic ic-forward">&#8618;</span><span class="word"> Share</span><span class="count"> 9</span></p>
+      </div>
+    </div>
+  </div>
+  <p class="nav">
+    <span class="on"><span class="ic ic-fb-feed">&#128240;</span>News Feed</span>
+    <span><span class="ic ic-fb-requests">&#128101;</span>Requests</span>
+    <span><span class="ic ic-fb-messages">&#128172;</span>Messages</span>
+    <span><span class="ic ic-fb-globe">&#127760;</span>Notifications</span>
+    <span><span class="ic ic-ig-lines">&#8801;</span>More</span>
+  </p>
+</div>
+
+<details>
+<summary>The full HTML for this feed</summary>
+
+<pre><code>&lt;div class="mob fb-feed app fbc13"&gt;
+  &lt;div class="app-screen"&gt;
+    &lt;p class="header"&gt;
+      &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;
+      &lt;span class="logo"&gt;News Feed&lt;/span&gt;
+      &lt;span class="ic ic-fb-friend-list"&gt;&amp;#128101;&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;p class="fb-composer"&gt;
+      &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;
+      &lt;span class="msgbar"&gt;What's on your mind?&lt;/span&gt;
+      &lt;span class="ic ic-image"&gt;&amp;#128444;&lt;/span&gt;
+      &lt;span class="fb-act"&gt;&lt;span class="ic ic-fb-status"&gt;&amp;#9998;&lt;/span&gt;Status&lt;/span&gt;
+      &lt;span class="fb-act"&gt;&lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;Photo&lt;/span&gt;
+      &lt;span class="fb-act"&gt;&lt;span class="ic ic-fb-checkin"&gt;&amp;#128205;&lt;/span&gt;Check In&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;div class="mob fb post"&gt;
+      &lt;p class="top"&gt;
+        &lt;span class="avatar colour3"&gt;RL&lt;/span&gt;
+        &lt;span class="who"&gt;Rose Landry&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span class="detail"&gt;20m &amp;#183; &amp;#127760;&lt;/span&gt;
+        &lt;span class="menu"&gt;&amp;#8943;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="fb-bg purple-pink"&gt;we wrapped!!!&lt;/p&gt;
+      &lt;p class="counts"&gt;&lt;span class="reacts"&gt;&lt;span&gt;&amp;#128077;&lt;/span&gt;&lt;span&gt;&amp;#10084;&amp;#65039;&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-total"&gt; 24&lt;span class="word"&gt; Likes&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;3 comments&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="stats"&gt;
+        &lt;details class="stat likes tog"&gt;&lt;summary&gt;&lt;span class="ic ic-fb-like"&gt;&amp;#128077;&lt;/span&gt;&lt;span class="word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; &lt;span class="off"&gt;24&lt;/span&gt;&lt;span class="on"&gt;25&lt;/span&gt;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="word"&gt; Comment&lt;/span&gt;&lt;span class="count"&gt; 3&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="mob fb post"&gt;
+      &lt;p class="top"&gt;
+        &lt;span class="avatar colour2"&gt;YH&lt;/span&gt;
+        &lt;span class="who"&gt;Yuna Hollander&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span class="detail"&gt;1h &amp;#183; &amp;#127760;&lt;/span&gt;
+        &lt;span class="menu"&gt;&amp;#8943;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="text"&gt;
+        &lt;p&gt;Best seats in the house for Shane's game tonight &amp;#10084;&amp;#65039;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="photos four"&gt;
+        &lt;span class="photo"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/03/centrebell.jpg" alt="The inside of the Bell Centre from high in the stands, the ice lit up and every seat full"&gt;&lt;/span&gt;
+        &lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Shane waving at the stands in the warm-up]&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Two hot dogs and a giant popcorn]&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[The scoreboard: 2-0 after the first]&lt;/span&gt;&lt;span class="more"&gt;+5&lt;/span&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="counts"&gt;&lt;span class="reacts"&gt;&lt;span&gt;&amp;#10084;&amp;#65039;&lt;/span&gt;&lt;span&gt;&amp;#128077;&lt;/span&gt;&lt;span&gt;&amp;#128558;&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-total"&gt; 87&lt;span class="word"&gt; Likes&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;12 comments&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;3 shares&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="stats"&gt;
+        &lt;details class="stat likes liked tog"&gt;&lt;summary&gt;&lt;span class="ic ic-fb-like"&gt;&amp;#128077;&lt;/span&gt;&lt;span class="word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; &lt;span class="off"&gt;87&lt;/span&gt;&lt;span class="on"&gt;86&lt;/span&gt;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="word"&gt; Comment&lt;/span&gt;&lt;span class="count"&gt; 12&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat shares"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt;&lt;span class="word"&gt; Share&lt;/span&gt;&lt;span class="count"&gt; 3&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="mob fb post"&gt;
+      &lt;p class="top"&gt;
+        &lt;span class="avatar colour3"&gt;RL&lt;/span&gt;
+        &lt;span class="who"&gt;Rose Landry&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span class="detail"&gt;2h &amp;#183; &amp;#127760;&lt;/span&gt;
+        &lt;span class="menu"&gt;&amp;#8943;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="text"&gt;
+        &lt;p&gt;Night shoots all week. Someone please send snacks to set&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="photo"&gt;&lt;span class="img-desc"&gt;[A film set at night, lit by one big lamp]&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="counts"&gt;&lt;span class="reacts"&gt;&lt;span&gt;&amp;#128077;&lt;/span&gt;&lt;span&gt;&amp;#10084;&amp;#65039;&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-total"&gt; 24&lt;span class="word"&gt; Likes&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;3 comments&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;2 shares&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="stats"&gt;
+        &lt;details class="stat likes tog"&gt;&lt;summary&gt;&lt;span class="ic ic-fb-like"&gt;&amp;#128077;&lt;/span&gt;&lt;span class="word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; &lt;span class="off"&gt;24&lt;/span&gt;&lt;span class="on"&gt;25&lt;/span&gt;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="word"&gt; Comment&lt;/span&gt;&lt;span class="count"&gt; 3&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat shares"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt;&lt;span class="word"&gt; Share&lt;/span&gt;&lt;span class="count"&gt; 2&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="mob fb post"&gt;
+      &lt;p class="top"&gt;
+        &lt;span class="avatar colour5"&gt;SH&lt;/span&gt;
+        &lt;span class="who"&gt;Shane Hollander&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span class="detail"&gt;3h &amp;#183; &amp;#127760;&lt;/span&gt;
+        &lt;span class="menu"&gt;&amp;#8943;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="text"&gt;
+        &lt;p&gt;Rink at 7. Bring skates, not excuses.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="photos one video"&gt;&lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"&gt;&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="counts"&gt;&lt;span class="reacts"&gt;&lt;span&gt;&amp;#128077;&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-total"&gt; 9&lt;span class="word"&gt; Likes&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;1 comment&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="stats"&gt;
+        &lt;details class="stat likes liked tog"&gt;&lt;summary&gt;&lt;span class="ic ic-fb-like"&gt;&amp;#128077;&lt;/span&gt;&lt;span class="word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; &lt;span class="off"&gt;9&lt;/span&gt;&lt;span class="on"&gt;8&lt;/span&gt;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="word"&gt; Comment&lt;/span&gt;&lt;span class="count"&gt; 1&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat shares"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt;&lt;span class="word"&gt; Share&lt;/span&gt;&lt;span class="count"&gt;&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="mob fb post"&gt;
+      &lt;p class="top"&gt;
+        &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;
+        &lt;span class="who"&gt;Ilya Rozanov&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span class="detail"&gt;5h &amp;#183; &amp;#128101;&lt;/span&gt;
+        &lt;span class="menu"&gt;&amp;#8943;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="text"&gt;
+        &lt;p&gt;Someone has eaten the good mustard. I know who. He knows I know&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="carousel"&gt;
+        &lt;p class="card"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[An empty mustard jar, licked clean]&lt;/span&gt;&lt;/span&gt;&lt;span class="card-title"&gt;Exhibit A&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="card"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Shane on the sofa, looking far too innocent]&lt;/span&gt;&lt;/span&gt;&lt;span class="card-title"&gt;The suspect&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="card"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A yellow smear on the fridge door]&lt;/span&gt;&lt;/span&gt;&lt;span class="card-title"&gt;The evidence&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="counts"&gt;&lt;span class="reacts"&gt;&lt;span&gt;&amp;#128518;&lt;/span&gt;&lt;span&gt;&amp;#128558;&lt;/span&gt;&lt;span&gt;&amp;#128545;&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-total"&gt; 41&lt;span class="word"&gt; Likes&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;7 comments&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="stats"&gt;
+        &lt;details class="stat likes tog"&gt;&lt;summary&gt;&lt;span class="ic ic-fb-like"&gt;&amp;#128077;&lt;/span&gt;&lt;span class="word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; &lt;span class="off"&gt;41&lt;/span&gt;&lt;span class="on"&gt;42&lt;/span&gt;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="word"&gt; Comment&lt;/span&gt;&lt;span class="count"&gt; 7&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat shares"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt;&lt;span class="word"&gt; Share&lt;/span&gt;&lt;span class="count"&gt;&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="mob fb post"&gt;
+      &lt;p class="top"&gt;
+        &lt;span class="avatar"&gt;&lt;span class="pfp pfp-hayden"&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="who"&gt;Hayden Pike&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span class="detail"&gt;6h &amp;#183; &amp;#127760;&lt;/span&gt;
+        &lt;span class="menu"&gt;&amp;#8943;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="text"&gt;
+        &lt;p&gt;Sold out AGAIN. This city &lt;span class="fake-link"&gt;nhl.com/news/montreal&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="link-card"&gt;
+        &lt;p class="link-img"&gt;&lt;span class="img-desc"&gt;[The Montreal bench on their feet after a goal]&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="link-url"&gt;nhl.com&lt;/p&gt;
+        &lt;p class="link-title"&gt;Montreal sells out the Bell Centre for the home opener&lt;/p&gt;
+        &lt;p class="link-desc"&gt;Fans packed the stands on Saturday night.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="counts"&gt;&lt;span class="reacts"&gt;&lt;span&gt;&amp;#128077;&lt;/span&gt;&lt;span&gt;&amp;#10084;&amp;#65039;&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-total"&gt; 56&lt;span class="word"&gt; Likes&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;4 comments&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;9 shares&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="stats"&gt;
+        &lt;details class="stat likes tog"&gt;&lt;summary&gt;&lt;span class="ic ic-fb-like"&gt;&amp;#128077;&lt;/span&gt;&lt;span class="word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; &lt;span class="off"&gt;56&lt;/span&gt;&lt;span class="on"&gt;57&lt;/span&gt;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="word"&gt; Comment&lt;/span&gt;&lt;span class="count"&gt; 4&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat shares"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt;&lt;span class="word"&gt; Share&lt;/span&gt;&lt;span class="count"&gt; 9&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="nav"&gt;
+    &lt;span class="on"&gt;&lt;span class="ic ic-fb-feed"&gt;&amp;#128240;&lt;/span&gt;News Feed&lt;/span&gt;
+    &lt;span&gt;&lt;span class="ic ic-fb-requests"&gt;&amp;#128101;&lt;/span&gt;Requests&lt;/span&gt;
+    &lt;span&gt;&lt;span class="ic ic-fb-messages"&gt;&amp;#128172;&lt;/span&gt;Messages&lt;/span&gt;
+    &lt;span&gt;&lt;span class="ic ic-fb-globe"&gt;&amp;#127760;&lt;/span&gt;Notifications&lt;/span&gt;
+    &lt;span&gt;&lt;span class="ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;More&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>A 2017-19 Post with Comments</h4>
+
+<p>Here's Rose's post from set, and the snack argument in the comments, in 2018, with "Ilya Rozanov and 213 others" on the likes. The full HTML is under it.</p>
+
+<div class="mob fb post fbc17">
+  <p class="top">
+    <span class="avatar colour3">RL</span>
+    <span class="who">Rose Landry</span><span class="hide"> - </span>
+    <span class="detail">2h &#183; &#127760;</span>
+    <span class="menu">&#8943;</span>
+  </p>
+  <div class="text">
+    <p>Night shoots all week. Someone please send snacks to set <span class="fake-link">@Shane Hollander</span></p>
+  </div>
+  <p class="photo"><span class="img-desc">[A film set at night, lit by one big lamp]</span></p>
+  <p class="counts"><span class="reacts"><span>&#128077;</span><span>&#10084;&#65039;</span><span>&#128518;</span></span><span class="fb-names">Ilya Rozanov and 213 others</span><span class="fb-total"> 214<span class="word"> Likes</span></span><span class="hide">, </span><span>38 comments</span><span class="hide">, </span><span>12 shares</span></p>
+  <div class="stats">
+    <details class="stat likes liked tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count"> <span class="off">214</span><span class="on">213</span></span></summary></details>
+    <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="word"> Comment</span><span class="count"> 38</span></p>
+    <p class="stat shares"><span class="ic ic-forward">&#8618;</span><span class="word"> Share</span><span class="count"> 12</span></p>
+  </div>
+  <div class="comment-list">
+    <p class="sort">Most relevant &#8964;</p>
+    <div class="comment">
+      <p class="avatar colour5">SH</p>
+      <p class="main"><span class="who">Shane Hollander</span>on my way with fruit<span class="reacts">&#10084;&#65039; 2</span></p>
+      <p class="bottom"><span>1h</span><span>Like</span><span>Reply</span></p>
+      <div class="comment">
+        <p class="avatar colour3">RL</p>
+        <p class="main"><span class="who">Rose Landry<span class="tag">Author</span></span>fruit is not a snack<span class="reacts">&#128518; 5</span></p>
+        <p class="bottom"><span>58m</span><span>Like</span><span>Reply</span></p>
+        <div class="comment">
+          <p class="avatar colour8">IR</p>
+          <p class="main"><span class="who">Ilya Rozanov</span><span class="fake-link">@Rose Landry</span> I bring chips. Real snacks</p>
+          <p class="bottom"><span>40m</span><span>Like</span><span>Reply</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="more">View 4 more replies</p>
+    <div class="comment">
+      <p class="avatar colour8">IR</p>
+      <p class="main"><span class="who">Ilya Rozanov</span>I am coming too<span class="reacts">&#128077; 1</span></p>
+      <p class="bottom"><span>30m</span><span>Like</span><span>Reply</span></p>
+    </div>
+  </div>
+  <p class="footer"><span class="msgbar typed">bringing churros<span class="send ic ic-send">&#10148;</span></span></p>
+</div>
+
+<details>
+<summary>The full HTML for this post</summary>
+
+<pre><code>&lt;div class="mob fb post fbc17"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar colour3"&gt;RL&lt;/span&gt;
+    &lt;span class="who"&gt;Rose Landry&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span class="detail"&gt;2h &amp;#183; &amp;#127760;&lt;/span&gt;
+    &lt;span class="menu"&gt;&amp;#8943;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p&gt;Night shoots all week. Someone please send snacks to set &lt;span class="fake-link"&gt;@Shane Hollander&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="photo"&gt;&lt;span class="img-desc"&gt;[A film set at night, lit by one big lamp]&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="counts"&gt;&lt;span class="reacts"&gt;&lt;span&gt;&amp;#128077;&lt;/span&gt;&lt;span&gt;&amp;#10084;&amp;#65039;&lt;/span&gt;&lt;span&gt;&amp;#128518;&lt;/span&gt;&lt;/span&gt;&lt;span class="fb-names"&gt;Ilya Rozanov and 213 others&lt;/span&gt;&lt;span class="fb-total"&gt; 214&lt;span class="word"&gt; Likes&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;38 comments&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;12 shares&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;details class="stat likes liked tog"&gt;&lt;summary&gt;&lt;span class="ic ic-fb-like"&gt;&amp;#128077;&lt;/span&gt;&lt;span class="word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; &lt;span class="off"&gt;214&lt;/span&gt;&lt;span class="on"&gt;213&lt;/span&gt;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+    &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="word"&gt; Comment&lt;/span&gt;&lt;span class="count"&gt; 38&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat shares"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt;&lt;span class="word"&gt; Share&lt;/span&gt;&lt;span class="count"&gt; 12&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="comment-list"&gt;
+    &lt;p class="sort"&gt;Most relevant &amp;#8964;&lt;/p&gt;
+    &lt;div class="comment"&gt;
+      &lt;p class="avatar colour5"&gt;SH&lt;/p&gt;
+      &lt;p class="main"&gt;&lt;span class="who"&gt;Shane Hollander&lt;/span&gt;on my way with fruit&lt;span class="reacts"&gt;&amp;#10084;&amp;#65039; 2&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="bottom"&gt;&lt;span&gt;1h&lt;/span&gt;&lt;span&gt;Like&lt;/span&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="comment"&gt;
+        &lt;p class="avatar colour3"&gt;RL&lt;/p&gt;
+        &lt;p class="main"&gt;&lt;span class="who"&gt;Rose Landry&lt;span class="tag"&gt;Author&lt;/span&gt;&lt;/span&gt;fruit is not a snack&lt;span class="reacts"&gt;&amp;#128518; 5&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="bottom"&gt;&lt;span&gt;58m&lt;/span&gt;&lt;span&gt;Like&lt;/span&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;/p&gt;
+        &lt;div class="comment"&gt;
+          &lt;p class="avatar colour8"&gt;IR&lt;/p&gt;
+          &lt;p class="main"&gt;&lt;span class="who"&gt;Ilya Rozanov&lt;/span&gt;&lt;span class="fake-link"&gt;@Rose Landry&lt;/span&gt; I bring chips. Real snacks&lt;/p&gt;
+          &lt;p class="bottom"&gt;&lt;span&gt;40m&lt;/span&gt;&lt;span&gt;Like&lt;/span&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class="more"&gt;View 4 more replies&lt;/p&gt;
+    &lt;div class="comment"&gt;
+      &lt;p class="avatar colour8"&gt;IR&lt;/p&gt;
+      &lt;p class="main"&gt;&lt;span class="who"&gt;Ilya Rozanov&lt;/span&gt;I am coming too&lt;span class="reacts"&gt;&amp;#128077; 1&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="bottom"&gt;&lt;span&gt;30m&lt;/span&gt;&lt;span&gt;Like&lt;/span&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="footer"&gt;&lt;span class="msgbar typed"&gt;bringing churros&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h3>The Looks</h3>
+
+<p>Pictures and names work the same as in the <a href="facebook.html">Facebook</a> chapter. Every picture is an <code>avatar</code>, which can hold initials with a colour, a picture in a <code>pfp</code> span with alt text, or a profile (see <a href="core.html#heading">Character Appearances and Profiles</a>).</p>
+
+<p>To pick a look, add its class beside <code>fb-feed</code> on a feed, or beside <code>fb</code> on a post on its own:</p>
+
+<pre><code>&lt;div class="mob fb-feed app fbc13"&gt;</code></pre>
+
+<pre><code>&lt;div class="mob fb post fbc17"&gt;</code></pre>
+
+<p>Everything inside is built the same as in the Facebook chapter (see <a href="facebook.html#heading">The Feed</a> and <a href="facebook.html#heading">The Parts of a Post</a>). The posts in a feed take the feed's look, so they don't need a class of their own.</p>
+
+<p>Here's Rose's post in each:</p>
+
+<p><code>fbc13</code> is 2013 to 2016: a flat dark blue bar with the title in the middle, posts as white cards with square pictures, and the comments in rows with a line between them. Reactions only arrived in 2016, so the counts line says how many Likes in words.</p>
+
+<div class="mob fb post fbc13">
+  <p class="top">
+    <span class="avatar colour3">RL</span>
+    <span class="who">Rose Landry</span><span class="hide"> - </span>
+    <span class="detail">2h &#183; &#127760;</span>
+    <span class="menu">&#8943;</span>
+  </p>
+  <div class="text">
+    <p>Night shoots all week. Someone please send snacks to set <span class="fake-link">@Shane Hollander</span></p>
+  </div>
+  <p class="photo"><span class="img-desc">[A film set at night, lit by one big lamp]</span></p>
+  <p class="counts"><span class="reacts"><span>&#128077;</span><span>&#10084;&#65039;</span><span>&#128518;</span></span><span class="fb-total"> 214<span class="word"> Likes</span></span><span class="hide">, </span><span>38 comments</span><span class="hide">, </span><span>12 shares</span></p>
+  <div class="stats">
+    <details class="stat likes liked tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count"> <span class="off">214</span><span class="on">213</span></span></summary></details>
+    <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="word"> Comment</span><span class="count"> 38</span></p>
+    <p class="stat shares"><span class="ic ic-forward">&#8618;</span><span class="word"> Share</span><span class="count"> 12</span></p>
+  </div>
+  <div class="comment-list">
+    <p class="sort">Most relevant &#8964;</p>
+    <div class="comment">
+      <p class="avatar colour5">SH</p>
+      <p class="main"><span class="who">Shane Hollander</span>on my way with fruit<span class="reacts">&#10084;&#65039; 2</span></p>
+      <p class="bottom"><span>1h</span><span>Like</span><span>Reply</span></p>
+      <div class="comment">
+        <p class="avatar colour3">RL</p>
+        <p class="main"><span class="who">Rose Landry<span class="tag">Author</span></span>fruit is not a snack<span class="reacts">&#128518; 5</span></p>
+        <p class="bottom"><span>58m</span><span>Like</span><span>Reply</span></p>
+        <div class="comment">
+          <p class="avatar colour8">IR</p>
+          <p class="main"><span class="who">Ilya Rozanov</span><span class="fake-link">@Rose Landry</span> I bring chips. Real snacks</p>
+          <p class="bottom"><span>40m</span><span>Like</span><span>Reply</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="more">View 4 more replies</p>
+    <div class="comment">
+      <p class="avatar colour8">IR</p>
+      <p class="main"><span class="who">Ilya Rozanov</span>I am coming too<span class="reacts">&#128077; 1</span></p>
+      <p class="bottom"><span>30m</span><span>Like</span><span>Reply</span></p>
+    </div>
+  </div>
+  <p class="footer"><span class="msgbar">Write a comment&#8230;</span></p>
+</div>
+
+<p><code>fbc17</code> is 2017 to 2019: a brighter blue bar with the facebook wordmark, round pictures, and each comment in a grey bubble, with its reactions in a little pill off the bubble's edge. The reactions show in the counts line. No dark mode for this one either: Facebook only got it in 2020.</p>
+
+<div class="mob fb post fbc17">
+  <p class="top">
+    <span class="avatar colour3">RL</span>
+    <span class="who">Rose Landry</span><span class="hide"> - </span>
+    <span class="detail">2h &#183; &#127760;</span>
+    <span class="menu">&#8943;</span>
+  </p>
+  <div class="text">
+    <p>Night shoots all week. Someone please send snacks to set <span class="fake-link">@Shane Hollander</span></p>
+  </div>
+  <p class="photo"><span class="img-desc">[A film set at night, lit by one big lamp]</span></p>
+  <p class="counts"><span class="reacts"><span>&#128077;</span><span>&#10084;&#65039;</span><span>&#128518;</span></span><span class="fb-total"> 214<span class="word"> Likes</span></span><span class="hide">, </span><span>38 comments</span><span class="hide">, </span><span>12 shares</span></p>
+  <div class="stats">
+    <details class="stat likes liked tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count"> <span class="off">214</span><span class="on">213</span></span></summary></details>
+    <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="word"> Comment</span><span class="count"> 38</span></p>
+    <p class="stat shares"><span class="ic ic-forward">&#8618;</span><span class="word"> Share</span><span class="count"> 12</span></p>
+  </div>
+  <div class="comment-list">
+    <p class="sort">Most relevant &#8964;</p>
+    <div class="comment">
+      <p class="avatar colour5">SH</p>
+      <p class="main"><span class="who">Shane Hollander</span>on my way with fruit<span class="reacts">&#10084;&#65039; 2</span></p>
+      <p class="bottom"><span>1h</span><span>Like</span><span>Reply</span></p>
+      <div class="comment">
+        <p class="avatar colour3">RL</p>
+        <p class="main"><span class="who">Rose Landry<span class="tag">Author</span></span>fruit is not a snack<span class="reacts">&#128518; 5</span></p>
+        <p class="bottom"><span>58m</span><span>Like</span><span>Reply</span></p>
+        <div class="comment">
+          <p class="avatar colour8">IR</p>
+          <p class="main"><span class="who">Ilya Rozanov</span><span class="fake-link">@Rose Landry</span> I bring chips. Real snacks</p>
+          <p class="bottom"><span>40m</span><span>Like</span><span>Reply</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="more">View 4 more replies</p>
+    <div class="comment">
+      <p class="avatar colour8">IR</p>
+      <p class="main"><span class="who">Ilya Rozanov</span>I am coming too<span class="reacts">&#128077; 1</span></p>
+      <p class="bottom"><span>30m</span><span>Like</span><span>Reply</span></p>
+    </div>
+  </div>
+  <p class="footer"><span class="msgbar">Write a comment&#8230;</span></p>
+</div>
+
+<details>
+<summary>Options: the feed in 2017-19</summary>
+
+<p>The top bar and the tabs change with the look too. Here's Ilya's feed in 2017-19, with its search bar and the row of tabs along the top:</p>
+
+<div class="mob fb-feed app fbc17">
+  <div class="app-screen">
+    <p class="header">
+      <span class="ic ic-send">&#9992;</span>
+      <span class="logo"><span class="ic ic-search">&#128269;</span>Search</span>
+      <span class="ic ic-fb-messenger">&#128172;</span>
+    </p>
+    <p class="fb-composer">
+      <span class="avatar colour8">IR</span>
+      <span class="msgbar">What's on your mind?</span>
+      <span class="ic ic-image">&#128444;</span>
+    </p>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar colour3">RL</span>
+        <span class="who">Rose Landry</span><span class="hide"> - </span>
+        <span class="detail">20m &#183; &#127760;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <p class="fb-bg purple-pink">we wrapped!!!</p>
+      <p class="counts"><span class="reacts"><span>&#128077;</span><span>&#10084;&#65039;</span></span><span class="fb-names">Shane Hollander and 23 others</span><span class="fb-total"> 24<span class="word"> Likes</span></span><span class="hide">, </span><span>3 comments</span></p>
+      <div class="stats">
+        <details class="stat likes tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count"> <span class="off">24</span><span class="on">25</span></span></summary></details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="word"> Comment</span><span class="count"> 3</span></p>
+      </div>
+    </div>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar colour2">YH</span>
+        <span class="who">Yuna Hollander</span><span class="hide"> - </span>
+        <span class="detail">1h &#183; &#127760;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <div class="text">
+        <p>Best seats in the house for Shane's game tonight &#10084;&#65039;</p>
+      </div>
+      <p class="photos four">
+        <span class="photo"><img class="landscape" src="https://images.squidge.org/images/2026/12/03/centrebell.jpg" alt="The inside of the Bell Centre from high in the stands, the ice lit up and every seat full"></span>
+        <span class="photo"><span class="img-desc">[Shane waving at the stands in the warm-up]</span></span>
+        <span class="photo"><span class="img-desc">[Two hot dogs and a giant popcorn]</span></span>
+        <span class="photo"><span class="img-desc">[The scoreboard: 2-0 after the first]</span><span class="more">+5</span></span>
+      </p>
+      <p class="counts"><span class="reacts"><span>&#10084;&#65039;</span><span>&#128077;</span><span>&#128558;</span></span><span class="fb-total"> 87<span class="word"> Likes</span></span><span class="hide">, </span><span>12 comments</span><span class="hide">, </span><span>3 shares</span></p>
+      <div class="stats">
+        <details class="stat likes liked tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count"> <span class="off">87</span><span class="on">86</span></span></summary></details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="word"> Comment</span><span class="count"> 12</span></p>
+        <p class="stat shares"><span class="ic ic-forward">&#8618;</span><span class="word"> Share</span><span class="count"> 3</span></p>
+      </div>
+    </div>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar colour3">RL</span>
+        <span class="who">Rose Landry</span><span class="hide"> - </span>
+        <span class="detail">2h &#183; &#127760;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <div class="text">
+        <p>Night shoots all week. Someone please send snacks to set</p>
+      </div>
+      <p class="photo"><span class="img-desc">[A film set at night, lit by one big lamp]</span></p>
+      <p class="counts"><span class="reacts"><span>&#128077;</span><span>&#10084;&#65039;</span></span><span class="fb-total"> 24<span class="word"> Likes</span></span><span class="hide">, </span><span>3 comments</span><span class="hide">, </span><span>2 shares</span></p>
+      <div class="stats">
+        <details class="stat likes tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count"> <span class="off">24</span><span class="on">25</span></span></summary></details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="word"> Comment</span><span class="count"> 3</span></p>
+        <p class="stat shares"><span class="ic ic-forward">&#8618;</span><span class="word"> Share</span><span class="count"> 2</span></p>
+      </div>
+    </div>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar colour5">SH</span>
+        <span class="who">Shane Hollander</span><span class="hide"> - </span>
+        <span class="detail">3h &#183; &#127760;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <div class="text">
+        <p>Rink at 7. Bring skates, not excuses.</p>
+      </div>
+      <p class="photos one video"><span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"></span></p>
+      <p class="counts"><span class="reacts"><span>&#128077;</span></span><span class="fb-total"> 9<span class="word"> Likes</span></span><span class="hide">, </span><span>1 comment</span></p>
+      <div class="stats">
+        <details class="stat likes liked tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count"> <span class="off">9</span><span class="on">8</span></span></summary></details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="word"> Comment</span><span class="count"> 1</span></p>
+        <p class="stat shares"><span class="ic ic-forward">&#8618;</span><span class="word"> Share</span><span class="count"></span></p>
+      </div>
+    </div>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar colour8">IR</span>
+        <span class="who">Ilya Rozanov</span><span class="hide"> - </span>
+        <span class="detail">5h &#183; &#128101;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <div class="text">
+        <p>Someone has eaten the good mustard. I know who. He knows I know</p>
+      </div>
+      <div class="carousel">
+        <p class="card"><span class="photo"><span class="img-desc">[An empty mustard jar, licked clean]</span></span><span class="card-title">Exhibit A</span></p>
+        <p class="card"><span class="photo"><span class="img-desc">[Shane on the sofa, looking far too innocent]</span></span><span class="card-title">The suspect</span></p>
+        <p class="card"><span class="photo"><span class="img-desc">[A yellow smear on the fridge door]</span></span><span class="card-title">The evidence</span></p>
+      </div>
+      <p class="counts"><span class="reacts"><span>&#128518;</span><span>&#128558;</span><span>&#128545;</span></span><span class="fb-total"> 41<span class="word"> Likes</span></span><span class="hide">, </span><span>7 comments</span></p>
+      <div class="stats">
+        <details class="stat likes tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count"> <span class="off">41</span><span class="on">42</span></span></summary></details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="word"> Comment</span><span class="count"> 7</span></p>
+        <p class="stat shares"><span class="ic ic-forward">&#8618;</span><span class="word"> Share</span><span class="count"></span></p>
+      </div>
+    </div>
+    <div class="mob fb post">
+      <p class="top">
+        <span class="avatar"><span class="pfp pfp-hayden"></span></span>
+        <span class="who">Hayden Pike</span><span class="hide"> - </span>
+        <span class="detail">6h &#183; &#127760;</span>
+        <span class="menu">&#8943;</span>
+      </p>
+      <div class="text">
+        <p>Sold out AGAIN. This city <span class="fake-link">nhl.com/news/montreal</span></p>
+      </div>
+      <div class="link-card">
+        <p class="link-img"><span class="img-desc">[The Montreal bench on their feet after a goal]</span></p>
+        <p class="link-url">nhl.com</p>
+        <p class="link-title">Montreal sells out the Bell Centre for the home opener</p>
+        <p class="link-desc">Fans packed the stands on Saturday night.</p>
+      </div>
+      <p class="counts"><span class="reacts"><span>&#128077;</span><span>&#10084;&#65039;</span></span><span class="fb-total"> 56<span class="word"> Likes</span></span><span class="hide">, </span><span>4 comments</span><span class="hide">, </span><span>9 shares</span></p>
+      <div class="stats">
+        <details class="stat likes tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count"> <span class="off">56</span><span class="on">57</span></span></summary></details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="word"> Comment</span><span class="count"> 4</span></p>
+        <p class="stat shares"><span class="ic ic-forward">&#8618;</span><span class="word"> Share</span><span class="count"> 9</span></p>
+      </div>
+    </div>
+  </div>
+  <p class="nav">
+    <span class="on"><span class="ic ic-fb-feed">&#128240;</span>News Feed</span>
+    <span><span class="ic ic-fb-video">&#9654;</span>Watch</span>
+    <span><span class="ic ic-fb-shop">&#127978;</span>Marketplace</span>
+    <span><span class="ic ic-tw-bell">&#128276;</span>Notifications</span>
+    <span><span class="ic ic-ig-lines">&#8801;</span>Menu</span>
+  </p>
+</div>
+
+<p>In 2017-19 the bar is a search box: the <code>logo</code> span holds the search icon and the word Search, with the camera-style send button on the left and Messenger on the right. The tabs are the same <code>nav</code> line as always, and 2017-19 moves them up under the bar, as icons only:</p>
+
+<pre><code>&lt;p class="header"&gt;
+  &lt;span class="ic ic-send"&gt;&amp;#9992;&lt;/span&gt;
+  &lt;span class="logo"&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;Search&lt;/span&gt;
+  &lt;span class="ic ic-fb-messenger"&gt;&amp;#128172;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<pre><code>&lt;p class="nav"&gt;
+  &lt;span class="on"&gt;&lt;span class="ic ic-fb-feed"&gt;&amp;#128240;&lt;/span&gt;News Feed&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-fb-video"&gt;&amp;#9654;&lt;/span&gt;Watch&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-fb-shop"&gt;&amp;#127978;&lt;/span&gt;Marketplace&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-tw-bell"&gt;&amp;#128276;&lt;/span&gt;Notifications&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;Menu&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+</details>
+
+<h4>The 2013-16 Feed</h4>
+
+<p>The 2013-16 app had its own top bar, its own row under it and its own tabs. The feed above uses them: they're built the same as in the <a href="facebook.html#heading">The Feed</a> part of the Facebook chapter, with different icons and words.</p>
+
+<h5>Header</h5>
+
+<p>The bar has search on the left, the title in the middle, and the friend list on the right:</p>
+
+<pre><code>&lt;p class="header"&gt;
+  &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;
+  &lt;span class="logo"&gt;News Feed&lt;/span&gt;
+  &lt;span class="ic ic-fb-friend-list"&gt;&amp;#128101;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>Under it, instead of the "What's on your mind?" box, 2013-16 had a row of three buttons: Status, Photo and Check In. Each one is an <code>fb-act</code> span with its icon, after the rest of the <code>fb-composer</code> line:</p>
+
+<pre><code>&lt;p class="fb-composer"&gt;
+  &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;
+  &lt;span class="msgbar"&gt;What's on your mind?&lt;/span&gt;
+  &lt;span class="ic ic-image"&gt;&amp;#128444;&lt;/span&gt;
+  &lt;span class="fb-act"&gt;&lt;span class="ic ic-fb-status"&gt;&amp;#9998;&lt;/span&gt;Status&lt;/span&gt;
+  &lt;span class="fb-act"&gt;&lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;Photo&lt;/span&gt;
+  &lt;span class="fb-act"&gt;&lt;span class="ic ic-fb-checkin"&gt;&amp;#128205;&lt;/span&gt;Check In&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>Only <code>fbc13</code> shows the <code>fb-act</code> buttons, and it hides the picture, the box and the photo button instead. The other looks hide the <code>fb-act</code> buttons, so the same line works in all of them.</p>
+
+<h5>Footer</h5>
+
+<p>The tabs were News Feed, Requests, Messages, Notifications and More:</p>
+
+<pre><code>&lt;p class="nav"&gt;
+  &lt;span class="on"&gt;&lt;span class="ic ic-fb-feed"&gt;&amp;#128240;&lt;/span&gt;News Feed&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-fb-requests"&gt;&amp;#128101;&lt;/span&gt;Requests&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-fb-messages"&gt;&amp;#128172;&lt;/span&gt;Messages&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-fb-globe"&gt;&amp;#127760;&lt;/span&gt;Notifications&lt;/span&gt;
+  &lt;span&gt;&lt;span class="ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;More&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<h4>What Changes Between the Looks</h4>
+
+<p>The HTML holds everything every look needs, and each look shows its own part of it:</p>
+
+<ul>
+  <li>The counts line is a line of its own. <code>fbc17</code> shows the reactions, then the numbers, like "&#128077;&#10084;&#65039; 214 38 comments 12 shares". Before 2016 there were no reactions, so <code>fbc13</code> shows the number in words instead, like "214 Likes 38 comments 12 shares", using the hidden Likes in the <code>fb-total</code> span.</li>
+  <li>In 2017-19, the counts can name who liked it, like "Ilya Rozanov and 213 others", in an <code>fb-names</code> span straight after the reactions. It then hides the number. The other looks ignore it.</li>
+  <li>A comment's reactions go last in its <code>main</code> line. 2017-19 shows them as a pill on the edge of the bubble.</li>
+  <li>The buttons show their words, Like, Comment and Share, and not their numbers. That's what the <code>word</code> and <code>count</code> spans in each button are for. The clickable Like still works, and turns blue when it's clicked.</li>
+  <li>Four photos are one big photo on top with three under it, like Yuna's post in the feed, not a square of four. Two and three photos are the same as today's look (see <a href="facebook.html#heading">The Photo</a>).</li>
+  <li>Link cards, like Hayden's, are a white box with a grey edge in 2013-16, with the address in plain grey letters. 2017-19 has a grey strip like today's.</li>
+  <li>Carousel cards, like the ones on Ilya's mustard post, have square corners in 2013-16 and a little rounding in 2017-19.</li>
+  <li>Replies sit in from the comment they answer, without the grey line down the side.</li>
+  <li>A half-written comment, like the one under Rose's 2017-19 post, works the same as today's: add <code>typed</code> to the <code>msgbar</code>, write the words, and put <code>&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;</code> last inside it (see <a href="facebook.html#heading">The Comment Box</a>). Each look colours the words its own way.</li>
+</ul>
+
+<p>Neither look has a dark theme: Facebook's app only got dark mode in 2020.</p>

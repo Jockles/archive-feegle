@@ -1,0 +1,188 @@
+/* >>>>>>>>>> MODULE: Email window (start) >>>>>>>>>> */
+
+/* ---------- MODULE: EMAIL WINDOW   (classes: mail) ---------- */
+
+#workskin .mail {
+  border: 1px solid #cfcfcf;
+  background: #ffffff;
+  color: #000000;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* title bar: put the window controls first, so they sit at the right */
+#workskin .mail .mail-header {
+  display: block;
+  overflow: hidden;
+  margin: 0;
+  padding: 0.3em 0.7em;
+  background: #404040;
+  color: #ffffff;
+  font-weight: bold;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#workskin .mail .mail-header span {
+  float: right;
+  margin-left: 0.8em;
+  color: #cfcfcf;
+  letter-spacing: 0.4em;
+}
+
+/* From: / To: / Cc: / Subject: lines. Use <br> to put To and Cc in one box */
+#workskin .mail .mail-field {
+  display: block;
+  margin: 0;
+  padding: 0.3em 0.7em;
+  border-bottom: 1px solid #e3e3e3;
+  background: #ffffff;
+  color: #000000;
+}
+
+#workskin .mail .mail-field b {
+  display: inline-block;
+  min-width: 4.2em;
+  color: #666666;
+  font-weight: bold;
+}
+
+#workskin .mail .mail-body p { margin: 0.6em 0; }
+
+/* a signature line: <p class="mail-signature">name, job title</p> */
+#workskin .mail .mail-signature {
+  margin-top: 1.2em;
+  padding-top: 0.5em;
+  border-top: 1px solid #e3e3e3;
+  color: #666666;
+  font-size: 0.9em;
+}
+
+/* attachments: <span class="mail-attachment doc">name.doc (9 KB)</span>  (doc, img, or nothing for a paperclip) */
+#workskin .mail .mail-attachment {
+  display: inline-block;
+  margin: 0.15em 0.2em 0.15em 0;
+  padding: 0.15em 0.5em;
+  border: 1px solid #cfcfcf;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #0b57d0;
+  text-decoration: underline;
+}
+
+#workskin .mail .mail-attachment::before { content: "\1F4CE"; margin-right: 0.3em; }
+
+#workskin .mail .mail-attachment.doc::before { content: "\1F5BA"; }
+
+#workskin .mail .mail-attachment.img::before { content: "\1F5BC"; }
+
+/* the button bar at the bottom */
+#workskin .mail .mail-btns {
+  display: block;
+  margin: 0;
+  padding: 0.4em 0.7em;
+  border-top: 1px solid #cfcfcf;
+  background: #f5f5f5;
+  color: #000000;
+}
+
+#workskin .mail .mail-btns span { display: inline-block; margin-right: 0.9em; }
+
+/* ---------- Email window: The email being replied to (quote) ---------- */
+/* the earlier email, quoted under the reply, inside mail-body:
+   <div class="quote"><p>On 25-01, Yuna Hollander wrote:</p><p>the earlier email</p></div> */
+#workskin .mail .quote { margin: 1em 0 0 0; padding: 0 0 0 0.8em; border-left: 2px solid #cfcfcf; color: #555555; }
+#workskin .mail .quote p { margin: 0.4em 0; }
+#workskin .mail .quote p:first-child { color: #666666; font-size: 0.9em; }
+
+/* ---------- Email window: Replies (an email thread) ---------- */
+/* the From / To / Subject lines are the newest email's. The earlier emails go first in mail-body, oldest first,
+   each in its own quote (not inside each other), then the newest email's own words at the bottom. */
+#workskin .mail .quote + p { margin-top: 1.2em; }
+/* an earlier email's own attachments: its Attached line goes last inside its quote, plain, with no box of its own */
+#workskin .mail .mail-body .quote p.mail-field,
+#workskin .mob.mail .mail-body .quote p.mail-field { margin: 0.4em 0; padding: 0; border: 0; background: transparent; color: inherit; font-size: inherit; }
+
+/* ---------- Email window: Links ---------- */
+#workskin .mail .fake-link, #workskin .mail a:not(.tl) { color: #0b57d0; }
+
+/* ---------- Email window: Scrolling ---------- */
+
+/* the message itself */
+#workskin .mail .mail-body {
+  display: block;
+  max-height: 480px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.5em 0.7em;
+  background: #ffffff;
+  color: #000000;
+}
+
+/* ---------- Email window: Window size (window) ---------- */
+/* add window to make the email 3/4 of the page: wider than a phone, narrower than the story text, like a window on a computer.
+   It never gets narrower than a phone-width email, or wider than the screen. */
+#workskin .mob.mail.window { width: 380px; min-width: 75%; max-width: 100%; }
+
+/* ---------- Email window: Dark theme (theme-dark) ---------- */
+#workskin .mail.theme-dark .fake-link, #workskin .mail.theme-dark a:not(.tl) { color: #8ab4f8; }
+
+#workskin .mail.theme-dark { border-color: #3c4043; background: #202124; color: #e8eaed; }
+
+#workskin .mail.theme-dark .mail-header { background: #131314; color: #e8eaed; }
+
+#workskin .mail.theme-dark .mail-header span { color: #9aa0a6; }
+
+#workskin .mail.theme-dark .mail-field { background: #202124; color: #e8eaed; border-bottom-color: #3c4043; }
+
+#workskin .mail.theme-dark .mail-field b { color: #9aa0a6; }
+
+#workskin .mail.theme-dark .mail-body { background: #202124; color: #e8eaed; }
+
+#workskin .mail.theme-dark .mail-signature { border-top-color: #3c4043; color: #9aa0a6; }
+
+#workskin .mail.theme-dark .mail-attachment { background: #2a2b2e; border-color: #3c4043; color: #8ab4f8; }
+
+#workskin .mail.theme-dark .quote { border-left-color: #5f6368; color: #bdc1c6; }
+
+#workskin .mail.theme-dark .quote p:first-child { color: #9aa0a6; }
+
+#workskin .mail.theme-dark .mail-btns { background: #2a2b2e; border-top-color: #3c4043; color: #e8eaed; }
+
+/* ---------- Email window: Icons ---------- */
+#workskin .mail .ic {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  text-indent: -100em;
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: -0.15em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+
+
+
+
+
+/* an icon inside the title bar span or a button span: <span><span class="ic ic-more">&#8943;</span></span> */
+#workskin .mail .mail-header span .ic { float: none; margin: 0 0 0 0.5em; }
+#workskin .mail .mail-btns span .ic { margin: 0 0.3em 0 0; }
+
+/* Email window icons, dark */
+#workskin .mail.theme-dark .ic.ic-star { background-image: url(https://images.squidge.org/images/2026/11/15/star-white.png); }
+
+#workskin .mail.theme-dark .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-white.png); }
+
+#workskin .mail.theme-dark .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-white.png); }
+
+#workskin .mail.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
+
+#workskin .mail.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
+
+#workskin .mail.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
+
+/* <<<<<<<<<< MODULE: Email window (end) <<<<<<<<<< */
