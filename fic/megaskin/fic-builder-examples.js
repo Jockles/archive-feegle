@@ -54,8 +54,8 @@ var MACK = "https://images.squidge.org/images/2026/12/05/captainmack.jpg";
 var MACKALT = "Macklin Celebrini at the IHF Worlds, dressed in his red jersey and black helmet. He's surrounded by sparkles, a red vignette, and hearts containing the Canadian flag";
 var ROSEPIC = "https://images.squidge.org/images/2026/12/05/Roseclose.jpg";
 var SCOTTPIC = "https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png";
-var LILYPIC = "https://images.squidge.org/images/2026/12/05/Neepawa_Lily.jpg";
-var LAVPIC = "https://images.squidge.org/images/2026/12/05/Lavender_Flower_Closeup.jpg";
+var LILYPIC = "https://images.squidge.org/images/2026/12/07/waterlily.jpg";
+var LAVPIC = "https://images.squidge.org/images/2026/12/07/lilac.jpg";
 var ALT4 = "Black and white cat sitting in an opened red suitcase, carry on size, on the floor behind a white door, and on a red patterned rug";
 
 window.FB_EXAMPLES = [
@@ -141,8 +141,8 @@ window.FB_EXAMPLES = [
       { name: "Rose", colour: "1", num: "+353 85 123 4567", land: true, pic: "https://images.squidge.org/images/2026/12/05/Roseclose.jpg",
         alt: "Profile picture of Rose, a close-up photo of a rose" }, // not saved on Ilya's phone
       { name: "Hayden", profile: "hayden" },
-      { name: "Jane", colour: "3", pic: "https://images.squidge.org/images/2026/12/05/Lavender_Flower_Closeup.jpg",
-        alt: "Profile picture of Jane, a lavender flower" }, // Shane, saved as Jane on Ilya's phone
+      { name: "Jane", colour: "3", pic: LAVPIC, land: true,
+        alt: "Profile picture of Jane, a sprig of lilac" }, // Shane, saved as Jane on Ilya's phone
       { name: "Jackie Pike", colour: "9", initials: "JP" } // only in the chat as a shared contact
     ],
     chat: { povCls: false, type: "wa", pov: "Ilya", group: true, header: "bar", title: "dinner", sub: "Rose, Jane, Hayden, You", bar: "empty" },
@@ -342,10 +342,10 @@ window.FB_EXAMPLES = [
       { name: "gemma_bakes", colour: "5", pic: ROSEPIC, alt: "Profile picture of Gemma, a close-up photo of a rose", land: true },
       { name: "shane.h", colour: "1", pic: ROSEPIC, alt: "Profile picture of shane.h", land: true },
       { name: "scott.h", colour: "2", pic: LILYPIC, alt: "Profile picture of scott.h", land: true },
-      { name: "jane_t", colour: "3", pic: LAVPIC, alt: "Profile picture of jane_t" },
+      { name: "jane_t", colour: "3", pic: LAVPIC, alt: "Profile picture of jane_t", land: true },
       { name: "Sam", colour: "8", pic: CAT2, alt: "Profile picture of Sam, a black and white cat screaming at the camera" },
-      { name: "Ash", colour: "9", pic: LILYPIC, alt: "Profile picture of Ash, a close-up photo of an Asiatic lily", land: true },
-      { name: "Mar", colour: "10", pic: LAVPIC, alt: "Profile picture of Mar, a lavender flower" }],
+      { name: "Ash", colour: "9", pic: LILYPIC, alt: "Profile picture of Ash, a close-up photo of a water lily", land: true },
+      { name: "Mar", colour: "10", pic: LAVPIC, alt: "Profile picture of Mar, a sprig of lilac", land: true }],
     chat: { type: "igfeed", pov: "Ilya", top: "new", igStories: true, myStory: true, stories: "Rose (close)\nShane\nLuca\nScott" },
     msgs: [
       ["Rose", "made enough for the whole committee. nobody came. <<#galaprep>>", { time: "20 minutes ago", under: "Ottawa, Ontario", capName: "RoseLandry",
