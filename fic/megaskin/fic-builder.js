@@ -3048,7 +3048,7 @@
     "blocks.N.msgs.N.waCount:igdm": "How many people reacted. Leave it empty to count the people picked below. With one kind of emoji, only three faces fit, so anyone past three shows as '+2' (or however many).",
     "blocks.N.msgs.N.faces:igdm": "Pick everyone who reacted, from the cast. Their faces go by the emoji, and their names are hidden there for readers with the workskin off.",
     "blocks.N.msgs.N.status:igdm": "The small grey line under the message: 'Seen', 'Sent', or 'Seen by 3' in a group. Usually only on the phone owner's last message.",
-    "blocks.N.html": "Type your story here, or paste it in from Google Docs, Word, Scrivener, Ellipsus or AO3. Select some words and press a button to format them. Only the formatting AO3 allows is kept, so pasted fonts and colours are taken out. Translation and Easter egg add words that swap in when readers hover over or tap them (see the Core chapter); click in one and press the button again to change it or take it off. The text goes in the HTML between the chats around it, in the same order as here.",
+    "blocks.N.html": "Type your story here, or paste it in from Google Docs, Word, Scrivener, Ellipsus or AO3. Select some words and press a button to format them. Only the formatting AO3 allows is kept, so pasted fonts and colours are taken out. Picture puts a picture in its own paragraph, after the one the cursor is in. It needs a link from an image host like Squidge, and a description for readers who can't see it. Picture swap is a still that turns into a GIF when readers hover over or tap it. Click a picture in the box to change it or take it off. Translation and Easter egg add words that swap in when readers hover over or tap them (see the Core chapter); click in one and press the button again to change it or take it off. The text goes in the HTML between the chats around it, in the same order as here.",
     "blocks.N.label:story": "A name for this bit of the story, just for you, like 'Opening scene'. It shows when the box is folded up, and it isn't in the HTML.",
     "blocks.N.pov:ig": "Whose phone it is. Their picture goes first in the Stories row, as 'Your story'.",
     "blocks.N.top:ig": "The top bar: the +, the Instagram logo and the heart. 'With the red dot' adds the little dot that means there's something new.",
@@ -4374,7 +4374,20 @@
       node.childNodes.forEach(function (n) {
         if (n.nodeType === 3) { out += esc(n.nodeValue.replace(/\u200b/g, "").replace(/[\s\u00a0]+/g, " ")); return; }
         if (n.nodeType !== 1 || /^(SCRIPT|STYLE|META|TITLE|LINK|XML)$/.test(n.tagName)) return;
+        // a picture: just its link and its description (only one from a web address)
+        if (n.tagName === "IMG") {
+          var src = n.getAttribute("src") || "";
+          if (/^https?:/i.test(src)) out += '<img src="' + esc(src) + '" alt="' + esc(n.getAttribute("alt") || "") + '">';
+          return;
+        }
         var tag = STORY_TAGS[n.tagName], inner = walk(n), st = n.getAttribute("style") || "";
+        // a still picture that turns into a GIF, from another skin (two pictures, in a paragraph or a gif-container)
+        var gs = /^(DIV|P)$/.test(n.tagName) && n.querySelectorAll("img.gif-static"), ga = gs && n.querySelectorAll("img.gif-animated");
+        if (gs && gs.length === 1 && ga.length === 1 && !n.textContent.trim()) {
+          var im = function (x) { var src = x.getAttribute("src") || ""; return /^https?:/i.test(src) ? '<img src="' + esc(src) + '" alt="' + esc(x.getAttribute("alt") || "") + '">' : ""; };
+          var still = im(gs[0]), gif = im(ga[0]);
+          if (still && gif) { out += "<p>" + tlLink(still, gif, "pic") + "</p>"; return; }
+        }
         // Google Docs and Word mark bold, italic, underline and crossed-out words with styles
         if (!tag || tag === "strong" && /font-weight:\s*(normal|400)/.test(st)) {
           if (/font-weight:\s*(bold|[6-9]00)/.test(st)) inner = "<strong>" + inner + "</strong>";
@@ -4390,9 +4403,9 @@
           if (!o || !tn) { out += inner; return; }
           var tc = tn.cloneNode(true); tc.querySelectorAll(".hide").forEach(function (x) { x.remove(); });
           // the words stay inline: a paragraph caught in them by the selection is taken out
-          var inline = function (x) { return x.replace(/<\/?(p|h3|blockquote|ul|ol|li|hr|br)>/g, " ").replace(/\s+/g, " ").trim(); };
+          var inline = function (x) { return x.replace(/<\/?(p|h2|h3|h4|blockquote|ul|ol|li|hr|br)>/g, " ").replace(/\s+/g, " ").trim(); };
           var ow = inline(walk(o)), tw = inline(walk(tc));
-          out += ow.trim() && tw.trim() ? tlLink(ow, tw, n.classList.contains("egg")) : ow; return;
+          out += ow.trim() && tw.trim() ? tlLink(ow, tw, n.classList.contains("pic") ? "pic" : n.classList.contains("egg") ? "egg" : "") : ow; return;
         }
         if (tag === "a") {
           var href = n.getAttribute("href") || "";
@@ -4404,9 +4417,9 @@
     }
     return walk(box);
   }
-  // a translation, or an easter egg: the words shown, then the words that swap in on hover or tap
-  function tlLink(shown, hidden, egg) {
-    return '<a class="tl' + (egg ? " egg" : "") + '" href="#t"><span class="orig">' + shown + '</span><span class="tltn"><span class="hide"> (</span>' + hidden + '<span class="hide">)</span></span></a>';
+  // a translation, an easter egg ("egg") or a picture swap ("pic"): what's shown, then what swaps in on hover or tap
+  function tlLink(shown, hidden, kind) {
+    return '<a class="tl' + (kind ? " " + kind : "") + '" href="#t"><span class="orig">' + shown + '</span><span class="tltn"><span class="hide"> (</span>' + hidden + '<span class="hide">)</span></span></a>';
   }
   // the story text for the HTML: each paragraph on its own line, and loose words put in paragraphs
   // bare: words typed straight into the HTML without paragraphs stay that way
@@ -4421,11 +4434,11 @@
       var tag = n.nodeType === 1 ? n.tagName.toLowerCase() : "";
       if (STORY_BLOCKS.test(tag)) {
         flush();
-        if (tag !== "hr" && !n.textContent.trim()) return; // an empty paragraph
+        if (tag !== "hr" && !n.textContent.trim() && !n.querySelector("img")) return; // an empty paragraph
         // lists and quotes get a line for each part inside them
         if (/^(ul|ol|blockquote)$/.test(tag) && n.querySelector("li, p")) {
           lines.push("<" + tag + ">");
-          n.childNodes.forEach(function (k) { if (k.nodeType === 1 && k.textContent.trim()) lines.push("  " + k.outerHTML); });
+          n.childNodes.forEach(function (k) { if (k.nodeType === 1 && (k.textContent.trim() || k.querySelector("img"))) lines.push("  " + k.outerHTML); });
           lines.push("</" + tag + ">");
         } else lines.push(n.outerHTML);
       } else loose += n.nodeType === 1 ? n.outerHTML : esc(n.nodeValue);
@@ -4436,7 +4449,7 @@
   }
   var STORY_BUTTONS = [["bold", "<b>B</b>", "Bold"], ["italic", "<i>I</i>", "Italic"], ["underline", "<u>U</u>", "Underline"],
     ["strikeThrough", "<s>S</s>", "Strikethrough"], ["link", "Link", "Link"], ["h3", "Heading", "Heading"], ["blockquote", "Quote", "Quote block"],
-    ["insertUnorderedList", "&bull; List", "List"], ["insertOrderedList", "1. List", "Numbered list"], ["p", "Normal", "Normal text"],
+    ["insertUnorderedList", "&bull; List", "List"], ["insertOrderedList", "1. List", "Numbered list"], ["p", "Normal", "Normal text"], ["img", "Picture", "Picture: its link and a description (click a picture to change it)"], ["pic", "Picture swap", "Picture swap: a still that turns into a GIF on hover or tap"],
     ["tl", "Translation", "Translation: select the words first, or click in one to change it"], ["egg", "Easter egg", "Easter egg: select the words first, or click in one to change it"],
     ["removeFormat", "Clear", "Clear the formatting"]];
   function storyCard(b, i, words) {
@@ -4480,7 +4493,7 @@
     var hid = prompt(egg ? "What's the hidden text behind \"" + r.toString().trim() + "\"?" : "What does \"" + r.toString().trim() + "\" mean?");
     if (!hid || !hid.trim()) return;
     var wrap = document.createElement("span");
-    wrap.innerHTML = tlLink("", esc(hid.trim()), egg);
+    wrap.innerHTML = tlLink("", esc(hid.trim()), egg ? "egg" : "");
     var link = wrap.firstChild, words = r.extractContents();
     // only the words go in: any paragraph caught up in them is opened out
     words.querySelectorAll && words.querySelectorAll(BLK).forEach(function (x) { while (x.firstChild) x.parentNode.insertBefore(x.firstChild, x); x.remove(); });
@@ -4493,6 +4506,41 @@
     sel.removeAllRanges(); sel.addRange(c);
     return true;
   }
+  // a picture, or a picture swap (a still that turns into a GIF): put one in after the paragraph the cursor is in, or change el
+  function rtePic(box, el, swap) {
+    var i1 = el && (el.tagName === "IMG" ? el : el.querySelector(".orig img")), i2 = el && el.tagName !== "IMG" && el.querySelector(".tltn img");
+    var ask = function (q, v) { var a = prompt(q, v); return a === null ? null : a.trim(); };
+    var still = ask((swap ? "The still picture's link" : "The picture's link") + " (from an image host like Squidge)" + (el ? ". Empty the box to take it off:" : ":"), i1 ? i1.getAttribute("src") : "https://");
+    if (still === null) return;
+    if (el && !still) { el.remove(); return true; }
+    if (!/^https?:\/\/\S+$/i.test(still)) { alert("Picture links need to start with https://"); return; }
+    var gif = "";
+    if (swap) { gif = ask("The link to the GIF (or other picture) it turns into:", i2 ? i2.getAttribute("src") : "https://"); if (gif === null) return; if (!/^https?:\/\/\S+$/i.test(gif)) { alert("Picture links need to start with https://"); return; } }
+    var alt = ask("Describe the picture for readers who can't see it:", i1 ? i1.getAttribute("alt") : ""); if (alt === null) return;
+    var img = function (src) { return '<img src="' + esc(src) + '" alt="' + esc(alt) + '">'; };
+    var w = document.createElement("span");
+    w.innerHTML = swap ? tlLink(img(still), img(gif), "pic") : img(still);
+    var pic = w.firstChild;
+    if (el) { el.replaceWith(pic); return true; }
+    // a picture gets its own paragraph, after the one the cursor is in
+    var sel = document.getSelection(), r = sel.rangeCount ? sel.getRangeAt(0) : null;
+    var at = r && box.contains(r.startContainer) && (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentNode);
+    var blk = at && at.closest("p, h2, h3, h4, li, blockquote");
+    if (!blk || !box.contains(blk)) blk = box.lastElementChild;
+    var para = document.createElement("p"); para.appendChild(pic);
+    if (blk && !blk.textContent.trim() && !blk.querySelector("img")) blk.replaceWith(para);
+    else if (blk) blk.parentNode.insertBefore(para, blk.nextSibling);
+    else box.appendChild(para);
+    return true;
+  }
+  // clicking a picture in the box changes it (or takes it off)
+  document.addEventListener("click", function (e) {
+    var box = e.target.closest && e.target.closest("[data-rte]");
+    if (!box || e.target.tagName !== "IMG") return;
+    e.preventDefault();
+    var a = e.target.closest("a.tl.pic");
+    if (rtePic(box, a || e.target, !!a)) box.dispatchEvent(new Event("input", { bubbles: true }));
+  });
   // take a translation or easter egg off, keeping the words
   function unwrapTl(a) {
     var o = a.querySelector(".orig");
@@ -4522,6 +4570,7 @@
       document.execCommand("removeFormat", false, null);
       document.execCommand("unlink", false, null);
     }
+    else if (cmd === "img" || cmd === "pic") { if (!rtePic(box, null, cmd === "pic")) return; }
     else if (cmd === "link") {
       var url = prompt("The web address for the link:", "https://");
       if (url && /^(https?:|mailto:)/i.test(url.trim())) document.execCommand("createLink", false, url.trim());
@@ -7741,7 +7790,7 @@
     box.querySelectorAll("*").forEach(function (n) {
       var tag = n.tagName.toLowerCase(), cls = n.getAttribute("class");
       if (n.closest("a.tl")) return; // translations and easter eggs are kept
-      if (!cls && (STORY_TAGS[n.tagName] || tag === "span")) return;
+      if (!cls && (STORY_TAGS[n.tagName] || tag === "span" || tag === "img")) return;
       var name = "<" + tag + (cls ? ' class="' + cls + '"' : "") + ">";
       if (seen.indexOf(name) < 0) seen.push(name);
     });
