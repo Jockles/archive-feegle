@@ -978,12 +978,13 @@
   margin: 0;
   border-radius: 50%;
   overflow: hidden;
-  background-color: #8e8e93;
-  color: #ffffff;
   font-size: 0.72em;
   font-weight: bold;
   line-height: 1;
 }
+
+/* the grey circle on its own, so a colour word still works in the header */
+#workskin .imsg .avatar { background-color: #8e8e93; color: #000000; }
 
 #workskin .imsg .mob-header .avatar {
   width: 40px;
@@ -2296,6 +2297,9 @@
   color: #8e8e93;
   font-size: 0.85em;
 }
+
+/* the header's grey text mustn't reach the initials */
+#workskin .imsg .mob-header .avatar { color: #000000; font-weight: bold; }
 
 #workskin .imsg .msg {
   display: table;
