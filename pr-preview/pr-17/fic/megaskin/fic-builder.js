@@ -420,7 +420,9 @@
   function mobHead(b) {
     // iMessage can have the other person's picture above their name (one-to-one chats only)
     var o = b.type === "imsg" && b.headPic && !b.group ? others(b) : [];
-    var pic = !o.length ? "" : isProfile(o[0]) || picUrl(o[0].pic) ? circle("avatar", o[0]) : '<span class="avatar">' + esc(initials(o[0])) + '</span><span class="hide"> </span>';
+    var pic = !o.length ? "" : isProfile(o[0]) || picUrl(o[0].pic) ? circle("avatar", o[0]) :
+      // initials: in their colour (older chats had a plain grey circle, and keep it)
+      (b.headGrey ? '<span class="avatar">' + esc(initials(o[0])) + "</span>" : circle("avatar", o[0])) + '<span class="hide"> </span>';
     return '<p class="mob-header">' + pic + headTitle(b) + '<span class="hide"> - </span>' +
       (b.sub.trim() ? "<span>" + esc(b.sub.trim()) + "</span>" : "") + "</p>";
   }
@@ -4848,7 +4850,7 @@
   // the name and the line under it at the top of a chat
   function headBack(b, p, pic) {
     var ks = kids(p);
-    if (pic && is(ks[0], "span.avatar")) { b.headPic = true; ks = ks.slice(is(ks[1], "span.hide") && ks[1].textContent === " " ? 2 : 1); }
+    if (pic && is(ks[0], "span.avatar")) { b.headPic = true; b.headAv = ks[0]; ks = ks.slice(is(ks[1], "span.hide") && ks[1].textContent === " " ? 2 : 1); }
     var i = ks.findIndex(function (n) { return is(n, "span.hide") && n.textContent === " - "; });
     if (i < 0) no();
     var title = ks.slice(0, i), sub = ks.slice(i + 1);
@@ -5259,6 +5261,9 @@
       else { m.text = textBack(ns); m.sms = cl.contains("sms"); }
       b.msgs.push(m); answer(m);
     });
+    // the picture above the name: a one-off's colour and initials come from it
+    if (b.headAv) { var ho = others(b); if (ho.length && !b.group) looks(ho[0], b.headAv); if (b.headAv.className === "avatar" && !b.headAv.querySelector("*")) b.headGrey = true; }
+    delete b.headAv;
     return b;
   };
 
