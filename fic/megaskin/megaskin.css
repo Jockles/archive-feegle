@@ -509,6 +509,10 @@
 #workskin .name.pfp-hayden::before { content: "Hayden"; }
 #workskin .handle.pfp-hayden::after { content: "haydenpike"; }
 #workskin .ig .handle.pfp-hayden::after, #workskin .igdm .handle.pfp-hayden::after { content: "hayden.pike"; }
+/* his full name on Facebook */
+#workskin .fb .name.pfp-hayden::before, #workskin .fb-feed .name.pfp-hayden::before, #workskin .fbm .name.pfp-hayden::before { content: "Hayden Pike"; }
+/* his Discord server tag */
+#workskin .dc .dc-tag.pfp-hayden::before { content: "❤️ PUCK"; }
 
 /* PROFILE: Rose - her public accounts (Twitter/X and Instagram) use her full name, and she has a private second account on Instagram, acc-private. */
 #workskin .pfp.pfp-rose { background-color: #c2416b; background-image: url(https://images.squidge.org/images/2026/12/05/RoseHeadshot.jpg); }
