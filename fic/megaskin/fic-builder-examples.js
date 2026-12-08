@@ -485,6 +485,16 @@ window.FB_EXAMPLES = [
     ]
   },
   {
+    label: "Old style Tumblr post: pictures in a chain",
+    cast: [{name: "Rose", profile: "rose"}, {name: "penalty-box-art", colour: "6", initials: "PB", tbsq: true}, {name: "rinkrat", colour: "2", initials: "RR"}],
+    chat: {type: "tbold"},
+    msgs: [
+      ["penalty-box-art", "the suitcase cat is coming to every game now. those are the rules", {time: "9y ago", oldStyle: true, noReplies: true, noShare: true, notes: "2,306", notesWay: "total", tbChain: [
+        {who: "rinkrat", photos: [{url: "https://images.squidge.org/images/2026/12/05/ScotiaBank_Place_Inside_empty_2006.jpg", alt: "An empty ice hockey arena"}], text: "[photos]\nnobody here yet. best time to be in any rink"},
+        {who: "Rose", photos: [{url: "https://images.squidge.org/images/2026/12/05/Cat4.jpg", alt: "Black and white cat sitting in an opened red suitcase, on a red patterned rug"}], text: "[photos]\nme, packed for opening night three weeks early"}]}]
+    ]
+  },
+  {
     label: "Email: a plain email",
     cast: [{ name: "Yuna", profile: "yuna" }],
     chat: { type: "mail", headBtns: "_ X", title: "Charity gala - forms to sign", subject: "Re: Charity gala - forms to sign", sig: "Yuna Hollander\nHollander Hockey Management", btns: "Reply\nForward\nDelete", mails: [
