@@ -147,10 +147,33 @@
 
 <pre><code>&lt;div class="mob tb post old"&gt;</code></pre>
 
-<details>
-<summary>Options: the picture outside the post</summary>
+<h4>Where the Picture Goes</h4>
 
-<p>On the old dashboard, the blog's picture sat outside the post, on the left, with a little point on the post's edge towards it. Add <code>side</code> to the post as well as <code>old</code> for this, like Rose's at the top of the chapter. Here it's on one of rinkrat's original posts:</p>
+<p>Old Tumblr put the blog's picture in one of two places. On the dash on a computer, it sat outside the post, on the left, with a little point on the post's edge towards it. Everywhere else, like on a blog's own page, it sat inside the post at the start of the top line. Inside is what you get without doing anything. To put it outside, add <code>side</code> to the post as well as <code>old</code>, like Rose's at the top of the chapter.</p>
+
+<p><em>Inside, the usual way:</em></p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar colour2">RR</span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b>rinkrat</b>
+    </span>
+  </p>
+  <div class="text">
+    <p>hot take: the zamboni driver is the most powerful person in any building</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>12 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;</code></pre>
+
+<p><em>Outside, with <code>side</code>:</em></p>
 
 <div class="mob tb post old side">
   <p class="top">
@@ -172,7 +195,37 @@
 
 <pre><code>&lt;div class="mob tb post old side"&gt;</code></pre>
 
+<p>Everything inside the post is the same both ways. The picture is always an <code>avatar</code> at the start of the top line, and <code>side</code> only moves it.</p>
+
+<details>
+<summary>How it works: the CSS for each one, and taking out the one you don't use</summary>
+
+<p>The inside picture is the normal Tumblr top line from Core 1.2, which every Tumblr post uses, so it has nothing of its own in the Old Style Tumblr Posts CSS.</p>
+
+<p>Everything for the outside picture is in one block of the Old Style Tumblr Posts CSS, starting with the comment <code>/* OPTION side</code>. It moves the post over to make room, puts the picture to the left of the post, lines the name up with the edge of the post now the picture's gone, moves the buttons and date to fit when they're at the top, and draws the little point.</p>
+
+<p>If you never use <code>side</code>, delete that whole block, from its comment down to the next comment. If you only use <code>side</code>, keep everything: the inside picture's CSS is shared with the rest of the post.</p>
+
 </details>
+
+<h4>Old-Style Posts on a Dash</h4>
+
+<p>Old-style posts can go on a dash, on their own or mixed in with new ones. There's no old-style dash of its own, so put them in the Tumblr chapter's feed, which needs the Tumblr CSS as well as this module (see <a href="tumblr.html#heading">The Container</a>). Each post keeps its <code>old</code>, and <code>side</code> if you want the picture outside:</p>
+
+<pre><code>&lt;div class="tb-feed app"&gt;
+  &lt;div class="app-screen"&gt;
+    [the top bar]
+    &lt;div class="mob tb post old side"&gt;
+      [the post]
+    &lt;/div&gt;
+    &lt;div class="mob tb post old side"&gt;
+      [the post]
+    &lt;/div&gt;
+  &lt;/div&gt;
+  [the buttons along the bottom]
+&lt;/div&gt;</code></pre>
+
+<p>The top bar and buttons are the app's as it looks now. For the dash background on its own, without the rest of the screen, wrap the posts in just <code>&lt;div class="tb-feed"&gt;</code> and <code>&lt;/div&gt;</code>.</p>
 
 <h4>The Top Line</h4>
 
