@@ -702,14 +702,21 @@
 
 #workskin .tw-feed .header { padding: 0.8em 1em 0.3em 1em; }
 
-/* the reader's own picture, top left */
+/* the reader's own picture, top left: a profile, a picture in a pfp span, or initials */
 #workskin .tw-feed .tw-me {
-  display: block;
+  display: flex;
   flex: none;
-  width: 2.2em;
-  height: 2.2em;
+  align-items: center;
+  justify-content: center;
+  width: 2.75em;
+  height: 2.75em;
   overflow: hidden;
   border-radius: 50%;
+  background-color: #8b98a5;
+  color: #000000;
+  font-size: 0.8em;
+  font-weight: bold;
+  line-height: 1;
 }
 
 /* the X in the middle: the margin on the right balances the picture on the left */
