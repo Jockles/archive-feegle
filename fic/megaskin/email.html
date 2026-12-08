@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 22: Email | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=7b26f645" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=938bfa74" id="creator-style">
 </head>
 <body>
 <header>
@@ -487,6 +487,7 @@
       <tbody>
         <tr>
           <td><span class="ic ic-reply">&#8617;</span> Reply</td>
+          <td><span class="ic ic-reply-all">&#8617;&#8617;</span> Reply all</td>
           <td><span class="ic ic-forward">&#8618;</span> Forward</td>
           <td><span class="ic ic-emoji">&#9786;</span></td>
         </tr>
@@ -601,6 +602,7 @@
       &lt;tbody&gt;
         &lt;tr&gt;
           &lt;td&gt;&lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt; Reply&lt;/td&gt;
+          &lt;td&gt;&lt;span class="ic ic-reply-all"&gt;&amp;#8617;&amp;#8617;&lt;/span&gt; Reply all&lt;/td&gt;
           &lt;td&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt; Forward&lt;/td&gt;
           &lt;td&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;/td&gt;
         &lt;/tr&gt;
@@ -702,7 +704,7 @@
 
 <h5 id="s22-4-2-3">22.4.2.3 Footer</h5>
 
-<p>For the Reply, Reply all and Forward buttons, use a <code>gm-footer</code> around a table with the class <code>gm-actions</code>. Each button is a filled pill. "Reply all" is optional, so put it in or leave it out as you like:</p>
+<p>For the Reply, Reply all and Forward buttons, use a <code>gm-footer</code> around a table with the class <code>gm-actions</code>. Each button is a filled pill. "Reply all" is optional, for an email that went to more than one person, like the thread at the top, so put it in or leave it out as you like:</p>
 
 <div class="mob gm">
   <div class="gm-footer">
@@ -945,7 +947,9 @@
         <tr>
           <td rowspan="2" class="gm-pfp-cell">
             <span class="gm-pfp">
-              <span class="pfp"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of Gemma, a close-up photo of a rose"></span>
+              <span class="pfp">
+                <img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of Gemma, a close-up photo of a rose">
+              </span>
             </span>
           </td>
           <td class="gm-from">Gemma Byrne <span class="gm-address">&lt;gemma@example.com&gt;</span></td>
@@ -999,7 +1003,9 @@
       &lt;tr&gt;
         &lt;td rowspan="2" class="gm-pfp-cell"&gt;
           &lt;span class="gm-pfp"&gt;
-            &lt;span class="pfp"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of Gemma, a close-up photo of a rose"&gt;&lt;/span&gt;
+            &lt;span class="pfp"&gt;
+              &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of Gemma, a close-up photo of a rose"&gt;
+            &lt;/span&gt;
           &lt;/span&gt;
         &lt;/td&gt;
         &lt;td class="gm-from"&gt;Gemma Byrne &lt;span class="gm-address"&gt;&amp;lt;gemma@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;

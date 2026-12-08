@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 12: Classic Twitter | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=7b26f645" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=938bfa74" id="creator-style">
 </head>
 <body>
 <header>
@@ -55,14 +55,15 @@
       <li><a href="#s12-1-1">12.1.1 A 2012-15 Timeline</a></li>
       <li><a href="#s12-1-2">12.1.2 A 2012-15 Tweet and Its Replies</a></li>
       <li><a href="#s12-1-3">12.1.3 The 2012-15 Container</a></li>
-      <li><a href="#s12-1-4">12.1.4 The 2012-15 Tweet</a></li>
-      <li><a href="#s12-1-5">12.1.5 A 2012-15 Opened Tweet</a></li>
-      <li><a href="#s12-1-6">12.1.6 2012-15 Retweets</a></li>
-      <li><a href="#s12-1-7">12.1.7 2012-15 Replies</a></li>
-      <li><a href="#s12-1-8">12.1.8 2012-15 Images and Links</a></li>
-      <li><a href="#s12-1-9">12.1.9 2012-15 Buttons</a></li>
-      <li><a href="#s12-1-10">12.1.10 2012-15 Characters</a></li>
-      <li><a href="#s12-1-11">12.1.11 2012-15 A Part on Its Own</a></li>
+      <li><a href="#s12-1-4">12.1.4 2012-15 Themes</a></li>
+      <li><a href="#s12-1-5">12.1.5 The 2012-15 Tweet</a></li>
+      <li><a href="#s12-1-6">12.1.6 A 2012-15 Opened Tweet</a></li>
+      <li><a href="#s12-1-7">12.1.7 2012-15 Retweets</a></li>
+      <li><a href="#s12-1-8">12.1.8 2012-15 Replies</a></li>
+      <li><a href="#s12-1-9">12.1.9 2012-15 Images and Links</a></li>
+      <li><a href="#s12-1-10">12.1.10 2012-15 Buttons</a></li>
+      <li><a href="#s12-1-11">12.1.11 2012-15 Characters</a></li>
+      <li><a href="#s12-1-12">12.1.12 2012-15 A Part on Its Own</a></li>
     </ul>
   </li>
   <li><a href="#s12-2">12.2 2016 to 2019</a>
@@ -387,7 +388,11 @@
 
 <p>Both bars stay put while the tweets scroll between them, and both are optional, so leave either out if you don't want it.</p>
 
-<h4 id="s12-1-4">12.1.4 The 2012-15 Tweet</h4>
+<h4 id="s12-1-4">12.1.4 2012-15 Themes</h4>
+
+<p>There's no dark mode in 2012-15: Twitter had no night mode yet, so this look is always light, whatever theme you put on it. For night mode, use the 2016-19 look.</p>
+
+<h4 id="s12-1-5">12.1.5 The 2012-15 Tweet</h4>
 
 <p>A tweet is a container with <code>mob twc12</code>. Inside, the name line goes in <code>top</code> and the words in <code>text</code>. The picture sits in a column of its own on the left, the name and handle go beside it, and the time goes over in the top right corner. Leave the dot off the time, since it doesn't sit next to the handle:</p>
 
@@ -415,9 +420,8 @@
 &lt;p class="text"&gt;Shane Hollander on the ice in practice today. The rookie looks fast &lt;span class="fake-link"&gt;#hockey&lt;/span&gt;&lt;/p&gt;
 </code></pre>
 
-<p>Twitter had no night mode in these years, so this module is always light, whatever theme you put on it.</p>
 
-<h4 id="s12-1-5">12.1.5 A 2012-15 Opened Tweet</h4>
+<h4 id="s12-1-6">12.1.6 A 2012-15 Opened Tweet</h4>
 
 <p>Add <code>big</code> to the container for a tweet that's been tapped on and opened. The handle moves under the name, and the words get bigger and switch to a serif font, with the date, the counts, the buttons and a reply box underneath:</p>
 
@@ -491,13 +495,13 @@
 
 <p>In the app, the tweet being replied to sat above the opened tweet, and the replies were listed underneath it, all in the usual timeline size. You can see that in <a href="twitter-classic.html#s12-1-2">A 2012-15 Tweet and Its Replies</a>, above.</p>
 
-<h4 id="s12-1-6">12.1.6 2012-15 Retweets</h4>
+<h4 id="s12-1-7">12.1.7 2012-15 Retweets</h4>
 
 <p>A retweet showed the original tweet with a small grey line under the words saying who retweeted it. Add it after the <code>text</code>:</p>
 
 <pre><code>&lt;p class="tw-label"&gt;&lt;span class="ic ic-tw-repost"&gt;&amp;#8644;&lt;/span&gt; Retweeted by Holster&lt;/p&gt;</code></pre>
 
-<h4 id="s12-1-7">12.1.7 2012-15 Replies</h4>
+<h4 id="s12-1-8">12.1.8 2012-15 Replies</h4>
 
 <p>There was no "Replying to" line back then: a reply was a tweet that started with the @handle of the person it answered, and replying to several people meant a string of @handles at the start. Put each one in a <code>fake-link</code>:</p>
 
@@ -510,7 +514,7 @@
 
 </details>
 
-<h4 id="s12-1-8">12.1.8 2012-15 Images and Links</h4>
+<h4 id="s12-1-9">12.1.9 2012-15 Images and Links</h4>
 
 <p>Twitter didn't show pictures or videos in tweets back then. People shared a picture as a link instead, usually from Twitpic, like the cat tweet in the timeline at the top of this half. Put the link in a <code>fake-link</code>, the same as hashtags and @mentions. It stays black in the timeline, the way the app showed it, and turns blue in an opened tweet:</p>
 
@@ -579,7 +583,7 @@
 
 </details>
 
-<h4 id="s12-1-9">12.1.9 2012-15 Buttons</h4>
+<h4 id="s12-1-10">12.1.10 2012-15 Buttons</h4>
 
 <p>The buttons were reply (a curved arrow), retweet, favorite (a star) and three dots for more, all in grey with no numbers next to them. In the app they only showed up on an opened tweet, but you can add them to any tweet:</p>
 
@@ -614,7 +618,7 @@
 
 </details>
 
-<h4 id="s12-1-10">12.1.10 2012-15 Characters</h4>
+<h4 id="s12-1-11">12.1.11 2012-15 Characters</h4>
 
 <p>The picture in <code>avatar</code> can be initials with a colour, a picture tag, or a profile, and the name and handle can be typed or come from a profile, the same as on Twitter/X (see <a href="twitter-x.html#s10-6">Characters</a>). A verified tick goes inside the <code>who</code>, after the name: <code>&lt;span class=&quot;tick ic ic-verified&quot;&gt;&amp;#10004;&lt;/span&gt;</code>. For a character with a profile, the tick can go in the profile instead, like Rose's, and then you leave the span out.</p>
 
@@ -625,7 +629,7 @@
 
 </details>
 
-<h4 id="s12-1-11">12.1.11 2012-15 A Part on Its Own</h4>
+<h4 id="s12-1-12">12.1.12 2012-15 A Part on Its Own</h4>
 
 <p>You don't need a whole timeline. A tweet works by itself in its own <code>mob twc12 post</code> container, without the <code>twc12-feed</code> round it. Here's Stan's last reply from the top of this half, for when there's prose in between:</p>
 

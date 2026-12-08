@@ -7,6 +7,7 @@
   <title>Add Translations | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
+  <link rel="stylesheet" href="tutorial.css?v=17">
   <link rel="stylesheet" href="megaskin.css?v=7b26f645">
   <style>
     .tb button { font: inherit; padding: 2px 8px; cursor: pointer; }
@@ -63,9 +64,18 @@
 <main class="tb">
   <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
   <h2>Add Translations</h2>
-  <p>For hover and tap translations without the rest of the megaskin. Paste your work in, select the words that need a translation, and add it. The HTML at the bottom goes in your chapter, and the CSS is in <a href="https://archiveofourown.org/works/97523076#s34-4">the translations work</a>.</p>
+  <div class="tut-intro">
+    <div>
+    <p>For hover and tap translations without the rest of the megaskin. Paste your work in, select the words that need a translation, and add it. The HTML at the bottom goes in your chapter, and the CSS is in <a href="https://archiveofourown.org/works/97523076#s34-4">the translations work</a>.</p>
+    <p>Nothing you paste leaves your browser.</p>
+    </div>
+    <aside class="tut-box">
+      <p><button type="button" class="tut-btn" data-tutorial>Tutorial</button> <button type="button" class="tut-btn" data-helptext>Help text</button></p>
+      <p>New here? 'Tutorial' walks you through adding translations, step by step. 'Help text' shows a short explanation under every box. Without it, hover over or tap any ? to see the help for that box.</p>
+    </aside>
+  </div>
 
-  <h3>1. Your work</h3>
+  <h3>1. Your work <span class="tut-help" tabindex="0"><span>Paste your whole chapter in here, or type it. Bold, italics, links, headings, quotes, lists and pictures are kept. Fonts and colours are taken out, because AO3 takes them out anyway.</span></span></h3>
   <p>Paste it from Google Docs, Word, AO3 or the like, or paste in a chapter's HTML. Only the formatting AO3 allows is kept. To change or take off a translation, click in it and press <b>Translation</b> again. Pictures need a link to where they're hosted. To change one, click on it.</p>
   <div class="tb-bar" role="toolbar" aria-label="Formatting">
     <button type="button" data-cmd="bold" title="Bold"><b>B</b></button>
@@ -83,6 +93,7 @@
     <button type="button" data-cmd="img" title="Picture: put a picture in, from a link">Picture</button>
     <button type="button" data-cmd="pic" title="Picture swap: a still that turns into a GIF on hover or tap"><b>Picture swap</b></button>
     <button type="button" data-cmd="removeFormat" title="Clear the formatting">Clear</button>
+    <span class="tut-help" tabindex="0"><span>Select some words and press a button. Translation and Easter egg ask what the words mean. Picture and Picture swap ask for a link. Normal turns a heading, quote or list back into ordinary text. Clear takes the formatting and translations off the selected words.</span></span>
     <span id="tb-msg" aria-live="polite"></span>
   </div>
   <details>
@@ -101,37 +112,54 @@
   <div id="tb-panel" hidden>
     <label for="tb-tl">The translation of &ldquo;<span id="tb-words"></span>&rdquo;:</label>
     <input type="text" id="tb-tl" autocomplete="off">
-    <label><input type="checkbox" id="tb-egg"> Easter egg (no dotted line)</label>
+    <label><input type="checkbox" id="tb-egg"> Easter egg (no dotted line) <span class="tut-help" tabindex="0"><span>A translation has a dotted line under it so readers know to hover or tap. An easter egg has none, so it looks like ordinary text until someone finds it.</span></span></label>
     <p><button type="button" id="tb-add">Done</button> <button type="button" id="tb-off" hidden>Take it off</button> <button type="button" id="tb-cancel">Cancel</button></p>
   </div>
   <div id="tb-pic" hidden>
     <p id="tb-pic-what"></p>
-    <label for="tb-still" id="tb-still-label">Link to the picture:</label>
+    <label for="tb-still" id="tb-still-label">Link to the picture:</label> <span class="tut-help" tabindex="0"><span>AO3 doesn't host pictures, so put them somewhere like Squidge first, and paste the picture's own link here, ending in .png, .jpg or .gif.</span></span>
     <input type="text" id="tb-still" placeholder="https://" autocomplete="off">
     <div id="tb-gif-row">
       <label for="tb-gif">Link to the GIF:</label>
       <input type="text" id="tb-gif" placeholder="https://" autocomplete="off">
     </div>
-    <label for="tb-alt">Describe it, for readers who can't see it:</label>
+    <label for="tb-alt">Describe it, for readers who can't see it: <span class="tut-help" tabindex="0"><span>Screen readers read this out, and it shows if the picture doesn't load. A few words is plenty.</span></span></label>
     <input type="text" id="tb-alt" autocomplete="off">
     <p><button type="button" id="tb-pic-add">Done</button> <button type="button" id="tb-pic-off" hidden>Take it out</button> <button type="button" id="tb-pic-cancel">Cancel</button> <span id="tb-pic-msg" aria-live="polite"></span></p>
   </div>
   <div id="tb-box" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Your work"><p><br></p></div>
 
-  <h3>2. Numbers</h3>
+  <h3>2. Numbers <span class="tut-help" tabindex="0"><span>Every translation has a number (#t1, #t2...) so tapping one on a phone opens the right one. Keep counting across the whole work, not just this chapter.</span></span></h3>
   <p><label for="tb-start">How many translations are in your work before this set?</label> <input type="number" id="tb-start" min="0" value="0"></p>
   <p>Leave it at 0 for a new work. If earlier chapters already have <code>#t1</code> to <code>#t12</code>, put 12 and these start at <code>#t13</code>. <span id="tb-count"></span></p>
 
-  <h3>3. Your HTML</h3>
+  <h3>3. Your HTML <span class="tut-help" tabindex="0"><span>This goes in the HTML tab of your chapter on AO3, not Rich Text. It changes as you go.</span></span></h3>
   <p>Paste this into your chapter's HTML. You can paste it back in here later to carry on, and anything you change here shows in the box above.</p>
   <textarea id="tb-html" spellcheck="false" aria-label="Your HTML"></textarea>
   <p><button type="button" id="tb-copy">Copy</button> <span id="tb-copied" aria-live="polite"></span> <button type="button" id="tb-clear">Start again</button></p>
   <p class="tb-hint"><b>Copy</b> copies all the HTML. <b>Start again</b> empties the box and sets the number back to 0. Your work is kept in this browser until you do.</p>
 
-  <h3>4. Try it</h3>
+  <h3>4. Try it <span class="tut-help" tabindex="0"><span>This is how readers will see it, with the translations CSS on. Hover over or tap a dotted word to check it.</span></span></h3>
   <p>Hover over or tap the translations to check them.</p>
   <div id="workskin"><div id="tb-preview"></div></div>
 </main>
-<script src="translator.js?v=2"></script>
+<script src="tutorial.js?v=6"></script>
+<script>
+Tutorial([
+  { title: "Paste your work", target: "#tb-box",
+    text: "<p>Paste your chapter into the box under <b>'Your work'</b>, from Google Docs, Word or AO3. You can paste a chapter's HTML too.</p>" },
+  { title: "Add a translation", target: ".tb-bar",
+    text: "<p>Select the words that need translating, press <b>'Translation'</b>, type what they mean and press Enter. To change one, click in it and press <b>'Translation'</b> again.</p>" },
+  { title: "Easter eggs and pictures", target: ".tb-bar",
+    text: "<p><b>'Easter egg'</b> works the same way, but with no dotted line. <b>'Picture swap'</b> puts in a still that turns into a GIF when readers hover or tap.</p>" },
+  { title: "Numbers", target: "#tb-start",
+    text: "<p>First chapter with translations? Leave this at 0. If earlier chapters already have some, put how many there are, so the numbers carry on.</p>" },
+  { title: "Copy your HTML", target: "#tb-html",
+    text: "<p>Press <b>'Copy'</b> and paste it into the HTML tab of your chapter on AO3.</p><p>The CSS goes in a work skin: it's in <a href=\"https://archiveofourown.org/works/97523076#s34-4\">the translations work</a>. Then pick that skin when you post.</p>" },
+  { title: "Check it", target: "#workskin",
+    text: "<p>Hover over or tap your translations under <b>'Try it'</b> to check them. That's it!</p>" }
+]);
+</script>
+<script src="translator.js?v=3"></script>
 </body>
 </html>
