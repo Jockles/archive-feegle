@@ -596,7 +596,7 @@
 
 <h5>The Top Bar</h5>
 
-<p>The top bar is an <code>header</code> line, with the + on the left, the logo in the middle and the heart on the right. The logo is a picture, and the word typed inside it is for readers with the workskin off. The little red dot on the heart means there's something new, so leave out the <code>badge</code> span if there isn't:</p>
+<p>The top bar is a <code>header</code> line, with the + on the left, the logo in the middle and the heart on the right. The logo is a picture, and the word typed inside it is for readers with the workskin off. The little red dot on the heart means there's something new, so leave out the <code>badge</code> span if there isn't:</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
@@ -972,7 +972,7 @@
 
 <h4>The Photo</h4>
 
-<p>Host the photo somewhere else and put it in an <code>photo</code> box that also has <code>real</code>, with your link in <code>src</code> and a description in <code>alt</code>:</p>
+<p>Host the photo somewhere else and put it in a <code>photo</code> box that also has <code>real</code>, with your link in <code>src</code> and a description in <code>alt</code>:</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
@@ -1406,7 +1406,7 @@
 
 <h5>A Person in the List</h5>
 
-<p>Each person is one <code>ig-person</code> line: the button, their picture, their username in an <code>who</code> span (with a verified tick straight after it if they have one) and their name in grey underneath:</p>
+<p>Each person is one <code>ig-person</code> line: the button, their picture, their username in a <code>who</code> span (with a verified tick straight after it if they have one) and their name in grey underneath:</p>
 
 <pre><code>&lt;p class="ig-person"&gt;
   &lt;span class="ig-following"&gt;Following&lt;/span&gt;
@@ -1475,7 +1475,7 @@
 <details>
 <summary>Options: a verified tick</summary>
 
-<p>A verified account gets the blue tick straight after the name, before the Follow link if there is one. Put an <code>tick</code> span after the <code>who</code>, like scott.h's post in the example at the top of the chapter:</p>
+<p>A verified account gets the blue tick straight after the name, before the Follow link if there is one. Put a <code>tick</code> span after the <code>who</code>, like scott.h's post in the example at the top of the chapter:</p>
 
 <pre><code>&lt;span class="who"&gt;scott.h&lt;/span&gt;
 &lt;span class="hide"&gt; &lt;/span&gt;
@@ -1737,7 +1737,7 @@
 
 <h4>Uploading a Profile Pic</h4>
 
-<p>Profiles are optional, so an account that only turns up once doesn't need one. Put the picture tag in the <code>avatar</code> and type the account name in an <code>who</code> span after it. The faces in the "Liked by" line work the same way, with a picture tag in each <code>face</code>, and the names on the caption and comments are typed in <code>&lt;b&gt;</code>:</p>
+<p>Profiles are optional, so an account that only turns up once doesn't need one. Put the picture tag in the <code>avatar</code> and type the account name in a <code>who</code> span after it. The faces in the "Liked by" line work the same way, with a picture tag in each <code>face</code>, and the names on the caption and comments are typed in <code>&lt;b&gt;</code>:</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
@@ -1777,7 +1777,7 @@
 &lt;p class="time"&gt;1 hour ago&lt;/p&gt;</code></pre>
 </details>
 
-<p>The new part is the picture tag in a <code>pfp</code> span, with the name typed in an <code>who</code> span after it. On the account line:</p>
+<p>The new part is the picture tag in a <code>pfp</code> span, with the name typed in a <code>who</code> span after it. On the account line:</p>
 
 <pre><code>&lt;p class="top"&gt;
   &lt;span class="avatar"&gt;
@@ -1795,7 +1795,7 @@
 <ul>
   <li>The names are typed, so they show whether the workskin is on or off, with no hidden copy needed.</li>
   <li>A wide picture needs <code>class=&quot;landscape&quot;</code> on the picture tag, like the second and third faces, or it won't fill its circle.</li>
-  <li>Instagram DMs don't show profile pictures, so in a group DM a stranger only needs their name typed in a <code>who</code> line, and a character with a profile can take theirs from it (see Group Chats, below).</li>
+  <li>In a group DM, a stranger's picture goes in the <code>avatar</code> at the start of their <code>row</code> the same way, with their name typed in the <code>who</code> line (see Group Chats, below).</li>
 </ul>
 
 <h3>Instagram DMs</h3>
