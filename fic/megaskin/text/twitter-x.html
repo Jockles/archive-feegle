@@ -6,7 +6,7 @@
 
 <h3>Twitter/X Tweets and the Timeline</h3>
 
-<p>Tweets sit in a timeline, the same way every iMessage sits in its chat window: a box that holds the tweets one under the other and scrolls once there's more than a phone screen's worth. Before we begin, here's the two kinds you can build: a timeline, the way tweets look on the X app's home screen, and a tweet with its replies, the way it looks once you've tapped on it. The full HTML is underneath each, which you can copy and modify yourself. The rest of this section takes the HTML apart so that you can modify all the individual parts to say exactly what you want.</p>
+<p>Tweets sit in a timeline, the same way every iMessage sits in its chat window: a box that holds the tweets one under the other and scrolls once there's more than a phone screen's worth. Before we begin, here are the two kinds you can build: a timeline, the way tweets look on the X app's home screen, and a tweet with its replies, the way it looks once you've tapped on it. The full HTML is underneath each, which you can copy and modify yourself. The rest of this section takes the HTML apart so that you can modify all the individual parts to say exactly what you want.</p>
 
 <h4>A Timeline</h4>
 
@@ -1066,7 +1066,7 @@
 
 <h3>The Container</h3>
 
-<p>Every tweet in this chapter sits in a timeline, a <code>tw-feed</code> box with a theme, with a <code>app-screen</code> box inside it that holds everything that scrolls. Add <code>app</code> to the <code>tw-feed</code> for the timeline look, where each tweet's name, handle and time sit on one line. Inside go the top bar, the tabs and the tweets, in that order. The top bar and the tabs are optional, so leave them out if you only want the tweets:</p>
+<p>Every tweet in this chapter sits in a timeline, a <code>tw-feed</code> box with a theme, with an <code>app-screen</code> box inside it that holds everything that scrolls. Add <code>app</code> to the <code>tw-feed</code> for the timeline look, where each tweet's name, handle and time sit on one line. Inside go the top bar, the tabs and the tweets, in that order. The top bar and the tabs are optional, so leave them out if you only want the tweets:</p>
 
 <pre><code>&lt;div class="tw-feed app"&gt;
   &lt;div class="app-screen"&gt;
@@ -1585,7 +1585,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The padlock works with a name from a profile too - it still goes between the handle and the time. A long name gets cut off the same way as on any other account (see Long names, under <a href="twitter-x.html#heading">Name and Handle</a>).</p>
+<p>The padlock works with a name from a profile too - it still goes between the handle and the time. A long name gets cut off the same way as on any other account (see Names that are too long, under <a href="twitter-x.html#heading">Name and Handle</a>).</p>
 
 <h3>Polls</h3>
 
@@ -1866,7 +1866,7 @@
 <details>
 <summary>Options: a simpler tappable poll</summary>
 
-<p>If the reader doesn't need to choose, there's a shorter version, where you decide which option your pov character votes for. Put the open poll in a <code>&lt;summary&gt;</code>, with each option as a <code>opt</code> span, then the results after it, all inside <code>&lt;details class=&quot;vote&quot;&gt;</code>. You decide which option your pov character votes for, and the tick goes there in a <code>voted</code> span, inside the <code>tw-bar</code> just after the words:</p>
+<p>If the reader doesn't need to choose, there's a shorter version, where you decide which option your pov character votes for. Put the open poll in a <code>&lt;summary&gt;</code>, with each option as an <code>opt</code> span, then the results after it, all inside <code>&lt;details class=&quot;vote&quot;&gt;</code>. You decide which option your pov character votes for, and the tick goes there in a <code>voted</code> span, inside the <code>tw-bar</code> just after the words:</p>
 
 <div class="tw-feed app">
   <div class="app-screen">
@@ -2121,7 +2121,7 @@
   <li><code>time</code> is the time, with a dot in front.</li>
 </ul>
 
-<p>A tweet on its own, or the first tweet in a reply chain, is shown the way an opened tweet looks on Twitter/X, with the handle and time on a second line under the name. In a timeline (see <a href="#heading">Tweets in the Timeline</a>) and in replies, the name, handle and time all share one line. If they don't fit, the handle gets cut off first, and can disappear completely, then a really long name gets cut off too, tick and all - see Long names, below. The time always stays.</p>
+<p>A tweet on its own, or the first tweet in a reply chain, is shown the way an opened tweet looks on Twitter/X, with the handle and time on a second line under the name. In a timeline (see <a href="#heading">Tweets in the Timeline</a>) and in replies, the name, handle and time all share one line. If they don't fit, the handle gets cut off first, and can disappear completely, then a really long name gets cut off too, tick and all - see Names that are too long, below. The time always stays.</p>
 
 </details>
 
@@ -2217,7 +2217,7 @@
 
 <h4>Profile Picture</h4>
 
-<p>Every tweet has the account's round profile picture at the start of the name line. It can show initials, an uploaded picture or a picture from a profile. For initials, put a <code>avatar</code> span first in the <code>top</code> line, with the initials inside it, and add <code>colour1</code> to <code>colour10</code> for a colour. When there's a picture, the handle moves under the name, like it does in the app:</p>
+<p>Every tweet has the account's round profile picture at the start of the name line. It can show initials, an uploaded picture or a picture from a profile. For initials, put an <code>avatar</code> span first in the <code>top</code> line, with the initials inside it, and add <code>colour1</code> to <code>colour10</code> for a colour. When there's a picture, the handle moves under the name, like it does in the app:</p>
 
 <div class="tw-feed app">
   <div class="app-screen">
@@ -2395,7 +2395,7 @@
 
 <h3>Twitter/X DMs</h3>
 
-<p>Here's the two kinds of DM you can build: a message between two people, or a group chat. As before, the full HTML is underneath each, and the rest of this section takes it apart.</p>
+<p>Here are the two kinds of DM you can build: a message between two people, or a group chat. As before, the full HTML is underneath each, and the rest of this section takes it apart.</p>
 
 <h4>A One-to-One DM</h4>
 
