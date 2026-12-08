@@ -29,6 +29,7 @@
   <li>Every translation needs its own number in the <code>href</code>: <code>#t1</code>, <code>#t2</code>, <code>#t3</code> and so on.</li>
   <li>The two <code>hide</code> spans add " (" and ")" for readers with Creator's Style off, so they see "Diolch yn fawr (Thank you very much)".</li>
   <li>Keep the whole thing on one line of code, because a line break inside it can leave a gap in the middle of your sentence.</li>
+  <li>A translation too long to fit on the rest of the line jumps onto a line of its own while it's showing, until the reader taps away. Keep translated bits short if you'd rather it stayed in place.</li>
 </ul>
 
 <h4>An Easter Egg</h4>
@@ -44,6 +45,28 @@
 <p>If you use the megaskin's fake links too (see <a href="core.html#heading">Links That Go Nowhere</a>), the same words can be both: put the <code>fake-link</code> span inside the <code>orig</code> span. The fake link's colour comes from the megaskin's app modules, so in a fic with only this chapter's CSS, it just looks like the text around it.</p>
 
 <pre><code>&lt;a class="tl" href="#t3"&gt;&lt;span class="orig"&gt;&lt;span class="fake-link"&gt;bore-da.example&lt;/span&gt;&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;good-morning.example&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;</code></pre>
+
+<h4>Other Alphabets</h4>
+
+<p>Any letters work, in either half: Cyrillic, Greek, Arabic, Chinese, Tifinagh, emoji, anything that's a standard Unicode character. The skin only swaps the two spans, so it doesn't care what's in them. Type or paste the words in as they are. Here's Russian, then Tamazight written in Tifinagh:</p>
+
+<p>"<a class="tl" href="#t4"><span class="orig">Привет</span><span class="tltn"><span class="hide"> (</span>Hello<span class="hide">)</span></span></a>," Ilya said.</p>
+
+<p>The sign on the door said <a class="tl" href="#t5"><span class="orig">ⴰⵣⵓⵍ</span><span class="tltn"><span class="hide"> (</span>Hello<span class="hide">)</span></span></a>.</p>
+
+<pre><code>&lt;p&gt;"&lt;a class="tl" href="#t4"&gt;&lt;span class="orig"&gt;Привет&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;Hello&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;," Ilya said.&lt;/p&gt;
+
+&lt;p&gt;The sign on the door said &lt;a class="tl" href="#t5"&gt;&lt;span class="orig"&gt;ⴰⵣⵓⵍ&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;Hello&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;</code></pre>
+
+<p>Right-to-left writing, like Hebrew and Arabic, works too, inside ordinary left-to-right text. The word reads right to left inside the dotted line, and the punctuation around it stays where you typed it:</p>
+
+<p>"<a class="tl" href="#t6"><span class="orig">שלום</span><span class="tltn"><span class="hide"> (</span>Hello<span class="hide">)</span></span></a>," Rose said, and waved.</p>
+
+<pre><code>&lt;p&gt;"&lt;a class="tl" href="#t6"&gt;&lt;span class="orig"&gt;שלום&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;Hello&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;," Rose said, and waved.&lt;/p&gt;</code></pre>
+
+<p>If your story itself is written right to left, you'll have to decide how you want the original and the translation to appear around it. Straight and curly quotes and apostrophes are fine in either half.</p>
+
+<p>The one thing that depends on the reader is the font: their phone or computer needs a font with those letters in it, or they'll see empty boxes instead. Almost every device has fonts for the common alphabets. For rarer ones, like Tifinagh, it depends on the device, though most recent phones and computers have them.</p>
 
 <h4>Keeping the Numbers Unique</h4>
 
