@@ -91,7 +91,7 @@
       </fieldset>
 
       <fieldset id="profiles-box">
-        <legend>Your profiles <span class="tut-help" tabindex="0"><span>Paste the CSS for your characters here: the profiles from the Profile Builder, or the CSS file the Fic Builder saves. If you paste a whole skin, only its profiles are kept. Leave it empty for a skin with no profiles.</span></span></legend>
+        <legend>Your profiles <span class="tut-help" tabindex="0"><span>Paste the CSS for your characters here: the profiles from the Profile Maker, or the CSS file the Fic Builder saves. If you paste a whole skin, only its profiles are kept. Leave it empty for a skin with no profiles.</span></span></legend>
         <textarea id="profiles" aria-label="Your profiles" placeholder="/* PROFILE: Stan */&#10;#workskin .pfp.pfp-stan { ... }"></textarea>
         <p><label>Or open a CSS file: <input type="file" id="open-css" accept=".css,text/css,text/plain"></label></p>
         <p class="hint" id="found" role="status"></p>
@@ -128,7 +128,7 @@ Tutorial([
   { title: "Make a skin", target: "#apps-box",
     text: "<p>This makes a work skin with only the apps you use. Tick each app that's in your fic. The core is always in.</p>" },
   { title: "Add your profiles", target: "#profiles-box",
-    text: "<p>Paste your characters' profiles into <b>'Your profiles'</b>, or open the CSS file the Fic Builder saved. No profiles yet? Make them in the <a href=\"profile-maker.html\">Profile Builder</a>, or leave this empty.</p>" },
+    text: "<p>Paste your characters' profiles into <b>'Your profiles'</b>, or open the CSS file the Fic Builder saved. No profiles yet? Make them in the <a href=\"profile-maker.html\">Profile Maker</a>, or leave this empty.</p>" },
   { title: "Copy your skin", target: "#copy",
     text: "<p>Press <b>'Copy the skin'</b> or <b>'Download the skin'</b>.</p><p>On AO3, go to Dashboard &gt; Skins &gt; Create Work Skin, paste it into the CSS box and submit. Then pick it under Associations when you post. That's it!</p>" }
 ]);
@@ -145,7 +145,7 @@ Tutorial([
   var START = "/* ---------- EXAMPLE PROFILES (start) ---------- */";
   var END = "/* ---------- EXAMPLE PROFILES (end) ---------- */";
   var YOURS = "/* ---------- YOUR PROFILES ---------- */\n";
-  var EMPTY = "/* Paste your own profiles here, from the Profile Builder or the Fic Builder. */\n";
+  var EMPTY = "/* Paste your own profiles here, from the Profile Maker or the Fic Builder. */\n";
 
   function block(name) {
     var a = "/* >>>>>>>>>> " + name + " (start) >>>>>>>>>> */";
