@@ -466,12 +466,14 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Tumblr dashboard",
-    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "Rose", profile: "rose"}, {name: "benchwarmer88", colour: "3", showInitials: false}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
+    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "Rose", profile: "rose"}, {name: "benchwarmer88", colour: "3", showInitials: false}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}, {name: "hollanov-edits", colour: "6", initials: "HE", showInitials: true}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
     chat: {type: "tbfeed", top: "plain", tbTabs: true, tbTab: "0", tbNav: true, tbNavOn: "0"},
     msgs: [
       ["Luca", "Commissions are closed right now, sorry!\nBut a cat in armour is a very good idea and I might steal it.", {time: "37m ago", acc: "art", likes: "89", replies: "4", asks: [{who: "benchwarmer88", verb: "asked", text: "Do you take commissions? I would like a drawing of my cat as a knight"}], tbTags: "#answered #knight cat agenda", reblogs: "12"}],
       ["Luca", "the fridge saga continues\n[photos]\nupdate: he has not learned to close the fridge. <<@oghollanovtruther>> he still does not have a job", {time: "1h ago", photos: [{url: "https://images.squidge.org/images/2026/12/05/Cat1.jpg", alt: "Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind"}, {url: "https://images.squidge.org/images/2026/12/05/Cat3.jpg", alt: "Black and white cat holding out a paw daintily, on a beige and green cat tree", land: true}, {url: "https://images.squidge.org/images/2026/12/05/Cat4.jpg", alt: "Black and white cat sitting in an opened red suitcase, on a red patterned rug"}], likes: "612", replies: "9", rows: "1 2", tbTags: "#cats #the fridge saga", reblogs: "146"}],
       ["Rose", "", {time: "1h ago", reblog: true, rbFrom: "alliknowishockey", rbQuiet: true, likes: "1,307", tbLike: true, replies: "3", quote: "I go where I want.", source: "Scott Hunter, to a very brave reporter", tbTags: "#iconic #no further questions", reblogs: "418"}],
+      ["hollanov-edits", "made an edit instead of sleeping. no regrets", {time: "2h ago", likes: "3,457", replies: "14", reblogs: "1,092", vidMode: "real", dcVideoSrc: "https://player.vimeo.com/video/1169167060?badge=0&autopause=0&player_id=0&app_id=58479", dcVideoTitle: "Ilya Rozanov | Come Home",
+        vDesc: "Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to \"Would You Come Home\" by Tyler Blackburn", tbTags: "#ilya rozanov #my edits #hollanov"}],
       ["rinkrat", "", {time: "2h ago", likes: "2,079", replies: "22", chat: "Shane: why are you awake\nIlya: thinking\nShane: that's never good", tbTags: "#hollanov #this is how I imagine every night", reblogs: "803"}]
     ]
   },
@@ -553,7 +555,7 @@ window.FB_EXAMPLES = [
     cast: [{ name: "Yuna", profile: "yuna" },
       { name: "Ilya Rozanov", pic: "https://images.squidge.org/images/2026/12/05/Ilyapfp3.png" },
       { name: "Shane Hollander", colour: "5" }],
-    chat: { type: "mail", look: "gm", headBtns: "", title: "", btns: "Reply\nReply all\nForward", subject: "Sunday dinner", gmLabel: "Inbox", gmTop: true, gmReact: true, gmRound: true, noReplyAll: true, mails: [
+    chat: { type: "mail", look: "gm", headBtns: "", title: "", btns: "Reply\nReply all\nForward", subject: "Sunday dinner", gmLabel: "Inbox", gmTop: true, gmReact: true, gmRound: true, mails: [
       { from: "Yuna", name: "Yuna Hollander", date: "Jan 25, 5:38 AM", to: "to me, Ilya",
         body: "Hi both,\n\nDinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have *half* of the last one.\n\nLove, Mom" },
       { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 25, 9:12 AM", to: "to Yuna, me", body: "Yuna, the cake was a gift.\n\nI will bring a smaller one." },
@@ -596,7 +598,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Discord channel: a server channel",
-    cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "jackiepike", colour: "8", pic: "https://images.squidge.org/images/2026/12/05/Goal.png", alt: "Profile picture of jackiepike, a hockey goal" },
+    cast: [{ name: "haydenpike", profile: "hayden" }, { name: "jackiepike", colour: "8", pic: "https://images.squidge.org/images/2026/12/05/Goal.png", alt: "Profile picture of jackiepike, a hockey goal" },
       { name: "RideBot", colour: "7", showInitials: false }, { name: "Ilya", profile: "ilya" }, { name: "Luca", profile: "luca" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
     chat: { type: "dc", title: "thanksgiving-rides", sub: "who's driving who to the cottage", dcEmojis: "pleading " + PLEADING, typers: ["Luca", "haydenpike"] },
     msgs: [
@@ -640,7 +642,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Discord DM: a one-to-one DM",
-    cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }],
+    cast: [{ name: "haydenpike", profile: "hayden" }, { name: "Ilya", profile: "ilya" }],
     chat: { type: "dcdm", chan: "dm", dcStatus: "idle", dcEmojis: "rainbowcheer https://images.squidge.org/images/2026/12/05/RainbowCheer.gif Rainbow Cheer", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, bar: "typed", barText: "you're a legend", cursor: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya",
       dcStart: true, startServers: "2 Mutual Servers",
       startFaceList: [{ pic: PUCKPRIDE, alt: "Server icon: rainbow crossed hockey sticks" }, { pic: PUCK, alt: "Server icon: a hockey puck" }],
@@ -664,7 +666,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Discord DM: a group DM",
-    cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }],
+    cast: [{ name: "haydenpike", profile: "hayden" }, { name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }],
     chat: { type: "dcdm", chan: "group", title: "Ilya's Car of Doom", groupPics: ["Rose", "haydenpike"], online: "1 Online", dcBack: true, dcBadge: "4",
       dcHeadBtns: true, headSet: "phone search", dcCall: "in", dcFootBtns: true, dcStart: true, pov: "Ilya", callBar: true,
       profDot: "online", profText: "🚗 driving everyone to thanksgiving", callWith: "haydenpike" },
@@ -693,7 +695,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Facebook: a feed",
-    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }, { name: "Hayden Pike", colour: "4" }],
+    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }, { name: "Hayden Pike", profile: "hayden" }],
     chat: { type: "fbfeed", pov: "Ilya Rozanov" },
     msgs: [["Rose Landry", "we wrapped!!!", { time: "20m", aud: "\ud83c\udf10", fbBg: "purple-pink", fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "24", fbC: "3", noShare: true }],
       ["Yuna Hollander", "Best seats in the house for Shane's game tonight \u2764\ufe0f", { time: "1h", aud: "\ud83c\udf10",
@@ -718,7 +720,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Classic Facebook: a feed",
-    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }, { name: "Hayden Pike", colour: "4" }],
+    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }, { name: "Hayden Pike", profile: "hayden" }],
     chat: { type: "fbfeed", pov: "Ilya Rozanov", fbLook: "fbc13" },
     msgs: [["Rose Landry", "we wrapped!!!", { time: "20m", aud: "\ud83c\udf10", fbBg: "purple-pink", fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "24", fbC: "3", noShare: true }],
       ["Yuna Hollander", "Best seats in the house for Shane's game tonight \u2764\ufe0f", { time: "1h", aud: "\ud83c\udf10",
