@@ -3370,21 +3370,23 @@
     opts = opts || {};
     var v = "val" in opts ? opts.val : get(path), id = "f-" + path.replace(/\./g, "-");
     var type = opts.type || "text";
+    // a box with no label of its own still says what it is, for screen readers
+    var al = !label && opts.aria ? ' aria-label="' + esc(opts.aria) + '"' : "";
     var lab = label ? '<label for="' + id + '">' + label + "</label>" : "";
     if (lab && opts.labHelp) lab = '<div class="tut-lab">' + lab + opts.labHelp + "</div>";
     // inv: the tick shows the thing, and the setting behind it says "no ..." (ticked means it's there)
-    if (type === "check") return '<label class="ck"><input type="checkbox" id="' + id + '" data-bind="' + path + '"' + ((opts.inv ? !v : v) ? " checked" : "") + (opts.inv ? " data-inv" : "") + (opts.re ? " data-re" : "") + "> " + label + "</label>";
+    if (type === "check") return '<label class="ck"><input type="checkbox" id="' + id + '" data-bind="' + path + '"' + al + '' + ((opts.inv ? !v : v) ? " checked" : "") + (opts.inv ? " data-inv" : "") + (opts.re ? " data-re" : "") + "> " + label + "</label>";
     if (type === "select") {
       var one = function (o) { return '<option value="' + esc(o[0]) + '"' + (String(v) === String(o[0]) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; };
-      return lab + '<select id="' + id + '" data-bind="' + path + '"' + (opts.re ? " data-re" : "") + ">" + opts.options.map(function (o) {
+      return lab + '<select id="' + id + '" data-bind="' + path + '"' + al + '' + (opts.re ? " data-re" : "") + ">" + opts.options.map(function (o) {
         if (o.group) return '<optgroup label="' + esc(o.group) + '">' + o.options.map(one).join("") + "</optgroup>";
         return one(o);
       }).join("") + "</select>";
     }
     // a picture link box keeps its ? on the same line, right beside it
     var pic = function (x) { return opts.picHelp ? '<span class="fb-pic">' + x + opts.picHelp + "</span>" : x; };
-    if (type === "area") return lab + pic('<textarea id="' + id + '" data-bind="' + path + '" rows="' + (opts.rows || 4) + '"' + (opts.re ? " data-re" : "") + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + ">" + esc(v) + "</textarea>");
-    return lab + pic('<input type="' + type + '" id="' + id + '" data-bind="' + path + '" value="' + esc(v) + '"' + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + (opts.re ? " data-re" : "") + (opts.cls ? ' class="' + opts.cls + '"' : "") + ">");
+    if (type === "area") return lab + pic('<textarea id="' + id + '" data-bind="' + path + '"' + al + ' rows="' + (opts.rows || 4) + '"' + (opts.re ? " data-re" : "") + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + ">" + esc(v) + "</textarea>");
+    return lab + pic('<input type="' + type + '" id="' + id + '" data-bind="' + path + '"' + al + ' value="' + esc(v) + '"' + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + (opts.re ? " data-re" : "") + (opts.cls ? ' class="' + opts.cls + '"' : "") + ">");
   }
   function btn(act, text, title, extra) {
     return '<button type="button" data-act="' + act + '"' + (extra || "") + (title ? ' title="' + esc(title) + '" aria-label="' + esc(title) + '"' : "") + ">" + text + "</button>";
@@ -3477,8 +3479,8 @@
     var P = "blocks." + bi + ".msgs." + mi, wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm", dc = isDc(b), h = [];
     var side = noteRow(m) ? " sys" : m.from === b.pov ? " out" : "";
     h.push('<li class="fb-msg' + side + '">');
-    h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, help: noteRow(m) ? m.from : "", options: speakerOptions(b) }));
-    if (m.from === "typing" || m.from === "dcjoin") { typer(b, m); h.push(field(P + ".by", "", { type: "select", re: true, options: S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov && !dc ? " (phone owner)" : "")]; }) })); }
+    h.push('<div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, help: noteRow(m) ? m.from : "", options: speakerOptions(b) }));
+    if (m.from === "typing" || m.from === "dcjoin") { typer(b, m); h.push(field(P + ".by", "", { aria: "Who", type: "select", re: true, options: S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov && !dc ? " (phone owner)" : "")]; }) })); }
     if (m.from !== "typing") h.push(field(P + ".text", "", { ph: m.from === "sys" ? (dc ? "October 2, 2022" : "Today 11:48 PM") : m.from === "dcnew" ? "(a date, if you like)" : m.from === "dcrenamed" ? "PoseyRosey changed the group name: **Car of Doom**. <<Edit group>>" : m.from === "dccall" ? (m.missed ? "Missed call from irozanov" : "Call Ended") : m.from === "dcjoin" ? "Welcome, " + (char(m.by) ? dcPlain(char(m.by)) : "") + ". We hope you brought pizza." : m.photos.length || m.link ? "(no text, open extras for more)" : "Message", cls: "fb-text" }));
     if ((wa || dc || b.type === "gr") && !noteRow(m) || m.from === "dcjoin" || m.from === "dcrenamed") h.push(field(P + ".time", "", { ph: dc ? (mi && b.msgs[mi - 1].from === m.from ? "(goes under it)" : "Today at 9:15 AM") : "09:15", cls: "fb-time" + (dc ? " fb-dctime" : "") }));
     h.push('<span class="fb-tools">' + (noteRow(m) ? "" : btn("msg-more:" + bi + ":" + mi, m.open ? "Less" : "Extras", "Extras for this message")) +
@@ -3489,7 +3491,7 @@
       if (!m.callFaces) m.callFaces = [];
       h.push('<div class="fb-extras"><div class="fb-row">' + field(P + ".callLen", "", { ph: m.ongoing ? "00:00:06 – Tap to join" : "an hour – 05/10/2026 14:40" }) + (m.ongoing ? "" : field(P + ".missed", "Missed", { type: "check", re: true })) + field(P + ".ongoing", "Going on now", { type: "check", re: true }) + "</div>" +
         '<p class="hint">Who was in the call:</p>' + m.callFaces.map(function (id, k) {
-          return '<div class="fb-row">' + field(P + ".callFaces." + k, "", { type: "select", options: castOptions() }) + btn("callface-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>";
+          return '<div class="fb-row">' + field(P + ".callFaces." + k, "", { aria: "Someone in the call", type: "select", options: castOptions() }) + btn("callface-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>";
         }).join("") + btn("callface-add:" + bi + ":" + mi, "+ Someone in the call") + "</div>");
     }
     if (m.open && dc && !noteRow(m)) h.push(dcExtras(b, bi, m, mi, P));
@@ -3662,8 +3664,8 @@
     if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>");
     else if (m.vidMode === "still" && !shownPhotos(m).length) h.push('<p class="hint">Add the still as a picture above.</p>');
     h.push('<div class="fb-row">' + field(P + ".voice", "Voice message length", { ph: "0:15", cls: "fb-time" }) +
-      (t(m.voice) ? field(P + ".voiceLen", "", { type: "select", options: [["short", "Short"], ["", "Medium"], ["long", "Long"]] }) +
-        field(P + ".voiceHeard", "", { type: "select", options: [["", "Not listened to"], ["half", "Half listened to"], ["played", "Listened to"]] }) : "") + "</div>");
+      (t(m.voice) ? field(P + ".voiceLen", "Sound bars", { type: "select", options: [["short", "Short"], ["", "Medium"], ["long", "Long"]] }) +
+        field(P + ".voiceHeard", "Listened to", { type: "select", options: [["", "Not listened to"], ["half", "Half listened to"], ["played", "Listened to"]] }) : "") + "</div>");
     h.push(field(P + ".edited", "Edited", { type: "check", re: true }));
     if (m.edited) h.push(field(P + ".editedFrom", "What it said before (shown when readers hover or tap)", {}));
     h.push(field(P + ".jumbo", "A big emoji on its own", { type: "check" }));
@@ -3823,7 +3825,7 @@
     if (quietBox && chain) { /* reblogged without commentary: no entry of their own */ }
     else if (m.ownFold) h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, false, lastName, gist(m.from, m.text)) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div></div>");
     else h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, true, lastName) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div>" +
-      (quietBox ? "" : '<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) + "</div>" + (isProfile(c) ? accField(P + ".acc", c, "tb") : "")) +
+      (quietBox ? "" : '<div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, options: castOptions() }) + "</div>" + (isProfile(c) ? accField(P + ".acc", c, "tb") : "")) +
       field(P + ".text", "", { type: "area", rows: 2, ph: chain ? "What they added (leave it empty for a reblog with no comment)" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }) +
       pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi, !chain) + tbVidFields(P, m, bi + ":" + mi) +
       (m.photos.length > 1 && m.vidMode !== "still" ? field(P + ".rows", "Pictures per row", { ph: "1 2 (one, then two side by side)" }) : "") + "</div>");
@@ -3901,7 +3903,7 @@
     var P = "blocks." + bi + ".msgs." + mi, h = [], c = char(m.from), era = igEra(b);
     // the old looks only offer what Instagram had then (anything already filled in stays, so it can be taken out)
     var e12 = era === "igc12", old = !!era;
-    h.push('<li class="fb-msg"><div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) +
+    h.push('<li class="fb-msg"><div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, options: castOptions() }) +
       field(P + ".verified", "Verified", { type: "check" }) + (e12 && !m.story ? "" : field(P + ".story", "Story ring", { type: "check" })) + field(P + ".locked", "Private", { type: "check" }) + rowTools(bi, mi, m, true) + "</div>");
     if (m.open) {
       h.push('<div class="fb-extras">' + accField(P + ".acc", c, "ig"));
@@ -3987,7 +3989,7 @@
       var prev = b.msgs[mi - 1];
       h.push('<div class="fb-row"><label for="f-' + P.replace(/\./g, "-") + '-replyTo">Replying to</label>' + field(P + ".replyTo", "", { type: "select", re: true, options: [["", nameOf(char(prev.from)) + " (the tweet above)"]].concat(users.map(function (u) { return [u, nameOf(char(u))]; })) }) + "</div>");
     }
-    h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) +
+    h.push('<div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, options: castOptions() }) +
       // picked a lot, so they sit on the top row rather than in the extras
       field(P + ".verified", "Verified", { type: "check" }) + field(P + ".locked", "Private", { type: "check", re: true }) +
       field(P + ".time", "", { ph: "2h", cls: "fb-time" }) + rowTools(bi, mi, m, true) + "</div>");
@@ -4050,7 +4052,7 @@
   function twcTweetRow(b, bi, m, mi) {
     var P = "blocks." + bi + ".msgs." + mi, h = [], yr = twcYear(b), c = char(m.from);
     h.push('<li class="fb-msg' + (m.big ? " out" : "") + '">');
-    h.push('<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) + field(P + ".verified", "Verified", { type: "check" }) +
+    h.push('<div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, options: castOptions() }) + field(P + ".verified", "Verified", { type: "check" }) +
       (m.big ? "" : field(P + ".time", "", { ph: yr === "12" ? "33m" : "3h", cls: "fb-time" })) + rowTools(bi, mi, m, true) + "</div>");
     h.push('<div class="fb-row">' + field(P + ".big", "Opened (tapped on)", { type: "check", re: true }) +
       (yr === "16" ? field(P + ".chain", "Joined to the tweet below", { type: "check" }) : "") + "</div>");
@@ -4231,7 +4233,7 @@
     if (grpDm) {
       if (!b.groupPics) b.groupPics = [];
       h.push(grp(b, P, "grpPic", "Group picture", field(P + ".online", "How many are online (under the name)", { ph: "1 Online" }) + '<p class="hint">The group\'s picture (one person, or two overlapping):' + help(P + ".groupPics") + "</p>" + b.groupPics.map(function (id, k) {
-        return '<div class="fb-row">' + field(P + ".groupPics." + k, "", { type: "select", options: castOptions() }) + btn("gpic-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
+        return '<div class="fb-row">' + field(P + ".groupPics." + k, "", { aria: "Group picture", type: "select", options: castOptions() }) + btn("gpic-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
       }).join("") + (b.groupPics.length < 2 ? btn("gpic-add:" + i, "+ A picture") : ""), t(b.online) || b.groupPics.length));
     }
     // the call box over the top right, on any Discord screen
@@ -4252,7 +4254,7 @@
       if (b.dcStart) st.push('<div class="fb-acct">' + field(P + ".startText", "Welcome line", { ph: "Welcome to your new group message! Invite friends whenever you're ready" }) +
         '<p class="hint">Big buttons:' + help(P + ".startOpts") + "</p>" + dcGroupOpts(b).map(function (o, k) {
           var O = P + ".startOpts." + k;
-          return '<div class="fb-row">' + field(O + ".icon", "", { type: "select", options: [["members", "Members icon"], ["link", "Link icon"]] }) + field(O + ".text", "", { ph: "Add Members" }) +
+          return '<div class="fb-row">' + field(O + ".icon", "", { aria: "Button icon", type: "select", options: [["members", "Members icon"], ["link", "Link icon"]] }) + field(O + ".text", "", { ph: "Add Members" }) +
             field(O + ".bottom", "", { ph: "A grey line under it" }) + btn("gopt-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
         }).join("") + btn("gopt-add:" + i, "+ A button") + "</div>");
     }
@@ -4269,7 +4271,7 @@
           }).join("") + btn("dcface-add:" + i, "+ A server icon") +
           '<p class="hint">Buttons:' + help(P + ".startBtnList") + "</p>" + dcBtns(b).map(function (x, k) {
             return '<div class="fb-row">' + field(P + ".startBtnList." + k + ".text", "", { ph: "Add Friend" }) +
-              field(P + ".startBtnList." + k + ".colour", "", { type: "select", options: [["", "Grey"], ["blue", "Blue"], ["red", "Red"]] }) + btn("dcbtn-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
+              field(P + ".startBtnList." + k + ".colour", "", { aria: "Button colour", type: "select", options: [["", "Grey"], ["blue", "Blue"], ["red", "Red"]] }) + btn("dcbtn-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
           }).join("") + btn("dcbtn-add:" + i, "+ A button") + "</div>");
       }
     }
@@ -4294,18 +4296,18 @@
     if (b.type === "dcdm" || b.callBar) h.push(field(P + ".callBar", "In a call (your profile box, then the call bar with the mic, speaker and hang up buttons)", { type: "check", re: true }));
     if (b.callBar) {
       if (b.profBox === undefined) b.profBox = true;
-      h.push('<div class="fb-acct">' + field(P + ".profBox", "Your profile box, above the call", { type: "check", re: true }) + (b.profBox === false ? "" : '<div class="fb-row">' + field(P + ".callBarWho", "", { type: "select", options: [["", "Whose screen it is"]].concat(castOptions()) }) +
-        field(P + ".profDot", "", { type: "select", options: [["", "No dot"], ["online", "Online"], ["idle", "Idle"], ["dnd", "Do not disturb"]] }) + "</div>" +
+      h.push('<div class="fb-acct">' + field(P + ".profBox", "Your profile box, above the call", { type: "check", re: true }) + (b.profBox === false ? "" : '<div class="fb-row">' + field(P + ".callBarWho", "", { aria: "Whose screen it is", type: "select", options: [["", "Whose screen it is"]].concat(castOptions()) }) +
+        field(P + ".profDot", "", { aria: "Status dot", type: "select", options: [["", "No dot"], ["online", "Online"], ["idle", "Idle"], ["dnd", "Do not disturb"]] }) + "</div>" +
         field(P + ".profText", "Your status", { ph: "🚗 driving everyone to thanksgiving" })) +
         '<p class="hint">The call:</p><div class="fb-row">' + field(P + ".callWith", "Who are you calling?", { type: "select", re: true, options: [["", "Who the chat is with (a group: its first picture)"], ["custom", "Someone else, or a new group (type a name, add a picture)"]].concat(castOptions()) }) +
         field(P + ".callName", "The call's name", { ph: dcCallNameDefault(b) }) + "</div>" +
         (b.callWith === "custom" ? '<div class="fb-row">' + field(P + ".callPic", "", { type: "url", ph: "Picture link (upload it somewhere first)" }) + field(P + ".callPicAlt", "", { ph: "Describe the picture" }) +
-          (picUrl(b.callPic || "") ? "" : field(P + ".callColour", "", { type: "select", options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; }) }) + field(P + ".callInitials", "", { ph: "Initials", cls: "fb-time" })) + "</div>" : "") +
+          (picUrl(b.callPic || "") ? "" : field(P + ".callColour", "", { aria: "Circle colour", type: "select", options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; }) }) + field(P + ".callInitials", "", { ph: "Initials", cls: "fb-time" })) + "</div>" : "") +
         field(P + ".callMuted", "Mic muted", { type: "check" }) + "</div>");
     }
     h.push('<p class="hint">Who\'s typing, under the message box:' + help(P + ".typers") + "</p>");
     b.typers.forEach(function (x, k) {
-      h.push('<div class="fb-row">' + field(P + ".typers." + k, "", { type: "select", options: castOptions() }) + btn("typer-del:" + i + ":" + k, "&times;", "Remove") + "</div>");
+      h.push('<div class="fb-row">' + field(P + ".typers." + k, "", { aria: "Who's typing", type: "select", options: castOptions() }) + btn("typer-del:" + i + ":" + k, "&times;", "Remove") + "</div>");
     });
     h.push(btn("typer-add:" + i, "+ Someone typing"));
     h.push("</details>");
