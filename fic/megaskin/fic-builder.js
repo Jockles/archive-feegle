@@ -1306,7 +1306,7 @@
   // pictures in rows: "1 2" is one on its own, then two side by side
   // a video: the still (the first picture) with a play button, or the real video, in a photos box marked video
   function tbPhotos(m, only) {
-    if (m.vidMode === "real" && t(m.dcVideoSrc)) return ['<div class="photos video">', '<p class="tb-row">', '<span class="photo">' + dcVideoTag(m.dcVideoSrc, m.dcVideoTitle) + "</span>", "</p>", "</div>"];
+    if (m.vidMode === "real" && t(m.dcVideoSrc)) return ['<div class="photos video">', '<p class="tb-row">', '<span class="photo">' + waVideoTag(m.dcVideoSrc, m.dcVideoTitle) + "</span>", "</p>", "</div>"].concat(t(m.vDesc) ? ['<p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>"] : []);
     var ps = (only || m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); });
     if (!ps.length) return [];
     if (m.vidMode === "still") ps = ps.slice(0, 1);
@@ -2893,6 +2893,8 @@
     "blocks.N.msgs.N.rows:tb": "How many pictures go in each row, top to bottom. '1 2' is one big picture, then two side by side.",
     "blocks.N.msgs.N.tbChain.N.rows:tb": "How many pictures go in each row, top to bottom. '1 2' is one big picture, then two side by side.",
     "blocks.N.msgs.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below. On Tumblr only the original post can have a video, not a reblog.",
+    "blocks.N.msgs.N.vDesc:tb": "What happens in the video, in words under it, for readers who can't play it. Leave it empty for none.",
+    "blocks.N.msgs.N.tbChain.N.vDesc:tb": "What happens in the video, in words under it, for readers who can't play it. Leave it empty for none.",
     "blocks.N.msgs.N.tbChain.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below. On Tumblr only the original post can have a video, not a reblog.",
     "blocks.N.msgs.N.dcVideoSrc:tb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
     "blocks.N.msgs.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
@@ -3742,7 +3744,8 @@
     if (!x.vidMode) return "";
     var h = '<div class="fb-row">' + field(P + ".vidMode", "Video", { type: "select", re: true, options: [["still", "A still with a play button (the first picture)"], ["real", "A video that really plays (its embed code or link)"]] }) +
       btn("tbv-del:" + act, "&times;", "Remove the video") + "</div>";
-    if (x.vidMode === "real") h += '<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>";
+    if (x.vidMode === "real") h += '<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
+      field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video (optional)" });
     return h;
   }
   // pictures in one blog's part of a reblog chain
@@ -6650,6 +6653,8 @@
     var lines = [], seen = false, boxes = ns.filter(function (n) { return is(n, "div.photos"); });
     ns.forEach(function (n, i) {
       if (is(n, "p") && !n.className) lines.push(tbTextBack(inl(n)));
+      // a real video's description, just after it
+      else if (m && is(n, "p.video-desc") && m.vidMode === "real" && is(ns[i - 1], "div.photos.video") && !m.vDesc) m.vDesc = words(n).replace(/^\[|\]$/g, "");
       // more than one picture box: each one before the last box at the end is a single picture, at a [picture N] line
       else if (m && is(n, "div.photos") && boxes.length > 1 && !(n === boxes[boxes.length - 1] && i === ns.length - 1)) {
         if (n.className !== "photos") no();
