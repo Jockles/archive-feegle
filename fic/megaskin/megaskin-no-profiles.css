@@ -4550,7 +4550,7 @@
 }
 
 /* group DMs: one person's run of messages, with their picture beside the last bubble
-   <div class="row"><p class="avatar colour4">HP</p><p class="who">Hayden<span class="hide">:</span></p><p class="msg in">...</p></div> */
+   <div class="row"><p class="avatar"><span class="pfp pfp-hayden"></span></p><p class="who"><span class="name pfp-hayden"></span><span class="hide">:</span></p><p class="msg in">...</p></div> */
 #workskin .twdm .row { position: relative; padding-left: 36px; margin: 0.25em 0; }
 
 #workskin .twdm .row .avatar {
@@ -6376,7 +6376,7 @@
    (or the photo, or the post card) it belongs to. Add "out" under one of your own. While everyone has used the same emoji,
    the pill shows their faces:
    <p class="msg in">see you there</p>
-   <p class="reacts"><span class="hide">[Reactions: </span>❤️<span class="hide"> from Rose and Hayden </span><span class="avatar"><span class="pfp pfp-rose"></span></span><span class="avatar colour4">HP</span><span class="hide">]</span></p>
+   <p class="reacts"><span class="hide">[Reactions: </span>❤️<span class="hide"> from Rose and Hayden </span><span class="avatar"><span class="pfp pfp-rose"></span></span><span class="avatar"><span class="pfp pfp-hayden"></span></span><span class="hide">]</span></p>
    Once there are two different emojis, it shows the emojis and a number instead:
    <p class="reacts out"><span class="hide">[Reactions: </span>❤️🫒 11<span class="hide">]</span></p>
    After three faces Instagram adds the rest as a number, like +2: type it straight after the last face. */
@@ -9165,7 +9165,7 @@
 }
 
 /* the round picture: a plain Discord blue circle, a colour from colour1 to colour10, or a pfp span inside it.
-   Initials work the same as every other app: <p class="avatar colour4">HP</p> */
+   Initials work the same as every other app: <p class="avatar colour7">KG</p> */
 #workskin .dc .avatar {
   display: flex;
   align-items: center;
@@ -9237,7 +9237,7 @@
 /* ---- Group DMs
    Two people's pictures overlapping, in the header or at the start. Put them in a avatars span,
    in place of the one avatar. A group with its own picture uses one avatar as usual.
-   <span class="avatars"><span class="avatar"><span class="pfp pfp-ilya"></span></span><span class="avatar colour4">HP</span></span> */
+   <span class="avatars"><span class="avatar"><span class="pfp pfp-ilya"></span></span><span class="avatar"><span class="pfp pfp-hayden"></span></span></span> */
 #workskin .dc .avatars { display: block; position: relative; }
 
 #workskin .dc .avatars .avatar { position: absolute; top: 0; left: 0; margin: 0; }

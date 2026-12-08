@@ -945,7 +945,7 @@
 }
 
 /* group DMs: one person's run of messages, with their picture beside the last bubble
-   <div class="row"><p class="avatar colour4">HP</p><p class="who">Hayden<span class="hide">:</span></p><p class="msg in">...</p></div> */
+   <div class="row"><p class="avatar"><span class="pfp pfp-hayden"></span></p><p class="who"><span class="name pfp-hayden"></span><span class="hide">:</span></p><p class="msg in">...</p></div> */
 #workskin .twdm .row { position: relative; padding-left: 36px; margin: 0.25em 0; }
 
 #workskin .twdm .row .avatar {

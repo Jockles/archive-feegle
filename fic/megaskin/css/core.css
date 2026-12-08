@@ -468,6 +468,14 @@
 #workskin .handle.pfp-holster::after { content: "HolsterInLaw"; }
 #workskin .email.pfp-holster::after { content: "birka@samwellU.edu"; }
 
+/* PROFILE: Hayden - no picture, just his initials in a blue circle */
+#workskin .pfp.pfp-hayden { background-color: #3b5ea8; color: #ffffff; }
+#workskin .pfp.pfp-hayden::before { content: "HP"; }
+#workskin .wa .who.pfp-hayden, #workskin .dc .who.pfp-hayden, #workskin .dc .chat-name.pfp-hayden { color: #4f74c4; }
+#workskin .name.pfp-hayden::before { content: "Hayden"; }
+#workskin .handle.pfp-hayden::after { content: "haydenpike"; }
+#workskin .ig .handle.pfp-hayden::after, #workskin .igdm .handle.pfp-hayden::after { content: "hayden.pike"; }
+
 /* PROFILE: Rose - her public accounts (Twitter/X and Instagram) use her full name, and she has a private second account on Instagram, acc-private. */
 #workskin .pfp.pfp-rose { background-color: #c2416b; background-image: url(https://images.squidge.org/images/2026/12/05/RoseHeadshot.jpg); }
 #workskin .wa .who.pfp-rose, #workskin .dc .who.pfp-rose, #workskin .dc .chat-name.pfp-rose { color: #d6336c; }
