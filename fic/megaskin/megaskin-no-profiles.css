@@ -103,14 +103,15 @@
 }
 
 /* initials from a profile: #workskin .pfp.pfp-holster::before { content: "AB"; } puts AB in the
-   middle of the circle, in white, sized to fit whichever app it's in */
+   middle of the circle, sized to fit whichever app it's in. They take the circle's text colour:
+   set color: #ffffff or #000000 on the profile's .pfp rule along with its background-color */
 #workskin .pfp::before {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
-  color: #ffffff;
+  color: inherit;
   font-weight: bold;
   font-size: 0.8em;
   line-height: 1;
@@ -367,7 +368,8 @@
 
 /* ---------- COLOURS: colour1 to colour10 ---------- */
 
-/* picture circles (the same in light and dark) */
+/* picture circles (the same in light and dark). The initials in each one are black or white, whichever stands out more
+   against that colour. !important makes sure they win over each app's own initials colour. */
 #workskin .mob .avatar.colour1,
 #workskin .tw .avatar.colour1,
 #workskin .tw-reply .avatar.colour1,
@@ -378,7 +380,7 @@
 #workskin .gm .gm-pfp.colour1,
 #workskin .ig .avatar.colour1,
 #workskin .ig-feed .avatar.colour1,
-#workskin .face.colour1 { background-color: #b5733a; }
+#workskin .face.colour1 { background-color: #b5733a; color: #000000 !important; }
 
 #workskin .mob .avatar.colour2,
 #workskin .tw .avatar.colour2,
@@ -390,7 +392,7 @@
 #workskin .gm .gm-pfp.colour2,
 #workskin .ig .avatar.colour2,
 #workskin .ig-feed .avatar.colour2,
-#workskin .face.colour2 { background-color: #3a3a3c; }
+#workskin .face.colour2 { background-color: #3a3a3c; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour3,
 #workskin .tw .avatar.colour3,
@@ -402,7 +404,7 @@
 #workskin .gm .gm-pfp.colour3,
 #workskin .ig .avatar.colour3,
 #workskin .ig-feed .avatar.colour3,
-#workskin .face.colour3 { background-color: #7a2b4e; }
+#workskin .face.colour3 { background-color: #7a2b4e; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour4,
 #workskin .tw .avatar.colour4,
@@ -414,7 +416,7 @@
 #workskin .gm .gm-pfp.colour4,
 #workskin .ig .avatar.colour4,
 #workskin .ig-feed .avatar.colour4,
-#workskin .face.colour4 { background-color: #2f7d6b; }
+#workskin .face.colour4 { background-color: #2f7d6b; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour5,
 #workskin .tw .avatar.colour5,
@@ -426,7 +428,7 @@
 #workskin .gm .gm-pfp.colour5,
 #workskin .ig .avatar.colour5,
 #workskin .ig-feed .avatar.colour5,
-#workskin .face.colour5 { background-color: #3b5ea8; }
+#workskin .face.colour5 { background-color: #3b5ea8; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour6,
 #workskin .tw .avatar.colour6,
@@ -438,7 +440,7 @@
 #workskin .gm .gm-pfp.colour6,
 #workskin .ig .avatar.colour6,
 #workskin .ig-feed .avatar.colour6,
-#workskin .face.colour6 { background-color: #6b4fa0; }
+#workskin .face.colour6 { background-color: #6b4fa0; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour7,
 #workskin .tw .avatar.colour7,
@@ -450,7 +452,7 @@
 #workskin .gm .gm-pfp.colour7,
 #workskin .ig .avatar.colour7,
 #workskin .ig-feed .avatar.colour7,
-#workskin .face.colour7 { background-color: #a8383b; }
+#workskin .face.colour7 { background-color: #a8383b; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour8,
 #workskin .tw .avatar.colour8,
@@ -462,7 +464,7 @@
 #workskin .gm .gm-pfp.colour8,
 #workskin .ig .avatar.colour8,
 #workskin .ig-feed .avatar.colour8,
-#workskin .face.colour8 { background-color: #4e7a2c; }
+#workskin .face.colour8 { background-color: #4e7a2c; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour9,
 #workskin .tw .avatar.colour9,
@@ -474,7 +476,7 @@
 #workskin .gm .gm-pfp.colour9,
 #workskin .ig .avatar.colour9,
 #workskin .ig-feed .avatar.colour9,
-#workskin .face.colour9 { background-color: #8c6d1f; }
+#workskin .face.colour9 { background-color: #8c6d1f; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour10,
 #workskin .tw .avatar.colour10,
@@ -486,7 +488,7 @@
 #workskin .gm .gm-pfp.colour10,
 #workskin .ig .avatar.colour10,
 #workskin .ig-feed .avatar.colour10,
-#workskin .face.colour10 { background-color: #2a7390; }
+#workskin .face.colour10 { background-color: #2a7390; color: #ffffff !important; }
 
 /* names: a bit brighter than the circles, so they are easy to read as text.
    In a WhatsApp quoted reply, the colour goes on the line down the side and the name. */
@@ -681,7 +683,8 @@
   overflow: hidden;
   vertical-align: middle;
   font-size: 0.55em;
-  color: #ffffff;
+  font-weight: bold;
+  color: #000000;
   background-color: #8a8a8a;
 }
 
