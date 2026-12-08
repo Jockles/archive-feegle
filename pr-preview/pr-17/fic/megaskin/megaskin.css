@@ -2044,6 +2044,42 @@
 #workskin .ig.theme-dark .tog[open] .ic.ic-save,
 #workskin .ig-feed.theme-dark .ig:not(.theme-light) .tog[open] .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-filled-white.png); }
 
+/* a verified tick, typed after the name: <span class="tick ic ic-verified">&#10003;</span>
+   A blue circle with a white tick, or the tick picture below */
+#workskin .ig .top .tick,
+#workskin .ig .ig-person .tick {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0 0.5em 0 0.3em;
+  border-radius: 50%;
+  background: #0095f6;
+  color: #ffffff;
+  font-size: 0.7em;
+  font-weight: bold;
+  line-height: 1.25em;
+  text-align: center;
+  vertical-align: middle;
+}
+
+#workskin .ig .top .who ~ .tick,
+#workskin .ig .ig-person .who ~ .tick,
+#workskin .ig .top .who ~ .lock,
+#workskin .ig .ig-person .who ~ .lock { margin-left: 0; }
+
+#workskin .ig .top .ic.ic-verified,
+#workskin .ig .ig-person .ic.ic-verified {
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+#workskin .ig .ic.ic-verified { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); }
+
 /* <<<<<<<<<< CORE 1.1: Instagram (end) <<<<<<<<<< */
 
 /* >>>>>>>>>> CORE 1.2: Tumblr (start) >>>>>>>>>> */
@@ -6098,27 +6134,6 @@
 
 /* ---- more for the top line (put these inside top) ---- */
 
-#workskin .ig .top .tick,
-#workskin .ig .ig-person .tick {
-  flex: none;
-  width: 1.25em;
-  height: 1.25em;
-  margin: 0 0.5em 0 0.3em;
-  border-radius: 50%;
-  background: #0095f6;
-  color: #ffffff;
-  font-size: 0.7em;
-  font-weight: bold;
-  line-height: 1.25em;
-  text-align: center;
-  vertical-align: middle;
-}
-
-#workskin .ig .top .who ~ .tick,
-#workskin .ig .ig-person .who ~ .tick,
-#workskin .ig .top .who ~ .lock,
-#workskin .ig .ig-person .who ~ .lock { margin-left: 0; }
-
 #workskin .ig .top .follow {
   flex: none;
   color: #0095f6;
@@ -7115,18 +7130,6 @@
 
 /* ---------- Instagram: Icons ---------- */
 
-/* the verified tick is a picture too, in place of the blue circle drawn above */
-#workskin .ig .top .ic.ic-verified,
-#workskin .ig .ig-person .ic.ic-verified {
-  width: 1.5em;
-  height: 1.5em;
-  border-radius: 0;
-  background-color: transparent;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-}
-
 /* a private account's padlock: <span class="hide"> </span><span class="lock ic ic-lock">&#128274;</span>
    straight after the name (after the verified tick, if there is one), in the top line or a tagged person */
 #workskin .ig .top .lock,
@@ -7146,7 +7149,7 @@
 #workskin .ig .ic.ic-repost, #workskin .igdm .ic.ic-repost { background-image: url(https://images.squidge.org/images/2026/11/15/repost-black.png); }
 #workskin .igdm .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/04/ig-send-blue.png); }
 #workskin .igdm .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
-#workskin .ig .ic.ic-verified, #workskin .igdm .ic.ic-verified { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); }
+#workskin .igdm .ic.ic-verified { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); }
 
 /* Instagram icons, dark */
 #workskin .ig.theme-dark .ic.ic-more, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ic.ic-more, #workskin .igdm.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
