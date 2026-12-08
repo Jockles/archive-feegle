@@ -477,7 +477,7 @@
 <pre><code>/* a deleted or removed comment: add deleted. Write [deleted] as the name and the reason as the words, and it all goes grey */
 #workskin .rd .comment.deleted &gt; .top .who,
 #workskin .rd .comment.deleted &gt; .main { color: #8ba2ad; font-weight: normal; }
-#workskin .rd .comment.deleted &gt; .top .avatar { background-color: #c8d2d6; }
+#workskin .rd .comment.deleted &gt; .top .avatar { background-color: #c8d2d6; color: #000000 !important; }
 #workskin .rd .comment.deleted &gt; .bottom { opacity: 0.45; }</code></pre>
 
 <p>A deleted comment's name and words go grey, its picture goes pale, and its buttons fade.</p>
@@ -512,7 +512,7 @@
 #workskin .rd.theme-dark .tag.op { color: #8ab4f8; }
 #workskin .rd.theme-dark .comment.deleted &gt; .top .who,
 #workskin .rd.theme-dark .comment.deleted &gt; .main { color: #6b7f88; }
-#workskin .rd.theme-dark .comment.deleted &gt; .top .avatar { background-color: #3e4a50; }</code></pre>
+#workskin .rd.theme-dark .comment.deleted &gt; .top .avatar { background-color: #3e4a50; color: #ffffff !important; }</code></pre>
 
 <p>Dark is near-black with light words, and the outlines are dark grey. The bar at the top of a thread goes black too, but <code>:not(.rd-feed)</code> leaves a subreddit's banner its own colour. The votes keep their orange and purple.</p>
 

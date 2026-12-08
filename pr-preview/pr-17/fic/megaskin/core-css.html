@@ -440,7 +440,7 @@
 <details>
 <summary>How it works: initials from a profile</summary>
 
-<p>A profile can have initials too, set in the CSS instead of typed into each circle. This rule centres them in the circle in white, the second one makes them smaller in the tiny circles in Instagram's "Liked by" line, and the third makes them a bit bigger in Instagram's account picture:</p>
+<p>A profile can have initials too, set in the CSS instead of typed into each circle. This rule centres them in the circle in the circle's own text colour (to change it, set <code>color</code> on the profile's <code>.pfp</code> rule), the second one makes them smaller in the tiny circles in Instagram's "Liked by" line, and the third makes them a bit bigger in Instagram's account picture:</p>
 
 <pre><code>#workskin .pfp::before {
   display: flex;
@@ -448,7 +448,7 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  color: #ffffff;
+  color: inherit;
   font-weight: bold;
   font-size: 0.8em;
   line-height: 1;
@@ -946,7 +946,8 @@
 
 <p>Here's everything for <code>colour1</code>:</p>
 
-<pre><code>/* picture circles (the same in light and dark) */
+<pre><code>/* picture circles (the same in light and dark). The initials in each one are black or white, whichever stands out more
+   against that colour. !important makes sure they win over each app's own initials colour. */
 #workskin .mob .avatar.colour1,
 #workskin .tw .avatar.colour1,
 #workskin .tw-reply .avatar.colour1,
@@ -957,7 +958,7 @@
 #workskin .gm .gm-pfp.colour1,
 #workskin .ig .avatar.colour1,
 #workskin .ig-feed .avatar.colour1,
-#workskin .ig .ig-like-pfp.colour1 { background-color: #b5733a; }
+#workskin .face.colour1 { background-color: #b5733a; color: #000000 !important; }
 
 /* names */
 #workskin .wa .who.colour1,
@@ -978,7 +979,7 @@
 <details>
 <summary>Options: changing one of the ten colours</summary>
 
-<p>Search the core for <code>colour1</code> (or whichever number). You'll find the circle rule, the name rule and the quote line rule, then the same name and quote line rules again under the dark theme, with the lighter shade. Change the colour codes in each.</p>
+<p>Search the core for <code>colour1</code> (or whichever number). You'll find the circle rule, the name rule and the quote line rule, then the same name and quote line rules again under the dark theme, with the lighter shade. Change the colour codes in each. In the circle rule, set the initials' <code>color</code> to <code>#000000</code> or <code>#ffffff</code>, whichever is easier to read on your new colour.</p>
 
 <p>Pick a light-mode name colour you can read on white, and a dark-mode one you can read on near-black. If you've used profiles instead, the name colour is in each character's profile, and none of this applies.</p>
 
