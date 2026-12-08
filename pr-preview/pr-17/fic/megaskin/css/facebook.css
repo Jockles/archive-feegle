@@ -22,7 +22,7 @@
 /* a chat: the top bar (back, picture, name and "Active now", call buttons), the messages, and the message bar */
 #workskin .mob.fbm { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }
 #workskin .fbm .mob-header { display: flex; align-items: center; padding: 0.55em 0.8em; border-bottom: 1px solid #e4e6eb; font-weight: normal; text-align: left; }
-#workskin .fbm .avatar { display: flex; flex: none; align-items: center; justify-content: center; position: relative; width: 36px; height: 36px; border-radius: 50%; background-color: #8a8d91; color: #ffffff; font-size: 0.8em; font-weight: bold; }
+#workskin .fbm .avatar { display: flex; flex: none; align-items: center; justify-content: center; position: relative; width: 36px; height: 36px; border-radius: 50%; background-color: #8a8d91; color: #000000; font-size: 0.8em; font-weight: bold; }
 #workskin .fbm .avatar .pfp { border-radius: 50%; }
 /* the green dot: add online to the picture */
 #workskin .fbm .avatar.online::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border: 2px solid #ffffff; border-radius: 50%; background: #31a24c; }
