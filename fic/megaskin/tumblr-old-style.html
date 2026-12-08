@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 20: Old Style Tumblr Posts | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=efb1082c" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=7b26f645" id="creator-style">
 </head>
 <body>
 <header>
@@ -64,6 +64,7 @@
       <li><a href="#s20-3-1">20.3.1 An Ask, Reblogged</a></li>
       <li><a href="#s20-3-2">20.3.2 A Quote Post</a></li>
       <li><a href="#s20-3-3">20.3.3 A Chat Post</a></li>
+      <li><a href="#s20-3-4">20.3.4 A Video</a></li>
     </ul>
   </li>
   <li><a href="#s20-4">20.4 Everything Else</a></li>
@@ -770,6 +771,121 @@
   &lt;/div&gt;
 &lt;/div&gt;
 </code></pre>
+
+<h4 id="s20-3-4">20.3.4 A Video</h4>
+
+<p>A video goes in a <code>photos</code> box with <code>video</code> added, the same as in the Tumblr chapter (see <a href="tumblr.html#s18-4-1">Videos</a>). For a still with a play button, put a picture from the video in the <code>photo</code> span, and start its <code>alt</code> text with "Video:". Tumblr only lets you add a video to an original post, not to a reblog, so in a chain it always sits in the first post's box.</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar">
+      <span class="pfp pfp-shane"></span>
+    </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b><span class="handle pfp-shane"><span class="hide">alliknowishockey</span></span></b>
+    </span>
+  </p>
+  <div class="text">
+    <div class="photos video">
+      <p class="tb-row">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"></span>
+      </p>
+    </div>
+    <p>the under-8s at the outdoor rink this morning. the future of the league</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>608 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;
+      &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;b&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;alliknowishockey&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;div class="photos video"&gt;
+      &lt;p class="tb-row"&gt;
+        &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;the under-8s at the outdoor rink this morning. the future of the league&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;608 notes&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+<details>
+<summary>Options: a real video</summary>
+
+<p>For a video that really plays, put the video's embed code (its <code>&lt;iframe&gt;</code>) in the <code>photo</code> span, in place of the picture. Most video sites give you the code under Share, then Embed. Keep the whole <code>src</code> link, including everything after the <code>?</code>. Add a <code>video-desc</code> line straight after the <code>photos</code> box, describing the video for anyone using a screen reader (see <a href="core.html#s2-2-5">Video Descriptions</a>):</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar">
+      <span class="pfp pfp-shane"></span>
+    </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b><span class="handle pfp-shane"><span class="hide">alliknowishockey</span></span></b>
+    </span>
+  </p>
+  <div class="text">
+    <div class="photos video">
+      <p class="tb-row">
+        <span class="photo"><iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"></iframe></span>
+      </p>
+    </div>
+    <p class="video-desc">[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]</p>
+    <p>someone made this and I have watched it eleven times</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>2,451 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;
+      &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;b&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;alliknowishockey&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;div class="photos video"&gt;
+      &lt;p class="tb-row"&gt;
+        &lt;span class="photo"&gt;&lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p class="video-desc"&gt;[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]&lt;/p&gt;
+    &lt;p&gt;someone made this and I have watched it eleven times&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;2,451 notes&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+</details>
 
 <h3 id="s20-4">20.4 Everything Else</h3>
 
