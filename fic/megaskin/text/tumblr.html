@@ -744,6 +744,25 @@
 
 <pre><code>&lt;p class="tb-tags"&gt;#cats &amp;nbsp;#the cat is right &amp;nbsp;#I love this website&lt;/p&gt;</code></pre>
 
+<details>
+<summary>Options: a heading in a post</summary>
+
+<p>For a big heading in a post, like Tumblr's Heading text, put an <code>&lt;h2&gt;</code> inside <code>text</code>. It comes out in Tumblr's big serif, with a thin line under it:</p>
+
+<div class="mob tb post">
+  <div class="text">
+    <h2>Rookie camp, day one</h2>
+    <p>nobody tell coach about the zamboni</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="text"&gt;
+  &lt;h2&gt;Rookie camp, day one&lt;/h2&gt;
+  &lt;p&gt;nobody tell coach about the zamboni&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
 <h4>Picture, Name and Time</h4>
 
 <p>The top line has the blog's picture, the name with a small grey line under it, and the three dots. The picture is <code>avatar</code>: with no image it shows initials, and <code>colour1</code> to <code>colour10</code> give it a colour:</p>
@@ -1520,6 +1539,8 @@
   &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 2,982&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
   &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+
+<p>The share button has no number, and <code>right</code> keeps it small at the right-hand end while the other three share out the rest of the row, so keep <code>right</code> on it.</p>
 
 <details>
 <summary>Options: no replies, no share button, or no row at all</summary>
