@@ -73,7 +73,9 @@
       });
     }
     same(function (a) { return url((apps[a.key] || {}).pic); }, false, ".pfp." + p, function (u) { return "background-image: " + u + ";"; });
-    if (use("wa") || use("dc")) L.push("#workskin .wa .who." + p + ", #workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.namecol + "; }");
+    if (use("wa") || use("dc")) L.push("#workskin .wa .who." + p + ", #workskin .wa .quote:has(." + p + ") b, #workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.namecol + "; }");
+    // a WhatsApp reply quoting them: the line down its side in their colour too
+    if (use("wa")) L.push("#workskin .wa .quote:has(." + p + ") { border-left-color: " + d.namecol + "; }");
     if (d.tbsq && use("tb")) L.push("#workskin .tb .pfp." + p + " { border-radius: 15%; }");
     if (d.dccol && use("dc")) L.push("#workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.dccol + "; }");
     // a server tag: the letters, with an emoji before them, or a picture (which needs room on the left)
