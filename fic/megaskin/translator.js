@@ -19,6 +19,12 @@
         if (n.nodeType !== 1 || /^(SCRIPT|STYLE|META|TITLE|LINK|XML)$/.test(n.tagName)) return;
         var tag = TAGS[n.tagName], inner = walk(n), st = n.getAttribute("style") || "";
         if (n.tagName === "SPAN" && n.classList.contains("fake-link")) { o += '<span class="fake-link">' + inner + "</span>"; return; }
+        // the other hover translation skin's markup: hover-word, original, replacement
+        if (n.tagName === "SPAN" && n.classList.contains("hover-word")) {
+          var ho = n.querySelector(".original"), hr = n.querySelector(".replacement");
+          var hw = ho && hr ? [walk(ho).trim(), walk(hr).trim()] : ["", ""];
+          o += !ho || !hr ? inner : hw[0] && hw[1] ? tlLink(hw[0], hw[1], false) : hw[0] || hw[1]; return;
+        }
         // Google Docs and Word mark bold, italic, underline and crossed-out words with styles
         if (!tag || tag === "strong" && /font-weight:\s*(normal|400)/.test(st)) {
           if (/font-weight:\s*(bold|[6-9]00)/.test(st)) inner = "<strong>" + inner + "</strong>";
