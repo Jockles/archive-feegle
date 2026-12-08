@@ -1,4 +1,4 @@
-// Translation Builder: paste a work, pick words, add translations and easter eggs,
+// Add Translations: paste a work, pick words, add translations and easter eggs,
 // and get the HTML from the Just the Translations chapter back out.
 (function () {
   function $(id) { return document.getElementById(id); }
