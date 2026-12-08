@@ -8001,12 +8001,23 @@
 #workskin .tb.old .stats .stat { flex: none; margin-left: 1.1em; }
 
 /* OPTION side: the picture sits outside the post on the left, with a little pointer into the box, like old Tumblr on a computer.
-   <div class="mob tb post side"> */
+   <div class="mob tb post side">
+   Not using side? Delete this whole block. The picture inside the top line is the default and needs nothing extra. */
 #workskin .mob.tb.side { position: relative; overflow: visible; margin-left: 58px; width: auto; max-width: 380px; }
 #workskin .mob.tb.side .top .avatar { position: absolute; top: 0; left: -56px; width: 46px; height: 46px; }
 #workskin .mob.tb.side .top .who { margin-left: 0; min-height: 0; }
 #workskin .mob.tb.side::before { content: ''; position: absolute; top: 16px; left: -7px; width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 7px solid #ffffff; }
 #workskin .mob.tb.side.theme-dark::before { border-right-color: #1f1f1f; }
+/* old style posts: no gap before the name, as the picture is outside */
+#workskin .tb:has(> .text > p.who:first-child).side .top .who,
+#workskin .tb:has(> .text > .tb-title:first-child).side .top .who,
+#workskin .tb:has(> .tb-via).side .top .who,
+#workskin .tb:has(> .tb-notes).side .top .who,
+#workskin .tb:has(> .stats > .tb-notes).side .top .who,
+#workskin .tb.old.side .top .who { margin-left: 0; }
+/* with buttons-top or date-top, they line up with the name */
+#workskin .tb.side.buttons-top .stats .stat { top: 1.4em; }
+#workskin .tb.side.date-top .tb-date { top: 1.75em; }
 
 /* old style: the header is one row, everything centred top to bottom: picture, name, Follow, then the dots on the far right */
 #workskin .tb:has(> .text > p.who:first-child) .top,
@@ -8033,12 +8044,6 @@
 #workskin .tb:has(> .tb-notes) .top .menu,
 #workskin .tb:has(> .stats > .tb-notes) .top .menu,
 #workskin .tb.old .top .menu { order: 4; margin-left: auto; }
-#workskin .tb:has(> .text > p.who:first-child).side .top .who,
-#workskin .tb:has(> .text > .tb-title:first-child).side .top .who,
-#workskin .tb:has(> .tb-via).side .top .who,
-#workskin .tb:has(> .tb-notes).side .top .who,
-#workskin .tb:has(> .stats > .tb-notes).side .top .who,
-#workskin .tb.old.side .top .who { margin-left: 0; }
 /* Follow is a small grey square with a plus, with a little gap either side. Same markup: <span class="follow">Follow</span> */
 #workskin .tb:has(> .text > p.who:first-child) .top .follow,
 #workskin .tb:has(> .text > .tb-title:first-child) .top .follow,
@@ -8061,7 +8066,6 @@
 #workskin .tb.buttons-top .stats .stat { position: absolute; top: 31px; margin: 0; transform: translateY(-50%); }
 #workskin .tb.buttons-top .stats .stat.likes { right: 0.9em; }
 #workskin .tb.buttons-top .stats .stat.reblogs { right: 2.9em; }
-#workskin .tb.side.buttons-top .stats .stat { top: 1.4em; }
 
 /* OPTION date-top: the date sits at the top right of the post instead of after the notes. Put the date in a tb-date span:
    <p class="tb-notes"><b>4,812 notes</b> <span class="tb-date">Mar 16th, 2014</span></p>
@@ -8069,7 +8073,6 @@
 #workskin .mob.tb.date-top { position: relative; }
 #workskin .tb.date-top .tb-date { position: absolute; top: 32px; right: 3.2em; transform: translateY(-50%); }
 #workskin .tb.date-top.buttons-top .tb-date { right: 6.4em; }
-#workskin .tb.side.date-top .tb-date { top: 1.75em; }
 #workskin .tb.date-top .top { padding-right: 8.9em; }
 #workskin .tb.date-top.buttons-top .top { padding-right: 12.1em; }
 
