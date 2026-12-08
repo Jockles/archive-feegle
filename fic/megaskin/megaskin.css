@@ -5216,7 +5216,7 @@
   border-radius: 5px;
   overflow: hidden;
   background-color: #ccd6dd;
-  color: #ffffff;
+  color: #000000;
   font-size: 0.9em;
   font-weight: bold;
 }
@@ -5610,7 +5610,7 @@
   border-radius: 50%;
   overflow: hidden;
   background-color: #aab8c2;
-  color: #ffffff;
+  color: #000000;
   font-size: 0.9em;
   font-weight: bold;
 }
