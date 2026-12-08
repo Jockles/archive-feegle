@@ -259,7 +259,7 @@
 <script src="profile-css.js?v=12"></script>
 <script src="class-names.js?v=26"></script>
 <script src="fic-builder-examples.js?v=111"></script>
-<script src="fic-builder.js?v=283"></script>
+<script src="fic-builder.js?v=284"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -271,7 +271,7 @@ Tutorial([
     text: "<p>Under <b>'2. Chats and posts'</b>, go to <b>'Add a chat or post'</b>, pick <b>iMessage</b> as the app, then press the <b>+</b> beside it. A new, empty chat appears.</p>" },
   { title: "Type the messages", target: "#fb-blocks .fb-script",
     text: "<p>In the <b>'Type or paste messages'</b> box, put each message on its own line: the name, a colon, then the message. For example:</p><p><code>Ilya: are you awake<br>Shane: no<br>Ilya: liar</code></p><p>Then press <b>'Add these messages'</b>. Anyone new is added to the cast for you.</p>" },
-  { title: "Whose phone is it?", target: "#fb-blocks .fb-block details", open: "#fb-blocks .fb-block details",
+  { title: "Whose phone is it?", target: "#fb-blocks .fb-block div:has(> * > [data-bind$='.pov']), #fb-blocks .fb-block div:has(> [data-bind$='.pov'])", open: "#fb-blocks .fb-block details:has([data-bind$='.pov'])",
     text: "<p>In <b>'Chat settings'</b>, pick whose phone we're looking at. Their messages go on the right in blue, and the other person's go on the left in grey.</p><p>Try swapping whose phone it is, and watch the preview: the messages swap sides. Then pick the one you want.</p><p>The other person's name goes at the top of the chat for you. To show something else there, like a nickname, type it in <b>'Name at the top'</b>.</p>" },
   { title: "Check the messages", target: "#fb-blocks .fb-msgs",
     text: "<p>Your messages are in a list now. Change any words right in the boxes. The arrows move a message, + adds one under it, and &times; deletes it.</p><p><b>'Extras'</b> has more: pictures, reactions, and words like 'Delivered' under a message.</p>" },
