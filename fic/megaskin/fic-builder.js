@@ -7082,7 +7082,8 @@
   var FMT_VOID = ["img", "br", "hr", "input"];
   function fmtParse(text) {
     var root = { kind: "root", kids: [] }, stack = [root], i = 0, re = /<!--[\s\S]*?-->|<[^>]+>/g, m;
-    function addText(a, b) { if (b > a) stack[stack.length - 1].kids.push({ kind: "text", raw: text.slice(a, b), start: a, end: b }); }
+    // straight quotes in the words are written as they are (only a class or link needs them made safe)
+    function addText(a, b) { if (b > a) stack[stack.length - 1].kids.push({ kind: "text", raw: text.slice(a, b).replace(/&quot;/g, '"'), start: a, end: b }); }
     while ((m = re.exec(text))) {
       addText(i, m.index); i = re.lastIndex; var tk = m[0];
       if (/^<!/.test(tk)) { stack[stack.length - 1].kids.push({ kind: "text", raw: tk, start: m.index, end: i }); continue; }
