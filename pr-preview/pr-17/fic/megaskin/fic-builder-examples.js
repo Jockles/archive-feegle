@@ -436,10 +436,11 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Classic Instagram: a 2016-20 feed",
-    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", pic: "https://images.squidge.org/images/2026/12/05/RoseHeadshot.jpg", alt: "Profile picture of Rose Landry", ighandle: "RoseLandry" }, { name: "Shane", profile: "shane" }],
-    chat: { type: "igfeed", era: "igc16", pov: "Ilya", top: "new", igStories: true, myStory: true, stories: "Rose\nShane", igNav: true },
+    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" },
+      { name: "shane.h", pic: ROSEPIC, alt: "Profile picture of shane.h", land: true }],
+    chat: { type: "igfeed", era: "igc16", pov: "Ilya", top: "new", igStories: true, myStory: true, stories: "Rose\nShane\nshane.h", igNav: true },
     msgs: [
-      ["Rose", "night shoots. send snacks", { verified: true, time: "2 hours ago", under: "Los Angeles, California", capName: "RoseLandry",
+      ["Rose", "night shoots. send snacks", { time: "2 hours ago", under: "Los Angeles, California", capName: "RoseLandry",
         photos: [{ desc: "A photo of a film set at night, with a ring of lights round an empty chair" }], likes: "9,804", likesLine: "count", cmCount: "210", comments: "shane.h: on their way" }],
       ["Shane", "lunch, then the market 🍓 <<#offseason>>", { time: "1 day ago", under: "Ottawa, Ontario", capName: "shanehollanderhockeyplayer",
         photos: [{ url: "https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg", alt: "A toasted sandwich and red cabbage on a plate" },
@@ -476,11 +477,11 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Old style Tumblr post: a reblog chain",
-    cast: [{name: "Rose", pic: "https://images.squidge.org/images/2026/12/05/RosePriv.jpg", alt: "Profile picture of Rose Landry", tbhandle: "PoseyRosey"}, {name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
+    cast: [{name: "Rose", profile: "rose"}, {name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "rinkrat", colour: "2", initials: "RR"}],
     chat: {type: "tbold"},
     msgs: [
-      ["Rose", "this is the content I'm here for", {time: "10y ago", tbChain: [{who: "luca-blogs-things", text: "hot take: the zamboni driver is the most powerful person in any building"}, {who: "Shane", text: "he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word"}, {who: "Ilya", text: "I was there. It was a very big sandwich. He was right to finish it"}], oldStyle: true, viaFirst: true, via: "via Tumblr for iPhone", notes: "4,812", tbLike: true, notesDate: "Mar 16th, 2014", side: true}],
-      ["Luca", "the zamboni driver is the most powerful person in any building", {title: "hot take", follow: true, oldStyle: true, side: true, btnsTop: true, dateTop: true, notes: "3", tbLike: true, notesDate: "Mar 14th, 2014"}]
+      ["Rose", "this is the content I'm here for", {time: "10y ago", tbChain: [{who: "rinkrat", text: "hot take: the zamboni driver is the most powerful person in any building"}, {who: "Shane", text: "he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word"}, {who: "Ilya", text: "I was there. It was a very big sandwich. He was right to finish it"}], oldStyle: true, viaFirst: true, via: "via Tumblr for iPhone", notes: "4,812", tbLike: true, notesDate: "Mar 16th, 2014", side: true}],
+      ["rinkrat", "the zamboni driver is the most powerful person in any building", {title: "hot take", follow: true, oldStyle: true, side: true, btnsTop: true, dateTop: true, notes: "3", tbLike: true, notesDate: "Mar 14th, 2014"}]
     ]
   },
   {
