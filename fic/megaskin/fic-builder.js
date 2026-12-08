@@ -815,7 +815,7 @@
       return ['<div class="call' + (m.ongoing ? " ongoing" : m.missed ? " missed" : "") + '">', '  <p class="ic ic-phone">&#128222;</p>',
         "  <p><b>" + fmt(t(m.text) || (m.ongoing ? "Ongoing Call" : m.missed ? "Missed call" : "Call Ended")) + "</b></p>",
         '  <p class="length">' + esc(t(m.callLen)) + "</p>"].concat(fc.length && !m.missed ? ['  <p class="faces">' + fc.map(function (c) {
-          return isProfile(c) ? '<span class="face"><span class="pfp pfp-' + slugOf(c) + '"></span></span>' : '<span class="face ' + colourClass(c) + '">' + esc(initials(c)) + "</span>";
+          return isProfile(c) ? '<span class="face"><span class="pfp pfp-' + slugOf(c) + '"></span></span>' : circle("face", c);
         }).join("") + "</p>"] : []).concat(["</div>"]).join("\n");
     }
     if (m.from === "dcjoin") {
@@ -5281,7 +5281,7 @@
   function looks(c, el) {
     if (!c || isProfile(c) || fresh.indexOf(c.id) < 0 || !el) return;
     var col = el.className.match(/(?:^|\s)colour(\d+)/); if (col) c.colour = col[1];
-    if (!is(el, ".avatar, .face, [class*=-pfp]")) return;
+    if (!is(el, ".avatar, .face, .voted, .tw-me, [class*=-pfp]")) return;
     var img = el.querySelector("img");
     if (img) { c.picColour = !!col; c.pic = img.getAttribute("src"); c.alt = img.getAttribute("alt") || ""; c.land = img.classList.contains("landscape"); if (c.alt === "Profile picture of " + nameOf(c)) c.alt = ""; return; }
     var txt = words(el);
@@ -5681,9 +5681,16 @@
       }
       b.msgs.push(m = newMsg("sys", textBack(inl(n))));
     }
-    // whose little circle this is: a profile's picture, or initials and a colour (whoever in the cast has them, or someone new)
+    // whose little circle this is: a profile's picture, a one-off's picture, or initials and a colour (whoever in the cast has them, or someone new)
     function dcCircleWho(f) {
       var pp = f.querySelector(":scope > span.pfp[class*=pfp-]"); if (pp) return personBySlug(pp.className.match(/pfp-([a-z0-9-]+)/)[1]);
+      var im = f.querySelector(":scope > span.pfp:only-child > img:only-child");
+      if (im && f.children.length === 1 && !words(f)) {
+        var src = im.getAttribute("src"), alt = im.getAttribute("alt") || "", lnd = im.classList.contains("landscape");
+        var pc = S.cast.filter(function (x) { return !isProfile(x) && picUrl(x.pic) === src && !!x.land === lnd && (t(x.alt) || "Profile picture of " + nameOf(x)) === alt; })[0];
+        if (!pc) { pc = freshChar(alt.replace(/^Profile picture of /, "") || "?"); looks(pc, f); }
+        return pc;
+      }
       if (f.children.length) no();
       var tx = f.textContent.trim(), col = (f.className.match(/(?:^|\s)colour(\d+)/) || [])[1];
       var c = S.cast.filter(function (x) { return !isProfile(x) && initials(x) === tx && (!col || x.colour === col); })[0];
@@ -5941,7 +5948,11 @@
     if (quoted) { if (h.textContent !== "[Replying to a " + kind + " from " || end.textContent !== "]") no(); }
     else { if (!em || h.textContent !== em.textContent + " shared a " + kind + " from " || end.textContent !== ":") no(); name = em.textContent; }
     if (acc.querySelector("[class*=pfp-]")) m.postBy = igPerson(acc).id;
-    else {
+    else if (pf.querySelector("img")) {
+      var pb = S.cast.filter(function (x) { return !isProfile(x) && igName(x) === words(acc) && canon(circle("avatar", x, null)) === canon(pf.outerHTML); })[0];
+      if (!pb) { pb = freshChar(words(acc)); looks(pb, pf); }
+      m.postBy = pb.id;
+    } else {
       m.postAcc = words(acc);
       var col = pf.className.match(/(?:^|\s)colour(\d+)/); m.postCol = col ? col[1] : "";
       m.postIni = words(pf) === m.postAcc.charAt(0).toUpperCase() ? "" : words(pf);
@@ -6016,6 +6027,7 @@
       if (is(p, "p.msg.typing-indicator")) {
         var tem = p.querySelector("span.hide em"), tout = p.classList.contains("out"); if (quote || !tem) no();
         var tby = who || (tout ? owner(b, tem.textContent) : personByName(tem.textContent, true)); if (!tby) no();
+        if (who && !isProfile(who) && fresh.indexOf(who.id) >= 0 && nameOf(who) !== tem.textContent) { var thd = igName(who); who.name = tem.textContent; if (igName(who) !== thd) who.ighandle = thd; }
         b.msgs.push(m = newMsg("typing", "")); m.by = tby.id; return;
       }
       var card = is(p, "div.post"), lnk = is(p, "div.link-card"), sh = is(p, "p.igdm-shared"), out = p.classList.contains(sh ? "me" : "out");
@@ -6264,7 +6276,7 @@
       // whose phone: a profile from its class, or whoever has that picture
       var ms = me && slugIn(me);
       if (ms) b.pov = personBySlug(ms).id;
-      else if (me) { var hit = S.cast.filter(function (c) { return canon(circle("tw-me", c)) === canon(me.outerHTML); })[0]; if (hit) b.pov = hit.id; }
+      else if (me) b.pov = byCircle(me).id;
     } else {
       inner.forEach(function (d, i) { if (!is(d, i ? "div.mob.tw-reply" : "div.mob.tw")) no(); b.msgs.push(tweetBack(b, d, i ? "reply" : "main")); });
       b.bar = is(ks[0], "p.reply-bar") ? (ks.shift(), "empty") : "none";
@@ -6358,7 +6370,7 @@
       b.header = "simple";
       thread = is(hk[0], "span.icon.ic-back");
       if (thread) b.type = "twthread";
-      else if (yr === "16") { var ms = slugIn(hd); if (ms) b.pov = personBySlug(ms).id; else { var hit = S.cast.filter(function (c) { return hk[0] && canon(circle("tw-me", c)) === canon(hk[0].outerHTML); })[0]; if (hit) b.pov = hit.id; } }
+      else if (yr === "16") { var ms = slugIn(hd); if (ms) b.pov = personBySlug(ms).id; else if (is(hk[0], "span.tw-me")) b.pov = byCircle(hk[0]).id; }
       var def = thread ? "Tweet" : "Home"; b.title = ti.textContent === def ? "" : ti.textContent;
       b.twcBird = ti.classList.contains("bird");
     }
@@ -6566,6 +6578,7 @@
         if (p.classList.contains("me")) { b.myStory = true; b.pov = byCircle(pc).id; return ""; }
         var ring = p.classList.contains("close") ? " (close)" : p.classList.contains("plain") ? " (seen)" : "";
         var c = S.cast.filter(function (x) { return igName(x) === sn.textContent; })[0];
+        if (!c && canon(pc.outerHTML) !== canon('<span class="avatar">' + esc(sn.textContent.charAt(0).toUpperCase()) + "</span>")) { c = freshChar(sn.textContent); looks(c, pc); }
         return (c ? nameOf(c) : sn.textContent) + ring;
       }).filter(Boolean).join("\n");
     }
