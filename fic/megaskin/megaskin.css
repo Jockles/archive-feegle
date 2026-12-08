@@ -3580,7 +3580,7 @@
 #workskin .gr .nav > br { display: none; }
 /* the picture in the top bar: initials by default, or a picture inside it. It has round corners, not a circle */
 #workskin .gr .avatar { display: flex; flex: none; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 6px; overflow: hidden; background-color: #555555; color: #ffffff; font-size: 0.8em; font-weight: bold; }
-#workskin .gr .avatar img { display: block; width: 100%; height: 100%; }
+#workskin .gr .avatar > img { display: block; width: 100%; height: 100%; }
 #workskin .gr .avatar .pfp { border-radius: inherit; }
 
 /* ---------- Grindr: The chat ---------- */
