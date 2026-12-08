@@ -124,9 +124,9 @@
           <tbody id="apps"></tbody>
         </table>
         <div class="tut-lab"><label for="dccol">Different name colour on Discord</label> <span class="tut-help" tabindex="0"><span>Tick the box, then pick the colour.</span></span></div>
-        <div class="row"><input type="checkbox" id="dccolon"> <input type="color" id="dccol" value="#e8734a"></div>
+        <div class="row"><input type="checkbox" id="dccolon" aria-label="Use a different name colour on Discord"> <input type="color" id="dccol" value="#e8734a"></div>
         <div class="tut-lab"><label for="dctag">Discord server tag</label> <span class="tut-help" tabindex="0"><span>Optional. The little badge after their name on Discord: an emoji, then 3 or 4 letters, like ❤️ PUCK. Discord only lets you pick from a small set of pictures, but here it's just an emoji or picture, so use anything you like. A picture link goes in place of the emoji. Leave the letters empty for no tag.</span></span></div>
-        <div class="row"><input type="text" id="dctagemoji" value="❤️" aria-label="Tag emoji" style="width: 3em"> <input type="text" id="dctag" maxlength="4" placeholder="PUCK" aria-label="Tag letters" style="width: 6em"> <input type="url" id="dctagpic" placeholder="Or a picture link, in place of the emoji"></div>
+        <div class="row"><input type="text" id="dctagemoji" value="❤️" aria-label="Tag emoji" style="width: 3em"> <input type="text" id="dctag" maxlength="4" placeholder="PUCK" aria-label="Tag letters" style="width: 6em"> <input type="url" id="dctagpic" aria-label="Tag picture link" placeholder="Or a picture link, in place of the emoji"></div>
         <label><input type="checkbox" id="tbsq"> Rounded square picture on Tumblr</label>
         <p class="hint">Tumblr lets each blog show its picture as a circle or a square with rounded corners. Tick this and it's square everywhere on Tumblr: headers, reblogs and asks.</p>
       </fieldset>
@@ -152,7 +152,7 @@
         <legend>Their phone <span class="tut-help" tabindex="0"><span>Optional. To colour the background, tick the box and pick a colour. Or use a picture instead. Upload the picture somewhere like squidge.org first, then copy the link to the picture itself (it usually ends in .jpg or .png) and paste it here.</span></span></legend>
         <p class="hint">The WhatsApp wallpaper for chats on their phone (add pov-<span class="slugtxt">stan</span> to the chat container). Leave both empty for the normal background.</p>
         <label for="wallcol">Colour</label>
-        <div class="row"><input type="checkbox" id="wallcolon"> <input type="color" id="wallcol" value="#dfeaf6"></div>
+        <div class="row"><input type="checkbox" id="wallcolon" aria-label="Use a background colour"> <input type="color" id="wallcol" value="#dfeaf6"></div>
         <label for="wallpic">Or a picture link</label>
         <input type="url" id="wallpic" placeholder="https://...">
       </fieldset>
@@ -213,16 +213,16 @@ Tutorial([
   APPS.forEach(function (a) {
     var tr = document.createElement("tr");
     tr.innerHTML = "<td>" + a.label + "</td>" +
-      '<td><input type="url" id="pic-' + a.key + '" placeholder="https://..."></td>' +
-      '<td><input type="text" id="name-' + a.key + '"></td>' +
-      (a.nohandle ? "<td></td>" : '<td><input type="text" id="handle-' + a.key + '"></td>');
+      '<td><input type="url" id="pic-' + a.key + '" placeholder="https://..." aria-label="' + a.label + ' picture link"></td>' +
+      '<td><input type="text" id="name-' + a.key + '" aria-label="' + a.label + ' name"></td>' +
+      (a.nohandle ? "<td></td>" : '<td><input type="text" id="handle-' + a.key + '" aria-label="' + a.label + ' handle"></td>');
     apps.appendChild(tr);
   });
 
   function addSaved(owner, as) {
     var tr = document.createElement("tr");
-    tr.innerHTML = '<td><input type="text" class="sv-owner"></td><td><input type="text" class="sv-as"></td>' +
-      '<td><input type="url" class="sv-pic" placeholder="https://..."></td>' +
+    tr.innerHTML = '<td><input type="text" class="sv-owner" aria-label="Phone owner"></td><td><input type="text" class="sv-as" aria-label="Saved as"></td>' +
+      '<td><input type="url" class="sv-pic" placeholder="https://..." aria-label="Picture on their phone"></td>' +
       '<td><button type="button" title="Remove">&times;</button></td>';
     tr.querySelector(".sv-owner").value = owner || "";
     tr.querySelector(".sv-as").value = as || "";
