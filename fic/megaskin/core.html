@@ -1167,7 +1167,8 @@
 
 <pre><code>/* PROFILE: Stan */
 #workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/12/05/stanpfp.png); }
-#workskin .wa .who.pfp-stan, #workskin .dc .who.pfp-stan, #workskin .dc .chat-name.pfp-stan { color: #d2782a; }
+#workskin .wa .who.pfp-stan, #workskin .wa .quote:has(.pfp-stan) b, #workskin .dc .who.pfp-stan, #workskin .dc .chat-name.pfp-stan { color: #d2782a; }
+#workskin .wa .quote:has(.pfp-stan) { border-left-color: #d2782a; }
 #workskin .name.pfp-stan::before { content: "Stan"; }
 #workskin .handle.pfp-stan::after { content: "PuckStan"; }
 #workskin .email.pfp-stan::after { content: "Puckstan@gmail.com"; }</code></pre>
@@ -1179,7 +1180,7 @@
 <details>
 <summary>Options: a different picture, name or handle on one app, nicknames, wallpapers, and more</summary>
 
-<p>Most characters only need the five lines above. These are for characters who are different somewhere, and Luca's profile has an example of each one, so you can see how to add them to your own.</p>
+<p>Most characters only need the six lines above. These are for characters who are different somewhere, and Luca's profile has an example of each one, so you can see how to add them to your own.</p>
 
 <ul>
   <li><strong>A different picture, name or handle on one app:</strong> add a line with the app in it. <code>#workskin .tw .pfp.pfp-luca { background-image: url(LINK); }</code> gives Luca a different picture on Twitter/X only, and <code>#workskin .tw .name.pfp-luca::before { content: &quot;Luca | cat dad&quot;; }</code> gives him a different name there.</li>
