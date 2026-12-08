@@ -278,9 +278,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: #000000;
   font-size: 0.9em;
   line-height: 1;
+  font-weight: bold;
 }
 
 #workskin .ig .ig-person .avatar .pfp::before { font-size: 1.2em; }
@@ -458,20 +459,31 @@
   height: 28px;
   border-radius: 50%;
   overflow: hidden;
-  color: #ffffff;
+  color: #000000;
   font-weight: bold;
   font-size: 0.72em;
   line-height: 1;
 }
 
+/* the header circle: initials sit in the middle, in bold */
 #workskin .igdm .mob-header .avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   float: left;
   width: 36px;
   height: 36px;
   margin: 0 0.7em 0 0;
-  color: #ffffff;
+  color: #000000;
   font-size: 0.8em;
+  font-weight: bold;
+  line-height: 1;
 }
+
+/* the header's grey text colour mustn't reach the initials */
+#workskin .igdm.theme-dark .mob-header .avatar { color: #000000; }
+#workskin .igdm .mob-header .avatar .pfp,
+#workskin .igdm.theme-dark .mob-header .avatar .pfp { color: inherit; }
 
 #workskin .igdm .mob-header .avatars {
   display: block;
