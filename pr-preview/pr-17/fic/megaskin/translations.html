@@ -72,7 +72,8 @@
       <li><a href="#s34-3-1">34.3.1 A Translation</a></li>
       <li><a href="#s34-3-2">34.3.2 An Easter Egg</a></li>
       <li><a href="#s34-3-3">34.3.3 With a Fake Link</a></li>
-      <li><a href="#s34-3-4">34.3.4 Keeping the Numbers Unique</a></li>
+      <li><a href="#s34-3-4">34.3.4 Other Alphabets</a></li>
+      <li><a href="#s34-3-5">34.3.5 Keeping the Numbers Unique</a></li>
     </ul>
   </li>
   <li><a href="#s34-4">34.4 The CSS</a></li>
@@ -121,7 +122,23 @@
 
 <pre><code>&lt;a class="tl" href="#t3"&gt;&lt;span class="orig"&gt;&lt;span class="fake-link"&gt;bore-da.example&lt;/span&gt;&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;good-morning.example&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;</code></pre>
 
-<h4 id="s34-3-4">34.3.4 Keeping the Numbers Unique</h4>
+<h4 id="s34-3-4">34.3.4 Other Alphabets</h4>
+
+<p>Any letters work, in either half: Cyrillic, Greek, Arabic, Chinese, Tifinagh, emoji, anything that's a standard Unicode character. The skin only swaps the two spans, so it doesn't care what's in them. Type or paste the words in as they are. Here's Russian, then Tamazight written in Tifinagh:</p>
+
+<p>"<a class="tl" href="#t4"><span class="orig">Привет</span><span class="tltn"><span class="hide"> (</span>Hello<span class="hide">)</span></span></a>," Ilya said.</p>
+
+<p>The sign on the door said <a class="tl" href="#t5"><span class="orig">ⴰⵣⵓⵍ</span><span class="tltn"><span class="hide"> (</span>Hello<span class="hide">)</span></span></a>.</p>
+
+<pre><code>&lt;p&gt;"&lt;a class="tl" href="#t4"&gt;&lt;span class="orig"&gt;Привет&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;Hello&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;," Ilya said.&lt;/p&gt;
+
+&lt;p&gt;The sign on the door said &lt;a class="tl" href="#t5"&gt;&lt;span class="orig"&gt;ⴰⵣⵓⵍ&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;Hello&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;</code></pre>
+
+<p>Right-to-left writing, like Arabic and Hebrew, works too, and reads right to left inside the dotted line. Straight and curly quotes and apostrophes are fine in either half as well.</p>
+
+<p>The one thing that depends on the reader is the font: their phone or computer needs a font with those letters in it, or they'll see empty boxes instead. Almost every device has fonts for the common alphabets. For rarer ones, like Tifinagh, it depends on the device, though most recent phones and computers have them.</p>
+
+<h4 id="s34-3-5">34.3.5 Keeping the Numbers Unique</h4>
 
 <p>Keep the numbers going across the whole fic rather than starting again each chapter, because readers can choose to see every chapter on one page. Two translations with the same number still work, but tapping one on a phone can open the other.</p>
 
