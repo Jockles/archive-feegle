@@ -396,8 +396,9 @@
 #workskin .gm .pfp.pfp-luca { background-image: linear-gradient(135deg, #f6b26b, #e06666); }
 #workskin .dc .pfp.pfp-luca { background-image: linear-gradient(135deg, #8e7cc3, #6fa8dc); }
 
-/* 3. Name colour (every profile): for WhatsApp group names, Discord usernames and the name at the top of a Discord DM */
-#workskin .wa .who.pfp-luca, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }
+/* 3. Name colour (every profile): for WhatsApp group names, the name and side line of a WhatsApp quoted reply, Discord usernames and the name at the top of a Discord DM */
+#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }
+#workskin .wa .quote:has(.pfp-luca) { border-left-color: #1f9e89; }
 
 /* 4. A different name colour for one app */
 #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #e8734a; }
@@ -460,7 +461,8 @@
 
 /* PROFILE: Stan */
 #workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/12/05/stanpfp.png); }
-#workskin .wa .who.pfp-stan, #workskin .dc .who.pfp-stan, #workskin .dc .chat-name.pfp-stan { color: #d2782a; }
+#workskin .wa .who.pfp-stan, #workskin .wa .quote:has(.pfp-stan) b, #workskin .dc .who.pfp-stan, #workskin .dc .chat-name.pfp-stan { color: #d2782a; }
+#workskin .wa .quote:has(.pfp-stan) { border-left-color: #d2782a; }
 #workskin .name.pfp-stan::before { content: "Stan"; }
 #workskin .handle.pfp-stan::after { content: "PuckStan"; }
 #workskin .email.pfp-stan::after { content: "Puckstan@gmail.com"; }
@@ -468,7 +470,8 @@
 /* PROFILE: Yuna - with a second email address for work, acc-work. Add the acc- name:
    <span class="email pfp-yuna acc-work"> */
 #workskin .pfp.pfp-yuna { background-color: #7d4fb0; }
-#workskin .wa .who.pfp-yuna, #workskin .dc .who.pfp-yuna, #workskin .dc .chat-name.pfp-yuna { color: #9a62d0; }
+#workskin .wa .who.pfp-yuna, #workskin .wa .quote:has(.pfp-yuna) b, #workskin .dc .who.pfp-yuna, #workskin .dc .chat-name.pfp-yuna { color: #9a62d0; }
+#workskin .wa .quote:has(.pfp-yuna) { border-left-color: #9a62d0; }
 #workskin .name.pfp-yuna::before { content: "Yuna"; }
 #workskin .pov-shane .name.pfp-yuna::before { content: "Mom"; }
 #workskin .handle.pfp-yuna::after { content: "MetrosMomager"; }
@@ -479,7 +482,8 @@
 
 /* PROFILE: Zim */
 #workskin .pfp.pfp-zim { background-color: #4a6a8f; }
-#workskin .wa .who.pfp-zim, #workskin .dc .who.pfp-zim, #workskin .dc .chat-name.pfp-zim { color: #5d84b3; }
+#workskin .wa .who.pfp-zim, #workskin .wa .quote:has(.pfp-zim) b, #workskin .dc .who.pfp-zim, #workskin .dc .chat-name.pfp-zim { color: #5d84b3; }
+#workskin .wa .quote:has(.pfp-zim) { border-left-color: #5d84b3; }
 #workskin .name.pfp-zim::before { content: "Jack Zimmerman"; }
 #workskin .tw .name.pfp-zim::before, #workskin .tw-reply .name.pfp-zim::before, #workskin .twdm .name.pfp-zim::before, #workskin .twc12 .name.pfp-zim::before, #workskin .twc16 .name.pfp-zim::before { content: "Zim"; }
 #workskin .handle.pfp-zim::after { content: "JackZim"; }
@@ -497,7 +501,8 @@
 #workskin .ig .pfp.pfp-holster, #workskin .igdm .pfp.pfp-holster { background-color: #c13584; color: #ffffff; }
 #workskin .tb .pfp.pfp-holster { background-color: #35465c; color: #ffffff; }
 #workskin .dc .pfp.pfp-holster { background-color: #5865f2; color: #ffffff; }
-#workskin .wa .who.pfp-holster, #workskin .dc .who.pfp-holster, #workskin .dc .chat-name.pfp-holster { color: #1aa386; }
+#workskin .wa .who.pfp-holster, #workskin .wa .quote:has(.pfp-holster) b, #workskin .dc .who.pfp-holster, #workskin .dc .chat-name.pfp-holster { color: #1aa386; }
+#workskin .wa .quote:has(.pfp-holster) { border-left-color: #1aa386; }
 #workskin .name.pfp-holster::before { content: "Holster"; }
 #workskin .handle.pfp-holster::after { content: "HolsterInLaw"; }
 #workskin .email.pfp-holster::after { content: "birka@samwellU.edu"; }
@@ -505,7 +510,8 @@
 /* PROFILE: Hayden - no picture, just his initials in a blue circle */
 #workskin .pfp.pfp-hayden { background-color: #3b5ea8; color: #ffffff; }
 #workskin .pfp.pfp-hayden::before { content: "HP"; }
-#workskin .wa .who.pfp-hayden, #workskin .dc .who.pfp-hayden, #workskin .dc .chat-name.pfp-hayden { color: #4f74c4; }
+#workskin .wa .who.pfp-hayden, #workskin .wa .quote:has(.pfp-hayden) b, #workskin .dc .who.pfp-hayden, #workskin .dc .chat-name.pfp-hayden { color: #4f74c4; }
+#workskin .wa .quote:has(.pfp-hayden) { border-left-color: #4f74c4; }
 #workskin .name.pfp-hayden::before { content: "Hayden"; }
 #workskin .handle.pfp-hayden::after { content: "haydenpike"; }
 #workskin .ig .handle.pfp-hayden::after, #workskin .igdm .handle.pfp-hayden::after { content: "hayden.pike"; }
@@ -516,7 +522,8 @@
 
 /* PROFILE: Rose - her public accounts (Twitter/X and Instagram) use her full name, and she has a private second account on Instagram, acc-private. */
 #workskin .pfp.pfp-rose { background-color: #c2416b; background-image: url(https://images.squidge.org/images/2026/12/05/RoseHeadshot.jpg); }
-#workskin .wa .who.pfp-rose, #workskin .dc .who.pfp-rose, #workskin .dc .chat-name.pfp-rose { color: #d6336c; }
+#workskin .wa .who.pfp-rose, #workskin .wa .quote:has(.pfp-rose) b, #workskin .dc .who.pfp-rose, #workskin .dc .chat-name.pfp-rose { color: #d6336c; }
+#workskin .wa .quote:has(.pfp-rose) { border-left-color: #d6336c; }
 #workskin .name.pfp-rose::before { content: "Rose"; }
 #workskin .tw .name.pfp-rose::before, #workskin .tw-reply .name.pfp-rose::before, #workskin .twdm .name.pfp-rose::before, #workskin .ig .name.pfp-rose::before, #workskin .igdm .name.pfp-rose::before, #workskin .twc12 .name.pfp-rose::before, #workskin .twc16 .name.pfp-rose::before { content: "Rose Landry"; }
 #workskin .handle.pfp-rose::after { content: "PoseyRosey"; }
@@ -537,7 +544,8 @@
 
 /* PROFILE: Shane */
 #workskin .pfp.pfp-shane { background-image: url(https://images.squidge.org/images/2026/12/05/ShaneHockey.png); }
-#workskin .wa .who.pfp-shane, #workskin .dc .who.pfp-shane, #workskin .dc .chat-name.pfp-shane { color: #3a7bd5; }
+#workskin .wa .who.pfp-shane, #workskin .wa .quote:has(.pfp-shane) b, #workskin .dc .who.pfp-shane, #workskin .dc .chat-name.pfp-shane { color: #3a7bd5; }
+#workskin .wa .quote:has(.pfp-shane) { border-left-color: #3a7bd5; }
 #workskin .name.pfp-shane::before { content: "Shane"; }
 #workskin .pov-ilya .name.pfp-shane::before { content: "Jane"; }
 #workskin .handle.pfp-shane::after { content: "ShaneHollanderHockeyPlayer"; }
@@ -559,7 +567,8 @@
 #workskin .gm .pfp.pfp-ilya, #workskin .mail .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/Ilyapfp3.png); }
 #workskin .dc .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/ilyapfp6.png); }
 #workskin .fb .pfp.pfp-ilya, #workskin .fb-feed .pfp.pfp-ilya, #workskin .fbm .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/ilyapfp7.png); }
-#workskin .wa .who.pfp-ilya, #workskin .dc .who.pfp-ilya, #workskin .dc .chat-name.pfp-ilya { color: #d65548; }
+#workskin .wa .who.pfp-ilya, #workskin .wa .quote:has(.pfp-ilya) b, #workskin .dc .who.pfp-ilya, #workskin .dc .chat-name.pfp-ilya { color: #d65548; }
+#workskin .wa .quote:has(.pfp-ilya) { border-left-color: #d65548; }
 #workskin .name.pfp-ilya::before { content: "Ilya"; }
 #workskin .pov-shane .name.pfp-ilya::before { content: "Lily"; }
 #workskin .handle.pfp-ilya::after { content: "irozanov"; }
