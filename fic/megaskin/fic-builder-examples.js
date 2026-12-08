@@ -81,7 +81,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "iMessage: a group chat",
-    cast: [{ name: "Shane", profile: "shane" }, { name: "Hayden" }, { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter" }, { name: "Max" }, { name: "Ryan" }, { name: "Wyatt" }, { name: "Ilya" }],
+    cast: [{ name: "Shane", profile: "shane" }, { name: "Hayden", profile: "hayden" }, { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter" }, { name: "Max" }, { name: "Ryan" }, { name: "Wyatt" }, { name: "Ilya" }],
     chat: { povCls: false, type: "imsg", pov: "Shane", group: true, title: "gays and europeans (and hayden)", sub: "iMessage group", bar: "typed", barText: "he cried because he scored. happy tears" },
     msgs: [
       ["sys", "Today 6:12 AM"],
@@ -140,7 +140,7 @@ window.FB_EXAMPLES = [
       { name: "Ilya", profile: "ilya" },
       { name: "Rose", colour: "1", num: "+353 85 123 4567", land: true, pic: "https://images.squidge.org/images/2026/12/05/Roseclose.jpg",
         alt: "Profile picture of Rose, a close-up photo of a rose" }, // not saved on Ilya's phone
-      { name: "Hayden", colour: "4", initials: "HP" },
+      { name: "Hayden", profile: "hayden" },
       { name: "Jane", colour: "3", pic: "https://images.squidge.org/images/2026/12/05/Lavender_Flower_Closeup.jpg",
         alt: "Profile picture of Jane, a lavender flower" }, // Shane, saved as Jane on Ilya's phone
       { name: "Jackie Pike", colour: "9", initials: "JP" } // only in the chat as a shared contact
@@ -273,7 +273,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Twitter/X: a group DM",
-    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Hayden", colour: "4", initials: "HP" }, { name: "Shane", profile: "shane" },
+    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Hayden", profile: "hayden" }, { name: "Shane", profile: "shane" },
       { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter" }],
     chat: { type: "twdm", pov: "Ilya", group: true, title: "Rookie Dinner", gp: { colour: "3", showInitials: true, initials: "RD", pic: "", alt: "", land: false }, plainNames: true,
       bar: "typed", barText: "still not agreeing", cursor: true, nav: true, badge: "3" },
@@ -288,32 +288,32 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Classic Twitter: a 2012-15 timeline",
-    cast: [{ name: "Stan", profile: "stan" }, { name: "Zim", profile: "zim" }, { name: "Luca", profile: "luca" }, { name: "Rose", profile: "rose" }],
+    cast: [{ name: "Stan", profile: "stan" }, { name: "Zim", colour: "10", initials: "JZ", handle: "ZimBits" }, { name: "Luca", profile: "luca" }, { name: "Rose", profile: "rose" }],
     chat: { type: "twfeed", era: "tw2012", pov: "Stan", twcNav: true, twcBird: true },
     msgs: [
       ["Stan", "Shane Hollander on the ice in practice today. The rookie looks fast #hockey", { time: "33m" }],
-      ["Zim", "Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate", { time: "1h", label: "Retweeted by Holster" }],
+      ["Zim", "Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate", { verified: true, time: "1h", label: "Retweeted by Holster" }],
       ["Luca", "my cat has learnt to open the fridge. send help <<twitpic.com/c4tfr1dg3>>", { time: "2h", hideName: "Luca" }],
       ["Rose", "Table read done. Coffee count: four. Scenes I cried in: also four", { time: "3h" }]
     ]
   },
   {
     label: "Classic Twitter: a 2012-15 tweet and its replies",
-    cast: [{ name: "Stan", profile: "stan" }, { name: "Ilya", profile: "ilya" }, { name: "Zim", profile: "zim" }],
+    cast: [{ name: "Stan", profile: "stan" }, { name: "Ilya", profile: "ilya" }, { name: "Zim", colour: "10", initials: "JZ", handle: "ZimBits" }],
     chat: { type: "twthread", era: "tw2012", pov: "Stan", bar: "empty", barText: "Reply to Ilya Rozanov", twcNav: true },
     msgs: [
       ["Stan", "Shane Hollander on the ice in practice today. The rookie looks fast #hockey", { time: "33m" }],
       ["Ilya", "@PuckStan he is not that fast. I have seen faster. I am faster", { big: true, date: "8/2/13, 2:26 PM", reposts: "11", likes: "17" }],
-      ["Zim", "@irozanov @PuckStan said the man who fell over at the blue line yesterday", { time: "16m" }],
+      ["Zim", "@irozanov @PuckStan said the man who fell over at the blue line yesterday", { verified: true, time: "16m" }],
       ["Stan", "@irozanov sure mate", { time: "9m" }]
     ]
   },
   {
     label: "Classic Twitter: a 2016-19 timeline",
-    cast: [{ name: "Shane", profile: "shane" }, { name: "Zim", profile: "zim" }, { name: "Holster", profile: "holster" }, { name: "Rose", profile: "rose" }, { name: "Stan", profile: "stan" }],
+    cast: [{ name: "Shane", profile: "shane" }, { name: "Zim", colour: "10", initials: "JZ", handle: "ZimBits" }, { name: "Holster", profile: "holster" }, { name: "Rose", profile: "rose" }, { name: "Stan", profile: "stan" }],
     chat: { type: "twfeed", era: "tw2016", pov: "Shane", badge: "3", twcNav: true },
     msgs: [
-      ["Zim", "Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. #preseason", { time: "3h", label: "Shane Hollander Retweeted",
+      ["Zim", "Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. #preseason", { verified: true, time: "3h", label: "Shane Hollander Retweeted",
         hasPics: true, photos: [{ url: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", alt: "A blurry photo of rookie camp on the ice" }], replies: "14", reposts: "52", likes: "310" }],
       ["Holster", "nearly lost my lunch watching Shane try and swing a baseball bat", { time: "33m", chain: true, replies: "7", reposts: "27", likes: "173" }],
       ["Rose", "now you know how it feels watching you try to play defence", { time: "27s", replying: "@HolsterInLaw", reposts: "1", likes: "8", liked: true }],
@@ -323,12 +323,12 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Classic Twitter: a 2016-19 tweet and its replies",
-    cast: [{ name: "Stan", profile: "stan" }, { name: "Zim", profile: "zim" }, { name: "Holster", profile: "holster" }, { name: "Ilya", profile: "ilya" }],
+    cast: [{ name: "Stan", profile: "stan" }, { name: "Zim", colour: "10", initials: "JZ", handle: "ZimBits" }, { name: "Holster", profile: "holster" }, { name: "Ilya", profile: "ilya" }],
     chat: { type: "twthread", era: "tw2016", pov: "Stan", bar: "empty", badge: "3", twcNav: true },
     msgs: [
       ["Stan", "If there's one thing I've learnt it's that you're always right", { time: "5m", chain: true,
         hasQuote: true, qName: "Zim", qHandle: "ZimBits", qText: "Biggest robbery of the season. That was offside and everyone in the building knew it", replies: "21", reposts: "160", likes: "593" }],
-      ["Zim", "love you too, Stan", { big: true, replying: "@PuckStan", date: "10:09 PM · 4/3/18 · Twitter for iPhone", reposts: "88", likes: "1,204" }],
+      ["Zim", "love you too, Stan", { verified: true, big: true, replying: "@PuckStan", date: "10:09 PM · 4/3/18 · Twitter for iPhone", reposts: "88", likes: "1,204" }],
       ["Holster", "this is the most romantic thing that has ever happened on this website", { time: "2m", replying: "@ZimBits @PuckStan", replies: "1", likes: "42" }],
       ["Ilya", "it was not offside", { time: "1m", replying: "@ZimBits @PuckStan", replies: "4", reposts: "2", likes: "9" }]
     ]
@@ -337,7 +337,7 @@ window.FB_EXAMPLES = [
     label: "Instagram: a feed",
     cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife", handle: "hollanderswife" }] },
       { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }, { name: "Luca", profile: "luca" }, { name: "Yuna", profile: "yuna" },
-      { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter", ighandle: "scott.h" }, { name: "Hayden", colour: "4", initials: "HP", ighandle: "hayden.pike" },
+      { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter", ighandle: "scott.h" }, { name: "Hayden", profile: "hayden" },
       { name: "Kip Grady", colour: "7", ighandle: "smudged.charcoal" },
       { name: "gemma_bakes", colour: "5", pic: ROSEPIC, alt: "Profile picture of Gemma, a close-up photo of a rose", land: true },
       { name: "shane.h", colour: "1", pic: ROSEPIC, alt: "Profile picture of shane.h", land: true },
@@ -408,7 +408,7 @@ window.FB_EXAMPLES = [
   {
     label: "Instagram: a group DM",
     cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" },
-      { name: "Hayden", colour: "4", initials: "HP", ighandle: "hayden.pike" }],
+      { name: "Hayden", profile: "hayden" }],
     chat: { type: "igdm", pov: "Ilya", group: true, title: "gala committee 🥂", sub: "2 active 2h ago", app: true, chev: true,
       bar: "typed", barText: "wait who said there was garlic bread" },
     msgs: [
@@ -436,10 +436,10 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Classic Instagram: a 2016-20 feed",
-    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
+    cast: [{ name: "Ilya", profile: "ilya" }, { name: "Rose", pic: "https://images.squidge.org/images/2026/12/05/RoseHeadshot.jpg", alt: "Profile picture of Rose Landry", ighandle: "RoseLandry" }, { name: "Shane", profile: "shane" }],
     chat: { type: "igfeed", era: "igc16", pov: "Ilya", top: "new", igStories: true, myStory: true, stories: "Rose\nShane", igNav: true },
     msgs: [
-      ["Rose", "night shoots. send snacks", { time: "2 hours ago", under: "Los Angeles, California", capName: "RoseLandry",
+      ["Rose", "night shoots. send snacks", { verified: true, time: "2 hours ago", under: "Los Angeles, California", capName: "RoseLandry",
         photos: [{ desc: "A photo of a film set at night, with a ring of lights round an empty chair" }], likes: "9,804", likesLine: "count", cmCount: "210", comments: "shane.h: on their way" }],
       ["Shane", "lunch, then the market 🍓 <<#offseason>>", { time: "1 day ago", under: "Ottawa, Ontario", capName: "shanehollanderhockeyplayer",
         photos: [{ url: "https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg", alt: "A toasted sandwich and red cabbage on a plate" },
@@ -476,7 +476,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Old style Tumblr post: a reblog chain",
-    cast: [{name: "Rose", profile: "rose"}, {name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
+    cast: [{name: "Rose", pic: "https://images.squidge.org/images/2026/12/05/RosePriv.jpg", alt: "Profile picture of Rose Landry", tbhandle: "PoseyRosey"}, {name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
     chat: {type: "tbold"},
     msgs: [
       ["Rose", "this is the content I'm here for", {time: "10y ago", tbChain: [{who: "luca-blogs-things", text: "hot take: the zamboni driver is the most powerful person in any building"}, {who: "Shane", text: "he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word"}, {who: "Ilya", text: "I was there. It was a very big sandwich. He was right to finish it"}], oldStyle: true, viaFirst: true, via: "via Tumblr for iPhone", notes: "4,812", tbLike: true, notesDate: "Mar 16th, 2014", side: true}],

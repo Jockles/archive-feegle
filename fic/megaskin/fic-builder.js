@@ -21,7 +21,7 @@
 
   var EXAMPLES = [
     ["shane", "Shane"], ["ilya", "Ilya"], ["luca", "Luca"], ["rose", "Rose"],
-    ["yuna", "Yuna"], ["zim", "Jack Zimmerman"], ["holster", "Holster"], ["stan", "Stan"]
+    ["yuna", "Yuna"], ["hayden", "Hayden"], ["zim", "Jack Zimmerman"], ["holster", "Holster"], ["stan", "Stan"]
   ];
   var COLOURS = { 1: "#b8651f", 2: "#5f6368", 3: "#b03a6f", 4: "#1f8a72", 5: "#2f68c8",
     6: "#7b52c4", 7: "#c0392b", 8: "#4a8a25", 9: "#9a7412", 10: "#1f7fa3" };
