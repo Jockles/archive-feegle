@@ -2892,8 +2892,8 @@
     "blocks.N.msgs.N.tbChain.N.photos.N.land:tb": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
     "blocks.N.msgs.N.rows:tb": "How many pictures go in each row, top to bottom. '1 2' is one big picture, then two side by side.",
     "blocks.N.msgs.N.tbChain.N.rows:tb": "How many pictures go in each row, top to bottom. '1 2' is one big picture, then two side by side.",
-    "blocks.N.msgs.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below.",
-    "blocks.N.msgs.N.tbChain.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below.",
+    "blocks.N.msgs.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below. On Tumblr only the original post can have a video, not a reblog.",
+    "blocks.N.msgs.N.tbChain.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below. On Tumblr only the original post can have a video, not a reblog.",
     "blocks.N.msgs.N.dcVideoSrc:tb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
     "blocks.N.msgs.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
     "blocks.N.msgs.N.tbChain.N.dcVideoSrc:tb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
@@ -3735,8 +3735,9 @@
       (isProfile(c) ? accField(X + ".acc", c, "tb") : "");
   }
   // a video, added like a picture: a still (the first picture, with a play button) or the real thing
+  // (only an original post can have one: op; one already there stays, so it can be taken off)
   // act is the end of the buttons' names (the post, or which reblog)
-  function tbVidBtn(x, act) { return x.vidMode ? "" : " " + btn("tbv-add:" + act, "+ Video"); }
+  function tbVidBtn(x, act, op) { return x.vidMode || !op ? "" : " " + btn("tbv-add:" + act, "+ Video"); }
   function tbVidFields(P, x, act) {
     if (!x.vidMode) return "";
     var h = '<div class="fb-row">' + field(P + ".vidMode", "Video", { type: "select", re: true, options: [["still", "A still with a play button (the first picture)"], ["real", "A video that really plays (its embed code or link)"]] }) +
@@ -3752,7 +3753,7 @@
       return '<div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)" }) +
         field(K + ".land", "Landscape", { type: "check" }) + btn("tbrp-del:" + bi + ":" + mi + ":" + k + ":" + j, "&times;", "Remove") + "</div>";
     }).join("");
-    h += btn("tbrp-add:" + bi + ":" + mi + ":" + k, "+ Picture") + tbVidBtn(e, bi + ":" + mi + ":" + k);
+    h += btn("tbrp-add:" + bi + ":" + mi + ":" + k, "+ Picture") + tbVidBtn(e, bi + ":" + mi + ":" + k, k === 0);
     if (e.photos.length > 1 && e.vidMode !== "still") h += field(X + ".rows", "", { ph: "Pictures per row: 1 2" });
     return h + tbVidFields(X, e, bi + ":" + mi + ":" + k);
   }
@@ -3820,7 +3821,7 @@
     else h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, true, lastName) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div>" +
       (quietBox ? "" : '<div class="fb-row">' + field(P + ".from", "", { type: "select", re: true, options: castOptions() }) + "</div>" + (isProfile(c) ? accField(P + ".acc", c, "tb") : "")) +
       field(P + ".text", "", { type: "area", rows: 2, ph: chain ? "What they added (leave it empty for a reblog with no comment)" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }) +
-      pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi) + tbVidFields(P, m, bi + ":" + mi) +
+      pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi, !chain) + tbVidFields(P, m, bi + ":" + mi) +
       (m.photos.length > 1 && m.vidMode !== "still" ? field(P + ".rows", "Pictures per row", { ph: "1 2 (one, then two side by side)" }) : "") + "</div>");
     h.push(btn("tbr-add:" + bi + ":" + mi, "+ Reblog") + (chain ? "</div>" : "") + rbFields);
     if (m.open) {
