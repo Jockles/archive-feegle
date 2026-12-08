@@ -13,7 +13,7 @@
   line-height: 1.5;
 }
 /* Header row of a post or of one reblog: picture, name + small grey line, optional Follow, dots.
-   Use <div class="top"> for the post, <div class="tb-blog"> inside each reblog. */
+   Use <p class="top"> for the post, <p class="tb-blog"> inside each reblog. */
 #workskin .tb .top,
 #workskin .tb .tb-blog {
   display: block;
