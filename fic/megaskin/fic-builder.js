@@ -1332,6 +1332,8 @@
     });
     x.text = lines.join("\n");
   }
+  // Tumblr words: **bold** and *italics* as well
+  function tbFmt(text) { return fmt(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>"); }
   function tbParas(text, x) {
     var L = [], put = false, lines = t(text).split(/\n/).map(t).filter(Boolean), all = x && !(x.vidMode === "real" && t(x.dcVideoSrc)) && x.vidMode !== "still" ? x.photos || [] : [], used = [];
     lines.forEach(function (line) { var k = line.match(/^\[picture (\d+)\]$/); if (k && all[k[1] - 1]) used.push(all[k[1] - 1]); });
@@ -1340,7 +1342,7 @@
       var k = line.match(/^\[picture (\d+)\]$/);
       if (line === "[photos]") { L = L.concat(rest); put = true; }
       else if (k) { if (all[k[1] - 1]) L = L.concat(tbPhotos({}, [all[k[1] - 1]])); }
-      else L.push("<p>" + fmt(line) + "</p>");
+      else L.push("<p>" + tbFmt(line) + "</p>");
     });
     return put ? L : L.concat(rest);
   }
@@ -1351,12 +1353,14 @@
   // an original post: just its words
   // a reblog chain: each blog's name, then a box holding the post they reblogged and what they added (the original post's words in a box of their own);
   // the newest blog's words go last, with no name or box (the top line says who)
-  function tbNest(chain, m, own) {
-    if (!chain.length) return own; // an original post: just its words (the top line says who)
+  // (orig: an ask, quote or chat, which goes with the first post: innermost, before its words)
+  function tbNest(chain, m, own, orig) {
+    orig = orig || [];
+    if (!chain.length) return orig.concat(own); // an original post: just its words (the top line says who)
     var unit = [];
-    chain.forEach(function (e) {
+    chain.forEach(function (e, i) {
       var c = char(e.who);
-      unit = tbSaid(c, accOf(c, e.acc, "tb")).concat(['<div class="tb-quoted">'], unit, tbParas(e.text, e), ["</div>"]);
+      unit = tbSaid(c, accOf(c, e.acc, "tb")).concat(['<div class="tb-quoted">'], unit, i ? [] : orig, tbParas(e.text, e), ["</div>"]);
     });
     return unit.concat(own);
   }
@@ -1377,23 +1381,25 @@
     if (!m.noTop && c) L = L.concat(tbBlogLine("top", { who: m.from, acc: m.acc, reblog: m.reblog && !tbIsOld(b, m), follow: m.follow, checks: tbIsOld(b, m) ? "" : m.checks, noMenu: m.noMenu, quiet: quiet ? rbFrom : "" },
       (t(m.rbFrom) && !quiet ? "Reblogged <b>" + esc(t(m.rbFrom)) + "</b> &middot; " : "") + esc(t(m.time))));
     var T = [];
-    if (t(m.title)) T.push('<p class="tb-title">' + fmt(t(m.title)) + "</p>");
+    if (t(m.title)) T.push('<p class="tb-title">' + tbFmt(t(m.title)) + "</p>");
     var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), own = dropOwn ? [] : tbParas(m.text, m), old = tbIsOld(b, m);
     // old style: with nothing added, the post is just the one they reblogged, as it was
-    if (old) { T = T.concat(tbNest(chain, m, own)); own = []; }
-    else chain.forEach(function (e) {
+    if (!old) chain.forEach(function (e) {
       T.push('<div class="tb-reblog">');
       T = T.concat(tbBlogLine("tb-blog", e, esc(t(e.time))), tbParas(e.text, e), ["</div>"]);
     });
-    if (!old) (m.asks || []).forEach(function (q) {
+    // an ask, quote or chat: after any reblogs on a new-style post; with the first post on an old-style one
+    var T0 = T; T = [];
+    (m.asks || []).forEach(function (q) {
       var qc = char(q.who); if (!qc) return;
       var qa = accOf(qc, q.acc, "tb");
       T.push('<div class="tb-ask">', '<p class="tb-asker">' + tbAskPfp(qc, qa) + '<span class="hide"> </span><b>' + tbNameHTML(qc, qa) + "</b> " + esc(t(q.verb) || "asked") + ":</p>");
       T = T.concat(tbParas(q.text), ["</div>"]);
     });
-    if (t(m.quote) && !old) { T.push('<p class="quote">' + fmt(t(m.quote)) + "</p>"); if (t(m.source)) T.push('<p class="tb-source">&mdash; ' + fmt(t(m.source)) + "</p>"); }
+    if (t(m.quote)) { T.push('<p class="quote">' + tbFmt(t(m.quote)) + "</p>"); if (t(m.source)) T.push('<p class="tb-source">&mdash; ' + tbFmt(t(m.source)) + "</p>"); }
     var chat = t(m.chat).split(/\n/).map(t).filter(Boolean);
-    if (chat.length && !old) T = T.concat(['<div class="tb-chat">'], chat.map(function (l) { var k = l.match(/^([^:]+):\s*(.*)$/); return k ? "<p><b>" + esc(k[1]) + ":</b> " + fmt(k[2]) + "</p>" : "<p>" + fmt(l) + "</p>"; }), ["</div>"]);
+    if (chat.length) T = T.concat(['<div class="tb-chat">'], chat.map(function (l) { var k = l.match(/^([^:]+):\s*(.*)$/); return k ? "<p><b>" + esc(k[1]) + ":</b> " + tbFmt(k[2]) + "</p>" : "<p>" + tbFmt(l) + "</p>"; }), ["</div>"]);
+    if (old) { T = T0.concat(tbNest(chain, m, own, T)); own = []; } else T = T0.concat(T);
     T = T.concat(own);
     // a poll goes last, after the words (old Tumblr had no polls, but one can still go on an old-style post)
     if (t(m.poll) && has(m, "hasPoll")) { pollTb = { who: char(m.pollVoter) }; try { T = T.concat(twPoll(m)); } finally { pollTb = null; } }
@@ -2863,7 +2869,7 @@
     "blocks.N.msgs.N.acc:tb": "If this character has more than one Tumblr blog in their profile, pick which one posted this.",
     "blocks.N.msgs.N.time:tb": "How long ago it was posted, like '2h ago', next to the name at the top.",
     "blocks.N.msgs.N.title:tb": "A title in big letters, above the rest of the post.",
-    "blocks.N.msgs.N.text:tb": "What they posted, one paragraph per line. On a reblog it's what they added at the bottom: leave it empty for a reblog with nothing added. A line saying [photos] is where the pictures go, or [picture 2] for just one of them.",
+    "blocks.N.msgs.N.text:tb": "What they posted, one paragraph per line. On a reblog it's what they added at the bottom: leave it empty for a reblog with nothing added. A line saying [photos] is where the pictures go, or [picture 2] for just one of them. **Two stars** round words make them bold, *one star* italics.",
     "blocks.N.msgs.N.oldStyle:tb": "Shows this post the old way, with each reblog in a box inside the next. It needs the Old Style Tumblr Posts CSS too.",
     "blocks.N.msgs.N.rbQuiet:tb": "A reblog with nothing added. The top line says who reblogged it from whom, in grey. Pick both blogs here.",
     "blocks.N.msgs.N.rbFrom:tb": "The blog this was reblogged from. On new style it shows by the time. On old style the top line works it out from the reblog before, so only fill this in to change it.",
@@ -2873,7 +2879,7 @@
     "blocks.N.msgs.N.checks:tb": "Checkmarks after the name, like the ones bought from Tumblr's shop. New style only. If their profile already has checkmarks, they'll show twice. To take checkmarks off a profile, edit the profile itself.",
     "blocks.N.msgs.N.side:tb": "On a wide screen, the blog's picture sits outside the post, on the left, like the old desktop dashboard.",
     "blocks.N.msgs.N.tbChain.N.who:tb": "Who wrote this part. The first one is the original post, and each one after it reblogged the one before and added something. The blog at the top of the post comes last.",
-    "blocks.N.msgs.N.tbChain.N.text:tb": "What they wrote, one paragraph per line. A line saying [photos] is where the pictures go, or [picture 2] for just one of them.",
+    "blocks.N.msgs.N.tbChain.N.text:tb": "What they wrote, one paragraph per line. A line saying [photos] is where the pictures go, or [picture 2] for just one of them. **Two stars** round words make them bold, *one star* italics.",
     "blocks.N.msgs.N.tbChain.N.time:tb": "How long ago they posted it, next to their name.",
     "blocks.N.msgs.N.tbChain.N.reblog:tb": "A little green reblog arrow on their picture.",
     "blocks.N.msgs.N.tbChain.N.follow:tb": "A Follow button by their name.",
@@ -2892,10 +2898,10 @@
     "blocks.N.msgs.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
     "blocks.N.msgs.N.tbChain.N.dcVideoSrc:tb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
     "blocks.N.msgs.N.tbChain.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
-    "blocks.N.msgs.N.asks.N.who:tb": "An ask: who sent it, and whether they asked or answered. Their words go in the box below. New style only.",
+    "blocks.N.msgs.N.asks.N.who:tb": "An ask: who sent it, and whether they asked or answered. Their words go in the box below. On an old-style reblog it goes in the first post's box.",
     "blocks.N.msgs.N.asks.N.text:tb": "What they asked, one paragraph per line.",
-    "blocks.N.msgs.N.quote:tb": "A quote post: the quote in big letters, then who said it. New style only.",
-    "blocks.N.msgs.N.chat:tb": "A chat post: one line each, with the name, a colon, then what they said. New style only.",
+    "blocks.N.msgs.N.quote:tb": "A quote post: the quote in big letters, then who said it. On an old-style reblog it goes in the first post's box.",
+    "blocks.N.msgs.N.chat:tb": "A chat post: one line each, with the name, a colon, then what they said. On an old-style reblog it goes in the first post's box.",
     "blocks.N.msgs.N.hasPoll:tb": "Adds a poll after the words. Polls are new style only: an old style post keeps one it already has.",
     "blocks.N.msgs.N.poll:tb": "One option per line. For a finished or tappable poll, put the percentage after each one, like 'At the rink 31%'.",
     "blocks.N.msgs.N.pollinfo:tb": "The grey line under the poll, like '179 votes · 13 minutes left'.",
@@ -3819,7 +3825,7 @@
     h.push(btn("tbr-add:" + bi + ":" + mi, "+ Reblog") + (chain ? "</div>" : "") + rbFields);
     if (m.open) {
       h.push('<div class="fb-extras">');
-      if (!old) {
+      {
         h.push('<h4 class="fb-h">Asks</h4>');
         m.asks.forEach(function (q, k) {
           var X = P + ".asks." + k, qc = char(q.who);
@@ -6629,11 +6635,20 @@
     var det = wk.shift(); if (wk.length || det && !is(det, "span.detail")) no();
     return det || null;
   }
+  // and back: <b> and <i> as their shortcuts
+  function tbTextBack(nodes) {
+    return nodes.map(function (n) {
+      if (n.nodeType === 3) return n.nodeValue;
+      if (is(n, "b") && !n.attributes.length) return "**" + tbTextBack(inl(n)) + "**";
+      if (is(n, "i") && !n.attributes.length) return "*" + tbTextBack(inl(n)) + "*";
+      return textBack([n]);
+    }).join("").replace(/^\s+|\s+$/g, "");
+  }
   // plain paragraphs (and one photos box, marked [photos] in the words)
   function tbParasBack(ns, m) {
     var lines = [], seen = false, boxes = ns.filter(function (n) { return is(n, "div.photos"); });
     ns.forEach(function (n, i) {
-      if (is(n, "p") && !n.className) lines.push(textBack(inl(n)));
+      if (is(n, "p") && !n.className) lines.push(tbTextBack(inl(n)));
       // more than one picture box: each one before the last box at the end is a single picture, at a [picture N] line
       else if (m && is(n, "div.photos") && boxes.length > 1 && !(n === boxes[boxes.length - 1] && i === ns.length - 1)) {
         if (n.className !== "photos") no();
@@ -6672,7 +6687,7 @@
   // an old-style chain: a who line and a tb-quoted box, then what was added; the box can hold another the same way
   // gives the chain inside, and this blog (who, acc) with what it added (rest)
   // gives the chain (oldest first) and the words after it; an original post gives its blog (who, acc) instead
-  function tbNestBack(ns) {
+  function tbNestBack(ns, m) {
     function said(p) {
       if (!is(p, "p.who")) no();
       var sk = inl(p), nm = sk[0], colon = sk[1]; // (older ones had a colon after the name)
@@ -6683,12 +6698,35 @@
     function unit(p, box) {
       var e = said(p), ks = kids(box), inner = [];
       if (is(ks[0], "p.who") && is(ks[1], "div.tb-quoted")) { inner = unit(ks[0], ks[1]); ks = ks.slice(2); }
+      else if (m) origBack(ks, m);
       e.photos = []; e.text = tbParasBack(ks, e);
       return inner.concat([e]);
     }
     if (is(ns[1], "div.tb-quoted")) return { chain: unit(ns[0], ns[1]), rest: ns.slice(2) };
-    var o = said(ns[0]);
-    return { chain: [], who: o.who, acc: o.acc, rest: ns.slice(1) };
+    var o = said(ns[0]), rest = ns.slice(1); if (m) origBack(rest, m);
+    return { chain: [], who: o.who, acc: o.acc, rest: rest };
+  }
+  // an original post's ask, quote and chat (old style: inside the oldest blog's box)
+  function origBack(T, m) {
+    while (is(T[0], "div.tb-ask")) {
+      var ak = kids(T.shift()), asker = ak.shift(); if (!is(asker, "p.tb-asker")) no();
+      var an = inl(asker), pf = an[0], bn = an[2], vb = an[3];
+      if (an.length !== 4 || !is(pf, "span.tb-ask-pfp") || !is(an[1], "span.hide") || !is(bn, "b") || vb.nodeType !== 3) no();
+      var vm = vb.nodeValue.match(/^ (\w+):$/); if (!vm) no();
+      var qc = tbBlog(bn, pf, "ask");
+      m.asks.push({ who: qc.id, acc: tbAccOf(bn), verb: vm[1], text: tbParasBack(ak) });
+    }
+    if (is(T[0], "p.quote")) {
+      m.quote = tbTextBack(inl(T.shift()));
+      if (is(T[0], "p.tb-source")) { var src = inl(T.shift()); if (src[0].nodeType !== 3 || !/^— /.test(src[0].nodeValue)) no(); src[0].nodeValue = src[0].nodeValue.slice(2); m.source = tbTextBack(src); }
+    }
+    if (is(T[0], "div.tb-chat")) {
+      m.chat = kids(T.shift()).map(function (p) {
+        var pk = inl(p); if (!is(p, "p")) no();
+        if (is(pk[0], "b")) { var who = pk.shift().textContent; if (!/:$/.test(who)) no(); if (pk[0] && pk[0].nodeType === 3) pk[0].nodeValue = pk[0].nodeValue.replace(/^ /, ""); return who + " " + tbTextBack(pk); }
+        return tbTextBack(pk);
+      }).join("\n");
+    }
   }
   function tbPostBack(b, div) {
     var ks = kids(div), m = newMsg("", "");
@@ -6709,9 +6747,9 @@
     } else m.noTop = true;
     if (is(ks[0], "div.text")) {
       var T = kids(ks.shift());
-      if (is(T[0], "p.tb-title")) m.title = textBack(inl(T.shift()));
+      if (is(T[0], "p.tb-title")) m.title = tbTextBack(inl(T.shift()));
       if (is(T[0], "p.who")) {
-        var r = tbNestBack(T), rp = r.rest.findIndex(function (n) { return is(n, "p.opt, details.vote, div.poll"); });
+        var r = tbNestBack(T, m), rp = r.rest.findIndex(function (n) { return is(n, "p.opt, details.vote, div.poll"); });
         m.oldStyle = true; m.tbChain = r.chain;
         // (old style written by hand: an original post's name in its text)
         if (m.noTop && r.who) { m.from = r.who; m.acc = r.acc; }
@@ -6723,25 +6761,7 @@
         var d2 = tbLineBack(rk.shift(), e); e.time = d2 ? d2.textContent : ""; e.photos = []; e.text = tbParasBack(rk, e);
         m.tbChain.push(e);
       }
-      while (is(T[0], "div.tb-ask")) {
-        var ak = kids(T.shift()), asker = ak.shift(); if (!is(asker, "p.tb-asker")) no();
-        var an = inl(asker), pf = an[0], bn = an[2], vb = an[3];
-        if (an.length !== 4 || !is(pf, "span.tb-ask-pfp") || !is(an[1], "span.hide") || !is(bn, "b") || vb.nodeType !== 3) no();
-        var vm = vb.nodeValue.match(/^ (\w+):$/); if (!vm) no();
-        var qc = tbBlog(bn, pf, "ask");
-        m.asks.push({ who: qc.id, acc: tbAccOf(bn), verb: vm[1], text: tbParasBack(ak) });
-      }
-      if (is(T[0], "p.quote")) {
-        m.quote = textBack(inl(T.shift()));
-        if (is(T[0], "p.tb-source")) { var src = inl(T.shift()); if (src[0].nodeType !== 3 || !/^— /.test(src[0].nodeValue)) no(); src[0].nodeValue = src[0].nodeValue.slice(2); m.source = textBack(src); }
-      }
-      if (is(T[0], "div.tb-chat")) {
-        m.chat = kids(T.shift()).map(function (p) {
-          var pk = inl(p); if (!is(p, "p")) no();
-          if (is(pk[0], "b")) { var who = pk.shift().textContent; if (!/:$/.test(who)) no(); if (pk[0] && pk[0].nodeType === 3) pk[0].nodeValue = pk[0].nodeValue.replace(/^ /, ""); return who + " " + textBack(pk); }
-          return textBack(pk);
-        }).join("\n");
-      }
+      origBack(T, m);
       var pi = T.findIndex(function (n) { return is(n, "p.opt, details.vote, div.poll"); });
       if (pi >= 0) {
         var pn = T.slice(pi); T = T.slice(0, pi); pollTb = { who: null };
