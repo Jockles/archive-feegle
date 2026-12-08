@@ -357,6 +357,95 @@
 
 <p>It's easiest to build from the inside out. Start with the first post: its blog's <code>who</code> line, then its text in a <code>tb-quoted</code> box. Add the next reblogger's comment after the box, then wrap all of that in a new <code>tb-quoted</code> box with their <code>who</code> line above it, and so on. Stop wrapping when you get to the person whose post it is now: their comment goes last with no name or box, like Rose's.</p>
 
+<h5>Pictures in a Chain</h5>
+
+<p>Pictures and gifs go in a <code>photos</code> box, the same as on any Tumblr post (see <a href="tumblr.html#heading">Images, Videos and Links</a> in the Tumblr chapter). In a chain, put the <code>photos</code> box wherever the picture was posted: inside the box of the blog that posted it, before or after their words. Each box steps the picture in with the text, so it shrinks a little at every level.</p>
+
+<p>Here rinkrat posted a photo, Rose reblogged it with a picture of her own, and penalty-box-art reblogged Rose:</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar reblog square colour6">PB</span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <span class="tb-reblogged">penalty-box-art <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> PoseyRosey</span>
+      <span class="detail">9y ago</span>
+    </span>
+  </p>
+  <div class="text">
+    <p class="who">
+      <span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span>
+    </p>
+    <div class="tb-quoted">
+      <p class="who">
+        <span class="fake-link">rinkrat</span>
+      </p>
+      <div class="tb-quoted">
+        <div class="photos">
+          <p class="tb-row">
+            <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/ScotiaBank_Place_Inside_empty_2006.jpg" alt="An empty ice hockey arena"></span>
+          </p>
+        </div>
+        <p>nobody here yet. best time to be in any rink</p>
+      </div>
+      <div class="photos">
+        <p class="tb-row">
+          <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"></span>
+        </p>
+      </div>
+      <p>me, packed for opening night three weeks early</p>
+    </div>
+    <p>the suitcase cat is coming to every game now. those are the rules</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>2,306 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar reblog square colour6"&gt;PB&lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;span class="tb-reblogged"&gt;penalty-box-art &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; PoseyRosey&lt;/span&gt;
+      &lt;span class="detail"&gt;9y ago&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p class="who"&gt;
+      &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;div class="tb-quoted"&gt;
+      &lt;p class="who"&gt;
+        &lt;span class="fake-link"&gt;rinkrat&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="tb-quoted"&gt;
+        &lt;div class="photos"&gt;
+          &lt;p class="tb-row"&gt;
+            &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/ScotiaBank_Place_Inside_empty_2006.jpg" alt="An empty ice hockey arena"&gt;&lt;/span&gt;
+          &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;p&gt;nobody here yet. best time to be in any rink&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="photos"&gt;
+        &lt;p class="tb-row"&gt;
+          &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"&gt;&lt;/span&gt;
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p&gt;me, packed for opening night three weeks early&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;the suitcase cat is coming to every game now. those are the rules&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;2,306 notes&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
 <details>
 <summary>Options: a post with no reblogs, and titles</summary>
 
