@@ -7,7 +7,7 @@
 /* top: picture, name, time, and the ... menu on the right */
 #workskin .fb .top { position: relative; min-height: 40px; margin: 0; padding: 0.75em 2.6em 0.5em 3.95em; }
 #workskin .fb .avatar,
-#workskin .fb-feed .avatar { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background-color: #8a8d91; color: #ffffff; font-size: 0.85em; font-weight: bold; }
+#workskin .fb-feed .avatar { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background-color: #8a8d91; color: #000000; font-size: 0.85em; font-weight: bold; }
 #workskin .fb .top .avatar { position: absolute; top: 0.75em; left: 0.8em; }
 #workskin .fb .top .who { display: block; padding-top: 0.15em; font-weight: bold; }
 #workskin .fb .top .detail { display: block; color: #65676b; font-size: 0.8em; }
