@@ -375,11 +375,9 @@
   background-color: rgb(88, 101, 242);
 }
 
-/* initials are white on every circle, light or dark */
+/* initials are white on the blue circle, light or dark */
 #workskin .dc .avatar,
-#workskin .dc.theme-dark .avatar,
-#workskin .dc .face,
-#workskin .dc.theme-dark .face { color: #ffffff; }
+#workskin .dc.theme-dark .avatar { color: #ffffff; }
 
 #workskin .dc .who .time { margin-left: 0.5rem; }
 
