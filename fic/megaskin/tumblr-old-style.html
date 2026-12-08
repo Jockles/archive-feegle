@@ -58,7 +58,14 @@
       <li><a href="#s20-2-6">20.2.6 Along the Bottom</a></li>
     </ul>
   </li>
-  <li><a href="#s20-3">20.3 Everything Else</a></li>
+  <li><a href="#s20-3">20.3 Other Kinds of Post</a>
+    <ul>
+      <li><a href="#s20-3-1">20.3.1 An Ask, Reblogged</a></li>
+      <li><a href="#s20-3-2">20.3.2 A Quote Post</a></li>
+      <li><a href="#s20-3-3">20.3.3 A Chat Post</a></li>
+    </ul>
+  </li>
+  <li><a href="#s20-4">20.4 Everything Else</a></li>
 </ul>
 
 <p>Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
@@ -594,9 +601,178 @@
 
 </details>
 
-<h3 id="s20-3">20.3 Everything Else</h3>
+<h3 id="s20-3">20.3 Other Kinds of Post</h3>
 
-<p>The dash, asks and polls need the Tumblr CSS. Pictures, videos, quote and chat posts and tags work with this module alone. They're all explained in the <a href="tumblr.html">Tumblr</a> chapter. Add <code>old</code> to the post, and use the old top line, chain and bottom from this chapter.</p>
+<p>Everything else a Tumblr post can hold works inside an old-style post too, except polls: asks, quotes, chats, pictures, videos, links and tags. The markup is the same as in the <a href="tumblr.html">Tumblr</a> chapter, and it all goes inside <code>text</code>, the same as the words. In a reblog, it goes inside the box of the blog that posted it, at any depth. Tags go after <code>text</code>, the same as on any post.</p>
+
+<h4 id="s20-3-1">20.3.1 An Ask, Reblogged</h4>
+
+<p>An ask goes in a <code>tb-ask</code> box, with the answer after it (see <a href="tumblr.html#s18-3-4">Asks</a> in the Tumblr chapter). Here Ilya answered an ask, and rinkrat reblogged it, so the ask and Ilya's answer are in Ilya's box:</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar colour2">RR</span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <span class="tb-reblogged">rinkrat <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> oghollanovtruther</span>
+      <span class="detail">9y ago</span>
+    </span>
+  </p>
+  <div class="text">
+    <p class="who">
+      <span class="handle pfp-ilya"><span class="hide">oghollanovtruther</span></span>
+    </p>
+    <div class="tb-quoted">
+      <div class="tb-ask">
+        <p class="tb-asker"><span class="tb-ask-pfp colour3"></span><span class="hide"> </span><b>benchwarmer88</b> asked:</p>
+        <p>is it true you got a speeding ticket on the way to practice</p>
+      </div>
+      <p>No. Is lie. I was not speeding, I was <i>early</i>.</p>
+    </div>
+    <p>he got two</p>
+  </div>
+  <p class="tb-tags">#he got two &nbsp;#I was in the car</p>
+  <div class="stats">
+    <p class="tb-notes"><b>1,047 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar colour2"&gt;RR&lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;span class="tb-reblogged"&gt;rinkrat &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; oghollanovtruther&lt;/span&gt;
+      &lt;span class="detail"&gt;9y ago&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p class="who"&gt;
+      &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;oghollanovtruther&lt;/span&gt;&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;div class="tb-quoted"&gt;
+      &lt;div class="tb-ask"&gt;
+        &lt;p class="tb-asker"&gt;&lt;span class="tb-ask-pfp colour3"&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;b&gt;benchwarmer88&lt;/b&gt; asked:&lt;/p&gt;
+        &lt;p&gt;is it true you got a speeding ticket on the way to practice&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p&gt;No. Is lie. I was not speeding, I was &lt;i&gt;early&lt;/i&gt;.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;he got two&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="tb-tags"&gt;#he got two &amp;nbsp;#I was in the car&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;1,047 notes&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+<h4 id="s20-3-2">20.3.2 A Quote Post</h4>
+
+<p>A quote is a <code>quote</code> line, then a <code>tb-source</code> line for who said it:</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar">
+      <span class="pfp pfp-rose"></span>
+    </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span></b>
+    </span>
+  </p>
+  <div class="text">
+    <p class="quote">I go where I want.</p>
+    <p class="tb-source">&mdash; Scott Hunter, to a very brave reporter</p>
+  </div>
+  <p class="tb-tags">#iconic &nbsp;#no further questions</p>
+  <div class="stats">
+    <p class="tb-notes"><b>3,982 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;
+      &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;b&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p class="quote"&gt;I go where I want.&lt;/p&gt;
+    &lt;p class="tb-source"&gt;&amp;mdash; Scott Hunter, to a very brave reporter&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="tb-tags"&gt;#iconic &amp;nbsp;#no further questions&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;3,982 notes&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+<h4 id="s20-3-3">20.3.3 A Chat Post</h4>
+
+<p>A chat is a <code>tb-chat</code> box, with one line for each thing someone says and their name in bold:</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar square colour6">PB</span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b>penalty-box-art</b>
+    </span>
+  </p>
+  <div class="text">
+    <div class="tb-chat">
+      <p><b>coach:</b> who drew on the whiteboard</p>
+      <p><b>everyone:</b> ...</p>
+      <p><b>coach:</b> it's a good likeness. that's not the point</p>
+    </div>
+  </div>
+  <p class="tb-tags">#it was me &nbsp;#it's always me</p>
+  <div class="stats">
+    <p class="tb-notes"><b>512 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar square colour6"&gt;PB&lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;b&gt;penalty-box-art&lt;/b&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;div class="tb-chat"&gt;
+      &lt;p&gt;&lt;b&gt;coach:&lt;/b&gt; who drew on the whiteboard&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;everyone:&lt;/b&gt; ...&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;coach:&lt;/b&gt; it's a good likeness. that's not the point&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="tb-tags"&gt;#it was me &amp;nbsp;#it's always me&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;512 notes&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+<h3 id="s20-4">20.4 Everything Else</h3>
+
+<p>Polls aren't made for old-style posts, as Tumblr didn't have them then. The dash needs the Tumblr CSS too (see <a href="tumblr-old-style.html#s20-2-3">Old-Style Posts on a Dash</a>). Everything else is explained in the <a href="tumblr.html">Tumblr</a> chapter: add <code>old</code> to the post, and use the old top line, chain and bottom from this chapter.</p>
         </div>
       </div>
 
