@@ -53,6 +53,7 @@ var ALT3 = "Black and white cat holding out a paw daintily, on a beige and green
 var MACK = "https://images.squidge.org/images/2026/12/05/captainmack.jpg";
 var MACKALT = "Macklin Celebrini at the IHF Worlds, dressed in his red jersey and black helmet. He's surrounded by sparkles, a red vignette, and hearts containing the Canadian flag";
 var ROSEPIC = "https://images.squidge.org/images/2026/12/05/Roseclose.jpg";
+var SCOTTPIC = "https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png";
 var LILYPIC = "https://images.squidge.org/images/2026/12/05/Neepawa_Lily.jpg";
 var LAVPIC = "https://images.squidge.org/images/2026/12/05/Lavender_Flower_Closeup.jpg";
 var ALT4 = "Black and white cat sitting in an opened red suitcase, carry on size, on the floor behind a white door, and on a red patterned rug";
@@ -80,7 +81,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "iMessage: a group chat",
-    cast: [{ name: "Shane", profile: "shane" }, { name: "Hayden" }, { name: "Scott" }, { name: "Max" }, { name: "Ryan" }, { name: "Wyatt" }, { name: "Ilya" }],
+    cast: [{ name: "Shane", profile: "shane" }, { name: "Hayden" }, { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter" }, { name: "Max" }, { name: "Ryan" }, { name: "Wyatt" }, { name: "Ilya" }],
     chat: { povCls: false, type: "imsg", pov: "Shane", group: true, title: "gays and europeans (and hayden)", sub: "iMessage group", bar: "typed", barText: "he cried because he scored. happy tears" },
     msgs: [
       ["sys", "Today 6:12 AM"],
@@ -203,7 +204,7 @@ window.FB_EXAMPLES = [
     cast: [
       { name: "Ilya", profile: "ilya" },
       { name: "Hockey Fan", handle: "hockeyfan", pic: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", alt: "Profile picture of hockeyfan, a blurred photo of a hockey game" },
-      { name: "Scott Hunter", handle: "SHunter", colour: "6", initials: "SH" },
+      { name: "Scott Hunter", handle: "SHunter", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter" },
       { name: "Yuna", profile: "yuna" },
       { name: "Shane Hollander is my babygirl", handle: "SharksSwim", pic: "https://images.squidge.org/images/2026/12/05/Goalie.png", alt: "Profile picture of SharksSwim, a hockey goalie" },
       { name: "Pace Off", handle: "Pace_Off_Puckers", pic: "https://images.squidge.org/images/2026/12/05/Goal.png", alt: "Profile picture of Pace_Off_Puckers, a hockey goal" },
@@ -273,7 +274,7 @@ window.FB_EXAMPLES = [
   {
     label: "Twitter/X: a group DM",
     cast: [{ name: "Ilya", profile: "ilya" }, { name: "Hayden", colour: "4", initials: "HP" }, { name: "Shane", profile: "shane" },
-      { name: "Scott", colour: "7", initials: "SH" }],
+      { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter" }],
     chat: { type: "twdm", pov: "Ilya", group: true, title: "Rookie Dinner", gp: { colour: "3", showInitials: true, initials: "RD", pic: "", alt: "", land: false }, plainNames: true,
       bar: "typed", barText: "still not agreeing", cursor: true, nav: true, badge: "3" },
     msgs: [
@@ -336,7 +337,7 @@ window.FB_EXAMPLES = [
     label: "Instagram: a feed",
     cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife", handle: "hollanderswife" }] },
       { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }, { name: "Luca", profile: "luca" }, { name: "Yuna", profile: "yuna" },
-      { name: "Scott", colour: "6", initials: "SH", ighandle: "scott.h" }, { name: "Hayden", colour: "4", initials: "HP", ighandle: "hayden.pike" },
+      { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter", ighandle: "scott.h" }, { name: "Hayden", colour: "4", initials: "HP", ighandle: "hayden.pike" },
       { name: "Kip Grady", colour: "7", ighandle: "smudged.charcoal" },
       { name: "gemma_bakes", colour: "5", pic: ROSEPIC, alt: "Profile picture of Gemma, a close-up photo of a rose", land: true },
       { name: "shane.h", colour: "1", pic: ROSEPIC, alt: "Profile picture of shane.h", land: true },
