@@ -51,9 +51,11 @@
   <li><a href="#s20-2">20.2 The Parts of a Post</a>
     <ul>
       <li><a href="#s20-2-1">20.2.1 The Post</a></li>
-      <li><a href="#s20-2-2">20.2.2 The Top Line</a></li>
-      <li><a href="#s20-2-3">20.2.3 Reblog Chains</a></li>
-      <li><a href="#s20-2-4">20.2.4 Along the Bottom</a></li>
+      <li><a href="#s20-2-2">20.2.2 Where the Picture Goes</a></li>
+      <li><a href="#s20-2-3">20.2.3 Old-Style Posts on a Dash</a></li>
+      <li><a href="#s20-2-4">20.2.4 The Top Line</a></li>
+      <li><a href="#s20-2-5">20.2.5 Reblog Chains</a></li>
+      <li><a href="#s20-2-6">20.2.6 Along the Bottom</a></li>
     </ul>
   </li>
   <li><a href="#s20-3">20.3 Everything Else</a></li>
@@ -204,10 +206,33 @@
 
 <pre><code>&lt;div class="mob tb post old"&gt;</code></pre>
 
-<details>
-<summary>Options: the picture outside the post</summary>
+<h4 id="s20-2-2">20.2.2 Where the Picture Goes</h4>
 
-<p>On the old dashboard, the blog's picture sat outside the post, on the left, with a little point on the post's edge towards it. Add <code>side</code> to the post as well as <code>old</code> for this, like Rose's at the top of the chapter. Here it's on one of rinkrat's original posts:</p>
+<p>Old Tumblr put the blog's picture in one of two places. On the dash on a computer, it sat outside the post, on the left, with a little point on the post's edge towards it. Everywhere else, like on a blog's own page, it sat inside the post at the start of the top line. Inside is what you get without doing anything. To put it outside, add <code>side</code> to the post as well as <code>old</code>, like Rose's at the top of the chapter.</p>
+
+<p><em>Inside, the usual way:</em></p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar colour2">RR</span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b>rinkrat</b>
+    </span>
+  </p>
+  <div class="text">
+    <p>hot take: the zamboni driver is the most powerful person in any building</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>12 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;</code></pre>
+
+<p><em>Outside, with <code>side</code>:</em></p>
 
 <div class="mob tb post old side">
   <p class="top">
@@ -229,9 +254,39 @@
 
 <pre><code>&lt;div class="mob tb post old side"&gt;</code></pre>
 
+<p>Everything inside the post is the same both ways. The picture is always an <code>avatar</code> at the start of the top line, and <code>side</code> only moves it.</p>
+
+<details>
+<summary>How it works: the CSS for each one, and taking out the one you don't use</summary>
+
+<p>The inside picture is the normal Tumblr top line from Core 1.2, which every Tumblr post uses, so it has nothing of its own in the Old Style Tumblr Posts CSS.</p>
+
+<p>Everything for the outside picture is in one block of the Old Style Tumblr Posts CSS, starting with the comment <code>/* OPTION side</code>. It moves the post over to make room, puts the picture to the left of the post, lines the name up with the edge of the post now the picture's gone, moves the buttons and date to fit when they're at the top, and draws the little point.</p>
+
+<p>If you never use <code>side</code>, delete that whole block, from its comment down to the next comment. If you only use <code>side</code>, keep everything: the inside picture's CSS is shared with the rest of the post.</p>
+
 </details>
 
-<h4 id="s20-2-2">20.2.2 The Top Line</h4>
+<h4 id="s20-2-3">20.2.3 Old-Style Posts on a Dash</h4>
+
+<p>Old-style posts can go on a dash, on their own or mixed in with new ones. There's no old-style dash of its own, so put them in the Tumblr chapter's feed, which needs the Tumblr CSS as well as this module (see <a href="tumblr.html#s18-2">The Container</a>). Each post keeps its <code>old</code>, and <code>side</code> if you want the picture outside:</p>
+
+<pre><code>&lt;div class="tb-feed app"&gt;
+  &lt;div class="app-screen"&gt;
+    [the top bar]
+    &lt;div class="mob tb post old side"&gt;
+      [the post]
+    &lt;/div&gt;
+    &lt;div class="mob tb post old side"&gt;
+      [the post]
+    &lt;/div&gt;
+  &lt;/div&gt;
+  [the buttons along the bottom]
+&lt;/div&gt;</code></pre>
+
+<p>The top bar and buttons are the app's as it looks now. For the dash background on its own, without the rest of the screen, wrap the posts in just <code>&lt;div class="tb-feed"&gt;</code> and <code>&lt;/div&gt;</code>.</p>
+
+<h4 id="s20-2-4">20.2.4 The Top Line</h4>
 
 <p>On an old-style reblog, the top line always says who reblogged whom, whether they added anything or not. It's a <code>tb-reblogged</code> span in <code>who</code>, in place of the bold name, the same as a reblog with nothing added in the Tumblr chapter (see <a href="tumblr.html#s18-3-2-2">Who Reblogged Whom</a>). This is Rose's:</p>
 
@@ -321,11 +376,11 @@
 
 </details>
 
-<h4 id="s20-2-3">20.2.3 Reblog Chains</h4>
+<h4 id="s20-2-5">20.2.5 Reblog Chains</h4>
 
 <p>A reblog shows as a stack of quoted boxes, each one inside the last, with a grey line down the left. Only an original post has no box.</p>
 
-<h5 id="s20-2-3-1">20.2.3.1 One Reblog</h5>
+<h5 id="s20-2-5-1">20.2.5.1 One Reblog</h5>
 
 <p>All the words go in the <code>text</code> box, the same as any post. The blog doing the reblog is already named in the top line, so their name isn't in the text, and their comment goes last, with no box, the same as an original post. Everyone before them gets a <code>who</code> line, then one <code>tb-quoted</code> box under it holding everything that blog posted: the post they reblogged, if there was one, then their comment. The <code>who</code> here is a whole line, a <code>&lt;p&gt;</code>, rather than the span in the top line. This is Shane's reblog of rinkrat's post, the way it showed on Shane's blog:</p>
 
@@ -355,11 +410,100 @@
 
 <p>The name in a <code>who</code> line can be typed in a <code>fake-link</code>, like rinkrat's, or come from a profile, like Shane's and Ilya's (see <a href="tumblr.html#s18-5-3">Using a Profile</a> in the Tumblr chapter). Either way it's in bold, the way Tumblr showed it.</p>
 
-<h5 id="s20-2-3-2">20.2.3.2 Reblogs of Reblogs</h5>
+<h5 id="s20-2-5-2">20.2.5.2 Reblogs of Reblogs</h5>
 
 <p>The first post is in the middle. A reblog adds a name above it and a comment below it, then the next reblog adds a name above all of that, and a comment below all of that. The outermost box belongs to the blog they reblogged, and the newest reblogger's comment sits last, with no box. You can nest the boxes as deep as you like. Each box is in a bit further, with its own grey line down the left. A long chain squeezes the oldest posts into a thin column that's barely readable. That's not a bug: those who were there know that this is an essential part of the hellsite experience.</p>
 
 <p>It's easiest to build from the inside out. Start with the first post: its blog's <code>who</code> line, then its text in a <code>tb-quoted</code> box. Add the next reblogger's comment after the box, then wrap all of that in a new <code>tb-quoted</code> box with their <code>who</code> line above it, and so on. Stop wrapping when you get to the person whose post it is now: their comment goes last with no name or box, like Rose's.</p>
+
+<h5 id="s20-2-5-3">20.2.5.3 Pictures in a Chain</h5>
+
+<p>Pictures and gifs go in a <code>photos</code> box, the same as on any Tumblr post (see <a href="tumblr.html#s18-4">Images, Videos and Links</a> in the Tumblr chapter). In a chain, put the <code>photos</code> box wherever the picture was posted: inside the box of the blog that posted it, before or after their words. Each box steps the picture in with the text, so it shrinks a little at every level.</p>
+
+<p>Here rinkrat posted a photo, Rose reblogged it with a picture of her own, and penalty-box-art reblogged Rose:</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar reblog square colour6">PB</span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <span class="tb-reblogged">penalty-box-art <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> PoseyRosey</span>
+      <span class="detail">9y ago</span>
+    </span>
+  </p>
+  <div class="text">
+    <p class="who">
+      <span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span>
+    </p>
+    <div class="tb-quoted">
+      <p class="who">
+        <span class="fake-link">rinkrat</span>
+      </p>
+      <div class="tb-quoted">
+        <div class="photos">
+          <p class="tb-row">
+            <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/ScotiaBank_Place_Inside_empty_2006.jpg" alt="An empty ice hockey arena"></span>
+          </p>
+        </div>
+        <p>nobody here yet. best time to be in any rink</p>
+      </div>
+      <div class="photos">
+        <p class="tb-row">
+          <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"></span>
+        </p>
+      </div>
+      <p>me, packed for opening night three weeks early</p>
+    </div>
+    <p>the suitcase cat is coming to every game now. those are the rules</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>2,306 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar reblog square colour6"&gt;PB&lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;span class="tb-reblogged"&gt;penalty-box-art &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; PoseyRosey&lt;/span&gt;
+      &lt;span class="detail"&gt;9y ago&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p class="who"&gt;
+      &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;div class="tb-quoted"&gt;
+      &lt;p class="who"&gt;
+        &lt;span class="fake-link"&gt;rinkrat&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="tb-quoted"&gt;
+        &lt;div class="photos"&gt;
+          &lt;p class="tb-row"&gt;
+            &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/ScotiaBank_Place_Inside_empty_2006.jpg" alt="An empty ice hockey arena"&gt;&lt;/span&gt;
+          &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;p&gt;nobody here yet. best time to be in any rink&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="photos"&gt;
+        &lt;p class="tb-row"&gt;
+          &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"&gt;&lt;/span&gt;
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p&gt;me, packed for opening night three weeks early&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;the suitcase cat is coming to every game now. those are the rules&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;2,306 notes&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
 
 <details>
 <summary>Options: a post with no reblogs, and titles</summary>
@@ -406,7 +550,7 @@
 
 </details>
 
-<h4 id="s20-2-4">20.2.4 Along the Bottom</h4>
+<h4 id="s20-2-6">20.2.6 Along the Bottom</h4>
 
 <p>Old-style posts had a plainer bottom, like Rose's at the top of the chapter. First, a <code>tb-via</code> line says where the post came from. It isn't only for reblogs: it can name another blog, a website, or the app or tool the post was made with, like Rose's phone. Then the <code>stats</code> row starts with the notes, in a <code>tb-notes</code> line with the number in bold and then the date in a <code>tb-date</code> span, followed by the reblog and like buttons with no numbers:</p>
 
