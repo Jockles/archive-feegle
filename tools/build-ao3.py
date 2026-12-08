@@ -213,6 +213,7 @@ def page(title, up, main, extra_head="", extra_end=""):
         <li><a href="{up}fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="{up}fic/megaskin/profile-maker.html">Profile Maker</a></li>
         <li><a href="{up}fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="{up}fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
     <li><a href="{up}about.html">About</a></li>
