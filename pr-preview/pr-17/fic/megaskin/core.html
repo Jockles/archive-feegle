@@ -1139,7 +1139,7 @@
     <div class="row">
       <p class="avatar colour2">
         <span class="pfp">
-          <img class="landscape" src="https://images.squidge.org/images/2026/12/05/Neepawa_Lily.jpg" alt="Profile picture of Ash, a close-up photo of an Asiatic lily">
+          <img class="landscape" src="https://images.squidge.org/images/2026/12/07/waterlily.jpg" alt="Profile picture of Ash, a close-up photo of a water lily">
         </span>
       </p>
       <div class="msg in tail">
@@ -1164,7 +1164,7 @@
 &lt;div class="row"&gt;
   &lt;p class="avatar colour2"&gt;
     &lt;span class="pfp"&gt;
-      &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Neepawa_Lily.jpg" alt="Profile picture of Ash, a close-up photo of an Asiatic lily"&gt;
+      &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/07/waterlily.jpg" alt="Profile picture of Ash, a close-up photo of a water lily"&gt;
     &lt;/span&gt;
   &lt;/p&gt;
   &lt;div class="msg in tail"&gt;
@@ -1503,7 +1503,7 @@
 
 <p>Here's a WhatsApp four-photo gallery with two landscape cat pictures in it (top left and bottom left), first without <code>landscape</code> and then with it, followed by the code:</p>
 
-<p><em>Without land:</em></p>
+<p><em>Without <code>landscape</code>:</em></p>
 
 <div class="mob wa">
   <div class="mob-body">
@@ -1520,7 +1520,7 @@
   </div>
 </div>
 
-<p><em>With land on the two landscape pictures:</em></p>
+<p><em>With <code>landscape</code> on the two landscape pictures:</em></p>
 
 <div class="mob wa">
   <div class="mob-body">
@@ -1558,13 +1558,13 @@
 
 <p>It works the same way for profile pictures. Jane's and Lily's pictures are both landscape, so here they are first without <code>landscape</code> and then with it, followed by the code for one of them:</p>
 
-<p><em>Without land:</em></p>
+<p><em>Without <code>landscape</code>:</em></p>
 
 <div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <p class="avatar colour3">
-        <span class="pfp"><img src="https://images.squidge.org/images/2026/12/05/Lavender_Flower_Closeup.jpg" alt="Profile picture of Jane, a lavender flower"></span>
+        <span class="pfp"><img src="https://images.squidge.org/images/2026/12/07/lilac.jpg" alt="Profile picture of Jane, a sprig of lilac"></span>
       </p>
       <div class="msg in tail">
         <p class="who colour3">Jane<span class="hide">:</span></p>
@@ -1574,7 +1574,7 @@
     </div>
     <div class="row">
       <p class="avatar colour2">
-        <span class="pfp"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Neepawa_Lily.jpg" alt="Profile picture of Lily, a close-up photo of an Asiatic lily"></span>
+        <span class="pfp"><img src="https://images.squidge.org/images/2026/12/07/waterlily.jpg" alt="Profile picture of Lily, a close-up photo of a water lily"></span>
       </p>
       <div class="msg in tail">
         <p class="who colour2">Lily<span class="hide">:</span></p>
@@ -1585,14 +1585,14 @@
   </div>
 </div>
 
-<p><em>With land:</em></p>
+<p><em>With <code>landscape</code>:</em></p>
 
 <div class="mob wa">
   <div class="mob-body">
     <div class="row">
       <p class="avatar colour3">
         <span class="pfp">
-          <img src="https://images.squidge.org/images/2026/12/05/Lavender_Flower_Closeup.jpg" alt="Profile picture of Jane, a lavender flower">
+          <img class="landscape" src="https://images.squidge.org/images/2026/12/07/lilac.jpg" alt="Profile picture of Jane, a sprig of lilac">
         </span>
       </p>
       <div class="msg in tail">
@@ -1604,7 +1604,7 @@
     <div class="row">
       <p class="avatar colour2">
         <span class="pfp">
-          <img class="landscape" src="https://images.squidge.org/images/2026/12/05/Neepawa_Lily.jpg" alt="Profile picture of Lily, a close-up photo of an Asiatic lily">
+          <img class="landscape" src="https://images.squidge.org/images/2026/12/07/waterlily.jpg" alt="Profile picture of Lily, a close-up photo of a water lily">
         </span>
       </p>
       <div class="msg in tail">
@@ -1618,12 +1618,12 @@
 
 <pre><code>&lt;p class="avatar colour3"&gt;
   &lt;span class="pfp"&gt;
-    &lt;img src="https://images.squidge.org/images/2026/12/05/Lavender_Flower_Closeup.jpg" alt="Profile picture of Jane, a lavender flower"&gt;
+    &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/07/lilac.jpg" alt="Profile picture of Jane, a sprig of lilac"&gt;
   &lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
 <details>
-<summary>How it works: what happens if you forget land</summary>
+<summary>How it works: what happens if you forget <code>landscape</code></summary>
 
 <p>If you forget <code>landscape</code>, nothing is squashed or stretched, but a wide picture won't fill its box, so a strip of the box's colour shows above and below it. The tall boxes in two-photo and three-photo galleries always crop the sides, so they never need <code>landscape</code>.</p>
 
