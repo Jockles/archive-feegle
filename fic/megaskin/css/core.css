@@ -551,6 +551,7 @@
 #workskin .ig-feed .avatar.colour1,
 #workskin .tw-feed .tw-me.colour1,
 #workskin .twc16-feed .tw-me.colour1,
+#workskin .tb .voted.colour1,
 #workskin .face.colour1 { background-color: #b5733a; color: #000000 !important; }
 
 #workskin .mob .avatar.colour2,
@@ -565,6 +566,7 @@
 #workskin .ig-feed .avatar.colour2,
 #workskin .tw-feed .tw-me.colour2,
 #workskin .twc16-feed .tw-me.colour2,
+#workskin .tb .voted.colour2,
 #workskin .face.colour2 { background-color: #3a3a3c; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour3,
@@ -579,6 +581,7 @@
 #workskin .ig-feed .avatar.colour3,
 #workskin .tw-feed .tw-me.colour3,
 #workskin .twc16-feed .tw-me.colour3,
+#workskin .tb .voted.colour3,
 #workskin .face.colour3 { background-color: #7a2b4e; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour4,
@@ -593,6 +596,7 @@
 #workskin .ig-feed .avatar.colour4,
 #workskin .tw-feed .tw-me.colour4,
 #workskin .twc16-feed .tw-me.colour4,
+#workskin .tb .voted.colour4,
 #workskin .face.colour4 { background-color: #2f7d6b; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour5,
@@ -607,6 +611,7 @@
 #workskin .ig-feed .avatar.colour5,
 #workskin .tw-feed .tw-me.colour5,
 #workskin .twc16-feed .tw-me.colour5,
+#workskin .tb .voted.colour5,
 #workskin .face.colour5 { background-color: #3b5ea8; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour6,
@@ -621,6 +626,7 @@
 #workskin .ig-feed .avatar.colour6,
 #workskin .tw-feed .tw-me.colour6,
 #workskin .twc16-feed .tw-me.colour6,
+#workskin .tb .voted.colour6,
 #workskin .face.colour6 { background-color: #6b4fa0; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour7,
@@ -635,6 +641,7 @@
 #workskin .ig-feed .avatar.colour7,
 #workskin .tw-feed .tw-me.colour7,
 #workskin .twc16-feed .tw-me.colour7,
+#workskin .tb .voted.colour7,
 #workskin .face.colour7 { background-color: #a8383b; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour8,
@@ -649,6 +656,7 @@
 #workskin .ig-feed .avatar.colour8,
 #workskin .tw-feed .tw-me.colour8,
 #workskin .twc16-feed .tw-me.colour8,
+#workskin .tb .voted.colour8,
 #workskin .face.colour8 { background-color: #4e7a2c; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour9,
@@ -663,6 +671,7 @@
 #workskin .ig-feed .avatar.colour9,
 #workskin .tw-feed .tw-me.colour9,
 #workskin .twc16-feed .tw-me.colour9,
+#workskin .tb .voted.colour9,
 #workskin .face.colour9 { background-color: #8c6d1f; color: #ffffff !important; }
 
 #workskin .mob .avatar.colour10,
@@ -677,6 +686,7 @@
 #workskin .ig-feed .avatar.colour10,
 #workskin .tw-feed .tw-me.colour10,
 #workskin .twc16-feed .tw-me.colour10,
+#workskin .tb .voted.colour10,
 #workskin .face.colour10 { background-color: #2a7390; color: #ffffff !important; }
 
 /* names: a bit brighter than the circles, so they are easy to read as text.
