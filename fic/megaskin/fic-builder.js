@@ -3086,6 +3086,7 @@
     "blocks.N.msgs.N.storyText:igdm": "A story someone shared into the chat, in an outlined box. Anything typed in the message box goes in a bubble under it.",
     "blocks.N.msgs.N.editedFrom:igdm": "What the message said before it was edited. Readers hover over or tap the message to see it.",
     "blocks.N.msgs.N.postBy:igdm": "Whose post or reel was shared. Their picture and name go at the top of it.",
+    "blocks.N.msgs.N.postAcc:igdm": "For someone who isn't in the cast: their username, the letter in their circle, and the circle's colour.",
     "blocks.N.msgs.N.postShare:igdm": "A share button beside the shared post.",
     "blocks.N.msgs.N.postSave:igdm": "A save button beside the shared post.",
     "blocks.N.msgs.N.postImg:igdm": "The shared post's picture. " + PIC,
@@ -4146,7 +4147,7 @@
     if (!wa || b.header !== "none") {
       hd.push('<div class="fb-grid">');
       hd.push("<div>" + field(P + ".title", "Name at the top", { ph: b.group ? "Group chat name" : ig ? "Their username" : "The other person's name" }) + "</div>");
-      if (b.type === "imsg" && !b.group) hd.push("<div>" + field(P + ".headPic", "Picture in the header", { type: "check" }) + "</div>");
+      if (b.type === "imsg" && !b.group) hd.push("<div>" + field(P + ".headPic", "Picture in the header", { type: "check", help: "imsg" }) + "</div>");
       if (!dm) hd.push("<div>" + field(P + ".sub", "Smaller line under it", { ph: wa ? "online" : ig ? (b.group ? "2 active 2h ago" : "Active now") : fbm ? "Active now" : "iMessage" }) + "</div>");
       hd.push("</div>");
       if (fbm) hd.push(field(P + ".online", "Green online dot on the picture", { type: "check" }));
