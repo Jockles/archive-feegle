@@ -303,7 +303,7 @@
         <span class="avatar">
           <span class="pfp pfp-hayden"></span>
         </span>
-        <span class="who">Hayden Pike</span><span class="hide"> - </span>
+        <span class="who"><span class="name pfp-hayden"><span class="hide">Hayden Pike</span></span></span><span class="hide"> - </span>
         <span class="detail">6h &#183; &#127760;</span>
         <span class="menu">&#8943;</span>
       </p>
@@ -450,7 +450,7 @@
         &lt;span class="avatar"&gt;
           &lt;span class="pfp pfp-hayden"&gt;&lt;/span&gt;
         &lt;/span&gt;
-        &lt;span class="who"&gt;Hayden Pike&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span class="who"&gt;&lt;span class="name pfp-hayden"&gt;&lt;span class="hide"&gt;Hayden Pike&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
         &lt;span class="detail"&gt;6h &amp;#183; &amp;#127760;&lt;/span&gt;
         &lt;span class="menu"&gt;&amp;#8943;&lt;/span&gt;
       &lt;/p&gt;
@@ -718,7 +718,7 @@
         <span class="avatar">
           <span class="pfp pfp-hayden"></span>
         </span>
-        <span class="who">Hayden Pike</span><span class="hide"> - </span>
+        <span class="who"><span class="name pfp-hayden"><span class="hide">Hayden Pike</span></span></span><span class="hide"> - </span>
         <span class="detail">6h &#183; &#127760;</span>
         <span class="menu">&#8943;</span>
       </p>
@@ -917,7 +917,7 @@
   &lt;span class="menu"&gt;&amp;#8943;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>Rose's picture is her initials in a coloured circle (see <a href="core.html#initials">Initials in a Coloured Circle</a>). For someone with a picture but no profile, put it in a <code>pfp</code> span inside the <code>avatar</code> instead, with alt text: <code>&lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat2.jpg" alt="Profile picture of Sam, a black and white cat screaming at the camera"&gt;&lt;/span&gt;&lt;/span&gt;</code> (see <a href="core.html#no-profile">Uploading a Profile Pic</a>). That works in every Facebook circle: posts, comments, the "What's on your mind?" box, Messenger and the seen pictures. The <code>detail</code> line is whatever you type: here it's 2 hours and a globe, for a public post.</p>
+<p>Rose's picture is her initials in a coloured circle (see <a href="core.html#initials">Initials in a Coloured Circle</a>). For someone with a picture but no profile, put it in a <code>pfp</code> span inside the <code>avatar</code> instead, with alt text: <code>&lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat2.jpg" alt="Profile picture of Sam, a black and white cat screaming at the camera"&gt;&lt;/span&gt;&lt;/span&gt;</code> (see <a href="core.html#no-profile">Uploading a Profile Pic</a>). That works in every Facebook circle: posts, comments, the "What's on your mind?" box, Messenger and the seen pictures. The <code>detail</code> line is whatever you type: here it's 2 hours and a globe, for a public post. The name can come from a profile too, like Hayden's on the feed: put a name span in the <code>who</code>, with the name typed inside it in a <code>hide</code> span for readers with the workskin off: <code>&lt;span class="who"&gt;&lt;span class="name pfp-hayden"&gt;&lt;span class="hide"&gt;Hayden Pike&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;</code>.</p>
 
 <details>
 <summary>Options: who can see it</summary>
