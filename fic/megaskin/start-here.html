@@ -29,11 +29,10 @@
     .sh-pick { display: none; }
     .has-js .sh-app.sh-hidden, .has-js .sh-for.sh-hidden { display: none; }
     .has-js .sh-app > summary, .has-js .sh-for-name { display: none; }
-    .sh-openall { text-align: right; font-size: 0.9em; }
 
     /* tip, info and warning boxes */
-    .sh-callout { --c-edge: #2e7d32; --c-fill: #e8f3e6; --c-ink: #1b3d1c; margin: 14px 0; border-left: 5px solid var(--c-edge); border-radius: 6px; background: var(--c-fill); color: var(--c-ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
-    .sh-callout.info { --c-edge: #5ba4c4; --c-fill: #eef7fb; --c-ink: #1c3540; }
+    .sh-callout, .sh-panel { --c-edge: #2e7d32; --c-fill: #e8f3e6; --c-ink: #1b3d1c; margin: 14px 0; border-left: 5px solid var(--c-edge); border-radius: 6px; background: var(--c-fill); color: var(--c-ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+    .sh-callout.info, .sh-panel.info { --c-edge: #5ba4c4; --c-fill: #eef7fb; --c-ink: #1c3540; }
     .sh-callout.warning { --c-edge: #d08a1c; --c-fill: #fcf2e1; --c-ink: #4a3108; }
     .sh-callout > summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding: 10px 14px; cursor: pointer; list-style: none; }
     .sh-callout > summary::-webkit-details-marker { display: none; }
@@ -46,17 +45,29 @@
     .sh-body { padding: 0 14px 4px 14px; }
     .sh-body > :first-child { margin-top: 0; }
     .sh-callout a { color: inherit; }
-    .sh-callout pre { background: rgba(255, 255, 255, 0.6); }
+    .sh-callout pre, .sh-panel pre { background: rgba(255, 255, 255, 0.6); }
+
+    /* with JS, tips and info sit in a row of buttons, and open in one box underneath */
+    .has-js .sh-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+    .has-js .sh-tabs > .sh-callout { margin: 0; border: 1px solid var(--c-edge); border-radius: 999px; box-shadow: none; }
+    .has-js .sh-tabs > .sh-callout > summary { padding: 5px 12px; gap: 6px; }
+    .has-js .sh-tabs > .sh-callout > summary::after, .has-js .sh-tabs .sh-label { display: none; }
+    .has-js .sh-tabs > .sh-callout.on { box-shadow: inset 0 0 0 1px var(--c-edge); font-weight: bold; }
+    .has-js .sh-tabs > .sh-callout.on .sh-title { font-weight: bold; }
+    .sh-panel { flex-basis: 100%; box-sizing: border-box; padding: 12px 14px 2px; border-left: 5px solid var(--c-edge); border-radius: 6px; background: var(--c-fill); color: var(--c-ink); }
+    .sh-panel[hidden] { display: none; }
+    .sh-panel .sh-body { padding: 0; }
+    .sh-panel a { color: inherit; }
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .sh-callout { --c-edge: #6fae55; --c-fill: #1c2a18; --c-ink: #d6e8cb; }
-      :root:not([data-theme="light"]) .sh-callout.info { --c-edge: #6bb5d6; --c-fill: #15232a; --c-ink: #cfe6f0; }
+      :root:not([data-theme="light"]) .sh-callout, :root:not([data-theme="light"]) .sh-panel { --c-edge: #6fae55; --c-fill: #1c2a18; --c-ink: #d6e8cb; }
+      :root:not([data-theme="light"]) .sh-callout.info, :root:not([data-theme="light"]) .sh-panel.info { --c-edge: #6bb5d6; --c-fill: #15232a; --c-ink: #cfe6f0; }
       :root:not([data-theme="light"]) .sh-callout.warning { --c-edge: #e0a23a; --c-fill: #2c2111; --c-ink: #f1dfbf; }
-      :root:not([data-theme="light"]) .sh-callout pre { background: rgba(0, 0, 0, 0.3); }
+      :root:not([data-theme="light"]) .sh-callout pre, :root:not([data-theme="light"]) .sh-panel pre { background: rgba(0, 0, 0, 0.3); }
     }
-    :root[data-theme="dark"] .sh-callout { --c-edge: #6fae55; --c-fill: #1c2a18; --c-ink: #d6e8cb; }
-    :root[data-theme="dark"] .sh-callout.info { --c-edge: #6bb5d6; --c-fill: #15232a; --c-ink: #cfe6f0; }
+    :root[data-theme="dark"] .sh-callout, :root[data-theme="dark"] .sh-panel { --c-edge: #6fae55; --c-fill: #1c2a18; --c-ink: #d6e8cb; }
+    :root[data-theme="dark"] .sh-callout.info, :root[data-theme="dark"] .sh-panel.info { --c-edge: #6bb5d6; --c-fill: #15232a; --c-ink: #cfe6f0; }
     :root[data-theme="dark"] .sh-callout.warning { --c-edge: #e0a23a; --c-fill: #2c2111; --c-ink: #f1dfbf; }
-    :root[data-theme="dark"] .sh-callout pre { background: rgba(0, 0, 0, 0.3); }
+    :root[data-theme="dark"] .sh-callout pre, :root[data-theme="dark"] .sh-panel pre { background: rgba(0, 0, 0, 0.3); }
   </style>
 </head>
 <body>
@@ -88,7 +99,6 @@
   <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
   <h2>Start Here</h2>
   <p>Never used a work skin before? Follow these steps in order, and in about five minutes you'll have your first chat or post in your fic on AO3. Nothing you type here leaves your browser.</p>
-  <p class="sh-openall js-only"><a href="#" data-openall>Open all the tips</a></p>
 
   <h3>1. What You Need</h3>
   <p>An AO3 work (a draft is fine). You'll paste things into two places: a work skin, and your chapter.</p>
@@ -191,11 +201,13 @@
       <p>Every app is built on Core 1, so it has to come before anything else in the CSS box. If an app comes first, parts of it won't look right.</p>
     </div>
   </details>
+  <div class="sh-tabs">
   <details class="sh-callout tip">
     <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Tick boxes instead</span></summary>
     <div class="sh-body">
       <p class="sh-tool-fallback">The <a href="skin-builder.html">Skin Builder</a> puts the skin together for you: tick the apps you want, and copy what it makes. It's only a shortcut. The links above give you the same CSS.</p>
       <div class="sh-tool" id="sh-tool-skin" hidden></div>
+      <p>Want every app at once? Copy the whole megaskin from <a href="full-megaskin.html">The Full Megaskin</a> instead, and every app in this tutorial will work in your fic.</p>
     </div>
   </details>
   <details class="sh-callout info">
@@ -210,15 +222,16 @@
       <p>Core 1 may seem very long for such a simple bit of code, but it holds the framework for everything else in the skin, so you can add any app later. Anything in it that you don't use doesn't hurt anything.</p>
     </div>
   </details>
-  <details class="sh-callout tip">
-    <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Want every app at once?</span></summary>
-    <div class="sh-body">
-      <p>Copy the whole megaskin from <a href="full-megaskin.html">The Full Megaskin</a> instead, and every app in this tutorial will work in your fic.</p>
-    </div>
-  </details>
+  </div>
 
   <h3>4. Write Your First Chat or Post</h3>
   <p>Here's a ready example. Change the words in the boxes if you like, then copy the HTML.</p>
+  <details class="sh-callout warning">
+    <summary><span class="sh-ico" aria-hidden="true">&#9888;&#65038;</span><span class="sh-label">Warning</span> <span class="sh-title">Copy the whole thing</span></summary>
+    <div class="sh-body">
+      <p>Copy the HTML from the very first line to the very last <code>&lt;/div&gt;</code>. If a closing tag gets left behind, everything after the chat in your fic can look odd.</p>
+    </div>
+  </details>
   <div id="workskin">
   <details class="sh-app" id="app-imsg" data-app="imsg">
     <summary>Your first iMessage</summary>
@@ -241,6 +254,7 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
+    <div class="sh-tabs">
     <details class="sh-callout info">
       <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
       <div class="sh-body">
@@ -266,6 +280,7 @@
         <p>For everything else it can do, see the <a href="imessage.html">iMessage</a> chapter.</p>
       </div>
     </details>
+    </div>
   </details>
 
   <details class="sh-app" id="app-wa" data-app="wa">
@@ -299,6 +314,7 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
+    <div class="sh-tabs">
     <details class="sh-callout info">
       <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
       <div class="sh-body">
@@ -333,6 +349,7 @@
         <p>For everything else it can do, see the <a href="whatsapp.html">WhatsApp</a> chapter.</p>
       </div>
     </details>
+    </div>
   </details>
 
   <details class="sh-app" id="app-gr" data-app="gr">
@@ -364,6 +381,7 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
+    <div class="sh-tabs">
     <details class="sh-callout info">
       <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
       <div class="sh-body">
@@ -396,6 +414,7 @@
         <p>For everything else it can do, see the <a href="grindr.html">Grindr</a> chapter.</p>
       </div>
     </details>
+    </div>
   </details>
 
   <details class="sh-app" id="app-tw" data-app="tw">
@@ -420,6 +439,7 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
+    <div class="sh-tabs">
     <details class="sh-callout info">
       <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
       <div class="sh-body">
@@ -457,6 +477,7 @@
         </ul>
       </div>
     </details>
+    </div>
   </details>
 
   <details class="sh-app" id="app-ig" data-app="ig">
@@ -480,6 +501,7 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
+    <div class="sh-tabs">
     <details class="sh-callout info">
       <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
       <div class="sh-body">
@@ -518,6 +540,7 @@
         </ul>
       </div>
     </details>
+    </div>
   </details>
 
   <details class="sh-app" id="app-tb" data-app="tb">
@@ -546,6 +569,7 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
+    <div class="sh-tabs">
     <details class="sh-callout info">
       <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
       <div class="sh-body">
@@ -588,6 +612,7 @@
         </ul>
       </div>
     </details>
+    </div>
   </details>
 
   <details class="sh-app" id="app-mail" data-app="mail">
@@ -611,6 +636,7 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
+    <div class="sh-tabs">
     <details class="sh-callout info">
       <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
       <div class="sh-body">
@@ -651,6 +677,7 @@
         </ul>
       </div>
     </details>
+    </div>
   </details>
 
   <details class="sh-app" id="app-dc" data-app="dc">
@@ -674,6 +701,7 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
+    <div class="sh-tabs">
     <details class="sh-callout info">
       <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
       <div class="sh-body">
@@ -700,6 +728,7 @@
         <p>For everything else it can do, see the <a href="discord.html">Discord</a> chapter.</p>
       </div>
     </details>
+    </div>
   </details>
 
   <details class="sh-app" id="app-fb" data-app="fb">
@@ -724,6 +753,7 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
+    <div class="sh-tabs">
     <details class="sh-callout info">
       <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
       <div class="sh-body">
@@ -762,6 +792,7 @@
         </ul>
       </div>
     </details>
+    </div>
   </details>
 
   <details class="sh-app" id="app-rd" data-app="rd">
@@ -790,6 +821,7 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
+    <div class="sh-tabs">
     <details class="sh-callout info">
       <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
       <div class="sh-body">
@@ -819,13 +851,9 @@
         <p>For everything else it can do, see the <a href="reddit.html">Reddit</a> chapter.</p>
       </div>
     </details>
-  </details>
-  <details class="sh-callout warning">
-    <summary><span class="sh-ico" aria-hidden="true">&#9888;&#65038;</span><span class="sh-label">Warning</span> <span class="sh-title">Copy the whole thing</span></summary>
-    <div class="sh-body">
-      <p>Copy the HTML from the very first line to the very last <code>&lt;/div&gt;</code>. If a closing tag gets left behind, everything after the chat in your fic can look odd.</p>
     </div>
   </details>
+  <div class="sh-tabs" id="sh-shared-tabs">
   <details class="sh-callout tip">
     <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Build it with buttons</span></summary>
     <div class="sh-body">
@@ -851,6 +879,7 @@
     </div>
   </details>
   </div>
+  </div>
 
   <h3>5. Put It in Your Fic</h3>
   <p>Open your chapter on AO3, switch to the <em>HTML</em> tab, and paste the HTML where you want it in the story. Then, on the same page, pick your new skin under <em>Select Work Skin</em>, and press <em>Preview</em>.</p>
@@ -863,12 +892,14 @@
 
   <h3>6. Check It</h3>
   <p>Look at the preview on your phone as well as a computer. Then turn on <em>Hide Creator's Style</em>, at the top of the work.</p>
+  <div class="sh-tabs">
   <details class="sh-callout info">
     <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What readers with the skin off see</span></summary>
     <div class="sh-body">
       <p>With <em>Hide Creator's Style</em> on, AO3 shows your fic without the skin. The chat should still read clearly as plain text, with everyone's names, thanks to the <code>hide</code> parts in the HTML.</p>
     </div>
   </details>
+  </div>
 
   <h3>7. Post It</h3>
   <p>When it looks right, post your chapter, or save it as a draft. That's your first chat on AO3.</p>
@@ -882,6 +913,7 @@
       </ul>
     </div>
   </details>
+  <div class="sh-tabs">
   <details class="sh-callout tip">
     <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Where next</span></summary>
     <div class="sh-body">
@@ -893,6 +925,7 @@
       </ul>
     </div>
   </details>
+  </div>
 </main>
 <footer>
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
@@ -945,14 +978,53 @@
   var start = "imsg";
   try { var saved = localStorage.getItem("sh-app"); if (saved && TPL[saved]) start = saved; } catch (e) {}
   pick(start);
-  // open or close every tip, info and warning box
-  var all = document.querySelector("[data-openall]");
-  all.onclick = function (e) {
-    e.preventDefault();
-    var opening = all.textContent.indexOf("Open") === 0;
-    document.querySelectorAll(".sh-callout").forEach(function (d) { d.open = opening; });
-    all.textContent = opening ? "Close all the tips" : "Open all the tips";
-  };
+  // tip and info rows: one box under the row shows the one that's open
+  function closeTab(row) {
+    var on = row.querySelector(".sh-callout.on"), panel = row.querySelector(".sh-panel");
+    if (!on) return;
+    on.appendChild(panel.querySelector(".sh-body"));
+    on.classList.remove("on");
+    on.open = false;
+    panel.hidden = true;
+  }
+  function openTab(row, d) {
+    var panel = row.querySelector(".sh-panel");
+    closeTab(row);
+    panel.className = "sh-panel " + (d.classList.contains("info") ? "info" : "tip");
+    panel.appendChild(d.querySelector(".sh-body"));
+    d.classList.add("on");
+    panel.hidden = false;
+    d.open = true;
+  }
+  document.querySelectorAll(".sh-tabs").forEach(function (row) {
+    var panel = document.createElement("div");
+    panel.className = "sh-panel";
+    panel.hidden = true;
+    row.appendChild(panel);
+    row.querySelectorAll(":scope > .sh-callout").forEach(function (d) { d.open = false; });
+    row.addEventListener("click", function (e) {
+      var sum = e.target.closest("summary");
+      if (!sum || sum.parentNode.parentNode !== row) return;
+      e.preventDefault();
+      var d = sum.parentNode;
+      if (d.classList.contains("on")) closeTab(row); else openTab(row, d);
+    });
+  });
+  // the Fic Builder and profile tips join the picked app's row
+  var shared = document.getElementById("sh-shared-tabs");
+  var sharedTabs = shared ? Array.prototype.slice.call(shared.querySelectorAll(":scope > .sh-callout")) : [];
+  if (shared) shared.style.display = "none";
+  function joinRow(key) {
+    var app = document.querySelector('.sh-app[data-app="' + key + '"] .sh-tabs');
+    if (!app || !sharedTabs.length) return;
+    var old = sharedTabs[0].parentNode;
+    if (old !== app) {
+      closeTab(old);
+      sharedTabs.forEach(function (d) { app.insertBefore(d, app.querySelector(".sh-panel")); });
+    }
+  }
+  buttons.forEach(function (b) { b.addEventListener("click", function () { joinRow(b.getAttribute("data-pick")); }); });
+  joinRow(start);
 })();
 </script>
 <script src="start-here.js?v=1"></script>
