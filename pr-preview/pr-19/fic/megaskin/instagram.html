@@ -137,7 +137,9 @@
 
 <h3 id="s14-1">14.1 Instagram Posts and the Feed</h3>
 
-<p>An Instagram post is a stack of lines, from the account name at the top down to the time at the bottom, and the posts sit in the feed: the home screen of the app, with the top bar, the row of Stories circles, and posts one after another, all scrolling together. The module class is <code>ig</code>, and the feed adds <code>ig-feed</code>. Here's a whole feed with every kind of post the workskin can do, with its HTML underneath for you to copy and change. The sections below take it apart.</p>
+<p>An Instagram post is a stack of lines, from the account name at the top down to the time at the bottom.</p>
+
+<p>Posts sit in the feed: the home screen of the app, with the top bar, the row of Stories circles, and posts one after another, all scrolling together. Here's a whole feed with every kind of post the workskin can do, with its HTML underneath for you to copy and change. The sections below take it apart.</p>
 
 <h4 id="s14-1-1">14.1.1 A Feed</h4>
 
@@ -715,7 +717,7 @@
 
 <h3 id="s14-2">14.2 The Container</h3>
 
-<p>Instagram posts usually sit in a feed. The feed is an <code>ig-feed app</code> box with a theme, with an <code>app-screen</code> box inside it that holds everything that scrolls: the top bar, the Stories row and the posts, in that order. The top bar and the Stories row are optional, so leave them out if you only want the posts:</p>
+<p>Instagram posts usually sit in a feed. The module class is <code>ig</code>: each post is a <code>mob ig post</code> box, and the feed is an <code>ig-feed app</code> box with a theme, with an <code>app-screen</code> box inside it that holds everything that scrolls: the top bar, the Stories row and the posts, in that order. The top bar and the Stories row are optional, so leave them out if you only want the posts:</p>
 
 <pre><code>&lt;div class="ig-feed app"&gt;
   &lt;div class="app-screen"&gt;
