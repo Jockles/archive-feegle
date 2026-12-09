@@ -1616,7 +1616,15 @@
 
 <h4 id="s24-2-2">24.2.2 The Start of a DM</h4>
 
-<p>A DM can open the way Discord does when a chat is new: the person's big picture, their name and username, a line of text, then the servers you share and the buttons. Put a <code>dc-start</code> box first in the <code>mob-body</code>. It holds an <code>avatar</code>, a <code>who</code> line, a <code>handle</code> line, a plain paragraph, and a <code>dc-servers</code> line. Ilya has a profile, so his picture, name, name colour and username come from it, the same as a message row. The rest is typed, so change the number of servers and the words on the buttons to suit. Hayden and Ilya aren't friends on Discord, so the buttons are Add Friend, Block and Report Spam. Add <code>blue</code> or <code>red</code> to a <code>btn</code> span to colour it. With no word it stays grey:</p>
+<p>A DM can open the way Discord does when a chat is new: the person's big picture, their name and username, a line of text, then the servers you share and the buttons. Put a <code>dc-start</code> box first in the <code>mob-body</code>. It holds:</p>
+
+<ul>
+  <li>an <code>avatar</code>, a <code>who</code> line and a <code>handle</code> line. Ilya has a profile, so his picture, name, name colour and username come from it, the same as a message row.</li>
+  <li>a plain paragraph, and a <code>dc-servers</code> line. These are typed, so change the words and the number of servers to suit.</li>
+  <li>the buttons, typed too. Hayden and Ilya aren't friends on Discord, so they're Add Friend, Block and Report Spam. Add <code>blue</code> or <code>red</code> to a <code>btn</code> span to colour it. With no word it stays grey.</li>
+</ul>
+
+<p>Here it is:</p>
 
 <div class="mob dc">
   <div class="mob-body">
@@ -2862,7 +2870,14 @@
   &lt;span class="btns"&gt;&lt;span class="ic ic-hangup"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>And after the <code>footer</code>, at the very end of the chat, add two more parts. First a <code>dc-profile-bar</code> box for your point-of-view character, with their picture in an <code>avatar</code>, their name line, and a <code>status</code> line with the voice icon, a dot and their own status. The <code>avatar</code> takes the same status dot words as the header: <code>online</code>, <code>idle</code> or <code>dnd</code>. Then the <code>call-bar</code>, which shows the call: a picture of who or what you're calling, the voice icon and the call's name, then the buttons. Here that's the group, so it's Hayden's picture and Ilya's Car of Doom. In a DM it's the other person, and in a server it's the voice channel's name:</p>
+<p>And after the <code>footer</code>, at the very end of the chat, add two more parts:</p>
+
+<ul>
+  <li><strong>A <code>dc-profile-bar</code> box</strong> for your point-of-view character, with their picture in an <code>avatar</code>, their name line, and a <code>status</code> line with the voice icon, a dot and their own status. The <code>avatar</code> takes the same status dot words as the header: <code>online</code>, <code>idle</code> or <code>dnd</code>.</li>
+  <li><strong>The <code>call-bar</code></strong>, which shows the call: a picture of who or what you're calling, the voice icon and the call's name, then the buttons. Here that's the group, so it's Hayden's picture and Ilya's Car of Doom. In a DM it's the other person, and in a server it's the voice channel's name.</li>
+</ul>
+
+<p>Here they are:</p>
 
 <div class="mob dc">
   <p class="footer">
