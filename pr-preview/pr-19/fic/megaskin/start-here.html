@@ -52,6 +52,9 @@
     .sh-code, .sh-callout pre, .sh-panel pre { white-space: pre-wrap; word-break: break-word; }
     .sh-for-name { margin-bottom: 0; font-weight: bold; }
     .js-only { display: none; }
+    .sh-only { display: none; }
+    .has-js .sh-any { display: none; }
+    .has-js .sh-only.sh-on { display: inline; }
     .has-js .js-only { display: block; }
     .has-js .sh-nojs { display: none; }
     .has-js .sh-pick { display: flex; }
@@ -245,7 +248,7 @@
   <details class="sh-callout info">
     <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Profiles</span></summary>
     <div class="sh-body">
-      <p>You don't need profiles to start. They're shortcuts for characters who show up a lot: their name, picture and handles are set once in the CSS, so you type less in every message. Everyone else, like a crowd of one-tweet accounts, can be a one-off, typed straight into the chat with no CSS, with initials in a coloured circle or a picture. Your chats look the same either way. You don't have to decide now, either: you can paste a profile at the end of your skin any time.</p>
+      <p>You don't need profiles to start. They're shortcuts for characters who show up a lot: <span class="sh-any">their name, picture and handles are</span><span class="sh-only" data-apps="imsg">the name they're saved under is</span><span class="sh-only" data-apps="wa gr dc fb">their name and picture are</span><span class="sh-only" data-apps="tw">their name, picture and handle are</span><span class="sh-only" data-apps="ig">their account name and picture are</span><span class="sh-only" data-apps="tb">their blog name and picture are</span><span class="sh-only" data-apps="mail">their name and email address are</span><span class="sh-only" data-apps="rd">their username and picture are</span> set once in the CSS, so you type less in every message. Everyone else can be a one-off, typed straight into the chat with no CSS<span class="sh-any">, with initials in a coloured circle or a picture</span><span class="sh-only" data-apps="wa gr tw ig tb dc fb rd">, with initials in a coloured circle or a picture</span>. Your chats look the same either way. You don't have to decide now, either: you can paste a profile at the end of your skin any time.</p>
     </div>
   </details>
   <details class="sh-callout info">
@@ -1033,7 +1036,7 @@
     <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Profiles</span></summary>
     <div class="sh-body">
       <p><strong>You don't need a profile at all.</strong> It just saves time and effort if the same characters turn up again and again.</p>
-      <p>Someone who only turns up once needs nothing extra: type their name straight into the chat, like the example above. For a character who shows up a lot, a profile saves typing. Their picture, name and handle are set once in your skin, and every chat uses them.</p>
+      <p>Someone who only turns up once needs nothing extra: type their name straight into the chat, like the example above. For a character who shows up a lot, a profile saves typing. <span class="sh-any">Their picture, name and handle are</span><span class="sh-only" data-apps="imsg">The name they're saved under is</span><span class="sh-only" data-apps="wa gr dc fb">Their name and picture are</span><span class="sh-only" data-apps="tw">Their name, picture and handle are</span><span class="sh-only" data-apps="ig">Their account name and picture are</span><span class="sh-only" data-apps="tb">Their blog name and picture are</span><span class="sh-only" data-apps="mail">Their name and email address are</span><span class="sh-only" data-apps="rd">Their username and picture are</span> set once in your skin, and every chat uses them.</p>
       <p class="sh-tool-fallback">The <a href="profile-maker.html">Profile Maker</a> writes a profile for you. It's only a shortcut. Everything you need to make one by hand is in the Core CSS chapter, under <a href="core-css.html#profiles-line-by-line">Character Profiles, Line by Line</a>.</p>
       <div class="sh-tool" id="sh-tool-profile" hidden></div>
     </div>
@@ -1166,6 +1169,9 @@
       var on = el.getAttribute("data-app") === key;
       el.classList.toggle("sh-hidden", !on);
       if (on && el.tagName === "DETAILS") el.open = true;
+    });
+    document.querySelectorAll(".sh-only").forEach(function (el) {
+      el.classList.toggle("sh-on", el.getAttribute("data-apps").split(" ").indexOf(key) >= 0);
     });
     buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-pick") === key ? "true" : "false"); });
     try { localStorage.setItem("sh-app", key); } catch (e) {}
