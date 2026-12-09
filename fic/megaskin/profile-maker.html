@@ -172,7 +172,6 @@
       <textarea id="css" aria-label="Your CSS"></textarea>
       <p class="hint" id="pasted" role="status"></p>
       <p id="pick" style="display:none"><label for="pick-sel">Found <span id="pick-n"></span> profiles in what you pasted:</label> <select id="pick-sel"></select> <button type="button" id="pick-load">Load</button></p>
-      <details id="dropped" class="hint" style="display:none"><summary id="dropped-sum"></summary><pre id="dropped-list" style="white-space: pre-wrap; overflow-wrap: anywhere;"></pre></details>
     </div>
   </div>
 </main>
@@ -430,23 +429,6 @@ Tutorial([
   var noPiccol = false; // a loaded profile with no circle colour keeps none, until a colour is picked
   $("piccol").addEventListener("input", function () { noPiccol = false; });
 
-  // the parts of a loaded profile the maker can't make: every selector + setting in the pasted rules that the new CSS doesn't have
-  function dropped(text, slug, out) {
-    var me = new RegExp("\\.(pfp|mob\\.wa\\.pov)-" + slug + "(?![a-z0-9-])");
-    function rules(css) {
-      return css.replace(/\/\*[\s\S]*?\*\//g, "").split("}").map(function (r) {
-        var i = r.indexOf("{");
-        return i < 0 ? null : { sel: r.slice(0, i).trim(), body: r.slice(i + 1) };
-      }).filter(function (r) { return r && r.sel; });
-    }
-    function decls(body) { return body.split(";").map(function (x) { return x.trim().replace(/\s*:\s*/, ": ").replace(/\s+/g, " ").toLowerCase(); }).filter(function (x) { return x; }); }
-    function parts(sel) { return sel.split(",").map(function (x) { return x.trim().replace(/\s+/g, " "); }); }
-    var have = {};
-    rules(out).forEach(function (r) { parts(r.sel).forEach(function (s) { decls(r.body).forEach(function (d) { have[s + "|" + d] = true; }); }); });
-    return rules(text).filter(function (r) {
-      return me.test(r.sel) && parts(r.sel).some(function (s) { return decls(r.body).some(function (d) { return !have[s + "|" + d]; }); });
-    }).map(function (r) { return r.sel.replace(/\s+/g, " ") + " {" + r.body.replace(/\s+/g, " ").replace(/\s*$/, " ") + "}"; });
-  }
   function fill(text) {
     var re = /\.(?:pfp|mob\.wa\.pov)-([a-z][a-z0-9-]*)/g, m;
     found = [];
@@ -508,10 +490,6 @@ Tutorial([
     // a profile with classic Twitter rules keeps them
     if (new RegExp("\\.twc1[26] [^{},]*\\.pfp-" + slug + "(?![a-z0-9-])").test(text.replace(/\/\*[\s\S]*?\*\//g, ""))) $("classic").checked = true;
     update();
-    var lost = dropped(text, slug, $("css").value);
-    $("dropped").style.display = lost.length ? "" : "none";
-    $("dropped-sum").textContent = "Heads up: " + lost.length + (lost.length === 1 ? " part" : " parts") + " of this profile can't be made here (like extra pictures, gradients, ticks or locks), so " + (lost.length === 1 ? "it's" : "they're") + " left out of the CSS below. Keep your old copy if you need them. Show them";
-    $("dropped-list").textContent = lost.join("\n");
   }
   // a paste replaces the whole box, so it doesn't matter what was selected
   $("css").addEventListener("paste", function (e) {
