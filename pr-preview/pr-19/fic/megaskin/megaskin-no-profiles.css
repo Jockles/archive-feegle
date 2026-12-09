@@ -8653,14 +8653,14 @@
 #workskin .gm table.gm-actions td:has(> .ic-emoji:only-child) { width: 2.6em; padding: 0.75em 0; }
 #workskin .gm table.gm-actions .ic.ic-emoji { width: 1.25em; height: 1.25em; }
 
-/* folded (optional): an earlier email shown shut, as a grey two-line preview. Add folded to its gm-msg: <div class="gm-msg folded"> */
-#workskin .gm .gm-msg.folded table { min-height: 0; padding-right: 0; }
-#workskin .gm .gm-msg.folded td.gm-to,
-#workskin .gm .gm-msg.folded td.gm-btns,
-#workskin .gm .gm-msg.folded .mail-field { display: none; }
-#workskin .gm .gm-msg.folded .gm-body { max-height: 3em; min-height: 1.8em; padding: 0 0 0.3em 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
-#workskin .gm .gm-msg.folded .gm-body p { display: inline; margin: 0 0.3em 0 0; }
-#workskin .gm.theme-dark .gm-msg.folded .gm-body { color: #cac4d0; }
+/* gm-folded (optional): an earlier email shown shut, as a grey two-line preview. Add gm-folded to its gm-msg: <div class="gm-msg gm-folded"> */
+#workskin .gm .gm-msg.gm-folded table { min-height: 0; padding-right: 0; }
+#workskin .gm .gm-msg.gm-folded td.gm-to,
+#workskin .gm .gm-msg.gm-folded td.gm-btns,
+#workskin .gm .gm-msg.gm-folded .mail-field { display: none; }
+#workskin .gm .gm-msg.gm-folded .gm-body { max-height: 3em; min-height: 1.8em; padding: 0 0 0.3em 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
+#workskin .gm .gm-msg.gm-folded .gm-body p { display: inline; margin: 0 0.3em 0 0; }
+#workskin .gm.theme-dark .gm-msg.gm-folded .gm-body { color: #cac4d0; }
 
 /* icons on the filled Reply / Forward pills: white in light mode, black in dark mode */
 #workskin .gm table.gm-actions .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-white.png); }
