@@ -264,7 +264,7 @@
         var MP = window.MegaskinProfile, F = window.MegaskinFB;
         box.innerHTML = '<fieldset class="sh-tool-group"><legend>Who they are</legend><div class="sh-tool-row"><label>Name <input type="text" data-f="name" value="Charlie"></label><label>Handle <input type="text" data-f="handle" value="Jockles"></label></div></fieldset>' +
           '<fieldset class="sh-tool-group"><legend>Their picture</legend><div class="sh-tool-row"><label>Picture link (optional) <input type="text" data-f="pic" placeholder="https://..."></label></div>' +
-          '<p>No picture? Their initials go in a circle instead:</p><div class="sh-tool-row"><label>Initials <input type="text" data-f="initials" value="C | J"></label><label>Circle colour <input type="color" data-f="piccol" value="#354732"></label></div></fieldset>' +
+          '<p>No picture? Their initials go in a circle instead:</p><div class="sh-tool-row"><label>Initials <input type="text" data-f="initials" value="C | J"></label><label>Circle colour <input type="color" data-f="piccol" value="#1d6a10"></label></div></fieldset>' +
           '<fieldset class="sh-tool-group"><legend>Name colour</legend><div class="sh-tool-row"><label>The colour of their name in group chats <input type="color" data-f="namecol" value="#5f9a4c"></label></div></fieldset>' +
           '<fieldset class="sh-tool-group"><legend>How it looks</legend>' +
           '<div class="sh-tool-preview"></div>' +
