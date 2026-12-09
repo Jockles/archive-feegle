@@ -124,6 +124,7 @@
 </footer>
 
 <script src="tutorial.js?v=6"></script>
+<script src="skin-css.js?v=1"></script>
 <script>
 Tutorial([
   { title: "Make a skin", target: "#apps-box",
@@ -139,39 +140,16 @@ Tutorial([
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var SKIN = "";
+  var MS = MegaskinSkin;
+  var SK = null; // the skin's parts, read from megaskin.css by skin-css.js
   var PARTS = []; // { name, label, css } for each app, in skin order
-  var CORES = []; // { num, label, css } for each numbered core part (Core 1.1 and on), in skin order
   var WHOLE = ""; // the note shown after a whole skin was pasted into the profiles box
 
-  // the same lines tools/build-megaskin.py uses
-  var START = "/* ---------- EXAMPLE PROFILES (start) ---------- */";
-  var END = "/* ---------- EXAMPLE PROFILES (end) ---------- */";
-  var YOURS = "/* ---------- YOUR PROFILES ---------- */\n";
-  var EMPTY = "/* Paste your own profiles here, from the Profile Maker or the Fic Builder. */\n";
-
-  function block(name) {
-    var a = "/* >>>>>>>>>> " + name + " (start) >>>>>>>>>> */";
-    var b = "/* <<<<<<<<<< " + name + " (end) <<<<<<<<<< */";
-    var i = SKIN.indexOf(a), j = SKIN.indexOf(b);
-    return i < 0 || j < 0 ? "" : SKIN.slice(i, j + b.length);
-  }
-
-  function today() {
-    var d = new Date();
-    var two = function (n) { return (n < 10 ? "0" : "") + n; };
-    return two(d.getDate()) + "-" + two(d.getMonth() + 1) + "-" + d.getFullYear();
-  }
-
-  // takes out every /* ... */ so the checks only look at the rules
-  function noComments(css) { return css.replace(/\/\*[\s\S]*?\*\//g, ""); }
-
   function checkProfiles(css) {
-    var names = [], m, re = /\.pfp-([a-z0-9-]+)/g;
-    while ((m = re.exec(css))) if (names.indexOf(m[1]) < 0) names.push(m[1]);
+    var names = MS.profileNames(css);
     $("found").textContent = names.length ? "Profiles found: " + names.map(function (n) { return "pfp-" + n; }).join(", ") : "";
 
-    var rules = noComments(css);
+    var rules = MS.noComments(css);
     var open = (rules.match(/\{/g) || []).length, shut = (rules.match(/\}/g) || []).length;
     var warn = "";
     if (open !== shut) warn = "There are " + open + " { and " + shut + " } in your profiles. Check you copied all of them.";
@@ -185,138 +163,29 @@ Tutorial([
     return names;
   }
 
-  // a whole skin pasted into the profiles box: keep only its profile rules (the ones with pfp-, pov- or acc- names)
-  function onlyProfiles(css) {
-    var out = [], last = "", re = /\.(?:pfp|pov|acc)-[a-z]/, who = /\.pfp-([a-z0-9-]+)|\.pov-([a-z0-9-]+)/;
-    noComments(css).split("}").forEach(function (r) {
-      var i = r.indexOf("{"); if (i < 0) return;
-      var sel = r.slice(0, i).trim();
-      if (!re.test(sel)) return;
-      var m = sel.match(who), name = m ? m[1] || m[2] : last;
-      if (name !== last) { out.push((out.length ? "\n" : "") + "/* PROFILE: " + name + " */"); last = name; }
-      var body = r.slice(i + 1);
-      out.push(/\n/.test(body.trim()) ? sel + " {" + body.replace(/\s+$/, "") + "\n}" : sel + " { " + body.trim() + " }");
-    });
-    return out.join("\n");
-  }
-
   function build() {
-    if (!SKIN) return;
+    if (!SK) return;
     var picked = PARTS.filter(function (p) { return $("app-" + p.id).checked; });
     if (/>>>>>>>>>> (CORE|MODULE:)/.test($("profiles").value)) {
-      $("profiles").value = onlyProfiles($("profiles").value);
+      $("profiles").value = MS.onlyProfiles($("profiles").value);
       WHOLE = "That was a whole skin, so only its profiles were kept. Everything else is already in the skin below. ";
     }
     var mine = $("profiles").value.trim();
-    var names = checkProfiles(mine);
+    checkProfiles(mine);
     if (WHOLE) $("found").textContent = WHOLE + $("found").textContent;
-
-    var core = block("CORE");
-    var i = core.indexOf(START), j = core.indexOf(END);
-    if (i >= 0 && j >= 0) {
-      core = core.slice(0, i) + YOURS + (mine ? mine + "\n" : EMPTY) + "\n" + core.slice(j + END.length).replace(/^\n+/, "");
-    }
-
-    var top = "/* Megaskin by Jockles: jockles.com/fic/megaskin\n" +
-      "   Made with the Skin Builder on " + today() + ".\n" +
-      "   Apps: " + (picked.length ? picked.map(function (p) { return p.label; }).join(", ") : "none, just the core") + "\n" +
-      "   Profiles: " + (names.length ? names.join(", ") : "none") + " */\n\n";
-    var head = SKIN.slice(0, SKIN.indexOf("/* >>>>>>>>>> CORE (start)"));
-    // the numbered core parts the ticked apps need ("needs Core 1.1" on an app's title lines)
-    var parts = CORES.filter(function (c) { return picked.some(function (p) { return p.cores.indexOf(c.num) >= 0; }); });
-    var out = top + head + core + "\n\n" + parts.map(function (c) { return c.css + "\n\n"; }).join("") + picked.map(function (p) { return p.css; }).join("\n\n");
-    out = out.replace(/\s+$/, "") + "\n";
+    var out = MS.build(SK, picked, mine).css;
     var full = out;
     var mode = document.querySelector('input[name="mode"]:checked').value;
-    if (mode === "light") out = lightOnly(out);
-    if (mode === "dark") out = darkOnly(out);
+    if (mode === "light") out = MS.lightOnly(out);
+    if (mode === "dark") out = MS.darkOnly(out);
     var bare = $("bare").checked;
-    if (bare) out = noNotes(out);
+    if (bare) out = MS.noNotes(out);
     $("skin").value = out;
     $("notes-hint").hidden = bare;
-    var n = function (x) { return x.toLocaleString("en-GB"); };
-    $("mode-size").textContent = "Only light mode saves about " + n(ao3Size(noNotes(full)) - ao3Size(noNotes(lightOnly(full)))) + " characters on AO3, only dark mode about " + n(ao3Size(noNotes(full)) - ao3Size(noNotes(darkOnly(full)))) + ".";
-    $("size").textContent = bare ? n(ao3Size(out)) + " characters" : n(ao3Size(out)) + " characters (" + n(ao3Size(noNotes(out))) + " without comments)";
+    var n = function (x) { return x.toLocaleString("en-GB"); }, size = MS.ao3Size, noNotes = MS.noNotes;
+    $("mode-size").textContent = "Only light mode saves about " + n(size(noNotes(full)) - size(noNotes(MS.lightOnly(full)))) + " characters on AO3, only dark mode about " + n(size(noNotes(full)) - size(noNotes(MS.darkOnly(full)))) + ".";
+    $("size").textContent = bare ? n(size(out)) + " characters" : n(size(out)) + " characters (" + n(size(noNotes(out))) + " without comments)";
   }
-
-  // only light mode: take every selector with theme-dark out of its rule, and the rule too if none are left. Notes stay.
-  function lightOnly(css) {
-    var out = "", i = 0;
-    while (i < css.length) {
-      if (css.substr(i, 2) === "/*") { var e = css.indexOf("*/", i); e = e < 0 ? css.length : e + 2; out += css.slice(i, e); i = e; continue; }
-      var o = css.indexOf("{", i), c = css.indexOf("/*", i);
-      if (o < 0 || (c >= 0 && c < o)) { var end = c < 0 ? css.length : c; out += css.slice(i, end); i = end; continue; }
-      var d = 0, k = o;
-      for (; k < css.length; k++) { if (css[k] === "{") d++; else if (css[k] === "}" && --d === 0) break; }
-      var sel = css.slice(i, o), body = css.slice(o, k + 1);
-      if (sel.trim().charAt(0) === "@") { out += sel + body; i = k + 1; continue; }
-      var lead = sel.match(/^\s*/)[0];
-      var keep = sel.split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x.indexOf("theme-dark") < 0; });
-      if (keep.length) out += lead + keep.join(/\n/.test(sel.trim()) ? ",\n" : ", ") + (/\s$/.test(sel) ? " " : "") + body;
-      i = k + 1;
-    }
-    return out.replace(/\n{3,}/g, "\n\n");
-  }
-
-  // walk the rules (notes and @ blocks are kept as they are): fn(selectors, body) returns the new rule text, or "" to drop it
-  function eachRule(css, fn) {
-    var out = "", i = 0;
-    while (i < css.length) {
-      if (css.substr(i, 2) === "/*") { var e = css.indexOf("*/", i); e = e < 0 ? css.length : e + 2; out += css.slice(i, e); i = e; continue; }
-      var o = css.indexOf("{", i), c = css.indexOf("/*", i);
-      if (o < 0 || (c >= 0 && c < o)) { var end = c < 0 ? css.length : c; out += css.slice(i, end); i = end; continue; }
-      var d = 0, k = o;
-      for (; k < css.length; k++) { if (css[k] === "{") d++; else if (css[k] === "}" && --d === 0) break; }
-      var sel = css.slice(i, o), body = css.slice(o, k + 1);
-      if (sel.trim().charAt(0) === "@") out += sel + body;
-      else out += sel.match(/^\s*/)[0] + fn(sel.trim(), body, /\s$/.test(sel));
-      i = k + 1;
-    }
-    return out.replace(/\n{3,}/g, "\n\n");
-  }
-  function norm(x) { return x.replace(/\s+/g, " ").trim(); }
-  // only dark mode: a light setting goes when a dark rule (the same selector with theme-dark added) sets the same thing.
-  // In a dark box the dark rule always wins over it, so nothing in a dark box changes.
-  function darkOnly(css) {
-    var dark = {};
-    eachRule(css, function (sel, body) {
-      var props = body.slice(1, -1).split(";").map(function (x) { return x.split(":")[0].trim(); }).filter(Boolean);
-      sel.split(",").forEach(function (x) {
-        if (x.indexOf(".theme-dark") < 0) return;
-        var k = norm(x.replace(/\.theme-dark/g, ""));
-        dark[k] = (dark[k] || []).concat(props);
-      });
-      return "";
-    });
-    function covered(sel, prop) {
-      var p = dark[norm(sel)] || [];
-      return p.indexOf(prop) >= 0 || (prop.indexOf("background") === 0 && p.indexOf("background") >= 0);
-    }
-    return eachRule(css, function (sel, body, sp) {
-      var sels = sel.split(",");
-      if (sel.indexOf("theme-dark") >= 0 || sels.some(function (x) { return !dark[norm(x)]; })) return sel + (sp ? " " : "") + body;
-      var decls = body.slice(1, -1).split(";").filter(function (x) { return x.trim(); });
-      var keep = decls.filter(function (x) {
-        var prop = x.split(":")[0].trim();
-        if (/!important/.test(x)) return true;
-        return !sels.every(function (s1) { return covered(s1, prop); });
-      });
-      if (!keep.length) return "";
-      if (keep.length === decls.length) return sel + (sp ? " " : "") + body;
-      var multi = /\n/.test(body);
-      return sel + (sp ? " " : "") + "{" + (multi ? keep.map(function (x) { return x.replace(/\s+$/, ""); }).join(";") + ";\n}" : " " + keep.map(function (x) { return x.trim(); }).join("; ") + "; }");
-    });
-  }
-
-  // take out every note between /* and */, and the empty lines they leave
-  function noNotes(css) {
-    return css.replace(/\/\*[\s\S]*?\*\//g, "").split("\n").map(function (l) { return l.replace(/\s+$/, ""); })
-      .filter(function (l) { return l; }).join("\n").replace(/\}\n/g, "}\n\n").trim() + "\n";
-  }
-
-  // AO3's box counts every line break as two characters.
-  var AO3_MAX = 500000;
-  function ao3Size(css) { return css.length + (css.match(/\n/g) || []).length; }
 
   function setAll(on) {
     PARTS.forEach(function (p) { $("app-" + p.id).checked = on; });
@@ -375,26 +244,11 @@ Tutorial([
 
   // the apps are read from the skin's own start lines, so new ones show up here by themselves
   fetch("megaskin.css", { cache: "no-cache" }).then(function (r) { return r.text(); }).then(function (t) {
-    SKIN = t;
-    var re = /\/\* >>>>>>>>>> MODULE: (.+?) \(start\) >>>>>>>>>> \*\//g, m;
-    while ((m = re.exec(SKIN))) {
-      var name = "MODULE: " + m[1];
-      PARTS.push({ id: PARTS.length, name: name, label: m[1], css: block(name) });
-    }
-    var cre = /\/\* >>>>>>>>>> (CORE (1\.\d+): (.+?)) \(start\) >>>>>>>>>> \*\//g, c;
-    while ((c = cre.exec(SKIN))) CORES.push({ num: c[2], label: c[3], css: block(c[1]) });
-    PARTS.forEach(function (p) {
-      p.cores = []; var n, nre = /needs Core (1\.\d+)/g, head = p.css.slice(0, 1200);
-      while ((n = nre.exec(head))) if (p.cores.indexOf(n[1]) < 0) p.cores.push(n[1]);
-    });
+    SK = MS.read(t);
+    PARTS = SK.parts;
     $("apps").innerHTML = PARTS.map(function (p) {
       return '<label><input type="checkbox" id="app-' + p.id + '" checked> ' + p.label.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</label>";
     }).join("");
-    // a module that says "needs the X module" on its title line ticks X too, and X stays ticked while it's on
-    PARTS.forEach(function (p) {
-      var m = p.css.slice(0, 600).match(/needs the (.+?) module/);
-      p.needs = !m ? null : PARTS.filter(function (q) { return q.label === m[1] || q.label.indexOf(m[1] + " (") === 0; })[0] || null;
-    });
     PARTS.forEach(function (p) { $("app-" + p.id).addEventListener("change", function () { needs(); build(); }); });
     needs();
     build();
