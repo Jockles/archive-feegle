@@ -135,7 +135,7 @@
         var colours = function (f, on) { return '<select data-f="' + f + '">' + COLOUR_WORDS.map(function (w, i) { return '<option value="' + (i + 1) + '"' + (String(i + 1) === on ? " selected" : "") + ">" + w.charAt(0).toUpperCase() + w.slice(1) + "</option>"; }).join("") + "</select>"; };
         // a person: their name, and a picture link, or a circle colour with initials
         var person = function (i, name, pic, col, ini) {
-          return '<div class="sh-tool-row"><label>Person ' + (i + 1) + ' <input type="text" data-f="name' + i + '" value="' + esc(name) + '"></label><label>Their picture link (optional) <input type="text" data-f="pic' + i + '" placeholder="https://..." value="' + esc(pic) + '"></label></div>' +
+          return '<div class="sh-tool-row"><label>Person ' + (i + 1) + ' <input type="text" data-f="name' + i + '" value="' + esc(name) + '"></label><label class="sh-tool-look">Their picture link (optional) <input type="text" data-f="pic' + i + '" placeholder="https://..." value="' + esc(pic) + '"></label></div>' +
             '<div class="sh-tool-row"><label>No picture? Circle colour ' + colours("col" + i, col) + '</label><label>Initials <input type="text" data-f="ini' + i + '" value="' + esc(ini) + '"></label></div>';
         };
         var row = function (k, who, text) {
@@ -147,7 +147,7 @@
           person(0, "Kip", "", "7", "KG") + person(1, "Scott", SCOTT, "5", "SH") +
           '<div class="sh-tool-row" data-extra="imsg"><label class="sh-tool-ck"><input type="checkbox" data-f="sms"> Green bubbles for Person 1 (a text, not an iMessage)</label></div>' +
           '<div class="sh-tool-row" data-extra="wa"><label>Wallpaper <select data-f="bg">' + [["", "Default"], ["lilac", "Lilac"], ["night", "Night"], ["sage", "Sage"], ["sunset", "Sunset"], ["ocean", "Ocean"]].map(function (x) { return '<option value="' + x[0] + '">' + x[1] + "</option>"; }).join("") + "</select></label></div>" +
-          '<div class="sh-tool-row" data-extra="gr"><label class="sh-tool-ck"><input type="checkbox" data-f="online" checked> Green online dot</label></div>' +
+          '<div class="sh-tool-row" data-extra="gr"><label>How far away <input type="text" data-f="far" value="282 feet away"></label></div>' +
           '<div class="sh-tool-row" data-extra="tw"><label class="sh-tool-ck"><input type="checkbox" data-f="verified" checked> Verified tick</label></div>' +
           '<div class="sh-tool-row" data-extra="ig"><label class="sh-tool-ck"><input type="checkbox" data-f="story" checked> Story ring round their picture</label></div>' +
           '<div class="sh-tool-row" data-extra="tb"><label>Notes <input type="text" data-f="notes" value="4,812"></label></div>' +
@@ -175,10 +175,12 @@
           box.querySelector(".sh-tool-dark").hidden = app === "gr" || app === "mail";
           // one or two extras for each app, to show there's more to change
           Array.prototype.forEach.call(box.querySelectorAll("[data-extra]"), function (d) { d.hidden = d.getAttribute("data-extra") !== app; });
+          Array.prototype.forEach.call(box.querySelectorAll(".sh-tool-look"), function (d) { d.hidden = app === "gr"; });
           var people = [0, 1].map(function (i) {
             var c = F.char(get("name" + i).value.trim() || "Person " + (i + 1)), pic = get("pic" + i).value.trim();
             c.colour = get("col" + i).value; c.initials = get("ini" + i).value.trim();
-            if (pic) { c.pic = pic; c.alt = "Profile picture of " + c.name; }
+            // Grindr's pictures are too small to show much, so it keeps to the circle colour and initials
+            if (pic && app !== "gr") { c.pic = pic; c.alt = "Profile picture of " + c.name; }
             st.cast.push(c);
             return c;
           });
@@ -190,7 +192,7 @@
             if (app === "imsg" || app === "wa" || app === "gr") b.title = people[1].name;
             if (app === "dc") b.title = get("chan").value.trim() || "general";
             if (app === "wa") b.bg = get("bg").value;
-            if (app === "gr") b.online = get("online").checked;
+            if (app === "gr") b.sub = get("far").value.trim();
             for (var k = 0; k < 4; k++) {
               var tx = get("text" + k).value.trim();
               if (!tx) continue;
