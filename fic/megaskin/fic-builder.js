@@ -18,6 +18,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var KEY = "megaskin-fic-builder";
   var MP = window.MegaskinProfile;
+  var MS = window.MegaskinSkin;
 
   var EXAMPLES = [
     ["shane", "Shane"], ["ilya", "Ilya"], ["luca", "Luca"], ["rose", "Rose"],
@@ -4719,6 +4720,7 @@
     // the profile CSS box has every profile in use: pasted or opened, and new or changed
     $("fb-css").value = all;
     $("fb-css-wrap").hidden = !all && !pasteOpen;
+    skinStatus();
   }
   // "Manually add profile" makes the profile CSS box take pasted profiles too, with no files
   var pasteOpen = false;
@@ -8461,6 +8463,14 @@
       case "copy-css": copy("fb-css", t); return;
       case "save-html": saveHTML(); return;
       case "save-css": download("megaskin-profiles.css", allProfilesCSS(), "text/css"); return;
+      case "save-skin": { var k = skinCSS(); if (k) download("megaskin.css", k.css, "text/css"); return; }
+      case "copy-skin": {
+        var sk = skinCSS(); if (!sk) return;
+        var done = function () { var o = t.textContent; t.textContent = "Copied!"; setTimeout(function () { t.textContent = o; }, 2000); };
+        var fallback = function () { var ta = document.createElement("textarea"); ta.value = sk.css; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); };
+        if (navigator.clipboard) navigator.clipboard.writeText(sk.css).then(done, fallback); else fallback();
+        return;
+      }
       case "new": if (!confirm("Start again? Everything here will be cleared, so save your HTML and CSS first if you want to keep them.")) return; S = { v: 1, pasted: "", cast: [], blocks: [] }; break;
       case "example": if (!confirm("Load this example? Everything here will be replaced, so save your HTML and CSS first if you want to keep them.")) return; loadExample(+$("fb-ex-" + a[1]).value); break;
       case "fmt": wrap(a[1]); return;
@@ -8622,6 +8632,41 @@
     }).map(function (x) { return x.trim(); });
     return kept.concat([profilesCSS(html)]).filter(Boolean).join("\n\n") + "\n";
   }
+  // the CSS: a whole work skin with just what the chats use, put together the same way as the Skin Builder does it
+  var SK = null;
+  function skinCSS() {
+    if (!SK) return null;
+    var html = allHTML(), mine = allProfilesCSS(html).trim();
+    // the skin's own example profiles the chats use, as they are in the skin (changed ones are already in mine)
+    var have = [], ex = [];
+    // a profile is in mine when its own picture or name rule is (not just a rule that changes it in one app)
+    mine.replace(/#workskin \.(?:pfp\.pfp|name\.pfp)-([a-z0-9-]+)(?:::before)?\s*[{,]/g, function (m, slug) { if (have.indexOf(slug) < 0) have.push(slug); return m; });
+    html.replace(/\b(?:pfp|pov)-([a-z][a-z0-9-]*)/g, function (m, slug) {
+      if (have.indexOf(slug) < 0) { var x = MS.example(SK, slug); if (x && ex.indexOf(x) < 0) ex.push(x); have.push(slug); }
+      return m;
+    });
+    var picked = MS.forHTML(SK, html), mode = MS.modeFor(html);
+    var css = MS.build(SK, picked, ex.concat(mine ? [mine] : []).join("\n\n"), "Fic Builder").css;
+    if (mode === "light") css = MS.lightOnly(css);
+    if (mode === "dark") css = MS.darkOnly(css);
+    // AO3 counts the notes too, so they go if it's too long with them
+    var cut = MS.ao3Size(css) > MS.AO3_MAX;
+    if (cut) css = MS.noNotes(css);
+    return { css: css, picked: picked, mode: mode, cut: cut, size: MS.ao3Size(css), blank: !S.blocks.length };
+  }
+  var skinWait = 0;
+  function skinStatus() {
+    clearTimeout(skinWait);
+    skinWait = setTimeout(function () {
+      var k = skinCSS(); if (!k) return;
+      var n = function (x) { return x.toLocaleString("en-GB"); };
+      var apps = k.picked.map(function (p) { return p.label.replace(/ \(.*\)$/, ""); });
+      var list = apps.length > 1 ? apps.slice(0, -1).join(", ") + " and " + apps[apps.length - 1] : apps[0];
+      $("fb-skin-status").textContent = k.blank ? "Add a chat first: the CSS only has the apps your chats use." :
+        "The core" + (list ? " with " + list : "") + (k.mode === "both" ? "" : ", " + k.mode + " mode only") + ". " + n(k.size) + " of AO3's " + n(MS.AO3_MAX) + " characters" +
+        (k.size > MS.AO3_MAX ? ". That's too long for AO3: take out a look or two, or split the chats over two skins." : k.cut ? ", without the notes, as it's too long for AO3 with them." : ".");
+    }, 300);
+  }
   function openFile(input, read) {
     var f = input.files[0]; if (!f) return;
     var r = new FileReader();
@@ -8712,5 +8757,5 @@
   load();
   rerender();
   // the skin's example profiles are read from megaskin.css
-  fetch("megaskin.css").then(function (r) { return r.text(); }).then(function (t) { SKIN = t; rerender(); }, function () {});
+  fetch("megaskin.css").then(function (r) { return r.text(); }).then(function (t) { SKIN = t; SK = MS.read(t); rerender(); }, function () {});
 })();
