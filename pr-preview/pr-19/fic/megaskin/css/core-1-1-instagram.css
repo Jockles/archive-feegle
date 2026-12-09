@@ -247,6 +247,8 @@
   letter-spacing: 2px;
 }
 #workskin .ig .ig-carousel .ig-carousel-dots b, #workskin .igdm .post .ig-carousel .ig-carousel-dots b { color: #0095f6; font-weight: normal; }
+/* dark mode dots */
+#workskin .ig.theme-dark .ig-carousel .ig-carousel-dots, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-carousel .ig-carousel-dots, #workskin .igdm.theme-dark .post .ig-carousel .ig-carousel-dots { color: #555555; }
 #workskin .ig .stat {
   display: inline-block;
   flex: none;

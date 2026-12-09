@@ -1015,7 +1015,6 @@
 #workskin .ig.theme-dark .ig-person .ig-person-name, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-person .ig-person-name { color: #a8a8a8; }
 #workskin .ig.theme-dark .ig-person .ig-following, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-person .ig-following { background: #363636; color: #f5f5f5; }
 #workskin .ig.theme-dark .ig-person .ig-following.blue, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-person .ig-following.blue { background: #0095f6; color: #ffffff; }
-#workskin .ig.theme-dark .ig-carousel .ig-carousel-dots, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-carousel .ig-carousel-dots, #workskin .igdm.theme-dark .post .ig-carousel .ig-carousel-dots { color: #555555; }
 
 #workskin .igdm.theme-dark { background: #0c1014; color: #f5f5f5; border-color: #262626; }
 
