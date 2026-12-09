@@ -10934,7 +10934,7 @@
 #workskin .rd .rd-join { display: flex; align-items: center; padding: 0.65em 1em; border: 1px solid #e5ebee; border-radius: 2em; color: #576f76; }
 #workskin .rd .rd-join .ic { width: 1.1em; height: 1.1em; margin-right: 0.5em; }
 /* a typed comment: add typed, and a send button at the end: <span class="send ic ic-send">&#10148;</span>.
-   It opens into a box, with an optional <span class="rd-on">Commenting on <b>the title</b></span> line first */
+   It opens into a box, with an optional <span class="rd-on">Commenting on <b>the title</b></span><span class="hide">: </span> line first */
 #workskin .rd .rd-join.typed { flex-wrap: wrap; border-radius: 1em; color: #181c1f; }
 #workskin .rd .rd-join .rd-on { flex: 1 1 100%; margin-bottom: 0.6em; color: #576f76; font-size: 0.85em; }
 #workskin .rd .rd-join .rd-on b { color: #181c1f; }
@@ -11099,7 +11099,7 @@
 #workskin .rd .votes.downvoted .count,
 #workskin .rd .votes.tog > .rd-down[open] ~ .count { color: #6a5cff; }
 /* votes readers can click: <div class="stat votes tog"> with <details class="rd-up">, <details class="rd-down"> (each a summary around its arrow),
-   then <p class="count"><span class="off">717</span><span class="plus">718</span><span class="rd-minus">716</span></p>.
+   then <p class="count"><span class="off">717</span><span class="hide"> votes (</span><span class="plus">718</span><span class="hide"> once upvoted, </span><span class="rd-minus">716</span><span class="hide"> once downvoted)</span></p>.
    Up and down each click on and off. Add open to a details to start voted. Comment votes work the same way: <div class="votes tog"> */
 #workskin .rd .votes.tog { display: flex; align-items: center; }
 #workskin .rd .votes.tog > br { display: none; }
@@ -11120,7 +11120,8 @@
 /* ---------- Reddit: Comments ---------- */
 /* each comment: <div class="comment"> with a top (picture, name, time), the main words, and a bottom row (⋮, Reply, award, votes).
    A reply goes inside the comment it answers, after its bottom row. Each level in gets a line down the left, and the lines are never capped.
-   OP or a moderator: <span class="tag op">OP</span> or <span class="tag mod">MOD</span> after the name. */
+   So a reply still reads as one without the skin, end its top with <span class="hide">, replying to their name</span> after the time.
+   OP or a moderator: <span class="hide"> </span><span class="tag op">OP</span> or <span class="tag mod">MOD</span> after the name. */
 #workskin .rd .comment-list { padding: 0 0.9em; border-top: 0.55em solid #f2f4f5; }
 #workskin .rd .comment { margin: 0; padding: 0.8em 0 0 0; }
 /* a comment on its own: <div class="mob rd"> straight around the comment */
