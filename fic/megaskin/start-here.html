@@ -59,7 +59,7 @@
     .has-js .sh-strip > .sh-callout.on { border-color: var(--box-edge); border-top: 2px solid var(--c-edge); border-bottom-color: var(--box-fill); background: var(--box-fill); color: var(--ink); }
     .sh-panel { min-width: 0; box-sizing: border-box; padding: 14px 16px 4px; border: 1px solid var(--box-edge); border-top: 0; border-radius: 0 0 6px 6px; background: var(--box-fill); color: var(--ink); }
     .sh-panel[hidden] { display: none; }
-    @media (max-width: 600px) { .has-js .sh-strip > .sh-callout > summary { padding: 6px 9px; font-size: 0.88em; } }
+    @media (max-width: 600px) { .has-js .sh-strip > .sh-callout > summary { padding: 6px 9px; font-size: 0.88em; } .has-js .sh-strip .sh-ico { display: none; } }
     .sh-panel .sh-body { padding: 0; }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) .sh-callout, :root:not([data-theme="light"]) .sh-panel { --c-edge: #6fae55; --c-fill: #1c2a18; --c-ink: #d6e8cb; }
@@ -206,7 +206,7 @@
   </details>
   <div class="sh-tabs">
   <details class="sh-callout tip">
-    <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Tick boxes instead</span></summary>
+    <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Skin Builder</span></summary>
     <div class="sh-body">
       <p class="sh-tool-fallback">The <a href="skin-builder.html">Skin Builder</a> puts the skin together for you: tick the apps you want, and copy what it makes. It's only a shortcut. The links above give you the same CSS.</p>
       <div class="sh-tool" id="sh-tool-skin" hidden></div>
@@ -214,13 +214,13 @@
     </div>
   </details>
   <details class="sh-callout info">
-    <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Do you need profiles?</span></summary>
+    <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Profiles</span></summary>
     <div class="sh-body">
       <p>Not to start with. Profiles are shortcuts for characters who show up a lot: their name, picture and handles are set once in the CSS, so you type less in every message. Everyone else, like a crowd of one-tweet accounts, can be a one-off, typed straight into the chat with no CSS, with initials in a coloured circle or a picture. Your chats look the same either way. You don't have to decide now, either: you can paste a profile at the end of your skin any time.</p>
     </div>
   </details>
   <details class="sh-callout info">
-    <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Why is Core 1 so long?</span></summary>
+    <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Core 1</span></summary>
     <div class="sh-body">
       <p>Core 1 may seem very long for such a simple bit of code, but it holds the framework for everything else in the skin, so you can add any app later. Anything in it that you don't use doesn't hurt anything.</p>
     </div>
@@ -259,7 +259,7 @@
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
     <div class="sh-tabs">
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">HTML</span></summary>
       <div class="sh-body">
         <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
         <pre class="sh-code"><code>&lt;div class="mob imsg"&gt;
@@ -272,7 +272,7 @@
       </div>
     </details>
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Parts</span></summary>
       <div class="sh-body">
         <ul>
           <li><code>mob imsg</code> is the box. <code>mob</code> makes it phone-sized, and <code>imsg</code> makes it look like iMessage.</li>
@@ -319,7 +319,7 @@
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
     <div class="sh-tabs">
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">HTML</span></summary>
       <div class="sh-body">
         <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
         <pre class="sh-code"><code>&lt;div class="mob wa"&gt;
@@ -342,7 +342,7 @@
       </div>
     </details>
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Parts</span></summary>
       <div class="sh-body">
         <ul>
           <li><code>mob wa</code> is the box, in WhatsApp's green and beige.</li>
@@ -386,7 +386,7 @@
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
     <div class="sh-tabs">
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">HTML</span></summary>
       <div class="sh-body">
         <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
         <pre class="sh-code"><code>&lt;div class="mob gr"&gt;
@@ -407,7 +407,7 @@
       </div>
     </details>
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Parts</span></summary>
       <div class="sh-body">
         <ul>
           <li><code>mob gr</code> is the box. Grindr is always dark.</li>
@@ -444,7 +444,7 @@
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
     <div class="sh-tabs">
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">HTML</span></summary>
       <div class="sh-body">
         <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
         <pre class="sh-code"><code>&lt;div class="mob tw post"&gt;
@@ -459,7 +459,7 @@
       </div>
     </details>
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Parts</span></summary>
       <div class="sh-body">
         <ul>
           <li><code>mob tw post</code> is the box for one tweet.</li>
@@ -470,9 +470,9 @@
       </div>
     </details>
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Older looks: Classic Twitter</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Older looks</span></summary>
       <div class="sh-body">
-        <p>For a tweet from 2012-15 or 2016-19, swap <code>tw</code> for <code>twc12</code> or <code>twc16</code>, and add that look's CSS to your skin. You don't need the Twitter/X CSS for these. See the <a href="twitter-classic.html">Classic Twitter</a> chapter. The CSS:</p>
+        <p><strong>Classic Twitter:</strong> For a tweet from 2012-15 or 2016-19, swap <code>tw</code> for <code>twc12</code> or <code>twc16</code>, and add that look's CSS to your skin. You don't need the Twitter/X CSS for these. See the <a href="twitter-classic.html">Classic Twitter</a> chapter. The CSS:</p>
         <ul class="css-needs">
           <li>Core 1: <a href="css/core.css">core.css</a></li>
           <li>Classic Twitter 2012-15: <a href="css/twitter-classic-2012.css">twitter-classic-2012.css</a></li>
@@ -506,7 +506,7 @@
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
     <div class="sh-tabs">
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">HTML</span></summary>
       <div class="sh-body">
         <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
         <pre class="sh-code"><code>&lt;div class="mob ig post"&gt;
@@ -520,7 +520,7 @@
       </div>
     </details>
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Parts</span></summary>
       <div class="sh-body">
         <ul>
           <li><code>mob ig post</code> is the box for one post.</li>
@@ -532,9 +532,9 @@
       </div>
     </details>
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Older looks: Classic Instagram</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Older looks</span></summary>
       <div class="sh-body">
-        <p>For a post from 2012-16 or 2016-20, add <code>igc12</code> or <code>igc16</code> next to <code>ig</code>, and add that look's CSS to your skin. You don't need the Instagram CSS for these. See the <a href="instagram-classic.html">Classic Instagram</a> chapter. The CSS:</p>
+        <p><strong>Classic Instagram:</strong> For a post from 2012-16 or 2016-20, add <code>igc12</code> or <code>igc16</code> next to <code>ig</code>, and add that look's CSS to your skin. You don't need the Instagram CSS for these. See the <a href="instagram-classic.html">Classic Instagram</a> chapter. The CSS:</p>
         <ul class="css-needs">
           <li>Core 1: <a href="css/core.css">core.css</a></li>
           <li>Core 1.1: Instagram: <a href="css/core-1-1-instagram.css">core-1-1-instagram.css</a></li>
@@ -574,7 +574,7 @@
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
     <div class="sh-tabs">
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">HTML</span></summary>
       <div class="sh-body">
         <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
         <pre class="sh-code"><code>&lt;div class="mob tb post"&gt;
@@ -593,7 +593,7 @@
       </div>
     </details>
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Parts</span></summary>
       <div class="sh-body">
         <ul>
           <li><code>mob tb post</code> is the box for one post.</li>
@@ -605,9 +605,9 @@
       </div>
     </details>
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Older looks: Old Style Tumblr Posts</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Older looks</span></summary>
       <div class="sh-body">
-        <p>For a post from before 2018, add <code>old</code> next to <code>tb</code>, and add its CSS to your skin. A single post doesn't need the Tumblr CSS. See the <a href="tumblr-old-style.html">Old Style Tumblr Posts</a> chapter. The CSS:</p>
+        <p><strong>Old Style Tumblr Posts:</strong> For a post from before 2018, add <code>old</code> next to <code>tb</code>, and add its CSS to your skin. A single post doesn't need the Tumblr CSS. See the <a href="tumblr-old-style.html">Old Style Tumblr Posts</a> chapter. The CSS:</p>
         <ul class="css-needs">
           <li>Core 1: <a href="css/core.css">core.css</a></li>
           <li>Core 1.2: Tumblr: <a href="css/core-1-2-tumblr.css">core-1-2-tumblr.css</a></li>
@@ -641,7 +641,7 @@
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
     <div class="sh-tabs">
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">HTML</span></summary>
       <div class="sh-body">
         <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
         <pre class="sh-code"><code>&lt;div class="mob mail"&gt;
@@ -655,7 +655,7 @@
       </div>
     </details>
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Parts</span></summary>
       <div class="sh-body">
         <ul>
           <li><code>mob mail</code> is the email window.</li>
@@ -667,9 +667,9 @@
       </div>
     </details>
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Older looks: Gmail, Hotmail, Yahoo Mail and Outlook</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Older looks</span></summary>
       <div class="sh-body">
-        <p>For Gmail, or Hotmail, Yahoo Mail and Outlook through the years, see the Email chapter: Gmail is its own box, <code>mob gm</code>, and needs only Core 1 and its own CSS. Hotmail, Yahoo Mail and Outlook are each a class added next to <code>mail</code>, like <code>hm97</code>, and need the Email window CSS too, before their own: The CSS:</p>
+        <p><strong>Gmail, Hotmail, Yahoo Mail and Outlook:</strong> For Gmail, or Hotmail, Yahoo Mail and Outlook through the years, see the Email chapter: Gmail is its own box, <code>mob gm</code>, and needs only Core 1 and its own CSS. Hotmail, Yahoo Mail and Outlook are each a class added next to <code>mail</code>, like <code>hm97</code>, and need the Email window CSS too, before their own: The CSS:</p>
         <ul class="css-needs">
           <li>Core 1: <a href="css/core.css">core.css</a></li>
           <li>Email window: <a href="css/email.css">email.css</a></li>
@@ -706,7 +706,7 @@
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
     <div class="sh-tabs">
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">HTML</span></summary>
       <div class="sh-body">
         <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
         <pre class="sh-code"><code>&lt;div class="mob dc"&gt;
@@ -721,7 +721,7 @@
       </div>
     </details>
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Parts</span></summary>
       <div class="sh-body">
         <ul>
           <li><code>mob dc</code> is the box.</li>
@@ -758,7 +758,7 @@
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
     <div class="sh-tabs">
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">HTML</span></summary>
       <div class="sh-body">
         <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
         <pre class="sh-code"><code>&lt;div class="mob fb post"&gt;
@@ -774,7 +774,7 @@
       </div>
     </details>
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Parts</span></summary>
       <div class="sh-body">
         <ul>
           <li><code>mob fb post</code> is the box for one post.</li>
@@ -785,9 +785,9 @@
       </div>
     </details>
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Older looks: Classic Facebook</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Older looks</span></summary>
       <div class="sh-body">
-        <p>For a post from 2013-16 or 2017-19, add <code>fbc13</code> or <code>fbc17</code> next to <code>fb</code>, and add its CSS to your skin. You don't need the Facebook CSS for these. See the <a href="facebook-classic.html">Classic Facebook</a> chapter. The CSS:</p>
+        <p><strong>Classic Facebook:</strong> For a post from 2013-16 or 2017-19, add <code>fbc13</code> or <code>fbc17</code> next to <code>fb</code>, and add its CSS to your skin. You don't need the Facebook CSS for these. See the <a href="facebook-classic.html">Classic Facebook</a> chapter. The CSS:</p>
         <ul class="css-needs">
           <li>Core 1: <a href="css/core.css">core.css</a></li>
           <li>Core 1.3: Facebook: <a href="css/core-1-3-facebook.css">core-1-3-facebook.css</a></li>
@@ -826,7 +826,7 @@
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
     <div class="sh-tabs">
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">HTML</span></summary>
       <div class="sh-body">
         <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
         <pre class="sh-code"><code>&lt;div class="mob rd post"&gt;
@@ -844,7 +844,7 @@
       </div>
     </details>
     <details class="sh-callout info">
-      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Parts</span></summary>
       <div class="sh-body">
         <ul>
           <li><code>mob rd post</code> is the box, with the post in a <code>post</code> div inside it.</li>
@@ -858,14 +858,14 @@
   </details>
   <div class="sh-tabs" id="sh-shared-tabs">
   <details class="sh-callout tip">
-    <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Build it with buttons</span></summary>
+    <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Fic Builder</span></summary>
     <div class="sh-body">
       <p class="sh-tool-fallback">The <a href="fic-builder.html">Fic Builder</a> writes the HTML for you: fill in a box for each message or post, and copy what it makes. It's only a shortcut. The HTML is the same as writing it by hand.</p>
       <div class="sh-tool" id="sh-tool-fic" hidden></div>
     </div>
   </details>
   <details class="sh-callout tip">
-    <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">The same people in every chat</span></summary>
+    <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Profiles</span></summary>
     <div class="sh-body">
       <p><strong>You don't need a profile at all.</strong> It just saves time and effort if the same characters turn up again and again.</p>
       <p>Someone who only turns up once needs nothing extra: type their name straight into the chat, like the example above. For a character who shows up a lot, a profile saves typing. Their picture, name and handle are set once in your skin, and every chat uses them.</p>
@@ -890,7 +890,7 @@
   <p>Look at the preview on your phone as well as a computer. Then turn on <em>Hide Creator's Style</em>, at the top of the work.</p>
   <div class="sh-tabs">
   <details class="sh-callout info">
-    <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What readers with the skin off see</span></summary>
+    <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Skin off</span></summary>
     <div class="sh-body">
       <p>With <em>Hide Creator's Style</em> on, AO3 shows your fic without the skin. The chat should still read clearly as plain text, with everyone's names, thanks to the <code>hide</code> parts in the HTML.</p>
     </div>
@@ -911,7 +911,7 @@
   </details>
   <div class="sh-tabs">
   <details class="sh-callout tip">
-    <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Where next</span></summary>
+    <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Next</span></summary>
     <div class="sh-body">
       <ul>
         <li><strong>A group chat, dark mode or a wider chat:</strong> the app's own chapter, and <a href="core.html">The Core, Themes, and Extras</a>.</li>
