@@ -34,9 +34,15 @@
     .sh-app { margin: 0 0 12px; }
     .sh-app > summary { cursor: pointer; font-weight: bold; }
     .sh-preview { margin: 12px 0; }
-    .sh-fields { display: flex; flex-wrap: wrap; gap: 8px 14px; }
-    .sh-fields label { flex: 1 1 220px; display: block; font-size: 0.9em; }
+    .sh-fields { display: flex; flex-direction: column; gap: 8px; }
+    .sh-group { padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--box-fill); }
+    .sh-row { display: flex; gap: 10px; }
+    .sh-row + .sh-row { margin-top: 6px; }
+    .sh-fields label { display: block; min-width: 0; font-size: 0.9em; }
+    .sh-fields .sh-narrow { flex: 0 0 32%; }
+    .sh-fields .sh-wide { flex: 1 1 auto; }
     .sh-fields input { display: block; width: 100%; box-sizing: border-box; padding: 5px 7px; font: inherit; margin-top: 2px; }
+    @media (max-width: 600px) { .sh-row { flex-direction: column; gap: 6px; } .sh-fields .sh-narrow { flex: none; } }
     .sh-copyrow button { font: inherit; padding: 4px 10px; cursor: pointer; }
     .sh-code, .sh-callout pre, .sh-panel pre { white-space: pre-wrap; word-break: break-word; }
     .sh-for-name { margin-bottom: 0; font-weight: bold; }
@@ -268,10 +274,12 @@
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
-        <label>Their name <input type="text" data-key="them" value="Ilya"></label>
-        <label>Their message <input type="text" data-key="theirs" value="are you awake"></label>
-        <label>Your name <input type="text" data-key="me" value="Shane"></label>
-        <label>Your message <input type="text" data-key="mine" value="no. go to sleep"></label>
+        <div class="sh-group">
+          <div class="sh-row"><label class="sh-narrow">Their name <input type="text" data-key="them" value="Ilya"></label><label class="sh-wide">Their message <input type="text" data-key="theirs" value="are you awake"></label></div>
+        </div>
+        <div class="sh-group">
+          <div class="sh-row"><label class="sh-narrow">Your name <input type="text" data-key="me" value="Shane"></label><label class="sh-wide">Your message <input type="text" data-key="mine" value="no. go to sleep"></label></div>
+        </div>
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
@@ -329,10 +337,12 @@
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
-        <label>Their name <input type="text" data-key="them" value="Lily"></label>
-        <label>Their message <input type="text" data-key="theirs" value="are you still up?"></label>
-        <label>Your name <input type="text" data-key="me" value="Shane"></label>
-        <label>Your message <input type="text" data-key="mine" value="unfortunately"></label>
+        <div class="sh-group">
+          <div class="sh-row"><label class="sh-narrow">Their name <input type="text" data-key="them" value="Lily"></label><label class="sh-wide">Their message <input type="text" data-key="theirs" value="are you still up?"></label></div>
+        </div>
+        <div class="sh-group">
+          <div class="sh-row"><label class="sh-narrow">Your name <input type="text" data-key="me" value="Shane"></label><label class="sh-wide">Your message <input type="text" data-key="mine" value="unfortunately"></label></div>
+        </div>
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
@@ -397,10 +407,12 @@
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
-        <label>Their name <input type="text" data-key="them" value="Luca"></label>
-        <label>Their message <input type="text" data-key="theirs" value="lol are you watching me right now"></label>
-        <label>Your name <input type="text" data-key="me" value="Me"></label>
-        <label>Your message <input type="text" data-key="mine" value="I can see the back of your head"></label>
+        <div class="sh-group">
+          <div class="sh-row"><label class="sh-narrow">Their name <input type="text" data-key="them" value="Luca"></label><label class="sh-wide">Their message <input type="text" data-key="theirs" value="lol are you watching me right now"></label></div>
+        </div>
+        <div class="sh-group">
+          <div class="sh-row"><label class="sh-narrow">Your name <input type="text" data-key="me" value="Me"></label><label class="sh-wide">Your message <input type="text" data-key="mine" value="I can see the back of your head"></label></div>
+        </div>
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
@@ -457,9 +469,10 @@
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
-        <label>Name <input type="text" data-key="them" value="Ilya Rozanov"></label>
-        <label>Handle (no @) <input type="text" data-key="handle" value="irozanov"></label>
-        <label>The tweet <input type="text" data-key="words" value="I am learning Welsh now. Do not ask why."></label>
+        <div class="sh-group">
+          <div class="sh-row"><label class="sh-narrow">Name <input type="text" data-key="them" value="Ilya Rozanov"></label><label class="sh-wide">Handle (no @) <input type="text" data-key="handle" value="irozanov"></label></div>
+          <div class="sh-row"><label class="sh-wide">The tweet <input type="text" data-key="words" value="I am learning Welsh now. Do not ask why."></label></div>
+        </div>
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
@@ -520,9 +533,11 @@
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
-        <label>Account name <input type="text" data-key="handle" value="RoseLandry"></label>
-        <label>What's in the photo <input type="text" data-key="photo" value="A photo of a very large lasagne"></label>
-        <label>The caption <input type="text" data-key="words" value="made enough for the whole committee. nobody came."></label>
+        <div class="sh-group">
+          <div class="sh-row"><label class="sh-wide">Account name <input type="text" data-key="handle" value="RoseLandry"></label></div>
+          <div class="sh-row"><label class="sh-wide">What's in the photo <input type="text" data-key="photo" value="A photo of a very large lasagne"></label></div>
+          <div class="sh-row"><label class="sh-wide">The caption <input type="text" data-key="words" value="made enough for the whole committee. nobody came."></label></div>
+        </div>
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
@@ -589,9 +604,11 @@
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
-        <label>Blog name <input type="text" data-key="handle" value="rinkrat"></label>
-        <label>The post <input type="text" data-key="words" value="the cat is right and you should all listen to the cat"></label>
-        <label>Tags <input type="text" data-key="tags" value="#cats"></label>
+        <div class="sh-group">
+          <div class="sh-row"><label class="sh-wide">Blog name <input type="text" data-key="handle" value="rinkrat"></label></div>
+          <div class="sh-row"><label class="sh-wide">The post <input type="text" data-key="words" value="the cat is right and you should all listen to the cat"></label></div>
+          <div class="sh-row"><label class="sh-wide">Tags <input type="text" data-key="tags" value="#cats"></label></div>
+        </div>
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
@@ -657,9 +674,10 @@
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
-        <label>Who it's from <input type="text" data-key="them" value="Yuna Hollander"></label>
-        <label>Subject <input type="text" data-key="subject" value="Charity gala - forms to sign"></label>
-        <label>The email <input type="text" data-key="words" value="Please sign the forms before Friday."></label>
+        <div class="sh-group">
+          <div class="sh-row"><label class="sh-narrow">Who it's from <input type="text" data-key="them" value="Yuna Hollander"></label><label class="sh-wide">Subject <input type="text" data-key="subject" value="Charity gala - forms to sign"></label></div>
+          <div class="sh-row"><label class="sh-wide">The email <input type="text" data-key="words" value="Please sign the forms before Friday."></label></div>
+        </div>
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
@@ -724,8 +742,9 @@
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
-        <label>Their username <input type="text" data-key="them" value="haydenpike"></label>
-        <label>Their message <input type="text" data-key="theirs" value="ok who's driving up to the cottage on saturday"></label>
+        <div class="sh-group">
+          <div class="sh-row"><label class="sh-narrow">Their username <input type="text" data-key="them" value="haydenpike"></label><label class="sh-wide">Their message <input type="text" data-key="theirs" value="ok who's driving up to the cottage on saturday"></label></div>
+        </div>
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
@@ -777,8 +796,10 @@
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
-        <label>Name <input type="text" data-key="them" value="Rose Landry"></label>
-        <label>The post <input type="text" data-key="words" value="Night shoots all week. Someone please send snacks to set"></label>
+        <div class="sh-group">
+          <div class="sh-row"><label class="sh-wide">Name <input type="text" data-key="them" value="Rose Landry"></label></div>
+          <div class="sh-row"><label class="sh-wide">The post <input type="text" data-key="words" value="Night shoots all week. Someone please send snacks to set"></label></div>
+        </div>
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
@@ -844,10 +865,11 @@
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
-        <label>Subreddit (no r/) <input type="text" data-key="sub" value="hockey"></label>
-        <label>Username (no u/) <input type="text" data-key="handle" value="habs_til_i_die"></label>
-        <label>Title <input type="text" data-key="title" value="Hollander and Rozanov were seen getting coffee together"></label>
-        <label>The post <input type="text" data-key="words" value="Since when are they friends??"></label>
+        <div class="sh-group">
+          <div class="sh-row"><label class="sh-narrow">Subreddit (no r/) <input type="text" data-key="sub" value="hockey"></label><label class="sh-wide">Username (no u/) <input type="text" data-key="handle" value="habs_til_i_die"></label></div>
+          <div class="sh-row"><label class="sh-wide">Title <input type="text" data-key="title" value="Hollander and Rozanov were seen getting coffee together"></label></div>
+          <div class="sh-row"><label class="sh-wide">The post <input type="text" data-key="words" value="Since when are they friends??"></label></div>
+        </div>
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
