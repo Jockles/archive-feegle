@@ -1040,7 +1040,7 @@
     var ty = (b.typers || []).map(char).filter(Boolean);
     if (ty.length) L.push('  <p class="dc-typing typing-indicator"><span></span><span></span><span></span>' + (ty.length > 3 ? "Several people are typing..." :
       ty.map(function (c) { return "<b>" + esc(dcPlain(c)) + "</b>"; }).reduce(function (s, x, i, a) { return s + (i ? (i === a.length - 1 ? " and " : ", ") : "") + x; }, "") + (ty.length > 1 ? " are typing..." : " is typing...")) + "</p>");
-    // in a call: your own profile box, then the call (who or what you're calling) with the mic, speaker and hang up buttons
+    // in a call: their own profile box, then the call (who or what they're calling) with the mic, speaker and hang up buttons
     var me = b.callBar && (char(b.callBarWho) || char(b.pov) || S.cast[0]);
     if (me) {
       var st = /^(online|idle|dnd)$/.test(b.profDot) ? " " + b.profDot : "";
@@ -1251,7 +1251,7 @@
     });
     return L.length ? ['<div class="ig-stories">'].concat(L, ["</div>"]) : [];
   }
-  // the old looks' buttons along the bottom: one tab each, "on" for the page you're on
+  // the old looks' buttons along the bottom: one tab each, "on" for the page they're on
   var IGC_TABS = {
     igc12: [["home", 8962, "Home"], ["explore", 10022, "Explore"], ["camera", 128247, "Camera"], ["news", 128172, "News"], ["me", 9786, "Profile"]],
     igc16: [["home", 8962, "Home"], ["search", 128269, "Search"], ["camera", 128247, "Camera"], ["heart", 9825, "Activity"], ["me", 9786, "Profile"]]
@@ -1997,8 +1997,10 @@
     if (m.grTail) return m.grTail === "1";
     return !grGallery(m) && (!!t(m.time) || !n || n.from !== m.from || noteRow(n));
   }
+  // the hidden label on the phone owner's messages: their name, unless it's been changed
+  function grMe(b) { var c = char(b.pov); return t(b.meLabel) || (c && nameOf(c)) || "Me"; }
   function grChatHTML(b) {
-    var o = others(b), head = o[0], me = t(b.meLabel) || "Me";
+    var o = others(b), head = o[0], me = grMe(b);
     var name = t(b.title) ? grEsc(t(b.title)) : head ? grName(head) : "Someone";
     var L = ['<div class="' + grBox(b) + '">'];
     if (b.grHead !== false) {
@@ -2098,7 +2100,7 @@
   function grChatSettings(b, i) {
     var P = "blocks." + i, h = [];
     h.push("<details" + (b.open ? " open" : "") + ' data-open="' + P + '.open"><summary>Chat settings</summary>');
-    h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it?", { type: "select", re: true, options: castOptions() }) + "</div><div>" + field(P + ".meLabel", "Hidden label on their messages", { ph: "Me" }) + "</div></div>");
+    h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it?", { type: "select", re: true, options: castOptions() }) + "</div><div>" + field(P + ".meLabel", "Hidden label on their messages", { ph: char(b.pov) ? nameOf(char(b.pov)) : "Me" }) + "</div></div>");
     h.push(grLook(b, P, "Long chats"));
     h.push('<div class="fb-grid"><div>' + field(P + ".title", "Name at the top", { ph: "The other person's name" }) + "</div><div>" + field(P + ".sub", "How far away", { ph: "282 feet away" }) + "</div><div>" +
       field(P + ".online", "Green online dot", { type: "check" }) + "</div></div>");
@@ -2156,7 +2158,7 @@
     if (b.grFilterBar !== false) h.push(field(P + ".grFilters", "Filters, one per line", { type: "area", rows: 2, ph: "Online (on)\nFresh\nAge" }));
     h.push('<div class="fb-grid"><div>' + field(P + ".grRowTitle", "For You row's title", { ph: "For You" }) + "</div><div>" + field(P + ".grRowSub", "After it", { ph: "Refreshes in 23:59" }) + "</div></div>");
     h.push('<div class="fb-grid"><div>' + field(P + ".grBoost", "Boost button", { type: "check" }) + "</div><div>" + field(P + ".grNav", "Buttons along the bottom", { type: "check", re: true }) + "</div>" +
-      (b.grNav !== false ? "<div>" + field(P + ".grTab", "Page you're on", { type: "select", options: [["", "None"]].concat(GR_NAV.map(function (n, k) { return [String(k), n[2]]; })) }) + "</div>" : "") + "</div>");
+      (b.grNav !== false ? "<div>" + field(P + ".grTab", "Page they're on", { type: "select", options: [["", "None"]].concat(GR_NAV.map(function (n, k) { return [String(k), n[2]]; })) }) + "</div>" : "") + "</div>");
     return h.join("");
   }
   function grRow(b, bi, m, mi) {
@@ -2934,7 +2936,7 @@
     "blocks.N.msgs.N.sortText:fb": "How the comments are sorted, like Most relevant.",
     "blocks.N.msgs.N.msgbarText:fb": "The words in the box at the bottom, like Write a comment…",
     "blocks.N.fbTab:fb": "Which tab along the bottom is lit up.",
-    "blocks.N.profDot:dc": "The dot on your picture: online, idle, do not disturb, or none for offline.",
+    "blocks.N.profDot:dc": "The dot on the point of view character's picture: online, idle, do not disturb, or none for offline.",
     "blocks.N.msgs.N.sortOn:fb": "The 'Most relevant' line above the comments. Type other words in the box to change it.",
     "blocks.N.msgs.N.msgbar:fb": "The 'Write a comment…' box at the bottom of the post.",
     "blocks.N.msgs.N.msgTyped:fb": "A comment typed in the box but not sent yet. Filled in, the send button shows.",
@@ -3045,7 +3047,7 @@
     "blocks.N.dcCall:dc": "Turns the call button green for a call that's going on, or swaps it for a red hang up button while you're in the call.",
     "blocks.N.nameColour:dc": "The colour of the name at the top. 'Plain' is Discord's normal colour.",
     "blocks.N.dcGame:dc": "A small line under their name at the top, with a game controller, like 'Playing Scrivener'. Leave it empty for none.",
-    "blocks.N.callVideo:dc": "Their video in a small box over the top right, as if you're on a video call. Upload the picture somewhere first, and describe it for readers who can't see it, starting with 'Video:'.",
+    "blocks.N.callVideo:dc": "Their video in a small box over the top right, as if the point of view character is on a video call. Upload the picture somewhere first, and describe it for readers who can't see it, starting with 'Video:'.",
     "blocks.N.callBox:dc": "A box over the top right of the chat, as if a call is going on.",
     "blocks.N.callMode:dc": "'Grey box with their avatar' is someone's round profile picture (or their initials) on a grey tile, for a call with the camera off. 'A picture' is a still of their video. 'A real video' plays: paste a video site's embed code, or a link to a video file.",
     "blocks.N.callVideoSrc:dc": "Paste the embed code from the video site's Share button, or a link to a video file. The second box says what the video is, for readers using a screen reader.",
@@ -3068,11 +3070,11 @@
     "blocks.N.msgs.N.dcEmo:dc": "A server emoji is a little picture in place of a normal emoji. '+ A server emoji' adds one: paste the picture's link and describe it for readers who can't see it. It goes where :1: (or :2:...) is in the message, so move that anywhere in the words. On its own, it's a big one.",
     "blocks.N.altPics": "Uses one of someone's other profile pictures in this chat only. One per line: their name, a colon, and the picture's number from their profile.",
     "blocks.N.dcFootBtns:dc": "The gift, emoji and voice buttons beside the message box.",
-    "blocks.N.callBar:dc": "The bottom of the screen during a call: your own profile box, then the call bar with the mic, speaker and hang up buttons.",
-    "blocks.N.profBox:dc": "Your little box above the call: your picture with a dot, your name and a status line. The first box picks whose it is, the second the dot on their picture.",
-    "blocks.N.profText:dc": "A short line under your name, like a custom status.",
+    "blocks.N.callBar:dc": "The bottom of the screen during a call: the point of view character's profile box, then the call bar with the mic, speaker and hang up buttons.",
+    "blocks.N.profBox:dc": "The point of view character's little box above the call: their picture with a dot, their name and a status line. The first box picks whose it is, the second the dot on their picture.",
+    "blocks.N.profText:dc": "A short line under the point of view character's name, like a custom status.",
     "blocks.N.callWith:dc": "Who's on the other end of the call: their picture and name go in the call bar.",
-    "blocks.N.callName:dc": "Who or what you're calling: the person, the group or the voice channel. Leave it empty to use the chat's own name.",
+    "blocks.N.callName:dc": "Who or what they're calling: the person, the group or the voice channel. Leave it empty to use the chat's own name.",
     "blocks.N.callMuted:dc": "Crosses out the mic button.",
     "blocks.N.dcStatus": "The dot on the corner of their picture. Offline is a grey ring.",
     "blocks.N.title:dc": "The channel's name, like 'general'. In a DM, leave it empty to use the other person's name.",
@@ -3368,7 +3370,7 @@
   });
   // Grindr (helpKind "gr"; anything not here uses the chat help)
   Object.assign(HELP, {
-    "blocks.N.meLabel:gr": "The hidden label before the phone owner's messages, for readers with the style off. Leave it empty for 'Me'.",
+    "blocks.N.meLabel:gr": "The hidden label before the point of view character's messages, for readers with the style off. Leave it empty for their name.",
     "blocks.N.title:gr": "The name at the top. Leave it empty to use the other person's name.",
     "blocks.N.sub:gr": "How far away they are, under the name at the top, like '282 feet away'. Type anything you like. Leave it empty for none.",
     "blocks.N.msgs.N.from:gr": "The first box chooses who wrote the message, from the cast list above. You can also change it to a date or notice line, or a Tap with a flame. The big box is the message, and the last box is its time. 'Extras' has more options (pictures, replies and more), the arrows move the message, + adds a new message under it, and &times; deletes it.",
@@ -3411,7 +3413,7 @@
     "blocks.N.grRowSub:grgrid": "The small words after the title, like 'Refreshes in 23:59'. Leave it empty for none.",
     "blocks.N.grBoost:grgrid": "The round yellow Boost button over the bottom right of the grid.",
     "blocks.N.grNav:grgrid": "The buttons along the bottom.",
-    "blocks.N.grTab:grgrid": "The button that's lit up yellow, for the page you're on.",
+    "blocks.N.grTab:grgrid": "The button that's lit up yellow, for the page they're on.",
     "blocks.N.msgs.N.grName:grgrid": "Their name across the bottom of the tile.",
     "blocks.N.msgs.N.grRow:grgrid": "The grid, three to a row, or the For You row above it, which scrolls sideways.",
     "blocks.N.msgs.N.grCount:grgrid": "A yellow number in the corner, for unread messages. Leave it empty for none.",
@@ -3989,9 +3991,9 @@
       if (b.type === "tbfeed") h.push(field(P + ".tbOld", "Posts on this dashboard", { type: "select", re: true, options: [["", "New style"], ["old", "Old style (each reblog in a box)"]] }) +
         (b.tbOld && b.msgs.some(function (m) { return t(m.poll); }) ? '<p class="hint">Polls weren\'t on old Tumblr, but any polls here stay as they are.</p>' : ""));
       h.push(grp(b, P, "grpTop", "Top bar", '<div class="fb-grid"><div>' + field(P + ".top", "Top bar", { type: "select", options: [["plain", "Shown"], ["none", "None"]] }) + "</div><div>" +
-        field(P + ".tbTabs", "Tabs", { type: "check", re: true }) + (b.tbTabs ? field(P + ".tbTab", "Tab you're on", { type: "select", options: TB_TABS.map(function (x, k) { return [String(k), x]; }) }) : "") + "</div></div>",
+        field(P + ".tbTabs", "Tabs", { type: "check", re: true }) + (b.tbTabs ? field(P + ".tbTab", "Tab they're on", { type: "select", options: TB_TABS.map(function (x, k) { return [String(k), x]; }) }) : "") + "</div></div>",
         b.top === "none" || !b.tbTabs || +b.tbTab));
-      h.push(grp(b, P, "grpNav", "Buttons along the bottom", field(P + ".tbNav", "Buttons along the bottom", { type: "check", re: true }) + (b.tbNav ? field(P + ".tbNavOn", "Page you're on", { type: "select", options: [["0", "Home"], ["1", "Search"], ["2", "Communities"], ["3", "Activity"], ["4", "Profile"]] }) : ""),
+      h.push(grp(b, P, "grpNav", "Buttons along the bottom", field(P + ".tbNav", "Buttons along the bottom", { type: "check", re: true }) + (b.tbNav ? field(P + ".tbNavOn", "Page they're on", { type: "select", options: [["0", "Home"], ["1", "Search"], ["2", "Communities"], ["3", "Activity"], ["4", "Profile"]] }) : ""),
         !b.tbNav || +b.tbNavOn));
     }
     return h.join("");
@@ -4396,13 +4398,13 @@
     h.push(field(P + ".bar", "Message box", { type: "select", re: true, val: barOn(b) ? "empty" : "none", options: [["none", "None"], ["empty", "Yes"]] }));
     if (barOn(b)) h.push(typedBox(b, P));
     if (barOn(b)) h.push(field(P + ".dcFootBtns", "Gift, emoji and voice buttons beside it", { type: "check" }));
-    if (b.type === "dcdm" || b.callBar) h.push(field(P + ".callBar", "In a call (your profile box, then the call bar with the mic, speaker and hang up buttons)", { type: "check", re: true }));
+    if (b.type === "dcdm" || b.callBar) h.push(field(P + ".callBar", "In a call (their profile box, then the call bar with the mic, speaker and hang up buttons)", { type: "check", re: true }));
     if (b.callBar) {
       if (b.profBox === undefined) b.profBox = true;
-      h.push('<div class="fb-acct">' + field(P + ".profBox", "Your profile box, above the call", { type: "check", re: true }) + (b.profBox === false ? "" : '<div class="fb-row">' + field(P + ".callBarWho", "", { aria: "Whose screen it is", type: "select", options: [["", "Whose screen it is"]].concat(castOptions()) }) +
+      h.push('<div class="fb-acct">' + field(P + ".profBox", "Their profile box, above the call", { type: "check", re: true }) + (b.profBox === false ? "" : '<div class="fb-row">' + field(P + ".callBarWho", "", { aria: "Whose screen it is", type: "select", options: [["", "Whose screen it is"]].concat(castOptions()) }) +
         field(P + ".profDot", "", { aria: "Status dot", type: "select", options: [["", "No dot"], ["online", "Online"], ["idle", "Idle"], ["dnd", "Do not disturb"]] }) + "</div>" +
-        field(P + ".profText", "Your status", { ph: "🚗 driving everyone to thanksgiving" })) +
-        '<p class="hint">The call:</p><div class="fb-row">' + field(P + ".callWith", "Who are you calling?", { type: "select", re: true, options: [["", "Who the chat is with (a group: its first picture)"], ["custom", "Someone else, or a new group (type a name, add a picture)"]].concat(castOptions()) }) +
+        field(P + ".profText", "Their status", { ph: "🚗 driving everyone to thanksgiving" })) +
+        '<p class="hint">The call:</p><div class="fb-row">' + field(P + ".callWith", "Who are they calling?", { type: "select", re: true, options: [["", "Who the chat is with (a group: its first picture)"], ["custom", "Someone else, or a new group (type a name, add a picture)"]].concat(castOptions()) }) +
         field(P + ".callName", "The call's name", { ph: dcCallNameDefault(b) }) + "</div>" +
         (b.callWith === "custom" ? '<div class="fb-row">' + field(P + ".callPic", "", { type: "url", ph: "Picture link (upload it somewhere first)" }) + field(P + ".callPicAlt", "", { ph: "Describe the picture" }) +
           (picUrl(b.callPic || "") ? "" : field(P + ".callColour", "", { aria: "Circle colour", type: "select", options: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return [String(n), "Colour " + n]; }) }) + field(P + ".callInitials", "", { ph: "Initials", cls: "fb-time" })) + "</div>" : "") +
@@ -4742,7 +4744,7 @@
         '<div class="fb-grid"><div>' + field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
         field(P + ".scroll", fbf ? "Long feeds" : "Long posts", { type: "select", options: [["", fbf ? "Scroll inside the phone" : "Scroll inside the box"], ["no-scroll", "Show it all"]] }) + "</div></div>");
       if (fbf) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it? (their picture goes by What's on your mind?)", { type: "select", options: castOptions() }) + "</div><div>" +
-        field(P + ".fbTab", "Tab you're on", { type: "select", options: fbTabs(b).map(function (x, k) { return [String(k), x[2]]; }) }) + "</div></div>");
+        field(P + ".fbTab", "Tab they're on", { type: "select", options: fbTabs(b).map(function (x, k) { return [String(k), x[2]]; }) }) + "</div></div>");
     }
     else if (/^ig/.test(b.type)) {
       var feed = b.type === "igfeed", era = igEra(b);
@@ -4759,7 +4761,7 @@
           (era && b.top !== "none" ? "<div>" + field(P + ".igIcon", "Button on the right", { type: "select", options: [["", "Inbox"], ["heart", "Heart"]].concat(era === "igc12" ? [["refresh", "Refresh arrow (2012-13)"]] : []) }) + "</div>" : "") + "</div>", b.top !== "new" || b.igAppIcon || b.igScript || b.igIcon));
         if (era) {
           h.push(grp(b, P, "grpNav", "Buttons along the bottom", '<div class="fb-grid"><div>' + field(P + ".igNav", "Buttons along the bottom", { type: "check", re: true }) + "</div>" +
-            (b.igNav ? "<div>" + field(P + ".igTab", "Page you're on", { type: "select", options: igcTabs(b).map(function (x, k) { return [String(k), x[2]]; }) }) + "</div>" +
+            (b.igNav ? "<div>" + field(P + ".igTab", "Page they're on", { type: "select", options: igcTabs(b).map(function (x, k) { return [String(k), x[2]]; }) }) + "</div>" +
               (era === "igc16" ? "<div>" + field(P + ".igAdd", "+ in place of the camera", { type: "check" }) + "</div>" : "<div>" + field(P + ".igSearch", "Search in place of Explore (2015)", { type: "check", re: true }) + "</div>") : "") + "</div>", b.igNav || b.igAdd || b.igSearch));
         }
         // 2012-16 had no Stories row
@@ -5084,7 +5086,7 @@
     if (!them) { var fi = body.querySelector(":scope > div.msg.in .hide em"); if (fi) them = personByName(fi.textContent.replace(/:$/, ""), false); }
     var themName = them ? nameOf(them) : cn ? cn.textContent : "";
     function who(name, out) {
-      if (out) { if (!me) { b.meLabel = name === "Me" ? "" : name; me = S.cast.filter(function (c) { return c !== them && nameOf(c) !== themName; })[0] || personByName(name, false); } return me; }
+      if (out) { if (!me) { me = S.cast.filter(function (c) { return c !== them && nameOf(c) !== themName; })[0] || personByName(name, false); b.meLabel = nameOf(me) === name ? "" : name; } return me; }
       if (!them) them = personByName(name, false);
       return them;
     }
@@ -5123,7 +5125,7 @@
           var qb = q.querySelector("b"), qm = qb && qb.textContent.match(/^Reply to "(.*)"$/); if (!qm) no();
           var qt = q.cloneNode(true); qt.querySelector("b").remove(); var br = qt.querySelector("br"); if (br) br.remove();
           var qs = qt.textContent, hit = b.msgs.filter(function (x) { return char(x.from) && quoteOf(x) === qs; }).pop();
-          if (hit && (hit.from === me && qm[1] === (t(b.meLabel) || "Me") || char(hit.from) && hit.from !== me && nameOf(char(hit.from)) === qm[1])) m.replyTo = hit.id;
+          if (hit && (me && hit.from === me.id && qm[1] === (t(b.meLabel) || nameOf(me)) || char(hit.from) && !(me && hit.from === me.id) && nameOf(char(hit.from)) === qm[1])) m.replyTo = hit.id;
           else { m.grQWho = qm[1]; m.grQText = qs; }
         }
       }
@@ -5825,7 +5827,7 @@
       var pc = !x.children.length && S.cast.filter(function (c) { return isProfile(c) && dcPlain(c) === x.textContent; })[0];
       return (pc || dcWho(x)).id;
     });
-    // in a call: your profile box and the call bar, read once the messages are in (so their people are known)
+    // in a call: their profile box and the call bar, read once the messages are in (so their people are known)
     var pbar = is(ks[k], "div.dc-profile-bar") ? ks[k++] : null, cbar = is(ks[k], "p.call-bar") ? ks[k++] : null;
     if (ks[k] || pbar && !cbar) no();
     var m = null;
