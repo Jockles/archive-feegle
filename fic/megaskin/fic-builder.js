@@ -1724,6 +1724,9 @@
   // a thread (one post and its comments), a subreddit's page (its posts), or posts on their own
   function isRd(b) { return b.type === "rdthread" || b.type === "rdfeed" || b.type === "rdone"; }
   var RD_DASH = '<span class="hide"> - </span>';
+  // hidden words so the box still reads with the style off (older HTML without them is kept as it was)
+  var RD_OLD = false;
+  function rdHide(s) { return RD_OLD ? "" : '<span class="hide">' + s + "</span>"; }
   var RD_UP = '<span class="ic ic-rd-up">&#8679;</span>', RD_DOWN = '<span class="ic ic-rd-down">&#8681;</span>', RD_MENU = '<span class="menu">&#8942;</span>';
   // every letter outside plain ASCII as a number, like the chapter writes it (café is caf&#233;)
   function allEnt(s) { return s.replace(/[^\x00-\x7f]/gu, function (c) { return "&#" + c.codePointAt(0) + ";"; }); }
@@ -1750,9 +1753,9 @@
     if (o.rdClick) {
       var x = rdNums(o);
       return '<div class="' + cls + ' tog"><details class="rd-up"' + (o.rdVoted === "upvoted" ? " open" : "") + "><summary>" + RD_UP + '</summary></details><details class="rd-down"' + (o.rdVoted === "downvoted" ? " open" : "") + "><summary>" + RD_DOWN + "</summary></details>" +
-        '<p class="count"><span class="off">' + esc(x[0]) + '</span><span class="plus">' + esc(x[1]) + '</span><span class="rd-minus">' + esc(x[2]) + "</span></p></div>";
+        '<p class="count"><span class="off">' + esc(x[0]) + "</span>" + rdHide(" votes (") + '<span class="plus">' + esc(x[1]) + "</span>" + rdHide(" once upvoted, ") + '<span class="rd-minus">' + esc(x[2]) + "</span>" + rdHide(" once downvoted)") + "</p></div>";
     }
-    return '<p class="' + cls + (o.rdVoted ? " " + o.rdVoted : "") + '">' + RD_UP + '<span class="count">' + esc(t(o.rdN)) + "</span>" + RD_DOWN + "</p>";
+    return '<p class="' + cls + (o.rdVoted ? " " + o.rdVoted : "") + '">' + RD_UP + '<span class="count">' + esc(t(o.rdN)) + "</span>" + rdHide(" votes" + (o.rdVoted ? ", " + o.rdVoted : "") + " ") + RD_DOWN + "</p>";
   }
   // an embedded video gets frameborder="0", like the chapter's
   function rdFrame(v) { return v.replace(/^<iframe src="([^"]*)" title=/, '<iframe src="$1" frameborder="0" title='); }
@@ -1771,12 +1774,12 @@
       if (t(m.vDesc)) L.push('<p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>");
     } else if (m.fbCarousel && phs.length) {
       L.push('<div class="carousel">');
-      phs.forEach(function (ph) { L.push('  <p class="card"><span class="photo">' + rdPic(ph) + "</span>" + (t(ph.title) ? '<span class="card-title">' + esc(t(ph.title)) + "</span>" : "") + "</p>"); });
+      phs.forEach(function (ph) { L.push('  <p class="card"><span class="photo">' + rdPic(ph) + "</span>" + (t(ph.title) ? rdHide(" - ") + '<span class="card-title">' + esc(t(ph.title)) + "</span>" : "") + "</p>"); });
       L.push("</div>");
     } else if (phs.length === 1) L.push('<p class="photos one"><span class="photo">' + rdPic(phs[0]) + "</span></p>");
     else if (phs.length > 1) {
       L.push('<p class="photos ' + ["", "", "two", "three", "four"][phs.length] + (phs.length === 3 && m.fbTall ? " tall" : "") + '">');
-      phs.forEach(function (ph, k) { L.push('  <span class="photo">' + rdPic(ph) + (k === phs.length - 1 && t(m.fbMore) ? '<span class="more">' + esc(t(m.fbMore)) + "</span>" : "") + "</span>"); });
+      phs.forEach(function (ph, k) { L.push('  <span class="photo">' + rdPic(ph) + (k === phs.length - 1 && t(m.fbMore) ? rdHide(" ") + '<span class="more">' + esc(t(m.fbMore)) + "</span>" + rdHide(" more") : "") + "</span>"); });
       L.push("</p>");
     }
     if (m.fbLink) {
@@ -1809,35 +1812,38 @@
     else if (!m.rdNoTop) top = [rdSubAv(b.rdSubCol, b.rdSubIni, b.rdSub), '<span class="who"><b>r/' + esc(t(b.rdSub)) + "</b>" + (m.rdNoDash ? "" : RD_DASH) + '<span class="detail">' + when + "</span></span>", RD_MENU];
     if (top.length) L = L.concat(['  <p class="top">'], ind(top, 2), ["  </p>"]);
     if (t(m.rdTitle)) L.push('  <p class="rd-title">' + esc(t(m.rdTitle)) + "</p>");
-    if (t(m.rdFlair)) L.push('  <p class="rd-flair">' + esc(t(m.rdFlair)) + "</p>");
+    if (t(m.rdFlair)) L.push('  <p class="rd-flair">' + rdHide("Flair: ") + esc(t(m.rdFlair)) + "</p>");
     if (t(m.text)) L = L.concat(['  <div class="text">'], t(m.text).split(/\n\s*\n/).map(function (p) { return "    <p>" + rdText(p) + "</p>"; }), ["  </div>"]);
     L = L.concat(ind(rdMedia(m), 1));
     if (!m.rdNoStats) {
       L.push('  <div class="stats">', "    " + rdVotes("stat votes", m),
-        '    <p class="stat comments"><span class="ic ic-comment">&#128172;</span>' + (t(m.rdC) ? '<span class="count">' + esc(t(m.rdC)) + "</span>" : "") + "</p>",
-        m.rdAward ? '    <p class="stat award"><span class="ic ic-rd-award">&#127941;</span></p>' : '    <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span></p>',
-        '    <p class="stat share"><span class="ic ic-share">&#8618;</span></p>', "  </div>");
+        '    <p class="stat comments"><span class="ic ic-comment">&#128172;</span>' + (t(m.rdC) ? '<span class="count">' + esc(t(m.rdC)) + "</span>" + rdHide(" comments") : "") + "</p>",
+        m.rdAward ? '    <p class="stat award"><span class="ic ic-rd-award">&#127941;</span>' + rdHide(" Award") + "</p>" : '    <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span>' + rdHide(" Crosspost") + "</p>",
+        '    <p class="stat share"><span class="ic ic-share">&#8618;</span>' + rdHide(" Share") + "</p>", "  </div>");
     }
     return L.concat(["</div>"]);
   }
   // a comment: the picture, the name (with OP or MOD), the time, the words, the buttons and votes, then its replies
-  function rdCommentHTML(cm) {
+  // a reply says who it's replying to, in hidden words (the nesting doesn't show with the style off)
+  function rdWhoText(cm) { var c = char(cm.from); return cm.deleted || !c ? "[deleted]" : isProfile(c) ? "u/" + rdName(c) : nameOf(c); }
+  function rdCommentHTML(cm, parent) {
     var c = char(cm.from); if (!c && !cm.deleted) return [];
     var av = cm.deleted ? '<span class="avatar">?</span>' : circle("avatar", c, null), who = cm.deleted ? "[deleted]" : rdNameHTML(c);
-    var tag = !cm.deleted && cm.rdTag ? '<span class="tag ' + cm.rdTag + '">' + cm.rdTag.toUpperCase() + "</span>" : "";
+    var tag = !cm.deleted && cm.rdTag ? rdHide(" ") + '<span class="tag ' + cm.rdTag + '">' + cm.rdTag.toUpperCase() + "</span>" : "";
     var L = ['<div class="comment' + (cm.deleted ? " deleted" : "") + '">',
-      '  <p class="top">' + av + '<span class="who">' + who + "</span>" + tag + (t(cm.time) ? '<span class="hide"> &#183; </span><span class="detail">' + esc(t(cm.time)) + "</span>" : "") + "</p>",
+      '  <p class="top">' + av + rdHide(" ") + '<span class="who">' + who + "</span>" + tag + (t(cm.time) ? '<span class="hide"> &#183; </span><span class="detail">' + esc(t(cm.time)) + "</span>" : "") + (parent ? rdHide(", replying to " + esc(rdWhoText(parent))) : "") + "</p>",
       '  <div class="main">' + t(cm.text).split(/\n\s*\n/).map(function (p) { return "<p>" + rdText(p) + "</p>"; }).join("") + "</div>",
       '  <div class="bottom">', '    <p class="menu"><span class="ic ic-menu">&#8942;</span></p>', '    <p class="reply"><span class="ic ic-reply">&#8617;</span><span class="word">Reply</span></p>'];
-    if (!cm.noAward) L.push('    <p class="award"><span class="ic ic-rd-award">&#127941;</span></p>');
+    if (!cm.noAward) L.push('    <p class="award"><span class="ic ic-rd-award">&#127941;</span>' + rdHide(" Award") + "</p>");
     L.push("    " + rdVotes("votes", cm), "  </div>");
-    (cm.replies || []).forEach(function (r) { L = L.concat(ind(rdCommentHTML(r), 1)); });
+    (cm.replies || []).forEach(function (r) { L = L.concat(ind(rdCommentHTML(r, cm), 1)); });
     return L.concat(["</div>"]);
   }
   // a picture over the bar, last in the header (the bar's colour shows if it doesn't load)
   function rdBanner(b) { var u = picUrl(b.rdBanner); return u ? ['    <img class="rd-banner" src="' + esc(u) + '" alt="">'] : []; }
   function rdBannerBack(b, hd) { var im = hd && hd.querySelector(":scope > img.rd-banner"); b.rdBanner = im ? im.getAttribute("src") || "" : ""; }
   function rdHTML(b) {
+    RD_OLD = !!b.rdOld;
     var L, cls = (b.theme ? " " + b.theme : "") + (b.scroll ? " " + b.scroll : ""), bar = b.type === "rdone" ? "" : (t(b.rdBar) ? " bar-" + (b.rdBar === "white" ? "white" : "colour" + b.rdBar) : "") + (b.rdPale ? " pale-bar" : ""); // the bar's colour (black unless one is picked), and black words and icons on it
     // on their own: a post, or a comment (with any replies)
     if (b.type === "rdone") return allEnt(b.msgs.map(function (m) {
@@ -1847,7 +1853,7 @@
     if (b.type === "rdthread") {
       var me = char(b.pov), m = b.msgs[0], cms = [];
       L = ['<div class="mob rd app' + cls + bar + '">', '  <p class="header">', '    <span class="ic ic-close">&#10005;</span>',
-        '    <span class="rd-sub"><b>r/' + esc(t(b.rdSub)) + "</b>" + (t(b.rdHere) ? '<span class="rd-here">' + esc(t(b.rdHere)) + "</span>" : "") + "</span>",
+        '    <span class="rd-sub"><b>r/' + esc(t(b.rdSub)) + "</b>" + (t(b.rdHere) ? rdHide(" - ") + '<span class="rd-here">' + esc(t(b.rdHere)) + "</span>" : "") + "</span>",
         '    <span class="ic ic-search">&#128269;</span>', '    <span class="ic ic-rd-filter">&#9881;</span>', '    <span class="ic ic-menu">&#8942;</span>']
         .concat(me ? ["    " + circle("avatar", me, null)] : [], rdBanner(b), ["  </p>", '  <div class="app-screen">']);
       if (m) {
@@ -1857,7 +1863,7 @@
       }
       L.push("  </div>");
       if (b.rdJump !== false) L.push('  <p class="rd-jump"><span class="ic ic-dropdown">&#8964;</span></p>');
-      if (b.rdJoin !== false) L.push('  <p class="footer"><span class="rd-join' + (t(b.rdTyped) ? ' typed">' + (b.rdOn && m && t(m.rdTitle) ? '<span class="rd-on">Commenting on <b>' + esc(t(m.rdTitle)) + "</b></span>" : "") + esc(t(b.rdTyped)) + sendBtn() : '"><span class="ic ic-add">+</span>Join the conversation') + "</span></p>");
+      if (b.rdJoin !== false) L.push('  <p class="footer"><span class="rd-join' + (t(b.rdTyped) ? ' typed">' + (b.rdOn && m && t(m.rdTitle) ? '<span class="rd-on">Commenting on <b>' + esc(t(m.rdTitle)) + "</b></span>" + rdHide(": ") : "") + esc(t(b.rdTyped)) + rdHide(" ") + sendBtn() : '"><span class="ic ic-add">+</span>Join the conversation') + "</span></p>");
       return allEnt(L.concat(["</div>"]).join("\n"));
     }
     // a subreddit's page: the banner, the subreddit's details, how it's sorted, then the posts
@@ -5227,6 +5233,14 @@
   }
   // who posted: "u/name · 4h", with a profile's handle span or a typed name
   // is the hidden dash there after the bold subreddit name?
+  // the parts that show (not the hidden words)
+  function rdShown(x) { return !is(x, "span.hide"); }
+  // older HTML, from before the hidden words for reading with the style off
+  function rdOldHTML(el) {
+    if (el.querySelector(".rd-sub > b + .rd-here, p.count > span.off + span.plus, span.count + span.ic-rd-down, p.stat.comments > span.count:last-child, span.ic-rd-crosspost:last-child, p.stat.share > span.ic-share:last-child, p.award > span.ic-rd-award:last-child, div.comment > p.top > span.avatar + span.who, span.who + span.tag, span.photo + span.card-title, span.photo > span.more:last-child")) return true;
+    var fl = el.querySelector("p.rd-flair"); if (fl && !is(fl.firstElementChild, "span.hide")) return true;
+    var sd = el.querySelector(".rd-join.typed > span.send"); return !!sd && !is(sd.previousElementSibling, "span.hide");
+  }
   function rdDashed(bold) { var n = bold.nextElementSibling; return !!n && n.matches("span.hide") && n.textContent === " - "; }
   function rdWhenBack(det, m) {
     var sl = slugIn(det), parts = det.textContent.split(" · ");
@@ -5265,7 +5279,7 @@
       } else { var w2 = tk.shift(), d2 = w2 && w2.querySelector(":scope > span.detail"); if (!d2) no(); rdWhenBack(d2, m); }
     }
     if (is(ks[0], "p.rd-title")) m.rdTitle = ks.shift().textContent;
-    if (is(ks[0], "p.rd-flair")) m.rdFlair = ks.shift().textContent;
+    if (is(ks[0], "p.rd-flair")) m.rdFlair = typedWords(ks.shift());
     if (is(ks[0], "div.text")) m.text = kids(ks.shift()).map(function (p) { return is(p, "p") ? fbTextBack(inl(p)) : no(); }).join("\n\n");
     if (is(ks[0], "p.photos.video")) {
       var vp = ks.shift(); m.fbPortrait = vp.classList.contains("portrait");
@@ -5275,10 +5289,10 @@
       if (is(ks[0], "p.video-desc")) m.vDesc = ks.shift().textContent.replace(/^\[|\]$/g, "");
     } else if (is(ks[0], "div.carousel")) {
       m.fbCarousel = true;
-      kids(ks.shift()).forEach(function (cd) { var ck = kids(cd), ph = rdPicBack(kids(ck[0])[0]); ph.title = ck[1] ? ck[1].textContent : ""; m.photos.push(ph); });
+      kids(ks.shift()).forEach(function (cd) { var ck = kids(cd).filter(rdShown), ph = rdPicBack(kids(ck[0])[0]); ph.title = ck[1] ? ck[1].textContent : ""; m.photos.push(ph); });
     } else if (is(ks[0], "p.photos")) {
       var pc = ks.shift(); m.fbTall = pc.classList.contains("tall");
-      kids(pc).forEach(function (sp) { var sk = kids(sp); if (is(sk[1], "span.more")) m.fbMore = sk.pop().textContent; m.photos.push(rdPicBack(sk[0])); });
+      kids(pc).forEach(function (sp) { var sk = kids(sp).filter(rdShown); if (is(sk[1], "span.more")) m.fbMore = sk.pop().textContent; m.photos.push(rdPicBack(sk[0])); });
     }
     if (is(ks[0], "div.link-card")) {
       var lk = kids(ks.shift()); m.fbLink = true; m.fbLVid = "";
@@ -5306,7 +5320,7 @@
   }
   function rdCommentBack(el) {
     var ks = kids(el), cm = newFbComment(); cm.deleted = el.classList.contains("deleted");
-    var tk = kids(ks[0]), av = tk[0], who = tk[1];
+    var tk = kids(ks[0]).filter(rdShown), av = tk[0], who = tk[1];
     if (!is(av, "span.avatar") || !is(who, "span.who")) no();
     if (!cm.deleted) {
       var sl = slugIn(who) || slugIn(av), c = sl ? personBySlug(sl) : personByName(words(who), false);
@@ -5326,7 +5340,7 @@
     var el = els[0], b, sc;
     if (el.classList.contains("rd-feed")) {
       if (els.length !== 1) no();
-      b = newBlock("rdfeed"); settings(b, el, "rd", function (c) { var bc = c.match(/^bar-(white|colour(\d+))$/); if (bc) return (b.rdBar = b.rdBarWas = bc[2] || "white"); if (c === "pale-bar") return (b.rdPale = true); return c === "app" || c === "rd-feed"; });
+      b = newBlock("rdfeed"); b.rdOld = rdOldHTML(el); settings(b, el, "rd", function (c) { var bc = c.match(/^bar-(white|colour(\d+))$/); if (bc) return (b.rdBar = b.rdBarWas = bc[2] || "white"); if (c === "pale-bar") return (b.rdPale = true); return c === "app" || c === "rd-feed"; });
       rdBannerBack(b, el.querySelector(":scope > p.header"));
       sc = el.querySelector(":scope > div.app-screen"); if (!sc) no();
       var ab = sc.querySelector(":scope > div.rd-about");
@@ -5346,7 +5360,7 @@
     }
     if (el.classList.contains("app")) {
       if (els.length !== 1) no();
-      b = newBlock("rdthread"); b.rdSub = ""; settings(b, el, "rd", function (c) { var bc = c.match(/^bar-(white|colour(\d+))$/); if (bc) return (b.rdBar = b.rdBarWas = bc[2] || "white"); if (c === "pale-bar") return (b.rdPale = true); return c === "app"; });
+      b = newBlock("rdthread"); b.rdOld = rdOldHTML(el); b.rdSub = ""; settings(b, el, "rd", function (c) { var bc = c.match(/^bar-(white|colour(\d+))$/); if (bc) return (b.rdBar = b.rdBarWas = bc[2] || "white"); if (c === "pale-bar") return (b.rdPale = true); return c === "app"; });
       var hd = el.querySelector(":scope > p.header"), sb = hd && hd.querySelector(".rd-sub"); if (!sb) no();
       b.rdSub = sb.querySelector("b").textContent.replace(/^r\//, ""); var hr = sb.querySelector(".rd-here"); b.rdHere = hr ? hr.textContent : "";
       rdBannerBack(b, hd);
@@ -5362,7 +5376,7 @@
       var rj = el.querySelector(":scope > p.footer > span.rd-join.typed"); if (rj) { var on = rj.querySelector(":scope > span.rd-on"); if (on) { if (on.textContent !== "Commenting on " + t(pm.rdTitle)) no(); b.rdOn = true; on.remove(); } b.rdTyped = typedWords(rj); }
       return b;
     }
-    b = newBlock("rdone"); b.rdSub = "";
+    b = newBlock("rdone"); b.rdSub = ""; b.rdOld = els.some(rdOldHTML);
     settings(b, el, "rd", function (c) { return c === "post"; });
     els.forEach(function (e) {
       var keep = { theme: b.theme, scroll: b.scroll }; settings(b, e, "rd", function (c) { return c === "post"; });
@@ -7974,7 +7988,7 @@
         Array.prototype.slice.call(r.querySelectorAll("details.votes.tog")).forEach(function (x) {
           var off = x.querySelector(".count .off"), on = x.querySelector(".count .on"); if (!off || !on) return;
           var o = { rdClick: true, rdN: off.textContent, rdVoted: "" }; if (on.textContent !== rdAdd(off.textContent, 1)) o.rdPlus = on.textContent;
-          var d = document.createElement("div"); d.innerHTML = rdVotes(x.classList.contains("stat") ? "stat votes" : "votes", o);
+          var d = document.createElement("div"); RD_OLD = true; d.innerHTML = rdVotes(x.classList.contains("stat") ? "stat votes" : "votes", o); RD_OLD = false;
           x.parentNode.replaceChild(d.firstChild, x); hit = true;
         });
       });
