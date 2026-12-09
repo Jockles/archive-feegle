@@ -14,6 +14,8 @@
 
 <h3>The Thread</h3>
 
+<h4>The Box</h4>
+
 <pre><code>#workskin .mob.rd { border: 1px solid #e5ebee; background: #ffffff; color: #181c1f; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
 #workskin .rd .header &gt; br,
 #workskin .rd .top &gt; br,
@@ -22,6 +24,8 @@
 #workskin .rd .footer &gt; br { display: none; }</code></pre>
 
 <p>The box is white with a thin grey edge, in a plain sans-serif. The second rule hides the line breaks AO3 adds between the parts of each row, so they don't push the rows apart.</p>
+
+<h4>Header</h4>
 
 <pre><code>/* the top bar: X, the subreddit and how many people are here, then search, filter, menu and your own picture.
    It's the subreddit's own colour: */
@@ -43,6 +47,8 @@
 
 </details>
 
+<h5>Bar Colours</h5>
+
 <pre><code>/* a bar colour from the colour list: add bar-white or bar-colour1 to bar-colour10 to the box. It wins in dark mode too */
 #workskin .mob.rd.bar-white .header { background: #ffffff; }
 #workskin .mob.rd.bar-colour1 .header { background: #b8651f; }
@@ -58,6 +64,8 @@
 
 <p>Each of these colours the bar and the banner with one of the colours from the colour list, or white. They come after the dark theme's rule for the bar, so they win in the dark theme too.</p>
 
+<h5>A Header Picture</h5>
+
 <pre><code>/* a header picture: &lt;img class="rd-banner" src="..." alt=""&gt; last in the header. The bar colour shows if it doesn't load */
 #workskin .rd .header:has(&gt; .rd-banner) { position: relative; overflow: hidden; }
 #workskin .rd .header &gt; .rd-banner { position: absolute; top: 50%; left: 0; width: 100%; max-width: none; height: auto; margin: 0; transform: translateY(-50%); }
@@ -68,6 +76,8 @@
 
 <p>A header picture is pinned across the bar with <code>position: absolute</code>, and centred top to bottom with <code>transform</code>. <code>overflow: hidden</code> cuts off whatever's too tall. The bar's own spans get <code>z-index: 1</code> so they sit on top of the picture, and the icons get a see-through dark circle behind them, or a white one with <code>pale-bar</code>.</p>
 
+<h5>The Green Dot</h5>
+
 <pre><code>/* the green dot before "17 people are here" */
 #workskin .rd .header .rd-here::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.35em; border-radius: 50%; background: #01a816; }
 #workskin .rd .header .ic { width: 1.35em; height: 1.35em; margin-left: 1em; }
@@ -75,6 +85,8 @@
 #workskin .rd .header .avatar { width: 32px; height: 32px; margin-left: 1em; }</code></pre>
 
 <p>The green dot is drawn with <code>::before</code>: an empty circle, filled green, before the words.</p>
+
+<h4>The Screen</h4>
 
 <pre><code>/* the post and comments scroll */
 #workskin .rd .app-screen { position: relative; max-height: 600px; overflow-y: auto; overflow-x: hidden; }
@@ -88,6 +100,8 @@
 <p>Change <code>600px</code> in the first rule. A bigger number shows more of the thread before readers have to scroll.</p>
 
 </details>
+
+<h4>Footer</h4>
 
 <pre><code>/* the bottom bar: "Join the conversation" */
 #workskin .rd .footer { margin: 0; padding: 0.5em 0.6em 0.6em 0.6em; }
@@ -176,7 +190,7 @@
 #workskin .rd .photos.one .photo .img-desc { position: static; height: auto; padding: 3em 1em; }
 #workskin .rd .photos.one.portrait .photo .img-desc { position: absolute; height: 100%; }</code></pre>
 
-<p>The tiles are built the same way as Facebook's (see <a href="facebook-css.html#heading">The Words and the Photo</a>). Each tile floats half the width, and stays square because padding in percent is measured from the width. The picture fills its tile, and the overflow is cut off. <code>one</code> sets a single photo back to the full width, at its own height, and <code>portrait</code> makes it a tall box.</p>
+<p>The tiles are built the same way as Facebook's (see <a href="facebook-css.html#heading">The Words and Photos</a>). Each tile floats half the width, and stays square because padding in percent is measured from the width. The picture fills its tile, and the overflow is cut off. <code>one</code> sets a single photo back to the full width, at its own height, and <code>portrait</code> makes it a tall box.</p>
 
 <pre><code>/* a gallery readers can swipe: &lt;div class="carousel"&gt; with &lt;p class="card"&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;/p&gt; for each photo.
    A caption under a photo if you want one: &lt;span class="card-title"&gt;...&lt;/span&gt; after the photo */
