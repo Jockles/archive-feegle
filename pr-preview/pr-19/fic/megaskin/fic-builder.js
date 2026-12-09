@@ -76,7 +76,7 @@
   function appsBlank() { var o = {}; MP.APPS.forEach(function (a) { o[a.key] = {}; }); return o; }
   function newProfile(name) {
     return { slug: "", slugTouched: false, pic: "", piccol: "#c06a1f", initials: "", namecol: "#d2782a", handle: "", email: "",
-      apps: appsBlank(), dccolon: false, dccol: "#e8734a", dctag: "", dctagemoji: "❤️", dctagpic: "", tbsq: false,
+      apps: appsBlank(), dccolon: false, dccol: "#e8734a", dctag: "", dctagemoji: "❤️", dctagpic: "", tbsq: false, ticks: {},
       saved: [], accounts: [], wallcolon: false, wallcol: "#dfeaf6", wallpic: "" };
   }
   function newChar(name, kind) {
@@ -263,7 +263,7 @@
     // a different circle colour on an app is ticked on, with its colour
     Object.keys(d.apps).forEach(function (k) { var x = d.apps[k]; x.colon = hex.test(x.col || ""); if (!x.colon) x.col = "#888888"; });
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", nopiccol: !d.piccolSet, initials: d.initials || "", namecol: hex.test(d.namecol) ? d.namecol : "#666666",
-      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq,
+      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, ticks: d.ticks || {},
       saved: d.saved, accounts: d.accounts, wallcolon: !!d.wallcol, wallcol: d.wallcol || "#dfeaf6", wallpic: d.wallpic };
     (c.addAcc || []).forEach(function (x) { if (!accOf(c, x.acc, x.app)) c.prof.accounts.push({ acc: x.acc, app: x.app, pic: x.pic || "", name: x.name || "", handle: x.handle || "", sq: !!x.sq }); });
     c.loadedFrom = c.example;
@@ -2675,7 +2675,7 @@
     var apps = {};
     Object.keys(p.apps || {}).forEach(function (k) { var x = p.apps[k] || {}; apps[k] = { pic: x.pic, name: x.name, handle: x.handle, col: x.colon ? x.col : "" }; });
     return { name: c.name, slug: p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, handle: p.handle,
-      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, saved: p.saved, accounts: p.accounts,
+      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, ticks: p.ticks || {}, saved: p.saved, accounts: p.accounts,
       wallcol: p.wallcolon ? p.wallcol : "", wallcolDefault: p.wallcol, wallpic: p.wallpic };
   }
   // an existing profile is only copied out if it's been changed
@@ -2807,6 +2807,8 @@
     "blocks.N.msgs.N.vUrl:tw": "A video in the tweet. Paste an embed link from Vimeo, YouTube or the Internet Archive, then give it a title and describe it for readers who can't play it.",
     "cast.N.prof.tbsq": "Tumblr pictures are round by default. Tick this for a square with rounded corners instead, like some Tumblr blogs.",
     "cast.N.prof.accounts.N.sq": "Tumblr pictures are round by default. Tick this for a square with rounded corners on this account instead.",
+    "cast.N.prof.ticks.tw": "The blue tick a verified account gets: after their name on Twitter/X, and after their handle on Instagram. Classic Twitter is the 2012 and 2016 looks. It shows everywhere they post, so you don't need to tick 'Verified' on each tweet. An extra account can have its own.",
+    "cast.N.prof.accounts.N.tick": "Whether this account has the blue tick. 'Same as their main account' follows the ticks above.",
     "cast.N.prof.initials": "A few letters in their circle, like HP, for when they don't have a picture. They're black or white, whichever is easier to read on the circle colour. Leave it empty for a plain circle. On an app where they have a different picture, the initials are hidden for you.",
     "cast.N.prof.apps.N.colon": "Tick it for a different circle colour on this app, then pick the colour. Their initials go black or white to match.",
     "cast.N.prof.dctag": "The little badge after their name on Discord: an emoji, then 3 or 4 letters, like ❤️ PUCK. Discord only lets you pick from a small set of pictures, but here it's just an emoji or picture, so use anything you like. A picture link goes in place of the emoji. Leave the letters empty for no tag. A Discord chat can leave the tags off in its settings.",
@@ -3463,6 +3465,7 @@
       h.push('<div class="fb-row">' + field(Q + ".dctag", "Discord server tag", { ph: "PUCK", cls: "fb-time" }) + field(Q + ".dctagemoji", "", { ph: "❤️", cls: "fb-emoji" }) +
         field(Q + ".dctagpic", "", { type: "url", ph: "Or a picture link, in place of the emoji" }) + "</div>");
       h.push(field(Q + ".tbsq", "Square Tumblr picture", { type: "check" }));
+      h.push('<div class="fb-row"><span>Blue tick:</span>' + field(Q + ".ticks.tw", "Twitter/X", { type: "check" }) + field(Q + ".ticks.twc", "Classic Twitter", { type: "check" }) + field(Q + ".ticks.ig", "Instagram", { type: "check" }) + "</div>");
       h.push('<p class="hint">WhatsApp wallpaper on their phone:</p>');
       h.push('<div class="fb-row">' + field(Q + ".wallcolon", "Colour", { type: "check" }) + field(Q + ".wallcol", "", { type: "color" }) + "</div>");
       h.push(field(Q + ".wallpic", "", { type: "url", ph: "Or a picture link", wrap: true }));
@@ -3480,9 +3483,10 @@
       c.prof.accounts.forEach(function (x, k) {
         var A = Q + ".accounts." + k;
         h.push('<div class="fb-acct"><div class="fb-row"><span>acc-</span>' + field(A + ".acc", "", { ph: "burner" }) +
-          field(A + ".app", "", { type: "select", options: MP.APPS.map(function (a) { return [a.key, a.label]; }) }) + btn("acct-del:" + i + ":" + k, "&times;", "Remove") + "</div>" +
+          field(A + ".app", "", { type: "select", re: true, options: MP.APPS.map(function (a) { return [a.key, a.label]; }) }) + btn("acct-del:" + i + ":" + k, "&times;", "Remove") + "</div>" +
           field(A + ".pic", "", { type: "url", ph: "Picture link" }) + field(A + ".name", "", { ph: "Name" }) + field(A + ".handle", "", { ph: "Handle, or email address" }) +
-          field(A + ".sq", "Square Tumblr picture", { type: "check" }) + "</div>");
+          field(A + ".sq", "Square Tumblr picture", { type: "check" }) +
+          (x.app === "tw" || x.app === "ig" ? field(A + ".tick", "Blue tick", { type: "select", options: [["", "Same as their main account"], ["yes", "Yes"], ["no", "No"]] }) : "") + "</div>");
       });
       h.push(btn("acct-add:" + i, "+ Extra account"));
       h.push("</details>");

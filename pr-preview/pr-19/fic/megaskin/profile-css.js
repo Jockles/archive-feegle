@@ -6,6 +6,7 @@
 //   apps: { tw: {pic, col, name, handle}, ig: {...}, tb: {...}, gm: {pic, col, name}, dc: {...} } (col: a different circle colour),
 //   dccol (a colour, or empty for none), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
 //   saved: [{owner, as, pic}] (what they're saved as, and an optional picture, on someone's phone), accounts: [{acc, app, pic, name, handle, sq}],
+//   ticks: {tw, twc, ig} (blue ticks on Twitter/X, Classic Twitter and Instagram; an extra account's tick is "yes", "no" or "" for the same as the main one),
 //   wallcol (a colour, or empty for none), wallpic (a picture or a gradient),
 //   (every picture can be a link or a gradient, like linear-gradient(135deg, #f6b26b, #e06666)),
 //   only (optional: the app classes in use, so rules for other apps are left out), without (optional: app classes to leave out)
@@ -23,6 +24,17 @@
     { key: "fb", label: "Facebook", sel: ["fb", "fb-feed", "fbm"], nohandle: true },
     { key: "rd", label: "Reddit", sel: ["rd", "rd-feed"] }
   ];
+
+  // where a blue tick goes on each app: [app class, the box it's in, name or handle]
+  var TICKS = {
+    tw: [["tw", "who", "name"], ["tw-reply", "who", "name"], ["twdm", "chat-name", "name"]],
+    twc: [["twc12", "who", "name"], ["twc16", "who", "name"]],
+    ig: [["ig", "who", "handle"], ["igdm", "chat-name", "handle"]]
+  };
+  var TICK_ON = "background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em;";
+  var TICK_OFF = "background-image: none; padding-right: 0;";
+  // the ticks an extra account on an app can have
+  var TICK_APPS = { tw: ["tw", "twc"], ig: ["ig"] };
 
   // keep values safe inside CSS
   function str(v) { return '"' + v.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[\r\n]+/g, " ") + '"'; }
@@ -115,6 +127,14 @@
     var hd = h(d.handle);
     if (hd) L.push("#workskin .handle." + p + "::after { content: " + str(hd) + "; }");
     same(function (a) { return a.nohandle ? "" : h((apps[a.key] || {}).handle); }, true, ".handle." + p + "::after", function (hh) { return "content: " + str(hh) + ";"; });
+    // blue ticks: after the name on Twitter/X, after the handle on Instagram
+    var ticks = d.ticks || {};
+    function tickSel(g, k) {
+      return TICKS[g].filter(function (x) { return use(x[0]); }).map(function (x) { return "#workskin ." + x[0] + " ." + x[1] + " ." + x[2] + k + "::after"; });
+    }
+    var on = [];
+    ["tw", "twc", "ig"].forEach(function (g) { if (ticks[g]) on = on.concat(tickSel(g, "." + p)); });
+    if (on.length) L.push(on.join(", ") + " { " + TICK_ON + " }");
     var e = t(d.email);
     if (e) L.push("#workskin .email." + p + "::after { content: " + str(e) + "; }");
     (d.accounts || []).forEach(function (x) {
@@ -123,10 +143,17 @@
       acc = "acc-" + acc;
       var k = "." + p + "." + acc, all = sel(a, true), u = picture(x.pic), xn = t(x.name), xh = h(x.handle);
       var shape = a.key !== "tb" || !use("tb") ? "" : x.sq ? "15%" : d.tbsq ? "50%" : "";
-      if (u || xn || xh || shape) L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s extra " + (a.key === "gm" ? "email address" : a.label + " account") + ": " + acc + " */");
+      var tk = (TICK_APPS[a.key] || []).some(function (g) { return (x.tick === "yes" || x.tick === "no") && (x.tick === "yes") !== !!ticks[g]; });
+      if (u || xn || xh || shape || tk) L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s extra " + (a.key === "gm" ? "email address" : a.label + " account") + ": " + acc + " */");
       if (u) L.push(list(all, ".pfp" + k) + " { background-image: " + u + "; }");
       if (shape) L.push("#workskin .tb .pfp" + k + " { border-radius: " + shape + "; }");
       if (xn) L.push(list(all, ".name" + k + "::before") + " { content: " + str(xn) + "; }");
+      // a tick on this account when the main one has none, or none when the main one has one
+      (TICK_APPS[a.key] || []).forEach(function (g) {
+        var want = x.tick === "yes" ? true : x.tick === "no" ? false : !!ticks[g];
+        var ts = tickSel(g, k);
+        if (want !== !!ticks[g] && ts.length) L.push(ts.join(", ") + " { " + (want ? TICK_ON : TICK_OFF) + " }");
+      });
       if (xh) L.push(a.key === "gm" ? "#workskin .email" + k + "::after { content: " + str(xh) + "; }" : list(all, ".handle" + k + "::after") + " { content: " + str(xh) + "; }");
     });
     var wp = url(d.wallpic), wg = grad(d.wallpic);
@@ -141,7 +168,7 @@
   // so it can be edited. Anything it doesn't recognise is left out.
   function parse(text, slug) {
     var d = { name: "", slug: slug, pic: "", piccol: "#888888", initials: "", namecol: "#666666", handle: "", email: "",
-      apps: {}, dccol: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, saved: [], accounts: [], wallcol: "", wallpic: "" };
+      apps: {}, dccol: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, ticks: {}, saved: [], accounts: [], wallcol: "", wallpic: "" };
     var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
     var wall = new RegExp("\\.mob\\.wa\\.pov-" + slug + "(?![a-z0-9-])");
     var appOf = {};
@@ -194,6 +221,20 @@
           var tm = content(body).match(/^(\S+) (.+)$/);
           if (tm && !/[A-Za-z0-9]/.test(tm[1])) { d.dctagemoji = tm[1]; d.dctag = tm[2]; } else d.dctag = content(body);
         } else d.dctagpic = link(body);
+        return;
+      }
+      // a blue tick, or one taken off an extra account
+      if (/\.(who|chat-name) \.(name|handle)\.pfp-[a-z0-9.-]*::after/.test(first) && /background-image/.test(body)) {
+        var has = /verified/.test(body), gs = [];
+        sels.forEach(function (x) {
+          var m = x.match(/^#workskin \.([a-z0-9-]+) /); if (!m) return;
+          Object.keys(TICKS).forEach(function (g) { if (TICKS[g].some(function (y) { return y[0] === m[1]; }) && gs.indexOf(g) < 0) gs.push(g); });
+          if (m[1] === "post") ["tw", "twc"].forEach(function (g) { if (gs.indexOf(g) < 0) gs.push(g); }); // an older way of writing it
+        });
+        if (acc) {
+          var x0 = d.accounts.filter(function (a) { return a.acc === acc; })[0] || account(acc, gs[0] === "ig" ? "ig" : "tw");
+          x0.tick = has ? "yes" : "no";
+        } else gs.forEach(function (g) { d.ticks[g] = has; });
         return;
       }
       if (/\.who\.|\.dc-name\./.test(first) && prop(body, "color")) {
