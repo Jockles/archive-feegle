@@ -31,42 +31,45 @@
     .has-js .sh-app > summary, .has-js .sh-for-name { display: none; }
 
     /* tip, info and warning boxes */
-    .sh-callout, .sh-panel { --c-edge: #2e7d32; --c-fill: #e8f3e6; --c-ink: #1b3d1c; margin: 14px 0; border-left: 5px solid var(--c-edge); border-radius: 6px; background: var(--c-fill); color: var(--c-ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+    .sh-callout, .sh-panel { --c-edge: #2e7d32; --c-fill: #e8f3e6; --c-ink: #1b3d1c; }
+    .sh-callout { margin: 14px 0; border-left: 3px solid var(--c-edge); border-radius: 4px; background: var(--c-fill); color: var(--c-ink); }
     .sh-callout.info, .sh-panel.info { --c-edge: #5ba4c4; --c-fill: #eef7fb; --c-ink: #1c3540; }
-    .sh-callout.warning { --c-edge: #d08a1c; --c-fill: #fcf2e1; --c-ink: #4a3108; }
-    .sh-callout > summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding: 10px 14px; cursor: pointer; list-style: none; }
+    .sh-callout.warning { --c-edge: #d9a24a; --c-fill: #fbf5ea; --c-ink: #4a3108; }
+    .sh-callout > summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding: 7px 12px; cursor: pointer; list-style: none; }
     .sh-callout > summary::-webkit-details-marker { display: none; }
     .sh-callout > summary::after { content: "+"; margin-left: auto; font-weight: bold; opacity: 0.7; }
     .sh-callout[open] > summary::after { content: "\2212"; }
     .sh-ico { display: inline-flex; align-items: center; justify-content: center; width: 1.3em; height: 1.3em; font-size: 1em; line-height: 1; }
     .sh-callout.info .sh-ico { box-sizing: border-box; border: 2px solid currentColor; border-radius: 50%; font-size: 0.8em; font-weight: bold; width: 1.5em; height: 1.5em; }
-    .sh-label { font-weight: bold; text-transform: uppercase; letter-spacing: 0.02em; }
+    .sh-label { font-weight: bold; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.04em; }
     .sh-title { font-weight: normal; }
     .sh-body { padding: 0 14px 4px 14px; }
     .sh-body > :first-child { margin-top: 0; }
     .sh-callout a { color: inherit; }
     .sh-callout pre, .sh-panel pre { background: rgba(255, 255, 255, 0.6); }
 
-    /* with JS, tips and info sit in a row of buttons, and open in one box underneath */
-    .has-js .sh-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
-    .has-js .sh-tabs > .sh-callout { margin: 0; border: 1px solid var(--c-edge); border-radius: 999px; box-shadow: none; }
-    .has-js .sh-tabs > .sh-callout > summary { padding: 5px 12px; gap: 6px; }
-    .has-js .sh-tabs > .sh-callout > summary::after, .has-js .sh-tabs .sh-label { display: none; }
-    .has-js .sh-tabs > .sh-callout.on { box-shadow: inset 0 0 0 1px var(--c-edge); font-weight: bold; }
-    .has-js .sh-tabs > .sh-callout.on .sh-title { font-weight: bold; }
-    .sh-panel { flex-basis: 100%; min-width: 0; box-sizing: border-box; padding: 12px 14px 2px; border-left: 5px solid var(--c-edge); border-radius: 6px; background: var(--c-fill); color: var(--c-ink); }
+    /* with JS, tips and info are a row of tabs, and the open one shows in a box under them */
+    .has-js .sh-tabs { margin: 18px 0; }
+    .sh-strip { display: flex; gap: 2px; padding: 0 6px; overflow-x: auto; box-shadow: inset 0 -1px 0 var(--box-edge); scrollbar-width: thin; }
+    .has-js .sh-strip > .sh-callout { flex: none; margin: 0; border: 1px solid var(--rule); border-bottom-color: var(--box-edge); border-radius: 6px 6px 0 0; background: transparent; color: var(--muted); box-shadow: none; white-space: nowrap; }
+    .has-js .sh-strip > .sh-callout > summary { padding: 6px 12px; gap: 6px; font-size: 0.95em; flex-wrap: nowrap; }
+    .has-js .sh-strip > .sh-callout > summary:hover { color: var(--ink); }
+    .has-js .sh-strip > .sh-callout > summary::after, .has-js .sh-strip .sh-label { display: none; }
+    .has-js .sh-strip .sh-ico { color: var(--c-edge); }
+    .has-js .sh-strip > .sh-callout.on { border-color: var(--box-edge); border-top: 2px solid var(--c-edge); border-bottom-color: var(--box-fill); background: var(--box-fill); color: var(--ink); }
+    .sh-panel { min-width: 0; box-sizing: border-box; padding: 14px 16px 4px; border: 1px solid var(--box-edge); border-top: 0; border-radius: 0 0 6px 6px; background: var(--box-fill); color: var(--ink); }
     .sh-panel[hidden] { display: none; }
+    @media (max-width: 600px) { .has-js .sh-strip > .sh-callout > summary { padding: 6px 9px; font-size: 0.88em; } }
     .sh-panel .sh-body { padding: 0; }
-    .sh-panel a { color: inherit; }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) .sh-callout, :root:not([data-theme="light"]) .sh-panel { --c-edge: #6fae55; --c-fill: #1c2a18; --c-ink: #d6e8cb; }
       :root:not([data-theme="light"]) .sh-callout.info, :root:not([data-theme="light"]) .sh-panel.info { --c-edge: #6bb5d6; --c-fill: #15232a; --c-ink: #cfe6f0; }
-      :root:not([data-theme="light"]) .sh-callout.warning { --c-edge: #e0a23a; --c-fill: #2c2111; --c-ink: #f1dfbf; }
+      :root:not([data-theme="light"]) .sh-callout.warning { --c-edge: #c99a4e; --c-fill: #231c12; --c-ink: #f1dfbf; }
       :root:not([data-theme="light"]) .sh-callout pre, :root:not([data-theme="light"]) .sh-panel pre { background: rgba(0, 0, 0, 0.3); }
     }
     :root[data-theme="dark"] .sh-callout, :root[data-theme="dark"] .sh-panel { --c-edge: #6fae55; --c-fill: #1c2a18; --c-ink: #d6e8cb; }
     :root[data-theme="dark"] .sh-callout.info, :root[data-theme="dark"] .sh-panel.info { --c-edge: #6bb5d6; --c-fill: #15232a; --c-ink: #cfe6f0; }
-    :root[data-theme="dark"] .sh-callout.warning { --c-edge: #e0a23a; --c-fill: #2c2111; --c-ink: #f1dfbf; }
+    :root[data-theme="dark"] .sh-callout.warning { --c-edge: #c99a4e; --c-fill: #231c12; --c-ink: #f1dfbf; }
     :root[data-theme="dark"] .sh-callout pre, :root[data-theme="dark"] .sh-panel pre { background: rgba(0, 0, 0, 0.3); }
   </style>
 </head>
@@ -979,6 +982,7 @@
     on.classList.remove("on");
     on.open = false;
     panel.hidden = true;
+    row.classList.remove("sh-open");
   }
   function openTab(row, d) {
     var panel = row.querySelector(".sh-panel");
@@ -987,17 +991,21 @@
     panel.appendChild(d.querySelector(".sh-body"));
     d.classList.add("on");
     panel.hidden = false;
+    row.classList.add("sh-open");
     d.open = true;
   }
   document.querySelectorAll(".sh-tabs").forEach(function (row) {
     var panel = document.createElement("div");
     panel.className = "sh-panel";
     panel.hidden = true;
+    var strip = document.createElement("div");
+    strip.className = "sh-strip";
+    row.querySelectorAll(":scope > .sh-callout").forEach(function (d) { d.open = false; strip.appendChild(d); });
+    row.appendChild(strip);
     row.appendChild(panel);
-    row.querySelectorAll(":scope > .sh-callout").forEach(function (d) { d.open = false; });
     row.addEventListener("click", function (e) {
       var sum = e.target.closest("summary");
-      if (!sum || sum.parentNode.parentNode !== row) return;
+      if (!sum || !sum.parentNode.classList.contains("sh-callout") || sum.parentNode.closest(".sh-tabs") !== row) return;
       e.preventDefault();
       var d = sum.parentNode;
       if (d.classList.contains("on")) closeTab(row); else openTab(row, d);
@@ -1005,15 +1013,16 @@
   });
   // the Fic Builder and profile tips join the picked app's row
   var shared = document.getElementById("sh-shared-tabs");
-  var sharedTabs = shared ? Array.prototype.slice.call(shared.querySelectorAll(":scope > .sh-callout")) : [];
+  var sharedTabs = shared ? Array.prototype.slice.call(shared.querySelectorAll(".sh-strip > .sh-callout")) : [];
   if (shared) shared.style.display = "none";
   function joinRow(key) {
     var app = document.querySelector('.sh-app[data-app="' + key + '"] .sh-tabs');
+    var appStrip = app && app.querySelector(".sh-strip");
     if (!app || !sharedTabs.length) return;
-    var old = sharedTabs[0].parentNode;
+    var old = sharedTabs[0].closest(".sh-tabs");
     if (old !== app) {
       closeTab(old);
-      sharedTabs.forEach(function (d) { app.insertBefore(d, app.querySelector(".sh-panel")); });
+      sharedTabs.forEach(function (d) { appStrip.appendChild(d); });
     }
   }
   buttons.forEach(function (b) { b.addEventListener("click", function () { joinRow(b.getAttribute("data-pick")); }); });
