@@ -166,17 +166,17 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Grindr: a chat",
-    cast: [{ name: "Ilya Rozanov", colour: "8" }, { name: "Luca", colour: "6" }],
-    chat: { type: "gr", pov: "Ilya Rozanov", sub: "282 feet away", online: true, bar: "typed", barText: "by the bar. green shirt" },
+    cast: [{ name: "Ilya", colour: "8" }, { name: "Luca", colour: "6" }],
+    chat: { type: "gr", pov: "Ilya", sub: "282 feet away", online: true, bar: "typed", barText: "by the bar. green shirt" },
     msgs: [["sys", "Thu, Dec 4"],
-      ["Ilya Rozanov", "You are in the caf\u00e9 by the rink?"],
-      ["Ilya Rozanov", "I can see the back of your head", { time: "9:41PM" }],
+      ["Ilya", "You are in the caf\u00e9 by the rink?"],
+      ["Ilya", "I can see the back of your head", { time: "9:41PM" }],
       ["Luca", "lol are you watching me right now", { time: "9:42PM", grLike: true }],
-      ["Ilya Rozanov", "Yes. You have mustard on your sleeve", { time: "9:43PM", reply: 3 }],
+      ["Ilya", "Yes. You have mustard on your sleeve", { time: "9:43PM", reply: 3 }],
       ["grtap", "Luca tapped you"],
-      ["Ilya Rozanov", "", { photos: [{ desc: "A selfie: one raised eyebrow and a coffee cup" }], grOnce: true, time: "9:44PM" }],
-      ["Ilya Rozanov", "", { photos: [{ desc: "Location: the caf\u00e9 by the rink, Saint-Laurent" }], grMap: true }],
-      ["Ilya Rozanov", "Come say hi properly", { time: "9:45PM" }]]
+      ["Ilya", "", { photos: [{ desc: "A selfie: one raised eyebrow and a coffee cup" }], grOnce: true, time: "9:44PM" }],
+      ["Ilya", "", { photos: [{ desc: "Location: the caf\u00e9 by the rink, Saint-Laurent" }], grMap: true }],
+      ["Ilya", "Come say hi properly", { time: "9:45PM" }]]
   },
   {
     label: "Grindr: a profile",
