@@ -186,9 +186,9 @@
   <div class="fb">
     <form class="fb-edit" autocomplete="off" onsubmit="return false">
       <fieldset>
-        <legend>Your work <span class="tut-help" tabindex="0"><span>'Download' saves your work as files on your device. 'Open' a file to carry on from where you left off. An HTML file from anywhere else is read the same way as HTML pasted in the HTML box. If you're bringing in HTML that uses your own profiles, open or paste their CSS first (with 'Open a CSS file'), so the chats come in with the right people. The examples are the chats, posts and emails from the tutorial, to look at or change. They're in three lists: pick one and press the + beside it to load it. 'Start a new one' clears everything for a blank page.</span></span></legend>
+        <legend>Your work <span class="tut-help" tabindex="0"><span>'Download' saves your work as files on your device: the HTML, and the CSS for your profiles. The skin itself comes from the <a href="skin-builder.html">Skin Builder</a>. 'Open' a file to carry on from where you left off. An HTML file from anywhere else is read the same way as HTML pasted in the HTML box. If you're bringing in HTML that uses your own profiles, open or paste their CSS first (with 'Open a CSS file'), so the chats come in with the right people. The examples are the chats, posts and emails from the tutorial, to look at or change. They're in three lists: pick one and press the + beside it to load it. 'Start a new one' clears everything for a blank page.</span></span></legend>
         <table class="fb-files">
-          <tr><th>Download</th><td><button type="button" data-act="save-html">Download the HTML</button> <button type="button" data-act="save-css">Download the CSS</button></td></tr>
+          <tr><th>Download</th><td><button type="button" data-act="save-html">Download the HTML</button> <button type="button" data-act="save-css">Download the profiles</button><p class="hint">That's your profiles only. For the skin itself, use the <a href="skin-builder.html">Skin Builder</a>.</p></td></tr>
           <tr><th><label for="fb-open-html">Open an HTML file</label></th><td><input type="file" id="fb-open-html" accept=".html,.htm,text/html"></td></tr>
           <tr><th><label for="fb-open-css">Open a CSS file</label></th><td><input type="file" id="fb-open-css" class="fb-open-css" accept=".css,text/css,text/plain"></td></tr>
           <tr><td colspan="2"><span class="fb-ex-h">Load an example</span><div class="fb-examples">
@@ -199,7 +199,7 @@
           <tr><th><label for="fb-tl-start">How many translations are in your work before this set?</label></th><td><input type="number" id="fb-tl-start" min="0" step="1" value="0" inputmode="numeric"><span class="tut-help" tabindex="0"><span>Translations and easter eggs are numbered down the whole work, so tapping one never sends a reader to a different one, even when they're reading the entire work on one page. If earlier chapters have some, put how many here (count the easter eggs too), and the ones made here carry on from there. Opening or pasting HTML that has some fills this in for you.</span></span></td></tr>
           <tr><th>Start again</th><td><button type="button" data-act="new">Start a new one</button></td></tr>
         </table>
-        <p class="hint">The HTML file can be opened here again to carry on editing your chats. The CSS file has every profile you've used, pasted or made here, so you can open it for the next chapter. Only character profiles can be opened or pasted here. Any changes made to the rest of the skin won't show in this preview, so test those in your own AO3 drafts.</p>
+        <p class="hint">The HTML file can be opened here again to carry on editing your chats. The profiles file has every profile you've used, pasted or made here, so you can open it for the next chapter. It isn't the whole skin: get that from the <a href="skin-builder.html">Skin Builder</a>. Only character profiles can be opened or pasted here. Any changes made to the rest of the skin won't show in this preview, so test those in your own AO3 drafts.</p>
       </fieldset>
 
       <fieldset>
@@ -282,7 +282,7 @@ Tutorial([
   { title: "Look at the preview", target: ".fb-preview",
     text: "<p>The preview shows how your chat looks with the default megaskin. It changes as you type, so you can try things out and see what they do.</p>" },
   { title: "Copy it", target: "#fb-copy",
-    text: "<p>Happy with it? Press <b>'Copy the HTML'</b>. The <a href=\"index.html\">tutorial</a> explains where it goes.</p><p>Download your files too (at the top, under <b>'Your work'</b>), so you can carry on later. That's it, you've made a chat!</p>" }
+    text: "<p>Happy with it? Press <b>'Copy the HTML'</b>. The <a href=\"index.html\">tutorial</a> explains where it goes.</p><p>Download your files too (at the top, under <b>'Your work'</b>), so you can carry on later. 'Download the profiles' saves your characters, not the skin: the <a href=\"skin-builder.html\">Skin Builder</a> makes the skin. That's it, you've made a chat!</p>" }
 ]);
 </script>
 </body>
