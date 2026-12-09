@@ -164,7 +164,7 @@
           '<div class="sh-tool-preview"></div>' +
           '<p><button type="button" class="sh-tool-copy">Copy the HTML</button> <span class="sh-tool-note" role="status"></span></p>' +
           '<textarea class="sh-tool-out" readonly aria-label="Your HTML"></textarea>' +
-          "<p>It needs that app in your skin. More people, profiles, reactions, replies and everything else are in the full tool.</p>" +
+          "<p>It needs <span class='sh-tool-needs'>the CSS for iMessage</span> in your skin. More people, profiles, reactions, replies and everything else are in the full tool.</p>" +
           '<p><a href="fic-builder.html">Open the full Fic Builder</a></p>';
         var get = function (k) { return box.querySelector('[data-f="' + k + '"]'); };
         get("app").value = FIC[pickedApp()] ? pickedApp() : "imsg";
@@ -175,6 +175,7 @@
           box.querySelector(".sh-tool-dark").hidden = app === "gr" || app === "mail";
           // one or two extras for each app, to show there's more to change
           Array.prototype.forEach.call(box.querySelectorAll("[data-extra]"), function (d) { d.hidden = d.getAttribute("data-extra") !== app; });
+          box.querySelector(".sh-tool-needs").textContent = "the CSS for " + APPS.filter(function (a) { return a[0] === app; })[0][1];
           Array.prototype.forEach.call(box.querySelectorAll(".sh-tool-look"), function (d) { d.hidden = app === "gr"; });
           var people = [0, 1].map(function (i) {
             var c = F.char(get("name" + i).value.trim() || "Person " + (i + 1)), pic = get("pic" + i).value.trim();
