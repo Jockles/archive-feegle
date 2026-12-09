@@ -134,9 +134,13 @@
         var COLOUR_WORDS = ["orange", "grey", "pink", "teal", "blue", "purple", "red", "green", "mustard", "sea blue"];
         var colours = function (f, on) { return '<select data-f="' + f + '">' + COLOUR_WORDS.map(function (w, i) { return '<option value="' + (i + 1) + '"' + (String(i + 1) === on ? " selected" : "") + ">" + w.charAt(0).toUpperCase() + w.slice(1) + "</option>"; }).join("") + "</select>"; };
         // a person: their name, and a picture link, or a circle colour with initials
+        // a person: their name (and handle, for a post), and a picture link, or a circle colour with initials.
+        // A post only has the one person, the poster.
         var person = function (i, name, pic, col, ini) {
-          return '<div class="sh-tool-row"><label>Person ' + (i + 1) + ' <input type="text" data-f="name' + i + '" value="' + esc(name) + '"></label><label class="sh-tool-look">Their picture link (optional) <input type="text" data-f="pic' + i + '" placeholder="https://..." value="' + esc(pic) + '"></label></div>' +
-            '<div class="sh-tool-row"><label>No picture? Circle colour ' + colours("col" + i, col) + '</label><label>Initials <input type="text" data-f="ini' + i + '" value="' + esc(ini) + '"></label></div>';
+          return '<div class="sh-tool-p' + i + '"><div class="sh-tool-row"><label><span class="sh-tool-who">Person ' + (i + 1) + '</span> <input type="text" data-f="name' + i + '" value="' + esc(name) + '"></label>' +
+            (i ? "" : '<label class="sh-tool-handle">Handle <input type="text" data-f="handle0" value="kipgrady"></label>') +
+            '<label class="sh-tool-look">Their picture link (optional) <input type="text" data-f="pic' + i + '" placeholder="https://..." value="' + esc(pic) + '"></label></div>' +
+            '<div class="sh-tool-row"><label>No picture? Circle colour ' + colours("col" + i, col) + '</label><label>Initials <input type="text" data-f="ini' + i + '" value="' + esc(ini) + '"></label></div></div>';
         };
         var row = function (k, who, text) {
           return '<div class="sh-tool-row"><select data-f="who' + k + '" aria-label="Who sends message ' + (k + 1) + '"><option value="0"' + (who === 0 ? " selected" : "") + '>Person 1</option><option value="1"' + (who === 1 ? " selected" : "") + ">Person 2</option></select>" +
@@ -156,7 +160,7 @@
           '<div class="sh-tool-row" data-extra="fb"><label>Reaction emoji <input type="text" data-f="reacts" value="👍❤️😆"></label><label>How many <input type="text" data-f="reactN" value="214"></label></div>' +
           '<div class="sh-tool-row" data-extra="rd"><label>Subreddit (no r/) <input type="text" data-f="sub" value="hockey"></label><label>Its colour ' + colours("subcol", "4") + "</label></div>" +
           '<div class="sh-tool-msgs" data-for="chat"><p>The messages (it&rsquo;s Person 1&rsquo;s phone):</p>' + row(0, 0, "Are you up?") + row(1, 1, "I am now.") + row(2, 0, "Good. Look outside.") + row(3, 1, "") + "</div>" +
-          '<div data-for="post"><div class="sh-tool-row"><label>Who posts it <select data-f="poster"><option value="0">Person 1</option><option value="1">Person 2</option></select></label></div>' +
+          '<div data-for="post">' +
           '<div class="sh-tool-row"><label>The post <input type="text" data-f="post" value="First post with the Megaskin!"></label></div>' +
           '<div class="sh-tool-row"><label>A picture link (optional) <input type="text" data-f="photo" placeholder="https://..."></label><label>Describe the picture <input type="text" data-f="photoAlt" placeholder="What it shows"></label></div></div>' +
           '<div data-for="mail"><p>Person 1 sends it to Person 2.</p><div class="sh-tool-row"><label>Subject <input type="text" data-f="subject" value="Hello"></label></div>' +
@@ -176,10 +180,15 @@
           // one or two extras for each app, to show there's more to change
           Array.prototype.forEach.call(box.querySelectorAll("[data-extra]"), function (d) { d.hidden = d.getAttribute("data-extra") !== app; });
           box.querySelector(".sh-tool-needs").textContent = "the CSS for " + APPS.filter(function (a) { return a[0] === app; })[0][1];
+          // a post has just the poster, with their handle
+          box.querySelector(".sh-tool-p1").hidden = what[1] === "post";
+          box.querySelector(".sh-tool-handle").hidden = !/^(tw|ig|tb)$/.test(app); // Facebook and Reddit show just the name
+          box.querySelector(".sh-tool-who").textContent = what[1] === "post" ? "Poster" : "Person 1";
           Array.prototype.forEach.call(box.querySelectorAll(".sh-tool-look"), function (d) { d.hidden = app === "gr"; });
           var people = [0, 1].map(function (i) {
             var c = F.char(get("name" + i).value.trim() || "Person " + (i + 1)), pic = get("pic" + i).value.trim();
             c.colour = get("col" + i).value; c.initials = get("ini" + i).value.trim();
+            if (i === 0 && what[1] === "post") c.handle = c.ighandle = c.tbhandle = get("handle0").value.trim();
             // Grindr's pictures are too small to show much, so it keeps to the circle colour and initials
             if (pic && app !== "gr") { c.pic = pic; c.alt = "Profile picture of " + c.name; }
             st.cast.push(c);
@@ -202,7 +211,7 @@
               b.msgs.push(cm);
             }
           } else if (what[1] === "post") {
-            var m = F.msg(people[+get("poster").value].id, get("post").value.trim(), "");
+            var m = F.msg(people[0].id, get("post").value.trim(), "");
             var ph = get("photo").value.trim();
             if (ph) { m.photos = [{ url: ph, alt: get("photoAlt").value.trim() }]; m.hasPics = true; }
             if (app === "tw") m.verified = get("verified").checked;
