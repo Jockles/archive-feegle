@@ -78,6 +78,17 @@
   ].join("\n");
   document.head.appendChild(style);
 
+  // a ?'s pop-up help floats above the ? (or under it if there's no room), the same as on the full tools' pages
+  function place(e) {
+    var h = e.target.closest ? e.target.closest(".sh-tool .tut-help") : null, pop = h && h.firstElementChild;
+    if (!pop) return;
+    var r = h.getBoundingClientRect();
+    pop.style.left = Math.max(16, Math.min(r.left, window.innerWidth - 16 - pop.offsetWidth)) + "px";
+    pop.style.top = (r.top - pop.offsetHeight - 4 < 8 ? r.bottom + 4 : r.top - pop.offsetHeight - 4) + "px";
+  }
+  document.addEventListener("mouseover", place);
+  document.addEventListener("focusin", place);
+
   // ---------- 1. the mini Skin Builder ----------
   lazy("sh-tool-skin", function (box, fail) {
     need(FILES.skin, function () { return !!window.MegaskinSkin; }, function (err) {
@@ -87,7 +98,7 @@
         var partOf = function (label) { return SK.parts.filter(function (p) { return p.label === label || p.label.indexOf(label + " (") === 0; })[0]; };
         box.innerHTML = '<p>Tick the apps you want:</p><div class="sh-tool-apps">' +
           APPS.map(function (a) { return '<label><input type="checkbox" value="' + a[0] + '"' + (a[0] === mine ? " checked" : "") + "> " + esc(a[1]) + "</label>"; }).join("") + "</div>" +
-          '<div class="sh-tool-row"><label>Light and dark <select class="sh-tool-mode"><option value="both">Both, to match the reader</option><option value="light">Only light</option><option value="dark">Only dark</option></select></label><label class="sh-tool-ck"><input type="checkbox" class="sh-tool-notes"> With the notes</label></div>' +
+          '<div class="sh-tool-row"><label>Light and dark <select class="sh-tool-mode"><option value="both">Both, to match the reader</option><option value="light">Only light</option><option value="dark">Only dark</option></select></label><label class="sh-tool-ck"><input type="checkbox" class="sh-tool-notes"> With the notes <span class="tut-help" tabindex="0"><span>AO3 takes the notes out when you paste a skin in, so you don\'t need them there. Keep them if you\'re saving the CSS for yourself and want the notes to show what each part does.</span></span></label></div>' +
           '<p><button type="button" class="sh-tool-copy">Copy the CSS</button> <span class="sh-tool-note" role="status"></span></p>' +
           '<textarea class="sh-tool-out" readonly aria-label="Your skin\'s CSS"></textarea>' +
           '<p class="sh-tool-size"></p>' +
