@@ -58,7 +58,7 @@
   // the tools' own look, so they fit inside the tip boxes, on a phone too
   var style = document.createElement("style");
   style.textContent = [
-    ".sh-tool { margin: 10px 0 12px; }",
+    ".sh-tool { margin: 10px 0 12px; max-width: 42rem; min-width: 0; }",
     ".sh-panel { min-width: 0; }",
     ".sh-tool p { margin: 0 0 8px; }",
     ".sh-tool-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 4px 12px; margin: 0 0 10px; }",
