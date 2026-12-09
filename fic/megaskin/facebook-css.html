@@ -53,7 +53,12 @@
   <li><a href="#s27-3">27.3 The Post</a>
     <ul>
       <li><a href="#s27-3-1">27.3.1 The Top Line</a></li>
-      <li><a href="#s27-3-2">27.3.2 The Words and the Photo</a></li>
+      <li><a href="#s27-3-2">27.3.2 The Words and Photos</a></li>
+      <li><a href="#s27-3-3">27.3.3 The Carousel</a></li>
+      <li><a href="#s27-3-4">27.3.4 Videos</a></li>
+      <li><a href="#s27-3-5">27.3.5 Link Cards</a></li>
+      <li><a href="#s27-3-6">27.3.6 Coloured Backgrounds</a></li>
+      <li><a href="#s27-3-7">27.3.7 Names and Links</a></li>
     </ul>
   </li>
   <li><a href="#s27-4">27.4 Reactions and Buttons</a></li>
@@ -110,7 +115,7 @@
 
 </details>
 
-<h4 id="s27-3-2">27.3.2 The Words and the Photo</h4>
+<h4 id="s27-3-2">27.3.2 The Words and Photos</h4>
 
 <pre><code>/* the words, and a photo the width of the post */
 #workskin .fb .text { margin: 0; padding: 0 0.8em 0.1em 0.8em; }
@@ -152,6 +157,19 @@
 
 <p><code>tall</code> makes the first of three a tall half-width tile on the left, and the other two stack on the right.</p>
 
+<details>
+<summary>How it works: square tiles</summary>
+
+<ul>
+  <li><code>height: 0</code> with <code>padding-top: 49.75%</code> makes a box as tall as it is wide, because padding in percent is measured from the width. That's how the tiles stay square at any width.</li>
+  <li>The picture is placed with <code>position: absolute</code> inside the tile, and the tile's <code>overflow: hidden</code> cuts off whatever doesn't fit. The big <code>-9999px</code> numbers with <code>margin: auto</code> keep the picture in the middle.</li>
+  <li><code>nth-of-type</code> picks a photo by its place in the line: <code>(2n)</code> is every second one, and <code>first-of-type</code> is the first.</li>
+</ul>
+
+</details>
+
+<h4 id="s27-3-3">27.3.3 The Carousel</h4>
+
 <pre><code>/* a carousel: photos in a row that scrolls sideways. &lt;div class="carousel"&gt; with a &lt;p class="card"&gt; for each photo:
    &lt;p class="card"&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;span class="card-title"&gt;The words under it&lt;/span&gt;&lt;/p&gt;
    The words are optional. The photos are cropped square, so add class="landscape" to a picture wider than tall. */
@@ -179,6 +197,8 @@
 
 </details>
 
+<h4 id="s27-3-4">27.3.4 Videos</h4>
+
 <pre><code>/* a video, with photos one video: &lt;p class="photos one video"&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;/p&gt; is a still with a play button.
    For a real video, put the video's embed code (its iframe) or a video tag in place of the photo span.
    Add portrait for a video filmed upright: &lt;p class="photos one video portrait"&gt;. It shows in a tall box, the way the feed crops it. */
@@ -204,6 +224,8 @@
 #workskin .fb .photos.video .photo:has(&gt; .img-desc)::after,
 #workskin .fb .link-img.video:has(&gt; .img-desc)::after { content: ""; position: absolute; top: 16px; left: 50%; width: 3em; height: 3em; margin: 0 0 0 -1.5em; border-radius: 50%; background-color: rgba(0, 0, 0, 0.6); background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); background-repeat: no-repeat; background-position: center; background-size: 1.25em; line-height: 1; }</code></pre>
 
+<h4 id="s27-3-5">27.3.5 Link Cards</h4>
+
 <pre><code>/* a link with a picture, after the words: the picture, the address, the title, then a line about the page if you want one.
    &lt;div class="link-card"&gt;
      &lt;p class="link-img"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt;
@@ -226,16 +248,7 @@
 
 <p>The link card is a light grey strip the width of the post. The picture fills the top of it, the address is small, grey and in capitals, and the title is bold under it. A title that's a real link keeps the same colour as the words, so it looks the same as a fake one. The line about the page is grey and a bit smaller.</p>
 
-<details>
-<summary>How it works: square tiles</summary>
-
-<ul>
-  <li><code>height: 0</code> with <code>padding-top: 49.75%</code> makes a box as tall as it is wide, because padding in percent is measured from the width. That's how the tiles stay square at any width.</li>
-  <li>The picture is placed with <code>position: absolute</code> inside the tile, and the tile's <code>overflow: hidden</code> cuts off whatever doesn't fit. The big <code>-9999px</code> numbers with <code>margin: auto</code> keep the picture in the middle.</li>
-  <li><code>nth-of-type</code> picks a photo by its place in the line: <code>(2n)</code> is every second one, and <code>first-of-type</code> is the first.</li>
-</ul>
-
-</details>
+<h4 id="s27-3-6">27.3.6 Coloured Backgrounds</h4>
 
 <pre><code>/* a coloured background post: big words on a colour, in place of the photo. &lt;p class="fb-bg purple-pink"&gt;the words&lt;/p&gt;
    Colours: red, purple, blue, black, yellow, pink. Gradients: purple-pink, orange-red, blue-teal. */
@@ -267,6 +280,8 @@
 </ul>
 
 </details>
+
+<h4 id="s27-3-7">27.3.7 Names and Links</h4>
 
 <pre><code>/* @names and links: bold and blue */
 #workskin .fb .fake-link, #workskin .fb a:not(.tl) { color: #0866ff; font-weight: bold; text-decoration: none; }</code></pre>
