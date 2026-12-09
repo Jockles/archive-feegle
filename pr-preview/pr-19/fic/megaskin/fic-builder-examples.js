@@ -209,7 +209,8 @@ window.FB_EXAMPLES = [
       { name: "Shane Hollander is my babygirl", handle: "SharksSwim", pic: "https://images.squidge.org/images/2026/12/05/Goalie.png", alt: "Profile picture of SharksSwim, a hockey goalie" },
       { name: "Pace Off", handle: "Pace_Off_Puckers", pic: "https://images.squidge.org/images/2026/12/05/Goal.png", alt: "Profile picture of Pace_Off_Puckers, a hockey goal" },
       { name: "Geri", handle: "Geronimum", colour: "2", showInitials: false },
-      { name: "hayley", handle: "hockeyhayley", colour: "2" }
+      { name: "hayley", handle: "hockeyhayley", colour: "2" },
+      { name: "Montreal Sports Desk", handle: "MTLSportsDesk", colour: "4", initials: "MS" }
     ],
     chat: { type: "twfeed", app: "app", pov: "Ilya", povCls: true, tabs: "Metros Fans\nHockey Twitter" },
     msgs: [
@@ -222,6 +223,10 @@ window.FB_EXAMPLES = [
       ["Shane Hollander is my babygirl", "My Captain.", { time: "2h", photos: [{ url: MACK, alt: MACKALT }], locked: true, nameSpan: true, likeClick: false, replies: "12", likes: "230", views: "3.1K", saveClick: true }],
       ["Pace Off", "Last Metros game of the regular season and @SHollanderHockeyPlayer looks miserable.", { time: "3h", photos: [{ desc: "Shane Hollander looking tired at a press conference" }],
         likeClick: false, replies: "88", reposts: "402", likes: "2.4K", views: "61K", saveClick: true }],
+      ["Montreal Sports Desk", "Metros captain Shane Hollander skips media day for the second year running.", { time: "3h",
+        photos: [{ desc: "An empty chair behind a table of microphones, with a Metros name card" }],
+        link: { url: "mtlsportsdesk.com/metros-media-day", showUrl: true, title: "Hollander a no-show at media day, again", img: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", alt: "A blurred photo of a hockey game" },
+        likeClick: false, replies: "240", reposts: "96", likes: "517", views: "48K", saveClick: true }],
       ["Hockey Fan", "Ilya Rozanov you will always be famous to me", { time: "1h", vUrl: "https://player.vimeo.com/video/1169167060?badge=0&autopause=0&player_id=0&app_id=58479",
         vTitle: "Ilya Rozanov | Come Home", vDesc: "Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to \"Would You Come Home\" by Tyler Blackburn",
         likeClick: false, replies: "5", reposts: "19", likes: "210", views: "4K", saveClick: true }],
@@ -310,11 +315,16 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Classic Twitter: a 2016-19 timeline",
-    cast: [{ name: "Shane", profile: "shane" }, { name: "Zim", colour: "10", initials: "JZ", handle: "ZimBits" }, { name: "Holster", profile: "holster" }, { name: "Rose", profile: "rose" }, { name: "Stan", profile: "stan" }],
+    cast: [{ name: "Shane", profile: "shane" }, { name: "Zim", colour: "10", initials: "JZ", handle: "ZimBits" }, { name: "Holster", profile: "holster" }, { name: "Rose", profile: "rose" }, { name: "Stan", profile: "stan" },
+      { name: "Montreal Sports Desk", handle: "MTLSportsDesk", colour: "4", initials: "MS" }],
     chat: { type: "twfeed", era: "tw2016", pov: "Shane", badge: "3", twcNav: true },
     msgs: [
       ["Zim", "Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. #preseason", { verified: true, time: "3h", label: "Shane Hollander Retweeted",
         hasPics: true, photos: [{ url: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", alt: "A blurry photo of rookie camp on the ice" }], replies: "14", reposts: "52", likes: "310" }],
+      ["Montreal Sports Desk", "Rookie Shane Hollander skips his first media day.", { time: "2h",
+        hasPics: true, photos: [{ desc: "An empty chair behind a table of microphones, with a Metros name card" }],
+        link: { url: "mtlsportsdesk.com/hollander-media-day", showUrl: true, title: "Hollander a no-show at his first media day", img: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", alt: "A blurred photo of a hockey game" },
+        likeClick: false, replies: "64", reposts: "41", likes: "132" }],
       ["Holster", "nearly lost my lunch watching Shane try and swing a baseball bat", { time: "33m", chain: true, replies: "7", reposts: "27", likes: "173" }],
       ["Rose", "now you know how it feels watching you try to play defence", { time: "27s", replying: "@HolsterInLaw", reposts: "1", likes: "8", liked: true }],
       ["Stan", "If there's one thing I've learnt it's that you're always right", { time: "5h", label: "Rose Landry liked", labelIcon: "like",
