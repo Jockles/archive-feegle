@@ -1180,7 +1180,13 @@
   &lt;p class="stat shares"&gt;&lt;span class="ic ic-forward"&gt;&amp;#8618;&lt;/span&gt;&lt;span class="word"&gt; Share&lt;/span&gt;&lt;span class="count"&gt; 12&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The <code>reacts</code> span holds the reactions, each emoji typed into a span of its own, and the skin puts each one in a little circle, overlapping the next. Facebook's reactions are &#128077; &#10084;&#65039; &#128518; &#128558; &#128546; &#128545;, and it shows the top three. After them, the <code>fb-total</code> span holds the number of reactions, with the word Likes in a <code>word</code> span, then the comments and shares in plain spans. Today's Facebook shows only the reactions in the counts line, on the right, and puts the numbers on the buttons instead. The rest is for the older looks in the <a href="facebook-classic.html">Classic Facebook</a> chapter, which can also name who liked it in an <code>fb-names</code> span after the reactions.</p>
+<p>The <code>reacts</code> span holds the reactions, and the <code>fb-total</code> span after it holds the numbers:</p>
+
+<ul>
+  <li><strong>Reactions:</strong> type each emoji into a span of its own, and the skin puts each one in a little circle, overlapping the next. Facebook's reactions are &#128077; &#10084;&#65039; &#128518; &#128558; &#128546; &#128545;, and it shows the top three.</li>
+  <li><strong>Numbers:</strong> <code>fb-total</code> holds the number of reactions, with the word Likes in a <code>word</code> span, then the comments and shares in plain spans.</li>
+  <li><strong>Today's look:</strong> Facebook now shows only the reactions in the counts line, on the right, and puts the numbers on the buttons instead. The numbers line is for the older looks in the <a href="facebook-classic.html">Classic Facebook</a> chapter, which can also name who liked it in an <code>fb-names</code> span after the reactions.</li>
+</ul>
 
 <p>Each button starts with its icon, then its word in a <code>word</code> span, and its number in a <code>count</code> span. The icons are the skin's own, <code>ic-fb-like</code>, <code>ic-comment</code> and <code>ic-forward</code>, with a symbol inside for readers with the workskin off. Comment and Share are <code>stat</code> lines. Like is a <code>details</code> box with <code>tog</code>, so readers can click it.</p>
 
