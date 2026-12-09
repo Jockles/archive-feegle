@@ -7761,7 +7761,7 @@
       var a = c && accOf(c, e.acc, "gm");
       var addr = isProfile(c) ? '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a ? t(a.handle) : t(c.prof.email)) + "</span></span>" : esc(t(e.addr));
       var pic = c ? circle("gm-pfp", c, a) : circle("gm-pfp", { colour: e.colour || "2", initials: "", name: t(e.name), showInitials: true, pic: "", kind: "oneoff" });
-      L.push('<div class="gm-msg' + (e.folded ? " folded" : "") + '"><table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + pic + "</td>" +
+      L.push('<div class="gm-msg' + (e.folded ? " gm-folded" : "") + '"><table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + pic + "</td>" +
         '<td class="gm-from">' + esc(c ? gmName(c, e) : t(e.name)) + (addr ? ' <span class="gm-address">&lt;' + addr + "&gt;</span>" : "") + "</td>" +
         '<td class="gm-date">' + esc(t(e.date)) + "</td></tr>" +
         '<tr><td class="gm-to">' + esc(t(e.to)) + ' <span class="ic ic-dropdown">&#9662;</span></td><td class="gm-btns">' + (b.gmReact ? '<span class="ic ic-emoji">&#9786;</span>' : "") + '<span class="ic ic-reply">&#8617;</span><span class="ic ic-more">&#8943;</span></td></tr></tbody></table>' +
@@ -7790,8 +7790,8 @@
     } else b.noTitle = true;
     while (is(ks[0], "div.gm-msg")) {
       var gmEl = ks.shift(), mk = kids(gmEl), e = newGmEmail();
-      gmEl.classList.forEach(function (c) { if (c !== "gm-msg" && c !== "folded") no(); });
-      e.folded = gmEl.classList.contains("folded");
+      gmEl.classList.forEach(function (c) { if (c !== "gm-msg" && c !== "gm-folded" && c !== "folded") no(); /* "folded" is the old name */ });
+      e.folded = gmEl.classList.contains("gm-folded") || gmEl.classList.contains("folded");
       if (!is(mk[0], "table")) no();
       var rr = rows(mk[0]); if (rr.length !== 2 || rr[0].length !== 3 || rr[1].length !== 2) no();
       var pc = kids(rr[0][0]); if (!is(rr[0][0], "td.gm-pfp-cell") || pc.length !== 1 || !is(pc[0], "span.gm-pfp")) no();
