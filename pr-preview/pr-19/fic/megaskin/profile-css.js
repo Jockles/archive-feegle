@@ -151,28 +151,55 @@
     });
     var e = t(d.email);
     if (e) L.push("#workskin .email." + p + "::after { content: " + str(e) + "; }");
+    // extra accounts: one entry for each app an account is on. Entries with the same acc- name are one account,
+    // and apps where it has the same picture, name or handle share one rule
+    var accs = [];
     (d.accounts || []).forEach(function (x) {
       var acc = slugify(x.acc), a = app(x.app);
       if (!acc || !a || !sel(a, true).length) return;
-      acc = "acc-" + acc;
-      var k = "." + p + "." + acc, all = sel(a, true), u = picture(x.pic), xn = t(x.name), xh = h(x.handle);
-      var shape = a.key !== "tb" || !use("tb") ? "" : x.sq ? "15%" : d.tbsq ? "50%" : "";
-      var tk = (TICK_APPS[a.key] || []).some(function (g) { return (x.tick === "yes" || x.tick === "no") && (x.tick === "yes") !== !!ticks[g]; });
-      var ckd = a.key === "tb" && x.checks && (CHECKS[x.checks] || x.checks === "0") && x.checks !== (CHECKS[d.tbchecks] ? d.tbchecks : "0");
-      if (u || xn || xh || shape || tk || ckd) L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s extra " + (a.key === "gm" ? "email address" : a.label + " account") + ": " + acc + " */");
-      if (u) L.push(list(all, ".pfp" + k) + " { background-image: " + u + "; }");
-      if (shape) L.push("#workskin .tb .pfp" + k + " { border-radius: " + shape + "; }");
-      if (xn) L.push(list(all, ".name" + k + "::before") + " { content: " + str(xn) + "; }");
-      // a tick on this account when the main one has none, or none when the main one has one
-      (TICK_APPS[a.key] || []).forEach(function (g) {
-        var want = x.tick === "yes" ? true : x.tick === "no" ? false : !!ticks[g];
-        var ts = tickSel(g, k);
-        if (want !== !!ticks[g] && ts.length) L.push(ts.join(", ") + " { " + (want ? TICK_ON : TICK_OFF) + " }");
+      var g = accs.filter(function (y) { return y.acc === "acc-" + acc; })[0];
+      if (!g) { g = { acc: "acc-" + acc, list: [] }; accs.push(g); }
+      g.list.push({ x: x, a: a });
+    });
+    accs.forEach(function (g) {
+      var acc = g.acc, k = "." + p + "." + acc, out = [];
+      // the same value on several apps goes in one rule
+      function share(get, tail, body) {
+        var done = [];
+        g.list.forEach(function (e) {
+          var v = get(e);
+          if (!v || done.indexOf(v) >= 0) return;
+          done.push(v);
+          var all = [];
+          g.list.forEach(function (f) { if (get(f) === v) all = all.concat(sel(f.a, true)); });
+          out.push(list(all, tail) + " { " + body(v) + " }");
+        });
+      }
+      share(function (e) { return picture(e.x.pic); }, ".pfp" + k, function (u) { return "background-image: " + u + ";"; });
+      g.list.forEach(function (e) {
+        var shape = e.a.key !== "tb" || !use("tb") ? "" : e.x.sq ? "15%" : d.tbsq ? "50%" : "";
+        if (shape) out.push("#workskin .tb .pfp" + k + " { border-radius: " + shape + "; }");
       });
-      // Tumblr checkmarks on this blog, when it's different from the main one
-      var ck = a.key === "tb" && use("tb") && x.checks && (CHECKS[x.checks] || x.checks === "0") && x.checks !== (CHECKS[d.tbchecks] ? d.tbchecks : "0");
-      if (ck) L.push("#workskin .tb .handle" + k + "::after { " + checks(x.checks) + " }");
-      if (xh) L.push(a.key === "gm" ? "#workskin .email" + k + "::after { content: " + str(xh) + "; }" : list(all, ".handle" + k + "::after") + " { content: " + str(xh) + "; }");
+      share(function (e) { return t(e.x.name); }, ".name" + k + "::before", function (n) { return "content: " + str(n) + ";"; });
+      g.list.forEach(function (e) {
+        var x = e.x;
+        // a tick on this account when the main one has none, or none when the main one has one
+        (TICK_APPS[e.a.key] || []).forEach(function (tg) {
+          var want = x.tick === "yes" ? true : x.tick === "no" ? false : !!ticks[tg];
+          var ts = tickSel(tg, k);
+          if (want !== !!ticks[tg] && ts.length) out.push(ts.join(", ") + " { " + (want ? TICK_ON : TICK_OFF) + " }");
+        });
+        // Tumblr checkmarks on this blog, when it's different from the main one
+        var ck = e.a.key === "tb" && use("tb") && x.checks && (CHECKS[x.checks] || x.checks === "0") && x.checks !== (CHECKS[d.tbchecks] ? d.tbchecks : "0");
+        if (ck) out.push("#workskin .tb .handle" + k + "::after { " + checks(x.checks) + " }");
+        if (e.a.key === "gm" && h(x.handle)) out.push("#workskin .email" + k + "::after { content: " + str(h(x.handle)) + "; }");
+      });
+      share(function (e) { return e.a.key === "gm" ? "" : h(e.x.handle); }, ".handle" + k + "::after", function (hh) { return "content: " + str(hh) + ";"; });
+      if (!out.length) return;
+      var labels = g.list.map(function (e) { return e.a.label; });
+      var what = g.list.length === 1 && g.list[0].a.key === "gm" ? "email address" : (labels.length > 1 ? labels.slice(0, -1).join(", ") + " and " + labels[labels.length - 1] : labels[0]) + " account";
+      L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s extra " + what + ": " + acc + " */");
+      L.push.apply(L, out);
     });
     var wp = url(d.wallpic), wg = grad(d.wallpic);
     // a gradient fills the whole background, so it's the only setting
@@ -200,10 +227,11 @@
       var m = body.match(/background-image:\s*url\(([^)]+)\)/); if (m) return m[1].trim();
       var g = prop(body, "background-image"); return grad(g) || "";
     }
+    // one entry for each app an extra account is on
     function account(acc, app) {
-      var x = d.accounts.filter(function (a) { return a.acc === acc; })[0];
-      if (!x) { x = { acc: acc, app: app || "ig", pic: "", name: "", handle: "", sq: false }; d.accounts.push(x); }
-      if (app) x.app = app;
+      app = app || "ig";
+      var x = d.accounts.filter(function (a) { return a.acc === acc && a.app === app; })[0];
+      if (!x) { x = { acc: acc, app: app, pic: "", name: "", handle: "", sq: false }; d.accounts.push(x); }
       return x;
     }
     var rules = text.replace(/\/\*[\s\S]*?\*\//g, "").split("}");
@@ -256,15 +284,15 @@
           if (m[1] === "post") ["tw", "twc"].forEach(function (g) { if (gs.indexOf(g) < 0) gs.push(g); }); // an older way of writing it
         });
         if (acc) {
-          var x0 = d.accounts.filter(function (a) { return a.acc === acc; })[0] || account(acc, gs[0] === "ig" ? "ig" : "tw");
-          x0.tick = has ? "yes" : "no";
+          // the tick goes on the account's entry for that app
+          (gs.indexOf("ig") >= 0 ? ["ig"] : []).concat(gs.some(function (g) { return g !== "ig"; }) ? ["tw"] : []).forEach(function (ap) { account(acc, ap).tick = has ? "yes" : "no"; });
         } else gs.forEach(function (g) { d.ticks[g] = has; });
         return;
       }
       // Tumblr checkmarks, or none on an extra blog
       if (/^#workskin \.tb \.handle\.pfp-[a-z0-9.-]*::after/.test(first) && /background-image/.test(body)) {
         var cm = body.match(/tb-checks-(\d+)\.png/), n = cm ? cm[1] : "0";
-        if (acc) (d.accounts.filter(function (a) { return a.acc === acc; })[0] || account(acc, "tb")).checks = n;
+        if (acc) account(acc, "tb").checks = n;
         else d.tbchecks = n === "0" ? "" : n;
         if (!content(body)) return;
       }
@@ -277,9 +305,12 @@
       if (kind === "email" && acc) { account(acc, "gm").handle = content(body); return; }
       if (!kind) return;
       if (acc) {
-        var x = account(acc, apps[0]);
-        if (kind === "pfp") { if (link(body)) x.pic = link(body); if (prop(body, "border-radius") === "15%") x.sq = true; }
-        else if (content(body)) x[kind] = content(body);
+        // a rule for several apps fills in the account on each of them
+        (apps.length ? apps : ["ig"]).forEach(function (ap) {
+          var x = account(acc, ap);
+          if (kind === "pfp") { if (link(body)) x.pic = link(body); if (prop(body, "border-radius") === "15%") x.sq = true; }
+          else if (content(body)) x[kind] = content(body);
+        });
         return;
       }
       if (!apps.length) {

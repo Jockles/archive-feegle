@@ -2727,7 +2727,7 @@
     "cast.N.prof.handle": "Their username on apps like Instagram and Tumblr, without the @.",
     "cast.N.prof.email": "Their email address, for the email apps. It doesn't have to be real.",
     "cast.N.prof.saved.N.as": "What they're saved as on someone else's phone, like 'Mum' or a nickname. Pick whose phone first. For someone who isn't in the cast yet, pick 'New person', type their name and press 'Add them': they get a new profile, which goes in the profile CSS.",
-    "cast.N.prof.accounts.N.acc": "A short label for the extra account, like 'burner' or 'work'. Small letters and dashes only. Then pick the app and fill in only what's different.",
+    "cast.N.prof.accounts.N.acc": "A short label for the extra account, like 'burner' or 'work'. Small letters and dashes only. Then pick the app and fill in only what's different. On more than one app? Add it once for each app, with the same label.",
     "cast.N.prof.wallcolon": "Tick this to colour the background of WhatsApp chats on their phone, then pick the colour.",
     "cast.N.prof.wallpic": "Or a picture for the background instead. " + PIC + " For a gradient, type one in, like linear-gradient(#fdf1d6, #f6d5c2): it fades from the first colour at the top to the last at the bottom.",
     "blocks.N.pov": "Whose phone we're looking at. Their messages go on the right, and everyone else's go on the left.",
