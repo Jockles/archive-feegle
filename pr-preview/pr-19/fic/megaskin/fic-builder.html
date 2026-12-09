@@ -204,7 +204,7 @@
   <div class="fb">
     <form class="fb-edit" autocomplete="off" onsubmit="return false">
       <fieldset>
-        <legend>Your work <span class="tut-help" tabindex="0"><span>'Download' saves your work as files on your device: the HTML, a work skin with just the apps your chats use (the CSS), and your profiles on their own. 'Open' a file to carry on from where you left off. An HTML file from anywhere else is read the same way as HTML pasted in the HTML box. If you're bringing in HTML that uses your own profiles, open or paste their CSS first (with 'Open a CSS file'), so the chats come in with the right people. The examples are the chats, posts and emails from the tutorial, to look at or change. They're in three lists: pick one and press the + beside it to load it. 'Start a new one' clears everything for a blank page.</span></span></legend>
+        <legend>Your work <span class="tut-help" tabindex="0"><span>'Download' saves your work as files on your device: the HTML, a work skin with just the apps your chats use (the CSS), and your profiles on their own. 'Open' a file to carry on from where you left off. An HTML file from anywhere else is read the same way as HTML pasted in the HTML box. 'Open a CSS file' does the same as '+ Add existing profiles' under Cast. If you're bringing in HTML that uses your own profiles, add them first, so the chats come in with the right people. The examples are the chats, posts and emails from the tutorial, to look at or change. They're in three lists: pick one and press the + beside it to load it. 'Start a new one' clears everything for a blank page.</span></span></legend>
         <table class="fb-files">
           <tr><th>Download</th><td><button type="button" data-act="save-html">Download the HTML</button> <button type="button" data-act="save-skin">Download the CSS</button> <button type="button" data-act="save-css">Download the profiles</button><p class="hint">'Download the CSS' is a whole work skin with just what your chats use. 'Download the profiles' is your characters only. For a skin with other apps too, use the <a href="skin-builder.html">Skin Builder</a>.</p></td></tr>
           <tr><th><label for="fb-open-html">Open an HTML file</label></th><td><input type="file" id="fb-open-html" accept=".html,.htm,text/html"></td></tr>
@@ -217,7 +217,7 @@
           <tr><th><label for="fb-tl-start">How many translations are in your work before this set?</label></th><td><input type="number" id="fb-tl-start" min="0" step="1" value="0" inputmode="numeric"><span class="tut-help" tabindex="0"><span>Translations and easter eggs are numbered down the whole work, so tapping one never sends a reader to a different one, even when they're reading the entire work on one page. If earlier chapters have some, put how many here (count the easter eggs too), and the ones made here carry on from there. Opening or pasting HTML that has some fills this in for you.</span></span></td></tr>
           <tr><th>Start again</th><td><button type="button" data-act="new">Start a new one</button></td></tr>
         </table>
-        <p class="hint">The HTML file can be opened here again to carry on editing your chats. The profiles file has every profile you've used, pasted or made here, so you can open it for the next chapter. It isn't the whole skin: that's 'Download the CSS'. Only character profiles can be opened or pasted here. Any changes made to the rest of the skin won't show in this preview, so test those in your own AO3 drafts.</p>
+        <p class="hint">The HTML file can be opened here again to carry on editing your chats. The profiles file has every profile you've used, pasted or made here, so you can open it for the next chapter. It isn't the whole skin: that's 'Download the CSS'.</p>
       </fieldset>
 
       <fieldset>
@@ -265,10 +265,10 @@
       <p class="hint" id="fb-html-status" role="status"></p>
       <p id="fb-skin"><button type="button" data-act="copy-skin">Copy the CSS</button> <button type="button" data-act="save-skin">Download the CSS</button> <span class="tut-help" tabindex="0"><span>A whole work skin for these chats, ready to paste into the CSS box of a work skin on AO3. It only has the parts your chats use: the core, the apps and looks you've built, light or dark mode if your chats only use one, and your characters' profiles. Add a chat in another app later? Copy it again. For a skin with every app, or ones you pick, use the <a href="skin-builder.html">Skin Builder</a>.</span></span></p>
       <p class="hint" id="fb-skin-status" role="status"></p>
-      <p><button type="button" data-act="css-paste">Manually add profile</button> <span class="tut-help" tabindex="0"><span>'Manually add profile' lets you paste the CSS for profiles you've made before straight into the 'Profile CSS' box, with no files to download or open. You can add any number of profiles at once, as long as each one is the whole profile, copied as it is. They're added to the cast, ready to use.</span></span></p>
+      <p><button type="button" data-act="css-paste">Manually add profile</button> <span class="tut-help" tabindex="0"><span>This does the same as '+ Add existing profiles' under Cast.</span></span></p>
       <div id="fb-css-wrap">
         <p><button type="button" data-act="copy-css">Copy the profile CSS</button></p>
-        <p class="hint" id="fb-css-note" hidden>Paste the CSS for any number of profiles in this box, copied from the <a href="profile-maker.html">Profile Maker</a> or your work skin. They're added to the cast. Any changes that you make to the profiles under 'Cast' will update this CSS.</p>
+        <p class="hint" id="fb-css-note" hidden>Paste profiles in this box. This does the same as '+ Add existing profiles' under Cast.</p>
         <textarea id="fb-css" readonly aria-label="Profile CSS"></textarea>
         <p class="hint" id="fb-css-status" role="status"></p>
       </div>
@@ -282,7 +282,7 @@
 <script src="skin-css.js?v=1"></script>
 <script src="class-names.js?v=26"></script>
 <script src="fic-builder-examples.js?v=121"></script>
-<script src="fic-builder.js?v=308"></script>
+<script src="fic-builder.js?v=309"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
