@@ -204,16 +204,16 @@
       need(FILES.fic, function () { return !!window.MegaskinFB; }, function (err2) {
         if (err2 || !window.MegaskinFB) return fail();
         var MP = window.MegaskinProfile, F = window.MegaskinFB;
-        box.innerHTML = '<fieldset class="sh-tool-group"><legend>Who they are</legend><div class="sh-tool-row"><label>Name <input type="text" data-f="name" value="Hayden"></label><label>Handle <input type="text" data-f="handle" value="haydenpike"></label></div></fieldset>' +
+        box.innerHTML = '<fieldset class="sh-tool-group"><legend>Who they are</legend><div class="sh-tool-row"><label>Name <input type="text" data-f="name" value="Jockles"></label><label>Handle <input type="text" data-f="handle" value="jockles"></label></div></fieldset>' +
           '<fieldset class="sh-tool-group"><legend>Their picture</legend><div class="sh-tool-row"><label>Picture link (optional) <input type="text" data-f="pic" placeholder="https://..."></label></div>' +
-          '<p>No picture? Their initials go in a circle instead:</p><div class="sh-tool-row"><label>Initials <input type="text" data-f="initials" value="HP"></label><label>Circle colour <input type="color" data-f="piccol" value="#3b5ea8"></label></div></fieldset>' +
-          '<fieldset class="sh-tool-group"><legend>Name colour</legend><div class="sh-tool-row"><label>The colour of their name in group chats <input type="color" data-f="namecol" value="#4f74c4"></label></div></fieldset>' +
+          '<p>No picture? Their initials go in a circle instead:</p><div class="sh-tool-row"><label>Initials <input type="text" data-f="initials" value="C|J"></label><label>Circle colour <input type="color" data-f="piccol" value="#354732"></label></div></fieldset>' +
+          '<fieldset class="sh-tool-group"><legend>Name colour</legend><div class="sh-tool-row"><label>The colour of their name in group chats <input type="color" data-f="namecol" value="#5f9a4c"></label></div></fieldset>' +
           '<fieldset class="sh-tool-group"><legend>How it looks</legend>' +
           '<div class="sh-tool-preview"></div>' +
           '<p><button type="button" class="sh-tool-copy">Copy the CSS</button> <span class="sh-tool-note" role="status"></span></p>' +
           '<textarea class="sh-tool-out" readonly aria-label="Your profile\'s CSS"></textarea>' +
           "<p>This is a whole profile, the same as the full Profile Maker writes, and it works in every app. Paste it at the end of your skin.</p>" +
-          "<p>Then, in the HTML, use the one class <code class='sh-tool-class'>pfp-hayden</code> wherever their name, handle or picture goes, in place of typing them.</p>" +
+          "<p>Then, in the HTML, use the one class <code class='sh-tool-class'>pfp-jockles</code> wherever their name, handle or picture goes, in place of typing them.</p>" +
           "</fieldset>" +
           "<p>Different pictures or names in each app, more accounts, ticks, Discord tags and more are in the full tool.</p>" +
           '<p><a href="profile-maker.html">Open the full Profile Maker</a></p>';
