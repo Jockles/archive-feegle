@@ -90,7 +90,10 @@
 
 /* ---------- Small helpers: hidden text, video descriptions, round pictures, flashing cursor ---------- */
 
-/* a real profile picture inside any round picture circle (avatar in chats and posts, gm-pfp in Gmail): wrap the picture tag in a span with pfp */
+/* a real profile picture inside any round picture circle (avatar in chats and posts, gm-pfp in Gmail): wrap the picture tag in a span with pfp.
+   In a header or a post's top line, start the circle with a hidden label so it still makes sense without the skin:
+   <span class="avatar colour4"><span class="hide">Profile picture </span>H</span><span class="hide">, </span> (Profile pictures for two).
+   Change the label to describe the picture if you like. Chat messages and comments don't need it. */
 #workskin .pfp {
   display: block;
   position: relative;
