@@ -111,4 +111,86 @@
       }).catch(function (e) { if (window.console) console.error(e); fail(); });
     });
   });
+
+  // ---------- 2. the mini Fic Builder ----------
+  // what each app makes: a chat (up to four messages), one post, or an email
+  var FIC = { imsg: ["imsg", "chat"], wa: ["wa", "chat"], gr: ["gr", "chat"], tw: ["twone", "post"], ig: ["igone", "post"], tb: ["tbone", "post"],
+    mail: ["mail", "mail"], dc: ["dc", "chat"], fb: ["fbone", "post"], rd: ["rdone", "post"] };
+  var SCOTT = "https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png";
+  lazy("sh-tool-fic", function (box, fail) {
+    need(FILES.profile, function () { return !!window.MegaskinProfile; }, function (err) {
+      if (err) return fail();
+      need(FILES.fic, function () { return !!window.MegaskinFB; }, function (err2) {
+        if (err2 || !window.MegaskinFB) return fail();
+        var F = window.MegaskinFB;
+        var row = function (k, who, text) {
+          return '<div class="sh-tool-row"><select data-f="who' + k + '" aria-label="Who sends message ' + (k + 1) + '"><option value="0"' + (who === 0 ? " selected" : "") + '>Person 1</option><option value="1"' + (who === 1 ? " selected" : "") + ">Person 2</option></select>" +
+            '<input type="text" data-f="text' + k + '" value="' + esc(text) + '" aria-label="Message ' + (k + 1) + '" placeholder="Message ' + (k + 1) + ' (leave empty to skip)"></div>';
+        };
+        box.innerHTML = '<div class="sh-tool-row"><label>App <select data-f="app">' + APPS.map(function (a) { return '<option value="' + a[0] + '">' + esc(a[1]) + "</option>"; }).join("") + "</select></label>" +
+          '<label class="sh-tool-ck sh-tool-dark"><input type="checkbox" data-f="dark" checked> Dark mode</label></div>' +
+          '<div class="sh-tool-row"><label>Person 1 <input type="text" data-f="name0" value="Kip"></label><label>Their picture link (optional) <input type="text" data-f="pic0" placeholder="https://..."></label></div>' +
+          '<div class="sh-tool-row"><label>Person 2 <input type="text" data-f="name1" value="Scott"></label><label>Their picture link (optional) <input type="text" data-f="pic1" value="' + SCOTT + '"></label></div>' +
+          '<div class="sh-tool-msgs" data-for="chat"><p>The messages (it&rsquo;s Person 1&rsquo;s phone):</p>' + row(0, 0, "Are you up?") + row(1, 1, "I am now.") + row(2, 0, "Good. Look outside.") + row(3, 1, "") + "</div>" +
+          '<div data-for="post"><div class="sh-tool-row"><label>Who posts it <select data-f="poster"><option value="0">Person 1</option><option value="1">Person 2</option></select></label></div>' +
+          '<div class="sh-tool-row"><label>The post <input type="text" data-f="post" value="First post with the Megaskin!"></label></div>' +
+          '<div class="sh-tool-row"><label>A picture link (optional) <input type="text" data-f="photo" placeholder="https://..."></label><label>Describe the picture <input type="text" data-f="photoAlt" placeholder="What it shows"></label></div></div>' +
+          '<div data-for="mail"><p>Person 1 sends it to Person 2.</p><div class="sh-tool-row"><label>Subject <input type="text" data-f="subject" value="Hello"></label></div>' +
+          '<div class="sh-tool-row"><label>The email <textarea data-f="body" rows="4">Just testing the Megaskin.\n\nKip</textarea></label></div></div>' +
+          '<div class="sh-tool-preview"></div>' +
+          '<p><button type="button" class="sh-tool-copy">Copy the HTML</button> <span class="sh-tool-note" role="status"></span></p>' +
+          '<textarea class="sh-tool-out" readonly aria-label="Your HTML"></textarea>' +
+          "<p>It needs that app in your skin. More people, profiles, reactions, replies and everything else are in the full tool.</p>" +
+          '<p><a href="fic-builder.html">Open the full Fic Builder</a></p>';
+        var get = function (k) { return box.querySelector('[data-f="' + k + '"]'); };
+        get("app").value = FIC[pickedApp()] ? pickedApp() : "imsg";
+        var make = function () {
+          var app = get("app").value, what = FIC[app], st = F.start();
+          Array.prototype.forEach.call(box.querySelectorAll("[data-for]"), function (d) { d.hidden = d.getAttribute("data-for") !== what[1]; });
+          // Grindr and the plain email window only come in one look
+          box.querySelector(".sh-tool-dark").hidden = app === "gr" || app === "mail";
+          var people = [0, 1].map(function (i) {
+            var c = F.char(get("name" + i).value.trim() || "Person " + (i + 1)), pic = get("pic" + i).value.trim();
+            if (c.name === "Kip") { c.colour = "7"; c.initials = "KG"; }
+            if (pic) { c.pic = pic; c.alt = "Profile picture of " + c.name; }
+            st.cast.push(c);
+            return c;
+          });
+          var b = F.block(what[0]);
+          st.blocks.push(b);
+          b.pov = people[0].id;
+          b.theme = get("dark").checked && app !== "gr" && app !== "mail" ? "theme-dark" : "";
+          if (what[1] === "chat") {
+            if (app === "imsg" || app === "wa" || app === "gr") b.title = people[1].name;
+            if (app === "dc") b.title = "general";
+            for (var k = 0; k < 4; k++) {
+              var tx = get("text" + k).value.trim();
+              if (tx) b.msgs.push(F.msg(people[+get("who" + k).value].id, tx, ""));
+            }
+          } else if (what[1] === "post") {
+            var m = F.msg(people[+get("poster").value].id, get("post").value.trim(), "");
+            var ph = get("photo").value.trim();
+            if (ph) { m.photos = [{ url: ph, alt: get("photoAlt").value.trim() }]; m.hasPics = true; }
+            b.msgs.push(m);
+          } else {
+            b.mails[0].from = people[0].id;
+            b.mails[0].to = people[1].name;
+            b.subject = get("subject").value.trim();
+            b.mails[0].body = get("body").value;
+          }
+          var html = F.html(st);
+          box.querySelector(".sh-tool-preview").innerHTML = html;
+          box.querySelector(".sh-tool-out").value = html;
+        };
+        box.addEventListener("input", make);
+        box.addEventListener("change", make);
+        box.querySelector(".sh-tool-copy").addEventListener("click", function () { copyBox(box.querySelector(".sh-tool-out"), box.querySelector(".sh-tool-note")); });
+        // picking another app at the top of the page switches this one too
+        Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"), function (btn) {
+          btn.addEventListener("click", function () { var k = btn.getAttribute("data-pick"); if (FIC[k]) { get("app").value = k; make(); } });
+        });
+        make();
+      });
+    });
+  });
 })();
