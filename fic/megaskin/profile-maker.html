@@ -89,7 +89,7 @@
         <div class="tut-lab"><label for="slug">Profile class</label> <span class="tut-help" tabindex="0"><span>A short label for this profile. It's how the skin knows which character is which, so you'll add it to their messages in your HTML, like 'pfp-stan'. No spaces, and no two characters can have the same one.</span></span></div>
         <div class="row"><span>pfp-</span><input type="text" id="slug" value="stan"></div>
         <p class="hint">Small letters, numbers and hyphens only. It's filled in from the name until you change it.</p>
-        <div class="tut-lab"><label for="pic">Picture link</label> <span class="tut-help" tabindex="0"><span>Optional. A picture for their circle in every app. Upload the picture somewhere like squidge.org first, then copy the link to the picture itself (it usually ends in .jpg or .png) and paste it here.</span></span></div>
+        <div class="tut-lab"><label for="pic">Picture link</label> <span class="tut-help" tabindex="0"><span>Optional. A picture for their circle in every app. Upload the picture somewhere like squidge.org first, then copy the link to the picture itself (it usually ends in .jpg or .png) and paste it here. For a gradient instead of a picture, type one in, like linear-gradient(135deg, #f6b26b, #e06666): the angle, then the colours it fades between.</span></span></div>
         <input type="url" id="pic" placeholder="https://..." value="https://images.squidge.org/images/2026/12/05/stanpfp.png">
         <label for="piccol">Circle colour (shows when there's no picture, or while it loads)</label>
         <div class="tut-row"><input type="color" id="piccol" value="#c06a1f"> <span class="tut-help" tabindex="0"><span>Press the colour to pick a new one. With no picture, the circle shows this colour, with their initials in it if you type some below.</span></span></div>
@@ -104,7 +104,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>Different on one app <span class="tut-help" tabindex="0"><span>Optional. Maybe they use a different picture on Instagram, or a different name on Discord. Fill in only the boxes that are different, on the app's row. Empty boxes use the basics. For a different circle colour, tick the box in 'Circle' and pick the colour.</span></span></legend>
+        <legend>Different on one app <span class="tut-help" tabindex="0"><span>Optional. Maybe they use a different picture on Instagram, or a different name on Discord. Fill in only the boxes that are different, on the app's row. Empty boxes use the basics. A picture box can take a gradient too, like linear-gradient(135deg, #f6b26b, #e06666). For a different circle colour, tick the box in 'Circle' and pick the colour.</span></span></legend>
         <p class="hint">Only fill in the ones that are different from the basics.</p>
         <table>
           <thead><tr><th>App</th><th>Picture link</th><th>Circle</th><th>Name</th><th>Handle</th></tr></thead>
@@ -136,11 +136,11 @@
       </fieldset>
 
       <fieldset>
-        <legend>Their phone <span class="tut-help" tabindex="0"><span>Optional. To colour the background, tick the box and pick a colour. Or use a picture instead. Upload the picture somewhere like squidge.org first, then copy the link to the picture itself (it usually ends in .jpg or .png) and paste it here.</span></span></legend>
+        <legend>Their phone <span class="tut-help" tabindex="0"><span>Optional. To colour the background, tick the box and pick a colour. Or use a picture instead. Upload the picture somewhere like squidge.org first, then copy the link to the picture itself (it usually ends in .jpg or .png) and paste it here. For a gradient, type one in the picture box, like linear-gradient(#fdf1d6, #f6d5c2): it fades from the first colour at the top to the last at the bottom.</span></span></legend>
         <p class="hint">The WhatsApp wallpaper for chats on their phone (add pov-<span class="slugtxt">stan</span> to the chat container). Leave both empty for the normal background.</p>
         <label for="wallcol">Colour</label>
         <div class="row"><input type="checkbox" id="wallcolon" aria-label="Use a background colour"> <input type="color" id="wallcol" value="#dfeaf6"></div>
-        <label for="wallpic">Or a picture link</label>
+        <label for="wallpic">Or a picture link, or a gradient</label>
         <input type="url" id="wallpic" placeholder="https://...">
       </fieldset>
     </form>
@@ -167,7 +167,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=14"></script>
+<script src="profile-css.js?v=15"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
