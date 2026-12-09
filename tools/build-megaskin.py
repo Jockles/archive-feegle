@@ -101,7 +101,7 @@ NAV = """<nav>
         <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
         <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
         <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
@@ -346,7 +346,7 @@ def build_css():
         open(os.path.join(ROOT, "css", fname), "w", encoding="utf-8").write(skin[a:b] + "\n")
 
 
-# what goes where the example profiles were. The Basic Skin Builder uses the same words.
+# what goes where the example profiles were. The Skin Builder uses the same words.
 NO_PROFILES = ("/* ---------- YOUR PROFILES ---------- */\n"
                "/* Paste your own profiles here, from the Profile Builder or the Fic Builder. */\n")
 
