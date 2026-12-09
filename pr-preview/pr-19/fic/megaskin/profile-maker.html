@@ -136,6 +136,8 @@
         <p class="row"><label><input type="checkbox" id="tick-tw"> Twitter/X</label> <label><input type="checkbox" id="tick-twc"> Classic Twitter</label> <label><input type="checkbox" id="tick-ig"> Instagram</label></p>
         <label><input type="checkbox" id="tbsq"> Rounded square picture on Tumblr</label>
         <p class="hint">Tumblr lets each blog show its picture as a circle or a square with rounded corners. Tick this and it's square everywhere on Tumblr: headers, reblogs and asks.</p>
+        <div class="tut-lab"><label for="tbchecks">Tumblr checkmarks</label> <span class="tut-help" tabindex="0"><span>Optional. The little coloured checkmarks after a blog's name, like the ones bought from Tumblr's shop. Pick how many. An extra Tumblr can have a different number, or none, below.</span></span></div>
+        <select id="tbchecks"><option value="">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option></select>
       </fieldset>
 
       <fieldset>
@@ -187,7 +189,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=16"></script>
+<script src="profile-css.js?v=17"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -249,6 +251,7 @@ Tutorial([
       '<label>Handle (or email address, for Email)</label><input type="text" class="ac-handle">' +
       '<label>Blue tick (Twitter/X and Instagram)</label><select class="ac-tick"><option value="">Same as their main account</option><option value="yes">Yes</option><option value="no">No</option></select>' +
       '<label><input type="checkbox" class="ac-sq"> Rounded square picture (Tumblr only)</label>' +
+      '<label>Tumblr checkmarks (Tumblr only)</label><select class="ac-checks"><option value="">Same as their main blog</option><option value="0">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option></select>' +
       '<p><button type="button">Remove this account</button></p>';
     d.querySelector(".ac-name").value = acc || "";
     if (app) d.querySelector(".ac-app").value = app;
@@ -284,7 +287,7 @@ Tutorial([
       name: $("name").value, slug: $("slug").value, pic: $("pic").value,
       piccol: noPiccol ? "" : $("piccol").value, initials: $("initials").value, namecol: $("namecol").value,
       handle: $("handle").value, email: $("email").value, apps: apps,
-      dccol: $("dccolon").checked ? $("dccol").value : "", dctag: $("dctag").value, dctagemoji: $("dctagemoji").value, dctagpic: $("dctagpic").value, tbsq: $("tbsq").checked,
+      dccol: $("dccolon").checked ? $("dccol").value : "", dctag: $("dctag").value, dctagemoji: $("dctagemoji").value, dctagpic: $("dctagpic").value, tbsq: $("tbsq").checked, tbchecks: $("tbchecks").value,
       ticks: { tw: $("tick-tw").checked, twc: $("tick-twc").checked, ig: $("tick-ig").checked },
       saved: Array.prototype.map.call($("saved").children, function (tr) {
         return { owner: tr.querySelector(".sv-owner").value, as: tr.querySelector(".sv-as").value, pic: tr.querySelector(".sv-pic").value };
@@ -292,7 +295,7 @@ Tutorial([
       accounts: Array.prototype.map.call($("accts").children, function (d) {
         return { acc: d.querySelector(".ac-name").value, app: d.querySelector(".ac-app").value,
           pic: d.querySelector(".ac-pic").value, name: d.querySelector(".ac-dname").value,
-          handle: d.querySelector(".ac-handle").value, sq: d.querySelector(".ac-sq").checked, tick: d.querySelector(".ac-tick").value };
+          handle: d.querySelector(".ac-handle").value, sq: d.querySelector(".ac-sq").checked, tick: d.querySelector(".ac-tick").value, checks: d.querySelector(".ac-checks").value };
       }),
       wallcol: $("wallcolon").checked ? $("wallcol").value : "", wallcolDefault: $("wallcol").value,
       wallpic: $("wallpic").value,
@@ -473,7 +476,7 @@ Tutorial([
     });
     $("dccolon").checked = !!d.dccol; if (d.dccol) $("dccol").value = d.dccol;
     set("dctag", d.dctag); set("dctagpic", d.dctagpic); set("dctagemoji", d.dctag ? d.dctagemoji : "❤️");
-    $("tbsq").checked = !!d.tbsq;
+    $("tbsq").checked = !!d.tbsq; $("tbchecks").value = d.tbchecks || "";
     ["tw", "twc", "ig"].forEach(function (g) { $("tick-" + g).checked = !!d.ticks[g]; });
     // a classic Twitter tick shows in the preview with the classic skins on
     if (d.ticks.twc) $("classic").checked = true;
@@ -484,7 +487,7 @@ Tutorial([
       addAcct(x.acc, x.app);
       var a = $("accts").lastChild;
       a.querySelector(".ac-pic").value = x.pic || ""; a.querySelector(".ac-dname").value = x.name || "";
-      a.querySelector(".ac-handle").value = x.handle || ""; a.querySelector(".ac-sq").checked = !!x.sq; a.querySelector(".ac-tick").value = x.tick || "";
+      a.querySelector(".ac-handle").value = x.handle || ""; a.querySelector(".ac-sq").checked = !!x.sq; a.querySelector(".ac-tick").value = x.tick || ""; a.querySelector(".ac-checks").value = x.checks || "";
     });
     $("wallcolon").checked = !!d.wallcol; if (/^#[0-9a-f]{6}$/i.test(d.wallcol)) $("wallcol").value = d.wallcol;
     set("wallpic", d.wallpic);
