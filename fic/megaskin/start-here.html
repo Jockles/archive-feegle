@@ -7,7 +7,7 @@
   <title>Megaskin: Start Here | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=c36e666f">
+  <link rel="stylesheet" href="megaskin.css?v=55cc3d79">
   <link rel="stylesheet" href="tutorial.css?v=17">
   <style>
     .sh-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
@@ -21,12 +21,42 @@
     .sh-fields input { display: block; width: 100%; box-sizing: border-box; padding: 5px 7px; font: inherit; margin-top: 2px; }
     .sh-copyrow button { font: inherit; padding: 4px 10px; cursor: pointer; }
     .sh-code { white-space: pre-wrap; word-break: break-word; }
+    .sh-for-name { margin-bottom: 0; font-weight: bold; }
     .js-only { display: none; }
     .has-js .js-only { display: block; }
+    .has-js .sh-nojs { display: none; }
     .has-js .sh-pick { display: flex; }
     .sh-pick { display: none; }
-    .has-js .sh-app.sh-hidden { display: none; }
-    .has-js .sh-app > summary { display: none; }
+    .has-js .sh-app.sh-hidden, .has-js .sh-for.sh-hidden { display: none; }
+    .has-js .sh-app > summary, .has-js .sh-for-name { display: none; }
+    .sh-openall { text-align: right; font-size: 0.9em; }
+
+    /* tip, info and warning boxes */
+    .sh-callout { --c-edge: #2e7d32; --c-fill: #e8f3e6; --c-ink: #1b3d1c; margin: 14px 0; border-left: 5px solid var(--c-edge); border-radius: 6px; background: var(--c-fill); color: var(--c-ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+    .sh-callout.info { --c-edge: #5ba4c4; --c-fill: #eef7fb; --c-ink: #1c3540; }
+    .sh-callout.warning { --c-edge: #d08a1c; --c-fill: #fcf2e1; --c-ink: #4a3108; }
+    .sh-callout > summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding: 10px 14px; cursor: pointer; list-style: none; }
+    .sh-callout > summary::-webkit-details-marker { display: none; }
+    .sh-callout > summary::after { content: "+"; margin-left: auto; font-weight: bold; opacity: 0.7; }
+    .sh-callout[open] > summary::after { content: "\2212"; }
+    .sh-ico { display: inline-flex; align-items: center; justify-content: center; width: 1.3em; height: 1.3em; font-size: 1em; line-height: 1; }
+    .sh-callout.info .sh-ico { box-sizing: border-box; border: 2px solid currentColor; border-radius: 50%; font-size: 0.8em; font-weight: bold; width: 1.5em; height: 1.5em; }
+    .sh-label { font-weight: bold; text-transform: uppercase; letter-spacing: 0.02em; }
+    .sh-title { font-weight: normal; }
+    .sh-body { padding: 0 14px 4px 14px; }
+    .sh-body > :first-child { margin-top: 0; }
+    .sh-callout a { color: inherit; }
+    .sh-callout pre { background: rgba(255, 255, 255, 0.6); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .sh-callout { --c-edge: #6fae55; --c-fill: #1c2a18; --c-ink: #d6e8cb; }
+      :root:not([data-theme="light"]) .sh-callout.info { --c-edge: #6bb5d6; --c-fill: #15232a; --c-ink: #cfe6f0; }
+      :root:not([data-theme="light"]) .sh-callout.warning { --c-edge: #e0a23a; --c-fill: #2c2111; --c-ink: #f1dfbf; }
+      :root:not([data-theme="light"]) .sh-callout pre { background: rgba(0, 0, 0, 0.3); }
+    }
+    :root[data-theme="dark"] .sh-callout { --c-edge: #6fae55; --c-fill: #1c2a18; --c-ink: #d6e8cb; }
+    :root[data-theme="dark"] .sh-callout.info { --c-edge: #6bb5d6; --c-fill: #15232a; --c-ink: #cfe6f0; }
+    :root[data-theme="dark"] .sh-callout.warning { --c-edge: #e0a23a; --c-fill: #2c2111; --c-ink: #f1dfbf; }
+    :root[data-theme="dark"] .sh-callout pre { background: rgba(0, 0, 0, 0.3); }
   </style>
 </head>
 <body>
@@ -57,24 +87,20 @@
 <main>
   <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
   <h2>Start Here</h2>
-  <p>Never used a work skin before? These steps get your first chat or post into your fic in about five minutes. Pick an app, follow the steps, and come back for everything else later. Nothing you type leaves your browser.</p>
+  <p>Never used a work skin before? Follow these steps in order, and in about five minutes you'll have your first chat or post in your fic on AO3. Nothing you type here leaves your browser.</p>
+  <p class="sh-openall js-only"><a href="#" data-openall>Open all the tips</a></p>
 
   <h3>1. What You Need</h3>
-  <p>An AO3 work (a draft is fine), and about five minutes. You'll paste things in two places: your work skin, and the <em>HTML</em> tab of your chapter (not <em>Rich Text</em>).</p>
+  <p>An AO3 work (a draft is fine). You'll paste things into two places: a work skin, and your chapter.</p>
+  <details class="sh-callout info">
+    <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What's a work skin?</span></summary>
+    <div class="sh-body">
+      <p>A work skin is a bit of CSS you save on AO3 and pick for your work. It changes how parts of your fic look, like turning a few lines of text into a phone screen. Readers can turn it off with <em>Hide Creator's Style</em>, and the chat still reads as plain text.</p>
+    </div>
+  </details>
 
-  <h3>2. Make Your Skin</h3>
-  <p>On AO3, go to your dashboard, then <em>Skins</em>, then <em>My Work Skins</em>, and create a new work skin. Give it a title, then paste the CSS into the CSS box and submit it.</p>
-  <p><strong>Do you need profiles?</strong> Not to start with. Profiles are shortcuts for characters who show up a lot: their name, picture and handles are set once in the CSS, so you type less in every message. Everyone else, like a crowd of one-tweet accounts, can be a one-off, typed straight into the chat with no CSS, with initials in a coloured circle or a picture. Your chats look the same either way. You don't have to decide now, either: if you need a profile later, make it in the <a href="profile-maker.html">Profile Maker</a> and paste it at the end of your skin.</p>
-  <p>There are two ways to get the CSS:</p>
-  <ul>
-    <li><strong>The easiest:</strong> the <a href="skin-builder.html">Skin Builder</a>. Tick the apps you want, and copy what it gives you.</li>
-    <li><strong>Everything:</strong> copy the whole megaskin from <a href="full-megaskin.html">The Full Megaskin</a>.</li>
-  </ul>
-  <p>Putting it together by hand instead? Paste Core 1 first (from <a href="core-css.html">The Core CSS</a>). Instagram, Tumblr and Facebook need their own core part next, Core 1.1, 1.2 or 1.3, and then each app goes underneath. You can leave out the parts for apps you don't use.</p>
-  <p>Core 1 may seem very long for such a simple bit of code, but it holds the framework for everything else in the skin, so you can add any app later. Anything in it that you don't use doesn't hurt anything.</p>
-
-  <h3>3. Your First Chat or Post</h3>
-  <p class="js-only">Pick an app:</p>
+  <h3>2. Pick Your App</h3>
+  <p class="js-only">Pick the app your first chat or post is from. The next two steps change to match.</p>
   <div class="sh-pick" role="group" aria-label="Pick an app">
     <button type="button" data-pick="imsg">iMessage</button>
     <button type="button" data-pick="wa">WhatsApp</button>
@@ -87,7 +113,118 @@
     <button type="button" data-pick="fb">Facebook</button>
     <button type="button" data-pick="rd">Reddit</button>
   </div>
+  <p class="sh-nojs">Each app's CSS and example are below, under its name.</p>
 
+  <h3>3. Make Your Skin</h3>
+  <p>On AO3, go to your dashboard, then <em>Skins</em>, then <em>My Work Skins</em>, and create a new work skin. Give it a title. Then open each of these links, copy everything in it, and paste them into the CSS box one after another, in this order:</p>
+  <div class="sh-for" data-app="imsg">
+    <p class="sh-for-name">iMessage:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>iMessage: <a href="css/imessage.css">imessage.css</a></li>
+    </ul>
+  </div>
+  <div class="sh-for" data-app="wa">
+    <p class="sh-for-name">WhatsApp:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>WhatsApp: <a href="css/whatsapp.css">whatsapp.css</a></li>
+    </ul>
+  </div>
+  <div class="sh-for" data-app="gr">
+    <p class="sh-for-name">Grindr:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Grindr: <a href="css/grindr.css">grindr.css</a></li>
+    </ul>
+  </div>
+  <div class="sh-for" data-app="tw">
+    <p class="sh-for-name">Twitter/X:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Twitter/X: <a href="css/twitter-x.css">twitter-x.css</a></li>
+    </ul>
+  </div>
+  <div class="sh-for" data-app="ig">
+    <p class="sh-for-name">Instagram:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Core 1.1: Instagram: <a href="css/core-1-1-instagram.css">core-1-1-instagram.css</a></li>
+      <li>Instagram: <a href="css/instagram.css">instagram.css</a></li>
+    </ul>
+  </div>
+  <div class="sh-for" data-app="tb">
+    <p class="sh-for-name">Tumblr:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Core 1.2: Tumblr: <a href="css/core-1-2-tumblr.css">core-1-2-tumblr.css</a></li>
+      <li>Tumblr: <a href="css/tumblr.css">tumblr.css</a></li>
+    </ul>
+  </div>
+  <div class="sh-for" data-app="mail">
+    <p class="sh-for-name">Email:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Email window: <a href="css/email.css">email.css</a></li>
+    </ul>
+  </div>
+  <div class="sh-for" data-app="dc">
+    <p class="sh-for-name">Discord:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Discord: <a href="css/discord.css">discord.css</a></li>
+    </ul>
+  </div>
+  <div class="sh-for" data-app="fb">
+    <p class="sh-for-name">Facebook:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Core 1.3: Facebook: <a href="css/core-1-3-facebook.css">core-1-3-facebook.css</a></li>
+      <li>Facebook: <a href="css/facebook.css">facebook.css</a></li>
+    </ul>
+  </div>
+  <div class="sh-for" data-app="rd">
+    <p class="sh-for-name">Reddit:</p>
+    <ul class="css-needs">
+      <li>Core 1: <a href="css/core.css">core.css</a></li>
+      <li>Reddit: <a href="css/reddit.css">reddit.css</a></li>
+    </ul>
+  </div>
+  <p>Press <em>Submit</em>, and your skin is made.</p>
+  <details class="sh-callout warning">
+    <summary><span class="sh-ico" aria-hidden="true">&#9888;&#65038;</span><span class="sh-label">Warning</span> <span class="sh-title">Core 1 always goes first</span></summary>
+    <div class="sh-body">
+      <p>Every app is built on Core 1, so it has to come before anything else in the CSS box. If an app comes first, parts of it won't look right.</p>
+    </div>
+  </details>
+  <details class="sh-callout tip">
+    <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Tick boxes instead</span></summary>
+    <div class="sh-body">
+      <div class="sh-tool" data-tool="skin"></div>
+      <p class="sh-tool-fallback">The <a href="skin-builder.html">Skin Builder</a> puts the skin together for you: tick the apps you want, and copy what it makes. It's only a shortcut. The links above give you the same CSS.</p>
+    </div>
+  </details>
+  <details class="sh-callout info">
+    <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Do you need profiles?</span></summary>
+    <div class="sh-body">
+      <p>Not to start with. Profiles are shortcuts for characters who show up a lot: their name, picture and handles are set once in the CSS, so you type less in every message. Everyone else, like a crowd of one-tweet accounts, can be a one-off, typed straight into the chat with no CSS, with initials in a coloured circle or a picture. Your chats look the same either way. You don't have to decide now, either: you can paste a profile at the end of your skin any time.</p>
+    </div>
+  </details>
+  <details class="sh-callout info">
+    <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Why is Core 1 so long?</span></summary>
+    <div class="sh-body">
+      <p>Core 1 may seem very long for such a simple bit of code, but it holds the framework for everything else in the skin, so you can add any app later. Anything in it that you don't use doesn't hurt anything.</p>
+    </div>
+  </details>
+  <details class="sh-callout tip">
+    <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Want every app at once?</span></summary>
+    <div class="sh-body">
+      <p>Copy the whole megaskin from <a href="full-megaskin.html">The Full Megaskin</a> instead, and every app in this tutorial will work in your fic.</p>
+    </div>
+  </details>
+
+  <h3>4. Write Your First Chat or Post</h3>
+  <p>Here's a ready example. Change the words in the boxes if you like, then copy the HTML.</p>
   <div id="workskin">
   <details class="sh-app" id="app-imsg" data-app="imsg">
     <summary>Your first iMessage</summary>
@@ -101,7 +238,7 @@
       </div>
     </div>
     <div class="sh-try js-only">
-      <p><strong>Try it:</strong> change the words, and the example above and the HTML below change with them.</p>
+      <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
         <label>Their name <input type="text" data-key="them" value="Ilya"></label>
         <label>Their message <input type="text" data-key="theirs" value="are you awake"></label>
@@ -110,25 +247,31 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
-    <pre class="sh-code"><code>&lt;div class="mob imsg"&gt;
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <div class="sh-body">
+        <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
+        <pre class="sh-code"><code>&lt;div class="mob imsg"&gt;
   &lt;p class="mob-header"&gt;Ilya&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage&lt;/span&gt;&lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;are you awake&lt;/p&gt;
     &lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;no. go to sleep&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-    <p>The parts:</p>
-    <ul>
-      <li><code>mob imsg</code> is the box. <code>mob</code> makes it phone-sized, and <code>imsg</code> makes it look like iMessage.</li>
-      <li><code>mob-header</code> is the name at the top. The <code>&lt;span&gt;</code> after it is the small grey line under the name.</li>
-      <li>Inside <code>mob-body</code>, each message is a <code>msg</code> line: <code>in</code> for one they sent (grey, on the left) and <code>out</code> for one you sent (blue, on the right).</li>
-      <li>The <code>hide</code> span at the start of each message is the speaker's name. It only shows for readers with the workskin off, so they can still tell who's talking.</li>
-    </ul>
-    <p>For everything else it can do, see the <a href="imessage.html">iMessage</a> chapter. The CSS it needs, in this order:</p>
-    <ul class="css-needs">
-      <li>Core 1: <a href="css/core.css">core.css</a></li>
-      <li>iMessage: <a href="css/imessage.css">imessage.css</a></li>
-    </ul>
+      </div>
+    </details>
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <div class="sh-body">
+        <ul>
+          <li><code>mob imsg</code> is the box. <code>mob</code> makes it phone-sized, and <code>imsg</code> makes it look like iMessage.</li>
+          <li><code>mob-header</code> is the name at the top. The <code>&lt;span&gt;</code> after it is the small grey line under the name.</li>
+          <li>Inside <code>mob-body</code>, each message is a <code>msg</code> line: <code>in</code> for one they sent (grey, on the left) and <code>out</code> for one you sent (blue, on the right).</li>
+          <li>The <code>hide</code> span at the start of each message is the speaker's name. It only shows for readers with the workskin off, so they can still tell who's talking.</li>
+        </ul>
+        <p>For everything else it can do, see the <a href="imessage.html">iMessage</a> chapter.</p>
+      </div>
+    </details>
   </details>
 
   <details class="sh-app" id="app-wa" data-app="wa">
@@ -153,7 +296,7 @@
       </div>
     </div>
     <div class="sh-try js-only">
-      <p><strong>Try it:</strong> change the words, and the example above and the HTML below change with them.</p>
+      <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
         <label>Their name <input type="text" data-key="them" value="Lily"></label>
         <label>Their message <input type="text" data-key="theirs" value="are you still up?"></label>
@@ -162,7 +305,11 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
-    <pre class="sh-code"><code>&lt;div class="mob wa"&gt;
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <div class="sh-body">
+        <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
+        <pre class="sh-code"><code>&lt;div class="mob wa"&gt;
   &lt;p class="mob-header"&gt;
     &lt;span class="avatar colour2"&gt;L&lt;/span&gt;
     &lt;span class="chat-name"&gt;Lily&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
@@ -179,17 +326,19 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-    <p>The parts:</p>
-    <ul>
-      <li><code>mob wa</code> is the box, in WhatsApp's green and beige.</li>
-      <li>The header has their picture (<code>avatar</code>, here their initial in a coloured circle), their name in <code>chat-name</code>, and a line under it.</li>
-      <li>Each message is a <code>msg</code> div with the words in the first <code>&lt;p&gt;</code> and the <code>time</code> in the second. <code>in</code> is theirs and <code>out</code> is yours.</li>
-    </ul>
-    <p>For everything else it can do, see the <a href="whatsapp.html">WhatsApp</a> chapter. The CSS it needs, in this order:</p>
-    <ul class="css-needs">
-      <li>Core 1: <a href="css/core.css">core.css</a></li>
-      <li>WhatsApp: <a href="css/whatsapp.css">whatsapp.css</a></li>
-    </ul>
+      </div>
+    </details>
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <div class="sh-body">
+        <ul>
+          <li><code>mob wa</code> is the box, in WhatsApp's green and beige.</li>
+          <li>The header has their picture (<code>avatar</code>, here their initial in a coloured circle), their name in <code>chat-name</code>, and a line under it.</li>
+          <li>Each message is a <code>msg</code> div with the words in the first <code>&lt;p&gt;</code> and the <code>time</code> in the second. <code>in</code> is theirs and <code>out</code> is yours.</li>
+        </ul>
+        <p>For everything else it can do, see the <a href="whatsapp.html">WhatsApp</a> chapter.</p>
+      </div>
+    </details>
   </details>
 
   <details class="sh-app" id="app-gr" data-app="gr">
@@ -212,7 +361,7 @@
       </div>
     </div>
     <div class="sh-try js-only">
-      <p><strong>Try it:</strong> change the words, and the example above and the HTML below change with them.</p>
+      <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
         <label>Their name <input type="text" data-key="them" value="Luca"></label>
         <label>Their message <input type="text" data-key="theirs" value="lol are you watching me right now"></label>
@@ -221,7 +370,11 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
-    <pre class="sh-code"><code>&lt;div class="mob gr"&gt;
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <div class="sh-body">
+        <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
+        <pre class="sh-code"><code>&lt;div class="mob gr"&gt;
   &lt;p class="mob-header"&gt;
     &lt;span class="avatar colour6"&gt;L&lt;/span&gt;
     &lt;span class="chat-name online"&gt;Luca&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
@@ -236,17 +389,19 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-    <p>The parts:</p>
-    <ul>
-      <li><code>mob gr</code> is the box. Grindr is always dark.</li>
-      <li>The header has their picture, their name in <code>chat-name</code> (<code>online</code> adds the green dot), and how far away they are.</li>
-      <li>Each message is a <code>msg</code> div: <code>out</code> is yours, in yellow, and <code>in</code> is theirs.</li>
-    </ul>
-    <p>For everything else it can do, see the <a href="grindr.html">Grindr</a> chapter. The CSS it needs, in this order:</p>
-    <ul class="css-needs">
-      <li>Core 1: <a href="css/core.css">core.css</a></li>
-      <li>Grindr: <a href="css/grindr.css">grindr.css</a></li>
-    </ul>
+      </div>
+    </details>
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <div class="sh-body">
+        <ul>
+          <li><code>mob gr</code> is the box. Grindr is always dark.</li>
+          <li>The header has their picture, their name in <code>chat-name</code> (<code>online</code> adds the green dot), and how far away they are.</li>
+          <li>Each message is a <code>msg</code> div: <code>out</code> is yours, in yellow, and <code>in</code> is theirs.</li>
+        </ul>
+        <p>For everything else it can do, see the <a href="grindr.html">Grindr</a> chapter.</p>
+      </div>
+    </details>
   </details>
 
   <details class="sh-app" id="app-tw" data-app="tw">
@@ -263,7 +418,7 @@
       </div>
     </div>
     <div class="sh-try js-only">
-      <p><strong>Try it:</strong> change the words, and the example above and the HTML below change with them.</p>
+      <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
         <label>Name <input type="text" data-key="them" value="Ilya Rozanov"></label>
         <label>Handle (no @) <input type="text" data-key="handle" value="irozanov"></label>
@@ -271,7 +426,11 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
-    <pre class="sh-code"><code>&lt;div class="mob tw post"&gt;
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <div class="sh-body">
+        <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
+        <pre class="sh-code"><code>&lt;div class="mob tw post"&gt;
   &lt;p class="top"&gt;
     &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="who"&gt;Ilya Rozanov&lt;/span&gt;
@@ -280,23 +439,30 @@
   &lt;/p&gt;
   &lt;p class="text"&gt;I am learning Welsh now. Do not ask why.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
-    <p>The parts:</p>
-    <ul>
-      <li><code>mob tw post</code> is the box for one tweet.</li>
-      <li>The <code>top</code> line has the picture, the name in <code>who</code>, the <code>tw-handle</code> and the <code>time</code>.</li>
-      <li><code>text</code> is the tweet itself.</li>
-    </ul>
-    <p>For everything else it can do, see the <a href="twitter-x.html">Twitter/X</a> chapter. The CSS it needs, in this order:</p>
-    <ul class="css-needs">
-      <li>Core 1: <a href="css/core.css">core.css</a></li>
-      <li>Twitter/X: <a href="css/twitter-x.css">twitter-x.css</a></li>
-    </ul>
-    <p class="sh-classic"><strong>Classic Twitter:</strong> For a tweet from 2012-15 or 2016-19, swap <code>tw</code> for <code>twc12</code> or <code>twc16</code>, and add that look's CSS to your skin. You don't need the Twitter/X CSS for these. See <a href="twitter-classic.html">Classic Twitter</a>. The CSS:</p>
-    <ul class="css-needs">
-      <li>Core 1: <a href="css/core.css">core.css</a></li>
-      <li>Classic Twitter 2012-15: <a href="css/twitter-classic-2012.css">twitter-classic-2012.css</a></li>
-      <li>Classic Twitter 2016-19: <a href="css/twitter-classic-2016.css">twitter-classic-2016.css</a></li>
-    </ul>
+      </div>
+    </details>
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <div class="sh-body">
+        <ul>
+          <li><code>mob tw post</code> is the box for one tweet.</li>
+          <li>The <code>top</code> line has the picture, the name in <code>who</code>, the <code>tw-handle</code> and the <code>time</code>.</li>
+          <li><code>text</code> is the tweet itself.</li>
+        </ul>
+        <p>For everything else it can do, see the <a href="twitter-x.html">Twitter/X</a> chapter.</p>
+      </div>
+    </details>
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Older looks: Classic Twitter</span></summary>
+      <div class="sh-body">
+        <p>For a tweet from 2012-15 or 2016-19, swap <code>tw</code> for <code>twc12</code> or <code>twc16</code>, and add that look's CSS to your skin. You don't need the Twitter/X CSS for these. See the <a href="twitter-classic.html">Classic Twitter</a> chapter. The CSS:</p>
+        <ul class="css-needs">
+          <li>Core 1: <a href="css/core.css">core.css</a></li>
+          <li>Classic Twitter 2012-15: <a href="css/twitter-classic-2012.css">twitter-classic-2012.css</a></li>
+          <li>Classic Twitter 2016-19: <a href="css/twitter-classic-2016.css">twitter-classic-2016.css</a></li>
+        </ul>
+      </div>
+    </details>
   </details>
 
   <details class="sh-app" id="app-ig" data-app="ig">
@@ -312,7 +478,7 @@
       </div>
     </div>
     <div class="sh-try js-only">
-      <p><strong>Try it:</strong> change the words, and the example above and the HTML below change with them.</p>
+      <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
         <label>Account name <input type="text" data-key="handle" value="RoseLandry"></label>
         <label>What's in the photo <input type="text" data-key="photo" value="A photo of a very large lasagne"></label>
@@ -320,7 +486,11 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
-    <pre class="sh-code"><code>&lt;div class="mob ig post"&gt;
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <div class="sh-body">
+        <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
+        <pre class="sh-code"><code>&lt;div class="mob ig post"&gt;
   &lt;p class="top"&gt;
     &lt;span class="avatar colour3"&gt;R&lt;/span&gt;
     &lt;span class="who"&gt;RoseLandry&lt;/span&gt;
@@ -328,26 +498,32 @@
   &lt;p class="photo"&gt;&lt;span class="img-desc"&gt;[A photo of a very large lasagne]&lt;/span&gt;&lt;/p&gt;
   &lt;p class="caption"&gt;&lt;b&gt;RoseLandry&lt;/b&gt; made enough for the whole committee. nobody came.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
-    <p>The parts:</p>
-    <ul>
-      <li><code>mob ig post</code> is the box for one post.</li>
-      <li>The <code>top</code> line has the picture and the account name in <code>who</code>.</li>
-      <li><code>photo</code> holds the picture. Here it's described in words in an <code>img-desc</code> span, so there's nothing to upload. The Instagram chapter shows how to use a real photo.</li>
-      <li><code>caption</code> is the words under the photo, starting with the account name in <code>&lt;b&gt;</code>.</li>
-    </ul>
-    <p>For everything else it can do, see the <a href="instagram.html">Instagram</a> chapter. The CSS it needs, in this order:</p>
-    <ul class="css-needs">
-      <li>Core 1: <a href="css/core.css">core.css</a></li>
-      <li>Core 1.1: Instagram: <a href="css/core-1-1-instagram.css">core-1-1-instagram.css</a></li>
-      <li>Instagram: <a href="css/instagram.css">instagram.css</a></li>
-    </ul>
-    <p class="sh-classic"><strong>Classic Instagram:</strong> For a post from 2012-16 or 2016-20, add <code>igc12</code> or <code>igc16</code> next to <code>ig</code>, and add that look's CSS to your skin. You don't need the Instagram CSS for these. See <a href="instagram-classic.html">Classic Instagram</a>. The CSS:</p>
-    <ul class="css-needs">
-      <li>Core 1: <a href="css/core.css">core.css</a></li>
-      <li>Core 1.1: Instagram: <a href="css/core-1-1-instagram.css">core-1-1-instagram.css</a></li>
-      <li>Classic Instagram 2012-16: <a href="css/instagram-classic-2012.css">instagram-classic-2012.css</a></li>
-      <li>Classic Instagram 2016-20: <a href="css/instagram-classic-2016.css">instagram-classic-2016.css</a></li>
-    </ul>
+      </div>
+    </details>
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <div class="sh-body">
+        <ul>
+          <li><code>mob ig post</code> is the box for one post.</li>
+          <li>The <code>top</code> line has the picture and the account name in <code>who</code>.</li>
+          <li><code>photo</code> holds the picture. Here it's described in words in an <code>img-desc</code> span, so there's nothing to upload. The Instagram chapter shows how to use a real photo.</li>
+          <li><code>caption</code> is the words under the photo, starting with the account name in <code>&lt;b&gt;</code>.</li>
+        </ul>
+        <p>For everything else it can do, see the <a href="instagram.html">Instagram</a> chapter.</p>
+      </div>
+    </details>
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Older looks: Classic Instagram</span></summary>
+      <div class="sh-body">
+        <p>For a post from 2012-16 or 2016-20, add <code>igc12</code> or <code>igc16</code> next to <code>ig</code>, and add that look's CSS to your skin. You don't need the Instagram CSS for these. See the <a href="instagram-classic.html">Classic Instagram</a> chapter. The CSS:</p>
+        <ul class="css-needs">
+          <li>Core 1: <a href="css/core.css">core.css</a></li>
+          <li>Core 1.1: Instagram: <a href="css/core-1-1-instagram.css">core-1-1-instagram.css</a></li>
+          <li>Classic Instagram 2012-16: <a href="css/instagram-classic-2012.css">instagram-classic-2012.css</a></li>
+          <li>Classic Instagram 2016-20: <a href="css/instagram-classic-2016.css">instagram-classic-2016.css</a></li>
+        </ul>
+      </div>
+    </details>
   </details>
 
   <details class="sh-app" id="app-tb" data-app="tb">
@@ -368,7 +544,7 @@
       </div>
     </div>
     <div class="sh-try js-only">
-      <p><strong>Try it:</strong> change the words, and the example above and the HTML below change with them.</p>
+      <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
         <label>Blog name <input type="text" data-key="handle" value="rinkrat"></label>
         <label>The post <input type="text" data-key="words" value="the cat is right and you should all listen to the cat"></label>
@@ -376,7 +552,11 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
-    <pre class="sh-code"><code>&lt;div class="mob tb post"&gt;
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <div class="sh-body">
+        <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
+        <pre class="sh-code"><code>&lt;div class="mob tb post"&gt;
   &lt;p class="top"&gt;
     &lt;span class="avatar colour2"&gt;R&lt;/span&gt;
     &lt;span class="who"&gt;
@@ -389,25 +569,31 @@
   &lt;/div&gt;
   &lt;p class="tb-tags"&gt;#cats&lt;/p&gt;
 &lt;/div&gt;</code></pre>
-    <p>The parts:</p>
-    <ul>
-      <li><code>mob tb post</code> is the box for one post.</li>
-      <li>The <code>top</code> line has the picture, then the blog name in <code>&lt;b&gt;</code> with a small grey <code>detail</code> line under it.</li>
-      <li><code>text</code> holds the post, as ordinary paragraphs.</li>
-      <li><code>tb-tags</code> is the grey row of tags. Type the # yourself.</li>
-    </ul>
-    <p>For everything else it can do, see the <a href="tumblr.html">Tumblr</a> chapter. The CSS it needs, in this order:</p>
-    <ul class="css-needs">
-      <li>Core 1: <a href="css/core.css">core.css</a></li>
-      <li>Core 1.2: Tumblr: <a href="css/core-1-2-tumblr.css">core-1-2-tumblr.css</a></li>
-      <li>Tumblr: <a href="css/tumblr.css">tumblr.css</a></li>
-    </ul>
-    <p class="sh-classic"><strong>Old Style Tumblr Posts:</strong> For a post from before 2018, add <code>old</code> next to <code>tb</code>, and add its CSS to your skin. A single post doesn't need the Tumblr CSS. See <a href="tumblr-old-style.html">Old Style Tumblr Posts</a>. The CSS:</p>
-    <ul class="css-needs">
-      <li>Core 1: <a href="css/core.css">core.css</a></li>
-      <li>Core 1.2: Tumblr: <a href="css/core-1-2-tumblr.css">core-1-2-tumblr.css</a></li>
-      <li>Old Style Tumblr Posts: <a href="css/tumblr-old-style-posts.css">tumblr-old-style-posts.css</a></li>
-    </ul>
+      </div>
+    </details>
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <div class="sh-body">
+        <ul>
+          <li><code>mob tb post</code> is the box for one post.</li>
+          <li>The <code>top</code> line has the picture, then the blog name in <code>&lt;b&gt;</code> with a small grey <code>detail</code> line under it.</li>
+          <li><code>text</code> holds the post, as ordinary paragraphs.</li>
+          <li><code>tb-tags</code> is the grey row of tags. Type the # yourself.</li>
+        </ul>
+        <p>For everything else it can do, see the <a href="tumblr.html">Tumblr</a> chapter.</p>
+      </div>
+    </details>
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Older looks: Old Style Tumblr Posts</span></summary>
+      <div class="sh-body">
+        <p>For a post from before 2018, add <code>old</code> next to <code>tb</code>, and add its CSS to your skin. A single post doesn't need the Tumblr CSS. See the <a href="tumblr-old-style.html">Old Style Tumblr Posts</a> chapter. The CSS:</p>
+        <ul class="css-needs">
+          <li>Core 1: <a href="css/core.css">core.css</a></li>
+          <li>Core 1.2: Tumblr: <a href="css/core-1-2-tumblr.css">core-1-2-tumblr.css</a></li>
+          <li>Old Style Tumblr Posts: <a href="css/tumblr-old-style-posts.css">tumblr-old-style-posts.css</a></li>
+        </ul>
+      </div>
+    </details>
   </details>
 
   <details class="sh-app" id="app-mail" data-app="mail">
@@ -423,7 +609,7 @@
       </div>
     </div>
     <div class="sh-try js-only">
-      <p><strong>Try it:</strong> change the words, and the example above and the HTML below change with them.</p>
+      <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
         <label>Who it's from <input type="text" data-key="them" value="Yuna Hollander"></label>
         <label>Subject <input type="text" data-key="subject" value="Charity gala - forms to sign"></label>
@@ -431,7 +617,11 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
-    <pre class="sh-code"><code>&lt;div class="mob mail"&gt;
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <div class="sh-body">
+        <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
+        <pre class="sh-code"><code>&lt;div class="mob mail"&gt;
   &lt;p class="mail-header"&gt;&lt;span&gt;_ X&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;Charity gala - forms to sign&lt;/p&gt;
   &lt;p class="mail-field"&gt;&lt;b&gt;From:&lt;/b&gt; Yuna Hollander&lt;/p&gt;
   &lt;p class="mail-field"&gt;&lt;b&gt;Subject:&lt;/b&gt; Charity gala - forms to sign&lt;/p&gt;
@@ -439,27 +629,34 @@
     &lt;p&gt;Please sign the forms before Friday.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-    <p>The parts:</p>
-    <ul>
-      <li><code>mob mail</code> is the email window.</li>
-      <li><code>mail-header</code> is the title bar along the top, with the window buttons first.</li>
-      <li>Each <code>mail-field</code> is one line of the header, like From or Subject.</li>
-      <li><code>mail-body</code> holds the email itself, as ordinary paragraphs.</li>
-    </ul>
-    <p>For everything else it can do, see the <a href="email.html">Email</a> chapter. The CSS it needs, in this order:</p>
-    <ul class="css-needs">
-      <li>Core 1: <a href="css/core.css">core.css</a></li>
-      <li>Email window: <a href="css/email.css">email.css</a></li>
-    </ul>
-    <p class="sh-classic"><strong>Gmail, Hotmail, Yahoo Mail and Outlook:</strong> For Gmail, or Hotmail, Yahoo Mail and Outlook through the years, see the Email chapter: Gmail is its own box, <code>mob gm</code>, and needs only Core 1 and its own CSS. Hotmail, Yahoo Mail and Outlook are each a class added next to <code>mail</code>, like <code>hm97</code>, and need the Email window CSS too, before their own:</p>
-    <ul class="css-needs">
-      <li>Core 1: <a href="css/core.css">core.css</a></li>
-      <li>Email window: <a href="css/email.css">email.css</a></li>
-      <li>Gmail: <a href="css/gmail.css">gmail.css</a></li>
-      <li>Hotmail: <a href="css/hotmail.css">hotmail.css</a></li>
-      <li>Yahoo Mail: <a href="css/yahoo-mail.css">yahoo-mail.css</a></li>
-      <li>Outlook: <a href="css/outlook.css">outlook.css</a></li>
-    </ul>
+      </div>
+    </details>
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <div class="sh-body">
+        <ul>
+          <li><code>mob mail</code> is the email window.</li>
+          <li><code>mail-header</code> is the title bar along the top, with the window buttons first.</li>
+          <li>Each <code>mail-field</code> is one line of the header, like From or Subject.</li>
+          <li><code>mail-body</code> holds the email itself, as ordinary paragraphs.</li>
+        </ul>
+        <p>For everything else it can do, see the <a href="email.html">Email</a> chapter.</p>
+      </div>
+    </details>
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Older looks: Gmail, Hotmail, Yahoo Mail and Outlook</span></summary>
+      <div class="sh-body">
+        <p>For Gmail, or Hotmail, Yahoo Mail and Outlook through the years, see the Email chapter: Gmail is its own box, <code>mob gm</code>, and needs only Core 1 and its own CSS. Hotmail, Yahoo Mail and Outlook are each a class added next to <code>mail</code>, like <code>hm97</code>, and need the Email window CSS too, before their own: The CSS:</p>
+        <ul class="css-needs">
+          <li>Core 1: <a href="css/core.css">core.css</a></li>
+          <li>Email window: <a href="css/email.css">email.css</a></li>
+          <li>Gmail: <a href="css/gmail.css">gmail.css</a></li>
+          <li>Hotmail: <a href="css/hotmail.css">hotmail.css</a></li>
+          <li>Yahoo Mail: <a href="css/yahoo-mail.css">yahoo-mail.css</a></li>
+          <li>Outlook: <a href="css/outlook.css">outlook.css</a></li>
+        </ul>
+      </div>
+    </details>
   </details>
 
   <details class="sh-app" id="app-dc" data-app="dc">
@@ -476,14 +673,18 @@
       </div>
     </div>
     <div class="sh-try js-only">
-      <p><strong>Try it:</strong> change the words, and the example above and the HTML below change with them.</p>
+      <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
         <label>Their username <input type="text" data-key="them" value="haydenpike"></label>
         <label>Their message <input type="text" data-key="theirs" value="ok who's driving up to the cottage on saturday"></label>
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
-    <pre class="sh-code"><code>&lt;div class="mob dc"&gt;
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <div class="sh-body">
+        <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
+        <pre class="sh-code"><code>&lt;div class="mob dc"&gt;
   &lt;div class="mob-body"&gt;
     &lt;div class="row"&gt;
       &lt;p class="avatar colour4"&gt;H&lt;/p&gt;
@@ -492,17 +693,19 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-    <p>The parts:</p>
-    <ul>
-      <li><code>mob dc</code> is the box.</li>
-      <li>Each message goes in a <code>row</code>: the picture (<code>avatar</code>), then the name and time in <code>who</code>, then the message in <code>msg in</code>.</li>
-      <li>The <code>colourN</code> classes pick the colour of the picture and the name, from 1 to 10.</li>
-    </ul>
-    <p>For everything else it can do, see the <a href="discord.html">Discord</a> chapter. The CSS it needs, in this order:</p>
-    <ul class="css-needs">
-      <li>Core 1: <a href="css/core.css">core.css</a></li>
-      <li>Discord: <a href="css/discord.css">discord.css</a></li>
-    </ul>
+      </div>
+    </details>
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <div class="sh-body">
+        <ul>
+          <li><code>mob dc</code> is the box.</li>
+          <li>Each message goes in a <code>row</code>: the picture (<code>avatar</code>), then the name and time in <code>who</code>, then the message in <code>msg in</code>.</li>
+          <li>The <code>colourN</code> classes pick the colour of the picture and the name, from 1 to 10.</li>
+        </ul>
+        <p>For everything else it can do, see the <a href="discord.html">Discord</a> chapter.</p>
+      </div>
+    </details>
   </details>
 
   <details class="sh-app" id="app-fb" data-app="fb">
@@ -520,14 +723,18 @@
       </div>
     </div>
     <div class="sh-try js-only">
-      <p><strong>Try it:</strong> change the words, and the example above and the HTML below change with them.</p>
+      <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
         <label>Name <input type="text" data-key="them" value="Rose Landry"></label>
         <label>The post <input type="text" data-key="words" value="Night shoots all week. Someone please send snacks to set"></label>
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
-    <pre class="sh-code"><code>&lt;div class="mob fb post"&gt;
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <div class="sh-body">
+        <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
+        <pre class="sh-code"><code>&lt;div class="mob fb post"&gt;
   &lt;p class="top"&gt;
     &lt;span class="avatar colour3"&gt;RL&lt;/span&gt;
     &lt;span class="who"&gt;Rose Landry&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
@@ -537,24 +744,30 @@
     &lt;p&gt;Night shoots all week. Someone please send snacks to set&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-    <p>The parts:</p>
-    <ul>
-      <li><code>mob fb post</code> is the box for one post.</li>
-      <li>The <code>top</code> line has the picture, the name in <code>who</code>, and a grey <code>detail</code> line with the time and a globe for a public post.</li>
-      <li><code>text</code> holds the post, as ordinary paragraphs.</li>
-    </ul>
-    <p>For everything else it can do, see the <a href="facebook.html">Facebook</a> chapter. The CSS it needs, in this order:</p>
-    <ul class="css-needs">
-      <li>Core 1: <a href="css/core.css">core.css</a></li>
-      <li>Core 1.3: Facebook: <a href="css/core-1-3-facebook.css">core-1-3-facebook.css</a></li>
-      <li>Facebook: <a href="css/facebook.css">facebook.css</a></li>
-    </ul>
-    <p class="sh-classic"><strong>Classic Facebook:</strong> For a post from 2013-16 or 2017-19, add <code>fbc13</code> or <code>fbc17</code> next to <code>fb</code>, and add its CSS to your skin. You don't need the Facebook CSS for these. See <a href="facebook-classic.html">Classic Facebook</a>. The CSS:</p>
-    <ul class="css-needs">
-      <li>Core 1: <a href="css/core.css">core.css</a></li>
-      <li>Core 1.3: Facebook: <a href="css/core-1-3-facebook.css">core-1-3-facebook.css</a></li>
-      <li>Classic Facebook: <a href="css/facebook-classic.css">facebook-classic.css</a></li>
-    </ul>
+      </div>
+    </details>
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <div class="sh-body">
+        <ul>
+          <li><code>mob fb post</code> is the box for one post.</li>
+          <li>The <code>top</code> line has the picture, the name in <code>who</code>, and a grey <code>detail</code> line with the time and a globe for a public post.</li>
+          <li><code>text</code> holds the post, as ordinary paragraphs.</li>
+        </ul>
+        <p>For everything else it can do, see the <a href="facebook.html">Facebook</a> chapter.</p>
+      </div>
+    </details>
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Older looks: Classic Facebook</span></summary>
+      <div class="sh-body">
+        <p>For a post from 2013-16 or 2017-19, add <code>fbc13</code> or <code>fbc17</code> next to <code>fb</code>, and add its CSS to your skin. You don't need the Facebook CSS for these. See the <a href="facebook-classic.html">Classic Facebook</a> chapter. The CSS:</p>
+        <ul class="css-needs">
+          <li>Core 1: <a href="css/core.css">core.css</a></li>
+          <li>Core 1.3: Facebook: <a href="css/core-1-3-facebook.css">core-1-3-facebook.css</a></li>
+          <li>Classic Facebook: <a href="css/facebook-classic.css">facebook-classic.css</a></li>
+        </ul>
+      </div>
+    </details>
   </details>
 
   <details class="sh-app" id="app-rd" data-app="rd">
@@ -574,7 +787,7 @@
       </div>
     </div>
     <div class="sh-try js-only">
-      <p><strong>Try it:</strong> change the words, and the example above and the HTML below change with them.</p>
+      <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
         <label>Subreddit (no r/) <input type="text" data-key="sub" value="hockey"></label>
         <label>Username (no u/) <input type="text" data-key="handle" value="habs_til_i_die"></label>
@@ -583,7 +796,11 @@
       </div>
     </div>
     <p class="sh-copyrow js-only"><button type="button" class="sh-copy">Copy the HTML</button> <span class="sh-copied"></span></p>
-    <pre class="sh-code"><code>&lt;div class="mob rd post"&gt;
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">The HTML</span></summary>
+      <div class="sh-body">
+        <p>This is what the Copy button copies. You can also select it and copy it by hand.</p>
+        <pre class="sh-code"><code>&lt;div class="mob rd post"&gt;
   &lt;div class="post"&gt;
     &lt;p class="top"&gt;
       &lt;span class="avatar colour4"&gt;H&lt;/span&gt;
@@ -595,40 +812,93 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-    <p>The parts:</p>
-    <ul>
-      <li><code>mob rd post</code> is the box, with the post in a <code>post</code> div inside it.</li>
-      <li>The <code>top</code> line has the subreddit's picture, its name in <code>&lt;b&gt;</code>, and a <code>detail</code> line with who posted it and when.</li>
-      <li><code>rd-title</code> is the big title, and <code>text</code> holds the post.</li>
-    </ul>
-    <p>For everything else it can do, see the <a href="reddit.html">Reddit</a> chapter. The CSS it needs, in this order:</p>
-    <ul class="css-needs">
-      <li>Core 1: <a href="css/core.css">core.css</a></li>
-      <li>Reddit: <a href="css/reddit.css">reddit.css</a></li>
-    </ul>
+      </div>
+    </details>
+    <details class="sh-callout info">
+      <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What each part does</span></summary>
+      <div class="sh-body">
+        <ul>
+          <li><code>mob rd post</code> is the box, with the post in a <code>post</code> div inside it.</li>
+          <li>The <code>top</code> line has the subreddit's picture, its name in <code>&lt;b&gt;</code>, and a <code>detail</code> line with who posted it and when.</li>
+          <li><code>rd-title</code> is the big title, and <code>text</code> holds the post.</li>
+        </ul>
+        <p>For everything else it can do, see the <a href="reddit.html">Reddit</a> chapter.</p>
+      </div>
+    </details>
   </details>
   </div>
+  <details class="sh-callout warning">
+    <summary><span class="sh-ico" aria-hidden="true">&#9888;&#65038;</span><span class="sh-label">Warning</span> <span class="sh-title">Copy the whole thing</span></summary>
+    <div class="sh-body">
+      <p>Copy the HTML from the very first line to the very last <code>&lt;/div&gt;</code>. If a closing tag gets left behind, everything after the chat in your fic can look odd.</p>
+    </div>
+  </details>
+  <details class="sh-callout tip">
+    <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Build it with buttons</span></summary>
+    <div class="sh-body">
+      <div class="sh-tool" data-tool="fic"></div>
+      <p class="sh-tool-fallback">The <a href="fic-builder.html">Fic Builder</a> writes the HTML for you: fill in a box for each message or post, and copy what it makes. It's only a shortcut. The HTML is the same as writing it by hand.</p>
+    </div>
+  </details>
+  <details class="sh-callout tip">
+    <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">The same people in every chat</span></summary>
+    <div class="sh-body">
+      <p>Someone who only turns up once needs nothing extra: type their name straight into the chat, like the example above. For a character who shows up a lot, a profile saves typing. Their picture, name and handle are set once in your skin, and every chat uses them.</p>
+      <div class="sh-tool" data-tool="profile"></div>
+      <p class="sh-tool-fallback">The <a href="profile-maker.html">Profile Maker</a> writes a profile for you. It's only a shortcut.</p>
+      <p>By hand, a profile is a few lines of CSS. Here's Stan's. Copy it to the end of your skin, change <code>stan</code> to your character's name everywhere, and swap in their details:</p>
+      <pre><code>/* PROFILE: Stan */
+#workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/12/05/stanpfp.png); }
+#workskin .wa .who.pfp-stan, #workskin .wa .quote:has(.pfp-stan) b, #workskin .dc .who.pfp-stan, #workskin .dc .chat-name.pfp-stan { color: #d2782a; }
+#workskin .wa .quote:has(.pfp-stan) { border-left-color: #d2782a; }
+#workskin .name.pfp-stan::before { content: "Stan"; }
+#workskin .handle.pfp-stan::after { content: "PuckStan"; }
+#workskin .email.pfp-stan::after { content: "Puckstan@gmail.com"; }</code></pre>
+      <p>Then add <code>pfp-stan</code> wherever his picture or name goes in a chat. <a href="core.html#character-profiles">Character Profiles</a>, in the Core chapter, shows where.</p>
+    </div>
+  </details>
 
-  <h3>4. Put It in Your Fic</h3>
-  <p>Open your chapter, switch to the <em>HTML</em> tab, and paste the HTML where you want it in the story. Then, on the same page, pick your new skin under <em>Select Work Skin</em>, and press <em>Preview</em>.</p>
+  <h3>5. Put It in Your Fic</h3>
+  <p>Open your chapter on AO3, switch to the <em>HTML</em> tab, and paste the HTML where you want it in the story. Then, on the same page, pick your new skin under <em>Select Work Skin</em>, and press <em>Preview</em>.</p>
+  <details class="sh-callout warning">
+    <summary><span class="sh-ico" aria-hidden="true">&#9888;&#65038;</span><span class="sh-label">Warning</span> <span class="sh-title">Use the HTML tab, not Rich Text</span></summary>
+    <div class="sh-body">
+      <p>Rich Text can strip out the classes that make the chat look like an app. Always paste, and edit, in the <em>HTML</em> tab.</p>
+    </div>
+  </details>
 
-  <h3>5. Check It</h3>
-  <p>Look at the preview on your phone as well as a computer. Then try it with <em>Hide Creator's Style</em> on, at the top of the work: that's what readers who turn the skin off see, and it should still read clearly as plain text, with everyone's names.</p>
+  <h3>6. Check It</h3>
+  <p>Look at the preview on your phone as well as a computer. Then turn on <em>Hide Creator's Style</em>, at the top of the work.</p>
+  <details class="sh-callout info">
+    <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">What readers with the skin off see</span></summary>
+    <div class="sh-body">
+      <p>With <em>Hide Creator's Style</em> on, AO3 shows your fic without the skin. The chat should still read clearly as plain text, with everyone's names, thanks to the <code>hide</code> parts in the HTML.</p>
+    </div>
+  </details>
 
-  <h3>6. If It Looks Wrong</h3>
-  <ul>
-    <li><strong>It's plain text with no bubbles:</strong> the skin isn't picked under <em>Select Work Skin</em>, or that app's module isn't in your skin.</li>
-    <li><strong>Some of it looks broken or jumbled:</strong> it was pasted or edited in <em>Rich Text</em>, which can strip the classes. Paste it again in the <em>HTML</em> tab.</li>
-    <li><strong>Everything after it looks odd:</strong> a closing <code>&lt;/div&gt;</code> went missing in the copy. Copy the whole example again.</li>
-  </ul>
-
-  <h3>7. Where Next</h3>
-  <ul>
-    <li><strong>A group chat, dark mode or a wider chat:</strong> the app's own chapter, and <a href="core.html">The Core, Themes, and Extras</a>.</li>
-    <li><strong>The same characters in every chat:</strong> the <a href="profile-maker.html">Profile Maker</a>.</li>
-    <li><strong>Building chats without writing the HTML:</strong> the <a href="fic-builder.html">Fic Builder</a>.</li>
-    <li><strong>The whole tutorial:</strong> <a href="getting-started.html">Getting Started</a>, and the <a href="index.html">chapter list</a>.</li>
-  </ul>
+  <h3>7. Post It</h3>
+  <p>When it looks right, post your chapter, or save it as a draft. That's your first chat on AO3.</p>
+  <details class="sh-callout warning">
+    <summary><span class="sh-ico" aria-hidden="true">&#9888;&#65038;</span><span class="sh-label">Warning</span> <span class="sh-title">If it looks wrong</span></summary>
+    <div class="sh-body">
+      <ul>
+        <li><strong>It's plain text with no bubbles:</strong> the skin isn't picked under <em>Select Work Skin</em>, or that app's CSS isn't in your skin.</li>
+        <li><strong>Some of it looks broken or jumbled:</strong> it was pasted or edited in <em>Rich Text</em>, which can strip the classes. Paste it again in the <em>HTML</em> tab.</li>
+        <li><strong>Everything after it looks odd:</strong> a closing <code>&lt;/div&gt;</code> went missing in the copy. Copy the whole example again.</li>
+      </ul>
+    </div>
+  </details>
+  <details class="sh-callout tip">
+    <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Where next</span></summary>
+    <div class="sh-body">
+      <ul>
+        <li><strong>A group chat, dark mode or a wider chat:</strong> the app's own chapter, and <a href="core.html">The Core, Themes, and Extras</a>.</li>
+        <li><strong>The same characters in every chat:</strong> <a href="core.html#character-profiles">Character Profiles</a>, and the <a href="profile-maker.html">Profile Maker</a>.</li>
+        <li><strong>Building chats without writing the HTML:</strong> the <a href="fic-builder.html">Fic Builder</a>.</li>
+        <li><strong>The whole tutorial:</strong> <a href="getting-started.html">Getting Started</a>, and the <a href="index.html">chapter list</a>.</li>
+      </ul>
+    </div>
+  </details>
 </main>
 <footer>
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
@@ -665,13 +935,14 @@
       else { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
     };
   });
-  // the app picker shows one app at a time
+  // the app picker shows one app at a time, in step 3 and step 4
   var buttons = document.querySelectorAll("[data-pick]");
+  var parts = document.querySelectorAll(".sh-app, .sh-for");
   function pick(key) {
-    apps.forEach(function (app) {
-      var on = app.getAttribute("data-app") === key;
-      app.classList.toggle("sh-hidden", !on);
-      if (on) app.open = true;
+    parts.forEach(function (el) {
+      var on = el.getAttribute("data-app") === key;
+      el.classList.toggle("sh-hidden", !on);
+      if (on && el.tagName === "DETAILS") el.open = true;
     });
     buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-pick") === key ? "true" : "false"); });
     try { localStorage.setItem("sh-app", key); } catch (e) {}
@@ -680,6 +951,14 @@
   var start = "imsg";
   try { var saved = localStorage.getItem("sh-app"); if (saved && TPL[saved]) start = saved; } catch (e) {}
   pick(start);
+  // open or close every tip, info and warning box
+  var all = document.querySelector("[data-openall]");
+  all.onclick = function (e) {
+    e.preventDefault();
+    var opening = all.textContent.indexOf("Open") === 0;
+    document.querySelectorAll(".sh-callout").forEach(function (d) { d.open = opening; });
+    all.textContent = opening ? "Close all the tips" : "Open all the tips";
+  };
 })();
 </script>
 </body>
