@@ -2,8 +2,8 @@
 // Shared by the Profile Maker and the Fic Builder, so both always write the same CSS.
 //
 // MegaskinProfile.css(p) takes:
-//   name, slug, pic, piccol, namecol, handle, email,
-//   apps: { tw: {pic, name, handle}, ig: {...}, tb: {...}, gm: {pic, name}, dc: {...} },
+//   name, slug, pic, piccol, initials (letters in their circle), namecol, handle, email,
+//   apps: { tw: {pic, col, name, handle}, ig: {...}, tb: {...}, gm: {pic, col, name}, dc: {...} } (col: a different circle colour),
 //   dccol (a colour, or empty for none), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
 //   saved: [{owner, as, pic}] (what they're saved as, and an optional picture, on someone's phone), accounts: [{acc, app, pic, name, handle, sq}],
 //   wallcol (a colour, or empty for none), wallpic,
@@ -60,6 +60,9 @@
     // initials on it in black or white, whichever is easier to read on that colour
     var circle = (d.piccol ? " background-color: " + d.piccol + "; color: " + ink(d.piccol) + ";" : "") + (pic ? " background-image: " + pic + ";" : "");
     if (circle) L.push("#workskin .pfp." + p + " {" + circle + " }");
+    // initials in the circle, for when there's no picture
+    var ini = t(d.initials);
+    if (ini) L.push("#workskin .pfp." + p + "::before { content: " + str(ini) + "; }");
     // apps with the same picture, name or handle share one rule, with one app per line
     function same(get, names, tail, body) {
       var done = [];
@@ -73,6 +76,14 @@
       });
     }
     same(function (a) { return url((apps[a.key] || {}).pic); }, false, ".pfp." + p, function (u) { return "background-image: " + u + ";"; });
+    // a different circle colour on an app, with its initials in black or white to match
+    same(function (a) { var c = t((apps[a.key] || {}).col); return /^#[0-9a-f]{6}$/i.test(c) ? c : ""; }, false, ".pfp." + p, function (c) { return "background-color: " + c + "; color: " + ink(c) + ";"; });
+    // the initials don't show over a picture on an app
+    if (ini) {
+      var hide = [];
+      APPS.forEach(function (a) { if (url((apps[a.key] || {}).pic)) hide = hide.concat(sel(a)); });
+      if (hide.length) L.push(list(hide, ".pfp." + p + "::before") + " { display: none; }");
+    }
     if (use("wa") || use("dc")) L.push("#workskin .wa .who." + p + ", #workskin .wa .quote:has(." + p + ") b, #workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.namecol + "; }");
     // a WhatsApp reply quoting them: the line down its side in their colour too
     if (use("wa")) L.push("#workskin .wa .quote:has(." + p + ") { border-left-color: " + d.namecol + "; }");
@@ -117,7 +128,7 @@
   // The other way round: read one profile back out of some CSS (the skin, or pasted profiles),
   // so it can be edited. Anything it doesn't recognise is left out.
   function parse(text, slug) {
-    var d = { name: "", slug: slug, pic: "", piccol: "#888888", namecol: "#666666", handle: "", email: "",
+    var d = { name: "", slug: slug, pic: "", piccol: "#888888", initials: "", namecol: "#666666", handle: "", email: "",
       apps: {}, dccol: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, saved: [], accounts: [], wallcol: "", wallpic: "" };
     var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
     var wall = new RegExp("\\.mob\\.wa\\.pov-" + slug + "(?![a-z0-9-])");
@@ -157,6 +168,11 @@
         if (pov[2] === "name") sv.as = content(body); else sv.pic = link(body);
         return;
       }
+      // the initials, or a line that hides them on an app with a picture (that's written again for you)
+      if (/\.pfp\.pfp-[a-z0-9-]+::before/.test(first)) {
+        if (!apps.length && !acc && content(body)) d.initials = content(body);
+        return;
+      }
       if (/\.dc-tag\./.test(first)) {
         if (/::before/.test(first)) {
           var tm = content(body).match(/^(\S+) (.+)$/);
@@ -186,7 +202,10 @@
       apps.forEach(function (k) {
         if (kind === "pfp") {
           if (k === "tb" && prop(body, "border-radius") === "15%") d.tbsq = true;
-          else if (link(body)) d.apps[k].pic = link(body);
+          else {
+            if (link(body)) d.apps[k].pic = link(body);
+            if (prop(body, "background-color")) d.apps[k].col = prop(body, "background-color");
+          }
         } else if (kind !== "email" && content(body)) d.apps[k][kind] = content(body);
       });
     });
