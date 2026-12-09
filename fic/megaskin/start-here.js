@@ -124,6 +124,8 @@
   // what each app makes: a chat (up to four messages), one post, or an email
   var FIC = { imsg: ["imsg", "chat"], wa: ["wa", "chat"], gr: ["gr", "chat"], tw: ["twone", "post"], ig: ["igone", "post"], tb: ["tbone", "post"],
     mail: ["mail", "mail"], dc: ["dc", "chat"], fb: ["fbone", "post"], rd: ["rdone", "post"] };
+  // whose picture or circle shows in each app's preview: 0 is Person 1 (or the poster), 1 is Person 2
+  var LOOK = { imsg: [], wa: [], gr: [1], tw: [0], ig: [0], tb: [0], mail: [], dc: [0, 1], fb: [0], rd: [] };
   var SCOTT = "https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png";
   lazy("sh-tool-fic", function (box, fail) {
     need(FILES.profile, function () { return !!window.MegaskinProfile; }, function (err) {
@@ -139,8 +141,8 @@
         var person = function (i, name, pic, col, ini) {
           return '<div class="sh-tool-p' + i + '"><div class="sh-tool-row"><label><span class="sh-tool-who">Person ' + (i + 1) + '</span> <input type="text" data-f="name' + i + '" value="' + esc(name) + '"></label>' +
             (i ? "" : '<label class="sh-tool-handle">Handle <input type="text" data-f="handle0" value="kipgrady"></label>') +
-            '<label class="sh-tool-look">Their picture link (optional) <input type="text" data-f="pic' + i + '" placeholder="https://..." value="' + esc(pic) + '"></label></div>' +
-            '<div class="sh-tool-row"><label>No picture? Circle colour ' + colours("col" + i, col) + '</label><label>Initials <input type="text" data-f="ini' + i + '" value="' + esc(ini) + '"></label></div></div>';
+            '<label class="sh-tool-pic' + i + '">Their picture link (optional) <input type="text" data-f="pic' + i + '" placeholder="https://..." value="' + esc(pic) + '"></label></div>' +
+            '<div class="sh-tool-row sh-tool-circle' + i + '"><label><span class="sh-tool-nopic">No picture? </span>Circle colour ' + colours("col" + i, col) + '</label><label>Initials <input type="text" data-f="ini' + i + '" value="' + esc(ini) + '"></label></div></div>';
         };
         var row = function (k, who, text) {
           return '<div class="sh-tool-row"><select data-f="who' + k + '" aria-label="Who sends message ' + (k + 1) + '"><option value="0"' + (who === 0 ? " selected" : "") + '>Person 1</option><option value="1"' + (who === 1 ? " selected" : "") + ">Person 2</option></select>" +
@@ -163,7 +165,7 @@
           '<div data-for="post">' +
           '<div class="sh-tool-row"><label>The post <input type="text" data-f="post" value="First post with the Megaskin!"></label></div>' +
           '<div class="sh-tool-row"><label>A picture link (optional) <input type="text" data-f="photo" placeholder="https://..."></label><label>Describe the picture <input type="text" data-f="photoAlt" placeholder="What it shows"></label></div></div>' +
-          '<div data-for="mail"><p>Person 1 sends it to Person 2.</p><div class="sh-tool-row"><label>Subject <input type="text" data-f="subject" value="Hello"></label></div>' +
+          '<div data-for="mail"><div class="sh-tool-row"><label>Subject <input type="text" data-f="subject" value="Hello"></label></div>' +
           '<div class="sh-tool-row"><label>The email <textarea data-f="body" rows="4">Just testing the Megaskin.\n\nKip</textarea></label></div></div>' +
           '<div class="sh-tool-preview"></div>' +
           '<p><button type="button" class="sh-tool-copy">Copy the HTML</button> <span class="sh-tool-note" role="status"></span></p>' +
@@ -183,8 +185,18 @@
           // a post has just the poster, with their handle
           box.querySelector(".sh-tool-p1").hidden = what[1] === "post";
           box.querySelector(".sh-tool-handle").hidden = !/^(tw|ig|tb)$/.test(app); // Facebook and Reddit show just the name
-          box.querySelector(".sh-tool-who").textContent = what[1] === "post" ? "Poster" : "Person 1";
-          Array.prototype.forEach.call(box.querySelectorAll(".sh-tool-look"), function (d) { d.hidden = app === "gr"; });
+          var whoLabels = box.querySelectorAll(".sh-tool-who");
+          whoLabels[0].textContent = what[1] === "post" ? "Poster" : app === "mail" ? "From" : "Person 1";
+          whoLabels[1].textContent = app === "mail" ? "To" : "Person 2";
+          // only what shows in that app: some don't show pictures at all (Email, or the phone owner in Grindr),
+          // Grindr keeps to circles as its pictures are so small, and Instagram and Tumblr show the handle, not the name
+          var look = LOOK[app];
+          [0, 1].forEach(function (i) {
+            box.querySelector(".sh-tool-pic" + i).hidden = look.indexOf(i) < 0 || app === "gr";
+            box.querySelector(".sh-tool-circle" + i).hidden = look.indexOf(i) < 0;
+          });
+          Array.prototype.forEach.call(box.querySelectorAll(".sh-tool-nopic"), function (d) { d.hidden = app === "gr"; });
+          box.querySelector('[data-f="name0"]').parentNode.hidden = app === "ig" || app === "tb";
           var people = [0, 1].map(function (i) {
             var c = F.char(get("name" + i).value.trim() || "Person " + (i + 1)), pic = get("pic" + i).value.trim();
             c.colour = get("col" + i).value; c.initials = get("ini" + i).value.trim();
