@@ -6,6 +6,7 @@
 //   apps: { tw: {pic, col, name, handle}, ig: {...}, tb: {...}, gm: {pic, col, name}, dc: {...} } (col: a different circle colour),
 //   dccol (a colour, or empty for none), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
 //   saved: [{owner, as, pic}] (what they're saved as, and an optional picture, on someone's phone), accounts: [{acc, app, pic, name, handle, sq}],
+//   tbchecks ("", "2", "4" or "6" Tumblr checkmarks; an extra Tumblr's checks is "" for the same, "0" for none, or a number),
 //   ticks: {tw, twc, ig} (blue ticks on Twitter/X, Classic Twitter and Instagram; an extra account's tick is "yes", "no" or "" for the same as the main one),
 //   wallcol (a colour, or empty for none), wallpic (a picture or a gradient),
 //   (every picture can be a link or a gradient, like linear-gradient(135deg, #f6b26b, #e06666)),
@@ -35,6 +36,10 @@
   var TICK_OFF = "background-image: none; padding-right: 0;";
   // the ticks an extra account on an app can have
   var TICK_APPS = { tw: ["tw", "twc"], ig: ["ig"] };
+
+  // Tumblr checkmarks after the blog's name: how many, the picture with that many, and the room it needs
+  var CHECKS = { "2": "2.15em", "4": "3.95em", "6": "5.75em" };
+  function checks(n) { return CHECKS[n] ? "background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-" + n + ".png); padding-right: " + CHECKS[n] + ";" : "background-image: none; padding-right: 0;"; }
 
   // keep values safe inside CSS
   function str(v) { return '"' + v.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[\r\n]+/g, " ") + '"'; }
@@ -135,6 +140,7 @@
     var on = [];
     ["tw", "twc", "ig"].forEach(function (g) { if (ticks[g]) on = on.concat(tickSel(g, "." + p)); });
     if (on.length) L.push(on.join(", ") + " { " + TICK_ON + " }");
+    if (CHECKS[d.tbchecks] && use("tb")) L.push("#workskin .tb .handle." + p + "::after { " + checks(d.tbchecks) + " }");
     var e = t(d.email);
     if (e) L.push("#workskin .email." + p + "::after { content: " + str(e) + "; }");
     (d.accounts || []).forEach(function (x) {
@@ -144,7 +150,8 @@
       var k = "." + p + "." + acc, all = sel(a, true), u = picture(x.pic), xn = t(x.name), xh = h(x.handle);
       var shape = a.key !== "tb" || !use("tb") ? "" : x.sq ? "15%" : d.tbsq ? "50%" : "";
       var tk = (TICK_APPS[a.key] || []).some(function (g) { return (x.tick === "yes" || x.tick === "no") && (x.tick === "yes") !== !!ticks[g]; });
-      if (u || xn || xh || shape || tk) L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s extra " + (a.key === "gm" ? "email address" : a.label + " account") + ": " + acc + " */");
+      var ckd = a.key === "tb" && x.checks && (CHECKS[x.checks] || x.checks === "0") && x.checks !== (CHECKS[d.tbchecks] ? d.tbchecks : "0");
+      if (u || xn || xh || shape || tk || ckd) L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s extra " + (a.key === "gm" ? "email address" : a.label + " account") + ": " + acc + " */");
       if (u) L.push(list(all, ".pfp" + k) + " { background-image: " + u + "; }");
       if (shape) L.push("#workskin .tb .pfp" + k + " { border-radius: " + shape + "; }");
       if (xn) L.push(list(all, ".name" + k + "::before") + " { content: " + str(xn) + "; }");
@@ -154,6 +161,9 @@
         var ts = tickSel(g, k);
         if (want !== !!ticks[g] && ts.length) L.push(ts.join(", ") + " { " + (want ? TICK_ON : TICK_OFF) + " }");
       });
+      // Tumblr checkmarks on this blog, when it's different from the main one
+      var ck = a.key === "tb" && use("tb") && x.checks && (CHECKS[x.checks] || x.checks === "0") && x.checks !== (CHECKS[d.tbchecks] ? d.tbchecks : "0");
+      if (ck) L.push("#workskin .tb .handle" + k + "::after { " + checks(x.checks) + " }");
       if (xh) L.push(a.key === "gm" ? "#workskin .email" + k + "::after { content: " + str(xh) + "; }" : list(all, ".handle" + k + "::after") + " { content: " + str(xh) + "; }");
     });
     var wp = url(d.wallpic), wg = grad(d.wallpic);
@@ -168,7 +178,7 @@
   // so it can be edited. Anything it doesn't recognise is left out.
   function parse(text, slug) {
     var d = { name: "", slug: slug, pic: "", piccol: "#888888", initials: "", namecol: "#666666", handle: "", email: "",
-      apps: {}, dccol: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, ticks: {}, saved: [], accounts: [], wallcol: "", wallpic: "" };
+      apps: {}, dccol: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, saved: [], accounts: [], wallcol: "", wallpic: "" };
     var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
     var wall = new RegExp("\\.mob\\.wa\\.pov-" + slug + "(?![a-z0-9-])");
     var appOf = {};
@@ -236,6 +246,13 @@
           x0.tick = has ? "yes" : "no";
         } else gs.forEach(function (g) { d.ticks[g] = has; });
         return;
+      }
+      // Tumblr checkmarks, or none on an extra blog
+      if (/^#workskin \.tb \.handle\.pfp-[a-z0-9.-]*::after/.test(first) && /background-image/.test(body)) {
+        var cm = body.match(/tb-checks-(\d+)\.png/), n = cm ? cm[1] : "0";
+        if (acc) (d.accounts.filter(function (a) { return a.acc === acc; })[0] || account(acc, "tb")).checks = n;
+        else d.tbchecks = n === "0" ? "" : n;
+        if (!content(body)) return;
       }
       if (/\.who\.|\.dc-name\./.test(first) && prop(body, "color")) {
         if (/\.wa \.who\./.test(first)) d.namecol = prop(body, "color"); else d.dccol = prop(body, "color");
