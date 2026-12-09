@@ -1723,6 +1723,7 @@
 
   // a thread (one post and its comments), a subreddit's page (its posts), or posts on their own
   function isRd(b) { return b.type === "rdthread" || b.type === "rdfeed" || b.type === "rdone"; }
+  var RD_DASH = '<span class="hide"> - </span>';
   var RD_UP = '<span class="ic ic-rd-up">&#8679;</span>', RD_DOWN = '<span class="ic ic-rd-down">&#8681;</span>', RD_MENU = '<span class="menu">&#8942;</span>';
   // every letter outside plain ASCII as a number, like the chapter writes it (café is caf&#233;)
   function allEnt(s) { return s.replace(/[^\x00-\x7f]/gu, function (c) { return "&#" + c.codePointAt(0) + ";"; }); }
@@ -1804,7 +1805,8 @@
         '<span class="who"><b>r/' + esc(sub) + "</b>" + (m.rdSpace ? " " : "") + '<span class="detail">' + [esc(t(m.time)), t(m.views) ? esc(t(m.views)) + " views" : ""].filter(Boolean).join(" &#183; ") + "</span></span>"]
         .concat(m.rdJoinBtn ? ['<span class="rd-btn">Join</span>'] : [], [RD_MENU]);
     } else if (where === "feed") top = ['<span class="who"><span class="detail">' + when + "</span></span>", RD_MENU];
-    else if (!m.rdNoTop) top = [rdSubAv(b.rdSubCol, b.rdSubIni, b.rdSub), '<span class="who"><b>r/' + esc(t(b.rdSub)) + '</b><span class="detail">' + when + "</span></span>", RD_MENU];
+    // a hidden dash keeps "r/hockey" and "u/..." apart with the style off (older HTML without it is kept as it was)
+    else if (!m.rdNoTop) top = [rdSubAv(b.rdSubCol, b.rdSubIni, b.rdSub), '<span class="who"><b>r/' + esc(t(b.rdSub)) + "</b>" + (m.rdNoDash ? "" : RD_DASH) + '<span class="detail">' + when + "</span></span>", RD_MENU];
     if (top.length) L = L.concat(['  <p class="top">'], ind(top, 2), ["  </p>"]);
     if (t(m.rdTitle)) L.push('  <p class="rd-title">' + esc(t(m.rdTitle)) + "</p>");
     if (t(m.rdFlair)) L.push('  <p class="rd-flair">' + esc(t(m.rdFlair)) + "</p>");
@@ -1864,7 +1866,7 @@
     if (b.rdAbout !== false) {
       var det = [t(b.rdMembers) ? esc(t(b.rdMembers)) + " members" : "", t(b.rdOnline) ? '<span class="rd-online">' + esc(t(b.rdOnline)) + " online</span>" : ""].filter(Boolean).join(" &#183; ");
       L.push('    <div class="rd-about">', '      <p class="top">', "        " + rdSubAv(b.rdSubCol, b.rdSubIni, b.rdSub),
-        '        <span class="who"><b>r/' + esc(t(b.rdSub)) + "</b>" + (det ? '<span class="detail">' + det + "</span>" : "") + "</span>");
+        '        <span class="who"><b>r/' + esc(t(b.rdSub)) + "</b>" + (det ? (b.rdNoDash ? "" : RD_DASH) + '<span class="detail">' + det + "</span>" : "") + "</span>");
       if (b.rdBtn) L.push('        <span class="rd-btn' + (b.rdBtn === "joined" ? ' joined">Joined' : '">Join') + "</span>");
       L.push("      </p>");
       if (t(b.rdDesc)) L.push('      <p class="rd-desc">' + esc(t(b.rdDesc)) + "</p>");
@@ -5224,6 +5226,8 @@
     }
   }
   // who posted: "u/name · 4h", with a profile's handle span or a typed name
+  // is the hidden dash there after the bold subreddit name?
+  function rdDashed(bold) { var n = bold.nextElementSibling; return !!n && n.matches("span.hide") && n.textContent === " - "; }
   function rdWhenBack(det, m) {
     var sl = slugIn(det), parts = det.textContent.split(" · ");
     if (/^u\//.test(parts[0])) {
@@ -5256,6 +5260,7 @@
         } else {
           if (b.rdSub === undefined || b.rdSub === "") { b.rdSub = sub; b.rdSubCol = col; b.rdSubIni = ini === sub.charAt(0).toUpperCase() ? "" : ini; }
           rdWhenBack(det, m);
+          m.rdNoDash = !rdDashed(wb);
         }
       } else { var w2 = tk.shift(), d2 = w2 && w2.querySelector(":scope > span.detail"); if (!d2) no(); rdWhenBack(d2, m); }
     }
@@ -5330,6 +5335,7 @@
         var at = kids(kids(ab)[0]), aw = at[1], ad = aw.querySelector(".detail");
         b.rdSub = aw.querySelector("b").textContent.replace(/^r\//, ""); b.rdSubCol = (at[0].className.match(/colour(\d+)/) || [])[1] || "";
         b.rdSubIni = at[0].textContent === b.rdSub.charAt(0).toUpperCase() ? "" : at[0].textContent;
+        b.rdNoDash = !!ad && !rdDashed(aw.querySelector("b"));
         if (ad) { var mt = ad.cloneNode(true), on = mt.querySelector(".rd-online"); if (on) { b.rdOnline = on.textContent.replace(/ online$/, ""); on.remove(); } b.rdMembers = mt.textContent.replace(/ members( · )?$/, "").replace(/ · $/, ""); }
         b.rdBtn = at[2] ? (at[2].classList.contains("joined") ? "joined" : "join") : "";
         var ds = ab.querySelector(".rd-desc"); b.rdDesc = ds ? ds.textContent : "";
