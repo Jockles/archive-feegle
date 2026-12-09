@@ -19,6 +19,9 @@
   var KEY = "megaskin-fic-builder";
   var MP = window.MegaskinProfile;
   var MS = window.MegaskinSkin;
+  // false on other pages (like Start Here), which only use the HTML-making part through window.MegaskinFB
+  var PAGE = !!$("fb-blocks");
+  function on(type, f, o) { if (PAGE) document.addEventListener(type, f, o); }
 
   var EXAMPLES = [
     ["shane", "Shane"], ["ilya", "Ilya"], ["luca", "Luca"], ["rose", "Rose"],
@@ -4637,7 +4640,7 @@
     return true;
   }
   // clicking a picture in the box changes it (or takes it off)
-  document.addEventListener("click", function (e) {
+  on("click", function (e) {
     var box = e.target.closest && e.target.closest("[data-rte]");
     if (!box || e.target.tagName !== "IMG") return;
     e.preventDefault();
@@ -4651,16 +4654,16 @@
     a.remove();
   }
   // the box saves as you type; the buttons work on the selected words
-  document.addEventListener("input", function (e) {
+  on("input", function (e) {
     var el = e.target.closest && e.target.closest("[data-rte]");
     if (!el) return;
     S.blocks[+el.getAttribute("data-rte")].html = el.innerHTML;
     refresh();
   });
-  document.addEventListener("mousedown", function (e) { if (e.target.closest && e.target.closest("[data-rte-cmd]")) e.preventDefault(); });
+  on("mousedown", function (e) { if (e.target.closest && e.target.closest("[data-rte-cmd]")) e.preventDefault(); });
   // new lines in the box start new paragraphs, like AO3's
-  document.addEventListener("focusin", function (e) { if (e.target.closest && e.target.closest("[data-rte]")) document.execCommand("defaultParagraphSeparator", false, "p"); });
-  document.addEventListener("click", function (e) {
+  on("focusin", function (e) { if (e.target.closest && e.target.closest("[data-rte]")) document.execCommand("defaultParagraphSeparator", false, "p"); });
+  on("click", function (e) {
     var bt = e.target.closest && e.target.closest("[data-rte-cmd]");
     if (!bt) return;
     var box = bt.closest(".fb-block").querySelector("[data-rte]"), cmd = bt.getAttribute("data-rte-cmd");
@@ -4682,7 +4685,7 @@
     box.dispatchEvent(new Event("input", { bubbles: true }));
   });
   // pasted writing is tidied first, so only AO3's formatting goes in
-  document.addEventListener("paste", function (e) {
+  on("paste", function (e) {
     var el = e.target.closest && e.target.closest("[data-rte]");
     if (!el) return;
     e.preventDefault();
@@ -4829,12 +4832,12 @@
     rerender();
     $("fb-css-status").textContent = "Added to the cast: " + found.map(function (p) { return p[1]; }).join(", ") + ".";
   }
-  $("fb-css").addEventListener("paste", function (e) {
+  if (PAGE) $("fb-css").addEventListener("paste", function (e) {
     if (this.readOnly) return;
     e.preventDefault();
     pasteProfiles((e.clipboardData || window.clipboardData).getData("text"));
   });
-  $("fb-css").addEventListener("change", function () {
+  if (PAGE) $("fb-css").addEventListener("change", function () {
     if (!this.readOnly && this.value.trim() !== allProfilesCSS().trim()) pasteProfiles(this.value);
   });
   // redraw the boxes on the left too (after adding, removing or moving something)
@@ -8386,15 +8389,15 @@
     if (el.hasAttribute("data-re") && e.type === "change") rerender();
     else refresh();
   }
-  document.addEventListener("input", onInput);
-  document.addEventListener("change", function (e) { if (e.target.getAttribute("data-bind")) onInput(e); });
-  document.addEventListener("toggle", function (e) {
+  on("input", onInput);
+  on("change", function (e) { if (e.target.getAttribute("data-bind")) onInput(e); });
+  on("toggle", function (e) {
     var p = e.target.getAttribute && e.target.getAttribute("data-open");
     if (p) { set(p, e.target.open); save(); }
   }, true);
 
   function move(arr, i, d) { var j = i + d; if (j < 0 || j >= arr.length) return; var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
-  document.addEventListener("click", function (e) {
+  on("click", function (e) {
     var t = e.target.closest ? e.target.closest("[data-act]") : null;
     if (!t) return;
     var a = t.getAttribute("data-act").split(":"), act = a[0], n = a.slice(1).map(Number);
@@ -8589,8 +8592,8 @@
   // inline extras: wrap the selected words in the last text box used
   var lastText = null;
   // how many translations the work has before this set
-  document.addEventListener("input", function (e) { if (e.target.id === "fb-tl-start") { S.tlStart = String(Math.max(0, parseInt(e.target.value, 10) || 0)); save(); refresh(); } });
-  document.addEventListener("focusin", function (e) {
+  on("input", function (e) { if (e.target.id === "fb-tl-start") { S.tlStart = String(Math.max(0, parseInt(e.target.value, 10) || 0)); save(); refresh(); } });
+  on("focusin", function (e) {
     var el = e.target;
     if (el.getAttribute && el.getAttribute("data-bind") && (el.tagName === "TEXTAREA" || el.type === "text")) {
       lastText = el;
@@ -8781,6 +8784,17 @@
     r.readAsText(f);
     input.value = "";
   }
+  // a small read-only way in, for the mini Fic Builder on Start Here. It makes the HTML the same way as here, but never saves anything.
+  //   var st = MegaskinFB.start(), a = MegaskinFB.char("Shane"), b = MegaskinFB.block("imsg");
+  //   st.cast.push(a); st.blocks.push(b); b.msgs.push(MegaskinFB.msg(a.id, "hi")); MegaskinFB.html(st);
+  window.MegaskinFB = {
+    start: function () { S = { v: 1, pasted: "", cast: [], blocks: [] }; return S; },
+    char: function (name) { return newChar(name); },
+    block: function (type) { return newBlock(type); },
+    msg: function (from, text, time) { return newMsg(from, text, time); },
+    html: function (st) { var keep = S; S = st; try { return allHTML(); } finally { S = keep; } }
+  };
+  if (!PAGE) return;
   $("fb-open-html").addEventListener("change", function () { openFile(this, function (text) { readHTML(text, false); }); });
   // the HTML box takes typing and pasting too: it's read again a moment after the last change
   var htmlWait = 0;
