@@ -2433,7 +2433,22 @@
 #workskin .tb.theme-dark .tb-ask::after { border-left-color: #272727; }
 
 /* a heading in a post: <h2>A heading</h2>. Set in full here, so it looks the same on AO3 as on the site */
-#workskin .tb .text h2 { margin: 0.83em 0; padding: 0 0 4px 0; border: 0; border-bottom: 1px solid #e0d6cc; background: none; color: inherit; font-family: Georgia, "Times New Roman", serif; font-size: 2em; font-style: normal; font-weight: normal; line-height: 1.5; letter-spacing: normal; text-align: left; text-transform: none; }
+#workskin .tb .text h2 {
+  margin: 0.83em 0;
+  padding: 0 0 4px 0;
+  border: 0;
+  border-bottom: 1px solid #e0d6cc;
+  background: none;
+  color: inherit;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2em;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+}
 #workskin .tb.theme-dark .text h2 { border-bottom-color: #352c27; }
 
 /* <<<<<<<<<< CORE 1.2: Tumblr (end) <<<<<<<<<< */
