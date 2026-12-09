@@ -59,6 +59,7 @@
   var style = document.createElement("style");
   style.textContent = [
     ".sh-tool { margin: 10px 0 12px; max-width: 42rem; min-width: 0; }",
+    ".sh-tool [hidden] { display: none !important; }",
     ".sh-panel { min-width: 0; }",
     ".sh-tool-group { border: 1px solid rgba(127, 127, 127, 0.45); border-radius: 6px; padding: 6px 12px 4px; margin: 0 0 12px; min-width: 0; }",
     ".sh-tool-group > legend { font-weight: bold; padding: 0 4px; }",
@@ -66,7 +67,7 @@
     ".sh-tool-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 4px 12px; margin: 0 0 10px; }",
     ".sh-tool-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-end; margin: 0 0 8px; }",
     ".sh-tool-row > label { flex: 1 1 150px; min-width: 0; }",
-    ".sh-tool-row > label.sh-tool-ck { flex: 0 0 auto; }",
+    ".sh-tool-row > label.sh-tool-ck { flex: 0 1 auto; }",
     ".sh-tool input[type=text], .sh-tool select, .sh-tool textarea { font: inherit; width: 100%; max-width: 100%; box-sizing: border-box; padding: 4px 6px; }",
     ".sh-tool input[type=color] { display: block; width: 5em; height: 2em; box-sizing: border-box; }",
     ".sh-tool textarea.sh-tool-out { min-height: 9em; font-family: monospace; font-size: 0.85em; }",
@@ -130,14 +131,30 @@
       need(FILES.fic, function () { return !!window.MegaskinFB; }, function (err2) {
         if (err2 || !window.MegaskinFB) return fail();
         var F = window.MegaskinFB;
+        var COLOUR_WORDS = ["orange", "grey", "pink", "teal", "blue", "purple", "red", "green", "mustard", "sea blue"];
+        var colours = function (f, on) { return '<select data-f="' + f + '">' + COLOUR_WORDS.map(function (w, i) { return '<option value="' + (i + 1) + '"' + (String(i + 1) === on ? " selected" : "") + ">" + w.charAt(0).toUpperCase() + w.slice(1) + "</option>"; }).join("") + "</select>"; };
+        // a person: their name, and a picture link, or a circle colour with initials
+        var person = function (i, name, pic, col, ini) {
+          return '<div class="sh-tool-row"><label>Person ' + (i + 1) + ' <input type="text" data-f="name' + i + '" value="' + esc(name) + '"></label><label>Their picture link (optional) <input type="text" data-f="pic' + i + '" placeholder="https://..." value="' + esc(pic) + '"></label></div>' +
+            '<div class="sh-tool-row"><label>No picture? Circle colour ' + colours("col" + i, col) + '</label><label>Initials <input type="text" data-f="ini' + i + '" value="' + esc(ini) + '"></label></div>';
+        };
         var row = function (k, who, text) {
           return '<div class="sh-tool-row"><select data-f="who' + k + '" aria-label="Who sends message ' + (k + 1) + '"><option value="0"' + (who === 0 ? " selected" : "") + '>Person 1</option><option value="1"' + (who === 1 ? " selected" : "") + ">Person 2</option></select>" +
             '<input type="text" data-f="text' + k + '" value="' + esc(text) + '" aria-label="Message ' + (k + 1) + '" placeholder="Message ' + (k + 1) + ' (leave empty to skip)"></div>';
         };
         box.innerHTML = '<div class="sh-tool-row"><label>App <select data-f="app">' + APPS.map(function (a) { return '<option value="' + a[0] + '">' + esc(a[1]) + "</option>"; }).join("") + "</select></label>" +
           '<label class="sh-tool-ck sh-tool-dark"><input type="checkbox" data-f="dark" checked> Dark mode</label></div>' +
-          '<div class="sh-tool-row"><label>Person 1 <input type="text" data-f="name0" value="Kip"></label><label>Their picture link (optional) <input type="text" data-f="pic0" placeholder="https://..."></label></div>' +
-          '<div class="sh-tool-row"><label>Person 2 <input type="text" data-f="name1" value="Scott"></label><label>Their picture link (optional) <input type="text" data-f="pic1" value="' + SCOTT + '"></label></div>' +
+          person(0, "Kip", "", "7", "KG") + person(1, "Scott", SCOTT, "5", "SH") +
+          '<div class="sh-tool-row" data-extra="imsg"><label class="sh-tool-ck"><input type="checkbox" data-f="sms"> Green bubbles for Person 1 (a text, not an iMessage)</label></div>' +
+          '<div class="sh-tool-row" data-extra="wa"><label>Wallpaper <select data-f="bg">' + [["", "Default"], ["lilac", "Lilac"], ["night", "Night"], ["sage", "Sage"], ["sunset", "Sunset"], ["ocean", "Ocean"]].map(function (x) { return '<option value="' + x[0] + '">' + x[1] + "</option>"; }).join("") + "</select></label></div>" +
+          '<div class="sh-tool-row" data-extra="gr"><label class="sh-tool-ck"><input type="checkbox" data-f="online" checked> Green online dot</label></div>' +
+          '<div class="sh-tool-row" data-extra="tw"><label class="sh-tool-ck"><input type="checkbox" data-f="verified" checked> Verified tick</label></div>' +
+          '<div class="sh-tool-row" data-extra="ig"><label class="sh-tool-ck"><input type="checkbox" data-f="story" checked> Story ring round their picture</label></div>' +
+          '<div class="sh-tool-row" data-extra="tb"><label>Notes <input type="text" data-f="notes" value="4,812"></label></div>' +
+          '<div class="sh-tool-row" data-extra="mail"><label>Signature <input type="text" data-f="sig" value="Sent from my phone"></label></div>' +
+          '<div class="sh-tool-row" data-extra="dc"><label>Channel name <input type="text" data-f="chan" value="general"></label></div>' +
+          '<div class="sh-tool-row" data-extra="fb"><label>Reaction emoji <input type="text" data-f="reacts" value="👍❤️😆"></label><label>How many <input type="text" data-f="reactN" value="214"></label></div>' +
+          '<div class="sh-tool-row" data-extra="rd"><label>Subreddit (no r/) <input type="text" data-f="sub" value="hockey"></label><label>Its colour ' + colours("subcol", "4") + "</label></div>" +
           '<div class="sh-tool-msgs" data-for="chat"><p>The messages (it&rsquo;s Person 1&rsquo;s phone):</p>' + row(0, 0, "Are you up?") + row(1, 1, "I am now.") + row(2, 0, "Good. Look outside.") + row(3, 1, "") + "</div>" +
           '<div data-for="post"><div class="sh-tool-row"><label>Who posts it <select data-f="poster"><option value="0">Person 1</option><option value="1">Person 2</option></select></label></div>' +
           '<div class="sh-tool-row"><label>The post <input type="text" data-f="post" value="First post with the Megaskin!"></label></div>' +
@@ -156,9 +173,11 @@
           Array.prototype.forEach.call(box.querySelectorAll("[data-for]"), function (d) { d.hidden = d.getAttribute("data-for") !== what[1]; });
           // Grindr and the plain email window only come in one look
           box.querySelector(".sh-tool-dark").hidden = app === "gr" || app === "mail";
+          // one or two extras for each app, to show there's more to change
+          Array.prototype.forEach.call(box.querySelectorAll("[data-extra]"), function (d) { d.hidden = d.getAttribute("data-extra") !== app; });
           var people = [0, 1].map(function (i) {
             var c = F.char(get("name" + i).value.trim() || "Person " + (i + 1)), pic = get("pic" + i).value.trim();
-            if (c.name === "Kip") { c.colour = "7"; c.initials = "KG"; }
+            c.colour = get("col" + i).value; c.initials = get("ini" + i).value.trim();
             if (pic) { c.pic = pic; c.alt = "Profile picture of " + c.name; }
             st.cast.push(c);
             return c;
@@ -169,17 +188,28 @@
           b.theme = get("dark").checked && app !== "gr" && app !== "mail" ? "theme-dark" : "";
           if (what[1] === "chat") {
             if (app === "imsg" || app === "wa" || app === "gr") b.title = people[1].name;
-            if (app === "dc") b.title = "general";
+            if (app === "dc") b.title = get("chan").value.trim() || "general";
+            if (app === "wa") b.bg = get("bg").value;
+            if (app === "gr") b.online = get("online").checked;
             for (var k = 0; k < 4; k++) {
               var tx = get("text" + k).value.trim();
-              if (tx) b.msgs.push(F.msg(people[+get("who" + k).value].id, tx, ""));
+              if (!tx) continue;
+              var cm = F.msg(people[+get("who" + k).value].id, tx, "");
+              if (app === "imsg" && cm.from === people[0].id) cm.sms = get("sms").checked;
+              b.msgs.push(cm);
             }
           } else if (what[1] === "post") {
             var m = F.msg(people[+get("poster").value].id, get("post").value.trim(), "");
             var ph = get("photo").value.trim();
             if (ph) { m.photos = [{ url: ph, alt: get("photoAlt").value.trim() }]; m.hasPics = true; }
+            if (app === "tw") m.verified = get("verified").checked;
+            if (app === "ig") m.story = get("story").checked;
+            if (app === "tb") m.notes = get("notes").value.trim();
+            if (app === "fb") { m.fbReacts = get("reacts").value.trim(); m.fbN = get("reactN").value.trim(); }
+            if (app === "rd") { b.rdSub = get("sub").value.trim() || "hockey"; b.rdSubCol = get("subcol").value; }
             b.msgs.push(m);
           } else {
+            b.sig = get("sig").value.trim();
             b.mails[0].from = people[0].id;
             b.mails[0].to = people[1].name;
             b.subject = get("subject").value.trim();
