@@ -76,7 +76,7 @@
   function appsBlank() { var o = {}; MP.APPS.forEach(function (a) { o[a.key] = {}; }); return o; }
   function newProfile(name) {
     return { slug: "", slugTouched: false, pic: "", piccol: "#c06a1f", initials: "", namecol: "#d2782a", handle: "", email: "",
-      apps: appsBlank(), dccolon: false, dccol: "#e8734a", dctag: "", dctagemoji: "❤️", dctagpic: "", tbsq: false, tbchecks: "", ticks: {},
+      apps: appsBlank(), dccolon: false, dccol: "#e8734a", dctag: "", dctagemoji: "❤️", dctagpic: "", tbsq: false, tbchecks: "", ticks: {}, alts: [],
       saved: [], accounts: [], wallcolon: false, wallcol: "#dfeaf6", wallpic: "" };
   }
   function newChar(name, kind) {
@@ -263,7 +263,7 @@
     // a different circle colour on an app is ticked on, with its colour
     Object.keys(d.apps).forEach(function (k) { var x = d.apps[k]; x.colon = hex.test(x.col || ""); if (!x.colon) x.col = "#888888"; });
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", nopiccol: !d.piccolSet, initials: d.initials || "", namecol: hex.test(d.namecol) ? d.namecol : "#666666",
-      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {},
+      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, alts: d.alts || [],
       saved: d.saved, accounts: d.accounts, wallcolon: !!d.wallcol, wallcol: d.wallcol || "#dfeaf6", wallpic: d.wallpic };
     (c.addAcc || []).forEach(function (x) { if (!accOf(c, x.acc, x.app)) c.prof.accounts.push({ acc: x.acc, app: x.app, pic: x.pic || "", name: x.name || "", handle: x.handle || "", sq: !!x.sq }); });
     c.loadedFrom = c.example;
@@ -2675,7 +2675,7 @@
     var apps = {};
     Object.keys(p.apps || {}).forEach(function (k) { var x = p.apps[k] || {}; apps[k] = { pic: x.pic, name: x.name, handle: x.handle, col: x.colon ? x.col : "" }; });
     return { name: c.name, slug: p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, handle: p.handle,
-      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, saved: p.saved, accounts: p.accounts,
+      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, alts: p.alts || [], saved: p.saved, accounts: p.accounts,
       wallcol: p.wallcolon ? p.wallcol : "", wallcolDefault: p.wallcol, wallpic: p.wallpic };
   }
   // an existing profile is only copied out if it's been changed
@@ -2811,6 +2811,7 @@
     "cast.N.prof.accounts.N.tick": "Whether this account has the blue tick. 'Same as their main account' follows the ticks above.",
     "cast.N.prof.tbchecks": "The little coloured checkmarks after their blog's name, like the ones bought from Tumblr's shop. Pick how many. They show on every post, so you don't need to add them on each one. An extra Tumblr can have a different number, or none.",
     "cast.N.prof.accounts.N.checks": "Tumblr checkmarks on this blog. 'Same as their main blog' follows the number above.",
+    "cast.N.prof.alts.N.pic": "Another picture for them, for when they change it partway through the fic. To use it, open a chat's 'More' and put their name and this number in 'Changed profile pictures', like 'Luca: 1'.",
     "cast.N.prof.initials": "A few letters in their circle, like HP, for when they don't have a picture. They're black or white, whichever is easier to read on the circle colour. Leave it empty for a plain circle. On an app where they have a different picture, the initials are hidden for you.",
     "cast.N.prof.apps.N.colon": "Tick it for a different circle colour on this app, then pick the colour. Their initials go black or white to match.",
     "cast.N.prof.dctag": "The little badge after their name on Discord: an emoji, then 3 or 4 letters, like ❤️ PUCK. Discord only lets you pick from a small set of pictures, but here it's just an emoji or picture, so use anything you like. A picture link goes in place of the emoji. Leave the letters empty for no tag. A Discord chat can leave the tags off in its settings.",
@@ -3471,6 +3472,11 @@
       h.push('<p class="hint">WhatsApp wallpaper on their phone:</p>');
       h.push('<div class="fb-row">' + field(Q + ".wallcolon", "Colour", { type: "check" }) + field(Q + ".wallcol", "", { type: "color" }) + "</div>");
       h.push(field(Q + ".wallpic", "", { type: "url", ph: "Or a picture link", wrap: true }));
+      h.push('<h4 class="fb-h">Pictures that change</h4><p class="hint">Their other pictures, numbered. Pick one in a chat\'s \'More\', under \'Changed profile pictures\'.</p>');
+      (c.prof.alts || []).forEach(function (x, k) {
+        h.push('<div class="fb-row"><span>alt-pfp' + esc(x.n) + "</span>" + field(Q + ".alts." + k + ".pic", "", { type: "url", ph: "Picture link", aria: "Picture link for alt-pfp" + x.n }) + btn("alt-del:" + i + ":" + k, "&times;", "Remove") + "</div>");
+      });
+      h.push(btn("alt-add:" + i, "+ Picture"));
       h.push('<h4 class="fb-h">Appearance on other phones</h4>');
       c.prof.saved.forEach(function (s, k) {
         var S2 = Q + ".saved." + k;
@@ -8359,6 +8365,13 @@
         break;
       }
       case "saved-del": S.cast[n[0]].prof.saved.splice(n[1], 1); break;
+      case "alt-add": {
+        // the next number up
+        var al = S.cast[n[0]].prof.alts = S.cast[n[0]].prof.alts || [], nx = 1;
+        al.forEach(function (x) { var q = parseInt(x.n, 10); if (q >= nx) nx = q + 1; });
+        al.push({ n: String(nx), pic: "" }); break;
+      }
+      case "alt-del": S.cast[n[0]].prof.alts.splice(n[1], 1); break;
       case "acct-add": S.cast[n[0]].prof.accounts.push({ acc: "", app: "ig", pic: "", name: "", handle: "", sq: false }); break;
       case "acct-del": S.cast[n[0]].prof.accounts.splice(n[1], 1); break;
       case "add-pick": S.blocks.push(addPicked()); break;

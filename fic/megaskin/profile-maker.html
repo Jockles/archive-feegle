@@ -133,6 +133,15 @@
       </fieldset>
 
       <fieldset>
+        <legend>Pictures that change <span class="tut-help" tabindex="0"><span>Optional. For a character who changes their picture partway through the fic. Press 'Add a picture' and paste its link. Each one gets a number. In your HTML, add alt-pfp and the number next to the profile from the point it changes, like <code>pfp-stan alt-pfp1</code>. In the Fic Builder, it's 'Changed profile pictures' in a chat's 'More'.</span></span></legend>
+        <p class="hint">Their other pictures, numbered. Add <code>alt-pfp1</code> (or 2, 3...) next to <code>pfp-<span class="slugtxt">stan</span></code> in your HTML from where it changes.</p>
+        <table>
+          <tbody id="alts"></tbody>
+        </table>
+        <button type="button" id="addalt">+ Add a picture</button>
+      </fieldset>
+
+      <fieldset>
         <legend>Extra accounts <span class="tut-help" tabindex="0"><span>Optional. Press 'Add an account', give it a short name like 'burner' (small letters, no spaces), pick the app, then fill in only what's different.</span></span></legend>
         <p class="hint">A second account on one app - a private Instagram, a burner, a fan account. Give each one a name, then fill in only what's different from their main account. In your HTML, add the acc- name next to the profile, like <code>pfp-<span class="slugtxt">stan</span> acc-burner</code>.</p>
         <div id="accts"></div>
@@ -171,7 +180,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=17"></script>
+<script src="profile-css.js?v=18"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -222,6 +231,19 @@ Tutorial([
     $("saved").appendChild(tr);
   }
   $("addsaved").onclick = function () { addSaved(); update(); };
+
+  // pictures that change partway: each row keeps its number, and a new one takes the next
+  function addAlt(n, pic) {
+    if (!n) { n = 1; Array.prototype.forEach.call($("alts").children, function (tr) { var k = parseInt(tr.dataset.n, 10); if (k >= n) n = k + 1; }); }
+    var tr = document.createElement("tr");
+    tr.dataset.n = n;
+    tr.innerHTML = '<td class="pm-nowrap">alt-pfp' + n + '</td><td><input type="url" class="alt-pic" placeholder="https://..." aria-label="Picture link for alt-pfp' + n + '"></td>' +
+      '<td><button type="button" title="Remove">&times;</button></td>';
+    tr.querySelector(".alt-pic").value = pic || "";
+    tr.querySelector("button").onclick = function () { tr.remove(); update(); };
+    $("alts").appendChild(tr);
+  }
+  $("addalt").onclick = function () { addAlt(); update(); };
 
   function addAcct(acc, app) {
     var d = document.createElement("div");
@@ -279,6 +301,7 @@ Tutorial([
           pic: d.querySelector(".ac-pic").value, name: d.querySelector(".ac-dname").value,
           handle: d.querySelector(".ac-handle").value, sq: d.querySelector(".ac-sq").checked, tick: d.querySelector(".ac-tick").value, checks: d.querySelector(".ac-checks").value };
       }),
+      alts: Array.prototype.map.call($("alts").children, function (tr) { return { n: tr.dataset.n, pic: tr.querySelector(".alt-pic").value }; }),
       wallcol: $("wallcolon").checked ? $("wallcol").value : "", wallcolDefault: $("wallcol").value,
       wallpic: $("wallpic").value,
       without: $("classic").checked ? null : ["twc12", "twc16"]
@@ -377,6 +400,9 @@ Tutorial([
       accounts().map(function (x) {
         return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + sentence(blocks(p + " " + x.acc)[x.app.key]);
       }).join("") +
+      Array.prototype.map.call($("alts").children, function (tr) {
+        return MegaskinProfile.pic(tr.querySelector(".alt-pic").value) ? '<p><em>With alt-pfp' + esc(tr.dataset.n) + ':</em></p>' + sentence(blocks(p + " alt-pfp" + tr.dataset.n).wa.replace("in a WhatsApp group", "with my new picture")) : "";
+      }).join("") +
       (owner ? '<p><em>On ' + whose(owner.charAt(0).toUpperCase() + owner.slice(1)) + " phone (pov-" + esc(owner) + '):</em></p>' +
         '<div class="mob wa ' + t + ' pov-' + owner + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' +
           '<span class="avatar"><span class="pfp ' + p + '"></span></span><span class="chat-name"><span class="name ' + p + '"></span></span><span class="hide"> - </span><span>online</span>' +
@@ -464,6 +490,8 @@ Tutorial([
     if (d.ticks.twc) $("classic").checked = true;
     $("saved").innerHTML = "";
     d.saved.forEach(function (x) { addSaved(x.owner, x.as); $("saved").lastChild.querySelector(".sv-pic").value = x.pic || ""; });
+    $("alts").innerHTML = "";
+    d.alts.forEach(function (x) { addAlt(x.n, x.pic); });
     $("accts").innerHTML = "";
     d.accounts.forEach(function (x) {
       addAcct(x.acc, x.app);

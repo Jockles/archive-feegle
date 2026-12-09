@@ -7,6 +7,7 @@
 //   dccol (a colour, or empty for none), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
 //   saved: [{owner, as, pic}] (what they're saved as, and an optional picture, on someone's phone), accounts: [{acc, app, pic, name, handle, sq}],
 //   tbchecks ("", "2", "4" or "6" Tumblr checkmarks; an extra Tumblr's checks is "" for the same, "0" for none, or a number),
+//   alts: [{n, pic}] (pictures that change partway: alt-pfp1 and on),
 //   ticks: {tw, twc, ig} (blue ticks on Twitter/X, Classic Twitter and Instagram; an extra account's tick is "yes", "no" or "" for the same as the main one),
 //   wallcol (a colour, or empty for none), wallpic (a picture or a gradient),
 //   (every picture can be a link or a gradient, like linear-gradient(135deg, #f6b26b, #e06666)),
@@ -141,6 +142,13 @@
     ["tw", "twc", "ig"].forEach(function (g) { if (ticks[g]) on = on.concat(tickSel(g, "." + p)); });
     if (on.length) L.push(on.join(", ") + " { " + TICK_ON + " }");
     if (CHECKS[d.tbchecks] && use("tb")) L.push("#workskin .tb .handle." + p + "::after { " + checks(d.tbchecks) + " }");
+    // pictures that change partway through: alt-pfp1, alt-pfp2 and on, added in the HTML from where it changes
+    (d.alts || []).forEach(function (x) {
+      var n = String(x.n || "").replace(/[^a-z0-9-]/gi, ""), u = picture(x.pic);
+      if (!n || !u) return;
+      L.push("#workskin .pfp." + p + ".alt-pfp" + n + " { background-image: " + u + "; }");
+      if (ini) L.push("#workskin .pfp." + p + ".alt-pfp" + n + "::before { display: none; }");
+    });
     var e = t(d.email);
     if (e) L.push("#workskin .email." + p + "::after { content: " + str(e) + "; }");
     (d.accounts || []).forEach(function (x) {
@@ -178,7 +186,7 @@
   // so it can be edited. Anything it doesn't recognise is left out.
   function parse(text, slug) {
     var d = { name: "", slug: slug, pic: "", piccol: "#888888", initials: "", namecol: "#666666", handle: "", email: "",
-      apps: {}, dccol: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, saved: [], accounts: [], wallcol: "", wallpic: "" };
+      apps: {}, dccol: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, alts: [], saved: [], accounts: [], wallcol: "", wallpic: "" };
     var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
     var wall = new RegExp("\\.mob\\.wa\\.pov-" + slug + "(?![a-z0-9-])");
     var appOf = {};
@@ -224,6 +232,12 @@
       // the initials, or a line that hides them on an app with a picture (that's written again for you)
       if (/\.pfp\.pfp-[a-z0-9-]+::before/.test(first)) {
         if (!apps.length && !acc && content(body)) d.initials = content(body);
+        return;
+      }
+      // a picture that changes partway (its line hiding the initials is written again for you)
+      var alt = (first.match(/\.alt-pfp([a-z0-9-]+)/) || [])[1];
+      if (alt) {
+        if (!/::before/.test(first) && link(body)) d.alts.push({ n: alt, pic: link(body) });
         return;
       }
       if (/\.dc-tag\./.test(first)) {
