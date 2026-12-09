@@ -299,14 +299,8 @@
 #workskin a.tl.egg:active {
   border-bottom: 0;
   outline: 0;
+  cursor: text;
 }
-
-#workskin a.tl.egg,
-#workskin a.tl.egg:link,
-#workskin a.tl.egg:visited,
-#workskin a.tl.egg:hover,
-#workskin a.tl.egg:focus,
-#workskin a.tl.egg:active { cursor: text; }
 
 /* ---- pictures: <a class="tl pic" href="#t7">, a still that turns into a GIF ---- */
 #workskin a.tl.pic,
