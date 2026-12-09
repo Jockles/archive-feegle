@@ -453,7 +453,7 @@
 
 /* PROFILE: Yuna - with a second email address for work, acc-work. Add the acc- name:
    <span class="email pfp-yuna acc-work"> */
-#workskin .pfp.pfp-yuna { background-color: #7d4fb0; }
+#workskin .pfp.pfp-yuna { background-color: #7d4fb0; color: #ffffff; }
 #workskin .wa .who.pfp-yuna, #workskin .wa .quote:has(.pfp-yuna) b, #workskin .dc .who.pfp-yuna, #workskin .dc .chat-name.pfp-yuna { color: #9a62d0; }
 #workskin .wa .quote:has(.pfp-yuna) { border-left-color: #9a62d0; }
 #workskin .name.pfp-yuna::before { content: "Yuna"; }
@@ -465,7 +465,7 @@
 #workskin .email.pfp-yuna.acc-work::after { content: "Yuna@HollanderHockey.com"; }
 
 /* PROFILE: Zim */
-#workskin .pfp.pfp-zim { background-color: #4a6a8f; }
+#workskin .pfp.pfp-zim { background-color: #4a6a8f; color: #ffffff; }
 #workskin .wa .who.pfp-zim, #workskin .wa .quote:has(.pfp-zim) b, #workskin .dc .who.pfp-zim, #workskin .dc .chat-name.pfp-zim { color: #5d84b3; }
 #workskin .wa .quote:has(.pfp-zim) { border-left-color: #5d84b3; }
 #workskin .name.pfp-zim::before { content: "Jack Zimmerman"; }
@@ -480,7 +480,7 @@
    (picture from the Check Please! Wiki: https://omgcheckplease.fandom.com/wiki/Adam_Birkholtz) */
 #workskin .pfp.pfp-holster { background-color: #138a72; color: #000000; }
 #workskin .pfp.pfp-holster::before { content: "AB"; }
-#workskin .tw .pfp.pfp-holster::before, #workskin .tw-reply .pfp.pfp-holster::before, #workskin .twdm .pfp.pfp-holster::before, #workskin .ig .pfp.pfp-holster::before, #workskin .twc12 .pfp.pfp-holster::before, #workskin .twc16 .pfp.pfp-holster::before { display: none; }
+#workskin .tw .pfp.pfp-holster::before, #workskin .tw-reply .pfp.pfp-holster::before, #workskin .twdm .pfp.pfp-holster::before, #workskin .twc12 .pfp.pfp-holster::before, #workskin .twc16 .pfp.pfp-holster::before { display: none; }
 #workskin .tw .pfp.pfp-holster, #workskin .tw-reply .pfp.pfp-holster, #workskin .twdm .pfp.pfp-holster, #workskin .twc12 .pfp.pfp-holster, #workskin .twc16 .pfp.pfp-holster { background-image: url(https://images.squidge.org/images/2026/12/05/Holster.png); }
 #workskin .ig .pfp.pfp-holster, #workskin .igdm .pfp.pfp-holster { background-color: #c13584; color: #ffffff; }
 #workskin .tb .pfp.pfp-holster { background-color: #35465c; color: #ffffff; }
@@ -505,7 +505,7 @@
 #workskin .dc .dc-tag.pfp-hayden::before { content: "❤️ PUCK"; }
 
 /* PROFILE: Rose - her public accounts (Twitter/X and Instagram) use her full name, and she has a private second account on Instagram, acc-private. */
-#workskin .pfp.pfp-rose { background-color: #c2416b; background-image: url(https://images.squidge.org/images/2026/12/05/RoseHeadshot.jpg); }
+#workskin .pfp.pfp-rose { background-color: #c2416b; color: #ffffff; background-image: url(https://images.squidge.org/images/2026/12/05/RoseHeadshot.jpg); }
 #workskin .wa .who.pfp-rose, #workskin .wa .quote:has(.pfp-rose) b, #workskin .dc .who.pfp-rose, #workskin .dc .chat-name.pfp-rose { color: #d6336c; }
 #workskin .wa .quote:has(.pfp-rose) { border-left-color: #d6336c; }
 #workskin .name.pfp-rose::before { content: "Rose"; }
@@ -517,7 +517,7 @@
 #workskin .ig .name.pfp-rose.acc-private::before, #workskin .igdm .name.pfp-rose.acc-private::before { content: "Rose"; }
 #workskin .ig .handle.pfp-rose.acc-private::after, #workskin .igdm .handle.pfp-rose.acc-private::after { content: "rosie.after.dark"; }
 /* blue ticks on her public Twitter/X and Instagram, but not on her private Instagram */
-#workskin .post .who .name.pfp-rose::after, #workskin .twdm .chat-name .name.pfp-rose::after, #workskin .ig .who .handle.pfp-rose::after, #workskin .igdm .chat-name .handle.pfp-rose::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
+#workskin .tw .who .name.pfp-rose::after, #workskin .tw-reply .who .name.pfp-rose::after, #workskin .twdm .chat-name .name.pfp-rose::after, #workskin .twc12 .who .name.pfp-rose::after, #workskin .twc16 .who .name.pfp-rose::after, #workskin .ig .who .handle.pfp-rose::after, #workskin .igdm .chat-name .handle.pfp-rose::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
 #workskin .ig .who .handle.pfp-rose.acc-private::after, #workskin .igdm .chat-name .handle.pfp-rose.acc-private::after { background-image: none; padding-right: 0; }
 /* her Tumblr uses her private picture too */
 #workskin .tb .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg); }
@@ -544,7 +544,7 @@
 
 /* PROFILE: Ilya - with two extra accounts, acc-burner (Twitter/X) and acc-shanewife (Twitter/X and Instagram). Add the
    acc- name: <span class="handle pfp-ilya acc-burner"> */
-#workskin .pfp.pfp-ilya { background-color: #b5433a; background-image: url(https://images.squidge.org/images/2026/12/05/IlyaHelmet.png); }
+#workskin .pfp.pfp-ilya { background-color: #b5433a; color: #ffffff; background-image: url(https://images.squidge.org/images/2026/12/05/IlyaHelmet.png); }
 #workskin .tw .pfp.pfp-ilya, #workskin .tw-reply .pfp.pfp-ilya, #workskin .twdm .pfp.pfp-ilya, #workskin .twc12 .pfp.pfp-ilya, #workskin .twc16 .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/Ilyapfp4.png); }
 #workskin .ig .pfp.pfp-ilya, #workskin .igdm .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/Ilyapfp2.jpg); }
 #workskin .tb .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/ilyapfp5.png); }
