@@ -1,0 +1,114 @@
+// The mini tools on Start Here: a small Skin Builder, Fic Builder and Profile Maker.
+// Each one sits in its own tip box and only loads when that box is first opened.
+// They use the same files as the full tools, so they make the same CSS and HTML.
+// Nothing typed here is saved or sent anywhere.
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  // the files the tools share with the full ones (keep these in step with fic-builder.html)
+  var FILES = { skin: "skin-css.js?v=1", profile: "profile-css.js?v=19", fic: "fic-builder.js?v=312" };
+  // every app, in chapter order: [picker key, name, the skin part it needs]
+  var APPS = [["imsg", "iMessage", "iMessage"], ["wa", "WhatsApp", "WhatsApp"], ["gr", "Grindr", "Grindr"],
+    ["tw", "Twitter/X", "Twitter/X"], ["ig", "Instagram", "Instagram"], ["tb", "Tumblr", "Tumblr"],
+    ["mail", "Email", "Email window"], ["dc", "Discord", "Discord"], ["fb", "Facebook", "Facebook"], ["rd", "Reddit", "Reddit"]];
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function n(x) { return x.toLocaleString("en-GB"); }
+
+  // the app picked at the top of the page
+  function pickedApp() {
+    var b = document.querySelector('[data-pick][aria-pressed="true"]');
+    if (b) return b.getAttribute("data-pick");
+    try { return localStorage.getItem("sh-app") || "imsg"; } catch (e) { return "imsg"; }
+  }
+
+  // loads a script once, then carries on
+  function need(src, ready, done) {
+    if (ready()) return done();
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = function () { done(); };
+    s.onerror = function () { done(true); };
+    document.body.appendChild(s);
+  }
+
+  // copies a box's text, with a word to say it worked
+  function copyBox(box, note) {
+    var done = function () { note.textContent = "Copied."; setTimeout(function () { note.textContent = ""; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(box.value).then(done, function () { box.select(); });
+    else { box.select(); try { document.execCommand("copy"); done(); } catch (e) {} }
+  }
+
+  // the tool's box only shows once its tip is opened, and its files load then
+  function lazy(id, start) {
+    var box = $(id);
+    if (!box) return;
+    var tip = box.closest("details"), started = false;
+    var go = function () {
+      if (started || (tip && !tip.open)) return;
+      started = true;
+      box.hidden = false;
+      box.innerHTML = "<p>Loading…</p>";
+      start(box, function () { box.innerHTML = ""; box.hidden = true; });
+    };
+    if (tip) tip.addEventListener("toggle", go);
+    go();
+  }
+
+  // the tools' own look, so they fit inside the tip boxes, on a phone too
+  var style = document.createElement("style");
+  style.textContent = [
+    ".sh-tool { margin: 10px 0 12px; }",
+    ".sh-tool p { margin: 0 0 8px; }",
+    ".sh-tool-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 4px 12px; margin: 0 0 10px; }",
+    ".sh-tool-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-end; margin: 0 0 8px; }",
+    ".sh-tool-row > label { flex: 1 1 150px; min-width: 0; }",
+    ".sh-tool-row > label.sh-tool-ck { flex: 0 0 auto; }",
+    ".sh-tool input[type=text], .sh-tool select, .sh-tool textarea { font: inherit; width: 100%; max-width: 100%; box-sizing: border-box; padding: 4px 6px; }",
+    ".sh-tool input[type=color] { width: 100%; height: 2em; box-sizing: border-box; }",
+    ".sh-tool textarea.sh-tool-out { min-height: 9em; font-family: monospace; font-size: 0.85em; }",
+    ".sh-tool button { font: inherit; padding: 4px 10px; cursor: pointer; }",
+    ".sh-tool-preview { margin: 10px 0; overflow-x: auto; }",
+    ".sh-tool-msgs .sh-tool-row > select { flex: 0 0 7.5em; }",
+    ".sh-tool-msgs .sh-tool-row > input { flex: 1 1 150px; }"
+  ].join("\n");
+  document.head.appendChild(style);
+
+  // ---------- 1. the mini Skin Builder ----------
+  lazy("sh-tool-skin", function (box, fail) {
+    need(FILES.skin, function () { return !!window.MegaskinSkin; }, function (err) {
+      if (err) return fail();
+      fetch("megaskin.css").then(function (r) { return r.text(); }).then(function (text) {
+        var MS = window.MegaskinSkin, SK = MS.read(text), mine = pickedApp();
+        var partOf = function (label) { return SK.parts.filter(function (p) { return p.label === label || p.label.indexOf(label + " (") === 0; })[0]; };
+        box.innerHTML = '<p>Tick the apps you want:</p><div class="sh-tool-apps">' +
+          APPS.map(function (a) { return '<label><input type="checkbox" value="' + a[0] + '"' + (a[0] === mine ? " checked" : "") + "> " + esc(a[1]) + "</label>"; }).join("") + "</div>" +
+          '<div class="sh-tool-row"><label>Light and dark <select class="sh-tool-mode"><option value="both">Both, to match the reader</option><option value="light">Only light</option><option value="dark">Only dark</option></select></label></div>' +
+          '<p><button type="button" class="sh-tool-copy">Copy the CSS</button> <span class="sh-tool-note" role="status"></span></p>' +
+          '<textarea class="sh-tool-out" readonly aria-label="Your skin\'s CSS"></textarea>' +
+          '<p class="sh-tool-size"></p>' +
+          "<p>Using profiles? Paste them at the end of the skin. The older looks, like Classic Twitter, and the other email looks are in the full tool.</p>" +
+          '<p><a href="skin-builder.html">Open the full Skin Builder</a></p>';
+        var out = box.querySelector(".sh-tool-out");
+        var make = function () {
+          var picked = [];
+          Array.prototype.forEach.call(box.querySelectorAll(".sh-tool-apps input:checked"), function (i) {
+            var app = APPS.filter(function (a) { return a[0] === i.value; })[0], p = app && partOf(app[2]);
+            if (p && p.needs && picked.indexOf(p.needs) < 0) picked.push(p.needs);
+            if (p && picked.indexOf(p) < 0) picked.push(p);
+          });
+          picked.sort(function (a, b) { return a.id - b.id; });
+          var css = MS.build(SK, picked, "", "Skin Builder").css, mode = box.querySelector(".sh-tool-mode").value;
+          if (mode === "light") css = MS.lightOnly(css);
+          if (mode === "dark") css = MS.darkOnly(css);
+          if (MS.ao3Size(css) > MS.AO3_MAX) css = MS.noNotes(css);
+          out.value = css;
+          box.querySelector(".sh-tool-size").textContent = (picked.length ? "" : "Just the core, with no apps. ") + n(MS.ao3Size(css)) + " characters, of the " + n(MS.AO3_MAX) + " AO3 allows.";
+        };
+        box.addEventListener("change", make);
+        box.querySelector(".sh-tool-copy").addEventListener("click", function () { copyBox(out, box.querySelector(".sh-tool-note")); });
+        make();
+      }).catch(function (e) { if (window.console) console.error(e); fail(); });
+    });
+  });
+})();
