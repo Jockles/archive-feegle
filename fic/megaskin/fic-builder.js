@@ -2520,14 +2520,58 @@
   }
   // one tweet: kind is "feed" (on its own), "main" (top of a thread) or "reply"
   // the extras ticked on a tweet: [tick box, label]. Older tweets with no tick saved go by what's filled in
-  var TW_ADDS = [["hasPoll", "Poll"], ["hasPics", "Pictures"], ["hasVideo", "Video"], ["hasQuote", "Quote tweet"], ["hasNote", "Community note"]];
+  var TW_ADDS = [["hasPoll", "Poll"], ["hasPics", "Pictures"], ["hasVideo", "Video"], ["hasLink", "Link card"], ["hasQuote", "Quote tweet"], ["hasNote", "Community note"]];
   function has(m, k) {
     if (m[k] !== undefined) return !!m[k];
     if (k === "hasPoll") return !!t(m.poll);
     if (k === "hasQuote") return !!(t(m.qText) || t(m.qName));
     if (k === "hasNote") return !!t(m.note);
     if (k === "hasPics") return (m.photos || []).length > 0;
+    if (k === "hasLink") return twHasLink(m);
     return !!t(m.vUrl) || m.vidMode === "still" && !!t(m.vPic);
+  }
+  // a link card in a tweet: the page's picture (or a [description] of it), its title, a line about it and its website.
+  // The address can go at the end of the words too, as a fake link, the way the app shows it
+  function twHasLink(m) { var k = m.link; return !!(k && (t(k.url) || t(k.title) || picUrl(k.img || "") || t(k.imgdesc))); }
+  function twLinkCard(m) {
+    var k = m.link, u = picUrl(k.img || ""), L = [];
+    if (u) L.push('<p class="link-img"><img src="' + esc(u) + '" alt="' + esc(t(k.alt)) + '"></p>');
+    else if (t(k.imgdesc)) L.push('<p class="link-img"><span class="img-desc">[' + esc(t(k.imgdesc)) + "]</span></p>");
+    if (t(k.title)) L.push('<p class="link-title">' + esc(t(k.title)) + "</p>");
+    if (t(k.desc)) L.push('<p class="link-desc">' + esc(t(k.desc)) + "</p>");
+    if (t(k.url)) L.push('<p class="link-url">' + esc(siteOf(k.url)) + "</p>");
+    return ['<div class="link-card">'].concat(ind(L, 1), ["</div>"]);
+  }
+  function siteOf(v) { return t(v).replace(/^https?:\/\//, "").replace(/\/.*$/, ""); }
+  // the tweet's words, with the link's address at the end when it's shown there
+  function twWords(m, link) {
+    var w = t(m.text), k = m.link;
+    if (link && k && k.showUrl !== false && t(k.url)) w += (w ? " " : "") + "<<" + t(k.url) + ">>";
+    return w;
+  }
+  // read a tweet's link card back, and take the address off the end of its words if it's there
+  function twLinkBack(card, m) {
+    var k = { url: "", showUrl: false, title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" };
+    kids(card).forEach(function (x) {
+      if (is(x, "p.link-img")) {
+        var im = x.querySelector(":scope > img"), d = x.querySelector(":scope > span.img-desc");
+        if (im) { k.img = im.getAttribute("src"); k.alt = im.getAttribute("alt") || ""; } else if (d) k.imgdesc = words(d).replace(/^\[|\]$/g, ""); else no();
+      } else if (is(x, "p.link-title")) k.title = x.textContent;
+      else if (is(x, "p.link-desc")) k.desc = x.textContent;
+      else if (is(x, "p.link-url")) k.url = x.textContent;
+      else no();
+    });
+    var tail = (m.text || "").match(/(?:^|\s)<<([^<>]+)>>$/);
+    if (tail && k.url && siteOf(tail[1]) === k.url) { k.url = tail[1]; k.showUrl = true; m.text = m.text.slice(0, m.text.length - tail[0].length).replace(/\s+$/, ""); }
+    m.hasLink = true; m.link = k;
+  }
+  function twLinkFields(P, m) {
+    if (!m.link) m.link = { url: "", showUrl: true, title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" };
+    return '<div class="fb-acct"><p class="hint">Link card:' + help(P + ".link.url") + "</p>" +
+      field(P + ".link.url", "", { ph: "The address, like nhl.com/news/big-trade" }) + field(P + ".link.showUrl", "Put the address at the end of the words too", { type: "check" }) +
+      field(P + ".link.title", "", { ph: "The page's title" }) + field(P + ".link.desc", "", { ph: "A line about the page (optional)" }) +
+      field(P + ".link.img", "", { type: "url", ph: "The page's picture: https://..." }) + field(P + ".link.alt", "", { ph: "Describe the picture" }) +
+      field(P + ".link.imgdesc", "", { ph: "No picture? Describe it here instead" }) + "</div>";
   }
   function tweetHTML(b, m, kind) {
     var c = char(m.from); if (!c) return [];
@@ -2544,10 +2588,12 @@
       (m.locked ? ' <span class="lock ic ic-tw-lock">&#128274;</span>' : "") + (t(m.time) ? ' <span class="time">· ' + esc(t(m.time)) + "</span>" : "") +
       (t(m.fan) ? ' <span class="tw-account-label">' + (fanMask(m) ? '<span class="ic ic-tw-fan">&#127917;</span> ' : "") + esc(t(m.fan)) + "</span>" : "") + "</p>");
     if (t(m.label)) L.push('<p class="tw-label">' + esc(t(m.label)) + "</p>");
-    if (t(m.text)) L.push((kind === "reply" ? "<p>" : '<p class="text">') + twText(m.text) + "</p>");
+    var lk = has(m, "hasLink") && twHasLink(m), tx = twWords(m, lk);
+    if (tx) L.push((kind === "reply" ? "<p>" : '<p class="text">') + twText(tx) + "</p>");
     if (has(m, "hasPoll")) L = L.concat(twPoll(m));
     if (has(m, "hasVideo") || has(m, "hasPics")) L = L.concat(twMedia(m, has(m, "hasVideo"), has(m, "hasPics")));
     if (m.warn && has(m, "hasPics")) L.push('<p class="tw-warn"><b>Content warning: Sensitive content</b><br>The Tweet author flagged this Tweet as showing sensitive content.</p>');
+    if (lk) L = L.concat(twLinkCard(m));
     if (has(m, "hasQuote") && (t(m.qText) || t(m.qName))) L.push('<p class="quote"><b>' + esc(t(m.qName)) + "</b>" + (noAt(m.qHandle) ? ' <span class="tw-handle">@' + esc(noAt(m.qHandle)) + "</span>" : "") + "<br>" + fmt(m.qText) + "</p>");
     if (has(m, "hasNote") && t(m.note)) L.push('<p class="tw-note">' + esc(t(m.note)) + "</p>");
     if (t(m.date)) L.push('<p class="tw-date">' + esc(t(m.date)) + "</p>");
@@ -2616,9 +2662,15 @@
       (!big && t(m.time) ? ' <span class="time">' + (yr === "16" ? "· " : "") + esc(t(m.time)) + "</span>" : "") +
       (yr === "16" && !m.noMenu ? ' <span class="menu ic ic-dropdown">&#8964;</span>' : "") + "</p>");
     if (yr === "16" && t(m.replying)) L.push('<p class="reply">Replying to ' + t(m.replying).split(/\s+/).map(function (h) { return '<span class="fake-link">@' + esc(noAt(h)) + "</span>"; }).join(" ") + "</p>");
-    if (t(m.text)) L.push('<p class="text">' + twText(m.text) + "</p>");
+    var lk = yr === "16" && has(m, "hasLink") && twHasLink(m), tx = twWords(m, lk);
+    if (tx) L.push('<p class="text">' + twText(tx) + "</p>");
     // pictures from 2016 only (before then they were twitpic links), and no videos in either
-    if (yr === "16" && has(m, "hasPics")) { var ph = (m.photos || []).filter(function (p) { return picUrl(p.url); })[0]; if (ph) L.push('<p class="photos"><img ' + (ph.land ? 'class="landscape" ' : "") + 'src="' + esc(picUrl(ph.url)) + '" alt="' + esc(t(ph.alt)) + '"></p>'); }
+    if (yr === "16" && has(m, "hasPics")) {
+      // a picture, or a [description] of one
+      var ph = (m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); })[0];
+      if (ph) L.push('<p class="photos">' + (picUrl(ph.url) ? "<img " + (ph.land ? 'class="landscape" ' : "") + 'src="' + esc(picUrl(ph.url)) + '" alt="' + esc(t(ph.alt)) + '">' : '<span class="img-desc">[' + esc(t(ph.desc)) + "]</span>") + "</p>");
+    }
+    if (lk) L = L.concat(twLinkCard(m));
     if (yr === "12" && t(m.label)) L.push(twcLabel(m));
     if (yr === "12" && m.details) L.push('<p class="tw-details">Details</p>');
     if (yr === "16" && has(m, "hasQuote") && (t(m.qText) || t(m.qName))) L.push('<div class="quote">', '  <p class="top"><span class="who">' + esc(t(m.qName)) + '</span> <span class="tw-handle">@' + esc(noAt(m.qHandle)) + "</span></p>", '  <p class="text">' + twText(m.qText) + "</p>", "</div>");
@@ -3139,6 +3191,8 @@
     "blocks.N.plainNames": "Writes the cast list's names by the messages as plain words, in place of the names from the profiles.",
     "blocks.N.msgs.N.noReplyLine": "The small grey line above a reply, like 'Ilya replied'. Type your own words in the box beside it, or leave it empty for the usual line.",
     "blocks.N.msgs.N.editedFrom": "What the message said before it was edited. Readers hover over or tap the message to see it.",
+    "blocks.N.msgs.N.link.url:tw": "The card a tweet gets when it has a link in it, like a news site's headline. Fill in the address, the page's title and its picture. The card shows just the website, like nhl.com. Anyone can post one, one-offs too.",
+    "blocks.N.msgs.N.link.showUrl:tw": "Puts the whole address at the end of the tweet's words too, in blue, the way the app shows it.",
     "blocks.N.msgs.N.link.title": "The page's title, in bold on the card.",
     "blocks.N.msgs.N.link.desc": "A line or two from the page, under the title.",
     "blocks.N.msgs.N.link.img": "The card's picture. " + PIC,
@@ -4044,6 +4098,7 @@
       if (m.hasPoll) h.push(pollFields(P, m));
       if (m.hasPics) h.push('<div class="fb-acct">' + pictureRows(P, bi, mi, m, 4, true) + field(P + ".warn", "Sensitive content cover", { type: "check" }) + "</div>");
       if (m.hasVideo) h.push(twVideoFields(P, m));
+      if (m.hasLink) h.push(twLinkFields(P, m));
       if (m.hasQuote) h.push('<div class="fb-acct"><p class="hint">Quote tweet:' + help(P + ".qName") + '</p><div class="fb-grid"><div>' + field(P + ".qName", "", { ph: "Their name" }) + "</div><div>" + field(P + ".qHandle", "", { ph: "Their handle" }) + "</div></div>" +
         field(P + ".qText", "", { ph: "What they said" }) + "</div>");
       if (m.hasNote) h.push('<div class="fb-acct">' + field(P + ".note", "Community note", { ph: "Readers added context: ..." }) + "</div>");
@@ -4079,8 +4134,8 @@
     if (b.msgs.some(function (m) { return m.big; })) h.push('<div class="fb-grid"><div>' + field(P + ".bar", "Reply box under the opened tweet", { type: "select", re: true, options: [["empty", "Shown"], ["none", "None"]] }) + "</div>" +
       (b.bar !== "none" ? "<div>" + field(P + ".barText", "", { ph: yr === "12" ? "Reply to (their name)" : "Tweet your reply" }) + "</div>" : "") + "</div>");
     // what X tweets had that this era can't show: kept, and back when the look goes back
-    var lost = b.msgs.filter(function (m) { return has(m, "hasPoll") || has(m, "hasVideo") || has(m, "hasNote") || (yr === "12" ? has(m, "hasPics") || has(m, "hasQuote") : (m.photos || []).length > 1); }).length;
-    if (lost) h.push('<p class="hint fb-warn">' + lost + (lost === 1 ? " tweet has" : " tweets have") + " things this look can't show (" + (yr === "12" ? "pictures, videos, polls, quote tweets or notes" : "videos, polls, notes or more than one picture") +
+    var lost = b.msgs.filter(function (m) { return has(m, "hasPoll") || has(m, "hasVideo") || has(m, "hasNote") || (yr === "12" ? has(m, "hasPics") || has(m, "hasQuote") || has(m, "hasLink") : (m.photos || []).length > 1); }).length;
+    if (lost) h.push('<p class="hint fb-warn">' + lost + (lost === 1 ? " tweet has" : " tweets have") + " things this look can't show (" + (yr === "12" ? "pictures, videos, link cards, polls, quote tweets or notes" : "videos, polls, notes or more than one picture") +
       "). They're kept, and come back if you switch the look back.</p>");
     return h.join("");
   }
@@ -4102,8 +4157,10 @@
       if (yr === "16") {
         if (m.hasPics === undefined) m.hasPics = has(m, "hasPics");
         if (m.hasQuote === undefined) m.hasQuote = has(m, "hasQuote");
-        h.push("<div>" + field(P + ".hasPics", "A picture", { type: "check", re: true }) + " " + field(P + ".hasQuote", "Quote tweet", { type: "check", re: true }) + "</div>");
+        if (m.hasLink === undefined) m.hasLink = has(m, "hasLink");
+        h.push("<div>" + field(P + ".hasPics", "A picture", { type: "check", re: true }) + " " + field(P + ".hasLink", "Link card", { type: "check", re: true }) + " " + field(P + ".hasQuote", "Quote tweet", { type: "check", re: true }) + "</div>");
         if (m.hasPics) h.push('<div class="fb-acct">' + pictureRows(P, bi, mi, m, 1, false) + "</div>");
+        if (m.hasLink) h.push(twLinkFields(P, m));
         if (m.hasQuote) h.push('<div class="fb-acct"><div class="fb-grid"><div>' + field(P + ".qName", "", { ph: "Their name" }) + "</div><div>" + field(P + ".qHandle", "", { ph: "Their handle" }) + "</div></div>" +
           field(P + ".qText", "", { ph: "What they said" }) + "</div>");
       }
@@ -6255,7 +6312,7 @@
   }
   function tweetBack(b, div, kind) {
     var ks = kids(div), m = newMsg("", "");
-    ["hasPoll", "hasQuote", "hasNote", "hasPics", "hasVideo"].forEach(function (k) { m[k] = false; });
+    ["hasPoll", "hasQuote", "hasNote", "hasPics", "hasVideo", "hasLink"].forEach(function (k) { m[k] = false; });
     m.likeClick = false; m.views = "-";
     var replying = kind === "reply" && is(ks[0], "p.reply") ? ks.shift().textContent.replace(/^Replying to @/, "") : null;
     if (!is(ks[0], "p.top")) no();
@@ -6282,6 +6339,7 @@
       });
     }
     if (is(ks[0], "p.tw-warn")) { m.warn = true; ks.shift(); }
+    if (is(ks[0], "div.link-card")) twLinkBack(ks.shift(), m);
     if (is(ks[0], "p.quote")) {
       m.hasQuote = true;
       var qn = inl(ks.shift()), qb = qn.shift(); if (!is(qb, "b")) no();
@@ -6389,7 +6447,7 @@
   // ---------- reading Classic Twitter back ----------
   function twcBack(b, div, yr, inFeed) {
     var ks = kids(div), m = newMsg("", "");
-    ["hasPoll", "hasQuote", "hasNote", "hasPics", "hasVideo"].forEach(function (k) { m[k] = false; });
+    ["hasPoll", "hasQuote", "hasNote", "hasPics", "hasVideo", "hasLink"].forEach(function (k) { m[k] = false; });
     m.likeClick = false; m.views = "-"; m.noMenu = true;
     m.big = div.classList.contains("big"); m.chain = div.classList.contains("link");
     if (m.chain && yr !== "16") no();
@@ -6417,9 +6475,10 @@
     if (is(ks[0], "p.text")) m.text = textBack(inl(ks.shift()));
     // pictures from 2016 only: anything else made with the extra CSS stays as it is
     if (is(ks[0], "p.photos")) {
-      var ph = ks.shift(), im = kids(ph); if (yr !== "16" || ph.className !== "photos" || im.length !== 1 || !is(im[0], "img")) no();
-      m.hasPics = true; m.photos = [{ url: im[0].getAttribute("src"), alt: im[0].getAttribute("alt") || "", desc: "", land: im[0].classList.contains("landscape") }];
+      var ph = ks.shift(), im = kids(ph); if (yr !== "16" || ph.className !== "photos" || im.length !== 1 || !is(im[0], "img, span.img-desc")) no();
+      m.hasPics = true; m.photos = [is(im[0], "img") ? { url: im[0].getAttribute("src"), alt: im[0].getAttribute("alt") || "", desc: "", land: im[0].classList.contains("landscape") } : { url: "", alt: "", desc: words(im[0]).replace(/^\[|\]$/g, ""), land: false }];
     }
+    if (yr === "16" && is(ks[0], "div.link-card")) twLinkBack(ks.shift(), m);
     if (yr === "12" && is(ks[0], "p.tw-label")) label(ks.shift());
     if (yr === "12" && is(ks[0], "p.tw-details")) { if (ks.shift().textContent !== "Details") no(); m.details = true; }
     if (yr === "16" && is(ks[0], "div.quote")) {
