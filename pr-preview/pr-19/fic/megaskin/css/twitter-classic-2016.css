@@ -288,7 +288,7 @@
   font-size: 1em;
 }
 
-/* the bar along the top: your own picture (or a back arrow) on the left, the page name in the middle.
+/* the bar along the top: the POV character's picture (or a back arrow) on the left, the page name in the middle.
    <p class="header"><span class="tw-me"><span class="pfp pfp-name"></span></span><span class="twc-title">Home</span></p> */
 #workskin .twc16-feed .header {
   display: flex;

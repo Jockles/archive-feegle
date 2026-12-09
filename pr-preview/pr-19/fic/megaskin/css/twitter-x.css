@@ -912,7 +912,7 @@
   margin: 0.15em 0.6em 0.5em 0;
 }
 
-/* reaction pill under a DM: <p class="reacts">&#128562; 1</p>  (add "out" under one of your own) */
+/* reaction pill under a DM: <p class="reacts">&#128562; 1</p>  (add "out" under one of the POV character's) */
 #workskin .twdm .reacts {
   display: table;
   margin: -0.45em 0.6em 0.4em 0.6em;
@@ -1415,7 +1415,7 @@
 #workskin .tw .stats .reposted .ic.ic-tw-repost, #workskin .tw-reply .stats .reposted .ic.ic-tw-repost { background-image: url(https://images.squidge.org/images/2026/11/17/repost-tw-green.png); }
 #workskin .tw .stats .locked .ic.ic-tw-repost, #workskin .tw-reply .stats .locked .ic.ic-tw-repost { background-image: url(https://images.squidge.org/images/2026/11/17/repost-tw-faded-light.png); }
 
-/* a voice note you sent sits in a blue bubble, so its play button is always white */
+/* a voice note the POV character sent sits in a blue bubble, so its play button is always white */
 #workskin .twdm .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 
 /* DM buttons: the top bar, the message bar and the app buttons along the bottom */

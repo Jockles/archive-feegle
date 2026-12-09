@@ -514,7 +514,7 @@
 #workskin .igdm .row .who { margin-left: 0.9em; }
 
 /* ---- reactions: the little pill hanging off the bottom of a bubble. It's a line of its own, straight after the message
-   (or the photo, or the post card) it belongs to. Add "out" under one of your own. While everyone has used the same emoji,
+   (or the photo, or the post card) it belongs to. Add "out" under one of the POV character's. While everyone has used the same emoji,
    the pill shows their faces:
    <p class="msg in">see you there</p>
    <p class="reacts"><span class="hide">[Reactions: </span>❤️<span class="hide"> from Rose and Hayden </span><span class="avatar"><span class="pfp pfp-rose"></span></span><span class="avatar"><span class="pfp pfp-hayden"></span></span><span class="hide">]</span></p>

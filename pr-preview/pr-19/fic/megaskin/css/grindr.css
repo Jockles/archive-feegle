@@ -40,7 +40,7 @@
 /* the messages */
 #workskin .gr .mob-body { background: #000000; padding: 0.4em 0.9em 0.6em 0.9em; }
 #workskin .gr .mob-sys { margin: 0.8em 0; color: #a0a0aa; font-weight: bold; opacity: 1; }
-/* each message is a box: <div class="msg out"> (yours, yellow) or <div class="msg in"> (theirs, blue), with the words in a p.
+/* each message is a box: <div class="msg out"> (the POV character's, yellow) or <div class="msg in"> (the other person's, blue), with the words in a p.
    Add tail to the last message in a row for the little point at its bottom corner. */
 #workskin .gr .msg { position: relative; display: table; max-width: 78%; margin: 0.45em 0; padding: 0.45em 0.75em; border-radius: 2px; color: #000000; line-height: 1.35; }
 #workskin .gr .msg.out { margin-left: auto; background: #ffcc00; }
@@ -122,7 +122,7 @@
 #workskin .gr-profile .footer .msgbar ~ .ic { margin-left: 0.9em; }
 
 /* ---------- Grindr: People nearby ---------- */
-/* <div class="mob gr gr-grid">: the mob-header (your picture, the Explore bar and how many viewed you), the gr-filters,
+/* <div class="mob gr gr-grid">: the mob-header (the POV character's picture, the Explore bar and how many viewed them), the gr-filters,
    then the mob-body with the gr-tiles, the yellow gr-boost button, and the nav */
 #workskin .gr-grid .mob-header { flex-wrap: nowrap; border: 0; }
 #workskin .gr-grid .mob-header .avatar { width: 34px; height: 34px; border-radius: 50%; }

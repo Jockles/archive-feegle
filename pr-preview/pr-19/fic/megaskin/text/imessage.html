@@ -454,9 +454,9 @@
 &lt;/p&gt;</code></pre>
 
 <details>
-<summary>Options: your own character typing, and typing in a group</summary>
+<summary>Options: the point of view (POV) character typing, and typing in a group</summary>
 
-<p>Or <code>out</code> for whoever owns the phone, halfway through writing something - the dots go on the right, in a blue bubble:</p>
+<p>Or <code>out</code> for the POV character, halfway through writing something - the dots go on the right, in a blue bubble:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -511,7 +511,7 @@
 
 <h4>Simple Messages</h4>
 
-<p>Each message is a paragraph with the class <code>msg</code>, plus one more class that says who sent it. <code>in</code> is a message from the other person, which shows as a grey bubble on the left, and <code>out</code> is a message from your point-of-view character, which shows as a blue bubble on the right. Give every message its own <code>&lt;p&gt;</code>, one after another, inside <code>mob-body</code>:</p>
+<p>Each message is a paragraph with the class <code>msg</code>, plus one more class that says who sent it. <code>in</code> is a message from the other person, which shows as a grey bubble on the left, and <code>out</code> is a message from the POV character, which shows as a blue bubble on the right. Give every message its own <code>&lt;p&gt;</code>, one after another, inside <code>mob-body</code>:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -587,9 +587,9 @@
 &lt;/div&gt;</code></pre>
 
 <details>
-<summary>Options: your own character's reaction</summary>
+<summary>Options: the POV character's reaction</summary>
 
-<p><code>reacts</code> on its own is grey, for someone else's reaction, and <code>reacts me</code> is blue, for your point-of-view character's:</p>
+<p><code>reacts</code> on its own is grey, for someone else's reaction, and <code>reacts me</code> is blue, for the POV character's:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -662,7 +662,7 @@
 
 <ul>
   <li>Any emoji works, but each person can only react once, so it's one emoji per tapback.</li>
-  <li>It sits on the right-hand corner of a message from someone else, and the left-hand corner of your own, so you don't need to do anything to place it.</li>
+  <li>It sits on the right-hand corner of a message from someone else, and the left-hand corner of the POV character's, so you don't need to do anything to place it.</li>
   <li>The two <code>hide</code> spans say who reacted, for readers with the workskin off: <code>[Shane reacted</code> goes before the emoji and <code>]</code> goes after it. With the workskin off, the reaction is a line of its own above the message: [Ilya reacted &#128078;], then <em>Shane:</em> ok yes. go to sleep, you have a game tomorrow.</li>
 </ul>
 
@@ -683,7 +683,7 @@
 
 <h4>Replies</h4>
 
-<p>When someone replies to a particular message, iMessage shows the message they're replying to as a small faded bubble above the reply, in the colour of whoever sent it. Add a <code>quote</code> line with the old message, then the reply as a normal message. The <code>quote</code> gets <code>out</code> if your point-of-view character sent the old message, so it's blue, or <code>in</code> if the other person did, so it's grey. The hidden words round it are for readers with the workskin off. The small <code>reply</code> line above it is optional:</p>
+<p>When someone replies to a particular message, iMessage shows the message they're replying to as a small faded bubble above the reply, in the colour of whoever sent it. Add a <code>quote</code> line with the old message, then the reply as a normal message. The <code>quote</code> gets <code>out</code> if the POV character sent the old message, so it's blue, or <code>in</code> if the other person did, so it's grey. The hidden words round it are for readers with the workskin off. The small <code>reply</code> line above it is optional:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -893,7 +893,7 @@
 <details>
 <summary>Options: a name from a profile</summary>
 
-<p>Put a name span in its place, with the name typed inside it in a <code>hide</code> span for readers with the workskin off. The name then comes from the character's profile, so it's the same in every chat, and it changes to whatever your point-of-view character has them saved as (see <a href="core.html#heading">Their Phone</a>):</p>
+<p>Put a name span in its place, with the name typed inside it in a <code>hide</code> span for readers with the workskin off. The name then comes from the character's profile, so it's the same in every chat, and it changes to whatever the POV character has them saved as (see <a href="core.html#heading">Their Phone</a>):</p>
 
 <div class="mob imsg">
   <p class="mob-header">
@@ -911,7 +911,7 @@
 
 <h4>Names in a Group Chat</h4>
 
-<p>In a group, put a <code>who</code> line above a message to show who sent it. Your own messages don't get one, the same as on a real phone, so they keep the hidden label instead:</p>
+<p>In a group, put a <code>who</code> line above a message to show who sent it. The POV character's messages don't get one, the same as on a real phone, so they keep the hidden label instead:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
