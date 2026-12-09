@@ -237,7 +237,7 @@
 
 <div class="mob tw post">
   <p class="top">
-    <span class="avatar colour2">J</span><span class="hide"> </span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>J</span><span class="hide"> </span>
     <span class="who">Jane</span>
     <span class="tw-handle">@jane</span>
     <span class="time">· 2h</span>
@@ -252,7 +252,7 @@
 
 <pre><code>&lt;div class="mob tw post"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar colour2"&gt;J&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;J&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="who"&gt;Jane&lt;/span&gt;
     &lt;span class="tw-handle"&gt;@jane&lt;/span&gt;
     &lt;span class="time"&gt;· 2h&lt;/span&gt;
@@ -358,7 +358,15 @@
 
 <p>Some bits of a chat sit apart on screen but come straight after each other in the code, like a name and the "online" underneath it. With the workskin off, they squish together into "Momonline". A hidden dash keeps them apart - <code>&lt;span class=&quot;hide&quot;&gt; - &lt;/span&gt;</code> - so it reads "Mom - online". Where a space reads better, like between a name and a &#10003;, use <code>&lt;span class=&quot;hide&quot;&gt; &lt;/span&gt;</code>.</p>
 
-<h4 id="s2-2-4">2.2.4 Alt Text</h4>
+<h4 id="s2-2-4">2.2.4 Profile Pictures</h4>
+
+<p>The picture at the top of a chat or a post starts with a hidden label, inside its <code>avatar</code> span, so readers with the workskin off know what the initials or the gap are:</p>
+
+<pre><code>&lt;span class="avatar colour4"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;H&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;</code></pre>
+
+<p>It reads "Profile picture H, " and then the name. Two pictures together, in an <code>avatars</code> span, say "Profile pictures". You can change the words to describe the picture, like <code>&lt;span class="hide"&gt;Profile picture: Lily in a Montreal cap &lt;/span&gt;</code>. Pictures next to messages and comments don't need it, and neither does a picture whose <code>alt</code> already describes it.</p>
+
+<h4 id="s2-2-5">2.2.5 Alt Text</h4>
 
 <p>Every picture needs alt text: a short description of what's in it. Screen readers read it out, and it shows in place of the picture if the picture doesn't load, whether the workskin is on or off. It goes on the picture tag itself, in <code>alt</code>. Describe the picture in a sentence or two, the way you'd describe it to someone over the phone:</p>
 
@@ -393,7 +401,7 @@
 
 </details>
 
-<h4 id="s2-2-5">2.2.5 Video Descriptions</h4>
+<h4 id="s2-2-6">2.2.6 Video Descriptions</h4>
 
 <p>AO3 doesn't give videos an alt text option, so the workskin has a class for it instead. Put a paragraph with <code>video-desc</code> straight after the video, with a description of what happens in it in square brackets:</p>
 
@@ -628,7 +636,7 @@
     </div>
     <div class="msg out">
       <p><span class="hide"><em>Shane:</em> </span>After skate on saturday</p>
-      <p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span></p>
+      <p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span><span class="hide"> Read</span></p>
     </div>
   </div>
 </div>
@@ -642,7 +650,7 @@
     </div>
     <div class="msg out">
       <p><span class="hide"><em>Shane:</em> </span>After skate on saturday</p>
-      <p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span></p>
+      <p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span><span class="hide"> Read</span></p>
     </div>
   </div>
 </div>
@@ -658,7 +666,7 @@
     &lt;/div&gt;
     &lt;div class="msg out"&gt;
       &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;After skate on saturday&lt;/p&gt;
-      &lt;p class="time"&gt;10:03 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="time"&gt;10:03 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;span class="hide"&gt; Read&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -757,9 +765,9 @@
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
     </span>
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-shane"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="chat-name">Shane Hollander</span>
     <span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-phone">&#128222;</span></span>
   </p>
@@ -774,9 +782,9 @@
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
     </span>
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-shane"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="chat-name">Shane Hollander</span>
     <span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-phone">&#128222;</span></span>
   </p>
@@ -793,9 +801,9 @@
     &lt;span class="back"&gt;
       &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
     &lt;/span&gt;
-    &lt;span class="avatar"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
       &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
-    &lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="chat-name"&gt;Shane Hollander&lt;/span&gt;
     &lt;span class="btns"&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
@@ -883,7 +891,7 @@
 
 <div class="mob tb post theme-dark">
   <p class="top">
-    <span class="avatar reblog colour4">PL</span>
+    <span class="avatar reblog colour4"><span class="hide">Profile picture </span>PL</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>puckontheline</b>
@@ -898,7 +906,7 @@
 
 <div class="mob tb post theme-light">
   <p class="top">
-    <span class="avatar reblog colour4">PL</span>
+    <span class="avatar reblog colour4"><span class="hide">Profile picture </span>PL</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>puckontheline</b>
@@ -915,7 +923,7 @@
 
 <pre><code>&lt;div class="mob tb post theme-dark"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar reblog colour4"&gt;PL&lt;/span&gt;
+    &lt;span class="avatar reblog colour4"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;PL&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;b&gt;puckontheline&lt;/b&gt;
@@ -1260,9 +1268,9 @@
 
 <div class="mob tw post">
   <p class="top">
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-stan"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="who">Stan</span>
     <span class="tw-handle"><span class="handle pfp-stan"><span class="hide">@PuckStan</span></span></span>
     <span class="time">· 2h</span>
@@ -1272,9 +1280,9 @@
 
 <div class="mob ig post">
   <p class="top">
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-stan"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="who"><span class="handle pfp-stan"><span class="hide">PuckStan</span></span></span><span class="hide"> - </span>
     <span>Montreal, Quebec</span>
   </p>
@@ -1526,7 +1534,7 @@
         <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Black and white cat holding out a paw daintily, on a beige and green cat tree. The cat looks to be stepping into the frame from the left"></span>
         <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, carry on size, on the floor behind a white door, and on a red patterned rug"></span>
       </p>
-      <p class="time">12:26 <span class="wa-read ic ic-read">✓✓</span></p>
+      <p class="time">12:26 <span class="wa-read ic ic-read">✓✓</span><span class="hide"> Read</span></p>
     </div>
   </div>
 </div>
@@ -1547,7 +1555,7 @@
         </span>
         <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, carry on size, on the floor behind a white door, and on a red patterned rug"></span>
       </p>
-      <p class="time">12:26 <span class="wa-read ic ic-read">✓✓</span></p>
+      <p class="time">12:26 <span class="wa-read ic ic-read">✓✓</span><span class="hide"> Read</span></p>
     </div>
   </div>
 </div>
@@ -1564,7 +1572,7 @@
     &lt;/span&gt;
     &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, carry on size, on the floor behind a white door, and on a red patterned rug"&gt;&lt;/span&gt;
   &lt;/p&gt;
-  &lt;p class="time"&gt;12:26 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="time"&gt;12:26 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;span class="hide"&gt; Read&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 <p>It works the same way for profile pictures. Jane's and Lily's pictures are both landscape, so here they are first without <code>landscape</code> and then with it, followed by the code for one of them:</p>
