@@ -60,13 +60,15 @@
   style.textContent = [
     ".sh-tool { margin: 10px 0 12px; max-width: 42rem; min-width: 0; }",
     ".sh-panel { min-width: 0; }",
+    ".sh-tool-group { border: 1px solid rgba(127, 127, 127, 0.45); border-radius: 6px; padding: 6px 12px 4px; margin: 0 0 12px; min-width: 0; }",
+    ".sh-tool-group > legend { font-weight: bold; padding: 0 4px; }",
     ".sh-tool p { margin: 0 0 8px; }",
     ".sh-tool-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 4px 12px; margin: 0 0 10px; }",
     ".sh-tool-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-end; margin: 0 0 8px; }",
     ".sh-tool-row > label { flex: 1 1 150px; min-width: 0; }",
     ".sh-tool-row > label.sh-tool-ck { flex: 0 0 auto; }",
     ".sh-tool input[type=text], .sh-tool select, .sh-tool textarea { font: inherit; width: 100%; max-width: 100%; box-sizing: border-box; padding: 4px 6px; }",
-    ".sh-tool input[type=color] { width: 100%; height: 2em; box-sizing: border-box; }",
+    ".sh-tool input[type=color] { display: block; width: 5em; height: 2em; box-sizing: border-box; }",
     ".sh-tool textarea.sh-tool-out { min-height: 9em; font-family: monospace; font-size: 0.85em; }",
     ".sh-tool button { font: inherit; padding: 4px 10px; cursor: pointer; }",
     ".sh-tool-preview { margin: 10px 0; overflow-x: auto; }",
@@ -202,13 +204,16 @@
       need(FILES.fic, function () { return !!window.MegaskinFB; }, function (err2) {
         if (err2 || !window.MegaskinFB) return fail();
         var MP = window.MegaskinProfile, F = window.MegaskinFB;
-        box.innerHTML = '<div class="sh-tool-row"><label>Name <input type="text" data-f="name" value="Hayden"></label><label>Handle <input type="text" data-f="handle" value="haydenpike"></label></div>' +
-          '<div class="sh-tool-row"><label>Picture link (optional) <input type="text" data-f="pic" placeholder="https://..."></label></div>' +
-          '<div class="sh-tool-row"><label>Or initials <input type="text" data-f="initials" value="HP"></label><label>Circle colour <input type="color" data-f="piccol" value="#3b5ea8"></label><label>Name colour <input type="color" data-f="namecol" value="#4f74c4"></label></div>' +
+        box.innerHTML = '<fieldset class="sh-tool-group"><legend>Who they are</legend><div class="sh-tool-row"><label>Name <input type="text" data-f="name" value="Hayden"></label><label>Handle <input type="text" data-f="handle" value="haydenpike"></label></div></fieldset>' +
+          '<fieldset class="sh-tool-group"><legend>Their picture</legend><div class="sh-tool-row"><label>Picture link (optional) <input type="text" data-f="pic" placeholder="https://..."></label></div>' +
+          '<p>No picture? Their initials go in a circle instead:</p><div class="sh-tool-row"><label>Initials <input type="text" data-f="initials" value="HP"></label><label>Circle colour <input type="color" data-f="piccol" value="#3b5ea8"></label></div></fieldset>' +
+          '<fieldset class="sh-tool-group"><legend>Name colour</legend><div class="sh-tool-row"><label>The colour of their name in group chats <input type="color" data-f="namecol" value="#4f74c4"></label></div></fieldset>' +
+          '<fieldset class="sh-tool-group"><legend>How it looks</legend>' +
           '<div class="sh-tool-preview"></div>' +
           '<p><button type="button" class="sh-tool-copy">Copy the CSS</button> <span class="sh-tool-note" role="status"></span></p>' +
           '<textarea class="sh-tool-out" readonly aria-label="Your profile\'s CSS"></textarea>' +
           "<p>Paste it at the end of your skin. Then use its class, <code class='sh-tool-class'>pfp-hayden</code>, in place of the name and picture.</p>" +
+          "</fieldset>" +
           "<p>Different pictures or names in each app, more accounts, ticks, Discord tags and more are in the full tool.</p>" +
           '<p><a href="profile-maker.html">Open the full Profile Maker</a></p>';
         var get = function (k) { return box.querySelector('[data-f="' + k + '"]').value.trim(); };
