@@ -1995,7 +1995,7 @@
   line-height: 1;
 }
 #workskin .ig-feed .ig-story .pfp::before { font-size: 1.4em; }
-/* your own circle has a thin grey ring */
+/* the POV character's circle has a thin grey ring */
 #workskin .ig-feed .ig-story.me::before { background-image: none; background-color: #dbdbdb; }
 /* the name under each circle, cut off with "..." if it's too long */
 #workskin .ig-feed .ig-story-name {
@@ -2006,7 +2006,7 @@
   text-overflow: ellipsis;
   font-size: 0.75em;
 }
-/* your own circle comes first, with "me": it gets the + badge, and grey words */
+/* the POV character's circle comes first, with "me": it gets the + badge, and grey words */
 #workskin .ig-feed .ig-story.me .ig-story-name { color: #737373; }
 #workskin .ig-feed .ig-story.me::after {
   content: "+";
@@ -2796,14 +2796,14 @@
   height: 0.25em;
 }
 
-/* on your own messages it sits on the left corner instead, with the tail on the left */
+/* on the POV character's messages it sits on the left corner instead, with the tail on the left */
 #workskin .imsg .out .reacts { right: auto; left: -0.95em; }
 
 #workskin .imsg .out .reacts::before { right: auto; left: -0.2em; }
 
 #workskin .imsg .out .reacts::after { right: auto; left: -0.55em; }
 
-/* your own reaction is blue */
+/* the POV character's reaction is blue */
 #workskin .imsg .reacts.me { background: #0a84ff; color: #ffffff; }
 
 #workskin .imsg .reacts.me::before,
@@ -3257,7 +3257,7 @@
 #workskin .wa .wa-big { font-size: 2.2em; line-height: 1.2; }
 
 /* emoji reactions under a bubble: <p class="reacts">❤️ 😂 <span class="count">2</span></p>
-   add "out" to put it under one of your own messages; add "pad" under a bubble that has a picture beside it */
+   add "out" to put it under one of the POV character's messages; add "pad" under a bubble that has a picture beside it */
 #workskin .wa .reacts {
   display: table;
   position: relative;
@@ -3798,7 +3798,7 @@
 /* the messages */
 #workskin .gr .mob-body { background: #000000; padding: 0.4em 0.9em 0.6em 0.9em; }
 #workskin .gr .mob-sys { margin: 0.8em 0; color: #a0a0aa; font-weight: bold; opacity: 1; }
-/* each message is a box: <div class="msg out"> (yours, yellow) or <div class="msg in"> (theirs, blue), with the words in a p.
+/* each message is a box: <div class="msg out"> (the POV character's, yellow) or <div class="msg in"> (the other person's, blue), with the words in a p.
    Add tail to the last message in a row for the little point at its bottom corner. */
 #workskin .gr .msg { position: relative; display: table; max-width: 78%; margin: 0.45em 0; padding: 0.45em 0.75em; border-radius: 2px; color: #000000; line-height: 1.35; }
 #workskin .gr .msg.out { margin-left: auto; background: #ffcc00; }
@@ -3880,7 +3880,7 @@
 #workskin .gr-profile .footer .msgbar ~ .ic { margin-left: 0.9em; }
 
 /* ---------- Grindr: People nearby ---------- */
-/* <div class="mob gr gr-grid">: the mob-header (your picture, the Explore bar and how many viewed you), the gr-filters,
+/* <div class="mob gr gr-grid">: the mob-header (the POV character's picture, the Explore bar and how many viewed them), the gr-filters,
    then the mob-body with the gr-tiles, the yellow gr-boost button, and the nav */
 #workskin .gr-grid .mob-header { flex-wrap: nowrap; border: 0; }
 #workskin .gr-grid .mob-header .avatar { width: 34px; height: 34px; border-radius: 50%; }
@@ -4868,7 +4868,7 @@
   margin: 0.15em 0.6em 0.5em 0;
 }
 
-/* reaction pill under a DM: <p class="reacts">&#128562; 1</p>  (add "out" under one of your own) */
+/* reaction pill under a DM: <p class="reacts">&#128562; 1</p>  (add "out" under one of the POV character's) */
 #workskin .twdm .reacts {
   display: table;
   margin: -0.45em 0.6em 0.4em 0.6em;
@@ -5371,7 +5371,7 @@
 #workskin .tw .stats .reposted .ic.ic-tw-repost, #workskin .tw-reply .stats .reposted .ic.ic-tw-repost { background-image: url(https://images.squidge.org/images/2026/11/17/repost-tw-green.png); }
 #workskin .tw .stats .locked .ic.ic-tw-repost, #workskin .tw-reply .stats .locked .ic.ic-tw-repost { background-image: url(https://images.squidge.org/images/2026/11/17/repost-tw-faded-light.png); }
 
-/* a voice note you sent sits in a blue bubble, so its play button is always white */
+/* a voice note the POV character sent sits in a blue bubble, so its play button is always white */
 #workskin .twdm .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 
 /* DM buttons: the top bar, the message bar and the app buttons along the bottom */
@@ -6070,7 +6070,7 @@
   font-size: 1em;
 }
 
-/* the bar along the top: your own picture (or a back arrow) on the left, the page name in the middle.
+/* the bar along the top: the POV character's picture (or a back arrow) on the left, the page name in the middle.
    <p class="header"><span class="tw-me"><span class="pfp pfp-name"></span></span><span class="twc-title">Home</span></p> */
 #workskin .twc16-feed .header {
   display: flex;
@@ -6791,7 +6791,7 @@
 #workskin .igdm .row .who { margin-left: 0.9em; }
 
 /* ---- reactions: the little pill hanging off the bottom of a bubble. It's a line of its own, straight after the message
-   (or the photo, or the post card) it belongs to. Add "out" under one of your own. While everyone has used the same emoji,
+   (or the photo, or the post card) it belongs to. Add "out" under one of the POV character's. While everyone has used the same emoji,
    the pill shows their faces:
    <p class="msg in">see you there</p>
    <p class="reacts"><span class="hide">[Reactions: </span>❤️<span class="hide"> from Rose and Hayden </span><span class="avatar"><span class="pfp pfp-rose"></span></span><span class="avatar"><span class="pfp pfp-hayden"></span></span><span class="hide">]</span></p>
@@ -9732,11 +9732,11 @@
 /* red: a red button with a white icon */
 #workskin .dc .call-bar .btns .ic.ic-hangup.red { background-color: rgb(218, 55, 60); background-image: url(https://images.squidge.org/images/2026/12/02/dc-hangup-white.png); }
 
-/* your own picture, name and status, in a rounded box above the call bar.
+/* the POV character's picture, name and status, in a rounded box above the call bar.
    <div class="dc-profile-bar">
      <p class="avatar online"> ... </p>
-     <p class="who pfp-ilya"> your name and server tag </p>
-     <p class="status"><span class="ic ic-voice-channel">&#128264;</span> &#8226; &#128663; your own status</p>
+     <p class="who pfp-ilya"> their name and server tag </p>
+     <p class="status"><span class="ic ic-voice-channel">&#128264;</span> &#8226; &#128663; their status</p>
    </div> */
 #workskin .dc .dc-profile-bar {
   position: relative;
@@ -11119,7 +11119,7 @@
 #workskin .rd .stats > br,
 #workskin .rd .bottom > br,
 #workskin .rd .footer > br { display: none; }
-/* the top bar: X, the subreddit and how many people are here, then search, filter, menu and your own picture.
+/* the top bar: X, the subreddit and how many people are here, then search, filter, menu and the POV character's picture.
    It's the subreddit's own colour: */
 /* CHANGE THE BAR COLOUR HERE */
 #workskin .rd .header { background: #000000; }

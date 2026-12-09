@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 6: WhatsApp | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=55cc3d79" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=0bdac1c6" id="creator-style">
 </head>
 <body>
 <header>
@@ -913,7 +913,7 @@
 <details>
 <summary>Options: a character with a profile</summary>
 
-<p><strong>A character with a profile:</strong> put their profile in the circle and a name span in <code>chat-name</code>, with the name typed inside it in a <code>hide</code> span for readers with the workskin off. Then both come from the profile, they're the same in every chat, and they change to whatever your point-of-view character has them saved as (see <a href="core.html#s2-5-3-2">Their Phone</a>):</p>
+<p><strong>A character with a profile:</strong> put their profile in the circle and a name span in <code>chat-name</code>, with the name typed inside it in a <code>hide</code> span for readers with the workskin off. Then both come from the profile, they're the same in every chat, and they change to whatever the point of view (POV) character has them saved as (see <a href="core.html#s2-5-3-2">Their Phone</a>):</p>
 
 <div class="mob wa">
   <p class="mob-header">
@@ -1264,9 +1264,9 @@
 &lt;/p&gt;</code></pre>
 
 <details>
-<summary>Options: your own typing dots</summary>
+<summary>Options: the POV character's typing dots</summary>
 
-<p>Use <code>out</code> instead for whoever owns the phone, halfway through writing something, and the dots go on the right in your own bubble (green in light mode, dark green in dark mode):</p>
+<p>Use <code>out</code> instead for the POV character, halfway through writing something, and the dots go on the right in their bubble (green in light mode, dark green in dark mode):</p>
 
 <div class="mob wa">
   <div class="mob-body">
@@ -1484,7 +1484,7 @@
 <details>
 <summary>Options: when someone replies to you</summary>
 
-<p>When someone replies to a message <em>you</em> sent, their bubble quotes your message, and WhatsApp labels it "You" in green. So the bubble is a received one (<code>in</code>), the name in the quote is <code>You</code>, and it takes the green colour class, <code>colour8</code>:</p>
+<p>When someone replies to a message the POV character sent, their bubble quotes it, and WhatsApp labels it "You" in green. So the bubble is a received one (<code>in</code>), the name in the quote is <code>You</code>, and it takes the green colour class, <code>colour8</code>:</p>
 
 <div class="mob wa">
   <div class="mob-body">
@@ -1598,9 +1598,9 @@
 &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;❤️&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <details>
-<summary>Options: more than one reaction, and your own messages</summary>
+<summary>Options: more than one reaction, and the POV character's messages</summary>
 
-<p>When more than one person has reacted, put all of their emojis in, then the number of people in a <code>count</code> span. For a reaction under one of your own messages, add <code>out</code> so it sits on the right:</p>
+<p>When more than one person has reacted, put all of their emojis in, then the number of people in a <code>count</code> span. For a reaction under one of the POV character's messages, add <code>out</code> so it sits on the right:</p>
 
 <div class="mob wa">
   <div class="mob-body">
@@ -1785,7 +1785,7 @@
   &lt;p class="time"&gt;09:47&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The icon goes first, then the kind of call in <code>&lt;b&gt;</code>, then the length in <code>length</code>. The time sits beside the length on its own. The arrow on the icon shows who rang who: <code>ic-wa-call-out</code> for a call your point-of-view character made, and <code>ic-wa-call-in</code> for one they picked up.</p>
+<p>The icon goes first, then the kind of call in <code>&lt;b&gt;</code>, then the length in <code>length</code>. The time sits beside the length on its own. The arrow on the icon shows who rang who: <code>ic-wa-call-out</code> for a call the POV character made, and <code>ic-wa-call-in</code> for one they picked up.</p>
 
 <details>
 <summary>Options: video calls and missed calls</summary>
@@ -1898,7 +1898,7 @@
 <details>
 <summary>How it works: where the time goes on a photo</summary>
 
-<p>With no caption, the time sits on the bottom corner of the photo, in white on a dark fade so it shows up on any picture, in light and dark mode alike. The ticks on a photo you sent are white too, and they stay white once it's been read.</p>
+<p>With no caption, the time sits on the bottom corner of the photo, in white on a dark fade so it shows up on any picture, in light and dark mode alike. The ticks on a photo the POV character sent are white too, and they stay white once it's been read.</p>
 
 </details>
 
@@ -2266,7 +2266,7 @@
 <details>
 <summary>How it works: the hidden colon</summary>
 
-<p>The <code>who</code> name shows at the top of the bubble whether the workskin is on or off, so it doesn't need a hidden label - just the hidden colon after it (<code>&lt;span class=&quot;hide&quot;&gt;:&lt;/span&gt;</code>), so it reads "Hayden:" followed by the message. Your own messages have no <code>who</code> line, so they keep the full hidden label.</p>
+<p>The <code>who</code> name shows at the top of the bubble whether the workskin is on or off, so it doesn't need a hidden label - just the hidden colon after it (<code>&lt;span class=&quot;hide&quot;&gt;:&lt;/span&gt;</code>), so it reads "Hayden:" followed by the message. The POV character's messages have no <code>who</code> line, so they keep the full hidden label.</p>
 
 </details>
 

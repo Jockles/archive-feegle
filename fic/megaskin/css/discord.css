@@ -597,11 +597,11 @@
 /* red: a red button with a white icon */
 #workskin .dc .call-bar .btns .ic.ic-hangup.red { background-color: rgb(218, 55, 60); background-image: url(https://images.squidge.org/images/2026/12/02/dc-hangup-white.png); }
 
-/* your own picture, name and status, in a rounded box above the call bar.
+/* the POV character's picture, name and status, in a rounded box above the call bar.
    <div class="dc-profile-bar">
      <p class="avatar online"> ... </p>
-     <p class="who pfp-ilya"> your name and server tag </p>
-     <p class="status"><span class="ic ic-voice-channel">&#128264;</span> &#8226; &#128663; your own status</p>
+     <p class="who pfp-ilya"> their name and server tag </p>
+     <p class="status"><span class="ic ic-voice-channel">&#128264;</span> &#8226; &#128663; their status</p>
    </div> */
 #workskin .dc .dc-profile-bar {
   position: relative;

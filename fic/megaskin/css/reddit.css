@@ -13,7 +13,7 @@
 #workskin .rd .stats > br,
 #workskin .rd .bottom > br,
 #workskin .rd .footer > br { display: none; }
-/* the top bar: X, the subreddit and how many people are here, then search, filter, menu and your own picture.
+/* the top bar: X, the subreddit and how many people are here, then search, filter, menu and the POV character's picture.
    It's the subreddit's own colour: */
 /* CHANGE THE BAR COLOUR HERE */
 #workskin .rd .header { background: #000000; }

@@ -1319,7 +1319,7 @@
 
 <h4>Messages</h4>
 
-<p>The messages go in a <code>mob-body</code> div. Each one is a <code>msg</code> div, with <code>in</code> for a message you got, grey on the left, or <code>out</code> for one you sent, blue on the right. The words go in a <code>&lt;p&gt;</code> inside it, starting with the speaker's name in a <code>hide</code> span, the same as WhatsApp (see <a href="core.html#heading">Who's Talking</a>):</p>
+<p>The messages go in a <code>mob-body</code> div. Each one is a <code>msg</code> div, with <code>in</code> for a message the point of view (POV) character got, grey on the left, or <code>out</code> for one they sent, blue on the right. The words go in a <code>&lt;p&gt;</code> inside it, starting with the speaker's name in a <code>hide</code> span, the same as WhatsApp (see <a href="core.html#heading">Who's Talking</a>):</p>
 
 <div class="mob fbm">
   <div class="mob-body">
@@ -1337,7 +1337,7 @@
 
 <h5>Reactions</h5>
 
-<p>A reaction hangs in a little circle just below the bottom corner of a message: the right of one you got, and the left of one you sent. Put a <code>reacts</code> line last inside the message, after the message's own <code>&lt;p&gt;</code>, with the emoji in it. The <code>hide</code> spans around the emoji say it's a reaction, for readers with the workskin off:</p>
+<p>A reaction hangs in a little circle just below the bottom corner of a message: the right of one the POV character got, and the left of one they sent. Put a <code>reacts</code> line last inside the message, after the message's own <code>&lt;p&gt;</code>, with the emoji in it. The <code>hide</code> spans around the emoji say it's a reaction, for readers with the workskin off:</p>
 
 <div class="mob fbm">
   <div class="mob-body">
@@ -1381,7 +1381,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The picture can be initials with a colour, like Rose's, a picture of your own in a <code>pfp</code> span, or a picture from a profile (see <a href="core.html#heading">Character Appearances and Profiles</a>). Your own messages don't get one. Messages without a <code>row</code> still work, just with no picture.</p>
+<p>The picture can be initials with a colour, like Rose's, a picture of your own in a <code>pfp</code> span, or a picture from a profile (see <a href="core.html#heading">Character Appearances and Profiles</a>). The POV character's messages don't get one. Messages without a <code>row</code> still work, just with no picture.</p>
 
 <h5>Seen</h5>
 

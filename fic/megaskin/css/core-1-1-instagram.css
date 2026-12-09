@@ -420,7 +420,7 @@
   line-height: 1;
 }
 #workskin .ig-feed .ig-story .pfp::before { font-size: 1.4em; }
-/* your own circle has a thin grey ring */
+/* the POV character's circle has a thin grey ring */
 #workskin .ig-feed .ig-story.me::before { background-image: none; background-color: #dbdbdb; }
 /* the name under each circle, cut off with "..." if it's too long */
 #workskin .ig-feed .ig-story-name {
@@ -431,7 +431,7 @@
   text-overflow: ellipsis;
   font-size: 0.75em;
 }
-/* your own circle comes first, with "me": it gets the + badge, and grey words */
+/* the POV character's circle comes first, with "me": it gets the + badge, and grey words */
 #workskin .ig-feed .ig-story.me .ig-story-name { color: #737373; }
 #workskin .ig-feed .ig-story.me::after {
   content: "+";
