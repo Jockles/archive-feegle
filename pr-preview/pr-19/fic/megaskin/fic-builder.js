@@ -2721,7 +2721,7 @@
     "cast.N.example": "Pick which profile to use. Your own profiles (added with '+ Add existing profiles') come first, then the skin's examples, marked '(example)'.",
     "ownOnly": "Takes the skin's example profiles, like 'Ilya (example)', out of the 'Which one' lists, so you only pick from the profiles in your profile CSS box.",
     "cast.N.prof.slug": "A short label for this profile that the skin uses to find it. Small letters, numbers and dashes only, no spaces. It's filled in from the name for you.",
-    "cast.N.prof.pic": "A picture for their circle in every app. " + PIC,
+    "cast.N.prof.pic": "A picture for their circle in every app. " + PIC + " For a gradient instead of a picture, type one in, like linear-gradient(135deg, #f6b26b, #e06666): the angle, then the colours it fades between.",
     "cast.N.prof.piccol": "The circle's colour when there's no picture, or while the picture loads. Their initials on it are black or white, whichever is easier to read on that colour.",
     "cast.N.prof.namecol": "The colour of their name in WhatsApp groups and on Discord.",
     "cast.N.prof.handle": "Their username on apps like Instagram and Tumblr, without the @.",
@@ -2729,7 +2729,7 @@
     "cast.N.prof.saved.N.as": "What they're saved as on someone else's phone, like 'Mum' or a nickname. Pick whose phone first. For someone who isn't in the cast yet, pick 'New person', type their name and press 'Add them': they get a new profile, which goes in the profile CSS.",
     "cast.N.prof.accounts.N.acc": "A short label for the extra account, like 'burner' or 'work'. Small letters and dashes only. Then pick the app and fill in only what's different.",
     "cast.N.prof.wallcolon": "Tick this to colour the background of WhatsApp chats on their phone, then pick the colour.",
-    "cast.N.prof.wallpic": "Or a picture for the background instead. " + PIC,
+    "cast.N.prof.wallpic": "Or a picture for the background instead. " + PIC + " For a gradient, type one in, like linear-gradient(#fdf1d6, #f6d5c2): it fades from the first colour at the top to the last at the bottom.",
     "blocks.N.pov": "Whose phone we're looking at. Their messages go on the right, and everyone else's go on the left.",
     "blocks.N.group": "Tick this for a group chat. Everyone's name shows by their messages.",
     "blocks.N.title": "The name at the very top. In a chat between two people, it's the other person's name. In a group, it's the group's name.",
@@ -3453,7 +3453,7 @@
         field(Q + ".email", "Email address") + "</div></div>");
       h.push("<details" + (c.more ? " open" : "") + ' data-open="' + P + '.more"><summary>More profile options</summary>');
       h.push('<p class="hint">For explainers on all these options, refer to the <a href="profile-maker.html">Profile Maker</a>.</p>');
-      h.push('<h4 class="fb-h">Differences on specific apps</h4><p class="hint">Only fill in what\'s different.</p>');
+      h.push('<h4 class="fb-h">Differences on specific apps</h4><p class="hint">Only fill in what\'s different. A picture box can take a gradient too, like linear-gradient(135deg, #f6b26b, #e06666).</p>');
       MP.APPS.forEach(function (a) {
         h.push('<div class="fb-app"><b>' + a.label + "</b>" + field(Q + ".apps." + a.key + ".pic", "", { type: "url", ph: "Picture link" }) +
           '<div class="fb-row">' + field(Q + ".apps." + a.key + ".colon", "Different circle colour", { type: "check" }) + field(Q + ".apps." + a.key + ".col", "", { type: "color", aria: a.label + " circle colour" }) + "</div>" +

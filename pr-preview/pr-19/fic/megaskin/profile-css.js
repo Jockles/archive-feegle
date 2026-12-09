@@ -6,7 +6,8 @@
 //   apps: { tw: {pic, col, name, handle}, ig: {...}, tb: {...}, gm: {pic, col, name}, dc: {...} } (col: a different circle colour),
 //   dccol (a colour, or empty for none), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
 //   saved: [{owner, as, pic}] (what they're saved as, and an optional picture, on someone's phone), accounts: [{acc, app, pic, name, handle, sq}],
-//   wallcol (a colour, or empty for none), wallpic,
+//   wallcol (a colour, or empty for none), wallpic (a picture or a gradient),
+//   (every picture can be a link or a gradient, like linear-gradient(135deg, #f6b26b, #e06666)),
 //   only (optional: the app classes in use, so rules for other apps are left out), without (optional: app classes to leave out)
 // and returns { css, slug, p, name }.
 (function () {
@@ -30,6 +31,15 @@
     if (!/^https?:\/\/[^\s"'()<>\\]+$/i.test(v)) return null;
     return "url(" + v + ")";
   }
+  // a picture: a link, or a gradient like linear-gradient(135deg, #f6b26b, #e06666)
+  function grad(v) {
+    v = (v || "").trim();
+    if (!/^(repeating-)?(linear|radial|conic)-gradient\([#%.,()\s\w-]+\)$/i.test(v)) return null;
+    var n = 0;
+    for (var i = 0; i < v.length; i++) { if (v[i] === "(") n++; else if (v[i] === ")" && --n < 0) return null; }
+    return n === 0 ? v : null;
+  }
+  function picture(v) { return url(v) || grad(v); }
   function slugify(v) { return (v || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^[^a-z]+/, "").replace(/-+$/, ""); }
   function list(classes, tail) {
     return classes.map(function (c) { return "#workskin ." + c + " " + tail; }).join(", ");
@@ -55,7 +65,7 @@
     function use(c) { return (!d.only || d.only.indexOf(c) >= 0) && (!d.without || d.without.indexOf(c) < 0); }
     function sel(a, names) { return (names ? a.namesel || a.sel : a.sel).filter(use); }
     L.push("/* PROFILE: " + (name || slug).replace(/\*\//g, "") + " */");
-    var pic = url(d.pic);
+    var pic = picture(d.pic);
     // no circle colour (piccol empty) leaves background-color out
     // initials on it in black or white, whichever is easier to read on that colour
     var circle = (d.piccol ? " background-color: " + d.piccol + "; color: " + ink(d.piccol) + ";" : "") + (pic ? " background-image: " + pic + ";" : "");
@@ -75,13 +85,13 @@
         L.push((n > 1 ? all.map(function (c) { return "#workskin ." + c + " " + tail; }).join(",\n") : list(all, tail)) + " { " + body(v) + " }");
       });
     }
-    same(function (a) { return url((apps[a.key] || {}).pic); }, false, ".pfp." + p, function (u) { return "background-image: " + u + ";"; });
+    same(function (a) { return picture((apps[a.key] || {}).pic); }, false, ".pfp." + p, function (u) { return "background-image: " + u + ";"; });
     // a different circle colour on an app, with its initials in black or white to match
     same(function (a) { var c = t((apps[a.key] || {}).col); return /^#[0-9a-f]{6}$/i.test(c) ? c : ""; }, false, ".pfp." + p, function (c) { return "background-color: " + c + "; color: " + ink(c) + ";"; });
     // the initials don't show over a picture on an app
     if (ini) {
       var hide = [];
-      APPS.forEach(function (a) { if (url((apps[a.key] || {}).pic)) hide = hide.concat(sel(a)); });
+      APPS.forEach(function (a) { if (picture((apps[a.key] || {}).pic)) hide = hide.concat(sel(a)); });
       if (hide.length) L.push(list(hide, ".pfp." + p + "::before") + " { display: none; }");
     }
     if (use("wa") || use("dc")) L.push("#workskin .wa .who." + p + ", #workskin .wa .quote:has(." + p + ") b, #workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.namecol + "; }");
@@ -98,7 +108,7 @@
     if (name) L.push("#workskin .name." + p + "::before { content: " + str(name) + "; }");
     same(function (a) { return t((apps[a.key] || {}).name); }, true, ".name." + p + "::before", function (n) { return "content: " + str(n) + ";"; });
     (d.saved || []).forEach(function (s) {
-      var o = slugify(s.owner), as = t(s.as), u = url(s.pic);
+      var o = slugify(s.owner), as = t(s.as), u = picture(s.pic);
       if (o && as) L.push("#workskin .pov-" + o + " .name." + p + "::before { content: " + str(as) + "; }");
       if (o && u) L.push("#workskin .pov-" + o + " .pfp." + p + " { background-image: " + u + "; }");
     });
@@ -111,7 +121,7 @@
       var acc = slugify(x.acc), a = app(x.app);
       if (!acc || !a || !sel(a, true).length) return;
       acc = "acc-" + acc;
-      var k = "." + p + "." + acc, all = sel(a, true), u = url(x.pic), xn = t(x.name), xh = h(x.handle);
+      var k = "." + p + "." + acc, all = sel(a, true), u = picture(x.pic), xn = t(x.name), xh = h(x.handle);
       var shape = a.key !== "tb" || !use("tb") ? "" : x.sq ? "15%" : d.tbsq ? "50%" : "";
       if (u || xn || xh || shape) L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s extra " + (a.key === "gm" ? "email address" : a.label + " account") + ": " + acc + " */");
       if (u) L.push(list(all, ".pfp" + k) + " { background-image: " + u + "; }");
@@ -119,8 +129,10 @@
       if (xn) L.push(list(all, ".name" + k + "::before") + " { content: " + str(xn) + "; }");
       if (xh) L.push(a.key === "gm" ? "#workskin .email" + k + "::after { content: " + str(xh) + "; }" : list(all, ".handle" + k + "::after") + " { content: " + str(xh) + "; }");
     });
-    var wp = url(d.wallpic);
-    if (wp && use("wa")) L.push("#workskin .mob.wa.pov-" + slug + " { background-color: " + (d.wallcol || d.wallcolDefault || "#dfeaf6") + "; background-image: " + wp + "; background-size: cover; background-position: center; }");
+    var wp = url(d.wallpic), wg = grad(d.wallpic);
+    // a gradient fills the whole background, so it's the only setting
+    if (wg && use("wa")) L.push("#workskin .mob.wa.pov-" + slug + " { background: " + wg + "; }");
+    else if (wp && use("wa")) L.push("#workskin .mob.wa.pov-" + slug + " { background-color: " + (d.wallcol || d.wallcolDefault || "#dfeaf6") + "; background-image: " + wp + "; background-size: cover; background-position: center; }");
     else if (d.wallcol && use("wa")) L.push("#workskin .mob.wa.pov-" + slug + " { background: " + d.wallcol + "; }");
     return { css: L.join("\n"), slug: slug, p: p, name: name || slug };
   }
@@ -139,7 +151,10 @@
     });
     function prop(body, name) { var m = body.match(new RegExp("(?:^|;)\\s*" + name + ":\\s*([^;]+)")); return m ? m[1].trim() : ""; }
     function content(body) { var m = body.match(/content:\s*"((?:[^"\\]|\\.)*)"/); return m ? m[1].replace(/\\(.)/g, "$1") : ""; }
-    function link(body) { var m = body.match(/background-image:\s*url\(([^)]+)\)/); return m ? m[1].trim() : ""; }
+    function link(body) {
+      var m = body.match(/background-image:\s*url\(([^)]+)\)/); if (m) return m[1].trim();
+      var g = prop(body, "background-image"); return grad(g) || "";
+    }
     function account(acc, app) {
       var x = d.accounts.filter(function (a) { return a.acc === acc; })[0];
       if (!x) { x = { acc: acc, app: app || "ig", pic: "", name: "", handle: "", sq: false }; d.accounts.push(x); }
@@ -153,6 +168,7 @@
       if (wall.test(sel) && !me.test(sel)) {
         d.wallpic = link(body);
         d.wallcol = prop(body, "background-color") || prop(body, "background");
+        if (grad(d.wallcol)) { d.wallpic = d.wallcol; d.wallcol = ""; }
         return;
       }
       if (!me.test(sel)) return;
@@ -212,5 +228,5 @@
     return d;
   }
 
-  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, url: url };
+  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, url: url, pic: picture };
 })();
