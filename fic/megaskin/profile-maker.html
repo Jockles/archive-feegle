@@ -28,6 +28,9 @@
     .pm table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
     .pm th, .pm td { text-align: left; padding: 3px 4px; vertical-align: middle; }
     .pm td input { width: 100%; box-sizing: border-box; padding: 4px 5px; font: inherit; }
+    .pm td.pm-nowrap { white-space: nowrap; }
+    .pm td.pm-nowrap input { width: auto; }
+    .pm td.pm-nowrap input[type=color] { width: 2em; height: 1.6em; }
     .pm button { font: inherit; padding: 4px 10px; cursor: pointer; }
     .pm textarea { width: 100%; box-sizing: border-box; height: 18em; font-family: monospace; font-size: 0.8em; }
     .pm-preview #workskin > div { margin-bottom: 14px; }
@@ -89,7 +92,9 @@
         <div class="tut-lab"><label for="pic">Picture link</label> <span class="tut-help" tabindex="0"><span>Optional. A picture for their circle in every app. Upload the picture somewhere like squidge.org first, then copy the link to the picture itself (it usually ends in .jpg or .png) and paste it here.</span></span></div>
         <input type="url" id="pic" placeholder="https://..." value="https://images.squidge.org/images/2026/12/05/stanpfp.png">
         <label for="piccol">Circle colour (shows when there's no picture, or while it loads)</label>
-        <div class="tut-row"><input type="color" id="piccol" value="#c06a1f"> <span class="tut-help" tabindex="0"><span>Press the colour to pick a new one. With no picture, the circle shows this colour with their first letter in it.</span></span></div>
+        <div class="tut-row"><input type="color" id="piccol" value="#c06a1f"> <span class="tut-help" tabindex="0"><span>Press the colour to pick a new one. With no picture, the circle shows this colour, with their initials in it if you type some below.</span></span></div>
+        <div class="tut-lab"><label for="initials">Initials</label> <span class="tut-help" tabindex="0"><span>Optional. A few letters in their circle, like HP, for when they don't have a picture. They're black or white, whichever is easier to read on the circle colour. Leave it empty for a plain circle. On an app where they have a different picture, the initials are hidden for you.</span></span></div>
+        <input type="text" id="initials" maxlength="4" style="width: 6em">
         <label for="namecol">Name colour (WhatsApp group names and Discord usernames)</label>
         <div class="tut-row"><input type="color" id="namecol" value="#d2782a"> <span class="tut-help" tabindex="0"><span>The colour of their name in WhatsApp groups and on Discord. Pick one that's easy to read on both light and dark backgrounds.</span></span></div>
         <div class="tut-lab"><label for="handle">Handle (leave off the @)</label> <span class="tut-help" tabindex="0"><span>Their username on apps like Twitter, Instagram and Tumblr. Leave off the @, it's added for you.</span></span></div>
@@ -99,10 +104,10 @@
       </fieldset>
 
       <fieldset>
-        <legend>Different on one app <span class="tut-help" tabindex="0"><span>Optional. Maybe they use a different picture on Instagram, or a different name on Discord. Fill in only the boxes that are different, on the app's row. Empty boxes use the basics.</span></span></legend>
+        <legend>Different on one app <span class="tut-help" tabindex="0"><span>Optional. Maybe they use a different picture on Instagram, or a different name on Discord. Fill in only the boxes that are different, on the app's row. Empty boxes use the basics. For a different circle colour, tick the box in 'Circle' and pick the colour.</span></span></legend>
         <p class="hint">Only fill in the ones that are different from the basics.</p>
         <table>
-          <thead><tr><th>App</th><th>Picture link</th><th>Name</th><th>Handle</th></tr></thead>
+          <thead><tr><th>App</th><th>Picture link</th><th>Circle</th><th>Name</th><th>Handle</th></tr></thead>
           <tbody id="apps"></tbody>
         </table>
         <div class="tut-lab"><label for="dccol">Different name colour on Discord</label> <span class="tut-help" tabindex="0"><span>Tick the box, then pick the colour.</span></span></div>
@@ -162,7 +167,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=13"></script>
+<script src="profile-css.js?v=14"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -171,7 +176,7 @@ Tutorial([
   { title: "Their name", target: "#name",
     text: "<p>Type your character's name in <b>'Name'</b>, over Stan. The <b>'Profile class'</b> under it fills itself in.</p>" },
   { title: "Their picture", target: "#pic",
-    text: "<p>If you have a picture for them, paste its link in <b>'Picture link'</b>. If not, leave it empty and they get a coloured circle with their first letter.</p>" },
+    text: "<p>If you have a picture for them, paste its link in <b>'Picture link'</b>. If not, leave it empty and they get a coloured circle. Type a few letters in <b>'Initials'</b> to put them in it.</p>" },
   { title: "Their colours", target: "#piccol",
     text: "<p>Press <b>'Circle colour'</b> to pick the colour of their circle, then <b>'Name colour'</b> for their name in group chats.</p>" },
   { title: "Their accounts", target: "#handle",
@@ -196,6 +201,7 @@ Tutorial([
     var tr = document.createElement("tr");
     tr.innerHTML = "<td>" + a.label + "</td>" +
       '<td><input type="url" id="pic-' + a.key + '" placeholder="https://..." aria-label="' + a.label + ' picture link"></td>' +
+      '<td class="pm-nowrap"><input type="checkbox" id="colon-' + a.key + '" aria-label="Different circle colour on ' + a.label + '"><input type="color" id="col-' + a.key + '" value="#888888" aria-label="' + a.label + ' circle colour"></td>' +
       '<td><input type="text" id="name-' + a.key + '" aria-label="' + a.label + ' name"></td>' +
       (a.nohandle ? "<td></td>" : '<td><input type="text" id="handle-' + a.key + '" aria-label="' + a.label + ' handle"></td>');
     apps.appendChild(tr);
@@ -250,12 +256,12 @@ Tutorial([
   function build() {
     var apps = {};
     APPS.forEach(function (a) {
-      apps[a.key] = { pic: $("pic-" + a.key).value, name: $("name-" + a.key).value,
+      apps[a.key] = { pic: $("pic-" + a.key).value, col: $("colon-" + a.key).checked ? $("col-" + a.key).value : "", name: $("name-" + a.key).value,
         handle: $("handle-" + a.key) ? $("handle-" + a.key).value : "" };
     });
     return MegaskinProfile.css({
       name: $("name").value, slug: $("slug").value, pic: $("pic").value,
-      piccol: noPiccol ? "" : $("piccol").value, namecol: $("namecol").value,
+      piccol: noPiccol ? "" : $("piccol").value, initials: $("initials").value, namecol: $("namecol").value,
       handle: $("handle").value, email: $("email").value, apps: apps,
       dccol: $("dccolon").checked ? $("dccol").value : "", dctag: $("dctag").value, dctagemoji: $("dctagemoji").value, dctagpic: $("dctagpic").value, tbsq: $("tbsq").checked,
       saved: Array.prototype.map.call($("saved").children, function (tr) {
@@ -436,10 +442,11 @@ Tutorial([
     set("name", d.name || m[1]); set("slug", m[1]); slugTouched = true;
     set("pic", d.pic); $("piccol").value = /^#[0-9a-f]{6}$/i.test(d.piccol) ? d.piccol : "#888888";
     $("namecol").value = /^#[0-9a-f]{6}$/i.test(d.namecol) ? d.namecol : "#666666";
-    set("handle", d.handle); set("email", d.email);
+    set("initials", d.initials); set("handle", d.handle); set("email", d.email);
     APPS.forEach(function (a) {
       var x = d.apps[a.key] || {};
       set("pic-" + a.key, x.pic); set("name-" + a.key, x.name);
+      $("colon-" + a.key).checked = /^#[0-9a-f]{6}$/i.test(x.col || ""); if ($("colon-" + a.key).checked) $("col-" + a.key).value = x.col;
       if ($("handle-" + a.key)) set("handle-" + a.key, x.handle);
     });
     $("dccolon").checked = !!d.dccol; if (d.dccol) $("dccol").value = d.dccol;
