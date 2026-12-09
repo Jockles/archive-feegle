@@ -59,6 +59,7 @@
   var style = document.createElement("style");
   style.textContent = [
     ".sh-tool { margin: 10px 0 12px; }",
+    ".sh-panel { min-width: 0; }",
     ".sh-tool p { margin: 0 0 8px; }",
     ".sh-tool-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 4px 12px; margin: 0 0 10px; }",
     ".sh-tool-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-end; margin: 0 0 8px; }",
@@ -189,6 +190,52 @@
         Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"), function (btn) {
           btn.addEventListener("click", function () { var k = btn.getAttribute("data-pick"); if (FIC[k]) { get("app").value = k; make(); } });
         });
+        make();
+      });
+    });
+  });
+
+  // ---------- 3. the mini Profile Maker ----------
+  lazy("sh-tool-profile", function (box, fail) {
+    need(FILES.profile, function () { return !!window.MegaskinProfile; }, function (err) {
+      if (err) return fail();
+      need(FILES.fic, function () { return !!window.MegaskinFB; }, function (err2) {
+        if (err2 || !window.MegaskinFB) return fail();
+        var MP = window.MegaskinProfile, F = window.MegaskinFB;
+        box.innerHTML = '<div class="sh-tool-row"><label>Name <input type="text" data-f="name" value="Hayden"></label><label>Handle <input type="text" data-f="handle" value="haydenpike"></label></div>' +
+          '<div class="sh-tool-row"><label>Picture link (optional) <input type="text" data-f="pic" placeholder="https://..."></label></div>' +
+          '<div class="sh-tool-row"><label>Or initials <input type="text" data-f="initials" value="HP"></label><label>Circle colour <input type="color" data-f="piccol" value="#3b5ea8"></label><label>Name colour <input type="color" data-f="namecol" value="#4f74c4"></label></div>' +
+          '<div class="sh-tool-preview"></div>' +
+          '<p><button type="button" class="sh-tool-copy">Copy the CSS</button> <span class="sh-tool-note" role="status"></span></p>' +
+          '<textarea class="sh-tool-out" readonly aria-label="Your profile\'s CSS"></textarea>' +
+          "<p>Paste it at the end of your skin. Then use its class, <code class='sh-tool-class'>pfp-hayden</code>, in place of the name and picture.</p>" +
+          "<p>Different pictures or names in each app, more accounts, ticks, Discord tags and more are in the full tool.</p>" +
+          '<p><a href="profile-maker.html">Open the full Profile Maker</a></p>';
+        var get = function (k) { return box.querySelector('[data-f="' + k + '"]').value.trim(); };
+        var style = document.createElement("style");
+        document.head.appendChild(style);
+        var make = function () {
+          var name = get("name") || "Character";
+          var out = MP.css({ name: name, slug: name, pic: get("pic"), piccol: get("piccol"), initials: get("initials"), namecol: get("namecol"), handle: get("handle"), apps: {} });
+          box.querySelector(".sh-tool-out").value = out.css;
+          box.querySelector(".sh-tool-class").textContent = out.p;
+          // the preview: a WhatsApp group message (it shows the picture and the name colour) and a tweet, with their profile
+          style.textContent = out.css;
+          var st = F.start(), you = F.char("Kip"), them = F.char(name);
+          you.colour = "7"; you.initials = "KG";
+          them.kind = "new"; them.prof.slug = out.slug; them.prof.handle = get("handle");
+          st.cast.push(you, them);
+          var chat = F.block("wa");
+          chat.pov = you.id; chat.group = true; chat.title = "The team"; chat.theme = "theme-dark";
+          chat.msgs.push(F.msg(them.id, "Who's driving tonight?", ""));
+          var tweet = F.block("twone");
+          tweet.theme = "theme-dark";
+          tweet.msgs.push(F.msg(them.id, "Game day!", ""));
+          st.blocks.push(chat, tweet);
+          box.querySelector(".sh-tool-preview").innerHTML = F.html(st);
+        };
+        box.addEventListener("input", make);
+        box.querySelector(".sh-tool-copy").addEventListener("click", function () { copyBox(box.querySelector(".sh-tool-out"), box.querySelector(".sh-tool-note")); });
         make();
       });
     });
