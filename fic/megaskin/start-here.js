@@ -212,7 +212,8 @@
           '<div class="sh-tool-preview"></div>' +
           '<p><button type="button" class="sh-tool-copy">Copy the CSS</button> <span class="sh-tool-note" role="status"></span></p>' +
           '<textarea class="sh-tool-out" readonly aria-label="Your profile\'s CSS"></textarea>' +
-          "<p>Paste it at the end of your skin. Then use its class, <code class='sh-tool-class'>pfp-hayden</code>, in place of the name and picture.</p>" +
+          "<p>This is a whole profile, the same as the full Profile Maker writes, and it works in every app. Paste it at the end of your skin.</p>" +
+          "<p>Then, in the HTML, use the one class <code class='sh-tool-class'>pfp-hayden</code> wherever their name, handle or picture goes, in place of typing them.</p>" +
           "</fieldset>" +
           "<p>Different pictures or names in each app, more accounts, ticks, Discord tags and more are in the full tool.</p>" +
           '<p><a href="profile-maker.html">Open the full Profile Maker</a></p>';
