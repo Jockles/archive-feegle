@@ -53,9 +53,10 @@
   <h2>Skin Builder</h2>
   <div class="tut-intro">
     <div>
-    <p>Tick the apps you want, paste in your profiles, and this puts together a work skin with only those apps and only your characters. The example profiles from the tutorial are taken out. The core is always in, because every app needs it.</p>
+    <p>Tick the apps you want, paste in any profiles, and this puts together a work skin with only those apps and only your characters. The core is always in, because every app needs it.</p>
+    <p>The tutorial's example profiles (Stan, Rose, Ilya and the rest) are only samples, so they're taken out. Leaving them out changes nothing about how your own chats look.</p>
     <p>Nothing you paste leaves your browser. When you're done, copy the skin or download it, and paste it into the CSS box of a work skin on AO3.</p>
-    <p>Don't need your own profiles yet? Here's the whole thing with no profiles in it: the <a href="megaskin-no-profiles.css">full megaskin</a>, and the <a href="css/core-no-profiles.css">core on its own</a>.</p>
+    <p>Don't need your own profiles yet? Here's the whole thing with no profiles in it: the <a href="megaskin-no-profiles.css">full megaskin</a>, and the <a href="css/core-no-profiles.css">core on its own</a>. Your chats look exactly the same in it as in a skin with the examples.</p>
     </div>
     <aside class="tut-box">
       <p><button type="button" class="tut-btn" data-tutorial>Tutorial</button> <button type="button" class="tut-btn" data-helptext>Help text</button></p>
@@ -74,7 +75,8 @@
       </fieldset>
 
       <fieldset id="profiles-box">
-        <legend>Your profiles <span class="tut-help" tabindex="0"><span>Paste the CSS for your characters here: the profiles from the Profile Maker, or the CSS file the Fic Builder saves. If you paste a whole skin, only its profiles are kept. Leave it empty for a skin with no profiles.</span></span></legend>
+        <legend>Your profiles <span class="tut-help" tabindex="0"><span>Paste the CSS for your characters here: the profiles from the Profile Maker, or the CSS file the Fic Builder saves. If you paste a whole skin, only its profiles are kept. Leave it empty for a skin with no profiles: one-off characters need none.</span></span></legend>
+        <p class="hint">Profiles are optional. They're shortcuts for characters who show up a lot, so their name, picture and handles are set once and used in every chat and app. Make them in the <a href="profile-maker.html">Profile Maker</a>. Everyone else, like a crowd of one-tweet accounts, can be a one-off, typed straight into the chat with no CSS. Your chats look the same either way. Need a new profile later? Paste it at the end of your skin on AO3, no need to make the skin again.</p>
         <textarea id="profiles" aria-label="Your profiles" placeholder="/* PROFILE: Stan */&#10;#workskin .pfp.pfp-stan { ... }"></textarea>
         <p><label>Or open a CSS file: <input type="file" id="open-css" accept=".css,text/css,text/plain"></label></p>
         <p class="hint" id="found" role="status"></p>
@@ -110,9 +112,9 @@
 <script>
 Tutorial([
   { title: "Make a skin", target: "#apps-box",
-    text: "<p>This makes a work skin with only the apps you use. Tick each app that's in your fic. The core is always in.</p>" },
+    text: "<p>This makes a work skin with only the apps you use. Tick each app that's in your fic. The core is always in.</p><p>Profiles come next, and they're optional: shortcuts for characters who show up a lot. Anyone else can be a one-off with no CSS, and the chats look the same either way.</p>" },
   { title: "Add your profiles", target: "#profiles-box",
-    text: "<p>Paste your characters' profiles into <b>'Your profiles'</b>, or open the CSS file the Fic Builder saved. No profiles yet? Make them in the <a href=\"profile-maker.html\">Profile Maker</a>, or leave this empty.</p>" },
+    text: "<p>Paste your characters' profiles into <b>'Your profiles'</b>, or open the CSS file the Fic Builder saved. No profiles yet? Make them in the <a href=\"profile-maker.html\">Profile Maker</a>, or leave this empty. You can paste more at the end of your skin on AO3 later.</p>" },
   { title: "Light, dark or both", target: "#mode-box",
     text: "<p>Only using light chats, or only dark ones? Pick it under <b>'Light and dark'</b> and the skin gets shorter. Not sure? Leave it on <b>'Both'</b>.</p>" },
   { title: "Copy your skin", target: "#copy",
