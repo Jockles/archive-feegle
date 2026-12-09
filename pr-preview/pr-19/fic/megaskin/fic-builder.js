@@ -727,8 +727,9 @@
   // tags go on name lines only, not in replies
   function dcTag(c, reply) {
     if (!b0 || b0.dcTags === false || reply) return "";
-    if (isProfile(c)) return t(c.prof.dctag) || t(c.prof.dctagpic) ? '<span class="dc-tag pfp-' + slugOf(c) + '"></span>' : "";
-    return t(c.dctag) ? ' <span class="dc-tag">' + esc(t(c.dctag)) + "</span>" : "";
+    // a profile's own tag, then a tag typed in the cast (a profile can have both, and then both show)
+    var own = isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic)) ? '<span class="dc-tag pfp-' + slugOf(c) + '"></span>' : "";
+    return own + (t(c.dctag) ? ' <span class="dc-tag">' + esc(t(c.dctag)) + "</span>" : "");
   }
   function dcColour(c) { return isProfile(c) ? "pfp-" + slugOf(c) : colourClass(c); }
   // Discord's own ways of marking up words: ||spoiler||, `code`, <@someone>, <@!you>, <@&role>, <#channel>, **bold** and *italics*
@@ -3153,6 +3154,7 @@
     "cast.N.tbhandle": "Their Tumblr blog name. Leave it empty to use their name in small letters, with dashes for spaces.",
     "cast.N.tbsq": "Tumblr pictures are round by default. Tick this for a square with rounded corners instead, like some Tumblr blogs.",
     "cast.N.dctag": "The little badge after their name on Discord: an emoji, then 3 or 4 letters, like ❤️ PUCK. Leave it empty for no tag.",
+    "cast.N.dctag:prof": "A server tag typed straight into the chat, like ❤️ PUCK, for this fic only. It doesn't change their profile. If their profile already has a tag, they'll both show. To change the profile's own tag, use 'More profile options' below.",
     "cast.N.prof.apps.tw.name": "Their name on Twitter/X, if it isn't the same as above. Leave a box empty to use the one above.",
     "cast.N.prof.apps.ig.name": "Their name on Instagram, if it isn't the same as above. Leave a box empty to use the one above.",
     "cast.N.prof.apps.tb.name": "Their name on Tumblr, if it isn't the same as above. Leave a box empty to use the one above.",
@@ -3427,6 +3429,11 @@
         h.push('<p class="hint">' + (changed(c) ? "<b>Changed.</b> The new version is in the profile CSS to copy: swap it for the old one in your work skin." :
           "Change anything below and the updated profile goes in the profile CSS to copy. Leave it as it is to just use it.") + "</p>");
       } else h.push('<div class="fb-row"><span>pfp-</span>' + field(Q + ".slug", "", { ph: MP.slugify(c.name) || "name" }) + "</div>");
+      // a tag typed into the Discord chats, as well as (or instead of) one in the profile
+      if (S.blocks.some(function (b) { return b.type === "dc"; })) {
+        h.push(field(P + ".dctag", "Discord server tag, typed in the chat", { ph: "❤️ PUCK", help: "prof" }));
+        if (t(c.dctag) && (t(c.prof.dctag) || t(c.prof.dctagpic))) h.push('<p class="hint">Their profile has a server tag too, so they\'ll both show.</p>');
+      }
       h.push(field(Q + ".pic", "Picture link", { type: "url", ph: "https://..." }));
       h.push('<div class="fb-grid"><div>' + field(Q + ".piccol", "Circle colour", { type: "color" }) + "</div><div>" +
         field(Q + ".namecol", "Name colour", { type: "color" }) + "</div></div>");
@@ -4282,7 +4289,7 @@
     // emojis, server tags and changed pictures
     var mo = [];
     if (b.dcTags === undefined) b.dcTags = true;
-    if (S.cast.some(function (c) { return isProfile(c) ? t(c.prof.dctag) || t(c.prof.dctagpic) : t(c.dctag); })) mo.push(field(P + ".dcTags", "Server tags after names", { type: "check" }));
+    if (S.cast.some(function (c) { return t(c.dctag) || (isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic))); })) mo.push(field(P + ".dcTags", "Server tags after names", { type: "check" }));
     mo.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
     h.push(grp(b, P, "grpEmoji", "Server emoji you reuse", field(P + ".dcEmojis", "Server emoji, one per line (then type :name: in a message or a reaction)", { type: "area", rows: 2, ph: ":puck: https://..." }), t(b.dcEmojis)));
     h.push(grp(b, P, "grpMore", "More", mo.join(""), t(b.altPics) || b.dcTags === false));
@@ -5833,9 +5840,10 @@
       var c = dcWho(wl); looks(c, av);
       // a profile with a server tag and none here: the chat leaves tags off
       if (isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic)) && !wl.querySelector(".dc-tag")) b.dcTags = false;
-      // a typed tag, for someone with no profile
+      // a typed tag, for someone with no profile, or a profile character (as well as any tag their profile has)
       var tg = wl.querySelector(":scope > span.dc-tag:not([class*=pfp-])");
-      if (!isProfile(c)) { if (tg && fresh.indexOf(c.id) >= 0) c.dctag = tg.textContent; else if (!tg && t(c.dctag)) b.dcTags = false; }
+      if (tg && (fresh.indexOf(c.id) >= 0 || (isProfile(c) && !t(c.dctag)))) c.dctag = tg.textContent;
+      else if (!tg && t(c.dctag) && !wl.querySelector(".dc-tag")) b.dcTags = false;
       var tm = wl.querySelector(".time"), first = true, start = b.msgs.length;
       function msg() { m = newMsg(c.id, ""); if (first) { m.time = tm ? tm.textContent : ""; m.bot = !!wl.querySelector(".dc-bot"); } first = false; b.msgs.push(m); return m; }
       function msgWords(p) {
