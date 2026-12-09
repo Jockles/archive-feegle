@@ -86,7 +86,7 @@
         var partOf = function (label) { return SK.parts.filter(function (p) { return p.label === label || p.label.indexOf(label + " (") === 0; })[0]; };
         box.innerHTML = '<p>Tick the apps you want:</p><div class="sh-tool-apps">' +
           APPS.map(function (a) { return '<label><input type="checkbox" value="' + a[0] + '"' + (a[0] === mine ? " checked" : "") + "> " + esc(a[1]) + "</label>"; }).join("") + "</div>" +
-          '<div class="sh-tool-row"><label>Light and dark <select class="sh-tool-mode"><option value="both">Both, to match the reader</option><option value="light">Only light</option><option value="dark">Only dark</option></select></label></div>' +
+          '<div class="sh-tool-row"><label>Light and dark <select class="sh-tool-mode"><option value="both">Both, to match the reader</option><option value="light">Only light</option><option value="dark">Only dark</option></select></label><label class="sh-tool-ck"><input type="checkbox" class="sh-tool-notes"> With the notes</label></div>' +
           '<p><button type="button" class="sh-tool-copy">Copy the CSS</button> <span class="sh-tool-note" role="status"></span></p>' +
           '<textarea class="sh-tool-out" readonly aria-label="Your skin\'s CSS"></textarea>' +
           '<p class="sh-tool-size"></p>' +
@@ -104,7 +104,11 @@
           var css = MS.build(SK, picked, "", "Skin Builder").css, mode = box.querySelector(".sh-tool-mode").value;
           if (mode === "light") css = MS.lightOnly(css);
           if (mode === "dark") css = MS.darkOnly(css);
-          if (MS.ao3Size(css) > MS.AO3_MAX) css = MS.noNotes(css);
+          // without the notes (the default) it keeps just the first note, the one that says what's in the skin
+          if (!box.querySelector(".sh-tool-notes").checked || MS.ao3Size(css) > MS.AO3_MAX) {
+            var top = css.indexOf("*/") + 2;
+            css = css.slice(0, top) + "\n\n" + MS.noNotes(css.slice(top));
+          }
           out.value = css;
           box.querySelector(".sh-tool-size").textContent = (picked.length ? "" : "Just the core, with no apps. ") + n(MS.ao3Size(css)) + " characters, of the " + n(MS.AO3_MAX) + " AO3 allows.";
         };
