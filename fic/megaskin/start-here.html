@@ -16,6 +16,11 @@
     .sh-app { margin: 0 0 12px; }
     .sh-app > summary { cursor: pointer; font-weight: bold; }
     .sh-preview { margin: 12px 0; }
+    .sh-plain { margin: 12px 0; padding: 4px 12px; border: 1px dashed var(--rule); border-radius: 6px; }
+    .sh-plain[hidden], .sh-plainbar[hidden] { display: none; }
+    .sh-plainbar { margin: 12px 0 0; font-size: 0.9em; color: var(--muted); }
+    .sh-style-btn { font: inherit; font-size: 0.9em; padding: 0.25em 0.75em; cursor: pointer; color: #2a2a2a; background: linear-gradient(#fff 2%, #ddd 95%, #bbb 100%); border: 1px solid #bbb; border-bottom-color: #aaa; border-radius: 0.25em; box-shadow: none; }
+    .sh-style-btn:hover, .sh-style-btn:focus { color: #900; border-top-color: #999; border-left-color: #999; box-shadow: inset 2px 2px 2px #bbb; }
     .sh-fields { display: flex; flex-direction: column; gap: 8px; }
     .sh-group { padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--box-fill); }
     .sh-row { display: flex; gap: 10px; }
@@ -244,6 +249,7 @@
   <div id="workskin">
   <details class="sh-app" id="app-imsg" data-app="imsg">
     <summary>Your first iMessage</summary>
+    <p class="sh-plainbar" hidden>This is how it looks with the creator's style hidden. <button type="button" class="sh-style-btn">Show Creator's Style</button></p>
     <div class="sh-preview">
       <div class="mob imsg">
         <p class="mob-header">Ilya<span class="hide"> - </span><span>iMessage</span></p>
@@ -253,6 +259,7 @@
         </div>
       </div>
     </div>
+    <div class="sh-plain" hidden></div>
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
@@ -297,6 +304,8 @@
       <div class="sh-body">
         <p>The point of view character's name is hidden in the chat, but it's still there at the start of each of their messages, so readers always know who's talking.</p>
         <p>Hidden parts (anything in a <code>hide</code> span, and the words behind icons) are read out by screen readers, and show when a reader turns on <em>Hide Creator's Style</em> or downloads the fic.</p>
+        <p class="js-only">To see this example the way those readers do, press the button. Press it again to put the skin back.</p>
+        <p class="js-only"><button type="button" class="sh-style-btn">Hide Creator's Style</button></p>
       </div>
     </details>
     </div>
@@ -304,6 +313,7 @@
 
   <details class="sh-app" id="app-wa" data-app="wa">
     <summary>Your first WhatsApp</summary>
+    <p class="sh-plainbar" hidden>This is how it looks with the creator's style hidden. <button type="button" class="sh-style-btn">Show Creator's Style</button></p>
     <div class="sh-preview">
       <div class="mob wa">
         <p class="mob-header">
@@ -323,6 +333,7 @@
         </div>
       </div>
     </div>
+    <div class="sh-plain" hidden></div>
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
@@ -376,6 +387,8 @@
       <div class="sh-body">
         <p>The point of view character's name is hidden in the chat, but it's still there at the start of each of their messages, so readers always know who's talking.</p>
         <p>Hidden parts (anything in a <code>hide</code> span, and the words behind icons) are read out by screen readers, and show when a reader turns on <em>Hide Creator's Style</em> or downloads the fic.</p>
+        <p class="js-only">To see this example the way those readers do, press the button. Press it again to put the skin back.</p>
+        <p class="js-only"><button type="button" class="sh-style-btn">Hide Creator's Style</button></p>
       </div>
     </details>
     </div>
@@ -383,6 +396,7 @@
 
   <details class="sh-app" id="app-gr" data-app="gr">
     <summary>Your first Grindr</summary>
+    <p class="sh-plainbar" hidden>This is how it looks with the creator's style hidden. <button type="button" class="sh-style-btn">Show Creator's Style</button></p>
     <div class="sh-preview">
       <div class="mob gr">
         <p class="mob-header">
@@ -400,6 +414,7 @@
         </div>
       </div>
     </div>
+    <div class="sh-plain" hidden></div>
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
@@ -451,6 +466,8 @@
       <div class="sh-body">
         <p>The point of view character's name is hidden in the chat, but it's still there at the start of each of their messages, so readers always know who's talking.</p>
         <p>Hidden parts (anything in a <code>hide</code> span, and the words behind icons) are read out by screen readers, and show when a reader turns on <em>Hide Creator's Style</em> or downloads the fic.</p>
+        <p class="js-only">To see this example the way those readers do, press the button. Press it again to put the skin back.</p>
+        <p class="js-only"><button type="button" class="sh-style-btn">Hide Creator's Style</button></p>
       </div>
     </details>
     </div>
@@ -458,6 +475,7 @@
 
   <details class="sh-app" id="app-tw" data-app="tw">
     <summary>Your first Twitter/X</summary>
+    <p class="sh-plainbar" hidden>This is how it looks with the creator's style hidden. <button type="button" class="sh-style-btn">Show Creator's Style</button></p>
     <div class="sh-preview">
       <div class="mob tw post">
         <p class="top">
@@ -469,6 +487,7 @@
         <p class="text">I am learning Welsh now. Do not ask why.</p>
       </div>
     </div>
+    <div class="sh-plain" hidden></div>
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
@@ -512,6 +531,8 @@
       <div class="sh-body">
         <p>A space is hidden between the picture circle and the name, so the plain text doesn't run the initials into the name.</p>
         <p>Hidden parts (anything in a <code>hide</code> span, and the words behind icons) are read out by screen readers, and show when a reader turns on <em>Hide Creator's Style</em> or downloads the fic.</p>
+        <p class="js-only">To see this example the way those readers do, press the button. Press it again to put the skin back.</p>
+        <p class="js-only"><button type="button" class="sh-style-btn">Hide Creator's Style</button></p>
       </div>
     </details>
     <details class="sh-callout info">
@@ -530,6 +551,7 @@
 
   <details class="sh-app" id="app-ig" data-app="ig">
     <summary>Your first Instagram</summary>
+    <p class="sh-plainbar" hidden>This is how it looks with the creator's style hidden. <button type="button" class="sh-style-btn">Show Creator's Style</button></p>
     <div class="sh-preview">
       <div class="mob ig post">
         <p class="top">
@@ -540,6 +562,7 @@
         <p class="caption"><b>RoseLandry</b> made enough for the whole committee. nobody came.</p>
       </div>
     </div>
+    <div class="sh-plain" hidden></div>
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
@@ -584,6 +607,8 @@
       <div class="sh-body">
         <p>The photo is described in square brackets, so readers who can't see a picture still know what's in it.</p>
         <p>Hidden parts (anything in a <code>hide</code> span, and the words behind icons) are read out by screen readers, and show when a reader turns on <em>Hide Creator's Style</em> or downloads the fic.</p>
+        <p class="js-only">To see this example the way those readers do, press the button. Press it again to put the skin back.</p>
+        <p class="js-only"><button type="button" class="sh-style-btn">Hide Creator's Style</button></p>
       </div>
     </details>
     <details class="sh-callout info">
@@ -603,6 +628,7 @@
 
   <details class="sh-app" id="app-tb" data-app="tb">
     <summary>Your first Tumblr</summary>
+    <p class="sh-plainbar" hidden>This is how it looks with the creator's style hidden. <button type="button" class="sh-style-btn">Show Creator's Style</button></p>
     <div class="sh-preview">
       <div class="mob tb post">
         <p class="top">
@@ -618,6 +644,7 @@
         <p class="tb-tags">#cats</p>
       </div>
     </div>
+    <div class="sh-plain" hidden></div>
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
@@ -667,6 +694,8 @@
       <div class="sh-body">
         <p>Nothing is hidden in this example. If you add a picture, describe it in its <code>alt</code> text so every reader knows what's in it.</p>
         <p>Hidden parts (anything in a <code>hide</code> span, and the words behind icons) are read out by screen readers, and show when a reader turns on <em>Hide Creator's Style</em> or downloads the fic.</p>
+        <p class="js-only">To see this example the way those readers do, press the button. Press it again to put the skin back.</p>
+        <p class="js-only"><button type="button" class="sh-style-btn">Hide Creator's Style</button></p>
       </div>
     </details>
     <details class="sh-callout info">
@@ -685,6 +714,7 @@
 
   <details class="sh-app" id="app-mail" data-app="mail">
     <summary>Your first Email</summary>
+    <p class="sh-plainbar" hidden>This is how it looks with the creator's style hidden. <button type="button" class="sh-style-btn">Show Creator's Style</button></p>
     <div class="sh-preview">
       <div class="mob mail">
         <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Charity gala - forms to sign</p>
@@ -695,6 +725,7 @@
         </div>
       </div>
     </div>
+    <div class="sh-plain" hidden></div>
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
@@ -738,6 +769,8 @@
       <div class="sh-body">
         <p>A dash is hidden between the window buttons and the subject at the top, so the plain text still reads properly.</p>
         <p>Hidden parts (anything in a <code>hide</code> span, and the words behind icons) are read out by screen readers, and show when a reader turns on <em>Hide Creator's Style</em> or downloads the fic.</p>
+        <p class="js-only">To see this example the way those readers do, press the button. Press it again to put the skin back.</p>
+        <p class="js-only"><button type="button" class="sh-style-btn">Hide Creator's Style</button></p>
       </div>
     </details>
     <details class="sh-callout info">
@@ -759,6 +792,7 @@
 
   <details class="sh-app" id="app-dc" data-app="dc">
     <summary>Your first Discord</summary>
+    <p class="sh-plainbar" hidden>This is how it looks with the creator's style hidden. <button type="button" class="sh-style-btn">Show Creator's Style</button></p>
     <div class="sh-preview">
       <div class="mob dc">
         <div class="mob-body">
@@ -770,6 +804,7 @@
         </div>
       </div>
     </div>
+    <div class="sh-plain" hidden></div>
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
@@ -812,6 +847,8 @@
       <div class="sh-body">
         <p>Brackets are hidden around the time, so the plain text still reads properly.</p>
         <p>Hidden parts (anything in a <code>hide</code> span, and the words behind icons) are read out by screen readers, and show when a reader turns on <em>Hide Creator's Style</em> or downloads the fic.</p>
+        <p class="js-only">To see this example the way those readers do, press the button. Press it again to put the skin back.</p>
+        <p class="js-only"><button type="button" class="sh-style-btn">Hide Creator's Style</button></p>
       </div>
     </details>
     </div>
@@ -819,6 +856,7 @@
 
   <details class="sh-app" id="app-fb" data-app="fb">
     <summary>Your first Facebook</summary>
+    <p class="sh-plainbar" hidden>This is how it looks with the creator's style hidden. <button type="button" class="sh-style-btn">Show Creator's Style</button></p>
     <div class="sh-preview">
       <div class="mob fb post">
         <p class="top">
@@ -831,6 +869,7 @@
         </div>
       </div>
     </div>
+    <div class="sh-plain" hidden></div>
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
@@ -875,6 +914,8 @@
       <div class="sh-body">
         <p>A dash is hidden between the name and the time, so the plain text still reads properly.</p>
         <p>Hidden parts (anything in a <code>hide</code> span, and the words behind icons) are read out by screen readers, and show when a reader turns on <em>Hide Creator's Style</em> or downloads the fic.</p>
+        <p class="js-only">To see this example the way those readers do, press the button. Press it again to put the skin back.</p>
+        <p class="js-only"><button type="button" class="sh-style-btn">Hide Creator's Style</button></p>
       </div>
     </details>
     <details class="sh-callout info">
@@ -893,6 +934,7 @@
 
   <details class="sh-app" id="app-rd" data-app="rd">
     <summary>Your first Reddit</summary>
+    <p class="sh-plainbar" hidden>This is how it looks with the creator's style hidden. <button type="button" class="sh-style-btn">Show Creator's Style</button></p>
     <div class="sh-preview">
       <div class="mob rd post">
         <div class="post">
@@ -907,6 +949,7 @@
         </div>
       </div>
     </div>
+    <div class="sh-plain" hidden></div>
     <div class="sh-try js-only">
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
@@ -954,6 +997,8 @@
       <div class="sh-body">
         <p>Nothing is hidden in this example. If you add a picture, describe it in its <code>alt</code> text so every reader knows what's in it.</p>
         <p>Hidden parts (anything in a <code>hide</code> span, and the words behind icons) are read out by screen readers, and show when a reader turns on <em>Hide Creator's Style</em> or downloads the fic.</p>
+        <p class="js-only">To see this example the way those readers do, press the button. Press it again to put the skin back.</p>
+        <p class="js-only"><button type="button" class="sh-style-btn">Hide Creator's Style</button></p>
       </div>
     </details>
     </div>
@@ -1062,10 +1107,31 @@
       html = html.split("{" + k + "_i}").join(esc(initials(box.value))).split("{" + k + "}").join(v);
     });
     app.querySelector(".sh-preview").innerHTML = html;
+    var plain = app.querySelector(".sh-plain");
+    if (plain.shadowRoot) plain.shadowRoot.innerHTML = html;
     app.querySelector(".sh-code code").textContent = html;
   }
   var apps = document.querySelectorAll(".sh-app");
+  // Hide Creator's Style: the example drawn again outside the skin, so none of its rules apply
+  function setPlain(app, on) {
+    app.querySelector(".sh-preview").hidden = on;
+    app.querySelector(".sh-plain").hidden = !on;
+    app.querySelector(".sh-plainbar").hidden = !on;
+    app.querySelectorAll(".sh-panel .sh-style-btn, .sh-callout .sh-style-btn").forEach(function (b) {
+      b.textContent = on ? "Show Creator's Style" : "Hide Creator's Style";
+    });
+    if (on) {
+      var r = app.querySelector(".sh-plainbar").getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight) app.querySelector(".sh-plainbar").scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+  }
   apps.forEach(function (app) {
+    var plain = app.querySelector(".sh-plain");
+    if (plain.attachShadow) plain.attachShadow({ mode: "open" }).innerHTML = app.querySelector(".sh-preview").innerHTML;
+    app.addEventListener("click", function (e) {
+      if (!e.target.classList.contains("sh-style-btn")) return;
+      setPlain(app, app.querySelector(".sh-plain").hidden);
+    });
     app.addEventListener("input", function () { build(app); });
     app.querySelector(".sh-copy").onclick = function () {
       var text = app.querySelector(".sh-code code").textContent, note = app.querySelector(".sh-copied");
