@@ -218,8 +218,8 @@
   <details class="sh-callout tip">
     <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Tick boxes instead</span></summary>
     <div class="sh-body">
-      <div class="sh-tool" data-tool="skin"></div>
       <p class="sh-tool-fallback">The <a href="skin-builder.html">Skin Builder</a> puts the skin together for you: tick the apps you want, and copy what it makes. It's only a shortcut. The links above give you the same CSS.</p>
+      <div class="sh-tool" id="sh-tool-skin" hidden></div>
     </div>
   </details>
   <details class="sh-callout info">
@@ -854,16 +854,16 @@
   <details class="sh-callout tip">
     <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">Build it with buttons</span></summary>
     <div class="sh-body">
-      <div class="sh-tool" data-tool="fic"></div>
       <p class="sh-tool-fallback">The <a href="fic-builder.html">Fic Builder</a> writes the HTML for you: fill in a box for each message or post, and copy what it makes. It's only a shortcut. The HTML is the same as writing it by hand.</p>
+      <div class="sh-tool" id="sh-tool-fic" hidden></div>
     </div>
   </details>
   <details class="sh-callout tip">
     <summary><span class="sh-ico" aria-hidden="true">&#128161;</span><span class="sh-label">Tip</span> <span class="sh-title">The same people in every chat</span></summary>
     <div class="sh-body">
       <p>Someone who only turns up once needs nothing extra: type their name straight into the chat, like the example above. For a character who shows up a lot, a profile saves typing. Their picture, name and handle are set once in your skin, and every chat uses them.</p>
-      <div class="sh-tool" data-tool="profile"></div>
       <p class="sh-tool-fallback">The <a href="profile-maker.html">Profile Maker</a> writes a profile for you. It's only a shortcut.</p>
+      <div class="sh-tool" id="sh-tool-profile" hidden></div>
       <p>By hand, a profile is a few lines of CSS. Here's Stan's. Copy it to the end of your skin, change <code>stan</code> to your character's name everywhere, and swap in their details:</p>
       <pre><code>/* PROFILE: Stan */
 #workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/12/05/stanpfp.png); }
@@ -979,5 +979,6 @@
   };
 })();
 </script>
+<script src="start-here.js?v=1"></script>
 </body>
 </html>
