@@ -88,7 +88,7 @@
   <li><a href="#s3-14">3.14 Faces</a></li>
   <li><a href="#s3-15">3.15 Links That Go Nowhere</a></li>
   <li><a href="#s3-16">3.16 Hover and Tap Translations</a></li>
-  <li><a href="#s3-17">3.17 Character Profiles, Line by Line</a>
+  <li><a href="#profiles-line-by-line">3.17 Character Profiles, Line by Line</a>
     <ul>
       <li><a href="#s3-17-1">3.17.1 A Simple Profile: Stan</a></li>
       <li><a href="#s3-17-2">3.17.2 The Profile Maker Tool</a></li>
@@ -461,7 +461,7 @@
 
 #workskin .ig .top .avatar .pfp::before { font-size: 1.4em; }</code></pre>
 
-<p>It doesn't do anything until a profile gives it some text, like Holster's does (see <a href="core-css.html#s3-17">Character Profiles, Line by Line</a>).</p>
+<p>It doesn't do anything until a profile gives it some text, like Holster's does (see <a href="core-css.html#profiles-line-by-line">Character Profiles, Line by Line</a>).</p>
 
 </details>
 
@@ -732,7 +732,7 @@
 
 </details>
 
-<h3 id="s3-17">3.17 Character Profiles, Line by Line</h3>
+<h3 id="profiles-line-by-line"><span id="s3-17"></span>3.17 Character Profiles, Line by Line</h3>
 
 <p>A profile is a block of CSS for one character. The trick behind it is that CSS can't put text on a page by itself, but it <em>can</em> add text before or after something with <code>::before</code> and <code>::after</code>. So <code>&lt;span class=&quot;handle pfp-luca&quot;&gt;&lt;/span&gt;</code> is an empty span, and the profile fills it in. Because the words come from the CSS, they disappear when the skin is off, which is why every example has a <code>hide</code> copy typed inside.</p>
 
