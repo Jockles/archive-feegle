@@ -3398,9 +3398,9 @@
     "blocks.N.gmTop": "The bar at the very top, with the back arrow and the archive, delete, unread and menu buttons, like the Gmail app.",
     "blocks.N.gmReact": "A smiley face before the reply button on every email, for adding an emoji reaction, like the newer Gmail app.",
     "blocks.N.gmRound": "A round smiley button after Reply and Forward, like the newer Gmail app.",
-    "blocks.N.mails.N.gmMore": "Hides this email behind a grey line with a number, like Gmail does with the middle of a long thread. Tick the emails next to each other that you want hidden together. Readers click the number to show them. Not for the first or last email.",
+    "blocks.N.mails.N.gmMore": "Hides this email behind a grey line with a number, like Gmail does with the middle of a long thread. Tick the emails next to each other that you want hidden together. Readers click the number to show them all, and they stay open. Not for the first or last email.",
     "blocks.N.mails.N.gmCount": "The number in the circle. It's how many emails are hidden unless you type another, for a thread that's longer than the emails you wrote out.",
-    "blocks.N.mails.N.gmOpen": "Readers can click the folded email to open it up and read the whole thing. Untick it to keep it folded.",
+    "blocks.N.mails.N.gmOpen": "Readers can click the folded email to open it up and read the whole thing, and click its top line to fold it again. Untick it to keep it folded.",
     "blocks.N.mails.N.folded": "With the Gmail theme, shows this email folded up, like an older email in a long thread: just who it's from, the date and the first two lines in grey. Everything you type is kept.",
     "blocks.N.noReplyAll": "The Reply all button in the middle. Untick it when the email only went to one person."
   };
