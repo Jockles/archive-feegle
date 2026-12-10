@@ -1,8 +1,8 @@
 // Puts a work skin together from megaskin.css: the core, the parts the picked apps need, and your profiles.
 // Shared by the Skin Builder and the Fic Builder, so both always make the same skin.
 //
-// MegaskinSkin.read(text) reads megaskin.css and returns the skin's parts:
-//   { text, parts: [{ id, name, label, css, cores, needs, classes, beside }], cores: [{ num, label, css }] }
+// MegaskinSkin.read(text, examples) reads megaskin.css (and css/example-profiles.css, if it's given) and returns the skin's parts:
+//   { text, examples, parts: [{ id, name, label, css, cores, needs, classes, beside }], cores: [{ num, label, css }] }
 // MegaskinSkin.build(skin, picked, profiles, tool) returns { css, names }: picked is a list of parts, profiles is your profile CSS.
 // MegaskinSkin.forHTML(skin, html) returns the parts some chats use, read from the classes in the HTML.
 (function () {
@@ -48,7 +48,7 @@
   }
 
   // the apps are read from the skin's own start lines, so new ones show up by themselves
-  function read(text) {
+  function read(text, examples) {
     var parts = [], cores = [];
     var re = /\/\* >>>>>>>>>> MODULE: (.+?) \(start\) >>>>>>>>>> \*\//g, m;
     while ((m = re.exec(text))) {
@@ -67,7 +67,7 @@
       var m = p.css.slice(0, 600).match(/needs the (.+?) module/);
       p.needs = !m ? null : parts.filter(function (q) { return q.label === m[1] || q.label.indexOf(m[1] + " (") === 0; })[0] || null;
     });
-    return { text: text, parts: parts, cores: cores };
+    return { text: text, examples: examples || "", parts: parts, cores: cores };
   }
 
   // the profiles found in some CSS
@@ -92,16 +92,17 @@
     return out.join("\n");
   }
 
-  // the skin's own example profile for a profile class, as it is in the skin ("" if there isn't one)
+  // the tutorial's example profile for a profile class, as it is in example-profiles.css ("" if there isn't one)
   function example(skin, slug) {
-    var t = skin.text, i = t.indexOf(START), j = t.indexOf(END);
+    var t = skin.examples && skin.examples.indexOf(START) >= 0 ? skin.examples : skin.text, i = t.indexOf(START), j = t.indexOf(END);
     if (i < 0 || j < 0) return "";
     var me = new RegExp("#workskin \\.pfp\\.pfp-" + slug + "\\s*[{,]");
     return t.slice(i + START.length, j).split(/(?=\/\* PROFILE:)/).filter(function (x) { return me.test(x); }).map(function (x) { return x.trim(); })[0] || "";
   }
 
-  // the skin: the core with your profiles in place of the examples, the core parts the apps need, then the apps
-  function build(skin, picked, mine, tool) {
+  // the skin: the core, the core parts the apps need, the apps, then your profiles at the end
+  // (withExamples: the tutorial's example profiles go at the very end, for testing)
+  function build(skin, picked, mine, tool, withExamples) {
     mine = (mine || "").trim();
     var names = profileNames(mine);
     var core = block(skin.text, "CORE");
@@ -117,6 +118,9 @@
     // the numbered core parts the picked apps need ("needs Core 1.1" on an app's title lines)
     var parts = skin.cores.filter(function (c) { return picked.some(function (p) { return p.cores.indexOf(c.num) >= 0; }); });
     var out = top + head + core + "\n\n" + parts.map(function (c) { return c.css + "\n\n"; }).join("") + picked.map(function (p) { return p.css; }).join("\n\n");
+    // your profiles go at the very end, then the example profiles if they're wanted
+    if (mine) out = out.replace(/\s+$/, "") + "\n\n" + YOURS + mine;
+    if (withExamples && skin.examples) out = out.replace(/\s+$/, "") + "\n\n" + skin.examples.trim();
     return { css: out.replace(/\s+$/, "") + "\n", names: names };
   }
 
