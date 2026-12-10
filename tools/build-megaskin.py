@@ -10,7 +10,8 @@ What it does:
   fic/megaskin/css/, using the ">>>>>>>>>> ... (start)" and
   "<<<<<<<<<< ... (end)" lines in the skin.
 - Makes copies of the full skin and the core with the example profiles
-  taken out (megaskin-no-profiles.css and css/core-no-profiles.css), using
+  taken out (megaskin-no-profiles.css and css/core-no-profiles.css), and the
+  example profiles on their own (css/example-profiles.css), using
   the two EXAMPLE PROFILES lines in the skin.
 - Rewrites the chapter list on fic/megaskin/index.html, and the word and
   chapter counts there and on fic/index.html.
@@ -363,6 +364,11 @@ def build_no_profiles():
     open(os.path.join(ROOT, "megaskin-no-profiles.css"), "w", encoding="utf-8").write(no_profiles(skin))
     core = open(os.path.join(ROOT, "css", "core.css"), encoding="utf-8").read()
     open(os.path.join(ROOT, "css", "core-no-profiles.css"), "w", encoding="utf-8").write(no_profiles(core))
+    # and the example profiles on their own, for testing or to work from
+    a = skin.index("/* ---------- EXAMPLE PROFILES (start) ---------- */")
+    end = "/* ---------- EXAMPLE PROFILES (end) ---------- */"
+    b = skin.index(end) + len(end)
+    open(os.path.join(ROOT, "css", "example-profiles.css"), "w", encoding="utf-8").write(skin[a:b] + "\n")
 
 
 def build_index():
