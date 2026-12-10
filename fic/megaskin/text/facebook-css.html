@@ -434,6 +434,27 @@
 
 <p>A message with a reaction gets a bit more room under it, and the reaction hangs just below its bottom corner in a small white circle with a shadow: the bottom right of a message the POV character got, and the bottom left of one they sent.</p>
 
+<pre><code>/* a call, in a grey card on the caller's side. It's the same call box as WhatsApp and Discord, one part per line:
+   &lt;div class="msg in"&gt;&lt;div class="call missed"&gt; &lt;p class="ic ic-video"&gt;&amp;#127909;&lt;/p&gt; &lt;p&gt;&lt;b&gt;Missed video call&lt;/b&gt;&lt;/p&gt; &lt;p class="length"&gt;11:02 PM&lt;/p&gt; &lt;p class="call-back"&gt;Call back&lt;/p&gt; &lt;/div&gt;&lt;/div&gt;
+   ic-phone (&amp;#128222;) for an audio call. missed turns the circle red. length is the grey line: the time, or how long ("10 secs").
+   call-back is optional. The card is grey on both sides, even for the point of view character's own calls. */
+#workskin .fbm .msg:has(&gt; .call) { min-width: 11em; padding: 0.7em 0.8em; background: #f0f0f0; color: #050505; }
+#workskin .fbm .call { display: block; overflow: hidden; }
+#workskin .fbm .call &gt; .ic { display: block; float: left; width: 2.4em; height: 2.4em; margin: 0 0.6em 0 0; border-radius: 50%; background-color: #e4e6eb; background-size: 1.2em; }
+#workskin .fbm .call.missed &gt; .ic { background-color: #e41e3f; }
+#workskin .fbm .call &gt; p { overflow: hidden; margin: 0; padding: 0; }
+#workskin .fbm .call b { display: block; padding-top: 0.1em; }
+#workskin .fbm .call .length { color: #65676b; font-size: 0.85em; }
+#workskin .fbm .call .call-back { clear: both; margin-top: 0.6em; padding: 0.5em; border-radius: 8px; background: #ffffff; font-size: 0.9em; font-weight: bold; text-align: center; }</code></pre>
+
+<p>A call bubble becomes a grey card on both sides, so a sent one loses the blue. The icon sits in a light grey circle on the left, red for <code>missed</code>. The <code>length</code> line is smaller and grey, and <code>call-back</code> is a white button across the bottom of the card. <code>clear: both</code> moves the button below the circle so it can stretch across, and <code>overflow: hidden</code> on the words keeps them lined up beside the circle. In the dark theme the card is dark grey and the button is grey:</p>
+
+<pre><code>#workskin .fbm.theme-dark .msg:has(&gt; .call) { background: #303030; color: #e4e6eb; }
+#workskin .fbm.theme-dark .call &gt; .ic { background-color: #4e4f50; }
+#workskin .fbm.theme-dark .call.missed &gt; .ic { background-color: #e41e3f; }
+#workskin .fbm.theme-dark .call .length { color: #b0b3b8; }
+#workskin .fbm.theme-dark .call .call-back { background: #4e4f50; }</code></pre>
+
 <pre><code>/* the message bar: camera, photos and voice, the "Aa" box, and the thumbs up */
 #workskin .fbm .footer { display: flex; align-items: center; margin: 0; padding: 0.5em 0.6em; }
 #workskin .fbm .footer .ic { flex: none; margin-right: 0.6em; }
