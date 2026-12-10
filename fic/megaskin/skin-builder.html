@@ -54,7 +54,7 @@
   <div class="tut-intro">
     <div>
     <p>Tick the apps you want, paste in any profiles, and this puts together a work skin with only those apps and only your characters. The core is always in, because every app needs it.</p>
-    <p>The tutorial's example profiles (Stan, Rose, Ilya and the rest) aren't part of the skin, so it only has your own characters. Want them for testing? They're in their own file: <a href="css/example-profiles.css">example-profiles.css</a>.</p>
+    <p>The tutorial's example profiles (Stan, Rose, Ilya and the rest) aren't part of the skin, so it only has your own characters. Want them for testing? Tick 'Include the example profiles' below, or get them from their own file: <a href="css/example-profiles.css">example-profiles.css</a>.</p>
     <p>Nothing you paste leaves your browser. When you're done, copy the skin or download it, and paste it into the CSS box of a work skin on AO3.</p>
     <p>Don't need your own profiles yet? The <a href="megaskin.css">full megaskin</a> and the <a href="css/core.css">core on its own</a> have none in them.</p>
     </div>
@@ -97,6 +97,7 @@
       <h3>Your skin <span class="tut-help" tabindex="0"><span>This is the whole skin, made from what you've picked. It changes as you go. Copy all of it, from the first /* to the last */.</span></span></h3>
       <p><button type="button" id="copy">Copy the skin</button> <button type="button" id="save">Download the skin</button> <span id="copied"></span></p>
       <p><label><input type="checkbox" id="bare"> Without the notes (as AO3 saves it) <span class="tut-help" tabindex="0"><span>Takes out all the notes between /* and */, like AO3 does when you save the skin. Copy and Download then give you this shorter skin. Leave it unticked if you're saving the CSS for yourself and want the notes to show what each part does.</span></span></label></p>
+      <p><label><input type="checkbox" id="examples"> Include the example profiles (for testing) <span class="tut-help" tabindex="0"><span>Adds the tutorial's example profiles (Stan, Rose, Ilya and the rest) at the end of the skin, so the tutorial's examples look right in your fic. Leave it unticked for a skin with only your own characters.</span></span></label></p>
       <p class="hint" id="notes-hint">All the notes between /* and */ are taken out by AO3 when you save the skin, so the skin you see on AO3 will be a lot shorter than this. That's normal. Keep a copy of this one if you want the notes.</p>
       <p class="hint" id="size"></p>
       <textarea id="skin" aria-label="Your skin" readonly></textarea>
@@ -108,7 +109,7 @@
 </footer>
 
 <script src="tutorial.js?v=6"></script>
-<script src="skin-css.js?v=1"></script>
+<script src="skin-css.js?v=2"></script>
 <script>
 Tutorial([
   { title: "Make a skin", target: "#apps-box",
@@ -157,7 +158,7 @@ Tutorial([
     var mine = $("profiles").value.trim();
     checkProfiles(mine);
     if (WHOLE) $("found").textContent = WHOLE + $("found").textContent;
-    var out = MS.build(SK, picked, mine).css;
+    var out = MS.build(SK, picked, mine, "", $("examples").checked).css;
     var full = out;
     var mode = document.querySelector('input[name="mode"]:checked').value;
     if (mode === "light") out = MS.lightOnly(out);
@@ -211,6 +212,7 @@ Tutorial([
   $("copy").onclick = copy;
   $("save").onclick = save;
   $("bare").addEventListener("change", build);
+  $("examples").addEventListener("change", build);
   Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (r) { r.addEventListener("change", build); });
   $("profiles").addEventListener("input", function () { WHOLE = ""; build(); });
   $("open-css").addEventListener("change", function () {
@@ -227,8 +229,11 @@ Tutorial([
   });
 
   // the apps are read from the skin's own start lines, so new ones show up here by themselves
-  fetch("megaskin.css", { cache: "no-cache" }).then(function (r) { return r.text(); }).then(function (t) {
-    SK = MS.read(t);
+  // the example profiles are in their own file, for the tick that adds them
+  var exCSS = fetch("css/example-profiles.css", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }, function () { return ""; });
+  fetch("megaskin.css", { cache: "no-cache" }).then(function (r) { return r.text(); }).then(function (t) { return exCSS.then(function (ex) { return [t, ex]; }); }).then(function (tt) {
+    var t = tt[0];
+    SK = MS.read(t, tt[1]);
     PARTS = SK.parts;
     $("apps").innerHTML = PARTS.map(function (p) {
       return '<label><input type="checkbox" id="app-' + p.id + '" checked> ' + p.label.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</label>";
