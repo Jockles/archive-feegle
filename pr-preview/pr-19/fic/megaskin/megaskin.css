@@ -8877,7 +8877,7 @@
 #workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-to,
 #workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-btns,
 #workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .mail-field { display: none; }
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body { max-height: 3em; min-height: 1.8em; padding: 0 0 0.3em 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body { max-height: 3em; min-height: 1.8em; margin-bottom: 0.3em; padding: 0 0 0 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
 #workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body p { display: inline; margin: 0 0.3em 0 0; }
 #workskin .gm.theme-dark .gm-msg.gm-folded:not(:has(> details[open])) .gm-body { color: #cac4d0; }
 /* click to open a folded email: put this line first inside its gm-msg
