@@ -3398,6 +3398,8 @@
     "blocks.N.gmTop": "The bar at the very top, with the back arrow and the archive, delete, unread and menu buttons, like the Gmail app.",
     "blocks.N.gmReact": "A smiley face before the reply button on every email, for adding an emoji reaction, like the newer Gmail app.",
     "blocks.N.gmRound": "A round smiley button after Reply and Forward, like the newer Gmail app.",
+    "blocks.N.mails.N.gmMore": "Hides this email behind a grey line with a number, like Gmail does with the middle of a long thread. Tick the emails next to each other that you want hidden together. Readers click the number to show them. Not for the first or last email.",
+    "blocks.N.mails.N.gmCount": "The number in the circle. It's how many emails are hidden unless you type another, for a thread that's longer than the emails you wrote out.",
     "blocks.N.mails.N.gmOpen": "Readers can click the folded email to open it up and read the whole thing. Untick it to keep it folded.",
     "blocks.N.mails.N.folded": "With the Gmail theme, shows this email folded up, like an older email in a long thread: just who it's from, the date and the first two lines in grey. Everything you type is kept.",
     "blocks.N.noReplyAll": "The Reply all button in the middle. Untick it when the email only went to one person."
@@ -7552,11 +7554,11 @@
   }
   function mailGm(b) { b.gmLabel = "Inbox"; b.noTitle = false; b.noFooter = false; b.noReplyAll = false; }
   // a Gmail email and an email in the list, one into the other
-  function gmToItem(e) { return Object.assign(newMailItem(), { from: e.from || "", fromAcc: e.acc || "", name: e.from ? e.name || "" : "", fromText: e.from ? "" : e.name || "", addr: e.addr || "", colour: e.colour || "", date: e.date || "", to: e.to || "", body: e.body || "", atts: e.atts || [], folded: !!e.folded, gmOpen: e.gmOpen }); }
+  function gmToItem(e) { return Object.assign(newMailItem(), { from: e.from || "", fromAcc: e.acc || "", name: e.from ? e.name || "" : "", fromText: e.from ? "" : e.name || "", addr: e.addr || "", colour: e.colour || "", date: e.date || "", to: e.to || "", body: e.body || "", atts: e.atts || [], folded: !!e.folded, gmOpen: e.gmOpen, gmMore: !!e.gmMore, gmCount: e.gmCount || "" }); }
   function gmView(b) {
     return { theme: b.theme, width: b.width, scroll: b.scroll, noTitle: b.noTitle, subject: b.subject, gmLabel: b.gmLabel, noFooter: b.noFooter, noReplyAll: b.noReplyAll,
       gmTop: b.gmTop, gmReact: b.gmReact, gmRound: b.gmRound,
-      gms: b.mails.map(function (e) { var c = char(e.from); return { from: c ? e.from : "", acc: e.fromAcc, name: c ? e.name : t(e.fromText), colour: e.colour, addr: e.addr, date: e.date, to: e.to, body: e.body, atts: e.atts || [], folded: !!e.folded, gmOpen: e.gmOpen }; }) };
+      gms: b.mails.map(function (e) { var c = char(e.from); return { from: c ? e.from : "", acc: e.fromAcc, name: c ? e.name : t(e.fromText), colour: e.colour, addr: e.addr, date: e.date, to: e.to, body: e.body, atts: e.atts || [], folded: !!e.folded, gmOpen: e.gmOpen, gmMore: !!e.gmMore, gmCount: e.gmCount }; }) };
   }
   // boxes saved before there was one Email: Email with replies and Gmail thread become an Email with its list of emails
   function mailOld(b) {
@@ -7750,7 +7752,10 @@
       h.push('<li class="fb-msg">' + (k === last && last > 0 && !gm ? '<p class="hint">The newest email. The ones above it are quoted in it.</p>' : "") +
         '<div class="fb-grid"><div>' + field(E + ".from", "From", { type: "select", re: true, options: [["", "Type it in"]].concat(castOptions()) }) + "</div>" + head + "</div>" +
         (gm ? '<div class="fb-grid"><div>' + field(E + ".folded", "Folded (just a short grey preview)", { type: "check", re: true }) + "</div>" +
-          (e.folded ? "<div>" + field(E + ".gmOpen", "Click to open", { type: "check" }) + "</div>" : "") + "</div>" : "") +
+          (e.folded ? "<div>" + field(E + ".gmOpen", "Click to open", { type: "check" }) + "</div>" : "") + "</div>" +
+          // a middle email can go behind a count with the ones next to it (the first of them holds the number)
+          (k > 0 && k < last ? '<div class="fb-grid"><div>' + field(E + ".gmMore", "Hide behind a count", { type: "check", re: true }) + "</div>" +
+            (e.gmMore && !(b.mails[k - 1] || {}).gmMore ? "<div>" + field(E + ".gmCount", "The count", { ph: String(gmRun(b.mails, k)) }) + "</div>" : "") + "</div>" : "") : "") +
         field(E + ".body", "The email", { type: "area", rows: 4, ph: gm ? "Hi both,\n\nDinner is at 6 on Sunday." : "Hi Shane,\n\nPlease sign the forms before Friday." }) +
         '<p class="tut-lab"><b>Attachments</b>' + help(E + ".atts") + "</p>" + attRows(E + ".atts", e.atts, "ml-att-add:" + i + ":" + k, "ml-att-del:" + i + ":" + k) +
         (last > 0 ? "<p>" + btn("ml-up:" + i + ":" + k, "&uarr;", "Move up") + btn("ml-down:" + i + ":" + k, "&darr;", "Move down") + btn("ml-del:" + i + ":" + k, "&times;", "Delete this email") + "</p>" : "") + "</li>");
@@ -7876,12 +7881,19 @@
     });
     return h.join("") + "<p>" + btn(add, "+ Attachment") + "</p>";
   }
+  // how many emails in a row from k are hidden behind the count (not the first or last email)
+  function gmRun(ms, k) { var n = 0; while (k + n < ms.length - 1 && ms[k + n].gmMore) n++; return n; }
   function gmHTML(b) {
     var L = ['<div class="' + containerClass(b, "gm") + '">'];
     if (b.gmTop) L.push('<p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span> <span class="btns"><span class="ic ic-archive">&#128229;</span><span class="ic ic-delete">&#128465;</span><span class="ic ic-unread">&#9993;</span><span class="ic ic-menu">&#8942;</span></span></p>');
     if (!b.noTitle) L.push('<table><tbody><tr><td class="gm-title">' + esc(t(b.subject)) + (t(b.gmLabel) ? ' <span class="gm-label">' + esc(t(b.gmLabel)) + "</span>" : "") +
       '</td><td class="gm-star"><span class="ic ic-star">&#9734;</span></td></tr></tbody></table>');
-    b.gms.forEach(function (e) {
+    var shown = b.gms.filter(function (e) { return char(e.from) || t(e.name); }), grp = null;
+    shown.forEach(function (e, k) {
+      // the middle emails can be hidden behind a count: readers click it to show them
+      var more = e.gmMore && k > 0 && k < shown.length - 1;
+      if (grp && !more) { L.push("</details>"); grp = null; }
+      if (more && !grp) { grp = e; L.push('<details class="gm-more"><summary><span class="gm-count">' + esc(t(e.gmCount) || String(gmRun(shown, k))) + '</span><span class="hide"> more emails</span></summary>'); }
       // someone from the cast, or a typed name with initials in a coloured circle
       var c = char(e.from); if (!c && !t(e.name)) return;
       if (!e.atts) e.atts = []; // emails made before attachments
@@ -7895,6 +7907,7 @@
         '<tr><td class="gm-to">' + esc(t(e.to)) + ' <span class="ic ic-dropdown">&#9662;</span></td><td class="gm-btns">' + (b.gmReact ? '<span class="ic ic-emoji">&#9786;</span>' : "") + '<span class="ic ic-reply">&#8617;</span><span class="ic ic-more">&#8943;</span></td></tr></tbody></table>' +
         (t(e.body) || attSpans(e.atts) ? '<div class="gm-body">' + (t(e.body) ? gmText(e.body).join("") : "") + (attSpans(e.atts) ? '<p class="mail-field">' + hid("Attached: ") + attSpans(e.atts) + "</p>" : "") + "</div>" : "") + "</div>");
     });
+    if (grp) L.push("</details>");
     if (!b.noFooter) L.push('<div class="gm-footer"><table class="gm-actions"><tbody><tr><td><span class="ic ic-reply">&#8617;</span> Reply</td>' +
       (b.noReplyAll ? "" : '<td><span class="ic ic-reply-all">&#8617;&#8617;</span> Reply all</td>') + '<td><span class="ic ic-forward">&#8618;</span> Forward</td>' + (b.gmRound ? '<td><span class="ic ic-emoji">&#9786;</span></td>' : "") + "</tr></tbody></table></div>");
     L.push("</div>");
@@ -7916,8 +7929,19 @@
       if (is(tk[tk.length - 1], "span.gm-label")) b.gmLabel = tk.pop().textContent; else b.gmLabel = "";
       b.subject = tk.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
     } else b.noTitle = true;
+    // emails hidden behind a count: a details box with the count, then the emails, read as emails ticked to hide
+    var flat = [], marks = [];
+    while (is(ks[0], "div.gm-msg") || is(ks[0], "details.gm-more")) {
+      var x = ks.shift();
+      if (is(x, "div.gm-msg")) { flat.push(x); marks.push(null); continue; }
+      var dk = kids(x), sm = dk.shift(), sk = sm ? kids(sm) : [];
+      if (!is(sm, "summary") || sk.length !== 2 || !is(sk[0], "span.gm-count") || !is(sk[1], "span.hide") || sk[1].textContent !== " more emails" || inl(sm).length !== 2 || !dk.length || x.attributes.length !== 1) no();
+      dk.forEach(function (d, j) { if (!is(d, "div.gm-msg")) no(); flat.push(d); marks.push({ count: j ? null : sk[0].textContent, n: dk.length }); });
+    }
+    ks = flat.concat(ks);
     while (is(ks[0], "div.gm-msg")) {
-      var gmEl = ks.shift(), mk = kids(gmEl), e = newGmEmail();
+      var gmEl = ks.shift(), mk = kids(gmEl), e = newGmEmail(), mark = marks[b.gms.length];
+      if (mark) { e.gmMore = true; if (mark.count !== null) e.gmCount = mark.count === String(mark.n) ? "" : mark.count; }
       gmEl.classList.forEach(function (c) { if (c !== "gm-msg" && c !== "gm-folded" && c !== "folded") no(); /* "folded" is the old name */ });
       e.folded = gmEl.classList.contains("gm-folded") || gmEl.classList.contains("folded");
       if (is(mk[0], "details.gm-open")) { if (!e.folded) no(); mk.shift(); e.gmOpen = true; } else if (e.folded) e.gmOpen = false; // older folded emails had no click to open
