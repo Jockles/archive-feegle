@@ -76,7 +76,9 @@
 
 <p>The full megaskin is here: <a href="megaskin.css">jockles.com/fic/megaskin/megaskin.css</a>. It's the core (Core 1, and Core 1.1, 1.2 and 1.3) plus every app, in the same order as this tutorial: iMessage, WhatsApp, Grindr, Twitter/X, Classic Twitter 2012-15, Classic Twitter 2016-19, Instagram, Classic Instagram 2012-16, Classic Instagram 2016-20, Tumblr, Old Style Tumblr Posts, the email window, Gmail, Hotmail, Yahoo Mail, Outlook, Discord, Facebook, Classic Facebook and Reddit.</p>
 
-<p>It comes with the example profiles from the tutorial. If you'd rather start with none, there's a copy with them taken out: <a href="megaskin-no-profiles.css">the full megaskin with no profiles</a>, and <a href="css/core-no-profiles.css">the core with no profiles</a>. Your chats look the same either way: a profile just means less typing in each message. The examples just showcase the different kinds of profiles you could add so you can edit them directly in the skin if you want something to start from. The example profiles are also in their own file, <a href="css/example-profiles.css">example-profiles.css</a>, if you want them for testing, or as examples to work from. Or use the <a href="skin-builder.html">Skin Builder</a> to make a skin with only the apps you need and your own profiles in it.</p>
+<p>The example profiles from the tutorial (Stan, Yuna, Shane, Ilya and the rest) are taken out of it, so it's ready for your own characters' profiles. Your chats look the same either way: a profile just means less typing in each message.</p>
+
+<p>If you want the examples back for testing, or as something to work from, they're in their own file: <a href="css/example-profiles.css">example-profiles.css</a>. Paste it at the very end of your skin, after everything else, and the tutorial's examples will show with their pictures and names. Delete it again, or just the ones you don't need, before you add your own.</p>
 
 <h3 id="s33-2">33.2 Putting It on AO3</h3>
 
@@ -91,13 +93,14 @@
 <details>
 <summary>If AO3 won't save it</summary>
 <p>Check you copied the whole file - from the very first <code>/*</code> at the top to the very last <code>*/</code> at the bottom. A missing bracket anywhere can stop the rest from working.</p>
-<p>If AO3 says the skin is too long, it's the notes between <code>/*</code> and <code>*/</code>. AO3 counts them, then takes them out when it saves, so the saved skin is a lot shorter. Any of these will get it in:</p>
+<p>If you've added a lot of profiles to the full skin, it might be too long - only include the modules you're actually using. To do that by hand:</p>
 <ul>
-  <li>Paste it in two halves. Copy down to any <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt; MODULE</code> line about halfway through, paste and save, then paste the rest at the very end and save again.</li>
-  <li>Paste the copy without profiles from the top of this chapter and save, then add your profiles at the very end.</li>
-  <li>Use the <a href="skin-builder.html">Skin Builder</a> and tick "Without the notes" to get a skin with no comments.</li>
+  <li>Delete each app you don't use: cut everything from its <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt; MODULE</code> line to its <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt; MODULE</code> line, those two lines included.</li>
+  <li>Core 1 always stays. Core 1.1, 1.2 and 1.3 can go too if you don't use Instagram, Tumblr or Facebook (see What's in It, below).</li>
+  <li>Or start from the other end: copy the core, then add only the apps you need. The link is at the top of each CSS chapter.</li>
 </ul>
-<p>If you'd rather keep the skin smaller, use the core and only the apps you need instead - the link is at the top of each CSS chapter. That's Core 1, plus Core 1.1, 1.2 or 1.3 if you use Instagram, Tumblr or Facebook.</p>
+<p>As a shortcut, the <a href="skin-builder.html">Skin Builder</a> makes the smaller skin for you: tick the apps you use, paste your profiles, and copy the result. Tick "Without the notes" to make it shorter still.</p>
+<p>The notes between <code>/*</code> and <code>*/</code> add a lot too. AO3 counts them, then takes them out when it saves, so the saved skin is a lot shorter than what you paste. If it's only just over, paste it in two halves: copy down to any <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt; MODULE</code> line about halfway through, paste and save, then paste the rest at the very end and save again.</p>
 </details>
 
 <h3 id="s33-3">33.3 What's in It</h3>
