@@ -1886,6 +1886,14 @@
         <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg" alt="A toasted sandwich and red cabbage on a plate"></span>
       </p>
     </div>
+    <div class="msg in">
+      <div class="call missed">
+        <p class="ic ic-phone">&#128222;</p>
+        <p><b>Missed audio call</b></p>
+        <p class="length">17:16</p>
+        <p class="call-back">Call back</p>
+      </div>
+    </div>
     <p class="msg in voice">
       <span class="hide"><em>Shane:</em> [Voice message] </span>
       <span class="play ic ic-play">&#9654;</span>
@@ -1955,6 +1963,14 @@
       &lt;p class="photos one"&gt;
         &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg" alt="A toasted sandwich and red cabbage on a plate"&gt;&lt;/span&gt;
       &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg in"&gt;
+      &lt;div class="call missed"&gt;
+        &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+        &lt;p&gt;&lt;b&gt;Missed audio call&lt;/b&gt;&lt;/p&gt;
+        &lt;p class="length"&gt;17:16&lt;/p&gt;
+        &lt;p class="call-back"&gt;Call back&lt;/p&gt;
+      &lt;/div&gt;
     &lt;/div&gt;
     &lt;p class="msg in voice"&gt;
       &lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; [Voice message] &lt;/span&gt;
@@ -2989,6 +3005,80 @@
 &lt;/p&gt;</code></pre>
 
 <p>Voice notes are built the same way in every chat app (see <a href="core-css.html#heading">Voice Notes</a> in the core CSS). Use <code>out</code> for one your pov character sent, and the play button turns white in the purple bubble.</p>
+
+<h4>Calls</h4>
+
+<p>A call shows up in the chat as a grey card, with a round icon, what happened, and a time line under it. Put a <code>call</code> box inside the message, with one line for each part:</p>
+
+<div class="mob igdm">
+  <div class="mob-body">
+    <div class="msg out">
+      <div class="call">
+        <p class="ic ic-video">&#127909;</p>
+        <p><b>Video call ended</b></p>
+        <p class="length">17:40</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out"&gt;
+  &lt;div class="call"&gt;
+    &lt;p class="ic ic-video"&gt;&amp;#127909;&lt;/p&gt;
+    &lt;p&gt;&lt;b&gt;Video call ended&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="length"&gt;17:40&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The icon goes first, then what happened in <code>&lt;b&gt;</code>, then the grey <code>length</code> line, which can be the time or how long the call was. Use <code>ic-phone</code> and &#128222; for an audio call, and <code>ic-video</code> and &#127909; for a video call. The card is grey on both sides, so a call the POV character made (<code>out</code>) loses the purple and only moves to the right.</p>
+
+<p>The words are just text, so write whatever fits: "Audio call started", "Audio call ended", "Video call started", "Video call ended", "Missed audio call" or "Missed video call".</p>
+
+<details>
+<summary>Options: missed calls and the Call back button</summary>
+
+<p>For a missed call, add <code>missed</code> to the <code>call</code> box, which turns the circle red. The <code>call-back</code> line is optional, and goes last: it's a button across the bottom of the card, white in the light theme and black in the dark one. Here's the one from the DM at the top of this section:</p>
+
+<div class="mob igdm">
+  <div class="mob-body">
+    <div class="msg in">
+      <div class="call missed">
+        <p class="ic ic-phone">&#128222;</p>
+        <p><b>Missed audio call</b></p>
+        <p class="length">17:16</p>
+        <p class="call-back">Call back</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg in"&gt;
+  &lt;div class="call missed"&gt;
+    &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+    &lt;p&gt;&lt;b&gt;Missed audio call&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="length"&gt;17:16&lt;/p&gt;
+    &lt;p class="call-back"&gt;Call back&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: the older wording</summary>
+
+<p>Around 2019, Instagram called them video chats. For a call from then, just type the older words in: "Video Chat Started", or "Missed Video Chat" with "Tap to call back" as the <code>length</code> line and no <code>call-back</code> button.</p>
+
+</details>
+
+<details>
+<summary>How it works: the typed symbol and the lines</summary>
+
+<ul>
+  <li>The typed symbol inside the icon (&#128222; for an audio call, &#127909; for a video call) is what shows if you take the icons out of your skin.</li>
+  <li>Each part is on its own line, so readers with the workskin off see the call as short lines: "&#128222;", "Missed audio call", "17:16", "Call back". A call has no words from anyone, so it doesn't need a hidden name.</li>
+</ul>
+
+</details>
 
 <h4>Replies</h4>
 

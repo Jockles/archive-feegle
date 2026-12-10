@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 26: Facebook | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=4ca6c572" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=8ad46f51" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
 </head>
 <body>
@@ -519,6 +519,14 @@
         <p><span class="hide"><em>Rose:</em> </span>absolutely not</p>
         <p class="reacts"><span class="hide">[Reaction: </span>&#10084;&#65039;<span class="hide">]</span></p>
       </div>
+      <div class="msg in">
+        <div class="call missed">
+          <p class="ic ic-video">&#127909;</p>
+          <p><b>Missed video call</b></p>
+          <p class="length">09:52</p>
+          <p class="call-back">Call back</p>
+        </div>
+      </div>
     </div>
   </div>
   <p class="footer">
@@ -564,6 +572,14 @@
       &lt;div class="msg in"&gt;
         &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;absolutely not&lt;/p&gt;
         &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reaction: &lt;/span&gt;&amp;#10084;&amp;#65039;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="msg in"&gt;
+        &lt;div class="call missed"&gt;
+          &lt;p class="ic ic-video"&gt;&amp;#127909;&lt;/p&gt;
+          &lt;p&gt;&lt;b&gt;Missed video call&lt;/b&gt;&lt;/p&gt;
+          &lt;p class="length"&gt;09:52&lt;/p&gt;
+          &lt;p class="call-back"&gt;Call back&lt;/p&gt;
+        &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -1363,6 +1379,14 @@
         <p><span class="hide"><em>Rose:</em> </span>absolutely not</p>
         <p class="reacts"><span class="hide">[Reaction: </span>&#10084;&#65039;<span class="hide">]</span></p>
       </div>
+      <div class="msg in">
+        <div class="call missed">
+          <p class="ic ic-video">&#127909;</p>
+          <p><b>Missed video call</b></p>
+          <p class="length">09:52</p>
+          <p class="call-back">Call back</p>
+        </div>
+      </div>
     </div>
   </div>
   <p class="footer">
@@ -1532,6 +1556,73 @@
 &lt;p class="status"&gt;&lt;span class="hide"&gt;[Seen by &lt;/span&gt;&lt;span class="avatar colour3"&gt;RL&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span class="avatar colour5"&gt;SH&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <p>Keep the hidden name in the message too, so it still reads right with the workskin off.</p>
+
+</details>
+
+<h5 id="s26-4-3-4">26.4.3.4 Calls</h5>
+
+<p>A call shows up in the chat as a grey card, with a round icon, what kind of call it was, and a line under it with the time or how long it lasted. Put a <code>call</code> box inside the message, with one line for each part:</p>
+
+<div class="mob fbm">
+  <div class="mob-body">
+    <div class="msg out">
+      <div class="call">
+        <p class="ic ic-phone">&#128222;</p>
+        <p><b>Audio call</b></p>
+        <p class="length">5 mins</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out"&gt;
+  &lt;div class="call"&gt;
+    &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+    &lt;p&gt;&lt;b&gt;Audio call&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="length"&gt;5 mins&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The icon goes first, then the kind of call in <code>&lt;b&gt;</code>, then the grey <code>length</code> line: a time, or a length like "10 secs" or "5 mins". Use <code>ic-phone</code> and &#128222; for an audio call, and <code>ic-video</code> and &#127909; for a video call. The card is grey on both sides, so a call the POV character made (<code>out</code>) loses the blue and only moves to the right.</p>
+
+<p>The words are just text, so write whatever fits: "Audio call", "Video call", "Video chat", "Missed audio call" or "Missed video call".</p>
+
+<details>
+<summary>Options: missed calls and the Call back button</summary>
+
+<p>For a missed call, add <code>missed</code> to the <code>call</code> box, which turns the circle red with a white icon. The <code>call-back</code> line is optional, and goes last: it's a button across the bottom of the card, white in the light theme and grey in the dark one. Here's Rose's from the chat at the top of the chapter. Inside her <code>row</code>, her picture sits beside it, the same as beside any of her messages:</p>
+
+<div class="mob fbm">
+  <div class="mob-body">
+    <div class="msg in">
+      <div class="call missed">
+        <p class="ic ic-video">&#127909;</p>
+        <p><b>Missed video call</b></p>
+        <p class="length">09:52</p>
+        <p class="call-back">Call back</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg in"&gt;
+  &lt;div class="call missed"&gt;
+    &lt;p class="ic ic-video"&gt;&amp;#127909;&lt;/p&gt;
+    &lt;p&gt;&lt;b&gt;Missed video call&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="length"&gt;09:52&lt;/p&gt;
+    &lt;p class="call-back"&gt;Call back&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>How it works: the typed symbol and the lines</summary>
+
+<ul>
+  <li>The typed symbol inside the icon (&#128222; for an audio call, &#127909; for a video call) is what shows if you take the icons out of your skin.</li>
+  <li>Each part is on its own line, so readers with the workskin off see the call as short lines: "&#127909;", "Missed video call", "09:52", "Call back". A call has no words from anyone, so it doesn't need a hidden name.</li>
+</ul>
 
 </details>
 
