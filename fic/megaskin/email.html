@@ -923,6 +923,9 @@
   </div>
 </div>
 
+<details>
+<summary>The full HTML for this thread</summary>
+
 <pre><code>&lt;div class="mob gm"&gt;
   &lt;div class="gm-msg gm-folded"&gt;
     &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
@@ -976,6 +979,8 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+
+</details>
 
 <p>The <code>gm-open</code> line, first inside the folded email, lets readers open it. Tap anywhere on the folded email and it opens where it is. Tap its top line and it folds shut again. Leave the line out if the email should stay folded. With the workskin off, the line reads "[Open this email]", then the whole email.</p>
 
@@ -1116,6 +1121,9 @@
   </div>
 </div>
 
+<details>
+<summary>The full HTML for the folded list</summary>
+
 <pre><code>&lt;div class="mob gm"&gt;
   &lt;div class="gm-msg gm-folded"&gt;
     &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
@@ -1244,6 +1252,8 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+
+</details>
 
 <p><strong>The middle hidden behind a count.</strong> Put the middle emails inside a <code>gm-more</code> box. It shows as a thin grey line with a circle and a number, like Gmail does. One tap shows them all where they are, and the line goes away. It doesn't fold back, the same as in Gmail. Type the number in the <code>gm-count</code> span yourself, since it isn't counted for you. With the workskin off, it reads "3 more emails":</p>
 
@@ -1403,6 +1413,9 @@
   </div>
 </div>
 
+<details>
+<summary>The full HTML for the hidden middle</summary>
+
 <pre><code>&lt;div class="mob gm"&gt;
   &lt;div class="gm-msg gm-folded"&gt;
     &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
@@ -1558,6 +1571,8 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+
+</details>
 
 <p>The <code>gm-more</code> box always goes in the middle, never first or last. Keep the first email before it, and the newest one or two after it. The emails inside can still be folded, with their own <code>gm-open</code> lines, so readers open the line first and then each email. <code>gm-more</code> is optional. A thread without it works the same as before.</p>
 
