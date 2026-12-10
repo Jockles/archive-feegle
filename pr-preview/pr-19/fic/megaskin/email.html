@@ -999,6 +999,586 @@
 
 <p>Take <code>gm-folded</code> off to show the email open from the start. Fold as many emails as you like, but leave the newest one open.</p>
 
+<h5 id="s22-4-3-4">22.4.3.4 Long Threads</h5>
+
+<p>For a long thread, you choose how readers get through it. There are two ways, and you can use either.</p>
+
+<p><strong>A list of folded emails.</strong> Fold every email except the newest, each with its own <code>gm-open</code> line. Readers see who wrote what and when, and open the ones they want, one at a time:</p>
+
+<div class="mob gm">
+  <div class="gm-msg gm-folded">
+    <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
+    <table>
+      <tbody>
+        <tr>
+          <td rowspan="2" class="gm-pfp-cell">
+            <span class="gm-pfp colour3">YH</span>
+          </td>
+          <td class="gm-from">Yuna Hollander <span class="gm-address">&lt;yuna@example.com&gt;</span></td>
+          <td class="gm-date">Jan 24, 8:02 AM</td>
+        </tr>
+        <tr>
+          <td class="gm-to">to me, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
+          <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
+            <span class="ic ic-reply">&#8617;</span>
+            <span class="ic ic-more">&#8943;</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="gm-body">
+      <p>Hi both,</p>
+      <p>Dinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have <i>half</i> of the last one.</p>
+      <p>Love, Mom</p>
+    </div>
+  </div>
+  <div class="gm-msg gm-folded">
+    <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
+    <table>
+      <tbody>
+        <tr>
+          <td rowspan="2" class="gm-pfp-cell">
+            <span class="gm-pfp colour8">IR</span>
+          </td>
+          <td class="gm-from">Ilya Rozanov <span class="gm-address">&lt;ilya@example.com&gt;</span></td>
+          <td class="gm-date">Jan 24, 8:40 AM</td>
+        </tr>
+        <tr>
+          <td class="gm-to">to Yuna, Shane <span class="ic ic-dropdown">&#9662;</span></td>
+          <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
+            <span class="ic ic-reply">&#8617;</span>
+            <span class="ic ic-more">&#8943;</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="gm-body">
+      <p>I will bring a small dessert.</p>
+    </div>
+  </div>
+  <div class="gm-msg gm-folded">
+    <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
+    <table>
+      <tbody>
+        <tr>
+          <td rowspan="2" class="gm-pfp-cell">
+            <span class="gm-pfp colour5">SH</span>
+          </td>
+          <td class="gm-from">Shane Hollander <span class="gm-address">&lt;shane@example.com&gt;</span></td>
+          <td class="gm-date">Jan 24, 9:20 AM</td>
+        </tr>
+        <tr>
+          <td class="gm-to">to Mom, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
+          <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
+            <span class="ic ic-reply">&#8617;</span>
+            <span class="ic ic-more">&#8943;</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="gm-body">
+      <p>We'll be there. I've hidden his whisk.</p>
+    </div>
+  </div>
+  <div class="gm-msg gm-folded">
+    <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
+    <table>
+      <tbody>
+        <tr>
+          <td rowspan="2" class="gm-pfp-cell">
+            <span class="gm-pfp colour3">YH</span>
+          </td>
+          <td class="gm-from">Yuna Hollander <span class="gm-address">&lt;yuna@example.com&gt;</span></td>
+          <td class="gm-date">Jan 24, 10:05 AM</td>
+        </tr>
+        <tr>
+          <td class="gm-to">to me, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
+          <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
+            <span class="ic ic-reply">&#8617;</span>
+            <span class="ic ic-more">&#8943;</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="gm-body">
+      <p>Ilya. Small means small.</p>
+    </div>
+  </div>
+  <div class="gm-msg">
+    <table>
+      <tbody>
+        <tr>
+          <td rowspan="2" class="gm-pfp-cell">
+            <span class="gm-pfp colour5">SH</span>
+          </td>
+          <td class="gm-from">Shane Hollander <span class="gm-address">&lt;shane@example.com&gt;</span></td>
+          <td class="gm-date">Jan 24, 10:12 AM</td>
+        </tr>
+        <tr>
+          <td class="gm-to">to Mom, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
+          <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
+            <span class="ic ic-reply">&#8617;</span>
+            <span class="ic ic-more">&#8943;</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="gm-body">
+      <p>He's making a cake shaped like the Stanley Cup.</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob gm"&gt;
+  &lt;div class="gm-msg gm-folded"&gt;
+    &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+    &lt;table&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+            &lt;span class="gm-pfp colour3"&gt;YH&lt;/span&gt;
+          &lt;/td&gt;
+          &lt;td class="gm-from"&gt;Yuna Hollander &lt;span class="gm-address"&gt;&amp;lt;yuna@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-date"&gt;Jan 24, 8:02 AM&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td class="gm-to"&gt;to me, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-btns"&gt;
+            &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+            &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+            &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;div class="gm-body"&gt;
+      &lt;p&gt;Hi both,&lt;/p&gt;
+      &lt;p&gt;Dinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have &lt;i&gt;half&lt;/i&gt; of the last one.&lt;/p&gt;
+      &lt;p&gt;Love, Mom&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="gm-msg gm-folded"&gt;
+    &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+    &lt;table&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+            &lt;span class="gm-pfp colour8"&gt;IR&lt;/span&gt;
+          &lt;/td&gt;
+          &lt;td class="gm-from"&gt;Ilya Rozanov &lt;span class="gm-address"&gt;&amp;lt;ilya@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-date"&gt;Jan 24, 8:40 AM&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td class="gm-to"&gt;to Yuna, Shane &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-btns"&gt;
+            &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+            &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+            &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;div class="gm-body"&gt;
+      &lt;p&gt;I will bring a small dessert.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="gm-msg gm-folded"&gt;
+    &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+    &lt;table&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+            &lt;span class="gm-pfp colour5"&gt;SH&lt;/span&gt;
+          &lt;/td&gt;
+          &lt;td class="gm-from"&gt;Shane Hollander &lt;span class="gm-address"&gt;&amp;lt;shane@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-date"&gt;Jan 24, 9:20 AM&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td class="gm-to"&gt;to Mom, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-btns"&gt;
+            &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+            &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+            &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;div class="gm-body"&gt;
+      &lt;p&gt;We'll be there. I've hidden his whisk.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="gm-msg gm-folded"&gt;
+    &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+    &lt;table&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+            &lt;span class="gm-pfp colour3"&gt;YH&lt;/span&gt;
+          &lt;/td&gt;
+          &lt;td class="gm-from"&gt;Yuna Hollander &lt;span class="gm-address"&gt;&amp;lt;yuna@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-date"&gt;Jan 24, 10:05 AM&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td class="gm-to"&gt;to me, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-btns"&gt;
+            &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+            &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+            &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;div class="gm-body"&gt;
+      &lt;p&gt;Ilya. Small means small.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="gm-msg"&gt;
+    &lt;table&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+            &lt;span class="gm-pfp colour5"&gt;SH&lt;/span&gt;
+          &lt;/td&gt;
+          &lt;td class="gm-from"&gt;Shane Hollander &lt;span class="gm-address"&gt;&amp;lt;shane@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-date"&gt;Jan 24, 10:12 AM&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td class="gm-to"&gt;to Mom, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-btns"&gt;
+            &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+            &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+            &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;div class="gm-body"&gt;
+      &lt;p&gt;He's making a cake shaped like the Stanley Cup.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p><strong>The middle hidden behind a count.</strong> Put the middle emails inside a <code>gm-more</code> box. It shows as a thin grey line with a circle and a number, like Gmail does. One tap shows them all where they are, and the line goes away. It doesn't fold back, the same as in Gmail. Type the number in the <code>gm-count</code> span yourself, since it isn't counted for you. With the workskin off, it reads "3 more emails":</p>
+
+<div class="mob gm">
+  <div class="gm-msg gm-folded">
+    <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
+    <table>
+      <tbody>
+        <tr>
+          <td rowspan="2" class="gm-pfp-cell">
+            <span class="gm-pfp colour3">YH</span>
+          </td>
+          <td class="gm-from">Yuna Hollander <span class="gm-address">&lt;yuna@example.com&gt;</span></td>
+          <td class="gm-date">Jan 24, 8:02 AM</td>
+        </tr>
+        <tr>
+          <td class="gm-to">to me, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
+          <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
+            <span class="ic ic-reply">&#8617;</span>
+            <span class="ic ic-more">&#8943;</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="gm-body">
+      <p>Hi both,</p>
+      <p>Dinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have <i>half</i> of the last one.</p>
+      <p>Love, Mom</p>
+    </div>
+  </div>
+  <details class="gm-more"><summary><span class="gm-count">3</span><span class="hide"> more emails</span></summary>
+    <div class="gm-msg gm-folded">
+      <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
+      <table>
+        <tbody>
+          <tr>
+            <td rowspan="2" class="gm-pfp-cell">
+              <span class="gm-pfp colour8">IR</span>
+            </td>
+            <td class="gm-from">Ilya Rozanov <span class="gm-address">&lt;ilya@example.com&gt;</span></td>
+            <td class="gm-date">Jan 24, 8:40 AM</td>
+          </tr>
+          <tr>
+            <td class="gm-to">to Yuna, Shane <span class="ic ic-dropdown">&#9662;</span></td>
+            <td class="gm-btns">
+              <span class="ic ic-emoji">&#9786;</span>
+              <span class="ic ic-reply">&#8617;</span>
+              <span class="ic ic-more">&#8943;</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="gm-body">
+        <p>I will bring a small dessert.</p>
+      </div>
+    </div>
+    <div class="gm-msg gm-folded">
+      <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
+      <table>
+        <tbody>
+          <tr>
+            <td rowspan="2" class="gm-pfp-cell">
+              <span class="gm-pfp colour5">SH</span>
+            </td>
+            <td class="gm-from">Shane Hollander <span class="gm-address">&lt;shane@example.com&gt;</span></td>
+            <td class="gm-date">Jan 24, 9:20 AM</td>
+          </tr>
+          <tr>
+            <td class="gm-to">to Mom, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
+            <td class="gm-btns">
+              <span class="ic ic-emoji">&#9786;</span>
+              <span class="ic ic-reply">&#8617;</span>
+              <span class="ic ic-more">&#8943;</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="gm-body">
+        <p>We'll be there. I've hidden his whisk.</p>
+      </div>
+    </div>
+    <div class="gm-msg gm-folded">
+      <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
+      <table>
+        <tbody>
+          <tr>
+            <td rowspan="2" class="gm-pfp-cell">
+              <span class="gm-pfp colour8">IR</span>
+            </td>
+            <td class="gm-from">Ilya Rozanov <span class="gm-address">&lt;ilya@example.com&gt;</span></td>
+            <td class="gm-date">Jan 24, 9:31 AM</td>
+          </tr>
+          <tr>
+            <td class="gm-to">to Yuna, Shane <span class="ic ic-dropdown">&#9662;</span></td>
+            <td class="gm-btns">
+              <span class="ic ic-emoji">&#9786;</span>
+              <span class="ic ic-reply">&#8617;</span>
+              <span class="ic ic-more">&#8943;</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="gm-body">
+        <p>I have a second whisk.</p>
+      </div>
+    </div>
+  </details>
+  <div class="gm-msg gm-folded">
+    <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
+    <table>
+      <tbody>
+        <tr>
+          <td rowspan="2" class="gm-pfp-cell">
+            <span class="gm-pfp colour3">YH</span>
+          </td>
+          <td class="gm-from">Yuna Hollander <span class="gm-address">&lt;yuna@example.com&gt;</span></td>
+          <td class="gm-date">Jan 24, 10:05 AM</td>
+        </tr>
+        <tr>
+          <td class="gm-to">to me, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
+          <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
+            <span class="ic ic-reply">&#8617;</span>
+            <span class="ic ic-more">&#8943;</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="gm-body">
+      <p>Ilya. Small means small.</p>
+    </div>
+  </div>
+  <div class="gm-msg">
+    <table>
+      <tbody>
+        <tr>
+          <td rowspan="2" class="gm-pfp-cell">
+            <span class="gm-pfp colour5">SH</span>
+          </td>
+          <td class="gm-from">Shane Hollander <span class="gm-address">&lt;shane@example.com&gt;</span></td>
+          <td class="gm-date">Jan 24, 10:12 AM</td>
+        </tr>
+        <tr>
+          <td class="gm-to">to Mom, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
+          <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
+            <span class="ic ic-reply">&#8617;</span>
+            <span class="ic ic-more">&#8943;</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="gm-body">
+      <p>He's making a cake shaped like the Stanley Cup.</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob gm"&gt;
+  &lt;div class="gm-msg gm-folded"&gt;
+    &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+    &lt;table&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+            &lt;span class="gm-pfp colour3"&gt;YH&lt;/span&gt;
+          &lt;/td&gt;
+          &lt;td class="gm-from"&gt;Yuna Hollander &lt;span class="gm-address"&gt;&amp;lt;yuna@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-date"&gt;Jan 24, 8:02 AM&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td class="gm-to"&gt;to me, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-btns"&gt;
+            &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+            &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+            &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;div class="gm-body"&gt;
+      &lt;p&gt;Hi both,&lt;/p&gt;
+      &lt;p&gt;Dinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have &lt;i&gt;half&lt;/i&gt; of the last one.&lt;/p&gt;
+      &lt;p&gt;Love, Mom&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;details class="gm-more"&gt;&lt;summary&gt;&lt;span class="gm-count"&gt;3&lt;/span&gt;&lt;span class="hide"&gt; more emails&lt;/span&gt;&lt;/summary&gt;
+    &lt;div class="gm-msg gm-folded"&gt;
+      &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+      &lt;table&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;
+            &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+              &lt;span class="gm-pfp colour8"&gt;IR&lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td class="gm-from"&gt;Ilya Rozanov &lt;span class="gm-address"&gt;&amp;lt;ilya@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
+            &lt;td class="gm-date"&gt;Jan 24, 8:40 AM&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class="gm-to"&gt;to Yuna, Shane &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+            &lt;td class="gm-btns"&gt;
+              &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+              &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+              &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+      &lt;div class="gm-body"&gt;
+        &lt;p&gt;I will bring a small dessert.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="gm-msg gm-folded"&gt;
+      &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+      &lt;table&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;
+            &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+              &lt;span class="gm-pfp colour5"&gt;SH&lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td class="gm-from"&gt;Shane Hollander &lt;span class="gm-address"&gt;&amp;lt;shane@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
+            &lt;td class="gm-date"&gt;Jan 24, 9:20 AM&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class="gm-to"&gt;to Mom, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+            &lt;td class="gm-btns"&gt;
+              &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+              &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+              &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+      &lt;div class="gm-body"&gt;
+        &lt;p&gt;We'll be there. I've hidden his whisk.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="gm-msg gm-folded"&gt;
+      &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+      &lt;table&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;
+            &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+              &lt;span class="gm-pfp colour8"&gt;IR&lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td class="gm-from"&gt;Ilya Rozanov &lt;span class="gm-address"&gt;&amp;lt;ilya@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
+            &lt;td class="gm-date"&gt;Jan 24, 9:31 AM&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class="gm-to"&gt;to Yuna, Shane &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+            &lt;td class="gm-btns"&gt;
+              &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+              &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+              &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+      &lt;div class="gm-body"&gt;
+        &lt;p&gt;I have a second whisk.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/details&gt;
+  &lt;div class="gm-msg gm-folded"&gt;
+    &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+    &lt;table&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+            &lt;span class="gm-pfp colour3"&gt;YH&lt;/span&gt;
+          &lt;/td&gt;
+          &lt;td class="gm-from"&gt;Yuna Hollander &lt;span class="gm-address"&gt;&amp;lt;yuna@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-date"&gt;Jan 24, 10:05 AM&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td class="gm-to"&gt;to me, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-btns"&gt;
+            &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+            &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+            &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;div class="gm-body"&gt;
+      &lt;p&gt;Ilya. Small means small.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="gm-msg"&gt;
+    &lt;table&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+            &lt;span class="gm-pfp colour5"&gt;SH&lt;/span&gt;
+          &lt;/td&gt;
+          &lt;td class="gm-from"&gt;Shane Hollander &lt;span class="gm-address"&gt;&amp;lt;shane@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-date"&gt;Jan 24, 10:12 AM&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td class="gm-to"&gt;to Mom, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-btns"&gt;
+            &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+            &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+            &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;div class="gm-body"&gt;
+      &lt;p&gt;He's making a cake shaped like the Stanley Cup.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The <code>gm-more</code> box always goes in the middle, never first or last. Keep the first email before it, and the newest one or two after it. The emails inside can still be folded, with their own <code>gm-open</code> lines, so readers open the line first and then each email. <code>gm-more</code> is optional. A thread without it works the same as before.</p>
+
 <h4 id="s22-4-4">22.4.4 Characters</h4>
 
 <p>The round picture and the name in the header can be done three ways: initials in a coloured circle, a picture you upload, or a character profile (see <a href="core.html#profiles">Character Appearances and Profiles</a>). Profiles are optional, and a one-off email - from a coach, a landlord, a bake sale - doesn't need one.</p>
