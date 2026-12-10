@@ -8467,7 +8467,8 @@
 /* the top of an email: the picture on the left, the icons centred on the right, the name and date on one line and "to ..." under it */
 #workskin .gm .gm-msg table { display: block; position: relative; min-height: 46px; padding: 0 5.2em 0 58px; box-sizing: border-box; }
 #workskin .gm .gm-msg table:has(.ic-emoji) { padding-right: 7.4em; }
-#workskin .gm .gm-msg tbody, #workskin .gm .gm-msg tr { display: block; }
+/* padding: 0 stops AO3's own tr:hover padding making the email jump when the mouse goes over it */
+#workskin .gm .gm-msg tbody, #workskin .gm .gm-msg tr { display: block; padding: 0; }
 #workskin .gm .gm-msg td.gm-from, #workskin .gm .gm-msg td.gm-date { display: inline; }
 #workskin .gm .gm-msg td.gm-to { display: block; }
 
