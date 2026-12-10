@@ -532,6 +532,8 @@
     return L.join("\n");
   }
 
+  // the words after the delivered and sent ticks, for readers with the style off (older HTML without them still reads, and gets them)
+  var WA_TICK_WORDS = { delivered: '<span class="hide"> Delivered</span>', sent: '<span class="hide"> Sent</span>' };
   function waPfp(c) {
     if (isProfile(c)) return '<p class="avatar"><span class="pfp pfp-' + slugOf(c) + altCls(c) + '"></span></p>';
     var u = picUrl(c.pic);
@@ -649,7 +651,7 @@
         inner.push("<p" + (m.big ? ' class="wa-big"' : "") + ">" + lab + fmt(m.text) + "</p>");
       }
       var tick = !out || card ? "" : m.tick === "read" ? ' <span class="wa-read ic ic-read">✓✓</span>' + hid(" Read") :
-        m.tick === "delivered" ? ' <span class="ic ic-delivered">✓✓</span>' : m.tick === "sent" ? ' <span class="ic ic-sent">✓</span>' : "";
+        m.tick === "delivered" ? ' <span class="ic ic-delivered">✓✓</span>' + WA_TICK_WORDS.delivered : m.tick === "sent" ? ' <span class="ic ic-sent">✓</span>' + WA_TICK_WORDS.sent : "";
       // a blank time with no ticks leaves the line out
       if (m.time.trim() || tick || (m.edited && !card)) inner.push('<p class="time">' + (m.edited && !card ? "Edited " : "") + esc(m.time.trim()) + tick + "</p>");
       if (card === "contact") inner.push('<p class="wa-contact-btn">Message</p>');
@@ -5767,6 +5769,8 @@
       if (is(ns[0], "p.time")) {
         var tm = ns.shift(), tick = tm.querySelector(".ic");
         m.tick = !tick ? "" : tick.classList.contains("ic-read") ? "read" : tick.classList.contains("ic-delivered") ? "delivered" : tick.classList.contains("ic-sent") ? "sent" : no();
+        var tw = tick && is(tick.nextElementSibling, "span.hide") && tick.nextSibling === tick.nextElementSibling && tick.nextElementSibling;
+        if (tw && tw.textContent === (tick.classList.contains("ic-sent") ? " Sent" : " Delivered") && !tick.classList.contains("ic-read")) tw.remove();
         var tx = (tick ? tm.textContent.replace(tick.textContent, "") : tm.textContent).trim();
         if (/^Edited\b/.test(tx)) { m.edited = true; tx = tx.replace(/^Edited\s*/, ""); }
         m.time = tx;
@@ -8206,7 +8210,9 @@
         });
       });
       b.altPics = Object.keys(alts).map(function (id) { return nameOf(char(id)) + ": " + alts[id]; }).join("\n");
-      if (canon(blockHTML(b)) === canon(html)) { ownLooks = false; return b; }
+      // the words after WhatsApp's delivered and sent ticks are new: HTML from before them still reads
+      var tickless = function (x) { return b.type === "wa" ? x.split(WA_TICK_WORDS.delivered).join("").split(WA_TICK_WORDS.sent).join("") : x; };
+      if (canon(tickless(blockHTML(b))) === canon(tickless(html))) { ownLooks = false; return b; }
     } catch (e) { /* not one we can read */ }
     S.cast = JSON.parse(keep);
     return own ? (ownLooks = false, null) : readChat(given, true);
