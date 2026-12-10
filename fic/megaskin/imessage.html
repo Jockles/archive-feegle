@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 4: iMessage | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=e7c9b89b" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=4ca6c572" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
 </head>
 <body>
@@ -71,6 +71,7 @@
       <li><a href="#edited">4.3.6 Edited Messages</a></li>
       <li><a href="#s4-3-7">4.3.7 Green Text Messages</a></li>
       <li><a href="#s4-3-8">4.3.8 Voice Messages</a></li>
+      <li><a href="#s4-3-9">4.3.9 Calls</a></li>
     </ul>
   </li>
   <li><a href="#s4-4">4.4 Images, Videos and Links</a>
@@ -102,6 +103,14 @@
   </p>
   <div class="mob-body">
     <p class="mob-sys">Today 11:48 PM</p>
+    <div class="msg in">
+      <div class="call missed">
+        <p class="ic ic-phone">&#128222;</p>
+        <p><b>Missed FaceTime Audio</b></p>
+        <p class="length">11:48 PM</p>
+        <p class="call-back">Call Back</p>
+      </div>
+    </div>
     <p class="msg in"><span class="hide"><em>Ilya:</em> </span>are you awake</p>
     <p class="msg out"><span class="hide"><em>Shane:</em> </span>no</p>
     <div class="msg in">
@@ -167,6 +176,14 @@
   &lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;p class="mob-sys"&gt;Today 11:48 PM&lt;/p&gt;
+    &lt;div class="msg in"&gt;
+      &lt;div class="call missed"&gt;
+        &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+        &lt;p&gt;&lt;b&gt;Missed FaceTime Audio&lt;/b&gt;&lt;/p&gt;
+        &lt;p class="length"&gt;11:48 PM&lt;/p&gt;
+        &lt;p class="call-back"&gt;Call Back&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
     &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;are you awake&lt;/p&gt;
     &lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;no&lt;/p&gt;
     &lt;div class="msg in"&gt;
@@ -870,6 +887,73 @@
 &lt;/p&gt;</code></pre>
 
 <p>Voice notes are built the same way in every chat app (see <a href="core-css.html#s3-13">Voice Notes</a> in the core CSS). Use <code>out</code> for one your pov character sent, and the play button turns white in the blue bubble.</p>
+
+<h4 id="s4-3-9">4.3.9 Calls</h4>
+
+<p>The Messages app doesn't really show calls in the chat, but they're handy for storytelling, so the call box is styled to fit iMessage's look. A call is a bubble of its own, with a round icon, what kind of call it was, and how long it lasted. Put a <code>call</code> box inside the message, with one line for each part:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <div class="msg out">
+      <div class="call">
+        <p class="ic ic-phone">&#128222;</p>
+        <p><b>FaceTime Audio</b></p>
+        <p class="length">12 min</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out"&gt;
+  &lt;div class="call"&gt;
+    &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+    &lt;p&gt;&lt;b&gt;FaceTime Audio&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="length"&gt;12 min&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The icon goes first, then the kind of call in <code>&lt;b&gt;</code>, then the grey <code>length</code> line, which can be how long the call was ("12 min") or the time it happened. Use <code>out</code> for a call the POV character made, and <code>in</code> for one they got. In a blue bubble, everything turns white.</p>
+
+<p>The kind of call is just words, so write whatever fits: "FaceTime Audio", "FaceTime Video", "Phone call" or "Missed call". For a call the POV character made that nobody picked up, use "FaceTime Audio" with "No answer" as the length.</p>
+
+<details>
+<summary>Options: missed calls, video calls and Call Back</summary>
+
+<p>For a missed call, add <code>missed</code> to the <code>call</code> box, which turns the title red, like the Phone app's missed calls (in a blue bubble it stays white). For a video call, use <code>ic-video</code> and &#127909; instead of <code>ic-phone</code>. The blue <code>call-back</code> line is optional, and goes last:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <div class="msg in">
+      <div class="call missed">
+        <p class="ic ic-video">&#127909;</p>
+        <p><b>Missed FaceTime Video</b></p>
+        <p class="length">9:41 PM</p>
+        <p class="call-back">Call Back</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg in"&gt;
+  &lt;div class="call missed"&gt;
+    &lt;p class="ic ic-video"&gt;&amp;#127909;&lt;/p&gt;
+    &lt;p&gt;&lt;b&gt;Missed FaceTime Video&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="length"&gt;9:41 PM&lt;/p&gt;
+    &lt;p class="call-back"&gt;Call Back&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>How it works: the typed symbol and the lines</summary>
+
+<ul>
+  <li>The typed symbol inside the icon (&#128222; for a call, &#127909; for a video call) is what shows if you take the icons out of your skin.</li>
+  <li>Each part is on its own line, so readers with the workskin off see the call as short lines: "&#128222;", "Missed FaceTime Video", "9:41 PM", "Call Back". A call has no words from anyone, so it doesn't need a hidden name.</li>
+</ul>
+
+</details>
 
 <h3 id="s4-4">4.4 Images, Videos and Links</h3>
 
