@@ -98,7 +98,7 @@
       acc: "", verified: false, label: "", qName: "", qHandle: "", qText: "", note: "", date: "",
       reposts: "", likes: "", replies: "", liked: false, reposted: false, poll: "", pollinfo: "",
       vUrl: "", vTitle: "", vDesc: "", warn: false,
-      views: "", saved: false, saveClick: false, likeClick: true, locked: false, noRepost: false, fan: "", fanMask: false, voice: "", call: "", missed: false, callLen: "", contact: "", fwd: false, pollTap: false, pollVote: "0", pollShowVote: false, pollVoted: "0" };
+      views: "", saved: false, saveClick: false, likeClick: true, locked: false, noRepost: false, fan: "", fanMask: false, voice: "", call: "", missed: false, callLen: "", callTitle: "", callBack: false, contact: "", fwd: false, pollTap: false, pollVote: "0", pollShowVote: false, pollVoted: "0" };
   }
   // the group's picture in the WhatsApp header: a one-off circle, set up the same way
   function newGroupPic() { return { colour: "5", showInitials: true, initials: "", pic: "", alt: "", land: false }; }
@@ -444,6 +444,14 @@
     if (ns.length !== 3 || !is(ns[0], "span.play.ic.ic-play") || !is(ns[1], "span.wave") || ns[1].childNodes.length || !is(ns[2], "span.length")) no();
     return ns[2].textContent;
   }
+  // an iMessage call: the same call box as WhatsApp, one part per line
+  function imsgCallTitle(m) { return (m.missed ? "Missed " : "") + (m.call === "video" ? "FaceTime Video" : "FaceTime Audio"); }
+  function imsgCall(m) {
+    var video = m.call === "video";
+    return ['<div class="call' + (m.missed ? " missed" : "") + '">', '  <p class="ic ' + (video ? 'ic-video">&#127909;' : 'ic-phone">&#128222;') + "</p>",
+      "  <p><b>" + esc(t(m.callTitle) || imsgCallTitle(m)) + "</b></p>"].concat(t(m.callLen) ? ['  <p class="length">' + esc(t(m.callLen)) + "</p>"] : [],
+      m.callBack ? ['  <p class="call-back">Call Back</p>'] : [], ["</div>"]);
+  }
   function imsgHTML(b) {
     var L = [], last = "";
     L.push('<div class="' + containerClass(b, "imsg") + '">');
@@ -467,15 +475,19 @@
       var label = b.group && !out ? "" : hideLabel(nameOf(c));
       // a reply: "Ilya replied" (unless it's taken off), then the message it answers, faded, in the colour of whoever sent it
       var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo && char(x.from); })[0];
-      if (q) {
+      if (q && !m.call) {
         if (!m.noReplyLine) body.push('<p class="reply ' + side + '">' + esc(t(m.replyLine) || (out ? "You replied" : nameOf(c) + " replied")) + "</p>");
         body.push('<p class="quote ' + (q.from === b.pov ? "out" : "in") + '"><span class="hide">[Replying to: </span>' + esc(quoteOf(q)) + '<span class="hide">]</span></p>');
       }
       var bubbles = [];
-      if (m.text.trim()) bubbles.push({ cls: "msg " + side + (m.sms ? " sms" : ""), inner: fmt(m.text) });
-      var pics = shownPhotos(m);
-      if (pics.length || realVideo(m)) bubbles.push({ cls: "msg " + side + " gallery", pics: pics });
-      if (t(m.voice)) bubbles.push({ cls: "msg " + side + " voice", inner: voiceSpans(m) });
+      // a call: a box of its own, instead of the words and pictures
+      if (m.call) bubbles.push({ cls: "msg " + side, call: imsgCall(m) });
+      else {
+        if (m.text.trim()) bubbles.push({ cls: "msg " + side + (m.sms ? " sms" : ""), inner: fmt(m.text) });
+        var pics = shownPhotos(m);
+        if (pics.length || realVideo(m)) bubbles.push({ cls: "msg " + side + " gallery", pics: pics });
+        if (t(m.voice)) bubbles.push({ cls: "msg " + side + " voice", inner: voiceSpans(m) });
+      }
       var taps = (m.reacts || []).filter(function (r) { return r.emoji.trim(); });
       // tapbacks: the message becomes a div, with a reacts line for each one first, then the message
       bubbles.forEach(function (bb, i) {
@@ -483,12 +495,13 @@
           return '<p class="reacts' + (r.by === b.pov ? " me" : "") + '"><span class="hide">[' + esc(nameOf(char(r.by))) +
             " reacted </span>" + esc(r.emoji.trim()) + '<span class="hide">]</span></p>';
         }) : [];
-        if (bb.pics) body = body.concat(chatGallery("imsg", bb.cls, label, bb.pics, "", rs, m));
+        if (bb.call) body = body.concat(['<div class="' + bb.cls + '">'], ind(rs.concat(bb.call), 1), ["</div>"]);
+        else if (bb.pics) body = body.concat(chatGallery("imsg", bb.cls, label, bb.pics, "", rs, m));
         else if (rs.length) body = body.concat(['<div class="' + bb.cls + '">'], ind(rs, 1), ["  <p>" + label + bb.inner + "</p>", "</div>"]);
         else body.push('<p class="' + bb.cls + '">' + label + bb.inner + "</p>");
       });
-      if (hasLink(m)) body = body.concat(chatLinkCard(m, side, m.text.trim() ? "" : nameOf(c)));
-      if (m.edited) body.push('<p class="' + (out ? "edited" : "imsg-edited-in") + '">Edited</p>');
+      if (hasLink(m) && !m.call) body = body.concat(chatLinkCard(m, side, m.text.trim() ? "" : nameOf(c)));
+      if (m.edited && !m.call) body.push('<p class="' + (out ? "edited" : "imsg-edited-in") + '">Edited</p>');
       if (m.status.trim()) body.push('<p class="status">' + esc(m.status.trim()) + "</p>");
     });
     L = L.concat(ind(body, 2));
@@ -3138,6 +3151,11 @@
     "blocks.N.msgs.N.call": "Turns the message into a call bubble, with a round phone or video icon. Its arrow shows who rang: out for the phone owner's calls, in for someone else's. The message words aren't used.",
     "blocks.N.msgs.N.missed": "A red icon and 'Missed voice call' or 'Missed video call', with 'Tap to call back' instead of how long it lasted.",
     "blocks.N.msgs.N.callLen": "How long the call lasted, like '44 secs', '1 min' or '1 hr'.",
+    "blocks.N.msgs.N.callTitle": "The bold line in the call box. Leave it empty for the usual words, or pick or type your own.",
+    "blocks.N.msgs.N.call:call": "Turns the message into a call box, with a round phone or video icon. It sits on the side of whoever rang. The message words aren't used.",
+    "blocks.N.msgs.N.missed:call": "Makes the title red, like a missed call, and 'Missed' goes in front of the usual title.",
+    "blocks.N.msgs.N.callLen:call": "The small grey line under the title: how long the call lasted, or the time it came in. Leave it empty to leave the line off.",
+    "blocks.N.msgs.N.callBack": "Adds a 'Call back' line at the bottom of the call box.",
     // Discord (helpKind "dc"; anything not here uses the chat help)
     "blocks.N.chan:dc": "A server channel has a # before its name, and a locked one has a padlock. 'No header' leaves the top off, for a few messages on their own.",
     "blocks.N.chan:dcdm": "A DM has the other person's name at the top, with their little picture or an @. A group DM has the group's name and picture. 'No header' leaves the top off, for a few messages on their own.",
@@ -3579,7 +3597,16 @@
     // a picture link box keeps its ? on the same line, right beside it
     var pic = function (x) { return opts.picHelp ? '<span class="fb-pic">' + x + opts.picHelp + "</span>" : x; };
     if (type === "area") return lab + pic('<textarea id="' + id + '" data-bind="' + path + '"' + al + ' rows="' + (opts.rows || 4) + '"' + (opts.re ? " data-re" : "") + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + ">" + esc(v) + "</textarea>");
-    return lab + pic('<input type="' + type + '" id="' + id + '" data-bind="' + path + '"' + al + ' value="' + esc(v) + '"' + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + (opts.re ? " data-re" : "") + (opts.cls ? ' class="' + opts.cls + '"' : "") + ">");
+    // list: suggestions to pick from, while any words can still be typed
+    var dl = opts.list ? '<datalist id="' + id + '-list">' + opts.list.map(function (o) { return '<option value="' + esc(o) + '">'; }).join("") + "</datalist>" : "";
+    return lab + pic('<input type="' + type + '" id="' + id + '" data-bind="' + path + '"' + al + (dl ? ' list="' + id + '-list"' : "") + ' value="' + esc(v) + '"' + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + (opts.re ? " data-re" : "") + (opts.cls ? ' class="' + opts.cls + '"' : "") + ">") + dl;
+  }
+  // a call box (iMessage, Instagram DMs): voice or video, missed, its title, a second line and "Call back"
+  function callFields(P, m, titles, def, back) {
+    var h = [field(P + ".call", "Call", { help: "call", type: "select", re: true, options: [["", "Not a call"], ["voice", "Voice call"], ["video", "Video call"]] })];
+    if (m.call) h.push('<div class="fb-extras"><div class="fb-row">' + field(P + ".missed", "Missed call", { help: "call", type: "check", re: true }) + field(P + ".callBack", "'" + back + "' line", { type: "check" }) + "</div>" +
+      field(P + ".callTitle", "Title", { ph: def, list: titles }) + field(P + ".callLen", "Second line", { help: "call", ph: m.missed ? "11:48 PM" : "5 min" }) + "</div>");
+    return h.join("");
   }
   function btn(act, text, title, extra) {
     return '<button type="button" data-act="' + act + '"' + (extra || "") + (title ? ' title="' + esc(title) + '" aria-label="' + esc(title) + '"' : "") + ">" + text + "</button>";
@@ -3724,6 +3751,7 @@
       if (imsg && m.replyTo) h.push('<div class="fb-row">' + field(P + ".noReplyLine", "'Replied' line above it", { type: "check", inv: true }) + field(P + ".replyLine", "", { ph: me ? "You replied" : nameOf(char(m.from)) + " replied" }) + "</div>");
       // the bubble
       if (imsg) h.push(field(P + ".sms", "Green SMS bubble", { type: "check" }));
+      if (imsg) h.push(callFields(P, m, ["FaceTime Audio", "FaceTime Video", "Missed FaceTime Audio", "Missed FaceTime Video", "Phone call"], imsgCallTitle(m), "Call Back"));
       if (wa) {
         h.push(field(P + ".big", "Large emoji", { type: "check" }));
         h.push(field(P + ".call", "Call", { type: "select", re: true, options: [["", "Not a call"], ["voice", "Voice call"], ["video", "Video call"]] }));
@@ -5497,7 +5525,7 @@
     b.bar = "none";
     if (is(ks[k], "p.footer")) { var f = ks[k++].querySelector(".msgbar"); if (!f) no(); barBack(b, f, 2); }
     if (ks[k]) no();
-    var who = null, m = null, pend = null;
+    var who = null, m = null, pend = null, callers = [];
     // a reply: the "replied" line (if there is one) and the quote wait for the message they belong to
     function answer(x) {
       if (!pend) return;
@@ -5526,6 +5554,20 @@
         while (is(dk[0], "p.reacts")) {
           var tap = dk.shift(), h = tap.querySelector(".hide"), r = h && h.textContent.match(/^\[(.+) reacted $/); if (!r) no();
           taps.push({ by: (tap.classList.contains("me") ? char(b.pov) || no() : personByName(r[1], true)).id, emoji: tap.textContent.replace(h.textContent, "").replace(/\]$/, "") });
+        }
+        if (dk.length === 1 && is(dk[0], "div.call")) {
+          var cout = p.classList.contains("out"); if (p.classList.length !== 2 || !cout && !p.classList.contains("in") || pend) no();
+          var ck = kids(dk[0]), cic = ck.shift(), cvid = is(cic, "p.ic.ic-video"), cmiss = dk[0].classList.contains("missed");
+          if (!cvid && !is(cic, "p.ic.ic-phone") || cic.classList.length !== 2 || dk[0].classList.length !== (cmiss ? 2 : 1)) no();
+          var cb = ck.shift(), cbk = cb && kids(cb); if (!is(cb, "p:not([class])") || cbk.length !== 1 || !is(cbk[0], "b") || inl(cb).length !== 1) no();
+          var cm = newMsg("", ""); cm.call = cvid ? "video" : "voice"; cm.missed = cmiss; cm.reacts = taps;
+          if (cbk[0].textContent !== imsgCallTitle(cm)) cm.callTitle = cbk[0].textContent;
+          if (is(ck[0], "p.length")) cm.callLen = ck.shift().textContent;
+          if (is(ck[0], "p.call-back")) { if (ck.shift().textContent !== "Call Back") no(); cm.callBack = true; }
+          if (ck.length) no();
+          var cf = cout ? owner(b, "") : who; // in a one-to-one chat with no name line, the caller is found at the end
+          cm.from = cf ? cf.id : ""; if (!cf) callers.push(cm);
+          b.msgs.push(m = cm); return;
         }
         if (!taps.length && !p.classList.contains("gallery")) no();
         if (!p.classList.contains("gallery")) { if (dk.length !== 1 || !is(dk[0], "p:not([class])")) no(); tp = p.ownerDocument.createElement("p"); tp.className = p.className; dk = inl(dk[0]); }
@@ -5556,6 +5598,11 @@
       else { m.text = textBack(ns); m.sms = cl.contains("sms"); }
       b.msgs.push(m); answer(m);
     });
+    if (callers.length) {
+      var co = others(b), hn = ks[0].querySelector(".name[class*=pfp-]"), hs = hn && hn.className.match(/(?:^|\s)pfp-([a-z0-9-]+)/);
+      var cw = co.length === 1 ? co[0] : co.length || b.group ? no() : b.title ? personByName(b.title, true) : hs ? personBySlug(hs[1]) : no();
+      callers.forEach(function (x) { x.from = cw.id; });
+    }
     // the picture above the name: a one-off's colour and initials come from it
     if (b.headAv) { var ho = others(b); if (ho.length && !b.group) looks(ho[0], b.headAv); if (b.headAv.className === "avatar" && !b.headAv.querySelector("*")) b.headGrey = true; }
     delete b.headAv;
