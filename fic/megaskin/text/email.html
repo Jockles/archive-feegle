@@ -779,7 +779,119 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Shane's email has attachments, so they go in a <code>mail-field</code> paragraph after the message, one <code>mail-attachment</code> span each. Add <code>doc</code> for a document or <code>img</code> for a picture, or neither for a paperclip, the same as a plain email but with no "Attached:" label. Gmail shows them as cards.</p>
+<p>Shane's email has attachments, so they go in a <code>mail-field</code> paragraph after the message, one <code>mail-attachment</code> span each. Add <code>doc</code> for a document or <code>img</code> for a picture, or neither for a paperclip, the same as a plain email but with "Attached:" hidden at the start, for readers with the workskin off. Gmail shows them as cards.</p>
+
+<h5>Folded Emails</h5>
+
+<p>In a long thread, Gmail folds the earlier emails shut, so you only see who sent each one and the start of what it says. Add <code>gm-folded</code> to a <code>gm-msg</code> to fold it. The "to" line, the buttons and any attachments are hidden, and the message shrinks to two grey lines. Nothing else changes, so readers with the workskin off still get the whole email:</p>
+
+<div class="mob gm">
+  <div class="gm-msg gm-folded">
+    <table>
+      <tbody>
+        <tr>
+          <td rowspan="2" class="gm-pfp-cell">
+            <span class="gm-pfp colour3">YH</span>
+          </td>
+          <td class="gm-from">Yuna Hollander <span class="gm-address">&lt;yuna@example.com&gt;</span></td>
+          <td class="gm-date">Jan 24, 8:02 AM</td>
+        </tr>
+        <tr>
+          <td class="gm-to">to me, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
+          <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
+            <span class="ic ic-reply">&#8617;</span>
+            <span class="ic ic-more">&#8943;</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="gm-body">
+      <p>Hi both,</p>
+      <p>Dinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have <i>half</i> of the last one.</p>
+      <p>Love, Mom</p>
+    </div>
+  </div>
+  <div class="gm-msg">
+    <table>
+      <tbody>
+        <tr>
+          <td rowspan="2" class="gm-pfp-cell">
+            <span class="gm-pfp colour5">SH</span>
+          </td>
+          <td class="gm-from">Shane Hollander <span class="gm-address">&lt;shane@example.com&gt;</span></td>
+          <td class="gm-date">Jan 24, 9:20 AM</td>
+        </tr>
+        <tr>
+          <td class="gm-to">to Mom, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
+          <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
+            <span class="ic ic-reply">&#8617;</span>
+            <span class="ic ic-more">&#8943;</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="gm-body">
+      <p>We'll be there. I've hidden his whisk.</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob gm"&gt;
+  &lt;div class="gm-msg gm-folded"&gt;
+    &lt;table&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+            &lt;span class="gm-pfp colour3"&gt;YH&lt;/span&gt;
+          &lt;/td&gt;
+          &lt;td class="gm-from"&gt;Yuna Hollander &lt;span class="gm-address"&gt;&amp;lt;yuna@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-date"&gt;Jan 24, 8:02 AM&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td class="gm-to"&gt;to me, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-btns"&gt;
+            &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+            &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+            &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;div class="gm-body"&gt;
+      &lt;p&gt;Hi both,&lt;/p&gt;
+      &lt;p&gt;Dinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have &lt;i&gt;half&lt;/i&gt; of the last one.&lt;/p&gt;
+      &lt;p&gt;Love, Mom&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="gm-msg"&gt;
+    &lt;table&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+            &lt;span class="gm-pfp colour5"&gt;SH&lt;/span&gt;
+          &lt;/td&gt;
+          &lt;td class="gm-from"&gt;Shane Hollander &lt;span class="gm-address"&gt;&amp;lt;shane@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-date"&gt;Jan 24, 9:20 AM&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td class="gm-to"&gt;to Mom, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-btns"&gt;
+            &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+            &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+            &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;div class="gm-body"&gt;
+      &lt;p&gt;We'll be there. I've hidden his whisk.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Take <code>gm-folded</code> off again to open it. Fold as many emails as you like, but leave the newest one open.</p>
 
 <h4>Characters</h4>
 
