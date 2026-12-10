@@ -2804,6 +2804,54 @@
 
 #workskin .imsg.theme-dark .msgbar.typed { color: #ffffff; }
 
+/* ---- CALLS: a FaceTime or phone call, in a bubble of its own. It's the same call box as WhatsApp and Discord, one part per line:
+   <div class="msg in">
+     <div class="call missed">
+       <p class="ic ic-phone">&#128222;</p>
+       <p><b>Missed FaceTime Audio</b></p>
+       <p class="length">9:41 PM</p>
+       <p class="call-back">Call Back</p>
+     </div>
+   </div>
+   ic-video (&#127909;) for a video call. missed makes the title red, like a missed call in the Phone app.
+   length is the grey line: how long the call was, or the time. call-back is optional. */
+#workskin .imsg .msg:has(> .call) { min-width: 11em; }
+
+#workskin .imsg .call { display: block; overflow: hidden; line-height: 1.3; }
+
+/* the icon in a grey circle on the left */
+#workskin .imsg .call > .ic {
+  display: block;
+  float: left;
+  width: 2.3em;
+  height: 2.3em;
+  margin: 0.1em 0.6em 0.1em 0;
+  border-radius: 50%;
+  background-color: #8e8e93;
+  background-size: 1.25em;
+  vertical-align: baseline;
+}
+
+#workskin .imsg .call > p { overflow: hidden; margin: 0; padding: 0; }
+
+#workskin .imsg .call b { display: block; font-weight: 600; }
+
+#workskin .imsg .call .length { font-size: 0.85em; color: #6c6c70; }
+
+#workskin .imsg .call.missed b { color: #ff3b30; }
+
+#workskin .imsg .call .call-back { font-size: 0.9em; color: #0a84ff; }
+
+/* in a blue bubble everything is white */
+#workskin .imsg .out .call > .ic { background-color: rgba(255, 255, 255, 0.3); }
+#workskin .imsg .out .call.missed b { color: #ffffff; }
+#workskin .imsg .out .call .length,
+#workskin .imsg .out .call .call-back { color: rgba(255, 255, 255, 0.85); }
+
+#workskin .imsg.theme-dark .in .call > .ic { background-color: #636366; }
+#workskin .imsg.theme-dark .in .call .length { color: #98989d; }
+#workskin .imsg.theme-dark .in .call.missed b { color: #ff453a; }
+
 /* ---------- iMessage: Icons ---------- */
 #workskin .imsg .ic {
   display: inline-block;
@@ -2824,6 +2872,8 @@
 
 #workskin .imsg .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 #workskin .imsg .ic.ic-send, #workskin .imsg .ic.ic-imsg-send { background-image: url(https://images.squidge.org/images/2026/11/15/imessage-send.png); }
+#workskin .imsg .call .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
+#workskin .imsg .call .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
 
 /* iMessage icons, dark */
 #workskin .imsg.theme-dark .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }
