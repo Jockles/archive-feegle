@@ -1,0 +1,306 @@
+/* >>>>>>>>>> MODULE: Gmail (start) >>>>>>>>>> */
+
+/* ---------- MODULE: GMAIL   (classes: gm) ---------- */
+
+#workskin .gm {
+  padding-bottom: 0.4em;
+  background: #f2ecf6;
+  color: #1d1b20;
+  border: 1px solid #e3dde8;
+  border-radius: 14px;
+  font-family: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+#workskin .gm table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 0;
+}
+
+#workskin .gm td {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  vertical-align: top;
+}
+
+/* top bar (optional): back on the left, and the buttons on the right.
+   <p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span> <span class="btns"><span class="ic ic-archive">&#128229;</span><span class="ic ic-delete">&#128465;</span><span class="ic ic-unread">&#9993;</span><span class="ic ic-menu">&#8942;</span></span></p> */
+#workskin .gm .mob-header { display: flex; align-items: center; margin: 0; padding: 0.9em 0.9em 0.2em 0.9em; font-size: 1.2em; font-weight: normal; }
+#workskin .gm .mob-header .btns { margin-left: auto; white-space: nowrap; }
+#workskin .gm .mob-header .btns .ic { margin-left: 1.3em; }
+
+/* subject line: title, label chip (on its own line under the title) and star */
+#workskin .gm .gm-title { padding: 0.8em 0.4em 0.6em 0.75em; font-size: 1.45em; line-height: 1.25; }
+
+#workskin .gm .gm-label {
+  display: table;
+  margin: 0.35em 0 0 0;
+  padding: 0.25em 0.6em;
+  border-radius: 4px;
+  background: #e1e2ff;
+  color: #2f3070;
+  font-size: 0.55em;
+}
+
+#workskin .gm .gm-star {
+  width: 42px;
+  padding-top: 1.3em;
+  text-align: center;
+  color: #49454f;
+  font-size: 1.2em;
+}
+
+/* one email: each one is its own card. The first card has round top corners, the last one round bottom corners. */
+#workskin .gm .gm-msg { margin: 0 0.4em 3px 0.4em; padding: 0.9em 0.9em 0.6em 0.9em; border-radius: 4px; background: #fdf7ff; }
+#workskin .gm .gm-msg:first-of-type { border-top-left-radius: 18px; border-top-right-radius: 18px; }
+#workskin .gm .gm-msg:last-child, #workskin .gm .gm-msg:has(+ .gm-footer) { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
+
+/* the top of an email: the picture on the left, the icons centred on the right, the name and date on one line and "to ..." under it */
+#workskin .gm .gm-msg table { display: block; position: relative; min-height: 46px; padding: 0 5.2em 0 58px; box-sizing: border-box; }
+#workskin .gm .gm-msg table:has(.ic-emoji) { padding-right: 7.4em; }
+/* padding: 0 stops AO3's own tr:hover padding making the email jump when the mouse goes over it */
+#workskin .gm .gm-msg tbody, #workskin .gm .gm-msg tr { display: block; padding: 0; }
+#workskin .gm .gm-msg td.gm-from, #workskin .gm .gm-msg td.gm-date { display: inline; }
+#workskin .gm .gm-msg td.gm-to { display: block; }
+
+#workskin .gm .gm-pfp-cell { position: absolute; top: 0; left: 0; width: 46px; }
+
+/* initials by default; colour1-colour10 are the colours (set in the CORE), or put a picture
+   or a profile inside it with a pfp span */
+#workskin .gm .gm-pfp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  line-height: 1;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #5f6368;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+#workskin .gm .gm-from { padding-right: 0.3em; font-size: 1.05em; font-weight: normal; line-height: 1.5; }
+
+/* the phone app doesn't show the address */
+#workskin .gm .gm-address { display: none; }
+
+#workskin .gm .gm-date { color: #49454f; font-size: 0.85em; line-height: 1.5; white-space: nowrap; }
+
+#workskin .gm .gm-to { padding-top: 0.15em; color: #49454f; font-size: 0.9em; line-height: 1.4; }
+
+#workskin .gm .gm-btns {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  color: #49454f;
+  font-size: 1.2em;
+  letter-spacing: 0.6em;
+  white-space: nowrap;
+}
+
+#workskin .gm .gm-btns .ic:last-child { margin-right: -0.6em; }
+
+#workskin .gm .gm-body { display: block; padding: 0.6em 0 0.4em 0; line-height: 1.5; }
+
+#workskin .gm .gm-body p { margin: 0.5em 0; }
+
+/* Reply / Reply all / Forward buttons: filled pills */
+#workskin .gm .gm-footer { display: block; padding: 0.6em 0 0.5em 0; }
+
+#workskin .gm table.gm-actions {
+  border-collapse: separate;
+  border-spacing: 0.4em 0;
+  margin: 0;
+  width: 100%;
+}
+
+#workskin .gm table.gm-actions td {
+  border-radius: 999px;
+  padding: 0.75em 0.2em;
+  background: #5d5e73;
+  text-align: center;
+  color: #ffffff;
+  font-size: 0.95em;
+  font-weight: bold;
+}
+
+/* ---------- Gmail: Attachments ---------- */
+/* Gmail shows attachments as cards under the email. Put them in a line of their own at the end of gm-body:
+   <p class="mail-field"><span class="mail-attachment doc">seating-plan.doc</span> <span class="mail-attachment img">mustard.jpg</span></p> */
+#workskin .gm .mail-field { margin: 0.9em 0 0 0; padding: 0.6em 0 0 0; border-top: 1px solid #e0e0e0; }
+#workskin .gm .mail-attachment { display: inline-block; margin: 0.2em 0.4em 0.2em 0; padding: 0.4em 0.8em; border: 1px solid #dadce0; border-radius: 8px; background: #ffffff; color: #3c4043; font-size: 0.9em; }
+#workskin .gm .mail-attachment::before { margin-right: 0.4em; }
+#workskin .gm.theme-dark .mail-field { border-top-color: #3c4043; }
+#workskin .gm.theme-dark .mail-attachment { border-color: #5f6368; background: #2d2e30; color: #e8eaed; }
+
+/* ---------- Gmail: Links ---------- */
+#workskin .gm .fake-link, #workskin .gm a:not(.tl) { color: #1a0dab; }
+
+/* ---------- Gmail: Window size (window) ---------- */
+/* add window to make the email 3/4 of the page: wider than a phone, narrower than the story text, like a window on a computer.
+   It never gets narrower than a phone-width email, or wider than the screen. */
+#workskin .mob.gm.window { width: 380px; min-width: 75%; max-width: 100%; }
+
+/* ---------- Gmail: Scrolling ---------- */
+#workskin .gm {
+  max-height: 700px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+#workskin .gm::-webkit-scrollbar {
+  width: 6px;
+}
+
+#workskin .gm::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.5);
+  border-radius: 6px;
+}
+
+/* ---------- Gmail: Dark theme (theme-dark) ---------- */
+#workskin .gm.theme-dark .fake-link, #workskin .gm.theme-dark a:not(.tl) { color: #8ab4f8; }
+
+#workskin .gm.theme-dark { background: #201f27; color: #e6e1e5; border-color: #2e2d35; }
+
+#workskin .gm.theme-dark .gm-label { background: #404275; color: #e0e0ff; }
+
+#workskin .gm.theme-dark .gm-star,
+#workskin .gm.theme-dark .gm-date,
+#workskin .gm.theme-dark .gm-to,
+#workskin .gm.theme-dark .gm-btns {
+  color: #cac4d0;
+}
+
+#workskin .gm.theme-dark .gm-msg { background: #151419; }
+
+#workskin .gm.theme-dark table.gm-actions td { background: #c5c5dd; color: #2e2f42; }
+
+/* ---------- Gmail: Icons ---------- */
+#workskin .gm .ic {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  text-indent: -100em;
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: -0.15em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+#workskin .gm .mail-attachment::before, #workskin .gm .mail-attachment.doc::before, #workskin .gm .mail-attachment.img::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+
+
+
+
+
+
+#workskin .gm .mail-attachment::before { background-image: url(https://images.squidge.org/images/2026/11/15/paperclip-black.png); }
+
+#workskin .gm .mail-attachment.doc::before { background-image: url(https://images.squidge.org/images/2026/11/15/document-black.png); }
+
+#workskin .gm .mail-attachment.img::before { background-image: url(https://images.squidge.org/images/2026/11/15/image-black.png); }
+
+/* the phone app's "more" is three dots going down */
+#workskin .gm .ic.ic-more,
+#workskin .gm .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-black.png); }
+#workskin .gm .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-black.png); }
+#workskin .gm .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-black.png); }
+#workskin .gm .ic.ic-archive { background-image: url(https://images.squidge.org/images/2026/12/05/archive-black.png); }
+#workskin .gm .ic.ic-delete { background-image: url(https://images.squidge.org/images/2026/12/05/delete-black.png); }
+#workskin .gm .ic.ic-unread { background-image: url(https://images.squidge.org/images/2026/12/05/unread-black.png); }
+
+/* Gmail icons, dark */
+#workskin .gm.theme-dark .ic.ic-star { background-image: url(https://images.squidge.org/images/2026/11/15/star-white.png); }
+
+#workskin .gm.theme-dark .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-white.png); }
+
+#workskin .gm.theme-dark .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-white.png); }
+
+#workskin .gm.theme-dark .ic.ic-more,
+#workskin .gm.theme-dark .ic.ic-menu { background-image: url(https://images.squidge.org/images/2026/11/15/menu-vertical-white.png); }
+#workskin .gm.theme-dark .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
+#workskin .gm.theme-dark .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-white.png); }
+#workskin .gm.theme-dark .ic.ic-archive { background-image: url(https://images.squidge.org/images/2026/12/05/archive-white.png); }
+#workskin .gm.theme-dark .ic.ic-delete { background-image: url(https://images.squidge.org/images/2026/12/05/delete-white.png); }
+#workskin .gm.theme-dark .ic.ic-unread { background-image: url(https://images.squidge.org/images/2026/12/05/unread-white.png); }
+
+#workskin .gm.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }
+
+#workskin .gm.theme-dark .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
+
+#workskin .gm.theme-dark .mail-attachment::before { background-image: url(https://images.squidge.org/images/2026/11/15/paperclip-white.png); }
+
+#workskin .gm.theme-dark .mail-attachment.doc::before { background-image: url(https://images.squidge.org/images/2026/11/15/document-white.png); }
+
+#workskin .gm.theme-dark .mail-attachment.img::before { background-image: url(https://images.squidge.org/images/2026/11/15/image-white.png); }
+
+/* a round emoji button (optional) at the end of the Reply / Forward row: <td><span class="ic ic-emoji">&#9786;</span></td> */
+#workskin .gm table.gm-actions td:has(> .ic-emoji:only-child) { width: 2.6em; padding: 0.75em 0; }
+#workskin .gm table.gm-actions .ic.ic-emoji { width: 1.25em; height: 1.25em; }
+
+/* gm-folded (optional): an earlier email shown shut, as a grey two-line preview. Add gm-folded to its gm-msg: <div class="gm-msg gm-folded"> */
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) table { min-height: 0; padding-right: 0; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-to,
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-btns,
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .mail-field { display: none; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body { max-height: 3em; min-height: 1.8em; margin-bottom: 0.3em; padding: 0 0 0 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body p { display: inline; margin: 0 0.3em 0 0; }
+#workskin .gm.theme-dark .gm-msg.gm-folded:not(:has(> details[open])) .gm-body { color: #cac4d0; }
+/* click to open a folded email: put this line first inside its gm-msg
+   <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
+   The whole folded email becomes the button. Once open, a click on its top line folds it again. */
+#workskin .gm .gm-msg:has(> details.gm-open) { position: relative; }
+#workskin .gm .gm-msg > details.gm-open { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; margin: 0; padding: 0; border: 0; }
+#workskin .gm .gm-msg > details.gm-open > summary { display: block; height: 100%; margin: 0; padding: 0; list-style: none; cursor: pointer; }
+#workskin .gm .gm-msg > details.gm-open > summary::-webkit-details-marker { display: none; }
+#workskin .gm .gm-msg > details.gm-open[open] { bottom: auto; height: 3.4em; }
+/* gm-more (optional): in a long thread, the middle emails hide behind two thin grey lines with a count. Tap the count to show them.
+   <details class="gm-more"><summary><span class="gm-count">3</span><span class="hide"> more emails</span></summary> ...the hidden emails... </details> */
+#workskin .gm details.gm-more { margin: 0; padding: 0; border: 0; }
+#workskin .gm details.gm-more > summary { display: flex; align-items: center; height: 54px; box-sizing: border-box; margin: 0 0.4em 3px 0.4em; padding: 4px 0 4px 0.9em; border: 0; background-color: #fdf7ff; background-image: linear-gradient(transparent 24px, #dadce0 24px, #dadce0 25px, transparent 25px, transparent 29px, #dadce0 29px, #dadce0 30px, transparent 30px); list-style: none; cursor: pointer; }
+#workskin .gm details.gm-more > summary::-webkit-details-marker { display: none; }
+#workskin .gm details.gm-more[open] > summary { display: none; }
+#workskin .gm .gm-msg:has(+ details.gm-more:not([open])) { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+#workskin .gm details.gm-more:not([open]) > summary { margin-bottom: 0; }
+#workskin .gm details.gm-more:not([open]) + .gm-msg { border-top-left-radius: 0; border-top-right-radius: 0; }
+#workskin .gm .gm-count { display: flex; flex: none; align-items: center; justify-content: center; width: 46px; height: 46px; margin: 0; padding: 0; border: 1px solid #dadce0; border-radius: 50%; box-sizing: border-box; background: #ffffff; color: #444746; font-size: 0.9em; font-weight: bold; line-height: 1; vertical-align: middle; }
+#workskin .gm .gm-more .gm-msg:first-of-type { border-top-left-radius: 4px; border-top-right-radius: 4px; }
+#workskin .gm .gm-more .gm-msg:last-child { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; }
+#workskin .gm.theme-dark details.gm-more > summary { background-color: #151419; background-image: linear-gradient(transparent 24px, #49454f 24px, #49454f 25px, transparent 25px, transparent 29px, #49454f 29px, #49454f 30px, transparent 30px); }
+#workskin .gm.theme-dark .gm-count { border-color: #49454f; background: #151419; color: #cac4d0; }
+
+/* icons on the filled Reply / Forward pills: white in light mode, black in dark mode */
+#workskin .gm table.gm-actions .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-white.png); }
+#workskin .gm table.gm-actions .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-white.png); }
+#workskin .gm table.gm-actions .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-white.png); }
+#workskin .gm table.gm-actions .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-white.png); }
+#workskin .gm.theme-dark table.gm-actions .ic.ic-emoji { background-image: url(https://images.squidge.org/images/2026/11/15/emoji-black.png); }
+#workskin .gm.theme-dark table.gm-actions .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-black.png); }
+#workskin .gm.theme-dark table.gm-actions .ic.ic-reply-all { background-image: url(https://images.squidge.org/images/2026/11/15/reply-all-black.png); }
+#workskin .gm.theme-dark table.gm-actions .ic.ic-forward { background-image: url(https://images.squidge.org/images/2026/11/15/forward-black.png); }
+
+/* <<<<<<<<<< MODULE: Gmail (end) <<<<<<<<<< */

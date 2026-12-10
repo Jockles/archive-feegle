@@ -1,0 +1,1160 @@
+/* >>>>>>>>>> MODULE: Instagram (posts, comments, DMs) (start) >>>>>>>>>> */
+
+/* ---------- MODULE: INSTAGRAM (POSTS, COMMENTS, DMS)   (classes: ig, ig-feed, igdm) ---------- */
+
+/* It needs Core 1.1 (Instagram), which holds the post, the feed and their icons, as the Classic Instagram looks use the same rules. */
+
+#workskin .ig .top:has(> .avatars) { min-height: 32px; padding-left: 57px; }
+
+#workskin .ig .top:has(> .follow.btn) { padding-right: 5em; }
+
+#workskin .ig .top .who ~ .who { margin-left: 0.3em; }
+
+/* photo shapes, cut to fit. Add square for a square photo, how Instagram used to be, or portrait for a tall one (3 wide by 4 high), how it is now, nearly filling the phone */
+#workskin .ig .photo.square,
+#workskin .igdm .post .photo.square,
+#workskin .ig .photo.portrait,
+#workskin .igdm .post .photo.portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+#workskin .ig .photo.square, #workskin .igdm .post .photo.square { aspect-ratio: 1; }
+
+#workskin .ig .photo.portrait, #workskin .igdm .post .photo.portrait { aspect-ratio: 0.75; }
+
+#workskin .ig .photo.square img,
+#workskin .igdm .post .photo.square img,
+#workskin .ig .photo.portrait img,
+#workskin .igdm .post .photo.portrait img {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  transform: translateY(-50%);
+}
+
+#workskin .ig .photo.square iframe,
+#workskin .ig .photo.square video,
+#workskin .ig .photo.portrait iframe,
+#workskin .ig .photo.portrait video { height: 100%; aspect-ratio: auto; }
+
+#workskin .ig .photo.square img.landscape,
+#workskin .igdm .post .photo.square img.landscape,
+#workskin .ig .photo.portrait img.landscape,
+#workskin .igdm .post .photo.portrait img.landscape {
+  top: 0;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+/* a long caption cut short, ending in a grey "more": put "... " and <span class="ig-more">more</span> at the end */
+#workskin .ig .ig-more { color: #737373; }
+
+#workskin .ig .ig-view-all {
+  display: block;
+  padding: 0.15em 0.9em;
+  color: #737373;
+  font-size: 0.9em;
+}
+
+/* ---- more for the top line (put these inside top) ---- */
+
+#workskin .ig .top .follow {
+  flex: none;
+  color: #0095f6;
+  font-size: 1em;
+  font-weight: bold;
+}
+
+#workskin .ig .top .follow::before {
+  content: "\2022\00a0";
+  color: #8e8e8e;
+  font-weight: normal;
+}
+
+/* an account you don't follow, suggested in the feed: add btn to follow and it becomes a follow button left of the menu. */
+#workskin .ig .top .follow.btn::before { content: none; }
+
+#workskin .ig .top .follow.btn {
+  position: absolute;
+  top: 0.538em;
+  right: 2.59em;
+  color: inherit;
+  font-size: 1.3em;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* a post made by two accounts together (a collab): wrap both pictures in an avatars span, as the first picture in the line. */
+#workskin .ig .top .avatars {
+  position: absolute;
+  top: 0.875em;
+  left: 1.125em;
+  width: 36px;
+  height: 36px;
+  margin: -2px 0 0 0;
+}
+
+#workskin .ig .top .avatars .avatar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+#workskin .ig .top .avatars .avatar + .avatar {
+  top: auto;
+  right: auto;
+  bottom: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #ffffff;
+}
+
+/* only two pictures fit in the circle, so a third one (or more) is hidden */
+#workskin .ig .top .avatars .avatar + .avatar + .avatar { display: none; }
+
+/* ---- tagged people: the person icon in the bottom left corner of a photo. */
+
+#workskin .ig .ig-tagged { display: block; margin: 0; padding: 0; }
+
+#workskin .ig .ig-tagged summary {
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  margin: -36px 0 10px 10px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* after a carousel, hop over the dots so the icon still sits on the photo */
+#workskin .ig .ig-carousel + .ig-tagged summary { margin: -60px 0 34px 10px; }
+
+#workskin .ig .ig-tagged summary::-webkit-details-marker { display: none; }
+
+#workskin .ig .ig-tagged summary::marker { content: ""; }
+
+#workskin .ig .ig-tagged summary span { display: none; }
+
+#workskin .ig .ig-tagged summary::before,
+#workskin .ig .ig-tagged summary::after {
+  content: "";
+  position: absolute;
+  background: #ffffff;
+}
+
+#workskin .ig .ig-tagged summary::before {
+  top: 6px;
+  left: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+#workskin .ig .ig-tagged summary::after {
+  top: 15px;
+  left: 7px;
+  width: 12px;
+  height: 6px;
+  border-radius: 6px 6px 1px 1px;
+}
+
+/* once it's open, the summary becomes the top of the sheet: a grab bar and the title. Click it to close */
+#workskin .ig .ig-tagged[open] summary {
+  position: absolute;
+  z-index: 4;
+  top: 15%;
+  left: 0;
+  right: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 1.4em 0 0.7em 0;
+  border-radius: 16px 16px 0 0;
+  border-bottom: 1px solid #efefef;
+  background: #ffffff;
+  color: inherit;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.05em;
+}
+
+#workskin .ig .ig-tagged[open] summary span { display: inline; }
+
+#workskin .ig .ig-tagged[open] summary::before {
+  top: 0.5em;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: #c7c7c7;
+}
+
+#workskin .ig .ig-tagged[open] summary::after { display: none; }
+
+/* a short post grows while the list is open, so the list has room. */
+#workskin .ig .ig-tagged[open] {
+  float: left;
+  width: 0;
+  height: 300px;
+}
+
+/* the sheet covers the bottom of the post, and its shadow darkens the rest */
+#workskin .ig .ig-sheet {
+  position: absolute;
+  z-index: 3;
+  top: 15%;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3.6em 0 0.5em 0;
+  border-radius: 16px 16px 0 0;
+  background: #ffffff;
+  box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.4);
+  overflow-y: auto;
+}
+
+#workskin .ig .ig-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  position: relative;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.5em 1em 0.5em 66px;
+  font-weight: bold;
+}
+
+#workskin .ig .ig-person:has(> .ig-following) { padding-right: 7.7em; }
+
+#workskin .ig .ig-person .avatar {
+  position: absolute;
+  top: 0.556em;
+  left: 1.111em;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000000;
+  font-size: 0.9em;
+  line-height: 1;
+  font-weight: bold;
+}
+
+#workskin .ig .ig-person .avatar .pfp::before { font-size: 1.2em; }
+
+#workskin .ig .ig-person .ig-person-name { flex-basis: 100%; font-weight: normal; color: #737373; }
+
+#workskin .ig .ig-person .ig-following {
+  position: absolute;
+  top: 0.956em;
+  right: 1.111em;
+  padding: 0.35em 1.1em;
+  border-radius: 8px;
+  background: #efefef;
+  color: #000000;
+  font-size: 0.9em;
+}
+
+#workskin .ig .ig-person .ig-following.blue { background: #0095f6; color: #ffffff; }
+
+/* ---- CAROUSEL: a post with more than one photo (in Core 1.1: Instagram) ---- */
+
+/* ---- the row of buttons with counts: <div class="stats"> holding one stat for each button, named for what it counts (likes, comments, reposts, shares, bookmarks), with the picture first and then the number:
+   <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 312<span class="hide"> likes</span></p> ---- */
+#workskin .ig .stats br { display: none; }
+
+/* AO3 sometimes wraps loose bits in a <p>; keep those from breaking the row */
+#workskin .ig .stats p:not(.stat) {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- clickable buttons: <details class="stat likes tog"> with the button in its summary (in Core 1.1: Instagram) ---- */
+
+/* ---- "Liked by" with little overlapping faces (FACES in the Core part):
+   <p class="counts liked-by"><span class="faces"><span class="face">...</span></span>Liked by <b>shane.h</b> and <b>others</b></p> ---- */
+#workskin .ig .counts.liked-by { font-weight: normal; }
+
+#workskin .igdm {
+  background: #ffffff;
+  color: #262626;
+  border: 1px solid #dbdbdb;
+  border-radius: 14px;
+}
+
+#workskin .igdm .mob-header {
+  background: #ffffff;
+  color: #262626;
+  border-bottom: 1px solid transparent;
+  font-size: 0.9em;
+}
+
+#workskin .igdm .mob-header span {
+  display: block;
+  font-weight: normal;
+  color: #737373;
+  font-size: 0.85em;
+}
+
+/* the name: <span class="chat-name">shane.h</span>. A verified tick or a group's little arrow goes inside it, after the name */
+#workskin .igdm .mob-header .chat-name {
+  display: inline;
+  color: inherit;
+  font-weight: bold;
+}
+
+#workskin .igdm .msg {
+  display: table;
+  max-width: 72%;
+  margin: 0.2em 0;
+  padding: 0.55em 0.9em;
+  border-radius: 22px;
+}
+
+/* solid colour first; the gradient replaces it where AO3 allows it */
+#workskin .igdm .out {
+  margin-left: auto;
+  background-color: #7b3ff2;
+  background-image: linear-gradient(#8a3ffc, #5b4df5);
+  color: #ffffff;
+}
+
+#workskin .igdm .in { margin-right: auto; background: #efefef; color: #262626; }
+
+#workskin .igdm .who {
+  display: block;
+  font-size: 0.72em;
+  color: #737373;
+  margin: 0.5em 0 0 1em;
+}
+
+#workskin .igdm .status {
+  display: block;
+  text-align: right;
+  font-size: 0.7em;
+  color: #737373;
+  margin: 0.1em 0.5em 0.4em 0;
+}
+
+/* the three typing dots, in a grey bubble from whoever is typing. In a group, put it in their row like any message:
+   <p class="msg in typing-indicator"><span class="hide"><em>Rose</em> is typing...</span><span></span><span></span><span></span></p> */
+#workskin .igdm .msg.typing-indicator { padding: 0.75em 0.95em; line-height: 1; }
+
+#workskin .igdm .typing-indicator span:empty {
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.3em;
+  background: #8e8e8e;
+  opacity: 0.45;
+}
+
+#workskin .igdm .typing-indicator span:empty ~ span:empty { opacity: 0.7; }
+
+#workskin .igdm .typing-indicator span:empty ~ span:empty ~ span:empty { opacity: 1; margin-right: 0; }
+
+/* shared post / reel / story reply inside a DM */
+#workskin .igdm .igdm-shared {
+  display: table;
+  max-width: 72%;
+  margin: 0.2em auto 0.2em 0;
+  padding: 0.5em 0.9em;
+  border: 1px solid #dbdbdb;
+  border-radius: 14px;
+  font-size: 0.88em;
+  color: #737373;
+}
+
+/* add "me" when the phone's owner shared it, and it goes on the right */
+#workskin .igdm .igdm-shared.me { margin: 0.2em 0 0.2em auto; }
+
+/* ---- pictures in DMs. In the header, put the picture first, before the name */
+#workskin .igdm .mob-header { display: flow-root; padding: 0.6em 0.9em; text-align: left; }
+
+/* the little arrow after the name that opens the chat's details: an empty igdm-drop span straight after the name.
+   It's drawn by the skin, so it isn't there at all with the workskin off */
+#workskin .igdm .mob-header .igdm-drop {
+  display: inline;
+  margin-left: 0.3em;
+  font-size: 1.15em;
+  font-weight: normal;
+  color: #737373;
+}
+
+#workskin .igdm .mob-header .igdm-drop::before { content: "\203A"; }
+
+/* the verified tick after the name, on the same line as it, never on a line of its own */
+#workskin .igdm .mob-header .tick {
+  display: inline-block;
+  position: absolute;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.3em;
+  vertical-align: -0.1em;
+}
+
+/* the name line stays on one line: a long group name ends in "...", and a long username breaks
+   onto the next line instead, so the tick always stays right after it */
+#workskin .igdm .mob-header { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* the padding keeps room at the end of the name's last line, and the tick sits in it, so it can't drop to a line of its own */
+#workskin .igdm .mob-header span.handle.handle.handle.handle {
+  padding-right: 1.4em;
+  margin-right: -1.4em;
+  white-space: normal;
+  word-break: break-all;
+}
+
+#workskin .igdm .mob-header > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+
+#workskin .igdm .avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  color: #000000;
+  font-weight: bold;
+  font-size: 0.72em;
+  line-height: 1;
+}
+
+/* the header circle: initials sit in the middle, in bold */
+#workskin .igdm .mob-header .avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  float: left;
+  width: 36px;
+  height: 36px;
+  margin: 0 0.7em 0 0;
+  color: #000000;
+  font-size: 0.8em;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* the header's grey text colour mustn't reach the initials */
+#workskin .igdm.theme-dark .mob-header .avatar { color: #000000; }
+#workskin .igdm .mob-header .avatar .pfp,
+#workskin .igdm.theme-dark .mob-header .avatar .pfp { color: inherit; }
+
+#workskin .igdm .mob-header .avatars {
+  display: block;
+  float: left;
+  position: relative;
+  width: 38px;
+  height: 38px;
+  margin: -1px 0.7em -1px 0;
+}
+
+#workskin .igdm .mob-header .avatars .avatar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  float: none;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  font-size: 0.6em;
+}
+
+#workskin .igdm .mob-header .avatars .avatar ~ .avatar {
+  top: auto;
+  left: auto;
+  bottom: 0;
+  right: 0;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #ffffff;
+}
+
+/* only two pictures fit, so a third one (or more) is hidden */
+#workskin .igdm .mob-header .avatars .avatar ~ .avatar ~ .avatar { display: none; }
+
+/* ---- a run of messages from one person in a group, with their picture beside the last one. */
+#workskin .igdm .row {
+  position: relative;
+  padding-left: 36px;
+  margin: 0.2em 0;
+}
+
+#workskin .igdm .row > .avatar {
+  position: absolute;
+  left: 0;
+  bottom: 0.2em;
+}
+
+#workskin .igdm .row .who { margin-left: 0.9em; }
+
+/* ---- reactions: the little pill hanging off the bottom of a bubble. It's a line of its own, straight after the message
+   (or the photo, or the post card) it belongs to. Add "out" under one of the POV character's. While everyone has used the same emoji,
+   the pill shows their faces:
+   <p class="msg in">see you there</p>
+   <p class="reacts"><span class="hide">[Reactions: </span>❤️<span class="hide"> from Rose and Hayden </span><span class="avatar"><span class="pfp pfp-rose"></span></span><span class="avatar"><span class="pfp pfp-hayden"></span></span><span class="hide">]</span></p>
+   Once there are two different emojis, it shows the emojis and a number instead:
+   <p class="reacts out"><span class="hide">[Reactions: </span>❤️🫒 11<span class="hide">]</span></p>
+   After three faces Instagram adds the rest as a number, like +2: type it straight after the last face. */
+#workskin .igdm .reacts {
+  display: table;
+  position: relative;
+  margin: -1.05em 0.5em 0.6em 0.5em;
+  padding: 0.1em 0.45em;
+  border: 2px solid #ffffff;
+  border-radius: 1em;
+  background: #efefef;
+  color: #262626;
+  font-size: 0.8em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+#workskin .igdm .reacts.out { margin-left: auto; }
+
+/* a reacts line written the iMessage way (first inside the message) hangs off the bottom of the bubble as well */
+#workskin .igdm .msg:has(> .reacts) { position: relative; margin-bottom: 1.6em; }
+
+#workskin .igdm .msg > .reacts { position: absolute; top: 100%; left: 0; margin: -0.5em 0 0 0; white-space: nowrap; }
+
+#workskin .igdm .msg.out > .reacts { left: auto; right: 0; }
+
+#workskin .igdm .msg > .reacts + .reacts { left: 2.6em; }
+
+#workskin .igdm .msg.out > .reacts + .reacts { left: auto; right: 2.6em; }
+
+#workskin .igdm .reacts .avatar,
+#workskin .igdm .row .reacts .avatar {
+  display: inline-flex;
+  position: static;
+  width: 16px;
+  height: 16px;
+  margin: 0 0 0 4px;
+  font-size: 0.55em;
+  vertical-align: middle;
+}
+
+#workskin .igdm .reacts .avatar + .avatar { margin-left: 3px; }
+
+/* in a group, the picture stays beside the bubble when a pill comes last */
+#workskin .igdm .row:has(> .reacts:last-child) > .avatar { bottom: 1.5em; }
+
+/* ---- replies: a grey line saying who replied, then the message they replied to, faded, with a bar beside it, then the reply itself. */
+#workskin .igdm .reply {
+  display: block;
+  font-size: 0.72em;
+  color: #737373;
+  margin: 0.5em 0 0.15em 0.9em;
+}
+
+#workskin .igdm .reply.out { margin: 0.5em 0.9em 0.15em 0; text-align: right; }
+
+/* in and out only set the side here, not a bubble */
+#workskin .igdm .reply.in,
+#workskin .igdm .reply.out,
+#workskin .igdm .edited.in,
+#workskin .igdm .edited.out { background: none; color: #737373; }
+
+#workskin .igdm .quote {
+  display: table;
+  position: relative;
+  max-width: 66%;
+  margin: 0 0 0.2em 0.7em;
+  padding: 0.5em 0.9em;
+  border-radius: 18px;
+  background: #f5f5f5;
+  color: #8e8e8e;
+  font-size: 0.92em;
+}
+
+#workskin .igdm .quote.out { margin: 0 0.7em 0.2em auto; }
+
+#workskin .igdm .quote.me { background: #d9c7fb; color: #ffffff; }
+
+/* the grey bar beside the quote */
+#workskin .igdm .quote::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -0.7em;
+  width: 3px;
+  border-radius: 3px;
+  background: #dbdbdb;
+}
+
+#workskin .igdm .quote.out::before { left: auto; right: -0.7em; }
+
+/* ---- photos: a message with a picture in it instead of words, rounded, with no bubble behind it (see CHAT PHOTOS in the Core part) */
+#workskin .igdm .msg.gallery {
+  width: 62%;
+  padding: 0;
+  background: none;
+}
+
+#workskin .igdm .photos { border-radius: 18px; }
+
+#workskin .igdm .photo { background: #efefef; }
+
+#workskin .igdm .photo .img-desc {
+  color: #737373;
+  font-size: 0.85em;
+  line-height: 1.35;
+}
+
+#workskin .igdm .photos.one .photo .img-desc { padding: 3em 1em; }
+
+/* ---- a shared post as a card. It's made of the feed's own post parts, so a post copied from the feed works here too:
+   <div class="post out">
+     <p class="igdm-post-btns"> the round buttons beside it (optional) </p>
+     <p class="top"> the avatar, then the who </p>
+     <p class="photo real"><img src="..." alt="..."></p>
+     <p class="caption"><b>the account</b> the start of the caption</p>
+   </div>
+   For a picture described in words: <p class="photo"><span class="img-desc">[...]</span></p>.
+   Anything else from the feed (the location, likes, comments, the time) is left off the card. */
+#workskin .igdm .post {
+  display: block;
+  position: relative;
+  width: 62%;
+  margin: 0.2em auto 0.2em 0;
+  border-radius: 18px;
+  background: #efefef;
+  color: #262626;
+}
+
+#workskin .igdm .post.out { margin: 0.2em 0 0.2em auto; }
+
+#workskin .igdm .post > :not(.igdm-post-btns):not(.top):not(.photo):not(.caption):not(.ig-carousel),
+#workskin .igdm .post > .top > :not(.avatar):not(.who):not(b):not(.hide) { display: none; }
+
+#workskin .igdm .post > .top {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0.55em 0.8em;
+  font-size: 0.92em;
+  line-height: 1.3;
+}
+
+#workskin .igdm .post > .top .avatar {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin-right: 0.6em;
+}
+
+#workskin .igdm .post > .top .who,
+#workskin .igdm .post > .top b {
+  display: inline;
+  margin: 0;
+  overflow: hidden;
+  color: inherit;
+  font-size: 1em;
+  font-weight: bold;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* the picture: the feed's photo look, cut off if it's very tall */
+#workskin .igdm .post > .photo { max-height: 320px; margin: 0; overflow: hidden; }
+
+#workskin .igdm .post > .photo:has(> img) { padding: 0; background: #ffffff; }
+
+/* rounded corners on whichever part comes first and last */
+#workskin .igdm .post > .photo:first-child,
+#workskin .igdm .post > .igdm-post-btns + .photo { border-radius: 18px 18px 0 0; }
+
+#workskin .igdm .post > .photo:last-child { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
+
+#workskin .igdm .post > .caption {
+  display: block;
+  max-height: 2.7em;
+  margin: 0.55em 0.9em 0.65em 0.9em;
+  overflow: hidden;
+  font-size: 0.92em;
+  line-height: 1.35;
+}
+
+#workskin .igdm .post > .caption b { font-weight: bold; }
+
+/* the round share and save buttons floating beside the card, halfway down */
+#workskin .igdm .igdm-post-btns {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  margin: 0 0 0 0.6em;
+  transform: translateY(-50%);
+}
+
+#workskin .igdm .post.out .igdm-post-btns,
+#workskin .igdm .link-card.out .igdm-post-btns { left: auto; right: 100%; margin: 0 0.6em 0 0; }
+
+#workskin .igdm .igdm-post-btns .ic {
+  display: block;
+  width: 2.3em;
+  height: 2.3em;
+  margin: 0.45em 0;
+  border-radius: 50%;
+  background-color: #efefef;
+  background-size: 1.05em;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+
+/* replying to a shared post or reel: the card itself is the faded quote, in place of quote, and its buttons go */
+#workskin .igdm .post.quoted { opacity: 0.45; }
+
+#workskin .igdm .post.quoted .igdm-post-btns { display: none; }
+
+/* a reel: tall, nine wide by sixteen high, with the account on top of the video */
+#workskin .igdm .post.reel { width: 46%; background: #000000; }
+
+#workskin .igdm .post.reel > .top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
+  color: #ffffff;
+}
+
+#workskin .igdm .post.reel > .photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  max-height: none;
+  padding: 1em;
+  aspect-ratio: 0.562;
+  border-radius: 18px;
+  background: #000000;
+  color: #a8a8a8;
+}
+
+#workskin .igdm .post.reel > .photo:has(> img) { padding: 0; }
+
+#workskin .igdm .post.reel > .caption + .photo,
+#workskin .igdm .post.reel > .photo:not(:last-child) { border-radius: 18px 18px 0 0; }
+
+#workskin .igdm .post.reel > .caption { color: #f5f5f5; }
+
+/* the video still fills the height of the card, and anything wider is trimmed off at the sides */
+#workskin .igdm .post.reel > .photo img {
+  flex: none;
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+/* the play button in the middle and the reel sign in the bottom corner */
+#workskin .igdm .post.reel > .photo::before,
+#workskin .igdm .post.reel > .photo::after {
+  content: "";
+  position: absolute;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+#workskin .igdm .post.reel > .photo::before {
+  top: 50%;
+  left: 50%;
+  width: 3.2em;
+  height: 3.2em;
+  margin: -1.6em 0 0 -1.6em;
+  background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png);
+  background-size: contain;
+  opacity: 0.9;
+}
+
+#workskin .igdm .post.reel > .photo::after {
+  bottom: 0.8em;
+  left: 0.8em;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 0.4em;
+  background-color: #ffffff;
+  background-image: url(https://images.squidge.org/images/2026/11/15/play-black.png);
+  background-size: 0.8em;
+}
+
+/* ---- a link someone sends: a card with the page's picture, its title in bold and the website underneath */
+#workskin .igdm .link-card {
+  display: block;
+  position: relative;
+  width: 62%;
+  margin: 0.2em auto 0.2em 0;
+  border-radius: 18px;
+  background: #efefef;
+  color: #262626;
+}
+
+#workskin .igdm .link-card.out { margin: 0.2em 0 0.2em auto; }
+
+#workskin .igdm .link-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 200px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 18px 18px 0 0;
+  background: #ffffff;
+}
+
+#workskin .igdm .link-img img { display: block; width: 100%; height: auto; }
+
+#workskin .igdm .link-img.text {
+  display: block;
+  padding: 3em 1em;
+  background: #dbdbdb;
+  color: #737373;
+  font-size: 0.85em;
+  font-style: italic;
+  text-align: center;
+}
+
+#workskin .igdm .link-title {
+  display: block;
+  max-height: 4.05em;
+  margin: 0.7em 0.9em 0.3em 0.9em;
+  overflow: hidden;
+  font-weight: bold;
+  font-size: 0.92em;
+  line-height: 1.35;
+}
+
+#workskin .igdm .link-url {
+  display: block;
+  margin: 0 0.9em 0.75em 0.9em;
+  color: #737373;
+  font-size: 0.85em;
+}
+
+/* the little globe before the website */
+#workskin .igdm .link-url::before {
+  content: "";
+  display: inline-block;
+  box-sizing: border-box;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.45em;
+  vertical-align: -0.15em;
+  border: 1.5px solid #737373;
+  border-radius: 50%;
+  background-image: linear-gradient(transparent 42%, #737373 42%, #737373 58%, transparent 58%);
+}
+
+/* the info button: an i in a circle, drawn by the skin */
+#workskin .igdm .igdm-post-btns .ic.ic-info::before {
+  content: "i";
+  display: block;
+  box-sizing: border-box;
+  width: 1.15em;
+  height: 1.15em;
+  margin: 0.575em auto 0 auto;
+  border: 1.5px solid #262626;
+  border-radius: 50%;
+  color: #262626;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  font-size: 1em;
+  line-height: 1;
+  text-align: center;
+  text-indent: 0;
+}
+
+/* ---- THE APP SCREEN (optional): turn the header into the app's top bar, with a back arrow on the left and call and video buttons on the right, and add the message bar at the bottom. */
+#workskin .igdm .mob-header .back {
+  display: block;
+  float: left;
+  height: 36px;
+  margin: 0 0.8em 0 -0.2em;
+  line-height: 36px;
+}
+
+#workskin .igdm .mob-header:has(> .btns) { position: relative; padding-right: 5.6em; }
+
+#workskin .igdm .mob-header .btns {
+  display: block;
+  position: absolute;
+  top: 50%;
+  right: 0.8em;
+  height: 36px;
+  margin-top: -18px;
+  line-height: 36px;
+}
+
+#workskin .igdm .mob-header .back .ic,
+#workskin .igdm .mob-header .btns .ic {
+  display: inline-block;
+  width: 1.45em;
+  height: 1.45em;
+  vertical-align: middle;
+}
+
+#workskin .igdm .mob-header .btns .ic ~ .ic { margin-left: 1.2em; }
+
+/* with the back arrow there, a header with two pictures lines up the same as one with one */
+#workskin .igdm .mob-header .back ~ .avatars { margin-left: 0; }
+
+#workskin .igdm .footer {
+  display: flex;
+  align-items: center;
+  margin: 0.3em 0.6em 0.6em 0.6em;
+  padding: 0.3em;
+  border-radius: 1.6em;
+  background: #efefef;
+}
+
+#workskin .igdm .igdm-cam.ic {
+  flex: none;
+  width: 2.1em;
+  height: 2.1em;
+  margin-right: 0.6em;
+  border-radius: 50%;
+  background-color: #4a5df9;
+  background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png);
+  background-size: 1.2em;
+}
+
+#workskin .igdm .msgbar {
+  flex: 1;
+  position: relative;
+  padding: 0.35em 2.2em 0.35em 0;
+  color: #737373;
+}
+
+#workskin .igdm .msgbar .ic {
+  position: absolute;
+  right: 0.6em;
+  top: 50%;
+  margin-top: -0.6em;
+  width: 1.2em;
+  height: 1.2em;
+}
+
+#workskin .igdm .msgbar.typed { color: #262626; }
+/* the round send button that replaces the mic once there are words: <span class="send ic ic-send">&#10148;</span> */
+#workskin .igdm .msgbar .send.ic { right: 0.3em; margin-top: -0.85em; width: 1.7em; height: 1.7em; }
+
+/* ---------- Instagram: Links ---------- */
+
+#workskin .igdm .in .fake-link, #workskin .igdm .in a:not(.tl) { color: #0095f6; }
+
+#workskin .igdm .out .fake-link, #workskin .igdm .out a:not(.tl) { color: #ffffff; }
+
+/* ---------- Instagram: Scrolling ---------- */
+
+#workskin .ig::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.5);
+  border-radius: 6px;
+}
+
+/* ---- THE FEED (the default container for posts): a scrolling Instagram home screen, with the top bar and the Stories row, then posts one after another. */
+
+#workskin .ig-feed.wide { width: auto; max-width: none; }
+
+/* no-scroll switches the feed's scrolling off */
+#workskin .ig-feed.no-scroll .app-screen { max-height: none; overflow-y: visible; }
+
+#workskin .ig-feed .header br { display: none; }
+
+#workskin .ig-feed .ig-stories br { display: none; }
+
+/* close friends: a green ring. No story: no ring */
+#workskin .ig-feed .ig-story.close::before { background-image: none; background-color: #1cd14f; }
+
+#workskin .ig-feed .ig-story.plain::before { display: none; }
+
+/* ---------- Instagram: Dark theme (theme-dark) ---------- */
+
+#workskin .ig.theme-dark .ig-more, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-more { color: #a8a8a8; }
+
+/* the script logo Instagram used until recently, if you want it: add script to the logo. <span class="logo script">Instagram</span> */
+#workskin .ig-feed .logo.script { background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-Logo-text.png); }
+
+#workskin .ig-feed.theme-dark .logo.script { background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-Logo-text-white.png); }
+
+#workskin .ig.theme-dark .top .avatar.story .pfp, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .top .avatar.story .pfp { border-color: #0c1014; }
+#workskin .ig.theme-dark .top .avatars .avatar + .avatar, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .top .avatars .avatar + .avatar { border-color: #0c1014; }
+
+#workskin .ig.theme-dark .face, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .face { border-color: #0c1014; }
+#workskin .ig.theme-dark .ig-sheet, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-sheet { background: #262626; }
+#workskin .ig.theme-dark .ig-tagged[open] summary, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-tagged[open] summary { border-bottom-color: #363636; background: #262626; }
+#workskin .ig.theme-dark .ig-tagged[open] summary::before, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-tagged[open] summary::before { background: #555555; }
+#workskin .ig.theme-dark .ig-person .ig-person-name, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-person .ig-person-name { color: #a8a8a8; }
+#workskin .ig.theme-dark .ig-person .ig-following, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-person .ig-following { background: #363636; color: #f5f5f5; }
+#workskin .ig.theme-dark .ig-person .ig-following.blue, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-person .ig-following.blue { background: #0095f6; color: #ffffff; }
+
+#workskin .igdm.theme-dark { background: #0c1014; color: #f5f5f5; border-color: #262626; }
+
+#workskin .igdm.theme-dark .mob-header { background: #0c1014; color: #f5f5f5; border-bottom-color: #262626; }
+/* ---- CALLS: a voice or video call, in a grey card on the caller's side. It's the same call box as WhatsApp and Discord, one part per line:
+   <div class="msg in">
+     <div class="call missed">
+       <p class="ic ic-phone">&#128222;</p>
+       <p><b>Missed audio call</b></p>
+       <p class="length">17:16</p>
+       <p class="call-back">Call back</p>
+     </div>
+   </div>
+   ic-video (&#127909;) for a video call. missed turns the circle red. length is the grey line: the time, or how long.
+   call-back is optional. The card is grey on both sides, even for the point of view character's own calls. */
+#workskin .igdm .msg:has(> .call) {
+  min-width: 11em;
+  padding: 0.8em;
+  border-radius: 18px;
+  background-color: #efefef;
+  background-image: none;
+  color: #262626;
+}
+
+#workskin .igdm .call { display: block; overflow: hidden; line-height: 1.3; }
+
+/* the icon in a round grey circle on the left (red for a missed call) */
+#workskin .igdm .call > .ic {
+  display: block;
+  float: left;
+  width: 2.6em;
+  height: 2.6em;
+  margin: 0 0.7em 0 0;
+  border-radius: 50%;
+  background-color: #5f5f5f;
+  background-size: 1.3em;
+  vertical-align: baseline;
+}
+
+#workskin .igdm .call.missed > .ic { background-color: #ed4956; }
+
+#workskin .igdm .call > p { overflow: hidden; margin: 0; padding: 0; }
+
+#workskin .igdm .call b { display: block; padding-top: 0.2em; font-weight: 600; }
+
+#workskin .igdm .call .length { font-size: 0.85em; color: #737373; }
+
+/* the Call back button fills the bottom of the card */
+#workskin .igdm .call .call-back {
+  clear: both;
+  margin-top: 0.7em;
+  padding: 0.6em;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-align: center;
+}
+
+#workskin .igdm.theme-dark .msg:has(> .call) { background-color: #262626; color: #f5f5f5; }
+#workskin .igdm.theme-dark .call > .ic { background-color: #a8a8a8; }
+#workskin .igdm.theme-dark .call.missed > .ic { background-color: #ed4956; }
+#workskin .igdm.theme-dark .call .length { color: #a8a8a8; }
+#workskin .igdm.theme-dark .call .call-back { background: #000000; }
+
+#workskin .igdm.theme-dark .mob-header .chat-name { color: inherit; }
+
+#workskin .igdm.theme-dark .mob-header span,
+#workskin .igdm.theme-dark .who,
+#workskin .igdm.theme-dark .status {
+  color: #a8a8a8;
+}
+
+#workskin .igdm.theme-dark .in { background: #262626; color: #f5f5f5; }
+
+#workskin .igdm.theme-dark .igdm-shared { border-color: #363636; color: #a8a8a8; }
+
+#workskin .igdm.theme-dark .mob-header .avatars .avatar ~ .avatar { border-color: #0c1014; }
+
+#workskin .igdm.theme-dark .footer { background: #262626; }
+#workskin .igdm.theme-dark .msgbar { color: #a8a8a8; }
+#workskin .igdm.theme-dark .msgbar.typed { color: #f5f5f5; }
+#workskin .igdm.theme-dark .reacts { background: #262626; color: #f5f5f5; border-color: #0c1014; }
+#workskin .igdm.theme-dark .reply.in,
+  #workskin .igdm.theme-dark .reply.out,
+  #workskin .igdm.theme-dark .edited.in,
+  #workskin .igdm.theme-dark .edited.out { background: none; color: #a8a8a8; }
+#workskin .igdm.theme-dark .quote { background: #1c1c1c; color: #8e8e8e; }
+#workskin .igdm.theme-dark .quote.me { background: #3b2a66; color: #c9b5f2; }
+#workskin .igdm.theme-dark .quote::before { background: #363636; }
+#workskin .igdm.theme-dark .photo,
+  #workskin .igdm.theme-dark .post { background: #262626; color: #f5f5f5; }
+#workskin .igdm.theme-dark .photo .img-desc { color: #a8a8a8; }
+#workskin .igdm.theme-dark .post > .photo { background: #363636; color: #a8a8a8; }
+#workskin .igdm.theme-dark .post > .photo:has(> img) { background: #000000; }
+#workskin .igdm.theme-dark .post.reel,
+#workskin .igdm.theme-dark .post.reel > .photo { background: #000000; }
+#workskin .igdm.theme-dark .igdm-post-btns .ic { background-color: #262626; }
+#workskin .igdm.theme-dark .link-card { background: #262626; color: #f5f5f5; }
+#workskin .igdm.theme-dark .link-img.text { background: #363636; color: #a8a8a8; }
+#workskin .igdm.theme-dark .link-url { color: #a8a8a8; }
+#workskin .igdm.theme-dark .typing-indicator span:empty { background: #a8a8a8; }
+#workskin .igdm.theme-dark .link-url::before { border-color: #a8a8a8; background-image: linear-gradient(transparent 42%, #a8a8a8 42%, #a8a8a8 58%, transparent 58%); }
+#workskin .igdm.theme-dark .igdm-post-btns .ic.ic-info::before { border-color: #f5f5f5; color: #f5f5f5; }
+#workskin .igdm.theme-dark .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-white.png); }
+
+/* ---------- Instagram: Icons ---------- */
+
+/* a private account's padlock: <span class="hide"> </span><span class="lock ic ic-lock">&#128274;</span>
+   straight after the name (after the verified tick, if there is one), in the top line or a tagged person */
+#workskin .ig .top .lock,
+#workskin .ig .ig-person .lock {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin: 0 0.3em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* a private account's posts can't be reposted: add locked to the repost's stat to fade it out */
+#workskin .ig .stats .stat.locked { opacity: 0.35; }
+
+#workskin .ig .ic.ic-repost, #workskin .igdm .ic.ic-repost { background-image: url(https://images.squidge.org/images/2026/11/15/repost-black.png); }
+#workskin .igdm .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/04/ig-send-blue.png); }
+#workskin .igdm .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
+#workskin .igdm .ic.ic-verified { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); }
+#workskin .igdm .call .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
+#workskin .igdm .call .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
+
+/* Instagram icons, dark */
+#workskin .ig.theme-dark .ic.ic-more, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ic.ic-more, #workskin .igdm.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
+#workskin .ig.theme-dark .ic.ic-ig-follow, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ic.ic-ig-follow { background-image: url(https://images.squidge.org/images/2026/11/19/ig-follow-white.png); }
+#workskin .ig.theme-dark .ic.ic-repost, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ic.ic-repost, #workskin .igdm.theme-dark .ic.ic-repost { background-image: url(https://images.squidge.org/images/2026/11/15/repost-white.png); }
+#workskin .igdm.theme-dark .ic.ic-back { background-image: url(https://images.squidge.org/images/2026/11/15/back-white.png); }
+#workskin .igdm.theme-dark .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
+#workskin .igdm.theme-dark .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
+#workskin .igdm.theme-dark .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }
+#workskin .igdm.theme-dark .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
+#workskin .ig.theme-dark .ic.ic-lock, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ic.ic-lock { background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-dark.png); }
+
+/* <<<<<<<<<< MODULE: Instagram (posts, comments, DMs) (end) <<<<<<<<<< */

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Megaskin Profile Maker | jockles.com</title>
+  <!-- site meta -->
+  <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
+  <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
+  <meta name="theme-color" content="#6c392a">
+  <meta name="description" content="Work In Progress!! Make a character&#x27;s social media profile for the Megaskin AO3 work skin.">
+  <link rel="canonical" href="https://jockles.com/fic/megaskin/profile-maker.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="jockles.com">
+  <meta property="og:title" content="Megaskin Profile Maker">
+  <meta property="og:description" content="Work In Progress!! Make a character&#x27;s social media profile for the Megaskin AO3 work skin.">
+  <meta property="og:url" content="https://jockles.com/fic/megaskin/profile-maker.html">
+  <meta property="og:image" content="https://jockles.com/images/social-card-profile-builder.png?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Megaskin Profile-Builder">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /site meta -->
+  <link rel="stylesheet" href="../../style.css?v=fa88ad95">
+  <script src="../../theme.js?v=c50fd7c2"></script>
+  <link rel="stylesheet" href="megaskin.css?v=cbc89121">
+  <link rel="stylesheet" href="css/example-profiles.css?v=8646ef3b">
+  <link rel="stylesheet" href="tutorial.css?v=17">
+  <style id="live-profile"></style>
+  <style>
+    /* the wallpaper preview is a whole phone screen tall, so a tall picture shows in full */
+    #workskin .wa .mob-header > .avatar.pm-jockles, #workskin .wa .mob-header > .avatar.pm-jockles .pfp { background: #ffffff; }
+    #workskin .pm-tall .mob-body { height: 580px; box-sizing: border-box; }
+    .pm { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+    .pm-form, .pm-out { flex: 1 1 380px; min-width: 0; }
+    .pm .acct { border-top: 1px dashed var(--rule, #ccc); margin-top: 10px; padding-top: 6px; }
+    .pm fieldset { border: 1px solid var(--rule, #ccc); border-radius: 6px; margin: 0 0 16px; padding: 10px 14px 12px; }
+    .pm legend { font-weight: bold; padding: 0 4px; }
+    .pm label { display: block; margin: 8px 0 2px; font-size: 0.9em; }
+    .pm input[type=text], .pm input[type=url] { width: 100%; box-sizing: border-box; padding: 5px 7px; font: inherit; }
+    .pm input[type=color] { width: 3em; height: 2em; padding: 0; vertical-align: middle; }
+    .pm .hint { font-size: 0.8em; opacity: 0.75; margin: 2px 0 0; }
+    .pm .row:not(#workskin .row) { display: flex; gap: 8px; align-items: center; }
+    .pm .row > input[type=text], .pm .row > input[type=url] { flex: 1; }
+    .pm table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+    .pm th, .pm td { text-align: left; padding: 3px 4px; vertical-align: middle; }
+    .pm td input { width: 100%; box-sizing: border-box; padding: 4px 5px; font: inherit; }
+    .pm td.pm-nowrap { white-space: nowrap; }
+    .pm td.pm-nowrap input { width: auto; }
+    .pm td.pm-nowrap input[type=color] { width: 2em; height: 1.6em; }
+    .pm button { font: inherit; padding: 4px 10px; cursor: pointer; }
+    .pm textarea { width: 100%; box-sizing: border-box; height: 18em; font-family: monospace; font-size: 0.8em; }
+    .pm-preview #workskin > div { margin-bottom: 14px; }
+    .pm .theme-pick { margin: 0 0 10px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1><a href="../../index.html">jockles.com</a></h1>
+  <p>All the Fannish things I do.</p>
+</header>
+<nav>
+  <ul>
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../index.html">Fic</a></li>
+    <li><a href="../../videos/index.html">Videos</a></li>
+    <li><a href="../../blog/index.html">Blog</a></li>
+    <li><a href="../../links.html">Links</a></li>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Megaskin</span>
+      <ul>
+        <li><a href="../../fic/megaskin/index.html">Megaskin (full tutorial)</a></li>
+        <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
+        <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
+        <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
+      </ul>
+    </li>
+    <li><a href="../../about.html">About</a></li>
+  </ul>
+</nav>
+<main>
+  <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
+  <h2>Profile Maker</h2>
+  <div class="tut-intro">
+    <div>
+    <p><strong>You don't need a profile at all.</strong> It just saves time and effort if the same characters turn up again and again. Anyone else can be typed straight into the chat.</p>
+    <p>Fill in the boxes and the chats on the right update as you type, using the default megaskin. When you're happy, copy the CSS at the bottom and paste it at the end of your skin, or in its PROFILES section next to the other profiles. Nothing you type leaves your browser.</p>
+    <p>Building chats too? The <a href="fic-builder.html">Fic Builder</a> has this built in.</p>
+    <p>To edit a profile you've already made, paste its CSS into the Your CSS box at the bottom. The boxes fill in from it, and you can carry on from there. You can paste your whole work skin too: pick which profile to load, and switch between them as you like. Your skin isn't changed.</p>
+    <p>Only the first box is essential. Leave anything you don't need empty and it won't go in the CSS. Pictures need a direct link to the image file, usually ending in .jpg or .png, from somewhere like squidge.org or Tumblr.</p>
+    </div>
+    <aside class="tut-box">
+      <p><button type="button" class="tut-btn" data-tutorial>Tutorial</button> <button type="button" class="tut-btn" data-helptext>Help text</button></p>
+      <p>New here? 'Tutorial' walks you through making a character's profile, step by step. 'Help text' shows a short explanation under every box. Without it, hover over or tap any ? to see the help for that box. You can have either one on, or both.</p>
+    </aside>
+  </div>
+
+  <p class="pm-classic"><label><input type="checkbox" id="classic"> Include classic skins</label> <span class="tut-help" tabindex="0"><span>Shows the older looks in the preview too: Classic Twitter, Classic Instagram, Old Style Tumblr Posts and Classic Facebook. Leave it unticked if you're only using the apps as they look now. Ticked, the CSS also has the classic Twitter names and pictures.</span></span></p>
+
+  <div class="pm">
+    <form class="pm-form" id="pm" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend>The basics</legend>
+        <div class="tut-lab"><label for="name">Name</label> <span class="tut-help" tabindex="0"><span>The character's name, the way you want it to show in the chats.</span></span></div>
+        <input type="text" id="name" value="Stan">
+        <div class="tut-lab"><label for="slug">Profile class</label> <span class="tut-help" tabindex="0"><span>A short label for this profile. It's how the skin knows which character is which, so you'll add it to their messages in your HTML, like 'pfp-stan'. No spaces, and no two characters can have the same one.</span></span></div>
+        <div class="row"><span>pfp-</span><input type="text" id="slug" value="stan"></div>
+        <p class="hint">Small letters, numbers and hyphens only. It's filled in from the name until you change it.</p>
+        <div class="tut-lab"><label for="pic">Picture link</label> <span class="tut-help" tabindex="0"><span>Optional. A picture for their circle in every app. Upload the picture somewhere like squidge.org first, then copy the link to the picture itself (it usually ends in .jpg or .png) and paste it here. For a gradient instead of a picture, type one in, like linear-gradient(135deg, #f6b26b, #e06666): the angle, then the colours it fades between.</span></span></div>
+        <input type="url" id="pic" placeholder="https://..." value="https://images.squidge.org/images/2026/12/05/stanpfp.png">
+        <label for="piccol">Circle colour (shows when there's no picture, or while it loads)</label>
+        <div class="tut-row"><input type="color" id="piccol" value="#c06a1f"> <span class="tut-help" tabindex="0"><span>Press the colour to pick a new one. With no picture, the circle shows this colour, with their initials in it if you type some below.</span></span></div>
+        <div class="tut-lab"><label for="initials">Initials</label> <span class="tut-help" tabindex="0"><span>Optional. A few letters in their circle, like HP, for when they don't have a picture. They're black or white, whichever is easier to read on the circle colour. Leave it empty for a plain circle. On an app where they have a different picture, the initials are hidden for you.</span></span></div>
+        <input type="text" id="initials" maxlength="4" style="width: 6em">
+        <label for="namecol">Name colour (WhatsApp group names and Discord usernames)</label>
+        <div class="tut-row"><input type="color" id="namecol" value="#d2782a"> <span class="tut-help" tabindex="0"><span>The colour of their name in WhatsApp groups and on Discord. Pick one that's easy to read on both light and dark backgrounds.</span></span></div>
+        <div class="tut-lab"><label for="handle">Handle (leave off the @)</label> <span class="tut-help" tabindex="0"><span>Their username on apps like Twitter, Instagram and Tumblr. Leave off the @, it's added for you.</span></span></div>
+        <input type="text" id="handle" value="PuckStan">
+        <div class="tut-lab"><label for="email">Email address</label> <span class="tut-help" tabindex="0"><span>Their email address, for the email apps. It doesn't have to be real.</span></span></div>
+        <input type="text" id="email" value="Puckstan@gmail.com">
+      </fieldset>
+
+      <fieldset>
+        <legend>Different on one app <span class="tut-help" tabindex="0"><span>Optional. Maybe they use a different picture on Instagram, or a different name on Discord. Fill in only the boxes that are different, on the app's row. Empty boxes use the basics. A picture box can take a gradient too, like linear-gradient(135deg, #f6b26b, #e06666). For a different circle colour, tick the box in 'Circle' and pick the colour.</span></span></legend>
+        <p class="hint">Only fill in the ones that are different from the basics.</p>
+        <table>
+          <thead><tr><th>App</th><th>Picture link</th><th>Circle</th><th>Name</th><th>Handle</th></tr></thead>
+          <tbody id="apps"></tbody>
+        </table>
+        <div class="tut-lab"><label for="dccol">Different name colour on Discord</label> <span class="tut-help" tabindex="0"><span>Tick the box, then pick the colour.</span></span></div>
+        <div class="row"><input type="checkbox" id="dccolon" aria-label="Use a different name colour on Discord"> <input type="color" id="dccol" value="#e8734a"></div>
+        <div class="tut-lab"><label for="dctag">Discord server tag</label> <span class="tut-help" tabindex="0"><span>Optional. The little badge after their name on Discord: an emoji, then 3 or 4 letters, like ❤️ PUCK. Discord only lets you pick from a small set of pictures, but here it's just an emoji or picture, so use anything you like. A picture link goes in place of the emoji. Leave the letters empty for no tag.</span></span></div>
+        <div class="row"><input type="text" id="dctagemoji" value="❤️" aria-label="Tag emoji" style="width: 3em"> <input type="text" id="dctag" maxlength="4" placeholder="PUCK" aria-label="Tag letters" style="width: 6em"> <input type="url" id="dctagpic" aria-label="Tag picture link" placeholder="Or a picture link, in place of the emoji"></div>
+        <div class="tut-lab"><span>Blue tick (verified)</span> <span class="tut-help" tabindex="0"><span>Optional. The blue tick a verified account gets. On Twitter/X it goes after their name, and on Instagram after their handle. Classic Twitter is the 2012 and 2016 looks. An extra account can have its own, below.</span></span></div>
+        <p class="row"><label><input type="checkbox" id="tick-tw"> Twitter/X</label> <label><input type="checkbox" id="tick-twc"> Classic Twitter</label> <label><input type="checkbox" id="tick-ig"> Instagram</label></p>
+        <label><input type="checkbox" id="tbsq"> Rounded square picture on Tumblr</label>
+        <p class="hint">Tumblr lets each blog show its picture as a circle or a square with rounded corners. Tick this and it's square everywhere on Tumblr: headers, reblogs and asks.</p>
+        <div class="tut-lab"><label for="tbchecks">Tumblr checkmarks</label> <span class="tut-help" tabindex="0"><span>Optional. The little coloured checkmarks after a blog's name, like the ones bought from Tumblr's shop. Pick how many. An extra Tumblr can have a different number, or none, below.</span></span></div>
+        <select id="tbchecks"><option value="">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option></select>
+      </fieldset>
+
+      <fieldset>
+        <legend>Saved as <span class="tut-help" tabindex="0"><span>Optional. For example, if Jockles has Stan saved as Stan from the bar, type 'jockles' in 'Phone owner' and 'Stan from the bar' in 'Saved as'. Press &times; to remove a row.</span></span></legend>
+        <p class="hint">What other characters have them saved as on their phones, and a different picture on that phone if you want one. The phone owner is the other character's profile class, without pfp-. This only works in iMessage and WhatsApp messages, and only the name works in Discord DMs. Everywhere else they show the account's default.</p>
+        <table>
+          <thead><tr><th>Phone owner</th><th>Saved as</th><th>Picture on their phone (optional)</th><th></th></tr></thead>
+          <tbody id="saved"></tbody>
+        </table>
+        <button type="button" id="addsaved">+ Add a phone</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pictures that change <span class="tut-help" tabindex="0"><span>Optional. For a character who changes their picture partway through the fic. Press 'Add a picture' and paste its link. Each one gets a number. In your HTML, add alt-pfp and the number next to the profile from the point it changes, like <code>pfp-stan alt-pfp1</code>. In the Fic Builder, it's 'Changed profile pictures' in a chat's 'More'.</span></span></legend>
+        <p class="hint">Their other pictures, numbered. Add <code>alt-pfp1</code> (or 2, 3...) next to <code>pfp-<span class="slugtxt">stan</span></code> in your HTML from where it changes.</p>
+        <table>
+          <tbody id="alts"></tbody>
+        </table>
+        <button type="button" id="addalt">+ Add a picture</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Extra accounts <span class="tut-help" tabindex="0"><span>Optional. Press 'Add an account', give it a short name like 'burner' (small letters, no spaces), pick the app, then fill in only what's different.</span></span></legend>
+        <p class="hint">A second account on one app - a private Instagram, a burner, a fan account. Give each one a name, then fill in only what's different from their main account. In your HTML, add the acc- name next to the profile, like <code>pfp-<span class="slugtxt">stan</span> acc-burner</code>. An account on more than one app, like a fan account on Twitter/X and Instagram? Add it once for each app, with the same name.</p>
+        <div id="accts"></div>
+        <button type="button" id="addacct">+ Add an account</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Their phone <span class="tut-help" tabindex="0"><span>Optional. To colour the background, tick the box and pick a colour. Or use a picture instead. Upload the picture somewhere like squidge.org first, then copy the link to the picture itself (it usually ends in .jpg or .png) and paste it here. For a gradient, type one in the picture box, like linear-gradient(#fdf1d6, #f6d5c2): it fades from the first colour at the top to the last at the bottom.</span></span></legend>
+        <p class="hint">The WhatsApp wallpaper for chats on their phone (add pov-<span class="slugtxt">stan</span> to the chat container). Leave both empty for the normal background.</p>
+        <label for="wallcol">Colour</label>
+        <div class="row"><input type="checkbox" id="wallcolon" aria-label="Use a background colour"> <input type="color" id="wallcol" value="#dfeaf6"></div>
+        <label for="wallpic">Or a picture link, or a gradient</label>
+        <input type="url" id="wallpic" placeholder="https://...">
+      </fieldset>
+    </form>
+
+    <div class="pm-out">
+      <h3>Preview <span class="tut-help" tabindex="0"><span>This is how your character looks in each app with the default megaskin. It changes as you type. 'Light' and 'Dark' switch the preview between a light and a dark phone.</span></span></h3>
+      <p class="theme-pick">
+        <label><input type="radio" name="theme" value="theme-light" checked> Light</label>
+        <label><input type="radio" name="theme" value="theme-dark"> Dark</label>
+      </p>
+      <div class="pm-preview"><div id="workskin"></div></div>
+
+      <h3>Your CSS <span class="tut-help" tabindex="0"><span>This is the code for your profile. It's made for you as you fill in the boxes, so you don't need to type anything here. To edit a profile you made before, paste its CSS (or your whole work skin) in here and the boxes fill in from it.</span></span></h3>
+      <p><button type="button" id="copy">Copy the CSS</button> <span id="copied"></span></p>
+      <p class="hint">Or paste a profile, or your whole work skin, here to edit it.</p>
+      <textarea id="css" aria-label="Your CSS"></textarea>
+      <p class="hint" id="pasted" role="status"></p>
+      <p id="pick" style="display:none"><label for="pick-sel">Found <span id="pick-n"></span> profiles in what you pasted:</label> <select id="pick-sel"></select> <button type="button" id="pick-load">Load</button></p>
+    </div>
+  </div>
+</main>
+<footer>
+  Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
+</footer>
+
+<script src="profile-css.js?v=19"></script>
+<script src="tutorial.js?v=6"></script>
+<script>
+Tutorial([
+  { title: "Make a character profile",
+    text: "<p>A profile keeps a character looking the same in every chat and every app. This walks you through the basics, one step at a time. For more about any box, hover over or tap its ?, or press <b>'Help text'</b> at the top of the page.</p><p>Press <b>'Next'</b> to start. You can close it any time with &times;, or make it smaller with &minus; to see more of the page.</p>" },
+  { title: "Their name", target: "#name",
+    text: "<p>Type your character's name in <b>'Name'</b>, over Stan. The <b>'Profile class'</b> under it fills itself in.</p>" },
+  { title: "Their picture", target: "#pic",
+    text: "<p>If you have a picture for them, paste its link in <b>'Picture link'</b>. If not, leave it empty and they get a coloured circle. Type a few letters in <b>'Initials'</b> to put them in it.</p>" },
+  { title: "Their colours", target: "#piccol",
+    text: "<p>Press <b>'Circle colour'</b> to pick the colour of their circle, then <b>'Name colour'</b> for their name in group chats.</p>" },
+  { title: "Their accounts", target: "#handle",
+    text: "<p>Type their username in <b>'Handle'</b>, without the @, and their <b>'Email address'</b>. Delete Stan's if you don't need them.</p>" },
+  { title: "Look at the preview", target: ".pm-preview",
+    text: "<p>The preview shows your character in every app, and it changes as you type. 'Light' and 'Dark' above it switch the phone.</p>" },
+  { title: "The extras are optional", target: ".pm-form fieldset:nth-of-type(2)",
+    text: "<p>Everything under the basics is optional: a different look on one app, what other characters have them saved as, extra accounts, and their WhatsApp background. Skip anything you don't need.</p><p>Stan comes with one 'Saved as' row to show how it works. Press &times; on it to remove it.</p>" },
+  { title: "Copy your CSS", target: "#copy",
+    text: "<p>Press <b>'Copy the CSS'</b>, and paste it at the end of your skin, or in its 'PROFILES' section next to the other profiles.</p><p>Keep a copy somewhere safe too. To change the profile later, paste it back into the <b>'Your CSS'</b> box and the boxes fill in again. That's it, you've made a profile!</p>" }
+]);
+</script>
+<script>
+(function () {
+  var APPS = MegaskinProfile.APPS;
+  var $ = function (id) { return document.getElementById(id); };
+  var slugTouched = false;
+
+  // build the per-app rows
+  var apps = $("apps");
+  APPS.forEach(function (a) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + a.label + "</td>" +
+      '<td><input type="url" id="pic-' + a.key + '" placeholder="https://..." aria-label="' + a.label + ' picture link"></td>' +
+      '<td class="pm-nowrap"><input type="checkbox" id="colon-' + a.key + '" aria-label="Different circle colour on ' + a.label + '"><input type="color" id="col-' + a.key + '" value="#888888" aria-label="' + a.label + ' circle colour"></td>' +
+      '<td><input type="text" id="name-' + a.key + '" aria-label="' + a.label + ' name"></td>' +
+      (a.nohandle ? "<td></td>" : '<td><input type="text" id="handle-' + a.key + '" aria-label="' + a.label + ' handle"></td>');
+    apps.appendChild(tr);
+  });
+
+  function addSaved(owner, as) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td><input type="text" class="sv-owner" aria-label="Phone owner"></td><td><input type="text" class="sv-as" aria-label="Saved as"></td>' +
+      '<td><input type="url" class="sv-pic" placeholder="https://..." aria-label="Picture on their phone"></td>' +
+      '<td><button type="button" title="Remove">&times;</button></td>';
+    tr.querySelector(".sv-owner").value = owner || "";
+    tr.querySelector(".sv-as").value = as || "";
+    tr.querySelector("button").onclick = function () { tr.remove(); update(); };
+    $("saved").appendChild(tr);
+  }
+  $("addsaved").onclick = function () { addSaved(); update(); };
+
+  // pictures that change partway: each row keeps its number, and a new one takes the next
+  function addAlt(n, pic) {
+    if (!n) { n = 1; Array.prototype.forEach.call($("alts").children, function (tr) { var k = parseInt(tr.dataset.n, 10); if (k >= n) n = k + 1; }); }
+    var tr = document.createElement("tr");
+    tr.dataset.n = n;
+    tr.innerHTML = '<td class="pm-nowrap">alt-pfp' + n + '</td><td><input type="url" class="alt-pic" placeholder="https://..." aria-label="Picture link for alt-pfp' + n + '"></td>' +
+      '<td><button type="button" title="Remove">&times;</button></td>';
+    tr.querySelector(".alt-pic").value = pic || "";
+    tr.querySelector("button").onclick = function () { tr.remove(); update(); };
+    $("alts").appendChild(tr);
+  }
+  $("addalt").onclick = function () { addAlt(); update(); };
+
+  function addAcct(acc, app) {
+    var d = document.createElement("div");
+    d.className = "acct";
+    d.innerHTML = '<label>Account name</label><div class="row"><span>acc-</span><input type="text" class="ac-name"></div>' +
+      '<label>App</label><select class="ac-app">' + APPS.map(function (a) { return '<option value="' + a.key + '">' + a.label + '</option>'; }).join("") + '</select>' +
+      '<label>Picture link</label><input type="url" class="ac-pic" placeholder="https://...">' +
+      '<label>Name</label><input type="text" class="ac-dname">' +
+      '<label>Handle (or email address, for Email)</label><input type="text" class="ac-handle">' +
+      '<label>Blue tick (Twitter/X and Instagram)</label><select class="ac-tick"><option value="">Same as their main account</option><option value="yes">Yes</option><option value="no">No</option></select>' +
+      '<label><input type="checkbox" class="ac-sq"> Rounded square picture (Tumblr only)</label>' +
+      '<label>Tumblr checkmarks (Tumblr only)</label><select class="ac-checks"><option value="">Same as their main blog</option><option value="0">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option></select>' +
+      '<p><button type="button">Remove this account</button></p>';
+    d.querySelector(".ac-name").value = acc || "";
+    if (app) d.querySelector(".ac-app").value = app;
+    d.querySelector("button").onclick = function () { d.remove(); update(); };
+    $("accts").appendChild(d);
+  }
+  $("addacct").onclick = function () { addAcct(); update(); };
+  function accounts() {
+    var out = [];
+    Array.prototype.forEach.call($("accts").children, function (tr) {
+      var acc = slugify(tr.querySelector(".ac-name").value);
+      var app = APPS.filter(function (a) { return a.key === tr.querySelector(".ac-app").value; })[0];
+      if (!acc || !app) return;
+      out.push({ acc: "acc-" + acc, app: app,
+        pic: tr.querySelector(".ac-pic").value, name: tr.querySelector(".ac-dname").value.trim(),
+        handle: tr.querySelector(".ac-handle").value.trim().replace(/^@/, ""),
+        sq: tr.querySelector(".ac-sq").checked });
+    });
+    return out;
+  }
+  addSaved("jockles", "Stan from the bar");
+
+  var slugify = MegaskinProfile.slugify;
+  function esc(v) { return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+  function build() {
+    var apps = {};
+    APPS.forEach(function (a) {
+      apps[a.key] = { pic: $("pic-" + a.key).value, col: $("colon-" + a.key).checked ? $("col-" + a.key).value : "", name: $("name-" + a.key).value,
+        handle: $("handle-" + a.key) ? $("handle-" + a.key).value : "" };
+    });
+    return MegaskinProfile.css({
+      name: $("name").value, slug: $("slug").value, pic: $("pic").value,
+      piccol: noPiccol ? "" : $("piccol").value, initials: $("initials").value, namecol: $("namecol").value,
+      handle: $("handle").value, email: $("email").value, apps: apps,
+      dccol: $("dccolon").checked ? $("dccol").value : "", dctag: $("dctag").value, dctagemoji: $("dctagemoji").value, dctagpic: $("dctagpic").value, tbsq: $("tbsq").checked, tbchecks: $("tbchecks").value,
+      ticks: { tw: $("tick-tw").checked, twc: $("tick-twc").checked, ig: $("tick-ig").checked },
+      saved: Array.prototype.map.call($("saved").children, function (tr) {
+        return { owner: tr.querySelector(".sv-owner").value, as: tr.querySelector(".sv-as").value, pic: tr.querySelector(".sv-pic").value };
+      }),
+      accounts: Array.prototype.map.call($("accts").children, function (d) {
+        return { acc: d.querySelector(".ac-name").value, app: d.querySelector(".ac-app").value,
+          pic: d.querySelector(".ac-pic").value, name: d.querySelector(".ac-dname").value,
+          handle: d.querySelector(".ac-handle").value, sq: d.querySelector(".ac-sq").checked, tick: d.querySelector(".ac-tick").value, checks: d.querySelector(".ac-checks").value };
+      }),
+      alts: Array.prototype.map.call($("alts").children, function (tr) { return { n: tr.dataset.n, pic: tr.querySelector(".alt-pic").value }; }),
+      wallcol: $("wallcolon").checked ? $("wallcol").value : "", wallcolDefault: $("wallcol").value,
+      wallpic: $("wallpic").value,
+      without: $("classic").checked ? null : ["twc12", "twc16"]
+    });
+  }
+
+  function preview(r) {
+    var t = document.querySelector("input[name=theme]:checked").value;
+    var p = r.p, nm = esc(r.name);
+    var owner = "";
+    var first = $("saved").querySelector(".sv-owner");
+    if (first && slugify(first.value)) owner = slugify(first.value);
+    var cl = $("classic").checked;
+    // a whole Instagram post with no picture: the top line with a place under the name, the buttons, the likes, the caption and the time
+    function igPost(c, era, th, words) {
+      return '<div class="mob ig ' + (era ? era + ' ' : '') + 'post' + (th ? ' ' + th : '') + '"><p class="top"><span class="menu ic ic-ig-lines">&#8801;</span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
+        '<span class="who"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>Ynysgynwraidd, Wales</span></p>' +
+        '<div class="stats"><p class="stat likes"><span class="ic ic-heart">&#9825;</span> 12<span class="hide"> likes</span></p>' +
+        '<p class="stat comments"><span class="ic ic-comment">&#128172;</span> 1<span class="hide"> comments</span></p>' +
+        (era === 'igc12' ? '' : '<p class="stat shares"><span class="ic ic-share">&#10148;</span><span class="hide"> Share</span></p>') + '</div>' +
+        '<p class="counts">12 likes</p><p class="caption"><b><span class="handle ' + c + '"></span></b> \u0001' + words + '\u0001</p><p class="time">2h</p></div>';
+    }
+    function blocks(c) {
+      return {
+        wa: '<div class="mob wa ' + t + '"><div class="mob-body"><div class="row">' +
+          '<p class="avatar"><span class="pfp ' + c + '"></span></p>' +
+          '<div class="msg in tail"><p class="who ' + c + '"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
+          '<p>\u0001in a WhatsApp group\u0001</p><p class="time">09:15</p></div></div></div></div>',
+        // iMessage: the top of the chat with their picture on, then a message in a group
+        imsg: '<div class="mob imsg ' + t + '"><p class="mob-header"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="name ' + c + '"></span><span class="hide"> - </span><span>iMessage</span></p>' +
+          '<div class="mob-body"><p class="who"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
+          '<p class="msg in">\u0001on iMessage\u0001</p></div></div>',
+        tw: '<div class="mob tw post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="hide"> </span>' +
+          '<span class="who"><span class="name ' + c + '"></span></span> <span class="tw-handle"><span class="handle ' + c + '"></span></span> <span class="time">· 2h</span></p>' +
+          '<p class="text">\u0001on Twitter/X\u0001</p></div>',
+        twc: ['twc12', 'twc16'].map(function (era) {
+          return '<div class="mob ' + era + ' post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="hide"> </span>' +
+            '<span class="who"><span class="name ' + c + '"></span></span> <span class="tw-handle"><span class="handle ' + c + '"></span></span> <span class="time">2h</span></p>' +
+            '<p class="text">\u0001on Twitter in ' + (era == 'twc12' ? '2012' : '2016') + '\u0001</p></div>';
+        }).join(''),
+        // an Instagram post with no picture, then (with classic skins on) the 2012 and 2016 looks
+        ig: igPost(c, '', t, 'on Instagram') +
+          // Instagram DMs
+          '<div class="mob igdm ' + t + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="hide"> </span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
+          '<span class="chat-name"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>Active now</span></p>' +
+          '<div class="mob-body"><p class="msg in">\u0001in my Instagram DMs\u0001</p></div></div>' + (!cl ? '' :
+          // Classic Instagram: 2012-16 has no dark mode, 2016-20 does
+          [['igc12', '2012', ''], ['igc16', '2016', t]].map(function (l) { return igPost(c, l[0], l[2], 'on Instagram in ' + l[1]); }).join('')),
+        tb: '<div class="mob tb post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
+          '<span class="who"><b><span class="handle ' + c + '"></span></b><span class="detail">18m ago</span></span></p>' +
+          '<div class="text"><p>\u0001on Tumblr\u0001</p></div></div>' + (!cl ? '' :
+          // an Old Style Tumblr Post
+          '<div class="mob tb post old side ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>' +
+          '<span class="who"><b><span class="handle ' + c + '"></span></b></span></p>' +
+          '<div class="text"><p>\u0001on old style Tumblr\u0001</p></div></div>'),
+        gm: '<div class="mob gm ' + t + '"><div class="gm-msg"><table><tbody><tr>' +
+          '<td rowspan="2" class="gm-pfp-cell"><span class="gm-pfp"><span class="pfp ' + c + '"></span></span></td>' +
+          '<td class="gm-from"><span class="name ' + c + '"></span> <span class="gm-address">&lt;<span class="email ' + c + '"></span>&gt;</span></td>' +
+          '<td class="gm-date">9:15 AM</td></tr><tr><td class="gm-to">to me &#9662;</td><td class="gm-btns">&#8617; &#8943;</td></tr></tbody></table>' +
+          '<div class="gm-body"><p>\u0001in my emails\u0001</p></div></div></div>',
+        // Facebook now and Messenger, then the Classic Facebook looks (light only)
+        fb: [['', 'Facebook'], ['fbc13', 'Facebook in 2013'], ['fbc17', 'Facebook in 2017']].slice(0, cl ? 3 : 1).map(function (l, i) {
+          return '<div class="mob fb post' + (l[0] ? ' ' + l[0] : ' ' + t) + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
+            '<span class="who"><span class="name ' + c + '"></span></span><span class="hide"> - </span><span class="detail">2h &#183; &#127760;</span><span class="menu">&#8943;</span></p>' +
+            '<div class="text"><p>\u0001on ' + l[1] + '\u0001</p></div></div>' + (i ? '' :
+          '<div class="mob fbm ' + t + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="avatar online"><span class="pfp ' + c + '"></span></span>' +
+          '<span class="chat-name"><span class="name ' + c + '"></span><span class="hide"> - </span><small>Active now</small></span></p>' +
+          '<div class="mob-body"><p class="who"><span class="name ' + c + '"></span></p><div class="msg in"><p>\u0001on Messenger\u0001</p></div></div></div>');
+        }).join(''),
+        // Discord shows the username (the handle), or the name if there isn't one
+        dc: '<div class="mob dc ' + t + '"><div class="mob-body"><div class="row"><p class="avatar"><span class="pfp ' + c + '"></span></p>' +
+          '<p class="who ' + c + '"><span class="' + (/\.handle\./.test(r.css) ? "handle " : "name ") + c + '"></span>' + (/\.dc-tag\./.test(r.css) ? '<span class="dc-tag ' + c + '"></span>' : "") + '<span class="hide"> (</span><span class="time">Today at 9:15 AM</span><span class="hide">):</span></p>' +
+          '<p class="msg in">\u0001on Discord\u0001</p></div></div></div>',
+        // Reddit shows the username (the handle) on a comment
+        rd: '<div class="mob rd post ' + t + '"><div class="comment-list"><div class="comment"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
+          '<span class="who"><span class="handle ' + c + '"></span></span><span class="hide"> &#183; </span><span class="detail">3h</span></p>' +
+          '<div class="main"><p>\u0001on Reddit\u0001</p></div></div></div></div>',
+        // Grindr is always dark, so it has no theme class
+        gr: '<div class="mob gr"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
+          '<span class="chat-name online"><span class="name ' + c + '"></span></span><span class="hide"> - </span><span>282 feet away</span></p>' +
+          '<div class="mob-body"><div class="msg in tail"><p>\u0001on Grindr\u0001</p></div></div></div>'
+      };
+    }
+    // the preview lines read as one sentence down the page: "This is what I look like on iMessage, ... and on Reddit."
+    function sentence(h) {
+      var n = (h.match(/\u0001/g) || []).length / 2, i = 0;
+      return h.replace(/\u0001([^\u0001]*)\u0001/g, function (m, ph) {
+        i++;
+        return (i === 1 ? "This is what I look like " : i === n ? "and " : "") + ph + (i === n ? "." : ",");
+      });
+    }
+    // "Jockles' phone", "Stan's phone"
+    function whose(n) { return esc(n) + (/s$/i.test(n) ? "'" : "'s"); }
+    var b = blocks(p);
+    var html = sentence(b.imsg + b.wa + b.gr + b.tw + (cl ? b.twc : '') + b.ig + b.tb + b.gm + b.dc + b.fb + b.rd) +
+      accounts().map(function (x) {
+        return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + sentence(blocks(p + " " + x.acc)[x.app.key]);
+      }).join("") +
+      Array.prototype.map.call($("alts").children, function (tr) {
+        return MegaskinProfile.pic(tr.querySelector(".alt-pic").value) ? '<p><em>With alt-pfp' + esc(tr.dataset.n) + ':</em></p>' + sentence(blocks(p + " alt-pfp" + tr.dataset.n).wa.replace("in a WhatsApp group", "with my new picture")) : "";
+      }).join("") +
+      (owner ? '<p><em>On ' + whose(owner.charAt(0).toUpperCase() + owner.slice(1)) + " phone (pov-" + esc(owner) + '):</em></p>' +
+        '<div class="mob wa ' + t + ' pov-' + owner + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' +
+          '<span class="avatar"><span class="pfp ' + p + '"></span></span><span class="chat-name"><span class="name ' + p + '"></span></span><span class="hide"> - </span><span>online</span>' +
+          '<span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span></p>' +
+        '<div class="mob-body"><div class="msg in"><p>hey it\'s me</p><p class="time">10:02</p></div></div></div>' : '') +
+      '<p><em>On ' + whose(r.name) + " own phone (pov-" + esc(r.slug) + '):</em></p>' +
+      '<div class="mob wa pm-tall ' + t + ' pov-' + r.slug + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' +
+        '<span class="avatar pm-jockles"><span class="pfp"><img src="https://images.squidge.org/images/2026/12/05/Jockles.webp" alt="Profile picture of Jockles"></span></span>' +
+        '<span class="chat-name">Jockles</span><span class="hide"> - </span><span>online</span></p>' +
+        '<div class="mob-body"><div class="msg out"><p>my wallpaper</p><p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span></p></div></div></div>';
+    $("workskin").innerHTML = html;
+  }
+
+  function update() {
+    if (!slugTouched) $("slug").value = slugify($("name").value);
+    var r = build();
+    $("live-profile").textContent = r.css;
+    $("css").value = r.css;
+    Array.prototype.forEach.call(document.querySelectorAll(".slugtxt"), function (s) { s.textContent = r.slug; });
+    preview(r);
+  }
+
+  // paste a profile (or a whole skin) into the CSS box to edit it: the boxes are filled in from it
+  var pastedAll = "", found = [];
+  var noPiccol = false; // a loaded profile with no circle colour keeps none, until a colour is picked
+  $("piccol").addEventListener("input", function () { noPiccol = false; });
+
+  function fill(text) {
+    var re = /\.(?:pfp|mob\.wa\.pov)-([a-z][a-z0-9-]*)/g, m;
+    found = [];
+    var bare = text.replace(/\/\*[\s\S]*?\*\//g, "");
+    while ((m = re.exec(bare))) if (found.indexOf(m[1]) < 0) found.push(m[1]);
+    $("pick").style.display = "none";
+    if (!found.length) { $("pasted").textContent = "That doesn't look like a profile, so nothing was changed."; return; }
+    pastedAll = text;
+    if (found.length > 1) {
+      $("pick-n").textContent = found.length;
+      $("pick-sel").innerHTML = "";
+      found.forEach(function (n) {
+        var o = document.createElement("option");
+        o.value = n; o.textContent = MegaskinProfile.parse(text, n).name || n;
+        $("pick-sel").appendChild(o);
+      });
+      $("pick").style.display = "";
+    }
+    load(found[0]);
+  }
+  function load(slug) {
+    var text = pastedAll, m = [null, slug];
+    var d = MegaskinProfile.parse(text, m[1]);
+    noPiccol = !d.piccolSet;
+    function set(id, v) { $(id).value = v || ""; }
+    set("name", d.name || m[1]); set("slug", m[1]); slugTouched = true;
+    set("pic", d.pic); $("piccol").value = /^#[0-9a-f]{6}$/i.test(d.piccol) ? d.piccol : "#888888";
+    $("namecol").value = /^#[0-9a-f]{6}$/i.test(d.namecol) ? d.namecol : "#666666";
+    set("initials", d.initials); set("handle", d.handle); set("email", d.email);
+    APPS.forEach(function (a) {
+      var x = d.apps[a.key] || {};
+      set("pic-" + a.key, x.pic); set("name-" + a.key, x.name);
+      $("colon-" + a.key).checked = /^#[0-9a-f]{6}$/i.test(x.col || ""); if ($("colon-" + a.key).checked) $("col-" + a.key).value = x.col;
+      if ($("handle-" + a.key)) set("handle-" + a.key, x.handle);
+    });
+    $("dccolon").checked = !!d.dccol; if (d.dccol) $("dccol").value = d.dccol;
+    set("dctag", d.dctag); set("dctagpic", d.dctagpic); set("dctagemoji", d.dctag ? d.dctagemoji : "❤️");
+    $("tbsq").checked = !!d.tbsq; $("tbchecks").value = d.tbchecks || "";
+    ["tw", "twc", "ig"].forEach(function (g) { $("tick-" + g).checked = !!d.ticks[g]; });
+    // a classic Twitter tick shows in the preview with the classic skins on
+    if (d.ticks.twc) $("classic").checked = true;
+    $("saved").innerHTML = "";
+    d.saved.forEach(function (x) { addSaved(x.owner, x.as); $("saved").lastChild.querySelector(".sv-pic").value = x.pic || ""; });
+    $("alts").innerHTML = "";
+    d.alts.forEach(function (x) { addAlt(x.n, x.pic); });
+    $("accts").innerHTML = "";
+    d.accounts.forEach(function (x) {
+      addAcct(x.acc, x.app);
+      var a = $("accts").lastChild;
+      a.querySelector(".ac-pic").value = x.pic || ""; a.querySelector(".ac-dname").value = x.name || "";
+      a.querySelector(".ac-handle").value = x.handle || ""; a.querySelector(".ac-sq").checked = !!x.sq; a.querySelector(".ac-tick").value = x.tick || ""; a.querySelector(".ac-checks").value = x.checks || "";
+    });
+    $("wallcolon").checked = !!d.wallcol; if (/^#[0-9a-f]{6}$/i.test(d.wallcol)) $("wallcol").value = d.wallcol;
+    set("wallpic", d.wallpic);
+    $("pasted").textContent = found.length > 1
+      ? "Loaded " + (d.name || m[1]) + " (" + (found.indexOf(slug) + 1) + " of " + found.length + "). Your skin isn't changed; copy this profile's CSS when you're done. Only the Profile Maker's own rules are read."
+      : "Loaded " + (d.name || m[1]) + "'s profile into the boxes.";
+    $("pick-sel").value = slug;
+    // a profile with classic Twitter rules keeps them
+    if (new RegExp("\\.twc1[26] [^{},]*\\.pfp-" + slug + "(?![a-z0-9-])").test(text.replace(/\/\*[\s\S]*?\*\//g, ""))) $("classic").checked = true;
+    update();
+  }
+  // a paste replaces the whole box, so it doesn't matter what was selected
+  $("css").addEventListener("paste", function (e) {
+    var text = e.clipboardData && e.clipboardData.getData("text");
+    if (!text) { var ta = this; setTimeout(function () { fill(ta.value); }, 0); return; }
+    e.preventDefault();
+    fill(text);
+  });
+  $("css").addEventListener("change", function () { fill(this.value); });
+  $("pick-load").onclick = function () { load($("pick-sel").value); };
+
+  $("slug").addEventListener("input", function () { slugTouched = true; });
+  // the classic skins tick is remembered on this browser
+  try { if (localStorage.getItem("pm-classic") === "1") $("classic").checked = true; } catch (e) {}
+  $("classic").addEventListener("change", function () { try { localStorage.setItem("pm-classic", this.checked ? "1" : "0"); } catch (e) {} });
+  // the CSS box only changes the boxes when something is pasted in, or when you click away after typing
+  function changed(e) { if (e.target.id !== "css") update(); }
+  document.addEventListener("input", changed);
+  document.addEventListener("change", changed);
+  $("copy").onclick = function () {
+    var ta = $("css");
+    ta.select();
+    var done = function () { $("copied").textContent = "Copied!"; setTimeout(function () { $("copied").textContent = ""; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(done, function () { document.execCommand("copy"); done(); });
+    else { document.execCommand("copy"); done(); }
+  };
+  update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Megaskin Skin Builder | jockles.com</title>
+  <!-- site meta -->
+  <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
+  <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
+  <meta name="theme-color" content="#6c392a">
+  <meta name="description" content="Work In Progress!! Make a Megaskin AO3 work skin with only the apps and profiles you need.">
+  <link rel="canonical" href="https://jockles.com/fic/megaskin/skin-builder.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="jockles.com">
+  <meta property="og:title" content="Megaskin Skin Builder">
+  <meta property="og:description" content="Work In Progress!! Make a Megaskin AO3 work skin with only the apps and profiles you need.">
+  <meta property="og:url" content="https://jockles.com/fic/megaskin/skin-builder.html">
+  <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /site meta -->
+  <link rel="stylesheet" href="../../style.css?v=fa88ad95">
+  <script src="../../theme.js?v=c50fd7c2"></script>
+  <link rel="stylesheet" href="tutorial.css?v=17">
+  <style>
+    .sb { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+    .sb-form, .sb-out { flex: 1 1 380px; min-width: 0; }
+    .sb fieldset { border: 1px solid var(--rule, #ccc); border-radius: 6px; margin: 0 0 16px; padding: 10px 14px 12px; }
+    .sb legend { font-weight: bold; padding: 0 4px; }
+    .sb label { display: block; margin: 6px 0; }
+    .sb .hint { font-size: 0.8em; opacity: 0.75; margin: 4px 0; }
+    .sb button { font: inherit; padding: 4px 10px; cursor: pointer; }
+    .sb textarea { width: 100%; box-sizing: border-box; font-family: monospace; font-size: 0.8em; }
+    #profiles { height: 14em; }
+    #skin { height: 26em; }
+    .sb .warn { color: var(--link); font-weight: bold; }
+    .sb .warn:empty, .sb .hint:empty { display: none; }
+  </style>
+</head>
+<body>
+<header>
+  <h1><a href="../../index.html">jockles.com</a></h1>
+  <p>All the Fannish things I do.</p>
+</header>
+<nav>
+  <ul>
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../index.html">Fic</a></li>
+    <li><a href="../../videos/index.html">Videos</a></li>
+    <li><a href="../../blog/index.html">Blog</a></li>
+    <li><a href="../../links.html">Links</a></li>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Megaskin</span>
+      <ul>
+        <li><a href="../../fic/megaskin/index.html">Megaskin (full tutorial)</a></li>
+        <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
+        <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
+        <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
+      </ul>
+    </li>
+    <li><a href="../../about.html">About</a></li>
+  </ul>
+</nav>
+<main>
+  <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
+  <h2>Skin Builder</h2>
+  <div class="tut-intro">
+    <div>
+    <p>Tick the apps you want, paste in any profiles, and this puts together a work skin with only those apps and only your characters. The core is always in, because every app needs it.</p>
+    <p>The tutorial's example profiles (Stan, Rose, Ilya and the rest) aren't part of the skin, so it only has your own characters. Want them for testing? Tick 'Include the example profiles' below, or get them from their own file: <a href="css/example-profiles.css">example-profiles.css</a>.</p>
+    <p>Nothing you paste leaves your browser. When you're done, copy the skin or download it, and paste it into the CSS box of a work skin on AO3.</p>
+    <p>Don't need your own profiles yet? The <a href="megaskin.css">full megaskin</a> and the <a href="css/core.css">core on its own</a> have none in them.</p>
+    </div>
+    <aside class="tut-box">
+      <p><button type="button" class="tut-btn" data-tutorial>Tutorial</button> <button type="button" class="tut-btn" data-helptext>Help text</button></p>
+      <p>New here? 'Tutorial' walks you through making a skin, step by step. 'Help text' shows a short explanation under every box. Without it, hover over or tap any ? to see the help for that box.</p>
+    </aside>
+  </div>
+
+  <div class="sb">
+    <form class="sb-form" autocomplete="off" onsubmit="return false">
+      <fieldset id="apps-box">
+        <legend>Apps <span class="tut-help" tabindex="0"><span>Tick every app you use in your fic. You can come back and make the skin again with more apps later.</span></span></legend>
+        <label><input type="checkbox" checked disabled> Core 1 (always in)</label>
+        <p class="hint">Some apps share a second core part, like Core 1.1 for the Instagram looks. It's put in for you when an app needs it.</p>
+        <div id="apps"><p class="hint">Loading the apps...</p></div>
+        <p><button type="button" id="all">Tick all</button> <button type="button" id="none">Untick all</button></p>
+      </fieldset>
+
+      <fieldset id="profiles-box">
+        <legend>Your profiles <span class="tut-help" tabindex="0"><span>Paste the CSS for your characters here: the profiles from the Profile Maker, or the CSS file the Fic Builder saves. If you paste a whole skin, only its profiles are kept. Leave it empty for a skin with no profiles: one-off characters need none.</span></span></legend>
+        <p class="hint">Profiles are optional. They're shortcuts for characters who show up a lot, so their name, picture and handles are set once and used in every chat and app. Make them in the <a href="profile-maker.html">Profile Maker</a>. Everyone else, like a crowd of one-tweet accounts, can be a one-off, typed straight into the chat with no CSS. Your chats look the same either way. Need a new profile later? Paste it at the end of your skin on AO3, no need to make the skin again.</p>
+        <textarea id="profiles" aria-label="Your profiles" placeholder="/* PROFILE: Stan */&#10;#workskin .pfp.pfp-stan { ... }"></textarea>
+        <p><label>Or open a CSS file: <input type="file" id="open-css" accept=".css,text/css,text/plain"></label></p>
+        <p class="hint" id="found" role="status"></p>
+        <p class="warn" id="warn" role="alert"></p>
+      </fieldset>
+
+      <fieldset id="mode-box">
+        <legend>Light and dark <span class="tut-help" tabindex="0"><span>Only using one mode in your fic? 'Only light mode' leaves out every dark mode rule. 'Only dark mode' leaves out the light colours that dark mode replaces anyway. Either way the skin is shorter.</span></span></legend>
+        <label><input type="radio" name="mode" value="both" checked> Both</label>
+        <label><input type="radio" name="mode" value="light"> Only light mode</label>
+        <label><input type="radio" name="mode" value="dark"> Only dark mode</label>
+        <p class="hint" id="mode-size"></p>
+        <p class="hint">With only light mode, any box you mark theme-dark shows in its light colours, and some parts of it may look wrong. With only dark mode, keep adding theme-dark to every box: a box without it may look wrong.</p>
+      </fieldset>
+    </form>
+
+    <div class="sb-out">
+      <h3>Your skin <span class="tut-help" tabindex="0"><span>This is the whole skin, made from what you've picked. It changes as you go. Copy all of it, from the first /* to the last */.</span></span></h3>
+      <p><button type="button" id="copy">Copy the skin</button> <button type="button" id="save">Download the skin</button> <span id="copied"></span></p>
+      <p><label><input type="checkbox" id="bare"> Without the notes (as AO3 saves it) <span class="tut-help" tabindex="0"><span>Takes out all the notes between /* and */, like AO3 does when you save the skin. Copy and Download then give you this shorter skin. Leave it unticked if you're saving the CSS for yourself and want the notes to show what each part does.</span></span></label></p>
+      <p><label><input type="checkbox" id="examples"> Include the example profiles (for testing) <span class="tut-help" tabindex="0"><span>Adds the tutorial's example profiles (Stan, Rose, Ilya and the rest) at the end of the skin, so the tutorial's examples look right in your fic. Leave it unticked for a skin with only your own characters.</span></span></label></p>
+      <p class="hint" id="notes-hint">All the notes between /* and */ are taken out by AO3 when you save the skin, so the skin you see on AO3 will be a lot shorter than this. That's normal. Keep a copy of this one if you want the notes.</p>
+      <p class="hint" id="size"></p>
+      <textarea id="skin" aria-label="Your skin" readonly></textarea>
+    </div>
+  </div>
+</main>
+<footer>
+  Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
+</footer>
+
+<script src="tutorial.js?v=6"></script>
+<script src="skin-css.js?v=2"></script>
+<script>
+Tutorial([
+  { title: "Make a skin", target: "#apps-box",
+    text: "<p>This makes a work skin with only the apps you use. Tick each app that's in your fic. The core is always in.</p><p>Profiles come next, and they're optional: shortcuts for characters who show up a lot. Anyone else can be a one-off with no CSS, and the chats look the same either way.</p>" },
+  { title: "Add your profiles", target: "#profiles-box",
+    text: "<p>Paste your characters' profiles into <b>'Your profiles'</b>, or open the CSS file the Fic Builder saved. No profiles yet? Make them in the <a href=\"profile-maker.html\">Profile Maker</a>, or leave this empty. You can paste more at the end of your skin on AO3 later.</p>" },
+  { title: "Light, dark or both", target: "#mode-box",
+    text: "<p>Only using light chats, or only dark ones? Pick it under <b>'Light and dark'</b> and the skin gets shorter. Not sure? Leave it on <b>'Both'</b>.</p>" },
+  { title: "Copy your skin", target: "#copy",
+    text: "<p>Press <b>'Copy the skin'</b> or <b>'Download the skin'</b>.</p><p>On AO3, go to Dashboard &gt; Skins &gt; Create Work Skin, paste it into the CSS box and submit. Then pick it under Associations when you post. That's it!</p>" }
+]);
+</script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var MS = MegaskinSkin;
+  var SK = null; // the skin's parts, read from megaskin.css by skin-css.js
+  var PARTS = []; // { name, label, css } for each app, in skin order
+  var WHOLE = ""; // the note shown after a whole skin was pasted into the profiles box
+
+  function checkProfiles(css) {
+    var names = MS.profileNames(css);
+    $("found").textContent = names.length ? "Profiles found: " + names.map(function (n) { return "pfp-" + n; }).join(", ") : "";
+
+    var rules = MS.noComments(css);
+    var open = (rules.match(/\{/g) || []).length, shut = (rules.match(/\}/g) || []).length;
+    var warn = "";
+    if (open !== shut) warn = "There are " + open + " { and " + shut + " } in your profiles. Check you copied all of them.";
+    else {
+      var bad = rules.split("}").map(function (r) { return r.split("{")[0].trim(); }).filter(function (sel) {
+        return sel && sel.charAt(0) !== "@" && sel.split(",").some(function (s) { return s.trim().indexOf("#workskin") !== 0; });
+      });
+      if (bad.length) warn = "Every rule needs to start with #workskin, or AO3 won't take it. This one doesn't: " + bad[0];
+    }
+    $("warn").textContent = warn;
+    return names;
+  }
+
+  function build() {
+    if (!SK) return;
+    var picked = PARTS.filter(function (p) { return $("app-" + p.id).checked; });
+    if (/>>>>>>>>>> (CORE|MODULE:)/.test($("profiles").value)) {
+      $("profiles").value = MS.onlyProfiles($("profiles").value);
+      WHOLE = "That was a whole skin, so only its profiles were kept. Everything else is already in the skin below. ";
+    }
+    var mine = $("profiles").value.trim();
+    checkProfiles(mine);
+    if (WHOLE) $("found").textContent = WHOLE + $("found").textContent;
+    var out = MS.build(SK, picked, mine, "", $("examples").checked).css;
+    var full = out;
+    var mode = document.querySelector('input[name="mode"]:checked').value;
+    if (mode === "light") out = MS.lightOnly(out);
+    if (mode === "dark") out = MS.darkOnly(out);
+    var bare = $("bare").checked;
+    if (bare) out = MS.noNotes(out);
+    $("skin").value = out;
+    $("notes-hint").hidden = bare;
+    var n = function (x) { return x.toLocaleString("en-GB"); }, size = MS.ao3Size, noNotes = MS.noNotes;
+    $("mode-size").textContent = "Only light mode saves about " + n(size(noNotes(full)) - size(noNotes(MS.lightOnly(full)))) + " characters on AO3, only dark mode about " + n(size(noNotes(full)) - size(noNotes(MS.darkOnly(full)))) + ".";
+    $("size").textContent = bare ? n(size(out)) + " characters" : n(size(out)) + " characters (" + n(size(noNotes(out))) + " without comments)";
+  }
+
+  function setAll(on) {
+    PARTS.forEach(function (p) { $("app-" + p.id).checked = on; });
+    needs();
+    build();
+  }
+
+  function copy() {
+    var ta = $("skin");
+    ta.select();
+    var done = function () { $("copied").textContent = "Copied!"; setTimeout(function () { $("copied").textContent = ""; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(done, function () { document.execCommand("copy"); done(); });
+    else { document.execCommand("copy"); done(); }
+  }
+
+  function save() {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([$("skin").value], { type: "text/css" }));
+    a.download = "megaskin.css";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  // tick what the ticked apps need, and lock it so it can't be unticked while they're on
+  function needs() {
+    PARTS.forEach(function (p) { var b = $("app-" + p.id); if (b) { b.disabled = false; b.parentNode.title = ""; } });
+    PARTS.forEach(function (p) {
+      var b = $("app-" + p.id);
+      if (!b || !b.checked || !p.needs) return;
+      var n = $("app-" + p.needs.id);
+      n.checked = true;
+      n.disabled = true;
+      n.parentNode.title = p.label + " needs this one, so it stays in.";
+    });
+  }
+
+  $("all").onclick = function () { setAll(true); };
+  $("none").onclick = function () { setAll(false); };
+  $("copy").onclick = copy;
+  $("save").onclick = save;
+  $("bare").addEventListener("change", build);
+  $("examples").addEventListener("change", build);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (r) { r.addEventListener("change", build); });
+  $("profiles").addEventListener("input", function () { WHOLE = ""; build(); });
+  $("open-css").addEventListener("change", function () {
+    var f = this.files[0], input = this;
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var box = $("profiles");
+      box.value = (box.value.trim() + "\n\n" + r.result.trim()).trim();
+      input.value = "";
+      build();
+    };
+    r.readAsText(f);
+  });
+
+  // the apps are read from the skin's own start lines, so new ones show up here by themselves
+  // the example profiles are in their own file, for the tick that adds them
+  var exCSS = fetch("css/example-profiles.css", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }, function () { return ""; });
+  fetch("megaskin.css", { cache: "no-cache" }).then(function (r) { return r.text(); }).then(function (t) { return exCSS.then(function (ex) { return [t, ex]; }); }).then(function (tt) {
+    var t = tt[0];
+    SK = MS.read(t, tt[1]);
+    PARTS = SK.parts;
+    $("apps").innerHTML = PARTS.map(function (p) {
+      return '<label><input type="checkbox" id="app-' + p.id + '" checked> ' + p.label.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</label>";
+    }).join("");
+    PARTS.forEach(function (p) { $("app-" + p.id).addEventListener("change", function () { needs(); build(); }); });
+    needs();
+    build();
+  }, function () {
+    $("apps").innerHTML = '<p class="warn">The skin didn\'t load. Try the page again in a minute.</p>';
+  });
+})();
+</script>
+</body>
+</html>

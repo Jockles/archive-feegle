@@ -1,0 +1,197 @@
+/* >>>>>>>>>> MODULE: Grindr (start) >>>>>>>>>> */
+
+/* ---------- MODULE: GRINDR   (classes: gr, gr-profile, gr-grid) ---------- */
+
+/* Grindr's phone app. It's always dark, like the app. It works with just the core.
+   A chat: <div class="mob gr"> with a mob-header, the mob-body (the messages) and a footer.
+   A profile: <div class="mob gr gr-profile">. The grid of people nearby: <div class="mob gr gr-grid">. */
+
+/* ---------- Grindr: The box ---------- */
+#workskin .mob.gr { position: relative; border: 1px solid #303030; background: #000000; color: #ffffff; font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+#workskin .gr .mob-header > br,
+#workskin .gr .footer > br,
+#workskin .gr .gr-filters > br,
+#workskin .gr .gr-tiles > br,
+#workskin .gr .gr-foryou > br,
+#workskin .gr .gr-tile > br,
+#workskin .gr .gr-pills > br,
+#workskin .gr .nav > br { display: none; }
+/* the picture in the top bar: initials by default, or a picture inside it. It has round corners, not a circle */
+#workskin .gr .avatar { display: flex; flex: none; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 6px; overflow: hidden; background-color: #555555; color: #ffffff; font-size: 0.8em; font-weight: bold; }
+#workskin .gr .avatar > img { display: block; width: 100%; height: 100%; }
+#workskin .gr .avatar .pfp { border-radius: inherit; }
+
+/* ---------- Grindr: The chat ---------- */
+/* the top bar: back, the picture, the name (add online for the green dot) and how far away they are under it, then the buttons.
+   <p class="mob-header"> with a back span, an avatar span, <span class="chat-name online">Dave</span>, a plain span for "282 feet away" and a btns span */
+#workskin .gr .mob-header { position: relative; display: flex; align-items: center; flex-wrap: wrap; min-height: 34px; padding: 0.6em 0.9em; border-bottom: 1px solid #303030; text-align: left; font-weight: normal; line-height: 1.25; }
+#workskin .gr .mob-header > .btns { display: flex; align-items: center; margin-left: auto; }
+/* in a chat the name and the distance sit on two lines, with back and the picture on their left and the buttons on the right */
+#workskin .gr .mob-header:has(> .chat-name) { display: block; padding-left: 5.9em; padding-right: 7em; }
+#workskin .gr .mob-header:has(> .chat-name) > .back { position: absolute; top: 50%; left: 0.9em; margin-top: -0.68em; line-height: 0; }
+#workskin .gr .mob-header:has(> .chat-name) > .avatar { position: absolute; top: 50%; left: 2.9em; width: 2.3em; height: 2.3em; margin-top: -1.15em; }
+#workskin .gr .mob-header:has(> .chat-name) > .btns { position: absolute; top: 50%; right: 0.9em; margin-top: -0.68em; }
+#workskin .gr .mob-header > .chat-name { display: block; font-weight: bold; }
+#workskin .gr .mob-header > .chat-name ~ span:not(.btns):not(.hide) { display: block; color: #a0a0aa; font-size: 0.85em; }
+#workskin .gr .mob-header .ic { width: 1.35em; height: 1.35em; }
+#workskin .gr .mob-header .btns .ic { margin-left: 1em; }
+/* the green dot for someone online: add online to the name */
+#workskin .gr .online::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.3em; border-radius: 50%; background: #00dd6a; }
+/* the messages */
+#workskin .gr .mob-body { background: #000000; padding: 0.4em 0.9em 0.6em 0.9em; }
+#workskin .gr .mob-sys { margin: 0.8em 0; color: #a0a0aa; font-weight: bold; opacity: 1; }
+/* each message is a box: <div class="msg out"> (the POV character's, yellow) or <div class="msg in"> (the other person's, blue), with the words in a p.
+   Add tail to the last message in a row for the little point at its bottom corner. */
+#workskin .gr .msg { position: relative; display: table; max-width: 78%; margin: 0.45em 0; padding: 0.45em 0.75em; border-radius: 2px; color: #000000; line-height: 1.35; }
+#workskin .gr .msg.out { margin-left: auto; background: #ffcc00; }
+#workskin .gr .msg.in { margin-right: auto; background: #64cffc; }
+#workskin .gr .msg.out.tail::after,
+#workskin .gr .msg.in.tail::after { content: ""; position: absolute; bottom: 0; width: 0; height: 0; border-bottom: 8px solid #ffcc00; }
+#workskin .gr .msg.out.tail::after { right: -8px; border-right: 8px solid transparent; }
+#workskin .gr .msg.in.tail::after { left: -8px; border-bottom-color: #64cffc; border-left: 8px solid transparent; }
+#workskin .gr .msg.out.tail { border-bottom-right-radius: 0; }
+#workskin .gr .msg.in.tail { border-bottom-left-radius: 0; }
+#workskin .gr .msg p { margin: 0; }
+/* a reply to an earlier message, at the top of the box: <p class="quote"><b>Reply to "Rafael"</b><br>Hey? like what</p> */
+#workskin .gr .msg .quote { display: block; margin: 0 0 0.4em 0; padding: 0.3em 0.55em; border-left: 3px solid rgba(0, 0, 0, 0.55); background: rgba(255, 255, 255, 0.55); font-size: 0.8em; }
+/* the time under a row of messages, on its own line after them: <p class="time out">11:22AM</p>, or for their messages
+   <p class="time in">11:22AM <span class="gr-like">Double tap to like</span></p> */
+#workskin .gr .mob-body > .time { display: block; margin: 0.15em 0 0.7em 0; color: #a0a0aa; font-size: 0.72em; }
+#workskin .gr .mob-body > .time.out { text-align: right; }
+#workskin .gr .time .gr-like { margin-left: 0.6em; color: #ffffff; }
+/* a photo or video: <div class="msg out gallery"> with the photos inside. "View Once" under it if you want:
+   <p class="gr-once"><span class="ic ic-gr-once">&#9201;</span> View Once</p> */
+#workskin .gr .msg.gallery { display: block; width: 46%; padding: 0; background: none; }
+#workskin .gr .msg.gallery.tail::after { display: none; }
+#workskin .gr .msg .photos { display: block; margin: 0; overflow: hidden; border-radius: 12px; line-height: 0; }
+#workskin .gr .msg .photos .photo { display: block; width: 100%; height: auto; margin: 0; padding: 0; float: none; }
+#workskin .gr .msg .photos .photo img { position: static; display: block; width: 100%; height: auto; max-width: none; margin: 0; }
+#workskin .gr .msg .photos .img-desc { display: block; padding: 3em 1em; background: #303030; color: #c8c8cc; font-size: 0.85em; line-height: 1.3; text-align: center; }
+#workskin .gr .msg .photos iframe,
+#workskin .gr .msg .photos video { display: block; width: 100%; height: auto; margin: 0; border: 0; background: #000000; aspect-ratio: 4 / 5; }
+#workskin .gr .gr-once { margin: 0.3em 0 0 0; color: #ffffff; font-size: 0.8em; text-align: right; }
+#workskin .gr .msg.in .gr-once { text-align: left; }
+#workskin .gr .gr-once .ic { width: 1.15em; height: 1.15em; margin-right: 0.15em; vertical-align: -0.25em; }
+/* a shared location: add gr-map to a gallery message, with a picture of the map (or words in its place, and a yellow pin shows over them) */
+#workskin .gr .msg.gr-map { width: 60%; }
+#workskin .gr .msg.gr-map .img-desc { padding-top: 0.8em; background: #34485f; color: #ffffff; }
+#workskin .gr .msg.gr-map .img-desc::before { content: ""; display: block; width: 2.6em; height: 2.6em; margin: 0 auto 0.5em auto; background-image: url(https://images.squidge.org/images/2026/12/04/gr-pin-yellow.png); background-repeat: no-repeat; background-position: center; background-size: contain; }
+/* "Dave tapped you": <p class="mob-sys gr-tap"><span class="ic ic-gr-flame">&#128293;</span> Dave tapped you</p> */
+#workskin .gr .gr-tap { color: #ffcc00; }
+#workskin .gr .gr-tap .ic { width: 1.2em; height: 1.2em; vertical-align: -0.25em; }
+/* the bottom bar: "Say something..." and a row of buttons under it.
+   <p class="footer"><span class="msgbar">Say something...</span><span class="btns"> the icons </span></p> */
+#workskin .gr .footer { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0.5em 0.9em 0.6em 0.9em; background: #000000; }
+#workskin .gr .footer .msgbar { flex: 1 1 60%; padding: 0.65em 1em; border-radius: 2em; background: #1b1b1b; color: #8d8d8d; }
+#workskin .gr .footer .btns { display: flex; flex: 1 1 100%; justify-content: space-around; margin-top: 0.6em; }
+#workskin .gr .footer .ic { width: 1.3em; height: 1.3em; }
+/* a yellow Send at the end of the bar, once there are words in it: <span class="send">Send</span> after the msgbar */
+#workskin .gr .footer .send { margin-left: 0.8em; color: #ffcc00; font-weight: bold; }
+#workskin .gr .footer .msgbar.typed { color: #ffffff; }
+
+/* ---------- Grindr: A profile ---------- */
+/* <div class="mob gr gr-profile">: the top bar sits over the photo (X, then any buttons, or a yellow For You tag), then the gr-photo,
+   the gr-info lines, and the footer.
+   <div class="gr-photo"> holds the photos (add portrait for a tall photo) and, if you want them, the gr-pills over its bottom:
+   <p class="gr-pills"><span class="gr-pill"><span class="ic ic-gr-flame">&#128293;</span> Tapped you 1min ago</span></p> */
+#workskin .gr-profile .mob-header { position: absolute; top: 0; left: 0; right: 0; z-index: 2; border: 0; background: none; }
+#workskin .gr .gr-tag { padding: 0.25em 0.6em; border-radius: 4px; background: #ffcc00; color: #000000; font-size: 0.75em; font-weight: bold; }
+#workskin .gr .gr-photo { position: relative; }
+#workskin .gr .gr-photo .photos { display: block; margin: 0; line-height: 0; }
+#workskin .gr .gr-photo .photo { display: block; position: relative; overflow: hidden; background: #303030; }
+#workskin .gr .gr-photo .photo img { display: block; width: 100%; height: auto; }
+#workskin .gr .gr-photo .portrait .photo { height: 0; padding: 125% 0 0 0; }
+#workskin .gr .gr-photo .portrait .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; margin: auto 0; }
+#workskin .gr .gr-photo .img-desc { display: block; padding: 6em 1.5em; color: #c8c8cc; line-height: 1.3; text-align: center; }
+#workskin .gr .gr-photo .portrait .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding-top: 40%; }
+#workskin .gr .gr-pills { position: absolute; left: 0.9em; bottom: 0.8em; z-index: 1; margin: 0; }
+#workskin .gr .gr-pill { display: table; margin: 0.35em 0 0 0; padding: 0.3em 0.7em; border-radius: 2em; background: rgba(0, 0, 0, 0.7); font-size: 0.75em; font-weight: bold; }
+#workskin .gr .gr-pill .ic { width: 1.1em; height: 1.1em; margin-right: 0.2em; vertical-align: -0.2em; }
+/* name and age, online and how far, then the details: <div class="gr-info"> with a p for each line */
+#workskin .gr .gr-info { padding: 0.8em 0.9em 0.2em 0.9em; }
+#workskin .gr .gr-info p { margin: 0 0 0.35em 0; font-size: 0.85em; }
+#workskin .gr .gr-info .chat-name { font-size: 1.5em; font-weight: bold; }
+#workskin .gr .gr-info .chat-name .gr-age { font-weight: normal; }
+#workskin .gr .gr-info .online { color: #00dd6a; margin-right: 0.8em; }
+#workskin .gr .gr-info .ic { width: 1em; height: 1em; margin-right: 0.2em; vertical-align: -0.12em; }
+/* the profile's bottom bar: a round minus, "Say something...", and the tap and chat buttons if you want them */
+#workskin .gr-profile .footer { flex-wrap: nowrap; }
+#workskin .gr .gr-minus { display: flex; flex: none; align-items: center; justify-content: center; width: 2.6em; height: 2.6em; margin-right: 0.6em; border-radius: 50%; background: #1b1b1b; }
+#workskin .gr-profile .footer .msgbar { color: #ffcc00; }
+#workskin .gr-profile .footer .msgbar.typed { color: #ffffff; }
+#workskin .gr-profile .footer .msgbar ~ .ic { margin-left: 0.9em; }
+
+/* ---------- Grindr: People nearby ---------- */
+/* <div class="mob gr gr-grid">: the mob-header (the POV character's picture, the Explore bar and how many viewed them), the gr-filters,
+   then the mob-body with the gr-tiles, the yellow gr-boost button, and the nav */
+#workskin .gr-grid .mob-header { flex-wrap: nowrap; border: 0; }
+#workskin .gr-grid .mob-header .avatar { width: 34px; height: 34px; border-radius: 50%; }
+#workskin .gr-grid .mob-header .msgbar { flex: 1; margin: 0 0.6em; padding: 0.45em 0.9em; border-radius: 2em; background: #1b1b1b; color: #ffffff; }
+#workskin .gr-grid .mob-header .msgbar .ic { margin-right: 0.4em; vertical-align: -0.3em; }
+#workskin .gr .gr-views { padding: 0.45em 0.8em; border-radius: 2em; background: #1b1b1b; white-space: nowrap; }
+#workskin .gr .gr-views .ic { margin: 0 0.3em 0 0; vertical-align: -0.3em; }
+/* the filter buttons: <p class="gr-filters"><span class="ic ic-gr-filter">&#9776;</span><span>Online</span><span>Fresh</span>...</p> */
+#workskin .gr .gr-filters { display: flex; align-items: center; margin: 0; padding: 0 0.9em 0.6em 0.9em; overflow: hidden; white-space: nowrap; }
+#workskin .gr .gr-filters > span { flex: none; margin-right: 0.45em; padding: 0.35em 0.9em; border-radius: 2em; background-color: #1b1b1b; font-size: 0.85em; }
+#workskin .gr .gr-filters > .ic { width: 1.1em; height: 1.1em; padding: 0.4em; border-radius: 50%; }
+#workskin .gr .gr-filters > .on { background-color: #ffffff; color: #000000; }
+#workskin .gr-grid .mob-body { padding: 0; }
+/* three squares across: <div class="gr-tiles"> with <p class="gr-tile"><span class="photo"><img src="..." alt="..."></span><span class="gr-name">Marco</span></p> for each person.
+   Add online for the green dot, fav for a yellow star, or new for a yellow frame. A number in the corner: <span class="gr-count">3</span> */
+#workskin .gr .gr-tiles { display: block; margin: 0; }
+#workskin .gr .gr-tiles::after { content: ""; display: block; clear: both; }
+#workskin .gr .gr-tile { position: relative; float: left; width: 33.1%; height: 0; margin: 0 0.35% 0.35% 0; padding: 33.1% 0 0 0; overflow: hidden; background: #303030; }
+#workskin .gr .gr-tiles .gr-tile:nth-of-type(3n) { margin-right: 0; }
+#workskin .gr .gr-tile .photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; line-height: 0; }
+#workskin .gr .gr-tile .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; margin: auto 0; }
+#workskin .gr .gr-tile .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
+#workskin .gr .gr-tile .img-desc { display: block; box-sizing: border-box; height: 100%; padding: 1em 0.4em; color: #c8c8cc; font-size: 0.75em; line-height: 1.25; text-align: center; }
+#workskin .gr .gr-tile .gr-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.4em 0.5em 0.35em 0.5em; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.65)); font-size: 0.75em; line-height: 1.2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#workskin .gr .gr-tile.online .gr-name::before { content: ""; display: inline-block; width: 0.65em; height: 0.65em; margin-right: 0.3em; border-radius: 50%; background: #00dd6a; }
+#workskin .gr .gr-tile.fav .gr-name::after { content: "\2605"; margin-left: 0.25em; color: #ffcc00; }
+#workskin .gr .gr-tile.new { box-shadow: inset 0 0 0 2px #ffcc00; }
+#workskin .gr .gr-tile.new .photo { top: 2px; left: 2px; width: auto; height: auto; right: 2px; bottom: 2px; }
+#workskin .gr .gr-count { position: absolute; top: 4px; right: 4px; width: 1.5em; height: 1.5em; border-radius: 50%; background: #ffcc00; color: #000000; font-size: 0.7em; font-weight: bold; line-height: 1.5em; text-align: center; }
+/* a "For You" row above the grid, if you want one: <p class="gr-row-title">For You <span>Refreshes in 23:59</span></p>
+   then <div class="gr-foryou"> with gr-tiles in it, which readers can swipe */
+#workskin .gr .gr-row-title { display: flex; align-items: baseline; margin: 0.8em 0.9em 0.5em 0.9em; font-weight: bold; }
+#workskin .gr .gr-row-title span { margin-left: auto; color: #a0a0aa; font-size: 0.75em; font-weight: normal; }
+#workskin .gr .gr-foryou { display: flex; margin: 0 0 1em 0; padding: 0 0.9em; overflow-x: auto; overflow-y: hidden; }
+#workskin .gr .gr-foryou .gr-tile { float: none; flex: 0 0 36%; margin: 0 0.5em 0 0; padding-top: 50%; border-radius: 10px; }
+/* the round yellow Boost button, over the bottom right of the grid: <p class="gr-boost"><span class="ic ic-gr-boost">&#9889;</span></p> after the mob-body */
+#workskin .gr .gr-boost { position: relative; z-index: 2; float: right; width: 3em; height: 3em; margin: -3.6em 0.8em 0 0; border-radius: 50%; background: #ffcc00; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); text-align: center; }
+#workskin .gr .gr-boost .ic { width: 1.4em; height: 100%; }
+/* the buttons along the bottom: <p class="nav"> with an ic span for each, and on for the one you're on */
+#workskin .gr .nav { display: flex; clear: both; justify-content: space-around; margin: 0; padding: 0.7em 0 0.8em 0; border-top: 1px solid #1b1b1b; background: #000000; }
+#workskin .gr .nav .ic { width: 1.5em; height: 1.5em; }
+#workskin .gr .nav .ic.ic-gr-xtra { width: 2.2em; }
+
+/* ---------- Grindr: Icons ---------- */
+/* the icons are pictures, with a symbol behind them for readers with the workskin off: <span class="ic ic-gr-flame">&#128293;</span> */
+#workskin .gr .ic { display: inline-block; overflow: hidden; text-indent: -100em; white-space: nowrap; vertical-align: middle; background-repeat: no-repeat; background-position: center; background-size: contain; }
+#workskin .gr .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }
+#workskin .gr .ic.ic-gr-badge { background-image: url(https://images.squidge.org/images/2026/12/04/gr-badge-white.png); }
+#workskin .gr .ic.ic-gr-album { background-image: url(https://images.squidge.org/images/2026/12/04/gr-album-white.png); }
+#workskin .gr .ic.ic-gr-once { background-image: url(https://images.squidge.org/images/2026/12/04/gr-once-white.png); }
+#workskin .gr .ic.ic-gr-flame { background-image: url(https://images.squidge.org/images/2026/12/04/gr-flame-yellow.png); }
+#workskin .gr .ic.ic-gr-pin { background-image: url(https://images.squidge.org/images/2026/12/04/gr-pin-yellow.png); }
+#workskin .gr .ic.ic-gr-arrow { background-image: url(https://images.squidge.org/images/2026/12/04/gr-arrow-white.png); }
+#workskin .gr .ic.ic-gr-minus { background-image: url(https://images.squidge.org/images/2026/12/04/gr-minus-yellow.png); }
+#workskin .gr .ic.ic-gr-eye { background-image: url(https://images.squidge.org/images/2026/12/04/gr-eye-white.png); }
+#workskin .gr .ic.ic-gr-explore { background-image: url(https://images.squidge.org/images/2026/12/04/gr-explore-grey.png); }
+#workskin .gr .ic.ic-gr-filter { background-image: url(https://images.squidge.org/images/2026/12/04/gr-filter-white.png); }
+#workskin .gr .ic.ic-gr-boost { background-image: url(https://images.squidge.org/images/2026/12/04/gr-boost-black.png); }
+#workskin .gr .ic.ic-gr-star { background-image: url(https://images.squidge.org/images/2026/12/04/gr-star-white.png); }
+#workskin .gr .ic.ic-gr-chat { background-image: url(https://images.squidge.org/images/2026/12/04/gr-chat-yellow.png); }
+#workskin .gr .gr-pill .ic.ic-gr-boost { background-image: url(https://images.squidge.org/images/2026/12/04/gr-boost-green.png); }
+#workskin .gr .gr-filters .ic.ic-gr-star { background-image: url(https://images.squidge.org/images/2026/12/04/gr-star-filled-white.png); }
+/* the nav: grey, and yellow for the one you're on */
+#workskin .gr .nav .ic.ic-gr-star { background-image: url(https://images.squidge.org/images/2026/12/04/gr-star-grey.png); }
+#workskin .gr .nav .ic.ic-gr-mask { background-image: url(https://images.squidge.org/images/2026/12/04/gr-mask-grey.png); }
+#workskin .gr .nav .ic.ic-gr-chat { background-image: url(https://images.squidge.org/images/2026/12/04/gr-chat-grey.png); }
+#workskin .gr .nav .ic.ic-gr-xtra { background-image: url(https://images.squidge.org/images/2026/12/04/gr-xtra-grey.png); }
+#workskin .gr .nav .on.ic-gr-star { background-image: url(https://images.squidge.org/images/2026/12/04/gr-star-filled-yellow.png); }
+#workskin .gr .nav .on.ic-gr-mask { background-image: url(https://images.squidge.org/images/2026/12/04/gr-mask-yellow.png); }
+#workskin .gr .nav .on.ic-gr-chat { background-image: url(https://images.squidge.org/images/2026/12/04/gr-chat-yellow.png); }
+
+/* <<<<<<<<<< MODULE: Grindr (end) <<<<<<<<<< */
