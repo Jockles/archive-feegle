@@ -8682,6 +8682,17 @@
 #workskin .gm .gm-msg > details.gm-open > summary { display: block; height: 100%; margin: 0; padding: 0; list-style: none; cursor: pointer; }
 #workskin .gm .gm-msg > details.gm-open > summary::-webkit-details-marker { display: none; }
 #workskin .gm .gm-msg > details.gm-open[open] { bottom: auto; height: 3.4em; }
+/* gm-more (optional): in a long thread, the middle emails hide behind a grey line with a count. Tap the count to show them.
+   <details class="gm-more"><summary><span class="gm-count">3</span><span class="hide"> more emails</span></summary> ...the hidden emails... </details> */
+#workskin .gm details.gm-more { margin: 0; padding: 0; border: 0; }
+#workskin .gm details.gm-more > summary { display: block; position: relative; height: 2.8em; margin: 0 0.4em 3px 0.4em; padding: 0; border-radius: 4px; background-color: #fdf7ff; background-image: linear-gradient(#c4c7c5, #c4c7c5); background-position: 0 50%; background-size: 100% 1px; background-repeat: no-repeat; list-style: none; cursor: pointer; }
+#workskin .gm details.gm-more > summary::-webkit-details-marker { display: none; }
+#workskin .gm details.gm-more[open] > summary { display: none; }
+#workskin .gm .gm-count { position: absolute; top: 50%; left: 18px; width: 36px; height: 36px; margin-top: -18px; border: 1px solid #c4c7c5; border-radius: 50%; box-sizing: border-box; background: #ffffff; color: #444746; font-size: 0.9em; line-height: 34px; text-align: center; }
+#workskin .gm .gm-more .gm-msg:first-of-type { border-top-left-radius: 4px; border-top-right-radius: 4px; }
+#workskin .gm .gm-more .gm-msg:last-child { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; }
+#workskin .gm.theme-dark details.gm-more > summary { background-color: #151419; background-image: linear-gradient(#49454f, #49454f); }
+#workskin .gm.theme-dark .gm-count { border-color: #49454f; background: #151419; color: #cac4d0; }
 
 /* icons on the filled Reply / Forward pills: white in light mode, black in dark mode */
 #workskin .gm table.gm-actions .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-white.png); }
