@@ -411,6 +411,7 @@ window.FB_EXAMPLES = [
       ["Shane", "7. don't be late", { reply: 7 }],
       ["Ilya", "I am never late", { reply: 8 }],
       ["Shane", "", { photos: [{ url: "https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg", alt: "A toasted sandwich and red cabbage on a plate" }] }],
+      ["Shane", "", { call: "voice", missed: true, callLen: "17:16", callBack: true }],
       ["Shane", "", { voice: "0:09" }],
       ["Ilya", "are you coming or not", { status: "Seen" }],
       ["typing", "", { by: "Shane" }]
@@ -740,7 +741,7 @@ window.FB_EXAMPLES = [
     chat: { type: "fbm", pov: "Ilya", title: "Rose Landry", sub: "Active now", online: true, bar: "typed", barText: "fine. churros", cursor: true },
     msgs: [["sys", "Today 09:41"], ["Rose", "are you coming to set tonight"], ["Rose", "bring snacks. real ones"],
       ["Ilya", "I bring chips", { waReacts: "\ud83d\ude06" }], ["Ilya", "and Shane, who is also a snack", { seenBy: "Rose" }],
-      ["Rose", "absolutely not", { waReacts: "\u2764\ufe0f" }]]
+      ["Rose", "absolutely not", { waReacts: "\u2764\ufe0f" }], ["Rose", "", { call: "video", missed: true, callLen: "09:52", callBack: true }]]
   },
   {
     label: "Classic Facebook: a feed",
