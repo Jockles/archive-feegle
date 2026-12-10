@@ -7,7 +7,8 @@
   <title>Megaskin, Chapter 4: iMessage | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=0997bda4" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=cbc89121" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=8646ef3b" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -1082,9 +1083,11 @@
   // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
   (function () {
     var skin = document.getElementById("creator-style");
+    var profiles = document.getElementById("creator-style-profiles");
     var button = document.getElementById("style-toggle");
     function show(off) {
       skin.disabled = off;
+      profiles.disabled = off;
       button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
     }
     try { show(localStorage.getItem("hide-creator-style") === "yes"); } catch (e) { show(false); }

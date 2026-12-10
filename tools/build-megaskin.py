@@ -9,10 +9,8 @@ What it does:
 - Splits fic/megaskin/megaskin.css into one file per module in
   fic/megaskin/css/, using the ">>>>>>>>>> ... (start)" and
   "<<<<<<<<<< ... (end)" lines in the skin.
-- Makes copies of the full skin and the core with the example profiles
-  taken out (megaskin-no-profiles.css and css/core-no-profiles.css), and the
-  example profiles on their own (css/example-profiles.css), using
-  the two EXAMPLE PROFILES lines in the skin.
+- The example profiles live on their own in css/example-profiles.css, not in
+  the skin. The pages load it after megaskin.css so the examples show them.
 - Rewrites the chapter list on fic/megaskin/index.html, and the word and
   chapter counts there and on fic/index.html.
 
@@ -120,6 +118,7 @@ PAGE = """<!DOCTYPE html>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="megaskin.css?v={skinver}" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v={profver}" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -149,9 +148,11 @@ PAGE = """<!DOCTYPE html>
   // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
   (function () {{
     var skin = document.getElementById("creator-style");
+    var profiles = document.getElementById("creator-style-profiles");
     var button = document.getElementById("style-toggle");
     function show(off) {{
       skin.disabled = off;
+      profiles.disabled = off;
       button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
     }}
     try {{ show(localStorage.getItem("hide-creator-style") === "yes"); }} catch (e) {{ show(false); }}
@@ -325,6 +326,8 @@ def build_chapters():
     # the ?v= changes whenever the skin does, so browsers fetch the new one straight away
     skin = open(os.path.join(ROOT, "megaskin.css"), "rb").read()
     skinver = hashlib.sha1(skin).hexdigest()[:8]
+    prof = open(os.path.join(ROOT, "css", "example-profiles.css"), "rb").read()
+    profver = hashlib.sha1(prof).hexdigest()[:8]
     texts = {}
     for i, (slug, ctitle) in enumerate(CHAPTERS):
         text = open(os.path.join(ROOT, "text", slug + ".html"), encoding="utf-8").read().strip()
@@ -333,7 +336,7 @@ def build_chapters():
     for i, (slug, ctitle) in enumerate(CHAPTERS):
         page = PAGE.format(title="Megaskin, Chapter %d: %s" % (i + 1, html.escape(ctitle, quote=False)),
                            nav=NAV, slug=slug, chapnav=chapnav(i), n=i + 1,
-                           ctitle=html.escape(ctitle, quote=False), text=texts[slug], skinver=skinver)
+                           ctitle=html.escape(ctitle, quote=False), text=texts[slug], skinver=skinver, profver=profver)
         open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8").write(page)
 
 
@@ -345,30 +348,6 @@ def build_css():
         end = "/* <<<<<<<<<< %s (end) <<<<<<<<<< */" % name
         a, b = skin.index(start), skin.index(end) + len(end)
         open(os.path.join(ROOT, "css", fname), "w", encoding="utf-8").write(skin[a:b] + "\n")
-
-
-# what goes where the example profiles were. The Skin Builder uses the same words.
-NO_PROFILES = ("/* ---------- YOUR PROFILES ---------- */\n"
-               "/* Paste your own profiles here, from the Profile Builder or the Fic Builder. */\n")
-
-
-def no_profiles(css):
-    start = "/* ---------- EXAMPLE PROFILES (start) ---------- */"
-    end = "/* ---------- EXAMPLE PROFILES (end) ---------- */"
-    a, b = css.index(start), css.index(end) + len(end)
-    return css[:a] + NO_PROFILES + "\n" + css[b:].lstrip("\n")
-
-
-def build_no_profiles():
-    skin = open(os.path.join(ROOT, "megaskin.css"), encoding="utf-8").read()
-    open(os.path.join(ROOT, "megaskin-no-profiles.css"), "w", encoding="utf-8").write(no_profiles(skin))
-    core = open(os.path.join(ROOT, "css", "core.css"), encoding="utf-8").read()
-    open(os.path.join(ROOT, "css", "core-no-profiles.css"), "w", encoding="utf-8").write(no_profiles(core))
-    # and the example profiles on their own, for testing or to work from
-    a = skin.index("/* ---------- EXAMPLE PROFILES (start) ---------- */")
-    end = "/* ---------- EXAMPLE PROFILES (end) ---------- */"
-    b = skin.index(end) + len(end)
-    open(os.path.join(ROOT, "css", "example-profiles.css"), "w", encoding="utf-8").write(skin[a:b] + "\n")
 
 
 def build_index():
@@ -405,7 +384,6 @@ def update_stats():
 
 build_chapters()
 build_css()
-build_no_profiles()
 build_index()
 update_stats()
 print("Built %d chapters." % len(CHAPTERS))
