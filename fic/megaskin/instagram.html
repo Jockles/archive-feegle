@@ -105,12 +105,13 @@
       <li><a href="#s14-6-8">14.6.8 Links</a></li>
       <li><a href="#s14-6-9">14.6.9 Photos</a></li>
       <li><a href="#s14-6-10">14.6.10 Voice Messages</a></li>
-      <li><a href="#s14-6-11">14.6.11 Replies</a></li>
-      <li><a href="#s14-6-12">14.6.12 Edited Messages</a></li>
-      <li><a href="#s14-6-13">14.6.13 Seen Status</a></li>
-      <li><a href="#s14-6-14">14.6.14 Group Chats</a></li>
-      <li><a href="#s14-6-15">14.6.15 Reactions</a></li>
-      <li><a href="#s14-6-16">14.6.16 Typing</a></li>
+      <li><a href="#s14-6-11">14.6.11 Calls</a></li>
+      <li><a href="#s14-6-12">14.6.12 Replies</a></li>
+      <li><a href="#s14-6-13">14.6.13 Edited Messages</a></li>
+      <li><a href="#s14-6-14">14.6.14 Seen Status</a></li>
+      <li><a href="#s14-6-15">14.6.15 Group Chats</a></li>
+      <li><a href="#s14-6-16">14.6.16 Reactions</a></li>
+      <li><a href="#s14-6-17">14.6.17 Typing</a></li>
     </ul>
   </li>
   <li><a href="#s14-7">14.7 A Part on Its Own</a></li>
@@ -1998,6 +1999,14 @@
         <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg" alt="A toasted sandwich and red cabbage on a plate"></span>
       </p>
     </div>
+    <div class="msg in">
+      <div class="call missed">
+        <p class="ic ic-phone">&#128222;</p>
+        <p><b>Missed audio call</b></p>
+        <p class="length">17:16</p>
+        <p class="call-back">Call back</p>
+      </div>
+    </div>
     <p class="msg in voice">
       <span class="hide"><em>Shane:</em> [Voice message] </span>
       <span class="play ic ic-play">&#9654;</span>
@@ -2067,6 +2076,14 @@
       &lt;p class="photos one"&gt;
         &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg" alt="A toasted sandwich and red cabbage on a plate"&gt;&lt;/span&gt;
       &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg in"&gt;
+      &lt;div class="call missed"&gt;
+        &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+        &lt;p&gt;&lt;b&gt;Missed audio call&lt;/b&gt;&lt;/p&gt;
+        &lt;p class="length"&gt;17:16&lt;/p&gt;
+        &lt;p class="call-back"&gt;Call back&lt;/p&gt;
+      &lt;/div&gt;
     &lt;/div&gt;
     &lt;p class="msg in voice"&gt;
       &lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; [Voice message] &lt;/span&gt;
@@ -3102,7 +3119,81 @@
 
 <p>Voice notes are built the same way in every chat app (see <a href="core-css.html#s3-13">Voice Notes</a> in the core CSS). Use <code>out</code> for one your pov character sent, and the play button turns white in the purple bubble.</p>
 
-<h4 id="s14-6-11">14.6.11 Replies</h4>
+<h4 id="s14-6-11">14.6.11 Calls</h4>
+
+<p>A call shows up in the chat as a grey card, with a round icon, what happened, and a time line under it. Put a <code>call</code> box inside the message, with one line for each part:</p>
+
+<div class="mob igdm">
+  <div class="mob-body">
+    <div class="msg out">
+      <div class="call">
+        <p class="ic ic-video">&#127909;</p>
+        <p><b>Video call ended</b></p>
+        <p class="length">17:40</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out"&gt;
+  &lt;div class="call"&gt;
+    &lt;p class="ic ic-video"&gt;&amp;#127909;&lt;/p&gt;
+    &lt;p&gt;&lt;b&gt;Video call ended&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="length"&gt;17:40&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The icon goes first, then what happened in <code>&lt;b&gt;</code>, then the grey <code>length</code> line, which can be the time or how long the call was. Use <code>ic-phone</code> and &#128222; for an audio call, and <code>ic-video</code> and &#127909; for a video call. The card is grey on both sides, so a call the POV character made (<code>out</code>) loses the purple and only moves to the right.</p>
+
+<p>The words are just text, so write whatever fits: "Audio call started", "Audio call ended", "Video call started", "Video call ended", "Missed audio call" or "Missed video call".</p>
+
+<details>
+<summary>Options: missed calls and the Call back button</summary>
+
+<p>For a missed call, add <code>missed</code> to the <code>call</code> box, which turns the circle red. The <code>call-back</code> line is optional, and goes last: it's a button across the bottom of the card, white in the light theme and black in the dark one. Here's the one from the DM at the top of this section:</p>
+
+<div class="mob igdm">
+  <div class="mob-body">
+    <div class="msg in">
+      <div class="call missed">
+        <p class="ic ic-phone">&#128222;</p>
+        <p><b>Missed audio call</b></p>
+        <p class="length">17:16</p>
+        <p class="call-back">Call back</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg in"&gt;
+  &lt;div class="call missed"&gt;
+    &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+    &lt;p&gt;&lt;b&gt;Missed audio call&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="length"&gt;17:16&lt;/p&gt;
+    &lt;p class="call-back"&gt;Call back&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: the older wording</summary>
+
+<p>Around 2019, Instagram called them video chats. For a call from then, just type the older words in: "Video Chat Started", or "Missed Video Chat" with "Tap to call back" as the <code>length</code> line and no <code>call-back</code> button.</p>
+
+</details>
+
+<details>
+<summary>How it works: the typed symbol and the lines</summary>
+
+<ul>
+  <li>The typed symbol inside the icon (&#128222; for an audio call, &#127909; for a video call) is what shows if you take the icons out of your skin.</li>
+  <li>Each part is on its own line, so readers with the workskin off see the call as short lines: "&#128222;", "Missed audio call", "17:16", "Call back". A call has no words from anyone, so it doesn't need a hidden name.</li>
+</ul>
+
+</details>
+
+<h4 id="s14-6-12">14.6.12 Replies</h4>
 
 <p>When someone replies to a message, Instagram shows a grey line saying who replied to who, then the message they're replying to, faded, with a bar beside it, then the reply:</p>
 
@@ -3193,7 +3284,7 @@
   &lt;p class="msg in"&gt;bring a tupperware&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<h4 id="s14-6-12">14.6.12 Edited Messages</h4>
+<h4 id="s14-6-13">14.6.13 Edited Messages</h4>
 
 <p>Instagram puts a small grey "Edited" above a message that's been changed. Add an <code>edited</code> line straight before the message, with <code>out</code> for the POV character's message or <code>in</code> for the other person's. Hover over or tap Ilya's message to see what it said before he changed it:</p>
 
@@ -3209,7 +3300,7 @@
 
 <p>The old wording is a hidden easter egg, an <code>egg</code> translation wrapped round the words in the message (see <a href="core.html#translations">Hidden Text and Easter Eggs</a>). Readers with the workskin off see the old message in brackets after the new one. It's optional, so leave the egg out for a plain edited message.</p>
 
-<h4 id="s14-6-13">14.6.13 Seen Status</h4>
+<h4 id="s14-6-14">14.6.14 Seen Status</h4>
 
 <p>The little "Seen" or "Sent" line under your last message is <code>status</code>, like the status line in iMessage:</p>
 
@@ -3223,7 +3314,7 @@
 <pre><code>&lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;are you coming or not&lt;/p&gt;
 &lt;p class="status"&gt;Seen&lt;/p&gt;</code></pre>
 
-<h4 id="s14-6-14">14.6.14 Group Chats</h4>
+<h4 id="s14-6-15">14.6.15 Group Chats</h4>
 
 <p>For a group, put the group's name in the header, with two pictures in an <code>avatars</code> span (see <a href="instagram.html#s14-6-4">Instagram DM Window</a>). In the chat, Instagram puts each person's name above their first message and their picture beside their last one. To do that, wrap each run of messages from one person in a <code>row</code>, holding:</p>
 
@@ -3284,7 +3375,7 @@
 
 <pre><code>&lt;span class="avatar colour7"&gt;KG&lt;/span&gt;</code></pre>
 
-<h4 id="s14-6-15">14.6.15 Reactions</h4>
+<h4 id="s14-6-16">14.6.16 Reactions</h4>
 
 <p>Reactions are the little pill hanging off the bottom of a bubble. While everyone has reacted with the same emoji, the pill shows the emoji and their faces. As soon as someone uses a different emoji, it switches to the emojis and a number instead:</p>
 
@@ -3326,7 +3417,7 @@
 
 <pre><code>&lt;p class="reacts out"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;💀❤️ 3&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;</code></pre>
 
-<h4 id="s14-6-16">14.6.16 Typing</h4>
+<h4 id="s14-6-17">14.6.17 Typing</h4>
 
 <p>The three dots that show someone is typing are a message with three empty spans in it, so they belong to whoever is typing. Add <code>typing-indicator</code> to a message with <code>in</code>, and put the hidden label first:</p>
 
