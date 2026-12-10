@@ -12,6 +12,8 @@
    Only using some apps? Keep CORE, plus each app's block from its
    ">>>>>>>>>> MODULE" line to its "<<<<<<<<<< MODULE" line. If an app
    says it needs a numbered core part (like Core 1.1), keep that too.
+
+   Profiles for your own characters go at the very end of the skin.
    ========================================================== */
 
 /* >>>>>>>>>> CORE (start) >>>>>>>>>> */
@@ -377,9 +379,6 @@
   background-position: right center;
   background-size: 1em 1em;
 }
-
-/* ---------- YOUR PROFILES ---------- */
-/* Paste your own profiles here, from the Profile Maker or the Fic Builder. */
 
 /* ---------- COLOURS: colour1 to colour10 ---------- */
 
