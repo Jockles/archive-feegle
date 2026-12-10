@@ -3398,6 +3398,7 @@
     "blocks.N.gmTop": "The bar at the very top, with the back arrow and the archive, delete, unread and menu buttons, like the Gmail app.",
     "blocks.N.gmReact": "A smiley face before the reply button on every email, for adding an emoji reaction, like the newer Gmail app.",
     "blocks.N.gmRound": "A round smiley button after Reply and Forward, like the newer Gmail app.",
+    "blocks.N.mails.N.gmOpen": "Readers can click the folded email to open it up and read the whole thing. Untick it to keep it folded.",
     "blocks.N.mails.N.folded": "With the Gmail theme, shows this email folded up, like an older email in a long thread: just who it's from, the date and the first two lines in grey. Everything you type is kept.",
     "blocks.N.noReplyAll": "The Reply all button in the middle. Untick it when the email only went to one person."
   };
@@ -7551,11 +7552,11 @@
   }
   function mailGm(b) { b.gmLabel = "Inbox"; b.noTitle = false; b.noFooter = false; b.noReplyAll = false; }
   // a Gmail email and an email in the list, one into the other
-  function gmToItem(e) { return Object.assign(newMailItem(), { from: e.from || "", fromAcc: e.acc || "", name: e.from ? e.name || "" : "", fromText: e.from ? "" : e.name || "", addr: e.addr || "", colour: e.colour || "", date: e.date || "", to: e.to || "", body: e.body || "", atts: e.atts || [], folded: !!e.folded }); }
+  function gmToItem(e) { return Object.assign(newMailItem(), { from: e.from || "", fromAcc: e.acc || "", name: e.from ? e.name || "" : "", fromText: e.from ? "" : e.name || "", addr: e.addr || "", colour: e.colour || "", date: e.date || "", to: e.to || "", body: e.body || "", atts: e.atts || [], folded: !!e.folded, gmOpen: e.gmOpen }); }
   function gmView(b) {
     return { theme: b.theme, width: b.width, scroll: b.scroll, noTitle: b.noTitle, subject: b.subject, gmLabel: b.gmLabel, noFooter: b.noFooter, noReplyAll: b.noReplyAll,
       gmTop: b.gmTop, gmReact: b.gmReact, gmRound: b.gmRound,
-      gms: b.mails.map(function (e) { var c = char(e.from); return { from: c ? e.from : "", acc: e.fromAcc, name: c ? e.name : t(e.fromText), colour: e.colour, addr: e.addr, date: e.date, to: e.to, body: e.body, atts: e.atts || [], folded: !!e.folded }; }) };
+      gms: b.mails.map(function (e) { var c = char(e.from); return { from: c ? e.from : "", acc: e.fromAcc, name: c ? e.name : t(e.fromText), colour: e.colour, addr: e.addr, date: e.date, to: e.to, body: e.body, atts: e.atts || [], folded: !!e.folded, gmOpen: e.gmOpen }; }) };
   }
   // boxes saved before there was one Email: Email with replies and Gmail thread become an Email with its list of emails
   function mailOld(b) {
@@ -7745,9 +7746,11 @@
         (isProfile(c) ? "" : "<div>" + field(E + ".fromText", k === last ? "Their email address" : "Their name", { ph: c ? nameOf(c) : k === last ? "yuna@example.com" : "Yuna Hollander" }) + "</div>") +
         (k < last ? "<div>" + field(E + ".date", "Date", { ph: "05-11, 09:14" }) + "</div>" : "") +
         (k === last ? "<div>" + field(E + ".to", "To", { ph: "shane@example.com" }) + "</div><div>" + field(E + ".cc", "Cc", { ph: "ilya@example.com" }) + "</div>" : "");
+      if (e.gmOpen === undefined) e.gmOpen = true; // a folded email opens with a click unless that's unticked
       h.push('<li class="fb-msg">' + (k === last && last > 0 && !gm ? '<p class="hint">The newest email. The ones above it are quoted in it.</p>' : "") +
         '<div class="fb-grid"><div>' + field(E + ".from", "From", { type: "select", re: true, options: [["", "Type it in"]].concat(castOptions()) }) + "</div>" + head + "</div>" +
-        (gm ? field(E + ".folded", "Folded (just a short grey preview)", { type: "check" }) : "") +
+        (gm ? '<div class="fb-grid"><div>' + field(E + ".folded", "Folded (just a short grey preview)", { type: "check", re: true }) + "</div>" +
+          (e.folded ? "<div>" + field(E + ".gmOpen", "Click to open", { type: "check" }) + "</div>" : "") + "</div>" : "") +
         field(E + ".body", "The email", { type: "area", rows: 4, ph: gm ? "Hi both,\n\nDinner is at 6 on Sunday." : "Hi Shane,\n\nPlease sign the forms before Friday." }) +
         '<p class="tut-lab"><b>Attachments</b>' + help(E + ".atts") + "</p>" + attRows(E + ".atts", e.atts, "ml-att-add:" + i + ":" + k, "ml-att-del:" + i + ":" + k) +
         (last > 0 ? "<p>" + btn("ml-up:" + i + ":" + k, "&uarr;", "Move up") + btn("ml-down:" + i + ":" + k, "&darr;", "Move down") + btn("ml-del:" + i + ":" + k, "&times;", "Delete this email") + "</p>" : "") + "</li>");
@@ -7885,7 +7888,8 @@
       var a = c && accOf(c, e.acc, "gm");
       var addr = isProfile(c) ? '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a ? t(a.handle) : t(c.prof.email)) + "</span></span>" : esc(t(e.addr));
       var pic = c ? circle("gm-pfp", c, a) : circle("gm-pfp", { colour: e.colour || "2", initials: "", name: t(e.name), showInitials: true, pic: "", kind: "oneoff" });
-      L.push('<div class="gm-msg' + (e.folded ? " gm-folded" : "") + '"><table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + pic + "</td>" +
+      // a folded email can open with a click: a details line first, which readers click to show the whole email
+      L.push('<div class="gm-msg' + (e.folded ? " gm-folded" : "") + '">' + (e.folded && e.gmOpen !== false ? '<details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>' : "") + '<table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + pic + "</td>" +
         '<td class="gm-from">' + esc(c ? gmName(c, e) : t(e.name)) + (addr ? ' <span class="gm-address">&lt;' + addr + "&gt;</span>" : "") + "</td>" +
         '<td class="gm-date">' + esc(t(e.date)) + "</td></tr>" +
         '<tr><td class="gm-to">' + esc(t(e.to)) + ' <span class="ic ic-dropdown">&#9662;</span></td><td class="gm-btns">' + (b.gmReact ? '<span class="ic ic-emoji">&#9786;</span>' : "") + '<span class="ic ic-reply">&#8617;</span><span class="ic ic-more">&#8943;</span></td></tr></tbody></table>' +
@@ -7916,6 +7920,7 @@
       var gmEl = ks.shift(), mk = kids(gmEl), e = newGmEmail();
       gmEl.classList.forEach(function (c) { if (c !== "gm-msg" && c !== "gm-folded" && c !== "folded") no(); /* "folded" is the old name */ });
       e.folded = gmEl.classList.contains("gm-folded") || gmEl.classList.contains("folded");
+      if (is(mk[0], "details.gm-open")) { if (!e.folded) no(); mk.shift(); e.gmOpen = true; } else if (e.folded) e.gmOpen = false; // older folded emails had no click to open
       if (!is(mk[0], "table")) no();
       var rr = rows(mk[0]); if (rr.length !== 2 || rr[0].length !== 3 || rr[1].length !== 2) no();
       var pc = kids(rr[0][0]); if (!is(rr[0][0], "td.gm-pfp-cell") || pc.length !== 1 || !is(pc[0], "span.gm-pfp")) no();
