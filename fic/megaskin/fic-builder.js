@@ -5097,6 +5097,7 @@
     }).join("").replace(/^\s+|\s+$/g, "");
   }
   // people: a profile by its class (kept even if there's no profile for it yet), or a one-off by name
+  var povNamed = {}; // profiles named from a chat on someone's phone, so their own name may still turn up
   function personBySlug(slug) {
     var c = S.cast.filter(function (c) { return isProfile(c) && slugOf(c) === slug; })[0];
     if (c) return c;
@@ -6625,6 +6626,8 @@
   function twLook(b, c) { if (c === "twc20") { b.era = "tw2020"; return true; } }
   READERS.twone = function (els) {
     var b = newBlock("twone"); settings(b, els[0], "tw", function (c) { return c === "post"; });
+    // single tweets have no look class: the Twitter (2020 to 2023) look says "retweets" where X says "reposts"
+    if (els.some(function (el) { return Array.prototype.some.call(el.querySelectorAll(".stat.reposts > .hide"), function (h) { return h.textContent === " retweets"; }); })) b.era = "tw2020";
     els.forEach(function (el) { b.msgs.push(tweetBack(b, el, "feed")); });
     return b;
   };
@@ -8172,12 +8175,18 @@
     fresh = [];
     try {
       // everyone with a profile class comes first, so a name typed in a hidden label can be matched to them
+      // (on someone's phone, an iMessage or WhatsApp chat with pov-, the hidden name is what they have that person saved as)
+      var pv = els[0].matches(".mob.imsg, .mob.wa") && (els[0].className.match(/(?:^|\s)pov-([a-z0-9-]+)/) || [])[1];
       els.forEach(function (e) {
         [e].concat(Array.prototype.slice.call(e.querySelectorAll("[class*=pfp-]"))).forEach(function (x) {
           (x.className.match(/(?:^|\s)pfp-[a-z0-9-]+/g) || []).forEach(function (c) {
             var p = personBySlug(c.trim().slice(4)), h = x.querySelector(":scope > .hide");
+            if (!is(x, "span.name") || !h || !p.unknown) return;
+            var v = h.textContent, mine = pv && pv !== slugOf(p), sv = (p.prof.saved || []).filter(function (y) { return y.owner === pv; })[0];
             // a profile with no CSS here yet goes by the name in its hidden text
-            if (is(x, "span.name") && h && !p.name.trim() && p.unknown) { p.name = h.textContent; p.orig = JSON.stringify(profileData(p)); }
+            if (!p.name.trim() || !mine && povNamed[p.id] && v !== p.name) { p.name = v; if (!mine) delete povNamed[p.id]; else povNamed[p.id] = true; }
+            if (mine && !sv && v !== p.name) p.prof.saved.push({ owner: pv, as: v, pic: "" });
+            p.orig = JSON.stringify(profileData(p));
           });
         });
       });
