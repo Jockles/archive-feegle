@@ -7434,6 +7434,13 @@
     // a Tumblr name line: the bold name goes on its own line, even with nothing after it
     if (app === "tb" && sig === "span.who" && kids.length === 1 && kids[0].kind === "el" && kids[0].tag === "b") named = true;
     if (parent && on(FMT_ONE, parent + " > " + sig)) return [pad + fmtOne(n).trim()];
+    // Gmail: the click-to-open line is one line, and a count box has its summary on its first line
+    if (sig === "details.gm-open") return [pad + fmtOne(n).trim()];
+    if (sig === "details.gm-more" && kids[0] && kids[0].tag === "summary") {
+      var gl = [pad + n.raw + fmtOne(kids[0]).trim()];
+      for (var g = 1; g < kids.length; g++) { var gs = fmtLines(kids[g], ind + 2, app, sig); if (!gs) return null; gl = gl.concat(gs); }
+      return gl.concat([pad + n.close]);
+    }
     // a picture that's only its hidden words and initials stays on one line
     if (n.classes.some(function (x) { return /^(avatar|avatars|tw-me)$/.test(x); }) && kids.every(function (k) { return k.kind === "text" || k.tag === "span" && k.classes.join(" ") === "hide"; })) return [pad + fmtOne(n).trim()];
     // an iMessage header with a picture: the picture on its own line, then the name and the line under it

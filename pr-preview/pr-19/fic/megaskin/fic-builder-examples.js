@@ -574,6 +574,19 @@ window.FB_EXAMPLES = [
     msgs: []
   },
   {
+    label: "Email: a long Gmail thread",
+    cast: [{ name: "Yuna Hollander", colour: "3" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Shane Hollander", colour: "5" }],
+    chat: { type: "mail", look: "gm", headBtns: "", title: "", btns: "Reply\nReply all\nForward", subject: "", noTitle: true, noFooter: true, gmReact: true, mails: [
+      { from: "Yuna Hollander", addr: "yuna@example.com", date: "Jan 24, 8:02 AM", to: "to me, Ilya", folded: true, gmOpen: true,
+        body: "Hi both,\n\nDinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have *half* of the last one.\n\nLove, Mom" },
+      { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 24, 8:40 AM", to: "to Yuna, Shane", folded: true, gmOpen: true, gmMore: true, body: "I will bring a small dessert." },
+      { from: "Shane Hollander", addr: "shane@example.com", date: "Jan 24, 9:20 AM", to: "to Mom, Ilya", folded: true, gmOpen: true, gmMore: true, body: "We'll be there. I've hidden his whisk." },
+      { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 24, 9:31 AM", to: "to Yuna, Shane", folded: true, gmOpen: true, gmMore: true, body: "I have a second whisk." },
+      { from: "Yuna Hollander", addr: "yuna@example.com", date: "Jan 24, 10:05 AM", to: "to me, Ilya", folded: true, gmOpen: true, body: "Ilya. Small means small." },
+      { from: "Shane Hollander", addr: "shane@example.com", date: "Jan 24, 10:12 AM", to: "to Mom, Ilya", body: "He's making a cake shaped like the Stanley Cup." }] },
+    msgs: []
+  },
+  {
     label: "Email: Hotmail",
     cast: [],
     chat: { type: "mail", look: "hm07", headBtns: "Inbox \u00b7 Contacts \u00b7 Calendar", title: "Windows Live Hotmail", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
