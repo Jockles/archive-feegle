@@ -25,7 +25,8 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=7b26f645" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=5737286c" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -45,7 +46,7 @@
         <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
         <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
         <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
@@ -104,9 +105,9 @@
   <li><a href="#s4-6">4.6 A Part on Its Own</a></li>
 </ul>
 
-<p>Before we begin, here's the two kinds of chat you can build: a message between two people, or a group chat. The full HTML is underneath each, which you can copy and modify yourself. The rest of the chapter takes the HTML apart so that you can modify all the individual parts to say exactly what you want.</p>
+<p>Here are the two kinds of chat you can build: a chat between two people and a group chat, each with its HTML underneath for you to copy and change. The rest of the chapter takes them apart.</p>
 
-<p>Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for. You can skip both and still end up with a chat.</p>
+<p>This chapter opens with examples that show every part of the module, so you can copy them into your fic and edit the parts you need. The <strong>Options</strong> boxes show the other things each part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for. You can skip both and still end up with a chat.</p>
 
 <h3 id="s4-1">4.1 iMessage Chats</h3>
 
@@ -114,7 +115,7 @@
 
 <div class="mob imsg">
   <p class="mob-header">
-    <span class="avatar"><span class="pfp pfp-ilya"></span></span>
+    <span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-ilya"></span></span><span class="hide">, </span>
     Ilya<span class="hide"> - </span><span>iMessage</span>
   </p>
   <div class="mob-body">
@@ -154,7 +155,7 @@
     <p class="quote out"><span class="hide">[Replying to: </span>ok yes. go to sleep, you have a game tomorrow<span class="hide">]</span></p>
     <p class="msg in"><span class="hide"><em>Ilya:</em> </span>you go to sleep. I am busy with cat</p>
     <p class="msg in voice">
-      <span class="hide"><em>Ilya:</em> </span>
+      <span class="hide"><em>Ilya:</em> [Voice message] </span>
       <span class="play ic ic-play">&#9654;</span>
       <span class="wave"></span>
       <span class="length">0:14</span>
@@ -179,7 +180,7 @@
 
 <pre><code>&lt;div class="mob imsg"&gt;
   &lt;p class="mob-header"&gt;
-    &lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     Ilya&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage&lt;/span&gt;
   &lt;/p&gt;
   &lt;div class="mob-body"&gt;
@@ -219,7 +220,7 @@
     &lt;p class="quote out"&gt;&lt;span class="hide"&gt;[Replying to: &lt;/span&gt;ok yes. go to sleep, you have a game tomorrow&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
     &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;you go to sleep. I am busy with cat&lt;/p&gt;
     &lt;p class="msg in voice"&gt;
-      &lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;
+      &lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; [Voice message] &lt;/span&gt;
       &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
       &lt;span class="wave"&gt;&lt;/span&gt;
       &lt;span class="length"&gt;0:14&lt;/span&gt;
@@ -425,13 +426,13 @@
 
 <div class="mob imsg">
   <p class="mob-header">
-    <span class="avatar"><span class="pfp pfp-ilya"></span></span>
+    <span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-ilya"></span></span><span class="hide">, </span>
     Ilya
   </p>
 </div>
 
 <pre><code>&lt;p class="mob-header"&gt;
-  &lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   Ilya
 &lt;/p&gt;</code></pre>
 
@@ -439,13 +440,13 @@
 
 <div class="mob imsg">
   <p class="mob-header">
-    <span class="avatar">HR</span><span class="hide"> </span>
+    <span class="avatar"><span class="hide">Profile picture </span>HR</span><span class="hide"> </span>
     Hayden
   </p>
 </div>
 
 <pre><code>&lt;p class="mob-header"&gt;
-  &lt;span class="avatar"&gt;HR&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;HR&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
   Hayden
 &lt;/p&gt;</code></pre>
 
@@ -556,9 +557,9 @@
 &lt;/p&gt;</code></pre>
 
 <details>
-<summary>Options: your own character typing, and typing in a group</summary>
+<summary>Options: the point of view (POV) character typing, and typing in a group</summary>
 
-<p>Or <code>out</code> for whoever owns the phone, halfway through writing something - the dots go on the right, in a blue bubble:</p>
+<p>Or <code>out</code> for the POV character, halfway through writing something - the dots go on the right, in a blue bubble:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -613,7 +614,7 @@
 
 <h4 id="s4-3-1">4.3.1 Simple Messages</h4>
 
-<p>Each message is a paragraph with the class <code>msg</code>, plus one more class that says who sent it. <code>in</code> is a message from the other person, which shows as a grey bubble on the left, and <code>out</code> is a message from your point-of-view character, which shows as a blue bubble on the right. Give every message its own <code>&lt;p&gt;</code>, one after another, inside <code>mob-body</code>:</p>
+<p>Each message is a paragraph with the class <code>msg</code>, plus one more class that says who sent it. <code>in</code> is a message from the other person, which shows as a grey bubble on the left, and <code>out</code> is a message from the POV character, which shows as a blue bubble on the right. Give every message its own <code>&lt;p&gt;</code>, one after another, inside <code>mob-body</code>:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -689,9 +690,9 @@
 &lt;/div&gt;</code></pre>
 
 <details>
-<summary>Options: your own character's reaction</summary>
+<summary>Options: the POV character's reaction</summary>
 
-<p><code>reacts</code> on its own is grey, for someone else's reaction, and <code>reacts me</code> is blue, for your point-of-view character's:</p>
+<p><code>reacts</code> on its own is grey, for someone else's reaction, and <code>reacts me</code> is blue, for the POV character's:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -764,7 +765,7 @@
 
 <ul>
   <li>Any emoji works, but each person can only react once, so it's one emoji per tapback.</li>
-  <li>It sits on the right-hand corner of a message from someone else, and the left-hand corner of your own, so you don't need to do anything to place it.</li>
+  <li>It sits on the right-hand corner of a message from someone else, and the left-hand corner of the POV character's, so you don't need to do anything to place it.</li>
   <li>The two <code>hide</code> spans say who reacted, for readers with the workskin off: <code>[Shane reacted</code> goes before the emoji and <code>]</code> goes after it. With the workskin off, the reaction is a line of its own above the message: [Ilya reacted &#128078;], then <em>Shane:</em> ok yes. go to sleep, you have a game tomorrow.</li>
 </ul>
 
@@ -785,7 +786,7 @@
 
 <h4 id="s4-3-4">4.3.4 Replies</h4>
 
-<p>When someone replies to a particular message, iMessage shows the message they're replying to as a small faded bubble above the reply, in the colour of whoever sent it. Add a <code>quote</code> line with the old message, then the reply as a normal message. The <code>quote</code> gets <code>out</code> if your point-of-view character sent the old message, so it's blue, or <code>in</code> if the other person did, so it's grey. The hidden words round it are for readers with the workskin off. The small <code>reply</code> line above it is optional:</p>
+<p>When someone replies to a particular message, iMessage shows the message they're replying to as a small faded bubble above the reply, in the colour of whoever sent it. Add a <code>quote</code> line with the old message, then the reply as a normal message. The <code>quote</code> gets <code>out</code> if the POV character sent the old message, so it's blue, or <code>in</code> if the other person did, so it's grey. The hidden words round it are for readers with the workskin off. The small <code>reply</code> line above it is optional:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -871,7 +872,7 @@
 <div class="mob imsg">
   <div class="mob-body">
     <p class="msg in voice">
-      <span class="hide"><em>Ilya:</em> </span>
+      <span class="hide"><em>Ilya:</em> [Voice message] </span>
       <span class="play ic ic-play">&#9654;</span>
       <span class="wave"></span>
       <span class="length">0:14</span>
@@ -880,7 +881,7 @@
 </div>
 
 <pre><code>&lt;p class="msg in voice"&gt;
-  &lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;
+  &lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; [Voice message] &lt;/span&gt;
   &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
   &lt;span class="wave"&gt;&lt;/span&gt;
   &lt;span class="length"&gt;0:14&lt;/span&gt;
@@ -995,7 +996,7 @@
 <details>
 <summary>Options: a name from a profile</summary>
 
-<p>Put a name span in its place, with the name typed inside it in a <code>hide</code> span for readers with the workskin off. The name then comes from the character's profile, so it's the same in every chat, and it changes to whatever your point-of-view character has them saved as (see <a href="core.html#s2-5-3-2">Their Phone</a>):</p>
+<p>Put a name span in its place, with the name typed inside it in a <code>hide</code> span for readers with the workskin off. The name then comes from the character's profile, so it's the same in every chat, and it changes to whatever the POV character has them saved as (see <a href="core.html#s2-5-3-2">Their Phone</a>):</p>
 
 <div class="mob imsg">
   <p class="mob-header">
@@ -1013,7 +1014,7 @@
 
 <h4 id="s4-5-2">4.5.2 Names in a Group Chat</h4>
 
-<p>In a group, put a <code>who</code> line above a message to show who sent it. Your own messages don't get one, the same as on a real phone, so they keep the hidden label instead:</p>
+<p>In a group, put a <code>who</code> line above a message to show who sent it. The POV character's messages don't get one, the same as on a real phone, so they keep the hidden label instead:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -1100,9 +1101,11 @@
   // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
   (function () {
     var skin = document.getElementById("creator-style");
+    var profiles = document.getElementById("creator-style-profiles");
     var button = document.getElementById("style-toggle");
     function show(off) {
       skin.disabled = off;
+      profiles.disabled = off;
       button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
     }
     try { show(localStorage.getItem("hide-creator-style") === "yes"); } catch (e) { show(false); }

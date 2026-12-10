@@ -1,5 +1,5 @@
 // Add Translations: paste a work, pick words, add translations and easter eggs,
-// and get the HTML from the Just the Translations chapter back out.
+// and get the HTML for the translations work back out.
 (function () {
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }

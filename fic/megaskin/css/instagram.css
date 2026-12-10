@@ -514,7 +514,7 @@
 #workskin .igdm .row .who { margin-left: 0.9em; }
 
 /* ---- reactions: the little pill hanging off the bottom of a bubble. It's a line of its own, straight after the message
-   (or the photo, or the post card) it belongs to. Add "out" under one of your own. While everyone has used the same emoji,
+   (or the photo, or the post card) it belongs to. Add "out" under one of the POV character's. While everyone has used the same emoji,
    the pill shows their faces:
    <p class="msg in">see you there</p>
    <p class="reacts"><span class="hide">[Reactions: </span>❤️<span class="hide"> from Rose and Hayden </span><span class="avatar"><span class="pfp pfp-rose"></span></span><span class="avatar"><span class="pfp pfp-hayden"></span></span><span class="hide">]</span></p>
@@ -1015,7 +1015,6 @@
 #workskin .ig.theme-dark .ig-person .ig-person-name, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-person .ig-person-name { color: #a8a8a8; }
 #workskin .ig.theme-dark .ig-person .ig-following, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-person .ig-following { background: #363636; color: #f5f5f5; }
 #workskin .ig.theme-dark .ig-person .ig-following.blue, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-person .ig-following.blue { background: #0095f6; color: #ffffff; }
-#workskin .ig.theme-dark .ig-carousel .ig-carousel-dots, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-carousel .ig-carousel-dots, #workskin .igdm.theme-dark .post .ig-carousel .ig-carousel-dots { color: #555555; }
 
 #workskin .igdm.theme-dark { background: #0c1014; color: #f5f5f5; border-color: #262626; }
 

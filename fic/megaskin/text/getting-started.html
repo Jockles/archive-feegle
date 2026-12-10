@@ -19,9 +19,9 @@
 
 <p>Each chapter explains how to use the HTML of that particular module, how to create the various kinds of posts/containers/whatever for that platform, and what each bit of the code is doing so that you can make your own edits where required. It will then be followed by a chapter that explains the CSS belonging to that module, including a link to the CSS that has everything you need to stick in your own skin.</p>
 
-<p>Each section starts with the simplest version that works, so you can copy it and go. The boxes marked <strong>Options</strong> show the other things that part can do, and the boxes marked <strong>How it works</strong> explain what each bit of the code is for, if you want to learn. You can skip every box and still build a whole fic.</p>
+<p>Each chapter opens with an example that shows every part of the module. You can copy it into your own fic and just copy, paste and edit parts of it to make your own stuff work, without having to type out any code if you don't want to. The boxes marked <strong>Options</strong> show the other things each part can do, and the boxes marked <strong>How it works</strong> explain what each bit of the code is for, if you want to learn. You can skip every box and still build a whole fic.</p>
 
-<p>At the end, there is a link to the full megaskin (used by this fic) so that you can choose to just shove the whole lot in if you don't want to be picky. After it comes Just the Translations, for anyone who only wants the hover and tap translations, in any fic.</p>
+<p>At the end, there is a link to the full megaskin (used by this fic) so that you can choose to just shove the whole lot in if you don't want to be picky. If you only want the hover and tap translations, in any fic, they have <a href="https://archiveofourown.org/works/97523076">a separate work of their own</a>.</p>
 
 <p><strong>About the pictures.</strong> Every picture in the skin and the examples is hosted on <a href="https://images.squidge.org/">Squidge</a>, which is my preference for anything on AO3. The examples are a mix of stock photos and photos from my own collection, and most of the cat pictures are of my own cat. Holster's Twitter/X picture is from the <a href="https://omgcheckplease.fandom.com/wiki/Adam_Birkholtz">Check Please! Wiki</a>. All the icons I drew to make the workskins are in a single <a href="https://images.squidge.org/album/t69qc">Squidge folder</a>, and you're welcome to download them and host them somewhere else if you'd rather.</p>
 
@@ -39,16 +39,24 @@
 
 <h3>Make Your Skin</h3>
 
-<p>On AO3, go to your dashboard, then <em>Skins</em>, then <em>My Work Skins</em>, and create a new work skin. Give it a title, then paste the CSS into the CSS box and submit it. There are two ways to get the CSS:</p>
+<p>On AO3, go to your dashboard, then <em>Skins</em>, then <em>My Work Skins</em>, and create a new work skin. Give it a title, then paste the CSS into the CSS box and submit it.</p>
+
+<p>There are three ways to get the CSS:</p>
 
 <ul>
-  <li><strong>The easiest:</strong> the <a href="skin-builder.html">Skin Builder</a>. Tick the apps you want, and copy what it gives you. If your fic only uses light or only dark chats, pick <em>Only light mode</em> or <em>Only dark mode</em> under <em>Light and dark</em> for a shorter skin.</li>
   <li><strong>Everything:</strong> copy the whole megaskin from <a href="full-megaskin.html">The Full Megaskin</a>, the chapter near the end.</li>
+  <li><strong>Only the apps you use:</strong> paste Core 1 first (from <a href="core-css.html">The Core CSS</a>). Instagram, Tumblr and Facebook need their own core part next (Core 1.1, 1.2 or 1.3), then each app goes underneath. The link to each part is at the top of its CSS chapter.</li>
+  <li><strong>The shortcut:</strong> the <a href="skin-builder.html">Skin Builder</a> puts the parts together for you. Tick the apps you want and copy what it gives you. If your fic only uses light or only dark chats, pick <em>Only light mode</em> or <em>Only dark mode</em> for a shorter skin.</li>
 </ul>
 
-<p>Putting it together by hand instead? Paste Core 1 first (from <a href="core-css.html">The Core CSS</a>). Instagram, Tumblr and Facebook need their own core part next, Core 1.1, 1.2 or 1.3, and then each app goes underneath. You can leave out the parts for apps you don't use.</p>
+<p>Core 1 is long because it holds the framework every app uses, so you can add any app later. Anything in it you don't use does no harm.</p>
 
-<p>Core 1 may seem very long for such a simple bit of code, but it holds the framework for everything else in the skin, so you can add any app later. Anything in it that you don't use doesn't hurt anything.</p>
+<details>
+<summary>Do you need profiles?</summary>
+<p>Not to start with. Profiles are shortcuts for characters who show up a lot: their name, picture and handles are set once in the CSS, so you type less in every message. Everyone else, like a crowd of one-tweet accounts, can be a one-off, typed straight into the chat with no CSS, with initials in a coloured circle or a picture. Your chats look the same either way, and you don't have to decide now.</p>
+<p>The skin has no profiles in it. When you want one, paste it at the end of your skin, after everything else. <a href="core.html#character-profiles">Character Profiles</a> shows how to write one, and the <a href="profile-maker.html">Profile Maker</a> can make it for you.</p>
+<p>The tutorial's example profiles (Stan, Shane, Ilya and the rest) are in their own file, <a href="css/example-profiles.css">example-profiles.css</a>. To test the examples, paste it at the end of your skin, and delete what you don't need before you post.</p>
+</details>
 
 <h3>Your First Chat</h3>
 
@@ -75,7 +83,7 @@
 <ul>
   <li><code>mob imsg</code> is the box. <code>mob</code> makes it phone-sized, and <code>imsg</code> makes it look like iMessage.</li>
   <li><code>mob-header</code> is the name at the top. The <code>&lt;span&gt;</code> after it is the small grey line under the name.</li>
-  <li>Inside <code>mob-body</code>, each message is a <code>msg</code> line: <code>in</code> for one they sent (grey, on the left) and <code>out</code> for one you sent (blue, on the right).</li>
+  <li>Inside <code>mob-body</code>, each message is a <code>msg</code> line: <code>in</code> for one they sent (grey, on the left) and <code>out</code> for one the point of view (POV) character sent (blue, on the right).</li>
   <li>The <code>hide</code> span at the start of each message is the speaker's name. It only shows for readers with the workskin off, so they can still tell who's talking.</li>
 </ul>
 
@@ -95,7 +103,7 @@
 
 <div class="mob wa">
   <p class="mob-header">
-    <span class="avatar colour2">L</span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>L</span><span class="hide">, </span>
     <span class="chat-name">Lily</span><span class="hide"> - </span>
     <span>online</span>
   </p>
@@ -113,7 +121,7 @@
 
 <pre><code>&lt;div class="mob wa"&gt;
   &lt;p class="mob-header"&gt;
-    &lt;span class="avatar colour2"&gt;L&lt;/span&gt;
+    &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;L&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="chat-name"&gt;Lily&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
     &lt;span&gt;online&lt;/span&gt;
   &lt;/p&gt;
@@ -129,7 +137,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Change the their name, their message, your name and your message to your own. The <a href="whatsapp.html">WhatsApp</a> chapter has everything else it can do. The CSS it needs, in this order:</p>
+<p>Change their name, their message, the POV character's name and the POV character's message to your own. The <a href="whatsapp.html">WhatsApp</a> chapter has everything else it can do. The CSS it needs, in this order:</p>
 
 <ul class="css-needs">
   <li>Core 1: <a href="css/core.css">core.css</a></li>
@@ -143,13 +151,13 @@
 
 <div class="mob gr">
   <p class="mob-header">
-    <span class="avatar colour6">L</span>
+    <span class="avatar colour6"><span class="hide">Profile picture </span>L</span><span class="hide">, </span>
     <span class="chat-name online">Luca</span><span class="hide"> - </span>
     <span>282 feet away</span>
   </p>
   <div class="mob-body">
     <div class="msg out tail">
-      <p><span class="hide"><em>Me:</em> </span>I can see the back of your head</p>
+      <p><span class="hide"><em>Ilya:</em> </span>I can see the back of your head</p>
     </div>
     <div class="msg in tail">
       <p><span class="hide"><em>Luca:</em> </span>lol are you watching me right now</p>
@@ -159,13 +167,13 @@
 
 <pre><code>&lt;div class="mob gr"&gt;
   &lt;p class="mob-header"&gt;
-    &lt;span class="avatar colour6"&gt;L&lt;/span&gt;
+    &lt;span class="avatar colour6"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;L&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="chat-name online"&gt;Luca&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
     &lt;span&gt;282 feet away&lt;/span&gt;
   &lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;div class="msg out tail"&gt;
-      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Me:&lt;/em&gt; &lt;/span&gt;I can see the back of your head&lt;/p&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I can see the back of your head&lt;/p&gt;
     &lt;/div&gt;
     &lt;div class="msg in tail"&gt;
       &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Luca:&lt;/em&gt; &lt;/span&gt;lol are you watching me right now&lt;/p&gt;
@@ -173,7 +181,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Change the their name, their message, your name and your message to your own. The <a href="grindr.html">Grindr</a> chapter has everything else it can do. The CSS it needs, in this order:</p>
+<p>Change their name, their message, the POV character's name and the POV character's message to your own. The <a href="grindr.html">Grindr</a> chapter has everything else it can do. The CSS it needs, in this order:</p>
 
 <ul class="css-needs">
   <li>Core 1: <a href="css/core.css">core.css</a></li>
@@ -187,7 +195,7 @@
 
 <div class="mob tw post">
   <p class="top">
-    <span class="avatar colour8">IR</span><span class="hide"> </span>
+    <span class="avatar colour8"><span class="hide">Profile picture </span>IR</span><span class="hide"> </span>
     <span class="who">Ilya Rozanov</span>
     <span class="tw-handle">@irozanov</span>
     <span class="time">· 7m</span>
@@ -197,7 +205,7 @@
 
 <pre><code>&lt;div class="mob tw post"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="avatar colour8"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;IR&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="who"&gt;Ilya Rozanov&lt;/span&gt;
     &lt;span class="tw-handle"&gt;@irozanov&lt;/span&gt;
     &lt;span class="time"&gt;· 7m&lt;/span&gt;
@@ -205,7 +213,7 @@
   &lt;p class="text"&gt;I am learning Welsh now. Do not ask why.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Change the name, handle (no @) and the tweet to your own. The <a href="twitter-x.html">Twitter/X</a> chapter has everything else it can do. The CSS it needs, in this order:</p>
+<p>Change the name, the handle (no @) and the tweet to your own. The <a href="twitter-x.html">Twitter/X</a> chapter has everything else it can do. The CSS it needs, in this order:</p>
 
 <ul class="css-needs">
   <li>Core 1: <a href="css/core.css">core.css</a></li>
@@ -227,7 +235,7 @@
 
 <div class="mob ig post">
   <p class="top">
-    <span class="avatar colour3">R</span>
+    <span class="avatar colour3"><span class="hide">Profile picture </span>R</span><span class="hide">, </span>
     <span class="who">RoseLandry</span>
   </p>
   <p class="photo"><span class="img-desc">[A photo of a very large lasagne]</span></p>
@@ -236,7 +244,7 @@
 
 <pre><code>&lt;div class="mob ig post"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar colour3"&gt;R&lt;/span&gt;
+    &lt;span class="avatar colour3"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;R&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="who"&gt;RoseLandry&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="photo"&gt;&lt;span class="img-desc"&gt;[A photo of a very large lasagne]&lt;/span&gt;&lt;/p&gt;
@@ -267,7 +275,7 @@
 
 <div class="mob tb post">
   <p class="top">
-    <span class="avatar colour2">R</span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>R</span><span class="hide">, </span>
     <span class="who">
       <b>rinkrat</b>
       <span class="detail">2h ago</span>
@@ -281,7 +289,7 @@
 
 <pre><code>&lt;div class="mob tb post"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar colour2"&gt;R&lt;/span&gt;
+    &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;R&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;b&gt;rinkrat&lt;/b&gt;
       &lt;span class="detail"&gt;2h ago&lt;/span&gt;
@@ -293,7 +301,7 @@
   &lt;p class="tb-tags"&gt;#cats&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Change the blog name, the post and tags to your own. The <a href="tumblr.html">Tumblr</a> chapter has everything else it can do. The CSS it needs, in this order:</p>
+<p>Change the blog name, the post and the tags to your own. The <a href="tumblr.html">Tumblr</a> chapter has everything else it can do. The CSS it needs, in this order:</p>
 
 <ul class="css-needs">
   <li>Core 1: <a href="css/core.css">core.css</a></li>
@@ -332,14 +340,14 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Change the who it's from, subject and the email to your own. The <a href="email.html">Email</a> chapter has everything else it can do. The CSS it needs, in this order:</p>
+<p>Change who it's from, the subject and the email to your own. The <a href="email.html">Email</a> chapter has everything else it can do. The CSS it needs, in this order:</p>
 
 <ul class="css-needs">
   <li>Core 1: <a href="css/core.css">core.css</a></li>
   <li>Email window: <a href="css/email.css">email.css</a></li>
 </ul>
 
-<p><strong>Gmail, Hotmail, Yahoo Mail and Outlook:</strong> For Gmail, or Hotmail, Yahoo Mail and Outlook through the years, see the Email chapter: each one is a class added next to <code>mail</code>, like <code>hm97</code>, with its own CSS. Gmail needs only Core 1 and its own CSS. Hotmail, Yahoo Mail and Outlook need the Email window CSS too, before their own:</p>
+<p><strong>Gmail, Hotmail, Yahoo Mail and Outlook:</strong> For Gmail, or Hotmail, Yahoo Mail and Outlook through the years, see the Email chapter: Gmail is its own box, <code>mob gm</code>, and needs only Core 1 and its own CSS. Hotmail, Yahoo Mail and Outlook are each a class added next to <code>mail</code>, like <code>hm97</code>, and need the Email window CSS too, before their own:</p>
 
 <ul class="css-needs">
   <li>Core 1: <a href="css/core.css">core.css</a></li>
@@ -375,7 +383,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Change the their username and their message to your own. The <a href="discord.html">Discord</a> chapter has everything else it can do. The CSS it needs, in this order:</p>
+<p>Change their username and their message to your own. The <a href="discord.html">Discord</a> chapter has everything else it can do. The CSS it needs, in this order:</p>
 
 <ul class="css-needs">
   <li>Core 1: <a href="css/core.css">core.css</a></li>
@@ -389,7 +397,7 @@
 
 <div class="mob fb post">
   <p class="top">
-    <span class="avatar colour3">RL</span>
+    <span class="avatar colour3"><span class="hide">Profile picture </span>RL</span><span class="hide">, </span>
     <span class="who">Rose Landry</span><span class="hide"> - </span>
     <span class="detail">2h &#183; &#127760;</span>
   </p>
@@ -400,7 +408,7 @@
 
 <pre><code>&lt;div class="mob fb post"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar colour3"&gt;RL&lt;/span&gt;
+    &lt;span class="avatar colour3"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RL&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="who"&gt;Rose Landry&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
     &lt;span class="detail"&gt;2h &amp;#183; &amp;#127760;&lt;/span&gt;
   &lt;/p&gt;
@@ -433,8 +441,8 @@
 <div class="mob rd post">
   <div class="post">
     <p class="top">
-      <span class="avatar colour4">H</span>
-      <span class="who"><b>r/hockey</b><span class="detail">u/habs_til_i_die &#183; 4h</span></span>
+      <span class="avatar colour4"><span class="hide">Profile picture </span>H</span><span class="hide">, </span>
+      <span class="who"><b>r/hockey</b><span class="hide"> - </span><span class="detail">u/habs_til_i_die &#183; 4h</span></span>
     </p>
     <p class="rd-title">Hollander and Rozanov were seen getting coffee together</p>
     <div class="text">
@@ -446,8 +454,8 @@
 <pre><code>&lt;div class="mob rd post"&gt;
   &lt;div class="post"&gt;
     &lt;p class="top"&gt;
-      &lt;span class="avatar colour4"&gt;H&lt;/span&gt;
-      &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="detail"&gt;u/habs_til_i_die &amp;#183; 4h&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="avatar colour4"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;H&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+      &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="detail"&gt;u/habs_til_i_die &amp;#183; 4h&lt;/span&gt;&lt;/span&gt;
     &lt;/p&gt;
     &lt;p class="rd-title"&gt;Hollander and Rozanov were seen getting coffee together&lt;/p&gt;
     &lt;div class="text"&gt;
@@ -456,7 +464,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Change the subreddit (no r/), username (no u/), title and the post to your own. The <a href="reddit.html">Reddit</a> chapter has everything else it can do. The CSS it needs, in this order:</p>
+<p>Change the subreddit (no r/), the username (no u/), the title and the post to your own. The <a href="reddit.html">Reddit</a> chapter has everything else it can do. The CSS it needs, in this order:</p>
 
 <ul class="css-needs">
   <li>Core 1: <a href="css/core.css">core.css</a></li>
@@ -532,31 +540,30 @@
   <li>Reddit CSS</li>
   <li>Icons: the pictures for the buttons and ticks, and how to swap them back to typed symbols</li>
   <li>The full megaskin: every module in one skin</li>
-  <li>Just the Translations: the hover and tap translations and easter eggs on their own, for any fic, social media or not</li>
 </ol>
 
 <h2>Getting Started</h2>
 
 <h3>Setting Up Your Work</h3>
 
-<p>First you will have to create the workskin for yourself in your own workskin lists. I have a megaskin for myself that has every module, and if you pick only a few modules I'd recommend reminding yourself which ones you've added in the description.</p>
+<p>First, create the work skin in your own list of skins. I keep one megaskin with every module, but if you only pick a few, list them in the skin's description as a reminder.</p>
 
-<p>Every skin starts with Core 1, the part every app needs. Instagram, Tumblr and Facebook each have a core part of their own too (Core 1.1, 1.2 and 1.3), shared with their classic looks, so add your app's part straight after Core 1, then the app. Any part you don't need can be left out. <a href="core-css.html#heading">How the CSS is Laid Out</a> has the whole list.</p>
+<p>Every skin starts with Core 1. Instagram, Tumblr and Facebook each have their own core part too (Core 1.1, 1.2 and 1.3, shared with their classic looks), which goes straight after Core 1, then the app. <a href="core-css.html#heading">How the CSS is Laid Out</a> has the whole list.</p>
 
-<p>When you create the fic itself, open the HTML editor in AO3 (the <em>HTML</em> tab, not <em>Rich Text</em>) and paste the code in. Then select the work skin under <em>Select Work Skin</em> on the posting form.</p>
+<p>In the fic itself, paste the code in the <em>HTML</em> tab (not <em>Rich Text</em>), and pick the skin under <em>Select Work Skin</em> on the posting form.</p>
 
 <blockquote>
-  <p>My advice: keep hold of your HTML in a code editor (there are plenty of free ones out there) rather than in the document you write your fic in. Code editors colour in the tags and keep everything lined up, which makes your HTML much easier to read and fix. Or, if you'd rather keep it all together, add the HTML in at the end, separately from your regular rich-text prose - blocks of HTML sitting between normal rich-text prose won't paste into the HTML editor the way you want.</p>
+  <p>My advice: keep your HTML in a code editor (there are plenty of free ones) rather than in your fic document. Code editors colour in the tags and keep everything lined up, so it's much easier to read and fix. Or add the HTML at the end, separately from your rich-text prose - blocks of HTML between rich-text paragraphs won't paste into the HTML editor the way you want.</p>
 </blockquote>
 
 <p>Do the pasting in the HTML tab and switch to Rich Text only at your own risk: Rich Text can quietly strip or rearrange the classes the skin depends on and then it breaks and you're sad.</p>
 
-<p>Whenever a snippet says to put something "inside" another part, it goes between that part's opening and closing tags. (the words inside the <code>&lt;xx&gt;</code> and <code>&lt;/xx&gt;</code>) Every chapter starts with a complete finished chat you can copy and edit, so you don't have to assemble the pieces yourself, but you should know enough at the end of each section to deconstruct it if you wish without breaking anything important.</p>
+<p>When a snippet says to put something "inside" another part, it goes between that part's opening and closing tags (<code>&lt;xx&gt;</code> and <code>&lt;/xx&gt;</code>). Every chapter starts with a complete chat you can copy and edit, and by the end of each section you'll know enough to take it apart without breaking anything important.</p>
 
 <details>
 <summary>Options: one skin for everything, or one for each fic?</summary>
 
-<p>Some parts of the CSS contain places to put things like profile pictures and backgrounds that are likely to be fic specific, so you can choose if you want to have one skin and lots and lots of images defined, or have a different skin for each fic.</p>
+<p>Profiles and backgrounds tend to be fic specific, so you can keep one skin with lots of them, or make a different skin for each fic.</p>
 
 </details>
 
@@ -565,7 +572,7 @@
 
 <p>One thing AO3 does when you paste HTML: if it finds words, spans or pictures sitting loose inside a <code>&lt;div&gt;</code>, it wraps them in a paragraph and turns the line breaks between them into <code>&lt;br /&gt;</code> tags, which can knock a chat out of shape. All of the code in the html examples is written so that never happens - anything that holds text or pictures directly is a <code>&lt;p&gt;</code> - so what you see when you inspect an example on the page should be exactly the code shown under it. If you write your own pieces, do the same. (AO3 also adds <code>rel=&quot;nofollow&quot;</code> to every link, which is normal and doesn't change anything.)</p>
 
-<p>The class names all follow the same pattern too, so once you've learnt one app the rest feel familiar. Anything that only belongs to one app starts with that app's class - <code>who</code> for a Twitter/X name, <code>top</code> for the top of a Tumblr post, <code>time</code> for a Discord timestamp - and the pieces every app shares have the same name everywhere: <code>msg</code>, <code>in</code>, <code>out</code>, <code>who</code>, <code>pfp</code>, <code>hide</code>, <code>me</code>, <code>colour1</code> to <code>colour10</code>, the theme classes, <code>wide</code> and <code>no-scroll</code>.</p>
+<p>The class names follow the same pattern in every app, so once you've learnt one the rest feel familiar. The pieces every app has are called the same thing everywhere: <code>msg</code>, <code>in</code>, <code>out</code>, <code>who</code>, <code>pfp</code>, <code>hide</code>, <code>me</code>, <code>colour1</code> to <code>colour10</code>, the theme classes, <code>wide</code> and <code>no-scroll</code>. Anything only one app has starts with that app's name, like <code>tb-tags</code> or <code>dc-mention</code>.</p>
 
 </details>
 

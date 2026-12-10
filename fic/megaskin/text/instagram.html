@@ -4,11 +4,13 @@
 
 <!-- contents -->
 
-<p>Each part of this chapter starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
+<p>This chapter opens with examples that show every part of the module, so you can copy them into your fic and edit the parts you need. The <strong>Options</strong> boxes show the other things each part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
 
 <h3>Instagram Posts and the Feed</h3>
 
-<p>An Instagram post is a stack of lines, from the account name at the top down to the time at the bottom, and the posts sit in the feed: the home screen of the app, with the top bar, the row of Stories circles, and posts one after another, all scrolling together. The module class is <code>ig</code>, and the feed adds <code>ig-feed</code>. Before we begin, here's a whole feed with every kind of post the workskin can do. The full HTML is underneath it, which you can copy and modify yourself. The rest of this section takes the HTML apart so that you can modify all the individual parts to say exactly what you want.</p>
+<p>An Instagram post is a stack of lines, from the account name at the top down to the time at the bottom.</p>
+
+<p>Posts sit in the feed: the home screen of the app, with the top bar, the row of Stories circles, and posts one after another, all scrolling together. Here's a whole feed with every kind of post the workskin can do, with its HTML underneath for you to copy and change. The sections below take it apart.</p>
 
 <h4>A Feed</h4>
 
@@ -61,16 +63,18 @@
         <span class="ig-story-name">luca.grams</span>
       </p>
       <p class="ig-story">
-        <span class="avatar"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"></span></span>
+        <span class="avatar">
+          <span class="pfp"><img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"></span>
+        </span>
         <span class="ig-story-name">scott.h</span>
       </p>
     </div>
     <div class="mob ig post">
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
-        <span class="avatar">
+        <span class="avatar"><span class="hide">Profile picture </span>
           <span class="pfp pfp-rose"></span>
-        </span>
+        </span><span class="hide">, </span>
         <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span><span class="hide"> - </span>
         <span>Ottawa, Ontario</span>
       </p>
@@ -88,9 +92,9 @@
     <div class="mob ig post">
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
-        <span class="avatar story">
+        <span class="avatar story"><span class="hide">Profile picture </span>
           <span class="pfp pfp-ilya acc-shanewife"></span>
-        </span>
+        </span><span class="hide">, </span>
         <span class="who"><span class="handle pfp-ilya acc-shanewife"><span class="hide">hollanderswife</span></span></span><span class="hide"> - </span>
         <span class="follow">Follow</span><span class="hide"> - </span>
         <span>&#9835; Boney M. - Rasputin</span>
@@ -117,9 +121,9 @@
     <div class="mob ig post">
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
-        <span class="avatar">
+        <span class="avatar"><span class="hide">Profile picture </span>
           <span class="pfp pfp-shane"></span>
-        </span>
+        </span><span class="hide">, </span>
         <span class="who"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span><span class="hide"> - </span>
         <span>Ottawa, Ontario</span>
       </p>
@@ -199,7 +203,9 @@
     <div class="mob ig post">
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
-        <span class="avatar"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"></span></span>
+        <span class="avatar">
+          <span class="pfp"><img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"></span>
+        </span>
         <span class="who">scott.h</span><span class="hide"> </span>
         <span class="tick ic ic-verified">&#10003;</span><span class="hide"> - </span>
         <span>New York, New York</span>
@@ -222,8 +228,10 @@
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
         <span class="follow btn ic ic-ig-follow">Follow</span>
-        <span class="avatar"><span class="pfp pfp-hayden"></span></span>
-        <span class="who">hayden.pike</span><span class="hide"> - </span>
+        <span class="avatar"><span class="hide">Profile picture </span>
+          <span class="pfp pfp-hayden"></span>
+        </span><span class="hide">, </span>
+        <span class="who"><span class="handle pfp-hayden"><span class="hide">hayden.pike</span></span></span><span class="hide"> - </span>
         <span>Montreal, Quebec</span>
       </p>
       <p class="photo real video"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"></p>
@@ -237,11 +245,11 @@
           <summary><span class="ic ic-save">&#128278;</span><span class="hide"> Save</span></summary>
         </details>
       </div>
-      <p class="caption"><b>hayden.pike</b> game day. the crew is ready, the coffee is not... <span class="ig-more">more</span></p>
+      <p class="caption"><b><span class="handle pfp-hayden"><span class="hide">hayden.pike</span></span></b> game day. the crew is ready, the coffee is not... <span class="ig-more">more</span></p>
       <p class="time">1 hour ago</p>
     </div>
     <div class="mob ig post">
-      <p class="top"><span class="menu ic ic-ig-lines">&#8801;</span><span class="avatars"><span class="avatar"><span class="pfp pfp-shane"></span></span><span class="avatar"><span class="pfp pfp-ilya"></span></span></span><span class="who"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span> and <span class="who"><span class="handle pfp-ilya"><span class="hide">ilya.r</span></span></span><span class="hide"> - </span><span>Montreal, Quebec</span></p>
+      <p class="top"><span class="menu ic ic-ig-lines">&#8801;</span><span class="avatars"><span class="hide">Profile pictures </span><span class="avatar"><span class="pfp pfp-shane"></span></span><span class="avatar"><span class="pfp pfp-ilya"></span></span></span><span class="hide">, </span><span class="who"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span> and <span class="who"><span class="handle pfp-ilya"><span class="hide">ilya.r</span></span></span><span class="hide"> - </span><span>Montreal, Quebec</span></p>
       <p class="photo portrait"><span class="img-desc">[A tall photo of Shane and Ilya in matching aprons, both covered in flour]</span></p>
       <div class="stats">
         <details class="stat likes tog">
@@ -259,7 +267,7 @@
     <div class="mob ig post">
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
-        <span class="avatar colour7">KG</span>
+        <span class="avatar colour7"><span class="hide">Profile picture </span>KG</span><span class="hide">, </span>
         <span class="who">smudged.charcoal</span><span class="hide"> </span>
         <span class="lock ic ic-lock">&#128274;</span><span class="hide"> - </span>
         <span>Toronto, Ontario</span>
@@ -278,7 +286,9 @@
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
         <span class="avatar">
-          <span class="pfp"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of Gemma, a close-up photo of a rose"></span>
+          <span class="pfp">
+            <img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of Gemma, a close-up photo of a rose">
+          </span>
         </span>
         <span class="who">gemma_bakes</span><span class="hide"> - </span>
         <span>Toronto, Ontario</span>
@@ -332,16 +342,18 @@
         &lt;span class="ig-story-name"&gt;luca.grams&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="ig-story"&gt;
-        &lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="avatar"&gt;
+          &lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"&gt;&lt;/span&gt;
+        &lt;/span&gt;
         &lt;span class="ig-story-name"&gt;scott.h&lt;/span&gt;
       &lt;/p&gt;
     &lt;/div&gt;
     &lt;div class="mob ig post"&gt;
       &lt;p class="top"&gt;
         &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
-        &lt;span class="avatar"&gt;
+        &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
           &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
-        &lt;/span&gt;
+        &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
         &lt;span class="who"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
         &lt;span&gt;Ottawa, Ontario&lt;/span&gt;
       &lt;/p&gt;
@@ -359,9 +371,9 @@
     &lt;div class="mob ig post"&gt;
       &lt;p class="top"&gt;
         &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
-        &lt;span class="avatar story"&gt;
+        &lt;span class="avatar story"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
           &lt;span class="pfp pfp-ilya acc-shanewife"&gt;&lt;/span&gt;
-        &lt;/span&gt;
+        &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
         &lt;span class="who"&gt;&lt;span class="handle pfp-ilya acc-shanewife"&gt;&lt;span class="hide"&gt;hollanderswife&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
         &lt;span class="follow"&gt;Follow&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
         &lt;span&gt;&amp;#9835; Boney M. - Rasputin&lt;/span&gt;
@@ -388,9 +400,9 @@
     &lt;div class="mob ig post"&gt;
       &lt;p class="top"&gt;
         &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
-        &lt;span class="avatar"&gt;
+        &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
           &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
-        &lt;/span&gt;
+        &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
         &lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
         &lt;span&gt;Ottawa, Ontario&lt;/span&gt;
       &lt;/p&gt;
@@ -470,7 +482,9 @@
     &lt;div class="mob ig post"&gt;
       &lt;p class="top"&gt;
         &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
-        &lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="avatar"&gt;
+          &lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"&gt;&lt;/span&gt;
+        &lt;/span&gt;
         &lt;span class="who"&gt;scott.h&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
         &lt;span class="tick ic ic-verified"&gt;&amp;#10003;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
         &lt;span&gt;New York, New York&lt;/span&gt;
@@ -493,8 +507,10 @@
       &lt;p class="top"&gt;
         &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
         &lt;span class="follow btn ic ic-ig-follow"&gt;Follow&lt;/span&gt;
-        &lt;span class="avatar"&gt;&lt;span class="pfp pfp-hayden"&gt;&lt;/span&gt;&lt;/span&gt;
-        &lt;span class="who"&gt;hayden.pike&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+          &lt;span class="pfp pfp-hayden"&gt;&lt;/span&gt;
+        &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+        &lt;span class="who"&gt;&lt;span class="handle pfp-hayden"&gt;&lt;span class="hide"&gt;hayden.pike&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
         &lt;span&gt;Montreal, Quebec&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="photo real video"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"&gt;&lt;/p&gt;
@@ -508,11 +524,11 @@
           &lt;summary&gt;&lt;span class="ic ic-save"&gt;&amp;#128278;&lt;/span&gt;&lt;span class="hide"&gt; Save&lt;/span&gt;&lt;/summary&gt;
         &lt;/details&gt;
       &lt;/div&gt;
-      &lt;p class="caption"&gt;&lt;b&gt;hayden.pike&lt;/b&gt; game day. the crew is ready, the coffee is not... &lt;span class="ig-more"&gt;more&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="caption"&gt;&lt;b&gt;&lt;span class="handle pfp-hayden"&gt;&lt;span class="hide"&gt;hayden.pike&lt;/span&gt;&lt;/span&gt;&lt;/b&gt; game day. the crew is ready, the coffee is not... &lt;span class="ig-more"&gt;more&lt;/span&gt;&lt;/p&gt;
       &lt;p class="time"&gt;1 hour ago&lt;/p&gt;
     &lt;/div&gt;
     &lt;div class="mob ig post"&gt;
-      &lt;p class="top"&gt;&lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;&lt;span class="avatars"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; and &lt;span class="who"&gt;&lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;ilya.r&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Montreal, Quebec&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="top"&gt;&lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;&lt;span class="avatars"&gt;&lt;span class="hide"&gt;Profile pictures &lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; and &lt;span class="who"&gt;&lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;ilya.r&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Montreal, Quebec&lt;/span&gt;&lt;/p&gt;
       &lt;p class="photo portrait"&gt;&lt;span class="img-desc"&gt;[A tall photo of Shane and Ilya in matching aprons, both covered in flour]&lt;/span&gt;&lt;/p&gt;
       &lt;div class="stats"&gt;
         &lt;details class="stat likes tog"&gt;
@@ -530,7 +546,7 @@
     &lt;div class="mob ig post"&gt;
       &lt;p class="top"&gt;
         &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
-        &lt;span class="avatar colour7"&gt;KG&lt;/span&gt;
+        &lt;span class="avatar colour7"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;KG&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
         &lt;span class="who"&gt;smudged.charcoal&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
         &lt;span class="lock ic ic-lock"&gt;&amp;#128274;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
         &lt;span&gt;Toronto, Ontario&lt;/span&gt;
@@ -549,7 +565,9 @@
       &lt;p class="top"&gt;
         &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
         &lt;span class="avatar"&gt;
-          &lt;span class="pfp"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of Gemma, a close-up photo of a rose"&gt;&lt;/span&gt;
+          &lt;span class="pfp"&gt;
+            &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of Gemma, a close-up photo of a rose"&gt;
+          &lt;/span&gt;
         &lt;/span&gt;
         &lt;span class="who"&gt;gemma_bakes&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
         &lt;span&gt;Toronto, Ontario&lt;/span&gt;
@@ -570,7 +588,7 @@
 
 <h3>The Container</h3>
 
-<p>Every Instagram post in this chapter sits in a feed, the same way every iMessage sits in its chat window. The feed is an <code>ig-feed app</code> box with a theme, with an <code>app-screen</code> box inside it that holds everything that scrolls: the top bar, the Stories row and the posts, in that order. The top bar and the Stories row are optional, so leave them out if you only want the posts:</p>
+<p>Instagram posts usually sit in a feed. The module class is <code>ig</code>: each post is a <code>mob ig post</code> box, and the feed is an <code>ig-feed app</code> box with a theme, with an <code>app-screen</code> box inside it that holds everything that scrolls: the top bar, the Stories row and the posts, in that order. The top bar and the Stories row are optional, so leave them out if you only want the posts:</p>
 
 <pre><code>&lt;div class="ig-feed app"&gt;
   &lt;div class="app-screen"&gt;
@@ -596,7 +614,7 @@
 
 <h5>The Top Bar</h5>
 
-<p>The top bar is an <code>header</code> line, with the + on the left, the logo in the middle and the heart on the right. The logo is a picture, and the word typed inside it is for readers with the workskin off. The little red dot on the heart means there's something new, so leave out the <code>badge</code> span if there isn't:</p>
+<p>The top bar is a <code>header</code> line, with the + on the left, the logo in the middle and the heart on the right. The logo is a picture, and the word typed inside it is for readers with the workskin off. The little red dot on the heart means there's something new, so leave out the <code>badge</code> span if there isn't:</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
@@ -661,7 +679,9 @@
         <span class="ig-story-name">luca.grams</span>
       </p>
       <p class="ig-story">
-        <span class="avatar"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"></span></span>
+        <span class="avatar">
+          <span class="pfp"><img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"></span>
+        </span>
         <span class="ig-story-name">scott.h</span>
       </p>
     </div>
@@ -695,7 +715,9 @@
     &lt;span class="ig-story-name"&gt;luca.grams&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="ig-story"&gt;
-    &lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="avatar"&gt;
+      &lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"&gt;&lt;/span&gt;
+    &lt;/span&gt;
     &lt;span class="ig-story-name"&gt;scott.h&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
@@ -709,7 +731,7 @@
 &lt;/div&gt;</code></pre>
 
 <details>
-<summary>Options: ring colours, your own circle, and pictures</summary>
+<summary>Options: ring colours, the point of view (POV) character's circle, and pictures</summary>
 
 <ul>
   <li>With nothing added, the circle gets the colourful ring of a new story. Add <code>close</code> for the green ring of a Close Friends story, or <code>plain</code> for no ring at all.</li>
@@ -735,9 +757,9 @@
 <div class="mob ig post">
   <p class="top">
     <span class="menu ic ic-ig-lines">&#8801;</span>
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-rose"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span><span class="hide"> - </span>
     <span>Ottawa, Ontario</span>
   </p>
@@ -972,7 +994,7 @@
 
 <h4>The Photo</h4>
 
-<p>Host the photo somewhere else and put it in an <code>photo</code> box that also has <code>real</code>, with your link in <code>src</code> and a description in <code>alt</code>:</p>
+<p>Host the photo somewhere else and put it in a <code>photo</code> box that also has <code>real</code>, with your link in <code>src</code> and a description in <code>alt</code>:</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
@@ -1078,9 +1100,9 @@
     <div class="mob ig post">
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
-        <span class="avatar">
+        <span class="avatar"><span class="hide">Profile picture </span>
           <span class="pfp pfp-rose"></span>
-        </span>
+        </span><span class="hide">, </span>
         <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span><span class="hide"> - </span>
         <span>Ottawa, Ontario</span>
       </p>
@@ -1178,9 +1200,9 @@
     <div class="mob ig post">
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
-        <span class="avatar">
+        <span class="avatar"><span class="hide">Profile picture </span>
           <span class="pfp pfp-rose"></span>
-        </span>
+        </span><span class="hide">, </span>
         <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span><span class="hide"> - </span>
         <span>Ottawa, Ontario</span>
       </p>
@@ -1249,9 +1271,9 @@
     <div class="mob ig post">
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
-        <span class="avatar">
+        <span class="avatar"><span class="hide">Profile picture </span>
           <span class="pfp pfp-rose"></span>
-        </span>
+        </span><span class="hide">, </span>
         <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span><span class="hide"> - </span>
         <span>Ottawa, Ontario</span>
       </p>
@@ -1300,7 +1322,9 @@
           </p>
           <p class="ig-person">
             <span class="ig-following blue">Follow</span>
-            <span class="avatar"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"></span></span>
+            <span class="avatar">
+              <span class="pfp"><img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"></span>
+            </span>
             <span class="who"><span class="handle">scott.hunter</span></span>
             <span class="ig-person-name">Scott Hunter</span>
           </p>
@@ -1371,7 +1395,9 @@
     &lt;/p&gt;
     &lt;p class="ig-person"&gt;
       &lt;span class="ig-following blue"&gt;Follow&lt;/span&gt;
-      &lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="avatar"&gt;
+        &lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"&gt;&lt;/span&gt;
+      &lt;/span&gt;
       &lt;span class="who"&gt;&lt;span class="handle"&gt;scott.hunter&lt;/span&gt;&lt;/span&gt;
       &lt;span class="ig-person-name"&gt;Scott Hunter&lt;/span&gt;
     &lt;/p&gt;
@@ -1406,7 +1432,7 @@
 
 <h5>A Person in the List</h5>
 
-<p>Each person is one <code>ig-person</code> line: the button, their picture, their username in an <code>who</code> span (with a verified tick straight after it if they have one) and their name in grey underneath:</p>
+<p>Each person is one <code>ig-person</code> line: the button, their picture, their username in a <code>who</code> span (with a verified tick straight after it if they have one) and their name in grey underneath:</p>
 
 <pre><code>&lt;p class="ig-person"&gt;
   &lt;span class="ig-following"&gt;Following&lt;/span&gt;
@@ -1421,7 +1447,9 @@
 
 <pre><code>&lt;p class="ig-person"&gt;
   &lt;span class="ig-following blue"&gt;Follow&lt;/span&gt;
-  &lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="avatar"&gt;
+    &lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"&gt;&lt;/span&gt;
+  &lt;/span&gt;
   &lt;span class="who"&gt;&lt;span class="handle"&gt;scott.hunter&lt;/span&gt;&lt;/span&gt;
   &lt;span class="ig-person-name"&gt;Scott Hunter&lt;/span&gt;
 &lt;/p&gt;</code></pre>
@@ -1451,9 +1479,9 @@
     <div class="mob ig post">
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
-        <span class="avatar story">
+        <span class="avatar story"><span class="hide">Profile picture </span>
           <span class="pfp pfp-ilya acc-shanewife"></span>
-        </span>
+        </span><span class="hide">, </span>
         <span class="who"><span class="handle pfp-ilya acc-shanewife"><span class="hide">hollanderswife</span></span></span><span class="hide"> - </span>
         <span class="follow">Follow</span><span class="hide"> - </span>
         <span>&#9835; Boney M. - Rasputin</span>
@@ -1464,9 +1492,9 @@
 
 <pre><code>&lt;p class="top"&gt;
   &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
-  &lt;span class="avatar story"&gt;
+  &lt;span class="avatar story"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
     &lt;span class="pfp pfp-ilya acc-shanewife"&gt;&lt;/span&gt;
-  &lt;/span&gt;
+  &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="who"&gt;&lt;span class="handle pfp-ilya acc-shanewife"&gt;&lt;span class="hide"&gt;hollanderswife&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
   &lt;span class="follow"&gt;Follow&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
   &lt;span&gt;&amp;#9835; Boney M. - Rasputin&lt;/span&gt;
@@ -1475,7 +1503,7 @@
 <details>
 <summary>Options: a verified tick</summary>
 
-<p>A verified account gets the blue tick straight after the name, before the Follow link if there is one. Put an <code>tick</code> span after the <code>who</code>, like scott.h's post in the example at the top of the chapter:</p>
+<p>A verified account gets the blue tick straight after the name, before the Follow link if there is one. Put a <code>tick</code> span after the <code>who</code>, like scott.h's post in the example at the top of the chapter:</p>
 
 <pre><code>&lt;span class="who"&gt;scott.h&lt;/span&gt;
 &lt;span class="hide"&gt; &lt;/span&gt;
@@ -1500,9 +1528,9 @@
     <div class="mob ig post">
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
-        <span class="avatar">
+        <span class="avatar"><span class="hide">Profile picture </span>
           <span class="pfp pfp-rose"></span>
-        </span>
+        </span><span class="hide">, </span>
         <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span><span class="hide"> - </span>
         <span>Ottawa, Ontario</span>
       </p>
@@ -1512,9 +1540,9 @@
 
 <pre><code>&lt;p class="top"&gt;
   &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
-  &lt;span class="avatar"&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
     &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
-  &lt;/span&gt;
+  &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="who"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
   &lt;span&gt;Ottawa, Ontario&lt;/span&gt;
 &lt;/p&gt;</code></pre>
@@ -1531,9 +1559,9 @@
     <div class="mob ig post">
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
-        <span class="avatar">
+        <span class="avatar"><span class="hide">Profile picture </span>
           <span class="pfp pfp-shane"></span>
-        </span>
+        </span><span class="hide">, </span>
         <span class="who">shanehollanderhoc…</span><span class="hide"> </span>
         <span class="tick ic ic-verified">&#10003;</span><span class="hide"> - </span>
         <span>Ottawa, Ontario</span>
@@ -1544,9 +1572,9 @@
 
 <pre><code>&lt;p class="top"&gt;
   &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
-  &lt;span class="avatar"&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
     &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
-  &lt;/span&gt;
+  &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="who"&gt;shanehollanderhoc…&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
   &lt;span class="tick ic ic-verified"&gt;&amp;#10003;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
   &lt;span&gt;Ottawa, Ontario&lt;/span&gt;
@@ -1561,12 +1589,12 @@
 <div class="ig-feed app">
   <div class="app-screen">
     <div class="mob ig post">
-      <p class="top"><span class="menu ic ic-ig-lines">&#8801;</span><span class="avatars"><span class="avatar"><span class="pfp pfp-shane"></span></span><span class="avatar"><span class="pfp pfp-ilya"></span></span></span><span class="who"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span> and <span class="who"><span class="handle pfp-ilya"><span class="hide">ilya.r</span></span></span><span class="hide"> - </span><span>Montreal, Quebec</span></p>
+      <p class="top"><span class="menu ic ic-ig-lines">&#8801;</span><span class="avatars"><span class="hide">Profile pictures </span><span class="avatar"><span class="pfp pfp-shane"></span></span><span class="avatar"><span class="pfp pfp-ilya"></span></span></span><span class="hide">, </span><span class="who"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span> and <span class="who"><span class="handle pfp-ilya"><span class="hide">ilya.r</span></span></span><span class="hide"> - </span><span>Montreal, Quebec</span></p>
     </div>
   </div>
 </div>
 
-<pre><code>&lt;p class="top"&gt;&lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;&lt;span class="avatars"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; and &lt;span class="who"&gt;&lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;ilya.r&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Montreal, Quebec&lt;/span&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="top"&gt;&lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;&lt;span class="avatars"&gt;&lt;span class="hide"&gt;Profile pictures &lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; and &lt;span class="who"&gt;&lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;ilya.r&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Montreal, Quebec&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <details>
 <summary>Options: more than two accounts, and initials</summary>
@@ -1576,12 +1604,12 @@
 <div class="ig-feed app">
   <div class="app-screen">
     <div class="mob ig post">
-      <p class="top"><span class="menu ic ic-ig-lines">&#8801;</span><span class="avatars"><span class="avatar"><span class="pfp pfp-shane"></span></span><span class="avatar"><span class="pfp pfp-ilya"></span></span></span><span class="who"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span> and 2 others<span class="hide"> (ilya.r, RoseLandry) - </span><span>Montreal, Quebec</span></p>
+      <p class="top"><span class="menu ic ic-ig-lines">&#8801;</span><span class="avatars"><span class="hide">Profile pictures </span><span class="avatar"><span class="pfp pfp-shane"></span></span><span class="avatar"><span class="pfp pfp-ilya"></span></span></span><span class="hide">, </span><span class="who"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span> and 2 others<span class="hide"> (ilya.r, RoseLandry) - </span><span>Montreal, Quebec</span></p>
     </div>
   </div>
 </div>
 
-<pre><code>&lt;p class="top"&gt;&lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;&lt;span class="avatars"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; and 2 others&lt;span class="hide"&gt; (ilya.r, RoseLandry) - &lt;/span&gt;&lt;span&gt;Montreal, Quebec&lt;/span&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="top"&gt;&lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;&lt;span class="avatars"&gt;&lt;span class="hide"&gt;Profile pictures &lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt; and 2 others&lt;span class="hide"&gt; (ilya.r, RoseLandry) - &lt;/span&gt;&lt;span&gt;Montreal, Quebec&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <p>Initials work in the collab circles too, like <code>&lt;span class="avatar colour3"&gt;RL&lt;/span&gt;</code>.</p>
 
@@ -1597,7 +1625,9 @@
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
         <span class="follow btn ic ic-ig-follow">Follow</span>
-        <span class="avatar"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"></span></span>
+        <span class="avatar">
+          <span class="pfp"><img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"></span>
+        </span>
         <span class="who">scott.h</span><span class="hide"> </span>
         <span class="tick ic ic-verified">&#10003;</span><span class="hide"> - </span>
         <span>New York, New York</span>
@@ -1609,7 +1639,9 @@
 <pre><code>&lt;p class="top"&gt;
   &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
   &lt;span class="follow btn ic ic-ig-follow"&gt;Follow&lt;/span&gt;
-  &lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="avatar"&gt;
+    &lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"&gt;&lt;/span&gt;
+  &lt;/span&gt;
   &lt;span class="who"&gt;scott.h&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
   &lt;span class="tick ic ic-verified"&gt;&amp;#10003;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
   &lt;span&gt;New York, New York&lt;/span&gt;
@@ -1624,7 +1656,7 @@
     <div class="mob ig post">
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
-        <span class="avatar colour7">KG</span>
+        <span class="avatar colour7"><span class="hide">Profile picture </span>KG</span><span class="hide">, </span>
         <span class="who">smudged.charcoal</span><span class="hide"> </span>
         <span class="lock ic ic-lock">&#128274;</span><span class="hide"> - </span>
         <span>Toronto, Ontario</span>
@@ -1645,7 +1677,7 @@
 <details><summary>The full HTML for this example</summary>
 <pre><code>&lt;p class="top"&gt;
   &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
-  &lt;span class="avatar colour7"&gt;KG&lt;/span&gt;
+  &lt;span class="avatar colour7"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;KG&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="who"&gt;smudged.charcoal&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
   &lt;span class="lock ic ic-lock"&gt;&amp;#128274;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
   &lt;span&gt;Toronto, Ontario&lt;/span&gt;
@@ -1682,7 +1714,7 @@
   <div class="app-screen">
     <div class="mob ig post">
       <p class="top">
-        <span class="avatar colour3">SC</span>
+        <span class="avatar colour3"><span class="hide">Profile picture </span>SC</span><span class="hide">, </span>
         <span class="who">scott.h</span>
       </p>
     </div>
@@ -1690,7 +1722,7 @@
 </div>
 
 <pre><code>&lt;p class="top"&gt;
-  &lt;span class="avatar colour3"&gt;SC&lt;/span&gt;
+  &lt;span class="avatar colour3"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;SC&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="who"&gt;scott.h&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
@@ -1718,9 +1750,9 @@
   <div class="app-screen">
     <div class="mob ig post">
       <p class="top">
-        <span class="avatar">
+        <span class="avatar"><span class="hide">Profile picture </span>
           <span class="pfp pfp-rose"></span>
-        </span>
+        </span><span class="hide">, </span>
         <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span><span class="hide"> </span>
       </p>
     </div>
@@ -1728,16 +1760,16 @@
 </div>
 
 <pre><code>&lt;p class="top"&gt;
-  &lt;span class="avatar"&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
     &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
-  &lt;/span&gt;
+  &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="who"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
 
 <h4>Uploading a Profile Pic</h4>
 
-<p>Profiles are optional, so an account that only turns up once doesn't need one. Put the picture tag in the <code>avatar</code> and type the account name in an <code>who</code> span after it. The faces in the "Liked by" line work the same way, with a picture tag in each <code>face</code>, and the names on the caption and comments are typed in <code>&lt;b&gt;</code>:</p>
+<p>Profiles are optional, so an account that only turns up once doesn't need one. Put the picture tag in the <code>avatar</code> and type the account name in a <code>who</code> span after it. The faces in the "Liked by" line work the same way, with a picture tag in each <code>face</code>, and the names on the caption and comments are typed in <code>&lt;b&gt;</code>:</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
@@ -1745,7 +1777,9 @@
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
         <span class="avatar">
-          <span class="pfp"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of Gemma, a close-up photo of a rose"></span>
+          <span class="pfp">
+            <img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of Gemma, a close-up photo of a rose">
+          </span>
         </span>
         <span class="who">gemma_bakes</span><span class="hide"> - </span>
         <span>Toronto, Ontario</span>
@@ -1764,7 +1798,9 @@
 <pre><code>&lt;p class="top"&gt;
   &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
   &lt;span class="avatar"&gt;
-    &lt;span class="pfp"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of Gemma, a close-up photo of a rose"&gt;&lt;/span&gt;
+    &lt;span class="pfp"&gt;
+      &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of Gemma, a close-up photo of a rose"&gt;
+    &lt;/span&gt;
   &lt;/span&gt;
   &lt;span class="who"&gt;gemma_bakes&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
   &lt;span&gt;Toronto, Ontario&lt;/span&gt;
@@ -1777,7 +1813,7 @@
 &lt;p class="time"&gt;1 hour ago&lt;/p&gt;</code></pre>
 </details>
 
-<p>The new part is the picture tag in a <code>pfp</code> span, with the name typed in an <code>who</code> span after it. On the account line:</p>
+<p>The new part is the picture tag in a <code>pfp</code> span, with the name typed in a <code>who</code> span after it. On the account line:</p>
 
 <pre><code>&lt;p class="top"&gt;
   &lt;span class="avatar"&gt;
@@ -1795,12 +1831,12 @@
 <ul>
   <li>The names are typed, so they show whether the workskin is on or off, with no hidden copy needed.</li>
   <li>A wide picture needs <code>class=&quot;landscape&quot;</code> on the picture tag, like the second and third faces, or it won't fill its circle.</li>
-  <li>Instagram DMs don't show profile pictures, so in a group DM a stranger only needs their name typed in a <code>who</code> line, and a character with a profile can take theirs from it (see Group Chats, below).</li>
+  <li>In a group DM, a stranger's picture goes in the <code>avatar</code> at the start of their <code>row</code> the same way, with their name typed in the <code>who</code> line (see Group Chats, below).</li>
 </ul>
 
 <h3>Instagram DMs</h3>
 
-<p>Here are three DMs you can build: a message between two people, a group chat, and a chat full of shared posts and links. As before, the full HTML is underneath each, and the rest of this section takes it apart.</p>
+<p>Here are three DMs you can build: a message between two people, a group chat, and a chat full of shared posts and links. Each has its HTML underneath for you to copy and change, and the sections below take them apart.</p>
 
 <h4>A One-to-One DM</h4>
 
@@ -1809,9 +1845,9 @@
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
     </span><span class="hide"> </span>
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-shane"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="chat-name">shane.h</span><span class="hide"> - </span>
     <span>Active now</span><span class="hide"> </span>
     <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="hide"> </span><span class="ic ic-video">&#127909;</span></span>
@@ -1829,7 +1865,7 @@
         <span class="ic ic-share"></span>
       </p>
       <p class="top">
-        <span class="avatar">
+        <span class="avatar"><span class="hide">Profile picture </span>
           <span class="pfp pfp-shane"></span>
         </span><span class="hide"><em>Ilya</em> shared a post from </span>
         <span class="who"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span><span class="hide">:</span>
@@ -1851,7 +1887,7 @@
       </p>
     </div>
     <p class="msg in voice">
-      <span class="hide"><em>Shane:</em> </span>
+      <span class="hide"><em>Shane:</em> [Voice message] </span>
       <span class="play ic ic-play">&#9654;</span>
       <span class="wave"></span>
       <span class="length">0:09</span>
@@ -1879,9 +1915,9 @@
     &lt;span class="back"&gt;
       &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
     &lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;span class="avatar"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
       &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
-    &lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="chat-name"&gt;shane.h&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
     &lt;span&gt;Active now&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;/span&gt;
@@ -1899,7 +1935,7 @@
         &lt;span class="ic ic-share"&gt;&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="top"&gt;
-        &lt;span class="avatar"&gt;
+        &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
           &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
         &lt;/span&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya&lt;/em&gt; shared a post from &lt;/span&gt;
         &lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
@@ -1921,7 +1957,7 @@
       &lt;/p&gt;
     &lt;/div&gt;
     &lt;p class="msg in voice"&gt;
-      &lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;
+      &lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; [Voice message] &lt;/span&gt;
       &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
       &lt;span class="wave"&gt;&lt;/span&gt;
       &lt;span class="length"&gt;0:09&lt;/span&gt;
@@ -1950,10 +1986,10 @@
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
     </span><span class="hide"> </span>
-    <span class="avatars">
+    <span class="avatars"><span class="hide">Profile pictures </span>
       <span class="avatar"><span class="pfp pfp-rose"></span></span>
       <span class="avatar"><span class="pfp pfp-shane"></span></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="chat-name">gala committee 🥂<span class="igdm-drop"></span></span><span class="hide"> - </span>
     <span>2 active 2h ago</span><span class="hide"> </span>
     <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="hide"> </span><span class="ic ic-video">&#127909;</span></span>
@@ -1988,8 +2024,10 @@
       <p class="msg in">bring a tupperware</p>
     </div>
     <div class="row">
-      <p class="avatar"><span class="pfp pfp-hayden"></span></p>
-      <p class="who">hayden.pike<span class="hide">:</span></p>
+      <p class="avatar">
+        <span class="pfp pfp-hayden"></span>
+      </p>
+      <p class="who"><span class="handle pfp-hayden"><span class="hide">hayden.pike</span></span><span class="hide">:</span></p>
       <p class="msg in">save me some</p>
     </div>
     <p class="msg out"><span class="hide"><em>Ilya:</em> </span>I already ate half of it</p>
@@ -2024,10 +2062,10 @@
     &lt;span class="back"&gt;
       &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
     &lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;span class="avatars"&gt;
+    &lt;span class="avatars"&gt;&lt;span class="hide"&gt;Profile pictures &lt;/span&gt;
       &lt;span class="avatar"&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt;
       &lt;span class="avatar"&gt;&lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;&lt;/span&gt;
-    &lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="chat-name"&gt;gala committee 🥂&lt;span class="igdm-drop"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
     &lt;span&gt;2 active 2h ago&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;/span&gt;
@@ -2062,8 +2100,10 @@
       &lt;p class="msg in"&gt;bring a tupperware&lt;/p&gt;
     &lt;/div&gt;
     &lt;div class="row"&gt;
-      &lt;p class="avatar"&gt;&lt;span class="pfp pfp-hayden"&gt;&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="who"&gt;hayden.pike&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-hayden"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who"&gt;&lt;span class="handle pfp-hayden"&gt;&lt;span class="hide"&gt;hayden.pike&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
       &lt;p class="msg in"&gt;save me some&lt;/p&gt;
     &lt;/div&gt;
     &lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I already ate half of it&lt;/p&gt;
@@ -2096,9 +2136,9 @@
 
 <div class="mob igdm">
   <p class="mob-header">
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-rose"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="chat-name"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span><span class="hide"> - </span>
     <span>Active 5m ago</span>
   </p>
@@ -2110,7 +2150,7 @@
         <span class="ic ic-save"></span>
       </p>
       <p class="top">
-        <span class="avatar colour3">FH</span><span class="hide"><em>Rose</em> shared a post from </span>
+        <span class="avatar colour3"><span class="hide">Profile picture </span>FH</span><span class="hide"><em>Rose</em> shared a post from </span>
         <span class="who">fakehockeynews</span><span class="hide">:</span>
       </p>
       <p class="photo real"><img src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"></p>
@@ -2119,7 +2159,7 @@
     <p class="reply out">You replied</p>
     <div class="post out quoted">
       <p class="top">
-        <span class="avatar colour3">FH</span><span class="hide">[Replying to a post from </span>
+        <span class="avatar colour3"><span class="hide">Profile picture </span>FH</span><span class="hide">[Replying to a post from </span>
         <span class="who">fakehockeynews</span><span class="hide">]</span>
       </p>
       <p class="photo real"><img src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"></p>
@@ -2132,7 +2172,7 @@
         <span class="ic ic-save"></span>
       </p>
       <p class="top">
-        <span class="avatar">
+        <span class="avatar"><span class="hide">Profile picture </span>
           <span class="pfp pfp-rose"></span>
         </span><span class="hide"><em>Rose</em> shared a post from </span>
         <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span><span class="hide">:</span>
@@ -2161,7 +2201,7 @@
         <span class="ic ic-save"></span>
       </p>
       <p class="top">
-        <span class="avatar colour5">PD</span><span class="hide"><em>Rose</em> shared a reel from </span>
+        <span class="avatar colour5"><span class="hide">Profile picture </span>PD</span><span class="hide"><em>Rose</em> shared a reel from </span>
         <span class="who">puppiesdaily</span><span class="hide">:</span>
       </p>
       <p class="photo real"><img src="https://images.squidge.org/images/2026/12/05/Black_puppy.jpg" alt="A black puppy looking up"></p>
@@ -2200,9 +2240,9 @@
 
 <pre><code>&lt;div class="mob igdm"&gt;
   &lt;p class="mob-header"&gt;
-    &lt;span class="avatar"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
       &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
-    &lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="chat-name"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
     &lt;span&gt;Active 5m ago&lt;/span&gt;
   &lt;/p&gt;
@@ -2214,7 +2254,7 @@
         &lt;span class="ic ic-save"&gt;&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="top"&gt;
-        &lt;span class="avatar colour3"&gt;FH&lt;/span&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose&lt;/em&gt; shared a post from &lt;/span&gt;
+        &lt;span class="avatar colour3"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;FH&lt;/span&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose&lt;/em&gt; shared a post from &lt;/span&gt;
         &lt;span class="who"&gt;fakehockeynews&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="photo real"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"&gt;&lt;/p&gt;
@@ -2223,7 +2263,7 @@
     &lt;p class="reply out"&gt;You replied&lt;/p&gt;
     &lt;div class="post out quoted"&gt;
       &lt;p class="top"&gt;
-        &lt;span class="avatar colour3"&gt;FH&lt;/span&gt;&lt;span class="hide"&gt;[Replying to a post from &lt;/span&gt;
+        &lt;span class="avatar colour3"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;FH&lt;/span&gt;&lt;span class="hide"&gt;[Replying to a post from &lt;/span&gt;
         &lt;span class="who"&gt;fakehockeynews&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="photo real"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"&gt;&lt;/p&gt;
@@ -2236,7 +2276,7 @@
         &lt;span class="ic ic-save"&gt;&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="top"&gt;
-        &lt;span class="avatar"&gt;
+        &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
           &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
         &lt;/span&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose&lt;/em&gt; shared a post from &lt;/span&gt;
         &lt;span class="who"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
@@ -2265,7 +2305,7 @@
         &lt;span class="ic ic-save"&gt;&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="top"&gt;
-        &lt;span class="avatar colour5"&gt;PD&lt;/span&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose&lt;/em&gt; shared a reel from &lt;/span&gt;
+        &lt;span class="avatar colour5"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;PD&lt;/span&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose&lt;/em&gt; shared a reel from &lt;/span&gt;
         &lt;span class="who"&gt;puppiesdaily&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="photo real"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Black_puppy.jpg" alt="A black puppy looking up"&gt;&lt;/p&gt;
@@ -2307,18 +2347,18 @@
 
 <div class="mob igdm">
   <p class="mob-header">
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-shane"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="chat-name">shane.h</span><span class="hide"> - </span>
     <span>Active now</span>
   </p>
 </div>
 
 <pre><code>&lt;p class="mob-header"&gt;
-  &lt;span class="avatar"&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
     &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
-  &lt;/span&gt;
+  &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="chat-name"&gt;shane.h&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
   &lt;span&gt;Active now&lt;/span&gt;
 &lt;/p&gt;</code></pre>
@@ -2327,18 +2367,18 @@
 
 <div class="mob igdm">
   <p class="mob-header">
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-shane"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="chat-name"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span><span class="hide"> - </span>
     <span>Active now</span>
   </p>
 </div>
 
 <pre><code>&lt;p class="mob-header"&gt;
-  &lt;span class="avatar"&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
     &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
-  &lt;/span&gt;
+  &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="chat-name"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
   &lt;span&gt;Active now&lt;/span&gt;
 &lt;/p&gt;</code></pre>
@@ -2351,9 +2391,9 @@
 <p>A name from a profile is filled in by the skin, from the handle span, so you can't shorten it inside the span. Swap the whole handle span for the name typed out, cut short with "…". Keep the picture span, so the picture still comes from the profile. Here's Shane's header with the name from his profile:</p>
 
 <pre><code>&lt;p class="mob-header"&gt;
-  &lt;span class="avatar"&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
     &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
-  &lt;/span&gt;
+  &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="chat-name"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
   &lt;span&gt;Active now&lt;/span&gt;
 &lt;/p&gt;</code></pre>
@@ -2362,18 +2402,18 @@
 
 <div class="mob igdm">
   <p class="mob-header">
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-shane"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="chat-name">shanehollanderh…<span class="hide"> </span><span class="tick ic ic-verified">&#10003;</span></span><span class="hide"> - </span>
     <span>Active now</span>
   </p>
 </div>
 
 <pre><code>&lt;p class="mob-header"&gt;
-  &lt;span class="avatar"&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
     &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
-  &lt;/span&gt;
+  &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="chat-name"&gt;shanehollanderh…&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="tick ic ic-verified"&gt;&amp;#10003;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
   &lt;span&gt;Active now&lt;/span&gt;
 &lt;/p&gt;</code></pre>
@@ -2385,10 +2425,10 @@
 
 <div class="mob igdm">
   <p class="mob-header">
-    <span class="avatars">
+    <span class="avatars"><span class="hide">Profile pictures </span>
       <span class="avatar"><span class="pfp pfp-rose"></span></span>
       <span class="avatar"><span class="pfp pfp-hayden"></span></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="chat-name">gala committee 🥂<span class="igdm-drop"></span></span><span class="hide"> - </span>
     <span>2 active 2h ago</span>
   </p>
@@ -2414,10 +2454,10 @@
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
     </span><span class="hide"> </span>
-    <span class="avatars">
+    <span class="avatars"><span class="hide">Profile pictures </span>
       <span class="avatar"><span class="pfp pfp-rose"></span></span>
       <span class="avatar"><span class="pfp pfp-shane"></span></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="chat-name">gala committee 🥂<span class="igdm-drop"></span></span><span class="hide"> - </span>
     <span>2 active 2h ago</span><span class="hide"> </span>
     <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="hide"> </span><span class="ic ic-video">&#127909;</span></span>
@@ -2452,8 +2492,10 @@
       <p class="msg in">bring a tupperware</p>
     </div>
     <div class="row">
-      <p class="avatar"><span class="pfp pfp-hayden"></span></p>
-      <p class="who">hayden.pike<span class="hide">:</span></p>
+      <p class="avatar">
+        <span class="pfp pfp-hayden"></span>
+      </p>
+      <p class="who"><span class="handle pfp-hayden"><span class="hide">hayden.pike</span></span><span class="hide">:</span></p>
       <p class="msg in">save me some</p>
     </div>
     <p class="msg out"><span class="hide"><em>Ilya:</em> </span>I already ate half of it</p>
@@ -2489,10 +2531,10 @@
     &lt;span class="back"&gt;
       &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
     &lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;span class="avatars"&gt;
+    &lt;span class="avatars"&gt;&lt;span class="hide"&gt;Profile pictures &lt;/span&gt;
       &lt;span class="avatar"&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt;
       &lt;span class="avatar"&gt;&lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;&lt;/span&gt;
-    &lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="chat-name"&gt;gala committee 🥂&lt;span class="igdm-drop"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
     &lt;span&gt;2 active 2h ago&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;/span&gt;
@@ -2527,8 +2569,10 @@
       &lt;p class="msg in"&gt;bring a tupperware&lt;/p&gt;
     &lt;/div&gt;
     &lt;div class="row"&gt;
-      &lt;p class="avatar"&gt;&lt;span class="pfp pfp-hayden"&gt;&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="who"&gt;hayden.pike&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-hayden"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who"&gt;&lt;span class="handle pfp-hayden"&gt;&lt;span class="hide"&gt;hayden.pike&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
       &lt;p class="msg in"&gt;save me some&lt;/p&gt;
     &lt;/div&gt;
     &lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I already ate half of it&lt;/p&gt;
@@ -2564,9 +2608,9 @@
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
     </span><span class="hide"> </span>
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-shane"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="chat-name">shane.h</span><span class="hide"> - </span>
     <span>Active now</span><span class="hide"> </span>
     <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="hide"> </span><span class="ic ic-video">&#127909;</span></span>
@@ -2666,7 +2710,7 @@
         <span class="ic ic-save"></span>
       </p>
       <p class="top">
-        <span class="avatar colour3">FH</span><span class="hide"><em>Rose</em> shared a post from </span>
+        <span class="avatar colour3"><span class="hide">Profile picture </span>FH</span><span class="hide"><em>Rose</em> shared a post from </span>
         <span class="who">fakehockeynews</span><span class="hide">:</span>
       </p>
       <p class="photo real"><img src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"></p>
@@ -2681,7 +2725,7 @@
     &lt;span class="ic ic-save"&gt;&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar colour3"&gt;FH&lt;/span&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose&lt;/em&gt; shared a post from &lt;/span&gt;
+    &lt;span class="avatar colour3"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;FH&lt;/span&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose&lt;/em&gt; shared a post from &lt;/span&gt;
     &lt;span class="who"&gt;fakehockeynews&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="photo real"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"&gt;&lt;/p&gt;
@@ -2698,7 +2742,7 @@
         <span class="ic ic-save"></span>
       </p>
       <p class="top">
-        <span class="avatar">
+        <span class="avatar"><span class="hide">Profile picture </span>
           <span class="pfp pfp-rose"></span>
         </span><span class="hide"><em>Rose</em> shared a post from </span>
         <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span><span class="hide">:</span>
@@ -2731,7 +2775,7 @@
     &lt;span class="ic ic-save"&gt;&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
       &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
     &lt;/span&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose&lt;/em&gt; shared a post from &lt;/span&gt;
     &lt;span class="who"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
@@ -2766,7 +2810,7 @@
         <span class="ic ic-save"></span>
       </p>
       <p class="top">
-        <span class="avatar colour5">PD</span><span class="hide"><em>Rose</em> shared a reel from </span>
+        <span class="avatar colour5"><span class="hide">Profile picture </span>PD</span><span class="hide"><em>Rose</em> shared a reel from </span>
         <span class="who">puppiesdaily</span><span class="hide">:</span>
       </p>
       <p class="photo real"><img src="https://images.squidge.org/images/2026/12/05/Black_puppy.jpg" alt="A black puppy looking up"></p>
@@ -2780,7 +2824,7 @@
     &lt;span class="ic ic-save"&gt;&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar colour5"&gt;PD&lt;/span&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose&lt;/em&gt; shared a reel from &lt;/span&gt;
+    &lt;span class="avatar colour5"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;PD&lt;/span&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose&lt;/em&gt; shared a reel from &lt;/span&gt;
     &lt;span class="who"&gt;puppiesdaily&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="photo real"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Black_puppy.jpg" alt="A black puppy looking up"&gt;&lt;/p&gt;
@@ -2795,7 +2839,7 @@
         <span class="ic ic-share"></span>
       </p>
       <p class="top">
-        <span class="avatar">
+        <span class="avatar"><span class="hide">Profile picture </span>
           <span class="pfp pfp-shane"></span>
         </span><span class="hide"><em>Ilya</em> shared a post from </span>
         <span class="who"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span><span class="hide">:</span>
@@ -2811,7 +2855,7 @@
     &lt;span class="ic ic-share"&gt;&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
       &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
     &lt;/span&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya&lt;/em&gt; shared a post from &lt;/span&gt;
     &lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
@@ -2929,7 +2973,7 @@
 <div class="mob igdm">
   <div class="mob-body">
     <p class="msg in voice">
-      <span class="hide"><em>Shane:</em> </span>
+      <span class="hide"><em>Shane:</em> [Voice message] </span>
       <span class="play ic ic-play">&#9654;</span>
       <span class="wave"></span>
       <span class="length">0:09</span>
@@ -2938,7 +2982,7 @@
 </div>
 
 <pre><code>&lt;p class="msg in voice"&gt;
-  &lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;
+  &lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; [Voice message] &lt;/span&gt;
   &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
   &lt;span class="wave"&gt;&lt;/span&gt;
   &lt;span class="length"&gt;0:09&lt;/span&gt;
@@ -2967,9 +3011,9 @@
 <p>The line is <code>reply</code> and the faded message is <code>quote</code>. Give them both the same <code>in</code> or <code>out</code> as the reply. Add <code>me</code> to the quote when the message being replied to is yours, so it fades from purple instead of grey. The wording in the app goes like this:</p>
 
 <ul>
-  <li>Someone replies to you: "Shane replied to you"</li>
-  <li>You reply to someone: "You replied to Shane"</li>
-  <li>You reply to yourself: "You replied to yourself"</li>
+  <li>Someone replies to the POV character: "Shane replied to you"</li>
+  <li>The POV character replies to someone: "You replied to Shane"</li>
+  <li>The POV character replies to themselves: "You replied to yourself"</li>
   <li>In a group, someone replies to someone else: "Rose replied to Shane"</li>
 </ul>
 
@@ -2992,7 +3036,7 @@
     <p class="reply out">You replied</p>
     <div class="post out quoted">
       <p class="top">
-        <span class="avatar colour3">FH</span><span class="hide">[Replying to a post from </span>
+        <span class="avatar colour3"><span class="hide">Profile picture </span>FH</span><span class="hide">[Replying to a post from </span>
         <span class="who">fakehockeynews</span><span class="hide">]</span>
       </p>
       <p class="photo real"><img src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"></p>
@@ -3005,7 +3049,7 @@
 <pre><code>&lt;p class="reply out"&gt;You replied&lt;/p&gt;
 &lt;div class="post out quoted"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar colour3"&gt;FH&lt;/span&gt;&lt;span class="hide"&gt;[Replying to a post from &lt;/span&gt;
+    &lt;span class="avatar colour3"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;FH&lt;/span&gt;&lt;span class="hide"&gt;[Replying to a post from &lt;/span&gt;
     &lt;span class="who"&gt;fakehockeynews&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="photo real"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"&gt;&lt;/p&gt;
@@ -3039,7 +3083,7 @@
 
 <h4>Edited Messages</h4>
 
-<p>Instagram puts a small grey "Edited" above a message that's been changed. Add an <code>edited</code> line straight before the message, with <code>out</code> for your point-of-view character's message or <code>in</code> for the other person's. Hover over or tap Ilya's message to see what it said before he changed it:</p>
+<p>Instagram puts a small grey "Edited" above a message that's been changed. Add an <code>edited</code> line straight before the message, with <code>out</code> for the POV character's message or <code>in</code> for the other person's. Hover over or tap Ilya's message to see what it said before he changed it:</p>
 
 <div class="mob igdm">
   <div class="mob-body">
@@ -3069,7 +3113,15 @@
 
 <h4>Group Chats</h4>
 
-<p>For a group, put the group's name in the header, with two pictures in an <code>avatars</code> span (see <a href="#heading">Instagram DM Window</a>). In the chat, Instagram puts each person's name above their first message and their picture beside their last one. To do that, wrap each run of messages from one person in a <code>row</code>: the picture first, then a <code>who</code> line with their name, then their messages. For a character with a profile, the picture and the name both come from it: a <code>pfp</code> span in the picture, and a handle span in the <code>who</code> line with the name typed inside it in a <code>hide</code> span. The picture always sits at the bottom of the run, however many messages there are:</p>
+<p>For a group, put the group's name in the header, with two pictures in an <code>avatars</code> span (see <a href="#heading">Instagram DM Window</a>). In the chat, Instagram puts each person's name above their first message and their picture beside their last one. To do that, wrap each run of messages from one person in a <code>row</code>, holding:</p>
+
+<ul>
+  <li>the picture first,</li>
+  <li>then a <code>who</code> line with their name,</li>
+  <li>then their messages.</li>
+</ul>
+
+<p>For a character with a profile, the picture and the name both come from it: a <code>pfp</code> span in the picture, and a handle span in the <code>who</code> line with the name typed inside it in a <code>hide</code> span. The picture always sits at the bottom of the run, however many messages there are:</p>
 
 <div class="mob igdm">
   <div class="mob-body">
@@ -3104,7 +3156,7 @@
 
 </details>
 
-<p>The name shows above the first message, so that one only gets a hidden colon after the name. Every message after it in the run keeps the full hidden label, so readers with the workskin off still know who sent it. Your own messages don't go in a row, because Instagram doesn't show your own picture.</p>
+<p>The name shows above the first message, so that one only gets a hidden colon after the name. Every message after it in the run keeps the full hidden label, so readers with the workskin off still know who sent it. The POV character's messages don't go in a row, because Instagram doesn't show their own picture.</p>
 
 <p>If someone hasn't got a profile, type their name in the <code>who</code> line, and their initials in the <code>avatar</code> with a colour from colour1 to colour10:</p>
 
@@ -3142,7 +3194,7 @@
   </div>
 </div>
 
-<p>The pill is a line of its own, a <code>reacts</code> paragraph straight after the message it belongs to. Add <code>out</code> under one of your own messages. For faces, put the emoji first and then an <code>avatar</code> span for each person, the same as anywhere else: a <code>pfp</code> span for a profile, or initials with a colour. The hidden "from" part tells readers with the workskin off who reacted:</p>
+<p>The pill is a line of its own, a <code>reacts</code> paragraph straight after the message it belongs to. Add <code>out</code> under one of the POV character's messages. For faces, put the emoji first and then an <code>avatar</code> span for each person, the same as anywhere else: a <code>pfp</code> span for a profile, or initials with a colour. The hidden "from" part tells readers with the workskin off who reacted:</p>
 
 <pre><code>&lt;div class="row"&gt;
   &lt;p class="avatar"&gt;

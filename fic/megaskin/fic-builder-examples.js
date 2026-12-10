@@ -81,7 +81,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "iMessage: a group chat",
-    cast: [{ name: "Shane", profile: "shane" }, { name: "Hayden", profile: "hayden" }, { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter" }, { name: "Max" }, { name: "Ryan" }, { name: "Wyatt" }, { name: "Ilya" }],
+    cast: [{ name: "Shane", profile: "shane" }, { name: "Hayden" }, { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter" }, { name: "Max" }, { name: "Ryan" }, { name: "Wyatt" }, { name: "Ilya" }],
     chat: { povCls: false, type: "imsg", pov: "Shane", group: true, title: "gays and europeans (and hayden)", sub: "iMessage group", bar: "typed", barText: "he cried because he scored. happy tears" },
     msgs: [
       ["sys", "Today 6:12 AM"],
@@ -166,17 +166,17 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Grindr: a chat",
-    cast: [{ name: "Ilya Rozanov", colour: "8" }, { name: "Luca", colour: "6" }],
-    chat: { type: "gr", pov: "Ilya Rozanov", sub: "282 feet away", online: true, bar: "typed", barText: "by the bar. green shirt" },
+    cast: [{ name: "Ilya", colour: "8" }, { name: "Luca", colour: "6" }],
+    chat: { type: "gr", pov: "Ilya", sub: "282 feet away", online: true, bar: "typed", barText: "by the bar. green shirt" },
     msgs: [["sys", "Thu, Dec 4"],
-      ["Ilya Rozanov", "You are in the caf\u00e9 by the rink?"],
-      ["Ilya Rozanov", "I can see the back of your head", { time: "9:41PM" }],
+      ["Ilya", "You are in the caf\u00e9 by the rink?"],
+      ["Ilya", "I can see the back of your head", { time: "9:41PM" }],
       ["Luca", "lol are you watching me right now", { time: "9:42PM", grLike: true }],
-      ["Ilya Rozanov", "Yes. You have mustard on your sleeve", { time: "9:43PM", reply: 3 }],
+      ["Ilya", "Yes. You have mustard on your sleeve", { time: "9:43PM", reply: 3 }],
       ["grtap", "Luca tapped you"],
-      ["Ilya Rozanov", "", { photos: [{ desc: "A selfie: one raised eyebrow and a coffee cup" }], grOnce: true, time: "9:44PM" }],
-      ["Ilya Rozanov", "", { photos: [{ desc: "Location: the caf\u00e9 by the rink, Saint-Laurent" }], grMap: true }],
-      ["Ilya Rozanov", "Come say hi properly", { time: "9:45PM" }]]
+      ["Ilya", "", { photos: [{ desc: "A selfie: one raised eyebrow and a coffee cup" }], grOnce: true, time: "9:44PM" }],
+      ["Ilya", "", { photos: [{ desc: "Location: the caf\u00e9 by the rink, Saint-Laurent" }], grMap: true }],
+      ["Ilya", "Come say hi properly", { time: "9:45PM" }]]
   },
   {
     label: "Grindr: a profile",
@@ -209,7 +209,8 @@ window.FB_EXAMPLES = [
       { name: "Shane Hollander is my babygirl", handle: "SharksSwim", pic: "https://images.squidge.org/images/2026/12/05/Goalie.png", alt: "Profile picture of SharksSwim, a hockey goalie" },
       { name: "Pace Off", handle: "Pace_Off_Puckers", pic: "https://images.squidge.org/images/2026/12/05/Goal.png", alt: "Profile picture of Pace_Off_Puckers, a hockey goal" },
       { name: "Geri", handle: "Geronimum", colour: "2", showInitials: false },
-      { name: "hayley", handle: "hockeyhayley", colour: "2" }
+      { name: "hayley", handle: "hockeyhayley", colour: "2" },
+      { name: "Montreal Sports Desk", handle: "MTLSportsDesk", colour: "4", initials: "MS" }
     ],
     chat: { type: "twfeed", app: "app", pov: "Ilya", povCls: true, tabs: "Metros Fans\nHockey Twitter" },
     msgs: [
@@ -222,6 +223,10 @@ window.FB_EXAMPLES = [
       ["Shane Hollander is my babygirl", "My Captain.", { time: "2h", photos: [{ url: MACK, alt: MACKALT }], locked: true, nameSpan: true, likeClick: false, replies: "12", likes: "230", views: "3.1K", saveClick: true }],
       ["Pace Off", "Last Metros game of the regular season and @SHollanderHockeyPlayer looks miserable.", { time: "3h", photos: [{ desc: "Shane Hollander looking tired at a press conference" }],
         likeClick: false, replies: "88", reposts: "402", likes: "2.4K", views: "61K", saveClick: true }],
+      ["Montreal Sports Desk", "Metros captain Shane Hollander skips media day for the second year running.", { time: "3h",
+        photos: [{ desc: "An empty chair behind a table of microphones, with a Metros name card" }],
+        link: { url: "mtlsportsdesk.com/metros-media-day", showUrl: true, title: "Hollander a no-show at media day, again", img: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", alt: "A blurred photo of a hockey game" },
+        likeClick: false, replies: "240", reposts: "96", likes: "517", views: "48K", saveClick: true }],
       ["Hockey Fan", "Ilya Rozanov you will always be famous to me", { time: "1h", vUrl: "https://player.vimeo.com/video/1169167060?badge=0&autopause=0&player_id=0&app_id=58479",
         vTitle: "Ilya Rozanov | Come Home", vDesc: "Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to \"Would You Come Home\" by Tyler Blackburn",
         likeClick: false, replies: "5", reposts: "19", likes: "210", views: "4K", saveClick: true }],
@@ -310,11 +315,16 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Classic Twitter: a 2016-19 timeline",
-    cast: [{ name: "Shane", profile: "shane" }, { name: "Zim", colour: "10", initials: "JZ", handle: "ZimBits" }, { name: "Holster", profile: "holster" }, { name: "Rose", profile: "rose" }, { name: "Stan", profile: "stan" }],
+    cast: [{ name: "Shane", profile: "shane" }, { name: "Zim", colour: "10", initials: "JZ", handle: "ZimBits" }, { name: "Holster", profile: "holster" }, { name: "Rose", profile: "rose" }, { name: "Stan", profile: "stan" },
+      { name: "Montreal Sports Desk", handle: "MTLSportsDesk", colour: "4", initials: "MS" }],
     chat: { type: "twfeed", era: "tw2016", pov: "Shane", badge: "3", twcNav: true },
     msgs: [
       ["Zim", "Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. #preseason", { verified: true, time: "3h", label: "Shane Hollander Retweeted",
         hasPics: true, photos: [{ url: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", alt: "A blurry photo of rookie camp on the ice" }], replies: "14", reposts: "52", likes: "310" }],
+      ["Montreal Sports Desk", "Rookie Shane Hollander skips his first media day.", { time: "2h",
+        hasPics: true, photos: [{ desc: "An empty chair behind a table of microphones, with a Metros name card" }],
+        link: { url: "mtlsportsdesk.com/hollander-media-day", showUrl: true, title: "Hollander a no-show at his first media day", img: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", alt: "A blurred photo of a hockey game" },
+        likeClick: false, replies: "64", reposts: "41", likes: "132" }],
       ["Holster", "nearly lost my lunch watching Shane try and swing a baseball bat", { time: "33m", chain: true, replies: "7", reposts: "27", likes: "173" }],
       ["Rose", "now you know how it feels watching you try to play defence", { time: "27s", replying: "@HolsterInLaw", reposts: "1", likes: "8", liked: true }],
       ["Stan", "If there's one thing I've learnt it's that you're always right", { time: "5h", label: "Rose Landry liked", labelIcon: "like",
@@ -466,12 +476,14 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Tumblr dashboard",
-    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "Rose", profile: "rose"}, {name: "benchwarmer88", colour: "3", showInitials: false}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
+    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "Rose", profile: "rose"}, {name: "benchwarmer88", colour: "3", showInitials: false}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}, {name: "hollanov-edits", colour: "6", initials: "HE", showInitials: true}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
     chat: {type: "tbfeed", top: "plain", tbTabs: true, tbTab: "0", tbNav: true, tbNavOn: "0"},
     msgs: [
       ["Luca", "Commissions are closed right now, sorry!\nBut a cat in armour is a very good idea and I might steal it.", {time: "37m ago", acc: "art", likes: "89", replies: "4", asks: [{who: "benchwarmer88", verb: "asked", text: "Do you take commissions? I would like a drawing of my cat as a knight"}], tbTags: "#answered #knight cat agenda", reblogs: "12"}],
       ["Luca", "the fridge saga continues\n[photos]\nupdate: he has not learned to close the fridge. <<@oghollanovtruther>> he still does not have a job", {time: "1h ago", photos: [{url: "https://images.squidge.org/images/2026/12/05/Cat1.jpg", alt: "Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind"}, {url: "https://images.squidge.org/images/2026/12/05/Cat3.jpg", alt: "Black and white cat holding out a paw daintily, on a beige and green cat tree", land: true}, {url: "https://images.squidge.org/images/2026/12/05/Cat4.jpg", alt: "Black and white cat sitting in an opened red suitcase, on a red patterned rug"}], likes: "612", replies: "9", rows: "1 2", tbTags: "#cats #the fridge saga", reblogs: "146"}],
       ["Rose", "", {time: "1h ago", reblog: true, rbFrom: "alliknowishockey", rbQuiet: true, likes: "1,307", tbLike: true, replies: "3", quote: "I go where I want.", source: "Scott Hunter, to a very brave reporter", tbTags: "#iconic #no further questions", reblogs: "418"}],
+      ["hollanov-edits", "made an edit instead of sleeping. no regrets", {time: "2h ago", likes: "3,457", replies: "14", reblogs: "1,092", vidMode: "real", dcVideoSrc: "https://player.vimeo.com/video/1169167060?badge=0&autopause=0&player_id=0&app_id=58479", dcVideoTitle: "Ilya Rozanov | Come Home",
+        vDesc: "Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to \"Would You Come Home\" by Tyler Blackburn", tbTags: "#ilya rozanov #my edits #hollanov"}],
       ["rinkrat", "", {time: "2h ago", likes: "2,079", replies: "22", chat: "Shane: why are you awake\nIlya: thinking\nShane: that's never good", tbTags: "#hollanov #this is how I imagine every night", reblogs: "803"}]
     ]
   },
@@ -553,12 +565,25 @@ window.FB_EXAMPLES = [
     cast: [{ name: "Yuna", profile: "yuna" },
       { name: "Ilya Rozanov", pic: "https://images.squidge.org/images/2026/12/05/Ilyapfp3.png" },
       { name: "Shane Hollander", colour: "5" }],
-    chat: { type: "mail", look: "gm", headBtns: "", title: "", btns: "Reply\nReply all\nForward", subject: "Sunday dinner", gmLabel: "Inbox", gmTop: true, gmReact: true, gmRound: true, noReplyAll: true, mails: [
+    chat: { type: "mail", look: "gm", headBtns: "", title: "", btns: "Reply\nReply all\nForward", subject: "Sunday dinner", gmLabel: "Inbox", gmTop: true, gmReact: true, gmRound: true, mails: [
       { from: "Yuna", name: "Yuna Hollander", date: "Jan 25, 5:38 AM", to: "to me, Ilya",
         body: "Hi both,\n\nDinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have *half* of the last one.\n\nLove, Mom" },
       { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 25, 9:12 AM", to: "to Yuna, me", body: "Yuna, the cake was a gift.\n\nI will bring a smaller one." },
       { from: "Shane Hollander", addr: "shane@example.com", date: "Jan 25, 9:20 AM", to: "to Mom, Ilya", body: "Please do not bring a cake.\n\nWe'll see you at 6. I'm bringing the **salad**.",
         atts: [{ name: "salad.jpg", kind: "img" }, { name: "recipe.doc", kind: "doc" }] }] },
+    msgs: []
+  },
+  {
+    label: "Email: a long Gmail thread",
+    cast: [{ name: "Yuna Hollander", colour: "3" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Shane Hollander", colour: "5" }],
+    chat: { type: "mail", look: "gm", headBtns: "", title: "", btns: "Reply\nReply all\nForward", subject: "", noTitle: true, noFooter: true, gmReact: true, mails: [
+      { from: "Yuna Hollander", addr: "yuna@example.com", date: "Jan 24, 8:02 AM", to: "to me, Ilya", folded: true, gmOpen: true,
+        body: "Hi both,\n\nDinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have *half* of the last one.\n\nLove, Mom" },
+      { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 24, 8:40 AM", to: "to Yuna, Shane", folded: true, gmOpen: true, gmMore: true, body: "I will bring a small dessert." },
+      { from: "Shane Hollander", addr: "shane@example.com", date: "Jan 24, 9:20 AM", to: "to Mom, Ilya", gmMore: true, body: "We'll be there. I've hidden his whisk." },
+      { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 24, 9:31 AM", to: "to Yuna, Shane", folded: true, gmOpen: true, gmMore: true, body: "I have a second whisk." },
+      { from: "Yuna Hollander", addr: "yuna@example.com", date: "Jan 24, 10:05 AM", to: "to me, Ilya", folded: true, gmOpen: true, body: "Ilya. Small means small." },
+      { from: "Shane Hollander", addr: "shane@example.com", date: "Jan 24, 10:12 AM", to: "to Mom, Ilya", body: "He's making a cake shaped like the Stanley Cup." }] },
     msgs: []
   },
   {
@@ -596,7 +621,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Discord channel: a server channel",
-    cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "jackiepike", colour: "8", pic: "https://images.squidge.org/images/2026/12/05/Goal.png", alt: "Profile picture of jackiepike, a hockey goal" },
+    cast: [{ name: "haydenpike", profile: "hayden" }, { name: "jackiepike", colour: "8", pic: "https://images.squidge.org/images/2026/12/05/Goal.png", alt: "Profile picture of jackiepike, a hockey goal" },
       { name: "RideBot", colour: "7", showInitials: false }, { name: "Ilya", profile: "ilya" }, { name: "Luca", profile: "luca" }, { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }],
     chat: { type: "dc", title: "thanksgiving-rides", sub: "who's driving who to the cottage", dcEmojis: "pleading " + PLEADING, typers: ["Luca", "haydenpike"] },
     msgs: [
@@ -640,7 +665,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Discord DM: a one-to-one DM",
-    cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }],
+    cast: [{ name: "haydenpike", profile: "hayden" }, { name: "Ilya", profile: "ilya" }],
     chat: { type: "dcdm", chan: "dm", dcStatus: "idle", dcEmojis: "rainbowcheer https://images.squidge.org/images/2026/12/05/RainbowCheer.gif Rainbow Cheer", dcBack: true, dcBadge: "12", dcHeadBtns: true, dcFootBtns: true, bar: "typed", barText: "you're a legend", cursor: true, title: "irozanov", pov: "haydenpike", dmWith: "Ilya",
       dcStart: true, startServers: "2 Mutual Servers",
       startFaceList: [{ pic: PUCKPRIDE, alt: "Server icon: rainbow crossed hockey sticks" }, { pic: PUCK, alt: "Server icon: a hockey puck" }],
@@ -664,7 +689,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Discord DM: a group DM",
-    cast: [{ name: "haydenpike", colour: "4", initials: "HP", dctag: "❤️ PUCK" }, { name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }],
+    cast: [{ name: "haydenpike", profile: "hayden" }, { name: "Ilya", profile: "ilya" }, { name: "Rose", profile: "rose" }],
     chat: { type: "dcdm", chan: "group", title: "Ilya's Car of Doom", groupPics: ["Rose", "haydenpike"], online: "1 Online", dcBack: true, dcBadge: "4",
       dcHeadBtns: true, headSet: "phone search", dcCall: "in", dcFootBtns: true, dcStart: true, pov: "Ilya", callBar: true,
       profDot: "online", profText: "🚗 driving everyone to thanksgiving", callWith: "haydenpike" },
@@ -693,7 +718,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Facebook: a feed",
-    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }, { name: "Hayden Pike", colour: "4" }],
+    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }, { name: "Hayden Pike", profile: "hayden" }],
     chat: { type: "fbfeed", pov: "Ilya Rozanov" },
     msgs: [["Rose Landry", "we wrapped!!!", { time: "20m", aud: "\ud83c\udf10", fbBg: "purple-pink", fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "24", fbC: "3", noShare: true }],
       ["Yuna Hollander", "Best seats in the house for Shane's game tonight \u2764\ufe0f", { time: "1h", aud: "\ud83c\udf10",
@@ -718,7 +743,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Classic Facebook: a feed",
-    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }, { name: "Hayden Pike", colour: "4" }],
+    cast: [{ name: "Rose Landry", colour: "3" }, { name: "Shane Hollander", colour: "5" }, { name: "Ilya Rozanov", colour: "8" }, { name: "Yuna Hollander", colour: "2" }, { name: "Hayden Pike", profile: "hayden" }],
     chat: { type: "fbfeed", pov: "Ilya Rozanov", fbLook: "fbc13" },
     msgs: [["Rose Landry", "we wrapped!!!", { time: "20m", aud: "\ud83c\udf10", fbBg: "purple-pink", fbReacts: "\ud83d\udc4d\u2764\ufe0f", fbN: "24", fbC: "3", noShare: true }],
       ["Yuna Hollander", "Best seats in the house for Shane's game tonight \u2764\ufe0f", { time: "1h", aud: "\ud83c\udf10",

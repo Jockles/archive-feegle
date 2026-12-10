@@ -25,7 +25,8 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=7b26f645" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=5737286c" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -45,7 +46,7 @@
         <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
         <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
         <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
@@ -659,7 +660,7 @@
 
 <p>Galleries are the trickiest part of the skin, because every photo has to be a perfect square, whatever shape the picture is. Every chat app builds its photos this way, so these rules live in Core, under Chat Photos, so they are written once for every app.</p>
 
-<pre><code>#workskin .photo {
+<pre><code>#workskin .msg .photo {
   display: block;
   position: relative;
   float: left;
@@ -682,7 +683,7 @@
 
 </details>
 
-<pre><code>#workskin .photo img {
+<pre><code>#workskin .msg .photo img {
   position: absolute;
   top: -9999px;
   bottom: -9999px;
@@ -697,9 +698,9 @@
   margin: auto 0;
 }
 
-#workskin .photo img.landscape,
-#workskin .photos.two .photo img,
-#workskin .photos.three .photo:first-of-type img {
+#workskin .msg .photo img.landscape,
+#workskin .msg .photos.two .photo img,
+#workskin .msg .photos.three .photo:first-of-type img {
   top: 0;
   bottom: auto;
   right: -9999px;
@@ -721,17 +722,17 @@
 <details>
 <summary>How it works: two, three and one photos</summary>
 
-<pre><code>#workskin .photos.two .photo {
+<pre><code>#workskin .msg .photos.two .photo {
   padding-top: 99%;
   margin-bottom: 0;
 }
 
-#workskin .photos.three .photo:first-of-type {
+#workskin .msg .photos.three .photo:first-of-type {
   padding-top: 99%;
   margin-bottom: 0;
 }
 
-#workskin .photos.one .photo {
+#workskin .msg .photos.one .photo {
   float: none;
   width: 100%;
   height: auto;
@@ -904,9 +905,11 @@
   // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
   (function () {
     var skin = document.getElementById("creator-style");
+    var profiles = document.getElementById("creator-style-profiles");
     var button = document.getElementById("style-toggle");
     function show(off) {
       skin.disabled = off;
+      profiles.disabled = off;
       button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
     }
     try { show(localStorage.getItem("hide-creator-style") === "yes"); } catch (e) { show(false); }

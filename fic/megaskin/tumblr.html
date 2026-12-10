@@ -25,7 +25,8 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=7b26f645" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=5737286c" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -45,7 +46,7 @@
         <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
         <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
         <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
@@ -111,7 +112,7 @@
   <li><a href="#s18-6">18.6 A Part on Its Own</a></li>
 </ul>
 
-<p>Each part of this chapter starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
+<p>This chapter opens with examples that show every part of the module, so you can copy them into your fic and edit the parts you need. The <strong>Options</strong> boxes show the other things each part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
 
 <h3 id="s18-1">18.1 Tumblr Posts</h3>
 
@@ -123,7 +124,7 @@
 
 <div class="mob tb post">
   <p class="top">
-    <span class="avatar reblog colour8">FE</span>
+    <span class="avatar reblog colour8"><span class="hide">Profile picture </span>FE</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>fridge-enthusiast</b>
@@ -203,7 +204,7 @@
     <p class="stat comments"><span class="ic ic-comment">&#9993;</span> 31<span class="hide"> replies</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 1,204<span class="hide"> reblogs</span></p>
     <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 2,982<span class="hide"> likes</span></p>
-    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
+    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span><span class="hide"> Share</span></p>
   </div>
 </div>
 
@@ -212,7 +213,7 @@
 
 <pre><code>&lt;div class="mob tb post"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar reblog colour8"&gt;FE&lt;/span&gt;
+    &lt;span class="avatar reblog colour8"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;FE&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;b&gt;fridge-enthusiast&lt;/b&gt;
@@ -292,7 +293,7 @@
     &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 31&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 1,204&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 2,982&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
-    &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
@@ -302,7 +303,7 @@
 
 <div class="mob tb post">
   <p class="top">
-    <span class="avatar colour2">RR</span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>rinkrat<span class="tb-checks ic ic-checks-4">&#10003;&#10003;&#10003;&#10003;</span></b>
@@ -360,7 +361,7 @@
     <p class="stat comments"><span class="ic ic-comment">&#9993;</span> 41<span class="hide"> replies</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 612<span class="hide"> reblogs</span></p>
     <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 1,077<span class="hide"> likes</span></p>
-    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
+    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span><span class="hide"> Share</span></p>
   </div>
 </div>
 
@@ -369,7 +370,7 @@
 
 <pre><code>&lt;div class="mob tb post"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar colour2"&gt;RR&lt;/span&gt;
+    &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;b&gt;rinkrat&lt;span class="tb-checks ic ic-checks-4"&gt;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&lt;/span&gt;&lt;/b&gt;
@@ -427,7 +428,7 @@
     &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 41&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 612&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 1,077&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
-    &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
@@ -449,9 +450,9 @@
     </p>
     <div class="mob tb post">
       <p class="top">
-        <span class="avatar">
+        <span class="avatar"><span class="hide">Profile picture </span>
           <span class="pfp pfp-luca acc-art"></span>
-        </span>
+        </span><span class="hide">, </span>
         <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
         <span class="who">
           <b><span class="handle pfp-luca acc-art"><span class="hide">gremlin-sketches</span></span></b>
@@ -471,14 +472,14 @@
         <p class="stat comments"><span class="ic ic-comment">&#9993;</span> 4<span class="hide"> replies</span></p>
         <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 12<span class="hide"> reblogs</span></p>
         <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 89<span class="hide"> likes</span></p>
-        <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
+        <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span><span class="hide"> Share</span></p>
       </div>
     </div>
     <div class="mob tb post">
       <p class="top">
-        <span class="avatar">
+        <span class="avatar"><span class="hide">Profile picture </span>
           <span class="pfp pfp-luca"></span>
-        </span>
+        </span><span class="hide">, </span>
         <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
         <span class="who">
           <b><span class="handle pfp-luca"><span class="hide">luca-blogs-things</span></span></b>
@@ -505,14 +506,14 @@
         <p class="stat comments"><span class="ic ic-comment">&#9993;</span> 9<span class="hide"> replies</span></p>
         <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 146<span class="hide"> reblogs</span></p>
         <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 612<span class="hide"> likes</span></p>
-        <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
+        <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span><span class="hide"> Share</span></p>
       </div>
     </div>
     <div class="mob tb post">
       <p class="top">
-        <span class="avatar reblog">
+        <span class="avatar reblog"><span class="hide">Profile picture </span>
           <span class="pfp pfp-rose"></span>
-        </span>
+        </span><span class="hide">, </span>
         <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
         <span class="who">
           <span class="tb-reblogged"><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span> <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> alliknowishockey</span>
@@ -530,12 +531,38 @@
         <details class="stat likes tog">
           <summary><span class="ic ic-heart">&#9825;</span><span class="off"> 1,307</span><span class="hide"> likes (</span><span class="on"> 1,308</span><span class="hide"> once liked)</span></summary>
         </details>
-        <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
+        <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span><span class="hide"> Share</span></p>
       </div>
     </div>
     <div class="mob tb post">
       <p class="top">
-        <span class="avatar colour2">RR</span>
+        <span class="avatar colour6"><span class="hide">Profile picture </span>HE</span><span class="hide">, </span>
+        <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+        <span class="who">
+          <b>hollanov-edits</b>
+          <span class="detail">2h ago</span>
+        </span>
+      </p>
+      <div class="text">
+        <p>made an edit instead of sleeping. no regrets</p>
+        <div class="photos video">
+          <p class="tb-row">
+            <span class="photo"><iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"></iframe></span>
+          </p>
+        </div>
+        <p class="video-desc">[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]</p>
+      </div>
+      <p class="tb-tags">#ilya rozanov &nbsp;#my edits &nbsp;#hollanov</p>
+      <div class="stats">
+        <p class="stat comments"><span class="ic ic-comment">&#9993;</span> 14<span class="hide"> replies</span></p>
+        <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 1,092<span class="hide"> reblogs</span></p>
+        <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 3,457<span class="hide"> likes</span></p>
+        <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span><span class="hide"> Share</span></p>
+      </div>
+    </div>
+    <div class="mob tb post">
+      <p class="top">
+        <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
         <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
         <span class="who">
           <b>rinkrat</b>
@@ -554,7 +581,7 @@
         <p class="stat comments"><span class="ic ic-comment">&#9993;</span> 22<span class="hide"> replies</span></p>
         <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 803<span class="hide"> reblogs</span></p>
         <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 2,079<span class="hide"> likes</span></p>
-        <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
+        <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span><span class="hide"> Share</span></p>
       </div>
     </div>
   </div>
@@ -584,9 +611,9 @@
     &lt;/p&gt;
     &lt;div class="mob tb post"&gt;
       &lt;p class="top"&gt;
-        &lt;span class="avatar"&gt;
+        &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
           &lt;span class="pfp pfp-luca acc-art"&gt;&lt;/span&gt;
-        &lt;/span&gt;
+        &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
         &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
         &lt;span class="who"&gt;
           &lt;b&gt;&lt;span class="handle pfp-luca acc-art"&gt;&lt;span class="hide"&gt;gremlin-sketches&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
@@ -606,14 +633,14 @@
         &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 4&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
         &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 12&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
         &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 89&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
-        &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="mob tb post"&gt;
       &lt;p class="top"&gt;
-        &lt;span class="avatar"&gt;
+        &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
           &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
-        &lt;/span&gt;
+        &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
         &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
         &lt;span class="who"&gt;
           &lt;b&gt;&lt;span class="handle pfp-luca"&gt;&lt;span class="hide"&gt;luca-blogs-things&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
@@ -640,14 +667,14 @@
         &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 9&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
         &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 146&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
         &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 612&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
-        &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="mob tb post"&gt;
       &lt;p class="top"&gt;
-        &lt;span class="avatar reblog"&gt;
+        &lt;span class="avatar reblog"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
           &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
-        &lt;/span&gt;
+        &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
         &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
         &lt;span class="who"&gt;
           &lt;span class="tb-reblogged"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt; &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; alliknowishockey&lt;/span&gt;
@@ -665,12 +692,38 @@
         &lt;details class="stat likes tog"&gt;
           &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="off"&gt; 1,307&lt;/span&gt;&lt;span class="hide"&gt; likes (&lt;/span&gt;&lt;span class="on"&gt; 1,308&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt;&lt;/summary&gt;
         &lt;/details&gt;
-        &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="mob tb post"&gt;
       &lt;p class="top"&gt;
-        &lt;span class="avatar colour2"&gt;RR&lt;/span&gt;
+        &lt;span class="avatar colour6"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;HE&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+        &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+        &lt;span class="who"&gt;
+          &lt;b&gt;hollanov-edits&lt;/b&gt;
+          &lt;span class="detail"&gt;2h ago&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="text"&gt;
+        &lt;p&gt;made an edit instead of sleeping. no regrets&lt;/p&gt;
+        &lt;div class="photos video"&gt;
+          &lt;p class="tb-row"&gt;
+            &lt;span class="photo"&gt;&lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;&lt;/span&gt;
+          &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;p class="video-desc"&gt;[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="tb-tags"&gt;#ilya rozanov &amp;nbsp;#my edits &amp;nbsp;#hollanov&lt;/p&gt;
+      &lt;div class="stats"&gt;
+        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 14&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 1,092&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 3,457&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="mob tb post"&gt;
+      &lt;p class="top"&gt;
+        &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
         &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
         &lt;span class="who"&gt;
           &lt;b&gt;rinkrat&lt;/b&gt;
@@ -689,7 +742,7 @@
         &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 22&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
         &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 803&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
         &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 2,079&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
-        &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -818,7 +871,7 @@
     <p class="stat comments"><span class="ic ic-comment">&#9993;</span> 140<span class="hide"> replies</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 4,322<span class="hide"> reblogs</span></p>
     <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 8,019<span class="hide"> likes</span></p>
-    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
+    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span><span class="hide"> Share</span></p>
   </div>
 </div>
 
@@ -832,7 +885,7 @@
     &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 140&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 4,322&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 8,019&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
-    &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
@@ -851,13 +904,32 @@
 
 <pre><code>&lt;p class="tb-tags"&gt;#cats &amp;nbsp;#the cat is right &amp;nbsp;#I love this website&lt;/p&gt;</code></pre>
 
+<details>
+<summary>Options: a heading in a post</summary>
+
+<p>For a big heading in a post, like Tumblr's Heading text, put an <code>&lt;h2&gt;</code> inside <code>text</code>. It comes out in Tumblr's big serif, with a thin line under it:</p>
+
+<div class="mob tb post">
+  <div class="text">
+    <h2>Rookie camp, day one</h2>
+    <p>nobody tell coach about the zamboni</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="text"&gt;
+  &lt;h2&gt;Rookie camp, day one&lt;/h2&gt;
+  &lt;p&gt;nobody tell coach about the zamboni&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
 <h4 id="s18-3-2">18.3.2 Picture, Name and Time</h4>
 
 <p>The top line has the blog's picture, the name with a small grey line under it, and the three dots. The picture is <code>avatar</code>: with no image it shows initials, and <code>colour1</code> to <code>colour10</code> give it a colour:</p>
 
 <div class="mob tb post">
   <p class="top">
-    <span class="avatar colour2">RR</span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>rinkrat</b>
@@ -867,7 +939,7 @@
 </div>
 
 <pre><code>&lt;p class="top"&gt;
-  &lt;span class="avatar colour2"&gt;RR&lt;/span&gt;
+  &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
   &lt;span class="who"&gt;
     &lt;b&gt;rinkrat&lt;/b&gt;
@@ -891,7 +963,7 @@
 
 <div class="mob tb post">
   <p class="top">
-    <span class="avatar colour2">FE</span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>FE</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>the-fridge-enthusiast-…</b>
@@ -901,7 +973,7 @@
 </div>
 
 <pre><code>&lt;p class="top"&gt;
-  &lt;span class="avatar colour2"&gt;FE&lt;/span&gt;
+  &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;FE&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
   &lt;span class="who"&gt;
     &lt;b&gt;the-fridge-enthusiast-…&lt;/b&gt;
@@ -917,7 +989,7 @@
 
 <div class="mob tb post">
   <p class="top">
-    <span class="avatar reblog square colour6">PB</span>
+    <span class="avatar reblog square colour6"><span class="hide">Profile picture </span>PB</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>penalty-box-art</b>
@@ -927,7 +999,7 @@
 </div>
 
 <pre><code>&lt;p class="top"&gt;
-  &lt;span class="avatar reblog square colour6"&gt;PB&lt;/span&gt;
+  &lt;span class="avatar reblog square colour6"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;PB&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
   &lt;span class="who"&gt;
     &lt;b&gt;penalty-box-art&lt;/b&gt;
@@ -943,9 +1015,9 @@
 
 <div class="mob tb post">
   <p class="top">
-    <span class="avatar reblog">
+    <span class="avatar reblog"><span class="hide">Profile picture </span>
       <span class="pfp pfp-rose"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <span class="tb-reblogged"><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span> <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> alliknowishockey</span>
@@ -955,9 +1027,9 @@
 </div>
 
 <pre><code>&lt;p class="top"&gt;
-  &lt;span class="avatar reblog"&gt;
+  &lt;span class="avatar reblog"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
     &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
-  &lt;/span&gt;
+  &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
   &lt;span class="who"&gt;
     &lt;span class="tb-reblogged"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt; &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; alliknowishockey&lt;/span&gt;
@@ -975,7 +1047,7 @@
 
 <div class="mob tb post">
   <p class="top">
-    <span class="avatar colour2">RR</span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>rinkrat<span class="tb-checks ic ic-checks-4">&#10003;&#10003;&#10003;&#10003;</span></b>
@@ -985,7 +1057,7 @@
 </div>
 
 <pre><code>&lt;p class="top"&gt;
-  &lt;span class="avatar colour2"&gt;RR&lt;/span&gt;
+  &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
   &lt;span class="who"&gt;
     &lt;b&gt;rinkrat&lt;span class="tb-checks ic ic-checks-4"&gt;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&lt;/span&gt;&lt;/b&gt;
@@ -1141,6 +1213,9 @@
   </div>
 </div>
 
+<details>
+<summary>The HTML</summary>
+
 <pre><code>&lt;div class="tb-reblog"&gt;
   &lt;p class="tb-blog"&gt;
     &lt;span class="avatar"&gt;
@@ -1194,6 +1269,8 @@
   &lt;p&gt;The truth&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
+</details>
+
 <p>Use the same picture colour for the same blog every time, so the reader can keep track of who's talking.</p>
 
 <h4 id="s18-3-4">18.3.4 Asks</h4>
@@ -1204,9 +1281,9 @@
 
 <div class="mob tb post">
   <p class="top">
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-luca acc-art"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b><span class="handle pfp-luca acc-art"><span class="hide">gremlin-sketches</span></span></b>
@@ -1226,15 +1303,18 @@
     <p class="stat comments"><span class="ic ic-comment">&#9993;</span> 4<span class="hide"> replies</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 12<span class="hide"> reblogs</span></p>
     <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 89<span class="hide"> likes</span></p>
-    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
+    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span><span class="hide"> Share</span></p>
   </div>
 </div>
 
+<details>
+<summary>The full HTML for this post</summary>
+
 <pre><code>&lt;div class="mob tb post"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
       &lt;span class="pfp pfp-luca acc-art"&gt;&lt;/span&gt;
-    &lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;b&gt;&lt;span class="handle pfp-luca acc-art"&gt;&lt;span class="hide"&gt;gremlin-sketches&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
@@ -1254,9 +1334,11 @@
     &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 4&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 12&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 89&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
-    &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+
+</details>
 
 <details>
 <summary>Options: an ask that someone else has reblogged</summary>
@@ -1265,7 +1347,7 @@
 
 <div class="mob tb post">
   <p class="top">
-    <span class="avatar reblog colour2">RR</span>
+    <span class="avatar reblog colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>rinkrat</b>
@@ -1287,13 +1369,13 @@
     <p class="stat comments"><span class="ic ic-comment">&#9993;</span> 57<span class="hide"> replies</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 1,388<span class="hide"> reblogs</span></p>
     <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 3,021<span class="hide"> likes</span></p>
-    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
+    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span><span class="hide"> Share</span></p>
   </div>
 </div>
 
 <pre><code>&lt;div class="mob tb post"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar reblog colour2"&gt;RR&lt;/span&gt;
+    &lt;span class="avatar reblog colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;b&gt;rinkrat&lt;/b&gt;
@@ -1315,7 +1397,7 @@
     &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 57&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 1,388&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 3,021&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
-    &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
@@ -1424,6 +1506,9 @@
   </div>
 </div>
 
+<details>
+<summary>The HTML</summary>
+
 <pre><code>&lt;div class="text"&gt;
   &lt;p&gt;how do you watch the games&lt;/p&gt;
   &lt;div class="poll"&gt;
@@ -1471,6 +1556,8 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
+</details>
+
 <p>Before anyone's voted, the options are blue outlines. Each option gets its own <code>&lt;details class=&quot;pick&quot;&gt;</code>, with the option in a <code>&lt;summary class=&quot;opt&quot;&gt;</code> and a full copy of the results in a <code>poll-results</code> box. Whichever option is tapped, its results cover the poll. It's a lot of HTML, but it's mostly copy and paste - only the voter's picture moves.</p>
 
 <p>In the results, each option has <code>results</code> and a bar size from <code>p0</code> to <code>p100</code>. The words go in a <code>tb-bar</code> span and the percentage in a <code>pct</code> span, the same as a poll on a tweet, with a <code>hide</code> span between them for readers with the workskin switched off. The voter's picture goes on the option they picked, in a <code>voted</code> span with a <code>pfp</code> span inside like any other picture. It can be initials with a colour instead, like any circle: <code>&lt;span class="voted colour2"&gt;RL&lt;/span&gt;</code>.</p>
@@ -1482,7 +1569,7 @@
 <details>
 <summary>Options: a poll that can't be tapped</summary>
 
-<p>For a poll that just sits there, put each option in a <code>opt</code> paragraph instead, with no <code>poll</code> box:</p>
+<p>For a poll that just sits there, put each option in an <code>opt</code> paragraph instead, with no <code>poll</code> box:</p>
 
 <div class="mob tb post">
   <div class="text">
@@ -1511,7 +1598,7 @@
 
 <div class="mob tb post">
   <p class="top">
-    <span class="avatar colour2">RR</span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>rinkrat</b>
@@ -1531,13 +1618,13 @@
     <p class="stat comments"><span class="ic ic-comment">&#9993;</span> 41<span class="hide"> replies</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 612<span class="hide"> reblogs</span></p>
     <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 1,077<span class="hide"> likes</span></p>
-    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
+    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span><span class="hide"> Share</span></p>
   </div>
 </div>
 
 <pre><code>&lt;div class="mob tb post"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar colour2"&gt;RR&lt;/span&gt;
+    &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;b&gt;rinkrat&lt;/b&gt;
@@ -1557,7 +1644,7 @@
     &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 41&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 612&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 1,077&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
-    &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
@@ -1568,7 +1655,7 @@
 <details>
 <summary>Options: a simpler tappable poll</summary>
 
-<p>If the reader doesn't need to choose, there's a shorter version: it starts with blank boxes, and tapping it votes and shows the results, with the voter's picture on their option. Put the open poll in a <code>&lt;summary&gt;</code>, with each option as a <code>opt</code> span, then the results after it, all inside <code>&lt;details class=&quot;vote&quot;&gt;</code>. You decide which option your pov character votes for, and their picture goes there in a <code>voted</code> span, with a <code>pfp</code> span inside like any other picture. Tap this one to vote as Luca:</p>
+<p>If the reader doesn't need to choose, there's a shorter version: it starts with blank boxes, and tapping it votes and shows the results, with the voter's picture on their option. Put the open poll in a <code>&lt;summary&gt;</code>, with each option as an <code>opt</code> span, then the results after it, all inside <code>&lt;details class=&quot;vote&quot;&gt;</code>. You decide which option your pov character votes for, and their picture goes there in a <code>voted</code> span, with a <code>pfp</code> span inside like any other picture. Tap this one to vote as Luca:</p>
 
 <div class="mob tb post">
   <div class="text">
@@ -1617,7 +1704,7 @@
     <p class="stat comments"><span class="ic ic-comment">&#9993;</span> 31<span class="hide"> replies</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span> 1,204<span class="hide"> reblogs</span></p>
     <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 2,982<span class="hide"> likes</span></p>
-    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span></p>
+    <p class="stat shares right"><span class="ic ic-share-up">&#8679;</span><span class="hide"> Share</span></p>
   </div>
 </div>
 
@@ -1625,8 +1712,10 @@
   &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#9993;&lt;/span&gt; 31&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
   &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt; 1,204&lt;span class="hide"&gt; reblogs&lt;/span&gt;&lt;/p&gt;
   &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 2,982&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
-  &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="stat shares right"&gt;&lt;span class="ic ic-share-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+
+<p>The share button has no number, and <code>right</code> keeps it small at the right-hand end while the other three share out the rest of the row, so keep <code>right</code> on it.</p>
 
 <details>
 <summary>Options: no replies, no share button, or no row at all</summary>
@@ -1789,7 +1878,7 @@
 <details>
 <summary>Options: a real video</summary>
 
-<p>For a video that really plays, put the video's embed code (its <code>&lt;iframe&gt;</code>) in the <code>photo</code> span, in place of the picture. Most video sites give you the code under Share, then Embed. Keep the whole <code>src</code> link, including everything after the <code>?</code>. Add a <code>video-desc</code> line straight after the <code>photos</code> box, describing the video for anyone using a screen reader (see <a href="core.html#s2-2-5">Video Descriptions</a>):</p>
+<p>For a video that really plays, put the video's embed code (its <code>&lt;iframe&gt;</code>) in the <code>photo</code> span, in place of the picture. Most video sites give you the code under Share, then Embed. Keep the whole <code>src</code> link, including everything after the <code>?</code>. Add a <code>video-desc</code> line straight after the <code>photos</code> box, describing the video for anyone using a screen reader (see <a href="core.html#s2-2-6">Video Descriptions</a>). This is hollanov-edits' post on the feed at the top of the chapter:</p>
 
 <div class="mob tb post">
   <div class="text">
@@ -1950,9 +2039,9 @@
 
 <div class="mob tb post">
   <p class="top">
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-rose"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span></b>
@@ -1962,9 +2051,9 @@
 </div>
 
 <pre><code>&lt;p class="top"&gt;
-  &lt;span class="avatar"&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
     &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
-  &lt;/span&gt;
+  &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
   &lt;span class="who"&gt;
     &lt;b&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
@@ -1987,7 +2076,7 @@
 
 <div class="mob tb post">
   <p class="top">
-    <span class="avatar square colour6">PB</span>
+    <span class="avatar square colour6"><span class="hide">Profile picture </span>PB</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>penalty-box-art</b>
@@ -2003,7 +2092,7 @@
 </div>
 
 <pre><code>&lt;p class="top"&gt;
-  &lt;span class="avatar square colour6"&gt;PB&lt;/span&gt;
+  &lt;span class="avatar square colour6"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;PB&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
   &lt;span class="who"&gt;
     &lt;b&gt;penalty-box-art&lt;/b&gt;
@@ -2117,9 +2206,11 @@
   // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
   (function () {
     var skin = document.getElementById("creator-style");
+    var profiles = document.getElementById("creator-style-profiles");
     var button = document.getElementById("style-toggle");
     function show(off) {
       skin.disabled = off;
+      profiles.disabled = off;
       button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
     }
     try { show(localStorage.getItem("hide-creator-style") === "yes"); } catch (e) { show(false); }

@@ -25,7 +25,8 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=7b26f645" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=5737286c" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -45,7 +46,7 @@
         <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
         <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
         <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
@@ -105,7 +106,7 @@
   </li>
 </ul>
 
-<p>Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
+<p>This chapter opens with examples that show every part of the module, so you can copy them into your fic and edit the parts you need. The <strong>Options</strong> boxes show the other things each part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
 
 <h3 id="s30-1">30.1 Reddit Threads and Subreddits</h3>
 
@@ -116,85 +117,85 @@
 <div class="mob rd app">
   <p class="header">
     <span class="ic ic-close">&#10005;</span>
-    <span class="rd-sub"><b>r/hockey</b><span class="rd-here">2.1k people are here</span></span>
+    <span class="rd-sub"><b>r/hockey</b><span class="hide"> - </span><span class="rd-here">2.1k people are here</span></span>
     <span class="ic ic-search">&#128269;</span>
     <span class="ic ic-rd-filter">&#9881;</span>
     <span class="ic ic-menu">&#8942;</span>
-    <span class="avatar colour8">IR</span>
+    <span class="avatar colour8"><span class="hide">Profile picture </span>IR</span><span class="hide">, </span>
   </p>
   <div class="app-screen">
     <div class="post">
       <p class="top">
-        <span class="avatar colour4">H</span>
-        <span class="who"><b>r/hockey</b><span class="detail">u/habs_til_i_die &#183; 4h</span></span>
+        <span class="avatar colour4"><span class="hide">Profile picture </span>H</span><span class="hide">, </span>
+        <span class="who"><b>r/hockey</b><span class="hide"> - </span><span class="detail">u/habs_til_i_die &#183; 4h</span></span>
         <span class="menu">&#8942;</span>
       </p>
       <p class="rd-title">Hollander and Rozanov were seen getting coffee together and I need answers</p>
-      <p class="rd-flair">Rumour</p>
+      <p class="rd-flair"><span class="hide">Flair: </span>Rumour</p>
       <div class="text">
         <p>Saw them at the caf&#233; on Saint-Laurent this morning. Same table. LAUGHING. Rozanov bought Hollander a muffin.</p>
         <p>Since when are they friends?? Not saying anything, just asking questions.</p>
       </div>
       <div class="stats">
-        <div class="stat votes tog"><details class="rd-up"><summary><span class="ic ic-rd-up">&#8679;</span></summary></details><details class="rd-down"><summary><span class="ic ic-rd-down">&#8681;</span></summary></details><p class="count"><span class="off">892</span><span class="plus">893</span><span class="rd-minus">891</span></p></div>
-        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="count">214</span></p>
-        <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span></p>
-        <p class="stat share"><span class="ic ic-share">&#8618;</span></p>
+        <div class="stat votes tog"><details class="rd-up"><summary><span class="ic ic-rd-up">&#8679;</span></summary></details><details class="rd-down"><summary><span class="ic ic-rd-down">&#8681;</span></summary></details><p class="count"><span class="off">892</span><span class="hide"> votes (</span><span class="plus">893</span><span class="hide"> once upvoted, </span><span class="rd-minus">891</span><span class="hide"> once downvoted)</span></p></div>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="count">214</span><span class="hide"> comments</span></p>
+        <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span><span class="hide"> Crosspost</span></p>
+        <p class="stat share"><span class="ic ic-share">&#8618;</span><span class="hide"> Share</span></p>
       </div>
     </div>
     <div class="comment-list">
       <div class="comment">
-        <p class="top"><span class="avatar colour6">P</span><span class="who">puck_bunny_no_more</span><span class="hide"> &#183; </span><span class="detail">3h</span></p>
+        <p class="top"><span class="avatar colour6">P</span><span class="hide"> </span><span class="who">puck_bunny_no_more</span><span class="hide"> &#183; </span><span class="detail">3h</span></p>
         <div class="main"><p>They played juniors together, they've known each other forever. Rivals are allowed to get coffee</p></div>
         <div class="bottom">
           <p class="menu"><span class="ic ic-menu">&#8942;</span></p>
           <p class="reply"><span class="ic ic-reply">&#8617;</span><span class="word">Reply</span></p>
-          <p class="award"><span class="ic ic-rd-award">&#127941;</span></p>
-          <div class="votes tog"><details class="rd-up"><summary><span class="ic ic-rd-up">&#8679;</span></summary></details><details class="rd-down"><summary><span class="ic ic-rd-down">&#8681;</span></summary></details><p class="count"><span class="off">412</span><span class="plus">413</span><span class="rd-minus">411</span></p></div>
+          <p class="award"><span class="ic ic-rd-award">&#127941;</span><span class="hide"> Award</span></p>
+          <div class="votes tog"><details class="rd-up"><summary><span class="ic ic-rd-up">&#8679;</span></summary></details><details class="rd-down"><summary><span class="ic ic-rd-down">&#8681;</span></summary></details><p class="count"><span class="off">412</span><span class="hide"> votes (</span><span class="plus">413</span><span class="hide"> once upvoted, </span><span class="rd-minus">411</span><span class="hide"> once downvoted)</span></p></div>
         </div>
         <div class="comment">
-          <p class="top"><span class="avatar colour3">B</span><span class="who">BostonGarlicBread</span><span class="hide"> &#183; </span><span class="detail">3h</span></p>
+          <p class="top"><span class="avatar colour3">B</span><span class="hide"> </span><span class="who">BostonGarlicBread</span><span class="hide"> &#183; </span><span class="detail">3h</span><span class="hide">, replying to puck_bunny_no_more</span></p>
           <div class="main"><p>Rozanov doesn't have friends. He has people he hasn't beaten yet</p></div>
           <div class="bottom">
             <p class="menu"><span class="ic ic-menu">&#8942;</span></p>
             <p class="reply"><span class="ic ic-reply">&#8617;</span><span class="word">Reply</span></p>
-            <p class="award"><span class="ic ic-rd-award">&#127941;</span></p>
-            <p class="votes"><span class="ic ic-rd-up">&#8679;</span><span class="count">288</span><span class="ic ic-rd-down">&#8681;</span></p>
+            <p class="award"><span class="ic ic-rd-award">&#127941;</span><span class="hide"> Award</span></p>
+            <p class="votes"><span class="ic ic-rd-up">&#8679;</span><span class="count">288</span><span class="hide"> votes </span><span class="ic ic-rd-down">&#8681;</span></p>
           </div>
           <div class="comment deleted">
-            <p class="top"><span class="avatar">?</span><span class="who">[deleted]</span><span class="hide"> &#183; </span><span class="detail">2h</span></p>
+            <p class="top"><span class="avatar">?</span><span class="hide"> </span><span class="who">[deleted]</span><span class="hide"> &#183; </span><span class="detail">2h</span><span class="hide">, replying to BostonGarlicBread</span></p>
             <div class="main"><p>Comment removed by moderator</p></div>
             <div class="bottom">
               <p class="menu"><span class="ic ic-menu">&#8942;</span></p>
               <p class="reply"><span class="ic ic-reply">&#8617;</span><span class="word">Reply</span></p>
-              <p class="votes"><span class="ic ic-rd-up">&#8679;</span><span class="count">31</span><span class="ic ic-rd-down">&#8681;</span></p>
+              <p class="votes"><span class="ic ic-rd-up">&#8679;</span><span class="count">31</span><span class="hide"> votes </span><span class="ic ic-rd-down">&#8681;</span></p>
             </div>
             <div class="comment">
-              <p class="top"><span class="avatar colour2">H</span><span class="who">habs_til_i_die</span><span class="tag op">OP</span><span class="hide"> &#183; </span><span class="detail">2h</span></p>
+              <p class="top"><span class="avatar colour2">H</span><span class="hide"> </span><span class="who">habs_til_i_die</span><span class="hide"> </span><span class="tag op">OP</span><span class="hide"> &#183; </span><span class="detail">2h</span><span class="hide">, replying to [deleted]</span></p>
               <div class="main"><p>lol we all saw what you wrote before it got removed</p></div>
               <div class="bottom">
                 <p class="menu"><span class="ic ic-menu">&#8942;</span></p>
                 <p class="reply"><span class="ic ic-reply">&#8617;</span><span class="word">Reply</span></p>
-                <p class="award"><span class="ic ic-rd-award">&#127941;</span></p>
-                <p class="votes upvoted"><span class="ic ic-rd-up">&#8679;</span><span class="count">57</span><span class="ic ic-rd-down">&#8681;</span></p>
+                <p class="award"><span class="ic ic-rd-award">&#127941;</span><span class="hide"> Award</span></p>
+                <p class="votes upvoted"><span class="ic ic-rd-up">&#8679;</span><span class="count">57</span><span class="hide"> votes, upvoted </span><span class="ic ic-rd-down">&#8681;</span></p>
               </div>
             </div>
           </div>
         </div>
       </div>
       <div class="comment">
-        <p class="top"><span class="avatar colour5">M</span><span class="who">hockey-ModTeam</span><span class="tag mod">MOD</span><span class="hide"> &#183; </span><span class="detail">1h</span></p>
+        <p class="top"><span class="avatar colour5">M</span><span class="hide"> </span><span class="who">hockey-ModTeam</span><span class="hide"> </span><span class="tag mod">MOD</span><span class="hide"> &#183; </span><span class="detail">1h</span></p>
         <div class="main"><p>Friendly reminder that rule 4 is no guessing about players' private lives. Keep it to hockey, please.</p></div>
         <div class="bottom">
           <p class="menu"><span class="ic ic-menu">&#8942;</span></p>
           <p class="reply"><span class="ic ic-reply">&#8617;</span><span class="word">Reply</span></p>
-          <p class="votes"><span class="ic ic-rd-up">&#8679;</span><span class="count">120</span><span class="ic ic-rd-down">&#8681;</span></p>
+          <p class="votes"><span class="ic ic-rd-up">&#8679;</span><span class="count">120</span><span class="hide"> votes </span><span class="ic ic-rd-down">&#8681;</span></p>
         </div>
       </div>
     </div>
   </div>
   <p class="rd-jump"><span class="ic ic-dropdown">&#8964;</span></p>
-  <p class="footer"><span class="rd-join typed"><span class="rd-on">Commenting on <b>Hollander and Rozanov were seen getting coffee together and I need answers</b></span>rule 4 is my favourite rule<span class="send ic ic-send">&#10148;</span></span></p>
+  <p class="footer"><span class="rd-join typed"><span class="rd-on">Commenting on <b>Hollander and Rozanov were seen getting coffee together and I need answers</b></span><span class="hide">: </span>rule 4 is my favourite rule<span class="hide"> </span><span class="send ic ic-send">&#10148;</span></span></p>
 </div>
 
 <details>
@@ -203,85 +204,85 @@
 <pre><code>&lt;div class="mob rd app"&gt;
   &lt;p class="header"&gt;
     &lt;span class="ic ic-close"&gt;&amp;#10005;&lt;/span&gt;
-    &lt;span class="rd-sub"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="rd-here"&gt;2.1k people are here&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="rd-sub"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="rd-here"&gt;2.1k people are here&lt;/span&gt;&lt;/span&gt;
     &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;
     &lt;span class="ic ic-rd-filter"&gt;&amp;#9881;&lt;/span&gt;
     &lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;
-    &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;
+    &lt;span class="avatar colour8"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;IR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;/p&gt;
   &lt;div class="app-screen"&gt;
     &lt;div class="post"&gt;
       &lt;p class="top"&gt;
-        &lt;span class="avatar colour4"&gt;H&lt;/span&gt;
-        &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="detail"&gt;u/habs_til_i_die &amp;#183; 4h&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="avatar colour4"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;H&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+        &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="detail"&gt;u/habs_til_i_die &amp;#183; 4h&lt;/span&gt;&lt;/span&gt;
         &lt;span class="menu"&gt;&amp;#8942;&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="rd-title"&gt;Hollander and Rozanov were seen getting coffee together and I need answers&lt;/p&gt;
-      &lt;p class="rd-flair"&gt;Rumour&lt;/p&gt;
+      &lt;p class="rd-flair"&gt;&lt;span class="hide"&gt;Flair: &lt;/span&gt;Rumour&lt;/p&gt;
       &lt;div class="text"&gt;
         &lt;p&gt;Saw them at the caf&amp;#233; on Saint-Laurent this morning. Same table. LAUGHING. Rozanov bought Hollander a muffin.&lt;/p&gt;
         &lt;p&gt;Since when are they friends?? Not saying anything, just asking questions.&lt;/p&gt;
       &lt;/div&gt;
       &lt;div class="stats"&gt;
-        &lt;div class="stat votes tog"&gt;&lt;details class="rd-up"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;details class="rd-down"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;p class="count"&gt;&lt;span class="off"&gt;892&lt;/span&gt;&lt;span class="plus"&gt;893&lt;/span&gt;&lt;span class="rd-minus"&gt;891&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
-        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="count"&gt;214&lt;/span&gt;&lt;/p&gt;
-        &lt;p class="stat crosspost"&gt;&lt;span class="ic ic-rd-crosspost"&gt;&amp;#8644;&lt;/span&gt;&lt;/p&gt;
-        &lt;p class="stat share"&gt;&lt;span class="ic ic-share"&gt;&amp;#8618;&lt;/span&gt;&lt;/p&gt;
+        &lt;div class="stat votes tog"&gt;&lt;details class="rd-up"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;details class="rd-down"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;p class="count"&gt;&lt;span class="off"&gt;892&lt;/span&gt;&lt;span class="hide"&gt; votes (&lt;/span&gt;&lt;span class="plus"&gt;893&lt;/span&gt;&lt;span class="hide"&gt; once upvoted, &lt;/span&gt;&lt;span class="rd-minus"&gt;891&lt;/span&gt;&lt;span class="hide"&gt; once downvoted)&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
+        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="count"&gt;214&lt;/span&gt;&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat crosspost"&gt;&lt;span class="ic ic-rd-crosspost"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; Crosspost&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat share"&gt;&lt;span class="ic ic-share"&gt;&amp;#8618;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="comment-list"&gt;
       &lt;div class="comment"&gt;
-        &lt;p class="top"&gt;&lt;span class="avatar colour6"&gt;P&lt;/span&gt;&lt;span class="who"&gt;puck_bunny_no_more&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;3h&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="top"&gt;&lt;span class="avatar colour6"&gt;P&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="who"&gt;puck_bunny_no_more&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;3h&lt;/span&gt;&lt;/p&gt;
         &lt;div class="main"&gt;&lt;p&gt;They played juniors together, they've known each other forever. Rivals are allowed to get coffee&lt;/p&gt;&lt;/div&gt;
         &lt;div class="bottom"&gt;
           &lt;p class="menu"&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/p&gt;
           &lt;p class="reply"&gt;&lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;&lt;span class="word"&gt;Reply&lt;/span&gt;&lt;/p&gt;
-          &lt;p class="award"&gt;&lt;span class="ic ic-rd-award"&gt;&amp;#127941;&lt;/span&gt;&lt;/p&gt;
-          &lt;div class="votes tog"&gt;&lt;details class="rd-up"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;details class="rd-down"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;p class="count"&gt;&lt;span class="off"&gt;412&lt;/span&gt;&lt;span class="plus"&gt;413&lt;/span&gt;&lt;span class="rd-minus"&gt;411&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
+          &lt;p class="award"&gt;&lt;span class="ic ic-rd-award"&gt;&amp;#127941;&lt;/span&gt;&lt;span class="hide"&gt; Award&lt;/span&gt;&lt;/p&gt;
+          &lt;div class="votes tog"&gt;&lt;details class="rd-up"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;details class="rd-down"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;p class="count"&gt;&lt;span class="off"&gt;412&lt;/span&gt;&lt;span class="hide"&gt; votes (&lt;/span&gt;&lt;span class="plus"&gt;413&lt;/span&gt;&lt;span class="hide"&gt; once upvoted, &lt;/span&gt;&lt;span class="rd-minus"&gt;411&lt;/span&gt;&lt;span class="hide"&gt; once downvoted)&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class="comment"&gt;
-          &lt;p class="top"&gt;&lt;span class="avatar colour3"&gt;B&lt;/span&gt;&lt;span class="who"&gt;BostonGarlicBread&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;3h&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="top"&gt;&lt;span class="avatar colour3"&gt;B&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="who"&gt;BostonGarlicBread&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;3h&lt;/span&gt;&lt;span class="hide"&gt;, replying to puck_bunny_no_more&lt;/span&gt;&lt;/p&gt;
           &lt;div class="main"&gt;&lt;p&gt;Rozanov doesn't have friends. He has people he hasn't beaten yet&lt;/p&gt;&lt;/div&gt;
           &lt;div class="bottom"&gt;
             &lt;p class="menu"&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/p&gt;
             &lt;p class="reply"&gt;&lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;&lt;span class="word"&gt;Reply&lt;/span&gt;&lt;/p&gt;
-            &lt;p class="award"&gt;&lt;span class="ic ic-rd-award"&gt;&amp;#127941;&lt;/span&gt;&lt;/p&gt;
-            &lt;p class="votes"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;288&lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
+            &lt;p class="award"&gt;&lt;span class="ic ic-rd-award"&gt;&amp;#127941;&lt;/span&gt;&lt;span class="hide"&gt; Award&lt;/span&gt;&lt;/p&gt;
+            &lt;p class="votes"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;288&lt;/span&gt;&lt;span class="hide"&gt; votes &lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
           &lt;/div&gt;
           &lt;div class="comment deleted"&gt;
-            &lt;p class="top"&gt;&lt;span class="avatar"&gt;?&lt;/span&gt;&lt;span class="who"&gt;[deleted]&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;2h&lt;/span&gt;&lt;/p&gt;
+            &lt;p class="top"&gt;&lt;span class="avatar"&gt;?&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="who"&gt;[deleted]&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;2h&lt;/span&gt;&lt;span class="hide"&gt;, replying to BostonGarlicBread&lt;/span&gt;&lt;/p&gt;
             &lt;div class="main"&gt;&lt;p&gt;Comment removed by moderator&lt;/p&gt;&lt;/div&gt;
             &lt;div class="bottom"&gt;
               &lt;p class="menu"&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/p&gt;
               &lt;p class="reply"&gt;&lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;&lt;span class="word"&gt;Reply&lt;/span&gt;&lt;/p&gt;
-              &lt;p class="votes"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;31&lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
+              &lt;p class="votes"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;31&lt;/span&gt;&lt;span class="hide"&gt; votes &lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
             &lt;/div&gt;
             &lt;div class="comment"&gt;
-              &lt;p class="top"&gt;&lt;span class="avatar colour2"&gt;H&lt;/span&gt;&lt;span class="who"&gt;habs_til_i_die&lt;/span&gt;&lt;span class="tag op"&gt;OP&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;2h&lt;/span&gt;&lt;/p&gt;
+              &lt;p class="top"&gt;&lt;span class="avatar colour2"&gt;H&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="who"&gt;habs_til_i_die&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="tag op"&gt;OP&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;2h&lt;/span&gt;&lt;span class="hide"&gt;, replying to [deleted]&lt;/span&gt;&lt;/p&gt;
               &lt;div class="main"&gt;&lt;p&gt;lol we all saw what you wrote before it got removed&lt;/p&gt;&lt;/div&gt;
               &lt;div class="bottom"&gt;
                 &lt;p class="menu"&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/p&gt;
                 &lt;p class="reply"&gt;&lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;&lt;span class="word"&gt;Reply&lt;/span&gt;&lt;/p&gt;
-                &lt;p class="award"&gt;&lt;span class="ic ic-rd-award"&gt;&amp;#127941;&lt;/span&gt;&lt;/p&gt;
-                &lt;p class="votes upvoted"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;57&lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
+                &lt;p class="award"&gt;&lt;span class="ic ic-rd-award"&gt;&amp;#127941;&lt;/span&gt;&lt;span class="hide"&gt; Award&lt;/span&gt;&lt;/p&gt;
+                &lt;p class="votes upvoted"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;57&lt;/span&gt;&lt;span class="hide"&gt; votes, upvoted &lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
               &lt;/div&gt;
             &lt;/div&gt;
           &lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;div class="comment"&gt;
-        &lt;p class="top"&gt;&lt;span class="avatar colour5"&gt;M&lt;/span&gt;&lt;span class="who"&gt;hockey-ModTeam&lt;/span&gt;&lt;span class="tag mod"&gt;MOD&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;1h&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="top"&gt;&lt;span class="avatar colour5"&gt;M&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="who"&gt;hockey-ModTeam&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="tag mod"&gt;MOD&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;1h&lt;/span&gt;&lt;/p&gt;
         &lt;div class="main"&gt;&lt;p&gt;Friendly reminder that rule 4 is no guessing about players' private lives. Keep it to hockey, please.&lt;/p&gt;&lt;/div&gt;
         &lt;div class="bottom"&gt;
           &lt;p class="menu"&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/p&gt;
           &lt;p class="reply"&gt;&lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;&lt;span class="word"&gt;Reply&lt;/span&gt;&lt;/p&gt;
-          &lt;p class="votes"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;120&lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
+          &lt;p class="votes"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;120&lt;/span&gt;&lt;span class="hide"&gt; votes &lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;p class="rd-jump"&gt;&lt;span class="ic ic-dropdown"&gt;&amp;#8964;&lt;/span&gt;&lt;/p&gt;
-  &lt;p class="footer"&gt;&lt;span class="rd-join typed"&gt;&lt;span class="rd-on"&gt;Commenting on &lt;b&gt;Hollander and Rozanov were seen getting coffee together and I need answers&lt;/b&gt;&lt;/span&gt;rule 4 is my favourite rule&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="footer"&gt;&lt;span class="rd-join typed"&gt;&lt;span class="rd-on"&gt;Commenting on &lt;b&gt;Hollander and Rozanov were seen getting coffee together and I need answers&lt;/b&gt;&lt;/span&gt;&lt;span class="hide"&gt;: &lt;/span&gt;rule 4 is my favourite rule&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 </details>
@@ -300,8 +301,8 @@
   <div class="app-screen">
     <div class="rd-about">
       <p class="top">
-        <span class="avatar colour4">H</span>
-        <span class="who"><b>r/hockey</b><span class="detail">2.1M members &#183; <span class="rd-online">4.8k online</span></span></span>
+        <span class="avatar colour4"><span class="hide">Profile picture </span>H</span><span class="hide">, </span>
+        <span class="who"><b>r/hockey</b><span class="hide"> - </span><span class="detail">2.1M members &#183; <span class="rd-online">4.8k online</span></span></span>
         <span class="rd-btn joined">Joined</span>
       </p>
       <p class="rd-desc">News, highlights and arguments about hockey, from the NHL to your local rink.</p>
@@ -313,16 +314,16 @@
         <span class="menu">&#8942;</span>
       </p>
       <p class="rd-title">Hollander and Rozanov were seen getting coffee together and I need answers</p>
-      <p class="rd-flair">Rumour</p>
+      <p class="rd-flair"><span class="hide">Flair: </span>Rumour</p>
       <div class="text">
         <p>Saw them at the caf&#233; on Saint-Laurent this morning. Same table. LAUGHING. Rozanov bought Hollander a muffin.</p>
         <p>Since when are they friends?? Not saying anything, just asking questions.</p>
       </div>
       <div class="stats">
-        <div class="stat votes tog"><details class="rd-up"><summary><span class="ic ic-rd-up">&#8679;</span></summary></details><details class="rd-down"><summary><span class="ic ic-rd-down">&#8681;</span></summary></details><p class="count"><span class="off">892</span><span class="plus">893</span><span class="rd-minus">891</span></p></div>
-        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="count">214</span></p>
-        <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span></p>
-        <p class="stat share"><span class="ic ic-share">&#8618;</span></p>
+        <div class="stat votes tog"><details class="rd-up"><summary><span class="ic ic-rd-up">&#8679;</span></summary></details><details class="rd-down"><summary><span class="ic ic-rd-down">&#8681;</span></summary></details><p class="count"><span class="off">892</span><span class="hide"> votes (</span><span class="plus">893</span><span class="hide"> once upvoted, </span><span class="rd-minus">891</span><span class="hide"> once downvoted)</span></p></div>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="count">214</span><span class="hide"> comments</span></p>
+        <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span><span class="hide"> Crosspost</span></p>
+        <p class="stat share"><span class="ic ic-share">&#8618;</span><span class="hide"> Share</span></p>
       </div>
     </div>
     <div class="post">
@@ -333,10 +334,10 @@
       <p class="rd-title">The Bell Centre last night. You could feel it when Hollander scored</p>
       <p class="photos one"><span class="photo"><img src="https://images.squidge.org/images/2026/12/03/centrebell.jpg" alt="The inside of the Bell Centre from high in the stands, the ice lit up and every seat full"></span></p>
       <div class="stats">
-        <p class="stat votes upvoted"><span class="ic ic-rd-up">&#8679;</span><span class="count">2.1k</span><span class="ic ic-rd-down">&#8681;</span></p>
-        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="count">96</span></p>
-        <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span></p>
-        <p class="stat share"><span class="ic ic-share">&#8618;</span></p>
+        <p class="stat votes upvoted"><span class="ic ic-rd-up">&#8679;</span><span class="count">2.1k</span><span class="hide"> votes, upvoted </span><span class="ic ic-rd-down">&#8681;</span></p>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="count">96</span><span class="hide"> comments</span></p>
+        <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span><span class="hide"> Crosspost</span></p>
+        <p class="stat share"><span class="ic ic-share">&#8618;</span><span class="hide"> Share</span></p>
       </div>
     </div>
     <div class="post">
@@ -351,10 +352,10 @@
         <p class="link-title">Hollander on pace for his best season yet</p>
       </div>
       <div class="stats">
-        <p class="stat votes"><span class="ic ic-rd-up">&#8679;</span><span class="count">640</span><span class="ic ic-rd-down">&#8681;</span></p>
-        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="count">133</span></p>
-        <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span></p>
-        <p class="stat share"><span class="ic ic-share">&#8618;</span></p>
+        <p class="stat votes"><span class="ic ic-rd-up">&#8679;</span><span class="count">640</span><span class="hide"> votes </span><span class="ic ic-rd-down">&#8681;</span></p>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="count">133</span><span class="hide"> comments</span></p>
+        <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span><span class="hide"> Crosspost</span></p>
+        <p class="stat share"><span class="ic ic-share">&#8618;</span><span class="hide"> Share</span></p>
       </div>
     </div>
   </div>
@@ -373,8 +374,8 @@
   &lt;div class="app-screen"&gt;
     &lt;div class="rd-about"&gt;
       &lt;p class="top"&gt;
-        &lt;span class="avatar colour4"&gt;H&lt;/span&gt;
-        &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="detail"&gt;2.1M members &amp;#183; &lt;span class="rd-online"&gt;4.8k online&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="avatar colour4"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;H&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+        &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="detail"&gt;2.1M members &amp;#183; &lt;span class="rd-online"&gt;4.8k online&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
         &lt;span class="rd-btn joined"&gt;Joined&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="rd-desc"&gt;News, highlights and arguments about hockey, from the NHL to your local rink.&lt;/p&gt;
@@ -386,16 +387,16 @@
         &lt;span class="menu"&gt;&amp;#8942;&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="rd-title"&gt;Hollander and Rozanov were seen getting coffee together and I need answers&lt;/p&gt;
-      &lt;p class="rd-flair"&gt;Rumour&lt;/p&gt;
+      &lt;p class="rd-flair"&gt;&lt;span class="hide"&gt;Flair: &lt;/span&gt;Rumour&lt;/p&gt;
       &lt;div class="text"&gt;
         &lt;p&gt;Saw them at the caf&amp;#233; on Saint-Laurent this morning. Same table. LAUGHING. Rozanov bought Hollander a muffin.&lt;/p&gt;
         &lt;p&gt;Since when are they friends?? Not saying anything, just asking questions.&lt;/p&gt;
       &lt;/div&gt;
       &lt;div class="stats"&gt;
-        &lt;div class="stat votes tog"&gt;&lt;details class="rd-up"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;details class="rd-down"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;p class="count"&gt;&lt;span class="off"&gt;892&lt;/span&gt;&lt;span class="plus"&gt;893&lt;/span&gt;&lt;span class="rd-minus"&gt;891&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
-        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="count"&gt;214&lt;/span&gt;&lt;/p&gt;
-        &lt;p class="stat crosspost"&gt;&lt;span class="ic ic-rd-crosspost"&gt;&amp;#8644;&lt;/span&gt;&lt;/p&gt;
-        &lt;p class="stat share"&gt;&lt;span class="ic ic-share"&gt;&amp;#8618;&lt;/span&gt;&lt;/p&gt;
+        &lt;div class="stat votes tog"&gt;&lt;details class="rd-up"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;details class="rd-down"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;p class="count"&gt;&lt;span class="off"&gt;892&lt;/span&gt;&lt;span class="hide"&gt; votes (&lt;/span&gt;&lt;span class="plus"&gt;893&lt;/span&gt;&lt;span class="hide"&gt; once upvoted, &lt;/span&gt;&lt;span class="rd-minus"&gt;891&lt;/span&gt;&lt;span class="hide"&gt; once downvoted)&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
+        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="count"&gt;214&lt;/span&gt;&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat crosspost"&gt;&lt;span class="ic ic-rd-crosspost"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; Crosspost&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat share"&gt;&lt;span class="ic ic-share"&gt;&amp;#8618;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="post"&gt;
@@ -406,10 +407,10 @@
       &lt;p class="rd-title"&gt;The Bell Centre last night. You could feel it when Hollander scored&lt;/p&gt;
       &lt;p class="photos one"&gt;&lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/03/centrebell.jpg" alt="The inside of the Bell Centre from high in the stands, the ice lit up and every seat full"&gt;&lt;/span&gt;&lt;/p&gt;
       &lt;div class="stats"&gt;
-        &lt;p class="stat votes upvoted"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;2.1k&lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
-        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="count"&gt;96&lt;/span&gt;&lt;/p&gt;
-        &lt;p class="stat crosspost"&gt;&lt;span class="ic ic-rd-crosspost"&gt;&amp;#8644;&lt;/span&gt;&lt;/p&gt;
-        &lt;p class="stat share"&gt;&lt;span class="ic ic-share"&gt;&amp;#8618;&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat votes upvoted"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;2.1k&lt;/span&gt;&lt;span class="hide"&gt; votes, upvoted &lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="count"&gt;96&lt;/span&gt;&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat crosspost"&gt;&lt;span class="ic ic-rd-crosspost"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; Crosspost&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat share"&gt;&lt;span class="ic ic-share"&gt;&amp;#8618;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="post"&gt;
@@ -424,10 +425,10 @@
         &lt;p class="link-title"&gt;Hollander on pace for his best season yet&lt;/p&gt;
       &lt;/div&gt;
       &lt;div class="stats"&gt;
-        &lt;p class="stat votes"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;640&lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
-        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="count"&gt;133&lt;/span&gt;&lt;/p&gt;
-        &lt;p class="stat crosspost"&gt;&lt;span class="ic ic-rd-crosspost"&gt;&amp;#8644;&lt;/span&gt;&lt;/p&gt;
-        &lt;p class="stat share"&gt;&lt;span class="ic ic-share"&gt;&amp;#8618;&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat votes"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;640&lt;/span&gt;&lt;span class="hide"&gt; votes &lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="count"&gt;133&lt;/span&gt;&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat crosspost"&gt;&lt;span class="ic ic-rd-crosspost"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; Crosspost&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat share"&gt;&lt;span class="ic ic-share"&gt;&amp;#8618;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -464,21 +465,21 @@
 <div class="mob rd post theme-dark">
   <div class="post">
     <p class="top">
-      <span class="avatar colour4">H</span>
-      <span class="who"><b>r/hockey</b><span class="detail">u/habs_til_i_die &#183; 4h</span></span>
+      <span class="avatar colour4"><span class="hide">Profile picture </span>H</span><span class="hide">, </span>
+      <span class="who"><b>r/hockey</b><span class="hide"> - </span><span class="detail">u/habs_til_i_die &#183; 4h</span></span>
       <span class="menu">&#8942;</span>
     </p>
     <p class="rd-title">Hollander and Rozanov were seen getting coffee together and I need answers</p>
-    <p class="rd-flair">Rumour</p>
+    <p class="rd-flair"><span class="hide">Flair: </span>Rumour</p>
     <div class="text">
       <p>Saw them at the caf&#233; on Saint-Laurent this morning. Same table. LAUGHING. Rozanov bought Hollander a muffin.</p>
       <p>Since when are they friends?? Not saying anything, just asking questions.</p>
     </div>
     <div class="stats">
-      <div class="stat votes tog"><details class="rd-up"><summary><span class="ic ic-rd-up">&#8679;</span></summary></details><details class="rd-down"><summary><span class="ic ic-rd-down">&#8681;</span></summary></details><p class="count"><span class="off">892</span><span class="plus">893</span><span class="rd-minus">891</span></p></div>
-      <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="count">214</span></p>
-      <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span></p>
-      <p class="stat share"><span class="ic ic-share">&#8618;</span></p>
+      <div class="stat votes tog"><details class="rd-up"><summary><span class="ic ic-rd-up">&#8679;</span></summary></details><details class="rd-down"><summary><span class="ic ic-rd-down">&#8681;</span></summary></details><p class="count"><span class="off">892</span><span class="hide"> votes (</span><span class="plus">893</span><span class="hide"> once upvoted, </span><span class="rd-minus">891</span><span class="hide"> once downvoted)</span></p></div>
+      <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="count">214</span><span class="hide"> comments</span></p>
+      <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span><span class="hide"> Crosspost</span></p>
+      <p class="stat share"><span class="ic ic-share">&#8618;</span><span class="hide"> Share</span></p>
     </div>
   </div>
 </div>
@@ -495,11 +496,11 @@
 
 <pre><code>&lt;p class="header"&gt;
   &lt;span class="ic ic-close"&gt;&amp;#10005;&lt;/span&gt;
-  &lt;span class="rd-sub"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="rd-here"&gt;2.1k people are here&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="rd-sub"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="rd-here"&gt;2.1k people are here&lt;/span&gt;&lt;/span&gt;
   &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;
   &lt;span class="ic ic-rd-filter"&gt;&amp;#9881;&lt;/span&gt;
   &lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;
-  &lt;span class="avatar colour8"&gt;IR&lt;/span&gt;
+  &lt;span class="avatar colour8"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;IR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
 <p>The picture at the end is the same <code>avatar</code> circle as everywhere else, so it can be initials with a colour, an uploaded picture or a profile (see <a href="core.html#profiles">Character Appearances and Profiles</a>). The bar is black, like the app's own.</p>
@@ -512,11 +513,11 @@
 <div class="mob rd app bar-colour5">
   <p class="header">
     <span class="ic ic-close">&#10005;</span>
-    <span class="rd-sub"><b>r/hockey</b><span class="rd-here">2.1k people are here</span></span>
+    <span class="rd-sub"><b>r/hockey</b><span class="hide"> - </span><span class="rd-here">2.1k people are here</span></span>
     <span class="ic ic-search">&#128269;</span>
     <span class="ic ic-rd-filter">&#9881;</span>
     <span class="ic ic-menu">&#8942;</span>
-    <span class="avatar colour8">IR</span>
+    <span class="avatar colour8"><span class="hide">Profile picture </span>IR</span><span class="hide">, </span>
   </p>
 </div>
 
@@ -527,11 +528,11 @@
 <div class="mob rd app bar-white pale-bar">
   <p class="header">
     <span class="ic ic-close">&#10005;</span>
-    <span class="rd-sub"><b>r/hockey</b><span class="rd-here">2.1k people are here</span></span>
+    <span class="rd-sub"><b>r/hockey</b><span class="hide"> - </span><span class="rd-here">2.1k people are here</span></span>
     <span class="ic ic-search">&#128269;</span>
     <span class="ic ic-rd-filter">&#9881;</span>
     <span class="ic ic-menu">&#8942;</span>
-    <span class="avatar colour8">IR</span>
+    <span class="avatar colour8"><span class="hide">Profile picture </span>IR</span><span class="hide">, </span>
   </p>
 </div>
 
@@ -542,11 +543,11 @@
 <div class="mob rd app bar-colour5">
   <p class="header">
     <span class="ic ic-close">&#10005;</span>
-    <span class="rd-sub"><b>r/hockey</b><span class="rd-here">2.1k people are here</span></span>
+    <span class="rd-sub"><b>r/hockey</b><span class="hide"> - </span><span class="rd-here">2.1k people are here</span></span>
     <span class="ic ic-search">&#128269;</span>
     <span class="ic ic-rd-filter">&#9881;</span>
     <span class="ic ic-menu">&#8942;</span>
-    <span class="avatar colour8">IR</span>
+    <span class="avatar colour8"><span class="hide">Profile picture </span>IR</span><span class="hide">, </span>
     <img class="rd-banner" src="https://images.squidge.org/images/2026/12/03/centrebell.jpg" alt="">
   </p>
 </div>
@@ -572,10 +573,10 @@
 <p>For a comment someone is halfway through writing, like Ilya's at the top of the chapter, add <code>typed</code> to the <code>rd-join</code>, write the words in place of "+ Join the conversation", and put a <code>send</code> span last inside it. The bar opens into a box, with the send button in its bottom corner. The <code>rd-on</code> line at the start is optional: it says which post you're replying to, with the title in <code>&lt;b&gt;</code>:</p>
 
 <div class="mob rd">
-  <p class="footer"><span class="rd-join typed"><span class="rd-on">Commenting on <b>Hollander and Rozanov were seen getting coffee together and I need answers</b></span>rule 4 is my favourite rule<span class="send ic ic-send">&#10148;</span></span></p>
+  <p class="footer"><span class="rd-join typed"><span class="rd-on">Commenting on <b>Hollander and Rozanov were seen getting coffee together and I need answers</b></span><span class="hide">: </span>rule 4 is my favourite rule<span class="hide"> </span><span class="send ic ic-send">&#10148;</span></span></p>
 </div>
 
-<pre><code>&lt;p class="footer"&gt;&lt;span class="rd-join typed"&gt;&lt;span class="rd-on"&gt;Commenting on &lt;b&gt;Hollander and Rozanov were seen getting coffee together and I need answers&lt;/b&gt;&lt;/span&gt;rule 4 is my favourite rule&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="footer"&gt;&lt;span class="rd-join typed"&gt;&lt;span class="rd-on"&gt;Commenting on &lt;b&gt;Hollander and Rozanov were seen getting coffee together and I need answers&lt;/b&gt;&lt;/span&gt;&lt;span class="hide"&gt;: &lt;/span&gt;rule 4 is my favourite rule&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 </details>
 
@@ -588,21 +589,21 @@
 <div class="mob rd post">
   <div class="post">
     <p class="top">
-      <span class="avatar colour4">H</span>
-      <span class="who"><b>r/hockey</b><span class="detail">u/habs_til_i_die &#183; 4h</span></span>
+      <span class="avatar colour4"><span class="hide">Profile picture </span>H</span><span class="hide">, </span>
+      <span class="who"><b>r/hockey</b><span class="hide"> - </span><span class="detail">u/habs_til_i_die &#183; 4h</span></span>
       <span class="menu">&#8942;</span>
     </p>
     <p class="rd-title">Hollander and Rozanov were seen getting coffee together and I need answers</p>
-    <p class="rd-flair">Rumour</p>
+    <p class="rd-flair"><span class="hide">Flair: </span>Rumour</p>
     <div class="text">
       <p>Saw them at the caf&#233; on Saint-Laurent this morning. Same table. LAUGHING. Rozanov bought Hollander a muffin.</p>
       <p>Since when are they friends?? Not saying anything, just asking questions.</p>
     </div>
     <div class="stats">
-      <div class="stat votes tog"><details class="rd-up"><summary><span class="ic ic-rd-up">&#8679;</span></summary></details><details class="rd-down"><summary><span class="ic ic-rd-down">&#8681;</span></summary></details><p class="count"><span class="off">892</span><span class="plus">893</span><span class="rd-minus">891</span></p></div>
-      <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="count">214</span></p>
-      <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span></p>
-      <p class="stat share"><span class="ic ic-share">&#8618;</span></p>
+      <div class="stat votes tog"><details class="rd-up"><summary><span class="ic ic-rd-up">&#8679;</span></summary></details><details class="rd-down"><summary><span class="ic ic-rd-down">&#8681;</span></summary></details><p class="count"><span class="off">892</span><span class="hide"> votes (</span><span class="plus">893</span><span class="hide"> once upvoted, </span><span class="rd-minus">891</span><span class="hide"> once downvoted)</span></p></div>
+      <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="count">214</span><span class="hide"> comments</span></p>
+      <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span><span class="hide"> Crosspost</span></p>
+      <p class="stat share"><span class="ic ic-share">&#8618;</span><span class="hide"> Share</span></p>
     </div>
   </div>
 </div>
@@ -610,32 +611,32 @@
 <pre><code>&lt;div class="mob rd post"&gt;
   &lt;div class="post"&gt;
     &lt;p class="top"&gt;
-      &lt;span class="avatar colour4"&gt;H&lt;/span&gt;
-      &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="detail"&gt;u/habs_til_i_die &amp;#183; 4h&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="avatar colour4"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;H&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+      &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="detail"&gt;u/habs_til_i_die &amp;#183; 4h&lt;/span&gt;&lt;/span&gt;
       &lt;span class="menu"&gt;&amp;#8942;&lt;/span&gt;
     &lt;/p&gt;
     &lt;p class="rd-title"&gt;Hollander and Rozanov were seen getting coffee together and I need answers&lt;/p&gt;
-    &lt;p class="rd-flair"&gt;Rumour&lt;/p&gt;
+    &lt;p class="rd-flair"&gt;&lt;span class="hide"&gt;Flair: &lt;/span&gt;Rumour&lt;/p&gt;
     &lt;div class="text"&gt;
       &lt;p&gt;Saw them at the caf&amp;#233; on Saint-Laurent this morning. Same table. LAUGHING. Rozanov bought Hollander a muffin.&lt;/p&gt;
       &lt;p&gt;Since when are they friends?? Not saying anything, just asking questions.&lt;/p&gt;
     &lt;/div&gt;
     &lt;div class="stats"&gt;
-      &lt;div class="stat votes tog"&gt;&lt;details class="rd-up"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;details class="rd-down"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;p class="count"&gt;&lt;span class="off"&gt;892&lt;/span&gt;&lt;span class="plus"&gt;893&lt;/span&gt;&lt;span class="rd-minus"&gt;891&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
-      &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="count"&gt;214&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="stat crosspost"&gt;&lt;span class="ic ic-rd-crosspost"&gt;&amp;#8644;&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="stat share"&gt;&lt;span class="ic ic-share"&gt;&amp;#8618;&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="stat votes tog"&gt;&lt;details class="rd-up"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;details class="rd-down"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;p class="count"&gt;&lt;span class="off"&gt;892&lt;/span&gt;&lt;span class="hide"&gt; votes (&lt;/span&gt;&lt;span class="plus"&gt;893&lt;/span&gt;&lt;span class="hide"&gt; once upvoted, &lt;/span&gt;&lt;span class="rd-minus"&gt;891&lt;/span&gt;&lt;span class="hide"&gt; once downvoted)&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
+      &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="count"&gt;214&lt;/span&gt;&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="stat crosspost"&gt;&lt;span class="ic ic-rd-crosspost"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; Crosspost&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="stat share"&gt;&lt;span class="ic ic-share"&gt;&amp;#8618;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
 <h4 id="s30-3-2">30.3.2 The Top Line</h4>
 
-<p>The top line has the subreddit's picture, then the subreddit in bold, with who posted it and when in grey under it, and the &#8942; menu:</p>
+<p>The top line has the subreddit's picture, then the subreddit in bold, with who posted it and when in grey under it, and the &#8942; menu. The hidden dash between the subreddit and the line under it is for readers with the workskin off, so the two don't run together:</p>
 
 <pre><code>&lt;p class="top"&gt;
-  &lt;span class="avatar colour4"&gt;H&lt;/span&gt;
-  &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="detail"&gt;u/habs_til_i_die &amp;#183; 4h&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="avatar colour4"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;H&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+  &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="detail"&gt;u/habs_til_i_die &amp;#183; 4h&lt;/span&gt;&lt;/span&gt;
   &lt;span class="menu"&gt;&amp;#8942;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
@@ -646,7 +647,7 @@
 <p>The <code>rd-title</code> is big and bold. The <code>rd-flair</code> under it is the grey label the subreddit gives a post, like Discussion or Rumour. Leave it out if the post doesn't have one. The words go in a <code>text</code> div, one <code>&lt;p&gt;</code> for each paragraph:</p>
 
 <pre><code>&lt;p class="rd-title"&gt;Hollander and Rozanov were seen getting coffee together and I need answers&lt;/p&gt;
-&lt;p class="rd-flair"&gt;Rumour&lt;/p&gt;
+&lt;p class="rd-flair"&gt;&lt;span class="hide"&gt;Flair: &lt;/span&gt;Rumour&lt;/p&gt;
 &lt;div class="text"&gt;
   &lt;p&gt;Saw them at the caf&amp;#233; on Saint-Laurent this morning. Same table. LAUGHING. Rozanov bought Hollander a muffin.&lt;/p&gt;
   &lt;p&gt;Since when are they friends?? Not saying anything, just asking questions.&lt;/p&gt;
@@ -672,7 +673,7 @@
 <details>
 <summary>Options: more than one photo</summary>
 
-<p>For two to four photos as tiles, put the number after <code>photos</code> in place of <code>one</code>: <code>two</code>, <code>three</code> or <code>four</code>, with a <code>photo</code> span for each. Put an <code>more</code> span in the last photo for more photos than show:</p>
+<p>For two to four photos as tiles, put the number after <code>photos</code> in place of <code>one</code>: <code>two</code>, <code>three</code> or <code>four</code>, with a <code>photo</code> span for each. Put a <code>more</code> span in the last photo for more photos than show:</p>
 
 <div class="mob rd post">
   <div class="post">
@@ -680,7 +681,7 @@
       <span class="photo"><span class="img-desc">[The Montreal bench on their feet]</span></span>
       <span class="photo"><span class="img-desc">[The puck in the back of the net]</span></span>
       <span class="photo"><span class="img-desc">[Hollander with his arms up]</span></span>
-      <span class="photo"><span class="img-desc">[The crowd throwing hats]</span><span class="more">+6</span></span>
+      <span class="photo"><span class="img-desc">[The crowd throwing hats]</span><span class="hide"> </span><span class="more">+6<span class="hide"> more</span></span></span>
     </p>
   </div>
 </div>
@@ -689,7 +690,7 @@
   &lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[The Montreal bench on their feet]&lt;/span&gt;&lt;/span&gt;
   &lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[The puck in the back of the net]&lt;/span&gt;&lt;/span&gt;
   &lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Hollander with his arms up]&lt;/span&gt;&lt;/span&gt;
-  &lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[The crowd throwing hats]&lt;/span&gt;&lt;span class="more"&gt;+6&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[The crowd throwing hats]&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="more"&gt;+6&lt;span class="hide"&gt; more&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
 <ul>
@@ -702,21 +703,21 @@
 <details>
 <summary>Options: a gallery readers can swipe</summary>
 
-<p>For a gallery, use an <code>carousel</code> in place of the photos line, with an <code>card</code> line for each photo. A card can have an <code>card-title</code> after the photo, for a caption under it:</p>
+<p>For a gallery, use a <code>carousel</code> in place of the photos line, with a <code>card</code> line for each photo. A card can have a <code>card-title</code> after the photo, for a caption under it:</p>
 
 <div class="mob rd post">
   <div class="post">
     <div class="carousel">
-      <p class="card"><span class="photo"><span class="img-desc">[The rink before the doors opened]</span></span><span class="card-title">Before</span></p>
-      <p class="card"><span class="photo"><span class="img-desc">[The same rink, every seat full]</span></span><span class="card-title">After</span></p>
+      <p class="card"><span class="photo"><span class="img-desc">[The rink before the doors opened]</span></span><span class="hide"> - </span><span class="card-title">Before</span></p>
+      <p class="card"><span class="photo"><span class="img-desc">[The same rink, every seat full]</span></span><span class="hide"> - </span><span class="card-title">After</span></p>
       <p class="card"><span class="photo"><span class="img-desc">[A very tired cleaner and a lot of popcorn]</span></span></p>
     </div>
   </div>
 </div>
 
 <pre><code>&lt;div class="carousel"&gt;
-  &lt;p class="card"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[The rink before the doors opened]&lt;/span&gt;&lt;/span&gt;&lt;span class="card-title"&gt;Before&lt;/span&gt;&lt;/p&gt;
-  &lt;p class="card"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[The same rink, every seat full]&lt;/span&gt;&lt;/span&gt;&lt;span class="card-title"&gt;After&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="card"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[The rink before the doors opened]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="card-title"&gt;Before&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="card"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[The same rink, every seat full]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="card-title"&gt;After&lt;/span&gt;&lt;/p&gt;
   &lt;p class="card"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A very tired cleaner and a lot of popcorn]&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
@@ -737,7 +738,7 @@
 
 <pre><code>&lt;p class="photos one video"&gt;&lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
 
-<p>A described still, with an <code>img-desc</code>, gets the play button too, above the words. For a video that really plays, put the video's embed code in the line, in place of the <code>photo</code> span. Keep the <strong>whole</strong> <code>src</code> link, plus <code>frameborder</code> and a <code>rd-title</code>, and add a video description after it (see <a href="core.html#s2-2-5">Video Descriptions</a>):</p>
+<p>A described still, with an <code>img-desc</code>, gets the play button too, above the words. For a video that really plays, put the video's embed code in the line, in place of the <code>photo</code> span. Keep the <strong>whole</strong> <code>src</code> link, plus <code>frameborder</code> and a <code>title</code>, and add a video description after it (see <a href="core.html#s2-2-6">Video Descriptions</a>):</p>
 
 <div class="mob rd post">
   <div class="post">
@@ -799,10 +800,10 @@
 <p>The buttons are a row of round outlines in a <code>stats</code> div: the votes, the comments, then crosspost and share on the right. The votes can be clicked, like the post at the top: a click on the up arrow upvotes it, and the arrow and the number go orange. A click on the down arrow downvotes it, in purple. Click the same arrow again to take the vote away:</p>
 
 <pre><code>&lt;div class="stats"&gt;
-  &lt;div class="stat votes tog"&gt;&lt;details class="rd-up"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;details class="rd-down"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;p class="count"&gt;&lt;span class="off"&gt;892&lt;/span&gt;&lt;span class="plus"&gt;893&lt;/span&gt;&lt;span class="rd-minus"&gt;891&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
-  &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="count"&gt;214&lt;/span&gt;&lt;/p&gt;
-  &lt;p class="stat crosspost"&gt;&lt;span class="ic ic-rd-crosspost"&gt;&amp;#8644;&lt;/span&gt;&lt;/p&gt;
-  &lt;p class="stat share"&gt;&lt;span class="ic ic-share"&gt;&amp;#8618;&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="stat votes tog"&gt;&lt;details class="rd-up"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;details class="rd-down"&gt;&lt;summary&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;&lt;p class="count"&gt;&lt;span class="off"&gt;892&lt;/span&gt;&lt;span class="hide"&gt; votes (&lt;/span&gt;&lt;span class="plus"&gt;893&lt;/span&gt;&lt;span class="hide"&gt; once upvoted, &lt;/span&gt;&lt;span class="rd-minus"&gt;891&lt;/span&gt;&lt;span class="hide"&gt; once downvoted)&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;
+  &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="count"&gt;214&lt;/span&gt;&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="stat crosspost"&gt;&lt;span class="ic ic-rd-crosspost"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; Crosspost&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="stat share"&gt;&lt;span class="ic ic-share"&gt;&amp;#8618;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 <p>The votes are a <code>div</code> with <code>tog</code> on it, holding a <code>details</code> for each arrow, then the number. The <code>off</code> number shows before a click, <code>plus</code> after an upvote and <code>rd-minus</code> after a downvote, so make <code>plus</code> a vote higher and <code>rd-minus</code> a vote lower.</p>
@@ -817,15 +818,15 @@
 <div class="mob rd post">
   <div class="post">
     <div class="stats">
-      <p class="stat votes upvoted"><span class="ic ic-rd-up">&#8679;</span><span class="count">2.1k</span><span class="ic ic-rd-down">&#8681;</span></p>
-      <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="count">96</span></p>
-      <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span></p>
-      <p class="stat share"><span class="ic ic-share">&#8618;</span></p>
+      <p class="stat votes upvoted"><span class="ic ic-rd-up">&#8679;</span><span class="count">2.1k</span><span class="hide"> votes, upvoted </span><span class="ic ic-rd-down">&#8681;</span></p>
+      <p class="stat comments"><span class="ic ic-comment">&#128172;</span><span class="count">96</span><span class="hide"> comments</span></p>
+      <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span><span class="hide"> Crosspost</span></p>
+      <p class="stat share"><span class="ic ic-share">&#8618;</span><span class="hide"> Share</span></p>
     </div>
   </div>
 </div>
 
-<pre><code>&lt;p class="stat votes upvoted"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;2.1k&lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="stat votes upvoted"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;2.1k&lt;/span&gt;&lt;span class="hide"&gt; votes, upvoted &lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <p>A clickable vote can start voted too: add <code>open</code> to the up or down <code>details</code>, and a click takes the vote away.</p>
 
@@ -836,39 +837,39 @@
 
 <p>On the home feed, Reddit has an award button where the thread has crosspost. Swap the <code>crosspost</code> line for this:</p>
 
-<pre><code>&lt;p class="stat award"&gt;&lt;span class="ic ic-rd-award"&gt;&amp;#127941;&lt;/span&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="stat award"&gt;&lt;span class="ic ic-rd-award"&gt;&amp;#127941;&lt;/span&gt;&lt;span class="hide"&gt; Award&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 </details>
 
 <h3 id="s30-4">30.4 Comments</h3>
 
-<p>The comments go in an <code>comment-list</code> div, after the post, with each comment in its own <code>comment</code> div.</p>
+<p>The comments go in a <code>comment-list</code> div, after the post, with each comment in its own <code>comment</code> div.</p>
 
 <h4 id="s30-4-1">30.4.1 A Comment</h4>
 
-<p>A comment has three parts: the <code>top</code> line with the picture, the name and the time, the <code>main</code> words, and the <code>bottom</code> row with the &#8942; menu, Reply, the award button and the votes. The hidden dot between the name and the time is for readers with the workskin off. The picture is an <code>avatar</code> circle, like everywhere else: initials with a colour, a picture in a <code>pfp</code> span with alt text, or a profile (see <a href="core.html#profiles">Character Appearances and Profiles</a>):</p>
+<p>A comment has three parts: the <code>top</code> line with the picture, the name and the time, the <code>main</code> words, and the <code>bottom</code> row with the &#8942; menu, Reply, the award button and the votes. The hidden space after the picture, the hidden dot between the name and the time, and the hidden "replying to" line on a reply are all for readers with the workskin off, so they can still follow who said what. The picture is an <code>avatar</code> circle, like everywhere else: initials with a colour, a picture in a <code>pfp</code> span with alt text, or a profile (see <a href="core.html#profiles">Character Appearances and Profiles</a>):</p>
 
 <div class="mob rd">
   <div class="comment">
-    <p class="top"><span class="avatar colour3">B</span><span class="who">BostonGarlicBread</span><span class="hide"> &#183; </span><span class="detail">3h</span></p>
+    <p class="top"><span class="avatar colour3">B</span><span class="hide"> </span><span class="who">BostonGarlicBread</span><span class="hide"> &#183; </span><span class="detail">3h</span></p>
     <div class="main"><p>Rozanov doesn't have friends. He has people he hasn't beaten yet</p></div>
     <div class="bottom">
       <p class="menu"><span class="ic ic-menu">&#8942;</span></p>
       <p class="reply"><span class="ic ic-reply">&#8617;</span><span class="word">Reply</span></p>
-      <p class="award"><span class="ic ic-rd-award">&#127941;</span></p>
-      <p class="votes"><span class="ic ic-rd-up">&#8679;</span><span class="count">288</span><span class="ic ic-rd-down">&#8681;</span></p>
+      <p class="award"><span class="ic ic-rd-award">&#127941;</span><span class="hide"> Award</span></p>
+      <p class="votes"><span class="ic ic-rd-up">&#8679;</span><span class="count">288</span><span class="hide"> votes </span><span class="ic ic-rd-down">&#8681;</span></p>
     </div>
   </div>
 </div>
 
 <pre><code>&lt;div class="comment"&gt;
-  &lt;p class="top"&gt;&lt;span class="avatar colour3"&gt;B&lt;/span&gt;&lt;span class="who"&gt;BostonGarlicBread&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;3h&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="top"&gt;&lt;span class="avatar colour3"&gt;B&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="who"&gt;BostonGarlicBread&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;3h&lt;/span&gt;&lt;/p&gt;
   &lt;div class="main"&gt;&lt;p&gt;Rozanov doesn't have friends. He has people he hasn't beaten yet&lt;/p&gt;&lt;/div&gt;
   &lt;div class="bottom"&gt;
     &lt;p class="menu"&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/p&gt;
     &lt;p class="reply"&gt;&lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;&lt;span class="word"&gt;Reply&lt;/span&gt;&lt;/p&gt;
-    &lt;p class="award"&gt;&lt;span class="ic ic-rd-award"&gt;&amp;#127941;&lt;/span&gt;&lt;/p&gt;
-    &lt;p class="votes"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;288&lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="award"&gt;&lt;span class="ic ic-rd-award"&gt;&amp;#127941;&lt;/span&gt;&lt;span class="hide"&gt; Award&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="votes"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;288&lt;/span&gt;&lt;span class="hide"&gt; votes &lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
@@ -891,23 +892,23 @@
 
 <h4 id="s30-4-3">30.4.3 OP and Mod Tags</h4>
 
-<p>When the person who made the post comments, Reddit puts a blue OP after their name. A moderator gets a green MOD. Put an <code>tag</code> span straight after the name, with <code>op</code> or <code>mod</code>:</p>
+<p>When the person who made the post comments, Reddit puts a blue OP after their name. A moderator gets a green MOD. Put a <code>tag</code> span straight after the name, with <code>op</code> or <code>mod</code>:</p>
 
 <div class="mob rd">
   <div class="comment">
-    <p class="top"><span class="avatar colour5">M</span><span class="who">hockey-ModTeam</span><span class="tag mod">MOD</span><span class="hide"> &#183; </span><span class="detail">1h</span></p>
+    <p class="top"><span class="avatar colour5">M</span><span class="hide"> </span><span class="who">hockey-ModTeam</span><span class="hide"> </span><span class="tag mod">MOD</span><span class="hide"> &#183; </span><span class="detail">1h</span></p>
     <div class="main"><p>Friendly reminder that rule 4 is no guessing about players' private lives. Keep it to hockey, please.</p></div>
     <div class="bottom">
       <p class="menu"><span class="ic ic-menu">&#8942;</span></p>
       <p class="reply"><span class="ic ic-reply">&#8617;</span><span class="word">Reply</span></p>
-      <p class="votes"><span class="ic ic-rd-up">&#8679;</span><span class="count">120</span><span class="ic ic-rd-down">&#8681;</span></p>
+      <p class="votes"><span class="ic ic-rd-up">&#8679;</span><span class="count">120</span><span class="hide"> votes </span><span class="ic ic-rd-down">&#8681;</span></p>
     </div>
   </div>
 </div>
 
-<pre><code>&lt;span class="who"&gt;habs_til_i_die&lt;/span&gt;&lt;span class="tag op"&gt;OP&lt;/span&gt;</code></pre>
+<pre><code>&lt;span class="who"&gt;habs_til_i_die&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="tag op"&gt;OP&lt;/span&gt;</code></pre>
 
-<pre><code>&lt;span class="who"&gt;hockey-ModTeam&lt;/span&gt;&lt;span class="tag mod"&gt;MOD&lt;/span&gt;</code></pre>
+<pre><code>&lt;span class="who"&gt;hockey-ModTeam&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="tag mod"&gt;MOD&lt;/span&gt;</code></pre>
 
 <h4 id="s30-4-4">30.4.4 Deleted Comments</h4>
 
@@ -915,23 +916,23 @@
 
 <div class="mob rd">
   <div class="comment deleted">
-    <p class="top"><span class="avatar">?</span><span class="who">[deleted]</span><span class="hide"> &#183; </span><span class="detail">2h</span></p>
+    <p class="top"><span class="avatar">?</span><span class="hide"> </span><span class="who">[deleted]</span><span class="hide"> &#183; </span><span class="detail">2h</span></p>
     <div class="main"><p>Comment removed by moderator</p></div>
     <div class="bottom">
       <p class="menu"><span class="ic ic-menu">&#8942;</span></p>
       <p class="reply"><span class="ic ic-reply">&#8617;</span><span class="word">Reply</span></p>
-      <p class="votes"><span class="ic ic-rd-up">&#8679;</span><span class="count">31</span><span class="ic ic-rd-down">&#8681;</span></p>
+      <p class="votes"><span class="ic ic-rd-up">&#8679;</span><span class="count">31</span><span class="hide"> votes </span><span class="ic ic-rd-down">&#8681;</span></p>
     </div>
   </div>
 </div>
 
 <pre><code>&lt;div class="comment deleted"&gt;
-  &lt;p class="top"&gt;&lt;span class="avatar"&gt;?&lt;/span&gt;&lt;span class="who"&gt;[deleted]&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;2h&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="top"&gt;&lt;span class="avatar"&gt;?&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="who"&gt;[deleted]&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;2h&lt;/span&gt;&lt;/p&gt;
   &lt;div class="main"&gt;&lt;p&gt;Comment removed by moderator&lt;/p&gt;&lt;/div&gt;
   &lt;div class="bottom"&gt;
     &lt;p class="menu"&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/p&gt;
     &lt;p class="reply"&gt;&lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;&lt;span class="word"&gt;Reply&lt;/span&gt;&lt;/p&gt;
-    &lt;p class="votes"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;31&lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="votes"&gt;&lt;span class="ic ic-rd-up"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="count"&gt;31&lt;/span&gt;&lt;span class="hide"&gt; votes &lt;/span&gt;&lt;span class="ic ic-rd-down"&gt;&amp;#8681;&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
@@ -966,8 +967,8 @@
 
 <pre><code>&lt;div class="rd-about"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar colour4"&gt;H&lt;/span&gt;
-    &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="detail"&gt;2.1M members &amp;#183; &lt;span class="rd-online"&gt;4.8k online&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="avatar colour4"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;H&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="detail"&gt;2.1M members &amp;#183; &lt;span class="rd-online"&gt;4.8k online&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
     &lt;span class="rd-btn joined"&gt;Joined&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="rd-desc"&gt;News, highlights and arguments about hockey, from the NHL to your local rink.&lt;/p&gt;
@@ -996,7 +997,7 @@
 <p>On the home feed, every post shows its subreddit, with a small picture, the subreddit in bold, and the time in grey. A Join button can go before the menu:</p>
 
 <pre><code>&lt;p class="top"&gt;
-  &lt;span class="avatar colour4"&gt;H&lt;/span&gt;
+  &lt;span class="avatar colour4"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;H&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt; &lt;span class="detail"&gt;6h &amp;#183; 3.2k views&lt;/span&gt;&lt;/span&gt;
   &lt;span class="rd-btn"&gt;Join&lt;/span&gt;
   &lt;span class="menu"&gt;&amp;#8942;&lt;/span&gt;
@@ -1015,9 +1016,11 @@
   // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
   (function () {
     var skin = document.getElementById("creator-style");
+    var profiles = document.getElementById("creator-style-profiles");
     var button = document.getElementById("style-toggle");
     function show(off) {
       skin.disabled = off;
+      profiles.disabled = off;
       button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
     }
     try { show(localStorage.getItem("hide-creator-style") === "yes"); } catch (e) { show(false); }

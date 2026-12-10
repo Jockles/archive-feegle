@@ -25,7 +25,8 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=7b26f645" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=5737286c" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -45,7 +46,7 @@
         <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
         <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
         <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
@@ -205,7 +206,7 @@
 <details>
 <summary>How it works: the rings on the Stories circles</summary>
 
-<p>The ring is drawn by <code>::before</code>: a gradient circle, set behind the picture with <code>position: absolute</code>. The picture sits on top, slightly smaller, with a border in the background colour, which makes the gap between the picture and the ring. Drawing the ring separately means the colour classes for initials still work on the <code>avatar</code>. <code>close</code> swaps the gradient for green, and <code>plain</code> hides the ring. The + badge on your own circle is an <code>::after</code> on the <code>me</code> story, a small circle placed over the bottom right of the picture.</p>
+<p>The ring is drawn by <code>::before</code>: a gradient circle, set behind the picture with <code>position: absolute</code>. The picture sits on top, slightly smaller, with a border in the background colour, which makes the gap between the picture and the ring. Drawing the ring separately means the colour classes for initials still work on the <code>avatar</code>. <code>close</code> swaps the gradient for green, and <code>plain</code> hides the ring. The + badge on the point of view (POV) character's circle is an <code>::after</code> on the <code>me</code> story, a small circle placed over the bottom right of the picture.</p>
 
 </details>
 
@@ -266,7 +267,7 @@
 <details>
 <summary>How it works: the small grey line and the other lines</summary>
 
-<p>The account line is a row that wraps. Each account name is an <code>who</code> span in bold, and the last, plain span drops onto its own line in small grey (a lighter grey in dark mode), for the song or the place. The other lines - <code>counts</code>, <code>caption</code>, <code>comment</code>, <code>ig-view-all</code> and <code>time</code> - are just the same thing with different sizes and greys.</p>
+<p>The account line is a row that wraps. Each account name is a <code>who</code> span in bold, and the last, plain span drops onto its own line in small grey (a lighter grey in dark mode), for the song or the place. The other lines - <code>counts</code>, <code>caption</code>, <code>comment</code>, <code>ig-view-all</code> and <code>time</code> - are just the same thing with different sizes and greys.</p>
 
 </details>
 
@@ -564,7 +565,9 @@
 <details>
 <summary>How it works: the arrows, the counter and the dots</summary>
 
-<p>The arrow is the summary's <code>::before</code>: a white circle at the right, which moves to the left and turns round once it's open, so the same arrow takes you back. The <code>ig-carousel-info</code> line lies over the whole photo, so tapping the photo itself does nothing, and holds the counter at the top right and the dots. The carousel has <code>24px</code> of padding at the bottom, and the dots sit in that gap underneath the photo, like on Instagram. The photos after the first stop at <code>bottom: 24px</code> so they don't cover it, and the arrows move up a bit to stay in the middle of the photo. The dots are light grey (<code>#c7c7c7</code>) in light mode and dark grey (<code>#555555</code>) in dark mode, with the current one blue (<code>#0095f6</code>).</p>
+<p>The arrow is the summary's <code>::before</code>: a white circle at the right, which moves to the left and turns round once it's open, so the same arrow takes you back.</p>
+
+<p>The <code>ig-carousel-info</code> line lies over the whole photo, so tapping the photo itself does nothing, and holds the counter at the top right and the dots. The carousel has <code>24px</code> of padding at the bottom, and the dots sit in that gap underneath the photo, like on Instagram. The photos after the first stop at <code>bottom: 24px</code> so they don't cover it, and the arrows move up a bit to stay in the middle of the photo. The dots are light grey (<code>#c7c7c7</code>) in light mode and dark grey (<code>#555555</code>) in dark mode, with the current one blue (<code>#0095f6</code>).</p>
 
 </details>
 
@@ -875,7 +878,7 @@
 <details>
 <summary>How it works: placing the two pictures</summary>
 
-<p>Both pictures are taken out of the line with <code>position: absolute</code>: the first goes to the top right and the second to the bottom left, where it comes out in front because it's later in the HTML. The front one has a 2px border in the background colour (white in light mode, nearly black in dark mode), which makes the gap between the two circles. <code>ig-and</code> undoes the bold and the small grey line that every span in the account line gets otherwise.</p>
+<p>Both pictures are taken out of the line with <code>position: absolute</code>: the first goes to the top right and the second to the bottom left, where it comes out in front because it's later in the HTML. The front one has a 2px border in the background colour (white in light mode, nearly black in dark mode), which makes the gap between the two circles.</p>
 
 </details>
 
@@ -919,7 +922,7 @@
 <details>
 <summary>How it works: the purple bubbles and shared posts</summary>
 
-<p>Your own messages are Instagram's purple, fading slightly from top to bottom, with a plain purple underneath in case the gradient doesn't show. <code>status</code> is the same as iMessage's status line, and <code>igdm-shared</code> is a bubble with an outline instead of a fill.</p>
+<p>The POV character's messages are Instagram's purple, fading slightly from top to bottom, with a plain purple underneath in case the gradient doesn't show. <code>status</code> is the same as iMessage's status line, and <code>igdm-shared</code> is a bubble with an outline instead of a fill.</p>
 
 </details>
 
@@ -1040,9 +1043,11 @@
   // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
   (function () {
     var skin = document.getElementById("creator-style");
+    var profiles = document.getElementById("creator-style-profiles");
     var button = document.getElementById("style-toggle");
     function show(off) {
       skin.disabled = off;
+      profiles.disabled = off;
       button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
     }
     try { show(localStorage.getItem("hide-creator-style") === "yes"); } catch (e) { show(false); }

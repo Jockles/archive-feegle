@@ -12,6 +12,8 @@
    Only using some apps? Keep CORE, plus each app's block from its
    ">>>>>>>>>> MODULE" line to its "<<<<<<<<<< MODULE" line. If an app
    says it needs a numbered core part (like Core 1.1), keep that too.
+
+   Profiles for your own characters go at the very end of the skin.
    ========================================================== */
 
 /* >>>>>>>>>> CORE (start) >>>>>>>>>> */
@@ -90,7 +92,10 @@
 
 /* ---------- Small helpers: hidden text, video descriptions, round pictures, flashing cursor ---------- */
 
-/* a real profile picture inside any round picture circle (avatar in chats and posts, gm-pfp in Gmail): wrap the picture tag in a span with pfp */
+/* a real profile picture inside any round picture circle (avatar in chats and posts, gm-pfp in Gmail): wrap the picture tag in a span with pfp.
+   In a header or a post's top line, start the circle with a hidden label so it still makes sense without the skin:
+   <span class="avatar colour4"><span class="hide">Profile picture </span>H</span><span class="hide">, </span> (Profile pictures for two).
+   Change the label to describe the picture if you like. Chat messages and comments don't need it. */
 #workskin .pfp {
   display: block;
   position: relative;
@@ -315,14 +320,8 @@
 #workskin a.tl.egg:active {
   border-bottom: 0;
   outline: 0;
+  cursor: text;
 }
-
-#workskin a.tl.egg,
-#workskin a.tl.egg:link,
-#workskin a.tl.egg:visited,
-#workskin a.tl.egg:hover,
-#workskin a.tl.egg:focus,
-#workskin a.tl.egg:active { cursor: text; }
 
 /* ---- pictures: <a class="tl pic" href="#t7">, a still that turns into a GIF ---- */
 #workskin a.tl.pic,
@@ -380,202 +379,6 @@
   background-position: right center;
   background-size: 1em 1em;
 }
-
-/* ---------- EXAMPLE PROFILES (start) ---------- */
-
-/* PROFILE: Luca - every option a profile can have, explained line by line.
-   Only the lines with "every profile" need to be in yours; the rest are extras. */
-
-/* 1. Picture (every profile) */
-#workskin .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
-
-/* 2. A different picture for one app. Each line replaces the picture on that app only. */
-#workskin .tw .pfp.pfp-luca, #workskin .tw-reply .pfp.pfp-luca, #workskin .twdm .pfp.pfp-luca, #workskin .twc12 .pfp.pfp-luca, #workskin .twc16 .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
-#workskin .ig .pfp.pfp-luca, #workskin .igdm .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }
-#workskin .tb .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey.png); }
-#workskin .gm .pfp.pfp-luca { background-image: linear-gradient(135deg, #f6b26b, #e06666); }
-#workskin .dc .pfp.pfp-luca { background-image: linear-gradient(135deg, #8e7cc3, #6fa8dc); }
-
-/* 3. Name colour (every profile): for WhatsApp group names, Discord usernames and the name at the top of a Discord DM */
-#workskin .wa .who.pfp-luca, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }
-
-/* 4. A different name colour for one app */
-#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #e8734a; }
-
-/* 5. Name (every profile) */
-#workskin .name.pfp-luca::before { content: "Luca"; }
-
-/* 6. A different name for one app */
-#workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before, #workskin .twc12 .name.pfp-luca::before, #workskin .twc16 .name.pfp-luca::before { content: "Luca | cat dad"; }
-#workskin .ig .name.pfp-luca::before, #workskin .igdm .name.pfp-luca::before { content: "Luca and the Cats"; }
-#workskin .dc .name.pfp-luca::before { content: "lucaaa"; }
-
-/* 7. Saved as: what he's called on another character's phone, in any chat with that character's pov- class on the container. */
-#workskin .pov-shane .name.pfp-luca::before { content: "Luca (cat pictures)"; }
-#workskin .pov-ilya .name.pfp-luca::before { content: "Cat Guy"; }
-#workskin .pov-rose .name.pfp-luca::before { content: "Cat Luca"; }
-
-/* 8. Handle (every profile): used on every app. Leave off the @ - Twitter/X adds it. */
-#workskin .handle.pfp-luca::after { content: "luca"; }
-
-/* 9. A Discord server tag: an emoji, then 3 or 4 letters. Shows wherever you put <span class="dc-tag pfp-luca"></span> */
-#workskin .dc .dc-tag.pfp-luca::before { content: "🐱 CATS"; }
-/* or a little picture instead of the emoji: leave the emoji out of the line above and add this
-#workskin .dc .dc-tag.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/GayCrosedHockeySticks.png); padding-left: 1.125rem; } */
-
-/* 9. A different handle for one app */
-#workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after, #workskin .twc12 .handle.pfp-luca::after, #workskin .twc16 .handle.pfp-luca::after { content: "luca_tweets"; }
-#workskin .ig .handle.pfp-luca::after, #workskin .igdm .handle.pfp-luca::after { content: "luca.grams"; }
-#workskin .tb .handle.pfp-luca::after { content: "luca-blogs-things"; }
-
-/* 10. Email address, for Gmail and the email window */
-#workskin .email.pfp-luca::after { content: "luca@example.com"; }
-
-/* 11. Another email address: give it an acc- name, the same as a second account on an app.
-   Add the acc- name: <span class="email pfp-luca acc-work"> */
-#workskin .email.pfp-luca.acc-work::after { content: "luca@work.example.com"; }
-
-/* 12. His phone: WhatsApp chats with pov-luca on the container. A colour, a gradient
-   or a picture all work here. He uses theme-light. */
-#workskin .mob.wa.pov-luca { background: linear-gradient(#fdf1d6, #f6d5c2); }
-/* 13. More than one account on the same app: an art Tumblr (acc-art) and a hockey RPF Tumblr
-   (acc-rpf). Add the acc- name: <span class="handle pfp-luca acc-art"> */
-#workskin .tb .pfp.pfp-luca.acc-art { background-image: url(https://images.squidge.org/images/2026/12/05/LucaTumblr.png); }
-#workskin .tb .handle.pfp-luca.acc-art::after { content: "gremlin-sketches"; }
-#workskin .tb .pfp.pfp-luca.acc-rpf { background-image: url(https://images.squidge.org/images/2026/12/05/Hollanov1.png); }
-#workskin .tb .handle.pfp-luca.acc-rpf::after { content: "rink-rivals-rpf"; }
-/* 14. Tumblr checkmarks after the blog's name. */
-#workskin .tb .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-2.png); padding-right: 2.15em; }
-#workskin .tb .handle.pfp-luca.acc-art::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-6.png); padding-right: 5.75em; }
-#workskin .tb .handle.pfp-luca.acc-rpf::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-4.png); padding-right: 3.95em; }
-/* 15. A rounded square picture on Tumblr instead of a circle, everywhere this blog shows up */
-#workskin .tb .pfp.pfp-luca.acc-art { border-radius: 15%; }
-/* 16. A picture that changes partway through the fic: give each new picture an alt-pfp name,
-   and add that name in your HTML from the point it changes: <span class="pfp pfp-luca alt-pfp1"> */
-#workskin .pfp.pfp-luca.alt-pfp1 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
-#workskin .pfp.pfp-luca.alt-pfp2 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }
-/* 17. A verified tick: on Twitter/X only. padding-right makes the space the tick sits in.
-   For Instagram, use .ig .who .handle and .igdm .chat-name .handle instead (see Rose). */
-#workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
-
-/* PROFILE: Stan */
-#workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/12/05/stanpfp.png); }
-#workskin .wa .who.pfp-stan, #workskin .dc .who.pfp-stan, #workskin .dc .chat-name.pfp-stan { color: #d2782a; }
-#workskin .name.pfp-stan::before { content: "Stan"; }
-#workskin .handle.pfp-stan::after { content: "PuckStan"; }
-#workskin .email.pfp-stan::after { content: "Puckstan@gmail.com"; }
-
-/* PROFILE: Yuna - with a second email address for work, acc-work. Add the acc- name:
-   <span class="email pfp-yuna acc-work"> */
-#workskin .pfp.pfp-yuna { background-color: #7d4fb0; }
-#workskin .wa .who.pfp-yuna, #workskin .dc .who.pfp-yuna, #workskin .dc .chat-name.pfp-yuna { color: #9a62d0; }
-#workskin .name.pfp-yuna::before { content: "Yuna"; }
-#workskin .pov-shane .name.pfp-yuna::before { content: "Mom"; }
-#workskin .handle.pfp-yuna::after { content: "MetrosMomager"; }
-#workskin .email.pfp-yuna::after { content: "YunaHollander@gmail.com"; }
-#workskin .mob.wa.pov-yuna { background-color: #e8e8e8; background-image: url(https://images.squidge.org/images/2026/12/05/Pastel_clouds.jpg); background-size: cover; background-position: center; }
-/* her work email: acc-work */
-#workskin .email.pfp-yuna.acc-work::after { content: "Yuna@HollanderHockey.com"; }
-
-/* PROFILE: Zim */
-#workskin .pfp.pfp-zim { background-color: #4a6a8f; }
-#workskin .wa .who.pfp-zim, #workskin .dc .who.pfp-zim, #workskin .dc .chat-name.pfp-zim { color: #5d84b3; }
-#workskin .name.pfp-zim::before { content: "Jack Zimmerman"; }
-#workskin .tw .name.pfp-zim::before, #workskin .tw-reply .name.pfp-zim::before, #workskin .twdm .name.pfp-zim::before, #workskin .twc12 .name.pfp-zim::before, #workskin .twc16 .name.pfp-zim::before { content: "Zim"; }
-#workskin .handle.pfp-zim::after { content: "JackZim"; }
-#workskin .tw .handle.pfp-zim::after, #workskin .tw-reply .handle.pfp-zim::after, #workskin .twdm .handle.pfp-zim::after, #workskin .twc12 .handle.pfp-zim::after, #workskin .twc16 .handle.pfp-zim::after { content: "ZimBits"; }
-#workskin .email.pfp-zim::after { content: "Jack@zimmerman.com"; }
-/* verified on classic Twitter only */
-#workskin .twc12 .who .name.pfp-zim::after, #workskin .twc16 .who .name.pfp-zim::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
-
-/* PROFILE: Holster - initials in his circle, a different circle colour on each app, and a picture on Twitter/X
-   (picture from the Check Please! Wiki: https://omgcheckplease.fandom.com/wiki/Adam_Birkholtz) */
-#workskin .pfp.pfp-holster { background-color: #138a72; color: #000000; }
-#workskin .pfp.pfp-holster::before { content: "AB"; }
-#workskin .tw .pfp.pfp-holster::before, #workskin .tw-reply .pfp.pfp-holster::before, #workskin .twdm .pfp.pfp-holster::before, #workskin .ig .pfp.pfp-holster::before, #workskin .twc12 .pfp.pfp-holster::before, #workskin .twc16 .pfp.pfp-holster::before { display: none; }
-#workskin .tw .pfp.pfp-holster, #workskin .tw-reply .pfp.pfp-holster, #workskin .twdm .pfp.pfp-holster, #workskin .twc12 .pfp.pfp-holster, #workskin .twc16 .pfp.pfp-holster { background-image: url(https://images.squidge.org/images/2026/12/05/Holster.png); }
-#workskin .ig .pfp.pfp-holster, #workskin .igdm .pfp.pfp-holster { background-color: #c13584; color: #ffffff; }
-#workskin .tb .pfp.pfp-holster { background-color: #35465c; color: #ffffff; }
-#workskin .dc .pfp.pfp-holster { background-color: #5865f2; color: #ffffff; }
-#workskin .wa .who.pfp-holster, #workskin .dc .who.pfp-holster, #workskin .dc .chat-name.pfp-holster { color: #1aa386; }
-#workskin .name.pfp-holster::before { content: "Holster"; }
-#workskin .handle.pfp-holster::after { content: "HolsterInLaw"; }
-#workskin .email.pfp-holster::after { content: "birka@samwellU.edu"; }
-
-/* PROFILE: Hayden - no picture, just his initials in a blue circle */
-#workskin .pfp.pfp-hayden { background-color: #3b5ea8; color: #ffffff; }
-#workskin .pfp.pfp-hayden::before { content: "HP"; }
-#workskin .wa .who.pfp-hayden, #workskin .dc .who.pfp-hayden, #workskin .dc .chat-name.pfp-hayden { color: #4f74c4; }
-#workskin .name.pfp-hayden::before { content: "Hayden"; }
-#workskin .handle.pfp-hayden::after { content: "haydenpike"; }
-#workskin .ig .handle.pfp-hayden::after, #workskin .igdm .handle.pfp-hayden::after { content: "hayden.pike"; }
-
-/* PROFILE: Rose - her public accounts (Twitter/X and Instagram) use her full name, and she has a private second account on Instagram, acc-private. */
-#workskin .pfp.pfp-rose { background-color: #c2416b; background-image: url(https://images.squidge.org/images/2026/12/05/RoseHeadshot.jpg); }
-#workskin .wa .who.pfp-rose, #workskin .dc .who.pfp-rose, #workskin .dc .chat-name.pfp-rose { color: #d6336c; }
-#workskin .name.pfp-rose::before { content: "Rose"; }
-#workskin .tw .name.pfp-rose::before, #workskin .tw-reply .name.pfp-rose::before, #workskin .twdm .name.pfp-rose::before, #workskin .ig .name.pfp-rose::before, #workskin .igdm .name.pfp-rose::before, #workskin .twc12 .name.pfp-rose::before, #workskin .twc16 .name.pfp-rose::before { content: "Rose Landry"; }
-#workskin .handle.pfp-rose::after { content: "PoseyRosey"; }
-#workskin .tw .handle.pfp-rose::after, #workskin .tw-reply .handle.pfp-rose::after, #workskin .twdm .handle.pfp-rose::after, #workskin .ig .handle.pfp-rose::after, #workskin .igdm .handle.pfp-rose::after, #workskin .twc12 .handle.pfp-rose::after, #workskin .twc16 .handle.pfp-rose::after { content: "RoseLandry"; }
-/* her private Instagram: acc-private */
-#workskin .ig .pfp.pfp-rose.acc-private, #workskin .igdm .pfp.pfp-rose.acc-private { background-image: url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg); }
-#workskin .ig .name.pfp-rose.acc-private::before, #workskin .igdm .name.pfp-rose.acc-private::before { content: "Rose"; }
-#workskin .ig .handle.pfp-rose.acc-private::after, #workskin .igdm .handle.pfp-rose.acc-private::after { content: "rosie.after.dark"; }
-/* blue ticks on her public Twitter/X and Instagram, but not on her private Instagram */
-#workskin .post .who .name.pfp-rose::after, #workskin .twdm .chat-name .name.pfp-rose::after, #workskin .ig .who .handle.pfp-rose::after, #workskin .igdm .chat-name .handle.pfp-rose::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
-#workskin .ig .who .handle.pfp-rose.acc-private::after, #workskin .igdm .chat-name .handle.pfp-rose.acc-private::after { background-image: none; padding-right: 0; }
-/* her Tumblr uses her private picture too */
-#workskin .tb .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg); }
-/* her Discord server tag */
-#workskin .dc .dc-tag.pfp-rose::before { content: "❤️ PUCK"; }
-/* and on Shane's phone she has her private picture */
-#workskin .pov-shane .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg); }
-
-/* PROFILE: Shane */
-#workskin .pfp.pfp-shane { background-image: url(https://images.squidge.org/images/2026/12/05/ShaneHockey.png); }
-#workskin .wa .who.pfp-shane, #workskin .dc .who.pfp-shane, #workskin .dc .chat-name.pfp-shane { color: #3a7bd5; }
-#workskin .name.pfp-shane::before { content: "Shane"; }
-#workskin .pov-ilya .name.pfp-shane::before { content: "Jane"; }
-#workskin .handle.pfp-shane::after { content: "ShaneHollanderHockeyPlayer"; }
-#workskin .ig .handle.pfp-shane::after, #workskin .igdm .handle.pfp-shane::after { content: "shanehollanderhockeyplayer"; }
-#workskin .tb .handle.pfp-shane::after { content: "alliknowishockey"; }
-#workskin .dc .handle.pfp-shane::after { content: "shanehollander"; }
-/* his Discord server tag */
-#workskin .dc .dc-tag.pfp-shane::before { content: "❤️ PUCK"; }
-/* a blue tick on Instagram */
-#workskin .ig .who .handle.pfp-shane::after, #workskin .igdm .chat-name .handle.pfp-shane::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
-#workskin .email.pfp-shane::after { content: "shane@example.com"; }
-
-/* PROFILE: Ilya - with two extra accounts, acc-burner (Twitter/X) and acc-shanewife (Twitter/X and Instagram). Add the
-   acc- name: <span class="handle pfp-ilya acc-burner"> */
-#workskin .pfp.pfp-ilya { background-color: #b5433a; background-image: url(https://images.squidge.org/images/2026/12/05/IlyaHelmet.png); }
-#workskin .tw .pfp.pfp-ilya, #workskin .tw-reply .pfp.pfp-ilya, #workskin .twdm .pfp.pfp-ilya, #workskin .twc12 .pfp.pfp-ilya, #workskin .twc16 .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/Ilyapfp4.png); }
-#workskin .ig .pfp.pfp-ilya, #workskin .igdm .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/Ilyapfp2.jpg); }
-#workskin .tb .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/ilyapfp5.png); }
-#workskin .gm .pfp.pfp-ilya, #workskin .mail .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/Ilyapfp3.png); }
-#workskin .dc .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/ilyapfp6.png); }
-#workskin .fb .pfp.pfp-ilya, #workskin .fb-feed .pfp.pfp-ilya, #workskin .fbm .pfp.pfp-ilya { background-image: url(https://images.squidge.org/images/2026/12/05/ilyapfp7.png); }
-#workskin .wa .who.pfp-ilya, #workskin .dc .who.pfp-ilya, #workskin .dc .chat-name.pfp-ilya { color: #d65548; }
-#workskin .name.pfp-ilya::before { content: "Ilya"; }
-#workskin .pov-shane .name.pfp-ilya::before { content: "Lily"; }
-#workskin .handle.pfp-ilya::after { content: "irozanov"; }
-#workskin .ig .handle.pfp-ilya::after, #workskin .igdm .handle.pfp-ilya::after { content: "ilya.r"; }
-#workskin .tb .handle.pfp-ilya::after { content: "oghollanovtruther"; }
-/* a blue tick on his main Instagram, but not on acc-shanewife */
-#workskin .ig .who .handle.pfp-ilya::after, #workskin .igdm .chat-name .handle.pfp-ilya::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
-#workskin .ig .who .handle.pfp-ilya.acc-shanewife::after, #workskin .igdm .chat-name .handle.pfp-ilya.acc-shanewife::after { background-image: none; padding-right: 0; }
-/* his Discord server tag */
-#workskin .dc .dc-tag.pfp-ilya::before { content: "❤️ PUCK"; }
-/* his burner Twitter/X: acc-burner */
-#workskin .tw .pfp.pfp-ilya.acc-burner, #workskin .tw-reply .pfp.pfp-ilya.acc-burner, #workskin .twdm .pfp.pfp-ilya.acc-burner, #workskin .twc12 .pfp.pfp-ilya.acc-burner, #workskin .twc16 .pfp.pfp-ilya.acc-burner { background-image: url(https://images.squidge.org/images/2026/12/05/SureJan.jpg); }
-#workskin .tw .name.pfp-ilya.acc-burner::before, #workskin .tw-reply .name.pfp-ilya.acc-burner::before, #workskin .twdm .name.pfp-ilya.acc-burner::before, #workskin .twc12 .name.pfp-ilya.acc-burner::before, #workskin .twc16 .name.pfp-ilya.acc-burner::before { content: "hockey fan"; }
-#workskin .tw .handle.pfp-ilya.acc-burner::after, #workskin .tw-reply .handle.pfp-ilya.acc-burner::after, #workskin .twdm .handle.pfp-ilya.acc-burner::after, #workskin .twc12 .handle.pfp-ilya.acc-burner::after, #workskin .twc16 .handle.pfp-ilya.acc-burner::after { content: "definitely_not_ilya"; }
-/* his Shane fan account on Twitter/X and Instagram: acc-shanewife */
-#workskin .tw .pfp.pfp-ilya.acc-shanewife, #workskin .tw-reply .pfp.pfp-ilya.acc-shanewife, #workskin .twdm .pfp.pfp-ilya.acc-shanewife, #workskin .twc12 .pfp.pfp-ilya.acc-shanewife, #workskin .twc16 .pfp.pfp-ilya.acc-shanewife, #workskin .ig .pfp.pfp-ilya.acc-shanewife, #workskin .igdm .pfp.pfp-ilya.acc-shanewife { background-image: url(https://images.squidge.org/images/2026/12/05/WetShane.jpg); }
-#workskin .tw .name.pfp-ilya.acc-shanewife::before, #workskin .tw-reply .name.pfp-ilya.acc-shanewife::before, #workskin .twdm .name.pfp-ilya.acc-shanewife::before, #workskin .twc12 .name.pfp-ilya.acc-shanewife::before, #workskin .twc16 .name.pfp-ilya.acc-shanewife::before, #workskin .ig .name.pfp-ilya.acc-shanewife::before, #workskin .igdm .name.pfp-ilya.acc-shanewife::before { content: "Shane Hollander's Wife"; }
-#workskin .tw .handle.pfp-ilya.acc-shanewife::after, #workskin .tw-reply .handle.pfp-ilya.acc-shanewife::after, #workskin .twdm .handle.pfp-ilya.acc-shanewife::after, #workskin .twc12 .handle.pfp-ilya.acc-shanewife::after, #workskin .twc16 .handle.pfp-ilya.acc-shanewife::after, #workskin .ig .handle.pfp-ilya.acc-shanewife::after, #workskin .igdm .handle.pfp-ilya.acc-shanewife::after { content: "hollanderswife"; }
-
-/* ---------- EXAMPLE PROFILES (end) ---------- */
 
 /* ---------- COLOURS: colour1 to colour10 ---------- */
 
@@ -1815,6 +1618,8 @@
   letter-spacing: 2px;
 }
 #workskin .ig .ig-carousel .ig-carousel-dots b, #workskin .igdm .post .ig-carousel .ig-carousel-dots b { color: #0095f6; font-weight: normal; }
+/* dark mode dots */
+#workskin .ig.theme-dark .ig-carousel .ig-carousel-dots, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-carousel .ig-carousel-dots, #workskin .igdm.theme-dark .post .ig-carousel .ig-carousel-dots { color: #555555; }
 #workskin .ig .stat {
   display: inline-block;
   flex: none;
@@ -1986,7 +1791,7 @@
   line-height: 1;
 }
 #workskin .ig-feed .ig-story .pfp::before { font-size: 1.4em; }
-/* your own circle has a thin grey ring */
+/* the POV character's circle has a thin grey ring */
 #workskin .ig-feed .ig-story.me::before { background-image: none; background-color: #dbdbdb; }
 /* the name under each circle, cut off with "..." if it's too long */
 #workskin .ig-feed .ig-story-name {
@@ -1997,7 +1802,7 @@
   text-overflow: ellipsis;
   font-size: 0.75em;
 }
-/* your own circle comes first, with "me": it gets the + badge, and grey words */
+/* the POV character's circle comes first, with "me": it gets the + badge, and grey words */
 #workskin .ig-feed .ig-story.me .ig-story-name { color: #737373; }
 #workskin .ig-feed .ig-story.me::after {
   content: "+";
@@ -2115,7 +1920,7 @@
   line-height: 1.5;
 }
 /* Header row of a post or of one reblog: picture, name + small grey line, optional Follow, dots.
-   Use <div class="top"> for the post, <div class="tb-blog"> inside each reblog. */
+   Use <p class="top"> for the post, <p class="tb-blog"> inside each reblog. */
 #workskin .tb .top,
 #workskin .tb .tb-blog {
   display: block;
@@ -2424,7 +2229,22 @@
 #workskin .tb.theme-dark .tb-ask::after { border-left-color: #272727; }
 
 /* a heading in a post: <h2>A heading</h2>. Set in full here, so it looks the same on AO3 as on the site */
-#workskin .tb .text h2 { margin: 0.83em 0; padding: 0 0 4px 0; border: 0; border-bottom: 1px solid #e0d6cc; background: none; color: inherit; font-family: Georgia, "Times New Roman", serif; font-size: 2em; font-style: normal; font-weight: normal; line-height: 1.5; letter-spacing: normal; text-align: left; text-transform: none; }
+#workskin .tb .text h2 {
+  margin: 0.83em 0;
+  padding: 0 0 4px 0;
+  border: 0;
+  border-bottom: 1px solid #e0d6cc;
+  background: none;
+  color: inherit;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2em;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+}
 #workskin .tb.theme-dark .text h2 { border-bottom-color: #352c27; }
 
 /* <<<<<<<<<< CORE 1.2: Tumblr (end) <<<<<<<<<< */
@@ -2772,14 +2592,14 @@
   height: 0.25em;
 }
 
-/* on your own messages it sits on the left corner instead, with the tail on the left */
+/* on the POV character's messages it sits on the left corner instead, with the tail on the left */
 #workskin .imsg .out .reacts { right: auto; left: -0.95em; }
 
 #workskin .imsg .out .reacts::before { right: auto; left: -0.2em; }
 
 #workskin .imsg .out .reacts::after { right: auto; left: -0.55em; }
 
-/* your own reaction is blue */
+/* the POV character's reaction is blue */
 #workskin .imsg .reacts.me { background: #0a84ff; color: #ffffff; }
 
 #workskin .imsg .reacts.me::before,
@@ -3233,7 +3053,7 @@
 #workskin .wa .wa-big { font-size: 2.2em; line-height: 1.2; }
 
 /* emoji reactions under a bubble: <p class="reacts">❤️ 😂 <span class="count">2</span></p>
-   add "out" to put it under one of your own messages; add "pad" under a bubble that has a picture beside it */
+   add "out" to put it under one of the POV character's messages; add "pad" under a bubble that has a picture beside it */
 #workskin .wa .reacts {
   display: table;
   position: relative;
@@ -3774,7 +3594,7 @@
 /* the messages */
 #workskin .gr .mob-body { background: #000000; padding: 0.4em 0.9em 0.6em 0.9em; }
 #workskin .gr .mob-sys { margin: 0.8em 0; color: #a0a0aa; font-weight: bold; opacity: 1; }
-/* each message is a box: <div class="msg out"> (yours, yellow) or <div class="msg in"> (theirs, blue), with the words in a p.
+/* each message is a box: <div class="msg out"> (the POV character's, yellow) or <div class="msg in"> (the other person's, blue), with the words in a p.
    Add tail to the last message in a row for the little point at its bottom corner. */
 #workskin .gr .msg { position: relative; display: table; max-width: 78%; margin: 0.45em 0; padding: 0.45em 0.75em; border-radius: 2px; color: #000000; line-height: 1.35; }
 #workskin .gr .msg.out { margin-left: auto; background: #ffcc00; }
@@ -3856,7 +3676,7 @@
 #workskin .gr-profile .footer .msgbar ~ .ic { margin-left: 0.9em; }
 
 /* ---------- Grindr: People nearby ---------- */
-/* <div class="mob gr gr-grid">: the mob-header (your picture, the Explore bar and how many viewed you), the gr-filters,
+/* <div class="mob gr gr-grid">: the mob-header (the POV character's picture, the Explore bar and how many viewed them), the gr-filters,
    then the mob-body with the gr-tiles, the yellow gr-boost button, and the nav */
 #workskin .gr-grid .mob-header { flex-wrap: nowrap; border: 0; }
 #workskin .gr-grid .mob-header .avatar { width: 34px; height: 34px; border-radius: 50%; }
@@ -4844,7 +4664,7 @@
   margin: 0.15em 0.6em 0.5em 0;
 }
 
-/* reaction pill under a DM: <p class="reacts">&#128562; 1</p>  (add "out" under one of your own) */
+/* reaction pill under a DM: <p class="reacts">&#128562; 1</p>  (add "out" under one of the POV character's) */
 #workskin .twdm .reacts {
   display: table;
   margin: -0.45em 0.6em 0.4em 0.6em;
@@ -5053,6 +4873,41 @@
 
 #workskin .twdm .out .fake-link, #workskin .twdm .out a:not(.tl) { color: #ffffff; }
 
+/* a link card in a tweet: a rounded box under the words (and under any pictures), with the page's picture on top.
+   Keep the address in the words as a fake-link too, the way the app shows it.
+   <div class="link-card">
+     <p class="link-img"><img src="..." alt="..."></p>
+     <p class="link-title">The page's title</p>
+     <p class="link-url">nhl.com</p>
+   </div>
+   A line about the page can go after the title: <p class="link-desc">...</p>
+   No picture? Put a [description] in the link-img: <p class="link-img"><span class="img-desc">[...]</span></p>
+   For a video link, add video to the link-img (see VIDEOS in the core). */
+#workskin .tw .link-card,
+#workskin .tw-reply .link-card { display: block; margin: 0.5em 0; overflow: hidden; border: 1px solid #cfd9de; border-radius: 14px; }
+#workskin .tw .link-card > br,
+#workskin .tw-reply .link-card > br { display: none; }
+#workskin .tw .link-card p,
+#workskin .tw-reply .link-card p { margin: 0; padding: 0 12px; line-height: 1.3; }
+#workskin .tw .link-card .link-img,
+#workskin .tw-reply .link-card .link-img { padding: 0; line-height: 0; border-bottom: 1px solid #cfd9de; }
+#workskin .tw .link-card .link-img img,
+#workskin .tw-reply .link-card .link-img img { display: block; width: 100%; height: auto; margin: 0; }
+#workskin .tw .link-card .link-img .img-desc,
+#workskin .tw-reply .link-card .link-img .img-desc { display: block; padding: 3em 1.2em; background: #eff3f4; color: #536471; font-style: italic; line-height: 1.3; text-align: center; }
+#workskin .tw .link-card .link-title,
+#workskin .tw-reply .link-card .link-title { padding-top: 0.6em; color: #0f1419; }
+#workskin .tw .link-card .link-desc,
+#workskin .tw .link-card .link-url,
+#workskin .tw-reply .link-card .link-desc,
+#workskin .tw-reply .link-card .link-url { color: #536471; font-size: 0.9em; }
+#workskin .tw .link-card .link-url,
+#workskin .tw-reply .link-card .link-url { padding-bottom: 0.6em; }
+#workskin .tw .link-card .link-title a,
+#workskin .tw .link-card .link-url a,
+#workskin .tw-reply .link-card .link-title a,
+#workskin .tw-reply .link-card .link-url a { color: inherit; text-decoration: none; }
+
 /* ---------- Twitter/X: Scrolling ---------- */
 
 #workskin .tw-feed .app-screen {
@@ -5171,6 +5026,25 @@
 #workskin .tw-reply.theme-dark .photos span {
   background: #202327;
 }
+
+#workskin .tw.theme-dark .link-card,
+#workskin .tw-reply.theme-dark .link-card,
+#workskin .tw-feed.theme-dark .link-card,
+#workskin .tw.theme-dark .link-card .link-img,
+#workskin .tw-reply.theme-dark .link-card .link-img,
+#workskin .tw-feed.theme-dark .link-card .link-img { border-color: #2f3336; }
+#workskin .tw.theme-dark .link-card .link-img .img-desc,
+#workskin .tw-reply.theme-dark .link-card .link-img .img-desc,
+#workskin .tw-feed.theme-dark .link-card .link-img .img-desc { background: #16181c; color: #71767b; }
+#workskin .tw.theme-dark .link-card .link-title,
+#workskin .tw-reply.theme-dark .link-card .link-title,
+#workskin .tw-feed.theme-dark .link-card .link-title { color: #e7e9ea; }
+#workskin .tw.theme-dark .link-card .link-desc,
+#workskin .tw.theme-dark .link-card .link-url,
+#workskin .tw-reply.theme-dark .link-card .link-desc,
+#workskin .tw-reply.theme-dark .link-card .link-url,
+#workskin .tw-feed.theme-dark .link-card .link-desc,
+#workskin .tw-feed.theme-dark .link-card .link-url { color: #71767b; }
 
 #workskin .tw-feed.theme-dark { background: #000000; color: #e7e9ea; border-color: #2f3336; }
 
@@ -5293,7 +5167,7 @@
 #workskin .tw .stats .reposted .ic.ic-tw-repost, #workskin .tw-reply .stats .reposted .ic.ic-tw-repost { background-image: url(https://images.squidge.org/images/2026/11/17/repost-tw-green.png); }
 #workskin .tw .stats .locked .ic.ic-tw-repost, #workskin .tw-reply .stats .locked .ic.ic-tw-repost { background-image: url(https://images.squidge.org/images/2026/11/17/repost-tw-faded-light.png); }
 
-/* a voice note you sent sits in a blue bubble, so its play button is always white */
+/* a voice note the POV character sent sits in a blue bubble, so its play button is always white */
 #workskin .twdm .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 
 /* DM buttons: the top bar, the message bar and the app buttons along the bottom */
@@ -5834,6 +5708,27 @@
   border-radius: 14px;
 }
 
+/* a link card in a tweet: the page's picture on top, then its title and address, in a rounded box
+   <div class="link-card">
+     <p class="link-img"><img src="..." alt="..."></p>
+     <p class="link-title">The page's title</p>
+     <p class="link-url">nhl.com</p>
+   </div>
+   A line about the page can go after the title: <p class="link-desc">...</p>
+   No picture? Put a [description] in the link-img: <p class="link-img"><span class="img-desc">[...]</span></p> */
+#workskin .twc16 .link-card { display: block; margin: 0.5em 0; overflow: hidden; border: 1px solid #e6ecf0; border-radius: 14px; }
+#workskin .twc16 .link-card > br { display: none; }
+#workskin .twc16 .link-card p { margin: 0; padding: 0 10px; line-height: 1.3; }
+#workskin .twc16 .link-card .link-img { padding: 0; line-height: 0; border-bottom: 1px solid #e6ecf0; }
+#workskin .twc16 .link-card .link-img img { display: block; width: 100%; height: auto; margin: 0; }
+#workskin .twc16 .link-card .link-img .img-desc { display: block; padding: 3em 1.2em; background: #f5f8fa; color: #657786; font-style: italic; line-height: 1.3; text-align: center; }
+#workskin .twc16 .link-card .link-title { padding-top: 0.5em; color: #14171a; }
+#workskin .twc16 .link-card .link-desc,
+#workskin .twc16 .link-card .link-url { color: #657786; font-size: 0.9em; }
+#workskin .twc16 .link-card .link-url { padding-bottom: 0.5em; }
+#workskin .twc16 .link-card .link-title a,
+#workskin .twc16 .link-card .link-url a { color: inherit; text-decoration: none; }
+
 /* the row of buttons: reply, retweet, like and message (or share), each with its number */
 #workskin .twc16 .stats {
   display: flex;
@@ -5971,7 +5866,7 @@
   font-size: 1em;
 }
 
-/* the bar along the top: your own picture (or a back arrow) on the left, the page name in the middle.
+/* the bar along the top: the POV character's picture (or a back arrow) on the left, the page name in the middle.
    <p class="header"><span class="tw-me"><span class="pfp pfp-name"></span></span><span class="twc-title">Home</span></p> */
 #workskin .twc16-feed .header {
   display: flex;
@@ -6117,6 +6012,19 @@
 #workskin .twc16-feed.theme-dark .reply-bar span {
   border-color: #38444d;
 }
+
+#workskin .twc16.theme-dark .link-card,
+#workskin .twc16-feed.theme-dark .link-card,
+#workskin .twc16.theme-dark .link-card .link-img,
+#workskin .twc16-feed.theme-dark .link-card .link-img { border-color: #38444d; }
+#workskin .twc16.theme-dark .link-card .link-img .img-desc,
+#workskin .twc16-feed.theme-dark .link-card .link-img .img-desc { background: #192734; color: #8899a6; }
+#workskin .twc16.theme-dark .link-card .link-title,
+#workskin .twc16-feed.theme-dark .link-card .link-title { color: #ffffff; }
+#workskin .twc16.theme-dark .link-card .link-desc,
+#workskin .twc16.theme-dark .link-card .link-url,
+#workskin .twc16-feed.theme-dark .link-card .link-desc,
+#workskin .twc16-feed.theme-dark .link-card .link-url { color: #8899a6; }
 
 #workskin .twc16.theme-dark .counts b,
 #workskin .twc16-feed.theme-dark .counts b { color: #ffffff; }
@@ -6679,7 +6587,7 @@
 #workskin .igdm .row .who { margin-left: 0.9em; }
 
 /* ---- reactions: the little pill hanging off the bottom of a bubble. It's a line of its own, straight after the message
-   (or the photo, or the post card) it belongs to. Add "out" under one of your own. While everyone has used the same emoji,
+   (or the photo, or the post card) it belongs to. Add "out" under one of the POV character's. While everyone has used the same emoji,
    the pill shows their faces:
    <p class="msg in">see you there</p>
    <p class="reacts"><span class="hide">[Reactions: </span>❤️<span class="hide"> from Rose and Hayden </span><span class="avatar"><span class="pfp pfp-rose"></span></span><span class="avatar"><span class="pfp pfp-hayden"></span></span><span class="hide">]</span></p>
@@ -7180,7 +7088,6 @@
 #workskin .ig.theme-dark .ig-person .ig-person-name, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-person .ig-person-name { color: #a8a8a8; }
 #workskin .ig.theme-dark .ig-person .ig-following, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-person .ig-following { background: #363636; color: #f5f5f5; }
 #workskin .ig.theme-dark .ig-person .ig-following.blue, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-person .ig-following.blue { background: #0095f6; color: #ffffff; }
-#workskin .ig.theme-dark .ig-carousel .ig-carousel-dots, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-carousel .ig-carousel-dots, #workskin .igdm.theme-dark .post .ig-carousel .ig-carousel-dots { color: #555555; }
 
 #workskin .igdm.theme-dark { background: #0c1014; color: #f5f5f5; border-color: #262626; }
 
@@ -8559,7 +8466,8 @@
 /* the top of an email: the picture on the left, the icons centred on the right, the name and date on one line and "to ..." under it */
 #workskin .gm .gm-msg table { display: block; position: relative; min-height: 46px; padding: 0 5.2em 0 58px; box-sizing: border-box; }
 #workskin .gm .gm-msg table:has(.ic-emoji) { padding-right: 7.4em; }
-#workskin .gm .gm-msg tbody, #workskin .gm .gm-msg tr { display: block; }
+/* padding: 0 stops AO3's own tr:hover padding making the email jump when the mouse goes over it */
+#workskin .gm .gm-msg tbody, #workskin .gm .gm-msg tr { display: block; padding: 0; }
 #workskin .gm .gm-msg td.gm-from, #workskin .gm .gm-msg td.gm-date { display: inline; }
 #workskin .gm .gm-msg td.gm-to { display: block; }
 
@@ -8757,14 +8665,36 @@
 #workskin .gm table.gm-actions td:has(> .ic-emoji:only-child) { width: 2.6em; padding: 0.75em 0; }
 #workskin .gm table.gm-actions .ic.ic-emoji { width: 1.25em; height: 1.25em; }
 
-/* folded (optional): an earlier email shown shut, as a grey two-line preview. Add folded to its gm-msg: <div class="gm-msg folded"> */
-#workskin .gm .gm-msg.folded table { min-height: 0; padding-right: 0; }
-#workskin .gm .gm-msg.folded td.gm-to,
-#workskin .gm .gm-msg.folded td.gm-btns,
-#workskin .gm .gm-msg.folded .mail-field { display: none; }
-#workskin .gm .gm-msg.folded .gm-body { max-height: 3em; min-height: 1.8em; padding: 0 0 0.3em 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
-#workskin .gm .gm-msg.folded .gm-body p { display: inline; margin: 0 0.3em 0 0; }
-#workskin .gm.theme-dark .gm-msg.folded .gm-body { color: #cac4d0; }
+/* gm-folded (optional): an earlier email shown shut, as a grey two-line preview. Add gm-folded to its gm-msg: <div class="gm-msg gm-folded"> */
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) table { min-height: 0; padding-right: 0; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-to,
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-btns,
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .mail-field { display: none; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body { max-height: 3em; min-height: 1.8em; margin-bottom: 0.3em; padding: 0 0 0 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body p { display: inline; margin: 0 0.3em 0 0; }
+#workskin .gm.theme-dark .gm-msg.gm-folded:not(:has(> details[open])) .gm-body { color: #cac4d0; }
+/* click to open a folded email: put this line first inside its gm-msg
+   <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
+   The whole folded email becomes the button. Once open, a click on its top line folds it again. */
+#workskin .gm .gm-msg:has(> details.gm-open) { position: relative; }
+#workskin .gm .gm-msg > details.gm-open { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; margin: 0; padding: 0; border: 0; }
+#workskin .gm .gm-msg > details.gm-open > summary { display: block; height: 100%; margin: 0; padding: 0; list-style: none; cursor: pointer; }
+#workskin .gm .gm-msg > details.gm-open > summary::-webkit-details-marker { display: none; }
+#workskin .gm .gm-msg > details.gm-open[open] { bottom: auto; height: 3.4em; }
+/* gm-more (optional): in a long thread, the middle emails hide behind two thin grey lines with a count. Tap the count to show them.
+   <details class="gm-more"><summary><span class="gm-count">3</span><span class="hide"> more emails</span></summary> ...the hidden emails... </details> */
+#workskin .gm details.gm-more { margin: 0; padding: 0; border: 0; }
+#workskin .gm details.gm-more > summary { display: flex; align-items: center; height: 54px; box-sizing: border-box; margin: 0 0.4em 3px 0.4em; padding: 4px 0 4px 0.9em; border: 0; background-color: #fdf7ff; background-image: linear-gradient(transparent 24px, #dadce0 24px, #dadce0 25px, transparent 25px, transparent 29px, #dadce0 29px, #dadce0 30px, transparent 30px); list-style: none; cursor: pointer; }
+#workskin .gm details.gm-more > summary::-webkit-details-marker { display: none; }
+#workskin .gm details.gm-more[open] > summary { display: none; }
+#workskin .gm .gm-msg:has(+ details.gm-more:not([open])) { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+#workskin .gm details.gm-more:not([open]) > summary { margin-bottom: 0; }
+#workskin .gm details.gm-more:not([open]) + .gm-msg { border-top-left-radius: 0; border-top-right-radius: 0; }
+#workskin .gm .gm-count { display: flex; flex: none; align-items: center; justify-content: center; width: 46px; height: 46px; margin: 0; padding: 0; border: 1px solid #dadce0; border-radius: 50%; box-sizing: border-box; background: #ffffff; color: #444746; font-size: 0.9em; font-weight: bold; line-height: 1; vertical-align: middle; }
+#workskin .gm .gm-more .gm-msg:first-of-type { border-top-left-radius: 4px; border-top-right-radius: 4px; }
+#workskin .gm .gm-more .gm-msg:last-child { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; }
+#workskin .gm.theme-dark details.gm-more > summary { background-color: #151419; background-image: linear-gradient(transparent 24px, #49454f 24px, #49454f 25px, transparent 25px, transparent 29px, #49454f 29px, #49454f 30px, transparent 30px); }
+#workskin .gm.theme-dark .gm-count { border-color: #49454f; background: #151419; color: #cac4d0; }
 
 /* icons on the filled Reply / Forward pills: white in light mode, black in dark mode */
 #workskin .gm table.gm-actions .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-white.png); }
@@ -9621,11 +9551,11 @@
 /* red: a red button with a white icon */
 #workskin .dc .call-bar .btns .ic.ic-hangup.red { background-color: rgb(218, 55, 60); background-image: url(https://images.squidge.org/images/2026/12/02/dc-hangup-white.png); }
 
-/* your own picture, name and status, in a rounded box above the call bar.
+/* the POV character's picture, name and status, in a rounded box above the call bar.
    <div class="dc-profile-bar">
      <p class="avatar online"> ... </p>
-     <p class="who pfp-ilya"> your name and server tag </p>
-     <p class="status"><span class="ic ic-voice-channel">&#128264;</span> &#8226; &#128663; your own status</p>
+     <p class="who pfp-ilya"> their name and server tag </p>
+     <p class="status"><span class="ic ic-voice-channel">&#128264;</span> &#8226; &#128663; their status</p>
    </div> */
 #workskin .dc .dc-profile-bar {
   position: relative;
@@ -11008,7 +10938,7 @@
 #workskin .rd .stats > br,
 #workskin .rd .bottom > br,
 #workskin .rd .footer > br { display: none; }
-/* the top bar: X, the subreddit and how many people are here, then search, filter, menu and your own picture.
+/* the top bar: X, the subreddit and how many people are here, then search, filter, menu and the POV character's picture.
    It's the subreddit's own colour: */
 /* CHANGE THE BAR COLOUR HERE */
 #workskin .rd .header { background: #000000; }
@@ -11029,7 +10959,7 @@
 #workskin .rd .rd-join { display: flex; align-items: center; padding: 0.65em 1em; border: 1px solid #e5ebee; border-radius: 2em; color: #576f76; }
 #workskin .rd .rd-join .ic { width: 1.1em; height: 1.1em; margin-right: 0.5em; }
 /* a typed comment: add typed, and a send button at the end: <span class="send ic ic-send">&#10148;</span>.
-   It opens into a box, with an optional <span class="rd-on">Commenting on <b>the title</b></span> line first */
+   It opens into a box, with an optional <span class="rd-on">Commenting on <b>the title</b></span><span class="hide">: </span> line first */
 #workskin .rd .rd-join.typed { flex-wrap: wrap; border-radius: 1em; color: #181c1f; }
 #workskin .rd .rd-join .rd-on { flex: 1 1 100%; margin-bottom: 0.6em; color: #576f76; font-size: 0.85em; }
 #workskin .rd .rd-join .rd-on b { color: #181c1f; }
@@ -11194,7 +11124,7 @@
 #workskin .rd .votes.downvoted .count,
 #workskin .rd .votes.tog > .rd-down[open] ~ .count { color: #6a5cff; }
 /* votes readers can click: <div class="stat votes tog"> with <details class="rd-up">, <details class="rd-down"> (each a summary around its arrow),
-   then <p class="count"><span class="off">717</span><span class="plus">718</span><span class="rd-minus">716</span></p>.
+   then <p class="count"><span class="off">717</span><span class="hide"> votes (</span><span class="plus">718</span><span class="hide"> once upvoted, </span><span class="rd-minus">716</span><span class="hide"> once downvoted)</span></p>.
    Up and down each click on and off. Add open to a details to start voted. Comment votes work the same way: <div class="votes tog"> */
 #workskin .rd .votes.tog { display: flex; align-items: center; }
 #workskin .rd .votes.tog > br { display: none; }
@@ -11215,7 +11145,8 @@
 /* ---------- Reddit: Comments ---------- */
 /* each comment: <div class="comment"> with a top (picture, name, time), the main words, and a bottom row (⋮, Reply, award, votes).
    A reply goes inside the comment it answers, after its bottom row. Each level in gets a line down the left, and the lines are never capped.
-   OP or a moderator: <span class="tag op">OP</span> or <span class="tag mod">MOD</span> after the name. */
+   So a reply still reads as one without the skin, end its top with <span class="hide">, replying to their name</span> after the time.
+   OP or a moderator: <span class="hide"> </span><span class="tag op">OP</span> or <span class="tag mod">MOD</span> after the name. */
 #workskin .rd .comment-list { padding: 0 0.9em; border-top: 0.55em solid #f2f4f5; }
 #workskin .rd .comment { margin: 0; padding: 0.8em 0 0 0; }
 /* a comment on its own: <div class="mob rd"> straight around the comment */

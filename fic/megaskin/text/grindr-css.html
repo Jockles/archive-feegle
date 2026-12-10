@@ -42,6 +42,8 @@
 
 <h3>The Chat</h3>
 
+<h4>Header</h4>
+
 <pre><code>/* the top bar: back, the picture, the name (add online for the green dot) and how far away they are under it, then the buttons.
    &lt;p class="mob-header"&gt; with a back span, an avatar span, &lt;span class="chat-name online"&gt;Dave&lt;/span&gt;, a plain span for "282 feet away" and a btns span */
 #workskin .gr .mob-header { position: relative; display: flex; align-items: center; flex-wrap: wrap; min-height: 34px; padding: 0.6em 0.9em; border-bottom: 1px solid #303030; text-align: left; font-weight: normal; line-height: 1.25; }
@@ -76,13 +78,15 @@
 
 <p>The green dot is drawn with <code>::before</code>: an empty circle, filled green, before the name.</p>
 
+<h4>Messages</h4>
+
 <pre><code>/* the messages */
 #workskin .gr .mob-body { background: #000000; padding: 0.4em 0.9em 0.6em 0.9em; }
 #workskin .gr .mob-sys { margin: 0.8em 0; color: #a0a0aa; font-weight: bold; opacity: 1; }</code></pre>
 
 <p>The messages have a little room round them, and the date lines are bold and grey.</p>
 
-<pre><code>/* each message is a box: &lt;div class="msg out"&gt; (yours, yellow) or &lt;div class="msg in"&gt; (theirs, blue), with the words in a p.
+<pre><code>/* each message is a box: &lt;div class="msg out"&gt; (the POV character's, yellow) or &lt;div class="msg in"&gt; (the other person's, blue), with the words in a p.
    Add tail to the last message in a row for the little point at its bottom corner. */
 #workskin .gr .msg { position: relative; display: table; max-width: 78%; margin: 0.45em 0; padding: 0.45em 0.75em; border-radius: 2px; color: #000000; line-height: 1.35; }
 #workskin .gr .msg.out { margin-left: auto; background: #ffcc00; }
@@ -104,10 +108,14 @@
 
 </details>
 
+<h5>Replies</h5>
+
 <pre><code>/* a reply to an earlier message, at the top of the box: &lt;p class="quote"&gt;&lt;b&gt;Reply to "Rafael"&lt;/b&gt;&lt;br&gt;Hey? like what&lt;/p&gt; */
 #workskin .gr .msg .quote { display: block; margin: 0 0 0.4em 0; padding: 0.3em 0.55em; border-left: 3px solid rgba(0, 0, 0, 0.55); background: rgba(255, 255, 255, 0.55); font-size: 0.8em; }</code></pre>
 
 <p>A reply has a pale box at the top of the message, with a dark line down its left.</p>
+
+<h5>Times</h5>
 
 <pre><code>/* the time under a row of messages, on its own line after them: &lt;p class="time out"&gt;11:22AM&lt;/p&gt;, or for their messages
    &lt;p class="time in"&gt;11:22AM &lt;span class="gr-like"&gt;Double tap to like&lt;/span&gt;&lt;/p&gt; */
@@ -116,6 +124,8 @@
 #workskin .gr .time .gr-like { margin-left: 0.6em; color: #ffffff; }</code></pre>
 
 <p>The time is small and grey, on its own line under the row, on the right under yours. "Double tap to like" is white.</p>
+
+<h5>Photos</h5>
 
 <pre><code>/* a photo or video: &lt;div class="msg out gallery"&gt; with the photos inside. "View Once" under it if you want:
    &lt;p class="gr-once"&gt;&lt;span class="ic ic-gr-once"&gt;&amp;#9201;&lt;/span&gt; View Once&lt;/p&gt; */
@@ -133,6 +143,8 @@
 
 <p>A photo message has no coloured box, just the picture with round corners, a bit under half the chat wide. A real video is a tall box, the shape of a phone video. "View Once" is small and white under it.</p>
 
+<h5>Locations</h5>
+
 <pre><code>/* a shared location: add gr-map to a gallery message, with a picture of the map (or words in its place, and a yellow pin shows over them) */
 #workskin .gr .msg.gr-map { width: 60%; }
 #workskin .gr .msg.gr-map .img-desc { padding-top: 0.8em; background: #34485f; color: #ffffff; }
@@ -140,11 +152,15 @@
 
 <p>A location is a little wider. A described one is dark blue, and the pin is a picture over the words, added with <code>::before</code>.</p>
 
+<h5>Taps</h5>
+
 <pre><code>/* "Dave tapped you": &lt;p class="mob-sys gr-tap"&gt;&lt;span class="ic ic-gr-flame"&gt;&amp;#128293;&lt;/span&gt; Dave tapped you&lt;/p&gt; */
 #workskin .gr .gr-tap { color: #ffcc00; }
 #workskin .gr .gr-tap .ic { width: 1.2em; height: 1.2em; vertical-align: -0.25em; }</code></pre>
 
 <p>A tap is yellow, with the flame in line with the words.</p>
+
+<h4>Footer</h4>
 
 <pre><code>/* the bottom bar: "Say something..." and a row of buttons under it.
    &lt;p class="footer"&gt;&lt;span class="msgbar"&gt;Say something...&lt;/span&gt;&lt;span class="btns"&gt; the icons &lt;/span&gt;&lt;/p&gt; */
@@ -162,6 +178,8 @@
 <p>Send is bold and yellow, after the words.</p>
 
 <h3>The Profile</h3>
+
+<h4>Header and Photo</h4>
 
 <pre><code>/* &lt;div class="mob gr gr-profile"&gt;: the top bar sits over the photo (X, then any buttons, or a yellow For You tag), then the gr-photo,
    the gr-info lines, and the footer.
@@ -183,6 +201,8 @@
 
 <p>The bar floats over the top of the photo, with no background, so the X sits on the picture. A tall photo is a box <code>125%</code> as tall as it is wide, with the picture cut to fit. The pills sit over its bottom left corner, each a dark see-through pill only as wide as its words.</p>
 
+<h4>The Details</h4>
+
 <pre><code>/* name and age, online and how far, then the details: &lt;div class="gr-info"&gt; with a p for each line */
 #workskin .gr .gr-info { padding: 0.8em 0.9em 0.2em 0.9em; }
 #workskin .gr .gr-info p { margin: 0 0 0.35em 0; font-size: 0.85em; }
@@ -192,6 +212,8 @@
 #workskin .gr .gr-info .ic { width: 1em; height: 1em; margin-right: 0.2em; vertical-align: -0.12em; }</code></pre>
 
 <p>The details are small lines, with the name big and bold, the age in plain letters after it, and Online Now in green.</p>
+
+<h4>Footer</h4>
 
 <pre><code>/* the profile's bottom bar: a round minus, "Say something...", and the tap and chat buttons if you want them */
 #workskin .gr-profile .footer { flex-wrap: nowrap; }
@@ -204,7 +226,7 @@
 
 <h3>People Nearby</h3>
 
-<pre><code>/* &lt;div class="mob gr gr-grid"&gt;: the mob-header (your picture, the Explore bar and how many viewed you), the gr-filters,
+<pre><code>/* &lt;div class="mob gr gr-grid"&gt;: the mob-header (the POV character's picture, the Explore bar and how many viewed them), the gr-filters,
    then the mob-body with the gr-tiles, the yellow gr-boost button, and the nav */
 #workskin .gr-grid .mob-header { flex-wrap: nowrap; border: 0; }
 #workskin .gr-grid .mob-header .avatar { width: 34px; height: 34px; border-radius: 50%; }
@@ -213,7 +235,7 @@
 #workskin .gr .gr-views { padding: 0.45em 0.8em; border-radius: 2em; background: #1b1b1b; white-space: nowrap; }
 #workskin .gr .gr-views .ic { margin: 0 0.3em 0 0; vertical-align: -0.3em; }</code></pre>
 
-<p>The bar stays on one line: your picture is round here, the Explore box takes the spare room, and the views are a dark pill.</p>
+<p>The bar stays on one line: the point of view (POV) character's picture is round here, the Explore box takes the spare room, and the views are a dark pill.</p>
 
 <pre><code>/* the filter buttons: &lt;p class="gr-filters"&gt;&lt;span class="ic ic-gr-filter"&gt;&amp;#9776;&lt;/span&gt;&lt;span&gt;Online&lt;/span&gt;&lt;span&gt;Fresh&lt;/span&gt;...&lt;/p&gt; */
 #workskin .gr .gr-filters { display: flex; align-items: center; margin: 0; padding: 0 0.9em 0.6em 0.9em; overflow: hidden; white-space: nowrap; }

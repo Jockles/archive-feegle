@@ -25,7 +25,8 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=7b26f645" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=5737286c" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -45,7 +46,7 @@
         <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
         <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
         <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
@@ -220,7 +221,7 @@
 
 #workskin .ig-feed.igc12 .tab .ic.ic-camera { width: 1.8em; height: 1.8em; }</code></pre>
 
-<p>The dark row along the bottom, with the page you're on darker still, and the camera's tab in blue. Its icons are at the end of the module, apart from search and your own page, which are white pictures other apps use too, so they're set in the core, under <a href="core-css.html#s3-19">Icon Pictures</a>:</p>
+<p>The dark row along the bottom, with the page you're on darker still, and the camera's tab in blue. Its icons are at the end of the module, apart from search and the point of view (POV) character's page, which are white pictures other apps use too, so they're set in the core, under <a href="core-css.html#s3-19">Icon Pictures</a>:</p>
 
 <pre><code>#workskin .ig-feed.igc12 .nav .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-white.png); }
 #workskin .ig-feed.igc12 .nav .ic.ic-explore { background-image: url(https://images.squidge.org/images/2026/11/15/star-white.png); }
@@ -454,7 +455,7 @@
 
 <h4 id="s17-2-1">17.2.1 Getting the 2016-20 CSS</h4>
 
-<p>The 2016-20 CSS is here: <a href="css/instagram-classic-2016.css">jockles.com/fic/megaskin/css/instagram-classic-2016.css</a>. Paste the <a href="core-css.html">core</a> into your work skin first, then this underneath.</p>
+<p>The 2016-20 CSS is here: <a href="css/instagram-classic-2016.css">jockles.com/fic/megaskin/css/instagram-classic-2016.css</a>. Paste the <a href="core-css.html">core</a> (Core 1) into your work skin first, then <a href="css/core-1-1-instagram.css">Core 1.1: Instagram</a>, then this underneath.</p>
 
 <h4 id="s17-2-2">17.2.2 How the 2016-20 Module is Laid Out</h4>
 
@@ -633,9 +634,11 @@
   // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
   (function () {
     var skin = document.getElementById("creator-style");
+    var profiles = document.getElementById("creator-style-profiles");
     var button = document.getElementById("style-toggle");
     function show(off) {
       skin.disabled = off;
+      profiles.disabled = off;
       button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
     }
     try { show(localStorage.getItem("hide-creator-style") === "yes"); } catch (e) { show(false); }

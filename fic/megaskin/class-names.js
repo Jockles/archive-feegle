@@ -285,7 +285,8 @@ var MEGASKIN_RENAMES = [
   ["fb-more", "more"],
   ["imsg-send", "send"],
   ["fb-word", "word"],
-  ["fb-badge", "tag"]
+  ["fb-badge", "tag"],
+  ["folded", "gm-folded"]
 ];
 
 // Names that did nothing and were taken out.

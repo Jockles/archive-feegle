@@ -25,7 +25,8 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=7b26f645" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=5737286c" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -45,7 +46,7 @@
         <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
         <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
         <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
@@ -112,7 +113,7 @@
 
 <h3 id="s32-3">32.3 Taking the Icons Out</h3>
 
-<p>To go back to the typed symbols for a whole app, delete its Icons section: everything from its Icons heading (like <code>---------- Tumblr: Icons ----------</code>) to the end of the module. That's the only place they're set, so nothing else breaks.</p>
+<p>To go back to the typed symbols for a whole app, delete its Icons section: everything from its Icons heading (like <code>---------- Tumblr: Icons ----------</code>) to the end of the module. Pictures that more than one app uses are set once in the core instead, so take that app's lines out of those rules too, or the picture will still show behind the symbol (see <a href="core-css.html#s3-19">Icon Pictures</a>).</p>
 
 <details>
 <summary>Options: taking out just one icon</summary>
@@ -199,7 +200,7 @@
   <li><strong>The round buttons:</strong> iMessage's send arrow and WhatsApp's mic and send buttons are whole pictures, so they fill the circle.</li>
   <li><strong>WhatsApp's message box:</strong> the icons sit in table cells, so they get a set width.</li>
   <li><strong>WhatsApp's top bar:</strong> it's coloured in every theme, so its icons are always white.</li>
-  <li><strong>Twitter/X voice notes:</strong> one you sent sits in a blue bubble, so its play button is always white.</li>
+  <li><strong>Twitter/X voice notes:</strong> one the point of view (POV) character sent sits in a blue bubble, so its play button is always white.</li>
   <li><strong>Twitter/X's buttons along the bottom:</strong> they're grey rather than black or white, like the app, with a slightly lighter grey in dark mode.</li>
   <li><strong>Instagram's comment bubble and bookmark:</strong> these are pictures in place of the CSS drawings earlier in the module.</li>
   <li><strong>Tumblr's green reblog badge:</strong> the arrows come from the CSS rather than the HTML, so the white reblog picture goes in the badge, on the green in light and dark chats alike.</li>
@@ -223,9 +224,11 @@
   // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
   (function () {
     var skin = document.getElementById("creator-style");
+    var profiles = document.getElementById("creator-style-profiles");
     var button = document.getElementById("style-toggle");
     function show(off) {
       skin.disabled = off;
+      profiles.disabled = off;
       button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
     }
     try { show(localStorage.getItem("hide-creator-style") === "yes"); } catch (e) { show(false); }

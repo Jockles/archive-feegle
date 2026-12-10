@@ -25,7 +25,8 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=7b26f645" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=5737286c" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -45,7 +46,7 @@
         <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
         <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
         <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
@@ -88,7 +89,7 @@
   <li><a href="#s3-14">3.14 Faces</a></li>
   <li><a href="#s3-15">3.15 Links That Go Nowhere</a></li>
   <li><a href="#s3-16">3.16 Hover and Tap Translations</a></li>
-  <li><a href="#s3-17">3.17 Character Profiles, Line by Line</a>
+  <li><a href="#profiles-line-by-line">3.17 Character Profiles, Line by Line</a>
     <ul>
       <li><a href="#s3-17-1">3.17.1 A Simple Profile: Stan</a></li>
       <li><a href="#s3-17-2">3.17.2 The Profile Maker Tool</a></li>
@@ -121,7 +122,7 @@
 
 <h3 id="s3-2">3.2 Reading CSS</h3>
 
-<p>CSS is a list of rules. Each rule says which parts of the page it's for, and then how they should look. This one, from the iMessage module, makes your own messages blue:</p>
+<p>CSS is a list of rules. Each rule says which parts of the page it's for, and then how they should look. This one, from the iMessage module, makes the point of view (POV) character's messages blue:</p>
 
 <pre><code>#workskin .imsg .out {
   margin-left: auto;
@@ -461,7 +462,7 @@
 
 #workskin .ig .top .avatar .pfp::before { font-size: 1.4em; }</code></pre>
 
-<p>It doesn't do anything until a profile gives it some text, like Holster's does (see <a href="core-css.html#s3-17">Character Profiles, Line by Line</a>).</p>
+<p>It doesn't do anything until a profile gives it some text, like Holster's does (see <a href="core-css.html#profiles-line-by-line">Character Profiles, Line by Line</a>).</p>
 
 </details>
 
@@ -701,14 +702,8 @@
 #workskin a.tl.egg:active {
   border-bottom: 0;
   outline: 0;
-}
-
-#workskin a.tl.egg,
-#workskin a.tl.egg:link,
-#workskin a.tl.egg:visited,
-#workskin a.tl.egg:hover,
-#workskin a.tl.egg:focus,
-#workskin a.tl.egg:active { cursor: text; }</code></pre>
+  cursor: text;
+}</code></pre>
 
 <p><code>egg</code> takes away the dotted line, and the box browsers draw around a tapped link (<code>outline: 0</code>). The cursor becomes the ordinary text cursor, so not even the mouse gives it away.</p>
 
@@ -734,21 +729,22 @@
   vertical-align: bottom;
 }</code></pre>
 
-<p><code>pic</code> is for a picture that swaps for another one, like a still that turns into a GIF (see <a href="translations.html#s34-3-5">A Picture That Turns Into a GIF</a> in Just the Translations). It takes away the dotted line and the tap box like an egg, but keeps the pointing-hand cursor so readers know to try it. <code>max-width: 100%</code> shrinks the pictures to fit a phone, and <code>vertical-align: bottom</code> stops a little gap showing under them.</p>
+<p><code>pic</code> is for a picture that swaps for another one, like a still that turns into a GIF (see <a href="https://archiveofourown.org/works/97523076#s34-3-5">A Translated or Changing Image</a> in the separate translations work). It takes away the dotted line and the tap box like an egg, but keeps the pointing-hand cursor so readers know to try it. <code>max-width: 100%</code> shrinks the pictures to fit a phone, and <code>vertical-align: bottom</code> stops a little gap showing under them.</p>
 
 </details>
 
-<h3 id="s3-17">3.17 Character Profiles, Line by Line</h3>
+<h3 id="profiles-line-by-line"><span id="s3-17"></span>3.17 Character Profiles, Line by Line</h3>
 
 <p>A profile is a block of CSS for one character. The trick behind it is that CSS can't put text on a page by itself, but it <em>can</em> add text before or after something with <code>::before</code> and <code>::after</code>. So <code>&lt;span class=&quot;handle pfp-luca&quot;&gt;&lt;/span&gt;</code> is an empty span, and the profile fills it in. Because the words come from the CSS, they disappear when the skin is off, which is why every example has a <code>hide</code> copy typed inside.</p>
 
 <h4 id="s3-17-1">3.17.1 A Simple Profile: Stan</h4>
 
-<p>To make a profile for one of your characters, you only need five lines. Here they are for Stan, the simplest profile in the skin. Copy his block into the core CSS, then change <code>stan</code> to your character's name everywhere in it, and swap in their picture, name colour, name, handle and email address:</p>
+<p>To make a profile for one of your characters, you only need six lines. Here they are for Stan, the simplest profile in the skin. Copy his block into the core CSS, then change <code>stan</code> to your character's name everywhere in it, and swap in their picture, name colour, name, handle and email address:</p>
 
 <pre><code>/* PROFILE: Stan */
 #workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/12/05/stanpfp.png); }
-#workskin .wa .who.pfp-stan, #workskin .dc .who.pfp-stan, #workskin .dc .chat-name.pfp-stan { color: #d2782a; }
+#workskin .wa .who.pfp-stan, #workskin .wa .quote:has(.pfp-stan) b, #workskin .dc .who.pfp-stan, #workskin .dc .chat-name.pfp-stan { color: #d2782a; }
+#workskin .wa .quote:has(.pfp-stan) { border-left-color: #d2782a; }
 #workskin .name.pfp-stan::before { content: "Stan"; }
 #workskin .handle.pfp-stan::after { content: "PuckStan"; }
 #workskin .email.pfp-stan::after { content: "Puckstan@gmail.com"; }</code></pre>
@@ -757,7 +753,7 @@
 
 <ol>
   <li><strong>The picture.</strong> Any <code>pfp</code> span that also has <code>pfp-stan</code> gets this picture, in every app, so you only add the link once - however many times he turns up. Swap the link for your character's picture, ending in <code>.jpg</code>, <code>.png</code> or <code>.gif</code>. For a plain colour instead, use <code>background-color: #7d4fb0;</code>, like Yuna's. To put initials in the circle, add a line like <code>#workskin .pfp.pfp-stan::before { content: &quot;S&quot;; }</code>, like Holster's.</li>
-  <li><strong>The name colour.</strong> WhatsApp group names, Discord usernames and the name at the top of a Discord DM are coloured, so this is Stan's colour in all of them. It does the same job as <code>colour1</code> to <code>colour10</code>, just for one character, so you don't need a colour class as well. Pick a colour you can read on white and on black, because readers will see it in both themes.</li>
+  <li><strong>The name colour (two lines).</strong> WhatsApp group names, WhatsApp reply quotes, Discord usernames and the name at the top of a Discord DM are coloured, so this is Stan's colour in all of them. The second line colours the bar down the side of a WhatsApp quote of one of his messages. It does the same job as <code>colour1</code> to <code>colour10</code>, just for one character, so you don't need a colour class as well. Pick a colour you can read on white and on black, because readers will see it in both themes.</li>
   <li><strong>The name.</strong> <code>&lt;span class=&quot;name pfp-stan&quot;&gt;&lt;/span&gt;</code> is an empty span, and <code>::before</code> with <code>content</code> fills it in with "Stan".</li>
   <li><strong>The handle.</strong> The same idea for <code>&lt;span class=&quot;handle pfp-stan&quot;&gt;&lt;/span&gt;</code>, but with <code>::after</code>. Leave the @ off - Twitter/X adds it for you (there's more on why in line 8 of Luca's, below).</li>
   <li><strong>The email address.</strong> The same again, for <code>&lt;span class=&quot;email pfp-stan&quot;&gt;&lt;/span&gt;</code>.</li>
@@ -777,16 +773,17 @@
 
 </details>
 
-<p>The profiles that come with the skin are examples of the kinds of set-ups you might want - a character with a separate work email, one with a different name on Twitter/X, one saved under a nickname on someone's phone. Use them to see how it's done, then make new profiles for your own characters. Delete the examples you don't need: they don't do anything unless you use them, but they make the skin longer.</p>
+<p>The tutorial's example profiles are taken out of the skin. They're in their own file, <a href="css/example-profiles.css">example-profiles.css</a>, which you can paste at the end of your skin for testing. Your own profiles go in the same place: at the end of your skin, after everything else. They show the kinds of set-ups you might want - a character with a separate work email, one with a different name on Twitter/X, one saved under a nickname on someone's phone. Use them to see how it's done, then make new profiles for your own characters. Leave out the examples you don't need: they don't do anything unless you use them, but they make the skin longer.</p>
 
 <details>
-<summary>Options: the example profiles in the skin</summary>
+<summary>Options: the example profiles</summary>
 
 <ul>
-  <li><strong>Stan</strong> (<code>pfp-stan</code>): Stan has the same appearance on every app - one picture, one name, one handle - so he only has the five lines every profile needs.</li>
+  <li><strong>Stan</strong> (<code>pfp-stan</code>): Stan has the same appearance on every app - one picture, one name, one handle - so he only has the six lines every profile needs.</li>
   <li><strong>Yuna</strong> (<code>pfp-yuna</code>): Yuna has a work life and a family life, and a plain coloured circle instead of a picture. She has a second email address for work (<code>acc-work</code>) - the extra account idea, just for email - plus a nickname line for how she's saved on her son's phone, and a wallpaper line for her own phone.</li>
   <li><strong>Zim</strong> (<code>pfp-zim</code>): Jack only has a different appearance on one app, so he only has those lines added - a different name and handle on Twitter/X.</li>
   <li><strong>Holster</strong> (<code>pfp-holster</code>): Holster only has a picture on one app, so that's the only picture line. Everywhere else he has initials, with a different circle colour on some apps.</li>
+  <li><strong>Hayden</strong> (<code>pfp-hayden</code>): Hayden has no picture, just his initials (HP) on a blue circle, with a different handle on Instagram.</li>
   <li><strong>Rose</strong> (<code>pfp-rose</code>): Rose keeps her public and private accounts separate, so she has a second Instagram account, <code>acc-private</code>, with its own picture and handle (see <a href="core-css.html#s3-17-4">More Than One Account on the Same App</a>). She's also saved with her private picture on Shane's phone, which shows how a picture can be different on just one phone.</li>
   <li><strong>Shane</strong> (<code>pfp-shane</code>): Shane is a main character who shows up everywhere, so he has a bit of everything - a real picture, a nickname on his partner's phone, a slightly different handle on each app, and a wallpaper for his own phone.</li>
   <li><strong>Ilya</strong> (<code>pfp-ilya</code>): Ilya is the other main character, and he has two secret accounts alongside his main ones - a Twitter/X burner (<code>acc-burner</code>) and a Shane fan account on Twitter/X and Instagram (<code>acc-shanewife</code>). He also has a nickname line for how he's saved on Shane's phone and a wallpaper line for his own phone.</li>
@@ -797,7 +794,7 @@
 
 <h4 id="s3-17-2">3.17.2 The Profile Maker Tool</h4>
 
-<p>If you'd like to see your profile as you build it, my <a href="profile-maker.html">Profile Maker</a> is a WYSIWYG (what you see is what you get) helper tool: fill in the boxes and it shows the character in every app as you go, then gives you the CSS to copy. It's only a shortcut, though. Everything in this section does the same job by hand, so you don't have to use it at all if you don't want to, or if it ever breaks.</p>
+<p>If you'd like to see your profile as you build it, my <a href="profile-maker.html">Profile Maker</a> is a WYSIWYG (what you see is what you get) helper tool: fill in the boxes and it shows the character in every app as you go, then gives you the CSS to copy. It can make every part of a profile in this section, from initials and gradients to ticks and a picture that changes partway through. It's only a shortcut, though. Everything in this section does the same job by hand, so you don't have to use it at all if you don't want to, or if it ever breaks.</p>
 
 <h4 id="s3-17-3">3.17.3 Every Option: Luca</h4>
 
@@ -817,9 +814,10 @@
 
 <p><strong>3. Name colour (every profile)</strong></p>
 
-<pre><code>#workskin .wa .who.pfp-luca, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }</code></pre>
+<pre><code>#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }
+#workskin .wa .quote:has(.pfp-luca) { border-left-color: #1f9e89; }</code></pre>
 
-<p>WhatsApp group names, Discord usernames and the name at the top of a Discord DM are coloured, so this sets Luca's colour in all of them. Pick one that you can read on white and on black, because readers will see it in both themes.</p>
+<p>WhatsApp group names, WhatsApp reply quotes, Discord usernames and the name at the top of a Discord DM are coloured, so this sets Luca's colour in all of them. <code>:has(.pfp-luca)</code> means "a quote with Luca's name in it", and the second line gives that quote's side bar the same colour. Pick one that you can read on white and on black, because readers will see it in both themes.</p>
 
 <p><strong>4. A different name colour for one app</strong></p>
 
@@ -1033,7 +1031,7 @@
 
 <p>Then use it like any of the others: <code>&lt;span class="avatar colour11"&gt;SH&lt;/span&gt;</code>.</p>
 
-<p>We'd advise testing any new colour in both light and dark mode before you post, because a colour that's easy to read on white can disappear on a dark background.</p>
+<p>I'd test any new colour in both light and dark mode before you post, because a colour that's easy to read on white can disappear on a dark background.</p>
 
 </details>
 
@@ -1095,9 +1093,11 @@
   // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
   (function () {
     var skin = document.getElementById("creator-style");
+    var profiles = document.getElementById("creator-style-profiles");
     var button = document.getElementById("style-toggle");
     function show(off) {
       skin.disabled = off;
+      profiles.disabled = off;
       button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
     }
     try { show(localStorage.getItem("hide-creator-style") === "yes"); } catch (e) { show(false); }

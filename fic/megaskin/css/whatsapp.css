@@ -220,7 +220,7 @@
 #workskin .wa .wa-big { font-size: 2.2em; line-height: 1.2; }
 
 /* emoji reactions under a bubble: <p class="reacts">❤️ 😂 <span class="count">2</span></p>
-   add "out" to put it under one of your own messages; add "pad" under a bubble that has a picture beside it */
+   add "out" to put it under one of the POV character's messages; add "pad" under a bubble that has a picture beside it */
 #workskin .wa .reacts {
   display: table;
   position: relative;

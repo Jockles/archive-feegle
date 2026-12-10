@@ -912,7 +912,7 @@
   margin: 0.15em 0.6em 0.5em 0;
 }
 
-/* reaction pill under a DM: <p class="reacts">&#128562; 1</p>  (add "out" under one of your own) */
+/* reaction pill under a DM: <p class="reacts">&#128562; 1</p>  (add "out" under one of the POV character's) */
 #workskin .twdm .reacts {
   display: table;
   margin: -0.45em 0.6em 0.4em 0.6em;
@@ -1121,6 +1121,41 @@
 
 #workskin .twdm .out .fake-link, #workskin .twdm .out a:not(.tl) { color: #ffffff; }
 
+/* a link card in a tweet: a rounded box under the words (and under any pictures), with the page's picture on top.
+   Keep the address in the words as a fake-link too, the way the app shows it.
+   <div class="link-card">
+     <p class="link-img"><img src="..." alt="..."></p>
+     <p class="link-title">The page's title</p>
+     <p class="link-url">nhl.com</p>
+   </div>
+   A line about the page can go after the title: <p class="link-desc">...</p>
+   No picture? Put a [description] in the link-img: <p class="link-img"><span class="img-desc">[...]</span></p>
+   For a video link, add video to the link-img (see VIDEOS in the core). */
+#workskin .tw .link-card,
+#workskin .tw-reply .link-card { display: block; margin: 0.5em 0; overflow: hidden; border: 1px solid #cfd9de; border-radius: 14px; }
+#workskin .tw .link-card > br,
+#workskin .tw-reply .link-card > br { display: none; }
+#workskin .tw .link-card p,
+#workskin .tw-reply .link-card p { margin: 0; padding: 0 12px; line-height: 1.3; }
+#workskin .tw .link-card .link-img,
+#workskin .tw-reply .link-card .link-img { padding: 0; line-height: 0; border-bottom: 1px solid #cfd9de; }
+#workskin .tw .link-card .link-img img,
+#workskin .tw-reply .link-card .link-img img { display: block; width: 100%; height: auto; margin: 0; }
+#workskin .tw .link-card .link-img .img-desc,
+#workskin .tw-reply .link-card .link-img .img-desc { display: block; padding: 3em 1.2em; background: #eff3f4; color: #536471; font-style: italic; line-height: 1.3; text-align: center; }
+#workskin .tw .link-card .link-title,
+#workskin .tw-reply .link-card .link-title { padding-top: 0.6em; color: #0f1419; }
+#workskin .tw .link-card .link-desc,
+#workskin .tw .link-card .link-url,
+#workskin .tw-reply .link-card .link-desc,
+#workskin .tw-reply .link-card .link-url { color: #536471; font-size: 0.9em; }
+#workskin .tw .link-card .link-url,
+#workskin .tw-reply .link-card .link-url { padding-bottom: 0.6em; }
+#workskin .tw .link-card .link-title a,
+#workskin .tw .link-card .link-url a,
+#workskin .tw-reply .link-card .link-title a,
+#workskin .tw-reply .link-card .link-url a { color: inherit; text-decoration: none; }
+
 /* ---------- Twitter/X: Scrolling ---------- */
 
 #workskin .tw-feed .app-screen {
@@ -1239,6 +1274,25 @@
 #workskin .tw-reply.theme-dark .photos span {
   background: #202327;
 }
+
+#workskin .tw.theme-dark .link-card,
+#workskin .tw-reply.theme-dark .link-card,
+#workskin .tw-feed.theme-dark .link-card,
+#workskin .tw.theme-dark .link-card .link-img,
+#workskin .tw-reply.theme-dark .link-card .link-img,
+#workskin .tw-feed.theme-dark .link-card .link-img { border-color: #2f3336; }
+#workskin .tw.theme-dark .link-card .link-img .img-desc,
+#workskin .tw-reply.theme-dark .link-card .link-img .img-desc,
+#workskin .tw-feed.theme-dark .link-card .link-img .img-desc { background: #16181c; color: #71767b; }
+#workskin .tw.theme-dark .link-card .link-title,
+#workskin .tw-reply.theme-dark .link-card .link-title,
+#workskin .tw-feed.theme-dark .link-card .link-title { color: #e7e9ea; }
+#workskin .tw.theme-dark .link-card .link-desc,
+#workskin .tw.theme-dark .link-card .link-url,
+#workskin .tw-reply.theme-dark .link-card .link-desc,
+#workskin .tw-reply.theme-dark .link-card .link-url,
+#workskin .tw-feed.theme-dark .link-card .link-desc,
+#workskin .tw-feed.theme-dark .link-card .link-url { color: #71767b; }
 
 #workskin .tw-feed.theme-dark { background: #000000; color: #e7e9ea; border-color: #2f3336; }
 
@@ -1361,7 +1415,7 @@
 #workskin .tw .stats .reposted .ic.ic-tw-repost, #workskin .tw-reply .stats .reposted .ic.ic-tw-repost { background-image: url(https://images.squidge.org/images/2026/11/17/repost-tw-green.png); }
 #workskin .tw .stats .locked .ic.ic-tw-repost, #workskin .tw-reply .stats .locked .ic.ic-tw-repost { background-image: url(https://images.squidge.org/images/2026/11/17/repost-tw-faded-light.png); }
 
-/* a voice note you sent sits in a blue bubble, so its play button is always white */
+/* a voice note the POV character sent sits in a blue bubble, so its play button is always white */
 #workskin .twdm .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 
 /* DM buttons: the top bar, the message bar and the app buttons along the bottom */

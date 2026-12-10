@@ -25,7 +25,8 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=7b26f645" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=5737286c" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -45,7 +46,7 @@
         <li><a href="../../fic/megaskin/start-here.html">Start Here</a></li>
         <li><a href="../../fic/megaskin/fic-builder.html">Fic Builder</a></li>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
-        <li><a href="../../fic/megaskin/skin-builder.html">Basic Skin Builder</a></li>
+        <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
         <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
       </ul>
     </li>
@@ -88,7 +89,7 @@
   <li><a href="#s20-4">20.4 Everything Else</a></li>
 </ul>
 
-<p>Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
+<p>This chapter opens with examples that show every part of the module, so you can copy them into your fic and edit the parts you need. The <strong>Options</strong> boxes show the other things each part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
 
 <h3 id="s20-1">20.1 Old Style Tumblr Posts</h3>
 
@@ -96,9 +97,9 @@
 
 <div class="mob tb post old side">
   <p class="top">
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-rose"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <span class="tb-reblogged"><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span> <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> oghollanovtruther</span>
@@ -118,17 +119,17 @@
           <span class="fake-link">rinkrat</span>
         </p>
         <div class="tb-quoted">
-          <p>hot take: the zamboni driver is the most powerful person in any building</p>
+          <p><span class="hide">rinkrat: </span>hot take: the zamboni driver is the most powerful person in any building</p>
         </div>
-        <p>he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word</p>
+        <p><span class="hide">alliknowishockey: </span>he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word</p>
       </div>
-      <p>I was there. It was a very big sandwich. He was right to finish it</p>
+      <p><span class="hide">oghollanovtruther: </span>I was there. It was a very big sandwich. He was right to finish it</p>
     </div>
-    <p>this is the content I'm here for</p>
+    <p><span class="hide">PoseyRosey: </span>this is the content I'm here for</p>
   </div>
   <p class="tb-via">via Tumblr for iPhone</p>
   <div class="stats">
-    <p class="tb-notes"><b><span class="off">4,812</span><span class="on">4,813</span> notes</b> <span class="tb-date">Mar 16th, 2014</span></p>
+    <p class="tb-notes"><b><span class="off">4,812</span><span class="hide"> (</span><span class="on">4,813</span><span class="hide"> once liked)</span> notes</b> <span class="tb-date">Mar 16th, 2014</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
     <details class="stat likes tog">
       <summary><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></summary>
@@ -137,7 +138,7 @@
 </div>
 <div class="mob tb post old side buttons-top date-top">
   <p class="top">
-    <span class="avatar colour2">RR</span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="follow">Follow</span>
     <span class="who">
@@ -149,7 +150,7 @@
     <p>the zamboni driver is the most powerful person in any building</p>
   </div>
   <div class="stats">
-    <p class="tb-notes"><b><span class="off">3</span><span class="on">4</span> notes</b> <span class="tb-date">Mar 14th, 2014</span></p>
+    <p class="tb-notes"><b><span class="off">3</span><span class="hide"> (</span><span class="on">4</span><span class="hide"> once liked)</span> notes</b> <span class="tb-date">Mar 14th, 2014</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
     <details class="stat likes tog">
       <summary><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></summary>
@@ -162,9 +163,9 @@
 
 <pre><code>&lt;div class="mob tb post old side"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
       &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
-    &lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;span class="tb-reblogged"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt; &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; oghollanovtruther&lt;/span&gt;
@@ -184,17 +185,17 @@
           &lt;span class="fake-link"&gt;rinkrat&lt;/span&gt;
         &lt;/p&gt;
         &lt;div class="tb-quoted"&gt;
-          &lt;p&gt;hot take: the zamboni driver is the most powerful person in any building&lt;/p&gt;
+          &lt;p&gt;&lt;span class="hide"&gt;rinkrat: &lt;/span&gt;hot take: the zamboni driver is the most powerful person in any building&lt;/p&gt;
         &lt;/div&gt;
-        &lt;p&gt;he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word&lt;/p&gt;
+        &lt;p&gt;&lt;span class="hide"&gt;alliknowishockey: &lt;/span&gt;he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word&lt;/p&gt;
       &lt;/div&gt;
-      &lt;p&gt;I was there. It was a very big sandwich. He was right to finish it&lt;/p&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;oghollanovtruther: &lt;/span&gt;I was there. It was a very big sandwich. He was right to finish it&lt;/p&gt;
     &lt;/div&gt;
-    &lt;p&gt;this is the content I'm here for&lt;/p&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;PoseyRosey: &lt;/span&gt;this is the content I'm here for&lt;/p&gt;
   &lt;/div&gt;
   &lt;p class="tb-via"&gt;via Tumblr for iPhone&lt;/p&gt;
   &lt;div class="stats"&gt;
-    &lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;4,812&lt;/span&gt;&lt;span class="on"&gt;4,813&lt;/span&gt; notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 16th, 2014&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;4,812&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="on"&gt;4,813&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt; notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 16th, 2014&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
     &lt;details class="stat likes tog"&gt;
       &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/summary&gt;
@@ -203,7 +204,7 @@
 &lt;/div&gt;
 &lt;div class="mob tb post old side buttons-top date-top"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar colour2"&gt;RR&lt;/span&gt;
+    &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="follow"&gt;Follow&lt;/span&gt;
     &lt;span class="who"&gt;
@@ -215,7 +216,7 @@
     &lt;p&gt;the zamboni driver is the most powerful person in any building&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class="stats"&gt;
-    &lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;3&lt;/span&gt;&lt;span class="on"&gt;4&lt;/span&gt; notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 14th, 2014&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;3&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="on"&gt;4&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt; notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 14th, 2014&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
     &lt;details class="stat likes tog"&gt;
       &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/summary&gt;
@@ -241,7 +242,7 @@
 
 <div class="mob tb post old">
   <p class="top">
-    <span class="avatar colour2">RR</span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>rinkrat</b>
@@ -263,7 +264,7 @@
 
 <div class="mob tb post old side">
   <p class="top">
-    <span class="avatar colour2">RR</span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>rinkrat</b>
@@ -319,9 +320,9 @@
 
 <div class="mob tb post old">
   <p class="top">
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-rose"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <span class="tb-reblogged"><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span> <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> oghollanovtruther</span>
@@ -331,9 +332,9 @@
 </div>
 
 <pre><code>&lt;p class="top"&gt;
-  &lt;span class="avatar"&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
     &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
-  &lt;/span&gt;
+  &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
   &lt;span class="who"&gt;
     &lt;span class="tb-reblogged"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt; &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; oghollanovtruther&lt;/span&gt;
@@ -348,7 +349,7 @@
 
 <div class="mob tb post old buttons-top date-top">
   <p class="top">
-    <span class="avatar colour2">RR</span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>rinkrat</b>
@@ -375,7 +376,7 @@
 
 <div class="mob tb post old">
   <p class="top">
-    <span class="avatar colour2">RR</span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="follow">Follow</span>
     <span class="who">
@@ -393,7 +394,7 @@
 </div>
 
 <pre><code>&lt;p class="top"&gt;
-  &lt;span class="avatar colour2"&gt;RR&lt;/span&gt;
+  &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
   &lt;span class="follow"&gt;Follow&lt;/span&gt;
   &lt;span class="who"&gt;
@@ -451,7 +452,7 @@
 
 <div class="mob tb post old">
   <p class="top">
-    <span class="avatar square colour6">PB</span>
+    <span class="avatar square colour6"><span class="hide">Profile picture </span>PB</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <span class="tb-reblogged">penalty-box-art <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> PoseyRosey</span>
@@ -472,16 +473,16 @@
             <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/ScotiaBank_Place_Inside_empty_2006.jpg" alt="An empty ice hockey arena"></span>
           </p>
         </div>
-        <p>nobody here yet. best time to be in any rink</p>
+        <p><span class="hide">rinkrat: </span>nobody here yet. best time to be in any rink</p>
       </div>
       <div class="photos">
         <p class="tb-row">
           <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"></span>
         </p>
       </div>
-      <p>me, packed for opening night three weeks early</p>
+      <p><span class="hide">PoseyRosey: </span>me, packed for opening night three weeks early</p>
     </div>
-    <p>the suitcase cat is coming to every game now. those are the rules</p>
+    <p><span class="hide">penalty-box-art: </span>the suitcase cat is coming to every game now. those are the rules</p>
   </div>
   <div class="stats">
     <p class="tb-notes"><b>2,306 notes</b></p>
@@ -490,9 +491,12 @@
   </div>
 </div>
 
+<details>
+<summary>The full HTML for this post</summary>
+
 <pre><code>&lt;div class="mob tb post old"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar square colour6"&gt;PB&lt;/span&gt;
+    &lt;span class="avatar square colour6"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;PB&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;span class="tb-reblogged"&gt;penalty-box-art &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; PoseyRosey&lt;/span&gt;
@@ -513,16 +517,16 @@
             &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/ScotiaBank_Place_Inside_empty_2006.jpg" alt="An empty ice hockey arena"&gt;&lt;/span&gt;
           &lt;/p&gt;
         &lt;/div&gt;
-        &lt;p&gt;nobody here yet. best time to be in any rink&lt;/p&gt;
+        &lt;p&gt;&lt;span class="hide"&gt;rinkrat: &lt;/span&gt;nobody here yet. best time to be in any rink&lt;/p&gt;
       &lt;/div&gt;
       &lt;div class="photos"&gt;
         &lt;p class="tb-row"&gt;
           &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"&gt;&lt;/span&gt;
         &lt;/p&gt;
       &lt;/div&gt;
-      &lt;p&gt;me, packed for opening night three weeks early&lt;/p&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;PoseyRosey: &lt;/span&gt;me, packed for opening night three weeks early&lt;/p&gt;
     &lt;/div&gt;
-    &lt;p&gt;the suitcase cat is coming to every game now. those are the rules&lt;/p&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;penalty-box-art: &lt;/span&gt;the suitcase cat is coming to every game now. those are the rules&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class="stats"&gt;
     &lt;p class="tb-notes"&gt;&lt;b&gt;2,306 notes&lt;/b&gt;&lt;/p&gt;
@@ -532,6 +536,8 @@
 &lt;/div&gt;
 </code></pre>
 
+</details>
+
 <details>
 <summary>Options: a post with no reblogs, and titles</summary>
 
@@ -539,7 +545,7 @@
 
 <div class="mob tb post old">
   <p class="top">
-    <span class="avatar colour2">RR</span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>rinkrat</b>
@@ -558,7 +564,7 @@
 
 <pre><code>&lt;div class="mob tb post old"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar colour2"&gt;RR&lt;/span&gt;
+    &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;b&gt;rinkrat&lt;/b&gt;
@@ -606,7 +612,7 @@
 
 <div class="mob tb post old">
   <div class="stats">
-    <p class="tb-notes"><b><span class="off">4,812</span><span class="on">4,813</span> notes</b> <span class="tb-date">Mar 16th, 2014</span></p>
+    <p class="tb-notes"><b><span class="off">4,812</span><span class="hide"> (</span><span class="on">4,813</span><span class="hide"> once liked)</span> notes</b> <span class="tb-date">Mar 16th, 2014</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
     <details class="stat likes tog">
       <summary><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></summary>
@@ -614,7 +620,7 @@
   </div>
 </div>
 
-<pre><code>&lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;4,812&lt;/span&gt;&lt;span class="on"&gt;4,813&lt;/span&gt; notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 16th, 2014&lt;/span&gt;&lt;/p&gt;
+<pre><code>&lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;4,812&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="on"&gt;4,813&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt; notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 16th, 2014&lt;/span&gt;&lt;/p&gt;
 &lt;details class="stat likes tog"&gt;
   &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/summary&gt;
 &lt;/details&gt;</code></pre>
@@ -631,7 +637,7 @@
 
 <div class="mob tb post old">
   <p class="top">
-    <span class="avatar colour2">RR</span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <span class="tb-reblogged">rinkrat <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> oghollanovtruther</span>
@@ -647,9 +653,9 @@
         <p class="tb-asker"><span class="tb-ask-pfp colour3"></span><span class="hide"> </span><b>benchwarmer88</b> asked:</p>
         <p>is it true you got a speeding ticket on the way to practice</p>
       </div>
-      <p>No. Is lie. I was not speeding, I was <i>early</i>.</p>
+      <p><span class="hide">oghollanovtruther: </span>No. Is lie. I was not speeding, I was <i>early</i>.</p>
     </div>
-    <p>he got two</p>
+    <p><span class="hide">rinkrat: </span>he got two</p>
   </div>
   <p class="tb-tags">#he got two &nbsp;#I was in the car</p>
   <div class="stats">
@@ -659,9 +665,12 @@
   </div>
 </div>
 
+<details>
+<summary>The full HTML for this post</summary>
+
 <pre><code>&lt;div class="mob tb post old"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar colour2"&gt;RR&lt;/span&gt;
+    &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;span class="tb-reblogged"&gt;rinkrat &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; oghollanovtruther&lt;/span&gt;
@@ -677,9 +686,9 @@
         &lt;p class="tb-asker"&gt;&lt;span class="tb-ask-pfp colour3"&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;b&gt;benchwarmer88&lt;/b&gt; asked:&lt;/p&gt;
         &lt;p&gt;is it true you got a speeding ticket on the way to practice&lt;/p&gt;
       &lt;/div&gt;
-      &lt;p&gt;No. Is lie. I was not speeding, I was &lt;i&gt;early&lt;/i&gt;.&lt;/p&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;oghollanovtruther: &lt;/span&gt;No. Is lie. I was not speeding, I was &lt;i&gt;early&lt;/i&gt;.&lt;/p&gt;
     &lt;/div&gt;
-    &lt;p&gt;he got two&lt;/p&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;rinkrat: &lt;/span&gt;he got two&lt;/p&gt;
   &lt;/div&gt;
   &lt;p class="tb-tags"&gt;#he got two &amp;nbsp;#I was in the car&lt;/p&gt;
   &lt;div class="stats"&gt;
@@ -690,15 +699,17 @@
 &lt;/div&gt;
 </code></pre>
 
+</details>
+
 <h4 id="s20-3-2">20.3.2 A Quote Post</h4>
 
 <p>A quote is a <code>quote</code> line, then a <code>tb-source</code> line for who said it:</p>
 
 <div class="mob tb post old">
   <p class="top">
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-rose"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span></b>
@@ -718,9 +729,9 @@
 
 <pre><code>&lt;div class="mob tb post old"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
       &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
-    &lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;b&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
@@ -745,7 +756,7 @@
 
 <div class="mob tb post old">
   <p class="top">
-    <span class="avatar square colour6">PB</span>
+    <span class="avatar square colour6"><span class="hide">Profile picture </span>PB</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>penalty-box-art</b>
@@ -768,7 +779,7 @@
 
 <pre><code>&lt;div class="mob tb post old"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar square colour6"&gt;PB&lt;/span&gt;
+    &lt;span class="avatar square colour6"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;PB&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;b&gt;penalty-box-art&lt;/b&gt;
@@ -796,9 +807,9 @@
 
 <div class="mob tb post old">
   <p class="top">
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-shane"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b><span class="handle pfp-shane"><span class="hide">alliknowishockey</span></span></b>
@@ -821,9 +832,9 @@
 
 <pre><code>&lt;div class="mob tb post old"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
       &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
-    &lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;b&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;alliknowishockey&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
@@ -848,13 +859,13 @@
 <details>
 <summary>Options: a real video</summary>
 
-<p>For a video that really plays, put the video's embed code (its <code>&lt;iframe&gt;</code>) in the <code>photo</code> span, in place of the picture. Most video sites give you the code under Share, then Embed. Keep the whole <code>src</code> link, including everything after the <code>?</code>. Add a <code>video-desc</code> line straight after the <code>photos</code> box, describing the video for anyone using a screen reader (see <a href="core.html#s2-2-5">Video Descriptions</a>):</p>
+<p>For a video that really plays, put the video's embed code (its <code>&lt;iframe&gt;</code>) in the <code>photo</code> span, in place of the picture. Most video sites give you the code under Share, then Embed. Keep the whole <code>src</code> link, including everything after the <code>?</code>. Add a <code>video-desc</code> line straight after the <code>photos</code> box, describing the video for anyone using a screen reader (see <a href="core.html#s2-2-6">Video Descriptions</a>):</p>
 
 <div class="mob tb post old">
   <p class="top">
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-shane"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b><span class="handle pfp-shane"><span class="hide">alliknowishockey</span></span></b>
@@ -878,9 +889,9 @@
 
 <pre><code>&lt;div class="mob tb post old"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
       &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
-    &lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;b&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;alliknowishockey&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
@@ -920,9 +931,11 @@
   // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
   (function () {
     var skin = document.getElementById("creator-style");
+    var profiles = document.getElementById("creator-style-profiles");
     var button = document.getElementById("style-toggle");
     function show(off) {
       skin.disabled = off;
+      profiles.disabled = off;
       button.textContent = off ? "Show Creator's Style" : "Hide Creator's Style";
     }
     try { show(localStorage.getItem("hide-creator-style") === "yes"); } catch (e) { show(false); }

@@ -63,7 +63,8 @@
 /* the top of an email: the picture on the left, the icons centred on the right, the name and date on one line and "to ..." under it */
 #workskin .gm .gm-msg table { display: block; position: relative; min-height: 46px; padding: 0 5.2em 0 58px; box-sizing: border-box; }
 #workskin .gm .gm-msg table:has(.ic-emoji) { padding-right: 7.4em; }
-#workskin .gm .gm-msg tbody, #workskin .gm .gm-msg tr { display: block; }
+/* padding: 0 stops AO3's own tr:hover padding making the email jump when the mouse goes over it */
+#workskin .gm .gm-msg tbody, #workskin .gm .gm-msg tr { display: block; padding: 0; }
 #workskin .gm .gm-msg td.gm-from, #workskin .gm .gm-msg td.gm-date { display: inline; }
 #workskin .gm .gm-msg td.gm-to { display: block; }
 
@@ -261,14 +262,36 @@
 #workskin .gm table.gm-actions td:has(> .ic-emoji:only-child) { width: 2.6em; padding: 0.75em 0; }
 #workskin .gm table.gm-actions .ic.ic-emoji { width: 1.25em; height: 1.25em; }
 
-/* folded (optional): an earlier email shown shut, as a grey two-line preview. Add folded to its gm-msg: <div class="gm-msg folded"> */
-#workskin .gm .gm-msg.folded table { min-height: 0; padding-right: 0; }
-#workskin .gm .gm-msg.folded td.gm-to,
-#workskin .gm .gm-msg.folded td.gm-btns,
-#workskin .gm .gm-msg.folded .mail-field { display: none; }
-#workskin .gm .gm-msg.folded .gm-body { max-height: 3em; min-height: 1.8em; padding: 0 0 0.3em 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
-#workskin .gm .gm-msg.folded .gm-body p { display: inline; margin: 0 0.3em 0 0; }
-#workskin .gm.theme-dark .gm-msg.folded .gm-body { color: #cac4d0; }
+/* gm-folded (optional): an earlier email shown shut, as a grey two-line preview. Add gm-folded to its gm-msg: <div class="gm-msg gm-folded"> */
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) table { min-height: 0; padding-right: 0; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-to,
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-btns,
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .mail-field { display: none; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body { max-height: 3em; min-height: 1.8em; margin-bottom: 0.3em; padding: 0 0 0 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body p { display: inline; margin: 0 0.3em 0 0; }
+#workskin .gm.theme-dark .gm-msg.gm-folded:not(:has(> details[open])) .gm-body { color: #cac4d0; }
+/* click to open a folded email: put this line first inside its gm-msg
+   <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
+   The whole folded email becomes the button. Once open, a click on its top line folds it again. */
+#workskin .gm .gm-msg:has(> details.gm-open) { position: relative; }
+#workskin .gm .gm-msg > details.gm-open { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; margin: 0; padding: 0; border: 0; }
+#workskin .gm .gm-msg > details.gm-open > summary { display: block; height: 100%; margin: 0; padding: 0; list-style: none; cursor: pointer; }
+#workskin .gm .gm-msg > details.gm-open > summary::-webkit-details-marker { display: none; }
+#workskin .gm .gm-msg > details.gm-open[open] { bottom: auto; height: 3.4em; }
+/* gm-more (optional): in a long thread, the middle emails hide behind two thin grey lines with a count. Tap the count to show them.
+   <details class="gm-more"><summary><span class="gm-count">3</span><span class="hide"> more emails</span></summary> ...the hidden emails... </details> */
+#workskin .gm details.gm-more { margin: 0; padding: 0; border: 0; }
+#workskin .gm details.gm-more > summary { display: flex; align-items: center; height: 54px; box-sizing: border-box; margin: 0 0.4em 3px 0.4em; padding: 4px 0 4px 0.9em; border: 0; background-color: #fdf7ff; background-image: linear-gradient(transparent 24px, #dadce0 24px, #dadce0 25px, transparent 25px, transparent 29px, #dadce0 29px, #dadce0 30px, transparent 30px); list-style: none; cursor: pointer; }
+#workskin .gm details.gm-more > summary::-webkit-details-marker { display: none; }
+#workskin .gm details.gm-more[open] > summary { display: none; }
+#workskin .gm .gm-msg:has(+ details.gm-more:not([open])) { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+#workskin .gm details.gm-more:not([open]) > summary { margin-bottom: 0; }
+#workskin .gm details.gm-more:not([open]) + .gm-msg { border-top-left-radius: 0; border-top-right-radius: 0; }
+#workskin .gm .gm-count { display: flex; flex: none; align-items: center; justify-content: center; width: 46px; height: 46px; margin: 0; padding: 0; border: 1px solid #dadce0; border-radius: 50%; box-sizing: border-box; background: #ffffff; color: #444746; font-size: 0.9em; font-weight: bold; line-height: 1; vertical-align: middle; }
+#workskin .gm .gm-more .gm-msg:first-of-type { border-top-left-radius: 4px; border-top-right-radius: 4px; }
+#workskin .gm .gm-more .gm-msg:last-child { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; }
+#workskin .gm.theme-dark details.gm-more > summary { background-color: #151419; background-image: linear-gradient(transparent 24px, #49454f 24px, #49454f 25px, transparent 25px, transparent 29px, #49454f 29px, #49454f 30px, transparent 30px); }
+#workskin .gm.theme-dark .gm-count { border-color: #49454f; background: #151419; color: #cac4d0; }
 
 /* icons on the filled Reply / Forward pills: white in light mode, black in dark mode */
 #workskin .gm table.gm-actions .ic.ic-reply { background-image: url(https://images.squidge.org/images/2026/11/15/reply-white.png); }

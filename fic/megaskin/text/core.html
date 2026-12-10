@@ -174,7 +174,7 @@
 
 <div class="mob tw post">
   <p class="top">
-    <span class="avatar colour2">J</span><span class="hide"> </span>
+    <span class="avatar colour2"><span class="hide">Profile picture </span>J</span><span class="hide"> </span>
     <span class="who">Jane</span>
     <span class="tw-handle">@jane</span>
     <span class="time">· 2h</span>
@@ -189,7 +189,7 @@
 
 <pre><code>&lt;div class="mob tw post"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar colour2"&gt;J&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;J&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="who"&gt;Jane&lt;/span&gt;
     &lt;span class="tw-handle"&gt;@jane&lt;/span&gt;
     &lt;span class="time"&gt;· 2h&lt;/span&gt;
@@ -204,11 +204,11 @@
 
 <p>Each button is a <code>stat</code>, with a word for what it counts, like <code>likes</code> or <code>reposts</code>. Those words are the same in every app (only Tumblr says <code>reblogs</code>), so a post can change app too. The icons belong to each app, so change those if you move a post.</p>
 
-<p>Swap <code>tw</code> for <code>twc12</code>, <code>twc16</code>, <code>ig</code> or <code>tb</code> on a post's top line and the whole post changes app. Its words, menu and follow button come with it, even when the new app calls them something else, like an Instagram <code>caption</code> where a tweet has <code>text</code>.</p>
+<p>Swap <code>tw</code> for <code>twc12</code>, <code>twc16</code>, <code>ig</code> or <code>tb</code> in a post's container and the whole post changes app. Its words, menu and follow button come with it, even when the new app calls them something else, like an Instagram <code>caption</code> where a tweet has <code>text</code>.</p>
 
 <p><strong>A part only one app has starts with the app's name</strong>, like <code>wa-contact</code> for a WhatsApp contact card or <code>tb-ask</code> for a Tumblr ask.</p>
 
-<p><strong>A plain word next to a class is a setting.</strong> It changes how that part looks, like <code>out</code> for your own message, <code>liked</code> for a red heart, or <code>wide</code> for a full-width container.</p>
+<p><strong>A plain word next to a class is a setting.</strong> It changes how that part looks, like <code>out</code> for a message from the point of view (POV) character, <code>liked</code> for a red heart, or <code>wide</code> for a full-width container.</p>
 
 <p><strong>The code is written one part per line.</strong> Anything that holds words stays on one line, and anything that holds other parts gets a line for each part, pushed in a little further each time. So you can tell what sits inside what by how far in it is.</p>
 
@@ -269,7 +269,7 @@
 
 <p>You only need speaker labels in chats: iMessage, WhatsApp, Grindr, Twitter/X DMs, Instagram DMs, Discord and Messenger. Tweets, posts and emails have the name written out already.</p>
 
-<p>In a group chat, the name above someone's bubble (the <code>who</code> line) shows whether the workskin is on or off, so it only needs a hidden colon after it: <code>&lt;span class=&quot;hide&quot;&gt;:&lt;/span&gt;</code>. Your own messages have no name above them, so they still need the full label.</p>
+<p>In a group chat, the name above someone's bubble (the <code>who</code> line) shows whether the workskin is on or off, so it only needs a hidden colon after it: <code>&lt;span class=&quot;hide&quot;&gt;:&lt;/span&gt;</code>. The POV character's messages have no name above them, so they still need the full label.</p>
 
 <details>
 <summary>How it works: the speaker label, piece by piece</summary>
@@ -294,6 +294,14 @@
 <h4>Separators</h4>
 
 <p>Some bits of a chat sit apart on screen but come straight after each other in the code, like a name and the "online" underneath it. With the workskin off, they squish together into "Momonline". A hidden dash keeps them apart - <code>&lt;span class=&quot;hide&quot;&gt; - &lt;/span&gt;</code> - so it reads "Mom - online". Where a space reads better, like between a name and a &#10003;, use <code>&lt;span class=&quot;hide&quot;&gt; &lt;/span&gt;</code>.</p>
+
+<h4>Profile Pictures</h4>
+
+<p>The picture at the top of a chat or a post starts with a hidden label, inside its <code>avatar</code> span, so readers with the workskin off know what the initials or the gap are:</p>
+
+<pre><code>&lt;span class="avatar colour4"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;H&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;</code></pre>
+
+<p>It reads "Profile picture H, " and then the name. Two pictures together, in an <code>avatars</code> span, say "Profile pictures". You can change the words to describe the picture, like <code>&lt;span class="hide"&gt;Profile picture: Lily in a Montreal cap &lt;/span&gt;</code>. Pictures next to messages and comments don't need it, and neither does a picture whose <code>alt</code> already describes it.</p>
 
 <h4>Alt Text</h4>
 
@@ -370,7 +378,7 @@
 
 <h4 id="width">Phone Width or Full Width</h4>
 
-<p>Every chat is built to be the width of a phone, and I recommend leaving it that way. That's the size all of the designs are made for, so the layouts look their best at it. Anything that doesn't contain large images should scale wider just fine, but only the Discord skin is optimised for working full width, so use it at your own risk anywhere else. This is mostly for anyone that wants full width texting-type chats for themselves. There is no desktop version of any of the apps in this, though I'd be open to adding them.</p>
+<p>Every chat is built to be the width of a phone, and I recommend leaving it that way: it's the size all the designs are made for. Anything without big pictures should stretch wider just fine, but only Discord is really made for it (see below). Emails also have their own computer-sized window (see <a href="email.html#heading">Window Size</a>).</p>
 
 <p>If you'd prefer a chat to fill the page, add the class <code>wide</code> to its container. It's available on every chat, and should resize cleanly to any page width:</p>
 
@@ -565,7 +573,7 @@
     </div>
     <div class="msg out">
       <p><span class="hide"><em>Shane:</em> </span>After skate on saturday</p>
-      <p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span></p>
+      <p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span><span class="hide"> Read</span></p>
     </div>
   </div>
 </div>
@@ -579,7 +587,7 @@
     </div>
     <div class="msg out">
       <p><span class="hide"><em>Shane:</em> </span>After skate on saturday</p>
-      <p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span></p>
+      <p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span><span class="hide"> Read</span></p>
     </div>
   </div>
 </div>
@@ -595,7 +603,7 @@
     &lt;/div&gt;
     &lt;div class="msg out"&gt;
       &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;After skate on saturday&lt;/p&gt;
-      &lt;p class="time"&gt;10:03 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="time"&gt;10:03 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;span class="hide"&gt; Read&lt;/span&gt;&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -694,9 +702,9 @@
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
     </span>
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-shane"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="chat-name">Shane Hollander</span>
     <span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-phone">&#128222;</span></span>
   </p>
@@ -711,9 +719,9 @@
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
     </span>
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-shane"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="chat-name">Shane Hollander</span>
     <span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-phone">&#128222;</span></span>
   </p>
@@ -730,9 +738,9 @@
     &lt;span class="back"&gt;
       &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
     &lt;/span&gt;
-    &lt;span class="avatar"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
       &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
-    &lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="chat-name"&gt;Shane Hollander&lt;/span&gt;
     &lt;span class="btns"&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
@@ -820,7 +828,7 @@
 
 <div class="mob tb post theme-dark">
   <p class="top">
-    <span class="avatar reblog colour4">PL</span>
+    <span class="avatar reblog colour4"><span class="hide">Profile picture </span>PL</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>puckontheline</b>
@@ -835,7 +843,7 @@
 
 <div class="mob tb post theme-light">
   <p class="top">
-    <span class="avatar reblog colour4">PL</span>
+    <span class="avatar reblog colour4"><span class="hide">Profile picture </span>PL</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
       <b>puckontheline</b>
@@ -852,7 +860,7 @@
 
 <pre><code>&lt;div class="mob tb post theme-dark"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar reblog colour4"&gt;PL&lt;/span&gt;
+    &lt;span class="avatar reblog colour4"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;PL&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
       &lt;b&gt;puckontheline&lt;/b&gt;
@@ -996,6 +1004,8 @@
 
 <p>You can mix all three in the same chat. iMessage only shows a picture in its header, if you add one, and Twitter/X DMs and Instagram DMs don't show profile pictures beside the messages, so there you mostly only need the name.</p>
 
+<p>You don't have to decide who gets a profile before you start. Profiles are shortcuts for characters who show up a lot, so your chats look the same either way, and one-offs need nothing in the CSS. If someone turns up more than you planned, make them a profile in the <a href="profile-maker.html">Profile Maker</a> and paste it at the end of your skin. There's no need to make the skin again.</p>
+
 <h4 id="initials">Initials in a Coloured Circle</h4>
 
 <p>The quickest way: type the person's initials inside the app's circle, and add one of <code>colour1</code> to <code>colour10</code> for a colour. Type their name where it goes in that app, the same as any other text:</p>
@@ -1122,19 +1132,20 @@
 
 <pre><code>/* PROFILE: Stan */
 #workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/12/05/stanpfp.png); }
-#workskin .wa .who.pfp-stan, #workskin .dc .who.pfp-stan, #workskin .dc .chat-name.pfp-stan { color: #d2782a; }
+#workskin .wa .who.pfp-stan, #workskin .wa .quote:has(.pfp-stan) b, #workskin .dc .who.pfp-stan, #workskin .dc .chat-name.pfp-stan { color: #d2782a; }
+#workskin .wa .quote:has(.pfp-stan) { border-left-color: #d2782a; }
 #workskin .name.pfp-stan::before { content: "Stan"; }
 #workskin .handle.pfp-stan::after { content: "PuckStan"; }
 #workskin .email.pfp-stan::after { content: "Puckstan@gmail.com"; }</code></pre>
 
 <p>To make your own, copy Stan's block, change <code>stan</code> to your character's name everywhere in it, and fill in their details. Don't need a line? Delete it. Swap Stan's picture link for your character's, using a link that ends in <code>.jpg</code>, <code>.png</code> or <code>.gif</code> - AO3 is fussy about picture links in CSS. For a plain coloured circle instead, use <code>background-color: #7d4fb0;</code>, like Yuna's.</p>
 
-<p>The core CSS also has the profiles from this tutorial's examples - Stan, Yuna, Zim, Holster, Rose, Shane and Ilya - plus Luca, who uses every option there is, with a note on each line. They're there to show you how it's done, so make new profiles for your own characters, and delete the examples you don't need.</p>
+<p>The profiles from this tutorial's examples - Stan, Yuna, Zim, Holster, Hayden, Rose, Shane and Ilya, plus Luca, who uses every option there is, with a note on each line - are taken out of the skin, so it starts clean for your own characters. They're in their own file, <a href="css/example-profiles.css">example-profiles.css</a>. To test with them, paste that file at the end of your skin, after everything else, and the examples in these chapters will show with their pictures and names. Delete them again, or just the ones you don't need, before you post.</p>
 
 <details>
 <summary>Options: a different picture, name or handle on one app, nicknames, wallpapers, and more</summary>
 
-<p>Most characters only need the five lines above. These are for characters who are different somewhere, and Luca's profile has an example of each one, so you can see how to add them to your own.</p>
+<p>Most characters only need the six lines above. These are for characters who are different somewhere, and Luca's profile has an example of each one, so you can see how to add them to your own.</p>
 
 <ul>
   <li><strong>A different picture, name or handle on one app:</strong> add a line with the app in it. <code>#workskin .tw .pfp.pfp-luca { background-image: url(LINK); }</code> gives Luca a different picture on Twitter/X only, and <code>#workskin .tw .name.pfp-luca::before { content: &quot;Luca | cat dad&quot;; }</code> gives him a different name there.</li>
@@ -1194,9 +1205,9 @@
 
 <div class="mob tw post">
   <p class="top">
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-stan"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="who">Stan</span>
     <span class="tw-handle"><span class="handle pfp-stan"><span class="hide">@PuckStan</span></span></span>
     <span class="time">· 2h</span>
@@ -1206,9 +1217,9 @@
 
 <div class="mob ig post">
   <p class="top">
-    <span class="avatar">
+    <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-stan"></span>
-    </span>
+    </span><span class="hide">, </span>
     <span class="who"><span class="handle pfp-stan"><span class="hide">PuckStan</span></span></span><span class="hide"> - </span>
     <span>Montreal, Quebec</span>
   </p>
@@ -1309,11 +1320,18 @@
 
 </details>
 
-<p>The core CSS chapter explains how profiles work, line by line, but you can also use my <a href="profile-maker.html">Profile Maker</a> to see how your profile is going to look as you build it.</p>
+<p>The core CSS chapter explains how profiles work, line by line, but you can also use my <a href="profile-maker.html">Profile Maker</a> to see how your profile is going to look as you build it. It can make every part of a profile.</p>
 
 <h5>Their Phone</h5>
 
-<p>When a chat is on one character's phone, add <code>pov-</code> and their profile name to the chat's container, like <code>pov-shane</code>. In WhatsApp, the chat also gets their wallpaper, if their profile sets one. People show up with whatever name and picture that character has saved for them. It works in any app, but to keep it true to life, use it in iMessage and WhatsApp chats and Discord DMs (names only, in Discord). Everywhere else - Twitter/X, Instagram, Tumblr and email - people are stuck with their account's own name and picture in the real apps. Here's the same chat on Shane's phone, where Ilya is saved as Lily, and on Ilya's, where Shane is Jane:</p>
+<p>When a chat is on one character's phone, add <code>pov-</code> and their profile name to the chat's container, like <code>pov-shane</code>. People then show up with whatever name and picture that character has saved for them. In WhatsApp, the chat also gets their wallpaper, if their profile sets one.</p>
+
+<ul>
+  <li><strong>Where to use it:</strong> it works in any app, but to keep it true to life, use it in iMessage and WhatsApp chats and Discord DMs (names only, in Discord).</li>
+  <li><strong>Where not to:</strong> everywhere else - Twitter/X, Instagram, Tumblr and email - people are stuck with their account's own name and picture in the real apps.</li>
+</ul>
+
+<p>Here's the same chat on Shane's phone, where Ilya is saved as Lily, and on Ilya's, where Shane is Jane:</p>
 
 <p><em>On Shane's phone:</em></p>
 
@@ -1453,7 +1471,7 @@
         <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Black and white cat holding out a paw daintily, on a beige and green cat tree. The cat looks to be stepping into the frame from the left"></span>
         <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, carry on size, on the floor behind a white door, and on a red patterned rug"></span>
       </p>
-      <p class="time">12:26 <span class="wa-read ic ic-read">✓✓</span></p>
+      <p class="time">12:26 <span class="wa-read ic ic-read">✓✓</span><span class="hide"> Read</span></p>
     </div>
   </div>
 </div>
@@ -1474,7 +1492,7 @@
         </span>
         <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, carry on size, on the floor behind a white door, and on a red patterned rug"></span>
       </p>
-      <p class="time">12:26 <span class="wa-read ic ic-read">✓✓</span></p>
+      <p class="time">12:26 <span class="wa-read ic ic-read">✓✓</span><span class="hide"> Read</span></p>
     </div>
   </div>
 </div>
@@ -1491,7 +1509,7 @@
     &lt;/span&gt;
     &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, carry on size, on the floor behind a white door, and on a red patterned rug"&gt;&lt;/span&gt;
   &lt;/p&gt;
-  &lt;p class="time"&gt;12:26 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="time"&gt;12:26 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;span class="hide"&gt; Read&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 <p>It works the same way for profile pictures. Jane's and Lily's pictures are both landscape, so here they are first without <code>landscape</code> and then with it, followed by the code for one of them:</p>
@@ -1685,11 +1703,13 @@
   <li>A translation can have formatting inside it, like <code>&lt;em&gt;</code> for italics, because it's just ordinary HTML.</li>
   <li>A chat bubble or box will grow or shrink a little to fit the translation when it swaps in. That's normal.</li>
   <li>A translation too long to fit on the rest of the line jumps onto a line of its own while it's showing, until the reader taps away. Keep translated bits short if you'd rather it stayed in place.</li>
-  <li>Any alphabet works, in either half, and so do straight and curly quotes. The reader just needs a font with those letters, which most devices have (see <a href="translations.html#heading">Other Alphabets</a>).</li>
+  <li>Any alphabet works, in either half, and so do straight and curly quotes. The reader just needs a font with those letters, which most devices have (see <a href="https://archiveofourown.org/works/97523076#s34-3-4">Other Alphabets</a> in the separate translations work).</li>
   <li>I'd recommend a line in your author's note telling readers they can hover over or tap the dotted words, so they know to try.</li>
 </ul>
 
-<p>For a fic with no chats or posts at all, <a href="translations.html">Just the Translations</a>, the last chapter, has the translations on their own, with just the CSS they need.</p>
+<p>For a fic with no chats or posts at all, the translations have <a href="https://archiveofourown.org/works/97523076">a separate work of their own</a>, with just the CSS they need.</p>
+
+<p>A translation can swap a picture too: a still that turns into a GIF when readers hover or tap, using <code>&lt;a class="tl pic"&gt;</code>. The skin has it, and it's taught in <a href="https://archiveofourown.org/works/97523076">the separate translations work</a>.</p>
 
 <h4>Hidden Text and Easter Eggs</h4>
 
@@ -1753,7 +1773,9 @@
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
     </span>
-    <span class="avatar"><span class="pfp"><img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"></span></span>
+    <span class="avatar">
+      <span class="pfp"><img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"></span>
+    </span>
     <span class="chat-name">Scott</span>
     <span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-phone">&#128222;</span></span>
   </p>
@@ -1774,7 +1796,9 @@
     &lt;span class="back"&gt;
       &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
     &lt;/span&gt;
-    &lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="avatar"&gt;
+      &lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/11/20/scott-hunter-pfp-1.png" alt="Profile picture of Scott Hunter"&gt;&lt;/span&gt;
+    &lt;/span&gt;
     &lt;span class="chat-name"&gt;Scott&lt;/span&gt;
     &lt;span class="btns"&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
