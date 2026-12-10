@@ -9044,6 +9044,7 @@
   });
   load();
   rerender();
-  // the skin's example profiles are read from megaskin.css
-  fetch("megaskin.css").then(function (r) { return r.text(); }).then(function (t) { SKIN = t; SK = MS.read(t); rerender(); }, function () {});
+  // the skin is read from megaskin.css, and the tutorial's example profiles from their own file
+  var txt = function (u) { return fetch(u).then(function (r) { return r.ok ? r.text() : ""; }, function () { return ""; }); };
+  Promise.all([txt("megaskin.css"), txt("css/example-profiles.css")]).then(function (t) { if (!t[0]) return; SKIN = t[1] || t[0]; SK = MS.read(t[0], t[1]); rerender(); });
 })();
