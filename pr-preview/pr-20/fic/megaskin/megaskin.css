@@ -8966,6 +8966,10 @@
 }
 
 #workskin .mail .mail-body p { margin: 0.6em 0; }
+/* a picture in the email, on a line of its own: <p class="mail-img"><img src="..." alt="..."></p>. No picture? <span class="img-desc">[...]</span> in place of the img */
+#workskin .mail .mail-img { line-height: 0; }
+#workskin .mail .mail-img img { display: block; max-width: 100%; height: auto; }
+#workskin .mail .mail-img .img-desc { display: block; padding: 2.5em 1em; background: #f1f3f4; color: #5f6368; line-height: 1.3; text-align: center; }
 
 /* a signature line: <p class="mail-signature">name, job title</p> */
 #workskin .mail .mail-signature {
@@ -9056,6 +9060,7 @@
 #workskin .mail.theme-dark .mail-field b { color: #9aa0a6; }
 
 #workskin .mail.theme-dark .mail-body { background: #202124; color: #e8eaed; }
+#workskin .mail.theme-dark .mail-img .img-desc { background: #303134; color: #9aa0a6; }
 
 #workskin .mail.theme-dark .mail-signature { border-top-color: #3c4043; color: #9aa0a6; }
 
@@ -9220,6 +9225,10 @@
 #workskin .gm .gm-btns .ic:last-child { margin-right: -0.6em; }
 
 #workskin .gm .gm-body { display: block; padding: 0.6em 0 0.4em 0; line-height: 1.5; }
+/* a picture in the email, on a line of its own: <p class="mail-img"><img src="..." alt="..."></p>. No picture? <span class="img-desc">[...]</span> in place of the img */
+#workskin .gm .mail-img { line-height: 0; }
+#workskin .gm .mail-img img { display: block; max-width: 100%; height: auto; }
+#workskin .gm .mail-img .img-desc { display: block; padding: 2.5em 1em; background: #f1f3f4; color: #5f6368; line-height: 1.3; text-align: center; }
 
 #workskin .gm .gm-body p { margin: 0.5em 0; }
 
@@ -9251,6 +9260,7 @@
 #workskin .gm .mail-attachment::before { margin-right: 0.4em; }
 #workskin .gm.theme-dark .mail-field { border-top-color: #3c4043; }
 #workskin .gm.theme-dark .mail-attachment { border-color: #5f6368; background: #2d2e30; color: #e8eaed; }
+#workskin .gm.theme-dark .mail-img .img-desc { background: #2d2e30; color: #9aa0a6; }
 
 /* ---------- Gmail: Links ---------- */
 #workskin .gm .fake-link, #workskin .gm a:not(.tl) { color: #1a0dab; }
