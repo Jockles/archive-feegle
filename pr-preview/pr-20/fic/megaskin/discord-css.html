@@ -96,9 +96,10 @@
   </li>
   <li><a href="#s25-5">25.5 Images and Links</a>
     <ul>
-      <li><a href="#s25-5-1">25.5.1 Spoiler Image</a></li>
-      <li><a href="#s25-5-2">25.5.2 Videos</a></li>
-      <li><a href="#s25-5-3">25.5.3 Links</a></li>
+      <li><a href="#s25-5-1">25.5.1 Pictures and Mosaics</a></li>
+      <li><a href="#s25-5-2">25.5.2 Spoiler Image</a></li>
+      <li><a href="#s25-5-3">25.5.3 Videos</a></li>
+      <li><a href="#s25-5-4">25.5.4 Links</a></li>
     </ul>
   </li>
   <li><a href="#s25-6">25.6 Dark Theme</a></li>
@@ -772,7 +773,42 @@
 
 <h3 id="s25-5">25.5 Images and Links</h3>
 
-<h4 id="s25-5-1">25.5.1 Spoiler Image</h4>
+<h4 id="s25-5-1">25.5.1 Pictures and Mosaics</h4>
+
+<details>
+<summary>The CSS for pictures and mosaics</summary>
+
+<pre><code>#workskin .dc .photos { max-width: 360px; overflow: hidden; border-radius: 0.5rem; }
+
+#workskin .dc .photos.two .photo { padding-top: 49.5%; }
+
+#workskin .dc .photos.three .photo:first-of-type {
+  width: 66.33%;
+  padding-top: 66.33%;
+}
+
+#workskin .dc .photos.three .photo:nth-of-type(2),
+#workskin .dc .photos.three .photo:nth-of-type(3) {
+  width: 32.67%;
+  padding-top: 32.67%;
+}
+
+#workskin .dc .photos.three .photo:first-of-type img:not(.landscape) { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
+
+#workskin .dc .photos.two .photo img:not(.landscape) { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }</code></pre>
+
+</details>
+
+<p>Pictures in a message are never wider than 360px, with rounded corners round the whole set. Two pictures are squares side by side, and three are one big square on the left with two small squares stacked on the right. Four use the core's two by two squares.</p>
+
+<details>
+<summary>How it works: the mosaic</summary>
+
+<p>The squares come from the core's chat photos, which make each <code>photo</code> a box with no height and a <code>padding-top</code> worked out from the width, so it's square whatever is inside. Two side by side each take <code>49.5%</code>, leaving a gap between them. In three, the first picture (<code>:first-of-type</code>) takes about two thirds of the width and the second and third (<code>:nth-of-type(2)</code> and <code>(3)</code>) a third each, so the two small squares stacked up are as tall as the big one. The last two rules pin a tall picture in the middle of its box and crop the top and bottom; <code>:not(.landscape)</code> leaves wide pictures to the core, which crops their sides instead.</p>
+
+</details>
+
+<h4 id="s25-5-2">25.5.2 Spoiler Image</h4>
 
 <pre><code>#workskin .dc .dc-spoiler &gt; img {
   opacity: 0;
@@ -796,7 +832,7 @@
 
 <p>Spoiler pictures work the same way: the picture starts see-through (<code>opacity: 0</code>) over a grey box with "SPOILER" on it, and clicking it shows the picture and hides the label and the grey box, all for good. (I've cut the middle of the SPOILER label rule here - it's just its size, colours, and centring.)</p>
 
-<h4 id="s25-5-2">25.5.2 Videos</h4>
+<h4 id="s25-5-3">25.5.3 Videos</h4>
 
 <pre><code>#workskin .dc .link-img.video { position: relative; display: inline-block; }
 
@@ -833,7 +869,7 @@
 
 <p>A real video (an embed code's <code>iframe</code>, or a <code>video</code> tag) fills the width of its box, in a message or a link card. An iframe doesn't know how tall its video is, so <code>aspect-ratio</code> keeps it the usual widescreen shape. The play button rule only matches a box with a picture in it (<code>:has(&gt; img)</code>), so a real video never gets a second button.</p>
 
-<h4 id="s25-5-3">25.5.3 Links</h4>
+<h4 id="s25-5-4">25.5.4 Links</h4>
 
 <pre><code>#workskin .dc a:not(.tl):hover { color: rgb(0, 104, 224); text-decoration: underline; }</code></pre>
 
