@@ -145,9 +145,9 @@
 
       <fieldset>
         <legend>Saved as <span class="tut-help" tabindex="0"><span>Optional. For example, if Jockles has Stan saved as Stan from the bar, type 'jockles' in 'Phone owner' and 'Stan from the bar' in 'Saved as'. Press &times; to remove a row.</span></span></legend>
-        <p class="hint">What other characters have them saved as on their phones, and a different picture on that phone if you want one. Or tick 'No picture' for a plain circle there, in its own colour, with initials (the saved name's first letters, unless you type others). The phone owner is the other character's profile class, without pfp-. This only works in iMessage and WhatsApp messages, and only the name works in Discord DMs. Everywhere else they show the account's default.</p>
+        <p class="hint">What other characters have them saved as on their phones, and a different picture on that phone if you want one. Or tick 'Plain circle' for a circle with no picture there, in its own colour, with initials (the saved name's first letters, unless you type others). The phone owner is the other character's profile class, without pfp-. This only works in iMessage and WhatsApp messages, and only the name works in Discord DMs. Everywhere else they show the account's default.</p>
         <table>
-          <thead><tr><th>Phone owner</th><th>Saved as</th><th>Initials</th><th>Picture on their phone (optional)</th><th>No picture</th><th></th></tr></thead>
+          <thead><tr><th>Phone owner</th><th>Saved as</th><th>Initials</th><th>Picture on their phone (optional)</th><th>Plain circle</th><th></th></tr></thead>
           <tbody id="saved"></tbody>
         </table>
         <button type="button" id="addsaved">+ Add a phone</button>
@@ -245,7 +245,7 @@ Tutorial([
     tr.innerHTML = '<td><input type="text" class="sv-owner" aria-label="Phone owner"></td><td><input type="text" class="sv-as" aria-label="Saved as"></td>' +
       '<td><input type="text" class="sv-ini" maxlength="4" style="width: 4em" aria-label="Initials on their phone"></td>' +
       '<td><input type="url" class="sv-pic" placeholder="https://..." aria-label="Picture on their phone"></td>' +
-      '<td class="pm-nowrap"><input type="checkbox" class="sv-colon" aria-label="No picture on their phone, a plain circle in this colour"><input type="color" class="sv-col" value="#888888" aria-label="Circle colour on their phone"></td>' +
+      '<td class="pm-nowrap"><input type="checkbox" class="sv-colon" aria-label="Plain circle on their phone, in this colour"><input type="color" class="sv-col" value="#888888" aria-label="Circle colour on their phone"></td>' +
       '<td><button type="button" title="Remove">&times;</button></td>';
     tr.querySelector(".sv-owner").value = owner || "";
     tr.querySelector(".sv-as").value = as || "";
