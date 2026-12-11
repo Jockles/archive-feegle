@@ -80,8 +80,9 @@
   <li><a href="#s9-5">9.5 The Profile</a>
     <ul>
       <li><a href="#s9-5-1">9.5.1 Header and Photo</a></li>
-      <li><a href="#s9-5-2">9.5.2 The Details</a></li>
-      <li><a href="#s9-5-3">9.5.3 Footer</a></li>
+      <li><a href="#s9-5-2">9.5.2 More Than One Photo</a></li>
+      <li><a href="#s9-5-3">9.5.3 The Details</a></li>
+      <li><a href="#s9-5-4">9.5.4 Footer</a></li>
     </ul>
   </li>
   <li><a href="#s9-6">9.6 People Nearby</a></li>
@@ -277,17 +278,50 @@
 #workskin .gr .gr-photo .photos { display: block; margin: 0; line-height: 0; }
 #workskin .gr .gr-photo .photo { display: block; position: relative; overflow: hidden; background: #303030; }
 #workskin .gr .gr-photo .photo img { display: block; width: 100%; height: auto; }
-#workskin .gr .gr-photo .portrait .photo { height: 0; padding: 125% 0 0 0; }
-#workskin .gr .gr-photo .portrait .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; margin: auto 0; }
+#workskin .gr .gr-photo .portrait .photo,
+#workskin .gr .gr-photo .two .photo,
+#workskin .gr .gr-photo .three .photo,
+#workskin .gr .gr-photo .four .photo { height: 0; padding: 125% 0 0 0; }
+#workskin .gr .gr-photo .portrait .photo img,
+#workskin .gr .gr-photo .two .photo img,
+#workskin .gr .gr-photo .three .photo img,
+#workskin .gr .gr-photo .four .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; margin: auto 0; }
+#workskin .gr .gr-photo .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; max-width: none; margin: 0 auto; }
 #workskin .gr .gr-photo .img-desc { display: block; padding: 6em 1.5em; color: #c8c8cc; line-height: 1.3; text-align: center; }
-#workskin .gr .gr-photo .portrait .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding-top: 40%; }
+#workskin .gr .gr-photo .portrait .img-desc,
+#workskin .gr .gr-photo .two .img-desc,
+#workskin .gr .gr-photo .three .img-desc,
+#workskin .gr .gr-photo .four .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding-top: 40%; }
 #workskin .gr .gr-pills { position: absolute; left: 0.9em; bottom: 0.8em; z-index: 1; margin: 0; }
 #workskin .gr .gr-pill { display: table; margin: 0.35em 0 0 0; padding: 0.3em 0.7em; border-radius: 2em; background: rgba(0, 0, 0, 0.7); font-size: 0.75em; font-weight: bold; }
 #workskin .gr .gr-pill .ic { width: 1.1em; height: 1.1em; margin-right: 0.2em; vertical-align: -0.2em; }</code></pre>
 
 <p>The bar floats over the top of the photo, with no background, so the X sits on the picture. A tall photo is a box <code>125%</code> as tall as it is wide, with the picture cut to fit. The pills sit over its bottom left corner, each a dark see-through pill only as wide as its words.</p>
 
-<h4 id="s9-5-2">9.5.2 The Details</h4>
+<h4 id="s9-5-2">9.5.2 More Than One Photo</h4>
+
+<pre><code>/* more than one photo: photos two, three or four, with a photo span for each. They scroll up and down in a tall box,
+   and the little page marks on the right show how many there are (the first one is white). Add class="landscape" to a picture wider than tall */
+#workskin .gr .gr-photo .photos.two,
+#workskin .gr .gr-photo .photos.three,
+#workskin .gr .gr-photo .photos.four { aspect-ratio: 4 / 5; overflow-x: hidden; overflow-y: auto; }
+#workskin .gr .gr-photo .photos &gt; br { display: none; }
+#workskin .gr .gr-photo:has(&gt; .photos.two)::after,
+#workskin .gr .gr-photo:has(&gt; .photos.three)::after,
+#workskin .gr .gr-photo:has(&gt; .photos.four)::after { content: ""; position: absolute; top: 50%; right: 0.7em; z-index: 1; box-sizing: border-box; width: 1.1em; height: 3em; margin-top: -1.5em; padding: 0.45em 0; border-radius: 0.55em; background-color: rgba(60, 60, 60, 0.7); background-image: linear-gradient(#ffffff 0%, #ffffff 44%, transparent 44%, transparent 56%, #8e8e93 56%, #8e8e93 100%); background-repeat: no-repeat; background-position: center; background-size: 3px 2.1em; }
+#workskin .gr .gr-photo:has(&gt; .photos.three)::after { height: 3.9em; margin-top: -1.95em; background-image: linear-gradient(#ffffff 0%, #ffffff 28%, transparent 28%, transparent 36%, #8e8e93 36%, #8e8e93 64%, transparent 64%, transparent 72%, #8e8e93 72%, #8e8e93 100%); background-size: 3px 3em; }
+#workskin .gr .gr-photo:has(&gt; .photos.four)::after { height: 4.8em; margin-top: -2.4em; background-image: linear-gradient(#ffffff 0%, #ffffff 20%, transparent 20%, transparent 26.66%, #8e8e93 26.66%, #8e8e93 46.66%, transparent 46.66%, transparent 53.33%, #8e8e93 53.33%, #8e8e93 73.33%, transparent 73.33%, transparent 80%, #8e8e93 80%, #8e8e93 100%); background-size: 3px 3.9em; }</code></pre>
+
+<p>With <code>two</code>, <code>three</code> or <code>four</code>, each photo gets the same tall <code>125%</code> box as a portrait one, and the <code>photos</code> line becomes a 4:5 window that scrolls up and down through them. The page marks are drawn by the CSS, so there's nothing to add for them: the <code>::after</code> on the <code>gr-photo</code> is a dark rounded pill on the right, middle, with the marks painted inside it by <code>linear-gradient</code>, the first stripe white and the rest grey. Each count word has its own gradient, with one stripe per photo.</p>
+
+<details>
+<summary>How it works: stripes from a gradient</summary>
+
+<p>A <code>linear-gradient</code> usually fades one colour into another, but when two colours share the same stop, like <code>#ffffff 44%, transparent 44%</code>, the change is sudden, so it draws a hard-edged stripe instead. <code>background-size: 3px 2.1em</code> makes the painted area a thin line, and the gaps between the stripes are the <code>transparent</code> parts. <code>:has(&gt; .photos.two)</code> means "a <code>gr-photo</code> that holds a <code>photos two</code> line", so the marks only show when there's more than one photo.</p>
+
+</details>
+
+<h4 id="s9-5-3">9.5.3 The Details</h4>
 
 <pre><code>/* name and age, online and how far, then the details: &lt;div class="gr-info"&gt; with a p for each line */
 #workskin .gr .gr-info { padding: 0.8em 0.9em 0.2em 0.9em; }
@@ -299,7 +333,7 @@
 
 <p>The details are small lines, with the name big and bold, the age in plain letters after it, and Online Now in green.</p>
 
-<h4 id="s9-5-3">9.5.3 Footer</h4>
+<h4 id="s9-5-4">9.5.4 Footer</h4>
 
 <pre><code>/* the profile's bottom bar: a round minus, "Say something...", and the tap and chat buttons if you want them */
 #workskin .gr-profile .footer { flex-wrap: nowrap; }

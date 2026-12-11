@@ -209,7 +209,7 @@
 
 <h4 id="s8-1-2">8.1.2 A Profile</h4>
 
-<p>Here's Luca's profile, as Ilya sees it, with the "tapped you" and "viewed you" pills over the photo.</p>
+<p>Here's Luca's profile, as Ilya sees it, with three photos to scroll through and the "tapped you" and "viewed you" pills over them.</p>
 
 <div class="mob gr gr-profile">
   <p class="mob-header">
@@ -217,7 +217,11 @@
     <span class="btns"><span class="gr-tag">&#9733; For You 23:59</span></span>
   </p>
   <div class="gr-photo">
-    <p class="photos one portrait"><span class="photo"><span class="img-desc">[Luca in a Montreal cap, grinning, a coffee in his hand]</span></span></p>
+    <p class="photos three">
+      <span class="photo"><span class="img-desc">[Luca in a Montreal cap, grinning, a coffee in his hand]</span></span>
+      <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Luca's second photo: a blurry shot of a hockey game from the stands"></span>
+      <span class="photo"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Luca's third photo: a black and white cat holding out a paw on a cat tree"></span>
+    </p>
     <p class="gr-pills"><span class="gr-pill"><span class="ic ic-gr-flame">&#128293;</span> Tapped you 1min ago</span><span class="hide"> · </span><span class="gr-pill"><span class="ic ic-gr-eye">&#128065;</span> Viewed you 10min ago</span></p>
   </div>
   <div class="gr-info">
@@ -242,7 +246,11 @@
     &lt;span class="btns"&gt;&lt;span class="gr-tag"&gt;&amp;#9733; For You 23:59&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
   &lt;div class="gr-photo"&gt;
-    &lt;p class="photos one portrait"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Luca in a Montreal cap, grinning, a coffee in his hand]&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="photos three"&gt;
+      &lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Luca in a Montreal cap, grinning, a coffee in his hand]&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Luca's second photo: a blurry shot of a hockey game from the stands"&gt;&lt;/span&gt;
+      &lt;span class="photo"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Luca's third photo: a black and white cat holding out a paw on a cat tree"&gt;&lt;/span&gt;
+    &lt;/p&gt;
     &lt;p class="gr-pills"&gt;&lt;span class="gr-pill"&gt;&lt;span class="ic ic-gr-flame"&gt;&amp;#128293;&lt;/span&gt; Tapped you 1min ago&lt;/span&gt;&lt;span class="hide"&gt; · &lt;/span&gt;&lt;span class="gr-pill"&gt;&lt;span class="ic ic-gr-eye"&gt;&amp;#128065;&lt;/span&gt; Viewed you 10min ago&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class="gr-info"&gt;
@@ -534,7 +542,7 @@
 
 <h4 id="s8-3-2">8.3.2 The Photo</h4>
 
-<p>The photo fills the width. Add <code>portrait</code> for a tall photo, the way Grindr shows them. A <code>gr-pills</code> line after the photo puts little dark pills over its bottom corner, each a <code>gr-pill</code> span:</p>
+<p>The photo fills the width. Add <code>portrait</code> for a tall photo, the way Grindr shows them. A <code>gr-pills</code> line after the photo puts little dark pills over its bottom corner, each a <code>gr-pill</code> span. Here's Luca's with one photo:</p>
 
 <pre><code>&lt;div class="gr-photo"&gt;
   &lt;p class="photos one portrait"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Luca in a Montreal cap, grinning, a coffee in his hand]&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
@@ -542,6 +550,20 @@
 &lt;/div&gt;</code></pre>
 
 <p>Leave out the <code>gr-pills</code> line for just the photo.</p>
+
+<h5 id="s8-3-2-1">8.3.2.1 More Than One Photo</h5>
+
+<p>A profile can hold up to four photos. Swap <code>one portrait</code> for <code>two</code>, <code>three</code> or <code>four</code>, and put a <code>photo</code> span in for each one, like Luca's at the top of the chapter. They sit in a tall box that readers scroll up and down, and the little page marks on the right show how many there are, with the first one white. The marks come from the count word, so there's nothing else to add:</p>
+
+<pre><code>&lt;div class="gr-photo"&gt;
+  &lt;p class="photos three"&gt;
+    &lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Luca in a Montreal cap, grinning, a coffee in his hand]&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Luca's second photo: a blurry shot of a hockey game from the stands"&gt;&lt;/span&gt;
+    &lt;span class="photo"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Luca's third photo: a black and white cat holding out a paw on a cat tree"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Each photo is cropped to the tall box, so add <code>class="landscape"</code> to a picture that's wider than it is tall, like Luca's cat, and it's cropped at the sides instead. A described photo (<code>img-desc</code>) works in any of them. With the workskin off, the photos read in order, through their alt text or descriptions. The <code>gr-pills</code> line still goes after the photos, inside the <code>gr-photo</code>.</p>
 
 <h4 id="s8-3-3">8.3.3 The Details</h4>
 
