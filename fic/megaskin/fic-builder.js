@@ -6707,7 +6707,7 @@
     }
     if (is(ks[0], "p.text")) m.text = textBack(inl(ks.shift()));
     // pictures from 2016 only: anything else made with the extra CSS stays as it is
-    if (is(ks[0], "p.photos")) {
+    if (is(ks[0], "p.photos:not(.video)")) {
       var ph = ks.shift(), im = kids(ph); if (yr !== "16" || ph.className !== "photos" || im.length !== 1 || !is(im[0], "img, span.img-desc")) no();
       m.hasPics = true; m.photos = [is(im[0], "img") ? { url: im[0].getAttribute("src"), alt: im[0].getAttribute("alt") || "", desc: "", land: im[0].classList.contains("landscape") } : { url: "", alt: "", desc: words(im[0]).replace(/^\[|\]$/g, ""), land: false }];
     }
