@@ -114,6 +114,8 @@
     b.era = ""; b.app = type === "twfeed" ? "app" : ""; b.tabs = ""; // Twitter/X: the 2020 look, and the X app screen around a timeline
     b.top = "new"; b.igStories = true; b.myStory = true; b.stories = ""; // Instagram feed: the top bar and the Stories row (on unless unticked)
     // Instagram DMs: pictures in the header (and who's in them), the blue tick, and the app screen around it
+    // iMessage: their picture above their name (on unless unticked)
+    if (type === "imsg") b.headPic = true;
     if (type === "igdm") { b.headPic = true; b.faces = []; b.tick = false; b.bar = "none"; }
     // Discord: the kind of channel (# or a locked #, or @ for a DM), its description, and who's typing at the bottom
     if (type === "dc" || type === "dcdm") { b.chan = type === "dc" ? "hashtag" : "dm"; b.sub = ""; b.typers = []; }
