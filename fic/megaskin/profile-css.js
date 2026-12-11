@@ -331,5 +331,27 @@
     return d;
   }
 
-  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, url: url, pic: picture };
+  // the example profiles' CSS minus the profiles named in slugs, so a profile made or pasted with the same name
+  // (like your own Ilya) fully replaces the example one in a preview. A rule belongs to its pfp- profile,
+  // or to its pov- profile if it has none (like a phone's wallpaper).
+  function dropProfiles(css, slugs) {
+    slugs = (slugs || []).filter(function (s) { return /^[a-z0-9-]+$/.test(s || ""); });
+    if (!slugs.length) return css;
+    var whose = function (sel) { var m = sel.match(/\.pfp-([a-z0-9-]+)/) || sel.match(/\.pov-([a-z0-9-]+)/); return m ? m[1] : ""; };
+    return css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/([^{}]+)\{([^{}]*)\}/g, function (all, sel, body) {
+      // split the selectors at commas, but not ones inside brackets like :has(a, b)
+      var parts = [], depth = 0, cur = "";
+      for (var i = 0; i < sel.length; i++) {
+        var ch = sel.charAt(i);
+        if (ch === "(") depth++;
+        if (ch === ")") depth--;
+        if (ch === "," && !depth) { parts.push(cur); cur = ""; } else cur += ch;
+      }
+      parts.push(cur);
+      var keep = parts.filter(function (s) { return slugs.indexOf(whose(s)) < 0; });
+      return keep.length ? keep.join(",") + "{" + body + "}" : "";
+    });
+  }
+
+  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, url: url, pic: picture, dropProfiles: dropProfiles };
 })();

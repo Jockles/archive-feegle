@@ -26,7 +26,8 @@
   <link rel="stylesheet" href="../../style.css?v=fa88ad95">
   <script src="../../theme.js?v=c50fd7c2"></script>
   <link rel="stylesheet" href="megaskin.css?v=cbc89121">
-  <link rel="stylesheet" href="css/example-profiles.css?v=8646ef3b">
+  <link rel="stylesheet" href="css/example-profiles.css?v=8646ef3b" id="examples-file">
+  <style id="examples"></style>
   <link rel="stylesheet" href="tutorial.css?v=17">
   <style id="live-profile"></style>
   <style>
@@ -199,7 +200,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=19"></script>
+<script src="profile-css.js?v=20"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -435,10 +436,15 @@ Tutorial([
     $("workskin").innerHTML = html;
   }
 
+  var exCSS = "";
+  fetch("css/example-profiles.css").then(function (r) { return r.ok ? r.text() : ""; }, function () { return ""; }).then(function (t) { exCSS = t; if (t) update(); });
+
   function update() {
     if (!slugTouched) $("slug").value = slugify($("name").value);
     var r = build();
     $("live-profile").textContent = r.css;
+    // the example profiles, minus the one with this name, so it doesn't show through
+    if (exCSS) { $("examples").textContent = MegaskinProfile.dropProfiles(exCSS, [r.slug]); $("examples-file").disabled = true; }
     $("css").value = r.css;
     Array.prototype.forEach.call(document.querySelectorAll(".slugtxt"), function (s) { s.textContent = r.slug; });
     preview(r);

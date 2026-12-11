@@ -114,6 +114,8 @@
     b.era = ""; b.app = type === "twfeed" ? "app" : ""; b.tabs = ""; // Twitter/X: the 2020 look, and the X app screen around a timeline
     b.top = "new"; b.igStories = true; b.myStory = true; b.stories = ""; // Instagram feed: the top bar and the Stories row (on unless unticked)
     // Instagram DMs: pictures in the header (and who's in them), the blue tick, and the app screen around it
+    // iMessage: their picture above their name (on unless unticked)
+    if (type === "imsg") b.headPic = true;
     if (type === "igdm") { b.headPic = true; b.faces = []; b.tick = false; b.bar = "none"; }
     // Discord: the kind of channel (# or a locked #, or @ for a DM), its description, and who's typing at the bottom
     if (type === "dc" || type === "dcdm") { b.chan = type === "dc" ? "hashtag" : "dm"; b.sub = ""; b.typers = []; }
@@ -256,7 +258,7 @@
     });
   }
   // fill in the profile boxes from an existing profile, pasted or from the skin
-  var SKIN = "";
+  var SKIN = "", EXCSS = "";
   function loadProfile(c) {
     var pasted = pastedProfiles().some(function (p) { return p[0] === c.example; });
     var source = pasted ? S.pasted : SKIN;
@@ -4923,6 +4925,12 @@
     save();
     var html = allHTML(), css = profilesCSS(html), all = allProfilesCSS(html).trim();
     $("fb-live").textContent = (S.pasted || "") + "\n\n" + css;
+    // the example profiles, minus any the chats have their own version of (a new profile with the same name, a changed one, or a pasted one)
+    if (EXCSS) {
+      var own = S.cast.filter(function (c) { return c.kind === "new" || changed(c); }).map(slugOf).concat(pastedProfiles().map(function (p) { return p[0]; }));
+      $("fb-examples").textContent = MP.dropProfiles(EXCSS, own);
+      $("fb-examples-file").disabled = true;
+    }
     $("workskin").innerHTML = html;
     if (document.activeElement !== $("fb-html")) $("fb-html").value = html; // not while it's being typed in
     // the profile CSS box has every profile in use: pasted or opened, and new or changed
@@ -9046,5 +9054,5 @@
   rerender();
   // the skin is read from megaskin.css, and the tutorial's example profiles from their own file
   var txt = function (u) { return fetch(u).then(function (r) { return r.ok ? r.text() : ""; }, function () { return ""; }); };
-  Promise.all([txt("megaskin.css"), txt("css/example-profiles.css")]).then(function (t) { if (!t[0]) return; SKIN = t[1] || t[0]; SK = MS.read(t[0], t[1]); rerender(); });
+  Promise.all([txt("megaskin.css"), txt("css/example-profiles.css")]).then(function (t) { if (!t[0]) return; SKIN = t[1] || t[0]; EXCSS = t[1]; SK = MS.read(t[0], t[1]); rerender(); });
 })();
