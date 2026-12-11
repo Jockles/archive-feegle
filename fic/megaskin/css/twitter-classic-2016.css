@@ -145,6 +145,100 @@
   border-radius: 14px;
 }
 
+/* two to four pictures as a grid: <p class="photos two"> with <span class="photo"><img src="..." alt="..."></span> for each one.
+   The word after photos says how many: two, three or four. Add class="landscape" to a picture wider than tall.
+   No picture? Put the words in its place: <span class="photo"><span class="img-desc">[...]</span></span> */
+#workskin .twc16 .photos.two,
+#workskin .twc16 .photos.three,
+#workskin .twc16 .photos.four {
+  overflow: hidden;
+  border: 1px solid #e6ecf0;
+  border-radius: 14px;
+  line-height: 0;
+}
+
+#workskin .twc16 .photos > br { display: none; }
+
+#workskin .twc16 .photos.two::after,
+#workskin .twc16 .photos.three::after,
+#workskin .twc16 .photos.four::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+#workskin .twc16 .photos .photo {
+  display: block;
+  position: relative;
+  float: left;
+  width: 49.5%;
+  height: 0;
+  padding: 49.5% 0 0 0;
+  margin: 0 1% 1% 0;
+  overflow: hidden;
+  background: #e1e8ed;
+}
+
+#workskin .twc16 .photos .photo:nth-of-type(2n) { margin-right: 0; }
+
+#workskin .twc16 .photos .photo:nth-of-type(n+3) { margin-bottom: 0; }
+
+#workskin .twc16 .photos .photo img {
+  position: absolute;
+  top: -9999px;
+  bottom: -9999px;
+  left: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  margin: auto 0;
+  border: 0;
+  border-radius: 0;
+}
+
+#workskin .twc16 .photos .photo img.landscape,
+#workskin .twc16 .photos.two .photo img,
+#workskin .twc16 .photos.three .photo:first-of-type img {
+  top: 0;
+  bottom: auto;
+  right: -9999px;
+  left: -9999px;
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
+}
+
+#workskin .twc16 .photos .photo .img-desc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1em 0.5em;
+  color: #657786;
+  font-size: 0.85em;
+  font-style: italic;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* two: side by side, each one tall */
+#workskin .twc16 .photos.two .photo {
+  padding-top: 100%;
+  margin-bottom: 0;
+}
+
+/* three: one tall on the left, two stacked on the right */
+#workskin .twc16 .photos.three .photo:first-of-type {
+  padding-top: 100%;
+  margin-bottom: 0;
+}
+
+#workskin .twc16 .photos.three .photo:nth-of-type(2) { margin-bottom: 1%; }
+
+#workskin .twc16 .photos.three .photo:nth-of-type(3) { margin-right: 0; }
+
 /* a link card in a tweet: the page's picture on top, then its title and address, in a rounded box
    <div class="link-card">
      <p class="link-img"><img src="..." alt="..."></p>
@@ -439,6 +533,18 @@
   color: #8899a6;
 }
 
+#workskin .twc16.theme-dark .photos .photo,
+#workskin .twc16-feed.theme-dark .photos .photo { background: #253341; }
+
+#workskin .twc16.theme-dark .photos .photo .img-desc,
+#workskin .twc16-feed.theme-dark .photos .photo .img-desc { color: #8899a6; }
+
+#workskin .twc16.theme-dark .photos.two,
+#workskin .twc16-feed.theme-dark .photos.two,
+#workskin .twc16.theme-dark .photos.three,
+#workskin .twc16-feed.theme-dark .photos.three,
+#workskin .twc16.theme-dark .photos.four,
+#workskin .twc16-feed.theme-dark .photos.four,
 #workskin .twc16.theme-dark .photos img,
 #workskin .twc16-feed.theme-dark .photos img,
 #workskin .twc16.theme-dark .photos iframe,
