@@ -17,85 +17,22 @@
 #workskin .fb .text p { margin: 0 0 0.6em 0; }
 #workskin .fb .photo { margin: 0; line-height: 0; }
 #workskin .fb .photo img { display: block; width: 100%; height: auto; }
-#workskin .fb .photo .img-desc { display: block; padding: 3em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }
-/* two to four photos as tiles: <p class="photos two"> with <span class="photo"><img src="..." alt="..."></span> for each one.
-   The word after photos says how many: two, three or four. Put <span class="more">+3</span> in the last photo for more photos than show.
-   Add class="landscape" to a picture wider than tall, so its sides are cropped instead of its top and bottom. */
-#workskin .fb .photos { display: block; margin: 0; overflow: hidden; line-height: 0; }
-#workskin .fb .photos > br { display: none; }
-#workskin .fb .photos::after { content: ""; display: block; clear: both; }
-#workskin .fb .photos .photo { display: block; position: relative; float: left; width: 49.75%; height: 0; margin: 0 0.5% 0.5% 0; padding: 49.75% 0 0 0; overflow: hidden; background: #e4e6eb; }
-#workskin .fb .photos .photo:nth-of-type(2n) { margin-right: 0; }
-#workskin .fb .photos .photo:nth-of-type(n+3) { margin-bottom: 0; }
-#workskin .fb .photos .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; min-width: 0; min-height: 0; max-width: none; max-height: none; margin: auto 0; }
-#workskin .fb .photos .photo img.landscape,
-#workskin .fb .photos.two .photo img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .fb .photos .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .fb .photos .more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
-/* two: side by side, each one tall */
-#workskin .fb .photos.two .photo { padding-top: 99.5%; margin-bottom: 0; }
-/* three: one wide photo on top, two under it */
-#workskin .fb .photos.three .photo:first-of-type { width: 100%; margin: 0 0 0.5% 0; padding-top: 66%; }
-#workskin .fb .photos.three .photo:first-of-type img { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
-#workskin .fb .photos.three .photo:nth-of-type(2) { margin: 0 0.5% 0 0; }
-#workskin .fb .photos.three .photo:nth-of-type(3) { margin-right: 0; }
-/* three, the 2012 way: add tall for one tall photo on the left and two stacked on the right. <p class="photos three tall"> */
-#workskin .fb .photos.three.tall .photo:first-of-type { width: 49.75%; margin: 0 0.5% 0 0; padding-top: 100%; }
-#workskin .fb .photos.three.tall .photo:first-of-type img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .fb .photos.three.tall .photo:nth-of-type(2) { margin: 0 0 0.5% 0; }
-/* a carousel: photos in a row that scrolls sideways. <div class="carousel"> with a <p class="card"> for each photo:
-   <p class="card"><span class="photo"><img src="..." alt="..."></span><span class="card-title">The words under it</span></p>
-   The words are optional. The photos are cropped square, so add class="landscape" to a picture wider than tall. */
-#workskin .fb .carousel { display: flex; margin: 0; padding: 0.6em 0.8em; overflow-x: auto; overflow-y: hidden; }
-#workskin .fb .carousel > br { display: none; }
-#workskin .fb .card { display: block; flex: 0 0 72%; margin: 0 0.5em 0 0; overflow: hidden; border: 1px solid #ced0d4; border-radius: 8px; line-height: 1.3; }
-#workskin .fb .card:last-of-type { margin-right: 0; }
-#workskin .fb .card > br { display: none; }
-#workskin .fb .card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; background: #e4e6eb; }
-#workskin .fb .card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
-#workskin .fb .card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .fb .card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .fb .card .card-title { display: block; padding: 0.55em 0.7em; font-size: 0.9em; font-weight: bold; }
-/* a video, with photos one video: <p class="photos one video"><span class="photo"><img src="..." alt="..."></span></p> is a still with a play button.
-   For a real video, put the video's embed code (its iframe) or a video tag in place of the photo span.
-   Add portrait for a video filmed upright: <p class="photos one video portrait">. It shows in a tall box, the way the feed crops it. */
-#workskin .fb .photos.one .photo { float: none; width: 100%; height: auto; margin: 0; padding: 0; }
-#workskin .fb .photos.one .photo img { position: static; width: 100%; height: auto; margin: 0; }
-#workskin .fb .photos.one.portrait .photo { height: 0; padding: 125% 0 0 0; }
-#workskin .fb .photos.one.portrait .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; width: 100%; height: auto; margin: auto 0; }
-#workskin .fb .photos iframe,
-#workskin .fb .photos video { display: block; width: 100%; height: auto; margin: 0; border: 0; background: #000000; }
-#workskin .fb .photos iframe { aspect-ratio: 16 / 9; }
-#workskin .fb .photos.portrait iframe,
-#workskin .fb .photos.portrait video { aspect-ratio: 4 / 5; }
+/* photos, galleries, videos and link cards are laid out by MEDIA IN FEEDS in the core. These are Facebook's colours and spacing for them */
+#workskin .fb .photo .img-desc { background: #e4e6eb; color: #65676b; }
+#workskin .fb .photos .photo { background: #e4e6eb; }
+/* a carousel: photos in a row that scrolls sideways, each in a card with a thin edge */
+#workskin .fb .carousel { padding: 0.6em 0.8em; }
+#workskin .fb .card { flex: 0 0 72%; border: 1px solid #ced0d4; border-radius: 8px; }
+#workskin .fb .card .photo { background: #e4e6eb; }
+#workskin .fb .card .card-title { font-size: 0.9em; font-weight: bold; }
 /* a link with a picture, after the words: the picture, the address, the title, then a line about the page if you want one.
-   <div class="link-card">
-     <p class="link-img"><img src="..." alt="..."></p>
-     <p class="link-url">nhl.com</p>
-     <p class="link-title">The page's title</p>
-     <p class="link-desc">A line about the page</p>
-   </div>
-   It goes nowhere. To make it a real link, put the title in a link: <p class="link-title"><a href="https://...">The page's title</a></p>
    For a video link, add video to the link-img (see VIDEOS in the core). */
-#workskin .fb .link-card { display: block; margin: 0; background: #f0f2f5; }
-#workskin .fb .link-card > br { display: none; }
-#workskin .fb .link-card p { margin: 0; padding: 0 12px; }
-#workskin .fb .link-card .link-img { padding: 0; line-height: 0; }
-#workskin .fb .link-card .link-img img { display: block; width: 100%; height: auto; }
-#workskin .fb .link-card .link-img .img-desc { display: block; padding: 3em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }
+#workskin .fb .link-card { background: #f0f2f5; }
+#workskin .fb .link-card .link-img .img-desc { background: #e4e6eb; color: #65676b; }
 #workskin .fb .link-card .link-url { padding-top: 0.65em; color: #65676b; font-size: 0.75em; text-transform: uppercase; }
 #workskin .fb .link-card .link-title { padding-top: 0.1em; padding-bottom: 0.65em; font-weight: bold; line-height: 1.3; }
-#workskin .fb .link-card .link-title a { color: inherit; font-weight: bold; text-decoration: none; }
+#workskin .fb .link-card .link-title a { font-weight: bold; }
 #workskin .fb .link-card .link-desc { margin-top: -0.5em; padding-bottom: 0.65em; color: #65676b; font-size: 0.85em; line-height: 1.3; }
-/* a described still gets the play button too, above the words: <p class="photos one video"><span class="photo"><span class="img-desc">[...]</span></span></p>, or the img-desc in a link card's link-img */
-#workskin .fb .photos.one .photo .img-desc { position: static; height: auto; padding: 3em 1em; }
-#workskin .fb .photos.one.portrait .photo .img-desc { position: absolute; height: 100%; }
-#workskin .fb .photos.video .photo:has(> .img-desc),
-#workskin .fb .link-img.video:has(> .img-desc) { position: relative; }
-#workskin .fb .photos.video .photo .img-desc,
-#workskin .fb .link-img.video .img-desc { padding-top: 72px; }
-#workskin .fb .photos.video .photo:has(> .img-desc)::after,
-#workskin .fb .link-img.video:has(> .img-desc)::after { content: ""; position: absolute; top: 16px; left: 50%; width: 3em; height: 3em; margin: 0 0 0 -1.5em; border-radius: 50%; background-color: rgba(0, 0, 0, 0.6); background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); background-repeat: no-repeat; background-position: center; background-size: 1.25em; line-height: 1; }
 /* a coloured background post: big words on a colour, in place of the photo. <p class="fb-bg purple-pink">the words</p>
    Colours: red, purple, blue, black, yellow, pink. Gradients: purple-pink, orange-red, blue-teal. */
 #workskin .fb .fb-bg { display: flex; align-items: center; justify-content: center; min-height: 12.5em; margin: 0; padding: 1em 0.9em; background-color: #7b3fe4; color: #ffffff; font-size: 1.55em; font-weight: bold; line-height: 1.25; text-align: center; }
