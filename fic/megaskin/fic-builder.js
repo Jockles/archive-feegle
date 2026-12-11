@@ -2218,9 +2218,11 @@
     var more = (b.grPics || []).slice(0, 3);
     if (!more.length) L.push('    <p class="photos one' + (b.grPortrait !== false ? " portrait" : "") + '">' + grPic(b.grImg, b.grAlt, b.grDesc, b.grLand) + "</p>");
     else {
-      L.push('    <p class="photos ' + ["two", "three", "four"][more.length - 1] + '">', "      " + grPic(b.grImg, b.grAlt, b.grDesc, b.grLand));
-      more.forEach(function (x) { L.push("      " + grPic(x.grImg, x.grAlt, x.grDesc, x.grLand)); });
-      L.push("    </p>");
+      // a carousel that flips up and down: the first photo, then each one after it in a details inside the one before
+      L.push('    <div class="gr-carousel ' + ["two", "three", "four"][more.length - 1] + '">', "      " + grPic(b.grImg, b.grAlt, b.grDesc, b.grLand).replace(/^<span class="photo">([\s\S]*)<\/span>$/, '<p class="photo">$1</p>'));
+      more.forEach(function (x, k) { var pad = new Array(k + 4).join("  "); L.push(pad + '<details class="gr-next">', pad + "  <summary>" + grPic(x.grImg, x.grAlt, x.grDesc, x.grLand) + "</summary>"); });
+      more.slice().reverse().forEach(function (x, k) { L.push(new Array(more.length - k + 3).join("  ") + "</details>"); });
+      L.push("    </div>");
     }
     var pills = (b.grPills || []).filter(function (p) { return t(p.text); });
     if (pills.length) L.push('    <p class="gr-pills">' + pills.map(function (p) { return '<span class="gr-pill">' + (GR_PILL_ICONS[p.icon] || "") + grEsc(t(p.text)) + "</span>"; }).join(pills.length > 1 ? hid(" · ") : "") + "</p>");
@@ -5401,10 +5403,23 @@
     if (!is(hd, "p.mob-header") || !is(ph, "div.gr-photo") || !is(inf, "div.gr-info")) no();
     var hk = kids(hd); if (!is(hk[0], "span.ic.ic-close")) no();
     b.grTag = hk[1] ? hk[1].textContent.replace(/^★ /, "") : "";
-    var pk = kids(ph), pw = { "photos one": 1, "photos one portrait": 1, "photos two": 2, "photos three": 3, "photos four": 4 }[pk[0] && is(pk[0], "p") ? pk[0].className : ""];
-    if (!pw || kids(pk[0]).length !== pw) no();
-    b.grPortrait = pw === 1 ? pk[0].classList.contains("portrait") : true; b.grPics = [];
-    kids(pk[0]).forEach(function (sp, k) { if (!k) grPicBack(sp, b, GR_K); else { var x = {}; grPicBack(sp, x, GR_K); b.grPics.push(x); } });
+    var pk = kids(ph); b.grPics = []; b.grPortrait = true;
+    if (is(pk[0], "div.gr-carousel")) {
+      // more than one photo: the first in a p, each next one in a summary, every details inside the one before
+      var cw = ["", "", "two", "three", "four"].indexOf(pk[0].className.replace(/^gr-carousel /, "")), ck = kids(pk[0]);
+      if (cw < 2 || !is(ck[0], "p.photo") || ck[0].className !== "photo") no();
+      var fp = document.createElement("span"); fp.className = "photo"; fp.innerHTML = ck[0].innerHTML; grPicBack(fp, b, GR_K);
+      var nx = ck[1]; if (ck.length !== 2) no();
+      while (nx) {
+        if (!is(nx, "details.gr-next") || nx.className !== "gr-next" || nx.hasAttribute("open")) no();
+        var dk = kids(nx), sm = dk[0]; if (!is(sm, "summary") || kids(sm).length !== 1 || dk.length > 2) no();
+        var x = {}; grPicBack(kids(sm)[0], x, GR_K); b.grPics.push(x); nx = dk[1];
+      }
+      if (b.grPics.length + 1 !== cw) no();
+    } else {
+      if (!is(pk[0], "p.photos.one") || kids(pk[0]).length !== 1 || !/^photos one( portrait)?$/.test(pk[0].className)) no();
+      b.grPortrait = pk[0].classList.contains("portrait"); grPicBack(kids(pk[0])[0], b, GR_K);
+    }
     b.grPills = [];
     if (pk[1]) { if (!is(pk[1], "p.gr-pills")) no(); kids(pk[1]).forEach(function (s) { var ic = s.querySelector(".ic"), x = s.cloneNode(true), xi = x.querySelector(".ic"); if (xi) xi.remove(); b.grPills.push({ icon: ic ? (ic.classList.contains("ic-gr-eye") ? "eye" : "flame") : "", text: x.textContent.replace(/^ /, "") }); }); }
     var ik = kids(inf), nm = ik.shift(); if (!is(nm, "p.chat-name")) no();
