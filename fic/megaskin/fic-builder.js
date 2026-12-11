@@ -1252,7 +1252,7 @@
   function igPhotos(m) {
     var ps = m.photos || [], cls = m.shape ? " " + ({ sq: "square", portrait: "portrait" }[m.shape] || "") : "";
     // a video: a still with a play button (the one photo), or the real video in place of the photos
-    if (m.vidMode === "real" && t(m.dcVideoSrc)) return ['<p class="photo real video' + cls + '">' + waVideoTag(m.dcVideoSrc, m.dcVideoTitle) + "</p>"];
+    if (m.vidMode === "real" && t(m.dcVideoSrc)) return ['<p class="photo real video' + cls + '">' + waVideoTag(m.dcVideoSrc, m.dcVideoTitle) + "</p>"].concat(t(m.vDesc) ? ['<p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>"] : []);
     if (!ps.length) return [];
     if (m.vidMode === "still" && ps.length === 1 && picUrl(ps[0].url)) return [igPhoto(ps[0], cls, "p").replace('class="photo real', 'class="photo real video')];
     if (ps.length === 1) return [igPhoto(ps[0], cls, "p")];
@@ -3105,6 +3105,7 @@
     "blocks.N.msgs.N.fbC:fb": "How many comments. It shows on the Comment button, and doesn't have to match the comments below.",
     "blocks.N.msgs.N.fbS:fb": "How many shares. It shows on the Share button.",
     "blocks.N.msgs.N.story:ig": "The colourful ring round the picture, for an account with a story up.",
+    "blocks.N.msgs.N.vDesc:ig": "What happens in the video, in words under it, for readers who can't play it. Leave it empty for none.",
     "blocks.N.msgs.N.reblogs:tb": "The numbers along the bottom. Leave one empty for just the button.",
     "blocks.N.msgs.N.likes:tb": "The numbers along the bottom. Leave one empty for just the button.",
     "blocks.N.msgs.N.sortText:fb": "How the comments are sorted, like Most relevant.",
@@ -4222,7 +4223,8 @@
     if (m.photos.length || m.vidMode === "real") h.push(field(P + ".shape", "Photo shape", { type: "select", options: [["", "Normal"], ["sq", "Square"], ["portrait", "Tall"]] }));
     if (m.photos.length <= 1) {
       h.push(field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button (the photo)"], ["real", "A video that really plays (its embed code or link)"]] }));
-      if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>");
+      if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
+        field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video (optional)" }));
       else if (m.vidMode === "still" && !m.photos.length) h.push('<p class="hint">Add the still as a photo above (a link, not a description).</p>');
     }
     if (m.open) {
@@ -6904,6 +6906,7 @@
     m.vidMode = "";
     if (is(ks[0], "p.photo.real.video") && !ks[0].querySelector(":scope > img")) {
       var pv = ks.shift(); dcVideoBack(pv, m, "dcVideoSrc", "dcVideoTitle"); m.vidMode = "real";
+      if (is(ks[0], "p.video-desc")) m.vDesc = words(ks.shift()).replace(/^\[|\]$/g, "");
       var vs = (pv.className.match(/(?:^|\s)(square|portrait)(?:\s|$)/) || [])[1]; m.shape = vs === "square" ? "sq" : vs || ""; m.photos = [];
     } else if (is(ks[0], "p.photo, div.ig-carousel")) {
       if (is(ks[0], "p.photo.video")) m.vidMode = "still";
