@@ -646,9 +646,9 @@
   display: block;
   position: relative;
   float: left;
-  width: 49%;
+  width: 49.5%;
   height: 0;
-  padding: 49% 0 0 0;
+  padding: 49.5% 0 0 0;
   margin: 0 1% 1% 0;
   overflow: hidden;
   background: rgba(0, 0, 0, 0.12);
@@ -658,8 +658,8 @@
 <summary>How it works: the squares and the grid</summary>
 
 <ul>
-  <li><strong>The square:</strong> CSS has no simple way to say "as tall as it is wide" that works everywhere, but padding given in <code>%</code> is always a percentage of the <em>width</em>, even top padding. So <code>height: 0</code> with <code>padding-top: 49%</code> makes a box exactly as tall as its <code>49%</code> width. A tall photo uses <code>99%</code>, which is two squares and the gap between them.</li>
-  <li><strong>The grid:</strong> <code>float: left</code> lines the photos up two to a row. Two photos and the <code>1%</code> gap make <code>99%</code>, not 100%, so that rounding in the browser can never make a row a hair too wide and push a photo down to the next line.</li>
+  <li><strong>The square:</strong> CSS has no simple way to say "as tall as it is wide" that works everywhere, but padding given in <code>%</code> is always a percentage of the <em>width</em>, even top padding. So <code>height: 0</code> with <code>padding-top: 49.5%</code> makes a box exactly as tall as its <code>49.5%</code> width. A tall photo uses <code>100%</code>, which is two squares and the gap between them.</li>
+  <li><strong>The grid:</strong> <code>float: left</code> lines the photos up two to a row. Two photos and the <code>1%</code> gap between them make exactly <code>100%</code>, so the grid fills the whole bubble, with no strip left over on the right.</li>
   <li><code>nth-of-type</code> rules take the gap off the right of every second photo, and off the bottom of the last row. The <code>br</code> rule hides AO3's line breaks here too, because in a grid they'd push photos out of place.</li>
 </ul>
 
@@ -705,12 +705,12 @@
 <summary>How it works: two, three and one photos</summary>
 
 <pre><code>#workskin .msg .photos.two .photo {
-  padding-top: 99%;
+  padding-top: 100%;
   margin-bottom: 0;
 }
 
 #workskin .msg .photos.three .photo:first-of-type {
-  padding-top: 99%;
+  padding-top: 100%;
   margin-bottom: 0;
 }
 
