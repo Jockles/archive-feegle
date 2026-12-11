@@ -217,15 +217,15 @@
     <span class="btns"><span class="gr-tag">&#9733; For You 23:59</span></span>
   </p>
   <div class="gr-photo">
-    <p class="photos three">
-      <span class="photo">
-        <span class="img-desc">[Luca in a Montreal cap, grinning, a coffee in his hand]</span>
-      </span>
-      <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Luca's second photo: a blurry shot of a hockey game from the stands"></span>
-      <span class="photo">
-        <img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Luca's third photo: a black and white cat holding out a paw on a cat tree">
-      </span>
-    </p>
+    <div class="gr-carousel three">
+      <p class="photo"><span class="img-desc">[Luca in a Montreal cap, grinning, a coffee in his hand]</span></p>
+      <details class="gr-next">
+        <summary><span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Luca's second photo: a blurry shot of a hockey game from the stands"></span></summary>
+        <details class="gr-next">
+          <summary><span class="photo"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Luca's third photo: a black and white cat holding out a paw on a cat tree"></span></summary>
+        </details>
+      </details>
+    </div>
     <p class="gr-pills"><span class="gr-pill"><span class="ic ic-gr-flame">&#128293;</span> Tapped you 1min ago</span><span class="hide"> · </span><span class="gr-pill"><span class="ic ic-gr-eye">&#128065;</span> Viewed you 10min ago</span></p>
   </div>
   <div class="gr-info">
@@ -250,15 +250,15 @@
     &lt;span class="btns"&gt;&lt;span class="gr-tag"&gt;&amp;#9733; For You 23:59&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
   &lt;div class="gr-photo"&gt;
-    &lt;p class="photos three"&gt;
-      &lt;span class="photo"&gt;
-        &lt;span class="img-desc"&gt;[Luca in a Montreal cap, grinning, a coffee in his hand]&lt;/span&gt;
-      &lt;/span&gt;
-      &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Luca's second photo: a blurry shot of a hockey game from the stands"&gt;&lt;/span&gt;
-      &lt;span class="photo"&gt;
-        &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Luca's third photo: a black and white cat holding out a paw on a cat tree"&gt;
-      &lt;/span&gt;
-    &lt;/p&gt;
+    &lt;div class="gr-carousel three"&gt;
+      &lt;p class="photo"&gt;&lt;span class="img-desc"&gt;[Luca in a Montreal cap, grinning, a coffee in his hand]&lt;/span&gt;&lt;/p&gt;
+      &lt;details class="gr-next"&gt;
+        &lt;summary&gt;&lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Luca's second photo: a blurry shot of a hockey game from the stands"&gt;&lt;/span&gt;&lt;/summary&gt;
+        &lt;details class="gr-next"&gt;
+          &lt;summary&gt;&lt;span class="photo"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Luca's third photo: a black and white cat holding out a paw on a cat tree"&gt;&lt;/span&gt;&lt;/summary&gt;
+        &lt;/details&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
     &lt;p class="gr-pills"&gt;&lt;span class="gr-pill"&gt;&lt;span class="ic ic-gr-flame"&gt;&amp;#128293;&lt;/span&gt; Tapped you 1min ago&lt;/span&gt;&lt;span class="hide"&gt; · &lt;/span&gt;&lt;span class="gr-pill"&gt;&lt;span class="ic ic-gr-eye"&gt;&amp;#128065;&lt;/span&gt; Viewed you 10min ago&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class="gr-info"&gt;
@@ -561,21 +561,30 @@
 
 <h5 id="s8-3-2-1">8.3.2.1 More Than One Photo</h5>
 
-<p>A profile can hold up to four photos. Swap <code>one portrait</code> for <code>two</code>, <code>three</code> or <code>four</code>, and put a <code>photo</code> span in for each one, like Luca's at the top of the chapter. They sit in a tall box that readers scroll up and down, and the little page marks on the right show how many there are, with the first one white. The marks come from the count word, so there's nothing else to add:</p>
+<p>A profile can hold up to four photos, which flip up and down with the arrows on the right, like Luca's at the top of the chapter. In place of the <code>photos</code> line, put a <code>gr-carousel</code> box with <code>two</code>, <code>three</code> or <code>four</code> for how many photos there are. The little page marks on the right come from that word, so there's nothing else to add for them.</p>
+
+<p>The first photo goes in a <code>photo</code> line. Each photo after it goes in a <code>gr-next</code> details box, with the photo in its <code>summary</code>. A third photo's box goes inside the second one's, after its <code>summary</code>, and a fourth inside the third, so they nest like the Instagram carousel:</p>
+
+<details>
+<summary>The HTML for Luca's three photos</summary>
 
 <pre><code>&lt;div class="gr-photo"&gt;
-  &lt;p class="photos three"&gt;
-    &lt;span class="photo"&gt;
-      &lt;span class="img-desc"&gt;[Luca in a Montreal cap, grinning, a coffee in his hand]&lt;/span&gt;
-    &lt;/span&gt;
-    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Luca's second photo: a blurry shot of a hockey game from the stands"&gt;&lt;/span&gt;
-    &lt;span class="photo"&gt;
-      &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Luca's third photo: a black and white cat holding out a paw on a cat tree"&gt;
-    &lt;/span&gt;
-  &lt;/p&gt;
+  &lt;div class="gr-carousel three"&gt;
+    &lt;p class="photo"&gt;&lt;span class="img-desc"&gt;[Luca in a Montreal cap, grinning, a coffee in his hand]&lt;/span&gt;&lt;/p&gt;
+    &lt;details class="gr-next"&gt;
+      &lt;summary&gt;&lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Luca's second photo: a blurry shot of a hockey game from the stands"&gt;&lt;/span&gt;&lt;/summary&gt;
+      &lt;details class="gr-next"&gt;
+        &lt;summary&gt;&lt;span class="photo"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Luca's third photo: a black and white cat holding out a paw on a cat tree"&gt;&lt;/span&gt;&lt;/summary&gt;
+      &lt;/details&gt;
+    &lt;/details&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Each photo is cropped to the tall box, so add <code>class="landscape"</code> to a picture that's wider than it is tall, like Luca's cat, and it's cropped at the sides instead. A described photo (<code>img-desc</code>) works in any of them. With the workskin off, the photos read in order, through their alt text or descriptions. The <code>gr-pills</code> line still goes after the photos, inside the <code>gr-photo</code>.</p>
+</details>
+
+<p>The down arrow slides the next photo up over the one before, and the up arrow goes back. Each photo is cropped to the tall box, so add <code>class="landscape"</code> to a picture that's wider than it is tall, like Luca's cat, and it's cropped at the sides instead. A described photo (<code>img-desc</code>) works in any of them. The <code>gr-pills</code> line still goes after the <code>gr-carousel</code>, inside the <code>gr-photo</code>.</p>
+
+<p>With the workskin off, readers see the first photo and a small arrow for each closed box. Opening one shows the next photo, the same as a carousel on Instagram.</p>
 
 <h4 id="s8-3-3">8.3.3 The Details</h4>
 
