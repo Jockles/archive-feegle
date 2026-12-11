@@ -2723,9 +2723,12 @@
     </div>
     <div class="msg out gallery">
       <p class="hide"><em>Ilya:</em></p>
-      <p class="photos one">
+      <p class="photos two">
         <span class="photo">
           <span class="img-desc">[A photo of Ilya pulling a face at the camera]</span>
+        </span>
+        <span class="photo">
+          <span class="img-desc">[Another photo of Ilya pulling an even worse face]</span>
         </span>
       </p>
     </div>
@@ -2808,9 +2811,12 @@
     &lt;/div&gt;
     &lt;div class="msg out gallery"&gt;
       &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
-      &lt;p class="photos one"&gt;
+      &lt;p class="photos two"&gt;
         &lt;span class="photo"&gt;
           &lt;span class="img-desc"&gt;[A photo of Ilya pulling a face at the camera]&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span class="photo"&gt;
+          &lt;span class="img-desc"&gt;[Another photo of Ilya pulling an even worse face]&lt;/span&gt;
         &lt;/span&gt;
       &lt;/p&gt;
     &lt;/div&gt;
@@ -3317,25 +3323,33 @@
 
 <h4 id="s10-7-12">10.7.12 More Than One Photo</h4>
 
-<p>To send a few photos at once, swap <code>one</code> for how many there are, and put a <code>photo</code> span in for each one. Here are two of Shane's:</p>
+<p>To send a few photos at once, swap <code>one</code> for how many there are, and put a <code>photo</code> span in for each one, like Ilya's two faces in the DM at the top:</p>
 
 <div class="mob twdm">
   <div class="mob-body">
-    <div class="msg in gallery">
-      <p class="hide"><em>Shane:</em></p>
+    <div class="msg out gallery">
+      <p class="hide"><em>Ilya:</em></p>
       <p class="photos two">
-        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/captainmack.jpg" alt="Macklin Celebrini at the IHF Worlds, dressed in his red jersey and black helmet. He's surrounded by sparkles, a red vignette, and hearts containing the Canadian flag"></span>
-        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of a hockey game"></span>
+        <span class="photo">
+          <span class="img-desc">[A photo of Ilya pulling a face at the camera]</span>
+        </span>
+        <span class="photo">
+          <span class="img-desc">[Another photo of Ilya pulling an even worse face]</span>
+        </span>
       </p>
     </div>
   </div>
 </div>
 
-<pre><code>&lt;div class="msg in gallery"&gt;
-  &lt;p class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt;&lt;/p&gt;
+<pre><code>&lt;div class="msg out gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
   &lt;p class="photos two"&gt;
-    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/captainmack.jpg" alt="Macklin Celebrini at the IHF Worlds, dressed in his red jersey and black helmet. He's surrounded by sparkles, a red vignette, and hearts containing the Canadian flag"&gt;&lt;/span&gt;
-    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of a hockey game"&gt;&lt;/span&gt;
+    &lt;span class="photo"&gt;
+      &lt;span class="img-desc"&gt;[A photo of Ilya pulling a face at the camera]&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="photo"&gt;
+      &lt;span class="img-desc"&gt;[Another photo of Ilya pulling an even worse face]&lt;/span&gt;
+    &lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
