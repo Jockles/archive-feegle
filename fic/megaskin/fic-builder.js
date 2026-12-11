@@ -2822,11 +2822,16 @@
     if (yr === "16" && t(m.replying)) L.push('<p class="reply">Replying to ' + t(m.replying).split(/\s+/).map(function (h) { return '<span class="fake-link">@' + esc(noAt(h)) + "</span>"; }).join(" ") + "</p>");
     var lk = yr === "16" && has(m, "hasLink") && twHasLink(m), tx = twWords(m, lk);
     if (tx) L.push('<p class="text">' + twText(tx) + "</p>");
-    // pictures from 2016 only (before then they were twitpic links), and no videos in either
+    // pictures from 2016 only (before then they were twitpic links)
     if (yr === "16" && has(m, "hasPics")) {
       // a picture, or a [description] of one
       var ph = (m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); })[0];
       if (ph) L.push('<p class="photos">' + (picUrl(ph.url) ? "<img " + (ph.land ? 'class="landscape" ' : "") + 'src="' + esc(picUrl(ph.url)) + '" alt="' + esc(t(ph.alt)) + '">' : '<span class="img-desc">[' + esc(t(ph.desc)) + "]</span>") + "</p>");
+    }
+    // a video from 2016 too: a still with a play button, or a real one, straight in the photos
+    if (yr === "16" && has(m, "hasVideo")) {
+      if (m.vidMode === "still") L = L.concat(twStill(m));
+      else if (t(m.vUrl)) L.push('<p class="photos video">' + waVideoTag(t(m.vUrl), m.vTitle) + "</p>"), t(m.vDesc) && L.push('<p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>");
     }
     if (lk) L = L.concat(twLinkCard(m));
     if (yr === "12" && t(m.label)) L.push(twcLabel(m));
@@ -4318,8 +4323,8 @@
     if (b.msgs.some(function (m) { return m.big; })) h.push('<div class="fb-grid"><div>' + field(P + ".bar", "Reply box under the opened tweet", { type: "select", re: true, options: [["empty", "Shown"], ["none", "None"]] }) + "</div>" +
       (b.bar !== "none" ? "<div>" + field(P + ".barText", "", { ph: yr === "12" ? "Reply to (their name)" : "Tweet your reply" }) + "</div>" : "") + "</div>");
     // what X tweets had that this era can't show: kept, and back when the look goes back
-    var lost = b.msgs.filter(function (m) { return has(m, "hasPoll") || has(m, "hasVideo") || has(m, "hasNote") || (yr === "12" ? has(m, "hasPics") || has(m, "hasQuote") || has(m, "hasLink") : (m.photos || []).length > 1); }).length;
-    if (lost) h.push('<p class="hint fb-warn">' + lost + (lost === 1 ? " tweet has" : " tweets have") + " things this look can't show (" + (yr === "12" ? "pictures, videos, link cards, polls, quote tweets or notes" : "videos, polls, notes or more than one picture") +
+    var lost = b.msgs.filter(function (m) { return has(m, "hasPoll") || yr === "12" && has(m, "hasVideo") || has(m, "hasNote") || (yr === "12" ? has(m, "hasPics") || has(m, "hasQuote") || has(m, "hasLink") : (m.photos || []).length > 1); }).length;
+    if (lost) h.push('<p class="hint fb-warn">' + lost + (lost === 1 ? " tweet has" : " tweets have") + " things this look can't show (" + (yr === "12" ? "pictures, videos, link cards, polls, quote tweets or notes" : "polls, notes or more than one picture") +
       "). They're kept, and come back if you switch the look back.</p>");
     return h.join("");
   }
@@ -4342,8 +4347,10 @@
         if (m.hasPics === undefined) m.hasPics = has(m, "hasPics");
         if (m.hasQuote === undefined) m.hasQuote = has(m, "hasQuote");
         if (m.hasLink === undefined) m.hasLink = has(m, "hasLink");
-        h.push("<div>" + field(P + ".hasPics", "A picture", { type: "check", re: true }) + " " + field(P + ".hasLink", "Link card", { type: "check", re: true }) + " " + field(P + ".hasQuote", "Quote tweet", { type: "check", re: true }) + "</div>");
+        if (m.hasVideo === undefined) m.hasVideo = has(m, "hasVideo");
+        h.push("<div>" + field(P + ".hasPics", "A picture", { type: "check", re: true }) + " " + field(P + ".hasVideo", "A video", { type: "check", re: true }) + " " + field(P + ".hasLink", "Link card", { type: "check", re: true }) + " " + field(P + ".hasQuote", "Quote tweet", { type: "check", re: true }) + "</div>");
         if (m.hasPics) h.push('<div class="fb-acct">' + pictureRows(P, bi, mi, m, 1, false) + "</div>");
+        if (m.hasVideo) h.push(twVideoFields(P, m));
         if (m.hasLink) h.push(twLinkFields(P, m));
         if (m.hasQuote) h.push('<div class="fb-acct"><div class="fb-grid"><div>' + field(P + ".qName", "", { ph: "Their name" }) + "</div><div>" + field(P + ".qHandle", "", { ph: "Their handle" }) + "</div></div>" +
           field(P + ".qText", "", { ph: "What they said" }) + "</div>");
@@ -6703,6 +6710,12 @@
     if (is(ks[0], "p.photos")) {
       var ph = ks.shift(), im = kids(ph); if (yr !== "16" || ph.className !== "photos" || im.length !== 1 || !is(im[0], "img, span.img-desc")) no();
       m.hasPics = true; m.photos = [is(im[0], "img") ? { url: im[0].getAttribute("src"), alt: im[0].getAttribute("alt") || "", desc: "", land: im[0].classList.contains("landscape") } : { url: "", alt: "", desc: words(im[0]).replace(/^\[|\]$/g, ""), land: false }];
+    }
+    if (yr === "16" && is(ks[0], "p.photos.video")) {
+      var vp = ks.shift(), vk = kids(vp); if (vp.className !== "photos video" || vk.length !== 1) no();
+      m.hasVideo = true;
+      if (is(vk[0], "img")) { m.vidMode = "still"; m.vPic = vk[0].getAttribute("src"); m.vAlt = vk[0].getAttribute("alt") || ""; m.vLand = vk[0].classList.contains("landscape"); }
+      else { m.vidMode = ""; dcVideoBack(vp, m, "vUrl", "vTitle"); if (is(ks[0], "p.video-desc")) m.vDesc = words(ks.shift()).replace(/^\[|\]$/g, ""); }
     }
     if (yr === "16" && is(ks[0], "div.link-card")) twLinkBack(ks.shift(), m);
     if (yr === "12" && is(ks[0], "p.tw-label")) label(ks.shift());
