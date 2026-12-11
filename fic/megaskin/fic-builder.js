@@ -2841,9 +2841,8 @@
     if (tx) L.push('<p class="text">' + twText(tx) + "</p>");
     // pictures from 2016 only (before then they were twitpic links)
     if (yr === "16" && has(m, "hasPics")) {
-      // a picture, or a [description] of one
-      var ph = (m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); })[0];
-      if (ph) L.push('<p class="photos">' + (picUrl(ph.url) ? "<img " + (ph.land ? 'class="landscape" ' : "") + 'src="' + esc(picUrl(ph.url)) + '" alt="' + esc(t(ph.alt)) + '">' : '<span class="img-desc">[' + esc(t(ph.desc)) + "]</span>") + "</p>");
+      // one to four pictures, or [descriptions] of them, the same as Twitter/X
+      L = L.concat(twMedia(m, false, true));
     }
     // a video from 2016 too: a still with a play button, or a real one, straight in the photos
     if (yr === "16" && has(m, "hasVideo")) {
@@ -4368,8 +4367,8 @@
         if (m.hasQuote === undefined) m.hasQuote = has(m, "hasQuote");
         if (m.hasLink === undefined) m.hasLink = has(m, "hasLink");
         if (m.hasVideo === undefined) m.hasVideo = has(m, "hasVideo");
-        h.push("<div>" + field(P + ".hasPics", "A picture", { type: "check", re: true }) + " " + field(P + ".hasVideo", "A video", { type: "check", re: true }) + " " + field(P + ".hasLink", "Link card", { type: "check", re: true }) + " " + field(P + ".hasQuote", "Quote tweet", { type: "check", re: true }) + "</div>");
-        if (m.hasPics) h.push('<div class="fb-acct">' + pictureRows(P, bi, mi, m, 1, false) + "</div>");
+        h.push("<div>" + field(P + ".hasPics", "Pictures", { type: "check", re: true }) + " " + field(P + ".hasVideo", "A video", { type: "check", re: true }) + " " + field(P + ".hasLink", "Link card", { type: "check", re: true }) + " " + field(P + ".hasQuote", "Quote tweet", { type: "check", re: true }) + "</div>");
+        if (m.hasPics) h.push('<div class="fb-acct">' + pictureRows(P, bi, mi, m, 4, true) + "</div>");
         if (m.hasVideo) h.push(twVideoFields(P, m));
         if (m.hasLink) h.push(twLinkFields(P, m));
         if (m.hasQuote) h.push('<div class="fb-acct"><div class="fb-grid"><div>' + field(P + ".qName", "", { ph: "Their name" }) + "</div><div>" + field(P + ".qHandle", "", { ph: "Their handle" }) + "</div></div>" +
@@ -6730,8 +6729,13 @@
     if (is(ks[0], "p.text")) m.text = textBack(inl(ks.shift()));
     // pictures from 2016 only: anything else made with the extra CSS stays as it is
     if (is(ks[0], "p.photos:not(.video)")) {
-      var ph = ks.shift(), im = kids(ph); if (yr !== "16" || ph.className !== "photos" || im.length !== 1 || !is(im[0], "img, span.img-desc")) no();
-      m.hasPics = true; m.photos = [is(im[0], "img") ? { url: im[0].getAttribute("src"), alt: im[0].getAttribute("alt") || "", desc: "", land: im[0].classList.contains("landscape") } : { url: "", alt: "", desc: words(im[0]).replace(/^\[|\]$/g, ""), land: false }];
+      var ph = ks.shift(), im = kids(ph), pn = { "photos": 1, "photos two": 2, "photos three": 3, "photos four": 4 }[ph.className];
+      if (yr !== "16" || !pn || im.length !== pn) no();
+      if (pn > 1) im = im.map(function (sp) { var x = kids(sp); if (!is(sp, "span.photo") || x.length !== 1) no(); return x[0]; });
+      m.hasPics = true; m.photos = im.map(function (x) {
+        if (!is(x, "img, span.img-desc")) no();
+        return is(x, "img") ? { url: x.getAttribute("src"), alt: x.getAttribute("alt") || "", desc: "", land: x.classList.contains("landscape") } : { url: "", alt: "", desc: words(x).replace(/^\[|\]$/g, ""), land: false };
+      });
     }
     if (yr === "16" && is(ks[0], "p.photos.video")) {
       var vp = ks.shift(), vk = kids(vp); if (vp.className !== "photos video" || vk.length !== 1) no();
