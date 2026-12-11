@@ -5,7 +5,7 @@
 //   name, slug, pic, piccol, initials (letters in their circle), namecol, handle, email,
 //   apps: { tw: {pic, col, name, handle}, ig: {...}, tb: {...}, gm: {pic, col, name}, dc: {...} } (col: a different circle colour),
 //   dccol (a colour, or empty for none), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
-//   saved: [{owner, as, pic}] (what they're saved as, and an optional picture, on someone's phone), accounts: [{acc, app, pic, name, handle, sq}],
+//   saved: [{owner, as, pic, ini, col}] (what they're saved as on someone's phone, with an optional picture, or initials and a circle colour), accounts: [{acc, app, pic, name, handle, sq}],
 //   tbchecks ("", "2", "4" or "6" Tumblr checkmarks; an extra Tumblr's checks is "" for the same, "0" for none, or a number),
 //   alts: [{n, pic}] (pictures that change partway: alt-pfp1 and on),
 //   ticks: {tw, twc, ig} (blue ticks on Twitter/X, Classic Twitter and Instagram; an extra account's tick is "yes", "no" or "" for the same as the main one),
@@ -72,6 +72,8 @@
     return (L + 0.05) / 0.05 >= 1.05 / (L + 0.05) ? "#000000" : "#ffffff";
   }
   function h(v) { return t(v).replace(/^@/, ""); }
+  // the first letters of a name's first two words, like HP
+  function initialsOf(v) { return t(v).split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase(); }
 
   function css(d) {
     var name = t(d.name);
@@ -125,10 +127,21 @@
     }
     if (name) L.push("#workskin .name." + p + "::before { content: " + str(name) + "; }");
     same(function (a) { return t((apps[a.key] || {}).name); }, true, ".name." + p + "::before", function (n) { return "content: " + str(n) + ";"; });
+    // on someone's phone: the name they're saved as, and a picture, or a plain circle with its own colour and initials
     (d.saved || []).forEach(function (s) {
-      var o = slugify(s.owner), as = t(s.as), u = picture(s.pic);
-      if (o && as) L.push("#workskin .pov-" + o + " .name." + p + "::before { content: " + str(as) + "; }");
-      if (o && u) L.push("#workskin .pov-" + o + " .pfp." + p + " { background-image: " + u + "; }");
+      var o = slugify(s.owner), as = t(s.as), u = picture(s.pic), col = t(s.col), si = t(s.ini);
+      if (!o) return;
+      var on = "#workskin .pov-" + o + " .pfp." + p;
+      if (as) L.push("#workskin .pov-" + o + " .name." + p + "::before { content: " + str(as) + "; }");
+      if (u) {
+        L.push(on + " { background-image: " + u + "; }");
+        if (ini) L.push(on + "::before { display: none; }");
+        return;
+      }
+      if (/^#[0-9a-f]{6}$/i.test(col)) L.push(on + " { background-image: none; background-color: " + col + "; color: " + ink(col) + "; }");
+      // the initials: typed ones, or the saved name's first letters when the circle shows letters there
+      if (!si && as && (ini || col)) si = initialsOf(as);
+      if (si) L.push(on + "::before { content: " + str(si) + "; }");
     });
     var hd = h(d.handle);
     if (hd) L.push("#workskin .handle." + p + "::after { content: " + str(hd) + "; }");
@@ -253,8 +266,11 @@
       var pov = (first.match(/\.pov-([a-z0-9-]+) \.(name|pfp)\./) || []);
       if (pov[1]) {
         var sv = d.saved.filter(function (x) { return x.owner === pov[1]; })[0];
-        if (!sv) { sv = { owner: pov[1], as: "", pic: "" }; d.saved.push(sv); }
-        if (pov[2] === "name") sv.as = content(body); else sv.pic = link(body);
+        if (!sv) { sv = { owner: pov[1], as: "", pic: "", ini: "", col: "" }; d.saved.push(sv); }
+        if (pov[2] === "name") sv.as = content(body);
+        else if (/::before/.test(first)) sv.ini = content(body);
+        else if (/background-image:\s*none/.test(body)) sv.col = prop(body, "background-color");
+        else sv.pic = link(body);
         return;
       }
       // the initials, or a line that hides them on an app with a picture (that's written again for you)
@@ -353,5 +369,5 @@
     });
   }
 
-  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, url: url, pic: picture, dropProfiles: dropProfiles };
+  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, initials: initialsOf, url: url, pic: picture, dropProfiles: dropProfiles };
 })();
