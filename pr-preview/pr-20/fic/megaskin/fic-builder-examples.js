@@ -343,7 +343,7 @@ window.FB_EXAMPLES = [
         hasQuote: true, qName: "Zim", qHandle: "ZimBits", qText: "Biggest robbery of the season. That was offside and everyone in the building knew it", replies: "21", reposts: "160", likes: "593" }],
       ["Zim", "love you too, Stan", { verified: true, big: true, replying: "@PuckStan", date: "10:09 PM · 4/3/18 · Twitter for iPhone", reposts: "88", likes: "1,204" }],
       ["Holster", "this is the most romantic thing that has ever happened on this website", { time: "2m", replying: "@ZimBits @PuckStan", replies: "1", likes: "42" }],
-      ["Ilya", "it was not offside", { time: "1m", replying: "@ZimBits @PuckStan", replies: "4", reposts: "2", likes: "9" }]
+      ["Ilya", "it was not offside", { time: "1m", replying: "@ZimBits @PuckStan", replies: "4", reposts: "2", likes: "9", hasVideo: true, vidMode: "still", vPic: "https://images.squidge.org/images/2026/12/05/Goal.png", vAlt: "Video: the goal again, slowed right down, with the blue line circled" }]
     ]
   },
   {
