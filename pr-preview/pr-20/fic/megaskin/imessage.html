@@ -94,7 +94,9 @@
   </li>
   <li><a href="#s4-4">4.4 Images, Videos and Links</a>
     <ul>
-      <li><a href="#s4-4-1">4.4.1 Link Cards</a></li>
+      <li><a href="#s4-4-1">4.4.1 More Than One Picture</a></li>
+      <li><a href="#s4-4-2">4.4.2 Videos</a></li>
+      <li><a href="#s4-4-3">4.4.3 Link Cards</a></li>
     </ul>
   </li>
   <li><a href="#s4-5">4.5 Characters</a>
@@ -142,8 +144,9 @@
     <p class="msg in"><span class="hide"><em>Ilya:</em> </span>cannot sleep. hotel is too quiet. but there is a cat</p>
     <div class="msg in gallery">
       <p class="hide"><em>Ilya:</em></p>
-      <p class="photos one">
+      <p class="photos two">
         <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="A cat curled up inside an open suitcase"></span>
+        <span class="photo"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="The same cat on a cat tree, holding out a paw"></span>
       </p>
     </div>
     <div class="msg in gallery">
@@ -151,6 +154,14 @@
       <p class="photos one">
         <span class="photo">
           <span class="img-desc">[A blurry photo of the same cat, now asleep on Ilya's hotel bed]</span>
+        </span>
+      </p>
+    </div>
+    <div class="msg in gallery">
+      <p class="hide"><em>Ilya:</em></p>
+      <p class="photos one video">
+        <span class="photo">
+          <span class="img-desc">[Video: the cat wakes up and chases Ilya's phone charger across the hotel carpet]</span>
         </span>
       </p>
     </div>
@@ -215,8 +226,9 @@
     &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;cannot sleep. hotel is too quiet. but there is a cat&lt;/p&gt;
     &lt;div class="msg in gallery"&gt;
       &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
-      &lt;p class="photos one"&gt;
+      &lt;p class="photos two"&gt;
         &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="A cat curled up inside an open suitcase"&gt;&lt;/span&gt;
+        &lt;span class="photo"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="The same cat on a cat tree, holding out a paw"&gt;&lt;/span&gt;
       &lt;/p&gt;
     &lt;/div&gt;
     &lt;div class="msg in gallery"&gt;
@@ -224,6 +236,14 @@
       &lt;p class="photos one"&gt;
         &lt;span class="photo"&gt;
           &lt;span class="img-desc"&gt;[A blurry photo of the same cat, now asleep on Ilya's hotel bed]&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg in gallery"&gt;
+      &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
+      &lt;p class="photos one video"&gt;
+        &lt;span class="photo"&gt;
+          &lt;span class="img-desc"&gt;[Video: the cat wakes up and chases Ilya's phone charger across the hotel carpet]&lt;/span&gt;
         &lt;/span&gt;
       &lt;/p&gt;
     &lt;/div&gt;
@@ -1055,9 +1075,93 @@
 
 </details>
 
-<p>A video goes in the same way, with <code>video</code> added to the <code>photos one</code> line. It can be a still with a play button, or the real video (see <a href="core.html#videos">Videos</a>).</p>
+<h4 id="s4-4-1">4.4.1 More Than One Picture</h4>
 
-<h4 id="s4-4-1">4.4.1 Link Cards</h4>
+<p>To send a few pictures at once, swap <code>one</code> for how many there are, and put a <code>photo</code> span in for each one. Here are two of Ilya's from the chat at the top of the chapter:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <div class="msg in gallery">
+      <p class="hide"><em>Ilya:</em></p>
+      <p class="photos two">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="A cat curled up inside an open suitcase"></span>
+        <span class="photo"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="The same cat on a cat tree, holding out a paw"></span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg in gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos two"&gt;
+    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="A cat curled up inside an open suitcase"&gt;&lt;/span&gt;
+    &lt;span class="photo"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="The same cat on a cat tree, holding out a paw"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p><code>photos two</code> puts them side by side, <code>photos three</code> puts one tall picture on the left and two stacked on the right, and <code>photos</code> with no number word makes a grid of four. The pictures are cropped to fit their tiles, so add <code>class="landscape"</code> to a picture that's wider than it is tall, like the cat tree one, and it's cropped at the sides instead of the top and bottom.</p>
+
+<h4 id="s4-4-2">4.4.2 Videos</h4>
+
+<p>A video goes in the same way as a picture, with <code>video</code> added to the <code>photos one</code> line. The quick way is a still: a picture from the video, with a play button over it. Start its alt text with "Video:" so screen readers say what it is:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <div class="msg out gallery">
+      <p class="hide"><em>Shane:</em></p>
+      <p class="photos one video">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: Shane's goal from tonight, filmed off the TV"></span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: Shane's goal from tonight, filmed off the TV"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>If you'd rather describe the video than show a still, put an <code>img-desc</code> in the <code>photo</code> instead, starting with "Video:", like Ilya's cat video at the top of the chapter. The play button sits above the words:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <div class="msg in gallery">
+      <p class="hide"><em>Ilya:</em></p>
+      <p class="photos one video">
+        <span class="photo">
+          <span class="img-desc">[Video: the cat wakes up and chases Ilya's phone charger across the hotel carpet]</span>
+        </span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg in gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;span class="photo"&gt;
+      &lt;span class="img-desc"&gt;[Video: the cat wakes up and chases Ilya's phone charger across the hotel carpet]&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: a real video readers can play</summary>
+
+<p>For a video that plays in the bubble, put the video's own embed code (its <code>iframe</code>) or a <code>video</code> tag straight inside the <code>photos one video</code> line, in place of the <code>photo</code> span. It plays in a wide 16:9 box, with no play button over it, because the video has its own. Add a <code>video-desc</code> line after it saying what's in it, for readers who can't play it (see <a href="core.html#s2-2-6">Video Descriptions</a>):</p>
+
+<pre><code>&lt;div class="msg out gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;&lt;iframe src="https://player.vimeo.com/video/..." frameborder="0" title="..."&gt;&lt;/iframe&gt;&lt;/p&gt;
+  &lt;p class="video-desc"&gt;[Video: ...]&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+
+<h4 id="s4-4-3">4.4.3 Link Cards</h4>
 
 <p>When someone sends a link, iMessage turns it into a card with the page's picture, then its title and website on a grey strip. It's grey whoever sent it. Add a <code>link-card</code> in place of a message, with <code>in</code> or <code>out</code> for the side it sits on. Inside go a hidden name line for readers with the workskin off, the picture in a <code>link-img</code> line, the title in <code>link-title</code>, and the website in <code>link-url</code>:</p>
 
