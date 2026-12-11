@@ -272,13 +272,30 @@
 
 </details>
 
-<h5 id="s23-3-2-3">23.3.2.3 The Message</h5>
+<h5 id="s23-3-2-3">23.3.2.3 Pictures in the Email</h5>
+
+<pre><code>#workskin .mail .mail-img { line-height: 0; }
+#workskin .mail .mail-img img { display: block; max-width: 100%; height: auto; }
+#workskin .mail .mail-img .img-desc { display: block; padding: 2.5em 1em; background: #f1f3f4; color: #5f6368; line-height: 1.3; text-align: center; }
+
+#workskin .mail.theme-dark .mail-img .img-desc { background: #303134; color: #9aa0a6; }</code></pre>
+
+<p>A picture in the email sits on its own line, at its own size but never wider than the email. A description in its place is a grey box, darker grey in the dark theme.</p>
+
+<details>
+<summary>How it works: no gap under the picture</summary>
+
+<p>A picture sits on the text line like a letter, so it leaves a small gap underneath for the tails of letters like g and y. <code>line-height: 0</code> on the paragraph and <code>display: block</code> on the picture take that gap away. <code>max-width: 100%</code> shrinks a big picture to fit, and <code>height: auto</code> keeps its shape.</p>
+
+</details>
+
+<h5 id="s23-3-2-4">23.3.2.4 The Message</h5>
 
 <pre><code>#workskin .mail .mail-body p { margin: 0.6em 0; }</code></pre>
 
 <p>Paragraphs get their gaps back. The message's padding, colours and scrolling are all in one rule further down (see <a href="email-css.html#s23-10">Scrolling</a>).</p>
 
-<h5 id="s23-3-2-4">23.3.2.4 Signature</h5>
+<h5 id="s23-3-2-5">23.3.2.5 Signature</h5>
 
 <pre><code>#workskin .mail .mail-signature {
   margin-top: 1.2em;
@@ -290,7 +307,7 @@
 
 <p>The signature gets a line above it and goes smaller and grey.</p>
 
-<h5 id="s23-3-2-5">23.3.2.5 Replying to an Email</h5>
+<h5 id="s23-3-2-6">23.3.2.6 Replying to an Email</h5>
 
 <pre><code>#workskin .mail .quote { margin: 1em 0 0 0; padding: 0 0 0 0.8em; border-left: 2px solid #cfcfcf; color: #555555; }
 #workskin .mail .quote p { margin: 0.4em 0; }
@@ -298,7 +315,7 @@
 
 <p>The email being replied to sits a little below the message, with a grey bar down its left and greyer text. Its first paragraph, the "wrote:" line, is smaller.</p>
 
-<h5 id="s23-3-2-6">23.3.2.6 Replies</h5>
+<h5 id="s23-3-2-7">23.3.2.7 Replies</h5>
 
 <pre><code>#workskin .mail .quote + p { margin-top: 1.2em; }
 /* an earlier email's own attachments: its Attached line goes last inside its quote, plain, with no box of its own */
@@ -579,7 +596,17 @@
 
 <p>Gmail's attachments are rounded cards in a row, with a thin line above them to keep them apart from the message.</p>
 
-<h5 id="s23-4-2-4">23.4.2.4 Gmail Icons</h5>
+<h5 id="s23-4-2-4">23.4.2.4 Pictures in Gmail</h5>
+
+<pre><code>#workskin .gm .mail-img { line-height: 0; }
+#workskin .gm .mail-img img { display: block; max-width: 100%; height: auto; }
+#workskin .gm .mail-img .img-desc { display: block; padding: 2.5em 1em; background: #f1f3f4; color: #5f6368; line-height: 1.3; text-align: center; }
+
+#workskin .gm.theme-dark .mail-img .img-desc { background: #2d2e30; color: #9aa0a6; }</code></pre>
+
+<p>The same rules as a plain email, with Gmail's own dark grey.</p>
+
+<h5 id="s23-4-2-5">23.4.2.5 Gmail Icons</h5>
 
 <pre><code>/* the phone app's "more" is three dots going down */
 #workskin .gm .ic.ic-more,
