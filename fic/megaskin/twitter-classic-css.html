@@ -65,8 +65,9 @@
       <li><a href="#s13-2-3">13.2.3 The 2016-19 Bars</a></li>
       <li><a href="#s13-2-4">13.2.4 2016-19 Dark Theme</a></li>
       <li><a href="#s13-2-5">13.2.5 The 2016-19 Picture Column</a></li>
-      <li><a href="#s13-2-6">13.2.6 The Conversation Line</a></li>
-      <li><a href="#s13-2-7">13.2.7 Taking Parts Out of 2016-19</a></li>
+      <li><a href="#s13-2-6">13.2.6 2016-19 Videos</a></li>
+      <li><a href="#s13-2-7">13.2.7 The Conversation Line</a></li>
+      <li><a href="#s13-2-8">13.2.8 Taking Parts Out of 2016-19</a></li>
     </ul>
   </li>
 </ul>
@@ -229,7 +230,24 @@
 
 </details>
 
-<h4 id="s13-2-6">13.2.6 The Conversation Line</h4>
+<h4 id="s13-2-6">13.2.6 2016-19 Videos</h4>
+
+<pre><code>#workskin .twc16 .photos.video:has(&gt; img) { display: table; position: relative; }
+
+#workskin .twc16 .photos.video iframe,
+#workskin .twc16 .photos.video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  border: 1px solid #e6ecf0;
+  border-radius: 14px;
+}</code></pre>
+
+<p>A video still is a picture with a play button over it. <code>display: table</code> shrinks the <code>photos</code> box to the picture's own size, and <code>position: relative</code> lets the play button be centred on it. The play button itself is in the core CSS, under Videos, the same for every app. A real video (<code>iframe</code> or <code>video</code>) gets the picture's rounded <code>14px</code> corners and thin border, in a <code>16 / 9</code> box that stretches to the tweet's width. In the dark theme its border turns dark, along with the pictures'.</p>
+
+<h4 id="s13-2-7">13.2.7 The Conversation Line</h4>
 
 <pre><code>#workskin .twc16-feed .twc16.link::before,
 #workskin .twc16-feed .twc16.link + .twc16::before {
@@ -254,7 +272,7 @@
 
 </details>
 
-<h4 id="s13-2-7">13.2.7 Taking Parts Out of 2016-19</h4>
+<h4 id="s13-2-8">13.2.8 Taking Parts Out of 2016-19</h4>
 
 <ul>
   <li><strong>The app screen:</strong> everything starting <code>.twc16-feed</code>.</li>
