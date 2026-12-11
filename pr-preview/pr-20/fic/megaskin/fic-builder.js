@@ -1442,17 +1442,30 @@
     L.push("</span>");
     return ['<p class="' + cls + '">'].concat(L, ["</p>"]);
   }
-  // pictures in rows: "1 2" is one on its own, then two side by side
+  // pictures in rows: "1 2" is one on its own, then two side by side; w after a number makes that row wide (16:9), t tall (4:5)
+  function tbRowsOf(rows) {
+    return t(rows).split(/\s+/).map(function (r) { var k = r.match(/^([123])([wt]?)$/i); return k ? { n: +k[1], shape: { w: "wide", t: "tall" }[k[2].toLowerCase()] || "" } : null; }).filter(Boolean);
+  }
+  // a Tumblr link post's card: the page's picture, its title (a real link if it has an address), a line about it and the site
+  function tbLinkCard(x) {
+    var u = picUrl(x.tbLImg), href = picUrl(x.tbLHref), L = [];
+    if (u || t(x.tbLImgDesc)) L.push('<p class="link-img">' + (u ? '<img src="' + esc(u) + '" alt="' + esc(t(x.tbLAlt)) + '">' : '<span class="img-desc">[' + esc(t(x.tbLImgDesc)) + "]</span>") + "</p>");
+    if (t(x.tbLTitle)) L.push('<p class="link-title">' + (href ? '<a href="' + esc(href) + '">' + esc(t(x.tbLTitle)) + "</a>" : esc(t(x.tbLTitle))) + "</p>");
+    if (t(x.tbLDesc)) L.push('<p class="link-desc">' + esc(t(x.tbLDesc)) + "</p>");
+    if (t(x.tbLUrl)) L.push('<p class="link-url">' + esc(t(x.tbLUrl)) + "</p>");
+    return L.length ? ['<div class="link-card">'].concat(ind(L, 1), ["</div>"]) : [];
+  }
+  function tbHasLink(x) { return !!(x && x.tbLink && (picUrl(x.tbLImg) || t(x.tbLImgDesc) || t(x.tbLTitle) || t(x.tbLDesc) || t(x.tbLUrl))); }
   // a video: the still (the first picture) with a play button, or the real video, in a photos box marked video
   function tbPhotos(m, only) {
     if (m.vidMode === "real" && t(m.dcVideoSrc)) return ['<div class="photos video">', '<p class="tb-row">', '<span class="photo">' + waVideoTag(m.dcVideoSrc, m.dcVideoTitle) + "</span>", "</p>", "</div>"].concat(t(m.vDesc) ? ['<p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>"] : []);
     var ps = (only || m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); });
     if (!ps.length) return [];
     if (m.vidMode === "still") ps = ps.slice(0, 1);
-    var sizes = t(m.rows).split(/\s+/).map(Number).filter(function (n) { return n > 0 && n < 4; }), L = ['<div class="photos' + (m.vidMode === "still" ? " video" : "") + '">'], k = 0;
+    var sizes = tbRowsOf(m.rows), L = ['<div class="photos' + (m.vidMode === "still" ? " video" : "") + '">'], k = 0;
     while (k < ps.length) {
-      var n = Math.min(sizes.length ? sizes.shift() : 1, ps.length - k);
-      L.push('<p class="tb-row' + (n === 2 ? " two" : n === 3 ? " three" : "") + '">');
+      var sz = sizes.length ? sizes.shift() : { n: 1, shape: "" }, n = Math.min(sz.n, ps.length - k), shape = n === 1 && sz.shape === "tall" ? "" : sz.shape;
+      L.push('<p class="tb-row' + (n === 2 ? " two" : n === 3 ? " three" : "") + (shape ? " " + shape : "") + '">');
       ps.slice(k, k + n).forEach(function (p) {
         L.push('<span class="photo">' + (picUrl(p.url) ? "<img " + (p.land ? 'class="landscape" ' : "") + 'src="' + esc(picUrl(p.url)) + '" alt="' + esc(t(p.alt)) + '">' : '<span class="img-desc">[' + esc(t(p.desc)) + "]</span>") + "</span>");
       });
@@ -1477,6 +1490,9 @@
     var L = [], put = false, lines = t(text).split(/\n/).map(t).filter(Boolean), all = x && !(x.vidMode === "real" && t(x.dcVideoSrc)) && x.vidMode !== "still" ? x.photos || [] : [], used = [];
     lines.forEach(function (line) { var k = line.match(/^\[picture (\d+)\]$/); if (k && all[k[1] - 1]) used.push(all[k[1] - 1]); });
     var rest = x ? tbPhotos(x, used.length ? all.filter(function (p) { return used.indexOf(p) < 0; }) : null) : [];
+    // a hidden line before the pictures, like [Gifset: 6 gifs], for readers with the style off
+    if (rest.length && t(x.tbLead)) rest = ['<p class="hide">[' + esc(t(x.tbLead).replace(/^\[|\]$/g, "")) + "]</p>"].concat(rest);
+    var card = tbHasLink(x) ? tbLinkCard(x) : [];
     lines.forEach(function (line) {
       var k = line.match(/^\[picture (\d+)\]$/);
       if (line === "[photos]") { L = L.concat(rest); put = true; }
@@ -1484,7 +1500,7 @@
       else if (/^# /.test(line)) L.push("<h2>" + tbFmt(line.slice(2)) + "</h2>"); // a heading
       else L.push("<p>" + tbFmt(line) + "</p>");
     });
-    return put ? L : L.concat(rest);
+    return (put ? L : L.concat(rest)).concat(card);
   }
   // an old-style chain: each reblog's name line, then the post they reblogged in a quoted box, then what they added
   function tbSaid(c, a) { return ['<p class="who">', isProfile(c) ? pSpan("handle", c, a, tbName(c, a)) : '<span class="fake-link">' + esc(tbName(c)) + "</span>", "</p>"]; }
@@ -1521,7 +1537,7 @@
     // (old style always shows a reblog's top line that way, comment or not)
     // (ticked "without commentary" with reblogs above, any words of their own are left out)
     var dropOwn = !m.noTop && m.rbQuiet && t(m.rbFrom) && (m.tbChain || []).some(function (e) { return char(e.who); });
-    var nothing = dropOwn || !t(m.text) && !(m.photos || []).some(function (p) { return picUrl(p.url) || t(p.desc); }) && !(m.vidMode === "real" && t(m.dcVideoSrc));
+    var nothing = dropOwn || !t(m.text) && !(m.photos || []).some(function (p) { return picUrl(p.url) || t(p.desc); }) && !(m.vidMode === "real" && t(m.dcVideoSrc)) && !tbHasLink(m);
     // old style: every reblog's top line says who reblogged whom; unless it's typed in, it's the blog of the reblog before
     var lastE = (m.tbChain || []).filter(function (e) { return char(e.who); }).pop(), rbFrom = t(m.rbFrom) || (tbIsOld(b, m) && lastE ? tbName(char(lastE.who), accOf(char(lastE.who), lastE.acc, "tb")) : "");
     var quiet = !m.noTop && rbFrom && (tbIsOld(b, m) || m.rbQuiet && nothing);
@@ -3147,9 +3163,11 @@
     "blocks.N.msgs.N.tbChain.N.photos.N.url:tb": "A picture in this part of the post. " + PIC,
     "blocks.N.msgs.N.tbChain.N.photos.N.alt:tb": ALT,
     "blocks.N.msgs.N.tbChain.N.photos.N.land:tb": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
-    "blocks.N.msgs.N.rows:tb": "How many pictures go in each row, top to bottom. '1 2' is one big picture, then two side by side.",
     "blocks.N.msgs.N.tbChain.N.rows:tb": "How many pictures go in each row, top to bottom. '1 2' is one big picture, then two side by side.",
     "blocks.N.msgs.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below. On Tumblr only the original post can have a video, not a reblog.",
+    "blocks.N.msgs.N.rows:tb": "How many pictures go in each row, top to bottom: 1, 2 or 3. Add w for a wide row (16:9, like screencap gifsets) or t for a tall one (4:5, like portrait art); a row of one can only be wide. '1 3w 2w' is one wide, then three wide, then two wide.",
+    "blocks.N.msgs.N.tbLead:tb": "A line only readers with the style off see, just before the pictures, like 'Gifset: 6 gifs' or 'Photoset: 4 pictures'. It gets square brackets round it.",
+    "blocks.N.msgs.N.tbLink:tb": "A link post: a box under the words with the page's picture, its title, a line about it and the site's name. It goes nowhere unless you add its address, which makes the title a real link.",
     "blocks.N.msgs.N.vDesc:tb": "What happens in the video, in words under it, for readers who can't play it. Leave it empty for none.",
     "blocks.N.msgs.N.tbChain.N.vDesc:tb": "What happens in the video, in words under it, for readers who can't play it. Leave it empty for none.",
     "blocks.N.msgs.N.tbChain.N.vidMode:tb": "'A still with a play button' uses the first picture as the video. 'A video that really plays' puts a real video in: paste its embed code or link below. On Tumblr only the original post can have a video, not a reblog.",
@@ -4050,6 +4068,14 @@
       field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video (optional)" });
     return h;
   }
+  // a link post's card, under the words
+  function tbLinkFields(P, m) {
+    var h = "<div>" + field(P + ".tbLink", "Link card", { type: "check", re: true }) + "</div>";
+    if (m.tbLink) h += '<div class="fb-acct">' + field(P + ".tbLImg", "", { type: "url", ph: "The page's picture link" }) + field(P + ".tbLAlt", "", { ph: "Describe the picture (alt text)" }) +
+      field(P + ".tbLImgDesc", "", { ph: "Or, with no picture, describe it in words" }) + field(P + ".tbLTitle", "", { ph: "The page's title" }) +
+      field(P + ".tbLHref", "", { type: "url", ph: "Its address, to make the title a real link (optional)" }) + field(P + ".tbLDesc", "", { ph: "A line about the page (optional)" }) + field(P + ".tbLUrl", "", { ph: "archiveofourown.org" }) + "</div>";
+    return h;
+  }
   // pictures in one blog's part of a reblog chain
   function tbEntryPics(X, bi, mi, k, e) {
     if (!e.photos) e.photos = [];
@@ -4059,7 +4085,8 @@
         field(K + ".land", "Landscape", { type: "check" }) + btn("tbrp-del:" + bi + ":" + mi + ":" + k + ":" + j, "&times;", "Remove") + "</div>";
     }).join("");
     h += btn("tbrp-add:" + bi + ":" + mi + ":" + k, "+ Picture") + tbVidBtn(e, bi + ":" + mi + ":" + k, k === 0);
-    if (e.photos.length > 1 && e.vidMode !== "still") h += field(X + ".rows", "", { ph: "Pictures per row: 1 2" });
+    if (e.photos.length > 1 && e.vidMode !== "still") h += field(X + ".rows", "", { ph: "Pictures per row: 1 3w 2w (w wide, t tall)" });
+    if (e.photos.length) h += field(X + ".tbLead", "", { ph: "Hidden line before the pictures: Gifset: 6 gifs" });
     return h + tbVidFields(X, e, bi + ":" + mi + ":" + k);
   }
   // in the order things were added to it: the original post first, then each reblog (the last one is the blog at the top)
@@ -4127,7 +4154,8 @@
       (quietBox ? "" : '<div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, options: castOptions() }) + "</div>" + (isProfile(c) ? accField(P + ".acc", c, "tb") : "")) +
       field(P + ".text", "", { type: "area", rows: 2, ph: chain ? "What they added (leave it empty for a reblog with no comment)" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }) +
       pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi, !chain) + tbVidFields(P, m, bi + ":" + mi) +
-      (m.photos.length > 1 && m.vidMode !== "still" ? field(P + ".rows", "Pictures per row", { ph: "1 2 (one, then two side by side)" }) : "") + "</div>");
+      (m.photos.length > 1 && m.vidMode !== "still" ? field(P + ".rows", "Pictures per row", { ph: "1 3w 2w (one, then three, then two: w wide, t tall)" }) : "") +
+      (m.photos.length ? field(P + ".tbLead", "Hidden line before the pictures", { ph: "Gifset: 6 gifs" }) : "") + tbLinkFields(P, m) + "</div>");
     h.push(btn("tbr-add:" + bi + ":" + mi, "+ Reblog") + (chain ? "</div>" : "") + rbFields);
     if (m.open) {
       h.push('<div class="fb-extras">');
@@ -7068,6 +7096,11 @@
   // plain paragraphs (and one photos box, marked [photos] in the words)
   function tbParasBack(ns, m) {
     var lines = [], seen = false, boxes = ns.filter(function (n) { return is(n, "div.photos"); });
+    // a link card goes last, after everything else
+    if (m && is(ns[ns.length - 1], "div.link-card")) { ns = ns.slice(); tbLinkBack(ns.pop(), m); }
+    // a hidden line just before the pictures
+    var li = ns.findIndex(function (n, i) { return m && is(n, "p.hide") && is(ns[i + 1], "div.photos") && ns[i + 1] === boxes[boxes.length - 1]; });
+    if (li >= 0) { m.tbLead = words(ns[li]).replace(/^\[|\]$/g, ""); ns = ns.slice(0, li).concat(ns.slice(li + 1)); }
     ns.forEach(function (n, i) {
       if (is(n, "p") && !n.className) lines.push(tbTextBack(inl(n)));
       else if (is(n, "h2") && !n.attributes.length) lines.push("# " + tbTextBack(inl(n)));
@@ -7086,6 +7119,23 @@
     if (lines[lines.length - 1] === "[photos]") lines.pop();
     return lines.join("\n");
   }
+  function tbLinkBack(card, m) {
+    var ks = kids(card); m.tbLink = true;
+    ["tbLImg", "tbLAlt", "tbLImgDesc", "tbLTitle", "tbLHref", "tbLDesc", "tbLUrl"].forEach(function (k) { m[k] = ""; });
+    if (is(ks[0], "p.link-img")) {
+      var x = kids(ks.shift()); if (x.length !== 1) no();
+      if (is(x[0], "img") && !x[0].className) { m.tbLImg = x[0].getAttribute("src") || ""; m.tbLAlt = x[0].getAttribute("alt") || ""; }
+      else if (is(x[0], "span.img-desc")) m.tbLImgDesc = words(x[0]).replace(/^\[|\]$/g, "");
+      else no();
+    }
+    if (is(ks[0], "p.link-title")) {
+      var tl = ks.shift(), a = kids(tl);
+      if (a.length === 1 && is(a[0], "a")) { m.tbLHref = a[0].getAttribute("href") || ""; m.tbLTitle = a[0].textContent; } else if (tl.children.length) no(); else m.tbLTitle = tl.textContent;
+    }
+    if (is(ks[0], "p.link-desc")) m.tbLDesc = ks.shift().textContent;
+    if (is(ks[0], "p.link-url")) m.tbLUrl = ks.shift().textContent;
+    if (ks.length || !tbHasLink(m)) no();
+  }
   function tbPhotosBack(div, m) {
     var rows = [];
     m.photos = m.photos || [];
@@ -7097,7 +7147,10 @@
     }
     kids(div).forEach(function (r) {
       if (!is(r, "p.tb-row")) no();
-      var ps = kids(r); rows.push(ps.length);
+      var ps = kids(r), rc = r.className.split(/\s+/), rn = ["", "", "two", "three"].indexOf(rc[1]), sh = rc[rn > 0 ? 2 : 1] || "";
+      if (rn < 0) { rn = 1; sh = rc[1] || ""; } else if (rn === 0) rn = 1;
+      if (rc[0] !== "tb-row" || rc.length > (rn > 1 ? 3 : 2) || sh && ["wide", "tall"].indexOf(sh) < 0 || rn === 1 && sh === "tall" || ps.length !== rn) no();
+      rows.push(rn + (sh ? sh[0] : ""));
       ps.forEach(function (s) {
         if (!is(s, "span.photo") || kids(s).length !== 1) no();
         var img = s.querySelector(":scope > img"), d = s.querySelector(":scope > span.img-desc");
@@ -7106,7 +7159,7 @@
         else no();
       });
     });
-    m.rows = rows.every(function (n) { return n === 1; }) ? "" : rows.join(" ");
+    m.rows = rows.every(function (n) { return n === "1"; }) ? "" : rows.join(" ");
   }
   // an old-style chain: a who line and a tb-quoted box, then what was added; the box can hold another the same way
   // gives the chain inside, and this blog (who, acc) with what it added (rest)
@@ -7529,7 +7582,7 @@
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
   // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
-  var SPLIT_SAFE = ["+p.call-bar", "-tb:p.tb-row > span.photo", "-rd:div.stats > div.stat.votes.tog", "-rd:div.bottom > div.votes.tog", "-gr:div.gr-photo > p.photos.one", "-gr:div.gr-photo > p.photos.one.portrait", "-gr:p.mob-header > span.avatar", "-gr:p.mob-header > span.back", "-gr:div.msg.out.gallery > p.photos.one", "-gr:div.msg.out.gallery.gr-map > p.photos.one", "-gr:div.msg.out.tail.gallery > p.photos.one", "-gr:div.msg.out.tail.gallery.gr-map > p.photos.one", "-gr:div.msg.in.gallery > p.photos.one", "-gr:div.msg.in.gallery.gr-map > p.photos.one", "-gr:div.msg.in.tail.gallery > p.photos.one", "-gr:div.msg.in.tail.gallery.gr-map > p.photos.one", "~gr:span.send", "wa:span.msgbar.typed", "-rd:div.stats > details.stat.votes.tog", "-rd:div.bottom > details.votes.tog", "-rd:div.stats > details.stat.votes.upvoted.tog", "-rd:div.bottom > details.votes.upvoted.tog", "-rd:div.stats > details.stat.votes.downvoted.tog", "-rd:div.bottom > details.votes.downvoted.tog", "-rd:div.comment > p.top", "-rd:div.comment > div.main", "-rd:div.comment.deleted > p.top", "-rd:div.comment.deleted > div.main", "-rd:div.mob.rd.app > p.footer", "-rd:div.mob.rd.app.no-scroll > p.footer", "-rd:div.post > p.photos.one", "-rd:div.post > p.photos.one.video", "-rd:div.post > p.photos.one.video.portrait", "-rd:div.link-card > p.link-img", "-rd:div.link-card > p.link-img.video", "-rd:p.photos.two > span.photo", "-rd:p.photos.three > span.photo", "-rd:p.photos.three.tall > span.photo", "-rd:p.photos.four > span.photo", "rd:p.header", "rd:p.top", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "-fb:div.stats > details.stat.tog", "-fb:div.stats > details.stat.liked.tog", "-fb:div.link-card > p.link-img", "-fb:div.link-card > p.link-img.video", "-fb:div.mob.fb.post > p.photos.one.video", "-fb:div.mob.fb.post > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide > p.photos.one.video", "-fb:div.mob.fb.post.wide > p.photos.one.video.portrait", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video.portrait", "-fb:p.photos.two > span.photo", "-fb:p.photos.three > span.photo", "-fb:p.photos.three.tall > span.photo", "-fb:p.photos.four > span.photo", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.three.tall", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["+p.call-bar", "-tb:p.tb-row > span.photo", "-rd:div.stats > div.stat.votes.tog", "-rd:div.bottom > div.votes.tog", "-gr:div.gr-photo > p.photos.one", "-gr:div.gr-photo > p.photos.one.portrait", "-gr:p.mob-header > span.avatar", "-gr:p.mob-header > span.back", "-gr:div.msg.out.gallery > p.photos.one", "-gr:div.msg.out.gallery.gr-map > p.photos.one", "-gr:div.msg.out.tail.gallery > p.photos.one", "-gr:div.msg.out.tail.gallery.gr-map > p.photos.one", "-gr:div.msg.in.gallery > p.photos.one", "-gr:div.msg.in.gallery.gr-map > p.photos.one", "-gr:div.msg.in.tail.gallery > p.photos.one", "-gr:div.msg.in.tail.gallery.gr-map > p.photos.one", "~gr:span.send", "wa:span.msgbar.typed", "-rd:div.stats > details.stat.votes.tog", "-rd:div.bottom > details.votes.tog", "-rd:div.stats > details.stat.votes.upvoted.tog", "-rd:div.bottom > details.votes.upvoted.tog", "-rd:div.stats > details.stat.votes.downvoted.tog", "-rd:div.bottom > details.votes.downvoted.tog", "-rd:div.comment > p.top", "-rd:div.comment > div.main", "-rd:div.comment.deleted > p.top", "-rd:div.comment.deleted > div.main", "-rd:div.mob.rd.app > p.footer", "-rd:div.mob.rd.app.no-scroll > p.footer", "-rd:div.post > p.photos.one", "-rd:div.post > p.photos.one.video", "-rd:div.post > p.photos.one.video.portrait", "-rd:div.link-card > p.link-img", "-rd:div.link-card > p.link-img.video", "-rd:p.photos.two > span.photo", "-rd:p.photos.three > span.photo", "-rd:p.photos.three.tall > span.photo", "-rd:p.photos.four > span.photo", "rd:p.header", "rd:p.top", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "-fb:div.stats > details.stat.tog", "-fb:div.stats > details.stat.liked.tog", "-fb:div.link-card > p.link-img", "-fb:div.link-card > p.link-img.video", "-fb:div.mob.fb.post > p.photos.one.video", "-fb:div.mob.fb.post > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide > p.photos.one.video", "-fb:div.mob.fb.post.wide > p.photos.one.video.portrait", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video.portrait", "-fb:p.photos.two > span.photo", "-fb:p.photos.three > span.photo", "-fb:p.photos.three.tall > span.photo", "-fb:p.photos.four > span.photo", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.three.tall", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.tb-row.three", "p.tb-row.wide", "p.tb-row.two.wide", "p.tb-row.three.wide", "p.tb-row.two.tall", "p.tb-row.three.tall", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-" && x[0] !== "~"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
@@ -8953,7 +9006,7 @@
   });
   // every box of words shown in the skin, but not links, picture or video descriptions, emoji and letter picks,
   // or the cast (a profile's names go in its CSS, which can't hold them)
-  var NOT_WORDS = /^(url|pic|wallpic|dctagpic|alt|grAlt|fbLAlt|vAlt|postAlt|photoAlt|callVideoAlt|desc|grDesc|fbLImgDesc|vDesc|postDesc|imgdesc|altPics|dcEmojis|emoji|dctagemoji|fbReacts|reacts|waReacts|initials|rdSubIni|postIni|rows|fbLHref|fbLImg|grImg|rdBanner|vUrl|vPic|dcVideoSrc|callVideo|callVideoSrc|photo)$/;
+  var NOT_WORDS = /^(url|pic|wallpic|dctagpic|alt|grAlt|fbLAlt|vAlt|postAlt|photoAlt|callVideoAlt|desc|grDesc|fbLImgDesc|vDesc|postDesc|imgdesc|altPics|dcEmojis|emoji|dctagemoji|fbReacts|reacts|waReacts|initials|rdSubIni|postIni|rows|fbLHref|fbLImg|tbLHref|tbLImg|tbLAlt|tbLImgDesc|grImg|rdBanner|vUrl|vPic|dcVideoSrc|callVideo|callVideoSrc|photo)$/;
   function speechBox(el) {
     var p = el.getAttribute("data-bind") || "";
     return el.type !== "url" && !/^cast\./.test(p) && !NOT_WORDS.test(p.split(".").pop());
