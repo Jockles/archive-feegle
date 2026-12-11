@@ -224,92 +224,35 @@
 
 <h3 id="s31-5">31.5 Photos, Videos and Links</h3>
 
-<pre><code>/* a photo after the words, with round corners: &lt;p class="photos one"&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;/p&gt;
-   Add portrait for a tall photo (it's cropped to 4:5). No picture? Put the words in its place: &lt;span class="photo"&gt;&lt;span class="img-desc"&gt;A photo of Harold&lt;/span&gt;&lt;/span&gt; */
-#workskin .rd .photos { display: block; margin: 0 0 0.7em 0; overflow: hidden; border-radius: 12px; line-height: 0; }
-#workskin .rd .photos &gt; br { display: none; }
-#workskin .rd .photos::after { content: ""; display: block; clear: both; }
-#workskin .rd .photo .img-desc { display: block; padding: 3em 1em; background: #e5ebee; color: #576f76; line-height: 1.3; text-align: center; }</code></pre>
+<p>Photos, galleries, videos and link cards are laid out in the core, under Media in Feeds (see <a href="core-css.html#s3-11">Media in Feeds</a>), the same way as Facebook's. Reddit only adds its own colours, corners and spacing:</p>
 
-<p>The photos line has round corners, and <code>overflow: hidden</code> cuts the picture's corners to match. A described photo is a grey box with the words in the middle.</p>
-
-<pre><code>/* two to four photos as tiles: &lt;p class="photos two"&gt; with a photo span for each one. The word after photos says how many: two, three or four.
-   Put &lt;span class="more"&gt;+3&lt;/span&gt; in the last photo for more photos than show. Add class="landscape" to a picture wider than tall. */
-#workskin .rd .photos .photo { display: block; position: relative; float: left; width: 49.75%; height: 0; margin: 0 0.5% 0.5% 0; padding: 49.75% 0 0 0; overflow: hidden; background: #e5ebee; }
-#workskin .rd .photos .photo:nth-of-type(2n) { margin-right: 0; }
-#workskin .rd .photos .photo:nth-of-type(n+3) { margin-bottom: 0; }
-#workskin .rd .photos .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; min-width: 0; min-height: 0; max-width: none; max-height: none; margin: auto 0; }
-#workskin .rd .photos .photo img.landscape,
-#workskin .rd .photos.two .photo img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .rd .photos .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .rd .photos .more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
-#workskin .rd .photos.two .photo { padding-top: 99.5%; margin-bottom: 0; }
-#workskin .rd .photos.three .photo:first-of-type { width: 100%; margin: 0 0 0.5% 0; padding-top: 66%; }
-#workskin .rd .photos.three .photo:first-of-type img { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
-#workskin .rd .photos.three .photo:nth-of-type(2) { margin: 0 0.5% 0 0; }
-#workskin .rd .photos.three .photo:nth-of-type(3) { margin-right: 0; }
-#workskin .rd .photos.three.tall .photo:first-of-type { width: 49.75%; margin: 0 0.5% 0 0; padding-top: 100%; }
-#workskin .rd .photos.three.tall .photo:first-of-type img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .rd .photos.three.tall .photo:nth-of-type(2) { margin: 0 0 0.5% 0; }
-#workskin .rd .photos.one .photo { float: none; width: 100%; height: auto; margin: 0; padding: 0; }
-#workskin .rd .photos.one .photo img { position: static; width: 100%; height: auto; margin: 0; }
-#workskin .rd .photos.one.portrait .photo { height: 0; padding: 125% 0 0 0; }
-#workskin .rd .photos.one.portrait .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; width: 100%; height: auto; margin: auto 0; }
-#workskin .rd .photos.one .photo .img-desc { position: static; height: auto; padding: 3em 1em; }
-#workskin .rd .photos.one.portrait .photo .img-desc { position: absolute; height: 100%; }</code></pre>
-
-<p>The tiles are built the same way as Facebook's (see <a href="facebook-css.html#s27-3-2">The Words and Photos</a>). Each tile floats half the width, and stays square because padding in percent is measured from the width. The picture fills its tile, and the overflow is cut off. <code>one</code> sets a single photo back to the full width, at its own height, and <code>portrait</code> makes it a tall box.</p>
-
-<pre><code>/* a gallery readers can swipe: &lt;div class="carousel"&gt; with &lt;p class="card"&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;/p&gt; for each photo.
-   A caption under a photo if you want one: &lt;span class="card-title"&gt;...&lt;/span&gt; after the photo */
-#workskin .rd .carousel { display: flex; margin: 0 0 0.7em 0; overflow-x: auto; overflow-y: hidden; }
-#workskin .rd .carousel &gt; br { display: none; }
-#workskin .rd .card { display: block; flex: 0 0 85%; margin: 0 0.5em 0 0; overflow: hidden; border-radius: 12px; background: #e5ebee; line-height: 1.3; }
-#workskin .rd .card:last-of-type { margin-right: 0; }
-#workskin .rd .card &gt; br { display: none; }
-#workskin .rd .card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; line-height: 0; }
-#workskin .rd .card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
-#workskin .rd .card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .rd .card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .rd .card .card-title { display: block; padding: 0.55em 0.7em; font-size: 0.85em; }</code></pre>
-
-<p>The gallery is a flex row that scrolls sideways. Each card is <code>85%</code> of the width and won't shrink, so the next one peeks in. Change <code>85%</code> to show more or less of it.</p>
-
-<pre><code>/* a video: add video to the photos (see VIDEOS in the core). A real video goes straight in: &lt;p class="photos one video"&gt;&lt;iframe src="..."&gt;&lt;/iframe&gt;&lt;/p&gt; */
-#workskin .rd .photos iframe,
-#workskin .rd .photos video { display: block; width: 100%; height: auto; margin: 0; border: 0; background: #000000; }
-#workskin .rd .photos iframe { aspect-ratio: 16 / 9; }
-#workskin .rd .photos.portrait iframe,
-#workskin .rd .photos.portrait video { aspect-ratio: 4 / 5; }
-#workskin .rd .photos.video .photo:has(&gt; .img-desc),
-#workskin .rd .link-img.video:has(&gt; .img-desc) { position: relative; }
-#workskin .rd .photos.video .photo .img-desc,
-#workskin .rd .link-img.video .img-desc { padding-top: 72px; }
-#workskin .rd .photos.video .photo:has(&gt; .img-desc)::after,
-#workskin .rd .link-img.video:has(&gt; .img-desc)::after { content: ""; position: absolute; top: 16px; left: 50%; width: 3em; height: 3em; margin: 0 0 0 -1.5em; border-radius: 50%; background-color: rgba(0, 0, 0, 0.6); background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); background-repeat: no-repeat; background-position: center; background-size: 1.25em; line-height: 1; }</code></pre>
-
-<p>A real video fills the width, with black behind it, and <code>aspect-ratio</code> makes it wide, or tall with <code>portrait</code>. The play button over a picture comes from the core. The last rules put one over a described still too, at the top of the grey box, with the words under it.</p>
-
-<pre><code>/* a link with a picture: the picture, then the address under it (and a title or a line about the page if you want them).
+<pre><code>/* photos, galleries, videos and link cards are laid out by MEDIA IN FEEDS in the core. These are Reddit's colours, corners and spacing for them */
+#workskin .rd .photos { margin: 0 0 0.7em 0; border-radius: 12px; }
+#workskin .rd .photo .img-desc { background: #e5ebee; color: #576f76; }
+#workskin .rd .photos .photo { background: #e5ebee; }
+#workskin .rd .carousel { margin: 0 0 0.7em 0; }
+#workskin .rd .card { flex: 0 0 85%; border-radius: 12px; background: #e5ebee; }
+#workskin .rd .card .card-title { font-size: 0.85em; }
+/* a link with a picture: the picture, then the address under it (and a title or a line about the page if you want them).
    &lt;div class="link-card"&gt;
      &lt;p class="link-img"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt;
      &lt;p class="link-url"&gt;ludeon.com&lt;/p&gt;
    &lt;/div&gt;
    It goes nowhere. To make it a real link, put the address in a link: &lt;p class="link-url"&gt;&lt;a href="https://..."&gt;ludeon.com&lt;/a&gt;&lt;/p&gt; */
-#workskin .rd .link-card { display: block; margin: 0 0 0.7em 0; overflow: hidden; border: 1px solid #e5ebee; border-radius: 12px; }
-#workskin .rd .link-card &gt; br { display: none; }
-#workskin .rd .link-card p { margin: 0; padding: 0 12px; }
-#workskin .rd .link-card .link-img { padding: 0; line-height: 0; }
-#workskin .rd .link-card .link-img img { display: block; width: 100%; height: auto; }
-#workskin .rd .link-card .link-img .img-desc { display: block; padding: 3em 1em; background: #e5ebee; color: #576f76; line-height: 1.3; text-align: center; }
+#workskin .rd .link-card { margin: 0 0 0.7em 0; border: 1px solid #e5ebee; border-radius: 12px; }
+#workskin .rd .link-card .link-img .img-desc { background: #e5ebee; color: #576f76; }
 #workskin .rd .link-card .link-url { padding-top: 0.55em; padding-bottom: 0.55em; color: #576f76; font-size: 0.8em; }
 #workskin .rd .link-card .link-url a { color: inherit; text-decoration: none; }
 #workskin .rd .link-card .link-title { padding-bottom: 0.55em; font-weight: bold; line-height: 1.3; }
-#workskin .rd .link-card .link-title a { color: inherit; text-decoration: none; }
 #workskin .rd .link-card .link-desc { margin-top: -0.3em; padding-bottom: 0.65em; color: #576f76; font-size: 0.85em; line-height: 1.3; }
 #workskin .rd .link-card .link-url + .link-title { margin-top: -0.3em; }</code></pre>
 
-<p>The link card is a rounded box with a grey outline. The picture fills the top, then the address is small and grey under it, with the title in bold. A real link keeps the same colour, so it looks the same as a fake one.</p>
+<ul>
+  <li><strong>Photos:</strong> the photos line has a gap under it and round <code>12px</code> corners, and the core's <code>overflow: hidden</code> cuts the picture's corners to match. A described photo, and each tile, is light grey with grey words.</li>
+  <li><strong>The gallery:</strong> each card is <code>85%</code> of the width, so the next one peeks in, with round corners and grey behind it. Change <code>85%</code> to show more or less of it.</li>
+  <li><strong>Videos</strong> have no rules here: the core's Videos and Media in Feeds parts do it all, including the play button above the words of a described still.</li>
+  <li><strong>Link cards</strong> are a rounded box with a grey outline. The address is small and grey under the picture, with the title in bold, and a real link keeps the same colour, so it looks the same as a fake one.</li>
+</ul>
 
 <h3 id="s31-6">31.6 The Subreddit</h3>
 
@@ -561,7 +504,7 @@
 #workskin .rd.theme-dark .ic.ic-rd-award { background-image: url(https://images.squidge.org/images/2026/12/04/rd-award-white.png); }
 #workskin .rd.theme-dark .ic.ic-rd-crosspost { background-image: url(https://images.squidge.org/images/2026/12/04/rd-crosspost-white.png); }</code></pre>
 
-<p>Each icon is a picture, with the typed symbol behind it pushed out of sight, so readers with the workskin off still see the symbol. Reddit's own arrows, award and crosspost have black and white versions. The pictures other apps use too, like the back arrow, search, the close cross, comment and reply, are set in the core, under <a href="core-css.html#s3-19">Icon Pictures</a>.</p>
+<p>Each icon is a picture, with the typed symbol behind it pushed out of sight, so readers with the workskin off still see the symbol. Reddit's own arrows, award and crosspost have black and white versions. The pictures other apps use too, like the back arrow, search, the close cross, comment and reply, are set in the core, under <a href="core-css.html#s3-20">Icon Pictures</a>.</p>
 
 <pre><code>/* your vote: a filled orange up arrow or a filled purple down arrow */
 #workskin .rd .votes.upvoted .ic.ic-rd-up,
@@ -579,7 +522,7 @@
 #workskin .rd.theme-dark .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
 #workskin .rd.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }</code></pre>
 
-<p>Your vote swaps in a filled arrow: orange for up, purple for down. The rest are the skin's shared icons, black, or white on the bar and in the dark theme. The ones that other apps use in the same colour, like the white back arrow, search and menu on the bar, and the black comment, share and reply, are set in the core, under <a href="core-css.html#s3-19">Icon Pictures</a>.</p>
+<p>Your vote swaps in a filled arrow: orange for up, purple for down. The rest are the skin's shared icons, black, or white on the bar and in the dark theme. The ones that other apps use in the same colour, like the white back arrow, search and menu on the bar, and the black comment, share and reply, are set in the core, under <a href="core-css.html#s3-20">Icon Pictures</a>.</p>
 
 <pre><code>/* a pale bar: add pale-bar to the box (&lt;div class="mob rd pale-bar"&gt;) and the bar's words and icons turn black */
 #workskin .rd.pale-bar .header { color: #000000; }
