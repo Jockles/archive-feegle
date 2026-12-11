@@ -1616,12 +1616,14 @@
 
 </details>
 
+<p>In a group chat, say who called in a <code>hide</code> span straight after the <code>&lt;b&gt;</code>, inside the same line, so readers with the workskin off still know who it was: <code>&lt;p&gt;&lt;b&gt;Missed video call&lt;/b&gt;&lt;span class="hide"&gt; from Rose&lt;/span&gt;&lt;/p&gt;</code>. A one-to-one chat doesn't need it.</p>
+
 <details>
 <summary>How it works: the typed symbol and the lines</summary>
 
 <ul>
   <li>The typed symbol inside the icon (&#128222; for an audio call, &#127909; for a video call) is what shows if you take the icons out of your skin.</li>
-  <li>Each part is on its own line, so readers with the workskin off see the call as short lines: "&#127909;", "Missed video call", "09:52", "Call back". A call has no words from anyone, so it doesn't need a hidden name.</li>
+  <li>Each part is on its own line, so readers with the workskin off see the call as short lines: "&#127909;", "Missed video call", "09:52", "Call back". A call has no words from anyone, so it doesn't need a hidden name at the start. In a group chat, the hidden "from" after the title says who called.</li>
 </ul>
 
 </details>
