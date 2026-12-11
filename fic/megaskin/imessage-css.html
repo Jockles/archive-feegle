@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 5: iMessage CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=d2d55876" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=cf14b4b0" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=219e890e" id="creator-style-profiles">
 </head>
 <body>
@@ -113,7 +113,7 @@
   font-size: 0.85em;
 }
 
-#workskin .imsg .mob-header span {
+#workskin .imsg .mob-header &gt; span {
   display: block;
   font-weight: normal;
   color: #8e8e93;
@@ -125,7 +125,7 @@
 <details>
 <summary>How it works: the second line in the header</summary>
 
-<p><code>display: block</code> on the span in the header is what puts "iMessage" on its own line under the name - a span normally sits on the same line as the text before it.</p>
+<p><code>display: block</code> on the span in the header is what puts "iMessage" on its own line under the name - a span normally sits on the same line as the text before it. The <code>&gt;</code> means "directly inside", so it only greys out the header's own lines, not the initials inside a profile picture.</p>
 
 </details>
 
