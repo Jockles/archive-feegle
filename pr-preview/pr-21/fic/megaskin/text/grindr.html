@@ -1,0 +1,553 @@
+<p>This chapter is Grindr's phone app as it looks now: a chat, someone's profile, and the grid of people nearby. Grindr is always dark, so there's no light theme to pick. It needs the Grindr CSS and the core.</p>
+
+<!-- contents -->
+
+<p>This chapter opens with examples that show every part of the module, so you can copy them into your fic and edit the parts you need. The <strong>Options</strong> boxes show the other things each part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
+
+<h3>Grindr Chats, Profiles and People Nearby</h3>
+
+<h4>A Chat</h4>
+
+<p>Here's Ilya's chat with Luca, who's sitting a few tables away in the caf&#233; by the rink. The full HTML is under it.</p>
+
+<div class="mob gr">
+  <p class="mob-header">
+    <span class="back"><span class="ic ic-back">&#8592;</span></span>
+    <span class="avatar colour6"><span class="hide">Profile picture </span>L</span><span class="hide">, </span>
+    <span class="chat-name online">Luca</span><span class="hide"> - </span>
+    <span>282 feet away</span>
+    <span class="btns"><span class="ic ic-gr-badge">&#127941;</span><span class="ic ic-gr-album">&#128444;</span><span class="ic ic-menu">&#8943;</span></span>
+  </p>
+  <div class="mob-body">
+    <p class="mob-sys">Thu, Dec 4</p>
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>You are in the caf&#233; by the rink?</p>
+    </div>
+    <div class="msg out tail">
+      <p><span class="hide"><em>Ilya:</em> </span>I can see the back of your head</p>
+    </div>
+    <p class="time out">9:41PM</p>
+    <div class="msg in tail">
+      <p><span class="hide"><em>Luca:</em> </span>lol are you watching me right now</p>
+    </div>
+    <p class="time in">9:42PM <span class="gr-like">Double tap to like</span></p>
+    <div class="msg out tail">
+      <p class="quote"><b>Reply to "Luca"</b><br>lol are you watching me right now</p>
+      <p><span class="hide"><em>Ilya:</em> </span>Yes. You have mustard on your sleeve</p>
+    </div>
+    <p class="time out">9:43PM</p>
+    <p class="mob-sys gr-tap"><span class="ic ic-gr-flame">&#128293;</span> Luca tapped you</p>
+    <div class="msg out gallery">
+      <p class="hide"><em>Ilya:</em></p>
+      <p class="photos one"><span class="photo"><span class="img-desc">[A selfie: one raised eyebrow and a coffee cup]</span></span></p>
+      <p class="gr-once"><span class="ic ic-gr-once">&#9201;</span> View Once</p>
+    </div>
+    <p class="time out">9:44PM</p>
+    <div class="msg out gallery gr-map">
+      <p class="hide"><em>Ilya:</em></p>
+      <p class="photos one"><span class="photo"><span class="img-desc">[Location: the caf&#233; by the rink, Saint-Laurent]</span></span></p>
+    </div>
+    <div class="msg out tail">
+      <p><span class="hide"><em>Ilya:</em> </span>Come say hi properly</p>
+    </div>
+    <p class="time out">9:45PM</p>
+  </div>
+  <p class="footer">
+    <span class="msgbar typed">by the bar. green shirt</span><span class="hide"> </span><span class="send">Send</span>
+    <span class="btns"><span class="ic ic-camera">&#128247;</span><span class="ic ic-gr-album">&#128444;</span><span class="ic ic-gr-arrow">&#10148;</span></span>
+  </p>
+</div>
+
+<details>
+<summary>The full HTML for this chat</summary>
+
+<pre><code>&lt;div class="mob gr"&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="avatar colour6"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;L&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="chat-name online"&gt;Luca&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span&gt;282 feet away&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-gr-badge"&gt;&amp;#127941;&lt;/span&gt;&lt;span class="ic ic-gr-album"&gt;&amp;#128444;&lt;/span&gt;&lt;span class="ic ic-menu"&gt;&amp;#8943;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;p class="mob-sys"&gt;Thu, Dec 4&lt;/p&gt;
+    &lt;div class="msg out"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;You are in the caf&amp;#233; by the rink?&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg out tail"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I can see the back of your head&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p class="time out"&gt;9:41PM&lt;/p&gt;
+    &lt;div class="msg in tail"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Luca:&lt;/em&gt; &lt;/span&gt;lol are you watching me right now&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p class="time in"&gt;9:42PM &lt;span class="gr-like"&gt;Double tap to like&lt;/span&gt;&lt;/p&gt;
+    &lt;div class="msg out tail"&gt;
+      &lt;p class="quote"&gt;&lt;b&gt;Reply to "Luca"&lt;/b&gt;&lt;br&gt;lol are you watching me right now&lt;/p&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;Yes. You have mustard on your sleeve&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p class="time out"&gt;9:43PM&lt;/p&gt;
+    &lt;p class="mob-sys gr-tap"&gt;&lt;span class="ic ic-gr-flame"&gt;&amp;#128293;&lt;/span&gt; Luca tapped you&lt;/p&gt;
+    &lt;div class="msg out gallery"&gt;
+      &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
+      &lt;p class="photos one"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A selfie: one raised eyebrow and a coffee cup]&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="gr-once"&gt;&lt;span class="ic ic-gr-once"&gt;&amp;#9201;&lt;/span&gt; View Once&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p class="time out"&gt;9:44PM&lt;/p&gt;
+    &lt;div class="msg out gallery gr-map"&gt;
+      &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
+      &lt;p class="photos one"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Location: the caf&amp;#233; by the rink, Saint-Laurent]&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg out tail"&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;Come say hi properly&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p class="time out"&gt;9:45PM&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="footer"&gt;
+    &lt;span class="msgbar typed"&gt;by the bar. green shirt&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="send"&gt;Send&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="ic ic-gr-album"&gt;&amp;#128444;&lt;/span&gt;&lt;span class="ic ic-gr-arrow"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>A Profile</h4>
+
+<p>Here's Luca's profile, as Ilya sees it, with the "tapped you" and "viewed you" pills over the photo.</p>
+
+<div class="mob gr gr-profile">
+  <p class="mob-header">
+    <span class="ic ic-close">&#10005;</span>
+    <span class="btns"><span class="gr-tag">&#9733; For You 23:59</span></span>
+  </p>
+  <div class="gr-photo">
+    <p class="photos one portrait"><span class="photo"><span class="img-desc">[Luca in a Montreal cap, grinning, a coffee in his hand]</span></span></p>
+    <p class="gr-pills"><span class="gr-pill"><span class="ic ic-gr-flame">&#128293;</span> Tapped you 1min ago</span><span class="hide"> · </span><span class="gr-pill"><span class="ic ic-gr-eye">&#128065;</span> Viewed you 10min ago</span></p>
+  </div>
+  <div class="gr-info">
+    <p class="chat-name">Luca <span class="gr-age">27</span></p>
+    <p><span class="online">Online Now</span><span class="hide"> · </span><span class="ic ic-gr-arrow">&#10148;</span> 282 feet away</p>
+    <p>Hockey fan &#183; 5'11" | 170 lb | Toned</p>
+  </div>
+  <p class="footer">
+    <span class="gr-minus"><span class="ic ic-gr-minus">&#8722;</span></span>
+    <span class="msgbar">Say something...</span>
+    <span class="ic ic-gr-flame">&#128293;</span>
+    <span class="ic ic-gr-chat">&#128172;</span>
+  </p>
+</div>
+
+<details>
+<summary>The full HTML for this profile</summary>
+
+<pre><code>&lt;div class="mob gr gr-profile"&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="ic ic-close"&gt;&amp;#10005;&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="gr-tag"&gt;&amp;#9733; For You 23:59&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="gr-photo"&gt;
+    &lt;p class="photos one portrait"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Luca in a Montreal cap, grinning, a coffee in his hand]&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="gr-pills"&gt;&lt;span class="gr-pill"&gt;&lt;span class="ic ic-gr-flame"&gt;&amp;#128293;&lt;/span&gt; Tapped you 1min ago&lt;/span&gt;&lt;span class="hide"&gt; · &lt;/span&gt;&lt;span class="gr-pill"&gt;&lt;span class="ic ic-gr-eye"&gt;&amp;#128065;&lt;/span&gt; Viewed you 10min ago&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="gr-info"&gt;
+    &lt;p class="chat-name"&gt;Luca &lt;span class="gr-age"&gt;27&lt;/span&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;span class="online"&gt;Online Now&lt;/span&gt;&lt;span class="hide"&gt; · &lt;/span&gt;&lt;span class="ic ic-gr-arrow"&gt;&amp;#10148;&lt;/span&gt; 282 feet away&lt;/p&gt;
+    &lt;p&gt;Hockey fan &amp;#183; 5'11" | 170 lb | Toned&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="footer"&gt;
+    &lt;span class="gr-minus"&gt;&lt;span class="ic ic-gr-minus"&gt;&amp;#8722;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="msgbar"&gt;Say something...&lt;/span&gt;
+    &lt;span class="ic ic-gr-flame"&gt;&amp;#128293;&lt;/span&gt;
+    &lt;span class="ic ic-gr-chat"&gt;&amp;#128172;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>People Nearby</h4>
+
+<p>Here's the grid of people nearby on Ilya's phone, with a For You row above it.</p>
+
+<div class="mob gr gr-grid">
+  <p class="mob-header">
+    <span class="avatar colour8"><span class="hide">Profile picture </span>IR</span><span class="hide">, </span>
+    <span class="msgbar"><span class="ic ic-gr-explore">&#128640;</span>Explore</span>
+    <span class="gr-views"><span class="ic ic-gr-eye">&#128065;</span>12<span class="hide"> views</span></span>
+  </p>
+  <p class="gr-filters"><span class="ic ic-gr-filter">&#9776;</span><span class="ic ic-gr-star">&#9733;</span><span class="on">Online</span><span class="hide">, </span><span>Fresh</span><span class="hide">, </span><span>Age</span><span class="hide">, </span><span>Position</span></p>
+  <div class="mob-body">
+    <p class="gr-row-title">For You <span>Refreshes in 23:59</span></p>
+    <div class="gr-foryou">
+      <p class="gr-tile"><span class="photo"><span class="img-desc">[A man on a bike, squinting]</span></span><span class="hide"> - </span><span class="gr-name">Matt</span></p>
+      <p class="gr-tile online"><span class="photo"><span class="img-desc">[Sunglasses on a beach]</span></span><span class="hide"> - </span><span class="gr-name">Kai</span></p>
+      <p class="gr-tile"><span class="photo"><span class="img-desc">[A dog in a bandana]</span></span><span class="hide"> - </span><span class="gr-name">Leo</span></p>
+    </div>
+    <div class="gr-tiles">
+      <p class="gr-tile online fav"><span class="photo"><span class="img-desc">[A Montreal cap and a grin]</span></span><span class="hide"> - </span><span class="gr-name">Luca</span></p>
+      <p class="gr-tile online"><span class="photo"><span class="img-desc">[A gym mirror selfie]</span></span><span class="hide"> - </span><span class="gr-name">Marco</span></p>
+      <p class="gr-tile online"><span class="photo"><span class="img-desc">[A man holding a fish]</span></span><span class="hide"> - </span><span class="gr-name">Jayson</span></p>
+      <p class="gr-tile new"><span class="photo"><span class="img-desc">[A sunset, no face]</span></span><span class="hide"> - </span><span class="gr-name">Julio</span><span class="hide"> (</span><span class="gr-count">3</span><span class="hide"> new messages)</span></p>
+      <p class="gr-tile online"><span class="photo"><span class="img-desc">[A man in a suit, by a window]</span></span><span class="hide"> - </span><span class="gr-name">DJ</span></p>
+      <p class="gr-tile"><span class="photo"><span class="img-desc">[Just a torso]</span></span><span class="hide"> - </span><span class="gr-name">Sam</span></p>
+    </div>
+  </div>
+  <p class="gr-boost"><span class="ic ic-gr-boost">&#9889;</span></p>
+  <p class="nav"><span class="ic ic-gr-star">&#9733;</span><span class="ic ic-gr-mask on">&#127917;</span><span class="ic ic-gr-chat">&#128172;</span><span class="ic ic-gr-xtra">XTRA</span></p>
+</div>
+
+<details>
+<summary>The full HTML for this grid</summary>
+
+<pre><code>&lt;div class="mob gr gr-grid"&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="avatar colour8"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;IR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="msgbar"&gt;&lt;span class="ic ic-gr-explore"&gt;&amp;#128640;&lt;/span&gt;Explore&lt;/span&gt;
+    &lt;span class="gr-views"&gt;&lt;span class="ic ic-gr-eye"&gt;&amp;#128065;&lt;/span&gt;12&lt;span class="hide"&gt; views&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="gr-filters"&gt;&lt;span class="ic ic-gr-filter"&gt;&amp;#9776;&lt;/span&gt;&lt;span class="ic ic-gr-star"&gt;&amp;#9733;&lt;/span&gt;&lt;span class="on"&gt;Online&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;Fresh&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;Age&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;Position&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;p class="gr-row-title"&gt;For You &lt;span&gt;Refreshes in 23:59&lt;/span&gt;&lt;/p&gt;
+    &lt;div class="gr-foryou"&gt;
+      &lt;p class="gr-tile"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A man on a bike, squinting]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Matt&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="gr-tile online"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Sunglasses on a beach]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Kai&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="gr-tile"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A dog in a bandana]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Leo&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="gr-tiles"&gt;
+      &lt;p class="gr-tile online fav"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A Montreal cap and a grin]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Luca&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="gr-tile online"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A gym mirror selfie]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Marco&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="gr-tile online"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A man holding a fish]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Jayson&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="gr-tile new"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A sunset, no face]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Julio&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="gr-count"&gt;3&lt;/span&gt;&lt;span class="hide"&gt; new messages)&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="gr-tile online"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A man in a suit, by a window]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;DJ&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="gr-tile"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Just a torso]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Sam&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="gr-boost"&gt;&lt;span class="ic ic-gr-boost"&gt;&amp;#9889;&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="nav"&gt;&lt;span class="ic ic-gr-star"&gt;&amp;#9733;&lt;/span&gt;&lt;span class="ic ic-gr-mask on"&gt;&amp;#127917;&lt;/span&gt;&lt;span class="ic ic-gr-chat"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="ic ic-gr-xtra"&gt;XTRA&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h3>The Chat</h3>
+
+<p>A chat is a <code>mob gr</code> box with three parts, the same as the other chat apps: the <code>mob-header</code> bar at the top, the <code>mob-body</code> with the messages, and the <code>footer</code>:</p>
+
+<pre><code>&lt;div class="mob gr"&gt;
+  &lt;p class="mob-header"&gt;...&lt;/p&gt;
+  &lt;div class="mob-body"&gt;...&lt;/div&gt;
+  &lt;p class="footer"&gt;...&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h4>Header</h4>
+
+<p>The bar at the top has the back arrow, the other person's picture, their name, and how far away they are under it. Then the buttons on the right:</p>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="avatar colour6"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;L&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+  &lt;span class="chat-name online"&gt;Luca&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+  &lt;span&gt;282 feet away&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-gr-badge"&gt;&amp;#127941;&lt;/span&gt;&lt;span class="ic ic-gr-album"&gt;&amp;#128444;&lt;/span&gt;&lt;span class="ic ic-menu"&gt;&amp;#8943;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>The picture is an <code>avatar</code> with round corners, not a circle. It can hold initials with a colour, an uploaded picture or a profile (see <a href="core.html#heading">Character Appearances and Profiles</a>). Add <code>online</code> to the <code>chat-name</code> for the green dot. The distance is a plain span after the name, so you can type anything there, like "2 miles away".</p>
+
+<h4>Messages</h4>
+
+<p>Each message is a <code>msg</code> box with the words in a <code>&lt;p&gt;</code>. The point of view (POV) character's are <code>out</code>, in yellow on the right, and the other person's are <code>in</code>, in blue on the left. Add <code>tail</code> to the last message in a row, for the little point at its bottom corner. The hidden names are for readers with the workskin off (see <a href="core.html#heading">Hidden Text and Easter Eggs</a>):</p>
+
+<div class="mob gr">
+  <div class="mob-body">
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>You are in the caf&#233; by the rink?</p>
+    </div>
+    <div class="msg out tail">
+      <p><span class="hide"><em>Ilya:</em> </span>I can see the back of your head</p>
+    </div>
+    <div class="msg in tail">
+      <p><span class="hide"><em>Luca:</em> </span>lol are you watching me right now</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out"&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;You are in the caf&amp;#233; by the rink?&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="msg out tail"&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I can see the back of your head&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="msg in tail"&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Luca:&lt;/em&gt; &lt;/span&gt;lol are you watching me right now&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>A date or a note across the middle of the chat goes in a <code>mob-sys</code> line:</p>
+
+<pre><code>&lt;p class="mob-sys"&gt;Thu, Dec 4&lt;/p&gt;</code></pre>
+
+<h5>Times</h5>
+
+<p>Grindr shows the time under a row of messages, not inside them. Put a <code>time</code> line straight after the row, with <code>out</code> or <code>in</code> to match. Under their messages, a <code>gr-like</code> span adds "Double tap to like" after the time:</p>
+
+<div class="mob gr">
+  <div class="mob-body">
+    <div class="msg out tail">
+      <p><span class="hide"><em>Ilya:</em> </span>I can see the back of your head</p>
+    </div>
+    <p class="time out">9:41PM</p>
+    <div class="msg in tail">
+      <p><span class="hide"><em>Luca:</em> </span>lol are you watching me right now</p>
+    </div>
+    <p class="time in">9:42PM <span class="gr-like">Double tap to like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="time out"&gt;9:41PM&lt;/p&gt;
+&lt;p class="time in"&gt;9:42PM &lt;span class="gr-like"&gt;Double tap to like&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h5>Replies</h5>
+
+<p>A reply to an earlier message has a <code>quote</code> line at the top of the box, with who it's replying to in bold, a line break, and their words:</p>
+
+<div class="mob gr">
+  <div class="mob-body">
+    <div class="msg out tail">
+      <p class="quote"><b>Reply to "Luca"</b><br>lol are you watching me right now</p>
+      <p><span class="hide"><em>Ilya:</em> </span>Yes. You have mustard on your sleeve</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out tail"&gt;
+  &lt;p class="quote"&gt;&lt;b&gt;Reply to "Luca"&lt;/b&gt;&lt;br&gt;lol are you watching me right now&lt;/p&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;Yes. You have mustard on your sleeve&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h5>Photos</h5>
+
+<p>A photo is a <code>gallery</code> message with a <code>photos one</code> line in it, and the picture in a <code>photo</code> span. Use an <code>img</code> for a picture, or an <code>img-desc</code> span to describe one in words (see <a href="core.html#heading">Pictures and Alt Text</a>). A <code>gr-once</code> line under it says "View Once":</p>
+
+<div class="mob gr">
+  <div class="mob-body">
+    <div class="msg out gallery">
+      <p class="hide"><em>Ilya:</em></p>
+      <p class="photos one"><span class="photo"><span class="img-desc">[A selfie: one raised eyebrow and a coffee cup]</span></span></p>
+      <p class="gr-once"><span class="ic ic-gr-once">&#9201;</span> View Once</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A selfie: one raised eyebrow and a coffee cup]&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="gr-once"&gt;&lt;span class="ic ic-gr-once"&gt;&amp;#9201;&lt;/span&gt; View Once&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Leave out the <code>gr-once</code> line for a photo they can look at as often as they like.</p>
+
+<details>
+<summary>Options: a video</summary>
+
+<p>For a video, put the video's embed code, or a <code>video</code> tag with <code>controls</code>, in the <code>photos one</code> line in place of the <code>photo</code> span. It plays in a tall box, the shape of a phone video. Add a video description after the message (see <a href="core.html#heading">Video Descriptions</a>):</p>
+
+<pre><code>&lt;div class="msg out gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one"&gt;&lt;video src="https://example.com/rink.mp4" controls&gt;&lt;/video&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;p class="video-desc"&gt;[Video: the Zamboni going round the empty rink]&lt;/p&gt;</code></pre>
+
+</details>
+
+<h5>Locations</h5>
+
+<p>For a shared location, add <code>gr-map</code> to a gallery message. Put a picture of the map in it, or describe the place in an <code>img-desc</code>, and a yellow pin shows over the words:</p>
+
+<div class="mob gr">
+  <div class="mob-body">
+    <div class="msg out gallery gr-map">
+      <p class="hide"><em>Ilya:</em></p>
+      <p class="photos one"><span class="photo"><span class="img-desc">[Location: the caf&#233; by the rink, Saint-Laurent]</span></span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out gallery gr-map"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Location: the caf&amp;#233; by the rink, Saint-Laurent]&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h5>Taps</h5>
+
+<p>Grindr's tap is its way of saying hi without words. It shows across the chat in yellow, with a flame. Put it in a <code>mob-sys</code> line with <code>gr-tap</code>:</p>
+
+<div class="mob gr">
+  <div class="mob-body">
+    <p class="mob-sys gr-tap"><span class="ic ic-gr-flame">&#128293;</span> Luca tapped you</p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="mob-sys gr-tap"&gt;&lt;span class="ic ic-gr-flame"&gt;&amp;#128293;&lt;/span&gt; Luca tapped you&lt;/p&gt;</code></pre>
+
+<h4>Footer</h4>
+
+<p>The bar at the bottom has the "Say something..." box, and a row of buttons under it:</p>
+
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="msgbar"&gt;Say something...&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="ic ic-gr-album"&gt;&amp;#128444;&lt;/span&gt;&lt;span class="ic ic-gr-arrow"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: a message being typed</summary>
+
+<p>Add <code>typed</code> to the <code>msgbar</code>, which turns the words white, type the words in place of "Say something...", and add a <code>send</code> span after it for the yellow Send:</p>
+
+<div class="mob gr">
+  <p class="footer">
+    <span class="msgbar typed">on my way</span><span class="hide"> </span><span class="send">Send</span>
+    <span class="btns"><span class="ic ic-camera">&#128247;</span><span class="ic ic-gr-album">&#128444;</span><span class="ic ic-gr-arrow">&#10148;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="msgbar typed"&gt;on my way&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="send"&gt;Send&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="ic ic-gr-album"&gt;&amp;#128444;&lt;/span&gt;&lt;span class="ic ic-gr-arrow"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>The chat at the top of the chapter has one.</p>
+
+</details>
+
+<h3>The Profile</h3>
+
+<p>A profile is a <code>mob gr gr-profile</code> box. It has the bar at the top, which sits over the photo, then the <code>gr-photo</code>, the <code>gr-info</code> lines, and the <code>footer</code>:</p>
+
+<pre><code>&lt;div class="mob gr gr-profile"&gt;
+  &lt;p class="mob-header"&gt;...&lt;/p&gt;
+  &lt;div class="gr-photo"&gt;...&lt;/div&gt;
+  &lt;div class="gr-info"&gt;...&lt;/div&gt;
+  &lt;p class="footer"&gt;...&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h4>Header</h4>
+
+<p>The bar has the X to close the profile. A yellow <code>gr-tag</code> in a <code>btns</code> span on the right says why they're showing up, like For You. Leave out the <code>btns</code> span if you don't want it:</p>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="ic ic-close"&gt;&amp;#10005;&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="gr-tag"&gt;&amp;#9733; For You 23:59&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<h4>The Photo</h4>
+
+<p>The photo fills the width. Add <code>portrait</code> for a tall photo, the way Grindr shows them. A <code>gr-pills</code> line after the photo puts little dark pills over its bottom corner, each a <code>gr-pill</code> span:</p>
+
+<pre><code>&lt;div class="gr-photo"&gt;
+  &lt;p class="photos one portrait"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Luca in a Montreal cap, grinning, a coffee in his hand]&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="gr-pills"&gt;&lt;span class="gr-pill"&gt;&lt;span class="ic ic-gr-flame"&gt;&amp;#128293;&lt;/span&gt; Tapped you 1min ago&lt;/span&gt;&lt;span class="hide"&gt; · &lt;/span&gt;&lt;span class="gr-pill"&gt;&lt;span class="ic ic-gr-eye"&gt;&amp;#128065;&lt;/span&gt; Viewed you 10min ago&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Leave out the <code>gr-pills</code> line for just the photo.</p>
+
+<h4>The Details</h4>
+
+<p>The <code>gr-info</code> div has a line for each detail: the name in big bold letters with the age after it, then whether they're online and how far away, then anything else. Each line is a <code>&lt;p&gt;</code>, so add as many as you like:</p>
+
+<pre><code>&lt;div class="gr-info"&gt;
+  &lt;p class="chat-name"&gt;Luca &lt;span class="gr-age"&gt;27&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;span class="online"&gt;Online Now&lt;/span&gt;&lt;span class="hide"&gt; · &lt;/span&gt;&lt;span class="ic ic-gr-arrow"&gt;&amp;#10148;&lt;/span&gt; 282 feet away&lt;/p&gt;
+  &lt;p&gt;Hockey fan &amp;#183; 5'11" | 170 lb | Toned&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h4>Footer</h4>
+
+<p>The profile's bottom bar has a round minus button, the yellow "Say something..." box, and the tap and chat buttons. Leave out either button if you don't want it:</p>
+
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="gr-minus"&gt;&lt;span class="ic ic-gr-minus"&gt;&amp;#8722;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="msgbar"&gt;Say something...&lt;/span&gt;
+  &lt;span class="ic ic-gr-flame"&gt;&amp;#128293;&lt;/span&gt;
+  &lt;span class="ic ic-gr-chat"&gt;&amp;#128172;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: a message being typed</summary>
+
+<p>Add <code>typed</code> to the <code>msgbar</code>, which turns the words white, and type the words in place of "Say something...":</p>
+
+<div class="mob gr gr-profile">
+  <p class="footer">
+    <span class="gr-minus"><span class="ic ic-gr-minus">&#8722;</span></span>
+    <span class="msgbar typed">nice cap</span>
+    <span class="ic ic-gr-flame">&#128293;</span>
+    <span class="ic ic-gr-chat">&#128172;</span>
+  </p>
+</div>
+
+<pre><code>&lt;span class="msgbar typed"&gt;nice cap&lt;/span&gt;</code></pre>
+
+</details>
+
+<h3>People Nearby</h3>
+
+<p>The grid of people nearby is a <code>mob gr gr-grid</code> box: the bar at the top, the filters, the <code>mob-body</code> with the grid, then the Boost button and the buttons along the bottom:</p>
+
+<pre><code>&lt;div class="mob gr gr-grid"&gt;
+  &lt;p class="mob-header"&gt;...&lt;/p&gt;
+  &lt;p class="gr-filters"&gt;...&lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="gr-tiles"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="gr-boost"&gt;&lt;span class="ic ic-gr-boost"&gt;&amp;#9889;&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="nav"&gt;...&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h4>Header and Filters</h4>
+
+<p>The bar has the POV character's picture, round this time, the Explore box, and how many people viewed them. The filters under it are a row of pills. Add <code>on</code> to the one that's switched on, and it goes white:</p>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="avatar colour8"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;IR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+  &lt;span class="msgbar"&gt;&lt;span class="ic ic-gr-explore"&gt;&amp;#128640;&lt;/span&gt;Explore&lt;/span&gt;
+  &lt;span class="gr-views"&gt;&lt;span class="ic ic-gr-eye"&gt;&amp;#128065;&lt;/span&gt;12&lt;span class="hide"&gt; views&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="gr-filters"&gt;&lt;span class="ic ic-gr-filter"&gt;&amp;#9776;&lt;/span&gt;&lt;span class="ic ic-gr-star"&gt;&amp;#9733;&lt;/span&gt;&lt;span class="on"&gt;Online&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;Fresh&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;Age&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span&gt;Position&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h4>The Grid</h4>
+
+<p>The grid is a <code>gr-tiles</code> div with a <code>gr-tile</code> line for each person, three to a row. Each tile has a <code>photo</code> span, with an <code>img</code> or an <code>img-desc</code>, and a <code>gr-name</code> span for the name across the bottom:</p>
+
+<pre><code>&lt;div class="gr-tiles"&gt;
+  &lt;p class="gr-tile online fav"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A Montreal cap and a grin]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Luca&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="gr-tile online"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A gym mirror selfie]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Marco&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="gr-tile online"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A man holding a fish]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Jayson&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="gr-tile new"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A sunset, no face]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Julio&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="gr-count"&gt;3&lt;/span&gt;&lt;span class="hide"&gt; new messages)&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="gr-tile online"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A man in a suit, by a window]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;DJ&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="gr-tile"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Just a torso]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Sam&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<ul>
+  <li>Add <code>online</code> for the green dot before the name, and <code>fav</code> for a yellow star after it.</li>
+  <li>Add <code>new</code> for a yellow frame round the tile, for someone new.</li>
+  <li>A <code>gr-count</code> span after the name puts a yellow number in the corner, for unread messages.</li>
+  <li>Add <code>class="landscape"</code> to a picture that's wider than it is tall, so it loses its sides instead of its top and bottom.</li>
+</ul>
+
+<details>
+<summary>Options: a For You row</summary>
+
+<p>Above the grid, a For You row has a <code>gr-row-title</code> line, then a <code>gr-foryou</code> div with taller tiles that readers can scroll sideways, like Ilya's:</p>
+
+<pre><code>&lt;p class="gr-row-title"&gt;For You &lt;span&gt;Refreshes in 23:59&lt;/span&gt;&lt;/p&gt;
+&lt;div class="gr-foryou"&gt;
+  &lt;p class="gr-tile"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A man on a bike, squinting]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Matt&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="gr-tile online"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Sunglasses on a beach]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Kai&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="gr-tile"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[A dog in a bandana]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="gr-name"&gt;Leo&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>Boost and the Buttons Along the Bottom</h4>
+
+<p>After the <code>mob-body</code>, the <code>gr-boost</code> line is the round yellow button over the bottom right of the grid. Then the <code>nav</code> has the buttons along the bottom. Add <code>on</code> to the one you're on, and it goes yellow:</p>
+
+<pre><code>&lt;p class="gr-boost"&gt;&lt;span class="ic ic-gr-boost"&gt;&amp;#9889;&lt;/span&gt;&lt;/p&gt;
+&lt;p class="nav"&gt;&lt;span class="ic ic-gr-star"&gt;&amp;#9733;&lt;/span&gt;&lt;span class="ic ic-gr-mask on"&gt;&amp;#127917;&lt;/span&gt;&lt;span class="ic ic-gr-chat"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="ic ic-gr-xtra"&gt;XTRA&lt;/span&gt;&lt;/p&gt;</code></pre>

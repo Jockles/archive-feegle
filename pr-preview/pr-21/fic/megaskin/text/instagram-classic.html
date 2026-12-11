@@ -1,0 +1,860 @@
+<p>This chapter is older Instagram, in two looks: <code>igc12</code> for 2012 to spring 2016, and <code>igc16</code> for mid-2016 to 2020. Each one is a switch you add to the normal Instagram code, and everything is built the same way as in the <a href="instagram.html">Instagram</a> chapter. Each look works with just the core (Core 1 and Core 1.1), so you don't need the Instagram CSS too. The switch hides anything the app didn't have yet, so a post can move between looks by changing one word.</p>
+
+<p>Collab posts (2021) and songs on posts (2020) didn't exist in either look, so leave them out.</p>
+
+<!-- contents -->
+
+<p>This chapter opens with examples that show every part of the module, so you can copy them into your fic and edit the parts you need. The <strong>Options</strong> boxes show the other things each part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
+
+<h3>2012 to 2016</h3>
+
+<p>Instagram in 2013: a blue bar along the top, square photos, the names in blue, and only a like and a comment button. Here's a feed, with the full HTML under it, and the rest of this half takes it apart.</p>
+
+<h4>A 2012-16 Feed</h4>
+
+<p>This is Shane's home screen. Try clicking the heart on his post:</p>
+
+<ul>
+  <li>Shane's post has a real photo, a like and comment button, the likes line, a caption and comments.</li>
+  <li>The fan account's post is a video, with a wide picture as the still.</li>
+</ul>
+
+<div class="ig-feed igc12 app">
+  <div class="app-screen">
+    <p class="header">
+      <span class="add">+</span>
+      <span class="logo">Instagram</span>
+      <span class="icon ic ic-inbox">&#128229;</span>
+      <span class="badge">
+        <span class="hide"> (new)</span>
+      </span>
+    </p>
+    <div class="mob ig igc12 post">
+      <p class="top">
+        <span class="menu ic ic-ig-lines">&#8801;</span>
+        <span class="avatar"><span class="hide">Profile picture </span>
+          <span class="pfp pfp-shane"></span>
+        </span><span class="hide">, </span>
+        <span class="who"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span><span class="hide"> - </span>
+        <span>Montreal, Quebec</span>
+      </p>
+      <p class="photo real"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"></p>
+      <div class="stats">
+        <details class="stat likes tog">
+          <summary><span class="ic ic-heart">&#9825;</span><span class="off"> 48</span><span class="hide"> likes (</span><span class="on"> 49</span><span class="hide"> once liked)</span></summary>
+        </details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span> 2<span class="hide"> comments</span></p>
+      </div>
+      <p class="counts">48 likes</p>
+      <p class="caption"><b>shanehollanderhockeyplayer</b> first time making borscht. mom says it's wrong <span class="fake-link">#homecooking</span></p>
+      <p class="comment"><b>MetrosMomager</b> it's not wrong, it's different ❤️</p>
+      <p class="comment"><b>ilya.r</b> It is wrong</p>
+      <p class="time">5h</p>
+    </div>
+    <div class="mob ig igc12 post">
+      <p class="top">
+        <span class="menu ic ic-ig-lines">&#8801;</span>
+        <span class="avatar story"><span class="hide">Profile picture </span>
+          <span class="pfp pfp-ilya acc-shanewife"></span>
+        </span><span class="hide">, </span>
+        <span class="who"><span class="handle pfp-ilya acc-shanewife"><span class="hide">hollanderswife</span></span></span><span class="hide"> - </span>
+        <span>Bell Centre</span>
+      </p>
+      <p class="photo real video"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: Shane's overtime goal, filmed off the TV"></p>
+      <div class="stats">
+        <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 131<span class="hide"> likes</span></p>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span> 9<span class="hide"> comments</span></p>
+      </div>
+      <p class="counts">131 likes</p>
+      <p class="caption"><b>hollanderswife</b> watched it 40 times. will watch it 40 more <span class="fake-link">#shanehollander</span></p>
+      <p class="time">10w</p>
+    </div>
+  </div>
+  <p class="nav">
+    <span class="tab on"><span class="ic ic-home">&#8962;</span><span class="hide"> Home</span></span>
+    <span class="tab"><span class="ic ic-explore">&#10022;</span><span class="hide"> Explore</span></span>
+    <span class="tab"><span class="ic ic-camera">&#128247;</span><span class="hide"> Camera</span></span>
+    <span class="tab"><span class="ic ic-news">&#128172;</span><span class="hide"> News</span></span>
+    <span class="tab"><span class="ic ic-me">&#9786;</span><span class="hide"> Profile</span></span>
+  </p>
+</div>
+
+<details>
+<summary>The full HTML for this feed</summary>
+
+<pre><code>&lt;div class="ig-feed igc12 app"&gt;
+  &lt;div class="app-screen"&gt;
+    &lt;p class="header"&gt;
+      &lt;span class="add"&gt;+&lt;/span&gt;
+      &lt;span class="logo"&gt;Instagram&lt;/span&gt;
+      &lt;span class="icon ic ic-inbox"&gt;&amp;#128229;&lt;/span&gt;
+      &lt;span class="badge"&gt;
+        &lt;span class="hide"&gt; (new)&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/p&gt;
+    &lt;div class="mob ig igc12 post"&gt;
+      &lt;p class="top"&gt;
+        &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
+        &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+          &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+        &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+        &lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span&gt;Montreal, Quebec&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="photo real"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"&gt;&lt;/p&gt;
+      &lt;div class="stats"&gt;
+        &lt;details class="stat likes tog"&gt;
+          &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="off"&gt; 48&lt;/span&gt;&lt;span class="hide"&gt; likes (&lt;/span&gt;&lt;span class="on"&gt; 49&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt;&lt;/summary&gt;
+        &lt;/details&gt;
+        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt; 2&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="counts"&gt;48 likes&lt;/p&gt;
+      &lt;p class="caption"&gt;&lt;b&gt;shanehollanderhockeyplayer&lt;/b&gt; first time making borscht. mom says it's wrong &lt;span class="fake-link"&gt;#homecooking&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="comment"&gt;&lt;b&gt;MetrosMomager&lt;/b&gt; it's not wrong, it's different ❤️&lt;/p&gt;
+      &lt;p class="comment"&gt;&lt;b&gt;ilya.r&lt;/b&gt; It is wrong&lt;/p&gt;
+      &lt;p class="time"&gt;5h&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="mob ig igc12 post"&gt;
+      &lt;p class="top"&gt;
+        &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
+        &lt;span class="avatar story"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+          &lt;span class="pfp pfp-ilya acc-shanewife"&gt;&lt;/span&gt;
+        &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+        &lt;span class="who"&gt;&lt;span class="handle pfp-ilya acc-shanewife"&gt;&lt;span class="hide"&gt;hollanderswife&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span&gt;Bell Centre&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="photo real video"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: Shane's overtime goal, filmed off the TV"&gt;&lt;/p&gt;
+      &lt;div class="stats"&gt;
+        &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 131&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt; 9&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p class="counts"&gt;131 likes&lt;/p&gt;
+      &lt;p class="caption"&gt;&lt;b&gt;hollanderswife&lt;/b&gt; watched it 40 times. will watch it 40 more &lt;span class="fake-link"&gt;#shanehollander&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="time"&gt;10w&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="nav"&gt;
+    &lt;span class="tab on"&gt;&lt;span class="ic ic-home"&gt;&amp;#8962;&lt;/span&gt;&lt;span class="hide"&gt; Home&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tab"&gt;&lt;span class="ic ic-explore"&gt;&amp;#10022;&lt;/span&gt;&lt;span class="hide"&gt; Explore&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tab"&gt;&lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="hide"&gt; Camera&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tab"&gt;&lt;span class="ic ic-news"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="hide"&gt; News&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tab"&gt;&lt;span class="ic ic-me"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="hide"&gt; Profile&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>The 2012-16 Container</h4>
+
+<p>The feed is an <code>ig-feed igc12 app</code> box, with an <code>app-screen</code> box inside it that holds the top bar and the posts. Put <code>igc12</code> on every post inside it too, beside <code>ig</code>. The top bar stays at the top while the posts scroll, and the row of buttons goes after the <code>app-screen</code>, so it stays put too. Once it's taller than a phone it scrolls, and <code>no-scroll</code> shows it all at once, the same as the Instagram feed (see <a href="instagram.html#heading">The Container</a>).</p>
+
+<h5>Header</h5>
+
+<p>The top bar is the same <code>header</code> line as the Instagram feed. The <code>igc12</code> turns it blue with a white logo, and hides the + and the red dot. The button on the right is the inbox, so give it <code>ic-inbox</code>, like Shane's:</p>
+
+<pre><code>&lt;p class="header"&gt;
+  &lt;span class="add"&gt;+&lt;/span&gt;
+  &lt;span class="logo"&gt;Instagram&lt;/span&gt;
+  &lt;span class="icon ic ic-inbox"&gt;&amp;#128229;&lt;/span&gt;
+  &lt;span class="badge"&gt;
+    &lt;span class="hide"&gt; (new)&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: the refresh button, for 2012 and 2013</summary>
+
+<p>Before 2014 the button on the right was a refresh arrow. Give it <code>ic-refresh</code> instead: <code>&lt;span class=&quot;icon ic ic-refresh&quot;&gt;&amp;#8635;&lt;/span&gt;</code>.</p>
+
+</details>
+
+<details>
+<summary>Options: the app icon in the corner, for 2010 and 2011</summary>
+
+<p>The first versions of the app had a little picture of the app icon in the top left corner of the bar. To show it, put an empty <code>app-icon</code> span first in the <code>header</code>, before the +. The logo stays in the middle:</p>
+
+<pre><code>&lt;p class="header"&gt;
+  &lt;span class="app-icon"&gt;&lt;/span&gt;
+  &lt;span class="add"&gt;+&lt;/span&gt;
+  ...
+&lt;/p&gt;</code></pre>
+
+</details>
+
+<p>The Stories row is hidden, because the app didn't have Stories yet, so leave it out.</p>
+
+<h5>Footer</h5>
+
+<p>The dark row of buttons along the bottom, <code>nav</code>, is home, explore, the camera, news and your profile. Each one is a <code>tab</code> with its icon and its name, and <code>on</code> lights up the page you're on. The camera sits in a blue square. From 2015 the star for explore became a magnifying glass, so use <code>ic-search</code> in place of <code>ic-explore</code> for those years:</p>
+
+<pre><code>&lt;p class="nav"&gt;
+  &lt;span class="tab on"&gt;&lt;span class="ic ic-home"&gt;&amp;#8962;&lt;/span&gt;&lt;span class="hide"&gt; Home&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="tab"&gt;&lt;span class="ic ic-explore"&gt;&amp;#10022;&lt;/span&gt;&lt;span class="hide"&gt; Explore&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="tab"&gt;&lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="hide"&gt; Camera&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="tab"&gt;&lt;span class="ic ic-news"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="hide"&gt; News&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="tab"&gt;&lt;span class="ic ic-me"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="hide"&gt; Profile&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>The row is optional, so leave it out if you don't want it.</p>
+
+<h4>The 2012-16 Post</h4>
+
+<p>A post is a <code>mob ig igc12 post</code> box. The name line is the same <code>top</code> as now, with the picture, the name and the place. The menu, the Follow link and the story ring are hidden, so you can leave them in or out. The <code>time</code> line still goes at the bottom of the post, the same as now, but it shows in the top right corner, after a little clock. Short times fit best, the way the app wrote them, like Shane's:</p>
+
+<div class="ig-feed igc12 app">
+  <div class="app-screen">
+    <div class="mob ig igc12 post">
+      <p class="top">
+        <span class="menu ic ic-ig-lines">&#8801;</span>
+        <span class="avatar"><span class="hide">Profile picture </span>
+          <span class="pfp pfp-shane"></span>
+        </span><span class="hide">, </span>
+        <span class="who"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span><span class="hide"> - </span>
+        <span>Montreal, Quebec</span>
+      </p>
+      <p class="time">5h</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="top"&gt;
+  &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+    &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+  &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+  &lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+  &lt;span&gt;Montreal, Quebec&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="time"&gt;5h&lt;/p&gt;</code></pre>
+
+<p>Names, the likes line, and the names in the caption and comments are blue and not bold, and the place is light blue after a map pin. The caption and comments are built the same as now (see <a href="instagram.html#heading">Caption</a> and <a href="instagram.html#heading">Comments</a>).</p>
+
+<h4>2012-16 Buttons</h4>
+
+<p>There were just two buttons, like and comment, with no counts beside them. Use the same <code>stats</code> box as now, with the like and comment buttons, and give the number in the likes line under it. The buttons are bigger and faded grey, with a line under them, and the likes line gets a grey heart before it, and "View all" comments a grey bubble. The like button can still be clickable, like Shane's:</p>
+
+<div class="ig-feed igc12 app">
+  <div class="app-screen">
+    <div class="mob ig igc12 post">
+      <div class="stats">
+        <details class="stat likes tog">
+          <summary><span class="ic ic-heart">&#9825;</span><span class="off"> 48</span><span class="hide"> likes (</span><span class="on"> 49</span><span class="hide"> once liked)</span></summary>
+        </details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span> 2<span class="hide"> comments</span></p>
+      </div>
+      <p class="counts">48 likes</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="stats"&gt;
+  &lt;details class="stat likes tog"&gt;
+    &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="off"&gt; 48&lt;/span&gt;&lt;span class="hide"&gt; likes (&lt;/span&gt;&lt;span class="on"&gt; 49&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt;&lt;/summary&gt;
+  &lt;/details&gt;
+  &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt; 2&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;p class="counts"&gt;48 likes&lt;/p&gt;</code></pre>
+
+<p>Reposts, share, save and the "Liked by" faces are hidden, because the app didn't have them yet.</p>
+
+<h4>2012-16 Images and Videos</h4>
+
+<p>Every photo is square, cut to fit. A photo goes in the same <code>photo real</code> as now, like Shane's:</p>
+
+<div class="ig-feed igc12 app">
+  <div class="app-screen">
+    <div class="mob ig igc12 post">
+      <p class="photo real"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="photo real"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"&gt;&lt;/p&gt;</code></pre>
+
+<p>A wide picture needs <code>class=&quot;landscape&quot;</code> on the picture tag so it fills the square (see <a href="core.html#heading">Pictures in Boxes and Circles</a>). Instagram had videos from 2013. For a still with a play button, add <code>video</code>, like the fan account's post:</p>
+
+<div class="ig-feed igc12 app">
+  <div class="app-screen">
+    <div class="mob ig igc12 post">
+      <p class="photo real video"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: Shane's overtime goal, filmed off the TV"></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="photo real video"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: Shane's overtime goal, filmed off the TV"&gt;&lt;/p&gt;</code></pre>
+
+<p>A real video goes in the same way as now (see <a href="instagram.html#heading">Videos</a>).</p>
+
+<details>
+<summary>Options: a carousel with extra CSS</summary>
+
+<p>Instagram didn't let you post more than one photo until 2017, so this look only shows a carousel's first photo. If you still want one, add this CSS to the end of your workskin. It isn't part of the module, because the app didn't have it then:</p>
+
+<pre><code>/* Extra CSS for old Instagram (igc12): carousels.
+   Instagram didn't let you post more than one photo until 2017, so the igc12 look only shows a carousel's first photo.
+   Paste this at the very end of your skin to turn the arrows, counter and dots back on. */
+#workskin .ig.igc12 .ig-next,
+#workskin .ig.igc12 .ig-carousel-info { display: block; }</code></pre>
+
+<p>Then build the carousel the same way as now (see <a href="instagram.html#heading">A Carousel of Photos</a>).</p>
+
+</details>
+
+<h4>2012-16 Characters</h4>
+
+<p>The picture in <code>avatar</code> can be initials with a colour, a picture tag, or a profile, and the name can be typed or come from a profile, the same as now (see <a href="instagram.html#heading">Characters</a>). A story ring is hidden, because there were no Stories yet.</p>
+
+<h4>2012-16 A Part on Its Own</h4>
+
+<p>You don't need a whole feed. A post works by itself in its own <code>mob ig igc12 post</code> box, without the <code>ig-feed</code> round it. Here's Shane's post from the top of this half, for when there's prose in between:</p>
+
+<div class="mob ig igc12 post">
+  <p class="top">
+    <span class="menu ic ic-ig-lines">&#8801;</span>
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-shane"></span>
+    </span><span class="hide">, </span>
+    <span class="who"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span><span class="hide"> - </span>
+    <span>Montreal, Quebec</span>
+  </p>
+  <p class="photo real"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"></p>
+  <div class="stats">
+    <details class="stat likes tog">
+      <summary><span class="ic ic-heart">&#9825;</span><span class="off"> 48</span><span class="hide"> likes (</span><span class="on"> 49</span><span class="hide"> once liked)</span></summary>
+    </details>
+    <p class="stat comments"><span class="ic ic-comment">&#128172;</span> 2<span class="hide"> comments</span></p>
+  </div>
+  <p class="counts">48 likes</p>
+  <p class="caption"><b>shanehollanderhockeyplayer</b> first time making borscht. mom says it's wrong <span class="fake-link">#homecooking</span></p>
+  <p class="comment"><b>MetrosMomager</b> it's not wrong, it's different ❤️</p>
+  <p class="comment"><b>ilya.r</b> It is wrong</p>
+  <p class="time">5h</p>
+</div>
+
+<pre><code>&lt;div class="mob ig igc12 post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span&gt;Montreal, Quebec&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="photo real"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"&gt;&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;details class="stat likes tog"&gt;
+      &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="off"&gt; 48&lt;/span&gt;&lt;span class="hide"&gt; likes (&lt;/span&gt;&lt;span class="on"&gt; 49&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt;&lt;/summary&gt;
+    &lt;/details&gt;
+    &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt; 2&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="counts"&gt;48 likes&lt;/p&gt;
+  &lt;p class="caption"&gt;&lt;b&gt;shanehollanderhockeyplayer&lt;/b&gt; first time making borscht. mom says it's wrong &lt;span class="fake-link"&gt;#homecooking&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="comment"&gt;&lt;b&gt;MetrosMomager&lt;/b&gt; it's not wrong, it's different ❤️&lt;/p&gt;
+  &lt;p class="comment"&gt;&lt;b&gt;ilya.r&lt;/b&gt; It is wrong&lt;/p&gt;
+  &lt;p class="time"&gt;5h&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>There's more on this in <a href="core.html#heading">A Part on Its Own</a>, in the Core chapter.</p>
+
+<h3>2016 to 2020</h3>
+
+<p>Instagram in 2018: white again, with the inbox in the top bar, Stories, three dots for the menu, and no counts beside the buttons. Here's a feed, with the full HTML under it, and the rest of this half takes it apart.</p>
+
+<h4>A 2016-20 Feed</h4>
+
+<p>This is Ilya's home screen. Try clicking the hearts and the bookmarks, and tap the arrow on Shane's post:</p>
+
+<ul>
+  <li>Rose's post describes the photo instead of showing it, and has every button the app had then.</li>
+  <li>Shane's post is a carousel of two photos.</li>
+</ul>
+
+<div class="ig-feed igc16 app">
+  <div class="app-screen">
+    <p class="header">
+      <span class="add">+</span>
+      <span class="logo">Instagram</span>
+      <span class="icon ic ic-inbox">&#128229;</span>
+      <span class="badge">
+        <span class="hide"> (new)</span>
+      </span>
+    </p>
+    <div class="ig-stories">
+      <p class="ig-story me">
+        <span class="avatar">
+          <span class="pfp pfp-ilya"></span>
+        </span>
+        <span class="ig-story-name">Your story</span>
+      </p>
+      <p class="ig-story">
+        <span class="avatar">
+          <span class="pfp pfp-rose"></span>
+        </span>
+        <span class="ig-story-name">RoseLandry</span>
+      </p>
+      <p class="ig-story">
+        <span class="avatar">
+          <span class="pfp pfp-shane"></span>
+        </span>
+        <span class="ig-story-name">shanehollanderhockeyplayer</span>
+      </p>
+      <p class="ig-story">
+        <span class="avatar">
+          <span class="pfp">
+            <img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of shane.h">
+          </span>
+        </span>
+        <span class="ig-story-name">shane.h</span>
+      </p>
+    </div>
+    <div class="mob ig igc16 post">
+      <p class="top">
+        <span class="menu ic ic-ig-lines">&#8801;</span>
+        <span class="avatar"><span class="hide">Profile picture </span>
+          <span class="pfp pfp-rose"></span>
+        </span><span class="hide">, </span>
+        <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span><span class="hide"> - </span>
+        <span>Los Angeles, California</span>
+      </p>
+      <p class="photo"><span class="img-desc">[A photo of a film set at night, with a ring of lights round an empty chair]</span></p>
+      <div class="stats">
+        <details class="stat likes tog">
+          <summary><span class="ic ic-heart">&#9825;</span><span class="off"> 9,804</span><span class="hide"> likes (</span><span class="on"> 9,805</span><span class="hide"> once liked)</span></summary>
+        </details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span> 210<span class="hide"> comments</span></p>
+        <p class="stat shares"><span class="ic ic-share">&#10148;</span><span class="hide"> Share</span></p>
+        <details class="stat bookmarks tog right">
+          <summary><span class="ic ic-save">&#128278;</span><span class="hide"> Save</span></summary>
+        </details>
+      </div>
+      <p class="counts">9,804 likes</p>
+      <p class="caption"><b>RoseLandry</b> night shoots. send snacks</p>
+      <p class="comment"><b>shane.h</b> on their way</p>
+      <p class="time">2 hours ago</p>
+    </div>
+    <div class="mob ig igc16 post">
+      <p class="top">
+        <span class="menu ic ic-ig-lines">&#8801;</span>
+        <span class="avatar"><span class="hide">Profile picture </span>
+          <span class="pfp pfp-shane"></span>
+        </span><span class="hide">, </span>
+        <span class="who"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span><span class="hide"> - </span>
+        <span>Ottawa, Ontario</span>
+      </p>
+      <div class="ig-carousel real">
+        <p class="photo real"><img src="https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg" alt="A toasted sandwich and red cabbage on a plate"></p>
+        <p class="ig-carousel-info">
+          <span class="hide">(</span>
+          <span class="ig-carousel-count">1/2</span><span class="hide">) </span>
+          <span class="ig-carousel-dots"><b>&#8226;</b>&#8226;</span>
+        </p>
+        <details class="ig-next">
+          <summary><span class="photo real"><img src="https://images.squidge.org/images/2026/12/05/Garden_Strawberries_in_Germany.jpg" alt="A glass bowl full of strawberries"></span></summary>
+          <p class="ig-carousel-info">
+            <span class="hide">(</span>
+            <span class="ig-carousel-count">2/2</span><span class="hide">) </span>
+            <span class="ig-carousel-dots">&#8226;<b>&#8226;</b></span>
+          </p>
+        </details>
+      </div>
+      <div class="stats">
+        <details class="stat likes tog">
+          <summary><span class="ic ic-heart">&#9825;</span><span class="off"> 12.1K</span><span class="hide"> likes (</span><span class="on"> 12.1K</span><span class="hide"> once liked)</span></summary>
+        </details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span> 288<span class="hide"> comments</span></p>
+        <p class="stat shares"><span class="ic ic-share">&#10148;</span><span class="hide"> Share</span></p>
+        <details class="stat bookmarks tog right">
+          <summary><span class="ic ic-save">&#128278;</span><span class="hide"> Save</span></summary>
+        </details>
+      </div>
+      <p class="counts">12,140 likes</p>
+      <p class="caption"><b>shanehollanderhockeyplayer</b> lunch, then the market 🍓 <span class="fake-link">#offseason</span></p>
+      <p class="time">1 day ago</p>
+    </div>
+  </div>
+  <p class="nav">
+    <span class="tab on"><span class="ic ic-home">&#8962;</span><span class="hide"> Home</span></span>
+    <span class="tab"><span class="ic ic-search">&#128269;</span><span class="hide"> Search</span></span>
+    <span class="tab"><span class="ic ic-camera">&#128247;</span><span class="hide"> Camera</span></span>
+    <span class="tab"><span class="ic ic-heart">&#9825;</span><span class="hide"> Activity</span></span>
+    <span class="tab"><span class="ic ic-me">&#9786;</span><span class="hide"> Profile</span></span>
+  </p>
+</div>
+
+<details>
+<summary>The full HTML for this feed</summary>
+
+<pre><code>&lt;div class="ig-feed igc16 app"&gt;
+  &lt;div class="app-screen"&gt;
+    &lt;p class="header"&gt;
+      &lt;span class="add"&gt;+&lt;/span&gt;
+      &lt;span class="logo"&gt;Instagram&lt;/span&gt;
+      &lt;span class="icon ic ic-inbox"&gt;&amp;#128229;&lt;/span&gt;
+      &lt;span class="badge"&gt;
+        &lt;span class="hide"&gt; (new)&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/p&gt;
+    &lt;div class="ig-stories"&gt;
+      &lt;p class="ig-story me"&gt;
+        &lt;span class="avatar"&gt;
+          &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span class="ig-story-name"&gt;Your story&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="ig-story"&gt;
+        &lt;span class="avatar"&gt;
+          &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span class="ig-story-name"&gt;RoseLandry&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="ig-story"&gt;
+        &lt;span class="avatar"&gt;
+          &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span class="ig-story-name"&gt;shanehollanderhockeyplayer&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="ig-story"&gt;
+        &lt;span class="avatar"&gt;
+          &lt;span class="pfp"&gt;
+            &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of shane.h"&gt;
+          &lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span class="ig-story-name"&gt;shane.h&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="mob ig igc16 post"&gt;
+      &lt;p class="top"&gt;
+        &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
+        &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+          &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+        &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+        &lt;span class="who"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span&gt;Los Angeles, California&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="photo"&gt;&lt;span class="img-desc"&gt;[A photo of a film set at night, with a ring of lights round an empty chair]&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="stats"&gt;
+        &lt;details class="stat likes tog"&gt;
+          &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="off"&gt; 9,804&lt;/span&gt;&lt;span class="hide"&gt; likes (&lt;/span&gt;&lt;span class="on"&gt; 9,805&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt;&lt;/summary&gt;
+        &lt;/details&gt;
+        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt; 210&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat shares"&gt;&lt;span class="ic ic-share"&gt;&amp;#10148;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
+        &lt;details class="stat bookmarks tog right"&gt;
+          &lt;summary&gt;&lt;span class="ic ic-save"&gt;&amp;#128278;&lt;/span&gt;&lt;span class="hide"&gt; Save&lt;/span&gt;&lt;/summary&gt;
+        &lt;/details&gt;
+      &lt;/div&gt;
+      &lt;p class="counts"&gt;9,804 likes&lt;/p&gt;
+      &lt;p class="caption"&gt;&lt;b&gt;RoseLandry&lt;/b&gt; night shoots. send snacks&lt;/p&gt;
+      &lt;p class="comment"&gt;&lt;b&gt;shane.h&lt;/b&gt; on their way&lt;/p&gt;
+      &lt;p class="time"&gt;2 hours ago&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="mob ig igc16 post"&gt;
+      &lt;p class="top"&gt;
+        &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
+        &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+          &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+        &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+        &lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+        &lt;span&gt;Ottawa, Ontario&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="ig-carousel real"&gt;
+        &lt;p class="photo real"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg" alt="A toasted sandwich and red cabbage on a plate"&gt;&lt;/p&gt;
+        &lt;p class="ig-carousel-info"&gt;
+          &lt;span class="hide"&gt;(&lt;/span&gt;
+          &lt;span class="ig-carousel-count"&gt;1/2&lt;/span&gt;&lt;span class="hide"&gt;) &lt;/span&gt;
+          &lt;span class="ig-carousel-dots"&gt;&lt;b&gt;&amp;#8226;&lt;/b&gt;&amp;#8226;&lt;/span&gt;
+        &lt;/p&gt;
+        &lt;details class="ig-next"&gt;
+          &lt;summary&gt;&lt;span class="photo real"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Garden_Strawberries_in_Germany.jpg" alt="A glass bowl full of strawberries"&gt;&lt;/span&gt;&lt;/summary&gt;
+          &lt;p class="ig-carousel-info"&gt;
+            &lt;span class="hide"&gt;(&lt;/span&gt;
+            &lt;span class="ig-carousel-count"&gt;2/2&lt;/span&gt;&lt;span class="hide"&gt;) &lt;/span&gt;
+            &lt;span class="ig-carousel-dots"&gt;&amp;#8226;&lt;b&gt;&amp;#8226;&lt;/b&gt;&lt;/span&gt;
+          &lt;/p&gt;
+        &lt;/details&gt;
+      &lt;/div&gt;
+      &lt;div class="stats"&gt;
+        &lt;details class="stat likes tog"&gt;
+          &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="off"&gt; 12.1K&lt;/span&gt;&lt;span class="hide"&gt; likes (&lt;/span&gt;&lt;span class="on"&gt; 12.1K&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt;&lt;/summary&gt;
+        &lt;/details&gt;
+        &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt; 288&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="stat shares"&gt;&lt;span class="ic ic-share"&gt;&amp;#10148;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
+        &lt;details class="stat bookmarks tog right"&gt;
+          &lt;summary&gt;&lt;span class="ic ic-save"&gt;&amp;#128278;&lt;/span&gt;&lt;span class="hide"&gt; Save&lt;/span&gt;&lt;/summary&gt;
+        &lt;/details&gt;
+      &lt;/div&gt;
+      &lt;p class="counts"&gt;12,140 likes&lt;/p&gt;
+      &lt;p class="caption"&gt;&lt;b&gt;shanehollanderhockeyplayer&lt;/b&gt; lunch, then the market 🍓 &lt;span class="fake-link"&gt;#offseason&lt;/span&gt;&lt;/p&gt;
+      &lt;p class="time"&gt;1 day ago&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="nav"&gt;
+    &lt;span class="tab on"&gt;&lt;span class="ic ic-home"&gt;&amp;#8962;&lt;/span&gt;&lt;span class="hide"&gt; Home&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tab"&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;span class="hide"&gt; Search&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tab"&gt;&lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="hide"&gt; Camera&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tab"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; Activity&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tab"&gt;&lt;span class="ic ic-me"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="hide"&gt; Profile&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>The 2016-20 Container</h4>
+
+<p>The feed is an <code>ig-feed igc16 app</code> box, with an <code>app-screen</code> box inside it that holds the top bar, the Stories row and the posts. Put <code>igc16</code> on every post inside it too, beside <code>ig</code>. The top bar stays at the top while the posts scroll, and the row of buttons goes after the <code>app-screen</code>, so it stays put too. Once it's taller than a phone it scrolls, and <code>no-scroll</code> shows it all at once, the same as the Instagram feed (see <a href="instagram.html#heading">The Container</a>).</p>
+
+<h5>Header</h5>
+
+<p>The top bar is the same <code>header</code> line as the Instagram feed: a white bar with a thin line under it, the logo in the middle and the inbox on the right, in <code>ic-inbox</code>, the same as the 2012-16 bar. Keep the + in the code, because it keeps the logo in the middle, but it doesn't show. The red dot still works, so leave out the <code>badge</code> span if there's nothing new:</p>
+
+<pre><code>&lt;p class="header"&gt;
+  &lt;span class="add"&gt;+&lt;/span&gt;
+  &lt;span class="logo"&gt;Instagram&lt;/span&gt;
+  &lt;span class="icon ic ic-inbox"&gt;&amp;#128229;&lt;/span&gt;
+  &lt;span class="badge"&gt;
+    &lt;span class="hide"&gt; (new)&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: the camera in the corner</summary>
+
+<p>For most of these years, the top bar had a camera in the top left corner, for taking a photo. To show it, put an empty <code>app-icon</code> span first in the <code>header</code>, before the +. It's black, or white in the dark theme, and the logo stays in the middle:</p>
+
+<pre><code>&lt;p class="header"&gt;
+  &lt;span class="app-icon"&gt;&lt;/span&gt;
+  &lt;span class="add"&gt;+&lt;/span&gt;
+  ...
+&lt;/p&gt;</code></pre>
+
+</details>
+
+<p>The Stories row is the same as now, and optional too: leave out the whole <code>ig-stories</code> box to save room (see <a href="instagram.html#heading">The Stories Row</a>):</p>
+
+<details>
+<summary>The HTML</summary>
+
+<pre><code>&lt;div class="ig-stories"&gt;
+  &lt;p class="ig-story me"&gt;
+    &lt;span class="avatar"&gt;
+      &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="ig-story-name"&gt;Your story&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="ig-story"&gt;
+    &lt;span class="avatar"&gt;
+      &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="ig-story-name"&gt;RoseLandry&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="ig-story"&gt;
+    &lt;span class="avatar"&gt;
+      &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="ig-story-name"&gt;shanehollanderhockeyplayer&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="ig-story"&gt;
+    &lt;span class="avatar"&gt;
+      &lt;span class="pfp"&gt;
+        &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of shane.h"&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="ig-story-name"&gt;shane.h&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h5>Footer</h5>
+
+<p>The white row of buttons along the bottom, <code>nav</code>, is home, search, the camera, the heart and your profile. Each one is a <code>tab</code> with its icon and its name, and <code>on</code> lights up the page you're on. For the + that took over from the camera, use <code>ic-add</code> instead of <code>ic-camera</code>:</p>
+
+<pre><code>&lt;p class="nav"&gt;
+  &lt;span class="tab on"&gt;&lt;span class="ic ic-home"&gt;&amp;#8962;&lt;/span&gt;&lt;span class="hide"&gt; Home&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="tab"&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;span class="hide"&gt; Search&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="tab"&gt;&lt;span class="ic ic-camera"&gt;&amp;#128247;&lt;/span&gt;&lt;span class="hide"&gt; Camera&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="tab"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; Activity&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="tab"&gt;&lt;span class="ic ic-me"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="hide"&gt; Profile&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>The row is optional, so leave it out if you don't want it.</p>
+
+<h4>2016-20 Themes</h4>
+
+<p>Instagram had a dark theme from 2019. Add <code>theme-dark</code> beside <code>igc16</code> on the feed and its posts, the same as now (see <a href="core.html#heading">Light and Dark Themes</a>).</p>
+
+<h4>The 2016-20 Post</h4>
+
+<p>A post is a <code>mob ig igc16 post</code> box, built the same as now. The menu becomes three dots, like on Rose's post:</p>
+
+<div class="ig-feed igc16 app">
+  <div class="app-screen">
+    <div class="mob ig igc16 post">
+      <p class="top">
+        <span class="menu ic ic-ig-lines">&#8801;</span>
+        <span class="avatar"><span class="hide">Profile picture </span>
+          <span class="pfp pfp-rose"></span>
+        </span><span class="hide">, </span>
+        <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span><span class="hide"> - </span>
+        <span>Los Angeles, California</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="top"&gt;
+  &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+    &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+  &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+  &lt;span class="who"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+  &lt;span&gt;Los Angeles, California&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>The time is in small capitals, so type it in plain words, like Rose's:</p>
+
+<pre><code>&lt;p class="time"&gt;2 hours ago&lt;/p&gt;</code></pre>
+
+<h4>2016-20 Buttons</h4>
+
+<p>The buttons lose their counts, so give the number in the likes line under them, a <code>counts</code> line like Rose's, which gets a little heart before it. Reposts are hidden, because the app didn't have them yet. Like and save can still be clickable:</p>
+
+<div class="ig-feed igc16 app">
+  <div class="app-screen">
+    <div class="mob ig igc16 post">
+      <div class="stats">
+        <details class="stat likes tog">
+          <summary><span class="ic ic-heart">&#9825;</span><span class="off"> 9,804</span><span class="hide"> likes (</span><span class="on"> 9,805</span><span class="hide"> once liked)</span></summary>
+        </details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span> 210<span class="hide"> comments</span></p>
+        <p class="stat shares"><span class="ic ic-share">&#10148;</span><span class="hide"> Share</span></p>
+        <details class="stat bookmarks tog right">
+          <summary><span class="ic ic-save">&#128278;</span><span class="hide"> Save</span></summary>
+        </details>
+      </div>
+      <p class="counts">9,804 likes</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="stats"&gt;
+  &lt;details class="stat likes tog"&gt;
+    &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="off"&gt; 9,804&lt;/span&gt;&lt;span class="hide"&gt; likes (&lt;/span&gt;&lt;span class="on"&gt; 9,805&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt;&lt;/summary&gt;
+  &lt;/details&gt;
+  &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt; 210&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="stat shares"&gt;&lt;span class="ic ic-share"&gt;&amp;#10148;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
+  &lt;details class="stat bookmarks tog right"&gt;
+    &lt;summary&gt;&lt;span class="ic ic-save"&gt;&amp;#128278;&lt;/span&gt;&lt;span class="hide"&gt; Save&lt;/span&gt;&lt;/summary&gt;
+  &lt;/details&gt;
+&lt;/div&gt;
+&lt;p class="counts"&gt;9,804 likes&lt;/p&gt;</code></pre>
+
+<h4>2016-20 Images and Videos</h4>
+
+<p>Photos, square and tall photos, videos and carousels all work the same as now (see <a href="instagram.html#heading">Images, Videos and Links</a>). Instagram let you post more than one photo from 2017, like Shane's carousel:</p>
+
+<div class="ig-feed igc16 app">
+  <div class="app-screen">
+    <div class="mob ig igc16 post">
+      <div class="ig-carousel real">
+        <p class="photo real"><img src="https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg" alt="A toasted sandwich and red cabbage on a plate"></p>
+        <p class="ig-carousel-info">
+          <span class="hide">(</span>
+          <span class="ig-carousel-count">1/2</span><span class="hide">) </span>
+          <span class="ig-carousel-dots"><b>&#8226;</b>&#8226;</span>
+        </p>
+        <details class="ig-next">
+          <summary><span class="photo real"><img src="https://images.squidge.org/images/2026/12/05/Garden_Strawberries_in_Germany.jpg" alt="A glass bowl full of strawberries"></span></summary>
+          <p class="ig-carousel-info">
+            <span class="hide">(</span>
+            <span class="ig-carousel-count">2/2</span><span class="hide">) </span>
+            <span class="ig-carousel-dots">&#8226;<b>&#8226;</b></span>
+          </p>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+
+<details>
+<summary>The HTML for the carousel</summary>
+
+<pre><code>&lt;div class="ig-carousel real"&gt;
+  &lt;p class="photo real"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg" alt="A toasted sandwich and red cabbage on a plate"&gt;&lt;/p&gt;
+  &lt;p class="ig-carousel-info"&gt;
+    &lt;span class="hide"&gt;(&lt;/span&gt;
+    &lt;span class="ig-carousel-count"&gt;1/2&lt;/span&gt;&lt;span class="hide"&gt;) &lt;/span&gt;
+    &lt;span class="ig-carousel-dots"&gt;&lt;b&gt;&amp;#8226;&lt;/b&gt;&amp;#8226;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;details class="ig-next"&gt;
+    &lt;summary&gt;&lt;span class="photo real"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Garden_Strawberries_in_Germany.jpg" alt="A glass bowl full of strawberries"&gt;&lt;/span&gt;&lt;/summary&gt;
+    &lt;p class="ig-carousel-info"&gt;
+      &lt;span class="hide"&gt;(&lt;/span&gt;
+      &lt;span class="ig-carousel-count"&gt;2/2&lt;/span&gt;&lt;span class="hide"&gt;) &lt;/span&gt;
+      &lt;span class="ig-carousel-dots"&gt;&amp;#8226;&lt;b&gt;&amp;#8226;&lt;/b&gt;&lt;/span&gt;
+    &lt;/p&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>2016-20 Characters</h4>
+
+<p>Pictures, names, ticks and story rings work the same as now (see <a href="instagram.html#heading">Characters</a>).</p>
+
+<h4>2016-20 A Part on Its Own</h4>
+
+<p>A post works by itself in its own <code>mob ig igc16 post</code> box, without the <code>ig-feed</code> round it. Here's Rose's post from the top of this half, for when there's prose in between:</p>
+
+<div class="mob ig igc16 post">
+  <p class="top">
+    <span class="menu ic ic-ig-lines">&#8801;</span>
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-rose"></span>
+    </span><span class="hide">, </span>
+    <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span><span class="hide"> - </span>
+    <span>Los Angeles, California</span>
+  </p>
+  <p class="photo"><span class="img-desc">[A photo of a film set at night, with a ring of lights round an empty chair]</span></p>
+  <div class="stats">
+    <details class="stat likes tog">
+      <summary><span class="ic ic-heart">&#9825;</span><span class="off"> 9,804</span><span class="hide"> likes (</span><span class="on"> 9,805</span><span class="hide"> once liked)</span></summary>
+    </details>
+    <p class="stat comments"><span class="ic ic-comment">&#128172;</span> 210<span class="hide"> comments</span></p>
+    <p class="stat shares"><span class="ic ic-share">&#10148;</span><span class="hide"> Share</span></p>
+    <details class="stat bookmarks tog right">
+      <summary><span class="ic ic-save">&#128278;</span><span class="hide"> Save</span></summary>
+    </details>
+  </div>
+  <p class="counts">9,804 likes</p>
+  <p class="caption"><b>RoseLandry</b> night shoots. send snacks</p>
+  <p class="comment"><b>shane.h</b> on their way</p>
+  <p class="time">2 hours ago</p>
+</div>
+
+<pre><code>&lt;div class="mob ig igc16 post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="who"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span&gt;Los Angeles, California&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="photo"&gt;&lt;span class="img-desc"&gt;[A photo of a film set at night, with a ring of lights round an empty chair]&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;details class="stat likes tog"&gt;
+      &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="off"&gt; 9,804&lt;/span&gt;&lt;span class="hide"&gt; likes (&lt;/span&gt;&lt;span class="on"&gt; 9,805&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt;&lt;/summary&gt;
+    &lt;/details&gt;
+    &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt; 210&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat shares"&gt;&lt;span class="ic ic-share"&gt;&amp;#10148;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
+    &lt;details class="stat bookmarks tog right"&gt;
+      &lt;summary&gt;&lt;span class="ic ic-save"&gt;&amp;#128278;&lt;/span&gt;&lt;span class="hide"&gt; Save&lt;/span&gt;&lt;/summary&gt;
+    &lt;/details&gt;
+  &lt;/div&gt;
+  &lt;p class="counts"&gt;9,804 likes&lt;/p&gt;
+  &lt;p class="caption"&gt;&lt;b&gt;RoseLandry&lt;/b&gt; night shoots. send snacks&lt;/p&gt;
+  &lt;p class="comment"&gt;&lt;b&gt;shane.h&lt;/b&gt; on their way&lt;/p&gt;
+  &lt;p class="time"&gt;2 hours ago&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>There's more on this in <a href="core.html#heading">A Part on Its Own</a>, in the Core chapter.</p>

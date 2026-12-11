@@ -1,0 +1,834 @@
+<p>This chapter is Tumblr posts from before 2018, when a reblog was a stack of quoted boxes with grey lines down the side. Single posts need just the core (Core 1 and Core 1.2) and the Old Style Tumblr Posts CSS. To put them on a dash, add the Tumblr CSS too, and use its feed (see <a href="tumblr.html#heading">The Container</a> in the Tumblr chapter).</p>
+
+<!-- contents -->
+
+<p>This chapter opens with examples that show every part of the module, so you can copy them into your fic and edit the parts you need. The <strong>Options</strong> boxes show the other things each part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
+
+<h3>Old Style Tumblr Posts</h3>
+
+<p>Here's Rose's reblog of a post that's already been round rinkrat, Shane and Ilya, and rinkrat's first post from a couple of days before. The full HTML is under it, and the rest of the chapter takes it apart.</p>
+
+<div class="mob tb post old side">
+  <p class="top">
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-rose"></span>
+    </span><span class="hide">, </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <span class="tb-reblogged"><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span> <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> oghollanovtruther</span>
+      <span class="detail">10y ago</span>
+    </span>
+  </p>
+  <div class="text">
+    <p class="who">
+      <span class="handle pfp-ilya"><span class="hide">oghollanovtruther</span></span>
+    </p>
+    <div class="tb-quoted">
+      <p class="who">
+        <span class="handle pfp-shane"><span class="hide">alliknowishockey</span></span>
+      </p>
+      <div class="tb-quoted">
+        <p class="who">
+          <span class="fake-link">rinkrat</span>
+        </p>
+        <div class="tb-quoted">
+          <p><span class="hide">rinkrat: </span>hot take: the zamboni driver is the most powerful person in any building</p>
+        </div>
+        <p><span class="hide">alliknowishockey: </span>he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word</p>
+      </div>
+      <p><span class="hide">oghollanovtruther: </span>I was there. It was a very big sandwich. He was right to finish it</p>
+    </div>
+    <p><span class="hide">PoseyRosey: </span>this is the content I'm here for</p>
+  </div>
+  <p class="tb-via">via Tumblr for iPhone</p>
+  <div class="stats">
+    <p class="tb-notes"><b><span class="off">4,812</span><span class="hide"> (</span><span class="on">4,813</span><span class="hide"> once liked)</span> notes</b> <span class="tb-date">Mar 16th, 2014</span></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <details class="stat likes tog">
+      <summary><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></summary>
+    </details>
+  </div>
+</div>
+<div class="mob tb post old side buttons-top date-top">
+  <p class="top">
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="follow">Follow</span>
+    <span class="who">
+      <b>rinkrat</b>
+    </span>
+  </p>
+  <div class="text">
+    <p class="tb-title">hot take</p>
+    <p>the zamboni driver is the most powerful person in any building</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b><span class="off">3</span><span class="hide"> (</span><span class="on">4</span><span class="hide"> once liked)</span> notes</b> <span class="tb-date">Mar 14th, 2014</span></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <details class="stat likes tog">
+      <summary><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></summary>
+    </details>
+  </div>
+</div>
+
+<details>
+<summary>The full HTML for these posts</summary>
+
+<pre><code>&lt;div class="mob tb post old side"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;span class="tb-reblogged"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt; &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; oghollanovtruther&lt;/span&gt;
+      &lt;span class="detail"&gt;10y ago&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p class="who"&gt;
+      &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;oghollanovtruther&lt;/span&gt;&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;div class="tb-quoted"&gt;
+      &lt;p class="who"&gt;
+        &lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;alliknowishockey&lt;/span&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="tb-quoted"&gt;
+        &lt;p class="who"&gt;
+          &lt;span class="fake-link"&gt;rinkrat&lt;/span&gt;
+        &lt;/p&gt;
+        &lt;div class="tb-quoted"&gt;
+          &lt;p&gt;&lt;span class="hide"&gt;rinkrat: &lt;/span&gt;hot take: the zamboni driver is the most powerful person in any building&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;p&gt;&lt;span class="hide"&gt;alliknowishockey: &lt;/span&gt;he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;oghollanovtruther: &lt;/span&gt;I was there. It was a very big sandwich. He was right to finish it&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;PoseyRosey: &lt;/span&gt;this is the content I'm here for&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="tb-via"&gt;via Tumblr for iPhone&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;4,812&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="on"&gt;4,813&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt; notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 16th, 2014&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;details class="stat likes tog"&gt;
+      &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/summary&gt;
+    &lt;/details&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="mob tb post old side buttons-top date-top"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="follow"&gt;Follow&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;b&gt;rinkrat&lt;/b&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p class="tb-title"&gt;hot take&lt;/p&gt;
+    &lt;p&gt;the zamboni driver is the most powerful person in any building&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;3&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="on"&gt;4&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt; notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 14th, 2014&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;details class="stat likes tog"&gt;
+      &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/summary&gt;
+    &lt;/details&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h3>The Parts of a Post</h3>
+
+<h4>The Post</h4>
+
+<p>An old-style post is built like any Tumblr post, with <code>old</code> added for the old look. The pictures work the same too: initials with a colour, a picture in a <code>pfp</code> span with alt text, or a profile (see <a href="tumblr.html#heading">Initials in a Coloured Circle</a> and <a href="tumblr.html#heading">Uploading a Profile Pic</a> in the Tumblr chapter). The old look has square-ish pictures, the name at the top small and grey, and no badge on the picture or checkmarks after the name. An original post has no line under its top line either. The skin can usually tell on its own, but <code>old</code> makes sure.</p>
+
+<pre><code>&lt;div class="mob tb post old"&gt;</code></pre>
+
+<h4>Where the Picture Goes</h4>
+
+<p>Old Tumblr put the blog's picture in one of two places. On the dash on a computer, it sat outside the post, on the left, with a little point on the post's edge towards it. Everywhere else, like on a blog's own page, it sat inside the post at the start of the top line. Inside is what you get without doing anything. To put it outside, add <code>side</code> to the post as well as <code>old</code>, like Rose's at the top of the chapter.</p>
+
+<p><em>Inside, the usual way:</em></p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b>rinkrat</b>
+    </span>
+  </p>
+  <div class="text">
+    <p>hot take: the zamboni driver is the most powerful person in any building</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>12 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;</code></pre>
+
+<p><em>Outside, with <code>side</code>:</em></p>
+
+<div class="mob tb post old side">
+  <p class="top">
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b>rinkrat</b>
+    </span>
+  </p>
+  <div class="text">
+    <p>hot take: the zamboni driver is the most powerful person in any building</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>12 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old side"&gt;</code></pre>
+
+<p>Everything inside the post is the same both ways. The picture is always an <code>avatar</code> at the start of the top line, and <code>side</code> only moves it.</p>
+
+<details>
+<summary>How it works: the CSS for each one, and taking out the one you don't use</summary>
+
+<p>The inside picture is the normal Tumblr top line from Core 1.2, which every Tumblr post uses, so it has nothing of its own in the Old Style Tumblr Posts CSS.</p>
+
+<p>Everything for the outside picture is in one block of the Old Style Tumblr Posts CSS, starting with the comment <code>/* OPTION side</code>. It moves the post over to make room, puts the picture to the left of the post, lines the name up with the edge of the post now the picture's gone, moves the buttons and date to fit when they're at the top, and draws the little point.</p>
+
+<p>The block's comment says it too: "Not using side? Delete this whole block." Delete from <code>/* OPTION side</code> down to the line before <code>/* old style: the header is one row</code>. If you only use <code>side</code>, keep everything: the inside picture's CSS is shared with the rest of the post.</p>
+
+</details>
+
+<h4>Old-Style Posts on a Dash</h4>
+
+<p>Old-style posts can go on a dash, on their own or mixed in with new ones. There's no old-style dash of its own, so put them in the Tumblr chapter's feed, which needs the Tumblr CSS as well as this module (see <a href="tumblr.html#heading">The Container</a>). Each post keeps its <code>old</code>, and <code>side</code> if you want the picture outside:</p>
+
+<pre><code>&lt;div class="tb-feed app"&gt;
+  &lt;div class="app-screen"&gt;
+    [the top bar]
+    &lt;div class="mob tb post old side"&gt;
+      [the post]
+    &lt;/div&gt;
+    &lt;div class="mob tb post old side"&gt;
+      [the post]
+    &lt;/div&gt;
+  &lt;/div&gt;
+  [the buttons along the bottom]
+&lt;/div&gt;</code></pre>
+
+<p>The top bar and buttons are the app's as it looks now. For the dash background on its own, without the rest of the screen, wrap the posts in just <code>&lt;div class="tb-feed"&gt;</code> and <code>&lt;/div&gt;</code>.</p>
+
+<h4>The Top Line</h4>
+
+<p>On an old-style reblog, the top line always says who reblogged whom, whether they added anything or not. It's a <code>tb-reblogged</code> span in <code>who</code>, in place of the bold name, the same as a reblog with nothing added in the Tumblr chapter (see <a href="tumblr.html#heading">Who Reblogged Whom</a>). This is Rose's:</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-rose"></span>
+    </span><span class="hide">, </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <span class="tb-reblogged"><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span> <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> oghollanovtruther</span>
+      <span class="detail">10y ago</span>
+    </span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="top"&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+    &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+  &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+  &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+  &lt;span class="who"&gt;
+    &lt;span class="tb-reblogged"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt; &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; oghollanovtruther&lt;/span&gt;
+    &lt;span class="detail"&gt;10y ago&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<details>
+<summary>Options: buttons and date at the top</summary>
+
+<p>On very old Tumblr, the reblog and like buttons sat at the top right of the post instead of the bottom. Add <code>buttons-top</code> to the post to move them there, and the three dots go. Add <code>date-top</code> to move the date to the top right too, as long as it's in its <code>tb-date</code> span. You can use one, or both like this:</p>
+
+<div class="mob tb post old buttons-top date-top">
+  <p class="top">
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b>rinkrat</b>
+    </span>
+  </p>
+  <div class="text">
+    <p>hot take: the zamboni driver is the most powerful person in any building</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>3 notes</b> <span class="tb-date">Mar 14th, 2014</span></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old buttons-top date-top"&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: a Follow button on an old-style post</summary>
+
+<p>On an old-style post, a Follow button can go in the post's own top line, for a blog you don't follow yet. Put <code>&lt;span class=&quot;follow&quot;&gt;Follow&lt;/span&gt;</code> after the three dots, and it shows as a small grey plus after the name:</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="follow">Follow</span>
+    <span class="who">
+      <b>rinkrat</b>
+    </span>
+  </p>
+  <div class="text">
+    <p>hot take: the zamboni driver is the most powerful person in any building</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>3 notes</b> <span class="tb-date">Mar 14th, 2014</span></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="top"&gt;
+  &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+  &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+  &lt;span class="follow"&gt;Follow&lt;/span&gt;
+  &lt;span class="who"&gt;
+    &lt;b&gt;rinkrat&lt;/b&gt;
+  &lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+</details>
+
+<h4>Reblog Chains</h4>
+
+<p>A reblog shows as a stack of quoted boxes, each one inside the last, with a grey line down the left. Only an original post has no box.</p>
+
+<h5>One Reblog</h5>
+
+<p>All the words go in the <code>text</code> box, the same as any post. The blog doing the reblog is already named in the top line, so their name isn't in the text, and their comment goes last, with no box, the same as an original post. Everyone before them gets a <code>who</code> line, then one <code>tb-quoted</code> box under it holding everything that blog posted: the post they reblogged, if there was one, then their comment. The <code>who</code> here is a whole line, a <code>&lt;p&gt;</code>, rather than the span in the top line. This is Shane's reblog of rinkrat's post, the way it showed on Shane's blog:</p>
+
+<div class="mob tb post old">
+  <div class="text">
+    <p class="who">
+      <span class="fake-link">rinkrat</span>
+    </p>
+    <div class="tb-quoted">
+      <p>hot take: the zamboni driver is the most powerful person in any building</p>
+    </div>
+    <p>he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;
+  &lt;div class="text"&gt;
+    &lt;p class="who"&gt;
+      &lt;span class="fake-link"&gt;rinkrat&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;div class="tb-quoted"&gt;
+      &lt;p&gt;hot take: the zamboni driver is the most powerful person in any building&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The name in a <code>who</code> line can be typed in a <code>fake-link</code>, like rinkrat's, or come from a profile, like Shane's and Ilya's (see <a href="tumblr.html#heading">Using a Profile</a> in the Tumblr chapter). Either way it's in bold, the way Tumblr showed it.</p>
+
+<h5>Reblogs of Reblogs</h5>
+
+<p>The first post is in the middle. A reblog adds a name above it and a comment below it, then the next reblog adds a name above all of that, and a comment below all of that. The outermost box belongs to the blog they reblogged, and the newest reblogger's comment sits last, with no box. You can nest the boxes as deep as you like. Each box is in a bit further, with its own grey line down the left. A long chain squeezes the oldest posts into a thin column that's barely readable. That's not a bug: those who were there know that this is an essential part of the hellsite experience.</p>
+
+<p>It's easiest to build from the inside out. Start with the first post: its blog's <code>who</code> line, then its text in a <code>tb-quoted</code> box. Add the next reblogger's comment after the box, then wrap all of that in a new <code>tb-quoted</code> box with their <code>who</code> line above it, and so on. Stop wrapping when you get to the person whose post it is now: their comment goes last with no name or box, like Rose's.</p>
+
+<h5>Pictures in a Chain</h5>
+
+<p>Pictures and gifs go in a <code>photos</code> box, the same as on any Tumblr post (see <a href="tumblr.html#heading">Images, Videos and Links</a> in the Tumblr chapter). In a chain, put the <code>photos</code> box wherever the picture was posted: inside the box of the blog that posted it, before or after their words. Each box steps the picture in with the text, so it shrinks a little at every level.</p>
+
+<p>Here rinkrat posted a photo, Rose reblogged it with a picture of her own, and penalty-box-art reblogged Rose:</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar square colour6"><span class="hide">Profile picture </span>PB</span><span class="hide">, </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <span class="tb-reblogged">penalty-box-art <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> PoseyRosey</span>
+      <span class="detail">9y ago</span>
+    </span>
+  </p>
+  <div class="text">
+    <p class="who">
+      <span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span>
+    </p>
+    <div class="tb-quoted">
+      <p class="who">
+        <span class="fake-link">rinkrat</span>
+      </p>
+      <div class="tb-quoted">
+        <div class="photos">
+          <p class="tb-row">
+            <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/ScotiaBank_Place_Inside_empty_2006.jpg" alt="An empty ice hockey arena"></span>
+          </p>
+        </div>
+        <p><span class="hide">rinkrat: </span>nobody here yet. best time to be in any rink</p>
+      </div>
+      <div class="photos">
+        <p class="tb-row">
+          <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"></span>
+        </p>
+      </div>
+      <p><span class="hide">PoseyRosey: </span>me, packed for opening night three weeks early</p>
+    </div>
+    <p><span class="hide">penalty-box-art: </span>the suitcase cat is coming to every game now. those are the rules</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>2,306 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<details>
+<summary>The full HTML for this post</summary>
+
+<pre><code>&lt;div class="mob tb post old"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar square colour6"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;PB&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;span class="tb-reblogged"&gt;penalty-box-art &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; PoseyRosey&lt;/span&gt;
+      &lt;span class="detail"&gt;9y ago&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p class="who"&gt;
+      &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;div class="tb-quoted"&gt;
+      &lt;p class="who"&gt;
+        &lt;span class="fake-link"&gt;rinkrat&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="tb-quoted"&gt;
+        &lt;div class="photos"&gt;
+          &lt;p class="tb-row"&gt;
+            &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/ScotiaBank_Place_Inside_empty_2006.jpg" alt="An empty ice hockey arena"&gt;&lt;/span&gt;
+          &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;p&gt;&lt;span class="hide"&gt;rinkrat: &lt;/span&gt;nobody here yet. best time to be in any rink&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="photos"&gt;
+        &lt;p class="tb-row"&gt;
+          &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"&gt;&lt;/span&gt;
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;PoseyRosey: &lt;/span&gt;me, packed for opening night three weeks early&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;penalty-box-art: &lt;/span&gt;the suitcase cat is coming to every game now. those are the rules&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;2,306 notes&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+</details>
+
+<details>
+<summary>Options: a post with no reblogs, and titles</summary>
+
+<p>An original post, one that isn't a reblog, has no name line and no box: its name is already in the top line, so <code>text</code> just holds the post. Give it <code>old</code>, so the skin knows it's old-style. A title goes first, in a <code>tb-title</code> line at the start of <code>text</code>. This is rinkrat's post before anyone reblogged it:</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b>rinkrat</b>
+    </span>
+  </p>
+  <div class="text">
+    <p class="tb-title">hot take</p>
+    <p>the zamboni driver is the most powerful person in any building</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>3 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;b&gt;rinkrat&lt;/b&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p class="tb-title"&gt;hot take&lt;/p&gt;
+    &lt;p&gt;the zamboni driver is the most powerful person in any building&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;3 notes&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<h4>Along the Bottom</h4>
+
+<p>Old-style posts had a plainer bottom, like Rose's at the top of the chapter. First, a <code>tb-via</code> line says where the post came from. It isn't only for reblogs: it can name another blog, a website, or the app or tool the post was made with, like Rose's phone. Then the <code>stats</code> row starts with the notes, in a <code>tb-notes</code> line with the number in bold and then the date in a <code>tb-date</code> span, followed by the reblog and like buttons with no numbers:</p>
+
+<div class="mob tb post old">
+  <p class="tb-via">via Tumblr for iPhone</p>
+  <div class="stats">
+    <p class="tb-notes"><b>4,812 notes</b> <span class="tb-date">Mar 16th, 2014</span></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="tb-via"&gt;via Tumblr for iPhone&lt;/p&gt;
+&lt;div class="stats"&gt;
+  &lt;p class="tb-notes"&gt;&lt;b&gt;4,812 notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 16th, 2014&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Leave out the via line, the date or the buttons if you like. The <code>tb-notes</code> line works on its own too, without the <code>stats</code> row.</p>
+
+<details>
+<summary>Options: a like button readers can click</summary>
+
+<p>Readers can click the heart to like a post: it fills in red, the same as in the Tumblr chapter (see <a href="tumblr.html#heading">Notes Along the Bottom</a>). An old-style like has no number of its own. Put both numbers in the notes line instead, and the notes go up by one when it's clicked, like Rose's:</p>
+
+<div class="mob tb post old">
+  <div class="stats">
+    <p class="tb-notes"><b><span class="off">4,812</span><span class="hide"> (</span><span class="on">4,813</span><span class="hide"> once liked)</span> notes</b> <span class="tb-date">Mar 16th, 2014</span></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <details class="stat likes tog">
+      <summary><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></summary>
+    </details>
+  </div>
+</div>
+
+<pre><code>&lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;4,812&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="on"&gt;4,813&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt; notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 16th, 2014&lt;/span&gt;&lt;/p&gt;
+&lt;details class="stat likes tog"&gt;
+  &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/summary&gt;
+&lt;/details&gt;</code></pre>
+
+</details>
+
+<h3>Other Kinds of Post</h3>
+
+<p>Everything else a Tumblr post can hold works inside an old-style post too, except polls: asks, quotes, chats, pictures, videos, links and tags. The markup is the same as in the <a href="tumblr.html">Tumblr</a> chapter, and it all goes inside <code>text</code>, the same as the words. In a reblog, it goes inside the box of the blog that posted it, at any depth. Tags go after <code>text</code>, the same as on any post.</p>
+
+<h4>An Ask, Reblogged</h4>
+
+<p>An ask goes in a <code>tb-ask</code> box, with the answer after it (see <a href="tumblr.html#heading">Asks</a> in the Tumblr chapter). Here Ilya answered an ask, and rinkrat reblogged it, so the ask and Ilya's answer are in Ilya's box:</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <span class="tb-reblogged">rinkrat <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> oghollanovtruther</span>
+      <span class="detail">9y ago</span>
+    </span>
+  </p>
+  <div class="text">
+    <p class="who">
+      <span class="handle pfp-ilya"><span class="hide">oghollanovtruther</span></span>
+    </p>
+    <div class="tb-quoted">
+      <div class="tb-ask">
+        <p class="tb-asker"><span class="tb-ask-pfp colour3"></span><span class="hide"> </span><b>benchwarmer88</b> asked:</p>
+        <p>is it true you got a speeding ticket on the way to practice</p>
+      </div>
+      <p><span class="hide">oghollanovtruther: </span>No. Is lie. I was not speeding, I was <i>early</i>.</p>
+    </div>
+    <p><span class="hide">rinkrat: </span>he got two</p>
+  </div>
+  <p class="tb-tags">#he got two &nbsp;#I was in the car</p>
+  <div class="stats">
+    <p class="tb-notes"><b>1,047 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<details>
+<summary>The full HTML for this post</summary>
+
+<pre><code>&lt;div class="mob tb post old"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;span class="tb-reblogged"&gt;rinkrat &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; oghollanovtruther&lt;/span&gt;
+      &lt;span class="detail"&gt;9y ago&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p class="who"&gt;
+      &lt;span class="handle pfp-ilya"&gt;&lt;span class="hide"&gt;oghollanovtruther&lt;/span&gt;&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;div class="tb-quoted"&gt;
+      &lt;div class="tb-ask"&gt;
+        &lt;p class="tb-asker"&gt;&lt;span class="tb-ask-pfp colour3"&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;b&gt;benchwarmer88&lt;/b&gt; asked:&lt;/p&gt;
+        &lt;p&gt;is it true you got a speeding ticket on the way to practice&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;oghollanovtruther: &lt;/span&gt;No. Is lie. I was not speeding, I was &lt;i&gt;early&lt;/i&gt;.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;rinkrat: &lt;/span&gt;he got two&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="tb-tags"&gt;#he got two &amp;nbsp;#I was in the car&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;1,047 notes&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+</details>
+
+<h4>A Quote Post</h4>
+
+<p>A quote is a <code>quote</code> line, then a <code>tb-source</code> line for who said it:</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-rose"></span>
+    </span><span class="hide">, </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span></b>
+    </span>
+  </p>
+  <div class="text">
+    <p class="quote">I go where I want.</p>
+    <p class="tb-source">&mdash; Scott Hunter, to a very brave reporter</p>
+  </div>
+  <p class="tb-tags">#iconic &nbsp;#no further questions</p>
+  <div class="stats">
+    <p class="tb-notes"><b>3,982 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;b&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p class="quote"&gt;I go where I want.&lt;/p&gt;
+    &lt;p class="tb-source"&gt;&amp;mdash; Scott Hunter, to a very brave reporter&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="tb-tags"&gt;#iconic &amp;nbsp;#no further questions&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;3,982 notes&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+<h4>A Chat Post</h4>
+
+<p>A chat is a <code>tb-chat</code> box, with one line for each thing someone says and their name in bold:</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar square colour6"><span class="hide">Profile picture </span>PB</span><span class="hide">, </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b>penalty-box-art</b>
+    </span>
+  </p>
+  <div class="text">
+    <div class="tb-chat">
+      <p><b>coach:</b> who drew on the whiteboard</p>
+      <p><b>everyone:</b> ...</p>
+      <p><b>coach:</b> it's a good likeness. that's not the point</p>
+    </div>
+  </div>
+  <p class="tb-tags">#it was me &nbsp;#it's always me</p>
+  <div class="stats">
+    <p class="tb-notes"><b>512 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar square colour6"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;PB&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;b&gt;penalty-box-art&lt;/b&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;div class="tb-chat"&gt;
+      &lt;p&gt;&lt;b&gt;coach:&lt;/b&gt; who drew on the whiteboard&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;everyone:&lt;/b&gt; ...&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;coach:&lt;/b&gt; it's a good likeness. that's not the point&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="tb-tags"&gt;#it was me &amp;nbsp;#it's always me&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;512 notes&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+<h4>A Video</h4>
+
+<p>A video goes in a <code>photos</code> box with <code>video</code> added, the same as in the Tumblr chapter (see <a href="tumblr.html#heading">Videos</a>). For a still with a play button, put a picture from the video in the <code>photo</code> span, and start its <code>alt</code> text with "Video:". Tumblr only lets you add a video to an original post, not to a reblog, so in a chain it always sits in the first post's box.</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-shane"></span>
+    </span><span class="hide">, </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b><span class="handle pfp-shane"><span class="hide">alliknowishockey</span></span></b>
+    </span>
+  </p>
+  <div class="text">
+    <div class="photos video">
+      <p class="tb-row">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"></span>
+      </p>
+    </div>
+    <p>the under-8s at the outdoor rink this morning. the future of the league</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>608 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;b&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;alliknowishockey&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;div class="photos video"&gt;
+      &lt;p class="tb-row"&gt;
+        &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p&gt;the under-8s at the outdoor rink this morning. the future of the league&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;608 notes&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+<details>
+<summary>Options: a real video</summary>
+
+<p>For a video that really plays, put the video's embed code (its <code>&lt;iframe&gt;</code>) in the <code>photo</code> span, in place of the picture. Most video sites give you the code under Share, then Embed. Keep the whole <code>src</code> link, including everything after the <code>?</code>. Add a <code>video-desc</code> line straight after the <code>photos</code> box, describing the video for anyone using a screen reader (see <a href="core.html#heading">Video Descriptions</a>):</p>
+
+<div class="mob tb post old">
+  <p class="top">
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-shane"></span>
+    </span><span class="hide">, </span>
+    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="who">
+      <b><span class="handle pfp-shane"><span class="hide">alliknowishockey</span></span></b>
+    </span>
+  </p>
+  <div class="text">
+    <div class="photos video">
+      <p class="tb-row">
+        <span class="photo"><iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"></iframe></span>
+      </p>
+    </div>
+    <p class="video-desc">[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]</p>
+    <p>someone made this and I have watched it eleven times</p>
+  </div>
+  <div class="stats">
+    <p class="tb-notes"><b>2,451 notes</b></p>
+    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post old"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;b&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;alliknowishockey&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;div class="photos video"&gt;
+      &lt;p class="tb-row"&gt;
+        &lt;span class="photo"&gt;&lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p class="video-desc"&gt;[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]&lt;/p&gt;
+    &lt;p&gt;someone made this and I have watched it eleven times&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;2,451 notes&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+</details>
+
+<h3>Everything Else</h3>
+
+<p>Polls aren't made for old-style posts, as Tumblr didn't have them then. The dash needs the Tumblr CSS too (see <a href="#heading">Old-Style Posts on a Dash</a>). Everything else is explained in the <a href="tumblr.html">Tumblr</a> chapter: add <code>old</code> to the post, and use the old top line, chain and bottom from this chapter.</p>
