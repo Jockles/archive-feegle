@@ -4043,10 +4043,31 @@
 #workskin .gr .gr-photo .photos { display: block; margin: 0; line-height: 0; }
 #workskin .gr .gr-photo .photo { display: block; position: relative; overflow: hidden; background: #303030; }
 #workskin .gr .gr-photo .photo img { display: block; width: 100%; height: auto; }
-#workskin .gr .gr-photo .portrait .photo { height: 0; padding: 125% 0 0 0; }
-#workskin .gr .gr-photo .portrait .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; margin: auto 0; }
+#workskin .gr .gr-photo .portrait .photo,
+#workskin .gr .gr-photo .two .photo,
+#workskin .gr .gr-photo .three .photo,
+#workskin .gr .gr-photo .four .photo { height: 0; padding: 125% 0 0 0; }
+#workskin .gr .gr-photo .portrait .photo img,
+#workskin .gr .gr-photo .two .photo img,
+#workskin .gr .gr-photo .three .photo img,
+#workskin .gr .gr-photo .four .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; margin: auto 0; }
+#workskin .gr .gr-photo .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; max-width: none; margin: 0 auto; }
 #workskin .gr .gr-photo .img-desc { display: block; padding: 6em 1.5em; color: #c8c8cc; line-height: 1.3; text-align: center; }
-#workskin .gr .gr-photo .portrait .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding-top: 40%; }
+#workskin .gr .gr-photo .portrait .img-desc,
+#workskin .gr .gr-photo .two .img-desc,
+#workskin .gr .gr-photo .three .img-desc,
+#workskin .gr .gr-photo .four .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding-top: 40%; }
+/* more than one photo: photos two, three or four, with a photo span for each. They scroll up and down in a tall box,
+   and the little page marks on the right show how many there are (the first one is white). Add class="landscape" to a picture wider than tall */
+#workskin .gr .gr-photo .photos.two,
+#workskin .gr .gr-photo .photos.three,
+#workskin .gr .gr-photo .photos.four { aspect-ratio: 4 / 5; overflow-x: hidden; overflow-y: auto; }
+#workskin .gr .gr-photo .photos > br { display: none; }
+#workskin .gr .gr-photo:has(> .photos.two)::after,
+#workskin .gr .gr-photo:has(> .photos.three)::after,
+#workskin .gr .gr-photo:has(> .photos.four)::after { content: ""; position: absolute; top: 50%; right: 0.7em; z-index: 1; box-sizing: border-box; width: 1.1em; height: 3em; margin-top: -1.5em; padding: 0.45em 0; border-radius: 0.55em; background-color: rgba(60, 60, 60, 0.7); background-image: linear-gradient(#ffffff 0%, #ffffff 44%, transparent 44%, transparent 56%, #8e8e93 56%, #8e8e93 100%); background-repeat: no-repeat; background-position: center; background-size: 3px 2.1em; }
+#workskin .gr .gr-photo:has(> .photos.three)::after { height: 3.9em; margin-top: -1.95em; background-image: linear-gradient(#ffffff 0%, #ffffff 28%, transparent 28%, transparent 36%, #8e8e93 36%, #8e8e93 64%, transparent 64%, transparent 72%, #8e8e93 72%, #8e8e93 100%); background-size: 3px 3em; }
+#workskin .gr .gr-photo:has(> .photos.four)::after { height: 4.8em; margin-top: -2.4em; background-image: linear-gradient(#ffffff 0%, #ffffff 20%, transparent 20%, transparent 26.66%, #8e8e93 26.66%, #8e8e93 46.66%, transparent 46.66%, transparent 53.33%, #8e8e93 53.33%, #8e8e93 73.33%, transparent 73.33%, transparent 80%, #8e8e93 80%, #8e8e93 100%); background-size: 3px 3.9em; }
 #workskin .gr .gr-pills { position: absolute; left: 0.9em; bottom: 0.8em; z-index: 1; margin: 0; }
 #workskin .gr .gr-pill { display: table; margin: 0.35em 0 0 0; padding: 0.3em 0.7em; border-radius: 2em; background: rgba(0, 0, 0, 0.7); font-size: 0.75em; font-weight: bold; }
 #workskin .gr .gr-pill .ic { width: 1.1em; height: 1.1em; margin-right: 0.2em; vertical-align: -0.2em; }
