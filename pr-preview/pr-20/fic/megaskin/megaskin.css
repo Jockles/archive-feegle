@@ -1171,9 +1171,9 @@
   display: block;
   position: relative;
   float: left;
-  width: 49%;
+  width: 49.5%;
   height: 0;
-  padding: 49% 0 0 0;
+  padding: 49.5% 0 0 0;
   margin: 0 1% 1% 0;
   overflow: hidden;
   background: rgba(0, 0, 0, 0.12);
@@ -1227,13 +1227,13 @@
 
 /* two pictures: side by side, each one tall */
 #workskin .msg .photos.two .photo {
-  padding-top: 99%;
+  padding-top: 100%;
   margin-bottom: 0;
 }
 
 /* three pictures: one tall on the left, two small ones stacked on the right */
 #workskin .msg .photos.three .photo:first-of-type {
-  padding-top: 99%;
+  padding-top: 100%;
   margin-bottom: 0;
 }
 
