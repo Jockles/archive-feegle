@@ -3810,7 +3810,7 @@
       });
       h.push(photoAdd(bi, mi, m, 4));
       // a video, either way, in every chat
-      h.push(field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button (one picture)"], ["real", "A video that really plays (its embed code or link)"]] }));
+      h.push(field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button, or described in words starting with Video: (one picture)"], ["real", "A video that really plays (its embed code or link)"]] }));
       if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
         field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" }));
       if (ig) {
