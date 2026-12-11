@@ -120,7 +120,7 @@
     if (type === "mail") { newMail(b); b.mails = [newMailItem()]; }
     if (type === "fbone" || type === "fbfeed") b.fbLook = "";
     if (type === "gr") { b.sub = ""; b.online = true; }
-    if (type === "grprof") { b.from = b.pov; b.pov = ""; b.sub = ""; b.grPortrait = true; b.grPills = []; b.grOnline = "Online Now"; }
+    if (type === "grprof") { b.from = b.pov; b.pov = ""; b.sub = ""; b.grPortrait = true; b.grPills = []; b.grPics = []; b.grOnline = "Online Now"; }
     if (type === "grgrid") { b.grFilters = "Online (on)\nFresh\nAge\nPosition"; b.grRowTitle = "For You"; b.grTab = "1"; }
     if (isRd(b)) { b.pov = ""; b.rdSub = "hockey"; b.rdSubCol = "4"; b.rdSubIni = ""; b.rdJump = true; b.rdJoin = true; b.rdAbout = true; b.rdBtn = "joined"; b.rdSort = "Best"; }
     return b;
@@ -2168,7 +2168,7 @@
       if (gal) {
         body.push('  <p class="hide"><em>' + grEsc(label) + ":</em></p>");
         var ph = m.photos[0];
-        body.push('  <p class="photos one">' + (ph ? grPic(ph.url, ph.alt, ph.desc, ph.land) : rdFrame(fbVideoTag(m))) + "</p>");
+        body.push('  <p class="photos one' + (ph && m.vidMode === "still" ? " video" : "") + '">' + (ph ? grPic(ph.url, ph.alt, ph.desc, ph.land) : rdFrame(fbVideoTag(m))) + "</p>");
         if (m.grOnce) body.push('  <p class="gr-once"><span class="ic ic-gr-once">&#9201;</span> View Once</p>');
       } else {
         var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo; })[0];
@@ -2189,7 +2189,15 @@
   function grProfHTML(b) {
     var c = char(b.from), L = ['<div class="' + grBox(b, "gr-profile") + '">', '  <p class="mob-header">', '    <span class="ic ic-close">&#10005;</span>'];
     if (t(b.grTag)) L.push('    <span class="btns"><span class="gr-tag">&#9733; ' + grEsc(t(b.grTag)) + "</span></span>");
-    L.push("  </p>", '  <div class="gr-photo">', '    <p class="photos one' + (b.grPortrait !== false ? " portrait" : "") + '">' + grPic(b.grImg, b.grAlt, b.grDesc, b.grLand) + "</p>");
+    L.push("  </p>", '  <div class="gr-photo">');
+    // more than one photo: the count word, one photo span per line, scrolled up and down
+    var more = (b.grPics || []).slice(0, 3);
+    if (!more.length) L.push('    <p class="photos one' + (b.grPortrait !== false ? " portrait" : "") + '">' + grPic(b.grImg, b.grAlt, b.grDesc, b.grLand) + "</p>");
+    else {
+      L.push('    <p class="photos ' + ["two", "three", "four"][more.length - 1] + '">', "      " + grPic(b.grImg, b.grAlt, b.grDesc, b.grLand));
+      more.forEach(function (x) { L.push("      " + grPic(x.grImg, x.grAlt, x.grDesc, x.grLand)); });
+      L.push("    </p>");
+    }
     var pills = (b.grPills || []).filter(function (p) { return t(p.text); });
     if (pills.length) L.push('    <p class="gr-pills">' + pills.map(function (p) { return '<span class="gr-pill">' + (GR_PILL_ICONS[p.icon] || "") + grEsc(t(p.text)) + "</span>"; }).join(pills.length > 1 ? hid(" · ") : "") + "</p>");
     L.push("  </div>", '  <div class="gr-info">');
@@ -2258,13 +2266,14 @@
     var h = ['<div class="fb-extras">'], gal = grGallery(m);
     if (!gal) h.push(replyField(b, P, mi) +
       field(P + ".grQWho", "Or replying to someone's earlier message: who", { ph: "Luca" }) + field(P + ".grQText", "What it said", { ph: "lol are you watching me right now" }));
-    h.push('<p class="hint">A photo or a map (the message\'s words don\'t show with one):</p>');
+    h.push('<p class="hint">A photo, a video or a map (the message\'s words don\'t show with one). For a video described in words, describe the picture starting with Video:</p>');
     photoBoxes(m).slice(0, 1).forEach(function (p, k) {
       var K = P + ".photos." + k;
       h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + photoDel(bi, mi, k, p) + "</div>" +
         field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + field(K + ".land", "Landscape picture", { type: "check" }) + "</div>");
     });
-    if (!m.photos.length) {
+    if (m.photos.length) h.push(field(P + ".vidMode", "", { type: "select", re: true, wrap: true, options: [["", "A photo"], ["still", "A video: the picture as its still, with a play button"]] }));
+    else {
       h.push(field(P + ".vidMode", "", { type: "select", re: true, wrap: true, options: [["", "No video"], ["real", "A video that really plays (its embed code or link)"]] }));
       if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
         field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" }));
@@ -2282,8 +2291,16 @@
     h.push('<div class="fb-grid"><div>' + field(P + ".from", "Whose profile", { type: "select", re: true, options: castOptions() }) + "</div><div>" + field(P + ".title", "Name shown", { ph: char(b.from) ? nameOf(char(b.from)) : "Luca" }) + "</div><div>" +
       field(P + ".grAge", "Age", { ph: "27" }) + "</div></div>");
     h.push(field(P + ".grTag", "Tag at the top right (after the star)", { ph: "For You 23:59" }));
-    h.push('<h4 class="fb-h">The photo</h4>' + field(P + ".grImg", "", { type: "url", ph: "Picture link" }) + field(P + ".grAlt", "", { ph: "Describe the picture (alt text)", wrap: true }) +
-      field(P + ".grDesc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + '<div class="fb-grid"><div>' + field(P + ".grPortrait", "Tall photo", { type: "check" }) + "</div><div>" + field(P + ".grLand", "Landscape picture", { type: "check" }) + "</div></div>");
+    if (!b.grPics) b.grPics = [];
+    h.push('<h4 class="fb-h">The photos</h4><p class="hint">Photo 1' + (b.grPics.length ? "" : " (add more and they scroll up and down, with page marks on the right)") + ":</p>" +
+      field(P + ".grImg", "", { type: "url", ph: "Picture link" }) + field(P + ".grAlt", "", { ph: "Describe the picture (alt text)", wrap: true }) +
+      field(P + ".grDesc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + '<div class="fb-grid">' + (b.grPics.length ? "" : "<div>" + field(P + ".grPortrait", "Tall photo", { type: "check" }) + "</div>") + "<div>" + field(P + ".grLand", "Landscape picture", { type: "check" }) + "</div></div>");
+    b.grPics.forEach(function (x, k) {
+      var K = P + ".grPics." + k;
+      h.push('<p class="hint">Photo ' + (k + 2) + ": " + btn("grpic-del:" + i + ":" + k, "&times;", "Remove") + "</p>" + field(K + ".grImg", "", { type: "url", ph: "Picture link" }) + field(K + ".grAlt", "", { ph: "Describe the picture (alt text)", wrap: true }) +
+        field(K + ".grDesc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + field(K + ".grLand", "Landscape picture", { type: "check" }));
+    });
+    if (b.grPics.length < 3) h.push(btn("grpic-add:" + i, "+ Photo"));
     h.push('<p class="hint">Pills over the photo:</p>');
     b.grPills.forEach(function (p, k) {
       var K = P + ".grPills." + k;
@@ -3547,6 +3564,7 @@
     "blocks.N.msgs.N.text:gr": "The message. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.msgs.N.grQWho:gr": "For a reply to a message that isn't in this chat: who sent it. It shows as 'Reply to \"Luca\"'.",
     "blocks.N.msgs.N.grQText:gr": "The words of the message it's replying to.",
+    "blocks.N.msgs.N.vidMode:gr": "With a photo, 'A video' shows the picture as the video's still, with a play button over it. With no photo, 'A video that really plays' puts a real video in: paste its embed code or link.",
     "blocks.N.msgs.N.grOnce:gr": "A 'View Once' line under the photo or video, for one that disappears after it's opened.",
     "blocks.N.msgs.N.grMap:gr": "Makes the picture a shared location, with a yellow pin over it. Use a picture of the map, or describe the place in words.",
     "blocks.N.msgs.N.grLike:gr": "'Double tap to like' after the time, under their message.",
@@ -3560,6 +3578,8 @@
     "blocks.N.grDesc:grprof": "No picture? Describe it here instead, and the words show where the picture would be.",
     "blocks.N.grPortrait:grprof": "A tall photo, the way Grindr shows them.",
     "blocks.N.grLand:grprof": "Tick this if the picture is wider than it is tall.",
+    "blocks.N.grPics.N.grImg:grprof": "Another photo, shown when they scroll down the profile. " + PIC,
+    "blocks.N.grPics.N.grLand:grprof": "Tick this if the picture is wider than it is tall.",
     "blocks.N.grPills.N.text:grprof": "A little dark pill over the bottom of the photo, like 'Tapped you 1min ago', with a flame, an eye or no icon.",
     "blocks.N.scroll:grprof": "For a long profile. 'Scroll inside the phone' keeps it phone-sized and readers scroll the profile. 'Show it all' makes the phone as long as the profile.",
     "blocks.N.sub:grprof": "How far away they are, in the details, like '282 feet away'. Type anything you like. Leave it empty for none.",
@@ -5292,8 +5312,8 @@
         m = newMsg(who(em.textContent.replace(/:$/, ""), out).id, "");
         var pp = mk[1]; if (!is(pp, "p.photos.one")) no();
         var pk = kids(pp)[0];
-        if (is(pk, "span.photo")) { var ph = { url: "", alt: "", desc: "", land: false }; grPicBack(pk, ph, ["url", "alt", "desc", "land"]); m.photos.push(ph); }
-        else { dcVideoBack(pp, m, "dcVideoSrc", "dcVideoTitle"); m.vidMode = "real"; }
+        if (is(pk, "span.photo")) { var ph = { url: "", alt: "", desc: "", land: false }; grPicBack(pk, ph, ["url", "alt", "desc", "land"]); m.photos.push(ph); if (pp.classList.contains("video")) m.vidMode = "still"; }
+        else { if (pp.classList.contains("video")) no(); dcVideoBack(pp, m, "dcVideoSrc", "dcVideoTitle"); m.vidMode = "real"; }
         m.grMap = n.classList.contains("gr-map");
         if (is(mk[2], "p.gr-once")) m.grOnce = true;
       } else {
@@ -5325,8 +5345,10 @@
     if (!is(hd, "p.mob-header") || !is(ph, "div.gr-photo") || !is(inf, "div.gr-info")) no();
     var hk = kids(hd); if (!is(hk[0], "span.ic.ic-close")) no();
     b.grTag = hk[1] ? hk[1].textContent.replace(/^★ /, "") : "";
-    var pk = kids(ph); if (!is(pk[0], "p.photos.one")) no();
-    b.grPortrait = pk[0].classList.contains("portrait"); grPicBack(kids(pk[0])[0], b, GR_K);
+    var pk = kids(ph), pw = { "photos one": 1, "photos one portrait": 1, "photos two": 2, "photos three": 3, "photos four": 4 }[pk[0] && is(pk[0], "p") ? pk[0].className : ""];
+    if (!pw || kids(pk[0]).length !== pw) no();
+    b.grPortrait = pw === 1 ? pk[0].classList.contains("portrait") : true; b.grPics = [];
+    kids(pk[0]).forEach(function (sp, k) { if (!k) grPicBack(sp, b, GR_K); else { var x = {}; grPicBack(sp, x, GR_K); b.grPics.push(x); } });
     b.grPills = [];
     if (pk[1]) { if (!is(pk[1], "p.gr-pills")) no(); kids(pk[1]).forEach(function (s) { var ic = s.querySelector(".ic"), x = s.cloneNode(true), xi = x.querySelector(".ic"); if (xi) xi.remove(); b.grPills.push({ icon: ic ? (ic.classList.contains("ic-gr-eye") ? "eye" : "flame") : "", text: x.textContent.replace(/^ /, "") }); }); }
     var ik = kids(inf), nm = ik.shift(); if (!is(nm, "p.chat-name")) no();
@@ -8839,6 +8861,8 @@
       case "dcbtn-del": dcBtns(b).splice(n[1], 1); break;
       case "grpill-add": (b.grPills = b.grPills || []).push({ icon: "flame", text: "" }); break;
       case "grpill-del": b.grPills.splice(n[1], 1); break;
+      case "grpic-add": (b.grPics = b.grPics || []).push({ grImg: "", grAlt: "", grDesc: "", grLand: false }); break;
+      case "grpic-del": b.grPics.splice(n[1], 1); break;
       case "photo-add": m.photos.push({ url: "", alt: "", desc: "", land: false }); if (/^tb/.test(b.type) && (m.tbChain || []).length) tbMark(m, 0); break;
       case "photo-del": m.photos.splice(n[2], 1); if (/^tb/.test(b.type)) tbMark(m, n[2] + 1); break;
       case "face-add": (m.faces = m.faces || []).push(S.cast[0] ? S.cast[0].id : ""); break;

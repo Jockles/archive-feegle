@@ -186,6 +186,8 @@ window.FB_EXAMPLES = [
     label: "Grindr: a profile",
     cast: [{ name: "Luca", colour: "6" }],
     chat: { type: "grprof", from: "Luca", grAge: "27", grTag: "For You 23:59", grDesc: "Luca in a Montreal cap, grinning, a coffee in his hand",
+      grPics: [{ grImg: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", grAlt: "Luca's second photo: a blurry shot of a hockey game from the stands" },
+        { grImg: "https://images.squidge.org/images/2026/12/05/Cat3.jpg", grAlt: "Luca's third photo: a black and white cat holding out a paw on a cat tree", grLand: true }],
       grPills: [{ icon: "flame", text: "Tapped you 1min ago" }, { icon: "eye", text: "Viewed you 10min ago" }], grOnline: "Online Now", sub: "282 feet away", grLines: "Hockey fan \u00b7 5'11\" | 170 lb | Toned" },
     msgs: []
   },
