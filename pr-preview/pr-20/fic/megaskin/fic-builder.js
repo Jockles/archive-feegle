@@ -8099,7 +8099,7 @@
   function appHTML1(b) {
     var pov = char(b.pov);
     curAlts = altsOf(b);
-    povOwner = (b.type === "imsg" || b.type === "wa") && isProfile(pov) ? slugOf(pov) : "";
+    povOwner = (b.type === "imsg" || b.type === "wa") && isProfile(pov) && b.povCls !== false ? slugOf(pov) : "";
     if (b.type === "imsg") return imsgHTML(b);
     if (b.type === "wa") return waHTML(b);
     if (/^tw(thread|feed|one)$/.test(b.type) && twcYear(b)) return twcFeedHTML(b);
@@ -8170,6 +8170,10 @@
   // one chat's HTML into a block, or null if it isn't one this builder makes in just that way
   // a one-off already in the cast who looks different here (another colour or picture) is read as someone new
   var ownLooks = false;
+  // the words after WhatsApp's delivered and sent ticks are new: HTML from before them still reads
+  function tickless(b, x) { return b.type === "wa" ? x.split(WA_TICK_WORDS.delivered).join("").split(WA_TICK_WORDS.sent).join("") : x; }
+  // every chat read in, with what it has to build back to (checked again once all of them are read)
+  var READ_AS = [];
   function readChat(els, own) {
     ownLooks = !!own;
     // old style Tumblr had no checkmarks: any on an old post are left out
@@ -8188,7 +8192,13 @@
             if (!is(x, "span.name") || !h || !p.unknown) return;
             var v = h.textContent, mine = pv && pv !== slugOf(p), sv = (p.prof.saved || []).filter(function (y) { return y.owner === pv; })[0];
             // a profile with no CSS here yet goes by the name in its hidden text
-            if (!p.name.trim() || !mine && povNamed[p.id] && v !== p.name) { p.name = v; if (!mine) delete povNamed[p.id]; else povNamed[p.id] = true; }
+            if (!p.name.trim()) { p.name = v; if (mine) povNamed[p.id] = pv; }
+            else if (!mine && povNamed[p.id] && v !== p.name) {
+              // first seen on someone's phone, now with their own name: the earlier name becomes what that phone has them saved as
+              var was = povNamed[p.id];
+              if (!(p.prof.saved || []).some(function (y) { return y.owner === was; })) p.prof.saved.push({ owner: was, as: p.name, pic: "" });
+              p.name = v; delete povNamed[p.id];
+            }
             if (mine && !sv && v !== p.name) p.prof.saved.push({ owner: pv, as: v, pic: "" });
             p.orig = JSON.stringify(profileData(p));
           });
@@ -8211,8 +8221,8 @@
       });
       b.altPics = Object.keys(alts).map(function (id) { return nameOf(char(id)) + ": " + alts[id]; }).join("\n");
       // the words after WhatsApp's delivered and sent ticks are new: HTML from before them still reads
-      var tickless = function (x) { return b.type === "wa" ? x.split(WA_TICK_WORDS.delivered).join("").split(WA_TICK_WORDS.sent).join("") : x; };
-      if (canon(tickless(blockHTML(b))) === canon(tickless(html))) { ownLooks = false; return b; }
+      var want = canon(tickless(b, html));
+      if (canon(tickless(b, blockHTML(b))) === want) { ownLooks = false; READ_AS.push({ b: b, want: want, html: given.map(function (e) { return e.outerHTML; }).join("\n") }); return b; }
     } catch (e) { /* not one we can read */ }
     S.cast = JSON.parse(keep);
     return own ? (ownLooks = false, null) : readChat(given, true);
@@ -8589,11 +8599,18 @@
       else if (n.nodeType === 3) rest += esc(n.nodeValue);
     });
     flush();
-    return pieces.map(function (p) {
+    READ_AS = []; povNamed = {};
+    var read = pieces.map(function (p) {
       var html = p.html || p.els.map(function (e) { return e.outerHTML; }).join("\n");
       var older = p.els && renamedEls(p.els);
-      return old(html) || (p.els ? readChat(p.els) || older && readChat(older) : story(html)) || rawBlock(html);
-    }).reduce(function (all, b) {
+      var b = old(html) || (p.els ? readChat(p.els) || older && readChat(older) : story(html)) || rawBlock(html);
+      READ_AS.forEach(function (r) { if (r.b === b) r.html = html; });
+      return b;
+    });
+    // a chat read later can change someone a chat before it uses (like a name): any chat that no longer builds back the same stays as it was
+    READ_AS.forEach(function (r) { var i = read.indexOf(r.b); if (i >= 0 && canon(tickless(r.b, blockHTML(r.b))) !== r.want) read[i] = rawBlock(r.html); });
+    READ_AS = [];
+    return read.reduce(function (all, b) {
       // a run of writing with something else in it: the paragraphs that work as story text go in story text boxes
       if (b.type !== "raw") return all.concat([b]);
       var box = document.createElement("div"), out = [];
