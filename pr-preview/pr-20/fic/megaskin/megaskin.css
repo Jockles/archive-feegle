@@ -10342,6 +10342,25 @@
 /* a picture in a message (see CHAT PHOTOS in the Core part) */
 #workskin .dc .photos { max-width: 360px; overflow: hidden; border-radius: 0.5rem; }
 
+/* two to four pictures make Discord's mosaic: <p class="photos two">, photos three, or photos (no word) for four, with a photo span for each.
+   Two are squares side by side; three are one big square on the left with two small ones stacked on the right */
+#workskin .dc .photos.two .photo { padding-top: 49.5%; }
+
+#workskin .dc .photos.three .photo:first-of-type {
+  width: 66.33%;
+  padding-top: 66.33%;
+}
+
+#workskin .dc .photos.three .photo:nth-of-type(2),
+#workskin .dc .photos.three .photo:nth-of-type(3) {
+  width: 32.67%;
+  padding-top: 32.67%;
+}
+
+#workskin .dc .photos.three .photo:first-of-type img:not(.landscape) { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
+
+#workskin .dc .photos.two .photo img:not(.landscape) { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
+
 /* a big emoji sent on its own: <p class="msg in jumbo">🥹</p> */
 #workskin .dc .msg.jumbo { font-size: 3rem; line-height: 3.5rem; }
 
