@@ -698,7 +698,13 @@
         <span class="menu ic ic-dropdown">&#8964;</span>
       </p>
       <p class="text">Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. <span class="fake-link">#preseason</span></p>
-      <p class="photos"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"></p>
+      <p class="photos three">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"></span>
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Goalie.png" alt="A goalie in full kit at rookie camp"></span>
+        <span class="photo">
+          <span class="img-desc">[One skate, on its own, on an empty bench]</span>
+        </span>
+      </p>
       <div class="stats">
         <p class="stat comments"><span class="ic ic-tw-reply">&#128172;</span> 14<span class="hide"> replies</span></p>
         <p class="stat reposts"><span class="ic ic-tw-repost">&#8644;</span> 52<span class="hide"> retweets</span></p>
@@ -839,7 +845,13 @@
         &lt;span class="menu ic ic-dropdown"&gt;&amp;#8964;&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="text"&gt;Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. &lt;span class="fake-link"&gt;#preseason&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="photos"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"&gt;&lt;/p&gt;
+      &lt;p class="photos three"&gt;
+        &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"&gt;&lt;/span&gt;
+        &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Goalie.png" alt="A goalie in full kit at rookie camp"&gt;&lt;/span&gt;
+        &lt;span class="photo"&gt;
+          &lt;span class="img-desc"&gt;[One skate, on its own, on an empty bench]&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/p&gt;
       &lt;div class="stats"&gt;
         &lt;p class="stat comments"&gt;&lt;span class="ic ic-tw-reply"&gt;&amp;#128172;&lt;/span&gt; 14&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
         &lt;p class="stat reposts"&gt;&lt;span class="ic ic-tw-repost"&gt;&amp;#8644;&lt;/span&gt; 52&lt;span class="hide"&gt; retweets&lt;/span&gt;&lt;/p&gt;
@@ -1444,7 +1456,7 @@
 
 <h4 id="s12-2-12">12.2.12 2016-19 Images and Links</h4>
 
-<p>A picture goes under the words in a <code>photos</code>, with rounded corners and a thin border, like Zim's rookie camp picture in the timeline at the top of this half. One picture per tweet:</p>
+<p>A picture goes under the words in a <code>photos</code>, with rounded corners and a thin border, like this one of Zim's. A single picture goes straight in the <code>photos</code>:</p>
 
 <div class="mob twc16 post">
   <p class="text">Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. <span class="fake-link">#preseason</span></p>
@@ -1473,7 +1485,32 @@
 
 <p>2012-15 has no link cards, the same as pictures, because the timeline didn't show them then.</p>
 
-<h5 id="s12-2-12-1">12.2.12.1 Videos</h5>
+<h5 id="s12-2-12-1">12.2.12.1 Two to Four Pictures</h5>
+
+<p>For two to four pictures, add how many there are after <code>photos</code> (<code>two</code>, <code>three</code> or <code>four</code>), and put each picture in a <code>photo</code> span, the same as on Twitter/X. Here's Zim's from the timeline at the top of this half:</p>
+
+<div class="mob twc16 post">
+  <p class="text">Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. <span class="fake-link">#preseason</span></p>
+  <p class="photos three">
+    <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"></span>
+    <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Goalie.png" alt="A goalie in full kit at rookie camp"></span>
+    <span class="photo">
+      <span class="img-desc">[One skate, on its own, on an empty bench]</span>
+    </span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="photos three"&gt;
+  &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"&gt;&lt;/span&gt;
+  &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Goalie.png" alt="A goalie in full kit at rookie camp"&gt;&lt;/span&gt;
+  &lt;span class="photo"&gt;
+    &lt;span class="img-desc"&gt;[One skate, on its own, on an empty bench]&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p><code>two</code> puts them side by side, <code>three</code> puts one tall picture on the left and two stacked on the right, and <code>four</code> makes a square of four. The whole grid gets the rounded edge, with thin gaps between the pictures. The pictures are cropped to fit their tiles, so add <code>class="landscape"</code> to one that's wider than it is tall, and it's cropped at the sides instead. A described picture (<code>img-desc</code>) works in a tile too, like Zim's skate.</p>
+
+<h5 id="s12-2-12-2">12.2.12.2 Videos</h5>
 
 <p>Twitter had its own videos from 2015, so 2016-19 tweets can have one. Add <code>video</code> to the <code>photos</code> and put the video's still picture inside it, and it gets a play button in the middle, like Ilya's reply in the tweet at the top of this half:</p>
 
