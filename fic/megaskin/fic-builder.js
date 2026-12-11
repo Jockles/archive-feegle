@@ -1735,7 +1735,7 @@
     var phs = m.fbBg ? [] : (m.photos || []).slice(0, m.fbCarousel ? 10 : 4);
     // a video: a still with a play button (the first photo), or one that really plays, then what happens in it
     if (!m.fbBg && m.vidMode) {
-      var vcls = '<p class="photos one video' + (m.fbPortrait ? " portrait" : "") + '">', v1 = phs[0], vu = v1 && picUrl(v1.url), vt = fbVideoTag(m);
+      var vcls = '<p class="photos one video' + (m.fbPortrait ? " portrait" : "") + '">', v1 = phs[0], vu = v1 && picUrl(v1.url), vt = rdFrame(fbVideoTag(m));
       if (m.vidMode === "real" && vt) L.push(vcls + vt + "</p>");
       else if (m.vidMode === "still" && v1) L.push(vcls + '<span class="photo">' + (vu ? '<img src="' + esc(vu) + '" alt="' + esc(t(v1.alt)) + '">' : '<span class="img-desc">[' + esc(t(v1.desc) || "A video") + "]</span>") + "</span></p>");
       if (t(m.vDesc)) L.push('<p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>");
@@ -2384,11 +2384,18 @@
       // in a group, a name over each run of messages from someone else
       else if (b.group && !out && last !== m.from) body.push('<p class="who">' + fbName(c) + "</p>");
       last = m.from;
-      to.push('<div class="msg ' + (out ? "out" : "in") + '">');
-      if (m.call) ind(callBox(m, "fbm", b.group ? nameOf(c) : ""), 1).forEach(function (l) { to.push(l); }); // a call: its box instead of the words
-      else to.push('  <p>' + hideLabel(nameOf(c)) + symbols(mailFmt(t(m.text))) + "</p>");
-      if (t(m.waReacts)) to.push('  <p class="reacts"><span class="hide">[Reaction: </span>' + symbols(esc(t(m.waReacts))) + '<span class="hide">]</span></p>');
-      to.push("</div>");
+      var side = out ? "out" : "in", rx = t(m.waReacts) ? '<p class="reacts"><span class="hide">[Reaction: </span>' + symbols(esc(t(m.waReacts))) + '<span class="hide">]</span></p>' : "";
+      var phs = m.call ? [] : shownPhotos(m), gal = phs.length || !m.call && realVideo(m), card = !m.call && hasLink(m), said = !m.call && t(m.text);
+      // the words, then the pictures (a gallery of their own), then a link card; the reaction goes on the last bubble
+      if (m.call || said || !gal && !card) {
+        to.push('<div class="msg ' + side + '">');
+        if (m.call) ind(callBox(m, "fbm", b.group ? nameOf(c) : ""), 1).forEach(function (l) { to.push(l); }); // a call: its box instead of the words
+        else to.push('  <p>' + hideLabel(nameOf(c)) + symbols(mailFmt(t(m.text))) + "</p>");
+        if (rx && !gal) to.push("  " + rx);
+        to.push("</div>");
+      }
+      if (gal) chatGallery("fbm", "msg " + side + " gallery", hideLabel(nameOf(c)), phs, rx, null, m).forEach(function (l) { to.push(l); });
+      if (card) chatLinkCard(m, side, said || gal ? "" : nameOf(c), true).forEach(function (l) { to.push(l); });
       var seen = fbmSeen(m);
       if (seen.length) { endRow(); last = ""; body.push('<p class="status"><span class="hide">[Seen by </span>' + seen.map(function (x) { return circle("avatar", x); }).join('<span class="hide">, </span>') + '<span class="hide">]</span></p>'); }
     });
@@ -2470,12 +2477,13 @@
   // a link card in an iMessage or Twitter/X DM: the page's picture, its title and its website, each on a line.
   // A card on its own has a hidden name line first; one under the person's own words doesn't need it
   function hasLink(m) { var k = m.link; return !!(k && (t(k.title) || t(k.url) || picUrl(k.img || "") || t(k.imgdesc))); }
-  function chatLinkCard(m, side, name) {
-    var k = m.link, u = picUrl(k.img || ""), L = [];
+  // (fbm: Messenger's, with the picture's words in an img-desc, and the title a real link if it has an address)
+  function chatLinkCard(m, side, name, fbm) {
+    var k = m.link, u = picUrl(k.img || ""), L = [], href = fbm ? picUrl(k.href || "") : "";
     if (name) L.push('<p class="hide"><em>' + esc(name) + ":</em></p>");
     if (u) L.push('<p class="link-img"><img src="' + esc(u) + '" alt="' + esc(t(k.alt)) + '"></p>');
-    else if (t(k.imgdesc)) L.push('<p class="link-img text">[' + esc(t(k.imgdesc)) + "]</p>");
-    if (t(k.title)) L.push('<p class="link-title">' + esc(t(k.title)) + "</p>");
+    else if (t(k.imgdesc)) L.push(fbm ? '<p class="link-img"><span class="img-desc">[' + esc(t(k.imgdesc)) + "]</span></p>" : '<p class="link-img text">[' + esc(t(k.imgdesc)) + "]</p>");
+    if (t(k.title)) L.push('<p class="link-title">' + (href ? '<a href="' + esc(href) + '">' + esc(t(k.title)) + "</a>" : esc(t(k.title))) + "</p>");
     if (t(k.url)) L.push('<p class="link-url">' + esc(t(k.url).replace(/^https?:\/\//, "").replace(/\/.*$/, "")) + "</p>");
     return ['<div class="link-card ' + side + '">'].concat(ind(L, 1), ["</div>"]);
   }
@@ -2483,8 +2491,9 @@
     var ks = kids(d), name = "", k = { url: "", showUrl: false, title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" };
     if (is(ks[0], "p.hide")) { var em = ks.shift().querySelector("em"); if (!em) no(); name = em.textContent.replace(/:$/, ""); }
     if (is(ks[0], "p.link-img.text")) k.imgdesc = words(ks.shift()).replace(/^\[|\]$/g, "");
+    else if (is(ks[0], "p.link-img") && is(kids(ks[0])[0], "span.img-desc")) k.imgdesc = words(ks.shift()).replace(/^\[|\]$/g, "");
     else if (is(ks[0], "p.link-img")) { var im = ks.shift().querySelector("img"); if (!im) no(); k.img = im.getAttribute("src"); k.alt = im.getAttribute("alt") || ""; }
-    if (is(ks[0], "p.link-title")) k.title = ks.shift().textContent;
+    if (is(ks[0], "p.link-title")) { var tl = ks.shift(), ta = tl.querySelector(":scope > a"); if (ta) { k.href = ta.getAttribute("href") || ""; if (tl.children.length !== 1) no(); } k.title = tl.textContent; }
     if (is(ks[0], "p.link-url")) k.url = ks.shift().textContent;
     if (ks.length) no();
     return { name: name, link: k };
@@ -3813,7 +3822,13 @@
     if (m.open && dc && !noteRow(m)) h.push(dcExtras(b, bi, m, mi, P));
     else if (m.open && b.type === "gr" && !noteRow(m)) h.push(grExtras(b, bi, m, mi, P));
     else if (m.open && b.type === "fbm" && !noteRow(m)) h.push('<div class="fb-extras">' +
-      '<div class="fb-row">' + field(P + ".waReacts", "Reaction", { ph: "😆", cls: "fb-emoji" }) + field(P + ".seenBy", "Seen by", { ph: "Rose" }) + "</div>" + callFields(P, m, "fbm") + "</div>");
+      '<div class="fb-row">' + field(P + ".waReacts", "Reaction", { ph: "😆", cls: "fb-emoji" }) + field(P + ".seenBy", "Seen by", { ph: "Rose" }) + "</div>" + callFields(P, m, "fbm") +
+      (m.call ? "" : chatPicFields(P, bi, mi, m, false) + (!m.link ? btn("link-add:" + bi + ":" + mi, "+ Link card") :
+        '<div class="fb-acct"><p class="hint">Link card (under the message, or on its own with no words): ' + btn("link-del:" + bi + ":" + mi, "Remove") + "</p>" +
+        field(P + ".link.url", "", { ph: "Website shown on it (yelp.ca)", wrap: true }) + field(P + ".link.title", "", { ph: "The page's title", wrap: true }) +
+        field(P + ".link.href", "", { type: "url", ph: "Its address, to make the title a real link (optional)", wrap: true }) +
+        field(P + ".link.img", "", { type: "url", ph: "Picture link", wrap: true }) + field(P + ".link.alt", "", { ph: "Describe the picture (alt text)", wrap: true }) +
+        field(P + ".link.imgdesc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + "</div>")) + "</div>");
     else if (m.open && !noteRow(m)) {
       // in the order the message shows them: what's above the bubble, then what's in it, then what's under it
       var me = m.from === b.pov, imsg = !wa && !dm && !ig;
@@ -3839,18 +3854,7 @@
         if (m.call) h.push(field(P + ".missed", "Missed call", { type: "check", re: true }) + (m.missed ? "" : field(P + ".callLen", "How long", { ph: "44 secs" })));
         h.push(field(P + ".contact", "Shared contact", { type: "select", re: true, options: [["", "None"]].concat(castOptions()) }));
       }
-      h.push('<p class="hint">Pictures (up to four' + (wa ? "; with pictures, the message text becomes the caption" : "") + "):</p>");
-      photoBoxes(m).forEach(function (p, k) {
-        var K = P + ".photos." + k;
-        h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + photoDel(bi, mi, k, p) + "</div>" +
-          field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) +
-          field(K + ".land", "Landscape picture", { type: "check" }) + "</div>");
-      });
-      h.push(photoAdd(bi, mi, m, 4));
-      // a video, either way, in every chat
-      h.push(field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button, or described in words starting with Video: (one picture)"], ["real", "A video that really plays (its embed code or link)"]] }));
-      if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
-        field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" }));
+      h.push(chatPicFields(P, bi, mi, m, wa));
       if (ig) {
         // what's shared in the message: only one of these, and picking one brings up its boxes
         var kind = igdmKind(m);
@@ -4022,6 +4026,21 @@
   }
   function castOptions() { return S.cast.map(function (c) { return [c.id, nameOf(c)]; }); }
   // the picture boxes: with no pictures yet, the first box is already there to type a link in, and "+ Picture" adds more
+  // a chat message's pictures (up to four) and a video, either way, in every chat
+  function chatPicFields(P, bi, mi, m, wa) {
+    var h = ['<p class="hint">Pictures (up to four' + (wa ? "; with pictures, the message text becomes the caption" : "") + "):</p>"];
+    photoBoxes(m).forEach(function (p, k) {
+      var K = P + ".photos." + k;
+      h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + photoDel(bi, mi, k, p) + "</div>" +
+        field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) +
+        field(K + ".land", "Landscape picture", { type: "check" }) + "</div>");
+    });
+    h.push(photoAdd(bi, mi, m, 4));
+    h.push(field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button, or described in words starting with Video: (one picture)"], ["real", "A video that really plays (its embed code or link)"]] }));
+    if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
+      field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" }));
+    return h.join("");
+  }
   function photoBoxes(m) { return m.photos.length ? m.photos : [null]; }
   function photoDel(bi, mi, k, p) { return p ? btn("photo-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") : ""; }
   function photoAdd(bi, mi, m, max) { return m.photos.length && m.photos.length < max ? btn("photo-add:" + bi + ":" + mi, "+ Picture") : ""; }
@@ -7526,9 +7545,27 @@
     }
     var rows = 0, plainIn = 0, rowWho = null, callers = [], mine = [];
     function msgBack(n) {
-      if (!is(n, "div.msg")) no();
+      if (!is(n, "div.msg, div.link-card")) no();
       var mk = kids(n), out = n.classList.contains("out"); if (!out && !n.classList.contains("in")) no();
-      var m;
+      var m, prev = b.msgs[b.msgs.length - 1];
+      // a link card: on its own (with a hidden name), or under the message before it
+      if (is(n, "div.link-card")) {
+        var lc = chatLinkBack(n);
+        if (!lc.name) { if (!prev || prev.from === "sys" || prev.link || prev.call || t(prev.waReacts) || (prev.from === b.pov) !== out) no(); prev.link = lc.link; return; }
+        m = newMsg((out ? char(b.pov) || who(lc.name) : who(lc.name)).id, ""); m.link = lc.link;
+        if (out && !char(b.pov)) b.pov = m.from;
+        if (rowWho) { if (out || char(m.from) !== rowWho) no(); } else if (!out) plainIn++;
+        b.msgs.push(m); return;
+      }
+      // pictures or a video: a gallery of their own, with the hidden name first
+      if (n.classList.contains("gallery")) {
+        var g = galleryBack(n, "fbm"); if (!g.name) no();
+        if (out && !char(b.pov)) b.pov = who(g.name).id;
+        m = newMsg((out ? char(b.pov) : who(g.name)).id, ""); galleryInto(m, g);
+        if (rowWho) { if (out || char(m.from) !== rowWho) no(); } else if (!out) plainIn++;
+        if (g.rest[0]) { if (!is(g.rest[0], "p.reacts") || g.rest[1]) no(); var gr = g.rest[0].cloneNode(true); gr.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); m.waReacts = gr.textContent; }
+        b.msgs.push(m); return;
+      }
       if (is(mk[0], "div.call")) {
         // a call has no hidden name: it's the row's person, or the phone owner's, or (in a chat between two) the other person, found at the end
         m = newMsg("", ""); callBack(mk[0], m, "fbm"); delete m.callFrom;
@@ -7557,10 +7594,15 @@
       if (is(n, "div.row")) {
         var rk = kids(n), j = 0, av = rk[j++]; if (!is(av, "p.avatar")) no();
         var wl = null; if (is(rk[j], "p.who")) { b.group = true; known.push(wl = personIn(rk[j++])); }
-        var first = rk[j]; if (!is(first, "div.msg.in")) no();
+        var first = rk[j]; if (!is(first, "div.msg.in, div.link-card.in")) no();
         // whose row it is: the first hidden name in it (a call has none), or in a chat between two, the person in the header
         var fl = "";
-        rk.slice(j).some(function (x) { var xk = kids(x)[0]; if (is(xk, "div.call")) return false; fl = labelOf(inl(xk)) || no(); return true; });
+        rk.slice(j).some(function (x) {
+          var xk = kids(x)[0]; if (is(xk, "div.call")) return false;
+          if (is(xk, "p.hide")) { var xe = xk.querySelector("em"); if (!xe) no(); fl = xe.textContent.replace(/:$/, ""); return true; }
+          if (is(x, "div.link-card")) return false;
+          fl = labelOf(inl(xk)) || no(); return true;
+        });
         rowWho = fl ? who(fl) : wl || !b.group && (known[0] || b.title) ? known[0] || personByName(b.title, true) : picPerson(av); looks(rowWho, av); rows++;
         if (canon(pfpLine(rowWho)) !== canon(av.outerHTML)) no();
         rk.slice(j).forEach(msgBack); rowWho = null;
@@ -9020,7 +9062,7 @@
   });
   // every box of words shown in the skin, but not links, picture or video descriptions, emoji and letter picks,
   // or the cast (a profile's names go in its CSS, which can't hold them)
-  var NOT_WORDS = /^(url|pic|wallpic|dctagpic|alt|grAlt|fbLAlt|vAlt|postAlt|photoAlt|callVideoAlt|desc|grDesc|fbLImgDesc|vDesc|postDesc|imgdesc|altPics|dcEmojis|emoji|dctagemoji|fbReacts|reacts|waReacts|initials|rdSubIni|postIni|rows|fbLHref|fbLImg|tbLHref|tbLImg|tbLAlt|tbLImgDesc|grImg|rdBanner|vUrl|vPic|dcVideoSrc|callVideo|callVideoSrc|photo)$/;
+  var NOT_WORDS = /^(url|pic|wallpic|dctagpic|alt|grAlt|fbLAlt|vAlt|postAlt|photoAlt|callVideoAlt|desc|grDesc|fbLImgDesc|vDesc|postDesc|imgdesc|altPics|dcEmojis|emoji|dctagemoji|fbReacts|reacts|waReacts|initials|rdSubIni|postIni|rows|fbLHref|href|fbLImg|tbLHref|tbLImg|tbLAlt|tbLImgDesc|grImg|rdBanner|vUrl|vPic|dcVideoSrc|callVideo|callVideoSrc|photo)$/;
   function speechBox(el) {
     var p = el.getAttribute("data-bind") || "";
     return el.type !== "url" && !/^cast\./.test(p) && !NOT_WORDS.test(p.split(".").pop());

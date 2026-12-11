@@ -757,8 +757,11 @@ window.FB_EXAMPLES = [
     cast: [{ name: "Ilya", colour: "8" }, { name: "Rose", colour: "3", initials: "RL" }, { name: "Shane", colour: "5" }],
     chat: { type: "fbm", pov: "Ilya", title: "Rose Landry", sub: "Active now", online: true, bar: "typed", barText: "fine. churros", cursor: true },
     msgs: [["sys", "Today 09:41"], ["Rose", "are you coming to set tonight"], ["Rose", "bring snacks. real ones"],
-      ["Ilya", "I bring chips", { waReacts: "\ud83d\ude06" }], ["Ilya", "and Shane, who is also a snack", { seenBy: "Rose" }],
-      ["Rose", "absolutely not", { waReacts: "\u2764\ufe0f" }], ["Rose", "", { call: "video", missed: true, callLen: "09:52", callBack: true }]]
+      ["Ilya", "I bring chips", { waReacts: "\ud83d\ude06" }], ["Ilya", "and Shane, who is also a snack"],
+      ["Ilya", "", { seenBy: "Rose", photos: [{ url: "https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg", alt: "A toasted sandwich and red cabbage on a plate" },
+        { url: "https://images.squidge.org/images/2026/12/05/Garden_Strawberries_in_Germany.jpg", alt: "A glass bowl full of strawberries" }] }],
+      ["Rose", "absolutely not", { waReacts: "\u2764\ufe0f" }],
+      ["Rose", "", { link: { url: "yelp.ca", showUrl: false, title: "The best churros in Montreal", desc: "", img: "", alt: "", video: "", imgdesc: "A tray of churros with a pot of chocolate sauce" } }], ["Rose", "", { call: "video", missed: true, callLen: "09:52", callBack: true }]]
   },
   {
     label: "Classic Facebook: a feed",
