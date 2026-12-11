@@ -128,8 +128,10 @@
       <li><a href="#s10-7-9">10.7.9 Edited Messages</a></li>
       <li><a href="#s10-7-10">10.7.10 Voice Messages</a></li>
       <li><a href="#s10-7-11">10.7.11 Pictures in DMs</a></li>
-      <li><a href="#s10-7-12">10.7.12 Link Cards</a></li>
-      <li><a href="#s10-7-13">10.7.13 Group Chats</a></li>
+      <li><a href="#s10-7-12">10.7.12 More Than One Photo</a></li>
+      <li><a href="#s10-7-13">10.7.13 Videos</a></li>
+      <li><a href="#s10-7-14">10.7.14 Link Cards</a></li>
+      <li><a href="#s10-7-15">10.7.15 Group Chats</a></li>
     </ul>
   </li>
   <li><a href="#s10-8">10.8 A Part on Its Own</a></li>
@@ -2307,7 +2309,7 @@
 
 <pre><code>&lt;p class="text"&gt;Metros captain Shane Hollander skips media day for the second year running. &lt;span class="fake-link"&gt;mtlsportsdesk.com/metros-media-day&lt;/span&gt;&lt;/p&gt;</code></pre>
 
-<p>For the preview card Twitter/X shows under a link, add a <code>link-card</code> after the text. Inside go the page's picture in <code>link-img</code>, its title in <code>link-title</code>, and the website in <code>link-url</code>. It's the same card as in DMs (see <a href="twitter-x.html#s10-7-12">Link Cards</a>):</p>
+<p>For the preview card Twitter/X shows under a link, add a <code>link-card</code> after the text. Inside go the page's picture in <code>link-img</code>, its title in <code>link-title</code>, and the website in <code>link-url</code>. It's the same card as in DMs (see <a href="twitter-x.html#s10-7-14">Link Cards</a>):</p>
 
 <div class="tw-feed app">
   <div class="app-screen">
@@ -2679,7 +2681,7 @@
 <ul>
   <li>The name and handle are typed, so they show whether the workskin is on or off, with no hidden copy needed.</li>
   <li>A wide picture needs <code>class=&quot;landscape&quot;</code> on the picture tag, like Mar's, or it won't fill its circle.</li>
-  <li>In a group DM, a stranger's picture goes in the <code>avatar</code> at the start of their <code>row</code>, the same way, with their name typed in the <code>who</code> line (see <a href="twitter-x.html#s10-7-13">Group Chats</a>, below).</li>
+  <li>In a group DM, a stranger's picture goes in the <code>avatar</code> at the start of their <code>row</code>, the same way, with their name typed in the <code>who</code> line (see <a href="twitter-x.html#s10-7-15">Group Chats</a>, below).</li>
 </ul>
 
 </details>
@@ -2725,6 +2727,12 @@
         <span class="photo">
           <span class="img-desc">[A photo of Ilya pulling a face at the camera]</span>
         </span>
+      </p>
+    </div>
+    <div class="msg in gallery">
+      <p class="hide"><em>Shane:</em></p>
+      <p class="photos one video">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: the goal Ilya was tweeting about, filmed off the TV"></span>
       </p>
     </div>
 
@@ -2804,6 +2812,12 @@
         &lt;span class="photo"&gt;
           &lt;span class="img-desc"&gt;[A photo of Ilya pulling a face at the camera]&lt;/span&gt;
         &lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg in gallery"&gt;
+      &lt;p class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt;&lt;/p&gt;
+      &lt;p class="photos one video"&gt;
+        &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: the goal Ilya was tweeting about, filmed off the TV"&gt;&lt;/span&gt;
       &lt;/p&gt;
     &lt;/div&gt;
 
@@ -3300,9 +3314,96 @@
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>A video goes in the same way, with <code>video</code> added to the <code>photos one</code> line. It can be a still with a play button, or the real video (see <a href="core.html#videos">Videos</a>).</p>
 
-<h4 id="s10-7-12">10.7.12 Link Cards</h4>
+<h4 id="s10-7-12">10.7.12 More Than One Photo</h4>
+
+<p>To send a few photos at once, swap <code>one</code> for how many there are, and put a <code>photo</code> span in for each one. Here are two of Shane's:</p>
+
+<div class="mob twdm">
+  <div class="mob-body">
+    <div class="msg in gallery">
+      <p class="hide"><em>Shane:</em></p>
+      <p class="photos two">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/captainmack.jpg" alt="Macklin Celebrini at the IHF Worlds, dressed in his red jersey and black helmet. He's surrounded by sparkles, a red vignette, and hearts containing the Canadian flag"></span>
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of a hockey game"></span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg in gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos two"&gt;
+    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/captainmack.jpg" alt="Macklin Celebrini at the IHF Worlds, dressed in his red jersey and black helmet. He's surrounded by sparkles, a red vignette, and hearts containing the Canadian flag"&gt;&lt;/span&gt;
+    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of a hockey game"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p><code>photos two</code> puts them side by side, <code>photos three</code> puts one tall photo on the left and two stacked on the right, and <code>photos</code> with no number word makes a grid of four. The photos are cropped to fit their tiles, so add <code>class="landscape"</code> to a picture that's wider than it is tall, and it's cropped at the sides instead of the top and bottom.</p>
+
+<h4 id="s10-7-13">10.7.13 Videos</h4>
+
+<p>A video goes in the same way as a photo, with <code>video</code> added to the <code>photos one</code> line. The quick way is a still: a picture from the video, with a play button over it, like Shane's in the DM at the top of this section. Start its alt text with "Video:" so screen readers say what it is:</p>
+
+<div class="mob twdm">
+  <div class="mob-body">
+    <div class="msg in gallery">
+      <p class="hide"><em>Shane:</em></p>
+      <p class="photos one video">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: the goal Ilya was tweeting about, filmed off the TV"></span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg in gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: the goal Ilya was tweeting about, filmed off the TV"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>If you'd rather describe the video than show a still, put an <code>img-desc</code> in the <code>photo</code> instead, starting with "Video:". The play button sits above the words:</p>
+
+<div class="mob twdm">
+  <div class="mob-body">
+    <div class="msg out gallery">
+      <p class="hide"><em>Ilya:</em></p>
+      <p class="photos one video">
+        <span class="photo">
+          <span class="img-desc">[Video: Ilya doing his goal celebration again, in his kitchen, for Shane]</span>
+        </span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;span class="photo"&gt;
+      &lt;span class="img-desc"&gt;[Video: Ilya doing his goal celebration again, in his kitchen, for Shane]&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: a real video readers can play</summary>
+
+<p>For a video that plays in the chat, put the video's own embed code (its <code>iframe</code>) or a <code>video</code> tag straight inside the <code>photos one video</code> line, in place of the <code>photo</code> span. It plays in a wide 16:9 box, with no play button over it, because the video has its own. Add a <code>video-desc</code> line after it saying what's in it, for readers who can't play it (see <a href="core.html#s2-2-6">Video Descriptions</a>):</p>
+
+<pre><code>&lt;div class="msg out gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;iframe src="https://player.vimeo.com/video/..." frameborder="0" title="..."&gt;&lt;/iframe&gt;
+  &lt;/p&gt;
+  &lt;p class="video-desc"&gt;[Video: ...]&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+
+<h4 id="s10-7-14">10.7.14 Link Cards</h4>
 
 <p>When someone sends a link, Twitter/X shows a preview card under the message, in a box with a thin border. Put the link in the message, in a <code>fake-link</code> span, then add a <code>link-card</code> straight after it, with <code>in</code> or <code>out</code> to match the message. Inside go the page's picture in a <code>link-img</code> line, its title in <code>link-title</code>, and the website in <code>link-url</code>:</p>
 
@@ -3326,7 +3427,7 @@
 
 <p>The picture has to be hosted somewhere else, like any other picture, with a description in its <code>alt</code>.</p>
 
-<h4 id="s10-7-13">10.7.13 Group Chats</h4>
+<h4 id="s10-7-15">10.7.15 Group Chats</h4>
 
 <p>For a group DM, put the group's name and picture in the header. Then each run of messages from one person goes in a <code>row</code>, with their round <code>avatar</code> picture first, then their name in a <code>who</code> line, then their messages. The picture sits beside the last message of the run, the way it does in the app:</p>
 
