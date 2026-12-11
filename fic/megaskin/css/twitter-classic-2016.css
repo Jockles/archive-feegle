@@ -130,6 +130,21 @@
   border-radius: 14px;
 }
 
+/* a video (see VIDEOS in the core). A still with a play button: <p class="photos video"><img src="..." alt="..."></p>
+   A real video: its iframe or video tag in place of the img: <p class="photos video"><iframe src="..."></iframe></p> */
+#workskin .twc16 .photos.video:has(> img) { display: table; position: relative; }
+
+#workskin .twc16 .photos.video iframe,
+#workskin .twc16 .photos.video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  border: 1px solid #e6ecf0;
+  border-radius: 14px;
+}
+
 /* a link card in a tweet: the page's picture on top, then its title and address, in a rounded box
    <div class="link-card">
      <p class="link-img"><img src="..." alt="..."></p>
@@ -426,6 +441,10 @@
 
 #workskin .twc16.theme-dark .photos img,
 #workskin .twc16-feed.theme-dark .photos img,
+#workskin .twc16.theme-dark .photos iframe,
+#workskin .twc16-feed.theme-dark .photos iframe,
+#workskin .twc16.theme-dark .photos video,
+#workskin .twc16-feed.theme-dark .photos video,
 #workskin .twc16.theme-dark .counts,
 #workskin .twc16-feed.theme-dark .counts,
 #workskin .twc16.theme-dark .quote,
