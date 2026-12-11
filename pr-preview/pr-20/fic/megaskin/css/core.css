@@ -553,7 +553,8 @@
   text-decoration: none;
 }
 
-/* a described still gets the play button too, above the words: <p class="photos one video"><span class="photo"><span class="img-desc">[...]</span></span></p>, or the img-desc in a link card's link-img */
+/* a video described in words gets the play button too, above the words, in a post or a chat message:
+   <p class="photos one video"><span class="photo"><span class="img-desc">[Video: ...]</span></span></p>, or the img-desc in a post's link card link-img */
 #workskin .fb .photos.video .photo:has(> .img-desc),
 #workskin .fb .link-img.video:has(> .img-desc),
 #workskin .rd .photos.video .photo:has(> .img-desc),
@@ -562,12 +563,14 @@
 #workskin .fb .photos.video .photo .img-desc,
 #workskin .fb .link-img.video .img-desc,
 #workskin .rd .photos.video .photo .img-desc,
-#workskin .rd .link-img.video .img-desc { padding-top: 72px; }
+#workskin .rd .link-img.video .img-desc,
+#workskin .msg .photos.one.video .photo .img-desc { padding-top: 72px; }
 
 #workskin .fb .photos.video .photo:has(> .img-desc)::after,
 #workskin .fb .link-img.video:has(> .img-desc)::after,
 #workskin .rd .photos.video .photo:has(> .img-desc)::after,
-#workskin .rd .link-img.video:has(> .img-desc)::after {
+#workskin .rd .link-img.video:has(> .img-desc)::after,
+#workskin .msg .photos.one.video .photo:has(> .img-desc)::after {
   content: "";
   position: absolute;
   top: 16px;
