@@ -565,22 +565,109 @@
   padding: 50% 0 0 0;
 }
 
-#workskin .tb .tb-row.two .photo img {
+#workskin .tb .tb-row.two .photo ~ .photo,
+#workskin .tb .tb-row.three .photo ~ .photo { margin-left: 4px; }
+
+#workskin .tb .tb-row.three .photo {
+  height: 0;
+  padding: 33.33% 0 0 0;
+}</code></pre>
+
+<p>Two side by side are squares, and so are three side by side, with a <code>4px</code> gap between them.</p>
+
+<details>
+<summary>How it works: making a square</summary>
+
+<p>A box with no height and <code>padding-top: 50%</code> is as tall as half the row is wide, so two of them side by side are square, whatever is inside them. Three take <code>33.33%</code> each, a third of the row. The gap goes on the left of every picture except the first: <code>~</code> means "any picture after another one in the same row". The grey background only shows while a picture is loading.</p>
+
+</details>
+
+<h4>Row Shapes</h4>
+
+<pre><code>#workskin .tb .tb-row.wide .photo {
+  height: 0;
+  padding: 56.25% 0 0 0;
+}
+
+#workskin .tb .tb-row.two.wide .photo { padding-top: 28.13%; }
+
+#workskin .tb .tb-row.three.wide .photo { padding-top: 18.75%; }
+
+#workskin .tb .tb-row.two.tall .photo { padding-top: 62.5%; }
+
+#workskin .tb .tb-row.three.tall .photo { padding-top: 41.67%; }</code></pre>
+
+<p><code>wide</code> on a row makes its boxes about 16:9, like the screencaps in a gifset, and <code>tall</code> makes them about 4:5, for portrait art. A row of one with <code>wide</code> is a fixed 16:9 box.</p>
+
+<details>
+<summary>How it works: every box in a set the same height</summary>
+
+<p>The padding is worked out from the width of the whole row, so each number is the box's shape divided by how many share the row: 16:9 is <code>56.25%</code> on its own, <code>28.13%</code> for two and <code>18.75%</code> for three. That makes every box in a row the same height, so a set of one, then three, then two lines up like Tumblr's. Square is the default, so it has no word of its own.</p>
+
+</details>
+
+<h4>Cropping the Picture</h4>
+
+<details>
+<summary>The CSS for cropping</summary>
+
+<pre><code>#workskin .tb .tb-row.two .photo img,
+#workskin .tb .tb-row.three .photo img,
+#workskin .tb .tb-row.wide .photo img {
   position: absolute;
   top: -9999px;
   bottom: -9999px;
   left: 0;
   margin: auto 0;
+}
+
+#workskin .tb .tb-row.two .photo img.landscape,
+#workskin .tb .tb-row.three .photo img.landscape,
+#workskin .tb .tb-row.wide .photo img.landscape {
+  top: 0;
+  bottom: auto;
+  right: -9999px;
+  left: -9999px;
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
 }</code></pre>
 
-<p>Two side by side are squares.</p>
+</details>
+
+<p>The picture fills its box, and anything that doesn't fit is cropped off.</p>
 
 <details>
-<summary>How it works: making a square and cropping the picture</summary>
+<summary>How it works: cropping the picture</summary>
 
-<p>A box with no height and <code>padding-top: 50%</code> is as tall as half the row is wide, so it's square, whatever is inside it. The picture is pinned in the middle of the box and anything sticking out of the top and bottom is hidden, the same cropping trick as the Twitter/X photos (see <a href="twitter-x-css.html#heading">Pictures and Videos</a>). <code>landscape</code> swaps it round for a wide picture, so it's as tall as the box and the sides get cropped instead. The grey background only shows while a picture is loading.</p>
+<p>The picture is pinned in the middle of the box and anything sticking out of the top and bottom is hidden, the same cropping trick as the Twitter/X photos (see <a href="twitter-x-css.html#heading">Pictures and Videos</a>). <code>landscape</code> swaps it round for a wide picture, so it's as tall as the box and the sides get cropped instead. A gif is cropped the same way, and keeps playing.</p>
 
 </details>
+
+<h4>Descriptions in Place of Pictures</h4>
+
+<pre><code>#workskin .tb .photo .img-desc {
+  display: block;
+  padding: 3em 1em;
+  color: #777777;
+  line-height: 1.3;
+  text-align: center;
+}
+
+#workskin .tb .tb-row.two .img-desc,
+#workskin .tb .tb-row.three .img-desc,
+#workskin .tb .tb-row.wide .img-desc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 1em 0.5em;
+  font-size: 0.8em;
+}</code></pre>
+
+<p>A picture can be swapped for its description in square brackets, in an <code>img-desc</code> span. In a row it fills the box, so the set keeps its shape.</p>
 
 <pre><code>#workskin .tb .text &gt; .photos:first-child,
 #workskin .tb .tb-reblog &gt; .tb-blog + .photos { margin-top: -0.3em; }</code></pre>
@@ -648,9 +735,80 @@
 
 <p>Links and mentions of other blogs are Tumblr's blue.</p>
 
+<h4>Link Posts</h4>
+
+<details>
+<summary>The CSS for a link post</summary>
+
+<pre><code>#workskin .tb .link-card {
+  display: block;
+  margin: 0.6em 0.9em;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+#workskin .tb .link-card &gt; br { display: none; }
+#workskin .tb .link-card p {
+  margin: 0;
+  padding: 0 12px;
+}
+#workskin .tb .link-card .link-img {
+  padding: 0;
+  line-height: 0;
+}
+#workskin .tb .link-card .link-img img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+}
+#workskin .tb .link-card .link-img .img-desc {
+  display: block;
+  padding: 3em 1em;
+  background: #e8e8e8;
+  color: #777777;
+  line-height: 1.3;
+  text-align: center;
+}
+#workskin .tb .link-card .link-title {
+  padding-top: 0.6em;
+  font-size: 1.1em;
+  font-weight: bold;
+  line-height: 1.3;
+}
+#workskin .tb .link-card .link-title a {
+  color: inherit;
+  text-decoration: none;
+}
+#workskin .tb .link-card .link-desc {
+  padding-top: 0.3em;
+  font-size: 0.9em;
+  line-height: 1.35;
+}
+#workskin .tb .link-card .link-url {
+  padding-top: 0.4em;
+  padding-bottom: 0.7em;
+  color: #777777;
+  font-size: 0.75em;
+  text-transform: uppercase;
+}</code></pre>
+
+</details>
+
+<p>A link post is a box with rounded corners, inset like the text, with the page's picture on top, then its title in bold, a line about it if you want one, and the address in small capitals.</p>
+
+<details>
+<summary>How it works: the link box</summary>
+
+<p><code>overflow: hidden</code> trims the picture to the rounded corners. The picture's paragraph has no padding, so it goes edge to edge inside the box, and the other lines get <code>12px</code> each side. <code>text-transform: uppercase</code> turns the address into capitals, so you can type it normally. A real link in the title keeps the title's colour rather than turning blue. AO3 sometimes adds line breaks between the lines, and <code>&gt; br</code> hides them.</p>
+
+</details>
+
 <h3>Dark Theme</h3>
 
-<p>The dark theme makes the card dark grey (<code>#1f1f1f</code>) with light text, turns all the small print and the ask boxes darker, and gives links a brighter blue (<code>#00b8ff</code>) so they show up. The white edges round the reblog badge become the card colour.</p>
+<p>The dark theme makes the card dark grey (<code>#1f1f1f</code>) with light text, turns all the small print, the ask boxes, empty picture boxes and link boxes darker, and gives links a brighter blue (<code>#00b8ff</code>) so they show up. The white edges round the reblog badge become the card colour.</p>
 
 <h3>Taking Parts Out</h3>
 
@@ -661,7 +819,8 @@
   <li><strong>Quote posts:</strong> <code>quote</code> and <code>tb-source</code>.</li>
   <li><strong>Chat posts:</strong> <code>tb-chat</code>.</li>
   <li><strong>Polls:</strong> <code>opt</code>, <code>pct</code>, <code>pollinfo</code>, <code>vote</code>, <code>pick</code>, <code>poll</code>, <code>poll-results</code> and <code>voted</code>.</li>
-  <li><strong>Pictures and gifs:</strong> <code>photos</code>, <code>tb-row</code> and <code>photo</code>.</li>
+  <li><strong>Pictures and gifs:</strong> <code>photos</code>, <code>tb-row</code>, <code>photo</code> and <code>img-desc</code>.</li>
+  <li><strong>Link posts:</strong> <code>link-card</code>, <code>link-img</code>, <code>link-title</code>, <code>link-desc</code> and <code>link-url</code>.</li>
   <li><strong>Checkmarks:</strong> <code>tb-check</code>, <code>tb-checks</code> and the <code>ic-checks</code> lines in the Icons section.</li>
   <li><strong>Bottom row:</strong> <code>stats</code> and <code>stat</code>.</li>
   <li><strong>The feed:</strong> everything starting <code>.tb-feed</code>.</li>
