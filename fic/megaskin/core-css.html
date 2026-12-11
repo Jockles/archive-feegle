@@ -482,7 +482,7 @@
   <li><strong>One photo</strong> (<code>photos one</code>) the width of the post, at its own height. <code>portrait</code> crops a tall one to 4:5, the way the feed does.</li>
   <li><strong>Two to four photos</strong> as tiles (<code>photos two</code>, <code>three</code> or <code>four</code>), with <code>three tall</code> for one tall photo on the left and two stacked on the right, and a <code>more</code> span for "+3" on the last one.</li>
   <li><strong>A gallery readers can swipe</strong>: a <code>carousel</code> with a <code>card</code> for each photo.</li>
-  <li><strong>Real videos</strong>, wide or <code>portrait</code>, and a play button over a described still.</li>
+  <li><strong>Real videos</strong>, wide or <code>portrait</code>, and a play button over a described still, in a post or in a chat message.</li>
   <li><strong>Link cards</strong>: the picture, the address, the title and a line about the page.</li>
 </ul>
 
@@ -857,7 +857,8 @@
   text-decoration: none;
 }
 
-/* a described still gets the play button too, above the words: &lt;p class="photos one video"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[...]&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;, or the img-desc in a link card's link-img */
+/* a video described in words gets the play button too, above the words, in a post or a chat message:
+   &lt;p class="photos one video"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Video: ...]&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;, or the img-desc in a post's link card link-img */
 #workskin .fb .photos.video .photo:has(&gt; .img-desc),
 #workskin .fb .link-img.video:has(&gt; .img-desc),
 #workskin .rd .photos.video .photo:has(&gt; .img-desc),
@@ -866,12 +867,14 @@
 #workskin .fb .photos.video .photo .img-desc,
 #workskin .fb .link-img.video .img-desc,
 #workskin .rd .photos.video .photo .img-desc,
-#workskin .rd .link-img.video .img-desc { padding-top: 72px; }
+#workskin .rd .link-img.video .img-desc,
+#workskin .msg .photos.one.video .photo .img-desc { padding-top: 72px; }
 
 #workskin .fb .photos.video .photo:has(&gt; .img-desc)::after,
 #workskin .fb .link-img.video:has(&gt; .img-desc)::after,
 #workskin .rd .photos.video .photo:has(&gt; .img-desc)::after,
-#workskin .rd .link-img.video:has(&gt; .img-desc)::after {
+#workskin .rd .link-img.video:has(&gt; .img-desc)::after,
+#workskin .msg .photos.one.video .photo:has(&gt; .img-desc)::after {
   content: "";
   position: absolute;
   top: 16px;
