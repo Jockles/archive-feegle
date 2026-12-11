@@ -2962,7 +2962,7 @@
   font-size: 0.85em;
 }
 
-#workskin .imsg .mob-header span {
+#workskin .imsg .mob-header > span {
   display: block;
   font-weight: normal;
   color: #8e8e93;
