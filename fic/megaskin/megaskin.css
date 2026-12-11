@@ -8779,13 +8779,14 @@
 #workskin .gm table.gm-actions .ic.ic-emoji { width: 1.25em; height: 1.25em; }
 
 /* gm-folded (optional): an earlier email shown shut, as a grey two-line preview. Add gm-folded to its gm-msg: <div class="gm-msg gm-folded"> */
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) table { min-height: 0; padding-right: 0; }
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-to,
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-btns,
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .mail-field { display: none; }
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body { max-height: 3em; min-height: 1.8em; margin-bottom: 0.3em; padding: 0 0 0 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body p { display: inline; margin: 0 0.3em 0 0; }
-#workskin .gm.theme-dark .gm-msg.gm-folded:not(:has(> details[open])) .gm-body { color: #cac4d0; }
+/* folded is the old name for gm-folded, kept so fics made before December 2026 still fold */
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) table, #workskin .gm .gm-msg.folded:not(:has(> details[open])) table { min-height: 0; padding-right: 0; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-to, #workskin .gm .gm-msg.folded:not(:has(> details[open])) td.gm-to,
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-btns, #workskin .gm .gm-msg.folded:not(:has(> details[open])) td.gm-btns,
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .mail-field, #workskin .gm .gm-msg.folded:not(:has(> details[open])) .mail-field { display: none; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body, #workskin .gm .gm-msg.folded:not(:has(> details[open])) .gm-body { max-height: 3em; min-height: 1.8em; margin-bottom: 0.3em; padding: 0 0 0 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body p, #workskin .gm .gm-msg.folded:not(:has(> details[open])) .gm-body p { display: inline; margin: 0 0.3em 0 0; }
+#workskin .gm.theme-dark .gm-msg.gm-folded:not(:has(> details[open])) .gm-body, #workskin .gm.theme-dark .gm-msg.folded:not(:has(> details[open])) .gm-body { color: #cac4d0; }
 /* click to open a folded email: put this line first inside its gm-msg
    <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
    The whole folded email becomes the button. Once open, a click on its top line folds it again. */
