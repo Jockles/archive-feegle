@@ -455,17 +455,26 @@
       list: ["Missed video call", "Missed audio call", "Video chat", "Audio call", "Video call"] }
   };
   function callTitle(m, app) { var w = CALL_WORDS[app].title(m); return w.charAt(0).toUpperCase() + w.slice(1); }
-  function callBox(m, app) {
+  // in a group, who rang, after the title, for readers with the style off
+  function callFrom(name) { return name ? '<span class="hide"> from ' + esc(name) + "</span>" : ""; }
+  // reading it back: the name, taken off the title line ("" when there's none)
+  function callFromBack(p) {
+    var l = p.lastChild;
+    if (!l || l.nodeType !== 1 || !is(l, "span.hide") || !/^ from ./.test(l.textContent) || !is(l.previousSibling, "b")) return "";
+    p.removeChild(l); return l.textContent.slice(6);
+  }
+  function ck0from(box) { var tp = kids(box)[1]; return tp ? callFromBack(tp) : ""; }
+  function callBox(m, app, from) {
     var video = m.call === "video";
     return ['<div class="call' + (m.missed ? " missed" : "") + '">', '  <p class="ic ' + (video ? 'ic-video">&#127909;' : 'ic-phone">&#128222;') + "</p>",
-      "  <p><b>" + esc(t(m.callTitle) || callTitle(m, app)) + "</b></p>"].concat(t(m.callLen) ? ['  <p class="length">' + esc(t(m.callLen)) + "</p>"] : [],
+      "  <p><b>" + esc(t(m.callTitle) || callTitle(m, app)) + "</b>" + callFrom(from) + "</p>"].concat(t(m.callLen) ? ['  <p class="length">' + esc(t(m.callLen)) + "</p>"] : [],
       m.callBack ? ['  <p class="call-back">' + CALL_WORDS[app].back + "</p>"] : [], ["</div>"]);
   }
   // reading one back: the div.call inside a div.msg (anything else in it, and it stays as it is)
   function callBack(box, m, app) {
     var ck = kids(box), ic = ck.shift(), vid = is(ic, "p.ic.ic-video"), miss = box.classList.contains("missed");
     if (!vid && !is(ic, "p.ic.ic-phone") || ic.classList.length !== 2 || box.classList.length !== (miss ? 2 : 1)) no();
-    var tb = ck.shift(), tk = tb && kids(tb); if (!is(tb, "p:not([class])") || tk.length !== 1 || !is(tk[0], "b") || inl(tb).length !== 1) no();
+    var tb = ck.shift(); m.callFrom = tb ? callFromBack(tb) : ""; var tk = tb && kids(tb); if (!is(tb, "p:not([class])") || tk.length !== 1 || !is(tk[0], "b") || inl(tb).length !== 1) no();
     m.call = vid ? "video" : "voice"; m.missed = miss;
     if (tk[0].textContent !== callTitle(m, app)) m.callTitle = tk[0].textContent;
     if (is(ck[0], "p.length")) m.callLen = ck.shift().textContent;
@@ -501,7 +510,7 @@
       }
       var bubbles = [];
       // a call: a box of its own, instead of the words and pictures
-      if (m.call) bubbles.push({ cls: "msg " + side, call: callBox(m, "imsg") });
+      if (m.call) bubbles.push({ cls: "msg " + side, call: callBox(m, "imsg", b.group ? shownName(c) : "") });
       else {
         if (m.text.trim()) bubbles.push({ cls: "msg " + side + (m.sms ? " sms" : ""), inner: fmt(m.text) });
         var pics = shownPhotos(m);
@@ -619,7 +628,7 @@
         var what = (miss ? "Missed " : "") + (video ? "video call" : "voice call");
         // each part of the call on a line of its own
         inner.push('<div class="call' + (miss ? " missed" : "") + '">', '  <p class="ic ic-wa-' + (video ? "video" : "call") + "-" + (miss ? "missed" : out ? "out" : "in") + '">' + icon + "</p>",
-          "  <p><b>" + what.charAt(0).toUpperCase() + what.slice(1) + "</b></p>", '  <p class="length">' + esc(miss ? "Tap to call back" : t(m.callLen)) + "</p>", "</div>");
+          "  <p><b>" + what.charAt(0).toUpperCase() + what.slice(1) + "</b>" + callFrom(b.group ? plainName(c, true) : "") + "</p>", '  <p class="length">' + esc(miss ? "Tap to call back" : t(m.callLen)) + "</p>", "</div>");
       } else if (card === "contact") {
         var cc = char(m.contact), pf = waPfp(cc);
         inner.push('<p class="wa-contact"><span' + pf.slice(2, -4) + "</span>" + hid(" ") + esc(nameOf(cc)) + "</p>");
@@ -2343,7 +2352,7 @@
       else if (b.group && !out && last !== m.from) body.push('<p class="who">' + fbName(c) + "</p>");
       last = m.from;
       to.push('<div class="msg ' + (out ? "out" : "in") + '">');
-      if (m.call) ind(callBox(m, "fbm"), 1).forEach(function (l) { to.push(l); }); // a call: its box instead of the words
+      if (m.call) ind(callBox(m, "fbm", b.group ? nameOf(c) : ""), 1).forEach(function (l) { to.push(l); }); // a call: its box instead of the words
       else to.push('  <p>' + hideLabel(nameOf(c)) + symbols(mailFmt(t(m.text))) + "</p>");
       if (t(m.waReacts)) to.push('  <p class="reacts"><span class="hide">[Reaction: </span>' + symbols(esc(t(m.waReacts))) + '<span class="hide">]</span></p>');
       to.push("</div>");
@@ -2541,7 +2550,7 @@
       var rx = igdmReacts(m, side), last = -1;
       parts.forEach(function (x, i) { if (x[0].indexOf("igdm-shared") < 0) last = i; });
       parts.forEach(function (x, i) {
-        if (x[0] === "call") { label(); to.push('<div class="msg ' + side + '">'); ind(callBox(m, "igdm"), 1).forEach(function (l) { to.push(l); }); to.push("</div>"); }
+        if (x[0] === "call") { label(); to.push('<div class="msg ' + side + '">'); ind(callBox(m, "igdm", b.group ? igName(c) : ""), 1).forEach(function (l) { to.push(l); }); to.push("</div>"); }
         else if (x[0] === "link") igdmLink(m, side, label()).forEach(function (l) { to.push(l); });
         else if (x[0] === "gallery") chatGallery("igdm", "msg " + side + " gallery", label(), pics, "", null, m).forEach(function (l) { to.push(l); });
         else if (x[0] === "post") { label(); igdmPost(m, side, grouped ? igName(c) : nameOf(c)).forEach(function (l) { to.push(l); }); }
@@ -5588,7 +5597,8 @@
         if (dk.length === 1 && is(dk[0], "div.call")) {
           var cout = p.classList.contains("out"); if (p.classList.length !== 2 || !cout && !p.classList.contains("in") || pend) no();
           var cm = newMsg("", ""); cm.reacts = taps; callBack(dk[0], cm, "imsg");
-          var cf = cout ? char(b.pov) : who; // the caller with no name line is found at the end
+          var nf = cm.callFrom; delete cm.callFrom;
+          var cf = cout ? char(b.pov) || (nf ? owner(b, nf) : null) : who || (nf ? personByName(nf, true) : null); // the caller with no name line is found at the end
           cm.from = cf ? cf.id : ""; if (!cf) (cout ? mine : callers).push(cm);
           b.msgs.push(m = cm); return;
         }
@@ -5723,7 +5733,8 @@
       var main = ns.shift();
       if (!main) no();
       if (is(main, "div.call")) {
-        var ck = kids(main), ic = ck[0], cm = is(ic, "p.ic") && ic.className.match(/^ic ic-wa-(video|call)-(missed|out|in)$/), cb = ck[1] && kids(ck[1]);
+        var cfrom = ck0from(main), ck = kids(main), ic = ck[0], cm = is(ic, "p.ic") && ic.className.match(/^ic ic-wa-(video|call)-(missed|out|in)$/), cb = ck[1] && kids(ck[1]);
+        if (cfrom && !name && !who) name = cfrom; // in a group, the call's hidden "from" says who rang
         if (!cm || !is(ck[1], "p:not([class])") || cb.length !== 1 || !is(cb[0], "b") || !is(ck[2], "p.length") || ck.length !== 3) no();
         if (main.classList.contains("missed") !== (cm[2] === "missed") || main.classList.length !== (cm[2] === "missed" ? 2 : 1)) no();
         m.call = cm[1] === "video" ? "video" : "voice"; m.missed = cm[2] === "missed"; m.callLen = m.missed ? "" : ck[2].textContent;
@@ -6392,7 +6403,7 @@
       }
       if (is(p, "div.msg") && !p.classList.contains("gallery")) {
         var cd = kids(p), cout = p.classList.contains("out"); if (cd.length !== 1 || !is(cd[0], "div.call") || p.classList.length !== 2 || !cout && !p.classList.contains("in") || quote) no();
-        m = newMsg("", ""); m.faces = []; callBack(cd[0], m, "igdm");
+        m = newMsg("", ""); m.faces = []; callBack(cd[0], m, "igdm"); delete m.callFrom;
         lastBubble = { m: m, out: cout };
         if (who) m.from = who.id; else if (cout && char(b.pov)) m.from = b.pov; else (cout ? mine : callers).push(m); // the caller in a chat between two is found at the end
         b.msgs.push(m); return;
@@ -7425,7 +7436,7 @@
       var m;
       if (is(mk[0], "div.call")) {
         // a call has no hidden name: it's the row's person, or the phone owner's, or (in a chat between two) the other person, found at the end
-        m = newMsg("", ""); callBack(mk[0], m, "fbm");
+        m = newMsg("", ""); callBack(mk[0], m, "fbm"); delete m.callFrom;
         var cf = out ? char(b.pov) : rowWho; if (cf) m.from = cf.id; else (out ? mine : callers).push(m);
         if (!out && !rowWho) plainIn++;
         if (rowWho && out) no();
@@ -8171,7 +8182,12 @@
   // a one-off already in the cast who looks different here (another colour or picture) is read as someone new
   var ownLooks = false;
   // the words after WhatsApp's delivered and sent ticks are new: HTML from before them still reads
-  function tickless(b, x) { return b.type === "wa" ? x.split(WA_TICK_WORDS.delivered).join("").split(WA_TICK_WORDS.sent).join("") : x; }
+  // (and the caller's name in a group call box: HTML from before it, with none, still reads)
+  var CALL_FROM_RE = /<\/b><span class="hide"> from [^<]*<\/span><\/p>/g;
+  function tickless(b, x, old) {
+    if (old) x = x.replace(CALL_FROM_RE, "</b></p>");
+    return b.type === "wa" ? x.split(WA_TICK_WORDS.delivered).join("").split(WA_TICK_WORDS.sent).join("") : x;
+  }
   // every chat read in, with what it has to build back to (checked again once all of them are read)
   var READ_AS = [];
   function readChat(els, own) {
@@ -8221,8 +8237,9 @@
       });
       b.altPics = Object.keys(alts).map(function (id) { return nameOf(char(id)) + ": " + alts[id]; }).join("\n");
       // the words after WhatsApp's delivered and sent ticks are new: HTML from before them still reads
-      var want = canon(tickless(b, html));
-      if (canon(tickless(b, blockHTML(b))) === want) { ownLooks = false; READ_AS.push({ b: b, want: want, html: given.map(function (e) { return e.outerHTML; }).join("\n") }); return b; }
+      var noFrom = !CALL_FROM_RE.test(html); CALL_FROM_RE.lastIndex = 0;
+      var want = canon(tickless(b, html, noFrom));
+      if (canon(tickless(b, blockHTML(b), noFrom)) === want) { ownLooks = false; READ_AS.push({ b: b, want: want, noFrom: noFrom, html: given.map(function (e) { return e.outerHTML; }).join("\n") }); return b; }
     } catch (e) { /* not one we can read */ }
     S.cast = JSON.parse(keep);
     return own ? (ownLooks = false, null) : readChat(given, true);
@@ -8608,7 +8625,7 @@
       return b;
     });
     // a chat read later can change someone a chat before it uses (like a name): any chat that no longer builds back the same stays as it was
-    READ_AS.forEach(function (r) { var i = read.indexOf(r.b); if (i >= 0 && canon(tickless(r.b, blockHTML(r.b))) !== r.want) read[i] = rawBlock(r.html); });
+    READ_AS.forEach(function (r) { var i = read.indexOf(r.b); if (i >= 0 && canon(tickless(r.b, blockHTML(r.b), r.noFrom)) !== r.want) read[i] = rawBlock(r.html); });
     READ_AS = [];
     return read.reduce(function (all, b) {
       // a run of writing with something else in it: the paragraphs that work as story text go in story text boxes
