@@ -487,7 +487,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Tumblr dashboard",
-    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "Rose", profile: "rose"}, {name: "benchwarmer88", colour: "3", showInitials: false}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}, {name: "hollanov-edits", colour: "6", initials: "HE", showInitials: true}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
+    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "Rose", profile: "rose"}, {name: "benchwarmer88", colour: "3", initials: "BW", showInitials: true}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}, {name: "hollanov-edits", colour: "6", initials: "HE", showInitials: true}, {name: "luca-blogs-things", colour: "1", showInitials: true}, {name: "rivalry-gifs", colour: "4", initials: "RG", showInitials: true}],
     chat: {type: "tbfeed", top: "plain", tbTabs: true, tbTab: "0", tbNav: true, tbNavOn: "0"},
     msgs: [
       ["Luca", "Commissions are closed right now, sorry!\nBut a cat in armour is a very good idea and I might steal it.", {time: "37m ago", acc: "art", likes: "89", replies: "4", asks: [{who: "benchwarmer88", verb: "asked", text: "Do you take commissions? I would like a drawing of my cat as a knight"}], tbTags: "#answered #knight cat agenda", reblogs: "12"}],
@@ -495,7 +495,13 @@ window.FB_EXAMPLES = [
       ["Rose", "", {time: "1h ago", reblog: true, rbFrom: "alliknowishockey", rbQuiet: true, likes: "1,307", tbLike: true, replies: "3", quote: "I go where I want.", source: "Scott Hunter, to a very brave reporter", tbTags: "#iconic #no further questions", reblogs: "418"}],
       ["hollanov-edits", "made an edit instead of sleeping. no regrets", {time: "2h ago", likes: "3,457", replies: "14", reblogs: "1,092", vidMode: "real", dcVideoSrc: "https://player.vimeo.com/video/1169167060?badge=0&autopause=0&player_id=0&app_id=58479", dcVideoTitle: "Ilya Rozanov | Come Home",
         vDesc: "Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to \"Would You Come Home\" by Tyler Blackburn", tbTags: "#ilya rozanov #my edits #hollanov"}],
-      ["rinkrat", "", {time: "2h ago", likes: "2,079", replies: "22", chat: "Shane: why are you awake\nIlya: thinking\nShane: that's never good", tbTags: "#hollanov #this is how I imagine every night", reblogs: "803"}]
+      ["rivalry-gifs", "game seven, the last two minutes. i will not be taking questions", {time: "2h ago", likes: "5,980", replies: "31", reblogs: "2,614", rows: "1w 3w 2w", tbLead: "Gifset: 6 gifs", photos: [
+        {desc: "Art slot 1: Shane and Ilya face off at centre ice, sticks down, neither of them looking at the puck"}, {desc: "Art slot 2: Ilya grinning through his visor"}, {desc: "Art slot 3: the puck going in off the post"},
+        {desc: "Art slot 4: Shane on the bench with his head down"}, {desc: "Art slot 5: the handshake line, Shane and Ilya's gloves meeting"}, {desc: "Art slot 6: Ilya looking back over his shoulder as he skates off"}],
+        tbTags: "#hollanov #gifset #they shook hands for 4 whole seconds"}],
+      ["rinkrat", "", {time: "2h ago", likes: "2,079", replies: "22", chat: "Shane: why are you awake\nIlya: thinking\nShane: that's never good", tbTags: "#hollanov #this is how I imagine every night", reblogs: "803"}],
+      ["benchwarmer88", "new chapter!! they finally talk about it (they do not talk about it)", {time: "3h ago", likes: "240", replies: "6", reblogs: "58", tbLink: true, tbLImg: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", tbLAlt: "A blurry photo of a hockey game",
+        tbLTitle: "Overtime - Chapter 12", tbLDesc: "The season is over. Neither of them is ready for it to be.", tbLUrl: "archiveofourown.org", tbTags: "#my fic #hollanov"}]
     ]
   },
   {
