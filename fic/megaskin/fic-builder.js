@@ -1552,7 +1552,8 @@
       (t(m.rbFrom) && !quiet ? "Reblogged <b>" + esc(t(m.rbFrom)) + "</b> &middot; " : "") + esc(t(m.time))));
     var T = [];
     if (t(m.title)) T.push('<p class="tb-title">' + tbFmt(t(m.title)) + "</p>");
-    var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), own = dropOwn ? [] : tbParas(m.text, m), old = tbIsOld(b, m);
+    // old style posts have no link cards
+    var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), old = tbIsOld(b, m), own = dropOwn ? [] : tbParas(m.text, old ? Object.assign({}, m, { tbLink: false }) : m);
     // old style: with nothing added, the post is just the one they reblogged, as it was
     if (!old) chain.forEach(function (e) {
       T.push('<div class="tb-reblog">');
@@ -4181,7 +4182,7 @@
       field(P + ".text", "", { type: "area", rows: 2, ph: chain ? "What they added (leave it empty for a reblog with no comment)" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }) +
       pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi, !chain) + tbVidFields(P, m, bi + ":" + mi) +
       (m.photos.length > 1 && m.vidMode !== "still" ? field(P + ".rows", "Pictures per row", { ph: "1 3w 2w (one, then three, then two: w wide, t tall)" }) : "") +
-      (m.photos.length ? field(P + ".tbLead", "Hidden line before the pictures", { ph: "Gifset: 6 gifs" }) : "") + tbLinkFields(P, m) + "</div>");
+      (m.photos.length ? field(P + ".tbLead", "Hidden line before the pictures", { ph: "Gifset: 6 gifs" }) : "") + (old ? "" : tbLinkFields(P, m)) + "</div>");
     h.push(btn("tbr-add:" + bi + ":" + mi, "+ Reblog") + (chain ? "</div>" : "") + rbFields);
     if (m.open) {
       h.push('<div class="fb-extras">');
