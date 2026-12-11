@@ -350,6 +350,13 @@
     });
     return s;
   }
+  // how long a tweet is, as readers see it (no translations or hover words): just to know, never a limit
+  function twCount(text) {
+    var v = plain(t(text));
+    var n = window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter().segment(v)).length : Array.from(v).length;
+    return n + " " + plural(n, "character", "characters");
+  }
+  function twCountLine(P, m) { return '<p class="fb-note fb-count" data-count="' + P + '">' + twCount(m.text) + "</p>"; }
   function plain(text) {
     return String(text || "").replace(/\[\[([^\]|]+)\|[^\]]+\]\]/g, "$1").replace(/\{\{([^}|]+)\|[^}]+\}\}/g, "$1")
       .replace(/~~(.+?)~~/g, "$1").replace(/<<(.+?)>>/g, "$1");
@@ -4346,7 +4353,7 @@
         field(P + ".fan", "Grey line under the name", { ph: "Fan account" }) + field(P + ".fanMask", "Fan account mask", { type: "check" }) +
         field(P + ".label", "Grey label", {}) + "</div>");
     }
-    h.push(field(P + ".text", "", { type: "area", rows: 2, ph: "What's happening? #hashtags and @mentions go blue by themselves" }));
+    h.push(field(P + ".text", "", { type: "area", rows: 2, ph: "What's happening? #hashtags and @mentions go blue by themselves" }) + twCountLine(P, m));
     if (m.open) {
       h.push('<div class="fb-extras">' + fmtButtons());
       // the bigger extras only open up when they're ticked
@@ -4405,7 +4412,7 @@
     h.push('<div class="fb-row">' + field(P + ".big", "Opened (tapped on)", { type: "check", re: true }) +
       (yr === "16" ? field(P + ".chain", "Joined to the tweet below", { type: "check" }) : "") + "</div>");
     if (yr === "16") h.push(field(P + ".replying", "Replying to", { ph: "@HolsterInLaw @PuckStan" }));
-    h.push(field(P + ".text", "", { type: "area", rows: 2, ph: "#hashtags and @mentions go blue by themselves" + (yr === "12" ? ". A picture was a twitpic link back then" : "") }));
+    h.push(field(P + ".text", "", { type: "area", rows: 2, ph: "#hashtags and @mentions go blue by themselves" + (yr === "12" ? ". A picture was a twitpic link back then" : "") }) + twCountLine(P, m));
     if (m.open) {
       h.push('<div class="fb-extras">' + fmtButtons() + accField(P + ".acc", c, "tw"));
       h.push('<div class="fb-row">' + field(P + ".label", yr === "12" ? "Retweeted line under it" : "Grey line over it", { ph: yr === "12" ? "Retweeted by Holster" : "Shane Hollander Retweeted" }) +
@@ -8838,6 +8845,8 @@
     // old-style Tumblr: the notes add up as the numbers are typed
     var sum = path.match(/^(blocks\.\d+\.msgs\.\d+)\.(replies|reblogs|likes)$/), sumEl = sum && document.querySelector('.fb-note[data-sum="' + sum[1] + '"]');
     if (sumEl) { var sn = tbNotesSum(get(sum[1])); sumEl.textContent = sn + " " + plural(sn, "note", "notes"); }
+    var cnt = path.match(/^(blocks\.\d+\.msgs\.\d+)\.text$/), cntEl = cnt && document.querySelector('.fb-count[data-count="' + cnt[1] + '"]');
+    if (cntEl) cntEl.textContent = twCount(v);
     if (/^cast\.\d+\.prof\.slug$/.test(path)) get(path.replace(/slug$/, "")).slugTouched = true;
     var raw = path.match(/^blocks\.(\d+)\.html$/);
     if (raw && e.type === "change" && S.blocks[+raw[1]].type === "raw") {
