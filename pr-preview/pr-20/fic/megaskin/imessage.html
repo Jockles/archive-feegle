@@ -278,6 +278,14 @@
     <p class="msg out sms"><span class="hide"><em>Shane:</em> </span>these are going as texts. it's like 2009 in here</p>
     <p class="who">Ryan<span class="hide">:</span></p>
     <p class="msg in">I've got the pucks. and the orange slices</p>
+    <div class="msg in">
+      <div class="call missed">
+        <p class="ic ic-phone">&#128222;</p>
+        <p><b>Missed FaceTime Audio</b><span class="hide"> from Ryan</span></p>
+        <p class="length">6:42 AM</p>
+        <p class="call-back">Call Back</p>
+      </div>
+    </div>
     <p class="mob-sys">Ilya added Wyatt to the conversation</p>
     <p class="who">Wyatt<span class="hide">:</span></p>
     <p class="msg in">👋</p>
@@ -330,6 +338,14 @@
     &lt;p class="msg out sms"&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;these are going as texts. it's like 2009 in here&lt;/p&gt;
     &lt;p class="who"&gt;Ryan&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
     &lt;p class="msg in"&gt;I've got the pucks. and the orange slices&lt;/p&gt;
+    &lt;div class="msg in"&gt;
+      &lt;div class="call missed"&gt;
+        &lt;p class="ic ic-phone"&gt;&amp;#128222;&lt;/p&gt;
+        &lt;p&gt;&lt;b&gt;Missed FaceTime Audio&lt;/b&gt;&lt;span class="hide"&gt; from Ryan&lt;/span&gt;&lt;/p&gt;
+        &lt;p class="length"&gt;6:42 AM&lt;/p&gt;
+        &lt;p class="call-back"&gt;Call Back&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
     &lt;p class="mob-sys"&gt;Ilya added Wyatt to the conversation&lt;/p&gt;
     &lt;p class="who"&gt;Wyatt&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
     &lt;p class="msg in"&gt;👋&lt;/p&gt;
@@ -963,12 +979,14 @@
 
 </details>
 
+<p>In a group chat, say who called in a <code>hide</code> span straight after the <code>&lt;b&gt;</code>, inside the same line, so readers with the workskin off still know who it was: <code>&lt;p&gt;&lt;b&gt;Missed FaceTime Audio&lt;/b&gt;&lt;span class="hide"&gt; from Ryan&lt;/span&gt;&lt;/p&gt;</code>. There's one in the group chat at the top of the chapter. A one-to-one chat doesn't need it.</p>
+
 <details>
 <summary>How it works: the typed symbol and the lines</summary>
 
 <ul>
   <li>The typed symbol inside the icon (&#128222; for a call, &#127909; for a video call) is what shows if you take the icons out of your skin.</li>
-  <li>Each part is on its own line, so readers with the workskin off see the call as short lines: "&#128222;", "Missed FaceTime Video", "9:41 PM", "Call Back". A call has no words from anyone, so it doesn't need a hidden name.</li>
+  <li>Each part is on its own line, so readers with the workskin off see the call as short lines: "&#128222;", "Missed FaceTime Video", "9:41 PM", "Call Back". A call has no words from anyone, so it doesn't need a hidden name at the start. In a group chat, the hidden "from" after the title says who called.</li>
 </ul>
 
 </details>
