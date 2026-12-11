@@ -187,6 +187,403 @@
 #workskin .ig .photo iframe,
 #workskin .link-img iframe { aspect-ratio: 16 / 9; }
 
+/* ---- MEDIA IN FEEDS: photos, galleries and link cards in Facebook and Reddit posts.
+   This part only lays them out. Each app sets its own colours, corners and spacing.
+   A photo the width of the post: <p class="photos one"><span class="photo"><img src="..." alt="..."></span></p>
+   Two to four photos as tiles: <p class="photos two"> with a photo span for each one. The word after photos says how many: two, three or four.
+   Put <span class="more">+3</span> in the last photo for more photos than show.
+   Add class="landscape" to a picture wider than tall, so its sides are cropped instead of its top and bottom.
+   No picture? Put the words in its place: <span class="photo"><span class="img-desc">A photo of Harold</span></span> ---- */
+#workskin .fb .photos,
+#workskin .rd .photos {
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  line-height: 0;
+}
+
+#workskin .fb .photos > br,
+#workskin .rd .photos > br { display: none; }
+
+#workskin .fb .photos::after,
+#workskin .rd .photos::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+#workskin .fb .photo .img-desc,
+#workskin .rd .photo .img-desc {
+  display: block;
+  padding: 3em 1em;
+  line-height: 1.3;
+  text-align: center;
+}
+
+#workskin .fb .photos .photo,
+#workskin .rd .photos .photo {
+  display: block;
+  position: relative;
+  float: left;
+  width: 49.75%;
+  height: 0;
+  margin: 0 0.5% 0.5% 0;
+  padding: 49.75% 0 0 0;
+  overflow: hidden;
+}
+
+#workskin .fb .photos .photo:nth-of-type(2n),
+#workskin .rd .photos .photo:nth-of-type(2n) { margin-right: 0; }
+
+#workskin .fb .photos .photo:nth-of-type(n+3),
+#workskin .rd .photos .photo:nth-of-type(n+3) { margin-bottom: 0; }
+
+#workskin .fb .photos .photo img,
+#workskin .rd .photos .photo img {
+  position: absolute;
+  top: -9999px;
+  bottom: -9999px;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  margin: auto 0;
+}
+
+#workskin .fb .photos .photo img.landscape,
+#workskin .fb .photos.two .photo img,
+#workskin .rd .photos .photo img.landscape,
+#workskin .rd .photos.two .photo img {
+  top: 0;
+  bottom: auto;
+  right: -9999px;
+  left: -9999px;
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
+}
+
+#workskin .fb .photos .photo .img-desc,
+#workskin .rd .photos .photo .img-desc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 1em 0.5em;
+  background: none;
+  font-size: 0.8em;
+}
+
+#workskin .fb .photos .more,
+#workskin .rd .photos .more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  font-size: 2em;
+  line-height: 1;
+}
+
+/* two: side by side, each one tall */
+#workskin .fb .photos.two .photo,
+#workskin .rd .photos.two .photo {
+  padding-top: 99.5%;
+  margin-bottom: 0;
+}
+
+/* three: one wide photo on top, two under it */
+#workskin .fb .photos.three .photo:first-of-type,
+#workskin .rd .photos.three .photo:first-of-type {
+  width: 100%;
+  margin: 0 0 0.5% 0;
+  padding-top: 66%;
+}
+
+#workskin .fb .photos.three .photo:first-of-type img,
+#workskin .rd .photos.three .photo:first-of-type img {
+  top: -9999px;
+  bottom: -9999px;
+  right: auto;
+  left: 0;
+  width: 100%;
+  height: auto;
+  margin: auto 0;
+}
+
+#workskin .fb .photos.three .photo:nth-of-type(2),
+#workskin .rd .photos.three .photo:nth-of-type(2) { margin: 0 0.5% 0 0; }
+
+#workskin .fb .photos.three .photo:nth-of-type(3),
+#workskin .rd .photos.three .photo:nth-of-type(3) { margin-right: 0; }
+
+/* three, the 2012 way: add tall for one tall photo on the left and two stacked on the right. <p class="photos three tall"> */
+#workskin .fb .photos.three.tall .photo:first-of-type,
+#workskin .rd .photos.three.tall .photo:first-of-type {
+  width: 49.75%;
+  margin: 0 0.5% 0 0;
+  padding-top: 100%;
+}
+
+#workskin .fb .photos.three.tall .photo:first-of-type img,
+#workskin .rd .photos.three.tall .photo:first-of-type img {
+  top: 0;
+  bottom: auto;
+  right: -9999px;
+  left: -9999px;
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
+}
+
+#workskin .fb .photos.three.tall .photo:nth-of-type(2),
+#workskin .rd .photos.three.tall .photo:nth-of-type(2) { margin: 0 0 0.5% 0; }
+
+/* one photo keeps its own shape. Add portrait for a tall one: it's cropped to 4:5, the way the feed crops it */
+#workskin .fb .photos.one .photo,
+#workskin .rd .photos.one .photo {
+  float: none;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+#workskin .fb .photos.one .photo img,
+#workskin .rd .photos.one .photo img {
+  position: static;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+#workskin .fb .photos.one.portrait .photo,
+#workskin .rd .photos.one.portrait .photo {
+  height: 0;
+  padding: 125% 0 0 0;
+}
+
+#workskin .fb .photos.one.portrait .photo img,
+#workskin .rd .photos.one.portrait .photo img {
+  position: absolute;
+  top: -9999px;
+  bottom: -9999px;
+  left: 0;
+  width: 100%;
+  height: auto;
+  margin: auto 0;
+}
+
+#workskin .fb .photos.one .photo .img-desc,
+#workskin .rd .photos.one .photo .img-desc {
+  position: static;
+  height: auto;
+  padding: 3em 1em;
+}
+
+#workskin .fb .photos.one.portrait .photo .img-desc,
+#workskin .rd .photos.one.portrait .photo .img-desc {
+  position: absolute;
+  height: 100%;
+}
+
+/* a gallery readers can swipe: <div class="carousel"> with a <p class="card"> for each photo:
+   <p class="card"><span class="photo"><img src="..." alt="..."></span><span class="card-title">The words under it</span></p>
+   The words are optional. The photos are cropped square, so add class="landscape" to a picture wider than tall. */
+#workskin .fb .carousel,
+#workskin .rd .carousel {
+  display: flex;
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+#workskin .fb .carousel > br,
+#workskin .rd .carousel > br,
+#workskin .fb .card > br,
+#workskin .rd .card > br { display: none; }
+
+#workskin .fb .card,
+#workskin .rd .card {
+  display: block;
+  margin: 0 0.5em 0 0;
+  overflow: hidden;
+  line-height: 1.3;
+}
+
+#workskin .fb .card:last-of-type,
+#workskin .rd .card:last-of-type { margin-right: 0; }
+
+#workskin .fb .card .photo,
+#workskin .rd .card .photo {
+  display: block;
+  position: relative;
+  height: 0;
+  padding: 100% 0 0 0;
+  overflow: hidden;
+  line-height: 0;
+}
+
+#workskin .fb .card .photo img,
+#workskin .rd .card .photo img {
+  position: absolute;
+  top: -9999px;
+  bottom: -9999px;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: auto 0;
+}
+
+#workskin .fb .card .photo img.landscape,
+#workskin .rd .card .photo img.landscape {
+  top: 0;
+  bottom: auto;
+  right: -9999px;
+  left: -9999px;
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
+}
+
+#workskin .fb .card .photo .img-desc,
+#workskin .rd .card .photo .img-desc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 1em 0.5em;
+  background: none;
+  font-size: 0.8em;
+}
+
+#workskin .fb .card .card-title,
+#workskin .rd .card .card-title {
+  display: block;
+  padding: 0.55em 0.7em;
+}
+
+/* a video: add video to the photos (see VIDEOS above). A real video goes in place of the photo span:
+   <p class="photos one video"><iframe src="..."></iframe></p>. Add portrait for a video filmed upright. */
+#workskin .fb .photos iframe,
+#workskin .fb .photos video,
+#workskin .rd .photos iframe,
+#workskin .rd .photos video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  background: #000000;
+}
+
+#workskin .fb .photos iframe,
+#workskin .rd .photos iframe { aspect-ratio: 16 / 9; }
+
+#workskin .fb .photos.portrait iframe,
+#workskin .fb .photos.portrait video,
+#workskin .rd .photos.portrait iframe,
+#workskin .rd .photos.portrait video { aspect-ratio: 4 / 5; }
+
+/* a link with a picture: the picture on top, then the address, the title and a line about the page, in whichever order the app uses.
+   <div class="link-card">
+     <p class="link-img"><img src="..." alt="..."></p>
+     <p class="link-url">example.com</p>
+     <p class="link-title">The page's title</p>
+     <p class="link-desc">A line about the page</p>
+   </div>
+   It goes nowhere. To make it a real link, put the title or the address in a link: <p class="link-title"><a href="https://...">The page's title</a></p> */
+#workskin .fb .link-card,
+#workskin .rd .link-card {
+  display: block;
+  margin: 0;
+  overflow: hidden;
+}
+
+#workskin .fb .link-card > br,
+#workskin .rd .link-card > br { display: none; }
+
+#workskin .fb .link-card p,
+#workskin .rd .link-card p {
+  margin: 0;
+  padding: 0 12px;
+}
+
+#workskin .fb .link-card .link-img,
+#workskin .rd .link-card .link-img {
+  padding: 0;
+  line-height: 0;
+}
+
+#workskin .fb .link-card .link-img img,
+#workskin .rd .link-card .link-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#workskin .fb .link-card .link-img .img-desc,
+#workskin .rd .link-card .link-img .img-desc {
+  display: block;
+  padding: 3em 1em;
+  line-height: 1.3;
+  text-align: center;
+}
+
+#workskin .fb .link-card .link-title a,
+#workskin .rd .link-card .link-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* a described still gets the play button too, above the words: <p class="photos one video"><span class="photo"><span class="img-desc">[...]</span></span></p>, or the img-desc in a link card's link-img */
+#workskin .fb .photos.video .photo:has(> .img-desc),
+#workskin .fb .link-img.video:has(> .img-desc),
+#workskin .rd .photos.video .photo:has(> .img-desc),
+#workskin .rd .link-img.video:has(> .img-desc) { position: relative; }
+
+#workskin .fb .photos.video .photo .img-desc,
+#workskin .fb .link-img.video .img-desc,
+#workskin .rd .photos.video .photo .img-desc,
+#workskin .rd .link-img.video .img-desc { padding-top: 72px; }
+
+#workskin .fb .photos.video .photo:has(> .img-desc)::after,
+#workskin .fb .link-img.video:has(> .img-desc)::after,
+#workskin .rd .photos.video .photo:has(> .img-desc)::after,
+#workskin .rd .link-img.video:has(> .img-desc)::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 3em;
+  height: 3em;
+  margin: 0 0 0 -1.5em;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.25em;
+  line-height: 1;
+}
+
 /* text that only shows when the reader has "Hide Creator's Style" on, or in a download. */
 #workskin .hide.hide.hide.hide { display: none; }
 
