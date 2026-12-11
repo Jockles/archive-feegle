@@ -187,7 +187,7 @@
   padding: 1em 0.5em;
   font-size: 0.8em;
 }
-/* a link post: a rounded box with the page's picture on top, then its title, a line about it if you want one, and the address
+/* a link post: a rounded box with the page's picture on top and its title over it, then a line about it if you want one (cut to two lines), and the address
    <div class="link-card">
      <p class="link-img"><img src="..." alt="..."></p>
      <p class="link-title">The page's title</p>
@@ -197,6 +197,7 @@
    It goes nowhere. To make it a real link, put the title in a link: <p class="link-title"><a href="https://...">The page's title</a></p> */
 #workskin .tb .link-card {
   display: block;
+  position: relative;
   margin: 0.6em 0.9em;
   overflow: hidden;
   border: 1px solid #e0e0e0;
@@ -208,38 +209,86 @@
   padding: 0 12px;
 }
 #workskin .tb .link-card .link-img {
-  padding: 0;
+  position: relative;
+  height: 0;
+  padding: 47% 0 0 0;
+  overflow: hidden;
+  background: #333333;
   line-height: 0;
+}
+#workskin .tb .link-card .link-img::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
 }
 #workskin .tb .link-card .link-img img {
   display: block;
+  position: absolute;
+  top: 50%;
+  left: 0;
   width: 100%;
   max-width: none;
   height: auto;
   margin: 0;
   border-radius: 0;
+  transform: translateY(-50%);
 }
 #workskin .tb .link-card .link-img .img-desc {
-  display: block;
-  padding: 3em 1em;
-  background: #e8e8e8;
-  color: #777777;
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0.7em 1em;
+  align-items: flex-end;
+  justify-content: center;
+  background: #6b6b6b;
+  color: #eeeeee;
+  font-size: 0.8em;
   line-height: 1.3;
   text-align: center;
 }
 #workskin .tb .link-card .link-title {
-  padding-top: 0.6em;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 23.5%;
+  padding: 0 16px;
+  color: #ffffff;
+  font-size: 1.4em;
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transform: translateY(-50%);
+}
+#workskin .tb .link-card:not(:has(> .link-img)) .link-title {
+  position: static;
+  margin: 0;
+  padding: 0.6em 12px 0 12px;
+  color: inherit;
   font-size: 1.1em;
   font-weight: bold;
-  line-height: 1.3;
+  text-align: left;
+  text-shadow: none;
+  transform: none;
 }
 #workskin .tb .link-card .link-title a {
   color: inherit;
   text-decoration: none;
 }
 #workskin .tb .link-card .link-desc {
-  padding-top: 0.3em;
-  font-size: 0.9em;
+  max-height: 2.7em;
+  margin-top: 0.6em;
+  overflow: hidden;
   line-height: 1.35;
 }
 #workskin .tb .link-card .link-url {
@@ -330,7 +379,6 @@
 #workskin .tb.theme-dark .link-card .link-url { color: #a6a6a6; }
 #workskin .tb.theme-dark .link-card { border-color: #3a3a3a; }
 #workskin .tb.theme-dark .link-card .link-title a { color: inherit; }
-#workskin .tb.theme-dark .link-card .link-img .img-desc { background: #2e2e2e; color: #a6a6a6; }
 #workskin .tb.theme-dark .top { border-bottom-color: #2c2c2c; }
 #workskin .tb .ic {
   display: inline-block;
