@@ -7696,13 +7696,29 @@
     return ['<div class="quote">', "  <p>On " + esc(t(x.replyDate)) + ", " + esc(t(x.replyWho)) + " wrote:</p>"].concat(text(x.replyText).map(function (p) { return "  " + p; })).concat(["</div>"]);
   }
   function quoteBack(x, q, back) {
-    var ps = kids(q); if (!ps.length || ps.some(function (p) { return !is(p, "p") || p.attributes.length; })) no();
+    var ps = kids(q); if (!ps.length || ps.some(function (p, k) { return !is(p, "p") || p.attributes.length && !(k && is(p, "p.mail-img")); })) no();
     var m = ps.shift().textContent.match(/^On (.*), (.*?) wrote:$/); if (!m) no();
-    x.reply = true; x.replyDate = m[1]; x.replyWho = m[2]; x.replyText = ps.map(function (p) { return back(inl(p)); }).join("\n\n");
+    x.reply = true; x.replyDate = m[1]; x.replyWho = m[2]; x.replyText = ps.map(function (p) { return is(p, "p.mail-img") ? mailImgBack(p) : back(inl(p)); }).join("\n\n");
   }
   // the words of an email in every look: **bold**, *italics*, __underline__ and ~~crossed out~~
   function mailFmt(s) { return fmt(s.replace(/~~(.+?)~~/g, "\u0001$1\u0002")).replace(/\u0001/g, "<s>").replace(/\u0002/g, "</s>").replace(/\*\*\*(.+?)\*\*\*/g, "<b><i>$1</i></b>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/__(.+?)__/g, "<u>$1</u>").replace(/\*(.+?)\*/g, "<i>$1</i>"); }
-  function mailParas(s) { return t(s) ? t(s).split(/\n\s*\n/).map(function (p) { return "<p>" + mailFmt(t(p)).replace(/\s*\n\s*/g, "<br>") + "</p>"; }) : []; }
+  function mailParas(s) { return t(s) ? t(s).split(/\n\s*\n/).map(mailPara) : []; }
+  // a paragraph of an email; one that's just [picture: link | alt text] or [picture: what it shows] is a picture on its own line
+  function mailPara(p) {
+    var k = t(p).match(/^\[picture: ?([\s\S]*)\]$/);
+    if (k) {
+      var x = t(k[1]), u = x.match(/^(https?:\/\/\S+)\s*(?:\|\s*([\s\S]*))?$/);
+      return '<p class="mail-img">' + (u ? '<img src="' + esc(u[1]) + '" alt="' + esc(t(u[2])) + '">' : '<span class="img-desc">[' + mailFmt(x) + "]</span>") + "</p>";
+    }
+    return "<p>" + mailFmt(t(p)).replace(/\s*\n\s*/g, "<br>") + "</p>";
+  }
+  // and back: a picture line gives its [picture: ...] paragraph
+  function mailImgBack(p) {
+    var x = kids(p); if (x.length !== 1) no(); x = x[0];
+    if (is(x, "img") && !x.className) return "[picture: " + (x.getAttribute("src") || "") + (x.getAttribute("alt") ? " | " + x.getAttribute("alt") : "") + "]";
+    if (is(x, "span.img-desc")) { var d = gmTextBack(inl(x)); if (!/^\[[\s\S]*\]$/.test(d)) no(); return "[picture: " + d.slice(1, -1) + "]"; }
+    return no();
+  }
   // the old way of quoting, last in the body: only shown on an email brought in with it, and the tick takes it off
   function replyFields(P, x) {
     return field(P + ".reply", "Replying to an earlier email", { type: "check", re: true }) + (x.reply ? '<div class="fb-grid"><div>' + field(P + ".replyWho", "Who wrote it", { ph: "Shane Hollander" }) + "</div><div>" +
@@ -7857,10 +7873,10 @@
     var ps = kids(q), e = newEarlier();
     // its attachments, last in the quote
     if (ps.length > 1 && is(ps[ps.length - 1], "p.mail-field") && (kids(ps[ps.length - 1])[0] || {}).textContent === "Attached:") attsBack(inl(ps.pop()).slice(1), e.atts);
-    if (!ps.length || ps.some(function (p) { return !is(p, "p") || p.attributes.length; })) no();
+    if (!ps.length || ps.some(function (p, k) { return !is(p, "p") || p.attributes.length && !(k && is(p, "p.mail-img")); })) no();
     var line = ps.shift().textContent, m = line.match(/^(.*), (.*?) wrote:$/);
     if (m) { e.date = m[1]; e.who = m[2]; } else if ((m = line.match(/^(.*) wrote:$/))) e.who = m[1]; else no();
-    e.text = ps.map(function (p) { return gmTextBack(inl(p)); }).join("\n\n");
+    e.text = ps.map(function (p) { return is(p, "p.mail-img") ? mailImgBack(p) : gmTextBack(inl(p)); }).join("\n\n");
     return e;
   }
   function mailBody(e, reply, earlier) {
@@ -7968,6 +7984,7 @@
           (k > 0 && k < last ? '<div class="fb-grid"><div>' + field(E + ".gmMore", "Hide behind a count", { type: "check", re: true }) + "</div>" +
             (e.gmMore && !(b.mails[k - 1] || {}).gmMore ? "<div>" + field(E + ".gmCount", "The count", { ph: String(gmRun(b.mails, k)) }) + "</div>" : "") + "</div>" : "") : "") +
         field(E + ".body", "The email", { type: "area", rows: 4, ph: gm ? "Hi both,\n\nDinner is at 6 on Sunday." : "Hi Shane,\n\nPlease sign the forms before Friday." }) +
+        '<p class="hint">A picture goes on a line of its own, between empty lines: [picture: its link | describe it] or, with no picture, [picture: what it shows]</p>' +
         '<p class="tut-lab"><b>Attachments</b>' + help(E + ".atts") + "</p>" + attRows(E + ".atts", e.atts, "ml-att-add:" + i + ":" + k, "ml-att-del:" + i + ":" + k) +
         (last > 0 ? "<p>" + btn("ml-up:" + i + ":" + k, "&uarr;", "Move up") + btn("ml-down:" + i + ":" + k, "&darr;", "Move down") + btn("ml-del:" + i + ":" + k, "&times;", "Delete this email") + "</p>" : "") + "</li>");
     });
@@ -8031,6 +8048,7 @@
       ps.forEach(function (p, k) {
         if (is(p, "p.mail-signature") && k === ps.length - 1) b.sig = gmTextBack(inl(p));
         else if (is(p, "p") && !p.className) paras.push(gmTextBack(inl(p)));
+        else if (is(p, "p.mail-img")) paras.push(mailImgBack(p));
         else no();
       });
       b.body = paras.join("\n\n");
@@ -8055,11 +8073,7 @@
   function newGmEmail(from) { return { from: from || "", name: "", acc: "", addr: "", date: "", to: "", body: "", atts: [] }; }
   function gmName(c, e) { return t(e.name) || (isProfile(c) ? appBit(c, "gm", "name") || nameOf(c) : nameOf(c)); }
   // the words of a Gmail email: an empty line between paragraphs, **bold**, *italics*, __underline__ and ~~crossed out~~
-  function gmText(s) {
-    return t(s).split(/\n\s*\n/).map(function (p) {
-      return "<p>" + mailFmt(t(p)).replace(/\s*\n\s*/g, "<br>") + "</p>";
-    });
-  }
+  function gmText(s) { return t(s).split(/\n\s*\n/).map(mailPara); }
   // and back: <b>, <i>, <u> and <s> as their shortcuts (every email look uses this)
   function gmTextBack(nodes) {
     return nodes.map(function (n) {
@@ -8178,7 +8192,7 @@
       e.date = rr[0][2].textContent.trim();
       var tk2 = inl(rr[1][0]); if (!is(tk2[tk2.length - 1], "span.ic.ic-dropdown")) no(); tk2.pop();
       e.to = tk2.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
-      if (mk[1]) { if (!is(mk[1], "div.gm-body") || mk.length > 2) no(); var gb = kids(mk[1]); if (is(gb[gb.length - 1], "p.mail-field")) attsBack(inl(gb.pop()), e.atts); e.body = gb.map(function (p) { return is(p, "p") && !p.attributes.length ? gmTextBack(inl(p)) : no(); }).join("\n\n"); }
+      if (mk[1]) { if (!is(mk[1], "div.gm-body") || mk.length > 2) no(); var gb = kids(mk[1]); if (is(gb[gb.length - 1], "p.mail-field")) attsBack(inl(gb.pop()), e.atts); e.body = gb.map(function (p) { return is(p, "p") && !p.attributes.length ? gmTextBack(inl(p)) : is(p, "p.mail-img") ? mailImgBack(p) : no(); }).join("\n\n"); }
       b.gms.push(e);
     }
     if (is(ks[0], "div.gm-footer")) { ks.shift(); b.noReplyAll = !el.querySelector(".gm-footer .ic-reply-all"); b.gmRound = !!el.querySelector(".gm-footer .ic-emoji"); } else b.noFooter = true;
