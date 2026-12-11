@@ -108,7 +108,7 @@
 }
 
 /* initials from a profile: #workskin .pfp.pfp-holster::before { content: "AB"; } puts AB in the
-   middle of the circle, sized to fit whichever app it's in. They take the circle's text colour:
+   middle of the circle, the same size as initials typed into that circle. They take the circle's text colour:
    set color: #ffffff or #000000 on the profile's .pfp rule along with its background-color */
 #workskin .pfp::before {
   display: flex;
@@ -118,7 +118,7 @@
   height: 100%;
   color: inherit;
   font-weight: bold;
-  font-size: 0.8em;
+  font-size: 1em;
   line-height: 1;
   position: relative;
   top: 0; /* nudges the initials down (1px, 2px) or up (-1px, -2px) */
