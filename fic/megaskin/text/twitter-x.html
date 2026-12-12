@@ -2588,10 +2588,19 @@
     </div>
     <div class="msg out gallery">
       <p class="hide"><em>Ilya:</em></p>
-      <p class="photos one">
+      <p class="photos two">
         <span class="photo">
           <span class="img-desc">[A photo of Ilya pulling a face at the camera]</span>
         </span>
+        <span class="photo">
+          <span class="img-desc">[Another photo of Ilya pulling an even worse face]</span>
+        </span>
+      </p>
+    </div>
+    <div class="msg in gallery">
+      <p class="hide"><em>Shane:</em></p>
+      <p class="photos one video">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: the goal Ilya was tweeting about, filmed off the TV"></span>
       </p>
     </div>
 
@@ -2667,10 +2676,19 @@
     &lt;/div&gt;
     &lt;div class="msg out gallery"&gt;
       &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
-      &lt;p class="photos one"&gt;
+      &lt;p class="photos two"&gt;
         &lt;span class="photo"&gt;
           &lt;span class="img-desc"&gt;[A photo of Ilya pulling a face at the camera]&lt;/span&gt;
         &lt;/span&gt;
+        &lt;span class="photo"&gt;
+          &lt;span class="img-desc"&gt;[Another photo of Ilya pulling an even worse face]&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="msg in gallery"&gt;
+      &lt;p class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt;&lt;/p&gt;
+      &lt;p class="photos one video"&gt;
+        &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: the goal Ilya was tweeting about, filmed off the TV"&gt;&lt;/span&gt;
       &lt;/p&gt;
     &lt;/div&gt;
 
@@ -3167,7 +3185,102 @@
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>A video goes in the same way, with <code>video</code> added to the <code>photos one</code> line. It can be a still with a play button, or the real video (see <a href="core.html#videos">Videos</a>).</p>
+
+<h4>More Than One Photo</h4>
+
+<p>To send a few photos at once, swap <code>one</code> for how many there are, and put a <code>photo</code> span in for each one, like Ilya's two faces in the DM at the top:</p>
+
+<div class="mob twdm">
+  <div class="mob-body">
+    <div class="msg out gallery">
+      <p class="hide"><em>Ilya:</em></p>
+      <p class="photos two">
+        <span class="photo">
+          <span class="img-desc">[A photo of Ilya pulling a face at the camera]</span>
+        </span>
+        <span class="photo">
+          <span class="img-desc">[Another photo of Ilya pulling an even worse face]</span>
+        </span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos two"&gt;
+    &lt;span class="photo"&gt;
+      &lt;span class="img-desc"&gt;[A photo of Ilya pulling a face at the camera]&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="photo"&gt;
+      &lt;span class="img-desc"&gt;[Another photo of Ilya pulling an even worse face]&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p><code>photos two</code> puts them side by side, <code>photos three</code> puts one tall photo on the left and two stacked on the right, and <code>photos</code> with no number word makes a grid of four. The photos are cropped to fit their tiles, so add <code>class="landscape"</code> to a picture that's wider than it is tall, and it's cropped at the sides instead of the top and bottom.</p>
+
+<h4>Videos</h4>
+
+<p>A video goes in the same way as a photo, with <code>video</code> added to the <code>photos one</code> line. The quick way is a still: a picture from the video, with a play button over it, like Shane's in the DM at the top of this section. Start its alt text with "Video:" so screen readers say what it is:</p>
+
+<div class="mob twdm">
+  <div class="mob-body">
+    <div class="msg in gallery">
+      <p class="hide"><em>Shane:</em></p>
+      <p class="photos one video">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: the goal Ilya was tweeting about, filmed off the TV"></span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg in gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: the goal Ilya was tweeting about, filmed off the TV"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>If you'd rather describe the video than show a still, put an <code>img-desc</code> in the <code>photo</code> instead, starting with "Video:". The play button sits above the words:</p>
+
+<div class="mob twdm">
+  <div class="mob-body">
+    <div class="msg out gallery">
+      <p class="hide"><em>Ilya:</em></p>
+      <p class="photos one video">
+        <span class="photo">
+          <span class="img-desc">[Video: Ilya doing his goal celebration again, in his kitchen, for Shane]</span>
+        </span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;span class="photo"&gt;
+      &lt;span class="img-desc"&gt;[Video: Ilya doing his goal celebration again, in his kitchen, for Shane]&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: a real video readers can play</summary>
+
+<p>For a video that plays in the chat, put the video's own embed code (its <code>iframe</code>) or a <code>video</code> tag straight inside the <code>photos one video</code> line, in place of the <code>photo</code> span. It plays in a wide 16:9 box, with no play button over it, because the video has its own. Add a <code>video-desc</code> line after it saying what's in it, for readers who can't play it (see <a href="core.html#heading">Video Descriptions</a>):</p>
+
+<pre><code>&lt;div class="msg out gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;iframe src="https://player.vimeo.com/video/..." frameborder="0" title="..."&gt;&lt;/iframe&gt;
+  &lt;/p&gt;
+  &lt;p class="video-desc"&gt;[Video: ...]&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
 
 <h4>Link Cards</h4>
 

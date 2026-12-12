@@ -66,7 +66,7 @@
 <p>The core is in numbered parts. Core 1 is what every app needs, and the other three hold the rules that an app and its classic looks share, so they're only written once:</p>
 
 <ul>
-  <li><strong>Core 1</strong>: every app. The box, scrolling, pictures, hidden text, translations, profiles, the ten colours, and the <a href="core-css.html#heading">Icon Pictures</a> that more than one app uses.</li>
+  <li><strong>Core 1</strong>: every app. The box, scrolling, pictures, the photo layout for Facebook and Reddit posts, hidden text, translations, profiles, the ten colours, and the <a href="core-css.html#heading">Icon Pictures</a> that more than one app uses.</li>
   <li><strong>Core 1.1: Instagram</strong>: Instagram, Classic Instagram 2012-16 and Classic Instagram 2016-20. The post, the feed and their icons.</li>
   <li><strong>Core 1.2: Tumblr</strong>: Tumblr and Old Style Tumblr Posts. The post and its icons.</li>
   <li><strong>Core 1.3: Facebook</strong>: Facebook and Classic Facebook. The post, the comments, the feed and their icons.</li>
@@ -340,7 +340,7 @@
 <details>
 <summary>How it works: initials from a profile</summary>
 
-<p>A profile can have initials too, set in the CSS instead of typed into each circle. This rule centres them in the circle in the circle's own text colour (to change it, set <code>color</code> on the profile's <code>.pfp</code> rule), the second one makes them smaller in the tiny circles in Instagram's "Liked by" line, and the third makes them a bit bigger in Instagram's account picture:</p>
+<p>A profile can have initials too, set in the CSS instead of typed into each circle. This rule centres them in the circle, the same size as initials typed into it, in the circle's own text colour (to change it, set <code>color</code> on the profile's <code>.pfp</code> rule), the second one makes them smaller in the tiny circles in Instagram's "Liked by" line, and the third makes them a bit bigger in Instagram's account picture:</p>
 
 <pre><code>#workskin .pfp::before {
   display: flex;
@@ -350,13 +350,13 @@
   height: 100%;
   color: inherit;
   font-weight: bold;
-  font-size: 0.8em;
+  font-size: 1em;
   line-height: 1;
   position: relative;
   top: 0; /* nudges the initials down (1px, 2px) or up (-1px, -2px) */
 }
 
-#workskin .ig .ig-like-pfp .pfp::before { font-size: 0.75em; }
+#workskin .ig .face .pfp::before { font-size: 0.75em; }
 
 #workskin .ig .top .avatar .pfp::before { font-size: 1.4em; }</code></pre>
 
@@ -388,6 +388,436 @@
 }</code></pre>
 
 <p>This doesn't hide the description, it just moves it a long way off the left edge of the screen and shrinks it to a single dot. Sighted readers never see it, but screen readers still read it out, because as far as they're concerned it's still on the page. <code>display: none</code>, like <code>hide</code> uses, would hide it from screen readers too.</p>
+
+<h3>Media in Feeds</h3>
+
+<p>Facebook and Reddit posts lay out their photos the same way, so the layout lives here, in the core, and each app only adds its own colours, corners and spacing. It covers:</p>
+
+<ul>
+  <li><strong>One photo</strong> (<code>photos one</code>) the width of the post, at its own height. <code>portrait</code> crops a tall one to 4:5, the way the feed does.</li>
+  <li><strong>Two to four photos</strong> as tiles (<code>photos two</code>, <code>three</code> or <code>four</code>), with <code>three tall</code> for one tall photo on the left and two stacked on the right, and a <code>more</code> span for "+3" on the last one.</li>
+  <li><strong>A gallery readers can swipe</strong>: a <code>carousel</code> with a <code>card</code> for each photo.</li>
+  <li><strong>Real videos</strong>, wide or <code>portrait</code>, and a play button over a described still, in a post or in a chat message.</li>
+  <li><strong>Link cards</strong>: the picture, the address, the title and a line about the page.</li>
+</ul>
+
+<p>Every rule names both apps, like <code>#workskin .fb .photos, #workskin .rd .photos</code>, so it only touches Facebook and Reddit posts. If you don't use either app, the whole part can come out.</p>
+
+<details>
+<summary>The full Media in Feeds CSS</summary>
+
+<pre><code>/* ---- MEDIA IN FEEDS: photos, galleries and link cards in Facebook and Reddit posts.
+   This part only lays them out. Each app sets its own colours, corners and spacing.
+   A photo the width of the post: &lt;p class="photos one"&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;/p&gt;
+   Two to four photos as tiles: &lt;p class="photos two"&gt; with a photo span for each one. The word after photos says how many: two, three or four.
+   Put &lt;span class="more"&gt;+3&lt;/span&gt; in the last photo for more photos than show.
+   Add class="landscape" to a picture wider than tall, so its sides are cropped instead of its top and bottom.
+   No picture? Put the words in its place: &lt;span class="photo"&gt;&lt;span class="img-desc"&gt;A photo of Harold&lt;/span&gt;&lt;/span&gt; ---- */
+#workskin .fb .photos,
+#workskin .rd .photos {
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  line-height: 0;
+}
+
+#workskin .fb .photos &gt; br,
+#workskin .rd .photos &gt; br { display: none; }
+
+#workskin .fb .photos::after,
+#workskin .rd .photos::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+#workskin .fb .photo .img-desc,
+#workskin .rd .photo .img-desc {
+  display: block;
+  padding: 3em 1em;
+  line-height: 1.3;
+  text-align: center;
+}
+
+#workskin .fb .photos .photo,
+#workskin .rd .photos .photo {
+  display: block;
+  position: relative;
+  float: left;
+  width: 49.75%;
+  height: 0;
+  margin: 0 0.5% 0.5% 0;
+  padding: 49.75% 0 0 0;
+  overflow: hidden;
+}
+
+#workskin .fb .photos .photo:nth-of-type(2n),
+#workskin .rd .photos .photo:nth-of-type(2n) { margin-right: 0; }
+
+#workskin .fb .photos .photo:nth-of-type(n+3),
+#workskin .rd .photos .photo:nth-of-type(n+3) { margin-bottom: 0; }
+
+#workskin .fb .photos .photo img,
+#workskin .rd .photos .photo img {
+  position: absolute;
+  top: -9999px;
+  bottom: -9999px;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  margin: auto 0;
+}
+
+#workskin .fb .photos .photo img.landscape,
+#workskin .fb .photos.two .photo img,
+#workskin .rd .photos .photo img.landscape,
+#workskin .rd .photos.two .photo img {
+  top: 0;
+  bottom: auto;
+  right: -9999px;
+  left: -9999px;
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
+}
+
+#workskin .fb .photos .photo .img-desc,
+#workskin .rd .photos .photo .img-desc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 1em 0.5em;
+  background: none;
+  font-size: 0.8em;
+}
+
+#workskin .fb .photos .more,
+#workskin .rd .photos .more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  font-size: 2em;
+  line-height: 1;
+}
+
+/* two: side by side, each one tall */
+#workskin .fb .photos.two .photo,
+#workskin .rd .photos.two .photo {
+  padding-top: 99.5%;
+  margin-bottom: 0;
+}
+
+/* three: one wide photo on top, two under it */
+#workskin .fb .photos.three .photo:first-of-type,
+#workskin .rd .photos.three .photo:first-of-type {
+  width: 100%;
+  margin: 0 0 0.5% 0;
+  padding-top: 66%;
+}
+
+#workskin .fb .photos.three .photo:first-of-type img,
+#workskin .rd .photos.three .photo:first-of-type img {
+  top: -9999px;
+  bottom: -9999px;
+  right: auto;
+  left: 0;
+  width: 100%;
+  height: auto;
+  margin: auto 0;
+}
+
+#workskin .fb .photos.three .photo:nth-of-type(2),
+#workskin .rd .photos.three .photo:nth-of-type(2) { margin: 0 0.5% 0 0; }
+
+#workskin .fb .photos.three .photo:nth-of-type(3),
+#workskin .rd .photos.three .photo:nth-of-type(3) { margin-right: 0; }
+
+/* three, the 2012 way: add tall for one tall photo on the left and two stacked on the right. &lt;p class="photos three tall"&gt; */
+#workskin .fb .photos.three.tall .photo:first-of-type,
+#workskin .rd .photos.three.tall .photo:first-of-type {
+  width: 49.75%;
+  margin: 0 0.5% 0 0;
+  padding-top: 100%;
+}
+
+#workskin .fb .photos.three.tall .photo:first-of-type img,
+#workskin .rd .photos.three.tall .photo:first-of-type img {
+  top: 0;
+  bottom: auto;
+  right: -9999px;
+  left: -9999px;
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
+}
+
+#workskin .fb .photos.three.tall .photo:nth-of-type(2),
+#workskin .rd .photos.three.tall .photo:nth-of-type(2) { margin: 0 0 0.5% 0; }
+
+/* one photo keeps its own shape. Add portrait for a tall one: it's cropped to 4:5, the way the feed crops it */
+#workskin .fb .photos.one .photo,
+#workskin .rd .photos.one .photo {
+  float: none;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+#workskin .fb .photos.one .photo img,
+#workskin .rd .photos.one .photo img {
+  position: static;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+#workskin .fb .photos.one.portrait .photo,
+#workskin .rd .photos.one.portrait .photo {
+  height: 0;
+  padding: 125% 0 0 0;
+}
+
+#workskin .fb .photos.one.portrait .photo img,
+#workskin .rd .photos.one.portrait .photo img {
+  position: absolute;
+  top: -9999px;
+  bottom: -9999px;
+  left: 0;
+  width: 100%;
+  height: auto;
+  margin: auto 0;
+}
+
+#workskin .fb .photos.one .photo .img-desc,
+#workskin .rd .photos.one .photo .img-desc {
+  position: static;
+  height: auto;
+  padding: 3em 1em;
+}
+
+#workskin .fb .photos.one.portrait .photo .img-desc,
+#workskin .rd .photos.one.portrait .photo .img-desc {
+  position: absolute;
+  height: 100%;
+}
+
+/* a gallery readers can swipe: &lt;div class="carousel"&gt; with a &lt;p class="card"&gt; for each photo:
+   &lt;p class="card"&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;span class="card-title"&gt;The words under it&lt;/span&gt;&lt;/p&gt;
+   The words are optional. The photos are cropped square, so add class="landscape" to a picture wider than tall. */
+#workskin .fb .carousel,
+#workskin .rd .carousel {
+  display: flex;
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+#workskin .fb .carousel &gt; br,
+#workskin .rd .carousel &gt; br,
+#workskin .fb .card &gt; br,
+#workskin .rd .card &gt; br { display: none; }
+
+#workskin .fb .card,
+#workskin .rd .card {
+  display: block;
+  margin: 0 0.5em 0 0;
+  overflow: hidden;
+  line-height: 1.3;
+}
+
+#workskin .fb .card:last-of-type,
+#workskin .rd .card:last-of-type { margin-right: 0; }
+
+#workskin .fb .card .photo,
+#workskin .rd .card .photo {
+  display: block;
+  position: relative;
+  height: 0;
+  padding: 100% 0 0 0;
+  overflow: hidden;
+  line-height: 0;
+}
+
+#workskin .fb .card .photo img,
+#workskin .rd .card .photo img {
+  position: absolute;
+  top: -9999px;
+  bottom: -9999px;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: auto 0;
+}
+
+#workskin .fb .card .photo img.landscape,
+#workskin .rd .card .photo img.landscape {
+  top: 0;
+  bottom: auto;
+  right: -9999px;
+  left: -9999px;
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
+}
+
+#workskin .fb .card .photo .img-desc,
+#workskin .rd .card .photo .img-desc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 1em 0.5em;
+  background: none;
+  font-size: 0.8em;
+}
+
+#workskin .fb .card .card-title,
+#workskin .rd .card .card-title {
+  display: block;
+  padding: 0.55em 0.7em;
+}
+
+/* a video: add video to the photos (see VIDEOS above). A real video goes in place of the photo span:
+   &lt;p class="photos one video"&gt;&lt;iframe src="..."&gt;&lt;/iframe&gt;&lt;/p&gt;. Add portrait for a video filmed upright. */
+#workskin .fb .photos iframe,
+#workskin .fb .photos video,
+#workskin .rd .photos iframe,
+#workskin .rd .photos video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  background: #000000;
+}
+
+#workskin .fb .photos iframe,
+#workskin .rd .photos iframe { aspect-ratio: 16 / 9; }
+
+#workskin .fb .photos.portrait iframe,
+#workskin .fb .photos.portrait video,
+#workskin .rd .photos.portrait iframe,
+#workskin .rd .photos.portrait video { aspect-ratio: 4 / 5; }
+
+/* a link with a picture: the picture on top, then the address, the title and a line about the page, in whichever order the app uses.
+   &lt;div class="link-card"&gt;
+     &lt;p class="link-img"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt;
+     &lt;p class="link-url"&gt;example.com&lt;/p&gt;
+     &lt;p class="link-title"&gt;The page's title&lt;/p&gt;
+     &lt;p class="link-desc"&gt;A line about the page&lt;/p&gt;
+   &lt;/div&gt;
+   It goes nowhere. To make it a real link, put the title or the address in a link: &lt;p class="link-title"&gt;&lt;a href="https://..."&gt;The page's title&lt;/a&gt;&lt;/p&gt; */
+#workskin .fb .link-card,
+#workskin .rd .link-card {
+  display: block;
+  margin: 0;
+  overflow: hidden;
+}
+
+#workskin .fb .link-card &gt; br,
+#workskin .rd .link-card &gt; br { display: none; }
+
+#workskin .fb .link-card p,
+#workskin .rd .link-card p {
+  margin: 0;
+  padding: 0 12px;
+}
+
+#workskin .fb .link-card .link-img,
+#workskin .rd .link-card .link-img {
+  padding: 0;
+  line-height: 0;
+}
+
+#workskin .fb .link-card .link-img img,
+#workskin .rd .link-card .link-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#workskin .fb .link-card .link-img .img-desc,
+#workskin .rd .link-card .link-img .img-desc {
+  display: block;
+  padding: 3em 1em;
+  line-height: 1.3;
+  text-align: center;
+}
+
+#workskin .fb .link-card .link-title a,
+#workskin .rd .link-card .link-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* a video described in words gets the play button too, above the words, in a post or a chat message:
+   &lt;p class="photos one video"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[Video: ...]&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;, or the img-desc in a post's link card link-img */
+#workskin .fb .photos.video .photo:has(&gt; .img-desc),
+#workskin .fb .link-img.video:has(&gt; .img-desc),
+#workskin .rd .photos.video .photo:has(&gt; .img-desc),
+#workskin .rd .link-img.video:has(&gt; .img-desc) { position: relative; }
+
+#workskin .fb .photos.video .photo .img-desc,
+#workskin .fb .link-img.video .img-desc,
+#workskin .rd .photos.video .photo .img-desc,
+#workskin .rd .link-img.video .img-desc,
+#workskin .msg .photos.one.video .photo .img-desc { padding-top: 72px; }
+
+#workskin .fb .photos.video .photo:has(&gt; .img-desc)::after,
+#workskin .fb .link-img.video:has(&gt; .img-desc)::after,
+#workskin .rd .photos.video .photo:has(&gt; .img-desc)::after,
+#workskin .rd .link-img.video:has(&gt; .img-desc)::after,
+#workskin .msg .photos.one.video .photo:has(&gt; .img-desc)::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 3em;
+  height: 3em;
+  margin: 0 0 0 -1.5em;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.25em;
+  line-height: 1;
+}</code></pre>
+
+</details>
+
+<details>
+<summary>How it works: square tiles</summary>
+
+<ul>
+  <li><code>height: 0</code> with <code>padding-top: 49.75%</code> makes a box as tall as it is wide, because padding in percent is measured from the width. That's how the tiles stay square at any width.</li>
+  <li>The picture is placed with <code>position: absolute</code> inside the tile, and the tile's <code>overflow: hidden</code> cuts off whatever doesn't fit. The big <code>-9999px</code> numbers with <code>margin: auto</code> centre the picture in its tile, whatever its shape. <code>landscape</code> swaps which way it's cropped.</li>
+  <li><code>nth-of-type</code> picks a photo by its place in the line: <code>(2n)</code> is every second one, and <code>first-of-type</code> is the first.</li>
+</ul>
+
+</details>
 
 <h3>Flashing Cursor</h3>
 
@@ -495,7 +925,7 @@
 
 #workskin .face:first-child { margin-left: 0; }</code></pre>
 
-<p>Little round pictures in a row that overlap, like the people who liked a post or the servers you share with someone. They go in a <code>faces</code> span, one <code>face</code> span each, holding a picture, initials or an emoji. Each app can change their size, corners and border colour.</p>
+<p>Little round pictures in a row that overlap, like the people who liked a post or the servers the POV character shares with someone. They go in a <code>faces</code> span, one <code>face</code> span each, holding a picture, initials or an emoji. Each app can change their size, corners and border colour.</p>
 
 <details>
 <summary>How it works: the overlap</summary>

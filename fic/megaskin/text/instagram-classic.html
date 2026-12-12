@@ -283,7 +283,17 @@
 
 <pre><code>&lt;p class="photo real video"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: Shane's overtime goal, filmed off the TV"&gt;&lt;/p&gt;</code></pre>
 
-<p>A real video goes in the same way as now (see <a href="instagram.html#heading">Videos</a>).</p>
+<details>
+<summary>Options: a real video readers can play</summary>
+
+<p>For a video that plays in the post, put the video's own embed code (its <code>iframe</code>) or a <code>video</code> tag straight inside the <code>photo real video</code> line, in place of the picture. In this look it fills the square photo box, with no play button over it, because the video has its own. Add a <code>video-desc</code> line after it saying what's in it, for readers who can't play it (see <a href="core.html#heading">Video Descriptions</a>):</p>
+
+<pre><code>&lt;p class="photo real video"&gt;
+  &lt;iframe src="https://player.vimeo.com/video/..." frameborder="0" title="..."&gt;&lt;/iframe&gt;
+&lt;/p&gt;
+&lt;p class="video-desc"&gt;[Video: ...]&lt;/p&gt;</code></pre>
+
+</details>
 
 <details>
 <summary>Options: a carousel with extra CSS</summary>
@@ -794,6 +804,20 @@
     &lt;/p&gt;
   &lt;/details&gt;
 &lt;/div&gt;</code></pre>
+
+</details>
+
+<p>A video still works the same way as in the 2012-16 look: add <code>video</code> to the photo line for a still with a play button, like <code>&lt;p class="photo real video"&gt;</code>.</p>
+
+<details>
+<summary>Options: a real video readers can play</summary>
+
+<p>For a video that plays in the post, put the video's own embed code (its <code>iframe</code>) or a <code>video</code> tag straight inside the <code>photo real video</code> line, in place of the picture. In this look it plays in a wide 16:9 box across the full width, with no play button over it, because the video has its own. Add a <code>video-desc</code> line after it saying what's in it, for readers who can't play it (see <a href="core.html#heading">Video Descriptions</a>):</p>
+
+<pre><code>&lt;p class="photo real video"&gt;
+  &lt;iframe src="https://player.vimeo.com/video/..." frameborder="0" title="..."&gt;&lt;/iframe&gt;
+&lt;/p&gt;
+&lt;p class="video-desc"&gt;[Video: ...]&lt;/p&gt;</code></pre>
 
 </details>
 

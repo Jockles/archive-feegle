@@ -7,8 +7,8 @@
   <title>Megaskin, Chapter 27: Facebook CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=5737286c" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=cf14b4b0" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=219e890e" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -80,7 +80,7 @@
 
 <p>The CSS is here: <a href="css/facebook.css">jockles.com/fic/megaskin/css/facebook.css</a>. Paste the <a href="core-css.html">core</a> (Core 1) into your work skin first, then <a href="css/core-1-3-facebook.css">Core 1.3: Facebook</a>, then this underneath.</p>
 
-<p>Core 1.3 holds the post, the comments, the feed and their icons, because the Classic Facebook looks use the same rules. They're taught here all the same. Icons other apps use too are in Core 1, under <a href="core-css.html#s3-19">Icon Pictures</a>.</p>
+<p>Core 1.3 holds the post, the comments, the feed and their icons, because the Classic Facebook looks use the same rules. They're taught here all the same. Icons other apps use too are in Core 1, under <a href="core-css.html#s3-20">Icon Pictures</a>.</p>
 
 <h3 id="s27-2">27.2 How the Module is Laid Out</h3>
 
@@ -122,77 +122,31 @@
 #workskin .fb .text { margin: 0; padding: 0 0.8em 0.1em 0.8em; }
 #workskin .fb .text p { margin: 0 0 0.6em 0; }
 #workskin .fb .photo { margin: 0; line-height: 0; }
-#workskin .fb .photo img { display: block; width: 100%; height: auto; }
-#workskin .fb .photo .img-desc { display: block; padding: 3em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }</code></pre>
+#workskin .fb .photo img { display: block; width: 100%; height: auto; }</code></pre>
 
-<p>The words have a gap under each paragraph. The photo fills the width of the post, edge to edge, and a described photo is a grey box with the words in the middle.</p>
+<p>The words have a gap under each paragraph, and a photo fills the width of the post, edge to edge.</p>
 
-<pre><code>/* two to four photos as tiles: &lt;p class="photos two"&gt; with &lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt; for each one.
-   The word after photos says how many: two, three or four. Put &lt;span class="more"&gt;+3&lt;/span&gt; in the last photo for more photos than show.
-   Add class="landscape" to a picture wider than tall, so its sides are cropped instead of its top and bottom. */
-#workskin .fb .photos { display: block; margin: 0; overflow: hidden; line-height: 0; }
-#workskin .fb .photos &gt; br { display: none; }
-#workskin .fb .photos::after { content: ""; display: block; clear: both; }
-#workskin .fb .photos .photo { display: block; position: relative; float: left; width: 49.75%; height: 0; margin: 0 0.5% 0.5% 0; padding: 49.75% 0 0 0; overflow: hidden; background: #e4e6eb; }
-#workskin .fb .photos .photo:nth-of-type(2n) { margin-right: 0; }
-#workskin .fb .photos .photo:nth-of-type(n+3) { margin-bottom: 0; }
-#workskin .fb .photos .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; min-width: 0; min-height: 0; max-width: none; max-height: none; margin: auto 0; }
-#workskin .fb .photos .photo img.landscape,
-#workskin .fb .photos.two .photo img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .fb .photos .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .fb .photos .more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
-/* two: side by side, each one tall */
-#workskin .fb .photos.two .photo { padding-top: 99.5%; margin-bottom: 0; }
-/* three: one wide photo on top, two under it */
-#workskin .fb .photos.three .photo:first-of-type { width: 100%; margin: 0 0 0.5% 0; padding-top: 66%; }
-#workskin .fb .photos.three .photo:first-of-type img { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
-#workskin .fb .photos.three .photo:nth-of-type(2) { margin: 0 0.5% 0 0; }
-#workskin .fb .photos.three .photo:nth-of-type(3) { margin-right: 0; }</code></pre>
+<pre><code>/* photos, galleries, videos and link cards are laid out by MEDIA IN FEEDS in the core. These are Facebook's colours and spacing for them */
+#workskin .fb .photo .img-desc { background: #e4e6eb; color: #65676b; }
+#workskin .fb .photos .photo { background: #e4e6eb; }</code></pre>
 
-<p>Photo tiles float side by side, two to a row, with a thin gap between them. Each tile is half the width, and the same height as its width, so it's square. Two photos are twice as tall, and the first of three takes the whole row. The picture fills its tile and the overflow is cut off, so a tall picture loses its top and bottom, and a <code>landscape</code> one loses its sides. <code>more</code> covers the last tile in a dark see-through layer with the number in the middle.</p>
-
-<pre><code>/* three, the 2012 way: add tall for one tall photo on the left and two stacked on the right. &lt;p class="photos three tall"&gt; */
-#workskin .fb .photos.three.tall .photo:first-of-type { width: 49.75%; margin: 0 0.5% 0 0; padding-top: 100%; }
-#workskin .fb .photos.three.tall .photo:first-of-type img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .fb .photos.three.tall .photo:nth-of-type(2) { margin: 0 0 0.5% 0; }</code></pre>
-
-<p><code>tall</code> makes the first of three a tall half-width tile on the left, and the other two stack on the right.</p>
-
-<details>
-<summary>How it works: square tiles</summary>
-
-<ul>
-  <li><code>height: 0</code> with <code>padding-top: 49.75%</code> makes a box as tall as it is wide, because padding in percent is measured from the width. That's how the tiles stay square at any width.</li>
-  <li>The picture is placed with <code>position: absolute</code> inside the tile, and the tile's <code>overflow: hidden</code> cuts off whatever doesn't fit. The big <code>-9999px</code> numbers with <code>margin: auto</code> keep the picture in the middle.</li>
-  <li><code>nth-of-type</code> picks a photo by its place in the line: <code>(2n)</code> is every second one, and <code>first-of-type</code> is the first.</li>
-</ul>
-
-</details>
+<p>Photo tiles, galleries, videos and link cards are laid out in the core, under Media in Feeds (see <a href="core-css.html#s3-11">Media in Feeds</a>), the same way as Reddit's. Facebook only adds its grey behind a described photo and behind each tile, with grey words.</p>
 
 <h4 id="s27-3-3">27.3.3 The Carousel</h4>
 
-<pre><code>/* a carousel: photos in a row that scrolls sideways. &lt;div class="carousel"&gt; with a &lt;p class="card"&gt; for each photo:
-   &lt;p class="card"&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;span class="card-title"&gt;The words under it&lt;/span&gt;&lt;/p&gt;
-   The words are optional. The photos are cropped square, so add class="landscape" to a picture wider than tall. */
-#workskin .fb .carousel { display: flex; margin: 0; padding: 0.6em 0.8em; overflow-x: auto; overflow-y: hidden; }
-#workskin .fb .carousel &gt; br { display: none; }
-#workskin .fb .card { display: block; flex: 0 0 72%; margin: 0 0.5em 0 0; overflow: hidden; border: 1px solid #ced0d4; border-radius: 8px; line-height: 1.3; }
-#workskin .fb .card:last-of-type { margin-right: 0; }
-#workskin .fb .card &gt; br { display: none; }
-#workskin .fb .card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; background: #e4e6eb; }
-#workskin .fb .card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
-#workskin .fb .card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .fb .card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .fb .card .card-title { display: block; padding: 0.55em 0.7em; font-size: 0.9em; font-weight: bold; }</code></pre>
+<pre><code>/* a carousel: photos in a row that scrolls sideways, each in a card with a thin edge */
+#workskin .fb .carousel { padding: 0.6em 0.8em; }
+#workskin .fb .card { flex: 0 0 72%; border: 1px solid #ced0d4; border-radius: 8px; }
+#workskin .fb .card .photo { background: #e4e6eb; }
+#workskin .fb .card .card-title { font-size: 0.9em; font-weight: bold; }</code></pre>
 
-<p>The carousel lays its cards in a row with <code>display: flex</code>, and <code>overflow-x: auto</code> lets the row scroll sideways when it's wider than the post. Each card is <code>72%</code> of the width and won't shrink, so the next one peeks in. The photo is a square, made the same way as the tiles, and the title is bold under it.</p>
+<p>The core lays the cards in a row that scrolls sideways. Facebook adds the space round the row, makes each card <code>72%</code> of the width so the next one peeks in, and gives it a thin grey edge with rounded corners. The words under a photo are bold.</p>
 
 <details>
 <summary>Options: the cards</summary>
 
 <ul>
   <li><code>flex: 0 0 72%</code> is the width of each card. A bigger number shows less of the next one.</li>
-  <li><code>padding: 100% 0 0 0</code> on the photo makes it square. <code>75%</code> makes it wider than tall.</li>
   <li><code>border-radius: 8px</code> rounds the corners. <code>0</code> makes them square.</li>
 </ul>
 
@@ -200,54 +154,20 @@
 
 <h4 id="s27-3-4">27.3.4 Videos</h4>
 
-<pre><code>/* a video, with photos one video: &lt;p class="photos one video"&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;/p&gt; is a still with a play button.
-   For a real video, put the video's embed code (its iframe) or a video tag in place of the photo span.
-   Add portrait for a video filmed upright: &lt;p class="photos one video portrait"&gt;. It shows in a tall box, the way the feed crops it. */
-#workskin .fb .photos.one .photo { float: none; width: 100%; height: auto; margin: 0; padding: 0; }
-#workskin .fb .photos.one .photo img { position: static; width: 100%; height: auto; margin: 0; }
-#workskin .fb .photos.one.portrait .photo { height: 0; padding: 125% 0 0 0; }
-#workskin .fb .photos.one.portrait .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; width: 100%; height: auto; margin: auto 0; }
-#workskin .fb .photos iframe,
-#workskin .fb .photos video { display: block; width: 100%; height: auto; margin: 0; border: 0; background: #000000; }
-#workskin .fb .photos iframe { aspect-ratio: 16 / 9; }
-#workskin .fb .photos.portrait iframe,
-#workskin .fb .photos.portrait video { aspect-ratio: 4 / 5; }</code></pre>
-
-<p>A video is a <code>photos</code> line with just one photo, so the photo is set back to the full width, at its own height. <code>portrait</code> makes it a tall box instead, <code>125%</code> as tall as it is wide, and cuts the picture to fit. A real video is the full width, with black behind it, and <code>aspect-ratio</code> makes it wide, or tall with <code>portrait</code>. The play button over a still comes from the core CSS, so every app draws it the same way. A described still gets its own button from these rules, at the top of the grey box with the words under it, in a video or a video link card.</p>
-
-<pre><code>/* a described still gets the play button too, above the words: &lt;p class="photos one video"&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[...]&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;, or the img-desc in a link card's link-img */
-#workskin .fb .photos.one .photo .img-desc { position: static; height: auto; padding: 3em 1em; }
-#workskin .fb .photos.one.portrait .photo .img-desc { position: absolute; height: 100%; }
-#workskin .fb .photos.video .photo:has(&gt; .img-desc),
-#workskin .fb .link-img.video:has(&gt; .img-desc) { position: relative; }
-#workskin .fb .photos.video .photo .img-desc,
-#workskin .fb .link-img.video .img-desc { padding-top: 72px; }
-#workskin .fb .photos.video .photo:has(&gt; .img-desc)::after,
-#workskin .fb .link-img.video:has(&gt; .img-desc)::after { content: ""; position: absolute; top: 16px; left: 50%; width: 3em; height: 3em; margin: 0 0 0 -1.5em; border-radius: 50%; background-color: rgba(0, 0, 0, 0.6); background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); background-repeat: no-repeat; background-position: center; background-size: 1.25em; line-height: 1; }</code></pre>
+<p>Facebook has no video rules of its own. A video is a <code>photos one video</code> line, and the core does the rest: Videos puts the play button over a still, and Media in Feeds makes a real video fill the width with black behind it, wide, or tall with <code>portrait</code>, and puts the play button above the words of a described still.</p>
 
 <h4 id="s27-3-5">27.3.5 Link Cards</h4>
 
 <pre><code>/* a link with a picture, after the words: the picture, the address, the title, then a line about the page if you want one.
-   &lt;div class="link-card"&gt;
-     &lt;p class="link-img"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt;
-     &lt;p class="link-url"&gt;nhl.com&lt;/p&gt;
-     &lt;p class="link-title"&gt;The page's title&lt;/p&gt;
-     &lt;p class="link-desc"&gt;A line about the page&lt;/p&gt;
-   &lt;/div&gt;
-   It goes nowhere. To make it a real link, put the title in a link: &lt;p class="link-title"&gt;&lt;a href="https://..."&gt;The page's title&lt;/a&gt;&lt;/p&gt;
    For a video link, add video to the link-img (see VIDEOS in the core). */
-#workskin .fb .link-card { display: block; margin: 0; background: #f0f2f5; }
-#workskin .fb .link-card &gt; br { display: none; }
-#workskin .fb .link-card p { margin: 0; padding: 0 12px; }
-#workskin .fb .link-card .link-img { padding: 0; line-height: 0; }
-#workskin .fb .link-card .link-img img { display: block; width: 100%; height: auto; }
-#workskin .fb .link-card .link-img .img-desc { display: block; padding: 3em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }
+#workskin .fb .link-card { background: #f0f2f5; }
+#workskin .fb .link-card .link-img .img-desc { background: #e4e6eb; color: #65676b; }
 #workskin .fb .link-card .link-url { padding-top: 0.65em; color: #65676b; font-size: 0.75em; text-transform: uppercase; }
 #workskin .fb .link-card .link-title { padding-top: 0.1em; padding-bottom: 0.65em; font-weight: bold; line-height: 1.3; }
-#workskin .fb .link-card .link-title a { color: inherit; font-weight: bold; text-decoration: none; }
+#workskin .fb .link-card .link-title a { font-weight: bold; }
 #workskin .fb .link-card .link-desc { margin-top: -0.5em; padding-bottom: 0.65em; color: #65676b; font-size: 0.85em; line-height: 1.3; }</code></pre>
 
-<p>The link card is a light grey strip the width of the post. The picture fills the top of it, the address is small, grey and in capitals, and the title is bold under it. A title that's a real link keeps the same colour as the words, so it looks the same as a fake one. The line about the page is grey and a bit smaller.</p>
+<p>The core lays out the card: the picture across the top, then the lines under it. Facebook makes it a light grey strip the width of the post, with the address small, grey and in capitals, the title bold under it, and the line about the page small and grey. A title that's a real link stays bold.</p>
 
 <h4 id="s27-3-6">27.3.6 Coloured Backgrounds</h4>
 
@@ -506,6 +426,67 @@
 
 <p>A message with a reaction gets a bit more room under it, and the reaction hangs just below its bottom corner in a small white circle with a shadow: the bottom right of a message the POV character got, and the bottom left of one they sent.</p>
 
+<pre><code>/* a call, in a grey card on the caller's side. It's the same call box as WhatsApp and Discord, one part per line:
+   &lt;div class="msg in"&gt;&lt;div class="call missed"&gt; &lt;p class="ic ic-video"&gt;&amp;#127909;&lt;/p&gt; &lt;p&gt;&lt;b&gt;Missed video call&lt;/b&gt;&lt;/p&gt; &lt;p class="length"&gt;11:02 PM&lt;/p&gt; &lt;p class="call-back"&gt;Call back&lt;/p&gt; &lt;/div&gt;&lt;/div&gt;
+   ic-phone (&amp;#128222;) for an audio call. missed turns the circle red. length is the grey line: the time, or how long ("10 secs").
+   call-back is optional. The card is grey on both sides, even for the point of view character's own calls. */
+#workskin .fbm .msg:has(&gt; .call) { min-width: 11em; padding: 0.7em 0.8em; background: #f0f0f0; color: #050505; }
+#workskin .fbm .call { display: block; overflow: hidden; }
+#workskin .fbm .call &gt; .ic { display: block; float: left; width: 2.4em; height: 2.4em; margin: 0 0.6em 0 0; border-radius: 50%; background-color: #e4e6eb; background-size: 1.2em; }
+#workskin .fbm .call.missed &gt; .ic { background-color: #e41e3f; }
+#workskin .fbm .call &gt; p { overflow: hidden; margin: 0; padding: 0; }
+#workskin .fbm .call b { display: block; padding-top: 0.1em; }
+#workskin .fbm .call .length { color: #65676b; font-size: 0.85em; }
+#workskin .fbm .call .call-back { clear: both; margin-top: 0.6em; padding: 0.5em; border-radius: 8px; background: #ffffff; font-size: 0.9em; font-weight: bold; text-align: center; }</code></pre>
+
+<p>A call bubble becomes a grey card on both sides, so a sent one loses the blue. The icon sits in a light grey circle on the left, red for <code>missed</code>. The <code>length</code> line is smaller and grey, and <code>call-back</code> is a white button across the bottom of the card. <code>clear: both</code> moves the button below the circle so it can stretch across, and <code>overflow: hidden</code> on the words keeps them lined up beside the circle. In the dark theme the card is dark grey and the button is grey:</p>
+
+<pre><code>#workskin .fbm.theme-dark .msg:has(&gt; .call) { background: #303030; color: #e4e6eb; }
+#workskin .fbm.theme-dark .call &gt; .ic { background-color: #4e4f50; }
+#workskin .fbm.theme-dark .call.missed &gt; .ic { background-color: #e41e3f; }
+#workskin .fbm.theme-dark .call .length { color: #b0b3b8; }
+#workskin .fbm.theme-dark .call .call-back { background: #4e4f50; }</code></pre>
+
+<p>Photos and videos use the chat pictures in the core (CHAT PHOTOS and VIDEOS in the Core part of the skin), and these rules take the bubble away so they sit on their own:</p>
+
+<pre><code>#workskin .fbm .msg.gallery { display: block; width: 60%; max-width: 60%; padding: 0; background: none; }
+#workskin .fbm .photos { border-radius: 18px; }
+#workskin .fbm .photos.one .photo .img-desc { padding: 2.5em 1em; background: #f0f0f0; color: #65676b; }
+#workskin .fbm .msg.out .photos.one .photo .img-desc { background: #0a7cff; color: #ffffff; }</code></pre>
+
+<p>A <code>gallery</code> message loses the bubble's padding and colour, and takes 60% of the width. The pictures get Messenger's <code>18px</code> round corners. A description in place of a single photo is a grey box, or blue in a message the POV character sent.</p>
+
+<details>
+<summary>The CSS for link cards</summary>
+
+<pre><code>#workskin .fbm .link-card { display: block; width: 66%; margin: 2px 0; overflow: hidden; border-radius: 18px; background: #f0f0f0; color: #050505; line-height: 1.3; }
+#workskin .fbm .link-card.out { margin-left: auto; }
+#workskin .fbm .link-card &gt; br { display: none; }
+#workskin .fbm .link-card p { margin: 0; padding: 0 12px; }
+#workskin .fbm .link-card .link-img { padding: 0; line-height: 0; }
+#workskin .fbm .link-card .link-img img { display: block; width: 100%; height: auto; }
+#workskin .fbm .link-card .link-img .img-desc { display: block; padding: 2.5em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }
+#workskin .fbm .link-card .link-title { padding-top: 0.55em; font-size: 0.95em; font-weight: bold; }
+#workskin .fbm .link-card .link-title a { color: inherit; text-decoration: none; }
+#workskin .fbm .link-card .link-url { padding-bottom: 0.6em; color: #65676b; font-size: 0.8em; }</code></pre>
+
+</details>
+
+<p>A link card is a grey card with round corners on either side, 66% of the width. <code>margin-left: auto</code> pushes a sent one over to the right. The picture's line has no padding, so it goes edge to edge, and <code>line-height: 0</code> takes away the gap under it. The other lines get <code>12px</code> each side. <code>&gt; br</code> hides any line breaks AO3 adds between the lines. In the dark theme the cards and described photos are dark grey:</p>
+
+<pre><code>#workskin .fbm.theme-dark .msg.gallery { background: none; }
+#workskin .fbm.theme-dark .photos.one .photo .img-desc,
+#workskin .fbm.theme-dark .link-card { background: #303030; color: #e4e6eb; }
+#workskin .fbm.theme-dark .msg.out .photos.one .photo .img-desc { background: #0a7cff; color: #ffffff; }
+#workskin .fbm.theme-dark .link-card .link-img .img-desc { background: #3a3b3c; color: #b0b3b8; }
+#workskin .fbm.theme-dark .link-card .link-url { color: #b0b3b8; }
+#workskin .fbm.theme-dark .call &gt; .ic { background-color: #4e4f50; }
+#workskin .fbm.theme-dark .call.missed &gt; .ic { background-color: #e41e3f; }
+#workskin .fbm.theme-dark .call .length { color: #b0b3b8; }
+#workskin .fbm.theme-dark .call .call-back { background: #4e4f50; }
+#workskin .fbm.theme-dark .msg &gt; .reacts { background: #303030; box-shadow: none; color: #e4e6eb; }
+#workskin .fbm.theme-dark .avatar.online::after { border-color: #000000; }</code></pre>
+
 <pre><code>/* the message bar: camera, photos and voice, the "Aa" box, and the thumbs up */
 #workskin .fbm .footer { display: flex; align-items: center; margin: 0; padding: 0.5em 0.6em; }
 #workskin .fbm .footer .ic { flex: none; margin-right: 0.6em; }
@@ -602,18 +583,18 @@
 #workskin .fb .liked:not([open]) .ic.ic-fb-like,
 #workskin .fb .tog[open]:not(.liked) .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }</code></pre>
 
-<p>Each icon is a picture, and the symbol typed inside it is pushed out of sight. The Like icon is a grey picture that swaps for a blue one when the post is liked. These rules are in Core 1.3, as the Classic Facebook looks use them too. Comment and Share are black pictures that other apps use as well, so they're set once in the core, under <a href="core-css.html#s3-19">Icon Pictures</a>, and turned grey by the button rules above.</p>
+<p>Each icon is a picture, and the symbol typed inside it is pushed out of sight. The Like icon is a grey picture that swaps for a blue one when the post is liked. These rules are in Core 1.3, as the Classic Facebook looks use them too. Comment and Share are black pictures that other apps use as well, so they're set once in the core, under <a href="core-css.html#s3-20">Icon Pictures</a>, and turned grey by the button rules above.</p>
 
 <pre><code>#workskin .fb-feed .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-black.png); }</code></pre>
 
-<p>The feed's icons (the menu lines, add, search, chat, photo, home, friends, video, bell and the POV character's picture) are shared with other apps too, so they're in the core, under <a href="core-css.html#s3-19">Icon Pictures</a>. The open Home tab gets the filled-in house, in Core 1.3.</p>
+<p>The feed's icons (the menu lines, add, search, chat, photo, home, friends, video, bell and the POV character's picture) are shared with other apps too, so they're in the core, under <a href="core-css.html#s3-20">Icon Pictures</a>. The open Home tab gets the filled-in house, in Core 1.3.</p>
 
 <pre><code>/* ---------- Facebook: Icons ---------- */
 #workskin .fbm .ic { width: 1.35em; height: 1.35em; }
 #workskin .fbm .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
 #workskin .fbm .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/04/fbm-send-blue.png); }</code></pre>
 
-<p>Messenger's icons are all the same size, a little bigger than the words. Its Like and send arrow are blue. Its other pictures (back, phone, video, camera, photo and mic) are in the core, under <a href="core-css.html#s3-19">Icon Pictures</a>.</p>
+<p>Messenger's icons are all the same size, a little bigger than the words. Its Like and send arrow are blue. Its other pictures (back, phone, video, camera, photo and mic) are in the core, under <a href="core-css.html#s3-20">Icon Pictures</a>.</p>
 
 <pre><code>/* Facebook icons, dark */
 #workskin .fb.theme-dark .counts .reacts &gt; span:not(.ic),
@@ -648,7 +629,7 @@
 #workskin .fbm.theme-dark .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
 #workskin .fbm.theme-dark .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }</code></pre>
 
-<p>In the dark theme, the reaction circles and their edges go dark grey, the button icons are a little less see-through, and each picture swaps for a white one. A liked post's Like stays blue. The dark feed's white menu lines, add, search and chat are in the core, under <a href="core-css.html#s3-19">Icon Pictures</a>.</p>
+<p>In the dark theme, the reaction circles and their edges go dark grey, the button icons are a little less see-through, and each picture swaps for a white one. A liked post's Like stays blue. The dark feed's white menu lines, add, search and chat are in the core, under <a href="core-css.html#s3-20">Icon Pictures</a>.</p>
 
 <details>
 <summary>Options: your own icons</summary>

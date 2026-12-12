@@ -130,15 +130,35 @@
   height: 0;
   padding: 50% 0 0 0;
 }
-#workskin .tb .tb-row.two .photo ~ .photo { margin-left: 4px; }
-#workskin .tb .tb-row.two .photo img {
+#workskin .tb .tb-row.two .photo ~ .photo,
+#workskin .tb .tb-row.three .photo ~ .photo { margin-left: 4px; }
+/* three side by side: <p class="tb-row three">, three square boxes */
+#workskin .tb .tb-row.three .photo {
+  height: 0;
+  padding: 33.33% 0 0 0;
+}
+/* the shape of a row: add wide for boxes about 16:9 (screencap gifsets), or tall for boxes about 4:5 (portrait art).
+   Every picture in a row is the same height, so a set lines up. A row of one keeps the picture's own shape, or takes wide */
+#workskin .tb .tb-row.wide .photo {
+  height: 0;
+  padding: 56.25% 0 0 0;
+}
+#workskin .tb .tb-row.two.wide .photo { padding-top: 28.13%; }
+#workskin .tb .tb-row.three.wide .photo { padding-top: 18.75%; }
+#workskin .tb .tb-row.two.tall .photo { padding-top: 62.5%; }
+#workskin .tb .tb-row.three.tall .photo { padding-top: 41.67%; }
+#workskin .tb .tb-row.two .photo img,
+#workskin .tb .tb-row.three .photo img,
+#workskin .tb .tb-row.wide .photo img {
   position: absolute;
   top: -9999px;
   bottom: -9999px;
   left: 0;
   margin: auto 0;
 }
-#workskin .tb .tb-row.two .photo img.landscape {
+#workskin .tb .tb-row.two .photo img.landscape,
+#workskin .tb .tb-row.three .photo img.landscape,
+#workskin .tb .tb-row.wide .photo img.landscape {
   top: 0;
   bottom: auto;
   right: -9999px;
@@ -146,6 +166,137 @@
   width: auto;
   height: 100%;
   margin: 0 auto;
+}
+/* no picture? Put the words in its place: <span class="photo"><span class="img-desc">[...]</span></span> */
+#workskin .tb .photo .img-desc {
+  display: block;
+  padding: 3em 1em;
+  color: #777777;
+  line-height: 1.3;
+  text-align: center;
+}
+#workskin .tb .tb-row.two .img-desc,
+#workskin .tb .tb-row.three .img-desc,
+#workskin .tb .tb-row.wide .img-desc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 1em 0.5em;
+  font-size: 0.8em;
+}
+/* a link post: a rounded box with the page's picture on top and its title over it, then a line about it if you want one (cut to two lines), and the address
+   <div class="link-card">
+     <p class="link-img"><img src="..." alt="..."></p>
+     <p class="link-title">The page's title</p>
+     <p class="link-desc">A line about the page</p>
+     <p class="link-url">ao3.org</p>
+   </div>
+   It goes nowhere. To make it a real link, put the title in a link: <p class="link-title"><a href="https://...">The page's title</a></p> */
+#workskin .tb .link-card {
+  display: block;
+  position: relative;
+  margin: 0.6em 0.9em;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+#workskin .tb .link-card > br { display: none; }
+#workskin .tb .link-card p {
+  margin: 0;
+  padding: 0 12px;
+}
+#workskin .tb .link-card .link-img {
+  position: relative;
+  height: 0;
+  padding: 47% 0 0 0;
+  overflow: hidden;
+  background: #333333;
+  line-height: 0;
+}
+#workskin .tb .link-card .link-img::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+}
+#workskin .tb .link-card .link-img img {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+  transform: translateY(-50%);
+}
+#workskin .tb .link-card .link-img .img-desc {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0.7em 1em;
+  align-items: flex-end;
+  justify-content: center;
+  background: #6b6b6b;
+  color: #eeeeee;
+  font-size: 0.8em;
+  line-height: 1.3;
+  text-align: center;
+}
+#workskin .tb .link-card .link-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 23.5%;
+  padding: 0 16px;
+  color: #ffffff;
+  font-size: 1.4em;
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transform: translateY(-50%);
+}
+#workskin .tb .link-card:not(:has(> .link-img)) .link-title {
+  position: static;
+  margin: 0;
+  padding: 0.6em 12px 0 12px;
+  color: inherit;
+  font-size: 1.1em;
+  font-weight: bold;
+  text-align: left;
+  text-shadow: none;
+  transform: none;
+}
+#workskin .tb .link-card .link-title a {
+  color: inherit;
+  text-decoration: none;
+}
+#workskin .tb .link-card .link-desc {
+  max-height: 2.7em;
+  margin-top: 0.6em;
+  overflow: hidden;
+  line-height: 1.35;
+}
+#workskin .tb .link-card .link-url {
+  padding-top: 0.4em;
+  padding-bottom: 0.7em;
+  color: #777777;
+  font-size: 0.75em;
+  text-transform: uppercase;
 }
 /* a real video in a Tumblr post fills the width, 16:9 unless it's a video tag with its own size */
 #workskin .tb .photo iframe { aspect-ratio: 16 / 9; }
@@ -224,6 +375,10 @@
 #workskin .tb.theme-dark .stats { color: #bdbdbd; }
 #workskin .tb.theme-dark .follow { background: #2e2e2e; }
 #workskin .tb.theme-dark .photo { background: #2e2e2e; }
+#workskin .tb.theme-dark .photo .img-desc,
+#workskin .tb.theme-dark .link-card .link-url { color: #a6a6a6; }
+#workskin .tb.theme-dark .link-card { border-color: #3a3a3a; }
+#workskin .tb.theme-dark .link-card .link-title a { color: inherit; }
 #workskin .tb.theme-dark .top { border-bottom-color: #2c2c2c; }
 #workskin .tb .ic {
   display: inline-block;

@@ -7,8 +7,8 @@
   <title>Megaskin, Chapter 12: Classic Twitter | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=5737286c" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=cf14b4b0" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=219e890e" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -546,14 +546,12 @@
   border-radius: 5px;
 }
 
-/* Videos in Classic tweets (both eras). Twitter didn't have them, so this isn't part of the module either.
+/* Videos in 2012-15 tweets. Twitter didn't have them then, so this isn't part of the module either.
    A still with a play button: &lt;p class="photos video"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt;
    A real video: &lt;p class="photos video"&gt;&lt;iframe src="..."&gt;&lt;/iframe&gt;&lt;/p&gt; */
-#workskin .twc12 .photos.video:has(&gt; img),
-#workskin .twc16 .photos.video:has(&gt; img) { display: table; position: relative; }
+#workskin .twc12 .photos.video:has(&gt; img) { display: table; position: relative; }
 
-#workskin .twc12 .photos.video:has(&gt; img)::after,
-#workskin .twc16 .photos.video:has(&gt; img)::after {
+#workskin .twc12 .photos.video:has(&gt; img)::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -570,9 +568,7 @@
 }
 
 #workskin .twc12 .photos iframe,
-#workskin .twc12 .photos video,
-#workskin .twc16 .photos iframe,
-#workskin .twc16 .photos video {
+#workskin .twc12 .photos video {
   display: block;
   width: 100%;
   height: auto;
@@ -684,7 +680,13 @@
         <span class="menu ic ic-dropdown">&#8964;</span>
       </p>
       <p class="text">Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. <span class="fake-link">#preseason</span></p>
-      <p class="photos"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"></p>
+      <p class="photos three">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"></span>
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Goalie.png" alt="A goalie in full kit at rookie camp"></span>
+        <span class="photo">
+          <span class="img-desc">[One skate, on its own, on an empty bench]</span>
+        </span>
+      </p>
       <div class="stats">
         <p class="stat comments"><span class="ic ic-tw-reply">&#128172;</span> 14<span class="hide"> replies</span></p>
         <p class="stat reposts"><span class="ic ic-tw-repost">&#8644;</span> 52<span class="hide"> retweets</span></p>
@@ -825,7 +827,13 @@
         &lt;span class="menu ic ic-dropdown"&gt;&amp;#8964;&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="text"&gt;Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. &lt;span class="fake-link"&gt;#preseason&lt;/span&gt;&lt;/p&gt;
-      &lt;p class="photos"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"&gt;&lt;/p&gt;
+      &lt;p class="photos three"&gt;
+        &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"&gt;&lt;/span&gt;
+        &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Goalie.png" alt="A goalie in full kit at rookie camp"&gt;&lt;/span&gt;
+        &lt;span class="photo"&gt;
+          &lt;span class="img-desc"&gt;[One skate, on its own, on an empty bench]&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/p&gt;
       &lt;div class="stats"&gt;
         &lt;p class="stat comments"&gt;&lt;span class="ic ic-tw-reply"&gt;&amp;#128172;&lt;/span&gt; 14&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
         &lt;p class="stat reposts"&gt;&lt;span class="ic ic-tw-repost"&gt;&amp;#8644;&lt;/span&gt; 52&lt;span class="hide"&gt; retweets&lt;/span&gt;&lt;/p&gt;
@@ -1050,6 +1058,7 @@
       </p>
       <p class="reply">Replying to <span class="fake-link">@ZimBits</span> <span class="fake-link">@PuckStan</span></p>
       <p class="text">it was not offside</p>
+      <p class="photos video"><img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: the goal again, slowed right down, with the blue line circled"></p>
       <div class="stats">
         <p class="stat comments"><span class="ic ic-tw-reply">&#128172;</span> 4<span class="hide"> replies</span></p>
         <p class="stat reposts"><span class="ic ic-tw-repost">&#8644;</span> 2<span class="hide"> retweets</span></p>
@@ -1170,6 +1179,7 @@
       &lt;/p&gt;
       &lt;p class="reply"&gt;Replying to &lt;span class="fake-link"&gt;@ZimBits&lt;/span&gt; &lt;span class="fake-link"&gt;@PuckStan&lt;/span&gt;&lt;/p&gt;
       &lt;p class="text"&gt;it was not offside&lt;/p&gt;
+      &lt;p class="photos video"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: the goal again, slowed right down, with the blue line circled"&gt;&lt;/p&gt;
       &lt;div class="stats"&gt;
         &lt;p class="stat comments"&gt;&lt;span class="ic ic-tw-reply"&gt;&amp;#128172;&lt;/span&gt; 4&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
         &lt;p class="stat reposts"&gt;&lt;span class="ic ic-tw-repost"&gt;&amp;#8644;&lt;/span&gt; 2&lt;span class="hide"&gt; retweets&lt;/span&gt;&lt;/p&gt;
@@ -1428,7 +1438,7 @@
 
 <h4 id="s12-2-12">12.2.12 2016-19 Images and Links</h4>
 
-<p>A picture goes under the words in a <code>photos</code>, with rounded corners and a thin border, like Zim's rookie camp picture in the timeline at the top of this half. One picture per tweet:</p>
+<p>A picture goes under the words in a <code>photos</code>, with rounded corners and a thin border, like this one of Zim's. A single picture goes straight in the <code>photos</code>:</p>
 
 <div class="mob twc16 post">
   <p class="text">Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. <span class="fake-link">#preseason</span></p>
@@ -1457,50 +1467,52 @@
 
 <p>2012-15 has no link cards, the same as pictures, because the timeline didn't show them then.</p>
 
+<h5 id="s12-2-12-1">12.2.12.1 Two to Four Pictures</h5>
+
+<p>For two to four pictures, add how many there are after <code>photos</code> (<code>two</code>, <code>three</code> or <code>four</code>), and put each picture in a <code>photo</code> span, the same as on Twitter/X. Here's Zim's from the timeline at the top of this half:</p>
+
+<div class="mob twc16 post">
+  <p class="text">Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. <span class="fake-link">#preseason</span></p>
+  <p class="photos three">
+    <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"></span>
+    <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Goalie.png" alt="A goalie in full kit at rookie camp"></span>
+    <span class="photo">
+      <span class="img-desc">[One skate, on its own, on an empty bench]</span>
+    </span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="photos three"&gt;
+  &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="A blurry photo of rookie camp on the ice"&gt;&lt;/span&gt;
+  &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Goalie.png" alt="A goalie in full kit at rookie camp"&gt;&lt;/span&gt;
+  &lt;span class="photo"&gt;
+    &lt;span class="img-desc"&gt;[One skate, on its own, on an empty bench]&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p><code>two</code> puts them side by side, <code>three</code> puts one tall picture on the left and two stacked on the right, and <code>four</code> makes a square of four. The whole grid gets the rounded edge, with thin gaps between the pictures. The pictures are cropped to fit their tiles, so add <code>class="landscape"</code> to one that's wider than it is tall, and it's cropped at the sides instead. A described picture (<code>img-desc</code>) works in a tile too, like Zim's skate.</p>
+
+<h5 id="s12-2-12-2">12.2.12.2 Videos</h5>
+
+<p>Twitter had its own videos from 2015, so 2016-19 tweets can have one. Add <code>video</code> to the <code>photos</code> and put the video's still picture inside it, and it gets a play button in the middle, like Ilya's reply in the tweet at the top of this half:</p>
+
+<div class="mob twc16 post">
+  <p class="text">it was not offside</p>
+  <p class="photos video"><img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: the goal again, slowed right down, with the blue line circled"></p>
+</div>
+
+<pre><code>&lt;p class="photos video"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: the goal again, slowed right down, with the blue line circled"&gt;&lt;/p&gt;</code></pre>
+
+<p>Write "Video:" at the start of the alt text, so readers who can't see it know it's a video and what's in it.</p>
+
 <details>
-<summary>Options: video with extra CSS</summary>
+<summary>Options: a real video readers can play</summary>
 
-<p>The 2016-19 module has pictures, but not video. If you still want it, add this CSS to the end of your workskin. It isn't part of the module, because the app didn't have it then:</p>
+<p>For a video that actually plays, put the video's own embed code (its <code>iframe</code>) or a <code>video</code> tag inside the <code>photos video</code> in place of the picture. It gets the same rounded corners and border as a picture, in a wide 16:9 box, and no play button, because the video has its own:</p>
 
-<pre><code>/* Videos in Classic tweets (both eras). Twitter didn't have them, so this isn't part of the module either.
-   A still with a play button: &lt;p class="photos video"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt;
-   A real video: &lt;p class="photos video"&gt;&lt;iframe src="..."&gt;&lt;/iframe&gt;&lt;/p&gt; */
-#workskin .twc12 .photos.video:has(&gt; img),
-#workskin .twc16 .photos.video:has(&gt; img) { display: table; position: relative; }
+<pre><code>&lt;p class="photos video"&gt;&lt;iframe src="..." frameborder="0" title="..."&gt;&lt;/iframe&gt;&lt;/p&gt;</code></pre>
 
-#workskin .twc12 .photos.video:has(&gt; img)::after,
-#workskin .twc16 .photos.video:has(&gt; img)::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 3em;
-  height: 3em;
-  margin: -1.5em 0 0 -1.5em;
-  border-radius: 50%;
-  background-color: rgba(0, 0, 0, 0.6);
-  background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 1.25em;
-}
-
-#workskin .twc12 .photos iframe,
-#workskin .twc12 .photos video,
-#workskin .twc16 .photos iframe,
-#workskin .twc16 .photos video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border: 0;
-  border-radius: 5px;
-}</code></pre>
-
-<p>Then build them the same way as on Twitter/X (see <a href="twitter-x.html#s10-5-1">Pictures and Videos</a>), under the words:</p>
-
-<pre><code>&lt;p class="photos video"&gt;&lt;img src="..." alt="Video: ..."&gt;&lt;/p&gt;
-&lt;p class="photos video"&gt;&lt;iframe src="..." frameborder="0" title="..."&gt;&lt;/iframe&gt;&lt;/p&gt;</code></pre>
+<p>Readers with the workskin off may not be able to play it, so add a <code>video-desc</code> line straight after it saying what's in it: <code>&lt;p class="video-desc"&gt;[Video: ...]&lt;/p&gt;</code>. It only shows with the workskin off.</p>
 
 </details>
 

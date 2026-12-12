@@ -7,8 +7,8 @@
   <title>Megaskin, Chapter 24: Discord | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=5737286c" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=cf14b4b0" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=219e890e" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -90,11 +90,12 @@
   <li><a href="#s24-4">24.4 Images, Videos and Links</a>
     <ul>
       <li><a href="#s24-4-1">24.4.1 Images and Emoji</a></li>
-      <li><a href="#s24-4-2">24.4.2 Big Emoji</a></li>
-      <li><a href="#videos">24.4.3 Videos</a></li>
-      <li><a href="#s24-4-4">24.4.4 Spoiler Image</a></li>
-      <li><a href="#s24-4-5">24.4.5 Link Cards</a></li>
-      <li><a href="#video-cards">24.4.6 Videos in Link Cards</a></li>
+      <li><a href="#s24-4-2">24.4.2 More Than One Picture</a></li>
+      <li><a href="#s24-4-3">24.4.3 Big Emoji</a></li>
+      <li><a href="#videos">24.4.4 Videos</a></li>
+      <li><a href="#s24-4-5">24.4.5 Spoiler Image</a></li>
+      <li><a href="#s24-4-6">24.4.6 Link Cards</a></li>
+      <li><a href="#video-cards">24.4.7 Videos in Link Cards</a></li>
     </ul>
   </li>
   <li><a href="#characters">24.5 Characters</a>
@@ -288,8 +289,12 @@
       <p class="msg in">packing is going well</p>
       <div class="msg in gallery">
         <p class="hide"><em>lucaaa:</em></p>
-        <p class="photos one">
+        <p class="photos three">
           <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"></span>
+          <span class="photo">
+            <img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Black and white cat holding out a paw daintily, on a beige and green cat tree">
+          </span>
+          <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat1.jpg" alt="Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind"></span>
         </p>
       </div>
     </div>
@@ -639,8 +644,12 @@
       &lt;p class="msg in"&gt;packing is going well&lt;/p&gt;
       &lt;div class="msg in gallery"&gt;
         &lt;p class="hide"&gt;&lt;em&gt;lucaaa:&lt;/em&gt;&lt;/p&gt;
-        &lt;p class="photos one"&gt;
+        &lt;p class="photos three"&gt;
           &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"&gt;&lt;/span&gt;
+          &lt;span class="photo"&gt;
+            &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Black and white cat holding out a paw daintily, on a beige and green cat tree"&gt;
+          &lt;/span&gt;
+          &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat1.jpg" alt="Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind"&gt;&lt;/span&gt;
         &lt;/p&gt;
       &lt;/div&gt;
     &lt;/div&gt;
@@ -1599,7 +1608,7 @@
 
 <h4 id="s24-2-2">24.2.2 The Start of a DM</h4>
 
-<p>A DM can open the way Discord does when a chat is new: the person's big picture, their name and username, a line of text, then the servers you share and the buttons. Put a <code>dc-start</code> box first in the <code>mob-body</code>. It holds:</p>
+<p>A DM can open the way Discord does when a chat is new: the person's big picture, their name and username, a line of text, then the servers they share with the POV character and the buttons. Put a <code>dc-start</code> box first in the <code>mob-body</code>. It holds:</p>
 
 <ul>
   <li>an <code>avatar</code>, a <code>who</code> line and a <code>handle</code> line. Ilya has a profile, so his picture, name, name colour and username come from it, the same as a message row.</li>
@@ -3206,7 +3215,55 @@
 
 </details>
 
-<h4 id="s24-4-2">24.4.2 Big Emoji</h4>
+<h4 id="s24-4-2">24.4.2 More Than One Picture</h4>
+
+<p>Two to four pictures sent together make a mosaic, like Luca's cats in the top example. Add a word to the <code>photos</code> line for how many there are, and give each picture its own <code>photo</code> span:</p>
+
+<ul>
+  <li><code>photos two</code>: two squares side by side.</li>
+  <li><code>photos three</code>: one big square on the left, with two small squares stacked on the right.</li>
+  <li><code>photos</code> with no word: four, in a square of two by two.</li>
+</ul>
+
+<p>Every picture is cropped to fill its square. If a picture is wider than it is tall, add <code>class=&quot;landscape&quot;</code> to its picture tag, like the middle cat, so the sides get cropped instead of the top and bottom. The whole mosaic has rounded corners and is never wider than 360px:</p>
+
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <p class="who pfp-luca">
+        <span class="name pfp-luca"><span class="hide">lucaaa</span></span>
+        <span class="dc-tag pfp-luca"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:02 AM</span><span class="hide">):</span>
+      </p>
+      <div class="msg in gallery">
+        <p class="hide"><em>lucaaa:</em></p>
+        <p class="photos three">
+          <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"></span>
+          <span class="photo">
+            <img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Black and white cat holding out a paw daintily, on a beige and green cat tree">
+          </span>
+          <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat1.jpg" alt="Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind"></span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg in gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;lucaaa:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos three"&gt;
+    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"&gt;&lt;/span&gt;
+    &lt;span class="photo"&gt;
+      &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Black and white cat holding out a paw daintily, on a beige and green cat tree"&gt;
+    &lt;/span&gt;
+    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat1.jpg" alt="Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h4 id="s24-4-3">24.4.3 Big Emoji</h4>
 
 <p>A message that's only an emoji shows it big, the way Discord does. Hayden's is a server emoji, a moving picture, so it's a picture tag with <code>dc-emoji</code> (see <a href="#server-emoji">server emoji</a>):</p>
 
@@ -3275,7 +3332,7 @@
 
 </details>
 
-<h4 id="videos"><span id="s24-4-3"></span>24.4.3 Videos</h4>
+<h4 id="videos"><span id="s24-4-4"></span>24.4.4 Videos</h4>
 
 <p>A video can be done two ways: a still with a play button, which is quick, or the real video, which takes a bit more effort. For the still, put a picture from the video in a <code>photo</code>, the same as a picture, and add <code>video</code> to the <code>photos</code> line, which puts the play button in the middle. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is:</p>
 
@@ -3333,13 +3390,14 @@
   &lt;p class="photos one video"&gt;
     &lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;
   &lt;/p&gt;
+  &lt;p class="video-desc"&gt;[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage]&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Real videos work in link cards too (see <a href="#video-cards">Videos in Link Cards</a>).</p>
+<p>Add a <code>video-desc</code> line after it saying what's in the video, for readers who can't play it (see <a href="core.html#s2-2-6">Video Descriptions</a>). Real videos work in link cards too (see <a href="#video-cards">Videos in Link Cards</a>).</p>
 
 </details>
 
-<h4 id="s24-4-4">24.4.4 Spoiler Image</h4>
+<h4 id="s24-4-5">24.4.5 Spoiler Image</h4>
 
 <p>You can hide an image the same way. Add <code>dc-spoiler</code> to the <code>photo</code>, and the word SPOILER is added on top for you:</p>
 
@@ -3383,7 +3441,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<h4 id="s24-4-5">24.4.5 Link Cards</h4>
+<h4 id="s24-4-6">24.4.6 Link Cards</h4>
 
 <p>For the preview box Discord makes when someone posts a link, add a <code>link-card</code> after the line with the link in it. The small lines are <code>link-desc</code> and the title is <code>link-title</code>:</p>
 
@@ -3438,7 +3496,7 @@
 
 </details>
 
-<h4 id="video-cards"><span id="s24-4-6"></span>24.4.6 Videos in Link Cards</h4>
+<h4 id="video-cards"><span id="s24-4-7"></span>24.4.7 Videos in Link Cards</h4>
 
 <p>A link to TikTok, YouTube or another video site gets a bigger card with the video in it. The account goes in <code>link-title</code>, the caption in a plain <code>&lt;p&gt;</code>, and a still from the video in a <code>link-img</code> line with <code>video</code> on it, which adds the play button. The <code>bottom</code> line at the end is optional, for the site, the date and the Link:</p>
 

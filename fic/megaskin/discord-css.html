@@ -7,8 +7,8 @@
   <title>Megaskin, Chapter 25: Discord CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=5737286c" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=cf14b4b0" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=219e890e" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -78,9 +78,10 @@
   </li>
   <li><a href="#s25-5">25.5 Images and Links</a>
     <ul>
-      <li><a href="#s25-5-1">25.5.1 Spoiler Image</a></li>
-      <li><a href="#s25-5-2">25.5.2 Videos</a></li>
-      <li><a href="#s25-5-3">25.5.3 Links</a></li>
+      <li><a href="#s25-5-1">25.5.1 Pictures and Mosaics</a></li>
+      <li><a href="#s25-5-2">25.5.2 Spoiler Image</a></li>
+      <li><a href="#s25-5-3">25.5.3 Videos</a></li>
+      <li><a href="#s25-5-4">25.5.4 Links</a></li>
     </ul>
   </li>
   <li><a href="#s25-6">25.6 Dark Theme</a></li>
@@ -332,7 +333,7 @@
   transform: scale(1, 1);
 }</code></pre>
 
-<p>The line under the chat box that says who's typing. The dots start from the core CSS (see <a href="core-css.html#s3-12">Typing Dots</a>). Here they sit to the left of the names, and get bigger and darker from left to right, which gives a frozen version of Discord's bouncing dots.</p>
+<p>The line under the chat box that says who's typing. The dots start from the core CSS (see <a href="core-css.html#s3-13">Typing Dots</a>). Here they sit to the left of the names, and get bigger and darker from left to right, which gives a frozen version of Discord's bouncing dots.</p>
 
 <h4 id="s25-3-7">25.3.7 Long Chats</h4>
 
@@ -407,7 +408,7 @@
 <details>
 <summary>Options: the ten colours</summary>
 
-<p>Adding <code>colour1</code> to <code>colour10</code> to the <code>avatar</code> colours the circle, and adding it to the <code>who</code> line colours the name. The colours are in the core, shared with every app, with brighter shades for names and lighter ones again in the dark theme - see <a href="core-css.html#s3-18">The Ten Colours</a>.</p>
+<p>Adding <code>colour1</code> to <code>colour10</code> to the <code>avatar</code> colours the circle, and adding it to the <code>who</code> line colours the name. The colours are in the core, shared with every app, with brighter shades for names and lighter ones again in the dark theme - see <a href="core-css.html#s3-19">The Ten Colours</a>.</p>
 
 </details>
 
@@ -689,7 +690,7 @@
   ...
 }</code></pre>
 
-<p>The voice note's markup is shared with the other chat apps (see <a href="core-css.html#s3-13">Voice Notes</a>). Discord turns it into a wide rounded pill and makes the play button a blue circle. It swaps the text sound bars for a picture of Discord's thin bars, and adds the 1X button and the speaker, so writers don't have to type them. The bars are drawn twice, a dim copy with a bright copy on top, and <code>half</code> or <code>played</code> sets how wide the bright one is. <code>short</code> and <code>long</code> swap in a shorter or longer picture. Dark mode swaps in light versions of the pictures. (I've cut the spacing and colours.)</p>
+<p>The voice note's markup is shared with the other chat apps (see <a href="core-css.html#s3-14">Voice Notes</a>). Discord turns it into a wide rounded pill and makes the play button a blue circle. It swaps the text sound bars for a picture of Discord's thin bars, and adds the 1X button and the speaker, so writers don't have to type them. The bars are drawn twice, a dim copy with a bright copy on top, and <code>half</code> or <code>played</code> sets how wide the bright one is. <code>short</code> and <code>long</code> swap in a shorter or longer picture. Dark mode swaps in light versions of the pictures. (I've cut the spacing and colours.)</p>
 
 <details>
 <summary>How it works: flex</summary>
@@ -754,7 +755,42 @@
 
 <h3 id="s25-5">25.5 Images and Links</h3>
 
-<h4 id="s25-5-1">25.5.1 Spoiler Image</h4>
+<h4 id="s25-5-1">25.5.1 Pictures and Mosaics</h4>
+
+<details>
+<summary>The CSS for pictures and mosaics</summary>
+
+<pre><code>#workskin .dc .photos { max-width: 360px; overflow: hidden; border-radius: 0.5rem; }
+
+#workskin .dc .photos.two .photo { padding-top: 49.5%; }
+
+#workskin .dc .photos.three .photo:first-of-type {
+  width: 66.33%;
+  padding-top: 66.33%;
+}
+
+#workskin .dc .photos.three .photo:nth-of-type(2),
+#workskin .dc .photos.three .photo:nth-of-type(3) {
+  width: 32.67%;
+  padding-top: 32.67%;
+}
+
+#workskin .dc .photos.three .photo:first-of-type img:not(.landscape) { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
+
+#workskin .dc .photos.two .photo img:not(.landscape) { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }</code></pre>
+
+</details>
+
+<p>Pictures in a message are never wider than 360px, with rounded corners round the whole set. Two pictures are squares side by side, and three are one big square on the left with two small squares stacked on the right. Four use the core's two by two squares.</p>
+
+<details>
+<summary>How it works: the mosaic</summary>
+
+<p>The squares come from the core's chat photos, which make each <code>photo</code> a box with no height and a <code>padding-top</code> worked out from the width, so it's square whatever is inside. Two side by side each take <code>49.5%</code>, leaving a gap between them. In three, the first picture (<code>:first-of-type</code>) takes about two thirds of the width and the second and third (<code>:nth-of-type(2)</code> and <code>(3)</code>) a third each, so the two small squares stacked up are as tall as the big one. The last two rules pin a tall picture in the middle of its box and crop the top and bottom; <code>:not(.landscape)</code> leaves wide pictures to the core, which crops their sides instead.</p>
+
+</details>
+
+<h4 id="s25-5-2">25.5.2 Spoiler Image</h4>
 
 <pre><code>#workskin .dc .dc-spoiler &gt; img {
   opacity: 0;
@@ -778,7 +814,7 @@
 
 <p>Spoiler pictures work the same way: the picture starts see-through (<code>opacity: 0</code>) over a grey box with "SPOILER" on it, and clicking it shows the picture and hides the label and the grey box, all for good. (I've cut the middle of the SPOILER label rule here - it's just its size, colours, and centring.)</p>
 
-<h4 id="s25-5-2">25.5.2 Videos</h4>
+<h4 id="s25-5-3">25.5.3 Videos</h4>
 
 <pre><code>#workskin .dc .link-img.video { position: relative; display: inline-block; }
 
@@ -815,7 +851,7 @@
 
 <p>A real video (an embed code's <code>iframe</code>, or a <code>video</code> tag) fills the width of its box, in a message or a link card. An iframe doesn't know how tall its video is, so <code>aspect-ratio</code> keeps it the usual widescreen shape. The play button rule only matches a box with a picture in it (<code>:has(&gt; img)</code>), so a real video never gets a second button.</p>
 
-<h4 id="s25-5-3">25.5.3 Links</h4>
+<h4 id="s25-5-4">25.5.4 Links</h4>
 
 <pre><code>#workskin .dc a:not(.tl):hover { color: rgb(0, 104, 224); text-decoration: underline; }</code></pre>
 

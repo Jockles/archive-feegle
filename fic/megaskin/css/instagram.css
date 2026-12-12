@@ -1019,6 +1019,67 @@
 #workskin .igdm.theme-dark { background: #0c1014; color: #f5f5f5; border-color: #262626; }
 
 #workskin .igdm.theme-dark .mob-header { background: #0c1014; color: #f5f5f5; border-bottom-color: #262626; }
+/* ---- CALLS: a voice or video call, in a grey card on the caller's side. It's the same call box as WhatsApp and Discord, one part per line:
+   <div class="msg in">
+     <div class="call missed">
+       <p class="ic ic-phone">&#128222;</p>
+       <p><b>Missed audio call</b></p>
+       <p class="length">17:16</p>
+       <p class="call-back">Call back</p>
+     </div>
+   </div>
+   ic-video (&#127909;) for a video call. missed turns the circle red. length is the grey line: the time, or how long.
+   call-back is optional. The card is grey on both sides, even for the point of view character's own calls. */
+#workskin .igdm .msg:has(> .call) {
+  min-width: 11em;
+  padding: 0.8em;
+  border-radius: 18px;
+  background-color: #efefef;
+  background-image: none;
+  color: #262626;
+}
+
+#workskin .igdm .call { display: block; overflow: hidden; line-height: 1.3; }
+
+/* the icon in a round grey circle on the left (red for a missed call) */
+#workskin .igdm .call > .ic {
+  display: block;
+  float: left;
+  width: 2.6em;
+  height: 2.6em;
+  margin: 0 0.7em 0 0;
+  border-radius: 50%;
+  background-color: #5f5f5f;
+  background-size: 1.3em;
+  vertical-align: baseline;
+}
+
+#workskin .igdm .call.missed > .ic { background-color: #ed4956; }
+
+#workskin .igdm .call > p { overflow: hidden; margin: 0; padding: 0; }
+
+#workskin .igdm .call b { display: block; padding-top: 0.2em; font-weight: 600; }
+
+#workskin .igdm .call .length { font-size: 0.85em; color: #737373; }
+
+/* the Call back button fills the bottom of the card */
+#workskin .igdm .call .call-back {
+  clear: both;
+  margin-top: 0.7em;
+  padding: 0.6em;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-align: center;
+}
+
+#workskin .igdm.theme-dark .msg:has(> .call) { background-color: #262626; color: #f5f5f5; }
+#workskin .igdm.theme-dark .call > .ic { background-color: #a8a8a8; }
+#workskin .igdm.theme-dark .call.missed > .ic { background-color: #ed4956; }
+#workskin .igdm.theme-dark .call .length { color: #a8a8a8; }
+#workskin .igdm.theme-dark .call .call-back { background: #000000; }
+
 #workskin .igdm.theme-dark .mob-header .chat-name { color: inherit; }
 
 #workskin .igdm.theme-dark .mob-header span,
@@ -1082,6 +1143,8 @@
 #workskin .igdm .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/04/ig-send-blue.png); }
 #workskin .igdm .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 #workskin .igdm .ic.ic-verified { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); }
+#workskin .igdm .call .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
+#workskin .igdm .call .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
 
 /* Instagram icons, dark */
 #workskin .ig.theme-dark .ic.ic-more, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ic.ic-more, #workskin .igdm.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }

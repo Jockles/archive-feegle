@@ -7,8 +7,8 @@
   <title>Megaskin, Chapter 28: Classic Facebook | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=5737286c" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=1552f83d" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=cf14b4b0" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=219e890e" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -787,7 +787,20 @@
   <li>Carousel cards, like the ones on Ilya's mustard post, have square corners in 2013-16 and a little rounding in 2017-19.</li>
   <li>Replies sit in from the comment they answer, without the grey line down the side.</li>
   <li>A half-written comment, like the one under Rose's 2017-19 post, works the same as today's: add <code>typed</code> to the <code>msgbar</code>, write the words, and put <code>&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;</code> last inside it (see <a href="facebook.html#s26-3-8">The Comment Box</a>). Each look colours the words its own way.</li>
+  <li>A video, like Shane's rink post, is a picture from it in a <code>photos one video</code> line, which puts the play button over it, the same as today's look. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is.</li>
 </ul>
+
+<details>
+<summary>Options: a real video readers can play</summary>
+
+<p>For a video that plays in the post, put the video's own embed code (its <code>iframe</code>) or a <code>video</code> tag straight inside the <code>photos one video</code> line, in place of the <code>photo</code> span. It plays in a wide 16:9 box in both looks, with no play button over it, because the video has its own. Add <code>portrait</code> to the line for a video filmed upright, and it plays in a tall 4:5 box instead. Add a <code>video-desc</code> line after it saying what's in it, for readers who can't play it (see <a href="core.html#s2-2-6">Video Descriptions</a>):</p>
+
+<pre><code>&lt;p class="photos one video"&gt;
+  &lt;iframe src="https://player.vimeo.com/video/..." frameborder="0" title="..."&gt;&lt;/iframe&gt;
+&lt;/p&gt;
+&lt;p class="video-desc"&gt;[Video: ...]&lt;/p&gt;</code></pre>
+
+</details>
 
 <p>Neither look has a dark theme: Facebook's app only got dark mode in 2020.</p>
         </div>

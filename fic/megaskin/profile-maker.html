@@ -127,9 +127,9 @@
 
       <fieldset>
         <legend>Saved as <span class="tut-help" tabindex="0"><span>Optional. For example, if Jockles has Stan saved as Stan from the bar, type 'jockles' in 'Phone owner' and 'Stan from the bar' in 'Saved as'. Press &times; to remove a row.</span></span></legend>
-        <p class="hint">What other characters have them saved as on their phones, and a different picture on that phone if you want one. The phone owner is the other character's profile class, without pfp-. This only works in iMessage and WhatsApp messages, and only the name works in Discord DMs. Everywhere else they show the account's default.</p>
+        <p class="hint">What other characters have them saved as on their phones, and a different picture on that phone if you want one. Or tick 'Plain circle' for a circle with no picture there, in its own colour, with initials (the saved name's first letters, unless you type others). The phone owner is the other character's profile class, without pfp-. This only works in iMessage and WhatsApp messages, and only the name works in Discord DMs. Everywhere else they show the account's default.</p>
         <table>
-          <thead><tr><th>Phone owner</th><th>Saved as</th><th>Picture on their phone (optional)</th><th></th></tr></thead>
+          <thead><tr><th>Phone owner</th><th>Saved as</th><th>Initials</th><th>Picture on their phone (optional)</th><th>Plain circle</th><th></th></tr></thead>
           <tbody id="saved"></tbody>
         </table>
         <button type="button" id="addsaved">+ Add a phone</button>
@@ -182,7 +182,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=20"></script>
+<script src="profile-css.js?v=21"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -225,10 +225,15 @@ Tutorial([
   function addSaved(owner, as) {
     var tr = document.createElement("tr");
     tr.innerHTML = '<td><input type="text" class="sv-owner" aria-label="Phone owner"></td><td><input type="text" class="sv-as" aria-label="Saved as"></td>' +
+      '<td><input type="text" class="sv-ini" maxlength="4" style="width: 4em" aria-label="Initials on their phone"></td>' +
       '<td><input type="url" class="sv-pic" placeholder="https://..." aria-label="Picture on their phone"></td>' +
+      '<td class="pm-nowrap"><input type="checkbox" class="sv-colon" aria-label="Plain circle on their phone, in this colour"><input type="color" class="sv-col" value="#888888" aria-label="Circle colour on their phone"></td>' +
       '<td><button type="button" title="Remove">&times;</button></td>';
     tr.querySelector(".sv-owner").value = owner || "";
     tr.querySelector(".sv-as").value = as || "";
+    // the initials box shows the saved name's first letters until others are typed
+    function hint() { tr.querySelector(".sv-ini").placeholder = MegaskinProfile.initials(tr.querySelector(".sv-as").value); }
+    tr.querySelector(".sv-as").addEventListener("input", hint); hint();
     tr.querySelector("button").onclick = function () { tr.remove(); update(); };
     $("saved").appendChild(tr);
   }
@@ -296,7 +301,8 @@ Tutorial([
       dccol: $("dccolon").checked ? $("dccol").value : "", dctag: $("dctag").value, dctagemoji: $("dctagemoji").value, dctagpic: $("dctagpic").value, tbsq: $("tbsq").checked, tbchecks: $("tbchecks").value,
       ticks: { tw: $("tick-tw").checked, twc: $("tick-twc").checked, ig: $("tick-ig").checked },
       saved: Array.prototype.map.call($("saved").children, function (tr) {
-        return { owner: tr.querySelector(".sv-owner").value, as: tr.querySelector(".sv-as").value, pic: tr.querySelector(".sv-pic").value };
+        return { owner: tr.querySelector(".sv-owner").value, as: tr.querySelector(".sv-as").value, pic: tr.querySelector(".sv-pic").value,
+          ini: tr.querySelector(".sv-ini").value, col: tr.querySelector(".sv-colon").checked ? tr.querySelector(".sv-col").value : "" };
       }),
       accounts: Array.prototype.map.call($("accts").children, function (d) {
         return { acc: d.querySelector(".ac-name").value, app: d.querySelector(".ac-app").value,
@@ -479,7 +485,12 @@ Tutorial([
     // a classic Twitter tick shows in the preview with the classic skins on
     if (d.ticks.twc) $("classic").checked = true;
     $("saved").innerHTML = "";
-    d.saved.forEach(function (x) { addSaved(x.owner, x.as); $("saved").lastChild.querySelector(".sv-pic").value = x.pic || ""; });
+    d.saved.forEach(function (x) {
+      addSaved(x.owner, x.as);
+      var tr = $("saved").lastChild, col = /^#[0-9a-f]{6}$/i.test(x.col || "");
+      tr.querySelector(".sv-pic").value = x.pic || ""; tr.querySelector(".sv-ini").value = x.ini || "";
+      tr.querySelector(".sv-colon").checked = col; if (col) tr.querySelector(".sv-col").value = x.col;
+    });
     $("alts").innerHTML = "";
     d.alts.forEach(function (x) { addAlt(x.n, x.pic); });
     $("accts").innerHTML = "";
