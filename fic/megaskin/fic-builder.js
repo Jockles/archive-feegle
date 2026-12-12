@@ -330,13 +330,17 @@
   function colourClass(c) { return "colour" + c.colour; }
   function picUrl(v) { return MP.url(v) ? v.trim() : ""; }
 
-  // inline extras inside any text: [[shown|translation]], {{shown|hidden}}, ~~crossed out~~, <<fake link>>
+  // inline extras inside any text: [[shown|translation]], {{shown|hidden}}, <<fake link>>, **bold**, *italics*
+  // (\* is a star that stays a star)
   var tlCount = 0;
   function fmt(text) {
-    var s = tlMarks(esc(text));
+    var s = tlMarks(esc(text).replace(/\\\*/g, "\u0006"));
     s = s.replace(/~~(.+?)~~/g, "$1"); // crossed-out text left over from older saved work
-    return fakeLinks(s);
+    s = s.replace(/\*\*\*(.+?)\*\*\*/g, "<b><i>$1</i></b>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+    return fakeLinks(s).replace(/\u0006/g, "*");
   }
+  // a star typed in the words (not bold or italics) goes back as \*
+  function starBack(v) { return v.replace(/\*/g, "\\*"); }
   function fakeLinks(s) { return s.replace(/&lt;&lt;(.+?)&gt;&gt;/g, '<span class="fake-link">$1</span>'); }
   // translations and easter eggs, in words already made safe for HTML
   function tlMarks(s) {
@@ -361,7 +365,8 @@
   function twCountLine(P, m) { return '<p class="fb-note fb-count" data-count="' + P + '">' + twCount(m.text) + "</p>"; }
   function plain(text) {
     return String(text || "").replace(/\[\[([^\]|]+)\|[^\]]+\]\]/g, "$1").replace(/\{\{([^}|]+)\|[^}]+\}\}/g, "$1")
-      .replace(/~~(.+?)~~/g, "$1").replace(/<<(.+?)>>/g, "$1");
+      .replace(/~~(.+?)~~/g, "$1").replace(/<<(.+?)>>/g, "$1")
+      .replace(/\\\*/g, "\u0006").replace(/\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*|\*(.+?)\*/g, function (x, a, b, c) { return a || b || c; }).replace(/\u0006/g, "*");
   }
   // a typing row's person (picked in its second box): whoever was picked, or else the first person who isn't the phone owner
   function typer(b, m) {
@@ -814,9 +819,7 @@
       .replace(/&lt;@!(.+?)&gt;/g, '<span class="dc-mention me">@$1</span>')
       .replace(/&lt;@&amp;(.+?)&gt;/g, '<span class="dc-role-mention">@$1</span>')
       .replace(/&lt;@(.+?)&gt;/g, '<span class="dc-mention">@$1</span>')
-      .replace(/&lt;#(.+?)&gt;/g, '<span class="dc-mention">#$1</span>')
-      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-      .replace(/\*(.+?)\*/g, "<i>$1</i>");
+      .replace(/&lt;#(.+?)&gt;/g, '<span class="dc-mention">#$1</span>');
   }
   function dcReacts(m) {
     var rs = (m.dcReacts || []).filter(function (r) { return t(r.emoji) || t(r.pic); });
@@ -1493,8 +1496,8 @@
     });
     x.text = lines.join("\n");
   }
-  // Tumblr words: **bold** and *italics* as well
-  function tbFmt(text) { return fmt(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>"); }
+  // Tumblr words (**bold** and *italics* are in fmt, like every app)
+  function tbFmt(text) { return fmt(text); }
   function tbParas(text, x) {
     var L = [], put = false, lines = t(text).split(/\n/).map(t).filter(Boolean), all = x && !(x.vidMode === "real" && t(x.dcVideoSrc)) && x.vidMode !== "still" ? x.photos || [] : [], used = [];
     lines.forEach(function (line) { var k = line.match(/^\[picture (\d+)\]$/); if (k && all[k[1] - 1]) used.push(all[k[1] - 1]); });
@@ -1645,7 +1648,7 @@
       if (is(n, "span.fake-link") && /^@/.test(n.textContent) && findCast(n.textContent.slice(1)) && !n.children.length) return n.textContent;
       if (n.nodeType === 1 && !n.attributes.length && /^(b|i|u|s)$/i.test(n.tagName)) { var w = { b: "**", i: "*", u: "__", s: "~~" }[n.tagName.toLowerCase()]; return w + fbTextBack(inl(n)) + w; }
       if (is(n, "br")) return "\n";
-      return n.nodeType === 3 ? n.nodeValue : textBack([n]);
+      return n.nodeType === 3 ? starBack(n.nodeValue) : textBack([n]);
     }).join("").replace(/^\s+|\s+$/g, "");
   }
   function findCast(name) { return S.cast.filter(function (c) { return nameOf(c) === name; })[0]; }
@@ -5160,6 +5163,7 @@
         return a.name === "rel" ? "" : a.name + '="' + v + '"';
       }).filter(Boolean).sort().join(" ");
       var tag = n.tagName.toLowerCase();
+      tag = { strong: "b", em: "i" }[tag] || tag; // the same look, written back as <b> and <i>
       return "<" + tag + (at ? " " + at : "") + ">" + Array.prototype.map.call(n.childNodes, walk).join("") + "</" + tag + ">";
     }
     return walk(box);
@@ -5189,7 +5193,10 @@
   }
   function textBack(nodes) {
     return nodes.map(function (n) {
-      if (n.nodeType === 3) return n.nodeValue;
+      if (n.nodeType === 3) return starBack(n.nodeValue);
+      // bold and italics typed into the HTML: <b> or <strong>, <i> or <em> (written back as <b> and <i>)
+      if (is(n, "b, strong") && !n.attributes.length) return "**" + textBack(Array.prototype.slice.call(n.childNodes)) + "**";
+      if (is(n, "i, em") && !n.attributes.length) return "*" + textBack(Array.prototype.slice.call(n.childNodes)) + "*";
       if (is(n, "a.tl")) {
         var o = n.querySelector(".orig"), tl = n.querySelector(".tltn"); if (!o || !tl) no();
         return tlTyped(n, o, tl);
@@ -6032,7 +6039,7 @@
   }
   function dcTextBack(nodes) {
     return nodes.map(function (n) {
-      if (n.nodeType === 3) return n.nodeValue;
+      if (n.nodeType === 3) return starBack(n.nodeValue);
       var inner = function () { return dcTextBack(Array.prototype.slice.call(n.childNodes)); };
       if (is(n, "b")) return "**" + inner() + "**";
       if (is(n, "i")) return "*" + inner() + "*";
@@ -7137,7 +7144,7 @@
   // and back: <b> and <i> as their shortcuts
   function tbTextBack(nodes) {
     return nodes.map(function (n) {
-      if (n.nodeType === 3) return n.nodeValue;
+      if (n.nodeType === 3) return starBack(n.nodeValue);
       if (is(n, "b") && !n.attributes.length) return "**" + tbTextBack(inl(n)) + "**";
       if (is(n, "i") && !n.attributes.length) return "*" + tbTextBack(inl(n)) + "*";
       return textBack([n]);
@@ -7774,7 +7781,7 @@
     x.reply = true; x.replyDate = m[1]; x.replyWho = m[2]; x.replyText = ps.map(function (p) { return is(p, "p.mail-img") ? mailImgBack(p) : back(inl(p)); }).join("\n\n");
   }
   // the words of an email in every look: **bold**, *italics*, __underline__ and ~~crossed out~~
-  function mailFmt(s) { return fmt(s.replace(/~~(.+?)~~/g, "\u0001$1\u0002")).replace(/\u0001/g, "<s>").replace(/\u0002/g, "</s>").replace(/\*\*\*(.+?)\*\*\*/g, "<b><i>$1</i></b>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/__(.+?)__/g, "<u>$1</u>").replace(/\*(.+?)\*/g, "<i>$1</i>"); }
+  function mailFmt(s) { return fmt(s.replace(/~~(.+?)~~/g, "\u0001$1\u0002")).replace(/\u0001/g, "<s>").replace(/\u0002/g, "</s>").replace(/__(.+?)__/g, "<u>$1</u>"); }
   function mailParas(s) { return t(s) ? t(s).split(/\n\s*\n/).map(mailPara) : []; }
   // a paragraph of an email; one that's just [picture: link | alt text] or [picture: what it shows] is a picture on its own line
   function mailPara(p) {
@@ -8155,7 +8162,7 @@
       if (is(n, "u") && !n.attributes.length) return "__" + gmTextBack(inl(n)) + "__";
       if (is(n, "s") && !n.attributes.length) return "~~" + gmTextBack(inl(n)) + "~~";
       if (is(n, "br")) return "\n";
-      return n.nodeType === 3 ? n.nodeValue : textBack([n]);
+      return n.nodeType === 3 ? starBack(n.nodeValue) : textBack([n]);
     }).join("").replace(/^\s+|\s+$/g, "");
   }
   function attSpans(atts) {
@@ -9122,6 +9129,13 @@
     el.selectionStart = el.selectionEnd = s + out.length;
     set(el.getAttribute("data-bind"), el.value);
     refresh();
+    // bold and italics only go in the words themselves (not names, titles, times or buttons): take them out again if the stars still show
+    if ((kind === "bold" || kind === "ital") && $("fb-html").value.indexOf(out) >= 0) {
+      el.value = v; el.selectionStart = s; el.selectionEnd = e;
+      set(el.getAttribute("data-bind"), el.value);
+      refresh();
+      marksNote("Bold and italics go in the words of messages, posts, captions and comments, not in names, titles, times or buttons.");
+    }
   }
 
   // ---------- switching a chat or post to another kind ----------
