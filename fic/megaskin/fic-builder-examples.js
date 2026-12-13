@@ -65,15 +65,17 @@ window.FB_EXAMPLES = [
     chat: { povCls: false, type: "imsg", pov: "Shane", title: "Ilya", sub: "iMessage", headPic: true, bar: "empty" },
     msgs: [
       ["sys", "Today 11:48 PM"],
+      ["Ilya", "", { call: "voice", missed: true, callLen: "11:48 PM", callBack: true }],
       ["Ilya", "are you awake"],
       ["Shane", "no"],
       ["Ilya", "liar", { reacts: [["Shane", "😂"]] }],
       ["Shane", "ok yes. go to sleep, you have a game tomorrow", { reacts: [["Ilya", "👎"]] }],
       ["Ilya", "cannot sleep. hotel is too quiet. but there is a cat"],
-      ["Ilya", "", { photos: [{ url: CAT4, alt: "A cat curled up inside an open suitcase" }] }],
+      ["Ilya", "", { photos: [{ url: CAT4, alt: "A cat curled up inside an open suitcase" }, { url: CAT3, alt: "The same cat on a cat tree, holding out a paw", land: true }] }],
       ["Ilya", "", { photos: [{ desc: "A blurry photo of the same cat, now asleep on Ilya's hotel bed" }] }],
+      ["Ilya", "", { vidMode: "still", photos: [{ desc: "Video: the cat wakes up and chases Ilya's phone charger across the hotel carpet" }] }],
       ["Shane", "", { link: { url: "nhl.com", title: "How to sleep the night before a game", img: HOCKEYBLUR, alt: "A blurred photo of a hockey game" } }],
-      ["Ilya", "you go to sleep. I am busy with cat", { reply: 4 }],
+      ["Ilya", "you go to sleep. I am busy with cat", { reply: 5 }],
       ["Ilya", "", { voice: "0:14" }],
       ["Shane", "call me?", { status: "Read 11:52 PM" }],
       ["typing", "", { by: "Ilya" }]
@@ -93,6 +95,7 @@ window.FB_EXAMPLES = [
       ["Shane", "can't check, the signal in this rink is terrible", { sms: true }],
       ["Shane", "these are going as texts. it's like 2009 in here", { sms: true }],
       ["Ryan", "I've got the pucks. and the orange slices"],
+      ["Ryan", "", { call: "voice", missed: true, callLen: "6:42 AM", callBack: true }],
       ["sys", "Ilya added Wyatt to the conversation"],
       ["Wyatt", "👋"],
       ["Scott", "reminder that nobody is letting Ilya run the drills again", { reacts: [["Shane", "😂"], ["Hayden", "‼️"], ["Ryan", "👍"]] }],
@@ -152,8 +155,9 @@ window.FB_EXAMPLES = [
       ["Rose", "DINNER PARTY. my place, saturday at 7 🥂", { time: "09:12" }],
       ["Rose", "I'm doing the lamb!!! everyone has to come", { time: "09:12", waReacts: "🎉", waCount: "2" }],
       ["Hayden", "should I bring the kids?", { time: "09:13" }],
+      ["Hayden", "", { time: "09:13", call: "voice", missed: true }],
       ["Ilya", "yes. they are better company than you", { time: "09:14", reply: 4, waReacts: "❤️ 😂", waCount: "3" }],
-      ["Jane", "be nice", { time: "09:15", reply: 5 }],
+      ["Jane", "be nice", { time: "09:15", reply: 6 }],
       ["Ilya", "what do we bring?", { time: "09:16", reply: 2 }],
       ["Rose", "", { time: "09:18", photos: [{ desc: "Photo of a bottle of red wine with a gold label and a very long French name" },
         { desc: "Photo of the same bottle, held up next to Rose's very pleased face" }] }],
@@ -182,6 +186,8 @@ window.FB_EXAMPLES = [
     label: "Grindr: a profile",
     cast: [{ name: "Luca", colour: "6" }],
     chat: { type: "grprof", from: "Luca", grAge: "27", grTag: "For You 23:59", grDesc: "Luca in a Montreal cap, grinning, a coffee in his hand",
+      grPics: [{ grImg: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", grAlt: "Luca's second photo: a blurry shot of a hockey game from the stands" },
+        { grImg: "https://images.squidge.org/images/2026/12/05/Cat3.jpg", grAlt: "Luca's third photo: a black and white cat holding out a paw on a cat tree", grLand: true }],
       grPills: [{ icon: "flame", text: "Tapped you 1min ago" }, { icon: "eye", text: "Viewed you 10min ago" }], grOnline: "Online Now", sub: "282 feet away", grLines: "Hockey fan \u00b7 5'11\" | 170 lb | Toned" },
     msgs: []
   },
@@ -269,7 +275,8 @@ window.FB_EXAMPLES = [
       ["Ilya", "I am always funny", { waReacts: "🙄 1" }],
       ["sys", "Today 09:02"],
       ["Shane", "", { photos: [{ url: MACK, alt: MACKALT }] }],
-      ["Ilya", "", { photos: [{ desc: "A photo of Ilya pulling a face at the camera" }] }],
+      ["Ilya", "", { photos: [{ desc: "A photo of Ilya pulling a face at the camera" }, { desc: "Another photo of Ilya pulling an even worse face" }] }],
+      ["Shane", "", { vidMode: "still", photos: [{ url: "https://images.squidge.org/images/2026/12/05/Goal.png", alt: "Video: the goal Ilya was tweeting about, filmed off the TV" }] }],
       ["Shane", "read this before you tweet again <<nhl.com/news/rivalry-week>>", { link: { url: "nhl.com", title: "Rivalry week: the five games to watch", img: HOCKEYBLUR, alt: "A blurred photo of a hockey game" } }],
       ["Ilya", "you laughed. I heard you", { reply: 3 }],
       ["Ilya", "", { voice: "0:02", status: "Seen" }],
@@ -320,7 +327,8 @@ window.FB_EXAMPLES = [
     chat: { type: "twfeed", era: "tw2016", pov: "Shane", badge: "3", twcNav: true },
     msgs: [
       ["Zim", "Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. #preseason", { verified: true, time: "3h", label: "Shane Hollander Retweeted",
-        hasPics: true, photos: [{ url: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", alt: "A blurry photo of rookie camp on the ice" }], replies: "14", reposts: "52", likes: "310" }],
+        hasPics: true, photos: [{ url: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", alt: "A blurry photo of rookie camp on the ice" },
+          { url: "https://images.squidge.org/images/2026/12/05/Goalie.png", alt: "A goalie in full kit at rookie camp" }, { desc: "One skate, on its own, on an empty bench" }], replies: "14", reposts: "52", likes: "310" }],
       ["Montreal Sports Desk", "Rookie Shane Hollander skips his first media day.", { time: "2h",
         hasPics: true, photos: [{ desc: "An empty chair behind a table of microphones, with a Metros name card" }],
         link: { url: "mtlsportsdesk.com/hollander-media-day", showUrl: true, title: "Hollander a no-show at his first media day", img: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", alt: "A blurred photo of a hockey game" },
@@ -340,7 +348,7 @@ window.FB_EXAMPLES = [
         hasQuote: true, qName: "Zim", qHandle: "ZimBits", qText: "Biggest robbery of the season. That was offside and everyone in the building knew it", replies: "21", reposts: "160", likes: "593" }],
       ["Zim", "love you too, Stan", { verified: true, big: true, replying: "@PuckStan", date: "10:09 PM · 4/3/18 · Twitter for iPhone", reposts: "88", likes: "1,204" }],
       ["Holster", "this is the most romantic thing that has ever happened on this website", { time: "2m", replying: "@ZimBits @PuckStan", replies: "1", likes: "42" }],
-      ["Ilya", "it was not offside", { time: "1m", replying: "@ZimBits @PuckStan", replies: "4", reposts: "2", likes: "9" }]
+      ["Ilya", "it was not offside", { time: "1m", replying: "@ZimBits @PuckStan", replies: "4", reposts: "2", likes: "9", hasVideo: true, vidMode: "still", vPic: "https://images.squidge.org/images/2026/12/05/Goal.png", vAlt: "Video: the goal again, slowed right down, with the blue line circled" }]
     ]
   },
   {
@@ -409,7 +417,10 @@ window.FB_EXAMPLES = [
       ["Ilya", "what time on saturday?"],
       ["Shane", "7. don't be late", { reply: 7 }],
       ["Ilya", "I am never late", { reply: 8 }],
-      ["Shane", "", { photos: [{ url: "https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg", alt: "A toasted sandwich and red cabbage on a plate" }] }],
+      ["Ilya", "", { vidMode: "still", photos: [{ url: "https://images.squidge.org/images/2026/12/05/Goal.png", alt: "Video: Ilya's goal from last night, filmed off the TV" }] }],
+      ["Shane", "", { photos: [{ url: "https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg", alt: "A toasted sandwich and red cabbage on a plate" },
+        { url: "https://images.squidge.org/images/2026/12/05/Chicken_and_vegetables_roasted.jpg", alt: "Roast chicken and vegetables on a plate" }] }],
+      ["Shane", "", { call: "voice", missed: true, callLen: "17:16", callBack: true }],
       ["Shane", "", { voice: "0:09" }],
       ["Ilya", "are you coming or not", { status: "Seen" }],
       ["typing", "", { by: "Shane" }]
@@ -425,6 +436,7 @@ window.FB_EXAMPLES = [
       ["Rose", "the lasagne is still here if anyone wants it"],
       ["Rose", "and the garlic bread. I made too much", { waReacts: "😂", faces: ["Shane", "Hayden"] }],
       ["Shane", "on my way"],
+      ["Shane", "", { call: "voice", missed: true, callLen: "19:02", callBack: true }],
       ["Rose", "bring a tupperware", { reply: 2 }],
       ["Hayden", "save me some"],
       ["Ilya", "I already ate half of it", { status: "Seen by 3", waReacts: "💀❤️", waCount: "3" }],
@@ -476,7 +488,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Tumblr dashboard",
-    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "Rose", profile: "rose"}, {name: "benchwarmer88", colour: "3", showInitials: false}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}, {name: "hollanov-edits", colour: "6", initials: "HE", showInitials: true}, {name: "luca-blogs-things", colour: "1", showInitials: true}],
+    cast: [{name: "Shane", profile: "shane"}, {name: "Ilya", profile: "ilya"}, {name: "Luca", profile: "luca"}, {name: "Rose", profile: "rose"}, {name: "benchwarmer88", colour: "3", initials: "BW", showInitials: true}, {name: "rinkrat", colour: "2", initials: "RR", showInitials: true}, {name: "hollanov-edits", colour: "6", initials: "HE", showInitials: true}, {name: "luca-blogs-things", colour: "1", showInitials: true}, {name: "rivalry-gifs", colour: "4", initials: "RG", showInitials: true}],
     chat: {type: "tbfeed", top: "plain", tbTabs: true, tbTab: "0", tbNav: true, tbNavOn: "0"},
     msgs: [
       ["Luca", "Commissions are closed right now, sorry!\nBut a cat in armour is a very good idea and I might steal it.", {time: "37m ago", acc: "art", likes: "89", replies: "4", asks: [{who: "benchwarmer88", verb: "asked", text: "Do you take commissions? I would like a drawing of my cat as a knight"}], tbTags: "#answered #knight cat agenda", reblogs: "12"}],
@@ -484,7 +496,13 @@ window.FB_EXAMPLES = [
       ["Rose", "", {time: "1h ago", reblog: true, rbFrom: "alliknowishockey", rbQuiet: true, likes: "1,307", tbLike: true, replies: "3", quote: "I go where I want.", source: "Scott Hunter, to a very brave reporter", tbTags: "#iconic #no further questions", reblogs: "418"}],
       ["hollanov-edits", "made an edit instead of sleeping. no regrets", {time: "2h ago", likes: "3,457", replies: "14", reblogs: "1,092", vidMode: "real", dcVideoSrc: "https://player.vimeo.com/video/1169167060?badge=0&autopause=0&player_id=0&app_id=58479", dcVideoTitle: "Ilya Rozanov | Come Home",
         vDesc: "Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to \"Would You Come Home\" by Tyler Blackburn", tbTags: "#ilya rozanov #my edits #hollanov"}],
-      ["rinkrat", "", {time: "2h ago", likes: "2,079", replies: "22", chat: "Shane: why are you awake\nIlya: thinking\nShane: that's never good", tbTags: "#hollanov #this is how I imagine every night", reblogs: "803"}]
+      ["rivalry-gifs", "game seven, the last two minutes. i will not be taking questions", {time: "2h ago", likes: "5,980", replies: "31", reblogs: "2,614", rows: "1w 3w 2w", tbLead: "Gifset: 6 gifs", photos: [
+        {desc: "Art slot 1: Shane and Ilya face off at centre ice, sticks down, neither of them looking at the puck"}, {desc: "Art slot 2: Ilya grinning through his visor"}, {desc: "Art slot 3: the puck going in off the post"},
+        {desc: "Art slot 4: Shane on the bench with his head down"}, {desc: "Art slot 5: the handshake line, Shane and Ilya's gloves meeting"}, {desc: "Art slot 6: Ilya looking back over his shoulder as he skates off"}],
+        tbTags: "#hollanov #gifset #they shook hands for 4 whole seconds"}],
+      ["rinkrat", "", {time: "2h ago", likes: "2,079", replies: "22", chat: "Shane: why are you awake\nIlya: thinking\nShane: that's never good", tbTags: "#hollanov #this is how I imagine every night", reblogs: "803"}],
+      ["benchwarmer88", "new chapter!! they finally talk about it (they do not talk about it)", {time: "3h ago", likes: "240", replies: "6", reblogs: "58", tbLink: true, tbLImg: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", tbLAlt: "A blurry photo of a hockey game",
+        tbLTitle: "Overtime - Chapter 12", tbLDesc: "The season is over. Neither of them is ready for it to be.", tbLUrl: "archiveofourown.org", tbTags: "#my fic #hollanov"}]
     ]
   },
   {
@@ -549,7 +567,7 @@ window.FB_EXAMPLES = [
       { fromText: "Shane Hollander", date: "24-01, 18:02", body: "Do I really have to sign them all again? I signed them last year.", atts: [{ name: "signed-last-year.jpg (64 KB)", kind: "img" }] },
       { from: "Yuna", fromAcc: "work", to: "shane@example.com", cc: "ilya@example.com",
         atts: [{ name: "gala-forms.doc (9 KB)", kind: "doc" }, { name: "headshot.gif (70 KB)", kind: "img" }, { name: "last-year.zip (5 MB)", kind: "" }],
-        body: "Hi Shane,\n\nYes. Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane." }] },
+        body: "Hi Shane,\n\nYes. Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.\n\nThis is the one from last year, eyes open. Something like this:\n\n[picture: Shane's headshot from last year's gala: navy suit, team pin, eyes open]" }] },
     msgs: []
   },
   {
@@ -642,7 +660,9 @@ window.FB_EXAMPLES = [
       ["haydenpike", "and no racing", { time: "Yesterday at 11:34 PM" }],
       ["haydenpike", "<@!irozanov> that means you"],
       ["dcnew", "October 7, 2026"],
-      ["Luca", "packing is going well", { time: "Today at 9:02 AM", photos: [{ url: CAT4, alt: "Black and white cat sitting in an opened red suitcase, on a red patterned rug" }] }],
+      ["Luca", "packing is going well", { time: "Today at 9:02 AM", photos: [{ url: CAT4, alt: "Black and white cat sitting in an opened red suitcase, on a red patterned rug" },
+        { url: "https://images.squidge.org/images/2026/12/05/Cat3.jpg", alt: "Black and white cat holding out a paw daintily, on a beige and green cat tree", land: true },
+        { url: "https://images.squidge.org/images/2026/12/05/Cat1.jpg", alt: "Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind" }] }],
       ["Luca", "she's practising her wave for the car window", { time: "Today at 9:03 AM", dcVideo: true,
         photos: [{ url: CAT3, alt: "Video: a black and white cat holding out a paw daintily, on a beige and green cat tree", land: true }] }],
       ["Rose", "made us a playlist for the drive <<https://youtube.com/playlist?list=cottage>>", { time: "Today at 9:10 AM",
@@ -738,8 +758,11 @@ window.FB_EXAMPLES = [
     cast: [{ name: "Ilya", colour: "8" }, { name: "Rose", colour: "3", initials: "RL" }, { name: "Shane", colour: "5" }],
     chat: { type: "fbm", pov: "Ilya", title: "Rose Landry", sub: "Active now", online: true, bar: "typed", barText: "fine. churros", cursor: true },
     msgs: [["sys", "Today 09:41"], ["Rose", "are you coming to set tonight"], ["Rose", "bring snacks. real ones"],
-      ["Ilya", "I bring chips", { waReacts: "\ud83d\ude06" }], ["Ilya", "and Shane, who is also a snack", { seenBy: "Rose" }],
-      ["Rose", "absolutely not", { waReacts: "\u2764\ufe0f" }]]
+      ["Ilya", "I bring chips", { waReacts: "\ud83d\ude06" }], ["Ilya", "and Shane, who is also a snack"],
+      ["Ilya", "", { seenBy: "Rose", photos: [{ url: "https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg", alt: "A toasted sandwich and red cabbage on a plate" },
+        { url: "https://images.squidge.org/images/2026/12/05/Garden_Strawberries_in_Germany.jpg", alt: "A glass bowl full of strawberries" }] }],
+      ["Rose", "absolutely not", { waReacts: "\u2764\ufe0f" }],
+      ["Rose", "", { link: { url: "yelp.ca", showUrl: false, title: "The best churros in Montreal", desc: "", img: "", alt: "", video: "", imgdesc: "A tray of churros with a pot of chocolate sauce" } }], ["Rose", "", { call: "video", missed: true, callLen: "09:52", callBack: true }]]
   },
   {
     label: "Classic Facebook: a feed",

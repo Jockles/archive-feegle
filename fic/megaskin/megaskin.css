@@ -108,7 +108,7 @@
 }
 
 /* initials from a profile: #workskin .pfp.pfp-holster::before { content: "AB"; } puts AB in the
-   middle of the circle, sized to fit whichever app it's in. They take the circle's text colour:
+   middle of the circle, the same size as initials typed into that circle. They take the circle's text colour:
    set color: #ffffff or #000000 on the profile's .pfp rule along with its background-color */
 #workskin .pfp::before {
   display: flex;
@@ -118,7 +118,7 @@
   height: 100%;
   color: inherit;
   font-weight: bold;
-  font-size: 0.8em;
+  font-size: 1em;
   line-height: 1;
   position: relative;
   top: 0; /* nudges the initials down (1px, 2px) or up (-1px, -2px) */
@@ -156,7 +156,8 @@
    In a Twitter/X tweet the picture goes straight in the photos: <p class="photos video"><img src="..." alt="..."></p>
    In an Instagram post it goes straight in the photo: <p class="photo real video"><img src="..." alt="..."></p>
    In a Tumblr post, add video to the photos box: <div class="photos video"><p class="tb-row"><span class="photo"><img src="..." alt="..."></span></p></div>
-   Classic Twitter had no videos, so they're left out of it.
+   In a Classic Twitter 2016-19 tweet it goes straight in the photos too: <p class="photos video"><img src="..." alt="..."></p>
+   Classic Twitter 2012-15 had no videos, so they're left out of it.
    A real video you can play: the video's own embed code (its iframe) or a video tag, in place of the photo span:
    <p class="photos one video"><iframe src="..."></iframe></p>
    The play button only goes over a picture, never over a real video. ---- */
@@ -167,6 +168,7 @@
 #workskin .photos.video .photo:has(> img)::after,
 #workskin .tw .photos.video:has(> img)::after,
 #workskin .tw-reply .photos.video:has(> img)::after,
+#workskin .twc16 .photos.video:has(> img)::after,
 #workskin .ig .photo.video:has(> img)::after,
 #workskin .link-img.video:has(> img)::after {
   content: "";
@@ -202,6 +204,406 @@
 #workskin .msg .photos iframe,
 #workskin .ig .photo iframe,
 #workskin .link-img iframe { aspect-ratio: 16 / 9; }
+
+/* ---- MEDIA IN FEEDS: photos, galleries and link cards in Facebook and Reddit posts.
+   This part only lays them out. Each app sets its own colours, corners and spacing.
+   A photo the width of the post: <p class="photos one"><span class="photo"><img src="..." alt="..."></span></p>
+   Two to four photos as tiles: <p class="photos two"> with a photo span for each one. The word after photos says how many: two, three or four.
+   Put <span class="more">+3</span> in the last photo for more photos than show.
+   Add class="landscape" to a picture wider than tall, so its sides are cropped instead of its top and bottom.
+   No picture? Put the words in its place: <span class="photo"><span class="img-desc">A photo of Harold</span></span> ---- */
+#workskin .fb .photos,
+#workskin .rd .photos {
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  line-height: 0;
+}
+
+#workskin .fb .photos > br,
+#workskin .rd .photos > br { display: none; }
+
+#workskin .fb .photos::after,
+#workskin .rd .photos::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+#workskin .fb .photo .img-desc,
+#workskin .rd .photo .img-desc {
+  display: block;
+  padding: 3em 1em;
+  line-height: 1.3;
+  text-align: center;
+}
+
+#workskin .fb .photos .photo,
+#workskin .rd .photos .photo {
+  display: block;
+  position: relative;
+  float: left;
+  width: 49.75%;
+  height: 0;
+  margin: 0 0.5% 0.5% 0;
+  padding: 49.75% 0 0 0;
+  overflow: hidden;
+}
+
+#workskin .fb .photos .photo:nth-of-type(2n),
+#workskin .rd .photos .photo:nth-of-type(2n) { margin-right: 0; }
+
+#workskin .fb .photos .photo:nth-of-type(n+3),
+#workskin .rd .photos .photo:nth-of-type(n+3) { margin-bottom: 0; }
+
+#workskin .fb .photos .photo img,
+#workskin .rd .photos .photo img {
+  position: absolute;
+  top: -9999px;
+  bottom: -9999px;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  margin: auto 0;
+}
+
+#workskin .fb .photos .photo img.landscape,
+#workskin .fb .photos.two .photo img,
+#workskin .rd .photos .photo img.landscape,
+#workskin .rd .photos.two .photo img {
+  top: 0;
+  bottom: auto;
+  right: -9999px;
+  left: -9999px;
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
+}
+
+#workskin .fb .photos .photo .img-desc,
+#workskin .rd .photos .photo .img-desc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 1em 0.5em;
+  background: none;
+  font-size: 0.8em;
+}
+
+#workskin .fb .photos .more,
+#workskin .rd .photos .more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  font-size: 2em;
+  line-height: 1;
+}
+
+/* two: side by side, each one tall */
+#workskin .fb .photos.two .photo,
+#workskin .rd .photos.two .photo {
+  padding-top: 99.5%;
+  margin-bottom: 0;
+}
+
+/* three: one wide photo on top, two under it */
+#workskin .fb .photos.three .photo:first-of-type,
+#workskin .rd .photos.three .photo:first-of-type {
+  width: 100%;
+  margin: 0 0 0.5% 0;
+  padding-top: 66%;
+}
+
+#workskin .fb .photos.three .photo:first-of-type img,
+#workskin .rd .photos.three .photo:first-of-type img {
+  top: -9999px;
+  bottom: -9999px;
+  right: auto;
+  left: 0;
+  width: 100%;
+  height: auto;
+  margin: auto 0;
+}
+
+#workskin .fb .photos.three .photo:nth-of-type(2),
+#workskin .rd .photos.three .photo:nth-of-type(2) { margin: 0 0.5% 0 0; }
+
+#workskin .fb .photos.three .photo:nth-of-type(3),
+#workskin .rd .photos.three .photo:nth-of-type(3) { margin-right: 0; }
+
+/* three, the 2012 way: add tall for one tall photo on the left and two stacked on the right. <p class="photos three tall"> */
+#workskin .fb .photos.three.tall .photo:first-of-type,
+#workskin .rd .photos.three.tall .photo:first-of-type {
+  width: 49.75%;
+  margin: 0 0.5% 0 0;
+  padding-top: 100%;
+}
+
+#workskin .fb .photos.three.tall .photo:first-of-type img,
+#workskin .rd .photos.three.tall .photo:first-of-type img {
+  top: 0;
+  bottom: auto;
+  right: -9999px;
+  left: -9999px;
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
+}
+
+#workskin .fb .photos.three.tall .photo:nth-of-type(2),
+#workskin .rd .photos.three.tall .photo:nth-of-type(2) { margin: 0 0 0.5% 0; }
+
+/* one photo keeps its own shape. Add portrait for a tall one: it's cropped to 4:5, the way the feed crops it */
+#workskin .fb .photos.one .photo,
+#workskin .rd .photos.one .photo {
+  float: none;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+#workskin .fb .photos.one .photo img,
+#workskin .rd .photos.one .photo img {
+  position: static;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+#workskin .fb .photos.one.portrait .photo,
+#workskin .rd .photos.one.portrait .photo {
+  height: 0;
+  padding: 125% 0 0 0;
+}
+
+#workskin .fb .photos.one.portrait .photo img,
+#workskin .rd .photos.one.portrait .photo img {
+  position: absolute;
+  top: -9999px;
+  bottom: -9999px;
+  left: 0;
+  width: 100%;
+  height: auto;
+  margin: auto 0;
+}
+
+#workskin .fb .photos.one .photo .img-desc,
+#workskin .rd .photos.one .photo .img-desc {
+  position: static;
+  height: auto;
+  padding: 3em 1em;
+}
+
+#workskin .fb .photos.one.portrait .photo .img-desc,
+#workskin .rd .photos.one.portrait .photo .img-desc {
+  position: absolute;
+  height: 100%;
+}
+
+/* a gallery readers can swipe: <div class="carousel"> with a <p class="card"> for each photo:
+   <p class="card"><span class="photo"><img src="..." alt="..."></span><span class="card-title">The words under it</span></p>
+   The words are optional. The photos are cropped square, so add class="landscape" to a picture wider than tall. */
+#workskin .fb .carousel,
+#workskin .rd .carousel {
+  display: flex;
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+#workskin .fb .carousel > br,
+#workskin .rd .carousel > br,
+#workskin .fb .card > br,
+#workskin .rd .card > br { display: none; }
+
+#workskin .fb .card,
+#workskin .rd .card {
+  display: block;
+  margin: 0 0.5em 0 0;
+  overflow: hidden;
+  line-height: 1.3;
+}
+
+#workskin .fb .card:last-of-type,
+#workskin .rd .card:last-of-type { margin-right: 0; }
+
+#workskin .fb .card .photo,
+#workskin .rd .card .photo {
+  display: block;
+  position: relative;
+  height: 0;
+  padding: 100% 0 0 0;
+  overflow: hidden;
+  line-height: 0;
+}
+
+#workskin .fb .card .photo img,
+#workskin .rd .card .photo img {
+  position: absolute;
+  top: -9999px;
+  bottom: -9999px;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: auto 0;
+}
+
+#workskin .fb .card .photo img.landscape,
+#workskin .rd .card .photo img.landscape {
+  top: 0;
+  bottom: auto;
+  right: -9999px;
+  left: -9999px;
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
+}
+
+#workskin .fb .card .photo .img-desc,
+#workskin .rd .card .photo .img-desc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 1em 0.5em;
+  background: none;
+  font-size: 0.8em;
+}
+
+#workskin .fb .card .card-title,
+#workskin .rd .card .card-title {
+  display: block;
+  padding: 0.55em 0.7em;
+}
+
+/* a video: add video to the photos (see VIDEOS above). A real video goes in place of the photo span:
+   <p class="photos one video"><iframe src="..."></iframe></p>. Add portrait for a video filmed upright. */
+#workskin .fb .photos iframe,
+#workskin .fb .photos video,
+#workskin .rd .photos iframe,
+#workskin .rd .photos video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  background: #000000;
+}
+
+#workskin .fb .photos iframe,
+#workskin .rd .photos iframe { aspect-ratio: 16 / 9; }
+
+#workskin .fb .photos.portrait iframe,
+#workskin .fb .photos.portrait video,
+#workskin .rd .photos.portrait iframe,
+#workskin .rd .photos.portrait video { aspect-ratio: 4 / 5; }
+
+/* a link with a picture: the picture on top, then the address, the title and a line about the page, in whichever order the app uses.
+   <div class="link-card">
+     <p class="link-img"><img src="..." alt="..."></p>
+     <p class="link-url">example.com</p>
+     <p class="link-title">The page's title</p>
+     <p class="link-desc">A line about the page</p>
+   </div>
+   It goes nowhere. To make it a real link, put the title or the address in a link: <p class="link-title"><a href="https://...">The page's title</a></p> */
+#workskin .fb .link-card,
+#workskin .rd .link-card {
+  display: block;
+  margin: 0;
+  overflow: hidden;
+}
+
+#workskin .fb .link-card > br,
+#workskin .rd .link-card > br { display: none; }
+
+#workskin .fb .link-card p,
+#workskin .rd .link-card p {
+  margin: 0;
+  padding: 0 12px;
+}
+
+#workskin .fb .link-card .link-img,
+#workskin .rd .link-card .link-img {
+  padding: 0;
+  line-height: 0;
+}
+
+#workskin .fb .link-card .link-img img,
+#workskin .rd .link-card .link-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#workskin .fb .link-card .link-img .img-desc,
+#workskin .rd .link-card .link-img .img-desc {
+  display: block;
+  padding: 3em 1em;
+  line-height: 1.3;
+  text-align: center;
+}
+
+#workskin .fb .link-card .link-title a,
+#workskin .rd .link-card .link-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* a video described in words gets the play button too, above the words, in a post or a chat message:
+   <p class="photos one video"><span class="photo"><span class="img-desc">[Video: ...]</span></span></p>, or the img-desc in a post's link card link-img */
+#workskin .fb .photos.video .photo:has(> .img-desc),
+#workskin .fb .link-img.video:has(> .img-desc),
+#workskin .rd .photos.video .photo:has(> .img-desc),
+#workskin .rd .link-img.video:has(> .img-desc) { position: relative; }
+
+#workskin .fb .photos.video .photo .img-desc,
+#workskin .fb .link-img.video .img-desc,
+#workskin .rd .photos.video .photo .img-desc,
+#workskin .rd .link-img.video .img-desc,
+#workskin .msg .photos.one.video .photo .img-desc { padding-top: 72px; }
+
+#workskin .fb .photos.video .photo:has(> .img-desc)::after,
+#workskin .fb .link-img.video:has(> .img-desc)::after,
+#workskin .rd .photos.video .photo:has(> .img-desc)::after,
+#workskin .rd .link-img.video:has(> .img-desc)::after,
+#workskin .msg .photos.one.video .photo:has(> .img-desc)::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 3em;
+  height: 3em;
+  margin: 0 0 0 -1.5em;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.25em;
+  line-height: 1;
+}
 
 /* text that only shows when the reader has "Hide Creator's Style" on, or in a download. */
 #workskin .hide.hide.hide.hide { display: none; }
@@ -769,9 +1171,9 @@
   display: block;
   position: relative;
   float: left;
-  width: 49%;
+  width: 49.5%;
   height: 0;
-  padding: 49% 0 0 0;
+  padding: 49.5% 0 0 0;
   margin: 0 1% 1% 0;
   overflow: hidden;
   background: rgba(0, 0, 0, 0.12);
@@ -825,13 +1227,13 @@
 
 /* two pictures: side by side, each one tall */
 #workskin .msg .photos.two .photo {
-  padding-top: 99%;
+  padding-top: 100%;
   margin-bottom: 0;
 }
 
 /* three pictures: one tall on the left, two small ones stacked on the right */
 #workskin .msg .photos.three .photo:first-of-type {
-  padding-top: 99%;
+  padding-top: 100%;
   margin-bottom: 0;
 }
 
@@ -2037,15 +2439,35 @@
   height: 0;
   padding: 50% 0 0 0;
 }
-#workskin .tb .tb-row.two .photo ~ .photo { margin-left: 4px; }
-#workskin .tb .tb-row.two .photo img {
+#workskin .tb .tb-row.two .photo ~ .photo,
+#workskin .tb .tb-row.three .photo ~ .photo { margin-left: 4px; }
+/* three side by side: <p class="tb-row three">, three square boxes */
+#workskin .tb .tb-row.three .photo {
+  height: 0;
+  padding: 33.33% 0 0 0;
+}
+/* the shape of a row: add wide for boxes about 16:9 (screencap gifsets), or tall for boxes about 4:5 (portrait art).
+   Every picture in a row is the same height, so a set lines up. A row of one keeps the picture's own shape, or takes wide */
+#workskin .tb .tb-row.wide .photo {
+  height: 0;
+  padding: 56.25% 0 0 0;
+}
+#workskin .tb .tb-row.two.wide .photo { padding-top: 28.13%; }
+#workskin .tb .tb-row.three.wide .photo { padding-top: 18.75%; }
+#workskin .tb .tb-row.two.tall .photo { padding-top: 62.5%; }
+#workskin .tb .tb-row.three.tall .photo { padding-top: 41.67%; }
+#workskin .tb .tb-row.two .photo img,
+#workskin .tb .tb-row.three .photo img,
+#workskin .tb .tb-row.wide .photo img {
   position: absolute;
   top: -9999px;
   bottom: -9999px;
   left: 0;
   margin: auto 0;
 }
-#workskin .tb .tb-row.two .photo img.landscape {
+#workskin .tb .tb-row.two .photo img.landscape,
+#workskin .tb .tb-row.three .photo img.landscape,
+#workskin .tb .tb-row.wide .photo img.landscape {
   top: 0;
   bottom: auto;
   right: -9999px;
@@ -2053,6 +2475,137 @@
   width: auto;
   height: 100%;
   margin: 0 auto;
+}
+/* no picture? Put the words in its place: <span class="photo"><span class="img-desc">[...]</span></span> */
+#workskin .tb .photo .img-desc {
+  display: block;
+  padding: 3em 1em;
+  color: #777777;
+  line-height: 1.3;
+  text-align: center;
+}
+#workskin .tb .tb-row.two .img-desc,
+#workskin .tb .tb-row.three .img-desc,
+#workskin .tb .tb-row.wide .img-desc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 1em 0.5em;
+  font-size: 0.8em;
+}
+/* a link post: a rounded box with the page's picture on top and its title over it, then a line about it if you want one (cut to two lines), and the address
+   <div class="link-card">
+     <p class="link-img"><img src="..." alt="..."></p>
+     <p class="link-title">The page's title</p>
+     <p class="link-desc">A line about the page</p>
+     <p class="link-url">ao3.org</p>
+   </div>
+   It goes nowhere. To make it a real link, put the title in a link: <p class="link-title"><a href="https://...">The page's title</a></p> */
+#workskin .tb .link-card {
+  display: block;
+  position: relative;
+  margin: 0.6em 0.9em;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+#workskin .tb .link-card > br { display: none; }
+#workskin .tb .link-card p {
+  margin: 0;
+  padding: 0 12px;
+}
+#workskin .tb .link-card .link-img {
+  position: relative;
+  height: 0;
+  padding: 47% 0 0 0;
+  overflow: hidden;
+  background: #333333;
+  line-height: 0;
+}
+#workskin .tb .link-card .link-img::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+}
+#workskin .tb .link-card .link-img img {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+  transform: translateY(-50%);
+}
+#workskin .tb .link-card .link-img .img-desc {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0.7em 1em;
+  align-items: flex-end;
+  justify-content: center;
+  background: #6b6b6b;
+  color: #eeeeee;
+  font-size: 0.8em;
+  line-height: 1.3;
+  text-align: center;
+}
+#workskin .tb .link-card .link-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 23.5%;
+  padding: 0 16px;
+  color: #ffffff;
+  font-size: 1.4em;
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transform: translateY(-50%);
+}
+#workskin .tb .link-card:not(:has(> .link-img)) .link-title {
+  position: static;
+  margin: 0;
+  padding: 0.6em 12px 0 12px;
+  color: inherit;
+  font-size: 1.1em;
+  font-weight: bold;
+  text-align: left;
+  text-shadow: none;
+  transform: none;
+}
+#workskin .tb .link-card .link-title a {
+  color: inherit;
+  text-decoration: none;
+}
+#workskin .tb .link-card .link-desc {
+  max-height: 2.7em;
+  margin-top: 0.6em;
+  overflow: hidden;
+  line-height: 1.35;
+}
+#workskin .tb .link-card .link-url {
+  padding-top: 0.4em;
+  padding-bottom: 0.7em;
+  color: #777777;
+  font-size: 0.75em;
+  text-transform: uppercase;
 }
 /* a real video in a Tumblr post fills the width, 16:9 unless it's a video tag with its own size */
 #workskin .tb .photo iframe { aspect-ratio: 16 / 9; }
@@ -2131,6 +2684,10 @@
 #workskin .tb.theme-dark .stats { color: #bdbdbd; }
 #workskin .tb.theme-dark .follow { background: #2e2e2e; }
 #workskin .tb.theme-dark .photo { background: #2e2e2e; }
+#workskin .tb.theme-dark .photo .img-desc,
+#workskin .tb.theme-dark .link-card .link-url { color: #a6a6a6; }
+#workskin .tb.theme-dark .link-card { border-color: #3a3a3a; }
+#workskin .tb.theme-dark .link-card .link-title a { color: inherit; }
 #workskin .tb.theme-dark .top { border-bottom-color: #2c2c2c; }
 #workskin .tb .ic {
   display: inline-block;
@@ -2268,85 +2825,22 @@
 #workskin .fb .text p { margin: 0 0 0.6em 0; }
 #workskin .fb .photo { margin: 0; line-height: 0; }
 #workskin .fb .photo img { display: block; width: 100%; height: auto; }
-#workskin .fb .photo .img-desc { display: block; padding: 3em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }
-/* two to four photos as tiles: <p class="photos two"> with <span class="photo"><img src="..." alt="..."></span> for each one.
-   The word after photos says how many: two, three or four. Put <span class="more">+3</span> in the last photo for more photos than show.
-   Add class="landscape" to a picture wider than tall, so its sides are cropped instead of its top and bottom. */
-#workskin .fb .photos { display: block; margin: 0; overflow: hidden; line-height: 0; }
-#workskin .fb .photos > br { display: none; }
-#workskin .fb .photos::after { content: ""; display: block; clear: both; }
-#workskin .fb .photos .photo { display: block; position: relative; float: left; width: 49.75%; height: 0; margin: 0 0.5% 0.5% 0; padding: 49.75% 0 0 0; overflow: hidden; background: #e4e6eb; }
-#workskin .fb .photos .photo:nth-of-type(2n) { margin-right: 0; }
-#workskin .fb .photos .photo:nth-of-type(n+3) { margin-bottom: 0; }
-#workskin .fb .photos .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; min-width: 0; min-height: 0; max-width: none; max-height: none; margin: auto 0; }
-#workskin .fb .photos .photo img.landscape,
-#workskin .fb .photos.two .photo img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .fb .photos .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .fb .photos .more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
-/* two: side by side, each one tall */
-#workskin .fb .photos.two .photo { padding-top: 99.5%; margin-bottom: 0; }
-/* three: one wide photo on top, two under it */
-#workskin .fb .photos.three .photo:first-of-type { width: 100%; margin: 0 0 0.5% 0; padding-top: 66%; }
-#workskin .fb .photos.three .photo:first-of-type img { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
-#workskin .fb .photos.three .photo:nth-of-type(2) { margin: 0 0.5% 0 0; }
-#workskin .fb .photos.three .photo:nth-of-type(3) { margin-right: 0; }
-/* three, the 2012 way: add tall for one tall photo on the left and two stacked on the right. <p class="photos three tall"> */
-#workskin .fb .photos.three.tall .photo:first-of-type { width: 49.75%; margin: 0 0.5% 0 0; padding-top: 100%; }
-#workskin .fb .photos.three.tall .photo:first-of-type img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .fb .photos.three.tall .photo:nth-of-type(2) { margin: 0 0 0.5% 0; }
-/* a carousel: photos in a row that scrolls sideways. <div class="carousel"> with a <p class="card"> for each photo:
-   <p class="card"><span class="photo"><img src="..." alt="..."></span><span class="card-title">The words under it</span></p>
-   The words are optional. The photos are cropped square, so add class="landscape" to a picture wider than tall. */
-#workskin .fb .carousel { display: flex; margin: 0; padding: 0.6em 0.8em; overflow-x: auto; overflow-y: hidden; }
-#workskin .fb .carousel > br { display: none; }
-#workskin .fb .card { display: block; flex: 0 0 72%; margin: 0 0.5em 0 0; overflow: hidden; border: 1px solid #ced0d4; border-radius: 8px; line-height: 1.3; }
-#workskin .fb .card:last-of-type { margin-right: 0; }
-#workskin .fb .card > br { display: none; }
-#workskin .fb .card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; background: #e4e6eb; }
-#workskin .fb .card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
-#workskin .fb .card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .fb .card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .fb .card .card-title { display: block; padding: 0.55em 0.7em; font-size: 0.9em; font-weight: bold; }
-/* a video, with photos one video: <p class="photos one video"><span class="photo"><img src="..." alt="..."></span></p> is a still with a play button.
-   For a real video, put the video's embed code (its iframe) or a video tag in place of the photo span.
-   Add portrait for a video filmed upright: <p class="photos one video portrait">. It shows in a tall box, the way the feed crops it. */
-#workskin .fb .photos.one .photo { float: none; width: 100%; height: auto; margin: 0; padding: 0; }
-#workskin .fb .photos.one .photo img { position: static; width: 100%; height: auto; margin: 0; }
-#workskin .fb .photos.one.portrait .photo { height: 0; padding: 125% 0 0 0; }
-#workskin .fb .photos.one.portrait .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; width: 100%; height: auto; margin: auto 0; }
-#workskin .fb .photos iframe,
-#workskin .fb .photos video { display: block; width: 100%; height: auto; margin: 0; border: 0; background: #000000; }
-#workskin .fb .photos iframe { aspect-ratio: 16 / 9; }
-#workskin .fb .photos.portrait iframe,
-#workskin .fb .photos.portrait video { aspect-ratio: 4 / 5; }
+/* photos, galleries, videos and link cards are laid out by MEDIA IN FEEDS in the core. These are Facebook's colours and spacing for them */
+#workskin .fb .photo .img-desc { background: #e4e6eb; color: #65676b; }
+#workskin .fb .photos .photo { background: #e4e6eb; }
+/* a carousel: photos in a row that scrolls sideways, each in a card with a thin edge */
+#workskin .fb .carousel { padding: 0.6em 0.8em; }
+#workskin .fb .card { flex: 0 0 72%; border: 1px solid #ced0d4; border-radius: 8px; }
+#workskin .fb .card .photo { background: #e4e6eb; }
+#workskin .fb .card .card-title { font-size: 0.9em; font-weight: bold; }
 /* a link with a picture, after the words: the picture, the address, the title, then a line about the page if you want one.
-   <div class="link-card">
-     <p class="link-img"><img src="..." alt="..."></p>
-     <p class="link-url">nhl.com</p>
-     <p class="link-title">The page's title</p>
-     <p class="link-desc">A line about the page</p>
-   </div>
-   It goes nowhere. To make it a real link, put the title in a link: <p class="link-title"><a href="https://...">The page's title</a></p>
    For a video link, add video to the link-img (see VIDEOS in the core). */
-#workskin .fb .link-card { display: block; margin: 0; background: #f0f2f5; }
-#workskin .fb .link-card > br { display: none; }
-#workskin .fb .link-card p { margin: 0; padding: 0 12px; }
-#workskin .fb .link-card .link-img { padding: 0; line-height: 0; }
-#workskin .fb .link-card .link-img img { display: block; width: 100%; height: auto; }
-#workskin .fb .link-card .link-img .img-desc { display: block; padding: 3em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }
+#workskin .fb .link-card { background: #f0f2f5; }
+#workskin .fb .link-card .link-img .img-desc { background: #e4e6eb; color: #65676b; }
 #workskin .fb .link-card .link-url { padding-top: 0.65em; color: #65676b; font-size: 0.75em; text-transform: uppercase; }
 #workskin .fb .link-card .link-title { padding-top: 0.1em; padding-bottom: 0.65em; font-weight: bold; line-height: 1.3; }
-#workskin .fb .link-card .link-title a { color: inherit; font-weight: bold; text-decoration: none; }
+#workskin .fb .link-card .link-title a { font-weight: bold; }
 #workskin .fb .link-card .link-desc { margin-top: -0.5em; padding-bottom: 0.65em; color: #65676b; font-size: 0.85em; line-height: 1.3; }
-/* a described still gets the play button too, above the words: <p class="photos one video"><span class="photo"><span class="img-desc">[...]</span></span></p>, or the img-desc in a link card's link-img */
-#workskin .fb .photos.one .photo .img-desc { position: static; height: auto; padding: 3em 1em; }
-#workskin .fb .photos.one.portrait .photo .img-desc { position: absolute; height: 100%; }
-#workskin .fb .photos.video .photo:has(> .img-desc),
-#workskin .fb .link-img.video:has(> .img-desc) { position: relative; }
-#workskin .fb .photos.video .photo .img-desc,
-#workskin .fb .link-img.video .img-desc { padding-top: 72px; }
-#workskin .fb .photos.video .photo:has(> .img-desc)::after,
-#workskin .fb .link-img.video:has(> .img-desc)::after { content: ""; position: absolute; top: 16px; left: 50%; width: 3em; height: 3em; margin: 0 0 0 -1.5em; border-radius: 50%; background-color: rgba(0, 0, 0, 0.6); background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); background-repeat: no-repeat; background-position: center; background-size: 1.25em; line-height: 1; }
 /* a coloured background post: big words on a colour, in place of the photo. <p class="fb-bg purple-pink">the words</p>
    Colours: red, purple, blue, black, yellow, pink. Gradients: purple-pink, orange-red, blue-teal. */
 #workskin .fb .fb-bg { display: flex; align-items: center; justify-content: center; min-height: 12.5em; margin: 0; padding: 1em 0.9em; background-color: #7b3fe4; color: #ffffff; font-size: 1.55em; font-weight: bold; line-height: 1.25; text-align: center; }
@@ -2468,7 +2962,7 @@
   font-size: 0.85em;
 }
 
-#workskin .imsg .mob-header span {
+#workskin .imsg .mob-header > span {
   display: block;
   font-weight: normal;
   color: #8e8e93;
@@ -2804,6 +3298,54 @@
 
 #workskin .imsg.theme-dark .msgbar.typed { color: #ffffff; }
 
+/* ---- CALLS: a FaceTime or phone call, in a bubble of its own. It's the same call box as WhatsApp and Discord, one part per line:
+   <div class="msg in">
+     <div class="call missed">
+       <p class="ic ic-phone">&#128222;</p>
+       <p><b>Missed FaceTime Audio</b></p>
+       <p class="length">9:41 PM</p>
+       <p class="call-back">Call Back</p>
+     </div>
+   </div>
+   ic-video (&#127909;) for a video call. missed makes the title red, like a missed call in the Phone app.
+   length is the grey line: how long the call was, or the time. call-back is optional. */
+#workskin .imsg .msg:has(> .call) { min-width: 11em; }
+
+#workskin .imsg .call { display: block; overflow: hidden; line-height: 1.3; }
+
+/* the icon in a grey circle on the left */
+#workskin .imsg .call > .ic {
+  display: block;
+  float: left;
+  width: 2.3em;
+  height: 2.3em;
+  margin: 0.1em 0.6em 0.1em 0;
+  border-radius: 50%;
+  background-color: #8e8e93;
+  background-size: 1.25em;
+  vertical-align: baseline;
+}
+
+#workskin .imsg .call > p { overflow: hidden; margin: 0; padding: 0; }
+
+#workskin .imsg .call b { display: block; font-weight: 600; }
+
+#workskin .imsg .call .length { font-size: 0.85em; color: #6c6c70; }
+
+#workskin .imsg .call.missed b { color: #ff3b30; }
+
+#workskin .imsg .call .call-back { font-size: 0.9em; color: #0a84ff; }
+
+/* in a blue bubble everything is white */
+#workskin .imsg .out .call > .ic { background-color: rgba(255, 255, 255, 0.3); }
+#workskin .imsg .out .call.missed b { color: #ffffff; }
+#workskin .imsg .out .call .length,
+#workskin .imsg .out .call .call-back { color: rgba(255, 255, 255, 0.85); }
+
+#workskin .imsg.theme-dark .in .call > .ic { background-color: #636366; }
+#workskin .imsg.theme-dark .in .call .length { color: #98989d; }
+#workskin .imsg.theme-dark .in .call.missed b { color: #ff453a; }
+
 /* ---------- iMessage: Icons ---------- */
 #workskin .imsg .ic {
   display: inline-block;
@@ -2824,6 +3366,8 @@
 
 #workskin .imsg .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 #workskin .imsg .ic.ic-send, #workskin .imsg .ic.ic-imsg-send { background-image: url(https://images.squidge.org/images/2026/11/15/imessage-send.png); }
+#workskin .imsg .call .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
+#workskin .imsg .call .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
 
 /* iMessage icons, dark */
 #workskin .imsg.theme-dark .ic.ic-mic { background-image: url(https://images.squidge.org/images/2026/11/15/mic-white.png); }
@@ -3654,10 +4198,40 @@
 #workskin .gr .gr-photo .photos { display: block; margin: 0; line-height: 0; }
 #workskin .gr .gr-photo .photo { display: block; position: relative; overflow: hidden; background: #303030; }
 #workskin .gr .gr-photo .photo img { display: block; width: 100%; height: auto; }
-#workskin .gr .gr-photo .portrait .photo { height: 0; padding: 125% 0 0 0; }
-#workskin .gr .gr-photo .portrait .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; margin: auto 0; }
+#workskin .gr .gr-photo .portrait .photo,
+#workskin .gr .gr-carousel .photo { height: 0; padding: 125% 0 0 0; }
+#workskin .gr .gr-photo .portrait .photo img,
+#workskin .gr .gr-carousel .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; margin: auto 0; }
+#workskin .gr .gr-photo .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; max-width: none; margin: 0 auto; }
 #workskin .gr .gr-photo .img-desc { display: block; padding: 6em 1.5em; color: #c8c8cc; line-height: 1.3; text-align: center; }
-#workskin .gr .gr-photo .portrait .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding-top: 40%; }
+#workskin .gr .gr-photo .portrait .img-desc,
+#workskin .gr .gr-carousel .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding-top: 40%; }
+/* more than one photo, built like an Instagram carousel but flipping up and down: <div class="gr-carousel three"> (two, three or four: how many photos),
+   with the first photo as <p class="photo">, then a <details class="gr-next"><summary><span class="photo">...</span></summary> for each photo after it,
+   each one inside the one before. The arrows on the right flip to the next photo and back, and the page marks show which one is open */
+#workskin .gr .gr-carousel { display: block; position: relative; overflow: hidden; line-height: 0; }
+#workskin .gr .gr-carousel details,
+#workskin .gr .gr-carousel summary { display: block; margin: 0; padding: 0; list-style: none; }
+#workskin .gr .gr-carousel summary::-webkit-details-marker { display: none; }
+#workskin .gr .gr-carousel summary::marker { content: ""; }
+/* every photo after the first waits just under the bottom edge, and slides up over the one before when its arrow is tapped */
+#workskin .gr .gr-carousel summary .photo { position: absolute; top: 100%; left: 0; width: 100%; z-index: 1; transition: top 0.35s ease; }
+#workskin .gr .gr-carousel .gr-next[open] > summary .photo { top: 0; }
+/* the arrows: down to the next photo, under the page marks, and once tapped the same arrow moves above them and points back up */
+#workskin .gr .gr-carousel .gr-next > summary::before { content: "\203A"; display: flex; align-items: center; justify-content: center; position: absolute; top: 50%; right: 0.45em; z-index: 3; width: 1.6em; height: 1.6em; margin-top: 2.8em; border-radius: 50%; background: rgba(60, 60, 60, 0.7); color: #ffffff; font-weight: bold; line-height: 1; cursor: pointer; transform: rotate(90deg); }
+#workskin .gr .gr-carousel .gr-next[open] > summary::before { content: "\2039"; margin-top: -4.4em; }
+/* the page marks, from the word on the gr-carousel: the white one is the photo that's showing */
+#workskin .gr .gr-photo:has(> .gr-carousel.two)::after,
+#workskin .gr .gr-photo:has(> .gr-carousel.three)::after,
+#workskin .gr .gr-photo:has(> .gr-carousel.four)::after { content: ""; position: absolute; top: 50%; right: 0.7em; z-index: 2; box-sizing: border-box; width: 1.1em; height: 3em; margin-top: -1.5em; border-radius: 0.55em; background-color: rgba(60, 60, 60, 0.7); background-image: linear-gradient(#ffffff 0%, #ffffff 44%, transparent 44%, transparent 56%, #8e8e93 56%, #8e8e93 100%); background-repeat: no-repeat; background-position: center; background-size: 3px 2.1em; }
+#workskin .gr .gr-photo:has(> .gr-carousel.two > .gr-next[open])::after { background-image: linear-gradient(#8e8e93 0%, #8e8e93 44%, transparent 44%, transparent 56%, #ffffff 56%, #ffffff 100%); }
+#workskin .gr .gr-photo:has(> .gr-carousel.three)::after { height: 3.9em; margin-top: -1.95em; background-image: linear-gradient(#ffffff 0%, #ffffff 28%, transparent 28%, transparent 36%, #8e8e93 36%, #8e8e93 64%, transparent 64%, transparent 72%, #8e8e93 72%, #8e8e93 100%); background-size: 3px 3em; }
+#workskin .gr .gr-photo:has(> .gr-carousel.three > .gr-next[open])::after { background-image: linear-gradient(#8e8e93 0%, #8e8e93 28%, transparent 28%, transparent 36%, #ffffff 36%, #ffffff 64%, transparent 64%, transparent 72%, #8e8e93 72%, #8e8e93 100%); }
+#workskin .gr .gr-photo:has(> .gr-carousel.three > .gr-next[open] > .gr-next[open])::after { background-image: linear-gradient(#8e8e93 0%, #8e8e93 28%, transparent 28%, transparent 36%, #8e8e93 36%, #8e8e93 64%, transparent 64%, transparent 72%, #ffffff 72%, #ffffff 100%); }
+#workskin .gr .gr-photo:has(> .gr-carousel.four)::after { height: 4.8em; margin-top: -2.4em; background-image: linear-gradient(#ffffff 0%, #ffffff 20%, transparent 20%, transparent 26.66%, #8e8e93 26.66%, #8e8e93 46.66%, transparent 46.66%, transparent 53.33%, #8e8e93 53.33%, #8e8e93 73.33%, transparent 73.33%, transparent 80%, #8e8e93 80%, #8e8e93 100%); background-size: 3px 3.9em; }
+#workskin .gr .gr-photo:has(> .gr-carousel.four > .gr-next[open])::after { background-image: linear-gradient(#8e8e93 0%, #8e8e93 20%, transparent 20%, transparent 26.66%, #ffffff 26.66%, #ffffff 46.66%, transparent 46.66%, transparent 53.33%, #8e8e93 53.33%, #8e8e93 73.33%, transparent 73.33%, transparent 80%, #8e8e93 80%, #8e8e93 100%); }
+#workskin .gr .gr-photo:has(> .gr-carousel.four > .gr-next[open] > .gr-next[open])::after { background-image: linear-gradient(#8e8e93 0%, #8e8e93 20%, transparent 20%, transparent 26.66%, #8e8e93 26.66%, #8e8e93 46.66%, transparent 46.66%, transparent 53.33%, #ffffff 53.33%, #ffffff 73.33%, transparent 73.33%, transparent 80%, #8e8e93 80%, #8e8e93 100%); }
+#workskin .gr .gr-photo:has(> .gr-carousel.four > .gr-next[open] > .gr-next[open] > .gr-next[open])::after { background-image: linear-gradient(#8e8e93 0%, #8e8e93 20%, transparent 20%, transparent 26.66%, #8e8e93 26.66%, #8e8e93 46.66%, transparent 46.66%, transparent 53.33%, #8e8e93 53.33%, #8e8e93 73.33%, transparent 73.33%, transparent 80%, #ffffff 80%, #ffffff 100%); }
 #workskin .gr .gr-pills { position: absolute; left: 0.9em; bottom: 0.8em; z-index: 1; margin: 0; }
 #workskin .gr .gr-pill { display: table; margin: 0.35em 0 0 0; padding: 0.3em 0.7em; border-radius: 2em; background: rgba(0, 0, 0, 0.7); font-size: 0.75em; font-weight: bold; }
 #workskin .gr .gr-pill .ic { width: 1.1em; height: 1.1em; margin-right: 0.2em; vertical-align: -0.2em; }
@@ -5708,6 +6282,115 @@
   border-radius: 14px;
 }
 
+/* a video (see VIDEOS in the core). A still with a play button: <p class="photos video"><img src="..." alt="..."></p>
+   A real video: its iframe or video tag in place of the img: <p class="photos video"><iframe src="..."></iframe></p> */
+#workskin .twc16 .photos.video:has(> img) { display: table; position: relative; }
+
+#workskin .twc16 .photos.video iframe,
+#workskin .twc16 .photos.video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  border: 1px solid #e6ecf0;
+  border-radius: 14px;
+}
+
+/* two to four pictures as a grid: <p class="photos two"> with <span class="photo"><img src="..." alt="..."></span> for each one.
+   The word after photos says how many: two, three or four. Add class="landscape" to a picture wider than tall.
+   No picture? Put the words in its place: <span class="photo"><span class="img-desc">[...]</span></span> */
+#workskin .twc16 .photos.two,
+#workskin .twc16 .photos.three,
+#workskin .twc16 .photos.four {
+  overflow: hidden;
+  border: 1px solid #e6ecf0;
+  border-radius: 14px;
+  line-height: 0;
+}
+
+#workskin .twc16 .photos > br { display: none; }
+
+#workskin .twc16 .photos.two::after,
+#workskin .twc16 .photos.three::after,
+#workskin .twc16 .photos.four::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+#workskin .twc16 .photos .photo {
+  display: block;
+  position: relative;
+  float: left;
+  width: 49.5%;
+  height: 0;
+  padding: 49.5% 0 0 0;
+  margin: 0 1% 1% 0;
+  overflow: hidden;
+  background: #e1e8ed;
+}
+
+#workskin .twc16 .photos .photo:nth-of-type(2n) { margin-right: 0; }
+
+#workskin .twc16 .photos .photo:nth-of-type(n+3) { margin-bottom: 0; }
+
+#workskin .twc16 .photos .photo img {
+  position: absolute;
+  top: -9999px;
+  bottom: -9999px;
+  left: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  margin: auto 0;
+  border: 0;
+  border-radius: 0;
+}
+
+#workskin .twc16 .photos .photo img.landscape,
+#workskin .twc16 .photos.two .photo img,
+#workskin .twc16 .photos.three .photo:first-of-type img {
+  top: 0;
+  bottom: auto;
+  right: -9999px;
+  left: -9999px;
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
+}
+
+#workskin .twc16 .photos .photo .img-desc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1em 0.5em;
+  color: #657786;
+  font-size: 0.85em;
+  font-style: italic;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* two: side by side, each one tall */
+#workskin .twc16 .photos.two .photo {
+  padding-top: 100%;
+  margin-bottom: 0;
+}
+
+/* three: one tall on the left, two stacked on the right */
+#workskin .twc16 .photos.three .photo:first-of-type {
+  padding-top: 100%;
+  margin-bottom: 0;
+}
+
+#workskin .twc16 .photos.three .photo:nth-of-type(2) { margin-bottom: 1%; }
+
+#workskin .twc16 .photos.three .photo:nth-of-type(3) { margin-right: 0; }
+
 /* a link card in a tweet: the page's picture on top, then its title and address, in a rounded box
    <div class="link-card">
      <p class="link-img"><img src="..." alt="..."></p>
@@ -6002,8 +6685,24 @@
   color: #8899a6;
 }
 
+#workskin .twc16.theme-dark .photos .photo,
+#workskin .twc16-feed.theme-dark .photos .photo { background: #253341; }
+
+#workskin .twc16.theme-dark .photos .photo .img-desc,
+#workskin .twc16-feed.theme-dark .photos .photo .img-desc { color: #8899a6; }
+
+#workskin .twc16.theme-dark .photos.two,
+#workskin .twc16-feed.theme-dark .photos.two,
+#workskin .twc16.theme-dark .photos.three,
+#workskin .twc16-feed.theme-dark .photos.three,
+#workskin .twc16.theme-dark .photos.four,
+#workskin .twc16-feed.theme-dark .photos.four,
 #workskin .twc16.theme-dark .photos img,
 #workskin .twc16-feed.theme-dark .photos img,
+#workskin .twc16.theme-dark .photos iframe,
+#workskin .twc16-feed.theme-dark .photos iframe,
+#workskin .twc16.theme-dark .photos video,
+#workskin .twc16-feed.theme-dark .photos video,
 #workskin .twc16.theme-dark .counts,
 #workskin .twc16-feed.theme-dark .counts,
 #workskin .twc16.theme-dark .quote,
@@ -7092,6 +7791,67 @@
 #workskin .igdm.theme-dark { background: #0c1014; color: #f5f5f5; border-color: #262626; }
 
 #workskin .igdm.theme-dark .mob-header { background: #0c1014; color: #f5f5f5; border-bottom-color: #262626; }
+/* ---- CALLS: a voice or video call, in a grey card on the caller's side. It's the same call box as WhatsApp and Discord, one part per line:
+   <div class="msg in">
+     <div class="call missed">
+       <p class="ic ic-phone">&#128222;</p>
+       <p><b>Missed audio call</b></p>
+       <p class="length">17:16</p>
+       <p class="call-back">Call back</p>
+     </div>
+   </div>
+   ic-video (&#127909;) for a video call. missed turns the circle red. length is the grey line: the time, or how long.
+   call-back is optional. The card is grey on both sides, even for the point of view character's own calls. */
+#workskin .igdm .msg:has(> .call) {
+  min-width: 11em;
+  padding: 0.8em;
+  border-radius: 18px;
+  background-color: #efefef;
+  background-image: none;
+  color: #262626;
+}
+
+#workskin .igdm .call { display: block; overflow: hidden; line-height: 1.3; }
+
+/* the icon in a round grey circle on the left (red for a missed call) */
+#workskin .igdm .call > .ic {
+  display: block;
+  float: left;
+  width: 2.6em;
+  height: 2.6em;
+  margin: 0 0.7em 0 0;
+  border-radius: 50%;
+  background-color: #5f5f5f;
+  background-size: 1.3em;
+  vertical-align: baseline;
+}
+
+#workskin .igdm .call.missed > .ic { background-color: #ed4956; }
+
+#workskin .igdm .call > p { overflow: hidden; margin: 0; padding: 0; }
+
+#workskin .igdm .call b { display: block; padding-top: 0.2em; font-weight: 600; }
+
+#workskin .igdm .call .length { font-size: 0.85em; color: #737373; }
+
+/* the Call back button fills the bottom of the card */
+#workskin .igdm .call .call-back {
+  clear: both;
+  margin-top: 0.7em;
+  padding: 0.6em;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-align: center;
+}
+
+#workskin .igdm.theme-dark .msg:has(> .call) { background-color: #262626; color: #f5f5f5; }
+#workskin .igdm.theme-dark .call > .ic { background-color: #a8a8a8; }
+#workskin .igdm.theme-dark .call.missed > .ic { background-color: #ed4956; }
+#workskin .igdm.theme-dark .call .length { color: #a8a8a8; }
+#workskin .igdm.theme-dark .call .call-back { background: #000000; }
+
 #workskin .igdm.theme-dark .mob-header .chat-name { color: inherit; }
 
 #workskin .igdm.theme-dark .mob-header span,
@@ -7155,6 +7915,8 @@
 #workskin .igdm .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/04/ig-send-blue.png); }
 #workskin .igdm .msg.out .ic.ic-play { background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); }
 #workskin .igdm .ic.ic-verified { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); }
+#workskin .igdm .call .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
+#workskin .igdm .call .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
 
 /* Instagram icons, dark */
 #workskin .ig.theme-dark .ic.ic-more, #workskin .ig-feed.theme-dark .ig:not(.theme-light) .ic.ic-more, #workskin .igdm.theme-dark .ic.ic-more { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
@@ -8261,6 +9023,10 @@
 }
 
 #workskin .mail .mail-body p { margin: 0.6em 0; }
+/* a picture in the email, on a line of its own: <p class="mail-img"><img src="..." alt="..."></p>. No picture? <span class="img-desc">[...]</span> in place of the img */
+#workskin .mail .mail-img { line-height: 0; }
+#workskin .mail .mail-img img { display: block; max-width: 100%; height: auto; }
+#workskin .mail .mail-img .img-desc { display: block; padding: 2.5em 1em; background: #f1f3f4; color: #5f6368; line-height: 1.3; text-align: center; }
 
 /* a signature line: <p class="mail-signature">name, job title</p> */
 #workskin .mail .mail-signature {
@@ -8351,6 +9117,7 @@
 #workskin .mail.theme-dark .mail-field b { color: #9aa0a6; }
 
 #workskin .mail.theme-dark .mail-body { background: #202124; color: #e8eaed; }
+#workskin .mail.theme-dark .mail-img .img-desc { background: #303134; color: #9aa0a6; }
 
 #workskin .mail.theme-dark .mail-signature { border-top-color: #3c4043; color: #9aa0a6; }
 
@@ -8515,6 +9282,10 @@
 #workskin .gm .gm-btns .ic:last-child { margin-right: -0.6em; }
 
 #workskin .gm .gm-body { display: block; padding: 0.6em 0 0.4em 0; line-height: 1.5; }
+/* a picture in the email, on a line of its own: <p class="mail-img"><img src="..." alt="..."></p>. No picture? <span class="img-desc">[...]</span> in place of the img */
+#workskin .gm .mail-img { line-height: 0; }
+#workskin .gm .mail-img img { display: block; max-width: 100%; height: auto; }
+#workskin .gm .mail-img .img-desc { display: block; padding: 2.5em 1em; background: #f1f3f4; color: #5f6368; line-height: 1.3; text-align: center; }
 
 #workskin .gm .gm-body p { margin: 0.5em 0; }
 
@@ -8546,6 +9317,7 @@
 #workskin .gm .mail-attachment::before { margin-right: 0.4em; }
 #workskin .gm.theme-dark .mail-field { border-top-color: #3c4043; }
 #workskin .gm.theme-dark .mail-attachment { border-color: #5f6368; background: #2d2e30; color: #e8eaed; }
+#workskin .gm.theme-dark .mail-img .img-desc { background: #2d2e30; color: #9aa0a6; }
 
 /* ---------- Gmail: Links ---------- */
 #workskin .gm .fake-link, #workskin .gm a:not(.tl) { color: #1a0dab; }
@@ -8666,13 +9438,14 @@
 #workskin .gm table.gm-actions .ic.ic-emoji { width: 1.25em; height: 1.25em; }
 
 /* gm-folded (optional): an earlier email shown shut, as a grey two-line preview. Add gm-folded to its gm-msg: <div class="gm-msg gm-folded"> */
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) table { min-height: 0; padding-right: 0; }
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-to,
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-btns,
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .mail-field { display: none; }
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body { max-height: 3em; min-height: 1.8em; margin-bottom: 0.3em; padding: 0 0 0 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body p { display: inline; margin: 0 0.3em 0 0; }
-#workskin .gm.theme-dark .gm-msg.gm-folded:not(:has(> details[open])) .gm-body { color: #cac4d0; }
+/* folded is the old name for gm-folded, kept so fics made before December 2026 still fold */
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) table, #workskin .gm .gm-msg.folded:not(:has(> details[open])) table { min-height: 0; padding-right: 0; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-to, #workskin .gm .gm-msg.folded:not(:has(> details[open])) td.gm-to,
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-btns, #workskin .gm .gm-msg.folded:not(:has(> details[open])) td.gm-btns,
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .mail-field, #workskin .gm .gm-msg.folded:not(:has(> details[open])) .mail-field { display: none; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body, #workskin .gm .gm-msg.folded:not(:has(> details[open])) .gm-body { max-height: 3em; min-height: 1.8em; margin-bottom: 0.3em; padding: 0 0 0 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body p, #workskin .gm .gm-msg.folded:not(:has(> details[open])) .gm-body p { display: inline; margin: 0 0.3em 0 0; }
+#workskin .gm.theme-dark .gm-msg.gm-folded:not(:has(> details[open])) .gm-body, #workskin .gm.theme-dark .gm-msg.folded:not(:has(> details[open])) .gm-body { color: #cac4d0; }
 /* click to open a folded email: put this line first inside its gm-msg
    <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
    The whole folded email becomes the button. Once open, a click on its top line folds it again. */
@@ -9625,6 +10398,25 @@
 
 /* a picture in a message (see CHAT PHOTOS in the Core part) */
 #workskin .dc .photos { max-width: 360px; overflow: hidden; border-radius: 0.5rem; }
+
+/* two to four pictures make Discord's mosaic: <p class="photos two">, photos three, or photos (no word) for four, with a photo span for each.
+   Two are squares side by side; three are one big square on the left with two small ones stacked on the right */
+#workskin .dc .photos.two .photo { padding-top: 49.5%; }
+
+#workskin .dc .photos.three .photo:first-of-type {
+  width: 66.33%;
+  padding-top: 66.33%;
+}
+
+#workskin .dc .photos.three .photo:nth-of-type(2),
+#workskin .dc .photos.three .photo:nth-of-type(3) {
+  width: 32.67%;
+  padding-top: 32.67%;
+}
+
+#workskin .dc .photos.three .photo:first-of-type img:not(.landscape) { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
+
+#workskin .dc .photos.two .photo img:not(.landscape) { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
 
 /* a big emoji sent on its own: <p class="msg in jumbo">🥹</p> */
 #workskin .dc .msg.jumbo { font-size: 3rem; line-height: 3.5rem; }
@@ -10631,6 +11423,35 @@
 #workskin .fbm .msg:has(> .reacts) { position: relative; margin-bottom: 1.3em; }
 #workskin .fbm .msg > .reacts { display: block; position: absolute; right: -0.3em; bottom: -1.15em; width: 1.7em; height: 1.7em; overflow: hidden; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); color: #050505; font-size: 0.8em; line-height: 1.7em; text-align: center; white-space: nowrap; }
 #workskin .fbm .msg.out > .reacts { right: auto; left: -0.3em; }
+/* a call, in a grey card on the caller's side. It's the same call box as WhatsApp and Discord, one part per line:
+   <div class="msg in"><div class="call missed"> <p class="ic ic-video">&#127909;</p> <p><b>Missed video call</b></p> <p class="length">11:02 PM</p> <p class="call-back">Call back</p> </div></div>
+   ic-phone (&#128222;) for an audio call. missed turns the circle red. length is the grey line: the time, or how long ("10 secs").
+   call-back is optional. The card is grey on both sides, even for the point of view character's own calls. */
+#workskin .fbm .msg:has(> .call) { min-width: 11em; padding: 0.7em 0.8em; background: #f0f0f0; color: #050505; }
+#workskin .fbm .call { display: block; overflow: hidden; }
+#workskin .fbm .call > .ic { display: block; float: left; width: 2.4em; height: 2.4em; margin: 0 0.6em 0 0; border-radius: 50%; background-color: #e4e6eb; background-size: 1.2em; }
+#workskin .fbm .call.missed > .ic { background-color: #e41e3f; }
+#workskin .fbm .call > p { overflow: hidden; margin: 0; padding: 0; }
+#workskin .fbm .call b { display: block; padding-top: 0.1em; }
+#workskin .fbm .call .length { color: #65676b; font-size: 0.85em; }
+#workskin .fbm .call .call-back { clear: both; margin-top: 0.6em; padding: 0.5em; border-radius: 8px; background: #ffffff; font-size: 0.9em; font-weight: bold; text-align: center; }
+/* photos and videos: <div class="msg in gallery"> with the photos inside (see CHAT PHOTOS and VIDEOS in the core). They sit on their own with round corners, not in a bubble */
+#workskin .fbm .msg.gallery { display: block; width: 60%; max-width: 60%; padding: 0; background: none; }
+#workskin .fbm .photos { border-radius: 18px; }
+#workskin .fbm .photos.one .photo .img-desc { padding: 2.5em 1em; background: #f0f0f0; color: #65676b; }
+#workskin .fbm .msg.out .photos.one .photo .img-desc { background: #0a7cff; color: #ffffff; }
+/* a link: <div class="link-card in"> (or out) with a hidden name line, then the picture, the title and the website, each on its own line:
+   <p class="link-img"><img src="..." alt="..."></p> <p class="link-title">The page's title</p> <p class="link-url">nhl.com</p>. It's grey whoever sent it */
+#workskin .fbm .link-card { display: block; width: 66%; margin: 2px 0; overflow: hidden; border-radius: 18px; background: #f0f0f0; color: #050505; line-height: 1.3; }
+#workskin .fbm .link-card.out { margin-left: auto; }
+#workskin .fbm .link-card > br { display: none; }
+#workskin .fbm .link-card p { margin: 0; padding: 0 12px; }
+#workskin .fbm .link-card .link-img { padding: 0; line-height: 0; }
+#workskin .fbm .link-card .link-img img { display: block; width: 100%; height: auto; }
+#workskin .fbm .link-card .link-img .img-desc { display: block; padding: 2.5em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }
+#workskin .fbm .link-card .link-title { padding-top: 0.55em; font-size: 0.95em; font-weight: bold; }
+#workskin .fbm .link-card .link-title a { color: inherit; text-decoration: none; }
+#workskin .fbm .link-card .link-url { padding-bottom: 0.6em; color: #65676b; font-size: 0.8em; }
 /* their picture beside their messages: <div class="row"> with <p class="avatar">, then their messages (and a who line in a group). The picture sits by the last one */
 #workskin .fbm .row { position: relative; margin: 2px 0; padding-left: 36px; }
 #workskin .fbm .row > br { display: none; }
@@ -10717,6 +11538,17 @@
 #workskin .fbm.theme-dark .msg.in,
 #workskin .fbm.theme-dark .footer .msgbar { background: #303030; color: #e4e6eb; }
 #workskin .fbm.theme-dark .footer .msgbar.typed { color: #ffffff; }
+#workskin .fbm.theme-dark .msg:has(> .call) { background: #303030; color: #e4e6eb; }
+#workskin .fbm.theme-dark .msg.gallery { background: none; }
+#workskin .fbm.theme-dark .photos.one .photo .img-desc,
+#workskin .fbm.theme-dark .link-card { background: #303030; color: #e4e6eb; }
+#workskin .fbm.theme-dark .msg.out .photos.one .photo .img-desc { background: #0a7cff; color: #ffffff; }
+#workskin .fbm.theme-dark .link-card .link-img .img-desc { background: #3a3b3c; color: #b0b3b8; }
+#workskin .fbm.theme-dark .link-card .link-url { color: #b0b3b8; }
+#workskin .fbm.theme-dark .call > .ic { background-color: #4e4f50; }
+#workskin .fbm.theme-dark .call.missed > .ic { background-color: #e41e3f; }
+#workskin .fbm.theme-dark .call .length { color: #b0b3b8; }
+#workskin .fbm.theme-dark .call .call-back { background: #4e4f50; }
 #workskin .fbm.theme-dark .msg > .reacts { background: #303030; box-shadow: none; color: #e4e6eb; }
 #workskin .fbm.theme-dark .avatar.online::after { border-color: #000000; }
 
@@ -10724,6 +11556,8 @@
 #workskin .fbm .ic { width: 1.35em; height: 1.35em; }
 #workskin .fbm .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
 #workskin .fbm .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/04/fbm-send-blue.png); }
+#workskin .fbm .call.missed .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
+#workskin .fbm .call.missed .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
 /* Facebook icons, dark */
 #workskin .fb.theme-dark .counts .reacts > span:not(.ic),
 #workskin .fb-feed.theme-dark .fb .counts .reacts > span:not(.ic) { background-color: #242526; }
@@ -10985,76 +11819,24 @@
 #workskin .rd .fake-link, #workskin .rd a:not(.tl) { color: #0a449b; text-decoration: none; }
 
 /* ---------- Reddit: Photos, videos and links ---------- */
-/* a photo after the words, with round corners: <p class="photos one"><span class="photo"><img src="..." alt="..."></span></p>
-   Add portrait for a tall photo (it's cropped to 4:5). No picture? Put the words in its place: <span class="photo"><span class="img-desc">A photo of Harold</span></span> */
-#workskin .rd .photos { display: block; margin: 0 0 0.7em 0; overflow: hidden; border-radius: 12px; line-height: 0; }
-#workskin .rd .photos > br { display: none; }
-#workskin .rd .photos::after { content: ""; display: block; clear: both; }
-#workskin .rd .photo .img-desc { display: block; padding: 3em 1em; background: #e5ebee; color: #576f76; line-height: 1.3; text-align: center; }
-/* two to four photos as tiles: <p class="photos two"> with a photo span for each one. The word after photos says how many: two, three or four.
-   Put <span class="more">+3</span> in the last photo for more photos than show. Add class="landscape" to a picture wider than tall. */
-#workskin .rd .photos .photo { display: block; position: relative; float: left; width: 49.75%; height: 0; margin: 0 0.5% 0.5% 0; padding: 49.75% 0 0 0; overflow: hidden; background: #e5ebee; }
-#workskin .rd .photos .photo:nth-of-type(2n) { margin-right: 0; }
-#workskin .rd .photos .photo:nth-of-type(n+3) { margin-bottom: 0; }
-#workskin .rd .photos .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; min-width: 0; min-height: 0; max-width: none; max-height: none; margin: auto 0; }
-#workskin .rd .photos .photo img.landscape,
-#workskin .rd .photos.two .photo img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .rd .photos .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .rd .photos .more { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: 0; background: rgba(0, 0, 0, 0.45); color: #ffffff; font-size: 2em; line-height: 1; }
-#workskin .rd .photos.two .photo { padding-top: 99.5%; margin-bottom: 0; }
-#workskin .rd .photos.three .photo:first-of-type { width: 100%; margin: 0 0 0.5% 0; padding-top: 66%; }
-#workskin .rd .photos.three .photo:first-of-type img { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
-#workskin .rd .photos.three .photo:nth-of-type(2) { margin: 0 0.5% 0 0; }
-#workskin .rd .photos.three .photo:nth-of-type(3) { margin-right: 0; }
-#workskin .rd .photos.three.tall .photo:first-of-type { width: 49.75%; margin: 0 0.5% 0 0; padding-top: 100%; }
-#workskin .rd .photos.three.tall .photo:first-of-type img { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .rd .photos.three.tall .photo:nth-of-type(2) { margin: 0 0 0.5% 0; }
-#workskin .rd .photos.one .photo { float: none; width: 100%; height: auto; margin: 0; padding: 0; }
-#workskin .rd .photos.one .photo img { position: static; width: 100%; height: auto; margin: 0; }
-#workskin .rd .photos.one.portrait .photo { height: 0; padding: 125% 0 0 0; }
-#workskin .rd .photos.one.portrait .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; width: 100%; height: auto; margin: auto 0; }
-#workskin .rd .photos.one .photo .img-desc { position: static; height: auto; padding: 3em 1em; }
-#workskin .rd .photos.one.portrait .photo .img-desc { position: absolute; height: 100%; }
-/* a gallery readers can swipe: <div class="carousel"> with <p class="card"><span class="photo"><img src="..." alt="..."></span></p> for each photo.
-   A caption under a photo if you want one: <span class="card-title">...</span> after the photo */
-#workskin .rd .carousel { display: flex; margin: 0 0 0.7em 0; overflow-x: auto; overflow-y: hidden; }
-#workskin .rd .carousel > br { display: none; }
-#workskin .rd .card { display: block; flex: 0 0 85%; margin: 0 0.5em 0 0; overflow: hidden; border-radius: 12px; background: #e5ebee; line-height: 1.3; }
-#workskin .rd .card:last-of-type { margin-right: 0; }
-#workskin .rd .card > br { display: none; }
-#workskin .rd .card .photo { display: block; position: relative; height: 0; padding: 100% 0 0 0; overflow: hidden; line-height: 0; }
-#workskin .rd .card .photo img { position: absolute; top: -9999px; bottom: -9999px; left: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: auto 0; }
-#workskin .rd .card .photo img.landscape { top: 0; bottom: auto; right: -9999px; left: -9999px; width: auto; height: 100%; margin: 0 auto; }
-#workskin .rd .card .photo .img-desc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 1em 0.5em; background: none; font-size: 0.8em; }
-#workskin .rd .card .card-title { display: block; padding: 0.55em 0.7em; font-size: 0.85em; }
-/* a video: add video to the photos (see VIDEOS in the core). A real video goes straight in: <p class="photos one video"><iframe src="..."></iframe></p> */
-#workskin .rd .photos iframe,
-#workskin .rd .photos video { display: block; width: 100%; height: auto; margin: 0; border: 0; background: #000000; }
-#workskin .rd .photos iframe { aspect-ratio: 16 / 9; }
-#workskin .rd .photos.portrait iframe,
-#workskin .rd .photos.portrait video { aspect-ratio: 4 / 5; }
-#workskin .rd .photos.video .photo:has(> .img-desc),
-#workskin .rd .link-img.video:has(> .img-desc) { position: relative; }
-#workskin .rd .photos.video .photo .img-desc,
-#workskin .rd .link-img.video .img-desc { padding-top: 72px; }
-#workskin .rd .photos.video .photo:has(> .img-desc)::after,
-#workskin .rd .link-img.video:has(> .img-desc)::after { content: ""; position: absolute; top: 16px; left: 50%; width: 3em; height: 3em; margin: 0 0 0 -1.5em; border-radius: 50%; background-color: rgba(0, 0, 0, 0.6); background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); background-repeat: no-repeat; background-position: center; background-size: 1.25em; line-height: 1; }
+/* photos, galleries, videos and link cards are laid out by MEDIA IN FEEDS in the core. These are Reddit's colours, corners and spacing for them */
+#workskin .rd .photos { margin: 0 0 0.7em 0; border-radius: 12px; }
+#workskin .rd .photo .img-desc { background: #e5ebee; color: #576f76; }
+#workskin .rd .photos .photo { background: #e5ebee; }
+#workskin .rd .carousel { margin: 0 0 0.7em 0; }
+#workskin .rd .card { flex: 0 0 85%; border-radius: 12px; background: #e5ebee; }
+#workskin .rd .card .card-title { font-size: 0.85em; }
 /* a link with a picture: the picture, then the address under it (and a title or a line about the page if you want them).
    <div class="link-card">
      <p class="link-img"><img src="..." alt="..."></p>
      <p class="link-url">ludeon.com</p>
    </div>
    It goes nowhere. To make it a real link, put the address in a link: <p class="link-url"><a href="https://...">ludeon.com</a></p> */
-#workskin .rd .link-card { display: block; margin: 0 0 0.7em 0; overflow: hidden; border: 1px solid #e5ebee; border-radius: 12px; }
-#workskin .rd .link-card > br { display: none; }
-#workskin .rd .link-card p { margin: 0; padding: 0 12px; }
-#workskin .rd .link-card .link-img { padding: 0; line-height: 0; }
-#workskin .rd .link-card .link-img img { display: block; width: 100%; height: auto; }
-#workskin .rd .link-card .link-img .img-desc { display: block; padding: 3em 1em; background: #e5ebee; color: #576f76; line-height: 1.3; text-align: center; }
+#workskin .rd .link-card { margin: 0 0 0.7em 0; border: 1px solid #e5ebee; border-radius: 12px; }
+#workskin .rd .link-card .link-img .img-desc { background: #e5ebee; color: #576f76; }
 #workskin .rd .link-card .link-url { padding-top: 0.55em; padding-bottom: 0.55em; color: #576f76; font-size: 0.8em; }
 #workskin .rd .link-card .link-url a { color: inherit; text-decoration: none; }
 #workskin .rd .link-card .link-title { padding-bottom: 0.55em; font-weight: bold; line-height: 1.3; }
-#workskin .rd .link-card .link-title a { color: inherit; text-decoration: none; }
 #workskin .rd .link-card .link-desc { margin-top: -0.3em; padding-bottom: 0.65em; color: #576f76; font-size: 0.85em; line-height: 1.3; }
 #workskin .rd .link-card .link-url + .link-title { margin-top: -0.3em; }
 

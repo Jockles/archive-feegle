@@ -39,6 +39,35 @@
 #workskin .fbm .msg:has(> .reacts) { position: relative; margin-bottom: 1.3em; }
 #workskin .fbm .msg > .reacts { display: block; position: absolute; right: -0.3em; bottom: -1.15em; width: 1.7em; height: 1.7em; overflow: hidden; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); color: #050505; font-size: 0.8em; line-height: 1.7em; text-align: center; white-space: nowrap; }
 #workskin .fbm .msg.out > .reacts { right: auto; left: -0.3em; }
+/* a call, in a grey card on the caller's side. It's the same call box as WhatsApp and Discord, one part per line:
+   <div class="msg in"><div class="call missed"> <p class="ic ic-video">&#127909;</p> <p><b>Missed video call</b></p> <p class="length">11:02 PM</p> <p class="call-back">Call back</p> </div></div>
+   ic-phone (&#128222;) for an audio call. missed turns the circle red. length is the grey line: the time, or how long ("10 secs").
+   call-back is optional. The card is grey on both sides, even for the point of view character's own calls. */
+#workskin .fbm .msg:has(> .call) { min-width: 11em; padding: 0.7em 0.8em; background: #f0f0f0; color: #050505; }
+#workskin .fbm .call { display: block; overflow: hidden; }
+#workskin .fbm .call > .ic { display: block; float: left; width: 2.4em; height: 2.4em; margin: 0 0.6em 0 0; border-radius: 50%; background-color: #e4e6eb; background-size: 1.2em; }
+#workskin .fbm .call.missed > .ic { background-color: #e41e3f; }
+#workskin .fbm .call > p { overflow: hidden; margin: 0; padding: 0; }
+#workskin .fbm .call b { display: block; padding-top: 0.1em; }
+#workskin .fbm .call .length { color: #65676b; font-size: 0.85em; }
+#workskin .fbm .call .call-back { clear: both; margin-top: 0.6em; padding: 0.5em; border-radius: 8px; background: #ffffff; font-size: 0.9em; font-weight: bold; text-align: center; }
+/* photos and videos: <div class="msg in gallery"> with the photos inside (see CHAT PHOTOS and VIDEOS in the core). They sit on their own with round corners, not in a bubble */
+#workskin .fbm .msg.gallery { display: block; width: 60%; max-width: 60%; padding: 0; background: none; }
+#workskin .fbm .photos { border-radius: 18px; }
+#workskin .fbm .photos.one .photo .img-desc { padding: 2.5em 1em; background: #f0f0f0; color: #65676b; }
+#workskin .fbm .msg.out .photos.one .photo .img-desc { background: #0a7cff; color: #ffffff; }
+/* a link: <div class="link-card in"> (or out) with a hidden name line, then the picture, the title and the website, each on its own line:
+   <p class="link-img"><img src="..." alt="..."></p> <p class="link-title">The page's title</p> <p class="link-url">nhl.com</p>. It's grey whoever sent it */
+#workskin .fbm .link-card { display: block; width: 66%; margin: 2px 0; overflow: hidden; border-radius: 18px; background: #f0f0f0; color: #050505; line-height: 1.3; }
+#workskin .fbm .link-card.out { margin-left: auto; }
+#workskin .fbm .link-card > br { display: none; }
+#workskin .fbm .link-card p { margin: 0; padding: 0 12px; }
+#workskin .fbm .link-card .link-img { padding: 0; line-height: 0; }
+#workskin .fbm .link-card .link-img img { display: block; width: 100%; height: auto; }
+#workskin .fbm .link-card .link-img .img-desc { display: block; padding: 2.5em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }
+#workskin .fbm .link-card .link-title { padding-top: 0.55em; font-size: 0.95em; font-weight: bold; }
+#workskin .fbm .link-card .link-title a { color: inherit; text-decoration: none; }
+#workskin .fbm .link-card .link-url { padding-bottom: 0.6em; color: #65676b; font-size: 0.8em; }
 /* their picture beside their messages: <div class="row"> with <p class="avatar">, then their messages (and a who line in a group). The picture sits by the last one */
 #workskin .fbm .row { position: relative; margin: 2px 0; padding-left: 36px; }
 #workskin .fbm .row > br { display: none; }
@@ -125,6 +154,17 @@
 #workskin .fbm.theme-dark .msg.in,
 #workskin .fbm.theme-dark .footer .msgbar { background: #303030; color: #e4e6eb; }
 #workskin .fbm.theme-dark .footer .msgbar.typed { color: #ffffff; }
+#workskin .fbm.theme-dark .msg:has(> .call) { background: #303030; color: #e4e6eb; }
+#workskin .fbm.theme-dark .msg.gallery { background: none; }
+#workskin .fbm.theme-dark .photos.one .photo .img-desc,
+#workskin .fbm.theme-dark .link-card { background: #303030; color: #e4e6eb; }
+#workskin .fbm.theme-dark .msg.out .photos.one .photo .img-desc { background: #0a7cff; color: #ffffff; }
+#workskin .fbm.theme-dark .link-card .link-img .img-desc { background: #3a3b3c; color: #b0b3b8; }
+#workskin .fbm.theme-dark .link-card .link-url { color: #b0b3b8; }
+#workskin .fbm.theme-dark .call > .ic { background-color: #4e4f50; }
+#workskin .fbm.theme-dark .call.missed > .ic { background-color: #e41e3f; }
+#workskin .fbm.theme-dark .call .length { color: #b0b3b8; }
+#workskin .fbm.theme-dark .call .call-back { background: #4e4f50; }
 #workskin .fbm.theme-dark .msg > .reacts { background: #303030; box-shadow: none; color: #e4e6eb; }
 #workskin .fbm.theme-dark .avatar.online::after { border-color: #000000; }
 
@@ -132,6 +172,8 @@
 #workskin .fbm .ic { width: 1.35em; height: 1.35em; }
 #workskin .fbm .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
 #workskin .fbm .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/04/fbm-send-blue.png); }
+#workskin .fbm .call.missed .ic.ic-phone { background-image: url(https://images.squidge.org/images/2026/11/15/phone-white.png); }
+#workskin .fbm .call.missed .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
 /* Facebook icons, dark */
 #workskin .fb.theme-dark .counts .reacts > span:not(.ic),
 #workskin .fb-feed.theme-dark .fb .counts .reacts > span:not(.ic) { background-color: #242526; }

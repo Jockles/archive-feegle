@@ -668,6 +668,41 @@
 
 <h3>Images and Links</h3>
 
+<h4>Pictures and Mosaics</h4>
+
+<details>
+<summary>The CSS for pictures and mosaics</summary>
+
+<pre><code>#workskin .dc .photos { max-width: 360px; overflow: hidden; border-radius: 0.5rem; }
+
+#workskin .dc .photos.two .photo { padding-top: 49.5%; }
+
+#workskin .dc .photos.three .photo:first-of-type {
+  width: 66.33%;
+  padding-top: 66.33%;
+}
+
+#workskin .dc .photos.three .photo:nth-of-type(2),
+#workskin .dc .photos.three .photo:nth-of-type(3) {
+  width: 32.67%;
+  padding-top: 32.67%;
+}
+
+#workskin .dc .photos.three .photo:first-of-type img:not(.landscape) { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }
+
+#workskin .dc .photos.two .photo img:not(.landscape) { top: -9999px; bottom: -9999px; right: auto; left: 0; width: 100%; height: auto; margin: auto 0; }</code></pre>
+
+</details>
+
+<p>Pictures in a message are never wider than 360px, with rounded corners round the whole set. Two pictures are squares side by side, and three are one big square on the left with two small squares stacked on the right. Four use the core's two by two squares.</p>
+
+<details>
+<summary>How it works: the mosaic</summary>
+
+<p>The squares come from the core's chat photos, which make each <code>photo</code> a box with no height and a <code>padding-top</code> worked out from the width, so it's square whatever is inside. Two side by side each take <code>49.5%</code>, leaving a gap between them. In three, the first picture (<code>:first-of-type</code>) takes about two thirds of the width and the second and third (<code>:nth-of-type(2)</code> and <code>(3)</code>) a third each, so the two small squares stacked up are as tall as the big one. The last two rules pin a tall picture in the middle of its box and crop the top and bottom; <code>:not(.landscape)</code> leaves wide pictures to the core, which crops their sides instead.</p>
+
+</details>
+
 <h4>Spoiler Image</h4>
 
 <pre><code>#workskin .dc .dc-spoiler &gt; img {

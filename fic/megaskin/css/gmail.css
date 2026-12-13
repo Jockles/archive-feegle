@@ -112,6 +112,10 @@
 #workskin .gm .gm-btns .ic:last-child { margin-right: -0.6em; }
 
 #workskin .gm .gm-body { display: block; padding: 0.6em 0 0.4em 0; line-height: 1.5; }
+/* a picture in the email, on a line of its own: <p class="mail-img"><img src="..." alt="..."></p>. No picture? <span class="img-desc">[...]</span> in place of the img */
+#workskin .gm .mail-img { line-height: 0; }
+#workskin .gm .mail-img img { display: block; max-width: 100%; height: auto; }
+#workskin .gm .mail-img .img-desc { display: block; padding: 2.5em 1em; background: #f1f3f4; color: #5f6368; line-height: 1.3; text-align: center; }
 
 #workskin .gm .gm-body p { margin: 0.5em 0; }
 
@@ -143,6 +147,7 @@
 #workskin .gm .mail-attachment::before { margin-right: 0.4em; }
 #workskin .gm.theme-dark .mail-field { border-top-color: #3c4043; }
 #workskin .gm.theme-dark .mail-attachment { border-color: #5f6368; background: #2d2e30; color: #e8eaed; }
+#workskin .gm.theme-dark .mail-img .img-desc { background: #2d2e30; color: #9aa0a6; }
 
 /* ---------- Gmail: Links ---------- */
 #workskin .gm .fake-link, #workskin .gm a:not(.tl) { color: #1a0dab; }
@@ -263,13 +268,14 @@
 #workskin .gm table.gm-actions .ic.ic-emoji { width: 1.25em; height: 1.25em; }
 
 /* gm-folded (optional): an earlier email shown shut, as a grey two-line preview. Add gm-folded to its gm-msg: <div class="gm-msg gm-folded"> */
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) table { min-height: 0; padding-right: 0; }
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-to,
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-btns,
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .mail-field { display: none; }
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body { max-height: 3em; min-height: 1.8em; margin-bottom: 0.3em; padding: 0 0 0 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
-#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body p { display: inline; margin: 0 0.3em 0 0; }
-#workskin .gm.theme-dark .gm-msg.gm-folded:not(:has(> details[open])) .gm-body { color: #cac4d0; }
+/* folded is the old name for gm-folded, kept so fics made before December 2026 still fold */
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) table, #workskin .gm .gm-msg.folded:not(:has(> details[open])) table { min-height: 0; padding-right: 0; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-to, #workskin .gm .gm-msg.folded:not(:has(> details[open])) td.gm-to,
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) td.gm-btns, #workskin .gm .gm-msg.folded:not(:has(> details[open])) td.gm-btns,
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .mail-field, #workskin .gm .gm-msg.folded:not(:has(> details[open])) .mail-field { display: none; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body, #workskin .gm .gm-msg.folded:not(:has(> details[open])) .gm-body { max-height: 3em; min-height: 1.8em; margin-bottom: 0.3em; padding: 0 0 0 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
+#workskin .gm .gm-msg.gm-folded:not(:has(> details[open])) .gm-body p, #workskin .gm .gm-msg.folded:not(:has(> details[open])) .gm-body p { display: inline; margin: 0 0.3em 0 0; }
+#workskin .gm.theme-dark .gm-msg.gm-folded:not(:has(> details[open])) .gm-body, #workskin .gm.theme-dark .gm-msg.folded:not(:has(> details[open])) .gm-body { color: #cac4d0; }
 /* click to open a folded email: put this line first inside its gm-msg
    <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
    The whole folded email becomes the button. Once open, a click on its top line folds it again. */

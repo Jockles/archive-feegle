@@ -172,6 +172,9 @@
 #workskin .wa .quote:has(.pfp-shane) { border-left-color: #3a7bd5; }
 #workskin .name.pfp-shane::before { content: "Shane"; }
 #workskin .pov-ilya .name.pfp-shane::before { content: "Jane"; }
+/* on Ilya's phone he's saved as Jane with no photo, so his circle shows J (in black or white, whichever is easier to read on the colour) */
+#workskin .pov-ilya .pfp.pfp-shane { background-image: none; background-color: #3a7bd5; color: #000000; }
+#workskin .pov-ilya .pfp.pfp-shane::before { content: "J"; }
 #workskin .handle.pfp-shane::after { content: "ShaneHollanderHockeyPlayer"; }
 #workskin .ig .handle.pfp-shane::after, #workskin .igdm .handle.pfp-shane::after { content: "shanehollanderhockeyplayer"; }
 #workskin .tb .handle.pfp-shane::after { content: "alliknowishockey"; }
