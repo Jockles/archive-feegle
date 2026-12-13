@@ -336,13 +336,13 @@
   var tlCount = 0;
   function fmt(text) {
     var s = typedTags(esc(text));
-    if (stars()) s = s.replace(/\\\*/g, "\u0006").replace(/\\_/g, "\u0005");
+    if (stars()) s = s.replace(/\\\*/g, "\u0006").replace(/\\_/g, "\u0005").replace(/\\~/g, "\u0004");
     s = tlMarks(s);
-    s = s.replace(/~~(.+?)~~/g, "$1"); // crossed-out text left over from older saved work
+    if (stars()) s = s.replace(/~~(.+?)~~/g, "<s>$1</s>");
     if (stars()) s = s.replace(/\*\*\*(.+?)\*\*\*/g, "<b><i>$1</i></b>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/__(.+?)__/g, "<u>$1</u>");
-    return fakeLinks(s).replace(/\u0006/g, "*").replace(/\u0005/g, "_");
+    return fakeLinks(s).replace(/\u0006/g, "*").replace(/\u0005/g, "_").replace(/\u0004/g, "~");
   }
-  // the markdown shortcuts, *italics*, **bold** and __underline__ (and ***both***), unless "Use markdown shortcuts" is off
+  // the markdown shortcuts, *italics*, **bold**, __underline__ and ~~strike through~~ (and ***both***), unless "Use markdown shortcuts" is off
   function stars() { return !S || S.stars !== false; }
   // <b>, <i>, <strong>, <em>, <u>, <s> and <sup> typed in the words work as they are, when each one is closed and they don't cross
   // (<del> and <strike> are written as <s>); anything else stays as typed, shown as plain text
@@ -353,7 +353,7 @@
     return s;
   }
   // a star typed in the words (not bold or italics) goes back as \*, and two underscores as \_\_
-  function starBack(v) { return stars() ? v.replace(/\*/g, "\\*").replace(/__/g, "\\_\\_") : v; }
+  function starBack(v) { return stars() ? v.replace(/\*/g, "\\*").replace(/__/g, "\\_\\_").replace(/~~/g, "\\~\\~") : v; }
   function isTyped(n) { return n.nodeType === 1 && !n.attributes.length && new RegExp("^(" + TYPED + ")$", "i").test(n.tagName); }
   // and bold or italics back: stars for <b> and <i> (with the tick on), the tag as typed for the rest
   function tagBack(n, inner) {
@@ -362,6 +362,7 @@
     if (stars() && k === "i") return "*" + inner + "*";
     if (stars() && k === "u") return "__" + inner + "__";
     if (k === "del" || k === "strike") k = "s";
+    if (stars() && k === "s") return "~~" + inner + "~~";
     return "<" + k + ">" + inner + "</" + k + ">";
   }
   // paragraphs: an empty line between two; each extra empty line is a line of space (a paragraph with just a space in it, which AO3 keeps)
@@ -403,7 +404,7 @@
   function twCountLine(P, m) { return '<p class="fb-note fb-count" data-count="' + P + '">' + twCount(m.text) + "</p>"; }
   function plain(text) {
     return String(text || "").replace(/\[\[([^\]|]+)\|[^\]]+\]\]/g, "$1").replace(/\{\{([^}|]+)\|[^}]+\}\}/g, "$1")
-      .replace(/~~(.+?)~~/g, "$1").replace(/<<(.+?)>>/g, "$1")
+      .replace(/\\~/g, stars() ? "\u0004" : "\\~").replace(/~~(.+?)~~/g, stars() ? "$1" : "~~$1~~").replace(/\u0004/g, "~").replace(/<<(.+?)>>/g, "$1")
       .replace(new RegExp("<(" + TYPED + ")>([\\s\\S]*?)<\\/\\1>", "g"), "$2").replace(/\\_/g, stars() ? "\u0005" : "\\_").replace(/__(.+?)__/g, stars() ? "$1" : "__$1__").replace(/\u0005/g, "_")
       .replace(/\\\*/g, stars() ? "\u0006" : "\\*").replace(/\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*|\*(.+?)\*/g, function (x, a, b, c) { return stars() ? a || b || c : x; }).replace(/\u0006/g, "*");
   }
@@ -438,6 +439,8 @@
     if (lbl) L.push("  " + lbl.replace('<span class="hide">', '<p class="hide">').replace(":</em> </span>", ":</em></p>"));
     return L.concat(ind(m ? videoLines(m, photos, pre) : photoLines(pre, photos), 1), after ? ["  " + after] : [], ["</div>"]);
   }
+  // the video choices, worded the same in every app
+  var VID_STILL = "A still with a play button (the first picture)", VID_REAL = "A video that really plays (its embed code or link)";
   // a video in a chat, either way: the real one (its embed code, then the description), or a still with a play button
   function realVideo(m) { return m.vidMode === "real" ? waVideoTag(m.dcVideoSrc, m.dcVideoTitle) : ""; }
   function videoLines(m, photos, pre) {
@@ -896,7 +899,7 @@
     if (t(l.desc)) L.push('<p class="link-desc">' + esc(t(l.desc)) + "</p>");
     // a video that really plays (its embed link), or a picture (a still, with a play button, for a video)
     var vm = dcCardVid(l);
-    if (vm === "real") { if (dcVideoTag(l.video, l.alt)) L.push('<p class="link-img video">' + dcVideoTag(l.video, l.alt) + "</p>"); }
+    if (vm === "real") { if (waVideoTag(l.video, l.alt)) L.push('<p class="link-img video">' + waVideoTag(l.video, l.alt) + "</p>"); }
     else if (picUrl(l.img)) L.push('<p class="link-img' + (vm === "still" ? " video" : "") + '"><img src="' + esc(picUrl(l.img)) + '" alt="' + esc(t(l.alt)) + '"></p>');
     if (t(l.bottom)) L.push('<p class="bottom">' + fmt(t(l.bottom)) + "</p>");
     return ['<div class="link-card' + (l.siteCls ? " " + l.siteCls : "") + '">'].concat(ind(L, 1), ["</div>"]);
@@ -1080,7 +1083,7 @@
       var big = t(m.text).match(/^:([A-Za-z0-9_]+):$/), words = (big && dcEmojiImg(big[1], "dc-emoji") ||
         dcFmt(m.edited && t(m.editedFrom) && t(m.text) ? "{{" + t(m.text) + "|" + t(m.editedFrom) + "}}" : m.text)) + (m.edited ? '<span class="edited"> (edited)</span>' : "");
       var vmode = m.vidMode !== undefined ? m.vidMode : t(m.dcVideoSrc) ? "real" : m.dcVideo ? "still" : "";
-      var vtag = vmode === "real" ? dcVideoTag(m.dcVideoSrc, m.dcVideoTitle) : "", pics = vmode === "real" ? [] : pics;
+      var vtag = vmode === "real" ? waVideoTag(m.dcVideoSrc, m.dcVideoTitle) : "", pics = vmode === "real" ? [] : pics;
       var card = m.link && (picUrl(m.link.video || "") || t(m.link.site) || t(m.link.author) || t(m.link.title) || t(m.link.caption) || t(m.link.desc) || picUrl(m.link.img) || picUrl(m.link.thumb) || t(m.link.bottom));
       // a longer quote: its own box of paragraphs inside the message, with any words before and after it
       var quoted = t(m.dcQuoteText).split(/\n+/).map(t).filter(Boolean), after = t(m.dcAfter);
@@ -1115,8 +1118,8 @@
       }
       else if (t(m.text) || !pics.length && !voice && !vtag) row.lines.push('<p class="' + cls + '">' + (row.first ? "" : lbl) + words + "</p>");
       // a real video: in the photos box, in place of the picture
-      if (vtag && !pics.length) row.lines = row.lines.concat(chatGallery("dc", "msg in gallery", lbl, [{ url: "x", alt: "" }]).join("\n")
-        .replace(/<p class="photos[^"]*">[\s\S]*?<\/p>/, '<p class="photos one video">' + vtag + "</p>").split("\n"));
+      // a real video: in the photos box, like every chat, with its description after it
+      if (vtag && !pics.length) row.lines = row.lines.concat(chatGallery("dc", "msg in gallery", lbl, [], null, null, { vidMode: "real", dcVideoSrc: m.dcVideoSrc, dcVideoTitle: m.dcVideoTitle, vDesc: m.vDesc }));
       if (pics.length) {
         var k = 0, gal = chatGallery("dc", "msg in gallery", lbl, pics).join("\n").replace(/<span class="photo">/g, function (x) { return pics[k++].spoiler ? '<span class="photo dc-spoiler">' : x; });
         if (vmode === "still") gal = gal.replace(/<p class="photos( [a-z]+)?">/, '<p class="photos$1 video">');
@@ -1888,7 +1891,7 @@
     h.push(field(P + ".text", "The words", { type: "area", rows: 3, ph: "Night shoots all week. Someone please send snacks to set @Shane" }) + fmtButtons());
     h.push(field(P + ".fbBg", "Coloured background", { type: "select", re: true, options: FB_BGS }));
     if (!m.fbBg) {
-      h.push(field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", "A still with a play button (the first picture)"], ["real", "A video that really plays (its embed code or link)"]] }));
+      h.push(field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }));
       if (m.vidMode) {
         h.push(field(P + ".fbPortrait", "Filmed upright (portrait)", { type: "check" }));
         if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>");
@@ -1900,11 +1903,11 @@
         "<div>" + field(P + ".fbMore", "More photos", { ph: "+3" }) + "</div></div>");
     }
     if (!m.fbBg) {
-      h.push(field(P + ".fbLink", "A link card", { type: "check", re: true }));
+      h.push(field(P + ".fbLink", "Link card", { type: "check", re: true }));
       if (m.fbLink) {
         h.push('<div class="fb-acct">' + field(P + ".fbLTitle", "Title", { ph: "Montreal sells out the Bell Centre for the home opener" }) + field(P + ".fbLUrl", "Address shown", { ph: "nhl.com" }) +
           field(P + ".fbLDesc", "A line about the page", { ph: "Fans packed the stands on Saturday night." }) + field(P + ".fbLHref", "Real link (optional)", { type: "url", ph: "https://..." }) +
-          field(P + ".fbLVid", "Video", { type: "select", re: true, options: [["", "No video"], ["still", "A still with a play button"], ["real", "A video that really plays (its embed code or link)"]] }));
+          field(P + ".fbLVid", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }));
         if (m.fbLVid === "real") h.push('<div class="fb-row">' + field(P + ".fbLVideo", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".fbLVTitle", "", { ph: "The video's title" }) + "</div>");
         else h.push(field(P + ".fbLImg", "Picture", { type: "url", ph: "Picture link" }) + field(P + ".fbLAlt", "", { ph: "Describe the picture (alt text)" }) + field(P + ".fbLImgDesc", "", { ph: "Or, with no picture, describe it in words" }));
         h.push("</div>");
@@ -2146,7 +2149,7 @@
     h.push(field(P + ".rdTitle", "Title", { ph: "Hollander and Rozanov were seen getting coffee together" }) + field(P + ".rdFlair", "Flair", { ph: "Rumour" }));
     h.push(field(P + ".text", "The words", { type: "area", rows: 3, ph: "Saw them at the café this morning." }) + fmtButtons());
     // photos, a gallery, a video and a link card work like Facebook's
-    h.push(field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", "A still with a play button (the first picture)"], ["real", "A video that really plays (its embed code or link)"]] }));
+    h.push(field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }));
     if (m.vidMode) {
       h.push(field(P + ".fbPortrait", "Filmed upright (portrait)", { type: "check" }));
       if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>");
@@ -2158,11 +2161,11 @@
       if (m.photos.length > 1 && !m.fbCarousel) h.push('<div class="fb-grid">' + (m.photos.length === 3 ? "<div>" + field(P + ".fbTall", "Tall photo on the left", { type: "check" }) + "</div>" : "") +
         "<div>" + field(P + ".fbMore", "More photos", { ph: "+3" }) + "</div></div>");
     }
-    h.push(field(P + ".fbLink", "A link card", { type: "check", re: true }));
+    h.push(field(P + ".fbLink", "Link card", { type: "check", re: true }));
     if (m.fbLink) {
       h.push('<div class="fb-acct">' + field(P + ".fbLUrl", "Address shown", { ph: "nhl.com" }) + field(P + ".fbLTitle", "Title", { ph: "Hollander on pace for his best season yet" }) +
         field(P + ".fbLDesc", "A line about the page", { ph: "" }) + field(P + ".fbLHref", "Real link (optional)", { type: "url", ph: "https://..." }) +
-        field(P + ".fbLVid", "Video", { type: "select", re: true, options: [["", "No video"], ["still", "A still with a play button"], ["real", "A video that really plays (its embed code or link)"]] }));
+        field(P + ".fbLVid", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }));
       if (m.fbLVid === "real") h.push('<div class="fb-row">' + field(P + ".fbLVideo", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".fbLVTitle", "", { ph: "The video's title" }) + "</div>");
       else h.push(field(P + ".fbLImg", "Picture", { type: "url", ph: "Picture link" }) + field(P + ".fbLAlt", "", { ph: "Describe the picture (alt text)" }) + field(P + ".fbLImgDesc", "", { ph: "Or, with no picture, describe it in words" }));
       h.push("</div>");
@@ -2237,7 +2240,9 @@
       if (gal) {
         body.push('  <p class="hide"><em>' + grEsc(label) + ":</em></p>");
         var ph = m.photos[0];
-        body.push('  <p class="photos one' + (ph && m.vidMode === "still" ? " video" : "") + '">' + (ph ? grPic(ph.url, ph.alt, ph.desc, ph.land) : rdFrame(fbVideoTag(m))) + "</p>");
+        // a video like every app's: photos one video, with its description inside the message (older ones had neither, and are kept as they were)
+        body.push('  <p class="photos one' + (ph ? m.vidMode === "still" ? " video" : "" : m.grOldVid ? "" : " video") + '">' + (ph ? grPic(ph.url, ph.alt, ph.desc, ph.land) : rdFrame(fbVideoTag(m))) + "</p>");
+        if (!ph && !m.grOldVid && t(m.vDesc)) body.push('  <p class="video-desc">[' + grEsc(t(m.vDesc)) + "]</p>");
         if (m.grOnce) body.push('  <p class="gr-once"><span class="ic ic-gr-once">&#9201;</span> View Once</p>');
       } else {
         var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo; })[0];
@@ -2246,7 +2251,7 @@
         body.push("  <p>" + hideLabel(label) + allEnt(mailFmt(t(m.text))) + "</p>");
       }
       body.push("</div>");
-      if (gal && !m.photos.length && t(m.vDesc)) body.push('<p class="video-desc">[' + grEsc(t(m.vDesc)) + "]</p>");
+      if (gal && !m.photos.length && m.grOldVid && t(m.vDesc)) body.push('<p class="video-desc">[' + grEsc(t(m.vDesc)) + "]</p>");
       if (t(m.time)) body.push('<p class="time ' + side + '">' + grEsc(t(m.time)) + (!out && m.grLike ? ' <span class="gr-like">Double tap to like</span>' : "") + "</p>");
     });
     L = L.concat(ind(body, 2), ["  </div>"]);
@@ -2343,9 +2348,9 @@
       h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + photoDel(bi, mi, k, p) + "</div>" +
         field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + field(K + ".land", "Landscape picture", { type: "check" }) + "</div>");
     });
-    if (m.photos.length) h.push(field(P + ".vidMode", "", { type: "select", re: true, wrap: true, options: [["", "A photo"], ["still", "A video: the picture as its still, with a play button"]] }));
+    if (m.photos.length) h.push(field(P + ".vidMode", "Video", { type: "select", re: true, wrap: true, options: [["", "No video"], ["still", VID_STILL]] }));
     else {
-      h.push(field(P + ".vidMode", "", { type: "select", re: true, wrap: true, options: [["", "No video"], ["real", "A video that really plays (its embed code or link)"]] }));
+      h.push(field(P + ".vidMode", "Video", { type: "select", re: true, wrap: true, options: [["", "No video"], ["real", VID_REAL]] }));
       if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
         field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" }));
     }
@@ -3153,7 +3158,7 @@
     "blocks.N.msgs.N.time:fb": "When it was posted, like '2h' or 'Yesterday at 21:04'. It goes under their name.",
     "blocks.N.msgs.N.aud:fb": "The little picture after the time: the globe for a public post, two people for friends only, or a lock for only them.",
     "blocks.N.fbLook:fb": "Which Facebook to copy: the app now, or one of the older looks (Classic Facebook), 2013 to 2016 or 2017 to 2019. The posts, comments and replies are made the same way in every look. Only Facebook now has a dark mode. The older looks need the Classic Facebook CSS.",
-    "blocks.N.msgs.N.text:fb": "The post's words. Leave an empty line between paragraphs. @ and the name of anyone in the cast, like @Shane Hollander, goes bold and blue, like a tag. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
+    "blocks.N.msgs.N.text:fb": "The post's words. Leave an empty line between paragraphs. @ and the name of anyone in the cast, like @Shane Hollander, goes bold and blue, like a tag. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.msgs.N.fbReacts:fb": "The reaction emoji beside the numbers, like 👍❤️😆. Facebook shows up to three.",
     "blocks.N.msgs.N.photos.N.url:fb": "A photo in the post. One photo fills the width. Two to four sit side by side in tiles, like Facebook does. " + PIC,
     "blocks.N.msgs.N.photos.N.land:fb": "Tick this if the picture is wider than it is tall, so it fills its tile without squashing.",
@@ -3207,7 +3212,7 @@
     "blocks.N.msgs.N.acc:tb": "If this character has more than one Tumblr blog in their profile, pick which one posted this.",
     "blocks.N.msgs.N.time:tb": "How long ago it was posted, like '2h ago', next to the name at the top.",
     "blocks.N.msgs.N.title:tb": "A title in big letters, above the rest of the post.",
-    "blocks.N.msgs.N.text:tb": "What they posted, one paragraph per line. On a reblog it's what they added at the bottom: leave it empty for a reblog with nothing added. A line saying [photos] is where the pictures go, or [picture 2] for just one of them. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them. Start a line with # and a space for a heading.",
+    "blocks.N.msgs.N.text:tb": "What they posted, one paragraph per line. On a reblog it's what they added at the bottom: leave it empty for a reblog with nothing added. A line saying [photos] is where the pictures go, or [picture 2] for just one of them. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out. Start a line with # and a space for a heading.",
     "blocks.N.msgs.N.oldStyle:tb": "Shows this post the old way, with each reblog in a box inside the next. It needs the Old Style Tumblr Posts CSS too.",
     "blocks.N.msgs.N.rbQuiet:tb": "A reblog with nothing added. The top line says who reblogged it from whom, in grey. Pick both blogs here.",
     "blocks.N.msgs.N.rbFrom:tb": "The blog this was reblogged from. On new style it shows by the time. On old style the top line works it out from the reblog before, so only fill this in to change it.",
@@ -3217,7 +3222,7 @@
     "blocks.N.msgs.N.checks:tb": "Checkmarks after the name, like the ones bought from Tumblr's shop. New style only. If their profile already has checkmarks, they'll show twice. To take checkmarks off a profile, edit the profile itself.",
     "blocks.N.msgs.N.side:tb": "On a wide screen, the blog's picture sits outside the post, on the left, like the old desktop dashboard.",
     "blocks.N.msgs.N.tbChain.N.who:tb": "Who wrote this part. The first one is the original post, and each one after it reblogged the one before and added something. The blog at the top of the post comes last.",
-    "blocks.N.msgs.N.tbChain.N.text:tb": "What they wrote, one paragraph per line. A line saying [photos] is where the pictures go, or [picture 2] for just one of them. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them. Start a line with # and a space for a heading.",
+    "blocks.N.msgs.N.tbChain.N.text:tb": "What they wrote, one paragraph per line. A line saying [photos] is where the pictures go, or [picture 2] for just one of them. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out. Start a line with # and a space for a heading.",
     "blocks.N.msgs.N.tbChain.N.time:tb": "How long ago they posted it, next to their name.",
     "blocks.N.msgs.N.tbChain.N.reblog:tb": "A little green reblog arrow on their picture.",
     "blocks.N.msgs.N.tbChain.N.follow:tb": "A Follow button by their name.",
@@ -3367,7 +3372,7 @@
     "blocks.N.sub:fbm": "The small grey line under the name, like 'Active now' or 'Active 2h ago'. Delete it if you don't want one.",
     "blocks.N.online:fbm": "The little green dot on the picture at the top, for someone who's online right now.",
     "blocks.N.bar:fbm": "The message bar at the bottom, with the camera, photo and microphone buttons and the thumbs up. Empty, it shows 'Aa'.",
-    "blocks.N.msgs.N.text:fbm": "The message. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
+    "blocks.N.msgs.N.text:fbm": "The message. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.msgs.N.seenBy:fbm": "Who has seen this message, by their names in the cast, with a comma between, like 'Rose' or 'Rose, Shane'. Their little pictures show under it. Leave it empty for none.",
     "blocks.N.pics:fbm": "Puts each person's round picture beside their messages, by the last one in a run, like the real app. Untick it for just the bubbles.",
     "blocks.N.msgs.N.waReacts:fbm": "An emoji reaction on the bubble, like 😆 or ❤️. It sits on the bubble's bottom corner.",
@@ -3530,11 +3535,11 @@
     "blocks.N.atts.N.name": "The file name, like 'gala-forms.doc (9 KB)'.",
     "blocks.N.atts.N.kind": "The icon beside it: a paperclip, a document or a picture.",
     "blocks.N.body": "The email itself. Leave an empty line between paragraphs. A line on its own without an empty line above it starts a new line in the same paragraph.",
-    "blocks.N.sig": "A signature under the email, smaller and grey with a thin line above it. Each line here is a line in the signature. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
+    "blocks.N.sig": "A signature under the email, smaller and grey with a thin line above it. Each line here is a line in the signature. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.reply": "Tick this to show the email it's answering, under the new one, the way emails quote the one before. It starts with 'On (when), (who) wrote:'.",
     "blocks.N.replyWho": "Who wrote the earlier email, like 'Shane Hollander'.",
     "blocks.N.replyDate": "When they wrote it, like '24-01' or 'Mon, Jan 24, 2026 at 9:15 PM'.",
-    "blocks.N.replyText": "What the earlier email said. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
+    "blocks.N.replyText": "What the earlier email said. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.look": "Which years the look is from, for Hotmail, Yahoo Mail and Outlook. A new theme starts on its newest look.",
     "blocks.N.mails": "One email, or a chain of them, oldest first, so the newest is the last one. With more than one, every email but the newest shows inside it, above its words, starting with '(when), (who) wrote:', and the newest one's From, To and Cc go at the top. With the Gmail theme, they show one under another, like a Gmail thread.",
     "blocks.N.mails.N.from": "Who sent this email. Leave it on 'Type it in' and type any name or address, for anyone, even someone who isn't in the story. Or pick a profile to use the email address in it (with the Gmail theme, anyone from the cast, for their picture).",
@@ -3543,7 +3548,7 @@
     "blocks.N.mails.N.date": "When it was sent, like '05-11, 09:14'. An earlier email's date starts its quote. The newest email's date only shows with the Gmail theme.",
     "blocks.N.mails.N.to": "Who it went to, just as it should show. Only the newest email's To shows (at the top), except with the Gmail theme, where every email has one.",
     "blocks.N.mails.N.cc": "Anyone copied in. Only the newest email's Cc shows. Leave it empty for no Cc.",
-    "blocks.N.mails.N.body": "The email itself. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
+    "blocks.N.mails.N.body": "The email itself. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.mails.N.atts": "Files attached to this email. On an earlier email they go at the bottom of its quote. Type the file name just as it shows, and pick its icon.",
     "blocks.N.mails.N.atts.N.name": "The file name, like 'seating-plan.doc (9 KB)'.",
     "blocks.N.mails.N.atts.N.kind": "The icon beside it: a paperclip, a document or a picture.",
@@ -3571,7 +3576,7 @@
     var x = { from: "Who wrote this comment. Their picture and name come from the cast.", time: "When, like '1h' or '58m'. It goes first on the line under the comment.",
       reacts: "The reactions on the comment, like '❤️ 2'. They show on the right of the line under it. Leave it empty for none.",
       author: "Tick this for the 'Author' badge after their name, when the person who posted comments.",
-      text: "What they said. @ and the name of anyone in the cast goes bold and blue. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
+      text: "What they said. @ and the name of anyone in the cast goes bold and blue. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
       more: "A line under this comment, like 'View 4 more replies'. Leave it empty for none." }[k];
     for (var d = 0, q = "blocks.N.msgs.N.cms.N"; d < 8; d++, q += ".replies.N") HELP[q + "." + k + ":fb"] = x;
   });
@@ -3612,7 +3617,7 @@
     "blocks.N.msgs.N.rdJoinBtn:rd": "A Join button by the subreddit's name.",
     "blocks.N.msgs.N.rdTitle:rd": "The post's title, big and bold. Leave it empty for none.",
     "blocks.N.msgs.N.rdFlair:rd": "A small grey tag under the title, like Rumour or Discussion. Leave it empty for none.",
-    "blocks.N.msgs.N.text:rd": "The post's words. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
+    "blocks.N.msgs.N.text:rd": "The post's words. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.msgs.N.fbCarousel:rd": "Puts the photos in a row of cards to scroll through sideways, like a Reddit gallery, in place of tiles. Up to ten, and each can have a title.",
     "blocks.N.msgs.N.fbLink:rd": "Adds a link card under the post: a picture, the site's address, the page's title and a line about it.",
     "blocks.N.msgs.N.rdNoStats:rd": "The votes, comments, crosspost and share buttons under the post.",
@@ -3624,7 +3629,7 @@
       deleted: "A deleted comment: a grey ? and [deleted] in place of who wrote it. Type what it says in the box, like 'Comment removed by moderator'.",
       rdTag: "OP marks the person who posted, and MOD a moderator. It goes after their name.",
       noAward: "The award button, between Reply and the votes.",
-      text: "What they said. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
+      text: "What they said. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
       rdN: "How many votes, like 412 or 2.1k.",
       rdVoted: "Starts it upvoted or downvoted, as if the person reading voted.",
       rdClick: "Readers can click the votes to vote, and the number changes.",
@@ -3644,7 +3649,7 @@
     "blocks.N.online:gr": "The green dot by the name, for someone who's online now.",
     "blocks.N.bar:gr": "The bar at the bottom, with 'Say something...' and the camera, album and send buttons. Words typed in it get a yellow Send.",
     "blocks.N.msgs.N.time:gr": "The time under the message, like 9:41PM. Grindr shows it under the last message in a row. Leave it empty for none.",
-    "blocks.N.msgs.N.text:gr": "The message. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
+    "blocks.N.msgs.N.text:gr": "The message. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.msgs.N.grQWho:gr": "For a reply to a message that isn't in this chat: who sent it. It shows as 'Reply to \"Luca\"'.",
     "blocks.N.msgs.N.grQText:gr": "The words of the message it's replying to.",
     "blocks.N.msgs.N.vidMode:gr": "With a photo, 'A video' shows the picture as the video's still, with a play button over it. With no photo, 'A video that really plays' puts a real video in: paste its embed code or link.",
@@ -4030,15 +4035,16 @@
         field(K + ".siteCls", "Colour down the side", { type: "select", options: [["", "Grey"], ["youtube", "YouTube red"], ["tumblr", "Tumblr navy"], ["ao3", "AO3 red"], ["twitter", "Twitter blue"]] }) +
         field(K + ".site", "", { ph: "The website, like YouTube", wrap: true }) + field(K + ".author", "", { ph: "Who made it (in bold), like Cats on Keyboards", wrap: true }) +
         field(K + ".title", "", { ph: "The title, or the account for a video", wrap: true }) + field(K + ".caption", "", { ph: "A video's caption", wrap: true }) + field(K + ".desc", "", { ph: "A description", wrap: true }) +
-        field(K + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button (the picture)"], ["real", "A video that really plays (its embed code or link)"]] }) +
+        field(K + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }) +
         (dcCardVid(m.link) === "real" ? field(K + ".video", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(K + ".alt", "", { ph: "The video's title", wrap: true }) :
           field(K + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true })) +
         field(K + ".thumb", "", { type: "url", ph: "A small picture at the top right (link)", wrap: true }) +
         field(K + ".bottom", "", { ph: "A line at the bottom, like 🎵 TikTok • a month ago • <<Link>>", wrap: true }) + "</div>");
     }
     if (m.vidMode === undefined) m.vidMode = t(m.dcVideoSrc) ? "real" : m.dcVideo ? "still" : "";
-    h.push(field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button (the picture)"], ["real", "A video that really plays (its embed code or link)"]] }));
-    if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>");
+    h.push(field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }));
+    if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
+      field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" }));
     else if (m.vidMode === "still" && !shownPhotos(m).length) h.push('<p class="hint">Add the still as a picture above.</p>');
     h.push('<div class="fb-row">' + field(P + ".voice", "Voice message length", { ph: "0:15", cls: "fb-time" }) +
       (t(m.voice) ? field(P + ".voiceLen", "Sound bars", { type: "select", options: [["short", "Short"], ["", "Medium"], ["long", "Long"]] }) +
@@ -4092,7 +4098,8 @@
         field(K + ".land", "Landscape picture", { type: "check" }) + "</div>");
     });
     h.push(photoAdd(bi, mi, m, 4));
-    h.push(field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button, or described in words starting with Video: (one picture)"], ["real", "A video that really plays (its embed code or link)"]] }));
+    h.push(field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }));
+    if (m.vidMode === "still") h.push('<p class="hint">One picture as the still, or the picture described in words starting with Video:</p>');
     if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
       field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" }));
     return h.join("");
@@ -4137,7 +4144,7 @@
   function tbVidBtn(x, act, op) { return x.vidMode || !op ? "" : " " + btn("tbv-add:" + act, "+ Video"); }
   function tbVidFields(P, x, act) {
     if (!x.vidMode) return "";
-    var h = '<div class="fb-row">' + field(P + ".vidMode", "Video", { type: "select", re: true, options: [["still", "A still with a play button (the first picture)"], ["real", "A video that really plays (its embed code or link)"]] }) +
+    var h = '<div class="fb-row">' + field(P + ".vidMode", "Video", { type: "select", re: true, options: [["still", VID_STILL], ["real", VID_REAL]] }) +
       btn("tbv-del:" + act, "&times;", "Remove the video") + "</div>";
     if (x.vidMode === "real") h += '<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
       field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video (optional)" });
@@ -4325,7 +4332,7 @@
     h.push(pictureRows(P, bi, mi, m, 10, true));
     if (m.photos.length || m.vidMode === "real") h.push(field(P + ".shape", "Photo shape", { type: "select", options: [["", "Normal"], ["sq", "Square"], ["portrait", "Tall"]] }));
     if (m.photos.length <= 1) {
-      h.push(field(P + ".vidMode", "", { type: "select", re: true, options: [["", "No video"], ["still", "A video: a still with a play button (the photo)"], ["real", "A video that really plays (its embed code or link)"]] }));
+      h.push(field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }));
       if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" +
         field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video (optional)" }));
       else if (m.vidMode === "still" && !m.photos.length) h.push('<p class="hint">Add the still as a photo above (a link, not a description).</p>');
@@ -4374,7 +4381,7 @@
   function twVideoFields(P, m) {
     var still = m.vidMode === "still";
     return '<div class="fb-acct"><p class="hint">Video:' + help(P + ".vUrl") + "</p>" +
-      field(P + ".vidMode", "", { type: "select", re: true, options: [["", "A video that really plays"], ["still", "A still with a play button"]] }) +
+      field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", VID_REAL], ["still", VID_STILL]] }) +
       (still ? field(P + ".vPic", "", { type: "url", ph: "Picture link (a still from the video)" }) + field(P + ".vAlt", "", { ph: "Describe it, starting with Video:" }) + field(P + ".vLand", "Landscape picture", { type: "check" }) :
         field(P + ".vUrl", "", { type: "url", ph: "Video embed link (Vimeo, YouTube or the Internet Archive)" }) + field(P + ".vTitle", "", { ph: "The video's title" }) + field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" })) + "</div>";
   }
@@ -4472,7 +4479,7 @@
         if (m.hasQuote === undefined) m.hasQuote = has(m, "hasQuote");
         if (m.hasLink === undefined) m.hasLink = has(m, "hasLink");
         if (m.hasVideo === undefined) m.hasVideo = has(m, "hasVideo");
-        h.push("<div>" + field(P + ".hasPics", "Pictures", { type: "check", re: true }) + " " + field(P + ".hasVideo", "A video", { type: "check", re: true }) + " " + field(P + ".hasLink", "Link card", { type: "check", re: true }) + " " + field(P + ".hasQuote", "Quote tweet", { type: "check", re: true }) + "</div>");
+        h.push("<div>" + field(P + ".hasPics", "Pictures", { type: "check", re: true }) + " " + field(P + ".hasVideo", "Video", { type: "check", re: true }) + " " + field(P + ".hasLink", "Link card", { type: "check", re: true }) + " " + field(P + ".hasQuote", "Quote tweet", { type: "check", re: true }) + "</div>");
         if (m.hasPics) h.push('<div class="fb-acct">' + pictureRows(P, bi, mi, m, 4, true) + "</div>");
         if (m.hasVideo) h.push(twVideoFields(P, m));
         if (m.hasLink) h.push(twLinkFields(P, m));
@@ -5341,6 +5348,7 @@
   function headBack(b, p, pic) {
     var ks = kids(p);
     if (pic && is(ks[0], "span.avatar")) { b.headPic = true; b.headAv = ks[0]; ks = ks.slice(is(ks[1], "span.hide") && ks[1].textContent === " " ? 2 : 1); }
+    else if (pic) b.headPic = false; // a header with just the name (new chats have the picture)
     var i = ks.findIndex(function (n) { return is(n, "span.hide") && n.textContent === " - "; });
     if (i < 0) no();
     var title = ks.slice(0, i), sub = ks.slice(i + 1);
@@ -5426,7 +5434,10 @@
         var pp = mk[1]; if (!is(pp, "p.photos.one")) no();
         var pk = kids(pp)[0];
         if (is(pk, "span.photo")) { var ph = { url: "", alt: "", desc: "", land: false }; grPicBack(pk, ph, ["url", "alt", "desc", "land"]); m.photos.push(ph); if (pp.classList.contains("video")) m.vidMode = "still"; }
-        else { if (pp.classList.contains("video")) no(); dcVideoBack(pp, m, "dcVideoSrc", "dcVideoTitle"); m.vidMode = "real"; }
+        else {
+          dcVideoBack(pp, m, "dcVideoSrc", "dcVideoTitle"); m.vidMode = "real"; m.grOldVid = !pp.classList.contains("video");
+          if (!m.grOldVid && is(mk[2], "p.video-desc")) m.vDesc = words(mk.splice(2, 1)[0]).replace(/^\[|\]$/g, "");
+        }
         m.grMap = n.classList.contains("gr-map");
         if (is(mk[2], "p.gr-once")) m.grOnce = true;
       } else {
@@ -6318,7 +6329,9 @@
         }
         if (is(p, "div.msg.gallery") && p.querySelector(":scope > p.photos.video > iframe, :scope > p.photos.video > video")) {
           var pv = b.msgs.length > start && !m.photos.length && !m.dcReacts && !m.link && !t(m.dcVideoSrc) ? m : msg();
-          dcVideoBack(p.querySelector(":scope > p.photos.video"), pv, "dcVideoSrc", "dcVideoTitle"); pv.vidMode = "real"; return;
+          dcVideoBack(p.querySelector(":scope > p.photos.video"), pv, "dcVideoSrc", "dcVideoTitle"); pv.vidMode = "real";
+          var vd = p.querySelector(":scope > p.video-desc"); if (vd) pv.vDesc = words(vd).replace(/^\[|\]$/g, "");
+          return;
         }
         if (is(p, "div.msg.gallery")) {
           var g = galleryBack(p, "dc"); if (g.rest.length) no();
