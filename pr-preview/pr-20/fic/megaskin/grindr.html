@@ -458,13 +458,35 @@
 <details>
 <summary>Options: a video</summary>
 
-<p>For a video, put the video's embed code, or a <code>video</code> tag with <code>controls</code>, in the <code>photos one</code> line in place of the <code>photo</code> span. It plays in a tall box, the shape of a phone video. Add a video description after the message (see <a href="core.html#s2-2-6">Video Descriptions</a>):</p>
+<p>A video can be done two ways: a still with a play button, which is quick, or the real video. Both go in a <code>gallery</code> message the same way as a photo, with <code>video</code> added to the <code>photos one</code> line. For the still, put a picture from the video in the <code>photo</code> span, and the play button goes over it. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is:</p>
+
+<div class="mob gr">
+  <div class="mob-body">
+    <div class="msg out gallery">
+      <p class="hide"><em>Ilya:</em></p>
+      <p class="photos one video">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: the empty rink, filmed from the stands"></span>
+      </p>
+    </div>
+  </div>
+</div>
 
 <pre><code>&lt;div class="msg out gallery"&gt;
   &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
-  &lt;p class="photos one"&gt;&lt;video src="https://example.com/rink.mp4" controls&gt;&lt;/video&gt;&lt;/p&gt;
-&lt;/div&gt;
-&lt;p class="video-desc"&gt;[Video: the Zamboni going round the empty rink]&lt;/p&gt;</code></pre>
+  &lt;p class="photos one video"&gt;
+    &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: the empty rink, filmed from the stands"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>For the real video, put the video's embed code, or a <code>video</code> tag with <code>controls</code>, in the <code>photos one video</code> line in place of the <code>photo</code> span. It plays in a tall box, the shape of a phone video, with no play button over it, because the video has its own. Add a <code>video-desc</code> line after it, inside the message, saying what's in it, for readers who can't play it (see <a href="core.html#s2-2-6">Video Descriptions</a>):</p>
+
+<pre><code>&lt;div class="msg out gallery"&gt;
+  &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
+  &lt;p class="photos one video"&gt;
+    &lt;video src="https://example.com/rink.mp4" controls&gt;&lt;/video&gt;
+  &lt;/p&gt;
+  &lt;p class="video-desc"&gt;[Video: the Zamboni going round the empty rink]&lt;/p&gt;
+&lt;/div&gt;</code></pre>
 
 </details>
 
