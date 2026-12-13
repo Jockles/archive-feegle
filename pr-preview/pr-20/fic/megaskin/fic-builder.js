@@ -336,11 +336,11 @@
   var tlCount = 0;
   function fmt(text) {
     var s = typedTags(esc(text));
-    if (stars()) s = s.replace(/\\\*/g, "\u0006").replace(/\\_/g, "\u0005").replace(/\\~/g, "\u0004");
+    if (stars()) s = s.replace(/\\\*/g, "\u0006").replace(/\\_/g, "\u0005").replace(/\\~/g, "\u000e");
     s = tlMarks(s);
     if (stars()) s = s.replace(/~~(.+?)~~/g, "<s>$1</s>");
     if (stars()) s = s.replace(/\*\*\*(.+?)\*\*\*/g, "<b><i>$1</i></b>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/__(.+?)__/g, "<u>$1</u>");
-    return fakeLinks(s).replace(/\u0006/g, "*").replace(/\u0005/g, "_").replace(/\u0004/g, "~");
+    return fakeLinks(s).replace(/\u0006/g, "*").replace(/\u0005/g, "_").replace(/\u000e/g, "~");
   }
   // the markdown shortcuts, *italics*, **bold**, __underline__ and ~~strike through~~ (and ***both***), unless "Use markdown shortcuts" is off
   function stars() { return !S || S.stars !== false; }
@@ -404,7 +404,7 @@
   function twCountLine(P, m) { return '<p class="fb-note fb-count" data-count="' + P + '">' + twCount(m.text) + "</p>"; }
   function plain(text) {
     return String(text || "").replace(/\[\[([^\]|]+)\|[^\]]+\]\]/g, "$1").replace(/\{\{([^}|]+)\|[^}]+\}\}/g, "$1")
-      .replace(/\\~/g, stars() ? "\u0004" : "\\~").replace(/~~(.+?)~~/g, stars() ? "$1" : "~~$1~~").replace(/\u0004/g, "~").replace(/<<(.+?)>>/g, "$1")
+      .replace(/\\~/g, stars() ? "\u000e" : "\\~").replace(/~~(.+?)~~/g, stars() ? "$1" : "~~$1~~").replace(/\u000e/g, "~").replace(/<<(.+?)>>/g, "$1")
       .replace(new RegExp("<(" + TYPED + ")>([\\s\\S]*?)<\\/\\1>", "g"), "$2").replace(/\\_/g, stars() ? "\u0005" : "\\_").replace(/__(.+?)__/g, stars() ? "$1" : "__$1__").replace(/\u0005/g, "_")
       .replace(/\\\*/g, stars() ? "\u0006" : "\\*").replace(/\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*|\*(.+?)\*/g, function (x, a, b, c) { return stars() ? a || b || c : x; }).replace(/\u0006/g, "*");
   }
@@ -3652,7 +3652,7 @@
     "blocks.N.msgs.N.text:gr": "The message. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
     "blocks.N.msgs.N.grQWho:gr": "For a reply to a message that isn't in this chat: who sent it. It shows as 'Reply to \"Luca\"'.",
     "blocks.N.msgs.N.grQText:gr": "The words of the message it's replying to.",
-    "blocks.N.msgs.N.vidMode:gr": "With a photo, 'A video' shows the picture as the video's still, with a play button over it. With no photo, 'A video that really plays' puts a real video in: paste its embed code or link.",
+    "blocks.N.msgs.N.vidMode:gr": "With a photo, 'A still with a play button' shows the picture as the video's still, with a play button over it. With no photo, 'A video that really plays' puts a real video in: paste its embed code or link.",
     "blocks.N.msgs.N.grOnce:gr": "A 'View Once' line under the photo or video, for one that disappears after it's opened.",
     "blocks.N.msgs.N.grMap:gr": "Makes the picture a shared location, with a yellow pin over it. Use a picture of the map, or describe the place in words.",
     "blocks.N.msgs.N.grLike:gr": "'Double tap to like' after the time, under their message.",
@@ -3971,10 +3971,10 @@
         }
       }
       if (wa) {
-        if (!m.link) h.push(btn("link-add:" + bi + ":" + mi, "+ Link preview"));
+        if (!m.link) h.push(btn("link-add:" + bi + ":" + mi, "+ Link card"));
         else {
           var K = P + ".link";
-          h.push('<div class="fb-acct"><p class="hint">Link preview (the message text becomes the caption under it): ' + btn("link-del:" + bi + ":" + mi, "Remove") + "</p>" +
+          h.push('<div class="fb-acct"><p class="hint">Link card (the message text becomes the caption under it): ' + btn("link-del:" + bi + ":" + mi, "Remove") + "</p>" +
             field(K + ".url", "", { ph: "Web address", wrap: true }) + field(K + ".showUrl", "Show the web address", { type: "check" }) +
             field(K + ".title", "", { ph: "Title" }) + field(K + ".desc", "", { ph: "Description" }) +
             field(K + ".img", "", { type: "url", ph: "Picture link" }) + field(K + ".alt", "", { ph: "Describe the picture" }) +
@@ -4028,10 +4028,10 @@
         '<div class="fb-row">' + field(K + ".land", "Landscape picture", { type: "check" }) + field(K + ".spoiler", "Spoiler (hidden until clicked)", { type: "check" }) + "</div></div>");
     });
     h.push(photoAdd(bi, mi, m, 4));
-    if (!m.link) h.push(" " + btn("link-add:" + bi + ":" + mi, "+ Link preview"));
+    if (!m.link) h.push(" " + btn("link-add:" + bi + ":" + mi, "+ Link card"));
     else {
       var K = P + ".link";
-      h.push('<div class="fb-acct"><p class="hint">Link preview, under the message: ' + btn("link-del:" + bi + ":" + mi, "Remove") + help(K + ".site") + "</p>" +
+      h.push('<div class="fb-acct"><p class="hint">Link card, under the message: ' + btn("link-del:" + bi + ":" + mi, "Remove") + help(K + ".site") + "</p>" +
         field(K + ".siteCls", "Colour down the side", { type: "select", options: [["", "Grey"], ["youtube", "YouTube red"], ["tumblr", "Tumblr navy"], ["ao3", "AO3 red"], ["twitter", "Twitter blue"]] }) +
         field(K + ".site", "", { ph: "The website, like YouTube", wrap: true }) + field(K + ".author", "", { ph: "Who made it (in bold), like Cats on Keyboards", wrap: true }) +
         field(K + ".title", "", { ph: "The title, or the account for a video", wrap: true }) + field(K + ".caption", "", { ph: "A video's caption", wrap: true }) + field(K + ".desc", "", { ph: "A description", wrap: true }) +
