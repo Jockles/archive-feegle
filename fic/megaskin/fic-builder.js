@@ -341,6 +341,21 @@
   }
   // a star typed in the words (not bold or italics) goes back as \*
   function starBack(v) { return v.replace(/\*/g, "\\*"); }
+  // paragraphs: an empty line between two; each extra empty line is a line of space (a paragraph with just a space in it, which AO3 keeps)
+  var SPACER = "<p>&nbsp;</p>", GAP = "\u0007";
+  function paraBlocks(s) {
+    var out = [], cur = [], blank = 0;
+    t(s).split("\n").forEach(function (l) {
+      if (!l.trim()) { blank++; return; }
+      if (cur.length && blank) { out.push(cur.join("\n")); for (var i = 1; i < blank; i++) out.push(GAP); cur = []; }
+      blank = 0; cur.push(l);
+    });
+    if (cur.length) out.push(cur.join("\n"));
+    return out;
+  }
+  // and back: each line of space adds an empty line
+  function isSpacer(p) { return is(p, "p") && !p.attributes.length && !p.children.length && p.textContent === "\u00a0"; }
+  function paraJoin(list) { var s = ""; list.forEach(function (x) { s += x === GAP ? "\n" : (s ? "\n\n" : "") + x; }); return s; }
   function fakeLinks(s) { return s.replace(/&lt;&lt;(.+?)&gt;&gt;/g, '<span class="fake-link">$1</span>'); }
   // translations and easter eggs, in words already made safe for HTML
   function tlMarks(s) {
@@ -1499,7 +1514,7 @@
   // Tumblr words (**bold** and *italics* are in fmt, like every app)
   function tbFmt(text) { return fmt(text); }
   function tbParas(text, x) {
-    var L = [], put = false, lines = t(text).split(/\n/).map(t).filter(Boolean), all = x && !(x.vidMode === "real" && t(x.dcVideoSrc)) && x.vidMode !== "still" ? x.photos || [] : [], used = [];
+    var L = [], put = false, lines = t(text) ? t(text).split(/\n/).map(t) : [], all = x && !(x.vidMode === "real" && t(x.dcVideoSrc)) && x.vidMode !== "still" ? x.photos || [] : [], used = [];
     lines.forEach(function (line) { var k = line.match(/^\[picture (\d+)\]$/); if (k && all[k[1] - 1]) used.push(all[k[1] - 1]); });
     var rest = x ? tbPhotos(x, used.length ? all.filter(function (p) { return used.indexOf(p) < 0; }) : null) : [];
     // a hidden line before the pictures, like [Gifset: 6 gifs], for readers with the style off
@@ -1509,6 +1524,7 @@
       var k = line.match(/^\[picture (\d+)\]$/);
       if (line === "[photos]") { L = L.concat(rest); put = true; }
       else if (k) { if (all[k[1] - 1]) L = L.concat(tbPhotos({}, [all[k[1] - 1]])); }
+      else if (!line) L.push(SPACER); // an empty line is a line of space
       else if (/^# /.test(line)) L.push("<h2>" + tbFmt(line.slice(2)) + "</h2>"); // a heading
       else L.push("<p>" + tbFmt(line) + "</p>");
     });
@@ -1741,7 +1757,7 @@
     var c = char(m.from); if (!c) return [];
     var L = [], detail = [t(m.time), m.aud === undefined ? "🌐" : m.aud].filter(Boolean).join(" · ");
     L.push('<p class="top">' + labeled(circle("avatar", c, null), m) + '<span class="who">' + fbName(c) + '</span><span class="hide"> - </span>' + (detail ? '<span class="detail">' + symbols(esc(detail)) + "</span>" : "") + '<span class="menu">&#8943;</span></p>');
-    var paras = t(m.text) ? t(m.text).split(/\n\s*\n/).map(function (p) { return "<p>" + fbText(t(p)).replace(/\s*\n\s*/g, "<br>") + "</p>"; }) : [];
+    var paras = paraBlocks(m.text).map(function (p) { return p === GAP ? SPACER : "<p>" + fbText(t(p)).replace(/\s*\n\s*/g, "<br>") + "</p>"; });
     // a coloured background: the words go big on the colour, in place of the text and the photo
     if (m.fbBg) L.push('<p class="fb-bg ' + m.fbBg + '">' + fbText(t(m.text)).replace(/\s*\n\s*/g, "<br>") + "</p>");
     if (paras.length && !m.fbBg) L = L.concat(['<div class="text">'], paras, ["</div>"]);
@@ -1981,7 +1997,7 @@
     if (top.length) L = L.concat(['  <p class="top">'], ind(top, 2), ["  </p>"]);
     if (t(m.rdTitle)) L.push('  <p class="rd-title">' + esc(t(m.rdTitle)) + "</p>");
     if (t(m.rdFlair)) L.push('  <p class="rd-flair">' + rdHide("Flair: ") + esc(t(m.rdFlair)) + "</p>");
-    if (t(m.text)) L = L.concat(['  <div class="text">'], t(m.text).split(/\n\s*\n/).map(function (p) { return "    <p>" + rdText(p) + "</p>"; }), ["  </div>"]);
+    if (t(m.text)) L = L.concat(['  <div class="text">'], paraBlocks(m.text).map(function (p) { return "    " + (p === GAP ? SPACER : "<p>" + rdText(p) + "</p>"); }), ["  </div>"]);
     L = L.concat(ind(rdMedia(m), 1));
     if (!m.rdNoStats) {
       L.push('  <div class="stats">', "    " + rdVotes("stat votes", m),
@@ -2000,7 +2016,7 @@
     var tag = !cm.deleted && cm.rdTag ? rdHide(" ") + '<span class="tag ' + cm.rdTag + '">' + cm.rdTag.toUpperCase() + "</span>" : "";
     var L = ['<div class="comment' + (cm.deleted ? " deleted" : "") + '">',
       '  <p class="top">' + av + rdHide(" ") + '<span class="who">' + who + "</span>" + tag + (t(cm.time) ? '<span class="hide"> &#183; </span><span class="detail">' + esc(t(cm.time)) + "</span>" : "") + (parent ? rdHide(", replying to " + esc(rdWhoText(parent))) : "") + "</p>",
-      '  <div class="main">' + t(cm.text).split(/\n\s*\n/).map(function (p) { return "<p>" + rdText(p) + "</p>"; }).join("") + "</div>",
+      '  <div class="main">' + paraBlocks(cm.text).map(function (p) { return p === GAP ? SPACER : "<p>" + rdText(p) + "</p>"; }).join("") + "</div>",
       '  <div class="bottom">', '    <p class="menu"><span class="ic ic-menu">&#8942;</span></p>', '    <p class="reply"><span class="ic ic-reply">&#8617;</span><span class="word">Reply</span></p>'];
     if (!cm.noAward) L.push('    <p class="award"><span class="ic ic-rd-award">&#127941;</span>' + rdHide(" Award") + "</p>");
     L.push("    " + rdVotes("votes", cm), "  </div>");
@@ -5561,7 +5577,7 @@
     }
     if (is(ks[0], "p.rd-title")) m.rdTitle = ks.shift().textContent;
     if (is(ks[0], "p.rd-flair")) m.rdFlair = typedWords(ks.shift());
-    if (is(ks[0], "div.text")) m.text = kids(ks.shift()).map(function (p) { return is(p, "p") ? fbTextBack(inl(p)) : no(); }).join("\n\n");
+    if (is(ks[0], "div.text")) m.text = paraJoin(kids(ks.shift()).map(function (p) { return isSpacer(p) ? GAP : is(p, "p") ? fbTextBack(inl(p)) : no(); }));
     if (is(ks[0], "p.photos.video")) {
       var vp = ks.shift(); m.fbPortrait = vp.classList.contains("portrait");
       var vk = kids(vp)[0];
@@ -5610,7 +5626,7 @@
     }
     var tg = el.querySelector(":scope > p.top > span.tag"); if (tg) cm.rdTag = tg.classList.contains("mod") ? "mod" : "op";
     var dt = el.querySelector(":scope > p.top > span.detail"); cm.time = dt ? dt.textContent : "";
-    cm.text = kids(ks[1]).map(function (p) { return fbTextBack(inl(p)); }).join("\n\n");
+    cm.text = paraJoin(kids(ks[1]).map(function (p) { return isSpacer(p) ? GAP : fbTextBack(inl(p)); }));
     var bk = kids(ks[2]);
     cm.noAward = !bk.some(function (x) { return is(x, "p.award"); });
     rdVotesBack(bk[bk.length - 1], cm);
@@ -7459,7 +7475,7 @@
       m.fbBg = bc[1]; m.text = fbTextBack(inl(bgp));
       if (is(ks[0], "div.text") || is(ks[0], "p.photo")) no();
     }
-    if (is(ks[0], "div.text")) m.text = kids(ks.shift()).map(function (p) { return is(p, "p") && !p.attributes.length ? fbTextBack(inl(p)) : no(); }).join("\n\n");
+    if (is(ks[0], "div.text")) m.text = paraJoin(kids(ks.shift()).map(function (p) { return isSpacer(p) ? GAP : is(p, "p") && !p.attributes.length ? fbTextBack(inl(p)) : no(); }));
     if (is(ks[0], "p.photos.one.video")) {
       var vp = ks.shift(), vc = vp.className.split(/\s+/);
       if (vc.length > 4 || (vc.length === 4 && vc[3] !== "portrait")) no();
@@ -7781,13 +7797,14 @@
   function quoteBack(x, q, back) {
     var ps = kids(q); if (!ps.length || ps.some(function (p, k) { return !is(p, "p") || p.attributes.length && !(k && is(p, "p.mail-img")); })) no();
     var m = ps.shift().textContent.match(/^On (.*), (.*?) wrote:$/); if (!m) no();
-    x.reply = true; x.replyDate = m[1]; x.replyWho = m[2]; x.replyText = ps.map(function (p) { return is(p, "p.mail-img") ? mailImgBack(p) : back(inl(p)); }).join("\n\n");
+    x.reply = true; x.replyDate = m[1]; x.replyWho = m[2]; x.replyText = paraJoin(ps.map(function (p) { return isSpacer(p) ? GAP : is(p, "p.mail-img") ? mailImgBack(p) : back(inl(p)); }));
   }
   // the words of an email in every look: **bold**, *italics*, __underline__ and ~~crossed out~~
   function mailFmt(s) { return fmt(s.replace(/~~(.+?)~~/g, "\u0001$1\u0002")).replace(/\u0001/g, "<s>").replace(/\u0002/g, "</s>").replace(/__(.+?)__/g, "<u>$1</u>"); }
-  function mailParas(s) { return t(s) ? t(s).split(/\n\s*\n/).map(mailPara) : []; }
+  function mailParas(s) { return paraBlocks(s).map(mailPara); }
   // a paragraph of an email; one that's just [picture: link | alt text] or [picture: what it shows] is a picture on its own line
   function mailPara(p) {
+    if (p === GAP) return SPACER;
     var k = t(p).match(/^\[picture: ?([\s\S]*)\]$/);
     if (k) {
       var x = t(k[1]), u = x.match(/^(https?:\/\/\S+)\s*(?:\|\s*([\s\S]*))?$/);
@@ -7959,7 +7976,7 @@
     if (!ps.length || ps.some(function (p, k) { return !is(p, "p") || p.attributes.length && !(k && is(p, "p.mail-img")); })) no();
     var line = ps.shift().textContent, m = line.match(/^(.*), (.*?) wrote:$/);
     if (m) { e.date = m[1]; e.who = m[2]; } else if ((m = line.match(/^(.*) wrote:$/))) e.who = m[1]; else no();
-    e.text = ps.map(function (p) { return is(p, "p.mail-img") ? mailImgBack(p) : gmTextBack(inl(p)); }).join("\n\n");
+    e.text = paraJoin(ps.map(function (p) { return isSpacer(p) ? GAP : is(p, "p.mail-img") ? mailImgBack(p) : gmTextBack(inl(p)); }));
     return e;
   }
   function mailBody(e, reply, earlier) {
@@ -8130,11 +8147,12 @@
       if (!earlier.length && is(ps[ps.length - 1], "div.quote")) quoteBack(b, ps.pop(), gmTextBack);
       ps.forEach(function (p, k) {
         if (is(p, "p.mail-signature") && k === ps.length - 1) b.sig = gmTextBack(inl(p));
+        else if (isSpacer(p)) paras.push(GAP);
         else if (is(p, "p") && !p.className) paras.push(gmTextBack(inl(p)));
         else if (is(p, "p.mail-img")) paras.push(mailImgBack(p));
         else no();
       });
-      b.body = paras.join("\n\n");
+      b.body = paraJoin(paras);
     }
     b.earlier = earlier; mailFromQuotes(b); ["from", "fromAcc", "fromText", "to", "cc", "body"].forEach(function (k) { b[k] = ""; }); b.atts = [];
     if (is(ks[0], "p.mail-btns")) {
@@ -8156,7 +8174,7 @@
   function newGmEmail(from) { return { from: from || "", name: "", acc: "", addr: "", date: "", to: "", body: "", atts: [] }; }
   function gmName(c, e) { return t(e.name) || (isProfile(c) ? appBit(c, "gm", "name") || nameOf(c) : nameOf(c)); }
   // the words of a Gmail email: an empty line between paragraphs, **bold**, *italics*, __underline__ and ~~crossed out~~
-  function gmText(s) { return t(s).split(/\n\s*\n/).map(mailPara); }
+  function gmText(s) { return paraBlocks(s).map(mailPara); }
   // and back: <b>, <i>, <u> and <s> as their shortcuts (every email look uses this)
   function gmTextBack(nodes) {
     return nodes.map(function (n) {
@@ -8275,7 +8293,7 @@
       e.date = rr[0][2].textContent.trim();
       var tk2 = inl(rr[1][0]); if (!is(tk2[tk2.length - 1], "span.ic.ic-dropdown")) no(); tk2.pop();
       e.to = tk2.map(function (n) { return n.nodeType === 3 ? n.nodeValue : no(); }).join("").trim();
-      if (mk[1]) { if (!is(mk[1], "div.gm-body") || mk.length > 2) no(); var gb = kids(mk[1]); if (is(gb[gb.length - 1], "p.mail-field")) attsBack(inl(gb.pop()), e.atts); e.body = gb.map(function (p) { return is(p, "p") && !p.attributes.length ? gmTextBack(inl(p)) : is(p, "p.mail-img") ? mailImgBack(p) : no(); }).join("\n\n"); }
+      if (mk[1]) { if (!is(mk[1], "div.gm-body") || mk.length > 2) no(); var gb = kids(mk[1]); if (is(gb[gb.length - 1], "p.mail-field")) attsBack(inl(gb.pop()), e.atts); e.body = paraJoin(gb.map(function (p) { return isSpacer(p) ? GAP : is(p, "p") && !p.attributes.length ? gmTextBack(inl(p)) : is(p, "p.mail-img") ? mailImgBack(p) : no(); })); }
       b.gms.push(e);
     }
     if (is(ks[0], "div.gm-footer")) { ks.shift(); b.noReplyAll = !el.querySelector(".gm-footer .ic-reply-all"); b.gmRound = !!el.querySelector(".gm-footer .ic-emoji"); } else b.noFooter = true;
