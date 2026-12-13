@@ -2476,8 +2476,9 @@
     var pic = acc ? circle("avatar", acc, null) : '<span class="avatar' + (m.postCol ? " colour" + m.postCol : "") + '">' + esc(t(m.postIni) || (t(m.postAcc) || "s").charAt(0).toUpperCase()) + "</span>";
     var L = [], btns = quoted ? "" : (m.postShare !== false ? '<span class="ic ic-share"></span>' : "") + (m.postSave !== false ? '<span class="ic ic-save"></span>' : "");
     if (btns) L.push('<p class="igdm-post-btns">' + btns + "</p>");
-    L.push('<p class="top">' + labeled(pic, m, false, false) + (quoted ? '<span class="hide">, [Replying to a ' + (reel ? "reel" : "post") + ' from </span><span class="who">' + who + '</span><span class="hide">]</span>' :
-      '<span class="hide">, <em>' + esc(sender) + "</em> shared a " + (reel ? "reel" : "post") + ' from </span><span class="who">' + who + '</span><span class="hide">:</span>') + "</p>");
+    var sep = m.postNoComma ? "" : ", ";
+    L.push('<p class="top">' + labeled(pic, m, false, false) + (quoted ? '<span class="hide">' + sep + '[Replying to a ' + (reel ? "reel" : "post") + ' from </span><span class="who">' + who + '</span><span class="hide">]</span>' :
+      '<span class="hide">' + sep + '<em>' + esc(sender) + "</em> shared a " + (reel ? "reel" : "post") + ' from </span><span class="who">' + who + '</span><span class="hide">:</span>') + "</p>");
     var more = reel ? [] : (m.postMore || []).filter(function (x) { return picUrl(x.url) || t(x.desc); });
     // more than one picture: a carousel, the same as a feed post's
     if (more.length) L = L.concat(igPhotos({ photos: [{ url: u, alt: m.postAlt || "", desc: m.postDesc || "", land: !!m.postLand }].concat(more), shape: "" }));
@@ -6431,8 +6432,10 @@
     var bk = kids(by), pf = bk.shift(), h = bk.shift(), acc = bk.shift(), end = bk.shift();
     if (!is(pf, "span.avatar") || !is(h, "span.hide") || !is(acc, "span.who") || !is(end, "span.hide") || bk.length) no();
     var kind = reel ? "reel" : "post", em = h.querySelector("em"), name = "";
-    if (quoted) { if (h.textContent !== ", [Replying to a " + kind + " from " || end.textContent !== "]") no(); }
-    else { if (!em || h.textContent !== ", " + em.textContent + " shared a " + kind + " from " || end.textContent !== ":") no(); name = em.textContent; }
+    // cards made before the hidden ", " was added are kept as they were
+    var sep = /^, /.test(h.textContent) ? ", " : ""; m.postNoComma = !sep;
+    if (quoted) { if (h.textContent !== sep + "[Replying to a " + kind + " from " || end.textContent !== "]") no(); }
+    else { if (!em || h.textContent !== sep + em.textContent + " shared a " + kind + " from " || end.textContent !== ":") no(); name = em.textContent; }
     if (acc.querySelector("[class*=pfp-]")) m.postBy = igPerson(acc).id;
     else if (pf.querySelector("img")) {
       var pb = S.cast.filter(function (x) { return !isProfile(x) && igName(x) === words(acc) && canon(circle("avatar", x, null)) === canon(pf.outerHTML); })[0];
