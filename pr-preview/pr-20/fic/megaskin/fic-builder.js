@@ -129,8 +129,9 @@
   }
   // load one of the tutorial's example chats (from fic-builder-examples.js)
   function loadExample(n) {
-    var ex = window.FB_EXAMPLES[n], ids = {};
+    var ex = window.FB_EXAMPLES[n], ids = {}, keep = S && S.stars;
     S = { v: 1, pasted: "", cast: [], blocks: [] };
+    if (keep === false) S.stars = false; // the stars tick stays as it was
     ex.cast.forEach(function (p) {
       var c = newChar(p.name, p.profile ? "example" : "oneoff");
       if (p.profile) c.example = p.profile;
@@ -334,13 +335,31 @@
   // (\* is a star that stays a star)
   var tlCount = 0;
   function fmt(text) {
-    var s = tlMarks(esc(text).replace(/\\\*/g, "\u0006"));
+    var s = typedTags(esc(text));
+    if (stars()) s = s.replace(/\\\*/g, "\u0006");
+    s = tlMarks(s);
     s = s.replace(/~~(.+?)~~/g, "$1"); // crossed-out text left over from older saved work
-    s = s.replace(/\*\*\*(.+?)\*\*\*/g, "<b><i>$1</i></b>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+    if (stars()) s = s.replace(/\*\*\*(.+?)\*\*\*/g, "<b><i>$1</i></b>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
     return fakeLinks(s).replace(/\u0006/g, "*");
   }
+  // **stars** and *a star* make bold and italics unless the tick at the top is off
+  function stars() { return !S || S.stars !== false; }
+  // <b>, <i>, <strong> and <em> typed in the words work as they are, when each one is closed and they don't cross;
+  // anything else stays as typed, shown as plain text
+  function typedTags(s) {
+    var re = /&lt;(b|i|em|strong)&gt;((?:(?!&lt;\/?(?:b|i|em|strong)&gt;)[\s\S])*?)&lt;\/\1&gt;/g, before;
+    do { before = s; s = s.replace(re, "<$1>$2</$1>"); } while (s !== before);
+    return s;
+  }
   // a star typed in the words (not bold or italics) goes back as \*
-  function starBack(v) { return v.replace(/\*/g, "\\*"); }
+  function starBack(v) { return stars() ? v.replace(/\*/g, "\\*") : v; }
+  // and bold or italics back: stars for <b> and <i> (with the tick on), the tag as typed for the rest
+  function tagBack(n, inner) {
+    var k = n.tagName.toLowerCase();
+    if (stars() && k === "b") return "**" + inner + "**";
+    if (stars() && k === "i") return "*" + inner + "*";
+    return "<" + k + ">" + inner + "</" + k + ">";
+  }
   // paragraphs: an empty line between two; each extra empty line is a line of space (a paragraph with just a space in it, which AO3 keeps)
   var SPACER = "<p>&nbsp;</p>", GAP = "\u0007";
   function paraBlocks(s) {
@@ -381,7 +400,8 @@
   function plain(text) {
     return String(text || "").replace(/\[\[([^\]|]+)\|[^\]]+\]\]/g, "$1").replace(/\{\{([^}|]+)\|[^}]+\}\}/g, "$1")
       .replace(/~~(.+?)~~/g, "$1").replace(/<<(.+?)>>/g, "$1")
-      .replace(/\\\*/g, "\u0006").replace(/\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*|\*(.+?)\*/g, function (x, a, b, c) { return a || b || c; }).replace(/\u0006/g, "*");
+      .replace(/<(b|i|em|strong)>([\s\S]*?)<\/\1>/g, "$2")
+      .replace(/\\\*/g, stars() ? "\u0006" : "\\*").replace(/\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*|\*(.+?)\*/g, function (x, a, b, c) { return stars() ? a || b || c : x; }).replace(/\u0006/g, "*");
   }
   // a typing row's person (picked in its second box): whoever was picked, or else the first person who isn't the phone owner
   function typer(b, m) {
@@ -1662,7 +1682,8 @@
   function fbTextBack(nodes) {
     return nodes.map(function (n) {
       if (is(n, "span.fake-link") && /^@/.test(n.textContent) && findCast(n.textContent.slice(1)) && !n.children.length) return n.textContent;
-      if (n.nodeType === 1 && !n.attributes.length && /^(b|i|u|s)$/i.test(n.tagName)) { var w = { b: "**", i: "*", u: "__", s: "~~" }[n.tagName.toLowerCase()]; return w + fbTextBack(inl(n)) + w; }
+      if (n.nodeType === 1 && !n.attributes.length && /^(b|i|em|strong)$/i.test(n.tagName)) return tagBack(n, fbTextBack(inl(n)));
+      if (n.nodeType === 1 && !n.attributes.length && /^(u|s)$/i.test(n.tagName)) { var w = { u: "__", s: "~~" }[n.tagName.toLowerCase()]; return w + fbTextBack(inl(n)) + w; }
       if (is(n, "br")) return "\n";
       return n.nodeType === 3 ? starBack(n.nodeValue) : textBack([n]);
     }).join("").replace(/^\s+|\s+$/g, "");
@@ -5128,7 +5149,7 @@
     if (!this.readOnly && this.value.trim() !== allProfilesCSS().trim()) pasteProfiles(this.value);
   });
   // redraw the boxes on the left too (after adding, removing or moving something)
-  function rerender() { renderEditor(); refresh(); if ($("fb-tl-start") && document.activeElement !== $("fb-tl-start")) $("fb-tl-start").value = tlStart(); }
+  function rerender() { renderEditor(); refresh(); if ($("fb-stars")) $("fb-stars").checked = stars(); if ($("fb-tl-start") && document.activeElement !== $("fb-tl-start")) $("fb-tl-start").value = tlStart(); }
 
   // ---------- script box ----------
 
@@ -5180,7 +5201,6 @@
         return a.name === "rel" ? "" : a.name + '="' + v + '"';
       }).filter(Boolean).sort().join(" ");
       var tag = n.tagName.toLowerCase();
-      tag = { strong: "b", em: "i" }[tag] || tag; // the same look, written back as <b> and <i>
       return "<" + tag + (at ? " " + at : "") + ">" + Array.prototype.map.call(n.childNodes, walk).join("") + "</" + tag + ">";
     }
     return walk(box);
@@ -5212,8 +5232,7 @@
     return nodes.map(function (n) {
       if (n.nodeType === 3) return starBack(n.nodeValue);
       // bold and italics typed into the HTML: <b> or <strong>, <i> or <em> (written back as <b> and <i>)
-      if (is(n, "b, strong") && !n.attributes.length) return "**" + textBack(Array.prototype.slice.call(n.childNodes)) + "**";
-      if (is(n, "i, em") && !n.attributes.length) return "*" + textBack(Array.prototype.slice.call(n.childNodes)) + "*";
+      if (is(n, "b, i, strong, em") && !n.attributes.length) return tagBack(n, textBack(Array.prototype.slice.call(n.childNodes)));
       if (is(n, "a.tl")) {
         var o = n.querySelector(".orig"), tl = n.querySelector(".tltn"); if (!o || !tl) no();
         return tlTyped(n, o, tl);
@@ -6058,8 +6077,7 @@
     return nodes.map(function (n) {
       if (n.nodeType === 3) return starBack(n.nodeValue);
       var inner = function () { return dcTextBack(Array.prototype.slice.call(n.childNodes)); };
-      if (is(n, "b")) return "**" + inner() + "**";
-      if (is(n, "i")) return "*" + inner() + "*";
+      if (is(n, "b, i, strong, em")) { if (n.attributes.length) no(); return tagBack(n, inner()); }
       if (is(n, "span.dc-spoiler-text")) return "||" + inner() + "||";
       if (is(n, "span.dc-code")) return "`" + n.textContent + "`";
       if (is(n, "img.dc-inline-emoji, img.dc-emoji")) return dcEmojiBack(n);
@@ -7164,8 +7182,7 @@
   function tbTextBack(nodes) {
     return nodes.map(function (n) {
       if (n.nodeType === 3) return starBack(n.nodeValue);
-      if (is(n, "b") && !n.attributes.length) return "**" + tbTextBack(inl(n)) + "**";
-      if (is(n, "i") && !n.attributes.length) return "*" + tbTextBack(inl(n)) + "*";
+      if (is(n, "b, i, strong, em") && !n.attributes.length) return tagBack(n, tbTextBack(inl(n)));
       return textBack([n]);
     }).join("").replace(/^\s+|\s+$/g, "");
   }
@@ -8178,8 +8195,7 @@
   // and back: <b>, <i>, <u> and <s> as their shortcuts (every email look uses this)
   function gmTextBack(nodes) {
     return nodes.map(function (n) {
-      if (is(n, "b") && !n.attributes.length) return "**" + gmTextBack(inl(n)) + "**";
-      if (is(n, "i") && !n.attributes.length) return "*" + gmTextBack(inl(n)) + "*";
+      if (is(n, "b, i, strong, em") && !n.attributes.length) return tagBack(n, gmTextBack(inl(n)));
       if (is(n, "u") && !n.attributes.length) return "__" + gmTextBack(inl(n)) + "__";
       if (is(n, "s") && !n.attributes.length) return "~~" + gmTextBack(inl(n)) + "~~";
       if (is(n, "br")) return "\n";
@@ -9102,7 +9118,7 @@
         if (navigator.clipboard) navigator.clipboard.writeText(sk.css).then(done, fallback); else fallback();
         return;
       }
-      case "new": if (!confirm("Start again? Everything here will be cleared, so save your HTML and CSS first if you want to keep them.")) return; S = { v: 1, pasted: "", cast: [], blocks: [] }; break;
+      case "new": if (!confirm("Start again? Everything here will be cleared, so save your HTML and CSS first if you want to keep them.")) return; var keep = S.stars; S = { v: 1, pasted: "", cast: [], blocks: [] }; if (keep === false) S.stars = false; break;
       case "example": if (!confirm("Load this example? Everything here will be replaced, so save your HTML and CSS first if you want to keep them.")) return; loadExample(+$("fb-ex-" + a[1]).value); break;
       case "fmt": wrap(a[1]); return;
       default: return;
@@ -9113,6 +9129,8 @@
   // inline extras: wrap the selected words in the last text box used
   var lastText = null;
   // how many translations the work has before this set
+  // the stars tick: off, stars stay stars, and B and I put in <b> and <i> instead
+  if ($("fb-stars")) $("fb-stars").addEventListener("change", function () { if (this.checked) delete S.stars; else S.stars = false; save(); refresh(); });
   on("input", function (e) { if (e.target.id === "fb-tl-start") { S.tlStart = String(Math.max(0, parseInt(e.target.value, 10) || 0)); save(); refresh(); } });
   on("focusin", function (e) {
     var el = e.target;
@@ -9142,7 +9160,7 @@
       out = kind === "tl" ? "[[" + sel + "|" + t + "]]" : "{{" + sel + "|" + t + "}}";
     } else {
       // a fake link, or Discord's own marks round the words (an @mention's @ is added for you)
-      var ends = { link: ["<<", ">>"], bold: ["**", "**"], ital: ["*", "*"], spoiler: ["||", "||"], code: ["`", "`"], mention: ["<@", ">"], mentionme: ["<@!", ">"], role: ["<@&", ">"], channel: ["<#", ">"] }[kind];
+      var ends = { link: ["<<", ">>"], bold: stars() ? ["**", "**"] : ["<b>", "</b>"], ital: stars() ? ["*", "*"] : ["<i>", "</i>"], spoiler: ["||", "||"], code: ["`", "`"], mention: ["<@", ">"], mentionme: ["<@!", ">"], role: ["<@&", ">"], channel: ["<#", ">"] }[kind];
       out = ends[0] + (/^(mention|mentionme|role|channel)$/.test(kind) ? sel.replace(/^[@#]/, "") : sel) + ends[1];
     }
     el.value = v.slice(0, s) + out + v.slice(e);
@@ -9151,7 +9169,7 @@
     set(el.getAttribute("data-bind"), el.value);
     refresh();
     // bold and italics only go in the words themselves (not names, titles, times or buttons): take them out again if the stars still show
-    if ((kind === "bold" || kind === "ital") && $("fb-html").value.indexOf(out) >= 0) {
+    if ((kind === "bold" || kind === "ital") && $("fb-html").value.indexOf(stars() ? out : esc(out)) >= 0) {
       el.value = v; el.selectionStart = s; el.selectionEnd = e;
       set(el.getAttribute("data-bind"), el.value);
       refresh();
