@@ -102,6 +102,7 @@ NAV = """<nav>
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
         <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
         <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
+        <li><a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a></li>
       </ul>
     </li>
     <li><a href="../../about.html">About</a></li>
@@ -139,10 +140,12 @@ PAGE = """<!DOCTYPE html>
         </div>
       </div>
 
+      <p class="kd-box kd-row" data-kudos="Megaskin: {ctitle}" data-kudos-total="Megaskin"></p>
+
 {chapnav}
 </main>
 <footer>
-  Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
+  Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 <script>
   // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
@@ -163,6 +166,7 @@ PAGE = """<!DOCTYPE html>
     }});
   }})();
 </script>
+<script src="kudos.js?v=1"></script>
 </body>
 </html>
 """

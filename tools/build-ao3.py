@@ -214,6 +214,7 @@ def page(title, up, main, extra_head="", extra_end=""):
         <li><a href="{up}fic/megaskin/profile-maker.html">Profile Maker</a></li>
         <li><a href="{up}fic/megaskin/skin-builder.html">Skin Builder</a></li>
         <li><a href="{up}fic/megaskin/translator.html">Add Translations</a></li>
+        <li><a href="{up}fic/megaskin/feedback.html">Feedback &amp; bugs</a></li>
       </ul>
     </li>
     <li><a href="{up}about.html">About</a></li>
@@ -224,7 +225,7 @@ def page(title, up, main, extra_head="", extra_end=""):
 {main}
 </main>
 <footer>
-  Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
+  Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="{up}fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>{extra_end}
 </body>
 </html>
