@@ -336,28 +336,32 @@
   var tlCount = 0;
   function fmt(text) {
     var s = typedTags(esc(text));
-    if (stars()) s = s.replace(/\\\*/g, "\u0006");
+    if (stars()) s = s.replace(/\\\*/g, "\u0006").replace(/\\_/g, "\u0005");
     s = tlMarks(s);
     s = s.replace(/~~(.+?)~~/g, "$1"); // crossed-out text left over from older saved work
-    if (stars()) s = s.replace(/\*\*\*(.+?)\*\*\*/g, "<b><i>$1</i></b>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
-    return fakeLinks(s).replace(/\u0006/g, "*");
+    if (stars()) s = s.replace(/\*\*\*(.+?)\*\*\*/g, "<b><i>$1</i></b>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/__(.+?)__/g, "<u>$1</u>");
+    return fakeLinks(s).replace(/\u0006/g, "*").replace(/\u0005/g, "_");
   }
-  // **stars** and *a star* make bold and italics unless the tick at the top is off
+  // the markdown shortcuts, *italics*, **bold** and __underline__ (and ***both***), unless "Use markdown shortcuts" is off
   function stars() { return !S || S.stars !== false; }
-  // <b>, <i>, <strong> and <em> typed in the words work as they are, when each one is closed and they don't cross;
-  // anything else stays as typed, shown as plain text
+  // <b>, <i>, <strong>, <em>, <u>, <s> and <sup> typed in the words work as they are, when each one is closed and they don't cross
+  // (<del> and <strike> are written as <s>); anything else stays as typed, shown as plain text
+  var TYPED = "b|i|em|strong|u|s|del|strike|sup";
   function typedTags(s) {
-    var re = /&lt;(b|i|em|strong)&gt;((?:(?!&lt;\/?(?:b|i|em|strong)&gt;)[\s\S])*?)&lt;\/\1&gt;/g, before;
-    do { before = s; s = s.replace(re, "<$1>$2</$1>"); } while (s !== before);
+    var re = new RegExp("&lt;(" + TYPED + ")&gt;((?:(?!&lt;\\/?(?:" + TYPED + ")&gt;)[\\s\\S])*?)&lt;\\/\\1&gt;", "g"), before;
+    do { before = s; s = s.replace(re, function (x, k, w) { k = /^(del|strike)$/.test(k) ? "s" : k; return "<" + k + ">" + w + "</" + k + ">"; }); } while (s !== before);
     return s;
   }
-  // a star typed in the words (not bold or italics) goes back as \*
-  function starBack(v) { return stars() ? v.replace(/\*/g, "\\*") : v; }
+  // a star typed in the words (not bold or italics) goes back as \*, and two underscores as \_\_
+  function starBack(v) { return stars() ? v.replace(/\*/g, "\\*").replace(/__/g, "\\_\\_") : v; }
+  function isTyped(n) { return n.nodeType === 1 && !n.attributes.length && new RegExp("^(" + TYPED + ")$", "i").test(n.tagName); }
   // and bold or italics back: stars for <b> and <i> (with the tick on), the tag as typed for the rest
   function tagBack(n, inner) {
     var k = n.tagName.toLowerCase();
     if (stars() && k === "b") return "**" + inner + "**";
     if (stars() && k === "i") return "*" + inner + "*";
+    if (stars() && k === "u") return "__" + inner + "__";
+    if (k === "del" || k === "strike") k = "s";
     return "<" + k + ">" + inner + "</" + k + ">";
   }
   // paragraphs: an empty line between two; each extra empty line is a line of space (a paragraph with just a space in it, which AO3 keeps)
@@ -400,7 +404,7 @@
   function plain(text) {
     return String(text || "").replace(/\[\[([^\]|]+)\|[^\]]+\]\]/g, "$1").replace(/\{\{([^}|]+)\|[^}]+\}\}/g, "$1")
       .replace(/~~(.+?)~~/g, "$1").replace(/<<(.+?)>>/g, "$1")
-      .replace(/<(b|i|em|strong)>([\s\S]*?)<\/\1>/g, "$2")
+      .replace(new RegExp("<(" + TYPED + ")>([\\s\\S]*?)<\\/\\1>", "g"), "$2").replace(/\\_/g, stars() ? "\u0005" : "\\_").replace(/__(.+?)__/g, stars() ? "$1" : "__$1__").replace(/\u0005/g, "_")
       .replace(/\\\*/g, stars() ? "\u0006" : "\\*").replace(/\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*|\*(.+?)\*/g, function (x, a, b, c) { return stars() ? a || b || c : x; }).replace(/\u0006/g, "*");
   }
   // a typing row's person (picked in its second box): whoever was picked, or else the first person who isn't the phone owner
@@ -1670,7 +1674,7 @@
   // a comment (or a reply, inside the comment it answers)
   function newFbComment(from) { return { id: nid("c"), from: from || "", text: "", time: "", author: false, reacts: "", more: "", replies: [] }; }
   var FB_AUD = [["🌐", "Public (globe)"], ["👥", "Friends"], ["🔒", "Only me"], ["", "None"]];
-  // the words of a post or comment: the email shortcuts (**bold**, *italics*, __underline__, ~~crossed out~~),
+  // the words of a post or comment: the markdown shortcuts and typed tags,
   // and @Name for anyone in the cast goes bold and blue, like a tag (or <<@anything>> for anyone at all)
   function fbText(s) {
     var names = S.cast.map(nameOf).filter(Boolean).sort(function (a, b) { return b.length - a.length; }), tags = [];
@@ -1682,8 +1686,7 @@
   function fbTextBack(nodes) {
     return nodes.map(function (n) {
       if (is(n, "span.fake-link") && /^@/.test(n.textContent) && findCast(n.textContent.slice(1)) && !n.children.length) return n.textContent;
-      if (n.nodeType === 1 && !n.attributes.length && /^(b|i|em|strong)$/i.test(n.tagName)) return tagBack(n, fbTextBack(inl(n)));
-      if (n.nodeType === 1 && !n.attributes.length && /^(u|s)$/i.test(n.tagName)) { var w = { u: "__", s: "~~" }[n.tagName.toLowerCase()]; return w + fbTextBack(inl(n)) + w; }
+      if (isTyped(n)) return tagBack(n, fbTextBack(inl(n)));
       if (is(n, "br")) return "\n";
       return n.nodeType === 3 ? starBack(n.nodeValue) : textBack([n]);
     }).join("").replace(/^\s+|\s+$/g, "");
@@ -1696,7 +1699,7 @@
     var c = char(cm.from); if (!c) return [];
     var av = circle("avatar", c, null);
     var L = ['<div class="comment">', "  <p" + av.slice(5, -7) + "</p>", // the picture is a p, so AO3 keeps it where it is
-      '  <p class="main"><span class="who">' + fbName(c) + (cm.author ? hid(" (") + '<span class="tag">Author</span>' + hid(")") : "") + "</span>" + hid(": ") + fbText(t(cm.text)).replace(/\s*\n\s*/g, "<br>") +
+      '  <p class="main"><span class="who">' + fbName(c) + (cm.author ? hid(" (") + '<span class="tag">Author</span>' + hid(")") : "") + "</span>" + hid(": ") + fbText(t(cm.text)).replace(/[ \t]*\n[ \t]*/g, "<br>") +
         (t(cm.reacts) ? '<span class="reacts">' + hid(" [Reactions: ") + symbols(esc(t(cm.reacts))) + hid("]") + "</span>" : "") + "</p>", // the reactions sit at the end of the words
       '  <p class="bottom">' + (t(cm.time) ? "<span>" + esc(t(cm.time)) + "</span>" + hid(" · ") : "") + "<span>Like</span>" + hid(" · ") + "<span>Reply</span></p>"];
     (cm.replies || []).forEach(function (r) { fbCommentHTML(r).forEach(function (l) { L.push("  " + l); }); });
@@ -1780,7 +1783,7 @@
     L.push('<p class="top">' + labeled(circle("avatar", c, null), m) + '<span class="who">' + fbName(c) + '</span><span class="hide"> - </span>' + (detail ? '<span class="detail">' + symbols(esc(detail)) + "</span>" : "") + '<span class="menu">&#8943;</span></p>');
     var paras = paraBlocks(m.text).map(function (p) { return p === GAP ? SPACER : "<p>" + fbText(t(p)).replace(/\s*\n\s*/g, "<br>") + "</p>"; });
     // a coloured background: the words go big on the colour, in place of the text and the photo
-    if (m.fbBg) L.push('<p class="fb-bg ' + m.fbBg + '">' + fbText(t(m.text)).replace(/\s*\n\s*/g, "<br>") + "</p>");
+    if (m.fbBg) L.push('<p class="fb-bg ' + m.fbBg + '">' + fbText(t(m.text)).replace(/[ \t]*\n[ \t]*/g, "<br>") + "</p>");
     if (paras.length && !m.fbBg) L = L.concat(['<div class="text">'], paras, ["</div>"]);
     var phs = m.fbBg ? [] : (m.photos || []).slice(0, m.fbCarousel ? 10 : 4);
     // a video: a still with a play button (the first photo), or one that really plays, then what happens in it
@@ -3150,7 +3153,7 @@
     "blocks.N.msgs.N.time:fb": "When it was posted, like '2h' or 'Yesterday at 21:04'. It goes under their name.",
     "blocks.N.msgs.N.aud:fb": "The little picture after the time: the globe for a public post, two people for friends only, or a lock for only them.",
     "blocks.N.fbLook:fb": "Which Facebook to copy: the app now, or one of the older looks (Classic Facebook), 2013 to 2016 or 2017 to 2019. The posts, comments and replies are made the same way in every look. Only Facebook now has a dark mode. The older looks need the Classic Facebook CSS.",
-    "blocks.N.msgs.N.text:fb": "The post's words. Leave an empty line between paragraphs. @ and the name of anyone in the cast, like @Shane Hollander, goes bold and blue, like a tag. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
+    "blocks.N.msgs.N.text:fb": "The post's words. Leave an empty line between paragraphs. @ and the name of anyone in the cast, like @Shane Hollander, goes bold and blue, like a tag. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
     "blocks.N.msgs.N.fbReacts:fb": "The reaction emoji beside the numbers, like 👍❤️😆. Facebook shows up to three.",
     "blocks.N.msgs.N.photos.N.url:fb": "A photo in the post. One photo fills the width. Two to four sit side by side in tiles, like Facebook does. " + PIC,
     "blocks.N.msgs.N.photos.N.land:fb": "Tick this if the picture is wider than it is tall, so it fills its tile without squashing.",
@@ -3204,7 +3207,7 @@
     "blocks.N.msgs.N.acc:tb": "If this character has more than one Tumblr blog in their profile, pick which one posted this.",
     "blocks.N.msgs.N.time:tb": "How long ago it was posted, like '2h ago', next to the name at the top.",
     "blocks.N.msgs.N.title:tb": "A title in big letters, above the rest of the post.",
-    "blocks.N.msgs.N.text:tb": "What they posted, one paragraph per line. On a reblog it's what they added at the bottom: leave it empty for a reblog with nothing added. A line saying [photos] is where the pictures go, or [picture 2] for just one of them. **Two stars** round words make them bold, *one star* italics. Start a line with # and a space for a heading.",
+    "blocks.N.msgs.N.text:tb": "What they posted, one paragraph per line. On a reblog it's what they added at the bottom: leave it empty for a reblog with nothing added. A line saying [photos] is where the pictures go, or [picture 2] for just one of them. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them. Start a line with # and a space for a heading.",
     "blocks.N.msgs.N.oldStyle:tb": "Shows this post the old way, with each reblog in a box inside the next. It needs the Old Style Tumblr Posts CSS too.",
     "blocks.N.msgs.N.rbQuiet:tb": "A reblog with nothing added. The top line says who reblogged it from whom, in grey. Pick both blogs here.",
     "blocks.N.msgs.N.rbFrom:tb": "The blog this was reblogged from. On new style it shows by the time. On old style the top line works it out from the reblog before, so only fill this in to change it.",
@@ -3214,7 +3217,7 @@
     "blocks.N.msgs.N.checks:tb": "Checkmarks after the name, like the ones bought from Tumblr's shop. New style only. If their profile already has checkmarks, they'll show twice. To take checkmarks off a profile, edit the profile itself.",
     "blocks.N.msgs.N.side:tb": "On a wide screen, the blog's picture sits outside the post, on the left, like the old desktop dashboard.",
     "blocks.N.msgs.N.tbChain.N.who:tb": "Who wrote this part. The first one is the original post, and each one after it reblogged the one before and added something. The blog at the top of the post comes last.",
-    "blocks.N.msgs.N.tbChain.N.text:tb": "What they wrote, one paragraph per line. A line saying [photos] is where the pictures go, or [picture 2] for just one of them. **Two stars** round words make them bold, *one star* italics. Start a line with # and a space for a heading.",
+    "blocks.N.msgs.N.tbChain.N.text:tb": "What they wrote, one paragraph per line. A line saying [photos] is where the pictures go, or [picture 2] for just one of them. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them. Start a line with # and a space for a heading.",
     "blocks.N.msgs.N.tbChain.N.time:tb": "How long ago they posted it, next to their name.",
     "blocks.N.msgs.N.tbChain.N.reblog:tb": "A little green reblog arrow on their picture.",
     "blocks.N.msgs.N.tbChain.N.follow:tb": "A Follow button by their name.",
@@ -3364,7 +3367,7 @@
     "blocks.N.sub:fbm": "The small grey line under the name, like 'Active now' or 'Active 2h ago'. Delete it if you don't want one.",
     "blocks.N.online:fbm": "The little green dot on the picture at the top, for someone who's online right now.",
     "blocks.N.bar:fbm": "The message bar at the bottom, with the camera, photo and microphone buttons and the thumbs up. Empty, it shows 'Aa'.",
-    "blocks.N.msgs.N.text:fbm": "The message. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
+    "blocks.N.msgs.N.text:fbm": "The message. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
     "blocks.N.msgs.N.seenBy:fbm": "Who has seen this message, by their names in the cast, with a comma between, like 'Rose' or 'Rose, Shane'. Their little pictures show under it. Leave it empty for none.",
     "blocks.N.pics:fbm": "Puts each person's round picture beside their messages, by the last one in a run, like the real app. Untick it for just the bubbles.",
     "blocks.N.msgs.N.waReacts:fbm": "An emoji reaction on the bubble, like 😆 or ❤️. It sits on the bubble's bottom corner.",
@@ -3527,11 +3530,11 @@
     "blocks.N.atts.N.name": "The file name, like 'gala-forms.doc (9 KB)'.",
     "blocks.N.atts.N.kind": "The icon beside it: a paperclip, a document or a picture.",
     "blocks.N.body": "The email itself. Leave an empty line between paragraphs. A line on its own without an empty line above it starts a new line in the same paragraph.",
-    "blocks.N.sig": "A signature under the email, smaller and grey with a thin line above it. Each line here is a line in the signature. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
+    "blocks.N.sig": "A signature under the email, smaller and grey with a thin line above it. Each line here is a line in the signature. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
     "blocks.N.reply": "Tick this to show the email it's answering, under the new one, the way emails quote the one before. It starts with 'On (when), (who) wrote:'.",
     "blocks.N.replyWho": "Who wrote the earlier email, like 'Shane Hollander'.",
     "blocks.N.replyDate": "When they wrote it, like '24-01' or 'Mon, Jan 24, 2026 at 9:15 PM'.",
-    "blocks.N.replyText": "What the earlier email said. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
+    "blocks.N.replyText": "What the earlier email said. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
     "blocks.N.look": "Which years the look is from, for Hotmail, Yahoo Mail and Outlook. A new theme starts on its newest look.",
     "blocks.N.mails": "One email, or a chain of them, oldest first, so the newest is the last one. With more than one, every email but the newest shows inside it, above its words, starting with '(when), (who) wrote:', and the newest one's From, To and Cc go at the top. With the Gmail theme, they show one under another, like a Gmail thread.",
     "blocks.N.mails.N.from": "Who sent this email. Leave it on 'Type it in' and type any name or address, for anyone, even someone who isn't in the story. Or pick a profile to use the email address in it (with the Gmail theme, anyone from the cast, for their picture).",
@@ -3540,7 +3543,7 @@
     "blocks.N.mails.N.date": "When it was sent, like '05-11, 09:14'. An earlier email's date starts its quote. The newest email's date only shows with the Gmail theme.",
     "blocks.N.mails.N.to": "Who it went to, just as it should show. Only the newest email's To shows (at the top), except with the Gmail theme, where every email has one.",
     "blocks.N.mails.N.cc": "Anyone copied in. Only the newest email's Cc shows. Leave it empty for no Cc.",
-    "blocks.N.mails.N.body": "The email itself. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
+    "blocks.N.mails.N.body": "The email itself. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
     "blocks.N.mails.N.atts": "Files attached to this email. On an earlier email they go at the bottom of its quote. Type the file name just as it shows, and pick its icon.",
     "blocks.N.mails.N.atts.N.name": "The file name, like 'seating-plan.doc (9 KB)'.",
     "blocks.N.mails.N.atts.N.kind": "The icon beside it: a paperclip, a document or a picture.",
@@ -3568,7 +3571,7 @@
     var x = { from: "Who wrote this comment. Their picture and name come from the cast.", time: "When, like '1h' or '58m'. It goes first on the line under the comment.",
       reacts: "The reactions on the comment, like '❤️ 2'. They show on the right of the line under it. Leave it empty for none.",
       author: "Tick this for the 'Author' badge after their name, when the person who posted comments.",
-      text: "What they said. @ and the name of anyone in the cast goes bold and blue. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
+      text: "What they said. @ and the name of anyone in the cast goes bold and blue. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
       more: "A line under this comment, like 'View 4 more replies'. Leave it empty for none." }[k];
     for (var d = 0, q = "blocks.N.msgs.N.cms.N"; d < 8; d++, q += ".replies.N") HELP[q + "." + k + ":fb"] = x;
   });
@@ -3609,7 +3612,7 @@
     "blocks.N.msgs.N.rdJoinBtn:rd": "A Join button by the subreddit's name.",
     "blocks.N.msgs.N.rdTitle:rd": "The post's title, big and bold. Leave it empty for none.",
     "blocks.N.msgs.N.rdFlair:rd": "A small grey tag under the title, like Rumour or Discussion. Leave it empty for none.",
-    "blocks.N.msgs.N.text:rd": "The post's words. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
+    "blocks.N.msgs.N.text:rd": "The post's words. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
     "blocks.N.msgs.N.fbCarousel:rd": "Puts the photos in a row of cards to scroll through sideways, like a Reddit gallery, in place of tiles. Up to ten, and each can have a title.",
     "blocks.N.msgs.N.fbLink:rd": "Adds a link card under the post: a picture, the site's address, the page's title and a line about it.",
     "blocks.N.msgs.N.rdNoStats:rd": "The votes, comments, crosspost and share buttons under the post.",
@@ -3621,7 +3624,7 @@
       deleted: "A deleted comment: a grey ? and [deleted] in place of who wrote it. Type what it says in the box, like 'Comment removed by moderator'.",
       rdTag: "OP marks the person who posted, and MOD a moderator. It goes after their name.",
       noAward: "The award button, between Reply and the votes.",
-      text: "What they said. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
+      text: "What they said. Leave an empty line between paragraphs. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
       rdN: "How many votes, like 412 or 2.1k.",
       rdVoted: "Starts it upvoted or downvoted, as if the person reading voted.",
       rdClick: "Readers can click the votes to vote, and the number changes.",
@@ -3641,7 +3644,7 @@
     "blocks.N.online:gr": "The green dot by the name, for someone who's online now.",
     "blocks.N.bar:gr": "The bar at the bottom, with 'Say something...' and the camera, album and send buttons. Words typed in it get a yellow Send.",
     "blocks.N.msgs.N.time:gr": "The time under the message, like 9:41PM. Grindr shows it under the last message in a row. Leave it empty for none.",
-    "blocks.N.msgs.N.text:gr": "The message. **Two stars** round words make them bold, *one star* italics, __two underscores__ underline and ~~two tildes~~ cross them out.",
+    "blocks.N.msgs.N.text:gr": "The message. **Two stars** round words make them bold, *one star* italics and __two underscores__ underline them.",
     "blocks.N.msgs.N.grQWho:gr": "For a reply to a message that isn't in this chat: who sent it. It shows as 'Reply to \"Luca\"'.",
     "blocks.N.msgs.N.grQText:gr": "The words of the message it's replying to.",
     "blocks.N.msgs.N.vidMode:gr": "With a photo, 'A video' shows the picture as the video's still, with a play button over it. With no photo, 'A video that really plays' puts a real video in: paste its embed code or link.",
@@ -5201,6 +5204,7 @@
         return a.name === "rel" ? "" : a.name + '="' + v + '"';
       }).filter(Boolean).sort().join(" ");
       var tag = n.tagName.toLowerCase();
+      if (tag === "del" || tag === "strike") tag = "s"; // written back as <s>, the same look
       return "<" + tag + (at ? " " + at : "") + ">" + Array.prototype.map.call(n.childNodes, walk).join("") + "</" + tag + ">";
     }
     return walk(box);
@@ -5232,7 +5236,7 @@
     return nodes.map(function (n) {
       if (n.nodeType === 3) return starBack(n.nodeValue);
       // bold and italics typed into the HTML: <b> or <strong>, <i> or <em> (written back as <b> and <i>)
-      if (is(n, "b, i, strong, em") && !n.attributes.length) return tagBack(n, textBack(Array.prototype.slice.call(n.childNodes)));
+      if (isTyped(n)) return tagBack(n, textBack(Array.prototype.slice.call(n.childNodes)));
       if (is(n, "a.tl")) {
         var o = n.querySelector(".orig"), tl = n.querySelector(".tltn"); if (!o || !tl) no();
         return tlTyped(n, o, tl);
@@ -6077,7 +6081,7 @@
     return nodes.map(function (n) {
       if (n.nodeType === 3) return starBack(n.nodeValue);
       var inner = function () { return dcTextBack(Array.prototype.slice.call(n.childNodes)); };
-      if (is(n, "b, i, strong, em")) { if (n.attributes.length) no(); return tagBack(n, inner()); }
+      if (isTyped(n)) return tagBack(n, inner());
       if (is(n, "span.dc-spoiler-text")) return "||" + inner() + "||";
       if (is(n, "span.dc-code")) return "`" + n.textContent + "`";
       if (is(n, "img.dc-inline-emoji, img.dc-emoji")) return dcEmojiBack(n);
@@ -7182,7 +7186,7 @@
   function tbTextBack(nodes) {
     return nodes.map(function (n) {
       if (n.nodeType === 3) return starBack(n.nodeValue);
-      if (is(n, "b, i, strong, em") && !n.attributes.length) return tagBack(n, tbTextBack(inl(n)));
+      if (isTyped(n)) return tagBack(n, tbTextBack(inl(n)));
       return textBack([n]);
     }).join("").replace(/^\s+|\s+$/g, "");
   }
@@ -7816,8 +7820,8 @@
     var m = ps.shift().textContent.match(/^On (.*), (.*?) wrote:$/); if (!m) no();
     x.reply = true; x.replyDate = m[1]; x.replyWho = m[2]; x.replyText = paraJoin(ps.map(function (p) { return isSpacer(p) ? GAP : is(p, "p.mail-img") ? mailImgBack(p) : back(inl(p)); }));
   }
-  // the words of an email in every look: **bold**, *italics*, __underline__ and ~~crossed out~~
-  function mailFmt(s) { return fmt(s.replace(/~~(.+?)~~/g, "\u0001$1\u0002")).replace(/\u0001/g, "<s>").replace(/\u0002/g, "</s>").replace(/__(.+?)__/g, "<u>$1</u>"); }
+  // the words of an email in every look (the markdown shortcuts and typed tags are in fmt, like every app)
+  function mailFmt(s) { return fmt(s); }
   function mailParas(s) { return paraBlocks(s).map(mailPara); }
   // a paragraph of an email; one that's just [picture: link | alt text] or [picture: what it shows] is a picture on its own line
   function mailPara(p) {
@@ -8003,7 +8007,7 @@
       L.push('<div class="mail-body">');
       qs.forEach(function (l) { L.push("  " + l); });
       paras.forEach(function (p) { L.push("  " + p); });
-      if (t(e.sig)) L.push('  <p class="mail-signature">' + mailFmt(t(e.sig)).replace(/\s*\n\s*/g, "<br>") + "</p>");
+      if (t(e.sig)) L.push('  <p class="mail-signature">' + mailFmt(t(e.sig)).replace(/[ \t]*\n[ \t]*/g, "<br>") + "</p>");
       if (reply) quoteHTML(e, mailParas).forEach(function (l) { L.push("  " + l); });
       L.push("</div>");
     }
@@ -8190,14 +8194,12 @@
 
   function newGmEmail(from) { return { from: from || "", name: "", acc: "", addr: "", date: "", to: "", body: "", atts: [] }; }
   function gmName(c, e) { return t(e.name) || (isProfile(c) ? appBit(c, "gm", "name") || nameOf(c) : nameOf(c)); }
-  // the words of a Gmail email: an empty line between paragraphs, **bold**, *italics*, __underline__ and ~~crossed out~~
+  // the words of a Gmail email: an empty line between paragraphs, the markdown shortcuts and typed tags
   function gmText(s) { return paraBlocks(s).map(mailPara); }
   // and back: <b>, <i>, <u> and <s> as their shortcuts (every email look uses this)
   function gmTextBack(nodes) {
     return nodes.map(function (n) {
-      if (is(n, "b, i, strong, em") && !n.attributes.length) return tagBack(n, gmTextBack(inl(n)));
-      if (is(n, "u") && !n.attributes.length) return "__" + gmTextBack(inl(n)) + "__";
-      if (is(n, "s") && !n.attributes.length) return "~~" + gmTextBack(inl(n)) + "~~";
+      if (isTyped(n)) return tagBack(n, gmTextBack(inl(n)));
       if (is(n, "br")) return "\n";
       return n.nodeType === 3 ? starBack(n.nodeValue) : textBack([n]);
     }).join("").replace(/^\s+|\s+$/g, "");
