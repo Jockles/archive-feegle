@@ -7,6 +7,7 @@
   <title>Megaskin Profile Maker | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
+  <script src="wide.js?v=1"></script>
   <link rel="stylesheet" href="megaskin.css?v=cbc89121">
   <link rel="stylesheet" href="css/example-profiles.css?v=bc01ed86" id="examples-file">
   <style id="examples"></style>
@@ -27,6 +28,7 @@
     .pm .hint { font-size: 0.8em; opacity: 0.75; margin: 2px 0 0; }
     .pm .row:not(#workskin .row) { display: flex; gap: 8px; align-items: center; }
     .pm .row > input[type=text], .pm .row > input[type=url] { flex: 1; }
+    .pm .row > input[style*="width"] { flex: none; } /* the tag emoji and letters boxes keep their own size */
     .pm table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
     .pm th, .pm td { text-align: left; padding: 3px 4px; vertical-align: middle; }
     .pm td input { width: 100%; box-sizing: border-box; padding: 4px 5px; font: inherit; }
@@ -37,6 +39,16 @@
     .pm textarea { width: 100%; box-sizing: border-box; height: 18em; font-family: monospace; font-size: 0.8em; }
     .pm-preview #workskin > div { margin-bottom: 14px; }
     .pm .theme-pick { margin: 0 0 10px; }
+    /* full width (wide.js): the form gets most of the room, the preview stays in view beside it,
+       and the per-app boxes get space to show whole links, names and handles */
+    @media (min-width: 1100px) {
+      html.wide .pm { flex-wrap: nowrap; gap: 32px; }
+      html.wide .pm-form { flex: 0 1 60%; }
+      html.wide .pm-out { flex: 1 1 40%; position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; }
+      html.wide .pm table:has(#apps) th:nth-child(2) { width: 46%; }
+      html.wide .pm table:has(#apps) th:nth-child(4), html.wide .pm table:has(#apps) th:nth-child(5) { width: 20%; }
+      html.wide .pm table:has(#saved) th:nth-child(4) { width: 36%; }
+    }
   </style>
 </head>
 <body>
@@ -65,7 +77,8 @@
     <li><a href="../../about.html">About</a></li>
   </ul>
 </nav>
-<main>
+<main class="tool-wide">
+  <p class="wide-switch"><label><input type="checkbox" id="wide-switch" checked> Use the full width</label></p>
   <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
   <h2>Profile Maker</h2>
   <div class="tut-intro">
