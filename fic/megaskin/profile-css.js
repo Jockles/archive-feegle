@@ -467,6 +467,8 @@
       // an alt on an extra account, or a rule with :hover and the like, isn't something the boxes make, so it's kept as it is
       if (acc && /\.alt-[a-z0-9-]+/.test(first)) return;
       if (/(^|[^:]):(?!:|has\()[a-z-]/.test(first)) return;
+      // a phone's own rule (pov-) is only a "saved as" line in its plain form; with an app, an alt or an account it's kept as it is
+      if (/\.pov-/.test(first) && !/^#workskin \.pov-[a-z0-9-]+ \.(name|pfp)\.pfp-[a-z0-9-]+(::before)?$/.test(first)) return;
       // a generic alt (alt-pro), or an older profile's picture that changes (alt-pfp1, read as alt-1)
       var am = first.match(/\.alt-(pfp-?(?=\d))?([a-z0-9-]+)/);
       if (am && !acc) {
