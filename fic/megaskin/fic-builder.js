@@ -284,7 +284,8 @@
       x.ncon = hex.test(x.namecol); x.ncdon = hex.test(x.namecoldark);
       if (!x.ncon) x.namecol = hex.test(d.namecol) ? d.namecol : "#666666";
       if (!x.ncdon) x.namecoldark = x.namecol;
-      if (!hex.test(x.col)) x.col = hex.test(d.piccol) ? d.piccol : "#888888";
+      // loaded with no circle colour of its own: it keeps none until the colour is changed
+      if (!hex.test(x.col)) { x.col = hex.test(d.piccol) ? d.piccol : "#888888"; x.colNone = x.col; }
       x.mode = x.mode || "pic";
     });
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", nopiccol: !d.piccolSet, initials: d.initials || "", namecol: hex.test(d.namecol) ? d.namecol : "#666666", namecoldarkon: hex.test(d.namecoldark), namecoldark: hex.test(d.namecoldark) ? d.namecoldark : "#9db4e8",
@@ -3073,10 +3074,12 @@
       var x = p.apps[k] || {}, look = x.look !== undefined ? x.look : x.colon ? "circle" : x.pic ? "pic" : "";
       apps[k] = { mode: look, pic: look === "pic" ? x.pic : "", name: x.name, handle: x.handle, col: look === "circle" ? x.col : "", ini: look === "circle" ? x.ini || "" : "" };
     });
+    // an alt's circle colour isn't written when it's the main circle colour, or it was loaded without one and not changed
+    var sameCol = function (x) { return x.colNone !== undefined && x.col === x.colNone || !p.nopiccol && x.col === p.piccol; };
     // generic alts: alt- and a name, with only what's filled in
     var alts = (p.alts || []).map(function (x) {
       var m = x.mode === "circle" ? "circle" : "pic";
-      return { n: MP.altName(x.n), mode: m, pic: m === "pic" ? x.pic || "" : "", col: m === "circle" ? x.col || "" : "", ini: m === "circle" ? x.ini || "" : "",
+      return { n: MP.altName(x.n), mode: m, pic: m === "pic" ? x.pic || "" : "", col: m === "circle" && !sameCol(x) ? x.col || "" : "", ini: m === "circle" ? x.ini || "" : "",
         name: t(x.name), handle: noAt(x.handle), namecol: x.ncon ? x.namecol : "", namecoldark: x.ncon && x.ncdon ? x.namecoldark : "" };
     });
     return { name: c.name, slug: c.kind === "new" ? slugOf(c) : p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, namecoldark: p.namecoldarkon ? p.namecoldark : "", handle: p.handle,
@@ -3846,6 +3849,10 @@
     if (lab && opts.labHelp) lab = '<div class="tut-lab">' + lab + opts.labHelp + "</div>";
     // inv: the tick shows the thing, and the setting behind it says "no ..." (ticked means it's there)
     if (type === "check") return '<label class="ck"><input type="checkbox" id="' + id + '" data-bind="' + path + '"' + al + '' + ((opts.inv ? !v : v) ? " checked" : "") + (opts.inv ? " data-inv" : "") + (opts.re ? " data-re" : "") + "> " + label + "</label>";
+    // radios: one small group of choices side by side (Pic or Circle, and the like)
+    if (type === "radio") return lab + '<span class="fb-radios" role="radiogroup"' + al + ">" + opts.options.map(function (o) {
+      return '<label class="ck"><input type="radio" name="' + id + '" data-bind="' + path + '" value="' + esc(o[0]) + '"' + (String(v) === String(o[0]) ? " checked" : "") + (opts.re ? " data-re" : "") + "> " + esc(o[1]) + "</label>";
+    }).join("") + "</span>";
     if (type === "select") {
       var one = function (o) { return '<option value="' + esc(o[0]) + '"' + (String(v) === String(o[0]) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; };
       return lab + '<select id="' + id + '" data-bind="' + path + '"' + al + '' + (opts.re ? " data-re" : "") + ">" + opts.options.map(function (o) {
@@ -3921,7 +3928,7 @@
       h.push('<h4 class="fb-h">Differences on specific apps</h4><p class="hint">Only fill in what\'s different. A picture box can take a gradient too, like linear-gradient(135deg, #f6b26b, #e06666).</p>');
       MP.APPS.forEach(function (a) {
         var A = Q + ".apps." + a.key, x = c.prof.apps[a.key] || {}, look = x.look !== undefined ? x.look : x.colon ? "circle" : x.pic ? "pic" : "";
-        h.push('<div class="fb-app"><b>' + a.label + "</b>" + field(A + ".look", "", { type: "select", re: true, aria: a.label + " picture", val: look, options: [["", "Same picture"], ["pic", "Pic"], ["circle", "Circle"]] }) +
+        h.push('<div class="fb-app"><b>' + a.label + "</b>" + field(A + ".look", "", { type: "radio", re: true, aria: a.label + " picture", val: look, options: [["", "Same picture"], ["pic", "Pic"], ["circle", "Circle"]] }) +
           (look === "pic" ? field(A + ".pic", "", { type: "url", ph: "Picture link" }) : "") +
           (look === "circle" ? '<div class="fb-row">' + field(A + ".col", "", { type: "color", aria: a.label + " circle colour" }) + field(A + ".ini", "", { ph: c.prof.initials && !c.prof.pic ? c.prof.initials : MP.initials(t(x.name) || nameOf(c)), cls: "fb-time", aria: a.label + " initials" }) + "</div>" : "") +
           field(A + ".name", "", { ph: "Name" }) + (a.nohandle ? "" : field(A + ".handle", "", { ph: "Handle" })) + "</div>");
@@ -3937,7 +3944,7 @@
       [["wa", "WhatsApp"], ["twdm", "Twitter/X DMs"], ["igdm", "Instagram DMs"]].forEach(function (a) {
         var W = Q + ".walls." + a[0], w = c.prof.walls[a[0]], m = w.mode || "";
         var sw = m === "image" ? (MP.url(w.pic) ? "#dfeaf6 " + MP.url(w.pic) + " center / cover" : "") : m === "colour" ? w.col : m === "gradient" ? w.grad || "linear-gradient(" + w.g1 + ", " + w.g2 + ")" : WALL_DEF[a[0]];
-        h.push('<div class="fb-row"><span>' + a[1] + "</span>" + field(W + ".mode", "", { type: "select", re: true, aria: a[1] + " wallpaper", val: m, options: [["", "Default"], ["image", "Image"], ["colour", "Colour"], ["gradient", "Gradient"]] }) +
+        h.push('<div class="fb-row"><span>' + a[1] + "</span>" + field(W + ".mode", "", { type: "radio", re: true, aria: a[1] + " wallpaper", val: m, options: [["", "Default"], ["image", "Image"], ["colour", "Colour"], ["gradient", "Gradient"]] }) +
           '<span class="fb-swatch fb-wall" style="background:' + esc(sw) + '"></span>' +
           (m === "colour" ? field(W + ".col", "", { type: "color", re: true, aria: a[1] + " wallpaper colour" }) : "") +
           (m === "gradient" ? field(W + ".g1", "", { type: "color", re: true, aria: a[1] + " wallpaper gradient, from" }) + field(W + ".g2", "", { type: "color", re: true, aria: a[1] + " wallpaper gradient, to" }) : "") + "</div>" +
@@ -3949,7 +3956,7 @@
         var AL = Q + ".alts." + k, an = MP.altName(x.n), bad = !an ? "Give it a name, like 1 or pro." : an !== t(x.n).toLowerCase() || /^pfp/.test(an) ? "Small letters, numbers and hyphens only (not starting with pfp)." : altSeen.indexOf(an) >= 0 ? "Another alt already has this name." : "";
         altSeen.push(an);
         h.push('<details class="fb-acct"' + (x.open ? " open" : "") + ' data-open="' + AL + '.open"><summary><b>alt-' + esc(an || "?") + "</b>" + (t(x.name) ? ' <span class="hint">(' + esc(t(x.name)) + ")</span>" : "") + "</summary>" +
-          '<div class="fb-row"><span>alt-</span>' + field(AL + ".n", "", { aria: "Alt name, after alt-", cls: "fb-time" }) + field(AL + ".mode", "", { type: "select", re: true, aria: "Picture for this alt", val: x.mode === "circle" ? "circle" : "pic", options: [["pic", "Pic"], ["circle", "Circle"]] }) + btn("alt-del:" + i + ":" + k, "&times;", "Remove") + "</div>" +
+          '<div class="fb-row"><span>alt-</span>' + field(AL + ".n", "", { aria: "Alt name, after alt-", cls: "fb-time" }) + field(AL + ".mode", "", { type: "radio", re: true, aria: "Picture for this alt", val: x.mode === "circle" ? "circle" : "pic", options: [["pic", "Pic"], ["circle", "Circle"]] }) + btn("alt-del:" + i + ":" + k, "&times;", "Remove") + "</div>" +
           (bad ? '<p class="hint">' + bad + "</p>" : "") +
           (x.mode === "circle" ? '<div class="fb-row">' + field(AL + ".col", "", { type: "color", aria: "Circle colour for this alt" }) + field(AL + ".ini", "", { ph: MP.initials(t(x.name)) || c.prof.initials || MP.initials(nameOf(c)), cls: "fb-time", aria: "Initials for this alt" }) + "</div>" :
             field(AL + ".pic", "", { type: "url", ph: "Picture link (empty keeps their main one)", aria: "Picture link for this alt" })) +
