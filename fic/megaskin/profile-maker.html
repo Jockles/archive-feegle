@@ -728,13 +728,16 @@ Tutorial([
         return { v: x.acc + "|" + x.app.key, t: x.acc + " (" + x.app.label + ")", html: function () { return sentence(mine(blocks(p + " " + x.acc)[x.app.key], esc(x.acc))); } };
       })) +
       // each generic alt in a WhatsApp message and on the Twitter/X feed, where its picture, name, handle and colour all show
-      chooser("alt", "Generic alt:", alts.map(function (x) {
-        var c = (x.pre || "alt-") + x.n;
-        return { v: c, t: c + (x.name ? " (" + x.name + ")" : ""), html: function () {
-          var ab = blocks(p + " " + c), say = function (h, w) { return h.replace(/\u0001[^\u0001]*\u0001/, w); };
-          return say(ab.wa, "Here's " + c + " in a message") + say(ab.tw, "Here's " + c + " in the feed");
-        } };
-      })) +
+      // each generic alt under its own heading, shown in the app picked from its dropdown (every app, in chapter order)
+      alts.map(function (x) {
+        var c = (x.pre || "alt-") + x.n, ab = blocks(p + " " + c);
+        if (pick["alt:" + c] === undefined) pick["alt:" + c] = "wa";
+        var list = [["imsg", "iMessage"], ["wa", "WhatsApp"], ["gr", "Grindr"], ["tw", "Twitter/X"]].concat(cl ? [["twc", "Classic Twitter"]] : [])
+          .concat([["ig", "Instagram"], ["tb", "Tumblr"], ["gm", "Email"], ["dc", "Discord"], ["fb", "Facebook"], ["rd", "Reddit"]]);
+        return chooser("alt:" + c, "Generic alt " + esc(c) + (x.name ? " (" + esc(x.name) + ")" : "") + ", in:", list.map(function (a) {
+          return { v: a[0], t: a[1], html: function () { return sentence(ab[a[0]], "Here's " + esc(c) + " "); } };
+        }));
+      }).join("") +
       // how each phone owner has them saved, then their own phone with its wallpaper
       chooser("pov", "On someone else's phone:", owners.map(function (o) {
         return { v: o, t: whose(cap(o)) + " phone (pov-" + o + ")", html: function () {
