@@ -61,6 +61,7 @@
     .pm td.pm-nowrap input[type=color] { width: 2em; height: 1.6em; }
     .pm button { font: inherit; padding: 4px 10px; cursor: pointer; }
     .pm textarea { width: 100%; box-sizing: border-box; height: 18em; font-family: monospace; font-size: 0.8em; }
+    .pm textarea#extra { height: 7em; }
     .pm-preview #workskin > div { margin-bottom: 14px; }
     .pm-preview .pm-pick { margin: 18px 0 8px; }
     .pm-preview .pm-pick select { width: auto; max-width: 100%; margin-left: 4px; }
@@ -230,6 +231,12 @@
         <p class="hint">The wallpaper behind chats on their phone (add pov-<span class="slugtxt">stan</span> to the chat container). Each app has its own; Default keeps the app's normal background.</p>
         <div id="walls"><div class="wl" data-app="wa"><div class="tut-lab"><span>WhatsApp</span></div><p class="pm-look" role="radiogroup" aria-label="WhatsApp wallpaper"><label><input type="radio" name="wl-wa" value="default" checked> Default</label><label><input type="radio" name="wl-wa" value="image"> Image</label><label><input type="radio" name="wl-wa" value="colour"> Colour</label><label><input type="radio" name="wl-wa" value="gradient"> Gradient</label></p><div class="row"><span class="pm-sw"></span><span class="lk-image" style="flex: 1"><input type="url" class="wl-pic" placeholder="https://..." aria-label="WhatsApp wallpaper picture link"></span><span class="lk-colour"><input type="color" class="wl-col" value="#dfeaf6" aria-label="WhatsApp wallpaper colour"></span><span class="lk-gradient"><input type="color" class="g1" value="#fdf1d6" aria-label="WhatsApp wallpaper gradient, from"> <input type="color" class="g2" value="#f6d5c2" aria-label="WhatsApp wallpaper gradient, to"></span></div></div><div class="wl" data-app="twdm"><div class="tut-lab"><span>Twitter/X DMs</span></div><p class="pm-look" role="radiogroup" aria-label="Twitter/X DMs wallpaper"><label><input type="radio" name="wl-twdm" value="default" checked> Default</label><label><input type="radio" name="wl-twdm" value="image"> Image</label><label><input type="radio" name="wl-twdm" value="colour"> Colour</label><label><input type="radio" name="wl-twdm" value="gradient"> Gradient</label></p><div class="row"><span class="pm-sw"></span><span class="lk-image" style="flex: 1"><input type="url" class="wl-pic" placeholder="https://..." aria-label="Twitter/X DMs wallpaper picture link"></span><span class="lk-colour"><input type="color" class="wl-col" value="#dfeaf6" aria-label="Twitter/X DMs wallpaper colour"></span><span class="lk-gradient"><input type="color" class="g1" value="#fdf1d6" aria-label="Twitter/X DMs wallpaper gradient, from"> <input type="color" class="g2" value="#f6d5c2" aria-label="Twitter/X DMs wallpaper gradient, to"></span></div></div><div class="wl" data-app="igdm"><div class="tut-lab"><span>Instagram DMs</span></div><p class="pm-look" role="radiogroup" aria-label="Instagram DMs wallpaper"><label><input type="radio" name="wl-igdm" value="default" checked> Default</label><label><input type="radio" name="wl-igdm" value="image"> Image</label><label><input type="radio" name="wl-igdm" value="colour"> Colour</label><label><input type="radio" name="wl-igdm" value="gradient"> Gradient</label></p><div class="row"><span class="pm-sw"></span><span class="lk-image" style="flex: 1"><input type="url" class="wl-pic" placeholder="https://..." aria-label="Instagram DMs wallpaper picture link"></span><span class="lk-colour"><input type="color" class="wl-col" value="#dfeaf6" aria-label="Instagram DMs wallpaper colour"></span><span class="lk-gradient"><input type="color" class="g1" value="#fdf1d6" aria-label="Instagram DMs wallpaper gradient, from"> <input type="color" class="g2" value="#f6d5c2" aria-label="Instagram DMs wallpaper gradient, to"></span></div></div></div>
       </fieldset>
+
+      <fieldset>
+        <legend>Extra additions <span class="tut-help" tabindex="0"><span>Optional. Plain CSS of your own, added at the end of this profile's CSS as it is.</span></span></legend>
+        <p class="hint">Some advanced options aren't in the boxes above, but you can add them by hand here as plain CSS, like an alt on one extra account. They go at the end of this profile's CSS, just as you typed them. To learn about them, read the full breakdown of how profiles work in <a href="building-a-profile.html">Building a Profile</a>. When you load a profile, any lines the boxes above can't show end up here, so nothing is lost.</p>
+        <textarea id="extra" aria-label="Extra additions: your own CSS for this profile" spellcheck="false" placeholder="#workskin .name.pfp-stan.alt-1.acc-burner::before { content: &quot;stan2&quot;; }"></textarea>
+      </fieldset>
     </form>
 
     <div class="pm-out">
@@ -255,7 +262,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=29"></script>
+<script src="profile-css.js?v=30"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -631,6 +638,7 @@ Tutorial([
       }),
       alts: altList(),
       walls: walls(),
+      extra: $("extra").value,
       without: $("classic").checked ? null : ["twc12", "twc16"]
     });
   }
@@ -868,6 +876,7 @@ Tutorial([
       else tr.querySelector(".sv-col").dataset.same = "none";
       setLook(tr, col || (x.ini && !x.pic) ? "circle" : "pic");
     });
+    $("extra").value = d.extra || "";
     $("alts").innerHTML = "";
     d.alts.forEach(function (x) { addAlt(x); });
     $("accts").innerHTML = "";
