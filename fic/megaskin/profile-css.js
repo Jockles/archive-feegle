@@ -413,6 +413,9 @@
       L.push("#workskin .mob." + k + ".pov-" + slug + " { " + v + " }");
       if (k !== "wa") L.push.apply(L, chips(k, "pov-" + slug));
     });
+    // anything written by hand in "Extra additions", as it is, at the end
+    var ex = t(d.extra);
+    if (ex) { L.push("/* " + (name || slug).replace(/\*\//g, "") + ": extra additions */"); L.push(ex); }
     return { css: L.join("\n"), slug: slug, p: p, name: name || slug };
   }
 
@@ -442,7 +445,7 @@
       return x;
     }
     var rules = text.replace(/\/\*[\s\S]*?\*\//g, "").split("}");
-    rules.forEach(function (r) {
+    function handle(r) {
       var i = r.indexOf("{"); if (i < 0) return;
       var sel = r.slice(0, i).trim(), body = r.slice(i + 1).trim();
       if (wall.test(sel) && !me.test(sel)) {
@@ -461,6 +464,8 @@
       var apps = [];
       sels.forEach(function (x) { var m = x.match(/^#workskin \.([a-z-]+) /); if (m && appOf[m[1]] && apps.indexOf(appOf[m[1]]) < 0) apps.push(appOf[m[1]]); });
       var acc = (first.match(/\.acc-([a-z0-9-]+)/) || [])[1];
+      // an alt on an extra account isn't something the boxes make, so it's kept as it is
+      if (acc && /\.alt-[a-z0-9-]+/.test(first)) return;
       // a generic alt (alt-pro), or an older profile's picture that changes (alt-pfp1, read as alt-1)
       var am = first.match(/\.alt-(pfp-?(?=\d))?([a-z0-9-]+)/);
       if (am && !acc) {
@@ -593,6 +598,15 @@
           }
         } else if (kind !== "email" && content(body)) d.apps[k][kind] = content(body);
       });
+    }
+    // a rule for this profile that fills in nothing is kept for the "Extra additions" box, unless the Profile Maker
+    // writes that line itself (like the line that hides initials under a picture)
+    var unread = [];
+    rules.forEach(function (r) {
+      var before = JSON.stringify(d);
+      handle(r);
+      var i = r.indexOf("{");
+      if (i >= 0 && me.test(r.slice(0, i)) && JSON.stringify(d) === before) unread.push({ sel: r.slice(0, i).trim(), body: r.slice(i + 1).trim() });
     });
     // initials that were only filled in for you (from the name) are left empty, so they follow the name
     APPS.forEach(function (a) {
@@ -603,6 +617,22 @@
       if (!x.mode) x.mode = x.pic ? "pic" : "";
       if (x.ini && x.ini === (initialsOf(x.name) || d.initials || initialsOf(d.name))) x.ini = "";
     });
+    d.extra = "";
+    if (unread.length) {
+      // what the boxes write: each selector, with the properties it sets
+      var norm = function (x) { return x.replace(/\s+/g, " ").trim(); }, made = {};
+      var props = function (b) { return (b.match(/(?:^|;)\s*([a-z-]+)\s*:/g) || []).map(function (m) { return m.replace(/[;:\s]/g, ""); }); };
+      css(d).css.replace(/\/\*[\s\S]*?\*\//g, "").split("}").forEach(function (r) {
+        var i = r.indexOf("{"); if (i < 0) return;
+        var ps = props(r.slice(i + 1));
+        r.slice(0, i).split(",").forEach(function (x) { x = norm(x); made[x] = (made[x] || []).concat(ps); });
+      });
+      d.extra = unread.map(function (u) {
+        var ps = props(u.body);
+        var keep = u.sel.split(",").map(norm).filter(function (x) { return x && (!made[x] || ps.some(function (q) { return made[x].indexOf(q) < 0; })); });
+        return keep.length ? keep.join(", ") + " { " + u.body + " }" : "";
+      }).filter(Boolean).join("\n");
+    }
     return d;
   }
 
