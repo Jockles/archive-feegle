@@ -3992,7 +3992,7 @@
       h.push('<div class="fb-grid"><div>' + field(Q + ".handle", "Handle", { ph: "no @" }) + "</div><div>" +
         field(Q + ".email", "Email address") + "</div></div>");
       h.push("<details" + (c.more ? " open" : "") + ' data-open="' + P + '.more"><summary>More profile options</summary>');
-      h.push('<p class="hint">For explainers on all these options, refer to the <a href="profile-maker.html">Profile Maker</a>.</p>');
+      h.push('<p class="hint">How profiles work, in detail: <a href="building-a-profile.html">Building a profile</a>. You can also make one in the <a href="profile-maker.html">Profile Maker</a>.</p>');
       h.push('<h4 class="fb-h">Differences on specific apps</h4><p class="hint">Only fill in what\'s different. A picture box can take a gradient too, like linear-gradient(135deg, #f6b26b, #e06666).</p>');
       MP.APPS.forEach(function (a) {
         var A = Q + ".apps." + a.key, x = c.prof.apps[a.key] || {}, look = x.look !== undefined ? x.look : x.colon ? "circle" : x.pic ? "pic" : "";
@@ -4018,7 +4018,7 @@
           (m === "gradient" ? field(W + ".g1", "", { type: "color", re: true, aria: a[1] + " wallpaper gradient, from" }) + field(W + ".g2", "", { type: "color", re: true, aria: a[1] + " wallpaper gradient, to" }) : "") + "</div>" +
           (m === "image" ? field(W + ".pic", "", { type: "url", ph: "Picture link", wrap: true, re: true }) : ""));
       });
-      h.push('<h4 class="fb-h">Generic alts</h4><p class="hint">Another look that works in any app: a new picture, name or handle. Use it in a chat\'s \'More\', under \'Generic alts\'.</p>');
+      h.push('<h4 class="fb-h">Generic alts</h4><p class="hint">Another look that works in any app: a new picture, name or handle. Use it in a chat\'s \'More\', under \'Generic alts\'. <a href="building-a-profile.html#alts">More on alts</a>.</p>');
       var altSeen = [];
       (c.prof.alts || []).forEach(function (x, k) {
         var AL = Q + ".alts." + k, an = MP.altName(x.n), bad = !an ? "Give it a name, like 1 or pro." : an !== t(x.n).toLowerCase() || /^pfp/.test(an) ? "Small letters, numbers and hyphens only (not starting with pfp)." : altSeen.indexOf(an) >= 0 ? "Another alt already has this name." : x.pre && !/^\d+$/.test(an) ? "An older alt name takes a number only. Use the new name to pick any name." : "";
