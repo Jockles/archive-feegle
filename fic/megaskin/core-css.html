@@ -1382,8 +1382,9 @@
 
 <p><strong>7. Saved as</strong></p>
 
-<pre><code>#workskin .pov-shane .name.pfp-luca::before { content: "Luca (cat pictures)"; }
-#workskin .pov-ilya .name.pfp-luca::before { content: "Cat Guy"; }</code></pre>
+<pre><code>#workskin .pov-shane .name.pfp-luca::before { content: "Luca (Ilya's Rookie)"; }
+#workskin .pov-ilya .name.pfp-luca::before { content: "Rookie"; }
+#workskin .pov-rose .name.pfp-luca::before { content: "The baby"; }</code></pre>
 
 <p>This is "Luca's name, inside a chat on Shane's phone". <code>pov-shane</code> goes on the chat's container, so every name in that chat changes to what Shane has saved. One line per phone, and it goes in the profile of the person being named, so everything about how Luca shows up is in Luca's block.</p>
 
@@ -1452,14 +1453,17 @@
 
 <p><strong>16. Generic alts</strong></p>
 
-<pre><code>#workskin .pfp.pfp-luca.alt-pro { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
-#workskin .name.pfp-luca.alt-pro::before { content: "Luca Haas"; }
-#workskin .handle.pfp-luca.alt-pro::after { content: "lucahaas"; }
-#workskin .wa .who.pfp-luca.alt-pro, #workskin .wa .quote:has(.pfp-luca.alt-pro) b, #workskin .dc .who.pfp-luca.alt-pro, #workskin .dc .chat-name.pfp-luca.alt-pro { color: #1565c0; }
-#workskin .wa .quote:has(.pfp-luca.alt-pro) { border-left-color: #1565c0; }
-#workskin .pfp.pfp-luca.alt-2 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }</code></pre>
+<pre><code>#workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
+#workskin .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }
+#workskin .handle.pfp-luca.alt-juniors::after { content: "eismannluca"; }
+#workskin .wa .who.pfp-luca.alt-juniors, #workskin .wa .quote:has(.pfp-luca.alt-juniors) b, #workskin .dc .who.pfp-luca.alt-juniors, #workskin .dc .chat-name.pfp-luca.alt-juniors { color: #b52fff; }
+#workskin .wa .quote:has(.pfp-luca.alt-juniors) { border-left-color: #b52fff; }
+#workskin .tw .who .name.pfp-luca.alt-juniors::after, #workskin .tw-reply .who .name.pfp-luca.alt-juniors::after, #workskin .twdm .chat-name .name.pfp-luca.alt-juniors::after { background-image: none; padding-right: 0; }
+#workskin .pfp.pfp-luca.alt-2 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }
+#workskin .wa .who.pfp-luca.alt-2, #workskin .wa .quote:has(.pfp-luca.alt-2) b, #workskin .dc .who.pfp-luca.alt-2, #workskin .dc .chat-name.pfp-luca.alt-2 { color: #d60081; }
+#workskin .wa .quote:has(.pfp-luca.alt-2) { border-left-color: #d60081; }</code></pre>
 
-<p>A generic alt is a whole other look for a character that works in every app: a new picture (or a circle with initials), a different name, handle or name colour. Give each one <code>alt-</code> and a name, like <code>alt-1</code>, <code>alt-2</code>, or one you'll remember, like <code>alt-pro</code>. Fill in only what's different: Luca's <code>alt-pro</code> changes his picture, name, handle and name colour, and <code>alt-2</code> only his picture. Add the name next to the profile class in your HTML from the point it changes: <code>&lt;span class=&quot;pfp pfp-luca alt-pro&quot;&gt;&lt;/span&gt;</code>. Everything before that point has no <code>alt-</code> name, so it keeps the main profile. The older <code>alt-pfp1</code> names still work the same way.</p>
+<p>A generic alt is a whole other look for a character that works in every app: a new picture (or a circle with initials), a different name, handle or name colour. Give each one <code>alt-</code> and a name, like <code>alt-1</code>, <code>alt-2</code>, or one you'll remember, like <code>alt-juniors</code>. Fill in only what's different: Luca's <code>alt-juniors</code> changes his picture, name, handle and name colour, and takes away his blue tick, and <code>alt-2</code> only changes his picture and name colour. Add the name next to the profile class in your HTML from the point it changes: <code>&lt;span class=&quot;pfp pfp-luca alt-juniors&quot;&gt;&lt;/span&gt;</code>. Everything before that point has no <code>alt-</code> name, so it keeps the main profile. The older <code>alt-pfp1</code> names still work the same way.</p>
 
 <p><strong>17. A verified tick</strong></p>
 
