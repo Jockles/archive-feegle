@@ -89,19 +89,20 @@
   <li><a href="#s3-13">3.13 Typing Dots</a></li>
   <li><a href="#s3-14">3.14 Voice Notes</a></li>
   <li><a href="#s3-15">3.15 Faces</a></li>
-  <li><a href="#s3-16">3.16 Links That Go Nowhere</a></li>
-  <li><a href="#s3-17">3.17 Hover and Tap Translations</a></li>
-  <li><a href="#profiles-line-by-line">3.18 Character Profiles, Line by Line</a>
+  <li><a href="#s3-16">3.16 Chat Wallpapers</a></li>
+  <li><a href="#s3-17">3.17 Links That Go Nowhere</a></li>
+  <li><a href="#s3-18">3.18 Hover and Tap Translations</a></li>
+  <li><a href="#profiles-line-by-line">3.19 Character Profiles, Line by Line</a>
     <ul>
-      <li><a href="#s3-18-1">3.18.1 A Simple Profile: Stan</a></li>
-      <li><a href="#s3-18-2">3.18.2 The Profile Maker Tool</a></li>
-      <li><a href="#s3-18-3">3.18.3 Every Option: Luca</a></li>
-      <li><a href="#s3-18-4">3.18.4 More Than One Account on the Same App</a></li>
+      <li><a href="#s3-19-1">3.19.1 A Simple Profile: Stan</a></li>
+      <li><a href="#s3-19-2">3.19.2 The Profile Maker Tool</a></li>
+      <li><a href="#s3-19-3">3.19.3 Every Option: Luca</a></li>
+      <li><a href="#s3-19-4">3.19.4 More Than One Account on the Same App</a></li>
     </ul>
   </li>
-  <li><a href="#s3-19">3.19 The Ten Colours</a></li>
-  <li><a href="#s3-20">3.20 Icon Pictures</a></li>
-  <li><a href="#s3-21">3.21 Themes</a></li>
+  <li><a href="#s3-20">3.20 The Ten Colours</a></li>
+  <li><a href="#s3-21">3.21 Icon Pictures</a></li>
+  <li><a href="#s3-22">3.22 Themes</a></li>
 </ul>
 
 <p>This chapter starts with how to read CSS, then goes through the CSS behind the last one: the chat box, scrolling, round pictures, hidden text, translations, character profiles and the ten colours every app shares. It's the part of the skin that every module needs, so whichever apps you use, the core goes in first.</p>
@@ -170,7 +171,7 @@
 <p>The core is in numbered parts. Core 1 is what every app needs, and the other three hold the rules that an app and its classic looks share, so they're only written once:</p>
 
 <ul>
-  <li><strong>Core 1</strong>: every app. The box, scrolling, pictures, the photo layout for Facebook and Reddit posts, hidden text, translations, profiles, the ten colours, and the <a href="core-css.html#s3-20">Icon Pictures</a> that more than one app uses.</li>
+  <li><strong>Core 1</strong>: every app. The box, scrolling, pictures, the photo layout for Facebook and Reddit posts, hidden text, translations, profiles, the ten colours, and the <a href="core-css.html#s3-21">Icon Pictures</a> that more than one app uses.</li>
   <li><strong>Core 1.1: Instagram</strong>: Instagram, Classic Instagram 2012-16 and Classic Instagram 2016-20. The post, the feed and their icons.</li>
   <li><strong>Core 1.2: Tumblr</strong>: Tumblr and Old Style Tumblr Posts. The post and its icons.</li>
   <li><strong>Core 1.3: Facebook</strong>: Facebook and Classic Facebook. The post, the comments, the feed and their icons.</li>
@@ -196,7 +197,7 @@
 
 <ul>
   <li><strong>iMessage</strong> is the plain order, with no Scrolling, because it uses the core's.</li>
-  <li><strong>WhatsApp</strong> has Wallpapers after the themes, so a wallpaper beats the background the dark theme sets, and a dark chat can still have a pale wallpaper.</li>
+  <li><strong>WhatsApp</strong> has Wallpapers after the themes, for a one-off wallpaper in the HTML. The <code>bg-</code> wallpapers are in the core, in <a href="core-css.html#s3-16">Chat Wallpapers</a>, because Twitter/X and Instagram DMs use them too.</li>
   <li><strong>Grindr</strong> goes the box, the chat, a profile, then people nearby. It has no Dark theme, because Grindr is always dark.</li>
   <li><strong>Twitter/X</strong> has its DMs in a part of their own after the tweets, because a DM is a chat, not a post. It has Scrolling because a tweet has no <code>mob-body</code> for the core's scrolling to use.</li>
   <li><strong>Classic Twitter</strong> is two blocks, one for each era. Each goes tweet, opened tweet, then app screen, because a tweet on its own is how they're used most. The link colours are in with the tweet, and 2012-15 has no themes, because Twitter had no night mode yet.</li>
@@ -215,7 +216,7 @@
 <details>
 <summary>How it works: why every colour is written out in full</summary>
 
-<p>AO3 also doesn't allow CSS variables or <code>@import</code>, so every colour is written out in full wherever it's used. The exception is the ten colours for pictures and names, which every app shares - they're all together in the core, so there's only one place to change them (see <a href="core-css.html#s3-19">The Ten Colours</a>).</p>
+<p>AO3 also doesn't allow CSS variables or <code>@import</code>, so every colour is written out in full wherever it's used. The exception is the ten colours for pictures and names, which every app shares - they're all together in the core, so there's only one place to change them (see <a href="core-css.html#s3-20">The Ten Colours</a>).</p>
 
 </details>
 
@@ -420,7 +421,7 @@
   margin: 0 auto;
 }</code></pre>
 
-<p>A circle with no picture in it shows initials on a plain colour instead. The colours for that, <code>colour1</code> to <code>colour10</code>, are near the end of the core - see <a href="core-css.html#s3-19">The Ten Colours</a>.</p>
+<p>A circle with no picture in it shows initials on a plain colour instead. The colours for that, <code>colour1</code> to <code>colour10</code>, are near the end of the core - see <a href="core-css.html#s3-20">The Ten Colours</a>.</p>
 
 <details>
 <summary>Options: moving initials up or down</summary>
@@ -1038,7 +1039,82 @@
 
 </details>
 
-<h3 id="s3-16">3.16 Links That Go Nowhere</h3>
+<h3 id="s3-16">3.16 Chat Wallpapers</h3>
+
+<pre><code>#workskin div.mob.wa.bg-sage, #workskin div.mob.twdm.bg-sage, #workskin div.mob.igdm.bg-sage { background: #d5e6d0; }
+
+#workskin div.mob.wa.bg-sunset, #workskin div.mob.twdm.bg-sunset, #workskin div.mob.igdm.bg-sunset { background-color: #f6a56d; background-image: linear-gradient(#f6d365, #fda085); }</code></pre>
+
+<p>A wallpaper is a colour, a gradient or a picture behind the messages, and the same word works in WhatsApp, Twitter/X DMs and Instagram DMs, so they live here in the core. Each wallpaper is one rule, with one selector for each app. A plain one is a colour. A gradient fades from the first colour at the top to the second at the bottom, and also has a plain <code>background-color</code> in between the two, which shows in the rare reader that can't do gradients. To make your own, copy a rule, give it a new name after <code>bg-</code> in all three selectors, and change the colours.</p>
+
+<details>
+<summary>Options: using your own picture</summary>
+
+<p><strong>Using your own picture</strong> takes one rule, which is already in the skin waiting for you:</p>
+
+<pre><code>#workskin div.mob.wa.bg-image1, #workskin div.mob.twdm.bg-image1, #workskin div.mob.igdm.bg-image1 { background-color: #1c1c1c; background-image: url(https://example.com/my-wallpaper-1.jpg); background-size: cover; background-position: center; }</code></pre>
+
+<ol>
+  <li>Upload your picture somewhere that gives you a direct link to it - one that ends in <code>.jpg</code> or <code>.png</code>. (See <a href="core.html#s2-6-1">Pictures and Alt Text</a> for where.)</li>
+  <li>Put your link in place of <code>https://example.com/my-wallpaper-1.jpg</code>, keeping the brackets.</li>
+  <li>Change <code>#1c1c1c</code> to a colour close to your picture. It shows while the picture loads, or if the link ever breaks.</li>
+  <li>Use it like any other wallpaper: <code>&lt;div class=&quot;mob wa bg-image1&quot;&gt;</code></li>
+</ol>
+
+<p><code>background-size: cover</code> stretches the picture to fill the chat without squashing it, cropping whatever doesn't fit, and <code>center</code> keeps the middle of it in view. There are three of these, <code>bg-image1</code> to <code>bg-image3</code>, so a fic can have three pictures of its own. For more, copy a whole rule and call it <code>bg-image4</code>.</p>
+
+</details>
+
+<details>
+<summary>Options: picking a theme to go with a wallpaper</summary>
+
+<p>A wallpaper changes the background, but not the bubbles. A dark wallpaper with light bubbles, or a pale one with dark bubbles, can look odd, so match them up: <code>theme-light</code> with the pale wallpapers, <code>theme-dark</code> with <code>slate</code>, <code>navy</code>, <code>forest</code>, <code>plum</code>, <code>black</code>, <code>night</code> and <code>dusk</code>.</p>
+
+</details>
+
+<details>
+<summary>How it works: why every wallpaper starts with div.mob</summary>
+
+<p>The <code>div.mob</code> at the start makes a wallpaper stronger than the background each app's theme sets, and stronger than a phone owner's wallpaper, so <code>theme-dark bg-blush</code> keeps its blush pink, and <code>pov-shane bg-sage</code> shows sage even on Shane's phone. Keep it when you copy a line.</p>
+
+</details>
+
+<details>
+<summary>How it works: readable grey words on a wallpaper</summary>
+
+<p>WhatsApp already puts its date lines on little boxes. Twitter/X and Instagram DMs don't, so on a wallpaper their small grey words - date lines, "Edited", "Seen" and Instagram's shared-story boxes - get a see-through white box behind them, or a see-through black one in dark mode, so they can be read on any colour or picture:</p>
+
+<pre><code>#workskin div.mob.twdm[class*=" bg-"] .mob-sys,
+#workskin div.mob.twdm[class*=" pov-"] .mob-sys,
+#workskin div.mob.twdm[class*=" bg-"] .edited,
+#workskin div.mob.twdm[class*=" pov-"] .edited,
+#workskin div.mob.twdm[class*=" bg-"] .status,
+#workskin div.mob.twdm[class*=" pov-"] .status,
+#workskin div.mob.igdm[class*=" bg-"] .mob-sys,
+#workskin div.mob.igdm[class*=" pov-"] .mob-sys,
+#workskin div.mob.igdm[class*=" bg-"] .edited,
+#workskin div.mob.igdm[class*=" pov-"] .edited,
+#workskin div.mob.igdm[class*=" bg-"] .status,
+#workskin div.mob.igdm[class*=" pov-"] .status,
+#workskin div.mob.igdm[class*=" bg-"] .igdm-shared,
+#workskin div.mob.igdm[class*=" pov-"] .igdm-shared {
+  display: table;
+  padding: 0.2em 0.6em;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.85);
+  opacity: 1;
+}</code></pre>
+
+<p><code>[class*=&quot; bg-&quot;]</code> means "a chat with a class starting <code>bg-</code>", so it covers every wallpaper, including ones you add yourself. <code>[class*=&quot; pov-&quot;]</code> does the same for a phone owner's wallpaper. Twitter/X's message bar and the buttons along the bottom keep the chat's own colour under them:</p>
+
+<pre><code>#workskin div.mob.twdm[class*=" bg-"] .footer,
+#workskin div.mob.twdm[class*=" pov-"] .footer,
+#workskin div.mob.twdm[class*=" bg-"] .nav,
+#workskin div.mob.twdm[class*=" pov-"] .nav { background-color: #ffffff; }</code></pre>
+
+</details>
+
+<h3 id="s3-17">3.17 Links That Go Nowhere</h3>
 
 <pre><code>#workskin .mob .fake-link,
 #workskin .mob a:not(.tl) {
@@ -1050,7 +1126,7 @@
 
 <p>A <code>fake-link</code> and a real link get the same underline and the same pointing-hand cursor, so readers can't tell them apart. <code>a:not(.tl)</code> means "any link that isn't a translation", because translations are links too and need to look different. The colours are in each module, under its <em>Links</em> heading.</p>
 
-<h3 id="s3-17">3.17 Hover and Tap Translations</h3>
+<h3 id="s3-18">3.18 Hover and Tap Translations</h3>
 
 <p>Thanks to La_Temperanza, whose <a href="https://archiveofourown.org/works/10957056"><em>How To Change Text on AO3 When the Cursor is Hovering Over It (Or Clicked on Mobile)</em></a> the translations are built on. Copied and adapted from it: swapping the text on hover or tap, the brackets for readers with Creator's Style off, and the link that makes tapping work on phones.</p>
 
@@ -1165,11 +1241,11 @@
 
 </details>
 
-<h3 id="profiles-line-by-line"><span id="s3-18"></span>3.18 Character Profiles, Line by Line</h3>
+<h3 id="profiles-line-by-line"><span id="s3-19"></span>3.19 Character Profiles, Line by Line</h3>
 
 <p>A profile is a block of CSS for one character. The trick behind it is that CSS can't put text on a page by itself, but it <em>can</em> add text before or after something with <code>::before</code> and <code>::after</code>. So <code>&lt;span class=&quot;handle pfp-luca&quot;&gt;&lt;/span&gt;</code> is an empty span, and the profile fills it in. Because the words come from the CSS, they disappear when the skin is off, which is why every example has a <code>hide</code> copy typed inside.</p>
 
-<h4 id="s3-18-1">3.18.1 A Simple Profile: Stan</h4>
+<h4 id="s3-19-1">3.19.1 A Simple Profile: Stan</h4>
 
 <p>To make a profile for one of your characters, you only need six lines. Here they are for Stan, the simplest profile in the skin. Copy his block into the core CSS, then change <code>stan</code> to your character's name everywhere in it, and swap in their picture, name colour, name, handle and email address:</p>
 
@@ -1216,19 +1292,19 @@
   <li><strong>Zim</strong> (<code>pfp-zim</code>): Jack only has a different appearance on one app, so he only has those lines added - a different name and handle on Twitter/X.</li>
   <li><strong>Holster</strong> (<code>pfp-holster</code>): Holster only has a picture on one app, so that's the only picture line. Everywhere else he has initials, with a different circle colour on some apps.</li>
   <li><strong>Hayden</strong> (<code>pfp-hayden</code>): Hayden has no picture, just his initials (HP) on a blue circle, with a different handle on Instagram and a lighter name colour for dark chats.</li>
-  <li><strong>Rose</strong> (<code>pfp-rose</code>): Rose keeps her public and private accounts separate, so she has a second Instagram account, <code>acc-private</code>, with its own picture and handle (see <a href="core-css.html#s3-18-4">More Than One Account on the Same App</a>). She's also saved with her private picture on Shane's phone, which shows how a picture can be different on just one phone.</li>
+  <li><strong>Rose</strong> (<code>pfp-rose</code>): Rose keeps her public and private accounts separate, so she has a second Instagram account, <code>acc-private</code>, with its own picture and handle (see <a href="core-css.html#s3-19-4">More Than One Account on the Same App</a>). She's also saved with her private picture on Shane's phone, which shows how a picture can be different on just one phone.</li>
   <li><strong>Shane</strong> (<code>pfp-shane</code>): Shane is a main character who shows up everywhere, so he has a bit of everything - a real picture, a nickname on his partner's phone, a slightly different handle on each app, and a wallpaper for his own phone.</li>
   <li><strong>Ilya</strong> (<code>pfp-ilya</code>): Ilya is the other main character, and he has two secret accounts alongside his main ones - a Twitter/X burner (<code>acc-burner</code>) and a Shane fan account on Twitter/X and Instagram (<code>acc-shanewife</code>). He also has a nickname line for how he's saved on Shane's phone and a wallpaper line for his own phone.</li>
-  <li><strong>Luca</strong> (<code>pfp-luca</code>): Luca has every option at once, so you can see them all working together - he's explained line by line in <a href="core-css.html#s3-18-3">Every Option: Luca</a>.</li>
+  <li><strong>Luca</strong> (<code>pfp-luca</code>): Luca has every option at once, so you can see them all working together - he's explained line by line in <a href="core-css.html#s3-19-3">Every Option: Luca</a>.</li>
 </ul>
 
 </details>
 
-<h4 id="s3-18-2">3.18.2 The Profile Maker Tool</h4>
+<h4 id="s3-19-2">3.19.2 The Profile Maker Tool</h4>
 
 <p>If you'd like to see your profile as you build it, my <a href="profile-maker.html">Profile Maker</a> is a WYSIWYG (what you see is what you get) helper tool: fill in the boxes and it shows the character in every app as you go, then gives you the CSS to copy. It can make every part of a profile in this section, from initials and gradients to ticks and generic alts. It's only a shortcut, though. Everything in this section does the same job by hand, so you don't have to use it at all if you don't want to, or if it ever breaks.</p>
 
-<h4 id="s3-18-3">3.18.3 Every Option: Luca</h4>
+<h4 id="s3-19-3">3.19.3 Every Option: Luca</h4>
 
 <p>Luca's profile uses every option, so here it is a line at a time. Only the lines marked <em>every profile</em> need to be in yours - they're the same five as Stan's.</p>
 
@@ -1326,7 +1402,7 @@
 #workskin .tb .pfp.pfp-luca.acc-rpf { background-image: url(https://images.squidge.org/images/2026/12/05/Hollanov1.png); }
 #workskin .tb .handle.pfp-luca.acc-rpf::after { content: "rink-rivals-rpf"; }</code></pre>
 
-<p>As well as his main Tumblr, Luca has an art blog and a hockey RPF blog, each with its own picture and URL. In your HTML, add the account's <code>acc-</code> name: <code>&lt;span class=&quot;handle pfp-luca acc-art&quot;&gt;&lt;/span&gt;</code>. There's more on how this works in <a href="core-css.html#s3-18-4">More Than One Account on the Same App</a>.</p>
+<p>As well as his main Tumblr, Luca has an art blog and a hockey RPF blog, each with its own picture and URL. In your HTML, add the account's <code>acc-</code> name: <code>&lt;span class=&quot;handle pfp-luca acc-art&quot;&gt;&lt;/span&gt;</code>. There's more on how this works in <a href="core-css.html#s3-19-4">More Than One Account on the Same App</a>.</p>
 
 <p><strong>14. Tumblr checkmarks</strong></p>
 
@@ -1383,7 +1459,7 @@
 
 </details>
 
-<h4 id="s3-18-4">3.18.4 More Than One Account on the Same App</h4>
+<h4 id="s3-19-4">3.19.4 More Than One Account on the Same App</h4>
 
 <p>Sometimes a character has more than one account on an app - a public one and a private one, their real account and a burner, or a fan account nobody can know about. Each extra account gets a name starting with <code>acc-</code>, the same way a phone gets <code>pov-</code>: <code>acc-burner</code>, <code>acc-shanewife</code>, <code>acc-private</code>, or whatever you like. Its lines go at the end of that character's profile. Here's Ilya's burner on Twitter/X:</p>
 
@@ -1402,7 +1478,7 @@
   <li>Make as many as you like. Ilya has a second one, <code>acc-shanewife</code>, built the same way but for Instagram too, and Rose's private Instagram, <code>acc-private</code>, uses <code>.ig</code> and <code>.igdm</code> instead of the Twitter/X classes. An account on more than one app, like a fan account on Twitter/X and Instagram? Make it a generic alt instead: it works in every app, with no app classes to list. Yuna's work email, <code>acc-work</code>, is the same idea for an email address: <code>#workskin .email.pfp-yuna.acc-work::after { content: &quot;Yuna@HollanderHockey.com&quot;; }</code>.</li>
 </ul>
 
-<h3 id="s3-19">3.19 The Ten Colours</h3>
+<h3 id="s3-20">3.20 The Ten Colours</h3>
 
 <p>Every app uses the same ten colours, <code>colour1</code> to <code>colour10</code>, for its round picture circles and for people's names. They all live at the end of the core, so if you change a colour there, it changes in every app at once.</p>
 
@@ -1488,7 +1564,7 @@
 
 </details>
 
-<h3 id="s3-20">3.20 Icon Pictures</h3>
+<h3 id="s3-21">3.21 Icon Pictures</h3>
 
 <p>Most apps draw their buttons with pictures, and lots of them use the same ones. The white search icon, for example, is in five apps. Each of those pictures is set once, at the end of Core 1, in one rule that lists every app that shows it, with a note above it naming the picture and the apps:</p>
 
@@ -1512,7 +1588,7 @@
 
 </details>
 
-<h3 id="s3-21">3.21 Themes</h3>
+<h3 id="s3-22">3.22 Themes</h3>
 
 <p>Apart from the ten colours above, the core doesn't hold any colours, so there's nothing else about themes in it. Each module has its own dark theme at the bottom of its block, and it works the same way everywhere:</p>
 

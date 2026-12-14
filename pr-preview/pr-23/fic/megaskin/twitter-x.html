@@ -133,6 +133,7 @@
       <li><a href="#s10-7-13">10.7.13 Videos</a></li>
       <li><a href="#s10-7-14">10.7.14 Link Cards</a></li>
       <li><a href="#s10-7-15">10.7.15 Group Chats</a></li>
+      <li><a href="#s10-7-16">10.7.16 Wallpapers</a></li>
     </ul>
   </li>
   <li><a href="#s10-8">10.8 A Part on Its Own</a></li>
@@ -3520,6 +3521,45 @@
 &lt;/div&gt;</code></pre>
 
 <p>A reaction can have more than one emoji in it, and it goes inside the row, after the message it belongs to.</p>
+
+</details>
+
+<h4 id="s10-7-16">10.7.16 Wallpapers</h4>
+
+<p>Twitter/X lets people pick a background for a chat. Add a <code>bg-</code> word to the chat's top line, like <code>&lt;div class=&quot;mob twdm bg-sky&quot;&gt;</code>. They're the same wallpapers as WhatsApp's, so one word works in WhatsApp, Twitter/X DMs and Instagram DMs:</p>
+
+<div class="mob twdm bg-sky">
+  <div class="mob-body">
+    <p class="mob-sys">Sat 19 Sep at 08:02</p>
+    <p class="msg in"><span class="hide"><em>Shane:</em> </span>are you up</p>
+    <p class="msg out"><span class="hide"><em>Ilya:</em> </span>I am now</p>
+    <p class="status">Seen</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob twdm bg-sky"&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;p class="mob-sys"&gt;Sat 19 Sep at 08:02&lt;/p&gt;
+    &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;are you up&lt;/p&gt;
+    &lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I am now&lt;/p&gt;
+    &lt;p class="status"&gt;Seen&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>On a wallpaper, the small grey words, like the date line, "Edited" and "Seen", sit on a see-through box so they can be read on any colour or picture. The message bar and the buttons along the bottom keep the chat's own colour.</p>
+
+<details>
+<summary>Options: all the wallpapers you can pick</summary>
+
+<ul>
+  <li>Plain colours: <code>bg-beige</code>, <code>bg-white</code>, <code>bg-sage</code>, <code>bg-sky</code>, <code>bg-blush</code>, <code>bg-lilac</code>, <code>bg-slate</code>, <code>bg-navy</code>, <code>bg-forest</code>, <code>bg-plum</code>, <code>bg-black</code></li>
+  <li>Gradients: <code>bg-sunset</code>, <code>bg-ocean</code>, <code>bg-night</code>, <code>bg-dusk</code></li>
+  <li>Your own pictures: <code>bg-image1</code>, <code>bg-image2</code> and <code>bg-image3</code>. A picture has to be linked from the web, so it's set up in the CSS, and <a href="core-css.html#s3-16">Chat Wallpapers</a> explains how.</li>
+</ul>
+
+<p><strong>Note:</strong> a wallpaper covers the light or dark theme's background, so pick a pale one for <code>theme-light</code> and a dark one for <code>theme-dark</code>. The bubbles and text keep their theme colours on top of it.</p>
+
+<p>A phone owner's wallpaper from their profile (see <a href="core.html#character-profiles">Character Profiles</a>) works here too: add <code>#workskin .mob.twdm.pov-yuna</code> to the start of their wallpaper line, with a comma after it.</p>
 
 </details>
 
