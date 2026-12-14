@@ -92,7 +92,7 @@
 
 <ul>
   <li><strong>iMessage</strong> is the plain order, with no Scrolling, because it uses the core's.</li>
-  <li><strong>WhatsApp</strong> has Wallpapers after the themes, so a wallpaper beats the background the dark theme sets, and a dark chat can still have a pale wallpaper.</li>
+  <li><strong>WhatsApp</strong> has Wallpapers after the themes, for a one-off wallpaper in the HTML. The <code>bg-</code> wallpapers are in the core, in <a href="#heading">Chat Wallpapers</a>, because Twitter/X and Instagram DMs use them too.</li>
   <li><strong>Grindr</strong> goes the box, the chat, a profile, then people nearby. It has no Dark theme, because Grindr is always dark.</li>
   <li><strong>Twitter/X</strong> has its DMs in a part of their own after the tweets, because a DM is a chat, not a post. It has Scrolling because a tweet has no <code>mob-body</code> for the core's scrolling to use.</li>
   <li><strong>Classic Twitter</strong> is two blocks, one for each era. Each goes tweet, opened tweet, then app screen, because a tweet on its own is how they're used most. The link colours are in with the tweet, and 2012-15 has no themes, because Twitter had no night mode yet.</li>
@@ -931,6 +931,81 @@
 <summary>How it works: the overlap</summary>
 
 <p>The minus left margin pulls each face back over the one before it, and the border, in the colour of the box behind, draws the thin gap between them. The first face has no minus margin, so the row starts in the right place.</p>
+
+</details>
+
+<h3>Chat Wallpapers</h3>
+
+<pre><code>#workskin div.mob.wa.bg-sage, #workskin div.mob.twdm.bg-sage, #workskin div.mob.igdm.bg-sage { background: #d5e6d0; }
+
+#workskin div.mob.wa.bg-sunset, #workskin div.mob.twdm.bg-sunset, #workskin div.mob.igdm.bg-sunset { background-color: #f6a56d; background-image: linear-gradient(#f6d365, #fda085); }</code></pre>
+
+<p>A wallpaper is a colour, a gradient or a picture behind the messages, and the same word works in WhatsApp, Twitter/X DMs and Instagram DMs, so they live here in the core. Each wallpaper is one rule, with one selector for each app. A plain one is a colour. A gradient fades from the first colour at the top to the second at the bottom, and also has a plain <code>background-color</code> in between the two, which shows in the rare reader that can't do gradients. To make your own, copy a rule, give it a new name after <code>bg-</code> in all three selectors, and change the colours.</p>
+
+<details>
+<summary>Options: using your own picture</summary>
+
+<p><strong>Using your own picture</strong> takes one rule, which is already in the skin waiting for you:</p>
+
+<pre><code>#workskin div.mob.wa.bg-image1, #workskin div.mob.twdm.bg-image1, #workskin div.mob.igdm.bg-image1 { background-color: #1c1c1c; background-image: url(https://example.com/my-wallpaper-1.jpg); background-size: cover; background-position: center; }</code></pre>
+
+<ol>
+  <li>Upload your picture somewhere that gives you a direct link to it - one that ends in <code>.jpg</code> or <code>.png</code>. (See <a href="core.html#heading">Pictures and Alt Text</a> for where.)</li>
+  <li>Put your link in place of <code>https://example.com/my-wallpaper-1.jpg</code>, keeping the brackets.</li>
+  <li>Change <code>#1c1c1c</code> to a colour close to your picture. It shows while the picture loads, or if the link ever breaks.</li>
+  <li>Use it like any other wallpaper: <code>&lt;div class=&quot;mob wa bg-image1&quot;&gt;</code></li>
+</ol>
+
+<p><code>background-size: cover</code> stretches the picture to fill the chat without squashing it, cropping whatever doesn't fit, and <code>center</code> keeps the middle of it in view. There are three of these, <code>bg-image1</code> to <code>bg-image3</code>, so a fic can have three pictures of its own. For more, copy a whole rule and call it <code>bg-image4</code>.</p>
+
+</details>
+
+<details>
+<summary>Options: picking a theme to go with a wallpaper</summary>
+
+<p>A wallpaper changes the background, but not the bubbles. A dark wallpaper with light bubbles, or a pale one with dark bubbles, can look odd, so match them up: <code>theme-light</code> with the pale wallpapers, <code>theme-dark</code> with <code>slate</code>, <code>navy</code>, <code>forest</code>, <code>plum</code>, <code>black</code>, <code>night</code> and <code>dusk</code>.</p>
+
+</details>
+
+<details>
+<summary>How it works: why every wallpaper starts with div.mob</summary>
+
+<p>The <code>div.mob</code> at the start makes a wallpaper stronger than the background each app's theme sets, and stronger than a phone owner's wallpaper, so <code>theme-dark bg-blush</code> keeps its blush pink, and <code>pov-shane bg-sage</code> shows sage even on Shane's phone. Keep it when you copy a line.</p>
+
+</details>
+
+<details>
+<summary>How it works: readable grey words on a wallpaper</summary>
+
+<p>WhatsApp already puts its date lines on little boxes. Twitter/X and Instagram DMs don't, so on a wallpaper their small grey words - date lines, "Edited", "Seen" and Instagram's shared-story boxes - get a see-through white box behind them, or a see-through black one in dark mode, so they can be read on any colour or picture:</p>
+
+<pre><code>#workskin div.mob.twdm[class*=" bg-"] .mob-sys,
+#workskin div.mob.twdm[class*=" pov-"] .mob-sys,
+#workskin div.mob.twdm[class*=" bg-"] .edited,
+#workskin div.mob.twdm[class*=" pov-"] .edited,
+#workskin div.mob.twdm[class*=" bg-"] .status,
+#workskin div.mob.twdm[class*=" pov-"] .status,
+#workskin div.mob.igdm[class*=" bg-"] .mob-sys,
+#workskin div.mob.igdm[class*=" pov-"] .mob-sys,
+#workskin div.mob.igdm[class*=" bg-"] .edited,
+#workskin div.mob.igdm[class*=" pov-"] .edited,
+#workskin div.mob.igdm[class*=" bg-"] .status,
+#workskin div.mob.igdm[class*=" pov-"] .status,
+#workskin div.mob.igdm[class*=" bg-"] .igdm-shared,
+#workskin div.mob.igdm[class*=" pov-"] .igdm-shared {
+  display: table;
+  padding: 0.2em 0.6em;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.85);
+  opacity: 1;
+}</code></pre>
+
+<p><code>[class*=&quot; bg-&quot;]</code> means "a chat with a class starting <code>bg-</code>", so it covers every wallpaper, including ones you add yourself. <code>[class*=&quot; pov-&quot;]</code> does the same for a phone owner's wallpaper. Twitter/X's message bar and the buttons along the bottom keep the chat's own colour under them:</p>
+
+<pre><code>#workskin div.mob.twdm[class*=" bg-"] .footer,
+#workskin div.mob.twdm[class*=" pov-"] .footer,
+#workskin div.mob.twdm[class*=" bg-"] .nav,
+#workskin div.mob.twdm[class*=" pov-"] .nav { background-color: #ffffff; }</code></pre>
 
 </details>
 
