@@ -575,32 +575,9 @@
 /* ---------- WhatsApp: Wallpapers ----------
    The bg- colours, gradients and your own pictures are in the CORE (CHAT WALLPAPERS). */
 
-/* A ONE-OFF WALLPAPER IN THE HTML: <p class="wa-wall"><img src="..." alt=""></p> as the first thing in the container.
-   The picture sits behind the header, messages and message bar, filling the chat and cropping what doesn't fit. */
+/* A one-off picture behind one chat (chat-wall, or the older wa-wall) is in the CORE (CHAT WALLPAPERS).
+   These let the header, messages and message bar sit on top of it. */
 #workskin .mob.wa { position: relative; }
-
-#workskin .wa .wa-wall {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  margin: 0;
-  overflow: hidden;
-}
-
-#workskin .wa .wa-wall img {
-  position: absolute;
-  top: -9999px;
-  right: -9999px;
-  bottom: -9999px;
-  left: -9999px;
-  margin: auto;
-  min-width: 100%;
-  min-height: 100%;
-  max-width: none;
-  max-height: none;
-}
 
 #workskin .wa .mob-header,
 #workskin .wa .mob-body,
