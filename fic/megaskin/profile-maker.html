@@ -606,12 +606,18 @@ Tutorial([
         return (i === 1 ? lead || "This is what I look like " : i === n ? "and " : "") + ph + (i === n ? "." : ",");
       });
     }
+    // an extra account names itself in its line: "in my emails" becomes "in my acc-work emails", "on Tumblr" becomes "on my acc-work Tumblr"
+    function mine(h, acc) {
+      return h.replace(/\u0001(in my |on (?:my )?)([^\u0001]*)\u0001/g, function (m, w, rest) {
+        return "\u0001" + (w == "in my " ? "in my " : "on my ") + acc + " " + rest + "\u0001";
+      });
+    }
     // "Jockles' phone", "Stan's phone"
     function whose(n) { return esc(n) + (/s$/i.test(n) ? "'" : "'s"); }
     var b = blocks(p);
     var html = sentence(b.imsg + b.wa + b.gr + b.tw + (cl ? b.twc : '') + b.ig + b.tb + b.gm + b.dc + b.fb + b.rd) +
       accounts().map(function (x) {
-        return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + sentence(blocks(p + " " + x.acc)[x.app.key], "This is my " + esc(x.acc) + " account, ");
+        return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + sentence(mine(blocks(p + " " + x.acc)[x.app.key], esc(x.acc)));
       }).join("") +
       // each generic alt in a WhatsApp message and on the Twitter/X feed, where its picture, name, handle and colour all show
       altList().map(function (x) {
