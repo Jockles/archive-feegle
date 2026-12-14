@@ -10,6 +10,7 @@
 //   saved: [{owner, as, pic, ini, col}] (what they're saved as on someone's phone, with an optional picture, or initials and a circle colour), accounts: [{acc, app, pic, name, handle, sq}],
 //   tbchecks ("", "2", "4", "6", "8", "10" or "12" Tumblr checkmarks; an extra Tumblr's checks is "" for the same, "0" for none, or a number),
 //   alts: [{n, mode, pic, col, ini, name, handle, namecol, namecoldark, pre, email, dccol, dccoldark, dctag, dctagemoji, dctagpic,
+//     apps: {tw: {mode, pic, col, ini, name, handle}, ...} (the alt different on one app, like the main apps),
 //     ticks: {tw, twc, ig} (true or false, or left out for the same as the main one), tbsq (the same), tbchecks ("" for the same, "0" for none, or a number)}] (generic alts: alt-1, alt-pro and so on, a whole
 //     other look that works in any app; an empty box keeps the main one. An older profile's alt-pfp1 is n "1" with pre "alt-pfp"
 //     (or "alt-pfp-"), and keeps that class until it's switched to alt-1; pre is left out for the new alt- names),
@@ -304,6 +305,34 @@
       if (typeof x.tbsq === "boolean" && x.tbsq !== !!d.tbsq && use("tb")) out.push("#workskin .tb .pfp" + k + " { border-radius: " + (x.tbsq ? "15%" : "50%") + "; }");
       var ack = x.tbchecks;
       if (ack != null && ack !== "" && (CHECKS[ack] || ack === "0") && ack !== (CHECKS[d.tbchecks] ? d.tbchecks : "0") && use("tb")) out.push("#workskin .tb .handle" + k + "::after { " + checks(ack) + " }");
+      // different on one app, for this alt: a picture or circle, name or handle on that app only.
+      // Apps with the same one share a rule
+      var xa = x.apps || {};
+      function per(get, names, tail) {
+        var done = [];
+        APPS.forEach(function (a) {
+          var v = get(a, xa[a.key] || {});
+          if (!v || done.indexOf(v) >= 0 || !sel(a, names).length) return;
+          done.push(v);
+          var all = [];
+          APPS.forEach(function (b) { if (get(b, xa[b.key] || {}) === v) all = all.concat(sel(b, names)); });
+          out.push(list(all, tail) + " { " + v + " }");
+        });
+      }
+      per(function (a, y) { return y.mode !== "circle" && picture(y.pic) ? "background-image: " + picture(y.pic) + ";" : ""; }, false, ".pfp" + k);
+      per(function (a, y) { return y.mode !== "circle" && picture(y.pic) && (anyIni || round) ? "display: none;" : ""; }, false, ".pfp" + k + "::before");
+      per(function (a, y) {
+        if (y.mode !== "circle") return "";
+        var c = t(y.col); c = /^#[0-9a-f]{6}$/i.test(c) ? c : "";
+        return "background-image: none;" + (c ? " background-color: " + c + "; color: " + ink(c) + ";" : "");
+      }, false, ".pfp" + k);
+      per(function (a, y) {
+        if (y.mode !== "circle") return "";
+        var v = t(y.ini) || t(x.ini) || initialsOf(t(y.name) || an) || ini || initialsOf(name);
+        return v ? "display: flex; content: " + str(v) + ";" : "";
+      }, false, ".pfp" + k + "::before");
+      per(function (a, y) { return t(y.name) ? "content: " + str(t(y.name)) + ";" : ""; }, true, ".name" + k + "::before");
+      per(function (a, y) { return !a.nohandle && h(y.handle) ? "content: " + str(h(y.handle)) + ";" : ""; }, true, ".handle" + k + "::after");
       if (!out.length) return;
       L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s generic alt: " + cls + " */");
       L.push.apply(L, out);
@@ -462,6 +491,19 @@
           var adk = /\.theme-dark /.test(first) ? "dark" : "";
           // a rule only for Discord is the alt's Discord colour
           al[(sels.every(function (x) { return /^#workskin \.dc[ .]/.test(x); }) ? "dccol" : "namecol") + adk] = prop(body, "color");
+          return;
+        }
+        // a rule on some apps only is this alt's "different on one app"
+        if (apps.length && /\.(name|handle|pfp)\.[^ ]*/.test(first)) {
+          al.apps = al.apps || {};
+          apps.forEach(function (ak) {
+            var y = al.apps[ak] = al.apps[ak] || { mode: "", pic: "", col: "", ini: "", name: "", handle: "" };
+            if (/\.name\.[^ ]*::before/.test(first)) y.name = content(body);
+            else if (/\.handle\.[^ ]*::after/.test(first)) y.handle = content(body);
+            else if (/\.pfp\.[^ ]*::before/.test(first)) { if (content(body)) y.ini = content(body); }
+            else if (/background-image:\s*none/.test(body)) { y.mode = "circle"; y.col = prop(body, "background-color"); }
+            else if (link(body)) { y.mode = "pic"; y.pic = link(body); }
+          });
           return;
         }
         if (/\.name\.[^ ]*::before/.test(first)) { al.name = content(body); return; }
