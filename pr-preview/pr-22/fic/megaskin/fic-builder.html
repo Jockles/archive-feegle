@@ -42,6 +42,14 @@
     .fb-marks .hint { margin: 0; }
     .fb-marks button + button { margin-left: 2px; }
     .fb-marks.off button { opacity: 0.5; } /* faded while the last box clicked in is one they don't go in */
+    .fb-stars-tick { display: inline-flex; align-items: center; gap: 4px; }
+    .fb-marks .tut-help:focus-within > span { display: block; } /* keeps the help open while its link is pressed */
+    .fb-more-fmt { margin: -4px 0 12px; scroll-margin-top: 10em; }
+    .fb-more-fmt summary { cursor: pointer; color: var(--link); }
+    .fb-more-fmt table { border-collapse: collapse; margin: 6px 0; font-size: 0.9em; }
+    .fb-more-fmt th, .fb-more-fmt td { text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--rule, #ccc); vertical-align: top; }
+    .fb-more-fmt code { white-space: nowrap; }
+    .fb-more-fmt .hint { margin: 4px 0; }
     #fb-tl-start { width: 6em; margin-right: 4px; }
     #fb-blocks :is(input, textarea, select, .fb-rte) { scroll-margin-top: 5.5rem; }
     .fb label { display: block; margin: 6px 0 2px; font-size: 0.9em; }
@@ -207,7 +215,7 @@
   <div class="fb">
     <form class="fb-edit" autocomplete="off" onsubmit="return false">
       <fieldset>
-        <legend>Your work <span class="tut-help" tabindex="0"><span>'Download' saves your work as files on your device: the HTML, a work skin with just the apps your chats use (the CSS), and your profiles on their own. 'Open' a file to carry on from where you left off. An HTML file from anywhere else is read the same way as HTML pasted in the HTML box. 'Open a CSS file' does the same as '+ Add existing profiles' under Cast. If you're bringing in HTML that uses your own profiles, add them first, so the chats come in with the right people. The examples are the chats, posts and emails from the tutorial, to look at or change. They're in three lists: pick one and press the + beside it to load it. 'Start a new one' clears everything for a blank page.</span></span></legend>
+        <legend>Your work <span class="tut-help" tabindex="0"><span>'Download' saves the HTML, work skin and profiles. 'Open' carries on from a saved file. Pick an example and press + to load it. 'Start a new one' clears it all.</span></span></legend>
         <table class="fb-files">
           <tr><th>Download</th><td><button type="button" data-act="save-html">Download the HTML</button> <button type="button" data-act="save-skin">Download the CSS</button> <button type="button" data-act="save-css">Download the profiles</button><p class="hint">'Download the CSS' is a whole work skin with just what your chats use. 'Download the profiles' is your characters only. For a skin with other apps too, use the <a href="skin-builder.html">Skin Builder</a>.</p></td></tr>
           <tr><th><label for="fb-open-html">Open an HTML file</label></th><td><input type="file" id="fb-open-html" accept=".html,.htm,text/html"></td></tr>
@@ -217,14 +225,14 @@
             <div><label for="fb-ex-chat">Chats and messages</label><div class="fb-nowrap"><select id="fb-ex-chat"></select><button type="button" class="fb-plus" data-act="example:chat" aria-label="Load this chat">+</button></div></div>
             <div><label for="fb-ex-mail">Email</label><div class="fb-nowrap"><select id="fb-ex-mail"></select><button type="button" class="fb-plus" data-act="example:mail" aria-label="Load this email">+</button></div></div>
           </div></td></tr>
-          <tr><th><label for="fb-tl-start">How many translations are in your work before this set?</label></th><td><input type="number" id="fb-tl-start" min="0" step="1" value="0" inputmode="numeric"><span class="tut-help" tabindex="0"><span>Translations and easter eggs are numbered down the whole work, so tapping one never sends a reader to a different one, even when they're reading the entire work on one page. If earlier chapters have some, put how many here (count the easter eggs too), and the ones made here carry on from there. Opening or pasting HTML that has some fills this in for you.</span></span></td></tr>
+          <tr><th><label for="fb-tl-start">How many translations are in your work before this set?</label></th><td><input type="number" id="fb-tl-start" min="0" step="1" value="0" inputmode="numeric"><span class="tut-help" tabindex="0"><span>If earlier chapters have translations or easter eggs, put how many, so the numbers carry on. Opening or pasting HTML fills this in.</span></span></td></tr>
           <tr><th>Start again</th><td><button type="button" data-act="new">Start a new one</button></td></tr>
         </table>
         <p class="hint">The HTML file can be opened here again to carry on editing your chats. The profiles file has every profile you've used, pasted or made here, so you can open it for the next chapter. It isn't the whole skin: that's 'Download the CSS'.</p>
       </fieldset>
 
       <fieldset>
-        <legend>1. Cast <span class="tut-help" tabindex="0"><span>'Add a character' gives you a new box to fill in. You don't have to add everyone here first: anyone named in a chat's 'Type or paste messages' box is added for you. Press a character's name to fold their box up or open it again.</span></span></legend>
+        <legend>1. Cast <span class="tut-help" tabindex="0"><span>You don't need to add everyone here: anyone named in a 'Type or paste messages' box is added for you. Press a name to fold their box.</span></span></legend>
         <p class="hint">Everyone who sends a message. One-offs are written straight into the chat, so they need no CSS. Profiles keep a character the same in every chat and every app, and the profile CSS goes into your work skin (see <a href="core.html#character-profiles">Character Profiles</a>). The example profiles are already in the skin.</p>
         <p class="hint">For an easier way to make a full character profile, with every option and a preview of it in every app, use the <a href="profile-maker.html">Profile Maker</a>. Then paste or open its CSS here with "+ Add existing profiles".</p>
         <div id="fb-cast"></div>
@@ -242,11 +250,35 @@
         <legend>2. Chats and posts</legend>
         <p class="hint">Each chat or post has its own settings, a list of messages (or tweets, or comments), and a box to type or paste lots of them at once.</p>
         <div class="fb-marks" role="toolbar" aria-label="Bold, italics, translation, easter egg and fake link"><span class="hint">Select some words in any box, then:</span>
-          <span><button type="button" data-act="fmt:bold" aria-label="Bold"><b>B</b></button> <button type="button" data-act="fmt:ital" aria-label="Italics"><i>I</i></button> <button type="button" data-act="fmt:tl">Translation</button> <button type="button" data-act="fmt:egg">Easter egg</button> <button type="button" data-act="fmt:link">Fake link</button><span class="tut-help" tabindex="0"><span>B and I make words bold or italic in messages, posts, captions and comments. With 'Use markdown shortcuts' ticked, four shortcuts work there: *one star* for italics, **two stars** for bold, __two underscores__ for underline and ~~two tildes~~ to cross words out, and B and I put them in for you. To show a real star, underscore or tilde, type \* \_ or \~ instead. Untick it to keep stars, underscores and tildes just as you type them: B and I then put in &lt;i&gt; and &lt;b&gt; tags. Typed tags always work, ticked or not: &lt;i&gt;, &lt;b&gt;, &lt;em&gt;, &lt;strong&gt;, &lt;u&gt;, &lt;s&gt; (crossed out) and &lt;sup&gt; (raised), as long as each one is closed. Anything else shows just as you typed it. Translation, Easter egg and Fake link work in every box of words that shows in the skin: messages, names, titles, times and the rest. They don't go in links, picture or video descriptions, emoji boxes or the cast. Select the words, press a button, then type what they mean (Translation) or the words hidden behind them (Easter egg). Readers see them when they hover over or tap the words. A fake link looks like a link but goes nowhere. To change one, select it in the box and type over it. Story text has these buttons in its own bar. Any alphabet works in either half, like Привет (Russian) or ⴰⵣⵓⵍ (Tifinagh), both meaning Hello, and straight and curly quotes stay just as you type them. In the boxes a translation shows as [[shown words|meaning]] and an easter egg as {{shown words|hidden words}}, so a translation's words can't have ] or | in them, and an easter egg's words can't have } or |.</span></span></span><label class="fb-stars-tick"><input type="checkbox" id="fb-stars" checked> Use markdown shortcuts</label><span class="hint" id="fb-marks-note" role="status"></span></div>
+          <span><button type="button" data-act="fmt:bold" aria-label="Bold" title="Bold"><b>B</b></button> <button type="button" data-act="fmt:ital" aria-label="Italics" title="Italics"><i>I</i></button> <button type="button" data-act="fmt:tl" aria-label="Translation: what the words mean" title="Translation: what the words mean">Translation</button> <button type="button" data-act="fmt:egg" aria-label="Easter egg: words hidden behind them" title="Easter egg: words hidden behind them">Easter egg</button> <button type="button" data-act="fmt:link" aria-label="Fake link: looks like a link, goes nowhere" title="Fake link: looks like a link, goes nowhere">Fake link</button><span class="tut-help" tabindex="0"><span>Select words in any box, then press a button. Readers hover over or tap to see translations and easter eggs. <a href="#fb-more-fmt" class="fb-more-link">More formatting help</a></span></span></span><span class="fb-stars-tick"><label><input type="checkbox" id="fb-stars" checked> Use markdown shortcuts</label><span class="tut-help" tabindex="0"><span>*italics* **bold** __underline__ ~~cross out~~. Type \ before a symbol to keep it. Untick to keep symbols as typed.</span></span></span><span class="hint" id="fb-marks-note" role="status"></span></div>
+        <details class="fb-more-fmt" id="fb-more-fmt">
+          <summary>More formatting help</summary>
+          <p class="hint">The first five need 'Use markdown shortcuts' ticked. The tags always work.</p>
+          <table>
+            <thead><tr><th scope="col">You type</th><th scope="col">You get</th></tr></thead>
+            <tbody>
+              <tr><td><code>*words*</code></td><td><i>italics</i></td></tr>
+              <tr><td><code>**words**</code></td><td><b>bold</b></td></tr>
+              <tr><td><code>__words__</code></td><td><u>underline</u></td></tr>
+              <tr><td><code>~~words~~</code></td><td><s>crossed out</s></td></tr>
+              <tr><td><code>\*</code> <code>\_</code> <code>\~</code></td><td>a real * _ or ~</td></tr>
+              <tr><td><code>&lt;i&gt;</code> or <code>&lt;em&gt;</code></td><td><i>italics</i></td></tr>
+              <tr><td><code>&lt;b&gt;</code> or <code>&lt;strong&gt;</code></td><td><b>bold</b></td></tr>
+              <tr><td><code>&lt;u&gt;</code></td><td><u>underline</u></td></tr>
+              <tr><td><code>&lt;s&gt;</code></td><td><s>crossed out</s></td></tr>
+              <tr><td><code>&lt;sup&gt;</code></td><td><sup>raised</sup></td></tr>
+              <tr><td><code>[[shown|meaning]]</code></td><td>a translation (the shown words can't have ] or |)</td></tr>
+              <tr><td><code>{{shown|hidden}}</code></td><td>an easter egg (the shown words can't have } or |)</td></tr>
+              <tr><td><code>&lt;&lt;words&gt;&gt;</code></td><td>a fake link</td></tr>
+            </tbody>
+          </table>
+          <p class="hint">Close every tag, like &lt;i&gt;words&lt;/i&gt;. Any other tag shows just as you typed it.</p>
+          <p class="hint">Translation, Easter egg and Fake link work in every box that shows in the skin, but not in links, picture or video descriptions, emoji boxes or the cast. To change one, select it and type over it. Story text has its own bar.</p>
+        </details>
         <div id="fb-blocks"></div>
         <div class="fb-add">
-          <p class="fb-add-story"><button type="button" class="fb-plus" data-act="add:text" aria-label="Add story text">+</button> Story text <span class="tut-help" tabindex="0"><span>A box for the story itself, between the chats. It's much simpler than AO3's text editor, but you can type or paste in basic text, like paragraphs, bold and italics, so you can see and test the full story with its chats if you want to.</span></span></p>
-          <p class="tut-lab"><span class="fb-ex-h">Add a chat or post</span><span class="tut-help" tabindex="0"><span>Pick the app, what kind of chat or post, and which look (for apps with older looks, like a 2012 tweet). The + adds it, already set to that look. You can have as many as you like, and the arrows at the top of each one move it up or down.</span></span></p>
+          <p class="fb-add-story"><button type="button" class="fb-plus" data-act="add:text" aria-label="Add story text">+</button> Story text <span class="tut-help" tabindex="0"><span>A simple box for the story between the chats: paragraphs, bold and italics. Handy for checking the whole chapter.</span></span></p>
+          <p class="tut-lab"><span class="fb-ex-h">Add a chat or post</span><span class="tut-help" tabindex="0"><span>Pick the app, the kind of chat or post, and the look, then press +. The arrows on each one move it up or down.</span></span></p>
           <div class="fb-adder">
             <div><label for="fb-add-app">App</label><select id="fb-add-app"></select></div>
             <div><label for="fb-add-kind">What</label><select id="fb-add-kind"></select></div>
@@ -262,11 +294,11 @@
       <h3>Preview <span class="tut-help" tabindex="0"><span>This is how your chats look with the default megaskin. It changes as you type.</span></span></h3>
       <div class="fb-preview"><div id="workskin"></div></div>
 
-      <h3>3. Copy <span class="tut-help" tabindex="0"><span>'Copy the HTML' copies the code for all your chats in one go, ready to paste. You can also type or paste in the HTML box, like a chapter copied from its 'Edit' page on AO3: story text and the chats made with the Megaskin are read back into the boxes on the left, and everything else is kept just as it was. For best results, open or paste your profiles' CSS before the HTML. The 'Profile CSS' box has every profile you've pasted, opened, made or changed, and only shows up once there is one. Profiles made or changed here only get the CSS for the apps in your chats, to keep your work skin short. The <a href="index.html">tutorial</a> explains where each one goes.</span></span></h3>
+      <h3>3. Copy <span class="tut-help" tabindex="0"><span>'Copy the HTML' copies it all, ready for AO3. Paste a chapter's HTML here to edit its chats (add profiles first). The <a href="index.html">tutorial</a> shows where each goes.</span></span></h3>
       <p id="fb-copy"><button type="button" data-act="copy-html">Copy the HTML</button></p>
       <textarea id="fb-html" aria-label="HTML" spellcheck="false"></textarea>
       <p class="hint" id="fb-html-status" role="status"></p>
-      <p id="fb-skin"><button type="button" data-act="copy-skin">Copy the CSS</button> <button type="button" data-act="save-skin">Download the CSS</button> <span class="tut-help" tabindex="0"><span>A whole work skin for these chats, ready to paste into the CSS box of a work skin on AO3. It only has the parts your chats use: the core, the apps and looks you've built, light or dark mode if your chats only use one, and your characters' profiles. Add a chat in another app later? Copy it again. For a skin with every app, or ones you pick, use the <a href="skin-builder.html">Skin Builder</a>.</span></span></p>
+      <p id="fb-skin"><button type="button" data-act="copy-skin">Copy the CSS</button> <button type="button" data-act="save-skin">Download the CSS</button> <span class="tut-help" tabindex="0"><span>A work skin with only what your chats use. Paste it into a work skin's CSS box on AO3. For every app, use the <a href="skin-builder.html">Skin Builder</a>.</span></span></p>
       <p class="hint" id="fb-skin-status" role="status"></p>
       <p><button type="button" data-act="css-paste">Manually add profile</button> <span class="tut-help" tabindex="0"><span>This does the same as '+ Add existing profiles' under Cast.</span></span></p>
       <div id="fb-css-wrap">
@@ -311,6 +343,19 @@ Tutorial([
   { title: "Copy the CSS", target: "#fb-skin",
     text: "<p>Press <b>'Copy the CSS'</b> for a work skin with just what your chats use. On AO3, go to Dashboard &gt; Skins &gt; Create Work Skin, paste it into the CSS box and submit. Then pick it under Associations when you post.</p><p>Added a chat in another app? Copy it again, as the skin only has the apps you've used. That's it, you've made a chat!</p>" }
 ]);
+</script>
+<script>
+// "More formatting help" in the bar's help opens the table under the bar
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest(".fb-more-link");
+  if (!a) return;
+  e.preventDefault();
+  var d = document.getElementById("fb-more-fmt");
+  d.open = true;
+  if (document.activeElement) document.activeElement.blur();
+  d.scrollIntoView({ block: "start", behavior: "smooth" });
+  d.querySelector("summary").focus({ preventScroll: true });
+});
 </script>
 <script src="kudos.js?v=1"></script>
 </body>

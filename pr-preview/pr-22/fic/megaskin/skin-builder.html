@@ -94,7 +94,7 @@
       </fieldset>
 
       <fieldset id="profiles-box">
-        <legend>Your profiles <span class="tut-help" tabindex="0"><span>Paste the CSS for your characters here: the profiles from the Profile Maker, or the CSS file the Fic Builder saves. If you paste a whole skin, only its profiles are kept. Leave it empty for a skin with no profiles: one-off characters need none.</span></span></legend>
+        <legend>Your profiles <span class="tut-help" tabindex="0"><span>Paste your characters' CSS: profiles from the Profile Maker, or the Fic Builder's CSS file. Leave it empty if you only use one-off characters.</span></span></legend>
         <p class="hint">Profiles are optional. They're shortcuts for characters who show up a lot, so their name, picture and handles are set once and used in every chat and app. Make them in the <a href="profile-maker.html">Profile Maker</a>. Everyone else, like a crowd of one-tweet accounts, can be a one-off, typed straight into the chat with no CSS. Your chats look the same either way. Need a new profile later? Paste it at the end of your skin on AO3, no need to make the skin again.</p>
         <textarea id="profiles" aria-label="Your profiles" placeholder="/* PROFILE: Stan */&#10;#workskin .pfp.pfp-stan { ... }"></textarea>
         <p><label>Or open a CSS file: <input type="file" id="open-css" accept=".css,text/css,text/plain"></label></p>
@@ -103,7 +103,7 @@
       </fieldset>
 
       <fieldset id="mode-box">
-        <legend>Light and dark <span class="tut-help" tabindex="0"><span>Only using one mode in your fic? 'Only light mode' leaves out every dark mode rule. 'Only dark mode' leaves out the light colours that dark mode replaces anyway. Either way the skin is shorter.</span></span></legend>
+        <legend>Light and dark <span class="tut-help" tabindex="0"><span>Using only one mode? 'Only light mode' or 'Only dark mode' leaves out the rules you don't need, so the skin is shorter.</span></span></legend>
         <label><input type="radio" name="mode" value="both" checked> Both</label>
         <label><input type="radio" name="mode" value="light"> Only light mode</label>
         <label><input type="radio" name="mode" value="dark"> Only dark mode</label>
@@ -115,8 +115,8 @@
     <div class="sb-out">
       <h3>Your skin <span class="tut-help" tabindex="0"><span>This is the whole skin, made from what you've picked. It changes as you go. Copy all of it, from the first /* to the last */.</span></span></h3>
       <p><button type="button" id="copy">Copy the skin</button> <button type="button" id="save">Download the skin</button> <span id="copied"></span></p>
-      <p><label><input type="checkbox" id="bare"> Without the notes (as AO3 saves it) <span class="tut-help" tabindex="0"><span>Takes out all the notes between /* and */, like AO3 does when you save the skin. Copy and Download then give you this shorter skin. Leave it unticked if you're saving the CSS for yourself and want the notes to show what each part does.</span></span></label></p>
-      <p><label><input type="checkbox" id="examples"> Include the example profiles (for testing) <span class="tut-help" tabindex="0"><span>Adds the tutorial's example profiles (Stan, Rose, Ilya and the rest) at the end of the skin, so the tutorial's examples look right in your fic. Leave it unticked for a skin with only your own characters.</span></span></label></p>
+      <p><label><input type="checkbox" id="bare"> Without the notes (as AO3 saves it) <span class="tut-help" tabindex="0"><span>Takes out the notes between /* and */, like AO3 does on save. Leave it unticked to keep the notes that say what each part does.</span></span></label></p>
+      <p><label><input type="checkbox" id="examples"> Include the example profiles (for testing) <span class="tut-help" tabindex="0"><span>Adds the tutorial's example profiles (Stan, Rose, Ilya and more), so copied examples look right. Leave it unticked for only your own characters.</span></span></label></p>
       <p class="hint" id="notes-hint">All the notes between /* and */ are taken out by AO3 when you save the skin, so the skin you see on AO3 will be a lot shorter than this. That's normal. Keep a copy of this one if you want the notes.</p>
       <p class="hint" id="size"></p>
       <textarea id="skin" aria-label="Your skin" readonly></textarea>
