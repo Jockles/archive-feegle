@@ -234,7 +234,7 @@
       var slug = m[1];
       if (out.some(function (p) { return p[0] === slug; })) continue;
       var n = css.match(new RegExp("#workskin \\.name\\.pfp-" + slug + "::before \\{ content: \"((?:[^\"\\\\]|\\\\.)*)\"")); // their main name
-      out.push([slug, n ? n[1].replace(/\\(.)/g, "$1") : slug]);
+      out.push([slug, n ? MP.unstr(n[1]) : slug]);
     }
     return out;
   }
@@ -279,8 +279,14 @@
   function slugOf(c) {
     if (!c) return "";
     if (c.kind === "example") return c.example;
-    if (c.kind === "new") return MP.slugify(c.prof.slug || c.name) || "character";
-    return "";
+    if (c.kind !== "new") return "";
+    if (c.prof.slug && MP.slugify(c.prof.slug)) return MP.slugify(c.prof.slug);
+    // made from the name: a second character whose name gives the same label (or none, like a name
+    // that's only emoji) gets -2, -3... so two characters never share a profile
+    var auto = function (o) { return o.kind === "new" && !MP.slugify(o.prof.slug || "") ? MP.slugify(o.name) || "character" : ""; };
+    var base = auto(c), n = 1;
+    S.cast.slice(0, S.cast.indexOf(c)).forEach(function (o) { if (auto(o) === base) n++; });
+    return n > 1 ? base + "-" + n : base;
   }
   function nameOf(c) {
     if (!c) return "Someone";
@@ -293,7 +299,7 @@
   }
   function initials(c) {
     if (c.initials.trim()) return c.initials.trim();
-    return nameOf(c).split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase();
+    return MP.initials(nameOf(c)); // skips words that start with an emoji or symbol
   }
   // whose phone the chat being made is on, so the hidden names match what they have someone saved as
   var povOwner = "";
@@ -2991,7 +2997,7 @@
     // the app boxes, with a circle colour only where it's ticked on
     var apps = {};
     Object.keys(p.apps || {}).forEach(function (k) { var x = p.apps[k] || {}; apps[k] = { pic: x.pic, name: x.name, handle: x.handle, col: x.colon ? x.col : "" }; });
-    return { name: c.name, slug: p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, handle: p.handle,
+    return { name: c.name, slug: c.kind === "new" ? slugOf(c) : p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, handle: p.handle,
       email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, alts: p.alts || [], saved: p.saved, accounts: p.accounts,
       wallcol: p.wallcolon ? p.wallcol : "", wallcolDefault: p.wallcol, wallpic: p.wallpic };
   }
