@@ -738,7 +738,7 @@
 <h4 id="s6-1-3">6.1.3 A Chat with Calls and a Wallpaper</h4>
 
 <div class="mob wa">
-  <p class="wa-wall"><img src="https://images.squidge.org/images/2026/12/05/Cat1.jpg" alt=""></p>
+  <p class="chat-wall"><img src="https://images.squidge.org/images/2026/12/05/Cat1.jpg" alt=""></p>
   <p class="mob-header">
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
@@ -809,7 +809,7 @@
 <summary>The full HTML for this chat</summary>
 
 <pre><code>&lt;div class="mob wa"&gt;
-  &lt;p class="wa-wall"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat1.jpg" alt=""&gt;&lt;/p&gt;
+  &lt;p class="chat-wall"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat1.jpg" alt=""&gt;&lt;/p&gt;
   &lt;p class="mob-header"&gt;
     &lt;span class="back"&gt;
       &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
@@ -1135,10 +1135,10 @@
 <details>
 <summary>Options: a one-off wallpaper in the HTML</summary>
 
-<p>For a picture you only want on one chat, you don't need to touch the CSS at all. Put a <code>wa-wall</code> paragraph with your picture tag in it as the very first thing inside the container, before the header:</p>
+<p>For a picture you only want on one chat, you don't need to touch the CSS at all. Put a <code>chat-wall</code> paragraph with your picture tag in it as the very first thing inside the container, before the header:</p>
 
 <div class="mob wa">
-  <p class="wa-wall"><img src="https://images.squidge.org/images/2026/12/05/Cat1.jpg" alt=""></p>
+  <p class="chat-wall"><img src="https://images.squidge.org/images/2026/12/05/Cat1.jpg" alt=""></p>
   <p class="mob-header">
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
@@ -1161,7 +1161,7 @@
 </div>
 
 <pre><code>&lt;div class="mob wa"&gt;
-  &lt;p class="wa-wall"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat1.jpg" alt=""&gt;&lt;/p&gt;
+  &lt;p class="chat-wall"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat1.jpg" alt=""&gt;&lt;/p&gt;
   &lt;p class="mob-header"&gt;
     &lt;span class="back"&gt;
       &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
@@ -1183,7 +1183,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The picture fills the whole chat behind the header, the messages and the message bar, and anything that doesn't fit gets cropped off the edges, keeping the middle of the picture in view. Leave the alt text empty (<code>alt=""</code>), since it's only decoration, and screen readers will skip over it.</p>
+<p>The picture fills the whole chat behind the header, the messages and the message bar, and anything that doesn't fit gets cropped off the edges, keeping the middle of the picture in view. Leave the alt text empty (<code>alt=""</code>), since it's only decoration, and screen readers will skip over it. The older word, <code>wa-wall</code>, still works. <code>chat-wall</code> works in Twitter/X and Instagram DMs too.</p>
 
 </details>
 

@@ -122,7 +122,7 @@
 
 <h3 id="s7-2">7.2 How the Module is Laid Out</h3>
 
-<p>It's in the same order as every module - the main rules, then Links and Dark theme - with one extra section on the end: <strong>Wallpapers</strong>, for a one-off wallpaper in the HTML. The <code>bg-</code> wallpapers, like <code>bg-sage</code>, are in the core, because Twitter/X and Instagram DMs use them too. After the wallpapers come the Icons.</p>
+<p>It's in the same order as every module - the main rules, then Links and Dark theme - with one extra section on the end: <strong>Wallpapers</strong>, which lifts the chat on top of a one-off picture. The wallpapers themselves, like <code>bg-sage</code> and <code>chat-wall</code>, are in the core, because Twitter/X and Instagram DMs use them too. After the wallpapers come the Icons.</p>
 
 <h3 id="s7-3">7.3 The Container</h3>
 
@@ -208,45 +208,13 @@
 
 <h4 id="s7-3-3">7.3.3 Wallpapers</h4>
 
-<p>The <code>bg-</code> wallpapers, from <code>bg-sage</code> to your own pictures in <code>bg-image1</code>, are in the core, because the same words work in Twitter/X and Instagram DMs too. They're explained in <a href="core-css.html#s3-16">Chat Wallpapers</a>. This section of the WhatsApp module only holds the one-off wallpaper in the HTML.</p>
-
-<details>
-<summary>How it works: a one-off wallpaper in the HTML</summary>
-
-<p><strong>A one-off wallpaper in the HTML</strong> uses these rules instead:</p>
-
 <pre><code>#workskin .mob.wa { position: relative; }
-
-#workskin .wa .wa-wall {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  margin: 0;
-  overflow: hidden;
-}
-
-#workskin .wa .wa-wall img {
-  position: absolute;
-  top: -9999px;
-  right: -9999px;
-  bottom: -9999px;
-  left: -9999px;
-  margin: auto;
-  min-width: 100%;
-  min-height: 100%;
-  max-width: none;
-  max-height: none;
-}
 
 #workskin .wa .mob-header,
 #workskin .wa .mob-body,
 #workskin .wa .footer { position: relative; }</code></pre>
 
-<p>The <code>wa-wall</code> box is pinned to all four edges of the chat with <code>position: absolute</code>, and <code>overflow: hidden</code> crops anything that sticks out. The picture inside is told to be at least as wide and as tall as the chat, keeping its shape, and the huge minus numbers with <code>margin: auto</code> centre it. The last rule gives the header, messages and message bar a <code>position</code> too, which lifts them on top of the picture.</p>
-
-</details>
+<p>The wallpapers are in the core, because the same words work in Twitter/X and Instagram DMs too: the <code>bg-</code> words, from <code>bg-sage</code> to your own pictures in <code>bg-image1</code>, and a one-off <code>chat-wall</code> picture in the HTML. They're explained in <a href="core-css.html#s3-16">Chat Wallpapers</a>. These two rules are WhatsApp's part: they give the chat and its header, messages and message bar a <code>position</code>, which lifts them on top of a <code>chat-wall</code> picture.</p>
 
 <h4 id="s7-3-4">7.3.4 Footer</h4>
 
@@ -849,7 +817,7 @@
   <li><strong>Calls:</strong> <code>call</code>, <code>length</code>, and the <code>ic-wa-call</code> and <code>ic-wa-video</code> icons.</li>
   <li><strong>Contact cards:</strong> <code>contact</code>, <code>wa-contact</code> and <code>wa-contact-btn</code>.</li>
   <li><strong>Forwarded label:</strong> <code>fwd</code> and <code>ic-forward</code>.</li>
-  <li><strong>Wallpapers:</strong> the one-off wallpaper rules, if you don't use <code>wa-wall</code>.</li>
+  <li><strong>Wallpapers:</strong> the two rules, if you don't use <code>chat-wall</code>.</li>
 </ul>
 
 <p>Leave the window, bubbles, time and theme blocks, which everything else depends on.</p>

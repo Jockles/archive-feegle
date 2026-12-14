@@ -92,7 +92,7 @@
 
 <ul>
   <li><strong>iMessage</strong> is the plain order, with no Scrolling, because it uses the core's.</li>
-  <li><strong>WhatsApp</strong> has Wallpapers after the themes, for a one-off wallpaper in the HTML. The <code>bg-</code> wallpapers are in the core, in <a href="#heading">Chat Wallpapers</a>, because Twitter/X and Instagram DMs use them too.</li>
+  <li><strong>WhatsApp</strong> has Wallpapers after the themes, with the rules that lift the chat on top of a one-off picture. The wallpapers themselves are in the core, in <a href="#heading">Chat Wallpapers</a>, because Twitter/X and Instagram DMs use them too.</li>
   <li><strong>Grindr</strong> goes the box, the chat, a profile, then people nearby. It has no Dark theme, because Grindr is always dark.</li>
   <li><strong>Twitter/X</strong> has its DMs in a part of their own after the tweets, because a DM is a chat, not a post. It has Scrolling because a tweet has no <code>mob-body</code> for the core's scrolling to use.</li>
   <li><strong>Classic Twitter</strong> is two blocks, one for each era. Each goes tweet, opened tweet, then app screen, because a tweet on its own is how they're used most. The link colours are in with the tweet, and 2012-15 has no themes, because Twitter had no night mode yet.</li>
@@ -975,24 +975,74 @@
 </details>
 
 <details>
+<summary>Options: a one-off picture in the HTML</summary>
+
+<p>For a picture you only want behind one chat, put a <code>chat-wall</code> paragraph with the picture in it as the very first thing in the chat: <code>&lt;p class=&quot;chat-wall&quot;&gt;&lt;img src=&quot;LINK&quot; alt=&quot;&quot;&gt;&lt;/p&gt;</code>. It works in WhatsApp, Twitter/X DMs and Instagram DMs, and needs no CSS of your own. WhatsApp's older word for it, <code>wa-wall</code>, still works. These are the rules:</p>
+
+<pre><code>#workskin .twdm:has(&gt; .chat-wall),
+#workskin .igdm:has(&gt; .chat-wall) { position: relative; }
+
+#workskin .wa .wa-wall,
+#workskin .wa .chat-wall,
+#workskin .twdm .chat-wall,
+#workskin .igdm .chat-wall {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+#workskin .wa .wa-wall img,
+#workskin .wa .chat-wall img,
+#workskin .twdm .chat-wall img,
+#workskin .igdm .chat-wall img {
+  position: absolute;
+  top: -9999px;
+  right: -9999px;
+  bottom: -9999px;
+  left: -9999px;
+  margin: auto;
+  min-width: 100%;
+  min-height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+#workskin .twdm:has(&gt; .chat-wall) &gt; *,
+#workskin .igdm:has(&gt; .chat-wall) &gt; * { position: relative; }
+
+#workskin .twdm:has(&gt; .chat-wall) &gt; .chat-wall,
+#workskin .igdm:has(&gt; .chat-wall) &gt; .chat-wall { position: absolute; }</code></pre>
+
+<p>The <code>chat-wall</code> box is pinned to all four edges of the chat with <code>position: absolute</code>, and <code>overflow: hidden</code> crops anything that sticks out. The picture inside is told to be at least as wide and as tall as the chat, keeping its shape, and the huge minus numbers with <code>margin: auto</code> centre it. <code>:has(&gt; .chat-wall)</code> means "a chat with a chat-wall in it", so only those chats give everything else in them a <code>position</code> too, which lifts it on top of the picture. WhatsApp does that lifting in its own module.</p>
+
+</details>
+
+<details>
 <summary>How it works: readable grey words on a wallpaper</summary>
 
-<p>WhatsApp already puts its date lines on little boxes. Twitter/X and Instagram DMs don't, so on a wallpaper their small grey words - date lines, "Edited", "Seen" and Instagram's shared-story boxes - get a see-through white box behind them, or a see-through black one in dark mode, so they can be read on any colour or picture:</p>
+<p>WhatsApp already puts its date lines on little boxes. Twitter/X and Instagram DMs don't, so on a wallpaper their small grey words - date lines, "Edited", "Seen", Instagram's "replied to you" lines and its shared-story boxes - get a see-through white box behind them, so they can be read on any colour or picture. Dark mode has a matching rule with a see-through black box:</p>
 
 <pre><code>#workskin div.mob.twdm[class*=" bg-"] .mob-sys,
-#workskin div.mob.twdm[class*=" pov-"] .mob-sys,
 #workskin div.mob.twdm[class*=" bg-"] .edited,
-#workskin div.mob.twdm[class*=" pov-"] .edited,
 #workskin div.mob.twdm[class*=" bg-"] .status,
-#workskin div.mob.twdm[class*=" pov-"] .status,
 #workskin div.mob.igdm[class*=" bg-"] .mob-sys,
-#workskin div.mob.igdm[class*=" pov-"] .mob-sys,
 #workskin div.mob.igdm[class*=" bg-"] .edited,
-#workskin div.mob.igdm[class*=" pov-"] .edited,
 #workskin div.mob.igdm[class*=" bg-"] .status,
-#workskin div.mob.igdm[class*=" pov-"] .status,
 #workskin div.mob.igdm[class*=" bg-"] .igdm-shared,
-#workskin div.mob.igdm[class*=" pov-"] .igdm-shared {
+#workskin div.mob.igdm[class*=" bg-"] .reply,
+#workskin div.mob.twdm:has(&gt; .chat-wall) .mob-sys,
+#workskin div.mob.twdm:has(&gt; .chat-wall) .edited,
+#workskin div.mob.twdm:has(&gt; .chat-wall) .status,
+#workskin div.mob.igdm:has(&gt; .chat-wall) .mob-sys,
+#workskin div.mob.igdm:has(&gt; .chat-wall) .edited,
+#workskin div.mob.igdm:has(&gt; .chat-wall) .status,
+#workskin div.mob.igdm:has(&gt; .chat-wall) .igdm-shared,
+#workskin div.mob.igdm:has(&gt; .chat-wall) .reply {
   display: table;
   padding: 0.2em 0.6em;
   border-radius: 8px;
@@ -1000,12 +1050,12 @@
   opacity: 1;
 }</code></pre>
 
-<p><code>[class*=&quot; bg-&quot;]</code> means "a chat with a class starting <code>bg-</code>", so it covers every wallpaper, including ones you add yourself. <code>[class*=&quot; pov-&quot;]</code> does the same for a phone owner's wallpaper. Twitter/X's message bar and the buttons along the bottom keep the chat's own colour under them:</p>
+<p><code>[class*=&quot; bg-&quot;]</code> means "a chat with a class starting <code>bg-</code>", so it covers every wallpaper word, including ones you add yourself, and <code>:has(&gt; .chat-wall)</code> covers a one-off picture. A chat with neither stays plain. A phone owner's wallpaper from their profile doesn't switch these on, so a profile that gives Twitter/X or Instagram DMs a wallpaper adds its own boxes. Twitter/X's message bar and the buttons along the bottom keep the chat's own colour under them:</p>
 
 <pre><code>#workskin div.mob.twdm[class*=" bg-"] .footer,
-#workskin div.mob.twdm[class*=" pov-"] .footer,
 #workskin div.mob.twdm[class*=" bg-"] .nav,
-#workskin div.mob.twdm[class*=" pov-"] .nav { background-color: #ffffff; }</code></pre>
+#workskin div.mob.twdm:has(&gt; .chat-wall) .footer,
+#workskin div.mob.twdm:has(&gt; .chat-wall) .nav { background-color: #ffffff; }</code></pre>
 
 </details>
 
