@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="../../style.css?v=a160259f">
   <script src="../../theme.js?v=c50fd7c2"></script>
   <link rel="stylesheet" href="megaskin.css?v=cbc89121">
-  <link rel="stylesheet" href="css/example-profiles.css?v=d286c54a" id="examples-file">
+  <link rel="stylesheet" href="css/example-profiles.css?v=bc01ed86" id="examples-file">
   <style id="examples"></style>
   <link rel="stylesheet" href="tutorial.css?v=17">
   <style id="live-profile"></style>
@@ -202,7 +202,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=22"></script>
+<script src="profile-css.js?v=23"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -448,7 +448,7 @@ Tutorial([
   fetch("css/example-profiles.css").then(function (r) { return r.ok ? r.text() : ""; }, function () { return ""; }).then(function (t) { exCSS = t; if (t) update(); });
 
   function update() {
-    if (!slugTouched) $("slug").value = slugify($("name").value);
+    if (!slugTouched) $("slug").value = slugify($("name").value) || ($("name").value.trim() ? "character" : ""); // a name with no a-z letters, like Привет or only emoji
     var r = build();
     $("live-profile").textContent = r.css;
     // the example profiles, minus the one with this name, so it doesn't show through

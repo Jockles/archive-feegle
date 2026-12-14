@@ -43,13 +43,19 @@
   function checks(n) { return CHECKS[n] ? "background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-" + n + ".png); padding-right: " + CHECKS[n] + ";" : "background-image: none; padding-right: 0;"; }
 
   // keep values safe inside CSS
-  // a CSS string, kept to plain ASCII: anything else (é, Привет, emoji) is written as a hex escape
-  // with a space after it, like "Rose \1F338  Kim", so nothing can mangle it on the way to AO3
+  // a CSS string, kept to plain ASCII: anything else (é, Привет, emoji) is written as a hex escape,
+  // like "Rose \1F338\20 Kim". A space right after an escape is written as \20 too, and an escape
+  // gets one space after it before ordinary text, so a name never needs two spaces in a row
+  // (AO3 could squash them into one)
   function str(v) {
-    var out = "";
+    var out = "", esc = false;
     for (var ch of v.replace(/[\r\n]+/g, " ")) {
       var n = ch.codePointAt(0);
-      out += ch === "\\" ? "\\\\" : ch === '"' ? '\\"' : n > 126 || n < 32 ? "\\" + n.toString(16).toUpperCase() + " " : ch;
+      if (n > 126 || n < 32 || (esc && ch === " ")) { out += "\\" + n.toString(16).toUpperCase(); esc = true; continue; }
+      var bit = ch === "\\" ? "\\\\" : ch === '"' ? '\\"' : ch;
+      if (esc && bit.charAt(0) !== "\\") out += " "; // ends the escape before ordinary text
+      out += bit;
+      esc = false;
     }
     return '"' + out + '"';
   }
