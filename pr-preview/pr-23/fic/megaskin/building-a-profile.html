@@ -25,6 +25,8 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=62d8c9f1">
   <script src="../../theme.js?v=c50fd7c2"></script>
+  <link rel="stylesheet" href="megaskin.css?v=34a76398">
+  <link rel="stylesheet" href="css/example-profiles.css?v=eaeb4365">
 </head>
 <body>
 <header>
@@ -58,7 +60,7 @@
   <div class="fic">
 <p>Everything a Megaskin character profile can do, written out by hand, a line at a time. The <a href="profile-maker.html">Profile Maker</a> writes all of this for you, so you only need this page if you'd like to know how it works, change a profile by hand, or do something the Profile Maker doesn't. There's a shorter version in <a href="core.html#character-profiles">Character Profiles</a>, in the Core chapter.</p>
 
-<p>The examples use Luca, who has a bit of everything. The links are made up, so swap in your own.</p>
+<p>The examples use Luca, who has a bit of everything. The links up to Advanced profile options are made up, so swap in your own.</p>
 
 <h3 id="contents">Contents</h3>
 <ul>
@@ -75,7 +77,7 @@
     <li><a href="#tumblr">Tumblr: checkmarks and square pictures</a></li>
     <li><a href="#walls">Their phone&#x27;s wallpaper</a></li>
     <li><a href="#emoji">Emojis and accents</a></li>
-    <li><a href="#full">Luca&#x27;s whole profile</a></li>
+    <li><a href="#advanced">Advanced profile options</a>: Luca's whole profile, a piece at a time</li>
 </ul>
 
 <h3 id="where">Where profiles go</h3>
@@ -140,26 +142,26 @@
 </details>
 
 <h3 id="saved">Saved as: names on someone&#x27;s phone</h3>
-<p>When a chat is on one character's phone, add <code>pov-</code> and their profile name to the chat's top line, like <code>&lt;div class="mob wa pov-shane"&gt;</code>. Then everyone else can show up the way that character has them saved. This goes in the profile of the person being named, so everything about Luca is in Luca's block:</p>
-<pre><code>#workskin .pov-shane .name.pfp-luca::before { content: "Cat Guy"; }</code></pre>
+<p>When a chat is on one character's phone, add <code>pov-</code> and their profile name to the chat's top line, like <code>&lt;div class="mob wa pov-ilya"&gt;</code>. Then everyone else can show up the way that character has them saved. This goes in the profile of the person being named, so everything about Luca is in Luca's block:</p>
+<pre><code>#workskin .pov-ilya .name.pfp-luca::before { content: "Rookie"; }</code></pre>
 <p>A picture works the same way. For a contact saved without a photo, take the picture away and give the circle a colour and letters:</p>
-<pre><code>#workskin .pov-shane .pfp.pfp-luca { background-image: none; background-color: #3a7bd5; color: #000000; }
-#workskin .pov-shane .pfp.pfp-luca::before { display: flex; content: "CG"; }</code></pre>
+<pre><code>#workskin .pov-ilya .pfp.pfp-luca { background-image: none; background-color: #3a7bd5; color: #000000; }
+#workskin .pov-ilya .pfp.pfp-luca::before { display: flex; content: "R"; }</code></pre>
 
 <h3 id="alts">Generic alts</h3>
-<p>A generic alt is a whole other look for a character that works in every app: a new picture (or a circle with initials), a different name, handle or name colour. It's for a character who changes partway through the fic: a new picture after a haircut, a new name after they go pro. Give each one <code>alt-</code> and a name, like <code>alt-1</code>, <code>alt-2</code>, or one you'll remember, like <code>alt-pro</code>. Fill in only what's different. Everything else comes from the main profile.</p>
-<pre><code>#workskin .pfp.pfp-luca.alt-pro { background-image: url(https://example.com/pro.jpg); }
-#workskin .pfp.pfp-luca.alt-pro::before { display: none; }
-#workskin .name.pfp-luca.alt-pro::before { content: "Luca Haas"; }
-#workskin .handle.pfp-luca.alt-pro::after { content: "lucahaas"; }
-#workskin .wa .who.pfp-luca.alt-pro, #workskin .wa .quote:has(.pfp-luca.alt-pro) b, #workskin .dc .who.pfp-luca.alt-pro, #workskin .dc .chat-name.pfp-luca.alt-pro { color: #1565c0; }
-#workskin .wa .quote:has(.pfp-luca.alt-pro) { border-left-color: #1565c0; }
-#workskin .wa.theme-dark .who.pfp-luca.alt-pro, #workskin .wa.theme-dark .quote:has(.pfp-luca.alt-pro) b, #workskin .dc.theme-dark .who.pfp-luca.alt-pro, #workskin .dc.theme-dark .chat-name.pfp-luca.alt-pro { color: #90caf9; }
-#workskin .wa.theme-dark .quote:has(.pfp-luca.alt-pro) { border-left-color: #90caf9; }</code></pre>
+<p>A generic alt is a whole other look for a character that works in every app: a new picture (or a circle with initials), a different name, handle or name colour. It's for a character who changes partway through the fic: a new picture after a haircut, or an old look from before they went pro. Give each one <code>alt-</code> and a name, like <code>alt-1</code>, <code>alt-2</code>, or one you'll remember, like <code>alt-juniors</code>. Fill in only what's different. Everything else comes from the main profile.</p>
+<pre><code>#workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://example.com/juniors.jpg); }
+#workskin .pfp.pfp-luca.alt-juniors::before { display: none; }
+#workskin .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }
+#workskin .handle.pfp-luca.alt-juniors::after { content: "eismannluca"; }
+#workskin .wa .who.pfp-luca.alt-juniors, #workskin .wa .quote:has(.pfp-luca.alt-juniors) b, #workskin .dc .who.pfp-luca.alt-juniors, #workskin .dc .chat-name.pfp-luca.alt-juniors { color: #b52fff; }
+#workskin .wa .quote:has(.pfp-luca.alt-juniors) { border-left-color: #b52fff; }
+#workskin .wa.theme-dark .who.pfp-luca.alt-juniors, #workskin .wa.theme-dark .quote:has(.pfp-luca.alt-juniors) b, #workskin .dc.theme-dark .who.pfp-luca.alt-juniors, #workskin .dc.theme-dark .chat-name.pfp-luca.alt-juniors { color: #d48cff; }
+#workskin .wa.theme-dark .quote:has(.pfp-luca.alt-juniors) { border-left-color: #d48cff; }</code></pre>
 <p>In your HTML, add the alt name next to the profile name, from the point it changes. Everything before that keeps the main look:</p>
-<pre><code>&lt;span class="pfp pfp-luca alt-pro"&gt;&lt;/span&gt;
-&lt;span class="name pfp-luca alt-pro"&gt;&lt;/span&gt;</code></pre>
-<p>An alt can be different on one app as well. Add the app the same way as <a href="#apps">One app at a time</a>: <code>#workskin .tw .name.pfp-luca.alt-pro::before</code></p>
+<pre><code>&lt;span class="pfp pfp-luca alt-juniors"&gt;&lt;/span&gt;
+&lt;span class="name pfp-luca alt-juniors"&gt;&lt;/span&gt;</code></pre>
+<p>An alt can be different on one app as well. Add the app the same way as <a href="#apps">One app at a time</a>: <code>#workskin .tw .name.pfp-luca.alt-juniors::before</code></p>
 <p><strong>Older profiles:</strong> an older profile might use <code>alt-pfp1</code>, <code>alt-pfp2</code> and so on for a picture that changes. Those still work exactly as before, so there's no need to change them.</p>
 
 <h3 id="accounts">Extra accounts</h3>
@@ -193,17 +195,16 @@
 <p>For Classic Twitter, use <code>.twc12 .who .name</code> and <code>.twc16 .who .name</code>. An extra account without a tick turns it off: <code>background-image: none; padding-right: 0;</code></p>
 
 <h3 id="tumblr">Tumblr: checkmarks and square pictures</h3>
-<p>The coloured checkmarks after a Tumblr name:</p>
-<pre><code>#workskin .tb .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-2.png); padding-right: 2.15em; }</code></pre>
+<p>The coloured checkmarks after a Tumblr name. This gives Luca's art blog six:</p>
+<pre><code>#workskin .tb .handle.pfp-luca.acc-art::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-6.png); padding-right: 5.75em; }</code></pre>
 <p>Use <code>tb-checks-2.png</code>, <code>-4</code>, <code>-6</code>, <code>-8</code>, <code>-10</code> or <code>-12</code>, with the padding that goes with it: 2.15em, 3.95em, 5.75em, 7.55em, 9.35em or 11.15em.</p>
 <p>Tumblr lets each blog show its picture as a square with rounded corners. This makes Luca's art blog square everywhere it shows up on Tumblr:</p>
 <pre><code>#workskin .tb .pfp.pfp-luca.acc-art { border-radius: 15%; }</code></pre>
 
 <h3 id="walls">Their phone&#x27;s wallpaper</h3>
-<p>A wallpaper for chats on a character's own phone: any chat with their <code>pov-</code> name on its top line. A colour, a gradient or a picture all work, in WhatsApp, Twitter/X DMs and Instagram DMs:</p>
-<pre><code>#workskin .mob.wa.pov-luca { background: #d5e6d0; }
-#workskin .mob.twdm.pov-luca { background: linear-gradient(#fdf1d6, #f6d5c2); }
-#workskin .mob.igdm.pov-luca { background-color: #222222; background-image: url(https://example.com/w.jpg); background-size: cover; background-position: center; }</code></pre>
+<p>A wallpaper for chats on a character's own phone: any chat with their <code>pov-</code> name on its top line. A colour, a gradient or a picture all work, in WhatsApp, Twitter/X DMs and Instagram DMs. Luca's is a gradient on Twitter/X:</p>
+<pre><code>#workskin .mob.twdm.pov-luca { background: linear-gradient(#ff0076, #0044fa); }</code></pre>
+<p>For WhatsApp or Instagram, use <code>.mob.wa.pov-luca</code> or <code>.mob.igdm.pov-luca</code> instead.</p>
 <p>A <code>bg-</code> word on a chat, like <code>bg-sage</code>, still beats it.</p>
 <details>
 <summary>Readable grey words on Twitter/X and Instagram</summary>
@@ -223,63 +224,476 @@
 <pre><code>#workskin .name.pfp-rose::before { content: "Rose \1F338\20 Landry"; }</code></pre>
 <p>Some emojis are made of more than one code, like the rainbow flag 🏳️‍🌈, which is <code>\1F3F3\FE0F\200D\1F308</code>. Codes next to each other, or at the very end, need nothing between them.</p>
 
-<h3 id="full">Luca&#x27;s whole profile</h3>
-<p>Here's every line from this page together, in order, the way the Profile Maker writes them:</p>
+<h3 id="advanced">Advanced profile options</h3>
+<p>Everything on this page can go in one profile, and the lines all work together. Here's Luca's whole profile, the one the tutorial's examples use, and then a piece at a time, with the HTML that shows each part. The examples below use this profile.</p>
 <details>
-<summary>Show the whole profile</summary>
+<summary>Luca's whole profile</summary>
 <pre><code>/* PROFILE: Luca */
-#workskin .pfp.pfp-luca { background-image: url(https://example.com/luca.jpg); }
-#workskin .pfp.pfp-luca::before { content: "LH"; }
-#workskin .tw .pfp.pfp-luca, #workskin .tw-reply .pfp.pfp-luca, #workskin .twdm .pfp.pfp-luca, #workskin .twc12 .pfp.pfp-luca, #workskin .twc16 .pfp.pfp-luca { background-image: url(https://example.com/luca-cat.jpg); }
-#workskin .dc .pfp.pfp-luca { background-image: none; background-color: #5865f2; color: #ffffff; }
-#workskin .tw .pfp.pfp-luca::before, #workskin .tw-reply .pfp.pfp-luca::before, #workskin .twdm .pfp.pfp-luca::before, #workskin .twc12 .pfp.pfp-luca::before, #workskin .twc16 .pfp.pfp-luca::before { display: none; }
+#workskin .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
+#workskin .tw .pfp.pfp-luca, #workskin .tw-reply .pfp.pfp-luca, #workskin .twdm .pfp.pfp-luca, #workskin .twc12 .pfp.pfp-luca, #workskin .twc16 .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
+#workskin .ig .pfp.pfp-luca, #workskin .igdm .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }
+#workskin .tb .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey.png); }
+#workskin .gm .pfp.pfp-luca, #workskin .mail .pfp.pfp-luca { background-image: linear-gradient(135deg, #f6b26b, #e06666); }
+#workskin .dc .pfp.pfp-luca { background-image: linear-gradient(135deg, #8e7cc3, #6fa8dc); }
 #workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }
 #workskin .wa .quote:has(.pfp-luca) { border-left-color: #1f9e89; }
-#workskin .wa.theme-dark .who.pfp-luca, #workskin .wa.theme-dark .quote:has(.pfp-luca) b { color: #6fd6c3; }
-#workskin .wa.theme-dark .quote:has(.pfp-luca) { border-left-color: #6fd6c3; }
 #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #e8734a; }
 #workskin .dc .dc-tag.pfp-luca::before { content: "\1F431\20 CATS"; }
 #workskin .name.pfp-luca::before { content: "Luca"; }
 #workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before, #workskin .twc12 .name.pfp-luca::before, #workskin .twc16 .name.pfp-luca::before { content: "Luca | cat dad"; }
+#workskin .ig .name.pfp-luca::before, #workskin .igdm .name.pfp-luca::before { content: "Luca and the Cats"; }
+#workskin .dc .name.pfp-luca::before { content: "lucaaa"; }
 #workskin .handle.pfp-luca::after { content: "luca"; }
 #workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after, #workskin .twc12 .handle.pfp-luca::after, #workskin .twc16 .handle.pfp-luca::after { content: "luca_tweets"; }
-#workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after, #workskin .ig .who .handle.pfp-luca::after, #workskin .igdm .chat-name .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
-#workskin .tb .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-2.png); padding-right: 2.15em; }
-/* Luca's generic alt: alt-pro */
-#workskin .pfp.pfp-luca.alt-pro { background-image: url(https://example.com/pro.jpg); }
-#workskin .pfp.pfp-luca.alt-pro::before { display: none; }
-#workskin .name.pfp-luca.alt-pro::before { content: "Luca Haas"; }
-#workskin .handle.pfp-luca.alt-pro::after { content: "lucahaas"; }
-#workskin .wa .who.pfp-luca.alt-pro, #workskin .wa .quote:has(.pfp-luca.alt-pro) b, #workskin .dc .who.pfp-luca.alt-pro, #workskin .dc .chat-name.pfp-luca.alt-pro { color: #1565c0; }
-#workskin .wa .quote:has(.pfp-luca.alt-pro) { border-left-color: #1565c0; }
-#workskin .wa.theme-dark .who.pfp-luca.alt-pro, #workskin .wa.theme-dark .quote:has(.pfp-luca.alt-pro) b, #workskin .dc.theme-dark .who.pfp-luca.alt-pro, #workskin .dc.theme-dark .chat-name.pfp-luca.alt-pro { color: #90caf9; }
-#workskin .wa.theme-dark .quote:has(.pfp-luca.alt-pro) { border-left-color: #90caf9; }
-#workskin .pov-shane .name.pfp-luca::before { content: "Cat Guy"; }
-#workskin .pov-shane .pfp.pfp-luca { background-image: none; background-color: #3a7bd5; color: #000000; }
-#workskin .pov-shane .pfp.pfp-luca::before { display: flex; content: "CG"; }
+#workskin .ig .handle.pfp-luca::after, #workskin .igdm .handle.pfp-luca::after { content: "luca.grams"; }
+#workskin .tb .handle.pfp-luca::after { content: "luca-blogs-things"; }
+#workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
+/* Luca's generic alt: alt-juniors */
+#workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
+#workskin .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }
+#workskin .handle.pfp-luca.alt-juniors::after { content: "eismannluca"; }
+#workskin .wa .who.pfp-luca.alt-juniors, #workskin .wa .quote:has(.pfp-luca.alt-juniors) b, #workskin .dc .who.pfp-luca.alt-juniors, #workskin .dc .chat-name.pfp-luca.alt-juniors { color: #b52fff; }
+#workskin .wa .quote:has(.pfp-luca.alt-juniors) { border-left-color: #b52fff; }
+#workskin .tw .who .name.pfp-luca.alt-juniors::after, #workskin .tw-reply .who .name.pfp-luca.alt-juniors::after, #workskin .twdm .chat-name .name.pfp-luca.alt-juniors::after { background-image: none; padding-right: 0; }
+/* Luca's generic alt: alt-2 */
+#workskin .pfp.pfp-luca.alt-2 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }
+#workskin .wa .who.pfp-luca.alt-2, #workskin .wa .quote:has(.pfp-luca.alt-2) b, #workskin .dc .who.pfp-luca.alt-2, #workskin .dc .chat-name.pfp-luca.alt-2 { color: #d60081; }
+#workskin .wa .quote:has(.pfp-luca.alt-2) { border-left-color: #d60081; }
+#workskin .pov-shane .name.pfp-luca::before { content: "Luca (Ilya's Rookie)"; }
+#workskin .pov-ilya .name.pfp-luca::before { content: "Rookie"; }
+#workskin .pov-rose .name.pfp-luca::before { content: "The baby"; }
 #workskin .email.pfp-luca::after { content: "luca@example.com"; }
-/* Luca's extra Twitter/X account: acc-burner */
-#workskin .tw .pfp.pfp-luca.acc-burner, #workskin .tw-reply .pfp.pfp-luca.acc-burner, #workskin .twdm .pfp.pfp-luca.acc-burner, #workskin .twc12 .pfp.pfp-luca.acc-burner, #workskin .twc16 .pfp.pfp-luca.acc-burner { background-image: url(https://example.com/b.jpg); }
-#workskin .tw .name.pfp-luca.acc-burner::before, #workskin .tw-reply .name.pfp-luca.acc-burner::before, #workskin .twdm .name.pfp-luca.acc-burner::before, #workskin .twc12 .name.pfp-luca.acc-burner::before, #workskin .twc16 .name.pfp-luca.acc-burner::before { content: "hockey fan"; }
-#workskin .tw .handle.pfp-luca.acc-burner::after, #workskin .tw-reply .handle.pfp-luca.acc-burner::after, #workskin .twdm .handle.pfp-luca.acc-burner::after, #workskin .twc12 .handle.pfp-luca.acc-burner::after, #workskin .twc16 .handle.pfp-luca.acc-burner::after { content: "not_luca"; }
+/* Luca's extra email address: acc-work */
+#workskin .email.pfp-luca.acc-work::after { content: "luca@work.example.com"; }
 /* Luca's extra Tumblr account: acc-art */
-#workskin .tb .pfp.pfp-luca.acc-art { background-image: url(https://example.com/a.png); }
+#workskin .tb .pfp.pfp-luca.acc-art { background-image: url(https://images.squidge.org/images/2026/12/05/LucaTumblr.png); }
 #workskin .tb .pfp.pfp-luca.acc-art { border-radius: 15%; }
+#workskin .tb .handle.pfp-luca.acc-art::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-6.png); padding-right: 5.75em; }
 #workskin .tb .handle.pfp-luca.acc-art::after { content: "gremlin-sketches"; }
-#workskin .mob.wa.pov-luca { background: #d5e6d0; }
-#workskin .mob.twdm.pov-luca { background: linear-gradient(#fdf1d6, #f6d5c2); }
+/* Luca's extra Tumblr account: acc-rpf */
+#workskin .tb .pfp.pfp-luca.acc-rpf { background-image: url(https://images.squidge.org/images/2026/12/05/Hollanov1.png); }
+#workskin .tb .handle.pfp-luca.acc-rpf::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-4.png); padding-right: 3.95em; }
+#workskin .tb .handle.pfp-luca.acc-rpf::after { content: "rink-rivals-rpf"; }
+#workskin .mob.twdm.pov-luca { background: linear-gradient(#ff0076, #0044fa); }
 #workskin div.mob.twdm.pov-luca .mob-sys, #workskin div.mob.twdm.pov-luca .edited, #workskin div.mob.twdm.pov-luca .status { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
 #workskin div.mob.twdm.pov-luca .mob-sys { margin-left: auto; margin-right: auto; }
 #workskin div.mob.twdm.pov-luca .edited.out, #workskin div.mob.twdm.pov-luca .status { margin-left: auto; }
 #workskin div.mob.twdm.theme-dark.pov-luca .mob-sys, #workskin div.mob.twdm.theme-dark.pov-luca .edited, #workskin div.mob.twdm.theme-dark.pov-luca .status { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
 #workskin div.mob.twdm.pov-luca .footer, #workskin div.mob.twdm.pov-luca .nav { background-color: #ffffff; }
 #workskin div.mob.twdm.theme-dark.pov-luca .footer, #workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }
-#workskin .mob.igdm.pov-luca { background-color: #222222; background-image: url(https://example.com/w.jpg); background-size: cover; background-position: center; }
-#workskin div.mob.igdm.pov-luca .mob-sys, #workskin div.mob.igdm.pov-luca .edited, #workskin div.mob.igdm.pov-luca .status, #workskin div.mob.igdm.pov-luca .igdm-shared, #workskin div.mob.igdm.pov-luca .reply { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
-#workskin div.mob.igdm.pov-luca .mob-sys { margin-left: auto; margin-right: auto; }
-#workskin div.mob.igdm.pov-luca .edited.out, #workskin div.mob.igdm.pov-luca .status, #workskin div.mob.igdm.pov-luca .reply.out { margin-left: auto; }
-#workskin div.mob.igdm.theme-dark.pov-luca .mob-sys, #workskin div.mob.igdm.theme-dark.pov-luca .edited, #workskin div.mob.igdm.theme-dark.pov-luca .status, #workskin div.mob.igdm.theme-dark.pov-luca .igdm-shared, #workskin div.mob.igdm.theme-dark.pov-luca .reply { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }</code></pre>
+/* Luca: extra additions */
+#workskin .dc.pov-ilya .name.pfp-luca.alt-2::before { content: "Firstborn Son"; }</code></pre>
 </details>
+<div id="workskin">
+<h4>Start with the main look</h4>
+<p>The first lines are the ones every profile has: his picture, his name colour, his name and his handle. Then come the lines for one app at a time, which win on that app because they have the app in them. So Luca has one picture everywhere, a different picture on Instagram and Tumblr, and a gradient on email and Discord, and his name changes on Twitter/X, Instagram and Discord:</p>
+<pre><code>#workskin .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
+#workskin .tw .pfp.pfp-luca, #workskin .tw-reply .pfp.pfp-luca, #workskin .twdm .pfp.pfp-luca, #workskin .twc12 .pfp.pfp-luca, #workskin .twc16 .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
+#workskin .ig .pfp.pfp-luca, #workskin .igdm .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }
+#workskin .tb .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey.png); }
+#workskin .gm .pfp.pfp-luca, #workskin .mail .pfp.pfp-luca { background-image: linear-gradient(135deg, #f6b26b, #e06666); }
+#workskin .dc .pfp.pfp-luca { background-image: linear-gradient(135deg, #8e7cc3, #6fa8dc); }
+#workskin .name.pfp-luca::before { content: "Luca"; }
+#workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before, #workskin .twc12 .name.pfp-luca::before, #workskin .twc16 .name.pfp-luca::before { content: "Luca | cat dad"; }
+#workskin .ig .name.pfp-luca::before, #workskin .igdm .name.pfp-luca::before { content: "Luca and the Cats"; }
+#workskin .dc .name.pfp-luca::before { content: "lucaaa"; }
+#workskin .handle.pfp-luca::after { content: "luca"; }
+#workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after, #workskin .twc12 .handle.pfp-luca::after, #workskin .twc16 .handle.pfp-luca::after { content: "luca_tweets"; }
+#workskin .ig .handle.pfp-luca::after, #workskin .igdm .handle.pfp-luca::after { content: "luca.grams"; }
+#workskin .tb .handle.pfp-luca::after { content: "luca-blogs-things"; }</code></pre>
+<p>The HTML only ever says <code>pfp-luca</code>. The box it's in decides which line wins:</p>
+<div class="mob tw post">
+  <p class="top">
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-luca"></span>
+    </span><span class="hide"> </span>
+    <span class="who"><span class="name pfp-luca"><span class="hide">Luca | cat dad</span></span></span>
+    <span class="tw-handle"><span class="handle pfp-luca"><span class="hide">@luca_tweets</span></span></span>
+    <span class="time">· 2h</span>
+  </p>
+  <p class="text">the cats have learned to open the treat cupboard</p>
+</div>
+
+<pre><code>&lt;div class="mob tw post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="who"&gt;&lt;span class="name pfp-luca"&gt;&lt;span class="hide"&gt;Luca | cat dad&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tw-handle"&gt;&lt;span class="handle pfp-luca"&gt;&lt;span class="hide"&gt;@luca_tweets&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="time"&gt;· 2h&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="text"&gt;the cats have learned to open the treat cupboard&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h4>Discord: a colour and a server tag</h4>
+<p>His name colour is green in WhatsApp groups, but the next line gives Discord its own orange. Both lines name Discord, so the one further down wins there. The tag after his name is a cat emoji and CATS:</p>
+<pre><code>#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }
+#workskin .wa .quote:has(.pfp-luca) { border-left-color: #1f9e89; }
+#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }
+#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #e8734a; }
+#workskin .dc .dc-tag.pfp-luca::before { content: "\1F431\20 CATS"; }</code></pre>
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <p class="who pfp-luca">
+        <span class="name pfp-luca"><span class="hide">lucaaa</span></span>
+        <span class="dc-tag pfp-luca"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:41 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">who wants to see the cats</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob dc"&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-luca"&gt;
+        &lt;span class="name pfp-luca"&gt;&lt;span class="hide"&gt;lucaaa&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-luca"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 9:41 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;who wants to see the cats&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<h4>A blue tick</h4>
+<p>Luca is verified on Twitter/X, so the tick is set once and follows his name into tweets, replies and DMs. You can see it on the tweet above.</p>
+<pre><code>#workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }</code></pre>
+
+<h4>Generic alts: alt-juniors and alt-2</h4>
+<p>Luca has two alts. <code>alt-juniors</code> is who he was in his juniors years: a different picture, name, handle and name colour, and no blue tick, because he wasn't verified yet. <code>alt-2</code> is just a new picture and name colour.</p>
+<pre><code>/* Luca's generic alt: alt-juniors */
+/* Luca's generic alt: alt-juniors */
+#workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
+#workskin .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }
+#workskin .handle.pfp-luca.alt-juniors::after { content: "eismannluca"; }
+#workskin .wa .who.pfp-luca.alt-juniors, #workskin .wa .quote:has(.pfp-luca.alt-juniors) b, #workskin .dc .who.pfp-luca.alt-juniors, #workskin .dc .chat-name.pfp-luca.alt-juniors { color: #b52fff; }
+#workskin .wa .quote:has(.pfp-luca.alt-juniors) { border-left-color: #b52fff; }
+#workskin .tw .who .name.pfp-luca.alt-juniors::after, #workskin .tw-reply .who .name.pfp-luca.alt-juniors::after, #workskin .twdm .chat-name .name.pfp-luca.alt-juniors::after { background-image: none; padding-right: 0; }
+/* Luca's generic alt: alt-2 */
+/* Luca's generic alt: alt-2 */
+#workskin .pfp.pfp-luca.alt-2 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }
+#workskin .wa .who.pfp-luca.alt-2, #workskin .wa .quote:has(.pfp-luca.alt-2) b, #workskin .dc .who.pfp-luca.alt-2, #workskin .dc .chat-name.pfp-luca.alt-2 { color: #d60081; }
+#workskin .wa .quote:has(.pfp-luca.alt-2) { border-left-color: #d60081; }</code></pre>
+<p>Add the alt next to <code>pfp-luca</code> from the point it changes:</p>
+<div class="mob tw post">
+  <p class="top">
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-luca alt-juniors"></span>
+    </span><span class="hide"> </span>
+    <span class="who"><span class="name pfp-luca alt-juniors"><span class="hide">Mann des Eises &#127464;&#127469;</span></span></span>
+    <span class="tw-handle"><span class="handle pfp-luca alt-juniors"><span class="hide">@eismannluca</span></span></span>
+    <span class="time">· 2h</span>
+  </p>
+  <p class="text">U18 camp starts tomorrow!!!</p>
+</div>
+
+<pre><code>&lt;div class="mob tw post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="pfp pfp-luca alt-juniors"&gt;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="who"&gt;&lt;span class="name pfp-luca alt-juniors"&gt;&lt;span class="hide"&gt;Mann des Eises &amp;#127464;&amp;#127469;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tw-handle"&gt;&lt;span class="handle pfp-luca alt-juniors"&gt;&lt;span class="hide"&gt;@eismannluca&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="time"&gt;· 2h&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="text"&gt;U18 camp starts tomorrow!!!&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+<div class="mob dc">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca alt-juniors"></span>
+      </p>
+      <p class="who pfp-luca alt-juniors">
+        <span class="name pfp-luca alt-juniors"><span class="hide">Mann des Eises</span></span>
+        <span class="dc-tag pfp-luca alt-juniors"></span><span class="hide"> (</span>
+        <span class="time">Yesterday at 6:12 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">first game in the big rink</p>
+    </div>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca alt-2"></span>
+      </p>
+      <p class="who pfp-luca alt-2">
+        <span class="name pfp-luca alt-2"><span class="hide">lucaaa</span></span>
+        <span class="dc-tag pfp-luca alt-2"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:41 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">new picture who dis</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob dc"&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-luca alt-juniors"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-luca alt-juniors"&gt;
+        &lt;span class="name pfp-luca alt-juniors"&gt;&lt;span class="hide"&gt;Mann des Eises&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-luca alt-juniors"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Yesterday at 6:12 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;first game in the big rink&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-luca alt-2"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-luca alt-2"&gt;
+        &lt;span class="name pfp-luca alt-2"&gt;&lt;span class="hide"&gt;lucaaa&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-luca alt-2"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 9:41 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;new picture who dis&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<details>
+<summary>Which line wins</summary>
+<p>To see which of two lines wins, count the dots in the part before the <code>{</code>: <code>.dc .name.pfp-luca::before</code> has three, and <code>.name.pfp-luca.alt-juniors::before</code> has three too. When they're the same, the one further down wins, and the alts come after the main lines, so the alt's name wins even on Discord, where Luca has his own name.</p>
+<p>The alt's tick line, <code>.tw .who .name.pfp-luca.alt-juniors::after</code>, has five dots to the main tick's four, so it takes the tick away wherever it would be. The alt's name colour, <code>.dc .who.pfp-luca.alt-juniors</code>, has four to the main Discord colour's three, so it wins on Discord too.</p>
+<p>Anything an alt doesn't have comes from the main profile: <code>alt-2</code> has no name of its own, so it keeps "lucaaa" on Discord.</p>
+</details>
+
+<h4>Saved as</h4>
+<p>The other characters each have him saved as something different. These only work in a chat with that character's <code>pov-</code> on the top line:</p>
+<pre><code>#workskin .pov-shane .name.pfp-luca::before { content: "Luca (Ilya's Rookie)"; }
+#workskin .pov-ilya .name.pfp-luca::before { content: "Rookie"; }
+#workskin .pov-rose .name.pfp-luca::before { content: "The baby"; }</code></pre>
+<div class="mob wa pov-shane">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-luca">
+          <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide">:</span>
+        </p>
+        <p>are we still on for Sunday?</p>
+        <p class="time">09:13</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob wa pov-shane"&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="msg in tail"&gt;
+        &lt;p class="who pfp-luca"&gt;
+          &lt;span class="name pfp-luca"&gt;&lt;span class="hide"&gt;Luca&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
+        &lt;/p&gt;
+        &lt;p&gt;are we still on for Sunday?&lt;/p&gt;
+        &lt;p class="time"&gt;09:13&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>A saved-as line has three dots, the same as an alt's name, and it comes later in the profile. So on Ilya's phone, Luca is "Rookie" even with <code>alt-juniors</code> on him. For a different name for one alt on one phone, see <a href="#firstborn">the last line</a>.</p>
+
+<h4>Email and a work address</h4>
+<p>His email address, plus a second one for work. The work one is an extra account, <code>acc-work</code>:</p>
+<pre><code>#workskin .email.pfp-luca::after { content: "luca@example.com"; }
+/* Luca's extra email address: acc-work */
+#workskin .email.pfp-luca.acc-work::after { content: "luca@work.example.com"; }</code></pre>
+<p>In your HTML, <code>&lt;span class="email pfp-luca"&gt;&lt;/span&gt;</code> shows the first, and <code>&lt;span class="email pfp-luca acc-work"&gt;&lt;/span&gt;</code> the work one.</p>
+
+<h4>Two extra Tumblrs</h4>
+<p>As well as his main Tumblr, Luca has an art blog, <code>acc-art</code>, with a square picture and six checkmarks, and an RPF blog, <code>acc-rpf</code>, with four. The checkmarks and the blog name are two lines for the same thing, but they set different parts, so both work:</p>
+<pre><code>/* Luca's extra Tumblr account: acc-art */
+#workskin .tb .pfp.pfp-luca.acc-art { background-image: url(https://images.squidge.org/images/2026/12/05/LucaTumblr.png); }
+#workskin .tb .pfp.pfp-luca.acc-art { border-radius: 15%; }
+#workskin .tb .handle.pfp-luca.acc-art::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-6.png); padding-right: 5.75em; }
+#workskin .tb .handle.pfp-luca.acc-art::after { content: "gremlin-sketches"; }
+/* Luca's extra Tumblr account: acc-rpf */
+#workskin .tb .pfp.pfp-luca.acc-rpf { background-image: url(https://images.squidge.org/images/2026/12/05/Hollanov1.png); }
+#workskin .tb .handle.pfp-luca.acc-rpf::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-4.png); padding-right: 3.95em; }
+#workskin .tb .handle.pfp-luca.acc-rpf::after { content: "rink-rivals-rpf"; }</code></pre>
+<div class="mob tb post">
+  <p class="top">
+    <span class="avatar">
+      <span class="pfp pfp-luca acc-art"></span>
+    </span>
+    <span class="who">
+      <b><span class="handle pfp-luca acc-art"><span class="hide">gremlin-sketches</span></span></b>
+      <span class="detail">2h ago</span>
+    </span>
+  </p>
+  <div class="text">
+    <p>new sketch dump! mostly cats, one goalie</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;
+      &lt;span class="pfp pfp-luca acc-art"&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;b&gt;&lt;span class="handle pfp-luca acc-art"&gt;&lt;span class="hide"&gt;gremlin-sketches&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
+      &lt;span class="detail"&gt;2h ago&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p&gt;new sketch dump! mostly cats, one goalie&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<div class="mob tb post">
+  <p class="top">
+    <span class="avatar">
+      <span class="pfp pfp-luca acc-rpf"></span>
+    </span>
+    <span class="who">
+      <b><span class="handle pfp-luca acc-rpf"><span class="hide">rink-rivals-rpf</span></span></b>
+      <span class="detail">2h ago</span>
+    </span>
+  </p>
+  <div class="text">
+    <p>ch 12 is up. yes it ends on a cliffhanger. no I am not sorry</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob tb post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;
+      &lt;span class="pfp pfp-luca acc-rpf"&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="who"&gt;
+      &lt;b&gt;&lt;span class="handle pfp-luca acc-rpf"&gt;&lt;span class="hide"&gt;rink-rivals-rpf&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
+      &lt;span class="detail"&gt;2h ago&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="text"&gt;
+    &lt;p&gt;ch 12 is up. yes it ends on a cliffhanger. no I am not sorry&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>The account lines have the app and <code>acc-</code> in them, four dots, so they beat the main Tumblr name and picture lines.</p>
+
+<h4>A wallpaper on his phone</h4>
+<p>On Luca's own phone, his Twitter/X DMs have a pink-to-blue gradient. The lines after it put the small grey words on see-through boxes, so they're easy to read on it:</p>
+<pre><code>#workskin .mob.twdm.pov-luca { background: linear-gradient(#ff0076, #0044fa); }
+#workskin div.mob.twdm.pov-luca .mob-sys, #workskin div.mob.twdm.pov-luca .edited, #workskin div.mob.twdm.pov-luca .status { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
+#workskin div.mob.twdm.pov-luca .mob-sys { margin-left: auto; margin-right: auto; }
+#workskin div.mob.twdm.pov-luca .edited.out, #workskin div.mob.twdm.pov-luca .status { margin-left: auto; }
+#workskin div.mob.twdm.theme-dark.pov-luca .mob-sys, #workskin div.mob.twdm.theme-dark.pov-luca .edited, #workskin div.mob.twdm.theme-dark.pov-luca .status { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
+#workskin div.mob.twdm.pov-luca .footer, #workskin div.mob.twdm.pov-luca .nav { background-color: #ffffff; }
+#workskin div.mob.twdm.theme-dark.pov-luca .footer, #workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }</code></pre>
+<div class="mob twdm pov-luca">
+  <div class="mob-body">
+    <p class="mob-sys">Today 22:14</p>
+    <p class="msg in"><span class="hide"><em>Ilya:</em> </span>rookie. bed.</p>
+    <p class="msg out"><span class="hide"><em>Luca:</em> </span>you are not my dad</p>
+    <p class="status">Seen</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob twdm pov-luca"&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;p class="mob-sys"&gt;Today 22:14&lt;/p&gt;
+    &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;rookie. bed.&lt;/p&gt;
+    &lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Luca:&lt;/em&gt; &lt;/span&gt;you are not my dad&lt;/p&gt;
+    &lt;p class="status"&gt;Seen&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<h4>Extra additions: one name for one alt on one phone</h4>
+<p id="firstborn">The last line is one the Profile Maker doesn't make, so it's kept under "Extra additions". On Ilya's phone, on Discord, Luca's <code>alt-2</code> account shows up as "Firstborn Son":</p>
+<pre><code>/* Luca: extra additions */
+#workskin .dc.pov-ilya .name.pfp-luca.alt-2::before { content: "Firstborn Son"; }</code></pre>
+<div class="mob dc pov-ilya">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <p class="who pfp-luca">
+        <span class="name pfp-luca"><span class="hide">lucaaa</span></span>
+        <span class="dc-tag pfp-luca"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:40 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">did you eat</p>
+    </div>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca alt-2"></span>
+      </p>
+      <p class="who pfp-luca alt-2">
+        <span class="name pfp-luca alt-2"><span class="hide">lucaaa</span></span>
+        <span class="dc-tag pfp-luca alt-2"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:41 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">yes dad</p>
+    </div>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca alt-juniors"></span>
+      </p>
+      <p class="who pfp-luca alt-juniors">
+        <span class="name pfp-luca alt-juniors"><span class="hide">Mann des Eises</span></span>
+        <span class="dc-tag pfp-luca alt-juniors"></span><span class="hide"> (</span>
+        <span class="time">Today at 9:42 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">old account, who dis</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob dc pov-ilya"&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-luca"&gt;
+        &lt;span class="name pfp-luca"&gt;&lt;span class="hide"&gt;lucaaa&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-luca"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 9:40 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;did you eat&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-luca alt-2"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-luca alt-2"&gt;
+        &lt;span class="name pfp-luca alt-2"&gt;&lt;span class="hide"&gt;lucaaa&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-luca alt-2"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 9:41 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;yes dad&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp pfp-luca alt-juniors"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who pfp-luca alt-juniors"&gt;
+        &lt;span class="name pfp-luca alt-juniors"&gt;&lt;span class="hide"&gt;Mann des Eises&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag pfp-luca alt-juniors"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 9:42 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;old account, who dis&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p><code>.dc.pov-ilya</code> has no space in it, so it means "a Discord chat that's also on Ilya's phone". The whole line has five dots, more than any other name line for Luca, so it wins wherever it fits, wherever it is in the profile. The other two rows show the lines it's beating: plain Luca and <code>alt-juniors</code> get Ilya's saved-as name, "Rookie", and only <code>alt-2</code> gets "Firstborn Son".</p>
+</div>
   </div>
   <div class="kd-tool" data-tool="Building a Profile"></div>
 </main>
