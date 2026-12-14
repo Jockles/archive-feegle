@@ -20,6 +20,9 @@
     .pm { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
     .pm-form, .pm-out { flex: 1 1 380px; min-width: 0; }
     .pm .acct { border-top: 1px dashed var(--rule, #ccc); margin-top: 10px; padding-top: 6px; }
+    /* the add buttons sit apart from the list above them, with a line between when the list has something in it */
+    .pm #alts:not(:empty), .pm #accts:not(:empty) { border-bottom: 1px dashed var(--rule, #ccc); padding-bottom: 12px; }
+    .pm #addalt, .pm #addacct, .pm #addsaved { margin-top: 16px; }
     /* accounts and alts fold up to just their name */
     .pm details.acct > summary { cursor: pointer; font-weight: bold; padding: 2px 0; }
     .pm details.acct > summary .hint { font-weight: normal; }
