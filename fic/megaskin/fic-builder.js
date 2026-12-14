@@ -342,7 +342,7 @@
   }
   // whose phone the chat being made is on, so the hidden names match what they have someone saved as
   var povOwner = "";
-  // a generic alt: "Luca: pro" in a chat's settings writes alt-pro next to Luca's profile class everywhere in that chat,
+  // a generic alt: "Luca: juniors" in a chat's settings writes alt-juniors next to Luca's profile class everywhere in that chat,
   // so its picture, name, handle and colour show there. "Luca: 1" is alt-1, or alt-pfp1 where their profile still has that older name.
   // An older alt-pfp1 (or alt-pfp-1) is kept as it was written: on the picture only
   var curAlts = {};
@@ -3504,7 +3504,7 @@
     "blocks.N.dcTags:dc": "Shows each person's server tag after their name, if their profile or cast box has one.",
     "blocks.N.dcEmojis:dc": "One per line: name, picture link, description. Type :name:.",
     "blocks.N.msgs.N.dcEmo:dc": "A server emoji: a little picture in place of an emoji. Paste its link and describe it. It goes where :1: is in the message. On its own, it's big.",
-    "blocks.N.altPics": "Uses someone's generic alt in this chat only. One per line: their name, a colon, and the alt's name from their profile, like Luca: pro.",
+    "blocks.N.altPics": "Uses someone's generic alt in this chat only. One per line: their name, a colon, and the alt's name from their profile, like Luca: juniors.",
     "blocks.N.dcFootBtns:dc": "The gift, emoji and voice buttons beside the message box.",
     "blocks.N.callBar:dc": "The bottom of the screen during a call: the point of view character's profile box, then the call bar with the mic, speaker and hang up buttons.",
     "blocks.N.profBox:dc": "The point-of-view character's box above the call: picture, dot, name and status. Pick whose it is, then the dot.",
@@ -4759,7 +4759,7 @@
       '<span class="fb-swatch fb-wall" style="background:linear-gradient(' + hexOr(b.bgG1, "#fdf1d6") + ", " + hexOr(b.bgG2, "#f6d5c2") + ')"></span></div>');
     if (fbm) h.push(grp(b, P, "grpBg", "Pictures by messages", field(P + ".pics", "Show pictures by messages", { type: "check" }), b.pics === false));
     if (!fbm && bd.length) h.push(grp(b, P, "grpBg", walled ? "Background" : "Pictures by names", bd.join(""), b.bg || b.group && b.pics === false));
-    h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: pro (uses Luca's alt-pro here)" }), t(b.altPics)));
+    h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: juniors (uses Luca's alt-juniors here)" }), t(b.altPics)));
     h.push("</details>");
     return h.join("");
   }
@@ -4871,7 +4871,7 @@
     var mo = [];
     if (b.dcTags === undefined) b.dcTags = true;
     if (S.cast.some(function (c) { return t(c.dctag) || anyTag(c); })) mo.push(field(P + ".dcTags", "Server tags after names", { type: "check" }));
-    mo.push(field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: pro (uses Luca's alt-pro here)" }));
+    mo.push(field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: juniors (uses Luca's alt-juniors here)" }));
     h.push(grp(b, P, "grpEmoji", "Server emoji you reuse", field(P + ".dcEmojis", "Server emoji, one per line (then type :name: in a message or a reaction)", { type: "area", rows: 2, ph: ":puck: https://..." }), t(b.dcEmojis)));
     h.push(grp(b, P, "grpMore", "More", mo.join(""), t(b.altPics) || b.dcTags === false));
     h.push("</details>");
@@ -5271,7 +5271,7 @@
       if (twcYear(b)) h.push(twcSettings(b, i));
       else if (b.type === "twfeed" && b.era !== "tw2020") h.push(grp(b, P, "grpTop", "Top bar", field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }), t(b.tabs)));
     }
-    if (!chat && b.type !== "grprof") h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: pro (uses Luca's alt-pro here)" }), t(b.altPics)));
+    if (!chat && b.type !== "grprof") h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: juniors (uses Luca's alt-juniors here)" }), t(b.altPics)));
     var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : /^tb/.test(b.type) ? tbRow : /^fb/.test(b.type) ? fbRow : isRd(b) ? rdRow : b.type === "grgrid" ? grRow : tweetRow;
     h.push('<ol class="fb-msgs">' + b.msgs.map(function (m, mi) { return row(b, i, m, mi); }).join("") + "</ol>");
     var ph = chat ? "Ilya: are you awake\nShane: no\n-- Today 11:48 PM" : /^ig/.test(b.type) ? "Rose: made enough for the whole committee. nobody came. #galaprep\nScott: opening day" : /^tb/.test(b.type) ? "Luca: the fridge saga continues\nRose: this is the content I'm here for" : /^fb/.test(b.type) ? "Rose: Night shoots all week. Someone please send snacks\nShane: made it home" : "Zim: Reminder to everyone...\nHolster: I played all through college...";
@@ -8653,7 +8653,7 @@
       if (!labs.length && LAB_SPOTS) b.labOld = true;
       if (!offs && OFF_SPOTS) b.offOld = true;
       tlCount = 0;
-      // a generic alt (alt-pro, alt-1) next to someone's profile class
+      // a generic alt (alt-juniors, alt-1) next to someone's profile class
       var alts = {};
       els.forEach(function (e) {
         e.querySelectorAll("[class*=alt-][class*=pfp-]").forEach(function (x) {
