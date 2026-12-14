@@ -62,6 +62,8 @@
     .pm button { font: inherit; padding: 4px 10px; cursor: pointer; }
     .pm textarea { width: 100%; box-sizing: border-box; height: 18em; font-family: monospace; font-size: 0.8em; }
     .pm-preview #workskin > div { margin-bottom: 14px; }
+    .pm-preview .pm-pick { margin: 18px 0 8px; }
+    .pm-preview .pm-pick select { width: auto; max-width: 100%; margin-left: 4px; }
     /* Pic or Circle: only the boxes for the one picked show */
     .pm [hidden] { display: none !important; }
     .pm .pm-look { white-space: nowrap; }
@@ -634,9 +636,6 @@ Tutorial([
   function preview(r) {
     var t = document.querySelector("input[name=theme]:checked").value;
     var p = r.p, nm = esc(r.name);
-    var owner = "";
-    var first = $("saved").querySelector(".sv-owner");
-    if (first && slugify(first.value)) owner = slugify(first.value);
     var cl = $("classic").checked;
     // a whole Instagram post with no picture: the top line with a place under the name, the buttons, the likes, the caption and the time
     function igPost(c, era, th, words) {
@@ -726,29 +725,67 @@ Tutorial([
     // "Jockles' phone", "Stan's phone"
     function whose(n) { return esc(n) + (/s$/i.test(n) ? "'" : "'s"); }
     var b = blocks(p);
+    // a heading with a dropdown, for a part of the preview that has more than one to show (accounts, alts, phones):
+    // the writer picks which one they see, and the pick is kept while they type
+    function chooser(kind, label, opts) {
+      if (!opts.length) return "";
+      var cur = opts.filter(function (o) { return o.v === pick[kind]; })[0] || opts[0];
+      return '<p class="pm-pick"><label><em>' + label + '</em> <select data-pick="' + kind + '" aria-label="' + label + ', which one to see">' +
+        opts.map(function (o) { return '<option value="' + esc(o.v) + '"' + (o === cur ? " selected" : "") + '>' + esc(o.t) + '</option>'; }).join("") +
+        '</select></label></p>' + cur.html();
+    }
+    var accs = accounts(), alts = altList().filter(function (x) {
+      return (x.mode === "pic" ? MegaskinProfile.pic(x.pic) : x.mode === "circle") || x.name || x.handle || x.namecol || x.namecoldark ||
+        x.email || x.dccol || x.dctag || x.dctagpic || Object.keys(x.ticks || {}).length || Object.keys(x.apps || {}).length || typeof x.tbsq === "boolean" || x.tbchecks;
+    });
+    var owners = [];
+    Array.prototype.forEach.call($("saved").querySelectorAll(".sv-owner"), function (o) { var v = slugify(o.value); if (v && owners.indexOf(v) < 0) owners.push(v); });
+    function cap(o) { return o.charAt(0).toUpperCase() + o.slice(1); }
     var html = sentence(b.imsg + b.wa + b.gr + b.tw + (cl ? b.twc : '') + b.ig + b.tb + b.gm + b.dc + b.fb + b.rd) +
-      accounts().map(function (x) {
-        return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + sentence(mine(blocks(p + " " + x.acc)[x.app.key], esc(x.acc)));
-      }).join("") +
+      chooser("acc", "Extra account:", accs.map(function (x) {
+        return { v: x.acc + "|" + x.app.key, t: x.acc + " (" + x.app.label + ")", html: function () { return sentence(mine(blocks(p + " " + x.acc)[x.app.key], esc(x.acc))); } };
+      })) +
       // each generic alt in a WhatsApp message and on the Twitter/X feed, where its picture, name, handle and colour all show
-      altList().map(function (x) {
-        if (!(x.mode === "pic" ? MegaskinProfile.pic(x.pic) : x.mode === "circle") && !x.name && !x.handle && !x.namecol && !x.namecoldark &&
-          !x.email && !x.dccol && !x.dctag && !x.dctagpic && !Object.keys(x.ticks || {}).length && !Object.keys(x.apps || {}).length && typeof x.tbsq !== "boolean" && !x.tbchecks) return "";
-        var c = (x.pre || "alt-") + x.n, ab = blocks(p + " " + c), say = function (h, w) { return h.replace(/\u0001[^\u0001]*\u0001/, w); };
-        return '<p><em>Generic alt (' + c + '):</em></p>' + say(ab.wa, "Here's " + c + " in a message") + say(ab.tw, "Here's " + c + " in the feed");
-      }).join("") +
-      (owner ? '<p><em>On ' + whose(owner.charAt(0).toUpperCase() + owner.slice(1)) + " phone (pov-" + esc(owner) + '):</em></p>' +
-        '<div class="mob wa ' + t + ' pov-' + owner + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' +
-          '<span class="avatar"><span class="pfp ' + p + '"></span></span><span class="chat-name"><span class="name ' + p + '"></span></span><span class="hide"> - </span><span>online</span>' +
-          '<span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span></p>' +
-        '<div class="mob-body"><div class="msg in"><p>this is how ' + esc(owner.charAt(0).toUpperCase() + owner.slice(1)) + ' has me saved</p><p class="time">10:02</p></div></div></div>' : '') +
-      '<p><em>On ' + whose(r.name) + " own phone (pov-" + esc(r.slug) + '):</em></p>' +
-      '<div class="mob wa pm-tall ' + t + ' pov-' + r.slug + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' +
-        '<span class="avatar pm-jockles"><span class="pfp"><img src="https://images.squidge.org/images/2026/12/05/Jockles.webp" alt="Profile picture of Jockles"></span></span>' +
-        '<span class="chat-name">Jockles</span><span class="hide"> - </span><span>online</span></p>' +
-        '<div class="mob-body"><div class="msg out"><p>my wallpaper</p><p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span></p></div></div></div>';
+      chooser("alt", "Generic alt:", alts.map(function (x) {
+        var c = (x.pre || "alt-") + x.n;
+        return { v: c, t: c + (x.name ? " (" + x.name + ")" : ""), html: function () {
+          var ab = blocks(p + " " + c), say = function (h, w) { return h.replace(/\u0001[^\u0001]*\u0001/, w); };
+          return say(ab.wa, "Here's " + c + " in a message") + say(ab.tw, "Here's " + c + " in the feed");
+        } };
+      })) +
+      // how each phone owner has them saved, then their own phone with its wallpaper
+      chooser("pov", "On a phone:", owners.map(function (o) {
+        return { v: o, t: whose(cap(o)) + " phone (pov-" + o + ")", html: function () {
+          return '<div class="mob wa ' + t + ' pov-' + o + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' +
+            '<span class="avatar"><span class="pfp ' + p + '"></span></span><span class="chat-name"><span class="name ' + p + '"></span></span><span class="hide"> - </span><span>online</span>' +
+            '<span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span></p>' +
+            '<div class="mob-body"><div class="msg in"><p>this is how ' + esc(cap(o)) + ' has me saved</p><p class="time">10:02</p></div></div></div>';
+        } };
+      }).concat([{ v: "own", t: whose(r.name) + " own phone (pov-" + r.slug + ")", html: function () {
+        // their own phone, in the chat app picked: WhatsApp, Twitter/X DMs or Instagram DMs, each with its own wallpaper
+        var me = '<span class="avatar pm-jockles"><span class="pfp"><img src="https://images.squidge.org/images/2026/12/05/Jockles.webp" alt="Profile picture of Jockles"></span></span>';
+        var back = '<span class="back"><span class="ic ic-back">&#8592;</span></span>';
+        var phone = {
+          wa: '<div class="mob wa pm-tall ' + t + ' pov-' + r.slug + '"><p class="mob-header">' + back + me +
+            '<span class="chat-name">Jockles</span><span class="hide"> - </span><span>online</span></p>' +
+            '<div class="mob-body"><div class="msg out"><p>my wallpaper</p><p class="time">10:03 <span class="wa-read ic ic-read">✓✓</span></p></div></div></div>',
+          twdm: '<div class="mob twdm pm-tall ' + t + ' pov-' + r.slug + '"><p class="mob-header">' + back + me +
+            '<span class="chat-name">Jockles</span></p>' +
+            '<div class="mob-body"><p class="mob-sys">Today</p><p class="msg in">nice wallpaper</p><p class="msg out">my wallpaper on X</p></div></div>',
+          igdm: '<div class="mob igdm pm-tall ' + t + ' pov-' + r.slug + '"><p class="mob-header">' + back + '<span class="hide"> </span>' + me +
+            '<span class="chat-name">jockles</span><span class="hide"> - </span><span>Active now</span></p>' +
+            '<div class="mob-body"><p class="msg in">nice wallpaper</p><p class="msg out">my wallpaper on Instagram</p></div></div>'
+        };
+        return chooser("app", "Chat app:", [["wa", "WhatsApp"], ["twdm", "Twitter/X DMs"], ["igdm", "Instagram DMs"]].map(function (a) {
+          return { v: a[0], t: a[1], html: function () { return phone[a[0]]; } };
+        }));
+      } }]));
     $("workskin").innerHTML = html;
   }
+
+  // which account, alt and phone the preview shows
+  var pick = {};
+  ["input", "change"].forEach(function (ev) { $("workskin").addEventListener(ev, function (e) { var k = e.target.dataset && e.target.dataset.pick; if (k) pick[k] = e.target.value; }); });
 
   var exCSS = "";
   fetch("css/example-profiles.css").then(function (r) { return r.ok ? r.text() : ""; }, function () { return ""; }).then(function (t) { exCSS = t; if (t) update(); });
