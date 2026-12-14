@@ -92,7 +92,7 @@
 
 <ul>
   <li><strong>iMessage</strong> is the plain order, with no Scrolling, because it uses the core's.</li>
-  <li><strong>WhatsApp</strong> has Wallpapers after the themes, so a wallpaper beats the background the dark theme sets, and a dark chat can still have a pale wallpaper.</li>
+  <li><strong>WhatsApp</strong> has Wallpapers after the themes, for a one-off wallpaper in the HTML. The <code>bg-</code> wallpapers are in the core, in <a href="#heading">Chat Wallpapers</a>, because Twitter/X and Instagram DMs use them too.</li>
   <li><strong>Grindr</strong> goes the box, the chat, a profile, then people nearby. It has no Dark theme, because Grindr is always dark.</li>
   <li><strong>Twitter/X</strong> has its DMs in a part of their own after the tweets, because a DM is a chat, not a post. It has Scrolling because a tweet has no <code>mob-body</code> for the core's scrolling to use.</li>
   <li><strong>Classic Twitter</strong> is two blocks, one for each era. Each goes tweet, opened tweet, then app screen, because a tweet on its own is how they're used most. The link colours are in with the tweet, and 2012-15 has no themes, because Twitter had no night mode yet.</li>
@@ -934,6 +934,81 @@
 
 </details>
 
+<h3>Chat Wallpapers</h3>
+
+<pre><code>#workskin div.mob.wa.bg-sage, #workskin div.mob.twdm.bg-sage, #workskin div.mob.igdm.bg-sage { background: #d5e6d0; }
+
+#workskin div.mob.wa.bg-sunset, #workskin div.mob.twdm.bg-sunset, #workskin div.mob.igdm.bg-sunset { background-color: #f6a56d; background-image: linear-gradient(#f6d365, #fda085); }</code></pre>
+
+<p>A wallpaper is a colour, a gradient or a picture behind the messages, and the same word works in WhatsApp, Twitter/X DMs and Instagram DMs, so they live here in the core. Each wallpaper is one rule, with one selector for each app. A plain one is a colour. A gradient fades from the first colour at the top to the second at the bottom, and also has a plain <code>background-color</code> in between the two, which shows in the rare reader that can't do gradients. To make your own, copy a rule, give it a new name after <code>bg-</code> in all three selectors, and change the colours.</p>
+
+<details>
+<summary>Options: using your own picture</summary>
+
+<p><strong>Using your own picture</strong> takes one rule, which is already in the skin waiting for you:</p>
+
+<pre><code>#workskin div.mob.wa.bg-image1, #workskin div.mob.twdm.bg-image1, #workskin div.mob.igdm.bg-image1 { background-color: #1c1c1c; background-image: url(https://example.com/my-wallpaper-1.jpg); background-size: cover; background-position: center; }</code></pre>
+
+<ol>
+  <li>Upload your picture somewhere that gives you a direct link to it - one that ends in <code>.jpg</code> or <code>.png</code>. (See <a href="core.html#heading">Pictures and Alt Text</a> for where.)</li>
+  <li>Put your link in place of <code>https://example.com/my-wallpaper-1.jpg</code>, keeping the brackets.</li>
+  <li>Change <code>#1c1c1c</code> to a colour close to your picture. It shows while the picture loads, or if the link ever breaks.</li>
+  <li>Use it like any other wallpaper: <code>&lt;div class=&quot;mob wa bg-image1&quot;&gt;</code></li>
+</ol>
+
+<p><code>background-size: cover</code> stretches the picture to fill the chat without squashing it, cropping whatever doesn't fit, and <code>center</code> keeps the middle of it in view. There are three of these, <code>bg-image1</code> to <code>bg-image3</code>, so a fic can have three pictures of its own. For more, copy a whole rule and call it <code>bg-image4</code>.</p>
+
+</details>
+
+<details>
+<summary>Options: picking a theme to go with a wallpaper</summary>
+
+<p>A wallpaper changes the background, but not the bubbles. A dark wallpaper with light bubbles, or a pale one with dark bubbles, can look odd, so match them up: <code>theme-light</code> with the pale wallpapers, <code>theme-dark</code> with <code>slate</code>, <code>navy</code>, <code>forest</code>, <code>plum</code>, <code>black</code>, <code>night</code> and <code>dusk</code>.</p>
+
+</details>
+
+<details>
+<summary>How it works: why every wallpaper starts with div.mob</summary>
+
+<p>The <code>div.mob</code> at the start makes a wallpaper stronger than the background each app's theme sets, and stronger than a phone owner's wallpaper, so <code>theme-dark bg-blush</code> keeps its blush pink, and <code>pov-shane bg-sage</code> shows sage even on Shane's phone. Keep it when you copy a line.</p>
+
+</details>
+
+<details>
+<summary>How it works: readable grey words on a wallpaper</summary>
+
+<p>WhatsApp already puts its date lines on little boxes. Twitter/X and Instagram DMs don't, so on a wallpaper their small grey words - date lines, "Edited", "Seen" and Instagram's shared-story boxes - get a see-through white box behind them, or a see-through black one in dark mode, so they can be read on any colour or picture:</p>
+
+<pre><code>#workskin div.mob.twdm[class*=" bg-"] .mob-sys,
+#workskin div.mob.twdm[class*=" pov-"] .mob-sys,
+#workskin div.mob.twdm[class*=" bg-"] .edited,
+#workskin div.mob.twdm[class*=" pov-"] .edited,
+#workskin div.mob.twdm[class*=" bg-"] .status,
+#workskin div.mob.twdm[class*=" pov-"] .status,
+#workskin div.mob.igdm[class*=" bg-"] .mob-sys,
+#workskin div.mob.igdm[class*=" pov-"] .mob-sys,
+#workskin div.mob.igdm[class*=" bg-"] .edited,
+#workskin div.mob.igdm[class*=" pov-"] .edited,
+#workskin div.mob.igdm[class*=" bg-"] .status,
+#workskin div.mob.igdm[class*=" pov-"] .status,
+#workskin div.mob.igdm[class*=" bg-"] .igdm-shared,
+#workskin div.mob.igdm[class*=" pov-"] .igdm-shared {
+  display: table;
+  padding: 0.2em 0.6em;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.85);
+  opacity: 1;
+}</code></pre>
+
+<p><code>[class*=&quot; bg-&quot;]</code> means "a chat with a class starting <code>bg-</code>", so it covers every wallpaper, including ones you add yourself. <code>[class*=&quot; pov-&quot;]</code> does the same for a phone owner's wallpaper. Twitter/X's message bar and the buttons along the bottom keep the chat's own colour under them:</p>
+
+<pre><code>#workskin div.mob.twdm[class*=" bg-"] .footer,
+#workskin div.mob.twdm[class*=" pov-"] .footer,
+#workskin div.mob.twdm[class*=" bg-"] .nav,
+#workskin div.mob.twdm[class*=" pov-"] .nav { background-color: #ffffff; }</code></pre>
+
+</details>
+
 <h3>Links That Go Nowhere</h3>
 
 <pre><code>#workskin .mob .fake-link,
@@ -1111,7 +1186,7 @@
   <li><strong>Yuna</strong> (<code>pfp-yuna</code>): Yuna has a work life and a family life, and a plain coloured circle instead of a picture. She has a second email address for work (<code>acc-work</code>) - the extra account idea, just for email - plus a nickname line for how she's saved on her son's phone, and a wallpaper line for her own phone.</li>
   <li><strong>Zim</strong> (<code>pfp-zim</code>): Jack only has a different appearance on one app, so he only has those lines added - a different name and handle on Twitter/X.</li>
   <li><strong>Holster</strong> (<code>pfp-holster</code>): Holster only has a picture on one app, so that's the only picture line. Everywhere else he has initials, with a different circle colour on some apps.</li>
-  <li><strong>Hayden</strong> (<code>pfp-hayden</code>): Hayden has no picture, just his initials (HP) on a blue circle, with a different handle on Instagram.</li>
+  <li><strong>Hayden</strong> (<code>pfp-hayden</code>): Hayden has no picture, just his initials (HP) on a blue circle, with a different handle on Instagram and a lighter name colour for dark chats.</li>
   <li><strong>Rose</strong> (<code>pfp-rose</code>): Rose keeps her public and private accounts separate, so she has a second Instagram account, <code>acc-private</code>, with its own picture and handle (see <a href="#heading">More Than One Account on the Same App</a>). She's also saved with her private picture on Shane's phone, which shows how a picture can be different on just one phone.</li>
   <li><strong>Shane</strong> (<code>pfp-shane</code>): Shane is a main character who shows up everywhere, so he has a bit of everything - a real picture, a nickname on his partner's phone, a slightly different handle on each app, and a wallpaper for his own phone.</li>
   <li><strong>Ilya</strong> (<code>pfp-ilya</code>): Ilya is the other main character, and he has two secret accounts alongside his main ones - a Twitter/X burner (<code>acc-burner</code>) and a Shane fan account on Twitter/X and Instagram (<code>acc-shanewife</code>). He also has a nickname line for how he's saved on Shane's phone and a wallpaper line for his own phone.</li>
@@ -1122,7 +1197,7 @@
 
 <h4>The Profile Maker Tool</h4>
 
-<p>If you'd like to see your profile as you build it, my <a href="profile-maker.html">Profile Maker</a> is a WYSIWYG (what you see is what you get) helper tool: fill in the boxes and it shows the character in every app as you go, then gives you the CSS to copy. It can make every part of a profile in this section, from initials and gradients to ticks and a picture that changes partway through. It's only a shortcut, though. Everything in this section does the same job by hand, so you don't have to use it at all if you don't want to, or if it ever breaks.</p>
+<p>If you'd like to see your profile as you build it, my <a href="profile-maker.html">Profile Maker</a> is a WYSIWYG (what you see is what you get) helper tool: fill in the boxes and it shows the character in every app as you go, then gives you the CSS to copy. It can make every part of a profile in this section, from initials and gradients to ticks and generic alts. It's only a shortcut, though. Everything in this section does the same job by hand, so you don't have to use it at all if you don't want to, or if it ever breaks.</p>
 
 <h4>Every Option: Luca</h4>
 
@@ -1145,7 +1220,12 @@
 <pre><code>#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }
 #workskin .wa .quote:has(.pfp-luca) { border-left-color: #1f9e89; }</code></pre>
 
-<p>WhatsApp group names, WhatsApp reply quotes, Discord usernames and the name at the top of a Discord DM are coloured, so this sets Luca's colour in all of them. <code>:has(.pfp-luca)</code> means "a quote with Luca's name in it", and the second line gives that quote's side bar the same colour. Pick one that you can read on white and on black, because readers will see it in both themes.</p>
+<p>WhatsApp group names, WhatsApp reply quotes, Discord usernames and the name at the top of a Discord DM are coloured, so this sets Luca's colour in all of them. <code>:has(.pfp-luca)</code> means "a quote with Luca's name in it", and the second line gives that quote's side bar the same colour. Pick one that you can read on white and on black, because readers will see it in both themes. Or give a second colour for dark chats by adding <code>.theme-dark</code> after the app class, like Hayden's lighter blue:</p>
+
+<pre><code>#workskin .wa.theme-dark .who.pfp-hayden, #workskin .wa.theme-dark .quote:has(.pfp-hayden) b, #workskin .dc.theme-dark .who.pfp-hayden, #workskin .dc.theme-dark .chat-name.pfp-hayden { color: #8eaaf0; }
+#workskin .wa.theme-dark .quote:has(.pfp-hayden) { border-left-color: #8eaaf0; }</code></pre>
+
+<p>Put the dark lines after the light ones. A chat without <code>theme-dark</code> keeps the first colour.</p>
 
 <p><strong>4. A different name colour for one app</strong></p>
 
@@ -1233,12 +1313,16 @@
 
 <p>Tumblr lets each blog show its picture as a circle or a square with rounded corners. Luca's art blog is square, so this makes it square everywhere it shows up on Tumblr: headers, reblogs and asks. There's more in <a href="tumblr.html#heading">Round or Square Pictures</a>.</p>
 
-<p><strong>16. A picture that changes partway through the fic</strong></p>
+<p><strong>16. Generic alts</strong></p>
 
-<pre><code>#workskin .pfp.pfp-luca.alt-pfp1 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
-#workskin .pfp.pfp-luca.alt-pfp2 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }</code></pre>
+<pre><code>#workskin .pfp.pfp-luca.alt-pro { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
+#workskin .name.pfp-luca.alt-pro::before { content: "Luca Haas"; }
+#workskin .handle.pfp-luca.alt-pro::after { content: "lucahaas"; }
+#workskin .wa .who.pfp-luca.alt-pro, #workskin .wa .quote:has(.pfp-luca.alt-pro) b, #workskin .dc .who.pfp-luca.alt-pro, #workskin .dc .chat-name.pfp-luca.alt-pro { color: #1565c0; }
+#workskin .wa .quote:has(.pfp-luca.alt-pro) { border-left-color: #1565c0; }
+#workskin .pfp.pfp-luca.alt-2 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }</code></pre>
 
-<p>If a character changes their picture halfway through the fic, give each new picture an <code>alt-pfp</code> name with a number, and add that name in your HTML from the point it changes: <code>&lt;span class=&quot;pfp pfp-luca alt-pfp1&quot;&gt;&lt;/span&gt;</code>. Everything before that point has no <code>alt-pfp</code> name, so it keeps line 1's picture. It works like a second account, but it's the same account with a new picture, so the name and handle stay the same.</p>
+<p>A generic alt is a whole other look for a character that works in every app: a new picture (or a circle with initials), a different name, handle or name colour. Give each one <code>alt-</code> and a name, like <code>alt-1</code>, <code>alt-2</code>, or one you'll remember, like <code>alt-pro</code>. Fill in only what's different: Luca's <code>alt-pro</code> changes his picture, name, handle and name colour, and <code>alt-2</code> only his picture. Add the name next to the profile class in your HTML from the point it changes: <code>&lt;span class=&quot;pfp pfp-luca alt-pro&quot;&gt;&lt;/span&gt;</code>. Everything before that point has no <code>alt-</code> name, so it keeps the main profile. The older <code>alt-pfp1</code> names still work the same way.</p>
 
 <p><strong>17. A verified tick</strong></p>
 
@@ -1286,7 +1370,7 @@
   <li>Keep the profile name in the HTML too - the <code>acc-</code> name only works alongside it. Anything you don't give the extra account - a name colour, an email address - comes from the main profile, so you only need lines for what's different.</li>
   <li>Put the extra account's lines at the end of the profile, so they win over everything above them, including saved-as names.</li>
   <li>Because the <code>acc-</code> name always goes with a profile, different characters can use the same one - Shane could have an <code>acc-burner</code> too, with his own lines.</li>
-  <li>Make as many as you like. Ilya has a second one, <code>acc-shanewife</code>, built the same way but for Instagram too, and Rose's private Instagram, <code>acc-private</code>, uses <code>.ig</code> and <code>.igdm</code> instead of the Twitter/X classes. Yuna's work email, <code>acc-work</code>, is the same idea for an email address: <code>#workskin .email.pfp-yuna.acc-work::after { content: &quot;Yuna@HollanderHockey.com&quot;; }</code>.</li>
+  <li>Make as many as you like. Ilya has a second one, <code>acc-shanewife</code>, built the same way but for Instagram too, and Rose's private Instagram, <code>acc-private</code>, uses <code>.ig</code> and <code>.igdm</code> instead of the Twitter/X classes. An account on more than one app, like a fan account on Twitter/X and Instagram? Make it a generic alt instead: it works in every app, with no app classes to list. Yuna's work email, <code>acc-work</code>, is the same idea for an email address: <code>#workskin .email.pfp-yuna.acc-work::after { content: &quot;Yuna@HollanderHockey.com&quot;; }</code>.</li>
 </ul>
 
 <h3>The Ten Colours</h3>
