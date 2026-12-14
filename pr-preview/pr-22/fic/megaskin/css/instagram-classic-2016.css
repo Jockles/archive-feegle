@@ -1,0 +1,128 @@
+/* >>>>>>>>>> MODULE: Classic Instagram 2016-20 (start) >>>>>>>>>> */
+
+/* ---------- MODULE: CLASSIC INSTAGRAM 2016-20   (classes: igc16, beside ig and ig-feed) ---------- */
+
+/* Instagram from mid-2016 to 2020: white, with the inbox in the top bar, no counts beside the buttons, the time in small capitals and the white row of buttons along the bottom.
+   It needs Core 1.1 (Instagram), which holds the Instagram rules it uses. Add igc16 beside ig on each post, and beside ig-feed on the feed:
+   <div class="ig-feed igc16 app"> ... <div class="mob ig igc16 post"> ... </div>
+   Only what the app had then shows: no reposts. */
+
+/* ---- the feed ---- */
+/* the white bar with a thin line under it: the logo in the middle and the inbox for messages on the right (the + is kept, unseen, so the logo stays in the middle).
+   It stays at the top of the screen while the posts scroll under it. */
+#workskin .ig-feed.igc16 .header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 0.45em 0.8em;
+  border-bottom: 1px solid #dbdbdb;
+  background: #ffffff;
+}
+
+#workskin .ig-feed.igc16 .add { width: 1.6em; visibility: hidden; font-size: 1em; }
+
+/* the camera glyph in the top left corner, if you want it: an empty app-icon span first in the header, the same as in 2012-16.
+   <span class="app-icon"></span>  It's black here, and white in the dark theme. */
+#workskin .ig-feed.igc16 .app-icon {
+  display: block;
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-glyph-black.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.35em;
+}
+
+#workskin .ig-feed.igc16.theme-dark .app-icon { background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-glyph-white.png); }
+
+#workskin .ig-feed.igc16 .header:has(> .app-icon) .add { display: none; }
+
+#workskin .ig-feed.igc16 .logo { height: 2.1em; margin: 0 0.2em; background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-Logo-text.png); }
+
+#workskin .ig-feed.igc16.theme-dark .logo { background-image: url(https://images.squidge.org/images/2026/12/02/Instagram-Logo-text-white.png); }
+
+#workskin .ig-feed.igc16 .header .icon { width: 1.6em; height: 1.6em; background-image: url(https://images.squidge.org/images/2026/12/02/ig16-inbox-black.png); background-size: 1.45em; }
+
+#workskin .ig-feed.igc16 .badge { margin: -1.1em 0 0 -0.45em; }
+
+/* the white row of buttons along the bottom: home, search, camera (or add), heart and your profile. It goes after the app-screen, so it stays put.
+   <p class="nav"><span class="tab on"><span class="ic ic-home">&#8962;</span><span class="hide"> Home</span></span> ... </p> */
+#workskin .ig-feed.igc16 .nav {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  border-top: 1px solid #dbdbdb;
+}
+
+#workskin .ig-feed.igc16 .nav br { display: none; }
+
+#workskin .ig-feed.igc16 .tab {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  height: 3em;
+}
+
+#workskin .ig-feed.igc16 .tab .ic { width: 1.5em; height: 1.5em; }
+
+/* ---- a post ---- */
+#workskin .ig.igc16 .stat.reposts { display: none; }
+
+/* the buttons without their counts: the likes line under them gives the number */
+#workskin .ig.igc16 .stat {
+  width: 1.5625em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* a little heart before the likes line */
+#workskin .ig.igc16 .counts:not(.liked-by)::before { content: "\2665\00a0"; }
+
+#workskin .ig.igc16 .time {
+  font-size: 0.65em;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* ---- Classic Instagram 2016-20: Icons ---- */
+#workskin .ig.igc16 .top .menu.ic { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-black.png); }
+#workskin .ig.igc16 .stat.liked .ic.ic-heart,
+#workskin .ig.igc16 .tog[open] .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png); }
+#workskin .ig.igc16 .stat.saved .ic.ic-save,
+#workskin .ig.igc16 .tog[open] .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-filled-black.png); }
+#workskin .ig-feed.igc16 .nav .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-black.png); }
+#workskin .ig-feed.igc16 .nav .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-black.png); }
+
+/* ---- Classic Instagram 2016-20: Dark theme (Instagram had one from 2019) ---- */
+#workskin .ig-feed.igc16.theme-dark .header,
+#workskin .ig-feed.igc16.theme-dark .nav { border-color: #262626; }
+
+#workskin .ig-feed.igc16.theme-dark .header,
+#workskin .ig-feed.igc16.theme-dark .nav { background: #000000; }
+
+#workskin .ig-feed.igc16.theme-dark .header .icon { background-image: url(https://images.squidge.org/images/2026/12/02/ig12-inbox-white.png); }
+#workskin .ig.igc16.theme-dark .top .menu.ic, #workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .top .menu.ic { background-image: url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png); }
+#workskin .ig.igc16.theme-dark .stats .ic.ic-heart, #workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .stats .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
+#workskin .ig.igc16.theme-dark .stats .ic.ic-comment, #workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .stats .ic.ic-comment { background-image: url(https://images.squidge.org/images/2026/11/15/comment-white.png); }
+#workskin .ig.igc16.theme-dark .stats .ic.ic-share, #workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .stats .ic.ic-share { background-image: url(https://images.squidge.org/images/2026/11/15/share-white.png); }
+#workskin .ig.igc16.theme-dark .stats .ic.ic-save, #workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .stats .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-white.png); }
+#workskin .ig.igc16.theme-dark .stat.liked .ic.ic-heart,
+#workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .stat.liked .ic.ic-heart,
+#workskin .ig.igc16.theme-dark .tog[open] .ic.ic-heart,
+#workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .tog[open] .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png); }
+#workskin .ig.igc16.theme-dark .stat.saved .ic.ic-save,
+#workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .stat.saved .ic.ic-save,
+#workskin .ig.igc16.theme-dark .tog[open] .ic.ic-save,
+#workskin .ig-feed.theme-dark .ig.igc16:not(.theme-light) .tog[open] .ic.ic-save { background-image: url(https://images.squidge.org/images/2026/11/15/bookmark-filled-white.png); }
+#workskin .ig-feed.igc16.theme-dark .nav .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-white.png); }
+#workskin .ig-feed.igc16.theme-dark .nav .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-white.png); }
+#workskin .ig-feed.igc16.theme-dark .nav .ic.ic-search { background-image: url(https://images.squidge.org/images/2026/11/19/x-search-white.png); }
+#workskin .ig-feed.igc16.theme-dark .nav .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
+#workskin .ig-feed.igc16.theme-dark .nav .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }
+#workskin .ig-feed.igc16.theme-dark .nav .ic.ic-heart { background-image: url(https://images.squidge.org/images/2026/11/15/heart-white.png); }
+#workskin .ig-feed.igc16.theme-dark .nav .ic.ic-me { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-profile-white.png); }
+
+/* <<<<<<<<<< MODULE: Classic Instagram 2016-20 (end) <<<<<<<<<< */
