@@ -1263,6 +1263,91 @@
   padding: 4em 1em;
 }
 
+/* ---- CHAT WALLPAPERS: a colour, a gradient or a picture behind the messages in WhatsApp, Twitter/X DMs and Instagram DMs.
+   Add one word to the chat's top line: <div class="mob wa bg-sage">, <div class="mob twdm bg-sunset">, <div class="mob igdm bg-image1">.
+   "div.mob" makes these beat a phone owner's wallpaper (pov-...), so a bg- word always shows. ---- */
+
+#workskin div.mob.wa.bg-beige, #workskin div.mob.twdm.bg-beige, #workskin div.mob.igdm.bg-beige { background: #efeae2; }
+#workskin div.mob.wa.bg-white, #workskin div.mob.twdm.bg-white, #workskin div.mob.igdm.bg-white { background: #ffffff; }
+#workskin div.mob.wa.bg-sage, #workskin div.mob.twdm.bg-sage, #workskin div.mob.igdm.bg-sage { background: #d5e6d0; }
+#workskin div.mob.wa.bg-sky, #workskin div.mob.twdm.bg-sky, #workskin div.mob.igdm.bg-sky { background: #d3e7f3; }
+#workskin div.mob.wa.bg-blush, #workskin div.mob.twdm.bg-blush, #workskin div.mob.igdm.bg-blush { background: #f3dfe2; }
+#workskin div.mob.wa.bg-lilac, #workskin div.mob.twdm.bg-lilac, #workskin div.mob.igdm.bg-lilac { background: #e4dcf1; }
+#workskin div.mob.wa.bg-slate, #workskin div.mob.twdm.bg-slate, #workskin div.mob.igdm.bg-slate { background: #2b3238; }
+#workskin div.mob.wa.bg-navy, #workskin div.mob.twdm.bg-navy, #workskin div.mob.igdm.bg-navy { background: #0d1b2a; }
+#workskin div.mob.wa.bg-forest, #workskin div.mob.twdm.bg-forest, #workskin div.mob.igdm.bg-forest { background: #10281c; }
+#workskin div.mob.wa.bg-plum, #workskin div.mob.twdm.bg-plum, #workskin div.mob.igdm.bg-plum { background: #2a1631; }
+#workskin div.mob.wa.bg-black, #workskin div.mob.twdm.bg-black, #workskin div.mob.igdm.bg-black { background: #000000; }
+#workskin div.mob.wa.bg-sunset, #workskin div.mob.twdm.bg-sunset, #workskin div.mob.igdm.bg-sunset { background-color: #f6a56d; background-image: linear-gradient(#f6d365, #fda085); }
+#workskin div.mob.wa.bg-ocean, #workskin div.mob.twdm.bg-ocean, #workskin div.mob.igdm.bg-ocean { background-color: #4a90c2; background-image: linear-gradient(#a1c4fd, #4a90c2); }
+#workskin div.mob.wa.bg-night, #workskin div.mob.twdm.bg-night, #workskin div.mob.igdm.bg-night { background-color: #232526; background-image: linear-gradient(#414345, #232526); }
+#workskin div.mob.wa.bg-dusk, #workskin div.mob.twdm.bg-dusk, #workskin div.mob.igdm.bg-dusk { background-color: #4b3a6e; background-image: linear-gradient(#7b5ea7, #2c2145); }
+
+/* YOUR OWN PICTURES: put a picture's link in place of the example one, then add bg-image1 (or 2, or 3) to the chat */
+#workskin div.mob.wa.bg-image1, #workskin div.mob.twdm.bg-image1, #workskin div.mob.igdm.bg-image1 { background-color: #1c1c1c; background-image: url(https://example.com/my-wallpaper-1.jpg); background-size: cover; background-position: center; }
+#workskin div.mob.wa.bg-image2, #workskin div.mob.twdm.bg-image2, #workskin div.mob.igdm.bg-image2 { background-color: #1c1c1c; background-image: url(https://example.com/my-wallpaper-2.jpg); background-size: cover; background-position: center; }
+#workskin div.mob.wa.bg-image3, #workskin div.mob.twdm.bg-image3, #workskin div.mob.igdm.bg-image3 { background-color: #1c1c1c; background-image: url(https://example.com/my-wallpaper-3.jpg); background-size: cover; background-position: center; }
+
+
+/* On a wallpaper (a bg- word, or a phone owner's wallpaper from their pov- profile), the small grey words between
+   messages in Twitter/X and Instagram DMs sit on a see-through chip, so they can be read on any colour or picture.
+   WhatsApp's are on chips already. */
+#workskin div.mob.twdm[class*=" bg-"] .mob-sys,
+#workskin div.mob.twdm[class*=" pov-"] .mob-sys,
+#workskin div.mob.twdm[class*=" bg-"] .edited,
+#workskin div.mob.twdm[class*=" pov-"] .edited,
+#workskin div.mob.twdm[class*=" bg-"] .status,
+#workskin div.mob.twdm[class*=" pov-"] .status,
+#workskin div.mob.igdm[class*=" bg-"] .mob-sys,
+#workskin div.mob.igdm[class*=" pov-"] .mob-sys,
+#workskin div.mob.igdm[class*=" bg-"] .edited,
+#workskin div.mob.igdm[class*=" pov-"] .edited,
+#workskin div.mob.igdm[class*=" bg-"] .status,
+#workskin div.mob.igdm[class*=" pov-"] .status,
+#workskin div.mob.igdm[class*=" bg-"] .igdm-shared,
+#workskin div.mob.igdm[class*=" pov-"] .igdm-shared {
+  display: table;
+  padding: 0.2em 0.6em;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.85);
+  opacity: 1;
+}
+#workskin div.mob.twdm[class*=" bg-"] .mob-sys,
+#workskin div.mob.twdm[class*=" pov-"] .mob-sys,
+#workskin div.mob.igdm[class*=" bg-"] .mob-sys,
+#workskin div.mob.igdm[class*=" pov-"] .mob-sys { margin-left: auto; margin-right: auto; }
+#workskin div.mob.twdm[class*=" bg-"] .edited.out,
+#workskin div.mob.twdm[class*=" pov-"] .edited.out,
+#workskin div.mob.twdm[class*=" bg-"] .status,
+#workskin div.mob.twdm[class*=" pov-"] .status,
+#workskin div.mob.igdm[class*=" bg-"] .edited.out,
+#workskin div.mob.igdm[class*=" pov-"] .edited.out,
+#workskin div.mob.igdm[class*=" bg-"] .status,
+#workskin div.mob.igdm[class*=" pov-"] .status { margin-left: auto; }
+#workskin div.mob.twdm.theme-dark[class*=" bg-"] .mob-sys,
+#workskin div.mob.twdm.theme-dark[class*=" pov-"] .mob-sys,
+#workskin div.mob.twdm.theme-dark[class*=" bg-"] .edited,
+#workskin div.mob.twdm.theme-dark[class*=" pov-"] .edited,
+#workskin div.mob.twdm.theme-dark[class*=" bg-"] .status,
+#workskin div.mob.twdm.theme-dark[class*=" pov-"] .status,
+#workskin div.mob.igdm.theme-dark[class*=" bg-"] .mob-sys,
+#workskin div.mob.igdm.theme-dark[class*=" pov-"] .mob-sys,
+#workskin div.mob.igdm.theme-dark[class*=" bg-"] .edited,
+#workskin div.mob.igdm.theme-dark[class*=" pov-"] .edited,
+#workskin div.mob.igdm.theme-dark[class*=" bg-"] .status,
+#workskin div.mob.igdm.theme-dark[class*=" pov-"] .status,
+#workskin div.mob.igdm.theme-dark[class*=" bg-"] .igdm-shared,
+#workskin div.mob.igdm.theme-dark[class*=" pov-"] .igdm-shared { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
+/* Twitter/X's message bar and the buttons along the bottom keep the chat's own colour under them */
+#workskin div.mob.twdm[class*=" bg-"] .footer,
+#workskin div.mob.twdm[class*=" pov-"] .footer,
+#workskin div.mob.twdm[class*=" bg-"] .nav,
+#workskin div.mob.twdm[class*=" pov-"] .nav { background-color: #ffffff; }
+#workskin div.mob.twdm.theme-dark[class*=" bg-"] .footer,
+#workskin div.mob.twdm.theme-dark[class*=" pov-"] .footer,
+#workskin div.mob.twdm.theme-dark[class*=" bg-"] .nav,
+#workskin div.mob.twdm.theme-dark[class*=" pov-"] .nav { background-color: #000000; }
+
 /* ---------- Chat parts borrowed from another app ----------
    Change the app on a chat's top line (imsg, wa, igdm, twdm, dc) and the whole chat changes app.
    Not every app has every part, so these rules give a plain look to a part in the apps that don't have their own. */
@@ -3949,49 +4034,8 @@
 
 #workskin .wa.theme-dark .wa-contact-btn { border-top-color: rgba(255, 255, 255, 0.1); }
 
-/* ---------- WhatsApp: Wallpapers ---------- */
-
-/* "div.mob" makes these beat a phone owner's wallpaper (pov-...), so a bg- class always shows. */
-
-/* plain colours */
-#workskin div.mob.wa.bg-beige { background: #efeae2; }
-
-#workskin div.mob.wa.bg-white { background: #ffffff; }
-
-#workskin div.mob.wa.bg-sage { background: #d5e6d0; }
-
-#workskin div.mob.wa.bg-sky { background: #d3e7f3; }
-
-#workskin div.mob.wa.bg-blush { background: #f3dfe2; }
-
-#workskin div.mob.wa.bg-lilac { background: #e4dcf1; }
-
-#workskin div.mob.wa.bg-slate { background: #2b3238; }
-
-#workskin div.mob.wa.bg-navy { background: #0d1b2a; }
-
-#workskin div.mob.wa.bg-forest { background: #10281c; }
-
-#workskin div.mob.wa.bg-plum { background: #2a1631; }
-
-#workskin div.mob.wa.bg-black { background: #000000; }
-
-/* gradients */
-#workskin div.mob.wa.bg-sunset { background-color: #f6a56d; background-image: linear-gradient(#f6d365, #fda085); }
-
-#workskin div.mob.wa.bg-ocean { background-color: #4a90c2; background-image: linear-gradient(#a1c4fd, #4a90c2); }
-
-#workskin div.mob.wa.bg-night { background-color: #232526; background-image: linear-gradient(#414345, #232526); }
-
-#workskin div.mob.wa.bg-dusk { background-color: #4b3a6e; background-image: linear-gradient(#7b5ea7, #2c2145); }
-
-/* YOUR OWN WALLPAPER (a photo or pattern from the web) 1. */
-#workskin div.mob.wa.bg-image1 {
-  background-color: #1c1c1c;
-  background-image: url(https://example.com/my-wallpaper.jpg);
-  background-size: cover;
-  background-position: center;
-}
+/* ---------- WhatsApp: Wallpapers ----------
+   The bg- colours, gradients and your own pictures are in the CORE (CHAT WALLPAPERS). */
 
 /* A ONE-OFF WALLPAPER IN THE HTML: <p class="wa-wall"><img src="..." alt=""></p> as the first thing in the container.
    The picture sits behind the header, messages and message bar, filling the chat and cropping what doesn't fit. */
