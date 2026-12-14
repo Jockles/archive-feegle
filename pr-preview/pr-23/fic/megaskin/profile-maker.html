@@ -248,7 +248,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=28"></script>
+<script src="profile-css.js?v=29"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -286,7 +286,7 @@ Tutorial([
   function lookOf(el) { var r = el.querySelector(".pm-look input:checked"); return r ? r.value : "pic"; }
   function showLook(el) {
     var m = lookOf(el);
-    Array.prototype.forEach.call(el.querySelectorAll(".lk-pic, .lk-circle, .lk-gradient, .lk-image, .lk-colour"), function (x) { x.hidden = !x.classList.contains("lk-" + m); });
+    Array.prototype.forEach.call(el.querySelectorAll(".lk-pic, .lk-circle, .lk-gradient, .lk-image, .lk-colour"), function (x) { if (x.parentElement.closest("tr, .acct, #mainlook, .wl") === el) x.hidden = !x.classList.contains("lk-" + m); });
   }
   function setLook(el, m) { var r = el.querySelector('.pm-look input[value="' + m + '"]') || el.querySelector(".pm-look input"); r.checked = true; showLook(el); }
   document.addEventListener("change", function (e) { var g = e.target.closest && e.target.closest(".pm-look"); if (g) showLook(g.closest("tr, .acct, #mainlook, .wl")); });
@@ -414,7 +414,17 @@ Tutorial([
       '<label>Discord server tag</label><div class="row"><input type="text" class="al-tagemoji" aria-label="Tag emoji for this alt" style="width: 3em"> <input type="text" class="al-tag" maxlength="4" aria-label="Tag letters for this alt" style="width: 6em"> <input type="url" class="al-tagpic" aria-label="Tag picture link for this alt" placeholder="Or a picture link, in place of the emoji"></div>' +
       '<label>Blue tick (verified)</label><p class="row"><label><input type="checkbox" class="al-tick" data-g="tw"> Twitter/X</label> <label><input type="checkbox" class="al-tick" data-g="twc"> Classic Twitter</label> <label><input type="checkbox" class="al-tick" data-g="ig"> Instagram</label></p>' +
       '<label><input type="checkbox" class="al-tbsq"> Rounded square picture on Tumblr</label>' +
-      '<label>Tumblr checkmarks</label><select class="al-checks" aria-label="Tumblr checkmarks for this alt"><option value="0">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>';
+      '<label>Tumblr checkmarks</label><select class="al-checks" aria-label="Tumblr checkmarks for this alt"><option value="0">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>' +
+      '<details class="al-apps"><summary>Different on one app</summary><p class="hint">Only fill in what\'s different for this alt on that app. Empty boxes use the alt\'s own, then the main ones.</p>' +
+      '<table><thead><tr><th>App</th><th>Look</th><th>Picture or circle</th><th>Name</th><th>Handle</th></tr></thead><tbody>' +
+      APPS.map(function (a) {
+        return '<tr data-app="' + a.key + '"><td>' + a.label + '</td><td>' + lookPick(a.label + " picture for this alt", "pic") + '</td>' +
+          '<td><span class="lk-pic"><input type="url" class="ala-pic" placeholder="https://..." aria-label="' + a.label + ' picture link for this alt"></span>' +
+          '<span class="lk-circle pm-nowrap"><input type="color" class="ala-col" aria-label="' + a.label + ' circle colour for this alt">' +
+          '<input type="text" class="ala-ini" maxlength="4" aria-label="' + a.label + ' initials for this alt"></span></td>' +
+          '<td><input type="text" class="ala-name" aria-label="' + a.label + ' name for this alt"></td>' +
+          '<td>' + (a.nohandle ? "" : '<input type="text" class="ala-handle" aria-label="' + a.label + ' handle for this alt">') + '</td></tr>';
+      }).join("") + '</tbody></table></details>';
     var q = function (c) { return d.querySelector(c); };
     q(".al-n").value = n;
     q(".al-pic").value = x.pic || "";
@@ -440,6 +450,19 @@ Tutorial([
     q(".al-tbsq").dataset.same = typeof x.tbsq === "boolean" ? "" : "1"; if (typeof x.tbsq === "boolean") q(".al-tbsq").checked = x.tbsq;
     q(".al-checks").dataset.same = x.tbchecks ? "" : "1"; if (x.tbchecks) q(".al-checks").value = x.tbchecks;
     Array.prototype.forEach.call(d.querySelectorAll(".al-tick, .al-tbsq, .al-checks"), function (c) { ["input", "change"].forEach(function (ev) { c.addEventListener(ev, function () { c.dataset.same = ""; }); }); });
+    // the alt's own per-app rows; a circle's colour starts as the alt's circle colour
+    var xa = x.apps || {}, anyApp = false;
+    Array.prototype.forEach.call(d.querySelectorAll(".al-apps tr[data-app]"), function (tr) {
+      var y = xa[tr.dataset.app] || {}, r = function (c) { return tr.querySelector(c); };
+      r(".ala-pic").value = y.pic || ""; r(".ala-ini").value = y.ini || ""; r(".ala-name").value = y.name || "";
+      if (r(".ala-handle")) r(".ala-handle").value = (y.handle || "").replace(/^@/, "");
+      r(".ala-col").value = /^#[0-9a-f]{6}$/i.test(y.col || "") ? y.col : q(".al-col").value;
+      r(".ala-col").dataset.same = /^#[0-9a-f]{6}$/i.test(y.col || "") ? "" : "1";
+      r(".ala-col").addEventListener("input", function () { this.dataset.same = ""; });
+      setLook(tr, y.mode === "circle" ? "circle" : "pic");
+      if (y.pic || y.name || y.handle || y.mode === "circle") anyApp = true;
+    });
+    q(".al-apps").open = anyApp;
     q(".al-rm").onclick = function () { d.remove(); update(); };
     // an older alt-pfp1 keeps its name until it's switched; then the HTML needs the new one
     d.dataset.pre = x.pre || "";
@@ -482,13 +505,21 @@ Tutorial([
       if (q(".al-checks").dataset.same === "1") q(".al-checks").value = $("tbchecks").value || "0";
       var tk = {};
       Array.prototype.forEach.call(d.querySelectorAll(".al-tick"), function (c) { if (c.dataset.same !== "1") tk[c.dataset.g] = c.checked; });
+      var aps = {};
+      Array.prototype.forEach.call(d.querySelectorAll(".al-apps tr[data-app]"), function (tr) {
+        var r = function (c) { return tr.querySelector(c); }, am = lookOf(tr);
+        if (r(".ala-col").dataset.same === "1") r(".ala-col").value = q(".al-col").value;
+        var y = { mode: am, pic: am === "pic" ? r(".ala-pic").value.trim() : "", col: am === "circle" && r(".ala-col").dataset.same !== "1" ? r(".ala-col").value : "",
+          ini: am === "circle" ? r(".ala-ini").value.trim() : "", name: r(".ala-name").value.trim(), handle: r(".ala-handle") ? r(".ala-handle").value.trim().replace(/^@/, "") : "" };
+        if (y.pic || y.name || y.handle || am === "circle") aps[tr.dataset.app] = y;
+      });
       var tagOn = q(".al-tag").value.trim() || q(".al-tagpic").value.trim();
       var m = lookOf(d);
       return bad ? null : { n: n, pre: d.dataset.pre || undefined, mode: m,
         email: q(".al-email").value.trim(), dccol: q(".al-dcon").checked ? q(".al-dc").value : "", dccoldark: q(".al-dcon").checked && q(".al-dcdon").checked ? q(".al-dcd").value : "",
         dctag: tagOn ? q(".al-tag").value.trim() || $("dctag").value.trim() : "", dctagpic: q(".al-tagpic").value.trim(),
         dctagemoji: tagOn && !q(".al-tagpic").value.trim() ? q(".al-tagemoji").value.trim() || ($("dctagpic").value.trim() ? "" : $("dctagemoji").value.trim()) : "",
-        ticks: tk, tbsq: q(".al-tbsq").dataset.same === "1" ? undefined : q(".al-tbsq").checked, tbchecks: q(".al-checks").dataset.same === "1" ? "" : q(".al-checks").value, pic: m === "pic" ? q(".al-pic").value : "", col: m === "circle" && !sameCol(q(".al-col")) ? q(".al-col").value : "", ini: m === "circle" ? q(".al-ini").value : "",
+        apps: aps, ticks: tk, tbsq: q(".al-tbsq").dataset.same === "1" ? undefined : q(".al-tbsq").checked, tbchecks: q(".al-checks").dataset.same === "1" ? "" : q(".al-checks").value, pic: m === "pic" ? q(".al-pic").value : "", col: m === "circle" && !sameCol(q(".al-col")) ? q(".al-col").value : "", ini: m === "circle" ? q(".al-ini").value : "",
         name: q(".al-name").value.trim(), handle: q(".al-handle").value.trim().replace(/^@/, ""),
         namecol: q(".al-ncon").checked ? q(".al-nc").value : "", namecoldark: q(".al-ncon").checked && q(".al-ncdon").checked ? q(".al-ncd").value : "" };
     }).filter(Boolean);
@@ -699,7 +730,7 @@ Tutorial([
       // each generic alt in a WhatsApp message and on the Twitter/X feed, where its picture, name, handle and colour all show
       altList().map(function (x) {
         if (!(x.mode === "pic" ? MegaskinProfile.pic(x.pic) : x.mode === "circle") && !x.name && !x.handle && !x.namecol && !x.namecoldark &&
-          !x.email && !x.dccol && !x.dctag && !x.dctagpic && !Object.keys(x.ticks || {}).length && typeof x.tbsq !== "boolean" && !x.tbchecks) return "";
+          !x.email && !x.dccol && !x.dctag && !x.dctagpic && !Object.keys(x.ticks || {}).length && !Object.keys(x.apps || {}).length && typeof x.tbsq !== "boolean" && !x.tbchecks) return "";
         var c = (x.pre || "alt-") + x.n, ab = blocks(p + " " + c), say = function (h, w) { return h.replace(/\u0001[^\u0001]*\u0001/, w); };
         return '<p><em>Generic alt (' + c + '):</em></p>' + say(ab.wa, "Here's " + c + " in a message") + say(ab.tw, "Here's " + c + " in the feed");
       }).join("") +
