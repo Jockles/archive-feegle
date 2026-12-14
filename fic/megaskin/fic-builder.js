@@ -287,6 +287,12 @@
       // loaded with no circle colour of its own: it keeps none until the colour is changed
       if (!hex.test(x.col)) { x.col = hex.test(d.piccol) ? d.piccol : "#888888"; x.colNone = x.col; }
       x.mode = x.mode || "pic";
+      // everything else a main profile has: an empty box (or "Same") keeps the main one
+      x.email = x.email || ""; x.dccolon = hex.test(x.dccol || ""); x.dccoldarkon = hex.test(x.dccoldark || "");
+      if (!x.dccolon) x.dccol = hex.test(d.dccol) ? d.dccol : "#e8734a";
+      if (!x.dccoldarkon) x.dccoldark = x.dccol;
+      x.dctag = x.dctag || ""; x.dctagemoji = x.dctagemoji || ""; x.dctagpic = x.dctagpic || "";
+      x.ticks = altTicksIn(x.ticks); x.tbsq = triIn(x.tbsq); x.tbchecks = x.tbchecks || "";
     });
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", nopiccol: !d.piccolSet, initials: d.initials || "", namecol: hex.test(d.namecol) ? d.namecol : "#666666", namecoldarkon: hex.test(d.namecoldark), namecoldark: hex.test(d.namecoldark) ? d.namecoldark : "#9db4e8",
       handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, alts: d.alts || [],
@@ -914,9 +920,14 @@
   function dcTag(c, reply) {
     if (!b0 || b0.dcTags === false || reply) return "";
     // a profile's own tag, then a tag typed in the cast (a profile can have both, and then both show)
-    var own = isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic)) ? '<span class="dc-tag pfp-' + slugOf(c) + '"></span>' : "";
+    var own = hasTag(c) ? '<span class="dc-tag pfp-' + slugOf(c) + '"></span>' : "";
     return own + (t(c.dctag) ? ' <span class="dc-tag">' + esc(t(c.dctag)) + "</span>" : "");
   }
+  // a profile's server tag: its own, or the alt in use in this chat has one
+  function hasTag(c) { var a = isProfile(c) && altOf(c); return isProfile(c) && !!(t(c.prof.dctag) || t(c.prof.dctagpic) || a && (t(a.dctag) || t(a.dctagpic))); }
+  function anyTag(c) { return isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic) || (c.prof.alts || []).some(function (a) { return t(a.dctag) || t(a.dctagpic); })); }
+  // their email address, or the alt's in this chat
+  function emailOf(c) { var a = altOf(c); return a && t(a.email) || t(c.prof.email); }
   function dcColour(c) { return isProfile(c) ? "pfp-" + slugOf(c) : colourClass(c); }
   // Discord's own ways of marking up words: ||spoiler||, `code`, <@someone>, <@!you>, <@&role>, <#channel>, **bold** and *italics*
   // server emoji you reuse, one per line: :name: (or the name without colons, for alt text without them), the picture's link,
@@ -3069,6 +3080,27 @@
     tlCount = tlStart();
     return S.blocks.map(blockHTML).filter(Boolean).join("\n\n");
   }
+  // an alt's yes/no options are "" (the same as the main one), "1" or "0" in the boxes, and true, false or left out in the profile
+  function triIn(v) { return v === true ? "1" : v === false ? "0" : ""; }
+  function triOut(v) { return v === "1" || v === true ? true : v === "0" || v === false ? false : undefined; }
+  function altTicksIn(o) { var r = {}; Object.keys(o || {}).forEach(function (k) { if (triIn(o[k])) r[k] = triIn(o[k]); }); return r; }
+  function altTicksOut(o) { var r = {}; Object.keys(o || {}).forEach(function (k) { var v = triOut(o[k]); if (v !== undefined) r[k] = v; }); return r; }
+  // the rest of an alt's options, the same ones the main profile has. "Same" and empty boxes keep the main one
+  function altMore(c, x, AL) {
+    var p = c.prof, ck = { "": "None", "0": "None" }[p.tbchecks || ""] || p.tbchecks;
+    var tk = x.ticks || {};
+    return '<details class="fb-more"' + (x.more ? " open" : "") + ' data-open="' + AL + '.more"><summary>More for this alt</summary>' +
+      field(AL + ".email", "", { ph: t(p.email) || "Email address", aria: "Email address for this alt" }) +
+      '<div class="fb-row">' + field(AL + ".dccolon", "Different name colour on Discord", { type: "check", re: true }) + (x.dccolon ? field(AL + ".dccol", "", { type: "color", aria: "Discord name colour for this alt" }) +
+        field(AL + ".dccoldarkon", "In dark mode", { type: "check", re: true }) + (x.dccoldarkon ? field(AL + ".dccoldark", "", { type: "color", aria: "Discord name colour for this alt in dark mode" }) : "") : "") + "</div>" +
+      '<div class="fb-row">' + field(AL + ".dctag", "", { ph: t(p.dctag) || "Server tag", cls: "fb-time", aria: "Discord server tag for this alt" }) + field(AL + ".dctagemoji", "", { ph: p.dctagemoji || "❤️", cls: "fb-emoji", aria: "Server tag emoji for this alt" }) +
+        field(AL + ".dctagpic", "", { type: "url", ph: "Or a picture link, in place of the emoji", aria: "Server tag picture for this alt" }) + "</div>" +
+      '<div class="fb-row"><span>Blue tick:</span>' + [["tw", "Twitter/X"], ["twc", "Classic Twitter"], ["ig", "Instagram"]].map(function (a) {
+        return field(AL + ".ticks." + a[0], "", { type: "select", aria: a[1] + " blue tick for this alt", val: tk[a[0]] || "", options: [["", a[1] + ": same (" + (p.ticks && p.ticks[a[0]] ? "tick" : "none") + ")"], ["1", a[1] + ": tick"], ["0", a[1] + ": no tick"]] });
+      }).join("") + "</div>" +
+      '<div class="fb-row">' + field(AL + ".tbsq", "", { type: "select", aria: "Tumblr picture shape for this alt", val: x.tbsq || "", options: [["", "Tumblr picture: same (" + (p.tbsq ? "square" : "round") + ")"], ["1", "Square"], ["0", "Round"]] }) +
+        field(AL + ".tbchecks", "", { type: "select", aria: "Tumblr checkmarks for this alt", val: x.tbchecks || "", options: [["", "Checkmarks: same (" + ck + ")"], ["0", "None"], ["2", "2"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"]] }) + "</div></details>";
+  }
   function profileData(c) {
     var p = c.prof;
     // the app boxes, with a circle colour only where it's ticked on
@@ -3083,7 +3115,9 @@
     var alts = (p.alts || []).map(function (x) {
       var m = x.mode === "circle" ? "circle" : "pic";
       return { n: MP.altName(x.n), mode: m, pic: m === "pic" ? x.pic || "" : "", col: m === "circle" && !sameCol(x) ? x.col || "" : "", ini: m === "circle" ? x.ini || "" : "",
-        name: t(x.name), handle: noAt(x.handle), namecol: x.ncon ? x.namecol : "", namecoldark: x.ncon && x.ncdon ? x.namecoldark : "", pre: x.pre || "" };
+        name: t(x.name), handle: noAt(x.handle), namecol: x.ncon ? x.namecol : "", namecoldark: x.ncon && x.ncdon ? x.namecoldark : "", pre: x.pre || "",
+        email: t(x.email), dccol: x.dccolon ? x.dccol : "", dccoldark: x.dccolon && x.dccoldarkon ? x.dccoldark : "", dctag: t(x.dctag), dctagemoji: t(x.dctag) ? t(x.dctagemoji) : "", dctagpic: t(x.dctagpic),
+        ticks: altTicksOut(x.ticks), tbsq: triOut(x.tbsq), tbchecks: x.tbchecks || "" };
     });
     return { name: c.name, slug: c.kind === "new" ? slugOf(c) : p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, namecoldark: p.namecoldarkon ? p.namecoldark : "", handle: p.handle,
       email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, alts: alts, saved: p.saved,
@@ -3968,7 +4002,8 @@
             field(AL + ".pic", "", { type: "url", ph: "Picture link (empty keeps their main one)", aria: "Picture link for this alt" })) +
           '<div class="fb-grid"><div>' + field(AL + ".name", "", { ph: "Name", aria: "Name for this alt" }) + "</div><div>" + field(AL + ".handle", "", { ph: "Handle", aria: "Handle for this alt" }) + "</div></div>" +
           '<div class="fb-row">' + field(AL + ".ncon", "Different name colour", { type: "check", re: true }) + (x.ncon ? field(AL + ".namecol", "", { type: "color", aria: "Name colour for this alt" }) +
-            field(AL + ".ncdon", "In dark mode", { type: "check", re: true }) + (x.ncdon ? field(AL + ".namecoldark", "", { type: "color", aria: "Name colour for this alt in dark mode" }) : "") : "") + "</div></details>");
+            field(AL + ".ncdon", "In dark mode", { type: "check", re: true }) + (x.ncdon ? field(AL + ".namecoldark", "", { type: "color", aria: "Name colour for this alt in dark mode" }) : "") : "") + "</div>" +
+          altMore(c, x, AL) + "</details>");
       });
       h.push(btn("alt-add:" + i, "+ Generic alt"));
       h.push('<h4 class="fb-h">Appearance on other phones</h4>');
@@ -4848,7 +4883,7 @@
     // emojis, server tags and changed pictures
     var mo = [];
     if (b.dcTags === undefined) b.dcTags = true;
-    if (S.cast.some(function (c) { return t(c.dctag) || (isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic))); })) mo.push(field(P + ".dcTags", "Server tags after names", { type: "check" }));
+    if (S.cast.some(function (c) { return t(c.dctag) || anyTag(c); })) mo.push(field(P + ".dcTags", "Server tags after names", { type: "check" }));
     mo.push(field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: pro (uses Luca's alt-pro here)" }));
     h.push(grp(b, P, "grpEmoji", "Server emoji you reuse", field(P + ".dcEmojis", "Server emoji, one per line (then type :name: in a message or a reaction)", { type: "area", rows: 2, ph: ":puck: https://..." }), t(b.dcEmojis)));
     h.push(grp(b, P, "grpMore", "More", mo.join(""), t(b.altPics) || b.dcTags === false));
@@ -8139,7 +8174,7 @@
     var c = char(b.from);
     if (!isProfile(c)) return esc(t(b.fromText) || (c ? nameOf(c) : ""));
     var a = accOf(c, b.fromAcc, "gm");
-    return '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a ? t(a.handle) : t(c.prof.email)) + "</span></span>";
+    return '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a ? t(a.handle) : emailOf(c)) + "</span></span>";
   }
   // symbols (not letters) written as codes, the way the tutorial shows them
   function symbols(s) { return s.replace(/[^\x00-\x7f\p{L}]/gu, function (c) { return "&#" + c.codePointAt(0) + ";"; }); }
@@ -8414,7 +8449,7 @@
       var c = char(e.from); if (!c && !t(e.name)) return;
       if (!e.atts) e.atts = []; // emails made before attachments
       var a = c && accOf(c, e.acc, "gm");
-      var addr = isProfile(c) ? '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a ? t(a.handle) : t(c.prof.email)) + "</span></span>" : esc(t(e.addr));
+      var addr = isProfile(c) ? '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a ? t(a.handle) : emailOf(c)) + "</span></span>" : esc(t(e.addr));
       var pic = c ? circle("gm-pfp", c, a) : circle("gm-pfp", { colour: e.colour || "2", initials: "", name: t(e.name), showInitials: true, pic: "", kind: "oneoff" });
       // a folded email can open with a click: a details line first, which readers click to show the whole email
       L.push('<div class="gm-msg' + (e.folded ? " gm-folded" : "") + '">' + (e.folded && e.gmOpen !== false ? '<details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>' : "") + '<table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + pic + "</td>" +
@@ -9154,7 +9189,8 @@
         // the next number up
         var pr = S.cast[n[0]].prof, al = pr.alts = pr.alts || [], nx = 1;
         al.forEach(function (x) { var q = parseInt(x.n, 10); if (q >= nx) nx = q + 1; });
-        al.push({ n: String(nx), mode: pr.pic || !pr.initials ? "pic" : "circle", pic: "", col: pr.piccol || "#888888", ini: "", name: "", handle: "", ncon: false, namecol: pr.namecol || "#666666", ncdon: false, namecoldark: pr.namecol || "#666666", open: true }); break;
+        al.push({ n: String(nx), mode: pr.pic || !pr.initials ? "pic" : "circle", pic: "", col: pr.piccol || "#888888", ini: "", name: "", handle: "", ncon: false, namecol: pr.namecol || "#666666", ncdon: false, namecoldark: pr.namecol || "#666666",
+          email: "", dccolon: false, dccol: pr.dccol || "#e8734a", dccoldarkon: false, dccoldark: pr.dccol || "#e8734a", dctag: "", dctagemoji: "", dctagpic: "", ticks: {}, tbsq: "", tbchecks: "", open: true }); break;
       }
       case "alt-del": S.cast[n[0]].prof.alts.splice(n[1], 1); break;
       case "alt-new": delete S.cast[n[0]].prof.alts[n[1]].pre; break;
