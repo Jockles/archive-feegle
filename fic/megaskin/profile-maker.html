@@ -736,14 +736,14 @@ Tutorial([
         } };
       })) +
       // how each phone owner has them saved, then their own phone with its wallpaper
-      chooser("pov", "On a phone:", owners.map(function (o) {
+      chooser("pov", "On someone else's phone:", owners.map(function (o) {
         return { v: o, t: whose(cap(o)) + " phone (pov-" + o + ")", html: function () {
           return '<div class="mob wa ' + t + ' pov-' + o + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' +
             '<span class="avatar"><span class="pfp ' + p + '"></span></span><span class="chat-name"><span class="name ' + p + '"></span></span><span class="hide"> - </span><span>online</span>' +
             '<span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span></p>' +
             '<div class="mob-body"><div class="msg in"><p>this is how ' + esc(cap(o)) + ' has me saved</p><p class="time">10:02</p></div></div></div>';
         } };
-      }).concat([{ v: "own", t: whose(r.name) + " own phone (pov-" + r.slug + ")", html: function () {
+      })) + (function () {
         // their own phone, in the chat app picked: WhatsApp, Twitter/X DMs or Instagram DMs, each with its own wallpaper
         var me = '<span class="avatar pm-jockles"><span class="pfp"><img src="https://images.squidge.org/images/2026/12/05/Jockles.webp" alt="Profile picture of Jockles"></span></span>';
         var back = '<span class="back"><span class="ic ic-back">&#8592;</span></span>';
@@ -758,10 +758,10 @@ Tutorial([
             '<span class="chat-name">jockles</span><span class="hide"> - </span><span>Active now</span></p>' +
             '<div class="mob-body"><p class="msg in">nice wallpaper</p><p class="msg out">my wallpaper on Instagram</p></div></div>'
         };
-        return chooser("app", "Chat app:", [["wa", "WhatsApp"], ["twdm", "Twitter/X DMs"], ["igdm", "Instagram DMs"]].map(function (a) {
+        return chooser("app", "On " + whose(r.name) + " own phone (pov-" + esc(r.slug) + "), in:", [["wa", "WhatsApp"], ["twdm", "Twitter/X DMs"], ["igdm", "Instagram DMs"]].map(function (a) {
           return { v: a[0], t: a[1], html: function () { return phone[a[0]]; } };
         }));
-      } }]));
+      })();
     $("workskin").innerHTML = html;
   }
 
