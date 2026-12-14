@@ -287,6 +287,8 @@ Tutorial([
   }
   document.addEventListener("input", function (e) { if (e.target.classList && (e.target.classList.contains("g1") || e.target.classList.contains("g2"))) { var w = e.target.closest(".lk-gradient"); if (w) w.dataset.raw = ""; } });
   function mainLook() { return lookOf($("mainlook")); }
+  // a circle colour that's the same as the main one isn't written again
+  function sameCol(c) { return c.dataset.same === "none" || (c.dataset.same === "1" && !noPiccol); }
 
   // build the per-app rows. Each starts with the main look; its circle colour follows the main one until it's changed
   var apps = $("apps");
@@ -313,6 +315,7 @@ Tutorial([
       if (c.dataset.same === "1") c.value = $("piccol").value;
       if (untouched(a)) setLook($("row-" + a.key), mainLook());
     });
+    Array.prototype.forEach.call(document.querySelectorAll(".sv-col, .al-col"), function (c) { if (c.dataset.same === "1") c.value = $("piccol").value; });
   }
   function hintIni() {
     // the initials boxes show the ones they'd get when left empty: the main ones, or (with a main picture) the name's
@@ -331,6 +334,8 @@ Tutorial([
       '<input type="text" class="sv-ini" maxlength="4" aria-label="Initials on their phone"></span></td>' +
       '<td><button type="button" title="Remove">&times;</button></td>';
     tr.querySelector(".sv-col").value = $("piccol").value;
+    tr.querySelector(".sv-col").dataset.same = "1";
+    tr.querySelector(".sv-col").addEventListener("input", function () { this.dataset.same = ""; });
     showLook(tr);
     tr.querySelector(".sv-owner").value = owner || "";
     tr.querySelector(".sv-as").value = as || "";
@@ -383,7 +388,10 @@ Tutorial([
     var q = function (c) { return d.querySelector(c); };
     q(".al-n").value = n;
     q(".al-pic").value = x.pic || "";
+    // the circle colour follows the main one until it's changed ("none": loaded with no colour of its own)
     q(".al-col").value = /^#[0-9a-f]{6}$/i.test(x.col || "") ? x.col : $("piccol").value;
+    q(".al-col").dataset.same = /^#[0-9a-f]{6}$/i.test(x.col || "") ? "" : x.n ? "none" : "1";
+    q(".al-col").addEventListener("input", function () { this.dataset.same = ""; });
     q(".al-ini").value = x.ini || "";
     q(".al-name").value = x.name || "";
     q(".al-handle").value = (x.handle || "").replace(/^@/, "");
@@ -411,7 +419,7 @@ Tutorial([
       q(".al-name").placeholder = $("name").value; q(".al-handle").placeholder = $("handle").value;
       q(".al-pair").hidden = !q(".al-ncon").checked; pairShow(q(".pm-pair"), q(".al-name").value.trim() || $("name").value);
       var m = lookOf(d);
-      return bad ? null : { n: n, mode: m, pic: m === "pic" ? q(".al-pic").value : "", col: m === "circle" ? q(".al-col").value : "", ini: m === "circle" ? q(".al-ini").value : "",
+      return bad ? null : { n: n, mode: m, pic: m === "pic" ? q(".al-pic").value : "", col: m === "circle" && !sameCol(q(".al-col")) ? q(".al-col").value : "", ini: m === "circle" ? q(".al-ini").value : "",
         name: q(".al-name").value.trim(), handle: q(".al-handle").value.trim().replace(/^@/, ""),
         namecol: q(".al-ncon").checked ? q(".al-nc").value : "", namecoldark: q(".al-ncon").checked && q(".al-ncdon").checked ? q(".al-ncd").value : "" };
     }).filter(Boolean);
@@ -503,7 +511,7 @@ Tutorial([
       saved: Array.prototype.map.call($("saved").children, function (tr) {
         var m = lookOf(tr);
         return { owner: tr.querySelector(".sv-owner").value, as: tr.querySelector(".sv-as").value, pic: m === "pic" ? tr.querySelector(".sv-pic").value : "",
-          ini: m === "circle" ? tr.querySelector(".sv-ini").value : "", col: m === "circle" ? tr.querySelector(".sv-col").value : "" };
+          ini: m === "circle" ? tr.querySelector(".sv-ini").value : "", col: m === "circle" && !(tr.querySelector(".sv-col").dataset.same === "none" || (circle && sameCol(tr.querySelector(".sv-col")))) ? tr.querySelector(".sv-col").value : "" };
       }),
       accounts: Array.prototype.map.call($("accts").children, function (d) {
         // only the boxes for the account's app go in
@@ -710,7 +718,8 @@ Tutorial([
       addSaved(x.owner, x.as);
       var tr = $("saved").lastChild, col = /^#[0-9a-f]{6}$/i.test(x.col || "");
       tr.querySelector(".sv-pic").value = x.pic || ""; tr.querySelector(".sv-ini").value = x.ini || "";
-      if (col) tr.querySelector(".sv-col").value = x.col;
+      if (col) { tr.querySelector(".sv-col").value = x.col; tr.querySelector(".sv-col").dataset.same = ""; }
+      else tr.querySelector(".sv-col").dataset.same = "none";
       setLook(tr, col || (x.ini && !x.pic) ? "circle" : "pic");
     });
     $("alts").innerHTML = "";
