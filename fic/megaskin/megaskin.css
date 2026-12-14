@@ -1289,23 +1289,62 @@
 #workskin div.mob.wa.bg-image3, #workskin div.mob.twdm.bg-image3, #workskin div.mob.igdm.bg-image3 { background-color: #1c1c1c; background-image: url(https://example.com/my-wallpaper-3.jpg); background-size: cover; background-position: center; }
 
 
-/* On a wallpaper (a bg- word, or a phone owner's wallpaper from their pov- profile), the small grey words between
-   messages in Twitter/X and Instagram DMs sit on a see-through chip, so they can be read on any colour or picture.
-   WhatsApp's are on chips already. */
+/* A ONE-OFF PICTURE BEHIND ONE CHAT, written in the HTML: <p class="chat-wall"><img src="..." alt=""></p> as the first
+   thing in the chat. It sits behind the header, messages and message bar, filling the chat and cropping what doesn't fit.
+   WhatsApp's older word for it, wa-wall, still works. */
+#workskin .twdm:has(> .chat-wall),
+#workskin .igdm:has(> .chat-wall) { position: relative; }
+#workskin .wa .wa-wall,
+#workskin .wa .chat-wall,
+#workskin .twdm .chat-wall,
+#workskin .igdm .chat-wall {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+#workskin .wa .wa-wall img,
+#workskin .wa .chat-wall img,
+#workskin .twdm .chat-wall img,
+#workskin .igdm .chat-wall img {
+  position: absolute;
+  top: -9999px;
+  right: -9999px;
+  bottom: -9999px;
+  left: -9999px;
+  margin: auto;
+  min-width: 100%;
+  min-height: 100%;
+  max-width: none;
+  max-height: none;
+}
+#workskin .twdm:has(> .chat-wall) > *,
+#workskin .igdm:has(> .chat-wall) > * { position: relative; }
+#workskin .twdm:has(> .chat-wall) > .chat-wall,
+#workskin .igdm:has(> .chat-wall) > .chat-wall { position: absolute; }
+
+/* On a wallpaper (a bg- word or a chat-wall picture), the small grey words between messages in Twitter/X and
+   Instagram DMs sit on a see-through chip, so they can be read on any colour or picture. WhatsApp's are on chips already. */
 #workskin div.mob.twdm[class*=" bg-"] .mob-sys,
-#workskin div.mob.twdm[class*=" pov-"] .mob-sys,
 #workskin div.mob.twdm[class*=" bg-"] .edited,
-#workskin div.mob.twdm[class*=" pov-"] .edited,
 #workskin div.mob.twdm[class*=" bg-"] .status,
-#workskin div.mob.twdm[class*=" pov-"] .status,
 #workskin div.mob.igdm[class*=" bg-"] .mob-sys,
-#workskin div.mob.igdm[class*=" pov-"] .mob-sys,
 #workskin div.mob.igdm[class*=" bg-"] .edited,
-#workskin div.mob.igdm[class*=" pov-"] .edited,
 #workskin div.mob.igdm[class*=" bg-"] .status,
-#workskin div.mob.igdm[class*=" pov-"] .status,
 #workskin div.mob.igdm[class*=" bg-"] .igdm-shared,
-#workskin div.mob.igdm[class*=" pov-"] .igdm-shared {
+#workskin div.mob.igdm[class*=" bg-"] .reply,
+#workskin div.mob.twdm:has(> .chat-wall) .mob-sys,
+#workskin div.mob.twdm:has(> .chat-wall) .edited,
+#workskin div.mob.twdm:has(> .chat-wall) .status,
+#workskin div.mob.igdm:has(> .chat-wall) .mob-sys,
+#workskin div.mob.igdm:has(> .chat-wall) .edited,
+#workskin div.mob.igdm:has(> .chat-wall) .status,
+#workskin div.mob.igdm:has(> .chat-wall) .igdm-shared,
+#workskin div.mob.igdm:has(> .chat-wall) .reply {
   display: table;
   padding: 0.2em 0.6em;
   border-radius: 8px;
@@ -1313,40 +1352,44 @@
   opacity: 1;
 }
 #workskin div.mob.twdm[class*=" bg-"] .mob-sys,
-#workskin div.mob.twdm[class*=" pov-"] .mob-sys,
 #workskin div.mob.igdm[class*=" bg-"] .mob-sys,
-#workskin div.mob.igdm[class*=" pov-"] .mob-sys { margin-left: auto; margin-right: auto; }
+#workskin div.mob.twdm:has(> .chat-wall) .mob-sys,
+#workskin div.mob.igdm:has(> .chat-wall) .mob-sys { margin-left: auto; margin-right: auto; }
 #workskin div.mob.twdm[class*=" bg-"] .edited.out,
-#workskin div.mob.twdm[class*=" pov-"] .edited.out,
 #workskin div.mob.twdm[class*=" bg-"] .status,
-#workskin div.mob.twdm[class*=" pov-"] .status,
 #workskin div.mob.igdm[class*=" bg-"] .edited.out,
-#workskin div.mob.igdm[class*=" pov-"] .edited.out,
+#workskin div.mob.igdm[class*=" bg-"] .reply.out,
 #workskin div.mob.igdm[class*=" bg-"] .status,
-#workskin div.mob.igdm[class*=" pov-"] .status { margin-left: auto; }
+#workskin div.mob.twdm:has(> .chat-wall) .edited.out,
+#workskin div.mob.twdm:has(> .chat-wall) .status,
+#workskin div.mob.igdm:has(> .chat-wall) .edited.out,
+#workskin div.mob.igdm:has(> .chat-wall) .reply.out,
+#workskin div.mob.igdm:has(> .chat-wall) .status { margin-left: auto; }
 #workskin div.mob.twdm.theme-dark[class*=" bg-"] .mob-sys,
-#workskin div.mob.twdm.theme-dark[class*=" pov-"] .mob-sys,
 #workskin div.mob.twdm.theme-dark[class*=" bg-"] .edited,
-#workskin div.mob.twdm.theme-dark[class*=" pov-"] .edited,
 #workskin div.mob.twdm.theme-dark[class*=" bg-"] .status,
-#workskin div.mob.twdm.theme-dark[class*=" pov-"] .status,
 #workskin div.mob.igdm.theme-dark[class*=" bg-"] .mob-sys,
-#workskin div.mob.igdm.theme-dark[class*=" pov-"] .mob-sys,
 #workskin div.mob.igdm.theme-dark[class*=" bg-"] .edited,
-#workskin div.mob.igdm.theme-dark[class*=" pov-"] .edited,
 #workskin div.mob.igdm.theme-dark[class*=" bg-"] .status,
-#workskin div.mob.igdm.theme-dark[class*=" pov-"] .status,
 #workskin div.mob.igdm.theme-dark[class*=" bg-"] .igdm-shared,
-#workskin div.mob.igdm.theme-dark[class*=" pov-"] .igdm-shared { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
+#workskin div.mob.igdm.theme-dark[class*=" bg-"] .reply,
+#workskin div.mob.twdm.theme-dark:has(> .chat-wall) .mob-sys,
+#workskin div.mob.twdm.theme-dark:has(> .chat-wall) .edited,
+#workskin div.mob.twdm.theme-dark:has(> .chat-wall) .status,
+#workskin div.mob.igdm.theme-dark:has(> .chat-wall) .mob-sys,
+#workskin div.mob.igdm.theme-dark:has(> .chat-wall) .edited,
+#workskin div.mob.igdm.theme-dark:has(> .chat-wall) .status,
+#workskin div.mob.igdm.theme-dark:has(> .chat-wall) .igdm-shared,
+#workskin div.mob.igdm.theme-dark:has(> .chat-wall) .reply { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
 /* Twitter/X's message bar and the buttons along the bottom keep the chat's own colour under them */
 #workskin div.mob.twdm[class*=" bg-"] .footer,
-#workskin div.mob.twdm[class*=" pov-"] .footer,
 #workskin div.mob.twdm[class*=" bg-"] .nav,
-#workskin div.mob.twdm[class*=" pov-"] .nav { background-color: #ffffff; }
+#workskin div.mob.twdm:has(> .chat-wall) .footer,
+#workskin div.mob.twdm:has(> .chat-wall) .nav { background-color: #ffffff; }
 #workskin div.mob.twdm.theme-dark[class*=" bg-"] .footer,
-#workskin div.mob.twdm.theme-dark[class*=" pov-"] .footer,
 #workskin div.mob.twdm.theme-dark[class*=" bg-"] .nav,
-#workskin div.mob.twdm.theme-dark[class*=" pov-"] .nav { background-color: #000000; }
+#workskin div.mob.twdm.theme-dark:has(> .chat-wall) .footer,
+#workskin div.mob.twdm.theme-dark:has(> .chat-wall) .nav { background-color: #000000; }
 
 /* ---------- Chat parts borrowed from another app ----------
    Change the app on a chat's top line (imsg, wa, igdm, twdm, dc) and the whole chat changes app.
@@ -4037,32 +4080,9 @@
 /* ---------- WhatsApp: Wallpapers ----------
    The bg- colours, gradients and your own pictures are in the CORE (CHAT WALLPAPERS). */
 
-/* A ONE-OFF WALLPAPER IN THE HTML: <p class="wa-wall"><img src="..." alt=""></p> as the first thing in the container.
-   The picture sits behind the header, messages and message bar, filling the chat and cropping what doesn't fit. */
+/* A one-off picture behind one chat (chat-wall, or the older wa-wall) is in the CORE (CHAT WALLPAPERS).
+   These let the header, messages and message bar sit on top of it. */
 #workskin .mob.wa { position: relative; }
-
-#workskin .wa .wa-wall {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  margin: 0;
-  overflow: hidden;
-}
-
-#workskin .wa .wa-wall img {
-  position: absolute;
-  top: -9999px;
-  right: -9999px;
-  bottom: -9999px;
-  left: -9999px;
-  margin: auto;
-  min-width: 100%;
-  min-height: 100%;
-  max-width: none;
-  max-height: none;
-}
 
 #workskin .wa .mob-header,
 #workskin .wa .mob-body,
