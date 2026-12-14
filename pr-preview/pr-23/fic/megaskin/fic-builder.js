@@ -293,6 +293,13 @@
       if (!x.dccoldarkon) x.dccoldark = x.dccol;
       x.dctag = x.dctag || ""; x.dctagemoji = x.dctagemoji || ""; x.dctagpic = x.dctagpic || "";
       x.ticks = altTicksIn(x.ticks); x.tbsq = triIn(x.tbsq); x.tbchecks = x.tbchecks || "";
+      // the alt on one app: its own look (an empty circle colour is the alt's own), name and handle
+      var ac = x.mode === "circle" && hex.test(x.col) ? x.col : hex.test(d.piccol) ? d.piccol : "#888888";
+      Object.keys(x.apps || {}).forEach(function (k) {
+        var y = x.apps[k]; y.look = y.mode === "circle" ? "circle" : y.pic ? "pic" : "";
+        if (!hex.test(y.col || "")) { y.col = ac; y.colNone = ac; }
+      });
+      x.apps = x.apps || {};
     });
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", nopiccol: !d.piccolSet, initials: d.initials || "", namecol: hex.test(d.namecol) ? d.namecol : "#666666", namecoldarkon: hex.test(d.namecoldark), namecoldark: hex.test(d.namecoldark) ? d.namecoldark : "#9db4e8",
       handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, alts: d.alts || [],
@@ -1255,7 +1262,10 @@
   }
   function accCls(a) { return a ? " acc-" + MP.slugify(a.acc) : ""; }
   // an app's own name or handle for a profile (a generic alt's, in a chat using one)
-  function appBit(c, app, k) { var al = (k === "name" || k === "handle") && altOf(c); return al && t(al[k]) ? t(al[k]) : rawBit(c, app, k); }
+  function appBit(c, app, k) {
+    var al = (k === "name" || k === "handle") && altOf(c), y = al && (al.apps || {})[app] || {};
+    return t(y[k]) || (al && t(al[k])) || rawBit(c, app, k);
+  }
   function rawBit(c, app, k) { return t(((c.prof.apps || {})[app] || {})[k]); }
   function twName(c, a) { return isProfile(c) ? (a && t(a.name)) || appBit(c, "tw", "name") || nameOf(c) : nameOf(c); }
   function twHandle(c, a) {
@@ -3099,7 +3109,25 @@
         return field(AL + ".ticks." + a[0], "", { type: "select", aria: a[1] + " blue tick for this alt", val: tk[a[0]] || "", options: [["", a[1] + ": same (" + (p.ticks && p.ticks[a[0]] ? "tick" : "none") + ")"], ["1", a[1] + ": tick"], ["0", a[1] + ": no tick"]] });
       }).join("") + "</div>" +
       '<div class="fb-row">' + field(AL + ".tbsq", "", { type: "select", aria: "Tumblr picture shape for this alt", val: x.tbsq || "", options: [["", "Tumblr picture: same (" + (p.tbsq ? "square" : "round") + ")"], ["1", "Square"], ["0", "Round"]] }) +
-        field(AL + ".tbchecks", "", { type: "select", aria: "Tumblr checkmarks for this alt", val: x.tbchecks || "", options: [["", "Checkmarks: same (" + ck + ")"], ["0", "None"], ["2", "2"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"]] }) + "</div></details>";
+        field(AL + ".tbchecks", "", { type: "select", aria: "Tumblr checkmarks for this alt", val: x.tbchecks || "", options: [["", "Checkmarks: same (" + ck + ")"], ["0", "None"], ["2", "2"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"]] }) + "</div>" +
+      '<h4 class="fb-h">This alt on specific apps</h4><p class="hint">Only fill in what\'s different for this alt on that app.</p>' +
+      MP.APPS.map(function (a) {
+        var A = AL + ".apps." + a.key, y = (x.apps || {})[a.key] || {}, look = y.look || "";
+        return '<div class="fb-app"><b>' + a.label + "</b>" + field(A + ".look", "", { type: "radio", re: true, aria: a.label + " picture for this alt", val: look, options: [["", "Same"], ["pic", "Pic"], ["circle", "Circle"]] }) +
+          (look === "pic" ? field(A + ".pic", "", { type: "url", ph: "Picture link" }) : "") +
+          (look === "circle" ? '<div class="fb-row">' + field(A + ".col", "", { type: "color", aria: a.label + " circle colour for this alt" }) + field(A + ".ini", "", { ph: t(x.ini) || MP.initials(t(x.name)) || p.initials || MP.initials(nameOf(c)), cls: "fb-time", aria: a.label + " initials for this alt" }) + "</div>" : "") +
+          field(A + ".name", "", { ph: "Name" }) + (a.nohandle ? "" : field(A + ".handle", "", { ph: "Handle" })) + "</div>";
+      }).join("") + "</details>";
+  }
+  // an alt's rows for one app, only the ones with something set. A circle colour left as it came (none of its own) isn't written
+  function altAppsOut(x) {
+    var o = {};
+    Object.keys(x.apps || {}).forEach(function (k) {
+      var y = x.apps[k] || {}, look = y.look || "", r = { mode: look, pic: look === "pic" ? t(y.pic) : "", col: look === "circle" && !(y.colNone !== undefined && y.col === y.colNone) ? y.col || "" : "",
+        ini: look === "circle" ? t(y.ini) : "", name: t(y.name), handle: noAt(y.handle) };
+      if (r.pic || r.name || r.handle || look === "circle") o[k] = r;
+    });
+    return o;
   }
   function profileData(c) {
     var p = c.prof;
@@ -3117,7 +3145,7 @@
       return { n: MP.altName(x.n), mode: m, pic: m === "pic" ? x.pic || "" : "", col: m === "circle" && !sameCol(x) ? x.col || "" : "", ini: m === "circle" ? x.ini || "" : "",
         name: t(x.name), handle: noAt(x.handle), namecol: x.ncon ? x.namecol : "", namecoldark: x.ncon && x.ncdon ? x.namecoldark : "", pre: x.pre || "",
         email: t(x.email), dccol: x.dccolon ? x.dccol : "", dccoldark: x.dccolon && x.dccoldarkon ? x.dccoldark : "", dctag: t(x.dctag), dctagemoji: t(x.dctag) ? t(x.dctagemoji) : "", dctagpic: t(x.dctagpic),
-        ticks: altTicksOut(x.ticks), tbsq: triOut(x.tbsq), tbchecks: x.tbchecks || "" };
+        ticks: altTicksOut(x.ticks), tbsq: triOut(x.tbsq), tbchecks: x.tbchecks || "", apps: altAppsOut(x) };
     });
     return { name: c.name, slug: c.kind === "new" ? slugOf(c) : p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, namecoldark: p.namecoldarkon ? p.namecoldark : "", handle: p.handle,
       email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, alts: alts, saved: p.saved,
@@ -3156,6 +3184,9 @@
     o[last] = v;
     // a loaded profile with no circle colour keeps none, until one is picked
     if (last === "piccol") delete o.nopiccol;
+    // an alt's circle on one app starts with the alt's own colour, which isn't written again unless it's changed
+    var ar = path.match(/^(cast\.\d+\.prof)\.alts\.(\d+)\.apps\.\w+\.look$/);
+    if (ar && o.col === undefined) { var pr = get(ar[1]), al = pr.alts[+ar[2]]; o.col = o.colNone = al.mode === "circle" && al.col ? al.col : pr.piccol || "#888888"; }
     // a gradient picked with the two colours no longer keeps the one it was loaded with
     if ((last === "g1" || last === "g2") && o.grad) o.grad = "";
     // a shown message bar is typed once there are words in it
