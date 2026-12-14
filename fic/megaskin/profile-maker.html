@@ -230,7 +230,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=26"></script>
+<script src="profile-css.js?v=27"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -373,7 +373,9 @@ Tutorial([
     var d = document.createElement("details");
     d.className = "acct alt";
     d.open = !x.n;
-    d.innerHTML = '<summary></summary><label>Alt name</label><div class="row"><span>alt-</span><input type="text" class="al-n" aria-label="Alt name, after alt-" style="width: 10em"> <button type="button">Remove this alt</button></div>' +
+    d.innerHTML = '<summary></summary><label>Alt name</label><div class="row"><span class="al-pre">alt-</span><input type="text" class="al-n" aria-label="Alt name, after alt-" style="width: 10em"> <button type="button" class="al-rm">Remove this alt</button></div>' +
+      '<p class="hint al-old" hidden>This alt uses the older name, <code class="al-oldname"></code>. It keeps that name, so your HTML still works. <button type="button" class="al-new">Use the new name instead</button></p>' +
+      '<p class="hint al-was" hidden>Now change <code class="al-wasname"></code> to <code class="al-nowname"></code> everywhere in your HTML, or this alt won\'t show.</p>' +
       '<p class="hint bad al-bad" role="status" hidden></p>' +
       '<label>Their picture</label>' + lookPick("Picture for this alt", x.mode === "circle" ? "circle" : x.mode === "pic" ? "pic" : mainLook()) +
       '<div class="lk-pic"><input type="url" class="al-pic" placeholder="A picture link (empty keeps their main picture)" aria-label="Picture link for this alt"></div>' +
@@ -398,7 +400,20 @@ Tutorial([
     q(".al-ncon").checked = /^#[0-9a-f]{6}$/i.test(x.namecol || ""); q(".al-nc").value = q(".al-ncon").checked ? x.namecol : $("namecol").value;
     q(".al-ncdon").checked = /^#[0-9a-f]{6}$/i.test(x.namecoldark || ""); q(".al-ncd").value = q(".al-ncdon").checked ? x.namecoldark : q(".al-nc").value;
     linkPair(q(".pm-pair"));
-    q("button").onclick = function () { d.remove(); update(); };
+    q(".al-rm").onclick = function () { d.remove(); update(); };
+    // an older alt-pfp1 keeps its name until it's switched; then the HTML needs the new one
+    d.dataset.pre = x.pre || "";
+    function showPre() {
+      var o = d.dataset.pre;
+      q(".al-pre").textContent = o || "alt-"; q(".al-old").hidden = !o;
+      q(".al-oldname").textContent = o + q(".al-n").value.trim();
+    }
+    q(".al-new").onclick = function () {
+      q(".al-wasname").textContent = d.dataset.pre + q(".al-n").value.trim(); q(".al-nowname").textContent = "alt-" + q(".al-n").value.trim();
+      d.dataset.pre = ""; q(".al-was").hidden = false; showPre(); update();
+    };
+    q(".al-n").addEventListener("input", showPre);
+    showPre();
     $("alts").appendChild(d);
     showLook(d);
   }
@@ -411,15 +426,15 @@ Tutorial([
       if (!n) bad = "Give it a name, like 1 or pro.";
       else if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(n)) bad = "Small letters, numbers and single hyphens only, like pro or juniors-2.";
       else if (/^pfp/.test(n)) bad = "It can't start with pfp.";
-      else if (seen.indexOf(n) >= 0) bad = "Another alt already has this name.";
-      seen.push(n);
+      else if (seen.indexOf((d.dataset.pre || "alt-") + n) >= 0) bad = "Another alt already has this name.";
+      seen.push((d.dataset.pre || "alt-") + n);
       q(".al-bad").textContent = bad; q(".al-bad").hidden = !bad;
-      q("summary").innerHTML = "alt-" + esc(n || "?") + (q(".al-name").value.trim() ? ' <span class="hint">(' + esc(q(".al-name").value.trim()) + ")</span>" : "");
+      q("summary").innerHTML = esc(d.dataset.pre || "alt-") + esc(n || "?") + (q(".al-name").value.trim() ? ' <span class="hint">(' + esc(q(".al-name").value.trim()) + ")</span>" : "");
       q(".al-ini").placeholder = MegaskinProfile.initials(q(".al-name").value) || (mainLook() === "circle" && $("initials").value.trim()) || MegaskinProfile.initials($("name").value);
       q(".al-name").placeholder = $("name").value; q(".al-handle").placeholder = $("handle").value;
       q(".al-pair").hidden = !q(".al-ncon").checked; pairShow(q(".pm-pair"), q(".al-name").value.trim() || $("name").value);
       var m = lookOf(d);
-      return bad ? null : { n: n, mode: m, pic: m === "pic" ? q(".al-pic").value : "", col: m === "circle" && !sameCol(q(".al-col")) ? q(".al-col").value : "", ini: m === "circle" ? q(".al-ini").value : "",
+      return bad ? null : { n: n, pre: d.dataset.pre || undefined, mode: m, pic: m === "pic" ? q(".al-pic").value : "", col: m === "circle" && !sameCol(q(".al-col")) ? q(".al-col").value : "", ini: m === "circle" ? q(".al-ini").value : "",
         name: q(".al-name").value.trim(), handle: q(".al-handle").value.trim().replace(/^@/, ""),
         namecol: q(".al-ncon").checked ? q(".al-nc").value : "", namecoldark: q(".al-ncon").checked && q(".al-ncdon").checked ? q(".al-ncd").value : "" };
     }).filter(Boolean);
@@ -630,7 +645,7 @@ Tutorial([
       // each generic alt in a WhatsApp message and on the Twitter/X feed, where its picture, name, handle and colour all show
       altList().map(function (x) {
         if (!(x.mode === "pic" ? MegaskinProfile.pic(x.pic) : x.mode === "circle") && !x.name && !x.handle && !x.namecol && !x.namecoldark) return "";
-        var c = "alt-" + x.n, ab = blocks(p + " " + c), say = function (h, w) { return h.replace(/\u0001[^\u0001]*\u0001/, w); };
+        var c = (x.pre || "alt-") + x.n, ab = blocks(p + " " + c), say = function (h, w) { return h.replace(/\u0001[^\u0001]*\u0001/, w); };
         return '<p><em>Generic alt (' + c + '):</em></p>' + say(ab.wa, "Here's " + c + " in a message") + say(ab.tw, "Here's " + c + " in the feed");
       }).join("") +
       (owner ? '<p><em>On ' + whose(owner.charAt(0).toUpperCase() + owner.slice(1)) + " phone (pov-" + esc(owner) + '):</em></p>' +

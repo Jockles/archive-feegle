@@ -9,8 +9,9 @@
 //   dccol (a colour, or empty for none), dccoldark (Discord's colour in dark mode, or empty for the same), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
 //   saved: [{owner, as, pic, ini, col}] (what they're saved as on someone's phone, with an optional picture, or initials and a circle colour), accounts: [{acc, app, pic, name, handle, sq}],
 //   tbchecks ("", "2", "4", "6", "8", "10" or "12" Tumblr checkmarks; an extra Tumblr's checks is "" for the same, "0" for none, or a number),
-//   alts: [{n, mode, pic, col, ini, name, handle, namecol, namecoldark}] (generic alts: alt-1, alt-pro and so on, a whole
-//     other look that works in any app; an empty box keeps the main one. Older profiles' alt-pfp1 is read as alt-1),
+//   alts: [{n, mode, pic, col, ini, name, handle, namecol, namecoldark, pre}] (generic alts: alt-1, alt-pro and so on, a whole
+//     other look that works in any app; an empty box keeps the main one. An older profile's alt-pfp1 is n "1" with pre "alt-pfp"
+//     (or "alt-pfp-"), and keeps that class until it's switched to alt-1; pre is left out for the new alt- names),
 //   ticks: {tw, twc, ig} (blue ticks on Twitter/X, Classic Twitter and Instagram; an extra account's tick is "yes", "no" or "" for the same as the main one),
 //   walls: { wa: {mode, pic, col, g1, g2, grad}, twdm: {...}, igdm: {...} } (their phone's wallpaper in each chat app: mode ""
 //     for the app's own, "image" (pic, with col behind it while it loads), "colour" (col) or "gradient" (g1 to g2, or grad as typed)),
@@ -252,7 +253,9 @@
       var n = altName(x.n);
       if (!n || altDone.indexOf(n) >= 0) return;
       altDone.push(n);
-      var k = "." + p + "." + ALT + n, out = [], u = picture(x.pic), col = t(x.col), an = t(x.name), ah = h(x.handle);
+      // an alt from an older profile keeps its old class (alt-pfp1), so the HTML that uses it still works
+      var cls = (x.pre === "alt-pfp" || x.pre === "alt-pfp-" ? x.pre : ALT) + n;
+      var k = "." + p + "." + cls, out = [], u = picture(x.pic), col = t(x.col), an = t(x.name), ah = h(x.handle);
       col = /^#[0-9a-f]{6}$/i.test(col) ? col : "";
       var round = x.mode === "circle" || (x.mode !== "pic" && !u && !!(col || t(x.ini)));
       if (!round && u) {
@@ -275,7 +278,7 @@
         if (use("wa")) out.push("#workskin .wa" + th + " .quote:has(" + k + ") { border-left-color: " + c[1] + "; }");
       });
       if (!out.length) return;
-      L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s generic alt: " + ALT + n + " */");
+      L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s generic alt: " + cls + " */");
       L.push.apply(L, out);
     });
     // on someone's phone (after the alts, so it still shows with one): the name they're saved as, and a picture, or a plain circle with its own colour and initials
@@ -403,11 +406,11 @@
       sels.forEach(function (x) { var m = x.match(/^#workskin \.([a-z-]+) /); if (m && appOf[m[1]] && apps.indexOf(appOf[m[1]]) < 0) apps.push(appOf[m[1]]); });
       var acc = (first.match(/\.acc-([a-z0-9-]+)/) || [])[1];
       // a generic alt (alt-pro), or an older profile's picture that changes (alt-pfp1, read as alt-1)
-      var am = first.match(/\.alt-(pfp-?)?([a-z0-9-]+)/);
+      var am = first.match(/\.alt-(pfp-?(?=\d))?([a-z0-9-]+)/);
       if (am && !acc) {
         if (am[1]) d.oldAlts = true; // written before generic alts: the Fic Builder offers the new version to copy
         var an = am[1] ? am[2].replace(/^-+/, "") : am[2], al = d.alts.filter(function (x) { return x.n === an; })[0];
-        if (!al) { al = { n: an, mode: "", pic: "", col: "", ini: "", name: "", handle: "", namecol: "", namecoldark: "" }; d.alts.push(al); }
+        if (!al) { al = { n: an, mode: "", pic: "", col: "", ini: "", name: "", handle: "", namecol: "", namecoldark: "" }; if (am[1]) al.pre = "alt-" + am[1]; d.alts.push(al); }
         if (/\.quote:has/.test(first)) return;
         if (/\.(who|chat-name)\./.test(first) && prop(body, "color")) { al[/\.theme-dark /.test(first) ? "namecoldark" : "namecol"] = prop(body, "color"); return; }
         if (/\.name\.[^ ]*::before/.test(first)) { al.name = content(body); return; }
