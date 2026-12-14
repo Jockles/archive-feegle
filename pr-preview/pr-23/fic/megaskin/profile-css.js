@@ -464,8 +464,9 @@
       var apps = [];
       sels.forEach(function (x) { var m = x.match(/^#workskin \.([a-z-]+) /); if (m && appOf[m[1]] && apps.indexOf(appOf[m[1]]) < 0) apps.push(appOf[m[1]]); });
       var acc = (first.match(/\.acc-([a-z0-9-]+)/) || [])[1];
-      // an alt on an extra account isn't something the boxes make, so it's kept as it is
+      // an alt on an extra account, or a rule with :hover and the like, isn't something the boxes make, so it's kept as it is
       if (acc && /\.alt-[a-z0-9-]+/.test(first)) return;
+      if (/(^|[^:]):(?!:|has\()[a-z-]/.test(first)) return;
       // a generic alt (alt-pro), or an older profile's picture that changes (alt-pfp1, read as alt-1)
       var am = first.match(/\.alt-(pfp-?(?=\d))?([a-z0-9-]+)/);
       if (am && !acc) {
@@ -584,7 +585,11 @@
         return;
       }
       if (!apps.length) {
-        if (kind === "pfp") { d.pic = link(body); if (prop(body, "background-color")) { d.piccol = prop(body, "background-color"); d.piccolSet = true; } }
+        if (kind === "pfp") {
+          // a picture rule with no picture or colour in it (like an outline) is someone's own addition
+          if (!/background/.test(body)) return;
+          d.pic = link(body); if (prop(body, "background-color")) { d.piccol = prop(body, "background-color"); d.piccolSet = true; }
+        }
         else if (content(body)) d[kind] = content(body);
         return;
       }
