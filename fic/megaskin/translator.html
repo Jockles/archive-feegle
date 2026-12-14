@@ -23,11 +23,11 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=fa88ad95">
+  <link rel="stylesheet" href="../../style.css?v=a160259f">
   <script src="../../theme.js?v=c50fd7c2"></script>
   <link rel="stylesheet" href="tutorial.css?v=17">
   <link rel="stylesheet" href="megaskin.css?v=cbc89121">
-  <link rel="stylesheet" href="css/example-profiles.css?v=8646ef3b">
+  <link rel="stylesheet" href="css/example-profiles.css?v=bc01ed86">
   <style>
     .tb button { font: inherit; padding: 2px 8px; cursor: pointer; }
     .tb-bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 4px 0; }
@@ -75,6 +75,7 @@
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
         <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
         <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
+        <li><a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a></li>
       </ul>
     </li>
     <li><a href="../../about.html">About</a></li>
@@ -94,7 +95,7 @@
     </aside>
   </div>
 
-  <h3>1. Your work <span class="tut-help" tabindex="0"><span>Paste your whole chapter in here, or type it. Bold, italics, links, headings, quotes, lists and pictures are kept. Fonts and colours are taken out, because AO3 takes them out anyway.</span></span></h3>
+  <h3>1. Your work <span class="tut-help" tabindex="0"><span>Paste or type your chapter. Bold, italics, links, headings, quotes, lists and pictures are kept. Fonts and colours aren't, as AO3 drops them.</span></span></h3>
   <p>Paste it from Google Docs, Word, AO3 or the like, or paste in a chapter's HTML. Only the formatting AO3 allows is kept. To change or take off a translation, click in it and press <b>Translation</b> again. Pictures need a link to where they're hosted. To change one, click on it.</p>
   <div class="tb-bar" role="toolbar" aria-label="Formatting">
     <button type="button" data-cmd="bold" title="Bold"><b>B</b></button>
@@ -112,7 +113,7 @@
     <button type="button" data-cmd="img" title="Picture: put a picture in, from a link">Picture</button>
     <button type="button" data-cmd="pic" title="Picture swap: a still that turns into a GIF on hover or tap"><b>Picture swap</b></button>
     <button type="button" data-cmd="removeFormat" title="Clear the formatting">Clear</button>
-    <span class="tut-help" tabindex="0"><span>Select some words and press a button. Translation and Easter egg ask what the words mean. Picture and Picture swap ask for a link. Normal turns a heading, quote or list back into ordinary text. Clear takes the formatting and translations off the selected words.</span></span>
+    <span class="tut-help" tabindex="0"><span>Select words, then press a button. Normal turns a heading, quote or list back to plain text. Clear takes formatting and translations off.</span></span>
     <span id="tb-msg" aria-live="polite"></span>
   </div>
   <details>
@@ -131,7 +132,7 @@
   <div id="tb-panel" hidden>
     <label for="tb-tl">The translation of &ldquo;<span id="tb-words"></span>&rdquo;:</label>
     <input type="text" id="tb-tl" autocomplete="off">
-    <label><input type="checkbox" id="tb-egg"> Easter egg (no dotted line) <span class="tut-help" tabindex="0"><span>A translation has a dotted line under it so readers know to hover or tap. An easter egg has none, so it looks like ordinary text until someone finds it.</span></span></label>
+    <label><input type="checkbox" id="tb-egg"> Easter egg (no dotted line) <span class="tut-help" tabindex="0"><span>A translation has a dotted line so readers know to hover or tap. An easter egg has none, so it hides until someone finds it.</span></span></label>
     <p><button type="button" id="tb-add">Done</button> <button type="button" id="tb-off" hidden>Take it off</button> <button type="button" id="tb-cancel">Cancel</button></p>
   </div>
   <div id="tb-pic" hidden>
@@ -148,7 +149,7 @@
   </div>
   <div id="tb-box" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Your work"><p><br></p></div>
 
-  <h3>2. Numbers <span class="tut-help" tabindex="0"><span>Every translation has a number (#t1, #t2...) so tapping one on a phone opens the right one. Keep counting across the whole work, not just this chapter.</span></span></h3>
+  <h3>2. Numbers <span class="tut-help" tabindex="0"><span>Each translation gets a number (#t1, #t2...) so a tap on a phone opens the right one. Count across the whole work, not just this chapter.</span></span></h3>
   <p><label for="tb-start">How many translations are in your work before this set?</label> <input type="number" id="tb-start" min="0" value="0"></p>
   <p>Leave it at 0 for a new work. If earlier chapters already have <code>#t1</code> to <code>#t12</code>, put 12 and these start at <code>#t13</code>. <span id="tb-count"></span></p>
 
@@ -161,6 +162,7 @@
   <h3>4. Try it <span class="tut-help" tabindex="0"><span>This is how readers will see it, with the translations CSS on. Hover over or tap a dotted word to check it.</span></span></h3>
   <p>Hover over or tap the translations to check them.</p>
   <div id="workskin"><div id="tb-preview"></div></div>
+  <div class="kd-tool" data-tool="Add Translations"></div>
 </main>
 <script src="tutorial.js?v=6"></script>
 <script>
@@ -180,5 +182,6 @@ Tutorial([
 ]);
 </script>
 <script src="translator.js?v=3"></script>
+<script src="kudos.js?v=1"></script>
 </body>
 </html>

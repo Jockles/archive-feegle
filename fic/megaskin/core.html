@@ -23,10 +23,10 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=fa88ad95">
+  <link rel="stylesheet" href="../../style.css?v=a160259f">
   <script src="../../theme.js?v=c50fd7c2"></script>
   <link rel="stylesheet" href="megaskin.css?v=cf14b4b0" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=219e890e" id="creator-style-profiles">
+  <link rel="stylesheet" href="css/example-profiles.css?v=bc01ed86" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -48,6 +48,7 @@
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
         <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
         <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
+        <li><a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a></li>
       </ul>
     </li>
     <li><a href="../../about.html">About</a></li>
@@ -1218,6 +1219,32 @@
   <li><strong>A different picture, name or handle on one app:</strong> add a line with the app in it. <code>#workskin .tw .pfp.pfp-luca { background-image: url(LINK); }</code> gives Luca a different picture on Twitter/X only, and <code>#workskin .tw .name.pfp-luca::before { content: &quot;Luca | cat dad&quot;; }</code> gives him a different name there.</li>
   <li><strong>A picture that changes partway through the fic:</strong> give each new picture an <code>alt-pfp</code> name, like <code>alt-pfp1</code> and <code>alt-pfp2</code>, with its own line in the profile, and add that name in your HTML from the point the picture changes: <code>&lt;span class=&quot;pfp pfp-luca alt-pfp1&quot;&gt;&lt;/span&gt;</code>. Everything before that point keeps the old picture.</li>
   <li><strong>Saved as:</strong> what the other characters have them saved as on their phones. <code>#workskin .pov-ilya .name.pfp-shane::before { content: &quot;Jane&quot;; }</code> makes Shane show up as Jane on Ilya's phone. It goes in the profile of the person being named, so everything about how Shane shows up is in Shane's block. A picture works the same way: <code>#workskin .pov-shane .pfp.pfp-rose { background-image: url(...); }</code> gives Rose a different picture on Shane's phone. So do initials: <code>#workskin .pov-ilya .pfp.pfp-shane::before { content: &quot;J&quot;; }</code> puts a J in Shane's circle on Ilya's phone. Initials only show when there's no picture, so for a contact saved without a photo, take the picture away and give the circle a colour too: <code>#workskin .pov-ilya .pfp.pfp-shane { background-image: none; background-color: #3a7bd5; color: #000000; }</code>. For <code>color</code>, use black or white, whichever is easier to read on that colour. A character with no profile needs none of this: their initials are typed in the circle, so type what that phone shows.</li>
+  <li><strong>Emojis in a name:</strong> an emoji (or any other special character, like an accented letter) in a name, saved-as name, handle or tag goes into the CSS as a <code>\</code> and then the emoji's code. To find the code, search for the emoji on a site like <a href="https://emojipedia.org/">Emojipedia</a> and look for "Codepoints": &#127800; is U+1F338, so it goes in as <code>\1F338</code>. A space straight after the emoji is written <code>\20</code>, and then one ordinary space ends the code before the next word. Rose &#127800; Landry is:
+<pre><code>#workskin .name.pfp-rose::before { content: "Rose \1F338\20 Landry"; }</code></pre>
+Some emojis are made of more than one code, like the rainbow flag &#127987;&#65039;&#8205;&#127752;, which is <code>\1F3F3\FE0F\200D\1F308</code>. Codes next to each other, or at the very end, need nothing between them. Emojipedia lists them all. The Profile Maker does this for you. Here's Ilya's fan account, whose profile name ends in &#127987;&#65039;&#8205;&#127752;&#128166;, written as <code>\1F3F3\FE0F\200D\1F308\1F4A6</code>:
+<div class="mob tw post">
+  <p class="top">
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-ilya acc-shanewife"></span>
+    </span><span class="hide"> </span>
+    <span class="who"><span class="name pfp-ilya acc-shanewife"><span class="hide">Shane Hollander's Wife &#127987;&#65039;&#8205;&#127752;&#128166;</span></span></span>
+    <span class="tw-handle"><span class="handle pfp-ilya acc-shanewife"><span class="hide">@hollanderswife</span></span></span>
+    <span class="time">· 4m</span>
+  </p>
+  <p class="text">he did the little hair flip after the goal. I am not ok</p>
+</div>
+<pre><code>&lt;div class="mob tw post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="pfp pfp-ilya acc-shanewife"&gt;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="who"&gt;&lt;span class="name pfp-ilya acc-shanewife"&gt;&lt;span class="hide"&gt;Shane Hollander's Wife &amp;#127987;&amp;#65039;&amp;#8205;&amp;#127752;&amp;#128166;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tw-handle"&gt;&lt;span class="handle pfp-ilya acc-shanewife"&gt;&lt;span class="hide"&gt;@hollanderswife&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="time"&gt;· 4m&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="text"&gt;he did the little hair flip after the goal. I am not ok&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</li>
   <li><strong>Initials:</strong> a profile can put initials in the circle instead of a picture. <code>#workskin .pfp.pfp-holster::before { content: &quot;AB&quot;; }</code> gives Holster's circle "AB".</li>
   <li><strong>Their phone:</strong> a wallpaper for WhatsApp chats on their phone - a colour, or a picture with <code>background-image</code>.</li>
   <li><strong>More than one account on the same app:</strong> a private account, a burner, a fan account, or a second email address for work. Give each extra account a name starting with <code>acc-</code>, like <code>acc-private</code> or <code>acc-burner</code>, with its own lines in the profile, and add that name in your HTML whenever that account turns up. Rose has a private Instagram, and Ilya has two extra Twitter/X accounts.</li>
@@ -1897,10 +1924,12 @@
         </div>
       </div>
 
+      <p class="kd-box kd-row" data-kudos="Megaskin: The Core, Themes, and Extras" data-kudos-total="Megaskin"></p>
+
       <p class="chapter-nav"><a href="getting-started.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="core-css.html">Next Chapter &rarr;</a></p>
 </main>
 <footer>
-  Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
+  Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 <script>
   // Works like AO3's "Hide Creator's Style" button: switches the work skin off and on.
@@ -1921,5 +1950,6 @@
     });
   })();
 </script>
+<script src="kudos.js?v=1"></script>
 </body>
 </html>

@@ -353,7 +353,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Instagram: a feed",
-    cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife", handle: "hollanderswife" }] },
+    cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife \u{1F3F3}\uFE0F\u200D\u{1F308}\u{1F4A6}", handle: "hollanderswife" }] },
       { name: "Rose", profile: "rose" }, { name: "Shane", profile: "shane" }, { name: "Luca", profile: "luca" }, { name: "Yuna", profile: "yuna" },
       { name: "Scott", pic: SCOTTPIC, alt: "Profile picture of Scott Hunter", ighandle: "scott.h" }, { name: "Hayden", profile: "hayden" },
       { name: "Kip Grady", colour: "7", ighandle: "smudged.charcoal" },
@@ -445,7 +445,7 @@ window.FB_EXAMPLES = [
   },
   {
     label: "Classic Instagram: a 2012-16 feed",
-    cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife", handle: "hollanderswife" }] }, { name: "Shane", profile: "shane" }],
+    cast: [{ name: "Ilya", profile: "ilya", accounts: [{ acc: "shanewife", app: "ig", name: "Shane Hollander's Wife \u{1F3F3}\uFE0F\u200D\u{1F308}\u{1F4A6}", handle: "hollanderswife" }] }, { name: "Shane", profile: "shane" }],
     chat: { type: "igfeed", era: "igc12", pov: "Ilya", top: "new", myStory: false, igNav: true },
     msgs: [
       ["Shane", "first time making borscht. mom says it's wrong <<#homecooking>>", { time: "5h", under: "Montreal, Quebec", capName: "shanehollanderhockeyplayer",

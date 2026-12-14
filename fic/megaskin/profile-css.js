@@ -43,7 +43,30 @@
   function checks(n) { return CHECKS[n] ? "background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-" + n + ".png); padding-right: " + CHECKS[n] + ";" : "background-image: none; padding-right: 0;"; }
 
   // keep values safe inside CSS
-  function str(v) { return '"' + v.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[\r\n]+/g, " ") + '"'; }
+  // a CSS string, kept to plain ASCII: anything else (é, Привет, emoji) is written as a hex escape,
+  // like "Rose \1F338\20 Kim". A space right after an escape is written as \20 too, and an escape
+  // gets one space after it before ordinary text, so a name never needs two spaces in a row
+  // (AO3 could squash them into one)
+  function str(v) {
+    var out = "", esc = false;
+    for (var ch of v.replace(/[\r\n]+/g, " ")) {
+      var n = ch.codePointAt(0);
+      if (n > 126 || n < 32 || (esc && ch === " ")) { out += "\\" + n.toString(16).toUpperCase(); esc = true; continue; }
+      var bit = ch === "\\" ? "\\\\" : ch === '"' ? '\\"' : ch;
+      if (esc && bit.charAt(0) !== "\\") out += " "; // ends the escape before ordinary text
+      out += bit;
+      esc = false;
+    }
+    return '"' + out + '"';
+  }
+  // reads a CSS string's escapes back: \1F338 (with its optional space) and \" or \\
+  function unstr(v) {
+    return v.replace(/\\([0-9a-fA-F]{1,6})[ \t\n]?|\\([\s\S])/g, function (m, hex, c) {
+      if (!hex) return c;
+      var n = parseInt(hex, 16);
+      return n > 0 && n <= 0x10FFFF && (n < 0xD800 || n > 0xDFFF) ? String.fromCodePoint(n) : "\uFFFD";
+    });
+  }
   function url(v) {
     v = (v || "").trim();
     if (!/^https?:\/\/[^\s"'()<>\\]+$/i.test(v)) return null;
@@ -73,7 +96,8 @@
   }
   function h(v) { return t(v).replace(/^@/, ""); }
   // the first letters of a name's first two words, like HP
-  function initialsOf(v) { return t(v).split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase(); }
+  // the first letter of the first two words that start with a letter or number, so emoji and symbols are skipped
+  function initialsOf(v) { return t(v).split(/\s+/).filter(function (w) { return /^[\p{L}\p{N}]/u.test(w); }).slice(0, 2).map(function (w) { return String.fromCodePoint(w.codePointAt(0)); }).join("").toUpperCase(); }
 
   function css(d) {
     var name = t(d.name);
@@ -235,7 +259,7 @@
       a.sel.concat(a.namesel || []).forEach(function (c) { appOf[c] = a.key; });
     });
     function prop(body, name) { var m = body.match(new RegExp("(?:^|;)\\s*" + name + ":\\s*([^;]+)")); return m ? m[1].trim() : ""; }
-    function content(body) { var m = body.match(/content:\s*"((?:[^"\\]|\\.)*)"/); return m ? m[1].replace(/\\(.)/g, "$1") : ""; }
+    function content(body) { var m = body.match(/content:\s*"((?:[^"\\]|\\.)*)"/); return m ? unstr(m[1]) : ""; }
     function link(body) {
       var m = body.match(/background-image:\s*url\(([^)]+)\)/); if (m) return m[1].trim();
       var g = prop(body, "background-image"); return grad(g) || "";
@@ -369,5 +393,5 @@
     });
   }
 
-  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, initials: initialsOf, url: url, pic: picture, dropProfiles: dropProfiles };
+  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, initials: initialsOf, unstr: unstr, url: url, pic: picture, dropProfiles: dropProfiles };
 })();

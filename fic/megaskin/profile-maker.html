@@ -23,10 +23,10 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Megaskin Profile-Builder">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=fa88ad95">
+  <link rel="stylesheet" href="../../style.css?v=a160259f">
   <script src="../../theme.js?v=c50fd7c2"></script>
   <link rel="stylesheet" href="megaskin.css?v=cbc89121">
-  <link rel="stylesheet" href="css/example-profiles.css?v=8646ef3b" id="examples-file">
+  <link rel="stylesheet" href="css/example-profiles.css?v=bc01ed86" id="examples-file">
   <style id="examples"></style>
   <link rel="stylesheet" href="tutorial.css?v=17">
   <style id="live-profile"></style>
@@ -77,6 +77,7 @@
         <li><a href="../../fic/megaskin/profile-maker.html">Profile Maker</a></li>
         <li><a href="../../fic/megaskin/skin-builder.html">Skin Builder</a></li>
         <li><a href="../../fic/megaskin/translator.html">Add Translations</a></li>
+        <li><a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a></li>
       </ul>
     </li>
     <li><a href="../../about.html">About</a></li>
@@ -99,7 +100,7 @@
     </aside>
   </div>
 
-  <p class="pm-classic"><label><input type="checkbox" id="classic"> Include classic skins</label> <span class="tut-help" tabindex="0"><span>Shows the older looks in the preview too: Classic Twitter, Classic Instagram, Old Style Tumblr Posts and Classic Facebook. Leave it unticked if you're only using the apps as they look now. Ticked, the CSS also has the classic Twitter names and pictures.</span></span></p>
+  <p class="pm-classic"><label><input type="checkbox" id="classic"> Include classic skins</label> <span class="tut-help" tabindex="0"><span>Also previews Classic Twitter, Classic Instagram, Old Style Tumblr Posts and Classic Facebook, and adds classic Twitter names and pictures to the CSS.</span></span></p>
 
   <div class="pm">
     <form class="pm-form" id="pm" autocomplete="off" onsubmit="return false">
@@ -107,14 +108,14 @@
         <legend>The basics</legend>
         <div class="tut-lab"><label for="name">Name</label> <span class="tut-help" tabindex="0"><span>The character's name, the way you want it to show in the chats.</span></span></div>
         <input type="text" id="name" value="Stan">
-        <div class="tut-lab"><label for="slug">Profile class</label> <span class="tut-help" tabindex="0"><span>A short label for this profile. It's how the skin knows which character is which, so you'll add it to their messages in your HTML, like 'pfp-stan'. No spaces, and no two characters can have the same one.</span></span></div>
+        <div class="tut-lab"><label for="slug">Profile class</label> <span class="tut-help" tabindex="0"><span>A short label, like 'pfp-stan', that you add to their messages so the skin knows who's who. No spaces, and each character needs their own.</span></span></div>
         <div class="row"><span>pfp-</span><input type="text" id="slug" value="stan"></div>
         <p class="hint">Small letters, numbers and hyphens only. It's filled in from the name until you change it.</p>
-        <div class="tut-lab"><label for="pic">Picture link</label> <span class="tut-help" tabindex="0"><span>Optional. A picture for their circle in every app. Upload the picture somewhere like squidge.org first, then copy the link to the picture itself (it usually ends in .jpg or .png) and paste it here. For a gradient instead of a picture, type one in, like linear-gradient(135deg, #f6b26b, #e06666): the angle, then the colours it fades between.</span></span></div>
+        <div class="tut-lab"><label for="pic">Picture link</label> <span class="tut-help" tabindex="0"><span>Optional. A picture for their circle in every app. Upload it (squidge.org works), then paste the link that ends in .jpg or .png. A gradient works too.</span></span></div>
         <input type="url" id="pic" placeholder="https://..." value="https://images.squidge.org/images/2026/12/05/stanpfp.png">
         <label for="piccol">Circle colour (shows when there's no picture, or while it loads)</label>
         <div class="tut-row"><input type="color" id="piccol" value="#c06a1f"> <span class="tut-help" tabindex="0"><span>Press the colour to pick a new one. With no picture, the circle shows this colour, with their initials in it if you type some below.</span></span></div>
-        <div class="tut-lab"><label for="initials">Initials</label> <span class="tut-help" tabindex="0"><span>Optional. A few letters in their circle, like HP, for when they don't have a picture. They're black or white, whichever is easier to read on the circle colour. Leave it empty for a plain circle. On an app where they have a different picture, the initials are hidden for you.</span></span></div>
+        <div class="tut-lab"><label for="initials">Initials</label> <span class="tut-help" tabindex="0"><span>Optional. A few letters for their circle, like HP. They turn black or white, whichever reads better. Leave it empty for a plain circle.</span></span></div>
         <input type="text" id="initials" maxlength="4" style="width: 6em">
         <label for="namecol">Name colour (WhatsApp group names and Discord usernames)</label>
         <div class="tut-row"><input type="color" id="namecol" value="#d2782a"> <span class="tut-help" tabindex="0"><span>The colour of their name in WhatsApp groups and on Discord. Pick one that's easy to read on both light and dark backgrounds.</span></span></div>
@@ -125,7 +126,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>Different on one app <span class="tut-help" tabindex="0"><span>Optional. Maybe they use a different picture on Instagram, or a different name on Discord. Fill in only the boxes that are different, on the app's row. Empty boxes use the basics. A picture box can take a gradient too, like linear-gradient(135deg, #f6b26b, #e06666). For a different circle colour, tick the box in 'Circle' and pick the colour.</span></span></legend>
+        <legend>Different on one app <span class="tut-help" tabindex="0"><span>Optional. A different picture or name on one app? Fill in only what's different on that app's row. Empty boxes use the basics.</span></span></legend>
         <p class="hint">Only fill in the ones that are different from the basics.</p>
         <table>
           <thead><tr><th>App</th><th>Picture link</th><th>Circle</th><th>Name</th><th>Handle</th></tr></thead>
@@ -133,18 +134,18 @@
         </table>
         <div class="tut-lab"><label for="dccol">Different name colour on Discord</label> <span class="tut-help" tabindex="0"><span>Tick the box, then pick the colour.</span></span></div>
         <div class="row"><input type="checkbox" id="dccolon" aria-label="Use a different name colour on Discord"> <input type="color" id="dccol" value="#e8734a"></div>
-        <div class="tut-lab"><label for="dctag">Discord server tag</label> <span class="tut-help" tabindex="0"><span>Optional. The little badge after their name on Discord: an emoji, then 3 or 4 letters, like ❤️ PUCK. Discord only lets you pick from a small set of pictures, but here it's just an emoji or picture, so use anything you like. A picture link goes in place of the emoji. Leave the letters empty for no tag.</span></span></div>
+        <div class="tut-lab"><label for="dctag">Discord server tag</label> <span class="tut-help" tabindex="0"><span>Optional. The badge after their Discord name: an emoji (or picture link), then 3 or 4 letters, like ❤️ PUCK. Leave the letters empty for no tag.</span></span></div>
         <div class="row"><input type="text" id="dctagemoji" value="❤️" aria-label="Tag emoji" style="width: 3em"> <input type="text" id="dctag" maxlength="4" placeholder="PUCK" aria-label="Tag letters" style="width: 6em"> <input type="url" id="dctagpic" aria-label="Tag picture link" placeholder="Or a picture link, in place of the emoji"></div>
-        <div class="tut-lab"><span>Blue tick (verified)</span> <span class="tut-help" tabindex="0"><span>Optional. The blue tick a verified account gets. On Twitter/X it goes after their name, and on Instagram after their handle. Classic Twitter is the 2012 and 2016 looks. An extra account can have its own, below.</span></span></div>
+        <div class="tut-lab"><span>Blue tick (verified)</span> <span class="tut-help" tabindex="0"><span>Optional. The blue verified tick: after their name on Twitter/X, after their handle on Instagram. Extra accounts can have their own, below.</span></span></div>
         <p class="row"><label><input type="checkbox" id="tick-tw"> Twitter/X</label> <label><input type="checkbox" id="tick-twc"> Classic Twitter</label> <label><input type="checkbox" id="tick-ig"> Instagram</label></p>
         <label><input type="checkbox" id="tbsq"> Rounded square picture on Tumblr</label>
         <p class="hint">Tumblr lets each blog show its picture as a circle or a square with rounded corners. Tick this and it's square everywhere on Tumblr: headers, reblogs and asks.</p>
-        <div class="tut-lab"><label for="tbchecks">Tumblr checkmarks</label> <span class="tut-help" tabindex="0"><span>Optional. The little coloured checkmarks after a blog's name, like the ones bought from Tumblr's shop. Pick how many. An extra Tumblr can have a different number, or none, below.</span></span></div>
+        <div class="tut-lab"><label for="tbchecks">Tumblr checkmarks</label> <span class="tut-help" tabindex="0"><span>Optional. The coloured checkmarks after a blog's name, like the ones from Tumblr's shop. Pick how many. Extra blogs can have their own, below.</span></span></div>
         <select id="tbchecks"><option value="">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option></select>
       </fieldset>
 
       <fieldset>
-        <legend>Saved as <span class="tut-help" tabindex="0"><span>Optional. For example, if Jockles has Stan saved as Stan from the bar, type 'jockles' in 'Phone owner' and 'Stan from the bar' in 'Saved as'. Press &times; to remove a row.</span></span></legend>
+        <legend>Saved as <span class="tut-help" tabindex="0"><span>Optional. Like 'jockles' in 'Phone owner' and 'Stan from the bar' in 'Saved as'. Press &times; to remove a row.</span></span></legend>
         <p class="hint">What other characters have them saved as on their phones, and a different picture on that phone if you want one. Or tick 'Plain circle' for a circle with no picture there, in its own colour, with initials (the saved name's first letters, unless you type others). The phone owner is the other character's profile class, without pfp-. This only works in iMessage and WhatsApp messages, and only the name works in Discord DMs. Everywhere else they show the account's default.</p>
         <table>
           <thead><tr><th>Phone owner</th><th>Saved as</th><th>Initials</th><th>Picture on their phone (optional)</th><th>Plain circle</th><th></th></tr></thead>
@@ -154,7 +155,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>Pictures that change <span class="tut-help" tabindex="0"><span>Optional. For a character who changes their picture partway through the fic. Press 'Add a picture' and paste its link. Each one gets a number. In your HTML, add alt-pfp and the number next to the profile from the point it changes, like <code>pfp-stan alt-pfp1</code>. In the Fic Builder, it's 'Changed profile pictures' in a chat's 'More'.</span></span></legend>
+        <legend>Pictures that change <span class="tut-help" tabindex="0"><span>Optional. For a new picture partway through the fic. Add one, then put alt-pfp and its number next to the profile, like <code>pfp-stan alt-pfp1</code>.</span></span></legend>
         <p class="hint">Their other pictures, numbered. Add <code>alt-pfp1</code> (or 2, 3...) next to <code>pfp-<span class="slugtxt">stan</span></code> in your HTML from where it changes.</p>
         <table>
           <tbody id="alts"></tbody>
@@ -170,7 +171,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>Their phone <span class="tut-help" tabindex="0"><span>Optional. To colour the background, tick the box and pick a colour. Or use a picture instead. Upload the picture somewhere like squidge.org first, then copy the link to the picture itself (it usually ends in .jpg or .png) and paste it here. For a gradient, type one in the picture box, like linear-gradient(#fdf1d6, #f6d5c2): it fades from the first colour at the top to the last at the bottom.</span></span></legend>
+        <legend>Their phone <span class="tut-help" tabindex="0"><span>Optional. Tick to pick a background colour, or paste a picture link (.jpg or .png). A gradient works too, like linear-gradient(#fdf1d6, #f6d5c2).</span></span></legend>
         <p class="hint">The WhatsApp wallpaper for chats on their phone (add pov-<span class="slugtxt">stan</span> to the chat container). Leave both empty for the normal background.</p>
         <label for="wallcol">Colour</label>
         <div class="row"><input type="checkbox" id="wallcolon" aria-label="Use a background colour"> <input type="color" id="wallcol" value="#dfeaf6"></div>
@@ -180,14 +181,14 @@
     </form>
 
     <div class="pm-out">
-      <h3>Preview <span class="tut-help" tabindex="0"><span>This is how your character looks in each app with the default megaskin. It changes as you type. 'Light' and 'Dark' switch the preview between a light and a dark phone.</span></span></h3>
+      <h3>Preview <span class="tut-help" tabindex="0"><span>How your character looks in each app. It updates as you type. 'Light' and 'Dark' switch the phone.</span></span></h3>
       <p class="theme-pick">
         <label><input type="radio" name="theme" value="theme-light" checked> Light</label>
         <label><input type="radio" name="theme" value="theme-dark"> Dark</label>
       </p>
       <div class="pm-preview"><div id="workskin"></div></div>
 
-      <h3>Your CSS <span class="tut-help" tabindex="0"><span>This is the code for your profile. It's made for you as you fill in the boxes, so you don't need to type anything here. To edit a profile you made before, paste its CSS (or your whole work skin) in here and the boxes fill in from it.</span></span></h3>
+      <h3>Your CSS <span class="tut-help" tabindex="0"><span>Your profile's code, made as you fill in the boxes. To edit an old profile, paste its CSS (or your whole skin) here.</span></span></h3>
       <p><button type="button" id="copy">Copy the CSS</button> <span id="copied"></span></p>
       <p class="hint">Or paste a profile, or your whole work skin, here to edit it.</p>
       <textarea id="css" aria-label="Your CSS"></textarea>
@@ -195,12 +196,13 @@
       <p id="pick" style="display:none"><label for="pick-sel">Found <span id="pick-n"></span> profiles in what you pasted:</label> <select id="pick-sel"></select> <button type="button" id="pick-load">Load</button></p>
     </div>
   </div>
+  <div class="kd-tool" data-tool="Profile Maker"></div>
 </main>
 <footer>
-  Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
+  Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=21"></script>
+<script src="profile-css.js?v=23"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -446,7 +448,7 @@ Tutorial([
   fetch("css/example-profiles.css").then(function (r) { return r.ok ? r.text() : ""; }, function () { return ""; }).then(function (t) { exCSS = t; if (t) update(); });
 
   function update() {
-    if (!slugTouched) $("slug").value = slugify($("name").value);
+    if (!slugTouched) $("slug").value = slugify($("name").value) || ($("name").value.trim() ? "character" : ""); // a name with no a-z letters, like Привет or only emoji
     var r = build();
     $("live-profile").textContent = r.css;
     // the example profiles, minus the one with this name, so it doesn't show through
@@ -556,5 +558,6 @@ Tutorial([
   update();
 })();
 </script>
+<script src="kudos.js?v=1"></script>
 </body>
 </html>
