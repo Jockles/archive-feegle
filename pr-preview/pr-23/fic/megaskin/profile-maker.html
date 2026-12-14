@@ -248,7 +248,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=27"></script>
+<script src="profile-css.js?v=28"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -404,7 +404,17 @@ Tutorial([
       '<div class="al-pair"><div class="pm-pair"><table><thead><tr><th></th><th>Light</th><th>Dark</th></tr></thead><tbody>' +
       '<tr><th>Colour</th><td><input type="color" class="al-nc pr-l" aria-label="Name colour for this alt"></td><td><input type="color" class="al-ncd pr-d" aria-label="Name colour for this alt in dark mode"></td></tr>' +
       '<tr><th>Example</th><td><b class="pr-ex pr-exl"></b></td><td><b class="pr-ex pr-exd"></b></td></tr></tbody></table>' +
-      '<label><input type="checkbox" class="al-ncdon pr-on"> Different in dark mode</label></div></div>';
+      '<label><input type="checkbox" class="al-ncdon pr-on"> Different in dark mode</label></div></div>' +
+      '<label>Email address</label><input type="text" class="al-email">' +
+      '<label><input type="checkbox" class="al-dcon"> Different name colour on Discord</label>' +
+      '<div class="al-dcpair"><div class="pm-pair"><table><thead><tr><th></th><th>Light</th><th>Dark</th></tr></thead><tbody>' +
+      '<tr><th>Colour</th><td><input type="color" class="al-dc pr-l" aria-label="Discord name colour for this alt"></td><td><input type="color" class="al-dcd pr-d" aria-label="Discord name colour for this alt in dark mode"></td></tr>' +
+      '<tr><th>Example</th><td><b class="pr-ex pr-exl"></b></td><td><b class="pr-ex pr-exd"></b></td></tr></tbody></table>' +
+      '<label><input type="checkbox" class="al-dcdon pr-on"> Different in dark mode</label></div></div>' +
+      '<label>Discord server tag</label><div class="row"><input type="text" class="al-tagemoji" aria-label="Tag emoji for this alt" style="width: 3em"> <input type="text" class="al-tag" maxlength="4" aria-label="Tag letters for this alt" style="width: 6em"> <input type="url" class="al-tagpic" aria-label="Tag picture link for this alt" placeholder="Or a picture link, in place of the emoji"></div>' +
+      '<label>Blue tick (verified)</label><p class="row"><label><input type="checkbox" class="al-tick" data-g="tw"> Twitter/X</label> <label><input type="checkbox" class="al-tick" data-g="twc"> Classic Twitter</label> <label><input type="checkbox" class="al-tick" data-g="ig"> Instagram</label></p>' +
+      '<label><input type="checkbox" class="al-tbsq"> Rounded square picture on Tumblr</label>' +
+      '<label>Tumblr checkmarks</label><select class="al-checks" aria-label="Tumblr checkmarks for this alt"><option value="0">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>';
     var q = function (c) { return d.querySelector(c); };
     q(".al-n").value = n;
     q(".al-pic").value = x.pic || "";
@@ -417,7 +427,19 @@ Tutorial([
     q(".al-handle").value = (x.handle || "").replace(/^@/, "");
     q(".al-ncon").checked = /^#[0-9a-f]{6}$/i.test(x.namecol || ""); q(".al-nc").value = q(".al-ncon").checked ? x.namecol : $("namecol").value;
     q(".al-ncdon").checked = /^#[0-9a-f]{6}$/i.test(x.namecoldark || ""); q(".al-ncd").value = q(".al-ncdon").checked ? x.namecoldark : q(".al-nc").value;
-    linkPair(q(".pm-pair"));
+    linkPair(q(".al-pair .pm-pair"));
+    // the rest of the main profile's options: empty boxes keep the main ones, and the ticks, square and
+    // checkmarks follow the main ones until they're changed here
+    var hex6 = function (v) { return /^#[0-9a-f]{6}$/i.test(v || ""); };
+    q(".al-email").value = x.email || "";
+    q(".al-dcon").checked = hex6(x.dccol); q(".al-dc").value = hex6(x.dccol) ? x.dccol : $("dccol").value;
+    q(".al-dcdon").checked = hex6(x.dccoldark); q(".al-dcd").value = hex6(x.dccoldark) ? x.dccoldark : q(".al-dc").value;
+    linkPair(q(".al-dcpair .pm-pair"));
+    q(".al-tagemoji").value = x.dctagemoji || ""; q(".al-tag").value = x.dctag || ""; q(".al-tagpic").value = x.dctagpic || "";
+    Array.prototype.forEach.call(d.querySelectorAll(".al-tick"), function (c) { var v = (x.ticks || {})[c.dataset.g]; c.dataset.same = typeof v === "boolean" ? "" : "1"; if (typeof v === "boolean") c.checked = v; });
+    q(".al-tbsq").dataset.same = typeof x.tbsq === "boolean" ? "" : "1"; if (typeof x.tbsq === "boolean") q(".al-tbsq").checked = x.tbsq;
+    q(".al-checks").dataset.same = x.tbchecks ? "" : "1"; if (x.tbchecks) q(".al-checks").value = x.tbchecks;
+    Array.prototype.forEach.call(d.querySelectorAll(".al-tick, .al-tbsq, .al-checks"), function (c) { ["input", "change"].forEach(function (ev) { c.addEventListener(ev, function () { c.dataset.same = ""; }); }); });
     q(".al-rm").onclick = function () { d.remove(); update(); };
     // an older alt-pfp1 keeps its name until it's switched; then the HTML needs the new one
     d.dataset.pre = x.pre || "";
@@ -450,9 +472,23 @@ Tutorial([
       q("summary").innerHTML = esc(d.dataset.pre || "alt-") + esc(n || "?") + (q(".al-name").value.trim() ? ' <span class="hint">(' + esc(q(".al-name").value.trim()) + ")</span>" : "");
       q(".al-ini").placeholder = MegaskinProfile.initials(q(".al-name").value) || (mainLook() === "circle" && $("initials").value.trim()) || MegaskinProfile.initials($("name").value);
       q(".al-name").placeholder = $("name").value; q(".al-handle").placeholder = $("handle").value;
-      q(".al-pair").hidden = !q(".al-ncon").checked; pairShow(q(".pm-pair"), q(".al-name").value.trim() || $("name").value);
+      q(".al-pair").hidden = !q(".al-ncon").checked; pairShow(q(".al-pair .pm-pair"), q(".al-name").value.trim() || $("name").value);
+      // the boxes that follow the main profile show its values
+      q(".al-email").placeholder = $("email").value; q(".al-tag").placeholder = $("dctag").value; q(".al-tagemoji").placeholder = $("dctagemoji").value;
+      q(".al-tagpic").placeholder = $("dctagpic").value || "Or a picture link, in place of the emoji";
+      q(".al-dcpair").hidden = !q(".al-dcon").checked; pairShow(q(".al-dcpair .pm-pair"), q(".al-name").value.trim() || $("name-dc").value.trim() || $("name").value);
+      Array.prototype.forEach.call(d.querySelectorAll(".al-tick"), function (c) { if (c.dataset.same === "1") c.checked = $("tick-" + c.dataset.g).checked; });
+      if (q(".al-tbsq").dataset.same === "1") q(".al-tbsq").checked = $("tbsq").checked;
+      if (q(".al-checks").dataset.same === "1") q(".al-checks").value = $("tbchecks").value || "0";
+      var tk = {};
+      Array.prototype.forEach.call(d.querySelectorAll(".al-tick"), function (c) { if (c.dataset.same !== "1") tk[c.dataset.g] = c.checked; });
+      var tagOn = q(".al-tag").value.trim() || q(".al-tagpic").value.trim();
       var m = lookOf(d);
-      return bad ? null : { n: n, pre: d.dataset.pre || undefined, mode: m, pic: m === "pic" ? q(".al-pic").value : "", col: m === "circle" && !sameCol(q(".al-col")) ? q(".al-col").value : "", ini: m === "circle" ? q(".al-ini").value : "",
+      return bad ? null : { n: n, pre: d.dataset.pre || undefined, mode: m,
+        email: q(".al-email").value.trim(), dccol: q(".al-dcon").checked ? q(".al-dc").value : "", dccoldark: q(".al-dcon").checked && q(".al-dcdon").checked ? q(".al-dcd").value : "",
+        dctag: tagOn ? q(".al-tag").value.trim() || $("dctag").value.trim() : "", dctagpic: q(".al-tagpic").value.trim(),
+        dctagemoji: tagOn && !q(".al-tagpic").value.trim() ? q(".al-tagemoji").value.trim() || ($("dctagpic").value.trim() ? "" : $("dctagemoji").value.trim()) : "",
+        ticks: tk, tbsq: q(".al-tbsq").dataset.same === "1" ? undefined : q(".al-tbsq").checked, tbchecks: q(".al-checks").dataset.same === "1" ? "" : q(".al-checks").value, pic: m === "pic" ? q(".al-pic").value : "", col: m === "circle" && !sameCol(q(".al-col")) ? q(".al-col").value : "", ini: m === "circle" ? q(".al-ini").value : "",
         name: q(".al-name").value.trim(), handle: q(".al-handle").value.trim().replace(/^@/, ""),
         namecol: q(".al-ncon").checked ? q(".al-nc").value : "", namecoldark: q(".al-ncon").checked && q(".al-ncdon").checked ? q(".al-ncd").value : "" };
     }).filter(Boolean);
@@ -662,7 +698,8 @@ Tutorial([
       }).join("") +
       // each generic alt in a WhatsApp message and on the Twitter/X feed, where its picture, name, handle and colour all show
       altList().map(function (x) {
-        if (!(x.mode === "pic" ? MegaskinProfile.pic(x.pic) : x.mode === "circle") && !x.name && !x.handle && !x.namecol && !x.namecoldark) return "";
+        if (!(x.mode === "pic" ? MegaskinProfile.pic(x.pic) : x.mode === "circle") && !x.name && !x.handle && !x.namecol && !x.namecoldark &&
+          !x.email && !x.dccol && !x.dctag && !x.dctagpic && !Object.keys(x.ticks || {}).length && typeof x.tbsq !== "boolean" && !x.tbchecks) return "";
         var c = (x.pre || "alt-") + x.n, ab = blocks(p + " " + c), say = function (h, w) { return h.replace(/\u0001[^\u0001]*\u0001/, w); };
         return '<p><em>Generic alt (' + c + '):</em></p>' + say(ab.wa, "Here's " + c + " in a message") + say(ab.tw, "Here's " + c + " in the feed");
       }).join("") +

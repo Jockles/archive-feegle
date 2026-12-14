@@ -9,7 +9,8 @@
 //   dccol (a colour, or empty for none), dccoldark (Discord's colour in dark mode, or empty for the same), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
 //   saved: [{owner, as, pic, ini, col}] (what they're saved as on someone's phone, with an optional picture, or initials and a circle colour), accounts: [{acc, app, pic, name, handle, sq}],
 //   tbchecks ("", "2", "4", "6", "8", "10" or "12" Tumblr checkmarks; an extra Tumblr's checks is "" for the same, "0" for none, or a number),
-//   alts: [{n, mode, pic, col, ini, name, handle, namecol, namecoldark, pre}] (generic alts: alt-1, alt-pro and so on, a whole
+//   alts: [{n, mode, pic, col, ini, name, handle, namecol, namecoldark, pre, email, dccol, dccoldark, dctag, dctagemoji, dctagpic,
+//     ticks: {tw, twc, ig} (true or false, or left out for the same as the main one), tbsq (the same), tbchecks ("" for the same, "0" for none, or a number)}] (generic alts: alt-1, alt-pro and so on, a whole
 //     other look that works in any app; an empty box keeps the main one. An older profile's alt-pfp1 is n "1" with pre "alt-pfp"
 //     (or "alt-pfp-"), and keeps that class until it's switched to alt-1; pre is left out for the new alt- names),
 //   ticks: {tw, twc, ig} (blue ticks on Twitter/X, Classic Twitter and Instagram; an extra account's tick is "yes", "no" or "" for the same as the main one),
@@ -277,6 +278,32 @@
         if (w.length) out.push(w.join(", ") + " { color: " + c[1] + "; }");
         if (use("wa")) out.push("#workskin .wa" + th + " .quote:has(" + k + ") { border-left-color: " + c[1] + "; }");
       });
+      // everything else the main profile has: an email address, a Discord colour and server tag, blue ticks,
+      // a rounded square and checkmarks on Tumblr. Empty (or the same as the main one) keeps the main one
+      var ae = t(x.email);
+      if (ae) out.push("#workskin .email" + k + "::after { content: " + str(ae) + "; }");
+      var adc = t(x.dccol), adcd = t(x.dccoldark);
+      if (/^#[0-9a-f]{6}$/i.test(adc) && use("dc")) {
+        out.push("#workskin .dc .who" + k + ", #workskin .dc .chat-name" + k + " { color: " + adc + "; }");
+        if (/^#[0-9a-f]{6}$/i.test(adcd)) out.push("#workskin .dc.theme-dark .who" + k + ", #workskin .dc.theme-dark .chat-name" + k + " { color: " + adcd + "; }");
+      }
+      var atp = url(x.dctagpic), atg = t(x.dctag);
+      if ((atg || atp) && use("dc")) {
+        out.push("#workskin .dc .dc-tag" + k + "::before { content: " + str(t((atp ? "" : t(x.dctagemoji) + " ") + atg)) + "; }");
+        if (atp) out.push("#workskin .dc .dc-tag" + k + " { background-image: " + atp + "; padding-left: 1.125rem; }");
+        else if (url(d.dctagpic)) out.push("#workskin .dc .dc-tag" + k + " { background-image: none; padding-left: 0.25rem; }");
+      }
+      var aon = [], aoff = [];
+      ["tw", "twc", "ig"].forEach(function (g) {
+        var v = (x.ticks || {})[g];
+        if (typeof v !== "boolean" || v === !!ticks[g]) return;
+        (v ? aon : aoff).push.apply(v ? aon : aoff, tickSel(g, k));
+      });
+      if (aon.length) out.push(aon.join(", ") + " { " + TICK_ON + " }");
+      if (aoff.length) out.push(aoff.join(", ") + " { " + TICK_OFF + " }");
+      if (typeof x.tbsq === "boolean" && x.tbsq !== !!d.tbsq && use("tb")) out.push("#workskin .tb .pfp" + k + " { border-radius: " + (x.tbsq ? "15%" : "50%") + "; }");
+      var ack = x.tbchecks;
+      if (ack != null && ack !== "" && (CHECKS[ack] || ack === "0") && ack !== (CHECKS[d.tbchecks] ? d.tbchecks : "0") && use("tb")) out.push("#workskin .tb .handle" + k + "::after { " + checks(ack) + " }");
       if (!out.length) return;
       L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s generic alt: " + cls + " */");
       L.push.apply(L, out);
@@ -412,7 +439,31 @@
         var an = am[1] ? am[2].replace(/^-+/, "") : am[2], al = d.alts.filter(function (x) { return x.n === an; })[0];
         if (!al) { al = { n: an, mode: "", pic: "", col: "", ini: "", name: "", handle: "", namecol: "", namecoldark: "" }; if (am[1]) al.pre = "alt-" + am[1]; d.alts.push(al); }
         if (/\.quote:has/.test(first)) return;
-        if (/\.(who|chat-name)\./.test(first) && prop(body, "color")) { al[/\.theme-dark /.test(first) ? "namecoldark" : "namecol"] = prop(body, "color"); return; }
+        // a blue tick on (or off) the alt, and Tumblr checkmarks, before its name and handle
+        if (/\.(who|chat-name) \.(name|handle)\.[^ ]*::after/.test(first) && /background-image/.test(body)) {
+          al.ticks = al.ticks || {};
+          sels.forEach(function (x) {
+            var m = x.match(/^#workskin \.([a-z0-9-]+) /); if (!m) return;
+            Object.keys(TICKS).forEach(function (g) { if (TICKS[g].some(function (y) { return y[0] === m[1]; })) al.ticks[g] = /verified/.test(body); });
+          });
+          return;
+        }
+        if (/^#workskin \.tb \.handle\.[^ ]*::after/.test(first) && /background-image/.test(body)) { var acm = body.match(/tb-checks-(\d+)\.png/); al.tbchecks = acm ? acm[1] : "0"; return; }
+        if (/^#workskin \.tb \.pfp\./.test(first) && prop(body, "border-radius")) { al.tbsq = prop(body, "border-radius") === "15%"; return; }
+        if (/\.email\.[^ ]*::after/.test(first)) { al.email = content(body); return; }
+        if (/\.dc-tag\./.test(first)) {
+          if (/::before/.test(first)) {
+            var atm = content(body).match(/^(\S+) (.+)$/);
+            if (atm && !/[A-Za-z0-9]/.test(atm[1])) { al.dctagemoji = atm[1]; al.dctag = atm[2]; } else al.dctag = content(body);
+          } else if (link(body)) al.dctagpic = link(body);
+          return;
+        }
+        if (/\.(who|chat-name)\./.test(first) && prop(body, "color")) {
+          var adk = /\.theme-dark /.test(first) ? "dark" : "";
+          // a rule only for Discord is the alt's Discord colour
+          al[(sels.every(function (x) { return /^#workskin \.dc[ .]/.test(x); }) ? "dccol" : "namecol") + adk] = prop(body, "color");
+          return;
+        }
         if (/\.name\.[^ ]*::before/.test(first)) { al.name = content(body); return; }
         if (/\.handle\.[^ ]*::after/.test(first)) { al.handle = content(body); return; }
         if (/\.pfp\.[^ ]*::before/.test(first)) { if (content(body)) al.ini = content(body); return; }
