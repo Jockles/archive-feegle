@@ -3,12 +3,14 @@
 //
 // MegaskinProfile.css(p) takes:
 //   name, slug, pic, piccol, initials (letters in their circle), namecol, handle, email,
-//   apps: { tw: {pic, col, name, handle}, ig: {...}, tb: {...}, gm: {pic, col, name}, dc: {...} } (col: a different circle colour),
+//   apps: { tw: {mode, pic, col, ini, name, handle}, ig: {...}, tb: {...}, gm: {mode, pic, col, ini, name}, dc: {...} }
+//     (mode "pic" for a picture, or "circle" for a circle with a colour and initials; empty ini means the profile's own),
 //   namecoldark (the name colour in dark mode, or empty for the same as namecol),
 //   dccol (a colour, or empty for none), dccoldark (Discord's colour in dark mode, or empty for the same), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
 //   saved: [{owner, as, pic, ini, col}] (what they're saved as on someone's phone, with an optional picture, or initials and a circle colour), accounts: [{acc, app, pic, name, handle, sq}],
 //   tbchecks ("", "2", "4" or "6" Tumblr checkmarks; an extra Tumblr's checks is "" for the same, "0" for none, or a number),
-//   alts: [{n, pic}] (pictures that change partway: alt-pfp1 and on),
+//   alts: [{n, mode, pic, col, ini, name, handle, namecol, namecoldark}] (generic alts: alt-1, alt-pro and so on, a whole
+//     other look that works in any app; an empty box keeps the main one. Older profiles' alt-pfp1 is read as alt-1),
 //   ticks: {tw, twc, ig} (blue ticks on Twitter/X, Classic Twitter and Instagram; an extra account's tick is "yes", "no" or "" for the same as the main one),
 //   wallcol (a colour, or empty for none), wallpic (a picture or a gradient),
 //   (every picture can be a link or a gradient, like linear-gradient(135deg, #f6b26b, #e06666)),
@@ -82,6 +84,9 @@
     return n === 0 ? v : null;
   }
   function picture(v) { return url(v) || grad(v); }
+  // a generic alt's class: alt- then its name, like alt-1 or alt-pro
+  var ALT = "alt-";
+  function altName(v) { return String(v == null ? "" : v).toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, ""); }
   function slugify(v) { return (v || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^[^a-z]+/, "").replace(/-+$/, ""); }
   function list(classes, tail) {
     return classes.map(function (c) { return "#workskin ." + c + " " + tail; }).join(", ");
@@ -130,13 +135,30 @@
         L.push((n > 1 ? all.map(function (c) { return "#workskin ." + c + " " + tail; }).join(",\n") : list(all, tail)) + " { " + body(v) + " }");
       });
     }
-    same(function (a) { return picture((apps[a.key] || {}).pic); }, false, ".pfp." + p, function (u) { return "background-image: " + u + ";"; });
-    // a different circle colour on an app, with its initials in black or white to match
-    same(function (a) { var c = t((apps[a.key] || {}).col); return /^#[0-9a-f]{6}$/i.test(c) ? c : ""; }, false, ".pfp." + p, function (c) { return "background-color: " + c + "; color: " + ink(c) + ";"; });
+    // each app is a picture or a circle: "circle" mode, or (in older profiles) a colour with no picture
+    function circ(a) { var x = apps[a.key] || {}; return x.mode === "circle" || (x.mode !== "pic" && !picture(x.pic) && /^#[0-9a-f]{6}$/i.test(t(x.col))); }
+    function appPic(a) { return circ(a) ? null : picture((apps[a.key] || {}).pic); }
+    same(appPic, false, ".pfp." + p, function (u) { return "background-image: " + u + ";"; });
+    // a circle on an app, in its own colour, with its initials in black or white to match (and no main picture over it)
+    same(function (a) {
+      if (!circ(a)) return "";
+      var c = t((apps[a.key] || {}).col); c = /^#[0-9a-f]{6}$/i.test(c) ? c : "";
+      return pic || c ? (pic ? "none" : "") + "|" + c : "";
+    }, false, ".pfp." + p, function (v) {
+      var c = v.split("|")[1];
+      return (v.charAt(0) === "n" ? "background-image: none;" + (c ? " " : "") : "") + (c ? "background-color: " + c + "; color: " + ink(c) + ";" : "");
+    });
+    // initials in an app's circle: typed ones, or the profile's own (from the name, when the main look is a picture)
+    function appIni(a) {
+      if (!circ(a)) return "";
+      var x = apps[a.key] || {}, v = t(x.ini) || ini || (pic ? initialsOf(t(x.name) || name) : "");
+      return v === ini ? "" : v;
+    }
+    same(appIni, false, ".pfp." + p + "::before", function (v) { return "content: " + str(v) + ";"; });
     // the initials don't show over a picture on an app
     if (ini) {
       var hide = [];
-      APPS.forEach(function (a) { if (picture((apps[a.key] || {}).pic)) hide = hide.concat(sel(a)); });
+      APPS.forEach(function (a) { if (appPic(a)) hide = hide.concat(sel(a)); });
       if (hide.length) L.push(list(hide, ".pfp." + p + "::before") + " { display: none; }");
     }
     if (use("wa") || use("dc")) L.push("#workskin .wa .who." + p + ", #workskin .wa .quote:has(." + p + ") b, #workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.namecol + "; }");
@@ -158,7 +180,52 @@
     }
     if (name) L.push("#workskin .name." + p + "::before { content: " + str(name) + "; }");
     same(function (a) { return t((apps[a.key] || {}).name); }, true, ".name." + p + "::before", function (n) { return "content: " + str(n) + ";"; });
-    // on someone's phone: the name they're saved as, and a picture, or a plain circle with its own colour and initials
+    var hd = h(d.handle);
+    if (hd) L.push("#workskin .handle." + p + "::after { content: " + str(hd) + "; }");
+    same(function (a) { return a.nohandle ? "" : h((apps[a.key] || {}).handle); }, true, ".handle." + p + "::after", function (hh) { return "content: " + str(hh) + ";"; });
+    // blue ticks: after the name on Twitter/X, after the handle on Instagram
+    var ticks = d.ticks || {};
+    function tickSel(g, k) {
+      return TICKS[g].filter(function (x) { return use(x[0]); }).map(function (x) { return "#workskin ." + x[0] + " ." + x[1] + " ." + x[2] + k + "::after"; });
+    }
+    var on = [];
+    ["tw", "twc", "ig"].forEach(function (g) { if (ticks[g]) on = on.concat(tickSel(g, "." + p)); });
+    if (on.length) L.push(on.join(", ") + " { " + TICK_ON + " }");
+    if (CHECKS[d.tbchecks] && use("tb")) L.push("#workskin .tb .handle." + p + "::after { " + checks(d.tbchecks) + " }");
+    // generic alts: another look (picture or circle, name, handle, colours) for any app, from where alt-1 or
+    // alt-pro is added next to the profile in the HTML. Anything left empty keeps the main look
+    var altPic = false, anyIni = !!ini || APPS.some(function (a) { return !!appIni(a); }), altDone = [];
+    (d.alts || []).forEach(function (x) {
+      var n = altName(x.n);
+      if (!n || altDone.indexOf(n) >= 0) return;
+      altDone.push(n);
+      var k = "." + p + "." + ALT + n, out = [], u = picture(x.pic), col = t(x.col), an = t(x.name), ah = h(x.handle);
+      col = /^#[0-9a-f]{6}$/i.test(col) ? col : "";
+      var round = x.mode === "circle" || (x.mode !== "pic" && !u && !!(col || t(x.ini)));
+      if (!round && u) {
+        altPic = true;
+        out.push("#workskin .pfp" + k + " { background-image: " + u + "; }");
+        if (anyIni) out.push("#workskin .pfp" + k + "::before { display: none; }");
+      } else if (round) {
+        out.push("#workskin .pfp" + k + " { background-image: none;" + (col ? " background-color: " + col + "; color: " + ink(col) + ";" : "") + " }");
+        var ai = t(x.ini) || initialsOf(an) || ini || initialsOf(name);
+        if (ai) out.push("#workskin .pfp" + k + "::before { display: flex; content: " + str(ai) + "; }");
+      }
+      if (an) out.push("#workskin .name" + k + "::before { content: " + str(an) + "; }");
+      if (ah) out.push("#workskin .handle" + k + "::after { content: " + str(ah) + "; }");
+      [["", t(x.namecol)], [".theme-dark", t(x.namecoldark)]].forEach(function (c) {
+        if (!/^#[0-9a-f]{6}$/i.test(c[1])) return;
+        var w = [], th = c[0];
+        if (use("wa")) w.push("#workskin .wa" + th + " .who" + k, "#workskin .wa" + th + " .quote:has(" + k + ") b");
+        if (use("dc")) w.push("#workskin .dc" + th + " .who" + k, "#workskin .dc" + th + " .chat-name" + k);
+        if (w.length) out.push(w.join(", ") + " { color: " + c[1] + "; }");
+        if (use("wa")) out.push("#workskin .wa" + th + " .quote:has(" + k + ") { border-left-color: " + c[1] + "; }");
+      });
+      if (!out.length) return;
+      L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s generic alt: " + ALT + n + " */");
+      L.push.apply(L, out);
+    });
+    // on someone's phone (after the alts, so it still shows with one): the name they're saved as, and a picture, or a plain circle with its own colour and initials
     (d.saved || []).forEach(function (s) {
       var o = slugify(s.owner), as = t(s.as), u = picture(s.pic), col = t(s.col), si = t(s.ini);
       if (!o) return;
@@ -172,26 +239,8 @@
       if (/^#[0-9a-f]{6}$/i.test(col)) L.push(on + " { background-image: none; background-color: " + col + "; color: " + ink(col) + "; }");
       // the initials: typed ones, or the saved name's first letters when the circle shows letters there
       if (!si && as && (ini || col)) si = initialsOf(as);
-      if (si) L.push(on + "::before { content: " + str(si) + "; }");
-    });
-    var hd = h(d.handle);
-    if (hd) L.push("#workskin .handle." + p + "::after { content: " + str(hd) + "; }");
-    same(function (a) { return a.nohandle ? "" : h((apps[a.key] || {}).handle); }, true, ".handle." + p + "::after", function (hh) { return "content: " + str(hh) + ";"; });
-    // blue ticks: after the name on Twitter/X, after the handle on Instagram
-    var ticks = d.ticks || {};
-    function tickSel(g, k) {
-      return TICKS[g].filter(function (x) { return use(x[0]); }).map(function (x) { return "#workskin ." + x[0] + " ." + x[1] + " ." + x[2] + k + "::after"; });
-    }
-    var on = [];
-    ["tw", "twc", "ig"].forEach(function (g) { if (ticks[g]) on = on.concat(tickSel(g, "." + p)); });
-    if (on.length) L.push(on.join(", ") + " { " + TICK_ON + " }");
-    if (CHECKS[d.tbchecks] && use("tb")) L.push("#workskin .tb .handle." + p + "::after { " + checks(d.tbchecks) + " }");
-    // pictures that change partway through: alt-pfp1, alt-pfp2 and on, added in the HTML from where it changes
-    (d.alts || []).forEach(function (x) {
-      var n = String(x.n || "").replace(/[^a-z0-9-]/gi, ""), u = picture(x.pic);
-      if (!n || !u) return;
-      L.push("#workskin .pfp." + p + ".alt-pfp" + n + " { background-image: " + u + "; }");
-      if (ini) L.push("#workskin .pfp." + p + ".alt-pfp" + n + "::before { display: none; }");
+      // (shown again over an alt's picture, which hides the main initials)
+      if (si) L.push(on + "::before { " + (altPic ? "display: flex; " : "") + "content: " + str(si) + "; }");
     });
     var e = t(d.email);
     if (e) L.push("#workskin .email." + p + "::after { content: " + str(e) + "; }");
@@ -294,6 +343,23 @@
       var apps = [];
       sels.forEach(function (x) { var m = x.match(/^#workskin \.([a-z-]+) /); if (m && appOf[m[1]] && apps.indexOf(appOf[m[1]]) < 0) apps.push(appOf[m[1]]); });
       var acc = (first.match(/\.acc-([a-z0-9-]+)/) || [])[1];
+      // a generic alt (alt-pro), or an older profile's picture that changes (alt-pfp1, read as alt-1)
+      var am = first.match(/\.alt-(pfp-?)?([a-z0-9-]+)/);
+      if (am && !acc) {
+        if (am[1]) d.oldAlts = true; // written before generic alts: the Fic Builder offers the new version to copy
+        var an = am[1] ? am[2].replace(/^-+/, "") : am[2], al = d.alts.filter(function (x) { return x.n === an; })[0];
+        if (!al) { al = { n: an, mode: "", pic: "", col: "", ini: "", name: "", handle: "", namecol: "", namecoldark: "" }; d.alts.push(al); }
+        if (/\.quote:has/.test(first)) return;
+        if (/\.(who|chat-name)\./.test(first) && prop(body, "color")) { al[/\.theme-dark /.test(first) ? "namecoldark" : "namecol"] = prop(body, "color"); return; }
+        if (/\.name\.[^ ]*::before/.test(first)) { al.name = content(body); return; }
+        if (/\.handle\.[^ ]*::after/.test(first)) { al.handle = content(body); return; }
+        if (/\.pfp\.[^ ]*::before/.test(first)) { if (content(body)) al.ini = content(body); return; }
+        if (/\.pfp\./.test(first)) {
+          if (/background-image:\s*none/.test(body)) { al.mode = "circle"; al.col = prop(body, "background-color"); }
+          else if (link(body)) { al.mode = "pic"; al.pic = link(body); }
+        }
+        return;
+      }
       var pov = (first.match(/\.pov-([a-z0-9-]+) \.(name|pfp)\./) || []);
       if (pov[1]) {
         var sv = d.saved.filter(function (x) { return x.owner === pov[1]; })[0];
@@ -307,12 +373,8 @@
       // the initials, or a line that hides them on an app with a picture (that's written again for you)
       if (/\.pfp\.pfp-[a-z0-9-]+::before/.test(first)) {
         if (!apps.length && !acc && content(body)) d.initials = content(body);
-        return;
-      }
-      // a picture that changes partway (its line hiding the initials is written again for you)
-      var alt = (first.match(/\.alt-pfp([a-z0-9-]+)/) || [])[1];
-      if (alt) {
-        if (!/::before/.test(first) && link(body)) d.alts.push({ n: alt, pic: link(body) });
+        // an app's own initials in its circle
+        else if (!acc && content(body)) apps.forEach(function (k) { d.apps[k].ini = content(body); });
         return;
       }
       if (/\.dc-tag\./.test(first)) {
@@ -370,11 +432,21 @@
         if (kind === "pfp") {
           if (k === "tb" && prop(body, "border-radius") === "15%") d.tbsq = true;
           else {
-            if (link(body)) d.apps[k].pic = link(body);
+            if (link(body)) { d.apps[k].pic = link(body); d.apps[k].mode = "pic"; }
             if (prop(body, "background-color")) d.apps[k].col = prop(body, "background-color");
+            if (/background-image:\s*none/.test(body) || (!link(body) && prop(body, "background-color"))) d.apps[k].mode = "circle";
           }
         } else if (kind !== "email" && content(body)) d.apps[k][kind] = content(body);
       });
+    });
+    // initials that were only filled in for you (from the name) are left empty, so they follow the name
+    APPS.forEach(function (a) {
+      var x = d.apps[a.key];
+      if (x.ini && !d.initials && d.pic && x.ini === initialsOf(t(x.name) || d.name)) x.ini = "";
+    });
+    d.alts.forEach(function (x) {
+      if (!x.mode) x.mode = x.pic ? "pic" : "";
+      if (x.ini && x.ini === (initialsOf(x.name) || d.initials || initialsOf(d.name))) x.ini = "";
     });
     return d;
   }
@@ -401,5 +473,5 @@
     });
   }
 
-  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, initials: initialsOf, unstr: unstr, url: url, pic: picture, dropProfiles: dropProfiles };
+  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, initials: initialsOf, unstr: unstr, ALT: ALT, altName: altName, url: url, pic: picture, dropProfiles: dropProfiles };
 })();
