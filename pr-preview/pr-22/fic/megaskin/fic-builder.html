@@ -43,7 +43,7 @@
     .fb-marks button + button { margin-left: 2px; }
     .fb-marks.off button { opacity: 0.5; } /* faded while the last box clicked in is one they don't go in */
     .fb-stars-tick { display: inline-flex; align-items: center; gap: 4px; }
-    .fb-marks .tut-help:focus-within > span { display: block; } /* keeps the help open while its link is pressed */
+    html:not(.help-on) .tut-help:focus-within > span { display: block; } /* keeps a help open while its link is pressed */
     .fb-more-fmt { margin: -4px 0 12px; scroll-margin-top: 10em; }
     .fb-more-fmt summary { cursor: pointer; color: var(--link); }
     .fb-more-fmt table { border-collapse: collapse; margin: 6px 0; font-size: 0.9em; }
@@ -215,7 +215,7 @@
   <div class="fb">
     <form class="fb-edit" autocomplete="off" onsubmit="return false">
       <fieldset>
-        <legend>Your work <span class="tut-help" tabindex="0"><span>'Download' saves the HTML, work skin and profiles. 'Open' carries on from a saved file. Pick an example and press + to load it. 'Start a new one' clears it all.</span></span></legend>
+        <legend>Your work <span class="tut-help" tabindex="0"><span>'Download' saves your work, and 'Open' carries on from it. Pick an example and press + to load it. 'Start a new one' clears it all.</span></span></legend>
         <table class="fb-files">
           <tr><th>Download</th><td><button type="button" data-act="save-html">Download the HTML</button> <button type="button" data-act="save-skin">Download the CSS</button> <button type="button" data-act="save-css">Download the profiles</button><p class="hint">'Download the CSS' is a whole work skin with just what your chats use. 'Download the profiles' is your characters only. For a skin with other apps too, use the <a href="skin-builder.html">Skin Builder</a>.</p></td></tr>
           <tr><th><label for="fb-open-html">Open an HTML file</label></th><td><input type="file" id="fb-open-html" accept=".html,.htm,text/html"></td></tr>
@@ -318,7 +318,7 @@
 <script src="skin-css.js?v=2"></script>
 <script src="class-names.js?v=27"></script>
 <script src="fic-builder-examples.js?v=135"></script>
-<script src="fic-builder.js?v=348"></script>
+<script src="fic-builder.js?v=349"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
