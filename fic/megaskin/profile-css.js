@@ -8,11 +8,13 @@
 //   namecoldark (the name colour in dark mode, or empty for the same as namecol),
 //   dccol (a colour, or empty for none), dccoldark (Discord's colour in dark mode, or empty for the same), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
 //   saved: [{owner, as, pic, ini, col}] (what they're saved as on someone's phone, with an optional picture, or initials and a circle colour), accounts: [{acc, app, pic, name, handle, sq}],
-//   tbchecks ("", "2", "4" or "6" Tumblr checkmarks; an extra Tumblr's checks is "" for the same, "0" for none, or a number),
+//   tbchecks ("", "2", "4", "6", "8", "10" or "12" Tumblr checkmarks; an extra Tumblr's checks is "" for the same, "0" for none, or a number),
 //   alts: [{n, mode, pic, col, ini, name, handle, namecol, namecoldark}] (generic alts: alt-1, alt-pro and so on, a whole
 //     other look that works in any app; an empty box keeps the main one. Older profiles' alt-pfp1 is read as alt-1),
 //   ticks: {tw, twc, ig} (blue ticks on Twitter/X, Classic Twitter and Instagram; an extra account's tick is "yes", "no" or "" for the same as the main one),
-//   wallcol (a colour, or empty for none), wallpic (a picture or a gradient),
+//   walls: { wa: {mode, pic, col, g1, g2, grad}, twdm: {...}, igdm: {...} } (their phone's wallpaper in each chat app: mode ""
+//     for the app's own, "image" (pic, with col behind it while it loads), "colour" (col) or "gradient" (g1 to g2, or grad as typed)),
+//   wallcol and wallpic (older: WhatsApp's wallpaper, a colour and a picture or gradient, read when walls.wa isn't given),
 //   (every picture can be a link or a gradient, like linear-gradient(135deg, #f6b26b, #e06666)),
 //   only (optional: the app classes in use, so rules for other apps are left out), without (optional: app classes to leave out)
 // and returns { css, slug, p, name }.
@@ -42,7 +44,7 @@
   var TICK_APPS = { tw: ["tw", "twc"], ig: ["ig"] };
 
   // Tumblr checkmarks after the blog's name: how many, the picture with that many, and the room it needs
-  var CHECKS = { "2": "2.15em", "4": "3.95em", "6": "5.75em" };
+  var CHECKS = { "2": "2.15em", "4": "3.95em", "6": "5.75em", "8": "7.55em", "10": "9.35em", "12": "11.15em" };
   function checks(n) { return CHECKS[n] ? "background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-" + n + ".png); padding-right: " + CHECKS[n] + ";" : "background-image: none; padding-right: 0;"; }
 
   // keep values safe inside CSS
@@ -104,6 +106,57 @@
   // the first letters of a name's first two words, like HP
   // the first letter of the first two words that start with a letter or number, so emoji and symbols are skipped
   function initialsOf(v) { return t(v).split(/\s+/).filter(function (w) { return /^[\p{L}\p{N}]/u.test(w); }).slice(0, 2).map(function (w) { return String.fromCodePoint(w.codePointAt(0)); }).join("").toUpperCase(); }
+
+  // the chat apps that can have a phone wallpaper
+  var WALLS = ["wa", "twdm", "igdm"];
+  function hex(v) { return /^#[0-9a-f]{6}$/i.test(t(v)); }
+  function wallOf(d, k) {
+    var w = (d.walls || {})[k];
+    if (w) return w;
+    if (k !== "wa") return null;
+    // older profiles: one WhatsApp wallpaper, a colour and a picture or gradient
+    var g = grad(d.wallpic);
+    if (g) return { mode: "gradient", grad: g };
+    if (url(d.wallpic)) return { mode: "image", pic: d.wallpic, col: d.wallcol || d.wallcolDefault || "" };
+    if (d.wallcol) return { mode: "colour", col: d.wallcol };
+    return null;
+  }
+  // a gradient from two colours, top to bottom, unless one was typed out
+  function wallGrad(w) { return grad(w.grad) || (hex(w.g1) && hex(w.g2) ? "linear-gradient(" + t(w.g1) + ", " + t(w.g2) + ")" : null); }
+  function wallRule(w, k) {
+    if (!w) return "";
+    var u = url(w.pic);
+    if (w.mode === "image" && u) return "background-color: " + (hex(w.col) ? t(w.col) : k === "wa" ? "#dfeaf6" : "#1c1c1c") + "; background-image: " + u + "; background-size: cover; background-position: center;";
+    if (w.mode === "colour" && hex(w.col)) return "background: " + t(w.col) + ";";
+    if (w.mode === "gradient" && wallGrad(w)) return "background: " + wallGrad(w) + ";";
+    return "";
+  }
+  // a wallpaper rule read back: which kind it is, and its values
+  function wallBack(body) {
+    var b = (body.match(/background:\s*([^;]+)/) || [])[1] || "", u = (body.match(/background-image:\s*url\(([^)]+)\)/) || [])[1];
+    if (u) return { mode: "image", pic: u.trim(), col: (body.match(/background-color:\s*([^;]+)/) || [])[1] || "" };
+    b = b.trim();
+    if (grad(b)) {
+      var two = b.match(/^linear-gradient\(\s*(#[0-9a-f]{6})\s*,\s*(#[0-9a-f]{6})\s*\)$/i), cols = b.match(/#[0-9a-f]{6}/gi) || [];
+      return two ? { mode: "gradient", g1: two[1], g2: two[2], grad: "" } : { mode: "gradient", g1: cols[0] || "", g2: cols[1] || cols[0] || "", grad: b };
+    }
+    if (hex(b)) return { mode: "colour", col: b };
+    return null;
+  }
+
+  // on a wallpaper in Twitter/X or Instagram DMs, the small grey words between messages sit on a see-through chip
+  // so they can be read on any colour or picture (WhatsApp's are on chips already)
+  function chips(k, c) {
+    var on = "#workskin div.mob." + k + "." + c + " ", dk = "#workskin div.mob." + k + ".theme-dark." + c + " ";
+    var ig = k === "igdm", sel = function (pre, l) { return l.map(function (x) { return pre + x; }).join(", "); };
+    var words = [".mob-sys", ".edited", ".status"].concat(ig ? [".igdm-shared", ".reply"] : []);
+    var L = [sel(on, words) + " { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }",
+      on + ".mob-sys { margin-left: auto; margin-right: auto; }",
+      sel(on, [".edited.out", ".status"].concat(ig ? [".reply.out"] : [])) + " { margin-left: auto; }",
+      sel(dk, words) + " { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }"];
+    if (!ig) L.push(sel(on, [".footer", ".nav"]) + " { background-color: #ffffff; }", sel(dk, [".footer", ".nav"]) + " { background-color: #000000; }");
+    return L;
+  }
 
   function css(d) {
     var name = t(d.name);
@@ -294,11 +347,13 @@
       L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s extra " + what + ": " + acc + " */");
       L.push.apply(L, out);
     });
-    var wp = url(d.wallpic), wg = grad(d.wallpic);
-    // a gradient fills the whole background, so it's the only setting
-    if (wg && use("wa")) L.push("#workskin .mob.wa.pov-" + slug + " { background: " + wg + "; }");
-    else if (wp && use("wa")) L.push("#workskin .mob.wa.pov-" + slug + " { background-color: " + (d.wallcol || d.wallcolDefault || "#dfeaf6") + "; background-image: " + wp + "; background-size: cover; background-position: center; }");
-    else if (d.wallcol && use("wa")) L.push("#workskin .mob.wa.pov-" + slug + " { background: " + d.wallcol + "; }");
+    // their phone's wallpaper in WhatsApp, Twitter/X DMs and Instagram DMs (a bg- word on a chat still beats it)
+    WALLS.forEach(function (k) {
+      var w = wallOf(d, k), v = wallRule(w, k);
+      if (!v || !use(k)) return;
+      L.push("#workskin .mob." + k + ".pov-" + slug + " { " + v + " }");
+      if (k !== "wa") L.push.apply(L, chips(k, "pov-" + slug));
+    });
     return { css: L.join("\n"), slug: slug, p: p, name: name || slug };
   }
 
@@ -306,9 +361,9 @@
   // so it can be edited. Anything it doesn't recognise is left out.
   function parse(text, slug) {
     var d = { name: "", slug: slug, pic: "", piccol: "#888888", initials: "", namecol: "#666666", handle: "", email: "",
-      apps: {}, namecoldark: "", dccol: "", dccoldark: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, alts: [], saved: [], accounts: [], wallcol: "", wallpic: "" };
+      apps: {}, namecoldark: "", dccol: "", dccoldark: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, alts: [], saved: [], accounts: [], wallcol: "", wallpic: "", walls: {} };
     var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
-    var wall = new RegExp("\\.mob\\.wa\\.pov-" + slug + "(?![a-z0-9-])");
+    var wall = new RegExp("\\.mob\\.(wa|twdm|igdm)\\.pov-" + slug + "(?![a-z0-9-])");
     var appOf = {};
     APPS.forEach(function (a) {
       d.apps[a.key] = {};
@@ -332,9 +387,13 @@
       var i = r.indexOf("{"); if (i < 0) return;
       var sel = r.slice(0, i).trim(), body = r.slice(i + 1).trim();
       if (wall.test(sel) && !me.test(sel)) {
-        d.wallpic = link(body);
-        d.wallcol = prop(body, "background-color") || prop(body, "background");
-        if (grad(d.wallcol)) { d.wallpic = d.wallcol; d.wallcol = ""; }
+        var wk = sel.match(wall)[1], wb = wallBack(body);
+        if (wb && !/\s\./.test(sel.replace(/^#workskin\s+/, ""))) d.walls[wk] = wb;
+        if (wk === "wa" && wb) {
+          // the older way of keeping it, which the Fic Builder still reads
+          d.wallpic = wb.mode === "image" ? wb.pic : wb.mode === "gradient" ? wallGrad(wb) : "";
+          d.wallcol = wb.mode === "gradient" ? "" : wb.col || "";
+        }
         return;
       }
       if (!me.test(sel)) return;
@@ -473,5 +532,5 @@
     });
   }
 
-  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, initials: initialsOf, unstr: unstr, ALT: ALT, altName: altName, url: url, pic: picture, dropProfiles: dropProfiles };
+  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, initials: initialsOf, unstr: unstr, ALT: ALT, altName: altName, url: url, pic: picture, dropProfiles: dropProfiles, WALLS: WALLS };
 })();

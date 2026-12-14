@@ -76,11 +76,22 @@
   function nid(p) { uid += 1; return p + Date.now().toString(36) + uid; }
 
   // one empty box of differences for each app the Profile Maker knows
+  // a phone wallpaper for each chat app: Default (the app's own), an image, a colour, or a gradient of two colours
+  function wallsBlank() { var o = {}; MP.WALLS.forEach(function (k) { o[k] = { mode: "", pic: "", col: "#dfeaf6", g1: "#fdf1d6", g2: "#f6d5c2", grad: "" }; }); return o; }
+  var WALL_DEF = { wa: "#efeae2 url(https://images.squidge.org/images/2026/11/18/whatsapp-bck-light.jpg) center / cover", twdm: "#ffffff", igdm: "#ffffff" };
+  // older saved work: its one WhatsApp wallpaper becomes the WhatsApp entry
+  function oldWalls(p) {
+    p.walls = wallsBlank();
+    var w = p.walls.wa, g = MP.pic(p.wallpic) && !MP.url(p.wallpic);
+    if (g) { w.mode = "gradient"; w.grad = p.wallpic; }
+    else if (MP.url(p.wallpic)) { w.mode = "image"; w.pic = p.wallpic; w.imgcol = p.wallcolon ? p.wallcol : ""; }
+    else if (p.wallcolon) { w.mode = "colour"; w.col = p.wallcol; }
+  }
   function appsBlank() { var o = {}; MP.APPS.forEach(function (a) { o[a.key] = {}; }); return o; }
   function newProfile(name) {
     return { slug: "", slugTouched: false, pic: "", piccol: "#c06a1f", initials: "", namecol: "#d2782a", handle: "", email: "",
       apps: appsBlank(), namecoldarkon: false, namecoldark: "#9db4e8", dccolon: false, dccol: "#e8734a", dccoldarkon: false, dccoldark: "#f0a07e", dctag: "", dctagemoji: "❤️", dctagpic: "", tbsq: false, tbchecks: "", ticks: {}, alts: [],
-      saved: [], accounts: [], wallcolon: false, wallcol: "#dfeaf6", wallpic: "" };
+      saved: [], accounts: [], wallcolon: false, wallcol: "#dfeaf6", wallpic: "", walls: wallsBlank() };
   }
   function newChar(name, kind) {
     // pick the first colour no other one-off is using
@@ -278,7 +289,12 @@
     });
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", nopiccol: !d.piccolSet, initials: d.initials || "", namecol: hex.test(d.namecol) ? d.namecol : "#666666", namecoldarkon: hex.test(d.namecoldark), namecoldark: hex.test(d.namecoldark) ? d.namecoldark : "#9db4e8",
       handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, alts: d.alts || [],
-      saved: d.saved, accounts: d.accounts, wallcolon: !!d.wallcol, wallcol: d.wallcol || "#dfeaf6", wallpic: d.wallpic };
+      saved: d.saved, accounts: d.accounts, wallcolon: !!d.wallcol, wallcol: d.wallcol || "#dfeaf6", wallpic: d.wallpic, walls: wallsBlank() };
+    MP.WALLS.forEach(function (k) {
+      var w = d.walls[k]; if (!w) return;
+      Object.keys(w).forEach(function (f) { if (w[f]) c.prof.walls[k][f] = w[f]; });
+      if (w.mode === "image") { c.prof.walls[k].imgcol = w.col || ""; c.prof.walls[k].col = "#dfeaf6"; } // the colour behind a picture while it loads
+    });
     (c.addAcc || []).forEach(function (x) { if (!accOf(c, x.acc, x.app)) c.prof.accounts.push({ acc: x.acc, app: x.app, pic: x.pic || "", name: x.name || "", handle: x.handle || "", sq: !!x.sq }); });
     c.loadedFrom = c.example;
     // a profile from before generic alts (alt-pfp1) counts as changed, so its new version (alt-1) goes in the CSS to copy
@@ -491,13 +507,42 @@
   // light needs no class (theme-light is kept if the HTML had it), dark is theme-dark
   function themeCls(b) { return b.theme ? " " + b.theme : ""; }
   function themeOptions(b) { return [[b.theme === "theme-light" ? "theme-light" : "", "Light"], ["theme-dark", "Dark"]]; }
+  // a chat's background: one of the skin's wallpapers (bg-sage), or its own colour (bg-c-RRGGBB) or gradient (bg-g-RRGGBB-RRGGBB),
+  // whose rules go in the CSS with the profiles. Its own picture is a chat-wall picture in the HTML instead
+  var WALLED = ["wa", "twdm", "igdm"];
+  function hexOr(v, d) { return /^#[0-9a-f]{6}$/i.test(v || "") ? v.toLowerCase() : d; }
+  function bgWord(b) {
+    if (b.bg === "colour") return "bg-c-" + hexOr(b.bgCol, "#dfeaf6").slice(1);
+    if (b.bg === "gradient") return "bg-g-" + hexOr(b.bgG1, "#fdf1d6").slice(1) + "-" + hexOr(b.bgG2, "#f6d5c2").slice(1);
+    return b.bg && b.bg !== "custom" ? "bg-" + b.bg : "";
+  }
+  function chatWall(b) { var w = b.bg === "custom" && picUrl(b.wall || ""); return w ? '  <p class="chat-wall"><img src="' + esc(w) + '" alt=""></p>' : ""; }
+  // the rules for the chats' own colours and gradients
+  function wallsCSS(html) {
+    var L = [], seen = {};
+    (html || "").replace(/\bbg-(c-[0-9a-f]{6}|g-[0-9a-f]{6}-[0-9a-f]{6})\b/g, function (m, w) {
+      if (seen[w]) return m; seen[w] = 1;
+      var v = w.charAt(0) === "c" ? "#" + w.slice(2) : "linear-gradient(#" + w.slice(2, 8) + ", #" + w.slice(9) + ")";
+      L.push(WALLED.map(function (a) { return "#workskin div.mob." + a + ".bg-" + w; }).join(", ") + " { background: " + v + "; }");
+      return m;
+    });
+    return L.length ? "/* CHAT WALLPAPERS: this fic's own colours and gradients */\n" + L.join("\n") : "";
+  }
+  function bgBack(b, c) {
+    if (/^bg-c-[0-9a-f]{6}$/.test(c)) { b.bg = "colour"; b.bgCol = "#" + c.slice(5); return true; }
+    var g = c.match(/^bg-g-([0-9a-f]{6})-([0-9a-f]{6})$/); if (g) { b.bg = "gradient"; b.bgG1 = "#" + g[1]; b.bgG2 = "#" + g[2]; return true; }
+    if (/^bg-/.test(c) && BACKGROUNDS.indexOf(c.slice(3)) > 0) { b.bg = c.slice(3); return true; }
+    return false;
+  }
   function containerClass(b, app) {
     var c = ["mob", app].concat(b.theme ? [b.theme] : []);
-    if (app === "wa" && b.bg && b.bg !== "custom") c.push("bg-" + b.bg);
+    if (WALLED.indexOf(app) >= 0 && bgWord(b)) c.push(bgWord(b));
     if (b.width) c.push(b.width);
     if (b.scroll) c.push(b.scroll);
     var pov = char(b.pov);
     if (isProfile(pov) && (app === "imsg" || app === "wa") && b.povCls !== false) c.push("pov-" + slugOf(pov)); // per-phone names and pictures: iMessage and WhatsApp only
+    // Twitter/X and Instagram DMs: the phone owner's wallpaper, when their profile has one for that app
+    if (isProfile(pov) && (app === "twdm" || app === "igdm") && b.povCls !== false && ((profileData(pov).walls || {})[app] || {}).mode) c.push("pov-" + slugOf(pov));
     return c.join(" ");
   }
   function others(b) {
@@ -659,8 +704,7 @@
     var L = [], last = "", lastSide = "";
     L.push('<div class="' + containerClass(b, "wa") + '">');
     // a one-off wallpaper picture, just for this chat: it goes first, behind everything else
-    var wall = b.bg === "custom" && picUrl(b.wall || "");
-    if (wall) L.push('  <p class="wa-wall"><img src="' + esc(wall) + '" alt=""></p>');
+    if (chatWall(b)) L.push(chatWall(b));
     if (b.header === "bar") {
       var o = others(b), pc;
       if (b.group) pc = waPfp(groupPic(b));
@@ -786,10 +830,10 @@
   function twdmHTML(b) {
     var o = others(b), head = b.group ? groupPic(b) : o[0];
     var name = t(b.title) ? esc(t(b.title)) : b.group ? "Group chat" : head ? dmName(head) : "Someone";
-    var L = ['<div class="' + containerClass(b, "twdm") + '">',
+    var L = ['<div class="' + containerClass(b, "twdm") + '">'].concat(chatWall(b) ? [chatWall(b)] : []).concat([
       '  <p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' + labeled(head ? circle("avatar", head) : '<span class="avatar colour5">?</span>', b) +
       '<span class="chat-name">' + name + '</span><span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-phone">&#128222;</span></span></p>',
-      '  <div class="mob-body">'];
+      '  <div class="mob-body">']);
     // in a group, each run of messages from one person goes in a row, with their picture and name first
     // (a profile's name from the profile, or typed as it is in the cast)
     function rowName(c) { return b.plainNames && isProfile(c) ? esc(nameOf(c)) : dmName(c); }
@@ -2626,10 +2670,10 @@
     if (b.tick && !b.group) nameHTML += TICK;
     if (b.group && b.chev !== false) nameHTML += '<span class="igdm-drop"></span>'; // the little > after a group's name, drawn by the skin
     head += '<span class="chat-name">' + nameHTML + "</span>";
-    var L = ['<div class="' + containerClass(b, "igdm") + '">',
+    var L = ['<div class="' + containerClass(b, "igdm") + '">'].concat(chatWall(b) ? [chatWall(b)] : []).concat([
       '  <p class="mob-header">' + head + '<span class="hide"> - </span>' + (t(b.sub) ? "<span>" + esc(t(b.sub)) + "</span>" : "") +
         (b.app ? '<span class="hide"> </span><span class="btns"><span class="ic ic-phone">&#128222;</span><span class="hide"> </span><span class="ic ic-video">&#127909;</span></span>' : "") + "</p>",
-      '  <div class="mob-body">'];
+      '  <div class="mob-body">']);
     // in a group, each run of messages from one person goes in a row: their picture, their name, then the messages.
     // The name is just above the first one, so only the ones after it need the hidden name.
     var body = [], row = null;
@@ -3039,7 +3083,16 @@
       email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, alts: alts, saved: p.saved,
       // (whether an account's box is folded up isn't part of the profile)
       accounts: (p.accounts || []).map(function (x) { var o = {}; Object.keys(x).forEach(function (k) { if (k !== "open") o[k] = x[k]; }); return o; }),
-      wallcol: p.wallcolon ? p.wallcol : "", wallcolDefault: p.wallcol, wallpic: p.wallpic };
+      // older saved work has one WhatsApp wallpaper (wallcol, wallpic) and no walls
+      walls: p.walls ? wallsData(p.walls) : null, wallcol: p.wallcolon ? p.wallcol : "", wallcolDefault: p.wallcol, wallpic: p.wallpic };
+  }
+  function wallsData(ws) {
+    var o = {};
+    MP.WALLS.forEach(function (k) {
+      var w = ws[k] || {}, m = w.mode || "";
+      o[k] = m === "image" ? { mode: m, pic: w.pic || "", col: w.imgcol || "" } : m === "colour" ? { mode: m, col: w.col } : m === "gradient" ? { mode: m, g1: w.g1, g2: w.g2, grad: w.grad || "" } : { mode: "" };
+    });
+    return o;
   }
   // an existing profile is only copied out if it's been changed
   function changed(c) { return c.kind === "example" && !!c.orig && c.orig !== JSON.stringify(profileData(c)); }
@@ -3063,6 +3116,8 @@
     o[last] = v;
     // a loaded profile with no circle colour keeps none, until one is picked
     if (last === "piccol") delete o.nopiccol;
+    // a gradient picked with the two colours no longer keeps the one it was loaded with
+    if ((last === "g1" || last === "g2") && o.grad) o.grad = "";
     // a shown message bar is typed once there are words in it
     if ((last === "bar" || last === "barText") && barOn(o)) o.bar = t(o.barText) ? "typed" : "empty";
   }
@@ -3093,8 +3148,6 @@
     "cast.N.prof.email": "Their email address, for the email apps. It doesn't have to be real.",
     "cast.N.prof.saved.N.as": "What they're saved as on someone's phone, like 'Mum'. Pick whose phone first. For someone new, pick 'New person', type a name, press 'Add them'.",
     "cast.N.prof.accounts.N.acc": "A short label for the extra account, like 'burner'. Small letters and dashes only. Then pick the app and fill in only what's different.",
-    "cast.N.prof.wallcolon": "Tick this to colour the background of WhatsApp chats on their phone, then pick the colour.",
-    "cast.N.prof.wallpic": "Or a background picture. A gradient works too. " + PIC,
     "blocks.N.pov": "Whose phone we're looking at. Their messages go on the right, and everyone else's go on the left.",
     "blocks.N.group": "Tick this for a group chat. Everyone's name shows by their messages.",
     "blocks.N.title": "The name at the very top. In a chat between two people, it's the other person's name. In a group, it's the group's name.",
@@ -3104,7 +3157,7 @@
     "blocks.N.scroll": "For a long chat. 'Scroll inside the phone' keeps it phone-sized and readers scroll the messages. 'Show it all' makes the phone as long as the chat.",
         "blocks.N.scroll:tw": "Once it's taller than a phone screen, it scrolls inside its box. 'Show it all' makes the box as long as it needs to be.",
     "blocks.N.header": "'Simple' shows the name. 'With picture and icons' adds their picture and call buttons. 'None' leaves the top off, for a chat that carries on.",
-    "blocks.N.bg": "What's behind the messages. 'Default' is WhatsApp's wallpaper, or the phone owner's from their profile. 'Custom picture' is your own, for this chat.",
+    "blocks.N.bg": "Behind the messages: Default (the app's own, or the phone owner's from their profile), a skin wallpaper, or your own picture, colour or gradient.",
     "blocks.N.wall": PIC,
     "blocks.N.bar": "The box at the bottom where you'd type.",
     "blocks.N.barText": "Words the phone owner has typed but not sent yet. Filled in, the send button shows. Leave it empty for an empty bar.",
@@ -3625,6 +3678,7 @@
     "blocks.N.noReplyAll": "The Reply all button in the middle. Untick it when the email only went to one person."
   };
   // the same help on every app's circle colour tick
+  MP.WALLS.forEach(function (k) { HELP["cast.N.prof.walls." + k + ".mode"] = "Default keeps the app's own background. Or an image, a colour, or a gradient of two colours, behind chats on their phone."; });
   MP.APPS.forEach(function (a) { ["look", "ini"].forEach(function (k) { HELP["cast.N.prof.apps." + a.key + "." + k] = HELP["cast.N.prof.apps.N." + k]; }); });
   // a Facebook comment's help, at every depth of replies
   ["from", "time", "reacts", "author", "text", "more"].forEach(function (k) {
@@ -3876,11 +3930,19 @@
       if (c.prof.dccolon) h.push('<div class="fb-row">' + field(Q + ".dccoldarkon", "Discord name colour in dark mode", { type: "check" }) + field(Q + ".dccoldark", "", { type: "color" }) + "</div>");
       h.push('<div class="fb-row">' + field(Q + ".dctag", "Discord server tag", { ph: "PUCK", cls: "fb-time" }) + field(Q + ".dctagemoji", "", { ph: "❤️", cls: "fb-emoji" }) +
         field(Q + ".dctagpic", "", { type: "url", ph: "Or a picture link, in place of the emoji" }) + "</div>");
-      h.push('<div class="fb-row">' + field(Q + ".tbsq", "Square Tumblr picture", { type: "check" }) + field(Q + ".tbchecks", "Tumblr checkmarks", { type: "select", options: [["", "None"], ["2", "2"], ["4", "4"], ["6", "6"]] }) + "</div>");
+      h.push('<div class="fb-row">' + field(Q + ".tbsq", "Square Tumblr picture", { type: "check" }) + field(Q + ".tbchecks", "Tumblr checkmarks", { type: "select", options: [["", "None"], ["2", "2"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"]] }) + "</div>");
       h.push('<div class="fb-row"><span>Blue tick:</span>' + field(Q + ".ticks.tw", "Twitter/X", { type: "check" }) + field(Q + ".ticks.twc", "Classic Twitter", { type: "check" }) + field(Q + ".ticks.ig", "Instagram", { type: "check" }) + "</div>");
-      h.push('<p class="hint">WhatsApp wallpaper on their phone:</p>');
-      h.push('<div class="fb-row">' + field(Q + ".wallcolon", "Colour", { type: "check" }) + field(Q + ".wallcol", "", { type: "color" }) + "</div>");
-      h.push(field(Q + ".wallpic", "", { type: "url", ph: "Or a picture link", wrap: true }));
+      h.push('<h4 class="fb-h">Wallpaper on their phone</h4>');
+      if (!c.prof.walls) oldWalls(c.prof);
+      [["wa", "WhatsApp"], ["twdm", "Twitter/X DMs"], ["igdm", "Instagram DMs"]].forEach(function (a) {
+        var W = Q + ".walls." + a[0], w = c.prof.walls[a[0]], m = w.mode || "";
+        var sw = m === "image" ? (MP.url(w.pic) ? "#dfeaf6 " + MP.url(w.pic) + " center / cover" : "") : m === "colour" ? w.col : m === "gradient" ? w.grad || "linear-gradient(" + w.g1 + ", " + w.g2 + ")" : WALL_DEF[a[0]];
+        h.push('<div class="fb-row"><span>' + a[1] + "</span>" + field(W + ".mode", "", { type: "select", re: true, aria: a[1] + " wallpaper", val: m, options: [["", "Default"], ["image", "Image"], ["colour", "Colour"], ["gradient", "Gradient"]] }) +
+          '<span class="fb-swatch fb-wall" style="background:' + esc(sw) + '"></span>' +
+          (m === "colour" ? field(W + ".col", "", { type: "color", re: true, aria: a[1] + " wallpaper colour" }) : "") +
+          (m === "gradient" ? field(W + ".g1", "", { type: "color", re: true, aria: a[1] + " wallpaper gradient, from" }) + field(W + ".g2", "", { type: "color", re: true, aria: a[1] + " wallpaper gradient, to" }) : "") + "</div>" +
+          (m === "image" ? field(W + ".pic", "", { type: "url", ph: "Picture link", wrap: true, re: true }) : ""));
+      });
       h.push('<h4 class="fb-h">Generic alts</h4><p class="hint">Another look that works in any app: a new picture, name or handle. Use it in a chat\'s \'More\', under \'Generic alts\'.</p>');
       var altSeen = [];
       (c.prof.alts || []).forEach(function (x, k) {
@@ -3918,7 +3980,7 @@
           (/^(tb|rd)$/.test(ap) ? "" : field(A + ".name", "", { ph: "Name" })) +
           (/^(imsg|wa|gr|fb)$/.test(ap) ? "" : field(A + ".handle", "", { ph: ap === "gm" ? "Email address" : "Handle" })) +
           (ap === "tb" ? field(A + ".sq", "Square Tumblr picture", { type: "check" }) : "") +
-          (x.app === "tb" ? field(A + ".checks", "Tumblr checkmarks", { type: "select", options: [["", "Same as their main blog"], ["0", "None"], ["2", "2"], ["4", "4"], ["6", "6"]] }) : "") +
+          (x.app === "tb" ? field(A + ".checks", "Tumblr checkmarks", { type: "select", options: [["", "Same as their main blog"], ["0", "None"], ["2", "2"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"]] }) : "") +
           (x.app === "tw" || x.app === "ig" ? field(A + ".tick", "Blue tick", { type: "select", options: [["", "Same as their main account"], ["yes", "Yes"], ["no", "No"]] }) : "") + "</details>");
       });
       h.push(btn("acct-add:" + i, "+ Extra account"));
@@ -4647,16 +4709,21 @@
     }
     h.push(grp(b, P, "headOpen", "Header", hd.join(""), t(b.title) || b.type === "imsg" && b.headPic || wa && b.header === "bar" || ig && b.app || fbm && b.online));
     // the body: the background, and pictures by the names in a group
-    var bd = [];
-    if (wa || (ig && b.group)) {
+    var bd = [], walled = wa || dm || ig;
+    if (walled || (ig && b.group)) {
       bd.push('<div class="fb-grid">');
-      if (wa) bd.push("<div>" + field(P + ".bg", "Background", { type: "select", re: true, options: BACKGROUNDS.map(function (x) { return [x, x ? x.charAt(0).toUpperCase() + x.slice(1) : "Default"]; }).concat([["custom", "Custom picture"]]) }) + "</div>");
+      // Default, one of the skin's wallpapers, or this chat's own picture, colour or gradient of two colours
+      if (walled) bd.push("<div>" + field(P + ".bg", "Background", { type: "select", re: true, options: [["", "Default"]].concat([{ group: "The skin's", options: BACKGROUNDS.slice(1).map(function (x) { return [x, x.charAt(0).toUpperCase() + x.slice(1)]; }) },
+        { group: "Your own", options: [["custom", "Image"], ["colour", "Colour"], ["gradient", "Gradient"]] }]) }) + "</div>");
       if (b.group) bd.push("<div>" + field(P + ".pics", "Show pictures by names", { type: "check" }) + "</div>");
       bd.push("</div>");
     }
-    if (wa && b.bg === "custom") bd.push(field(P + ".wall", "Picture link", { type: "url", ph: "https://..." }));
+    if (walled && b.bg === "custom") bd.push(field(P + ".wall", "Picture link", { type: "url", ph: "https://..." }));
+    if (walled && b.bg === "colour") bd.push('<div class="fb-row">' + field(P + ".bgCol", "Colour", { type: "color", val: hexOr(b.bgCol, "#dfeaf6") }) + "</div>");
+    if (walled && b.bg === "gradient") bd.push('<div class="fb-row"><span>Gradient:</span>' + field(P + ".bgG1", "", { type: "color", re: true, val: hexOr(b.bgG1, "#fdf1d6"), aria: "Gradient, from" }) + field(P + ".bgG2", "", { type: "color", re: true, val: hexOr(b.bgG2, "#f6d5c2"), aria: "Gradient, to" }) +
+      '<span class="fb-swatch fb-wall" style="background:linear-gradient(' + hexOr(b.bgG1, "#fdf1d6") + ", " + hexOr(b.bgG2, "#f6d5c2") + ')"></span></div>');
     if (fbm) h.push(grp(b, P, "grpBg", "Pictures by messages", field(P + ".pics", "Show pictures by messages", { type: "check" }), b.pics === false));
-    if (!fbm) h.push(grp(b, P, "grpBg", wa ? "Background" : "Pictures by names", bd.join(""), b.bg || b.group && b.pics === false));
+    if (!fbm && bd.length) h.push(grp(b, P, "grpBg", walled ? "Background" : "Pictures by names", bd.join(""), b.bg || b.group && b.pics === false));
     h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: pro (uses Luca's alt-pro here)" }), t(b.altPics)));
     h.push("</details>");
     return h.join("");
@@ -5200,7 +5267,7 @@
   function refresh() {
     save();
     var html = allHTML(), css = profilesCSS(html), all = allProfilesCSS(html).trim();
-    $("fb-live").textContent = (S.pasted || "") + "\n\n" + css;
+    $("fb-live").textContent = (S.pasted || "") + "\n\n" + css + "\n\n" + wallsCSS(html);
     // the example profiles, minus any the chats have their own version of (a new profile with the same name, a changed one, or a pasted one)
     if (EXCSS) {
       var own = S.cast.filter(function (c) { return c.kind === "new" || changed(c); }).map(slugOf).concat(pastedProfiles().map(function (p) { return p[0]; }));
@@ -5413,6 +5480,7 @@
       else if (c === "wide") b.width = c;
       else if (c === "no-scroll") b.scroll = c;
       else if (/^pov-/.test(c) && (app === "imsg" || app === "wa" || app === "tw-feed")) { b.pov = personBySlug(c.slice(4)).id; povOwner = c.slice(4); }
+      else if (/^pov-/.test(c) && (app === "twdm" || app === "igdm")) { /* the phone owner's wallpaper: it's checked when the chat is built back */ }
       else if (!(more && more(c))) no();
     });
     // no pov- class: the phone's own names and pictures are off
@@ -5910,9 +5978,9 @@
     var el = els[0]; if (els.length !== 1) no();
     var b = newBlock("wa");
     b.bg = "";
-    settings(b, el, "wa", function (c) { if (/^bg-/.test(c) && BACKGROUNDS.indexOf(c.slice(3)) > 0) { b.bg = c.slice(3); return true; } });
+    settings(b, el, "wa", function (c) { return bgBack(b, c); });
     var ks = kids(el), k = 0;
-    if (is(ks[k], "p.wa-wall")) { var w = ks[k++].querySelector("img"); if (!w) no(); b.bg = "custom"; b.wall = w.getAttribute("src"); }
+    if (is(ks[k], "p.chat-wall")) { var w = ks[k++].querySelector("img"); if (!w) no(); b.bg = "custom"; b.wall = w.getAttribute("src"); }
     var bar = null;
     if (is(ks[k], "p.mob-header") && ks[k].querySelector(":scope > span.chat-name")) {
       bar = ks[k++]; b.header = "bar";
@@ -6080,8 +6148,10 @@
   }
   READERS.twdm = function (els) {
     var el = els[0]; if (els.length !== 1) no();
-    var b = newBlock("twdm"); settings(b, el, "twdm");
-    var ks = kids(el), k = 0, head = ks[k++];
+    var b = newBlock("twdm"); b.bg = ""; settings(b, el, "twdm", function (c) { return bgBack(b, c); });
+    var ks = kids(el), k = 0;
+    if (is(ks[k], "p.chat-wall")) { var cw = ks[k++].querySelector("img"); if (!cw) no(); b.bg = "custom"; b.wall = cw.getAttribute("src"); }
+    var head = ks[k++];
     if (!is(head, "p.mob-header")) no();
     var hp = head.querySelector(".avatar"), hn = head.querySelector(".chat-name"); if (!hp || !hn) no();
     b.title = hn.querySelector("span.name") ? "" : hn.textContent;
@@ -6607,8 +6677,10 @@
   }
   READERS.igdm = function (els) {
     var el = els[0]; if (els.length !== 1) no();
-    var b = newBlock("igdm"); settings(b, el, "igdm");
-    var ks = kids(el), head = ks[0], body = ks[1], k = 2;
+    var b = newBlock("igdm"); b.bg = ""; settings(b, el, "igdm", function (c) { return bgBack(b, c); });
+    var ks = kids(el), k0 = 0;
+    if (is(ks[0], "p.chat-wall")) { var iw = ks[0].querySelector("img"); if (!iw) no(); b.bg = "custom"; b.wall = iw.getAttribute("src"); k0 = 1; }
+    var head = ks[k0], body = ks[k0 + 1], k = k0 + 2;
     if (!is(head, "p.mob-header") || !is(body, "div.mob-body")) no();
     if (is(ks[k], "p.footer")) { var f = ks[k++].querySelector(".msgbar"); if (!f) no(); barBack(b, f, 2); }
     if (ks[k]) no();
@@ -7789,7 +7861,7 @@
   // children splits only if its kind is on the list below (tested to look the same split or not, on the site and on AO3)
   // and one of them has a class. A hidden span that isn't first stays on the end of the line before it.
   // the list in split-safe.txt: "+row" also splits with words in it, "-row > part" keeps that part on one line
-  var SPLIT_SAFE = ["+p.call-bar", "-tb:p.tb-row > span.photo", "-rd:div.stats > div.stat.votes.tog", "-rd:div.bottom > div.votes.tog", "-gr:div.gr-photo > p.photos.one", "-gr:div.gr-photo > p.photos.one.portrait", "-gr:p.mob-header > span.avatar", "-gr:p.mob-header > span.back", "-gr:div.msg.out.gallery > p.photos.one", "-gr:div.msg.out.gallery.gr-map > p.photos.one", "-gr:div.msg.out.tail.gallery > p.photos.one", "-gr:div.msg.out.tail.gallery.gr-map > p.photos.one", "-gr:div.msg.in.gallery > p.photos.one", "-gr:div.msg.in.gallery.gr-map > p.photos.one", "-gr:div.msg.in.tail.gallery > p.photos.one", "-gr:div.msg.in.tail.gallery.gr-map > p.photos.one", "~gr:span.send", "wa:span.msgbar.typed", "-rd:div.stats > details.stat.votes.tog", "-rd:div.bottom > details.votes.tog", "-rd:div.stats > details.stat.votes.upvoted.tog", "-rd:div.bottom > details.votes.upvoted.tog", "-rd:div.stats > details.stat.votes.downvoted.tog", "-rd:div.bottom > details.votes.downvoted.tog", "-rd:div.comment > p.top", "-rd:div.comment > div.main", "-rd:div.comment.deleted > p.top", "-rd:div.comment.deleted > div.main", "-rd:div.mob.rd.app > p.footer", "-rd:div.mob.rd.app.no-scroll > p.footer", "-rd:div.post > p.photos.one", "-rd:div.post > p.photos.one.video", "-rd:div.post > p.photos.one.video.portrait", "-rd:div.link-card > p.link-img", "-rd:div.link-card > p.link-img.video", "-rd:p.photos.two > span.photo", "-rd:p.photos.three > span.photo", "-rd:p.photos.three.tall > span.photo", "-rd:p.photos.four > span.photo", "rd:p.header", "rd:p.top", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "-fb:div.stats > details.stat.tog", "-fb:div.stats > details.stat.liked.tog", "-fb:div.link-card > p.link-img", "-fb:div.link-card > p.link-img.video", "-fb:div.mob.fb.post > p.photos.one.video", "-fb:div.mob.fb.post > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide > p.photos.one.video", "-fb:div.mob.fb.post.wide > p.photos.one.video.portrait", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video.portrait", "-fb:p.photos.two > span.photo", "-fb:p.photos.three > span.photo", "-fb:p.photos.three.tall > span.photo", "-fb:p.photos.four > span.photo", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.three.tall", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.tb-row.three", "p.tb-row.wide", "p.tb-row.two.wide", "p.tb-row.three.wide", "p.tb-row.two.tall", "p.tb-row.three.tall", "p.voice", "p.wa-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
+  var SPLIT_SAFE = ["+p.call-bar", "-tb:p.tb-row > span.photo", "-rd:div.stats > div.stat.votes.tog", "-rd:div.bottom > div.votes.tog", "-gr:div.gr-photo > p.photos.one", "-gr:div.gr-photo > p.photos.one.portrait", "-gr:p.mob-header > span.avatar", "-gr:p.mob-header > span.back", "-gr:div.msg.out.gallery > p.photos.one", "-gr:div.msg.out.gallery.gr-map > p.photos.one", "-gr:div.msg.out.tail.gallery > p.photos.one", "-gr:div.msg.out.tail.gallery.gr-map > p.photos.one", "-gr:div.msg.in.gallery > p.photos.one", "-gr:div.msg.in.gallery.gr-map > p.photos.one", "-gr:div.msg.in.tail.gallery > p.photos.one", "-gr:div.msg.in.tail.gallery.gr-map > p.photos.one", "~gr:span.send", "wa:span.msgbar.typed", "-rd:div.stats > details.stat.votes.tog", "-rd:div.bottom > details.votes.tog", "-rd:div.stats > details.stat.votes.upvoted.tog", "-rd:div.bottom > details.votes.upvoted.tog", "-rd:div.stats > details.stat.votes.downvoted.tog", "-rd:div.bottom > details.votes.downvoted.tog", "-rd:div.comment > p.top", "-rd:div.comment > div.main", "-rd:div.comment.deleted > p.top", "-rd:div.comment.deleted > div.main", "-rd:div.mob.rd.app > p.footer", "-rd:div.mob.rd.app.no-scroll > p.footer", "-rd:div.post > p.photos.one", "-rd:div.post > p.photos.one.video", "-rd:div.post > p.photos.one.video.portrait", "-rd:div.link-card > p.link-img", "-rd:div.link-card > p.link-img.video", "-rd:p.photos.two > span.photo", "-rd:p.photos.three > span.photo", "-rd:p.photos.three.tall > span.photo", "-rd:p.photos.four > span.photo", "rd:p.header", "rd:p.top", "-fb:div.mob.fb.post > p.footer", "-fb:div.mob.fb.post.wide > p.footer", "-fb:div.mob.fb.post.no-scroll > p.footer", "-fb:div.mob.fb.post.wide.no-scroll > p.footer", "-fbm:p.mob-header > span.back", "-fb:div.stats > details.stat.tog", "-fb:div.stats > details.stat.liked.tog", "-fb:div.link-card > p.link-img", "-fb:div.link-card > p.link-img.video", "-fb:div.mob.fb.post > p.photos.one.video", "-fb:div.mob.fb.post > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide > p.photos.one.video", "-fb:div.mob.fb.post.wide > p.photos.one.video.portrait", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.no-scroll > p.photos.one.video.portrait", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video", "-fb:div.mob.fb.post.wide.no-scroll > p.photos.one.video.portrait", "-fb:p.photos.two > span.photo", "-fb:p.photos.three > span.photo", "-fb:p.photos.three.tall > span.photo", "-fb:p.photos.four > span.photo", "fb:p.top", "fb:p.header", "fb:p.fb-composer", "fb:p.nav", "-dc:p.avatars > span.avatar", "-dc:p.mob-header > span.avatar", "-dc:p.mob-header.at-symbol > span.avatar", "-p.call-bar > span.avatar", "-span.avatars > span.avatar", "dc:p.avatars", "div.call", "div.call.missed", "div.call.ongoing", "div.dc-profile-bar", "div.row", "ig:p.header", "ig:p.nav", "ig:p.photo.real", "ig:p.top", "ig:span.avatar", "ig:span.avatar.story", "ig:span.badge", "ig:span.photo.real", "p.avatar", "p.call-video", "p.dc-option", "p.footer", "p.hide", "p.ig-carousel-info", "p.ig-person", "p.ig-story", "p.ig-story.close", "p.ig-story.me", "p.igdm-post-btns", "p.igdm-post-by", "p.igdm-post-img", "p.link-img", "p.mob-header", "p.msg.in.tail.typing-indicator", "p.msg.in.typing-indicator", "p.msg.in.voice", "p.msg.out.tail.typing-indicator", "p.msg.out.typing-indicator", "p.msg.out.voice", "p.photos", "p.photos.four", "p.photos.one", "p.photos.one.video", "p.photos.three", "p.photos.three.tall", "p.photos.two", "p.tb-blog", "p.tb-row", "p.tb-row.two", "p.tb-row.three", "p.tb-row.wide", "p.tb-row.two.wide", "p.tb-row.three.wide", "p.tb-row.two.tall", "p.tb-row.three.tall", "p.voice", "p.wa-wall", "p.chat-wall", "p.who", "span.avatar", "span.avatars", "span.back", "span.dc-embed-text", "span.dc-quote", "span.face", "span.gm-pfp", "span.handle.acc-rpf", "span.hide", "span.msgbar", "span.pfp", "span.photo", "span.tb-ask-pfp", "span.tw-me", "tb:p.header", "tb:p.nav", "tb:p.tabs", "tb:p.top", "tb:span.avatar", "tb:span.avatar.reblog", "tb:span.photo", "tb:span.voted", "tb:span.who", "td.gm-btns", "td.gm-pfp-cell", "td.gm-star", "tw:p.avatar", "tw:p.header", "tw:p.nav", "tw:p.opt.results.p10", "tw:p.opt.results.p25", "tw:p.opt.results.p30", "tw:p.opt.results.p60", "tw:p.opt.results.win.p75", "tw:p.photos", "tw:p.photos.four", "tw:p.photos.three", "tw:p.photos.two", "tw:p.stat", "tw:p.stat.locked", "tw:p.stat.right", "tw:p.stat.right.saved", "tw:p.tabs", "tw:p.top", "tw:span.avatar", "tw:span.photo", "twc:p.avatar", "twc:p.nav", "twc:p.opt.results.p10", "twc:p.opt.results.p25", "twc:p.opt.results.p30", "twc:p.opt.results.p60", "twc:p.opt.results.win.p75", "twc:p.photos", "twc:p.photos.four", "twc:p.photos.three", "twc:p.photos.two", "twc:p.reply-bar", "twc:p.stat", "twc:p.stat.locked", "twc:p.stat.right", "twc:p.stat.right.saved", "twc:p.tabs", "twc:p.top", "twc:span.avatar", "twc:span.photo"];
   var FMT_SAFE = SPLIT_SAFE.filter(function (x) { return x[0] !== "-" && x[0] !== "~"; }).map(function (x) { return x.replace(/^\+/, ""); });
   var FMT_WORDS = SPLIT_SAFE.filter(function (x) { return x[0] === "+"; }).map(function (x) { return x.slice(1); });
   var FMT_ONE = SPLIT_SAFE.filter(function (x) { return x[0] === "-"; }).map(function (x) { return x.slice(1); });
@@ -8577,6 +8649,8 @@
           .map(function (k) { renames.forEach(function (r) { if (k === r[0]) { hit = true; k = r[1]; } }); return k; });
         if (cls.length) x.setAttribute("class", cls.join(" ")); else x.removeAttribute("class");
       });
+      // WhatsApp's one-off wallpaper picture was wa-wall: now it's chat-wall, the same in Twitter/X and Instagram DMs
+      Array.prototype.slice.call(c.querySelectorAll(":scope > p.wa-wall")).forEach(function (x) { x.classList.replace("wa-wall", "chat-wall"); hit = true; });
       // a changed picture was alt-pfp1 on the picture only: now it's the generic alt alt-1, on everything with that profile class
       Array.prototype.slice.call(c.querySelectorAll("[class*=alt-pfp]")).forEach(function (x) {
         var a = x.className.match(/(?:^|\s)alt-pfp-?(\d+)(?=\s|$)/), sl = x.className.match(/(?:^|\s)(pfp-[a-z0-9-]+)/);
@@ -9403,7 +9477,8 @@
       return m;
     });
     var picked = MS.forHTML(SK, html), mode = MS.modeFor(html);
-    var css = MS.build(SK, picked, ex.concat(mine ? [mine] : []).join("\n\n"), "Fic Builder").css;
+    var walls = wallsCSS(html); // this fic's own chat colours and gradients go with the profiles
+    var css = MS.build(SK, picked, ex.concat(mine ? [mine] : []).concat(walls ? [walls] : []).join("\n\n"), "Fic Builder").css;
     if (mode === "light") css = MS.lightOnly(css);
     if (mode === "dark") css = MS.darkOnly(css);
     // AO3 counts the notes too, so they go if it's too long with them
