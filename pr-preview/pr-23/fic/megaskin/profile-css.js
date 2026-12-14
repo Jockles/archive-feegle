@@ -4,7 +4,8 @@
 // MegaskinProfile.css(p) takes:
 //   name, slug, pic, piccol, initials (letters in their circle), namecol, handle, email,
 //   apps: { tw: {pic, col, name, handle}, ig: {...}, tb: {...}, gm: {pic, col, name}, dc: {...} } (col: a different circle colour),
-//   dccol (a colour, or empty for none), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
+//   namecoldark (the name colour in dark mode, or empty for the same as namecol),
+//   dccol (a colour, or empty for none), dccoldark (Discord's colour in dark mode, or empty for the same), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
 //   saved: [{owner, as, pic, ini, col}] (what they're saved as on someone's phone, with an optional picture, or initials and a circle colour), accounts: [{acc, app, pic, name, handle, sq}],
 //   tbchecks ("", "2", "4" or "6" Tumblr checkmarks; an extra Tumblr's checks is "" for the same, "0" for none, or a number),
 //   alts: [{n, pic}] (pictures that change partway: alt-pfp1 and on),
@@ -141,8 +142,14 @@
     if (use("wa") || use("dc")) L.push("#workskin .wa .who." + p + ", #workskin .wa .quote:has(." + p + ") b, #workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.namecol + "; }");
     // a WhatsApp reply quoting them: the line down its side in their colour too
     if (use("wa")) L.push("#workskin .wa .quote:has(." + p + ") { border-left-color: " + d.namecol + "; }");
+    // a different name colour in dark mode (Discord keeps its own colour, if it has one, unless that has a dark one too)
+    if (d.namecoldark && (use("wa") || use("dc"))) {
+      L.push("#workskin .wa.theme-dark .who." + p + ", #workskin .wa.theme-dark .quote:has(." + p + ") b" + (d.dccol ? "" : ", #workskin .dc.theme-dark .who." + p + ", #workskin .dc.theme-dark .chat-name." + p) + " { color: " + d.namecoldark + "; }");
+      if (use("wa")) L.push("#workskin .wa.theme-dark .quote:has(." + p + ") { border-left-color: " + d.namecoldark + "; }");
+    }
     if (d.tbsq && use("tb")) L.push("#workskin .tb .pfp." + p + " { border-radius: 15%; }");
     if (d.dccol && use("dc")) L.push("#workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.dccol + "; }");
+    if (d.dccol && d.dccoldark && use("dc")) L.push("#workskin .dc.theme-dark .who." + p + ", #workskin .dc.theme-dark .chat-name." + p + " { color: " + d.dccoldark + "; }");
     // a server tag: the letters, with an emoji before them, or a picture (which needs room on the left)
     var tagpic = url(d.dctagpic), tag = t(d.dctag), tagtext = t((tagpic ? "" : t(d.dctagemoji) + " ") + tag);
     if ((tag || tagpic) && use("dc")) {
@@ -250,7 +257,7 @@
   // so it can be edited. Anything it doesn't recognise is left out.
   function parse(text, slug) {
     var d = { name: "", slug: slug, pic: "", piccol: "#888888", initials: "", namecol: "#666666", handle: "", email: "",
-      apps: {}, dccol: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, alts: [], saved: [], accounts: [], wallcol: "", wallpic: "" };
+      apps: {}, namecoldark: "", dccol: "", dccoldark: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, alts: [], saved: [], accounts: [], wallcol: "", wallpic: "" };
     var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
     var wall = new RegExp("\\.mob\\.wa\\.pov-" + slug + "(?![a-z0-9-])");
     var appOf = {};
@@ -337,7 +344,8 @@
         if (!content(body)) return;
       }
       if (/\.who\.|\.dc-name\./.test(first) && prop(body, "color")) {
-        if (/\.wa \.who\./.test(first)) d.namecol = prop(body, "color"); else d.dccol = prop(body, "color");
+        var dark = /\.theme-dark /.test(first) ? "dark" : "";
+        if (/\.wa(\.theme-dark)? \.who\./.test(first)) d["namecol" + dark] = prop(body, "color"); else d["dccol" + dark] = prop(body, "color");
         return;
       }
       var kind = /\.name\.[^ ]*::before/.test(first) ? "name" : /\.handle\.[^ ]*::after/.test(first) ? "handle" :

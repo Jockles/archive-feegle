@@ -27,7 +27,7 @@
   <script src="../../theme.js?v=c50fd7c2"></script>
   <script src="wide.js?v=1"></script>
   <link rel="stylesheet" href="megaskin.css?v=cbc89121">
-  <link rel="stylesheet" href="css/example-profiles.css?v=bc01ed86" id="examples-file">
+  <link rel="stylesheet" href="css/example-profiles.css?v=90846116" id="examples-file">
   <style id="examples"></style>
   <link rel="stylesheet" href="tutorial.css?v=17">
   <style id="live-profile"></style>
@@ -132,6 +132,8 @@
         <input type="text" id="initials" maxlength="4" style="width: 6em">
         <label for="namecol">Name colour (WhatsApp group names and Discord usernames)</label>
         <div class="tut-row"><input type="color" id="namecol" value="#d2782a"> <span class="tut-help" tabindex="0"><span>The colour of their name in WhatsApp groups and on Discord. Pick one that's easy to read on both light and dark backgrounds.</span></span></div>
+        <div class="tut-lab"><label for="namecoldark">Different name colour in dark mode</label> <span class="tut-help" tabindex="0"><span>Optional. Tick it for a different name colour on dark phones, like a lighter blue that's easier to read there.</span></span></div>
+        <div class="row"><input type="checkbox" id="namecoldarkon" aria-label="Use a different name colour in dark mode"> <input type="color" id="namecoldark" value="#9db4e8"></div>
         <div class="tut-lab"><label for="handle">Handle (leave off the @)</label> <span class="tut-help" tabindex="0"><span>Their username on apps like Twitter, Instagram and Tumblr. Leave off the @, it's added for you.</span></span></div>
         <input type="text" id="handle" value="PuckStan">
         <div class="tut-lab"><label for="email">Email address</label> <span class="tut-help" tabindex="0"><span>Their email address, for the email apps. It doesn't have to be real.</span></span></div>
@@ -147,6 +149,8 @@
         </table>
         <div class="tut-lab"><label for="dccol">Different name colour on Discord</label> <span class="tut-help" tabindex="0"><span>Tick the box, then pick the colour.</span></span></div>
         <div class="row"><input type="checkbox" id="dccolon" aria-label="Use a different name colour on Discord"> <input type="color" id="dccol" value="#e8734a"></div>
+        <div class="tut-lab"><label for="dccoldark">Discord name colour in dark mode</label> <span class="tut-help" tabindex="0"><span>Optional, with the Discord colour above ticked. Tick it for a different colour on dark Discord.</span></span></div>
+        <div class="row"><input type="checkbox" id="dccoldarkon" aria-label="Use a different Discord name colour in dark mode"> <input type="color" id="dccoldark" value="#f0a07e"></div>
         <div class="tut-lab"><label for="dctag">Discord server tag</label> <span class="tut-help" tabindex="0"><span>Optional. The badge after their Discord name: an emoji (or picture link), then 3 or 4 letters, like ❤️ PUCK. Leave the letters empty for no tag.</span></span></div>
         <div class="row"><input type="text" id="dctagemoji" value="❤️" aria-label="Tag emoji" style="width: 3em"> <input type="text" id="dctag" maxlength="4" placeholder="PUCK" aria-label="Tag letters" style="width: 6em"> <input type="url" id="dctagpic" aria-label="Tag picture link" placeholder="Or a picture link, in place of the emoji"></div>
         <div class="tut-lab"><span>Blue tick (verified)</span> <span class="tut-help" tabindex="0"><span>Optional. The blue verified tick: after their name on Twitter/X, after their handle on Instagram. Extra accounts can have their own, below.</span></span></div>
@@ -215,7 +219,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=23"></script>
+<script src="profile-css.js?v=24"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -329,9 +333,9 @@ Tutorial([
     });
     return MegaskinProfile.css({
       name: $("name").value, slug: $("slug").value, pic: $("pic").value,
-      piccol: noPiccol ? "" : $("piccol").value, initials: $("initials").value, namecol: $("namecol").value,
+      piccol: noPiccol ? "" : $("piccol").value, initials: $("initials").value, namecol: $("namecol").value, namecoldark: $("namecoldarkon").checked ? $("namecoldark").value : "",
       handle: $("handle").value, email: $("email").value, apps: apps,
-      dccol: $("dccolon").checked ? $("dccol").value : "", dctag: $("dctag").value, dctagemoji: $("dctagemoji").value, dctagpic: $("dctagpic").value, tbsq: $("tbsq").checked, tbchecks: $("tbchecks").value,
+      dccol: $("dccolon").checked ? $("dccol").value : "", dccoldark: $("dccolon").checked && $("dccoldarkon").checked ? $("dccoldark").value : "", dctag: $("dctag").value, dctagemoji: $("dctagemoji").value, dctagpic: $("dctagpic").value, tbsq: $("tbsq").checked, tbchecks: $("tbchecks").value,
       ticks: { tw: $("tick-tw").checked, twc: $("tick-twc").checked, ig: $("tick-ig").checked },
       saved: Array.prototype.map.call($("saved").children, function (tr) {
         return { owner: tr.querySelector(".sv-owner").value, as: tr.querySelector(".sv-as").value, pic: tr.querySelector(".sv-pic").value,
@@ -427,11 +431,12 @@ Tutorial([
       };
     }
     // the preview lines read as one sentence down the page: "This is what I look like on iMessage, ... and on Reddit."
-    function sentence(h) {
+    // (an extra account or a changed picture starts with its own words, so it's clear which one it is)
+    function sentence(h, lead) {
       var n = (h.match(/\u0001/g) || []).length / 2, i = 0;
       return h.replace(/\u0001([^\u0001]*)\u0001/g, function (m, ph) {
         i++;
-        return (i === 1 ? "This is what I look like " : i === n ? "and " : "") + ph + (i === n ? "." : ",");
+        return (i === 1 ? lead || "This is what I look like " : i === n ? "and " : "") + ph + (i === n ? "." : ",");
       });
     }
     // "Jockles' phone", "Stan's phone"
@@ -439,16 +444,16 @@ Tutorial([
     var b = blocks(p);
     var html = sentence(b.imsg + b.wa + b.gr + b.tw + (cl ? b.twc : '') + b.ig + b.tb + b.gm + b.dc + b.fb + b.rd) +
       accounts().map(function (x) {
-        return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + sentence(blocks(p + " " + x.acc)[x.app.key]);
+        return '<p><em>Extra ' + esc(x.app.label) + ' account (' + esc(x.acc) + '):</em></p>' + sentence(blocks(p + " " + x.acc)[x.app.key], "This is my " + esc(x.acc) + " account, ");
       }).join("") +
       Array.prototype.map.call($("alts").children, function (tr) {
-        return MegaskinProfile.pic(tr.querySelector(".alt-pic").value) ? '<p><em>With alt-pfp' + esc(tr.dataset.n) + ':</em></p>' + sentence(blocks(p + " alt-pfp" + tr.dataset.n).wa.replace("in a WhatsApp group", "with my new picture")) : "";
+        return MegaskinProfile.pic(tr.querySelector(".alt-pic").value) ? '<p><em>With alt-pfp' + esc(tr.dataset.n) + ':</em></p>' + sentence(blocks(p + " alt-pfp" + tr.dataset.n).wa, "This is my picture after alt-pfp" + esc(tr.dataset.n) + ", ") : "";
       }).join("") +
       (owner ? '<p><em>On ' + whose(owner.charAt(0).toUpperCase() + owner.slice(1)) + " phone (pov-" + esc(owner) + '):</em></p>' +
         '<div class="mob wa ' + t + ' pov-' + owner + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' +
           '<span class="avatar"><span class="pfp ' + p + '"></span></span><span class="chat-name"><span class="name ' + p + '"></span></span><span class="hide"> - </span><span>online</span>' +
           '<span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span></p>' +
-        '<div class="mob-body"><div class="msg in"><p>hey it\'s me</p><p class="time">10:02</p></div></div></div>' : '') +
+        '<div class="mob-body"><div class="msg in"><p>this is how ' + esc(owner.charAt(0).toUpperCase() + owner.slice(1)) + ' has me saved</p><p class="time">10:02</p></div></div></div>' : '') +
       '<p><em>On ' + whose(r.name) + " own phone (pov-" + esc(r.slug) + '):</em></p>' +
       '<div class="mob wa pm-tall ' + t + ' pov-' + r.slug + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' +
         '<span class="avatar pm-jockles"><span class="pfp"><img src="https://images.squidge.org/images/2026/12/05/Jockles.webp" alt="Profile picture of Jockles"></span></span>' +
@@ -504,6 +509,7 @@ Tutorial([
     set("name", d.name || m[1]); set("slug", m[1]); slugTouched = true;
     set("pic", d.pic); $("piccol").value = /^#[0-9a-f]{6}$/i.test(d.piccol) ? d.piccol : "#888888";
     $("namecol").value = /^#[0-9a-f]{6}$/i.test(d.namecol) ? d.namecol : "#666666";
+    $("namecoldarkon").checked = /^#[0-9a-f]{6}$/i.test(d.namecoldark); if ($("namecoldarkon").checked) $("namecoldark").value = d.namecoldark;
     set("initials", d.initials); set("handle", d.handle); set("email", d.email);
     APPS.forEach(function (a) {
       var x = d.apps[a.key] || {};
@@ -512,6 +518,7 @@ Tutorial([
       if ($("handle-" + a.key)) set("handle-" + a.key, x.handle);
     });
     $("dccolon").checked = !!d.dccol; if (d.dccol) $("dccol").value = d.dccol;
+    $("dccoldarkon").checked = !!d.dccoldark; if (d.dccoldark) $("dccoldark").value = d.dccoldark;
     set("dctag", d.dctag); set("dctagpic", d.dctagpic); set("dctagemoji", d.dctag ? d.dctagemoji : "❤️");
     $("tbsq").checked = !!d.tbsq; $("tbchecks").value = d.tbchecks || "";
     ["tw", "twc", "ig"].forEach(function (g) { $("tick-" + g).checked = !!d.ticks[g]; });

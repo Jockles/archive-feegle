@@ -44,7 +44,7 @@
 #workskin .handle.pfp-luca::after { content: "luca"; }
 
 /* 9. A Discord server tag: an emoji, then 3 or 4 letters. Shows wherever you put <span class="dc-tag pfp-luca"></span> */
-#workskin .dc .dc-tag.pfp-luca::before { content: "🐱 CATS"; }
+#workskin .dc .dc-tag.pfp-luca::before { content: "\1F431\20 CATS"; }
 /* or a little picture instead of the emoji: leave the emoji out of the line above and add this
 #workskin .dc .dc-tag.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/GayCrosedHockeySticks.png); padding-left: 1.125rem; } */
 
@@ -136,13 +136,15 @@
 #workskin .pfp.pfp-hayden::before { content: "HP"; }
 #workskin .wa .who.pfp-hayden, #workskin .wa .quote:has(.pfp-hayden) b, #workskin .dc .who.pfp-hayden, #workskin .dc .chat-name.pfp-hayden { color: #4f74c4; }
 #workskin .wa .quote:has(.pfp-hayden) { border-left-color: #4f74c4; }
+#workskin .wa.theme-dark .who.pfp-hayden, #workskin .wa.theme-dark .quote:has(.pfp-hayden) b, #workskin .dc.theme-dark .who.pfp-hayden, #workskin .dc.theme-dark .chat-name.pfp-hayden { color: #8eaaf0; }
+#workskin .wa.theme-dark .quote:has(.pfp-hayden) { border-left-color: #8eaaf0; }
 #workskin .name.pfp-hayden::before { content: "Hayden"; }
 #workskin .handle.pfp-hayden::after { content: "haydenpike"; }
 #workskin .ig .handle.pfp-hayden::after, #workskin .igdm .handle.pfp-hayden::after { content: "hayden.pike"; }
 /* his full name on Facebook */
 #workskin .fb .name.pfp-hayden::before, #workskin .fb-feed .name.pfp-hayden::before, #workskin .fbm .name.pfp-hayden::before { content: "Hayden Pike"; }
 /* his Discord server tag */
-#workskin .dc .dc-tag.pfp-hayden::before { content: "❤️ PUCK"; }
+#workskin .dc .dc-tag.pfp-hayden::before { content: "\2764\FE0F\20 PUCK"; }
 
 /* PROFILE: Rose - her public accounts (Twitter/X and Instagram) use her full name, and she has a private second account on Instagram, acc-private. */
 #workskin .pfp.pfp-rose { background-color: #c2416b; color: #ffffff; background-image: url(https://images.squidge.org/images/2026/12/05/RoseHeadshot.jpg); }
@@ -162,7 +164,7 @@
 /* her Tumblr uses her private picture too */
 #workskin .tb .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg); }
 /* her Discord server tag */
-#workskin .dc .dc-tag.pfp-rose::before { content: "❤️ PUCK"; }
+#workskin .dc .dc-tag.pfp-rose::before { content: "\2764\FE0F\20 PUCK"; }
 /* and on Shane's phone she has her private picture */
 #workskin .pov-shane .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg); }
 
@@ -180,7 +182,7 @@
 #workskin .tb .handle.pfp-shane::after { content: "alliknowishockey"; }
 #workskin .dc .handle.pfp-shane::after { content: "shanehollander"; }
 /* his Discord server tag */
-#workskin .dc .dc-tag.pfp-shane::before { content: "❤️ PUCK"; }
+#workskin .dc .dc-tag.pfp-shane::before { content: "\2764\FE0F\20 PUCK"; }
 /* a blue tick on Instagram */
 #workskin .ig .who .handle.pfp-shane::after, #workskin .igdm .chat-name .handle.pfp-shane::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
 #workskin .email.pfp-shane::after { content: "shane@example.com"; }
@@ -205,7 +207,7 @@
 #workskin .ig .who .handle.pfp-ilya::after, #workskin .igdm .chat-name .handle.pfp-ilya::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
 #workskin .ig .who .handle.pfp-ilya.acc-shanewife::after, #workskin .igdm .chat-name .handle.pfp-ilya.acc-shanewife::after { background-image: none; padding-right: 0; }
 /* his Discord server tag */
-#workskin .dc .dc-tag.pfp-ilya::before { content: "❤️ PUCK"; }
+#workskin .dc .dc-tag.pfp-ilya::before { content: "\2764\FE0F\20 PUCK"; }
 /* his burner Twitter/X: acc-burner */
 #workskin .tw .pfp.pfp-ilya.acc-burner, #workskin .tw-reply .pfp.pfp-ilya.acc-burner, #workskin .twdm .pfp.pfp-ilya.acc-burner, #workskin .twc12 .pfp.pfp-ilya.acc-burner, #workskin .twc16 .pfp.pfp-ilya.acc-burner { background-image: url(https://images.squidge.org/images/2026/12/05/SureJan.jpg); }
 #workskin .tw .name.pfp-ilya.acc-burner::before, #workskin .tw-reply .name.pfp-ilya.acc-burner::before, #workskin .twdm .name.pfp-ilya.acc-burner::before, #workskin .twc12 .name.pfp-ilya.acc-burner::before, #workskin .twc16 .name.pfp-ilya.acc-burner::before { content: "hockey fan"; }
