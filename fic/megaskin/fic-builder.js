@@ -3095,30 +3095,6 @@
   function triOut(v) { return v === "1" || v === true ? true : v === "0" || v === false ? false : undefined; }
   function altTicksIn(o) { var r = {}; Object.keys(o || {}).forEach(function (k) { if (triIn(o[k])) r[k] = triIn(o[k]); }); return r; }
   function altTicksOut(o) { var r = {}; Object.keys(o || {}).forEach(function (k) { var v = triOut(o[k]); if (v !== undefined) r[k] = v; }); return r; }
-  // the rest of an alt's options, the same ones the main profile has. "Same" and empty boxes keep the main one
-  function altMore(c, x, AL) {
-    var p = c.prof, ck = { "": "None", "0": "None" }[p.tbchecks || ""] || p.tbchecks;
-    var tk = x.ticks || {};
-    return '<details class="fb-more"' + (x.more ? " open" : "") + ' data-open="' + AL + '.more"><summary>More for this alt</summary>' +
-      field(AL + ".email", "", { ph: t(p.email) || "Email address", aria: "Email address for this alt" }) +
-      '<div class="fb-row">' + field(AL + ".dccolon", "Different name colour on Discord", { type: "check", re: true }) + (x.dccolon ? field(AL + ".dccol", "", { type: "color", aria: "Discord name colour for this alt" }) +
-        field(AL + ".dccoldarkon", "In dark mode", { type: "check", re: true }) + (x.dccoldarkon ? field(AL + ".dccoldark", "", { type: "color", aria: "Discord name colour for this alt in dark mode" }) : "") : "") + "</div>" +
-      '<div class="fb-row">' + field(AL + ".dctag", "", { ph: t(p.dctag) || "Server tag", cls: "fb-time", aria: "Discord server tag for this alt" }) + field(AL + ".dctagemoji", "", { ph: p.dctagemoji || "❤️", cls: "fb-emoji", aria: "Server tag emoji for this alt" }) +
-        field(AL + ".dctagpic", "", { type: "url", ph: "Or a picture link, in place of the emoji", aria: "Server tag picture for this alt" }) + "</div>" +
-      '<div class="fb-row"><span>Blue tick:</span>' + [["tw", "Twitter/X"], ["twc", "Classic Twitter"], ["ig", "Instagram"]].map(function (a) {
-        return field(AL + ".ticks." + a[0], "", { type: "select", aria: a[1] + " blue tick for this alt", val: tk[a[0]] || "", options: [["", a[1] + ": same (" + (p.ticks && p.ticks[a[0]] ? "tick" : "none") + ")"], ["1", a[1] + ": tick"], ["0", a[1] + ": no tick"]] });
-      }).join("") + "</div>" +
-      '<div class="fb-row">' + field(AL + ".tbsq", "", { type: "select", aria: "Tumblr picture shape for this alt", val: x.tbsq || "", options: [["", "Tumblr picture: same (" + (p.tbsq ? "square" : "round") + ")"], ["1", "Square"], ["0", "Round"]] }) +
-        field(AL + ".tbchecks", "", { type: "select", aria: "Tumblr checkmarks for this alt", val: x.tbchecks || "", options: [["", "Checkmarks: same (" + ck + ")"], ["0", "None"], ["2", "2"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"]] }) + "</div>" +
-      '<h4 class="fb-h">This alt on specific apps</h4><p class="hint">Only fill in what\'s different for this alt on that app.</p>' +
-      MP.APPS.map(function (a) {
-        var A = AL + ".apps." + a.key, y = (x.apps || {})[a.key] || {}, look = y.look || "";
-        return '<div class="fb-app"><b>' + a.label + "</b>" + field(A + ".look", "", { type: "radio", re: true, aria: a.label + " picture for this alt", val: look, options: [["", "Same"], ["pic", "Pic"], ["circle", "Circle"]] }) +
-          (look === "pic" ? field(A + ".pic", "", { type: "url", ph: "Picture link" }) : "") +
-          (look === "circle" ? '<div class="fb-row">' + field(A + ".col", "", { type: "color", aria: a.label + " circle colour for this alt" }) + field(A + ".ini", "", { ph: t(x.ini) || MP.initials(t(x.name)) || p.initials || MP.initials(nameOf(c)), cls: "fb-time", aria: a.label + " initials for this alt" }) + "</div>" : "") +
-          field(A + ".name", "", { ph: "Name" }) + (a.nohandle ? "" : field(A + ".handle", "", { ph: "Handle" })) + "</div>";
-      }).join("") + "</details>";
-  }
   // an alt's rows for one app, only the ones with something set. A circle colour left as it came (none of its own) isn't written
   function altAppsOut(x) {
     var o = {};
@@ -3128,6 +3104,20 @@
       if (r.pic || r.name || r.handle || look === "circle") o[k] = r;
     });
     return o;
+  }
+  // what a profile has beyond these boxes: its alts, extra accounts and extra additions, all kept in the CSS as they are
+  function profExtras(c) {
+    var p = c.prof, alts = (p.alts || []).map(function (x) { var n = MP.altName(x.n); return (x.pre || MP.ALT) + n + (t(x.name) ? " (" + t(x.name) + ")" : ""); }), seen = {}, accs = [];
+    (p.accounts || []).forEach(function (x) {
+      var n = MP.slugify(x.acc), lab = (MP.APPS.filter(function (a) { return a.key === x.app; })[0] || {}).label || x.app;
+      if (!n) return; if (!seen[n]) { seen[n] = []; accs.push(n); } seen[n].push(lab);
+    });
+    var L = [];
+    if (alts.length) L.push("<li>Generic alts: " + esc(alts.join(", ")) + ". Use one in a chat's 'More', under 'Generic alts'.</li>");
+    if (accs.length) L.push("<li>Extra accounts: " + esc(accs.map(function (n) { return "acc-" + n + " (" + seen[n].join(", ") + ")"; }).join(", ")) + ". Pick one on a message or post.</li>");
+    if (t(p.extra)) L.push("<li>Extra additions: " + t(p.extra).split("\n").filter(function (l) { return t(l); }).length + " lines of your own CSS.</li>");
+    return '<h4 class="fb-h">Generic alts, extra accounts and extra additions</h4>' + (L.length ? "<ul class=\"hint\">" + L.join("") + "</ul>" : "") +
+      '<p class="hint">These are made in the <a href="profile-maker.html">Profile Maker</a>. Paste the profile back in here after changing them. Anything there, or typed into the CSS by hand in the same format, stays in the profile here as it is. <a href="building-a-profile.html#alts">More on alts and accounts</a>.</p>';
   }
   function profileData(c) {
     var p = c.prof;
@@ -3170,9 +3160,10 @@
     html.replace(/class="([^"]*)"/g, function (m, c) { c.split(/\s+/).forEach(function (x) { if (x && o.indexOf(x) < 0) o.push(x); }); return m; });
     return o;
   }
-  function profilesCSS(html) {
-    var only = classesIn(html == null ? allHTML() : html);
-    return S.cast.filter(function (c) { return c.kind === "new" || changed(c); }).map(function (c) { var d = profileData(c); d.only = only; return MP.css(d).css; }).join("\n\n");
+  // whole: every part of each profile (the profiles file and box); otherwise only what the chats use (the preview and the skin)
+  function profilesCSS(html, whole) {
+    var only = whole ? null : classesIn(html == null ? allHTML() : html);
+    return S.cast.filter(function (c) { return c.kind === "new" || changed(c); }).map(function (c) { var d = profileData(c); if (only) d.only = only; return MP.css(d).css; }).join("\n\n");
   }
 
   // ---------- editor ----------
@@ -3184,9 +3175,6 @@
     o[last] = v;
     // a loaded profile with no circle colour keeps none, until one is picked
     if (last === "piccol") delete o.nopiccol;
-    // an alt's circle on one app starts with the alt's own colour, which isn't written again unless it's changed
-    var ar = path.match(/^(cast\.\d+\.prof)\.alts\.(\d+)\.apps\.\w+\.look$/);
-    if (ar && o.col === undefined) { var pr = get(ar[1]), al = pr.alts[+ar[2]]; o.col = o.colNone = al.mode === "circle" && al.col ? al.col : pr.piccol || "#888888"; }
     // a gradient picked with the two colours no longer keeps the one it was loaded with
     if ((last === "g1" || last === "g2") && o.grad) o.grad = "";
     // a shown message bar is typed once there are words in it
@@ -4019,25 +4007,6 @@
           (m === "gradient" ? field(W + ".g1", "", { type: "color", re: true, aria: a[1] + " wallpaper gradient, from" }) + field(W + ".g2", "", { type: "color", re: true, aria: a[1] + " wallpaper gradient, to" }) : "") + "</div>" +
           (m === "image" ? field(W + ".pic", "", { type: "url", ph: "Picture link", wrap: true, re: true }) : ""));
       });
-      h.push('<h4 class="fb-h">Generic alts</h4><p class="hint">Another look that works in any app: a new picture, name or handle. Use it in a chat\'s \'More\', under \'Generic alts\'. <a href="building-a-profile.html#alts">More on alts</a>.</p>');
-      var altSeen = [];
-      (c.prof.alts || []).forEach(function (x, k) {
-        var AL = Q + ".alts." + k, an = MP.altName(x.n), bad = !an ? "Give it a name, like 1 or pro." : an !== t(x.n).toLowerCase() || /^pfp/.test(an) ? "Small letters, numbers and hyphens only (not starting with pfp)." : altSeen.indexOf(an) >= 0 ? "Another alt already has this name." : x.pre && !/^\d+$/.test(an) ? "An older alt name takes a number only. Use the new name to pick any name." : "";
-        altSeen.push(an);
-        h.push('<details class="fb-acct"' + (x.open ? " open" : "") + ' data-open="' + AL + '.open"><summary><b>' + esc(x.pre || MP.ALT) + esc(an || "?") + "</b>" + (t(x.name) ? ' <span class="hint">(' + esc(t(x.name)) + ")</span>" : "") + "</summary>" +
-          '<div class="fb-row"><span>' + esc(x.pre || MP.ALT) + "</span>" + field(AL + ".n", "", { aria: "Alt name, after alt-", cls: "fb-time" }) + field(AL + ".mode", "", { type: "radio", re: true, aria: "Picture for this alt", val: x.mode === "circle" ? "circle" : "pic", options: [["pic", "Pic"], ["circle", "Circle"]] }) + btn("alt-del:" + i + ":" + k, "&times;", "Remove") + "</div>" +
-          (bad ? '<p class="hint">' + bad + "</p>" : "") +
-          // an older profile's alt-pfp1 keeps its name, so HTML written for it still works
-          (x.pre ? '<p class="hint">This alt has its older name, ' + esc(x.pre + an) + ". It stays that way unless you switch it. " + btn("alt-new:" + i + ":" + k, "Use the new name instead", "Switch to " + MP.ALT + an) +
-            " Chats made here switch with it. In HTML you wrote yourself, change " + esc(x.pre + an) + " to " + esc(MP.ALT + an) + ".</p>" : "") +
-          (x.mode === "circle" ? '<div class="fb-row">' + field(AL + ".col", "", { type: "color", aria: "Circle colour for this alt" }) + field(AL + ".ini", "", { ph: MP.initials(t(x.name)) || c.prof.initials || MP.initials(nameOf(c)), cls: "fb-time", aria: "Initials for this alt" }) + "</div>" :
-            field(AL + ".pic", "", { type: "url", ph: "Picture link (empty keeps their main one)", aria: "Picture link for this alt" })) +
-          '<div class="fb-grid"><div>' + field(AL + ".name", "", { ph: "Name", aria: "Name for this alt" }) + "</div><div>" + field(AL + ".handle", "", { ph: "Handle", aria: "Handle for this alt" }) + "</div></div>" +
-          '<div class="fb-row">' + field(AL + ".ncon", "Different name colour", { type: "check", re: true }) + (x.ncon ? field(AL + ".namecol", "", { type: "color", aria: "Name colour for this alt" }) +
-            field(AL + ".ncdon", "In dark mode", { type: "check", re: true }) + (x.ncdon ? field(AL + ".namecoldark", "", { type: "color", aria: "Name colour for this alt in dark mode" }) : "") : "") + "</div>" +
-          altMore(c, x, AL) + "</details>");
-      });
-      h.push(btn("alt-add:" + i, "+ Generic alt"));
       h.push('<h4 class="fb-h">Appearance on other phones</h4>');
       c.prof.saved.forEach(function (s, k) {
         var S2 = Q + ".saved." + k;
@@ -4048,24 +4017,8 @@
           field(S2 + ".pic", "", { type: "url", ph: "Picture on their phone (optional): https://..." }) + "</div>");
       });
       h.push(btn("saved-add:" + i, "+ Saved as"));
-      h.push('<h4 class="fb-h">Extra accounts</h4><p class="hint">A private Instagram, a burner, a work email.</p>');
-      c.prof.accounts.forEach(function (x, k) {
-        var A = Q + ".accounts." + k;
-        // folds up to its name and app; only the boxes that app uses show
-        var ap = x.app || "ig", lab = (MP.APPS.filter(function (a) { return a.key === ap; })[0] || {}).label || "";
-        h.push('<details class="fb-acct"' + (x.open ? " open" : "") + ' data-open="' + A + '.open"><summary><b>' + (MP.slugify(x.acc) ? "acc-" + esc(MP.slugify(x.acc)) : "New account") + '</b> <span class="hint">(' + esc(lab) + ")</span></summary>" +
-          '<div class="fb-row"><span>acc-</span>' + field(A + ".acc", "", { ph: "burner" }) +
-          field(A + ".app", "", { type: "select", re: true, options: MP.APPS.map(function (a) { return [a.key, a.label]; }) }) + btn("acct-del:" + i + ":" + k, "&times;", "Remove") + "</div>" +
-          field(A + ".pic", "", { type: "url", ph: "Picture link" }) +
-          (/^(tb|rd)$/.test(ap) ? "" : field(A + ".name", "", { ph: "Name" })) +
-          (/^(imsg|wa|gr|fb)$/.test(ap) ? "" : field(A + ".handle", "", { ph: ap === "gm" ? "Email address" : "Handle" })) +
-          (ap === "tb" ? field(A + ".sq", "Square Tumblr picture", { type: "check" }) : "") +
-          (x.app === "tb" ? field(A + ".checks", "Tumblr checkmarks", { type: "select", options: [["", "Same as their main blog"], ["0", "None"], ["2", "2"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"]] }) : "") +
-          (x.app === "tw" || x.app === "ig" ? field(A + ".tick", "Blue tick", { type: "select", options: [["", "Same as their main account"], ["yes", "Yes"], ["no", "No"]] }) : "") + "</details>");
-      });
-      h.push(btn("acct-add:" + i, "+ Extra account"));
-      // your own CSS for this profile, and any lines from a pasted profile the boxes can't show, kept as they are
-      h.push('<h4 class="fb-h">Extra additions</h4>' + field(Q + ".extra", "", { type: "area", rows: 3, aria: "Extra additions: your own CSS for this profile", ph: "#workskin .pfp.pfp-" + (slugOf(c) || "name") + " { ... }" }));
+      // alts, extra accounts and extra additions are made in the Profile Maker. Here they're listed, kept as they are, and can be used in the chats
+      h.push(profExtras(c));
       h.push("</details>");
     }
     h.push("</details>");
@@ -9219,17 +9172,6 @@
         break;
       }
       case "saved-del": S.cast[n[0]].prof.saved.splice(n[1], 1); break;
-      case "alt-add": {
-        // the next number up
-        var pr = S.cast[n[0]].prof, al = pr.alts = pr.alts || [], nx = 1;
-        al.forEach(function (x) { var q = parseInt(x.n, 10); if (q >= nx) nx = q + 1; });
-        al.push({ n: String(nx), mode: pr.pic || !pr.initials ? "pic" : "circle", pic: "", col: pr.piccol || "#888888", ini: "", name: "", handle: "", ncon: false, namecol: pr.namecol || "#666666", ncdon: false, namecoldark: pr.namecol || "#666666",
-          email: "", dccolon: false, dccol: pr.dccol || "#e8734a", dccoldarkon: false, dccoldark: pr.dccol || "#e8734a", dctag: "", dctagemoji: "", dctagpic: "", ticks: {}, tbsq: "", tbchecks: "", open: true }); break;
-      }
-      case "alt-del": S.cast[n[0]].prof.alts.splice(n[1], 1); break;
-      case "alt-new": delete S.cast[n[0]].prof.alts[n[1]].pre; break;
-      case "acct-add": S.cast[n[0]].prof.accounts.push({ acc: "", app: "ig", pic: "", name: "", handle: "", sq: false, open: true }); break;
-      case "acct-del": S.cast[n[0]].prof.accounts.splice(n[1], 1); break;
       case "add-pick": S.blocks.push(addPicked()); break;
       case "add": {
         // new chats, feeds and posts start in dark mode
@@ -9532,19 +9474,19 @@
     download("megaskin-chats.html", allHTML() + "\n\n<!-- " + MARK + data + " -->\n", "text/html");
   }
   // the CSS file has every profile: the ones pasted in (minus any that were changed) and the new or changed ones
-  function allProfilesCSS(html) {
+  function allProfilesCSS(html, forSkin) {
     var redone = S.cast.filter(function (c) { return c.kind === "new" || changed(c); }).map(slugOf);
     var kept = (S.pasted || "").split(/(?=\/\* PROFILE:)/).filter(function (chunk) {
       var m = chunk.match(/\.pfp\.pfp-([a-z0-9-]+)/);
       return chunk.trim() && !(m && redone.indexOf(m[1]) >= 0);
     }).map(function (x) { return x.trim(); });
-    return kept.concat([profilesCSS(html)]).filter(Boolean).join("\n\n") + "\n";
+    return kept.concat([profilesCSS(html, !forSkin)]).filter(Boolean).join("\n\n") + "\n";
   }
   // the CSS: a whole work skin with just what the chats use, put together the same way as the Skin Builder does it
   var SK = null;
   function skinCSS() {
     if (!SK) return null;
-    var html = allHTML(), mine = allProfilesCSS(html).trim();
+    var html = allHTML(), mine = allProfilesCSS(html, true).trim();
     // the skin's own example profiles the chats use, as they are in the skin (changed ones are already in mine)
     var have = [], ex = [];
     // a profile is in mine when its own picture or name rule is (not just a rule that changes it in one app)
