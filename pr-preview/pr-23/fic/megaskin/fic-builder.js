@@ -298,8 +298,7 @@
     });
     (c.addAcc || []).forEach(function (x) { if (!accOf(c, x.acc, x.app)) c.prof.accounts.push({ acc: x.acc, app: x.app, pic: x.pic || "", name: x.name || "", handle: x.handle || "", sq: !!x.sq }); });
     c.loadedFrom = c.example;
-    // a profile from before generic alts (alt-pfp1) counts as changed, so its new version (alt-1) goes in the CSS to copy
-    c.orig = d.oldAlts ? "old" : JSON.stringify(profileData(c));
+    c.orig = JSON.stringify(profileData(c));
   }
   function isProfile(c) { return c && (c.kind === "new" || c.kind === "example"); }
   function slugOf(c) {
@@ -331,30 +330,34 @@
   // whose phone the chat being made is on, so the hidden names match what they have someone saved as
   var povOwner = "";
   // a generic alt: "Luca: pro" in a chat's settings writes alt-pro next to Luca's profile class everywhere in that chat,
-  // so its picture, name, handle and colour show there. "Luca: 1" (and older alt-pfp1) is alt-1
+  // so its picture, name, handle and colour show there. "Luca: 1" is alt-1, or alt-pfp1 where their profile still has that older name.
+  // An older alt-pfp1 (or alt-pfp-1) is kept as it was written: on the picture only
   var curAlts = {};
   function altsOf(b) {
     var o = {};
     t(b.altPics).split(/\n/).forEach(function (line) {
-      var m = line.match(/^(.+?):\s*(?:alt-)?(?:pfp-?(?=\d))?([a-z0-9]+(?:-[a-z0-9]+)*)\s*$/i), c = m && findChar(m[1]);
-      if (c && isProfile(c)) o[c.id] = m[2].toLowerCase();
+      var m = line.match(/^(.+?):\s*(?:alt-)?((pfp-?)(?=\d))?([a-z0-9]+(?:-[a-z0-9]+)*)\s*$/i), c = m && findChar(m[1]);
+      if (!c || !isProfile(c)) return;
+      var n = m[4].toLowerCase(), al = profAlt(c, n), pre = al ? al.pre || "" : m[2] ? "alt-" + m[3].toLowerCase() : "";
+      o[c.id] = { n: n, cls: (pre || MP.ALT) + n, pic: !!pre };
     });
     return o;
   }
+  function profAlt(c, n) { return c.prof ? (c.prof.alts || []).filter(function (x) { return MP.altName(x.n) === n; })[0] || null : null; }
   // the alt in use for someone in the chat being made, from their profile
   function altOf(c) {
-    var n = c && curAlts[c.id];
-    return n && c.prof ? (c.prof.alts || []).filter(function (x) { return MP.altName(x.n) === n; })[0] || null : null;
+    var a = c && curAlts[c.id];
+    return a ? profAlt(c, a.n) : null;
   }
   // every class with their profile class in it gets the alt's class too
   function withAlts(html) {
     var ks = Object.keys(curAlts);
     if (!ks.length) return html;
     var add = {};
-    ks.forEach(function (id) { var c = char(id); if (c && isProfile(c)) add["pfp-" + slugOf(c)] = MP.ALT + curAlts[id]; });
+    ks.forEach(function (id) { var c = char(id); if (c && isProfile(c)) add["pfp-" + slugOf(c)] = curAlts[id]; });
     return html.replace(/ class="([^"]*)"/g, function (m, cls) {
       var l = cls.split(/\s+/), more = [];
-      l.forEach(function (k) { if (add[k] && l.indexOf(add[k]) < 0 && more.indexOf(add[k]) < 0) more.push(add[k]); });
+      l.forEach(function (k) { var a = add[k]; if (a && (!a.pic || l.indexOf("pfp") >= 0) && l.indexOf(a.cls) < 0 && more.indexOf(a.cls) < 0) more.push(a.cls); });
       return more.length ? ' class="' + cls + " " + more.join(" ") + '"' : m;
     });
   }
@@ -3080,7 +3083,7 @@
     var alts = (p.alts || []).map(function (x) {
       var m = x.mode === "circle" ? "circle" : "pic";
       return { n: MP.altName(x.n), mode: m, pic: m === "pic" ? x.pic || "" : "", col: m === "circle" && !sameCol(x) ? x.col || "" : "", ini: m === "circle" ? x.ini || "" : "",
-        name: t(x.name), handle: noAt(x.handle), namecol: x.ncon ? x.namecol : "", namecoldark: x.ncon && x.ncdon ? x.namecoldark : "" };
+        name: t(x.name), handle: noAt(x.handle), namecol: x.ncon ? x.namecol : "", namecoldark: x.ncon && x.ncdon ? x.namecoldark : "", pre: x.pre || "" };
     });
     return { name: c.name, slug: c.kind === "new" ? slugOf(c) : p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, namecoldark: p.namecoldarkon ? p.namecoldark : "", handle: p.handle,
       email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, alts: alts, saved: p.saved,
@@ -3953,11 +3956,14 @@
       h.push('<h4 class="fb-h">Generic alts</h4><p class="hint">Another look that works in any app: a new picture, name or handle. Use it in a chat\'s \'More\', under \'Generic alts\'.</p>');
       var altSeen = [];
       (c.prof.alts || []).forEach(function (x, k) {
-        var AL = Q + ".alts." + k, an = MP.altName(x.n), bad = !an ? "Give it a name, like 1 or pro." : an !== t(x.n).toLowerCase() || /^pfp/.test(an) ? "Small letters, numbers and hyphens only (not starting with pfp)." : altSeen.indexOf(an) >= 0 ? "Another alt already has this name." : "";
+        var AL = Q + ".alts." + k, an = MP.altName(x.n), bad = !an ? "Give it a name, like 1 or pro." : an !== t(x.n).toLowerCase() || /^pfp/.test(an) ? "Small letters, numbers and hyphens only (not starting with pfp)." : altSeen.indexOf(an) >= 0 ? "Another alt already has this name." : x.pre && !/^\d+$/.test(an) ? "An older alt name takes a number only. Use the new name to pick any name." : "";
         altSeen.push(an);
-        h.push('<details class="fb-acct"' + (x.open ? " open" : "") + ' data-open="' + AL + '.open"><summary><b>alt-' + esc(an || "?") + "</b>" + (t(x.name) ? ' <span class="hint">(' + esc(t(x.name)) + ")</span>" : "") + "</summary>" +
-          '<div class="fb-row"><span>alt-</span>' + field(AL + ".n", "", { aria: "Alt name, after alt-", cls: "fb-time" }) + field(AL + ".mode", "", { type: "radio", re: true, aria: "Picture for this alt", val: x.mode === "circle" ? "circle" : "pic", options: [["pic", "Pic"], ["circle", "Circle"]] }) + btn("alt-del:" + i + ":" + k, "&times;", "Remove") + "</div>" +
+        h.push('<details class="fb-acct"' + (x.open ? " open" : "") + ' data-open="' + AL + '.open"><summary><b>' + esc(x.pre || MP.ALT) + esc(an || "?") + "</b>" + (t(x.name) ? ' <span class="hint">(' + esc(t(x.name)) + ")</span>" : "") + "</summary>" +
+          '<div class="fb-row"><span>' + esc(x.pre || MP.ALT) + "</span>" + field(AL + ".n", "", { aria: "Alt name, after alt-", cls: "fb-time" }) + field(AL + ".mode", "", { type: "radio", re: true, aria: "Picture for this alt", val: x.mode === "circle" ? "circle" : "pic", options: [["pic", "Pic"], ["circle", "Circle"]] }) + btn("alt-del:" + i + ":" + k, "&times;", "Remove") + "</div>" +
           (bad ? '<p class="hint">' + bad + "</p>" : "") +
+          // an older profile's alt-pfp1 keeps its name, so HTML written for it still works
+          (x.pre ? '<p class="hint">This alt has its older name, ' + esc(x.pre + an) + ". It stays that way unless you switch it. " + btn("alt-new:" + i + ":" + k, "Use the new name instead", "Switch to " + MP.ALT + an) +
+            " Chats made here switch with it. In HTML you wrote yourself, change " + esc(x.pre + an) + " to " + esc(MP.ALT + an) + ".</p>" : "") +
           (x.mode === "circle" ? '<div class="fb-row">' + field(AL + ".col", "", { type: "color", aria: "Circle colour for this alt" }) + field(AL + ".ini", "", { ph: MP.initials(t(x.name)) || c.prof.initials || MP.initials(nameOf(c)), cls: "fb-time", aria: "Initials for this alt" }) + "</div>" :
             field(AL + ".pic", "", { type: "url", ph: "Picture link (empty keeps their main one)", aria: "Picture link for this alt" })) +
           '<div class="fb-grid"><div>' + field(AL + ".name", "", { ph: "Name", aria: "Name for this alt" }) + "</div><div>" + field(AL + ".handle", "", { ph: "Handle", aria: "Handle for this alt" }) + "</div></div>" +
@@ -8629,8 +8635,9 @@
       var alts = {};
       els.forEach(function (e) {
         e.querySelectorAll("[class*=alt-][class*=pfp-]").forEach(function (x) {
+          // an older alt-pfp1 (or alt-pfp-1) stays as written
           var a = x.className.match(/(?:^|\s)alt-([a-z0-9]+(?:-[a-z0-9]+)*)(?=\s|$)/), sl = x.className.match(/(?:^|\s)pfp-([a-z0-9-]+)/);
-          if (a && sl && !/^pfp/.test(a[1])) alts[personBySlug(sl[1]).id] = a[1];
+          if (a && sl && (!/^pfp/.test(a[1]) || /^pfp-?\d+$/.test(a[1]))) alts[personBySlug(sl[1]).id] = a[1];
         });
       });
       b.altPics = Object.keys(alts).map(function (id) { return nameOf(char(id)) + ": " + alts[id]; }).join("\n");
@@ -8658,14 +8665,6 @@
       });
       // WhatsApp's one-off wallpaper picture was wa-wall: now it's chat-wall, the same in Twitter/X and Instagram DMs
       Array.prototype.slice.call(c.querySelectorAll(":scope > p.wa-wall")).forEach(function (x) { x.classList.replace("wa-wall", "chat-wall"); hit = true; });
-      // a changed picture was alt-pfp1 on the picture only: now it's the generic alt alt-1, on everything with that profile class
-      Array.prototype.slice.call(c.querySelectorAll("[class*=alt-pfp]")).forEach(function (x) {
-        var a = x.className.match(/(?:^|\s)alt-pfp-?(\d+)(?=\s|$)/), sl = x.className.match(/(?:^|\s)(pfp-[a-z0-9-]+)/);
-        if (!a) return;
-        hit = true;
-        x.classList.remove(a[0].trim());
-        if (sl) [c].concat(Array.prototype.slice.call(c.querySelectorAll("." + sl[1]))).forEach(function (y) { if (y.classList.contains(sl[1])) y.classList.add("alt-" + a[1]); });
-      });
       // a Reddit post's title was a plain "title" line: now it's rd-title
       (c.matches(".mob.rd") ? [c] : []).forEach(function (r) {
         Array.prototype.slice.call(r.querySelectorAll("div.post > p.title")).forEach(function (x) { x.className = "rd-title"; hit = true; });
@@ -9158,6 +9157,7 @@
         al.push({ n: String(nx), mode: pr.pic || !pr.initials ? "pic" : "circle", pic: "", col: pr.piccol || "#888888", ini: "", name: "", handle: "", ncon: false, namecol: pr.namecol || "#666666", ncdon: false, namecoldark: pr.namecol || "#666666", open: true }); break;
       }
       case "alt-del": S.cast[n[0]].prof.alts.splice(n[1], 1); break;
+      case "alt-new": delete S.cast[n[0]].prof.alts[n[1]].pre; break;
       case "acct-add": S.cast[n[0]].prof.accounts.push({ acc: "", app: "ig", pic: "", name: "", handle: "", sq: false, open: true }); break;
       case "acct-del": S.cast[n[0]].prof.accounts.splice(n[1], 1); break;
       case "add-pick": S.blocks.push(addPicked()); break;
