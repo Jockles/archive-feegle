@@ -66,6 +66,7 @@ DESCRIPTIONS = {
     "about.html": "About me, and how you can use my stuff in your own fannish works.",
     "fic/megaskin/fic-builder.html": "Build the HTML for social media chats in your fic, for the Megaskin AO3 work skin, without writing code.",
     "fic/megaskin/profile-maker.html": "Make a character's social media profile for the Megaskin AO3 work skin.",
+    "fic/megaskin/building-a-profile.html": "Every part of a Megaskin character profile, written out by hand and explained a line at a time.",
     "fic/megaskin/skin-builder.html": "Make a Megaskin AO3 work skin with only the apps and profiles you need.",
 }
 
