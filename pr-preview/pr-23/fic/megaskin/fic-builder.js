@@ -302,7 +302,7 @@
       x.apps = x.apps || {};
     });
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", nopiccol: !d.piccolSet, initials: d.initials || "", namecol: hex.test(d.namecol) ? d.namecol : "#666666", namecoldarkon: hex.test(d.namecoldark), namecoldark: hex.test(d.namecoldark) ? d.namecoldark : "#9db4e8",
-      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, alts: d.alts || [],
+      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, alts: d.alts || [], extra: d.extra || "",
       saved: d.saved, accounts: d.accounts, wallcolon: !!d.wallcol, wallcol: d.wallcol || "#dfeaf6", wallpic: d.wallpic, walls: wallsBlank() };
     MP.WALLS.forEach(function (k) {
       var w = d.walls[k]; if (!w) return;
@@ -3148,7 +3148,7 @@
         ticks: altTicksOut(x.ticks), tbsq: triOut(x.tbsq), tbchecks: x.tbchecks || "", apps: altAppsOut(x) };
     });
     return { name: c.name, slug: c.kind === "new" ? slugOf(c) : p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, namecoldark: p.namecoldarkon ? p.namecoldark : "", handle: p.handle,
-      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, alts: alts, saved: p.saved,
+      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, alts: alts, saved: p.saved, extra: p.extra || "",
       // (whether an account's box is folded up isn't part of the profile)
       accounts: (p.accounts || []).map(function (x) { var o = {}; Object.keys(x).forEach(function (k) { if (k !== "open") o[k] = x[k]; }); return o; }),
       // older saved work has one WhatsApp wallpaper (wallcol, wallpic) and no walls
@@ -3216,6 +3216,7 @@
     "cast.N.prof.namecoldarkon": "Optional. Tick it for a different name colour on dark phones, like a lighter blue that's easier to read there.",
     "cast.N.prof.dccoldarkon": "Optional. Tick it for a different Discord name colour in dark mode.",
     "cast.N.prof.handle": "Their username on apps like Instagram and Tumblr, without the @.",
+    "cast.N.prof.extra": "Your own CSS for this profile, written at the end of it as it is. Lines from a pasted profile that the boxes can't show are kept here.",
     "cast.N.prof.email": "Their email address, for the email apps. It doesn't have to be real.",
     "cast.N.prof.saved.N.as": "What they're saved as on someone's phone, like 'Mum'. Pick whose phone first. For someone new, pick 'New person', type a name, press 'Add them'.",
     "cast.N.prof.accounts.N.acc": "A short label for the extra account, like 'burner'. Small letters and dashes only. Then pick the app and fill in only what's different.",
@@ -4063,6 +4064,8 @@
           (x.app === "tw" || x.app === "ig" ? field(A + ".tick", "Blue tick", { type: "select", options: [["", "Same as their main account"], ["yes", "Yes"], ["no", "No"]] }) : "") + "</details>");
       });
       h.push(btn("acct-add:" + i, "+ Extra account"));
+      // your own CSS for this profile, and any lines from a pasted profile the boxes can't show, kept as they are
+      h.push('<h4 class="fb-h">Extra additions</h4>' + field(Q + ".extra", "", { type: "area", rows: 3, aria: "Extra additions: your own CSS for this profile", ph: "#workskin .pfp.pfp-" + (slugOf(c) || "name") + " { ... }" }));
       h.push("</details>");
     }
     h.push("</details>");
