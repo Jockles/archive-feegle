@@ -266,14 +266,23 @@
     if (!source) return; // the skin hasn't loaded yet
     var d = MP.parse(source, c.example), hex = /^#[0-9a-f]{6}$/i;
     c.name = d.name || c.name;
-    // a different circle colour on an app is ticked on, with its colour
-    Object.keys(d.apps).forEach(function (k) { var x = d.apps[k]; x.colon = hex.test(x.col || ""); if (!x.colon) x.col = "#888888"; });
+    // each app's look: the profile's own (empty), a picture, or a circle with its own colour and initials
+    Object.keys(d.apps).forEach(function (k) { var x = d.apps[k]; x.look = x.mode === "circle" ? "circle" : x.pic ? "pic" : ""; if (!hex.test(x.col || "")) x.col = hex.test(d.piccol) ? d.piccol : "#888888"; });
+    // generic alts: their name colours are ticked on where they have one
+    (d.alts || []).forEach(function (x) {
+      x.ncon = hex.test(x.namecol); x.ncdon = hex.test(x.namecoldark);
+      if (!x.ncon) x.namecol = hex.test(d.namecol) ? d.namecol : "#666666";
+      if (!x.ncdon) x.namecoldark = x.namecol;
+      if (!hex.test(x.col)) x.col = hex.test(d.piccol) ? d.piccol : "#888888";
+      x.mode = x.mode || "pic";
+    });
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", nopiccol: !d.piccolSet, initials: d.initials || "", namecol: hex.test(d.namecol) ? d.namecol : "#666666", namecoldarkon: hex.test(d.namecoldark), namecoldark: hex.test(d.namecoldark) ? d.namecoldark : "#9db4e8",
       handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, alts: d.alts || [],
       saved: d.saved, accounts: d.accounts, wallcolon: !!d.wallcol, wallcol: d.wallcol || "#dfeaf6", wallpic: d.wallpic };
     (c.addAcc || []).forEach(function (x) { if (!accOf(c, x.acc, x.app)) c.prof.accounts.push({ acc: x.acc, app: x.app, pic: x.pic || "", name: x.name || "", handle: x.handle || "", sq: !!x.sq }); });
     c.loadedFrom = c.example;
-    c.orig = JSON.stringify(profileData(c));
+    // a profile from before generic alts (alt-pfp1) counts as changed, so its new version (alt-1) goes in the CSS to copy
+    c.orig = d.oldAlts ? "old" : JSON.stringify(profileData(c));
   }
   function isProfile(c) { return c && (c.kind === "new" || c.kind === "example"); }
   function slugOf(c) {
@@ -290,6 +299,7 @@
   }
   function nameOf(c) {
     if (!c) return "Someone";
+    var al = altOf(c); if (al && t(al.name)) return t(al.name); // a generic alt's name, in the chat using it
     if (c.name.trim()) return c.name.trim();
     if (c.kind === "example") {
       var e = existing().filter(function (e) { return e[0] === c.example; })[0];
@@ -303,17 +313,34 @@
   }
   // whose phone the chat being made is on, so the hidden names match what they have someone saved as
   var povOwner = "";
-  // a profile picture that changes partway through the fic: "Luca: 1" in a chat's settings writes alt-pfp1 on Luca's picture there
+  // a generic alt: "Luca: pro" in a chat's settings writes alt-pro next to Luca's profile class everywhere in that chat,
+  // so its picture, name, handle and colour show there. "Luca: 1" (and older alt-pfp1) is alt-1
   var curAlts = {};
   function altsOf(b) {
     var o = {};
     t(b.altPics).split(/\n/).forEach(function (line) {
-      var m = line.match(/^(.+?):\s*(\d+)\s*$/), c = m && findChar(m[1]);
-      if (c && isProfile(c)) o[c.id] = m[2];
+      var m = line.match(/^(.+?):\s*(?:alt-)?(?:pfp-?(?=\d))?([a-z0-9]+(?:-[a-z0-9]+)*)\s*$/i), c = m && findChar(m[1]);
+      if (c && isProfile(c)) o[c.id] = m[2].toLowerCase();
     });
     return o;
   }
-  function altCls(c) { return curAlts[c.id] ? " alt-pfp" + curAlts[c.id] : ""; }
+  // the alt in use for someone in the chat being made, from their profile
+  function altOf(c) {
+    var n = c && curAlts[c.id];
+    return n && c.prof ? (c.prof.alts || []).filter(function (x) { return MP.altName(x.n) === n; })[0] || null : null;
+  }
+  // every class with their profile class in it gets the alt's class too
+  function withAlts(html) {
+    var ks = Object.keys(curAlts);
+    if (!ks.length) return html;
+    var add = {};
+    ks.forEach(function (id) { var c = char(id); if (c && isProfile(c)) add["pfp-" + slugOf(c)] = MP.ALT + curAlts[id]; });
+    return html.replace(/ class="([^"]*)"/g, function (m, cls) {
+      var l = cls.split(/\s+/), more = [];
+      l.forEach(function (k) { if (add[k] && l.indexOf(add[k]) < 0 && more.indexOf(add[k]) < 0) more.push(add[k]); });
+      return more.length ? ' class="' + cls + " " + more.join(" ") + '"' : m;
+    });
+  }
   function shownName(c) {
     var sv = isProfile(c) && povOwner && c.prof && (c.prof.saved || []).filter(function (x) { return MP.slugify(x.owner) === povOwner && t(x.as); })[0];
     return sv ? t(sv.as) : nameOf(c);
@@ -606,7 +633,7 @@
   // the words after the delivered and sent ticks, for readers with the style off (older HTML without them still reads, and gets them)
   var WA_TICK_WORDS = { delivered: '<span class="hide"> Delivered</span>', sent: '<span class="hide"> Sent</span>' };
   function waPfp(c) {
-    if (isProfile(c)) return '<p class="avatar"><span class="pfp pfp-' + slugOf(c) + altCls(c) + '"></span></p>';
+    if (isProfile(c)) return '<p class="avatar"><span class="pfp pfp-' + slugOf(c) + '"></span></p>';
     var u = picUrl(c.pic);
     if (u) return '<p class="avatar ' + colourClass(c) + '"><span class="pfp"><img ' + (c.land ? 'class="landscape" ' : "") + 'src="' + esc(u) + '" alt="' + esc(c.alt.trim() || ("Profile picture of " + nameOf(c))) + '"></span></p>';
     return '<p class="avatar ' + colourClass(c) + '">' + (c.showInitials !== false ? esc(initials(c)) : "") + "</p>";
@@ -826,7 +853,7 @@
   // a Discord name: a profile's Discord username (or its name, if it has no username), or the name as typed
   function dcHandle(c) { return appBit(c, "dc", "handle").replace(/^@/, "") || noAt(c.prof.handle); }
   // a profile's Discord name: its Discord username, or else a name just for Discord, or else its username, or else its name
-  function dcByName(c) { return !appBit(c, "dc", "handle") && !!appBit(c, "dc", "name"); }
+  function dcByName(c) { return !rawBit(c, "dc", "handle") && !!rawBit(c, "dc", "name"); }
   function dcPlain(c) { return isProfile(c) ? (dcByName(c) ? appBit(c, "dc", "name") : dcHandle(c) || nameOf(c)) : nameOf(c); }
   function dcNameHTML(c) { return isProfile(c) ? (dcHandle(c) && !dcByName(c) ? pSpan("handle", c, null, dcHandle(c)) : pSpan("name", c, null, dcPlain(c))) : esc(nameOf(c)); }
   // the round picture: a colour (with initials, unless they're turned off), a picture, or a profile
@@ -1168,7 +1195,9 @@
     return c.prof.accounts.filter(function (a) { return MP.slugify(a.acc) === acc && a.app === app; })[0] || null;
   }
   function accCls(a) { return a ? " acc-" + MP.slugify(a.acc) : ""; }
-  function appBit(c, app, k) { return t(((c.prof.apps || {})[app] || {})[k]); }
+  // an app's own name or handle for a profile (a generic alt's, in a chat using one)
+  function appBit(c, app, k) { var al = (k === "name" || k === "handle") && altOf(c); return al && t(al[k]) ? t(al[k]) : rawBit(c, app, k); }
+  function rawBit(c, app, k) { return t(((c.prof.apps || {})[app] || {})[k]); }
   function twName(c, a) { return isProfile(c) ? (a && t(a.name)) || appBit(c, "tw", "name") || nameOf(c) : nameOf(c); }
   function twHandle(c, a) {
     if (isProfile(c)) return (a && noAt(a.handle)) || noAt(appBit(c, "tw", "handle")) || noAt(c.prof.handle) || slugOf(c);
@@ -1182,7 +1211,7 @@
   function twHandleHTML(c, a) { return isProfile(c) ? pSpan("handle", c, a, "@" + twHandle(c, a)) : "@" + esc(twHandle(c)); }
   // a round picture: from a profile, an uploaded picture, or initials in a colour
   function circle(cls, c, a) {
-    if (isProfile(c)) return '<span class="' + cls + '"><span class="pfp pfp-' + slugOf(c) + accCls(a) + altCls(c) + '"></span></span>';
+    if (isProfile(c)) return '<span class="' + cls + '"><span class="pfp pfp-' + slugOf(c) + accCls(a) + '"></span></span>';
     var u = picUrl(c.pic);
     if (u) return '<span class="' + cls + (c.picColour ? " " + colourClass(c) : "") + '"><span class="pfp"><img ' + (c.land ? 'class="landscape" ' : "") + 'src="' + esc(u) + '" alt="' + esc(t(c.alt) || ("Profile picture of " + nameOf(c))) + '"></span></span>';
     return '<span class="' + cls + " " + colourClass(c) + '">' + (c.showInitials !== false ? esc(initials(c)) : "") + "</span>";
@@ -2996,9 +3025,20 @@
     var p = c.prof;
     // the app boxes, with a circle colour only where it's ticked on
     var apps = {};
-    Object.keys(p.apps || {}).forEach(function (k) { var x = p.apps[k] || {}; apps[k] = { pic: x.pic, name: x.name, handle: x.handle, col: x.colon ? x.col : "" }; });
+    Object.keys(p.apps || {}).forEach(function (k) {
+      var x = p.apps[k] || {}, look = x.look !== undefined ? x.look : x.colon ? "circle" : x.pic ? "pic" : "";
+      apps[k] = { mode: look, pic: look === "pic" ? x.pic : "", name: x.name, handle: x.handle, col: look === "circle" ? x.col : "", ini: look === "circle" ? x.ini || "" : "" };
+    });
+    // generic alts: alt- and a name, with only what's filled in
+    var alts = (p.alts || []).map(function (x) {
+      var m = x.mode === "circle" ? "circle" : "pic";
+      return { n: MP.altName(x.n), mode: m, pic: m === "pic" ? x.pic || "" : "", col: m === "circle" ? x.col || "" : "", ini: m === "circle" ? x.ini || "" : "",
+        name: t(x.name), handle: noAt(x.handle), namecol: x.ncon ? x.namecol : "", namecoldark: x.ncon && x.ncdon ? x.namecoldark : "" };
+    });
     return { name: c.name, slug: c.kind === "new" ? slugOf(c) : p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, namecoldark: p.namecoldarkon ? p.namecoldark : "", handle: p.handle,
-      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, alts: p.alts || [], saved: p.saved, accounts: p.accounts,
+      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, alts: alts, saved: p.saved,
+      // (whether an account's box is folded up isn't part of the profile)
+      accounts: (p.accounts || []).map(function (x) { var o = {}; Object.keys(x).forEach(function (k) { if (k !== "open") o[k] = x[k]; }); return o; }),
       wallcol: p.wallcolon ? p.wallcol : "", wallcolDefault: p.wallcol, wallpic: p.wallpic };
   }
   // an existing profile is only copied out if it's been changed
@@ -3136,9 +3176,16 @@
     "cast.N.prof.accounts.N.tick": "Whether this account has the blue tick. 'Same as their main account' follows the ticks above.",
     "cast.N.prof.tbchecks": "The coloured checkmarks after their blog's name, like the ones from Tumblr's shop. Pick how many. They show on every post.",
     "cast.N.prof.accounts.N.checks": "Tumblr checkmarks on this blog. 'Same as their main blog' follows the number above.",
-    "cast.N.prof.alts.N.pic": "A later picture. Use it in a chat's 'Changed profile pictures'. " + PIC,
+    "cast.N.prof.alts.N.pic": "This alt's picture. Empty keeps their main one. " + PIC,
+    "cast.N.prof.alts.N.n": "The alt's name, after alt-: 1, 2, 3, or one you'll remember, like pro. Small letters, numbers and hyphens.",
+    "cast.N.prof.alts.N.mode": "Pic for a picture, or Circle for a coloured circle with initials.",
+    "cast.N.prof.alts.N.ini": "Initials for this alt's circle. Empty uses the alt's name, or their own.",
+    "cast.N.prof.alts.N.name": "This alt's name. Empty keeps their main name.",
+    "cast.N.prof.alts.N.handle": "This alt's handle, without the @. Empty keeps their main handle.",
+    "cast.N.prof.alts.N.ncon": "Tick it for a different name colour in WhatsApp groups and on Discord with this alt. 'In dark mode' adds a second one.",
+    "cast.N.prof.apps.N.look": "Same picture uses their main one. Pic takes a picture link. Circle takes a colour and initials (empty uses their own).",
+    "cast.N.prof.apps.N.ini": "Initials for the circle on this app. Empty uses their own.",
     "cast.N.prof.initials": "A few letters for their circle, like HP. They turn black or white, whichever reads better. Leave it empty for a plain circle.",
-    "cast.N.prof.apps.N.colon": "Tick it for a different circle colour on this app, then pick the colour. Their initials go black or white to match.",
     "cast.N.prof.dctag": "The badge after their Discord name: an emoji (or picture link), then 3 or 4 letters, like ❤️ PUCK. Leave the letters empty for no tag.",
     "cast.N.prof.dccolon": "On Discord, names are coloured by the server's roles. Tick this to give them a different name colour there, then pick the colour.",
     "blocks.N.pics": "In a group chat, puts each person's round picture beside the first of their messages, like the real app.",
@@ -3344,7 +3391,7 @@
     "blocks.N.dcTags:dc": "Shows each person's server tag after their name, if their profile or cast box has one.",
     "blocks.N.dcEmojis:dc": "One per line: name, picture link, description. Type :name:.",
     "blocks.N.msgs.N.dcEmo:dc": "A server emoji: a little picture in place of an emoji. Paste its link and describe it. It goes where :1: is in the message. On its own, it's big.",
-    "blocks.N.altPics": "Uses one of someone's other profile pictures in this chat only. One per line: their name, a colon, and the picture's number from their profile.",
+    "blocks.N.altPics": "Uses someone's generic alt in this chat only. One per line: their name, a colon, and the alt's name from their profile, like Luca: pro.",
     "blocks.N.dcFootBtns:dc": "The gift, emoji and voice buttons beside the message box.",
     "blocks.N.callBar:dc": "The bottom of the screen during a call: the point of view character's profile box, then the call bar with the mic, speaker and hang up buttons.",
     "blocks.N.profBox:dc": "The point-of-view character's box above the call: picture, dot, name and status. Pick whose it is, then the dot.",
@@ -3578,7 +3625,7 @@
     "blocks.N.noReplyAll": "The Reply all button in the middle. Untick it when the email only went to one person."
   };
   // the same help on every app's circle colour tick
-  MP.APPS.forEach(function (a) { HELP["cast.N.prof.apps." + a.key + ".colon"] = HELP["cast.N.prof.apps.N.colon"]; });
+  MP.APPS.forEach(function (a) { ["look", "ini"].forEach(function (k) { HELP["cast.N.prof.apps." + a.key + "." + k] = HELP["cast.N.prof.apps.N." + k]; }); });
   // a Facebook comment's help, at every depth of replies
   ["from", "time", "reacts", "author", "text", "more"].forEach(function (k) {
     var x = { from: "Who wrote this comment. Their picture and name come from the cast.", time: "When, like '1h' or '58m'. It goes first on the line under the comment.",
@@ -3819,9 +3866,11 @@
       h.push('<p class="hint">For explainers on all these options, refer to the <a href="profile-maker.html">Profile Maker</a>.</p>');
       h.push('<h4 class="fb-h">Differences on specific apps</h4><p class="hint">Only fill in what\'s different. A picture box can take a gradient too, like linear-gradient(135deg, #f6b26b, #e06666).</p>');
       MP.APPS.forEach(function (a) {
-        h.push('<div class="fb-app"><b>' + a.label + "</b>" + field(Q + ".apps." + a.key + ".pic", "", { type: "url", ph: "Picture link" }) +
-          '<div class="fb-row">' + field(Q + ".apps." + a.key + ".colon", "Different circle colour", { type: "check" }) + field(Q + ".apps." + a.key + ".col", "", { type: "color", aria: a.label + " circle colour" }) + "</div>" +
-          field(Q + ".apps." + a.key + ".name", "", { ph: "Name" }) + (a.nohandle ? "" : field(Q + ".apps." + a.key + ".handle", "", { ph: "Handle" })) + "</div>");
+        var A = Q + ".apps." + a.key, x = c.prof.apps[a.key] || {}, look = x.look !== undefined ? x.look : x.colon ? "circle" : x.pic ? "pic" : "";
+        h.push('<div class="fb-app"><b>' + a.label + "</b>" + field(A + ".look", "", { type: "select", re: true, aria: a.label + " picture", val: look, options: [["", "Same picture"], ["pic", "Pic"], ["circle", "Circle"]] }) +
+          (look === "pic" ? field(A + ".pic", "", { type: "url", ph: "Picture link" }) : "") +
+          (look === "circle" ? '<div class="fb-row">' + field(A + ".col", "", { type: "color", aria: a.label + " circle colour" }) + field(A + ".ini", "", { ph: c.prof.initials && !c.prof.pic ? c.prof.initials : MP.initials(t(x.name) || nameOf(c)), cls: "fb-time", aria: a.label + " initials" }) + "</div>" : "") +
+          field(A + ".name", "", { ph: "Name" }) + (a.nohandle ? "" : field(A + ".handle", "", { ph: "Handle" })) + "</div>");
       });
       h.push('<div class="fb-row">' + field(Q + ".dccolon", "Different name colour on Discord", { type: "check", re: true }) + field(Q + ".dccol", "", { type: "color" }) + "</div>");
       if (c.prof.dccolon) h.push('<div class="fb-row">' + field(Q + ".dccoldarkon", "Discord name colour in dark mode", { type: "check" }) + field(Q + ".dccoldark", "", { type: "color" }) + "</div>");
@@ -3832,11 +3881,21 @@
       h.push('<p class="hint">WhatsApp wallpaper on their phone:</p>');
       h.push('<div class="fb-row">' + field(Q + ".wallcolon", "Colour", { type: "check" }) + field(Q + ".wallcol", "", { type: "color" }) + "</div>");
       h.push(field(Q + ".wallpic", "", { type: "url", ph: "Or a picture link", wrap: true }));
-      h.push('<h4 class="fb-h">Pictures that change</h4><p class="hint">Their other pictures, numbered. Pick one in a chat\'s \'More\', under \'Changed profile pictures\'.</p>');
+      h.push('<h4 class="fb-h">Generic alts</h4><p class="hint">Another look that works in any app: a new picture, name or handle. Use it in a chat\'s \'More\', under \'Generic alts\'.</p>');
+      var altSeen = [];
       (c.prof.alts || []).forEach(function (x, k) {
-        h.push('<div class="fb-row"><span>alt-pfp' + esc(x.n) + "</span>" + field(Q + ".alts." + k + ".pic", "", { type: "url", ph: "Picture link", aria: "Picture link for alt-pfp" + x.n }) + btn("alt-del:" + i + ":" + k, "&times;", "Remove") + "</div>");
+        var AL = Q + ".alts." + k, an = MP.altName(x.n), bad = !an ? "Give it a name, like 1 or pro." : an !== t(x.n).toLowerCase() || /^pfp/.test(an) ? "Small letters, numbers and hyphens only (not starting with pfp)." : altSeen.indexOf(an) >= 0 ? "Another alt already has this name." : "";
+        altSeen.push(an);
+        h.push('<details class="fb-acct"' + (x.open ? " open" : "") + ' data-open="' + AL + '.open"><summary><b>alt-' + esc(an || "?") + "</b>" + (t(x.name) ? ' <span class="hint">(' + esc(t(x.name)) + ")</span>" : "") + "</summary>" +
+          '<div class="fb-row"><span>alt-</span>' + field(AL + ".n", "", { aria: "Alt name, after alt-", cls: "fb-time" }) + field(AL + ".mode", "", { type: "select", re: true, aria: "Picture for this alt", val: x.mode === "circle" ? "circle" : "pic", options: [["pic", "Pic"], ["circle", "Circle"]] }) + btn("alt-del:" + i + ":" + k, "&times;", "Remove") + "</div>" +
+          (bad ? '<p class="hint">' + bad + "</p>" : "") +
+          (x.mode === "circle" ? '<div class="fb-row">' + field(AL + ".col", "", { type: "color", aria: "Circle colour for this alt" }) + field(AL + ".ini", "", { ph: MP.initials(t(x.name)) || c.prof.initials || MP.initials(nameOf(c)), cls: "fb-time", aria: "Initials for this alt" }) + "</div>" :
+            field(AL + ".pic", "", { type: "url", ph: "Picture link (empty keeps their main one)", aria: "Picture link for this alt" })) +
+          '<div class="fb-grid"><div>' + field(AL + ".name", "", { ph: "Name", aria: "Name for this alt" }) + "</div><div>" + field(AL + ".handle", "", { ph: "Handle", aria: "Handle for this alt" }) + "</div></div>" +
+          '<div class="fb-row">' + field(AL + ".ncon", "Different name colour", { type: "check", re: true }) + (x.ncon ? field(AL + ".namecol", "", { type: "color", aria: "Name colour for this alt" }) +
+            field(AL + ".ncdon", "In dark mode", { type: "check", re: true }) + (x.ncdon ? field(AL + ".namecoldark", "", { type: "color", aria: "Name colour for this alt in dark mode" }) : "") : "") + "</div></details>");
       });
-      h.push(btn("alt-add:" + i, "+ Picture"));
+      h.push(btn("alt-add:" + i, "+ Generic alt"));
       h.push('<h4 class="fb-h">Appearance on other phones</h4>');
       c.prof.saved.forEach(function (s, k) {
         var S2 = Q + ".saved." + k;
@@ -3850,12 +3909,17 @@
       h.push('<h4 class="fb-h">Extra accounts</h4><p class="hint">A private Instagram, a burner, a work email.</p>');
       c.prof.accounts.forEach(function (x, k) {
         var A = Q + ".accounts." + k;
-        h.push('<div class="fb-acct"><div class="fb-row"><span>acc-</span>' + field(A + ".acc", "", { ph: "burner" }) +
+        // folds up to its name and app; only the boxes that app uses show
+        var ap = x.app || "ig", lab = (MP.APPS.filter(function (a) { return a.key === ap; })[0] || {}).label || "";
+        h.push('<details class="fb-acct"' + (x.open ? " open" : "") + ' data-open="' + A + '.open"><summary><b>' + (MP.slugify(x.acc) ? "acc-" + esc(MP.slugify(x.acc)) : "New account") + '</b> <span class="hint">(' + esc(lab) + ")</span></summary>" +
+          '<div class="fb-row"><span>acc-</span>' + field(A + ".acc", "", { ph: "burner" }) +
           field(A + ".app", "", { type: "select", re: true, options: MP.APPS.map(function (a) { return [a.key, a.label]; }) }) + btn("acct-del:" + i + ":" + k, "&times;", "Remove") + "</div>" +
-          field(A + ".pic", "", { type: "url", ph: "Picture link" }) + field(A + ".name", "", { ph: "Name" }) + field(A + ".handle", "", { ph: "Handle, or email address" }) +
-          field(A + ".sq", "Square Tumblr picture", { type: "check" }) +
+          field(A + ".pic", "", { type: "url", ph: "Picture link" }) +
+          (/^(tb|rd)$/.test(ap) ? "" : field(A + ".name", "", { ph: "Name" })) +
+          (/^(imsg|wa|gr|fb)$/.test(ap) ? "" : field(A + ".handle", "", { ph: ap === "gm" ? "Email address" : "Handle" })) +
+          (ap === "tb" ? field(A + ".sq", "Square Tumblr picture", { type: "check" }) : "") +
           (x.app === "tb" ? field(A + ".checks", "Tumblr checkmarks", { type: "select", options: [["", "Same as their main blog"], ["0", "None"], ["2", "2"], ["4", "4"], ["6", "6"]] }) : "") +
-          (x.app === "tw" || x.app === "ig" ? field(A + ".tick", "Blue tick", { type: "select", options: [["", "Same as their main account"], ["yes", "Yes"], ["no", "No"]] }) : "") + "</div>");
+          (x.app === "tw" || x.app === "ig" ? field(A + ".tick", "Blue tick", { type: "select", options: [["", "Same as their main account"], ["yes", "Yes"], ["no", "No"]] }) : "") + "</details>");
       });
       h.push(btn("acct-add:" + i, "+ Extra account"));
       h.push("</details>");
@@ -4593,7 +4657,7 @@
     if (wa && b.bg === "custom") bd.push(field(P + ".wall", "Picture link", { type: "url", ph: "https://..." }));
     if (fbm) h.push(grp(b, P, "grpBg", "Pictures by messages", field(P + ".pics", "Show pictures by messages", { type: "check" }), b.pics === false));
     if (!fbm) h.push(grp(b, P, "grpBg", wa ? "Background" : "Pictures by names", bd.join(""), b.bg || b.group && b.pics === false));
-    h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }), t(b.altPics)));
+    h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: pro (uses Luca's alt-pro here)" }), t(b.altPics)));
     h.push("</details>");
     return h.join("");
   }
@@ -4705,7 +4769,7 @@
     var mo = [];
     if (b.dcTags === undefined) b.dcTags = true;
     if (S.cast.some(function (c) { return t(c.dctag) || (isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic))); })) mo.push(field(P + ".dcTags", "Server tags after names", { type: "check" }));
-    mo.push(field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }));
+    mo.push(field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: pro (uses Luca's alt-pro here)" }));
     h.push(grp(b, P, "grpEmoji", "Server emoji you reuse", field(P + ".dcEmojis", "Server emoji, one per line (then type :name: in a message or a reaction)", { type: "area", rows: 2, ph: ":puck: https://..." }), t(b.dcEmojis)));
     h.push(grp(b, P, "grpMore", "More", mo.join(""), t(b.altPics) || b.dcTags === false));
     h.push("</details>");
@@ -5105,7 +5169,7 @@
       if (twcYear(b)) h.push(twcSettings(b, i));
       else if (b.type === "twfeed" && b.era !== "tw2020") h.push(grp(b, P, "grpTop", "Top bar", field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }), t(b.tabs)));
     }
-    if (!chat && b.type !== "grprof") h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Changed profile pictures", { type: "area", rows: 2, ph: "Luca: 1 (uses Luca's alt-pfp1 picture here)" }), t(b.altPics)));
+    if (!chat && b.type !== "grprof") h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: pro (uses Luca's alt-pro here)" }), t(b.altPics)));
     var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : /^tb/.test(b.type) ? tbRow : /^fb/.test(b.type) ? fbRow : isRd(b) ? rdRow : b.type === "grgrid" ? grRow : tweetRow;
     h.push('<ol class="fb-msgs">' + b.msgs.map(function (m, mi) { return row(b, i, m, mi); }).join("") + "</ol>");
     var ph = chat ? "Ilya: are you awake\nShane: no\n-- Today 11:48 PM" : /^ig/.test(b.type) ? "Rose: made enough for the whole committee. nobody came. #galaprep\nScott: opening day" : /^tb/.test(b.type) ? "Luca: the fridge saga continues\nRose: this is the content I'm here for" : /^fb/.test(b.type) ? "Rose: Night shoots all week. Someone please send snacks\nShane: made it home" : "Zim: Reminder to everyone...\nHolster: I played all through college...";
@@ -8359,8 +8423,12 @@
     return appHTML1(b).replace(/:<\/em> <\/span>(\s*<span class="play ic ic-play">)/g, function (x, p) { OFF_SPOTS++; return OFF_OLD ? x : ":</em> [Voice message] </span>" + p; });
   }
   function appHTML1(b) {
-    var pov = char(b.pov);
+    curAlts = {};
     curAlts = altsOf(b);
+    try { return withAlts(appHTML2(b)); } finally { curAlts = {}; }
+  }
+  function appHTML2(b) {
+    var pov = char(b.pov);
     povOwner = (b.type === "imsg" || b.type === "wa") && isProfile(pov) && b.povCls !== false ? slugOf(pov) : "";
     if (b.type === "imsg") return imsgHTML(b);
     if (b.type === "wa") return waHTML(b);
@@ -8478,12 +8546,12 @@
       if (!labs.length && LAB_SPOTS) b.labOld = true;
       if (!offs && OFF_SPOTS) b.offOld = true;
       tlCount = 0;
-      // a changed picture (alt-pfp1 and so on) on someone's profile picture
+      // a generic alt (alt-pro, alt-1) next to someone's profile class
       var alts = {};
       els.forEach(function (e) {
-        e.querySelectorAll("span.pfp[class*=alt-pfp]").forEach(function (x) {
-          var a = x.className.match(/(?:^|\s)alt-pfp(\d+)(?:\s|$)/), sl = x.className.match(/(?:^|\s)pfp-([a-z0-9-]+)/);
-          if (a && sl) alts[personBySlug(sl[1]).id] = a[1];
+        e.querySelectorAll("[class*=alt-][class*=pfp-]").forEach(function (x) {
+          var a = x.className.match(/(?:^|\s)alt-([a-z0-9]+(?:-[a-z0-9]+)*)(?=\s|$)/), sl = x.className.match(/(?:^|\s)pfp-([a-z0-9-]+)/);
+          if (a && sl && !/^pfp/.test(a[1])) alts[personBySlug(sl[1]).id] = a[1];
         });
       });
       b.altPics = Object.keys(alts).map(function (id) { return nameOf(char(id)) + ": " + alts[id]; }).join("\n");
@@ -8508,6 +8576,14 @@
         var cls = x.getAttribute("class").trim().split(/\s+/).filter(function (k) { if (gone.indexOf(k) >= 0) { hit = true; return false; } return true; })
           .map(function (k) { renames.forEach(function (r) { if (k === r[0]) { hit = true; k = r[1]; } }); return k; });
         if (cls.length) x.setAttribute("class", cls.join(" ")); else x.removeAttribute("class");
+      });
+      // a changed picture was alt-pfp1 on the picture only: now it's the generic alt alt-1, on everything with that profile class
+      Array.prototype.slice.call(c.querySelectorAll("[class*=alt-pfp]")).forEach(function (x) {
+        var a = x.className.match(/(?:^|\s)alt-pfp-?(\d+)(?=\s|$)/), sl = x.className.match(/(?:^|\s)(pfp-[a-z0-9-]+)/);
+        if (!a) return;
+        hit = true;
+        x.classList.remove(a[0].trim());
+        if (sl) [c].concat(Array.prototype.slice.call(c.querySelectorAll("." + sl[1]))).forEach(function (y) { if (y.classList.contains(sl[1])) y.classList.add("alt-" + a[1]); });
       });
       // a Reddit post's title was a plain "title" line: now it's rd-title
       (c.matches(".mob.rd") ? [c] : []).forEach(function (r) {
@@ -8996,12 +9072,12 @@
       case "saved-del": S.cast[n[0]].prof.saved.splice(n[1], 1); break;
       case "alt-add": {
         // the next number up
-        var al = S.cast[n[0]].prof.alts = S.cast[n[0]].prof.alts || [], nx = 1;
+        var pr = S.cast[n[0]].prof, al = pr.alts = pr.alts || [], nx = 1;
         al.forEach(function (x) { var q = parseInt(x.n, 10); if (q >= nx) nx = q + 1; });
-        al.push({ n: String(nx), pic: "" }); break;
+        al.push({ n: String(nx), mode: pr.pic || !pr.initials ? "pic" : "circle", pic: "", col: pr.piccol || "#888888", ini: "", name: "", handle: "", ncon: false, namecol: pr.namecol || "#666666", ncdon: false, namecoldark: pr.namecol || "#666666", open: true }); break;
       }
       case "alt-del": S.cast[n[0]].prof.alts.splice(n[1], 1); break;
-      case "acct-add": S.cast[n[0]].prof.accounts.push({ acc: "", app: "ig", pic: "", name: "", handle: "", sq: false }); break;
+      case "acct-add": S.cast[n[0]].prof.accounts.push({ acc: "", app: "ig", pic: "", name: "", handle: "", sq: false, open: true }); break;
       case "acct-del": S.cast[n[0]].prof.accounts.splice(n[1], 1); break;
       case "add-pick": S.blocks.push(addPicked()); break;
       case "add": {

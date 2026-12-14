@@ -75,10 +75,15 @@
 #workskin .tb .handle.pfp-luca.acc-rpf::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-4.png); padding-right: 3.95em; }
 /* 15. A rounded square picture on Tumblr instead of a circle, everywhere this blog shows up */
 #workskin .tb .pfp.pfp-luca.acc-art { border-radius: 15%; }
-/* 16. A picture that changes partway through the fic: give each new picture an alt-pfp name,
-   and add that name in your HTML from the point it changes: <span class="pfp pfp-luca alt-pfp1"> */
-#workskin .pfp.pfp-luca.alt-pfp1 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
-#workskin .pfp.pfp-luca.alt-pfp2 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }
+/* 16. Generic alts: a whole other look that works in every app. Give each one alt- and a name
+   (alt-1, alt-2, or one you'll remember, like alt-pro), fill in only what's different, and add that
+   name next to the profile class in your HTML from the point it changes: <span class="pfp pfp-luca alt-pro"> */
+#workskin .pfp.pfp-luca.alt-pro { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
+#workskin .name.pfp-luca.alt-pro::before { content: "Luca Haas"; }
+#workskin .handle.pfp-luca.alt-pro::after { content: "lucahaas"; }
+#workskin .wa .who.pfp-luca.alt-pro, #workskin .wa .quote:has(.pfp-luca.alt-pro) b, #workskin .dc .who.pfp-luca.alt-pro, #workskin .dc .chat-name.pfp-luca.alt-pro { color: #1565c0; }
+#workskin .wa .quote:has(.pfp-luca.alt-pro) { border-left-color: #1565c0; }
+#workskin .pfp.pfp-luca.alt-2 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }
 /* 17. A verified tick: on Twitter/X only. padding-right makes the space the tick sits in.
    For Instagram, use .ig .who .handle and .igdm .chat-name .handle instead (see Rose). */
 #workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
