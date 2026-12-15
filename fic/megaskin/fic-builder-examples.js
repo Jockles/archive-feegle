@@ -305,7 +305,7 @@ window.FB_EXAMPLES = [
     msgs: [
       ["Stan", "Shane Hollander on the ice in practice today. The rookie looks fast #hockey", { time: "33m" }],
       ["Zim", "Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate", { verified: true, time: "1h", label: "Retweeted by Holster" }],
-      ["Luca", "my cat has learnt to open the fridge. send help <<twitpic.com/c4tfr1dg3>>", { time: "2h", hideName: "Luca" }],
+      ["Luca", "my cat has learnt to open the fridge. send help <<twitpic.com/c4tfr1dg3>>", { time: "2h" }],
       ["Rose", "Table read done. Coffee count: four. Scenes I cried in: also four", { time: "3h" }]
     ]
   },
