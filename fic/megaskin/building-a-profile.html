@@ -22,6 +22,11 @@
     #workskin .basics.blank .pfp.pfp-luca, #workskin .basics.initials .pfp.pfp-luca { background-image: none; background-color: #e8734a; color: #000000; }
     #workskin .basics.initials .pfp.pfp-luca::before { display: flex; content: "LH"; }
     .fic .plain-html { white-space: pre-wrap; overflow-wrap: anywhere; }
+    #workskin .basics .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
+    #workskin .basics .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }
+    #workskin .basics .handle.pfp-luca.alt-juniors::after { content: "eismannluca"; }
+    #workskin .basics .pfp.pfp-luca.acc-art { background-image: url(https://images.squidge.org/images/2026/12/05/LucaTumblr.png); border-radius: 50%; }
+    #workskin .basics .handle.pfp-luca.acc-art::after { content: "gremlin-sketches"; background-image: none; padding-right: 0; }
   </style>
 </head>
 <body>
@@ -178,13 +183,76 @@
 </div>
 </details>
 
+<h3 id="alts-accounts">Generic alts and extra accounts</h3>
+<p>Sometimes a character needs a second look: a private account, a fan account, or a new picture halfway through the story. You could make a whole second profile for that, and that still works. But alts and extra accounts let you keep one character and only change the parts that are different.</p>
+<p>They both work the same way: they only change what you fill in. Anything you leave out stays the same as the basic profile. The difference is how far they reach:</p>
+<ul>
+  <li>A <strong>generic alt</strong> (<code>alt-</code>) is a mini profile inside the profile. It works in every app.</li>
+  <li>An <strong>extra account</strong> (<code>acc-</code>) is a mini alt for one app only.</li>
+</ul>
+<p>Which one you use is up to you, and how you like to organise your story. If it's on more than one app, an alt is usually easier.</p>
+
+<h4 id="alts">Generic alts</h4>
+<p>Here's Luca's <code>alt-juniors</code>, his account from his junior hockey days:</p>
+<pre><code>/* Luca's generic alt: alt-juniors */
+#workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
+#workskin .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }
+#workskin .handle.pfp-luca.alt-juniors::after { content: "eismannluca"; }</code></pre>
+<p>These are the same as his basic lines, with <code>.alt-juniors</code> added straight after <code>pfp-luca</code>. To use it, add <code>alt-juniors</code> next to <code>pfp-luca</code> in your HTML, wherever he's using that account:</p>
+<pre><code>&lt;span class="pfp pfp-luca alt-juniors"&gt;&lt;/span&gt;
+&lt;span class="name pfp-luca alt-juniors"&gt;&lt;/span&gt;
+&lt;span class="handle pfp-luca alt-juniors"&gt;&lt;/span&gt;</code></pre>
+<div class="mob tw post basics">
+  <p class="top">
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-luca alt-juniors"></span>
+    </span><span class="hide"> </span>
+    <span class="who"><span class="name pfp-luca alt-juniors"><span class="hide">Mann des Eises &#127464;&#127469;</span></span></span>
+    <span class="tw-handle"><span class="handle pfp-luca alt-juniors"><span class="hide">@eismannluca</span></span></span>
+    <span class="time">· 2h</span>
+  </p>
+  <p class="text">the cats have learned to open the treat cupboard</p>
+</div>
+
+<p>An alt can be called <code>alt-</code> and any word you'll remember, like <code>alt-juniors</code> or <code>alt-private</code>. Some ways to use one:</p>
+<ul>
+  <li>Rose has a public side and a private side on every app. Instead of a private account on each app, she has one <code>alt-private</code>, so all her private accounts share the same picture and handle.</li>
+  <li>Luca before and after the draft: one alt gives him his NHL headshot and a blue tick everywhere at once.</li>
+  <li>A character changes their picture halfway through the fic. Changing their profile would change everything you've already written too, so the second half uses an alt instead.</li>
+</ul>
+
+<h4 id="accounts">Extra accounts</h4>
+<p>Here's Luca's art blog on Tumblr, <code>acc-art</code>:</p>
+<pre><code>/* Luca's extra Tumblr account: acc-art */
+#workskin .tb .pfp.pfp-luca.acc-art { background-image: url(https://images.squidge.org/images/2026/12/05/LucaTumblr.png); }
+#workskin .tb .handle.pfp-luca.acc-art::after { content: "gremlin-sketches"; }</code></pre>
+<p>Every line starts with <code>.tb</code>, the Tumblr part, so this account only ever shows on Tumblr. Like an alt, you write <code>acc-art</code> next to <code>pfp-luca</code> wherever that blog posts:</p>
+<pre><code>&lt;span class="pfp pfp-luca acc-art"&gt;&lt;/span&gt;
+&lt;span class="handle pfp-luca acc-art"&gt;&lt;/span&gt;</code></pre>
+<div class="mob tb post basics">
+  <p class="top">
+    <span class="avatar">
+      <span class="pfp pfp-luca acc-art"></span>
+    </span>
+    <span class="who">
+      <b><span class="handle pfp-luca acc-art"><span class="hide">gremlin-sketches</span></span></b>
+      <span class="detail">2h ago</span>
+    </span>
+  </p>
+  <div class="text">
+    <p>new sketch dump! mostly cats, one goalie</p>
+  </div>
+</div>
+
+<p>Good for a burner, a private Instagram, or a side blog that only lives on one app.</p>
+
 <h3 id="how">How a profile finds the right look</h3>
 <p>Think of <code>pfp-luca</code> as an address. It says "go to Luca", and it always starts at his main look. Then it checks for a more specific address, and uses the most specific one it can find. It's like "look in Texas" and "look in Austin, Texas": both are right, but Austin says exactly where to go.</p>
 <p>So in a tweet, <code>pfp-luca</code> first finds his main name, "Luca". Then it finds a line for Luca in a tweet, <code>.tw .name.pfp-luca</code>. That one's more specific, so the tweet shows "Luca | cat dad" instead.</p>
 <p>Two rules decide which line wins:</p>
 <ul>
   <li><strong>More dots beat fewer dots.</strong> Count the dots before the <code>{</code>. Each dot is one more level of detail. <code>.name.pfp-luca</code> has two and <code>.tw .name.pfp-luca</code> has three, so the tweet line wins.</li>
-  <li><strong>Same dots, the later line wins.</strong> When two lines have the same number of dots, the one further down the skin wins. On Ilya's phone, <code>.pov-ilya .name.pfp-luca</code> and <code>.name.pfp-luca.alt-juniors</code> both have three. The saved-as line comes later in Luca's profile, so he's still "Rookie" on Ilya's phone, even as <code>alt-juniors</code>. This means that if you want Ilya to have Luca saved under a different name in his old number, you need another dot (ie: <code>.pov-ilya</code>) for his juniors profile specifically. </li>
+  <li><strong>Same dots, the later line wins.</strong> When two lines have the same number of dots, the one further down the skin wins. On Ilya's phone, <code>.pov-ilya .name.pfp-luca</code> and <code>.name.pfp-luca.alt-juniors</code> both have three. The saved-as line comes later in Luca's profile, so he's still "Rookie" on Ilya's phone, even as <code>alt-juniors</code>. This means that if you want Ilya to have Luca saved under a different name in his old number, you need another dot (ie: <code>.pov-ilya</code>) for how ilya saved his juniors profile specifically. </li>
 </ul>
 <p>Some of the address comes from the box, and some you write yourself:</p>
 <table>
@@ -210,8 +278,6 @@
     <li><a href="#colour">Name colours, light and dark</a></li>
     <li><a href="#apps">One app at a time</a></li>
     <li><a href="#saved">Saved as: names on someone&#x27;s phone</a></li>
-    <li><a href="#alts">Generic alts</a></li>
-    <li><a href="#accounts">Extra accounts</a></li>
     <li><a href="#discord">Discord server tags</a></li>
     <li><a href="#ticks">Blue ticks</a></li>
     <li><a href="#tumblr">Tumblr: checkmarks and square pictures</a></li>
@@ -257,49 +323,6 @@
 <p>A picture works the same way. For a contact saved without a photo, take the picture away and give the circle a colour and letters:</p>
 <pre><code>#workskin .pov-ilya .pfp.pfp-luca { background-image: none; background-color: #3a7bd5; color: #000000; }
 #workskin .pov-ilya .pfp.pfp-luca::before { display: flex; content: "R"; }</code></pre>
-
-<h3 id="alts">Generic alts</h3>
-<p>A generic alt is a mini profile inside the profile, used in every app. It sits on top of the main look and only changes what you fill in: give it a new picture, and the name, handle and everything else stay the same. It can have a new picture (or a circle with initials), a different name, handle or name colour. Give each one <code>alt-</code> and a name, like <code>alt-1</code>, <code>alt-2</code>, or one you'll remember, like <code>alt-juniors</code>. Fill in only what's different. Everything else comes from the main profile.</p>
-<pre><code>#workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://example.com/juniors.jpg); }
-#workskin .pfp.pfp-luca.alt-juniors::before { display: none; }
-#workskin .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }
-#workskin .handle.pfp-luca.alt-juniors::after { content: "eismannluca"; }
-#workskin .wa .who.pfp-luca.alt-juniors, #workskin .wa .quote:has(.pfp-luca.alt-juniors) b, #workskin .dc .who.pfp-luca.alt-juniors, #workskin .dc .chat-name.pfp-luca.alt-juniors { color: #b52fff; }
-#workskin .wa .quote:has(.pfp-luca.alt-juniors) { border-left-color: #b52fff; }
-#workskin .wa.theme-dark .who.pfp-luca.alt-juniors, #workskin .wa.theme-dark .quote:has(.pfp-luca.alt-juniors) b, #workskin .dc.theme-dark .who.pfp-luca.alt-juniors, #workskin .dc.theme-dark .chat-name.pfp-luca.alt-juniors { color: #d48cff; }
-#workskin .wa.theme-dark .quote:has(.pfp-luca.alt-juniors) { border-left-color: #d48cff; }</code></pre>
-<p>In your HTML, add the alt name next to the profile name, from the point it changes. Everything before that keeps the main look:</p>
-<pre><code>&lt;span class="pfp pfp-luca alt-juniors"&gt;&lt;/span&gt;
-&lt;span class="name pfp-luca alt-juniors"&gt;&lt;/span&gt;</code></pre>
-<p>An alt can be different on one app as well. Add the app the same way as <a href="#apps">One app at a time</a>: <code>#workskin .tw .name.pfp-luca.alt-juniors::before</code></p>
-<p><strong>Older profiles:</strong> an older profile might use <code>alt-pfp1</code>, <code>alt-pfp2</code> and so on for a picture that changes. Those still work exactly as before, so there's no need to change them.</p>
-
-<h4>Alt or extra account?</h4>
-<p>It's up to you, and how you like to organise things. An alt is a mini profile used everywhere. An extra account (see the next section) is a mini alt for one app. Some ways to use them:</p>
-<ul>
-  <li><strong>A private side, everywhere.</strong> Rose has a public and a private account on every app. Instead of a second account on each app, she has one private alt, <code>alt-private</code>, so every private account shares the same picture and handle: <code>&lt;span class=&quot;handle pfp-rose alt-private&quot;&gt;&lt;/span&gt;</code>.</li>
-  <li><strong>Before and after.</strong> Luca's main look is from after the draft, with his NHL headshot and his blue tick. <code>alt-juniors</code> is him before it, with an older picture and no tick. One word in your HTML switches him between the two in every app.</li>
-  <li><strong>A new picture halfway through.</strong> If a character changes their picture partway through the fic, changing their profile would change it everywhere, including every chat you've already written. Put the new picture in an alt instead, and add the alt from the point it changes. You can still make a whole second profile for them, like <code>pfp-luca2</code>, if you'd rather, but then you have to copy everything else across too.</li>
-</ul>
-
-<h3 id="accounts">Extra accounts</h3>
-<p>A character can have more than one account on an app: a private one, a burner, a fan account, a work email. Give each extra account <code>acc-</code> and a name, like <code>acc-burner</code>, and write its lines with the app in them. Put them at the end of the profile:</p>
-<pre><code>#workskin .tw .pfp.pfp-luca.acc-burner, #workskin .tw-reply .pfp.pfp-luca.acc-burner, #workskin .twdm .pfp.pfp-luca.acc-burner, #workskin .twc12 .pfp.pfp-luca.acc-burner, #workskin .twc16 .pfp.pfp-luca.acc-burner { background-image: url(https://example.com/b.jpg); }
-#workskin .tw .name.pfp-luca.acc-burner::before, #workskin .tw-reply .name.pfp-luca.acc-burner::before, #workskin .twdm .name.pfp-luca.acc-burner::before, #workskin .twc12 .name.pfp-luca.acc-burner::before, #workskin .twc16 .name.pfp-luca.acc-burner::before { content: "hockey fan"; }
-#workskin .tw .handle.pfp-luca.acc-burner::after, #workskin .tw-reply .handle.pfp-luca.acc-burner::after, #workskin .twdm .handle.pfp-luca.acc-burner::after, #workskin .twc12 .handle.pfp-luca.acc-burner::after, #workskin .twc16 .handle.pfp-luca.acc-burner::after { content: "not_luca"; }</code></pre>
-<p>In your HTML, add the account name whenever that account is the one posting, and leave it off for their main account: <code>&lt;span class="handle pfp-luca acc-burner"&gt;&lt;/span&gt;</code></p>
-<ul>
-  <li>Anything you don't give the account comes from the main profile.</li>
-  <li>A second email address works the same way: <code>#workskin .email.pfp-yuna.acc-work::after { content: "Yuna@HollanderHockey.com"; }</code></li>
-  <li>An account on more than one app, like a fan account on Twitter/X and Instagram? Make it a generic alt instead: it works in every app.</li>
-</ul>
-<details>
-<summary>An alt and an account together</summary>
-<p>The two can go together, like <code>alt-juniors acc-discord</code> for the Discord account Luca had in his juniors years. The Profile Maker doesn't make these, so write the lines by hand at the end of the profile: the app, then the profile, the alt and the account, all joined up:</p>
-<pre><code>#workskin .dc .pfp.pfp-luca.alt-juniors.acc-discord { background-image: url(LINK); }
-#workskin .dc .name.pfp-luca.alt-juniors.acc-discord::before { content: "juniors_luca"; }</code></pre>
-<p>In your HTML, add both names: <code>&lt;span class="name pfp-luca alt-juniors acc-discord"&gt;&lt;/span&gt;</code>. Keep the app (<code>.dc</code>) in the line, or the account's own Discord lines can win instead. Anything you leave out comes from the account's own lines, then the alt, then the main profile.</p>
-</details>
 
 <h3 id="discord">Discord server tags</h3>
 <p>The little tag after a Discord name: an emoji, then 3 or 4 letters.</p>
