@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="megaskin.css?v=34a76398" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=b0cab1e5" id="creator-style-profiles">
+  <link rel="stylesheet" href="css/example-profiles.css?v=0d5facee" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -1469,9 +1469,9 @@
 
 <p><strong>17. A verified tick</strong></p>
 
-<pre><code>#workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }</code></pre>
+<pre><code>#workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after, #workskin .twc12 .who .name.pfp-luca::after, #workskin .twc16 .who .name.pfp-luca::after, #workskin .ig .who .handle.pfp-luca::after, #workskin .igdm .chat-name .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }</code></pre>
 
-<p>This puts the blue tick after Luca's name on Twitter/X, the same way Tumblr's checkmarks work: <code>padding-right</code> makes a space after the name, and the tick picture sits in it. For Instagram, where the tick goes after the handle, use <code>.ig .who .handle.pfp-luca::after</code> and <code>.igdm .chat-name .handle.pfp-luca::after</code>. To leave the tick off one account, add a line for that account's <code>acc-</code> name with <code>background-image: none; padding-right: 0;</code>, like Rose's private Instagram:</p>
+<p>This puts the blue tick after Luca's name on Twitter/X and Classic Twitter, and after his handle on Instagram, the same way Tumblr's checkmarks work: <code>padding-right</code> makes a space after the name, and the tick picture sits in it. On Instagram the tick goes after the handle, so those two use <code>.handle</code> instead of <code>.name</code>. To leave the tick off one account, add a line for that account's <code>acc-</code> name with <code>background-image: none; padding-right: 0;</code>, like Rose's private Instagram:</p>
 
 <pre><code>#workskin .ig .who .handle.pfp-rose.acc-private::after, #workskin .igdm .chat-name .handle.pfp-rose.acc-private::after { background-image: none; padding-right: 0; }</code></pre>
 
