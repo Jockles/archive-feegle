@@ -549,23 +549,26 @@
           for (var i = 0; i < lres.length; i++) { var m = x.match(lres[i][0]); if (m) return [x, lres[i][2], lres[i][1], m[1], m[2]]; }
           return null;
         });
-        if (lms.some(function (x) { return !x; }) || lms.some(function (x) { return x[2] !== lms[0][2] || x[3] !== lms[0][3] || x[4] !== lms[0][4]; })) return;
+        // one rule can cover several accounts or alts (each selector is read on its own), but only one kind of line
+        if (lms.some(function (x) { return !x; }) || lms.some(function (x) { return x[2] !== lms[0][2]; })) return;
         if (!/content:/.test(body)) return;
-        var lon2 = !/content:\s*none/.test(body), lk = lms[0][2] === "lock", lgs = [];
-        lms.forEach(function (x) { (x[1] === "both" ? ["tw", "ig"] : [x[1]]).forEach(function (y) { if (lgs.indexOf(y) < 0) lgs.push(y); }); });
-        if (lms[0][3] === "acc") {
-          if (lk) lgs.forEach(function (g) { account(lms[0][4], g).lock = lon2 ? "yes" : "no"; });
-          else account(lms[0][4], "tw").twlabel = lon2 ? content(body) : "";
-          return;
-        }
-        var lo = d;
-        if (lms[0][3] === "alt") {
-          var lam = ("alt-" + lms[0][4]).match(/\.?alt-(pfp-?(?=\d))?([a-z0-9-]+)/), ln = lam[1] ? lam[2].replace(/^-+/, "") : lam[2];
-          lo = d.alts.filter(function (x) { return x.n === ln; })[0];
-          if (!lo) { lo = { n: ln, mode: "", pic: "", col: "", ini: "", name: "", handle: "", namecol: "", namecoldark: "" }; if (lam[1]) lo.pre = "alt-" + lam[1]; d.alts.push(lo); }
-        }
-        if (lk) { lo.lock = lo.lock || {}; lgs.forEach(function (g) { lo.lock[g] = lon2; }); }
-        else lo.twlabel = lon2 ? content(body) : "";
+        var lon2 = !/content:\s*none/.test(body), lk = lms[0][2] === "lock";
+        lms.forEach(function (x) {
+          var lgs = x[1] === "both" ? ["tw", "ig"] : [x[1]];
+          if (x[3] === "acc") {
+            if (lk) lgs.forEach(function (g) { account(x[4], g).lock = lon2 ? "yes" : "no"; });
+            else account(x[4], "tw").twlabel = lon2 ? content(body) : "";
+            return;
+          }
+          var lo = d;
+          if (x[3] === "alt") {
+            var lam = ("alt-" + x[4]).match(/\.?alt-(pfp-?(?=\d))?([a-z0-9-]+)/), ln = lam[1] ? lam[2].replace(/^-+/, "") : lam[2];
+            lo = d.alts.filter(function (y) { return y.n === ln; })[0];
+            if (!lo) { lo = { n: ln, mode: "", pic: "", col: "", ini: "", name: "", handle: "", namecol: "", namecoldark: "" }; if (lam[1]) lo.pre = "alt-" + lam[1]; d.alts.push(lo); }
+          }
+          if (lk) { lo.lock = lo.lock || {}; lgs.forEach(function (g) { lo.lock[g] = lon2; }); }
+          else lo.twlabel = lon2 ? content(body) : "";
+        });
         return;
       }
       var am = first.match(/\.alt-(pfp-?(?=\d))?([a-z0-9-]+)/);
