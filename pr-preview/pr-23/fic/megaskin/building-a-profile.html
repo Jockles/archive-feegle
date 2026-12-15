@@ -66,6 +66,8 @@
     /* name colours: light, dark, and a Discord-only colour */
     #workskin .basics.theme-dark .who.pfp-luca { color: #008fff; }
     #workskin .basics.dccolour .who.pfp-luca { color: #0082df; }
+    /* wallpaper previews: a small swatch drawn with the real bg- word */
+    #workskin div.mob.wa.bp-swatch { width: 4em; min-width: 0; max-width: none; height: 2em; min-height: 0; margin: 0; padding: 0; border: 1px solid var(--rule); border-radius: 6px; box-shadow: none; }
     /* app-specific settings: Rose with a parody line, as in the code shown. The padlock examples use Rose's private account, and the flair is Luca's, from the example profiles. */
     #workskin .basics.tw .label.pfp-rose::after { content: "Parody account"; }
   </style>
@@ -108,10 +110,10 @@
 <p>One of the more annoying parts of building a workskin, in my experience, is the repetitive parts of making sure you've got the correct pictures, usernames, tags, and everything else associated with that character's account correct every single time they show up. If you're using a lot of one-off users in a long twitter thread this isn't so annoying, but if you're having your two main characters retweet each other dozens of times across twenty chapters, this gets harder to manage (and remember) exactly what parts go with which character without forgetting something.</p>
 <p>The profiles system is designed to make it easy: you know which character it is, so you only have to remember their name (which you hopefully can keep track of) for everything else to show up correctly: username, profile picture, verified ticks, server tag, etc etc. Less time spent double and triple checking that your html is correct, and more time checking for typos (alas, this skin can't solve that part of the writing process; there will always be one, and you will always see it approximately five minutes after hitting publish. I don't make the rules).</p>
 <h4 id="have-to">Do I <em>have</em> to?</h4>
-<p>Short answer: <strong>NO</strong>. There is space (and tutorial) to type every single detail that appears in your fic just using the HTML and the default styling rules. You can write a whole fic without using any profiles at all if you'd prefer. The profiles system is a shortcut that you might find useful, not a required step.</p>
+<p>Short answer: <strong>NO</strong>. There is space (and tutorial) to type every single detail that could appear in your fic just using the HTML and the default styling rules. You can write a whole fic without using any profiles at all if you'd prefer. The profiles system is a shortcut that you might find useful, not a required step.</p>
 <h4 id="best-way">What's the best way to do [xxx] for my character?</h4>
-<p>There are dozens of different ways to achieve every possible outcome that can be attained via the profile system. The only correct one is the one that makes sense in your own brain. If you set up your profiles in a way that means you successfully get the correct details in the correct part of your fic, then you've done everything correctly. Hopefully this page explains how each type of profile setting works well enough that you can figure out which way works best for you.</p>
-<p>You're very unlikely to use every single possible option in the profile for a single character. In fact, most character profiles will have fewer than 10 lines: The basics plus a couple of extra settings that are relevant to your fic (eg: twitter verified ticks, or discord server tag).</p>
+<p>There are multiple different ways to achieve every possible outcome that can be attained via the profile system. The only correct one is the one that makes sense in your own brain. If you set up your profiles in a way that means you successfully get the correct details in the correct part of your fic, then you've done everything correctly. Hopefully this page explains how each type of profile setting works well enough that you can figure out which way works best for you.</p>
+<p>You're very unlikely to use every single possible option in the profile for a single character. In fact, most character profiles will have fewer than 10 lines: The basics plus a couple of extra settings that are relevant to your fic (eg: twitter verified ticks, or a discord server tag).</p>
 <p>That said, if you do want to ask questions about this process, you're welcome to bother me on <a href="https://multishipperpirateking.tumblr.com">Tumblr</a>, or you can leave some contact details in the <a href="feedback.html">Feedback Form</a> if you'd rather another way (email, discord, and reddit are all I've got, soz).</p>
 <h3 id="where">Where profiles go</h3>
 <p>It's recommended that you paste your profiles <strong>at the end of your workskin</strong> once you've made them. This means you can keep adding to them and they won't accidentally interfere with any other parts of the skin. The various builders start each character block with a comment like <code>/* PROFILE: Luca */</code> so that you can find them when you're editing your skin as a big css file, but comments like that disappear when pasted in AO3, so keeping your profiles at the end also makes them easier to find when needed.</p>
@@ -141,7 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 <h3 id="basics">The basic profile</h3>
-<p>Every profile starts with the basics. Fill these in and your character looks right in every app. You never need more than this to use profiles. Everything else on this page is an extra you can add if your story needs it.</p>
+<p>Every profile starts with the basics. Fill these in and your character has a complete look in every app that you might use. You never need more than this to use profiles. Everything else on this page is an extra you can add if your story needs it.</p>
 <p>Here are Luca's basics:</p>
 <pre><code>/* PROFILE: Luca */
 #workskin .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
@@ -290,7 +292,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <details>
 <summary>Profiles aren't just for people</summary>
-<p>A profile works anywhere that needs a profile picture, not just for characters. If a group chat turns up a lot, like the Centaurs one above, you can give it a profile too, so you only set its picture and name once.</p>
+<p>A profile works anywhere that needs a profile picture/name/handle, not just for characters. If a group chat turns up a lot, like the Centaurs one above, you can give it a profile too, so you only set its picture and name once.</p>
 <pre><code>/* PROFILE: Centaurs */
 #workskin .pfp.pfp-centaurs { background-color: #b3122e; color: #FFF; }
 #workskin .pfp.pfp-centaurs::before { content: "OC"; }
@@ -304,7 +306,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <details>
 <summary>Options for the picture in a profile</summary>
-<p>There are three ways to fill his circle:</p>
+<p>There are three ways to fill a profile picture:</p>
 <ul>
   <li><strong>A picture.</strong> Paste a link to the picture (ending in .jpg or .png), like the first line above.</li>
   <li><strong>A blank circle.</strong> Just a colour, no picture:</li>
@@ -421,7 +423,7 @@ document.addEventListener("DOMContentLoaded", function () {
 #workskin .wa.theme-dark .who.pfp-luca,
 #workskin .wa.theme-dark .quote:has(.pfp-luca) b { color: #008fff; }
 #workskin .wa.theme-dark .quote:has(.pfp-luca) { border-left-color: #008fff; }</code></pre>
-<p>The dark lines are the light lines with <code>.theme-dark</code> added to the app part (<code>.wa.theme-dark</code>), and a lighter colour. With no dark lines, the light colour shows in dark mode too.</p>
+<p>The dark lines are copies of the default lines with <code>.theme-dark</code> added to the app part (<code>.wa.theme-dark</code>), and a lighter colour. With no dark lines, the light colour shows in dark mode too.</p>
 <p>In your HTML, a chat is in dark mode when its top line has <code>theme-dark</code>: <code>&lt;div class="mob wa theme-dark"&gt;</code>. Luca's messages don't change.</p>
 <div class="mob wa basics">
   <div class="mob-body">
@@ -462,7 +464,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <p>Luca's name is navy on WhatsApp, but a brighter blue on Discord, where it's his role colour. A Discord-only colour adds the <code>.dc</code> lines again with the new colour:</p>
 <pre><code>#workskin .dc .who.pfp-luca,
 #workskin .dc .chat-name.pfp-luca { color: #0082df; }</code></pre>
-<p>This comes after the main colour line, so it wins on Discord (same dots, the later line wins). Luca's dark line only has <code>.wa</code> in it, so his Discord blue stays the same in dark mode too. For a different Discord colour in dark mode, add a <code>.dc.theme-dark</code> line after it, the same way as the WhatsApp one.</p>
+<p>This comes after the main colour line, so it wins on Discord (same dots, the later line wins - see <a href="#how">‘how a profile finds a look’</a> at the bottom to understand dots). Luca's dark line only has <code>.wa</code> in it, so his Discord blue stays the same in dark mode too. For a different Discord colour in dark mode, add a <code>.dc.theme-dark</code> line after it, the same way as the WhatsApp one.</p>
 <div class="mob dc basics dccolour">
   <div class="mob-body">
     <div class="row">
@@ -495,7 +497,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </details>
 
 <h3 id="apps">Different things in different apps</h3>
-<p>A character might use a different picture or name on different apps. Luca is "Luca" in his texts, but on Twitter he's "Luca Haas | Ottawa Centaurs", and his Instagram has a different picture. You don't need a new profile for that: just add the app's part to the front of the line.</p>
+<p>A character might use a different picture or name on different apps. Luca is "Luca" in his texts, but on Twitter he's "Luca Haas | Ottawa Centaurs", and his Instagram has a different picture again. You don't need a new profile for that: just add the app's part to the front of the line.</p>
 <p>Here are Luca's Twitter lines:</p>
 <pre><code>#workskin .tw .pfp.pfp-luca,
 #workskin .tw-reply .pfp.pfp-luca,
@@ -622,11 +624,11 @@ document.addEventListener("DOMContentLoaded", function () {
 <pre><code>#workskin .tb .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-2.png); padding-right: 2.15em; }</code></pre>
 <p><strong>Discord</strong> (<code>.dc</code>)</p>
 <ul>
-  <li><strong>Server tag</strong>, as letters (with an emoji if you like):</li>
+  <li><strong>Server tag</strong>, as an emoji with letters:</li>
 </ul>
 <pre><code>#workskin .dc .dc-tag.pfp-luca::before { content: "\1F431\20 CATS"; }</code></pre>
 <ul>
-  <li>Or a server tag with a little picture:</li>
+  <li>Or a server tag with a picture and letters:</li>
 </ul>
 <pre><code>#workskin .dc .dc-tag.pfp-luca { background-image: url(https://...); padding-left: 1.125rem; }</code></pre>
 <ul>
@@ -655,7 +657,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <h4 id="backgrounds">Phone Backgrounds</h4>
 <p>Some apps allow the setting of custom backgrounds on the messaging window. These can also be set in the profile, and can be a good way to show your reader whose phone they're looking at</p>
-<p>WhatsApp, Twitter/X DMs and Instagram DMs can each have their own wallpaper. Each one is a line with the app, then <code>pov-</code> and the phone owner's profile name:</p>
+<p>WhatsApp, Twitter/X DMs and Instagram DMs can each have their own wallpaper in this skin. Each one is a line with the app, then <code>pov-</code> and the phone owner's profile name:</p>
 <pre><code>#workskin .mob.wa.pov-luca { background: linear-gradient(#fdf1d6, #f6d5c2); }
 #workskin .mob.twdm.pov-luca { background: linear-gradient(#72fa78, #008e00); }
 #workskin .mob.igdm.pov-luca { background: #dfeaf6; }</code></pre>
@@ -679,7 +681,29 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </div>
 
-<p>With no wallpaper in the profile, WhatsApp shows its own doodle wallpaper, in the light or dark version to match the theme, and Twitter/X and Instagram DMs show their plain background. A profile wallpaper stays the same in light and dark mode, so pick one that suits the theme you use. A <code>bg-</code> word on one chat (like <code>bg-sky</code>) still beats the profile's wallpaper for that chat.</p>
+<p>With no wallpaper in the profile, WhatsApp shows its own doodle wallpaper, in the light or dark version to match the theme, and Twitter/X and Instagram DMs show their plain background. A profile wallpaper stays the same in light and dark mode, so pick one that suits the theme your character uses.</p>
+<p>A few background gradients are setup as defaults to pick if you don't want to define your own. These are as follows:</p>
+<table class="bp-table">
+  <thead><tr><th>Preview</th><th>Name</th><th>Colour</th></tr></thead>
+  <tbody>
+    <tr><td><div class="mob wa bg-beige bp-swatch"></div></td><td><code>bg-beige</code></td><td>pale beige</td></tr>
+    <tr><td><div class="mob wa bg-white bp-swatch"></div></td><td><code>bg-white</code></td><td>white</td></tr>
+    <tr><td><div class="mob wa bg-sage bp-swatch"></div></td><td><code>bg-sage</code></td><td>pale sage green</td></tr>
+    <tr><td><div class="mob wa bg-sky bp-swatch"></div></td><td><code>bg-sky</code></td><td>pale sky blue</td></tr>
+    <tr><td><div class="mob wa bg-blush bp-swatch"></div></td><td><code>bg-blush</code></td><td>pale pink</td></tr>
+    <tr><td><div class="mob wa bg-lilac bp-swatch"></div></td><td><code>bg-lilac</code></td><td>pale lilac</td></tr>
+    <tr><td><div class="mob wa bg-slate bp-swatch"></div></td><td><code>bg-slate</code></td><td>dark slate grey</td></tr>
+    <tr><td><div class="mob wa bg-navy bp-swatch"></div></td><td><code>bg-navy</code></td><td>very dark navy</td></tr>
+    <tr><td><div class="mob wa bg-forest bp-swatch"></div></td><td><code>bg-forest</code></td><td>very dark green</td></tr>
+    <tr><td><div class="mob wa bg-plum bp-swatch"></div></td><td><code>bg-plum</code></td><td>very dark plum</td></tr>
+    <tr><td><div class="mob wa bg-black bp-swatch"></div></td><td><code>bg-black</code></td><td>black</td></tr>
+    <tr><td><div class="mob wa bg-sunset bp-swatch"></div></td><td><code>bg-sunset</code></td><td>yellow to orange gradient</td></tr>
+    <tr><td><div class="mob wa bg-ocean bp-swatch"></div></td><td><code>bg-ocean</code></td><td>light blue to deep blue gradient</td></tr>
+    <tr><td><div class="mob wa bg-night bp-swatch"></div></td><td><code>bg-night</code></td><td>dark grey gradient</td></tr>
+    <tr><td><div class="mob wa bg-dusk bp-swatch"></div></td><td><code>bg-dusk</code></td><td>purple to deep purple gradient</td></tr>
+  </tbody>
+</table>
+<p>A <code>bg-</code> word on one chat (like <code>bg-sky</code>) still beats the profile's wallpaper for that chat.</p>
 
 <h3 id="saved">Saved as: names on someone's phone</h3>
 <p>When a chat happens on one character's phone, everyone else shows up the way that character has them saved. Shane has Luca saved as "Luca (Ilya's Rookie)", Ilya has him as "Rookie", and Rose has him as "The baby".</p>
