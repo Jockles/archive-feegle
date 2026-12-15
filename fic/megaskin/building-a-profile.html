@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="megaskin.css?v=a1fa5210">
-  <link rel="stylesheet" href="css/example-profiles.css?v=2763d78e">
+  <link rel="stylesheet" href="css/example-profiles.css?v=c518e3ef">
   <style>
     /* The basic profile demos show only Luca's basic lines, not the extras from his full example profile. */
     #workskin .basics .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); background-color: transparent; border-radius: 50%; }
@@ -48,11 +48,9 @@
     /* name colours: light, dark, and a Discord-only colour */
     #workskin .basics.theme-dark .who.pfp-luca { color: #008fff; }
     #workskin .basics.dccolour .who.pfp-luca { color: #0082df; }
-    /* app-specific settings: Rose with a padlock and a parody line, Rose's Instagram padlock, and Luca's r/hockey flair, as in the code shown */
-    #workskin .basics.tw .tw-handle:has(> .handle.pfp-rose) ~ .time::before { content: ""; }
+    /* app-specific settings: Rose with a parody line, and Luca's r/hockey flair, as in the code shown. The padlock examples use Rose's private account from the example profiles. */
     #workskin .basics.tw .label.pfp-rose::after { content: "Parody account"; }
-    #workskin .basics.ig .who:has(> .handle.pfp-rose)::after { content: ""; }
-    #workskin .basics.flair-hockey .label.pfp-luca::after { content: "Center"; }
+    #workskin .basics.flair-hockey .label.pfp-luca::after { content: "Player"; }
   </style>
 </head>
 <body>
@@ -547,13 +545,25 @@ document.addEventListener("DOMContentLoaded", function () {
 <pre><code>#workskin .tw .label.pfp-rose::after,
 #workskin .tw-reply .label.pfp-rose::after { content: "Parody account"; }</code></pre>
 <p>Keep the <code>.tw</code> and <code>.tw-reply</code> in front: the same label spot is Reddit's flair, so without them the words would show up there too.</p>
+<div class="mob tw post">
+  <p class="top">
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-rose acc-private"></span>
+    </span><span class="hide"> </span>
+    <span class="who"><span class="name pfp-rose acc-private"><span class="hide">Rose</span></span></span>
+    <span class="tw-handle"><span class="handle pfp-rose acc-private"><span class="hide">@rosieafterdark (private account)</span></span></span>
+    <span class="time">· 2h</span>
+    <span class="label pfp-rose acc-private"></span>
+  </p>
+  <p class="text">someone is running a parody of me and it's funnier than I am. I'm not even mad</p>
+</div>
 <div class="mob tw post basics">
   <p class="top">
     <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-rose"></span>
     </span><span class="hide"> </span>
     <span class="who"><span class="name pfp-rose"><span class="hide">Rose Landry (parody account)</span></span></span>
-    <span class="tw-handle"><span class="handle pfp-rose"><span class="hide">@RoseLandry (private account)</span></span></span>
+    <span class="tw-handle"><span class="handle pfp-rose"><span class="hide">@RoseLandry</span></span></span>
     <span class="time">· 4h</span>
     <span class="label pfp-rose"></span>
   </p>
@@ -567,20 +577,20 @@ document.addEventListener("DOMContentLoaded", function () {
 <pre><code>#workskin .ig .who .handle.pfp-luca::after,
 #workskin .igdm .chat-name .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }</code></pre>
 <ul>
-  <li><strong>Private account padlock</strong>, after the name and tick, again with no extra HTML:</li>
+  <li><strong>Private account padlock</strong>, after the name, again with no extra HTML:</li>
 </ul>
 <pre><code>#workskin .ig .who:has(&gt; .handle.pfp-rose)::after,
 #workskin .igdm .chat-name:has(&gt; .handle.pfp-rose)::after { content: ""; }</code></pre>
-<div class="mob ig post basics">
+<div class="mob ig post">
   <p class="top">
     <span class="menu ic ic-ig-lines">&#8801;</span>
     <span class="avatar"><span class="hide">Profile picture </span>
-      <span class="pfp pfp-rose"></span>
+      <span class="pfp pfp-rose acc-private"></span>
     </span><span class="hide">, </span>
-    <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry (private account)</span></span></span><span class="hide"> - </span>
+    <span class="who"><span class="handle pfp-rose acc-private"><span class="hide">rosie.after.dark (private account)</span></span></span><span class="hide"> - </span>
     <span>Ottawa, Ontario</span>
   </p>
-  <p class="caption"><b>RoseLandry</b> cheapest seats in the house and still the best night of my week</p>
+  <p class="caption"><b>rosie.after.dark</b> cheapest seats in the house and still the best night of my week</p>
   <p class="time">2 hours ago</p>
 </div>
 
@@ -607,16 +617,16 @@ document.addEventListener("DOMContentLoaded", function () {
 </ul>
 <p><strong>Reddit</strong> (<code>.rd</code>, <code>.rd-feed</code>)</p>
 <ul>
-  <li><strong>User flair</strong>, one per subreddit. The subreddit's word goes on the box (<code>&lt;div class="mob rd flair-hockey"&gt;</code>), so Luca can be "Center" in r/hockey and something else in r/AO3:</li>
+  <li><strong>User flair</strong>, one per subreddit. The subreddit's word goes on the box (<code>&lt;div class="mob rd flair-hockey"&gt;</code>), so Luca can be "Player" in r/hockey and “Writer” in r/HRPF:</li>
 </ul>
-<pre><code>#workskin .flair-hockey .label.pfp-luca::after { content: "Center"; }
+<pre><code>#workskin .flair-hockey .label.pfp-luca::after { content: "Player"; }
 #workskin .flair-ao3 .label.pfp-luca::after { content: "fic writer"; background-color: #990000; color: #ffffff; }</code></pre>
 <p>It uses the same label spot as Twitter's fan line, after the name:</p>
-<pre><code>&lt;span class="label pfp-luca"&gt;&lt;span class="hide"&gt; Flair: Center&lt;/span&gt;&lt;/span&gt;</code></pre>
+<pre><code>&lt;span class="label pfp-luca"&gt;&lt;span class="hide"&gt; Flair: Player&lt;/span&gt;&lt;/span&gt;</code></pre>
 <p>The colours are optional. With no line for a subreddit, no flair shows.</p>
 <div class="mob rd flair-hockey basics">
   <div class="comment">
-    <p class="top"><span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-luca"></span></span><span class="hide"> </span><span class="who"><span class="handle pfp-luca"><span class="hide">u/HaasyLucaa</span></span></span><span class="hide"> </span><span class="label pfp-luca"><span class="hide"> Flair: Center</span></span><span class="hide"> &#183; </span><span class="detail">3h</span></p>
+    <p class="top"><span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-luca"></span></span><span class="hide"> </span><span class="who"><span class="handle pfp-luca"><span class="hide">u/HaasyLucaa</span></span></span><span class="hide"> </span><span class="label pfp-luca"><span class="hide"> Flair: Player</span></span><span class="hide"> &#183; </span><span class="detail">3h</span></p>
     <div class="main"><p>can confirm, we're very good. very humble too</p></div>
   </div>
 </div>

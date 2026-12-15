@@ -1690,26 +1690,52 @@
 
 <pre><code>#workskin .tw .label.pfp-rose::after, #workskin .tw-reply .label.pfp-rose::after { content: "Parody account"; }</code></pre>
 
-<p>Both are only pictures and words drawn by the skin, so for readers with the workskin off, add them to the hidden name and handle: <code>&lt;span class="hide"&gt;@RoseLandry (private account)&lt;/span&gt;</code>.</p>
+<p>Both are only pictures and words drawn by the skin, so for readers with the workskin off, add them to the hidden name and handle: <code>&lt;span class="hide"&gt;@rosieafterdark (private account)&lt;/span&gt;</code>.</p>
 
-<p>Rose has a parody account, <code>acc-parody</code>, with both lines in her profile (see <a href="core-css.html#heading">More Than One Account on the Same App</a>). It keeps her name, handle and blue tick, so this account is verified, private and a parody all at once:</p>
+<p>Rose has two extra accounts on Twitter/X (see <a href="core-css.html#heading">More Than One Account on the Same App</a>). Her private account, <code>acc-private</code>, has the padlock line in her profile, with its own name and handle and no blue tick. Her parody account, <code>acc-parody</code>, has the "Parody account" line, and keeps her name, handle and blue tick:</p>
 
 <div class="tw-feed app">
   <div class="app-screen">
     <div class="mob tw post">
       <p class="top">
         <span class="avatar"><span class="hide">Profile picture </span>
+          <span class="pfp pfp-rose acc-private"></span>
+        </span><span class="hide"> </span>
+        <span class="who"><span class="name pfp-rose acc-private"><span class="hide">Rose</span></span></span>
+        <span class="tw-handle"><span class="handle pfp-rose acc-private"><span class="hide">@rosieafterdark (private account)</span></span></span>
+        <span class="time">· 2h</span>
+        <span class="label pfp-rose acc-private"></span>
+      </p>
+      <p class="text">someone is running a parody of me and it's funnier than I am. I'm not even mad</p>
+      <div class="stats">
+        <p class="stat comments"><span class="ic ic-tw-reply">&#9993;</span> 1<span class="hide"> replies</span></p>
+        <p class="stat reposts locked">
+          <span class="ic ic-tw-repost">&#8644;</span><span class="hide"> Repost</span>
+        </p>
+        <p class="stat likes"><span class="ic ic-tw-like">&#9825;</span> 9<span class="hide"> likes</span></p>
+        <p class="stat views"><span class="ic ic-tw-views">&#128202;</span> 40<span class="hide"> views</span></p>
+        <details class="stat bookmarks right tog">
+          <summary><span class="ic ic-tw-bookmark">&#128278;</span><span class="hide"> Bookmark</span></summary>
+        </details>
+        <p class="stat shares right">
+          <span class="ic ic-tw-share">&#8679;</span><span class="hide"> Share</span>
+        </p>
+      </div>
+    </div>
+    <div class="mob tw post">
+      <p class="top">
+        <span class="avatar"><span class="hide">Profile picture </span>
           <span class="pfp pfp-rose acc-parody"></span>
         </span><span class="hide"> </span>
         <span class="who"><span class="name pfp-rose acc-parody"><span class="hide">Rose Landry (parody account)</span></span></span>
-        <span class="tw-handle"><span class="handle pfp-rose acc-parody"><span class="hide">@RoseLandry (private account)</span></span></span>
+        <span class="tw-handle"><span class="handle pfp-rose acc-parody"><span class="hide">@RoseLandry</span></span></span>
         <span class="time">· 4h</span>
         <span class="label pfp-rose acc-parody"></span>
       </p>
       <p class="text">yes I'm verified. no I'm not her. please stop asking me to get you into the gala</p>
       <div class="stats">
         <p class="stat comments"><span class="ic ic-tw-reply">&#9993;</span> 12<span class="hide"> replies</span></p>
-        <p class="stat reposts locked">
+        <p class="stat reposts">
           <span class="ic ic-tw-repost">&#8644;</span><span class="hide"> Repost</span>
         </p>
         <p class="stat likes"><span class="ic ic-tw-like">&#9825;</span> 96<span class="hide"> likes</span></p>
@@ -1726,22 +1752,49 @@
 </div>
 
 <details>
-<summary>The full HTML for this post</summary>
+<summary>The full HTML for these posts</summary>
 
 <pre><code>&lt;div class="mob tw post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="pfp pfp-rose acc-private"&gt;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="who"&gt;&lt;span class="name pfp-rose acc-private"&gt;&lt;span class="hide"&gt;Rose&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tw-handle"&gt;&lt;span class="handle pfp-rose acc-private"&gt;&lt;span class="hide"&gt;@rosieafterdark (private account)&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="time"&gt;· 2h&lt;/span&gt;
+    &lt;span class="label pfp-rose acc-private"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="text"&gt;someone is running a parody of me and it's funnier than I am. I'm not even mad&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="stat comments"&gt;&lt;span class="ic ic-tw-reply"&gt;&amp;#9993;&lt;/span&gt; 1&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat reposts locked"&gt;
+      &lt;span class="ic ic-tw-repost"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; Repost&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-tw-like"&gt;&amp;#9825;&lt;/span&gt; 9&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat views"&gt;&lt;span class="ic ic-tw-views"&gt;&amp;#128202;&lt;/span&gt; 40&lt;span class="hide"&gt; views&lt;/span&gt;&lt;/p&gt;
+    &lt;details class="stat bookmarks right tog"&gt;
+      &lt;summary&gt;&lt;span class="ic ic-tw-bookmark"&gt;&amp;#128278;&lt;/span&gt;&lt;span class="hide"&gt; Bookmark&lt;/span&gt;&lt;/summary&gt;
+    &lt;/details&gt;
+    &lt;p class="stat shares right"&gt;
+      &lt;span class="ic ic-tw-share"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="mob tw post"&gt;
   &lt;p class="top"&gt;
     &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
       &lt;span class="pfp pfp-rose acc-parody"&gt;&lt;/span&gt;
     &lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="who"&gt;&lt;span class="name pfp-rose acc-parody"&gt;&lt;span class="hide"&gt;Rose Landry (parody account)&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-    &lt;span class="tw-handle"&gt;&lt;span class="handle pfp-rose acc-parody"&gt;&lt;span class="hide"&gt;@RoseLandry (private account)&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tw-handle"&gt;&lt;span class="handle pfp-rose acc-parody"&gt;&lt;span class="hide"&gt;@RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
     &lt;span class="time"&gt;· 4h&lt;/span&gt;
     &lt;span class="label pfp-rose acc-parody"&gt;&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="text"&gt;yes I'm verified. no I'm not her. please stop asking me to get you into the gala&lt;/p&gt;
   &lt;div class="stats"&gt;
     &lt;p class="stat comments"&gt;&lt;span class="ic ic-tw-reply"&gt;&amp;#9993;&lt;/span&gt; 12&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
-    &lt;p class="stat reposts locked"&gt;
+    &lt;p class="stat reposts"&gt;
       &lt;span class="ic ic-tw-repost"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; Repost&lt;/span&gt;
     &lt;/p&gt;
     &lt;p class="stat likes"&gt;&lt;span class="ic ic-tw-like"&gt;&amp;#9825;&lt;/span&gt; 96&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
