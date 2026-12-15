@@ -1,6 +1,6 @@
 /* >>>>>>>>>> MODULE: Reddit (start) >>>>>>>>>> */
 
-/* ---------- MODULE: REDDIT   (classes: rd, rd-feed, comment) ---------- */
+/* ---------- MODULE: REDDIT   (classes: rd, rd-feed, comment, flair, flair-<subreddit> on the box) ---------- */
 
 /* Reddit's phone app, light or dark. It works with just the core.
    A thread: <div class="mob rd app"> with a header, the app-screen (the post, then the comments) and a footer.
