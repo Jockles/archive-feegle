@@ -4571,16 +4571,6 @@
   background-position: left center;
   background-size: 1em 1em;
 }
-   (or "Parody account") puts it under their name in every tweet, with the mask in front. With no line, nothing shows.
-   It's only drawn by the skin, so for the skin-off reading add it to the hidden name: <span class="hide">Rose Landry (fan account)</span> */
-#workskin .tw .label,
-#workskin .tw-reply .label {
-  padding-left: 1.2em;
-  background-image: url(https://images.squidge.org/images/2026/11/17/tw-fan-mask.png);
-  background-repeat: no-repeat;
-  background-position: left center;
-  background-size: 1em 1em;
-}
 
 /* a tweet on its own, or the first tweet of a reply chain, is an opened tweet: the row wraps, so the name takes the whole first line, the @handle and time go on a second line under it, and a fan account line goes under them. The picture is pinned to the left of all three. */
 #workskin .tw .top {
