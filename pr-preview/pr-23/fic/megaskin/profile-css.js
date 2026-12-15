@@ -790,5 +790,5 @@
     });
   }
 
-  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, ink: ink, LABEL_ICONS: LABEL_ICONS, initials: initialsOf, unstr: unstr, ALT: ALT, altName: altName, url: url, pic: picture, dropProfiles: dropProfiles, WALLS: WALLS };
+  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, ink: ink, LABEL_ICONS: LABEL_ICONS, LABEL_MASK: LABEL_MASK, initials: initialsOf, unstr: unstr, ALT: ALT, altName: altName, url: url, pic: picture, dropProfiles: dropProfiles, WALLS: WALLS };
 })();
