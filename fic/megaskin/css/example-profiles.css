@@ -21,12 +21,12 @@
 #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #0082df; }
 #workskin .dc .dc-tag.pfp-luca::before { content: "\1F431\20 CATS"; }
 #workskin .name.pfp-luca::before { content: "Luca"; }
-#workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before, #workskin .twc12 .name.pfp-luca::before, #workskin .twc16 .name.pfp-luca::before { content: "Luca | cat dad"; }
-#workskin .ig .name.pfp-luca::before, #workskin .igdm .name.pfp-luca::before { content: "Luca and the Cats"; }
+#workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before, #workskin .twc12 .name.pfp-luca::before, #workskin .twc16 .name.pfp-luca::before { content: "Luca Haas | Ottawa Centaurs"; }
+#workskin .ig .name.pfp-luca::before, #workskin .igdm .name.pfp-luca::before { content: "Luca Haas"; }
 #workskin .dc .name.pfp-luca::before { content: "lucaaa"; }
 #workskin .handle.pfp-luca::after { content: "HaasyLucaa"; }
-#workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after, #workskin .twc12 .handle.pfp-luca::after, #workskin .twc16 .handle.pfp-luca::after { content: "luca_tweets"; }
-#workskin .ig .handle.pfp-luca::after, #workskin .igdm .handle.pfp-luca::after { content: "luca.grams"; }
+#workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after, #workskin .twc12 .handle.pfp-luca::after, #workskin .twc16 .handle.pfp-luca::after { content: "LucaHaasOfficial"; }
+#workskin .ig .handle.pfp-luca::after, #workskin .igdm .handle.pfp-luca::after { content: "EisHaasyL"; }
 #workskin .tb .handle.pfp-luca::after { content: "luca-blogs-things"; }
 #workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
 /* Luca's generic alt: alt-juniors */
