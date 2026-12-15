@@ -32,11 +32,11 @@
     #workskin .basics .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); background-color: transparent; border-radius: 50%; }
     #workskin .basics .pfp.pfp-luca::before { display: none; }
     #workskin .basics .name.pfp-luca::before { content: "Luca"; }
-    #workskin .basics .handle.pfp-luca::after { content: "luca"; }
+    #workskin .basics .handle.pfp-luca::after { content: "HaasyLucaa"; }
     #workskin .basics .who .name.pfp-luca::after, #workskin .basics .chat-name .name.pfp-luca::after, #workskin .basics .who .handle.pfp-luca::after, #workskin .basics .chat-name .handle.pfp-luca::after { background-image: none; padding-right: 0; }
-    #workskin .basics .email.pfp-luca::after { content: "luca@example.com"; }
-    #workskin .basics .who.pfp-luca, #workskin .basics .quote:has(.pfp-luca) b, #workskin .basics .chat-name.pfp-luca { color: #1f9e89; }
-    #workskin .basics .quote:has(.pfp-luca) { border-left-color: #1f9e89; }
+    #workskin .basics .email.pfp-luca::after { content: "Haasy@gmail.com"; }
+    #workskin .basics .who.pfp-luca, #workskin .basics .quote:has(.pfp-luca) b, #workskin .basics .chat-name.pfp-luca { color: #001e5b; }
+    #workskin .basics .quote:has(.pfp-luca) { border-left-color: #001e5b; }
     #workskin .basics.blank .pfp.pfp-luca, #workskin .basics.initials .pfp.pfp-luca { background-image: none; background-color: #e8734a; color: #000000; }
     #workskin .basics.initials .pfp.pfp-luca::before { display: flex; content: "LH"; }
     .fic .plain-html { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -51,9 +51,8 @@
     #workskin .basics.savedpic .pfp.pfp-luca { background-image: none; background-color: #3a7bd5; color: #000000; }
     #workskin .basics.savedpic .pfp.pfp-luca::before { display: flex; content: "R"; }
     /* name colours: light, dark, and a Discord-only colour */
-    #workskin .basics.theme-dark .who.pfp-luca { color: #5fd4bd; }
-    #workskin .basics.dccolour .who.pfp-luca { color: #e8734a; }
-    #workskin .basics.dccolour.theme-dark .who.pfp-luca { color: #f29b7a; }
+    #workskin .basics.theme-dark .who.pfp-luca { color: #008fff; }
+    #workskin .basics.dccolour .who.pfp-luca { color: #0082df; }
   </style>
 </head>
 <body>
@@ -118,10 +117,10 @@ document.addEventListener("DOMContentLoaded", function () {
 <pre><code>/* PROFILE: Luca */
 #workskin .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
 #workskin .name.pfp-luca::before { content: "Luca"; }
-#workskin .handle.pfp-luca::after { content: "luca"; }
-#workskin .email.pfp-luca::after { content: "luca@example.com"; }
-#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }
-#workskin .wa .quote:has(.pfp-luca) { border-left-color: #1f9e89; }</code></pre>
+#workskin .handle.pfp-luca::after { content: "HaasyLucaa"; }
+#workskin .email.pfp-luca::after { content: "Haasy@gmail.com"; }
+#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #001e5b; }
+#workskin .wa .quote:has(.pfp-luca) { border-left-color: #001e5b; }</code></pre>
 <p>Line by line:</p>
 <ul>
   <li><strong><code>/* PROFILE: Luca */</code></strong> is just a label, so you (and the Profile Maker) can find where Luca's profile starts. It doesn't change anything.</li>
@@ -130,7 +129,7 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><strong>The name:</strong> <code>.name.pfp-luca</code> is his name, wherever a name shows.</li>
   <li><strong>The handle:</strong> <code>.handle.pfp-luca</code> is his username on apps which have user handles, like Twitter or Reddit. The various apps add parts like @ or u/ where it's needed.</li>
   <li><strong>The email address:</strong> <code>.email.pfp-luca</code> is his address in the email apps.</li>
-  <li><strong>The name colour:</strong> the last two lines colour his name in WhatsApp groups and on Discord, and the line beside a message that quotes him. They look long, but it's one colour (<code>#1f9e89</code>) used in a few places.</li>
+  <li><strong>The name colour:</strong> the last two lines colour his name in WhatsApp groups and on Discord, and the line beside a message that quotes him. They look long, but it's one colour (<code>#001e5b</code>) used in a few places.</li>
 </ul>
 <p>In your HTML, just add his class next to the part:</p>
 <pre><code>&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
@@ -143,7 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <span class="pfp pfp-luca"></span>
     </span><span class="hide"> </span>
     <span class="who"><span class="name pfp-luca"><span class="hide">Luca</span></span></span>
-    <span class="tw-handle"><span class="handle pfp-luca"><span class="hide">@luca</span></span></span>
+    <span class="tw-handle"><span class="handle pfp-luca"><span class="hide">@HaasyLucaa</span></span></span>
     <span class="time">· 2h</span>
   </p>
   <p class="text">the cats have learned to open the treat cupboard</p>
@@ -156,7 +155,7 @@ document.addEventListener("DOMContentLoaded", function () {
       &lt;span class="<strong><u><em>pfp</em></u></strong> <strong><u>pfp-luca</u></strong>"&gt;&lt;/span&gt;
     &lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
     &lt;span class="who"&gt;&lt;span class="<strong><u><em>name</em></u></strong> <strong><u>pfp-luca</u></strong>"&gt;&lt;span class="hide"&gt;Luca&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-    &lt;span class="tw-handle"&gt;&lt;span class="<strong><u><em>handle</em></u></strong> <strong><u>pfp-luca</u></strong>"&gt;&lt;span class="hide"&gt;@luca&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tw-handle"&gt;&lt;span class="<strong><u><em>handle</em></u></strong> <strong><u>pfp-luca</u></strong>"&gt;&lt;span class="hide"&gt;@HaasyLucaa&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
     &lt;span class="time"&gt;· 2h&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="text"&gt;the cats have learned to open the treat cupboard&lt;/p&gt;
@@ -232,11 +231,11 @@ document.addEventListener("DOMContentLoaded", function () {
 <h3 id="colour">Name colours, light and dark</h3>
 <p>The name colour in the basic profile is the default, and it's the one that shows in light mode. Some colours that read well on a white chat are hard to read on a dark one, so you can give a character a second colour just for dark mode.</p>
 <p>Here's Luca's light colour from his basics, and the dark one added under it:</p>
-<pre><code>#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }
-#workskin .wa .quote:has(.pfp-luca) { border-left-color: #1f9e89; }
-#workskin .wa.theme-dark .who.pfp-luca, #workskin .wa.theme-dark .quote:has(.pfp-luca) b, #workskin .dc.theme-dark .who.pfp-luca, #workskin .dc.theme-dark .chat-name.pfp-luca { color: #5fd4bd; }
-#workskin .wa.theme-dark .quote:has(.pfp-luca) { border-left-color: #5fd4bd; }</code></pre>
-<p>The dark lines are the light lines with <code>.theme-dark</code> added to the app part (<code>.wa.theme-dark</code>, <code>.dc.theme-dark</code>), and a lighter colour. With no dark lines, the light colour shows in dark mode too.</p>
+<pre><code>#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #001e5b; }
+#workskin .wa .quote:has(.pfp-luca) { border-left-color: #001e5b; }
+#workskin .wa.theme-dark .who.pfp-luca, #workskin .wa.theme-dark .quote:has(.pfp-luca) b { color: #008fff; }
+#workskin .wa.theme-dark .quote:has(.pfp-luca) { border-left-color: #008fff; }</code></pre>
+<p>The dark lines are the light lines with <code>.theme-dark</code> added to the app part (<code>.wa.theme-dark</code>), and a lighter colour. With no dark lines, the light colour shows in dark mode too.</p>
 <p>In your HTML, a chat is in dark mode when its top line has <code>theme-dark</code>: <code>&lt;div class="mob wa theme-dark"&gt;</code>. Luca's messages don't change.</p>
 <div class="mob wa basics">
   <div class="mob-body">
@@ -274,10 +273,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <details>
 <summary>A different colour on Discord</summary>
-<p>Luca's name is orange on Discord, where it's his role colour, and green on WhatsApp. A Discord-only colour adds the <code>.dc</code> lines again with the new colour, plus a dark one if you want it:</p>
-<pre><code>#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #e8734a; }
-#workskin .dc.theme-dark .who.pfp-luca, #workskin .dc.theme-dark .chat-name.pfp-luca { color: #f29b7a; }</code></pre>
-<p>These come after the main colour lines, so they win on Discord (same dots, the later line wins). When a character has a Discord colour, take the <code>.dc.theme-dark</code> parts out of their main dark line, or it would beat the Discord colour in dark mode. The Profile Maker does this for you.</p>
+<p>Luca's name is navy on WhatsApp, but a brighter blue on Discord, where it's his role colour. A Discord-only colour adds the <code>.dc</code> lines again with the new colour:</p>
+<pre><code>#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #0082df; }</code></pre>
+<p>This comes after the main colour line, so it wins on Discord (same dots, the later line wins). Luca's dark line only has <code>.wa</code> in it, so his Discord blue stays the same in dark mode too. For a different Discord colour in dark mode, add a <code>.dc.theme-dark</code> line after it, the same way as the WhatsApp one.</p>
 <div class="mob dc basics dccolour">
   <div class="mob-body">
     <div class="row">
