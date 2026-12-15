@@ -302,7 +302,7 @@
       x.apps = x.apps || {};
     });
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", nopiccol: !d.piccolSet, initials: d.initials || "", namecol: hex.test(d.namecol) ? d.namecol : "#666666", namecoldarkon: hex.test(d.namecoldark), namecoldark: hex.test(d.namecoldark) ? d.namecoldark : "#9db4e8",
-      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, alts: d.alts || [], extra: d.extra || "",
+      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, flairs: d.flairs || [], alts: d.alts || [], extra: d.extra || "",
       saved: d.saved, accounts: d.accounts, wallcolon: !!d.wallcol, wallcol: d.wallcol || "#dfeaf6", wallpic: d.wallpic, walls: wallsBlank() };
     MP.WALLS.forEach(function (k) {
       var w = d.walls[k]; if (!w) return;
@@ -2115,7 +2115,7 @@
   // where: "thread" or "one" (the subreddit, then who posted it and when), or "feed" (on the subreddit's page: who and when)
   function rdPostHTML(b, m, where) {
     var c = char(m.from), L = ['<div class="post">'], top = [];
-    var when = [c ? (isProfile(c) ? "" : "u/") + rdNameHTML(c) : "", esc(t(m.time))].filter(Boolean).join(" &#183; ");
+    var when = [c ? (isProfile(c) ? "" : "u/") + rdNameHTML(c) + rdUFlair(m) : "", esc(t(m.time))].filter(Boolean).join(" &#183; ");
     if (where === "feed" && m.rdHome) {
       // the home feed: the post's own subreddit, the time and views, and a Join button
       var sub = t(m.rdPSub) || t(b.rdSub);
@@ -2140,13 +2140,41 @@
   }
   // a comment: the picture, the name (with OP or MOD), the time, the words, the buttons and votes, then its replies
   // a reply says who it's replying to, in hidden words (the nesting doesn't show with the style off)
+  // user flair: a small label after someone's name. Their profile's, for this subreddit's flair word (flair-hockey on the box),
+  // or typed in for this post or comment only. With the style off it reads "Flair: ..."
+  var RD_FW = "";
+  function rdFlairWord(b) { return MP.slugify(t(b.rdFlairSub)); }
+  function profFlairs(c) {
+    var o = {}, sl = isProfile(c) ? slugOf(c) : ""; if (!sl) return o;
+    // the alt in use first, then their own, then any written by hand in their extra additions
+    var al = altOf(c);
+    (al && al.flairs || []).concat(c.prof.flairs || []).forEach(function (x) { if (x.sub && !(x.sub in o)) o[x.sub] = x.text || ""; });
+    var re = new RegExp("\\.flair-([a-z0-9-]+) \\.flair\\.pfp-" + sl.replace(/[-]/g, "\\-") + "::after\\s*\\{[^}]*?content:\\s*\"((?:[^\"\\\\]|\\\\[\\s\\S])*)\"", "g"), m;
+    while ((m = re.exec(t(c.prof.extra))) !== null) if (!(m[1] in o)) o[m[1]] = MP.unstr(m[2]);
+    return o;
+  }
+  function rdUFlair(o) {
+    var c = char(o.from), fw = RD_FW;
+    if (o.rdUF === "typed" && t(o.rdUFText)) return rdHide(" ") + '<span class="flair">' + rdHide("Flair: ") + esc(t(o.rdUFText)) + "</span>";
+    if (o.rdUF === "profile" && isProfile(c) && fw) return rdHide(" ") + '<span class="flair pfp-' + slugOf(c) + '">' + rdHide("Flair: " + esc(profFlairs(c)[fw] || "")) + "</span>";
+    return "";
+  }
+  // reading one back: the hidden space and the flair after a name, taken out of where they were
+  function rdUFlairBack(sp, o) {
+    if (!sp) return;
+    var pv = sp.previousSibling;
+    if (pv && pv.nodeType === 1 && is(pv, "span.hide") && pv.textContent === " ") pv.remove();
+    if (/(?:^|\s)pfp-[a-z0-9-]/.test(sp.className)) o.rdUF = "profile";
+    else { var cl = sp.cloneNode(true), hd = cl.querySelector(":scope > span.hide"); if (hd) hd.remove(); o.rdUF = "typed"; o.rdUFText = cl.textContent; }
+    sp.remove();
+  }
   function rdWhoText(cm) { var c = char(cm.from); return cm.deleted || !c ? "[deleted]" : isProfile(c) ? "u/" + rdName(c) : nameOf(c); }
   function rdCommentHTML(cm, parent) {
     var c = char(cm.from); if (!c && !cm.deleted) return [];
     var av = cm.deleted ? '<span class="avatar">?</span>' : circle("avatar", c, null), who = cm.deleted ? "[deleted]" : rdNameHTML(c);
     var tag = !cm.deleted && cm.rdTag ? rdHide(" ") + '<span class="tag ' + cm.rdTag + '">' + cm.rdTag.toUpperCase() + "</span>" : "";
     var L = ['<div class="comment' + (cm.deleted ? " deleted" : "") + '">',
-      '  <p class="top">' + av + rdHide(" ") + '<span class="who">' + who + "</span>" + tag + (t(cm.time) ? '<span class="hide"> &#183; </span><span class="detail">' + esc(t(cm.time)) + "</span>" : "") + (parent ? rdHide(", replying to " + esc(rdWhoText(parent))) : "") + "</p>",
+      '  <p class="top">' + av + rdHide(" ") + '<span class="who">' + who + "</span>" + tag + (cm.deleted ? "" : rdUFlair(cm)) + (t(cm.time) ? '<span class="hide"> &#183; </span><span class="detail">' + esc(t(cm.time)) + "</span>" : "") + (parent ? rdHide(", replying to " + esc(rdWhoText(parent))) : "") + "</p>",
       '  <div class="main">' + paraBlocks(cm.text).map(function (p) { return p === GAP ? SPACER : "<p>" + rdText(p) + "</p>"; }).join("") + "</div>",
       '  <div class="bottom">', '    <p class="menu"><span class="ic ic-menu">&#8942;</span></p>', '    <p class="reply"><span class="ic ic-reply">&#8617;</span><span class="word">Reply</span></p>'];
     if (!cm.noAward) L.push('    <p class="award"><span class="ic ic-rd-award">&#127941;</span>' + rdHide(" Award") + "</p>");
@@ -2158,8 +2186,8 @@
   function rdBanner(b) { var u = picUrl(b.rdBanner); return u ? ['    <img class="rd-banner" src="' + esc(u) + '" alt="">'] : []; }
   function rdBannerBack(b, hd) { var im = hd && hd.querySelector(":scope > img.rd-banner"); b.rdBanner = im ? im.getAttribute("src") || "" : ""; }
   function rdHTML(b) {
-    RD_OLD = !!b.rdOld;
-    var L, cls = (b.theme ? " " + b.theme : "") + (b.scroll ? " " + b.scroll : ""), bar = b.type === "rdone" ? "" : (t(b.rdBar) ? " bar-" + (b.rdBar === "white" ? "white" : "colour" + b.rdBar) : "") + (b.rdPale ? " pale-bar" : ""); // the bar's colour (black unless one is picked), and black words and icons on it
+    RD_OLD = !!b.rdOld; RD_FW = rdFlairWord(b);
+    var L, cls = (b.theme ? " " + b.theme : "") + (b.scroll ? " " + b.scroll : "") + (RD_FW ? " flair-" + RD_FW : ""), bar = b.type === "rdone" ? "" : (t(b.rdBar) ? " bar-" + (b.rdBar === "white" ? "white" : "colour" + b.rdBar) : "") + (b.rdPale ? " pale-bar" : ""); // the bar's colour (black unless one is picked), and black words and icons on it
     // on their own: a post, or a comment (with any replies)
     if (b.type === "rdone") return allEnt(b.msgs.map(function (m) {
       if (m.rdCm) return ['<div class="mob rd' + cls + '">'].concat(ind(rdCommentHTML((m.cms || [])[0] || {}), 1), ["</div>"]).join("\n");
@@ -2212,6 +2240,9 @@
     }
     h.push('<div class="fb-grid"><div>' + field(P + ".rdSub", "Subreddit (no r/)", { ph: "hockey" }) + "</div><div>" + field(P + ".rdSubCol", "Its picture's colour", { type: "select", options: Object.keys(COLOURS).map(function (k) { return [k, "Colour " + k + ": " + COLOUR_NAMES[k]]; }) }) + "</div><div>" +
       field(P + ".rdSubIni", "Letter on it", { ph: (t(b.rdSub).charAt(0) || "h").toUpperCase() }) + "</div></div>");
+    // the word that picks each profile's user flair for this subreddit, from the ones the cast's profiles have
+    var fws = []; S.cast.forEach(function (c) { Object.keys(profFlairs(c)).forEach(function (w) { if (fws.indexOf(w) < 0) fws.push(w); }); });
+    h.push(field(P + ".rdFlairSub", "User flair word", { ph: fws[0] || t(b.rdSub) || "hockey", list: fws }));
     if (b.type === "rdthread") {
       h.push('<div class="fb-grid"><div>' + field(P + ".rdHere", "Line under the name", { ph: "2.1k people are here" }) + "</div><div>" +
         field(P + ".pov", "Whose picture is at the top right?", { type: "select", options: [["", "Nobody's"]].concat(castOptions()) }) + "</div></div>");
@@ -2225,6 +2256,12 @@
       h.push(field(P + ".rdSort", "Sorted by", { ph: "Best" }));
     }
     return h.join("");
+  }
+  // the user flair after their name: none, their profile's for this subreddit, or typed in here
+  function rdUFlairRow(b, Q, o) {
+    var c = char(o.from), fw = rdFlairWord(b), pf = isProfile(c) ? profFlairs(c) : {};
+    var opts = [["", "No user flair"]].concat(isProfile(c) ? [["profile", "Their profile's" + (fw ? (pf[fw] ? ": " + pf[fw] : " (none for flair-" + fw + ")") : " (pick the flair word above)")]] : [], [["typed", "Typed in"]]);
+    return '<div class="fb-row">' + field(Q + ".rdUF", "User flair", { type: "select", re: true, options: opts }) + (o.rdUF === "typed" ? field(Q + ".rdUFText", "", { ph: "Habs fan", aria: "User flair" }) : "") + "</div>";
   }
   var RD_VOTED = [["", "Not voted"], ["upvoted", "Upvoted"], ["downvoted", "Downvoted"]];
   function rdVoteRow(Q, o) {
@@ -2249,7 +2286,7 @@
       field(P + ".rdPSubCol", "Its picture's colour", { type: "select", options: [["", "The same as above"]].concat(Object.keys(COLOURS).map(function (k) { return [k, "Colour " + k + ": " + COLOUR_NAMES[k]]; })) }) + "</div><div>" +
       field(P + ".rdPSubIni", "Letter on it", { ph: "H" }) + "</div><div>" + field(P + ".time", "When", { ph: "6h" }) + "</div><div>" + field(P + ".views", "Views", { ph: "3.2k" }) + "</div><div>" +
       field(P + ".rdJoinBtn", "Join button", { type: "check" }) + "</div></div>");
-    else h.push('<div class="fb-grid"><div>' + field(P + ".from", "Who posted it", { type: "select", re: true, options: castOptions() }) + "</div><div>" + field(P + ".time", "When", { ph: "4h" }) + "</div></div>");
+    else h.push('<div class="fb-grid"><div>' + field(P + ".from", "Who posted it", { type: "select", re: true, options: castOptions() }) + "</div><div>" + field(P + ".time", "When", { ph: "4h" }) + "</div></div>" + rdUFlairRow(b, P, m));
     h.push(field(P + ".rdTitle", "Title", { ph: "Hollander and Rozanov were seen getting coffee together" }) + field(P + ".rdFlair", "Flair", { ph: "Rumour" }));
     h.push(field(P + ".text", "The words", { type: "area", rows: 3, ph: "Saw them at the café this morning." }) + fmtButtons());
     // photos, a gallery, a video and a link card work like Facebook's
@@ -2292,7 +2329,7 @@
         field(Q + ".time", "When", { ph: "3h" }) + "</div><div>" + field(Q + ".deleted", "Deleted", { type: "check", re: true }) + "</div>" +
         (cm.deleted ? "" : "<div>" + field(Q + ".rdTag", "Tag", { type: "select", options: [["", "None"], ["op", "OP"], ["mod", "MOD"]] }) + "</div>") +
         "<div>" + field(Q + ".noAward", "Award button", { type: "check", inv: true }) + "</div></div>" +
-        field(Q + ".text", "What they said", { type: "area", rows: 2, ph: "Rivals are allowed to get coffee" }) + rdVoteRow(Q, cm) +
+        (cm.deleted ? "" : rdUFlairRow(S.blocks[bi], Q, cm)) + field(Q + ".text", "What they said", { type: "area", rows: 2, ph: "Rivals are allowed to get coffee" }) + rdVoteRow(Q, cm) +
         (cm.replies.length ? '<p class="tut-lab"><b>Replies</b></p>' + rdCommentRows(bi, mi, cm.replies, Q + ".replies", path.concat([k])) : "") +
         "<p>" + btn("fbc-rep:" + bi + ":" + mi + ":" + pth, "+ Add a reply") + btn("fbc-up:" + bi + ":" + mi + ":" + pth, "&uarr;", "Move up") + btn("fbc-down:" + bi + ":" + mi + ":" + pth, "&darr;", "Move down") +
         btn("fbc-del:" + bi + ":" + mi + ":" + pth, "&times;", "Delete this comment") + "</p></li>");
@@ -3135,10 +3172,10 @@
       return { n: MP.altName(x.n), mode: m, pic: m === "pic" ? x.pic || "" : "", col: m === "circle" && !sameCol(x) ? x.col || "" : "", ini: m === "circle" ? x.ini || "" : "",
         name: t(x.name), handle: noAt(x.handle), namecol: x.ncon ? x.namecol : "", namecoldark: x.ncon && x.ncdon ? x.namecoldark : "", pre: x.pre || "",
         email: t(x.email), dccol: x.dccolon ? x.dccol : "", dccoldark: x.dccolon && x.dccoldarkon ? x.dccoldark : "", dctag: t(x.dctag), dctagemoji: t(x.dctag) ? t(x.dctagemoji) : "", dctagpic: t(x.dctagpic),
-        ticks: altTicksOut(x.ticks), tbsq: triOut(x.tbsq), tbchecks: x.tbchecks || "", apps: altAppsOut(x) };
+        ticks: altTicksOut(x.ticks), tbsq: triOut(x.tbsq), tbchecks: x.tbchecks || "", apps: altAppsOut(x), flairs: x.flairs || [] };
     });
     return { name: c.name, slug: c.kind === "new" ? slugOf(c) : p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, namecoldark: p.namecoldarkon ? p.namecoldark : "", handle: p.handle,
-      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, alts: alts, saved: p.saved, extra: p.extra || "",
+      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, flairs: p.flairs || [], alts: alts, saved: p.saved, extra: p.extra || "",
       // (whether an account's box is folded up isn't part of the profile)
       accounts: (p.accounts || []).map(function (x) { var o = {}; Object.keys(x).forEach(function (k) { if (k !== "open") o[k] = x[k]; }); return o; }),
       // older saved work has one WhatsApp wallpaper (wallcol, wallpic) and no walls
@@ -5751,6 +5788,7 @@
   }
   function rdDashed(bold) { var n = bold.nextElementSibling; return !!n && n.matches("span.hide") && n.textContent === " - "; }
   function rdWhenBack(det, m) {
+    det = det.cloneNode(true); rdUFlairBack(det.querySelector(":scope > span.flair"), m);
     var sl = slugIn(det), parts = det.textContent.split(" · ");
     if (/^u\//.test(parts[0])) {
       var name = parts.shift().slice(2);
@@ -5836,6 +5874,7 @@
       cm.from = c.id;
     }
     var tg = el.querySelector(":scope > p.top > span.tag"); if (tg) cm.rdTag = tg.classList.contains("mod") ? "mod" : "op";
+    var ufl = el.querySelector(":scope > p.top > span.flair"); if (ufl) rdUFlairBack(ufl.cloneNode(true), cm);
     var dt = el.querySelector(":scope > p.top > span.detail"); cm.time = dt ? dt.textContent : "";
     cm.text = paraJoin(kids(ks[1]).map(function (p) { return isSpacer(p) ? GAP : fbTextBack(inl(p)); }));
     var bk = kids(ks[2]);
@@ -5848,7 +5887,7 @@
     var el = els[0], b, sc;
     if (el.classList.contains("rd-feed")) {
       if (els.length !== 1) no();
-      b = newBlock("rdfeed"); b.rdOld = rdOldHTML(el); settings(b, el, "rd", function (c) { var bc = c.match(/^bar-(white|colour(\d+))$/); if (bc) return (b.rdBar = b.rdBarWas = bc[2] || "white"); if (c === "pale-bar") return (b.rdPale = true); return c === "app" || c === "rd-feed"; });
+      b = newBlock("rdfeed"); b.rdOld = rdOldHTML(el); settings(b, el, "rd", function (c) { var fwm = c.match(/^flair-([a-z0-9-]+)$/); if (fwm) return (b.rdFlairSub = fwm[1]); var bc = c.match(/^bar-(white|colour(\d+))$/); if (bc) return (b.rdBar = b.rdBarWas = bc[2] || "white"); if (c === "pale-bar") return (b.rdPale = true); return c === "app" || c === "rd-feed"; });
       rdBannerBack(b, el.querySelector(":scope > p.header"));
       sc = el.querySelector(":scope > div.app-screen"); if (!sc) no();
       var ab = sc.querySelector(":scope > div.rd-about");
@@ -5868,7 +5907,7 @@
     }
     if (el.classList.contains("app")) {
       if (els.length !== 1) no();
-      b = newBlock("rdthread"); b.rdOld = rdOldHTML(el); b.rdSub = ""; settings(b, el, "rd", function (c) { var bc = c.match(/^bar-(white|colour(\d+))$/); if (bc) return (b.rdBar = b.rdBarWas = bc[2] || "white"); if (c === "pale-bar") return (b.rdPale = true); return c === "app"; });
+      b = newBlock("rdthread"); b.rdOld = rdOldHTML(el); b.rdSub = ""; settings(b, el, "rd", function (c) { var fwm = c.match(/^flair-([a-z0-9-]+)$/); if (fwm) return (b.rdFlairSub = fwm[1]); var bc = c.match(/^bar-(white|colour(\d+))$/); if (bc) return (b.rdBar = b.rdBarWas = bc[2] || "white"); if (c === "pale-bar") return (b.rdPale = true); return c === "app"; });
       var hd = el.querySelector(":scope > p.header"), sb = hd && hd.querySelector(".rd-sub"); if (!sb) no();
       b.rdSub = sb.querySelector("b").textContent.replace(/^r\//, ""); var hr = sb.querySelector(".rd-here"); b.rdHere = hr ? hr.textContent : "";
       rdBannerBack(b, hd);
@@ -5885,10 +5924,10 @@
       return b;
     }
     b = newBlock("rdone"); b.rdSub = ""; b.rdOld = els.some(rdOldHTML);
-    settings(b, el, "rd", function (c) { return c === "post"; });
+    settings(b, el, "rd", function (c) { var fwm = c.match(/^flair-([a-z0-9-]+)$/); if (fwm) return (b.rdFlairSub = fwm[1]); return c === "post"; });
     els.forEach(function (e) {
-      var keep = { theme: b.theme, scroll: b.scroll }; settings(b, e, "rd", function (c) { return c === "post"; });
-      if (b.theme !== keep.theme || b.scroll !== keep.scroll) no();
+      var keep = { theme: b.theme, scroll: b.scroll, fw: b.rdFlairSub }; settings(b, e, "rd", function (c) { var fwm = c.match(/^flair-([a-z0-9-]+)$/); if (fwm) return (b.rdFlairSub = fwm[1]); return c === "post"; });
+      if (b.theme !== keep.theme || b.scroll !== keep.scroll || (b.rdFlairSub || "") !== (keep.fw || "")) no();
       var k = kids(e); if (k.length !== 1) no();
       if (e.classList.contains("post")) { if (!is(k[0], "div.post")) no(); b.msgs.push(rdPostBack(k[0], b, "one")); }
       else if (is(k[0], "div.comment")) { var cm = newMsg("", "", ""); cm.rdCm = "1"; cm.cms = [rdCommentBack(k[0])]; cm.from = cm.cms[0].from; b.msgs.push(cm); }
