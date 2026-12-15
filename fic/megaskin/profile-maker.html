@@ -9,7 +9,7 @@
   <script src="../../theme.js"></script>
   <script src="wide.js?v=1"></script>
   <link rel="stylesheet" href="megaskin.css?v=cbc89121">
-  <link rel="stylesheet" href="css/example-profiles.css?v=0d5facee" id="examples-file">
+  <link rel="stylesheet" href="css/example-profiles.css?v=dea0372c" id="examples-file">
   <style id="examples"></style>
   <link rel="stylesheet" href="tutorial.css?v=17">
   <style id="live-profile"></style>
@@ -23,6 +23,9 @@
     /* the add buttons sit apart from the list above them, with a line between when the list has something in it */
     .pm #alts:not(:empty), .pm #accts:not(:empty) { border-bottom: 1px dashed var(--rule, #ccc); padding-bottom: 12px; }
     .pm #addalt, .pm #addacct, .pm #addsaved { margin-top: 16px; }
+    .pm .fl-row { margin: 4px 0; flex-wrap: wrap; }
+    .pm .fl-row label { display: inline; margin: 0; }
+    .pm .fl-row input[type=checkbox] { width: auto; margin: 0 3px 0 0; vertical-align: middle; }
     /* accounts and alts fold up to just their name */
     .pm details.acct > summary { cursor: pointer; font-weight: bold; padding: 2px 0; }
     .pm details.acct > summary .hint { font-weight: normal; }
@@ -181,6 +184,9 @@
         <div class="tut-lab"><label><input type="checkbox" id="tbsq"> Rounded square picture on Tumblr</label> <span class="tut-help" tabindex="0"><span>Tumblr lets each blog show its picture as a circle or a square with rounded corners. Tick this and it's square everywhere on Tumblr: headers, reblogs and asks.</span></span></div>
         <div class="tut-lab"><label for="tbchecks">Tumblr checkmarks</label> <span class="tut-help" tabindex="0"><span>Optional. The coloured checkmarks after a blog's name, like the ones from Tumblr's shop. Pick how many. Extra blogs can have their own, below.</span></span></div>
         <select id="tbchecks"><option value="">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>
+        <div class="tut-lab"><span>Reddit user flair</span> <span class="tut-help" tabindex="0"><span>Optional. The small label after their username on Reddit, different on each subreddit. Type the subreddit's word (like hockey for r/hockey), then the flair, like Habs fan. Tick Colour for a coloured flair: the text goes black or white to match, unless you tick Own text colour. In your HTML, put flair-hockey on the Reddit box. Generic alts can have their own, below.</span></span></div>
+        <div id="flairs" class="fl-box"></div>
+        <button type="button" id="addflair" class="fl-add">+ Add a flair</button>
       </fieldset>
 
       <fieldset>
@@ -243,7 +249,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=32"></script>
+<script src="profile-css.js?v=33"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -377,6 +383,35 @@ Tutorial([
   showLook($("mainlook"));
   Array.prototype.forEach.call(document.querySelectorAll("#walls .wl"), showLook);
 
+  // Reddit user flairs, one row for each subreddit, for the main profile and each alt. The text colour
+  // follows the flair's colour (black or white) until Own text colour is ticked
+  function flairRow(box, f) {
+    f = f || {};
+    var r = document.createElement("div");
+    r.className = "fl-row row";
+    r.innerHTML = '<span class="pm-nowrap">r/<input type="text" class="fl-sub" placeholder="hockey" aria-label="Subreddit word" style="width: 7em"></span> ' +
+      '<input type="text" class="fl-text" placeholder="Habs fan" aria-label="Flair" style="width: 10em"> ' +
+      '<label><input type="checkbox" class="fl-bgon"> Colour</label> <input type="color" class="fl-bg" value="#ff4500" aria-label="Flair colour"> ' +
+      '<label class="fl-fgw"><input type="checkbox" class="fl-fgon"> Own text colour</label> <input type="color" class="fl-fg" aria-label="Flair text colour"> ' +
+      '<button type="button" class="fl-rm" aria-label="Remove this flair">&times;</button>';
+    var q = function (c) { return r.querySelector(c); }, hex6 = function (v) { return /^#[0-9a-f]{6}$/i.test(v || ""); };
+    q(".fl-sub").value = f.sub || ""; q(".fl-text").value = f.text || "";
+    q(".fl-bgon").checked = hex6(f.bg); if (hex6(f.bg)) q(".fl-bg").value = f.bg;
+    q(".fl-fgon").checked = hex6(f.fg); q(".fl-fg").value = hex6(f.fg) ? f.fg : MegaskinProfile.ink(q(".fl-bg").value);
+    q(".fl-rm").onclick = function () { r.remove(); update(); };
+    box.appendChild(r);
+    return r;
+  }
+  function flairList(box) {
+    return Array.prototype.map.call(box.querySelectorAll(".fl-row"), function (r) {
+      var q = function (c) { return r.querySelector(c); }, bg = q(".fl-bgon").checked;
+      if (!q(".fl-fgon").checked) q(".fl-fg").value = bg ? MegaskinProfile.ink(q(".fl-bg").value) : "#333d42";
+      q(".fl-bg").hidden = !bg; q(".fl-fg").hidden = !q(".fl-fgon").checked;
+      return { sub: slugify(q(".fl-sub").value), text: q(".fl-text").value.trim(), bg: bg ? q(".fl-bg").value : "", fg: q(".fl-fgon").checked ? q(".fl-fg").value : "" };
+    }).filter(function (f) { return f.sub && f.text; });
+  }
+  $("addflair").onclick = function () { flairRow($("flairs")); update(); };
+
   // generic alts: alt- and a name, which starts as the next number (alt-1, alt-2...) and can be changed to anything
   // memorable, like alt-pro. Small letters, numbers and hyphens only, and each one different
   function addAlt(x) {
@@ -410,6 +445,7 @@ Tutorial([
       '<label>Blue tick (verified)</label><p class="row"><label><input type="checkbox" class="al-tick" data-g="tw"> Twitter/X</label> <label><input type="checkbox" class="al-tick" data-g="twc"> Classic Twitter</label> <label><input type="checkbox" class="al-tick" data-g="ig"> Instagram</label></p>' +
       '<label><input type="checkbox" class="al-tbsq"> Rounded square picture on Tumblr</label>' +
       '<label>Tumblr checkmarks</label><select class="al-checks" aria-label="Tumblr checkmarks for this alt"><option value="0">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>' +
+      '<label>Reddit user flair</label><p class="hint">Only the subreddits where this alt\'s flair is different. The others keep the main ones, and with no colour ticked it keeps the main flair\'s colour.</p><div class="al-flairs fl-box"></div><button type="button" class="fl-add">+ Add a flair</button>' +
       '<details class="al-apps"><summary>Different on one app</summary><p class="hint">Only fill in what\'s different for this alt on that app. Empty boxes use the alt\'s own, then the main ones.</p>' +
       '<table><thead><tr><th>App</th><th>Look</th><th>Picture or circle</th><th>Name</th><th>Handle</th></tr></thead><tbody>' +
       APPS.map(function (a) {
@@ -458,6 +494,8 @@ Tutorial([
       if (y.pic || y.name || y.handle || y.mode === "circle") anyApp = true;
     });
     q(".al-apps").open = anyApp;
+    (x.flairs || []).forEach(function (f) { flairRow(q(".al-flairs"), f); });
+    q(".fl-add").onclick = function () { flairRow(q(".al-flairs")); update(); };
     q(".al-rm").onclick = function () { d.remove(); update(); };
     // an older alt-pfp1 keeps its name until it's switched; then the HTML needs the new one
     d.dataset.pre = x.pre || "";
@@ -514,6 +552,7 @@ Tutorial([
         email: q(".al-email").value.trim(), dccol: q(".al-dcon").checked ? q(".al-dc").value : "", dccoldark: q(".al-dcon").checked && q(".al-dcdon").checked ? q(".al-dcd").value : "",
         dctag: tagOn ? q(".al-tag").value.trim() || $("dctag").value.trim() : "", dctagpic: q(".al-tagpic").value.trim(),
         dctagemoji: tagOn && !q(".al-tagpic").value.trim() ? q(".al-tagemoji").value.trim() || ($("dctagpic").value.trim() ? "" : $("dctagemoji").value.trim()) : "",
+        flairs: flairList(q(".al-flairs")),
         apps: aps, ticks: tk, tbsq: q(".al-tbsq").dataset.same === "1" ? undefined : q(".al-tbsq").checked, tbchecks: q(".al-checks").dataset.same === "1" ? "" : q(".al-checks").value, pic: m === "pic" ? q(".al-pic").value : "", col: m === "circle" && !sameCol(q(".al-col")) ? q(".al-col").value : "", ini: m === "circle" ? q(".al-ini").value : "",
         name: q(".al-name").value.trim(), handle: q(".al-handle").value.trim().replace(/^@/, ""),
         namecol: q(".al-ncon").checked ? q(".al-nc").value : "", namecoldark: q(".al-ncon").checked && q(".al-ncdon").checked ? q(".al-ncd").value : "" };
@@ -603,6 +642,7 @@ Tutorial([
       handle: $("handle").value, email: $("email").value, apps: apps,
       dccol: $("dccolon").checked ? $("dccol").value : "", dccoldark: $("dccolon").checked && $("dccoldarkon").checked ? $("dccoldark").value : "", dctag: $("dctag").value, dctagemoji: $("dctagemoji").value, dctagpic: $("dctagpic").value, tbsq: $("tbsq").checked, tbchecks: $("tbchecks").value,
       ticks: { tw: $("tick-tw").checked, twc: $("tick-twc").checked, ig: $("tick-ig").checked },
+      flairs: flairList($("flairs")),
       saved: Array.prototype.map.call($("saved").children, function (tr) {
         var m = lookOf(tr);
         return { owner: tr.querySelector(".sv-owner").value, as: tr.querySelector(".sv-as").value, pic: m === "pic" ? tr.querySelector(".sv-pic").value : "",
@@ -637,7 +677,7 @@ Tutorial([
         (era === 'igc12' ? '' : '<p class="stat shares"><span class="ic ic-share">&#10148;</span><span class="hide"> Share</span></p>') + '</div>' +
         '<p class="counts">12 likes</p><p class="caption"><b><span class="handle ' + c + '"></span></b> \u0001' + words + '\u0001</p><p class="time">2h</p></div>';
     }
-    function blocks(c) {
+    function blocks(c, fs) {
       return {
         wa: '<div class="mob wa ' + t + '"><div class="mob-body"><div class="row">' +
           '<p class="avatar"><span class="pfp ' + c + '"></span></p>' +
@@ -689,8 +729,9 @@ Tutorial([
           '<p class="who ' + c + '"><span class="' + (/\.handle\./.test(r.css) ? "handle " : "name ") + c + '"></span>' + (/\.dc-tag\./.test(r.css) ? '<span class="dc-tag ' + c + '"></span>' : "") + '<span class="hide"> (</span><span class="time">Today at 9:15 AM</span><span class="hide">):</span></p>' +
           '<p class="msg in">\u0001on Discord\u0001</p></div></div></div>',
         // Reddit shows the username (the handle) on a comment
-        rd: '<div class="mob rd post ' + t + '"><div class="comment-list"><div class="comment"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
-          '<span class="who"><span class="handle ' + c + '"></span></span><span class="hide"> &#183; </span><span class="detail">3h</span></p>' +
+        // with a flair, the box has its subreddit's word (flair-hockey) and the flair goes after the username
+        rd: '<div class="mob rd post ' + t + (fs ? ' flair-' + fs : '') + '"><div class="comment-list"><div class="comment"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
+          '<span class="who"><span class="handle ' + c + '"></span></span>' + (fs ? '<span class="hide"> </span><span class="flair ' + c + '"></span>' : '') + '<span class="hide"> &#183; </span><span class="detail">3h</span></p>' +
           '<div class="main"><p>\u0001on Reddit\u0001</p></div></div></div></div>',
         // Grindr is always dark, so it has no theme class
         gr: '<div class="mob gr"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
@@ -715,7 +756,7 @@ Tutorial([
     }
     // "Jockles' phone", "Stan's phone"
     function whose(n) { return esc(n) + (/s$/i.test(n) ? "'" : "'s"); }
-    var b = blocks(p);
+    var fl0 = flairList($("flairs"))[0], b = blocks(p, fl0 && fl0.sub);
     // a heading with a dropdown, for a part of the preview that has more than one to show (accounts, alts, phones):
     // the writer picks which one they see, and the pick is kept while they type
     function chooser(kind, label, opts) {
@@ -727,7 +768,7 @@ Tutorial([
     }
     var accs = accounts(), alts = altList().filter(function (x) {
       return (x.mode === "pic" ? MegaskinProfile.pic(x.pic) : x.mode === "circle") || x.name || x.handle || x.namecol || x.namecoldark ||
-        x.email || x.dccol || x.dctag || x.dctagpic || Object.keys(x.ticks || {}).length || Object.keys(x.apps || {}).length || typeof x.tbsq === "boolean" || x.tbchecks;
+        x.email || x.dccol || x.dctag || x.dctagpic || Object.keys(x.ticks || {}).length || Object.keys(x.apps || {}).length || typeof x.tbsq === "boolean" || x.tbchecks || (x.flairs || []).length;
     });
     var owners = [];
     Array.prototype.forEach.call($("saved").querySelectorAll(".sv-owner"), function (o) { var v = slugify(o.value); if (v && owners.indexOf(v) < 0) owners.push(v); });
@@ -739,7 +780,7 @@ Tutorial([
       // each generic alt in a WhatsApp message and on the Twitter/X feed, where its picture, name, handle and colour all show
       // each generic alt under its own heading, shown in the app picked from its dropdown (every app, in chapter order)
       alts.map(function (x) {
-        var c = (x.pre || "alt-") + x.n, ab = blocks(p + " " + c);
+        var c = (x.pre || "alt-") + x.n, af = (x.flairs || [])[0] || fl0, ab = blocks(p + " " + c, af && af.sub);
         if (pick["alt:" + c] === undefined) pick["alt:" + c] = "wa";
         var list = [["imsg", "iMessage"], ["wa", "WhatsApp"], ["gr", "Grindr"], ["tw", "Twitter/X"]].concat(cl ? [["twc", "Classic Twitter"]] : [])
           .concat([["ig", "Instagram"], ["tb", "Tumblr"], ["gm", "Email"], ["dc", "Discord"], ["fb", "Facebook"], ["rd", "Reddit"]]);
@@ -846,6 +887,7 @@ Tutorial([
     set("dctag", d.dctag); set("dctagpic", d.dctagpic); set("dctagemoji", d.dctag ? d.dctagemoji : "❤️");
     $("tbsq").checked = !!d.tbsq; $("tbchecks").value = d.tbchecks || "";
     ["tw", "twc", "ig"].forEach(function (g) { $("tick-" + g).checked = !!d.ticks[g]; });
+    $("flairs").innerHTML = ""; (d.flairs || []).forEach(function (f) { flairRow($("flairs"), f); });
     // a classic Twitter tick shows in the preview with the classic skins on
     if (d.ticks.twc) $("classic").checked = true;
     $("saved").innerHTML = "";
