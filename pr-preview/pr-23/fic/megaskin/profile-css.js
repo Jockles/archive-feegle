@@ -46,7 +46,7 @@
   // the ticks an extra account on an app can have
   var TICK_APPS = { tw: ["tw", "twc"], ig: ["ig"] };
   // the private padlock: the apps it's on, for Twitter/X and Instagram
-  var LOCKS = { tw: ["tw", "tw-reply"], ig: ["ig", "igdm"] };
+  var LOCKS = { tw: ["tw", "tw-reply", "twc12", "twc16"], ig: ["ig", "igdm"] };
 
   // Tumblr checkmarks after the blog's name: how many, the picture with that many, and the room it needs
   var CHECKS = { "2": "2.15em", "4": "3.95em", "6": "5.75em", "8": "7.55em", "10": "9.35em", "12": "11.15em" };
@@ -120,7 +120,7 @@
       var b = "content: " + str(tx) + ";";
       if (hex(bg)) b += " background-color: " + bg + "; color: " + (hex(fg) ? fg : ink(bg)) + ";";
       else if (hex(fg)) b += " color: " + fg + ";";
-      out.push("#workskin .flair-" + sub + " .flair" + k + "::after { " + b + " }");
+      out.push("#workskin .flair-" + sub + " .label" + k + "::after { " + b + " }");
     });
     return out;
   }
@@ -269,12 +269,16 @@
     flairs(d.flairs, "." + p, use).forEach(function (x) { L.push(x); });
     // a private account's padlock on Twitter/X and Instagram, and the "Fan account" line under a Twitter/X name
     var locks = d.lock || {};
-    function lockSel(g, k) { return LOCKS[g].filter(use).map(function (c) { return "#workskin ." + c + " .lock" + k + "::after"; }); }
-    // on both apps it's the one short line, as the padlock only shows on those two
-    var lon = locks.tw && locks.ig && LOCKS.tw.concat(LOCKS.ig).every(use) ? ["#workskin .lock." + p + "::after"] : [];
-    if (!lon.length) ["tw", "ig"].forEach(function (g) { if (locks[g]) lon = lon.concat(lockSel(g, "." + p)); });
+    // the padlock needs no HTML of its own: it goes before the time after a Twitter/X handle, and after an Instagram name
+    function lockSel(g, k) {
+      if (g === "tw") return use("tw") ? ["#workskin .tw-handle:has(> .handle" + k + ") ~ .time::before"] : [];
+      return (use("ig") ? ["#workskin .ig .who:has(> .handle" + k + ")::after"] : []).concat(use("igdm") ? ["#workskin .igdm .chat-name:has(> .handle" + k + ")::after"] : []);
+    }
+    var lon = [];
+    ["tw", "ig"].forEach(function (g) { if (locks[g]) lon = lon.concat(lockSel(g, "." + p)); });
     if (lon.length) L.push(lon.join(", ") + ' { content: ""; }');
-    if (t(d.twlabel) && use("tw")) L.push("#workskin .tw-account-label." + p + "::after { content: " + str(t(d.twlabel)) + "; }");
+    function labelSel(k) { return "#workskin .tw .label" + k + "::after, #workskin .tw-reply .label" + k + "::after"; }
+    if (t(d.twlabel) && use("tw")) L.push(labelSel("." + p) + " { content: " + str(t(d.twlabel)) + "; }");
     // an alt or extra account with its own padlock or line, when it's different from the main one
     function lockDiff(want, g, k, out) {
       if (typeof want !== "boolean" || want === !!locks[g]) return;
@@ -282,7 +286,7 @@
     }
     function labelDiff(v, k, out) {
       if (typeof v !== "string" || t(v) === t(d.twlabel) || !use("tw")) return;
-      out.push("#workskin .tw-account-label" + k + "::after { content: " + (t(v) ? str(t(v)) : "none") + "; }");
+      out.push(labelSel(k) + " { content: " + (t(v) ? str(t(v)) : "none") + "; }");
     }
     // generic alts: another look (picture or circle, name, handle, colours) for any app, from where alt-1 or
     // alt-pro is added next to the profile in the HTML. Anything left empty keeps the main look
@@ -513,7 +517,7 @@
       // a generic alt (alt-pro), or an older profile's picture that changes (alt-pfp1, read as alt-1)
       // a Reddit user flair for one subreddit, on the main profile or a generic alt
       if (/\.flair-/.test(first)) {
-        var fm = first.match(/^#workskin \.flair-([a-z0-9-]+) \.flair\.pfp-[a-z0-9-]+(\.alt-(pfp-?(?=\d))?([a-z0-9-]+))?::after$/);
+        var fm = first.match(/^#workskin \.flair-([a-z0-9-]+) \.(?:label|flair)\.pfp-[a-z0-9-]+(\.alt-(pfp-?(?=\d))?([a-z0-9-]+))?::after$/);
         if (!fm || sels.length > 1 || acc || !content(body)) return;
         var fl = { sub: fm[1], text: content(body), bg: prop(body, "background-color"), fg: prop(body, "color") };
         if (!hex(fl.bg)) fl.bg = "";
@@ -528,12 +532,27 @@
         return;
       }
       // a private padlock (Twitter/X, Instagram) or a Twitter/X "Fan account" line, on the profile, an alt or an extra account
-      if (/\.(lock|tw-account-label)\.pfp-/.test(first)) {
-        var lre = /^#workskin (?:\.(tw|tw-reply|ig|igdm) )?\.(lock|tw-account-label)\.pfp-[a-z0-9-]+(?:\.(alt|acc)-([a-z0-9-]+))?::after$/, lms = sels.map(function (x) { return x.match(lre); });
+      // (the .lock and .tw-account-label forms were only used for a day, before publishing; they're still read)
+      if (/\.(lock|tw-account-label|label)\.pfp-|:has\(> \.handle\.pfp-[a-z0-9.-]+\)( ~ \.time::before|::after)$/.test(first)) {
+        var P = "\\.pfp-[a-z0-9-]+(?:\\.(alt|acc)-([a-z0-9-]+))?";
+        var lres = [
+          [new RegExp("^#workskin \\.tw-handle:has\\(> \\.handle" + P + "\\) ~ \\.time::before$"), "lock", "tw"],
+          [new RegExp("^#workskin \\.ig \\.who:has\\(> \\.handle" + P + "\\)::after$"), "lock", "ig"],
+          [new RegExp("^#workskin \\.igdm \\.chat-name:has\\(> \\.handle" + P + "\\)::after$"), "lock", "ig"],
+          [new RegExp("^#workskin \\.(?:tw|tw-reply) \\.label" + P + "::after$"), "label", "tw"],
+          [new RegExp("^#workskin (?:\\.(?:tw|tw-reply|ig|igdm) )?\\.tw-account-label" + P + "::after$"), "label", "tw"],
+          [new RegExp("^#workskin \\.(?:tw|tw-reply) \\.lock" + P + "::after$"), "lock", "tw"],
+          [new RegExp("^#workskin \\.(?:ig|igdm) \\.lock" + P + "::after$"), "lock", "ig"],
+          [new RegExp("^#workskin \\.lock" + P + "::after$"), "lock", "both"]
+        ];
+        var lms = sels.map(function (x) {
+          for (var i = 0; i < lres.length; i++) { var m = x.match(lres[i][0]); if (m) return [x, lres[i][2], lres[i][1], m[1], m[2]]; }
+          return null;
+        });
         if (lms.some(function (x) { return !x; }) || lms.some(function (x) { return x[2] !== lms[0][2] || x[3] !== lms[0][3] || x[4] !== lms[0][4]; })) return;
         if (!/content:/.test(body)) return;
         var lon2 = !/content:\s*none/.test(body), lk = lms[0][2] === "lock", lgs = [];
-        lms.forEach(function (x) { var g = !x[1] ? null : /^tw/.test(x[1]) ? "tw" : "ig"; (g ? [g] : lk ? ["tw", "ig"] : ["tw"]).forEach(function (y) { if (lgs.indexOf(y) < 0) lgs.push(y); }); });
+        lms.forEach(function (x) { (x[1] === "both" ? ["tw", "ig"] : [x[1]]).forEach(function (y) { if (lgs.indexOf(y) < 0) lgs.push(y); }); });
         if (lms[0][3] === "acc") {
           if (lk) lgs.forEach(function (g) { account(lms[0][4], g).lock = lon2 ? "yes" : "no"; });
           else account(lms[0][4], "tw").twlabel = lon2 ? content(body) : "";

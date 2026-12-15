@@ -199,14 +199,14 @@
         <div class="row"><input type="text" id="dctagemoji" value="❤️" aria-label="Tag emoji" style="width: 3em"> <input type="text" id="dctag" maxlength="4" placeholder="PUCK" aria-label="Tag letters" style="width: 6em"> <input type="url" id="dctagpic" aria-label="Tag picture link" placeholder="Or a picture link, in place of the emoji"></div>
         <div class="tut-lab"><span>Blue tick (verified)</span> <span class="tut-help" tabindex="0"><span>Optional. The blue verified tick: after their name on Twitter/X, after their handle on Instagram. Extra accounts can have their own, below.</span></span></div>
         <p class="row"><label><input type="checkbox" id="tick-tw"> Twitter/X</label> <label><input type="checkbox" id="tick-twc"> Classic Twitter</label> <label><input type="checkbox" id="tick-ig"> Instagram</label></p>
-        <div class="tut-lab"><span>Private account (padlock)</span> <span class="tut-help" tabindex="0"><span>Optional. The padlock a private account has: after the @handle on Twitter/X, after the name (and any tick) on Instagram. In your HTML, put &lt;span class="lock <span class="slugtxt"></span>"&gt;&lt;/span&gt; where it goes, and it only shows when this is ticked. Generic alts and extra accounts can have their own, below.</span></span></div>
+        <div class="tut-lab"><span>Private account (padlock)</span> <span class="tut-help" tabindex="0"><span>Optional. The padlock a private account has: after the @handle on Twitter/X, after the name (and any tick) on Instagram. It needs nothing in your HTML: it shows wherever their handle does. Generic alts and extra accounts can have their own, below.</span></span></div>
         <p class="row"><label><input type="checkbox" id="lock-tw"> Twitter/X</label> <label><input type="checkbox" id="lock-ig"> Instagram</label></p>
-        <div class="tut-lab"><label for="twlabelpick">Twitter/X account line</label> <span class="tut-help" tabindex="0"><span>Optional. The grey line with a mask under a Twitter/X name, like Fan account or Parody account. In your HTML, put &lt;span class="tw-account-label <span class="slugtxt"></span>"&gt;&lt;/span&gt; at the end of the top line, and it only shows when this has words.</span></span></div>
+        <div class="tut-lab"><label for="twlabelpick">Twitter/X account line</label> <span class="tut-help" tabindex="0"><span>Optional. The grey line with a mask under a Twitter/X name, like Fan account or Parody account. It shows in the empty &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; at the end of the top line.</span></span></div>
         <div class="row"><select id="twlabelpick" style="width: auto"><option value="">None</option><option>Fan account</option><option>Parody account</option><option value="own">My own words</option></select> <input type="text" id="twlabel" aria-label="Twitter/X account line, in your own words" placeholder="Commentary account"></div>
         <div class="tut-lab"><label><input type="checkbox" id="tbsq"> Rounded square picture on Tumblr</label> <span class="tut-help" tabindex="0"><span>Tumblr lets each blog show its picture as a circle or a square with rounded corners. Tick this and it's square everywhere on Tumblr: headers, reblogs and asks.</span></span></div>
         <div class="tut-lab"><label for="tbchecks">Tumblr checkmarks</label> <span class="tut-help" tabindex="0"><span>Optional. The coloured checkmarks after a blog's name, like the ones from Tumblr's shop. Pick how many. Extra blogs can have their own, below.</span></span></div>
         <select id="tbchecks"><option value="">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>
-        <div class="tut-lab"><span>Reddit user flair</span> <span class="tut-help" tabindex="0"><span>Optional. The small label after their username on Reddit, different on each subreddit. Type the subreddit's word (like hockey for r/hockey), then the flair, like Habs fan. Tick Colour for a coloured flair: the text goes black or white to match, unless you tick Own text colour. In your HTML, put flair-hockey on the Reddit box. Generic alts can have their own, below.</span></span></div>
+        <div class="tut-lab"><span>Reddit user flair</span> <span class="tut-help" tabindex="0"><span>Optional. The small label after their username on Reddit, different on each subreddit. Type the subreddit's word (like hockey for r/hockey), then the flair, like Habs fan. Tick Colour for a coloured flair: the text goes black or white to match, unless you tick Own text colour. In your HTML, put flair-hockey on the Reddit box. It shows in the &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; after their username. Generic alts can have their own, below.</span></span></div>
         <div id="flairs" class="fl-box"></div>
         <button type="button" id="addflair" class="fl-add">+ Add a flair</button>
       </fieldset>
@@ -271,7 +271,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=34"></script>
+<script src="profile-css.js?v=35"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -719,7 +719,7 @@ Tutorial([
     // a whole Instagram post with no picture: the top line with a place under the name, the buttons, the likes, the caption and the time
     function igPost(c, era, th, words) {
       return '<div class="mob ig ' + (era ? era + ' ' : '') + 'post' + (th ? ' ' + th : '') + '"><p class="top"><span class="menu ic ic-ig-lines">&#8801;</span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
-        '<span class="who"><span class="handle ' + c + '"></span></span><span class="hide"> </span>' + '<span class="lock ' + c + '"><span class="hide"> (private account)</span></span>' + '<span class="hide"> - </span><span>Ynysgynwraidd, Wales</span></p>' +
+        '<span class="who"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>Ynysgynwraidd, Wales</span></p>' +
         '<div class="stats"><p class="stat likes"><span class="ic ic-heart">&#9825;</span> 12<span class="hide"> likes</span></p>' +
         '<p class="stat comments"><span class="ic ic-comment">&#128172;</span> 1<span class="hide"> comments</span></p>' +
         (era === 'igc12' ? '' : '<p class="stat shares"><span class="ic ic-share">&#10148;</span><span class="hide"> Share</span></p>') + '</div>' +
@@ -736,8 +736,8 @@ Tutorial([
           '<div class="mob-body"><p class="who"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
           '<p class="msg in">\u0001on iMessage\u0001</p></div></div>',
         tw: '<div class="mob tw post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="hide"> </span>' +
-          '<span class="who"><span class="name ' + c + '"></span></span> <span class="tw-handle"><span class="handle ' + c + '"></span></span>' + '<span class="lock ' + c + '"><span class="hide"> (private account)</span></span>' + ' <span class="time">· 2h</span>' +
-          '<span class="tw-account-label ' + c + '"></span></p>' +
+          '<span class="who"><span class="name ' + c + '"></span></span> <span class="tw-handle"><span class="handle ' + c + '"></span></span> <span class="time">· 2h</span>' +
+          '<span class="label ' + c + '"></span></p>' +
           '<p class="text">\u0001on Twitter/X\u0001</p></div>',
         twc: ['twc12', 'twc16'].map(function (era) {
           return '<div class="mob ' + era + ' post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="hide"> </span>' +
@@ -748,7 +748,7 @@ Tutorial([
         ig: igPost(c, '', t, 'on Instagram') +
           // Instagram DMs
           '<div class="mob igdm ' + t + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="hide"> </span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
-          '<span class="chat-name"><span class="handle ' + c + '"></span>' + '<span class="lock ' + c + '"><span class="hide"> (private account)</span></span>' + '</span><span class="hide"> - </span><span>Active now</span></p>' +
+          '<span class="chat-name"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>Active now</span></p>' +
           '<div class="mob-body"><p class="msg in">\u0001in my Instagram DMs\u0001</p></div></div>' + (!cl ? '' :
           // Classic Instagram: 2012-16 has no dark mode, 2016-20 does
           [['igc12', '2012', ''], ['igc16', '2016', t]].map(function (l) { return igPost(c, l[0], l[2], 'on Instagram in ' + l[1]); }).join('')),
@@ -780,7 +780,7 @@ Tutorial([
         // Reddit shows the username (the handle) on a comment
         // with a flair, the box has its subreddit's word (flair-hockey) and the flair goes after the username
         rd: '<div class="mob rd post ' + t + (fs ? ' flair-' + fs : '') + '"><div class="comment-list"><div class="comment"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
-          '<span class="who"><span class="handle ' + c + '"></span></span>' + (fs ? '<span class="hide"> </span><span class="flair ' + c + '"></span>' : '') + '<span class="hide"> &#183; </span><span class="detail">3h</span></p>' +
+          '<span class="who"><span class="handle ' + c + '"></span></span>' + '<span class="label ' + c + '"></span>' + '<span class="hide"> &#183; </span><span class="detail">3h</span></p>' +
           '<div class="main"><p>\u0001on Reddit\u0001</p></div></div></div></div>',
         // Grindr is always dark, so it has no theme class
         gr: '<div class="mob gr"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
