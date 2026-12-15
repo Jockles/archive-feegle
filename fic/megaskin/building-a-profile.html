@@ -27,6 +27,8 @@
     #workskin .basics .handle.pfp-luca.alt-juniors::after { content: "eismannluca"; }
     #workskin .basics .pfp.pfp-luca.acc-art { background-image: url(https://images.squidge.org/images/2026/12/05/LucaTumblr.png); border-radius: 50%; }
     #workskin .basics .handle.pfp-luca.acc-art::after { content: "gremlin-sketches"; background-image: none; padding-right: 0; }
+    #workskin .basics.twlook .name.pfp-luca::before { content: "Luca | cat dad"; }
+    #workskin .basics.twlook .handle.pfp-luca::after { content: "luca_tweets"; }
   </style>
 </head>
 <body>
@@ -183,6 +185,46 @@
 </div>
 </details>
 
+<h3 id="apps">One app at a time</h3>
+<p>A character might use a different picture or name on different apps. Luca is "Luca" in his texts, but on Twitter he's "Luca | cat dad", and his Instagram has a different picture. You don't need a new profile for that: just add the app's part to the front of the line.</p>
+<p>Here are Luca's Twitter lines:</p>
+<pre><code>#workskin .tw .pfp.pfp-luca, #workskin .tw-reply .pfp.pfp-luca, #workskin .twdm .pfp.pfp-luca, #workskin .twc12 .pfp.pfp-luca, #workskin .twc16 .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
+#workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before, #workskin .twc12 .name.pfp-luca::before, #workskin .twc16 .name.pfp-luca::before { content: "Luca | cat dad"; }
+#workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after, #workskin .twc12 .handle.pfp-luca::after, #workskin .twc16 .handle.pfp-luca::after { content: "luca_tweets"; }</code></pre>
+<p>They're the basic lines with the app in front: <code>.tw .name.pfp-luca</code> means "Luca's name, inside Twitter". They look long because Twitter has a few parts (posts, replies, DMs and the classic looks), and each one is listed so he looks the same in all of them.</p>
+<p>You don't change your HTML at all. The box already says which app it is (<code>&lt;div class="mob tw"&gt;</code>), so <code>pfp-luca</code> picks up his Twitter look by itself.</p>
+<div class="mob tw post basics twlook">
+  <p class="top">
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-luca"></span>
+    </span><span class="hide"> </span>
+    <span class="who"><span class="name pfp-luca"><span class="hide">Luca | cat dad</span></span></span>
+    <span class="tw-handle"><span class="handle pfp-luca"><span class="hide">@luca_tweets</span></span></span>
+    <span class="time">· 2h</span>
+  </p>
+  <p class="text">the cats have learned to open the treat cupboard</p>
+</div>
+
+<p>You only need the parts that are different. Luca's Twitter picture here is the same as his main one, so that line could be left out.</p>
+<details>
+<summary>The app parts</summary>
+<table>
+  <thead><tr><th>App</th><th>Its part</th><th></th></tr></thead>
+  <tbody>
+    <tr><td>iMessage</td><td><code>.imsg</code></td><td></td></tr>
+    <tr><td>WhatsApp</td><td><code>.wa</code></td><td></td></tr>
+    <tr><td>Grindr</td><td><code>.gr</code></td><td></td></tr>
+    <tr><td>Twitter/X</td><td><code>.tw, .tw-reply, .twdm, .twc12, .twc16</code></td><td>posts, replies, DMs, Classic Twitter</td></tr>
+    <tr><td>Instagram</td><td><code>.ig, .igdm</code></td><td>posts, DMs</td></tr>
+    <tr><td>Tumblr</td><td><code>.tb</code></td><td></td></tr>
+    <tr><td>Email</td><td><code>.gm, .mail</code></td><td></td></tr>
+    <tr><td>Discord</td><td><code>.dc</code></td><td></td></tr>
+    <tr><td>Facebook</td><td><code>.fb, .fb-feed, .fbm</code></td><td></td></tr>
+    <tr><td>Reddit</td><td><code>.rd, .rd-feed</code></td><td></td></tr>
+  </tbody>
+</table>
+</details>
+
 <h3 id="alts-accounts">Generic alts and extra accounts</h3>
 <p>Sometimes a character needs a second look: a private account, a fan account, or a new picture halfway through the story. You could make a whole second profile for that, and that still works. But alts and extra accounts let you keep one character and only change the parts that are different.</p>
 <p>They both work the same way: they only change what you fill in. Anything you leave out stays the same as the basic profile. The difference is how far they reach:</p>
@@ -193,7 +235,7 @@
 <p>Which one you use is up to you, and how you like to organise your story. If it's on more than one app, an alt is usually easier.</p>
 
 <h4 id="alts">Generic alts</h4>
-<p>Here's Luca's <code>alt-juniors</code>, his account from his junior hockey days:</p>
+<p>Here's Luca's <code>alt-juniors</code>, his online persona from his junior hockey days:</p>
 <pre><code>/* Luca's generic alt: alt-juniors */
 #workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
 #workskin .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }
@@ -218,7 +260,7 @@
 <ul>
   <li>Rose has a public side and a private side on every app. Instead of a private account on each app, she has one <code>alt-private</code>, so all her private accounts share the same picture and handle.</li>
   <li>Luca before and after the draft: one alt gives him his NHL headshot and a blue tick everywhere at once.</li>
-  <li>A character changes their picture halfway through the fic. Changing their profile would change everything you've already written too, so the second half uses an alt instead.</li>
+  <li>A character changes their picture, public name, or any part of their identity halfway through the fic. Changing their profile would change everything you've already written too, so the second half uses an alt instead.</li>
 </ul>
 
 <h4 id="accounts">Extra accounts</h4>
@@ -276,7 +318,6 @@
 <h3 id="contents">Contents</h3>
 <ul>
     <li><a href="#colour">Name colours, light and dark</a></li>
-    <li><a href="#apps">One app at a time</a></li>
     <li><a href="#saved">Saved as: names on someone&#x27;s phone</a></li>
     <li><a href="#discord">Discord server tags</a></li>
     <li><a href="#ticks">Blue ticks</a></li>
@@ -296,26 +337,6 @@
 #workskin .wa.theme-dark .quote:has(.pfp-luca) { border-left-color: #6fd6c3; }</code></pre>
 <p>A chat only uses it when it has <code>theme-dark</code> on its top line. Discord can have its own colour, light and dark, the same way, with only the <code>.dc</code> parts:</p>
 <pre><code>#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #e8734a; }</code></pre>
-
-<h3 id="apps">One app at a time</h3>
-<p>A character can look different on one app: a different picture, name or handle. Add the app's class before <code>.pfp</code>, <code>.name</code> or <code>.handle</code>. The space means "inside", so this is "Luca's picture inside a tweet":</p>
-<pre><code>#workskin .tw .pfp.pfp-luca, #workskin .tw-reply .pfp.pfp-luca, #workskin .twdm .pfp.pfp-luca, #workskin .twc12 .pfp.pfp-luca, #workskin .twc16 .pfp.pfp-luca { background-image: url(https://example.com/luca-cat.jpg); }
-#workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before, #workskin .twc12 .name.pfp-luca::before, #workskin .twc16 .name.pfp-luca::before { content: "Luca | cat dad"; }
-#workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after, #workskin .twc12 .handle.pfp-luca::after, #workskin .twc16 .handle.pfp-luca::after { content: "luca_tweets"; }</code></pre>
-<p>It's more specific than the main line, so it wins on that app, and the main line still covers every other app. Some apps have more than one class, so list them all:</p>
-<ul>
-  <li>iMessage <code>.imsg</code> · WhatsApp <code>.wa</code> · Grindr <code>.gr</code></li>
-  <li>Twitter/X <code>.tw</code>, <code>.tw-reply</code>, <code>.twdm</code>, and Classic Twitter <code>.twc12</code>, <code>.twc16</code></li>
-  <li>Instagram <code>.ig</code>, <code>.igdm</code> · Tumblr <code>.tb</code> · Discord <code>.dc</code></li>
-  <li>Email <code>.gm</code>, <code>.mail</code> · Facebook <code>.fb</code>, <code>.fb-feed</code>, <code>.fbm</code> · Reddit <code>.rd</code>, <code>.rd-feed</code></li>
-</ul>
-<details>
-<summary>A circle on one app</summary>
-<p>To swap the picture for a circle on one app, take the picture away and give it a colour:</p>
-<pre><code>#workskin .dc .pfp.pfp-luca { background-image: none; background-color: #5865f2; color: #ffffff; }</code></pre>
-<p>If the circle has no initials of its own, it uses the main ones. When the main look is a circle and one app has a picture, hide the initials there so they don't sit on top of the picture:</p>
-<pre><code>#workskin .tw .pfp.pfp-luca::before, #workskin .tw-reply .pfp.pfp-luca::before, #workskin .twdm .pfp.pfp-luca::before, #workskin .twc12 .pfp.pfp-luca::before, #workskin .twc16 .pfp.pfp-luca::before { display: none; }</code></pre>
-</details>
 
 <h3 id="saved">Saved as: names on someone&#x27;s phone</h3>
 <p>When a chat is on one character's phone, add <code>pov-</code> and their profile name to the chat's top line, like <code>&lt;div class="mob wa pov-ilya"&gt;</code>. Then everyone else can show up the way that character has them saved. This goes in the profile of the person being named, so everything about Luca is in Luca's block:</p>
