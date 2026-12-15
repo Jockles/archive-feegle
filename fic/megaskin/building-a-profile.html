@@ -7,8 +7,8 @@
   <title>Building a Profile | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=34a76398">
-  <link rel="stylesheet" href="css/example-profiles.css?v=dea0372c">
+  <link rel="stylesheet" href="megaskin.css?v=a1fa5210">
+  <link rel="stylesheet" href="css/example-profiles.css?v=f17faf36">
   <style>
     /* The basic profile demos show only Luca's basic lines, not the extras from his full example profile. */
     #workskin .basics .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); background-color: transparent; border-radius: 50%; }
@@ -48,6 +48,11 @@
     /* name colours: light, dark, and a Discord-only colour */
     #workskin .basics.theme-dark .who.pfp-luca { color: #008fff; }
     #workskin .basics.dccolour .who.pfp-luca { color: #0082df; }
+    /* app-specific settings: Rose with a padlock and a parody line, Rose's Instagram padlock, and Luca's r/hockey flair, as in the code shown */
+    #workskin .basics.tw .tw-handle:has(> .handle.pfp-rose) ~ .time::before { content: ""; }
+    #workskin .basics.tw .label.pfp-rose::after { content: "Parody account"; }
+    #workskin .basics.ig .who:has(> .handle.pfp-rose)::after { content: ""; }
+    #workskin .basics.flair-hockey .label.pfp-luca::after { content: "Centre"; }
   </style>
 </head>
 <body>
@@ -474,7 +479,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 </details>
 
-<h3 id="apps">One app at a time</h3>
+<h3 id="apps">Different things in different apps</h3>
 <p>A character might use a different picture or name on different apps. Luca is "Luca" in his texts, but on Twitter he's "Luca Haas | Ottawa Centaurs", and his Instagram has a different picture. You don't need a new profile for that: just add the app's part to the front of the line.</p>
 <p>Here are Luca's Twitter lines:</p>
 <pre><code>#workskin .tw .pfp.pfp-luca,
@@ -522,6 +527,133 @@ document.addEventListener("DOMContentLoaded", function () {
 </table>
 </details>
 
+<h3 id="app-settings">Settings that are app-specific</h3>
+<p>Various apps have parts that are associated just with that app that you can define in a profile so that you don't forget. Things like a verified tick, a server tag, a subreddit flair. They follow a person around in that app, and so you can add them into the profile so that you don't forget to add them.</p>
+<p>Here's everything that can be set for one app, and the line that does it. Each one only shows in its own app.</p>
+<p><strong>Twitter/X</strong> (<code>.tw</code>, <code>.tw-reply</code>, <code>.twdm</code>, and Classic Twitter's <code>.twc12</code> and <code>.twc16</code>)</p>
+<ul>
+  <li><strong>Blue tick</strong>, after the name:</li>
+</ul>
+<pre><code>#workskin .tw .who .name.pfp-luca::after,
+#workskin .tw-reply .who .name.pfp-luca::after,
+#workskin .twdm .chat-name .name.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }</code></pre>
+<ul>
+  <li><strong>Private account padlock</strong>, after the handle:</li>
+</ul>
+<pre><code>#workskin .tw-handle:has(&gt; .handle.pfp-rose) ~ .time::before { content: ""; }</code></pre>
+<ul>
+  <li><strong>Account Label Line</strong>, the grey line under the name, for whatever label the account has (fan, parody, etc). Every tweet has an empty label spot at the end of its top line, <code>&lt;span class="label pfp-rose"&gt;&lt;/span&gt;</code>, which stays blank unless the profile fills it:</li>
+</ul>
+<pre><code>#workskin .tw .label.pfp-rose::after,
+#workskin .tw-reply .label.pfp-rose::after { content: "Parody account"; }</code></pre>
+<p>Keep the <code>.tw</code> and <code>.tw-reply</code> in front: the same label spot is Reddit's flair, so without them the words would show up there too.</p>
+<div class="mob tw post basics">
+  <p class="top">
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-rose"></span>
+    </span><span class="hide"> </span>
+    <span class="who"><span class="name pfp-rose"><span class="hide">Rose Landry (parody account)</span></span></span>
+    <span class="tw-handle"><span class="handle pfp-rose"><span class="hide">@RoseLandry (private account)</span></span></span>
+    <span class="time">· 4h</span>
+    <span class="label pfp-rose"></span>
+  </p>
+  <p class="text">yes I'm verified. no I'm not her. please stop asking me to get you into the gala</p>
+</div>
+
+<p><strong>Instagram</strong> (<code>.ig</code>, <code>.igdm</code>)</p>
+<ul>
+  <li><strong>Blue tick</strong>, after the handle:</li>
+</ul>
+<pre><code>#workskin .ig .who .handle.pfp-luca::after,
+#workskin .igdm .chat-name .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }</code></pre>
+<ul>
+  <li><strong>Private account padlock</strong>, after the name and tick, again with no extra HTML:</li>
+</ul>
+<pre><code>#workskin .ig .who:has(&gt; .handle.pfp-rose)::after,
+#workskin .igdm .chat-name:has(&gt; .handle.pfp-rose)::after { content: ""; }</code></pre>
+<div class="mob ig post basics">
+  <p class="top">
+    <span class="menu ic ic-ig-lines">&#8801;</span>
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-rose"></span>
+    </span><span class="hide">, </span>
+    <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry (private account)</span></span></span><span class="hide"> - </span>
+    <span>Ottawa, Ontario</span>
+  </p>
+  <p class="caption"><b>RoseLandry</b> cheapest seats in the house and still the best night of my week</p>
+  <p class="time">2 hours ago</p>
+</div>
+
+<p><strong>Tumblr</strong> (<code>.tb</code>)</p>
+<ul>
+  <li><strong>Square picture</strong>, for blogs with the rounded-square look:</li>
+</ul>
+<pre><code>#workskin .tb .pfp.pfp-luca { border-radius: 15%; }</code></pre>
+<ul>
+  <li><strong>Checkmarks</strong>, from 2 to 12 (change the number in the picture's name, and the padding to fit):</li>
+</ul>
+<pre><code>#workskin .tb .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-2.png); padding-right: 2.15em; }</code></pre>
+<p><strong>Discord</strong> (<code>.dc</code>)</p>
+<ul>
+  <li><strong>Server tag</strong>, as letters (with an emoji if you like):</li>
+</ul>
+<pre><code>#workskin .dc .dc-tag.pfp-luca::before { content: "\1F431\20 CATS"; }</code></pre>
+<ul>
+  <li>Or a server tag with a little picture:</li>
+</ul>
+<pre><code>#workskin .dc .dc-tag.pfp-luca { background-image: url(https://...); padding-left: 1.125rem; }</code></pre>
+<ul>
+  <li><strong>Its own name colour</strong>: see A different colour on Discord, in <a href="#colour">Name colours</a>.</li>
+</ul>
+<p><strong>Reddit</strong> (<code>.rd</code>, <code>.rd-feed</code>)</p>
+<ul>
+  <li><strong>User flair</strong>, one per subreddit. The subreddit's word goes on the box (<code>&lt;div class="mob rd flair-hockey"&gt;</code>), so Luca can be "Sweden" in r/hockey and something else in r/AO3:</li>
+</ul>
+<pre><code>#workskin .flair-hockey .label.pfp-luca::after { content: "Centre"; }
+#workskin .flair-ao3 .label.pfp-luca::after { content: "fic writer"; background-color: #990000; color: #ffffff; }</code></pre>
+<p>It uses the same label spot as Twitter's fan line, after the name:</p>
+<pre><code>&lt;span class="label pfp-luca"&gt;&lt;span class="hide"&gt; Flair: Centre&lt;/span&gt;&lt;/span&gt;</code></pre>
+<p>The colours are optional. With no line for a subreddit, no flair shows.</p>
+<div class="mob rd flair-hockey basics">
+  <div class="comment">
+    <p class="top"><span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-luca"></span></span><span class="hide"> </span><span class="who"><span class="handle pfp-luca"><span class="hide">u/HaasyLucaa</span></span></span><span class="hide"> </span><span class="label pfp-luca"><span class="hide"> Flair: Centre</span></span><span class="hide"> &#183; </span><span class="detail">3h</span></p>
+    <div class="main"><p>can confirm, we're very good. very humble too</p></div>
+  </div>
+</div>
+
+<p><strong>WhatsApp</strong> (<code>.wa</code>)</p>
+<ul>
+  <li><strong>Name colour</strong>: see <a href="#colour">Name colours</a>.</li>
+</ul>
+
+<h4 id="backgrounds">Phone Backgrounds</h4>
+<p>Some apps allow the setting of custom backgrounds on the messaging window. These can also be set in the profile, and can be a good way to show your reader whose phone they're looking at</p>
+<p>WhatsApp, Twitter/X DMs and Instagram DMs can each have their own wallpaper. Each one is a line with the app, then <code>pov-</code> and the phone owner's profile name:</p>
+<pre><code>#workskin .mob.wa.pov-luca { background: linear-gradient(#fdf1d6, #f6d5c2); }
+#workskin .mob.twdm.pov-luca { background: linear-gradient(#72fa78, #008e00); }
+#workskin .mob.igdm.pov-luca { background: #dfeaf6; }</code></pre>
+<p>A wallpaper can be a colour, a gradient (top colour to bottom colour), or a picture:</p>
+<pre><code>#workskin .mob.wa.pov-luca { background-color: #dfeaf6; background-image: url(https://...); background-size: cover; background-position: center; }</code></pre>
+<p>Twitter/X and Instagram DMs need a few extra lines as well, so the small grey words between messages (dates, "Seen", "Edited") sit on a see-through box and stay readable on any wallpaper. The Profile Maker writes them for you, and you can see them at the end of Luca's profile.</p>
+<p>In your HTML, the chat just needs the phone owner on its top line: <code>&lt;div class="mob wa pov-luca"&gt;</code>. Every chat on Luca's phone then gets his wallpaper.</p>
+<div class="mob twdm pov-luca">
+  <p class="mob-header">
+    <span class="back"><span class="ic ic-back">&#8592;</span></span>
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-ilya"></span>
+    </span><span class="hide">, </span>
+    <span class="chat-name"><span class="name pfp-ilya"><span class="hide">Ilya</span></span></span>
+  </p>
+  <div class="mob-body">
+    <p class="mob-sys">Today 07:40</p>
+    <p class="msg in"><span class="hide"><em>Ilya:</em> </span>why is your phone so green</p>
+    <p class="msg out"><span class="hide"><em>Luca:</em> </span>it's a vibe</p>
+    <p class="status">Seen</p>
+  </div>
+</div>
+
+<p>With no wallpaper in the profile, WhatsApp shows its own doodle wallpaper, in the light or dark version to match the theme, and Twitter/X and Instagram DMs show their plain background. A profile wallpaper stays the same in light and dark mode, so pick one that suits the theme you use. A <code>bg-</code> word on one chat (like <code>bg-sky</code>) still beats the profile's wallpaper for that chat.</p>
+
 <h3 id="saved">Saved as: names on someone's phone</h3>
 <p>When a chat happens on one character's phone, everyone else shows up the way that character has them saved. Shane has Luca saved as "Luca (Ilya's Rookie)", Ilya has him as "Rookie", and Rose has him as "The baby".</p>
 <p>These lines go in Luca's profile, because they're about how Luca shows up:</p>
@@ -552,7 +684,7 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </div>
 
-<p>A saved name shows in any box with <code>pov-</code> on it. In the real apps you can only rename people in iMessage, WhatsApp, Discord DMs and Messenger, so use it there if you want it true to life, but it will technically work anywhere if you add it into the html yourself.</p>
+<p>A saved name shows in any box with <code>pov-</code> on it. In the real apps you can only rename people in iMessage, WhatsApp, Discord DMs and Messenger, so use it there if you want it true to life, but it will technically work anywhere if you add <code>.pov-ilya</code> or equivalent into the container yourself.</p>
 <details>
 <summary>A different picture on their phone</summary>
 <p>A picture works the same way. For a contact saved with no photo, take the picture away and give the circle a colour and letters:</p>
