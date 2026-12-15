@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="../../style.css?v=62d8c9f1">
   <script src="../../theme.js?v=c50fd7c2"></script>
   <link rel="stylesheet" href="megaskin.css?v=ed731cd7" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=68d221ea" id="creator-style-profiles">
+  <link rel="stylesheet" href="css/example-profiles.css?v=f17faf36" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -918,18 +918,18 @@
 
 <pre><code>&lt;span class="who"&gt;habs_til_i_die&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="flair"&gt;&lt;span class="hide"&gt;Flair: &lt;/span&gt;Habs fan&lt;/span&gt;</code></pre>
 
-<p>A character usually has a different flair in each subreddit, so a profile can hold them for you. Add the profile class to the <code>flair</code> span, with the flair typed in the hidden part for anyone reading with the workskin off, and add the subreddit's own word, like <code>flair-hockey</code>, to the box:</p>
+<p>A character usually has a different flair in each subreddit, so a profile can hold them for you. Use a <code>label</code> span with the profile class instead of the <code>flair</code> span (it's the same span Twitter/X uses for a fan account line). Type the flair in its hidden part for anyone reading with the workskin off, and add the subreddit's own word, like <code>flair-hockey</code>, to the box:</p>
 
 <pre><code>&lt;div class="mob rd flair-hockey"&gt;
 ...
-&lt;span class="flair pfp-luca"&gt;&lt;span class="hide"&gt;Flair: Sweden&lt;/span&gt;&lt;/span&gt;</code></pre>
+&lt;span class="label pfp-luca"&gt;&lt;span class="hide"&gt;Flair: Sweden&lt;/span&gt;&lt;/span&gt;</code></pre>
 
 <p>Then one line in the character's profile for each subreddit. A background colour and text colour are optional, for subreddits with coloured flairs:</p>
 
-<pre><code>#workskin .flair-hockey .flair.pfp-luca::after { content: "Sweden"; }
-#workskin .flair-ao3 .flair.pfp-luca::after { content: "fic writer"; background-color: #990000; color: #ffffff; }</code></pre>
+<pre><code>#workskin .flair-hockey .label.pfp-luca::after { content: "Sweden"; }
+#workskin .flair-ao3 .label.pfp-luca::after { content: "fic writer"; background-color: #990000; color: #ffffff; }</code></pre>
 
-<p>The subreddit word can be anything, as long as it starts with <code>flair-</code> and matches the profile line. If a profile has no line for that subreddit, no flair shows. Here's Luca in r/hockey and in r/AO3, with the same HTML on his name both times:</p>
+<p>The subreddit word can be anything, as long as it starts with <code>flair-</code> and matches the profile line. If a profile has no line for that subreddit, the span shows nothing and takes no space, so it's fine to leave it on every name. Here's Luca in r/hockey and in r/AO3, with the same HTML on his name both times:</p>
 
 <div class="mob rd flair-hockey">
   <div class="comment">
@@ -942,7 +942,7 @@
     </div>
   </div>
   <div class="comment">
-    <p class="top"><span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-luca"></span></span><span class="hide"> </span><span class="who"><span class="handle pfp-luca"><span class="hide">u/HaasyLucaa</span></span></span><span class="hide"> </span><span class="flair pfp-luca"><span class="hide">Flair: Sweden</span></span><span class="hide"> &#183; </span><span class="detail">3h</span></p>
+    <p class="top"><span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-luca"></span></span><span class="hide"> </span><span class="who"><span class="handle pfp-luca"><span class="hide">u/HaasyLucaa</span></span></span><span class="hide"> </span><span class="label pfp-luca"><span class="hide">Flair: Sweden</span></span><span class="hide"> &#183; </span><span class="detail">3h</span></p>
     <div class="main"><p>can confirm, we're very good. very humble too</p></div>
     <div class="bottom">
       <p class="menu"><span class="ic ic-menu">&#8942;</span></p>
@@ -954,7 +954,7 @@
 
 <div class="mob rd flair-ao3">
   <div class="comment">
-    <p class="top"><span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-luca"></span></span><span class="hide"> </span><span class="who"><span class="handle pfp-luca"><span class="hide">u/HaasyLucaa</span></span></span><span class="hide"> </span><span class="flair pfp-luca"><span class="hide">Flair: fic writer</span></span><span class="hide"> &#183; </span><span class="detail">1h</span></p>
+    <p class="top"><span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-luca"></span></span><span class="hide"> </span><span class="who"><span class="handle pfp-luca"><span class="hide">u/HaasyLucaa</span></span></span><span class="hide"> </span><span class="label pfp-luca"><span class="hide">Flair: fic writer</span></span><span class="hide"> &#183; </span><span class="detail">1h</span></p>
     <div class="main"><p>how do people write 100k words in a month. asking for a friend (the friend is me)</p></div>
     <div class="bottom">
       <p class="menu"><span class="ic ic-menu">&#8942;</span></p>
@@ -975,7 +975,7 @@
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;div class="comment"&gt;
-    &lt;p class="top"&gt;&lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="who"&gt;&lt;span class="handle pfp-luca"&gt;&lt;span class="hide"&gt;u/HaasyLucaa&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="flair pfp-luca"&gt;&lt;span class="hide"&gt;Flair: Sweden&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;3h&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="top"&gt;&lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="who"&gt;&lt;span class="handle pfp-luca"&gt;&lt;span class="hide"&gt;u/HaasyLucaa&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="label pfp-luca"&gt;&lt;span class="hide"&gt;Flair: Sweden&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;3h&lt;/span&gt;&lt;/p&gt;
     &lt;div class="main"&gt;&lt;p&gt;can confirm, we're very good. very humble too&lt;/p&gt;&lt;/div&gt;
     &lt;div class="bottom"&gt;
       &lt;p class="menu"&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/p&gt;
@@ -987,7 +987,7 @@
 
 &lt;div class="mob rd flair-ao3"&gt;
   &lt;div class="comment"&gt;
-    &lt;p class="top"&gt;&lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="who"&gt;&lt;span class="handle pfp-luca"&gt;&lt;span class="hide"&gt;u/HaasyLucaa&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="flair pfp-luca"&gt;&lt;span class="hide"&gt;Flair: fic writer&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;1h&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="top"&gt;&lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="who"&gt;&lt;span class="handle pfp-luca"&gt;&lt;span class="hide"&gt;u/HaasyLucaa&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="label pfp-luca"&gt;&lt;span class="hide"&gt;Flair: fic writer&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &amp;#183; &lt;/span&gt;&lt;span class="detail"&gt;1h&lt;/span&gt;&lt;/p&gt;
     &lt;div class="main"&gt;&lt;p&gt;how do people write 100k words in a month. asking for a friend (the friend is me)&lt;/p&gt;&lt;/div&gt;
     &lt;div class="bottom"&gt;
       &lt;p class="menu"&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/p&gt;
