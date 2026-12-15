@@ -1267,8 +1267,8 @@
 
 <p><strong>3. Name colour (every profile)</strong></p>
 
-<pre><code>#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }
-#workskin .wa .quote:has(.pfp-luca) { border-left-color: #1f9e89; }</code></pre>
+<pre><code>#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #001e5b; }
+#workskin .wa .quote:has(.pfp-luca) { border-left-color: #001e5b; }</code></pre>
 
 <p>WhatsApp group names, WhatsApp reply quotes, Discord usernames and the name at the top of a Discord DM are coloured, so this sets Luca's colour in all of them. <code>:has(.pfp-luca)</code> means "a quote with Luca's name in it", and the second line gives that quote's side bar the same colour. Pick one that you can read on white and on black, because readers will see it in both themes. Or give a second colour for dark chats by adding <code>.theme-dark</code> after the app class, like Hayden's lighter blue:</p>
 
@@ -1279,7 +1279,7 @@
 
 <p><strong>4. A different name colour for one app</strong></p>
 
-<pre><code>#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #e8734a; }</code></pre>
+<pre><code>#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #0082df; }</code></pre>
 
 <p>Like line 2, a line for one app comes after the general line and wins there.</p>
 
@@ -1291,7 +1291,7 @@
 
 <p><strong>6. A different name for one app</strong></p>
 
-<pre><code>#workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before, #workskin .twc12 .name.pfp-luca::before, #workskin .twc16 .name.pfp-luca::before { content: "Luca | cat dad"; }</code></pre>
+<pre><code>#workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before, #workskin .twc12 .name.pfp-luca::before, #workskin .twc16 .name.pfp-luca::before { content: "Luca Haas | Ottawa Centaurs"; }</code></pre>
 
 <p><strong>7. Saved as</strong></p>
 
@@ -1311,7 +1311,7 @@
 
 <p><strong>8. Handle (every profile)</strong></p>
 
-<pre><code>#workskin .handle.pfp-luca::after { content: "luca"; }</code></pre>
+<pre><code>#workskin .handle.pfp-luca::after { content: "HaasyLucaa"; }</code></pre>
 
 <p>Handles use <code>::after</code> instead of <code>::before</code>, because Twitter/X needs the <code>::before</code> for its @:</p>
 
@@ -1323,17 +1323,19 @@
 
 <p><strong>9. A different handle for one app</strong></p>
 
-<pre><code>#workskin .ig .handle.pfp-luca::after, #workskin .igdm .handle.pfp-luca::after { content: "luca.grams"; }</code></pre>
+<pre><code>#workskin .ig .handle.pfp-luca::after, #workskin .igdm .handle.pfp-luca::after { content: "HockeyHaas"; }</code></pre>
 
 <p><strong>10. Email address</strong></p>
 
-<pre><code>#workskin .email.pfp-luca::after { content: "luca@example.com"; }</code></pre>
+<pre><code>#workskin .email.pfp-luca::after { content: "Haasy@gmail.com"; }</code></pre>
 
 <p><strong>11. Another email address</strong></p>
 
-<pre><code>#workskin .email.pfp-luca.acc-work::after { content: "luca@work.example.com"; }</code></pre>
+<pre><code>#workskin .gm .pfp.pfp-luca.acc-centaurs, #workskin .mail .pfp.pfp-luca.acc-centaurs { background-image: url(https://images.squidge.org/images/2026/12/15/LucaHeadshot.png); }
+#workskin .gm .name.pfp-luca.acc-centaurs::before, #workskin .mail .name.pfp-luca.acc-centaurs::before { content: "Luca Haas"; }
+#workskin .email.pfp-luca.acc-centaurs::after { content: "HaasLu@OttawaCentaurs.ca"; }</code></pre>
 
-<p>A second email address works like a second account on an app: give it an <code>acc-</code> name and add that to the email span in your HTML, <code>&lt;span class=&quot;email pfp-luca acc-work&quot;&gt;&lt;/span&gt;</code>. It works in Gmail and the email window alike.</p>
+<p>A second email address works like a second account on an app: give it an <code>acc-</code> name and add that to the email span in your HTML, <code>&lt;span class=&quot;email pfp-luca acc-centaurs&quot;&gt;&lt;/span&gt;</code>. It works in Gmail and the email window alike. Like any extra account, it can have its own picture and name too: Luca's team email has his headshot and his full name.</p>
 
 <p><strong>12. Their phone's wallpaper</strong></p>
 
@@ -1367,16 +1369,16 @@
 <p><strong>16. Generic alts</strong></p>
 
 <pre><code>#workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
+#workskin .pfp.pfp-luca.alt-juniors::before { display: none; }
 #workskin .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }
 #workskin .handle.pfp-luca.alt-juniors::after { content: "eismannluca"; }
-#workskin .wa .who.pfp-luca.alt-juniors, #workskin .wa .quote:has(.pfp-luca.alt-juniors) b, #workskin .dc .who.pfp-luca.alt-juniors, #workskin .dc .chat-name.pfp-luca.alt-juniors { color: #b52fff; }
-#workskin .wa .quote:has(.pfp-luca.alt-juniors) { border-left-color: #b52fff; }
-#workskin .tw .who .name.pfp-luca.alt-juniors::after, #workskin .tw-reply .who .name.pfp-luca.alt-juniors::after, #workskin .twdm .chat-name .name.pfp-luca.alt-juniors::after { background-image: none; padding-right: 0; }
-#workskin .pfp.pfp-luca.alt-2 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }
-#workskin .wa .who.pfp-luca.alt-2, #workskin .wa .quote:has(.pfp-luca.alt-2) b, #workskin .dc .who.pfp-luca.alt-2, #workskin .dc .chat-name.pfp-luca.alt-2 { color: #d60081; }
-#workskin .wa .quote:has(.pfp-luca.alt-2) { border-left-color: #d60081; }</code></pre>
+#workskin .wa .who.pfp-luca.alt-juniors, #workskin .wa .quote:has(.pfp-luca.alt-juniors) b, #workskin .dc .who.pfp-luca.alt-juniors, #workskin .dc .chat-name.pfp-luca.alt-juniors { color: #797979; }
+#workskin .wa .quote:has(.pfp-luca.alt-juniors) { border-left-color: #797979; }
+#workskin .wa.theme-dark .who.pfp-luca.alt-juniors, #workskin .wa.theme-dark .quote:has(.pfp-luca.alt-juniors) b, #workskin .dc.theme-dark .who.pfp-luca.alt-juniors, #workskin .dc.theme-dark .chat-name.pfp-luca.alt-juniors { color: #d783ff; }
+#workskin .wa.theme-dark .quote:has(.pfp-luca.alt-juniors) { border-left-color: #d783ff; }
+#workskin .tw .who .name.pfp-luca.alt-juniors::after, #workskin .tw-reply .who .name.pfp-luca.alt-juniors::after, #workskin .twdm .chat-name .name.pfp-luca.alt-juniors::after { background-image: none; padding-right: 0; }</code></pre>
 
-<p>A generic alt is a whole other look for a character that works in every app: a new picture (or a circle with initials), a different name, handle or name colour. Give each one <code>alt-</code> and a name, like <code>alt-1</code>, <code>alt-2</code>, or one you'll remember, like <code>alt-juniors</code>. Fill in only what's different: Luca's <code>alt-juniors</code> changes his picture, name, handle and name colour, and takes away his blue tick, and <code>alt-2</code> only changes his picture and name colour. Add the name next to the profile class in your HTML from the point it changes: <code>&lt;span class=&quot;pfp pfp-luca alt-juniors&quot;&gt;&lt;/span&gt;</code>. Everything before that point has no <code>alt-</code> name, so it keeps the main profile. The older <code>alt-pfp1</code> names still work the same way.</p>
+<p>A generic alt is a whole other look for a character that works in every app: a new picture (or a circle with initials), a different name, handle or name colour. Give each one <code>alt-</code> and a name, like <code>alt-1</code>, <code>alt-2</code>, or one you'll remember, like <code>alt-juniors</code>. Fill in only what's different: Luca's <code>alt-juniors</code> changes his picture, name, handle and name colour, with a second colour for dark mode, and takes away his blue tick. Add the name next to the profile class in your HTML from the point it changes: <code>&lt;span class=&quot;pfp pfp-luca alt-juniors&quot;&gt;&lt;/span&gt;</code>. Everything before that point has no <code>alt-</code> name, so it keeps the main profile. The older <code>alt-pfp1</code> names still work the same way.</p>
 
 <p><strong>17. A verified tick</strong></p>
 
