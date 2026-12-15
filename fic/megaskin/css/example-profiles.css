@@ -14,15 +14,17 @@
 #workskin .tb .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey.png); }
 #workskin .gm .pfp.pfp-luca, #workskin .mail .pfp.pfp-luca { background-image: linear-gradient(135deg, #f6b26b, #e06666); }
 #workskin .dc .pfp.pfp-luca { background-image: linear-gradient(135deg, #8e7cc3, #6fa8dc); }
-#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }
-#workskin .wa .quote:has(.pfp-luca) { border-left-color: #1f9e89; }
-#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #e8734a; }
+#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #001e5b; }
+#workskin .wa .quote:has(.pfp-luca) { border-left-color: #001e5b; }
+#workskin .wa.theme-dark .who.pfp-luca, #workskin .wa.theme-dark .quote:has(.pfp-luca) b { color: #008fff; }
+#workskin .wa.theme-dark .quote:has(.pfp-luca) { border-left-color: #008fff; }
+#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #0082df; }
 #workskin .dc .dc-tag.pfp-luca::before { content: "\1F431\20 CATS"; }
 #workskin .name.pfp-luca::before { content: "Luca"; }
 #workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before, #workskin .twc12 .name.pfp-luca::before, #workskin .twc16 .name.pfp-luca::before { content: "Luca | cat dad"; }
 #workskin .ig .name.pfp-luca::before, #workskin .igdm .name.pfp-luca::before { content: "Luca and the Cats"; }
 #workskin .dc .name.pfp-luca::before { content: "lucaaa"; }
-#workskin .handle.pfp-luca::after { content: "luca"; }
+#workskin .handle.pfp-luca::after { content: "HaasyLucaa"; }
 #workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after, #workskin .twc12 .handle.pfp-luca::after, #workskin .twc16 .handle.pfp-luca::after { content: "luca_tweets"; }
 #workskin .ig .handle.pfp-luca::after, #workskin .igdm .handle.pfp-luca::after { content: "luca.grams"; }
 #workskin .tb .handle.pfp-luca::after { content: "luca-blogs-things"; }
@@ -41,7 +43,7 @@
 #workskin .pov-shane .name.pfp-luca::before { content: "Luca (Ilya's Rookie)"; }
 #workskin .pov-ilya .name.pfp-luca::before { content: "Rookie"; }
 #workskin .pov-rose .name.pfp-luca::before { content: "The baby"; }
-#workskin .email.pfp-luca::after { content: "luca@example.com"; }
+#workskin .email.pfp-luca::after { content: "Haasy@gmail.com"; }
 /* Luca's extra email address: acc-work */
 #workskin .email.pfp-luca.acc-work::after { content: "luca@work.example.com"; }
 /* Luca's extra Tumblr account: acc-art */
