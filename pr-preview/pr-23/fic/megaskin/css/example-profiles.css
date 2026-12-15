@@ -43,7 +43,6 @@
 #workskin .tb .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-2.png); padding-right: 2.15em; }
 #workskin .flair-hockey .label.pfp-luca::after { content: "Player"; background-color: #941100; color: #feffff; }
 #workskin .flair-hrpf .label.pfp-luca::after { content: "Writer"; background-color: #9437ff; color: #ffffff; }
-#workskin .tw .label.pfp-luca::after, #workskin .tw-reply .label.pfp-luca::after { content: "Parody account"; }
 /* Luca's generic alt: alt-juniors */
 #workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
 #workskin .pfp.pfp-luca.alt-juniors::before { display: none; }
