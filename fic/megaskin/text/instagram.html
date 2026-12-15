@@ -1704,6 +1704,66 @@
 
 <p>The padlock is dark grey in light mode and light grey in dark mode, and the faded button is see-through in both.</p>
 
+<p>The padlock can come from a character's profile too, so you only set it up once. Put a <code>lock</code> span with the profile's name straight after the name, with what it means typed inside in a <code>hide</code> span, for readers with the workskin off:</p>
+
+<pre><code>&lt;span class="lock pfp-rose"&gt;&lt;span class="hide"&gt; (private account)&lt;/span&gt;&lt;/span&gt;</code></pre>
+
+<p>Then add this line to the profile. With no line in the profile, the padlock doesn't show, so the same HTML works for an account that isn't private:</p>
+
+<pre><code>#workskin .lock.pfp-rose::after { content: ""; }</code></pre>
+
+<p>The padlock has its own spot, so it sits after the blue tick when there is one. Rose's profile has both:</p>
+
+<div class="ig-feed app">
+  <div class="app-screen">
+    <div class="mob ig post">
+      <p class="top">
+        <span class="menu ic ic-ig-lines">&#8801;</span>
+        <span class="avatar"><span class="hide">Profile picture </span>
+          <span class="pfp pfp-rose"></span>
+        </span><span class="hide">, </span>
+        <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span>
+        <span class="lock pfp-rose"><span class="hide"> (private account)</span></span><span class="hide"> - </span>
+        <span>Ottawa, Ontario</span>
+      </p>
+      <p class="photo square"><span class="img-desc">[A blurry photo of a rink from the very top row, with a hot dog in the corner]</span></p>
+      <div class="stats">
+        <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 41<span class="hide"> likes</span></p>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span> 4<span class="hide"> comments</span></p>
+        <p class="stat reposts locked"><span class="ic ic-repost">&#8635;</span><span class="hide"> (can't be reposted)</span></p>
+        <p class="stat shares"><span class="ic ic-share">&#10148;</span><span class="hide"> Share</span></p>
+      </div>
+      <p class="caption"><b>RoseLandry</b> cheapest seats in the house and still the best night of my week</p>
+      <p class="time">2 hours ago</p>
+    </div>
+  </div>
+</div>
+
+<details><summary>The full HTML for this example</summary>
+<pre><code>&lt;div class="mob ig post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="who"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="lock pfp-rose"&gt;&lt;span class="hide"&gt; (private account)&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span&gt;Ottawa, Ontario&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="photo square"&gt;&lt;span class="img-desc"&gt;[A blurry photo of a rink from the very top row, with a hot dog in the corner]&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 41&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt; 4&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat reposts locked"&gt;&lt;span class="ic ic-repost"&gt;&amp;#8635;&lt;/span&gt;&lt;span class="hide"&gt; (can't be reposted)&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat shares"&gt;&lt;span class="ic ic-share"&gt;&amp;#10148;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="caption"&gt;&lt;b&gt;RoseLandry&lt;/b&gt; cheapest seats in the house and still the best night of my week&lt;/p&gt;
+  &lt;p class="time"&gt;2 hours ago&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</details>
+
+<p>It works in Instagram DMs too: put the same <code>lock</code> span after the handle in the <code>chat-name</code>.</p>
+
 <h4>Profile Picture and Stories Ring</h4>
 
 <p>The profile picture goes at the very start of the account line, straight after the menu. It can show initials, an uploaded picture or a picture from a profile, and there's an example of each below.</p>
