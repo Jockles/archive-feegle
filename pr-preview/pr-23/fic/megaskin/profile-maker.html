@@ -201,7 +201,7 @@
         <p class="row"><label><input type="checkbox" id="tick-tw"> Twitter/X</label> <label><input type="checkbox" id="tick-twc"> Classic Twitter</label> <label><input type="checkbox" id="tick-ig"> Instagram</label></p>
         <div class="tut-lab"><span>Private account (padlock)</span> <span class="tut-help" tabindex="0"><span>Optional. The padlock a private account has: after the @handle on Twitter/X, after the name (and any tick) on Instagram. It needs nothing in your HTML: it shows wherever their handle does. Generic alts and extra accounts can have their own, below.</span></span></div>
         <p class="row"><label><input type="checkbox" id="lock-tw"> Twitter/X</label> <label><input type="checkbox" id="lock-ig"> Instagram</label></p>
-        <div class="tut-lab"><label for="twlabelpick">Twitter/X account line</label> <span class="tut-help" tabindex="0"><span>Optional. The grey line under a Twitter/X name, like Parody account, Automated or a government label. Pick the type and its icon comes with it. For the ones with a country or an office, change those words in the box. It shows in the empty &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; at the end of the top line.</span></span></div>
+        <div class="tut-lab"><label for="twlabelpick">Twitter/X account line</label> <span class="tut-help" tabindex="0"><span>Optional. The grey line under a Twitter/X name, like Parody account, Automated or a government label. Pick the type and its icon comes with it. Its words start in the box, to change as you need, like Canada government official. It shows in the empty &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; at the end of the top line.</span></span></div>
         <div class="row"><select id="twlabelpick" style="width: auto"></select> <input type="text" id="twlabel" aria-label="Twitter/X account line, in your own words" placeholder="Commentary account"></div>
         <div class="tut-lab"><label><input type="checkbox" id="tbsq"> Rounded square picture on Tumblr</label> <span class="tut-help" tabindex="0"><span>Tumblr lets each blog show its picture as a circle or a square with rounded corners. Tick this and it's square everywhere on Tumblr: headers, reblogs and asks.</span></span></div>
         <div class="tut-lab"><label for="tbchecks">Tumblr checkmarks</label> <span class="tut-help" tabindex="0"><span>Optional. The coloured checkmarks after a blog's name, like the ones from Tumblr's shop. Pick how many. Extra blogs can have their own, below.</span></span></div>
@@ -407,19 +407,20 @@ Tutorial([
 
   // the Twitter/X account line: a type (each with its words and icon), and a box for the words that change
   // (the country, the office). "same" (alts and extra accounts) keeps the main one: undefined. None is ""
+  // [type, its name in the pick, the words it starts with, its icon (none: the mask), the words can be changed]
   var LABELS = [
-    ["", "None", ""], ["parody", "Parody account", ""], ["fan", "Fan account", ""], ["commentary", "Commentary account", ""],
-    ["bot", "Automated", "robot"], ["usgov", "United States government account", "flag"],
-    ["govoff", "Country government official", "flag", / government official$/], ["media", "Country state-affiliated media", "podium", / state-affiliated media$/],
-    ["funded", "Government Funded", "podium"], ["candidate", "Office candidate, District", "ballot", / candidate, /],
-    ["official", "Official", "official"], ["own", "Own words", ""]
+    ["", "None", "", "", false], ["parody", "Parody account", "Parody account", "", false], ["fan", "Fan account", "Fan account", "", false],
+    ["commentary", "Commentary account", "Commentary account", "", false], ["bot", "Automated", "Automated", "robot", true],
+    ["gov", "Government account", "United States government account", "flag", true], ["media", "State Media", "Country state-affiliated media", "podium", true],
+    ["candidate", "Election Candidate", "Office candidate, District", "ballot", true], ["official", "Official", "Official", "official", true],
+    ["own", "Own words", "", "", true]
   ];
   function labelOpts(same) {
-    return (same ? '<option value="same">' + same + '</option>' : "") + LABELS.map(function (l) { return '<option value="' + l[0] + '">' + l[1] + (l[3] ? " (type the words)" : "") + '</option>'; }).join("");
+    return (same ? '<option value="same">' + same + '</option>' : "") + LABELS.map(function (l) { return '<option value="' + l[0] + '">' + l[1] + '</option>'; }).join("");
   }
+  // a type with an icon is known by its icon, whatever its words; the mask ones by their words
   function labelType(v, ic) {
-    var f = LABELS.filter(function (l) { return l[0] && l[0] !== "own" && !l[3] && l[1] === v && l[2] === (ic || ""); })[0] ||
-      LABELS.filter(function (l) { return l[3] && l[3].test(v) && l[2] === (ic || ""); })[0];
+    var f = ic ? LABELS.filter(function (l) { return l[3] && l[3] === ic; })[0] : LABELS.filter(function (l) { return !l[3] && !l[4] && l[0] && l[2] === v; })[0];
     return f ? f[0] : "own";
   }
   function labelIn(sel, box, v, ic) {
@@ -427,7 +428,7 @@ Tutorial([
     else if (!v) sel.value = "";
     else { sel.value = labelType(v, ic); box.value = v; box.dataset.icon = ic || ""; }
     sel.dataset.was = sel.value;
-    box.hidden = !(LABELS.filter(function (l) { return l[0] === sel.value; })[0] || [])[3] && sel.value !== "own";
+    box.hidden = !(LABELS.filter(function (l) { return l[0] === sel.value; })[0] || [])[4];
   }
   var lbo, lbm, lba; // what each labelOut gave, while a profile is put together
   $("twlabelpick").innerHTML = labelOpts(); labelIn($("twlabelpick"), $("twlabel"), "");
@@ -436,15 +437,16 @@ Tutorial([
     var l = LABELS.filter(function (x) { return x[0] === sel.value; })[0];
     if (sel.dataset.was !== sel.value) {
       sel.dataset.was = sel.value;
-      if (l && l[3]) box.value = l[1];
+      if (l && l[4]) box.value = l[2];
       if (sel.value === "own") box.dataset.icon = "";
     }
-    box.hidden = !(l && (l[3] || l[0] === "own"));
+    box.hidden = !(l && l[4]);
     if (sel.value === "same") return undefined;
     if (!l || !l[0]) return { text: "", icon: "" };
-    if (l[3] || l[0] === "own") return { text: box.value.trim(), icon: l[0] === "own" ? box.dataset.icon || "" : l[2] };
-    return { text: l[1], icon: l[2] };
+    if (l[4]) return { text: box.value.trim(), icon: l[0] === "own" ? box.dataset.icon || "" : l[3] };
+    return { text: l[2], icon: l[3] };
   }
+
 
   // Reddit user flairs, one row for each subreddit, for the main profile and each alt. The text colour
   // follows the flair's colour (black or white) until Own text colour is ticked
