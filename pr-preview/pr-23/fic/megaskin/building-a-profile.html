@@ -41,6 +41,13 @@
     #workskin .basics.initials .pfp.pfp-luca::before { display: flex; content: "Luc"; }
     #workskin .basics.flag .pfp.pfp-luca::before { display: flex; content: "\1F3F3\FE0F\200D\1F308"; }
     #workskin .basics.tifinagh .pfp.pfp-luca::before { display: flex; content: "\2D59"; }
+    /* Tables in the rewritten parts: visible lines, lined-up columns, left-aligned. */
+    #workskin table.bp-table { display: table; width: 100%; border-collapse: collapse; table-layout: auto; margin: 0.8em 0; }
+    #workskin table.bp-table thead { display: table-header-group; }
+    #workskin table.bp-table tbody { display: table-row-group; }
+    #workskin table.bp-table tr { display: table-row; }
+    #workskin table.bp-table th, #workskin table.bp-table td { display: table-cell; border: 1px solid var(--rule); padding: 0.4em 0.6em; text-align: left; vertical-align: top; }
+    #workskin table.bp-table th { font-weight: bold; }
     .fic .plain-html { white-space: pre-wrap; overflow-wrap: anywhere; }
     #workskin .basics .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
     #workskin .basics .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }
@@ -389,8 +396,8 @@ document.addEventListener("DOMContentLoaded", function () {
 <p>You only need the parts that are different. Luca's Twitter picture here is the same as his main one, so that line could be left out.</p>
 <details>
 <summary>The app parts</summary>
-<table>
-  <thead><tr><th>App</th><th>Its part</th><th></th></tr></thead>
+<table class="bp-table">
+  <thead><tr><th>App</th><th>Its part</th><th>Covers</th></tr></thead>
   <tbody>
     <tr><td>iMessage</td><td><code>.imsg</code></td><td></td></tr>
     <tr><td>WhatsApp</td><td><code>.wa</code></td><td></td></tr>
@@ -536,7 +543,7 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><strong>Same dots, the later line wins.</strong> When two lines have the same number of dots, the one further down the skin wins. On Ilya's phone, <code>.pov-ilya .name.pfp-luca</code> and <code>.name.pfp-luca.alt-juniors</code> both have three. The saved-as line comes later in Luca's profile, so he's still "Rookie" on Ilya's phone, even as <code>alt-juniors</code>. This means that if you want Ilya to have Luca saved under a different name in his old number, you need another dot (ie: <code>.pov-ilya</code>) for how ilya saved his juniors profile specifically. </li>
 </ul>
 <p>Some of the address comes from the box, and some you write yourself:</p>
-<table>
+<table class="bp-table">
   <thead><tr><th>Part of the address</th><th>Where it goes</th><th>What it does</th></tr></thead>
   <tbody>
     <tr><td>The app, like <code>tw</code> or <code>ig</code></td><td>The box's top line: <code>&lt;div class="mob tw"&gt;</code></td><td>Automatically tells the profile to look up that app's look (a profile part that has <code>.tw</code> ). Every message inside uses that app's look.</td></tr>
