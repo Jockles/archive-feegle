@@ -4559,10 +4559,16 @@
 #workskin .tw .tw-account-label .ic,
 #workskin .tw-reply .tw-account-label .ic { margin-right: 0.2em; }
 
-/* THE SAME LINE FROM A PROFILE: every tweet's top ends with an empty <span class="label pfp-rose"></span> (the profile word on it). It shows nothing and takes no space, until the profile line
-   #workskin .label.pfp-rose::after { content: "Fan account"; }
-   (or "Parody account") puts the grey line, with the mask in front, under their name in every tweet.
-   It's only drawn by the skin, so for the skin-off reading add it to the hidden name: <span class="hide">Rose Landry (fan account)</span> */
+/* THE SAME LINE FROM A PROFILE: every tweet's top ends with an empty <span class="label pfp-rose"></span> (the profile word on it). It shows nothing and takes no space, until one profile line fills it:
+   #workskin .tw .label.pfp-rose::after, #workskin .tw-reply .label.pfp-rose::after { content: "Parody account"; }
+   The mask comes with it ("Parody account", "Fan account", "Commentary account"). For any other label, the same line also picks its picture:
+   "Automated" (robot): background-image: url(https://images.squidge.org/images/2026/12/15/tw-label-robot.png);
+   "United States government account" or "<Country> government official" (flag, 2020-23): url(https://images.squidge.org/images/2026/12/15/tw-label-flag.png);
+   "<Country> state-affiliated media" or "Government Funded" (podium, 2020-23): url(https://images.squidge.org/images/2026/12/15/tw-label-podium.png);
+   "US House candidate, NH-2" (ballot box, 2018-20): url(https://images.squidge.org/images/2026/12/15/tw-label-ballot.png);
+   "Official" (badge outline, 11-2022): url(https://images.squidge.org/images/2026/12/15/tw-label-official.png);
+   The pictures are grey, so they work in light and dark.
+   It's only drawn by the skin, so for the skin-off reading add it to the hidden name: <span class="hide">Rose Landry (parody account)</span> */
 #workskin .tw .label::after,
 #workskin .tw-reply .label::after {
   padding-left: 1.2em;
