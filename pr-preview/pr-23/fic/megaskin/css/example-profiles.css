@@ -151,15 +151,16 @@
 #workskin .tw .name.pfp-rose::before, #workskin .tw-reply .name.pfp-rose::before, #workskin .twdm .name.pfp-rose::before, #workskin .ig .name.pfp-rose::before, #workskin .igdm .name.pfp-rose::before, #workskin .twc12 .name.pfp-rose::before, #workskin .twc16 .name.pfp-rose::before { content: "Rose Landry"; }
 #workskin .handle.pfp-rose::after { content: "PoseyRosey"; }
 #workskin .tw .handle.pfp-rose::after, #workskin .tw-reply .handle.pfp-rose::after, #workskin .twdm .handle.pfp-rose::after, #workskin .ig .handle.pfp-rose::after, #workskin .igdm .handle.pfp-rose::after, #workskin .twc12 .handle.pfp-rose::after, #workskin .twc16 .handle.pfp-rose::after { content: "RoseLandry"; }
-/* her private Instagram: acc-private */
-#workskin .ig .pfp.pfp-rose.acc-private, #workskin .igdm .pfp.pfp-rose.acc-private { background-image: url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg); }
-#workskin .ig .name.pfp-rose.acc-private::before, #workskin .igdm .name.pfp-rose.acc-private::before { content: "Rose"; }
+/* her private Instagram and Twitter/X: acc-private */
+#workskin .tw .pfp.pfp-rose.acc-private, #workskin .tw-reply .pfp.pfp-rose.acc-private, #workskin .ig .pfp.pfp-rose.acc-private, #workskin .igdm .pfp.pfp-rose.acc-private { background-image: url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg); }
+#workskin .tw .name.pfp-rose.acc-private::before, #workskin .tw-reply .name.pfp-rose.acc-private::before, #workskin .ig .name.pfp-rose.acc-private::before, #workskin .igdm .name.pfp-rose.acc-private::before { content: "Rose"; }
 #workskin .ig .handle.pfp-rose.acc-private::after, #workskin .igdm .handle.pfp-rose.acc-private::after { content: "rosie.after.dark"; }
-/* blue ticks on her public Twitter/X and Instagram, but not on her private Instagram */
+#workskin .tw .handle.pfp-rose.acc-private::after, #workskin .tw-reply .handle.pfp-rose.acc-private::after { content: "rosieafterdark"; }
+/* blue ticks on her public Twitter/X and Instagram, but not on her private accounts */
 #workskin .tw .who .name.pfp-rose::after, #workskin .tw-reply .who .name.pfp-rose::after, #workskin .twdm .chat-name .name.pfp-rose::after, #workskin .twc12 .who .name.pfp-rose::after, #workskin .twc16 .who .name.pfp-rose::after, #workskin .ig .who .handle.pfp-rose::after, #workskin .igdm .chat-name .handle.pfp-rose::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
-#workskin .ig .who .handle.pfp-rose.acc-private::after, #workskin .igdm .chat-name .handle.pfp-rose.acc-private::after { background-image: none; padding-right: 0; }
-/* her private Instagram has a padlock, and her Twitter/X parody account (acc-parody) has a padlock and a "Parody account" line */
-#workskin .ig .who:has(> .handle.pfp-rose.acc-private)::after, #workskin .igdm .chat-name:has(> .handle.pfp-rose.acc-private)::after, #workskin .tw-handle:has(> .handle.pfp-rose.acc-parody) ~ .time::before { content: ""; }
+#workskin .tw .who .name.pfp-rose.acc-private::after, #workskin .tw-reply .who .name.pfp-rose.acc-private::after, #workskin .ig .who .handle.pfp-rose.acc-private::after, #workskin .igdm .chat-name .handle.pfp-rose.acc-private::after { background-image: none; padding-right: 0; }
+/* her private accounts have a padlock, and her Twitter/X parody account (acc-parody) keeps her tick and has a "Parody account" line */
+#workskin .ig .who:has(> .handle.pfp-rose.acc-private)::after, #workskin .igdm .chat-name:has(> .handle.pfp-rose.acc-private)::after, #workskin .tw-handle:has(> .handle.pfp-rose.acc-private) ~ .time::before { content: ""; }
 #workskin .tw .label.pfp-rose.acc-parody::after, #workskin .tw-reply .label.pfp-rose.acc-parody::after { content: "Parody account"; }
 /* her Tumblr uses her private picture too */
 #workskin .tb .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg); }
