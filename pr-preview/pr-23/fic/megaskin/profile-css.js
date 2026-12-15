@@ -106,6 +106,22 @@
     return (L + 0.05) / 0.05 >= 1.05 / (L + 0.05) ? "#000000" : "#ffffff";
   }
   function h(v) { return t(v).replace(/^@/, ""); }
+  // Reddit user flairs, one for each subreddit word: #workskin .flair-hockey .flair.pfp-luca::after.
+  // A background colour gets black or white text to match, unless a text colour is picked
+  function flairs(fl, k, use) {
+    var out = [], done = [];
+    if (!use("rd")) return out;
+    (fl || []).forEach(function (f) {
+      var sub = slugify(f.sub), tx = t(f.text), bg = t(f.bg), fg = t(f.fg);
+      if (!sub || !tx || done.indexOf(sub) >= 0) return;
+      done.push(sub);
+      var b = "content: " + str(tx) + ";";
+      if (hex(bg)) b += " background-color: " + bg + "; color: " + (hex(fg) ? fg : ink(bg)) + ";";
+      else if (hex(fg)) b += " color: " + fg + ";";
+      out.push("#workskin .flair-" + sub + " .flair" + k + "::after { " + b + " }");
+    });
+    return out;
+  }
   // the first letters of a name's first two words, like HP
   // the first letter of the first two words that start with a letter or number, so emoji and symbols are skipped
   function initialsOf(v) { return t(v).split(/\s+/).filter(function (w) { return /^[\p{L}\p{N}]/u.test(w); }).slice(0, 2).map(function (w) { return String.fromCodePoint(w.codePointAt(0)); }).join("").toUpperCase(); }
@@ -248,6 +264,7 @@
     ["tw", "twc", "ig"].forEach(function (g) { if (ticks[g]) on = on.concat(tickSel(g, "." + p)); });
     if (on.length) L.push(on.join(", ") + " { " + TICK_ON + " }");
     if (CHECKS[d.tbchecks] && use("tb")) L.push("#workskin .tb .handle." + p + "::after { " + checks(d.tbchecks) + " }");
+    flairs(d.flairs, "." + p, use).forEach(function (x) { L.push(x); });
     // generic alts: another look (picture or circle, name, handle, colours) for any app, from where alt-1 or
     // alt-pro is added next to the profile in the HTML. Anything left empty keeps the main look
     var altPic = false, anyIni = !!ini || APPS.some(function (a) { return !!appIni(a); }), altDone = [];
@@ -305,6 +322,7 @@
       if (typeof x.tbsq === "boolean" && x.tbsq !== !!d.tbsq && use("tb")) out.push("#workskin .tb .pfp" + k + " { border-radius: " + (x.tbsq ? "15%" : "50%") + "; }");
       var ack = x.tbchecks;
       if (ack != null && ack !== "" && (CHECKS[ack] || ack === "0") && ack !== (CHECKS[d.tbchecks] ? d.tbchecks : "0") && use("tb")) out.push("#workskin .tb .handle" + k + "::after { " + checks(ack) + " }");
+      flairs(x.flairs, k, use).forEach(function (y) { out.push(y); });
       // different on one app, for this alt: a picture or circle, name or handle on that app only.
       // Apps with the same one share a rule
       var xa = x.apps || {};
@@ -423,7 +441,7 @@
   // so it can be edited. Anything it doesn't recognise is left out.
   function parse(text, slug) {
     var d = { name: "", slug: slug, pic: "", piccol: "#888888", initials: "", namecol: "#666666", handle: "", email: "",
-      apps: {}, namecoldark: "", dccol: "", dccoldark: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, alts: [], saved: [], accounts: [], wallcol: "", wallpic: "", walls: {} };
+      apps: {}, namecoldark: "", dccol: "", dccoldark: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, flairs: [], alts: [], saved: [], accounts: [], wallcol: "", wallpic: "", walls: {} };
     var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
     var wall = new RegExp("\\.mob\\.(wa|twdm|igdm)\\.pov-" + slug + "(?![a-z0-9-])");
     var appOf = {};
@@ -470,6 +488,22 @@
       // a phone's own rule (pov-) is only a "saved as" line in its plain form; with an app, an alt or an account it's kept as it is
       if (/\.pov-/.test(first) && !/^#workskin \.pov-[a-z0-9-]+ \.(name|pfp)\.pfp-[a-z0-9-]+(::before)?$/.test(first)) return;
       // a generic alt (alt-pro), or an older profile's picture that changes (alt-pfp1, read as alt-1)
+      // a Reddit user flair for one subreddit, on the main profile or a generic alt
+      if (/\.flair-/.test(first)) {
+        var fm = first.match(/^#workskin \.flair-([a-z0-9-]+) \.flair\.pfp-[a-z0-9-]+(\.alt-(pfp-?(?=\d))?([a-z0-9-]+))?::after$/);
+        if (!fm || sels.length > 1 || acc || !content(body)) return;
+        var fl = { sub: fm[1], text: content(body), bg: prop(body, "background-color"), fg: prop(body, "color") };
+        if (!hex(fl.bg)) fl.bg = "";
+        if (!hex(fl.fg) || (fl.bg && fl.fg.toLowerCase() === ink(fl.bg))) fl.fg = "";
+        var fo = d;
+        if (fm[2]) {
+          var fn = fm[3] ? fm[4].replace(/^-+/, "") : fm[4];
+          fo = d.alts.filter(function (x) { return x.n === fn; })[0];
+          if (!fo) { fo = { n: fn, mode: "", pic: "", col: "", ini: "", name: "", handle: "", namecol: "", namecoldark: "" }; if (fm[3]) fo.pre = "alt-" + fm[3]; d.alts.push(fo); }
+        }
+        fo.flairs = (fo.flairs || []).filter(function (x) { return x.sub !== fl.sub; }).concat([fl]);
+        return;
+      }
       var am = first.match(/\.alt-(pfp-?(?=\d))?([a-z0-9-]+)/);
       if (am && !acc) {
         if (am[1]) d.oldAlts = true; // written before generic alts: the Fic Builder offers the new version to copy
@@ -665,5 +699,5 @@
     });
   }
 
-  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, initials: initialsOf, unstr: unstr, ALT: ALT, altName: altName, url: url, pic: picture, dropProfiles: dropProfiles, WALLS: WALLS };
+  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, ink: ink, initials: initialsOf, unstr: unstr, ALT: ALT, altName: altName, url: url, pic: picture, dropProfiles: dropProfiles, WALLS: WALLS };
 })();
