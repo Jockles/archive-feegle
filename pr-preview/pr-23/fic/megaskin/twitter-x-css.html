@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="../../style.css?v=62d8c9f1">
   <script src="../../theme.js?v=c50fd7c2"></script>
   <link rel="stylesheet" href="megaskin.css?v=808359fd" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=dea0372c" id="creator-style-profiles">
+  <link rel="stylesheet" href="css/example-profiles.css?v=1597561d" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -845,6 +845,18 @@
 
 #workskin .tw .tw-account-label .ic,
 #workskin .tw-reply .tw-account-label .ic { margin-right: 0.2em; }
+
+/* the same line from a profile: &lt;span class="tw-account-label pfp-rose"&gt;&lt;span class="hide"&gt;Fan account&lt;/span&gt;&lt;/span&gt; at the end of top.
+   It only shows when the profile has the line  #workskin .tw-account-label.pfp-rose::after { content: "Fan account"; }
+   (or "Parody account"), with the mask in front. With no line, nothing shows. */
+#workskin .tw .tw-account-label[class*="pfp-"]::after,
+#workskin .tw-reply .tw-account-label[class*="pfp-"]::after {
+  padding-left: 1.2em;
+  background-image: url(https://images.squidge.org/images/2026/11/17/tw-fan-mask.png);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 1em 1em;
+}
 
 /* a tweet on its own, or the first tweet of a reply chain, is an opened tweet: the row wraps, so the name takes the whole first line, the @handle and time go on a second line under it, and a fan account line goes under them. The picture is pinned to the left of all three. */
 #workskin .tw .top {
