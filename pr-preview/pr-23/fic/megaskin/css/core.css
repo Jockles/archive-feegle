@@ -764,39 +764,36 @@
   background-size: 1em 1em;
 }
 
-/* A PADLOCK FROM A PROFILE (Twitter/X and Instagram): put <span class="lock pfp-rose"><span class="hide"> (private account)</span></span>
-   where the padlock goes (after the @handle on Twitter/X, after the name and any tick on Instagram). It only shows when
-   the profile has the line  #workskin .lock.pfp-rose::after { content: ""; }  so the same HTML works for an account
-   that isn't private. It has its own spot, so a verified account can be private too. */
-#workskin .tw .lock[class*="pfp-"],
-#workskin .tw-reply .lock[class*="pfp-"],
-#workskin .ig .lock[class*="pfp-"],
-#workskin .igdm .lock[class*="pfp-"] {
-  width: auto;
-  height: auto;
-  margin: 0;
-  background-image: none;
-}
-#workskin .tw .lock[class*="pfp-"]::after,
-#workskin .tw-reply .lock[class*="pfp-"]::after,
-#workskin .ig .lock[class*="pfp-"]::after,
-#workskin .igdm .lock[class*="pfp-"]::after {
+/* A PADLOCK FROM A PROFILE, with no extra HTML (Twitter/X, Classic Twitter, Instagram, Instagram DMs). Like the blue tick,
+   one profile line turns it on wherever that account shows up:
+   #workskin .tw-handle:has(> .handle.pfp-rose) ~ .time::before, #workskin .ig .who:has(> .handle.pfp-rose)::after, #workskin .igdm .chat-name:has(> .handle.pfp-rose)::after { content: ""; }
+   It sits after the @handle on Twitter/X (before the time), and after the name and any tick on Instagram.
+   It's only a picture, so for the skin-off reading add it to the hidden handle: <span class="hide">@RoseLandry (private account)</span> */
+#workskin .tw .time::before,
+#workskin .tw-reply .time::before,
+#workskin .twc12 .time::before,
+#workskin .twc16 .time::before,
+#workskin .ig .who::after,
+#workskin .igdm .chat-name::after {
   display: inline-block;
   width: 0.9em;
   height: 0.9em;
-  margin-left: 0.3em;
+  margin: 0 0.3em 0 0.3em;
   vertical-align: -0.1em;
   background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-light.png);
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
 }
-#workskin .tw.theme-dark .lock[class*="pfp-"]::after,
-#workskin .tw-reply.theme-dark .lock[class*="pfp-"]::after,
-#workskin .tw-feed.theme-dark .lock[class*="pfp-"]::after,
-#workskin .ig.theme-dark .lock[class*="pfp-"]::after,
-#workskin .ig-feed.theme-dark .ig:not(.theme-light) .lock[class*="pfp-"]::after,
-#workskin .igdm.theme-dark .lock[class*="pfp-"]::after { background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-dark.png); }
+#workskin .tw.theme-dark .time::before,
+#workskin .tw-reply.theme-dark .time::before,
+#workskin .tw-feed.theme-dark .time::before,
+#workskin .twc12.theme-dark .time::before,
+#workskin .twc16.theme-dark .time::before,
+#workskin .twc16-feed.theme-dark .time::before,
+#workskin .ig.theme-dark .who::after,
+#workskin .ig-feed.theme-dark .ig:not(.theme-light) .who::after,
+#workskin .igdm.theme-dark .chat-name::after { background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-dark.png); }
 
 /* ---------- COLOURS: colour1 to colour10 ---------- */
 
