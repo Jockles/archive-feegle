@@ -72,6 +72,11 @@
   <h2>Building a Profile</h2>
   <div class="fic">
 <div id="workskin">
+<h3 id="where">Where profiles go</h3>
+<p>A profile is a few lines of CSS for one character. They all go at the <strong>very end of your work skin</strong>, after everything else, and each character gets their own block that starts with a comment like <code>/* PROFILE: Luca */</code>. Keep each character's lines together, and keep the order on this page: the main lines first, then the per-app ones, then alts and extra accounts. When two lines are just as specific, the one further down wins, so the order matters.</p>
+<p>Every line starts with <code>#workskin</code>, because AO3 only lets a work skin style things inside the work.</p>
+<p>Each character has a profile name: <code>pfp-</code> and then their name in small letters, like <code>pfp-luca</code>. You put that name in your HTML wherever the character turns up, and the profile fills in the rest.</p>
+
 <h3 id="basics">The basic profile</h3>
 <p>Every profile starts with the basics. Fill these in and your character looks right in every app. You never need more than this to use profiles. Everything else on this page is an extra you can add if your story needs it.</p>
 <p>Here are Luca's basics:</p>
@@ -217,35 +222,6 @@
 </div>
 </details>
 
-<details>
-<summary>Old version (being rewritten)</summary>
-
-<p>Everything a Megaskin character profile can do, written out by hand, a line at a time. The <a href="profile-maker.html">Profile Maker</a> writes all of this for you, so you only need this page if you'd like to know how it works, change a profile by hand, or do something the Profile Maker doesn't. There's a shorter version in <a href="core.html#character-profiles">Character Profiles</a>, in the Core chapter.</p>
-
-<p>The examples use Luca, who has a bit of everything. The links up to Advanced profile options are made up, so swap in your own.</p>
-
-<h3 id="contents">Contents</h3>
-<ul>
-    <li><a href="#where">Where profiles go</a></li>
-    <li><a href="#how">How a profile finds the right look</a></li>
-    <li><a href="#colour">Name colours, light and dark</a></li>
-    <li><a href="#apps">One app at a time</a></li>
-    <li><a href="#saved">Saved as: names on someone&#x27;s phone</a></li>
-    <li><a href="#alts">Generic alts</a></li>
-    <li><a href="#accounts">Extra accounts</a></li>
-    <li><a href="#discord">Discord server tags</a></li>
-    <li><a href="#ticks">Blue ticks</a></li>
-    <li><a href="#tumblr">Tumblr: checkmarks and square pictures</a></li>
-    <li><a href="#walls">Their phone&#x27;s wallpaper</a></li>
-    <li><a href="#emoji">Emojis and accents</a></li>
-    <li><a href="#advanced">Advanced profile options</a>: Luca's whole profile, a piece at a time</li>
-</ul>
-
-<h3 id="where">Where profiles go</h3>
-<p>A profile is a few lines of CSS for one character. They all go at the <strong>very end of your work skin</strong>, after everything else, and each character gets their own block that starts with a comment like <code>/* PROFILE: Luca */</code>. Keep each character's lines together, and keep the order on this page: the main lines first, then the per-app ones, then alts and extra accounts. When two lines are just as specific, the one further down wins, so the order matters.</p>
-<p>Every line starts with <code>#workskin</code>, because AO3 only lets a work skin style things inside the work.</p>
-<p>Each character has a profile name: <code>pfp-</code> and then their name in small letters, like <code>pfp-luca</code>. You put that name in your HTML wherever the character turns up, and the profile fills in the rest.</p>
-
 <h3 id="how">How a profile finds the right look</h3>
 <p>Think of <code>pfp-luca</code> as an address. It says "go to Luca", and it always starts at his main look. Then it checks for a more specific address, and uses the most specific one it can find. It's like "look in Texas" and "look in Austin, Texas": both are right, but Austin says exactly where to go.</p>
 <p>So in a tweet, <code>pfp-luca</code> first finds his main name, "Luca". Then it finds a line for Luca in a tweet, <code>.tw .name.pfp-luca</code>. That one's more specific, so the tweet shows "Luca | cat dad" instead.</p>
@@ -265,6 +241,28 @@
   </tbody>
 </table>
 <p>The box's top line makes the profile look for those settings for every message inside it, so you never write <code>tw</code> or <code>pov-ilya</code> on a name. Alts and accounts can change from one message to the next, so they go on each name and picture that needs them.</p>
+
+<details>
+<summary>Old version (being rewritten)</summary>
+
+<p>Everything a Megaskin character profile can do, written out by hand, a line at a time. The <a href="profile-maker.html">Profile Maker</a> writes all of this for you, so you only need this page if you'd like to know how it works, change a profile by hand, or do something the Profile Maker doesn't. There's a shorter version in <a href="core.html#character-profiles">Character Profiles</a>, in the Core chapter.</p>
+
+<p>The examples use Luca, who has a bit of everything. The links up to Advanced profile options are made up, so swap in your own.</p>
+
+<h3 id="contents">Contents</h3>
+<ul>
+    <li><a href="#colour">Name colours, light and dark</a></li>
+    <li><a href="#apps">One app at a time</a></li>
+    <li><a href="#saved">Saved as: names on someone&#x27;s phone</a></li>
+    <li><a href="#alts">Generic alts</a></li>
+    <li><a href="#accounts">Extra accounts</a></li>
+    <li><a href="#discord">Discord server tags</a></li>
+    <li><a href="#ticks">Blue ticks</a></li>
+    <li><a href="#tumblr">Tumblr: checkmarks and square pictures</a></li>
+    <li><a href="#walls">Their phone&#x27;s wallpaper</a></li>
+    <li><a href="#emoji">Emojis and accents</a></li>
+    <li><a href="#advanced">Advanced profile options</a>: Luca's whole profile, a piece at a time</li>
+</ul>
 
 <h3 id="colour">Name colours, light and dark</h3>
 <p>WhatsApp groups and Discord colour people's names. This sets Luca's colour in WhatsApp group names, WhatsApp reply quotes, Discord usernames and the name at the top of a Discord DM, and the second line colours the side bar of a quote with his name in it:</p>
