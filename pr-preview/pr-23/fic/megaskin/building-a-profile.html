@@ -45,8 +45,8 @@
     #workskin .basics .handle.pfp-luca.alt-juniors::after { content: "eismannluca"; }
     #workskin .basics .pfp.pfp-luca.acc-art { background-image: url(https://images.squidge.org/images/2026/12/05/LucaTumblr.png); border-radius: 50%; }
     #workskin .basics .handle.pfp-luca.acc-art::after { content: "gremlin-sketches"; background-image: none; padding-right: 0; }
-    #workskin .basics.twlook .name.pfp-luca::before { content: "Luca | cat dad"; }
-    #workskin .basics.twlook .handle.pfp-luca::after { content: "luca_tweets"; }
+    #workskin .basics.twlook .name.pfp-luca::before { content: "Luca Haas | Ottawa Centaurs"; }
+    #workskin .basics.twlook .handle.pfp-luca::after { content: "LucaHaasOfficial"; }
     #workskin .basics.pov-ilya .name.pfp-luca::before { content: "Rookie"; }
     #workskin .basics.savedpic .pfp.pfp-luca { background-image: none; background-color: #3a7bd5; color: #000000; }
     #workskin .basics.savedpic .pfp.pfp-luca::before { display: flex; content: "R"; }
@@ -308,11 +308,11 @@ document.addEventListener("DOMContentLoaded", function () {
 </details>
 
 <h3 id="apps">One app at a time</h3>
-<p>A character might use a different picture or name on different apps. Luca is "Luca" in his texts, but on Twitter he's "Luca | cat dad", and his Instagram has a different picture. You don't need a new profile for that: just add the app's part to the front of the line.</p>
+<p>A character might use a different picture or name on different apps. Luca is "Luca" in his texts, but on Twitter he's "Luca Haas | Ottawa Centaurs", and his Instagram has a different picture. You don't need a new profile for that: just add the app's part to the front of the line.</p>
 <p>Here are Luca's Twitter lines:</p>
 <pre><code>#workskin .tw .pfp.pfp-luca, #workskin .tw-reply .pfp.pfp-luca, #workskin .twdm .pfp.pfp-luca, #workskin .twc12 .pfp.pfp-luca, #workskin .twc16 .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
-#workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before, #workskin .twc12 .name.pfp-luca::before, #workskin .twc16 .name.pfp-luca::before { content: "Luca | cat dad"; }
-#workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after, #workskin .twc12 .handle.pfp-luca::after, #workskin .twc16 .handle.pfp-luca::after { content: "luca_tweets"; }</code></pre>
+#workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before, #workskin .twc12 .name.pfp-luca::before, #workskin .twc16 .name.pfp-luca::before { content: "Luca Haas | Ottawa Centaurs"; }
+#workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after, #workskin .twc12 .handle.pfp-luca::after, #workskin .twc16 .handle.pfp-luca::after { content: "LucaHaasOfficial"; }</code></pre>
 <p>They're the basic lines with the app in front: <code>.tw .name.pfp-luca</code> means "Luca's name, inside Twitter". They look long because Twitter has a few parts (posts, replies, DMs and the classic looks), and each one is listed so he looks the same in all of them.</p>
 <p>You don't change your HTML at all. The box already says which app it is (<code>&lt;div class="mob tw"&gt;</code>), so <code>pfp-luca</code> picks up his Twitter look by itself.</p>
 <div class="mob tw post basics twlook">
@@ -320,8 +320,8 @@ document.addEventListener("DOMContentLoaded", function () {
     <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-luca"></span>
     </span><span class="hide"> </span>
-    <span class="who"><span class="name pfp-luca"><span class="hide">Luca | cat dad</span></span></span>
-    <span class="tw-handle"><span class="handle pfp-luca"><span class="hide">@luca_tweets</span></span></span>
+    <span class="who"><span class="name pfp-luca"><span class="hide">Luca Haas | Ottawa Centaurs</span></span></span>
+    <span class="tw-handle"><span class="handle pfp-luca"><span class="hide">@LucaHaasOfficial</span></span></span>
     <span class="time">· 2h</span>
   </p>
   <p class="text">the cats have learned to open the treat cupboard</p>
@@ -470,7 +470,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <h3 id="how">How a profile finds the right look</h3>
 <p>Think of <code>pfp-luca</code> as an address. It says "go to Luca", and it always starts at his main look. Then it checks for a more specific address, and uses the most specific one it can find. It's like "look in Texas" and "look in Austin, Texas": both are right, but Austin says exactly where to go. Within that, more instructions can be thought of like narrowing down to a district, a street, then a house number: more detail overrides less detail every time.</p>
-<p>So in a tweet, <code>pfp-luca</code> first finds his main name, "Luca". Then it finds a line for Luca in a tweet, <code>.tw .name.pfp-luca</code>. That one's more specific, so the tweet shows "Luca | cat dad" instead.</p>
+<p>So in a tweet, <code>pfp-luca</code> first finds his main name, "Luca". Then it finds a line for Luca in a tweet, <code>.tw .name.pfp-luca</code>. That one's more specific, so the tweet shows "Luca Haas | Ottawa Centaurs" instead.</p>
 <p>Two rules decide which line wins:</p>
 <ul>
   <li><strong>More dots beat fewer dots.</strong> Count the dots before the <code>{</code>. Each dot is one more level of detail. <code>.name.pfp-luca</code> has two and <code>.tw .name.pfp-luca</code> has three, so the tweet line wins.</li>
