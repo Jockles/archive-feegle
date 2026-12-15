@@ -27,6 +27,19 @@
   <script src="../../theme.js?v=c50fd7c2"></script>
   <link rel="stylesheet" href="megaskin.css?v=34a76398">
   <link rel="stylesheet" href="css/example-profiles.css?v=eaeb4365">
+  <style>
+    /* The basic profile demos show only Luca's basic lines, not the extras from his full example profile. */
+    #workskin .basics .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); background-color: transparent; border-radius: 50%; }
+    #workskin .basics .pfp.pfp-luca::before { display: none; }
+    #workskin .basics .name.pfp-luca::before { content: "Luca"; }
+    #workskin .basics .handle.pfp-luca::after { content: "luca"; }
+    #workskin .basics .who .name.pfp-luca::after, #workskin .basics .chat-name .name.pfp-luca::after, #workskin .basics .who .handle.pfp-luca::after, #workskin .basics .chat-name .handle.pfp-luca::after { background-image: none; padding-right: 0; }
+    #workskin .basics .email.pfp-luca::after { content: "luca@example.com"; }
+    #workskin .basics .who.pfp-luca, #workskin .basics .quote:has(.pfp-luca) b, #workskin .basics .chat-name.pfp-luca { color: #1f9e89; }
+    #workskin .basics .quote:has(.pfp-luca) { border-left-color: #1f9e89; }
+    #workskin .basics.blank .pfp.pfp-luca, #workskin .basics.initials .pfp.pfp-luca { background-image: none; background-color: #e8734a; color: #000000; }
+    #workskin .basics.initials .pfp.pfp-luca::before { display: flex; content: "LH"; }
+  </style>
 </head>
 <body>
 <header>
@@ -58,6 +71,155 @@
   <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
   <h2>Building a Profile</h2>
   <div class="fic">
+<div id="workskin">
+<h3 id="basics">The basic profile</h3>
+<p>Every profile starts with the basics. Fill these in and your character looks right in every app. You never need more than this to use profiles. Everything else on this page is an extra you can add if your story needs it.</p>
+<p>Here are Luca's basics:</p>
+<pre><code>/* PROFILE: Luca */
+#workskin .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
+#workskin .name.pfp-luca::before { content: "Luca"; }
+#workskin .handle.pfp-luca::after { content: "luca"; }
+#workskin .email.pfp-luca::after { content: "luca@example.com"; }
+#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }
+#workskin .wa .quote:has(.pfp-luca) { border-left-color: #1f9e89; }</code></pre>
+<p>Line by line:</p>
+<ul>
+  <li><strong><code>/* PROFILE: Luca */</code></strong> is just a label, so you (and the Profile Maker) can find where Luca's profile starts. It doesn't change anything.</li>
+  <li><strong><code>pfp-luca</code></strong> is Luca's profile class. It's in every line, and it's what you put in your HTML so the skin knows it's him. Every character needs their own.</li>
+  <li><strong>The picture:</strong> <code>.pfp.pfp-luca</code> is his profile picture, in every app.</li>
+  <li><strong>The name:</strong> <code>.name.pfp-luca</code> is his name, wherever a name shows.</li>
+  <li><strong>The handle:</strong> <code>.handle.pfp-luca</code> is his username on apps like Twitter/X, Instagram and Tumblr. Leave off the @, the app adds it.</li>
+  <li><strong>The email address:</strong> <code>.email.pfp-luca</code> is his address in the email apps. It doesn't have to be real.</li>
+  <li><strong>The name colour:</strong> the last two lines colour his name in WhatsApp groups and on Discord, and the line beside a message that quotes him. They look long, but it's one colour (<code>#1f9e89</code>) used in a few places.</li>
+</ul>
+<p>In your HTML, just add his class next to the part:</p>
+<pre><code>&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
+&lt;span class="name pfp-luca"&gt;&lt;/span&gt;
+&lt;span class="handle pfp-luca"&gt;&lt;/span&gt;</code></pre>
+<p>With only those lines, here's Luca in WhatsApp, Twitter/X, Discord and email:</p>
+<div class="mob wa basics">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-luca">
+          <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide">:</span>
+        </p>
+        <p>are we still on for Sunday?</p>
+        <p class="time">09:13</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mob tw post basics">
+  <p class="top">
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-luca"></span>
+    </span><span class="hide"> </span>
+    <span class="who"><span class="name pfp-luca"><span class="hide">Luca</span></span></span>
+    <span class="tw-handle"><span class="handle pfp-luca"><span class="hide">@luca</span></span></span>
+    <span class="time">· 2h</span>
+  </p>
+  <p class="text">the cats have learned to open the treat cupboard</p>
+</div>
+
+<div class="mob dc basics">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <p class="who pfp-luca">
+        <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide"> (</span>
+        <span class="time">Today at 9:41 AM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">who wants to see the cats</p>
+    </div>
+  </div>
+</div>
+
+<div class="mob mail basics">
+  <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Cat sitting</p>
+  <p class="mail-field"><b>From:</b> <span class="email pfp-luca"><span class="hide">luca@example.com</span></span></p>
+  <p class="mail-field"><b>Subject:</b> Cat sitting</p>
+  <div class="mail-body">
+    <p>The food is in the cupboard they can't open. Yet.</p>
+  </div>
+</div>
+
+<details>
+<summary>Options for the picture in a profile</summary>
+<p>There are three ways to fill his circle:</p>
+<ul>
+  <li><strong>A picture.</strong> Paste a link to the picture (ending in .jpg or .png), like the first line above.</li>
+  <li><strong>A blank circle.</strong> Just a colour, no picture:</li>
+</ul>
+<pre><code>#workskin .pfp.pfp-luca { background-color: #e8734a; color: #000000; }</code></pre>
+<ul>
+  <li><strong>A circle with initials.</strong> The same colour line, plus one more line with the letters:</li>
+</ul>
+<pre><code>#workskin .pfp.pfp-luca { background-color: #e8734a; color: #000000; }
+#workskin .pfp.pfp-luca::before { content: "LH"; }</code></pre>
+<p>The <code>color</code> is the colour of the letters. Pick black or white, whichever is easier to read on the circle (the Profile Maker picks it for you).</p>
+<p>Here are all three, one after the other:</p>
+<div class="mob wa basics">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-luca">
+          <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide">:</span>
+        </p>
+        <p>a picture</p>
+        <p class="time">09:13</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mob wa basics blank">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-luca">
+          <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide">:</span>
+        </p>
+        <p>a blank circle</p>
+        <p class="time">09:13</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mob wa basics initials">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-luca">
+          <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide">:</span>
+        </p>
+        <p>a circle with initials</p>
+        <p class="time">09:13</p>
+      </div>
+    </div>
+  </div>
+</div>
+</details>
+
+<details>
+<summary>Old version (being rewritten)</summary>
+
 <p>Everything a Megaskin character profile can do, written out by hand, a line at a time. The <a href="profile-maker.html">Profile Maker</a> writes all of this for you, so you only need this page if you'd like to know how it works, change a profile by hand, or do something the Profile Maker doesn't. There's a shorter version in <a href="core.html#character-profiles">Character Profiles</a>, in the Core chapter.</p>
 
 <p>The examples use Luca, who has a bit of everything. The links up to Advanced profile options are made up, so swap in your own.</p>
@@ -66,8 +228,6 @@
 <ul>
     <li><a href="#where">Where profiles go</a></li>
     <li><a href="#how">How a profile finds the right look</a></li>
-    <li><a href="#main">The main lines</a></li>
-    <li><a href="#circle">A circle with initials instead of a picture</a></li>
     <li><a href="#colour">Name colours, light and dark</a></li>
     <li><a href="#apps">One app at a time</a></li>
     <li><a href="#saved">Saved as: names on someone&#x27;s phone</a></li>
@@ -105,31 +265,6 @@
   </tbody>
 </table>
 <p>The box's top line makes the profile look for those settings for every message inside it, so you never write <code>tw</code> or <code>pov-ilya</code> on a name. Alts and accounts can change from one message to the next, so they go on each name and picture that needs them.</p>
-
-<h3 id="main">The main lines</h3>
-<p>Most characters only need these. Here's Luca:</p>
-<pre><code>#workskin .pfp.pfp-luca { background-image: url(https://example.com/luca.jpg); }
-#workskin .name.pfp-luca::before { content: "Luca"; }
-#workskin .handle.pfp-luca::after { content: "luca"; }
-#workskin .email.pfp-luca::after { content: "luca@example.com"; }</code></pre>
-<ul>
-  <li><strong>Picture:</strong> the picture in their circle. Use a link that ends in <code>.jpg</code>, <code>.png</code> or <code>.gif</code>. A gradient works too: <code>background-image: linear-gradient(135deg, #f6b26b, #e06666);</code></li>
-  <li><strong>Name:</strong> in quotes. It goes before whatever is in the span, which is why it's <code>::before</code>.</li>
-  <li><strong>Handle:</strong> in quotes, used on every app. Leave off the @ and the u/: Twitter/X adds the @ and Reddit adds the u/.</li>
-  <li><strong>Email:</strong> for Gmail and the email window.</li>
-</ul>
-<p>In your HTML:</p>
-<pre><code>&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
-&lt;span class="name pfp-luca"&gt;&lt;/span&gt;
-&lt;span class="handle pfp-luca"&gt;&lt;/span&gt;
-&lt;span class="email pfp-luca"&gt;&lt;/span&gt;</code></pre>
-<p>The picture span goes inside any profile circle. Put the character's real name or handle in a <code>hide</code> span inside the name and handle spans, so readers with the workskin off still see who it is.</p>
-
-<h3 id="circle">A circle with initials instead of a picture</h3>
-<p>Any picture can be a plain circle instead. Give it a colour, a text colour for the letters, and the letters:</p>
-<pre><code>#workskin .pfp.pfp-hayden { background-color: #3b5ea8; color: #ffffff; }
-#workskin .pfp.pfp-hayden::before { content: "HP"; }</code></pre>
-<p>For <code>color</code>, use black or white, whichever is easier to read on the circle. A character can have a picture and initials both: the initials only show where there's no picture, like an app where you've swapped the picture for a circle (see <a href="#apps">One app at a time</a>).</p>
 
 <h3 id="colour">Name colours, light and dark</h3>
 <p>WhatsApp groups and Discord colour people's names. This sets Luca's colour in WhatsApp group names, WhatsApp reply quotes, Discord usernames and the name at the top of a Discord DM, and the second line colours the side bar of a quote with his name in it:</p>
@@ -313,7 +448,6 @@
 /* Luca: extra additions */
 #workskin .dc.pov-ilya .name.pfp-luca.alt-2::before { content: "Firstborn Son"; }</code></pre>
 </details>
-<div id="workskin">
 <h4>Start with the main look</h4>
 <p>The first lines are the ones every profile has: his picture, his name colour, his name and his handle. Then come the lines for one app at a time, which win on that app because they have the app in them. So Luca has one picture everywhere, a different picture on Instagram and Tumblr, and a gradient on email and Discord, and his name changes on Twitter/X, Instagram and Discord:</p>
 <pre><code>#workskin .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
@@ -722,6 +856,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 <p><code>.dc.pov-ilya</code> has no space in it, so it means "a Discord chat that's also on Ilya's phone". The whole line has five dots, more than any other name line for Luca, so it wins wherever it fits, wherever it is in the profile. The other two rows show the lines it's beating: plain Luca and <code>alt-juniors</code> get Ilya's saved-as name, "Rookie", and only <code>alt-2</code> gets "Firstborn Son".</p>
+</details>
 </div>
   </div>
   <div class="kd-tool" data-tool="Building a Profile"></div>
