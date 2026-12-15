@@ -1263,31 +1263,8 @@
     return c.prof.accounts.filter(function (a) { return MP.slugify(a.acc) === acc && a.app === app; })[0] || null;
   }
   function accCls(a) { return a ? " acc-" + MP.slugify(a.acc) : ""; }
-  // a padlock and an X fan or parody line from a profile (or an extra account): written only when the profile has the line for them
-  function profRule(c, a, cls) {
-    if (!isProfile(c)) return null;
-    var sl = slugOf(c).replace(/-/g, "\\-"), ac = a ? "\\.acc-" + MP.slugify(a.acc).replace(/-/g, "\\-") : "";
-    var all = [], re = new RegExp("\\." + cls + "\\.pfp-" + sl + "((?:\\.[a-z0-9-]+)*)::after\\s*\\{[^}]*?content:\\s*\"((?:[^\"\\\\]|\\\\[\\s\\S])*)\"", "g"), m;
-    while ((m = re.exec(t(c.prof.extra))) !== null) all.push({ more: m[1], text: MP.unstr(m[2]) });
-    var mine = all.filter(function (x) { return ac && new RegExp(ac + "(\\.|$)").test(x.more); })[0] || all.filter(function (x) { return !x.more; })[0];
-    return mine || null;
-  }
-  // the profile's own setting for this app, then the alt in use or the extra account, then a line typed in its extra additions
-  function lockOn(c, a, app) {
-    var on = !!(c.prof.lock || {})[app], al = altOf(c);
-    if (al && al.lock && typeof al.lock[app] === "boolean") on = al.lock[app];
-    if (a && (a.lock === "yes" || a.lock === "no")) on = a.lock === "yes";
-    return on || !!profRule(c, a, "lock");
-  }
-  function fanLine(c, a) {
-    var tx = t(c.prof.twlabel), al = altOf(c);
-    if (al && typeof al.twlabel === "string") tx = t(al.twlabel);
-    if (a && typeof a.twlabel === "string") tx = t(a.twlabel);
-    if (!tx) { var r = profRule(c, a, "tw-account-label"); tx = r ? r.text : ""; }
-    return tx;
-  }
-  function profLock(c, a, app) { return isProfile(c) && lockOn(c, a, app) ? '<span class="lock pfp-' + slugOf(c) + accCls(a) + '"><span class="hide"> (private account)</span></span>' : ""; }
-  function profFan(c, a) { var tx = isProfile(c) ? fanLine(c, a) : ""; return tx ? '<span class="tw-account-label pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(tx) + "</span></span>" : ""; }
+  // the always-there label after a profile's name on Twitter/X: a fan or parody line from their profile fills it (or nothing)
+  function profLabel(c, a) { return isProfile(c) ? '<span class="label pfp-' + slugOf(c) + accCls(a) + '"></span>' : ""; }
   // an app's own name or handle for a profile (a generic alt's, in a chat using one)
   function appBit(c, app, k) {
     var al = (k === "name" || k === "handle") && altOf(c), y = al && (al.apps || {})[app] || {};
@@ -1519,10 +1496,10 @@
         var room = 19 - (m.verified ? 2 : 0) - (cos[0].tick ? 2 : 0);
         while (nA + nB > room && (nA > 6 || nB > 6)) { if (nA >= nB && nA > 6 || nB <= 6) nA--; else nB--; }
       }
-      top += labeled('<span class="avatars">' + circle("avatar", c, a) + circle("avatar", co, null) + "</span>", m, true) + shown(fullA, t(m.nameAs), Math.max(nA, 6), igNameHTML(c, a)) + (m.verified ? TICK : "") + (m.locked ? LOCK : igEra(b) ? "" : profLock(c, a, "ig")) + and;
+      top += labeled('<span class="avatars">' + circle("avatar", c, a) + circle("avatar", co, null) + "</span>", m, true) + shown(fullA, t(m.nameAs), Math.max(nA, 6), igNameHTML(c, a)) + (m.verified ? TICK : "") + (m.locked ? LOCK : "") + and;
       if (cos.length === 1) top += shown(fullB, t(cos[0].as), Math.max(nB, 6), igNameHTML(co, null)) + (cos[0].tick ? TICK : "");
       else { top += cos.length + " others"; pend = " (" + cos.map(function (g) { return esc(igName(char(g.who))); }).join(", ") + ")"; }
-    } else top += labeled(circle("avatar" + (m.story ? " story" : ""), c, a), m) + shown(fullA, t(m.nameAs), m.follow === "link" ? 20 : m.verified ? 24 : 27, igNameHTML(c, a)) + (m.verified ? TICK : "") + (m.locked ? LOCK : igEra(b) ? "" : profLock(c, a, "ig"));
+    } else top += labeled(circle("avatar" + (m.story ? " story" : ""), c, a), m) + shown(fullA, t(m.nameAs), m.follow === "link" ? 20 : m.verified ? 24 : 27, igNameHTML(c, a)) + (m.verified ? TICK : "") + (m.locked ? LOCK : "");
     if (m.follow === "link") after('<span class="follow">Follow</span>');
     if (t(m.under)) after("<span>" + (m.song ? "&#9835; " : "") + esc(t(m.under)) + "</span>");
     if (pend) top += '<span class="hide">' + pend + "</span>";
@@ -2176,14 +2153,15 @@
     // the alt in use first, then their own, then any written by hand in their extra additions
     var al = altOf(c);
     (al && al.flairs || []).concat(c.prof.flairs || []).forEach(function (x) { if (x.sub && !(x.sub in o)) o[x.sub] = x.text || ""; });
-    var re = new RegExp("\\.flair-([a-z0-9-]+) \\.flair\\.pfp-" + sl.replace(/[-]/g, "\\-") + "::after\\s*\\{[^}]*?content:\\s*\"((?:[^\"\\\\]|\\\\[\\s\\S])*)\"", "g"), m;
+    var re = new RegExp("\\.flair-([a-z0-9-]+) \\.(?:flair|label)\\.pfp-" + sl.replace(/[-]/g, "\\-") + "::after\\s*\\{[^}]*?content:\\s*\"((?:[^\"\\\\]|\\\\[\\s\\S])*)\"", "g"), m;
     while ((m = re.exec(t(c.prof.extra))) !== null) if (!(m[1] in o)) o[m[1]] = MP.unstr(m[2]);
     return o;
   }
   function rdUFlair(o) {
     var c = char(o.from), fw = RD_FW;
     if (o.rdUF === "typed" && t(o.rdUFText)) return rdHide(" ") + '<span class="flair">' + rdHide("Flair: ") + esc(t(o.rdUFText)) + "</span>";
-    if (o.rdUF === "profile" && isProfile(c) && fw) return rdHide(" ") + '<span class="flair pfp-' + slugOf(c) + '">' + rdHide("Flair: " + esc(profFlairs(c)[fw] || "")) + "</span>";
+    // a profile's label is always there (unless it's turned off): their flair for this subreddit's word fills it
+    if (o.rdUF !== "none" && o.rdUF !== "typed" && isProfile(c)) { var tx = fw ? profFlairs(c)[fw] || "" : ""; return rdHide(" ") + '<span class="label pfp-' + slugOf(c) + '">' + (tx ? rdHide("Flair: " + esc(tx)) : "") + "</span>"; }
     return "";
   }
   // reading one back: the hidden space and the flair after a name, taken out of where they were
@@ -2191,7 +2169,7 @@
     if (!sp) return;
     var pv = sp.previousSibling;
     if (pv && pv.nodeType === 1 && is(pv, "span.hide") && pv.textContent === " ") pv.remove();
-    if (/(?:^|\s)pfp-[a-z0-9-]/.test(sp.className)) o.rdUF = "profile";
+    if (/(?:^|\s)pfp-[a-z0-9-]/.test(sp.className)) o.rdUF = "";
     else { var cl = sp.cloneNode(true), hd = cl.querySelector(":scope > span.hide"); if (hd) hd.remove(); o.rdUF = "typed"; o.rdUFText = cl.textContent; }
     sp.remove();
   }
@@ -2287,7 +2265,7 @@
   // the user flair after their name: none, their profile's for this subreddit, or typed in here
   function rdUFlairRow(b, Q, o) {
     var c = char(o.from), fw = rdFlairWord(b), pf = isProfile(c) ? profFlairs(c) : {};
-    var opts = [["", "No user flair"]].concat(isProfile(c) ? [["profile", "Their profile's" + (fw ? (pf[fw] ? ": " + pf[fw] : " (none for flair-" + fw + ")") : " (pick the flair word above)")]] : [], [["typed", "Typed in"]]);
+    var opts = (isProfile(c) ? [["", "Their profile's" + (fw ? (pf[fw] ? ": " + pf[fw] : " (none for flair-" + fw + " yet)") : " (pick the flair word above)")], ["none", "None"]] : [["", "None"]]).concat([["typed", "Typed in"]]);
     return '<div class="fb-row">' + field(Q + ".rdUF", "User flair", { type: "select", re: true, options: opts }) + (o.rdUF === "typed" ? field(Q + ".rdUFText", "", { ph: "Habs fan", aria: "User flair" }) : "") + "</div>";
   }
   var RD_VOTED = [["", "Not voted"], ["upvoted", "Upvoted"], ["downvoted", "Downvoted"]];
@@ -2757,7 +2735,6 @@
     // the name, with its tick or (in a group) the little arrow, all in one chat-name span
     var nameHTML = !b.group && full.length > room ? esc(full.slice(0, room - 1).join("") + "…") : t(b.title) ? esc(t(b.title)) : b.group ? "Group chat" : o[0] ? igNameHTML(o[0], null) : "Someone";
     if (b.tick && !b.group) nameHTML += TICK;
-    if (!b.group && !t(b.title) && o[0] && full.length <= room) nameHTML += profLock(o[0], null, "ig");
     if (b.group && b.chev !== false) nameHTML += '<span class="igdm-drop"></span>'; // the little > after a group's name, drawn by the skin
     head += '<span class="chat-name">' + nameHTML + "</span>";
     var L = ['<div class="' + containerClass(b, "igdm") + '">'].concat(chatWall(b) ? [chatWall(b)] : []).concat([
@@ -3015,8 +2992,8 @@
     // a typed name sits in its own span, so a long one ends in "..."
     L.push('<p class="top">' + labeled(circle("avatar", c, a), m, false, false) + '<span class="hide"> </span><span class="who">' + (isProfile(c) ? twNameHTML(c, a) : m.nameSpan ? "<span>" + esc(nameOf(c)) + "</span>" : esc(nameOf(c))) +
       (m.verified ? ' <span class="tick ic ic-verified">&#10004;</span>' : "") + '</span> <span class="tw-handle">' + twHandleHTML(c, a) + "</span>" +
-      (m.locked ? ' <span class="lock ic ic-tw-lock">&#128274;</span>' : profLock(c, a, "tw")) + (t(m.time) ? ' <span class="time">· ' + esc(t(m.time)) + "</span>" : "") +
-      (t(m.fan) ? ' <span class="tw-account-label">' + (fanMask(m) ? '<span class="ic ic-tw-fan">&#127917;</span> ' : "") + esc(t(m.fan)) + "</span>" : profFan(c, a)) + "</p>");
+      (m.locked ? ' <span class="lock ic ic-tw-lock">&#128274;</span>' : "") + (t(m.time) ? ' <span class="time">· ' + esc(t(m.time)) + "</span>" : "") +
+      (t(m.fan) ? ' <span class="tw-account-label">' + (fanMask(m) ? '<span class="ic ic-tw-fan">&#127917;</span> ' : "") + esc(t(m.fan)) + "</span>" : "") + (m.noLabel ? "" : profLabel(c, a)) + "</p>");
     if (t(m.label)) L.push('<p class="tw-label">' + esc(t(m.label)) + "</p>");
     var lk = has(m, "hasLink") && twHasLink(m), tx = twWords(m, lk);
     if (tx) L.push((kind === "reply" ? "<p>" : '<p class="text">') + twText(tx) + "</p>");
@@ -5816,7 +5793,7 @@
   }
   function rdDashed(bold) { var n = bold.nextElementSibling; return !!n && n.matches("span.hide") && n.textContent === " - "; }
   function rdWhenBack(det, m) {
-    det = det.cloneNode(true); rdUFlairBack(det.querySelector(":scope > span.flair"), m);
+    det = det.cloneNode(true); m.rdUF = "none"; rdUFlairBack(det.querySelector(":scope > span.flair, :scope > span.label"), m);
     var sl = slugIn(det), parts = det.textContent.split(" · ");
     if (/^u\//.test(parts[0])) {
       var name = parts.shift().slice(2);
@@ -5902,7 +5879,7 @@
       cm.from = c.id;
     }
     var tg = el.querySelector(":scope > p.top > span.tag"); if (tg) cm.rdTag = tg.classList.contains("mod") ? "mod" : "op";
-    var ufl = el.querySelector(":scope > p.top > span.flair"); if (ufl) rdUFlairBack(ufl.cloneNode(true), cm);
+    var ufl = el.querySelector(":scope > p.top > span.flair, :scope > p.top > span.label"); cm.rdUF = "none"; if (ufl) rdUFlairBack(ufl.cloneNode(true), cm);
     var dt = el.querySelector(":scope > p.top > span.detail"); cm.time = dt ? dt.textContent : "";
     cm.text = paraJoin(kids(ks[1]).map(function (p) { return isSpacer(p) ? GAP : fbTextBack(inl(p)); }));
     var bk = kids(ks[2]);
@@ -6945,6 +6922,7 @@
     m.locked = !!top.querySelector(".lock:not([class*=pfp-])");
     var tm = top.querySelector(".time"); m.time = tm ? tm.textContent.replace(/^·\s*/, "") : "";
     var fan = top.querySelector(".tw-account-label:not([class*=pfp-])");
+    m.noLabel = isProfile(c) && !top.querySelector(":scope > span.label");
     if (fan) { m.fanMask = !!fan.querySelector(".ic-tw-fan"); var fc = fan.cloneNode(true); fc.querySelectorAll(".ic").forEach(function (x) { x.remove(); }); m.fan = words(fc); }
     return c;
   }
