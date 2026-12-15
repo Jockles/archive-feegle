@@ -9,6 +9,7 @@
 
 /* PROFILE: Luca */
 #workskin .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
+#workskin .gr .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/15/LucaGrindr.jpg); }
 #workskin .tw .pfp.pfp-luca, #workskin .tw-reply .pfp.pfp-luca, #workskin .twdm .pfp.pfp-luca, #workskin .twc12 .pfp.pfp-luca, #workskin .twc16 .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
 #workskin .ig .pfp.pfp-luca,
 #workskin .igdm .pfp.pfp-luca,
@@ -40,9 +41,9 @@
 #workskin .tb .handle.pfp-luca::after { content: "luca-blogs-things"; }
 #workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after, #workskin .twc12 .who .name.pfp-luca::after, #workskin .twc16 .who .name.pfp-luca::after, #workskin .ig .who .handle.pfp-luca::after, #workskin .igdm .chat-name .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
 #workskin .tb .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-2.png); padding-right: 2.15em; }
-/* Luca's Reddit flairs: one for each subreddit */
-#workskin .flair-hockey .label.pfp-luca::after { content: "Center"; }
-#workskin .flair-ao3 .label.pfp-luca::after { content: "fic writer"; background-color: #990000; color: #ffffff; }
+#workskin .flair-hockey .label.pfp-luca::after { content: "Player"; background-color: #941100; color: #feffff; }
+#workskin .flair-hrpf .label.pfp-luca::after { content: "Writer"; background-color: #9437ff; color: #ffffff; }
+#workskin .tw .label.pfp-luca::after, #workskin .tw-reply .label.pfp-luca::after { content: "Parody account"; }
 /* Luca's generic alt: alt-juniors */
 #workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
 #workskin .pfp.pfp-luca.alt-juniors::before { display: none; }
