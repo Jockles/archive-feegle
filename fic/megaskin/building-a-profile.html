@@ -19,8 +19,10 @@
     #workskin .basics .email.pfp-luca::after { content: "Haasy@gmail.com"; }
     #workskin .basics .who.pfp-luca, #workskin .basics .quote:has(.pfp-luca) b, #workskin .basics .chat-name.pfp-luca { color: #001e5b; }
     #workskin .basics .quote:has(.pfp-luca) { border-left-color: #001e5b; }
-    #workskin .basics.blank .pfp.pfp-luca, #workskin .basics.initials .pfp.pfp-luca { background-image: none; background-color: #e8734a; color: #000000; }
-    #workskin .basics.initials .pfp.pfp-luca::before { display: flex; content: "LH"; }
+    #workskin .basics.blank .pfp.pfp-luca, #workskin .basics.initials .pfp.pfp-luca, #workskin .basics.flag .pfp.pfp-luca, #workskin .basics.tifinagh .pfp.pfp-luca { background-image: none; background-color: #e8734a; color: #FFF; }
+    #workskin .basics.initials .pfp.pfp-luca::before { display: flex; content: "Luc"; }
+    #workskin .basics.flag .pfp.pfp-luca::before { display: flex; content: "\1F3F3\FE0F\200D\1F308"; }
+    #workskin .basics.tifinagh .pfp.pfp-luca::before { display: flex; content: "\2D59"; }
     .fic .plain-html { white-space: pre-wrap; overflow-wrap: anywhere; }
     #workskin .basics .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
     #workskin .basics .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }
@@ -153,13 +155,20 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><strong>A picture.</strong> Paste a link to the picture (ending in .jpg or .png), like the first line above.</li>
   <li><strong>A blank circle.</strong> Just a colour, no picture:</li>
 </ul>
-<pre><code>#workskin .pfp.pfp-luca { background-color: #e8734a; color: #000000; }</code></pre>
+<pre><code>#workskin .pfp.pfp-luca { background-color: #e8734a; color: #FFF; }</code></pre>
 <ul>
-  <li><strong>A circle with initials.</strong> The same colour line, plus one more line with the letters:</li>
+  <li><strong>A circle with initials.</strong> The same colour line, plus one more line with the letters. More than 4 or 5 letters will overflow out of the circle, so initials are recommended, but you can put any unicode characters you like (including an emoji)</li>
 </ul>
-<pre><code>#workskin .pfp.pfp-luca { background-color: #e8734a; color: #000000; }
-#workskin .pfp.pfp-luca::before { content: "LH"; }</code></pre>
-<p>The <code>color</code> is the colour of the letters. Pick black or white, whichever is easier to read on the circle (the Profile Maker picks it for you).</p>
+<pre><code>#workskin .pfp.pfp-luca { background-color: #e8734a; color: #FFF; }
+#workskin .pfp.pfp-luca::before { content: "Luc"; }</code></pre>
+<p>With a 🏳️‍🌈 in the middle:</p>
+<pre><code>#workskin .pfp.pfp-luca { background-color: #e8734a; color: #FFF; }
+#workskin .pfp.pfp-luca::before { content: "\1F3F3\FE0F\200D\1F308"; }</code></pre>
+<p>With a ⵙ in the middle:</p>
+<pre><code>#workskin .pfp.pfp-luca { background-color: #e8734a; color: #FFF; }
+#workskin .pfp.pfp-luca::before { content: "\2D59"; }</code></pre>
+<p>Emojis and other symbols are written as codes like <code>\2D59</code>, so AO3 keeps them. There's more on that in <a href="#emoji">Emojis and accents</a>.</p>
+<p>The plain <code>color</code> setting is the colour of the letters. Pick something that's easy to read against the colour of the circle (the Profile Maker picks black or white for you, but it can be any colour).</p>
 <p>Here are all three, one after the other:</p>
 <div class="mob wa basics">
   <div class="mob-body">
@@ -206,6 +215,40 @@ document.addEventListener("DOMContentLoaded", function () {
           <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide">:</span>
         </p>
         <p>a circle with initials</p>
+        <p class="time">09:13</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mob wa basics flag">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-luca">
+          <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide">:</span>
+        </p>
+        <p>a rainbow flag</p>
+        <p class="time">09:13</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mob wa basics tifinagh">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-luca">
+          <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide">:</span>
+        </p>
+        <p>a ⵙ</p>
         <p class="time">09:13</p>
       </div>
     </div>
