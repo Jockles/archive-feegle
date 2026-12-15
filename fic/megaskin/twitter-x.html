@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="megaskin.css?v=808359fd" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=dea0372c" id="creator-style-profiles">
+  <link rel="stylesheet" href="css/example-profiles.css?v=1597561d" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -1783,6 +1783,83 @@
 
 <p>The padlock works with a name from a profile too - it still goes between the handle and the time. A long name gets cut off the same way as on any other account (see Names that are too long, under <a href="twitter-x.html#s10-6-1">Name and Handle</a>).</p>
 
+<p>The padlock and the fan account line (see Options: a fan account line, under <a href="twitter-x.html#s10-6-1">Name and Handle</a>) can come from a character's profile too, so you only set them up once. Put a <code>lock</code> span with the profile's name after the handle, and a <code>tw-account-label</code> span with it at the end of the line. Type what they say inside each one in a <code>hide</code> span, for readers with the workskin off:</p>
+
+<pre><code>&lt;span class="lock pfp-rose"&gt;&lt;span class="hide"&gt; (private account)&lt;/span&gt;&lt;/span&gt;
+&lt;span class="tw-account-label pfp-rose"&gt;&lt;span class="hide"&gt;Parody account&lt;/span&gt;&lt;/span&gt;</code></pre>
+
+<p>Then add a line for each one to the profile. The label can say "Fan account", "Parody account" or anything else, and the mask goes in front of it for you. With no line in the profile, neither shows and no space is left for them, so the same HTML works for an account that isn't private:</p>
+
+<pre><code>#workskin .lock.pfp-rose::after { content: ""; }
+#workskin .tw-account-label.pfp-rose::after { content: "Parody account"; }</code></pre>
+
+<p>Rose's profile has both, as well as her blue tick, so this account is verified, private and a parody all at once:</p>
+
+<div class="tw-feed app">
+  <div class="app-screen">
+    <div class="mob tw post">
+      <p class="top">
+        <span class="avatar"><span class="hide">Profile picture </span>
+          <span class="pfp pfp-rose"></span>
+        </span><span class="hide"> </span>
+        <span class="who"><span class="name pfp-rose"><span class="hide">Rose Landry</span></span></span>
+        <span class="tw-handle"><span class="handle pfp-rose"><span class="hide">@RoseLandry</span></span></span>
+        <span class="lock pfp-rose"><span class="hide"> (private account)</span></span>
+        <span class="time">· 4h</span>
+        <span class="tw-account-label pfp-rose"><span class="hide">Parody account</span></span>
+      </p>
+      <p class="text">yes I'm verified. no I'm not her. please stop asking me to get you into the gala</p>
+      <div class="stats">
+        <p class="stat comments"><span class="ic ic-tw-reply">&#9993;</span> 12<span class="hide"> replies</span></p>
+        <p class="stat reposts locked">
+          <span class="ic ic-tw-repost">&#8644;</span><span class="hide"> Repost</span>
+        </p>
+        <p class="stat likes"><span class="ic ic-tw-like">&#9825;</span> 96<span class="hide"> likes</span></p>
+        <p class="stat views"><span class="ic ic-tw-views">&#128202;</span> 1.2K<span class="hide"> views</span></p>
+        <details class="stat bookmarks right tog">
+          <summary><span class="ic ic-tw-bookmark">&#128278;</span><span class="hide"> Bookmark</span></summary>
+        </details>
+        <p class="stat shares right">
+          <span class="ic ic-tw-share">&#8679;</span><span class="hide"> Share</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<details>
+<summary>The full HTML for this post</summary>
+
+<pre><code>&lt;div class="mob tw post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="who"&gt;&lt;span class="name pfp-rose"&gt;&lt;span class="hide"&gt;Rose Landry&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tw-handle"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;@RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="lock pfp-rose"&gt;&lt;span class="hide"&gt; (private account)&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="time"&gt;· 4h&lt;/span&gt;
+    &lt;span class="tw-account-label pfp-rose"&gt;&lt;span class="hide"&gt;Parody account&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="text"&gt;yes I'm verified. no I'm not her. please stop asking me to get you into the gala&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="stat comments"&gt;&lt;span class="ic ic-tw-reply"&gt;&amp;#9993;&lt;/span&gt; 12&lt;span class="hide"&gt; replies&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat reposts locked"&gt;
+      &lt;span class="ic ic-tw-repost"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; Repost&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-tw-like"&gt;&amp;#9825;&lt;/span&gt; 96&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat views"&gt;&lt;span class="ic ic-tw-views"&gt;&amp;#128202;&lt;/span&gt; 1.2K&lt;span class="hide"&gt; views&lt;/span&gt;&lt;/p&gt;
+    &lt;details class="stat bookmarks right tog"&gt;
+      &lt;summary&gt;&lt;span class="ic ic-tw-bookmark"&gt;&amp;#128278;&lt;/span&gt;&lt;span class="hide"&gt; Bookmark&lt;/span&gt;&lt;/summary&gt;
+    &lt;/details&gt;
+    &lt;p class="stat shares right"&gt;
+      &lt;span class="ic ic-tw-share"&gt;&amp;#8679;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
 <h3 id="s10-4">10.4 Polls</h3>
 
 <h4 id="s10-4-1">10.4.1 Polls</h4>
@@ -2449,6 +2526,8 @@
   &lt;span class="time"&gt;· 18h&lt;/span&gt;
   &lt;span class="tw-account-label"&gt;&lt;span class="ic ic-tw-fan"&gt;&amp;#127917;&lt;/span&gt; Fan account&lt;/span&gt;
 &lt;/p&gt;</code></pre>
+
+<p>The line can come from a character's profile instead, so it's set once for every tweet. There's an example at the end of <a href="twitter-x.html#s10-3-11">Private Accounts</a>.</p>
 
 </details>
 
