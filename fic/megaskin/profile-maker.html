@@ -24,6 +24,13 @@
     .pm #alts:not(:empty), .pm #accts:not(:empty) { border-bottom: 1px dashed var(--rule, #ccc); padding-bottom: 12px; }
     .pm #addalt, .pm #addacct, .pm #addsaved { margin-top: 16px; }
     .pm .fl-row { margin: 4px 0; flex-wrap: wrap; }
+    .pm .lb-pick { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
+    .pm .lb-opt { display: inline-flex; align-items: center; gap: 5px; margin: 0; padding: 3px 8px; border: 1px solid var(--rule, #ccc); border-radius: 6px; cursor: pointer; font-size: 0.9em; }
+    .pm .lb-opt input { width: auto; margin: 0; }
+    .pm .lb-opt img { width: 1.1em; height: 1.1em; object-fit: contain; }
+    .pm .lb-opt:has(input:checked) { border-color: currentColor; font-weight: bold; }
+    .pm .lb-opt:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 1px; }
+    .pm input.lb-need { border-color: #b3261e; }
     .pm .fl-row label { display: inline; margin: 0; }
     .pm .fl-row input[type=checkbox] { width: auto; margin: 0 3px 0 0; vertical-align: middle; }
     /* accounts and alts fold up to just their name */
@@ -183,8 +190,8 @@
         <p class="row"><label><input type="checkbox" id="tick-tw"> Twitter/X</label> <label><input type="checkbox" id="tick-twc"> Classic Twitter</label> <label><input type="checkbox" id="tick-ig"> Instagram</label></p>
         <div class="tut-lab"><span>Private account (padlock)</span> <span class="tut-help" tabindex="0"><span>Optional. The padlock a private account has: after the @handle on Twitter/X, after the name (and any tick) on Instagram. It needs nothing in your HTML: it shows wherever their handle does. Generic alts and extra accounts can have their own, below.</span></span></div>
         <p class="row"><label><input type="checkbox" id="lock-tw"> Twitter/X</label> <label><input type="checkbox" id="lock-ig"> Instagram</label></p>
-        <div class="tut-lab"><label for="twlabelpick">Twitter/X account line</label> <span class="tut-help" tabindex="0"><span>Optional. The grey line under a Twitter/X name, like Parody account, Automated or a government label. Pick the type and its icon comes with it. Its words start in the box, to change as you need, like Canada government official. It shows in the empty &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; at the end of the top line.</span></span></div>
-        <div class="row"><select id="twlabelpick" style="width: auto"></select> <input type="text" id="twlabel" aria-label="Twitter/X account line, in your own words" placeholder="Commentary account"></div>
+        <div class="tut-lab"><label for="twlabelpick">Twitter/X account line</label> <span class="tut-help" tabindex="0"><span>Optional. The grey line under a Twitter/X name, like Parody account, Automated or a government label. Pick its icon, then type its words in the box. The box suggests the usual words, like United States government account, and you can change them, like Canada government official. With an icon and no words, no line is written. It shows in the empty &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; at the end of the top line.</span></span></div>
+        <div id="twlabelwrap"><div id="twlabelpick"></div><input type="text" id="twlabel" aria-label="Twitter/X account line words"></div>
         <div class="tut-lab"><label><input type="checkbox" id="tbsq"> Rounded square picture on Tumblr</label> <span class="tut-help" tabindex="0"><span>Tumblr lets each blog show its picture as a circle or a square with rounded corners. Tick this and it's square everywhere on Tumblr: headers, reblogs and asks.</span></span></div>
         <div class="tut-lab"><label for="tbchecks">Tumblr checkmarks</label> <span class="tut-help" tabindex="0"><span>Optional. The coloured checkmarks after a blog's name, like the ones from Tumblr's shop. Pick how many. Extra blogs can have their own, below.</span></span></div>
         <select id="tbchecks"><option value="">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>
@@ -253,7 +260,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=37"></script>
+<script src="profile-css.js?v=38"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -389,45 +396,59 @@ Tutorial([
 
   // the Twitter/X account line: a type (each with its words and icon), and a box for the words that change
   // (the country, the office). "same" (alts and extra accounts) keeps the main one: undefined. None is ""
-  // [type, its name in the pick, the words it starts with, its icon (none: the mask), the words can be changed]
+  // the Twitter/X account line: pick its icon from the pictures, then type its words. The box starts empty, with
+  // the usual words shown greyed as a suggestion. An icon with no words writes no line (the box says so).
+  // "same" (alts and extra accounts) keeps the main one. [icon, its name, the suggestion]
   var LABELS = [
-    ["", "None", "", "", false], ["parody", "Parody account", "Parody account", "", false], ["fan", "Fan account", "Fan account", "", false],
-    ["commentary", "Commentary account", "Commentary account", "", false], ["bot", "Automated", "Automated", "robot", true],
-    ["gov", "Government account", "United States government account", "flag", true], ["media", "State Media", "Country state-affiliated media", "podium", true],
-    ["candidate", "Election Candidate", "Office candidate, District", "ballot", true], ["official", "Official", "Official", "official", true],
-    ["own", "Own words", "", "", true]
+    ["", "None", ""], ["mask", "Mask (Parody, Fan, Commentary)", "Parody account / Fan account / Commentary account"],
+    ["robot", "Automated", "Automated"], ["flag", "Government account", "United States government account"],
+    ["podium", "State Media", "Country state-affiliated media"], ["ballot", "Election Candidate", "Office candidate, District"],
+    ["official", "Official", "Official"]
   ];
-  function labelOpts(same) {
-    return (same ? '<option value="same">' + same + '</option>' : "") + LABELS.map(function (l) { return '<option value="' + l[0] + '">' + l[1] + '</option>'; }).join("");
+  var lbN = 0;
+  function labelPick(cls, same, what) {
+    var n = "lb" + (++lbN), icons = MegaskinProfile.LABEL_ICONS;
+    return '<div class="lb-pick ' + cls + '" role="radiogroup" aria-label="Twitter/X account line icon' + (what ? " " + what : "") + '">' +
+      (same ? [["same", same, ""]] : []).concat(LABELS).map(function (l) {
+        var u = l[0] === "mask" ? MegaskinProfile.LABEL_MASK : icons[l[0]];
+        return '<label class="lb-opt"><input type="radio" name="' + n + '" value="' + l[0] + '">' + (u ? '<img src="' + u + '" alt="">' : "") + '<span>' + l[1] + '</span></label>';
+      }).join("") + '</div>';
   }
-  // a type with an icon is known by its icon, whatever its words; the mask ones by their words
-  function labelType(v, ic) {
-    var f = ic ? LABELS.filter(function (l) { return l[3] && l[3] === ic; })[0] : LABELS.filter(function (l) { return !l[3] && !l[4] && l[0] && l[2] === v; })[0];
-    return f ? f[0] : "own";
+  function pickOf(g) { var r = g.querySelector("input:checked"); return r ? r.value : ""; }
+  function setPick(g, v) { Array.prototype.forEach.call(g.querySelectorAll("input"), function (r) { r.checked = r.value === v; }); }
+  function labelShow(g, box) {
+    var v = pickOf(g), l = LABELS.filter(function (x) { return x[0] === v; })[0];
+    box.hidden = !v || v === "same";
+    box.placeholder = l ? l[2] : "";
+    box.classList.toggle("lb-need", !box.hidden && !box.value.trim());
+    box.title = box.classList.contains("lb-need") ? "Type the words, or no line is written" : "";
   }
-  function labelIn(sel, box, v, ic) {
-    if (typeof v !== "string") sel.value = sel.querySelector('option[value="same"]') ? "same" : "";
-    else if (!v) sel.value = "";
-    else { sel.value = labelType(v, ic); box.value = v; box.dataset.icon = ic || ""; }
-    sel.dataset.was = sel.value;
-    box.hidden = !(LABELS.filter(function (l) { return l[0] === sel.value; })[0] || [])[4];
+  function labelIn(g, box, v, ic) {
+    box.value = ""; box.dataset.icon = "";
+    if (typeof v !== "string") setPick(g, g.querySelector('input[value="same"]') ? "same" : "");
+    else if (!v) setPick(g, "");
+    else {
+      box.value = v;
+      var known = !ic || MegaskinProfile.LABEL_ICONS[ic];
+      setPick(g, !ic ? "mask" : known ? ic : "mask");
+      if (!known) box.dataset.icon = ic; // a picture link of its own is kept
+    }
+    labelShow(g, box);
   }
   var lbo, lbm, lba; // what each labelOut gave, while a profile is put together
-  $("twlabelpick").innerHTML = labelOpts(); labelIn($("twlabelpick"), $("twlabel"), "");
+  $("twlabelpick").outerHTML = labelPick("", "", ""); document.querySelector("#twlabelwrap .lb-pick").id = "twlabelpick"; labelIn($("twlabelpick"), $("twlabel"), "");
   // a new type puts its words in the box, to change where needed
-  function labelOut(sel, box) {
-    var l = LABELS.filter(function (x) { return x[0] === sel.value; })[0];
-    if (sel.dataset.was !== sel.value) {
-      sel.dataset.was = sel.value;
-      if (l && l[4]) box.value = l[2];
-      if (sel.value === "own") box.dataset.icon = "";
-    }
-    box.hidden = !(l && l[4]);
-    if (sel.value === "same") return undefined;
-    if (!l || !l[0]) return { text: "", icon: "" };
-    if (l[4]) return { text: box.value.trim(), icon: l[0] === "own" ? box.dataset.icon || "" : l[3] };
-    return { text: l[2], icon: l[3] };
+  function labelOut(g, box) {
+    var v = pickOf(g);
+    labelShow(g, box);
+    if (v === "same") return undefined;
+    if (!v) return { text: "", icon: "" };
+    var w = box.value.trim();
+    // an icon with no words: no line (an alt or account keeps the main one)
+    if (!w) return g.querySelector('input[value="same"]') ? undefined : { text: "", icon: "" };
+    return { text: w, icon: v === "mask" ? box.dataset.icon || "" : v };
   }
+
 
 
   // Reddit user flairs, one row for each subreddit, for the main profile and each alt. The text colour
@@ -491,7 +512,7 @@ Tutorial([
       '<label>Discord server tag</label><div class="row"><input type="text" class="al-tagemoji" aria-label="Tag emoji for this alt" style="width: 3em"> <input type="text" class="al-tag" maxlength="4" aria-label="Tag letters for this alt" style="width: 6em"> <input type="url" class="al-tagpic" aria-label="Tag picture link for this alt" placeholder="Or a picture link, in place of the emoji"></div>' +
       '<label>Blue tick (verified)</label><p class="row"><label><input type="checkbox" class="al-tick" data-g="tw"> Twitter/X</label> <label><input type="checkbox" class="al-tick" data-g="twc"> Classic Twitter</label> <label><input type="checkbox" class="al-tick" data-g="ig"> Instagram</label></p>' +
       '<label>Private account (padlock)</label><p class="row"><label><input type="checkbox" class="al-lock" data-g="tw"> Twitter/X</label> <label><input type="checkbox" class="al-lock" data-g="ig"> Instagram</label></p>' +
-      '<label>Twitter/X account line</label><div class="row"><select class="al-labelpick" style="width: auto" aria-label="Twitter/X account line for this alt">' + labelOpts('Same as the main one') + '</select> <input type="text" class="al-label" aria-label="Twitter/X account line for this alt, in your own words"></div>' +
+      '<label>Twitter/X account line</label>' + labelPick("al-labelpick", "Same as the main one", "for this alt") + '<input type="text" class="al-label" aria-label="Twitter/X account line words for this alt">' +
       '<label><input type="checkbox" class="al-tbsq"> Rounded square picture on Tumblr</label>' +
       '<label>Tumblr checkmarks</label><select class="al-checks" aria-label="Tumblr checkmarks for this alt"><option value="0">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>' +
       '<label>Reddit user flair</label><p class="hint">Only the subreddits where this alt\'s flair is different. The others keep the main ones, and with no colour ticked it keeps the main flair\'s colour.</p><div class="al-flairs fl-box"></div><button type="button" class="fl-add">+ Add a flair</button>' +
@@ -626,7 +647,7 @@ Tutorial([
       '<div class="ac-for" data-apps="gm"><label>Email address</label><input type="text" class="ac-email"></div>' +
       '<div class="ac-for" data-apps="tw ig"><label>Blue tick</label><select class="ac-tick"><option value="">Same as their main account</option><option value="yes">Yes</option><option value="no">No</option></select>' +
       '<label>Private account (padlock)</label><select class="ac-lock"><option value="">Same as their main account</option><option value="yes">Yes</option><option value="no">No</option></select></div>' +
-      '<div class="ac-for" data-apps="tw"><label>Twitter/X account line</label><div class="row"><select class="ac-labelpick" style="width: auto">' + labelOpts('Same as their main account') + '</select> <input type="text" class="ac-label" aria-label="Twitter/X account line, in your own words"></div></div>' +
+      '<div class="ac-for" data-apps="tw"><label>Twitter/X account line</label>' + labelPick("ac-labelpick", "Same as their main account", "for this account") + '<input type="text" class="ac-label" aria-label="Twitter/X account line words for this account"></div>' +
       '<div class="ac-for" data-apps="tb"><label><input type="checkbox" class="ac-sq"> Rounded square picture</label>' +
       '<label>Tumblr checkmarks</label><select class="ac-checks"><option value="">Same as their main blog</option><option value="0">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select></div>' +
       '<p><button type="button">Remove this account</button></p>';
