@@ -675,7 +675,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <h3 id="ticks">Blue ticks</h3>
 <p>A verified tick after a name on Twitter/X, or after a handle on Instagram, set once so it follows that account everywhere. <code>padding-right</code> makes a space, and the tick picture sits in it:</p>
-<pre><code>#workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after, #workskin .ig .who .handle.pfp-luca::after, #workskin .igdm .chat-name .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }</code></pre>
+<pre><code>#workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after, #workskin .twc12 .who .name.pfp-luca::after, #workskin .twc16 .who .name.pfp-luca::after, #workskin .ig .who .handle.pfp-luca::after, #workskin .igdm .chat-name .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }</code></pre>
 <p>For Classic Twitter, use <code>.twc12 .who .name</code> and <code>.twc16 .who .name</code>. An extra account without a tick turns it off: <code>background-image: none; padding-right: 0;</code></p>
 
 <h3 id="tumblr">Tumblr: checkmarks and square pictures</h3>
@@ -743,7 +743,8 @@ document.addEventListener("DOMContentLoaded", function () {
 #workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after, #workskin .twc12 .handle.pfp-luca::after, #workskin .twc16 .handle.pfp-luca::after { content: "LucaHaasOfficial"; }
 #workskin .ig .handle.pfp-luca::after, #workskin .igdm .handle.pfp-luca::after { content: "HockeyHaas"; }
 #workskin .tb .handle.pfp-luca::after { content: "luca-blogs-things"; }
-#workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
+#workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after, #workskin .twc12 .who .name.pfp-luca::after, #workskin .twc16 .who .name.pfp-luca::after, #workskin .ig .who .handle.pfp-luca::after, #workskin .igdm .chat-name .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
+#workskin .tb .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-2.png); padding-right: 2.15em; }
 /* Luca's generic alt: alt-juniors */
 #workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
 #workskin .pfp.pfp-luca.alt-juniors::before { display: none; }
@@ -779,7 +780,7 @@ document.addEventListener("DOMContentLoaded", function () {
 #workskin div.mob.twdm.pov-luca .footer, #workskin div.mob.twdm.pov-luca .nav { background-color: #ffffff; }
 #workskin div.mob.twdm.theme-dark.pov-luca .footer, #workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }
 /* Luca: extra additions */
-#workskin .dc.pov-ilya .name.pfp-luca.alt-2::before { content: "Firstborn Son"; }</code></pre>
+#workskin .dc.pov-ilya .name.pfp-luca.alt-juniors::before { content: "Firstborn Son"; }</code></pre>
 </details>
 <h4>Start with the main look</h4>
 <p>The first lines are the ones every profile has: his picture, his name colour, his name and his handle. Then come the lines for one app at a time, which win on that app because they have the app in them. So Luca has one picture everywhere, a different picture on Instagram, Facebook and Tumblr, a gradient on email and Discord, and an LH circle on Reddit, and his name changes on Twitter/X, Instagram, Facebook and Discord:</p>
@@ -871,11 +872,11 @@ document.addEventListener("DOMContentLoaded", function () {
 &lt;/div&gt;</code></pre>
 
 <h4>A blue tick</h4>
-<p>Luca is verified on Twitter/X, so the tick is set once and follows his name into tweets, replies and DMs. You can see it on the tweet above.</p>
-<pre><code>#workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }</code></pre>
+<p>Luca is verified on Twitter/X and Instagram, so the tick is set once and follows his name into tweets, replies, DMs and Classic Twitter, and his handle on Instagram. You can see it on the tweet above.</p>
+<pre><code>#workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after, #workskin .twc12 .who .name.pfp-luca::after, #workskin .twc16 .who .name.pfp-luca::after, #workskin .ig .who .handle.pfp-luca::after, #workskin .igdm .chat-name .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }</code></pre>
 
-<h4>Generic alts: alt-juniors and alt-2</h4>
-<p>Luca has two alts. <code>alt-juniors</code> is who he was in his juniors years: a different picture, name, handle and name colour, and no blue tick, because he wasn't verified yet. <code>alt-2</code> is just a new picture and name colour.</p>
+<h4>Generic alts: alt-juniors</h4>
+<p>Luca has one alt. <code>alt-juniors</code> is who he was in his juniors years: a different picture, name, handle and name colour, and no blue tick, because he wasn't verified yet.</p>
 <pre><code>/* Luca's generic alt: alt-juniors */
 #workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
 #workskin .pfp.pfp-luca.alt-juniors::before { display: none; }
@@ -885,11 +886,7 @@ document.addEventListener("DOMContentLoaded", function () {
 #workskin .wa .quote:has(.pfp-luca.alt-juniors) { border-left-color: #797979; }
 #workskin .wa.theme-dark .who.pfp-luca.alt-juniors, #workskin .wa.theme-dark .quote:has(.pfp-luca.alt-juniors) b, #workskin .dc.theme-dark .who.pfp-luca.alt-juniors, #workskin .dc.theme-dark .chat-name.pfp-luca.alt-juniors { color: #d783ff; }
 #workskin .wa.theme-dark .quote:has(.pfp-luca.alt-juniors) { border-left-color: #d783ff; }
-#workskin .tw .who .name.pfp-luca.alt-juniors::after, #workskin .tw-reply .who .name.pfp-luca.alt-juniors::after, #workskin .twdm .chat-name .name.pfp-luca.alt-juniors::after { background-image: none; padding-right: 0; }
-/* Luca's generic alt: alt-2 */
-#workskin .pfp.pfp-luca.alt-2 { background-image: url(https://images.squidge.org/images/2026/12/05/LucaPriv.png); }
-#workskin .wa .who.pfp-luca.alt-2, #workskin .wa .quote:has(.pfp-luca.alt-2) b, #workskin .dc .who.pfp-luca.alt-2, #workskin .dc .chat-name.pfp-luca.alt-2 { color: #d60081; }
-#workskin .wa .quote:has(.pfp-luca.alt-2) { border-left-color: #d60081; }</code></pre>
+#workskin .tw .who .name.pfp-luca.alt-juniors::after, #workskin .tw-reply .who .name.pfp-luca.alt-juniors::after, #workskin .twdm .chat-name .name.pfp-luca.alt-juniors::after { background-image: none; padding-right: 0; }</code></pre>
 <p>Add the alt next to <code>pfp-luca</code> from the point it changes:</p>
 <div class="mob tw post">
   <p class="top">
@@ -927,17 +924,6 @@ document.addEventListener("DOMContentLoaded", function () {
       </p>
       <p class="msg in">first game in the big rink</p>
     </div>
-    <div class="row">
-      <p class="avatar">
-        <span class="pfp pfp-luca alt-2"></span>
-      </p>
-      <p class="who pfp-luca alt-2">
-        <span class="name pfp-luca alt-2"><span class="hide">lucaaa</span></span>
-        <span class="dc-tag pfp-luca alt-2"></span><span class="hide"> (</span>
-        <span class="time">Today at 9:41 AM</span><span class="hide">):</span>
-      </p>
-      <p class="msg in">new picture who dis</p>
-    </div>
   </div>
 </div>
 
@@ -954,24 +940,12 @@ document.addEventListener("DOMContentLoaded", function () {
       &lt;/p&gt;
       &lt;p class="msg in"&gt;first game in the big rink&lt;/p&gt;
     &lt;/div&gt;
-    &lt;div class="row"&gt;
-      &lt;p class="avatar"&gt;
-        &lt;span class="pfp pfp-luca alt-2"&gt;&lt;/span&gt;
-      &lt;/p&gt;
-      &lt;p class="who pfp-luca alt-2"&gt;
-        &lt;span class="name pfp-luca alt-2"&gt;&lt;span class="hide"&gt;lucaaa&lt;/span&gt;&lt;/span&gt;
-        &lt;span class="dc-tag pfp-luca alt-2"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
-        &lt;span class="time"&gt;Today at 9:41 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
-      &lt;/p&gt;
-      &lt;p class="msg in"&gt;new picture who dis&lt;/p&gt;
-    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 <details>
 <summary>Which line wins</summary>
 <p>This is the address idea from <a href="#how">How a profile finds the right look</a>: count the dots in the part before the <code>{</code>. <code>.dc .name.pfp-luca::before</code> has three, and <code>.name.pfp-luca.alt-juniors::before</code> has three too. When they're the same, the one further down wins, and the alts come after the main lines, so the alt's name wins even on Discord, where Luca has his own name.</p>
 <p>The alt's tick line, <code>.tw .who .name.pfp-luca.alt-juniors::after</code>, has five dots to the main tick's four, so it takes the tick away wherever it would be. The alt's name colour, <code>.dc .who.pfp-luca.alt-juniors</code>, has four to the main Discord colour's three, so it wins on Discord too.</p>
-<p>Anything an alt doesn't have comes from the main profile: <code>alt-2</code> has no name of its own, so it keeps "lucaaa" on Discord.</p>
 </details>
 
 <h4>Saved as</h4>
@@ -1012,7 +986,7 @@ document.addEventListener("DOMContentLoaded", function () {
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-<p>A saved-as line has three dots, the same as an alt's name, and it comes later in the profile. So on Ilya's phone, Luca is "Rookie" even with <code>alt-juniors</code> on him. For a different name for one alt on one phone, see <a href="#firstborn">the last line</a>.</p>
+<p>A saved-as line has three dots, the same as an alt's name, and it comes later in the profile. So on Ilya's phone, a saved-as name beats an alt's own name, unless there's a line just for that alt on that phone. Luca's juniors account has one on Discord: see <a href="#firstborn">the last line</a>.</p>
 
 <h4>Email and a work address</h4>
 <p>His email address, plus a second one for work. The work one is an extra account, <code>acc-centaurs</code>, with its own picture and name in Gmail and the email window:</p>
@@ -1122,9 +1096,9 @@ document.addEventListener("DOMContentLoaded", function () {
 &lt;/div&gt;</code></pre>
 
 <h4>Extra additions: one name for one alt on one phone</h4>
-<p id="firstborn">The last line is one the Profile Maker doesn't make, so it's kept under "Extra additions". On Ilya's phone, on Discord, Luca's <code>alt-2</code> account shows up as "Firstborn Son":</p>
+<p id="firstborn">The last line is one the Profile Maker doesn't make, so it's kept under "Extra additions". On Ilya's phone, on Discord, Luca's <code>alt-juniors</code> account shows up as "Firstborn Son":</p>
 <pre><code>/* Luca: extra additions */
-#workskin .dc.pov-ilya .name.pfp-luca.alt-2::before { content: "Firstborn Son"; }</code></pre>
+#workskin .dc.pov-ilya .name.pfp-luca.alt-juniors::before { content: "Firstborn Son"; }</code></pre>
 <div class="mob dc pov-ilya">
   <div class="mob-body">
     <div class="row">
@@ -1132,7 +1106,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <span class="pfp pfp-luca"></span>
       </p>
       <p class="who pfp-luca">
-        <span class="name pfp-luca"><span class="hide">lucaaa</span></span>
+        <span class="name pfp-luca"><span class="hide">Rookie</span></span>
         <span class="dc-tag pfp-luca"></span><span class="hide"> (</span>
         <span class="time">Today at 9:40 AM</span><span class="hide">):</span>
       </p>
@@ -1140,21 +1114,10 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
     <div class="row">
       <p class="avatar">
-        <span class="pfp pfp-luca alt-2"></span>
-      </p>
-      <p class="who pfp-luca alt-2">
-        <span class="name pfp-luca alt-2"><span class="hide">lucaaa</span></span>
-        <span class="dc-tag pfp-luca alt-2"></span><span class="hide"> (</span>
-        <span class="time">Today at 9:41 AM</span><span class="hide">):</span>
-      </p>
-      <p class="msg in">yes dad</p>
-    </div>
-    <div class="row">
-      <p class="avatar">
         <span class="pfp pfp-luca alt-juniors"></span>
       </p>
       <p class="who pfp-luca alt-juniors">
-        <span class="name pfp-luca alt-juniors"><span class="hide">Mann des Eises</span></span>
+        <span class="name pfp-luca alt-juniors"><span class="hide">Firstborn Son</span></span>
         <span class="dc-tag pfp-luca alt-juniors"></span><span class="hide"> (</span>
         <span class="time">Today at 9:42 AM</span><span class="hide">):</span>
       </p>
@@ -1170,7 +1133,7 @@ document.addEventListener("DOMContentLoaded", function () {
         &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="who pfp-luca"&gt;
-        &lt;span class="name pfp-luca"&gt;&lt;span class="hide"&gt;lucaaa&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="name pfp-luca"&gt;&lt;span class="hide"&gt;Rookie&lt;/span&gt;&lt;/span&gt;
         &lt;span class="dc-tag pfp-luca"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
         &lt;span class="time"&gt;Today at 9:40 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
       &lt;/p&gt;
@@ -1178,21 +1141,10 @@ document.addEventListener("DOMContentLoaded", function () {
     &lt;/div&gt;
     &lt;div class="row"&gt;
       &lt;p class="avatar"&gt;
-        &lt;span class="pfp pfp-luca alt-2"&gt;&lt;/span&gt;
-      &lt;/p&gt;
-      &lt;p class="who pfp-luca alt-2"&gt;
-        &lt;span class="name pfp-luca alt-2"&gt;&lt;span class="hide"&gt;lucaaa&lt;/span&gt;&lt;/span&gt;
-        &lt;span class="dc-tag pfp-luca alt-2"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
-        &lt;span class="time"&gt;Today at 9:41 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
-      &lt;/p&gt;
-      &lt;p class="msg in"&gt;yes dad&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="row"&gt;
-      &lt;p class="avatar"&gt;
         &lt;span class="pfp pfp-luca alt-juniors"&gt;&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="who pfp-luca alt-juniors"&gt;
-        &lt;span class="name pfp-luca alt-juniors"&gt;&lt;span class="hide"&gt;Mann des Eises&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="name pfp-luca alt-juniors"&gt;&lt;span class="hide"&gt;Firstborn Son&lt;/span&gt;&lt;/span&gt;
         &lt;span class="dc-tag pfp-luca alt-juniors"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
         &lt;span class="time"&gt;Today at 9:42 AM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
       &lt;/p&gt;
@@ -1200,7 +1152,7 @@ document.addEventListener("DOMContentLoaded", function () {
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-<p><code>.dc.pov-ilya</code> has no space in it, so it means "a Discord chat that's also on Ilya's phone". The whole line has five dots, more than any other name line for Luca, so it wins wherever it fits, wherever it is in the profile. The other two rows show the lines it's beating: plain Luca and <code>alt-juniors</code> get Ilya's saved-as name, "Rookie", and only <code>alt-2</code> gets "Firstborn Son".</p>
+<p><code>.dc.pov-ilya</code> has no space in it, so it means "a Discord chat that's also on Ilya's phone". That makes <code>.dc.pov-ilya .name.pfp-luca.alt-juniors</code> five dots. The two lines it's up against have three each: Ilya's saved-as name, <code>.pov-ilya .name.pfp-luca</code> ("Rookie"), and the alt's own name, <code>.name.pfp-luca.alt-juniors</code> ("Mann des Eises"). So it beats both, wherever it is in the profile. The first row is plain Luca, who's still "Rookie" on Ilya's phone. In other apps on Ilya's phone, his juniors account is "Rookie" too, because the line only names Discord.</p>
 </details>
 </div>
   </div>
