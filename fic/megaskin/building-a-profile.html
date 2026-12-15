@@ -123,13 +123,13 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><strong>The name:</strong> <code>.name.pfp-luca</code> is his name, wherever a name shows.</li>
   <li><strong>The handle:</strong> <code>.handle.pfp-luca</code> is his username on apps which have user handles, like Twitter or Reddit. The various apps add parts like @ or u/ where it's needed.</li>
   <li><strong>The email address:</strong> <code>.email.pfp-luca</code> is his address in the email apps.</li>
-  <li><strong>The name colour:</strong> the last two lines colour his name in WhatsApp groups and on Discord, and the line beside a message that quotes him. They look long, but it's one colour (<code>#001e5b</code>) used in a few places.</li>
+  <li><strong>The name colour:</strong> the last collection of lines give him a colour in places where that applies: in WhatsApp groups, on Discord, and the line beside a WhatsApp message that quotes him. It looks like a lot, but it's one colour (<code>#001e5b</code>) used in a few places.</li>
 </ul>
 <p>In your HTML, just add his class next to the part:</p>
 <pre><code>&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
 &lt;span class="name pfp-luca"&gt;&lt;/span&gt;
 &lt;span class="handle pfp-luca"&gt;&lt;/span&gt;</code></pre>
-<p>Here's what that looks like in a tweet, with his picture, name and handle:</p>
+<p>Here's what that looks like in a tweet, with his picture, name and handle, and a WhatsApp message:</p>
 <div class="mob tw post basics">
   <p class="top">
     <span class="avatar"><span class="hide">Profile picture </span>
@@ -140,6 +140,45 @@ document.addEventListener("DOMContentLoaded", function () {
     <span class="time">· 2h</span>
   </p>
   <p class="text">so, uh, was anyone gonna tell me that canadians use time for distance or is leaving me to be confused by a cab driver some kind of hazing ritual <span class="fake-link">#CanadaIsWeird</span></p>
+</div>
+
+<div class="mob wa basics">
+  <p class="mob-header">
+    <span class="back">
+      <span class="ic ic-back">&#8592;</span>
+    </span>
+    <span class="avatar colour4"><span class="hide">Profile picture </span>C</span><span class="hide">, </span>
+    <span class="chat-name">Centaurs</span><span class="hide"> - </span>
+    <span>Luca, Ilya, You</span>
+    <span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span>
+  </p>
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-luca">
+          <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide">:</span>
+        </p>
+        <p>can someone give me a lift to practice tomorrow? I'm not getting another cab</p>
+        <p class="time">21:04</p>
+      </div>
+    </div>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-ilya">
+          <span class="name pfp-ilya"><span class="hide">Ilya</span></span><span class="hide">:</span>
+        </p>
+        <p class="quote"><span class="hide">[Replying to </span><b><span class="name pfp-luca"><span class="hide">Luca</span></span></b><span class="hide">:</span><br>can someone give me a lift to practice tomorrow? I'm not getting another cab<span class="hide">]</span></p>
+        <p>is 15 minutes. I will pick you up in 15 minutes</p>
+        <p class="time">21:06</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 <p>And here's the HTML for that tweet, with the parts that reference the profile highlighted. Everything else is the tweet itself:</p>
