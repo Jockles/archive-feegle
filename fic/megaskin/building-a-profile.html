@@ -29,6 +29,9 @@
     #workskin .basics .handle.pfp-luca.acc-art::after { content: "gremlin-sketches"; background-image: none; padding-right: 0; }
     #workskin .basics.twlook .name.pfp-luca::before { content: "Luca | cat dad"; }
     #workskin .basics.twlook .handle.pfp-luca::after { content: "luca_tweets"; }
+    #workskin .basics.pov-ilya .name.pfp-luca::before { content: "Rookie"; }
+    #workskin .basics.savedpic .pfp.pfp-luca { background-image: none; background-color: #3a7bd5; color: #000000; }
+    #workskin .basics.savedpic .pfp.pfp-luca::before { display: flex; content: "R"; }
   </style>
 </head>
 <body>
@@ -244,6 +247,64 @@ document.addEventListener("DOMContentLoaded", function () {
 </table>
 </details>
 
+<h3 id="saved">Saved as: names on someone's phone</h3>
+<p>When a chat happens on one character's phone, everyone else shows up the way that character has them saved. Shane has Luca saved as "Luca (Ilya's Rookie)", Ilya has him as "Rookie", and Rose has him as "The baby".</p>
+<p>These lines go in Luca's profile, because they're about how Luca shows up:</p>
+<pre><code>#workskin .pov-shane .name.pfp-luca::before { content: "Luca (Ilya's Rookie)"; }
+#workskin .pov-ilya .name.pfp-luca::before { content: "Rookie"; }
+#workskin .pov-rose .name.pfp-luca::before { content: "The baby"; }</code></pre>
+<p><code>pov-</code> and then the phone owner's profile name (<code>pov-ilya</code> is Ilya's phone) goes in front of Luca's name line, just like an app part does.</p>
+<p>In your HTML, you add the phone owner to the box's top line, next to the app. Nothing changes on Luca's messages:</p>
+<pre><code>&lt;div class="mob wa pov-ilya"&gt;</code></pre>
+<div class="mob wa pov-ilya basics">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-luca">
+          <span class="name pfp-luca"><span class="hide">Rookie</span></span><span class="hide">:</span>
+        </p>
+        <p>can I borrow your skate guards</p>
+        <p class="time">07:42</p>
+      </div>
+    </div>
+    <div class="msg out tail">
+      <p><span class="hide"><em>Ilya:</em> </span>no</p>
+      <p class="time">07:43</p>
+    </div>
+  </div>
+</div>
+
+<p>Saved names show in iMessage and WhatsApp chats, and in Discord DMs. Everywhere else they show the account's own name.</p>
+<details>
+<summary>A different picture on their phone</summary>
+<p>A picture works the same way. For a contact saved with no photo, take the picture away and give the circle a colour and letters:</p>
+<pre><code>#workskin .pov-ilya .pfp.pfp-luca { background-image: none; background-color: #3a7bd5; color: #000000; }
+#workskin .pov-ilya .pfp.pfp-luca::before { display: flex; content: "R"; }</code></pre>
+<div class="mob wa pov-ilya basics savedpic">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-luca">
+          <span class="name pfp-luca"><span class="hide">Rookie</span></span><span class="hide">:</span>
+        </p>
+        <p>can I borrow your skate guards</p>
+        <p class="time">07:42</p>
+      </div>
+    </div>
+    <div class="msg out tail">
+      <p><span class="hide"><em>Ilya:</em> </span>no</p>
+      <p class="time">07:43</p>
+    </div>
+  </div>
+</div>
+</details>
+
 <h3 id="alts-accounts">Generic alts and extra accounts</h3>
 <p>Sometimes a character needs a second look: a private account, a fan account, or a new vibe halfway through the story. You could make a whole second profile for that, and that still works. But alts and extra accounts let you keep one character and only change the parts that are different.</p>
 <p>They both work the same way: they only change what you fill in. Anything you leave out stays the same as the basic profile. The difference is how far they reach:</p>
@@ -337,7 +398,6 @@ document.addEventListener("DOMContentLoaded", function () {
 <h3 id="contents">Contents</h3>
 <ul>
     <li><a href="#colour">Name colours, light and dark</a></li>
-    <li><a href="#saved">Saved as: names on someone&#x27;s phone</a></li>
     <li><a href="#discord">Discord server tags</a></li>
     <li><a href="#ticks">Blue ticks</a></li>
     <li><a href="#tumblr">Tumblr: checkmarks and square pictures</a></li>
@@ -356,13 +416,6 @@ document.addEventListener("DOMContentLoaded", function () {
 #workskin .wa.theme-dark .quote:has(.pfp-luca) { border-left-color: #6fd6c3; }</code></pre>
 <p>A chat only uses it when it has <code>theme-dark</code> on its top line. Discord can have its own colour, light and dark, the same way, with only the <code>.dc</code> parts:</p>
 <pre><code>#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #e8734a; }</code></pre>
-
-<h3 id="saved">Saved as: names on someone&#x27;s phone</h3>
-<p>When a chat is on one character's phone, add <code>pov-</code> and their profile name to the chat's top line, like <code>&lt;div class="mob wa pov-ilya"&gt;</code>. Then everyone else can show up the way that character has them saved. This goes in the profile of the person being named, so everything about Luca is in Luca's block:</p>
-<pre><code>#workskin .pov-ilya .name.pfp-luca::before { content: "Rookie"; }</code></pre>
-<p>A picture works the same way. For a contact saved without a photo, take the picture away and give the circle a colour and letters:</p>
-<pre><code>#workskin .pov-ilya .pfp.pfp-luca { background-image: none; background-color: #3a7bd5; color: #000000; }
-#workskin .pov-ilya .pfp.pfp-luca::before { display: flex; content: "R"; }</code></pre>
 
 <h3 id="discord">Discord server tags</h3>
 <p>The little tag after a Discord name: an emoji, then 3 or 4 letters.</p>
