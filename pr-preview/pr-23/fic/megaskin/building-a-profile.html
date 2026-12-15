@@ -310,11 +310,11 @@ document.addEventListener("DOMContentLoaded", function () {
 <h3 id="apps">One app at a time</h3>
 <p>A character might use a different picture or name on different apps. Luca is "Luca" in his texts, but on Twitter he's "Luca Haas | Ottawa Centaurs", and his Instagram has a different picture. You don't need a new profile for that: just add the app's part to the front of the line.</p>
 <p>Here are Luca's Twitter lines:</p>
-<pre><code>#workskin .tw .pfp.pfp-luca, #workskin .tw-reply .pfp.pfp-luca, #workskin .twdm .pfp.pfp-luca, #workskin .twc12 .pfp.pfp-luca, #workskin .twc16 .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
-#workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before, #workskin .twc12 .name.pfp-luca::before, #workskin .twc16 .name.pfp-luca::before { content: "Luca Haas | Ottawa Centaurs"; }
-#workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after, #workskin .twc12 .handle.pfp-luca::after, #workskin .twc16 .handle.pfp-luca::after { content: "LucaHaasOfficial"; }</code></pre>
-<p>They're the basic lines with the app in front: <code>.tw .name.pfp-luca</code> means "Luca's name, inside Twitter". They look long because Twitter has a few parts (posts, replies, DMs and the classic looks), and each one is listed so he looks the same in all of them.</p>
-<p>You don't change your HTML at all. The box already says which app it is (<code>&lt;div class="mob tw"&gt;</code>), so <code>pfp-luca</code> picks up his Twitter look by itself.</p>
+<pre><code>#workskin .tw .pfp.pfp-luca, #workskin .tw-reply .pfp.pfp-luca, #workskin .twdm .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
+#workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before { content: "Luca Haas | Ottawa Centaurs"; }
+#workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after { content: "LucaHaasOfficial"; }</code></pre>
+<p>They're the basic lines with the app in front: <code>.tw .name.pfp-luca</code> means "Luca's name, inside Twitter". Twitter has three parts of its own: posts (<code>.tw</code>), replies (<code>.tw-reply</code>) and DMs (<code>.twdm</code>). Each one is its own look, so each needs listing for him to look the same in all of them. (The Profile Maker also adds the Classic Twitter looks, <code>.twc12</code> and <code>.twc16</code>, if you tick them.)</p>
+<p>The HTML doesn't change at all. The box already says which app it is (<code>&lt;div class="mob tw"&gt;</code>), so <code>pfp-luca</code> picks up his Twitter look by itself.</p>
 <div class="mob tw post basics twlook">
   <p class="top">
     <span class="avatar"><span class="hide">Profile picture </span>
