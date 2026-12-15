@@ -199,6 +199,10 @@
         <div class="row"><input type="text" id="dctagemoji" value="❤️" aria-label="Tag emoji" style="width: 3em"> <input type="text" id="dctag" maxlength="4" placeholder="PUCK" aria-label="Tag letters" style="width: 6em"> <input type="url" id="dctagpic" aria-label="Tag picture link" placeholder="Or a picture link, in place of the emoji"></div>
         <div class="tut-lab"><span>Blue tick (verified)</span> <span class="tut-help" tabindex="0"><span>Optional. The blue verified tick: after their name on Twitter/X, after their handle on Instagram. Extra accounts can have their own, below.</span></span></div>
         <p class="row"><label><input type="checkbox" id="tick-tw"> Twitter/X</label> <label><input type="checkbox" id="tick-twc"> Classic Twitter</label> <label><input type="checkbox" id="tick-ig"> Instagram</label></p>
+        <div class="tut-lab"><span>Private account (padlock)</span> <span class="tut-help" tabindex="0"><span>Optional. The padlock a private account has: after the @handle on Twitter/X, after the name (and any tick) on Instagram. In your HTML, put &lt;span class="lock <span class="slugtxt"></span>"&gt;&lt;/span&gt; where it goes, and it only shows when this is ticked. Generic alts and extra accounts can have their own, below.</span></span></div>
+        <p class="row"><label><input type="checkbox" id="lock-tw"> Twitter/X</label> <label><input type="checkbox" id="lock-ig"> Instagram</label></p>
+        <div class="tut-lab"><label for="twlabelpick">Twitter/X account line</label> <span class="tut-help" tabindex="0"><span>Optional. The grey line with a mask under a Twitter/X name, like Fan account or Parody account. In your HTML, put &lt;span class="tw-account-label <span class="slugtxt"></span>"&gt;&lt;/span&gt; at the end of the top line, and it only shows when this has words.</span></span></div>
+        <div class="row"><select id="twlabelpick" style="width: auto"><option value="">None</option><option>Fan account</option><option>Parody account</option><option value="own">My own words</option></select> <input type="text" id="twlabel" aria-label="Twitter/X account line, in your own words" placeholder="Commentary account"></div>
         <div class="tut-lab"><label><input type="checkbox" id="tbsq"> Rounded square picture on Tumblr</label> <span class="tut-help" tabindex="0"><span>Tumblr lets each blog show its picture as a circle or a square with rounded corners. Tick this and it's square everywhere on Tumblr: headers, reblogs and asks.</span></span></div>
         <div class="tut-lab"><label for="tbchecks">Tumblr checkmarks</label> <span class="tut-help" tabindex="0"><span>Optional. The coloured checkmarks after a blog's name, like the ones from Tumblr's shop. Pick how many. Extra blogs can have their own, below.</span></span></div>
         <select id="tbchecks"><option value="">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>
@@ -267,7 +271,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=33"></script>
+<script src="profile-css.js?v=34"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -401,6 +405,20 @@ Tutorial([
   showLook($("mainlook"));
   Array.prototype.forEach.call(document.querySelectorAll("#walls .wl"), showLook);
 
+  // the Twitter/X account line: a pick (None, Fan account, Parody account, their own words) and a box for their own words.
+  // "same" (alts and extra accounts) keeps the main one: undefined. None is ""
+  function labelIn(sel, box, v) {
+    var std = ["", "Fan account", "Parody account"];
+    if (typeof v !== "string") sel.value = sel.querySelector('option[value="same"]') ? "same" : "";
+    else if (std.indexOf(v) >= 0) sel.value = v;
+    else { sel.value = "own"; box.value = v; }
+    box.hidden = sel.value !== "own";
+  }
+  function labelOut(sel, box) {
+    box.hidden = sel.value !== "own";
+    return sel.value === "same" ? undefined : sel.value === "own" ? box.value.trim() : sel.value;
+  }
+
   // Reddit user flairs, one row for each subreddit, for the main profile and each alt. The text colour
   // follows the flair's colour (black or white) until Own text colour is ticked
   function flairRow(box, f) {
@@ -461,6 +479,8 @@ Tutorial([
       '<label><input type="checkbox" class="al-dcdon pr-on"> Different in dark mode</label></div></div>' +
       '<label>Discord server tag</label><div class="row"><input type="text" class="al-tagemoji" aria-label="Tag emoji for this alt" style="width: 3em"> <input type="text" class="al-tag" maxlength="4" aria-label="Tag letters for this alt" style="width: 6em"> <input type="url" class="al-tagpic" aria-label="Tag picture link for this alt" placeholder="Or a picture link, in place of the emoji"></div>' +
       '<label>Blue tick (verified)</label><p class="row"><label><input type="checkbox" class="al-tick" data-g="tw"> Twitter/X</label> <label><input type="checkbox" class="al-tick" data-g="twc"> Classic Twitter</label> <label><input type="checkbox" class="al-tick" data-g="ig"> Instagram</label></p>' +
+      '<label>Private account (padlock)</label><p class="row"><label><input type="checkbox" class="al-lock" data-g="tw"> Twitter/X</label> <label><input type="checkbox" class="al-lock" data-g="ig"> Instagram</label></p>' +
+      '<label>Twitter/X account line</label><div class="row"><select class="al-labelpick" style="width: auto" aria-label="Twitter/X account line for this alt"><option value="same">Same as the main one</option><option value="">None</option><option>Fan account</option><option>Parody account</option><option value="own">Their own words</option></select> <input type="text" class="al-label" aria-label="Twitter/X account line for this alt, in your own words"></div>' +
       '<label><input type="checkbox" class="al-tbsq"> Rounded square picture on Tumblr</label>' +
       '<label>Tumblr checkmarks</label><select class="al-checks" aria-label="Tumblr checkmarks for this alt"><option value="0">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>' +
       '<label>Reddit user flair</label><p class="hint">Only the subreddits where this alt\'s flair is different. The others keep the main ones, and with no colour ticked it keeps the main flair\'s colour.</p><div class="al-flairs fl-box"></div><button type="button" class="fl-add">+ Add a flair</button>' +
@@ -498,7 +518,9 @@ Tutorial([
     Array.prototype.forEach.call(d.querySelectorAll(".al-tick"), function (c) { var v = (x.ticks || {})[c.dataset.g]; c.dataset.same = typeof v === "boolean" ? "" : "1"; if (typeof v === "boolean") c.checked = v; });
     q(".al-tbsq").dataset.same = typeof x.tbsq === "boolean" ? "" : "1"; if (typeof x.tbsq === "boolean") q(".al-tbsq").checked = x.tbsq;
     q(".al-checks").dataset.same = x.tbchecks ? "" : "1"; if (x.tbchecks) q(".al-checks").value = x.tbchecks;
-    Array.prototype.forEach.call(d.querySelectorAll(".al-tick, .al-tbsq, .al-checks"), function (c) { ["input", "change"].forEach(function (ev) { c.addEventListener(ev, function () { c.dataset.same = ""; }); }); });
+    Array.prototype.forEach.call(d.querySelectorAll(".al-lock"), function (c) { var v = (x.lock || {})[c.dataset.g]; c.dataset.same = typeof v === "boolean" ? "" : "1"; if (typeof v === "boolean") c.checked = v; });
+    labelIn(q(".al-labelpick"), q(".al-label"), x.twlabel);
+    Array.prototype.forEach.call(d.querySelectorAll(".al-tick, .al-lock, .al-tbsq, .al-checks"), function (c) { ["input", "change"].forEach(function (ev) { c.addEventListener(ev, function () { c.dataset.same = ""; }); }); });
     // the alt's own per-app rows; a circle's colour starts as the alt's circle colour
     var xa = x.apps || {}, anyApp = false;
     Array.prototype.forEach.call(d.querySelectorAll(".al-apps tr[data-app]"), function (tr) {
@@ -552,6 +574,9 @@ Tutorial([
       q(".al-tagpic").placeholder = $("dctagpic").value || "Or a picture link, in place of the emoji";
       q(".al-dcpair").hidden = !q(".al-dcon").checked; pairShow(q(".al-dcpair .pm-pair"), q(".al-name").value.trim() || $("name-dc").value.trim() || $("name").value);
       Array.prototype.forEach.call(d.querySelectorAll(".al-tick"), function (c) { if (c.dataset.same === "1") c.checked = $("tick-" + c.dataset.g).checked; });
+      Array.prototype.forEach.call(d.querySelectorAll(".al-lock"), function (c) { if (c.dataset.same === "1") c.checked = $("lock-" + c.dataset.g).checked; });
+      var lkd = {};
+      Array.prototype.forEach.call(d.querySelectorAll(".al-lock"), function (c) { if (c.dataset.same !== "1") lkd[c.dataset.g] = c.checked; });
       if (q(".al-tbsq").dataset.same === "1") q(".al-tbsq").checked = $("tbsq").checked;
       if (q(".al-checks").dataset.same === "1") q(".al-checks").value = $("tbchecks").value || "0";
       var tk = {};
@@ -570,7 +595,7 @@ Tutorial([
         email: q(".al-email").value.trim(), dccol: q(".al-dcon").checked ? q(".al-dc").value : "", dccoldark: q(".al-dcon").checked && q(".al-dcdon").checked ? q(".al-dcd").value : "",
         dctag: tagOn ? q(".al-tag").value.trim() || $("dctag").value.trim() : "", dctagpic: q(".al-tagpic").value.trim(),
         dctagemoji: tagOn && !q(".al-tagpic").value.trim() ? q(".al-tagemoji").value.trim() || ($("dctagpic").value.trim() ? "" : $("dctagemoji").value.trim()) : "",
-        flairs: flairList(q(".al-flairs")),
+        flairs: flairList(q(".al-flairs")), lock: lkd, twlabel: labelOut(q(".al-labelpick"), q(".al-label")),
         apps: aps, ticks: tk, tbsq: q(".al-tbsq").dataset.same === "1" ? undefined : q(".al-tbsq").checked, tbchecks: q(".al-checks").dataset.same === "1" ? "" : q(".al-checks").value, pic: m === "pic" ? q(".al-pic").value : "", col: m === "circle" && !sameCol(q(".al-col")) ? q(".al-col").value : "", ini: m === "circle" ? q(".al-ini").value : "",
         name: q(".al-name").value.trim(), handle: q(".al-handle").value.trim().replace(/^@/, ""),
         namecol: q(".al-ncon").checked ? q(".al-nc").value : "", namecoldark: q(".al-ncon").checked && q(".al-ncdon").checked ? q(".al-ncd").value : "" };
@@ -588,11 +613,14 @@ Tutorial([
       '<div class="ac-for" data-apps="imsg wa gr tw ig gm dc fb"><label>Name</label><input type="text" class="ac-dname"></div>' +
       '<div class="ac-for" data-apps="tw ig tb dc rd"><label>Handle</label><input type="text" class="ac-handle ac-h1"></div>' +
       '<div class="ac-for" data-apps="gm"><label>Email address</label><input type="text" class="ac-email"></div>' +
-      '<div class="ac-for" data-apps="tw ig"><label>Blue tick</label><select class="ac-tick"><option value="">Same as their main account</option><option value="yes">Yes</option><option value="no">No</option></select></div>' +
+      '<div class="ac-for" data-apps="tw ig"><label>Blue tick</label><select class="ac-tick"><option value="">Same as their main account</option><option value="yes">Yes</option><option value="no">No</option></select>' +
+      '<label>Private account (padlock)</label><select class="ac-lock"><option value="">Same as their main account</option><option value="yes">Yes</option><option value="no">No</option></select></div>' +
+      '<div class="ac-for" data-apps="tw"><label>Twitter/X account line</label><div class="row"><select class="ac-labelpick" style="width: auto"><option value="same">Same as their main account</option><option value="">None</option><option>Fan account</option><option>Parody account</option><option value="own">Its own words</option></select> <input type="text" class="ac-label" aria-label="Twitter/X account line, in your own words"></div></div>' +
       '<div class="ac-for" data-apps="tb"><label><input type="checkbox" class="ac-sq"> Rounded square picture</label>' +
       '<label>Tumblr checkmarks</label><select class="ac-checks"><option value="">Same as their main blog</option><option value="0">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select></div>' +
       '<p><button type="button">Remove this account</button></p>';
     d.querySelector(".ac-name").value = acc || "";
+    labelIn(d.querySelector(".ac-labelpick"), d.querySelector(".ac-label"));
     if (app) d.querySelector(".ac-app").value = app;
     d.querySelector("button").onclick = function () { d.remove(); update(); };
     $("accts").appendChild(d);
@@ -661,6 +689,7 @@ Tutorial([
       dccol: $("dccolon").checked ? $("dccol").value : "", dccoldark: $("dccolon").checked && $("dccoldarkon").checked ? $("dccoldark").value : "", dctag: $("dctag").value, dctagemoji: $("dctagemoji").value, dctagpic: $("dctagpic").value, tbsq: $("tbsq").checked, tbchecks: $("tbchecks").value,
       ticks: { tw: $("tick-tw").checked, twc: $("tick-twc").checked, ig: $("tick-ig").checked },
       flairs: flairList($("flairs")),
+      lock: { tw: $("lock-tw").checked, ig: $("lock-ig").checked }, twlabel: labelOut($("twlabelpick"), $("twlabel")),
       saved: Array.prototype.map.call($("saved").children, function (tr) {
         var m = lookOf(tr);
         return { owner: tr.querySelector(".sv-owner").value, as: tr.querySelector(".sv-as").value, pic: m === "pic" ? tr.querySelector(".sv-pic").value : "",
@@ -673,7 +702,8 @@ Tutorial([
         return { acc: d.querySelector(".ac-name").value, app: app,
           pic: d.querySelector(".ac-pic").value, name: on(".ac-dname") ? d.querySelector(".ac-dname").value : "",
           handle: app === "gm" ? d.querySelector(".ac-email").value : on(".ac-handle") ? d.querySelector(".ac-handle").value : "",
-          sq: on(".ac-sq") && d.querySelector(".ac-sq").checked, tick: on(".ac-tick") ? d.querySelector(".ac-tick").value : "", checks: on(".ac-checks") ? d.querySelector(".ac-checks").value : "" };
+          sq: on(".ac-sq") && d.querySelector(".ac-sq").checked, tick: on(".ac-tick") ? d.querySelector(".ac-tick").value : "", lock: on(".ac-lock") ? d.querySelector(".ac-lock").value : "",
+          twlabel: app === "tw" ? labelOut(d.querySelector(".ac-labelpick"), d.querySelector(".ac-label")) : undefined, checks: on(".ac-checks") ? d.querySelector(".ac-checks").value : "" };
       }),
       alts: altList(),
       walls: walls(),
@@ -689,7 +719,7 @@ Tutorial([
     // a whole Instagram post with no picture: the top line with a place under the name, the buttons, the likes, the caption and the time
     function igPost(c, era, th, words) {
       return '<div class="mob ig ' + (era ? era + ' ' : '') + 'post' + (th ? ' ' + th : '') + '"><p class="top"><span class="menu ic ic-ig-lines">&#8801;</span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
-        '<span class="who"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>Ynysgynwraidd, Wales</span></p>' +
+        '<span class="who"><span class="handle ' + c + '"></span></span><span class="hide"> </span>' + '<span class="lock ' + c + '"><span class="hide"> (private account)</span></span>' + '<span class="hide"> - </span><span>Ynysgynwraidd, Wales</span></p>' +
         '<div class="stats"><p class="stat likes"><span class="ic ic-heart">&#9825;</span> 12<span class="hide"> likes</span></p>' +
         '<p class="stat comments"><span class="ic ic-comment">&#128172;</span> 1<span class="hide"> comments</span></p>' +
         (era === 'igc12' ? '' : '<p class="stat shares"><span class="ic ic-share">&#10148;</span><span class="hide"> Share</span></p>') + '</div>' +
@@ -706,7 +736,8 @@ Tutorial([
           '<div class="mob-body"><p class="who"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
           '<p class="msg in">\u0001on iMessage\u0001</p></div></div>',
         tw: '<div class="mob tw post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="hide"> </span>' +
-          '<span class="who"><span class="name ' + c + '"></span></span> <span class="tw-handle"><span class="handle ' + c + '"></span></span> <span class="time">· 2h</span></p>' +
+          '<span class="who"><span class="name ' + c + '"></span></span> <span class="tw-handle"><span class="handle ' + c + '"></span></span>' + '<span class="lock ' + c + '"><span class="hide"> (private account)</span></span>' + ' <span class="time">· 2h</span>' +
+          '<span class="tw-account-label ' + c + '"></span></p>' +
           '<p class="text">\u0001on Twitter/X\u0001</p></div>',
         twc: ['twc12', 'twc16'].map(function (era) {
           return '<div class="mob ' + era + ' post ' + t + '"><p class="top"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="hide"> </span>' +
@@ -717,7 +748,7 @@ Tutorial([
         ig: igPost(c, '', t, 'on Instagram') +
           // Instagram DMs
           '<div class="mob igdm ' + t + '"><p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="hide"> </span><span class="avatar"><span class="pfp ' + c + '"></span></span>' +
-          '<span class="chat-name"><span class="handle ' + c + '"></span></span><span class="hide"> - </span><span>Active now</span></p>' +
+          '<span class="chat-name"><span class="handle ' + c + '"></span>' + '<span class="lock ' + c + '"><span class="hide"> (private account)</span></span>' + '</span><span class="hide"> - </span><span>Active now</span></p>' +
           '<div class="mob-body"><p class="msg in">\u0001in my Instagram DMs\u0001</p></div></div>' + (!cl ? '' :
           // Classic Instagram: 2012-16 has no dark mode, 2016-20 does
           [['igc12', '2012', ''], ['igc16', '2016', t]].map(function (l) { return igPost(c, l[0], l[2], 'on Instagram in ' + l[1]); }).join('')),
@@ -786,7 +817,7 @@ Tutorial([
     }
     var accs = accounts(), alts = altList().filter(function (x) {
       return (x.mode === "pic" ? MegaskinProfile.pic(x.pic) : x.mode === "circle") || x.name || x.handle || x.namecol || x.namecoldark ||
-        x.email || x.dccol || x.dctag || x.dctagpic || Object.keys(x.ticks || {}).length || Object.keys(x.apps || {}).length || typeof x.tbsq === "boolean" || x.tbchecks || (x.flairs || []).length;
+        x.email || x.dccol || x.dctag || x.dctagpic || Object.keys(x.ticks || {}).length || Object.keys(x.apps || {}).length || typeof x.tbsq === "boolean" || x.tbchecks || (x.flairs || []).length || Object.keys(x.lock || {}).length || typeof x.twlabel === "string";
     });
     var owners = [];
     Array.prototype.forEach.call($("saved").querySelectorAll(".sv-owner"), function (o) { var v = slugify(o.value); if (v && owners.indexOf(v) < 0) owners.push(v); });
@@ -905,6 +936,8 @@ Tutorial([
     set("dctag", d.dctag); set("dctagpic", d.dctagpic); set("dctagemoji", d.dctag ? d.dctagemoji : "❤️");
     $("tbsq").checked = !!d.tbsq; $("tbchecks").value = d.tbchecks || "";
     ["tw", "twc", "ig"].forEach(function (g) { $("tick-" + g).checked = !!d.ticks[g]; });
+    ["tw", "ig"].forEach(function (g) { $("lock-" + g).checked = !!(d.lock || {})[g]; });
+    $("twlabel").value = ""; labelIn($("twlabelpick"), $("twlabel"), d.twlabel || "");
     $("flairs").innerHTML = ""; (d.flairs || []).forEach(function (f) { flairRow($("flairs"), f); });
     // a classic Twitter tick shows in the preview with the classic skins on
     if (d.ticks.twc) $("classic").checked = true;
@@ -925,7 +958,7 @@ Tutorial([
       addAcct(x.acc, x.app, true);
       var a = $("accts").lastChild;
       a.querySelector(".ac-pic").value = x.pic || ""; a.querySelector(".ac-dname").value = x.name || "";
-      a.querySelector(x.app === "gm" ? ".ac-email" : ".ac-handle").value = x.handle || ""; a.querySelector(".ac-sq").checked = !!x.sq; a.querySelector(".ac-tick").value = x.tick || ""; a.querySelector(".ac-checks").value = x.checks || "";
+      a.querySelector(x.app === "gm" ? ".ac-email" : ".ac-handle").value = x.handle || ""; a.querySelector(".ac-sq").checked = !!x.sq; a.querySelector(".ac-tick").value = x.tick || ""; a.querySelector(".ac-lock").value = x.lock || ""; labelIn(a.querySelector(".ac-labelpick"), a.querySelector(".ac-label"), x.twlabel); a.querySelector(".ac-checks").value = x.checks || "";
     });
     Array.prototype.forEach.call(document.querySelectorAll("#walls .wl"), function (el) {
       var w = d.walls[el.dataset.app] || { mode: "" };

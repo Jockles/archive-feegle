@@ -45,6 +45,8 @@
   var TICK_OFF = "background-image: none; padding-right: 0;";
   // the ticks an extra account on an app can have
   var TICK_APPS = { tw: ["tw", "twc"], ig: ["ig"] };
+  // the private padlock: the apps it's on, for Twitter/X and Instagram
+  var LOCKS = { tw: ["tw", "tw-reply"], ig: ["ig", "igdm"] };
 
   // Tumblr checkmarks after the blog's name: how many, the picture with that many, and the room it needs
   var CHECKS = { "2": "2.15em", "4": "3.95em", "6": "5.75em", "8": "7.55em", "10": "9.35em", "12": "11.15em" };
@@ -265,6 +267,23 @@
     if (on.length) L.push(on.join(", ") + " { " + TICK_ON + " }");
     if (CHECKS[d.tbchecks] && use("tb")) L.push("#workskin .tb .handle." + p + "::after { " + checks(d.tbchecks) + " }");
     flairs(d.flairs, "." + p, use).forEach(function (x) { L.push(x); });
+    // a private account's padlock on Twitter/X and Instagram, and the "Fan account" line under a Twitter/X name
+    var locks = d.lock || {};
+    function lockSel(g, k) { return LOCKS[g].filter(use).map(function (c) { return "#workskin ." + c + " .lock" + k + "::after"; }); }
+    // on both apps it's the one short line, as the padlock only shows on those two
+    var lon = locks.tw && locks.ig && LOCKS.tw.concat(LOCKS.ig).every(use) ? ["#workskin .lock." + p + "::after"] : [];
+    if (!lon.length) ["tw", "ig"].forEach(function (g) { if (locks[g]) lon = lon.concat(lockSel(g, "." + p)); });
+    if (lon.length) L.push(lon.join(", ") + ' { content: ""; }');
+    if (t(d.twlabel) && use("tw")) L.push("#workskin .tw-account-label." + p + "::after { content: " + str(t(d.twlabel)) + "; }");
+    // an alt or extra account with its own padlock or line, when it's different from the main one
+    function lockDiff(want, g, k, out) {
+      if (typeof want !== "boolean" || want === !!locks[g]) return;
+      var ls = lockSel(g, k); if (ls.length) out.push(ls.join(", ") + " { content: " + (want ? '""' : "none") + "; }");
+    }
+    function labelDiff(v, k, out) {
+      if (typeof v !== "string" || t(v) === t(d.twlabel) || !use("tw")) return;
+      out.push("#workskin .tw-account-label" + k + "::after { content: " + (t(v) ? str(t(v)) : "none") + "; }");
+    }
     // generic alts: another look (picture or circle, name, handle, colours) for any app, from where alt-1 or
     // alt-pro is added next to the profile in the HTML. Anything left empty keeps the main look
     var altPic = false, anyIni = !!ini || APPS.some(function (a) { return !!appIni(a); }), altDone = [];
@@ -323,6 +342,8 @@
       var ack = x.tbchecks;
       if (ack != null && ack !== "" && (CHECKS[ack] || ack === "0") && ack !== (CHECKS[d.tbchecks] ? d.tbchecks : "0") && use("tb")) out.push("#workskin .tb .handle" + k + "::after { " + checks(ack) + " }");
       flairs(x.flairs, k, use).forEach(function (y) { out.push(y); });
+      ["tw", "ig"].forEach(function (g) { lockDiff((x.lock || {})[g], g, k, out); });
+      labelDiff(x.twlabel, k, out);
       // different on one app, for this alt: a picture or circle, name or handle on that app only.
       // Apps with the same one share a rule
       var xa = x.apps || {};
@@ -415,6 +436,8 @@
         // Tumblr checkmarks on this blog, when it's different from the main one
         var ck = e.a.key === "tb" && use("tb") && x.checks && (CHECKS[x.checks] || x.checks === "0") && x.checks !== (CHECKS[d.tbchecks] ? d.tbchecks : "0");
         if (ck) out.push("#workskin .tb .handle" + k + "::after { " + checks(x.checks) + " }");
+        if (LOCKS[e.a.key]) lockDiff(x.lock === "yes" ? true : x.lock === "no" ? false : undefined, e.a.key, k, out);
+        if (e.a.key === "tw") labelDiff(x.twlabel, k, out);
         if (e.a.key === "gm" && h(x.handle)) out.push("#workskin .email" + k + "::after { content: " + str(h(x.handle)) + "; }");
       });
       share(function (e) { return e.a.key === "gm" ? "" : h(e.x.handle); }, ".handle" + k + "::after", function (hh) { return "content: " + str(hh) + ";"; });
@@ -441,7 +464,7 @@
   // so it can be edited. Anything it doesn't recognise is left out.
   function parse(text, slug) {
     var d = { name: "", slug: slug, pic: "", piccol: "#888888", initials: "", namecol: "#666666", handle: "", email: "",
-      apps: {}, namecoldark: "", dccol: "", dccoldark: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, flairs: [], alts: [], saved: [], accounts: [], wallcol: "", wallpic: "", walls: {} };
+      apps: {}, namecoldark: "", dccol: "", dccoldark: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, flairs: [], lock: {}, twlabel: "", alts: [], saved: [], accounts: [], wallcol: "", wallpic: "", walls: {} };
     var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
     var wall = new RegExp("\\.mob\\.(wa|twdm|igdm)\\.pov-" + slug + "(?![a-z0-9-])");
     var appOf = {};
@@ -502,6 +525,28 @@
           if (!fo) { fo = { n: fn, mode: "", pic: "", col: "", ini: "", name: "", handle: "", namecol: "", namecoldark: "" }; if (fm[3]) fo.pre = "alt-" + fm[3]; d.alts.push(fo); }
         }
         fo.flairs = (fo.flairs || []).filter(function (x) { return x.sub !== fl.sub; }).concat([fl]);
+        return;
+      }
+      // a private padlock (Twitter/X, Instagram) or a Twitter/X "Fan account" line, on the profile, an alt or an extra account
+      if (/\.(lock|tw-account-label)\.pfp-/.test(first)) {
+        var lre = /^#workskin (?:\.(tw|tw-reply|ig|igdm) )?\.(lock|tw-account-label)\.pfp-[a-z0-9-]+(?:\.(alt|acc)-([a-z0-9-]+))?::after$/, lms = sels.map(function (x) { return x.match(lre); });
+        if (lms.some(function (x) { return !x; }) || lms.some(function (x) { return x[2] !== lms[0][2] || x[3] !== lms[0][3] || x[4] !== lms[0][4]; })) return;
+        if (!/content:/.test(body)) return;
+        var lon2 = !/content:\s*none/.test(body), lk = lms[0][2] === "lock", lgs = [];
+        lms.forEach(function (x) { var g = !x[1] ? null : /^tw/.test(x[1]) ? "tw" : "ig"; (g ? [g] : lk ? ["tw", "ig"] : ["tw"]).forEach(function (y) { if (lgs.indexOf(y) < 0) lgs.push(y); }); });
+        if (lms[0][3] === "acc") {
+          if (lk) lgs.forEach(function (g) { account(lms[0][4], g).lock = lon2 ? "yes" : "no"; });
+          else account(lms[0][4], "tw").twlabel = lon2 ? content(body) : "";
+          return;
+        }
+        var lo = d;
+        if (lms[0][3] === "alt") {
+          var lam = ("alt-" + lms[0][4]).match(/\.?alt-(pfp-?(?=\d))?([a-z0-9-]+)/), ln = lam[1] ? lam[2].replace(/^-+/, "") : lam[2];
+          lo = d.alts.filter(function (x) { return x.n === ln; })[0];
+          if (!lo) { lo = { n: ln, mode: "", pic: "", col: "", ini: "", name: "", handle: "", namecol: "", namecoldark: "" }; if (lam[1]) lo.pre = "alt-" + lam[1]; d.alts.push(lo); }
+        }
+        if (lk) { lo.lock = lo.lock || {}; lgs.forEach(function (g) { lo.lock[g] = lon2; }); }
+        else lo.twlabel = lon2 ? content(body) : "";
         return;
       }
       var am = first.match(/\.alt-(pfp-?(?=\d))?([a-z0-9-]+)/);
