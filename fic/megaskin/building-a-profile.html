@@ -101,7 +101,10 @@ document.addEventListener("DOMContentLoaded", function () {
 #workskin .name.pfp-luca::before { content: "Luca"; }
 #workskin .handle.pfp-luca::after { content: "HaasyLucaa"; }
 #workskin .email.pfp-luca::after { content: "Haasy@gmail.com"; }
-#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #001e5b; }
+#workskin .wa .who.pfp-luca,
+#workskin .wa .quote:has(.pfp-luca) b,
+#workskin .dc .who.pfp-luca,
+#workskin .dc .chat-name.pfp-luca { color: #001e5b; }
 #workskin .wa .quote:has(.pfp-luca) { border-left-color: #001e5b; }</code></pre>
 <p>Line by line:</p>
 <ul>
@@ -213,9 +216,13 @@ document.addEventListener("DOMContentLoaded", function () {
 <h3 id="colour">Name colours, light and dark</h3>
 <p>The name colour in the basic profile is the default, and it's the one that shows in light mode. Some colours that read well on a white chat are hard to read on a dark one, so you can give a character a second colour just for dark mode.</p>
 <p>Here's Luca's light colour from his basics, and the dark one added under it:</p>
-<pre><code>#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #001e5b; }
+<pre><code>#workskin .wa .who.pfp-luca,
+#workskin .wa .quote:has(.pfp-luca) b,
+#workskin .dc .who.pfp-luca,
+#workskin .dc .chat-name.pfp-luca { color: #001e5b; }
 #workskin .wa .quote:has(.pfp-luca) { border-left-color: #001e5b; }
-#workskin .wa.theme-dark .who.pfp-luca, #workskin .wa.theme-dark .quote:has(.pfp-luca) b { color: #008fff; }
+#workskin .wa.theme-dark .who.pfp-luca,
+#workskin .wa.theme-dark .quote:has(.pfp-luca) b { color: #008fff; }
 #workskin .wa.theme-dark .quote:has(.pfp-luca) { border-left-color: #008fff; }</code></pre>
 <p>The dark lines are the light lines with <code>.theme-dark</code> added to the app part (<code>.wa.theme-dark</code>), and a lighter colour. With no dark lines, the light colour shows in dark mode too.</p>
 <p>In your HTML, a chat is in dark mode when its top line has <code>theme-dark</code>: <code>&lt;div class="mob wa theme-dark"&gt;</code>. Luca's messages don't change.</p>
@@ -256,7 +263,8 @@ document.addEventListener("DOMContentLoaded", function () {
 <details>
 <summary>A different colour on Discord</summary>
 <p>Luca's name is navy on WhatsApp, but a brighter blue on Discord, where it's his role colour. A Discord-only colour adds the <code>.dc</code> lines again with the new colour:</p>
-<pre><code>#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #0082df; }</code></pre>
+<pre><code>#workskin .dc .who.pfp-luca,
+#workskin .dc .chat-name.pfp-luca { color: #0082df; }</code></pre>
 <p>This comes after the main colour line, so it wins on Discord (same dots, the later line wins). Luca's dark line only has <code>.wa</code> in it, so his Discord blue stays the same in dark mode too. For a different Discord colour in dark mode, add a <code>.dc.theme-dark</code> line after it, the same way as the WhatsApp one.</p>
 <div class="mob dc basics dccolour">
   <div class="mob-body">
@@ -292,9 +300,17 @@ document.addEventListener("DOMContentLoaded", function () {
 <h3 id="apps">One app at a time</h3>
 <p>A character might use a different picture or name on different apps. Luca is "Luca" in his texts, but on Twitter he's "Luca Haas | Ottawa Centaurs", and his Instagram has a different picture. You don't need a new profile for that: just add the app's part to the front of the line.</p>
 <p>Here are Luca's Twitter lines:</p>
-<pre><code>#workskin .tw .pfp.pfp-luca, #workskin .tw-reply .pfp.pfp-luca, #workskin .twdm .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
-#workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before { content: "Luca Haas | Ottawa Centaurs"; }
-#workskin .tw .handle.pfp-luca::after, #workskin .tw-reply .handle.pfp-luca::after, #workskin .twdm .handle.pfp-luca::after { content: "LucaHaasOfficial"; }</code></pre>
+<pre><code>#workskin .tw .pfp.pfp-luca,
+#workskin .tw-reply .pfp.pfp-luca,
+#workskin .twdm .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
+
+#workskin .tw .handle.pfp-luca::after,
+#workskin .tw-reply .handle.pfp-luca::after,
+#workskin .twdm .handle.pfp-luca::after { content: "LucaHaasOfficial"; }
+
+#workskin .tw .name.pfp-luca::before,
+#workskin .tw-reply .name.pfp-luca::before,
+#workskin .twdm .name.pfp-luca::before { content: "Luca Haas | Ottawa Centaurs"; }</code></pre>
 <p>They're the basic lines with the app in front: <code>.tw .name.pfp-luca</code> means "Luca's name, inside Twitter". Twitter has three parts of its own: posts (<code>.tw</code>), replies (<code>.tw-reply</code>) and DMs (<code>.twdm</code>). Each one is its own look, so each needs listing for him to look the same in all of them. (The Profile Maker also adds the Classic Twitter looks, <code>.twc12</code> and <code>.twc16</code>, if you tick them.)</p>
 <p>The HTML doesn't change at all. The box already says which app it is (<code>&lt;div class="mob tw"&gt;</code>), so <code>pfp-luca</code> picks up his Twitter look by itself.</p>
 <div class="mob tw post basics twlook">
