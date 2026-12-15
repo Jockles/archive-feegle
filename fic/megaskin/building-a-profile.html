@@ -21,6 +21,7 @@
     #workskin .basics .quote:has(.pfp-luca) { border-left-color: #1f9e89; }
     #workskin .basics.blank .pfp.pfp-luca, #workskin .basics.initials .pfp.pfp-luca { background-image: none; background-color: #e8734a; color: #000000; }
     #workskin .basics.initials .pfp.pfp-luca::before { display: flex; content: "LH"; }
+    .fic .plain-html { white-space: pre-wrap; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -55,7 +56,7 @@
   <div class="fic">
 <div id="workskin">
 <h3 id="where">Where profiles go</h3>
-<p>A profile is a few lines of CSS for one character. They all go at the <strong>very end of your work skin</strong>, after everything else, and each character gets their own block that starts with a comment like <code>/* PROFILE: Luca */</code>. Keep each character's lines together, and keep the order on this page: the main lines first, then the per-app ones, then alts and extra accounts. When two lines are just as specific, the one further down wins, so the order matters.</p>
+<p>A profile is a few lines of CSS for one character. They all go at the <strong>very end of your work skin</strong>, after everything else, and the various builders start each character block with a comment like <code>/* PROFILE: Luca */</code> so that you can find them when you're editing your skin, but they  Keep each character's lines together, and keep the order on this page: the main lines first, then the per-app ones, then alts and extra accounts. When two lines are just as specific, the one further down wins, so the order matters.</p>
 <p>Every line starts with <code>#workskin</code>, because AO3 only lets a work skin style things inside the work.</p>
 <p>Each character has a profile name: <code>pfp-</code> and then their name in small letters, like <code>pfp-luca</code>. You put that name in your HTML wherever the character turns up, and the profile fills in the rest.</p>
 
@@ -72,35 +73,18 @@
 <p>Line by line:</p>
 <ul>
   <li><strong><code>/* PROFILE: Luca */</code></strong> is just a label, so you (and the Profile Maker) can find where Luca's profile starts. It doesn't change anything.</li>
-  <li><strong><code>pfp-luca</code></strong> is Luca's profile class. It's in every line, and it's what you put in your HTML so the skin knows it's him. Every character needs their own.</li>
-  <li><strong>The picture:</strong> <code>.pfp.pfp-luca</code> is his profile picture, in every app.</li>
+  <li><strong><code>pfp-luca</code></strong> is Luca's profile class. It's in every line, and it's what you put in your HTML so the skin knows it's him. Every character needs their own, so two characters with the same name need to have unique profile names (eg: <code>javiert</code> vs <code>javierc</code>).</li>
+  <li><strong>The picture:</strong> <code>.pfp.pfp-luca</code> is his profile picture, in every app that shows one.</li>
   <li><strong>The name:</strong> <code>.name.pfp-luca</code> is his name, wherever a name shows.</li>
-  <li><strong>The handle:</strong> <code>.handle.pfp-luca</code> is his username on apps like Twitter/X, Instagram and Tumblr. Leave off the @, the app adds it.</li>
-  <li><strong>The email address:</strong> <code>.email.pfp-luca</code> is his address in the email apps. It doesn't have to be real.</li>
+  <li><strong>The handle:</strong> <code>.handle.pfp-luca</code> is his username on apps which have user handles, like Twitter or Reddit. The various apps add parts like @ or u/ where it's needed.</li>
+  <li><strong>The email address:</strong> <code>.email.pfp-luca</code> is his address in the email apps.</li>
   <li><strong>The name colour:</strong> the last two lines colour his name in WhatsApp groups and on Discord, and the line beside a message that quotes him. They look long, but it's one colour (<code>#1f9e89</code>) used in a few places.</li>
 </ul>
 <p>In your HTML, just add his class next to the part:</p>
 <pre><code>&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
 &lt;span class="name pfp-luca"&gt;&lt;/span&gt;
 &lt;span class="handle pfp-luca"&gt;&lt;/span&gt;</code></pre>
-<p>With only those lines, here's Luca in WhatsApp, Twitter/X, Discord and email:</p>
-<div class="mob wa basics">
-  <div class="mob-body">
-    <div class="row">
-      <p class="avatar">
-        <span class="pfp pfp-luca"></span>
-      </p>
-      <div class="msg in tail">
-        <p class="who pfp-luca">
-          <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide">:</span>
-        </p>
-        <p>are we still on for Sunday?</p>
-        <p class="time">09:13</p>
-      </div>
-    </div>
-  </div>
-</div>
-
+<p>Here's what that looks like in a tweet, with his picture, name and handle:</p>
 <div class="mob tw post basics">
   <p class="top">
     <span class="avatar"><span class="hide">Profile picture </span>
@@ -113,29 +97,18 @@
   <p class="text">the cats have learned to open the treat cupboard</p>
 </div>
 
-<div class="mob dc basics">
-  <div class="mob-body">
-    <div class="row">
-      <p class="avatar">
-        <span class="pfp pfp-luca"></span>
-      </p>
-      <p class="who pfp-luca">
-        <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide"> (</span>
-        <span class="time">Today at 9:41 AM</span><span class="hide">):</span>
-      </p>
-      <p class="msg in">who wants to see the cats</p>
-    </div>
-  </div>
-</div>
-
-<div class="mob mail basics">
-  <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Cat sitting</p>
-  <p class="mail-field"><b>From:</b> <span class="email pfp-luca"><span class="hide">luca@example.com</span></span></p>
-  <p class="mail-field"><b>Subject:</b> Cat sitting</p>
-  <div class="mail-body">
-    <p>The food is in the cupboard they can't open. Yet.</p>
-  </div>
-</div>
+<p>And here's the HTML for that tweet. The profile classes are the bold, underlined parts. Everything else is the tweet itself:</p>
+<p class="plain-html">&lt;div class="mob tw post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="pfp <strong><u>pfp-luca</u></strong>"&gt;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+    &lt;span class="who"&gt;&lt;span class="name <strong><u>pfp-luca</u></strong>"&gt;&lt;span class="hide"&gt;Luca&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="tw-handle"&gt;&lt;span class="handle <strong><u>pfp-luca</u></strong>"&gt;&lt;span class="hide"&gt;@luca&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="time"&gt;· 2h&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="text"&gt;the cats have learned to open the treat cupboard&lt;/p&gt;
+&lt;/div&gt;</p>
 
 <details>
 <summary>Options for the picture in a profile</summary>
@@ -210,16 +183,16 @@
 <p>Two rules decide which line wins:</p>
 <ul>
   <li><strong>More dots beat fewer dots.</strong> Count the dots before the <code>{</code>. Each dot is one more level of detail. <code>.name.pfp-luca</code> has two and <code>.tw .name.pfp-luca</code> has three, so the tweet line wins.</li>
-  <li><strong>Same dots, the later line wins.</strong> When two lines have the same number of dots, the one further down the skin wins. On Ilya's phone, <code>.pov-ilya .name.pfp-luca</code> and <code>.name.pfp-luca.alt-juniors</code> both have three. The saved-as line comes later in Luca's profile, so he's still "Rookie" on Ilya's phone, even as <code>alt-juniors</code>.</li>
+  <li><strong>Same dots, the later line wins.</strong> When two lines have the same number of dots, the one further down the skin wins. On Ilya's phone, <code>.pov-ilya .name.pfp-luca</code> and <code>.name.pfp-luca.alt-juniors</code> both have three. The saved-as line comes later in Luca's profile, so he's still "Rookie" on Ilya's phone, even as <code>alt-juniors</code>. This means that if you want Ilya to have Luca saved under a different name in his old number, you need another dot (ie: <code>.pov-ilya</code>) for his juniors profile specifically. </li>
 </ul>
 <p>Some of the address comes from the box, and some you write yourself:</p>
 <table>
   <thead><tr><th>Part of the address</th><th>Where it goes</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td>The app, like <code>tw</code> or <code>ig</code></td><td>The box's top line: <code>&lt;div class="mob tw"&gt;</code></td><td>Automatic. Every message inside uses that app's look.</td></tr>
-    <tr><td>The phone owner, like <code>pov-ilya</code></td><td>The box's top line: <code>&lt;div class="mob dc pov-ilya"&gt;</code></td><td>Automatic. Everyone inside shows up the way Ilya has them saved.</td></tr>
-    <tr><td>A generic alt, like <code>alt-juniors</code></td><td>On the name or picture, next to <code>pfp-luca</code></td><td>Only where you write it.</td></tr>
-    <tr><td>An extra account, like <code>acc-burner</code></td><td>On the name or picture, next to <code>pfp-luca</code></td><td>Only where you write it.</td></tr>
+    <tr><td>The app, like <code>tw</code> or <code>ig</code></td><td>The box's top line: <code>&lt;div class="mob tw"&gt;</code></td><td>Automatically tells the profile to look up that app's look (a profile part that has <code>.tw</code> ). Every message inside uses that app's look.</td></tr>
+    <tr><td>The phone owner, like <code>pov-ilya</code></td><td>The box's top line: <code>&lt;div class="mob dc pov-ilya"&gt;</code></td><td>Automatically tells the profile to look up that pov character's look (a profile part that has <code>.pov-ilya</code> ). Everyone inside shows up the way Ilya has them saved.</td></tr>
+    <tr><td>A generic alt, like <code>alt-juniors</code></td><td>On the name or picture, next to <code>pfp-luca</code></td><td>Overrides the other options and tells the app to look up the alt-profile</td></tr>
+    <tr><td>An extra account, like <code>acc-burner</code></td><td>On the name or picture, next to <code>pfp-luca</code></td><td>Overrides the other options and tells the app to look up the specific acc-profile</td></tr>
   </tbody>
 </table>
 <p>The box's top line makes the profile look for those settings for every message inside it, so you never write <code>tw</code> or <code>pov-ilya</code> on a name. Alts and accounts can change from one message to the next, so they go on each name and picture that needs them.</p>
