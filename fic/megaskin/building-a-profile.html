@@ -110,6 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
 #workskin .name.pfp-luca::before { content: "Luca"; }
 #workskin .handle.pfp-luca::after { content: "HaasyLucaa"; }
 #workskin .email.pfp-luca::after { content: "Haasy@gmail.com"; }
+
 #workskin .wa .who.pfp-luca,
 #workskin .wa .quote:has(.pfp-luca) b,
 #workskin .dc .who.pfp-luca,
@@ -125,6 +126,17 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><strong>The email address:</strong> <code>.email.pfp-luca</code> is his address in the email apps.</li>
   <li><strong>The name colour:</strong> the last collection of lines give him a colour in places where that applies: in WhatsApp groups, on Discord, and the line beside a WhatsApp message that quotes him. It looks like a lot, but it's one colour (<code>#001e5b</code>) used in a few places.</li>
 </ul>
+<details>
+<summary>What the name colour lines point at</summary>
+<p>Each line in the name colour part points at a different place his name shows up:</p>
+<ul>
+  <li><code>.wa .who.pfp-luca</code> is his name above his messages in a WhatsApp group.</li>
+  <li><code>.dc .who.pfp-luca</code> and <code>.dc .chat-name.pfp-luca</code> are his name on his Discord messages and at the top of a Discord DM with him.</li>
+  <li><code>.wa .quote:has(.pfp-luca) b</code> is his name when someone replies to one of his WhatsApp messages. The quoted message sits in a quote box, and the name at the top of it is wrapped in a <code>b</code> tag: <code>&lt;b&gt;&lt;span class="name pfp-luca"&gt;&lt;/span&gt;&lt;/b&gt;</code>. <code>:has(.pfp-luca)</code> means "a quote box that has Luca in it", so the line reads as "the bold name in a quote of Luca".</li>
+  <li><code>.wa .quote:has(.pfp-luca)</code> on its own (with <code>border-left-color</code>) is the coloured bar down the side of that same quote box.</li>
+</ul>
+<p>You can see the quote in the WhatsApp example below: Ilya replies to Luca, and both the name and the bar in the quote are Luca's colour.</p>
+</details>
 <p>In your HTML, just add his class next to the part:</p>
 <pre><code>&lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
 &lt;span class="name pfp-luca"&gt;&lt;/span&gt;
