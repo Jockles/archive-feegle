@@ -68,6 +68,23 @@
 <p>Every line starts with <code>#workskin</code>, because AO3 only lets a work skin style things inside the work.</p>
 <p>Each character has a profile name: <code>pfp-</code> and then their name in small letters, like <code>pfp-luca</code>. You put that name in your HTML wherever the character turns up, and the profile fills in the rest.</p>
 
+<ul id="page-toc"></ul>
+<script>
+// Lists every part of the new page (not the old version fold), so it stays right as parts are added.
+document.addEventListener("DOMContentLoaded", function () {
+  var list = document.getElementById("page-toc"), sub = null;
+  Array.prototype.forEach.call(document.querySelectorAll("#workskin > h3[id], #workskin > h4[id]"), function (h) {
+    var li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent; li.appendChild(a);
+    if (h.tagName === "H3") { list.appendChild(li); sub = null; }
+    else {
+      if (!sub) { sub = document.createElement("ul"); (list.lastElementChild || list).appendChild(sub); }
+      sub.appendChild(li);
+    }
+  });
+});
+</script>
+
 <h3 id="basics">The basic profile</h3>
 <p>Every profile starts with the basics. Fill these in and your character looks right in every app. You never need more than this to use profiles. Everything else on this page is an extra you can add if your story needs it.</p>
 <p>Here are Luca's basics:</p>
@@ -226,7 +243,7 @@
 </details>
 
 <h3 id="alts-accounts">Generic alts and extra accounts</h3>
-<p>Sometimes a character needs a second look: a private account, a fan account, or a new picture halfway through the story. You could make a whole second profile for that, and that still works. But alts and extra accounts let you keep one character and only change the parts that are different.</p>
+<p>Sometimes a character needs a second look: a private account, a fan account, or a new vibe halfway through the story. You could make a whole second profile for that, and that still works. But alts and extra accounts let you keep one character and only change the parts that are different.</p>
 <p>They both work the same way: they only change what you fill in. Anything you leave out stays the same as the basic profile. The difference is how far they reach:</p>
 <ul>
   <li>A <strong>generic alt</strong> (<code>alt-</code>) is a mini profile inside the profile. It works in every app.</li>
@@ -289,7 +306,7 @@
 <p>Good for a burner, a private Instagram, or a side blog that only lives on one app.</p>
 
 <h3 id="how">How a profile finds the right look</h3>
-<p>Think of <code>pfp-luca</code> as an address. It says "go to Luca", and it always starts at his main look. Then it checks for a more specific address, and uses the most specific one it can find. It's like "look in Texas" and "look in Austin, Texas": both are right, but Austin says exactly where to go.</p>
+<p>Think of <code>pfp-luca</code> as an address. It says "go to Luca", and it always starts at his main look. Then it checks for a more specific address, and uses the most specific one it can find. It's like "look in Texas" and "look in Austin, Texas": both are right, but Austin says exactly where to go. Within that, more instructions can be though of like narrowing down to a district, a street, then a house number: more detail overrides less detail every time.</p>
 <p>So in a tweet, <code>pfp-luca</code> first finds his main name, "Luca". Then it finds a line for Luca in a tweet, <code>.tw .name.pfp-luca</code>. That one's more specific, so the tweet shows "Luca | cat dad" instead.</p>
 <p>Two rules decide which line wins:</p>
 <ul>
