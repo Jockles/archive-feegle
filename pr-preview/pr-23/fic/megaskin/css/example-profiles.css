@@ -74,6 +74,9 @@
 #workskin div.mob.twdm.theme-dark.pov-luca .mob-sys, #workskin div.mob.twdm.theme-dark.pov-luca .edited, #workskin div.mob.twdm.theme-dark.pov-luca .status { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
 #workskin div.mob.twdm.pov-luca .footer, #workskin div.mob.twdm.pov-luca .nav { background-color: #ffffff; }
 #workskin div.mob.twdm.theme-dark.pov-luca .footer, #workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }
+/* Luca's Reddit flairs: one for each subreddit */
+#workskin .flair-hockey .flair.pfp-luca::after { content: "Sweden"; }
+#workskin .flair-ao3 .flair.pfp-luca::after { content: "fic writer"; background-color: #990000; color: #ffffff; }
 /* Luca: extra additions */
 #workskin .dc.pov-ilya .name.pfp-luca.alt-juniors::before { content: "Firstborn Son"; }
 
