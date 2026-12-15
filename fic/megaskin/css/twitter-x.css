@@ -120,9 +120,11 @@
 }
 
 /* a second grey line under the name, like "Fan account":
-   <span class="tw-account-label"><span class="ic ic-tw-fan">&#127917;</span> Fan account</span> at the end of top. It sits under the name, beside the picture */
+   <span class="tw-account-label"><span class="ic ic-tw-fan">&#127917;</span> Fan account</span> at the end of top (typed, for a one-off). It sits under the name, beside the picture */
 #workskin .tw .tw-account-label,
-#workskin .tw-reply .tw-account-label {
+#workskin .tw-reply .tw-account-label,
+#workskin .tw .label,
+#workskin .tw-reply .label {
   position: absolute;
   top: 1.3em;
   left: 40px;
@@ -136,11 +138,22 @@
 #workskin .tw .tw-account-label .ic,
 #workskin .tw-reply .tw-account-label .ic { margin-right: 0.2em; }
 
-/* the same line from a profile: <span class="tw-account-label pfp-rose"><span class="hide">Fan account</span></span> at the end of top.
-   It only shows when the profile has the line  #workskin .tw-account-label.pfp-rose::after { content: "Fan account"; }
-   (or "Parody account"), with the mask in front. With no line, nothing shows. */
-#workskin .tw .tw-account-label[class*="pfp-"]::after,
-#workskin .tw-reply .tw-account-label[class*="pfp-"]::after {
+/* THE SAME LINE FROM A PROFILE: every tweet's top ends with an empty <span class="label pfp-rose"></span> (the profile word on it). It shows nothing and takes no space, until the profile line
+   #workskin .label.pfp-rose::after { content: "Fan account"; }
+   (or "Parody account") puts the grey line, with the mask in front, under their name in every tweet.
+   It's only drawn by the skin, so for the skin-off reading add it to the hidden name: <span class="hide">Rose Landry (fan account)</span> */
+#workskin .tw .label::after,
+#workskin .tw-reply .label::after {
+  padding-left: 1.2em;
+  background-image: url(https://images.squidge.org/images/2026/11/17/tw-fan-mask.png);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 1em 1em;
+}
+   (or "Parody account") puts it under their name in every tweet, with the mask in front. With no line, nothing shows.
+   It's only drawn by the skin, so for the skin-off reading add it to the hidden name: <span class="hide">Rose Landry (fan account)</span> */
+#workskin .tw .label,
+#workskin .tw-reply .label {
   padding-left: 1.2em;
   background-image: url(https://images.squidge.org/images/2026/11/17/tw-fan-mask.png);
   background-repeat: no-repeat;
@@ -169,7 +182,8 @@
 
 #workskin .tw .tw-handle { margin-left: 0; }
 
-#workskin .tw .tw-account-label {
+#workskin .tw .tw-account-label,
+#workskin .tw .label {
   flex-basis: 100%;
   position: static;
   margin-left: 0;
@@ -178,7 +192,8 @@
 /* the gap between the picture and the words */
 #workskin .tw .top:has(> .avatar) > .who,
 #workskin .tw .top:has(> .avatar) > .tw-handle,
-#workskin .tw .top:has(> .avatar) > .tw-account-label { margin-left: 0.55em; }
+#workskin .tw .top:has(> .avatar) > .tw-account-label,
+#workskin .tw .top:has(> .avatar) > .label { margin-left: 0.55em; }
 
 /* on the app screen every tweet is one line again */
 #workskin .tw-feed.app .tw .top {
@@ -190,14 +205,16 @@
 #workskin .tw-feed.app .tw .avatar { position: static; }
 
 #workskin .tw-feed.app .tw .who,
-#workskin .tw-feed.app .tw .tw-account-label { flex-basis: auto; }
+#workskin .tw-feed.app .tw .tw-account-label,
+#workskin .tw-feed.app .tw .label { flex-basis: auto; }
 
 #workskin .tw-feed.app .tw .top:has(> .avatar) > .who { margin-left: 0; }
 
 #workskin .tw-feed.app .tw .top:has(> .avatar) > .tw-handle,
 #workskin .tw-feed.app .tw .tw-handle { margin-left: 0.25em; }
 
-#workskin .tw-feed.app .tw .tw-account-label { position: absolute; margin-left: 0.55em; }
+#workskin .tw-feed.app .tw .tw-account-label,
+#workskin .tw-feed.app .tw .label { position: absolute; margin-left: 0.55em; }
 
 #workskin .tw .tw-handle {
   color: #536471;
@@ -1214,6 +1231,7 @@
 #workskin .tw-feed.theme-dark .tw-handle,
 
 #workskin .tw-feed.theme-dark .tw-account-label,
+#workskin .tw-feed.theme-dark .label,
 
 #workskin .tw-feed.theme-dark .time,
 #workskin .tw-feed.theme-dark .stats {
@@ -1229,6 +1247,7 @@
 #workskin .tw.theme-dark .tw-handle,
 
 #workskin .tw.theme-dark .tw-account-label,
+#workskin .tw.theme-dark .label,
 
 #workskin .tw.theme-dark .time,
 #workskin .tw.theme-dark .reply {
@@ -1360,6 +1379,7 @@
 #workskin .tw-reply.theme-dark .tw-handle,
 
 #workskin .tw-reply.theme-dark .tw-account-label,
+#workskin .tw-reply.theme-dark .label,
 
 #workskin .tw-reply.theme-dark .time,
 #workskin .tw-reply.theme-dark .reply {
