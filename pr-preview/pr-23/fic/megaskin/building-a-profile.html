@@ -48,6 +48,10 @@
     #workskin table.bp-table tr { display: table-row; }
     #workskin table.bp-table th, #workskin table.bp-table td { display: table-cell; border: 1px solid var(--rule); padding: 0.4em 0.6em; text-align: left; vertical-align: top; }
     #workskin table.bp-table th { font-weight: bold; }
+    /* The Centaurs group chat profile. Its picture is still to come: when it's here, swap the colour and OC lines for a background-image line. */
+    #workskin .pfp.pfp-centaurs { background-color: #b3122e; color: #FFF; }
+    #workskin .pfp.pfp-centaurs::before { content: "OC"; }
+    #workskin .name.pfp-centaurs::before { content: "Centaurs"; }
     .fic .plain-html { white-space: pre-wrap; overflow-wrap: anywhere; }
     #workskin .basics .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
     #workskin .basics .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }
@@ -177,8 +181,10 @@ document.addEventListener("DOMContentLoaded", function () {
     <span class="back">
       <span class="ic ic-back">&#8592;</span>
     </span>
-    <span class="avatar colour4"><span class="hide">Profile picture </span>C</span><span class="hide">, </span>
-    <span class="chat-name">Centaurs</span><span class="hide"> - </span>
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-centaurs"></span>
+    </span><span class="hide">, </span>
+    <span class="chat-name"><span class="name pfp-centaurs"><span class="hide">Centaurs</span></span></span><span class="hide"> - </span>
     <span>Luca, Ilya, You</span>
     <span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span>
   </p>
@@ -223,6 +229,62 @@ document.addEventListener("DOMContentLoaded", function () {
   &lt;/p&gt;
   &lt;p class="text"&gt;so, uh, was anyone gonna tell me that canadians use time for distance or is leaving me to be confused by a cab driver some kind of hazing ritual &lt;span class="fake-link"&gt;#CanadaIsWeird&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</p>
+
+<p>And here's the HTML for the WhatsApp chat:</p>
+<p class="plain-html">&lt;div class="mob wa"&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="back"&gt;
+      &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="<strong><u><em>pfp</em></u></strong> <strong><u>pfp-centaurs</u></strong>"&gt;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="chat-name"&gt;&lt;span class="<strong><u><em>name</em></u></strong> <strong><u>pfp-centaurs</u></strong>"&gt;&lt;span class="hide"&gt;Centaurs&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span&gt;Luca, Ilya, You&lt;/span&gt;
+    &lt;span class="btns"&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="<strong><u><em>pfp</em></u></strong> <strong><u>pfp-luca</u></strong>"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="msg in tail"&gt;
+        &lt;p class="who <strong><u>pfp-luca</u></strong>"&gt;
+          &lt;span class="<strong><u><em>name</em></u></strong> <strong><u>pfp-luca</u></strong>"&gt;&lt;span class="hide"&gt;Luca&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
+        &lt;/p&gt;
+        &lt;p&gt;can someone give me a lift to practice tomorrow? I'm not getting another cab&lt;/p&gt;
+        &lt;p class="time"&gt;21:04&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="<strong><u><em>pfp</em></u></strong> <strong><u>pfp-ilya</u></strong>"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;div class="msg in tail"&gt;
+        &lt;p class="who <strong><u>pfp-ilya</u></strong>"&gt;
+          &lt;span class="<strong><u><em>name</em></u></strong> <strong><u>pfp-ilya</u></strong>"&gt;&lt;span class="hide"&gt;Ilya&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
+        &lt;/p&gt;
+        &lt;p class="quote"&gt;&lt;span class="hide"&gt;[Replying to &lt;/span&gt;&lt;b&gt;&lt;span class="<strong><u><em>name</em></u></strong> <strong><u>pfp-luca</u></strong>"&gt;&lt;span class="hide"&gt;Luca&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;br&gt;can someone give me a lift to practice tomorrow? I'm not getting another cab&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+        &lt;p&gt;is 15 minutes. I will pick you up in 15 minutes&lt;/p&gt;
+        &lt;p class="time"&gt;21:06&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</p>
+
+<details>
+<summary>Profiles aren't just for people</summary>
+<p>A profile works anywhere that needs a profile picture, not just for characters. If a group chat turns up a lot, like the Centaurs one above, you can give it a profile too, so you only set its picture and name once.</p>
+<pre><code>/* PROFILE: Centaurs */
+#workskin .pfp.pfp-centaurs { background-color: #b3122e; color: #FFF; }
+#workskin .pfp.pfp-centaurs::before { content: "OC"; }
+#workskin .name.pfp-centaurs::before { content: "Centaurs"; }</code></pre>
+<p>Then use it in the chat's header, the same way as a person:</p>
+<pre><code>&lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+  &lt;span class="pfp pfp-centaurs"&gt;&lt;/span&gt;
+&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+&lt;span class="chat-name"&gt;&lt;span class="name pfp-centaurs"&gt;&lt;span class="hide"&gt;Centaurs&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;</code></pre>
+</details>
 
 <details>
 <summary>Options for the picture in a profile</summary>
