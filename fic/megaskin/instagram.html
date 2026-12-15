@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="megaskin.css?v=ed731cd7" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=68d221ea" id="creator-style-profiles">
+  <link rel="stylesheet" href="css/example-profiles.css?v=f17faf36" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -1821,15 +1821,13 @@
 
 <p>The padlock is dark grey in light mode and light grey in dark mode, and the faded button is see-through in both.</p>
 
-<p>The padlock can come from a character's profile too, so you only set it up once. Put a <code>lock</code> span with the profile's name straight after the name, with what it means typed inside in a <code>hide</code> span, for readers with the workskin off:</p>
+<p>The padlock can come from a character's profile too, with no extra HTML, so you only set it up once and it shows on every post from that account. One line in the profile puts it straight after the handle, after the blue tick if there is one, in posts and in the <code>chat-name</code> of Instagram DMs:</p>
 
-<pre><code>&lt;span class="lock pfp-rose"&gt;&lt;span class="hide"&gt; (private account)&lt;/span&gt;&lt;/span&gt;</code></pre>
+<pre><code>#workskin .ig .who:has(&gt; .handle.pfp-rose)::after, #workskin .igdm .chat-name:has(&gt; .handle.pfp-rose)::after { content: ""; }</code></pre>
 
-<p>Then add this line to the profile. With no line in the profile, the padlock doesn't show, so the same HTML works for an account that isn't private:</p>
+<p>It's only a picture, so for readers with the workskin off, add it to the hidden handle: <code>&lt;span class="hide"&gt;rosie.after.dark (private account)&lt;/span&gt;</code>.</p>
 
-<pre><code>#workskin .lock.pfp-rose::after { content: ""; }</code></pre>
-
-<p>The padlock has its own spot, so it sits after the blue tick when there is one. Rose's profile has both:</p>
+<p>Rose's private account, <code>acc-private</code>, has the line in her profile (see <a href="core-css.html#s3-19-4">More Than One Account on the Same App</a>):</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
@@ -1837,10 +1835,9 @@
       <p class="top">
         <span class="menu ic ic-ig-lines">&#8801;</span>
         <span class="avatar"><span class="hide">Profile picture </span>
-          <span class="pfp pfp-rose"></span>
+          <span class="pfp pfp-rose acc-private"></span>
         </span><span class="hide">, </span>
-        <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span>
-        <span class="lock pfp-rose"><span class="hide"> (private account)</span></span><span class="hide"> - </span>
+        <span class="who"><span class="handle pfp-rose acc-private"><span class="hide">rosie.after.dark (private account)</span></span></span><span class="hide"> - </span>
         <span>Ottawa, Ontario</span>
       </p>
       <p class="photo square"><span class="img-desc">[A blurry photo of a rink from the very top row, with a hot dog in the corner]</span></p>
@@ -1850,7 +1847,7 @@
         <p class="stat reposts locked"><span class="ic ic-repost">&#8635;</span><span class="hide"> (can't be reposted)</span></p>
         <p class="stat shares"><span class="ic ic-share">&#10148;</span><span class="hide"> Share</span></p>
       </div>
-      <p class="caption"><b>RoseLandry</b> cheapest seats in the house and still the best night of my week</p>
+      <p class="caption"><b>rosie.after.dark</b> cheapest seats in the house and still the best night of my week</p>
       <p class="time">2 hours ago</p>
     </div>
   </div>
@@ -1861,10 +1858,9 @@
   &lt;p class="top"&gt;
     &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
     &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
-      &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+      &lt;span class="pfp pfp-rose acc-private"&gt;&lt;/span&gt;
     &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
-    &lt;span class="who"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
-    &lt;span class="lock pfp-rose"&gt;&lt;span class="hide"&gt; (private account)&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span class="who"&gt;&lt;span class="handle pfp-rose acc-private"&gt;&lt;span class="hide"&gt;rosie.after.dark (private account)&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
     &lt;span&gt;Ottawa, Ontario&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="photo square"&gt;&lt;span class="img-desc"&gt;[A blurry photo of a rink from the very top row, with a hot dog in the corner]&lt;/span&gt;&lt;/p&gt;
@@ -1874,12 +1870,10 @@
     &lt;p class="stat reposts locked"&gt;&lt;span class="ic ic-repost"&gt;&amp;#8635;&lt;/span&gt;&lt;span class="hide"&gt; (can't be reposted)&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat shares"&gt;&lt;span class="ic ic-share"&gt;&amp;#10148;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
-  &lt;p class="caption"&gt;&lt;b&gt;RoseLandry&lt;/b&gt; cheapest seats in the house and still the best night of my week&lt;/p&gt;
+  &lt;p class="caption"&gt;&lt;b&gt;rosie.after.dark&lt;/b&gt; cheapest seats in the house and still the best night of my week&lt;/p&gt;
   &lt;p class="time"&gt;2 hours ago&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 </details>
-
-<p>It works in Instagram DMs too: put the same <code>lock</code> span after the handle in the <code>chat-name</code>.</p>
 
 <h4 id="s14-5-5">14.5.5 Profile Picture and Stories Ring</h4>
 
