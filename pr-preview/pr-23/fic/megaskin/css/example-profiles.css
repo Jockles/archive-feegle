@@ -74,7 +74,7 @@
 #workskin div.mob.twdm.pov-luca .footer, #workskin div.mob.twdm.pov-luca .nav { background-color: #ffffff; }
 #workskin div.mob.twdm.theme-dark.pov-luca .footer, #workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }
 /* Luca: extra additions */
-#workskin .dc.pov-ilya .name.pfp-luca.alt-2::before { content: "Firstborn Son"; }
+#workskin .pov-ilya .name.pfp-luca.alt-juniors::before { content: "Firstborn Son"; }
 
 /* PROFILE: Stan */
 #workskin .pfp.pfp-stan { background-image: url(https://images.squidge.org/images/2026/12/05/stanpfp.png); }
