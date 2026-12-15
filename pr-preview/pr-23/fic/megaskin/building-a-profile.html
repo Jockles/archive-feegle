@@ -102,9 +102,9 @@
 <h3 id="where">Where profiles go</h3>
 <p>A profile is a few lines of CSS for one character. They all go at the <strong>very end of your work skin</strong>, after everything else, and the various builders start each character block with a comment like <code>/* PROFILE: Luca */</code> so that you can find them when you're editing your skin, but they disappear when pasted in AO3, so that might be harder to spot.</p>
 <p>Keep each character's lines together, and keep the order on this page: the main lines first, then the per-app ones, then alts and extra accounts. When two lines are just as specific, the one further down wins, so the order matters.</p>
-<p>Every line starts with <code>#workskin</code>, because AO3 only lets a work skin style things inside the work.</p>
+<p>Every line starts with <code>#workskin</code>, because that's how it tells AO3 to only apply these rules inside the work itself.</p>
 <p>Each character has a profile name: <code>pfp-</code> and then their name in small letters, like <code>pfp-luca</code>. You put that name in your HTML wherever the character turns up, and the profile fills in the rest.</p>
-<p><strong>Why pfp-?</strong> When I first made this, profiles only held profile pictures (pfp). They do a lot more now, like names, handles, colours and alts, but the name stuck.</p>
+<p><strong>Why pfp-?</strong> When I first made this, profiles only held profile pictures (pfps). They do a lot more now, like names, handles, colours and alts, but so that nobody had to change parts they'd already made, the naming convention has stuck.</p>
 
 <ul id="page-toc"></ul>
 <script>
@@ -211,7 +211,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <span class="name pfp-ilya"><span class="hide">Ilya</span></span><span class="hide">:</span>
         </p>
         <p class="quote"><span class="hide">[Replying to </span><b><span class="name pfp-luca"><span class="hide">Luca</span></span></b><span class="hide">:</span><br>can someone give me a lift to practice tomorrow? I'm not getting another cab<span class="hide">]</span></p>
-        <p>is 15 minutes. I will pick you up in 15 minutes</p>
+        <p>is 15 minutes, what did the driver say to you?</p>
         <p class="time">21:06</p>
       </div>
     </div>
@@ -266,7 +266,7 @@ document.addEventListener("DOMContentLoaded", function () {
           &lt;span class="<strong><u><em>name</em></u></strong> <strong><u>pfp-ilya</u></strong>"&gt;&lt;span class="hide"&gt;Ilya&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
         &lt;/p&gt;
         &lt;p class="quote"&gt;&lt;span class="hide"&gt;[Replying to &lt;/span&gt;&lt;b&gt;&lt;span class="<strong><u><em>name</em></u></strong> <strong><u>pfp-luca</u></strong>"&gt;&lt;span class="hide"&gt;Luca&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;br&gt;can someone give me a lift to practice tomorrow? I'm not getting another cab&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
-        &lt;p&gt;is 15 minutes. I will pick you up in 15 minutes&lt;/p&gt;
+        &lt;p&gt;is 15 minutes, what did the driver say to you?&lt;/p&gt;
         &lt;p class="time"&gt;21:06&lt;/p&gt;
       &lt;/div&gt;
     &lt;/div&gt;
