@@ -50,6 +50,10 @@
     #workskin .basics.pov-ilya .name.pfp-luca::before { content: "Rookie"; }
     #workskin .basics.savedpic .pfp.pfp-luca { background-image: none; background-color: #3a7bd5; color: #000000; }
     #workskin .basics.savedpic .pfp.pfp-luca::before { display: flex; content: "R"; }
+    /* name colours: light, dark, and a Discord-only colour */
+    #workskin .basics.theme-dark .who.pfp-luca { color: #5fd4bd; }
+    #workskin .basics.dccolour .who.pfp-luca { color: #e8734a; }
+    #workskin .basics.dccolour.theme-dark .who.pfp-luca { color: #f29b7a; }
   </style>
 </head>
 <body>
@@ -225,6 +229,86 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 </details>
 
+<h3 id="colour">Name colours, light and dark</h3>
+<p>The name colour in the basic profile is the default, and it's the one that shows in light mode. Some colours that read well on a white chat are hard to read on a dark one, so you can give a character a second colour just for dark mode.</p>
+<p>Here's Luca's light colour from his basics, and the dark one added under it:</p>
+<pre><code>#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }
+#workskin .wa .quote:has(.pfp-luca) { border-left-color: #1f9e89; }
+#workskin .wa.theme-dark .who.pfp-luca, #workskin .wa.theme-dark .quote:has(.pfp-luca) b, #workskin .dc.theme-dark .who.pfp-luca, #workskin .dc.theme-dark .chat-name.pfp-luca { color: #5fd4bd; }
+#workskin .wa.theme-dark .quote:has(.pfp-luca) { border-left-color: #5fd4bd; }</code></pre>
+<p>The dark lines are the light lines with <code>.theme-dark</code> added to the app part (<code>.wa.theme-dark</code>, <code>.dc.theme-dark</code>), and a lighter colour. With no dark lines, the light colour shows in dark mode too.</p>
+<p>In your HTML, a chat is in dark mode when its top line has <code>theme-dark</code>: <code>&lt;div class="mob wa theme-dark"&gt;</code>. Luca's messages don't change.</p>
+<div class="mob wa basics">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-luca">
+          <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide">:</span>
+        </p>
+        <p>who's bringing snacks to the game</p>
+        <p class="time">18:02</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mob wa basics theme-dark">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-luca">
+          <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide">:</span>
+        </p>
+        <p>who's bringing snacks to the game</p>
+        <p class="time">18:02</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<details>
+<summary>A different colour on Discord</summary>
+<p>Luca's name is orange on Discord, where it's his role colour, and green on WhatsApp. A Discord-only colour adds the <code>.dc</code> lines again with the new colour, plus a dark one if you want it:</p>
+<pre><code>#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #e8734a; }
+#workskin .dc.theme-dark .who.pfp-luca, #workskin .dc.theme-dark .chat-name.pfp-luca { color: #f29b7a; }</code></pre>
+<p>These come after the main colour lines, so they win on Discord (same dots, the later line wins). When a character has a Discord colour, take the <code>.dc.theme-dark</code> parts out of their main dark line, or it would beat the Discord colour in dark mode. The Profile Maker does this for you.</p>
+<div class="mob dc basics dccolour">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <p class="who pfp-luca">
+        <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide"> (</span>
+        <span class="time">Today at 6:02 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">who's bringing snacks to the game</p>
+    </div>
+  </div>
+</div>
+
+<div class="mob dc basics dccolour theme-dark">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <p class="who pfp-luca">
+        <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide"> (</span>
+        <span class="time">Today at 6:02 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">who's bringing snacks to the game</p>
+    </div>
+  </div>
+</div>
+</details>
+
 <h3 id="apps">One app at a time</h3>
 <p>A character might use a different picture or name on different apps. Luca is "Luca" in his texts, but on Twitter he's "Luca | cat dad", and his Instagram has a different picture. You don't need a new profile for that: just add the app's part to the front of the line.</p>
 <p>Here are Luca's Twitter lines:</p>
@@ -295,7 +379,7 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </div>
 
-<p>A saved name shows in any box with <code>pov-</code> on it. In the real apps you can only rename people in iMessage, WhatsApp, Discord DMs and Messenger, so use it there if you want it true to life.</p>
+<p>A saved name shows in any box with <code>pov-</code> on it. In the real apps you can only rename people in iMessage, WhatsApp, Discord DMs and Messenger, so use it there if you want it true to life, but it will technically work anywhere if you add it into the html yourself.</p>
 <details>
 <summary>A different picture on their phone</summary>
 <p>A picture works the same way. For a contact saved with no photo, take the picture away and give the circle a colour and letters:</p>
@@ -415,7 +499,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <h3 id="contents">Contents</h3>
 <ul>
-    <li><a href="#colour">Name colours, light and dark</a></li>
     <li><a href="#discord">Discord server tags</a></li>
     <li><a href="#ticks">Blue ticks</a></li>
     <li><a href="#tumblr">Tumblr: checkmarks and square pictures</a></li>
@@ -423,17 +506,6 @@ document.addEventListener("DOMContentLoaded", function () {
     <li><a href="#emoji">Emojis and accents</a></li>
     <li><a href="#advanced">Advanced profile options</a>: Luca's whole profile, a piece at a time</li>
 </ul>
-
-<h3 id="colour">Name colours, light and dark</h3>
-<p>WhatsApp groups and Discord colour people's names. This sets Luca's colour in WhatsApp group names, WhatsApp reply quotes, Discord usernames and the name at the top of a Discord DM, and the second line colours the side bar of a quote with his name in it:</p>
-<pre><code>#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #1f9e89; }
-#workskin .wa .quote:has(.pfp-luca) { border-left-color: #1f9e89; }</code></pre>
-<p>In your HTML, add <code>pfp-luca</code> to the <code>who</code> line as well as the name span: <code>&lt;p class="who pfp-luca"&gt;</code></p>
-<p>A colour that reads well on white can be hard to read on black. For a second colour in dark chats, add <code>.theme-dark</code> after the app, and put these lines after the light ones:</p>
-<pre><code>#workskin .wa.theme-dark .who.pfp-luca, #workskin .wa.theme-dark .quote:has(.pfp-luca) b { color: #6fd6c3; }
-#workskin .wa.theme-dark .quote:has(.pfp-luca) { border-left-color: #6fd6c3; }</code></pre>
-<p>A chat only uses it when it has <code>theme-dark</code> on its top line. Discord can have its own colour, light and dark, the same way, with only the <code>.dc</code> parts:</p>
-<pre><code>#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #e8734a; }</code></pre>
 
 <h3 id="discord">Discord server tags</h3>
 <p>The little tag after a Discord name: an emoji, then 3 or 4 letters.</p>
