@@ -304,7 +304,7 @@
       x.apps = x.apps || {};
     });
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", nopiccol: !d.piccolSet, initials: d.initials || "", namecol: hex.test(d.namecol) ? d.namecol : "#666666", namecoldarkon: hex.test(d.namecoldark), namecoldark: hex.test(d.namecoldark) ? d.namecoldark : "#9db4e8",
-      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, flairs: d.flairs || [], alts: d.alts || [], extra: d.extra || "",
+      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, flairs: d.flairs || [], lock: d.lock || {}, twlabel: d.twlabel || "", alts: d.alts || [], extra: d.extra || "",
       saved: d.saved, accounts: d.accounts, wallcolon: !!d.wallcol, wallcol: d.wallcol || "#dfeaf6", wallpic: d.wallpic, walls: wallsBlank() };
     MP.WALLS.forEach(function (k) {
       var w = d.walls[k]; if (!w) return;
@@ -1272,8 +1272,22 @@
     var mine = all.filter(function (x) { return ac && new RegExp(ac + "(\\.|$)").test(x.more); })[0] || all.filter(function (x) { return !x.more; })[0];
     return mine || null;
   }
-  function profLock(c, a) { return profRule(c, a, "lock") ? '<span class="lock pfp-' + slugOf(c) + accCls(a) + '"><span class="hide"> (private account)</span></span>' : ""; }
-  function profFan(c, a) { var r = profRule(c, a, "tw-account-label"); return r && r.text ? '<span class="tw-account-label pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(r.text) + "</span></span>" : ""; }
+  // the profile's own setting for this app, then the alt in use or the extra account, then a line typed in its extra additions
+  function lockOn(c, a, app) {
+    var on = !!(c.prof.lock || {})[app], al = altOf(c);
+    if (al && al.lock && typeof al.lock[app] === "boolean") on = al.lock[app];
+    if (a && (a.lock === "yes" || a.lock === "no")) on = a.lock === "yes";
+    return on || !!profRule(c, a, "lock");
+  }
+  function fanLine(c, a) {
+    var tx = t(c.prof.twlabel), al = altOf(c);
+    if (al && typeof al.twlabel === "string") tx = t(al.twlabel);
+    if (a && typeof a.twlabel === "string") tx = t(a.twlabel);
+    if (!tx) { var r = profRule(c, a, "tw-account-label"); tx = r ? r.text : ""; }
+    return tx;
+  }
+  function profLock(c, a, app) { return isProfile(c) && lockOn(c, a, app) ? '<span class="lock pfp-' + slugOf(c) + accCls(a) + '"><span class="hide"> (private account)</span></span>' : ""; }
+  function profFan(c, a) { var tx = isProfile(c) ? fanLine(c, a) : ""; return tx ? '<span class="tw-account-label pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(tx) + "</span></span>" : ""; }
   // an app's own name or handle for a profile (a generic alt's, in a chat using one)
   function appBit(c, app, k) {
     var al = (k === "name" || k === "handle") && altOf(c), y = al && (al.apps || {})[app] || {};
@@ -1505,10 +1519,10 @@
         var room = 19 - (m.verified ? 2 : 0) - (cos[0].tick ? 2 : 0);
         while (nA + nB > room && (nA > 6 || nB > 6)) { if (nA >= nB && nA > 6 || nB <= 6) nA--; else nB--; }
       }
-      top += labeled('<span class="avatars">' + circle("avatar", c, a) + circle("avatar", co, null) + "</span>", m, true) + shown(fullA, t(m.nameAs), Math.max(nA, 6), igNameHTML(c, a)) + (m.verified ? TICK : "") + (m.locked ? LOCK : profLock(c, a)) + and;
+      top += labeled('<span class="avatars">' + circle("avatar", c, a) + circle("avatar", co, null) + "</span>", m, true) + shown(fullA, t(m.nameAs), Math.max(nA, 6), igNameHTML(c, a)) + (m.verified ? TICK : "") + (m.locked ? LOCK : igEra(b) ? "" : profLock(c, a, "ig")) + and;
       if (cos.length === 1) top += shown(fullB, t(cos[0].as), Math.max(nB, 6), igNameHTML(co, null)) + (cos[0].tick ? TICK : "");
       else { top += cos.length + " others"; pend = " (" + cos.map(function (g) { return esc(igName(char(g.who))); }).join(", ") + ")"; }
-    } else top += labeled(circle("avatar" + (m.story ? " story" : ""), c, a), m) + shown(fullA, t(m.nameAs), m.follow === "link" ? 20 : m.verified ? 24 : 27, igNameHTML(c, a)) + (m.verified ? TICK : "") + (m.locked ? LOCK : profLock(c, a));
+    } else top += labeled(circle("avatar" + (m.story ? " story" : ""), c, a), m) + shown(fullA, t(m.nameAs), m.follow === "link" ? 20 : m.verified ? 24 : 27, igNameHTML(c, a)) + (m.verified ? TICK : "") + (m.locked ? LOCK : igEra(b) ? "" : profLock(c, a, "ig"));
     if (m.follow === "link") after('<span class="follow">Follow</span>');
     if (t(m.under)) after("<span>" + (m.song ? "&#9835; " : "") + esc(t(m.under)) + "</span>");
     if (pend) top += '<span class="hide">' + pend + "</span>";
@@ -2743,7 +2757,7 @@
     // the name, with its tick or (in a group) the little arrow, all in one chat-name span
     var nameHTML = !b.group && full.length > room ? esc(full.slice(0, room - 1).join("") + "…") : t(b.title) ? esc(t(b.title)) : b.group ? "Group chat" : o[0] ? igNameHTML(o[0], null) : "Someone";
     if (b.tick && !b.group) nameHTML += TICK;
-    if (!b.group && !t(b.title) && o[0] && full.length <= room) nameHTML += profLock(o[0], null);
+    if (!b.group && !t(b.title) && o[0] && full.length <= room) nameHTML += profLock(o[0], null, "ig");
     if (b.group && b.chev !== false) nameHTML += '<span class="igdm-drop"></span>'; // the little > after a group's name, drawn by the skin
     head += '<span class="chat-name">' + nameHTML + "</span>";
     var L = ['<div class="' + containerClass(b, "igdm") + '">'].concat(chatWall(b) ? [chatWall(b)] : []).concat([
@@ -3001,7 +3015,7 @@
     // a typed name sits in its own span, so a long one ends in "..."
     L.push('<p class="top">' + labeled(circle("avatar", c, a), m, false, false) + '<span class="hide"> </span><span class="who">' + (isProfile(c) ? twNameHTML(c, a) : m.nameSpan ? "<span>" + esc(nameOf(c)) + "</span>" : esc(nameOf(c))) +
       (m.verified ? ' <span class="tick ic ic-verified">&#10004;</span>' : "") + '</span> <span class="tw-handle">' + twHandleHTML(c, a) + "</span>" +
-      (m.locked ? ' <span class="lock ic ic-tw-lock">&#128274;</span>' : profLock(c, a)) + (t(m.time) ? ' <span class="time">· ' + esc(t(m.time)) + "</span>" : "") +
+      (m.locked ? ' <span class="lock ic ic-tw-lock">&#128274;</span>' : profLock(c, a, "tw")) + (t(m.time) ? ' <span class="time">· ' + esc(t(m.time)) + "</span>" : "") +
       (t(m.fan) ? ' <span class="tw-account-label">' + (fanMask(m) ? '<span class="ic ic-tw-fan">&#127917;</span> ' : "") + esc(t(m.fan)) + "</span>" : profFan(c, a)) + "</p>");
     if (t(m.label)) L.push('<p class="tw-label">' + esc(t(m.label)) + "</p>");
     var lk = has(m, "hasLink") && twHasLink(m), tx = twWords(m, lk);
@@ -3186,10 +3200,10 @@
       return { n: MP.altName(x.n), mode: m, pic: m === "pic" ? x.pic || "" : "", col: m === "circle" && !sameCol(x) ? x.col || "" : "", ini: m === "circle" ? x.ini || "" : "",
         name: t(x.name), handle: noAt(x.handle), namecol: x.ncon ? x.namecol : "", namecoldark: x.ncon && x.ncdon ? x.namecoldark : "", pre: x.pre || "",
         email: t(x.email), dccol: x.dccolon ? x.dccol : "", dccoldark: x.dccolon && x.dccoldarkon ? x.dccoldark : "", dctag: t(x.dctag), dctagemoji: t(x.dctag) ? t(x.dctagemoji) : "", dctagpic: t(x.dctagpic),
-        ticks: altTicksOut(x.ticks), tbsq: triOut(x.tbsq), tbchecks: x.tbchecks || "", apps: altAppsOut(x), flairs: x.flairs || [] };
+        ticks: altTicksOut(x.ticks), tbsq: triOut(x.tbsq), tbchecks: x.tbchecks || "", apps: altAppsOut(x), flairs: x.flairs || [], lock: x.lock, twlabel: x.twlabel };
     });
     return { name: c.name, slug: c.kind === "new" ? slugOf(c) : p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, namecoldark: p.namecoldarkon ? p.namecoldark : "", handle: p.handle,
-      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, flairs: p.flairs || [], alts: alts, saved: p.saved, extra: p.extra || "",
+      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, flairs: p.flairs || [], lock: p.lock || {}, twlabel: p.twlabel || "", alts: alts, saved: p.saved, extra: p.extra || "",
       // (whether an account's box is folded up isn't part of the profile)
       accounts: (p.accounts || []).map(function (x) { var o = {}; Object.keys(x).forEach(function (k) { if (k !== "open") o[k] = x[k]; }); return o; }),
       // older saved work has one WhatsApp wallpaper (wallcol, wallpic) and no walls
