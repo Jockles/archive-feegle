@@ -782,39 +782,36 @@
   background-size: 1em 1em;
 }
 
-/* A PADLOCK FROM A PROFILE (Twitter/X and Instagram): put <span class="lock pfp-rose"><span class="hide"> (private account)</span></span>
-   where the padlock goes (after the @handle on Twitter/X, after the name and any tick on Instagram). It only shows when
-   the profile has the line  #workskin .lock.pfp-rose::after { content: ""; }  so the same HTML works for an account
-   that isn't private. It has its own spot, so a verified account can be private too. */
-#workskin .tw .lock[class*="pfp-"],
-#workskin .tw-reply .lock[class*="pfp-"],
-#workskin .ig .lock[class*="pfp-"],
-#workskin .igdm .lock[class*="pfp-"] {
-  width: auto;
-  height: auto;
-  margin: 0;
-  background-image: none;
-}
-#workskin .tw .lock[class*="pfp-"]::after,
-#workskin .tw-reply .lock[class*="pfp-"]::after,
-#workskin .ig .lock[class*="pfp-"]::after,
-#workskin .igdm .lock[class*="pfp-"]::after {
+/* A PADLOCK FROM A PROFILE, with no extra HTML (Twitter/X, Classic Twitter, Instagram, Instagram DMs). Like the blue tick,
+   one profile line turns it on wherever that account shows up:
+   #workskin .tw-handle:has(> .handle.pfp-rose) ~ .time::before, #workskin .ig .who:has(> .handle.pfp-rose)::after, #workskin .igdm .chat-name:has(> .handle.pfp-rose)::after { content: ""; }
+   It sits after the @handle on Twitter/X (before the time), and after the name and any tick on Instagram.
+   It's only a picture, so for the skin-off reading add it to the hidden handle: <span class="hide">@RoseLandry (private account)</span> */
+#workskin .tw .time::before,
+#workskin .tw-reply .time::before,
+#workskin .twc12 .time::before,
+#workskin .twc16 .time::before,
+#workskin .ig .who::after,
+#workskin .igdm .chat-name::after {
   display: inline-block;
   width: 0.9em;
   height: 0.9em;
-  margin-left: 0.3em;
+  margin: 0 0.3em 0 0.3em;
   vertical-align: -0.1em;
   background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-light.png);
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
 }
-#workskin .tw.theme-dark .lock[class*="pfp-"]::after,
-#workskin .tw-reply.theme-dark .lock[class*="pfp-"]::after,
-#workskin .tw-feed.theme-dark .lock[class*="pfp-"]::after,
-#workskin .ig.theme-dark .lock[class*="pfp-"]::after,
-#workskin .ig-feed.theme-dark .ig:not(.theme-light) .lock[class*="pfp-"]::after,
-#workskin .igdm.theme-dark .lock[class*="pfp-"]::after { background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-dark.png); }
+#workskin .tw.theme-dark .time::before,
+#workskin .tw-reply.theme-dark .time::before,
+#workskin .tw-feed.theme-dark .time::before,
+#workskin .twc12.theme-dark .time::before,
+#workskin .twc16.theme-dark .time::before,
+#workskin .twc16-feed.theme-dark .time::before,
+#workskin .ig.theme-dark .who::after,
+#workskin .ig-feed.theme-dark .ig:not(.theme-light) .who::after,
+#workskin .igdm.theme-dark .chat-name::after { background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-dark.png); }
 
 /* ---------- COLOURS: colour1 to colour10 ---------- */
 
@@ -4544,9 +4541,11 @@
 }
 
 /* a second grey line under the name, like "Fan account":
-   <span class="tw-account-label"><span class="ic ic-tw-fan">&#127917;</span> Fan account</span> at the end of top. It sits under the name, beside the picture */
+   <span class="tw-account-label"><span class="ic ic-tw-fan">&#127917;</span> Fan account</span> at the end of top (typed, for a one-off). It sits under the name, beside the picture */
 #workskin .tw .tw-account-label,
-#workskin .tw-reply .tw-account-label {
+#workskin .tw-reply .tw-account-label,
+#workskin .tw .label,
+#workskin .tw-reply .label {
   position: absolute;
   top: 1.3em;
   left: 40px;
@@ -4560,11 +4559,22 @@
 #workskin .tw .tw-account-label .ic,
 #workskin .tw-reply .tw-account-label .ic { margin-right: 0.2em; }
 
-/* the same line from a profile: <span class="tw-account-label pfp-rose"><span class="hide">Fan account</span></span> at the end of top.
-   It only shows when the profile has the line  #workskin .tw-account-label.pfp-rose::after { content: "Fan account"; }
-   (or "Parody account"), with the mask in front. With no line, nothing shows. */
-#workskin .tw .tw-account-label[class*="pfp-"]::after,
-#workskin .tw-reply .tw-account-label[class*="pfp-"]::after {
+/* THE SAME LINE FROM A PROFILE: every tweet's top ends with an empty <span class="label pfp-rose"></span> (the profile word on it). It shows nothing and takes no space, until the profile line
+   #workskin .label.pfp-rose::after { content: "Fan account"; }
+   (or "Parody account") puts the grey line, with the mask in front, under their name in every tweet.
+   It's only drawn by the skin, so for the skin-off reading add it to the hidden name: <span class="hide">Rose Landry (fan account)</span> */
+#workskin .tw .label::after,
+#workskin .tw-reply .label::after {
+  padding-left: 1.2em;
+  background-image: url(https://images.squidge.org/images/2026/11/17/tw-fan-mask.png);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 1em 1em;
+}
+   (or "Parody account") puts it under their name in every tweet, with the mask in front. With no line, nothing shows.
+   It's only drawn by the skin, so for the skin-off reading add it to the hidden name: <span class="hide">Rose Landry (fan account)</span> */
+#workskin .tw .label,
+#workskin .tw-reply .label {
   padding-left: 1.2em;
   background-image: url(https://images.squidge.org/images/2026/11/17/tw-fan-mask.png);
   background-repeat: no-repeat;
@@ -4593,7 +4603,8 @@
 
 #workskin .tw .tw-handle { margin-left: 0; }
 
-#workskin .tw .tw-account-label {
+#workskin .tw .tw-account-label,
+#workskin .tw .label {
   flex-basis: 100%;
   position: static;
   margin-left: 0;
@@ -4602,7 +4613,8 @@
 /* the gap between the picture and the words */
 #workskin .tw .top:has(> .avatar) > .who,
 #workskin .tw .top:has(> .avatar) > .tw-handle,
-#workskin .tw .top:has(> .avatar) > .tw-account-label { margin-left: 0.55em; }
+#workskin .tw .top:has(> .avatar) > .tw-account-label,
+#workskin .tw .top:has(> .avatar) > .label { margin-left: 0.55em; }
 
 /* on the app screen every tweet is one line again */
 #workskin .tw-feed.app .tw .top {
@@ -4614,14 +4626,16 @@
 #workskin .tw-feed.app .tw .avatar { position: static; }
 
 #workskin .tw-feed.app .tw .who,
-#workskin .tw-feed.app .tw .tw-account-label { flex-basis: auto; }
+#workskin .tw-feed.app .tw .tw-account-label,
+#workskin .tw-feed.app .tw .label { flex-basis: auto; }
 
 #workskin .tw-feed.app .tw .top:has(> .avatar) > .who { margin-left: 0; }
 
 #workskin .tw-feed.app .tw .top:has(> .avatar) > .tw-handle,
 #workskin .tw-feed.app .tw .tw-handle { margin-left: 0.25em; }
 
-#workskin .tw-feed.app .tw .tw-account-label { position: absolute; margin-left: 0.55em; }
+#workskin .tw-feed.app .tw .tw-account-label,
+#workskin .tw-feed.app .tw .label { position: absolute; margin-left: 0.55em; }
 
 #workskin .tw .tw-handle {
   color: #536471;
@@ -5638,6 +5652,7 @@
 #workskin .tw-feed.theme-dark .tw-handle,
 
 #workskin .tw-feed.theme-dark .tw-account-label,
+#workskin .tw-feed.theme-dark .label,
 
 #workskin .tw-feed.theme-dark .time,
 #workskin .tw-feed.theme-dark .stats {
@@ -5653,6 +5668,7 @@
 #workskin .tw.theme-dark .tw-handle,
 
 #workskin .tw.theme-dark .tw-account-label,
+#workskin .tw.theme-dark .label,
 
 #workskin .tw.theme-dark .time,
 #workskin .tw.theme-dark .reply {
@@ -5784,6 +5800,7 @@
 #workskin .tw-reply.theme-dark .tw-handle,
 
 #workskin .tw-reply.theme-dark .tw-account-label,
+#workskin .tw-reply.theme-dark .label,
 
 #workskin .tw-reply.theme-dark .time,
 #workskin .tw-reply.theme-dark .reply {
@@ -11869,7 +11886,7 @@
 
 /* >>>>>>>>>> MODULE: Reddit (start) >>>>>>>>>> */
 
-/* ---------- MODULE: REDDIT   (classes: rd, rd-feed, comment, flair, flair-<subreddit> on the box) ---------- */
+/* ---------- MODULE: REDDIT   (classes: rd, rd-feed, comment, flair, label, flair-<subreddit> on the box) ---------- */
 
 /* Reddit's phone app, light or dark. It works with just the core.
    A thread: <div class="mob rd app"> with a header, the app-screen (the post, then the comments) and a footer.
@@ -12055,13 +12072,11 @@
 #workskin .rd .tag.mod { color: #01a816; }
 /* a user flair: a small label after someone's name (after OP or MOD), in a comment or a post's top line.
    Typed in: <span class="hide"> </span><span class="flair"><span class="hide">Flair: </span>Habs fan</span>
-   From a profile, for one subreddit: <span class="hide"> </span><span class="flair pfp-luca"><span class="hide">Flair: Habs fan</span></span>,
-   with the subreddit's word (like flair-hockey) on the box. The profile line is
-   #workskin .flair-hockey .flair.pfp-luca::after { content: "Habs fan"; } and it can set a background-color and color too.
-   With no line for that subreddit, nothing shows. */
+   From a profile, for one subreddit: the same always-there label span as Twitter/X, <span class="label pfp-luca"><span class="hide"> Flair: Habs fan</span></span>,
+   with the subreddit's word (like flair-hockey) on the box. It shows nothing until the profile line
+   #workskin .flair-hockey .label.pfp-luca::after { content: "Habs fan"; } fills it, and that line can set a background-color and color too. */
 #workskin .rd .flair,
-#workskin .rd .flair::after { display: inline-block; margin-left: 0.35em; padding: 0.05em 0.45em; border-radius: 4px; background-color: #e5ebee; color: #333d42; font-size: 0.9em; font-weight: normal; line-height: 1.3; white-space: nowrap; vertical-align: baseline; }
-#workskin .rd .flair[class*="pfp-"] { margin: 0; padding: 0; background-color: transparent; font-size: 1em; }
+#workskin .rd .label::after { display: inline-block; margin-left: 0.35em; padding: 0.05em 0.45em; border-radius: 4px; background-color: #e5ebee; color: #333d42; font-size: 0.9em; font-weight: normal; line-height: 1.3; white-space: nowrap; vertical-align: baseline; }
 #workskin .rd .comment > .main { margin: 0; }
 #workskin .rd .comment > .main p { margin: 0 0 0.6em 0; }
 /* the bottom row sits on the right: <div class="bottom"> with <p class="menu"> ⋮, <p class="reply"> Reply (its word shows at the first level only), <p class="award">, and <p class="votes"> up, number, down </div> */
@@ -12118,8 +12133,7 @@
 #workskin .rd.theme-dark .comment > .bottom { color: #8ba2ad; }
 #workskin .rd.theme-dark .rd-flair { background: #2a3236; }
 #workskin .rd.theme-dark .flair,
-#workskin .rd.theme-dark .flair::after { background-color: #2a3236; color: #d7dadc; }
-#workskin .rd.theme-dark .flair[class*="pfp-"] { background-color: transparent; }
+#workskin .rd.theme-dark .label::after { background-color: #2a3236; color: #d7dadc; }
 #workskin .rd.theme-dark .stat,
 #workskin .rd.theme-dark .stat.votes .count { border-color: #2a3236; }
 #workskin .rd.theme-dark .votes.upvoted .count,

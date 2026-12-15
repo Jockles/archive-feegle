@@ -41,8 +41,8 @@
 #workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after, #workskin .twc12 .who .name.pfp-luca::after, #workskin .twc16 .who .name.pfp-luca::after, #workskin .ig .who .handle.pfp-luca::after, #workskin .igdm .chat-name .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
 #workskin .tb .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-2.png); padding-right: 2.15em; }
 /* Luca's Reddit flairs: one for each subreddit */
-#workskin .flair-hockey .flair.pfp-luca::after { content: "Sweden"; }
-#workskin .flair-ao3 .flair.pfp-luca::after { content: "fic writer"; background-color: #990000; color: #ffffff; }
+#workskin .flair-hockey .label.pfp-luca::after { content: "Sweden"; }
+#workskin .flair-ao3 .label.pfp-luca::after { content: "fic writer"; background-color: #990000; color: #ffffff; }
 /* Luca's generic alt: alt-juniors */
 #workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
 #workskin .pfp.pfp-luca.alt-juniors::before { display: none; }
@@ -158,8 +158,8 @@
 /* blue ticks on her public Twitter/X and Instagram, but not on her private Instagram */
 #workskin .tw .who .name.pfp-rose::after, #workskin .tw-reply .who .name.pfp-rose::after, #workskin .twdm .chat-name .name.pfp-rose::after, #workskin .twc12 .who .name.pfp-rose::after, #workskin .twc16 .who .name.pfp-rose::after, #workskin .ig .who .handle.pfp-rose::after, #workskin .igdm .chat-name .handle.pfp-rose::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
 #workskin .ig .who .handle.pfp-rose.acc-private::after, #workskin .igdm .chat-name .handle.pfp-rose.acc-private::after { background-image: none; padding-right: 0; }
-#workskin .lock.pfp-rose::after { content: ""; }
-#workskin .tw-account-label.pfp-rose::after { content: "Parody account"; }
+#workskin .tw-handle:has(> .handle.pfp-rose) ~ .time::before, #workskin .ig .who:has(> .handle.pfp-rose)::after, #workskin .igdm .chat-name:has(> .handle.pfp-rose)::after { content: ""; }
+#workskin .tw .label.pfp-rose::after, #workskin .tw-reply .label.pfp-rose::after { content: "Parody account"; }
 /* her Tumblr uses her private picture too */
 #workskin .tb .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg); }
 /* her Discord server tag */
