@@ -46,6 +46,15 @@
   // the ticks an extra account on an app can have
   var TICK_APPS = { tw: ["tw", "twc"], ig: ["ig"] };
   // the private padlock: the apps it's on, for Twitter/X and Instagram
+  // the icons in front of a Twitter/X account line (the mask is the skin's own, for Parody, Fan and Commentary)
+  var LABEL_ICONS = {
+    robot: "https://images.squidge.org/images/2026/12/15/tw-label-robot.png",
+    flag: "https://images.squidge.org/images/2026/12/15/tw-label-flag.png",
+    podium: "https://images.squidge.org/images/2026/12/15/tw-label-podium.png",
+    ballot: "https://images.squidge.org/images/2026/12/15/tw-label-ballot.png",
+    official: "https://images.squidge.org/images/2026/12/15/tw-label-official.png"
+  };
+  var LABEL_MASK = "https://images.squidge.org/images/2026/11/17/tw-fan-mask.png";
   var LOCKS = { tw: ["tw", "tw-reply", "twc12", "twc16"], ig: ["ig", "igdm"] };
 
   // Tumblr checkmarks after the blog's name: how many, the picture with that many, and the room it needs
@@ -278,15 +287,22 @@
     ["tw", "ig"].forEach(function (g) { if (locks[g]) lon = lon.concat(lockSel(g, "." + p)); });
     if (lon.length) L.push(lon.join(", ") + ' { content: ""; }');
     function labelSel(k) { return "#workskin .tw .label" + k + "::after, #workskin .tw-reply .label" + k + "::after"; }
-    if (t(d.twlabel) && use("tw")) L.push(labelSel("." + p) + " { content: " + str(t(d.twlabel)) + "; }");
+    // the icon: one of LABEL_ICONS by name, or a picture link
+    function labelIcon(ic) { ic = t(ic); return LABEL_ICONS[ic] || (/^https?:\/\//.test(ic) ? ic : ""); }
+    function labelBody(v, ic, reset) {
+      var u = labelIcon(ic);
+      return "content: " + str(t(v)) + ";" + (u ? " background-image: url(" + u + ");" : reset ? " background-image: url(" + LABEL_MASK + ");" : "");
+    }
+    if (t(d.twlabel) && use("tw")) L.push(labelSel("." + p) + " { " + labelBody(d.twlabel, d.twlabelicon) + " }");
     // an alt or extra account with its own padlock or line, when it's different from the main one
     function lockDiff(want, g, k, out) {
       if (typeof want !== "boolean" || want === !!locks[g]) return;
       var ls = lockSel(g, k); if (ls.length) out.push(ls.join(", ") + " { content: " + (want ? '""' : "none") + "; }");
     }
-    function labelDiff(v, k, out) {
-      if (typeof v !== "string" || t(v) === t(d.twlabel) || !use("tw")) return;
-      out.push(labelSel(k) + " { content: " + (t(v) ? str(t(v)) : "none") + "; }");
+    function labelDiff(v, ic, k, out) {
+      if (typeof v !== "string" || !use("tw") || (t(v) === t(d.twlabel) && (!t(v) || labelIcon(ic) === labelIcon(d.twlabelicon)))) return;
+      // with the main line's icon showing, a line of its own with the mask puts the mask back
+      out.push(labelSel(k) + " { " + (t(v) ? labelBody(v, ic, !!(t(d.twlabel) && labelIcon(d.twlabelicon))) : "content: none;") + " }");
     }
     // generic alts: another look (picture or circle, name, handle, colours) for any app, from where alt-1 or
     // alt-pro is added next to the profile in the HTML. Anything left empty keeps the main look
@@ -347,7 +363,7 @@
       if (ack != null && ack !== "" && (CHECKS[ack] || ack === "0") && ack !== (CHECKS[d.tbchecks] ? d.tbchecks : "0") && use("tb")) out.push("#workskin .tb .handle" + k + "::after { " + checks(ack) + " }");
       flairs(x.flairs, k, use).forEach(function (y) { out.push(y); });
       ["tw", "ig"].forEach(function (g) { lockDiff((x.lock || {})[g], g, k, out); });
-      labelDiff(x.twlabel, k, out);
+      labelDiff(x.twlabel, x.twlabelicon, k, out);
       // different on one app, for this alt: a picture or circle, name or handle on that app only.
       // Apps with the same one share a rule
       var xa = x.apps || {};
@@ -441,7 +457,7 @@
         var ck = e.a.key === "tb" && use("tb") && x.checks && (CHECKS[x.checks] || x.checks === "0") && x.checks !== (CHECKS[d.tbchecks] ? d.tbchecks : "0");
         if (ck) out.push("#workskin .tb .handle" + k + "::after { " + checks(x.checks) + " }");
         if (LOCKS[e.a.key]) lockDiff(x.lock === "yes" ? true : x.lock === "no" ? false : undefined, e.a.key, k, out);
-        if (e.a.key === "tw") labelDiff(x.twlabel, k, out);
+        if (e.a.key === "tw") labelDiff(x.twlabel, x.twlabelicon, k, out);
         if (e.a.key === "gm" && h(x.handle)) out.push("#workskin .email" + k + "::after { content: " + str(h(x.handle)) + "; }");
       });
       share(function (e) { return e.a.key === "gm" ? "" : h(e.x.handle); }, ".handle" + k + "::after", function (hh) { return "content: " + str(hh) + ";"; });
@@ -468,7 +484,7 @@
   // so it can be edited. Anything it doesn't recognise is left out.
   function parse(text, slug) {
     var d = { name: "", slug: slug, pic: "", piccol: "#888888", initials: "", namecol: "#666666", handle: "", email: "",
-      apps: {}, namecoldark: "", dccol: "", dccoldark: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, flairs: [], lock: {}, twlabel: "", alts: [], saved: [], accounts: [], wallcol: "", wallpic: "", walls: {} };
+      apps: {}, namecoldark: "", dccol: "", dccoldark: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, flairs: [], lock: {}, twlabel: "", twlabelicon: "", alts: [], saved: [], accounts: [], wallcol: "", wallpic: "", walls: {} };
     var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
     var wall = new RegExp("\\.mob\\.(wa|twdm|igdm)\\.pov-" + slug + "(?![a-z0-9-])");
     var appOf = {};
@@ -545,6 +561,14 @@
           [new RegExp("^#workskin \\.(?:ig|igdm) \\.lock" + P + "::after$"), "lock", "ig"],
           [new RegExp("^#workskin \\.lock" + P + "::after$"), "lock", "both"]
         ];
+        // a label's icon, by its name in LABEL_ICONS (the mask is none), or the picture link
+        var iconOf = function (b) {
+          var u = (b.match(/background-image:\s*url\(([^)]+)\)/) || [])[1]; if (!u) return "";
+          u = u.trim().replace(/^["']|["']$/g, "");
+          if (u === LABEL_MASK) return "";
+          var nm = Object.keys(LABEL_ICONS).filter(function (n) { return LABEL_ICONS[n] === u; })[0];
+          return nm || u;
+        };
         var lms = sels.map(function (x) {
           for (var i = 0; i < lres.length; i++) { var m = x.match(lres[i][0]); if (m) return [x, lres[i][2], lres[i][1], m[1], m[2]]; }
           return null;
@@ -557,7 +581,7 @@
           var lgs = x[1] === "both" ? ["tw", "ig"] : [x[1]];
           if (x[3] === "acc") {
             if (lk) lgs.forEach(function (g) { account(x[4], g).lock = lon2 ? "yes" : "no"; });
-            else account(x[4], "tw").twlabel = lon2 ? content(body) : "";
+            else { account(x[4], "tw").twlabel = lon2 ? content(body) : ""; account(x[4], "tw").twlabelicon = lon2 ? iconOf(body) : ""; }
             return;
           }
           var lo = d;
@@ -567,7 +591,7 @@
             if (!lo) { lo = { n: ln, mode: "", pic: "", col: "", ini: "", name: "", handle: "", namecol: "", namecoldark: "" }; if (lam[1]) lo.pre = "alt-" + lam[1]; d.alts.push(lo); }
           }
           if (lk) { lo.lock = lo.lock || {}; lgs.forEach(function (g) { lo.lock[g] = lon2; }); }
-          else lo.twlabel = lon2 ? content(body) : "";
+          else { lo.twlabel = lon2 ? content(body) : ""; lo.twlabelicon = lon2 ? iconOf(body) : ""; }
         });
         return;
       }
@@ -766,5 +790,5 @@
     });
   }
 
-  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, ink: ink, initials: initialsOf, unstr: unstr, ALT: ALT, altName: altName, url: url, pic: picture, dropProfiles: dropProfiles, WALLS: WALLS };
+  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, ink: ink, LABEL_ICONS: LABEL_ICONS, initials: initialsOf, unstr: unstr, ALT: ALT, altName: altName, url: url, pic: picture, dropProfiles: dropProfiles, WALLS: WALLS };
 })();
