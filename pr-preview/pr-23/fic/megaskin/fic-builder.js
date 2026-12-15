@@ -264,7 +264,9 @@
   // add any pasted profile that isn't in the cast yet
   function addPasted() {
     pastedProfiles().forEach(function (p) {
-      if (S.cast.some(function (c) { return c.kind === "example" && c.example === p[0]; })) return;
+      // someone already in the cast with the skin's example: the pasted one takes over, unless it's been changed here
+      var had = S.cast.filter(function (c) { return c.kind === "example" && c.example === p[0]; })[0];
+      if (had) { if (!changed(had)) loadProfile(had); return; }
       var c = newChar("", "example"); c.example = p[0]; c.open = false;
       S.cast.push(c);
     });
@@ -302,7 +304,7 @@
       x.apps = x.apps || {};
     });
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", nopiccol: !d.piccolSet, initials: d.initials || "", namecol: hex.test(d.namecol) ? d.namecol : "#666666", namecoldarkon: hex.test(d.namecoldark), namecoldark: hex.test(d.namecoldark) ? d.namecoldark : "#9db4e8",
-      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, flairs: d.flairs || [], alts: d.alts || [], extra: d.extra || "",
+      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, flairs: d.flairs || [], lock: d.lock || {}, twlabel: d.twlabel || "", alts: d.alts || [], extra: d.extra || "",
       saved: d.saved, accounts: d.accounts, wallcolon: !!d.wallcol, wallcol: d.wallcol || "#dfeaf6", wallpic: d.wallpic, walls: wallsBlank() };
     MP.WALLS.forEach(function (k) {
       var w = d.walls[k]; if (!w) return;
@@ -1261,6 +1263,8 @@
     return c.prof.accounts.filter(function (a) { return MP.slugify(a.acc) === acc && a.app === app; })[0] || null;
   }
   function accCls(a) { return a ? " acc-" + MP.slugify(a.acc) : ""; }
+  // the always-there label after a profile's name on Twitter/X: a fan or parody line from their profile fills it (or nothing)
+  function profLabel(c, a) { return isProfile(c) ? '<span class="label pfp-' + slugOf(c) + accCls(a) + '"></span>' : ""; }
   // an app's own name or handle for a profile (a generic alt's, in a chat using one)
   function appBit(c, app, k) {
     var al = (k === "name" || k === "handle") && altOf(c), y = al && (al.apps || {})[app] || {};
@@ -2149,14 +2153,15 @@
     // the alt in use first, then their own, then any written by hand in their extra additions
     var al = altOf(c);
     (al && al.flairs || []).concat(c.prof.flairs || []).forEach(function (x) { if (x.sub && !(x.sub in o)) o[x.sub] = x.text || ""; });
-    var re = new RegExp("\\.flair-([a-z0-9-]+) \\.flair\\.pfp-" + sl.replace(/[-]/g, "\\-") + "::after\\s*\\{[^}]*?content:\\s*\"((?:[^\"\\\\]|\\\\[\\s\\S])*)\"", "g"), m;
+    var re = new RegExp("\\.flair-([a-z0-9-]+) \\.(?:flair|label)\\.pfp-" + sl.replace(/[-]/g, "\\-") + "::after\\s*\\{[^}]*?content:\\s*\"((?:[^\"\\\\]|\\\\[\\s\\S])*)\"", "g"), m;
     while ((m = re.exec(t(c.prof.extra))) !== null) if (!(m[1] in o)) o[m[1]] = MP.unstr(m[2]);
     return o;
   }
   function rdUFlair(o) {
     var c = char(o.from), fw = RD_FW;
     if (o.rdUF === "typed" && t(o.rdUFText)) return rdHide(" ") + '<span class="flair">' + rdHide("Flair: ") + esc(t(o.rdUFText)) + "</span>";
-    if (o.rdUF === "profile" && isProfile(c) && fw) return rdHide(" ") + '<span class="flair pfp-' + slugOf(c) + '">' + rdHide("Flair: " + esc(profFlairs(c)[fw] || "")) + "</span>";
+    // a profile's label is always there (unless it's turned off): their flair for this subreddit's word fills it
+    if (o.rdUF !== "none" && o.rdUF !== "typed" && isProfile(c)) { var tx = fw ? profFlairs(c)[fw] || "" : ""; return rdHide(" ") + '<span class="label pfp-' + slugOf(c) + '">' + (tx ? rdHide("Flair: " + esc(tx)) : "") + "</span>"; }
     return "";
   }
   // reading one back: the hidden space and the flair after a name, taken out of where they were
@@ -2164,7 +2169,7 @@
     if (!sp) return;
     var pv = sp.previousSibling;
     if (pv && pv.nodeType === 1 && is(pv, "span.hide") && pv.textContent === " ") pv.remove();
-    if (/(?:^|\s)pfp-[a-z0-9-]/.test(sp.className)) o.rdUF = "profile";
+    if (/(?:^|\s)pfp-[a-z0-9-]/.test(sp.className)) o.rdUF = "";
     else { var cl = sp.cloneNode(true), hd = cl.querySelector(":scope > span.hide"); if (hd) hd.remove(); o.rdUF = "typed"; o.rdUFText = cl.textContent; }
     sp.remove();
   }
@@ -2260,7 +2265,7 @@
   // the user flair after their name: none, their profile's for this subreddit, or typed in here
   function rdUFlairRow(b, Q, o) {
     var c = char(o.from), fw = rdFlairWord(b), pf = isProfile(c) ? profFlairs(c) : {};
-    var opts = [["", "No user flair"]].concat(isProfile(c) ? [["profile", "Their profile's" + (fw ? (pf[fw] ? ": " + pf[fw] : " (none for flair-" + fw + ")") : " (pick the flair word above)")]] : [], [["typed", "Typed in"]]);
+    var opts = (isProfile(c) ? [["", "Their profile's" + (fw ? (pf[fw] ? ": " + pf[fw] : " (none for flair-" + fw + " yet)") : " (pick the flair word above)")], ["none", "None"]] : [["", "None"]]).concat([["typed", "Typed in"]]);
     return '<div class="fb-row">' + field(Q + ".rdUF", "User flair", { type: "select", re: true, options: opts }) + (o.rdUF === "typed" ? field(Q + ".rdUFText", "", { ph: "Habs fan", aria: "User flair" }) : "") + "</div>";
   }
   var RD_VOTED = [["", "Not voted"], ["upvoted", "Upvoted"], ["downvoted", "Downvoted"]];
@@ -2988,7 +2993,7 @@
     L.push('<p class="top">' + labeled(circle("avatar", c, a), m, false, false) + '<span class="hide"> </span><span class="who">' + (isProfile(c) ? twNameHTML(c, a) : m.nameSpan ? "<span>" + esc(nameOf(c)) + "</span>" : esc(nameOf(c))) +
       (m.verified ? ' <span class="tick ic ic-verified">&#10004;</span>' : "") + '</span> <span class="tw-handle">' + twHandleHTML(c, a) + "</span>" +
       (m.locked ? ' <span class="lock ic ic-tw-lock">&#128274;</span>' : "") + (t(m.time) ? ' <span class="time">· ' + esc(t(m.time)) + "</span>" : "") +
-      (t(m.fan) ? ' <span class="tw-account-label">' + (fanMask(m) ? '<span class="ic ic-tw-fan">&#127917;</span> ' : "") + esc(t(m.fan)) + "</span>" : "") + "</p>");
+      (t(m.fan) ? ' <span class="tw-account-label">' + (fanMask(m) ? '<span class="ic ic-tw-fan">&#127917;</span> ' : "") + esc(t(m.fan)) + "</span>" : "") + (m.noLabel ? "" : profLabel(c, a)) + "</p>");
     if (t(m.label)) L.push('<p class="tw-label">' + esc(t(m.label)) + "</p>");
     var lk = has(m, "hasLink") && twHasLink(m), tx = twWords(m, lk);
     if (tx) L.push((kind === "reply" ? "<p>" : '<p class="text">') + twText(tx) + "</p>");
@@ -3172,10 +3177,10 @@
       return { n: MP.altName(x.n), mode: m, pic: m === "pic" ? x.pic || "" : "", col: m === "circle" && !sameCol(x) ? x.col || "" : "", ini: m === "circle" ? x.ini || "" : "",
         name: t(x.name), handle: noAt(x.handle), namecol: x.ncon ? x.namecol : "", namecoldark: x.ncon && x.ncdon ? x.namecoldark : "", pre: x.pre || "",
         email: t(x.email), dccol: x.dccolon ? x.dccol : "", dccoldark: x.dccolon && x.dccoldarkon ? x.dccoldark : "", dctag: t(x.dctag), dctagemoji: t(x.dctag) ? t(x.dctagemoji) : "", dctagpic: t(x.dctagpic),
-        ticks: altTicksOut(x.ticks), tbsq: triOut(x.tbsq), tbchecks: x.tbchecks || "", apps: altAppsOut(x), flairs: x.flairs || [] };
+        ticks: altTicksOut(x.ticks), tbsq: triOut(x.tbsq), tbchecks: x.tbchecks || "", apps: altAppsOut(x), flairs: x.flairs || [], lock: x.lock, twlabel: x.twlabel };
     });
     return { name: c.name, slug: c.kind === "new" ? slugOf(c) : p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, namecoldark: p.namecoldarkon ? p.namecoldark : "", handle: p.handle,
-      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, flairs: p.flairs || [], alts: alts, saved: p.saved, extra: p.extra || "",
+      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, flairs: p.flairs || [], lock: p.lock || {}, twlabel: p.twlabel || "", alts: alts, saved: p.saved, extra: p.extra || "",
       // (whether an account's box is folded up isn't part of the profile)
       accounts: (p.accounts || []).map(function (x) { var o = {}; Object.keys(x).forEach(function (k) { if (k !== "open") o[k] = x[k]; }); return o; }),
       // older saved work has one WhatsApp wallpaper (wallcol, wallpic) and no walls
@@ -5788,7 +5793,7 @@
   }
   function rdDashed(bold) { var n = bold.nextElementSibling; return !!n && n.matches("span.hide") && n.textContent === " - "; }
   function rdWhenBack(det, m) {
-    det = det.cloneNode(true); rdUFlairBack(det.querySelector(":scope > span.flair"), m);
+    det = det.cloneNode(true); m.rdUF = "none"; rdUFlairBack(det.querySelector(":scope > span.flair, :scope > span.label"), m);
     var sl = slugIn(det), parts = det.textContent.split(" · ");
     if (/^u\//.test(parts[0])) {
       var name = parts.shift().slice(2);
@@ -5874,7 +5879,7 @@
       cm.from = c.id;
     }
     var tg = el.querySelector(":scope > p.top > span.tag"); if (tg) cm.rdTag = tg.classList.contains("mod") ? "mod" : "op";
-    var ufl = el.querySelector(":scope > p.top > span.flair"); if (ufl) rdUFlairBack(ufl.cloneNode(true), cm);
+    var ufl = el.querySelector(":scope > p.top > span.flair, :scope > p.top > span.label"); cm.rdUF = "none"; if (ufl) rdUFlairBack(ufl.cloneNode(true), cm);
     var dt = el.querySelector(":scope > p.top > span.detail"); cm.time = dt ? dt.textContent : "";
     cm.text = paraJoin(kids(ks[1]).map(function (p) { return isSpacer(p) ? GAP : fbTextBack(inl(p)); }));
     var bk = kids(ks[2]);
@@ -6865,6 +6870,7 @@
     if (sub.length > 1 || sub.length && !is(sub[0], "span")) no();
     b.sub = sub.length ? sub[0].textContent : "";
     mine.forEach(function (x) { x.from = (char(b.pov) || no()).id; });
+    if (is(name[name.length - 1], "span.lock") && /(?:^|\s)pfp-/.test(name[name.length - 1].className)) name.pop(); // from the profile
     if (is(name[name.length - 1], "span.igdm-drop")) { if (!b.group || kids(name.pop()).length) no(); }
     else if (b.group) b.chev = false;
     if (name.length > 2 && is(name[name.length - 1], "span.tick") && is(name[name.length - 2], "span.hide")) { b.tick = true; name = name.slice(0, -2); }
@@ -6912,9 +6918,11 @@
       looks(c, pf);
     }
     m.verified = !!nm.querySelector(".tick");
-    m.locked = !!top.querySelector(".lock");
+    // a padlock or fan line from a profile comes from the profile: only typed ones are the tweet's own
+    m.locked = !!top.querySelector(".lock:not([class*=pfp-])");
     var tm = top.querySelector(".time"); m.time = tm ? tm.textContent.replace(/^·\s*/, "") : "";
-    var fan = top.querySelector(".tw-account-label");
+    var fan = top.querySelector(".tw-account-label:not([class*=pfp-])");
+    m.noLabel = isProfile(c) && !top.querySelector(":scope > span.label");
     if (fan) { m.fanMask = !!fan.querySelector(".ic-tw-fan"); var fc = fan.cloneNode(true); fc.querySelectorAll(".ic").forEach(function (x) { x.remove(); }); m.fan = words(fc); }
     return c;
   }
@@ -7216,6 +7224,7 @@
     function marks() { // a tick and a padlock after a name
       var tick = false, lock = false;
       while (is(ns[k], "span.hide") && is(ns[k + 1], "span.tick, span.lock")) { if (ns[k + 1].classList.contains("tick")) tick = true; else lock = true; k += 2; }
+      if (is(ns[k], "span.lock") && /(?:^|\s)pfp-/.test(ns[k].className)) k++; // a profile's padlock comes from the profile
       return { tick: tick, lock: lock };
     }
     if (!take("span.menu")) no();
