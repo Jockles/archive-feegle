@@ -47,6 +47,7 @@
 <h3 id="contents">Contents</h3>
 <ul>
     <li><a href="#where">Where profiles go</a></li>
+    <li><a href="#how">How a profile finds the right look</a></li>
     <li><a href="#main">The main lines</a></li>
     <li><a href="#circle">A circle with initials instead of a picture</a></li>
     <li><a href="#colour">Name colours, light and dark</a></li>
@@ -66,6 +67,26 @@
 <p>A profile is a few lines of CSS for one character. They all go at the <strong>very end of your work skin</strong>, after everything else, and each character gets their own block that starts with a comment like <code>/* PROFILE: Luca */</code>. Keep each character's lines together, and keep the order on this page: the main lines first, then the per-app ones, then alts and extra accounts. When two lines are just as specific, the one further down wins, so the order matters.</p>
 <p>Every line starts with <code>#workskin</code>, because AO3 only lets a work skin style things inside the work.</p>
 <p>Each character has a profile name: <code>pfp-</code> and then their name in small letters, like <code>pfp-luca</code>. You put that name in your HTML wherever the character turns up, and the profile fills in the rest.</p>
+
+<h3 id="how">How a profile finds the right look</h3>
+<p>Think of <code>pfp-luca</code> as an address. It says "go to Luca", and it always starts at his main look. Then it checks for a more specific address, and uses the most specific one it can find. It's like "look in Texas" and "look in Austin, Texas": both are right, but Austin says exactly where to go.</p>
+<p>So in a tweet, <code>pfp-luca</code> first finds his main name, "Luca". Then it finds a line for Luca in a tweet, <code>.tw .name.pfp-luca</code>. That one's more specific, so the tweet shows "Luca | cat dad" instead.</p>
+<p>Two rules decide which line wins:</p>
+<ul>
+  <li><strong>More dots beat fewer dots.</strong> Count the dots before the <code>{</code>. Each dot is one more level of detail. <code>.name.pfp-luca</code> has two and <code>.tw .name.pfp-luca</code> has three, so the tweet line wins.</li>
+  <li><strong>Same dots, the later line wins.</strong> When two lines have the same number of dots, the one further down the skin wins. On Ilya's phone, <code>.pov-ilya .name.pfp-luca</code> and <code>.name.pfp-luca.alt-juniors</code> both have three. The saved-as line comes later in Luca's profile, so he's still "Rookie" on Ilya's phone, even as <code>alt-juniors</code>.</li>
+</ul>
+<p>Some of the address comes from the box, and some you write yourself:</p>
+<table>
+  <thead><tr><th>Part of the address</th><th>Where it goes</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>The app, like <code>tw</code> or <code>ig</code></td><td>The box's top line: <code>&lt;div class="mob tw"&gt;</code></td><td>Automatic. Every message inside uses that app's look.</td></tr>
+    <tr><td>The phone owner, like <code>pov-ilya</code></td><td>The box's top line: <code>&lt;div class="mob dc pov-ilya"&gt;</code></td><td>Automatic. Everyone inside shows up the way Ilya has them saved.</td></tr>
+    <tr><td>A generic alt, like <code>alt-juniors</code></td><td>On the name or picture, next to <code>pfp-luca</code></td><td>Only where you write it.</td></tr>
+    <tr><td>An extra account, like <code>acc-burner</code></td><td>On the name or picture, next to <code>pfp-luca</code></td><td>Only where you write it.</td></tr>
+  </tbody>
+</table>
+<p>The box's top line makes the profile look for those settings for every message inside it, so you never write <code>tw</code> or <code>pov-ilya</code> on a name. Alts and accounts can change from one message to the next, so they go on each name and picture that needs them.</p>
 
 <h3 id="main">The main lines</h3>
 <p>Most characters only need these. Here's Luca:</p>
@@ -131,7 +152,7 @@
 #workskin .pov-ilya .pfp.pfp-luca::before { display: flex; content: "R"; }</code></pre>
 
 <h3 id="alts">Generic alts</h3>
-<p>A generic alt is a whole other look for a character that works in every app: a new picture (or a circle with initials), a different name, handle or name colour. It's for a character who changes partway through the fic: a new picture after a haircut, or an old look from before they went pro. Give each one <code>alt-</code> and a name, like <code>alt-1</code>, <code>alt-2</code>, or one you'll remember, like <code>alt-juniors</code>. Fill in only what's different. Everything else comes from the main profile.</p>
+<p>A generic alt is a mini profile inside the profile, used in every app. It sits on top of the main look and only changes what you fill in: give it a new picture, and the name, handle and everything else stay the same. It can have a new picture (or a circle with initials), a different name, handle or name colour. Give each one <code>alt-</code> and a name, like <code>alt-1</code>, <code>alt-2</code>, or one you'll remember, like <code>alt-juniors</code>. Fill in only what's different. Everything else comes from the main profile.</p>
 <pre><code>#workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://example.com/juniors.jpg); }
 #workskin .pfp.pfp-luca.alt-juniors::before { display: none; }
 #workskin .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }
@@ -145,6 +166,14 @@
 &lt;span class="name pfp-luca alt-juniors"&gt;&lt;/span&gt;</code></pre>
 <p>An alt can be different on one app as well. Add the app the same way as <a href="#apps">One app at a time</a>: <code>#workskin .tw .name.pfp-luca.alt-juniors::before</code></p>
 <p><strong>Older profiles:</strong> an older profile might use <code>alt-pfp1</code>, <code>alt-pfp2</code> and so on for a picture that changes. Those still work exactly as before, so there's no need to change them.</p>
+
+<h4>Alt or extra account?</h4>
+<p>It's up to you, and how you like to organise things. An alt is a mini profile used everywhere. An extra account (see the next section) is a mini alt for one app. Some ways to use them:</p>
+<ul>
+  <li><strong>A private side, everywhere.</strong> A character with a public and a private account on every app can have one private alt, instead of a second account on each app. Every private account then shares the same picture and handle.</li>
+  <li><strong>Before and after.</strong> Luca's main look is from after the draft, with his NHL headshot and his blue tick. <code>alt-juniors</code> is him before it, with an older picture and no tick. One word in your HTML switches him between the two in every app.</li>
+  <li><strong>A new picture halfway through.</strong> If a character changes their picture partway through the fic, changing their profile would change it everywhere, including every chat you've already written. Put the new picture in an alt instead, and add the alt from the point it changes. You can still make a whole second profile for them, like <code>pfp-luca2</code>, if you'd rather, but then you have to copy everything else across too.</li>
+</ul>
 
 <h3 id="accounts">Extra accounts</h3>
 <p>A character can have more than one account on an app: a private one, a burner, a fan account, a work email. Give each extra account <code>acc-</code> and a name, like <code>acc-burner</code>, and write its lines with the app in them. Put them at the end of the profile:</p>
@@ -445,7 +474,7 @@
 &lt;/div&gt;</code></pre>
 <details>
 <summary>Which line wins</summary>
-<p>To see which of two lines wins, count the dots in the part before the <code>{</code>: <code>.dc .name.pfp-luca::before</code> has three, and <code>.name.pfp-luca.alt-juniors::before</code> has three too. When they're the same, the one further down wins, and the alts come after the main lines, so the alt's name wins even on Discord, where Luca has his own name.</p>
+<p>This is the address idea from <a href="#how">How a profile finds the right look</a>: count the dots in the part before the <code>{</code>. <code>.dc .name.pfp-luca::before</code> has three, and <code>.name.pfp-luca.alt-juniors::before</code> has three too. When they're the same, the one further down wins, and the alts come after the main lines, so the alt's name wins even on Discord, where Luca has his own name.</p>
 <p>The alt's tick line, <code>.tw .who .name.pfp-luca.alt-juniors::after</code>, has five dots to the main tick's four, so it takes the tick away wherever it would be. The alt's name colour, <code>.dc .who.pfp-luca.alt-juniors</code>, has four to the main Discord colour's three, so it wins on Discord too.</p>
 <p>Anything an alt doesn't have comes from the main profile: <code>alt-2</code> has no name of its own, so it keeps "lucaaa" on Discord.</p>
 </details>
