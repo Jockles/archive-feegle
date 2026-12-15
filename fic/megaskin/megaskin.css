@@ -782,6 +782,40 @@
   background-size: 1em 1em;
 }
 
+/* A PADLOCK FROM A PROFILE (Twitter/X and Instagram): put <span class="lock pfp-rose"><span class="hide"> (private account)</span></span>
+   where the padlock goes (after the @handle on Twitter/X, after the name and any tick on Instagram). It only shows when
+   the profile has the line  #workskin .lock.pfp-rose::after { content: ""; }  so the same HTML works for an account
+   that isn't private. It has its own spot, so a verified account can be private too. */
+#workskin .tw .lock[class*="pfp-"],
+#workskin .tw-reply .lock[class*="pfp-"],
+#workskin .ig .lock[class*="pfp-"],
+#workskin .igdm .lock[class*="pfp-"] {
+  width: auto;
+  height: auto;
+  margin: 0;
+  background-image: none;
+}
+#workskin .tw .lock[class*="pfp-"]::after,
+#workskin .tw-reply .lock[class*="pfp-"]::after,
+#workskin .ig .lock[class*="pfp-"]::after,
+#workskin .igdm .lock[class*="pfp-"]::after {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.3em;
+  vertical-align: -0.1em;
+  background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-light.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+#workskin .tw.theme-dark .lock[class*="pfp-"]::after,
+#workskin .tw-reply.theme-dark .lock[class*="pfp-"]::after,
+#workskin .tw-feed.theme-dark .lock[class*="pfp-"]::after,
+#workskin .ig.theme-dark .lock[class*="pfp-"]::after,
+#workskin .ig-feed.theme-dark .ig:not(.theme-light) .lock[class*="pfp-"]::after,
+#workskin .igdm.theme-dark .lock[class*="pfp-"]::after { background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-dark.png); }
+
 /* ---------- COLOURS: colour1 to colour10 ---------- */
 
 /* picture circles (the same in light and dark). The initials in each one are black or white, whichever stands out more
@@ -4525,6 +4559,18 @@
 
 #workskin .tw .tw-account-label .ic,
 #workskin .tw-reply .tw-account-label .ic { margin-right: 0.2em; }
+
+/* the same line from a profile: <span class="tw-account-label pfp-rose"><span class="hide">Fan account</span></span> at the end of top.
+   It only shows when the profile has the line  #workskin .tw-account-label.pfp-rose::after { content: "Fan account"; }
+   (or "Parody account"), with the mask in front. With no line, nothing shows. */
+#workskin .tw .tw-account-label[class*="pfp-"]::after,
+#workskin .tw-reply .tw-account-label[class*="pfp-"]::after {
+  padding-left: 1.2em;
+  background-image: url(https://images.squidge.org/images/2026/11/17/tw-fan-mask.png);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 1em 1em;
+}
 
 /* a tweet on its own, or the first tweet of a reply chain, is an opened tweet: the row wraps, so the name takes the whole first line, the @handle and time go on a second line under it, and a fan account line goes under them. The picture is pinned to the left of all three. */
 #workskin .tw .top {
