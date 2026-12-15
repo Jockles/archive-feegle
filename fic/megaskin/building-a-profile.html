@@ -74,6 +74,8 @@
 document.addEventListener("DOMContentLoaded", function () {
   var list = document.getElementById("page-toc"), sub = null;
   Array.prototype.forEach.call(document.querySelectorAll("#workskin > h3[id], #workskin > h4[id]"), function (h) {
+    // only the parts after the list itself
+    if (!(list.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
     var li = document.createElement("li"), a = document.createElement("a");
     a.href = "#" + h.id; a.textContent = h.textContent; li.appendChild(a);
     if (h.tagName === "H3") { list.appendChild(li); sub = null; }
