@@ -767,7 +767,7 @@
 /* A PADLOCK FROM A PROFILE, with no extra HTML (Twitter/X, Classic Twitter, Instagram, Instagram DMs). Like the blue tick,
    one profile line turns it on wherever that account shows up:
    #workskin .tw-handle:has(> .handle.pfp-rose) ~ .time::before, #workskin .ig .who:has(> .handle.pfp-rose)::after, #workskin .igdm .chat-name:has(> .handle.pfp-rose)::after { content: ""; }
-   It sits after the @handle on Twitter/X (before the time), and after the name and any tick on Instagram.
+   It sits after the @handle on Twitter/X (before the time), and after the name on Instagram.
    It's only a picture, so for the skin-off reading add it to the hidden handle: <span class="hide">@RoseLandry (private account)</span> */
 #workskin .tw .time::before,
 #workskin .tw-reply .time::before,
