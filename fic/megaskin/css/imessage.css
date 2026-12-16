@@ -28,8 +28,10 @@
 
 #workskin .imsg .msg {
   display: table;
-  max-width: 75%;
-  margin: 0.27em 0;
+  max-width: 70%;
+  margin: 0.245em 0;
+  font-size: 1.1em;
+  line-height: 1.29;
   padding: 0.45em 0.8em;
   border-radius: 18px;
 }
@@ -50,7 +52,7 @@
 
 /* a run of messages from one person sits close together; a new run (the other person answering) has a bigger gap above it */
 #workskin .imsg .msg.in + .msg.out,
-#workskin .imsg .msg.out + .msg.in { margin-top: 0.75em; }
+#workskin .imsg .msg.out + .msg.in { margin-top: 0.68em; }
 
 /* green bubble: a sent message that went as a text instead of an iMessage (only sent messages turn green) */
 #workskin .imsg .out.sms { background: #30d158; color: #ffffff; }
