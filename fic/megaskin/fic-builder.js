@@ -78,7 +78,7 @@
   // one empty box of differences for each app the Profile Maker knows
   // a phone wallpaper for each chat app: Default (the app's own), an image, a colour, or a gradient of two colours
   function wallsBlank() { var o = {}; MP.WALLS.forEach(function (k) { o[k] = { mode: "", pic: "", col: "#dfeaf6", g1: "#fdf1d6", g2: "#f6d5c2", grad: "" }; }); return o; }
-  var WALL_DEF = { wa: "#efeae2 url(https://images.squidge.org/images/2026/11/18/whatsapp-bck-light.jpg) center / cover", twdm: "#ffffff", igdm: "#ffffff" };
+  var WALL_DEF = { imsg: "#ffffff", wa: "#efeae2 url(https://images.squidge.org/images/2026/11/18/whatsapp-bck-light.jpg) center / cover", twdm: "#ffffff", igdm: "#ffffff" };
   // older saved work: its one WhatsApp wallpaper becomes the WhatsApp entry
   function oldWalls(p) {
     p.walls = wallsBlank();
@@ -4041,7 +4041,7 @@
       h.push('<div class="fb-row"><span>Blue tick:</span>' + field(Q + ".ticks.tw", "Twitter/X", { type: "check" }) + field(Q + ".ticks.twc", "Classic Twitter", { type: "check" }) + field(Q + ".ticks.ig", "Instagram", { type: "check" }) + "</div>");
       h.push('<h4 class="fb-h">Wallpaper on their phone</h4>');
       if (!c.prof.walls) oldWalls(c.prof);
-      [["wa", "WhatsApp"], ["twdm", "Twitter/X DMs"], ["igdm", "Instagram DMs"]].forEach(function (a) {
+      [["imsg", "iMessage"], ["wa", "WhatsApp"], ["twdm", "Twitter/X DMs"], ["igdm", "Instagram DMs"]].forEach(function (a) {
         var W = Q + ".walls." + a[0], w = c.prof.walls[a[0]], m = w.mode || "";
         var sw = m === "image" ? (MP.url(w.pic) ? "#dfeaf6 " + MP.url(w.pic) + " center / cover" : "") : m === "colour" ? w.col : m === "gradient" ? w.grad || "linear-gradient(" + w.g1 + ", " + w.g2 + ")" : WALL_DEF[a[0]];
         h.push('<div class="fb-row"><span>' + a[1] + "</span>" + field(W + ".mode", "", { type: "radio", re: true, aria: a[1] + " wallpaper", val: m, options: [["", "Default"], ["image", "Image"], ["colour", "Colour"], ["gradient", "Gradient"]] }) +
