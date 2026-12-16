@@ -4042,7 +4042,7 @@
       h.push('<h4 class="fb-h">Wallpaper on their phone</h4>');
       if (!c.prof.walls) oldWalls(c.prof);
       [["imsg", "iMessage"], ["wa", "WhatsApp"], ["twdm", "Twitter/X DMs"], ["igdm", "Instagram DMs"]].forEach(function (a) {
-        var W = Q + ".walls." + a[0], w = c.prof.walls[a[0]], m = w.mode || "";
+        var W = Q + ".walls." + a[0], w = c.prof.walls[a[0]] || (c.prof.walls[a[0]] = wallsBlank()[a[0]]), m = w.mode || ""; // saved work from before an app had wallpapers
         var sw = m === "image" ? (MP.url(w.pic) ? "#dfeaf6 " + MP.url(w.pic) + " center / cover" : "") : m === "colour" ? w.col : m === "gradient" ? w.grad || "linear-gradient(" + w.g1 + ", " + w.g2 + ")" : WALL_DEF[a[0]];
         h.push('<div class="fb-row"><span>' + a[1] + "</span>" + field(W + ".mode", "", { type: "radio", re: true, aria: a[1] + " wallpaper", val: m, options: [["", "Default"], ["image", "Image"], ["colour", "Colour"], ["gradient", "Gradient"]] }) +
           '<span class="fb-swatch fb-wall" style="background:' + esc(sw) + '"></span>' +
