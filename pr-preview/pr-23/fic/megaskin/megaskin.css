@@ -3309,6 +3309,9 @@
 
 #workskin .imsg .mob-sys { color: #8e8e93; opacity: 1; }
 
+/* the day in a date line is semibold, the time after it isn't: <p class="mob-sys"><b>Tue 18 Aug</b> at 16:21</p> */
+#workskin .imsg .mob-sys b { font-weight: 600; }
+
 /* a date or time between messages sits close to the message it belongs to (the one under it), with a little more space above it than below, like iMessage */
 #workskin .imsg .mob-body > p.mob-sys { margin-top: 1.2em; margin-bottom: 0.65em; }
 #workskin .imsg .mob-body > p.mob-sys:first-child { margin-top: 0; }
