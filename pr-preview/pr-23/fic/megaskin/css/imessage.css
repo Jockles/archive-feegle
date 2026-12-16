@@ -93,7 +93,9 @@
    </div> */
 #workskin .imsg div.msg > p { margin: 0; }
 
-#workskin .imsg .msg:has(> .reacts) {
+#workskin .imsg .msg:has(> .reacts),
+#workskin .imsg .msg.in + .msg.out:has(> .reacts),
+#workskin .imsg .msg.out + .msg.in:has(> .reacts) {
   position: relative;
   margin-top: 1.7em;
 }
