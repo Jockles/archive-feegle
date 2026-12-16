@@ -528,7 +528,7 @@
   function themeOptions(b) { return [[b.theme === "theme-light" ? "theme-light" : "", "Light"], ["theme-dark", "Dark"]]; }
   // a chat's background: one of the skin's wallpapers (bg-sage), or its own colour (bg-c-RRGGBB) or gradient (bg-g-RRGGBB-RRGGBB),
   // whose rules go in the CSS with the profiles. Its own picture is a chat-wall picture in the HTML instead
-  var WALLED = ["wa", "twdm", "igdm"];
+  var WALLED = ["imsg", "wa", "twdm", "igdm"];
   function hexOr(v, d) { return /^#[0-9a-f]{6}$/i.test(v || "") ? v.toLowerCase() : d; }
   function bgWord(b) {
     if (b.bg === "colour") return "bg-c-" + hexOr(b.bgCol, "#dfeaf6").slice(1);
@@ -637,6 +637,7 @@
   function imsgHTML(b) {
     var L = [], last = "";
     L.push('<div class="' + containerClass(b, "imsg") + '">');
+    if (chatWall(b)) L.push(chatWall(b));
     L.push("  " + mobHead(b));
     L.push('  <div class="mob-body">');
     var body = [];
@@ -4786,13 +4787,13 @@
     }
     h.push(grp(b, P, "headOpen", "Header", hd.join(""), t(b.title) || b.type === "imsg" && b.headPic || wa && b.header === "bar" || ig && b.app || fbm && b.online));
     // the body: the background, and pictures by the names in a group
-    var bd = [], walled = wa || dm || ig;
+    var bd = [], walled = wa || dm || ig || b.type === "imsg";
     if (walled || (ig && b.group)) {
       bd.push('<div class="fb-grid">');
       // Default, one of the skin's wallpapers, or this chat's own picture, colour or gradient of two colours
       if (walled) bd.push("<div>" + field(P + ".bg", "Background", { type: "select", re: true, options: [["", "Default"]].concat([{ group: "The skin's", options: BACKGROUNDS.slice(1).map(function (x) { return [x, x.charAt(0).toUpperCase() + x.slice(1)]; }) },
         { group: "Your own", options: [["custom", "Image"], ["colour", "Colour"], ["gradient", "Gradient"]] }]) }) + "</div>");
-      if (b.group) bd.push("<div>" + field(P + ".pics", "Show pictures by names", { type: "check" }) + "</div>");
+      if (b.group && b.type !== "imsg") bd.push("<div>" + field(P + ".pics", "Show pictures by names", { type: "check" }) + "</div>");
       bd.push("</div>");
     }
     if (walled && b.bg === "custom") bd.push(field(P + ".wall", "Picture link", { type: "url", ph: "https://..." }));
@@ -4800,7 +4801,7 @@
     if (walled && b.bg === "gradient") bd.push('<div class="fb-row"><span>Gradient:</span>' + field(P + ".bgG1", "", { type: "color", re: true, val: hexOr(b.bgG1, "#fdf1d6"), aria: "Gradient, from" }) + field(P + ".bgG2", "", { type: "color", re: true, val: hexOr(b.bgG2, "#f6d5c2"), aria: "Gradient, to" }) +
       '<span class="fb-swatch fb-wall" style="background:linear-gradient(' + hexOr(b.bgG1, "#fdf1d6") + ", " + hexOr(b.bgG2, "#f6d5c2") + ')"></span></div>');
     if (fbm) h.push(grp(b, P, "grpBg", "Pictures by messages", field(P + ".pics", "Show pictures by messages", { type: "check" }), b.pics === false));
-    if (!fbm && bd.length) h.push(grp(b, P, "grpBg", walled ? "Background" : "Pictures by names", bd.join(""), b.bg || b.group && b.pics === false));
+    if (!fbm && bd.length) h.push(grp(b, P, "grpBg", walled ? "Background" : "Pictures by names", bd.join(""), b.bg || b.group && b.type !== "imsg" && b.pics === false));
     h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: juniors (uses Luca's alt-juniors here)" }), t(b.altPics)));
     h.push("</details>");
     return h.join("");
@@ -5943,8 +5944,9 @@
 
   READERS.imsg = function (els) {
     var el = els[0]; if (els.length !== 1) no();
-    var b = newBlock("imsg"); settings(b, el, "imsg");
+    var b = newBlock("imsg"); b.bg = ""; settings(b, el, "imsg", function (c) { return bgBack(b, c); });
     var ks = kids(el), k = 0;
+    if (is(ks[k], "p.chat-wall")) { var iw = ks[k++].querySelector("img"); if (!iw) no(); b.bg = "custom"; b.wall = iw.getAttribute("src"); }
     if (!is(ks[k], "p.mob-header")) no();
     headBack(b, ks[k++], true);
     var body = ks[k++]; if (!is(body, "div.mob-body")) no();
