@@ -30,8 +30,6 @@
   display: table;
   max-width: 70%;
   margin: 0.245em 0;
-  font-size: 1.1em;
-  line-height: 1.29;
   padding: 0.45em 0.8em;
   border-radius: 18px;
 }
@@ -69,7 +67,7 @@
 #workskin .imsg .status {
   display: block;
   text-align: right;
-  font-size: 0.78em;
+  font-size: 0.7em;
   font-weight: 600;
   color: #8e8e93;
   margin: 0.1em 0.4em 0.4em 0;
@@ -96,17 +94,17 @@
 /* the room above a message with a tapback = the tapback's height above the bubble plus the usual gap */
 #workskin .imsg .msg:has(> .reacts) {
   position: relative;
-  margin-top: 2.05em;
+  margin-top: 1.75em;
 }
 
 #workskin .imsg .msg.in + .msg.out:has(> .reacts),
-#workskin .imsg .msg.out + .msg.in:has(> .reacts) { margin-top: 2.5em; }
+#workskin .imsg .msg.out + .msg.in:has(> .reacts) { margin-top: 2em; }
 
 /* in a group, keep the sender's name right above a message with a tapback:
    the room for the tapback goes above the name instead of between the name and the message */
 #workskin .imsg .who + .msg:has(> .reacts) { margin-top: 0.18em; }
 
-#workskin .imsg .who:has(+ .msg > .reacts) { margin-top: 2.25em; }
+#workskin .imsg .who:has(+ .msg > .reacts) { margin-top: 1.45em; }
 
 #workskin .imsg .reacts {
   position: absolute;
@@ -120,7 +118,7 @@
   border-radius: 0.9em;
   background: #e9e9eb;
   color: #8e8e93;
-  font-size: 1.4em;
+  font-size: 1em;
   line-height: 1.79em;
   text-align: center;
   white-space: nowrap;
@@ -211,7 +209,7 @@
 #workskin .imsg .mob-sys b { font-weight: 600; }
 
 /* a date or time between messages sits close to the message it belongs to (the one under it), with a little more space above it than below, like iMessage */
-#workskin .imsg .mob-body > p.mob-sys { margin-top: 1.2em; margin-bottom: 0.65em; }
+#workskin .imsg .mob-body > p.mob-sys { margin-top: 1.09em; margin-bottom: 0.59em; }
 #workskin .imsg .mob-body > p.mob-sys:first-child { margin-top: 0; }
 
 /* a picture sent in a message (see CHAT PHOTOS in the Core part): the bubble is a little frame around it */
@@ -262,8 +260,6 @@
   padding: 0.5em 2.4em 0.5em 0.9em;
   border: 1px solid #8e8e93;
   border-radius: 1.3em;
-  font-size: 1.1em;
-  line-height: 1.29;
   background: #f0f0f2;
   color: #6c6c70;
 }
