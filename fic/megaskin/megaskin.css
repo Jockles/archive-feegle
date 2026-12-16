@@ -3278,25 +3278,25 @@
 }
 
 #workskin .imsg .reacts::before {
-  right: 0;
-  bottom: -0.16em;
-  width: 0.4em;
-  height: 0.4em;
+  right: 0.05em;
+  bottom: -0.18em;
+  width: 0.5em;
+  height: 0.5em;
 }
 
 #workskin .imsg .reacts::after {
-  right: -0.17em;
-  bottom: -0.42em;
-  width: 0.21em;
-  height: 0.21em;
+  right: -0.16em;
+  bottom: -0.44em;
+  width: 0.24em;
+  height: 0.24em;
 }
 
 /* on the POV character's messages it sits on the left corner instead, with the tail on the left */
 #workskin .imsg .out .reacts { right: auto; left: -0.76em; }
 
-#workskin .imsg .out .reacts::before { right: auto; left: 0; }
+#workskin .imsg .out .reacts::before { right: auto; left: 0.05em; }
 
-#workskin .imsg .out .reacts::after { right: auto; left: -0.17em; }
+#workskin .imsg .out .reacts::after { right: auto; left: -0.16em; }
 
 /* the POV character's reaction is blue */
 #workskin .imsg .reacts.me { background: #0a84ff; color: #ffffff; }
