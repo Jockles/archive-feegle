@@ -3235,34 +3235,36 @@
    </div> */
 #workskin .imsg div.msg > p { margin: 0; }
 
-#workskin .imsg .msg:has(> .reacts),
-#workskin .imsg .msg.in + .msg.out:has(> .reacts),
-#workskin .imsg .msg.out + .msg.in:has(> .reacts) {
+/* the room above a message with a tapback = the tapback's height above the bubble plus the usual gap */
+#workskin .imsg .msg:has(> .reacts) {
   position: relative;
-  margin-top: 1.7em;
+  margin-top: 2.05em;
 }
+
+#workskin .imsg .msg.in + .msg.out:has(> .reacts),
+#workskin .imsg .msg.out + .msg.in:has(> .reacts) { margin-top: 2.5em; }
 
 /* in a group, keep the sender's name right above a message with a tapback:
    the room for the tapback goes above the name instead of between the name and the message */
 #workskin .imsg .who + .msg:has(> .reacts) { margin-top: 0.18em; }
 
-#workskin .imsg .who:has(+ .msg > .reacts) { margin-top: 1.5em; }
+#workskin .imsg .who:has(+ .msg > .reacts) { margin-top: 2.25em; }
 
 #workskin .imsg .reacts {
   position: absolute;
-  top: -1.75em;
+  top: -1.3em;
   margin: 0;
-  right: -0.95em;
-  min-width: 2.15em;
-  height: 2.15em;
-  padding: 0 0.35em;
+  right: -0.76em;
+  min-width: 1.79em;
+  height: 1.79em;
+  padding: 0 0.25em;
   box-sizing: border-box;
   border: 2px solid #ffffff;
-  border-radius: 1.075em;
+  border-radius: 0.9em;
   background: #e9e9eb;
   color: #8e8e93;
-  font-size: 1em;
-  line-height: 1.9em;
+  font-size: 1.4em;
+  line-height: 1.68em;
   text-align: center;
   white-space: nowrap;
 }
@@ -3277,26 +3279,25 @@
 }
 
 #workskin .imsg .reacts::before {
-  right: -0.2em;
-  bottom: -0.2em;
-  width: 0.5em;
-  height: 0.5em;
-  border: 2px solid #ffffff;
+  right: 0;
+  bottom: -0.16em;
+  width: 0.4em;
+  height: 0.4em;
 }
 
 #workskin .imsg .reacts::after {
-  right: -0.55em;
-  bottom: -0.5em;
-  width: 0.25em;
-  height: 0.25em;
+  right: -0.17em;
+  bottom: -0.42em;
+  width: 0.21em;
+  height: 0.21em;
 }
 
 /* on the POV character's messages it sits on the left corner instead, with the tail on the left */
-#workskin .imsg .out .reacts { right: auto; left: -0.95em; }
+#workskin .imsg .out .reacts { right: auto; left: -0.76em; }
 
-#workskin .imsg .out .reacts::before { right: auto; left: -0.2em; }
+#workskin .imsg .out .reacts::before { right: auto; left: 0; }
 
-#workskin .imsg .out .reacts::after { right: auto; left: -0.55em; }
+#workskin .imsg .out .reacts::after { right: auto; left: -0.17em; }
 
 /* the POV character's reaction is blue */
 #workskin .imsg .reacts.me { background: #0a84ff; color: #ffffff; }
@@ -3314,17 +3315,17 @@
 
 #workskin .imsg .reacts + .reacts + .reacts + .reacts { z-index: 1; }
 
-#workskin .imsg .reacts + .reacts { right: 0.5em; }
+#workskin .imsg .reacts + .reacts { right: 0.45em; }
 
-#workskin .imsg .reacts + .reacts + .reacts { right: 1.95em; }
+#workskin .imsg .reacts + .reacts + .reacts { right: 1.66em; }
 
-#workskin .imsg .reacts + .reacts + .reacts + .reacts { right: 3.4em; }
+#workskin .imsg .reacts + .reacts + .reacts + .reacts { right: 2.86em; }
 
-#workskin .imsg .out .reacts + .reacts { right: auto; left: 0.5em; }
+#workskin .imsg .out .reacts + .reacts { right: auto; left: 0.45em; }
 
-#workskin .imsg .out .reacts + .reacts + .reacts { right: auto; left: 1.95em; }
+#workskin .imsg .out .reacts + .reacts + .reacts { right: auto; left: 1.66em; }
 
-#workskin .imsg .out .reacts + .reacts + .reacts + .reacts { right: auto; left: 3.4em; }
+#workskin .imsg .out .reacts + .reacts + .reacts + .reacts { right: auto; left: 2.86em; }
 
 #workskin .imsg .reacts + .reacts::before,
 #workskin .imsg .reacts + .reacts::after { display: none; }
