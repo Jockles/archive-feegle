@@ -92,7 +92,7 @@
 
 <ul>
   <li><strong>iMessage</strong> is the plain order, with no Scrolling, because it uses the core's.</li>
-  <li><strong>WhatsApp</strong> has Wallpapers after the themes, with the rules that lift the chat on top of a one-off picture. The wallpapers themselves are in the core, in <a href="#heading">Chat Wallpapers</a>, because Twitter/X and Instagram DMs use them too.</li>
+  <li><strong>WhatsApp</strong> has Wallpapers after the themes, with the rules that lift the chat on top of a one-off picture. The wallpapers themselves are in the core, in <a href="#heading">Chat Wallpapers</a>, because iMessage, Twitter/X and Instagram DMs use them too.</li>
   <li><strong>Grindr</strong> goes the box, the chat, a profile, then people nearby. It has no Dark theme, because Grindr is always dark.</li>
   <li><strong>Twitter/X</strong> has its DMs in a part of their own after the tweets, because a DM is a chat, not a post. It has Scrolling because a tweet has no <code>mob-body</code> for the core's scrolling to use.</li>
   <li><strong>Classic Twitter</strong> is two blocks, one for each era. Each goes tweet, opened tweet, then app screen, because a tweet on its own is how they're used most. The link colours are in with the tweet, and 2012-15 has no themes, because Twitter had no night mode yet.</li>
@@ -936,18 +936,18 @@
 
 <h3>Chat Wallpapers</h3>
 
-<pre><code>#workskin div.mob.wa.bg-sage, #workskin div.mob.twdm.bg-sage, #workskin div.mob.igdm.bg-sage { background: #d5e6d0; }
+<pre><code>#workskin div.mob.imsg.bg-sage, #workskin div.mob.wa.bg-sage, #workskin div.mob.twdm.bg-sage, #workskin div.mob.igdm.bg-sage { background: #d5e6d0; }
 
-#workskin div.mob.wa.bg-sunset, #workskin div.mob.twdm.bg-sunset, #workskin div.mob.igdm.bg-sunset { background-color: #f6a56d; background-image: linear-gradient(#f6d365, #fda085); }</code></pre>
+#workskin div.mob.imsg.bg-sunset, #workskin div.mob.wa.bg-sunset, #workskin div.mob.twdm.bg-sunset, #workskin div.mob.igdm.bg-sunset { background-color: #f6a56d; background-image: linear-gradient(#f6d365, #fda085); }</code></pre>
 
-<p>A wallpaper is a colour, a gradient or a picture behind the messages, and the same word works in WhatsApp, Twitter/X DMs and Instagram DMs, so they live here in the core. Each wallpaper is one rule, with one selector for each app. A plain one is a colour. A gradient fades from the first colour at the top to the second at the bottom, and also has a plain <code>background-color</code> in between the two, which shows in the rare reader that can't do gradients. To make your own, copy a rule, give it a new name after <code>bg-</code> in all three selectors, and change the colours.</p>
+<p>A wallpaper is a colour, a gradient or a picture behind the messages, and the same word works in iMessage, WhatsApp, Twitter/X DMs and Instagram DMs, so they live here in the core. Each wallpaper is one rule, with one selector for each app. A plain one is a colour. A gradient fades from the first colour at the top to the second at the bottom, and also has a plain <code>background-color</code> in between the two, which shows in the rare reader that can't do gradients. To make your own, copy a rule, give it a new name after <code>bg-</code> in all three selectors, and change the colours.</p>
 
 <details>
 <summary>Options: using your own picture</summary>
 
 <p><strong>Using your own picture</strong> takes one rule, which is already in the skin waiting for you:</p>
 
-<pre><code>#workskin div.mob.wa.bg-image1, #workskin div.mob.twdm.bg-image1, #workskin div.mob.igdm.bg-image1 { background-color: #1c1c1c; background-image: url(https://example.com/my-wallpaper-1.jpg); background-size: cover; background-position: center; }</code></pre>
+<pre><code>#workskin div.mob.imsg.bg-image1, #workskin div.mob.wa.bg-image1, #workskin div.mob.twdm.bg-image1, #workskin div.mob.igdm.bg-image1 { background-color: #1c1c1c; background-image: url(https://example.com/my-wallpaper-1.jpg); background-size: cover; background-position: center; }</code></pre>
 
 <ol>
   <li>Upload your picture somewhere that gives you a direct link to it - one that ends in <code>.jpg</code> or <code>.png</code>. (See <a href="core.html#heading">Pictures and Alt Text</a> for where.)</li>
@@ -977,13 +977,15 @@
 <details>
 <summary>Options: a one-off picture in the HTML</summary>
 
-<p>For a picture you only want behind one chat, put a <code>chat-wall</code> paragraph with the picture in it as the very first thing in the chat: <code>&lt;p class=&quot;chat-wall&quot;&gt;&lt;img src=&quot;LINK&quot; alt=&quot;&quot;&gt;&lt;/p&gt;</code>. It works in WhatsApp, Twitter/X DMs and Instagram DMs, and needs no CSS of your own. WhatsApp's older word for it, <code>wa-wall</code>, still works. These are the rules:</p>
+<p>For a picture you only want behind one chat, put a <code>chat-wall</code> paragraph with the picture in it as the very first thing in the chat: <code>&lt;p class=&quot;chat-wall&quot;&gt;&lt;img src=&quot;LINK&quot; alt=&quot;&quot;&gt;&lt;/p&gt;</code>. It works in iMessage, WhatsApp, Twitter/X DMs and Instagram DMs, and needs no CSS of your own. WhatsApp's older word for it, <code>wa-wall</code>, still works. These are the rules:</p>
 
-<pre><code>#workskin .twdm:has(&gt; .chat-wall),
+<pre><code>#workskin .imsg:has(&gt; .chat-wall),
+#workskin .twdm:has(&gt; .chat-wall),
 #workskin .igdm:has(&gt; .chat-wall) { position: relative; }
 
 #workskin .wa .wa-wall,
 #workskin .wa .chat-wall,
+#workskin .imsg .chat-wall,
 #workskin .twdm .chat-wall,
 #workskin .igdm .chat-wall {
   position: absolute;
@@ -998,6 +1000,7 @@
 
 #workskin .wa .wa-wall img,
 #workskin .wa .chat-wall img,
+#workskin .imsg .chat-wall img,
 #workskin .twdm .chat-wall img,
 #workskin .igdm .chat-wall img {
   position: absolute;
@@ -1012,9 +1015,11 @@
   max-height: none;
 }
 
+#workskin .imsg:has(&gt; .chat-wall) &gt; *,
 #workskin .twdm:has(&gt; .chat-wall) &gt; *,
 #workskin .igdm:has(&gt; .chat-wall) &gt; * { position: relative; }
 
+#workskin .imsg:has(&gt; .chat-wall) &gt; .chat-wall,
 #workskin .twdm:has(&gt; .chat-wall) &gt; .chat-wall,
 #workskin .igdm:has(&gt; .chat-wall) &gt; .chat-wall { position: absolute; }</code></pre>
 
@@ -1050,7 +1055,33 @@
   opacity: 1;
 }</code></pre>
 
-<p><code>[class*=&quot; bg-&quot;]</code> means "a chat with a class starting <code>bg-</code>", so it covers every wallpaper word, including ones you add yourself, and <code>:has(&gt; .chat-wall)</code> covers a one-off picture. A chat with neither stays plain. A phone owner's wallpaper from their profile doesn't switch these on, so a profile that gives Twitter/X or Instagram DMs a wallpaper adds its own boxes. Twitter/X's message bar and the buttons along the bottom keep the chat's own colour under them:</p>
+<p>iMessage gets the same see-through boxes on a wallpaper, behind its date and system lines, the sender names in a group, Delivered and Edited. Dark mode has a matching rule here too:</p>
+
+<pre><code>#workskin div.mob.imsg[class*=" bg-"] .mob-sys,
+#workskin div.mob.imsg[class*=" bg-"] .who,
+#workskin div.mob.imsg[class*=" bg-"] .status,
+#workskin div.mob.imsg[class*=" bg-"] .edited,
+#workskin div.mob.imsg[class*=" bg-"] .imsg-edited-in,
+#workskin div.mob.imsg:has(&gt; .chat-wall) .mob-sys,
+#workskin div.mob.imsg:has(&gt; .chat-wall) .who,
+#workskin div.mob.imsg:has(&gt; .chat-wall) .status,
+#workskin div.mob.imsg:has(&gt; .chat-wall) .edited,
+#workskin div.mob.imsg:has(&gt; .chat-wall) .imsg-edited-in {
+  display: table;
+  padding: 0.2em 0.6em;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+#workskin div.mob.imsg[class*=" bg-"] .mob-sys,
+#workskin div.mob.imsg:has(&gt; .chat-wall) .mob-sys { margin-left: auto; margin-right: auto; }
+
+#workskin div.mob.imsg[class*=" bg-"] .status,
+#workskin div.mob.imsg[class*=" bg-"] .edited,
+#workskin div.mob.imsg:has(&gt; .chat-wall) .status,
+#workskin div.mob.imsg:has(&gt; .chat-wall) .edited { margin-left: auto; }</code></pre>
+
+<p><code>[class*=&quot; bg-&quot;]</code> means "a chat with a class starting <code>bg-</code>", so it covers every wallpaper word, including ones you add yourself, and <code>:has(&gt; .chat-wall)</code> covers a one-off picture. A chat with neither stays plain. A phone owner's wallpaper from their profile doesn't switch these on, so a profile that gives iMessage, Twitter/X or Instagram DMs a wallpaper adds its own boxes. Twitter/X's message bar and the buttons along the bottom keep the chat's own colour under them:</p>
 
 <pre><code>#workskin div.mob.twdm[class*=" bg-"] .footer,
 #workskin div.mob.twdm[class*=" bg-"] .nav,
@@ -1341,7 +1372,7 @@
 
 <pre><code>#workskin .mob.wa.pov-luca { background: linear-gradient(#fdf1d6, #f6d5c2); }</code></pre>
 
-<p>A WhatsApp chat with <code>pov-luca</code> on it gets this background. A colour, a gradient (one colour fading into another, like this) or <code>url(...)</code> with a picture all work.</p>
+<p>A WhatsApp chat with <code>pov-luca</code> on it gets this background. A colour, a gradient (one colour fading into another, like this) or <code>url(...)</code> with a picture all work. iMessage, Twitter/X DMs and Instagram DMs take one the same way, with <code>.mob.imsg</code>, <code>.mob.twdm</code> or <code>.mob.igdm</code> in place of <code>.mob.wa</code>.</p>
 
 <p><strong>13. More than one account on the same app</strong></p>
 

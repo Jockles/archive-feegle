@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=62d8c9f1">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=a1fa5210">
+  <link rel="stylesheet" href="megaskin.css?v=7715403f">
   <link rel="stylesheet" href="css/example-profiles.css?v=b331020f">
   <style>
     /* The basic profile demos show only Luca's basic lines, not the extras from his full example profile. */
@@ -657,13 +657,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <h4 id="backgrounds">Phone Backgrounds</h4>
 <p>Some apps allow the setting of custom backgrounds on the messaging window. These can also be set in the profile, and can be a good way to show your reader whose phone they're looking at</p>
-<p>WhatsApp, Twitter/X DMs and Instagram DMs can each have their own wallpaper in this skin. Each one is a line with the app, then <code>pov-</code> and the phone owner's profile name:</p>
-<pre><code>#workskin .mob.wa.pov-luca { background: linear-gradient(#fdf1d6, #f6d5c2); }
+<p>iMessage, WhatsApp, Twitter/X DMs and Instagram DMs can each have their own wallpaper in this skin. Each one is a line with the app, then <code>pov-</code> and the phone owner's profile name:</p>
+<pre><code>#workskin .mob.imsg.pov-luca { background: linear-gradient(#e6f0ff, #c9dcf5); }
+#workskin .mob.wa.pov-luca { background: linear-gradient(#fdf1d6, #f6d5c2); }
 #workskin .mob.twdm.pov-luca { background: linear-gradient(#72fa78, #008e00); }
 #workskin .mob.igdm.pov-luca { background: #dfeaf6; }</code></pre>
 <p>A wallpaper can be a colour, a gradient (top colour to bottom colour), or a picture:</p>
 <pre><code>#workskin .mob.wa.pov-luca { background-color: #dfeaf6; background-image: url(https://...); background-size: cover; background-position: center; }</code></pre>
-<p>Twitter/X and Instagram DMs need a few extra lines as well, so the small grey words between messages (dates, "Seen", "Edited") sit on a see-through box and stay readable on any wallpaper. The Profile Maker writes them for you, and you can see them at the end of Luca's profile.</p>
+<p>iMessage, Twitter/X DMs and Instagram DMs need a few extra lines as well, so the small grey words between messages (dates, "Seen", "Edited") sit on a see-through box and stay readable on any wallpaper. The Profile Maker writes them for you, and you can see them at the end of Luca's profile.</p>
 <p>In your HTML, the chat just needs the phone owner on its top line: <code>&lt;div class="mob wa pov-luca"&gt;</code>. Every chat on Luca's phone then gets his wallpaper.</p>
 <div class="mob twdm pov-luca">
   <p class="mob-header">
@@ -681,7 +682,7 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </div>
 
-<p>With no wallpaper in the profile, WhatsApp shows its own doodle wallpaper, in the light or dark version to match the theme, and Twitter/X and Instagram DMs show their plain background. A profile wallpaper stays the same in light and dark mode, so pick one that suits the theme your character uses.</p>
+<p>With no wallpaper in the profile, WhatsApp shows its own doodle wallpaper, in the light or dark version to match the theme, and iMessage, Twitter/X DMs and Instagram DMs show their plain background. A profile wallpaper stays the same in light and dark mode, so pick one that suits the theme your character uses.</p>
 <p>A few backgrounds are set up as defaults to pick if you don't want to define your own. These are as follows:</p>
 <table class="bp-table">
   <thead><tr><th>Preview</th><th>Name</th><th>Colour</th></tr></thead>
@@ -827,7 +828,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <p>Good for a burner, a private Instagram, or a side blog that only lives on one app.</p>
 
 <h3 id="how">How a profile finds the right look</h3>
-<p>Think of <code>pfp-luca</code> as an address. It says "go to Luca", and it always starts at his main look. Then it checks for a more specific address, and uses the most specific one it can find. It's like "look in Texas" and "look in Austin, Texas": both are right, but Austin says exactly where to go. Within that, more instructions can be thought of like narrowing down to a district, a street, then a house number: more detail overrides less detail every time.</p>
+<p>Think of <code>pfp-luca</code> as an address. It says "go to Luca", and it always starts at his main look. Then it checks for a more specific address, and uses the most specific one it can find. It's like "look in Texas" and "look in Austin, Texas": both are right, but Austin says more precisely where to go. Within that, more instructions can be thought of like narrowing down to a district, a street, then a house number: more detail overrides less detail every time.</p>
 <p>So in a tweet, <code>pfp-luca</code> first finds his main name, "Luca". Then it finds a line for Luca in a tweet, <code>.tw .name.pfp-luca</code>. That one's more specific, so the tweet shows "Luca Haas | Ottawa Centaurs" instead.</p>
 <p>Two rules decide which line wins:</p>
 <ul>
@@ -844,7 +845,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <tr><td>An extra account, like <code>acc-burner</code></td><td>On the name or picture, next to <code>pfp-luca</code></td><td>Overrides the other options and tells the app to look up the specific acc-profile</td></tr>
   </tbody>
 </table>
-<p>The box's top line makes the profile look for those settings for every message inside it, so you never write <code>tw</code> or <code>pov-ilya</code> on a name. Alts and accounts can change from one message to the next, so they go on each name and picture that needs them.</p>
+<p>The box's top line makes the profile look for those settings for every message inside it, so you never write <code>tw</code> or <code>pov-ilya</code> on a name. Alts and accounts can change from one message to the next within a container, so they go on each name and picture that needs them.</p>
 
 <details>
 <summary>Old version (being rewritten)</summary>
