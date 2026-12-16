@@ -138,7 +138,7 @@
   function initialsOf(v) { return t(v).split(/\s+/).filter(function (w) { return /^[\p{L}\p{N}]/u.test(w); }).slice(0, 2).map(function (w) { return String.fromCodePoint(w.codePointAt(0)); }).join("").toUpperCase(); }
 
   // the chat apps that can have a phone wallpaper
-  var WALLS = ["wa", "twdm", "igdm"];
+  var WALLS = ["imsg", "wa", "twdm", "igdm"];
   function hex(v) { return /^#[0-9a-f]{6}$/i.test(t(v)); }
   function wallOf(d, k) {
     var w = (d.walls || {})[k];
@@ -179,6 +179,14 @@
   function chips(k, c) {
     var on = "#workskin div.mob." + k + "." + c + " ", dk = "#workskin div.mob." + k + ".theme-dark." + c + " ";
     var ig = k === "igdm", sel = function (pre, l) { return l.map(function (x) { return pre + x; }).join(", "); };
+    // iMessage: the names over group messages too
+    if (k === "imsg") {
+      var iw = [".mob-sys", ".who", ".status", ".edited", ".imsg-edited-in"];
+      return [sel(on, iw) + " { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); }",
+        on + ".mob-sys { margin-left: auto; margin-right: auto; }",
+        sel(on, [".status", ".edited"]) + " { margin-left: auto; }",
+        sel(dk, iw) + " { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }"];
+    }
     var words = [".mob-sys", ".edited", ".status"].concat(ig ? [".igdm-shared", ".reply"] : []);
     var L = [sel(on, words) + " { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }",
       on + ".mob-sys { margin-left: auto; margin-right: auto; }",
@@ -467,7 +475,7 @@
       L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s extra " + what + ": " + acc + " */");
       L.push.apply(L, out);
     });
-    // their phone's wallpaper in WhatsApp, Twitter/X DMs and Instagram DMs (a bg- word on a chat still beats it)
+    // their phone's wallpaper in iMessage, WhatsApp, Twitter/X DMs and Instagram DMs (a bg- word on a chat still beats it)
     WALLS.forEach(function (k) {
       var w = wallOf(d, k), v = wallRule(w, k);
       if (!v || !use(k)) return;
@@ -486,7 +494,7 @@
     var d = { name: "", slug: slug, pic: "", piccol: "#888888", initials: "", namecol: "#666666", handle: "", email: "",
       apps: {}, namecoldark: "", dccol: "", dccoldark: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, flairs: [], lock: {}, twlabel: "", twlabelicon: "", alts: [], saved: [], accounts: [], wallcol: "", wallpic: "", walls: {} };
     var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
-    var wall = new RegExp("\\.mob\\.(wa|twdm|igdm)\\.pov-" + slug + "(?![a-z0-9-])");
+    var wall = new RegExp("\\.mob\\.(imsg|wa|twdm|igdm)\\.pov-" + slug + "(?![a-z0-9-])");
     var appOf = {};
     APPS.forEach(function (a) {
       d.apps[a.key] = {};
