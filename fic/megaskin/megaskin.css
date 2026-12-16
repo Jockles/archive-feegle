@@ -3259,12 +3259,11 @@
   height: 1.79em;
   padding: 0 0.25em;
   box-sizing: border-box;
-  border: 2px solid #ffffff;
   border-radius: 0.9em;
   background: #e9e9eb;
   color: #8e8e93;
   font-size: 1.4em;
-  line-height: 1.68em;
+  line-height: 1.79em;
   text-align: center;
   white-space: nowrap;
 }
@@ -3507,7 +3506,7 @@
 
 #workskin .imsg.theme-dark .reacts,
 #workskin .imsg.theme-dark .reacts::before,
-#workskin .imsg.theme-dark .reacts::after { border-color: #000000; background: #3a3a3c; color: #aeaeb2; }
+#workskin .imsg.theme-dark .reacts::after { background: #3a3a3c; color: #aeaeb2; }
 
 #workskin .imsg.theme-dark .reacts.me,
 #workskin .imsg.theme-dark .reacts.me::before,
