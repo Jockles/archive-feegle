@@ -69,7 +69,8 @@
 #workskin .imsg .status {
   display: block;
   text-align: right;
-  font-size: 0.7em;
+  font-size: 0.78em;
+  font-weight: 600;
   color: #8e8e93;
   margin: 0.1em 0.4em 0.4em 0;
 }
@@ -238,8 +239,8 @@
 /* the round + button on the left, with a grey outline */
 #workskin .imsg .plus {
   flex: none;
-  width: 1.55em;
-  height: 1.55em;
+  width: 2em;
+  height: 2em;
   margin-right: 0.35em;
   border-radius: 50%;
   box-sizing: border-box;
@@ -248,7 +249,7 @@
   color: #000000;
   font-size: 1.3em;
   font-weight: 300;
-  line-height: 1.45em;
+  line-height: 1.9em;
   text-align: center;
 }
 
@@ -256,9 +257,11 @@
 #workskin .imsg .msgbar {
   flex: 1;
   position: relative;
-  padding: 0.45em 2.4em 0.45em 0.9em;
+  padding: 0.5em 2.4em 0.5em 0.9em;
   border: 1px solid #8e8e93;
   border-radius: 1.3em;
+  font-size: 1.1em;
+  line-height: 1.29;
   background: #f0f0f2;
   color: #6c6c70;
 }
