@@ -198,6 +198,10 @@
 
 #workskin .imsg .mob-sys { color: #8e8e93; opacity: 1; }
 
+/* a date or time between messages sits close to the message it belongs to (the one under it), with a line's space above it, like iMessage */
+#workskin .imsg .mob-body > p.mob-sys { margin-top: 1.6em; }
+#workskin .imsg .mob-body > p.mob-sys:first-child { margin-top: 0; }
+
 /* a picture sent in a message (see CHAT PHOTOS in the Core part): the bubble is a little frame around it */
 #workskin .imsg .msg.gallery { width: 55%; padding: 0.2em; }
 
