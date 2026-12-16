@@ -3443,6 +3443,12 @@
   color: #ffffff;
 }
 
+/* in dark mode the blue and the text-message green are softer (from real iPhone screenshots) */
+#workskin .imsg.theme-dark .out,
+#workskin .imsg.theme-dark p.quote.out { background: #5197f7; }
+
+#workskin .imsg.theme-dark .out.sms { background: #67c765; }
+
 #workskin .imsg.theme-dark .link-card.in,
 #workskin .imsg.theme-dark .link-card.out,
 #workskin .imsg.theme-dark p.quote.in { background: #262628; color: #ffffff; }
@@ -3453,7 +3459,7 @@
 
 #workskin .imsg.theme-dark .reacts.me,
 #workskin .imsg.theme-dark .reacts.me::before,
-#workskin .imsg.theme-dark .reacts.me::after { background: #0a84ff; color: #ffffff; }
+#workskin .imsg.theme-dark .reacts.me::after { background: #5197f7; color: #ffffff; }
 
 #workskin .imsg.theme-dark .plus { border-color: #757579; background: #2c2c2e; color: #ffffff; }
 
