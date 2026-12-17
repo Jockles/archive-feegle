@@ -11,14 +11,21 @@ What it does:
   "<<<<<<<<<< ... (end)" lines in the skin.
 - The example profiles live on their own in css/example-profiles.css, not in
   the skin. The pages load it after megaskin.css so the examples show them.
+- First takes the extra spaces and line breaks out of megaskin.css and
+  css/example-profiles.css (tools/minify_css.py: one rule per line, comments
+  kept), so the copies people paste into AO3 stay as short as they can be.
 - Rewrites the chapter list on fic/megaskin/index.html, and the word and
   chapter counts there and on fic/index.html.
 
 To add a chapter: write its text in fic/megaskin/text/, add it to CHAPTERS
 below, and run this again.
 """
-import hashlib, html, os, re
+import hashlib, html, os, re, sys
 from html.parser import HTMLParser
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import minify_css
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fic", "megaskin")
 
@@ -386,6 +393,15 @@ def update_stats():
         open(path, "w", encoding="utf-8").write(page)
 
 
+def minify_skin():
+    for path in (os.path.join(ROOT, "megaskin.css"), os.path.join(ROOT, "css", "example-profiles.css")):
+        src = open(path, encoding="utf-8").read()
+        out = minify_css.minify(src)
+        if out != src:
+            open(path, "w", encoding="utf-8").write(out)
+
+
+minify_skin()
 build_chapters()
 build_css()
 build_index()
