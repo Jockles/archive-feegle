@@ -7,7 +7,7 @@
   <title>Building a Profile | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=7715403f">
+  <link rel="stylesheet" href="megaskin.css?v=62836f06">
   <link rel="stylesheet" href="css/example-profiles.css?v=b331020f">
   <style>
     /* The basic profile demos show only Luca's basic lines, not the extras from his full example profile. */
@@ -52,6 +52,8 @@
     #workskin div.mob.wa.bp-swatch { width: 4em; min-width: 0; max-width: none; height: 2em; min-height: 0; margin: 0; padding: 0; border: 1px solid var(--rule); border-radius: 6px; box-shadow: none; }
     /* app-specific settings: Rose with a parody line, as in the code shown. The padlock examples use Rose's private account, and the flair is Luca's, from the example profiles. */
     #workskin .basics.tw .label.pfp-rose::after { content: "Parody account"; }
+    /* special characters: the An Táin flair, for this page only */
+    #workskin .basics.flair-ireland .label.pfp-luca::after { content: "An T\E1 in"; }
   </style>
 </head>
 <body>
@@ -387,6 +389,69 @@ document.addEventListener("DOMContentLoaded", function () {
           <span class="name pfp-luca"><span class="hide">Luca</span></span><span class="hide">:</span>
         </p>
         <p>a ⵙ</p>
+        <p class="time">09:13</p>
+      </div>
+    </div>
+  </div>
+</div>
+</details>
+
+<h3 id="special-chars">Emoji and accents - special characters in CSS</h3>
+<p>CSS doesn't like a lot of non-Latin or accented characters, or any emoji, so to have those appear in your profiles you have to do a little bit of trickery. If you’re only adding text and names into the HTML you can put in any unicode characters, but CSS is different, so to have non-plain-latin profiles you need to know the actual codes for the characters.</p>
+
+<details>
+<summary>Looking up Unicode</summary>
+<p>Every character, in every alphabet, has its own Unicode number, like U+00E9 for é. In CSS you write it as a backslash and the number, without the U+ or any zeros at the front: <code>\E9</code>.</p>
+<p>The easiest way is to let the Profile Maker do it: type the name with its accents, emoji or other letters, and it writes the codes for you. To look one up yourself:</p>
+<ul>
+  <li>Search for the character and the word unicode (like “é unicode”). The first result will show its U+ number.</li>
+  <li>On a Mac, press Ctrl + Cmd + Space, search for the character, and its Unicode number is shown in the panel.</li>
+  <li>On Windows, open Character Map and click the character. Its U+ number is shown at the bottom.</li>
+</ul>
+<p>If an ordinary letter, number or space comes straight after a code, put a space after the code to end it. That space doesn’t show. A space you do want to show is written as <code>\20</code>.</p>
+</details>
+
+<details>
+<summary>Names in other alphabets</summary>
+<p>(NB: The workskin is not translated into other languages, but you can replace any part of the CSS that shows words with the translated version if you wanted.)</p>
+<p>Names in other alphabets work the same way: every letter is written as its code.</p>
+<p>Michael in Hebrew (מִיכָאֵל):</p>
+<pre><code>#workskin .name.pfp-michael::before { content: "\5DE\5B4\5D9\5DB\5B8\5D0\5B5\5DC"; }</code></pre>
+<p>Irina in Russian (Ирина):</p>
+<pre><code>#workskin .name.pfp-irina::before { content: "\418\440\438\43D\430"; }</code></pre>
+<p>Dihya in Tifinagh (ⴷⵉⵀⵢⴰ):</p>
+<pre><code>#workskin .name.pfp-dihya::before { content: "\2D37\2D49\2D40\2D62\2D30"; }</code></pre>
+</details>
+
+<details>
+<summary>Accented Letters</summary>
+<p>Accented letters are written the same way. Here’s a Reddit flair that says An Táin, where á is U+00E1, so <code>\E1</code>:</p>
+<pre><code>#workskin .flair-ireland .label.pfp-luca::after { content: "An T\E1 in"; }</code></pre>
+<p>The space after <code>\E1</code> ends the code, so the flair reads “An Táin”. It matters here because “in” comes straight after the code.</p>
+<div class="mob rd flair-ireland basics">
+  <div class="comment">
+    <p class="top"><span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-luca"></span></span><span class="hide"> </span><span class="who"><span class="handle pfp-luca"><span class="hide">u/HaasyLucaa</span></span></span><span class="hide"> </span><span class="label pfp-luca"><span class="hide"> Flair: An Táin</span></span><span class="hide"> &#183; </span><span class="detail">3h</span></p>
+    <div class="main"><p>still reading this one, no spoilers please</p></div>
+  </div>
+</div>
+</details>
+
+<details>
+<summary>Emoji in Names</summary>
+<p>Emoji work the same way, they just have longer numbers. Luca’s juniors alt has the Swiss flag in his name, and a flag is two characters together (🇨 and 🇭):</p>
+<pre><code>#workskin .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }</code></pre>
+<p>The two codes sit right next to each other, so there’s no space between them: each backslash starts a new code.</p>
+<div class="mob wa basics">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca alt-juniors"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-luca">
+          <span class="name pfp-luca alt-juniors"><span class="hide">Mann des Eises &#127464;&#127469;</span></span><span class="hide">:</span>
+        </p>
+        <p>found my old junior account 😭</p>
         <p class="time">09:13</p>
       </div>
     </div>
