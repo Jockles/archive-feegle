@@ -868,7 +868,11 @@
       d.extra = unread.map(function (u) {
         var ps = props(u.body);
         var keep = u.sel.split(",").map(norm).filter(function (x) { return x && (!made[x] || ps.some(function (q) { return made[x].indexOf(q) < 0; })); });
-        return keep.length ? keep.join(", ") + " { " + u.body + " }" : "";
+        if (!keep.length) return "";
+        // written without spaces, like the rest of the copied CSS
+        var line = keep.join(", ") + " { " + u.body + " }";
+        try { line = minify(line); } catch (e) { /* kept as it is */ }
+        return line;
       }).filter(Boolean).join("\n");
     }
     return d;
