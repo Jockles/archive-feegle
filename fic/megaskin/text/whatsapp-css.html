@@ -12,7 +12,7 @@
 
 <h3>How the Module is Laid Out</h3>
 
-<p>It's in the same order as every module - the main rules, then Links and Dark theme - with one extra section on the end: <strong>Wallpapers</strong>. They come last on purpose. When two rules are equally specific, the one further down wins, so a wallpaper beats the background that the dark theme sets. That's how a chat can be <code>theme-dark</code> and still keep its blush pink wallpaper. After the wallpapers come the Icons, which don't touch the background, so they can sit after them.</p>
+<p>It's in the same order as every module - the main rules, then Links and Dark theme - with one extra section on the end: <strong>Wallpapers</strong>, which lifts the chat on top of a one-off picture. The wallpapers themselves, like <code>bg-sage</code> and <code>chat-wall</code>, are in the core, because Twitter/X and Instagram DMs use them too. After the wallpapers come the Icons.</p>
 
 <h3>The Container</h3>
 
@@ -98,86 +98,13 @@
 
 <h4>Wallpapers</h4>
 
-<pre><code>#workskin div.mob.wa.bg-sage { background: #d5e6d0; }
-
-#workskin div.mob.wa.bg-sunset { background-color: #f6a56d; background-image: linear-gradient(#f6d365, #fda085); }</code></pre>
-
-<p>Each wallpaper is one line. A plain one is a colour. A gradient fades from the first colour at the top to the second at the bottom, and also has a plain <code>background-color</code> in between the two, which shows in the rare reader that can't do gradients. To make your own, copy a line, give it a new name after <code>bg-</code>, and change the colours.</p>
-
-<details>
-<summary>Options: using your own picture</summary>
-
-<p><strong>Using your own picture</strong> takes one rule, which is already in the skin waiting for you:</p>
-
-<pre><code>#workskin div.mob.wa.bg-image1 {
-  background-color: #1c1c1c;
-  background-image: url(https://example.com/my-wallpaper.jpg);
-  background-size: cover;
-  background-position: center;
-}</code></pre>
-
-<ol>
-  <li>Upload your picture somewhere that gives you a direct link to it - one that ends in <code>.jpg</code> or <code>.png</code>. (See <a href="core.html#heading">Pictures and Alt Text</a> for where.)</li>
-  <li>Put your link in place of <code>https://example.com/my-wallpaper.jpg</code>, keeping the brackets.</li>
-  <li>Change <code>#1c1c1c</code> to a colour close to your picture. It shows while the picture loads, or if the link ever breaks.</li>
-  <li>Use it like any other wallpaper: <code>&lt;div class=&quot;mob wa bg-image1&quot;&gt;</code></li>
-</ol>
-
-<p><code>background-size: cover</code> stretches the picture to fill the chat without squashing it, cropping whatever doesn't fit, and <code>center</code> keeps the middle of it in view. For a second picture, copy the whole rule and call it <code>bg-image2</code>.</p>
-
-</details>
-
-<details>
-<summary>Options: picking a theme to go with a wallpaper</summary>
-
-<p>A wallpaper changes the background, but not the bubbles. A dark wallpaper with light bubbles, or a pale one with dark bubbles, can look odd, so match them up: <code>theme-light</code> with the pale wallpapers, <code>theme-dark</code> with <code>slate</code>, <code>navy</code>, <code>forest</code>, <code>plum</code>, <code>black</code>, <code>night</code> and <code>dusk</code>.</p>
-
-</details>
-
-<details>
-<summary>How it works: why every wallpaper starts with div.mob</summary>
-
-<p>The <code>div.mob</code> at the start makes a wallpaper stronger than a phone owner's wallpaper, so <code>pov-shane bg-sage</code> shows sage even on Shane's phone. Keep it when you copy a line.</p>
-
-</details>
-
-<details>
-<summary>How it works: a one-off wallpaper in the HTML</summary>
-
-<p><strong>A one-off wallpaper in the HTML</strong> uses these rules instead:</p>
-
 <pre><code>#workskin .mob.wa { position: relative; }
-
-#workskin .wa .wa-wall {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  margin: 0;
-  overflow: hidden;
-}
-
-#workskin .wa .wa-wall img {
-  position: absolute;
-  top: -9999px;
-  right: -9999px;
-  bottom: -9999px;
-  left: -9999px;
-  margin: auto;
-  min-width: 100%;
-  min-height: 100%;
-  max-width: none;
-  max-height: none;
-}
 
 #workskin .wa .mob-header,
 #workskin .wa .mob-body,
 #workskin .wa .footer { position: relative; }</code></pre>
 
-<p>The <code>wa-wall</code> box is pinned to all four edges of the chat with <code>position: absolute</code>, and <code>overflow: hidden</code> crops anything that sticks out. The picture inside is told to be at least as wide and as tall as the chat, keeping its shape, and the huge minus numbers with <code>margin: auto</code> centre it. The last rule gives the header, messages and message bar a <code>position</code> too, which lifts them on top of the picture.</p>
-
-</details>
+<p>The wallpapers are in the core, because the same words work in iMessage, Twitter/X and Instagram DMs too: the <code>bg-</code> words, from <code>bg-sage</code> to your own pictures in <code>bg-image1</code>, and a one-off <code>chat-wall</code> picture in the HTML. They're explained in <a href="core-css.html#heading">Chat Wallpapers</a>. These two rules are WhatsApp's part: they give the chat and its header, messages and message bar a <code>position</code>, which lifts them on top of a <code>chat-wall</code> picture.</p>
 
 <h4>Footer</h4>
 
@@ -780,7 +707,7 @@
   <li><strong>Calls:</strong> <code>call</code>, <code>length</code>, and the <code>ic-wa-call</code> and <code>ic-wa-video</code> icons.</li>
   <li><strong>Contact cards:</strong> <code>contact</code>, <code>wa-contact</code> and <code>wa-contact-btn</code>.</li>
   <li><strong>Forwarded label:</strong> <code>fwd</code> and <code>ic-forward</code>.</li>
-  <li><strong>Wallpapers:</strong> any <code>bg-</code> line you don't use.</li>
+  <li><strong>Wallpapers:</strong> the two rules, if you don't use <code>chat-wall</code>.</li>
 </ul>
 
 <p>Leave the window, bubbles, time and theme blocks, which everything else depends on.</p>

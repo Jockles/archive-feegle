@@ -185,8 +185,8 @@ window.FB_EXAMPLES = [
   {
     label: "Grindr: a profile",
     cast: [{ name: "Luca", colour: "6" }],
-    chat: { type: "grprof", from: "Luca", grAge: "27", grTag: "For You 23:59", grDesc: "Luca in a Montreal cap, grinning, a coffee in his hand",
-      grPics: [{ grImg: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", grAlt: "Luca's second photo: a blurry shot of a hockey game from the stands" },
+    chat: { type: "grprof", from: "Luca", grAge: "27", grTag: "For You 23:59", grImg: "https://images.squidge.org/images/2026/12/15/LucaGrindr.jpg", grAlt: "Luca Haas, shirtless, by the sea",
+      grPics: [{ grImg: "https://images.squidge.org/images/2026/12/16/LucaGrindr2.png", grAlt: "Luca Haas, shirtless, gym mirror selfie" },
         { grImg: "https://images.squidge.org/images/2026/12/05/Cat3.jpg", grAlt: "Luca's third photo: a black and white cat holding out a paw on a cat tree", grLand: true }],
       grPills: [{ icon: "flame", text: "Tapped you 1min ago" }, { icon: "eye", text: "Viewed you 10min ago" }], grOnline: "Online Now", sub: "282 feet away", grLines: "Hockey fan \u00b7 5'11\" | 170 lb | Toned" },
     msgs: []
@@ -195,15 +195,15 @@ window.FB_EXAMPLES = [
     label: "Grindr: people nearby",
     cast: [{ name: "Ilya Rozanov", colour: "8" }],
     chat: { type: "grgrid", pov: "Ilya Rozanov", grViews: "12", grRowSub: "Refreshes in 23:59" },
-    msgs: [["", "", { grName: "Matt", grDesc: "A man on a bike, squinting", grRow: "foryou" }],
-      ["", "", { grName: "Kai", grDesc: "Sunglasses on a beach", grOnline: true, grRow: "foryou" }],
-      ["", "", { grName: "Leo", grDesc: "A dog in a bandana", grRow: "foryou" }],
-      ["", "", { grName: "Luca", grDesc: "A Montreal cap and a grin", grOnline: true, grFav: true }],
-      ["", "", { grName: "Marco", grDesc: "A gym mirror selfie", grOnline: true }],
-      ["", "", { grName: "Jayson", grDesc: "A man holding a fish", grOnline: true }],
-      ["", "", { grName: "Julio", grDesc: "A sunset, no face", grNew: true, grCount: "3" }],
-      ["", "", { grName: "DJ", grDesc: "A man in a suit, by a window", grOnline: true }],
-      ["", "", { grName: "Sam", grDesc: "Just a torso" }]]
+    msgs: [["", "", { grName: "Matt", grImg: "https://images.squidge.org/images/2026/12/16/grindr1.png", grAlt: "Shirtless, cross necklace, in a field", grRow: "foryou" }],
+      ["", "", { grName: "Kai", grImg: "https://images.squidge.org/images/2026/12/16/grindr6.png", grAlt: "Shirtless on a beach with a paddleboard", grOnline: true, grRow: "foryou" }],
+      ["", "", { grName: "Leo", grImg: "https://images.squidge.org/images/2026/12/16/grindr7.png", grAlt: "Shirtless, dog-tag necklace", grRow: "foryou" }],
+      ["", "", { grName: "Luca", grImg: "https://images.squidge.org/images/2026/12/15/LucaGrindr.jpg", grAlt: "Luca Haas, shirtless, by the sea", grOnline: true, grFav: true }],
+      ["", "", { grName: "Marco", grImg: "https://images.squidge.org/images/2026/12/16/grindr4.png", grAlt: "Shirtless gym body, dark background", grOnline: true }],
+      ["", "", { grName: "Jayson", grImg: "https://images.squidge.org/images/2026/12/16/grindr5.png", grAlt: "Shirtless in a cap, holding a drink", grOnline: true }],
+      ["", "", { grName: "Julio", grImg: "https://images.squidge.org/images/2026/12/16/grindr3.png", grAlt: "Shirtless with a beard, towel round his waist", grNew: true, grCount: "3" }],
+      ["", "", { grName: "DJ", grImg: "https://images.squidge.org/images/2026/12/16/grindr2.png", grAlt: "Smiling, checked shirt, black and white", grOnline: true }],
+      ["", "", { grName: "Sam", grImg: "https://images.squidge.org/images/2026/12/16/grindr1.png", grAlt: "Shirtless, cross necklace, in a field" }]]
   },
   {
     label: "Twitter/X: a timeline of tweets",
@@ -305,7 +305,7 @@ window.FB_EXAMPLES = [
     msgs: [
       ["Stan", "Shane Hollander on the ice in practice today. The rookie looks fast #hockey", { time: "33m" }],
       ["Zim", "Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate", { verified: true, time: "1h", label: "Retweeted by Holster" }],
-      ["Luca", "my cat has learnt to open the fridge. send help <<twitpic.com/c4tfr1dg3>>", { time: "2h", hideName: "Luca" }],
+      ["Luca", "my cat has learnt to open the fridge. send help <<twitpic.com/c4tfr1dg3>>", { time: "2h" }],
       ["Rose", "Table read done. Coffee count: four. Scenes I cried in: also four", { time: "3h" }]
     ]
   },

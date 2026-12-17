@@ -355,3 +355,11 @@ footer a:hover, footer a:focus { color: #e8cfa0; }
   .fbk-two, .kd-tool { grid-template-columns: minmax(0, 1fr); }
   .kd-tool > div + div { border-left: 0; border-top: 1px solid var(--box-edge); }
 }
+
+/* "Use the full width" on the tools (wide.js): only on screens wide enough for it to matter */
+.wide-switch { display: none; margin: 0; text-align: right; font-size: 0.85em; }
+.wide-switch label { cursor: pointer; }
+@media (min-width: 1100px) {
+  .wide-switch { display: block; }
+  html.wide main.tool-wide { max-width: none; padding-left: max(24px, 2vw); padding-right: max(24px, 2vw); }
+}

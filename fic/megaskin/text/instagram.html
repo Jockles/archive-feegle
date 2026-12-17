@@ -60,7 +60,7 @@
         <span class="avatar">
           <span class="pfp pfp-luca"></span>
         </span>
-        <span class="ig-story-name">luca.grams</span>
+        <span class="ig-story-name">HockeyHaas</span>
       </p>
       <p class="ig-story">
         <span class="avatar">
@@ -339,7 +339,7 @@
         &lt;span class="avatar"&gt;
           &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
         &lt;/span&gt;
-        &lt;span class="ig-story-name"&gt;luca.grams&lt;/span&gt;
+        &lt;span class="ig-story-name"&gt;HockeyHaas&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="ig-story"&gt;
         &lt;span class="avatar"&gt;
@@ -676,7 +676,7 @@
         <span class="avatar">
           <span class="pfp pfp-luca"></span>
         </span>
-        <span class="ig-story-name">luca.grams</span>
+        <span class="ig-story-name">HockeyHaas</span>
       </p>
       <p class="ig-story">
         <span class="avatar">
@@ -712,7 +712,7 @@
     &lt;span class="avatar"&gt;
       &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
     &lt;/span&gt;
-    &lt;span class="ig-story-name"&gt;luca.grams&lt;/span&gt;
+    &lt;span class="ig-story-name"&gt;HockeyHaas&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="ig-story"&gt;
     &lt;span class="avatar"&gt;
@@ -1309,7 +1309,7 @@
             <span class="avatar">
               <span class="pfp pfp-luca"></span>
             </span>
-            <span class="who"><span class="handle pfp-luca"><span class="hide">luca.grams</span></span></span><span class="hide"> </span>
+            <span class="who"><span class="handle pfp-luca"><span class="hide">HockeyHaas</span></span></span><span class="hide"> </span>
             <span class="ig-person-name">Luca Haas</span>
           </p>
           <p class="ig-person">
@@ -1382,7 +1382,7 @@
       &lt;span class="avatar"&gt;
         &lt;span class="pfp pfp-luca"&gt;&lt;/span&gt;
       &lt;/span&gt;
-      &lt;span class="who"&gt;&lt;span class="handle pfp-luca"&gt;&lt;span class="hide"&gt;luca.grams&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
+      &lt;span class="who"&gt;&lt;span class="handle pfp-luca"&gt;&lt;span class="hide"&gt;HockeyHaas&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
       &lt;span class="ig-person-name"&gt;Luca Haas&lt;/span&gt;
     &lt;/p&gt;
     &lt;p class="ig-person"&gt;
@@ -1649,7 +1649,7 @@
 
 <h4>A Private Account</h4>
 
-<p>A private account gets a padlock straight after the name (after the verified tick, if there is one), and its posts can't be reposted, so the repost button is faded out. Kip's art account in the feed at the top of the chapter is private:</p>
+<p>A private account gets a padlock straight after the name, and its posts can't be reposted, so the repost button is faded out. Kip's art account in the feed at the top of the chapter is private:</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
@@ -1703,6 +1703,60 @@
 <pre><code>&lt;p class="stat reposts locked"&gt;&lt;span class="ic ic-repost"&gt;&amp;#8635;&lt;/span&gt;&lt;span class="hide"&gt; (can't be reposted)&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <p>The padlock is dark grey in light mode and light grey in dark mode, and the faded button is see-through in both.</p>
+
+<p>The padlock can come from a character's profile too, with no extra HTML, so you only set it up once and it shows on every post from that account. One line in the profile puts it straight after the handle, in posts and in the <code>chat-name</code> of Instagram DMs:</p>
+
+<pre><code>#workskin .ig .who:has(&gt; .handle.pfp-rose)::after, #workskin .igdm .chat-name:has(&gt; .handle.pfp-rose)::after { content: ""; }</code></pre>
+
+<p>It's only a picture, so for readers with the workskin off, add it to the hidden handle: <code>&lt;span class="hide"&gt;rosie.after.dark (private account)&lt;/span&gt;</code>.</p>
+
+<p>Rose's private account, <code>acc-private</code>, has the line in her profile (see <a href="core-css.html#heading">More Than One Account on the Same App</a>):</p>
+
+<div class="ig-feed app">
+  <div class="app-screen">
+    <div class="mob ig post">
+      <p class="top">
+        <span class="menu ic ic-ig-lines">&#8801;</span>
+        <span class="avatar"><span class="hide">Profile picture </span>
+          <span class="pfp pfp-rose acc-private"></span>
+        </span><span class="hide">, </span>
+        <span class="who"><span class="handle pfp-rose acc-private"><span class="hide">rosie.after.dark (private account)</span></span></span><span class="hide"> - </span>
+        <span>Ottawa, Ontario</span>
+      </p>
+      <p class="photo square"><span class="img-desc">[A blurry photo of a rink from the very top row, with a hot dog in the corner]</span></p>
+      <div class="stats">
+        <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 41<span class="hide"> likes</span></p>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span> 4<span class="hide"> comments</span></p>
+        <p class="stat reposts locked"><span class="ic ic-repost">&#8635;</span><span class="hide"> (can't be reposted)</span></p>
+        <p class="stat shares"><span class="ic ic-share">&#10148;</span><span class="hide"> Share</span></p>
+      </div>
+      <p class="caption"><b>rosie.after.dark</b> cheapest seats in the house and still the best night of my week</p>
+      <p class="time">2 hours ago</p>
+    </div>
+  </div>
+</div>
+
+<details><summary>The full HTML for this example</summary>
+<pre><code>&lt;div class="mob ig post"&gt;
+  &lt;p class="top"&gt;
+    &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
+    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="pfp pfp-rose acc-private"&gt;&lt;/span&gt;
+    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="who"&gt;&lt;span class="handle pfp-rose acc-private"&gt;&lt;span class="hide"&gt;rosie.after.dark (private account)&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span&gt;Ottawa, Ontario&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;p class="photo square"&gt;&lt;span class="img-desc"&gt;[A blurry photo of a rink from the very top row, with a hot dog in the corner]&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="stats"&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 41&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt; 4&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat reposts locked"&gt;&lt;span class="ic ic-repost"&gt;&amp;#8635;&lt;/span&gt;&lt;span class="hide"&gt; (can't be reposted)&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat shares"&gt;&lt;span class="ic ic-share"&gt;&amp;#10148;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="caption"&gt;&lt;b&gt;rosie.after.dark&lt;/b&gt; cheapest seats in the house and still the best night of my week&lt;/p&gt;
+  &lt;p class="time"&gt;2 hours ago&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</details>
 
 <h4>Profile Picture and Stories Ring</h4>
 
@@ -3492,6 +3546,49 @@
     &lt;span&gt;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
+
+<h4>Wallpapers</h4>
+
+<p>Instagram lets people pick a background for a chat. Add a <code>bg-</code> word to the chat's top line, like <code>&lt;div class=&quot;mob igdm theme-dark bg-dusk&quot;&gt;</code>. They're the same wallpapers as WhatsApp's, so one word works in iMessage, WhatsApp, Twitter/X DMs and Instagram DMs:</p>
+
+<div class="mob igdm theme-dark bg-dusk">
+  <div class="mob-body">
+    <p class="mob-sys">Today 23:48</p>
+    <p class="msg in"><span class="hide"><em>Shane:</em> </span>can't sleep</p>
+    <p class="edited out">Edited</p>
+    <p class="msg out"><span class="hide"><em>Ilya:</em> </span>me neither. come over</p>
+    <p class="status">Seen</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob igdm theme-dark bg-dusk"&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;p class="mob-sys"&gt;Today 23:48&lt;/p&gt;
+    &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;can't sleep&lt;/p&gt;
+    &lt;p class="edited out"&gt;Edited&lt;/p&gt;
+    &lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;me neither. come over&lt;/p&gt;
+    &lt;p class="status"&gt;Seen&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>On a wallpaper, the small grey words, like the date line, "Edited" and "Seen", sit on a see-through box so they can be read on any colour or picture. Shared stories get one too.</p>
+
+<details>
+<summary>Options: all the wallpapers you can pick</summary>
+
+<ul>
+  <li>Plain colours: <code>bg-beige</code>, <code>bg-white</code>, <code>bg-sage</code>, <code>bg-sky</code>, <code>bg-blush</code>, <code>bg-lilac</code>, <code>bg-slate</code>, <code>bg-navy</code>, <code>bg-forest</code>, <code>bg-plum</code>, <code>bg-black</code></li>
+  <li>Gradients: <code>bg-sunset</code>, <code>bg-ocean</code>, <code>bg-night</code>, <code>bg-dusk</code></li>
+  <li>Your own pictures: <code>bg-image1</code>, <code>bg-image2</code> and <code>bg-image3</code>. A picture has to be linked from the web, so it's set up in the CSS, and <a href="core-css.html#heading">Chat Wallpapers</a> explains how.</li>
+</ul>
+
+<p><strong>Note:</strong> a wallpaper covers the light or dark theme's background, so pick a pale one for <code>theme-light</code> and a dark one for <code>theme-dark</code>. The bubbles and text keep their theme colours on top of it.</p>
+
+<p>A phone owner's wallpaper from their profile (see <a href="core.html#heading">Character Profiles</a>) works here too: add <code>#workskin .mob.igdm.pov-yuna</code> to the start of their wallpaper line, with a comma after it.</p>
+
+<p>For a picture you only want behind one chat, put <code>&lt;p class=&quot;chat-wall&quot;&gt;&lt;img src=&quot;LINK&quot; alt=&quot;&quot;&gt;&lt;/p&gt;</code> as the very first thing in the chat, before the header. It needs no CSS of your own, and the small grey words get their boxes on it too.</p>
+
+</details>
 
 <h3>A Part on Its Own</h3>
 

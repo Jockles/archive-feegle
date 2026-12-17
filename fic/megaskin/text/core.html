@@ -402,11 +402,25 @@
 <p>Each chat container's size is separate, so you can mix phone-width and full-width chats in one fic if that takes your fancy.</p>
 
 <details>
+<summary>Options: three-quarter width (window)</summary>
+
+<p>The email boxes have a third size, <code>window</code>, which makes the box three quarters of the page wide, so it looks like it's open on a computer (see <a href="email.html#s22-3">Window Size</a>). It's only built into the email apps, but you can give any app the same size with one extra rule in your skin. Swap <code>imsg</code> for the app you want, then add <code>window</code> to its container:</p>
+
+<pre><code>#workskin .mob.imsg.window { width: 380px; min-width: 75%; max-width: 100%; }</code></pre>
+
+<pre><code>&lt;div class="mob imsg window"&gt;&lt;/div&gt;</code></pre>
+
+<p>Same warning as <code>wide</code>: apart from Discord and the emails, nothing has been made to work at anything other than phone width, so things might look a bit weird.</p>
+</details>
+
+<details>
 <summary>Options: Discord at full width</summary>
 
-<p>Discord is the one app that's used on a computer as much as a phone, so it's the only skin that's optimised for working full width:</p>
+<p>Discord is the only app which looks almost identical on the app and on mobile, so it's the only one that's optimised to work at full width. The original skin that I used as reference from <a href="https://archiveofourown.org/works/42027846">BookKeep</a> defaulted to full width and resized small very smoothly, so I've largely kept their css settings. That said, there may be some parts that still don't quite look right at full width, such as all the gubbins associated with calling that I've added on top of BookKeep's work. There's more detail about all of that in <a href="discord.html">the Discord chapter</a>.</p>
 
-<pre><code>&lt;div class="mob dc wide"&gt;&lt;/div&gt;
+<p>Add <code>wide</code> to the container:</p>
+
+<pre><code>&lt;div class="mob dc"&gt;&lt;/div&gt;
 &lt;div class="mob dc wide"&gt;&lt;/div&gt;</code></pre>
 
 <p>Here's the same Discord chat both ways:</p>
@@ -948,14 +962,14 @@
 <div class="mob imsg">
   <p class="footer">
     <span class="plus">+</span><span class="hide"> </span>
-    <span class="msgbar typed">I miss<span class="hide"> </span><span class="mic ic ic-mic">&#127908;</span></span>
+    <span class="msgbar typed">We didn't even kiss<span class="hide"> </span><span class="mic ic ic-mic">&#127908;</span></span>
   </p>
 </div>
 
 <pre><code>&lt;div class="mob imsg"&gt;
   &lt;p class="footer"&gt;
     &lt;span class="plus"&gt;+&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-    &lt;span class="msgbar typed"&gt;I miss&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="mic ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="msgbar typed"&gt;We didn't even kiss&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="mic ic ic-mic"&gt;&amp;#127908;&lt;/span&gt;&lt;/span&gt;
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
@@ -1051,7 +1065,7 @@
 <details>
 <summary>Options: changing the ten colours</summary>
 
-<p>The colours for <code>colour1</code> to <code>colour10</code> are set once in the core CSS and shared with every app, so you can change them there.</p>
+<p>The colours for <code>colour1</code> to <code>colour10</code> are set once in the core CSS and shared with every app, so you can change them there. You can't use HTML to set a custom colour, so by having some presets in the workskin you have a little palette available to you so you never have to mess with the CSS. <a href="core-css.html#s3-20"><em>The Ten Colours</em></a> shows you how you can edit or add to this list if you want to have your own palette of colours. If you're using the fic builder, it only has the 10 built in colours.</p>
 
 </details>
 
@@ -1143,6 +1157,8 @@
 
 <p>To make your own, copy Stan's block, change <code>stan</code> to your character's name everywhere in it, and fill in their details. Don't need a line? Delete it. Swap Stan's picture link for your character's, using a link that ends in <code>.jpg</code>, <code>.png</code> or <code>.gif</code> - AO3 is fussy about picture links in CSS. For a plain coloured circle instead, use <code>background-color: #7d4fb0;</code>, like Yuna's.</p>
 
+<p>Every option a profile can have is written out by hand, a line at a time, in <a href="building-a-profile.html">Building a Profile</a>.</p>
+
 <p>The profiles from this tutorial's examples - Stan, Yuna, Zim, Holster, Hayden, Rose, Shane and Ilya, plus Luca, who uses every option there is, with a note on each line - are taken out of the skin, so it starts clean for your own characters. They're in their own file, <a href="css/example-profiles.css">example-profiles.css</a>. To test with them, paste that file at the end of your skin, after everything else, and the examples in these chapters will show with their pictures and names. Delete them again, or just the ones you don't need, before you post.</p>
 
 <details>
@@ -1151,8 +1167,22 @@
 <p>Most characters only need the six lines above. These are for characters who are different somewhere, and Luca's profile has an example of each one, so you can see how to add them to your own.</p>
 
 <ul>
-  <li><strong>A different picture, name or handle on one app:</strong> add a line with the app in it. <code>#workskin .tw .pfp.pfp-luca { background-image: url(LINK); }</code> gives Luca a different picture on Twitter/X only, and <code>#workskin .tw .name.pfp-luca::before { content: &quot;Luca | cat dad&quot;; }</code> gives him a different name there.</li>
-  <li><strong>A picture that changes partway through the fic:</strong> give each new picture an <code>alt-pfp</code> name, like <code>alt-pfp1</code> and <code>alt-pfp2</code>, with its own line in the profile, and add that name in your HTML from the point the picture changes: <code>&lt;span class=&quot;pfp pfp-luca alt-pfp1&quot;&gt;&lt;/span&gt;</code>. Everything before that point keeps the old picture.</li>
+  <li><strong>A different picture, name or handle on one app:</strong> add a line with the app in it. <code>#workskin .tw .pfp.pfp-luca { background-image: url(LINK); }</code> gives Luca a different picture on Twitter/X only, and <code>#workskin .tw .name.pfp-luca::before { content: &quot;Luca Haas | Ottawa Centaurs&quot;; }</code> gives him a different name there.</li>
+  <li><strong>Generic alts:</strong> a whole other look for a character that works in every app: a new picture (or a circle with initials), a different name, handle or name colour. Give each one <code>alt-</code> and a name, like <code>alt-1</code>, <code>alt-2</code>, or one you'll remember, like <code>alt-juniors</code>. Fill in only what's different, and add it next to the profile class from the point it changes: <code>&lt;span class=&quot;pfp pfp-luca alt-juniors&quot;&gt;&lt;/span&gt;</code>. Luca's <code>alt-juniors</code> has a new picture, name, handle and name colour, a second name colour for dark mode, and no blue tick:
+<pre><code>#workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
+#workskin .pfp.pfp-luca.alt-juniors::before { display: none; }
+#workskin .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }
+#workskin .handle.pfp-luca.alt-juniors::after { content: "eismannluca"; }
+#workskin .wa .who.pfp-luca.alt-juniors, #workskin .wa .quote:has(.pfp-luca.alt-juniors) b, #workskin .dc .who.pfp-luca.alt-juniors, #workskin .dc .chat-name.pfp-luca.alt-juniors { color: #797979; }
+#workskin .wa .quote:has(.pfp-luca.alt-juniors) { border-left-color: #797979; }
+#workskin .wa.theme-dark .who.pfp-luca.alt-juniors, #workskin .wa.theme-dark .quote:has(.pfp-luca.alt-juniors) b, #workskin .dc.theme-dark .who.pfp-luca.alt-juniors, #workskin .dc.theme-dark .chat-name.pfp-luca.alt-juniors { color: #d783ff; }
+#workskin .wa.theme-dark .quote:has(.pfp-luca.alt-juniors) { border-left-color: #d783ff; }
+#workskin .tw .who .name.pfp-luca.alt-juniors::after, #workskin .tw-reply .who .name.pfp-luca.alt-juniors::after, #workskin .twdm .chat-name .name.pfp-luca.alt-juniors::after { background-image: none; padding-right: 0; }</code></pre>
+Everything before that point has no <code>alt-</code> name, so it keeps the main profile. The older <code>alt-pfp1</code> names still work. In the Fic Builder, putting "Luca: juniors" in a chat's More &gt; Generic alts adds it to everything of Luca's in that chat for you.</li>
+  <li><strong>A name colour for dark mode:</strong> a second name colour for dark WhatsApp and Discord chats, for a colour that's hard to read on black. Add <code>.theme-dark</code> after the app class. Hayden's blue is lighter in the dark:
+<pre><code>#workskin .wa.theme-dark .who.pfp-hayden, #workskin .wa.theme-dark .quote:has(.pfp-hayden) b, #workskin .dc.theme-dark .who.pfp-hayden, #workskin .dc.theme-dark .chat-name.pfp-hayden { color: #8eaaf0; }
+#workskin .wa.theme-dark .quote:has(.pfp-hayden) { border-left-color: #8eaaf0; }</code></pre>
+In the Profile Maker, tick "Different in dark mode" next to the name colour.</li>
   <li><strong>Saved as:</strong> what the other characters have them saved as on their phones. <code>#workskin .pov-ilya .name.pfp-shane::before { content: &quot;Jane&quot;; }</code> makes Shane show up as Jane on Ilya's phone. It goes in the profile of the person being named, so everything about how Shane shows up is in Shane's block. A picture works the same way: <code>#workskin .pov-shane .pfp.pfp-rose { background-image: url(...); }</code> gives Rose a different picture on Shane's phone. So do initials: <code>#workskin .pov-ilya .pfp.pfp-shane::before { content: &quot;J&quot;; }</code> puts a J in Shane's circle on Ilya's phone. Initials only show when there's no picture, so for a contact saved without a photo, take the picture away and give the circle a colour too: <code>#workskin .pov-ilya .pfp.pfp-shane { background-image: none; background-color: #3a7bd5; color: #000000; }</code>. For <code>color</code>, use black or white, whichever is easier to read on that colour. A character with no profile needs none of this: their initials are typed in the circle, so type what that phone shows.</li>
   <li><strong>Emojis in a name:</strong> an emoji (or any other special character, like an accented letter) in a name, saved-as name, handle or tag goes into the CSS as a <code>\</code> and then the emoji's code. To find the code, search for the emoji on a site like <a href="https://emojipedia.org/">Emojipedia</a> and look for "Codepoints": &#127800; is U+1F338, so it goes in as <code>\1F338</code>. A space straight after the emoji is written <code>\20</code>, and then one ordinary space ends the code before the next word. Rose &#127800; Landry is:
 <pre><code>#workskin .name.pfp-rose::before { content: "Rose \1F338\20 Landry"; }</code></pre>
@@ -1165,6 +1195,7 @@ Some emojis are made of more than one code, like the rainbow flag &#127987;&#650
     <span class="who"><span class="name pfp-ilya acc-shanewife"><span class="hide">Shane Hollander's Wife &#127987;&#65039;&#8205;&#127752;&#128166;</span></span></span>
     <span class="tw-handle"><span class="handle pfp-ilya acc-shanewife"><span class="hide">@hollanderswife</span></span></span>
     <span class="time">· 4m</span>
+    <span class="label pfp-ilya acc-shanewife"></span>
   </p>
   <p class="text">he did the little hair flip after the goal. I am not ok</p>
 </div>
@@ -1176,13 +1207,18 @@ Some emojis are made of more than one code, like the rainbow flag &#127987;&#650
     &lt;span class="who"&gt;&lt;span class="name pfp-ilya acc-shanewife"&gt;&lt;span class="hide"&gt;Shane Hollander's Wife &amp;#127987;&amp;#65039;&amp;#8205;&amp;#127752;&amp;#128166;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
     &lt;span class="tw-handle"&gt;&lt;span class="handle pfp-ilya acc-shanewife"&gt;&lt;span class="hide"&gt;@hollanderswife&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
     &lt;span class="time"&gt;· 4m&lt;/span&gt;
+    &lt;span class="label pfp-ilya acc-shanewife"&gt;&lt;/span&gt;
   &lt;/p&gt;
   &lt;p class="text"&gt;he did the little hair flip after the goal. I am not ok&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 </li>
-  <li><strong>Initials:</strong> a profile can put initials in the circle instead of a picture. <code>#workskin .pfp.pfp-holster::before { content: &quot;AB&quot;; }</code> gives Holster's circle "AB".</li>
-  <li><strong>Their phone:</strong> a wallpaper for WhatsApp chats on their phone - a colour, or a picture with <code>background-image</code>.</li>
-  <li><strong>More than one account on the same app:</strong> a private account, a burner, a fan account, or a second email address for work. Give each extra account a name starting with <code>acc-</code>, like <code>acc-private</code> or <code>acc-burner</code>, with its own lines in the profile, and add that name in your HTML whenever that account turns up. Rose has a private Instagram, and Ilya has two extra Twitter/X accounts.</li>
+  <li><strong>Initials:</strong> a profile can put initials in the circle instead of a picture. <code>#workskin .pfp.pfp-holster::before { content: &quot;AB&quot;; }</code> gives Holster's circle "AB". Any picture can be a circle instead, even on one app or for one account: swap its <code>background-image</code> for <code>background-image: none; background-color: #3b5ea8;</code> and give it its own initials. In the Profile Maker, every picture has a Pic or Circle choice, and a circle with no initials uses the character's own.</li>
+  <li><strong>Their phone:</strong> a wallpaper for iMessage, WhatsApp, Twitter/X DM and Instagram DM chats on their phone - a colour, or a picture with <code>background-image</code>.</li>
+  <li><strong>More than one account on the same app:</strong> a private account, a burner, a fan account, or a second email address for work. Give each extra account a name starting with <code>acc-</code>, like <code>acc-private</code> or <code>acc-burner</code>, with its own lines in the profile, and add that name in your HTML whenever that account turns up. Rose has a private Instagram, and Ilya has two extra Twitter/X accounts. An account on more than one app, like a fan account on Twitter/X and Instagram? Make it a generic alt instead: it works in every app.</li>
+  <li><strong>A generic alt with an extra account:</strong> the two can go together, like <code>alt-juniors acc-discord</code> for the Discord account Luca had in his juniors years. The Profile Maker doesn't make these, so write the lines by hand at the end of the profile: the app, then the profile, the alt and the account, all joined up:
+<pre><code>#workskin .dc .pfp.pfp-luca.alt-juniors.acc-discord { background-image: url(LINK); }
+#workskin .dc .name.pfp-luca.alt-juniors.acc-discord::before { content: &quot;juniors_luca&quot;; }</code></pre>
+In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-juniors acc-discord&quot;&gt;&lt;/span&gt;</code>. Keep the app (<code>.dc</code>) in the line, or the account's own Discord lines can win instead. Anything you leave out comes from the account's own lines, then the alt, then the main profile.</li>
   <li><strong>Verified ticks:</strong> the blue tick after a name on Twitter/X, or after a handle on Instagram, can go in the profile too, so it follows that account everywhere. Each account can be different: Rose's main Instagram has a tick and her private one doesn't. You can still add a tick by hand instead, as each app's chapter shows.</li>
   <li><strong>Tumblr checkmarks:</strong> the coloured checkmarks after a Tumblr name can go in the profile too, so they follow that blog everywhere. The lines to copy are in <a href="tumblr.html#heading">Verified Ticks and the Follow Button</a>.</li>
 </ul>
@@ -1194,7 +1230,7 @@ Some emojis are made of more than one code, like the rainbow flag &#127987;&#650
 
 <ul>
   <li><strong>Picture:</strong> the colour or picture in their circle.</li>
-  <li><strong>Name colour:</strong> the colour of their name in WhatsApp groups and on Discord. Pick one that reads on both light and dark backgrounds.</li>
+  <li><strong>Name colour:</strong> the colour of their name in WhatsApp groups and on Discord. Pick one that reads on both light and dark backgrounds, or add a second colour for dark chats.</li>
   <li><strong>Name:</strong> their name, in quotes.</li>
   <li><strong>Handle:</strong> their handle, in quotes, used on every app. Leave off the @ and the u/ - Twitter/X adds the @ for you, and Reddit adds the u/.</li>
   <li><strong>Email:</strong> their email address, in quotes, for Gmail and the email window.</li>
@@ -1213,6 +1249,7 @@ Some emojis are made of more than one code, like the rainbow flag &#127987;&#650
   <li><strong>Email:</strong> <code>&lt;span class=&quot;email pfp-stan&quot;&gt;&lt;/span&gt;</code></li>
   <li><strong>Name colour:</strong> add <code>pfp-stan</code> to a WhatsApp or Discord <code>who</code> line.</li>
   <li><strong>Another account of theirs:</strong> add the account's <code>acc-</code> name, like <code>&lt;span class=&quot;handle pfp-ilya acc-burner&quot;&gt;&lt;/span&gt;</code> for Ilya's burner.</li>
+  <li><strong>A generic alt:</strong> add its <code>alt-</code> name from the point it changes, like <code>&lt;span class=&quot;name pfp-luca alt-juniors&quot;&gt;&lt;/span&gt;</code>.</li>
 </ul>
 
 <p>Each one shows what's in the profile for whichever app it's in. Here's Stan in every app he's on (he's not on Tumblr), all from the one profile:</p>
@@ -1240,6 +1277,7 @@ Some emojis are made of more than one code, like the rainbow flag &#127987;&#650
     <span class="who">Stan</span>
     <span class="tw-handle"><span class="handle pfp-stan"><span class="hide">@PuckStan</span></span></span>
     <span class="time">· 2h</span>
+    <span class="label pfp-stan"></span>
   </p>
   <p class="text">same picture everywhere now</p>
 </div>

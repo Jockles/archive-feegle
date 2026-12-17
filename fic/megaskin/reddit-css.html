@@ -23,10 +23,10 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=a160259f">
+  <link rel="stylesheet" href="../../style.css?v=62d8c9f1">
   <script src="../../theme.js?v=c50fd7c2"></script>
-  <link rel="stylesheet" href="megaskin.css?v=cf14b4b0" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=bc01ed86" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=ca8324a2" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=a8d87836" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -422,10 +422,17 @@
 #workskin .rd .tag { margin-left: 0.35em; font-size: 0.9em; font-weight: bold; }
 #workskin .rd .tag.op { color: #0a449b; }
 #workskin .rd .tag.mod { color: #01a816; }
+/* a user flair: a small label after someone's name (after OP or MOD), in a comment or a post's top line.
+   Typed in: &lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="flair"&gt;&lt;span class="hide"&gt;Flair: &lt;/span&gt;Habs fan&lt;/span&gt;
+   From a profile, for one subreddit: the same always-there label span as Twitter/X, &lt;span class="label pfp-luca"&gt;&lt;span class="hide"&gt; Flair: Habs fan&lt;/span&gt;&lt;/span&gt;,
+   with the subreddit's word (like flair-hockey) on the box. It shows nothing until the profile line
+   #workskin .flair-hockey .label.pfp-luca::after { content: "Habs fan"; } fills it, and that line can set a background-color and color too. */
+#workskin .rd .flair,
+#workskin .rd .label::after { display: inline-block; margin-left: 0.35em; padding: 0.05em 0.45em; border-radius: 4px; background-color: #e5ebee; color: #333d42; font-size: 0.9em; font-weight: normal; line-height: 1.3; white-space: nowrap; vertical-align: baseline; }
 #workskin .rd .comment &gt; .main { margin: 0; }
 #workskin .rd .comment &gt; .main p { margin: 0 0 0.6em 0; }</code></pre>
 
-<p>The comments start with a thick grey line under the post. Each reply is moved in and has a line down its left, and because a reply sits inside the comment it answers, every level adds another. The top line is small, with the name in bold and the time in grey. The tags are bold, blue for OP and green for MOD.</p>
+<p>The comments start with a thick grey line under the post. Each reply is moved in and has a line down its left, and because a reply sits inside the comment it answers, every level adds another. The top line is small, with the name in bold and the time in grey. The tags are bold, blue for OP and green for MOD. A user flair is a small grey label. One from a profile goes in a <code>label</code> span, and only its <code>::after</code> is drawn as the label, so nothing shows if there's no line for that subreddit.</p>
 
 <pre><code>/* the bottom row sits on the right: &lt;div class="bottom"&gt; with &lt;p class="menu"&gt; ⋮, &lt;p class="reply"&gt; Reply (its word shows at the first level only), &lt;p class="award"&gt;, and &lt;p class="votes"&gt; up, number, down &lt;/div&gt; */
 #workskin .rd .comment &gt; .bottom { display: flex; align-items: center; justify-content: flex-end; margin: 0.35em 0 0 0; color: #576f76; font-size: 0.82em; font-weight: bold; }
@@ -463,6 +470,8 @@
 #workskin .rd.theme-dark .comment &gt; .top .detail,
 #workskin .rd.theme-dark .comment &gt; .bottom { color: #8ba2ad; }
 #workskin .rd.theme-dark .rd-flair { background: #2a3236; }
+#workskin .rd.theme-dark .flair,
+#workskin .rd.theme-dark .label::after { background-color: #2a3236; color: #d7dadc; }
 #workskin .rd.theme-dark .stat,
 #workskin .rd.theme-dark .stat.votes .count { border-color: #2a3236; }
 #workskin .rd.theme-dark .votes.upvoted .count,
@@ -523,7 +532,7 @@
 #workskin .rd.theme-dark .ic.ic-rd-award { background-image: url(https://images.squidge.org/images/2026/12/04/rd-award-white.png); }
 #workskin .rd.theme-dark .ic.ic-rd-crosspost { background-image: url(https://images.squidge.org/images/2026/12/04/rd-crosspost-white.png); }</code></pre>
 
-<p>Each icon is a picture, with the typed symbol behind it pushed out of sight, so readers with the workskin off still see the symbol. Reddit's own arrows, award and crosspost have black and white versions. The pictures other apps use too, like the back arrow, search, the close cross, comment and reply, are set in the core, under <a href="core-css.html#s3-20">Icon Pictures</a>.</p>
+<p>Each icon is a picture, with the typed symbol behind it pushed out of sight, so readers with the workskin off still see the symbol. Reddit's own arrows, award and crosspost have black and white versions. The pictures other apps use too, like the back arrow, search, the close cross, comment and reply, are set in the core, under <a href="core-css.html#s3-21">Icon Pictures</a>.</p>
 
 <pre><code>/* your vote: a filled orange up arrow or a filled purple down arrow */
 #workskin .rd .votes.upvoted .ic.ic-rd-up,
@@ -541,7 +550,7 @@
 #workskin .rd.theme-dark .ic.ic-add { background-image: url(https://images.squidge.org/images/2026/12/02/ig16-add-white.png); }
 #workskin .rd.theme-dark .ic.ic-dropdown { background-image: url(https://images.squidge.org/images/2026/11/15/dropdown-white.png); }</code></pre>
 
-<p>Your vote swaps in a filled arrow: orange for up, purple for down. The rest are the skin's shared icons, black, or white on the bar and in the dark theme. The ones that other apps use in the same colour, like the white back arrow, search and menu on the bar, and the black comment, share and reply, are set in the core, under <a href="core-css.html#s3-20">Icon Pictures</a>.</p>
+<p>Your vote swaps in a filled arrow: orange for up, purple for down. The rest are the skin's shared icons, black, or white on the bar and in the dark theme. The ones that other apps use in the same colour, like the white back arrow, search and menu on the bar, and the black comment, share and reply, are set in the core, under <a href="core-css.html#s3-21">Icon Pictures</a>.</p>
 
 <pre><code>/* a pale bar: add pale-bar to the box (&lt;div class="mob rd pale-bar"&gt;) and the bar's words and icons turn black */
 #workskin .rd.pale-bar .header { color: #000000; }

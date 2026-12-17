@@ -23,10 +23,11 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Megaskin Fic-Builder">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=a160259f">
+  <link rel="stylesheet" href="../../style.css?v=62d8c9f1">
   <script src="../../theme.js?v=c50fd7c2"></script>
+  <script src="wide.js?v=1"></script>
   <link rel="stylesheet" href="megaskin.css?v=cbc89121">
-  <link rel="stylesheet" href="css/example-profiles.css?v=bc01ed86" id="fb-examples-file">
+  <link rel="stylesheet" href="css/example-profiles.css?v=b331020f" id="fb-examples-file">
   <style id="fb-examples"></style>
   <link rel="stylesheet" href="tutorial.css?v=17">
   <style id="fb-live"></style>
@@ -35,6 +36,7 @@
     .fb { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
     .fb-edit { flex: 1 1 460px; min-width: 0; }
     .fb-out { flex: 1 1 380px; min-width: 0; position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; }
+    @media (min-width: 1100px) { html.wide .fb { gap: 32px; } html.wide .fb-edit { flex: 3 1 460px; } html.wide .fb-out { flex: 2 1 380px; } }
     .fb fieldset { border: 1px solid var(--rule, #ccc); border-radius: 6px; margin: 0 0 16px; padding: 10px 14px 12px; min-width: 0; }
     .fb legend { font-weight: bold; padding: 0 4px; }
     /* the Translation, Easter egg and Fake link bar stays at the top while you scroll the chats, and a box you click in scrolls to just under it */
@@ -85,7 +87,32 @@
     .fb summary { cursor: pointer; font-size: 0.9em; }
     .fb #workskin summary { font-size: inherit; } /* the preview keeps the skin's own sizes */
     .fb-swatch { display: inline-block; width: 1.2em; height: 1.2em; border-radius: 50%; vertical-align: middle; margin-left: 4px; }
-    .fb-app { display: grid; grid-template-columns: 6em 1fr 1fr 1fr; gap: 4px; align-items: center; font-size: 0.85em; margin: 3px 0; }
+    .fb-radios { display: inline-flex; flex-wrap: wrap; gap: 0 8px; }
+    .fb .fb-radios label.ck { margin: 0; white-space: nowrap; }
+    .fb-swatch.fb-wall { width: 2.4em; height: 1.6em; border-radius: 4px; border: 1px solid var(--rule, #ccc); }
+    /* the parts of a profile, each under its own heading that opens on its own */
+    .fb-sec { margin: 8px 0; padding: 2px 0 4px; border-top: 1px solid rgba(128,128,128,0.35); }
+    .fb-sec > summary { cursor: pointer; padding: 5px 0; font-size: 0.85em; }
+    .fb-moreset { margin: 6px 0; }
+    .fb-moreset > summary { display: inline-block; cursor: pointer; list-style: none; padding: 4px 12px; border: 1px solid rgba(128,128,128,0.6); border-radius: 6px; font-size: 0.9em; }
+    .fb-moreset > summary::-webkit-details-marker { display: none; }
+    .fb-moreset > summary::before { content: "\25B8  "; }
+    .fb-moreset[open] > summary::before { content: "\25BE  "; }
+    .fb-sec > summary .hint { font-size: 0.85em; }
+    /* a profile's differences on one app: its own block, the app's name as the summary, labelled boxes that stack when narrow */
+    .fb-app { border: 1px solid rgba(128,128,128,0.35); border-radius: 6px; margin: 4px 0; padding: 2px 8px; font-size: 0.9em; }
+    .fb-app > summary { cursor: pointer; padding: 3px 0; }
+    .fb-app > summary .hint { font-size: 0.9em; }
+    .fb-app-f { display: grid; grid-template-columns: repeat(auto-fit, minmax(13em, 1fr)); gap: 0 12px; padding: 0 0 6px; }
+    .fb-app-f > div { min-width: 0; }
+    .fb-app-f .fb-app-look { grid-column: 1 / -1; }
+    .fb-app-f .fb-radios { display: flex; }
+    .fb-app-f label:not(.ck), .fb-app-f .tut-lab, .fb-lab { display: block; margin: 4px 0 2px; font-size: 0.9em; }
+    .fb-app-f .tut-lab label { display: inline; }
+    .fb-app-more { padding: 0 0 6px; }
+    .fb .fb-app-f .fb-row { flex-wrap: nowrap; align-items: center; }
+    .fb .fb-app-f .fb-row > input[type=text] { flex: 1 1 auto; min-width: 0; }
+    .fb .fb-app-f .fb-row > input[type=color] { flex: 0 0 3em; }
     .fb .fb-h { font-size: 1.45em; margin: 14px 0 4px; }
     .fb-group { border-left: 3px solid var(--rule, #ccc); padding: 0 0 2px 8px; margin: 8px 0; }
     .fb-group > summary { padding: 3px 0; }
@@ -169,7 +196,7 @@
       .fb label.ck { margin: 4px 14px 4px 0; }
     }
     .fb-preview { border: 1px dashed var(--rule, #ccc); padding: 10px; border-radius: 6px; }
-    @media (max-width: 860px) { .fb-out { position: static; max-height: none; } .fb-app { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 860px) { .fb-out { position: static; max-height: none; } }
   </style>
 </head>
 <body>
@@ -198,7 +225,8 @@
     <li><a href="../../about.html">About</a></li>
   </ul>
 </nav>
-<main>
+<main class="tool-wide">
+  <p class="wide-switch"><label><input type="checkbox" id="wide-switch" checked> Use the full width</label></p>
   <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
   <h2>Fic Builder</h2>
   <div class="tut-intro">
@@ -315,11 +343,11 @@
 <footer>
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
-<script src="profile-css.js?v=23"></script>
+<script src="profile-css.js?v=43"></script>
 <script src="skin-css.js?v=2"></script>
 <script src="class-names.js?v=27"></script>
-<script src="fic-builder-examples.js?v=136"></script>
-<script src="fic-builder.js?v=351"></script>
+<script src="fic-builder-examples.js?v=138"></script>
+<script src="fic-builder.js?v=377"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
