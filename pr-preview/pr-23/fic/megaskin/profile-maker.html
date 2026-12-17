@@ -1028,7 +1028,8 @@ Tutorial([
   $("piccol").addEventListener("input", function () { noPiccol = false; });
 
   function fill(text) {
-    var re = /\.(?:pfp|mob\.wa\.pov)-([a-z][a-z0-9-]*)/g, m;
+    // a profile is found by its pfp- rules, or by a phone wallpaper alone (pov-) in any app that has one
+    var re = new RegExp("\\.(?:pfp|mob\\.(?:" + MegaskinProfile.WALLS.join("|") + ")\\.pov)-([a-z][a-z0-9-]*)", "g"), m;
     found = [];
     var bare = text.replace(/\/\*[\s\S]*?\*\//g, "");
     while ((m = re.exec(bare))) if (found.indexOf(m[1]) < 0) found.push(m[1]);
