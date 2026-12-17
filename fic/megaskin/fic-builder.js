@@ -796,7 +796,7 @@
       } else if (link) {
         if (link.url.trim() && link.showUrl) inner.push('<p><span class="fake-link">' + esc(link.url.trim()) + "</span></p>");
         var lk = ['<div class="link-card">'];
-        var li = picUrl(link.img), vid = picUrl(link.video || "");
+        var li = picUrl(link.img), vid = embedUrl(picUrl(link.video || ""));
         if (vid) lk.push('  <div class="link-img video">', '    <p><iframe src="' + esc(vid) + '" frameborder="0" title="' + esc(link.title.trim()) + '"></iframe></p>' +
           (link.imgdesc.trim() ? '\n    <p class="video-desc">[' + esc(link.imgdesc.trim()) + "]</p>" : ""), "  </div>");
         else if (li) lk.push('  <p class="link-img' + (link.vidMode === "still" ? " video" : "") + '"><img src="' + esc(li) + '" alt="' + esc(link.alt) + '"></p>');
@@ -973,11 +973,20 @@
       return '<span class="dc-reaction' + (r.me ? " me" : "") + '">' + (img || esc(t(r.emoji))) + ' <span class="count">' + esc(t(r.count) || "1") + "</span></span>";
     }).join(" ") + '<span class="hide">]</span></p>';
   }
+  // a YouTube or Vimeo page link becomes the embed link those sites give (a page link in an iframe won't play)
+  function embedUrl(u) {
+    var x = String(u || ""), m = x.match(/^https?:\/\/(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^#]*?&)?v=|shorts\/|live\/)([\w-]{6,})/i) || x.match(/^https?:\/\/youtu\.be\/([\w-]{6,})/i);
+    if (m) return "https://www.youtube.com/embed/" + m[1];
+    m = x.match(/^https?:\/\/(?:www\.)?vimeo\.com\/(\d+)(?:\/([0-9a-f]{6,}))?(?=[/?#]|$)/i);
+    if (m) return "https://player.vimeo.com/video/" + m[1] + (m[2] ? "?h=" + m[2] : "");
+    return x;
+  }
   // a real video: its embed code (an iframe), a video file's link (a video tag), or any other link (an iframe)
   function dcVideoTag(src, title) {
     var x = t(src), m = x.match(/<(iframe|video)\b[^>]*?\ssrc="([^"]+)"/i);
     var url = picUrl(m ? m[2].replace(/&amp;/g, "&") : x); if (!url) return "";
     var kind = m ? m[1].toLowerCase() : /\.(mp4|webm|mov|m4v|ogv)([?#]|$)/i.test(url) ? "video" : "iframe";
+    if (kind === "iframe") url = embedUrl(url);
     return kind === "video" ? '<video src="' + esc(url) + '" controls title="' + esc(t(title) || "Video") + '"></video>' : '<iframe src="' + esc(url) + '" title="' + esc(t(title) || "Video") + '"></iframe>';
   }
   // WhatsApp's real video: the embed code's iframe, as the video sites give it, or a video tag for a video file
@@ -2900,7 +2909,7 @@
   }
   function twMedia(m, video, pics) {
     if (video && m.vidMode === "still") return twStill(m);
-    var v = video ? picUrl(m.vUrl) : "";
+    var v = video ? embedUrl(picUrl(m.vUrl)) : "";
     if (v) return ['<div class="photos video">', '  <p><iframe src="' + esc(v) + '" frameborder="0" title="' + esc(t(m.vTitle) || "Video") + '"></iframe></p>'].concat(
       t(m.vDesc) ? ['  <p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>"] : [], ["</div>"]); // the video in its own p, so AO3 keeps it where it is
     var ph = pics ? (m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); }).slice(0, 4) : [];
@@ -5483,6 +5492,7 @@
         var v = a.value.trim();
         if (a.name === "class") v = v.split(/\s+/).sort().join(" ");
         if (a.name === "href") v = v.replace(/^#t\d+$/, "#t"); // translations are numbered down the whole page
+        if (a.name === "src" && n.tagName === "IFRAME") v = embedUrl(v); // older HTML with a YouTube or Vimeo page link
         return a.name === "rel" ? "" : a.name + '="' + v + '"';
       }).filter(Boolean).sort().join(" ");
       var tag = n.tagName.toLowerCase();
