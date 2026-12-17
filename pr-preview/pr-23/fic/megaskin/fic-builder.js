@@ -304,7 +304,7 @@
       x.apps = x.apps || {};
     });
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", nopiccol: !d.piccolSet, initials: d.initials || "", namecol: hex.test(d.namecol) ? d.namecol : "#666666", namecoldarkon: hex.test(d.namecoldark), namecoldark: hex.test(d.namecoldark) ? d.namecoldark : "#9db4e8",
-      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, flairs: d.flairs || [], lock: d.lock || {}, twlabel: d.twlabel || "", twlabelicon: d.twlabelicon || "", wacol: d.wacol || "", wacoldark: d.wacoldark || "", alts: d.alts || [], extra: d.extra || "",
+      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, flairs: d.flairs || [], lock: d.lock || {}, twlabel: d.twlabel || "", twlabelicon: d.twlabelicon || "", wacolon: !!d.wacol, wacol: d.wacol || (hex.test(d.namecol) ? d.namecol : "#1f7aec"), wacoldarkon: !!d.wacoldark, wacoldark: d.wacoldark || d.wacol || "#53bdeb", alts: d.alts || [], extra: d.extra || "",
       saved: d.saved, accounts: d.accounts, wallcolon: !!d.wallcol, wallcol: d.wallcol || "#dfeaf6", wallpic: d.wallpic, walls: wallsBlank() };
     MP.WALLS.forEach(function (k) {
       var w = d.walls[k]; if (!w) return;
@@ -3190,7 +3190,7 @@
         ticks: altTicksOut(x.ticks), tbsq: triOut(x.tbsq), tbchecks: x.tbchecks || "", apps: altAppsOut(x), flairs: x.flairs || [], lock: x.lock, twlabel: x.twlabel, twlabelicon: x.twlabelicon };
     });
     return { name: c.name, slug: c.kind === "new" ? slugOf(c) : p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, namecoldark: p.namecoldarkon ? p.namecoldark : "", handle: p.handle,
-      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", wacol: p.wacol || "", wacoldark: p.wacoldark || "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, flairs: p.flairs || [], lock: p.lock || {}, twlabel: p.twlabel || "", twlabelicon: p.twlabelicon || "", alts: alts, saved: p.saved, extra: p.extra || "",
+      email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", wacol: p.wacolon ? p.wacol || "" : "", wacoldark: p.wacolon && p.wacoldarkon ? p.wacoldark || "" : "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, flairs: p.flairs || [], lock: p.lock || {}, twlabel: p.twlabel || "", twlabelicon: p.twlabelicon || "", alts: alts, saved: p.saved, extra: p.extra || "",
       // (whether an account's box is folded up isn't part of the profile)
       accounts: (p.accounts || []).map(function (x) { var o = {}; Object.keys(x).forEach(function (k) { if (k !== "open") o[k] = x[k]; }); return o; }),
       // older saved work has one WhatsApp wallpaper (wallcol, wallpic) and no walls
@@ -3254,6 +3254,8 @@
     "cast.N.prof.piccol": "The circle's colour with no picture, or while it loads. Their initials turn black or white, whichever reads better.",
     "cast.N.prof.namecol": "The colour of their name in WhatsApp groups and on Discord.",
     "cast.N.prof.namecoldarkon": "Optional. Tick it for a different name colour on dark phones, like a lighter blue that's easier to read there.",
+    "cast.N.prof.wacolon": "Optional. Tick it for a different name colour in WhatsApp group chats and replies.",
+    "cast.N.prof.wacoldarkon": "Optional. Tick it for a different WhatsApp name colour in dark mode.",
     "cast.N.prof.dccoldarkon": "Optional. Tick it for a different Discord name colour in dark mode.",
     "cast.N.prof.handle": "Their username on apps like Instagram and Tumblr, without the @.",
     "cast.N.prof.extra": "Your own CSS for this profile, written at the end of it as it is. Lines from a pasted profile that the boxes can't show are kept here.",
@@ -4041,28 +4043,49 @@
       var ah = ['<p class="hint">Only fill in what\'s different. A picture box can take a gradient too, like linear-gradient(135deg, #f6b26b, #e06666).</p>'], appSet = [];
       // each app in a block of its own: its name, then Look, Picture, Name and Handle with labels, stacked when the window is narrow.
       // An app with nothing different is folded up to one line
+      // the options only one app has go in that app's block, like the Profile Maker
+      var tk = c.prof.ticks || {}, pf = c.prof;
+      var appMore = function (k) {
+        var hh = [], ss = [];
+        if (k === "wa") {
+          hh.push('<div class="fb-row">' + field(Q + ".wacolon", "Different name colour on WhatsApp", { type: "check", re: true }) + field(Q + ".wacol", "", { type: "color", aria: "WhatsApp name colour" }) + "</div>");
+          if (pf.wacolon) hh.push('<div class="fb-row">' + field(Q + ".wacoldarkon", "WhatsApp name colour in dark mode", { type: "check" }) + field(Q + ".wacoldark", "", { type: "color", aria: "WhatsApp name colour in dark mode" }) + "</div>");
+          if (pf.wacolon) ss.push("name colour");
+        }
+        if (k === "dc") {
+          hh.push('<div class="fb-row">' + field(Q + ".dccolon", "Different name colour on Discord", { type: "check", re: true }) + field(Q + ".dccol", "", { type: "color" }) + "</div>");
+          if (pf.dccolon) hh.push('<div class="fb-row">' + field(Q + ".dccoldarkon", "Discord name colour in dark mode", { type: "check" }) + field(Q + ".dccoldark", "", { type: "color" }) + "</div>");
+          hh.push('<div class="fb-row">' + field(Q + ".dctag", "Discord server tag", { ph: "PUCK", cls: "fb-time" }) + field(Q + ".dctagemoji", "", { ph: "❤️", cls: "fb-emoji" }) +
+            field(Q + ".dctagpic", "", { type: "url", ph: "Or a picture link, in place of the emoji" }) + "</div>");
+          if (pf.dccolon) ss.push("name colour"); if (t(pf.dctag) || t(pf.dctagpic)) ss.push("server tag");
+        }
+        if (k === "tb") {
+          hh.push('<div class="fb-row">' + field(Q + ".tbsq", "Square Tumblr picture", { type: "check" }) + field(Q + ".tbchecks", "Tumblr checkmarks", { type: "select", options: [["", "None"], ["2", "2"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"]] }) + "</div>");
+          if (pf.tbsq) ss.push("square picture"); if (pf.tbchecks) ss.push("checkmarks");
+        }
+        if (k === "tw") {
+          hh.push('<div class="fb-row"><span>Blue tick:</span>' + field(Q + ".ticks.tw", "Twitter/X", { type: "check" }) + field(Q + ".ticks.twc", "Classic Twitter", { type: "check" }) + "</div>");
+          if (tk.tw || tk.twc) ss.push("blue tick");
+        }
+        if (k === "ig") {
+          hh.push('<div class="fb-row">' + field(Q + ".ticks.ig", "Blue tick on Instagram", { type: "check" }) + "</div>");
+          if (tk.ig) ss.push("blue tick");
+        }
+        return { h: hh.length ? '<div class="fb-app-more">' + hh.join("") + "</div>" : "", s: ss };
+      };
       MP.APPS.forEach(function (a) {
+        var more = appMore(a.key);
         var A = Q + ".apps." + a.key, x = c.prof.apps[a.key] || {}, look = x.look !== undefined ? x.look : x.colon ? "circle" : x.pic ? "pic" : "";
-        var set = [look === "pic" ? "own picture" : look === "circle" ? "circle" : "", t(x.name) ? "name" : "", !a.nohandle && t(x.handle) ? "handle" : ""].filter(Boolean);
+        var set = [look === "pic" ? "own picture" : look === "circle" ? "circle" : "", t(x.name) ? "name" : "", !a.nohandle && t(x.handle) ? "handle" : ""].filter(Boolean).concat(more.s);
         var open = !!(c.appOpen || {})[a.key];
         if (set.length) appSet.push(a.label);
         ah.push('<details class="fb-app"' + (open ? " open" : "") + ' data-open="' + P + ".appOpen." + a.key + '"><summary><b>' + a.label + '</b> <span class="hint">' + (set.length ? set.join(", ") : "same as the main profile") + "</span></summary>" +
           '<div class="fb-app-f"><div class="fb-app-look">' + field(A + ".look", "Picture", { type: "radio", re: true, aria: a.label + " picture", val: look, options: [["", "Same picture"], ["pic", "Pic"], ["circle", "Circle"]] }) + "</div>" +
           (look === "pic" ? "<div>" + field(A + ".pic", "Picture link", { type: "url", ph: "https://..." }) + "</div>" : "") +
           (look === "circle" ? '<div><span class="fb-lab">Circle colour and initials</span><div class="fb-row">' + field(A + ".col", "", { type: "color", aria: a.label + " circle colour" }) + field(A + ".ini", "", { ph: c.prof.initials && !c.prof.pic ? c.prof.initials : MP.initials(t(x.name) || nameOf(c)), cls: "fb-time", aria: a.label + " initials" }) + "</div></div>" : "") +
-          "<div>" + field(A + ".name", "Name", { ph: "Same as above" }) + "</div>" + (a.nohandle ? "" : "<div>" + field(A + ".handle", "Handle", { ph: "Same as above" }) + "</div>") + "</div></details>");
+          "<div>" + field(A + ".name", "Name", { ph: "Same as above" }) + "</div>" + (a.nohandle ? "" : "<div>" + field(A + ".handle", "Handle", { ph: "Same as above" }) + "</div>") + "</div>" + more.h + "</details>");
       });
-      ah.push('<div class="fb-row">' + field(Q + ".dccolon", "Different name colour on Discord", { type: "check", re: true }) + field(Q + ".dccol", "", { type: "color" }) + "</div>");
-      if (c.prof.dccolon) ah.push('<div class="fb-row">' + field(Q + ".dccoldarkon", "Discord name colour in dark mode", { type: "check" }) + field(Q + ".dccoldark", "", { type: "color" }) + "</div>");
-      ah.push('<div class="fb-row">' + field(Q + ".dctag", "Discord server tag", { ph: "PUCK", cls: "fb-time" }) + field(Q + ".dctagemoji", "", { ph: "❤️", cls: "fb-emoji" }) +
-        field(Q + ".dctagpic", "", { type: "url", ph: "Or a picture link, in place of the emoji" }) + "</div>");
-      ah.push('<div class="fb-row">' + field(Q + ".tbsq", "Square Tumblr picture", { type: "check" }) + field(Q + ".tbchecks", "Tumblr checkmarks", { type: "select", options: [["", "None"], ["2", "2"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"]] }) + "</div>");
-      ah.push('<div class="fb-row"><span>Blue tick:</span>' + field(Q + ".ticks.tw", "Twitter/X", { type: "check" }) + field(Q + ".ticks.twc", "Classic Twitter", { type: "check" }) + field(Q + ".ticks.ig", "Instagram", { type: "check" }) + "</div>");
-      var tk = c.prof.ticks || {};
-      if (c.prof.dccolon || t(c.prof.dctag) || t(c.prof.dctagpic)) appSet.push("Discord colour or tag");
-      if (c.prof.tbsq || c.prof.tbchecks) appSet.push("Tumblr square or checks");
-      if (tk.tw || tk.twc || tk.ig) appSet.push("blue tick");
-      h.push(sec("apps", "Differences on other apps", appSet.length ? appSet.join(", ") : "none", ah.join("")));
+      h.push(sec("apps", "Differences on other apps", appSet.length ? appSet.length + (appSet.length === 1 ? " app changed" : " apps changed") : "", ah.join("")));
       var wh = [], wallSet = [];
       if (!c.prof.walls) oldWalls(c.prof);
       [["imsg", "iMessage"], ["wa", "WhatsApp"], ["twdm", "Twitter/X DMs"], ["igdm", "Instagram DMs"]].forEach(function (a) {
