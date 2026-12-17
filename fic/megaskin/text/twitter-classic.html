@@ -464,7 +464,7 @@
 
 /* Videos in 2012-15 tweets. Twitter didn't have them then, so this isn't part of the module either.
    A still with a play button: &lt;p class="photos video"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt;
-   A real video: &lt;p class="photos video"&gt;&lt;iframe src="..."&gt;&lt;/iframe&gt;&lt;/p&gt; */
+   A real video: &lt;p class="photos video"&gt;&lt;iframe width="560" height="315" src="..."&gt;&lt;/iframe&gt;&lt;/p&gt; */
 #workskin .twc12 .photos.video:has(&gt; img) { display: table; position: relative; }
 
 #workskin .twc12 .photos.video:has(&gt; img)::after {
@@ -497,7 +497,7 @@
 
 <pre><code>&lt;p class="photos"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt;
 &lt;p class="photos video"&gt;&lt;img src="..." alt="Video: ..."&gt;&lt;/p&gt;
-&lt;p class="photos video"&gt;&lt;iframe src="..." frameborder="0" title="..."&gt;&lt;/iframe&gt;&lt;/p&gt;</code></pre>
+&lt;p class="photos video"&gt;&lt;iframe width="560" height="315" src="..." frameborder="0" title="..."&gt;&lt;/iframe&gt;&lt;/p&gt;</code></pre>
 
 </details>
 
@@ -1426,7 +1426,7 @@
 
 <p>For a video that actually plays, put the video's own embed code (its <code>iframe</code>) or a <code>video</code> tag inside the <code>photos video</code> in place of the picture. It gets the same rounded corners and border as a picture, in a wide 16:9 box, and no play button, because the video has its own:</p>
 
-<pre><code>&lt;p class="photos video"&gt;&lt;iframe src="..." frameborder="0" title="..."&gt;&lt;/iframe&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="photos video"&gt;&lt;iframe width="560" height="315" src="..." frameborder="0" title="..."&gt;&lt;/iframe&gt;&lt;/p&gt;</code></pre>
 
 <p>Readers with the workskin off may not be able to play it, so add a <code>video-desc</code> line straight after it saying what's in it: <code>&lt;p class="video-desc"&gt;[Video: ...]&lt;/p&gt;</code>. It only shows with the workskin off.</p>
 
@@ -1436,7 +1436,7 @@
   <p class="top"><span class="who">Hockey Fan</span> <span class="tw-handle">@hockeyfan</span></p>
   <p class="text">Ilya Rozanov you will always be famous to me</p>
   <p class="photos video vertical">
-    <iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"></iframe>
+    <iframe width="315" height="560" src="https://player.vimeo.com/video/1169167060?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"></iframe>
   </p>
   <p class="video-desc">[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]</p>
 </div>
