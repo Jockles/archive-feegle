@@ -1103,6 +1103,12 @@
 
 </details>
 
+<h3>The Row of Buttons Under a Post</h3>
+
+<pre><code>#workskin .stats { font-size: 1em; color: inherit; }</code></pre>
+
+<p>Every app styles its own row of buttons and numbers under a post (<code>stats</code>). This one line just keeps the text the same size and colour as the post around it, so each app starts from the same place.</p>
+
 <h3>Links That Go Nowhere</h3>
 
 <pre><code>#workskin .mob .fake-link,
@@ -1336,6 +1342,70 @@
   <li>Make as many as you like. Ilya has a second one, <code>acc-shanewife</code>, built the same way but for Instagram too, and Rose's private Instagram, <code>acc-private</code>, uses <code>.ig</code> and <code>.igdm</code> instead of the Twitter/X classes. An account on more than one app, like a fan account on Twitter/X and Instagram? Make it a generic alt instead: it works in every app, with no app classes to list. Yuna's work email, <code>acc-work</code>, is the same idea for an email address: <code>#workskin .email.pfp-yuna.acc-work::after { content: &quot;Yuna@HollanderHockey.com&quot;; }</code>.</li>
 </ul>
 
+<h4>Ticks and Padlocks from a Profile</h4>
+
+<pre><code>#workskin .mob span.handle.handle.handle.handle,
+#workskin .dc span.handle.handle.handle.handle,
+#workskin .mob span.name.name.name.name,
+#workskin .dc span.name.name.name.name,
+#workskin .mob span.email.email.email.email {
+  display: inline;
+  float: none;
+  margin: 0;
+  padding: 0;
+  font-size: 1em;
+  font-weight: inherit;
+  color: inherit;
+  opacity: 1;
+}
+
+#workskin .tw span.handle::before,
+#workskin .tw-reply span.handle::before,
+#workskin .twdm span.handle::before,
+#workskin .twc12 span.handle::before,
+#workskin .twc16 span.handle::before { content: "@"; }
+
+#workskin .post .who .name::after,
+#workskin .twdm .chat-name .name::after { content: ""; }
+
+#workskin .post .who .name::after,
+#workskin .twdm .chat-name .name::after,
+#workskin .ig .who .handle::after,
+#workskin .igdm .chat-name .handle::after { background-repeat: no-repeat; background-position: right center; background-size: 1em 1em; }
+
+#workskin .tw-handle:has(&gt; .handle.pfp-rose) ~ .time::before,
+#workskin .ig .who:has(&gt; .handle.pfp-rose)::after,
+#workskin .igdm .chat-name:has(&gt; .handle.pfp-rose)::after { content: ""; }
+
+#workskin .tw .time::before,
+#workskin .tw-reply .time::before,
+#workskin .twc12 .time::before,
+#workskin .twc16 .time::before,
+#workskin .ig .who::after,
+#workskin .igdm .chat-name::after {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin: 0 0.3em 0 0.3em;
+  vertical-align: -0.1em;
+  background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-light.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+#workskin .tw.theme-dark .time::before,
+#workskin .tw-reply.theme-dark .time::before,
+#workskin .tw-feed.theme-dark .time::before,
+#workskin .twc12.theme-dark .time::before,
+#workskin .twc16.theme-dark .time::before,
+#workskin .twc16-feed.theme-dark .time::before,
+#workskin .ig.theme-dark .who::after,
+#workskin .ig-feed.theme-dark .ig:not(.theme-light) .who::after,
+#workskin .igdm.theme-dark .chat-name::after { background-image: url(https://images.squidge.org/images/2026/11/15/dc-lock-dark.png); }</code></pre>
+
+<p>The first line makes a handle, name or email address look like the text around it, whatever it's sitting inside, and the second puts the @ in front of every handle on Twitter/X. Then come the verified tick and the padlock. These lines only set the size and place of the tick and padlock. The profile line turns them on for one account, and gives the tick its picture (see <a href="building-a-profile.html#app-settings">Settings that are app-specific</a>).</p>
+
 <h3>The Ten Colours</h3>
 
 <p>Every app uses the same ten colours, <code>colour1</code> to <code>colour10</code>, for its round picture circles and for people's names. They all live at the end of the core, so if you change a colour there, it changes in every app at once.</p>
@@ -1419,6 +1489,305 @@
   <li>The dark theme has a third set, lighter again, for reading on a dark background.</li>
   <li>One extra rule lightens Discord's <code>colour2</code> circle in the dark theme, because the original dark grey disappears into Discord's dark background.</li>
 </ul>
+
+</details>
+
+<h3>Parts Borrowed from Another App</h3>
+
+<p>Change the app on a chat's top line (<code>imsg</code>, <code>wa</code>, <code>igdm</code>, <code>twdm</code>, <code>dc</code>) and the whole chat changes app. The same goes for posts (<code>tw</code>, <code>twc12</code>, <code>twc16</code>, <code>ig</code>, <code>tb</code>). Not every app has every part, though: WhatsApp has a "Forwarded" line and iMessage doesn't, iMessage has a back arrow in the header and Twitter/X DMs don't. These rules give a plain look to a part in the apps that don't have their own, so nothing breaks when you swap.</p>
+
+<p>Here's one of them, the "Edited" line in the apps that have no look of their own for it:</p>
+
+<pre><code>#workskin .wa .edited,
+#workskin .igdm .edited,
+#workskin .twdm .edited { margin: 0.1em 0.6em 0.3em 0.6em; font-size: 0.7em; opacity: 0.65; }</code></pre>
+
+<details>
+<summary>The full CSS for borrowed chat parts</summary>
+
+<pre><code>#workskin .igdm div.msg &gt; p,
+#workskin .twdm div.msg &gt; p { margin: 0; }
+
+#workskin .imsg .time,
+#workskin .igdm .time,
+#workskin .twdm .time {
+  margin: 0.1em 0 0 0;
+  font-size: 0.7em;
+  text-align: right;
+  opacity: 0.65;
+}
+
+#workskin .wa .status,
+#workskin .dc .status {
+  margin: 0.1em 0.6em 0.3em 0.6em;
+  font-size: 0.7em;
+  text-align: right;
+  opacity: 0.65;
+}
+
+#workskin .wa .edited,
+#workskin .igdm .edited,
+#workskin .twdm .edited { margin: 0.1em 0.6em 0.3em 0.6em; font-size: 0.7em; opacity: 0.65; }
+
+#workskin .fwd { display: block; font-style: italic; }
+
+#workskin .imsg .reply,
+#workskin .wa .reply { margin: 0.5em 0.6em 0.1em 0.6em; font-size: 0.75em; opacity: 0.65; }
+
+#workskin .imsg .reply.out,
+#workskin .wa .reply.out,
+#workskin .wa .edited.out,
+#workskin .igdm .edited.out,
+#workskin .twdm .edited.out { text-align: right; }
+
+#workskin .imsg .quote {
+  display: table;
+  max-width: 70%;
+  margin: 0.2em 0;
+  padding: 0.3em 0.7em;
+  border-left: 3px solid;
+  border-radius: 0.5em;
+  background: rgba(128,128,128,0.15);
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
+#workskin .imsg .quote.out { margin-left: auto; }
+
+#workskin .imsg p.reply.in,
+#workskin .imsg p.reply.out,
+#workskin .imsg p.status.in,
+#workskin .imsg p.status.out,
+#workskin .imsg p.edited.in,
+#workskin .imsg p.edited.out,
+#workskin .wa p.reply.in,
+#workskin .wa p.reply.out,
+#workskin .wa p.status.in,
+#workskin .wa p.status.out,
+#workskin .wa p.edited.in,
+#workskin .wa p.edited.out { background: none; color: inherit; }
+
+#workskin .imsg p.quote.in,
+#workskin .imsg p.quote.out { background: rgba(128,128,128,0.15); color: inherit; }
+
+#workskin .wa .mob-body &gt; .quote,
+#workskin .wa .row &gt; .quote { display: table; max-width: 70%; }
+
+#workskin .wa .footer:has(&gt; .plus) { padding-left: 2.6em; }
+
+#workskin .wa .footer &gt; .plus {
+  position: absolute;
+  left: 0.5em;
+  top: 50%;
+  margin-top: -0.75em;
+  font-size: 1.4em;
+  line-height: 1.5em;
+}
+
+#workskin .igdm .footer &gt; .plus { flex: none; margin: 0 0.4em; font-size: 1.3em; }
+
+#workskin .wa .footer .mic.ic-mic { background-color: #00a884; }
+
+#workskin .twdm .mob-header &gt; span {
+  display: block;
+  font-size: 0.85em;
+  font-weight: normal;
+  opacity: 0.7;
+}
+
+#workskin .twdm .mob-header &gt; .back,
+#workskin .twdm .mob-header &gt; .btns,
+#workskin .twdm .mob-header &gt; .avatar,
+#workskin .twdm .mob-header &gt; .chat-name { font-size: 1em; font-weight: bold; opacity: 1; }
+
+#workskin .twdm .mob-header &gt; .avatar { display: flex; font-size: 0.85em; }
+
+#workskin .imsg .mob-header:has(&gt; .back),
+#workskin .imsg .mob-header:has(&gt; .btns) { position: relative; }
+
+#workskin .imsg .mob-header .chat-name { color: inherit; font-size: 1.18em; font-weight: bold; }
+
+#workskin .imsg .mob-header .back,
+#workskin .imsg .mob-header .btns {
+  position: absolute;
+  top: 50%;
+  margin-top: -0.6em;
+  color: #0a84ff;
+  font-size: 1.2em;
+  line-height: 1.2;
+}
+
+#workskin .imsg .mob-header .back { left: 0.8em; }
+
+#workskin .imsg .mob-header .btns { right: 0.8em; }
+
+#workskin .imsg .mob-header .back span,
+#workskin .imsg .mob-header .btns span { display: inline; color: inherit; font-size: 1em; }
+
+#workskin .imsg .mob-header .btns span~span { margin-left: 0.5em; }
+
+#workskin .imsg .avatar,
+#workskin .imsg .mob-header .avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  font-size: 0.72em;
+  font-weight: bold;
+  line-height: 1;
+}
+
+#workskin .imsg .avatar { background-color: #8e8e93; color: #000000; }
+
+#workskin .imsg .mob-header .avatar {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 0.25em auto;
+  font-size: 1em;
+}
+
+#workskin .imsg .row { position: relative; padding-left: 34px; }
+
+#workskin .imsg .row &gt; .avatar { position: absolute; left: 0; bottom: 0.2em; }
+
+#workskin .imsg .who .time,
+#workskin .wa .who .time,
+#workskin .igdm .who .time,
+#workskin .twdm .who .time {
+  display: inline;
+  float: none;
+  position: static;
+  margin: 0 0 0 0.4em;
+  padding: 0;
+  font-size: 0.9em;
+  font-weight: normal;
+  opacity: 0.7;
+}
+
+#workskin .imsg .reply .avatar,
+#workskin .wa .reply .avatar,
+#workskin .igdm .reply .avatar,
+#workskin .twdm .reply .avatar { display: none; }
+
+#workskin .imsg .link-card,
+#workskin .twdm .link-card {
+  display: block;
+  max-width: 75%;
+  margin: 0.2em 0;
+  border-radius: 0.8em;
+  background: rgba(128,128,128,0.15);
+  overflow: hidden;
+}
+
+#workskin .imsg .link-card.out,
+#workskin .twdm .link-card.out { margin-left: auto; }
+
+#workskin .imsg .link-card p,
+#workskin .twdm .link-card p { margin: 0; padding: 0.15em 0.7em; }
+
+#workskin .imsg .link-card .link-img,
+#workskin .twdm .link-card .link-img { padding: 0; }
+
+#workskin .imsg .link-img img,
+#workskin .twdm .link-img img { display: block; width: 100%; }
+
+#workskin .imsg .link-title,
+#workskin .twdm .link-title { font-weight: bold; }
+
+#workskin .imsg .link-desc,
+#workskin .igdm .link-desc,
+#workskin .twdm .link-desc,
+#workskin .imsg .link-url,
+#workskin .twdm .link-url,
+#workskin .dc .link-url { font-size: 0.85em; opacity: 0.7; }
+
+#workskin .imsg .reacts .count,
+#workskin .igdm .reacts .count,
+#workskin .twdm .reacts .count { margin-left: 0.3em; font-size: 0.9em; opacity: 0.7; }</code></pre>
+
+</details>
+
+<details>
+<summary>The full CSS for borrowed post parts</summary>
+
+<pre><code>#workskin .ig .text { display: block; padding: 0.15em 0.9em; }
+
+#workskin .tw .caption,
+#workskin .tw-reply .caption { display: block; margin: 0.2em 0 0.4em 0; }
+
+#workskin .twc12 .caption,
+#workskin .twc16 .caption { display: block; margin: 0.1em 0 0.25em 0; }
+
+#workskin .tb .caption { display: block; padding: 0.3em 0.9em 0.8em 0.9em; }
+
+#workskin .tw .top .menu,
+#workskin .tw-reply .top .menu,
+#workskin .twc12 .top .menu { float: right; margin-left: auto; opacity: 0.5; }
+
+#workskin .tw .menu.ic,
+#workskin .tw-reply .menu.ic,
+#workskin .twc12 .menu.ic,
+#workskin .twc16 .menu.ic:not(.ic-dropdown),
+#workskin .ig .menu.ic:not(.ic-ig-lines):not(.ic-more),
+#workskin .tb .menu.ic:not(.ic-more) {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  text-indent: 0;
+  background-image: none;
+}
+
+#workskin .tw .top .follow,
+#workskin .tw-reply .top .follow,
+#workskin .twc12 .top .follow,
+#workskin .twc16 .top .follow { margin-left: 0.3em; color: #1d9bf0; font-weight: bold; }
+
+#workskin .tw .top .follow::before,
+#workskin .tw-reply .top .follow::before,
+#workskin .twc12 .top .follow::before,
+#workskin .twc16 .top .follow::before { content: "\00b7\00a0"; color: #8899a6; font-weight: normal; }</code></pre>
+
+</details>
+
+<h3>One Part Per Line</h3>
+
+<p>AO3 turns the line breaks in your code into <code>&lt;br&gt;</code> tags. In most places that's harmless, but in a row of parts that sit side by side, like the top line of a post or a message bar, a <code>&lt;br&gt;</code> would push the next part onto a new line. This rule hides them in those rows, so you can write the code with each part on its own line and it still shows on one line:</p>
+
+<details>
+<summary>The full CSS</summary>
+
+<pre><code>#workskin .top &gt; br,
+#workskin .ig-person &gt; br,
+#workskin .row &gt; br,
+#workskin .ig-carousel-info &gt; br,
+#workskin .footer &gt; br,
+#workskin .igdm-post-btns &gt; br,
+#workskin .typing-indicator &gt; br,
+#workskin .voice &gt; br,
+#workskin .tb-row &gt; br,
+#workskin .call-bar &gt; br,
+#workskin .dc-profile-bar &gt; br,
+#workskin .call-video &gt; br,
+#workskin .status &gt; br,
+#workskin .call &gt; br,
+#workskin .avatars &gt; br,
+#workskin .dc-option &gt; br,
+#workskin .who &gt; br,
+#workskin .mob-header &gt; br,
+#workskin .avatar &gt; br,
+#workskin .photo &gt; br,
+#workskin .back &gt; br,
+#workskin .photo &gt; br,
+#workskin .voted &gt; br,
+#workskin .msgbar &gt; br,
+#workskin .gm-btns &gt; br,
+#workskin .gm-pfp-cell &gt; br,
+#workskin .btns &gt; br,
+#workskin .chat-name &gt; br { display: none; }</code></pre>
 
 </details>
 

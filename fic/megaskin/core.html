@@ -69,7 +69,8 @@
       <li><a href="#character-profiles">Character profiles</a> (<code>pfp-</code>), and <code>pov-</code> for a character's phone</li>
     </ul>
   </li>
-  <li><a href="#pictures">Pictures and formatting</a>: pictures, cropping them to fit boxes and circles (<code>landscape</code>), and extra space between paragraphs</li>
+  <li><a href="#shared">Parts every chat shares</a>: typing dots, voice messages, faces and chat wallpapers (<code>bg-</code>)</li>
+  <li><a href="#pictures">Pictures and formatting</a>: pictures, videos, photos in Facebook and Reddit posts, cropping them to fit boxes and circles (<code>landscape</code>), and extra space between paragraphs</li>
   <li><a href="#fake-links">Links that go nowhere</a> (<code>fake-link</code>)</li>
   <li><a href="#translations">Hover and tap translations</a>, and hidden easter eggs (<code>egg</code>), which also work in ordinary text outside a chat</li>
   <li><a href="#cursor">A flashing cursor</a> (<code>cursor</code>)</li>
@@ -1267,6 +1268,7 @@ Some emojis are made of more than one code, like the rainbow flag &#127987;&#650
 #workskin .dc .name.pfp-luca.alt-juniors.acc-discord::before { content: &quot;juniors_luca&quot;; }</code></pre>
 In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-juniors acc-discord&quot;&gt;&lt;/span&gt;</code>. Keep the app (<code>.dc</code>) in the line, or the account's own Discord lines can win instead. Anything you leave out comes from the account's own lines, then the alt, then the main profile.</li>
   <li><strong>Verified ticks:</strong> the blue tick after a name on Twitter/X, or after a handle on Instagram, can go in the profile too, so it follows that account everywhere. Each account can be different: Rose's main Instagram has a tick and her private one doesn't. You can still add a tick by hand instead, as each app's chapter shows.</li>
+  <li><strong>Padlocks:</strong> a private account's padlock on Twitter/X, Classic Twitter and Instagram can go in the profile too, with no extra HTML. One line turns it on wherever that account shows up (see <a href="building-a-profile.html#app-settings">Settings that are app-specific</a>).</li>
   <li><strong>Tumblr checkmarks:</strong> the coloured checkmarks after a Tumblr name can go in the profile too, so they follow that blog everywhere. The lines to copy are in <a href="tumblr.html#s18-3-2-3">Verified Ticks and the Follow Button</a>.</li>
 </ul>
 
@@ -1533,9 +1535,114 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 </details>
 
-<h3 id="pictures"><span id="s2-6"></span>2.6 Pictures and Formatting</h3>
+<h3 id="shared"><span id="s2-6"></span>2.6 Parts Every Chat Shares</h3>
 
-<h4 id="s2-6-1">2.6.1 Pictures and Alt Text</h4>
+<p>A few parts are built the same way in every chat app, so they live in the core. Each app still draws them its own way, so they look right wherever you put them.</p>
+
+<h4 id="s2-6-1">2.6.1 Typing Dots</h4>
+
+<p>The three dots that show someone is typing are a message with <code>typing-indicator</code> on it and three empty spans inside, so they belong to whoever is typing. Use <code>in</code> for someone else, and say who it is in a <code>hide</code> span for readers without the workskin:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <p class="msg out"><span class="hide"><em>Shane:</em> </span>call me?</p>
+    <p class="msg in typing-indicator">
+      <span class="hide"><em>Ilya</em> is typing...</span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="msg in typing-indicator"&gt;
+  &lt;span class="hide"&gt;&lt;em&gt;Ilya&lt;/em&gt; is typing...&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>Discord shows it as a line under the message bar instead (see <a href="discord.html#s24-2-4-2">Typing Indicator</a>).</p>
+
+<h4 id="s2-6-2">2.6.2 Voice Messages</h4>
+
+<p>A voice message is a message with <code>voice</code> on it, holding a <code>play</code> button, an empty <code>wave</code> span for the sound bars, and the <code>length</code>:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <p class="msg in voice">
+      <span class="hide"><em>Ilya:</em> [Voice message] </span>
+      <span class="play ic ic-play">&#9654;</span>
+      <span class="wave"></span>
+      <span class="length">0:14</span>
+    </p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="msg in voice"&gt;
+  &lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; [Voice message] &lt;/span&gt;
+  &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+  &lt;span class="wave"&gt;&lt;/span&gt;
+  &lt;span class="length"&gt;0:14&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>Readers can't hear it, so put what's said in the story around it, or in the <code>hide</code> span. In WhatsApp the time sits under the voice message in the same bubble, so <code>voice</code> goes on the bubble's first paragraph instead (see <a href="whatsapp.html#s6-3-10">Voice Messages</a>).</p>
+
+<h4 id="s2-6-3">2.6.3 Faces</h4>
+
+<p>Faces are little round pictures that overlap in a row, like the "Liked by" line on Instagram. Put a <code>face</code> span for each one inside a <code>faces</code> span. Each face can be initials with a colour, an uploaded picture, or a profile:</p>
+
+<div class="ig-feed app">
+  <div class="app-screen">
+    <div class="mob ig post">
+      <p class="counts liked-by"><span class="faces"><span class="face"><span class="pfp pfp-rose"></span></span><span class="face"><span class="pfp"><img src="https://images.squidge.org/images/2026/12/05/Cat2.jpg" alt="Profile picture of samthecat"></span></span><span class="face colour3">SC</span></span>Liked by <b><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></b> and <b>others</b></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;span class="faces"&gt;
+  &lt;span class="face"&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="face"&gt;&lt;span class="pfp"&gt;&lt;img src="..." alt="Profile picture of samthecat"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="face colour3"&gt;SC&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+
+<p>Where each app uses them is in its own chapter, like Instagram's <a href="instagram.html#s14-3-3">Liked By, With Faces</a>.</p>
+
+<h4 id="wallpapers"><span id="s2-6-4"></span>2.6.4 Chat Wallpapers</h4>
+
+<p>iMessage, WhatsApp, Twitter/X DMs and Instagram DMs can have a wallpaper behind the messages. Add a <code>bg-</code> word to the chat's top line:</p>
+
+<div class="mob imsg bg-sky">
+  <div class="mob-body">
+    <p class="msg in"><span class="hide"><em>Hayden:</em> </span>are we still going out?</p>
+    <p class="msg out"><span class="hide"><em>Shane:</em> </span>yes. Ilya is paying</p>
+    <p class="status">Delivered</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob imsg bg-sky"&gt;</code></pre>
+
+<p>There are fifteen built in: <code>bg-beige</code>, <code>bg-white</code>, <code>bg-sage</code>, <code>bg-sky</code>, <code>bg-blush</code>, <code>bg-lilac</code>, <code>bg-slate</code>, <code>bg-navy</code>, <code>bg-forest</code>, <code>bg-plum</code>, <code>bg-black</code>, and the gradients <code>bg-sunset</code>, <code>bg-ocean</code>, <code>bg-night</code> and <code>bg-dusk</code>. The small grey words between messages sit on a see-through box, so they can be read on any of them.</p>
+
+<details>
+<summary>Options: your own picture as a wallpaper</summary>
+
+<p>For a picture you use more than once, put its link in one of the <code>bg-image1</code>, <code>bg-image2</code> or <code>bg-image3</code> lines in the core CSS (see <a href="core-css.html#s3-16">Chat Wallpapers</a>), then add that word to the chat, like <code>&lt;div class="mob wa bg-image1"&gt;</code>.</p>
+
+<p>For a picture behind just one chat, put it in the HTML instead, as the first thing in the chat. It fills the chat and crops whatever doesn't fit:</p>
+
+<pre><code>&lt;div class="mob imsg"&gt;
+  &lt;p class="chat-wall"&gt;&lt;img src="..." alt=""&gt;&lt;/p&gt;
+  ...
+&lt;/div&gt;</code></pre>
+
+<p>A wallpaper can also go in a character's profile, so every chat on their phone gets it (see <a href="building-a-profile.html#backgrounds">Phone Backgrounds</a>).</p>
+
+</details>
+
+<h3 id="pictures"><span id="s2-7"></span>2.7 Pictures and Formatting</h3>
+
+<h4 id="s2-7-1">2.7.1 Pictures and Alt Text</h4>
 
 <p>Wherever a chat can show a picture, you add it with a normal picture tag. The picture has to be hosted somewhere else, and its link goes in <code>src</code>. Squidge.org is a great hosting platform that also lets you upload explicit images, and AO3 has a guide to some image hosting sites if you want more options.</p>
 
@@ -1543,7 +1650,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <p>Every picture needs alt text too - a short description for screen readers, which goes in <code>alt</code>. It's all explained in Alt Text, in the Accessibility section above, along with Video Descriptions for videos. Every example with a picture already has its alt text, so you can just swap in your own link and description.</p>
 
-<h4 id="videos"><span id="s2-6-2"></span>2.6.2 Videos</h4>
+<h4 id="videos"><span id="s2-7-2"></span>2.7.2 Videos</h4>
 
 <p>A video in a chat can be done two ways: a still with a play button, which is quick, or the real video, which takes a bit more effort. Both go in a message the same way as a photo, in a <code>photos one</code> box with <code>video</code> added to it.</p>
 
@@ -1586,7 +1693,25 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   &lt;iframe width="315" height="560" src="..." frameborder="0" title="..."&gt;&lt;/iframe&gt;
 &lt;/p&gt;</code></pre>
 
-<h4 id="s2-6-3">2.6.3 Pictures in Boxes and Circles</h4>
+<h4 id="s2-7-3">2.7.3 Photos in Facebook and Reddit Posts</h4>
+
+<p>Photos in Facebook and Reddit posts are laid out by the core too, so both apps share them. One photo keeps its own shape, and two, three or four go in a grid:</p>
+
+<div class="mob fb post">
+  <p class="photos two">
+    <span class="photo"><span class="img-desc">[Rose in her costume, thumbs up]</span></span>
+    <span class="photo"><span class="img-desc">[The snack table, nearly empty]</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="photos two"&gt;
+  &lt;span class="photo"&gt;...&lt;/span&gt;
+  &lt;span class="photo"&gt;...&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>There's also <code>portrait</code> for one tall photo, <code>tall</code> for the old three-photo layout, a <code>carousel</code> that readers can swipe, videos, and link cards. They're all explained in <a href="facebook.html">Facebook</a> and <a href="reddit.html">Reddit</a>.</p>
+
+<h4 id="s2-7-4">2.7.4 Pictures in Boxes and Circles</h4>
 
 <p>Some pictures are cropped to fit a box or a circle: the photo galleries in WhatsApp and Twitter/X, and profile pictures everywhere. AO3 can't crop pictures automatically, so the skin needs extra guidance if you're using a landscape picture:</p>
 
@@ -1723,7 +1848,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 </details>
 
-<h4 id="s2-6-4">2.6.4 Extra Space Between Paragraphs</h4>
+<h4 id="s2-7-5">2.7.5 Extra Space Between Paragraphs</h4>
 
 <p>AO3 removes empty paragraphs, so for an extra blank line in a long email, post or comment, put a non-breaking space in it, which AO3 keeps:</p>
 
@@ -1731,7 +1856,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 &lt;p&gt;&amp;nbsp;&lt;/p&gt;
 &lt;p&gt;P.S. Bring the forms.&lt;/p&gt;</code></pre>
 
-<h3 id="fake-links"><span id="s2-7"></span>2.7 Links That Go Nowhere</h3>
+<h3 id="fake-links"><span id="s2-8"></span>2.8 Links That Go Nowhere</h3>
 
 <p>Chats are full of links, but most of the time you don't want a real one - it could take the reader away from your fic, or point at a page that doesn't exist. For a link that looks clickable but doesn't go anywhere, put the address in a span with <code>fake-link</code>. It's coloured like a link in whichever app the chat is (and underlined too, apart from in Discord, which doesn't underline its links), so it works in every chat:</p>
 
@@ -1745,7 +1870,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <p>Make up any address you like, since it's only text. A real link written with <code>&lt;a href=&quot;...&quot;&gt;</code> inside a chat gets the same look, so use that if you do want it to go somewhere.</p>
 
-<h3 id="translations"><span id="s2-8"></span>2.8 Hover and Tap Translations</h3>
+<h3 id="translations"><span id="s2-9"></span>2.9 Hover and Tap Translations</h3>
 
 <p>Thanks to La_Temperanza, whose <a href="https://archiveofourown.org/works/10957056"><em>How To Change Text on AO3 When the Cursor is Hovering Over It (Or Clicked on Mobile)</em></a> the translations are built on. Copied and adapted from it: swapping the text on hover or tap, the brackets for readers with Creator's Style off, and the link that makes tapping work on phones.</p>
 
@@ -1857,7 +1982,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <p>A translation can swap a picture too: a still that turns into a GIF when readers hover or tap, using <code>&lt;a class="tl pic"&gt;</code>. The skin has it, and it's taught in <a href="https://archiveofourown.org/works/97523076">the separate translations work</a>.</p>
 
-<h4 id="s2-8-1">2.8.1 Hidden Text and Easter Eggs</h4>
+<h4 id="s2-9-1">2.9.1 Hidden Text and Easter Eggs</h4>
 
 <p>A translation doesn't actually have to be a translation. The text that swaps in can be anything at all, so the same trick works for hidden text and easter eggs - a character's private thought, a joke, a hint about a later chapter, or a clue for anyone who goes looking. Put the visible words in <code>orig</code> and the surprise in <code>tltn</code>.</p>
 
@@ -1873,9 +1998,9 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <pre><code>&lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I'm &lt;a class="tl egg" href="#t4"&gt;&lt;span class="orig"&gt;fine&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;not fine. not even a little bit&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</code></pre>
 
-<p>Readers with the workskin switched off still get the hidden text in brackets after the original, so nobody misses out completely. And if you'd like every translation in your fic to look like this, <a href="core-css.html#s3-18">Hover and Tap Translations</a>, in the core CSS, shows you the one line to delete instead.</p>
+<p>Readers with the workskin switched off still get the hidden text in brackets after the original, so nobody misses out completely. And if you'd like every translation in your fic to look like this, <a href="core-css.html#s3-19">Hover and Tap Translations</a>, in the core CSS, shows you the one line to delete instead.</p>
 
-<h4 id="s2-8-2">2.8.2 A Fake Link That's Also a Translation</h4>
+<h4 id="s2-9-2">2.9.2 A Fake Link That's Also a Translation</h4>
 
 <p>The same words can be a fake link and a translation (or an easter egg) at once, like a hashtag in another language. A link can't go inside another link, so the <code>fake-link</code> span goes inside the <code>orig</code> span, around the words that show first. The words keep the app's link colour, and the translation swaps in on hover or tap as usual. Hover over or tap the hashtag:</p>
 
@@ -1892,7 +2017,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <p>For an easter egg, use <code>tl egg</code> in the class instead. It needs no extra CSS.</p>
 
-<h3 id="cursor"><span id="s2-9"></span>2.9 A Flashing Cursor</h3>
+<h3 id="cursor"><span id="s2-10"></span>2.10 A Flashing Cursor</h3>
 
 <p>For a message someone's still writing, put a <code>cursor</code> span straight after the last word, with a typed <code>|</code> inside it. It shows up as a flashing cursor, in any app - in a typing bar, a draft, a half-written comment, wherever. It's black in light chats and white in dark ones. The typed line only shows for readers with the workskin switched off:</p>
 
@@ -1912,7 +2037,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <p>The bit that matters is just <code>&lt;span class="cursor"&gt;|&lt;/span&gt;</code> - the rest is iMessage's typing bar, from the iMessage chapter.</p>
 
-<h3 id="together"><span id="s2-10"></span>2.10 Putting It Together</h3>
+<h3 id="together"><span id="s2-11"></span>2.11 Putting It Together</h3>
 
 <div class="mob twdm">
   <p class="mob-header">
