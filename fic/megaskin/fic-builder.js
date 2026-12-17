@@ -3166,9 +3166,10 @@
     var L = [];
     if (alts.length) L.push("<li>Generic alts: " + esc(alts.join(", ")) + ". Use one in a chat's 'More', under 'Generic alts'.</li>");
     if (accs.length) L.push("<li>Extra accounts: " + esc(accs.map(function (n) { return "acc-" + n + " (" + seen[n].join(", ") + ")"; }).join(", ")) + ". Pick one on a message or post.</li>");
-    if (t(p.extra)) L.push("<li>Extra additions: " + t(p.extra).split("\n").filter(function (l) { return t(l); }).length + " lines of your own CSS.</li>");
-    return '<h4 class="fb-h">Generic alts, extra accounts and extra additions</h4>' + (L.length ? "<ul class=\"hint\">" + L.join("") + "</ul>" : "") +
-      '<p class="hint">These are made in the <a href="profile-maker.html">Profile Maker</a>. Paste the profile back in here after changing them. Anything there, or typed into the CSS by hand in the same format, stays in the profile here as it is. <a href="building-a-profile.html#alts">More on alts and accounts</a>.</p>';
+    var nx = t(p.extra).split("\n").filter(function (l) { return t(l); }).length;
+    if (nx) L.push("<li>Extra additions: " + nx + (nx === 1 ? " line" : " lines") + " of your own CSS.</li>");
+    var sum = alts.map(function (x) { return x.replace(/ \(.*$/, ""); }).concat(accs.length ? [accs.length + (accs.length === 1 ? " account" : " accounts")] : []).concat(nx ? [nx + (nx === 1 ? " extra line" : " extra lines")] : []);
+    return { sum: sum.length ? sum.join(", ") : "none", html: '<p class="hint"><b>Make or change these in the <a href="profile-maker.html">Profile Maker</a>, then paste the profile back in here.</b> Whatever is in the profile stays as it is. <a href="building-a-profile.html#alts">More on alts and accounts</a>.</p>' + (L.length ? "<ul class=\"hint\">" + L.join("") + "</ul>" : "") };
   }
   function profileData(c) {
     var p = c.prof;
@@ -4032,51 +4033,64 @@
       h.push(field(Q + ".initials", "Initials in the circle", { ph: "HP", cls: "fb-time" }));
       h.push('<div class="fb-grid"><div>' + field(Q + ".handle", "Handle", { ph: "no @" }) + "</div><div>" +
         field(Q + ".email", "Email address") + "</div></div>");
-      h.push("<details" + (c.more ? " open" : "") + ' data-open="' + P + '.more"><summary>More profile options</summary>');
       h.push('<p class="hint">How profiles work, in detail: <a href="building-a-profile.html">Building a profile</a>. You can also make one in the <a href="profile-maker.html">Profile Maker</a>.</p>');
-      h.push('<h4 class="fb-h">Differences on specific apps</h4><p class="hint">Only fill in what\'s different. A picture box can take a gradient too, like linear-gradient(135deg, #f6b26b, #e06666).</p>');
+      // each part of the profile under its own heading, to open and edit on its own. They all start folded, with what's set on the closed line
+      var sec = function (key, title, sum, body) {
+        return '<details class="fb-sec"' + ((c.secOpen || {})[key] ? " open" : "") + ' data-open="' + P + ".secOpen." + key + '"><summary><b>' + title + '</b> <span class="hint">' + esc(sum) + "</span></summary>" + body + "</details>";
+      };
+      var ah = ['<p class="hint">Only fill in what\'s different. A picture box can take a gradient too, like linear-gradient(135deg, #f6b26b, #e06666).</p>'], appSet = [];
       // each app in a block of its own: its name, then Look, Picture, Name and Handle with labels, stacked when the window is narrow.
       // An app with nothing different is folded up to one line
       MP.APPS.forEach(function (a) {
         var A = Q + ".apps." + a.key, x = c.prof.apps[a.key] || {}, look = x.look !== undefined ? x.look : x.colon ? "circle" : x.pic ? "pic" : "";
         var set = [look === "pic" ? "own picture" : look === "circle" ? "circle" : "", t(x.name) ? "name" : "", !a.nohandle && t(x.handle) ? "handle" : ""].filter(Boolean);
-        var open = (c.appOpen || {})[a.key] !== undefined ? c.appOpen[a.key] : !!set.length;
-        h.push('<details class="fb-app"' + (open ? " open" : "") + ' data-open="' + P + ".appOpen." + a.key + '"><summary><b>' + a.label + '</b> <span class="hint">' + (set.length ? set.join(", ") : "same as the main profile") + "</span></summary>" +
+        var open = !!(c.appOpen || {})[a.key];
+        if (set.length) appSet.push(a.label);
+        ah.push('<details class="fb-app"' + (open ? " open" : "") + ' data-open="' + P + ".appOpen." + a.key + '"><summary><b>' + a.label + '</b> <span class="hint">' + (set.length ? set.join(", ") : "same as the main profile") + "</span></summary>" +
           '<div class="fb-app-f"><div class="fb-app-look">' + field(A + ".look", "Picture", { type: "radio", re: true, aria: a.label + " picture", val: look, options: [["", "Same picture"], ["pic", "Pic"], ["circle", "Circle"]] }) + "</div>" +
           (look === "pic" ? "<div>" + field(A + ".pic", "Picture link", { type: "url", ph: "https://..." }) + "</div>" : "") +
           (look === "circle" ? '<div><span class="fb-lab">Circle colour and initials</span><div class="fb-row">' + field(A + ".col", "", { type: "color", aria: a.label + " circle colour" }) + field(A + ".ini", "", { ph: c.prof.initials && !c.prof.pic ? c.prof.initials : MP.initials(t(x.name) || nameOf(c)), cls: "fb-time", aria: a.label + " initials" }) + "</div></div>" : "") +
           "<div>" + field(A + ".name", "Name", { ph: "Same as above" }) + "</div>" + (a.nohandle ? "" : "<div>" + field(A + ".handle", "Handle", { ph: "Same as above" }) + "</div>") + "</div></details>");
       });
-      h.push('<div class="fb-row">' + field(Q + ".dccolon", "Different name colour on Discord", { type: "check", re: true }) + field(Q + ".dccol", "", { type: "color" }) + "</div>");
-      if (c.prof.dccolon) h.push('<div class="fb-row">' + field(Q + ".dccoldarkon", "Discord name colour in dark mode", { type: "check" }) + field(Q + ".dccoldark", "", { type: "color" }) + "</div>");
-      h.push('<div class="fb-row">' + field(Q + ".dctag", "Discord server tag", { ph: "PUCK", cls: "fb-time" }) + field(Q + ".dctagemoji", "", { ph: "❤️", cls: "fb-emoji" }) +
+      ah.push('<div class="fb-row">' + field(Q + ".dccolon", "Different name colour on Discord", { type: "check", re: true }) + field(Q + ".dccol", "", { type: "color" }) + "</div>");
+      if (c.prof.dccolon) ah.push('<div class="fb-row">' + field(Q + ".dccoldarkon", "Discord name colour in dark mode", { type: "check" }) + field(Q + ".dccoldark", "", { type: "color" }) + "</div>");
+      ah.push('<div class="fb-row">' + field(Q + ".dctag", "Discord server tag", { ph: "PUCK", cls: "fb-time" }) + field(Q + ".dctagemoji", "", { ph: "❤️", cls: "fb-emoji" }) +
         field(Q + ".dctagpic", "", { type: "url", ph: "Or a picture link, in place of the emoji" }) + "</div>");
-      h.push('<div class="fb-row">' + field(Q + ".tbsq", "Square Tumblr picture", { type: "check" }) + field(Q + ".tbchecks", "Tumblr checkmarks", { type: "select", options: [["", "None"], ["2", "2"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"]] }) + "</div>");
-      h.push('<div class="fb-row"><span>Blue tick:</span>' + field(Q + ".ticks.tw", "Twitter/X", { type: "check" }) + field(Q + ".ticks.twc", "Classic Twitter", { type: "check" }) + field(Q + ".ticks.ig", "Instagram", { type: "check" }) + "</div>");
-      h.push('<h4 class="fb-h">Wallpaper on their phone</h4>');
+      ah.push('<div class="fb-row">' + field(Q + ".tbsq", "Square Tumblr picture", { type: "check" }) + field(Q + ".tbchecks", "Tumblr checkmarks", { type: "select", options: [["", "None"], ["2", "2"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"]] }) + "</div>");
+      ah.push('<div class="fb-row"><span>Blue tick:</span>' + field(Q + ".ticks.tw", "Twitter/X", { type: "check" }) + field(Q + ".ticks.twc", "Classic Twitter", { type: "check" }) + field(Q + ".ticks.ig", "Instagram", { type: "check" }) + "</div>");
+      var tk = c.prof.ticks || {};
+      if (c.prof.dccolon || t(c.prof.dctag) || t(c.prof.dctagpic)) appSet.push("Discord colour or tag");
+      if (c.prof.tbsq || c.prof.tbchecks) appSet.push("Tumblr square or checks");
+      if (tk.tw || tk.twc || tk.ig) appSet.push("blue tick");
+      h.push(sec("apps", "Differences on other apps", appSet.length ? appSet.join(", ") : "none", ah.join("")));
+      var wh = [], wallSet = [];
       if (!c.prof.walls) oldWalls(c.prof);
       [["imsg", "iMessage"], ["wa", "WhatsApp"], ["twdm", "Twitter/X DMs"], ["igdm", "Instagram DMs"]].forEach(function (a) {
         var W = Q + ".walls." + a[0], w = c.prof.walls[a[0]] || (c.prof.walls[a[0]] = wallsBlank()[a[0]]), m = w.mode || ""; // saved work from before an app had wallpapers
         var sw = m === "image" ? (MP.url(w.pic) ? "#dfeaf6 " + MP.url(w.pic) + " center / cover" : "") : m === "colour" ? w.col : m === "gradient" ? w.grad || "linear-gradient(" + w.g1 + ", " + w.g2 + ")" : WALL_DEF[a[0]];
-        h.push('<div class="fb-row"><span>' + a[1] + "</span>" + field(W + ".mode", "", { type: "radio", re: true, aria: a[1] + " wallpaper", val: m, options: [["", "Default"], ["image", "Image"], ["colour", "Colour"], ["gradient", "Gradient"]] }) +
+        if (m) wallSet.push(a[1]);
+        wh.push('<div class="fb-row"><span>' + a[1] + "</span>" + field(W + ".mode", "", { type: "radio", re: true, aria: a[1] + " wallpaper", val: m, options: [["", "Default"], ["image", "Image"], ["colour", "Colour"], ["gradient", "Gradient"]] }) +
           '<span class="fb-swatch fb-wall" style="background:' + esc(sw) + '"></span>' +
           (m === "colour" ? field(W + ".col", "", { type: "color", re: true, aria: a[1] + " wallpaper colour" }) : "") +
           (m === "gradient" ? field(W + ".g1", "", { type: "color", re: true, aria: a[1] + " wallpaper gradient, from" }) + field(W + ".g2", "", { type: "color", re: true, aria: a[1] + " wallpaper gradient, to" }) : "") + "</div>" +
           (m === "image" ? field(W + ".pic", "", { type: "url", ph: "Picture link", wrap: true, re: true }) : ""));
       });
-      h.push('<h4 class="fb-h">Appearance on other phones</h4>');
+      h.push(sec("walls", "Wallpapers", wallSet.length ? wallSet.join(", ") : "none", wh.join("")));
+      var ph = [];
       c.prof.saved.forEach(function (s, k) {
         var S2 = Q + ".saved." + k;
-        h.push('<div class="fb-acct"><div class="fb-row">' + field(S2 + ".owner", "", { type: "select", re: true, options: [["", "On whose phone?"]].concat(S.cast.filter(isProfile).filter(function (x) { return x !== c; }).map(function (x) { return [slugOf(x), nameOf(x)]; })).concat([["+new", "New person"]]) }) +
+        ph.push('<div class="fb-acct"><div class="fb-row">' + field(S2 + ".owner", "", { type: "select", re: true, options: [["", "On whose phone?"]].concat(S.cast.filter(isProfile).filter(function (x) { return x !== c; }).map(function (x) { return [slugOf(x), nameOf(x)]; })).concat([["+new", "New person"]]) }) +
           field(S2 + ".as", "", { ph: "Saved as" }) + btn("saved-del:" + i + ":" + k, "&times;", "Remove") + "</div>" +
           // someone not in the cast yet: type their name and they're added as a new profile
           (s.owner === "+new" ? '<div class="fb-row">' + field(S2 + ".newName", "", { ph: "Their name" }) + btn("saved-new:" + i + ":" + k, "Add them") + "</div>" : "") +
           field(S2 + ".pic", "", { type: "url", ph: "Picture on their phone (optional): https://..." }) + "</div>");
       });
-      h.push(btn("saved-add:" + i, "+ Saved as"));
+      ph.push(btn("saved-add:" + i, "+ Saved as"));
+      var nSaved = c.prof.saved.filter(function (x) { return x.owner; }).length;
+      h.push(sec("saved", "Other people's phones", nSaved ? nSaved + (nSaved === 1 ? " phone" : " phones") : "none", ph.join("")));
       // alts, extra accounts and extra additions are made in the Profile Maker. Here they're listed, kept as they are, and can be used in the chats
-      h.push(profExtras(c));
-      h.push("</details>");
+      var ex = profExtras(c);
+      h.push(sec("alts", "Alts and extra accounts", ex.sum, ex.html));
     }
     h.push("</details>");
     return h.join("");

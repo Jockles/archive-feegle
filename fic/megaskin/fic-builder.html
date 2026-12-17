@@ -72,6 +72,10 @@
     .fb-radios { display: inline-flex; flex-wrap: wrap; gap: 0 8px; }
     .fb .fb-radios label.ck { margin: 0; white-space: nowrap; }
     .fb-swatch.fb-wall { width: 2.4em; height: 1.6em; border-radius: 4px; border: 1px solid var(--rule, #ccc); }
+    /* the parts of a profile, each under its own heading that opens on its own */
+    .fb-sec { margin: 8px 0; padding: 2px 0 4px; border-top: 1px solid rgba(128,128,128,0.35); }
+    .fb-sec > summary { cursor: pointer; padding: 5px 0; font-size: 1.05em; }
+    .fb-sec > summary .hint { font-size: 0.85em; }
     /* a profile's differences on one app: its own block, the app's name as the summary, labelled boxes that stack when narrow */
     .fb-app { border: 1px solid rgba(128,128,128,0.35); border-radius: 6px; margin: 4px 0; padding: 2px 8px; font-size: 0.9em; }
     .fb-app > summary { cursor: pointer; padding: 3px 0; }
@@ -319,7 +323,7 @@
 <script src="skin-css.js?v=2"></script>
 <script src="class-names.js?v=27"></script>
 <script src="fic-builder-examples.js?v=138"></script>
-<script src="fic-builder.js?v=373"></script>
+<script src="fic-builder.js?v=374"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
