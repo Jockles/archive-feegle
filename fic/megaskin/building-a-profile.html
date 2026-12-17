@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="megaskin.css?v=ff858f40">
-  <link rel="stylesheet" href="css/example-profiles.css?v=4bc64d7b">
+  <link rel="stylesheet" href="css/example-profiles.css?v=be78d14c">
   <style>
     /* The basic profile demos show only Luca's basic lines, not the extras from his full example profile. */
     #workskin .basics .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); background-color: transparent; border-radius: 50%; }
@@ -968,10 +968,8 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
   </div>
 </div>
-<p>An alt and an extra account can go together too. Back in his juniors days, Luca also ran a fan account on Twitter:</p>
-<pre><code>#workskin .tw .handle.pfp-luca.alt-juniors.acc-fandom::after,
-#workskin .tw-reply .handle.pfp-luca.alt-juniors.acc-fandom::after,
-#workskin .twc12 .handle.pfp-luca.alt-juniors.acc-fandom::after,
+<p>An alt and an extra account can go together too. Back in his juniors days, Luca also ran a fan account on Twitter, and since that was years ago, it only needs to show on Classic Twitter:</p>
+<pre><code>#workskin .twc12 .handle.pfp-luca.alt-juniors.acc-fandom::after,
 #workskin .twc16 .handle.pfp-luca.alt-juniors.acc-fandom::after { content: "EismannFanAcc"; }</code></pre>
 <p>In the HTML, put both on the picture and the handle:</p>
 <pre><code>&lt;span class="pfp pfp-luca alt-juniors acc-fandom"&gt;&lt;/span&gt;
@@ -988,6 +986,7 @@ document.addEventListener("DOMContentLoaded", function () {
   </p>
   <p class="text">new gifset of the swiss u18 goal tonight!! watch number 9, he never stops skating</p>
 </div>
+<p>This is another way to make a profile super customised, if you want to: lines that only work on the older looks of an app. Luca’s old profile picture could always turn up on Classic Twitter, Old Style Tumblr Posts or Classic Facebook, as another way to show how he’s changed over time.</p>
 <details id="full">
 <summary>Luca's whole profile</summary>
 <pre><code>/* PROFILE: Luca */
@@ -1062,7 +1061,7 @@ document.addEventListener("DOMContentLoaded", function () {
 #workskin div.mob.twdm.theme-dark.pov-luca .footer, #workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }
 /* Luca: extra additions */
 #workskin .dc.pov-ilya .name.pfp-luca.alt-juniors::before { content: "Firstborn Son"; }
-#workskin .tw .handle.pfp-luca.alt-juniors.acc-fandom::after, #workskin .tw-reply .handle.pfp-luca.alt-juniors.acc-fandom::after, #workskin .twc12 .handle.pfp-luca.alt-juniors.acc-fandom::after, #workskin .twc16 .handle.pfp-luca.alt-juniors.acc-fandom::after { content: "EismannFanAcc"; }</code></pre>
+#workskin .twc12 .handle.pfp-luca.alt-juniors.acc-fandom::after, #workskin .twc16 .handle.pfp-luca.alt-juniors.acc-fandom::after { content: "EismannFanAcc"; }</code></pre>
 </details>
 
 <details>
