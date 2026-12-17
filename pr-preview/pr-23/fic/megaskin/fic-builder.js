@@ -4035,7 +4035,10 @@
       h.push(field(Q + ".initials", "Initials in the circle", { ph: "HP", cls: "fb-time" }));
       h.push('<div class="fb-grid"><div>' + field(Q + ".handle", "Handle", { ph: "no @" }) + "</div><div>" +
         field(Q + ".email", "Email address") + "</div></div>");
-      h.push('<p class="hint">How profiles work, in detail: <a href="building-a-profile.html">Building a profile</a>. You can also make one in the <a href="profile-maker.html">Profile Maker</a>.</p>');
+      h.push('<p class="hint">You can make some more detailed edits to profiles below. To make/edit a full profile and see every available setting, use the full <a href="profile-maker.html">Profile Maker</a></p>');
+      // the four parts below are behind one More Settings button, closed at first
+      h.push('<details class="fb-moreset"' + (c.moreSet ? " open" : "") + ' data-open="' + P + '.moreSet"><summary>More Settings</summary>' +
+        '<p class="hint">How profiles work, in detail: <a href="building-a-profile.html">Building a profile</a>.</p>');
       // each part of the profile under its own heading, to open and edit on its own. They all start folded, with what's set on the closed line
       var sec = function (key, title, sum, body) {
         return '<details class="fb-sec"' + ((c.secOpen || {})[key] ? " open" : "") + ' data-open="' + P + ".secOpen." + key + '"><summary><b>' + title + '</b> <span class="hint">' + esc(sum) + "</span></summary>" + body + "</details>";
@@ -4114,6 +4117,7 @@
       // alts, extra accounts and extra additions are made in the Profile Maker. Here they're listed, kept as they are, and can be used in the chats
       var ex = profExtras(c);
       h.push(sec("alts", "Alts and extra accounts", ex.sum, ex.html));
+      h.push("</details>");
     }
     h.push("</details>");
     return h.join("");
