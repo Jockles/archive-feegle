@@ -797,7 +797,7 @@
         if (link.url.trim() && link.showUrl) inner.push('<p><span class="fake-link">' + esc(link.url.trim()) + "</span></p>");
         var lk = ['<div class="link-card">'];
         var li = picUrl(link.img), vid = embedUrl(picUrl(link.video || ""));
-        if (vid) lk.push('  <div class="link-img video">', '    <p><iframe src="' + esc(vid) + '" frameborder="0" title="' + esc(link.title.trim()) + '"></iframe></p>' +
+        if (vid) lk.push('  <div class="link-img video">', '    <p><iframe src="' + esc(vid) + '" frameborder="0" ' + FRAME_WH + ' title="' + esc(link.title.trim()) + '"></iframe></p>' +
           (link.imgdesc.trim() ? '\n    <p class="video-desc">[' + esc(link.imgdesc.trim()) + "]</p>" : ""), "  </div>");
         else if (li) lk.push('  <p class="link-img' + (link.vidMode === "still" ? " video" : "") + '"><img src="' + esc(li) + '" alt="' + esc(link.alt) + '"></p>');
         else if (link.imgdesc.trim()) lk.push('  <p class="link-img text">[' + esc(link.imgdesc.trim()) + "]</p>");
@@ -974,6 +974,8 @@
     }).join(" ") + '<span class="hide">]</span></p>';
   }
   // a YouTube or Vimeo page link becomes the embed link those sites give (a page link in an iframe won't play)
+  // a sensible size for a video's iframe when the work skin is off (the browser's own is 300 by 150)
+  var FRAME_WH = 'width="560" height="315"';
   function embedUrl(u) {
     var x = String(u || ""), m = x.match(/^https?:\/\/(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^#]*?&)?v=|shorts\/|live\/)([\w-]{6,})/i) || x.match(/^https?:\/\/youtu\.be\/([\w-]{6,})/i);
     if (m) return "https://www.youtube.com/embed/" + m[1];
@@ -987,12 +989,12 @@
     var url = picUrl(m ? m[2].replace(/&amp;/g, "&") : x); if (!url) return "";
     var kind = m ? m[1].toLowerCase() : /\.(mp4|webm|mov|m4v|ogv)([?#]|$)/i.test(url) ? "video" : "iframe";
     if (kind === "iframe") url = embedUrl(url);
-    return kind === "video" ? '<video src="' + esc(url) + '" controls title="' + esc(t(title) || "Video") + '"></video>' : '<iframe src="' + esc(url) + '" title="' + esc(t(title) || "Video") + '"></iframe>';
+    return kind === "video" ? '<video src="' + esc(url) + '" controls title="' + esc(t(title) || "Video") + '"></video>' : '<iframe src="' + esc(url) + '" ' + FRAME_WH + ' title="' + esc(t(title) || "Video") + '"></iframe>';
   }
   // WhatsApp's real video: the embed code's iframe, as the video sites give it, or a video tag for a video file
   function waVideoTag(src, title) {
     var v = dcVideoTag(src, title);
-    return v.replace(/^<iframe src="([^"]*)" title=/, '<iframe src="$1" frameborder="0" title=');
+    return v.replace(/^<iframe src="([^"]*)" /, '<iframe src="$1" frameborder="0" ');
   }
   function dcVideoBack(el, o, srcK, titleK) {
     var v = el.querySelector(":scope > iframe, :scope > video"); if (!v || el.children.length !== 1) no();
@@ -2095,7 +2097,7 @@
     return '<p class="' + cls + (o.rdVoted ? " " + o.rdVoted : "") + '">' + RD_UP + '<span class="count">' + esc(t(o.rdN)) + "</span>" + rdHide(" votes" + (o.rdVoted ? ", " + o.rdVoted : "") + " ") + RD_DOWN + "</p>";
   }
   // an embedded video gets frameborder="0", like the chapter's
-  function rdFrame(v) { return v.replace(/^<iframe src="([^"]*)" title=/, '<iframe src="$1" frameborder="0" title='); }
+  function rdFrame(v) { return v.replace(/^<iframe src="([^"]*)" /, '<iframe src="$1" frameborder="0" '); }
   function rdText(s) { return fbText(t(s)).replace(/\s*\n\s*/g, "<br>"); }
   function rdPic(ph) {
     var u = picUrl(ph.url);
@@ -2910,7 +2912,7 @@
   function twMedia(m, video, pics) {
     if (video && m.vidMode === "still") return twStill(m);
     var v = video ? embedUrl(picUrl(m.vUrl)) : "";
-    if (v) return ['<div class="photos video">', '  <p><iframe src="' + esc(v) + '" frameborder="0" title="' + esc(t(m.vTitle) || "Video") + '"></iframe></p>'].concat(
+    if (v) return ['<div class="photos video">', '  <p><iframe src="' + esc(v) + '" frameborder="0" ' + FRAME_WH + ' title="' + esc(t(m.vTitle) || "Video") + '"></iframe></p>'].concat(
       t(m.vDesc) ? ['  <p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>"] : [], ["</div>"]); // the video in its own p, so AO3 keeps it where it is
     var ph = pics ? (m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); }).slice(0, 4) : [];
     if (!ph.length) return [];
@@ -5493,6 +5495,7 @@
         if (a.name === "class") v = v.split(/\s+/).sort().join(" ");
         if (a.name === "href") v = v.replace(/^#t\d+$/, "#t"); // translations are numbered down the whole page
         if (a.name === "src" && n.tagName === "IFRAME") v = embedUrl(v); // older HTML with a YouTube or Vimeo page link
+        if ((a.name === "width" || a.name === "height") && n.tagName === "IFRAME") return ""; // older HTML has no size on its videos
         return a.name === "rel" ? "" : a.name + '="' + v + '"';
       }).filter(Boolean).sort().join(" ");
       var tag = n.tagName.toLowerCase();
