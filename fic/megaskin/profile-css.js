@@ -584,6 +584,7 @@
   // The other way round: read one profile back out of some CSS (the skin, or pasted profiles),
   // so it can be edited. Anything it doesn't recognise is left out.
   function parse(text, slug) {
+    text = ownOnly(text, slug);
     var d = { name: "", slug: slug, pic: "", piccol: "#888888", initials: "", namecol: "#666666", handle: "", email: "",
       apps: {}, namecoldark: "", wacol: "", wacoldark: "", dccol: "", dccoldark: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, flairs: [], lock: {}, twlabel: "", twlabelicon: "", alts: [], saved: [], accounts: [], wallcol: "", wallpic: "", walls: {} };
     var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
@@ -868,10 +869,59 @@
       d.extra = unread.map(function (u) {
         var ps = props(u.body);
         var keep = u.sel.split(",").map(norm).filter(function (x) { return x && (!made[x] || ps.some(function (q) { return made[x].indexOf(q) < 0; })); });
-        return keep.length ? keep.join(", ") + " { " + u.body + " }" : "";
+        if (!keep.length) return "";
+        // written without spaces, like the rest of the copied CSS
+        var line = keep.join(", ") + " { " + u.body + " }";
+        try { line = minify(line); } catch (e) { /* kept as it is */ }
+        return line;
       }).filter(Boolean).join("\n");
     }
     return d;
+  }
+
+  // A rule written for several profiles at once keeps only this profile's selectors, so the others' don't get
+  // read as this one's. A skin copied back out of AO3 needs more: AO3 joins rules that say the same thing (even
+  // ones for different profiles or alts) and puts each rule's selectors in A-Z order. Those rules are split back
+  // into the ones the boxes write, with their selectors in the order they're read in.
+  function ownOnly(css, slug) {
+    var whose = function (sel) { var m = sel.match(/\.pfp-([a-z0-9-]+)(?![a-z0-9-])/) || sel.match(/\.pov-([a-z0-9-]+)(?![a-z0-9-])/); return m ? m[1] : ""; };
+    var ao3 = /\{\n  [a-z-]+: /.test(css) && !/\/\*/.test(css), appSel = {}, main = {};
+    APPS.forEach(function (a) { a.sel.forEach(function (c) { appSel[c] = 1; }); });
+    function keyOf(x) {
+      var dark = /\.theme-dark(?![a-z0-9-])/.test(x) ? "D" : "", who = (x.match(/\.(alt|acc)-[a-z0-9-]+/g) || []).sort().join("");
+      if (/\.quote:has\(|\.(who|chat-name|dc-name)\.pfp-/.test(x)) return "col" + dark + who;
+      if (/\.(who|chat-name) \.(name|handle)\.pfp-/.test(x)) return "tick" + who;
+      var m = x.match(/^#workskin \.([a-z0-9-]+)(?:\.theme-[a-z]+)? (.*)$/);
+      return "t:" + dark + (m && appSel[m[1]] ? m[2] : x);
+    }
+    function rank(x) { return /^#workskin \.wa(\.theme-dark)? \.who\./.test(x) ? 0 : /^#workskin \.wa(\.theme-dark)? \.quote/.test(x) ? 1 : /^#workskin \.dc(\.theme-dark)? \.who\./.test(x) ? 2 : /\.chat-name\./.test(x) ? 3 : 4; }
+    return css.replace(/(\/\*[\s\S]*?\*\/)|((?:[^{}\/]|\/(?!\*))+)\{([^{}]*)\}/g, function (all, c, sel, body) {
+      if (c) return all;
+      var parts = [], depth = 0, cur = "";
+      for (var i = 0; i < sel.length; i++) {
+        var ch = sel.charAt(i);
+        if (ch === "(") depth++;
+        if (ch === ")") depth--;
+        if (ch === "," && !depth) { parts.push(cur); cur = ""; } else cur += ch;
+      }
+      parts.push(cur);
+      var mine = parts.filter(function (x) { return whose(x) === slug; }).map(function (x) { return x.trim(); });
+      if (!mine.length || (!ao3 && mine.length === parts.length)) return all;
+      if (!ao3) return sel.match(/^\s*/)[0] + mine.join(", ") + " {" + body + "}";
+      var groups = [], by = {};
+      mine.forEach(function (x) { var k = keyOf(x); if (!by[k]) { by[k] = []; groups.push(k); } by[k].push(x); });
+      return sel.match(/^\s*/)[0] + groups.map(function (k) {
+        var g = by[k];
+        if (/^col/.test(k)) {
+          g.sort(function (a, b) { return rank(a) - rank(b); });
+          // a WhatsApp-only colour after the main one is the WhatsApp name colour, which is written quote first
+          var waOnly = g.every(function (x) { return /^#workskin \.wa[ .]/.test(x); });
+          if (waOnly && main[k] && rank(g[0]) === 0) g.push(g.shift());
+          if (rank(g[0]) === 0) main[k] = true;
+        }
+        return g.join(", ") + " {" + body + "}";
+      }).join("\n");
+    });
   }
 
   // the example profiles' CSS minus the profiles named in slugs, so a profile made or pasted with the same name
@@ -896,5 +946,99 @@
     });
   }
 
-  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, ink: ink, LABEL_ICONS: LABEL_ICONS, LABEL_MASK: LABEL_MASK, initials: initialsOf, unstr: unstr, ALT: ALT, altName: altName, url: url, pic: picture, dropProfiles: dropProfiles, WALLS: WALLS };
+  // A whole skin with one profile's CSS swapped for new CSS, and everything else left exactly as it was
+  // (comments, spacing, AO3's own layout). The profile's rules go (a rule it shares with someone else keeps
+  // their selectors), and the new CSS goes where the longest unbroken run of them was, with any comments just
+  // above it that name the character. If the skin doesn't have the profile yet, it goes at the end, with the profiles.
+  function swapProfile(skin, slugs, fresh, names) {
+    slugs = (slugs || []).filter(function (s) { return /^[a-z0-9-]+$/.test(s || ""); });
+    var whose = function (sel) { var m = sel.match(/\.pfp-([a-z0-9-]+)(?![a-z0-9-])/) || sel.match(/\.pov-([a-z0-9-]+)(?![a-z0-9-])/); return m ? m[1] : ""; };
+    var named = (names || []).concat(slugs).filter(function (x) { return x && x.trim(); }).map(function (x) {
+      return new RegExp("(^|[^a-z0-9])" + x.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![a-z0-9])", "i");
+    });
+    function skip(t, i) { // past a string or comment at i, or i itself
+      var c = t.charAt(i);
+      if (c === '"' || c === "'") return strEnd(t, i);
+      if (t.substr(i, 2) === "/*") { var e = t.indexOf("*/", i + 2); return e < 0 ? t.length : e + 2; }
+      return i;
+    }
+    // split a selector list at the commas that aren't inside brackets or strings
+    function parts(sel) {
+      var out = [], depth = 0, cur = "", i = 0;
+      while (i < sel.length) {
+        var j = skip(sel, i); if (j > i) { cur += sel.slice(i, j); i = j; continue; }
+        var ch = sel.charAt(i);
+        if (ch === "(" || ch === "[") depth++;
+        if (ch === ")" || ch === "]") depth--;
+        if (ch === "," && !depth) { out.push(cur); cur = ""; } else cur += ch;
+        i++;
+      }
+      out.push(cur);
+      return out;
+    }
+    // the pieces of the CSS: comments and rules, with what each rule turns into
+    function pieces(t) {
+      var items = [], i = 0, n = t.length;
+      while (i < n) {
+        if (/\s/.test(t.charAt(i))) { i++; continue; }
+        if (t.substr(i, 2) === "/*") { var ce = skip(t, i); items.push({ c: t.slice(i, ce), s: i, e: ce }); i = ce; continue; }
+        var s = i, b = -1;
+        while (i < n) {
+          var j = skip(t, i); if (j > i) { i = j; continue; }
+          if (t.charAt(i) === "{") { b = i; break; }
+          if (t.charAt(i) === ";" && t.charAt(s) === "@") break;
+          i++;
+        }
+        if (b < 0) { i = Math.min(n, i + 1); items.push({ s: s, e: i, keep: true }); continue; }
+        var depth = 1; i = b + 1;
+        while (i < n && depth) {
+          var k = skip(t, i); if (k > i) { i = k; continue; }
+          depth += t.charAt(i) === "{" ? 1 : t.charAt(i) === "}" ? -1 : 0; i++;
+        }
+        var sel = t.slice(s, b), it = { s: s, e: i, b: b };
+        if (sel.charAt(0) === "@") { // an @media block: only the rules inside it change
+          var inner = t.slice(b + 1, i - 1), done = swapIn(inner, null);
+          it.keep = done === inner; if (!it.keep) it.text = sel + "{" + done + "}";
+        } else {
+          var ps = parts(sel), mine = ps.filter(function (x) { return slugs.indexOf(whose(x)) >= 0; });
+          if (!mine.length) it.keep = true;
+          else if (mine.length === ps.length) it.all = true;
+          else {
+            var kept = ps.filter(function (x) { return slugs.indexOf(whose(x)) < 0; }).map(function (x) { return x.replace(/\s+$/, ""); });
+            kept[0] = kept[0].replace(/^\s+/, "");
+            it.text = kept.join(",") + sel.match(/\s*$/)[0] + t.slice(b, i);
+          }
+        }
+        items.push(it);
+      }
+      return items;
+    }
+    function swapIn(t, fresh) {
+      var items = pieces(t), best = null, run = null;
+      items.forEach(function (it, k) {
+        if (it.all) { if (run) { run.last = k; run.n++; } else run = { first: k, last: k, n: 1 }; if (!best || run.n > best.n) best = run; }
+        else if (it.c === undefined) run = null;
+      });
+      if (fresh === null) best = null;
+      if (best) while (best.first > 0 && items[best.first - 1].c !== undefined && named.some(function (r) { return r.test(items[best.first - 1].c); })) best.first--;
+      var out = "", at = 0;
+      items.forEach(function (it, k) {
+        if (best && k >= best.first && k <= best.last) {
+          if (k === best.first) { out += t.slice(at, it.s) + fresh; }
+          at = it.e; return;
+        }
+        if (it.all) { out += t.slice(at, it.s); at = it.e; while (at < t.length && /\s/.test(t.charAt(at))) at++; return; }
+        if (it.text !== undefined) { out += t.slice(at, it.s) + it.text; at = it.e; }
+      });
+      out += t.slice(at);
+      if (fresh && !best) out = out.replace(/\s+$/, "") + "\n\n" + fresh + "\n";
+      return out;
+    }
+    if (!slugs.length) return skin;
+    return swapIn(skin, fresh || "");
+  }
+  // how long AO3 counts a skin: every line break counts twice
+  function ao3Length(text) { return text.length + (text.match(/\n/g) || []).length; }
+
+  window.MegaskinProfile = { APPS: APPS, css: css, parse: parse, slugify: slugify, ink: ink, LABEL_ICONS: LABEL_ICONS, LABEL_MASK: LABEL_MASK, initials: initialsOf, unstr: unstr, ALT: ALT, altName: altName, url: url, pic: picture, dropProfiles: dropProfiles, WALLS: WALLS, swapProfile: swapProfile, ao3Length: ao3Length, minify: minify };
 })();
