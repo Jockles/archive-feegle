@@ -272,6 +272,18 @@
   // a selector written either way (spaced or not), with spaces around > ~ + as the reading expects
   function canon(sel) { return sel.replace(/\s*([>~+])\s*/g, " $1 ").replace(/\(\s*>\s*/g, "(> ").replace(/\s*,\s*/g, ", ").replace(/\s+/g, " ").trim(); }
 
+  // a WhatsApp-only name colour, over the main one. Its rule starts with the quote, which is how it's told apart
+  // from the main colour when it's read back. In dark mode it stays unless it has a dark one, as long as
+  // something else would set a dark colour (dark: the main or alt has one)
+  function waCol(x, k, dark) {
+    var out = [], c = t(x.wacol), cd = t(x.wacoldark);
+    if (!hex(c)) return out;
+    out.push("#workskin .wa .quote:has(" + k + ") b, #workskin .wa .who" + k + " { color: " + c + "; }", "#workskin .wa .quote:has(" + k + ") { border-left-color: " + c + "; }");
+    var dc = hex(cd) ? cd : dark ? c : "";
+    if (dc) out.push("#workskin .wa.theme-dark .quote:has(" + k + ") b, #workskin .wa.theme-dark .who" + k + " { color: " + dc + "; }", "#workskin .wa.theme-dark .quote:has(" + k + ") { border-left-color: " + dc + "; }");
+    return out;
+  }
+
   function css(d) {
     var name = t(d.name);
     var slug = slugify(d.slug) || "character";
@@ -339,6 +351,7 @@
     if (d.tbsq && use("tb")) L.push("#workskin .tb .pfp." + p + " { border-radius: 15%; }");
     if (d.dccol && use("dc")) L.push("#workskin .dc .who." + p + ", #workskin .dc .chat-name." + p + " { color: " + d.dccol + "; }");
     if (d.dccol && d.dccoldark && use("dc")) L.push("#workskin .dc.theme-dark .who." + p + ", #workskin .dc.theme-dark .chat-name." + p + " { color: " + d.dccoldark + "; }");
+    if (use("wa")) waCol(d, "." + p, !!d.namecoldark).forEach(function (x) { L.push(x); });
     // a server tag: the letters, with an emoji before them, or a picture (which needs room on the left)
     var tagpic = url(d.dctagpic), tag = t(d.dctag), tagtext = t((tagpic ? "" : t(d.dctagemoji) + " ") + tag);
     if ((tag || tagpic) && use("dc")) {
@@ -428,6 +441,7 @@
         out.push("#workskin .dc .who" + k + ", #workskin .dc .chat-name" + k + " { color: " + adc + "; }");
         if (/^#[0-9a-f]{6}$/i.test(adcd)) out.push("#workskin .dc.theme-dark .who" + k + ", #workskin .dc.theme-dark .chat-name" + k + " { color: " + adcd + "; }");
       }
+      if (use("wa")) waCol(x, k, !!(t(x.namecoldark) || d.namecoldark)).forEach(function (y) { out.push(y); });
       var atp = url(x.dctagpic), atg = t(x.dctag);
       if ((atg || atp) && use("dc")) {
         out.push("#workskin .dc .dc-tag" + k + "::before { content: " + str(t((atp ? "" : t(x.dctagemoji) + " ") + atg)) + "; }");
@@ -571,7 +585,7 @@
   // so it can be edited. Anything it doesn't recognise is left out.
   function parse(text, slug) {
     var d = { name: "", slug: slug, pic: "", piccol: "#888888", initials: "", namecol: "#666666", handle: "", email: "",
-      apps: {}, namecoldark: "", dccol: "", dccoldark: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, flairs: [], lock: {}, twlabel: "", twlabelicon: "", alts: [], saved: [], accounts: [], wallcol: "", wallpic: "", walls: {} };
+      apps: {}, namecoldark: "", wacol: "", wacoldark: "", dccol: "", dccoldark: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, flairs: [], lock: {}, twlabel: "", twlabelicon: "", alts: [], saved: [], accounts: [], wallcol: "", wallpic: "", walls: {} };
     var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
     var wall = new RegExp("\\.mob\\.(imsg|wa|twdm|igdm)\\.pov-" + slug + "(?![a-z0-9-])");
     var appOf = {};
@@ -687,6 +701,8 @@
         if (am[1]) d.oldAlts = true; // written before generic alts: the Fic Builder offers the new version to copy
         var an = am[1] ? am[2].replace(/^-+/, "") : am[2], al = d.alts.filter(function (x) { return x.n === an; })[0];
         if (!al) { al = { n: an, mode: "", pic: "", col: "", ini: "", name: "", handle: "", namecol: "", namecoldark: "" }; if (am[1]) al.pre = "alt-" + am[1]; d.alts.push(al); }
+        var aw = first.match(/^#workskin \.wa(\.theme-dark)? \.quote:has\([^)]*\) b$/);
+        if (aw && prop(body, "color")) { al["wacol" + (aw[1] ? "dark" : "")] = prop(body, "color"); if (aw[1] && al.wacoldark === al.wacol) al.wacoldark = ""; return; }
         if (/\.quote:has/.test(first)) return;
         // a blue tick on (or off) the alt, and Tumblr checkmarks, before its name and handle
         if (/\.(who|chat-name) \.(name|handle)\.[^ ]*::after/.test(first) && /background-image/.test(body)) {
@@ -780,6 +796,9 @@
         else d.tbchecks = n === "0" ? "" : n;
         if (!content(body)) return;
       }
+      // a WhatsApp-only name colour (its rule starts with the quote)
+      var mw = !acc && first.match(/^#workskin \.wa(\.theme-dark)? \.quote:has\(\.pfp-[a-z0-9-]+\) b$/);
+      if (mw && prop(body, "color")) { d["wacol" + (mw[1] ? "dark" : "")] = prop(body, "color"); if (mw[1] && d.wacoldark === d.wacol) d.wacoldark = ""; return; }
       if (/\.who\.|\.dc-name\./.test(first) && prop(body, "color")) {
         var dark = /\.theme-dark /.test(first) ? "dark" : "";
         if (/\.wa(\.theme-dark)? \.who\./.test(first)) d["namecol" + dark] = prop(body, "color"); else d["dccol" + dark] = prop(body, "color");
