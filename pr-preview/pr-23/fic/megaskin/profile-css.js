@@ -196,6 +196,82 @@
     return L;
   }
 
+  // the copied CSS has no spaces it doesn't need: one rule per line, none around { } : ; , > + ~, and no last ;.
+  // Strings, url() and comments stay as they are (the same as the Megaskin's own tools/minify_css.py)
+  function strEnd(s, i) {
+    var q = s.charAt(i), j = i + 1;
+    while (j < s.length && s.charAt(j) !== q) j += s.charAt(j) === "\\" ? 2 : 1;
+    return j + 1;
+  }
+  function squash(s, tight) {
+    var o = "", i = 0, n = s.length, j;
+    while (i < n) {
+      var c = s.charAt(i);
+      if (c === '"' || c === "'") { j = strEnd(s, i); o += s.slice(i, j); i = j; continue; }
+      if (s.substr(i, 4) === "url(") { j = s.indexOf(")", i); if (j < 0) j = n - 1; o += s.slice(i, j + 1); i = j + 1; continue; }
+      if (/\s/.test(c)) {
+        j = i; while (j < n && /\s/.test(s.charAt(j))) j++;
+        var prev = o.slice(-1), nx = s.charAt(j);
+        if (prev && nx && tight.indexOf(prev) < 0 && tight.indexOf(nx) < 0) o += " ";
+        i = j; continue;
+      }
+      o += c; i++;
+    }
+    return o;
+  }
+  function tidyComment(c) { return c.split("\n").map(function (l) { return l.replace(/\s+$/, ""); }).filter(function (l) { return l.trim(); }).join("\n"); }
+  function minBody(b) {
+    var parts = [], buf = "", i = 0, n = b.length, depth = 0, j;
+    function flush() {
+      var pc = buf.trim(); buf = "";
+      if (!pc) return;
+      var k = pc.indexOf(":"); if (k < 0) throw new Error("no colon");
+      parts.push(pc.slice(0, k).trim() + ":" + squash(pc.slice(k + 1).trim(), ","));
+    }
+    while (i < n) {
+      var c = b.charAt(i);
+      if (b.substr(i, 2) === "/*") { j = b.indexOf("*/", i) + 2; if (j < 2) throw new Error("open comment"); flush(); parts.push({ c: tidyComment(b.slice(i, j)) }); i = j; continue; }
+      if (c === '"' || c === "'") { j = strEnd(b, i); buf += b.slice(i, j); i = j; continue; }
+      if (c === "(" || c === "[") depth++;
+      else if (c === ")" || c === "]") depth--;
+      if (c === ";" && !depth) { flush(); i++; continue; }
+      buf += c; i++;
+    }
+    flush();
+    return parts.map(function (x, k) { return (k && typeof parts[k - 1] === "string" ? ";" : "") + (typeof x === "string" ? x : x.c); }).join("");
+  }
+  function minify(text) {
+    var out = [], buf = "", i = 0, n = text.length, j;
+    while (i < n) {
+      var c = text.charAt(i);
+      if (text.substr(i, 2) === "/*") {
+        if (buf.trim()) throw new Error("comment inside a selector");
+        buf = ""; j = text.indexOf("*/", i) + 2; if (j < 2) throw new Error("open comment");
+        out.push(tidyComment(text.slice(i, j))); i = j; continue;
+      }
+      if (c === '"' || c === "'") { j = strEnd(text, i); buf += text.slice(i, j); i = j; continue; }
+      if (c === "{") {
+        var depth = 1; j = i + 1;
+        while (depth) {
+          if (j >= n) throw new Error("open rule");
+          var e = text.charAt(j);
+          if (e === '"' || e === "'") { j = strEnd(text, j); continue; }
+          if (text.substr(j, 2) === "/*") { j = text.indexOf("*/", j) + 2; if (j < 2) throw new Error("open comment"); continue; }
+          depth += e === "{" ? 1 : e === "}" ? -1 : 0; j++;
+        }
+        var pre = buf.trim(); buf = "";
+        if (pre.charAt(0) === "@") throw new Error("@ rule");
+        out.push(squash(pre, ",>+~") + "{" + minBody(text.slice(i + 1, j - 1)) + "}");
+        i = j; continue;
+      }
+      buf += c; i++;
+    }
+    if (buf.trim()) throw new Error("stray CSS");
+    return out.join("\n");
+  }
+  // a selector written either way (spaced or not), with spaces around > ~ + as the reading expects
+  function canon(sel) { return sel.replace(/\s*([>~+])\s*/g, " $1 ").replace(/\(\s*>\s*/g, "(> ").replace(/\s*,\s*/g, ", ").replace(/\s+/g, " ").trim(); }
+
   function css(d) {
     var name = t(d.name);
     var slug = slugify(d.slug) || "character";
@@ -485,7 +561,10 @@
     // anything written by hand in "Extra additions", as it is, at the end
     var ex = t(d.extra);
     if (ex) { L.push("/* " + (name || slug).replace(/\*\//g, "") + ": extra additions */"); L.push(ex); }
-    return { css: L.join("\n"), slug: slug, p: p, name: name || slug };
+    // without its spaces, unless something typed by hand in Extra additions can't be read that way
+    var out = L.join("\n");
+    try { out = minify(out); } catch (e) { /* kept as it is */ }
+    return { css: out, slug: slug, p: p, name: name || slug };
   }
 
   // The other way round: read one profile back out of some CSS (the skin, or pasted profiles),
@@ -516,7 +595,7 @@
     var rules = text.replace(/\/\*[\s\S]*?\*\//g, "").split("}");
     function handle(r) {
       var i = r.indexOf("{"); if (i < 0) return;
-      var sel = r.slice(0, i).trim(), body = r.slice(i + 1).trim();
+      var sel = canon(r.slice(0, i)), body = r.slice(i + 1).trim();
       if (wall.test(sel) && !me.test(sel)) {
         var wk = sel.match(wall)[1], wb = wallBack(body);
         if (wb && !/\s\./.test(sel.replace(/^#workskin\s+/, ""))) d.walls[wk] = wb;
@@ -760,7 +839,7 @@
     d.extra = "";
     if (unread.length) {
       // what the boxes write: each selector, with the properties it sets
-      var norm = function (x) { return x.replace(/\s+/g, " ").trim(); }, made = {};
+      var norm = function (x) { return canon(x); }, made = {};
       var props = function (b) { return (b.match(/(?:^|;)\s*([a-z-]+)\s*:/g) || []).map(function (m) { return m.replace(/[;:\s]/g, ""); }); };
       css(d).css.replace(/\/\*[\s\S]*?\*\//g, "").split("}").forEach(function (r) {
         var i = r.indexOf("{"); if (i < 0) return;
