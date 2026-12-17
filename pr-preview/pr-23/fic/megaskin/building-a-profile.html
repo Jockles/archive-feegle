@@ -950,7 +950,7 @@
 <p>Two rules decide which line wins:</p>
 <ul>
   <li><strong>More dots beat fewer dots.</strong> Count the dots before the <code>{</code>. Each dot is one more level of detail. <code>.name.pfp-luca</code> has two and <code>.tw .name.pfp-luca</code> has three, so the tweet line wins.</li>
-  <li><strong>Same dots, the later line wins.</strong> When two lines have the same number of dots, the one further down the skin wins. On Ilya's phone, <code>.pov-ilya .name.pfp-luca</code> and <code>.name.pfp-luca.alt-juniors</code> both have three. The saved-as line comes later in Luca's profile, so he's still "Rookie" on Ilya's phone, even as <code>alt-juniors</code>. This means that if you want Ilya to have Luca saved under a different name in his old number, you need another dot (ie: <code>.pov-ilya</code>) for how ilya saved his juniors profile specifically. </li>
+  <li><strong>Same dots, the later line wins.</strong> When two lines have the same number of dots, the one further down the skin wins. On Ilya's phone, <code>.pov-ilya .name.pfp-luca</code> and <code>.name.pfp-luca.alt-juniors</code> both have three. The saved-as line comes later in Luca's profile, so he's still "Rookie" on Ilya's phone, even as <code>alt-juniors</code>. So if Ilya saved Luca’s old juniors number under a different name, that needs a line with one more dot than either of those: both the phone and the alt together, <code>.pov-ilya .name.pfp-luca.alt-juniors</code>. With four dots it beats both of the others, so only Luca’s juniors account gets that name on Ilya’s phone. (Luca’s “Firstborn Son” line, in <a href="#advanced">Advanced profile options</a>, does exactly this for Discord.)</li>
 </ul>
 <p>Some of the address comes from the box, and some you write yourself:</p>
 <table class="bp-table">
@@ -1017,7 +1017,8 @@
 </div>
 <p>This is another way to make a profile super customised, if you want to: lines that only work on the older looks of an app. Luca’s old profile picture could always turn up on Classic Twitter, Old Style Tumblr Posts or Classic Facebook, as another way to show how he’s changed over time.</p>
 <h3 id="full">Luca's whole profile</h3>
-<!-- explainer text to come -->
+<p>Below is the full CSS for Luca’s profile, as explained in this page. In theory, you now know what every line means, and why they’re laid out the way they are. This profile is intentionally super long and complicated to show off everything that’s possible. It’d be wildly unlikely that you had a profile for a character this long, but there is space for you to add details about a character in every app they could turn up in, and with every customisation their profile could need on their apps set in the CSS.</p>
+<p>The only downside to this is that for full accessibility, you end up adding a lot of hidden text, as nothing about the profile (or any of the css settings) shows up in a html/epub/whatever download of a fic, or has something that a screen reader can read out. That’s part of why the <a href="fic-builder.html">Fic Builder</a> exists - it reads which part of the profile you’ve referenced is displayed on the screen and adds that hidden text for you, so that anyone who reads your work without the skin or with text to speech tools gets the full effect. If you’re hand-writing all the html this can get a little annoying, but not all the visual additions are necessarily required to still understand the story, so there are some shortcuts you can take. (see the <a href="core.html#accessibility">Accessibility section of the core chapter</a>)</p>
 <details>
 <summary>Luca's whole profile CSS</summary>
 <pre><code>/* PROFILE: Luca */
