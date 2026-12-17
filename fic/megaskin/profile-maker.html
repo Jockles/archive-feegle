@@ -25,12 +25,12 @@
     .pm #addalt, .pm #addacct, .pm #addsaved { margin-top: 16px; }
     .pm .fl-row { margin: 4px 0; flex-wrap: wrap; }
     .pm .lb-pick { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
-    .pm .lb-opt { display: inline-flex; align-items: center; gap: 5px; margin: 0; padding: 3px 8px; border: 1px solid var(--rule, #ccc); border-radius: 6px; cursor: pointer; font-size: 0.9em; }
-    .pm .lb-opt input { width: auto; margin: 0; }
-    .pm .lb-opt img { width: 1.1em; height: 1.1em; object-fit: contain; }
-    .pm .lb-opt:has(input:checked) { border-color: currentColor; font-weight: bold; }
+    .pm .lb-opt { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 2.2em; height: 2.2em; margin: 0; padding: 0 6px; box-sizing: border-box; border: 1px solid var(--rule, #ccc); border-radius: 6px; cursor: pointer; font-size: 0.9em; }
+    .pm .lb-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+    .pm .lb-opt img { width: 1.3em; height: 1.3em; object-fit: contain; }
+    .pm .lb-opt:has(input:checked) { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; font-weight: bold; }
     .pm .lb-opt:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 1px; }
-    .pm input.lb-need { border-color: #b3261e; }
+    .pm .pm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .pm .fl-row label { display: inline; margin: 0; }
     .pm .fl-row input[type=checkbox] { width: auto; margin: 0 3px 0 0; vertical-align: middle; }
     /* accounts and alts fold up to just their name */
@@ -190,7 +190,7 @@
         <p class="row"><label><input type="checkbox" id="tick-tw"> Twitter/X</label> <label><input type="checkbox" id="tick-twc"> Classic Twitter</label> <label><input type="checkbox" id="tick-ig"> Instagram</label></p>
         <div class="tut-lab"><span>Private account (padlock)</span> <span class="tut-help" tabindex="0"><span>Optional. The padlock a private account has: after the @handle on Twitter/X, after the name on Instagram. It needs nothing in your HTML: it shows wherever their handle does. Generic alts and extra accounts can have their own, below.</span></span></div>
         <p class="row"><label><input type="checkbox" id="lock-tw"> Twitter/X</label> <label><input type="checkbox" id="lock-ig"> Instagram</label></p>
-        <div class="tut-lab"><label for="twlabelpick">Twitter/X account line</label> <span class="tut-help" tabindex="0"><span>Optional. The grey line under a Twitter/X name, like Parody account, Automated or a government label. Pick its icon, then type its words in the box. The box suggests the usual words, like Government Account, and you can change them, like Canada government official. With an icon and no words, no line is written. It shows in the empty &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; at the end of the top line.</span></span></div>
+        <div class="tut-lab"><label for="twlabelpick">Twitter/X account line</label> <span class="tut-help" tabindex="0"><span>Optional. The grey line under a Twitter/X name, like Parody account, Automated or a government label. Pick its icon, then type its words in the box below, like Parody account or Canada government official. The box shows an example for each icon. With an icon and no words, no line is written. It shows in the empty &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; at the end of the top line.</span></span></div>
         <div id="twlabelwrap"><div id="twlabelpick"></div><input type="text" id="twlabel" aria-label="Twitter/X account line words"></div>
         <div class="tut-lab"><label><input type="checkbox" id="tbsq"> Rounded square picture on Tumblr</label> <span class="tut-help" tabindex="0"><span>Tumblr lets each blog show its picture as a circle or a square with rounded corners. Tick this and it's square everywhere on Tumblr: headers, reblogs and asks.</span></span></div>
         <div class="tut-lab"><label for="tbchecks">Tumblr checkmarks</label> <span class="tut-help" tabindex="0"><span>Optional. The coloured checkmarks after a blog's name, like the ones from Tumblr's shop. Pick how many. Extra blogs can have their own, below.</span></span></div>
@@ -400,7 +400,7 @@ Tutorial([
   // the usual words shown greyed as a suggestion. An icon with no words writes no line (the box says so).
   // "same" (alts and extra accounts) keeps the main one. [icon, its name, the suggestion]
   var LABELS = [
-    ["", "None", ""], ["mask", "Mask (Parody, Fan, Commentary)", "Parody account / Fan account / Commentary account"],
+    ["", "None", ""], ["mask", "Mask (Parody, Fan, Commentary)", "Parody account"],
     ["robot", "Automated", "Automated"], ["flag", "Government Account", "Government Account"],
     ["podium", "State Media", "State Media"], ["ballot", "Election Candidate", "Election Candidate"],
     ["official", "Official", "Official"]
@@ -411,7 +411,9 @@ Tutorial([
     return '<div class="lb-pick ' + cls + '" role="radiogroup" aria-label="Twitter/X account line icon' + (what ? " " + what : "") + '">' +
       (same ? [["same", same, ""]] : []).concat(LABELS).map(function (l) {
         var u = l[0] === "mask" ? MegaskinProfile.LABEL_MASK : icons[l[0]];
-        return '<label class="lb-opt"><input type="radio" name="' + n + '" value="' + l[0] + '">' + (u ? '<img src="' + u + '" alt="">' : "") + '<span>' + l[1] + '</span></label>';
+        // the icon is the choice; its name is for screen readers and shows on hover. None and Same are words
+        return '<label class="lb-opt" title="' + l[1] + '"><input type="radio" name="' + n + '" value="' + l[0] + '" aria-label="' + l[1] + '">' +
+          (u ? '<img src="' + u + '" alt=""><span class="pm-sr">' + l[1] + '</span>' : '<span>' + (l[0] === "same" ? "Same" : l[1]) + '</span>') + '</label>';
       }).join("") + '</div>';
   }
   function pickOf(g) { var r = g.querySelector("input:checked"); return r ? r.value : ""; }
@@ -419,9 +421,7 @@ Tutorial([
   function labelShow(g, box) {
     var v = pickOf(g), l = LABELS.filter(function (x) { return x[0] === v; })[0];
     box.hidden = !v || v === "same";
-    box.placeholder = l ? l[2] : "";
-    box.classList.toggle("lb-need", !box.hidden && !box.value.trim());
-    box.title = box.classList.contains("lb-need") ? "Type the words, or no line is written" : "";
+    box.placeholder = l && l[2] ? "eg: " + l[2] : "";
   }
   function labelIn(g, box, v, ic) {
     box.value = ""; box.dataset.icon = "";
