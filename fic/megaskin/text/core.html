@@ -1521,6 +1521,24 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <p>A link card can hold a video too, either way. Add <code>video</code> to its <code>link-img</code>, and put the picture or the embed code inside.</p>
 
+<p>For a video filmed upright, like a Short, a TikTok or a Reel, add <code>vertical</code> next to <code>video</code>, on the same box. It plays tall and thin (9:16), as wide as the bubble in a chat, and up to 315px wide in a post. It works in every app that has real videos:</p>
+
+<div class="mob wa">
+  <div class="mob-body">
+    <div class="msg in gallery">
+      <p class="hide"><em>Lily:</em></p>
+      <p class="photos one video vertical">
+        <iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"></iframe>
+      </p>
+      <p class="video-desc">[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="photos one video vertical"&gt;
+  &lt;iframe src="..." frameborder="0" title="..."&gt;&lt;/iframe&gt;
+&lt;/p&gt;</code></pre>
+
 <h4>Pictures in Boxes and Circles</h4>
 
 <p>Some pictures are cropped to fit a box or a circle: the photo galleries in WhatsApp and Twitter/X, and profile pictures everywhere. AO3 can't crop pictures automatically, so the skin needs extra guidance if you're using a landscape picture:</p>

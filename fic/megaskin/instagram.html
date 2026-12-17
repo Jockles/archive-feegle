@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 14: Instagram | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=71a4b06d" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=bbc14acf" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=a8d87836" id="creator-style-profiles">
 </head>
 <body>
@@ -1206,6 +1206,17 @@
 
 <p>AO3 only allows embeds from certain sites, so check AO3's FAQ for the current list. A video file you host yourself can also go in a <code>video</code> tag with <code>controls</code>, in place of the iframe. Videos don't get alt text on AO3, so add a video description straight after the video instead, like the one in the example above (see <a href="core.html#s2-2-6">Video Descriptions</a>).</p>
 
+<p>For a video filmed upright, like a Short, a TikTok or a Reel, add <code>vertical</code> next to <code>video</code>. It plays tall and thin, up to 315px wide (see <a href="core.html#videos">Videos</a>):</p>
+
+<div class="mob ig post">
+  <p class="photo real video vertical">
+    <iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"></iframe>
+  </p>
+  <p class="video-desc">[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]</p>
+</div>
+
+<pre><code>&lt;p class="photo real video vertical"&gt;</code></pre>
+
 </details>
 
 <h4 id="s14-4-4">14.4.4 A Carousel of Photos</h4>
@@ -1378,6 +1389,21 @@
 &lt;/div&gt;</code></pre>
 
 </details>
+
+<h5 id="s14-4-4-1">14.4.4.1 Panorama Posts</h5>
+
+<p>One wide picture spread across a carousel, so it lines up as you tap through. Add <code>panorama</code> to the carousel, and the photo you're on slides out to the left as the next one comes in, so the two halves meet in the middle:</p>
+
+<pre><code>&lt;div class="ig-carousel real panorama"&gt;</code></pre>
+
+<p>Everything else is the same as any other carousel. A few things to know:</p>
+
+<ul>
+  <li>You cut the picture up yourself, before you upload it. Every slice has to be exactly the same size, or the edges won't line up. Square slices work best, like Instagram's.</li>
+  <li>The slices go in order, left to right, one per photo.</li>
+  <li>It's tap only. On Instagram you'd swipe, but AO3 doesn't allow swipe scrolling, so readers use the arrows.</li>
+  <li>It works on a post shared into Instagram DMs too.</li>
+</ul>
 
 <h4 id="s14-4-5">14.4.5 Tagged People</h4>
 
@@ -3275,6 +3301,22 @@
   &lt;/p&gt;
   &lt;p class="video-desc"&gt;[Video: ...]&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+
+<p>For a video filmed upright, like a Short, a TikTok or a Reel, add <code>vertical</code> next to <code>video</code>. It plays tall and thin, as wide as the bubble (see <a href="core.html#videos">Videos</a>):</p>
+
+<div class="mob igdm">
+  <div class="mob-body">
+    <div class="msg in gallery">
+      <p class="hide"><em>Ilya:</em></p>
+      <p class="photos one video vertical">
+        <iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"></iframe>
+      </p>
+      <p class="video-desc">[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="photos one video vertical"&gt;</code></pre>
 
 </details>
 

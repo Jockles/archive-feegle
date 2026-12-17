@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 15: Instagram CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=71a4b06d" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=bbc14acf" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=a8d87836" id="creator-style-profiles">
 </head>
 <body>
@@ -555,6 +555,24 @@
 <p>The arrow is the summary's <code>::before</code>: a white circle at the right, which moves to the left and turns round once it's open, so the same arrow takes you back.</p>
 
 <p>The <code>ig-carousel-info</code> line lies over the whole photo, so tapping the photo itself does nothing, and holds the counter at the top right and the dots. The carousel has <code>24px</code> of padding at the bottom, and the dots sit in that gap underneath the photo, like on Instagram. The photos after the first stop at <code>bottom: 24px</code> so they don't cover it, and the arrows move up a bit to stay in the middle of the photo. The dots are light grey (<code>#c7c7c7</code>) in light mode and dark grey (<code>#555555</code>) in dark mode, with the current one blue (<code>#0095f6</code>).</p>
+
+</details>
+
+<details>
+<summary>Options: panorama posts</summary>
+
+<p>With <code>panorama</code> on the carousel, the photo you're on slides out to the left at the same time as the next one slides in, so a wide picture cut into slices lines up as it moves:</p>
+
+<pre><code>#workskin .ig .ig-carousel.panorama &gt; .photo,
+#workskin .igdm .post .ig-carousel.panorama &gt; .photo { transition: transform 0.35s ease; }
+#workskin .ig .ig-carousel.panorama:has(&gt; .ig-next[open]) &gt; .photo,
+#workskin .igdm .post .ig-carousel.panorama:has(&gt; .ig-next[open]) &gt; .photo { transform: translateX(-100%); }
+#workskin .ig .ig-carousel.panorama .ig-next[open]:has(&gt; .ig-next[open]) &gt; summary .photo,
+#workskin .igdm .post .ig-carousel.panorama .ig-next[open]:has(&gt; .ig-next[open]) &gt; summary .photo { left: -100%; }
+#workskin .ig .ig-carousel.panorama .photo img,
+#workskin .igdm .post .ig-carousel.panorama .photo img { display: block; width: 100%; height: auto; margin: 0; border: 0; }</code></pre>
+
+<p>The first photo isn't in a summary, so it's moved with <code>transform</code>. Every photo after it is already moved with <code>left</code>, so once the next one is open, the one before it goes to <code>left: -100%</code>, off the left-hand edge.</p>
 
 </details>
 
