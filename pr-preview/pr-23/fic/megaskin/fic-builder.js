@@ -90,7 +90,7 @@
   function appsBlank() { var o = {}; MP.APPS.forEach(function (a) { o[a.key] = {}; }); return o; }
   function newProfile(name) {
     return { slug: "", slugTouched: false, pic: "", piccol: "#c06a1f", initials: "", namecol: "#d2782a", handle: "", email: "",
-      apps: appsBlank(), namecoldarkon: false, namecoldark: "#9db4e8", dccolon: false, dccol: "#e8734a", dccoldarkon: false, dccoldark: "#f0a07e", dctag: "", dctagemoji: "❤️", dctagpic: "", tbsq: false, tbchecks: "", ticks: {}, alts: [],
+      apps: appsBlank(), namecoldarkon: false, namecoldark: "#9db4e8", dccolon: false, dccol: "#e8734a", dccoldarkon: false, dccoldark: "#f0a07e", dctag: "", dctagemoji: "", dctagpic: "", tbsq: false, tbchecks: "", ticks: {}, alts: [],
       saved: [], accounts: [], wallcolon: false, wallcol: "#dfeaf6", wallpic: "", walls: wallsBlank() };
   }
   function newChar(name, kind) {
@@ -304,7 +304,7 @@
       x.apps = x.apps || {};
     });
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", nopiccol: !d.piccolSet, initials: d.initials || "", namecol: hex.test(d.namecol) ? d.namecol : "#666666", namecoldarkon: hex.test(d.namecoldark), namecoldark: hex.test(d.namecoldark) ? d.namecoldark : "#9db4e8",
-      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "❤️", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, flairs: d.flairs || [], lock: d.lock || {}, twlabel: d.twlabel || "", twlabelicon: d.twlabelicon || "", wacolon: !!d.wacol, wacol: d.wacol || (hex.test(d.namecol) ? d.namecol : "#1f7aec"), wacoldarkon: !!d.wacoldark, wacoldark: d.wacoldark || d.wacol || "#53bdeb", alts: d.alts || [], extra: d.extra || "",
+      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, flairs: d.flairs || [], lock: d.lock || {}, twlabel: d.twlabel || "", twlabelicon: d.twlabelicon || "", wacolon: !!d.wacol, wacol: d.wacol || (hex.test(d.namecol) ? d.namecol : "#1f7aec"), wacoldarkon: !!d.wacoldark, wacoldark: d.wacoldark || d.wacol || "#53bdeb", alts: d.alts || [], extra: d.extra || "",
       saved: d.saved, accounts: d.accounts, wallcolon: !!d.wallcol, wallcol: d.wallcol || "#dfeaf6", wallpic: d.wallpic, walls: wallsBlank() };
     MP.WALLS.forEach(function (k) {
       var w = d.walls[k]; if (!w) return;
@@ -4015,7 +4015,7 @@
       if (has(/^tw/)) h.push(field(P + ".handle", "Twitter/X handle", { ph: "@" + twHandle(c) }));
       if (has(/^ig/)) h.push(field(P + ".ighandle", "Instagram username", { ph: igName(c) }));
       if (has(/^tb/)) h.push(field(P + ".tbhandle", "Tumblr blog name", { ph: tbName(c) }) + field(P + ".tbsq", "Square Tumblr picture", { type: "check" }));
-      if (has(/^dc$/)) h.push(field(P + ".dctag", "Discord server tag", { ph: "❤️ PUCK" }));
+      if (has(/^dc$/)) h.push(field(P + ".dctag", "Discord server tag", { ph: "emoji PUCK" }));
     } else {
       var Q = P + ".prof";
       if (c.kind === "example") {
@@ -4025,7 +4025,7 @@
       } else h.push('<div class="fb-row"><span>pfp-</span>' + field(Q + ".slug", "", { ph: MP.slugify(c.name) || "name" }) + "</div>");
       // a tag typed into the Discord chats, as well as (or instead of) one in the profile
       if (S.blocks.some(function (b) { return b.type === "dc"; })) {
-        h.push(field(P + ".dctag", "Discord server tag, typed in the chat", { ph: "❤️ PUCK", help: "prof" }));
+        h.push(field(P + ".dctag", "Discord server tag, typed in the chat", { ph: "emoji PUCK", help: "prof" }));
         if (t(c.dctag) && (t(c.prof.dctag) || t(c.prof.dctagpic))) h.push('<p class="hint">Their profile has a server tag too, so they\'ll both show.</p>');
       }
       h.push(field(Q + ".pic", "Picture link", { type: "url", ph: "https://..." }));
@@ -4058,7 +4058,7 @@
         if (k === "dc") {
           hh.push('<div class="fb-row">' + field(Q + ".dccolon", "Different name colour on Discord", { type: "check", re: true }) + field(Q + ".dccol", "", { type: "color" }) + "</div>");
           if (pf.dccolon) hh.push('<div class="fb-row">' + field(Q + ".dccoldarkon", "Discord name colour in dark mode", { type: "check" }) + field(Q + ".dccoldark", "", { type: "color" }) + "</div>");
-          hh.push('<div class="fb-row">' + field(Q + ".dctag", "Discord server tag", { ph: "PUCK", cls: "fb-time" }) + field(Q + ".dctagemoji", "", { ph: "❤️", cls: "fb-emoji" }) +
+          hh.push('<div class="fb-row">' + field(Q + ".dctag", "Discord server tag", { ph: "PUCK", cls: "fb-time" }) + field(Q + ".dctagemoji", "", { ph: "emoji", cls: "fb-emoji", aria: "Server tag emoji" }) +
             field(Q + ".dctagpic", "", { type: "url", ph: "Or a picture link, in place of the emoji" }) + "</div>");
           if (pf.dccolon) ss.push("name colour"); if (t(pf.dctag) || t(pf.dctagpic)) ss.push("server tag");
         }
@@ -4956,7 +4956,7 @@
           field(P + ".startServers", "Mutual servers", { ph: "3 Mutual Servers" }) + "</div></div>" +
           '<p class="hint">Server icons:' + help(P + ".startFaceList") + "</p>" + dcFaces(b).map(function (f, k) {
             var F = P + ".startFaceList." + k;
-            return '<div class="fb-row">' + field(F + ".emoji", "", { ph: "🏒", cls: "fb-emoji" }) + field(F + ".pic", "", { type: "url", ph: "Or a picture link" }) +
+            return '<div class="fb-row">' + field(F + ".emoji", "", { ph: "emoji", cls: "fb-emoji" }) + field(F + ".pic", "", { type: "url", ph: "Or a picture link" }) +
               field(F + ".alt", "", { ph: "Describe the picture" }) + btn("dcface-del:" + i + ":" + k, "&times;", "Remove") + "</div>";
           }).join("") + btn("dcface-add:" + i, "+ A server icon") +
           '<p class="hint">Buttons:' + help(P + ".startBtnList") + "</p>" + dcBtns(b).map(function (x, k) {
