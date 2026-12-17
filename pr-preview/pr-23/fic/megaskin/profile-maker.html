@@ -208,7 +208,7 @@
         <p class="row"><label><input type="checkbox" id="tick-tw"> Twitter/X</label> <label><input type="checkbox" id="tick-twc"> Classic Twitter</label> <label><input type="checkbox" id="tick-ig"> Instagram</label></p>
         <div class="tut-lab"><span>Private account (padlock)</span> <span class="tut-help" tabindex="0"><span>Optional. The padlock a private account has: after the @handle on Twitter/X, after the name on Instagram. It needs nothing in your HTML: it shows wherever their handle does. Generic alts and extra accounts can have their own, below.</span></span></div>
         <p class="row"><label><input type="checkbox" id="lock-tw"> Twitter/X</label> <label><input type="checkbox" id="lock-ig"> Instagram</label></p>
-        <div class="tut-lab"><label for="twlabelpick">Twitter/X account line</label> <span class="tut-help" tabindex="0"><span>Optional. The grey line under a Twitter/X name, like Parody account, Automated or a government label. Pick its icon, then type its words in the box. The box suggests the usual words, like United States government account, and you can change them, like Canada government official. With an icon and no words, no line is written. It shows in the empty &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; at the end of the top line.</span></span></div>
+        <div class="tut-lab"><label for="twlabelpick">Twitter/X account line</label> <span class="tut-help" tabindex="0"><span>Optional. The grey line under a Twitter/X name, like Parody account, Automated or a government label. Pick its icon, then type its words in the box. The box suggests the usual words, like Government Account, and you can change them, like Canada government official. With an icon and no words, no line is written. It shows in the empty &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; at the end of the top line.</span></span></div>
         <div id="twlabelwrap"><div id="twlabelpick"></div><input type="text" id="twlabel" aria-label="Twitter/X account line words"></div>
         <div class="tut-lab"><label><input type="checkbox" id="tbsq"> Rounded square picture on Tumblr</label> <span class="tut-help" tabindex="0"><span>Tumblr lets each blog show its picture as a circle or a square with rounded corners. Tick this and it's square everywhere on Tumblr: headers, reblogs and asks.</span></span></div>
         <div class="tut-lab"><label for="tbchecks">Tumblr checkmarks</label> <span class="tut-help" tabindex="0"><span>Optional. The coloured checkmarks after a blog's name, like the ones from Tumblr's shop. Pick how many. Extra blogs can have their own, below.</span></span></div>
@@ -419,8 +419,8 @@ Tutorial([
   // "same" (alts and extra accounts) keeps the main one. [icon, its name, the suggestion]
   var LABELS = [
     ["", "None", ""], ["mask", "Mask (Parody, Fan, Commentary)", "Parody account / Fan account / Commentary account"],
-    ["robot", "Automated", "Automated"], ["flag", "Government account", "United States government account"],
-    ["podium", "State Media", "Country state-affiliated media"], ["ballot", "Election Candidate", "Office candidate, District"],
+    ["robot", "Automated", "Automated"], ["flag", "Government Account", "Government Account"],
+    ["podium", "State Media", "State Media"], ["ballot", "Election Candidate", "Election Candidate"],
     ["official", "Official", "Official"]
   ];
   var lbN = 0;
