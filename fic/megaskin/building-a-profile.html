@@ -764,6 +764,30 @@
 <p>A wallpaper can be a colour, a gradient (top colour to bottom colour), or a picture:</p>
 <pre><code>#workskin .mob.wa.pov-luca { background-color: #dfeaf6; background-image: url(https://...); background-size: cover; background-position: center; }</code></pre>
 <p>iMessage, Twitter/X DMs and Instagram DMs need a few extra lines as well, so the small grey words between messages (dates, "Seen", "Edited") sit on a see-through box and stay readable on any wallpaper. The Profile Maker writes them for you, and you can see them at the end of Luca's profile.</p>
+<details>
+<summary>What the extra wallpaper lines do</summary>
+<p>Here are the extra lines for Luca’s green Twitter/X DMs wallpaper:</p>
+<pre><code>#workskin div.mob.twdm.pov-luca .mob-sys,
+#workskin div.mob.twdm.pov-luca .edited,
+#workskin div.mob.twdm.pov-luca .status { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
+#workskin div.mob.twdm.pov-luca .mob-sys { margin-left: auto; margin-right: auto; }
+#workskin div.mob.twdm.pov-luca .edited.out,
+#workskin div.mob.twdm.pov-luca .status { margin-left: auto; }
+#workskin div.mob.twdm.theme-dark.pov-luca .mob-sys,
+#workskin div.mob.twdm.theme-dark.pov-luca .edited,
+#workskin div.mob.twdm.theme-dark.pov-luca .status { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
+#workskin div.mob.twdm.pov-luca .footer,
+#workskin div.mob.twdm.pov-luca .nav { background-color: #ffffff; }
+#workskin div.mob.twdm.theme-dark.pov-luca .footer,
+#workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }</code></pre>
+<ul>
+  <li>The first line puts each small grey line (the date line, “Edited” and “Seen”) on its own rounded, nearly white box, just big enough for its words.</li>
+  <li>The next two keep them where they belong: the date line in the middle, and “Edited” and “Seen” on the right under your own messages.</li>
+  <li>The dark mode line makes the box a see-through black with light words instead.</li>
+  <li>The last two keep the message bar at the bottom solid white (or black in dark mode), so the wallpaper doesn’t show through it.</li>
+</ul>
+<p>iMessage’s lines are the same idea. They also put the names over group messages on a box, and they don’t need the bar lines. Instagram DMs also box the shared posts and replies. Swap twdm and pov-luca for your app and your character.</p>
+</details>
 <p>In your HTML, the chat just needs the phone owner on its top line: <code>&lt;div class="mob wa pov-luca"&gt;</code>. Every chat on Luca's phone then gets his wallpaper.</p>
 <div class="mob twdm pov-luca">
   <p class="mob-header">
