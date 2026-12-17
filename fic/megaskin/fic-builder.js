@@ -244,7 +244,7 @@
     while ((m = re.exec(css))) {
       var slug = m[1];
       if (out.some(function (p) { return p[0] === slug; })) continue;
-      var n = css.match(new RegExp("#workskin \\.name\\.pfp-" + slug + "::before \\{ content: \"((?:[^\"\\\\]|\\\\.)*)\"")); // their main name
+      var n = css.match(new RegExp("#workskin \\.name\\.pfp-" + slug + "::before\\s*\\{\\s*content:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"")); // their main name
       out.push([slug, n ? MP.unstr(n[1]) : slug]);
     }
     return out;
@@ -542,7 +542,7 @@
     (html || "").replace(/\bbg-(c-[0-9a-f]{6}|g-[0-9a-f]{6}-[0-9a-f]{6})\b/g, function (m, w) {
       if (seen[w]) return m; seen[w] = 1;
       var v = w.charAt(0) === "c" ? "#" + w.slice(2) : "linear-gradient(#" + w.slice(2, 8) + ", #" + w.slice(9) + ")";
-      L.push(WALLED.map(function (a) { return "#workskin div.mob." + a + ".bg-" + w; }).join(", ") + " { background: " + v + "; }");
+      L.push(WALLED.map(function (a) { return "#workskin div.mob." + a + ".bg-" + w; }).join(",") + "{background:" + v.replace(/, /g, ",") + "}"); // minified, like the rest of the skin
       return m;
     });
     return L.length ? "/* CHAT WALLPAPERS: this fic's own colours and gradients */\n" + L.join("\n") : "";
