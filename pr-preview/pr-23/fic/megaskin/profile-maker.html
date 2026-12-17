@@ -42,6 +42,17 @@
     .pm #alts:not(:empty), .pm #accts:not(:empty) { border-bottom: 1px dashed var(--rule, #ccc); padding-bottom: 12px; }
     .pm #addalt, .pm #addacct, .pm #addsaved { margin-top: 16px; }
     .pm .fl-row { margin: 4px 0; flex-wrap: wrap; }
+    /* one block per app, that opens up */
+    .pm details.pm-app { border-top: 1px dashed var(--rule, #ccc); padding: 4px 0; }
+    .pm details.pm-app:last-of-type { border-bottom: 1px dashed var(--rule, #ccc); }
+    .pm details.pm-app > summary { cursor: pointer; padding: 3px 0; }
+    .pm .pm-appname { font-weight: bold; }
+    .pm .pm-sum { font-size: 0.85em; opacity: 0.8; }
+    .pm .pm-approw, .pm .pm-appx { padding-left: 1.1em; }
+    .pm .pm-appx:empty { display: none; }
+    .pm .pm-lab { display: block; margin-top: 4px; }
+    .pm .pm-nh { display: flex; gap: 8px; margin-top: 6px; }
+    .pm .pm-nh label { flex: 1; margin: 0; }
     .pm .lb-pick { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
     .pm .lb-opt { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 2.2em; height: 2.2em; margin: 0; padding: 0 6px; box-sizing: border-box; border: 1px solid var(--rule, #ccc); border-radius: 6px; cursor: pointer; font-size: 0.9em; }
     .pm .lb-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
@@ -194,28 +205,40 @@
       </fieldset>
 
       <fieldset>
-        <legend>Different on one app <span class="tut-help" tabindex="0"><span>Optional. A different picture or name on one app? Pick Pic or Circle on that app's row, then fill in only what's different. Pic takes a picture link. Circle takes a colour and initials (empty initials use their own). Empty boxes use the basics.</span></span></legend>
-        <p class="hint">Only fill in what's different on that app.</p>
-        <table>
-          <thead><tr><th>App</th><th>Look</th><th>Picture or circle</th><th>Name</th><th>Handle</th></tr></thead>
-          <tbody id="apps"></tbody>
-        </table>
-        <div class="tut-lab"><label><input type="checkbox" id="dccolon"> Different name colour on Discord</label> <span class="tut-help" tabindex="0"><span>Tick it, then pick the colour. Tick 'Different in dark mode' for a second colour on dark Discord.</span></span></div>
+        <legend>Different on one app <span class="tut-help" tabindex="0"><span>Optional. Open an app to change how they look there, and to set what only that app has, like a blue tick or a Discord tag. Pick Pic or Circle, then fill in only what's different. Pic takes a picture link. Circle takes a colour and initials (empty initials use their own). Empty boxes use the basics. An app with something set opens by itself, and a closed one says what's set.</span></span></legend>
+        <p class="hint">Open an app to change it there. Only fill in what's different.</p>
+        <div id="apps"></div>
+        <div class="pm-into" data-into="wa">
+        <div class="tut-lab"><label><input type="checkbox" id="wacolon" data-sum="name colour"> Different name colour on WhatsApp</label> <span class="tut-help" tabindex="0"><span>Tick it, then pick the colour for their name in WhatsApp groups (and replies quoting them). Tick 'Different in dark mode' for a second colour on dark WhatsApp.</span></span></div>
+        <div id="wapair"><div class="pm-pair"><table><thead><tr><th></th><th>Light</th><th>Dark</th></tr></thead><tbody><tr><th>Colour</th><td><input type="color" id="wacol" class="pr-l" value="#25a244" aria-label="WhatsApp name colour"></td><td><input type="color" id="wacoldark" class="pr-d" value="#25a244" aria-label="WhatsApp name colour in dark mode"></td></tr><tr><th>Example</th><td><b class="pr-ex pr-exl"></b></td><td><b class="pr-ex pr-exd"></b></td></tr></tbody></table><label><input type="checkbox" id="wacoldarkon" class="pr-on"> Different in dark mode</label></div></div>
+        </div>
+        <div class="pm-into" data-into="tw">
+        <div class="tut-lab"><span>Blue tick (verified)</span> <span class="tut-help" tabindex="0"><span>Optional. The blue verified tick after their name. Classic Twitter has its own. Extra accounts can have their own, below.</span></span></div>
+        <p class="row"><label><input type="checkbox" id="tick-tw" data-sum="blue tick"> Twitter/X</label> <label><input type="checkbox" id="tick-twc" data-sum="classic blue tick"> Classic Twitter</label></p>
+        <div class="tut-lab"><label><input type="checkbox" id="lock-tw" data-sum="padlock"> Private account (padlock)</label> <span class="tut-help" tabindex="0"><span>Optional. The padlock a private account has, after the @handle. It needs nothing in your HTML: it shows wherever their handle does. Generic alts and extra accounts can have their own, below.</span></span></div>
+        <div class="tut-lab"><label for="twlabelpick">Twitter/X account line</label> <span class="tut-help" tabindex="0"><span>Optional. The grey line under a Twitter/X name, like Parody account, Automated or a government label. Pick its icon, then type its words in the box below, like Parody account or Canada government official. The box shows an example for each icon. With an icon and no words, no line is written. It shows in the empty &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; at the end of the top line.</span></span></div>
+        <div id="twlabelwrap" data-sum="account line"><div id="twlabelpick"></div><input type="text" id="twlabel" aria-label="Twitter/X account line words"></div>
+        </div>
+        <div class="pm-into" data-into="ig">
+        <div class="tut-lab"><label><input type="checkbox" id="tick-ig" data-sum="blue tick"> Blue tick (verified)</label> <span class="tut-help" tabindex="0"><span>Optional. The blue verified tick after their handle. Extra accounts can have their own, below.</span></span></div>
+        <div class="tut-lab"><label><input type="checkbox" id="lock-ig" data-sum="padlock"> Private account (padlock)</label> <span class="tut-help" tabindex="0"><span>Optional. The padlock a private account has, after their name. It needs nothing in your HTML: it shows wherever their handle does.</span></span></div>
+        </div>
+        <div class="pm-into" data-into="tb">
+        <div class="tut-lab"><label><input type="checkbox" id="tbsq" data-sum="rounded square"> Rounded square picture on Tumblr</label> <span class="tut-help" tabindex="0"><span>Tumblr lets each blog show its picture as a circle or a square with rounded corners. Tick this and it's square everywhere on Tumblr: headers, reblogs and asks.</span></span></div>
+        <div class="tut-lab"><label for="tbchecks">Tumblr checkmarks</label> <span class="tut-help" tabindex="0"><span>Optional. The coloured checkmarks after a blog's name, like the ones from Tumblr's shop. Pick how many. Extra blogs can have their own, below.</span></span></div>
+        <select id="tbchecks" data-sum="checkmarks"><option value="">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>
+        </div>
+        <div class="pm-into" data-into="dc">
+        <div class="tut-lab"><label><input type="checkbox" id="dccolon" data-sum="name colour"> Different name colour on Discord</label> <span class="tut-help" tabindex="0"><span>Tick it, then pick the colour. Tick 'Different in dark mode' for a second colour on dark Discord.</span></span></div>
         <div id="dcpair"><div class="pm-pair"><table><thead><tr><th></th><th>Light</th><th>Dark</th></tr></thead><tbody><tr><th>Colour</th><td><input type="color" id="dccol" class="pr-l" value="#e8734a" aria-label="Discord name colour"></td><td><input type="color" id="dccoldark" class="pr-d" value="#e8734a" aria-label="Discord name colour in dark mode"></td></tr><tr><th>Example</th><td><b class="pr-ex pr-exl"></b></td><td><b class="pr-ex pr-exd"></b></td></tr></tbody></table><label><input type="checkbox" id="dccoldarkon" class="pr-on"> Different in dark mode</label></div></div>
         <div class="tut-lab"><label for="dctag">Discord server tag</label> <span class="tut-help" tabindex="0"><span>Optional. The badge after their Discord name: an emoji (or picture link), then 3 or 4 letters, like ❤️ PUCK. Leave the letters empty for no tag.</span></span></div>
-        <div class="row"><input type="text" id="dctagemoji" value="❤️" aria-label="Tag emoji" style="width: 3em"> <input type="text" id="dctag" maxlength="4" placeholder="PUCK" aria-label="Tag letters" style="width: 6em"> <input type="url" id="dctagpic" aria-label="Tag picture link" placeholder="Or a picture link, in place of the emoji"></div>
-        <div class="tut-lab"><span>Blue tick (verified)</span> <span class="tut-help" tabindex="0"><span>Optional. The blue verified tick: after their name on Twitter/X, after their handle on Instagram. Extra accounts can have their own, below.</span></span></div>
-        <p class="row"><label><input type="checkbox" id="tick-tw"> Twitter/X</label> <label><input type="checkbox" id="tick-twc"> Classic Twitter</label> <label><input type="checkbox" id="tick-ig"> Instagram</label></p>
-        <div class="tut-lab"><span>Private account (padlock)</span> <span class="tut-help" tabindex="0"><span>Optional. The padlock a private account has: after the @handle on Twitter/X, after the name on Instagram. It needs nothing in your HTML: it shows wherever their handle does. Generic alts and extra accounts can have their own, below.</span></span></div>
-        <p class="row"><label><input type="checkbox" id="lock-tw"> Twitter/X</label> <label><input type="checkbox" id="lock-ig"> Instagram</label></p>
-        <div class="tut-lab"><label for="twlabelpick">Twitter/X account line</label> <span class="tut-help" tabindex="0"><span>Optional. The grey line under a Twitter/X name, like Parody account, Automated or a government label. Pick its icon, then type its words in the box below, like Parody account or Canada government official. The box shows an example for each icon. With an icon and no words, no line is written. It shows in the empty &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; at the end of the top line.</span></span></div>
-        <div id="twlabelwrap"><div id="twlabelpick"></div><input type="text" id="twlabel" aria-label="Twitter/X account line words"></div>
-        <div class="tut-lab"><label><input type="checkbox" id="tbsq"> Rounded square picture on Tumblr</label> <span class="tut-help" tabindex="0"><span>Tumblr lets each blog show its picture as a circle or a square with rounded corners. Tick this and it's square everywhere on Tumblr: headers, reblogs and asks.</span></span></div>
-        <div class="tut-lab"><label for="tbchecks">Tumblr checkmarks</label> <span class="tut-help" tabindex="0"><span>Optional. The coloured checkmarks after a blog's name, like the ones from Tumblr's shop. Pick how many. Extra blogs can have their own, below.</span></span></div>
-        <select id="tbchecks"><option value="">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>
+        <div class="row"><input type="text" id="dctagemoji" value="❤️" aria-label="Tag emoji" style="width: 3em"> <input type="text" id="dctag" data-sum="server tag" maxlength="4" placeholder="PUCK" aria-label="Tag letters" style="width: 6em"> <input type="url" id="dctagpic" data-sum="server tag" aria-label="Tag picture link" placeholder="Or a picture link, in place of the emoji"></div>
+        </div>
+        <div class="pm-into" data-into="rd">
         <div class="tut-lab"><span>Reddit user flair</span> <span class="tut-help" tabindex="0"><span>Optional. The small label after their username on Reddit, different on each subreddit. Type the subreddit's word (like hockey for r/hockey), then the flair, like Habs fan. Tick Colour for a coloured flair: the text goes black or white to match, unless you tick Own text colour. In your HTML, put flair-hockey on the Reddit box. It shows in the &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; after their username. Generic alts can have their own, below.</span></span></div>
-        <div id="flairs" class="fl-box"></div>
+        <div id="flairs" class="fl-box" data-sum="flairs"></div>
         <button type="button" id="addflair" class="fl-add">+ Add a flair</button>
+        </div>
       </fieldset>
 
       <fieldset>
@@ -278,7 +301,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=40"></script>
+<script src="profile-css.js?v=41"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -316,10 +339,10 @@ Tutorial([
   function lookOf(el) { var r = el.querySelector(".pm-look input:checked"); return r ? r.value : "pic"; }
   function showLook(el) {
     var m = lookOf(el);
-    Array.prototype.forEach.call(el.querySelectorAll(".lk-pic, .lk-circle, .lk-gradient, .lk-image, .lk-colour"), function (x) { if (x.parentElement.closest("tr, .acct, #mainlook, .wl") === el) x.hidden = !x.classList.contains("lk-" + m); });
+    Array.prototype.forEach.call(el.querySelectorAll(".lk-pic, .lk-circle, .lk-gradient, .lk-image, .lk-colour"), function (x) { if (x.parentElement.closest("tr, .pm-approw, .acct, #mainlook, .wl") === el) x.hidden = !x.classList.contains("lk-" + m); });
   }
   function setLook(el, m) { var r = el.querySelector('.pm-look input[value="' + m + '"]') || el.querySelector(".pm-look input"); r.checked = true; showLook(el); }
-  document.addEventListener("change", function (e) { var g = e.target.closest && e.target.closest(".pm-look"); if (g) showLook(g.closest("tr, .acct, #mainlook, .wl")); });
+  document.addEventListener("change", function (e) { var g = e.target.closest && e.target.closest(".pm-look"); if (g) showLook(g.closest("tr, .pm-approw, .acct, #mainlook, .wl")); });
 
   // a gradient from two colours, with a swatch beside it. One loaded from a profile keeps its own wording
   // (like an angle) until a colour is changed
@@ -338,23 +361,64 @@ Tutorial([
   // a circle colour that's the same as the main one isn't written again
   function sameCol(c) { return c.dataset.same === "none" || (c.dataset.same === "1" && !noPiccol); }
 
-  // build the per-app rows. Each starts with the main look; its circle colour follows the main one until it's changed
+  // one block for each app, in chapter order, that opens up: the look, name and handle on that app, then what
+  // only that app has (moved in from the form). A closed block says what's set in it
+  function appBlock(a, cls, what) {
+    var f = function (c) { return cls ? 'class="' + cls + "-" + c + '"' : 'id="' + c + "-" + a.key + '"'; };
+    return '<details class="pm-app" data-app="' + a.key + '"><summary><span class="pm-appname">' + a.label + '</span> <span class="pm-sum"></span></summary>' +
+      '<div class="pm-approw" data-app="' + a.key + '"' + (cls ? "" : ' id="row-' + a.key + '"') + '>' +
+      '<span class="pm-lab">Their picture</span>' + lookPick(a.label + " picture" + what, "pic") +
+      '<div class="lk-pic"><input type="url" ' + f("pic") + ' placeholder="https://... (empty keeps the one above)" aria-label="' + a.label + ' picture link' + what + '"></div>' +
+      '<div class="lk-circle row"><input type="color" ' + f("col") + ' value="#888888" aria-label="' + a.label + ' circle colour' + what + '" data-same="1"> ' +
+      '<input type="text" ' + f("ini") + ' maxlength="4" style="width: 6em" aria-label="' + a.label + ' initials' + what + '"></div>' +
+      '<div class="pm-nh"><label>Name<input type="text" ' + f("name") + '></label>' +
+      (a.nohandle ? "" : '<label>Handle<input type="text" ' + f("handle") + '></label>') + '</div></div>' +
+      '<div class="pm-appx"></div></details>';
+  }
+  // what's set in a block, for its line when it's closed: "Different picture, name, blue tick set"
+  function blockSum(b, pfp) {
+    var parts = [];
+    if (pfp) parts.push("picture");
+    var r = b.querySelector(".pm-approw");
+    ["name", "handle"].forEach(function (k) { var x = r.querySelector('[id^="' + k + '-"], .ala-' + k); if (x && x.value.trim()) parts.push(k); });
+    Array.prototype.forEach.call(b.querySelectorAll("[data-sum]"), function (x) {
+      if (x.dataset.same === "1") return;
+      var on = x.classList.contains("fl-box") ? !!x.querySelector(".fl-row") : x.id === "twlabelwrap" || x.classList.contains("al-labelwrap") ? !!(x.querySelector("input[type=radio]:checked") || {}).value && x.querySelector("input[type=radio]:checked").value !== "same" && !!x.querySelector("input[type=text]").value.trim() :
+        x.type === "checkbox" ? x.checked : x.tagName === "SELECT" ? !!x.value && x.value !== "0" && !(x.classList.contains("al-checks") && x.dataset.same === "1") : !!x.value.trim();
+      if (on && parts.indexOf(x.dataset.sum) < 0) parts.push(x.dataset.sum);
+    });
+    b.querySelector(".pm-sum").textContent = parts.length ? "Different " + parts.join(", ") + " set" : "";
+    return parts.length;
+  }
   var apps = $("apps");
   APPS.forEach(function (a) {
-    var tr = document.createElement("tr");
-    tr.id = "row-" + a.key;
-    tr.innerHTML = "<td>" + a.label + "</td>" +
-      '<td>' + lookPick(a.label + " picture", "pic") + '</td>' +
-      '<td><span class="lk-pic"><input type="url" id="pic-' + a.key + '" placeholder="https://..." aria-label="' + a.label + ' picture link"></span>' +
-      '<span class="lk-circle pm-nowrap"><input type="color" id="col-' + a.key + '" value="#888888" aria-label="' + a.label + ' circle colour" data-same="1">' +
-      '<input type="text" id="ini-' + a.key + '" maxlength="4" aria-label="' + a.label + ' initials"></span></td>' +
-      '<td><input type="text" id="name-' + a.key + '" aria-label="' + a.label + ' name"></td>' +
-      (a.nohandle ? "<td></td>" : '<td><input type="text" id="handle-' + a.key + '" aria-label="' + a.label + ' handle"></td>');
-    apps.appendChild(tr);
+    apps.insertAdjacentHTML("beforeend", appBlock(a, "", ""));
+    var tr = $("row-" + a.key);
     showLook(tr);
     tr.querySelector("#col-" + a.key).value = $("piccol").value;
     tr.querySelector("#col-" + a.key).addEventListener("input", function () { this.dataset.same = ""; });
   });
+  // the app-only options go in their app's block
+  function moveInto(root) {
+    Array.prototype.forEach.call(root.querySelectorAll(".pm-into"), function (g) {
+      var b = root.querySelector('.pm-app[data-app="' + g.dataset.into + '"] .pm-appx');
+      if (b) b.appendChild(g);
+    });
+  }
+  moveInto($("pm").querySelector("fieldset:nth-of-type(2)"));
+  // is this app's look different from the main one?
+  function appPfp(a) {
+    var m = lookOf($("row-" + a.key));
+    return m === "pic" ? !!$("pic-" + a.key).value.trim() : m !== mainLook() || $("col-" + a.key).dataset.same !== "1" || !!$("ini-" + a.key).value.trim();
+  }
+  // the blocks: what's set in each, and (when a profile is loaded) open the ones with something in
+  function sumApps(open) {
+    Array.prototype.forEach.call(document.querySelectorAll("#apps > .pm-app"), function (b) {
+      var a = APPS.filter(function (x) { return x.key === b.dataset.app; })[0], n = blockSum(b, appPfp(a));
+      if (open) b.open = !!n;
+    });
+  }
+
   // an app row with nothing changed follows the main look and colour
   function untouched(a) { return !$("pic-" + a.key).value.trim() && !$("ini-" + a.key).value.trim() && $("col-" + a.key).dataset.same === "1"; }
   function followMain() {
@@ -408,7 +472,7 @@ Tutorial([
     el.querySelector(".pr-exl").textContent = name; el.querySelector(".pr-exl").style.color = l.value;
     el.querySelector(".pr-exd").textContent = name; el.querySelector(".pr-exd").style.color = d.value;
   }
-  Array.prototype.forEach.call(document.querySelectorAll("#pm > fieldset > .pm-pair, #dcpair > .pm-pair"), linkPair);
+  Array.prototype.forEach.call(document.querySelectorAll("#pm > fieldset > .pm-pair, #dcpair > .pm-pair, #wapair > .pm-pair"), linkPair);
   showLook($("mainlook"));
   Array.prototype.forEach.call(document.querySelectorAll("#walls .wl"), showLook);
 
@@ -522,29 +586,29 @@ Tutorial([
       '<tr><th>Example</th><td><b class="pr-ex pr-exl"></b></td><td><b class="pr-ex pr-exd"></b></td></tr></tbody></table>' +
       '<label><input type="checkbox" class="al-ncdon pr-on"> Different in dark mode</label></div></div>' +
       '<label>Email address</label><input type="text" class="al-email">' +
-      '<label><input type="checkbox" class="al-dcon"> Different name colour on Discord</label>' +
+      '<div class="pm-into" data-into="wa"><label><input type="checkbox" class="al-wacon" data-sum="name colour"> Different name colour on WhatsApp</label>' +
+      '<div class="al-wapair"><div class="pm-pair"><table><thead><tr><th></th><th>Light</th><th>Dark</th></tr></thead><tbody>' +
+      '<tr><th>Colour</th><td><input type="color" class="al-wa pr-l" aria-label="WhatsApp name colour for this alt"></td><td><input type="color" class="al-wad pr-d" aria-label="WhatsApp name colour for this alt in dark mode"></td></tr>' +
+      '<tr><th>Example</th><td><b class="pr-ex pr-exl"></b></td><td><b class="pr-ex pr-exd"></b></td></tr></tbody></table>' +
+      '<label><input type="checkbox" class="al-wadon pr-on"> Different in dark mode</label></div></div></div>' +
+      '<div class="pm-into" data-into="dc"><label><input type="checkbox" class="al-dcon" data-sum="name colour"> Different name colour on Discord</label>' +
       '<div class="al-dcpair"><div class="pm-pair"><table><thead><tr><th></th><th>Light</th><th>Dark</th></tr></thead><tbody>' +
       '<tr><th>Colour</th><td><input type="color" class="al-dc pr-l" aria-label="Discord name colour for this alt"></td><td><input type="color" class="al-dcd pr-d" aria-label="Discord name colour for this alt in dark mode"></td></tr>' +
       '<tr><th>Example</th><td><b class="pr-ex pr-exl"></b></td><td><b class="pr-ex pr-exd"></b></td></tr></tbody></table>' +
       '<label><input type="checkbox" class="al-dcdon pr-on"> Different in dark mode</label></div></div>' +
-      '<label>Discord server tag</label><div class="row"><input type="text" class="al-tagemoji" aria-label="Tag emoji for this alt" style="width: 3em"> <input type="text" class="al-tag" maxlength="4" aria-label="Tag letters for this alt" style="width: 6em"> <input type="url" class="al-tagpic" aria-label="Tag picture link for this alt" placeholder="Or a picture link, in place of the emoji"></div>' +
-      '<label>Blue tick (verified)</label><p class="row"><label><input type="checkbox" class="al-tick" data-g="tw"> Twitter/X</label> <label><input type="checkbox" class="al-tick" data-g="twc"> Classic Twitter</label> <label><input type="checkbox" class="al-tick" data-g="ig"> Instagram</label></p>' +
-      '<label>Private account (padlock)</label><p class="row"><label><input type="checkbox" class="al-lock" data-g="tw"> Twitter/X</label> <label><input type="checkbox" class="al-lock" data-g="ig"> Instagram</label></p>' +
-      '<label>Twitter/X account line</label>' + labelPick("al-labelpick", "Same as the main one", "for this alt") + '<input type="text" class="al-label" aria-label="Twitter/X account line words for this alt">' +
-      '<label><input type="checkbox" class="al-tbsq"> Rounded square picture on Tumblr</label>' +
-      '<label>Tumblr checkmarks</label><select class="al-checks" aria-label="Tumblr checkmarks for this alt"><option value="0">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>' +
-      '<label>Reddit user flair</label><p class="hint">Only the subreddits where this alt\'s flair is different. The others keep the main ones, and with no colour ticked it keeps the main flair\'s colour.</p><div class="al-flairs fl-box"></div><button type="button" class="fl-add">+ Add a flair</button>' +
-      '<details class="al-apps"><summary>Different on one app</summary><p class="hint">Only fill in what\'s different for this alt on that app. Empty boxes use the alt\'s own, then the main ones.</p>' +
-      '<table><thead><tr><th>App</th><th>Look</th><th>Picture or circle</th><th>Name</th><th>Handle</th></tr></thead><tbody>' +
-      APPS.map(function (a) {
-        return '<tr data-app="' + a.key + '"><td>' + a.label + '</td><td>' + lookPick(a.label + " picture for this alt", "pic") + '</td>' +
-          '<td><span class="lk-pic"><input type="url" class="ala-pic" placeholder="https://..." aria-label="' + a.label + ' picture link for this alt"></span>' +
-          '<span class="lk-circle pm-nowrap"><input type="color" class="ala-col" aria-label="' + a.label + ' circle colour for this alt">' +
-          '<input type="text" class="ala-ini" maxlength="4" aria-label="' + a.label + ' initials for this alt"></span></td>' +
-          '<td><input type="text" class="ala-name" aria-label="' + a.label + ' name for this alt"></td>' +
-          '<td>' + (a.nohandle ? "" : '<input type="text" class="ala-handle" aria-label="' + a.label + ' handle for this alt">') + '</td></tr>';
-      }).join("") + '</tbody></table></details>';
+      '<label>Discord server tag</label><div class="row"><input type="text" class="al-tagemoji" aria-label="Tag emoji for this alt" style="width: 3em"> <input type="text" class="al-tag" data-sum="server tag" maxlength="4" aria-label="Tag letters for this alt" style="width: 6em"> <input type="url" class="al-tagpic" data-sum="server tag" aria-label="Tag picture link for this alt" placeholder="Or a picture link, in place of the emoji"></div></div>' +
+      '<div class="pm-into" data-into="tw"><label>Blue tick (verified)</label><p class="row"><label><input type="checkbox" class="al-tick" data-g="tw" data-sum="blue tick"> Twitter/X</label> <label><input type="checkbox" class="al-tick" data-g="twc" data-sum="classic blue tick"> Classic Twitter</label></p>' +
+      '<label><input type="checkbox" class="al-lock" data-g="tw" data-sum="padlock"> Private account (padlock)</label>' +
+      '<label>Twitter/X account line</label><div class="al-labelwrap" data-sum="account line">' + labelPick("al-labelpick", "Same as the main one", "for this alt") + '<input type="text" class="al-label" aria-label="Twitter/X account line words for this alt"></div></div>' +
+      '<div class="pm-into" data-into="ig"><label><input type="checkbox" class="al-tick" data-g="ig" data-sum="blue tick"> Blue tick (verified)</label>' +
+      '<label><input type="checkbox" class="al-lock" data-g="ig" data-sum="padlock"> Private account (padlock)</label></div>' +
+      '<div class="pm-into" data-into="tb"><label><input type="checkbox" class="al-tbsq" data-sum="rounded square"> Rounded square picture on Tumblr</label>' +
+      '<label>Tumblr checkmarks</label><select class="al-checks" data-sum="checkmarks" aria-label="Tumblr checkmarks for this alt"><option value="0">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select></div>' +
+      '<div class="pm-into" data-into="rd"><label>Reddit user flair</label><p class="hint">Only the subreddits where this alt\'s flair is different. The others keep the main ones, and with no colour ticked it keeps the main flair\'s colour.</p><div class="al-flairs fl-box" data-sum="flairs"></div><button type="button" class="fl-add">+ Add a flair</button></div>' +
+      '<details class="al-apps"><summary>Different on one app <span class="pm-sum"></span></summary><p class="hint">Open an app to change this alt there. Empty boxes use the alt\'s own, then the main ones.</p>' +
+      APPS.map(function (a) { return appBlock(a, "ala", " for this alt"); }).join("") + '</details>';
     var q = function (c) { return d.querySelector(c); };
+    moveInto(d);
     q(".al-n").value = n;
     q(".al-pic").value = x.pic || "";
     // the circle colour follows the main one until it's changed ("none": loaded with no colour of its own)
@@ -564,6 +628,9 @@ Tutorial([
     q(".al-dcon").checked = hex6(x.dccol); q(".al-dc").value = hex6(x.dccol) ? x.dccol : $("dccol").value;
     q(".al-dcdon").checked = hex6(x.dccoldark); q(".al-dcd").value = hex6(x.dccoldark) ? x.dccoldark : q(".al-dc").value;
     linkPair(q(".al-dcpair .pm-pair"));
+    q(".al-wacon").checked = hex6(x.wacol); q(".al-wa").value = hex6(x.wacol) ? x.wacol : $("namecol").value;
+    q(".al-wadon").checked = hex6(x.wacoldark); q(".al-wad").value = hex6(x.wacoldark) ? x.wacoldark : q(".al-wa").value;
+    linkPair(q(".al-wapair .pm-pair"));
     q(".al-tagemoji").value = x.dctagemoji || ""; q(".al-tag").value = x.dctag || ""; q(".al-tagpic").value = x.dctagpic || "";
     Array.prototype.forEach.call(d.querySelectorAll(".al-tick"), function (c) { var v = (x.ticks || {})[c.dataset.g]; c.dataset.same = typeof v === "boolean" ? "" : "1"; if (typeof v === "boolean") c.checked = v; });
     q(".al-tbsq").dataset.same = typeof x.tbsq === "boolean" ? "" : "1"; if (typeof x.tbsq === "boolean") q(".al-tbsq").checked = x.tbsq;
@@ -573,7 +640,7 @@ Tutorial([
     Array.prototype.forEach.call(d.querySelectorAll(".al-tick, .al-lock, .al-tbsq, .al-checks"), function (c) { ["input", "change"].forEach(function (ev) { c.addEventListener(ev, function () { c.dataset.same = ""; }); }); });
     // the alt's own per-app rows; a circle's colour starts as the alt's circle colour
     var xa = x.apps || {}, anyApp = false;
-    Array.prototype.forEach.call(d.querySelectorAll(".al-apps tr[data-app]"), function (tr) {
+    Array.prototype.forEach.call(d.querySelectorAll(".al-apps .pm-approw[data-app]"), function (tr) {
       var y = xa[tr.dataset.app] || {}, r = function (c) { return tr.querySelector(c); };
       r(".ala-pic").value = y.pic || ""; r(".ala-ini").value = y.ini || ""; r(".ala-name").value = y.name || "";
       if (r(".ala-handle")) r(".ala-handle").value = (y.handle || "").replace(/^@/, "");
@@ -583,8 +650,8 @@ Tutorial([
       setLook(tr, y.mode === "circle" ? "circle" : "pic");
       if (y.pic || y.name || y.handle || y.mode === "circle") anyApp = true;
     });
-    q(".al-apps").open = anyApp;
     (x.flairs || []).forEach(function (f) { flairRow(q(".al-flairs"), f); });
+    d.dataset.fresh = "1"; // its app blocks open (the ones with something in) the first time it's summed up
     q(".fl-add").onclick = function () { flairRow(q(".al-flairs")); update(); };
     q(".al-rm").onclick = function () { d.remove(); update(); };
     // an older alt-pfp1 keeps its name until it's switched; then the HTML needs the new one
@@ -623,6 +690,17 @@ Tutorial([
       q(".al-email").placeholder = $("email").value; q(".al-tag").placeholder = $("dctag").value; q(".al-tagemoji").placeholder = $("dctagemoji").value;
       q(".al-tagpic").placeholder = $("dctagpic").value || "Or a picture link, in place of the emoji";
       q(".al-dcpair").hidden = !q(".al-dcon").checked; pairShow(q(".al-dcpair .pm-pair"), q(".al-name").value.trim() || $("name-dc").value.trim() || $("name").value);
+      q(".al-wapair").hidden = !q(".al-wacon").checked; pairShow(q(".al-wapair .pm-pair"), q(".al-name").value.trim() || $("name").value);
+      // each app block says what's set in it; "Different on one app" says which apps
+      var setApps = [];
+      Array.prototype.forEach.call(d.querySelectorAll(".al-apps > .pm-app"), function (b) {
+        var r = b.querySelector(".pm-approw"), pf = lookOf(r) === "circle" || !!r.querySelector(".ala-pic").value.trim();
+        var n = blockSum(b, pf);
+        if (d.dataset.fresh) b.open = !!n;
+        if (n) setApps.push(b.querySelector(".pm-appname").textContent);
+      });
+      q(".al-apps > summary .pm-sum").textContent = setApps.length ? "(" + setApps.join(", ") + ")" : "";
+      if (d.dataset.fresh) { q(".al-apps").open = !!setApps.length; d.dataset.fresh = ""; }
       Array.prototype.forEach.call(d.querySelectorAll(".al-tick"), function (c) { if (c.dataset.same === "1") c.checked = $("tick-" + c.dataset.g).checked; });
       Array.prototype.forEach.call(d.querySelectorAll(".al-lock"), function (c) { if (c.dataset.same === "1") c.checked = $("lock-" + c.dataset.g).checked; });
       var lkd = {};
@@ -632,7 +710,7 @@ Tutorial([
       var tk = {};
       Array.prototype.forEach.call(d.querySelectorAll(".al-tick"), function (c) { if (c.dataset.same !== "1") tk[c.dataset.g] = c.checked; });
       var aps = {};
-      Array.prototype.forEach.call(d.querySelectorAll(".al-apps tr[data-app]"), function (tr) {
+      Array.prototype.forEach.call(d.querySelectorAll(".al-apps .pm-approw[data-app]"), function (tr) {
         var r = function (c) { return tr.querySelector(c); }, am = lookOf(tr);
         if (r(".ala-col").dataset.same === "1") r(".ala-col").value = q(".al-col").value;
         var y = { mode: am, pic: am === "pic" ? r(".ala-pic").value.trim() : "", col: am === "circle" && r(".ala-col").dataset.same !== "1" ? r(".ala-col").value : "",
@@ -642,7 +720,8 @@ Tutorial([
       var tagOn = q(".al-tag").value.trim() || q(".al-tagpic").value.trim();
       var m = lookOf(d);
       return bad ? null : { n: n, pre: d.dataset.pre || undefined, mode: m,
-        email: q(".al-email").value.trim(), dccol: q(".al-dcon").checked ? q(".al-dc").value : "", dccoldark: q(".al-dcon").checked && q(".al-dcdon").checked ? q(".al-dcd").value : "",
+        email: q(".al-email").value.trim(), wacol: q(".al-wacon").checked ? q(".al-wa").value : "", wacoldark: q(".al-wacon").checked && q(".al-wadon").checked ? q(".al-wad").value : "",
+        dccol: q(".al-dcon").checked ? q(".al-dc").value : "", dccoldark: q(".al-dcon").checked && q(".al-dcdon").checked ? q(".al-dcd").value : "",
         dctag: tagOn ? q(".al-tag").value.trim() || $("dctag").value.trim() : "", dctagpic: q(".al-tagpic").value.trim(),
         dctagemoji: tagOn && !q(".al-tagpic").value.trim() ? q(".al-tagemoji").value.trim() || ($("dctagpic").value.trim() ? "" : $("dctagemoji").value.trim()) : "",
         flairs: flairList(q(".al-flairs")), lock: lkd, twlabel: (lbo = labelOut(q(".al-labelpick"), q(".al-label"))) && lbo.text, twlabelicon: lbo && lbo.icon,
@@ -721,6 +800,8 @@ Tutorial([
     var circle = mainLook() === "circle";
     hintIni();
     $("dcpair").hidden = !$("dccolon").checked;
+    $("wapair").hidden = !$("wacolon").checked;
+    pairShow($("wacol").closest(".pm-pair"), $("name-wa").value.trim() || $("name").value);
     pairShow($("namecol").closest(".pm-pair"), $("name").value);
     pairShow($("dccol").closest(".pm-pair"), $("name-dc").value.trim() || $("name").value);
     APPS.forEach(function (a) {
@@ -736,6 +817,7 @@ Tutorial([
       name: $("name").value, slug: $("slug").value, pic: look === "pic" ? $("pic").value : look === "gradient" ? gradOf($("picgrad"), "135deg") : "",
       piccol: noPiccol ? "" : $("piccol").value, initials: circle ? $("initials").value : "", namecol: $("namecol").value, namecoldark: $("namecoldarkon").checked ? $("namecoldark").value : "",
       handle: $("handle").value, email: $("email").value, apps: apps,
+      wacol: $("wacolon").checked ? $("wacol").value : "", wacoldark: $("wacolon").checked && $("wacoldarkon").checked ? $("wacoldark").value : "",
       dccol: $("dccolon").checked ? $("dccol").value : "", dccoldark: $("dccolon").checked && $("dccoldarkon").checked ? $("dccoldark").value : "", dctag: $("dctag").value, dctagemoji: $("dctagemoji").value, dctagpic: $("dctagpic").value, tbsq: $("tbsq").checked, tbchecks: $("tbchecks").value,
       ticks: { tw: $("tick-tw").checked, twc: $("tick-twc").checked, ig: $("tick-ig").checked },
       flairs: flairList($("flairs")),
@@ -867,7 +949,7 @@ Tutorial([
     }
     var accs = accounts(), alts = altList().filter(function (x) {
       return (x.mode === "pic" ? MegaskinProfile.pic(x.pic) : x.mode === "circle") || x.name || x.handle || x.namecol || x.namecoldark ||
-        x.email || x.dccol || x.dctag || x.dctagpic || Object.keys(x.ticks || {}).length || Object.keys(x.apps || {}).length || typeof x.tbsq === "boolean" || x.tbchecks || (x.flairs || []).length || Object.keys(x.lock || {}).length || typeof x.twlabel === "string";
+        x.email || x.wacol || x.dccol || x.dctag || x.dctagpic || Object.keys(x.ticks || {}).length || Object.keys(x.apps || {}).length || typeof x.tbsq === "boolean" || x.tbchecks || (x.flairs || []).length || Object.keys(x.lock || {}).length || typeof x.twlabel === "string";
     });
     var owners = [];
     Array.prototype.forEach.call($("saved").querySelectorAll(".sv-owner"), function (o) { var v = slugify(o.value); if (v && owners.indexOf(v) < 0) owners.push(v); });
@@ -935,7 +1017,10 @@ Tutorial([
     $("css").value = r.css;
     Array.prototype.forEach.call(document.querySelectorAll(".slugtxt"), function (s) { s.textContent = r.slug; });
     preview(r);
+    // the app blocks open when a profile comes in (and at the start); after that they stay as the writer leaves them
+    sumApps(!appsOpened); appsOpened = true;
   }
+  var appsOpened = false;
 
   // paste a profile (or a whole skin) into the CSS box to edit it: the boxes are filled in from it
   var pastedAll = "", found = [];
@@ -983,6 +1068,8 @@ Tutorial([
       setLook($("row-" + a.key), x.mode || (x.pic ? "pic" : own ? "circle" : mainLook()));
       if ($("handle-" + a.key)) set("handle-" + a.key, x.handle);
     });
+    $("wacolon").checked = !!d.wacol; if (d.wacol) $("wacol").value = d.wacol;
+    $("wacoldarkon").checked = !!d.wacoldark; $("wacoldark").value = d.wacoldark || $("wacol").value;
     $("dccolon").checked = !!d.dccol; if (d.dccol) $("dccol").value = d.dccol;
     $("dccoldarkon").checked = !!d.dccoldark; $("dccoldark").value = d.dccoldark || $("dccol").value;
     set("dctag", d.dctag); set("dctagpic", d.dctagpic); set("dctagemoji", d.dctag ? d.dctagemoji : "❤️");
@@ -1027,6 +1114,7 @@ Tutorial([
     $("pick-sel").value = slug;
     // a profile with classic Twitter rules keeps them
     if (new RegExp("\\.twc1[26] [^{},]*\\.pfp-" + slug + "(?![a-z0-9-])").test(text.replace(/\/\*[\s\S]*?\*\//g, ""))) $("classic").checked = true;
+    appsOpened = false;
     update();
   }
   // a paste replaces the whole box, so it doesn't matter what was selected
