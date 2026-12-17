@@ -341,7 +341,7 @@
 <p>With a ⵙ in the middle:</p>
 <pre><code>#workskin .pfp.pfp-luca { background-color: #e8734a; color: #FFF; }
 #workskin .pfp.pfp-luca::before { content: "\2D59"; }</code></pre>
-<p>Emojis and other symbols are written as codes like <code>\2D59</code>, so AO3 keeps them. There's more on that in <a href="#emoji">Emojis and accents</a>.</p>
+<p>Emojis and other symbols are written as codes like <code>\2D59</code>, so AO3 keeps them. There's more on that in <a href="#special-chars">Emojis and accents</a>.</p>
 <p>The plain <code>color</code> setting is the colour of the letters. Pick something that's easy to read against the colour of the circle (the Profile Maker picks black or white for you, but it can be any colour).</p>
 <p>Here are all three, one after the other:</p>
 <div class="mob wa basics">
@@ -1090,65 +1090,6 @@
 /* Luca: extra additions */
 #workskin .dc.pov-ilya .name.pfp-luca.alt-juniors::before { content: "Firstborn Son"; }
 #workskin .twc12 .handle.pfp-luca.alt-juniors.acc-fandom::after, #workskin .twc16 .handle.pfp-luca.alt-juniors.acc-fandom::after { content: "EismannFanAcc"; }</code></pre>
-</details>
-
-<details>
-<summary>Old version (being rewritten)</summary>
-
-<p>Everything a Megaskin character profile can do, written out by hand, a line at a time. The <a href="profile-maker.html">Profile Maker</a> writes all of this for you, so you only need this page if you'd like to know how it works, change a profile by hand, or do something the Profile Maker doesn't. There's a shorter version in <a href="core.html#character-profiles">Character Profiles</a>, in the Core chapter.</p>
-
-<p>The examples use Luca, who has a bit of everything. The links up to Advanced profile options are made up, so swap in your own.</p>
-
-<h3 id="contents">Contents</h3>
-<ul>
-    <li><a href="#discord">Discord server tags</a></li>
-    <li><a href="#ticks">Blue ticks</a></li>
-    <li><a href="#tumblr">Tumblr: checkmarks and square pictures</a></li>
-    <li><a href="#walls">Their phone&#x27;s wallpaper</a></li>
-    <li><a href="#emoji">Emojis and accents</a></li>
-    <li><a href="#advanced">Advanced profile options</a>: Luca's whole profile, a piece at a time</li>
-</ul>
-
-<h3 id="discord">Discord server tags</h3>
-<p>The little tag after a Discord name: an emoji, then 3 or 4 letters.</p>
-<pre><code>#workskin .dc .dc-tag.pfp-luca::before { content: "\1F431\20 CATS"; }</code></pre>
-<p>It shows wherever you put <code>&lt;span class="dc-tag pfp-luca"&gt;&lt;/span&gt;</code> after the name. The <code>\1F431\20</code> is the cat emoji and a space, written the way CSS needs (see <a href="#emoji">Emojis and accents</a>). For a little picture instead of the emoji, leave the emoji out and add:</p>
-<pre><code>#workskin .dc .dc-tag.pfp-luca { background-image: url(LINK); padding-left: 1.125rem; }</code></pre>
-
-<h3 id="ticks">Blue ticks</h3>
-<p>A verified tick after a name on Twitter/X, or after a handle on Instagram, set once so it follows that account everywhere. <code>padding-right</code> makes a space, and the tick picture sits in it:</p>
-<pre><code>#workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after, #workskin .twc12 .who .name.pfp-luca::after, #workskin .twc16 .who .name.pfp-luca::after, #workskin .ig .who .handle.pfp-luca::after, #workskin .igdm .chat-name .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }</code></pre>
-<p>For Classic Twitter, use <code>.twc12 .who .name</code> and <code>.twc16 .who .name</code>. An extra account without a tick turns it off: <code>background-image: none; padding-right: 0;</code></p>
-
-<h3 id="tumblr">Tumblr: checkmarks and square pictures</h3>
-<p>The coloured checkmarks after a Tumblr name. This gives Luca's art blog six:</p>
-<pre><code>#workskin .tb .handle.pfp-luca.acc-art::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-6.png); padding-right: 5.75em; }</code></pre>
-<p>Use <code>tb-checks-2.png</code>, <code>-4</code>, <code>-6</code>, <code>-8</code>, <code>-10</code> or <code>-12</code>, with the padding that goes with it: 2.15em, 3.95em, 5.75em, 7.55em, 9.35em or 11.15em.</p>
-<p>Tumblr lets each blog show its picture as a square with rounded corners. This makes Luca's art blog square everywhere it shows up on Tumblr:</p>
-<pre><code>#workskin .tb .pfp.pfp-luca.acc-art { border-radius: 15%; }</code></pre>
-
-<h3 id="walls">Their phone&#x27;s wallpaper</h3>
-<p>A wallpaper for chats on a character's own phone: any chat with their <code>pov-</code> name on its top line. A colour, a gradient or a picture all work, in WhatsApp, Twitter/X DMs and Instagram DMs. Luca's is a gradient on Twitter/X:</p>
-<pre><code>#workskin .mob.twdm.pov-luca { background: linear-gradient(#72fa78, #008e00); }</code></pre>
-<p>For WhatsApp or Instagram, use <code>.mob.wa.pov-luca</code> or <code>.mob.igdm.pov-luca</code> instead.</p>
-<p>A <code>bg-</code> word on a chat, like <code>bg-sage</code>, still beats it.</p>
-<details>
-<summary>Readable grey words on Twitter/X and Instagram</summary>
-<p>On a wallpaper, Twitter/X and Instagram DMs put their small grey words (date lines, "Edited", "Seen") on a see-through box so they can be read. A <code>bg-</code> word does this for you, but a profile wallpaper needs its own lines, after the wallpaper. These are Luca's for Twitter/X:</p>
-<pre><code>#workskin div.mob.twdm.pov-luca .mob-sys, #workskin div.mob.twdm.pov-luca .edited, #workskin div.mob.twdm.pov-luca .status { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
-#workskin div.mob.twdm.pov-luca .mob-sys { margin-left: auto; margin-right: auto; }
-#workskin div.mob.twdm.pov-luca .edited.out, #workskin div.mob.twdm.pov-luca .status { margin-left: auto; }
-#workskin div.mob.twdm.theme-dark.pov-luca .mob-sys, #workskin div.mob.twdm.theme-dark.pov-luca .edited, #workskin div.mob.twdm.theme-dark.pov-luca .status { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
-#workskin div.mob.twdm.pov-luca .footer, #workskin div.mob.twdm.pov-luca .nav { background-color: #ffffff; }
-#workskin div.mob.twdm.theme-dark.pov-luca .footer, #workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }</code></pre>
-<p>Instagram's are the same with <code>igdm</code>, plus <code>.igdm-shared</code> and <code>.reply</code> in the lists. The <a href="profile-maker.html">Profile Maker</a> writes them all for you.</p>
-</details>
-
-<h3 id="emoji">Emojis and accents</h3>
-<p>An emoji, or any other special character like an accented letter, goes into the CSS as a <code>\</code> and then the emoji's code. To find the code, search for the emoji on a site like <a href="https://emojipedia.org/">Emojipedia</a> and look for "Codepoints": 🌸 is U+1F338, so it goes in as <code>\1F338</code>.</p>
-<p>A space straight after the emoji is written <code>\20</code>, and then one ordinary space ends the code before the next word:</p>
-<pre><code>#workskin .name.pfp-rose::before { content: "Rose \1F338\20 Landry"; }</code></pre>
-<p>Some emojis are made of more than one code, like the rainbow flag 🏳️‍🌈, which is <code>\1F3F3\FE0F\200D\1F308</code>. Codes next to each other, or at the very end, need nothing between them.</p>
 </details>
 </div>
   </div>
