@@ -1461,10 +1461,15 @@
       var dots = ps.map(function (x, j) { return j === i ? "<b>&#8226;</b>" : "&#8226;"; }).join("");
       return '<p class="ig-carousel-info"><span class="hide">(</span><span class="ig-carousel-count">' + (i + 1) + "/" + n + '</span><span class="hide">) </span><span class="ig-carousel-dots">' + dots + "</span></p>";
     };
-    var L = ['<div class="ig-carousel' + (real ? " real" : "") + '">', igPhoto(ps[0], cls, "p"), info(0)];
+    var L = ['<div class="ig-carousel' + (real ? " real" : "") + (m.pano ? " panorama" : "") + '">', igPhoto(ps[0], cls, "p"), info(0)];
     ps.slice(1).forEach(function (ph, i) { L.push('<details class="ig-next"><summary>' + igPhoto(ph, cls, "span") + "</summary>", info(i + 1)); });
     L.push(new Array(n).join("</details>"), "</div>");
     return L;
+  }
+  // a panorama: one wide picture cut into slices, one slice per photo, so the carousel swipes across it
+  function panoField(P, m) {
+    return field(P + ".pano", "Panorama (one wide picture cut into slices)", { type: "check", re: true }) +
+      (m.pano ? '<p class="hint">Cut the picture into slices that are all the same size, and add them in order.</p>' : "");
   }
   // the "In this photo" list
   function igTagged(m, b) {
@@ -2711,7 +2716,7 @@
       '<span class="hide">' + sep + '<em>' + esc(sender) + "</em> shared a " + (reel ? "reel" : "post") + ' from </span><span class="who">' + who + '</span><span class="hide">:</span>') + "</p>");
     var more = reel ? [] : (m.postMore || []).filter(function (x) { return picUrl(x.url) || t(x.desc); });
     // more than one picture: a carousel, the same as a feed post's
-    if (more.length) L = L.concat(igPhotos({ photos: [{ url: u, alt: m.postAlt || "", desc: m.postDesc || "", land: !!m.postLand }].concat(more), shape: "" }));
+    if (more.length) L = L.concat(igPhotos({ photos: [{ url: u, alt: m.postAlt || "", desc: m.postDesc || "", land: !!m.postLand }].concat(more), shape: "", pano: m.pano }));
     else if (u) L.push('<p class="photo real"><img ' + (m.postLand && !reel ? 'class="landscape" ' : "") + 'src="' + esc(u) + '" alt="' + esc(t(m.postAlt)) + '"></p>');
     else if (t(m.postDesc)) L.push('<p class="photo"><span class="img-desc">[' + esc(t(m.postDesc)) + "]</span></p>");
     if (t(m.postCap)) L.push('<p class="caption"><b>' + who + "</b> " + fmt(m.postCap) + "</p>");
@@ -3741,6 +3746,7 @@
     "blocks.N.msgs.N.dcVideoSrc": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
     "blocks.N.msgs.N.dcVideoTitle": "What the video is, for readers using a screen reader.",
     "blocks.N.msgs.N.photos.N.video": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
+    "blocks.N.msgs.N.pano": "Tick this when the photos are one wide picture cut into slices. The carousel then swipes across it as one picture.",
     "blocks.N.msgs.N.shape:ig": "'Square' is Instagram's old shape, and 'Tall' is 3 wide by 4 high. Pictures are cut to fit. In a carousel, every photo gets the same shape.",
     "blocks.N.msgs.N.acc:ig": "If this character has more than one Instagram account in their profile, pick which one posted this.",
     "blocks.N.msgs.N.locked:ig": "A padlock after the name, for a private account only its followers can see. Private posts can't be reposted, so the repost button fades out.",
@@ -4266,7 +4272,7 @@
               return '<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Next picture link" }) + btn("ppic-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
                 field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) +
                 field(K + ".land", "Landscape picture", { type: "check" }) + "</div>";
-            }).join("") + btn("ppic-add:" + bi + ":" + mi, "+ Another picture (a carousel)")) +
+            }).join("") + btn("ppic-add:" + bi + ":" + mi, "+ Another picture (a carousel)") + ((m.postMore || []).length ? panoField(P, m) : "")) +
             field(P + ".postCap", "", { ph: "The caption (reels usually have none)", wrap: true }) + "</div>");
         }
         if (m.link) {
@@ -4653,6 +4659,7 @@
     if (!m.shape) m.shape = "";
     h.push(pictureRows(P, bi, mi, m, 10, true));
     if (m.photos.length || m.vidMode === "real") h.push(field(P + ".shape", "Photo shape", { type: "select", options: [["", "Normal"], ["sq", "Square"], ["portrait", "Tall"]] }));
+    if (m.photos.length > 1) h.push(panoField(P, m));
     if (m.photos.length <= 1) {
       h.push(field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }));
       if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m) +
@@ -6833,6 +6840,7 @@
       m.postIni = words(pf) === m.postAcc.charAt(0).toUpperCase() ? "" : words(pf);
     }
     if (is(ks[0], "div.ig-carousel")) {
+      m.pano = ks[0].classList.contains("panorama");
       var phs = Array.prototype.map.call(ks.shift().querySelectorAll(".photo"), function (x) {
         var img = x.querySelector("img");
         return img ? { url: img.getAttribute("src"), alt: img.getAttribute("alt") || "", desc: "", land: img.classList.contains("landscape") } : { url: "", alt: "", desc: words(x).replace(/^\[|\]$/g, ""), land: false };
@@ -7391,6 +7399,7 @@
     } else if (is(ks[0], "p.photo, div.ig-carousel")) {
       if (is(ks[0], "p.photo.video")) m.vidMode = "still";
       var pe = ks.shift(), phs = is(pe, "p") ? [pe] : Array.prototype.slice.call(pe.querySelectorAll(".photo"));
+      if (is(pe, "div")) m.pano = pe.classList.contains("panorama");
       var shape = (phs[0].className.match(/(?:^|\s)(square|portrait)(?:\s|$)/) || [])[1]; m.shape = shape === "square" ? "sq" : shape || "";
       m.photos = phs.map(function (x) {
         var img = x.querySelector("img");
