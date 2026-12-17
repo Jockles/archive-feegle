@@ -96,8 +96,7 @@
     <ul>
       <li><a href="#s3-19-1">3.19.1 A Simple Profile: Stan</a></li>
       <li><a href="#s3-19-2">3.19.2 The Profile Maker Tool</a></li>
-      <li><a href="#s3-19-3">3.19.3 Every Option: Luca</a></li>
-      <li><a href="#s3-19-4">3.19.4 More Than One Account on the Same App</a></li>
+      <li><a href="#s3-19-3">3.19.3 More Than One Account on the Same App</a></li>
     </ul>
   </li>
   <li><a href="#s3-20">3.20 The Ten Colours</a></li>
@@ -1386,10 +1385,10 @@
   <li><strong>Zim</strong> (<code>pfp-zim</code>): Jack only has a different appearance on one app, so he only has those lines added - a different name and handle on Twitter/X.</li>
   <li><strong>Holster</strong> (<code>pfp-holster</code>): Holster only has a picture on one app, so that's the only picture line. Everywhere else he has initials, with a different circle colour on some apps.</li>
   <li><strong>Hayden</strong> (<code>pfp-hayden</code>): Hayden has no picture, just his initials (HP) on a blue circle, with a different handle on Instagram and a lighter name colour for dark chats.</li>
-  <li><strong>Rose</strong> (<code>pfp-rose</code>): Rose keeps her public and private accounts separate, so she has a private account on Instagram and Twitter/X, <code>acc-private</code>, with its own picture and handle, no blue tick and a padlock, and a Twitter/X parody account, <code>acc-parody</code>, with a "Parody account" line (see <a href="core-css.html#s3-19-4">More Than One Account on the Same App</a>). She's also saved with her private picture on Shane's phone, which shows how a picture can be different on just one phone.</li>
+  <li><strong>Rose</strong> (<code>pfp-rose</code>): Rose keeps her public and private accounts separate, so she has a private account on Instagram and Twitter/X, <code>acc-private</code>, with its own picture and handle, no blue tick and a padlock, and a Twitter/X parody account, <code>acc-parody</code>, with a "Parody account" line (see <a href="core-css.html#s3-19-3">More Than One Account on the Same App</a>). She's also saved with her private picture on Shane's phone, which shows how a picture can be different on just one phone.</li>
   <li><strong>Shane</strong> (<code>pfp-shane</code>): Shane is a main character who shows up everywhere, so he has a bit of everything - a real picture, a nickname on his partner's phone, a slightly different handle on each app, and a wallpaper for his own phone.</li>
   <li><strong>Ilya</strong> (<code>pfp-ilya</code>): Ilya is the other main character, and he has two secret accounts alongside his main ones - a Twitter/X burner (<code>acc-burner</code>) and a Shane fan account on Twitter/X and Instagram (<code>acc-shanewife</code>). He also has a nickname line for how he's saved on Shane's phone and a wallpaper line for his own phone.</li>
-  <li><strong>Luca</strong> (<code>pfp-luca</code>): Luca has every option at once, so you can see them all working together - he's explained line by line in <a href="core-css.html#s3-19-3">Every Option: Luca</a>.</li>
+  <li><strong>Luca</strong> (<code>pfp-luca</code>): Luca has every option at once, so you can see them all working together - he's explained line by line in <a href="building-a-profile.html">Building a Profile</a>.</li>
 </ul>
 
 </details>
@@ -1398,144 +1397,7 @@
 
 <p>If you'd like to see your profile as you build it, my <a href="profile-maker.html">Profile Maker</a> is a WYSIWYG (what you see is what you get) helper tool: fill in the boxes and it shows the character in every app as you go, then gives you the CSS to copy. It can make every part of a profile in this section, from initials and gradients to ticks and generic alts. It's only a shortcut, though. Everything in this section does the same job by hand, so you don't have to use it at all if you don't want to, or if it ever breaks.</p>
 
-<h4 id="s3-19-3">3.19.3 Every Option: Luca</h4>
-
-<p>Luca's profile uses every option, so here it is a line at a time. Only the lines marked <em>every profile</em> need to be in yours - they're the same five as Stan's.</p>
-
-<p><strong>1. Picture (every profile)</strong></p>
-
-<pre><code>#workskin .pfp.pfp-luca { background-image: url(https://example.com/luca.jpg); }</code></pre>
-
-<p>Any <code>pfp</code> span that also has <code>pfp-luca</code> gets this picture as its background. <code>background-size: cover</code>, from Round Pictures above, crops it to the circle. For a plain colour instead, use <code>background-color: #7d4fb0;</code>, like Yuna's.</p>
-
-<p><strong>2. A different picture on one app</strong></p>
-
-<pre><code>#workskin .tw .pfp.pfp-luca, #workskin .tw-reply .pfp.pfp-luca { background-image: url(https://example.com/luca-cat.jpg); }</code></pre>
-
-<p>The space before <code>.pfp</code> means "inside". So this is "Luca's picture, inside a tweet or a reply". It's more specific than line 1, so it wins on Twitter/X, and line 1 still covers every other app. Each app has its own module classes - <code>tw</code> and <code>tw-reply</code> for tweets, <code>ig</code> and <code>igdm</code> for Instagram - so give it all of them.</p>
-
-<p><strong>3. Name colour (every profile)</strong></p>
-
-<pre><code>#workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #001e5b; }
-#workskin .wa .quote:has(.pfp-luca) { border-left-color: #001e5b; }</code></pre>
-
-<p>WhatsApp group names, WhatsApp reply quotes, Discord usernames and the name at the top of a Discord DM are coloured, so this sets Luca's colour in all of them. <code>:has(.pfp-luca)</code> means "a quote with Luca's name in it", and the second line gives that quote's side bar the same colour. Pick one that you can read on white and on black, because readers will see it in both themes. Or give a second colour for dark chats by adding <code>.theme-dark</code> after the app class, like Hayden's lighter blue:</p>
-
-<pre><code>#workskin .wa.theme-dark .who.pfp-hayden, #workskin .wa.theme-dark .quote:has(.pfp-hayden) b, #workskin .dc.theme-dark .who.pfp-hayden, #workskin .dc.theme-dark .chat-name.pfp-hayden { color: #8eaaf0; }
-#workskin .wa.theme-dark .quote:has(.pfp-hayden) { border-left-color: #8eaaf0; }</code></pre>
-
-<p>Put the dark lines after the light ones. A chat without <code>theme-dark</code> keeps the first colour.</p>
-
-<p><strong>4. A different name colour for one app</strong></p>
-
-<pre><code>#workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #0082df; }</code></pre>
-
-<p>Like line 2, a line for one app comes after the general line and wins there.</p>
-
-<p><strong>5. Name (every profile)</strong></p>
-
-<pre><code>#workskin .name.pfp-luca::before { content: "Luca"; }</code></pre>
-
-<p><code>content</code> is the text that gets added, in quotes.</p>
-
-<p><strong>6. A different name for one app</strong></p>
-
-<pre><code>#workskin .tw .name.pfp-luca::before, #workskin .tw-reply .name.pfp-luca::before, #workskin .twdm .name.pfp-luca::before, #workskin .twc12 .name.pfp-luca::before, #workskin .twc16 .name.pfp-luca::before { content: "Luca Haas | Ottawa Centaurs"; }</code></pre>
-
-<p><strong>7. Saved as</strong></p>
-
-<pre><code>#workskin .pov-shane .name.pfp-luca::before { content: "Luca (Ilya's Rookie)"; }
-#workskin .pov-ilya .name.pfp-luca::before { content: "Rookie"; }
-#workskin .pov-rose .name.pfp-luca::before { content: "The baby"; }</code></pre>
-
-<p>This is "Luca's name, inside a chat on Shane's phone". <code>pov-shane</code> goes on the chat's container, so every name in that chat changes to what Shane has saved. One line per phone, and it goes in the profile of the person being named, so everything about how Luca shows up is in Luca's block.</p>
-
-<p>The CSS works in any chat with <code>pov-</code> on it, but in the real apps you can only rename people in iMessage, WhatsApp, Discord DMs and Messenger. On Grindr, Twitter/X, Instagram, Tumblr, email, Facebook and Reddit, everyone shows up as their account's own name whatever phone it's on, so that's where to use it if you want it to look true to life.</p>
-
-<p>A picture can be different on one phone too, the same way. Rose has her private picture on Shane's phone, so this goes in Rose's profile:</p>
-
-<pre><code>#workskin .pov-shane .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg); }</code></pre>
-
-<p>In the real apps, only iMessage and WhatsApp let you change someone's picture - Discord shows everyone's own, even in a DM.</p>
-
-<p><strong>8. Handle (every profile)</strong></p>
-
-<pre><code>#workskin .handle.pfp-luca::after { content: "HaasyLucaa"; }</code></pre>
-
-<p>Handles use <code>::after</code> instead of <code>::before</code>, because Twitter/X needs the <code>::before</code> for its @:</p>
-
-<pre><code>#workskin .tw span.handle::before,
-#workskin .tw-reply span.handle::before,
-#workskin .twdm span.handle::before, #workskin .twc12 span.handle::before, #workskin .twc16 span.handle::before { content: "@"; }</code></pre>
-
-<p>So on Twitter/X, a handle gets an @ in front and the name after it, and everywhere else it's just the name. That's why you leave the @ off.</p>
-
-<p><strong>9. A different handle for one app</strong></p>
-
-<pre><code>#workskin .ig .handle.pfp-luca::after, #workskin .igdm .handle.pfp-luca::after { content: "HockeyHaas"; }</code></pre>
-
-<p><strong>10. Email address</strong></p>
-
-<pre><code>#workskin .email.pfp-luca::after { content: "Haasy@gmail.com"; }</code></pre>
-
-<p><strong>11. Another email address</strong></p>
-
-<pre><code>#workskin .gm .pfp.pfp-luca.acc-centaurs, #workskin .mail .pfp.pfp-luca.acc-centaurs { background-image: url(https://images.squidge.org/images/2026/12/15/LucaHeadshot.png); }
-#workskin .gm .name.pfp-luca.acc-centaurs::before, #workskin .mail .name.pfp-luca.acc-centaurs::before { content: "Luca Haas"; }
-#workskin .email.pfp-luca.acc-centaurs::after { content: "HaasLu@OttawaCentaurs.ca"; }</code></pre>
-
-<p>A second email address works like a second account on an app: give it an <code>acc-</code> name and add that to the email span in your HTML, <code>&lt;span class=&quot;email pfp-luca acc-centaurs&quot;&gt;&lt;/span&gt;</code>. It works in Gmail and the email window alike. Like any extra account, it can have its own picture and name too: Luca's team email has his headshot and his full name.</p>
-
-<p><strong>12. Their phone's wallpaper</strong></p>
-
-<pre><code>#workskin .mob.wa.pov-luca { background: linear-gradient(#fdf1d6, #f6d5c2); }</code></pre>
-
-<p>A WhatsApp chat with <code>pov-luca</code> on it gets this background. A colour, a gradient (one colour fading into another, like this) or <code>url(...)</code> with a picture all work. iMessage, Twitter/X DMs and Instagram DMs take one the same way, with <code>.mob.imsg</code>, <code>.mob.twdm</code> or <code>.mob.igdm</code> in place of <code>.mob.wa</code>.</p>
-
-<p><strong>13. More than one account on the same app</strong></p>
-
-<pre><code>#workskin .tb .pfp.pfp-luca.acc-art { background-image: url(https://images.squidge.org/images/2026/12/05/LucaTumblr.png); }
-#workskin .tb .handle.pfp-luca.acc-art::after { content: "gremlin-sketches"; }
-#workskin .tb .pfp.pfp-luca.acc-rpf { background-image: url(https://images.squidge.org/images/2026/12/05/Hollanov1.png); }
-#workskin .tb .handle.pfp-luca.acc-rpf::after { content: "rink-rivals-rpf"; }</code></pre>
-
-<p>As well as his main Tumblr, Luca has an art blog and a hockey RPF blog, each with its own picture and URL. In your HTML, add the account's <code>acc-</code> name: <code>&lt;span class=&quot;handle pfp-luca acc-art&quot;&gt;&lt;/span&gt;</code>. There's more on how this works in <a href="core-css.html#s3-19-4">More Than One Account on the Same App</a>.</p>
-
-<p><strong>14. Tumblr checkmarks</strong></p>
-
-<pre><code>#workskin .tb .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-2.png); padding-right: 2.15em; }
-#workskin .tb .handle.pfp-luca.acc-art::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-6.png); padding-right: 5.75em; }
-#workskin .tb .handle.pfp-luca.acc-rpf::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-4.png); padding-right: 3.95em; }</code></pre>
-
-<p>The coloured checkmarks after a Tumblr name, set once so they follow the blog everywhere. Luca's main blog has two, his art blog six and his RPF blog four. Use <code>tb-checks-2.png</code>, <code>tb-checks-4.png</code> or <code>tb-checks-6.png</code>, with the padding that goes with it: 2.15em, 3.95em or 5.75em. An extra account without its own line gets the main blog's checkmarks. There's more in <a href="tumblr.html#s18-3-2-3">Verified Ticks and the Follow Button</a>.</p>
-
-<p><strong>15. A square Tumblr picture</strong></p>
-
-<pre><code>#workskin .tb .pfp.pfp-luca.acc-art { border-radius: 15%; }</code></pre>
-
-<p>Tumblr lets each blog show its picture as a circle or a square with rounded corners. Luca's art blog is square, so this makes it square everywhere it shows up on Tumblr: headers, reblogs and asks. There's more in <a href="tumblr.html#s18-5-4">Round or Square Pictures</a>.</p>
-
-<p><strong>16. Generic alts</strong></p>
-
-<pre><code>#workskin .pfp.pfp-luca.alt-juniors { background-image: url(https://images.squidge.org/images/2026/12/05/SwedenHockey2.png); }
-#workskin .pfp.pfp-luca.alt-juniors::before { display: none; }
-#workskin .name.pfp-luca.alt-juniors::before { content: "Mann des Eises \1F1E8\1F1ED"; }
-#workskin .handle.pfp-luca.alt-juniors::after { content: "eismannluca"; }
-#workskin .wa .who.pfp-luca.alt-juniors, #workskin .wa .quote:has(.pfp-luca.alt-juniors) b, #workskin .dc .who.pfp-luca.alt-juniors, #workskin .dc .chat-name.pfp-luca.alt-juniors { color: #797979; }
-#workskin .wa .quote:has(.pfp-luca.alt-juniors) { border-left-color: #797979; }
-#workskin .wa.theme-dark .who.pfp-luca.alt-juniors, #workskin .wa.theme-dark .quote:has(.pfp-luca.alt-juniors) b, #workskin .dc.theme-dark .who.pfp-luca.alt-juniors, #workskin .dc.theme-dark .chat-name.pfp-luca.alt-juniors { color: #d783ff; }
-#workskin .wa.theme-dark .quote:has(.pfp-luca.alt-juniors) { border-left-color: #d783ff; }
-#workskin .tw .who .name.pfp-luca.alt-juniors::after, #workskin .tw-reply .who .name.pfp-luca.alt-juniors::after, #workskin .twdm .chat-name .name.pfp-luca.alt-juniors::after { background-image: none; padding-right: 0; }</code></pre>
-
-<p>A generic alt is a whole other look for a character that works in every app: a new picture (or a circle with initials), a different name, handle or name colour. Give each one <code>alt-</code> and a name, like <code>alt-1</code>, <code>alt-2</code>, or one you'll remember, like <code>alt-juniors</code>. Fill in only what's different: Luca's <code>alt-juniors</code> changes his picture, name, handle and name colour, with a second colour for dark mode, and takes away his blue tick. Add the name next to the profile class in your HTML from the point it changes: <code>&lt;span class=&quot;pfp pfp-luca alt-juniors&quot;&gt;&lt;/span&gt;</code>. Everything before that point has no <code>alt-</code> name, so it keeps the main profile. The older <code>alt-pfp1</code> names still work the same way.</p>
-
-<p><strong>17. A verified tick</strong></p>
-
-<pre><code>#workskin .tw .who .name.pfp-luca::after, #workskin .tw-reply .who .name.pfp-luca::after, #workskin .twdm .chat-name .name.pfp-luca::after, #workskin .twc12 .who .name.pfp-luca::after, #workskin .twc16 .who .name.pfp-luca::after, #workskin .ig .who .handle.pfp-luca::after, #workskin .igdm .chat-name .handle.pfp-luca::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }</code></pre>
-
-<p>This puts the blue tick after Luca's name on Twitter/X and Classic Twitter, and after his handle on Instagram, the same way Tumblr's checkmarks work: <code>padding-right</code> makes a space after the name, and the tick picture sits in it. On Instagram the tick goes after the handle, so those two use <code>.handle</code> instead of <code>.name</code>. To leave the tick off one account, add a line for that account's <code>acc-</code> name with <code>background-image: none; padding-right: 0;</code>, like Rose's private Instagram:</p>
-
-<pre><code>#workskin .ig .who .handle.pfp-rose.acc-private::after, #workskin .igdm .chat-name .handle.pfp-rose.acc-private::after { background-image: none; padding-right: 0; }</code></pre>
+<p>To see every profile option in use, with Luca's full profile, go to <a href="building-a-profile.html">Building a Profile</a>.</p>
 
 <details>
 <summary>How it works: why names, handles and emails look like the text around them</summary>
@@ -1559,7 +1421,7 @@
 
 </details>
 
-<h4 id="s3-19-4">3.19.4 More Than One Account on the Same App</h4>
+<h4 id="s3-19-3">3.19.3 More Than One Account on the Same App</h4>
 
 <p>Sometimes a character has more than one account on an app - a public one and a private one, their real account and a burner, or a fan account nobody can know about. Each extra account gets a name starting with <code>acc-</code>, the same way a phone gets <code>pov-</code>: <code>acc-burner</code>, <code>acc-shanewife</code>, <code>acc-private</code>, or whatever you like. Its lines go at the end of that character's profile. Here's Ilya's burner on Twitter/X:</p>
 
