@@ -45,6 +45,9 @@
     .fb input[type=color] { width: 3em; height: 2em; padding: 0; vertical-align: middle; }
     .fb textarea { font-size: 0.95em; }
     .fb .hint { font-size: 0.8em; color: var(--muted, #6b6b6b); margin: 6px 0 2px; } /* a colour, not see-through, so a ? in it pops up solid */
+    .fb .hint.fb-warn { color: #b3261e; font-weight: bold; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fb .hint.fb-warn { color: #ff8a80; } }
+    :root[data-theme="dark"] .fb .hint.fb-warn { color: #ff8a80; }
     .fb button { font: inherit; padding: 3px 9px; cursor: pointer; }
     .fb-row { display: flex; gap: 6px; align-items: center; }
     .fb-row > input, .fb-row > select { flex: 1 1 10em; min-width: 0; }
@@ -329,7 +332,7 @@
 <script src="skin-css.js?v=2"></script>
 <script src="class-names.js?v=27"></script>
 <script src="fic-builder-examples.js?v=138"></script>
-<script src="fic-builder.js?v=379"></script>
+<script src="fic-builder.js?v=380"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([

@@ -796,8 +796,8 @@
       } else if (link) {
         if (link.url.trim() && link.showUrl) inner.push('<p><span class="fake-link">' + esc(link.url.trim()) + "</span></p>");
         var lk = ['<div class="link-card">'];
-        var li = picUrl(link.img), vid = embedUrl(picUrl(link.video || ""));
-        if (vid) lk.push('  <div class="link-img video">', '    <p><iframe src="' + esc(vid) + '" frameborder="0" ' + FRAME_WH + ' title="' + esc(link.title.trim()) + '"></iframe></p>' +
+        var li = picUrl(link.img), vid = picUrl(link.video || "");
+        if (vid) lk.push('  <div class="link-img video">', '    <p>' + frameOrVideo(vid, link.title.trim()) + "</p>" +
           (link.imgdesc.trim() ? '\n    <p class="video-desc">[' + esc(link.imgdesc.trim()) + "]</p>" : ""), "  </div>");
         else if (li) lk.push('  <p class="link-img' + (link.vidMode === "still" ? " video" : "") + '"><img src="' + esc(li) + '" alt="' + esc(link.alt) + '"></p>');
         else if (link.imgdesc.trim()) lk.push('  <p class="link-img text">[' + esc(link.imgdesc.trim()) + "]</p>");
@@ -990,6 +990,11 @@
     var kind = m ? m[1].toLowerCase() : /\.(mp4|webm|mov|m4v|ogv)([?#]|$)/i.test(url) ? "video" : "iframe";
     if (kind === "iframe") url = embedUrl(url);
     return kind === "video" ? '<video src="' + esc(url) + '" controls title="' + esc(t(title) || "Video") + '"></video>' : '<iframe src="' + esc(url) + '" ' + FRAME_WH + ' title="' + esc(t(title) || "Video") + '"></iframe>';
+  }
+  // a video link: a video file goes in a video tag, and anything else in an iframe (frameborder="0", like the chapters)
+  function frameOrVideo(url, title) {
+    if (/\.(mp4|webm|mov|m4v|ogv)([?#]|$)/i.test(url)) return '<video src="' + esc(url) + '" controls title="' + esc(title) + '"></video>';
+    return '<iframe src="' + esc(embedUrl(url)) + '" frameborder="0" ' + FRAME_WH + ' title="' + esc(title) + '"></iframe>';
   }
   // WhatsApp's real video: the embed code's iframe, as the video sites give it, or a video tag for a video file
   function waVideoTag(src, title) {
@@ -2911,8 +2916,8 @@
   }
   function twMedia(m, video, pics) {
     if (video && m.vidMode === "still") return twStill(m);
-    var v = video ? embedUrl(picUrl(m.vUrl)) : "";
-    if (v) return ['<div class="photos video">', '  <p><iframe src="' + esc(v) + '" frameborder="0" ' + FRAME_WH + ' title="' + esc(t(m.vTitle) || "Video") + '"></iframe></p>'].concat(
+    var v = video ? picUrl(m.vUrl) : "";
+    if (v) return ['<div class="photos video">', "  <p>" + frameOrVideo(v, t(m.vTitle) || "Video") + "</p>"].concat(
       t(m.vDesc) ? ['  <p class="video-desc">[' + esc(t(m.vDesc)) + "]</p>"] : [], ["</div>"]); // the video in its own p, so AO3 keeps it where it is
     var ph = pics ? (m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); }).slice(0, 4) : [];
     if (!ph.length) return [];
@@ -3947,7 +3952,25 @@
   // the help's ? goes on the same line as the box's label, or at the end of its row
   // (wrap: true puts a box with no label in a row of its own, so the ? can sit beside it)
   function isPicBox(path, opts) { return opts.type === "url" && !/(vUrl|Src|\.video|Href|\.href)$/.test(path) || /\.dcEmojis$/.test(path); }
+  // AO3 only keeps a video's iframe from these sites: anything else needs a video file in a video tag
+  var VIDEO_HOSTS = ["4shared.com", "archive.org", "bilibili.com", "criticalcommons.org", "google.com", "vidders.net", "viddertube.com", "vimeo.com", "youtube.com", "youtube-nocookie.com", "youtu.be"];
+  var VIDEO_BOX = /\.(dcVideoSrc|video|vUrl|fbLVideo|callVideoSrc)$/;
+  function videoWarn(v) {
+    var x = t(v), m = x.match(/<(iframe|video)\b[^>]*?\ssrc="([^"]+)"/i), u = m ? m[2] : x;
+    if (!u || m && m[1].toLowerCase() === "video" || /\.(mp4|webm|mov|m4v|ogv)([?#]|$)/i.test(u)) return "";
+    var h = (u.match(/^https?:\/\/([^\/?#:]+)/i) || [])[1];
+    if (!h) return "";
+    h = h.toLowerCase();
+    if (VIDEO_HOSTS.some(function (d) { return h === d || h.slice(-d.length - 1) === "." + d; })) return "";
+    return '<p class="hint fb-warn">AO3 won\'t show videos from ' + esc(h) + ". It only allows YouTube, Vimeo, the Internet Archive, Google Drive, bilibili, 4shared, Critical Commons, vidders.net and VidderTube. " +
+      "For any other video, use a link straight to the video file (ending in .mp4 or .webm) and it goes in a video tag instead.</p>";
+  }
   function field(path, label, opts) {
+    // a video's link: warned about here if AO3 would take it out
+    if (VIDEO_BOX.test(path)) { opts = opts || {}; opts.re = true; return field1(path, label, opts) + videoWarn(get(path)); }
+    return field1(path, label, opts);
+  }
+  function field1(path, label, opts) {
     opts = opts || {};
     var h = help(path, opts.help);
     // a picture link box: its ? goes right next to the box, with the hosting note
@@ -6214,7 +6237,7 @@
         var lk = { url: "", title: "", desc: "", img: "", alt: "", imgdesc: "", video: "", showUrl: false };
         if (!is(main, "div.link-card")) { lk.url = words(main); lk.showUrl = true; main = ns.shift(); if (!is(main, "div.link-card")) no(); }
         kids(main).forEach(function (x) {
-          if (is(x, ".link-img.video")) { var f = x.querySelector("iframe"); if (!f) no(); lk.video = f.getAttribute("src"); var vd = x.querySelector(".video-desc"); if (vd) lk.imgdesc = words(vd).replace(/^\[|\]$/g, ""); }
+          if (is(x, ".link-img.video")) { var f = x.querySelector("iframe, video"); if (!f) no(); lk.video = f.getAttribute("src"); var vd = x.querySelector(".video-desc"); if (vd) lk.imgdesc = words(vd).replace(/^\[|\]$/g, ""); }
           else if (is(x, "p.link-img.text")) lk.imgdesc = words(x).replace(/^\[|\]$/g, "");
           else if (is(x, "p.link-img")) { var im = x.querySelector("img"); if (!im) no(); lk.img = im.getAttribute("src"); lk.alt = im.getAttribute("alt") || ""; if (x.classList.contains("video")) lk.vidMode = "still"; }
           else if (is(x, "p.link-title")) lk.title = x.textContent;
@@ -7019,7 +7042,7 @@
     pollBack(ks, m);
     if (is(ks[0], "p.photos.video")) { m.hasVideo = true; stillBack(ks.shift(), m); }
     else if (is(ks[0], "div.photos.video")) {
-      m.hasVideo = true; var f = ks[0].querySelector("iframe"); if (!f) no();
+      m.hasVideo = true; var f = ks[0].querySelector("iframe, video"); if (!f) no();
       m.vUrl = f.getAttribute("src"); m.vTitle = f.getAttribute("title") || "";
       var vd = ks.shift().querySelector(".video-desc"); if (vd) m.vDesc = words(vd).replace(/^\[|\]$/g, "");
     } else if (is(ks[0], "p.photos")) {
