@@ -71,7 +71,7 @@
     /* app-specific settings: Rose with a parody line, as in the code shown. The padlock examples use Rose's private account, and the flair is Luca's, from the example profiles. */
     #workskin .basics.tw .label.pfp-rose::after { content: "Parody account"; }
     /* the alt + account example (a copy of the example-profiles line, so it shows either way) */
-    #workskin .tb .handle.pfp-luca.alt-juniors.acc-fandom::after { content: "eismann-fanblog"; }
+    #workskin .twc12 .handle.pfp-luca.alt-juniors.acc-fandom::after { content: "EismannFanAcc"; }
     /* the Automated label example: a page-only score bot */
     #workskin .pfp.pfp-scorebot { background-color: #b3122e; color: #FFF; }
     #workskin .pfp.pfp-scorebot::before { content: "CS"; }
@@ -988,31 +988,26 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
   </div>
 </div>
-<p>An alt and an extra account can go together too. Back in his juniors days, Luca also ran a fan blog on Tumblr:</p>
-<pre><code>#workskin .tb .handle.pfp-luca.alt-juniors.acc-fandom::after { content: "eismann-fanblog"; }</code></pre>
+<p>An alt and an extra account can go together too. Back in his juniors days, Luca also ran a fan account on Twitter:</p>
+<pre><code>#workskin .tw .handle.pfp-luca.alt-juniors.acc-fandom::after,
+#workskin .tw-reply .handle.pfp-luca.alt-juniors.acc-fandom::after,
+#workskin .twc12 .handle.pfp-luca.alt-juniors.acc-fandom::after,
+#workskin .twc16 .handle.pfp-luca.alt-juniors.acc-fandom::after { content: "EismannFanAcc"; }</code></pre>
 <p>In the HTML, put both on the picture and the handle:</p>
 <pre><code>&lt;span class="pfp pfp-luca alt-juniors acc-fandom"&gt;&lt;/span&gt;
 &lt;span class="handle pfp-luca alt-juniors acc-fandom"&gt;&lt;/span&gt;</code></pre>
-<div class="mob tb post old">
+<p>Anything the alt-and-account line doesn’t set comes from the alt, then from the main profile, so this account keeps the juniors picture and name. Here it is on Classic Twitter, as it looked in 2013.</p>
+<div class="mob twc12 post">
   <p class="top">
     <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-luca alt-juniors acc-fandom"></span>
-    </span><span class="hide">, </span>
-    <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
-    <span class="who">
-      <b><span class="handle pfp-luca alt-juniors acc-fandom"><span class="hide">eismann-fanblog</span></span></b>
-    </span>
+    </span><span class="hide"> </span>
+    <span class="who"><span class="name pfp-luca alt-juniors acc-fandom"><span class="hide">Mann des Eises &#127464;&#127469;</span></span></span>
+    <span class="tw-handle"><span class="handle pfp-luca alt-juniors acc-fandom"><span class="hide">@EismannFanAcc</span></span></span>
+    <span class="time">2h</span>
   </p>
-  <div class="text">
-    <p>new gifset of the swiss u18 goal tonight!! watch number 9, he never stops skating</p>
-  </div>
-  <div class="stats">
-    <p class="tb-notes"><b>37 notes</b></p>
-    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
-    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
-  </div>
+  <p class="text">new gifset of the swiss u18 goal tonight!! watch number 9, he never stops skating</p>
 </div>
-<p>Anything the alt-and-account line doesn’t set comes from the alt, then from the main profile, so this blog keeps the juniors picture.</p>
 <details id="full">
 <summary>Luca's whole profile</summary>
 <pre><code>/* PROFILE: Luca */
@@ -1087,7 +1082,7 @@ document.addEventListener("DOMContentLoaded", function () {
 #workskin div.mob.twdm.theme-dark.pov-luca .footer, #workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }
 /* Luca: extra additions */
 #workskin .dc.pov-ilya .name.pfp-luca.alt-juniors::before { content: "Firstborn Son"; }
-#workskin .tb .handle.pfp-luca.alt-juniors.acc-fandom::after { content: "eismann-fanblog"; }</code></pre>
+#workskin .tw .handle.pfp-luca.alt-juniors.acc-fandom::after, #workskin .tw-reply .handle.pfp-luca.alt-juniors.acc-fandom::after, #workskin .twc12 .handle.pfp-luca.alt-juniors.acc-fandom::after, #workskin .twc16 .handle.pfp-luca.alt-juniors.acc-fandom::after { content: "EismannFanAcc"; }</code></pre>
 </details>
 
 <details>
