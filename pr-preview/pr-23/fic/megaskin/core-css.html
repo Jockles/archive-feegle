@@ -335,6 +335,19 @@
 
 </details>
 
+<details>
+<summary>Options: three-quarter width (window)</summary>
+
+<p>The email boxes have a third size, <code>window</code>, which makes the box three quarters of the page wide, so it looks like it's open on a computer (see <a href="email.html#s22-3">Window Size</a>). It's only built into the email apps, but you can give any app the same size with one extra rule. Swap <code>imsg</code> for the app you want, then add <code>window</code> to its container:</p>
+
+<pre><code>#workskin .mob.imsg.window { width: 380px; min-width: 75%; max-width: 100%; }</code></pre>
+
+<p><code>min-width: 75%</code> is what makes it three quarters of the page. <code>width: 380px</code> only matters if the page is narrower than that, and <code>max-width: 100%</code> stops it spilling off a phone screen.</p>
+
+<p>Same warning as <code>wide</code>: apart from Discord and the emails, nothing has been made to work at anything other than phone width, so things might look a bit weird.</p>
+
+</details>
+
 <h3 id="s3-7">3.7 Scrolling</h3>
 
 <pre><code>#workskin .mob-body { max-height: 580px; overflow-y: auto; overflow-x: hidden; }
