@@ -558,6 +558,24 @@
 
 </details>
 
+<details>
+<summary>Options: panorama posts</summary>
+
+<p>With <code>panorama</code> on the carousel, the photo you're on slides out to the left at the same time as the next one slides in, so a wide picture cut into slices lines up as it moves:</p>
+
+<pre><code>#workskin .ig .ig-carousel.panorama &gt; .photo,
+#workskin .igdm .post .ig-carousel.panorama &gt; .photo { transition: transform 0.35s ease; }
+#workskin .ig .ig-carousel.panorama:has(&gt; .ig-next[open]) &gt; .photo,
+#workskin .igdm .post .ig-carousel.panorama:has(&gt; .ig-next[open]) &gt; .photo { transform: translateX(-100%); }
+#workskin .ig .ig-carousel.panorama .ig-next[open]:has(&gt; .ig-next[open]) &gt; summary .photo,
+#workskin .igdm .post .ig-carousel.panorama .ig-next[open]:has(&gt; .ig-next[open]) &gt; summary .photo { left: -100%; }
+#workskin .ig .ig-carousel.panorama .photo img,
+#workskin .igdm .post .ig-carousel.panorama .photo img { display: block; width: 100%; height: auto; margin: 0; border: 0; }</code></pre>
+
+<p>The first photo isn't in a summary, so it's moved with <code>transform</code>. Every photo after it is already moved with <code>left</code>, so once the next one is open, the one before it goes to <code>left: -100%</code>, off the left-hand edge.</p>
+
+</details>
+
 <h4 id="s15-5-4">15.5.4 Tagged People</h4>
 
 <p>The tagged people list is a <code>&lt;details&gt;</code> block, so it opens and closes with a click.</p>
