@@ -131,24 +131,34 @@
 <p><strong>Why pfp-?</strong> When I first made this, profiles only held profile pictures (pfps). They do a lot more now, like names, handles, colours and alts, but so that nobody had to change parts they'd already made, the naming convention has stuck.</p>
 
 <h3 id="toc">Table of Contents</h3>
-<ul id="page-toc"></ul>
-<script>
-// Lists every part of the new page (not the old version fold), so it stays right as parts are added.
-document.addEventListener("DOMContentLoaded", function () {
-  var list = document.getElementById("page-toc"), sub = null;
-  Array.prototype.forEach.call(document.querySelectorAll("#workskin > h3[id], #workskin > h4[id]"), function (h) {
-    // only the parts after the list itself
-    if (!(list.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
-    var li = document.createElement("li"), a = document.createElement("a");
-    a.href = "#" + h.id; a.textContent = h.textContent; li.appendChild(a);
-    if (h.tagName === "H3") { list.appendChild(li); sub = null; }
-    else {
-      if (!sub) { sub = document.createElement("ul"); (list.lastElementChild || list).appendChild(sub); }
-      sub.appendChild(li);
-    }
-  });
-});
-</script>
+<ul id="page-toc">
+  <li><a href="#guide">The Complete Guide to Profiles</a>
+    <ul>
+      <li><a href="#why">Why have a profile system?</a></li>
+      <li><a href="#have-to">Do I <em>have</em> to?</a></li>
+      <li><a href="#best-way">What's the best way to do [xxx] for my character?</a></li>
+    </ul>
+  </li>
+  <li><a href="#where">Where profiles go</a></li>
+  <li><a href="#basics">The basic profile</a></li>
+  <li><a href="#special-chars">Emoji and accents - special characters in CSS</a></li>
+  <li><a href="#colour">Name colours, light and dark</a></li>
+  <li><a href="#apps">Different things in different apps</a></li>
+  <li><a href="#app-settings">Settings that are app-specific</a>
+    <ul>
+      <li><a href="#backgrounds">Phone Backgrounds</a></li>
+    </ul>
+  </li>
+  <li><a href="#saved">Saved as: names on someone's phone</a></li>
+  <li><a href="#alts-accounts">Generic alts and extra accounts</a>
+    <ul>
+      <li><a href="#alts">Generic alts</a></li>
+      <li><a href="#accounts">Extra accounts</a></li>
+    </ul>
+  </li>
+  <li><a href="#how">How a profile finds the right look</a></li>
+  <li><a href="#advanced">Advanced Profile Options</a></li>
+</ul>
 
 <h3 id="basics">The basic profile</h3>
 <p>Every profile starts with the basics. Fill these in and your character has a complete look in every app that you might use. You never need more than this to use profiles. Everything else on this page is an extra you can add if your story needs it.</p>
