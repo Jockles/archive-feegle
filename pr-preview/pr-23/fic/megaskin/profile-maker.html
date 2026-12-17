@@ -294,6 +294,13 @@
       <textarea id="css" aria-label="Your CSS"></textarea>
       <p class="hint" id="pasted" role="status"></p>
       <p id="pick" style="display:none"><label for="pick-sel">Found <span id="pick-n"></span> profiles in what you pasted:</label> <select id="pick-sel"></select> <button type="button" id="pick-load">Load</button></p>
+      <div id="skinbox" hidden>
+        <h3>Your whole skin (updated) <span class="tut-help" tabindex="0"><span>The whole skin you pasted, with every profile you've changed here swapped in. Everything else in it is left just as it was. Loading another profile from the list keeps your changes.</span></span></h3>
+        <p class="hint">Paste this over your whole AO3 work skin.</p>
+        <p><button type="button" id="skincopy">Copy the whole skin</button> <span id="skincopied"></span> <label><input type="checkbox" id="skinsmall"> Make it smaller</label></p>
+        <textarea id="skinout" readonly spellcheck="false" aria-label="Your whole skin (updated)"></textarea>
+        <p class="hint" id="skincount" role="status"></p>
+      </div>
     </div>
   </div>
   <div class="kd-tool" data-tool="Profile Maker"></div>
@@ -302,7 +309,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=42"></script>
+<script src="profile-css.js?v=43"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -1018,38 +1025,66 @@ Tutorial([
     $("css").value = r.css;
     Array.prototype.forEach.call(document.querySelectorAll(".slugtxt"), function (s) { s.textContent = r.slug; });
     preview(r);
+    clearTimeout(skinWait); skinWait = setTimeout(function () { showSkin(r); }, 200);
     // the app blocks open when a profile comes in (and at the start); after that they stay as the writer leaves them
     sumApps(!appsOpened); appsOpened = true;
   }
   var appsOpened = false;
+
+  // a whole skin that was pasted is kept, and each profile changed here is swapped into it (skinBase is the
+  // profile as it was loaded, so a profile that's only looked at leaves the skin exactly as it was)
+  var skin = "", skinSlug = "", skinName = "", skinBase = "", skinWait = 0;
+  function isSkin(text) { return /#workskin\s+\.mob\s*[{,]/.test(text); }
+  function skinNow(r) {
+    if (!skin || !skinSlug || r.css === skinBase) return skin;
+    return MegaskinProfile.swapProfile(skin, [skinSlug, r.slug], r.css, [skinName, r.name]);
+  }
+  function showSkin(r) {
+    $("skinbox").hidden = !skin;
+    if (!skin) { $("skinout").value = ""; return; }
+    var out = skinNow(r), note = "";
+    if ($("skinsmall").checked) { try { out = MegaskinProfile.minify(out); } catch (e) { note = " It couldn't be made smaller, so it's left as it was."; } }
+    $("skinout").value = out;
+    var n = MegaskinProfile.ao3Length(out);
+    $("skincount").textContent = "AO3 counts this as " + n.toLocaleString("en-GB") + " characters (a line break counts as 2). The limit is 500,000." +
+      (n > 500000 ? " This is over it: tick \"Make it smaller\", or make your skin again in the Skin Builder with only the apps you use." : "") + note;
+  }
 
   // paste a profile (or a whole skin) into the CSS box to edit it: the boxes are filled in from it
   var pastedAll = "", found = [];
   var noPiccol = false; // a loaded profile with no circle colour keeps none, until a colour is picked
   $("piccol").addEventListener("input", function () { noPiccol = false; });
 
-  function fill(text) {
+  function profilesIn(text) {
     // a profile is found by its pfp- rules, or by a phone wallpaper alone (pov-) in any app that has one
-    var re = new RegExp("\\.(?:pfp|mob\\.(?:" + MegaskinProfile.WALLS.join("|") + ")\\.pov)-([a-z][a-z0-9-]*)", "g"), m;
-    found = [];
+    var re = new RegExp("\\.(?:pfp|mob\\.(?:" + MegaskinProfile.WALLS.join("|") + ")\\.pov)-([a-z][a-z0-9-]*)", "g"), m, list = [];
     var bare = text.replace(/\/\*[\s\S]*?\*\//g, "");
-    while ((m = re.exec(bare))) if (found.indexOf(m[1]) < 0) found.push(m[1]);
+    while ((m = re.exec(bare))) if (list.indexOf(m[1]) < 0) list.push(m[1]);
+    return list;
+  }
+  function pickList(text) {
     $("pick").style.display = "none";
-    if (!found.length) { $("pasted").textContent = "That doesn't look like a profile, so nothing was changed."; return; }
-    pastedAll = text;
-    if (found.length > 1) {
-      $("pick-n").textContent = found.length;
-      $("pick-sel").innerHTML = "";
-      found.forEach(function (n) {
-        var o = document.createElement("option");
-        o.value = n; o.textContent = MegaskinProfile.parse(text, n).name || n;
-        $("pick-sel").appendChild(o);
-      });
-      $("pick").style.display = "";
-    }
+    if (found.length < 2) return;
+    $("pick-n").textContent = found.length;
+    $("pick-sel").innerHTML = "";
+    found.forEach(function (n) {
+      var o = document.createElement("option");
+      o.value = n; o.textContent = MegaskinProfile.parse(text, n).name || n;
+      $("pick-sel").appendChild(o);
+    });
+    $("pick").style.display = "";
+  }
+  function fill(text) {
+    var list = profilesIn(text);
+    if (!list.length) { $("pick").style.display = "none"; $("pasted").textContent = "That doesn't look like a profile, so nothing was changed."; return; }
+    found = list; pastedAll = text;
+    skin = isSkin(text) ? text : ""; skinSlug = "";
+    pickList(text);
     load(found[0]);
   }
   function load(slug) {
+    // a whole skin keeps the changes made to the profile that was open
+    if (skin && skinSlug) { skin = skinNow(build()); pastedAll = skin; skinSlug = ""; found = profilesIn(skin); pickList(skin); if (found.indexOf(slug) < 0) slug = found[0]; }
     var text = pastedAll, m = [null, slug];
     var d = MegaskinProfile.parse(text, m[1]);
     noPiccol = !d.piccolSet;
@@ -1110,7 +1145,9 @@ Tutorial([
       if (w.mode === "gradient") gradIn(g, w.grad || "linear-gradient(" + w.g1 + ", " + w.g2 + ")");
       setLook(el, w.mode || "default");
     });
-    $("pasted").textContent = found.length > 1
+    $("pasted").textContent = skin
+      ? "Loaded " + (d.name || m[1]) + (found.length > 1 ? " (" + (found.indexOf(slug) + 1) + " of " + found.length + ")" : "") + " from your whole skin. When you're done, copy your whole skin from the box below (or just this profile's CSS). Only the Profile Maker's own rules are read."
+      : found.length > 1
       ? "Loaded " + (d.name || m[1]) + " (" + (found.indexOf(slug) + 1) + " of " + found.length + "). Your skin isn't changed; copy this profile's CSS when you're done. Only the Profile Maker's own rules are read."
       : "Loaded " + (d.name || m[1]) + "'s profile into the boxes.";
     $("pick-sel").value = slug;
@@ -1118,6 +1155,7 @@ Tutorial([
     if (new RegExp("\\.twc1[26] [^{},]*\\.pfp-" + slug + "(?![a-z0-9-])").test(text.replace(/\/\*[\s\S]*?\*\//g, ""))) $("classic").checked = true;
     appsOpened = false;
     update();
+    if (skin) { skinSlug = slug; skinName = d.name || slug; skinBase = $("css").value; clearTimeout(skinWait); showSkin({ css: skinBase }); }
   }
   // a paste replaces the whole box, so it doesn't matter what was selected
   $("css").addEventListener("paste", function (e) {
@@ -1141,6 +1179,14 @@ Tutorial([
     var ta = $("css");
     ta.select();
     var done = function () { $("copied").textContent = "Copied!"; setTimeout(function () { $("copied").textContent = ""; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(done, function () { document.execCommand("copy"); done(); });
+    else { document.execCommand("copy"); done(); }
+  };
+  $("skincopy").onclick = function () {
+    clearTimeout(skinWait); showSkin(build());
+    var ta = $("skinout");
+    ta.select();
+    var done = function () { $("skincopied").textContent = "Copied!"; setTimeout(function () { $("skincopied").textContent = ""; }, 2000); };
     if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(done, function () { document.execCommand("copy"); done(); });
     else { document.execCommand("copy"); done(); }
   };
