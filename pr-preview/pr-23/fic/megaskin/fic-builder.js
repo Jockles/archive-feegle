@@ -1980,7 +1980,7 @@
       var Q = P + "." + k, pth = path.concat([k]).join("-"), c = char(cm.from);
       if (!cm.replies) cm.replies = [];
       h.push('<li class="fb-msg"><div class="fb-grid"><div>' + field(Q + ".from", "Who", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
-        field(Q + ".time", "When", { ph: "1h" }) + "</div><div>" + field(Q + ".reacts", "Reactions", { ph: "❤️ 2" }) + "</div><div>" +
+        field(Q + ".time", "When", { ph: "1h" }) + "</div><div>" + field(Q + ".reacts", "Reactions", { ph: "emoji 2" }) + "</div><div>" +
         field(Q + ".author", "Author badge", { type: "check" }) + "</div></div>" +
         field(Q + ".text", "What they said", { type: "area", rows: 2, ph: c ? "on my way with fruit" : "" }) +
         field(Q + ".more", "Line under it (optional)", { ph: "View 4 more replies" }) +
@@ -2022,7 +2022,7 @@
         h.push("</div>");
       }
     }
-    h.push('<div class="fb-grid"><div>' + field(P + ".fbReacts", "Reaction emoji", { ph: "👍❤️😆" }) + "</div><div>" + field(P + ".fbN", "Reactions", { ph: "214" }) + "</div><div>" +
+    h.push('<div class="fb-grid"><div>' + field(P + ".fbReacts", "Reaction emoji", { ph: "emoji" }) + "</div><div>" + field(P + ".fbN", "Reactions", { ph: "214" }) + "</div><div>" +
       field(P + ".fbC", "Comments", { ph: "38" }) + "</div><div>" + field(P + ".fbS", "Shares", { ph: "12" }) + "</div><div>" + field(P + ".liked", "Liked", { type: "check", re: true }) + "</div><div>" + field(P + ".noShare", "No Share button", { type: "check" }) + "</div></div>");
     h.push(field(P + ".fbNames", "Who reacted", { ph: "Kara Pang and 23 others" }));
     if (t(m.fbN)) h.push(field(P + ".fbOn", "Reactions after a click on Like", { ph: fbLikeOn(Object.assign({}, m, { fbOn: "" })) }));
@@ -4097,7 +4097,7 @@
     if (m.open && dc && !noteRow(m)) h.push(dcExtras(b, bi, m, mi, P));
     else if (m.open && b.type === "gr" && !noteRow(m)) h.push(grExtras(b, bi, m, mi, P));
     else if (m.open && b.type === "fbm" && !noteRow(m)) h.push('<div class="fb-extras">' +
-      '<div class="fb-row">' + field(P + ".waReacts", "Reaction", { ph: "😆", cls: "fb-emoji" }) + field(P + ".seenBy", "Seen by", { ph: "Rose" }) + "</div>" + callFields(P, m, "fbm") +
+      '<div class="fb-row">' + field(P + ".waReacts", "Reaction", { ph: "emoji", cls: "fb-emoji" }) + field(P + ".seenBy", "Seen by", { ph: "Rose" }) + "</div>" + callFields(P, m, "fbm") +
       (m.call ? "" : chatPicFields(P, bi, mi, m, false) + (!m.link ? btn("link-add:" + bi + ":" + mi, "+ Link card") :
         '<div class="fb-acct"><p class="hint">Link card (under the message, or on its own with no words): ' + btn("link-del:" + bi + ":" + mi, "Remove") + "</p>" +
         field(P + ".link.url", "", { ph: "Website shown on it (yelp.ca)", wrap: true }) + field(P + ".link.title", "", { ph: "The page's title", wrap: true }) +
@@ -4113,7 +4113,7 @@
         h.push('<p class="hint">Tapbacks (one emoji per person):</p>');
         m.reacts.forEach(function (r, k) {
           h.push('<div class="fb-row">' + field(P + ".reacts." + k + ".by", "", { type: "select", options: S.cast.map(function (c) { return [c.id, nameOf(c)]; }) }) +
-            field(P + ".reacts." + k + ".emoji", "", { ph: "❤️", cls: "fb-emoji" }) + btn("tap-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
+            field(P + ".reacts." + k + ".emoji", "", { ph: "emoji", cls: "fb-emoji" }) + btn("tap-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
         });
         h.push(btn("tap-add:" + bi + ":" + mi, "+ Tapback"));
       }
@@ -4202,13 +4202,13 @@
       if ((dm || ig) && m.edited) h.push(field(P + ".editedFrom", "What it said before (shown when readers hover or tap)", {}));
       if (wa && me) h.push(field(P + ".tick", "Ticks", { type: "select", options: [["read", "Read (blue)"], ["delivered", "Delivered (grey)"], ["sent", "Sent (one tick)"], ["", "None"]] }));
       if (imsg) h.push(field(P + ".status", "Line under it (e.g. Delivered, or Read 11:52 PM)", {}));
-      if (wa) h.push('<div class="fb-row">' + field(P + ".waReacts", "Reactions", { ph: "❤️ 😂" }) + field(P + ".waCount", "Count", { ph: "2", cls: "fb-time" }) + "</div>");
+      if (wa) h.push('<div class="fb-row">' + field(P + ".waReacts", "Reactions", { ph: "emoji" }) + field(P + ".waCount", "Count", { ph: "2", cls: "fb-time" }) + "</div>");
       if (dm) {
-        h.push(field(P + ".waReacts", "Reactions", { ph: "😂 1" }));
+        h.push(field(P + ".waReacts", "Reactions", { ph: "emoji 1" }));
         if (me) h.push(field(P + ".status", "Seen or Sent", { ph: "Seen" }));
       }
       if (ig) {
-        h.push('<div class="fb-row">' + field(P + ".waReacts", "Reactions", { ph: "😂" }) + field(P + ".waCount", "How many", { ph: "2", cls: "fb-time" }) + "</div>");
+        h.push('<div class="fb-row">' + field(P + ".waReacts", "Reactions", { ph: "emoji" }) + field(P + ".waCount", "How many", { ph: "2", cls: "fb-time" }) + "</div>");
         h.push('<p class="hint">Who reacted:' + help(P + ".faces") + "</p>");
         (m.faces || []).forEach(function (f, k) {
           h.push('<div class="fb-row">' + field(P + ".faces." + k, "", { type: "select", options: castOptions() }) + btn("face-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
@@ -4279,7 +4279,7 @@
     (m.dcReacts || []).forEach(function (r, k) {
       var K = P + ".dcReacts." + k;
       var pic = r.pic !== undefined;
-      h.push('<div class="fb-row">' + (pic ? field(K + ".pic", "", { type: "url", ph: "Server emoji picture link" }) + field(K + ".alt", "", { ph: "Describe it, like :puck:" }) : field(K + ".emoji", "", { ph: "😂", cls: "fb-emoji" })) +
+      h.push('<div class="fb-row">' + (pic ? field(K + ".pic", "", { type: "url", ph: "Server emoji picture link" }) + field(K + ".alt", "", { ph: "Describe it, like :puck:" }) : field(K + ".emoji", "", { ph: "emoji", cls: "fb-emoji" })) +
         field(K + ".count", "", { ph: "1", cls: "fb-time" }) + field(K + ".me", "Yours", { type: "check" }) + btn("dcr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
     });
     h.push(btn("dcr-add:" + bi + ":" + mi, "+ Reaction") + " " + btn("dcre-add:" + bi + ":" + mi, "+ A server emoji reaction"));
