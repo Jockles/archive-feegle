@@ -1261,7 +1261,15 @@
   // one of a profile's extra accounts on this app, picked on the post or chat
   function accOf(c, acc, app) {
     if (!isProfile(c) || !acc) return null;
-    return c.prof.accounts.filter(function (a) { return MP.slugify(a.acc) === acc && a.app === app; })[0] || null;
+    return c.prof.accounts.filter(function (a) { return MP.slugify(a.acc) === acc && a.app === app; })[0] ||
+      // one that's only in their Extra additions: just its class, with their main picture, name and handle under it
+      (extraAccs(c).indexOf(acc) >= 0 ? { acc: acc, app: app, pic: "", name: "", handle: "", sq: false, extra: true } : null);
+  }
+  // acc- names written by hand in someone's Extra additions
+  function extraAccs(c) {
+    var o = []; if (!isProfile(c)) return o;
+    t(c.prof.extra).replace(/\.acc-([a-z0-9]+(?:-[a-z0-9]+)*)/g, function (m, n) { if (o.indexOf(n) < 0) o.push(n); return m; });
+    return o;
   }
   function accCls(a) { return a ? " acc-" + MP.slugify(a.acc) : ""; }
   // the always-there label after a profile's name on Twitter/X: a fan or parody line from their profile fills it (or nothing)
@@ -3548,6 +3556,7 @@
     "blocks.N.dcEmojis:dc": "One per line: name, picture link, description. Type :name:.",
     "blocks.N.msgs.N.dcEmo:dc": "A server emoji: a little picture in place of an emoji. Paste its link and describe it. It goes where :1: is in the message. On its own, it's big.",
     "blocks.N.altPics": "Uses someone's generic alt in this chat only. One per line: their name, a colon, and the alt's name from their profile, like Luca: juniors.",
+    "blocks.N.povAny": "Adds pov- and their name to the box, for rules in a profile's Extra additions, like a name saved on Ilya's phone.",
     "blocks.N.dcFootBtns:dc": "The gift, emoji and voice buttons beside the message box.",
     "blocks.N.callBar:dc": "The bottom of the screen during a call: the point of view character's profile box, then the call bar with the mic, speaker and hang up buttons.",
     "blocks.N.profBox:dc": "The point-of-view character's box above the call: picture, dot, name and status. Pick whose it is, then the dot.",
@@ -4296,9 +4305,10 @@
   // pick one of a profile's extra accounts on this app (only shown when they have one)
   function accField(path, c, app) {
     var accs = isProfile(c) ? c.prof.accounts.filter(function (a) { return a.app === app && MP.slugify(a.acc); }) : [];
-    if (!accs.length) return "";
+    var ex = extraAccs(c).filter(function (n) { return !accs.some(function (a) { return MP.slugify(a.acc) === n; }); });
+    if (!accs.length && !ex.length) return "";
     return field(path, "Which account", { type: "select", options: [["", "Their main account"]].concat(accs.map(function (a) {
-      return [MP.slugify(a.acc), "acc-" + MP.slugify(a.acc) + (t(a.handle) ? " (" + t(a.handle) + ")" : "")]; })) });
+      return [MP.slugify(a.acc), "acc-" + MP.slugify(a.acc) + (t(a.handle) ? " (" + t(a.handle) + ")" : "")]; })).concat(ex.map(function (n) { return [n, "acc-" + n + " (from Extra additions)"]; })) });
   }
   function castOptions() { return S.cast.map(function (c) { return [c.id, nameOf(c)]; }); }
   // the picture boxes: with no pictures yet, the first box is already there to type a link in, and "+ Picture" adds more
@@ -4802,7 +4812,7 @@
       '<span class="fb-swatch fb-wall" style="background:linear-gradient(' + hexOr(b.bgG1, "#fdf1d6") + ", " + hexOr(b.bgG2, "#f6d5c2") + ')"></span></div>');
     if (fbm) h.push(grp(b, P, "grpBg", "Pictures by messages", field(P + ".pics", "Show pictures by messages", { type: "check" }), b.pics === false));
     if (!fbm && bd.length) h.push(grp(b, P, "grpBg", walled ? "Background" : "Pictures by names", bd.join(""), b.bg || b.group && b.type !== "imsg" && b.pics === false));
-    h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: juniors (uses Luca's alt-juniors here)" }), t(b.altPics)));
+    h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: juniors (uses Luca's alt-juniors here)" }) + povAnyField(b, P), t(b.altPics) || b.povAny));
     h.push("</details>");
     return h.join("");
   }
@@ -4914,9 +4924,9 @@
     var mo = [];
     if (b.dcTags === undefined) b.dcTags = true;
     if (S.cast.some(function (c) { return t(c.dctag) || anyTag(c); })) mo.push(field(P + ".dcTags", "Server tags after names", { type: "check" }));
-    mo.push(field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: juniors (uses Luca's alt-juniors here)" }));
+    mo.push(field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: juniors (uses Luca's alt-juniors here)" }) + povAnyField(b, P));
     h.push(grp(b, P, "grpEmoji", "Server emoji you reuse", field(P + ".dcEmojis", "Server emoji, one per line (then type :name: in a message or a reaction)", { type: "area", rows: 2, ph: ":puck: https://..." }), t(b.dcEmojis)));
-    h.push(grp(b, P, "grpMore", "More", mo.join(""), t(b.altPics) || b.dcTags === false));
+    h.push(grp(b, P, "grpMore", "More", mo.join(""), t(b.altPics) || b.povAny || b.dcTags === false));
     h.push("</details>");
     return h.join("");
   }
@@ -5314,7 +5324,7 @@
       if (twcYear(b)) h.push(twcSettings(b, i));
       else if (b.type === "twfeed" && b.era !== "tw2020") h.push(grp(b, P, "grpTop", "Top bar", field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }), t(b.tabs)));
     }
-    if (!chat && b.type !== "grprof") h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: juniors (uses Luca's alt-juniors here)" }), t(b.altPics)));
+    if (!chat && b.type !== "grprof") h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: juniors (uses Luca's alt-juniors here)" }) + povAnyField(b, P), t(b.altPics) || b.povAny));
     var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : /^tb/.test(b.type) ? tbRow : /^fb/.test(b.type) ? fbRow : isRd(b) ? rdRow : b.type === "grgrid" ? grRow : tweetRow;
     h.push('<ol class="fb-msgs">' + b.msgs.map(function (m, mi) { return row(b, i, m, mi); }).join("") + "</ol>");
     var ph = chat ? "Ilya: are you awake\nShane: no\n-- Today 11:48 PM" : /^ig/.test(b.type) ? "Rose: made enough for the whole committee. nobody came. #galaprep\nScott: opening day" : /^tb/.test(b.type) ? "Luca: the fridge saga continues\nRose: this is the content I'm here for" : /^fb/.test(b.type) ? "Rose: Night shoots all week. Someone please send snacks\nShane: made it home" : "Zim: Reminder to everyone...\nHolster: I played all through college...";
@@ -8211,7 +8221,7 @@
     var c = char(b.from);
     if (!isProfile(c)) return esc(t(b.fromText) || (c ? nameOf(c) : ""));
     var a = accOf(c, b.fromAcc, "gm");
-    return '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a ? t(a.handle) : emailOf(c)) + "</span></span>";
+    return '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a && t(a.handle) ? t(a.handle) : emailOf(c)) + "</span></span>";
   }
   // symbols (not letters) written as codes, the way the tutorial shows them
   function symbols(s) { return s.replace(/[^\x00-\x7f\p{L}]/gu, function (c) { return "&#" + c.codePointAt(0) + ";"; }); }
@@ -8486,7 +8496,7 @@
       var c = char(e.from); if (!c && !t(e.name)) return;
       if (!e.atts) e.atts = []; // emails made before attachments
       var a = c && accOf(c, e.acc, "gm");
-      var addr = isProfile(c) ? '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a ? t(a.handle) : emailOf(c)) + "</span></span>" : esc(t(e.addr));
+      var addr = isProfile(c) ? '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a && t(a.handle) ? t(a.handle) : emailOf(c)) + "</span></span>" : esc(t(e.addr));
       var pic = c ? circle("gm-pfp", c, a) : circle("gm-pfp", { colour: e.colour || "2", initials: "", name: t(e.name), showInitials: true, pic: "", kind: "oneoff" });
       // a folded email can open with a click: a details line first, which readers click to show the whole email
       L.push('<div class="gm-msg' + (e.folded ? " gm-folded" : "") + '">' + (e.folded && e.gmOpen !== false ? '<details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>' : "") + '<table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + pic + "</td>" +
@@ -8582,7 +8592,19 @@
   function appHTML1(b) {
     curAlts = {};
     curAlts = altsOf(b);
-    try { return withAlts(appHTML2(b)); } finally { curAlts = {}; }
+    try { return povAnyIn(b, withAlts(appHTML2(b))); } finally { curAlts = {}; }
+  }
+  // pov-<someone> on a box's top line, for any app that doesn't set it itself (for rules in a profile's Extra additions)
+  var OWN_POV = ["imsg", "wa", "twdm", "igdm", "twfeed"];
+  function povAnyIn(b, html) {
+    var c = char(b.povAny);
+    if (!isProfile(c) || OWN_POV.indexOf(b.type) >= 0) return html;
+    return html.replace(/ class="([^"]*)"/, function (m, cls) { return /(^|\s)pov-/.test(cls) ? m : ' class="' + cls + " pov-" + slugOf(c) + '"'; });
+  }
+  function povAnyField(b, P) {
+    var ps = S.cast.filter(isProfile);
+    if (OWN_POV.indexOf(b.type) >= 0 || !ps.length) return "";
+    return field(P + ".povAny", "Whose phone or screen", { type: "select", options: [["", "Not set"]].concat(ps.map(function (c) { return [c.id, nameOf(c) + " (pov-" + slugOf(c) + ")"]; })) });
   }
   function appHTML2(b) {
     var pov = char(b.pov);
@@ -8696,7 +8718,12 @@
           });
         });
       });
-      var labs = labelsOff(els), offs = wordsOff(els), b = READERS[appOf(els[0])](els);
+      // pov-<someone> on the top line of an app that doesn't use it itself: taken off to read the box, then kept
+      var app0 = appOf(els[0]), povA = ["imsg", "wa", "twdm", "igdm"].indexOf(app0) < 0 && !is(els[0], ".tw-feed.app") && els[0].className.match(/(?:^|\s)(pov-([a-z0-9-]+))(?=\s|$)/);
+      if (povA) els[0].classList.remove(povA[1]);
+      var labs = labelsOff(els), offs = wordsOff(els), b;
+      try { b = READERS[app0](els); } finally { if (povA) els[0].classList.add(povA[1]); }
+      if (povA) b.povAny = personBySlug(povA[2]).id;
       // hand the picture words back out to the pictures they were on (a chat with none is older HTML, kept as it was)
       LAB_READ = labs.slice(); LAB_SPOTS = 0; OFF_SPOTS = 0; b.labOld = false; b.offOld = false;
       try { blockHTML(b); } finally { LAB_READ = null; }
