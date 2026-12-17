@@ -90,7 +90,19 @@
     .fb-radios { display: inline-flex; flex-wrap: wrap; gap: 0 8px; }
     .fb .fb-radios label.ck { margin: 0; white-space: nowrap; }
     .fb-swatch.fb-wall { width: 2.4em; height: 1.6em; border-radius: 4px; border: 1px solid var(--rule, #ccc); }
-    .fb-app { display: grid; grid-template-columns: 6em 1fr 1fr 1fr; gap: 4px; align-items: center; font-size: 0.85em; margin: 3px 0; }
+    /* a profile's differences on one app: its own block, the app's name as the summary, labelled boxes that stack when narrow */
+    .fb-app { border: 1px solid rgba(128,128,128,0.35); border-radius: 6px; margin: 4px 0; padding: 2px 8px; font-size: 0.9em; }
+    .fb-app > summary { cursor: pointer; padding: 3px 0; }
+    .fb-app > summary .hint { font-size: 0.9em; }
+    .fb-app-f { display: grid; grid-template-columns: repeat(auto-fit, minmax(13em, 1fr)); gap: 0 12px; padding: 0 0 6px; }
+    .fb-app-f > div { min-width: 0; }
+    .fb-app-f .fb-app-look { grid-column: 1 / -1; }
+    .fb-app-f .fb-radios { display: flex; }
+    .fb-app-f label:not(.ck), .fb-app-f .tut-lab, .fb-lab { display: block; margin: 4px 0 2px; font-size: 0.9em; }
+    .fb-app-f .tut-lab label { display: inline; }
+    .fb .fb-app-f .fb-row { flex-wrap: nowrap; align-items: center; }
+    .fb .fb-app-f .fb-row > input[type=text] { flex: 1 1 auto; min-width: 0; }
+    .fb .fb-app-f .fb-row > input[type=color] { flex: 0 0 3em; }
     .fb .fb-h { font-size: 1.45em; margin: 14px 0 4px; }
     .fb-group { border-left: 3px solid var(--rule, #ccc); padding: 0 0 2px 8px; margin: 8px 0; }
     .fb-group > summary { padding: 3px 0; }
@@ -174,7 +186,7 @@
       .fb label.ck { margin: 4px 14px 4px 0; }
     }
     .fb-preview { border: 1px dashed var(--rule, #ccc); padding: 10px; border-radius: 6px; }
-    @media (max-width: 860px) { .fb-out { position: static; max-height: none; } .fb-app { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 860px) { .fb-out { position: static; max-height: none; } }
   </style>
 </head>
 <body>
@@ -325,7 +337,7 @@
 <script src="skin-css.js?v=2"></script>
 <script src="class-names.js?v=27"></script>
 <script src="fic-builder-examples.js?v=138"></script>
-<script src="fic-builder.js?v=372"></script>
+<script src="fic-builder.js?v=373"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([

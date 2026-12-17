@@ -4035,12 +4035,17 @@
       h.push("<details" + (c.more ? " open" : "") + ' data-open="' + P + '.more"><summary>More profile options</summary>');
       h.push('<p class="hint">How profiles work, in detail: <a href="building-a-profile.html">Building a profile</a>. You can also make one in the <a href="profile-maker.html">Profile Maker</a>.</p>');
       h.push('<h4 class="fb-h">Differences on specific apps</h4><p class="hint">Only fill in what\'s different. A picture box can take a gradient too, like linear-gradient(135deg, #f6b26b, #e06666).</p>');
+      // each app in a block of its own: its name, then Look, Picture, Name and Handle with labels, stacked when the window is narrow.
+      // An app with nothing different is folded up to one line
       MP.APPS.forEach(function (a) {
         var A = Q + ".apps." + a.key, x = c.prof.apps[a.key] || {}, look = x.look !== undefined ? x.look : x.colon ? "circle" : x.pic ? "pic" : "";
-        h.push('<div class="fb-app"><b>' + a.label + "</b>" + field(A + ".look", "", { type: "radio", re: true, aria: a.label + " picture", val: look, options: [["", "Same picture"], ["pic", "Pic"], ["circle", "Circle"]] }) +
-          (look === "pic" ? field(A + ".pic", "", { type: "url", ph: "Picture link" }) : "") +
-          (look === "circle" ? '<div class="fb-row">' + field(A + ".col", "", { type: "color", aria: a.label + " circle colour" }) + field(A + ".ini", "", { ph: c.prof.initials && !c.prof.pic ? c.prof.initials : MP.initials(t(x.name) || nameOf(c)), cls: "fb-time", aria: a.label + " initials" }) + "</div>" : "") +
-          field(A + ".name", "", { ph: "Name" }) + (a.nohandle ? "" : field(A + ".handle", "", { ph: "Handle" })) + "</div>");
+        var set = [look === "pic" ? "own picture" : look === "circle" ? "circle" : "", t(x.name) ? "name" : "", !a.nohandle && t(x.handle) ? "handle" : ""].filter(Boolean);
+        var open = (c.appOpen || {})[a.key] !== undefined ? c.appOpen[a.key] : !!set.length;
+        h.push('<details class="fb-app"' + (open ? " open" : "") + ' data-open="' + P + ".appOpen." + a.key + '"><summary><b>' + a.label + '</b> <span class="hint">' + (set.length ? set.join(", ") : "same as the main profile") + "</span></summary>" +
+          '<div class="fb-app-f"><div class="fb-app-look">' + field(A + ".look", "Picture", { type: "radio", re: true, aria: a.label + " picture", val: look, options: [["", "Same picture"], ["pic", "Pic"], ["circle", "Circle"]] }) + "</div>" +
+          (look === "pic" ? "<div>" + field(A + ".pic", "Picture link", { type: "url", ph: "https://..." }) + "</div>" : "") +
+          (look === "circle" ? '<div><span class="fb-lab">Circle colour and initials</span><div class="fb-row">' + field(A + ".col", "", { type: "color", aria: a.label + " circle colour" }) + field(A + ".ini", "", { ph: c.prof.initials && !c.prof.pic ? c.prof.initials : MP.initials(t(x.name) || nameOf(c)), cls: "fb-time", aria: a.label + " initials" }) + "</div></div>" : "") +
+          "<div>" + field(A + ".name", "Name", { ph: "Same as above" }) + "</div>" + (a.nohandle ? "" : "<div>" + field(A + ".handle", "Handle", { ph: "Same as above" }) + "</div>") + "</div></details>");
       });
       h.push('<div class="fb-row">' + field(Q + ".dccolon", "Different name colour on Discord", { type: "check", re: true }) + field(Q + ".dccol", "", { type: "color" }) + "</div>");
       if (c.prof.dccolon) h.push('<div class="fb-row">' + field(Q + ".dccoldarkon", "Discord name colour in dark mode", { type: "check" }) + field(Q + ".dccoldark", "", { type: "color" }) + "</div>");
