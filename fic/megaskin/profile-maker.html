@@ -214,7 +214,7 @@
         <div class="tut-lab"><label><input type="checkbox" id="dccolon" data-sum="name colour"> Different name colour on Discord</label> <span class="tut-help" tabindex="0"><span>Tick it, then pick the colour. Tick 'Different in dark mode' for a second colour on dark Discord.</span></span></div>
         <div id="dcpair"><div class="pm-pair"><table><thead><tr><th></th><th>Light</th><th>Dark</th></tr></thead><tbody><tr><th>Colour</th><td><input type="color" id="dccol" class="pr-l" value="#e8734a" aria-label="Discord name colour"></td><td><input type="color" id="dccoldark" class="pr-d" value="#e8734a" aria-label="Discord name colour in dark mode"></td></tr><tr><th>Example</th><td><b class="pr-ex pr-exl"></b></td><td><b class="pr-ex pr-exd"></b></td></tr></tbody></table><label><input type="checkbox" id="dccoldarkon" class="pr-on"> Different in dark mode</label></div></div>
         <div class="tut-lab"><label for="dctag">Discord server tag</label> <span class="tut-help" tabindex="0"><span>Optional. The badge after their Discord name: an emoji (or picture link), then 3 or 4 letters, like ❤️ PUCK. Leave the letters empty for no tag.</span></span></div>
-        <div class="row"><input type="text" id="dctagemoji" value="❤️" aria-label="Tag emoji" style="width: 3em"> <input type="text" id="dctag" data-sum="server tag" maxlength="4" placeholder="PUCK" aria-label="Tag letters" style="width: 6em"> <input type="url" id="dctagpic" data-sum="server tag" aria-label="Tag picture link" placeholder="Or a picture link, in place of the emoji"></div>
+        <div class="row"><input type="text" id="dctagemoji" value="" placeholder="emoji" aria-label="Tag emoji" style="width: 3em"> <input type="text" id="dctag" data-sum="server tag" maxlength="4" placeholder="PUCK" aria-label="Tag letters" style="width: 6em"> <input type="url" id="dctagpic" data-sum="server tag" aria-label="Tag picture link" placeholder="Or a picture link, in place of the emoji"></div>
         </div>
         <div class="pm-into" data-into="rd">
         <div class="tut-lab"><span>Reddit user flair</span> <span class="tut-help" tabindex="0"><span>Optional. The small label after their username on Reddit, different on each subreddit. Type the subreddit's word (like hockey for r/hockey), then the flair, like Habs fan. Tick Colour for a coloured flair: the text goes black or white to match, unless you tick Own text colour. In your HTML, put flair-hockey on the Reddit box. It shows in the &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; after their username. Generic alts can have their own, below.</span></span></div>
@@ -677,7 +677,7 @@ Tutorial([
       q(".al-name").placeholder = $("name").value; q(".al-handle").placeholder = $("handle").value;
       q(".al-pair").hidden = !q(".al-ncon").checked; pairShow(q(".al-pair .pm-pair"), q(".al-name").value.trim() || $("name").value);
       // the boxes that follow the main profile show its values
-      q(".al-email").placeholder = $("email").value; q(".al-tag").placeholder = $("dctag").value; q(".al-tagemoji").placeholder = $("dctagemoji").value;
+      q(".al-email").placeholder = $("email").value; q(".al-tag").placeholder = $("dctag").value; q(".al-tagemoji").placeholder = $("dctagemoji").value || "emoji";
       q(".al-tagpic").placeholder = $("dctagpic").value || "Or a picture link, in place of the emoji";
       q(".al-dcpair").hidden = !q(".al-dcon").checked; pairShow(q(".al-dcpair .pm-pair"), q(".al-name").value.trim() || $("name-dc").value.trim() || $("name").value);
       q(".al-wapair").hidden = !q(".al-wacon").checked; pairShow(q(".al-wapair .pm-pair"), q(".al-name").value.trim() || $("name").value);
@@ -1091,7 +1091,7 @@ Tutorial([
     $("wacoldarkon").checked = !!d.wacoldark; $("wacoldark").value = d.wacoldark || $("wacol").value;
     $("dccolon").checked = !!d.dccol; if (d.dccol) $("dccol").value = d.dccol;
     $("dccoldarkon").checked = !!d.dccoldark; $("dccoldark").value = d.dccoldark || $("dccol").value;
-    set("dctag", d.dctag); set("dctagpic", d.dctagpic); set("dctagemoji", d.dctag ? d.dctagemoji : "❤️");
+    set("dctag", d.dctag); set("dctagpic", d.dctagpic); set("dctagemoji", d.dctag ? d.dctagemoji : "");
     $("tbsq").checked = !!d.tbsq; $("tbchecks").value = d.tbchecks || "";
     ["tw", "twc", "ig"].forEach(function (g) { $("tick-" + g).checked = !!d.ticks[g]; });
     ["tw", "ig"].forEach(function (g) { $("lock-" + g).checked = !!(d.lock || {})[g]; });
