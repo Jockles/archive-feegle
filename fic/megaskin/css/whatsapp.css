@@ -87,7 +87,7 @@
 #workskin .wa .link-img img{display:block;width:100%;height:auto}
 /* a video in a link card: add video to the link-img, then a picture in it for a still with a play button, or the video's iframe for a real one (see VIDEOS in the Core part) */
 #workskin .wa .link-img.video{max-height:none}
-#workskin .wa .link-img.video iframe{display:block;width:100%;height:190px;margin:0;border:0}
+#workskin .wa .link-img.video iframe{display:block;width:100%;height:auto;aspect-ratio:16 / 9;margin:0;border:0}
 /* a description standing in for the picture: <div class="link-img text">[...]</div> */
 #workskin .wa .link-img.text{padding:2.5em 1em;background:rgba(0,0,0,0.08);color:#667781;font-style:italic;text-align:center}
 #workskin .wa .link-title{display:block;padding:0.5em 0.6em 0 0.6em;font-weight:bold}
