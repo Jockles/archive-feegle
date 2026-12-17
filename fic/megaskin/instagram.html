@@ -1206,6 +1206,17 @@
 
 <p>AO3 only allows embeds from certain sites, so check AO3's FAQ for the current list. A video file you host yourself can also go in a <code>video</code> tag with <code>controls</code>, in place of the iframe. Videos don't get alt text on AO3, so add a video description straight after the video instead, like the one in the example above (see <a href="core.html#s2-2-6">Video Descriptions</a>).</p>
 
+<p>For a video filmed upright, like a Short, a TikTok or a Reel, add <code>vertical</code> next to <code>video</code>. It plays tall and thin, up to 315px wide (see <a href="core.html#videos">Videos</a>):</p>
+
+<div class="mob ig post">
+  <p class="photo real video vertical">
+    <iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"></iframe>
+  </p>
+  <p class="video-desc">[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]</p>
+</div>
+
+<pre><code>&lt;p class="photo real video vertical"&gt;</code></pre>
+
 </details>
 
 <h4 id="s14-4-4">14.4.4 A Carousel of Photos</h4>
@@ -3275,6 +3286,22 @@
   &lt;/p&gt;
   &lt;p class="video-desc"&gt;[Video: ...]&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+
+<p>For a video filmed upright, like a Short, a TikTok or a Reel, add <code>vertical</code> next to <code>video</code>. It plays tall and thin, as wide as the bubble (see <a href="core.html#videos">Videos</a>):</p>
+
+<div class="mob igdm">
+  <div class="mob-body">
+    <div class="msg in gallery">
+      <p class="hide"><em>Ilya:</em></p>
+      <p class="photos one video vertical">
+        <iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"></iframe>
+      </p>
+      <p class="video-desc">[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="photos one video vertical"&gt;</code></pre>
 
 </details>
 
