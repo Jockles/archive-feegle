@@ -993,6 +993,8 @@
     if (m) return "https://www.youtube.com/embed/" + m[1];
     m = x.match(/^https?:\/\/(?:www\.)?vimeo\.com\/(\d+)(?:\/([0-9a-f]{6,}))?(?=[/?#]|$)/i);
     if (m) return "https://player.vimeo.com/video/" + m[1] + (m[2] ? "?h=" + m[2] : "");
+    m = x.match(/^https?:\/\/(?:www\.)?archive\.org\/details\/([^/?#]+)/i);
+    if (m) return "https://archive.org/embed/" + m[1];
     return x;
   }
   // a real video: its embed code (an iframe), a video file's link (a video tag), or any other link (an iframe)
