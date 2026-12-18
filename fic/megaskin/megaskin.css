@@ -146,7 +146,7 @@
 #workskin .video-desc{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* a flashing cursor at the end of a half-written message, in any app: <span class="cursor">|</span>
    It's a moving picture, black in light chats and white in dark ones. The typed | only shows for readers with the workskin off */
-#workskin .cursor{display:inline-block;width:0.2em;height:1.2em;margin:-0.2em 0;padding:0;overflow:hidden;text-indent:-100em;white-space:normal;vertical-align:-0.25em;background-image:url(https://images.squidge.org/images/2026/11/18/cursor-flash-black.gif);background-repeat:no-repeat;background-position:left center;background-size:1.2em 1.2em}
+#workskin .cursor{display:inline-block;width:0.2em;height:1.2em;margin:-0.2em 0;padding:0;overflow:hidden;text-indent:-100em;white-space:normal;vertical-align:-0.05em;background-image:url(https://images.squidge.org/images/2026/11/18/cursor-flash-black.gif);background-repeat:no-repeat;background-position:left center;background-size:1.2em 1.2em}
 #workskin .theme-dark .cursor{background-image:url(https://images.squidge.org/images/2026/11/17/cursor-flash.gif)}
 /* ---------- The row of buttons under a post ---------- */
 /* each app styles its own stats; this keeps the text the same size and colour as the post around it */
@@ -1185,7 +1185,7 @@
 #workskin .wa .msgbar.typed .wa-placeholder{white-space:normal;color:#111b21}
 #workskin .wa .footer>.send{position:absolute;right:0.6em;top:50%;margin-top:-1.2em;width:2.4em;height:2.4em;line-height:2.4em;border-radius:50%;color:#ffffff;text-align:center}
 /* a flashing cursor in the typed message stays in the line of words, not a cell of its own */
-#workskin .wa .msgbar .cursor{display:inline-block;width:0.2em;padding:0}
+#workskin .wa .msgbar .cursor{display:inline-block;width:0.2em;padding:0;vertical-align:-0.05em}
 #workskin .wa .mic{position:absolute;right:0.6em;top:50%;margin-top:-1.2em;width:2.4em;height:2.4em;line-height:2.4em;text-align:center;border-radius:50%;background:#00a884;color:#ffffff}
 /* a bubble holding a link card or a photo gallery is wider than a normal one */
 #workskin .wa .msg.share,#workskin .wa .msg.gallery{width:80%;padding:0.25em 0.25em 0.3em 0.25em}
