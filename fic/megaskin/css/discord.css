@@ -255,9 +255,10 @@
 #workskin .dc .link-img img{display:block;max-width:100%;border-radius:0.25rem}
 /* a video, two ways. A still: a picture with a play button in the middle.
    <p class="photos one video"> in a message, or <p class="link-img video"> in a link card.
+   The play button itself comes from VIDEOS in the Core part; Discord only sizes it to its own text (rem).
    The button only goes over a picture, never over a real video (see below) */
 #workskin .dc .link-img.video{position:relative;display:inline-block}
-#workskin .dc .photos.video .photo:has(>img)::after,#workskin .dc .link-img.video:has(>img)::after{content:"";position:absolute;top:50%;left:50%;width:3rem;height:3rem;margin:-1.5rem 0 0 -1.5rem;border-radius:50%;background-color:rgba(0,0,0,0.6);background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png);background-repeat:no-repeat;background-position:center;background-size:1.25rem}
+#workskin .dc .photos.video .photo:has(>img)::after,#workskin .dc .link-img.video:has(>img)::after{width:3rem;height:3rem;margin:-1.5rem 0 0 -1.5rem;background-size:1.25rem}
 /* a real video you can play: put the video's own embed code (its iframe) or a video tag in the box, in place of the picture.
    <p class="photos one video"><iframe src="..."></iframe></p> in a message, or <p class="link-img video"><iframe src="..."></iframe></p> in a link card */
 #workskin .dc .link-img.video:has(>iframe),#workskin .dc .link-img.video:has(>video){display:block}
