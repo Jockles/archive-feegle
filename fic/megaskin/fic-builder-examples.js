@@ -565,7 +565,7 @@ window.FB_EXAMPLES = [
     chat: { type: "mail", headBtns: "_ X", title: "Charity gala - forms to sign", subject: "Re: Charity gala - forms to sign", sig: "Yuna Hollander\nHollander Hockey Management", btns: "Reply\nForward\nDelete", mails: [
       { fromText: "Yuna Hollander", date: "23-01, 10:02", body: "Shane, the gala forms are coming tomorrow. Sign all of them." },
       { fromText: "Shane Hollander", date: "24-01, 18:02", body: "Do I really have to sign them all again? I signed them last year.", atts: [{ name: "signed-last-year.jpg (64 KB)", kind: "img" }] },
-      { from: "Yuna", fromAcc: "work", to: "shane@example.com", cc: "ilya@example.com",
+      { from: "Yuna", fromAcc: "work", to: "shane@hollander.com", cc: "ilya@example.com",
         atts: [{ name: "gala-forms.doc (9 KB)", kind: "doc" }, { name: "headshot.gif (70 KB)", kind: "img" }, { name: "last-year.zip (5 MB)", kind: "" }],
         body: "Hi Shane,\n\nYes. Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.\n\nThis is the one from last year, eyes open. Something like this:\n\n[picture: Shane's headshot from last year's gala: navy suit, team pin, eyes open]" }] },
     msgs: []
@@ -587,7 +587,7 @@ window.FB_EXAMPLES = [
       { from: "Yuna", name: "Yuna Hollander", date: "Jan 25, 5:38 AM", to: "to me, Ilya",
         body: "Hi both,\n\nDinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have *half* of the last one.\n\nLove, Mom" },
       { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 25, 9:12 AM", to: "to Yuna, me", body: "Yuna, the cake was a gift.\n\nI will bring a smaller one." },
-      { from: "Shane Hollander", addr: "shane@example.com", date: "Jan 25, 9:20 AM", to: "to Mom, Ilya", body: "Please do not bring a cake.\n\nWe'll see you at 6. I'm bringing the **salad**.",
+      { from: "Shane Hollander", addr: "shane@hollander.com", date: "Jan 25, 9:20 AM", to: "to Mom, Ilya", body: "Please do not bring a cake.\n\nWe'll see you at 6. I'm bringing the **salad**.",
         atts: [{ name: "salad.jpg", kind: "img" }, { name: "recipe.doc", kind: "doc" }] }] },
     msgs: []
   },
@@ -598,10 +598,10 @@ window.FB_EXAMPLES = [
       { from: "Yuna Hollander", addr: "yuna@example.com", date: "Jan 24, 8:02 AM", to: "to me, Ilya", folded: true, gmOpen: true,
         body: "Hi both,\n\nDinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have *half* of the last one.\n\nLove, Mom" },
       { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 24, 8:40 AM", to: "to Yuna, Shane", folded: true, gmOpen: true, gmMore: true, body: "I will bring a small dessert." },
-      { from: "Shane Hollander", addr: "shane@example.com", date: "Jan 24, 9:20 AM", to: "to Mom, Ilya", gmMore: true, body: "We'll be there. I've hidden his whisk." },
+      { from: "Shane Hollander", addr: "shane@hollander.com", date: "Jan 24, 9:20 AM", to: "to Mom, Ilya", gmMore: true, body: "We'll be there. I've hidden his whisk." },
       { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 24, 9:31 AM", to: "to Yuna, Shane", folded: true, gmOpen: true, gmMore: true, body: "I have a second whisk." },
       { from: "Yuna Hollander", addr: "yuna@example.com", date: "Jan 24, 10:05 AM", to: "to me, Ilya", folded: true, gmOpen: true, body: "Ilya. Small means small." },
-      { from: "Shane Hollander", addr: "shane@example.com", date: "Jan 24, 10:12 AM", to: "to Mom, Ilya", body: "He's making a cake shaped like the Stanley Cup." }] },
+      { from: "Shane Hollander", addr: "shane@hollander.com", date: "Jan 24, 10:12 AM", to: "to Mom, Ilya", body: "He's making a cake shaped like the Stanley Cup." }] },
     msgs: []
   },
   {
@@ -610,7 +610,7 @@ window.FB_EXAMPLES = [
     chat: { type: "mail", look: "hm07", headBtns: "Inbox \u00b7 Contacts \u00b7 Calendar", title: "Windows Live Hotmail", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
       { fromText: "Yuna Hollander", date: "23-01, 08:00", body: "Dinner on Sunday at six." },
       { fromText: "Shane Hollander", date: "24-01, 20:15", body: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
-      { fromText: "yuna.hollander@hotmail.com", to: "shane@example.com", cc: "ilya@example.com",
+      { fromText: "yuna.hollander@hotmail.com", to: "shane@hollander.com", cc: "ilya@example.com",
         atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
         body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
     msgs: []
@@ -621,7 +621,7 @@ window.FB_EXAMPLES = [
     chat: { type: "mail", look: "ym19", headBtns: "\u2606 \u22ef", title: "Inbox", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
       { fromText: "Yuna Hollander", date: "23-01, 08:00", body: "Dinner on Sunday at six." },
       { fromText: "Shane Hollander", date: "24-01, 20:15", body: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
-      { fromText: "yunahollander@yahoo.com", to: "shane@example.com", cc: "ilya@example.com",
+      { fromText: "yunahollander@yahoo.com", to: "shane@hollander.com", cc: "ilya@example.com",
         atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
         body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
     msgs: []
@@ -632,7 +632,7 @@ window.FB_EXAMPLES = [
     chat: { type: "mail", look: "ol18", headBtns: "\u2606 \u22ef", title: "Inbox", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
       { fromText: "Yuna Hollander", date: "23-01, 08:00", body: "Dinner on Sunday at six." },
       { fromText: "Shane Hollander", date: "24-01, 20:15", body: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
-      { fromText: "yuna.hollander@outlook.com", to: "shane@example.com", cc: "ilya@example.com",
+      { fromText: "yuna.hollander@outlook.com", to: "shane@hollander.com", cc: "ilya@example.com",
         atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
         body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
     msgs: []

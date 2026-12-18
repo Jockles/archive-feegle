@@ -155,22 +155,26 @@
 #workskin .pov-shane .pfp.pfp-rose{background-image:url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg)}
 /* PROFILE: Shane */
 #workskin .pfp.pfp-shane{background-image:url(https://images.squidge.org/images/2026/12/05/ShaneHockey.png)}
+#workskin .fb .pfp.pfp-shane,#workskin .fb-feed .pfp.pfp-shane,#workskin .fbm .pfp.pfp-shane{background-image:url(https://images.squidge.org/images/2026/12/18/BeachShane.png)}
 #workskin .wa .who.pfp-shane,#workskin .wa .quote:has(.pfp-shane) b,#workskin .dc .who.pfp-shane,#workskin .dc .chat-name.pfp-shane{color:#3a7bd5}
 #workskin .wa .quote:has(.pfp-shane){border-left-color:#3a7bd5}
+/* his Discord server tag */
+#workskin .dc .dc-tag.pfp-shane::before{content:"\2764\FE0F\20 PUCK"}
 #workskin .name.pfp-shane::before{content:"Shane"}
-#workskin .pov-ilya .name.pfp-shane::before{content:"Jane"}
-/* on Ilya's phone he's saved as Jane with no photo, so his circle shows J (in black or white, whichever is easier to read on the colour) */
-#workskin .pov-ilya .pfp.pfp-shane{background-image:none;background-color:#3a7bd5;color:#000000}
-#workskin .pov-ilya .pfp.pfp-shane::before{content:"J"}
+#workskin .fb .name.pfp-shane::before,#workskin .fb-feed .name.pfp-shane::before,#workskin .fbm .name.pfp-shane::before{content:"Shane Hollander"}
 #workskin .handle.pfp-shane::after{content:"ShaneHollanderHockeyPlayer"}
 #workskin .ig .handle.pfp-shane::after,#workskin .igdm .handle.pfp-shane::after{content:"shanehollanderhockeyplayer"}
 #workskin .tb .handle.pfp-shane::after{content:"alliknowishockey"}
 #workskin .dc .handle.pfp-shane::after{content:"shanehollander"}
-/* his Discord server tag */
-#workskin .dc .dc-tag.pfp-shane::before{content:"\2764\FE0F\20 PUCK"}
 /* a blue tick on Instagram */
 #workskin .ig .who .handle.pfp-shane::after,#workskin .igdm .chat-name .handle.pfp-shane::after{background-image:url(https://images.squidge.org/images/2026/11/15/verified-blue.png);padding-right:1.3em}
-#workskin .email.pfp-shane::after{content:"shane@example.com"}
+#workskin .pov-ilya .name.pfp-shane::before{content:"Jane"}
+/* on Ilya's phone he's saved as Jane with no photo, so his circle shows J (in black or white, whichever is easier to read on the colour) */
+#workskin .pov-ilya .pfp.pfp-shane{background-image:none;background-color:#3a7bd5;color:#000000}
+#workskin .pov-ilya .pfp.pfp-shane::before{content:"J"}
+#workskin .email.pfp-shane::after{content:"shane@hollander.com"}
+/* his WhatsApp wallpaper, on his own phone */
+#workskin .mob.wa.pov-shane{background:linear-gradient(#424242,#000000)}
 /* PROFILE: Ilya - with two extra accounts, acc-burner (Twitter/X) and acc-shanewife (Twitter/X and Instagram). Add the
    acc- name: <span class="handle pfp-ilya acc-burner"> */
 #workskin .pfp.pfp-ilya{background-color:#b5433a;color:#ffffff;background-image:url(https://images.squidge.org/images/2026/12/05/IlyaHelmet.png)}
