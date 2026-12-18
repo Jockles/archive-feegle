@@ -390,6 +390,90 @@
 
 </details>
 
+<h3>Videos</h3>
+
+<p>A video can be a still with a play button over it, or the real video. Both are set up here, in the core, so they work the same in every app that has videos.</p>
+
+<h4>The Play Button</h4>
+
+<p>The play button goes over the picture of a still: in a chat's <code>photos</code>, a link card's <code>link-img</code>, a Twitter/X or Classic Twitter tweet's <code>photos</code>, and an Instagram post's <code>photo</code>:</p>
+
+<pre><code>#workskin .link-img.video:has( &gt; img),
+#workskin .tw .photos.video:has( &gt; img),
+#workskin .tw-reply .photos.video:has( &gt; img) { position: relative; }
+
+#workskin .photos.video .photo:has( &gt; img)::after,
+#workskin .tw .photos.video:has( &gt; img)::after,
+#workskin .tw-reply .photos.video:has( &gt; img)::after,
+#workskin .twc16 .photos.video:has( &gt; img)::after,
+#workskin .ig .photo.video:has( &gt; img)::after,
+#workskin .link-img.video:has( &gt; img)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3em;
+  height: 3em;
+  margin: -1.5em 0 0 -1.5em;
+  border-radius: 50%;
+  background-color: rgba(0,0,0,0.6);
+  background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.25em;
+}</code></pre>
+
+<ul>
+  <li><code>:has(&gt;img)</code> only picks a box with a picture straight inside it, so the button never sits over a real video.</li>
+  <li><code>::after</code> adds the button without any extra code in the chapter. <code>position: absolute</code> with <code>top</code> and <code>left</code> at <code>50%</code>, and margins of minus half its size, puts it right in the middle of the picture.</li>
+  <li>The circle is a see-through black (<code>rgba(0,0,0,0.6)</code>) with <code>border-radius: 50%</code>, and the white triangle is a picture laid on top with <code>background-image</code>.</li>
+</ul>
+
+<h4>Real Videos</h4>
+
+<p>A real video's embed code fills the width of its box, with no border, at 16:9:</p>
+
+<pre><code>#workskin .msg .photos iframe,
+#workskin .msg .photos video,
+#workskin .ig .photo iframe,
+#workskin .ig .photo video,
+#workskin .tb .photo iframe,
+#workskin .tb .photo video,
+#workskin .link-img iframe,
+#workskin .link-img video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+}
+
+#workskin .msg .photos iframe,
+#workskin .ig .photo iframe,
+#workskin .link-img iframe { aspect-ratio: 16 / 9; }</code></pre>
+
+<p><code>height: auto</code> with <code>aspect-ratio: 16 / 9</code> makes the video as tall as a landscape video should be at any width, whatever <code>width</code> and <code>height</code> the embed code came with.</p>
+
+<h4>Upright Videos</h4>
+
+<p><code>vertical</code> turns that round to 9:16 for a video filmed upright:</p>
+
+<pre><code>#workskin .vertical.vertical.vertical.vertical { aspect-ratio: auto; height: auto; max-height: none; }
+
+#workskin .vertical.vertical.vertical.vertical iframe,
+#workskin .vertical.vertical.vertical.vertical video {
+  position: static;
+  display: block;
+  width: 100%;
+  max-width: 315px;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+}</code></pre>
+
+<p>The class is written four times so it beats each app's own video rules (see <a href="core-css.html#heading">Hidden Text</a> for how that works). <code>max-width: 315px</code> stops it getting too tall in a post, and <code>margin: 0 auto</code> keeps it in the middle.</p>
+
 <h3>Video Descriptions</h3>
 
 <pre><code>#workskin .video-desc {

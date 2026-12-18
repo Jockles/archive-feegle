@@ -1645,7 +1645,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 <details>
 <summary>Options: your own picture as a wallpaper</summary>
 
-<p>For a picture you use more than once, put its link in one of the <code>bg-image1</code>, <code>bg-image2</code> or <code>bg-image3</code> lines in the core CSS (see <a href="core-css.html#s3-16">Chat Wallpapers</a>), then add that word to the chat, like <code>&lt;div class="mob wa bg-image1"&gt;</code>.</p>
+<p>For a picture you use more than once, put its link in one of the <code>bg-image1</code>, <code>bg-image2</code> or <code>bg-image3</code> lines in the core CSS (see <a href="core-css.html#s3-17">Chat Wallpapers</a>), then add that word to the chat, like <code>&lt;div class="mob wa bg-image1"&gt;</code>.</p>
 
 <p>For a picture behind just one chat, put it in the HTML instead, as the first thing in the chat. It fills the chat and crops whatever doesn't fit:</p>
 
@@ -1674,6 +1674,17 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <p>For the still, put a picture from the video in a <code>photo</code> span, and the play button goes over it. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is:</p>
 
+<div class="mob wa">
+  <div class="mob-body">
+    <div class="msg in gallery">
+      <p class="hide"><em>Lily:</em></p>
+      <p class="photos one video">
+        <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Video: a black and white cat holding out a paw daintily, on a beige and green cat tree"></span>
+      </p>
+    </div>
+  </div>
+</div>
+
 <pre><code>&lt;div class="msg in gallery"&gt;
   &lt;p class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt;&lt;/p&gt;
   &lt;p class="photos one video"&gt;
@@ -1682,6 +1693,18 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 &lt;/div&gt;</code></pre>
 
 <p>For the real video, put the video's embed code (its <code>&lt;iframe&gt;</code>) in place of the <code>photo</code> span. Most video sites give you the code under Share, then Embed. Keep the whole <code>src</code> link, including everything after the <code>?</code>. A <code>&lt;video&gt;</code> tag works too, if the video file is hosted somewhere. The player has its own play button, so the skin doesn't add one. Add a video description after it (see Video Descriptions, above):</p>
+
+<div class="mob wa">
+  <div class="mob-body">
+    <div class="msg in gallery">
+      <p class="hide"><em>Lily:</em></p>
+      <p class="photos one video">
+        <iframe width="560" height="315" src="https://archive.org/embed/all-the-things-she-hockey" frameborder="0" allowfullscreen title="All The Things She Hockey"></iframe>
+      </p>
+      <p class="video-desc">[Video: Hockey Arena with skating boys, the music playing 'All The Things She Said'.]</p>
+    </div>
+  </div>
+</div>
 
 <pre><code>&lt;div class="msg in gallery"&gt;
   &lt;p class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt;&lt;/p&gt;
@@ -2016,7 +2039,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <pre><code>&lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I'm &lt;a class="tl egg" href="#t4"&gt;&lt;span class="orig"&gt;fine&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;not fine. not even a little bit&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</code></pre>
 
-<p>Readers with the workskin switched off still get the hidden text in brackets after the original, so nobody misses out completely. And if you'd like every translation in your fic to look like this, <a href="core-css.html#s3-19">Hover and Tap Translations</a>, in the core CSS, shows you the one line to delete instead.</p>
+<p>Readers with the workskin switched off still get the hidden text in brackets after the original, so nobody misses out completely. And if you'd like every translation in your fic to look like this, <a href="core-css.html#s3-20">Hover and Tap Translations</a>, in the core CSS, shows you the one line to delete instead.</p>
 
 <h4 id="s2-9-2">2.9.2 A Fake Link That's Also a Translation</h4>
 
