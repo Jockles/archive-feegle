@@ -76,7 +76,7 @@
 #workskin .wa .msgbar.typed .wa-placeholder{white-space:normal;color:#111b21}
 #workskin .wa .footer>.send{position:absolute;right:0.6em;top:50%;margin-top:-1.2em;width:2.4em;height:2.4em;line-height:2.4em;border-radius:50%;color:#ffffff;text-align:center}
 /* a flashing cursor in the typed message stays in the line of words, not a cell of its own */
-#workskin .wa .msgbar .cursor{display:inline-block;width:0.2em;padding:0}
+#workskin .wa .msgbar .cursor{display:inline-block;width:0.2em;padding:0;vertical-align:-0.05em}
 #workskin .wa .mic{position:absolute;right:0.6em;top:50%;margin-top:-1.2em;width:2.4em;height:2.4em;line-height:2.4em;text-align:center;border-radius:50%;background:#00a884;color:#ffffff}
 /* a bubble holding a link card or a photo gallery is wider than a normal one */
 #workskin .wa .msg.share,#workskin .wa .msg.gallery{width:80%;padding:0.25em 0.25em 0.3em 0.25em}
