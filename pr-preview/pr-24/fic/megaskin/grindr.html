@@ -630,47 +630,6 @@
 
 <p>With the workskin off, readers see the first photo and a small arrow for each closed box. Opening one shows the next photo, the same as a carousel on Instagram.</p>
 
-<details>
-<summary>Options: smooth sliding</summary>
-
-<p>Add <code>smooth</code> to the <code>gr-carousel</code>, and the photo that's showing slides up and out as the next one comes up, and back down when you go back, so they move together. Tap the arrow on this one to see the difference:</p>
-
-<div class="mob gr gr-profile">
-  <p class="mob-header">
-    <span class="ic ic-close">&#10005;</span>
-    <span class="btns"><span class="gr-tag">&#9733; For You 23:59</span></span>
-  </p>
-  <div class="gr-photo">
-    <div class="gr-carousel three smooth">
-      <p class="photo"><img src="https://images.squidge.org/images/2026/12/15/LucaGrindr.jpg" alt="Luca Haas, shirtless, by the sea"></p>
-      <details class="gr-next">
-        <summary><span class="photo"><img src="https://images.squidge.org/images/2026/12/16/LucaGrindr2.png" alt="Luca Haas, shirtless, gym mirror selfie"></span></summary>
-        <details class="gr-next">
-          <summary><span class="photo"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="Luca's third photo: a black and white cat holding out a paw on a cat tree"></span></summary>
-        </details>
-      </details>
-    </div>
-    <p class="gr-pills"><span class="gr-pill"><span class="ic ic-gr-flame">&#128293;</span> Tapped you 1min ago</span><span class="hide"> · </span><span class="gr-pill"><span class="ic ic-gr-eye">&#128065;</span> Viewed you 10min ago</span></p>
-  </div>
-  <div class="gr-info">
-    <p class="chat-name">Luca <span class="gr-age">27</span></p>
-    <p><span class="online">Online Now</span><span class="hide"> · </span><span class="ic ic-gr-arrow">&#10148;</span> 282 feet away</p>
-    <p>Hockey fan &#183; 5'11" | 170 lb | Toned</p>
-  </div>
-  <p class="footer">
-    <span class="gr-minus"><span class="ic ic-gr-minus">&#8722;</span></span>
-    <span class="msgbar">Say something...</span>
-    <span class="ic ic-gr-flame">&#128293;</span>
-    <span class="ic ic-gr-chat">&#128172;</span>
-  </p>
-</div>
-
-<pre><code>&lt;div class="gr-carousel three smooth"&gt;</code></pre>
-
-<p>It's also how you do a tall panorama: one tall picture cut into slices, top to bottom, one per photo. Make every slice 4:5 (as tall as 1.25 times its width), the same shape as the box, so the edges line up.</p>
-
-</details>
-
 <h4 id="s8-3-3">8.3.3 The Details</h4>
 
 <p>The <code>gr-info</code> div has a line for each detail: the name in big bold letters with the age after it, then whether they're online and how far away, then anything else. Each line is a <code>&lt;p&gt;</code>, so add as many as you like:</p>
