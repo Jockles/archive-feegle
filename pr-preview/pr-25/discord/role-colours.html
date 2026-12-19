@@ -266,7 +266,8 @@
   function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
   // black or white initials, whichever is easier to read on the circle
   function ink(bg) { return ratio("#000000", bg) >= ratio("#ffffff", bg) ? "#000000" : "#ffffff"; }
-  function mix(a, b) { var x = rgb(a), y = rgb(b); return toHex([0, 1, 2].map(function (i) { return (x[i] + y[i]) / 2; })); }
+  // a and b mixed: t is how much of b (halfway when left out)
+  function mix(a, b, t) { if (t == null) t = 0.5; var x = rgb(a), y = rgb(b); return toHex([0, 1, 2].map(function (i) { return x[i] + (y[i] - x[i]) * t; })); }
   function lab(hex) {
     var c = rgb(hex).map(lin);
     var x = (c[0] * 0.4124 + c[1] * 0.3576 + c[2] * 0.1805) / 0.95047;
@@ -321,11 +322,21 @@
   // ---- backgrounds ----
   function allBgs() { return BACKGROUNDS.concat(state.own.map(function (b) { b.group = "Your own"; return b; })); }
   function shown() { return allBgs().filter(function (b) { return state.ticked.indexOf(b.id) !== -1; }); }
-  function fill(b) { return b.colours.length > 1 ? "linear-gradient(135deg, " + b.colours.join(", ") + ")" : b.colours[0]; }
+  // the colours a background really shows. A Discord custom theme tints its colours into a dark or light
+  // base, more strongly the higher its colour intensity (close to how Discord does it, not exact)
+  function stops(b) {
+    if (b.kind !== "theme") return b.colours;
+    var t = (b.intensity == null ? 50 : b.intensity) / 100;
+    return b.colours.map(function (c) { return b.base === "light" ? mix("#ffffff", c, 0.3 * t) : mix("#0b0b0d", c, 0.45 * t); });
+  }
+  function fill(b) {
+    var c = stops(b);
+    return c.length > 1 ? "linear-gradient(" + (b.angle == null ? 135 : b.angle) + "deg, " + c.join(", ") + ")" : c[0];
+  }
   // the hardest spot to read a colour on a background (a gradient is checked at each colour and halfway between)
   function worst(colour, b) {
-    var spots = b.colours.slice();
-    for (var i = 1; i < b.colours.length; i++) spots.push(mix(b.colours[i - 1], b.colours[i]));
+    var c = stops(b), spots = c.slice();
+    for (var i = 1; i < c.length; i++) spots.push(mix(c[i - 1], c[i]));
     return Math.min.apply(null, spots.map(function (s) { return ratio(colour, s); }));
   }
 
@@ -352,8 +363,12 @@
       box.appendChild(line);
     });
   }
-  // your own background: a name, one colour or two for a gradient, and whether Discord's text on it is dark or light
+  // your own background: plain colours (one, or up to 5 in a gradient), or a Discord custom theme
+  // (up to 5 colours, a direction and a colour intensity, in dark or light mode)
   function ownBg(b, chip) {
+    if (!b.kind) b.kind = "plain";
+    if (b.angle == null) b.angle = b.kind === "theme" ? 0 : 135;
+    if (b.intensity == null) b.intensity = 50;
     var wrap = el("div", "grow"), top = el("div", "row");
     var name = el("input", "grow"); name.type = "text"; name.value = b.name; name.setAttribute("aria-label", "Background name");
     name.addEventListener("input", function () { b.name = name.value; refresh(); });
@@ -364,25 +379,46 @@
       drawBgs(); refresh();
     }));
     wrap.appendChild(top);
+    function changed() { chip.style.background = fill(b); refresh(); }
+
+    var kind = el("p", "look"); kind.setAttribute("role", "radiogroup"); kind.setAttribute("aria-label", "Kind of background");
+    [["plain", "Plain colours"], ["theme", "Discord custom theme"]].forEach(function (o) {
+      var lab = el("label"), rad = el("input"); rad.type = "radio"; rad.name = "kind-" + b.id; rad.value = o[0]; rad.checked = b.kind === o[0];
+      rad.addEventListener("change", function () { b.kind = o[0]; drawBgs(); refresh(); });
+      lab.appendChild(rad); lab.appendChild(document.createTextNode(" " + o[1])); kind.appendChild(lab);
+    });
+    wrap.appendChild(kind);
+
     var row = el("div", "row");
     b.colours.forEach(function (c, k) {
       var pick = el("input"); pick.type = "color"; pick.value = c; pick.setAttribute("aria-label", (b.name || "Background") + " colour " + (k + 1));
-      pick.addEventListener("input", function () { b.colours[k] = pick.value; chip.style.background = fill(b); refresh(); });
+      pick.addEventListener("input", function () { b.colours[k] = pick.value; changed(); });
       row.appendChild(pick);
     });
-    var grad = el("label"), gt = el("input"); gt.type = "checkbox"; gt.checked = b.colours.length > 1;
-    gt.addEventListener("change", function () { if (gt.checked) b.colours.push(b.colours[0]); else b.colours.length = 1; drawBgs(); refresh(); });
-    grad.appendChild(gt); grad.appendChild(document.createTextNode(" Gradient")); row.appendChild(grad);
-    var sel = el("select"); sel.setAttribute("aria-label", "Discord's text on this background");
-    [["light", "Dark text"], ["dark", "Light text"]].forEach(function (o) { var op = el("option", "", o[1]); op.value = o[0]; op.selected = b.base === o[0]; sel.appendChild(op); });
-    sel.addEventListener("change", function () { b.base = sel.value; refresh(); });
+    var more = button("+", "Add a colour", function () { b.colours.push(b.colours[b.colours.length - 1]); drawBgs(); refresh(); }); more.disabled = b.colours.length >= 5;
+    var less = button("\u2212", "Remove the last colour", function () { b.colours.pop(); drawBgs(); refresh(); }); less.disabled = b.colours.length < 2;
+    var tools = el("span", "row small"); tools.appendChild(more); tools.appendChild(less); row.appendChild(tools);
+    var sel = el("select"); sel.setAttribute("aria-label", "Dark or light mode");
+    [["dark", "Dark mode"], ["light", "Light mode"]].forEach(function (o) { var op = el("option", "", o[1]); op.value = o[0]; op.selected = b.base === o[0]; sel.appendChild(op); });
+    sel.addEventListener("change", function () { b.base = sel.value; changed(); });
     row.appendChild(sel);
     wrap.appendChild(row);
+
+    // a slider with its number beside it
+    function slider(label, key, max, unit) {
+      var line = el("div", "row"), lab = el("label", "", label), r = el("input"), out = el("span", "", b[key] + unit);
+      r.type = "range"; r.min = 0; r.max = max; r.value = b[key]; r.className = "grow"; r.setAttribute("aria-label", label);
+      r.addEventListener("input", function () { b[key] = +r.value; out.textContent = r.value + unit; changed(); });
+      line.appendChild(lab); line.appendChild(r); line.appendChild(out);
+      return line;
+    }
+    if (b.colours.length > 1) wrap.appendChild(slider("Direction", "angle", 360, "\u00b0"));
+    if (b.kind === "theme") wrap.appendChild(slider("Colour intensity", "intensity", 100, "%"));
     return wrap;
   }
   $("addbg").onclick = function () {
     var id = "own-" + Date.now().toString(36);
-    state.own.push({ id: id, name: "My background", base: "dark", colours: ["#2c2f48"] });
+    state.own.push({ id: id, name: "My theme", kind: "theme", base: "dark", colours: ["#ff0000", "#ffcc00", "#00cc44", "#0044ff", "#ff00e7"], angle: 0, intensity: 74 });
     state.ticked.push(id);
     drawBgs(); refresh();
     var names = $("bgs").querySelectorAll("input[type=text]"); names[names.length - 1].select();
