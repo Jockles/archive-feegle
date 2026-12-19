@@ -199,7 +199,7 @@ Red - solid - #e74c3c</pre>
       </fieldset>
 
       <fieldset>
-        <legend>Make a set of colours <span class="tip" tabindex="0" aria-label="How this is worked out"><span>Your start colour is turned around the colour wheel in even steps (with 12 colours, every 30&deg;), keeping its brightness and strength, using the chroma.js colour library. <a href="https://gka.github.io/chroma.js/" target="_blank" rel="noopener">How the Set is Calculated</a></span></span></legend>
+        <legend>Make a set of colours <span class="tip" tabindex="0" aria-label="How this is worked out"><span>Your start colour is turned around the colour wheel in even steps (with 12 colours, every 30&deg;), keeping its brightness and strength, using the chroma.js colour library. <a href="https://gka.github.io/chroma.js/#color-set" target="_blank" rel="noopener">Source</a></span></span></legend>
         <p class="hint">Spreads colours evenly around the colour wheel, all as bright and as strong as the colour you start from.</p>
         <div class="row">
           <label for="mkcount">How many</label> <input type="number" id="mkcount" min="2" max="24" value="8">
@@ -244,7 +244,7 @@ Red - solid - #e74c3c</pre>
       </fieldset>
 
       <fieldset>
-        <legend>Colours that look alike <span class="tip" tabindex="0" aria-label="How this is worked out"><span>Every pair of roles in the set is compared using the CIEDE2000 colour difference (Delta E), which measures how different two colours look to people, hue included. Under 10 is very alike, so they're easy to mix up at a glance. 10 to 20 is a bit alike. A gradient role is checked with both of its colours, and the closest pair counts. <a href="https://zschuessler.github.io/DeltaE/learn/" target="_blank" rel="noopener">How Colour Difference is Calculated</a></span></span></legend>
+        <legend>Colours that look alike <span class="tip" tabindex="0" aria-label="How this is worked out"><span>Every pair of roles in the set is compared using the CIEDE2000 colour difference (Delta E), which measures how different two colours look to people, hue included. Under 10 is very alike, so they're easy to mix up at a glance. 10 to 20 is a bit alike. A gradient role is checked with both of its colours, and the closest pair counts. <a href="https://zschuessler.github.io/DeltaE/learn/" target="_blank" rel="noopener">Learn more about colour difference</a> &middot; <a href="https://gka.github.io/chroma.js/#chroma-deltae" target="_blank" rel="noopener">Source</a></span></span></legend>
         <ul class="alike" id="alike"></ul>
       </fieldset>
 
@@ -485,8 +485,9 @@ Red - solid - #e74c3c</pre>
       // a ? at the end of the numbers, saying what they are
       var tc = el("td"), tip = el("span", "tip"); tip.tabIndex = 0; tip.setAttribute("aria-label", "What the numbers mean");
       var words = el("span", "", "How easy the role name is to read on each background (its contrast). 1 means it can't be seen at all and 21 is black on white. Numbers in red are under 3, so the name is hard to read there. 4.5 or more is easy for most people. ");
-      var more = el("a", "", "How Contrast is Calculated"); more.href = "https://webaim.org/articles/contrast/"; more.target = "_blank"; more.rel = "noopener";
-      words.appendChild(more); tip.appendChild(words);
+      var more = el("a", "", "Learn more about contrast"); more.href = "https://webaim.org/articles/contrast/"; more.target = "_blank"; more.rel = "noopener";
+      var src = el("a", "", "Source"); src.href = "https://gka.github.io/chroma.js/#chroma-contrast"; src.target = "_blank"; src.rel = "noopener";
+      words.appendChild(more); words.appendChild(document.createTextNode(" \u00b7 ")); words.appendChild(src); tip.appendChild(words);
       tc.appendChild(tip); nums.appendChild(tc);
       head.appendChild(el("th")); exs.appendChild(el("td"));
       var thead = el("thead"); thead.appendChild(head); t.appendChild(thead);
