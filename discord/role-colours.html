@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../style.css">
   <script src="../theme.js"></script>
   <script src="../fic/megaskin/wide.js?v=1"></script>
+  <script src="chroma.min.js"></script>
   <script src="deltae.global.min.js"></script>
   <style>
     .rc { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
@@ -278,40 +279,19 @@ Red - solid - #e74c3c</pre>
     if (/^[0-9a-f]{3}$/.test(s)) s = s.replace(/./g, "$&$&");
     return /^[0-9a-f]{6}$/.test(s) ? "#" + s : null;
   }
-  function rgb(hex) { var n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
-  function toHex(c) { return "#" + c.map(function (v) { return ("0" + Math.round(Math.max(0, Math.min(255, v))).toString(16)).slice(-2); }).join(""); }
-  function lin(v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
-  function lum(hex) { var c = rgb(hex).map(lin); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  // colour maths comes from chroma.js (chroma.min.js, https://gka.github.io/chroma.js/)
+  // and delta-e (deltae.global.min.js, https://github.com/zschuessler/DeltaE)
+
   // how easy one colour is to read on another (the usual contrast ratio, 1 to 21)
-  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function ratio(a, b) { return chroma.contrast(a, b); }
   // black or white initials, whichever is easier to read on the circle
   function ink(bg) { return ratio("#000000", bg) >= ratio("#ffffff", bg) ? "#000000" : "#ffffff"; }
   // a and b mixed: t is how much of b (halfway when left out)
-  function mix(a, b, t) { if (t == null) t = 0.5; var x = rgb(a), y = rgb(b); return toHex([0, 1, 2].map(function (i) { return x[i] + (y[i] - x[i]) * t; })); }
-  // hex to Lab, the usual sRGB -> XYZ -> Lab steps (D65 white)
-  function lab(hex) {
-    var c = rgb(hex).map(lin);
-    var x = (c[0] * 0.4124 + c[1] * 0.3576 + c[2] * 0.1805) / 0.95047;
-    var y = c[0] * 0.2126 + c[1] * 0.7152 + c[2] * 0.0722;
-    var z = (c[0] * 0.0193 + c[1] * 0.1192 + c[2] * 0.9505) / 1.08883;
-    var f = function (t) { return t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; };
-    return [116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))];
-  }
+  function mix(a, b, t) { return chroma.mix(a, b, t == null ? 0.5 : t, "rgb").hex(); }
   // how different two colours look to people (CIEDE2000): under about 10 they're easy to mix up
-  // worked out with Zachary Schuessler's delta-e (deltae.global.min.js, https://github.com/zschuessler/DeltaE)
   function diff(h1, h2) {
-    var a = lab(h1), b = lab(h2);
+    var a = chroma(h1).lab(), b = chroma(h2).lab();
     return DeltaE.getDeltaE00({ L: a[0], A: a[1], B: a[2] }, { L: b[0], A: b[1], B: b[2] });
-  }
-  function hsl(hex) {
-    var c = rgb(hex).map(function (v) { return v / 255; }), mx = Math.max.apply(null, c), mn = Math.min.apply(null, c), l = (mx + mn) / 2, h = 0, s = 0, d = mx - mn;
-    if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === c[0] ? ((c[1] - c[2]) / d) % 6 : mx === c[1] ? (c[2] - c[0]) / d + 2 : (c[0] - c[1]) / d + 4; h *= 60; if (h < 0) h += 360; }
-    return [h, s, l];
-  }
-  function fromHsl(h, s, l) {
-    var C = (1 - Math.abs(2 * l - 1)) * s, X = C * (1 - Math.abs((h / 60) % 2 - 1)), m = l - C / 2;
-    var p = h < 60 ? [C, X, 0] : h < 120 ? [X, C, 0] : h < 180 ? [0, C, X] : h < 240 ? [0, X, C] : h < 300 ? [X, 0, C] : [C, 0, X];
-    return toHex(p.map(function (v) { return (v + m) * 255; }));
   }
   function initials(name) {
     var w = String(name).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
@@ -532,7 +512,7 @@ Red - solid - #e74c3c</pre>
   // are a little darker than the role colour (about 85%), checked against Discord on 19-12-2026
   function mention(r, base) {
     var men = el("span", "dc-mention"), t = el("span", "", "@" + (r.name || "Role"));
-    var ink = function (c) { return base === "light" ? toHex(rgb(c).map(function (v) { return v * 0.847; })) : c; };
+    var ink = function (c) { return base === "light" ? mix("#000000", c, 0.847) : c; };
     paint(t, { look: r.look, c1: ink(r.c1), c2: ink(r.c2) });
     men.style.background = r.c1 + "1a";
     men.appendChild(t);
@@ -686,10 +666,17 @@ Red - solid - #e74c3c</pre>
     state.sets.splice(state.current, 1); state.current = Math.max(0, state.current - 1); last = 0; drawSets(); drawRoles();
   };
 
+  // how many colours to make: kept between the box's min and max (2 to 24)
+  function mkCount() {
+    var box = $("mkcount"), lo = +box.min, hi = +box.max, n = parseInt(box.value, 10);
+    n = isNaN(n) ? 8 : Math.max(lo, Math.min(hi, n));
+    box.value = n; return n;
+  }
+  $("mkcount").addEventListener("change", mkCount);
   // colours spread evenly around the wheel, as bright and strong as the starting colour
   function spread(from) {
-    var n = Math.max(2, Math.min(24, parseInt($("mkcount").value, 10) || 8)), h = hsl($("mkstart").value), out = [];
-    for (var i = 0; i < n; i++) { var c = fromHsl((h[0] + 360 * i / n) % 360, h[1], h[2]); out.push({ name: "Colour " + (from + i + 1), look: "solid", c1: c, c2: c }); }
+    var n = mkCount(), start = chroma($("mkstart").value), h = start.get("hsl.h") || 0, out = [];
+    for (var i = 0; i < n; i++) { var c = start.set("hsl.h", (h + 360 * i / n) % 360).hex(); out.push({ name: "Colour " + (from + i + 1), look: "solid", c1: c, c2: c }); }
     return out;
   }
   $("mknew").onclick = function () { newSet("Colour roles", spread(0)); };
