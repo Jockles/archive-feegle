@@ -194,6 +194,7 @@ Red - solid - #e74c3c</pre>
         <legend>Roles in this set</legend>
         <div id="roles"></div>
         <button type="button" class="add" id="addrole">Add a role</button>
+        <p class="hint" id="rolecap" hidden></p>
       </fieldset>
 
       <fieldset>
@@ -618,6 +619,16 @@ Red - solid - #e74c3c</pre>
     drawRoleTables(); drawAlike(); drawPreviews();
     if (document.activeElement !== $("setlist")) $("setlist").value = shareText();
     if (document.activeElement !== $("themelist")) $("themelist").value = themeText();
+    // a gentle heads-up once your sets hold 100 roles or more: Discord servers stop at 250
+    var total = 0;
+    state.sets.forEach(function (x) { total += x.roles.length; });
+    var cap = $("rolecap");
+    cap.hidden = total < 100;
+    if (total >= 100) {
+      cap.textContent = "Your sets have " + total + " roles between them. Just so you know, a Discord server can have up to 250 roles. ";
+      var src = el("a", "", "Source"); src.href = "https://support.discord.com/hc/en-us/articles/33694251638295-Discord-Account-Caps-Server-Caps-and-More"; src.target = "_blank"; src.rel = "noopener";
+      cap.appendChild(src);
+    }
     var r = roles()[last];
     $("swhint").textContent = r ? "Click one to use it for " + (r.name || "the role") + ". A colour sets its primary colour." : "Add a role first.";
   }
