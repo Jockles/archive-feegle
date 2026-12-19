@@ -39,6 +39,7 @@
     .rc input[type=radio], .rc input[type=checkbox] { margin: 0 3px 0 0; vertical-align: middle; }
     .rc textarea { width: 100%; box-sizing: border-box; font-family: monospace; font-size: 0.85em; }
     .rc .tut-lab { margin: 10px 0 2px; }
+    .rc .keep { margin: 6px 0; padding: 6px 10px; font-size: 0.85em; background: var(--box-fill, #f0e9e1); border: 1px solid var(--box-edge, #cfc3b8); border-radius: 4px; }
     .rc button { font: inherit; padding: 4px 10px; cursor: pointer; }
     .rc .hint { font-size: 0.8em; opacity: 0.75; margin: 4px 0 0; }
     .rc .row { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 4px 0; }
@@ -140,7 +141,7 @@
   <p class="wide-switch"><label><input type="checkbox" id="wide-switch" checked> Use the full width</label></p>
   <h2>Discord Role Colours</h2>
   <p>A quick way to pick colours for the roles on a Discord server. Pick a colour and you can see the name on light and dark Discord side by side straight away, and how easy it is to read. When you're happy, copy the hex code and paste it into the role's colour in Server Settings &gt; Roles.</p>
-  <p>Keep a set of roles for each job, like your staff roles or a set of colour roles, and check that no two look too alike. Tick more backgrounds to compare on, or add your own if you use a custom one. Everything is saved in this browser only. Nothing you type leaves your browser.</p>
+  <p>Keep a set of roles for each job, like your staff roles or a set of colour roles, and check that no two look too alike. Tick more backgrounds to compare on, or add your own if you use a custom one. This page doesn't keep your sets between visits, so copy the list under Your sets and save it somewhere else, then paste it back in next time. Your backgrounds are saved in this browser. Nothing you type leaves your browser.</p>
 
   <div class="rc">
     <form class="rc-form" id="rc" autocomplete="off" onsubmit="return false">
@@ -155,10 +156,11 @@
           <input type="text" id="setname" class="grow">
           <button type="button" id="delset">Delete set</button>
         </div>
-        <div class="tut-lab"><label for="setlist">This set as a list</label></div>
-        <p class="hint">One role per line, as role - type - hex, like: Mod - gradient - #1effcb #d2b3ff. Copy it to keep or share your set. Paste or type a list here to load it into this set: it changes when you paste or click away.</p>
-        <textarea id="setlist" rows="6" spellcheck="false"></textarea>
-        <p class="row"><button type="button" id="listcopy">Copy</button> <span class="copied" id="listsaid" role="status"></span></p>
+        <div class="tut-lab"><label for="setlist">All your sets as a list</label></div>
+        <p class="hint">Each set starts with a SET - line with its name, then one role per line as role - type - hex, like: Mod - gradient - #1effcb #d2b3ff. Paste or type a list here to load it: it changes when you paste or click away.</p>
+        <textarea id="setlist" rows="10" spellcheck="false"></textarea>
+        <p class="keep"><b>Save your list somewhere else.</b> This page doesn't keep your sets once you close or refresh it. Copy the list and keep it somewhere safe, like a note on your phone, a doc, or a pinned message in your server. Next time, paste it back in here and carry on.</p>
+        <p class="row"><button type="button" id="listcopy">Copy all my sets</button> <span class="copied" id="listsaid" role="status"></span></p>
       </fieldset>
 
       <fieldset>
@@ -236,22 +238,17 @@
   ] };
   var KEY = "discord-role-colours-v2";
 
-  // what's saved: the sets, which one is open, which backgrounds are ticked, and your own backgrounds
-  var state;
-  try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-  if (!state || !Array.isArray(state.sets) || !state.sets.length) {
-    state = { sets: [JSON.parse(JSON.stringify(FIRST))], current: 0, ticked: null, own: [] };
-    // roles saved by the first version of this page
-    try {
-      var old = JSON.parse(localStorage.getItem("discord-role-colours"));
-      if (Array.isArray(old) && old.length) state.sets[0] = { name: "My roles", roles: old };
-    } catch (e) {}
-  }
-  if (!state.sets[state.current]) state.current = 0;
-  if (!Array.isArray(state.own)) state.own = [];
+  // the sets live only on the page (and in the list box, to copy and keep). What's saved in this
+  // browser is only which backgrounds are ticked and your own backgrounds
+  var state = { sets: [JSON.parse(JSON.stringify(FIRST))], current: 0, ticked: null, own: [] };
+  try {
+    var kept = JSON.parse(localStorage.getItem(KEY)) || {};
+    if (Array.isArray(kept.ticked)) state.ticked = kept.ticked;
+    if (Array.isArray(kept.own)) state.own = kept.own;
+  } catch (e) {}
   if (!Array.isArray(state.ticked)) state.ticked = BACKGROUNDS.filter(function (b) { return b.on; }).map(function (b) { return b.id; });
   var last = 0;
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ ticked: state.ticked, own: state.own })); } catch (e) {} }
   function roles() { return state.sets[state.current].roles; }
 
   function $(id) { return document.getElementById(id); }
@@ -574,22 +571,31 @@
     refresh();
   }
 
-  // ---- sharing: one role per line, "Mod - gradient - #1effcb #d2b3ff" ----
+  // ---- the list: every set, each starting with its own "SET - name" line, then one role per line,
+  // like "Mod - gradient - #1effcb #d2b3ff" ----
   function shareText() {
-    return roles().map(function (r) { return (r.name || "Role") + " - " + r.look + " - " + colours(r).join(" "); }).join("\n");
+    return state.sets.map(function (set, i) {
+      return ["SET - " + (set.name || "Set " + (i + 1))].concat(set.roles.map(function (r) {
+        return (r.name || "Role") + " - " + r.look + " - " + colours(r).join(" ");
+      })).join("\n");
+    }).join("\n\n");
   }
-  // reads the list back. The name can have " - " in it too, so the type and colours are read from the end
+  // reads the list back. A role name can have " - " in it too, so the type and colours are read from the end.
+  // Roles before the first SET line go in a set of their own
   function readShare(text) {
-    var out = [], bad = 0;
+    var sets = [], set = null, bad = 0;
     text.split(/\r?\n/).forEach(function (line) {
       if (!line.trim()) return;
+      var head = line.match(/^\s*SET\s*-?\s*(.*)$/i);
+      if (head) { set = { name: head[1].trim() || "Set " + (sets.length + 1), roles: [] }; sets.push(set); return; }
       var parts = line.split(/\s+-\s+/), hexes = (parts.pop() || "").match(/#?[0-9a-f]{6}\b|#?[0-9a-f]{3}\b/gi);
       hexes = (hexes || []).map(cleanHex).filter(Boolean);
-      var look = parts.length > 1 && /^(solid|gradient)$/i.test(parts[parts.length - 1].trim()) ? parts.pop().trim().toLowerCase() : (hexes.length > 1 ? "gradient" : "solid");
       if (!hexes.length) { bad++; return; }
-      out.push({ name: parts.join(" - ").trim() || "Role", look: look, c1: hexes[0], c2: hexes[1] || hexes[0] });
+      var look = parts.length > 1 && /^(solid|gradient)$/i.test(parts[parts.length - 1].trim()) ? parts.pop().trim().toLowerCase() : (hexes.length > 1 ? "gradient" : "solid");
+      if (!set) { set = { name: "Set " + (sets.length + 1), roles: [] }; sets.push(set); }
+      set.roles.push({ name: parts.join(" - ").trim() || "Role", look: look, c1: hexes[0], c2: hexes[1] || hexes[0] });
     });
-    return { roles: out, bad: bad };
+    return { sets: sets, bad: bad };
   }
   function said(text) { $("listsaid").textContent = text; clearTimeout(said.t); said.t = setTimeout(function () { $("listsaid").textContent = ""; }, 4000); }
   $("listcopy").onclick = function () {
@@ -597,15 +603,21 @@
     if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(function () { said("Copied!"); }, function () { ta.select(); document.execCommand("copy"); said("Copied!"); });
     else { ta.select(); document.execCommand("copy"); said("Copied!"); }
   };
-  // a pasted or edited list becomes this set's roles
+  // a pasted or edited list becomes your sets
   function useList() {
     var ta = $("setlist");
     if (ta.value.trim() === shareText()) return;
-    var got = readShare(ta.value);
-    if (!got.roles.length) { said("No roles found. Each line needs at least one hex code."); return; }
-    state.sets[state.current].roles = got.roles; last = 0;
-    ta.blur(); drawRoles();
-    said(got.roles.length + (got.roles.length === 1 ? " role" : " roles") + " loaded" + (got.bad ? ". " + got.bad + (got.bad === 1 ? " line had" : " lines had") + " no hex code and was skipped." : "."));
+    var got = readShare(ta.value), count = 0;
+    got.sets.forEach(function (x) { count += x.roles.length; });
+    if (!got.sets.length) { said("Nothing found. Start each set with a SET - line, then one role per line with its hex code."); return; }
+    // a SET line with no roles under it is left out, unless that's all there is
+    if (count) got.sets = got.sets.filter(function (x) { return x.roles.length; });
+    got.sets.forEach(function (x) { if (!x.roles.length) x.roles.push({ name: "New role", look: "solid", c1: "#3498db", c2: "#1abc9c" }); });
+    var open = state.sets[state.current] && state.sets[state.current].name;
+    state.sets = got.sets;
+    state.current = Math.max(0, got.sets.findIndex(function (x) { return x.name === open; }));
+    last = 0; ta.blur(); drawSets(); drawRoles();
+    said(got.sets.length + (got.sets.length === 1 ? " set" : " sets") + " and " + count + (count === 1 ? " role" : " roles") + " loaded" + (got.bad ? ". " + got.bad + (got.bad === 1 ? " line had" : " lines had") + " no hex code and was skipped." : "."));
   }
   $("setlist").addEventListener("change", useList);
   $("setlist").addEventListener("paste", function () { setTimeout(useList, 0); });
@@ -618,7 +630,7 @@
     $("delset").disabled = state.sets.length < 2;
   }
   $("setpick").addEventListener("change", function () { state.current = +this.value; last = 0; drawSets(); drawRoles(); });
-  $("setname").addEventListener("input", function () { state.sets[state.current].name = this.value; $("setpick").options[state.current].textContent = this.value || "Set " + (state.current + 1); save(); });
+  $("setname").addEventListener("input", function () { state.sets[state.current].name = this.value; $("setpick").options[state.current].textContent = this.value || "Set " + (state.current + 1); $("setlist").value = shareText(); });
   function newSet(name, rs) { state.sets.push({ name: name, roles: rs }); state.current = state.sets.length - 1; last = 0; drawSets(); drawRoles(); }
   $("newset").onclick = function () { newSet("New set", [{ name: "New role", look: "solid", c1: "#3498db", c2: "#1abc9c" }]); $("setname").select(); };
   $("delset").onclick = function () {
