@@ -534,10 +534,10 @@ Red - solid - #e74c3c</pre>
   }
   // what each role says in the preview. The first role's message is always the @ mention of every role;
   // the roles after it say these in order (up to 10), starting again from the top when there are more roles
-  // message times: the first one is Today at 17:03, then one minute later for each message after
+  // message times: the first one is Yesterday at 17:03, then one minute later for each message after
   function stamp(i) {
     var m = 17 * 60 + 3 + i;
-    return "Today at " + String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+    return "Yesterday at " + String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
   }
   var MESSAGES = [
     "I'm so beautiful now",
