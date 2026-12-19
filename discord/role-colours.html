@@ -220,8 +220,8 @@ Red - solid - #e74c3c</pre>
           <p>Copy this to keep your theme, and paste it back in next time. It loads as soon as you paste (or click away).</p>
           <textarea id="themelist" rows="2" spellcheck="false"></textarea>
           <p class="row"><button type="button" id="themecopy">Copy my theme</button> <span class="copied" id="themesaid" role="status"></span></p>
-          <p>The line is the name, then theme (a Discord custom theme) or plain, dark or light, the colour intensity (themes only), the direction (for 2 or more colours), and 1 to 5 hex codes. Anything you leave out uses the default: theme, dark, 50%, 0&deg;. For example:</p>
-          <pre>My theme - theme - dark - 74% - 0&deg; - #ff0000 #ffcc00 #00cc44 #0044ff #ff00e7</pre>
+          <p>The line is the name, then theme (a Discord custom theme) or plain, dark or light, the colour intensity (themes only), the direction (for 2 or more colours), and 1 to 5 hex codes. Anything you leave out uses the default: theme, dark, 75%, 0&deg;. For example:</p>
+          <pre>My theme - theme - dark - 75% - 0&deg; - #ff0000 #ffcc00 #00cc44 #0044ff #ff00e7</pre>
         </details>
       </fieldset>
 
@@ -263,7 +263,7 @@ Red - solid - #e74c3c</pre>
   // the page starts empty every time, with Light and Dark ticked. Nothing is stored: the list box is
   // how you keep your work
   var state = { sets: [{ name: "Set 1", roles: [] }], current: 0,
-    own: [{ id: "mine", name: "My theme", kind: "theme", base: "dark", colours: ["#ff0000", "#ffcc00", "#00cc44", "#0044ff", "#ff00e7"], angle: 0, intensity: 74 }],
+    own: [{ id: "mine", name: "My theme", kind: "theme", base: "dark", colours: ["#ff0000", "#ffcc00", "#00cc44", "#0044ff", "#ff00e7"], angle: 0, intensity: 75 }],
     ticked: BACKGROUNDS.filter(function (b) { return b.on; }).map(function (b) { return b.id; }) };
   var last = 0;
   function roles() { return state.sets[state.current].roles; }
@@ -336,7 +336,7 @@ Red - solid - #e74c3c</pre>
   // base, more strongly the higher its colour intensity (close to how Discord does it, not exact)
   function stops(b) {
     if (b.kind !== "theme") return b.colours;
-    var t = (b.intensity == null ? 50 : b.intensity) / 100;
+    var t = (b.intensity == null ? 75 : b.intensity) / 100;
     return b.colours.map(function (c) { return b.base === "light" ? mix("#ffffff", c, 0.3 * t) : mix("#0b0b0d", c, 0.45 * t); });
   }
   function fill(b) {
@@ -384,7 +384,7 @@ Red - solid - #e74c3c</pre>
   function ownBg(b, chip, line) {
     if (!b.kind) b.kind = "plain";
     if (b.angle == null) b.angle = b.kind === "theme" ? 0 : 135;
-    if (b.intensity == null) b.intensity = 50;
+    if (b.intensity == null) b.intensity = 75;
     var wrap = el("div", "grow"), top = el("div", "row");
     var name = el("input", "grow"); name.type = "text"; name.value = b.name; name.setAttribute("aria-label", "Background name");
     name.addEventListener("input", function () { b.name = name.value; line.querySelector("label").lastChild.textContent = b.name || "My theme"; refresh(); });
@@ -710,10 +710,10 @@ Red - solid - #e74c3c</pre>
     b.style.background = "linear-gradient(" + g[0] + ", " + g[1] + ")"; $("grads").appendChild(b);
   });
 
-  // ---- my theme as a line: "My theme - theme - dark - 74% - 0° - #ff0000 #ffcc00" ----
+  // ---- my theme as a line: "My theme - theme - dark - 75% - 0° - #ff0000 #ffcc00" ----
   function themeText() {
     var b = state.own[0], kind = b.kind === "plain" ? "plain" : "theme", bits = [b.name || "My theme", kind, b.base];
-    if (kind === "theme") bits.push((b.intensity == null ? 50 : b.intensity) + "%");
+    if (kind === "theme") bits.push((b.intensity == null ? 75 : b.intensity) + "%");
     if (b.colours.length > 1) bits.push((b.angle == null ? 0 : b.angle) + "\u00b0");
     return bits.concat([b.colours.join(" ")]).join(" - ");
   }
@@ -725,7 +725,7 @@ Red - solid - #e74c3c</pre>
       var parts = line.split(/\s+-\s+/), hexes = (parts.pop() || "").match(/#?[0-9a-f]{6}\b|#?[0-9a-f]{3}\b/gi);
       hexes = (hexes || []).map(cleanHex).filter(Boolean).slice(0, 5);
       if (!hexes.length) return false;
-      var b = { id: "mine", kind: "theme", base: "dark", intensity: 50, angle: 0, colours: hexes }, name = [];
+      var b = { id: "mine", kind: "theme", base: "dark", intensity: 75, angle: 0, colours: hexes }, name = [];
       parts.forEach(function (p) {
         var t = p.trim(), num = t.match(/^(\d{1,3})\s*(%|\u00b0|deg)$/i);
         if (/^(theme|plain)$/i.test(t)) b.kind = t.toLowerCase();
