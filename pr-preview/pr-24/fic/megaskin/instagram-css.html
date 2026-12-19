@@ -582,18 +582,18 @@
 </details>
 
 <details>
-<summary>Options: panorama posts</summary>
+<summary>Options: smooth sliding</summary>
 
-<p>With <code>panorama</code> on the carousel, the photo you're on slides out to the left at the same time as the next one slides in, so a wide picture cut into slices lines up as it moves:</p>
+<p>With <code>smooth</code> on the carousel, the photo you're on slides out to the left at the same time as the next one slides in, so the photos move together. That's also what makes a wide picture cut into slices line up as it moves:</p>
 
-<pre><code>#workskin .ig .ig-carousel.panorama &gt; .photo,
-#workskin .igdm .post .ig-carousel.panorama &gt; .photo { transition: transform 0.35s ease; }
-#workskin .ig .ig-carousel.panorama:has(&gt; .ig-next[open]) &gt; .photo,
-#workskin .igdm .post .ig-carousel.panorama:has(&gt; .ig-next[open]) &gt; .photo { transform: translateX(-100%); }
-#workskin .ig .ig-carousel.panorama .ig-next[open]:has(&gt; .ig-next[open]) &gt; summary .photo,
-#workskin .igdm .post .ig-carousel.panorama .ig-next[open]:has(&gt; .ig-next[open]) &gt; summary .photo { left: -100%; }
-#workskin .ig .ig-carousel.panorama .photo img,
-#workskin .igdm .post .ig-carousel.panorama .photo img { display: block; width: 100%; height: auto; margin: 0; border: 0; }</code></pre>
+<pre><code>#workskin .ig .ig-carousel.smooth &gt; .photo,
+#workskin .igdm .post .ig-carousel.smooth &gt; .photo { transition: transform 0.35s ease; }
+#workskin .ig .ig-carousel.smooth:has(&gt; .ig-next[open]) &gt; .photo,
+#workskin .igdm .post .ig-carousel.smooth:has(&gt; .ig-next[open]) &gt; .photo { transform: translateX(-100%); }
+#workskin .ig .ig-carousel.smooth .ig-next[open]:has(&gt; .ig-next[open]) &gt; summary .photo,
+#workskin .igdm .post .ig-carousel.smooth .ig-next[open]:has(&gt; .ig-next[open]) &gt; summary .photo { left: -100%; }
+#workskin .ig .ig-carousel.smooth .photo img,
+#workskin .igdm .post .ig-carousel.smooth .photo img { display: block; width: 100%; height: auto; margin: 0; border: 0; }</code></pre>
 
 <p>The first photo isn't in a summary, so it's moved with <code>transform</code>. Every photo after it is already moved with <code>left</code>, so once the next one is open, the one before it goes to <code>left: -100%</code>, off the left-hand edge.</p>
 
