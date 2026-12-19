@@ -9,7 +9,6 @@
   <script src="../theme.js"></script>
   <script src="../fic/megaskin/wide.js?v=1"></script>
   <script src="chroma.min.js"></script>
-  <script src="deltae.global.min.js"></script>
   <style>
     .rc { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
     .rc-form, .rc-out { flex: 1 1 360px; min-width: 0; }
@@ -280,7 +279,6 @@ Red - solid - #e74c3c</pre>
     return /^[0-9a-f]{6}$/.test(s) ? "#" + s : null;
   }
   // colour maths comes from chroma.js (chroma.min.js, https://gka.github.io/chroma.js/)
-  // and delta-e (deltae.global.min.js, https://github.com/zschuessler/DeltaE)
 
   // how easy one colour is to read on another (the usual contrast ratio, 1 to 21)
   function ratio(a, b) { return chroma.contrast(a, b); }
@@ -289,10 +287,7 @@ Red - solid - #e74c3c</pre>
   // a and b mixed: t is how much of b (halfway when left out)
   function mix(a, b, t) { return chroma.mix(a, b, t == null ? 0.5 : t, "rgb").hex(); }
   // how different two colours look to people (CIEDE2000): under about 10 they're easy to mix up
-  function diff(h1, h2) {
-    var a = chroma(h1).lab(), b = chroma(h2).lab();
-    return DeltaE.getDeltaE00({ L: a[0], A: a[1], B: a[2] }, { L: b[0], A: b[1], B: b[2] });
-  }
+  function diff(h1, h2) { return chroma.deltaE(h1, h2); }
   function initials(name) {
     var w = String(name).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
     return ((w[0] || "?").charAt(0) + (w[1] ? w[1].charAt(0) : "")).toUpperCase();
