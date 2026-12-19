@@ -104,11 +104,11 @@
 /* the arrows: down to the next photo, under the page marks, and once tapped the same arrow moves above them and points back up */
 #workskin .gr .gr-carousel .gr-next>summary::before{content:"\203A";display:flex;align-items:center;justify-content:center;position:absolute;top:50%;right:0.45em;z-index:3;width:1.6em;height:1.6em;margin-top:2.8em;border-radius:50%;background:rgba(60,60,60,0.7);color:#ffffff;font-weight:bold;line-height:1;cursor:pointer;transform:rotate(90deg)}
 #workskin .gr .gr-carousel .gr-next[open]>summary::before{content:"\2039";margin-top:-4.4em}
-/* smooth sliding: add panorama to the gr-carousel and the photo that's showing slides up and out as the next one comes in
+/* smooth sliding: add smooth to the gr-carousel and the photo that's showing slides up and out as the next one comes in
    (and back down going back), so the photos move together. Works with any photos, or one tall picture cut into slices */
-#workskin .gr .gr-carousel.panorama>.photo{transition:transform 0.35s ease}
-#workskin .gr .gr-carousel.panorama:has(>.gr-next[open])>.photo{transform:translateY(-100%)}
-#workskin .gr .gr-carousel.panorama .gr-next[open]:has(>.gr-next[open])>summary .photo{top:-100%}
+#workskin .gr .gr-carousel.smooth>.photo{transition:transform 0.35s ease}
+#workskin .gr .gr-carousel.smooth:has(>.gr-next[open])>.photo{transform:translateY(-100%)}
+#workskin .gr .gr-carousel.smooth .gr-next[open]:has(>.gr-next[open])>summary .photo{top:-100%}
 /* the page marks, from the word on the gr-carousel: the white one is the photo that's showing */
 #workskin .gr .gr-photo:has(>.gr-carousel.two)::after,#workskin .gr .gr-photo:has(>.gr-carousel.three)::after,#workskin .gr .gr-photo:has(>.gr-carousel.four)::after{content:"";position:absolute;top:50%;right:0.7em;z-index:2;box-sizing:border-box;width:1.1em;height:3em;margin-top:-1.5em;border-radius:0.55em;background-color:rgba(60,60,60,0.7);background-image:linear-gradient(#ffffff 0%,#ffffff 44%,transparent 44%,transparent 56%,#8e8e93 56%,#8e8e93 100%);background-repeat:no-repeat;background-position:center;background-size:3px 2.1em}
 #workskin .gr .gr-photo:has(>.gr-carousel.two>.gr-next[open])::after{background-image:linear-gradient(#8e8e93 0%,#8e8e93 44%,transparent 44%,transparent 56%,#ffffff 56%,#ffffff 100%)}
