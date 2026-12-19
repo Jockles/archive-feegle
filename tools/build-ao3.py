@@ -217,6 +217,11 @@ def page(title, up, main, extra_head="", extra_end=""):
         <li><a href="{up}fic/megaskin/feedback.html">Feedback &amp; bugs</a></li>
       </ul>
     </li>
+    <li class="menu-drop"><span class="menu-drop-label" tabindex="0">Misc tools</span>
+      <ul>
+        <li><a href="{up}discord/role-colours.html">Discord Role Colours</a></li>
+      </ul>
+    </li>
     <li><a href="{up}about.html">About</a></li>
   </ul>
 </nav>
