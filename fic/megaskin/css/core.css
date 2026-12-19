@@ -49,6 +49,11 @@
 #workskin .photos.video .photo:has(>img)::after,#workskin .tw .photos.video:has(>img)::after,#workskin .tw-reply .photos.video:has(>img)::after,#workskin .twc16 .photos.video:has(>img)::after,#workskin .ig .photo.video:has(>img)::after,#workskin .link-img.video:has(>img)::after{content:"";position:absolute;top:50%;left:50%;width:3em;height:3em;margin:-1.5em 0 0 -1.5em;border-radius:50%;background-color:rgba(0,0,0,0.6);background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png);background-repeat:no-repeat;background-position:center;background-size:1.25em}
 #workskin .msg .photos iframe,#workskin .msg .photos video,#workskin .ig .photo iframe,#workskin .ig .photo video,#workskin .tb .photo iframe,#workskin .tb .photo video,#workskin .link-img iframe,#workskin .link-img video{display:block;width:100%;height:auto;margin:0;border:0}
 #workskin .msg .photos iframe,#workskin .ig .photo iframe,#workskin .link-img iframe{aspect-ratio:16 / 9}
+/* a video filmed upright (a Short, a TikTok, a Reel): add vertical next to video, on the same box:
+   <p class="photos one video vertical"><iframe src="..."></iframe></p>
+   It plays tall (9:16): as wide as the message in a chat, and no wider than 315px in a post. Works in every app with videos. */
+#workskin .vertical.vertical.vertical.vertical{aspect-ratio:auto;height:auto;max-height:none}
+#workskin .vertical.vertical.vertical.vertical iframe,#workskin .vertical.vertical.vertical.vertical video{position:static;display:block;width:100%;max-width:315px;height:auto;max-height:none;aspect-ratio:9 / 16;margin:0 auto}
 /* ---- MEDIA IN FEEDS: photos, galleries and link cards in Facebook and Reddit posts.
    This part only lays them out. Each app sets its own colours, corners and spacing.
    A photo the width of the post: <p class="photos one"><span class="photo"><img src="..." alt="..."></span></p>
@@ -128,7 +133,7 @@
 #workskin .video-desc{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* a flashing cursor at the end of a half-written message, in any app: <span class="cursor">|</span>
    It's a moving picture, black in light chats and white in dark ones. The typed | only shows for readers with the workskin off */
-#workskin .cursor{display:inline-block;width:0.2em;height:1.2em;margin:-0.2em 0;padding:0;overflow:hidden;text-indent:-100em;white-space:normal;vertical-align:-0.25em;background-image:url(https://images.squidge.org/images/2026/11/18/cursor-flash-black.gif);background-repeat:no-repeat;background-position:left center;background-size:1.2em 1.2em}
+#workskin .cursor{display:inline-block;width:0.2em;height:1.2em;margin:-0.2em 0;padding:0;overflow:hidden;text-indent:-100em;white-space:normal;vertical-align:-0.05em;background-image:url(https://images.squidge.org/images/2026/11/18/cursor-flash-black.gif);background-repeat:no-repeat;background-position:left center;background-size:1.2em 1.2em}
 #workskin .theme-dark .cursor{background-image:url(https://images.squidge.org/images/2026/11/17/cursor-flash.gif)}
 /* ---------- The row of buttons under a post ---------- */
 /* each app styles its own stats; this keeps the text the same size and colour as the post around it */

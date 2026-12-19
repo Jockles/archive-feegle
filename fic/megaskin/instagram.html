@@ -7,8 +7,8 @@
   <title>Megaskin, Chapter 14: Instagram | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=ca8324a2" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=a8d87836" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=4df1b21b" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=2a07c2f1" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -1006,7 +1006,7 @@
 
 <h4 id="s14-3-3">14.3.3 Liked By, With Faces</h4>
 
-<p><code>counts</code> is the likes line. Add <code>liked-by</code> to it for a "Liked by" line, which puts little overlapping profile pictures in front and keeps the text from being bold unless you put names in <code>&lt;b&gt;</code>. Each face is a span with <code>face</code>, with the usual <code>pfp</code> and picture tag inside, all inside one <code>faces</code> span. Keep the faces together on one line, with no gaps between them. A picture that's wider than tall needs <code>class=&quot;landscape&quot;</code> on its picture tag, like the second and third faces here, or it won't fill its circle (see <a href="core.html#s2-6-3">Pictures in Boxes and Circles</a>):</p>
+<p><code>counts</code> is the likes line. Add <code>liked-by</code> to it for a "Liked by" line, which puts little overlapping profile pictures in front and keeps the text from being bold unless you put names in <code>&lt;b&gt;</code>. Each face is a span with <code>face</code>, with the usual <code>pfp</code> and picture tag inside, all inside one <code>faces</code> span. Keep the faces together on one line, with no gaps between them. A picture that's wider than tall needs <code>class=&quot;landscape&quot;</code> on its picture tag, like the second and third faces here, or it won't fill its circle (see <a href="core.html#s2-7-4">Pictures in Boxes and Circles</a>):</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
@@ -1200,16 +1200,27 @@
 <div class="ig-feed app">
   <div class="app-screen">
     <div class="mob ig post">
-      <p class="photo real video"><iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"></iframe></p>
-      <p class="video-desc">[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]</p>
+      <p class="photo real video"><iframe width="560" height="315" src="https://archive.org/embed/all-the-things-she-hockey" frameborder="0" allowfullscreen title="All The Things She Hockey"></iframe></p>
+      <p class="video-desc">[Video: Hockey Arena with skating boys, the music playing 'All The Things She Said'.]</p>
     </div>
   </div>
 </div>
 
-<pre><code>&lt;p class="photo real video"&gt;&lt;iframe src="https://player.vimeo.com/video/1169167060?badge=0&amp;amp;autopause=0&amp;amp;player_id=0&amp;amp;app_id=58479" frameborder="0" title="Ilya Rozanov | Come Home"&gt;&lt;/iframe&gt;&lt;/p&gt;
-&lt;p class="video-desc"&gt;[Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to "Would You Come Home" by Tyler Blackburn]&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="photo real video"&gt;&lt;iframe width="560" height="315" src="https://archive.org/embed/all-the-things-she-hockey" frameborder="0" allowfullscreen title="All The Things She Hockey"&gt;&lt;/iframe&gt;&lt;/p&gt;
+&lt;p class="video-desc"&gt;[Video: Hockey Arena with skating boys, the music playing 'All The Things She Said'.]&lt;/p&gt;</code></pre>
 
 <p>AO3 only allows embeds from certain sites, so check AO3's FAQ for the current list. A video file you host yourself can also go in a <code>video</code> tag with <code>controls</code>, in place of the iframe. Videos don't get alt text on AO3, so add a video description straight after the video instead, like the one in the example above (see <a href="core.html#s2-2-6">Video Descriptions</a>).</p>
+
+<p>For a video filmed upright, like a Short, a TikTok or a Reel, add <code>vertical</code> next to <code>video</code>. It plays tall and thin, up to 315px wide (see <a href="core.html#videos">Videos</a>):</p>
+
+<div class="mob ig post">
+  <p class="photo real video vertical">
+    <iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Cat wandering around on the desk, totally uninterested in affection"></iframe>
+  </p>
+  <p class="video-desc">[Video: Cat wandering around on the desk, totally uninterested in affection]</p>
+</div>
+
+<pre><code>&lt;p class="photo real video vertical"&gt;</code></pre>
 
 </details>
 
@@ -1832,7 +1843,7 @@
 
 <p>It's only a picture, so for readers with the workskin off, add it to the hidden handle: <code>&lt;span class="hide"&gt;rosie.after.dark (private account)&lt;/span&gt;</code>.</p>
 
-<p>Rose's private account, <code>acc-private</code>, has the line in her profile (see <a href="core-css.html#s3-19-3">More Than One Account on the Same App</a>):</p>
+<p>Rose's private account, <code>acc-private</code>, has the line in her profile (see <a href="core-css.html#s3-21-3">More Than One Account on the Same App</a>):</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
@@ -1902,7 +1913,7 @@
   &lt;span class="who"&gt;scott.h&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>For an uploaded picture, put the picture tag inside a span with <code>pfp</code>, inside a span with <code>avatar</code>. The <code>pfp</code> span crops the picture into a circle without squashing it, and the alt text should describe the picture (for example, "Profile picture of ilya.r"). If the picture is wider than it is tall, add <code>class=&quot;landscape&quot;</code> to the picture tag (see <a href="core.html#s2-6-3">Pictures in Boxes and Circles</a>). To show that the account has a story up, add <code>story</code> to the <code>avatar</code> span, which draws the colourful ring around the picture:</p>
+<p>For an uploaded picture, put the picture tag inside a span with <code>pfp</code>, inside a span with <code>avatar</code>. The <code>pfp</code> span crops the picture into a circle without squashing it, and the alt text should describe the picture (for example, "Profile picture of ilya.r"). If the picture is wider than it is tall, add <code>class=&quot;landscape&quot;</code> to the picture tag (see <a href="core.html#s2-7-4">Pictures in Boxes and Circles</a>). To show that the account has a story up, add <code>story</code> to the <code>avatar</code> span, which draws the colourful ring around the picture:</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
@@ -3276,10 +3287,26 @@
 <pre><code>&lt;div class="msg out gallery"&gt;
   &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
   &lt;p class="photos one video"&gt;
-    &lt;iframe src="https://player.vimeo.com/video/..." frameborder="0" title="..."&gt;&lt;/iframe&gt;
+    &lt;iframe width="560" height="315" src="https://archive.org/embed/..." frameborder="0" allowfullscreen title="..."&gt;&lt;/iframe&gt;
   &lt;/p&gt;
   &lt;p class="video-desc"&gt;[Video: ...]&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+
+<p>For a video filmed upright, like a Short, a TikTok or a Reel, add <code>vertical</code> next to <code>video</code>. It plays tall and thin, as wide as the bubble (see <a href="core.html#videos">Videos</a>):</p>
+
+<div class="mob igdm">
+  <div class="mob-body">
+    <div class="msg in gallery">
+      <p class="hide"><em>Ilya:</em></p>
+      <p class="photos one video vertical">
+        <iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Cat wandering around on the desk, totally uninterested in affection"></iframe>
+      </p>
+      <p class="video-desc">[Video: Cat wandering around on the desk, totally uninterested in affection]</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="photos one video vertical"&gt;</code></pre>
 
 </details>
 
@@ -3305,7 +3332,7 @@
   &lt;span class="length"&gt;0:09&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>Voice notes are built the same way in every chat app (see <a href="core-css.html#s3-14">Voice Notes</a> in the core CSS). Use <code>out</code> for one your pov character sent, and the play button turns white in the purple bubble.</p>
+<p>Voice notes are built the same way in every chat app (see <a href="core-css.html#s3-15">Voice Notes</a> in the core CSS). Use <code>out</code> for one your pov character sent, and the play button turns white in the purple bubble.</p>
 
 <h4 id="s14-6-13">14.6.13 Calls</h4>
 
@@ -3701,7 +3728,7 @@
 <ul>
   <li>Plain colours: <code>bg-beige</code>, <code>bg-white</code>, <code>bg-sage</code>, <code>bg-sky</code>, <code>bg-blush</code>, <code>bg-lilac</code>, <code>bg-slate</code>, <code>bg-navy</code>, <code>bg-forest</code>, <code>bg-plum</code>, <code>bg-black</code></li>
   <li>Gradients: <code>bg-sunset</code>, <code>bg-ocean</code>, <code>bg-night</code>, <code>bg-dusk</code></li>
-  <li>Your own pictures: <code>bg-image1</code>, <code>bg-image2</code> and <code>bg-image3</code>. A picture has to be linked from the web, so it's set up in the CSS, and <a href="core-css.html#s3-16">Chat Wallpapers</a> explains how.</li>
+  <li>Your own pictures: <code>bg-image1</code>, <code>bg-image2</code> and <code>bg-image3</code>. A picture has to be linked from the web, so it's set up in the CSS, and <a href="core-css.html#s3-17">Chat Wallpapers</a> explains how.</li>
 </ul>
 
 <p><strong>Note:</strong> a wallpaper covers the light or dark theme's background, so pick a pale one for <code>theme-light</code> and a dark one for <code>theme-dark</code>. The bubbles and text keep their theme colours on top of it.</p>

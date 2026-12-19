@@ -7,8 +7,8 @@
   <title>Megaskin, Chapter 27: Facebook CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=ca8324a2" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=a8d87836" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=4df1b21b" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=2a07c2f1" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -86,7 +86,7 @@
 
 <p>The CSS is here: <a href="css/facebook.css">jockles.com/fic/megaskin/css/facebook.css</a>. Paste the <a href="core-css.html">core</a> (Core 1) into your work skin first, then <a href="css/core-1-3-facebook.css">Core 1.3: Facebook</a>, then this underneath.</p>
 
-<p>Core 1.3 holds the post, the comments, the feed and their icons, because the Classic Facebook looks use the same rules. They're taught here all the same. Icons other apps use too are in Core 1, under <a href="core-css.html#s3-21">Icon Pictures</a>.</p>
+<p>Core 1.3 holds the post, the comments, the feed and their icons, because the Classic Facebook looks use the same rules. They're taught here all the same. Icons other apps use too are in Core 1, under <a href="core-css.html#s3-25">Icon Pictures</a>.</p>
 
 <h3 id="s27-2">27.2 How the Module is Laid Out</h3>
 
@@ -136,7 +136,7 @@
 #workskin .fb .photo .img-desc { background: #e4e6eb; color: #65676b; }
 #workskin .fb .photos .photo { background: #e4e6eb; }</code></pre>
 
-<p>Photo tiles, galleries, videos and link cards are laid out in the core, under Media in Feeds (see <a href="core-css.html#s3-11">Media in Feeds</a>), the same way as Reddit's. Facebook only adds its grey behind a described photo and behind each tile, with grey words.</p>
+<p>Photo tiles, galleries, videos and link cards are laid out in the core, under Media in Feeds (see <a href="core-css.html#s3-12">Media in Feeds</a>), the same way as Reddit's. Facebook only adds its grey behind a described photo and behind each tile, with grey words.</p>
 
 <h4 id="s27-3-3">27.3.3 The Carousel</h4>
 
@@ -589,18 +589,18 @@
 #workskin .fb .liked:not([open]) .ic.ic-fb-like,
 #workskin .fb .tog[open]:not(.liked) .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }</code></pre>
 
-<p>Each icon is a picture, and the symbol typed inside it is pushed out of sight. The Like icon is a grey picture that swaps for a blue one when the post is liked. These rules are in Core 1.3, as the Classic Facebook looks use them too. Comment and Share are black pictures that other apps use as well, so they're set once in the core, under <a href="core-css.html#s3-21">Icon Pictures</a>, and turned grey by the button rules above.</p>
+<p>Each icon is a picture, and the symbol typed inside it is pushed out of sight. The Like icon is a grey picture that swaps for a blue one when the post is liked. These rules are in Core 1.3, as the Classic Facebook looks use them too. Comment and Share are black pictures that other apps use as well, so they're set once in the core, under <a href="core-css.html#s3-25">Icon Pictures</a>, and turned grey by the button rules above.</p>
 
 <pre><code>#workskin .fb-feed .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-black.png); }</code></pre>
 
-<p>The feed's icons (the menu lines, add, search, chat, photo, home, friends, video, bell and the POV character's picture) are shared with other apps too, so they're in the core, under <a href="core-css.html#s3-21">Icon Pictures</a>. The open Home tab gets the filled-in house, in Core 1.3.</p>
+<p>The feed's icons (the menu lines, add, search, chat, photo, home, friends, video, bell and the POV character's picture) are shared with other apps too, so they're in the core, under <a href="core-css.html#s3-25">Icon Pictures</a>. The open Home tab gets the filled-in house, in Core 1.3.</p>
 
 <pre><code>/* ---------- Facebook: Icons ---------- */
 #workskin .fbm .ic { width: 1.35em; height: 1.35em; }
 #workskin .fbm .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
 #workskin .fbm .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/04/fbm-send-blue.png); }</code></pre>
 
-<p>Messenger's icons are all the same size, a little bigger than the words. Its Like and send arrow are blue. Its other pictures (back, phone, video, camera, photo and mic) are in the core, under <a href="core-css.html#s3-21">Icon Pictures</a>.</p>
+<p>Messenger's icons are all the same size, a little bigger than the words. Its Like and send arrow are blue. Its other pictures (back, phone, video, camera, photo and mic) are in the core, under <a href="core-css.html#s3-25">Icon Pictures</a>.</p>
 
 <pre><code>/* Facebook icons, dark */
 #workskin .fb.theme-dark .counts .reacts &gt; span:not(.ic),
@@ -635,7 +635,7 @@
 #workskin .fbm.theme-dark .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
 #workskin .fbm.theme-dark .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }</code></pre>
 
-<p>In the dark theme, the reaction circles and their edges go dark grey, the button icons are a little less see-through, and each picture swaps for a white one. A liked post's Like stays blue. The dark feed's white menu lines, add, search and chat are in the core, under <a href="core-css.html#s3-21">Icon Pictures</a>.</p>
+<p>In the dark theme, the reaction circles and their edges go dark grey, the button icons are a little less see-through, and each picture swaps for a white one. A liked post's Like stays blue. The dark feed's white menu lines, add, search and chat are in the core, under <a href="core-css.html#s3-25">Icon Pictures</a>.</p>
 
 <details>
 <summary>Options: your own icons</summary>

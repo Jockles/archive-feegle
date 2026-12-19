@@ -125,9 +125,9 @@ window.FB_EXAMPLES = [
       ["Lily", "", { time: "14:12", link: { url: "https://fakehockeynews.com", title: "Captain Mack", desc: "All the reasons Mack deserves the C",
         img: "https://images.squidge.org/images/2026/12/05/captainmack.jpg",
         alt: "Macklin Celebrini at the IHF Worlds, dressed in his red jersey and black helmet. He's surrounded by sparkles, a red vignette, and hearts containing the Canadian flag" } }],
-      ["Lily", "also someone made me a fan video. I am very handsome in it", { time: "14:13", link: { url: "https://vimeo.com", title: "Ilya Rozanov | Come Home",
-        video: "https://player.vimeo.com/video/1169167060?badge=0&autopause=0&player_id=0&app_id=58479",
-        imgdesc: "Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to \"Would You Come Home\" by Tyler Blackburn" } }],
+      ["Lily", "someone set our warmup to t.A.T.u. and it's weirdly accurate", { time: "14:13", link: { url: "https://archive.org", title: "All The Things She Hockey",
+        video: "https://archive.org/embed/all-the-things-she-hockey",
+        imgdesc: "Video: Hockey Arena with skating boys, the music playing 'All The Things She Said'." } }],
       ["Shane", "🙄", { time: "14:15", big: true }],
       ["Shane", "", { time: "14:20", link: { url: "https://recipes.example.com/pierogi", showUrl: true, title: "Pierogi from Scratch", desc: "Easier than you think",
         imgdesc: "The page's picture: a plate of golden fried pierogi with sour cream" } }],
@@ -233,8 +233,8 @@ window.FB_EXAMPLES = [
         photos: [{ desc: "An empty chair behind a table of microphones, with a Metros name card" }],
         link: { url: "mtlsportsdesk.com/metros-media-day", showUrl: true, title: "Hollander a no-show at media day, again", img: "https://images.squidge.org/images/2026/12/05/HockeyBlur.png", alt: "A blurred photo of a hockey game" },
         likeClick: false, replies: "240", reposts: "96", likes: "517", views: "48K", saveClick: true }],
-      ["Hockey Fan", "Ilya Rozanov you will always be famous to me", { time: "1h", vUrl: "https://player.vimeo.com/video/1169167060?badge=0&autopause=0&player_id=0&app_id=58479",
-        vTitle: "Ilya Rozanov | Come Home", vDesc: "Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to \"Would You Come Home\" by Tyler Blackburn",
+      ["Hockey Fan", "whoever made this edit owes me a new heart", { time: "1h", vUrl: "https://archive.org/embed/all-the-things-she-hockey",
+        vTitle: "All The Things She Hockey", vDesc: "Video: Hockey Arena with skating boys, the music playing 'All The Things She Said'.",
         likeClick: false, replies: "5", reposts: "19", likes: "210", views: "4K", saveClick: true }],
       ["hayley", "my cat has watched every Metros game this season. she has opinions", { time: "18h", verified: true, fan: "Fan account", fanMask: true,
         photos: [{ url: CAT1, alt: ALT1 }, { url: CAT2, alt: ALT2 }, { url: CAT3, alt: ALT3, land: true }], replies: "3", reposts: "8", likes: "61", views: "1.2K", saveClick: true }],
@@ -494,8 +494,8 @@ window.FB_EXAMPLES = [
       ["Luca", "Commissions are closed right now, sorry!\nBut a cat in armour is a very good idea and I might steal it.", {time: "37m ago", acc: "art", likes: "89", replies: "4", asks: [{who: "benchwarmer88", verb: "asked", text: "Do you take commissions? I would like a drawing of my cat as a knight"}], tbTags: "#answered #knight cat agenda", reblogs: "12"}],
       ["Luca", "the fridge saga continues\n[photos]\nupdate: he has not learned to close the fridge. <<@oghollanovtruther>> he still does not have a job", {time: "1h ago", photos: [{url: "https://images.squidge.org/images/2026/12/05/Cat1.jpg", alt: "Black and white cat staring through a gap between a screen and a desk, with blurred cables hanging down around and blue sky behind"}, {url: "https://images.squidge.org/images/2026/12/05/Cat3.jpg", alt: "Black and white cat holding out a paw daintily, on a beige and green cat tree", land: true}, {url: "https://images.squidge.org/images/2026/12/05/Cat4.jpg", alt: "Black and white cat sitting in an opened red suitcase, on a red patterned rug"}], likes: "612", replies: "9", rows: "1 2", tbTags: "#cats #the fridge saga", reblogs: "146"}],
       ["Rose", "", {time: "1h ago", reblog: true, rbFrom: "alliknowishockey", rbQuiet: true, likes: "1,307", tbLike: true, replies: "3", quote: "I go where I want.", source: "Scott Hunter, to a very brave reporter", tbTags: "#iconic #no further questions", reblogs: "418"}],
-      ["hollanov-edits", "made an edit instead of sleeping. no regrets", {time: "2h ago", likes: "3,457", replies: "14", reblogs: "1,092", vidMode: "real", dcVideoSrc: "https://player.vimeo.com/video/1169167060?badge=0&autopause=0&player_id=0&app_id=58479", dcVideoTitle: "Ilya Rozanov | Come Home",
-        vDesc: "Video: a tribute edit of Ilya Rozanov, made from Heated Rivalry footage and set to \"Would You Come Home\" by Tyler Blackburn", tbTags: "#ilya rozanov #my edits #hollanov"}],
+      ["hollanov-edits", "made this instead of sleeping. the t.A.T.u. was not negotiable", {time: "2h ago", likes: "3,457", replies: "14", reblogs: "1,092", vidMode: "real", dcVideoSrc: "https://archive.org/embed/all-the-things-she-hockey", dcVideoTitle: "All The Things She Hockey",
+        vDesc: "Video: Hockey Arena with skating boys, the music playing 'All The Things She Said'.", tbTags: "#hockey #my edits #all the things she said"}],
       ["rivalry-gifs", "game seven, the last two minutes. i will not be taking questions", {time: "2h ago", likes: "5,980", replies: "31", reblogs: "2,614", rows: "1w 3w 2w", tbLead: "Gifset: 6 gifs", photos: [
         {desc: "Art slot 1: Shane and Ilya face off at centre ice, sticks down, neither of them looking at the puck"}, {desc: "Art slot 2: Ilya grinning through his visor"}, {desc: "Art slot 3: the puck going in off the post"},
         {desc: "Art slot 4: Shane on the bench with his head down"}, {desc: "Art slot 5: the handshake line, Shane and Ilya's gloves meeting"}, {desc: "Art slot 6: Ilya looking back over his shoulder as he skates off"}],
@@ -565,7 +565,7 @@ window.FB_EXAMPLES = [
     chat: { type: "mail", headBtns: "_ X", title: "Charity gala - forms to sign", subject: "Re: Charity gala - forms to sign", sig: "Yuna Hollander\nHollander Hockey Management", btns: "Reply\nForward\nDelete", mails: [
       { fromText: "Yuna Hollander", date: "23-01, 10:02", body: "Shane, the gala forms are coming tomorrow. Sign all of them." },
       { fromText: "Shane Hollander", date: "24-01, 18:02", body: "Do I really have to sign them all again? I signed them last year.", atts: [{ name: "signed-last-year.jpg (64 KB)", kind: "img" }] },
-      { from: "Yuna", fromAcc: "work", to: "shane@example.com", cc: "ilya@example.com",
+      { from: "Yuna", fromAcc: "work", to: "shane@hollander.com", cc: "ilya@example.com",
         atts: [{ name: "gala-forms.doc (9 KB)", kind: "doc" }, { name: "headshot.gif (70 KB)", kind: "img" }, { name: "last-year.zip (5 MB)", kind: "" }],
         body: "Hi Shane,\n\nYes. Please sign the forms before Friday, and send me a headshot that isn't the one where you're asleep on the plane.\n\nThis is the one from last year, eyes open. Something like this:\n\n[picture: Shane's headshot from last year's gala: navy suit, team pin, eyes open]" }] },
     msgs: []
@@ -587,7 +587,7 @@ window.FB_EXAMPLES = [
       { from: "Yuna", name: "Yuna Hollander", date: "Jan 25, 5:38 AM", to: "to me, Ilya",
         body: "Hi both,\n\nDinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have *half* of the last one.\n\nLove, Mom" },
       { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 25, 9:12 AM", to: "to Yuna, me", body: "Yuna, the cake was a gift.\n\nI will bring a smaller one." },
-      { from: "Shane Hollander", addr: "shane@example.com", date: "Jan 25, 9:20 AM", to: "to Mom, Ilya", body: "Please do not bring a cake.\n\nWe'll see you at 6. I'm bringing the **salad**.",
+      { from: "Shane Hollander", addr: "shane@hollander.com", date: "Jan 25, 9:20 AM", to: "to Mom, Ilya", body: "Please do not bring a cake.\n\nWe'll see you at 6. I'm bringing the **salad**.",
         atts: [{ name: "salad.jpg", kind: "img" }, { name: "recipe.doc", kind: "doc" }] }] },
     msgs: []
   },
@@ -598,10 +598,10 @@ window.FB_EXAMPLES = [
       { from: "Yuna Hollander", addr: "yuna@example.com", date: "Jan 24, 8:02 AM", to: "to me, Ilya", folded: true, gmOpen: true,
         body: "Hi both,\n\nDinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have *half* of the last one.\n\nLove, Mom" },
       { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 24, 8:40 AM", to: "to Yuna, Shane", folded: true, gmOpen: true, gmMore: true, body: "I will bring a small dessert." },
-      { from: "Shane Hollander", addr: "shane@example.com", date: "Jan 24, 9:20 AM", to: "to Mom, Ilya", gmMore: true, body: "We'll be there. I've hidden his whisk." },
+      { from: "Shane Hollander", addr: "shane@hollander.com", date: "Jan 24, 9:20 AM", to: "to Mom, Ilya", gmMore: true, body: "We'll be there. I've hidden his whisk." },
       { from: "Ilya Rozanov", addr: "ilya@example.com", date: "Jan 24, 9:31 AM", to: "to Yuna, Shane", folded: true, gmOpen: true, gmMore: true, body: "I have a second whisk." },
       { from: "Yuna Hollander", addr: "yuna@example.com", date: "Jan 24, 10:05 AM", to: "to me, Ilya", folded: true, gmOpen: true, body: "Ilya. Small means small." },
-      { from: "Shane Hollander", addr: "shane@example.com", date: "Jan 24, 10:12 AM", to: "to Mom, Ilya", body: "He's making a cake shaped like the Stanley Cup." }] },
+      { from: "Shane Hollander", addr: "shane@hollander.com", date: "Jan 24, 10:12 AM", to: "to Mom, Ilya", body: "He's making a cake shaped like the Stanley Cup." }] },
     msgs: []
   },
   {
@@ -610,7 +610,7 @@ window.FB_EXAMPLES = [
     chat: { type: "mail", look: "hm07", headBtns: "Inbox \u00b7 Contacts \u00b7 Calendar", title: "Windows Live Hotmail", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
       { fromText: "Yuna Hollander", date: "23-01, 08:00", body: "Dinner on Sunday at six." },
       { fromText: "Shane Hollander", date: "24-01, 20:15", body: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
-      { fromText: "yuna.hollander@hotmail.com", to: "shane@example.com", cc: "ilya@example.com",
+      { fromText: "yuna.hollander@hotmail.com", to: "shane@hollander.com", cc: "ilya@example.com",
         atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
         body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
     msgs: []
@@ -621,7 +621,7 @@ window.FB_EXAMPLES = [
     chat: { type: "mail", look: "ym19", headBtns: "\u2606 \u22ef", title: "Inbox", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
       { fromText: "Yuna Hollander", date: "23-01, 08:00", body: "Dinner on Sunday at six." },
       { fromText: "Shane Hollander", date: "24-01, 20:15", body: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
-      { fromText: "yunahollander@yahoo.com", to: "shane@example.com", cc: "ilya@example.com",
+      { fromText: "yunahollander@yahoo.com", to: "shane@hollander.com", cc: "ilya@example.com",
         atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
         body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
     msgs: []
@@ -632,7 +632,7 @@ window.FB_EXAMPLES = [
     chat: { type: "mail", look: "ol18", headBtns: "\u2606 \u22ef", title: "Inbox", subject: "Re: Sunday dinner", sig: "Mom", btns: "Reply\nReply all\nForward", mails: [
       { fromText: "Yuna Hollander", date: "23-01, 08:00", body: "Dinner on Sunday at six." },
       { fromText: "Shane Hollander", date: "24-01, 20:15", body: "Are we still on for Sunday? Ilya wants to know if he should bring anything." },
-      { fromText: "yuna.hollander@outlook.com", to: "shane@example.com", cc: "ilya@example.com",
+      { fromText: "yuna.hollander@outlook.com", to: "shane@hollander.com", cc: "ilya@example.com",
         atts: [{ name: "seating-plan.doc (9 KB)", kind: "doc" }, { name: "mustard.jpg (70 KB)", kind: "img" }],
         body: "Bring Ilya. And dessert, not chips.\n\nYour father has already bought the good mustard so don't argue." }] },
     msgs: []

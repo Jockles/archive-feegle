@@ -7,8 +7,8 @@
   <title>Megaskin, Chapter 8: Grindr | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=ca8324a2" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=a8d87836" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=4df1b21b" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=2a07c2f1" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -353,7 +353,7 @@
 
 <h4 id="s8-2-2">8.2.2 Messages</h4>
 
-<p>Each message is a <code>msg</code> box with the words in a <code>&lt;p&gt;</code>. The point of view (POV) character's are <code>out</code>, in yellow on the right, and the other person's are <code>in</code>, in blue on the left. Add <code>tail</code> to the last message in a row, for the little point at its bottom corner. The hidden names are for readers with the workskin off (see <a href="core.html#s2-8-1">Hidden Text and Easter Eggs</a>):</p>
+<p>Each message is a <code>msg</code> box with the words in a <code>&lt;p&gt;</code>. The point of view (POV) character's are <code>out</code>, in yellow on the right, and the other person's are <code>in</code>, in blue on the left. Add <code>tail</code> to the last message in a row, for the little point at its bottom corner. The hidden names are for readers with the workskin off (see <a href="core.html#s2-9-1">Hidden Text and Easter Eggs</a>):</p>
 
 <div class="mob gr">
   <div class="mob-body">
@@ -423,7 +423,7 @@
 
 <h5 id="s8-2-2-3">8.2.2.3 Photos</h5>
 
-<p>A photo is a <code>gallery</code> message with a <code>photos one</code> line in it, and the picture in a <code>photo</code> span. Use an <code>img</code> for a picture, or an <code>img-desc</code> span to describe one in words (see <a href="core.html#s2-6-1">Pictures and Alt Text</a>). A <code>gr-once</code> line under it says "View Once":</p>
+<p>A photo is a <code>gallery</code> message with a <code>photos one</code> line in it, and the picture in a <code>photo</code> span. Use an <code>img</code> for a picture, or an <code>img-desc</code> span to describe one in words (see <a href="core.html#s2-7-1">Pictures and Alt Text</a>). A <code>gr-once</code> line under it says "View Once":</p>
 
 <div class="mob gr">
   <div class="mob-body">
@@ -475,6 +475,22 @@
   &lt;/p&gt;
   &lt;p class="video-desc"&gt;[Video: the Zamboni going round the empty rink]&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+
+<p>For a video filmed upright, like a Short, a TikTok or a Reel, add <code>vertical</code> next to <code>video</code>. It plays tall and thin, as wide as the bubble (see <a href="core.html#videos">Videos</a>):</p>
+
+<div class="mob gr">
+  <div class="mob-body">
+    <div class="msg in gallery">
+      <p class="hide"><em>Luca:</em></p>
+      <p class="photos one video vertical">
+        <iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Cat wandering around on the desk, totally uninterested in affection"></iframe>
+      </p>
+      <p class="video-desc">[Video: Cat wandering around on the desk, totally uninterested in affection]</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="photos one video vertical"&gt;</code></pre>
 
 </details>
 

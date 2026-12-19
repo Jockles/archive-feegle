@@ -9,7 +9,7 @@
   <script src="../../theme.js"></script>
   <script src="wide.js?v=1"></script>
   <link rel="stylesheet" href="megaskin.css?v=cbc89121">
-  <link rel="stylesheet" href="css/example-profiles.css?v=b331020f" id="fb-examples-file">
+  <link rel="stylesheet" href="css/example-profiles.css?v=2a07c2f1" id="fb-examples-file">
   <style id="fb-examples"></style>
   <link rel="stylesheet" href="tutorial.css?v=17">
   <style id="fb-live"></style>
@@ -45,6 +45,9 @@
     .fb input[type=color] { width: 3em; height: 2em; padding: 0; vertical-align: middle; }
     .fb textarea { font-size: 0.95em; }
     .fb .hint { font-size: 0.8em; color: var(--muted, #6b6b6b); margin: 6px 0 2px; } /* a colour, not see-through, so a ? in it pops up solid */
+    .fb .hint.fb-warn { color: #b3261e; font-weight: bold; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fb .hint.fb-warn { color: #ff8a80; } }
+    :root[data-theme="dark"] .fb .hint.fb-warn { color: #ff8a80; }
     .fb button { font: inherit; padding: 3px 9px; cursor: pointer; }
     .fb-row { display: flex; gap: 6px; align-items: center; }
     .fb-row > input, .fb-row > select { flex: 1 1 10em; min-width: 0; }
@@ -333,8 +336,8 @@
 <script src="profile-css.js?v=43"></script>
 <script src="skin-css.js?v=2"></script>
 <script src="class-names.js?v=27"></script>
-<script src="fic-builder-examples.js?v=138"></script>
-<script src="fic-builder.js?v=377"></script>
+<script src="fic-builder-examples.js?v=142"></script>
+<script src="fic-builder.js?v=385"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([

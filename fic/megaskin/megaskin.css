@@ -62,6 +62,11 @@
 #workskin .photos.video .photo:has(>img)::after,#workskin .tw .photos.video:has(>img)::after,#workskin .tw-reply .photos.video:has(>img)::after,#workskin .twc16 .photos.video:has(>img)::after,#workskin .ig .photo.video:has(>img)::after,#workskin .link-img.video:has(>img)::after{content:"";position:absolute;top:50%;left:50%;width:3em;height:3em;margin:-1.5em 0 0 -1.5em;border-radius:50%;background-color:rgba(0,0,0,0.6);background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png);background-repeat:no-repeat;background-position:center;background-size:1.25em}
 #workskin .msg .photos iframe,#workskin .msg .photos video,#workskin .ig .photo iframe,#workskin .ig .photo video,#workskin .tb .photo iframe,#workskin .tb .photo video,#workskin .link-img iframe,#workskin .link-img video{display:block;width:100%;height:auto;margin:0;border:0}
 #workskin .msg .photos iframe,#workskin .ig .photo iframe,#workskin .link-img iframe{aspect-ratio:16 / 9}
+/* a video filmed upright (a Short, a TikTok, a Reel): add vertical next to video, on the same box:
+   <p class="photos one video vertical"><iframe src="..."></iframe></p>
+   It plays tall (9:16): as wide as the message in a chat, and no wider than 315px in a post. Works in every app with videos. */
+#workskin .vertical.vertical.vertical.vertical{aspect-ratio:auto;height:auto;max-height:none}
+#workskin .vertical.vertical.vertical.vertical iframe,#workskin .vertical.vertical.vertical.vertical video{position:static;display:block;width:100%;max-width:315px;height:auto;max-height:none;aspect-ratio:9 / 16;margin:0 auto}
 /* ---- MEDIA IN FEEDS: photos, galleries and link cards in Facebook and Reddit posts.
    This part only lays them out. Each app sets its own colours, corners and spacing.
    A photo the width of the post: <p class="photos one"><span class="photo"><img src="..." alt="..."></span></p>
@@ -141,7 +146,7 @@
 #workskin .video-desc{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* a flashing cursor at the end of a half-written message, in any app: <span class="cursor">|</span>
    It's a moving picture, black in light chats and white in dark ones. The typed | only shows for readers with the workskin off */
-#workskin .cursor{display:inline-block;width:0.2em;height:1.2em;margin:-0.2em 0;padding:0;overflow:hidden;text-indent:-100em;white-space:normal;vertical-align:-0.25em;background-image:url(https://images.squidge.org/images/2026/11/18/cursor-flash-black.gif);background-repeat:no-repeat;background-position:left center;background-size:1.2em 1.2em}
+#workskin .cursor{display:inline-block;width:0.2em;height:1.2em;margin:-0.2em 0;padding:0;overflow:hidden;text-indent:-100em;white-space:normal;vertical-align:-0.05em;background-image:url(https://images.squidge.org/images/2026/11/18/cursor-flash-black.gif);background-repeat:no-repeat;background-position:left center;background-size:1.2em 1.2em}
 #workskin .theme-dark .cursor{background-image:url(https://images.squidge.org/images/2026/11/17/cursor-flash.gif)}
 /* ---------- The row of buttons under a post ---------- */
 /* each app styles its own stats; this keeps the text the same size and colour as the post around it */
@@ -1173,7 +1178,7 @@
 #workskin .wa .msgbar.typed .wa-placeholder{white-space:normal;color:#111b21}
 #workskin .wa .footer>.send{position:absolute;right:0.6em;top:50%;margin-top:-1.2em;width:2.4em;height:2.4em;line-height:2.4em;border-radius:50%;color:#ffffff;text-align:center}
 /* a flashing cursor in the typed message stays in the line of words, not a cell of its own */
-#workskin .wa .msgbar .cursor{display:inline-block;width:0.2em;padding:0}
+#workskin .wa .msgbar .cursor{display:inline-block;width:0.2em;padding:0;vertical-align:-0.05em}
 #workskin .wa .mic{position:absolute;right:0.6em;top:50%;margin-top:-1.2em;width:2.4em;height:2.4em;line-height:2.4em;text-align:center;border-radius:50%;background:#00a884;color:#ffffff}
 /* a bubble holding a link card or a photo gallery is wider than a normal one */
 #workskin .wa .msg.share,#workskin .wa .msg.gallery{width:80%;padding:0.25em 0.25em 0.3em 0.25em}
@@ -1184,7 +1189,7 @@
 #workskin .wa .link-img img{display:block;width:100%;height:auto}
 /* a video in a link card: add video to the link-img, then a picture in it for a still with a play button, or the video's iframe for a real one (see VIDEOS in the Core part) */
 #workskin .wa .link-img.video{max-height:none}
-#workskin .wa .link-img.video iframe{display:block;width:100%;height:190px;margin:0;border:0}
+#workskin .wa .link-img.video iframe{display:block;width:100%;height:auto;aspect-ratio:16 / 9;margin:0;border:0}
 /* a description standing in for the picture: <div class="link-img text">[...]</div> */
 #workskin .wa .link-img.text{padding:2.5em 1em;background:rgba(0,0,0,0.08);color:#667781;font-style:italic;text-align:center}
 #workskin .wa .link-title{display:block;padding:0.5em 0.6em 0 0.6em;font-weight:bold}
@@ -1661,7 +1666,7 @@
 #workskin .tw .photos img,#workskin .tw .photos video,#workskin .tw-reply .photos img,#workskin .tw-reply .photos video{display:block;width:100%;height:auto;margin:0;border-radius:0}
 /* an embedded video player (such as Vimeo or YouTube): add "video" to the box,
    <div class="photos video"><p><iframe src="..."></iframe></p></div> */
-#workskin .tw .photos.video iframe,#workskin .tw-reply .photos.video iframe{display:block;width:100%;height:200px;margin:0;border:0}
+#workskin .tw .photos.video iframe,#workskin .tw-reply .photos.video iframe{display:block;width:100%;height:auto;aspect-ratio:16 / 9;margin:0;border:0}
 /* a description standing in for a picture */
 #workskin .tw .photos span,#workskin .tw-reply .photos span{display:block;padding:3em 1.2em}
 /* several pictures */
@@ -1852,6 +1857,8 @@
 #workskin .twdm.theme-dark .reacts{background:#16181c;border-color:#2f3336;color:#e7e9ea}
 #workskin .tw.theme-dark .photos,#workskin .tw-reply.theme-dark .photos{background:#16181c;border-color:#2f3336;color:#71767b}
 #workskin .tw.theme-dark .photos span,#workskin .tw-reply.theme-dark .photos span{background:#202327}
+/* an upright video (vertical) plays between black bars, in light and dark, as on X */
+#workskin .tw .photos.video.vertical,#workskin .tw-reply .photos.video.vertical{background:#000000}
 #workskin .tw.theme-dark .link-card,#workskin .tw-reply.theme-dark .link-card,#workskin .tw-feed.theme-dark .link-card,#workskin .tw.theme-dark .link-card .link-img,#workskin .tw-reply.theme-dark .link-card .link-img,#workskin .tw-feed.theme-dark .link-card .link-img{border-color:#2f3336}
 #workskin .tw.theme-dark .link-card .link-img .img-desc,#workskin .tw-reply.theme-dark .link-card .link-img .img-desc,#workskin .tw-feed.theme-dark .link-card .link-img .img-desc{background:#16181c;color:#71767b}
 #workskin .tw.theme-dark .link-card .link-title,#workskin .tw-reply.theme-dark .link-card .link-title,#workskin .tw-feed.theme-dark .link-card .link-title{color:#e7e9ea}
@@ -2098,6 +2105,9 @@
    A real video: its iframe or video tag in place of the img: <p class="photos video"><iframe src="..."></iframe></p> */
 #workskin .twc16 .photos.video:has(>img){display:table;position:relative}
 #workskin .twc16 .photos.video iframe,#workskin .twc16 .photos.video video{display:block;width:100%;height:auto;aspect-ratio:16 / 9;margin:0;border:1px solid #e6ecf0;border-radius:14px}
+/* an upright video (vertical) plays between black bars, with the frame round the whole box */
+#workskin .twc16 .photos.video.vertical{overflow:hidden;border:1px solid #e6ecf0;border-radius:14px;background:#000000}
+#workskin .twc16 .photos.video.vertical iframe,#workskin .twc16 .photos.video.vertical video{border:0;border-radius:0}
 /* two to four pictures as a grid: <p class="photos two"> with <span class="photo"><img src="..." alt="..."></span> for each one.
    The word after photos says how many: two, three or four. Add class="landscape" to a picture wider than tall.
    No picture? Put the words in its place: <span class="photo"><span class="img-desc">[...]</span></span> */
@@ -2208,6 +2218,7 @@
 #workskin .twc16.theme-dark,#workskin .twc16-feed.theme-dark,#workskin .twc16-feed.theme-dark .twc16,#workskin .twc16-feed.theme-dark .header,#workskin .twc16-feed.theme-dark .nav{background:#15202b;color:#ffffff;border-color:#38444d}
 #workskin .twc16.theme-dark .tw-handle,#workskin .twc16-feed.theme-dark .tw-handle,#workskin .twc16.theme-dark .time,#workskin .twc16-feed.theme-dark .time,#workskin .twc16.theme-dark .tw-label,#workskin .twc16-feed.theme-dark .tw-label,#workskin .twc16.theme-dark .reply,#workskin .twc16-feed.theme-dark .reply,#workskin .twc16.theme-dark .stats,#workskin .twc16-feed.theme-dark .stats,#workskin .twc16.theme-dark .tw-date,#workskin .twc16-feed.theme-dark .tw-date,#workskin .twc16.theme-dark .counts,#workskin .twc16-feed.theme-dark .counts{color:#8899a6}
 #workskin .twc16.theme-dark .photos .photo,#workskin .twc16-feed.theme-dark .photos .photo{background:#253341}
+#workskin .twc16.theme-dark .photos.video.vertical,#workskin .twc16-feed.theme-dark .photos.video.vertical{border-color:#38444d}
 #workskin .twc16.theme-dark .photos .photo .img-desc,#workskin .twc16-feed.theme-dark .photos .photo .img-desc{color:#8899a6}
 #workskin .twc16.theme-dark .photos.two,#workskin .twc16-feed.theme-dark .photos.two,#workskin .twc16.theme-dark .photos.three,#workskin .twc16-feed.theme-dark .photos.three,#workskin .twc16.theme-dark .photos.four,#workskin .twc16-feed.theme-dark .photos.four,#workskin .twc16.theme-dark .photos img,#workskin .twc16-feed.theme-dark .photos img,#workskin .twc16.theme-dark .photos iframe,#workskin .twc16-feed.theme-dark .photos iframe,#workskin .twc16.theme-dark .photos video,#workskin .twc16-feed.theme-dark .photos video,#workskin .twc16.theme-dark .counts,#workskin .twc16-feed.theme-dark .counts,#workskin .twc16.theme-dark .quote,#workskin .twc16-feed.theme-dark .quote,#workskin .twc16-feed.theme-dark .reply-bar,#workskin .twc16-feed.theme-dark .reply-bar span{border-color:#38444d}
 #workskin .twc16.theme-dark .link-card,#workskin .twc16-feed.theme-dark .link-card,#workskin .twc16.theme-dark .link-card .link-img,#workskin .twc16-feed.theme-dark .link-card .link-img{border-color:#38444d}
@@ -3591,9 +3602,10 @@
 #workskin .dc .link-img img{display:block;max-width:100%;border-radius:0.25rem}
 /* a video, two ways. A still: a picture with a play button in the middle.
    <p class="photos one video"> in a message, or <p class="link-img video"> in a link card.
+   The play button itself comes from VIDEOS in the Core part; Discord only sizes it to its own text (rem).
    The button only goes over a picture, never over a real video (see below) */
 #workskin .dc .link-img.video{position:relative;display:inline-block}
-#workskin .dc .photos.video .photo:has(>img)::after,#workskin .dc .link-img.video:has(>img)::after{content:"";position:absolute;top:50%;left:50%;width:3rem;height:3rem;margin:-1.5rem 0 0 -1.5rem;border-radius:50%;background-color:rgba(0,0,0,0.6);background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png);background-repeat:no-repeat;background-position:center;background-size:1.25rem}
+#workskin .dc .photos.video .photo:has(>img)::after,#workskin .dc .link-img.video:has(>img)::after{width:3rem;height:3rem;margin:-1.5rem 0 0 -1.5rem;background-size:1.25rem}
 /* a real video you can play: put the video's own embed code (its iframe) or a video tag in the box, in place of the picture.
    <p class="photos one video"><iframe src="..."></iframe></p> in a message, or <p class="link-img video"><iframe src="..."></iframe></p> in a link card */
 #workskin .dc .link-img.video:has(>iframe),#workskin .dc .link-img.video:has(>video){display:block}

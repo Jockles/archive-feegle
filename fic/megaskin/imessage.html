@@ -7,8 +7,8 @@
   <title>Megaskin, Chapter 4: iMessage | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=ca8324a2" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=a8d87836" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=4df1b21b" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=2a07c2f1" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -712,7 +712,7 @@
 <ul>
   <li>Plain colours: <code>bg-beige</code>, <code>bg-white</code>, <code>bg-sage</code>, <code>bg-sky</code>, <code>bg-blush</code>, <code>bg-lilac</code>, <code>bg-slate</code>, <code>bg-navy</code>, <code>bg-forest</code>, <code>bg-plum</code>, <code>bg-black</code></li>
   <li>Gradients: <code>bg-sunset</code>, <code>bg-ocean</code>, <code>bg-night</code>, <code>bg-dusk</code></li>
-  <li>Your own pictures: <code>bg-image1</code>, <code>bg-image2</code> and <code>bg-image3</code>. A picture has to be linked from the web, so it's set up in the CSS, and <a href="core-css.html#s3-16">Chat Wallpapers</a> explains how.</li>
+  <li>Your own pictures: <code>bg-image1</code>, <code>bg-image2</code> and <code>bg-image3</code>. A picture has to be linked from the web, so it's set up in the CSS, and <a href="core-css.html#s3-17">Chat Wallpapers</a> explains how.</li>
 </ul>
 
 <p><strong>Note:</strong> a wallpaper covers the light or dark theme's background, so pick a pale one for <code>theme-light</code> and a dark one for <code>theme-dark</code>. The bubbles and text keep their theme colours on top of it.</p>
@@ -1000,7 +1000,7 @@
   &lt;span class="length"&gt;0:14&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>Voice notes are built the same way in every chat app (see <a href="core-css.html#s3-14">Voice Notes</a> in the core CSS). Use <code>out</code> for one your pov character sent, and the play button turns white in the blue bubble.</p>
+<p>Voice notes are built the same way in every chat app (see <a href="core-css.html#s3-15">Voice Notes</a> in the core CSS). Use <code>out</code> for one your pov character sent, and the play button turns white in the blue bubble.</p>
 
 <h4 id="s4-3-9">4.3.9 Calls</h4>
 
@@ -1073,7 +1073,7 @@
 
 <h3 id="s4-4">4.4 Images, Videos and Links</h3>
 
-<p>A picture is built the same way in every chat app. Add <code>gallery</code> to the message, then put a <code>photos one</code> line inside it, with one <code>photo</code> holding the picture tag. The corners are rounded for you. The picture has to be hosted somewhere else (see <a href="core.html#s2-6-1">Pictures and Alt Text</a>), and your link goes in <code>src</code>, with your description in <code>alt</code>:</p>
+<p>A picture is built the same way in every chat app. Add <code>gallery</code> to the message, then put a <code>photos one</code> line inside it, with one <code>photo</code> holding the picture tag. The corners are rounded for you. The picture has to be hosted somewhere else (see <a href="core.html#s2-7-1">Pictures and Alt Text</a>), and your link goes in <code>src</code>, with your description in <code>alt</code>:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -1219,10 +1219,26 @@
 <pre><code>&lt;div class="msg out gallery"&gt;
   &lt;p class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt;&lt;/p&gt;
   &lt;p class="photos one video"&gt;
-    &lt;iframe src="https://player.vimeo.com/video/..." frameborder="0" title="..."&gt;&lt;/iframe&gt;
+    &lt;iframe width="560" height="315" src="https://archive.org/embed/..." frameborder="0" allowfullscreen title="..."&gt;&lt;/iframe&gt;
   &lt;/p&gt;
   &lt;p class="video-desc"&gt;[Video: ...]&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+
+<p>For a video filmed upright, like a Short, a TikTok or a Reel, add <code>vertical</code> next to <code>video</code>. It plays tall and thin, as wide as the bubble (see <a href="core.html#videos">Videos</a>):</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <div class="msg in gallery">
+      <p class="hide"><em>Shane:</em></p>
+      <p class="photos one video vertical">
+        <iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Cat wandering around on the desk, totally uninterested in affection"></iframe>
+      </p>
+      <p class="video-desc">[Video: Cat wandering around on the desk, totally uninterested in affection]</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="photos one video vertical"&gt;</code></pre>
 
 </details>
 
