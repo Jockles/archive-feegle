@@ -19,6 +19,8 @@
     .rc input[type=number] { width: 4.5em; }
     .rc input[type=color] { width: 3em; height: 2em; padding: 0; vertical-align: middle; }
     .rc input[type=radio], .rc input[type=checkbox] { margin: 0 3px 0 0; vertical-align: middle; }
+    .rc textarea { width: 100%; box-sizing: border-box; font-family: monospace; font-size: 0.85em; }
+    .rc .tut-lab { margin: 10px 0 2px; }
     .rc button { font: inherit; padding: 4px 10px; cursor: pointer; }
     .rc .hint { font-size: 0.8em; opacity: 0.75; margin: 4px 0 0; }
     .rc .row { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 4px 0; }
@@ -135,6 +137,10 @@
           <input type="text" id="setname" class="grow">
           <button type="button" id="delset">Delete set</button>
         </div>
+        <div class="tut-lab"><label for="setlist">This set as a list</label></div>
+        <p class="hint">One role per line, as role - type - hex, like: Mod - gradient - #1effcb #d2b3ff. Copy it to keep or share your set. Paste or type a list here to load it into this set: it changes when you paste or click away.</p>
+        <textarea id="setlist" rows="6" spellcheck="false"></textarea>
+        <p class="row"><button type="button" id="listcopy">Copy</button> <span class="copied" id="listsaid" role="status"></span></p>
       </fieldset>
 
       <fieldset>
@@ -203,8 +209,8 @@
   var SWATCHES = ["#1abc9c", "#2ecc71", "#3498db", "#9b59b6", "#e91e63", "#f1c40f", "#e67e22", "#e74c3c", "#95a5a6", "#607d8b",
                   "#11806a", "#1f8b4c", "#206694", "#71368a", "#ad1457", "#c27c0e", "#a84300", "#992d22", "#979c9f", "#546e7a"];
   // the gradients in Discord's role colour picker (primary, secondary), top row then bottom row
-  var GRADIENTS = [["#aa4642", "#e0544e"], ["#d19758", "#f2d28e"], ["#5fa780", "#8eeda0"], ["#75b8d5", "#b3ecf6"], ["#997bf7", "#a3b4f9"], ["#ed71cd", "#f098c1"],
-                   ["#9c8482", "#e5c1ba"], ["#a79576", "#ead3ac"], ["#859f80", "#b2d3b1"], ["#9aa7b9", "#e1e7f1"], ["#8775c4", "#ac9ee4"], ["#9d6d8b", "#e2a1ca"]];
+  var GRADIENTS = [["#b93d3d", "#f34646"], ["#db944b", "#f8d184"], ["#41a97d", "#69f098"], ["#5dbad7", "#a2eef8"], ["#9e7aff", "#9fb4ff"], ["#ff67d3", "#ff93c3"],
+                   ["#a18381", "#edbfb8"], ["#ab9472", "#efd2a7"], ["#7ea07d", "#a9d4ae"], ["#97a8ba", "#e0e7f2"], ["#8b74ca", "#ae9de9"], ["#a76a8e", "#ee9dcc"]];
   var FIRST = { name: "Staff roles", roles: [
     { name: "Mods", look: "solid", c1: "#e91e63", c2: "#9b59b6" },
     { name: "Artists", look: "gradient", c1: "#e67e22", c2: "#f1c40f" },
@@ -539,6 +545,7 @@
   // everything that follows the colours, without redrawing the boxes being typed in
   function refresh() {
     drawRoleTables(); drawAlike(); drawPreviews();
+    if (document.activeElement !== $("setlist")) $("setlist").value = shareText();
     var r = roles()[last];
     $("swhint").textContent = r ? "Click one to use it for " + (r.name || "the role") + ". A colour sets its primary colour." : "Add a role first.";
     save();
@@ -548,6 +555,42 @@
     roles().forEach(function (r, i) { box.appendChild(roleItem(r, i)); });
     refresh();
   }
+
+  // ---- sharing: one role per line, "Mod - gradient - #1effcb #d2b3ff" ----
+  function shareText() {
+    return roles().map(function (r) { return (r.name || "Role") + " - " + r.look + " - " + colours(r).join(" "); }).join("\n");
+  }
+  // reads the list back. The name can have " - " in it too, so the type and colours are read from the end
+  function readShare(text) {
+    var out = [], bad = 0;
+    text.split(/\r?\n/).forEach(function (line) {
+      if (!line.trim()) return;
+      var parts = line.split(/\s+-\s+/), hexes = (parts.pop() || "").match(/#?[0-9a-f]{6}\b|#?[0-9a-f]{3}\b/gi);
+      hexes = (hexes || []).map(cleanHex).filter(Boolean);
+      var look = parts.length > 1 && /^(solid|gradient)$/i.test(parts[parts.length - 1].trim()) ? parts.pop().trim().toLowerCase() : (hexes.length > 1 ? "gradient" : "solid");
+      if (!hexes.length) { bad++; return; }
+      out.push({ name: parts.join(" - ").trim() || "Role", look: look, c1: hexes[0], c2: hexes[1] || hexes[0] });
+    });
+    return { roles: out, bad: bad };
+  }
+  function said(text) { $("listsaid").textContent = text; clearTimeout(said.t); said.t = setTimeout(function () { $("listsaid").textContent = ""; }, 4000); }
+  $("listcopy").onclick = function () {
+    var ta = $("setlist");
+    if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(function () { said("Copied!"); }, function () { ta.select(); document.execCommand("copy"); said("Copied!"); });
+    else { ta.select(); document.execCommand("copy"); said("Copied!"); }
+  };
+  // a pasted or edited list becomes this set's roles
+  function useList() {
+    var ta = $("setlist");
+    if (ta.value.trim() === shareText()) return;
+    var got = readShare(ta.value);
+    if (!got.roles.length) { said("No roles found. Each line needs at least one hex code."); return; }
+    state.sets[state.current].roles = got.roles; last = 0;
+    ta.blur(); drawRoles();
+    said(got.roles.length + (got.roles.length === 1 ? " role" : " roles") + " loaded" + (got.bad ? ". " + got.bad + (got.bad === 1 ? " line had" : " lines had") + " no hex code and was skipped." : "."));
+  }
+  $("setlist").addEventListener("change", useList);
+  $("setlist").addEventListener("paste", function () { setTimeout(useList, 0); });
 
   // ---- sets ----
   function drawSets() {
