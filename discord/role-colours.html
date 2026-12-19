@@ -83,7 +83,7 @@
     .previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
     .previews h4 { margin: 0 0 4px; font-size: 0.9em; }
     .dc { display: flex; flex-wrap: wrap; border-radius: 8px; overflow: hidden; font-family: "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.375; border: 1px solid rgba(128,128,128,0.3); }
-    .dc.on-light { color: #2e3035; --soft: #5c5e66; --side: rgba(0,0,0,0.05); }
+    .dc.on-light { color: #2e3035; --soft: #5c5e66; --side: rgba(0,0,0,0.02); }
     .dc.on-dark { color: #f2f3f5; --soft: #a8aab0; --side: rgba(0,0,0,0.25); }
     .dc-chat { flex: 1 1 200px; min-width: 0; padding: 10px 0; }
     .dc-list { flex: 1 1 130px; background: var(--side); padding: 10px 8px; min-width: 0; }
@@ -93,6 +93,7 @@
     .dc-name { font-weight: 600; }
     .dc-time { font-size: 11px; color: var(--soft); }
     .dc-text { margin: 0; overflow-wrap: anywhere; }
+    .dc-line { display: block; margin: 2px 0; }
     .dc-mention { border-radius: 3px; padding: 0 2px; font-weight: 500; }
     .dc-group { margin: 10px 0 2px 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: var(--soft); }
     .dc-group:first-child { margin-top: 0; }
@@ -536,6 +537,16 @@ Red - solid - #e74c3c</pre>
     });
   }
 
+  // an @role mention: the role's colour on a faint wash of it. On light Discord the mention's words
+  // are a little darker than the role colour (about 85%), checked against Discord on 19-12-2026
+  function mention(r, base) {
+    var men = el("span", "dc-mention"), t = el("span", "", "@" + (r.name || "Role"));
+    var ink = function (c) { return base === "light" ? toHex(rgb(c).map(function (v) { return v * 0.847; })) : c; };
+    paint(t, { look: r.look, c1: ink(r.c1), c2: ink(r.c2) });
+    men.style.background = r.c1 + "1a";
+    men.appendChild(t);
+    return men;
+  }
   var TEXT = ["Morning everyone!", "Has anyone seen the new chapter yet?", "Yes!! I'm still screaming about it", "Reminder: event starts at 8pm", "Love the new role colours"];
   function drawPreviews() {
     var box = $("previews"), rs = roles();
@@ -554,12 +565,8 @@ Red - solid - #e74c3c</pre>
         var body = el("div"), who = el("div", "dc-who"), nm = el("span", "dc-name", label + " member"); paint(nm, r);
         who.appendChild(nm); who.appendChild(el("span", "dc-time", "Today at " + (9 + i % 3) + ":" + String(10 + i * 7 % 50) + " AM"));
         var p = el("p", "dc-text", TEXT[i % TEXT.length]);
-        // a mention of the last role, in its colour on a faint wash of it
-        if (i === 0 && rs.length > 1) {
-          var t = rs[rs.length - 1], men = el("span", "dc-mention", "@" + (t.name || "Role"));
-          men.style.color = t.c1; men.style.background = t.c1 + "26";
-          p.appendChild(document.createTextNode(" ")); p.appendChild(men);
-        }
+        // the first message mentions every role, like Discord shows them
+        if (i === 0) rs.forEach(function (t) { var line = el("span", "dc-line"); line.appendChild(mention(t, b.base)); p.appendChild(line); });
         body.appendChild(who); body.appendChild(p); m.appendChild(av); m.appendChild(body); chat.appendChild(m);
         // fewer members each when there are lots of roles, so the preview stays short
         var many = rs.length > 4 ? 1 : Math.min(i + 1, 3);
