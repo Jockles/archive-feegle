@@ -67,13 +67,6 @@
 #workskin .ig .ig-carousel .ig-carousel-dots b,#workskin .igdm .post .ig-carousel .ig-carousel-dots b{color:#0095f6;font-weight:normal}
 /* dark mode dots */
 #workskin .ig.theme-dark .ig-carousel .ig-carousel-dots,#workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-carousel .ig-carousel-dots,#workskin .igdm.theme-dark .post .ig-carousel .ig-carousel-dots{color:#555555}
-/* smooth sliding: add smooth to the carousel, <div class="ig-carousel real smooth">, and the photo that's showing
-   slides out to the left as the next one comes in (and back going back), so the photos move together like a real swipe.
-   Works with any photos, or one wide picture cut into same-size slices, one per photo, for a panorama that lines up across them. */
-#workskin .ig .ig-carousel.smooth>.photo,#workskin .igdm .post .ig-carousel.smooth>.photo{transition:transform 0.35s ease}
-#workskin .ig .ig-carousel.smooth:has(>.ig-next[open])>.photo,#workskin .igdm .post .ig-carousel.smooth:has(>.ig-next[open])>.photo{transform:translateX(-100%)}
-#workskin .ig .ig-carousel.smooth .ig-next[open]:has(>.ig-next[open])>summary .photo,#workskin .igdm .post .ig-carousel.smooth .ig-next[open]:has(>.ig-next[open])>summary .photo{left:-100%}
-#workskin .ig .ig-carousel.smooth .photo img,#workskin .igdm .post .ig-carousel.smooth .photo img{display:block;width:100%;height:auto;margin:0;border:0}
 #workskin .ig .stat{display:inline-block;flex:none;margin:0 1.125em 0 0;font-size:0.8em;font-weight:bold;letter-spacing:0;vertical-align:middle}
 #workskin .ig .stats .ic{width:1.5625em;height:1.5625em;margin-right:0.15em;vertical-align:middle}
 #workskin .ig .tog summary{display:inline-block;list-style:none;cursor:pointer;color:inherit}
