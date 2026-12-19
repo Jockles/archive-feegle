@@ -59,6 +59,7 @@
       background: var(--header, #6c392a); color: var(--header-text, #fff8ef); border: 2px solid var(--outline, #2b3b28); border-radius: 6px; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2); }
     .rc .tip:hover > span, .rc .tip:focus > span, .rc .tip:focus-within > span { display: block; }
     .rc .tip a { color: inherit; }
+    .rc .tip > span { font-weight: normal; }
 
     /* the backgrounds to compare on */
     .rc .bg-chip { display: inline-block; width: 1.6em; height: 1.6em; border-radius: 4px; border: 1px solid rgba(128,128,128,0.4); vertical-align: middle; flex: none; }
@@ -223,7 +224,7 @@ Red - solid - #e74c3c</pre>
       </fieldset>
 
       <fieldset>
-        <legend>Colours that look alike</legend>
+        <legend>Colours that look alike <span class="tip" tabindex="0" aria-label="How this is worked out"><span>Every pair of roles in the set is compared using the CIEDE2000 colour difference (Delta E), which measures how different two colours look to people, hue included. Under 10 is very alike, so they're easy to mix up at a glance. 10 to 20 is a bit alike. A gradient role is checked with both of its colours, and the closest pair counts. <a href="https://zschuessler.github.io/DeltaE/learn/" target="_blank" rel="noopener">How Colour Difference is Calculated</a></span></span></legend>
         <ul class="alike" id="alike"></ul>
       </fieldset>
 
