@@ -512,7 +512,7 @@ Red - solid - #e74c3c</pre>
       // a ? at the end of the numbers, saying what they are
       var tc = el("td"), tip = el("span", "tip"); tip.tabIndex = 0; tip.setAttribute("aria-label", "What the numbers mean");
       var words = el("span", "", "How easy the role name is to read on each background (its contrast). 1 means it can't be seen at all and 21 is black on white. Numbers in red are under 3, so the name is hard to read there. 4.5 or more is easy for most people. ");
-      var more = el("a", "", "More info"); more.href = "https://webaim.org/resources/contrastchecker/"; more.target = "_blank"; more.rel = "noopener";
+      var more = el("a", "", "How Contrast is Calculated"); more.href = "https://webaim.org/articles/contrast/"; more.target = "_blank"; more.rel = "noopener";
       words.appendChild(more); tip.appendChild(words);
       tc.appendChild(tip); nums.appendChild(tc);
       head.appendChild(el("th")); exs.appendChild(el("td"));
