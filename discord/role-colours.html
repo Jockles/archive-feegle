@@ -516,6 +516,11 @@ Red - solid - #e74c3c</pre>
   }
   // what each role says in the preview. The first role's message is always the @ mention of every role;
   // the roles after it say these in order (up to 10), starting again from the top when there are more roles
+  // message times: the first one is Today at 17:03, then one minute later for each message after
+  function stamp(i) {
+    var m = 17 * 60 + 3 + i;
+    return "Today at " + String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  }
   var MESSAGES = [
     "I'm so beautiful now",
     "gg everyone",
@@ -543,7 +548,7 @@ Red - solid - #e74c3c</pre>
         var m = el("div", "dc-msg");
         var av = el("span", "dc-av", initials(label)); av.style.background = r.c1; av.style.color = ink(r.c1); av.setAttribute("aria-hidden", "true");
         var body = el("div"), who = el("div", "dc-who"), nm = el("span", "dc-name", label + " member"); paint(nm, r);
-        who.appendChild(nm); who.appendChild(el("span", "dc-time", "Today at " + (9 + i % 3) + ":" + String(10 + i * 7 % 50) + " AM"));
+        who.appendChild(nm); who.appendChild(el("span", "dc-time", stamp(i)));
         var p = el("p", "dc-text", i === 0 ? "" : MESSAGES[(i - 1) % MESSAGES.length]);
         // the first message mentions every role, like Discord shows them
         if (i === 0) rs.forEach(function (t) { var line = el("span", "dc-line"); line.appendChild(mention(t, b.base)); p.appendChild(line); });
