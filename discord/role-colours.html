@@ -23,6 +23,9 @@
     .rc .tut-lab { margin: 10px 0 2px; }
     .rc .keep p { margin: 4px 0; }
     .rc .keep pre { margin: 4px 0; padding: 4px 8px; font-size: 0.95em; background: var(--page, #fff); border-radius: 3px; overflow-x: auto; }
+    .rc .fold { margin: 6px 0; }
+    .rc .fold > summary { cursor: pointer; font-size: 0.8em; font-weight: bold; opacity: 0.75; }
+    .rc .fold > div { padding-left: 1.1em; }
     .rc .keep > summary { cursor: pointer; font-weight: bold; padding: 2px 0; }
     .rc .keep { margin: 6px 0; padding: 4px 10px; font-size: 0.85em; background: var(--box-fill, #f0e9e1); border: 1px solid var(--box-edge, #cfc3b8); border-radius: 4px; }
     .rc button { font: inherit; padding: 4px 10px; cursor: pointer; }
@@ -134,7 +137,7 @@
   <p class="wide-switch"><label><input type="checkbox" id="wide-switch" checked> Use the full width</label></p>
   <h2>Discord Role Colours</h2>
   <p>A quick way to pick colours for the roles on a Discord server. Pick a colour and you can see the name on light and dark Discord side by side straight away, and how easy it is to read. When you're happy, copy the hex code and paste it into the role's colour in Server Settings &gt; Roles.</p>
-  <p>Keep a set of roles for each job, like your staff roles or a set of colour roles, and check that no two look too alike. Tick more backgrounds to compare on, or add your own if you use a custom one. This page starts empty every time and doesn't keep your sets between visits, so copy the list under Your sets and save it somewhere else. Next time, paste it back into the same box to carry on. Backgrounds you add aren't kept either. Nothing you type leaves your browser.</p>
+  <p>Keep a set of roles for each job, like your staff roles or a set of colour roles, and check that no two look too alike. Tick more backgrounds to compare on, including a Nitro theme or your own custom theme. This page starts empty every time and doesn't keep your sets between visits, so copy the list under Your sets and save it somewhere else. Next time, paste it back into the same box to carry on. Your custom theme isn't kept either, but you can copy it as a line too. Nothing you type leaves your browser.</p>
 
   <div class="rc">
     <form class="rc-form" id="rc" autocomplete="off" onsubmit="return false">
@@ -199,15 +202,22 @@ Red - solid - #e74c3c</pre>
       <fieldset>
         <legend>Compare on</legend>
         <div id="bgs"></div>
-        <button type="button" class="add" id="addbg">Add a background</button>
-        <details class="keep">
-          <summary>My themes</summary>
-          <p>Your own backgrounds as a list, one per line, so you can keep your theme and paste it back in next time. Paste or type a theme here and it loads as soon as you paste (or click away).</p>
-          <pre>My theme - theme - dark - 74% - 0&deg; - #ff0000 #ffcc00 #00cc44 #0044ff #ff00e7
-Server banner - plain - light - #f6e7ff</pre>
-          <p>Each line is the name, then theme (a Discord custom theme) or plain, dark or light, the colour intensity (themes only), the direction (for 2 or more colours), and 1 to 5 hex codes. Anything you leave out uses the default: theme, dark, 50%, 0&deg;.</p>
-          <textarea id="themelist" rows="4" spellcheck="false" aria-label="My themes as a list"></textarea>
-          <p class="row"><button type="button" id="themecopy">Copy my themes</button> <span class="copied" id="themesaid" role="status"></span></p>
+        <details class="fold" id="nitro">
+          <summary>Nitro themes</summary>
+          <div id="nitrobgs"></div>
+        </details>
+        <div class="bg-group">My theme</div>
+        <div id="minebg"></div>
+        <details class="keep" id="mineedit">
+          <summary>Edit my theme</summary>
+          <p>Set up your own Discord custom theme (or plain colours) to test against. Only one custom theme can be tested at a time.</p>
+          <div id="mineeditor"></div>
+          <div class="tut-lab"><label for="themelist">My theme as a line</label></div>
+          <p>Copy this to keep your theme, and paste it back in next time. It loads as soon as you paste (or click away).</p>
+          <textarea id="themelist" rows="2" spellcheck="false"></textarea>
+          <p class="row"><button type="button" id="themecopy">Copy my theme</button> <span class="copied" id="themesaid" role="status"></span></p>
+          <p>The line is the name, then theme (a Discord custom theme) or plain, dark or light, the colour intensity (themes only), the direction (for 2 or more colours), and 1 to 5 hex codes. Anything you leave out uses the default: theme, dark, 50%, 0&deg;. For example:</p>
+          <pre>My theme - theme - dark - 74% - 0&deg; - #ff0000 #ffcc00 #00cc44 #0044ff #ff00e7</pre>
         </details>
       </fieldset>
 
@@ -237,6 +247,9 @@ Server banner - plain - light - #f6e7ff</pre>
     { group: "Discord", id: "dark", name: "Dark", base: "dark", colours: ["#1a1a1e"], on: true },
     { group: "Discord", id: "onyx", name: "Onyx", base: "dark", colours: ["#070709"] }
   ];
+  // Discord's Nitro themes, ticked to compare on one by one. Same shape as above, like
+  // { id: "nitro-mint-apple", name: "Mint Apple", base: "light", colours: ["#56b69f", "#63bc61", "#9eca67"], angle: 180 }
+  var NITRO = [];
   // the colours in Discord's role colour picker, top row then bottom row
   var SWATCHES = ["#1abc9c", "#2ecc71", "#3498db", "#9b59b6", "#e91e63", "#f1c40f", "#e67e22", "#e74c3c", "#95a5a6", "#607d8b",
                   "#11806a", "#1f8b4c", "#206694", "#71368a", "#ad1457", "#c27c0e", "#a84300", "#992d22", "#979c9f", "#546e7a"];
@@ -245,7 +258,8 @@ Server banner - plain - light - #f6e7ff</pre>
                    ["#907575", "#ffcec6"], ["#9b8666", "#ffe1b4"], ["#749472", "#b3e1b9"], ["#8799ae", "#f1f7ff"], ["#826bc2", "#b7a7f1"], ["#965f7f", "#ffaadc"]];
   // the page starts empty every time, with Light and Dark ticked. Nothing is stored: the list box is
   // how you keep your work
-  var state = { sets: [{ name: "Set 1", roles: [] }], current: 0, own: [],
+  var state = { sets: [{ name: "Set 1", roles: [] }], current: 0,
+    own: [{ id: "mine", name: "My theme", kind: "theme", base: "dark", colours: ["#ff0000", "#ffcc00", "#00cc44", "#0044ff", "#ff00e7"], angle: 0, intensity: 74 }],
     ticked: BACKGROUNDS.filter(function (b) { return b.on; }).map(function (b) { return b.id; }) };
   var last = 0;
   function roles() { return state.sets[state.current].roles; }
@@ -322,7 +336,9 @@ Server banner - plain - light - #f6e7ff</pre>
   }
 
   // ---- backgrounds ----
-  function allBgs() { return BACKGROUNDS.concat(state.own.map(function (b) { b.group = "Your own"; return b; })); }
+  function allBgs() {
+    return BACKGROUNDS.concat(NITRO.map(function (b) { b.group = "Nitro"; return b; }), state.own.map(function (b) { b.group = "Mine"; return b; }));
+  }
   function shown() { return allBgs().filter(function (b) { return state.ticked.indexOf(b.id) !== -1; }); }
   // the colours a background really shows. A Discord custom theme tints its colours into a dark or light
   // base, more strongly the higher its colour intensity (close to how Discord does it, not exact)
@@ -342,44 +358,45 @@ Server banner - plain - light - #f6e7ff</pre>
     return Math.min.apply(null, spots.map(function (s) { return ratio(colour, s); }));
   }
 
-  function drawBgs() {
-    var box = $("bgs"), group = null;
-    box.textContent = "";
-    allBgs().forEach(function (b) {
-      if (b.group !== group) { group = b.group; box.appendChild(el("div", "bg-group", group)); }
-      var line = el("div", "bg-line");
-      var lab = el("label"), tick = el("input"); tick.type = "checkbox"; tick.checked = state.ticked.indexOf(b.id) !== -1;
-      tick.setAttribute("aria-label", "Compare on " + (b.name || "this background"));
-      tick.addEventListener("change", function () {
-        var want = state.ticked.filter(function (id) { return id !== b.id; });
-        if (tick.checked) want.push(b.id);
-        // keep them in list order
-        state.ticked = allBgs().map(function (x) { return x.id; }).filter(function (id) { return want.indexOf(id) !== -1; });
-        refresh();
-      });
-      var chip = el("span", "bg-chip"); chip.style.background = fill(b);
-      lab.appendChild(tick); lab.appendChild(chip);
-      if (b.group !== "Your own") lab.appendChild(document.createTextNode(b.name));
-      line.appendChild(lab);
-      if (b.group === "Your own") line.appendChild(ownBg(b, chip));
-      box.appendChild(line);
+  // a background's tick, with a swatch of it
+  function bgTick(b) {
+    var line = el("div", "bg-line");
+    var lab = el("label"), tick = el("input"); tick.type = "checkbox"; tick.checked = state.ticked.indexOf(b.id) !== -1;
+    tick.setAttribute("aria-label", "Compare on " + (b.name || "this background"));
+    tick.addEventListener("change", function () {
+      var want = state.ticked.filter(function (id) { return id !== b.id; });
+      if (tick.checked) want.push(b.id);
+      // keep them in list order
+      state.ticked = allBgs().map(function (x) { return x.id; }).filter(function (id) { return want.indexOf(id) !== -1; });
+      refresh();
     });
+    var chip = el("span", "bg-chip"); chip.style.background = fill(b);
+    lab.appendChild(tick); lab.appendChild(chip); lab.appendChild(document.createTextNode(b.name || "My theme"));
+    line.appendChild(lab);
+    return line;
+  }
+  function drawBgs() {
+    var box = $("bgs"), nitro = $("nitrobgs"), mine = state.own[0];
+    box.textContent = ""; nitro.textContent = "";
+    box.appendChild(el("div", "bg-group", "Discord"));
+    BACKGROUNDS.forEach(function (b) { box.appendChild(bgTick(b)); });
+    if (NITRO.length) NITRO.forEach(function (b) { nitro.appendChild(bgTick(b)); });
+    else nitro.appendChild(el("p", "hint", "Coming soon."));
+    $("minebg").textContent = "";
+    var line = bgTick(mine); $("minebg").appendChild(line);
+    $("mineeditor").textContent = "";
+    $("mineeditor").appendChild(ownBg(mine, line.querySelector(".bg-chip"), line));
   }
   // your own background: plain colours (one, or up to 5 in a gradient), or a Discord custom theme
   // (up to 5 colours, a direction and a colour intensity, in dark or light mode)
-  function ownBg(b, chip) {
+  function ownBg(b, chip, line) {
     if (!b.kind) b.kind = "plain";
     if (b.angle == null) b.angle = b.kind === "theme" ? 0 : 135;
     if (b.intensity == null) b.intensity = 50;
     var wrap = el("div", "grow"), top = el("div", "row");
     var name = el("input", "grow"); name.type = "text"; name.value = b.name; name.setAttribute("aria-label", "Background name");
-    name.addEventListener("input", function () { b.name = name.value; refresh(); });
+    name.addEventListener("input", function () { b.name = name.value; line.querySelector("label").lastChild.textContent = b.name || "My theme"; refresh(); });
     top.appendChild(name);
-    top.appendChild(button("\u00d7", "Remove " + (b.name || "this background"), function () {
-      state.own.splice(state.own.indexOf(b), 1);
-      state.ticked = state.ticked.filter(function (id) { return id !== b.id; });
-      drawBgs(); refresh();
-    }));
     wrap.appendChild(top);
     function changed() { chip.style.background = fill(b); refresh(); }
 
@@ -418,13 +435,6 @@ Server banner - plain - light - #f6e7ff</pre>
     if (b.kind === "theme") wrap.appendChild(slider("Colour intensity", "intensity", 100, "%"));
     return wrap;
   }
-  $("addbg").onclick = function () {
-    var id = "own-" + Date.now().toString(36);
-    state.own.push({ id: id, name: "My theme", kind: "theme", base: "dark", colours: ["#ff0000", "#ffcc00", "#00cc44", "#0044ff", "#ff00e7"], angle: 0, intensity: 74 });
-    state.ticked.push(id);
-    drawBgs(); refresh();
-    var names = $("bgs").querySelectorAll("input[type=text]"); names[names.length - 1].select();
-  };
 
   // ---- roles ----
   function roleItem(r, i) {
@@ -679,24 +689,22 @@ Server banner - plain - light - #f6e7ff</pre>
     b.style.background = "linear-gradient(" + g[0] + ", " + g[1] + ")"; $("grads").appendChild(b);
   });
 
-  // ---- my themes: "My theme - theme - dark - 74% - 0° - #ff0000 #ffcc00" ----
+  // ---- my theme as a line: "My theme - theme - dark - 74% - 0° - #ff0000 #ffcc00" ----
   function themeText() {
-    return state.own.map(function (b) {
-      var kind = b.kind === "plain" ? "plain" : "theme", bits = [b.name || "My theme", kind, b.base];
-      if (kind === "theme") bits.push((b.intensity == null ? 50 : b.intensity) + "%");
-      if (b.colours.length > 1) bits.push((b.angle == null ? 0 : b.angle) + "\u00b0");
-      return bits.concat([b.colours.join(" ")]).join(" - ");
-    }).join("\n");
+    var b = state.own[0], kind = b.kind === "plain" ? "plain" : "theme", bits = [b.name || "My theme", kind, b.base];
+    if (kind === "theme") bits.push((b.intensity == null ? 50 : b.intensity) + "%");
+    if (b.colours.length > 1) bits.push((b.angle == null ? 0 : b.angle) + "\u00b0");
+    return bits.concat([b.colours.join(" ")]).join(" - ");
   }
-  // reads a list of themes back. Only the name is read from the front; everything else can be in any order
-  function readThemes(text) {
-    var out = [], bad = 0;
-    text.split(/\r?\n/).forEach(function (line, n) {
-      if (!line.trim()) return;
+  // reads the line back (the first line with a hex code). Only the name is read from the front;
+  // everything else can be in any order
+  function readTheme(text) {
+    var found = null;
+    text.split(/\r?\n/).some(function (line) {
       var parts = line.split(/\s+-\s+/), hexes = (parts.pop() || "").match(/#?[0-9a-f]{6}\b|#?[0-9a-f]{3}\b/gi);
       hexes = (hexes || []).map(cleanHex).filter(Boolean).slice(0, 5);
-      if (!hexes.length) { bad++; return; }
-      var b = { id: "own-" + Date.now().toString(36) + n, kind: "theme", base: "dark", intensity: 50, angle: 0, colours: hexes }, name = [];
+      if (!hexes.length) return false;
+      var b = { id: "mine", kind: "theme", base: "dark", intensity: 50, angle: 0, colours: hexes }, name = [];
       parts.forEach(function (p) {
         var t = p.trim(), num = t.match(/^(\d{1,3})\s*(%|\u00b0|deg)$/i);
         if (/^(theme|plain)$/i.test(t)) b.kind = t.toLowerCase();
@@ -706,9 +714,10 @@ Server banner - plain - light - #f6e7ff</pre>
         else name.push(t);
       });
       b.name = name.join(" - ") || "My theme";
-      out.push(b);
+      found = b;
+      return true;
     });
-    return { own: out, bad: bad };
+    return found;
   }
   function themeSaid(text) { $("themesaid").textContent = text; clearTimeout(themeSaid.t); themeSaid.t = setTimeout(function () { $("themesaid").textContent = ""; }, 4000); }
   $("themecopy").onclick = function () {
@@ -716,20 +725,19 @@ Server banner - plain - light - #f6e7ff</pre>
     if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(function () { themeSaid("Copied!"); }, function () { ta.select(); document.execCommand("copy"); themeSaid("Copied!"); });
     else { ta.select(); document.execCommand("copy"); themeSaid("Copied!"); }
   };
-  // a pasted or edited list becomes your own backgrounds, all ticked
-  function useThemes() {
+  // a pasted or edited line becomes your theme, ticked
+  function useTheme() {
     var ta = $("themelist");
     if (ta.value.trim() === themeText()) return;
-    var got = readThemes(ta.value);
-    var old = state.own.map(function (b) { return b.id; });
-    state.ticked = state.ticked.filter(function (id) { return old.indexOf(id) === -1; });
-    state.own = got.own;
-    got.own.forEach(function (b) { state.ticked.push(b.id); });
+    var b = readTheme(ta.value);
+    if (!b) { themeSaid("No theme found. The line needs at least one hex code."); return; }
+    state.own = [b];
+    if (state.ticked.indexOf("mine") === -1) state.ticked.push("mine");
     ta.blur(); drawBgs(); refresh();
-    themeSaid(got.own.length + (got.own.length === 1 ? " theme" : " themes") + " loaded" + (got.bad ? ". " + got.bad + (got.bad === 1 ? " line had" : " lines had") + " no hex code and was skipped." : "."));
+    themeSaid("Theme loaded.");
   }
-  $("themelist").addEventListener("change", useThemes);
-  $("themelist").addEventListener("paste", function () { setTimeout(useThemes, 0); });
+  $("themelist").addEventListener("change", useTheme);
+  $("themelist").addEventListener("paste", function () { setTimeout(useTheme, 0); });
 
   drawSets(); drawBgs(); drawRoles();
 })();
