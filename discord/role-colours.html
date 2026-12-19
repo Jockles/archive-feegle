@@ -263,11 +263,26 @@ Red - solid - #e74c3c</pre>
   // the gradients in Discord's role colour picker (primary, secondary), top row then bottom row
   var GRADIENTS = [["#aa3b3b", "#ff4848"], ["#d4843d", "#ffde90"], ["#369876", "#71ff9e"], ["#4cadd0", "#b2f9ff"], ["#9e6bff", "#9fc1ff"], ["#ff5dd6", "#ff9cbf"],
                    ["#907575", "#ffcec6"], ["#9b8666", "#ffe1b4"], ["#749472", "#b3e1b9"], ["#8799ae", "#f1f7ff"], ["#826bc2", "#b7a7f1"], ["#965f7f", "#ffaadc"]];
-  // the page starts empty every time, with Light and Dark ticked. Nothing is stored: the list box is
-  // how you keep your work
+  // the page starts empty, with Light and Dark ticked. The list box is how you keep your work, but a
+  // short-term copy is kept in this browser for a day, in case the tab crashes or reloads
   var state = { sets: [{ name: "Set 1", roles: [] }], current: 0,
     own: [{ id: "mine", name: "My theme", kind: "theme", base: "dark", colours: ["#ff0000", "#ffcc00", "#00cc44", "#0044ff", "#ff00e7"], angle: 0, intensity: 75 }],
     ticked: BACKGROUNDS.filter(function (b) { return b.on; }).map(function (b) { return b.id; }) };
+  var CACHE = "discord-role-colours-cache", CACHE_FOR = 24 * 60 * 60 * 1000;
+  function saveCache() {
+    try { localStorage.setItem(CACHE, JSON.stringify({ at: Date.now(), state: state })); } catch (e) {}
+  }
+  function loadCache() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CACHE));
+      if (!c || Date.now() - c.at > CACHE_FOR) { localStorage.removeItem(CACHE); return; }
+      var s = c.state;
+      if (!s || !Array.isArray(s.sets) || !s.sets.length || !Array.isArray(s.own) || !s.own.length || !Array.isArray(s.ticked)) return;
+      state = s;
+      if (!(state.current >= 0 && state.current < state.sets.length)) state.current = 0;
+    } catch (e) {}
+  }
+  loadCache();
   var last = 0;
   function roles() { return state.sets[state.current].roles; }
 
@@ -586,6 +601,7 @@ Red - solid - #e74c3c</pre>
     }
     var r = roles()[last];
     $("swhint").textContent = r ? "Click one to use it for " + (r.name || "the role") + ". A colour sets its primary colour." : "Add a role first.";
+    saveCache();
   }
   function drawRoles() {
     var box = $("roles"); box.textContent = "";
@@ -662,7 +678,7 @@ Red - solid - #e74c3c</pre>
     $("delset").disabled = state.sets.length < 2;
   }
   $("setpick").addEventListener("change", function () { state.current = +this.value; last = 0; drawSets(); drawRoles(); });
-  $("setname").addEventListener("input", function () { state.sets[state.current].name = this.value; $("setpick").options[state.current].textContent = this.value || "Set " + (state.current + 1); $("setlist").value = shareText(); });
+  $("setname").addEventListener("input", function () { state.sets[state.current].name = this.value; $("setpick").options[state.current].textContent = this.value || "Set " + (state.current + 1); $("setlist").value = shareText(); saveCache(); });
   function newSet(name, rs) { state.sets.push({ name: name, roles: rs }); state.current = state.sets.length - 1; last = 0; drawSets(); drawRoles(); }
   $("newset").onclick = function () { newSet("Set " + (state.sets.length + 1), []); $("setname").select(); };
   $("delset").onclick = function () {
