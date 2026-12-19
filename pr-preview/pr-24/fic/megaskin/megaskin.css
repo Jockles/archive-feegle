@@ -582,13 +582,6 @@
 #workskin .ig .ig-carousel .ig-carousel-dots b,#workskin .igdm .post .ig-carousel .ig-carousel-dots b{color:#0095f6;font-weight:normal}
 /* dark mode dots */
 #workskin .ig.theme-dark .ig-carousel .ig-carousel-dots,#workskin .ig-feed.theme-dark .ig:not(.theme-light) .ig-carousel .ig-carousel-dots,#workskin .igdm.theme-dark .post .ig-carousel .ig-carousel-dots{color:#555555}
-/* smooth sliding: add smooth to the carousel, <div class="ig-carousel real smooth">, and the photo that's showing
-   slides out to the left as the next one comes in (and back going back), so the photos move together like a real swipe.
-   Works with any photos, or one wide picture cut into same-size slices, one per photo, for a panorama that lines up across them. */
-#workskin .ig .ig-carousel.smooth>.photo,#workskin .igdm .post .ig-carousel.smooth>.photo{transition:transform 0.35s ease}
-#workskin .ig .ig-carousel.smooth:has(>.ig-next[open])>.photo,#workskin .igdm .post .ig-carousel.smooth:has(>.ig-next[open])>.photo{transform:translateX(-100%)}
-#workskin .ig .ig-carousel.smooth .ig-next[open]:has(>.ig-next[open])>summary .photo,#workskin .igdm .post .ig-carousel.smooth .ig-next[open]:has(>.ig-next[open])>summary .photo{left:-100%}
-#workskin .ig .ig-carousel.smooth .photo img,#workskin .igdm .post .ig-carousel.smooth .photo img{display:block;width:100%;height:auto;margin:0;border:0}
 #workskin .ig .stat{display:inline-block;flex:none;margin:0 1.125em 0 0;font-size:0.8em;font-weight:bold;letter-spacing:0;vertical-align:middle}
 #workskin .ig .stats .ic{width:1.5625em;height:1.5625em;margin-right:0.15em;vertical-align:middle}
 #workskin .ig .tog summary{display:inline-block;list-style:none;cursor:pointer;color:inherit}
@@ -1424,11 +1417,6 @@
 /* the arrows: down to the next photo, under the page marks, and once tapped the same arrow moves above them and points back up */
 #workskin .gr .gr-carousel .gr-next>summary::before{content:"\203A";display:flex;align-items:center;justify-content:center;position:absolute;top:50%;right:0.45em;z-index:3;width:1.6em;height:1.6em;margin-top:2.8em;border-radius:50%;background:rgba(60,60,60,0.7);color:#ffffff;font-weight:bold;line-height:1;cursor:pointer;transform:rotate(90deg)}
 #workskin .gr .gr-carousel .gr-next[open]>summary::before{content:"\2039";margin-top:-4.4em}
-/* smooth sliding: add smooth to the gr-carousel and the photo that's showing slides up and out as the next one comes in
-   (and back down going back), so the photos move together. Works with any photos, or one tall picture cut into slices */
-#workskin .gr .gr-carousel.smooth>.photo{transition:transform 0.35s ease}
-#workskin .gr .gr-carousel.smooth:has(>.gr-next[open])>.photo{transform:translateY(-100%)}
-#workskin .gr .gr-carousel.smooth .gr-next[open]:has(>.gr-next[open])>summary .photo{top:-100%}
 /* the page marks, from the word on the gr-carousel: the white one is the photo that's showing */
 #workskin .gr .gr-photo:has(>.gr-carousel.two)::after,#workskin .gr .gr-photo:has(>.gr-carousel.three)::after,#workskin .gr .gr-photo:has(>.gr-carousel.four)::after{content:"";position:absolute;top:50%;right:0.7em;z-index:2;box-sizing:border-box;width:1.1em;height:3em;margin-top:-1.5em;border-radius:0.55em;background-color:rgba(60,60,60,0.7);background-image:linear-gradient(#ffffff 0%,#ffffff 44%,transparent 44%,transparent 56%,#8e8e93 56%,#8e8e93 100%);background-repeat:no-repeat;background-position:center;background-size:3px 2.1em}
 #workskin .gr .gr-photo:has(>.gr-carousel.two>.gr-next[open])::after{background-image:linear-gradient(#8e8e93 0%,#8e8e93 44%,transparent 44%,transparent 56%,#ffffff 56%,#ffffff 100%)}
