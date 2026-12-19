@@ -254,9 +254,33 @@ Red - solid - #e74c3c</pre>
     { group: "Discord", id: "dark", name: "Dark", base: "dark", colours: ["#1a1a1e"], on: true },
     { group: "Discord", id: "onyx", name: "Onyx", base: "dark", colours: ["#070709"] }
   ];
-  // Discord's Nitro themes, ticked to compare on one by one. Same shape as above, like
-  // { id: "nitro-mint-apple", name: "Mint Apple", base: "light", colours: ["#56b69f", "#63bc61", "#9eca67"], angle: 180 }
-  var NITRO = [];
+  // Discord's Nitro themes, ticked to compare on one by one. The colours are the chat background
+  // as it shows on screen, top to bottom
+  var NITRO = [
+    { id: "nitro-mint-apple", name: "Mint Apple", base: "light", colours: ["#e8f4f0", "#e9f5e8", "#f1f7e9"], angle: 180 },
+    { id: "nitro-citrus-sherbert", name: "Citrus Sherbert", base: "light", colours: ["#fef4e3", "#fdf0e5", "#fdece6"], angle: 180 },
+    { id: "nitro-retro-raincloud", name: "Retro Raincloud", base: "light", colours: ["#e6ebf3", "#ececf5", "#e2ebf1"], angle: 135 },
+    { id: "nitro-hanami", name: "Hanami", base: "light", colours: ["#f2f9f1", "#faf8f0", "#fcf5f3"], angle: 225 },
+    { id: "nitro-sunrise", name: "Sunrise", base: "light", colours: ["#f2e5ea", "#f6eee8", "#f1efe3"], angle: 135 },
+    { id: "nitro-candyfloss", name: "Candyfloss", base: "light", colours: ["#fef3f5", "#f9f4f9", "#f4f6ff"], angle: 180 },
+    { id: "nitro-lofi-vibes", name: "LoFi Vibes", base: "light", colours: ["#f1f6fe", "#f3fbf8", "#f8faf1"], angle: 180 },
+    { id: "nitro-desert-khaki", name: "Desert Khaki", base: "light", colours: ["#faf9f1", "#faf8f2", "#fbfaf8"], angle: 225 },
+    { id: "nitro-sunset", name: "Sunset", base: "dark", colours: ["#0f081c", "#180e18", "#2b190f"], angle: 135 },
+    { id: "nitro-chromaglow", name: "ChromaGlow", base: "dark", colours: ["#4e2059", "#362059", "#232459"], angle: 180 },
+    { id: "nitro-forest", name: "Forest", base: "dark", colours: ["#050705", "#0d100c", "#1c1b10"], angle: 135 },
+    { id: "nitro-crimson-moon", name: "Crimson Moon", base: "dark", colours: ["#060100", "#130202", "#1e0503"], angle: 225 },
+    { id: "nitro-midnight-blurple", name: "Midnight Blurple", base: "dark", colours: ["#05010a", "#090718", "#100e27"], angle: 225 },
+    { id: "nitro-mars", name: "Mars", base: "dark", colours: ["#1c110e", "#1c0e0e", "#1d0d0e"], angle: 180 },
+    { id: "nitro-dusk", name: "Dusk", base: "dark", colours: ["#151015", "#191921", "#1d212a"], angle: 180 },
+    { id: "nitro-under-the-sea", name: "Under the Sea", base: "dark", colours: ["#141915", "#131a18", "#151a1a"], angle: 180 },
+    { id: "nitro-retro-storm", name: "Retro Storm", base: "dark", colours: ["#0e1620", "#12121f", "#0c1820"], angle: 135 },
+    { id: "nitro-neon-nights", name: "Neon Nights", base: "dark", colours: ["#091f20", "#1a1325", "#230d20"], angle: 180 },
+    { id: "nitro-strawberry-lemonade", name: "Strawberry Lemonade", base: "dark", colours: ["#230715", "#27140a", "#2e2009"], angle: 135 },
+    { id: "nitro-aurora", name: "Aurora", base: "dark", colours: ["#071222", "#06181a", "#040b19"], angle: 225 },
+    { id: "nitro-sepia", name: "Sepia", base: "dark", colours: ["#0e0b05", "#16130d", "#1b1714"], angle: 225 },
+    { id: "nitro-blurple-twilight", name: "Blurple Twilight", base: "dark", colours: ["#060414", "#080824", "#080c2d"], angle: 225 },
+    { id: "nitro-memory-lane", name: "Memory Lane", base: "light", colours: ["#e9edf9", "#e8eaf5", "#e5e7f0"], angle: 180 }
+  ];
   // the colours in Discord's role colour picker, top row then bottom row
   var SWATCHES = ["#1abc9c", "#2ecc71", "#3498db", "#9b59b6", "#e91e63", "#f1c40f", "#e67e22", "#e74c3c", "#95a5a6", "#607d8b",
                   "#11806a", "#1f8b4c", "#206694", "#71368a", "#ad1457", "#c27c0e", "#a84300", "#992d22", "#979c9f", "#546e7a"];
