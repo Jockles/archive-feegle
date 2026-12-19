@@ -39,7 +39,9 @@
     .rc input[type=radio], .rc input[type=checkbox] { margin: 0 3px 0 0; vertical-align: middle; }
     .rc textarea { width: 100%; box-sizing: border-box; font-family: monospace; font-size: 0.85em; }
     .rc .tut-lab { margin: 10px 0 2px; }
-    .rc .keep { margin: 6px 0; padding: 6px 10px; font-size: 0.85em; background: var(--box-fill, #f0e9e1); border: 1px solid var(--box-edge, #cfc3b8); border-radius: 4px; }
+    .rc .keep p { margin: 4px 0; }
+    .rc .keep pre { margin: 4px 0; padding: 4px 8px; font-size: 0.95em; background: var(--page, #fff); border-radius: 3px; overflow-x: auto; }
+    .rc .keep { margin: 6px 0; padding: 4px 10px; font-size: 0.85em; background: var(--box-fill, #f0e9e1); border: 1px solid var(--box-edge, #cfc3b8); border-radius: 4px; }
     .rc button { font: inherit; padding: 4px 10px; cursor: pointer; }
     .rc .hint { font-size: 0.8em; opacity: 0.75; margin: 4px 0 0; }
     .rc .row { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 4px 0; }
@@ -141,7 +143,7 @@
   <p class="wide-switch"><label><input type="checkbox" id="wide-switch" checked> Use the full width</label></p>
   <h2>Discord Role Colours</h2>
   <p>A quick way to pick colours for the roles on a Discord server. Pick a colour and you can see the name on light and dark Discord side by side straight away, and how easy it is to read. When you're happy, copy the hex code and paste it into the role's colour in Server Settings &gt; Roles.</p>
-  <p>Keep a set of roles for each job, like your staff roles or a set of colour roles, and check that no two look too alike. Tick more backgrounds to compare on, or add your own if you use a custom one. This page doesn't keep your sets between visits, so copy the list under Your sets and save it somewhere else, then paste it back in next time. Your backgrounds are saved in this browser. Nothing you type leaves your browser.</p>
+  <p>Keep a set of roles for each job, like your staff roles or a set of colour roles, and check that no two look too alike. Tick more backgrounds to compare on, or add your own if you use a custom one. This page doesn't keep your sets between visits, so copy the list under Your sets and save it somewhere else. Next time, paste it back into the same box to carry on. Your backgrounds are saved in this browser. Nothing you type leaves your browser.</p>
 
   <div class="rc">
     <form class="rc-form" id="rc" autocomplete="off" onsubmit="return false">
@@ -157,9 +159,19 @@
           <button type="button" id="delset">Delete set</button>
         </div>
         <div class="tut-lab"><label for="setlist">All your sets as a list</label></div>
-        <p class="hint">Each set starts with a SET - line with its name, then one role per line as role - type - hex, like: Mod - gradient - #1effcb #d2b3ff. Paste or type a list here to load it: it changes when you paste or click away.</p>
+        <p class="hint">This box always shows every set you've made, and you can type in it too. Each set starts with a SET - line with its name, then one role per line as role - type - hex.</p>
         <textarea id="setlist" rows="10" spellcheck="false"></textarea>
-        <p class="keep"><b>Save your list somewhere else.</b> This page doesn't keep your sets once you close or refresh it. Copy the list and keep it somewhere safe, like a note on your phone, a doc, or a pinned message in your server. Next time, paste it back in here and carry on.</p>
+        <div class="keep">
+          <p><b>Save your list somewhere else.</b> This page doesn't keep your sets once you close or refresh it. Press Copy all my sets and keep the list somewhere safe, like a note on your phone, a doc, or a pinned message in your server.</p>
+          <p><b>To carry on later,</b> paste your saved list into the box above, replacing what's there. As soon as you paste (or click away after typing), the page loads every set in it and you can pick up where you left off. Any list works as long as it's in this form:</p>
+          <pre>SET - Mod roles
+Mod - gradient - #1effcb #d2b3ff
+Helper - solid - #3498db
+
+SET - Colour roles
+Red - solid - #e74c3c</pre>
+          <p>The type is solid (one hex code) or gradient (two). Lines without a hex code are skipped.</p>
+        </div>
         <p class="row"><button type="button" id="listcopy">Copy all my sets</button> <span class="copied" id="listsaid" role="status"></span></p>
       </fieldset>
 
