@@ -161,7 +161,7 @@ Helper - solid - #3498db
 
 SET - Colour roles
 Red - solid - #e74c3c</pre>
-          <p>The type is solid (one hex code) or gradient (two). Lines without a hex code are skipped.</p>
+          <p>The type is solid (one hex code) or gradient (two). You can leave the type out and it's solid, so a set can be just name - hex, like Red - #e74c3c. Lines without a hex code are skipped.</p>
         </details>
         <p class="row"><button type="button" id="listcopy">Copy all my sets</button> <span class="copied" id="listsaid" role="status"></span></p>
       </fieldset>
@@ -598,7 +598,7 @@ Red - solid - #e74c3c</pre>
       var parts = line.split(/\s+-\s+/), hexes = (parts.pop() || "").match(/#?[0-9a-f]{6}\b|#?[0-9a-f]{3}\b/gi);
       hexes = (hexes || []).map(cleanHex).filter(Boolean);
       if (!hexes.length) { bad++; return; }
-      var look = parts.length > 1 && /^(solid|gradient)$/i.test(parts[parts.length - 1].trim()) ? parts.pop().trim().toLowerCase() : (hexes.length > 1 ? "gradient" : "solid");
+      var look = parts.length > 1 && /^(solid|gradient)$/i.test(parts[parts.length - 1].trim()) ? parts.pop().trim().toLowerCase() : "solid";
       if (!set) { set = { name: "Set " + (sets.length + 1), roles: [] }; sets.push(set); }
       set.roles.push({ name: parts.join(" - ").trim() || "Role", look: look, c1: hexes[0], c2: hexes[1] || hexes[0] });
     });
