@@ -47,6 +47,13 @@
     .rc .ex { display: inline-block; min-width: 3.5em; max-width: 7em; padding: 3px 6px; font-size: 0.9em; border-radius: 4px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; border: 1px solid rgba(128,128,128,0.25); }
     .rc .ratio { font-size: 0.75em; opacity: 0.8; white-space: nowrap; }
     .rc .ratio.low { color: #c0392b; opacity: 1; font-weight: bold; }
+    /* the little ? that explains the numbers, like the help on the other tools */
+    .rc .tip { display: inline-block; vertical-align: middle; padding: 2px 4px; line-height: 1; cursor: help; }
+    .rc .tip::before { content: "?"; display: inline-block; width: 10px; height: 10px; line-height: 10px; border-radius: 50%; text-align: center; font-size: 8px; font-weight: bold;
+      background: var(--button-soft, #e2e7dc); color: var(--button-soft-ink, #2a3828); border: 1px solid var(--button-soft-ink, #2a3828); }
+    .rc .tip > span { display: none; position: fixed; z-index: 60; width: 280px; max-width: calc(100vw - 32px); padding: 6px 9px; font-size: 13px; line-height: 1.4; text-align: left; white-space: normal;
+      background: var(--header, #6c392a); color: var(--header-text, #fff8ef); border: 2px solid var(--outline, #2b3b28); border-radius: 6px; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2); }
+    .rc .tip:hover > span, .rc .tip:focus > span { display: block; }
 
     /* the backgrounds to compare on */
     .rc .bg-chip { display: inline-block; width: 1.6em; height: 1.6em; border-radius: 4px; border: 1px solid rgba(128,128,128,0.4); vertical-align: middle; flex: none; }
@@ -161,7 +168,6 @@ Red - solid - #e74c3c</pre>
         <legend>Roles in this set</legend>
         <div id="roles"></div>
         <button type="button" class="add" id="addrole">Add a role</button>
-        <p class="hint">The number under each example is how easy it is to read on that background. Under 3 is hard to read.</p>
       </fieldset>
 
       <fieldset>
@@ -479,9 +485,14 @@ Red - solid - #e74c3c</pre>
         var td = el("td"), ex = el("b", "ex"), s = el("span", "", r.name || "Role");
         ex.style.background = fill(b); paint(s, r); ex.appendChild(s); td.appendChild(ex); exs.appendChild(td);
         var n = Math.min.apply(null, colours(r).map(function (c) { return worst(c, b); }));
-        var tn = el("td"); tn.appendChild(el("span", "ratio" + (n < 3 ? " low" : ""), n.toFixed(1) + (n < 3 ? " hard to read" : "")));
+        var tn = el("td"); tn.appendChild(el("span", "ratio" + (n < 3 ? " low" : ""), n.toFixed(1)));
         nums.appendChild(tn);
       });
+      // a ? at the end of the numbers, saying what they are
+      var tc = el("td"), tip = el("span", "tip"); tip.tabIndex = 0; tip.setAttribute("aria-label", "What the numbers mean");
+      tip.appendChild(el("span", "", "How easy the role name is to read on each background (its contrast). 1 means it can't be seen at all and 21 is black on white. Numbers in red are under 3, so the name is hard to read there. 4.5 or more is easy for most people."));
+      tc.appendChild(tip); nums.appendChild(tc);
+      head.appendChild(el("th")); exs.appendChild(el("td"));
       var thead = el("thead"); thead.appendChild(head); t.appendChild(thead);
       var tbody = el("tbody"); tbody.appendChild(exs); tbody.appendChild(nums); t.appendChild(tbody);
       pair.appendChild(t);
@@ -615,6 +626,17 @@ Red - solid - #e74c3c</pre>
   }
   $("setlist").addEventListener("change", useList);
   $("setlist").addEventListener("paste", function () { setTimeout(useList, 0); });
+
+  // a ? tooltip sits just under its ?, kept on screen
+  function placeTip(e) {
+    var tip = e.target.closest && e.target.closest(".tip");
+    if (!tip) return;
+    var box = tip.lastChild, r = tip.getBoundingClientRect(), w = Math.min(280, window.innerWidth - 32);
+    box.style.left = Math.max(16, Math.min(r.left, window.innerWidth - w - 16)) + "px";
+    box.style.top = (r.bottom + 4) + "px";
+  }
+  document.addEventListener("mouseover", placeTip);
+  document.addEventListener("focusin", placeTip);
 
   // ---- sets ----
   function drawSets() {
