@@ -134,7 +134,7 @@
   <p class="wide-switch"><label><input type="checkbox" id="wide-switch" checked> Use the full width</label></p>
   <h2>Discord Role Colours</h2>
   <p>A quick way to pick colours for the roles on a Discord server. Pick a colour and you can see the name on light and dark Discord side by side straight away, and how easy it is to read. When you're happy, copy the hex code and paste it into the role's colour in Server Settings &gt; Roles.</p>
-  <p>Keep a set of roles for each job, like your staff roles or a set of colour roles, and check that no two look too alike. Tick more backgrounds to compare on, or add your own if you use a custom one. This page doesn't keep your sets between visits, so copy the list under Your sets and save it somewhere else. Next time, paste it back into the same box to carry on. Your backgrounds are saved in this browser. Nothing you type leaves your browser.</p>
+  <p>Keep a set of roles for each job, like your staff roles or a set of colour roles, and check that no two look too alike. Tick more backgrounds to compare on, or add your own if you use a custom one. This page starts empty every time and doesn't keep your sets between visits, so copy the list under Your sets and save it somewhere else. Next time, paste it back into the same box to carry on. Backgrounds you add aren't kept either. Nothing you type leaves your browser.</p>
 
   <div class="rc">
     <form class="rc-form" id="rc" autocomplete="off" onsubmit="return false">
@@ -234,24 +234,11 @@ Red - solid - #e74c3c</pre>
   // the gradients in Discord's role colour picker (primary, secondary), top row then bottom row
   var GRADIENTS = [["#aa3b3b", "#ff4848"], ["#d4843d", "#ffde90"], ["#369876", "#71ff9e"], ["#4cadd0", "#b2f9ff"], ["#9e6bff", "#9fc1ff"], ["#ff5dd6", "#ff9cbf"],
                    ["#907575", "#ffcec6"], ["#9b8666", "#ffe1b4"], ["#749472", "#b3e1b9"], ["#8799ae", "#f1f7ff"], ["#826bc2", "#b7a7f1"], ["#965f7f", "#ffaadc"]];
-  var FIRST = { name: "Staff roles", roles: [
-    { name: "Mods", look: "solid", c1: "#e91e63", c2: "#9b59b6" },
-    { name: "Artists", look: "gradient", c1: "#e67e22", c2: "#f1c40f" },
-    { name: "Members", look: "solid", c1: "#3498db", c2: "#1abc9c" }
-  ] };
-  var KEY = "discord-role-colours-v2";
-
-  // the sets live only on the page (and in the list box, to copy and keep). What's saved in this
-  // browser is only which backgrounds are ticked and your own backgrounds
-  var state = { sets: [JSON.parse(JSON.stringify(FIRST))], current: 0, ticked: null, own: [] };
-  try {
-    var kept = JSON.parse(localStorage.getItem(KEY)) || {};
-    if (Array.isArray(kept.ticked)) state.ticked = kept.ticked;
-    if (Array.isArray(kept.own)) state.own = kept.own;
-  } catch (e) {}
-  if (!Array.isArray(state.ticked)) state.ticked = BACKGROUNDS.filter(function (b) { return b.on; }).map(function (b) { return b.id; });
+  // the page starts empty every time, with Light and Dark ticked. Nothing is stored: the list box is
+  // how you keep your work
+  var state = { sets: [{ name: "Set 1", roles: [] }], current: 0, own: [],
+    ticked: BACKGROUNDS.filter(function (b) { return b.on; }).map(function (b) { return b.id; }) };
   var last = 0;
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ ticked: state.ticked, own: state.own })); } catch (e) {} }
   function roles() { return state.sets[state.current].roles; }
 
   function $(id) { return document.getElementById(id); }
@@ -535,6 +522,7 @@ Red - solid - #e74c3c</pre>
     var box = $("previews"), rs = roles();
     box.textContent = "";
     if (!shown().length) { box.appendChild(el("p", "hint", "Tick a background under 'Compare on' to see a preview.")); return; }
+    if (!rs.length) { box.appendChild(el("p", "hint", "Add a role to see it here.")); return; }
     shown().forEach(function (b) {
       var wrap = el("div");
       wrap.appendChild(el("h4", "", b.name || "Background"));
@@ -573,7 +561,6 @@ Red - solid - #e74c3c</pre>
     if (document.activeElement !== $("setlist")) $("setlist").value = shareText();
     var r = roles()[last];
     $("swhint").textContent = r ? "Click one to use it for " + (r.name || "the role") + ". A colour sets its primary colour." : "Add a role first.";
-    save();
   }
   function drawRoles() {
     var box = $("roles"); box.textContent = "";
@@ -622,7 +609,6 @@ Red - solid - #e74c3c</pre>
     if (!got.sets.length) { said("Nothing found. Start each set with a SET - line, then one role per line with its hex code."); return; }
     // a SET line with no roles under it is left out, unless that's all there is
     if (count) got.sets = got.sets.filter(function (x) { return x.roles.length; });
-    got.sets.forEach(function (x) { if (!x.roles.length) x.roles.push({ name: "New role", look: "solid", c1: "#3498db", c2: "#1abc9c" }); });
     var open = state.sets[state.current] && state.sets[state.current].name;
     state.sets = got.sets;
     state.current = Math.max(0, got.sets.findIndex(function (x) { return x.name === open; }));
@@ -653,7 +639,7 @@ Red - solid - #e74c3c</pre>
   $("setpick").addEventListener("change", function () { state.current = +this.value; last = 0; drawSets(); drawRoles(); });
   $("setname").addEventListener("input", function () { state.sets[state.current].name = this.value; $("setpick").options[state.current].textContent = this.value || "Set " + (state.current + 1); $("setlist").value = shareText(); });
   function newSet(name, rs) { state.sets.push({ name: name, roles: rs }); state.current = state.sets.length - 1; last = 0; drawSets(); drawRoles(); }
-  $("newset").onclick = function () { newSet("New set", [{ name: "New role", look: "solid", c1: "#3498db", c2: "#1abc9c" }]); $("setname").select(); };
+  $("newset").onclick = function () { newSet("Set " + (state.sets.length + 1), []); $("setname").select(); };
   $("delset").onclick = function () {
     if (state.sets.length < 2) return;
     state.sets.splice(state.current, 1); state.current = Math.max(0, state.current - 1); last = 0; drawSets(); drawRoles();
