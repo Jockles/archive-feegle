@@ -340,6 +340,8 @@
 #workskin .twdm.theme-dark .reacts{background:#16181c;border-color:#2f3336;color:#e7e9ea}
 #workskin .tw.theme-dark .photos,#workskin .tw-reply.theme-dark .photos{background:#16181c;border-color:#2f3336;color:#71767b}
 #workskin .tw.theme-dark .photos span,#workskin .tw-reply.theme-dark .photos span{background:#202327}
+/* an upright video (vertical) plays between black bars, in light and dark, as on X */
+#workskin .tw .photos.video.vertical,#workskin .tw-reply .photos.video.vertical{background:#000000}
 #workskin .tw.theme-dark .link-card,#workskin .tw-reply.theme-dark .link-card,#workskin .tw-feed.theme-dark .link-card,#workskin .tw.theme-dark .link-card .link-img,#workskin .tw-reply.theme-dark .link-card .link-img,#workskin .tw-feed.theme-dark .link-card .link-img{border-color:#2f3336}
 #workskin .tw.theme-dark .link-card .link-img .img-desc,#workskin .tw-reply.theme-dark .link-card .link-img .img-desc,#workskin .tw-feed.theme-dark .link-card .link-img .img-desc{background:#16181c;color:#71767b}
 #workskin .tw.theme-dark .link-card .link-title,#workskin .tw-reply.theme-dark .link-card .link-title,#workskin .tw-feed.theme-dark .link-card .link-title{color:#e7e9ea}
