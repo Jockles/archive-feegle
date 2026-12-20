@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="../../style.css?v=62d8c9f1">
   <script src="../../theme.js?v=c50fd7c2"></script>
   <link rel="stylesheet" href="megaskin.css?v=ff858f40">
-  <link rel="stylesheet" href="css/example-profiles.css?v=2a07c2f1">
+  <link rel="stylesheet" href="css/example-profiles.css?v=35b7b6c7">
   <style>
     /* The basic profile demos show only Luca's basic lines, not the extras from his full example profile. */
     #workskin .basics .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); background-color: transparent; border-radius: 50%; }
@@ -84,6 +84,7 @@
     #workskin .bp-k-pov { color: #7b3fc4; }
     #workskin .bp-k-pfp { color: #a34a00; }
     #workskin .bp-k-alt { color: #1d7a3c; }
+    #workskin .bp-k-acc { color: #b0245a; }
   </style>
   <style>
     /* the colour key again, lighter for the dark theme (site only: AO3 can't follow the reader's theme) */
@@ -91,11 +92,13 @@
     :root[data-theme="dark"] #workskin .bp-k-pov { color: #c9a2ff; }
     :root[data-theme="dark"] #workskin .bp-k-pfp { color: #ffa866; }
     :root[data-theme="dark"] #workskin .bp-k-alt { color: #7fd99a; }
+    :root[data-theme="dark"] #workskin .bp-k-acc { color: #ff8fb8; }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) #workskin .bp-k-app { color: #8ab8ff; }
       :root:not([data-theme="light"]) #workskin .bp-k-pov { color: #c9a2ff; }
       :root:not([data-theme="light"]) #workskin .bp-k-pfp { color: #ffa866; }
       :root:not([data-theme="light"]) #workskin .bp-k-alt { color: #7fd99a; }
+      :root:not([data-theme="light"]) #workskin .bp-k-acc { color: #ff8fb8; }
     }
   </style>
 </head>
@@ -1038,7 +1041,7 @@
 <details>
 <summary>Example: every part of the address in one chat</summary>
 
-<p>A Discord chat on Ilya's phone, with Luca writing from his main profile and then from his old juniors alt:</p>
+<p>A Discord chat on Ilya's phone, with Luca writing from his main profile, his old juniors alt and his testing account:</p>
 
 <div class="mob dc pov-ilya">
   <div class="mob-body">
@@ -1074,6 +1077,17 @@
         <span class="time">Today at 6:06 PM</span><span class="hide">):</span>
       </p>
       <p class="msg in">wrong account. still me. yes or no</p>
+    </div>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca acc-testing"></span>
+      </p>
+      <p class="who pfp-luca acc-testing">
+        <span class="name pfp-luca acc-testing"><span class="hide">lucaaa (testing)</span></span>
+        <span class="dc-tag pfp-luca acc-testing"></span><span class="hide"> (</span>
+        <span class="time">Today at 6:09 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">this is my test account. ignore it</p>
     </div>
   </div>
 </div>
@@ -1113,6 +1127,17 @@
       &lt;/p&gt;
       &lt;p class="msg in"&gt;wrong account. still me. yes or no&lt;/p&gt;
     &lt;/div&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-acc">acc-testing</b>"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-acc">acc-testing</b>"&gt;
+        &lt;span class="name <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-acc">acc-testing</b>"&gt;&lt;span class="hide"&gt;lucaaa (testing)&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-acc">acc-testing</b>"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 6:09 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;this is my test account. ignore it&lt;/p&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
@@ -1122,9 +1147,8 @@
   <li><b class="bp-k bp-k-pov">pov-ilya</b>: <b>the phone owner</b>, on the container's top line. Automatically tells the profile to look up that pov character's look. Everyone inside shows up the way Ilya has them saved, so Luca shows up as Rookie.</li>
   <li><b class="bp-k bp-k-pfp">pfp-luca</b> and <b class="bp-k bp-k-pfp">pfp-ilya</b>: <b>the profile</b>, on the message line where you put the name or picture. Says whose profile to use.</li>
   <li><b class="bp-k bp-k-alt">alt-juniors</b>: <b>a generic alt</b>, on the message line where you put the name or picture next to <code>pfp-luca</code>. Overrides the other options and tells the app to look up the alt-profile. Ilya has this alt saved as Firstborn Son, which is explained in the next part.</li>
+  <li><b class="bp-k bp-k-acc">acc-testing</b>: <b>an extra account</b>, on the message line where you put the name or picture next to <code>pfp-luca</code>. Overrides the other options and tells the app to look up the specific acc-profile, so Luca's testing account has its own name and purple text.</li>
 </ul>
-
-<p>An extra account (<code>acc-</code>) goes in the same place as the alt, next to <code>pfp-luca</code>.</p>
 
 </details>
 
@@ -1248,6 +1272,8 @@
 #workskin .tb .pfp.pfp-luca.acc-rpf { background-image: url(https://images.squidge.org/images/2026/12/05/Hollanov1.png); }
 #workskin .tb .handle.pfp-luca.acc-rpf::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-4.png); padding-right: 3.95em; }
 #workskin .tb .handle.pfp-luca.acc-rpf::after { content: "rink-rivals-rpf"; }
+/* Luca's extra Discord account: acc-testing */
+#workskin .dc .name.pfp-luca.acc-testing::before { content: "lucaaa (testing)"; }
 #workskin .mob.twdm.pov-luca { background: linear-gradient(#72fa78, #008e00); }
 #workskin div.mob.twdm.pov-luca .mob-sys, #workskin div.mob.twdm.pov-luca .edited, #workskin div.mob.twdm.pov-luca .status { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
 #workskin div.mob.twdm.pov-luca .mob-sys { margin-left: auto; margin-right: auto; }
@@ -1257,7 +1283,11 @@
 #workskin div.mob.twdm.theme-dark.pov-luca .footer, #workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }
 /* Luca: extra additions */
 #workskin .dc.pov-ilya .name.pfp-luca.alt-juniors::before { content: "Firstborn Son"; }
-#workskin .twc12 .handle.pfp-luca.alt-juniors.acc-fandom::after, #workskin .twc16 .handle.pfp-luca.alt-juniors.acc-fandom::after { content: "EismannFanAcc"; }</code></pre>
+#workskin .twc12 .handle.pfp-luca.alt-juniors.acc-fandom::after, #workskin .twc16 .handle.pfp-luca.alt-juniors.acc-fandom::after { content: "EismannFanAcc"; }
+#workskin .dc .who.pfp-luca.acc-testing,
+#workskin .dc .chat-name.pfp-luca.acc-testing { color: #9b59b6; }
+#workskin .dc.theme-dark .who.pfp-luca.acc-testing,
+#workskin .dc.theme-dark .chat-name.pfp-luca.acc-testing { color: #c39bd3; }</code></pre>
 </details>
 </div>
   </div>
