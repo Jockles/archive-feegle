@@ -7,7 +7,7 @@
 //     (mode "pic" for a picture, or "circle" for a circle with a colour and initials; empty ini means the profile's own),
 //   namecoldark (the name colour in dark mode, or empty for the same as namecol),
 //   dccol (a colour, or empty for none), dccoldark (Discord's colour in dark mode, or empty for the same), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
-//   saved: [{owner, as, pic, ini, col}] (what they're saved as on someone's phone, with an optional picture, or initials and a circle colour), accounts: [{acc, app, pic, name, handle, sq}],
+//   saved: [{owner, as, pic, ini, col}] (what they're saved as on someone's phone, with an optional picture, or initials and a circle colour), accounts: [{acc, app, pic, name, handle, sq, namecol, namecoldark}] (namecol: a WhatsApp or Discord account's own name colour),
 //   tbchecks ("", "2", "4", "6", "8", "10" or "12" Tumblr checkmarks; an extra Tumblr's checks is "" for the same, "0" for none, or a number),
 //   alts: [{n, mode, pic, col, ini, name, handle, namecol, namecoldark, pre, email, dccol, dccoldark, dctag, dctagemoji, dctagpic,
 //     apps: {tw: {mode, pic, col, ini, name, handle}, ...} (the alt different on one app, like the main apps),
@@ -559,6 +559,16 @@
         if (e.a.key === "gm" && h(x.handle)) out.push("#workskin .email" + k + "::after { content: " + str(h(x.handle)) + "; }");
       });
       share(function (e) { return e.a.key === "gm" ? "" : h(e.x.handle); }, ".handle" + k + "::after", function (hh) { return "content: " + str(hh) + ";"; });
+      // a WhatsApp or Discord account's own name colour, light and dark, like a generic alt's
+      g.list.forEach(function (e) {
+        var ak = e.a.key;
+        if ((ak !== "wa" && ak !== "dc") || !use(ak)) return;
+        [["", t(e.x.namecol)], [".theme-dark", hex(e.x.namecol) ? t(e.x.namecoldark) : ""]].forEach(function (c) {
+          if (!hex(c[1])) return;
+          var w = "#workskin ." + ak + c[0];
+          out.push(w + " .who" + k + ", " + (ak === "wa" ? w + " .quote:has(" + k + ") b" : w + " .chat-name" + k) + " { color: " + c[1] + "; }");
+        });
+      });
       if (!out.length) return;
       var labels = g.list.map(function (e) { return e.a.label; });
       var what = g.list.length === 1 && g.list[0].a.key === "gm" ? "email address" : (labels.length > 1 ? labels.slice(0, -1).join(", ") + " and " + labels[labels.length - 1] : labels[0]) + " account";
@@ -802,6 +812,11 @@
       if (mw && prop(body, "color")) { d["wacol" + (mw[1] ? "dark" : "")] = prop(body, "color"); if (mw[1] && d.wacoldark === d.wacol) d.wacoldark = ""; return; }
       if (/\.who\.|\.dc-name\./.test(first) && prop(body, "color")) {
         var dark = /\.theme-dark /.test(first) ? "dark" : "";
+        // an extra account's colour stays with that account, on each app it's written for
+        if (acc) {
+          ["wa", "dc"].forEach(function (ak) { if (sels.some(function (x) { return x.indexOf("#workskin ." + ak + " ") === 0 || x.indexOf("#workskin ." + ak + ".") === 0; })) account(acc, ak)["namecol" + dark] = prop(body, "color"); });
+          return;
+        }
         if (/\.wa(\.theme-dark)? \.who\./.test(first)) d["namecol" + dark] = prop(body, "color"); else d["dccol" + dark] = prop(body, "color");
         return;
       }

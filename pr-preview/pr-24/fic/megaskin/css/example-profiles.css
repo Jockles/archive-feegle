@@ -62,6 +62,8 @@
 #workskin .tb .handle.pfp-luca.acc-rpf::after{content:"rink-rivals-rpf"}
 /* Luca's extra Discord account: acc-testing */
 #workskin .dc .name.pfp-luca.acc-testing::before{content:"lucaaa (testing)"}
+#workskin .dc .who.pfp-luca.acc-testing,#workskin .dc .chat-name.pfp-luca.acc-testing{color:#9b59b6}
+#workskin .dc.theme-dark .who.pfp-luca.acc-testing,#workskin .dc.theme-dark .chat-name.pfp-luca.acc-testing{color:#c39bd3}
 #workskin .mob.twdm.pov-luca{background:linear-gradient(#72fa78,#008e00)}
 #workskin div.mob.twdm.pov-luca .mob-sys,#workskin div.mob.twdm.pov-luca .edited,#workskin div.mob.twdm.pov-luca .status{display:table;padding:0.2em 0.6em;border-radius:8px;background-color:rgba(255,255,255,0.85);opacity:1}
 #workskin div.mob.twdm.pov-luca .mob-sys{margin-left:auto;margin-right:auto}
@@ -72,8 +74,6 @@
 /* Luca: extra additions */
 #workskin .dc.pov-ilya .name.pfp-luca.alt-juniors::before{content:"Firstborn Son"}
 #workskin .twc12 .handle.pfp-luca.alt-juniors.acc-fandom::after,#workskin .twc16 .handle.pfp-luca.alt-juniors.acc-fandom::after{content:"EismannFanAcc"}
-#workskin .dc .who.pfp-luca.acc-testing,#workskin .dc .chat-name.pfp-luca.acc-testing{color:#9b59b6}
-#workskin .dc.theme-dark .who.pfp-luca.acc-testing,#workskin .dc.theme-dark .chat-name.pfp-luca.acc-testing{color:#c39bd3}
 /* PROFILE: Stan */
 #workskin .pfp.pfp-stan{background-image:url(https://images.squidge.org/images/2026/12/05/stanpfp.png)}
 #workskin .wa .who.pfp-stan,#workskin .wa .quote:has(.pfp-stan) b,#workskin .dc .who.pfp-stan,#workskin .dc .chat-name.pfp-stan{color:#d2782a}

@@ -27,7 +27,7 @@
   <script src="../../theme.js?v=c50fd7c2"></script>
   <script src="wide.js?v=1"></script>
   <link rel="stylesheet" href="megaskin.css?v=cbc89121">
-  <link rel="stylesheet" href="css/example-profiles.css?v=35b7b6c7" id="examples-file">
+  <link rel="stylesheet" href="css/example-profiles.css?v=6d81c7e4" id="examples-file">
   <style id="examples"></style>
   <link rel="stylesheet" href="tutorial.css?v=17">
   <style id="live-profile"></style>
@@ -314,7 +314,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=43"></script>
+<script src="profile-css.js?v=44"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -753,6 +753,11 @@ Tutorial([
       '<label>App</label><select class="ac-app">' + APPS.map(function (a) { return '<option value="' + a.key + '">' + a.label + '</option>'; }).join("") + '</select>' +
       '<label>Picture link</label><input type="url" class="ac-pic" placeholder="https://...">' +
       '<div class="ac-for" data-apps="imsg wa gr tw ig gm dc fb"><label>Name</label><input type="text" class="ac-dname"></div>' +
+      '<div class="ac-for" data-apps="wa dc"><label><input type="checkbox" class="ac-ncon"> Different name colour</label>' +
+      '<div class="ac-pair"><div class="pm-pair"><table><thead><tr><th></th><th>Light</th><th>Dark</th></tr></thead><tbody>' +
+      '<tr><th>Colour</th><td><input type="color" class="ac-nc pr-l" aria-label="Name colour for this account"></td><td><input type="color" class="ac-ncd pr-d" aria-label="Name colour for this account in dark mode"></td></tr>' +
+      '<tr><th>Example</th><td><b class="pr-ex pr-exl"></b></td><td><b class="pr-ex pr-exd"></b></td></tr></tbody></table>' +
+      '<label><input type="checkbox" class="ac-ncdon pr-on"> Different in dark mode</label></div></div></div>' +
       '<div class="ac-for" data-apps="tw ig tb dc rd"><label>Handle</label><input type="text" class="ac-handle ac-h1"></div>' +
       '<div class="ac-for" data-apps="gm"><label>Email address</label><input type="text" class="ac-email"></div>' +
       '<div class="ac-for" data-apps="tw ig"><label>Blue tick</label><select class="ac-tick"><option value="">Same as their main account</option><option value="yes">Yes</option><option value="no">No</option></select>' +
@@ -763,6 +768,8 @@ Tutorial([
       '<p><button type="button">Remove this account</button></p>';
     d.querySelector(".ac-name").value = acc || "";
     labelIn(d.querySelector(".ac-labelpick"), d.querySelector(".ac-label"));
+    d.querySelector(".ac-nc").value = d.querySelector(".ac-ncd").value = $("namecol").value;
+    linkPair(d.querySelector(".ac-pair .pm-pair"));
     if (app) d.querySelector(".ac-app").value = app;
     d.querySelector("button").onclick = function () { d.remove(); update(); };
     $("accts").appendChild(d);
@@ -773,6 +780,8 @@ Tutorial([
     Array.prototype.forEach.call(d.querySelectorAll(".ac-for"), function (x) { x.hidden = x.dataset.apps.split(" ").indexOf(app) < 0; });
     var n = slugify(d.querySelector(".ac-name").value);
     d.querySelector("summary").innerHTML = (n ? "acc-" + esc(n) : "New account") + ' <span class="hint">(' + esc(a ? a.label : "") + ")</span>";
+    d.querySelector(".ac-pair").hidden = !d.querySelector(".ac-ncon").checked;
+    pairShow(d.querySelector(".ac-pair .pm-pair"), d.querySelector(".ac-dname").value.trim() || $("name").value);
   }
   $("addacct").onclick = function () { addAcct(); update(); };
   function accounts() {
@@ -848,7 +857,9 @@ Tutorial([
           pic: d.querySelector(".ac-pic").value, name: on(".ac-dname") ? d.querySelector(".ac-dname").value : "",
           handle: app === "gm" ? d.querySelector(".ac-email").value : on(".ac-handle") ? d.querySelector(".ac-handle").value : "",
           sq: on(".ac-sq") && d.querySelector(".ac-sq").checked, tick: on(".ac-tick") ? d.querySelector(".ac-tick").value : "", lock: on(".ac-lock") ? d.querySelector(".ac-lock").value : "",
-          twlabel: (lba = app === "tw" ? labelOut(d.querySelector(".ac-labelpick"), d.querySelector(".ac-label")) : undefined) && lba.text, twlabelicon: lba && lba.icon, checks: on(".ac-checks") ? d.querySelector(".ac-checks").value : "" };
+          twlabel: (lba = app === "tw" ? labelOut(d.querySelector(".ac-labelpick"), d.querySelector(".ac-label")) : undefined) && lba.text, twlabelicon: lba && lba.icon, checks: on(".ac-checks") ? d.querySelector(".ac-checks").value : "",
+          namecol: on(".ac-ncon") && d.querySelector(".ac-ncon").checked ? d.querySelector(".ac-nc").value : "",
+          namecoldark: on(".ac-ncon") && d.querySelector(".ac-ncon").checked && d.querySelector(".ac-ncdon").checked ? d.querySelector(".ac-ncd").value : "" };
       }),
       alts: altList(),
       walls: walls(),
@@ -1140,6 +1151,9 @@ Tutorial([
       var a = $("accts").lastChild;
       a.querySelector(".ac-pic").value = x.pic || ""; a.querySelector(".ac-dname").value = x.name || "";
       a.querySelector(x.app === "gm" ? ".ac-email" : ".ac-handle").value = x.handle || ""; a.querySelector(".ac-sq").checked = !!x.sq; a.querySelector(".ac-tick").value = x.tick || ""; a.querySelector(".ac-lock").value = x.lock || ""; labelIn(a.querySelector(".ac-labelpick"), a.querySelector(".ac-label"), x.twlabel, x.twlabelicon); a.querySelector(".ac-checks").value = x.checks || "";
+      var nc = /^#[0-9a-f]{6}$/i.test(x.namecol || ""), ncd = nc && /^#[0-9a-f]{6}$/i.test(x.namecoldark || "");
+      a.querySelector(".ac-ncon").checked = nc; a.querySelector(".ac-nc").value = nc ? x.namecol : $("namecol").value;
+      a.querySelector(".ac-ncdon").checked = ncd; a.querySelector(".ac-ncd").value = ncd ? x.namecoldark : a.querySelector(".ac-nc").value;
     });
     Array.prototype.forEach.call(document.querySelectorAll("#walls .wl"), function (el) {
       var w = d.walls[el.dataset.app] || { mode: "" };
