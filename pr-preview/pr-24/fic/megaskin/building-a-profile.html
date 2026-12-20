@@ -1004,17 +1004,17 @@
   <li><strong>More dots beat fewer dots.</strong> Count the dots before the <code>{</code>. Each dot is one more level of detail. <code>.name.pfp-luca</code> has two and <code>.tw .name.pfp-luca</code> has three, so the tweet line wins.</li>
   <li><strong>Same dots, the later line wins.</strong> When two lines have the same number of dots, the one further down the skin wins. On Ilya's phone, <code>.pov-ilya .name.pfp-luca</code> and <code>.name.pfp-luca.alt-juniors</code> both have three. The saved-as line comes later in Luca's profile, so he's still "Rookie" on Ilya's phone, even as <code>alt-juniors</code>. So if Ilya saved Luca’s old juniors number under a different name, that needs a line with one more dot than either of those: both the phone and the alt together, <code>.pov-ilya .name.pfp-luca.alt-juniors</code>. With four dots it beats both of the others, so only Luca’s juniors account gets that name on Ilya’s phone. (Luca’s “Firstborn Son” line, in <a href="#advanced">Advanced profile options</a>, does exactly this for Discord.)</li>
 </ul>
-<p>Some of the address comes from the box, and some you write yourself:</p>
+<p>Some of the address comes from the container, and some comes from the line where you write the message:</p>
 <table class="bp-table">
-  <thead><tr><th>Part of the address</th><th>Where it goes</th><th>What it does</th></tr></thead>
+  <thead><tr><th>Part of the address</th><th>Where you write it</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td>The app, like <code>tw</code> or <code>ig</code></td><td>The box's top line: <code>&lt;div class="mob tw"&gt;</code></td><td>Automatically tells the profile to look up that app's look (a profile part that has <code>.tw</code> ). Every message inside uses that app's look.</td></tr>
-    <tr><td>The phone owner, like <code>pov-ilya</code></td><td>The box's top line: <code>&lt;div class="mob dc pov-ilya"&gt;</code></td><td>Automatically tells the profile to look up that pov character's look (a profile part that has <code>.pov-ilya</code> ). Everyone inside shows up the way Ilya has them saved.</td></tr>
-    <tr><td>A generic alt, like <code>alt-juniors</code></td><td>On the name or picture, next to <code>pfp-luca</code></td><td>Overrides the other options and tells the app to look up the alt-profile</td></tr>
-    <tr><td>An extra account, like <code>acc-burner</code></td><td>On the name or picture, next to <code>pfp-luca</code></td><td>Overrides the other options and tells the app to look up the specific acc-profile</td></tr>
+    <tr><td>The app, like <code>tw</code> or <code>ig</code></td><td>On the container's top line: <code>&lt;div class="mob tw"&gt;</code></td><td>Automatically tells the profile to look up that app's look (a profile part that has <code>.tw</code> ). Every message inside uses that app's look.</td></tr>
+    <tr><td>The phone owner, like <code>pov-ilya</code></td><td>On the container's top line: <code>&lt;div class="mob dc pov-ilya"&gt;</code></td><td>Automatically tells the profile to look up that pov character's look (a profile part that has <code>.pov-ilya</code> ). Everyone inside shows up the way Ilya has them saved.</td></tr>
+    <tr><td>A generic alt, like <code>alt-juniors</code></td><td>On the message line, on the name or picture, next to <code>pfp-luca</code></td><td>Overrides the other options and tells the app to look up the alt-profile</td></tr>
+    <tr><td>An extra account, like <code>acc-burner</code></td><td>On the message line, on the name or picture, next to <code>pfp-luca</code></td><td>Overrides the other options and tells the app to look up the specific acc-profile</td></tr>
   </tbody>
 </table>
-<p>The box's top line makes the profile look for those settings for every message inside it, so you never write <code>tw</code> or <code>pov-ilya</code> on a name. Alts and accounts can change from one message to the next within a container, so they go on each name and picture that needs them.</p>
+<p>Whatever is on the container's top line counts for every message inside it, so you never write <code>tw</code> or <code>pov-ilya</code> on a name. Alts and accounts can change from one message to the next, so they go on each name and picture that needs them.</p>
 
 <h3 id="advanced">Advanced Profile Options</h3>
 <p>The above is relevant if you want to do things that combine various of the settings in a weird way. There’s no space in the Profile Maker to make super specific profiles, but they’re technically possible, and so there’s space at the bottom to manually add extra hyper-specific options. Luca’s ‘pov-ilya alt-juniors’ option described above is an example of this. 99% of people won’t need an option that specific, but it’s possible if you want it. This also lets you combine alt- with acc- profile options, if you want, as long as you remember to add both the acc- and alt- profile names in the html when you do.</p>
