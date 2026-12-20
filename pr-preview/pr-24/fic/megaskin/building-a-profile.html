@@ -78,6 +78,25 @@
     #workskin .tw .label.pfp-scorebot::after { content: "Automated"; background-image: url(https://images.squidge.org/images/2026/12/15/tw-label-robot.png); }
     /* special characters: the An Táin flair, for this page only */
     #workskin .basics.flair-ireland .label.pfp-luca::after { content: "An T\E1 in"; }
+    /* the colour key in the "every part of the address" example: bold plus a colour for each part */
+    #workskin .bp-k { font-weight: bold; }
+    #workskin .bp-k-app { color: #1f5fbf; }
+    #workskin .bp-k-pov { color: #7b3fc4; }
+    #workskin .bp-k-pfp { color: #a34a00; }
+    #workskin .bp-k-alt { color: #1d7a3c; }
+  </style>
+  <style>
+    /* the colour key again, lighter for the dark theme (site only: AO3 can't follow the reader's theme) */
+    :root[data-theme="dark"] #workskin .bp-k-app { color: #8ab8ff; }
+    :root[data-theme="dark"] #workskin .bp-k-pov { color: #c9a2ff; }
+    :root[data-theme="dark"] #workskin .bp-k-pfp { color: #ffa866; }
+    :root[data-theme="dark"] #workskin .bp-k-alt { color: #7fd99a; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #workskin .bp-k-app { color: #8ab8ff; }
+      :root:not([data-theme="light"]) #workskin .bp-k-pov { color: #c9a2ff; }
+      :root:not([data-theme="light"]) #workskin .bp-k-pfp { color: #ffa866; }
+      :root:not([data-theme="light"]) #workskin .bp-k-alt { color: #7fd99a; }
+    }
   </style>
 </head>
 <body>
@@ -1015,6 +1034,99 @@
   </tbody>
 </table>
 <p>Whatever is on the container's top line counts for every message inside it, so you never write <code>tw</code> or <code>pov-ilya</code> on a name. Alts and accounts can change from one message to the next, so they go on each name and picture that needs them.</p>
+
+<details>
+<summary>Example: every part of the address in one chat</summary>
+
+<p>A Discord chat on Ilya's phone, with Luca writing from his main profile and then from his old juniors alt:</p>
+
+<div class="mob dc pov-ilya">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <p class="who pfp-luca">
+        <span class="name pfp-luca"><span class="hide">Rookie</span></span>
+        <span class="dc-tag pfp-luca"></span><span class="hide"> (</span>
+        <span class="time">Today at 6:02 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">are you coming to practice tomorrow</p>
+    </div>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="name pfp-ilya"><span class="hide">Ilya</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Today at 6:05 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">who is asking</p>
+    </div>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca alt-juniors"></span>
+      </p>
+      <p class="who pfp-luca alt-juniors">
+        <span class="name pfp-luca alt-juniors"><span class="hide">Firstborn Son</span></span>
+        <span class="dc-tag pfp-luca alt-juniors"></span><span class="hide"> (</span>
+        <span class="time">Today at 6:06 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">wrong account. still me. yes or no</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob <b class="bp-k bp-k-app">dc</b> <b class="bp-k bp-k-pov">pov-ilya</b>"&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp <b class="bp-k bp-k-pfp">pfp-luca</b>"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who <b class="bp-k bp-k-pfp">pfp-luca</b>"&gt;
+        &lt;span class="name <b class="bp-k bp-k-pfp">pfp-luca</b>"&gt;&lt;span class="hide"&gt;Rookie&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag <b class="bp-k bp-k-pfp">pfp-luca</b>"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 6:02 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;are you coming to practice tomorrow&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp <b class="bp-k bp-k-pfp">pfp-ilya</b>"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who <b class="bp-k bp-k-pfp">pfp-ilya</b>"&gt;
+        &lt;span class="name <b class="bp-k bp-k-pfp">pfp-ilya</b>"&gt;&lt;span class="hide"&gt;Ilya&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag <b class="bp-k bp-k-pfp">pfp-ilya</b>"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 6:05 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;who is asking&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-alt">alt-juniors</b>"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-alt">alt-juniors</b>"&gt;
+        &lt;span class="name <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-alt">alt-juniors</b>"&gt;&lt;span class="hide"&gt;Firstborn Son&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-alt">alt-juniors</b>"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 6:06 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;wrong account. still me. yes or no&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The key:</p>
+<ul>
+  <li><b class="bp-k bp-k-app">dc</b>: <b>the app</b>, on the container's top line. Automatically tells the profile to look up that app's look. Every message inside uses that app's look.</li>
+  <li><b class="bp-k bp-k-pov">pov-ilya</b>: <b>the phone owner</b>, on the container's top line. Automatically tells the profile to look up that pov character's look. Everyone inside shows up the way Ilya has them saved, so Luca shows up as Rookie.</li>
+  <li><b class="bp-k bp-k-pfp">pfp-luca</b> and <b class="bp-k bp-k-pfp">pfp-ilya</b>: <b>the profile</b>, on the message line where you put the name or picture. Says whose profile to use.</li>
+  <li><b class="bp-k bp-k-alt">alt-juniors</b>: <b>a generic alt</b>, on the message line where you put the name or picture next to <code>pfp-luca</code>. Overrides the other options and tells the app to look up the alt-profile. Ilya has this alt saved as Firstborn Son, which is explained in the next part.</li>
+</ul>
+
+<p>An extra account (<code>acc-</code>) goes in the same place as the alt, next to <code>pfp-luca</code>.</p>
+
+</details>
 
 <h3 id="advanced">Advanced Profile Options</h3>
 <p>The above is relevant if you want to do things that combine various of the settings in a weird way. There’s no space in the Profile Maker to make super specific profiles, but they’re technically possible, and so there’s space at the bottom to manually add extra hyper-specific options. Luca’s ‘pov-ilya alt-juniors’ option described above is an example of this. 99% of people won’t need an option that specific, but it’s possible if you want it. This also lets you combine alt- with acc- profile options, if you want, as long as you remember to add both the acc- and alt- profile names in the html when you do.</p>
