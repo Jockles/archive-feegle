@@ -96,6 +96,8 @@
 /* flex, so the name line looks the same with its parts on one line or on several */
 #workskin .dc .who{display:flex;flex-wrap:wrap;align-items:baseline;margin:0;font-size:0.875rem;font-weight:600;line-height:1.25rem;word-wrap:break-word}
 #workskin .dc .msg{margin:0;padding:0;font-size:0.875rem;line-height:1.25rem;word-wrap:break-word}
+/* Discord has no bubbles: pictures and videos keep their own Discord sizes */
+#workskin .dc .msg.msg.msg:has(>.photos),#workskin .dc .msg.msg.msg.photos{width:auto}
 #workskin .dc p.msg{white-space:break-spaces}
 #workskin .dc .time,#workskin .dc .edited{margin-left:0.25rem;font-size:0.688rem;font-weight:normal;line-height:1.25rem;white-space:nowrap}
 /* the round picture: a plain Discord blue circle, a colour from colour1 to colour10, or a pfp span inside it.

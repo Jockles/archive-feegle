@@ -7,8 +7,8 @@
   <title>Megaskin, Chapter 7: WhatsApp CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=1f3a0956" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=fbd426df" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=c1aec74f" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=f29e1a01" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -268,7 +268,7 @@
 #workskin .wa .msgbar.typed .wa-placeholder { white-space: normal; color: #111b21; }
 #workskin .wa .footer &gt; .send { position: absolute; right: 0.6em; top: 50%; margin-top: -1.2em; width: 2.4em; height: 2.4em; line-height: 2.4em; border-radius: 50%; color: #ffffff; text-align: center; }
 
-#workskin .wa .msgbar .cursor { display: inline-block; width: 0.2em; padding: 0; }</code></pre>
+#workskin .wa .msgbar .cursor { display: inline-block; width: 0.2em; padding: 0; vertical-align: -0.05em; }</code></pre>
 
 <p>Every span in the bar is a table cell, which would make a flashing <code>cursor</code> (from the core) a cell of its own and stretch the bar. The second rule keeps it a thin box in the line of words.</p>
 
@@ -677,11 +677,10 @@
 
 <h4 id="s7-6-4">7.6.4 Link Cards</h4>
 
-<pre><code>#workskin .wa .msg.share,
-#workskin .wa .msg.gallery {
-  width: 80%;
-  padding: 0.25em 0.25em 0.3em 0.25em;
-}
+<pre><code>#workskin .wa .msg.share { width: 80%; }
+
+#workskin .wa .msg.share,
+#workskin .wa .msg.gallery { padding: 0.25em 0.25em 0.3em 0.25em; }
 
 #workskin .wa .link-card {
   display: block;
@@ -701,7 +700,11 @@
   margin-right: 0.4em;
 }</code></pre>
 
-<p>A bubble with a link card or photos in it is a fixed <code>80%</code> wide, with very little padding, so the card nearly fills it.</p>
+<p>A bubble with a link card in it is a fixed <code>80%</code> wide, with very little padding, so the card nearly fills it. A bubble with photos or a video in it is as wide as the widest text bubble instead (see <a href="core-css.html#s3-10-4">Picture and Video Messages</a>), with the same side padding as text and the photos pulled out over it:</p>
+
+<pre><code>#workskin .wa .msg.msg.gallery { padding-left: 0.6em; padding-right: 0.6em; }
+
+#workskin .wa .msg.gallery &gt; .photos { margin-left: -0.35em; margin-right: -0.35em; }</code></pre>
 
 <details>
 <summary>Options: taller or shorter previews</summary>

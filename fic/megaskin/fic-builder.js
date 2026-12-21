@@ -2865,11 +2865,11 @@
     var k = m.link, L = [];
     var btns = (m.linkInfo !== false ? '<span class="ic ic-info"></span>' : "") + (m.linkShare !== false ? '<span class="ic ic-share"></span>' : "");
     if (btns) L.push('<p class="igdm-post-btns">' + btns + "</p>");
-    // older work had the hidden name inside the title, a picture in words as plain words, and the title always there: it keeps them
+    // older work had the hidden name inside the title (and once a picture in words as plain words), and the title always there: it keeps them
     if (k.oldLabel) {
       var u = picUrl(k.img || "");
       if (u) L.push('<p class="link-img"><img src="' + esc(u) + '" alt="' + esc(t(k.alt)) + '"></p>');
-      else if (t(k.imgdesc)) L.push('<p class="link-img text">[' + esc(t(k.imgdesc)) + "]</p>");
+      else if (t(k.imgdesc)) L.push(k.oldText ? '<p class="link-img text">[' + esc(t(k.imgdesc)) + "]</p>" : '<p class="link-img"><span class="img-desc">[' + esc(t(k.imgdesc)) + "]</span></p>");
       L.push('<p class="link-title">' + (name ? hideLabel(name) : "") + esc(t(k.title)) + "</p>");
       L.push('<p class="link-url">' + esc(t(k.url).replace(/^https?:\/\//, "").replace(/\/.*$/, "")) + "</p>");
     } else {
@@ -7158,7 +7158,8 @@
     if (is(ks[0], "p.link-img")) {
       var im = ks.shift(), img = im.querySelector("img");
       if (img) { m.link.img = img.getAttribute("src"); m.link.alt = img.getAttribute("alt") || ""; }
-      else if (im.classList.contains("text")) m.link.imgdesc = words(im).replace(/^\[|\]$/g, "");
+      else if (im.classList.contains("text")) { m.link.imgdesc = words(im).replace(/^\[|\]$/g, ""); m.link.oldText = true; }
+      else if (is(kids(im)[0], "span.img-desc") && kids(im).length === 1) m.link.imgdesc = words(im).replace(/^\[|\]$/g, "");
       else no();
     }
     var ti = ks.shift(), ur = ks.shift(); if (!is(ti, "p.link-title") || !is(ur, "p.link-url") || ks.length) no();
