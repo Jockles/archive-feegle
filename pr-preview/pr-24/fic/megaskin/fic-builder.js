@@ -719,7 +719,7 @@
       last = out ? "" : who;
       var label = b.group && !out ? "" : hideLabel(nameOf(c));
       // a reply: "Ilya replied" (unless it's taken off), then the message it answers, faded, in the colour of whoever sent it
-      var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo && char(x.from); })[0];
+      var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo && char(x.from); })[0] || extQuote(m);
       if (q && !m.call) {
         if (!m.noReplyLine) body.push('<p class="reply ' + side + '">' + esc(t(m.replyLine) || (out ? "You replied" : nameOf(c) + " replied")) + "</p>");
         body.push(imsgQuote(q, q.from === b.pov ? "out" : "in"));
@@ -2832,6 +2832,8 @@
     return { name: name, link: k };
   }
   // what a reply quotes: the words, or what was sent, cut short when it's long
+  // a reply to a message that isn't in the chat (from before it starts): who sent it and its words, quoted like any other
+  function extQuote(m) { return m.replyTo === "ext" && char(m.qWho) && t(m.qText) ? { id: "ext", from: m.qWho, text: m.qText, photos: [], voice: "", call: "", vidMode: "", link: null } : null; }
   // what kind of message it is, when it isn't words: for the Replying-to list and the quote
   function msgKindWord(q) { return q.call ? "call" : t(q.voice) ? "voice message" : q.vidMode ? "video" : q.photos.length ? "photo" : hasLink(q) ? "link" : ""; }
   // an iMessage reply's quote: a small faded copy of the first picture (or its words), with a play button for a video still, or else the words
@@ -4358,7 +4360,7 @@
   function kindsFor(b, bi, mi, m) {
     var P = "blocks." + bi + ".msgs." + mi, ty = b.type, wa = ty === "wa", dm = ty === "twdm", ig = ty === "igdm", dc = isDc(b), gr = ty === "gr", fbm = ty === "fbm";
     var imsg = !wa && !dm && !ig && !dc && !gr && !fbm, me = m.from === b.pov, KS = [];
-    var replyTo = function (m) { var q = b.msgs.filter(function (x) { return x.id === m.replyTo; })[0]; return q ? nameOf(char(q.from)) + ": " + cut(q.text, 30) : ""; };
+    var replyTo = function (m) { if (m.replyTo === "ext") return (char(m.qWho) ? nameOf(char(m.qWho)) + ": " : "") + cut(m.qText, 30); var q = b.msgs.filter(function (x) { return x.id === m.replyTo; })[0]; return q ? nameOf(char(q.from)) + ": " + cut(q.text, 30) : ""; };
     // who's talking: the main profile, or one of their alts or extra accounts
     var sc = char(m.from), asOpts = sc ? asOptions(sc, dc ? "dc" : ty) : [];
     if (asOpts.length) KS.push({ k: "as", at: "as", inline: field(P + ".as", "", { aria: "Talking as", type: "select", re: true, wrap: true, options: asOpts }) });
@@ -4461,7 +4463,7 @@
     }, function (m) { return m.reacts.map(function (r) { return r.emoji; }).join(" "); }));
     if (imsg) { KS[KS.length - 1].at = "above"; KS[KS.length - 1].init = function (m) { m.reacts = [{ by: b.pov, emoji: "" }]; }; }
     if (wa) KS.push({ k: "fwd", label: "Forwarded", at: "above", plain: "fwd" });
-    if (!fbm) KS.push({ k: "reply", label: "Reply", at: "above", keys: ["replyTo", "noReplyLine", "replyLine"], has: function (m) { return !!m.replyTo; }, sum: replyTo,
+    if (!fbm) KS.push({ k: "reply", label: "Reply", at: "above", keys: ["replyTo", "noReplyLine", "replyLine", "qWho", "qText"], has: function (m) { return !!m.replyTo; }, sum: replyTo,
       body: function () { return replyField(b, P, mi) + (imsg && m.replyTo ? '<div class="fb-row">' + field(P + ".noReplyLine", "'Replied' line above it", { type: "check", inv: true }) + field(P + ".replyLine", "", { ph: me ? "You replied" : nameOf(char(m.from)) + " replied" }) + "</div>" +
         field(P + ".noThread", "Curved line from the quote to the reply", { type: "check", inv: true }) : ""); } });
     if (imsg) KS.push({ k: "sms", label: "Green SMS bubble", at: "in", plain: "sms" });
@@ -4784,9 +4786,12 @@
   // pick an earlier message to reply to (WhatsApp and Twitter/X DMs)
   function replyField(b, P, mi) {
     var earlier = b.msgs.slice(0, mi).filter(function (x) { return char(x.from) && !x.call; }); // a call can't be replied to
-    return field(P + ".replyTo", "Replying to", { type: "select", options: [["", "Not a reply"]].concat(earlier.map(function (x) {
+    var ext = b.type === "imsg"; // (a message from before the chat starts: iMessage for now)
+    return field(P + ".replyTo", "Replying to", { type: "select", re: ext, options: [["", "Not a reply"]].concat(earlier.map(function (x) {
       var t = plain(x.text).trim() || "(" + (msgKindWord(x) || "photo") + ")"; return [x.id, nameOf(char(x.from)) + ": " + (t.length > 40 ? t.slice(0, 40) + "..." : t)];
-    })) });
+    }), ext ? [["ext", "A message not shown here"]] : []) }) +
+      (ext && b.msgs[mi].replyTo === "ext" ? '<div class="fb-acct">' + field(P + ".qWho", "Who sent it", { type: "select", re: true, options: [["", "Pick someone"]].concat(castOptions()) }) +
+        field(P + ".qText", "What it said", { ph: "see you at the rink" }) + "</div>" : "");
   }
   // pick one of a profile's extra accounts on this app (only shown when they have one)
   function accField(path, c, app) {
@@ -6462,8 +6467,9 @@
       if (!pend) return;
       if (!pend.quote) no();
       var mine = x.from === b.pov, q = b.msgs.slice().reverse().filter(function (y) { return char(y.from) && y !== x && (y.from === b.pov ? "out" : "in") === pend.quote.side && imsgQuoteKey(y) === pend.quote.text; })[0];
-      if (!q) no();
-      x.replyTo = q.id;
+      // a quote of nothing in the chat: a message from before it starts (who sent it is found at the end, from its side)
+      if (!q && /^pic:/.test(pend.quote.text)) no();
+      if (q) x.replyTo = q.id; else { x.replyTo = "ext"; x.qText = pend.quote.text; x.qSide = pend.quote.side; }
       if (pend.line == null) x.noReplyLine = true;
       if (!pend.thread) x.noThread = true; else if (pend.thread !== pend.quote.side) no();
       else { if (pend.side !== (mine ? "out" : "in")) no(); if (pend.line !== (mine ? "You replied" : nameOf(char(x.from)) + " replied")) x.replyLine = pend.line; }
@@ -6530,6 +6536,7 @@
       else { m.text = textBack(ns); m.sms = cl.contains("sms"); }
       b.msgs.push(m); answer(m);
     });
+    b.msgs.forEach(function (x) { if (!x.qSide) return; var w = x.qSide === "out" ? char(b.pov) : others(b)[0] || S.cast.filter(function (c) { return c.id !== b.pov; })[0]; if (!w) no(); x.qWho = w.id; delete x.qSide; });
     mine.forEach(function (x) { x.from = (char(b.pov) || no()).id; });
     if (callers.length) {
       var co = others(b), hn = ks[0].querySelector(".name[class*=pfp-]"), hs = hn && hn.className.match(/(?:^|\s)pfp-([a-z0-9-]+)/);
