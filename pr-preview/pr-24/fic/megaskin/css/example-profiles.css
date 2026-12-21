@@ -65,9 +65,7 @@
 #workskin .dc .who.pfp-luca.acc-testing,#workskin .dc .chat-name.pfp-luca.acc-testing{color:#9b59b6}
 #workskin .dc.theme-dark .who.pfp-luca.acc-testing,#workskin .dc.theme-dark .chat-name.pfp-luca.acc-testing{color:#c39bd3}
 #workskin .mob.twdm.pov-luca{background:linear-gradient(#72fa78,#008e00)}
-#workskin div.mob.twdm.pov-luca .mob-sys,#workskin div.mob.twdm.pov-luca .edited,#workskin div.mob.twdm.pov-luca .status{display:table;padding:0.2em 0.6em;border-radius:8px;background-color:rgba(255,255,255,0.85);opacity:1}
-#workskin div.mob.twdm.pov-luca .mob-sys{margin-left:auto;margin-right:auto}
-#workskin div.mob.twdm.pov-luca .edited.out,#workskin div.mob.twdm.pov-luca .status{margin-left:auto}
+#workskin div.mob.twdm.pov-luca .mob-sys,#workskin div.mob.twdm.pov-luca .edited,#workskin div.mob.twdm.pov-luca .status{background-color:rgba(255,255,255,0.85);opacity:1}
 #workskin div.mob.twdm.theme-dark.pov-luca .mob-sys,#workskin div.mob.twdm.theme-dark.pov-luca .edited,#workskin div.mob.twdm.theme-dark.pov-luca .status{background-color:rgba(0,0,0,0.65);color:#e7e9ea}
 #workskin div.mob.twdm.pov-luca .footer,#workskin div.mob.twdm.pov-luca .nav{background-color:#ffffff}
 #workskin div.mob.twdm.theme-dark.pov-luca .footer,#workskin div.mob.twdm.theme-dark.pov-luca .nav{background-color:#000000}
