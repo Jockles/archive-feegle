@@ -797,6 +797,8 @@
 #workskin div.mob.twdm.theme-dark.pov-luca .status,
 #workskin div.mob.twdm.theme-dark.pov-luca .who,
 #workskin div.mob.twdm.theme-dark.pov-luca .reply { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
+#workskin div.mob.twdm.pov-luca p.quote { background-color: rgba(255, 255, 255, 0.85); color: #536471; }
+#workskin div.mob.twdm.theme-dark.pov-luca p.quote { background-color: rgba(0, 0, 0, 0.65); color: #aeaeb2; }
 #workskin div.mob.twdm.pov-luca .footer,
 #workskin div.mob.twdm.pov-luca .nav { background-color: #ffffff; }
 #workskin div.mob.twdm.theme-dark.pov-luca .footer,
@@ -804,10 +806,11 @@
 <ul>
   <li>The first line fills in the box behind each small grey line (the date line, the names over group messages (.who), the “replied” line (.reply), “Edited” and “Seen”) in a nearly white colour. The skin already gives them their small rounded boxes, so only the colour is needed.</li>
   <li>The dark mode line makes the box a see-through black with light words instead.</li>
+  <li>The two <code>p.quote</code> lines do the same for the outlined quote over a reply, in light and dark mode.</li>
   <li>The last two keep the message bar at the bottom solid white (or black in dark mode), so the wallpaper doesn’t show through it.</li>
 </ul>
 <p>The other apps work the same way, with a few differences. Swap pov-luca for your own character.</p>
-<p><strong>iMessage</strong> also fills in the names over group messages (.who), the “Edited” note on someone else’s message (.imsg-edited-in), the “replied” line (.reply) and the outlined quote over a reply (p.quote). There are no bar lines:</p>
+<p><strong>iMessage</strong> also fills in the “Edited” note on someone else’s message (.imsg-edited-in). There are no bar lines:</p>
 <pre><code>#workskin div.mob.imsg.pov-luca .mob-sys,
 #workskin div.mob.imsg.pov-luca .who,
 #workskin div.mob.imsg.pov-luca .status,
