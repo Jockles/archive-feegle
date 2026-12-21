@@ -2695,7 +2695,9 @@
       if (q) to.push('<p class="reply ' + side + '">' + esc(t(m.replyLine) || fbmReplied(b, m, q)) + "</p>", '<p class="quote ' + side + '">' + replyHide(q) + esc(quoteOf(q)) + '<span class="hide">]</span></p>');
       if (m.edited && !m.call) to.push('<p class="edited ' + side + '">Edited</p>');
       // a voice message: its own bubble, the same as every chat's
-      if (voice) to.push('<p class="msg ' + side + ' voice">' + hideLabel(nameOf(c)) + voiceSpans(m) + "</p>");
+      // (with a reaction it's a div, the reaction last inside it)
+      if (voice && rx) to.push('<div class="msg ' + side + ' voice">', "  " + hideLabel(nameOf(c)) + voiceSpans(m), "  " + rx, "</div>");
+      else if (voice) to.push('<p class="msg ' + side + ' voice">' + hideLabel(nameOf(c)) + voiceSpans(m) + "</p>");
       // the words, then the pictures (a gallery of their own), then a link card; the reaction goes on the last bubble
       if (!voice && (m.call || said || !gal && !card)) {
         to.push('<div class="msg ' + side + '">');
@@ -4573,7 +4575,7 @@
     if (dm || fbm) {
       var dr = {};
       if (m.call) dr.reply = dr.edited = dr.reacts = 1;
-      if (fbm && t(m.voice)) dr.reacts = dr.edited = 1;
+      if (fbm && t(m.voice)) dr.edited = 1;
       KS = KS.filter(function (x) { return !dr[x.k] || (x.plain ? !!m[x.plain] : kindOn(m, x)); });
     }
     if (imsg) {
@@ -8276,10 +8278,13 @@
       var pd = pend; pend = null;
       if (pd) { var po = n.classList.contains("out"); if (po !== (pd.side === "out")) no(); }
       var done = function (m) { if (!pd) return; if (pd.edited) m.edited = true; if (pd.quote != null) replies.push([m, pd]); };
-      if (is(n, "p.msg.voice")) {
-        var vo = n.classList.contains("out"), vn = inl(n), vname = labelOf(vn); if (!vname || !vo && !n.classList.contains("in")) no();
+      if (is(n, "p.msg.voice, div.msg.voice")) {
+        // a reaction goes last inside a div
+        var vr = null, vn = inl(n); if (is(n, "div")) { var vk = kids(n); vr = vk[vk.length - 1]; if (!is(vr, "p.reacts")) no(); vn = Array.prototype.slice.call(n.childNodes).filter(function (x) { return x !== vr && (x.nodeType === 1 || x.nodeValue.trim()); }); }
+        var vo = n.classList.contains("out"), vname = labelOf(vn); if (!vname || !vo && !n.classList.contains("in")) no();
         if (vo && !char(b.pov)) b.pov = who(vname).id;
         m = newMsg((vo ? char(b.pov) : who(vname)).id, ""); m.voice = voiceBack(vn);
+        if (vr) { var vrc = vr.cloneNode(true); vrc.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); m.waReacts = vrc.textContent; }
         if (rowWho) { if (vo || char(m.from) !== rowWho) no(); } else if (!vo) plainIn++;
         b.msgs.push(m); done(m); return;
       }
@@ -8333,12 +8338,12 @@
       if (is(n, "div.row")) {
         var rk = kids(n), j = 0, av = rk[j++]; if (!is(av, "p.avatar")) no();
         var wl = null; if (is(rk[j], "p.who")) { b.group = true; known.push(wl = personIn(rk[j++])); }
-        var first = rk[j]; if (!is(first, "div.msg.in, div.link-card.in, p.msg.voice.in, p.reply.in, p.edited.in")) no();
+        var first = rk[j]; if (!is(first, "div.msg.in, div.link-card.in, p.msg.voice.in, p.reply.in, p.edited.in")) no(); // (div.msg.in covers a voice message with a reaction)
         // whose row it is: the first hidden name in it (a call has none), or in a chat between two, the person in the header
         var fl = "";
         rk.slice(j).some(function (x) {
           if (is(x, "p.reply, p.quote, p.edited")) return false;
-          if (is(x, "p.msg.voice")) { fl = labelOf(inl(x)) || no(); return true; }
+          if (is(x, "p.msg.voice, div.msg.voice")) { fl = labelOf(inl(x)) || no(); return true; }
           var xk = kids(x)[0]; if (is(xk, "div.call")) return false;
           if (is(xk, "p.hide")) { var xe = xk.querySelector("em"); if (!xe) no(); fl = xe.textContent.replace(/:$/, ""); return true; }
           if (is(x, "div.link-card")) return false;
