@@ -15,9 +15,14 @@
 #workskin .wa .quote{display:block;background:rgba(0,0,0,0.06);border-left:4px solid #06cf9c;border-radius:5px;padding:0.25em 0.5em;margin-bottom:0.3em;font-size:0.85em;color:#54656f}
 /* a reply to a photo or video: a small square of it on the right of the quote box, beside the name and the word Photo (or Video).
    Add landscape to the img if the picture is wider than tall, as for chat photos:
-   <p class="quote"><span class="hide">[Replying to </span><b>Lily</b><span class="hide">:</span><br>&#128247; Photo<span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p> */
+   <p class="quote"><span class="hide">[Replying to </span><b>Lily</b><span class="hide">:</span><br>&#128247; Photo<span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
+   A video still: add video to the quote and write &#127909; Video (WhatsApp puts no play button on it). A picture in words: <span class="photo"><span class="img-desc">[...]</span></span> in place of the img */
 #workskin .wa .quote:has(>.photo){position:relative;min-height:2.6em;padding-right:4.2em;overflow:hidden}
 #workskin .wa .quote>.photo{position:absolute;top:0;right:0;bottom:0;float:none;width:3.6em;height:auto;padding:0;margin:0;border-radius:0 5px 5px 0}
+/* a picture in words has no square: the words go under the name, in italics */
+#workskin .wa .quote:has(>.photo>.img-desc){min-height:0;padding-right:0.5em}
+#workskin .wa .quote>.photo:has(>.img-desc){position:static;width:auto;background:none}
+#workskin .wa .quote>.photo>.img-desc{position:static;padding:0;font-size:1em;text-align:left}
 #workskin .wa .mob-sys{display:table;margin:0.7em auto;padding:0.25em 0.7em;background:#ffffff;border-radius:7px;color:#54656f;opacity:1}
 /* full header: back arrow, picture, title + subtitle, icons.
    <p class="mob-header"> with a back span, an avatar span, the chat-name, a plain span for the status and a btns span */
