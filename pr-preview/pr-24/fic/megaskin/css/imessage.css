@@ -137,7 +137,7 @@
 #workskin .imsg.theme-dark .out.sms{background:#67c765}
 #workskin .imsg.theme-dark .link-card.in,#workskin .imsg.theme-dark .link-card.out{background:#262628;color:#ffffff}
 #workskin .imsg.theme-dark p.quote.in,#workskin .imsg.theme-dark p.quote.out{border-color:#3a3a3c;background:none;color:#8e8e93}
-#workskin .imsg.theme-dark .thread::before{border-color:#3a3a3c}
+#workskin .imsg.theme-dark .thread::before{border-color:#636366}
 #workskin .imsg.theme-dark .reacts,#workskin .imsg.theme-dark .reacts::before,#workskin .imsg.theme-dark .reacts::after{background:#3a3a3c;color:#aeaeb2}
 #workskin .imsg.theme-dark .reacts.me,#workskin .imsg.theme-dark .reacts.me::before,#workskin .imsg.theme-dark .reacts.me::after{background:#5197f7;color:#ffffff}
 #workskin .imsg.theme-dark .plus{border-color:#757579;background:#2c2c2e;color:#ffffff}
