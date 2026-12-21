@@ -354,6 +354,8 @@
 /* the outlined quote over a reply gets the same see-through fill */
 #workskin div.mob.imsg[class*=" bg-"] p.quote,#workskin div.mob.imsg:has(>.chat-wall) p.quote{background-color:rgba(255,255,255,0.85);color:#6c6c70}
 #workskin div.mob.imsg.theme-dark[class*=" bg-"] p.quote,#workskin div.mob.imsg.theme-dark:has(>.chat-wall) p.quote{background-color:rgba(0,0,0,0.65);color:#aeaeb2}
+#workskin div.mob.twdm[class*=" bg-"] p.quote,#workskin div.mob.twdm:has(>.chat-wall) p.quote{background-color:rgba(255,255,255,0.85);color:#536471}
+#workskin div.mob.twdm.theme-dark[class*=" bg-"] p.quote,#workskin div.mob.twdm.theme-dark:has(>.chat-wall) p.quote{background-color:rgba(0,0,0,0.65);color:#aeaeb2}
 #workskin div.mob.imsg.theme-dark[class*=" bg-"] .mob-sys,#workskin div.mob.imsg.theme-dark[class*=" bg-"] .who,#workskin div.mob.imsg.theme-dark[class*=" bg-"] .status,#workskin div.mob.imsg.theme-dark[class*=" bg-"] .edited,#workskin div.mob.imsg.theme-dark[class*=" bg-"] .imsg-edited-in,#workskin div.mob.imsg.theme-dark:has(>.chat-wall) .mob-sys,#workskin div.mob.imsg.theme-dark:has(>.chat-wall) .who,#workskin div.mob.imsg.theme-dark:has(>.chat-wall) .status,#workskin div.mob.imsg.theme-dark:has(>.chat-wall) .edited,#workskin div.mob.imsg.theme-dark:has(>.chat-wall) .imsg-edited-in,#workskin div.mob.imsg.theme-dark[class*=" bg-"] .reply,#workskin div.mob.imsg.theme-dark:has(>.chat-wall) .reply{background-color:rgba(0,0,0,0.65);color:#e7e9ea}
 /* Twitter/X's message bar and the buttons along the bottom keep the chat's own colour under them */
 #workskin div.mob.twdm[class*=" bg-"] .footer,#workskin div.mob.twdm[class*=" bg-"] .nav,#workskin div.mob.twdm:has(>.chat-wall) .footer,#workskin div.mob.twdm:has(>.chat-wall) .nav{background-color:#ffffff}
