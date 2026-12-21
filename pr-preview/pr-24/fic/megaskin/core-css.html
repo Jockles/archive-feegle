@@ -93,6 +93,7 @@
       <li><a href="#s3-10-1">3.10.1 The Play Button</a></li>
       <li><a href="#s3-10-2">3.10.2 Real Videos</a></li>
       <li><a href="#s3-10-3">3.10.3 Upright Videos</a></li>
+      <li><a href="#s3-10-4">3.10.4 Picture and Video Messages</a></li>
     </ul>
   </li>
   <li><a href="#s3-11">3.11 Video Descriptions</a></li>
@@ -594,6 +595,25 @@
 
 <p>The class is written four times so it beats each app's own video rules (see <a href="core-css.html#s3-9">Hidden Text</a> for how that works). <code>max-width: 315px</code> stops it getting too tall in a post, and <code>margin: 0 auto</code> keeps it in the middle.</p>
 
+<h4 id="s3-10-4">3.10.4 Picture and Video Messages</h4>
+
+<p>In a chat, every picture or video message is as wide as the widest message can be, whatever is in it, so all the pictures and videos in a chat line up. A landscape video is 16:9 at that width, and an upright one keeps its own size. A video player is never narrower than 200px, so it's always big enough to play:</p>
+
+<pre><code>#workskin iframe { min-width: 200px; }
+
+#workskin .msg.msg:has(&gt; .photos:not(.vertical)),
+#workskin .msg.msg.photos:not(.vertical) { width: 100%; }
+
+#workskin .dc .msg.msg.msg:has(&gt; .photos),
+#workskin .dc .msg.msg.msg.photos { width: auto; }</code></pre>
+
+<ul>
+  <li><code>width: 100%</code> stretches the message as far as it can go. Each app's bubble rule has a <code>max-width</code>, so it stops at the same width as the longest text message.</li>
+  <li>Each chat app then gives its picture bubbles the same side padding as a text bubble, and pulls the pictures out over it, so the pictures are the same width as a text bubble. The rules are in each app's CSS chapter.</li>
+  <li>Discord has no bubbles, so its pictures and videos keep their own Discord sizes.</li>
+  <li>Nothing extra is needed in the HTML: no <code>width</code> or <code>height</code> on the embed code, and no styles.</li>
+</ul>
+
 <h3 id="s3-11">3.11 Video Descriptions</h3>
 
 <pre><code>#workskin .video-desc {
@@ -995,19 +1015,22 @@
 #workskin .fb .photos.video .photo:has(&gt; .img-desc),
 #workskin .fb .link-img.video:has(&gt; .img-desc),
 #workskin .rd .photos.video .photo:has(&gt; .img-desc),
-#workskin .rd .link-img.video:has(&gt; .img-desc) { position: relative; }
+#workskin .rd .link-img.video:has(&gt; .img-desc),
+#workskin .link-card .link-img.video:has(&gt; .img-desc) { position: relative; }
 
 #workskin .fb .photos.video .photo .img-desc,
 #workskin .fb .link-img.video .img-desc,
 #workskin .rd .photos.video .photo .img-desc,
 #workskin .rd .link-img.video .img-desc,
-#workskin .msg .photos.one.video .photo .img-desc { padding-top: 72px; }
+#workskin .msg .photos.one.video .photo .img-desc,
+#workskin .link-card .link-img.video .img-desc { padding-top: 72px; }
 
 #workskin .fb .photos.video .photo:has(&gt; .img-desc)::after,
 #workskin .fb .link-img.video:has(&gt; .img-desc)::after,
 #workskin .rd .photos.video .photo:has(&gt; .img-desc)::after,
 #workskin .rd .link-img.video:has(&gt; .img-desc)::after,
-#workskin .msg .photos.one.video .photo:has(&gt; .img-desc)::after {
+#workskin .msg .photos.one.video .photo:has(&gt; .img-desc)::after,
+#workskin .link-card .link-img.video:has(&gt; .img-desc)::after {
   content: "";
   position: absolute;
   top: 16px;

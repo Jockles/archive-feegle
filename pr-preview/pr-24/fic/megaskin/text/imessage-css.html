@@ -424,6 +424,10 @@
 
 <pre><code>#workskin .imsg .msg.gallery { width: 55%; padding: 0.2em; }
 
+#workskin .imsg .msg.msg.gallery { padding-left: 0.8em; padding-right: 0.8em; }
+
+#workskin .imsg .msg.gallery &gt; .photos { margin-left: -0.6em; margin-right: -0.6em; }
+
 #workskin .imsg .photos { border-radius: 15px; }
 
 #workskin .imsg .photo { background: none; }
@@ -432,12 +436,14 @@
 
 #workskin .imsg .photos.one .photo .img-desc { padding: 2.3em 0.8em; }</code></pre>
 
-<p>The picture grid itself is shared by every chat app and lives in Core, under Chat Photos. These rules only give it the iMessage look: a picture bubble is a fixed <code>55%</code> of the chat wide, whatever size the picture is, and the picture fills it. A description gets lots of padding so it's about the size of a photo.</p>
+<p>The picture grid itself is shared by every chat app and lives in Core, under Chat Photos. These rules only give it the iMessage look: a picture bubble is as wide as the longest message can be, whatever size the picture is (see <a href="core-css.html#heading">Picture and Video Messages</a>), and the picture fills it. The second and third rules give it the same side padding as a text bubble and pull the picture out over it, so it's as wide as the widest text bubble. The <code>55%</code> in the first rule is from an older version and no longer changes anything. A description gets lots of padding so it's about the size of a photo.</p>
 
 <details>
 <summary>Options: bigger or smaller pictures</summary>
 
-<p>Change the <code>55%</code> in the first rule. Anything over <code>75%</code> is held back by <code>max-width</code> in the bubble rule, so raise that as well if you want a picture wider than that.</p>
+<p>Pictures stop at the <code>75%</code> <code>max-width</code> in the bubble rule, so raise that for bigger pictures (it makes text bubbles wider too). For smaller pictures only, add a width that beats the core's:</p>
+
+<pre><code>#workskin .imsg .msg.msg.msg.gallery { width: 55%; }</code></pre>
 
 </details>
 
