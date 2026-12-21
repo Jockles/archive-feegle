@@ -205,6 +205,8 @@
 <pre><code>/* a photo or video: &lt;div class="msg out gallery"&gt; with the photos inside. "View Once" under it if you want:
    &lt;p class="gr-once"&gt;&lt;span class="ic ic-gr-once"&gt;&amp;#9201;&lt;/span&gt; View Once&lt;/p&gt; */
 #workskin .gr .msg.gallery { display: block; width: 46%; padding: 0; background: none; }
+#workskin .gr .msg.msg.gallery { padding-left: 0.75em; padding-right: 0.75em; }
+#workskin .gr .msg.gallery &gt; .photos { margin-left: -0.75em; margin-right: -0.75em; }
 #workskin .gr .msg.gallery.tail::after { display: none; }
 #workskin .gr .msg .photos { display: block; margin: 0; overflow: hidden; border-radius: 12px; line-height: 0; }
 #workskin .gr .msg .photos .photo { display: block; width: 100%; height: auto; margin: 0; padding: 0; float: none; }
@@ -216,7 +218,7 @@
 #workskin .gr .msg.in .gr-once { text-align: left; }
 #workskin .gr .gr-once .ic { width: 1.15em; height: 1.15em; margin-right: 0.15em; vertical-align: -0.25em; }</code></pre>
 
-<p>A photo message has no coloured box, just the picture with round corners, a bit under half the chat wide. A real video is a tall box, the shape of a phone video. "View Once" is small and white under it.</p>
+<p>A photo message has no coloured box, just the picture with round corners, as wide as the widest text message (see <a href="core-css.html#s3-10-4">Picture and Video Messages</a>). The <code>46%</code> in the first rule is from an older version and no longer changes anything. A real video is a tall box, the shape of a phone video. "View Once" is small and white under it.</p>
 
 <h5 id="s9-4-2-4">9.4.2.4 Locations</h5>
 
