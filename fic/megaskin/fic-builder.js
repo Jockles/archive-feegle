@@ -776,6 +776,7 @@
     return { kind: "oneoff", name: b.title.trim() || "Group", colour: g.colour, showInitials: g.showInitials,
       initials: g.initials || (b.title.trim() || "G").charAt(0).toUpperCase(), pic: g.pic, alt: g.alt, land: g.land };
   }
+  var FILM = String.fromCodePoint(127909); // the film WhatsApp puts before Video in a quote
   function waQuote(b, m) {
     var q = b.msgs.filter(function (x) { return x.id === m.replyTo; })[0] || extQuote(m);
     if (!q) return "";
@@ -787,6 +788,7 @@
     // a reply to a photo or video: a camera (or film) and its caption or the word, then a small square of it on the right
     if (th) return '<p class="quote' + cls + (th.video ? " video" : "") + '"><span class="hide">[Replying to </span><b>' + who + '</b><span class="hide">:</span><br>' + (th.video ? "&#127909; " : "&#128247; ") + esc(txt || (th.video ? "Video" : "Photo")) +
       '<span class="photo">' + (th.url ? "<img " + (th.land ? 'class="landscape" ' : "") + 'src="' + esc(th.url) + '" alt="' + esc(th.alt) + '">' : '<span class="img-desc">[' + esc(th.desc) + "]</span>") + '</span><span class="hide">]</span></p>';
+    if (q.vidMode === "real") return '<p class="quote' + cls + '"><span class="hide">[Replying to </span><b>' + who + '</b><span class="hide">:</span><br>&#127909; ' + esc(txt || "Video") + '<span class="hide">]</span></p>';
     if (!txt && q.photos && q.photos.length) txt = "Photo";
     return '<p class="quote' + cls + '"><span class="hide">[Replying to </span><b>' + who + '</b><span class="hide">:</span><br>' + esc(txt) + '<span class="hide">]</span></p>';
   }
@@ -865,17 +867,13 @@
         if (m.text.trim()) inner.push('<p class="caption">' + fmt(m.text) + "</p>");
       } else if (link) {
         if (link.url.trim() && link.showUrl) inner.push('<p><span class="fake-link">' + esc(link.url.trim()) + "</span></p>");
-        var lk = ['<div class="link-card">'];
-        var li = picUrl(link.img), vid = picUrl(link.video || "");
-        if (vid && link.oldDiv) lk.push('  <div class="link-img video' + (isVert(link, "video") ? ' vertical">' : '">'), '    <p>' + frameOrVideo(vid, link.title.trim()).replace(FRAME_WH, isVert(link, "video") ? VERT_WH : FRAME_WH) + "</p>" +
-          (link.imgdesc.trim() ? '\n    <p class="video-desc">[' + esc(link.imgdesc.trim()) + "]</p>" : ""), "  </div>");
-        // a video on the card: the same as every chat's, the video in a p and its description in a p after it
-        else if (vid) lk.push('  ' + vert('<p class="link-img video">' + frameOrVideo(vid, link.title.trim()) + "</p>", isVert(link, "video")) + (link.imgdesc.trim() ? '\n  <p class="video-desc">[' + esc(link.imgdesc.trim()) + "]</p>" : ""));
-        else if (li) lk.push('  <p class="link-img' + (link.vidMode === "still" ? " video" : "") + '"><img src="' + esc(li) + '" alt="' + esc(link.alt) + '"></p>');
-        else if (link.imgdesc.trim()) lk.push('  <p class="link-img text">[' + esc(link.imgdesc.trim()) + "]</p>");
-        if (link.title.trim()) lk.push('  <p class="link-title">' + esc(link.title.trim()) + "</p>");
-        if (link.desc.trim()) lk.push('  <p class="link-desc">' + esc(link.desc.trim()) + "</p>");
-        if (link.url.trim()) lk.push('  <p class="link-url">' + esc(link.url.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "")) + "</p>");
+        var lk = ['<div class="link-card">'], vid = picUrl(link.video || "");
+        // older work had the video and its words in a div: it keeps it
+        if (vid && link.oldDiv) {
+          lk.push('  <div class="link-img video' + (isVert(link, "video") ? ' vertical">' : '">'), '    <p>' + frameOrVideo(vid, link.title.trim()).replace(FRAME_WH, isVert(link, "video") ? VERT_WH : FRAME_WH) + "</p>" +
+            (link.imgdesc.trim() ? '\n    <p class="video-desc">[' + esc(link.imgdesc.trim()) + "]</p>" : ""), "  </div>");
+          lk = lk.concat(ind(linkCardLines(Object.assign({}, link, { top: "none" }), false, true), 1));
+        } else lk = lk.concat(ind(linkCardLines(link, false, true), 1)); // the same card as every chat's
         lk.push("</div>");
         inner.push(lk.join("\n"));
         if (m.text.trim()) inner.push('<p class="caption">' + fmt(m.text) + "</p>");
@@ -950,7 +948,7 @@
       var to = grouped ? row.lines : body;
       var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo; })[0] || extQuote(m);
       if (q && char(q.from)) {
-        var qt = plain(q.text).trim() || (q.photos.length ? "Photo" : t(q.voice) ? "Voice message" : "");
+        var qt = plain(q.text).trim() || (q.vidMode ? "Video" : q.photos.length ? "Photo" : t(q.voice) ? "Voice message" : "");
         if (qt.length > 60 && q.id !== "ext") qt = qt.slice(0, 57).trim() + "...";
         to.push('<p class="reply ' + side + '">Replied to ' + (q.from === b.pov ? "you" : esc(nameOf(char(q.from)))) + "</p>",
           '<p class="quote ' + side + '">' + (m.qOld ? '<span class="hide">(</span>' : replyHide(q)) + esc(qt) + '<span class="hide">' + (m.qOld ? ")" : "]") + "</span></p>");
@@ -2754,7 +2752,7 @@
   }
   // what a reply shows of the message it answers
   function igdmQuote(q) {
-    var s = plain(q.text).trim() || (q.shared ? "Story" : "") || ((q.photos || []).some(function (p) { return picUrl(p.url) || t(p.desc); }) ? "Photo" : q.hasPost ? "Post" : q.link ? t(q.link.title) || "Link" : "");
+    var s = plain(q.text).trim() || (q.shared ? "Story" : "") || (q.vidMode ? "Video" : "") || ((q.photos || []).some(function (p) { return picUrl(p.url) || t(p.desc); }) ? "Photo" : q.hasPost ? "Post" : q.link ? t(q.link.title) || "Link" : "");
     return s.length > 60 ? s.slice(0, 57).trim() + "..." : s;
   }
   // a post shared into the chat, as a card: its picture, then who posted it and the caption
@@ -2793,14 +2791,18 @@
   // (fbm: Messenger's, with the picture's words in an img-desc, and the title a real link if it has an address)
   // what's on top of a chat link card: the one chosen, or (older saves) whatever is filled in
   function linkTop(k, fbm) {
-    if (!fbm && k.top) return k.top === "words" ? "img" : k.top;
+    if (k.top) return k.top === "words" ? "img" : k.top;
     return !fbm && picUrl(k.video || "") ? "video" : picUrl(k.img || "") || t(k.imgdesc) ? (!fbm && k.vidMode === "still" ? "still" : "img") : "none";
   }
   function chatLinkCard(m, side, name, fbm) {
-    var k = m.link, u = picUrl(k.img || ""), L = [], top = linkTop(k, fbm);
-    // the card's title: a real link (it opens the address), or not a link at all
-    var href = picUrl(k.href || ""); // a real link: only from older saves and Messenger
+    var L = [];
     if (name) L.push('<p class="hide"><em>' + esc(name) + ":</em></p>");
+    return ['<div class="link-card ' + side + '">'].concat(ind(L.concat(linkCardLines(m.link, fbm, !fbm)), 1), ["</div>"]);
+  }
+  // a link card's parts, the same in every chat: what's on top, the title (a real link, a fake one, or plain), the site's name, the address
+  function linkCardLines(k, fbm, desc) {
+    var u = picUrl(k.img || ""), L = [], top = linkTop(k, fbm);
+    var href = picUrl(k.href || ""); // the title as a real link: it opens the address
     // its top: a video that plays (like a YouTube link sent in iMessage), a picture, or either one described in words
     var vt = top === "video" ? waVideoTag(k.video || "", t(k.title)) : "";
     if (vt) { L.push(vert('<p class="link-img video">' + vt + "</p>", isVert(k, "video"))); if (t(k.imgdesc)) L.push('<p class="video-desc">[' + esc(t(k.imgdesc)) + "]</p>"); }
@@ -2809,13 +2811,13 @@
     else if (top === "img" && u) L.push('<p class="link-img"><img src="' + esc(u) + '" alt="' + esc(t(k.alt)) + '"></p>');
     // a picture described in words: the same fake picture as everywhere else (older iMessage saves wrote plain words, and keep them)
     else if (top === "img" && t(k.imgdesc)) L.push(fbm || !k.oldText ? '<p class="link-img"><span class="img-desc">[' + esc(fbm ? t(k.imgdesc) : t(k.imgdesc).replace(/^\[([\s\S]*)\]$/, "$1")) + "]</span></p>" : '<p class="link-img text">[' + esc(t(k.imgdesc).replace(/^\[([\s\S]*)\]$/, "$1")) + "]</p>");
-    if (t(k.title)) L.push('<p class="link-title">' + (href ? '<a href="' + esc(href) + '">' + esc(t(k.title)) + "</a>" : !fbm && k.fake ? '<span class="fake-link">' + esc(t(k.title)) + "</span>" : esc(t(k.title))) + "</p>");
-    if (!fbm && t(k.desc)) L.push('<p class="link-desc">' + esc(t(k.desc)) + "</p>");
+    if (t(k.title)) L.push('<p class="link-title">' + (href ? '<a href="' + esc(href) + '">' + esc(t(k.title)) + "</a>" : k.fake ? '<span class="fake-link">' + esc(t(k.title)) + "</span>" : esc(t(k.title))) + "</p>");
+    if (desc && t(k.desc)) L.push('<p class="link-desc">' + esc(t(k.desc)) + "</p>");
     if (t(k.url)) L.push('<p class="link-url">' + esc(t(k.url).replace(/^https?:\/\//, "").replace(/\/.*$/, "")) + "</p>");
-    return ['<div class="link-card ' + side + '">'].concat(ind(L, 1), ["</div>"]);
+    return L;
   }
-  function chatLinkBack(d) {
-    var ks = kids(d), name = "", k = { url: "", showUrl: false, title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" };
+  function chatLinkBack(d, list) {
+    var ks = list || kids(d), name = "", k = { url: "", showUrl: false, title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" };
     if (is(ks[0], "p.hide")) { var em = ks.shift().querySelector("em"); if (!em) no(); name = em.textContent.replace(/:$/, ""); }
     if (is(ks[0], "p.link-img.video") && ks[0].querySelector(":scope > img, :scope > span.img-desc")) { // a still with a play button: a picture, or described in words
       var st = ks.shift(), si = kids(st); if (si.length !== 1) no(); k.vidMode = "still"; k.top = "still";
@@ -2854,17 +2856,24 @@
   function imsgQuoteKey(q) { var th = imsgThumb(q); return th ? "pic:" + (th.url || "[" + th.desc + "]") + (th.video ? ":v" : "") : quoteOf(q); }
   function quoteOf(q) {
     var kw = msgKindWord(q);
-    var qt = plain(q.text).trim() || (kw === "photo" ? "Photo" : kw === "video" ? (q.vidMode === "still" ? "Photo" : "Video") : kw === "voice message" ? "Voice message" : kw === "link" ? t(q.link.title) || t(q.link.url) : kw === "call" ? "Call" : "");
+    var qt = plain(q.text).trim() || (kw === "photo" ? "Photo" : kw === "video" ? "Video" : kw === "voice message" ? "Voice message" : kw === "link" ? t(q.link.title) || t(q.link.url) : kw === "call" ? "Call" : "");
     return qt.length > 60 ? qt.slice(0, 57).trim() + "..." : qt;
   }
-  function igdmLink(m, side, label) {
-    var k = m.link, u = picUrl(k.img || ""), L = [];
+  function igdmLink(m, side, name) {
+    var k = m.link, L = [];
     var btns = (m.linkInfo !== false ? '<span class="ic ic-info"></span>' : "") + (m.linkShare !== false ? '<span class="ic ic-share"></span>' : "");
     if (btns) L.push('<p class="igdm-post-btns">' + btns + "</p>");
-    if (u) L.push('<p class="link-img"><img src="' + esc(u) + '" alt="' + esc(t(k.alt)) + '"></p>');
-    else if (t(k.imgdesc)) L.push('<p class="link-img text">[' + esc(t(k.imgdesc)) + "]</p>");
-    L.push('<p class="link-title">' + label + esc(t(k.title)) + "</p>");
-    L.push('<p class="link-url">' + esc(t(k.url).replace(/^https?:\/\//, "").replace(/\/.*$/, "")) + "</p>");
+    // older work had the hidden name inside the title, a picture in words as plain words, and the title always there: it keeps them
+    if (k.oldLabel) {
+      var u = picUrl(k.img || "");
+      if (u) L.push('<p class="link-img"><img src="' + esc(u) + '" alt="' + esc(t(k.alt)) + '"></p>');
+      else if (t(k.imgdesc)) L.push('<p class="link-img text">[' + esc(t(k.imgdesc)) + "]</p>");
+      L.push('<p class="link-title">' + (name ? hideLabel(name) : "") + esc(t(k.title)) + "</p>");
+      L.push('<p class="link-url">' + esc(t(k.url).replace(/^https?:\/\//, "").replace(/\/.*$/, "")) + "</p>");
+    } else {
+      if (name) L.push('<p class="hide"><em>' + esc(name) + ":</em></p>");
+      L = L.concat(linkCardLines(k, false, false));
+    }
     return ['<div class="link-card ' + side + '">'].concat(ind(L, 1), ["</div>"]);
   }
   function igdmHTML(b) {
@@ -2929,7 +2938,8 @@
           '<p class="quote ' + side + (mine ? " me" : "") + (th && th.video ? " video" : "") + '">' + replyHide(q, m.qOld) + qin + '<span class="hide">]</span></p>');
       }
       // the hidden name: not on the first message under a name in a group, as the name is just above it
-      function label() { var l = grouped ? (row.first ? "" : hideLabel(igName(c))) : hideLabel(nameOf(c)); if (grouped) row.first = false; return l; }
+      function labelName() { var l = grouped ? (row.first ? "" : igName(c)) : nameOf(c); if (grouped) row.first = false; return l; }
+      function label() { var l = labelName(); return l ? hideLabel(l) : ""; }
       // the bubbles: photos, then a shared post card, then the words. Reactions go on the last one.
       var parts = [];
       var pics = shownPhotos(m);
@@ -2949,7 +2959,7 @@
       parts.forEach(function (x, i) { if (x[0].indexOf("igdm-shared") < 0) last = i; });
       parts.forEach(function (x, i) {
         if (x[0] === "call") { label(); to.push('<div class="msg ' + side + '">'); ind(callBox(m, "igdm", b.group ? igName(c) : ""), 1).forEach(function (l) { to.push(l); }); to.push("</div>"); }
-        else if (x[0] === "link") igdmLink(m, side, label()).forEach(function (l) { to.push(l); });
+        else if (x[0] === "link") igdmLink(m, side, labelName()).forEach(function (l) { to.push(l); });
         else if (x[0] === "gallery") chatGallery("igdm", "msg " + side + " gallery", label(), pics, "", null, m).forEach(function (l) { to.push(l); });
         else if (x[0] === "post") { label(); igdmPost(m, side, grouped ? igName(c) : nameOf(c)).forEach(function (l) { to.push(l); }); }
         else if (x[0] === "msg " + side && m.edited) to.push('<p class="edited ' + side + '">Edited</p>', '<p class="' + x[0] + '">' + label() + x[1] + "</p>");
@@ -4378,7 +4388,6 @@
     var editK = { k: "edited", label: "Edited", at: "under", keys: ["edited", "editedFrom"], has: function (m) { return !!m.edited; }, init: function (m) { m.edited = true; },
       sum: function (m) { return t(m.editedFrom) ? "it said: " + cut(m.editedFrom, 30) : ""; }, body: function () { return field(P + ".editedFrom", "What it said before (shown when readers hover or tap)", {}); } };
     var reactK = function (label, keys, body, sum) { return { k: "reacts", label: label, at: "under", keys: keys, has: function (m) { return keys.some(function (k) { return Array.isArray(m[k]) ? m[k].length : !!t(m[k]); }); }, sum: sum || function (m) { return t(m.waReacts); }, body: body }; };
-    var linkBody = function (intro, rows) { return function () { return '<p class="hint">' + intro + "</p>" + rows.map(function (r) { return field(P + ".link." + r[0], r[2] || "", Object.assign({ wrap: true }, r[1])); }).join(""); }; };
     var picBody = function (max, spoiler) { return function () {
       var h = photoBoxes(m).slice(0, max).map(function (p, k) {
         var K = P + ".photos." + k;
@@ -4491,30 +4500,27 @@
       } });
     KS.push(voiceK(function () { return field(P + ".voice", "How long", { ph: "0:02", cls: "fb-time" }); }));
     KS[KS.length - 1].init = function (m) { m.voice = "0:02"; };
-    if (ig) KS.push(Object.assign(linkK(linkBody("Link card:" + help(P + ".link.url"), [["url", { ph: "Web address" }], ["title", { ph: "The page's title" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])),
-      { keys: ["link", "linkInfo", "linkShare"], body: function () {
-        if (m.linkInfo === undefined) m.linkInfo = true;
-        if (m.linkShare === undefined) m.linkShare = true;
-        return '<div class="fb-row">' + field(P + ".linkInfo", "Info button", { type: "check" }) + field(P + ".linkShare", "Share button", { type: "check" }) + "</div>" +
-          linkBody("Link card:" + help(P + ".link.url"), [["url", { ph: "Web address" }], ["title", { ph: "The page's title" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])(); } }));
-    if (dm) KS.push(linkK(linkBody("Under the message, or on its own with no words.", [["url", { ph: "Web address" }], ["title", { ph: "The page's title" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])));
-    if (imsg) KS.push(linkK(function () { var K = P + ".link", l = m.link;
-      if (!l.top || l.top === "words") l.top = linkTop(l);
+    // a link card, the same fold in every chat, top to bottom as it shows: what's on top of the card, then its words.
+    // The title can be a fake link (just the look) or a real one (its address makes it open)
+    var linkFold = function (intro, pre, desc) { return function () { var K = P + ".link", l = m.link;
+      if (!l.top || l.top === "words") l.top = linkTop(l, fbm);
       var pic = '<div class="fb-acct">' + field(K + ".img", "Picture link", { type: "url", ph: "https://..." }) + field(K + ".alt", "Alt text", { ph: "Describe the picture" }) +
         field(K + ".imgdesc", "Or, with no picture, describe it in words", { ph: "Three men looking weird" }) + "</div>";
       var top = l.top === "video" ? field(K + ".video", "Video link", { type: "url", ph: "A normal YouTube link is fine" }) + vertField(K, l, "video") + field(K + ".imgdesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" }) :
         l.top === "img" ? pic : l.top === "still" ? pic + '<p class="hint">One picture as the still, or the picture described in words starting with Video:</p>' : "";
-      // top to bottom as it shows: what's on top of the card, then the card's words
-      return '<p class="hint">A link card, under the message or on its own.</p>' +
+      return '<p class="hint">' + intro + "</p>" + (pre || "") +
         field(K + ".top", "On top of the card", { type: "select", re: true, options: [["none", "Nothing"], ["img", "A picture"], ["video", VID_REAL], ["still", VID_STILL.replace(" (the first picture)", "")]] }) + top +
-        field(K + ".url", "Web address", { ph: "youtu.be" }) +
-        field(K + ".title", "Title", { ph: "The page's or video's title" }) + field(K + ".fake", "Format as link", { type: "check" }) + field(K + ".desc", "Channel or site name (optional)", { ph: "Crooked Media" }); }));
-    if (fbm) KS.push(linkK(linkBody("Under the message, or on its own with no words.", [["url", { ph: "Website shown on it (yelp.ca)" }], ["title", { ph: "The page's title" }], ["href", { type: "url", ph: "Its address, to make the title a real link (optional)" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])));
-    if (wa) KS.push(linkK(function () { var K = P + ".link";
-      return '<p class="hint">The message\'s words become the caption under it.</p>' + field(K + ".url", "", { ph: "Web address", wrap: true }) + field(K + ".showUrl", "Show the web address", { type: "check" }) +
-        field(K + ".title", "", { ph: "Title" }) + field(K + ".desc", "", { ph: "Description" }) + field(K + ".img", "", { type: "url", ph: "Picture link" }) + field(K + ".alt", "", { ph: "Describe the picture" }) +
-        field(K + ".video", "", { type: "url", ph: "Or a video link (a normal YouTube link is fine)" }) + (t(m.link.video) ? vertField(K, m.link, "video") : "") +
-        field(K + ".imgdesc", "", { ph: "Describe the video, or with no picture, describe the picture" }); }));
+        field(K + ".url", "Web address", { ph: "youtu.be" }) + (wa ? field(K + ".showUrl", "Show the web address above the card", { type: "check" }) : "") +
+        field(K + ".title", "Title", { ph: "The page's or video's title" }) + field(K + ".fake", "Format as link", { type: "check" }) +
+        field(K + ".href", "Its address (makes the title a real link)", { type: "url", ph: "https://... (optional)" }) +
+        (desc ? field(K + ".desc", "Channel or site name (optional)", { ph: "Crooked Media" }) : ""); }; };
+    if (ig) KS.push(Object.assign(linkK(), { keys: ["link", "linkInfo", "linkShare"], body: function () {
+      if (m.linkInfo === undefined) m.linkInfo = true;
+      if (m.linkShare === undefined) m.linkShare = true;
+      return linkFold("A link card, on its own." + help(P + ".link.url"), '<div class="fb-row">' + field(P + ".linkInfo", "Info button", { type: "check" }) + field(P + ".linkShare", "Share button", { type: "check" }) + "</div>", false)(); } }));
+    if (dm || imsg) KS.push(linkK(linkFold("A link card, under the message or on its own.", "", true)));
+    if (fbm) KS.push(linkK(linkFold("A link card, under the message or on its own.", "", false)));
+    if (wa) KS.push(linkK(linkFold("The message's words become the caption under it.", "", true)));
     // then the kinds only one app has
     if (wa) KS.push({ k: "contact", label: "Shared contact", at: "in", one: true, keys: ["contact"], has: function (m) { return !!m.contact; }, init: function (m) { m.contact = (S.cast[0] || {}).id || ""; },
       sum: function (m) { return char(m.contact) ? nameOf(char(m.contact)) : ""; }, body: function () { return field(P + ".contact", "", { aria: "Shared contact", type: "select", re: true, options: castOptions() }); } });
@@ -6504,9 +6510,10 @@
         kids(main).forEach(function (x) {
           if (is(x, ".link-img.video") && x.querySelector("iframe, video")) { var f = x.querySelector("iframe, video"); lk.video = f.getAttribute("src"); lk.vVert = x.classList.contains("vertical"); if (is(x, "div")) lk.oldDiv = true; var vd = x.querySelector(".video-desc"); if (vd) lk.imgdesc = words(vd).replace(/^\[|\]$/g, ""); }
           else if (is(x, "p.video-desc")) { if (!lk.video || lk.oldDiv) no(); lk.imgdesc = words(x).replace(/^\[|\]$/g, ""); }
-          else if (is(x, "p.link-img.text")) lk.imgdesc = words(x).replace(/^\[|\]$/g, "");
+          else if (is(x, "p.link-img.text")) { lk.imgdesc = words(x).replace(/^\[|\]$/g, ""); lk.oldText = true; }
+          else if (is(x, "p.link-img") && is(kids(x)[0], "span.img-desc")) { lk.imgdesc = words(x).replace(/^\[|\]$/g, ""); if (x.classList.contains("video")) { lk.vidMode = "still"; lk.top = "still"; } }
           else if (is(x, "p.link-img")) { var im = x.querySelector("img"); if (!im) no(); lk.img = im.getAttribute("src"); lk.alt = im.getAttribute("alt") || ""; if (x.classList.contains("video")) lk.vidMode = "still"; }
-          else if (is(x, "p.link-title")) lk.title = x.textContent;
+          else if (is(x, "p.link-title")) { var ta = x.querySelector(":scope > a"), tf = x.querySelector(":scope > span.fake-link"); if (ta) lk.href = ta.getAttribute("href") || ""; else if (tf) lk.fake = true; lk.title = x.textContent; }
           else if (is(x, "p.link-desc")) lk.desc = x.textContent;
           else if (is(x, "p.link-url")) { if (!lk.url) lk.url = x.textContent; }
           else no();
@@ -6550,6 +6557,7 @@
           if (!char(x.from) || (qyou ? x.from !== b.pov : x.from === b.pov)) return false;
           var th = imsgThumb(x), cap = plain(x.text).trim();
           if (qkey) return th && imsgQuoteKey(x) === qkey && (cap || (th.video ? "Video" : "Photo")) === qtext;
+          if (x.vidMode === "real") return FILM + " " + (cap || "Video") === qtext;
           return (cap || (x.photos.length ? "Photo" : "")) === qtext;
         })[0];
         if (q) { m.replyTo = q.id; if (!qkey && imsgThumb(q)) m.qPlain = true; }
@@ -6659,7 +6667,7 @@
         if (quote) {
           var q = b.msgs.slice().reverse().filter(function (x) {
             if (!char(x.from) || (quote.to === "you") !== (x.from === b.pov) || quote.to !== "you" && nameOf(char(x.from)) !== quote.to) return false;
-            var qt = plain(x.text).trim() || (x.photos.length ? "Photo" : t(x.voice) ? "Voice message" : "");
+            var qt = plain(x.text).trim() || (x.vidMode ? "Video" : x.photos.length ? "Photo" : t(x.voice) ? "Voice message" : "");
             if (qt.length > 60) qt = qt.slice(0, 57).trim() + "...";
             return qt === quote.text;
           })[0];
@@ -7139,6 +7147,10 @@
     var ks = kids(d);
     m.link = { url: "", showUrl: false, title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" }; m.linkInfo = m.linkShare = false;
     if (is(ks[0], "p.igdm-post-btns")) kids(ks.shift()).forEach(function (x) { if (is(x, "span.ic-info")) m.linkInfo = true; else if (is(x, "span.ic-share")) m.linkShare = true; else no(); });
+    // the card as every chat writes it: the hidden name on its own line (older work had it in the title, read below)
+    var tl = ks.filter(function (x) { return is(x, "p.link-title"); })[0];
+    if (!(tl && is(inl(tl)[0], "span.hide"))) { var lc = chatLinkBack(d, ks); if (lc.link.desc) no(); m.link = lc.link; return lc.name; }
+    m.link.oldLabel = true;
     if (is(ks[0], "p.link-img")) {
       var im = ks.shift(), img = im.querySelector("img");
       if (img) { m.link.img = img.getAttribute("src"); m.link.alt = img.getAttribute("alt") || ""; }
