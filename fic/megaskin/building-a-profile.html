@@ -789,10 +789,7 @@
 <p>Here are the extra lines for Luca’s green Twitter/X DMs wallpaper:</p>
 <pre><code>#workskin div.mob.twdm.pov-luca .mob-sys,
 #workskin div.mob.twdm.pov-luca .edited,
-#workskin div.mob.twdm.pov-luca .status { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
-#workskin div.mob.twdm.pov-luca .mob-sys { margin-left: auto; margin-right: auto; }
-#workskin div.mob.twdm.pov-luca .edited.out,
-#workskin div.mob.twdm.pov-luca .status { margin-left: auto; }
+#workskin div.mob.twdm.pov-luca .status { background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
 #workskin div.mob.twdm.theme-dark.pov-luca .mob-sys,
 #workskin div.mob.twdm.theme-dark.pov-luca .edited,
 #workskin div.mob.twdm.theme-dark.pov-luca .status { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
@@ -801,36 +798,32 @@
 #workskin div.mob.twdm.theme-dark.pov-luca .footer,
 #workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }</code></pre>
 <ul>
-  <li>The first line puts each small grey line (the date line, “Edited” and “Seen”) on its own rounded, nearly white box, just big enough for its words.</li>
-  <li>The next two keep them where they belong: the date line in the middle, and “Edited” and “Seen” on the right under your own messages.</li>
+  <li>The first line fills in the box behind each small grey line (the date line, “Edited” and “Seen”) in a nearly white colour. The skin already gives them their small rounded boxes, so only the colour is needed.</li>
   <li>The dark mode line makes the box a see-through black with light words instead.</li>
   <li>The last two keep the message bar at the bottom solid white (or black in dark mode), so the wallpaper doesn’t show through it.</li>
 </ul>
 <p>The other apps work the same way, with a few differences. Swap pov-luca for your own character.</p>
-<p><strong>iMessage</strong> also boxes the names over group messages (.who) and the “Edited” note on someone else’s message (.imsg-edited-in). “Edited” goes on the right whoever sent it, and there are no bar lines:</p>
+<p><strong>iMessage</strong> also fills in the names over group messages (.who), the “Edited” note on someone else’s message (.imsg-edited-in), the “replied” line (.reply) and the outlined quote over a reply (p.quote). There are no bar lines:</p>
 <pre><code>#workskin div.mob.imsg.pov-luca .mob-sys,
 #workskin div.mob.imsg.pov-luca .who,
 #workskin div.mob.imsg.pov-luca .status,
 #workskin div.mob.imsg.pov-luca .edited,
-#workskin div.mob.imsg.pov-luca .imsg-edited-in { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); }
-#workskin div.mob.imsg.pov-luca .mob-sys { margin-left: auto; margin-right: auto; }
-#workskin div.mob.imsg.pov-luca .status,
-#workskin div.mob.imsg.pov-luca .edited { margin-left: auto; }
+#workskin div.mob.imsg.pov-luca .imsg-edited-in,
+#workskin div.mob.imsg.pov-luca .reply { background-color: rgba(255, 255, 255, 0.85); }
+#workskin div.mob.imsg.pov-luca p.quote { background-color: rgba(255, 255, 255, 0.85); color: #6c6c70; }
 #workskin div.mob.imsg.theme-dark.pov-luca .mob-sys,
 #workskin div.mob.imsg.theme-dark.pov-luca .who,
 #workskin div.mob.imsg.theme-dark.pov-luca .status,
 #workskin div.mob.imsg.theme-dark.pov-luca .edited,
-#workskin div.mob.imsg.theme-dark.pov-luca .imsg-edited-in { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }</code></pre>
-<p><strong>Instagram DMs</strong> also box shared posts (.igdm-shared) and the “replied to” lines (.reply), with your own replies on the right. There are no bar lines here either:</p>
+#workskin div.mob.imsg.theme-dark.pov-luca .imsg-edited-in,
+#workskin div.mob.imsg.theme-dark.pov-luca .reply { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
+#workskin div.mob.imsg.theme-dark.pov-luca p.quote { background-color: rgba(0, 0, 0, 0.65); color: #aeaeb2; }</code></pre>
+<p><strong>Instagram DMs</strong> also fill in shared posts (.igdm-shared) and the “replied to” lines (.reply). There are no bar lines here either:</p>
 <pre><code>#workskin div.mob.igdm.pov-luca .mob-sys,
 #workskin div.mob.igdm.pov-luca .edited,
 #workskin div.mob.igdm.pov-luca .status,
 #workskin div.mob.igdm.pov-luca .igdm-shared,
-#workskin div.mob.igdm.pov-luca .reply { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
-#workskin div.mob.igdm.pov-luca .mob-sys { margin-left: auto; margin-right: auto; }
-#workskin div.mob.igdm.pov-luca .edited.out,
-#workskin div.mob.igdm.pov-luca .status,
-#workskin div.mob.igdm.pov-luca .reply.out { margin-left: auto; }
+#workskin div.mob.igdm.pov-luca .reply { background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
 #workskin div.mob.igdm.theme-dark.pov-luca .mob-sys,
 #workskin div.mob.igdm.theme-dark.pov-luca .edited,
 #workskin div.mob.igdm.theme-dark.pov-luca .status,
@@ -1257,9 +1250,7 @@
 /* Luca's extra Discord account: acc-testing */
 #workskin .dc .name.pfp-luca.acc-testing::before { content: "lucaaa (testing)"; }
 #workskin .mob.twdm.pov-luca { background: linear-gradient(#72fa78, #008e00); }
-#workskin div.mob.twdm.pov-luca .mob-sys, #workskin div.mob.twdm.pov-luca .edited, #workskin div.mob.twdm.pov-luca .status { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
-#workskin div.mob.twdm.pov-luca .mob-sys { margin-left: auto; margin-right: auto; }
-#workskin div.mob.twdm.pov-luca .edited.out, #workskin div.mob.twdm.pov-luca .status { margin-left: auto; }
+#workskin div.mob.twdm.pov-luca .mob-sys, #workskin div.mob.twdm.pov-luca .edited, #workskin div.mob.twdm.pov-luca .status { background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
 #workskin div.mob.twdm.theme-dark.pov-luca .mob-sys, #workskin div.mob.twdm.theme-dark.pov-luca .edited, #workskin div.mob.twdm.theme-dark.pov-luca .status { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
 #workskin div.mob.twdm.pov-luca .footer, #workskin div.mob.twdm.pov-luca .nav { background-color: #ffffff; }
 #workskin div.mob.twdm.theme-dark.pov-luca .footer, #workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }
