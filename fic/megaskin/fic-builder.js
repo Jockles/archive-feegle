@@ -2841,7 +2841,7 @@
   }
   function imsgQuote(q, side) {
     var th = imsgThumb(q);
-    var inner = !th ? esc(quoteOf(q)) : th.url ? '<img src="' + esc(th.url) + '" alt="' + esc(th.alt) + '">' : '<span class="img-desc">[' + esc(th.desc) + "]</span>";
+    var inner = !th ? esc(quoteOf(q)) : '<span class="photo">' + (th.url ? '<img src="' + esc(th.url) + '" alt="' + esc(th.alt) + '">' : '<span class="img-desc">[' + esc(th.desc) + "]</span>") + "</span>";
     return '<p class="quote ' + side + (th && th.video ? " video" : "") + '"><span class="hide">[Replying to: </span>' + inner + '<span class="hide">]</span></p>';
   }
   // what a quote is matched by when read back: the picture, or the words
@@ -6475,7 +6475,7 @@
     parts.forEach(function (p) {
       if (p.thread) { if (!pend || !pend.quote || pend.thread) no(); pend.thread = p.thread; return; }
       if (is(p, "p.reply")) { if (pend) no(); pend = { line: p.textContent, side: p.classList.contains("out") ? "out" : "in" }; return; }
-      if (is(p, "p.quote")) { if (pend && pend.quote) no(); pend = pend || { line: null }; var qi = p.querySelector(":scope > img"), qd = p.querySelector(":scope > span.img-desc");
+      if (is(p, "p.quote")) { if (pend && pend.quote) no(); pend = pend || { line: null }; var qph = p.querySelector(":scope > span.photo"), qi = qph && qph.querySelector(":scope > img"), qd = qph && qph.querySelector(":scope > span.img-desc");
         pend.quote = { side: p.classList.contains("out") ? "out" : "in", text: qi || qd ? "pic:" + (qi ? qi.getAttribute("src") : qd.textContent) + (p.classList.contains("video") ? ":v" : "") : noHide(p).textContent }; return; }
       if (is(p, "div.link-card")) {
         var lc = chatLinkBack(p), lout = p.classList.contains("out"); if (!lout && !p.classList.contains("in")) no();
