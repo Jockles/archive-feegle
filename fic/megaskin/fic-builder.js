@@ -724,6 +724,7 @@
         if (!m.noReplyLine) body.push('<p class="reply ' + side + '">' + esc(t(m.replyLine) || (out ? "You replied" : nameOf(c) + " replied")) + "</p>");
         body.push(imsgQuote(q, q.from === b.pov ? "out" : "in"));
       }
+      var tStart = q && !m.call && !m.noThread ? body.length : -1; // the reply goes in a "thread", the curved line from the quote
       var bubbles = [];
       // a call: a box of its own, instead of the words and pictures
       if (m.call) bubbles.push({ cls: "msg " + side, call: callBox(m, "imsg", b.group ? shownName(c) : "") });
@@ -746,6 +747,7 @@
         else body.push('<p class="' + bb.cls + '">' + label + bb.inner + "</p>");
       });
       if (hasLink(m) && !m.call) body = body.concat(chatLinkCard(m, side, m.text.trim() ? "" : nameOf(c)));
+      if (tStart >= 0 && body.length > tStart) body = body.slice(0, tStart).concat(['<div class="thread ' + (q.from === b.pov ? "out" : "in") + '">'], ind(body.slice(tStart), 1), ["</div>"]);
       if (m.edited && !m.call) body.push('<p class="' + (out ? "edited" : "imsg-edited-in") + '">Edited</p>');
       if (m.status.trim()) body.push('<p class="status">' + esc(m.status.trim()) + "</p>");
       if (as) { body = body.slice(0, start).concat(asClasses(body.slice(start).join("\n"), c, as).split("\n")); curAlts = keep; }
@@ -4460,7 +4462,8 @@
     if (imsg) { KS[KS.length - 1].at = "above"; KS[KS.length - 1].init = function (m) { m.reacts = [{ by: b.pov, emoji: "" }]; }; }
     if (wa) KS.push({ k: "fwd", label: "Forwarded", at: "above", plain: "fwd" });
     if (!fbm) KS.push({ k: "reply", label: "Reply", at: "above", keys: ["replyTo", "noReplyLine", "replyLine"], has: function (m) { return !!m.replyTo; }, sum: replyTo,
-      body: function () { return replyField(b, P, mi) + (imsg && m.replyTo ? '<div class="fb-row">' + field(P + ".noReplyLine", "'Replied' line above it", { type: "check", inv: true }) + field(P + ".replyLine", "", { ph: me ? "You replied" : nameOf(char(m.from)) + " replied" }) + "</div>" : ""); } });
+      body: function () { return replyField(b, P, mi) + (imsg && m.replyTo ? '<div class="fb-row">' + field(P + ".noReplyLine", "'Replied' line above it", { type: "check", inv: true }) + field(P + ".replyLine", "", { ph: me ? "You replied" : nameOf(char(m.from)) + " replied" }) + "</div>" +
+        field(P + ".noThread", "Curved line from the quote to the reply", { type: "check", inv: true }) : ""); } });
     if (imsg) KS.push({ k: "sms", label: "Green SMS bubble", at: "in", plain: "sms" });
     if (wa) KS.push({ k: "big", label: "Large emoji", at: "in", plain: "big" });
     if (ig) {
@@ -6462,10 +6465,15 @@
       if (!q) no();
       x.replyTo = q.id;
       if (pend.line == null) x.noReplyLine = true;
+      if (!pend.thread) x.noThread = true; else if (pend.thread !== pend.quote.side) no();
       else { if (pend.side !== (mine ? "out" : "in")) no(); if (pend.line !== (mine ? "You replied" : nameOf(char(x.from)) + " replied")) x.replyLine = pend.line; }
       pend = null;
     }
-    kids(body).forEach(function (p) {
+    // a reply in a "thread" (the curved line from its quote): its parts are read as they are, after a note of it
+    var parts = [];
+    kids(body).forEach(function (p) { if (is(p, "div.thread")) { parts.push({ thread: p.classList.contains("out") ? "out" : "in" }); parts = parts.concat(kids(p)); } else parts.push(p); });
+    parts.forEach(function (p) {
+      if (p.thread) { if (!pend || !pend.quote || pend.thread) no(); pend.thread = p.thread; return; }
       if (is(p, "p.reply")) { if (pend) no(); pend = { line: p.textContent, side: p.classList.contains("out") ? "out" : "in" }; return; }
       if (is(p, "p.quote")) { if (pend && pend.quote) no(); pend = pend || { line: null }; var qi = p.querySelector(":scope > img"), qd = p.querySelector(":scope > span.img-desc");
         pend.quote = { side: p.classList.contains("out") ? "out" : "in", text: qi || qd ? "pic:" + (qi ? qi.getAttribute("src") : qd.textContent) + (p.classList.contains("video") ? ":v" : "") : noHide(p).textContent }; return; }
