@@ -49,6 +49,9 @@
 #workskin .photos.video .photo:has(>img)::after,#workskin .tw .photos.video:has(>img)::after,#workskin .tw-reply .photos.video:has(>img)::after,#workskin .twc16 .photos.video:has(>img)::after,#workskin .ig .photo.video:has(>img)::after,#workskin .link-img.video:has(>img)::after{content:"";position:absolute;top:50%;left:50%;width:3em;height:3em;margin:-1.5em 0 0 -1.5em;border-radius:50%;background-color:rgba(0,0,0,0.6);background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png);background-repeat:no-repeat;background-position:center;background-size:1.25em}
 #workskin .msg .photos iframe,#workskin .msg .photos video,#workskin .ig .photo iframe,#workskin .ig .photo video,#workskin .tb .photo iframe,#workskin .tb .photo video,#workskin .link-img iframe,#workskin .link-img video{display:block;width:100%;height:auto;margin:0;border:0}
 #workskin .msg .photos iframe,#workskin .ig .photo iframe,#workskin .link-img iframe{aspect-ratio:16 / 9}
+/* YouTube won't play in a player smaller than 200 x 200 pixels, so no video is ever drawn smaller than that,
+   even in a narrow chat bubble (YouTube puts black bars round the picture to fill the rest) */
+#workskin iframe{min-width:200px;min-height:200px}
 /* a video filmed upright (a Short, a TikTok, a Reel): add vertical next to video, on the same box:
    <p class="photos one video vertical"><iframe src="..."></iframe></p>
    It plays tall (9:16): as wide as the message in a chat, and no wider than 315px in a post. Works in every app with videos. */
