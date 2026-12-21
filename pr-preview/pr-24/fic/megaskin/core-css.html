@@ -1299,7 +1299,7 @@
 #workskin div.mob.igdm .status,
 #workskin div.mob.twdm .reply.out { margin-left: auto; }</code></pre>
 
-<p>On a wallpaper the same boxes get a see-through white fill, so they can be read on any colour or picture. Dark mode has a matching rule with a see-through black fill:</p>
+<p>On a wallpaper the same boxes get a see-through white fill, so they can be read on any colour or picture, and so does the outlined quote over a reply in Twitter/X DMs. Dark mode has matching rules with a see-through black fill:</p>
 
 <pre><code>#workskin div.mob.twdm[class*=" bg-"] .mob-sys,
 #workskin div.mob.twdm[class*=" bg-"] .edited,
@@ -1328,7 +1328,10 @@
   border-radius: 8px;
   background-color: rgba(255, 255, 255, 0.85);
   opacity: 1;
-}</code></pre>
+}
+
+#workskin div.mob.twdm[class*=" bg-"] p.quote,
+#workskin div.mob.twdm:has(&gt; .chat-wall) p.quote { background-color: rgba(255, 255, 255, 0.85); color: #536471; }</code></pre>
 
 <p>iMessage does the same for its date and system lines, the sender names in a group, Delivered, Edited and the "replied" line. On a wallpaper they get the same fill, and so does the outlined quote over a reply. Dark mode has matching rules here too:</p>
 
