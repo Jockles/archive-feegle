@@ -90,6 +90,9 @@
 #workskin .wa .mic{position:absolute;right:0.6em;top:50%;margin-top:-1.2em;width:2.4em;height:2.4em;line-height:2.4em;text-align:center;border-radius:50%;background:#00a884;color:#ffffff}
 /* a bubble holding a link card or a photo gallery is wider than a normal one */
 #workskin .wa .msg.share,#workskin .wa .msg.gallery{width:80%;padding:0.25em 0.25em 0.3em 0.25em}
+/* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
+#workskin .wa .msg.msg.gallery{padding-left:0.6em;padding-right:0.6em}
+#workskin .wa .msg.gallery>.photos{margin-left:-0.35em;margin-right:-0.35em}
 #workskin .wa .msg.share .time,#workskin .wa .msg.gallery .time{padding-right:0.35em}
 /* link card: <div class="link-card"> picture, title, description, address </div> */
 #workskin .wa .link-card{display:block;overflow:hidden;border-radius:6px;background:rgba(0,0,0,0.06)}
