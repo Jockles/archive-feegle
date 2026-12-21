@@ -33,7 +33,7 @@
 #workskin .fbm .msg.out>.reacts{right:auto;left:-0.3em}
 /* a reply: a grey "You replied to Anna" line, then the message being replied to as a pale bubble on the reply's side, tucked under the reply:
    <p class="reply out">You replied to Anna</p>
-   <p class="quote out"><span class="hide">[Replying to: </span>the old message<span class="hide">]</span></p>
+   <p class="quote out"><span class="hide">[Replying to Anna: </span>the old message<span class="hide">]</span></p>
    <p class="msg out">the reply</p>
    Use in for both when someone else replies ("Anna replied to you"). */
 #workskin .fbm .reply,#workskin .fbm .edited{margin:0.7em 0.9em 0.15em 0.9em;color:#65676b;font-size:0.72em}
@@ -44,7 +44,9 @@
 /* Edited: a small grey "Edited" line ABOVE the message, on its side:
    <p class="edited out">Edited</p> <p class="msg out">the new words</p> */
 /* a voice message: the same markup as every chat app, a play button, a wave and the length in the bubble:
-   <p class="msg out voice"><span class="hide"><em>You:</em> </span><span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">0:12</span></p> */
+   <p class="msg out voice"><span class="hide"><em>You:</em> </span><span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">0:12</span></p>
+   With a reaction, make it a div so the reaction can go last inside it, as on any message:
+   <div class="msg out voice"> play, wave, length <p class="reacts">&#10084;&#65039;</p></div> */
 #workskin .fbm .msg.voice{display:flex;align-items:center;min-width:12em;padding:0.55em 0.9em}
 #workskin .fbm .voice .play{flex:none;margin-right:0.6em}
 #workskin .fbm .voice .wave{flex:1;width:auto;opacity:1}

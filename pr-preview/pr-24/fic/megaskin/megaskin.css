@@ -1053,7 +1053,7 @@
 #workskin .imsg .link-card .link-title a:not(.tl){color:inherit;text-decoration:none;border-bottom:0}
 #workskin .imsg .link-card .link-url{padding-bottom:0.55em;font-size:0.8em;color:#8e8e93;opacity:1}
 /* a reply: the message being replied to sits above, on its sender's side, as an outlined bubble with grey words.
-   <p class="quote in"><span class="hide">[Replying to: </span>the old message<span class="hide">]</span></p>
+   <p class="quote in"><span class="hide">[Replying to Anna: </span>the old message<span class="hide">]</span></p>
    then the reply as a normal msg. The "Shane replied" reply line above it is optional.
    Optional: a grey line from the quote down to the reply, ending in a curve. Put the reply (or replies) in a thread box on the quote's side:
    <div class="thread in"> the reply </div> */
@@ -1068,9 +1068,9 @@
 #workskin .imsg .thread.out::before,#workskin .imsg .thread.out::after{left:auto;right:0.6em;border-left:0;border-right:3px solid #e5e5ea;border-bottom-left-radius:0;border-bottom-right-radius:1em}
 #workskin .imsg .thread.out::before{margin:0 -1px -1px 0;border-width:0 5px 5px 0;border-color:rgba(0,0,0,0.25)}
 /* a reply to a photo: the photo itself, small and faded, in place of the words. Add video for a video still with a play button; a picture in words works too:
-   <p class="quote in"><span class="hide">[Replying to: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
-   <p class="quote out video"><span class="hide">[Replying to: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
-   <p class="quote in"><span class="hide">[Replying to: </span><span class="photo"><span class="img-desc">[...]</span></span><span class="hide">]</span></p> */
+   <p class="quote in"><span class="hide">[Replying to Anna: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
+   <p class="quote out video"><span class="hide">[Replying to Anna: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
+   <p class="quote in"><span class="hide">[Replying to Anna: </span><span class="photo"><span class="img-desc">[...]</span></span><span class="hide">]</span></p> */
 #workskin .imsg p.quote.quote:has(>.photo>img),#workskin .imsg p.quote.quote:has(>.photo>.img-desc){display:block;position:relative;width:120px;max-width:65%;padding:0;overflow:hidden;border-radius:14px}
 #workskin .imsg p.quote>.photo{display:block;position:static;float:none;width:auto;height:auto;padding:0;margin:0;background:none}
 #workskin .imsg p.quote.quote:has(>.photo>img){border:0;background:none}
@@ -2470,9 +2470,9 @@
 #workskin .igdm .quote::before{content:"";position:absolute;top:0;bottom:0;left:-0.7em;width:3px;border-radius:3px;background:#dbdbdb}
 #workskin .igdm .quote.out::before{left:auto;right:-0.7em}
 /* a reply to a photo: the photo itself, small and faded, beside the bar. Add video for a video still with a play button; a picture in words works too:
-   <p class="quote in"><span class="hide">[Replying to: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
-   <p class="quote out video"><span class="hide">[Replying to: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
-   <p class="quote in"><span class="hide">[Replying to: </span><span class="photo"><span class="img-desc">[...]</span></span><span class="hide">]</span></p> */
+   <p class="quote in"><span class="hide">[Replying to Anna: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
+   <p class="quote out video"><span class="hide">[Replying to Anna: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
+   <p class="quote in"><span class="hide">[Replying to Anna: </span><span class="photo"><span class="img-desc">[...]</span></span><span class="hide">]</span></p> */
 #workskin .igdm .quote.quote:has(>.photo>img),#workskin .igdm .quote.quote:has(>.photo>.img-desc){display:block;width:120px;max-width:66%;padding:0;border-radius:12px}
 #workskin .igdm .quote>.photo{display:block;position:static;float:none;width:auto;height:auto;padding:0;margin:0;background:none}
 #workskin .igdm .quote.quote:has(>.photo>img){background:none}
@@ -3967,7 +3967,7 @@
 #workskin .fbm .msg.out>.reacts{right:auto;left:-0.3em}
 /* a reply: a grey "You replied to Anna" line, then the message being replied to as a pale bubble on the reply's side, tucked under the reply:
    <p class="reply out">You replied to Anna</p>
-   <p class="quote out"><span class="hide">[Replying to: </span>the old message<span class="hide">]</span></p>
+   <p class="quote out"><span class="hide">[Replying to Anna: </span>the old message<span class="hide">]</span></p>
    <p class="msg out">the reply</p>
    Use in for both when someone else replies ("Anna replied to you"). */
 #workskin .fbm .reply,#workskin .fbm .edited{margin:0.7em 0.9em 0.15em 0.9em;color:#65676b;font-size:0.72em}
@@ -3978,7 +3978,9 @@
 /* Edited: a small grey "Edited" line ABOVE the message, on its side:
    <p class="edited out">Edited</p> <p class="msg out">the new words</p> */
 /* a voice message: the same markup as every chat app, a play button, a wave and the length in the bubble:
-   <p class="msg out voice"><span class="hide"><em>You:</em> </span><span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">0:12</span></p> */
+   <p class="msg out voice"><span class="hide"><em>You:</em> </span><span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">0:12</span></p>
+   With a reaction, make it a div so the reaction can go last inside it, as on any message:
+   <div class="msg out voice"> play, wave, length <p class="reacts">&#10084;&#65039;</p></div> */
 #workskin .fbm .msg.voice{display:flex;align-items:center;min-width:12em;padding:0.55em 0.9em}
 #workskin .fbm .voice .play{flex:none;margin-right:0.6em}
 #workskin .fbm .voice .wave{flex:1;width:auto;opacity:1}
