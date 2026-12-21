@@ -282,6 +282,27 @@
 #workskin .twdm .link-card .link-title{padding-top:0.5em;font-size:0.9em;font-weight:normal}
 #workskin .twdm .link-card .link-title a:not(.tl){color:inherit;text-decoration:none;border-bottom:0}
 #workskin .twdm .link-card .link-url{padding-bottom:0.55em;font-size:0.8em;color:#536471;opacity:1}
+/* ---- CALLS: a voice or video call, in a grey card on the caller's side. It's the same call box as Instagram, WhatsApp and Discord, one part per line:
+   <div class="msg in">
+     <div class="call missed">
+       <p class="ic ic-phone">&#128222;</p>
+       <p><b>Missed audio call</b></p>
+       <p class="length">17:16</p>
+       <p class="call-back">Call back</p>
+     </div>
+   </div>
+   ic-video (&#127909;) for a video call. missed turns the circle red. length is the grey line: the time, or how long.
+   call-back is optional. The card is grey on both sides, even for the point of view character's own calls. */
+#workskin .twdm .msg:has(>.call){min-width:11em;padding:0.8em 0.95em;border-radius:1.3em;background:#eff3f4;color:#0f1419}
+#workskin .twdm .call{display:block;overflow:hidden;line-height:1.3}
+#workskin .twdm .call>.ic{display:block;float:left;width:2.6em;height:2.6em;margin:0 0.7em 0 0;border-radius:50%;background-color:#536471;background-size:1.3em;vertical-align:baseline}
+#workskin .twdm .call.missed>.ic{background-color:#f4212e}
+#workskin .twdm .call>p{overflow:hidden;margin:0;padding:0}
+#workskin .twdm .call b{display:block;padding-top:0.2em;font-weight:bold}
+#workskin .twdm .call .length{font-size:0.85em;color:#536471}
+#workskin .twdm .call .call-back{clear:both;margin-top:0.7em;padding:0.5em;border-radius:9999px;background:#0f1419;color:#ffffff;font-size:0.9em;font-weight:bold;text-align:center}
+#workskin .twdm .call .ic.ic-phone{background-image:url(https://images.squidge.org/images/2026/11/15/phone-white.png)}
+#workskin .twdm .call .ic.ic-video{background-image:url(https://images.squidge.org/images/2026/11/15/video-white.png)}
 /* ---------- Twitter/X: Links ---------- */
 #workskin .tw .fake-link,#workskin .tw a:not(.tl),#workskin .tw-reply .fake-link,#workskin .tw-reply a:not(.tl){color:#1d9bf0}
 #workskin .twdm .in .fake-link,#workskin .twdm .in a:not(.tl){color:#1d9bf0}
@@ -376,6 +397,11 @@
 #workskin .twdm.theme-dark .mob-header{background:#000000;color:#e7e9ea;border-bottom-color:#2f3336}
 #workskin .twdm.theme-dark .mob-sys,#workskin .twdm.theme-dark .status,#workskin .twdm.theme-dark .reply{color:#71767b}
 #workskin .twdm.theme-dark .in{background:#202327;color:#e7e9ea}
+#workskin .twdm.theme-dark .msg:has(>.call){background:#202327;color:#e7e9ea}
+#workskin .twdm.theme-dark .call>.ic{background-color:#71767b}
+#workskin .twdm.theme-dark .call.missed>.ic{background-color:#f4212e}
+#workskin .twdm.theme-dark .call .length{color:#71767b}
+#workskin .twdm.theme-dark .call .call-back{background:#eff3f4;color:#0f1419}
 #workskin .twdm.theme-dark .reply.in,#workskin .twdm.theme-dark .edited.in,#workskin .twdm.theme-dark .edited.out{background:transparent;color:#71767b}
 #workskin .twdm.theme-dark p.quote{background:transparent;color:#71767b;border-color:#2f3336}
 /* ---------- Twitter/X: Icons ---------- */
