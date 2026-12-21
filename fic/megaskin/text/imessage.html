@@ -804,7 +804,7 @@
 
 <h4>Replies</h4>
 
-<p>When someone replies to a particular message, iMessage shows the message they're replying to as a small faded bubble above the reply, in the colour of whoever sent it. Add a <code>quote</code> line with the old message, then the reply as a normal message. The <code>quote</code> gets <code>out</code> if the POV character sent the old message, so it's blue, or <code>in</code> if the other person did, so it's grey. The hidden words round it are for readers with the workskin off. The small <code>reply</code> line above it is optional:</p>
+<p>When someone replies to a particular message, iMessage shows the message they're replying to above the reply, as an outlined bubble with grey words, on the side of whoever sent it. Add a <code>quote</code> line with the old message, then the reply as a normal message. The <code>quote</code> gets <code>out</code> if the POV character sent the old message, so it sits on the right, or <code>in</code> if the other person did, so it sits on the left. The hidden words round it are for readers with the workskin off. The small <code>reply</code> line above it is optional:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -819,6 +819,49 @@
 &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;you go to sleep. I am busy with cat&lt;/p&gt;</code></pre>
 
 <p>If the quoted message is long, cut it short with "..." the way the app does.</p>
+
+<p>I know group chats show replies differently, with a "1 Reply" link and a line that loops round the whole thread. That's too hard to do in a skin, so I've left it out, but it's what inspired the way replies look here.</p>
+
+<details>
+<summary>Options: a line down to the reply</summary>
+
+<p>For a grey line from the quote down to the reply, ending in a curve, put the reply (or replies) in a <code>thread</code> box on the same side as the quote, <code>in</code> or <code>out</code>:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <p class="quote in"><span class="hide">[Replying to: </span>you go to sleep. I am busy with cat<span class="hide">]</span></p>
+    <div class="thread in">
+      <p class="msg in"><span class="hide"><em>Ilya:</em> </span>she is asleep on my arm now. I cannot move</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="quote in"&gt;&lt;span class="hide"&gt;[Replying to: &lt;/span&gt;you go to sleep. I am busy with cat&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+&lt;div class="thread in"&gt;
+  &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;she is asleep on my arm now. I cannot move&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
+<details>
+<summary>Options: replying to a photo or video</summary>
+
+<p>A reply to a photo shows a small faded copy of it in the quote. Put the picture in a <code>photo</code> span inside the <code>quote</code>, in place of the words. For a video still, add <code>video</code> to the quote and it gets a play button. For a picture described in words, put an <code>img-desc</code> span in the <code>photo</code> span instead of the picture:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <p class="quote in"><span class="hide">[Replying to: </span><span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="A black and white cat holding out a paw daintily, on a cat tree"></span><span class="hide">]</span></p>
+    <p class="msg out"><span class="hide"><em>Shane:</em> </span>she knows she's pretty</p>
+    <p class="quote out video"><span class="hide">[Replying to: </span><span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: Shane's goal from tonight, filmed off the TV"></span><span class="hide">]</span></p>
+    <p class="msg in"><span class="hide"><em>Ilya:</em> </span>lucky bounce</p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="quote in"&gt;&lt;span class="hide"&gt;[Replying to: &lt;/span&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+&lt;p class="quote out video"&gt;&lt;span class="hide"&gt;[Replying to: &lt;/span&gt;&lt;span class="photo"&gt;&lt;img src="..." alt="Video: ..."&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+&lt;p class="quote in"&gt;&lt;span class="hide"&gt;[Replying to: &lt;/span&gt;&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[...]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+</details>
 
 <h4>Delivered and Read</h4>
 

@@ -140,12 +140,12 @@
 #workskin .fb .link-card .link-img,#workskin .rd .link-card .link-img{padding:0;line-height:0}
 #workskin .fb .link-card .link-img img,#workskin .rd .link-card .link-img img{display:block;width:100%;height:auto}
 #workskin .fb .link-card .link-img .img-desc,#workskin .rd .link-card .link-img .img-desc{display:block;padding:3em 1em;line-height:1.3;text-align:center}
-#workskin .fb .link-card .link-title a,#workskin .rd .link-card .link-title a{color:inherit;text-decoration:none}
+#workskin .fb .link-card .link-title a,#workskin .rd .link-card .link-title a{color:inherit;text-decoration:none;border-bottom:0}
 /* a video described in words gets the play button too, above the words, in a post or a chat message:
    <p class="photos one video"><span class="photo"><span class="img-desc">[Video: ...]</span></span></p>, or the img-desc in a post's link card link-img */
-#workskin .fb .photos.video .photo:has(>.img-desc),#workskin .fb .link-img.video:has(>.img-desc),#workskin .rd .photos.video .photo:has(>.img-desc),#workskin .rd .link-img.video:has(>.img-desc){position:relative}
-#workskin .fb .photos.video .photo .img-desc,#workskin .fb .link-img.video .img-desc,#workskin .rd .photos.video .photo .img-desc,#workskin .rd .link-img.video .img-desc,#workskin .msg .photos.one.video .photo .img-desc{padding-top:72px}
-#workskin .fb .photos.video .photo:has(>.img-desc)::after,#workskin .fb .link-img.video:has(>.img-desc)::after,#workskin .rd .photos.video .photo:has(>.img-desc)::after,#workskin .rd .link-img.video:has(>.img-desc)::after,#workskin .msg .photos.one.video .photo:has(>.img-desc)::after{content:"";position:absolute;top:16px;left:50%;width:3em;height:3em;margin:0 0 0 -1.5em;border-radius:50%;background-color:rgba(0,0,0,0.6);background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png);background-repeat:no-repeat;background-position:center;background-size:1.25em;line-height:1}
+#workskin .fb .photos.video .photo:has(>.img-desc),#workskin .fb .link-img.video:has(>.img-desc),#workskin .rd .photos.video .photo:has(>.img-desc),#workskin .rd .link-img.video:has(>.img-desc),#workskin .link-card .link-img.video:has(>.img-desc){position:relative}
+#workskin .fb .photos.video .photo .img-desc,#workskin .fb .link-img.video .img-desc,#workskin .rd .photos.video .photo .img-desc,#workskin .rd .link-img.video .img-desc,#workskin .msg .photos.one.video .photo .img-desc,#workskin .link-card .link-img.video .img-desc{padding-top:72px}
+#workskin .fb .photos.video .photo:has(>.img-desc)::after,#workskin .fb .link-img.video:has(>.img-desc)::after,#workskin .rd .photos.video .photo:has(>.img-desc)::after,#workskin .rd .link-img.video:has(>.img-desc)::after,#workskin .msg .photos.one.video .photo:has(>.img-desc)::after,#workskin .link-card .link-img.video:has(>.img-desc)::after{content:"";position:absolute;top:16px;left:50%;width:3em;height:3em;margin:0 0 0 -1.5em;border-radius:50%;background-color:rgba(0,0,0,0.6);background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png);background-repeat:no-repeat;background-position:center;background-size:1.25em;line-height:1}
 /* text that only shows when the reader has "Hide Creator's Style" on, or in a download. */
 #workskin .hide.hide.hide.hide{display:none}
 /* a video described in words, straight after the video: <p class="video-desc">[Video: ...]</p> */
@@ -307,6 +307,9 @@
 #workskin .msg .photos.one .photo{float:none;width:100%;height:auto;max-height:26em;padding:0;margin:0}
 #workskin .msg .photos.one .photo img{position:static;width:100%;height:auto;margin:0}
 #workskin .msg .photos.one .photo .img-desc{position:static;padding:4em 1em}
+/* a chat link card with no picture: the words go in its place, in a grey box. Add video to the link-img for a play button above them:
+   <p class="link-img"><span class="img-desc">[...]</span></p> or <p class="link-img video"><span class="img-desc">[...]</span></p> */
+#workskin .link-card .link-img .img-desc{display:block;padding:3em 1em;background:rgba(128,128,128,0.2);font-style:italic;line-height:1.3;text-align:center}
 /* ---- CHAT WALLPAPERS: a colour, a gradient or a picture behind the messages in iMessage, WhatsApp, Twitter/X DMs and Instagram DMs.
    Add one word to the chat's top line: <div class="mob imsg bg-sky">, <div class="mob wa bg-sage">, <div class="mob twdm bg-sunset">, <div class="mob igdm bg-image1">.
    "div.mob" makes these beat a phone owner's wallpaper (pov-...), so a bg- word always shows. ---- */
@@ -744,7 +747,7 @@
 #workskin .tb .link-card .link-img .img-desc{display:flex;position:absolute;top:0;left:0;box-sizing:border-box;width:100%;height:100%;padding:0.7em 1em;align-items:flex-end;justify-content:center;background:#6b6b6b;color:#eeeeee;font-size:0.8em;line-height:1.3;text-align:center}
 #workskin .tb .link-card .link-title{position:absolute;top:0;left:0;z-index:1;box-sizing:border-box;width:100%;margin-top:23.5%;padding:0 16px;color:#ffffff;font-size:1.4em;line-height:1.25;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,0.4);transform:translateY(-50%)}
 #workskin .tb .link-card:not(:has(>.link-img)) .link-title{position:static;margin:0;padding:0.6em 12px 0 12px;color:inherit;font-size:1.1em;font-weight:bold;text-align:left;text-shadow:none;transform:none}
-#workskin .tb .link-card .link-title a{color:inherit;text-decoration:none}
+#workskin .tb .link-card .link-title a{color:inherit;text-decoration:none;border-bottom:0}
 #workskin .tb .link-card .link-desc{max-height:2.7em;margin-top:0.6em;overflow:hidden;line-height:1.35}
 #workskin .tb .link-card .link-url{padding-top:0.4em;padding-bottom:0.7em;color:#777777;font-size:0.75em;text-transform:uppercase}
 /* a real video in a Tumblr post fills the width, 16:9 unless it's a video tag with its own size */
@@ -1044,14 +1047,32 @@
    </div> */
 #workskin .imsg .link-card.in,#workskin .imsg .link-card.out{max-width:70%;border-radius:18px;background:#e9e9eb;color:#000000}
 #workskin .imsg .link-card .link-title{padding-top:0.5em;font-size:0.9em}
-#workskin .imsg .link-card .link-title a{color:inherit;text-decoration:none}
+#workskin .imsg .link-card .link-title a:not(.tl){color:inherit;text-decoration:none;border-bottom:0}
 #workskin .imsg .link-card .link-url{padding-bottom:0.55em;font-size:0.8em;color:#8e8e93;opacity:1}
-/* a reply: the message being replied to sits above as a small faded bubble, in its own colour.
-   <p class="quote out"><span class="hide">[Replying to: </span>the old message<span class="hide">]</span></p>
-   then the reply as a normal msg. The "Shane replied" reply line above it is optional. */
-#workskin .imsg p.quote.in,#workskin .imsg p.quote.out{max-width:65%;margin:0.4em 0 0.15em;padding:0.35em 0.75em;border:0;border-radius:18px;font-size:0.85em;opacity:0.5}
-#workskin .imsg p.quote.in{margin-right:auto;background:#e9e9eb;color:#000000}
-#workskin .imsg p.quote.out{margin-left:auto;background:#0a84ff;color:#ffffff}
+/* a reply: the message being replied to sits above, on its sender's side, as an outlined bubble with grey words.
+   <p class="quote in"><span class="hide">[Replying to: </span>the old message<span class="hide">]</span></p>
+   then the reply as a normal msg. The "Shane replied" reply line above it is optional.
+   Optional: a grey line from the quote down to the reply, ending in a curve. Put the reply (or replies) in a thread box on the quote's side:
+   <div class="thread in"> the reply </div> */
+#workskin .imsg p.quote.in,#workskin .imsg p.quote.out{max-width:65%;margin:0.4em 0 0.15em;padding:0.35em 0.75em;border:1px solid #d1d1d6;border-radius:18px;background:none;color:#8e8e93;font-size:0.85em}
+#workskin .imsg p.quote.in{margin-right:auto}
+#workskin .imsg p.quote.out{margin-left:auto}
+#workskin .imsg div.thread.in,#workskin .imsg div.thread.out{position:relative;margin:0;padding:0.1em 0 1.1em 1.6em;border-radius:0;background:none;color:inherit}
+#workskin .imsg div.thread.out{padding:0.1em 1.6em 1.1em 0}
+#workskin .imsg .thread::before{content:"";position:absolute;top:0;bottom:0.3em;left:0.6em;width:1.2em;border-left:3px solid #e5e5ea;border-bottom:3px solid #e5e5ea;border-bottom-left-radius:1em}
+#workskin .imsg .thread.out::before{left:auto;right:0.6em;border-left:0;border-right:3px solid #e5e5ea;border-bottom-left-radius:0;border-bottom-right-radius:1em}
+/* a reply to a photo: the photo itself, small and faded, in place of the words. Add video for a video still with a play button; a picture in words works too:
+   <p class="quote in"><span class="hide">[Replying to: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
+   <p class="quote out video"><span class="hide">[Replying to: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
+   <p class="quote in"><span class="hide">[Replying to: </span><span class="photo"><span class="img-desc">[...]</span></span><span class="hide">]</span></p> */
+#workskin .imsg p.quote.quote:has(>.photo>img),#workskin .imsg p.quote.quote:has(>.photo>.img-desc){display:block;position:relative;width:120px;max-width:65%;padding:0;overflow:hidden;border-radius:14px}
+#workskin .imsg p.quote>.photo{display:block;position:static;float:none;width:auto;height:auto;padding:0;margin:0;background:none}
+#workskin .imsg p.quote.quote:has(>.photo>img){border:0;background:none}
+#workskin .imsg p.quote>.photo>img{display:block;width:100%;height:auto;max-width:none;margin:0;border-radius:14px;opacity:0.5}
+#workskin .imsg p.quote>.photo>.img-desc{display:block;padding:1.6em 0.6em;font-style:italic;line-height:1.3;text-align:center}
+#workskin .imsg p.quote.video>.photo>.img-desc{padding-top:3.4em}
+#workskin .imsg p.quote.video:has(>.photo>img)::after,#workskin .imsg p.quote.video:has(>.photo>.img-desc)::after{content:"";position:absolute;top:50%;left:50%;width:2.2em;height:2.2em;margin:-1.1em 0 0 -1.1em;border-radius:50%;background-color:rgba(0,0,0,0.6);background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png);background-repeat:no-repeat;background-position:center;background-size:0.9em}
+#workskin .imsg p.quote.video:has(>.photo>.img-desc)::after{top:0.8em;margin-top:0}
 /* ---------- iMessage: Links ---------- */
 #workskin .imsg .in .fake-link,#workskin .imsg .in a:not(.tl){color:#0a84ff}
 #workskin .imsg .out .fake-link,#workskin .imsg .out a:not(.tl){color:#ffffff}
@@ -1060,9 +1081,11 @@
 #workskin .imsg.theme-dark .mob-header{background:#1c1c1e;color:#ffffff;border-bottom-color:#2c2c2e}
 #workskin .imsg.theme-dark .in{background:#262628;color:#ffffff}
 /* in dark mode the blue and the text-message green are softer (from real iPhone screenshots) */
-#workskin .imsg.theme-dark .out,#workskin .imsg.theme-dark p.quote.out{background:#5197f7}
+#workskin .imsg.theme-dark .out{background:#5197f7}
 #workskin .imsg.theme-dark .out.sms{background:#67c765}
-#workskin .imsg.theme-dark .link-card.in,#workskin .imsg.theme-dark .link-card.out,#workskin .imsg.theme-dark p.quote.in{background:#262628;color:#ffffff}
+#workskin .imsg.theme-dark .link-card.in,#workskin .imsg.theme-dark .link-card.out{background:#262628;color:#ffffff}
+#workskin .imsg.theme-dark p.quote.in,#workskin .imsg.theme-dark p.quote.out{border-color:#3a3a3c;background:none;color:#8e8e93}
+#workskin .imsg.theme-dark .thread::before{border-color:#2c2c2e}
 #workskin .imsg.theme-dark .reacts,#workskin .imsg.theme-dark .reacts::before,#workskin .imsg.theme-dark .reacts::after{background:#3a3a3c;color:#aeaeb2}
 #workskin .imsg.theme-dark .reacts.me,#workskin .imsg.theme-dark .reacts.me::before,#workskin .imsg.theme-dark .reacts.me::after{background:#5197f7;color:#ffffff}
 #workskin .imsg.theme-dark .plus{border-color:#757579;background:#2c2c2e;color:#ffffff}
@@ -1122,6 +1145,16 @@
 #workskin .wa .wa-read{color:#53bdeb;font-weight:bold}
 /* quoted/replied-to message inside a bubble */
 #workskin .wa .quote{display:block;background:rgba(0,0,0,0.06);border-left:4px solid #06cf9c;border-radius:5px;padding:0.25em 0.5em;margin-bottom:0.3em;font-size:0.85em;color:#54656f}
+/* a reply to a photo or video: a small square of it on the right of the quote box, beside the name and the word Photo (or Video).
+   Add landscape to the img if the picture is wider than tall, as for chat photos:
+   <p class="quote"><span class="hide">[Replying to </span><b>Lily</b><span class="hide">:</span><br>&#128247; Photo<span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
+   A video still: add video to the quote and write &#127909; Video (WhatsApp puts no play button on it). A picture in words: <span class="photo"><span class="img-desc">[...]</span></span> in place of the img */
+#workskin .wa .quote:has(>.photo){position:relative;min-height:2.6em;padding-right:4.2em;overflow:hidden}
+#workskin .wa .quote>.photo{position:absolute;top:0;right:0;bottom:0;float:none;width:3.6em;height:auto;padding:0;margin:0;border-radius:0 5px 5px 0}
+/* a picture in words has no square: the words go under the name, in italics */
+#workskin .wa .quote:has(>.photo>.img-desc){min-height:0;padding-right:0.5em}
+#workskin .wa .quote>.photo:has(>.img-desc){position:static;width:auto;background:none}
+#workskin .wa .quote>.photo>.img-desc{position:static;padding:0;font-size:1em;text-align:left}
 #workskin .wa .mob-sys{display:table;margin:0.7em auto;padding:0.25em 0.7em;background:#ffffff;border-radius:7px;color:#54656f;opacity:1}
 /* full header: back arrow, picture, title + subtitle, icons.
    <p class="mob-header"> with a back span, an avatar span, the chat-name, a plain span for the status and a btns span */
@@ -1198,9 +1231,9 @@
 #workskin .wa .link-img.video{max-height:none}
 #workskin .wa .link-img.video iframe{display:block;width:100%;height:auto;aspect-ratio:16 / 9;margin:0;border:0}
 /* a description standing in for the picture: <div class="link-img text">[...]</div> */
-#workskin .wa .link-img.text{padding:2.5em 1em;background:rgba(0,0,0,0.08);color:#667781;font-style:italic;text-align:center}
+#workskin .wa .link-img.text,#workskin .wa .link-img .img-desc{padding:2.5em 1em;background:rgba(0,0,0,0.08);color:#667781;font-style:italic;text-align:center}
 #workskin .wa .link-title{display:block;padding:0.5em 0.6em 0 0.6em;font-weight:bold}
-#workskin .wa .link-card .link-title a{color:inherit;text-decoration:none}
+#workskin .wa .link-card .link-title a:not(.tl){color:inherit;text-decoration:none;border-bottom:0}
 #workskin .wa .link-desc{display:block;padding:0.15em 0.6em 0 0.6em;color:#667781;font-size:0.85em}
 #workskin .wa .link-url{display:block;padding:0.4em 0.6em 0.5em 0.6em;color:#667781;font-size:0.85em}
 #workskin .wa .link-url::before{content:"\1F517";margin-right:0.4em}
@@ -1265,7 +1298,7 @@
 #workskin .wa.theme-dark .msgbar .wa-placeholder.typed{color:#e9edef}
 #workskin .wa.theme-dark .msgbar.typed .wa-placeholder{color:#e9edef}
 #workskin .wa.theme-dark .link-card{background:rgba(0,0,0,0.22)}
-#workskin .wa.theme-dark .link-img.text{background:rgba(0,0,0,0.2);color:#8696a0}
+#workskin .wa.theme-dark .link-img.text,#workskin .wa.theme-dark .link-img .img-desc{background:rgba(0,0,0,0.2);color:#8696a0}
 #workskin .wa.theme-dark .link-desc,#workskin .wa.theme-dark .link-url,#workskin .wa.theme-dark .photo .img-desc{color:#8696a0}
 #workskin .wa.theme-dark .photo{background:rgba(0,0,0,0.3)}
 #workskin .wa.theme-dark .fake-link,#workskin .wa.theme-dark a:not(.tl){color:#53bdeb}
@@ -1805,7 +1838,7 @@
    </div> */
 #workskin .twdm .link-card.in,#workskin .twdm .link-card.out{max-width:70%;margin-top:0.3em;border:1px solid #cfd9de;border-radius:1em;background:#ffffff;color:#0f1419}
 #workskin .twdm .link-card .link-title{padding-top:0.5em;font-size:0.9em;font-weight:normal}
-#workskin .twdm .link-card .link-title a{color:inherit;text-decoration:none}
+#workskin .twdm .link-card .link-title a:not(.tl){color:inherit;text-decoration:none;border-bottom:0}
 #workskin .twdm .link-card .link-url{padding-bottom:0.55em;font-size:0.8em;color:#536471;opacity:1}
 /* ---------- Twitter/X: Links ---------- */
 #workskin .tw .fake-link,#workskin .tw a:not(.tl),#workskin .tw-reply .fake-link,#workskin .tw-reply a:not(.tl){color:#1d9bf0}
@@ -1830,7 +1863,7 @@
 #workskin .tw .link-card .link-title,#workskin .tw-reply .link-card .link-title{padding-top:0.6em;color:#0f1419}
 #workskin .tw .link-card .link-desc,#workskin .tw .link-card .link-url,#workskin .tw-reply .link-card .link-desc,#workskin .tw-reply .link-card .link-url{color:#536471;font-size:0.9em}
 #workskin .tw .link-card .link-url,#workskin .tw-reply .link-card .link-url{padding-bottom:0.6em}
-#workskin .tw .link-card .link-title a,#workskin .tw .link-card .link-url a,#workskin .tw-reply .link-card .link-title a,#workskin .tw-reply .link-card .link-url a{color:inherit;text-decoration:none}
+#workskin .tw .link-card .link-title a,#workskin .tw .link-card .link-url a,#workskin .tw-reply .link-card .link-title a,#workskin .tw-reply .link-card .link-url a{color:inherit;text-decoration:none;border-bottom:0}
 /* ---------- Twitter/X: Scrolling ---------- */
 #workskin .tw-feed .app-screen{display:block;max-height:580px;overflow-y:auto;overflow-x:hidden}
 /* no-scroll switches the thread's scrolling off */
@@ -2152,7 +2185,7 @@
 #workskin .twc16 .link-card .link-title{padding-top:0.5em;color:#14171a}
 #workskin .twc16 .link-card .link-desc,#workskin .twc16 .link-card .link-url{color:#657786;font-size:0.9em}
 #workskin .twc16 .link-card .link-url{padding-bottom:0.5em}
-#workskin .twc16 .link-card .link-title a,#workskin .twc16 .link-card .link-url a{color:inherit;text-decoration:none}
+#workskin .twc16 .link-card .link-title a,#workskin .twc16 .link-card .link-url a{color:inherit;text-decoration:none;border-bottom:0}
 /* the row of buttons: reply, retweet, like and message (or share), each with its number */
 #workskin .twc16 .stats{display:flex;align-items:center;margin:0.4em 0 0 0;padding-right:10%;color:#657786;font-size:0.85em}
 #workskin .twc16 .stats p{display:inline;margin:0;padding:0}
@@ -2403,6 +2436,18 @@
 /* the grey bar beside the quote */
 #workskin .igdm .quote::before{content:"";position:absolute;top:0;bottom:0;left:-0.7em;width:3px;border-radius:3px;background:#dbdbdb}
 #workskin .igdm .quote.out::before{left:auto;right:-0.7em}
+/* a reply to a photo: the photo itself, small and faded, beside the bar. Add video for a video still with a play button; a picture in words works too:
+   <p class="quote in"><span class="hide">[Replying to: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
+   <p class="quote out video"><span class="hide">[Replying to: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
+   <p class="quote in"><span class="hide">[Replying to: </span><span class="photo"><span class="img-desc">[...]</span></span><span class="hide">]</span></p> */
+#workskin .igdm .quote.quote:has(>.photo>img),#workskin .igdm .quote.quote:has(>.photo>.img-desc){display:block;width:120px;max-width:66%;padding:0;border-radius:12px}
+#workskin .igdm .quote>.photo{display:block;position:static;float:none;width:auto;height:auto;padding:0;margin:0;background:none}
+#workskin .igdm .quote.quote:has(>.photo>img){background:none}
+#workskin .igdm .quote>.photo>img{display:block;width:100%;height:auto;max-width:none;margin:0;border-radius:12px;opacity:0.5}
+#workskin .igdm .quote>.photo>.img-desc{display:block;padding:1.6em 0.6em;font-style:italic;line-height:1.3;text-align:center}
+#workskin .igdm .quote.video>.photo>.img-desc{padding-top:3.4em}
+#workskin .igdm .quote.video:has(>.photo>img)::after,#workskin .igdm .quote.video:has(>.photo>.img-desc)::after{content:"";position:absolute;top:50%;left:50%;width:2.2em;height:2.2em;margin:-1.1em 0 0 -1.1em;border-radius:50%;background-color:rgba(0,0,0,0.6);background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png);background-repeat:no-repeat;background-position:center;background-size:0.9em}
+#workskin .igdm .quote.video:has(>.photo>.img-desc)::after{top:0.8em;margin-top:0}
 /* ---- photos: a message with a picture in it instead of words, rounded, with no bubble behind it (see CHAT PHOTOS in the Core part) */
 #workskin .igdm .msg.gallery{width:62%;padding:0;background:none}
 #workskin .igdm .photos{border-radius:18px}
@@ -2457,9 +2502,10 @@
 #workskin .igdm .link-card.out{margin:0.2em 0 0.2em auto}
 #workskin .igdm .link-img{display:flex;align-items:center;justify-content:center;max-height:200px;margin:0;overflow:hidden;border-radius:18px 18px 0 0;background:#ffffff}
 #workskin .igdm .link-img img{display:block;width:100%;height:auto}
-#workskin .igdm .link-img.text{display:block;padding:3em 1em;background:#dbdbdb;color:#737373;font-size:0.85em;font-style:italic;text-align:center}
+#workskin .igdm .link-img:has(>.img-desc){display:block}
+#workskin .igdm .link-img.text,#workskin .igdm .link-img .img-desc{display:block;padding:3em 1em;background:#dbdbdb;color:#737373;font-size:0.85em;font-style:italic;text-align:center}
 #workskin .igdm .link-title{display:block;max-height:4.05em;margin:0.7em 0.9em 0.3em 0.9em;overflow:hidden;font-weight:bold;font-size:0.92em;line-height:1.35}
-#workskin .igdm .link-card .link-title a{color:inherit;text-decoration:none}
+#workskin .igdm .link-card .link-title a:not(.tl){color:inherit;text-decoration:none;border-bottom:0}
 #workskin .igdm .link-url{display:block;margin:0 0.9em 0.75em 0.9em;color:#737373;font-size:0.85em}
 /* the little globe before the website */
 #workskin .igdm .link-url::before{content:"";display:inline-block;box-sizing:border-box;width:1.05em;height:1.05em;margin-right:0.45em;vertical-align:-0.15em;border:1.5px solid #737373;border-radius:50%;background-image:linear-gradient(transparent 42%,#737373 42%,#737373 58%,transparent 58%)}
@@ -2556,7 +2602,7 @@
 #workskin .igdm.theme-dark .post.reel,#workskin .igdm.theme-dark .post.reel>.photo{background:#000000}
 #workskin .igdm.theme-dark .igdm-post-btns .ic{background-color:#262626}
 #workskin .igdm.theme-dark .link-card{background:#262626;color:#f5f5f5}
-#workskin .igdm.theme-dark .link-img.text{background:#363636;color:#a8a8a8}
+#workskin .igdm.theme-dark .link-img.text,#workskin .igdm.theme-dark .link-img .img-desc{background:#363636;color:#a8a8a8}
 #workskin .igdm.theme-dark .link-url{color:#a8a8a8}
 #workskin .igdm.theme-dark .typing-indicator span:empty{background:#a8a8a8}
 #workskin .igdm.theme-dark .link-url::before{border-color:#a8a8a8;background-image:linear-gradient(transparent 42%,#a8a8a8 42%,#a8a8a8 58%,transparent 58%)}
@@ -3912,8 +3958,9 @@
 #workskin .fbm .link-card .link-img{padding:0;line-height:0}
 #workskin .fbm .link-card .link-img img{display:block;width:100%;height:auto}
 #workskin .fbm .link-card .link-img .img-desc{display:block;padding:2.5em 1em;background:#e4e6eb;color:#65676b;line-height:1.3;text-align:center}
+#workskin .fbm .link-card .link-img.video .img-desc{padding-top:72px}
 #workskin .fbm .link-card .link-title{padding-top:0.55em;font-size:0.95em;font-weight:bold}
-#workskin .fbm .link-card .link-title a{color:inherit;text-decoration:none}
+#workskin .fbm .link-card .link-title a:not(.tl){color:inherit;text-decoration:none;border-bottom:0}
 #workskin .fbm .link-card .link-url{padding-bottom:0.6em;color:#65676b;font-size:0.8em}
 /* their picture beside their messages: <div class="row"> with <p class="avatar">, then their messages (and a who line in a group). The picture sits by the last one */
 #workskin .fbm .row{position:relative;margin:2px 0;padding-left:36px}
@@ -4188,7 +4235,7 @@
 #workskin .rd .link-card{margin:0 0 0.7em 0;border:1px solid #e5ebee;border-radius:12px}
 #workskin .rd .link-card .link-img .img-desc{background:#e5ebee;color:#576f76}
 #workskin .rd .link-card .link-url{padding-top:0.55em;padding-bottom:0.55em;color:#576f76;font-size:0.8em}
-#workskin .rd .link-card .link-url a{color:inherit;text-decoration:none}
+#workskin .rd .link-card .link-url a{color:inherit;text-decoration:none;border-bottom:0}
 #workskin .rd .link-card .link-title{padding-bottom:0.55em;font-weight:bold;line-height:1.3}
 #workskin .rd .link-card .link-desc{margin-top:-0.3em;padding-bottom:0.65em;color:#576f76;font-size:0.85em;line-height:1.3}
 #workskin .rd .link-card .link-url+.link-title{margin-top:-0.3em}
