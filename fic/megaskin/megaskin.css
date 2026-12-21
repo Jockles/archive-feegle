@@ -1062,11 +1062,8 @@
 #workskin .imsg p.quote.out{margin-left:auto}
 #workskin .imsg div.thread.in,#workskin .imsg div.thread.out{position:relative;margin:0;padding:0.1em 0 1.1em 1.6em;border-radius:0;background:none;color:inherit}
 #workskin .imsg div.thread.out{padding:0.1em 1.6em 1.1em 0}
-/* the line (::after) sits on a slightly wider edge (::before) in the chat's own background colour: unseen on the plain chat, it keeps the line clear on a wallpaper */
-#workskin .imsg .thread::before,#workskin .imsg .thread::after{content:"";position:absolute;top:0;bottom:0.3em;left:0.6em;width:1.2em;border-left:3px solid #e5e5ea;border-bottom:3px solid #e5e5ea;border-bottom-left-radius:1em}
-#workskin .imsg .thread::before{margin:0 0 -1px -1px;border-width:0 0 5px 5px;border-color:#ffffff}
-#workskin .imsg .thread.out::before,#workskin .imsg .thread.out::after{left:auto;right:0.6em;border-left:0;border-right:3px solid #e5e5ea;border-bottom-left-radius:0;border-bottom-right-radius:1em}
-#workskin .imsg .thread.out::before{margin:0 -1px -1px 0;border-width:0 5px 5px 0;border-color:#ffffff}
+#workskin .imsg .thread::before{content:"";position:absolute;top:0;bottom:0.3em;left:0.6em;width:1.2em;border-left:3px solid #e5e5ea;border-bottom:3px solid #e5e5ea;border-bottom-left-radius:1em}
+#workskin .imsg .thread.out::before{left:auto;right:0.6em;border-left:0;border-right:3px solid #e5e5ea;border-bottom-left-radius:0;border-bottom-right-radius:1em}
 /* a reply to a photo: the photo itself, small and faded, in place of the words. Add video for a video still with a play button; a picture in words works too:
    <p class="quote in"><span class="hide">[Replying to Anna: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
    <p class="quote out video"><span class="hide">[Replying to Anna: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
@@ -1091,8 +1088,7 @@
 #workskin .imsg.theme-dark .out.sms{background:#67c765}
 #workskin .imsg.theme-dark .link-card.in,#workskin .imsg.theme-dark .link-card.out{background:#262628;color:#ffffff}
 #workskin .imsg.theme-dark p.quote.in,#workskin .imsg.theme-dark p.quote.out{border-color:#3a3a3c;background:none;color:#8e8e93}
-#workskin .imsg.theme-dark .thread::after{border-color:#3a3a3c}
-#workskin .imsg.theme-dark .thread::before{border-color:#000000}
+#workskin .imsg.theme-dark .thread::before{border-color:#3a3a3c}
 #workskin .imsg.theme-dark .reacts,#workskin .imsg.theme-dark .reacts::before,#workskin .imsg.theme-dark .reacts::after{background:#3a3a3c;color:#aeaeb2}
 #workskin .imsg.theme-dark .reacts.me,#workskin .imsg.theme-dark .reacts.me::before,#workskin .imsg.theme-dark .reacts.me::after{background:#5197f7;color:#ffffff}
 #workskin .imsg.theme-dark .plus{border-color:#757579;background:#2c2c2e;color:#ffffff}
