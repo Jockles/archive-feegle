@@ -79,7 +79,7 @@
 #workskin .fbm .call .length{color:#65676b;font-size:0.85em}
 #workskin .fbm .call .call-back{clear:both;margin-top:0.6em;padding:0.5em;border-radius:8px;background:#ffffff;font-size:0.9em;font-weight:bold;text-align:center}
 /* photos and videos: <div class="msg in gallery"> with the photos inside (see CHAT PHOTOS and VIDEOS in the core). They sit on their own with round corners, not in a bubble */
-#workskin .fbm .msg.gallery{display:block;width:60%;max-width:60%;padding:0;background:none}
+#workskin .fbm .msg.gallery{display:block;padding:0;background:none}
 /* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
 #workskin .fbm .msg.msg.gallery{max-width:72%;padding-left:0.8em;padding-right:0.8em}
 #workskin .fbm .msg.gallery>.photos{margin-left:-0.8em;margin-right:-0.8em}

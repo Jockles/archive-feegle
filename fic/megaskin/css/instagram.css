@@ -157,7 +157,7 @@
 #workskin .igdm .quote.video:has(>.photo>img)::after,#workskin .igdm .quote.video:has(>.photo>.img-desc)::after{content:"";position:absolute;top:50%;left:50%;width:2.2em;height:2.2em;margin:-1.1em 0 0 -1.1em;border-radius:50%;background-color:rgba(0,0,0,0.6);background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png);background-repeat:no-repeat;background-position:center;background-size:0.9em}
 #workskin .igdm .quote.video:has(>.photo>.img-desc)::after{top:0.8em;margin-top:0}
 /* ---- photos: a message with a picture in it instead of words, rounded, with no bubble behind it (see CHAT PHOTOS in the Core part) */
-#workskin .igdm .msg.gallery{width:62%;padding:0;background:none}
+#workskin .igdm .msg.gallery{padding:0;background:none}
 /* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
 #workskin .igdm .msg.msg.gallery{padding-left:0.9em;padding-right:0.9em}
 #workskin .igdm .msg.gallery>.photos{margin-left:-0.9em;margin-right:-0.9em}

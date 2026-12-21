@@ -7,8 +7,8 @@
   <title>Megaskin, Chapter 27: Facebook CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=88e88f6e" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=fbd426df" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=c1aec74f" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=f29e1a01" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -455,14 +455,14 @@
 
 <p>Photos and videos use the chat pictures in the core (CHAT PHOTOS and VIDEOS in the Core part of the skin), and these rules take the bubble away so they sit on their own:</p>
 
-<pre><code>#workskin .fbm .msg.gallery { display: block; width: 60%; max-width: 60%; padding: 0; background: none; }
+<pre><code>#workskin .fbm .msg.gallery { display: block; padding: 0; background: none; }
 #workskin .fbm .msg.msg.gallery { max-width: 72%; padding-left: 0.8em; padding-right: 0.8em; }
 #workskin .fbm .msg.gallery &gt; .photos { margin-left: -0.8em; margin-right: -0.8em; }
 #workskin .fbm .photos { border-radius: 18px; }
 #workskin .fbm .photos.one .photo .img-desc { padding: 2.5em 1em; background: #f0f0f0; color: #65676b; }
 #workskin .fbm .msg.out .photos.one .photo .img-desc { background: #0a7cff; color: #ffffff; }</code></pre>
 
-<p>A <code>gallery</code> message loses the bubble's colour, and is as wide as the widest text bubble (<code>72%</code>, see <a href="core-css.html#s3-10-4">Picture and Video Messages</a>): it keeps a text bubble's side padding, and the pictures are pulled out over it. The <code>60%</code> in the first rule is from an older version and no longer changes anything. The pictures get Messenger's <code>18px</code> round corners. A description in place of a single photo is a grey box, or blue in a message the POV character sent.</p>
+<p>A <code>gallery</code> message loses the bubble's colour, and is as wide as the widest text bubble (<code>72%</code>, see <a href="core-css.html#s3-10-4">Picture and Video Messages</a>): it keeps a text bubble's side padding, and the pictures are pulled out over it. The pictures get Messenger's <code>18px</code> round corners. A description in place of a single photo is a grey box, or blue in a message the POV character sent.</p>
 
 <details>
 <summary>The CSS for link cards</summary>

@@ -191,6 +191,8 @@
     var ig = k === "igdm", words = [".mob-sys", ".edited", ".status", ".who"].concat(ig ? [".igdm-shared", ".reply"] : [".reply"]);
     var L = [sel(on, words) + " { background-color: rgba(255, 255, 255, 0.85); opacity: 1; }",
       sel(dk, words) + " { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }"];
+    // X DMs: the outlined quote over a reply is filled in too
+    if (!ig) L.push(on + "p.quote { background-color: rgba(255, 255, 255, 0.85); color: #536471; }", dk + "p.quote { background-color: rgba(0, 0, 0, 0.65); color: #aeaeb2; }");
     if (!ig) L.push(sel(on, [".footer", ".nav"]) + " { background-color: #ffffff; }", sel(dk, [".footer", ".nav"]) + " { background-color: #000000; }");
     return L;
   }
