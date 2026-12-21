@@ -181,11 +181,14 @@
     var ig = k === "igdm", sel = function (pre, l) { return l.map(function (x) { return pre + x; }).join(", "); };
     // iMessage: the names over group messages too
     if (k === "imsg") {
-      var iw = [".mob-sys", ".who", ".status", ".edited", ".imsg-edited-in"];
+      // (and the "replied" line over a reply, with its outlined quote filled in)
+      var iw = [".mob-sys", ".who", ".status", ".edited", ".imsg-edited-in", ".reply"];
       return [sel(on, iw) + " { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); }",
         on + ".mob-sys { margin-left: auto; margin-right: auto; }",
-        sel(on, [".status", ".edited"]) + " { margin-left: auto; }",
-        sel(dk, iw) + " { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }"];
+        sel(on, [".status", ".edited", ".reply.out"]) + " { margin-left: auto; }",
+        on + "p.quote { background-color: rgba(255, 255, 255, 0.85); color: #6c6c70; }",
+        sel(dk, iw) + " { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }",
+        dk + "p.quote { background-color: rgba(0, 0, 0, 0.65); color: #aeaeb2; }"];
     }
     var words = [".mob-sys", ".edited", ".status"].concat(ig ? [".igdm-shared", ".reply"] : []);
     var L = [sel(on, words) + " { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }",
