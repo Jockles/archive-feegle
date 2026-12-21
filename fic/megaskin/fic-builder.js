@@ -865,7 +865,7 @@
         if (vid) lk.push('  <div class="link-img video' + (isVert(link, "video") ? ' vertical">' : '">'), '    <p>' + frameOrVideo(vid, link.title.trim()).replace(FRAME_WH, isVert(link, "video") ? VERT_WH : FRAME_WH) + "</p>" +
           (link.imgdesc.trim() ? '\n    <p class="video-desc">[' + esc(link.imgdesc.trim()) + "]</p>" : ""), "  </div>");
         else if (li) lk.push('  <p class="link-img' + (link.vidMode === "still" ? " video" : "") + '"><img src="' + esc(li) + '" alt="' + esc(link.alt) + '"></p>');
-        else if (link.imgdesc.trim()) lk.push('  <p class="link-img text">[' + esc(link.imgdesc.trim()) + "]</p>");
+        else if (link.imgdesc.trim()) lk.push(link.oldText ? '  <p class="link-img text">[' + esc(link.imgdesc.trim()) + "]</p>" : '  <p class="link-img"><span class="img-desc">[' + esc(link.imgdesc.trim()) + "]</span></p>");
         if (link.title.trim()) lk.push('  <p class="link-title">' + esc(link.title.trim()) + "</p>");
         if (link.desc.trim()) lk.push('  <p class="link-desc">' + esc(link.desc.trim()) + "</p>");
         if (link.url.trim()) lk.push('  <p class="link-url">' + esc(link.url.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "")) + "</p>");
@@ -2858,7 +2858,7 @@
     var btns = (m.linkInfo !== false ? '<span class="ic ic-info"></span>' : "") + (m.linkShare !== false ? '<span class="ic ic-share"></span>' : "");
     if (btns) L.push('<p class="igdm-post-btns">' + btns + "</p>");
     if (u) L.push('<p class="link-img"><img src="' + esc(u) + '" alt="' + esc(t(k.alt)) + '"></p>');
-    else if (t(k.imgdesc)) L.push('<p class="link-img text">[' + esc(t(k.imgdesc)) + "]</p>");
+    else if (t(k.imgdesc)) L.push(k.oldText ? '<p class="link-img text">[' + esc(t(k.imgdesc)) + "]</p>" : '<p class="link-img"><span class="img-desc">[' + esc(t(k.imgdesc)) + "]</span></p>");
     L.push('<p class="link-title">' + label + esc(t(k.title)) + "</p>");
     L.push('<p class="link-url">' + esc(t(k.url).replace(/^https?:\/\//, "").replace(/\/.*$/, "")) + "</p>");
     return ['<div class="link-card ' + side + '">'].concat(ind(L, 1), ["</div>"]);
@@ -6665,7 +6665,8 @@
         if (!is(main, "div.link-card")) { lk.url = words(main); lk.showUrl = true; main = ns.shift(); if (!is(main, "div.link-card")) no(); }
         kids(main).forEach(function (x) {
           if (is(x, ".link-img.video")) { var f = x.querySelector("iframe, video"); if (!f) no(); lk.video = f.getAttribute("src"); lk.vVert = x.classList.contains("vertical"); var vd = x.querySelector(".video-desc"); if (vd) lk.imgdesc = words(vd).replace(/^\[|\]$/g, ""); }
-          else if (is(x, "p.link-img.text")) lk.imgdesc = words(x).replace(/^\[|\]$/g, "");
+          else if (is(x, "p.link-img.text")) { lk.imgdesc = words(x).replace(/^\[|\]$/g, ""); lk.oldText = true; }
+          else if (is(x, "p.link-img") && is(kids(x)[0], "span.img-desc") && kids(x).length === 1) lk.imgdesc = words(x).replace(/^\[|\]$/g, "");
           else if (is(x, "p.link-img")) { var im = x.querySelector("img"); if (!im) no(); lk.img = im.getAttribute("src"); lk.alt = im.getAttribute("alt") || ""; if (x.classList.contains("video")) lk.vidMode = "still"; }
           else if (is(x, "p.link-title")) lk.title = x.textContent;
           else if (is(x, "p.link-desc")) lk.desc = x.textContent;
@@ -7266,7 +7267,8 @@
     if (is(ks[0], "p.link-img")) {
       var im = ks.shift(), img = im.querySelector("img");
       if (img) { m.link.img = img.getAttribute("src"); m.link.alt = img.getAttribute("alt") || ""; }
-      else if (im.classList.contains("text")) m.link.imgdesc = words(im).replace(/^\[|\]$/g, "");
+      else if (im.classList.contains("text")) { m.link.imgdesc = words(im).replace(/^\[|\]$/g, ""); m.link.oldText = true; }
+      else if (is(kids(im)[0], "span.img-desc") && kids(im).length === 1) m.link.imgdesc = words(im).replace(/^\[|\]$/g, "");
       else no();
     }
     var ti = ks.shift(), ur = ks.shift(); if (!is(ti, "p.link-title") || !is(ur, "p.link-url") || ks.length) no();
