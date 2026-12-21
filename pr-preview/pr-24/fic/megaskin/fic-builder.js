@@ -722,7 +722,7 @@
       var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo && char(x.from); })[0];
       if (q && !m.call) {
         if (!m.noReplyLine) body.push('<p class="reply ' + side + '">' + esc(t(m.replyLine) || (out ? "You replied" : nameOf(c) + " replied")) + "</p>");
-        body.push('<p class="quote ' + (q.from === b.pov ? "out" : "in") + '"><span class="hide">[Replying to: </span>' + esc(quoteOf(q)) + '<span class="hide">]</span></p>');
+        body.push(imsgQuote(q, q.from === b.pov ? "out" : "in"));
       }
       var bubbles = [];
       // a call: a box of its own, instead of the words and pictures
@@ -2830,8 +2830,23 @@
     return { name: name, link: k };
   }
   // what a reply quotes: the words, or what was sent, cut short when it's long
+  // what kind of message it is, when it isn't words: for the Replying-to list and the quote
+  function msgKindWord(q) { return q.call ? "call" : t(q.voice) ? "voice message" : q.vidMode ? "video" : q.photos.length ? "photo" : hasLink(q) ? "link" : ""; }
+  // an iMessage reply's quote: a small faded copy of the first picture (or its words), with a play button for a video still, or else the words
+  function imsgThumb(q) {
+    var p = !q.vidMode || q.vidMode === "still" ? q.photos.filter(function (x) { return picUrl(x.url) || t(x.desc); })[0] : null;
+    return p ? { url: picUrl(p.url), alt: t(p.alt), desc: picUrl(p.url) ? "" : t(p.desc), video: q.vidMode === "still" } : null;
+  }
+  function imsgQuote(q, side) {
+    var th = imsgThumb(q);
+    var inner = !th ? esc(quoteOf(q)) : th.url ? '<img src="' + esc(th.url) + '" alt="' + esc(th.alt) + '">' : '<span class="img-desc">[' + esc(th.desc) + "]</span>";
+    return '<p class="quote ' + side + (th && th.video ? " video" : "") + '"><span class="hide">[Replying to: </span>' + inner + '<span class="hide">]</span></p>';
+  }
+  // what a quote is matched by when read back: the picture, or the words
+  function imsgQuoteKey(q) { var th = imsgThumb(q); return th ? "pic:" + (th.url || "[" + th.desc + "]") + (th.video ? ":v" : "") : quoteOf(q); }
   function quoteOf(q) {
-    var qt = plain(q.text).trim() || (q.photos.length ? "Photo" : t(q.voice) ? "Voice message" : hasLink(q) ? t(q.link.title) || t(q.link.url) : "");
+    var kw = msgKindWord(q);
+    var qt = plain(q.text).trim() || (kw === "photo" ? "Photo" : kw === "video" ? (q.vidMode === "still" ? "Photo" : "Video") : kw === "voice message" ? "Voice message" : kw === "link" ? t(q.link.title) || t(q.link.url) : kw === "call" ? "Call" : "");
     return qt.length > 60 ? qt.slice(0, 57).trim() + "..." : qt;
   }
   function igdmLink(m, side, label) {
@@ -4122,9 +4137,10 @@
     return lab + pic('<input type="' + type + '" id="' + id + '" data-bind="' + path + '"' + al + (dl ? ' list="' + id + '-list"' : "") + ' value="' + esc(v) + '"' + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + (opts.re ? " data-re" : "") + (opts.cls ? ' class="' + opts.cls + '"' : "") + ">") + dl;
   }
   // a call box (iMessage, Instagram DMs, Messenger): voice or video, missed, its title, a second line and "Call back"
-  function callFields(P, m, app) {
+  function callFields(P, m, app, typed) {
     var titles = CALL_WORDS[app].list, def = callTitle(m, app), back = CALL_WORDS[app].back;
-    var h = [field(P + ".call", "Call", { help: "call", type: "select", re: true, options: [["", "Not a call"], ["voice", "Voice call"], ["video", "Video call"]] })];
+    // (picked as the message's Type, it's always a call: no "Not a call")
+    var h = [field(P + ".call", "Call", { help: "call", type: "select", re: true, options: (typed ? [] : [["", "Not a call"]]).concat([["voice", "Voice call"], ["video", "Video call"]]) })];
     if (m.call) h.push('<div class="fb-extras"><div class="fb-row">' + field(P + ".missed", "Missed call", { help: "call", type: "check", re: true }) + field(P + ".callBack", "'" + back + "' line", { type: "check" }) + "</div>" +
       field(P + ".callTitle", "Title", { ph: def, list: titles }) + field(P + ".callLen", "Second line", { help: "call", ph: m.missed ? "11:48 PM" : "5 min" }) + "</div>");
     return h.join("");
@@ -4478,7 +4494,7 @@
           if (m.storyText === undefined) { m.storyText = m.text; m.text = ""; }
           return field(P + ".storyText", "The story", { ph: 'Shared a story from @shane.h: "6am skate. Again."', wrap: true }) + '<p class="hint">It goes in an outlined box. Anything typed in the message box goes under it, as the words sent with the story.</p>'; } });
     }
-    if (imsg || ig || fbm) KS.push(callK(function () { return callFields(P, m, b.type); }));
+    if (imsg || ig || fbm) KS.push(callK(function () { return callFields(P, m, b.type, true); }));
     if (wa) KS.push(callK(function () { return field(P + ".call", "", { aria: "Call", type: "select", re: true, options: [["voice", "Voice call"], ["video", "Video call"]] }) +
       field(P + ".missed", "Missed call", { type: "check", re: true }) + (m.missed ? "" : field(P + ".callLen", "How long", { ph: "44 secs" })); }));
     if (wa) KS.push({ k: "contact", label: "Shared contact", at: "in", one: true, keys: ["contact"], has: function (m) { return !!m.contact; }, init: function (m) { m.contact = (S.cast[0] || {}).id || ""; },
@@ -4502,15 +4518,15 @@
     if (dm) KS.push(linkK(linkBody("Under the message, or on its own with no words.", [["url", { ph: "Web address" }], ["title", { ph: "The page's title" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])));
     if (imsg) KS.push(linkK(function () { var K = P + ".link", l = m.link;
       if (!l.top || l.top === "words") l.top = linkTop(l);
-      var pic = '<div class="fb-acct">' + field(K + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) +
-        field(K + ".imgdesc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + "</div>";
-      var top = l.top === "video" ? '<div class="fb-row">' + field(K + ".video", "", { type: "url", ph: "The video's link (a normal YouTube link is fine)", wrap: true }) + "</div>" + vertField(K, l, "video") :
+      var pic = '<div class="fb-acct">' + field(K + ".img", "Picture link", { type: "url", ph: "https://..." }) + field(K + ".alt", "Alt text", { ph: "Describe the picture" }) +
+        field(K + ".imgdesc", "Or, with no picture, describe it in words", { ph: "Three men looking weird" }) + "</div>";
+      var top = l.top === "video" ? field(K + ".video", "Video link", { type: "url", ph: "A normal YouTube link is fine" }) + vertField(K, l, "video") :
         l.top === "img" ? pic : l.top === "still" ? pic + '<p class="hint">One picture as the still, or the picture described in words starting with Video:</p>' : "";
       // top to bottom as it shows: what's on top of the card, then the card's words
       return '<p class="hint">A link card, under the message or on its own.</p>' +
-        field(K + ".top", "On top of the card", { type: "select", re: true, options: [["img", "A picture"], ["video", VID_REAL], ["still", VID_STILL.replace(" (the first picture)", "")], ["none", "Nothing"]] }) + top +
-        field(K + ".url", "", { ph: "Web address", wrap: true }) +
-        field(K + ".title", "", { ph: "The page's or video's title", wrap: true }) + field(K + ".fake", "Format as link", { type: "check" }) + field(K + ".desc", "", { ph: "Channel or site name (optional)", wrap: true }); }));
+        field(K + ".top", "On top of the card", { type: "select", re: true, options: [["none", "Nothing"], ["img", "A picture"], ["video", VID_REAL], ["still", VID_STILL.replace(" (the first picture)", "")]] }) + top +
+        field(K + ".url", "Web address", { ph: "youtu.be" }) +
+        field(K + ".title", "Title", { ph: "The page's or video's title" }) + field(K + ".fake", "Format as link", { type: "check" }) + field(K + ".desc", "Channel or site name (optional)", { ph: "Crooked Media" }); }));
     if (fbm) KS.push(linkK(linkBody("Under the message, or on its own with no words.", [["url", { ph: "Website shown on it (yelp.ca)" }], ["title", { ph: "The page's title" }], ["href", { type: "url", ph: "Its address, to make the title a real link (optional)" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])));
     if (wa) KS.push(linkK(function () { var K = P + ".link";
       return '<p class="hint">The message\'s words become the caption under it.</p>' + field(K + ".url", "", { ph: "Web address", wrap: true }) + field(K + ".showUrl", "Show the web address", { type: "check" }) +
@@ -4521,7 +4537,7 @@
     if (imsg || wa) KS.push({ k: "edited", label: "Edited", at: "under", plain: "edited" }); else if (!fbm) KS.push(editK);
     if (wa && me) KS.push({ k: "tick", at: "under", inline: field(P + ".tick", "Ticks", { type: "select", options: [["read", "Read (blue)"], ["delivered", "Delivered (grey)"], ["sent", "Sent (one tick)"], ["", "None"]] }) });
     if (imsg) KS.push({ k: "status", label: "Read receipt", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); },
-      body: function () { return '<p class="hint">The small grey line under the message, like Read 10:29 or Delivered.</p>' + field(P + ".status", "", { aria: "Read receipt", ph: "Read 10:29" }); } });
+      body: function () { return '<p class="hint">The small grey line under the message, like Read 10:29 or Delivered.</p>' + field(P + ".status", "", { aria: "Read receipt", ph: "Read 10:29", wrap: true }); } });
     if (wa || ig) KS.push(reactK("Reactions", ig ? ["waReacts", "waCount", "faces"] : ["waReacts", "waCount"], function () {
       var h = '<div class="fb-row">' + field(P + ".waReacts", "", { ph: "emoji" }) + field(P + ".waCount", ig ? "How many" : "Count", { ph: "2", cls: "fb-time" }) + "</div>";
       if (ig) h += '<p class="hint">Who reacted:' + help(P + ".faces") + "</p>" + (m.faces || []).map(function (f, k) {
@@ -4535,6 +4551,16 @@
       body: function () { return '<p class="hint">The small grey line under the message, like Seen or Seen by 3.</p>' + field(P + ".status", "", { aria: "Read receipt", ph: b.group ? "Seen by 3" : "Seen" }); } });
     if (fbm) KS.push({ k: "seenBy", label: "Seen by", at: "under", keys: ["seenBy"], has: function (m) { return !!t(m.seenBy); }, sum: function (m) { return t(m.seenBy); },
       body: function () { return field(P + ".seenBy", "", { ph: "Rose" }); } });
+    // iMessage offers only what the real app has: no tapbacks, reply or edit on a call, no edit on a voice message or a green SMS bubble,
+    // no voice message as SMS, and the read receipt and SMS only on the phone owner's own messages (one already used always stays)
+    if (imsg) {
+      var drop = {};
+      if (m.call) drop.reacts = drop.reply = drop.edited = 1;
+      if (t(m.voice)) drop.edited = 1;
+      if (m.sms) drop.edited = drop.voice = 1;
+      if (!me) drop.status = drop.sms = 1;
+      KS = KS.filter(function (x) { return !drop[x.k] || (x.plain ? !!m[x.plain] : kindOn(m, x)); });
+    }
     return KS;
   }
 
@@ -4754,9 +4780,9 @@
   }
   // pick an earlier message to reply to (WhatsApp and Twitter/X DMs)
   function replyField(b, P, mi) {
-    var earlier = b.msgs.slice(0, mi).filter(function (x) { return char(x.from); });
+    var earlier = b.msgs.slice(0, mi).filter(function (x) { return char(x.from) && !x.call; }); // a call can't be replied to
     return field(P + ".replyTo", "Replying to", { type: "select", options: [["", "Not a reply"]].concat(earlier.map(function (x) {
-      var t = plain(x.text).trim() || "(photo)"; return [x.id, nameOf(char(x.from)) + ": " + (t.length > 40 ? t.slice(0, 40) + "..." : t)];
+      var t = plain(x.text).trim() || "(" + (msgKindWord(x) || "photo") + ")"; return [x.id, nameOf(char(x.from)) + ": " + (t.length > 40 ? t.slice(0, 40) + "..." : t)];
     })) });
   }
   // pick one of a profile's extra accounts on this app (only shown when they have one)
@@ -6432,7 +6458,7 @@
     function answer(x) {
       if (!pend) return;
       if (!pend.quote) no();
-      var mine = x.from === b.pov, q = b.msgs.slice().reverse().filter(function (y) { return char(y.from) && y !== x && (y.from === b.pov ? "out" : "in") === pend.quote.side && quoteOf(y) === pend.quote.text; })[0];
+      var mine = x.from === b.pov, q = b.msgs.slice().reverse().filter(function (y) { return char(y.from) && y !== x && (y.from === b.pov ? "out" : "in") === pend.quote.side && imsgQuoteKey(y) === pend.quote.text; })[0];
       if (!q) no();
       x.replyTo = q.id;
       if (pend.line == null) x.noReplyLine = true;
@@ -6441,7 +6467,8 @@
     }
     kids(body).forEach(function (p) {
       if (is(p, "p.reply")) { if (pend) no(); pend = { line: p.textContent, side: p.classList.contains("out") ? "out" : "in" }; return; }
-      if (is(p, "p.quote")) { if (pend && pend.quote) no(); pend = pend || { line: null }; pend.quote = { side: p.classList.contains("out") ? "out" : "in", text: noHide(p).textContent }; return; }
+      if (is(p, "p.quote")) { if (pend && pend.quote) no(); pend = pend || { line: null }; var qi = p.querySelector(":scope > img"), qd = p.querySelector(":scope > span.img-desc");
+        pend.quote = { side: p.classList.contains("out") ? "out" : "in", text: qi || qd ? "pic:" + (qi ? qi.getAttribute("src") : qd.textContent) + (p.classList.contains("video") ? ":v" : "") : noHide(p).textContent }; return; }
       if (is(p, "div.link-card")) {
         var lc = chatLinkBack(p), lout = p.classList.contains("out"); if (!lout && !p.classList.contains("in")) no();
         if (!lc.name) { if (!m || !char(m.from) || hasLink(m) || !m.text || (m.from === b.pov) !== lout || pend) no(); m.link = lc.link; return; }
@@ -6455,7 +6482,7 @@
         var dk = kids(p), tp = p.cloneNode(false);
         while (is(dk[0], "p.reacts")) {
           var tap = dk.shift(), h = tap.querySelector(".hide"), r = h && h.textContent.match(/^\[(.+) reacted $/); if (!r) no();
-          taps.push({ by: (tap.classList.contains("me") ? char(b.pov) || no() : personByName(r[1], true)).id, emoji: tap.textContent.replace(h.textContent, "").replace(/\]$/, "") });
+          taps.push({ by: (tap.classList.contains("me") ? char(b.pov) || owner(b, r[1]) : personByName(r[1], true)).id, emoji: tap.textContent.replace(h.textContent, "").replace(/\]$/, "") });
         }
         if (dk.length === 1 && is(dk[0], "div.call")) {
           var cout = p.classList.contains("out"); if (p.classList.length !== 2 || !cout && !p.classList.contains("in") || pend) no();
