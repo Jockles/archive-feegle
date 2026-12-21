@@ -722,9 +722,9 @@
       var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo && char(x.from); })[0] || extQuote(m);
       if (q && !m.call) {
         if (!m.noReplyLine) body.push('<p class="reply ' + side + '">' + esc(t(m.replyLine) || (out ? "You replied" : nameOf(c) + " replied")) + "</p>");
-        body.push(imsgQuote(q, q.from === b.pov ? "out" : "in"));
+        body.push(imsgQuote(q, q.from === b.pov ? "out" : "in", m.qOld));
       }
-      var tStart = q && !m.call && !m.noThread ? body.length : -1; // the reply goes in a "thread", the curved line from the quote
+      var tStart = q && !m.call && !m.noThread ? body.length : -1; // the reply goes in an "imsg-thread", the curved line from the quote
       var bubbles = [];
       // a call: a box of its own, instead of the words and pictures
       if (m.call) bubbles.push({ cls: "msg " + side, call: callBox(m, "imsg", b.group ? shownName(c) : "") });
@@ -747,7 +747,7 @@
         else body.push('<p class="' + bb.cls + '">' + label + bb.inner + "</p>");
       });
       if (hasLink(m) && !m.call) body = body.concat(chatLinkCard(m, side, m.text.trim() ? "" : nameOf(c)));
-      if (tStart >= 0 && body.length > tStart) body = body.slice(0, tStart).concat(['<div class="thread ' + (q.from === b.pov ? "out" : "in") + '">'], ind(body.slice(tStart), 1), ["</div>"]);
+      if (tStart >= 0 && body.length > tStart) body = body.slice(0, tStart).concat(['<div class="' + (m.thOld ? "thread " : "imsg-thread ") + (q.from === b.pov ? "out" : "in") + '">'], ind(body.slice(tStart), 1), ["</div>"]);
       if (m.edited && !m.call) body.push('<p class="' + (out ? "edited" : "imsg-edited-in") + '">Edited</p>');
       if (m.status.trim()) body.push('<p class="status">' + esc(m.status.trim()) + "</p>");
       if (as) { body = body.slice(0, start).concat(asClasses(body.slice(start).join("\n"), c, as).split("\n")); curAlts = keep; }
@@ -862,8 +862,10 @@
         if (link.url.trim() && link.showUrl) inner.push('<p><span class="fake-link">' + esc(link.url.trim()) + "</span></p>");
         var lk = ['<div class="link-card">'];
         var li = picUrl(link.img), vid = picUrl(link.video || "");
-        if (vid) lk.push('  <div class="link-img video' + (isVert(link, "video") ? ' vertical">' : '">'), '    <p>' + frameOrVideo(vid, link.title.trim()).replace(FRAME_WH, isVert(link, "video") ? VERT_WH : FRAME_WH) + "</p>" +
-          (link.imgdesc.trim() ? '\n    <p class="video-desc">[' + esc(link.imgdesc.trim()) + "]</p>" : ""), "  </div>");
+        var vfr = vid ? frameOrVideo(vid, link.title.trim()).replace(FRAME_WH, isVert(link, "video") ? VERT_WH : FRAME_WH) : "", vcl = "link-img video" + (isVert(link, "video") ? " vertical" : "");
+        // the video in the picture box, its words under it, like every chat (older work had both in a div, and keeps it)
+        if (vid && link.oldDiv) lk.push('  <div class="' + vcl + '">', "    <p>" + vfr + "</p>" + (link.imgdesc.trim() ? '\n    <p class="video-desc">[' + esc(link.imgdesc.trim()) + "]</p>" : ""), "  </div>");
+        else if (vid) { lk.push('  <p class="' + vcl + '">' + vfr + "</p>"); if (link.imgdesc.trim()) lk.push('  <p class="video-desc">[' + esc(link.imgdesc.trim()) + "]</p>"); }
         else if (li) lk.push('  <p class="link-img' + (link.vidMode === "still" ? " video" : "") + '"><img src="' + esc(li) + '" alt="' + esc(link.alt) + '"></p>');
         else if (link.imgdesc.trim()) lk.push(link.oldText ? '  <p class="link-img text">[' + esc(link.imgdesc.trim()) + "]</p>" : '  <p class="link-img"><span class="img-desc">[' + esc(link.imgdesc.trim()) + "]</span></p>");
         if (link.title.trim()) lk.push('  <p class="link-title">' + esc(link.title.trim()) + "</p>");
@@ -946,7 +948,7 @@
         var qt = plain(q.text).trim() || (q.photos.length ? "Photo" : t(q.voice) ? "Voice message" : "");
         if (qt.length > 60) qt = qt.slice(0, 57).trim() + "...";
         to.push('<p class="reply ' + side + '">Replied to ' + (q.from === b.pov ? "you" : esc(nameOf(char(q.from)))) + "</p>",
-          '<p class="quote ' + side + '"><span class="hide">(</span>' + esc(qt) + '<span class="hide">)</span></p>');
+          '<p class="quote ' + side + '">' + (m.qOld ? '<span class="hide">(</span>' : '<span class="hide">[Replying to ' + esc(nameOf(char(q.from))) + ': </span>') + esc(qt) + '<span class="hide">' + (m.qOld ? ")" : "]") + "</span></p>");
       }
       var bubbles = [], pics = shownPhotos(m);
       if (pics.length || realVideo(m)) bubbles.push([side + " gallery", pics]);
@@ -2840,10 +2842,11 @@
     var p = !q.vidMode || q.vidMode === "still" ? q.photos.filter(function (x) { return picUrl(x.url) || t(x.desc); })[0] : null;
     return p ? { url: picUrl(p.url), alt: t(p.alt), desc: picUrl(p.url) ? "" : t(p.desc), video: q.vidMode === "still" } : null;
   }
-  function imsgQuote(q, side) {
+  // the quote's hidden words name who wrote it: "[Replying to Shane: " (older work had "[Replying to: ", and keeps it)
+  function imsgQuote(q, side, old) {
     var th = imsgThumb(q);
     var inner = !th ? esc(quoteOf(q)) : '<span class="photo">' + (th.url ? '<img src="' + esc(th.url) + '" alt="' + esc(th.alt) + '">' : '<span class="img-desc">[' + esc(th.desc) + "]</span>") + "</span>";
-    return '<p class="quote ' + side + (th && th.video ? " video" : "") + '"><span class="hide">[Replying to: </span>' + inner + '<span class="hide">]</span></p>';
+    return '<p class="quote ' + side + (th && th.video ? " video" : "") + '"><span class="hide">[Replying to' + (old || !char(q.from) ? "" : " " + esc(nameOf(char(q.from)))) + ': </span>' + inner + '<span class="hide">]</span></p>';
   }
   // what a quote is matched by when read back: the picture, or the words
   function imsgQuoteKey(q) { var th = imsgThumb(q); return th ? "pic:" + (th.url || "[" + th.desc + "]") + (th.video ? ":v" : "") : quoteOf(q); }
@@ -6470,20 +6473,23 @@
       var mine = x.from === b.pov, q = b.msgs.slice().reverse().filter(function (y) { return char(y.from) && y !== x && (y.from === b.pov ? "out" : "in") === pend.quote.side && imsgQuoteKey(y) === pend.quote.text; })[0];
       // a quote of nothing in the chat: a message from before it starts (who sent it is found at the end, from its side)
       if (!q && /^pic:/.test(pend.quote.text)) no();
-      if (q) x.replyTo = q.id; else { x.replyTo = "ext"; x.qText = pend.quote.text; x.qSide = pend.quote.side; }
+      if (q) x.replyTo = q.id; else { x.replyTo = "ext"; x.qText = pend.quote.text; x.qSide = pend.quote.side; x.qName = pend.quote.name; }
+      if (!pend.quote.name) x.qOld = true;
       if (pend.line == null) x.noReplyLine = true;
       if (!pend.thread) x.noThread = true; else if (pend.thread !== pend.quote.side) no();
+      if (pend.thOld) x.thOld = true;
       else { if (pend.side !== (mine ? "out" : "in")) no(); if (pend.line !== (mine ? "You replied" : nameOf(char(x.from)) + " replied")) x.replyLine = pend.line; }
       pend = null;
     }
-    // a reply in a "thread" (the curved line from its quote): its parts are read as they are, after a note of it
+    // a reply in an "imsg-thread" (the curved line from its quote): its parts are read as they are, after a note of it (older work called it "thread", and keeps it)
     var parts = [];
-    kids(body).forEach(function (p) { if (is(p, "div.thread")) { parts.push({ thread: p.classList.contains("out") ? "out" : "in" }); parts = parts.concat(kids(p)); } else parts.push(p); });
+    kids(body).forEach(function (p) { var th = is(p, "div.imsg-thread"), old = !th && is(p, "div.thread"); if (th || old) { parts.push({ thread: p.classList.contains("out") ? "out" : "in", old: old }); parts = parts.concat(kids(p)); } else parts.push(p); });
     parts.forEach(function (p) {
-      if (p.thread) { if (!pend || !pend.quote || pend.thread) no(); pend.thread = p.thread; return; }
+      if (p.thread) { if (!pend || !pend.quote || pend.thread) no(); pend.thread = p.thread; pend.thOld = p.old; return; }
       if (is(p, "p.reply")) { if (pend) no(); pend = { line: p.textContent, side: p.classList.contains("out") ? "out" : "in" }; return; }
       if (is(p, "p.quote")) { if (pend && pend.quote) no(); pend = pend || { line: null }; var qph = p.querySelector(":scope > span.photo"), qi = qph && qph.querySelector(":scope > img"), qd = qph && qph.querySelector(":scope > span.img-desc");
-        pend.quote = { side: p.classList.contains("out") ? "out" : "in", text: qi || qd ? "pic:" + (qi ? qi.getAttribute("src") : qd.textContent) + (p.classList.contains("video") ? ":v" : "") : noHide(p).textContent }; return; }
+        var qh = p.querySelector(":scope > span.hide"), qm = qh && qh.textContent.match(/^\[Replying to(?: (.+))?: $/); if (!qm) no();
+        pend.quote = { name: qm[1] || "", side: p.classList.contains("out") ? "out" : "in", text: qi || qd ? "pic:" + (qi ? qi.getAttribute("src") : qd.textContent) + (p.classList.contains("video") ? ":v" : "") : noHide(p).textContent }; return; }
       if (is(p, "div.link-card")) {
         var lc = chatLinkBack(p), lout = p.classList.contains("out"); if (!lout && !p.classList.contains("in")) no();
         if (!lc.name) { if (!m || !char(m.from) || hasLink(m) || !m.text || (m.from === b.pov) !== lout || pend) no(); m.link = lc.link; return; }
@@ -6537,7 +6543,7 @@
       else { m.text = textBack(ns); m.sms = cl.contains("sms"); }
       b.msgs.push(m); answer(m);
     });
-    b.msgs.forEach(function (x) { if (!x.qSide) return; var w = x.qSide === "out" ? char(b.pov) : others(b)[0] || S.cast.filter(function (c) { return c.id !== b.pov; })[0]; if (!w) no(); x.qWho = w.id; delete x.qSide; });
+    b.msgs.forEach(function (x) { if (!x.qSide) return; var w = x.qName ? (x.qSide === "out" ? owner(b, x.qName) : personByName(x.qName, true)) : x.qSide === "out" ? char(b.pov) : others(b)[0] || S.cast.filter(function (c) { return c.id !== b.pov; })[0]; if (!w) no(); x.qWho = w.id; delete x.qSide; delete x.qName; });
     mine.forEach(function (x) { x.from = (char(b.pov) || no()).id; });
     if (callers.length) {
       var co = others(b), hn = ks[0].querySelector(".name[class*=pfp-]"), hs = hn && hn.className.match(/(?:^|\s)pfp-([a-z0-9-]+)/);
@@ -6663,7 +6669,9 @@
         var lk = { url: "", title: "", desc: "", img: "", alt: "", imgdesc: "", video: "", showUrl: false };
         if (!is(main, "div.link-card")) { lk.url = words(main); lk.showUrl = true; main = ns.shift(); if (!is(main, "div.link-card")) no(); }
         kids(main).forEach(function (x) {
-          if (is(x, ".link-img.video")) { var f = x.querySelector("iframe, video"); if (!f) no(); lk.video = f.getAttribute("src"); lk.vVert = x.classList.contains("vertical"); var vd = x.querySelector(".video-desc"); if (vd) lk.imgdesc = words(vd).replace(/^\[|\]$/g, ""); }
+          if (is(x, "div.link-img.video")) { var f = x.querySelector("iframe, video"); if (!f) no(); lk.video = f.getAttribute("src"); lk.vVert = x.classList.contains("vertical"); lk.oldDiv = true; var vd = x.querySelector(".video-desc"); if (vd) lk.imgdesc = words(vd).replace(/^\[|\]$/g, ""); }
+          else if (is(x, "p.link-img.video") && x.querySelector(":scope > iframe, :scope > video")) { var f2 = x.querySelector(":scope > iframe, :scope > video"); if (kids(x).length !== 1) no(); lk.video = f2.getAttribute("src"); lk.vVert = x.classList.contains("vertical"); }
+          else if (is(x, "p.video-desc")) { if (!lk.video || lk.oldDiv || lk.imgdesc) no(); lk.imgdesc = words(x).replace(/^\[|\]$/g, ""); }
           else if (is(x, "p.link-img.text")) { lk.imgdesc = words(x).replace(/^\[|\]$/g, ""); lk.oldText = true; }
           else if (is(x, "p.link-img") && is(kids(x)[0], "span.img-desc") && kids(x).length === 1) lk.imgdesc = words(x).replace(/^\[|\]$/g, "");
           else if (is(x, "p.link-img")) { var im = x.querySelector("img"); if (!im) no(); lk.img = im.getAttribute("src"); lk.alt = im.getAttribute("alt") || ""; if (x.classList.contains("video")) lk.vidMode = "still"; }
@@ -6768,7 +6776,10 @@
       list.forEach(function (p) {
         if (is(p, "p.mob-sys")) { b.msgs.push(m = newMsg("sys", textBack(inl(p)))); return; }
         if (is(p, "p.reply")) { quote = { to: p.textContent.replace(/^Replied to /, "") }; return; }
-        if (is(p, "p.quote")) { if (!quote) no(); var qc = p.cloneNode(true); qc.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); quote.text = qc.textContent; return; }
+        if (is(p, "p.quote")) { if (!quote) no(); var qh = kids(p), q0 = qh[0], q9 = qh[qh.length - 1]; // "[Replying to Name: ...]" (older work: "( ... )")
+          quote.old = is(q0, "span.hide") && q0.textContent === "(" && is(q9, "span.hide") && q9.textContent === ")";
+          if (!quote.old && !(is(q0, "span.hide") && /^\[Replying to .+: $/.test(q0.textContent) && is(q9, "span.hide") && q9.textContent === "]")) no();
+          var qc = p.cloneNode(true); qc.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); quote.text = qc.textContent; return; }
         if (is(p, "div.link-card")) {
           var lc = chatLinkBack(p), lout = p.classList.contains("out"); if (!lout && !p.classList.contains("in")) no();
           if (!lc.name) { if (!m || !char(m.from) || hasLink(m) || !(m.text || m.photos.length) || (m.from === b.pov) !== lout || quote) no(); m.link = lc.link; return; }
@@ -6802,7 +6813,7 @@
             return qt === quote.text;
           })[0];
           if (!q) no();
-          m.replyTo = q.id; quote = null;
+          m.replyTo = q.id; if (quote.old) m.qOld = true; quote = null;
         }
         b.msgs.push(m);
       });
