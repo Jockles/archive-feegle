@@ -775,13 +775,16 @@
       initials: g.initials || (b.title.trim() || "G").charAt(0).toUpperCase(), pic: g.pic, alt: g.alt, land: g.land };
   }
   function waQuote(b, m) {
-    var q = b.msgs.filter(function (x) { return x.id === m.replyTo; })[0];
+    var q = b.msgs.filter(function (x) { return x.id === m.replyTo; })[0] || extQuote(m);
     if (!q) return "";
     var qc = char(q.from); if (!qc) return "";
     var you = q.from === b.pov;
     var cls = you ? " colour8" : (!isProfile(qc) && b.group ? " " + colourClass(qc) : "");
     var who = you ? "You" : waName(qc);
-    var txt = plain(q.text).trim();
+    var txt = plain(q.text).trim(), th = !m.qPlain && imsgThumb(q);
+    // a reply to a photo or video: a camera (or film) and its caption or the word, then a small square of it on the right
+    if (th) return '<p class="quote' + cls + (th.video ? " video" : "") + '"><span class="hide">[Replying to </span><b>' + who + '</b><span class="hide">:</span><br>' + (th.video ? "&#127909; " : "&#128247; ") + esc(txt || (th.video ? "Video" : "Photo")) +
+      '<span class="photo">' + (th.url ? "<img " + (th.land ? 'class="landscape" ' : "") + 'src="' + esc(th.url) + '" alt="' + esc(th.alt) + '">' : '<span class="img-desc">[' + esc(th.desc) + "]</span>") + '</span><span class="hide">]</span></p>';
     if (!txt && q.photos && q.photos.length) txt = "Photo";
     return '<p class="quote' + cls + '"><span class="hide">[Replying to </span><b>' + who + '</b><span class="hide">:</span><br>' + esc(txt) + '<span class="hide">]</span></p>';
   }
@@ -941,10 +944,10 @@
       if (!grouped || (row && row.from !== m.from)) close();
       if (grouped && !row) row = { from: m.from, first: true, lines: [pfpLine(c), '<p class="who">' + rowName(c) + '<span class="hide">:</span></p>'] };
       var to = grouped ? row.lines : body;
-      var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo; })[0];
+      var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo; })[0] || extQuote(m);
       if (q && char(q.from)) {
         var qt = plain(q.text).trim() || (q.photos.length ? "Photo" : t(q.voice) ? "Voice message" : "");
-        if (qt.length > 60) qt = qt.slice(0, 57).trim() + "...";
+        if (qt.length > 60 && q.id !== "ext") qt = qt.slice(0, 57).trim() + "...";
         to.push('<p class="reply ' + side + '">Replied to ' + (q.from === b.pov ? "you" : esc(nameOf(char(q.from)))) + "</p>",
           '<p class="quote ' + side + '"><span class="hide">(</span>' + esc(qt) + '<span class="hide">)</span></p>');
       }
@@ -2732,7 +2735,7 @@
   }
   // what a reply shows of the message it answers
   function igdmQuote(q) {
-    var s = plain(q.text).trim() || ((q.photos || []).some(function (p) { return picUrl(p.url) || t(p.desc); }) ? "Photo" : q.hasPost ? "Post" : q.link ? t(q.link.title) || "Link" : "");
+    var s = plain(q.text).trim() || (q.shared ? "Story" : "") || ((q.photos || []).some(function (p) { return picUrl(p.url) || t(p.desc); }) ? "Photo" : q.hasPost ? "Post" : q.link ? t(q.link.title) || "Link" : "");
     return s.length > 60 ? s.slice(0, 57).trim() + "..." : s;
   }
   // a post shared into the chat, as a card: its picture, then who posted it and the caption
@@ -2813,11 +2816,11 @@
   // a reply to a message that isn't in the chat (from before it starts): who sent it and its words, quoted like any other
   function extQuote(m) { return m.replyTo === "ext" && char(m.qWho) && t(m.qText) ? { id: "ext", from: m.qWho, text: m.qText, photos: [], voice: "", call: "", vidMode: "", link: null } : null; }
   // what kind of message it is, when it isn't words: for the Replying-to list and the quote
-  function msgKindWord(q) { return q.call ? "call" : t(q.voice) ? "voice message" : q.vidMode ? "video" : q.photos.length ? "photo" : hasLink(q) ? "link" : ""; }
+  function msgKindWord(q) { return q.call ? "call" : t(q.voice) ? "voice message" : q.vidMode ? "video" : q.photos.length ? "photo" : hasLink(q) ? "link" : q.shared ? "story" : q.hasPost ? "post" : ""; }
   // an iMessage reply's quote: a small faded copy of the first picture (or its words), with a play button for a video still, or else the words
   function imsgThumb(q) {
     var p = !q.vidMode || q.vidMode === "still" ? q.photos.filter(function (x) { return picUrl(x.url) || t(x.desc); })[0] : null;
-    return p ? { url: picUrl(p.url), alt: t(p.alt), desc: picUrl(p.url) ? "" : t(p.desc), video: q.vidMode === "still" } : null;
+    return p ? { url: picUrl(p.url), alt: t(p.alt), desc: picUrl(p.url) ? "" : t(p.desc), video: q.vidMode === "still", land: !!p.land } : null;
   }
   function imsgQuote(q, side) {
     var th = imsgThumb(q);
@@ -2882,7 +2885,7 @@
       }
       var c = char(m.from); if (!c) return;
       var out = m.from === b.pov, grouped = b.group && !out, side = out ? "out" : "in";
-      var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo && char(x.from); })[0];
+      var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo && char(x.from); })[0] || extQuote(m);
       if (!grouped || (row && row.from !== m.from)) close();
       if (grouped && !row) {
         // the picture is a p of its own, so AO3 doesn't wrap it in one
@@ -2896,9 +2899,11 @@
         to.push('<p class="reply ' + side + '">' + (out ? "You" : esc(nm(c))) + " replied" + (grouped && row.first ? '<span class="hide">:</span>' : "") + "</p>");
         igdmPost(q, side, "", true).forEach(function (l) { to.push(l); });
       } else if (q) {
-        var mine = q.from === b.pov, said = t(m.replyLine) || igdmReplied(b, m, q);
+        var mine = q.from === b.pov, said = t(m.replyLine) || igdmReplied(b, m, q), th = !m.qPlain && imsgThumb(q);
+        // a reply to a photo or video: the picture itself, small and faded (a still gets a play button), as on iMessage
+        var qin = th ? '<span class="photo">' + (th.url ? '<img src="' + esc(th.url) + '" alt="' + esc(th.alt) + '">' : '<span class="img-desc">[' + esc(th.desc) + "]</span>") + "</span>" : esc(q.id === "ext" ? t(q.text) : igdmQuote(q));
         to.push('<p class="reply ' + side + '">' + esc(said) + (grouped && row.first ? '<span class="hide">:</span>' : "") + "</p>",
-          '<p class="quote ' + side + (mine ? " me" : "") + '"><span class="hide">[Replying to: </span>' + esc(igdmQuote(q)) + '<span class="hide">]</span></p>');
+          '<p class="quote ' + side + (mine ? " me" : "") + (th && th.video ? " video" : "") + '"><span class="hide">[Replying to: </span>' + qin + '<span class="hide">]</span></p>');
       }
       // the hidden name: not on the first message under a name in a group, as the name is just above it
       function label() { var l = grouped ? (row.first ? "" : hideLabel(igName(c))) : hideLabel(nameOf(c)); if (grouped) row.first = false; return l; }
@@ -4441,7 +4446,7 @@
     }, function (m) { return m.reacts.map(function (r) { return r.emoji; }).join(" "); }));
     if (imsg) { KS[KS.length - 1].at = "above"; KS[KS.length - 1].init = function (m) { m.reacts = [{ by: b.pov, emoji: "" }]; }; }
     if (wa) KS.push({ k: "fwd", label: "Forwarded", at: "above", plain: "fwd" });
-    if (!fbm) KS.push({ k: "reply", label: "Reply", at: "above", keys: ["replyTo", "noReplyLine", "replyLine", "qWho", "qText"], has: function (m) { return !!m.replyTo; }, sum: replyTo,
+    if (!fbm) KS.push({ k: "reply", label: "Reply", at: "above", keys: ["replyTo", "noReplyLine", "replyLine", "qWho", "qText", "qPlain"], has: function (m) { return !!m.replyTo; }, sum: replyTo,
       body: function () { return replyField(b, P, mi) + (imsg && m.replyTo ? '<div class="fb-row">' + field(P + ".noReplyLine", "'Replied' line above it", { type: "check", inv: true }) + field(P + ".replyLine", "", { ph: me ? "You replied" : nameOf(char(m.from)) + " replied" }) + "</div>" +
         field(P + ".noThread", "Curved line from the quote to the reply", { type: "check", inv: true }) : ""); } });
     if (imsg) KS.push({ k: "sms", label: "Green SMS bubble", at: "in", plain: "sms" });
@@ -4583,7 +4588,7 @@
   // pick an earlier message to reply to (WhatsApp and Twitter/X DMs)
   function replyField(b, P, mi) {
     var earlier = b.msgs.slice(0, mi).filter(function (x) { return char(x.from) && !x.call; }); // a call can't be replied to
-    var ext = b.type === "imsg"; // (a message from before the chat starts: iMessage for now)
+    var ext = /^(imsg|wa|twdm|igdm)$/.test(b.type); // a message from before the chat starts (Grindr and Discord have their own boxes)
     return field(P + ".replyTo", "Replying to", { type: "select", re: ext, options: [["", "Not a reply"]].concat(earlier.map(function (x) {
       var t = plain(x.text).trim() || "(" + (msgKindWord(x) || "photo") + ")"; return [x.id, nameOf(char(x.from)) + ": " + (t.length > 40 ? t.slice(0, 40) + "..." : t)];
     }), ext ? [["ext", "A message not shown here"]] : []) }) +
@@ -6496,16 +6501,29 @@
       if (!out) { looks(from, rowPfp); lastIn = from; }
       m.from = from.id; m.tailCls = tailCls;
       if (quote) {
-        var qb = quote.querySelector("b"), qw = quote.cloneNode(true); qw.querySelectorAll(".hide, b").forEach(function (x) { x.remove(); });
+        var qb = quote.querySelector("b"), qw = quote.cloneNode(true); qw.querySelectorAll(".hide, b, .photo").forEach(function (x) { x.remove(); });
         var qtext = words(qw), qyou = qb && qb.textContent === "You";
+        // a reply to a photo or video: matched by the picture, then its caption (or the word) after the camera
+        var qph = quote.querySelector(":scope > span.photo"), qi = qph && qph.querySelector("img"), qd = qph && qph.querySelector(":scope > span.img-desc");
+        var qkey = qph ? (qi || qd ? "pic:" + (qi ? qi.getAttribute("src") : qd.textContent) + (quote.classList.contains("video") ? ":v" : "") : no()) : "";
+        if (qph) qtext = qtext.replace(/^\S+ /, "");
         var q = b.msgs.slice().reverse().filter(function (x) {
-          return char(x.from) && (qyou ? x.from === b.pov : x.from !== b.pov) && ((plain(x.text).trim() || (x.photos.length ? "Photo" : "")) === qtext);
+          if (!char(x.from) || (qyou ? x.from !== b.pov : x.from === b.pov)) return false;
+          var th = imsgThumb(x), cap = plain(x.text).trim();
+          if (qkey) return th && imsgQuoteKey(x) === qkey && (cap || (th.video ? "Video" : "Photo")) === qtext;
+          return (cap || (x.photos.length ? "Photo" : "")) === qtext;
         })[0];
-        if (!q) no();
-        m.replyTo = q.id;
+        if (q) { m.replyTo = q.id; if (!qkey && imsgThumb(q)) m.qPlain = true; }
+        else {
+          // a quote of nothing in the chat: a message from before it starts, its words only
+          var qn = qb ? qb.innerHTML : "", qc = qyou ? { id: "@you" } : S.cast.filter(function (c) { return c.id !== b.pov && waName(c) === qn; })[0]; // "You" is found at the end
+          if (qkey || !qc || !qtext) no();
+          m.replyTo = "ext"; m.qWho = qc.id; m.qText = qtext;
+        }
       }
       b.msgs.push(m);
     });
+    b.msgs.forEach(function (x) { if (x.qWho === "@you") { if (!char(b.pov)) no(); x.qWho = b.pov; } });
     if (rowless) b.pics = false;
     // the picture at the top: the group's, or the other person's
     if (bar) {
@@ -6596,8 +6614,15 @@
             if (qt.length > 60) qt = qt.slice(0, 57).trim() + "...";
             return qt === quote.text;
           })[0];
-          if (!q) no();
-          m.replyTo = q.id; quote = null;
+          if (q) m.replyTo = q.id;
+          else {
+            // a quote of nothing in the chat: a message from before it starts
+            // "you" is the phone owner, who may not be known yet: found at the end
+            var qc = quote.to === "you" ? { id: "@you" } : S.cast.filter(function (c) { return c.id !== b.pov && nameOf(c) === quote.to; })[0];
+            if (!qc || !t(quote.text)) no();
+            m.replyTo = "ext"; m.qWho = qc.id; m.qText = quote.text;
+          }
+          quote = null;
         }
         b.msgs.push(m);
       });
@@ -6612,6 +6637,7 @@
         bubbles(rk, who);
       } else bubbles([n], null);
     });
+    b.msgs.forEach(function (x) { if (x.qWho === "@you") { if (!char(b.pov)) no(); x.qWho = b.pov; } });
     if (b.group) gpBack(b, hp); else looks(others(b)[0], hp);
     return b;
   };
@@ -7103,7 +7129,10 @@
       }
       if (is(p, "p.quote")) {
         if (!quote || quote.text != null || !p.classList.contains(quote.side)) no();
-        quote.mine = p.classList.contains("me"); quote.text = noHide(p).textContent; return;
+        quote.mine = p.classList.contains("me"); quote.text = noHide(p).textContent;
+        var qph = p.querySelector(":scope > span.photo"), qi = qph && qph.querySelector(":scope > img"), qd = qph && qph.querySelector(":scope > span.img-desc");
+        if (qph) { if (!qi && !qd) no(); quote.pic = "pic:" + (qi ? qi.getAttribute("src") : qd.textContent) + (p.classList.contains("video") ? ":v" : ""); }
+        return;
       }
       if (is(p, "p.msg.typing-indicator")) {
         var tem = p.querySelector("span.hide em"), tout = p.classList.contains("out"); if (quote || !tem) no();
@@ -7167,9 +7196,14 @@
     replies.forEach(function (x) {
       var before = b.msgs.slice(0, b.msgs.indexOf(x[0])).reverse(), q = x[1];
       var same = function (y) { return ["postBy", "postAcc", "postImg", "postDesc", "postCap"].every(function (k) { return t(y[k]) === t(q.post[k]); }) && !y.postReel === !q.post.postReel; };
-      var hit = before.filter(function (y) { return char(y.from) && (q.post ? y.hasPost && same(y) : (y.from === b.pov) === q.mine && igdmQuote(y) === q.text); })[0];
-      if (!hit) no();
-      x[0].replyTo = hit.id;
+      var hit = before.filter(function (y) { return char(y.from) && (q.post ? y.hasPost && same(y) : (y.from === b.pov) === q.mine && (q.pic ? imsgThumb(y) && imsgQuoteKey(y) === q.pic : igdmQuote(y) === q.text)); })[0];
+      if (hit) { x[0].replyTo = hit.id; if (!q.post && !q.pic && imsgThumb(hit)) x[0].qPlain = true; return; }
+      // a quote of nothing in the chat: a message from before it starts, its words only. Who sent it comes from the "replied to" line
+      if (q.post || q.pic || !t(q.text)) no();
+      var rt = (q.line.match(/ replied to (.+)$/) || [])[1], nm = function (c) { return b.group ? igName(c) : nameOf(c); };
+      var qc = q.mine ? char(b.pov) : rt === "themself" || rt === "yourself" ? char(x[0].from) : S.cast.filter(function (c) { return c.id !== b.pov && nm(c) === rt; })[0];
+      if (!qc) no();
+      x[0].replyTo = "ext"; x[0].qWho = qc.id; x[0].qText = q.text;
     });
     // the header: the app screen's buttons, the pictures, the name and tick, then the line under it
     var hk = kids(head), pics = [];
@@ -7206,7 +7240,7 @@
     var auto = igdmFaces(Object.assign({}, b, { faces: [] })).map(function (c) { return c.id; });
     if (auto.join() === b.faces.join()) b.faces = [];
     // a "replied to" line typed differently from what the builder would write keeps its words
-    replies.forEach(function (x) { if (!x[1].post && x[1].line !== igdmReplied(b, x[0], b.msgs.filter(function (y) { return y.id === x[0].replyTo; })[0])) x[0].replyLine = x[1].line; });
+    replies.forEach(function (x) { if (!x[1].post && x[1].line !== igdmReplied(b, x[0], b.msgs.filter(function (y) { return y.id === x[0].replyTo; })[0] || extQuote(x[0]))) x[0].replyLine = x[1].line; });
     return b;
   };
 
