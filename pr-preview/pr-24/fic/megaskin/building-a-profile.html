@@ -807,16 +807,20 @@
 <p>Here are the extra lines for Luca’s green Twitter/X DMs wallpaper:</p>
 <pre><code>#workskin div.mob.twdm.pov-luca .mob-sys,
 #workskin div.mob.twdm.pov-luca .edited,
-#workskin div.mob.twdm.pov-luca .status { background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
+#workskin div.mob.twdm.pov-luca .status,
+#workskin div.mob.twdm.pov-luca .who,
+#workskin div.mob.twdm.pov-luca .reply { background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
 #workskin div.mob.twdm.theme-dark.pov-luca .mob-sys,
 #workskin div.mob.twdm.theme-dark.pov-luca .edited,
-#workskin div.mob.twdm.theme-dark.pov-luca .status { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
+#workskin div.mob.twdm.theme-dark.pov-luca .status,
+#workskin div.mob.twdm.theme-dark.pov-luca .who,
+#workskin div.mob.twdm.theme-dark.pov-luca .reply { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
 #workskin div.mob.twdm.pov-luca .footer,
 #workskin div.mob.twdm.pov-luca .nav { background-color: #ffffff; }
 #workskin div.mob.twdm.theme-dark.pov-luca .footer,
 #workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }</code></pre>
 <ul>
-  <li>The first line fills in the box behind each small grey line (the date line, “Edited” and “Seen”) in a nearly white colour. The skin already gives them their small rounded boxes, so only the colour is needed.</li>
+  <li>The first line fills in the box behind each small grey line (the date line, the names over group messages (.who), the “replied” line (.reply), “Edited” and “Seen”) in a nearly white colour. The skin already gives them their small rounded boxes, so only the colour is needed.</li>
   <li>The dark mode line makes the box a see-through black with light words instead.</li>
   <li>The last two keep the message bar at the bottom solid white (or black in dark mode), so the wallpaper doesn’t show through it.</li>
 </ul>
@@ -836,15 +840,17 @@
 #workskin div.mob.imsg.theme-dark.pov-luca .imsg-edited-in,
 #workskin div.mob.imsg.theme-dark.pov-luca .reply { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
 #workskin div.mob.imsg.theme-dark.pov-luca p.quote { background-color: rgba(0, 0, 0, 0.65); color: #aeaeb2; }</code></pre>
-<p><strong>Instagram DMs</strong> also fill in shared posts (.igdm-shared) and the “replied to” lines (.reply). There are no bar lines here either:</p>
+<p><strong>Instagram DMs</strong> also fill in shared posts (.igdm-shared). There are no bar lines here either:</p>
 <pre><code>#workskin div.mob.igdm.pov-luca .mob-sys,
 #workskin div.mob.igdm.pov-luca .edited,
 #workskin div.mob.igdm.pov-luca .status,
+#workskin div.mob.igdm.pov-luca .who,
 #workskin div.mob.igdm.pov-luca .igdm-shared,
 #workskin div.mob.igdm.pov-luca .reply { background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
 #workskin div.mob.igdm.theme-dark.pov-luca .mob-sys,
 #workskin div.mob.igdm.theme-dark.pov-luca .edited,
 #workskin div.mob.igdm.theme-dark.pov-luca .status,
+#workskin div.mob.igdm.theme-dark.pov-luca .who,
 #workskin div.mob.igdm.theme-dark.pov-luca .igdm-shared,
 #workskin div.mob.igdm.theme-dark.pov-luca .reply { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }</code></pre>
 <p><strong>WhatsApp</strong> needs no extra lines. Its dates and notes already sit on their own boxes, so the wallpaper line is all it takes.</p>
@@ -1268,8 +1274,8 @@
 /* Luca's extra Discord account: acc-testing */
 #workskin .dc .name.pfp-luca.acc-testing::before { content: "lucaaa (testing)"; }
 #workskin .mob.twdm.pov-luca { background: linear-gradient(#72fa78, #008e00); }
-#workskin div.mob.twdm.pov-luca .mob-sys, #workskin div.mob.twdm.pov-luca .edited, #workskin div.mob.twdm.pov-luca .status { background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
-#workskin div.mob.twdm.theme-dark.pov-luca .mob-sys, #workskin div.mob.twdm.theme-dark.pov-luca .edited, #workskin div.mob.twdm.theme-dark.pov-luca .status { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
+#workskin div.mob.twdm.pov-luca .mob-sys, #workskin div.mob.twdm.pov-luca .edited, #workskin div.mob.twdm.pov-luca .status, #workskin div.mob.twdm.pov-luca .who, #workskin div.mob.twdm.pov-luca .reply { background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
+#workskin div.mob.twdm.theme-dark.pov-luca .mob-sys, #workskin div.mob.twdm.theme-dark.pov-luca .edited, #workskin div.mob.twdm.theme-dark.pov-luca .status, #workskin div.mob.twdm.theme-dark.pov-luca .who, #workskin div.mob.twdm.theme-dark.pov-luca .reply { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
 #workskin div.mob.twdm.pov-luca .footer, #workskin div.mob.twdm.pov-luca .nav { background-color: #ffffff; }
 #workskin div.mob.twdm.theme-dark.pov-luca .footer, #workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }
 /* Luca: extra additions */
