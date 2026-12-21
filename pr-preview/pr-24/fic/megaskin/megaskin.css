@@ -3965,6 +3965,9 @@
 #workskin .fbm .msg:has(>.reacts){position:relative;margin-bottom:1.3em}
 #workskin .fbm .msg>.reacts{display:block;position:absolute;right:-0.3em;bottom:-1.15em;width:1.7em;height:1.7em;overflow:hidden;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.2);color:#050505;font-size:0.8em;line-height:1.7em;text-align:center;white-space:nowrap}
 #workskin .fbm .msg.out>.reacts{right:auto;left:-0.3em}
+/* more than one reaction, or more than one person: the faces, then the number, in a wider pill: <p class="reacts">&#10084;&#65039;&#128514;<span class="count">3</span></p> */
+#workskin .fbm .msg>.reacts:has(>.count){width:auto;padding:0 0.4em;border-radius:1em}
+#workskin .fbm .reacts .count{margin-left:0.2em;color:#65676b}
 /* a reply: a grey "You replied to Anna" line, then the message being replied to as a pale bubble on the reply's side, tucked under the reply:
    <p class="reply out">You replied to Anna</p>
    <p class="quote out"><span class="hide">[Replying to Anna: </span>the old message<span class="hide">]</span></p>
@@ -4083,6 +4086,7 @@
 #workskin .fbm.theme-dark .call .length{color:#b0b3b8}
 #workskin .fbm.theme-dark .call .call-back{background:#4e4f50}
 #workskin .fbm.theme-dark .msg>.reacts{background:#303030;box-shadow:none;color:#e4e6eb}
+#workskin .fbm.theme-dark .reacts .count{color:#b0b3b8}
 #workskin .fbm.theme-dark .avatar.online::after{border-color:#000000}
 /* ---------- Facebook: Icons ---------- */
 #workskin .fbm .ic{width:1.35em;height:1.35em}
