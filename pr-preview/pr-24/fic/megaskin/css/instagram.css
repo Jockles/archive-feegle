@@ -144,6 +144,17 @@
 /* the grey bar beside the quote */
 #workskin .igdm .quote::before{content:"";position:absolute;top:0;bottom:0;left:-0.7em;width:3px;border-radius:3px;background:#dbdbdb}
 #workskin .igdm .quote.out::before{left:auto;right:-0.7em}
+/* a reply to a photo: the photo itself, small and faded, beside the bar. Add video for a video still with a play button; a picture in words works too:
+   <p class="quote in"><span class="hide">[Replying to: </span><img src="..." alt="..."><span class="hide">]</span></p>
+   <p class="quote out video"><span class="hide">[Replying to: </span><img src="..." alt="..."><span class="hide">]</span></p>
+   <p class="quote in"><span class="hide">[Replying to: </span><span class="img-desc">[...]</span><span class="hide">]</span></p> */
+#workskin .igdm .quote.quote:has(>img),#workskin .igdm .quote.quote:has(>.img-desc){display:block;width:120px;max-width:66%;padding:0;border-radius:12px}
+#workskin .igdm .quote.quote:has(>img){background:none}
+#workskin .igdm .quote>img{display:block;width:100%;height:auto;max-width:none;margin:0;border-radius:12px;opacity:0.5}
+#workskin .igdm .quote>.img-desc{display:block;padding:1.6em 0.6em;font-style:italic;line-height:1.3;text-align:center}
+#workskin .igdm .quote.video>.img-desc{padding-top:3.4em}
+#workskin .igdm .quote.video:has(>img)::after,#workskin .igdm .quote.video:has(>.img-desc)::after{content:"";position:absolute;top:50%;left:50%;width:2.2em;height:2.2em;margin:-1.1em 0 0 -1.1em;border-radius:50%;background-color:rgba(0,0,0,0.6);background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png);background-repeat:no-repeat;background-position:center;background-size:0.9em}
+#workskin .igdm .quote.video:has(>.img-desc)::after{top:0.8em;margin-top:0}
 /* ---- photos: a message with a picture in it instead of words, rounded, with no bubble behind it (see CHAT PHOTOS in the Core part) */
 #workskin .igdm .msg.gallery{width:62%;padding:0;background:none}
 #workskin .igdm .photos{border-radius:18px}
