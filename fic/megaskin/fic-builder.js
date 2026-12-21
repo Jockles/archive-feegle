@@ -2845,7 +2845,7 @@
     return p ? { url: picUrl(p.url), alt: t(p.alt), desc: picUrl(p.url) ? "" : t(p.desc), video: q.vidMode === "still", land: !!p.land } : null;
   }
   // the hidden words that start a quote, the same in every chat: "[Replying to Name: " (older work said "[Replying to: ", and keeps it)
-  function replyHide(q, old) { return '<span class="hide">[Replying to' + (old ? "" : " " + esc(nameOf(char(q.from)))) + ": </span>"; }
+  function replyHide(q, old, name) { return '<span class="hide">[Replying to' + (old ? "" : " " + esc(name || nameOf(char(q.from)))) + ": </span>"; }
   // reading them back: the name, or "" for the older words with none (anything else isn't a quote the builder made)
   function replyHideBack(p) { var h = p.querySelector(":scope > span.hide"), hm = h && h.textContent.match(/^\[Replying to(?: (.+))?: $/); if (!hm) no(); return hm[1] || ""; }
   function imsgQuote(q, side, old) {
@@ -2936,7 +2936,7 @@
         // a reply to a photo or video: the picture itself, small and faded (a still gets a play button), as on iMessage
         var qin = th ? '<span class="photo">' + (th.url ? '<img src="' + esc(th.url) + '" alt="' + esc(th.alt) + '">' : '<span class="img-desc">[' + esc(th.desc) + "]</span>") + "</span>" : esc(q.id === "ext" ? t(q.text) : igdmQuote(q));
         to.push('<p class="reply ' + side + '">' + esc(said) + (grouped && row.first ? '<span class="hide">:</span>' : "") + "</p>",
-          '<p class="quote ' + side + (mine ? " me" : "") + (th && th.video ? " video" : "") + '">' + replyHide(q, m.qOld) + qin + '<span class="hide">]</span></p>');
+          '<p class="quote ' + side + (mine ? " me" : "") + (th && th.video ? " video" : "") + '">' + replyHide(q, m.qOld, b.group ? igName(char(q.from)) : "") + qin + '<span class="hide">]</span></p>'); // a group's "replied to" line uses the handle, and so do the hidden words
       }
       // the hidden name: not on the first message under a name in a group, as the name is just above it
       function labelName() { var l = grouped ? (row.first ? "" : igName(c)) : nameOf(c); if (grouped) row.first = false; return l; }
@@ -7274,7 +7274,7 @@
       // a quote of nothing in the chat: a message from before it starts, its words only. Who sent it comes from the "replied to" line
       if (q.post || q.pic || !t(q.text)) no();
       var rt = (q.line.match(/ replied to (.+)$/) || [])[1], nm = function (c) { return b.group ? igName(c) : nameOf(c); };
-      var qc = q.mine ? char(b.pov) : q.name ? S.cast.filter(function (c) { return c.id !== b.pov && nameOf(c) === q.name; })[0] : rt === "themself" || rt === "yourself" ? char(x[0].from) : S.cast.filter(function (c) { return c.id !== b.pov && nm(c) === rt; })[0];
+      var qc = q.mine ? char(b.pov) : q.name ? S.cast.filter(function (c) { return c.id !== b.pov && (nameOf(c) === q.name || igName(c) === q.name); })[0] : rt === "themself" || rt === "yourself" ? char(x[0].from) : S.cast.filter(function (c) { return c.id !== b.pov && nm(c) === rt; })[0];
       if (!qc) no();
       x[0].replyTo = "ext"; x[0].qWho = qc.id; x[0].qText = q.text;
     });
