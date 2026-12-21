@@ -1624,7 +1624,67 @@
 
 </details>
 
-<h5 id="s26-4-3-4">26.4.3.4 Calls</h5>
+<h5 id="s26-4-3-4">26.4.3.4 Replies</h5>
+
+<p>When someone replies to a message, Messenger shows a small grey line saying who replied to who, then the message they're replying to as a pale bubble tucked under the reply. Add a <code>reply</code> line, then a <code>quote</code> with the old message, then the reply as a normal message. Give all three <code>in</code> when someone else replies, or <code>out</code> when the POV character does ("You replied to Rose"). The hidden words round the quote are for readers with the workskin off:</p>
+
+<div class="mob fbm">
+  <div class="mob-body">
+    <p class="reply in">Rose replied to you</p>
+    <p class="quote in"><span class="hide">[Replying to: </span>I bring chips<span class="hide">]</span></p>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>REAL snacks, Ilya</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="reply in"&gt;Rose replied to you&lt;/p&gt;
+&lt;p class="quote in"&gt;&lt;span class="hide"&gt;[Replying to: &lt;/span&gt;I bring chips&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+&lt;div class="msg in"&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;REAL snacks, Ilya&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h5 id="s26-4-3-5">26.4.3.5 Edited Messages</h5>
+
+<p>Messenger puts a small grey "Edited" above a message that's been changed. Add an <code>edited</code> line straight before the message, with <code>out</code> for the POV character's message or <code>in</code> for the other person's:</p>
+
+<div class="mob fbm">
+  <div class="mob-body">
+    <p class="edited out">Edited</p>
+    <div class="msg out">
+      <p><span class="hide"><em>Ilya:</em> </span>fine. chips and fruit</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="edited out"&gt;Edited&lt;/p&gt;
+&lt;div class="msg out"&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;fine. chips and fruit&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h5 id="s26-4-3-6">26.4.3.6 Voice Messages</h5>
+
+<p>A voice message is a message with <code>voice</code>, holding a play button in <code>play</code>, an empty <code>wave</code> span (the CSS draws the sound bars) and the length in <code>length</code>, the same as in the other chat apps:</p>
+
+<div class="mob fbm">
+  <div class="mob-body">
+    <p class="msg out voice">
+      <span class="hide"><em>Ilya:</em> [Voice message] </span>
+      <span class="play ic ic-play">&#9654;</span>
+      <span class="wave"></span>
+      <span class="length">0:12</span>
+    </p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="msg out voice"&gt;
+  &lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; [Voice message] &lt;/span&gt;
+  &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+  &lt;span class="wave"&gt;&lt;/span&gt;
+  &lt;span class="length"&gt;0:12&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<h5 id="s26-4-3-7">26.4.3.7 Calls</h5>
 
 <p>A call shows up in the chat as a grey card, with a round icon, what kind of call it was, and a line under it with the time or how long it lasted. Put a <code>call</code> box inside the message, with one line for each part:</p>
 
@@ -1693,7 +1753,7 @@
 
 </details>
 
-<h5 id="s26-4-3-5">26.4.3.5 Pictures</h5>
+<h5 id="s26-4-3-8">26.4.3.8 Pictures</h5>
 
 <p>Photos sit on their own in the chat with round corners, not in a bubble, like Ilya's snacks in the chat at the top of the chapter. Put a <code>gallery</code> message with the photos inside: a hidden name line first, then a <code>photos</code> line with a <code>photo</code> span for each picture. Add <code>one</code>, <code>two</code> or <code>three</code> to the <code>photos</code> line for how many there are, or no word for four. Always fill in the <code>alt</code> text, so anyone using a screen reader knows what's in the picture:</p>
 
@@ -1748,7 +1808,7 @@
 
 </details>
 
-<h5 id="s26-4-3-6">26.4.3.6 Videos</h5>
+<h5 id="s26-4-3-9">26.4.3.9 Videos</h5>
 
 <p>A video can be a still with a play button, or the real video. For the still, add <code>video</code> to a <code>photos one</code> line, and put a picture from the video in the <code>photo</code> span. Start the <code>alt</code> text with "Video:" so anyone using a screen reader knows what it is:</p>
 
@@ -1803,7 +1863,7 @@
 
 </details>
 
-<h5 id="s26-4-3-7">26.4.3.7 Links</h5>
+<h5 id="s26-4-3-10">26.4.3.10 Links</h5>
 
 <p>A link shows as a grey card with round corners, whoever sent it, like Rose's churros. Put a <code>link-card</code> box with <code>in</code> or <code>out</code>, and inside it, one line each: a hidden name line, the page's picture in a <code>link-img</code> line, its title in <code>link-title</code> and the website in <code>link-url</code>. Like a message, it can go inside a <code>row</code> with the sender's picture beside it:</p>
 
