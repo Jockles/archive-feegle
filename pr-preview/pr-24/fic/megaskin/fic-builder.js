@@ -439,13 +439,36 @@
   function fmt(text) {
     var s = typedTags(esc(text));
     if (stars()) s = s.replace(/\\\*/g, "\u0006").replace(/\\_/g, "\u0005").replace(/\\~/g, "\u000e");
-    s = tlMarks(s);
+    s = typedMarks(s); // typed as HTML, they always work
+    if (shorts()) s = tlMarks(s);
     if (stars()) s = s.replace(/~~(.+?)~~/g, "<s>$1</s>");
     if (stars()) s = s.replace(/\*\*\*(.+?)\*\*\*/g, "<b><i>$1</i></b>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/__(.+?)__/g, "<u>$1</u>");
-    return fakeLinks(s).replace(/\u0006/g, "*").replace(/\u0005/g, "_").replace(/\u000e/g, "~");
+    return (shorts() ? fakeLinks(s) : s).replace(/\u0006/g, "*").replace(/\u0005/g, "_").replace(/\u000e/g, "~");
   }
   // the markdown shortcuts, *italics*, **bold**, __underline__ and ~~strike through~~ (and ***both***), unless "Use markdown shortcuts" is off
   function stars() { return !S || S.stars !== false; }
+  // the translation and link shortcuts, [[shown|meaning]], {{shown|hidden}} and <<fake link>>, unless "Use translation and link shortcuts" is off.
+  // Off, those are plain words, and the buttons write the skin's own HTML into the box instead (see typedMarks)
+  function shorts() { return !S || S.shorts !== false; }
+  var TYPED_TL = /&lt;a class=&quot;tl( egg)?&quot;&gt;&lt;span class=&quot;orig&quot;&gt;((?:(?!&lt;\/span&gt;)[\s\S])+?)&lt;\/span&gt;&lt;span class=&quot;tltn&quot;&gt;((?:(?!&lt;\/span&gt;)[\s\S])+?)&lt;\/span&gt;&lt;\/a&gt;/g;
+  var TYPED_FAKE = /&lt;span class=&quot;fake-link&quot;&gt;((?:(?!&lt;\/span&gt;)[\s\S])+?)&lt;\/span&gt;/g;
+  // with the shortcuts off: a translation, easter egg or fake link typed (or put in by the buttons) as HTML in the box works as it is
+  function typedMarks(s) {
+    s = s.replace(TYPED_FAKE, '<span class="fake-link">$1</span>');
+    return s.replace(TYPED_TL, function (m, egg, a, b) {
+      tlCount += 1;
+      return '<a class="tl' + (egg ? " egg" : "") + '" href="#t' + tlCount + '"><span class="orig">' + a + '</span><span class="tltn"><span class="hide"> (</span>' + b + '<span class="hide">)</span></span></a>';
+    });
+  }
+  // what a box has in it that the preview shows differently, with the shortcuts off: "Translation, Fake link"
+  function marksIn(v) {
+    if (shorts() || !v) return "";
+    var e = esc(v), has = [];
+    if (/&lt;a class=&quot;tl&quot;&gt;/.test(e)) has.push("Translation");
+    if (/&lt;a class=&quot;tl egg&quot;&gt;/.test(e)) has.push("Easter egg");
+    if (/&lt;span class=&quot;fake-link&quot;&gt;/.test(e)) has.push("Fake link");
+    return has.join(", ");
+  }
   // <b>, <i>, <strong>, <em>, <u>, <s> and <sup> typed in the words work as they are, when each one is closed and they don't cross
   // (<del> and <strike> are written as <s>); anything else stays as typed, shown as plain text
   var TYPED = "b|i|em|strong|u|s|del|strike|sup";
@@ -505,8 +528,10 @@
   }
   function twCountLine(P, m) { return '<p class="fb-note fb-count" data-count="' + P + '">' + twCount(m.text) + "</p>"; }
   function plain(text) {
-    return String(text || "").replace(/\[\[([^\]|]+)\|[^\]]+\]\]/g, "$1").replace(/\{\{([^}|]+)\|[^}]+\}\}/g, "$1")
-      .replace(/\\~/g, stars() ? "\u000e" : "\\~").replace(/~~(.+?)~~/g, stars() ? "$1" : "~~$1~~").replace(/\u000e/g, "~").replace(/<<(.+?)>>/g, "$1")
+    text = shorts() ? String(text || "").replace(/\[\[([^\]|]+)\|[^\]]+\]\]/g, "$1").replace(/\{\{([^}|]+)\|[^}]+\}\}/g, "$1").replace(/<<(.+?)>>/g, "$1")
+      : String(text || "").replace(/<a class="tl(?: egg)?"><span class="orig">([\s\S]+?)<\/span><span class="tltn">[\s\S]+?<\/span><\/a>/g, "$1").replace(/<span class="fake-link">([\s\S]+?)<\/span>/g, "$1");
+    return text
+      .replace(/\\~/g, stars() ? "\u000e" : "\\~").replace(/~~(.+?)~~/g, stars() ? "$1" : "~~$1~~").replace(/\u000e/g, "~")
       .replace(new RegExp("<(" + TYPED + ")>([\\s\\S]*?)<\\/\\1>", "g"), "$2").replace(/\\_/g, stars() ? "\u0005" : "\\_").replace(/__(.+?)__/g, stars() ? "$1" : "__$1__").replace(/\u0005/g, "_")
       .replace(/\\\*/g, stars() ? "\u0006" : "\\*").replace(/\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*|\*(.+?)\*/g, function (x, a, b, c) { return stars() ? a || b || c : x; }).replace(/\u0006/g, "*");
   }
@@ -4048,6 +4073,9 @@
   function field(path, label, opts) {
     // a video's link: warned about here if AO3 would take it out
     if (VIDEO_BOX.test(path)) { opts = opts || {}; opts.re = true; return field1(path, label, opts) + videoWarn(get(path)); }
+    // with the translation and link shortcuts off, a box says which HTML extras it holds, just under it
+    var has = !opts || !opts.type || opts.type === "text" || opts.type === "area" ? marksIn(get(path)) : "";
+    if (has) return '<div class="fb-textcol">' + field1(path, label, opts) + '<p class="hint fb-cap">Has: ' + has + "</p></div>";
     return field1(path, label, opts);
   }
   function field1(path, label, opts) {
@@ -5817,7 +5845,7 @@
     if (!this.readOnly && this.value.trim() !== allProfilesCSS().trim()) pasteProfiles(this.value);
   });
   // redraw the boxes on the left too (after adding, removing or moving something)
-  function rerender() { renderEditor(); refresh(); if ($("fb-stars")) $("fb-stars").checked = stars(); if ($("fb-tl-start") && document.activeElement !== $("fb-tl-start")) $("fb-tl-start").value = tlStart(); }
+  function rerender() { renderEditor(); refresh(); if ($("fb-stars")) $("fb-stars").checked = stars(); if ($("fb-shorts")) $("fb-shorts").checked = shorts(); if ($("fb-tl-start") && document.activeElement !== $("fb-tl-start")) $("fb-tl-start").value = tlStart(); }
 
   // ---------- script box ----------
 
@@ -5891,7 +5919,12 @@
   // a translation or easter egg back into the words typed for it
   function tlToText(a) {
     var o = a.querySelector(":scope > .orig"), tn = a.querySelector(":scope > .tltn"); if (!o || !tn) return;
-    a.replaceWith(document.createTextNode(tlTyped(a, o, tn)));
+    a.replaceWith(document.createTextNode(shorts() ? tlTyped(a, o, tn) : tlHtml(a, o, tn)));
+  }
+  // with the translation and link shortcuts off, it goes back as the short HTML the buttons write
+  function tlHtml(a, o, tn) {
+    var c = tn.cloneNode(true); c.querySelectorAll(".hide").forEach(function (x) { x.remove(); });
+    return '<a class="tl' + (a.classList.contains("egg") ? " egg" : "") + '"><span class="orig">' + o.innerHTML + '</span><span class="tltn">' + c.textContent + "</span></a>";
   }
   // what was typed for one: [[shown|meaning]] or {{shown|hidden}}, with a fake link on the shown words as << >>
   function tlTyped(a, o, tn) {
@@ -5906,9 +5939,9 @@
       if (isTyped(n)) return tagBack(n, textBack(Array.prototype.slice.call(n.childNodes)));
       if (is(n, "a.tl")) {
         var o = n.querySelector(".orig"), tl = n.querySelector(".tltn"); if (!o || !tl) no();
-        return tlTyped(n, o, tl);
+        return shorts() ? tlTyped(n, o, tl) : tlHtml(n, o, tl);
       }
-      if (is(n, "span.fake-link")) return "<<" + n.textContent + ">>";
+      if (is(n, "span.fake-link")) return shorts() ? "<<" + n.textContent + ">>" : '<span class="fake-link">' + n.textContent + "</span>";
       if (is(n, "span.fake-link, span.fake-link")) return n.textContent; // a hashtag or @mention goes blue by itself
       if (is(n, "br")) return "\n";
       return no();
@@ -9014,7 +9047,7 @@
   // any [[shown|meaning]] or {{shown|hidden}} left in a chat's words (names, titles, times, counts and so on) becomes a translation or easter egg,
   // then they're all numbered in the order they come, carrying on the count
   function tlAll(html, start) {
-    html = html.split(/(<[^>]*>)/).map(function (bit) { return bit.charAt(0) === "<" ? bit : fakeLinks(tlMarks(bit)); }).join("");
+    html = html.split(/(<[^>]*>)/).map(function (bit) { return bit.charAt(0) === "<" || !shorts() ? bit : fakeLinks(tlMarks(bit)); }).join("");
     tlCount = start;
     return html.replace(/(<a class="tl(?: egg)?" href="#t)\d*"/g, function (m, a) { tlCount += 1; return a + tlCount + '"'; });
   }
@@ -9842,6 +9875,8 @@
   // how many translations the work has before this set
   // the stars tick: off, stars stay stars, and B and I put in <b> and <i> instead
   if ($("fb-stars")) $("fb-stars").addEventListener("change", function () { if (this.checked) delete S.stars; else S.stars = false; save(); refresh(); });
+  // the translation and link shortcuts tick: off, [[ {{ and << stay as typed, and the boxes say what HTML extras they hold
+  if ($("fb-shorts")) $("fb-shorts").addEventListener("change", function () { if (this.checked) delete S.shorts; else S.shorts = false; save(); rerender(); });
   on("input", function (e) { if (e.target.id === "fb-tl-start") { S.tlStart = String(Math.max(0, parseInt(e.target.value, 10) || 0)); save(); refresh(); } });
   on("focusin", function (e) {
     var el = e.target;
@@ -9868,16 +9903,17 @@
     if (kind === "tl" || kind === "egg") {
       var t = prompt(kind === "tl" ? "What does \"" + sel + "\" mean?" : "What's the hidden text behind \"" + sel + "\"?");
       if (!t) return;
-      out = kind === "tl" ? "[[" + sel + "|" + t + "]]" : "{{" + sel + "|" + t + "}}";
+      out = !shorts() ? '<a class="tl' + (kind === "egg" ? " egg" : "") + '"><span class="orig">' + sel + '</span><span class="tltn">' + t + "</span></a>" : kind === "tl" ? "[[" + sel + "|" + t + "]]" : "{{" + sel + "|" + t + "}}";
     } else {
       // a fake link, or Discord's own marks round the words (an @mention's @ is added for you)
-      var ends = { link: ["<<", ">>"], bold: stars() ? ["**", "**"] : ["<b>", "</b>"], ital: stars() ? ["*", "*"] : ["<i>", "</i>"], spoiler: ["||", "||"], code: ["`", "`"], mention: ["<@", ">"], mentionme: ["<@!", ">"], role: ["<@&", ">"], channel: ["<#", ">"] }[kind];
+      var ends = { link: shorts() ? ["<<", ">>"] : ['<span class="fake-link">', "</span>"], bold: stars() ? ["**", "**"] : ["<b>", "</b>"], ital: stars() ? ["*", "*"] : ["<i>", "</i>"], spoiler: ["||", "||"], code: ["`", "`"], mention: ["<@", ">"], mentionme: ["<@!", ">"], role: ["<@&", ">"], channel: ["<#", ">"] }[kind];
       out = ends[0] + (/^(mention|mentionme|role|channel)$/.test(kind) ? sel.replace(/^[@#]/, "") : sel) + ends[1];
     }
     el.value = v.slice(0, s) + out + v.slice(e);
     el.focus();
     el.selectionStart = el.selectionEnd = s + out.length;
     set(el.getAttribute("data-bind"), el.value);
+    if (!shorts() && /^(tl|egg|link)$/.test(kind)) { rerender(); return; } // the box then says what it holds
     refresh();
     // bold and italics only go in the words themselves (not names, titles, times or buttons): take them out again if the stars still show
     if ((kind === "bold" || kind === "ital") && $("fb-html").value.indexOf(stars() ? out : esc(out)) >= 0) {
