@@ -3975,6 +3975,17 @@
 #workskin .fbm p.quote{display:table;max-width:65%;margin:0 0 -1em 0;padding:0.5em 0.85em 1.4em 0.85em;border-radius:18px;background:#e4e6eb;color:#050505;font-size:0.9em;line-height:1.3;opacity:0.55}
 #workskin .fbm p.quote.out{margin-left:auto}
 #workskin .fbm p.quote+.msg{position:relative}
+/* a reply to a photo: a small faded copy of it in place of the words. Add video for a video still with a play button; a picture in words works too:
+   <p class="quote out"><span class="hide">[Replying to Anna: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
+   <p class="quote out video"> ... the same ... </p>, or <span class="photo"><span class="img-desc">[...]</span></span> in place of the img */
+#workskin .fbm p.quote.quote:has(>.photo>img),#workskin .fbm p.quote.quote:has(>.photo>.img-desc){display:block;position:relative;width:120px;max-width:65%;padding:0;overflow:hidden;border-radius:14px}
+#workskin .fbm p.quote>.photo{display:block;position:static;float:none;width:auto;height:auto;padding:0;margin:0;background:none}
+#workskin .fbm p.quote.quote:has(>.photo>img){background:none}
+#workskin .fbm p.quote>.photo>img{display:block;width:100%;height:auto;max-width:none;margin:0;border-radius:14px}
+#workskin .fbm p.quote>.photo>.img-desc{display:block;padding:1.6em 0.6em 2.2em 0.6em;font-style:italic;line-height:1.3;text-align:center}
+#workskin .fbm p.quote.video>.photo>.img-desc{padding-top:3.4em}
+#workskin .fbm p.quote.video:has(>.photo>img)::after,#workskin .fbm p.quote.video:has(>.photo>.img-desc)::after{content:"";position:absolute;top:50%;left:50%;width:2.2em;height:2.2em;margin:-1.1em 0 0 -1.1em;border-radius:50%;background-color:rgba(0,0,0,0.6);background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png);background-repeat:no-repeat;background-position:center;background-size:0.9em}
+#workskin .fbm p.quote.video:has(>.photo>.img-desc)::after{top:0.8em;margin-top:0}
 /* Edited: a small grey "Edited" line ABOVE the message, on its side:
    <p class="edited out">Edited</p> <p class="msg out">the new words</p> */
 /* a voice message: the same markup as every chat app, a play button, a wave and the length in the bubble:
