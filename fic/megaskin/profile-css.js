@@ -174,26 +174,22 @@
     return null;
   }
 
-  // on a wallpaper in Twitter/X or Instagram DMs, the small grey words between messages sit on a see-through chip
-  // so they can be read on any colour or picture (WhatsApp's are on chips already)
+  // on a wallpaper in iMessage, Twitter/X or Instagram DMs, the small grey words between messages get a see-through
+  // fill so they can be read on any colour or picture (the skin itself shapes them as chips on every background;
+  // WhatsApp's are on chips already)
   function chips(k, c) {
     var on = "#workskin div.mob." + k + "." + c + " ", dk = "#workskin div.mob." + k + ".theme-dark." + c + " ";
-    var ig = k === "igdm", sel = function (pre, l) { return l.map(function (x) { return pre + x; }).join(", "); };
-    // iMessage: the names over group messages too
+    var sel = function (pre, l) { return l.map(function (x) { return pre + x; }).join(", "); };
+    // iMessage: the names over group messages and the "replied" line too, and the outlined quote over a reply is filled in
     if (k === "imsg") {
-      // (and the "replied" line over a reply, with its outlined quote filled in)
       var iw = [".mob-sys", ".who", ".status", ".edited", ".imsg-edited-in", ".reply"];
-      return [sel(on, iw) + " { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); }",
-        on + ".mob-sys { margin-left: auto; margin-right: auto; }",
-        sel(on, [".status", ".edited", ".reply.out"]) + " { margin-left: auto; }",
+      return [sel(on, iw) + " { background-color: rgba(255, 255, 255, 0.85); }",
         on + "p.quote { background-color: rgba(255, 255, 255, 0.85); color: #6c6c70; }",
         sel(dk, iw) + " { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }",
         dk + "p.quote { background-color: rgba(0, 0, 0, 0.65); color: #aeaeb2; }"];
     }
-    var words = [".mob-sys", ".edited", ".status"].concat(ig ? [".igdm-shared", ".reply"] : []);
-    var L = [sel(on, words) + " { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }",
-      on + ".mob-sys { margin-left: auto; margin-right: auto; }",
-      sel(on, [".edited.out", ".status"].concat(ig ? [".reply.out"] : [])) + " { margin-left: auto; }",
+    var ig = k === "igdm", words = [".mob-sys", ".edited", ".status", ".who"].concat(ig ? [".igdm-shared", ".reply"] : [".reply"]);
+    var L = [sel(on, words) + " { background-color: rgba(255, 255, 255, 0.85); opacity: 1; }",
       sel(dk, words) + " { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }"];
     if (!ig) L.push(sel(on, [".footer", ".nav"]) + " { background-color: #ffffff; }", sel(dk, [".footer", ".nav"]) + " { background-color: #000000; }");
     return L;
