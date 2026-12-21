@@ -145,9 +145,9 @@
 #workskin .igdm .quote::before{content:"";position:absolute;top:0;bottom:0;left:-0.7em;width:3px;border-radius:3px;background:#dbdbdb}
 #workskin .igdm .quote.out::before{left:auto;right:-0.7em}
 /* a reply to a photo: the photo itself, small and faded, beside the bar. Add video for a video still with a play button; a picture in words works too:
-   <p class="quote in"><span class="hide">[Replying to: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
-   <p class="quote out video"><span class="hide">[Replying to: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
-   <p class="quote in"><span class="hide">[Replying to: </span><span class="photo"><span class="img-desc">[...]</span></span><span class="hide">]</span></p> */
+   <p class="quote in"><span class="hide">[Replying to Anna: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
+   <p class="quote out video"><span class="hide">[Replying to Anna: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
+   <p class="quote in"><span class="hide">[Replying to Anna: </span><span class="photo"><span class="img-desc">[...]</span></span><span class="hide">]</span></p> */
 #workskin .igdm .quote.quote:has(>.photo>img),#workskin .igdm .quote.quote:has(>.photo>.img-desc){display:block;width:120px;max-width:66%;padding:0;border-radius:12px}
 #workskin .igdm .quote>.photo{display:block;position:static;float:none;width:auto;height:auto;padding:0;margin:0;background:none}
 #workskin .igdm .quote.quote:has(>.photo>img){background:none}
