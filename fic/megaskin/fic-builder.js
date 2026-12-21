@@ -726,7 +726,7 @@
         if (!m.noReplyLine) body.push('<p class="reply ' + side + '">' + esc(t(m.replyLine) || (out ? "You replied" : nameOf(c) + " replied")) + "</p>");
         body.push(imsgQuote(q, q.from === b.pov ? "out" : "in", m.qOld));
       }
-      var tStart = q && !m.call && !m.noThread ? body.length : -1; // the reply goes in a "thread", the curved line from the quote
+      var tStart = q && !m.call && !m.noThread ? body.length : -1; // the reply goes in an "imsg-thread", the curved line from the quote
       var bubbles = [];
       // a call: a box of its own, instead of the words and pictures
       if (m.call) bubbles.push({ cls: "msg " + side, call: callBox(m, "imsg", b.group ? shownName(c) : "") });
@@ -749,7 +749,7 @@
         else body.push('<p class="' + bb.cls + '">' + label + bb.inner + "</p>");
       });
       if (hasLink(m) && !m.call) body = body.concat(chatLinkCard(m, side, m.text.trim() ? "" : nameOf(c)));
-      if (tStart >= 0 && body.length > tStart) body = body.slice(0, tStart).concat(['<div class="thread ' + (q.from === b.pov ? "out" : "in") + '">'], ind(body.slice(tStart), 1), ["</div>"]);
+      if (tStart >= 0 && body.length > tStart) body = body.slice(0, tStart).concat(['<div class="' + (m.thOld ? "thread " : "imsg-thread ") + (q.from === b.pov ? "out" : "in") + '">'], ind(body.slice(tStart), 1), ["</div>"]);
       if (m.edited && !m.call) body.push('<p class="' + (out ? "edited" : "imsg-edited-in") + '">Edited</p>');
       if (m.status.trim()) body.push('<p class="status">' + esc(m.status.trim()) + "</p>");
       if (as) { body = body.slice(0, start).concat(asClasses(body.slice(start).join("\n"), c, as).split("\n")); curAlts = keep; }
@@ -1048,6 +1048,8 @@
   // a YouTube or Vimeo page link becomes the embed link those sites give (a page link in an iframe won't play)
   // a sensible size for a video's iframe when the work skin is off (the browser's own is 300 by 150)
   var FRAME_WH = 'width="560" height="315"', VERT_WH = 'width="315" height="560"';
+  // a video's iframe, the way the chapters write it: the size, the link, no border, and full screen allowed
+  function frameTag(url, title) { return '<iframe ' + FRAME_WH + ' src="' + esc(url) + '" frameborder="0" allowfullscreen title="' + esc(title) + '"></iframe>'; }
   // an upright (9:16) video: ticked, or (until it's ticked or not) a YouTube Shorts link
   var VERT_KEY = { dcVideoSrc: "vVert", vUrl: "vVert", video: "vVert", fbLVideo: "fbLVert", callVideoSrc: "callVert" };
   function isVert(o, srcK) { var k = VERT_KEY[srcK || "dcVideoSrc"]; return o[k] !== undefined ? !!o[k] : /\/shorts\//i.test(o[srcK || "dcVideoSrc"] || ""); }
@@ -1075,18 +1077,15 @@
     var url = picUrl(m ? m[2].replace(/&amp;/g, "&") : x); if (!url) return "";
     var kind = m ? m[1].toLowerCase() : /\.(mp4|webm|mov|m4v|ogv)([?#]|$)/i.test(url) ? "video" : "iframe";
     if (kind === "iframe") url = embedUrl(url);
-    return kind === "video" ? '<video src="' + esc(url) + '" controls title="' + esc(t(title) || "Video") + '"></video>' : '<iframe src="' + esc(url) + '" ' + FRAME_WH + ' title="' + esc(t(title) || "Video") + '"></iframe>';
+    return kind === "video" ? '<video src="' + esc(url) + '" controls title="' + esc(t(title) || "Video") + '"></video>' : frameTag(url, t(title) || "Video");
   }
-  // a video link: a video file goes in a video tag, and anything else in an iframe (frameborder="0", like the chapters)
+  // a video link: a video file goes in a video tag, and anything else in an iframe (like the chapters)
   function frameOrVideo(url, title) {
     if (/\.(mp4|webm|mov|m4v|ogv)([?#]|$)/i.test(url)) return '<video src="' + esc(url) + '" controls title="' + esc(title) + '"></video>';
-    return '<iframe src="' + esc(embedUrl(url)) + '" frameborder="0" ' + FRAME_WH + ' title="' + esc(title) + '"></iframe>';
+    return frameTag(embedUrl(url), title);
   }
   // WhatsApp's real video: the embed code's iframe, as the video sites give it, or a video tag for a video file
-  function waVideoTag(src, title) {
-    var v = dcVideoTag(src, title);
-    return v.replace(/^<iframe src="([^"]*)" /, '<iframe src="$1" frameborder="0" ');
-  }
+  function waVideoTag(src, title) { return dcVideoTag(src, title); }
   function dcVideoBack(el, o, srcK, titleK) {
     var v = el.querySelector(":scope > iframe, :scope > video"); if (!v || el.children.length !== 1) no();
     o[srcK] = v.getAttribute("src"); o[titleK] = v.getAttribute("title") === "Video" ? "" : v.getAttribute("title") || "";
@@ -2188,8 +2187,8 @@
     }
     return '<p class="' + cls + (o.rdVoted ? " " + o.rdVoted : "") + '">' + RD_UP + '<span class="count">' + esc(t(o.rdN)) + "</span>" + rdHide(" votes" + (o.rdVoted ? ", " + o.rdVoted : "") + " ") + RD_DOWN + "</p>";
   }
-  // an embedded video gets frameborder="0", like the chapter's
-  function rdFrame(v) { return v.replace(/^<iframe src="([^"]*)" /, '<iframe src="$1" frameborder="0" '); }
+  // an embedded video, like the chapter's
+  function rdFrame(v) { return v; } // every iframe now has its border and full screen from frameTag
   function rdText(s) { return fbText(t(s)).replace(/\s*\n\s*/g, "<br>"); }
   function rdPic(ph) {
     var u = picUrl(ph.url);
@@ -5778,7 +5777,7 @@
         if (a.name === "class") v = v.split(/\s+/).sort().join(" ");
         if (a.name === "href") v = v.replace(/^#t\d+$/, "#t"); // translations are numbered down the whole page
         if (a.name === "src" && n.tagName === "IFRAME") v = embedUrl(v); // older HTML with a YouTube or Vimeo page link
-        if ((a.name === "width" || a.name === "height") && n.tagName === "IFRAME") return ""; // older HTML has no size on its videos
+        if (/^(width|height|frameborder|allowfullscreen)$/.test(a.name) && n.tagName === "IFRAME") return ""; // older HTML has no size, border or full screen on its videos
         return a.name === "rel" ? "" : a.name + '="' + v + '"';
       }).filter(Boolean).sort().join(" ");
       var tag = n.tagName.toLowerCase();
@@ -6322,14 +6321,15 @@
       if (!pend.quote.name) x.qOld = true;
       if (pend.line == null) x.noReplyLine = true;
       if (!pend.thread) x.noThread = true; else if (pend.thread !== pend.quote.side) no();
+      if (pend.thOld) x.thOld = true;
       else { if (pend.side !== (mine ? "out" : "in")) no(); if (pend.line !== (mine ? "You replied" : nameOf(char(x.from)) + " replied")) x.replyLine = pend.line; }
       pend = null;
     }
-    // a reply in a "thread" (the curved line from its quote): its parts are read as they are, after a note of it
+    // a reply in an "imsg-thread" (the curved line from its quote): its parts are read as they are, after a note of it (older work called it "thread", and keeps it)
     var parts = [];
-    kids(body).forEach(function (p) { if (is(p, "div.thread")) { parts.push({ thread: p.classList.contains("out") ? "out" : "in" }); parts = parts.concat(kids(p)); } else parts.push(p); });
+    kids(body).forEach(function (p) { var th = is(p, "div.imsg-thread"), old = !th && is(p, "div.thread"); if (th || old) { parts.push({ thread: p.classList.contains("out") ? "out" : "in", old: old }); parts = parts.concat(kids(p)); } else parts.push(p); });
     parts.forEach(function (p) {
-      if (p.thread) { if (!pend || !pend.quote || pend.thread) no(); pend.thread = p.thread; return; }
+      if (p.thread) { if (!pend || !pend.quote || pend.thread) no(); pend.thread = p.thread; pend.thOld = p.old; return; }
       if (is(p, "p.reply")) { if (pend) no(); pend = { line: p.textContent, side: p.classList.contains("out") ? "out" : "in" }; return; }
       if (is(p, "p.quote")) { if (pend && pend.quote) no(); pend = pend || { line: null }; var qph = p.querySelector(":scope > span.photo"), qi = qph && qph.querySelector(":scope > img"), qd = qph && qph.querySelector(":scope > span.img-desc");
         pend.quote = { side: p.classList.contains("out") ? "out" : "in", name: replyHideBack(p), text: qi || qd ? "pic:" + (qi ? qi.getAttribute("src") : qd.textContent) + (p.classList.contains("video") ? ":v" : "") : noHide(p).textContent }; return; }
@@ -6386,7 +6386,7 @@
       else { m.text = textBack(ns); m.sms = cl.contains("sms"); }
       b.msgs.push(m); answer(m);
     });
-    b.msgs.forEach(function (x) { if (!x.qSide) return; var w = x.qSide === "out" ? char(b.pov) : x.qName ? S.cast.filter(function (c) { return c.id !== b.pov && nameOf(c) === x.qName; })[0] : others(b)[0] || S.cast.filter(function (c) { return c.id !== b.pov; })[0]; if (!w) no(); x.qWho = w.id; delete x.qSide; delete x.qName; });
+    b.msgs.forEach(function (x) { if (!x.qSide) return; var w = x.qName ? (x.qSide === "out" ? owner(b, x.qName) : personByName(x.qName, true)) : x.qSide === "out" ? char(b.pov) : others(b)[0] || S.cast.filter(function (c) { return c.id !== b.pov; })[0]; if (!w) no(); x.qWho = w.id; delete x.qSide; delete x.qName; });
     mine.forEach(function (x) { x.from = (char(b.pov) || no()).id; });
     if (callers.length) {
       var co = others(b), hn = ks[0].querySelector(".name[class*=pfp-]"), hs = hn && hn.className.match(/(?:^|\s)pfp-([a-z0-9-]+)/);
