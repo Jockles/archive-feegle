@@ -2686,7 +2686,7 @@
       // in a group, a name over each run of messages from someone else
       else if (b.group && !out && last !== m.from) body.push('<p class="who">' + fbName(c) + "</p>");
       last = m.from;
-      var side = out ? "out" : "in", rx = t(m.waReacts) ? '<p class="reacts"><span class="hide">[Reaction: </span>' + symbols(esc(t(m.waReacts))) + (t(m.waCount) ? '<span class="count">' + esc(t(m.waCount)) + "</span>" : "") + '<span class="hide">]</span></p>' : "";
+      var side = out ? "out" : "in", rx = t(m.waReacts) ? '<p class="reacts"><span class="hide">[' + (m.oldReact ? "Reaction" : "Reactions") + ': </span>' + symbols(esc(t(m.waReacts))) + (t(m.waCount) ? ' <span class="count">' + esc(t(m.waCount)) + "</span>" : "") + '<span class="hide">]</span></p>' : "";
       var voice = !m.call && t(m.voice), phs = m.call || voice ? [] : shownPhotos(m), gal = phs.length || !m.call && !voice && realVideo(m), card = !m.call && !voice && hasLink(m), said = !m.call && !voice && t(m.text);
       // above it: a reply's "You replied to Anna" line and the old message, pale, then Edited (all on the reply's side)
       var q = !m.call && (m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo && char(x.from); })[0] || extQuote(m));
@@ -4567,7 +4567,7 @@
       return h;
     }));
     if (wa && me) KS.push({ k: "tick", at: "under", inline: field(P + ".tick", "Ticks", { type: "select", options: [["read", "Read (blue)"], ["delivered", "Delivered (grey)"], ["sent", "Sent (one tick)"], ["", "None"]] }) });
-    if (fbm) KS.push(reactK("Reactions", ["waReacts", "waCount"], function () { return '<div class="fb-row">' + field(P + ".waReacts", "", { ph: "emoji" }) + field(P + ".waCount", "Count", { ph: "2", cls: "fb-time" }) + "</div>"; }));
+    if (fbm) KS.push(reactK("Reactions", ["waReacts", "waCount", "oldReact"], function () { return '<div class="fb-row">' + field(P + ".waReacts", "", { ph: "emoji" }) + field(P + ".waCount", "Count", { ph: "2", cls: "fb-time" }) + "</div>"; }));
     if (dm) KS.push(reactK("Reactions", ["waReacts", "waCount"], function () { return '<div class="fb-row">' + field(P + ".waReacts", "", { ph: "emoji" }) + field(P + ".waCount", "Count", { ph: "2", cls: "fb-time" }) + "</div>"; }));
     if (dm && me) KS.push({ k: "status", label: "Seen or Sent", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); }, init: function (m) { m.status = "Seen"; },
       body: function () { return field(P + ".status", "", { ph: "Seen" }); } });
@@ -8256,7 +8256,9 @@
 
   // Messenger: the header, the messages (with a who line over each run in a group) and the message bar
   // a Messenger reaction: the emoji, and how many when it's more than one (the count, last)
-  function fbmReactsBack(p, m) { var c = p.cloneNode(true), n = c.querySelector(":scope > span.count"); c.querySelectorAll(".hide, .count").forEach(function (x) { x.remove(); }); m.waReacts = c.textContent; m.waCount = n ? n.textContent : ""; }
+  // (older work said "[Reaction: ", and keeps it)
+  function fbmReactsBack(p, m) { var h = p.querySelector(":scope > span.hide"), c = p.cloneNode(true), n = c.querySelector(":scope > span.count"); c.querySelectorAll(".hide, .count").forEach(function (x) { x.remove(); });
+    m.oldReact = !!h && h.textContent === "[Reaction: "; m.waReacts = n ? c.textContent.replace(/ $/, "") : c.textContent; m.waCount = n ? n.textContent : ""; }
   READERS.fbm = function (els) {
     var el = els[0]; if (els.length !== 1) no();
     var b = newBlock("fbm"); settings(b, el, "fbm");
