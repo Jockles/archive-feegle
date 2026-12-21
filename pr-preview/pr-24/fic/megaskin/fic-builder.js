@@ -4431,8 +4431,14 @@
       field(P + ".missed", "Missed call", { type: "check", re: true }) + (m.missed ? "" : field(P + ".callLen", "How long", { ph: "44 secs" })); }));
     if (wa) KS.push({ k: "contact", label: "Shared contact", at: "in", one: true, keys: ["contact"], has: function (m) { return !!m.contact; }, init: function (m) { m.contact = (S.cast[0] || {}).id || ""; },
       sum: function (m) { return char(m.contact) ? nameOf(char(m.contact)) : ""; }, body: function () { return field(P + ".contact", "", { aria: "Shared contact", type: "select", re: true, options: castOptions() }); } });
-    KS.push(picsK(picBody(4)));
-    KS.push(vidK(imsg ? function () { return '<p class="hint">A video on its own. For a shared link with a card under the video (like YouTube), pick Link/media.</p>' + vidBody(true)(); } : vidBody(true)));
+    // pictures and videos are one choice: up to four pictures, a video that plays, or a still with a play button
+    KS.push({ k: "media", label: "Embedded videos/pictures", at: "in", one: true, keys: ["photos", "vidMode", "dcVideoSrc", "dcVideoTitle", "vDesc", "vVert"],
+      has: function (m) { return m.photos.length > 0 || !!m.vidMode; },
+      sum: function (m) { return m.vidMode === "still" ? "a video still with a play button" : m.vidMode ? cut(m.dcVideoTitle, 30) || "a video that plays" : nPics(m); },
+      body: function () {
+        return field(P + ".vidMode", "", { aria: "Embedded videos or pictures", type: "select", re: true, options: [["", "Pictures (up to 4)"], ["real", VID_REAL], ["still", VID_STILL]] }) +
+          (m.vidMode ? (m.vidMode === "real" ? '<p class="hint">For a shared link with a card under the video (like YouTube), pick Link/media.</p>' : "") + vidBody(false)() : picBody(4)());
+      } });
     if (!fbm) KS.push(voiceK(function () { return field(P + ".voice", "How long", { ph: "0:02", cls: "fb-time" }); }));
     if (!fbm) KS[KS.length - 1].init = function (m) { m.voice = "0:02"; };
     if (ig) KS.push(Object.assign(linkK(linkBody("Link card:" + help(P + ".link.url"), [["url", { ph: "Web address" }], ["title", { ph: "The page's title" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])),
