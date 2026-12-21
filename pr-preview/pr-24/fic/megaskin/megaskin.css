@@ -62,14 +62,11 @@
 #workskin .photos.video .photo:has(>img)::after,#workskin .tw .photos.video:has(>img)::after,#workskin .tw-reply .photos.video:has(>img)::after,#workskin .twc16 .photos.video:has(>img)::after,#workskin .ig .photo.video:has(>img)::after,#workskin .link-img.video:has(>img)::after{content:"";position:absolute;top:50%;left:50%;width:3em;height:3em;margin:-1.5em 0 0 -1.5em;border-radius:50%;background-color:rgba(0,0,0,0.6);background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png);background-repeat:no-repeat;background-position:center;background-size:1.25em}
 #workskin .msg .photos iframe,#workskin .msg .photos video,#workskin .ig .photo iframe,#workskin .ig .photo video,#workskin .tb .photo iframe,#workskin .tb .photo video,#workskin .link-img iframe,#workskin .link-img video{display:block;width:100%;height:auto;margin:0;border:0}
 #workskin .msg .photos iframe,#workskin .ig .photo iframe,#workskin .link-img iframe{aspect-ratio:16 / 9}
-/* a video player is never narrower than 200 pixels. YouTube also won't play in a player less than 200 pixels tall,
-   so a YouTube video in a chat takes the whole width of the chat, where its 16:9 picture is about that tall */
+/* a video player is never narrower than 200 pixels */
 #workskin iframe{min-width:200px}
-#workskin iframe[src*="youtube"]{min-height:200px}
-#workskin .msg.msg:has(>.photos.video:not(.vertical)>iframe[src*="youtube"]),#workskin .msg.photos.video.video:not(.vertical):has(>iframe[src*="youtube"]){box-sizing:border-box;max-width:100%}
-/* a real video in a chat takes the bubble's full width (as wide as the longest message can be), not just the width of what's in it,
-   so the player is big enough to tap. An upright (vertical) video keeps its own size */
-#workskin .msg:has(>.photos.video:not(.vertical)>iframe),#workskin .msg:has(>.photos.video:not(.vertical)>video),#workskin .msg.photos.video:not(.vertical):has(>iframe),#workskin .msg.photos.video:not(.vertical):has(>video){width:100%}
+/* a picture or video message is always as wide as the widest message can be in its chat, whatever is in it,
+   so every picture and video in a chat is the same width. A landscape video is 16:9 at that width. An upright (vertical) video keeps its own size */
+#workskin .msg.msg:has(>.photos:not(.vertical)),#workskin .msg.msg.photos:not(.vertical){width:100%}
 /* a video filmed upright (a Short, a TikTok, a Reel): add vertical next to video, on the same box:
    <p class="photos one video vertical"><iframe src="..."></iframe></p>
    It plays tall (9:16): as wide as the message in a chat, and no wider than 315px in a post. Works in every app with videos. */
@@ -1024,6 +1021,9 @@
 #workskin .imsg .mob-body>p.mob-sys:first-child{margin-top:0}
 /* a picture sent in a message (see CHAT PHOTOS in the Core part): the bubble is a little frame around it */
 #workskin .imsg .msg.gallery{width:55%;padding:0.2em}
+/* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
+#workskin .imsg .msg.msg.gallery{padding-left:0.8em;padding-right:0.8em}
+#workskin .imsg .msg.gallery>.photos{margin-left:-0.6em;margin-right:-0.6em}
 #workskin .imsg .photos{border-radius:15px}
 #workskin .imsg .photo{background:none}
 #workskin .imsg .photo .img-desc{font-size:1em}
@@ -1229,6 +1229,9 @@
 #workskin .wa .mic{position:absolute;right:0.6em;top:50%;margin-top:-1.2em;width:2.4em;height:2.4em;line-height:2.4em;text-align:center;border-radius:50%;background:#00a884;color:#ffffff}
 /* a bubble holding a link card or a photo gallery is wider than a normal one */
 #workskin .wa .msg.share,#workskin .wa .msg.gallery{width:80%;padding:0.25em 0.25em 0.3em 0.25em}
+/* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
+#workskin .wa .msg.msg.gallery{padding-left:0.6em;padding-right:0.6em}
+#workskin .wa .msg.gallery>.photos{margin-left:-0.35em;margin-right:-0.35em}
 #workskin .wa .msg.share .time,#workskin .wa .msg.gallery .time{padding-right:0.35em}
 /* link card: <div class="link-card"> picture, title, description, address </div> */
 #workskin .wa .link-card{display:block;overflow:hidden;border-radius:6px;background:rgba(0,0,0,0.06)}
@@ -1411,6 +1414,9 @@
 /* a photo or video: <div class="msg out gallery"> with the photos inside. "View Once" under it if you want:
    <p class="gr-once"><span class="ic ic-gr-once">&#9201;</span> View Once</p> */
 #workskin .gr .msg.gallery{display:block;width:46%;padding:0;background:none}
+/* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
+#workskin .gr .msg.msg.gallery{padding-left:0.75em;padding-right:0.75em}
+#workskin .gr .msg.gallery>.photos{margin-left:-0.75em;margin-right:-0.75em}
 #workskin .gr .msg.gallery.tail::after{display:none}
 #workskin .gr .msg .photos{display:block;margin:0;overflow:hidden;border-radius:12px;line-height:0}
 #workskin .gr .msg .photos .photo{display:block;width:100%;height:auto;margin:0;padding:0;float:none}
@@ -1814,6 +1820,9 @@
 #workskin .twdm .typing-indicator span:empty{background:#536471}
 /* a picture sent in a message (see CHAT PHOTOS in the Core part) */
 #workskin .twdm .msg.gallery{min-width:55%;padding:0.25em}
+/* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
+#workskin .twdm .msg.msg.gallery{padding-left:0.95em;padding-right:0.95em}
+#workskin .twdm .msg.gallery>.photos{margin-left:-0.7em;margin-right:-0.7em}
 #workskin .twdm .photos{border-radius:1.1em}
 #workskin .twdm .photo{background:none}
 #workskin .twdm .photo .img-desc{font-size:1em}
@@ -2483,6 +2492,9 @@
 #workskin .igdm .quote.video:has(>.photo>.img-desc)::after{top:0.8em;margin-top:0}
 /* ---- photos: a message with a picture in it instead of words, rounded, with no bubble behind it (see CHAT PHOTOS in the Core part) */
 #workskin .igdm .msg.gallery{width:62%;padding:0;background:none}
+/* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
+#workskin .igdm .msg.msg.gallery{padding-left:0.9em;padding-right:0.9em}
+#workskin .igdm .msg.gallery>.photos{margin-left:-0.9em;margin-right:-0.9em}
 #workskin .igdm .photos{border-radius:18px}
 #workskin .igdm .photo{background:#efefef}
 #workskin .igdm .photo .img-desc{color:#737373;font-size:0.85em;line-height:1.35}
@@ -3532,6 +3544,8 @@
 /* flex, so the name line looks the same with its parts on one line or on several */
 #workskin .dc .who{display:flex;flex-wrap:wrap;align-items:baseline;margin:0;font-size:0.875rem;font-weight:600;line-height:1.25rem;word-wrap:break-word}
 #workskin .dc .msg{margin:0;padding:0;font-size:0.875rem;line-height:1.25rem;word-wrap:break-word}
+/* Discord has no bubbles: pictures and videos keep their own Discord sizes */
+#workskin .dc .msg.msg.msg:has(>.photos),#workskin .dc .msg.msg.msg.photos{width:auto}
 #workskin .dc p.msg{white-space:break-spaces}
 #workskin .dc .time,#workskin .dc .edited{margin-left:0.25rem;font-size:0.688rem;font-weight:normal;line-height:1.25rem;white-space:nowrap}
 /* the round picture: a plain Discord blue circle, a colour from colour1 to colour10, or a pfp span inside it.
@@ -4014,6 +4028,9 @@
 #workskin .fbm .call .call-back{clear:both;margin-top:0.6em;padding:0.5em;border-radius:8px;background:#ffffff;font-size:0.9em;font-weight:bold;text-align:center}
 /* photos and videos: <div class="msg in gallery"> with the photos inside (see CHAT PHOTOS and VIDEOS in the core). They sit on their own with round corners, not in a bubble */
 #workskin .fbm .msg.gallery{display:block;width:60%;max-width:60%;padding:0;background:none}
+/* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
+#workskin .fbm .msg.msg.gallery{max-width:72%;padding-left:0.8em;padding-right:0.8em}
+#workskin .fbm .msg.gallery>.photos{margin-left:-0.8em;margin-right:-0.8em}
 #workskin .fbm .photos{border-radius:18px}
 #workskin .fbm .photos.one .photo .img-desc{padding:2.5em 1em;background:#f0f0f0;color:#65676b}
 #workskin .fbm .msg.out .photos.one .photo .img-desc{background:#0a7cff;color:#ffffff}
