@@ -487,8 +487,8 @@
 #workskin .imsg .ic.ic-mic,#workskin .twdm .ic.ic-mic,#workskin .igdm .ic.ic-mic,#workskin .fbm .ic.ic-mic{background-image:url(https://images.squidge.org/images/2026/11/15/mic-black.png)}
 /* phone-black: MODULE: Twitter/X, MODULE: Instagram, MODULE: Facebook */
 #workskin .twdm .ic.ic-phone,#workskin .igdm .ic.ic-phone,#workskin .fbm .ic.ic-phone{background-image:url(https://images.squidge.org/images/2026/11/15/phone-black.png)}
-/* play-black: MODULE: iMessage, MODULE: WhatsApp, MODULE: Twitter/X, MODULE: Instagram */
-#workskin .imsg .ic.ic-play,#workskin .wa .ic.ic-play,#workskin .tw .ic.ic-play,#workskin .tw-reply .ic.ic-play,#workskin .twdm .ic.ic-play,#workskin .igdm .ic.ic-play{background-image:url(https://images.squidge.org/images/2026/11/15/play-black.png)}
+/* play-black: MODULE: iMessage, MODULE: WhatsApp, MODULE: Twitter/X, MODULE: Instagram, MODULE: Facebook */
+#workskin .fbm .ic.ic-play,#workskin .imsg .ic.ic-play,#workskin .wa .ic.ic-play,#workskin .tw .ic.ic-play,#workskin .tw-reply .ic.ic-play,#workskin .twdm .ic.ic-play,#workskin .igdm .ic.ic-play{background-image:url(https://images.squidge.org/images/2026/11/15/play-black.png)}
 /* reply-all-black: MODULE: Email window, MODULE: Gmail */
 #workskin .mail .ic.ic-reply-all,#workskin .gm .ic.ic-reply-all{background-image:url(https://images.squidge.org/images/2026/11/15/reply-all-black.png)}
 /* reply-black: MODULE: Email window, MODULE: Gmail, MODULE: Reddit */
@@ -1840,6 +1840,27 @@
 #workskin .twdm .link-card .link-title{padding-top:0.5em;font-size:0.9em;font-weight:normal}
 #workskin .twdm .link-card .link-title a:not(.tl){color:inherit;text-decoration:none;border-bottom:0}
 #workskin .twdm .link-card .link-url{padding-bottom:0.55em;font-size:0.8em;color:#536471;opacity:1}
+/* ---- CALLS: a voice or video call, in a grey card on the caller's side. It's the same call box as Instagram, WhatsApp and Discord, one part per line:
+   <div class="msg in">
+     <div class="call missed">
+       <p class="ic ic-phone">&#128222;</p>
+       <p><b>Missed audio call</b></p>
+       <p class="length">17:16</p>
+       <p class="call-back">Call back</p>
+     </div>
+   </div>
+   ic-video (&#127909;) for a video call. missed turns the circle red. length is the grey line: the time, or how long.
+   call-back is optional. The card is grey on both sides, even for the point of view character's own calls. */
+#workskin .twdm .msg:has(>.call){min-width:11em;padding:0.8em 0.95em;border-radius:1.3em;background:#eff3f4;color:#0f1419}
+#workskin .twdm .call{display:block;overflow:hidden;line-height:1.3}
+#workskin .twdm .call>.ic{display:block;float:left;width:2.6em;height:2.6em;margin:0 0.7em 0 0;border-radius:50%;background-color:#536471;background-size:1.3em;vertical-align:baseline}
+#workskin .twdm .call.missed>.ic{background-color:#f4212e}
+#workskin .twdm .call>p{overflow:hidden;margin:0;padding:0}
+#workskin .twdm .call b{display:block;padding-top:0.2em;font-weight:bold}
+#workskin .twdm .call .length{font-size:0.85em;color:#536471}
+#workskin .twdm .call .call-back{clear:both;margin-top:0.7em;padding:0.5em;border-radius:9999px;background:#0f1419;color:#ffffff;font-size:0.9em;font-weight:bold;text-align:center}
+#workskin .twdm .call .ic.ic-phone{background-image:url(https://images.squidge.org/images/2026/11/15/phone-white.png)}
+#workskin .twdm .call .ic.ic-video{background-image:url(https://images.squidge.org/images/2026/11/15/video-white.png)}
 /* ---------- Twitter/X: Links ---------- */
 #workskin .tw .fake-link,#workskin .tw a:not(.tl),#workskin .tw-reply .fake-link,#workskin .tw-reply a:not(.tl){color:#1d9bf0}
 #workskin .twdm .in .fake-link,#workskin .twdm .in a:not(.tl){color:#1d9bf0}
@@ -1934,6 +1955,11 @@
 #workskin .twdm.theme-dark .mob-header{background:#000000;color:#e7e9ea;border-bottom-color:#2f3336}
 #workskin .twdm.theme-dark .mob-sys,#workskin .twdm.theme-dark .status,#workskin .twdm.theme-dark .reply{color:#71767b}
 #workskin .twdm.theme-dark .in{background:#202327;color:#e7e9ea}
+#workskin .twdm.theme-dark .msg:has(>.call){background:#202327;color:#e7e9ea}
+#workskin .twdm.theme-dark .call>.ic{background-color:#71767b}
+#workskin .twdm.theme-dark .call.missed>.ic{background-color:#f4212e}
+#workskin .twdm.theme-dark .call .length{color:#71767b}
+#workskin .twdm.theme-dark .call .call-back{background:#eff3f4;color:#0f1419}
 #workskin .twdm.theme-dark .reply.in,#workskin .twdm.theme-dark .edited.in,#workskin .twdm.theme-dark .edited.out{background:transparent;color:#71767b}
 #workskin .twdm.theme-dark p.quote{background:transparent;color:#71767b;border-color:#2f3336}
 /* ---------- Twitter/X: Icons ---------- */
@@ -3932,6 +3958,25 @@
 #workskin .fbm .msg:has(>.reacts){position:relative;margin-bottom:1.3em}
 #workskin .fbm .msg>.reacts{display:block;position:absolute;right:-0.3em;bottom:-1.15em;width:1.7em;height:1.7em;overflow:hidden;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.2);color:#050505;font-size:0.8em;line-height:1.7em;text-align:center;white-space:nowrap}
 #workskin .fbm .msg.out>.reacts{right:auto;left:-0.3em}
+/* a reply: a grey "You replied to Anna" line, then the message being replied to as a pale bubble on the reply's side, tucked under the reply:
+   <p class="reply out">You replied to Anna</p>
+   <p class="quote out"><span class="hide">[Replying to: </span>the old message<span class="hide">]</span></p>
+   <p class="msg out">the reply</p>
+   Use in for both when someone else replies ("Anna replied to you"). */
+#workskin .fbm .reply,#workskin .fbm .edited{margin:0.7em 0.9em 0.15em 0.9em;color:#65676b;font-size:0.72em}
+#workskin .fbm .reply.out,#workskin .fbm .edited.out{text-align:right}
+#workskin .fbm p.quote{display:table;max-width:65%;margin:0 0 -1em 0;padding:0.5em 0.85em 1.4em 0.85em;border-radius:18px;background:#e4e6eb;color:#050505;font-size:0.9em;line-height:1.3;opacity:0.55}
+#workskin .fbm p.quote.out{margin-left:auto}
+#workskin .fbm p.quote+.msg{position:relative}
+/* Edited: a small grey "Edited" line ABOVE the message, on its side:
+   <p class="edited out">Edited</p> <p class="msg out">the new words</p> */
+/* a voice message: the same markup as every chat app, a play button, a wave and the length in the bubble:
+   <p class="msg out voice"><span class="hide"><em>You:</em> </span><span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">0:12</span></p> */
+#workskin .fbm .msg.voice{display:flex;align-items:center;min-width:12em;padding:0.55em 0.9em}
+#workskin .fbm .voice .play{flex:none;margin-right:0.6em}
+#workskin .fbm .voice .wave{flex:1;width:auto;opacity:1}
+#workskin .fbm .voice .length{flex:none;margin-left:0.6em;font-size:0.85em}
+#workskin .fbm .msg.out .ic.ic-play{background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png)}
 /* a call, in a grey card on the caller's side. It's the same call box as WhatsApp and Discord, one part per line:
    <div class="msg in"><div class="call missed"> <p class="ic ic-video">&#127909;</p> <p><b>Missed video call</b></p> <p class="length">11:02 PM</p> <p class="call-back">Call back</p> </div></div>
    ic-phone (&#128222;) for an audio call. missed turns the circle red. length is the grey line: the time, or how long ("10 secs").
@@ -4005,6 +4050,9 @@
 #workskin .fbm.theme-dark .msg.in,#workskin .fbm.theme-dark .footer .msgbar{background:#303030;color:#e4e6eb}
 #workskin .fbm.theme-dark .footer .msgbar.typed{color:#ffffff}
 #workskin .fbm.theme-dark .msg:has(>.call){background:#303030;color:#e4e6eb}
+#workskin .fbm.theme-dark .reply,#workskin .fbm.theme-dark .edited{color:#b0b3b8}
+#workskin .fbm.theme-dark p.quote{background:#3a3b3c;color:#e4e6eb}
+#workskin .fbm.theme-dark .ic.ic-play{background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png)}
 #workskin .fbm.theme-dark .msg.gallery{background:none}
 #workskin .fbm.theme-dark .photos.one .photo .img-desc,#workskin .fbm.theme-dark .link-card{background:#303030;color:#e4e6eb}
 #workskin .fbm.theme-dark .msg.out .photos.one .photo .img-desc{background:#0a7cff;color:#ffffff}

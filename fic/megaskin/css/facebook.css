@@ -31,6 +31,25 @@
 #workskin .fbm .msg:has(>.reacts){position:relative;margin-bottom:1.3em}
 #workskin .fbm .msg>.reacts{display:block;position:absolute;right:-0.3em;bottom:-1.15em;width:1.7em;height:1.7em;overflow:hidden;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.2);color:#050505;font-size:0.8em;line-height:1.7em;text-align:center;white-space:nowrap}
 #workskin .fbm .msg.out>.reacts{right:auto;left:-0.3em}
+/* a reply: a grey "You replied to Anna" line, then the message being replied to as a pale bubble on the reply's side, tucked under the reply:
+   <p class="reply out">You replied to Anna</p>
+   <p class="quote out"><span class="hide">[Replying to: </span>the old message<span class="hide">]</span></p>
+   <p class="msg out">the reply</p>
+   Use in for both when someone else replies ("Anna replied to you"). */
+#workskin .fbm .reply,#workskin .fbm .edited{margin:0.7em 0.9em 0.15em 0.9em;color:#65676b;font-size:0.72em}
+#workskin .fbm .reply.out,#workskin .fbm .edited.out{text-align:right}
+#workskin .fbm p.quote{display:table;max-width:65%;margin:0 0 -1em 0;padding:0.5em 0.85em 1.4em 0.85em;border-radius:18px;background:#e4e6eb;color:#050505;font-size:0.9em;line-height:1.3;opacity:0.55}
+#workskin .fbm p.quote.out{margin-left:auto}
+#workskin .fbm p.quote+.msg{position:relative}
+/* Edited: a small grey "Edited" line ABOVE the message, on its side:
+   <p class="edited out">Edited</p> <p class="msg out">the new words</p> */
+/* a voice message: the same markup as every chat app, a play button, a wave and the length in the bubble:
+   <p class="msg out voice"><span class="hide"><em>You:</em> </span><span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">0:12</span></p> */
+#workskin .fbm .msg.voice{display:flex;align-items:center;min-width:12em;padding:0.55em 0.9em}
+#workskin .fbm .voice .play{flex:none;margin-right:0.6em}
+#workskin .fbm .voice .wave{flex:1;width:auto;opacity:1}
+#workskin .fbm .voice .length{flex:none;margin-left:0.6em;font-size:0.85em}
+#workskin .fbm .msg.out .ic.ic-play{background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png)}
 /* a call, in a grey card on the caller's side. It's the same call box as WhatsApp and Discord, one part per line:
    <div class="msg in"><div class="call missed"> <p class="ic ic-video">&#127909;</p> <p><b>Missed video call</b></p> <p class="length">11:02 PM</p> <p class="call-back">Call back</p> </div></div>
    ic-phone (&#128222;) for an audio call. missed turns the circle red. length is the grey line: the time, or how long ("10 secs").
@@ -104,6 +123,9 @@
 #workskin .fbm.theme-dark .msg.in,#workskin .fbm.theme-dark .footer .msgbar{background:#303030;color:#e4e6eb}
 #workskin .fbm.theme-dark .footer .msgbar.typed{color:#ffffff}
 #workskin .fbm.theme-dark .msg:has(>.call){background:#303030;color:#e4e6eb}
+#workskin .fbm.theme-dark .reply,#workskin .fbm.theme-dark .edited{color:#b0b3b8}
+#workskin .fbm.theme-dark p.quote{background:#3a3b3c;color:#e4e6eb}
+#workskin .fbm.theme-dark .ic.ic-play{background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png)}
 #workskin .fbm.theme-dark .msg.gallery{background:none}
 #workskin .fbm.theme-dark .photos.one .photo .img-desc,#workskin .fbm.theme-dark .link-card{background:#303030;color:#e4e6eb}
 #workskin .fbm.theme-dark .msg.out .photos.one .photo .img-desc{background:#0a7cff;color:#ffffff}
