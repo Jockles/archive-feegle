@@ -4261,7 +4261,7 @@
         if (x.plain) return field(P + "." + x.plain, x.label, { type: "check", re: !!x.re });
         return '<label class="ck"><input type="checkbox" data-act="kind:' + tag + x.k + '"' + (kindOn(m, x) ? " checked" : "") + "> " + x.label + "</label>";
       });
-      h.push('<p class="fb-kinds"><span class="hint">' + w[1] + ":</span><span>" + radio + bits.join(" ") + "</span></p>");
+      h.push('<div class="fb-kinds"><span class="hint">' + w[1] + ":</span><div>" + radio + bits.join(" ") + "</div></div>");
     });
     KS.forEach(function (x) {
       if (x.plain || x.inline || !x.body || !kindOn(m, x)) return;
@@ -4284,7 +4284,7 @@
     var replyTo = function (m) { var q = b.msgs.filter(function (x) { return x.id === m.replyTo; })[0]; return q ? nameOf(char(q.from)) + ": " + cut(q.text, 30) : ""; };
     // who's talking: the main profile, or one of their alts or extra accounts
     var sc = char(m.from), asOpts = sc ? asOptions(sc, dc ? "dc" : ty) : [];
-    if (asOpts.length) KS.push({ k: "as", at: "as", inline: field(P + ".as", "", { aria: "Talking as", type: "select", re: true, options: asOpts }) });
+    if (asOpts.length) KS.push({ k: "as", at: "as", inline: field(P + ".as", "", { aria: "Talking as", type: "select", re: true, wrap: true, options: asOpts }) });
     var linkK = function (body) { return { k: "link", label: "Link card", at: "in", one: !dc, keys: ["link"], has: function (m) { return !!m.link; },
       init: function (m) { m.link = { url: "", showUrl: false, title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" }; }, sum: function (m) { return cut(m.link && (m.link.title || m.link.url || m.link.site), 40); }, body: body }; };
     var picsK = function (body) { return { k: "pics", label: gr ? "A photo" : "Pictures", at: "in", one: !dc, keys: ["photos"], has: function (m) { return m.photos.length > 0 && !(m.vidMode && !dc && !gr); }, sum: nPics, body: body }; };
@@ -4444,8 +4444,8 @@
     // under the bubble
     if (imsg || wa) KS.push({ k: "edited", label: "Edited", at: "under", plain: "edited" }); else if (!fbm) KS.push(editK);
     if (wa && me) KS.push({ k: "tick", at: "under", inline: field(P + ".tick", "Ticks", { type: "select", options: [["read", "Read (blue)"], ["delivered", "Delivered (grey)"], ["sent", "Sent (one tick)"], ["", "None"]] }) });
-    if (imsg) KS.push({ k: "status", label: "Line under it", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); },
-      body: function () { return field(P + ".status", "", { ph: "Delivered, or Read 11:52 PM" }); } });
+    if (imsg) KS.push({ k: "status", label: "Message info", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); },
+      body: function () { return '<p class="hint">The small grey line under the message, like Delivered or Read 11:52 PM.</p>' + field(P + ".status", "", { aria: "Message info", ph: "Delivered" }); } });
     if (wa || ig) KS.push(reactK("Reactions", ig ? ["waReacts", "waCount", "faces"] : ["waReacts", "waCount"], function () {
       var h = '<div class="fb-row">' + field(P + ".waReacts", "", { ph: "emoji" }) + field(P + ".waCount", ig ? "How many" : "Count", { ph: "2", cls: "fb-time" }) + "</div>";
       if (ig) h += '<p class="hint">Who reacted:' + help(P + ".faces") + "</p>" + (m.faces || []).map(function (f, k) {
@@ -4455,8 +4455,8 @@
     if (dm || fbm) KS.push(reactK(fbm ? "Reaction" : "Reactions", ["waReacts"], function () { return field(P + ".waReacts", "", { ph: fbm ? "emoji" : "emoji 1", cls: fbm ? "fb-emoji" : "" }); }));
     if (dm && me) KS.push({ k: "status", label: "Seen or Sent", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); }, init: function (m) { m.status = "Seen"; },
       body: function () { return field(P + ".status", "", { ph: "Seen" }); } });
-    if (ig) KS.push({ k: "status", label: "Line under it", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); },
-      body: function () { return field(P + ".status", "", { ph: b.group ? "Seen by 3" : "Seen" }); } });
+    if (ig) KS.push({ k: "status", label: "Message info", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); },
+      body: function () { return '<p class="hint">The small grey line under the message, like Seen or Seen by 3.</p>' + field(P + ".status", "", { aria: "Message info", ph: b.group ? "Seen by 3" : "Seen" }); } });
     if (fbm) KS.push({ k: "seenBy", label: "Seen by", at: "under", keys: ["seenBy"], has: function (m) { return !!t(m.seenBy); }, sum: function (m) { return t(m.seenBy); },
       body: function () { return field(P + ".seenBy", "", { ph: "Rose" }); } });
     return KS;
