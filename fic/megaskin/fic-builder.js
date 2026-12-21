@@ -1041,6 +1041,8 @@
   // a YouTube or Vimeo page link becomes the embed link those sites give (a page link in an iframe won't play)
   // a sensible size for a video's iframe when the work skin is off (the browser's own is 300 by 150)
   var FRAME_WH = 'width="560" height="315"', VERT_WH = 'width="315" height="560"';
+  // a video's iframe, the way the chapters write it: the size, the link, no border, and full screen allowed
+  function frameTag(url, title) { return '<iframe ' + FRAME_WH + ' src="' + esc(url) + '" frameborder="0" allowfullscreen title="' + esc(title) + '"></iframe>'; }
   // an upright (9:16) video: ticked, or (until it's ticked or not) a YouTube Shorts link
   var VERT_KEY = { dcVideoSrc: "vVert", vUrl: "vVert", video: "vVert", fbLVideo: "fbLVert", callVideoSrc: "callVert" };
   function isVert(o, srcK) { var k = VERT_KEY[srcK || "dcVideoSrc"]; return o[k] !== undefined ? !!o[k] : /\/shorts\//i.test(o[srcK || "dcVideoSrc"] || ""); }
@@ -1068,18 +1070,15 @@
     var url = picUrl(m ? m[2].replace(/&amp;/g, "&") : x); if (!url) return "";
     var kind = m ? m[1].toLowerCase() : /\.(mp4|webm|mov|m4v|ogv)([?#]|$)/i.test(url) ? "video" : "iframe";
     if (kind === "iframe") url = embedUrl(url);
-    return kind === "video" ? '<video src="' + esc(url) + '" controls title="' + esc(t(title) || "Video") + '"></video>' : '<iframe src="' + esc(url) + '" ' + FRAME_WH + ' title="' + esc(t(title) || "Video") + '"></iframe>';
+    return kind === "video" ? '<video src="' + esc(url) + '" controls title="' + esc(t(title) || "Video") + '"></video>' : frameTag(url, t(title) || "Video");
   }
-  // a video link: a video file goes in a video tag, and anything else in an iframe (frameborder="0", like the chapters)
+  // a video link: a video file goes in a video tag, and anything else in an iframe (like the chapters)
   function frameOrVideo(url, title) {
     if (/\.(mp4|webm|mov|m4v|ogv)([?#]|$)/i.test(url)) return '<video src="' + esc(url) + '" controls title="' + esc(title) + '"></video>';
-    return '<iframe src="' + esc(embedUrl(url)) + '" frameborder="0" ' + FRAME_WH + ' title="' + esc(title) + '"></iframe>';
+    return frameTag(embedUrl(url), title);
   }
   // WhatsApp's real video: the embed code's iframe, as the video sites give it, or a video tag for a video file
-  function waVideoTag(src, title) {
-    var v = dcVideoTag(src, title);
-    return v.replace(/^<iframe src="([^"]*)" /, '<iframe src="$1" frameborder="0" ');
-  }
+  function waVideoTag(src, title) { return dcVideoTag(src, title); }
   function dcVideoBack(el, o, srcK, titleK) {
     var v = el.querySelector(":scope > iframe, :scope > video"); if (!v || el.children.length !== 1) no();
     o[srcK] = v.getAttribute("src"); o[titleK] = v.getAttribute("title") === "Video" ? "" : v.getAttribute("title") || "";
@@ -2181,8 +2180,8 @@
     }
     return '<p class="' + cls + (o.rdVoted ? " " + o.rdVoted : "") + '">' + RD_UP + '<span class="count">' + esc(t(o.rdN)) + "</span>" + rdHide(" votes" + (o.rdVoted ? ", " + o.rdVoted : "") + " ") + RD_DOWN + "</p>";
   }
-  // an embedded video gets frameborder="0", like the chapter's
-  function rdFrame(v) { return v.replace(/^<iframe src="([^"]*)" /, '<iframe src="$1" frameborder="0" '); }
+  // an embedded video, like the chapter's
+  function rdFrame(v) { return v; } // every iframe now has its border and full screen from frameTag
   function rdText(s) { return fbText(t(s)).replace(/\s*\n\s*/g, "<br>"); }
   function rdPic(ph) {
     var u = picUrl(ph.url);
@@ -5931,7 +5930,7 @@
         if (a.name === "class") v = v.split(/\s+/).sort().join(" ");
         if (a.name === "href") v = v.replace(/^#t\d+$/, "#t"); // translations are numbered down the whole page
         if (a.name === "src" && n.tagName === "IFRAME") v = embedUrl(v); // older HTML with a YouTube or Vimeo page link
-        if ((a.name === "width" || a.name === "height") && n.tagName === "IFRAME") return ""; // older HTML has no size on its videos
+        if (/^(width|height|frameborder|allowfullscreen)$/.test(a.name) && n.tagName === "IFRAME") return ""; // older HTML has no size, border or full screen on its videos
         return a.name === "rel" ? "" : a.name + '="' + v + '"';
       }).filter(Boolean).sort().join(" ");
       var tag = n.tagName.toLowerCase();
