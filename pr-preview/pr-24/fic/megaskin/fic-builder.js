@@ -4292,10 +4292,10 @@
     // who's talking: the main profile, or one of their alts or extra accounts
     var sc = char(m.from), asOpts = sc ? asOptions(sc, dc ? "dc" : ty) : [];
     if (asOpts.length) KS.push({ k: "as", at: "as", inline: field(P + ".as", "", { aria: "Talking as", type: "select", re: true, wrap: true, options: asOpts }) });
-    var linkK = function (body) { return { k: "link", label: "Link card", at: "in", one: !dc, keys: ["link"], has: function (m) { return !!m.link; },
+    var linkK = function (body) { return { k: "link", label: "Link/media", at: "in", one: !dc, keys: ["link"], has: function (m) { return !!m.link; },
       init: function (m) { m.link = { url: "", showUrl: false, title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" }; }, sum: function (m) { return cut(m.link && (m.link.title || m.link.url || m.link.site), 40); }, body: body }; };
     var picsK = function (body) { return { k: "pics", label: gr ? "A photo" : "Pictures", at: "in", one: !dc, keys: ["photos"], has: function (m) { return m.photos.length > 0 && !(m.vidMode && !dc && !gr); }, sum: nPics, body: body }; };
-    var vidK = function (body) { return { k: "video", label: "Video", at: "in", one: !dc, keys: ["vidMode", "dcVideoSrc", "dcVideoTitle", "vDesc", "vVert"].concat(dc || gr ? [] : ["photos"]), has: function (m) { return !!m.vidMode; },
+    var vidK = function (body) { return { k: "video", label: "A plain video", at: "in", one: !dc, keys: ["vidMode", "dcVideoSrc", "dcVideoTitle", "vDesc", "vVert"].concat(dc || gr ? [] : ["photos"]), has: function (m) { return !!m.vidMode; },
       init: function (m) { m.vidMode = gr && m.photos.length ? "still" : "real"; }, sum: function (m) { return m.vidMode === "still" ? "a still with a play button" : cut(m.dcVideoTitle, 30) || "one that plays"; }, body: body }; };
     var voiceK = function (body) { return { k: "voice", label: "Voice message", at: "in", one: !dc, keys: ["voice", "voiceLen", "voiceHeard"], has: function (m) { return !!t(m.voice); }, sum: function (m) { return t(m.voice); }, body: body }; };
     var callK = function (body) { return { k: "call", label: "Call", at: "in", one: true, keys: ["call", "missed", "callBack", "callTitle", "callLen"], has: function (m) { return !!m.call; },
@@ -4432,7 +4432,7 @@
     if (wa) KS.push({ k: "contact", label: "Shared contact", at: "in", one: true, keys: ["contact"], has: function (m) { return !!m.contact; }, init: function (m) { m.contact = (S.cast[0] || {}).id || ""; },
       sum: function (m) { return char(m.contact) ? nameOf(char(m.contact)) : ""; }, body: function () { return field(P + ".contact", "", { aria: "Shared contact", type: "select", re: true, options: castOptions() }); } });
     KS.push(picsK(picBody(4)));
-    KS.push(vidK(imsg ? function () { return '<p class="hint">Shared from YouTube, with the title and channel in a card under it? Pick Link card instead: its video plays on top.</p>' + vidBody(true)(); } : vidBody(true)));
+    KS.push(vidK(imsg ? function () { return '<p class="hint">A video on its own. For a shared link with a card under the video (like YouTube), pick Link/media.</p>' + vidBody(true)(); } : vidBody(true)));
     if (!fbm) KS.push(voiceK(function () { return field(P + ".voice", "How long", { ph: "0:02", cls: "fb-time" }); }));
     if (!fbm) KS[KS.length - 1].init = function (m) { m.voice = "0:02"; };
     if (ig) KS.push(Object.assign(linkK(linkBody("Link card:" + help(P + ".link.url"), [["url", { ph: "Web address" }], ["title", { ph: "The page's title" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])),
@@ -4443,7 +4443,7 @@
           linkBody("Link card:" + help(P + ".link.url"), [["url", { ph: "Web address" }], ["title", { ph: "The page's title" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])(); } }));
     if (dm) KS.push(linkK(linkBody("Under the message, or on its own with no words.", [["url", { ph: "Web address" }], ["title", { ph: "The page's title" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])));
     if (imsg) KS.push(linkK(function () { var K = P + ".link";
-      return linkBody("Under the message, or on its own with no words. A shared YouTube video plays on top, with this card under it.", [["url", { ph: "Web address" }], ["title", { ph: "The page's or video's title" }], ["desc", { ph: "Channel or site name (optional)" }],
+      return linkBody("A link card, under the message or on its own. Its top can be a picture, or a video that plays (like a shared YouTube link).", [["url", { ph: "Web address" }], ["title", { ph: "The page's or video's title" }], ["desc", { ph: "Channel or site name (optional)" }],
         ["video", { type: "url", ph: "A video that plays on top (a normal YouTube link is fine)" }]])() + (t(m.link.video) ? vertField(K, m.link, "video") :
         linkBody("", [["img", { type: "url", ph: "Or a picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])().replace('<p class="hint"></p>', "")); }));
     if (fbm) KS.push(linkK(linkBody("Under the message, or on its own with no words.", [["url", { ph: "Website shown on it (yelp.ca)" }], ["title", { ph: "The page's title" }], ["href", { type: "url", ph: "Its address, to make the title a real link (optional)" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])));
