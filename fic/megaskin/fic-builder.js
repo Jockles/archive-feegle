@@ -2764,14 +2764,21 @@
   // A card on its own has a hidden name line first; one under the person's own words doesn't need it
   function hasLink(m) { var k = m.link; return !!(k && (t(k.title) || t(k.url) || picUrl(k.img || "") || picUrl(k.video || "") || t(k.imgdesc))); }
   // (fbm: Messenger's, with the picture's words in an img-desc, and the title a real link if it has an address)
+  // what's on top of a chat link card: the one chosen, or (older saves) whatever is filled in
+  function linkTop(k, fbm) {
+    if (!fbm && k.top) return k.top;
+    return !fbm && picUrl(k.video || "") ? "video" : picUrl(k.img || "") ? "img" : t(k.imgdesc) ? "words" : "none";
+  }
   function chatLinkCard(m, side, name, fbm) {
-    var k = m.link, u = picUrl(k.img || ""), L = [], href = fbm ? picUrl(k.href || "") : "";
+    var k = m.link, u = picUrl(k.img || ""), L = [], top = linkTop(k, fbm);
+    // the card's title: a real link (it opens the address), or not a link at all
+    var href = fbm || k.linkMode === undefined ? picUrl(k.href || "") : k.linkMode === "real" ? picUrl(k.href || "") || picUrl(k.url || "") : "";
     if (name) L.push('<p class="hide"><em>' + esc(name) + ":</em></p>");
-    // a shared video plays on top of the card, like a YouTube link sent in iMessage
-    var vt = fbm ? "" : waVideoTag(k.video || "", t(k.title));
+    // its top: a video that plays (like a YouTube link sent in iMessage), a picture, or either one described in words
+    var vt = top === "video" ? waVideoTag(k.video || "", t(k.title)) : "";
     if (vt) L.push(vert('<p class="link-img video">' + vt + "</p>", isVert(k, "video")));
-    else if (u) L.push('<p class="link-img"><img src="' + esc(u) + '" alt="' + esc(t(k.alt)) + '"></p>');
-    else if (t(k.imgdesc)) L.push(fbm ? '<p class="link-img"><span class="img-desc">[' + esc(t(k.imgdesc)) + "]</span></p>" : '<p class="link-img text">[' + esc(t(k.imgdesc)) + "]</p>");
+    else if (top === "img" && u) L.push('<p class="link-img"><img src="' + esc(u) + '" alt="' + esc(t(k.alt)) + '"></p>');
+    else if (top === "words" && t(k.imgdesc)) L.push(fbm ? '<p class="link-img"><span class="img-desc">[' + esc(t(k.imgdesc)) + "]</span></p>" : '<p class="link-img text">[' + esc(t(k.imgdesc).replace(/^\[([\s\S]*)\]$/, "$1")) + "]</p>");
     if (t(k.title)) L.push('<p class="link-title">' + (href ? '<a href="' + esc(href) + '">' + esc(t(k.title)) + "</a>" : esc(t(k.title))) + "</p>");
     if (!fbm && t(k.desc)) L.push('<p class="link-desc">' + esc(t(k.desc)) + "</p>");
     if (t(k.url)) L.push('<p class="link-url">' + esc(t(k.url).replace(/^https?:\/\//, "").replace(/\/.*$/, "")) + "</p>");
@@ -4257,10 +4264,10 @@
   function kindPanel(bi, mi, m, P, KS, top) {
     var h = ['<div class="fb-extras">' + (top || "")], tag = bi + ":" + mi + ":";
     if (!m.kOpen) m.kOpen = {};
-    [["as", "Talking as"], ["above", "Above it"], ["in", "In it"], ["under", "Under it"]].forEach(function (w) {
+    [["as", "Talking as"], ["above", "Above it"], ["in", "Type"], ["under", "Under it"]].forEach(function (w) {
       var ks = KS.filter(function (x) { return x.at === w[0]; }); if (!ks.length) return;
       var ones = ks.filter(function (x) { return x.one; }), cur = ones.filter(function (x) { return kindOn(m, x); })[0];
-      var radio = ones.length ? '<span class="fb-radios">' + [{ k: "", label: "Just words" }].concat(ones).map(function (x) {
+      var radio = ones.length ? '<span class="fb-radios">' + [{ k: "", label: "Text" }].concat(ones).map(function (x) {
         return '<label class="ck"><input type="radio" name="kind-' + bi + "-" + mi + '" data-act="kind:' + tag + x.k + '"' + ((cur ? cur === x : !x.k) ? " checked" : "") + "> " + x.label + "</label>";
       }).join(" ") + "</span> " : "";
       var bits = ks.filter(function (x) { return !x.one; }).map(function (x) {
@@ -4281,6 +4288,16 @@
     var KS = kindsFor(b, bi, mi, m), K = KS.filter(function (x) { return x.k === k; })[0];
     if (!K || K.one) KS.forEach(function (x) { if (x.one && x !== K && kindOn(m, x)) kindSet(m, x, false); });
     if (K) kindSet(m, K, K.one ? true : !kindOn(m, K));
+    // one type per message: a type that isn't Text puts the typed words to one side, and Text brings them back
+    if (K && K.one && !K.caption && t(m.text)) { (m.stash = m.stash || {})._text = m.text; m.text = ""; }
+    if ((!K || K.caption) && m.stash && m.stash._text !== undefined) { if (!t(m.text)) m.text = m.stash._text; delete m.stash._text; }
+  }
+  // the message's type, when it isn't plain text (its words box then gives way to the type's name)
+  function msgType(b, bi, mi, m) {
+    if (noteRow(m) || !(b.type === "imsg")) return null;
+    var keep = Object.assign({}, helped), ty = kindsFor(b, bi, mi, m).filter(function (x) { return x.one && x.at === "in" && !x.caption && kindOn(m, x); })[0] || null;
+    helped = keep; // only looking: the ? helps still show where the boxes are drawn
+    return ty;
   }
   function cut(s, n) { s = plain(String(s || "")).trim(); return s.length > n ? s.slice(0, n) + "..." : s; }
   function nPics(m) { var n = (m.photos || []).filter(function (p) { return picUrl(p.url) || t(p.desc); }).length; return n ? n + (n === 1 ? " picture" : " pictures") : ""; }
@@ -4293,7 +4310,7 @@
     var sc = char(m.from), asOpts = sc ? asOptions(sc, dc ? "dc" : ty) : [];
     if (asOpts.length) KS.push({ k: "as", at: "as", inline: field(P + ".as", "", { aria: "Talking as", type: "select", re: true, wrap: true, options: asOpts }) });
     var linkK = function (body) { return { k: "link", label: "Link/media", at: "in", one: !dc, keys: ["link"], has: function (m) { return !!m.link; },
-      init: function (m) { m.link = { url: "", showUrl: false, title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" }; }, sum: function (m) { return cut(m.link && (m.link.title || m.link.url || m.link.site), 40); }, body: body }; };
+      init: function (m) { m.link = { url: "", showUrl: false, title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" }; }, sum: function (m) { var l = m.link || {}, u = t(l.url).replace(/^https?:\/\//, "").replace(/\/.*$/, ""); return cut([u, t(l.title) || t(l.site)].filter(Boolean).join(" · "), 60); }, body: body }; };
     var picsK = function (body) { return { k: "pics", label: gr ? "A photo" : "Pictures", at: "in", one: !dc, keys: ["photos"], has: function (m) { return m.photos.length > 0 && !(m.vidMode && !dc && !gr); }, sum: nPics, body: body }; };
     var vidK = function (body) { return { k: "video", label: "A plain video", at: "in", one: !dc, keys: ["vidMode", "dcVideoSrc", "dcVideoTitle", "vDesc", "vVert"].concat(dc || gr ? [] : ["photos"]), has: function (m) { return !!m.vidMode; },
       init: function (m) { m.vidMode = gr && m.photos.length ? "still" : "real"; }, sum: function (m) { return m.vidMode === "still" ? "a still with a play button" : cut(m.dcVideoTitle, 30) || "one that plays"; }, body: body }; };
@@ -4448,10 +4465,16 @@
         return '<div class="fb-row">' + field(P + ".linkInfo", "Info button", { type: "check" }) + field(P + ".linkShare", "Share button", { type: "check" }) + "</div>" +
           linkBody("Link card:" + help(P + ".link.url"), [["url", { ph: "Web address" }], ["title", { ph: "The page's title" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])(); } }));
     if (dm) KS.push(linkK(linkBody("Under the message, or on its own with no words.", [["url", { ph: "Web address" }], ["title", { ph: "The page's title" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])));
-    if (imsg) KS.push(linkK(function () { var K = P + ".link";
-      return linkBody("A link card, under the message or on its own. Its top can be a picture, or a video that plays (like a shared YouTube link).", [["url", { ph: "Web address" }], ["title", { ph: "The page's or video's title" }], ["desc", { ph: "Channel or site name (optional)" }],
-        ["video", { type: "url", ph: "A video that plays on top (a normal YouTube link is fine)" }]])() + (t(m.link.video) ? vertField(K, m.link, "video") :
-        linkBody("", [["img", { type: "url", ph: "Or a picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])().replace('<p class="hint"></p>', "")); }));
+    if (imsg) KS.push(linkK(function () { var K = P + ".link", l = m.link;
+      if (!l.top) l.top = linkTop(l);
+      if (l.linkMode === undefined) l.linkMode = picUrl(l.href || "") ? "real" : "";
+      var top = l.top === "video" ? field(K + ".video", "", { type: "url", ph: "The video's link (a normal YouTube link is fine)", wrap: true }) + vertField(K, l, "video") :
+        l.top === "img" ? field(K + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) :
+        l.top === "words" ? field(K + ".imgdesc", "", { ph: "What's there, in words (like Video: the goal from behind the net)", wrap: true }) : "";
+      return '<p class="hint">A link card, under the message or on its own.</p>' + field(K + ".url", "", { ph: "Web address", wrap: true }) +
+        field(K + ".linkMode", "", { aria: "Is it a real link", type: "select", re: true, wrap: true, options: [["", "Not a real link (looks like one, goes nowhere)"], ["real", "A real link (the title opens the web address)"]] }) +
+        field(K + ".title", "", { ph: "The page's or video's title", wrap: true }) + field(K + ".desc", "", { ph: "Channel or site name (optional)", wrap: true }) +
+        field(K + ".top", "On top of the card", { type: "select", re: true, options: [["img", "A picture"], ["video", "A video that plays"], ["words", "In place of a video/image (described in words)"], ["none", "Nothing"]] }) + top; }));
     if (fbm) KS.push(linkK(linkBody("Under the message, or on its own with no words.", [["url", { ph: "Website shown on it (yelp.ca)" }], ["title", { ph: "The page's title" }], ["href", { type: "url", ph: "Its address, to make the title a real link (optional)" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])));
     if (wa) KS.push(linkK(function () { var K = P + ".link";
       return '<p class="hint">The message\'s words become the caption under it.</p>' + field(K + ".url", "", { ph: "Web address", wrap: true }) + field(K + ".showUrl", "Show the web address", { type: "check" }) +
@@ -4485,7 +4508,9 @@
     h.push('<li class="fb-msg' + side + '">');
     h.push('<div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, help: noteRow(m) ? m.from : "", options: speakerOptions(b) }));
     if (m.from === "typing" || m.from === "dcjoin") { typer(b, m); h.push(field(P + ".by", "", { aria: "Who", type: "select", re: true, options: S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov && !dc ? " (phone owner)" : "")]; }) })); }
-    if (m.from !== "typing") h.push(field(P + ".text", "", { ph: m.from === "sys" ? (dc ? "October 2, 2022" : "Today 11:48 PM") : m.from === "dcnew" ? "(a date, if you like)" : m.from === "dcrenamed" ? "PoseyRosey changed the group name: **Car of Doom**. <<Edit group>>" : m.from === "dccall" ? (m.missed ? "Missed call from irozanov" : "Call Ended") : m.from === "dcjoin" ? "Welcome, " + (char(m.by) ? dcPlain(char(m.by)) : "") + ". We hope you brought pizza." : m.photos.length || m.link ? "(no text, open extras for more)" : "Message", cls: "fb-text" }));
+    var mty = msgType(b, bi, mi, m);
+    if (mty && !t(m.text)) h.push('<span class="hint fb-type">' + mty.label + "</span>");
+    else if (m.from !== "typing") h.push(field(P + ".text", "", { ph: m.from === "sys" ? (dc ? "October 2, 2022" : "Today 11:48 PM") : m.from === "dcnew" ? "(a date, if you like)" : m.from === "dcrenamed" ? "PoseyRosey changed the group name: **Car of Doom**. <<Edit group>>" : m.from === "dccall" ? (m.missed ? "Missed call from irozanov" : "Call Ended") : m.from === "dcjoin" ? "Welcome, " + (char(m.by) ? dcPlain(char(m.by)) : "") + ". We hope you brought pizza." : m.photos.length || m.link ? "(no text, open extras for more)" : "Message", cls: "fb-text" }));
     if ((wa || dc || b.type === "gr") && !noteRow(m) || m.from === "dcjoin" || m.from === "dcrenamed") h.push(field(P + ".time", "", { ph: dc ? (mi && b.msgs[mi - 1].from === m.from ? "(goes under it)" : "Today at 9:15 AM") : "09:15", cls: "fb-time" + (dc ? " fb-dctime" : "") }));
     h.push('<span class="fb-tools">' + (noteRow(m) ? "" : btn("msg-more:" + bi + ":" + mi, m.open ? "Less" : "Extras", "Extras for this message")) +
       btn("msg-up:" + bi + ":" + mi, "&uarr;", "Move up") + btn("msg-down:" + bi + ":" + mi, "&darr;", "Move down") +
