@@ -2080,7 +2080,7 @@
       h.push(field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }));
       if (m.vidMode) {
         h.push(field(P + ".fbPortrait", "Filmed upright (portrait)", { type: "check" }));
-        if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m));
+        if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's link (a normal YouTube link is fine)", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m));
         else h.push(pictureRows(P, bi, mi, m, 1));
         if (m.vidMode === "real" || m.photos.length) h.push(field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video (optional)" }));
       } else h.push(field(P + ".fbCarousel", "Photos in a carousel", { type: "check", re: true }));
@@ -2094,7 +2094,7 @@
         h.push('<div class="fb-acct">' + field(P + ".fbLTitle", "Title", { ph: "Montreal sells out the Bell Centre for the home opener" }) + field(P + ".fbLUrl", "Address shown", { ph: "nhl.com" }) +
           field(P + ".fbLDesc", "A line about the page", { ph: "Fans packed the stands on Saturday night." }) + field(P + ".fbLHref", "Real link (optional)", { type: "url", ph: "https://..." }) +
           field(P + ".fbLVid", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }));
-        if (m.fbLVid === "real") h.push('<div class="fb-row">' + field(P + ".fbLVideo", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".fbLVTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m, "fbLVideo"));
+        if (m.fbLVid === "real") h.push('<div class="fb-row">' + field(P + ".fbLVideo", "", { ph: "The video's link (a normal YouTube link is fine)", wrap: true }) + field(P + ".fbLVTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m, "fbLVideo"));
         else h.push(field(P + ".fbLImg", "Picture", { type: "url", ph: "Picture link" }) + field(P + ".fbLAlt", "", { ph: "Describe the picture (alt text)" }) + field(P + ".fbLImgDesc", "", { ph: "Or, with no picture, describe it in words" }));
         h.push("</div>");
       }
@@ -2376,7 +2376,7 @@
     h.push(field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }));
     if (m.vidMode) {
       h.push(field(P + ".fbPortrait", "Filmed upright (portrait)", { type: "check" }));
-      if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m));
+      if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's link (a normal YouTube link is fine)", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m));
       else h.push(pictureRows(P, bi, mi, m, 1));
       if (m.vidMode === "real" || m.photos.length) h.push(field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video (optional)" }));
     } else {
@@ -2390,7 +2390,7 @@
       h.push('<div class="fb-acct">' + field(P + ".fbLUrl", "Address shown", { ph: "nhl.com" }) + field(P + ".fbLTitle", "Title", { ph: "Hollander on pace for his best season yet" }) +
         field(P + ".fbLDesc", "A line about the page", { ph: "" }) + field(P + ".fbLHref", "Real link (optional)", { type: "url", ph: "https://..." }) +
         field(P + ".fbLVid", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }));
-      if (m.fbLVid === "real") h.push('<div class="fb-row">' + field(P + ".fbLVideo", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".fbLVTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m, "fbLVideo"));
+      if (m.fbLVid === "real") h.push('<div class="fb-row">' + field(P + ".fbLVideo", "", { ph: "The video's link (a normal YouTube link is fine)", wrap: true }) + field(P + ".fbLVTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m, "fbLVideo"));
       else h.push(field(P + ".fbLImg", "Picture", { type: "url", ph: "Picture link" }) + field(P + ".fbLAlt", "", { ph: "Describe the picture (alt text)" }) + field(P + ".fbLImgDesc", "", { ph: "Or, with no picture, describe it in words" }));
       h.push("</div>");
     }
@@ -2740,24 +2740,30 @@
   function igdmKind(m) { return m.link ? "link" : m.hasPost ? (m.postReel ? "reel" : "post") : m.shared ? "story" : ""; }
   // a link card in an iMessage or Twitter/X DM: the page's picture, its title and its website, each on a line.
   // A card on its own has a hidden name line first; one under the person's own words doesn't need it
-  function hasLink(m) { var k = m.link; return !!(k && (t(k.title) || t(k.url) || picUrl(k.img || "") || t(k.imgdesc))); }
+  function hasLink(m) { var k = m.link; return !!(k && (t(k.title) || t(k.url) || picUrl(k.img || "") || picUrl(k.video || "") || t(k.imgdesc))); }
   // (fbm: Messenger's, with the picture's words in an img-desc, and the title a real link if it has an address)
   function chatLinkCard(m, side, name, fbm) {
     var k = m.link, u = picUrl(k.img || ""), L = [], href = fbm ? picUrl(k.href || "") : "";
     if (name) L.push('<p class="hide"><em>' + esc(name) + ":</em></p>");
-    if (u) L.push('<p class="link-img"><img src="' + esc(u) + '" alt="' + esc(t(k.alt)) + '"></p>');
+    // a shared video plays on top of the card, like a YouTube link sent in iMessage
+    var vt = fbm ? "" : waVideoTag(k.video || "", t(k.title));
+    if (vt) L.push(vert('<p class="link-img video">' + vt + "</p>", isVert(k, "video")));
+    else if (u) L.push('<p class="link-img"><img src="' + esc(u) + '" alt="' + esc(t(k.alt)) + '"></p>');
     else if (t(k.imgdesc)) L.push(fbm ? '<p class="link-img"><span class="img-desc">[' + esc(t(k.imgdesc)) + "]</span></p>" : '<p class="link-img text">[' + esc(t(k.imgdesc)) + "]</p>");
     if (t(k.title)) L.push('<p class="link-title">' + (href ? '<a href="' + esc(href) + '">' + esc(t(k.title)) + "</a>" : esc(t(k.title))) + "</p>");
+    if (!fbm && t(k.desc)) L.push('<p class="link-desc">' + esc(t(k.desc)) + "</p>");
     if (t(k.url)) L.push('<p class="link-url">' + esc(t(k.url).replace(/^https?:\/\//, "").replace(/\/.*$/, "")) + "</p>");
     return ['<div class="link-card ' + side + '">'].concat(ind(L, 1), ["</div>"]);
   }
   function chatLinkBack(d) {
     var ks = kids(d), name = "", k = { url: "", showUrl: false, title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" };
     if (is(ks[0], "p.hide")) { var em = ks.shift().querySelector("em"); if (!em) no(); name = em.textContent.replace(/:$/, ""); }
-    if (is(ks[0], "p.link-img.text")) k.imgdesc = words(ks.shift()).replace(/^\[|\]$/g, "");
+    if (is(ks[0], "p.link-img.video")) { var vo = {}; dcVideoBack(ks.shift(), vo, "video", "vt"); k.video = vo.video; k.vVert = vo.vVert; }
+    else if (is(ks[0], "p.link-img.text")) k.imgdesc = words(ks.shift()).replace(/^\[|\]$/g, "");
     else if (is(ks[0], "p.link-img") && is(kids(ks[0])[0], "span.img-desc")) k.imgdesc = words(ks.shift()).replace(/^\[|\]$/g, "");
     else if (is(ks[0], "p.link-img")) { var im = ks.shift().querySelector("img"); if (!im) no(); k.img = im.getAttribute("src"); k.alt = im.getAttribute("alt") || ""; }
     if (is(ks[0], "p.link-title")) { var tl = ks.shift(), ta = tl.querySelector(":scope > a"); if (ta) { k.href = ta.getAttribute("href") || ""; if (tl.children.length !== 1) no(); } k.title = tl.textContent; }
+    if (is(ks[0], "p.link-desc")) k.desc = ks.shift().textContent;
     if (is(ks[0], "p.link-url")) k.url = ks.shift().textContent;
     if (ks.length) no();
     return { name: name, link: k };
@@ -3332,7 +3338,7 @@
     "blocks.N.msgs.N.as": "Who's talking: their main profile, or one of their generic alts or extra accounts. It's only for this message, and goes on its name.",
     "blocks.N.msgs.N.from": "Who wrote it, or a date or notice line, or 'Typing dots'. Then the message, typed as you'd send it (and in WhatsApp, its time). 'Extras' has more.",
     "blocks.N.msgs.N.reacts.N.emoji": "The little emoji on the corner of a bubble. Pick who reacted, and type one emoji.",
-    "blocks.N.msgs.N.status": "Small words under the message, like 'Delivered' or 'Read 11:52 PM'. Usually only on the phone owner's last message.",
+    "blocks.N.msgs.N.status": "The read receipt under the message, like Read 10:29 or Delivered. Usually only on the phone owner's last message.",
     "blocks.N.msgs.N.tick": "The little ticks on messages the phone owner sends. Pick 'None' and leave the time empty to have nothing under the message.",
     "blocks.N.msgs.N.replyTo": "Pick an earlier message to show it quoted above this one, as a reply.",
     "blocks.N.msgs.N.waReacts": "Emoji reactions under the bubble, with a space between each one. 'Count' is how many people reacted, if it's more than one.",
@@ -3385,7 +3391,7 @@
     "blocks.N.msgs.N.photos.N.url:tw": "A picture in the tweet. " + PIC,
     "blocks.N.msgs.N.photos.N.alt:tw": ALT,
     "blocks.N.msgs.N.photos.N.desc:tw": "No picture? Describe it here instead, and the words show where the picture would be.",
-    "blocks.N.msgs.N.vUrl:tw": "A video in the tweet: an embed link from Vimeo, YouTube or the Internet Archive. Give it a title and describe it for readers who can't play it.",
+    "blocks.N.msgs.N.vUrl": "For YouTube, just paste the normal link (watch, youtu.be or Shorts) and it's made into the embed for you. Vimeo and Internet Archive links work too.",
     "cast.N.prof.tbsq": "Tumblr pictures are round by default. Tick this for a square with rounded corners instead, like some Tumblr blogs.",
     "cast.N.prof.accounts.N.sq": "Tumblr pictures are round by default. Tick this for a square with rounded corners on this account instead.",
     "cast.N.prof.ticks.tw": "The blue verified tick: after their name on Twitter/X, after their handle on Instagram. It shows on every post. Extra accounts can have their own.",
@@ -3440,7 +3446,7 @@
     "blocks.N.msgs.N.tbChain.N.vVert": "Tick this for a video filmed upright (9:16), like Shorts or Reels, so it shows in a tall frame. A YouTube Shorts link ticks it for you.",
     "blocks.N.msgs.N.fbPortrait:fb": "Tick this for a video filmed upright. It shows in a tall box, the way the feed crops it.",
     "blocks.N.msgs.N.vDesc:fb": "What happens in the video, in words under it, for readers who can't play it. Leave it empty for none.",
-    "blocks.N.msgs.N.dcVideoSrc:fb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
+    "blocks.N.msgs.N.dcVideoSrc:fb": "For YouTube, just paste the normal link (watch, youtu.be or Shorts) and it's made into the embed for you. Embed code or a video file link works too.",
     "blocks.N.msgs.N.dcVideoTitle:fb": "What the video is, for readers using a screen reader.",
     "blocks.N.msgs.N.fbLink:fb": "Adds a link card under the post's words: a picture, the site's address, the page's title and a line about it, like a shared link on Facebook.",
     "blocks.N.msgs.N.fbLTitle:fb": "The page's title, in bold on the card.",
@@ -3448,7 +3454,8 @@
     "blocks.N.msgs.N.fbLDesc:fb": "A short line about the page, in grey under the title. Leave it empty for none.",
     "blocks.N.msgs.N.fbLHref:fb": "Where the card really goes when it's clicked. Leave it empty and the card is a fake link that goes nowhere.",
     "blocks.N.msgs.N.fbLVid:fb": "'A still with a play button' puts a play button on the card's picture. 'A video that really plays' needs its embed code or link.",
-    "blocks.N.msgs.N.fbLVideo:fb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
+    "blocks.N.msgs.N.fbLVideo:fb": "For YouTube, just paste the normal link (watch, youtu.be or Shorts) and it's made into the embed for you. Embed code or a video file link works too.",
+    "blocks.N.msgs.N.fbLVideo": "For YouTube, just paste the normal link (watch, youtu.be or Shorts) and it's made into the embed for you. Embed code or a video file link works too.",
     "blocks.N.msgs.N.fbLVTitle:fb": "What the video is, for readers using a screen reader.",
     "blocks.N.msgs.N.fbLImg:fb": "The card's picture. " + PIC,
     "blocks.N.msgs.N.fbLAlt:fb": ALT,
@@ -3516,9 +3523,9 @@
     "blocks.N.msgs.N.vDesc:tb": "What happens in the video, in words under it, for readers who can't play it. Leave it empty for none.",
     "blocks.N.msgs.N.tbChain.N.vDesc:tb": "What happens in the video, in words under it, for readers who can't play it. Leave it empty for none.",
     "blocks.N.msgs.N.tbChain.N.vidMode:tb": "'A still with a play button' uses the first picture. 'A video that really plays' needs its embed code or link. Only an original post can have one.",
-    "blocks.N.msgs.N.dcVideoSrc:tb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
+    "blocks.N.msgs.N.dcVideoSrc:tb": "For YouTube, just paste the normal link (watch, youtu.be or Shorts) and it's made into the embed for you. Embed code or a video file link works too.",
     "blocks.N.msgs.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
-    "blocks.N.msgs.N.tbChain.N.dcVideoSrc:tb": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
+    "blocks.N.msgs.N.tbChain.N.dcVideoSrc:tb": "For YouTube, just paste the normal link (watch, youtu.be or Shorts) and it's made into the embed for you. Embed code or a video file link works too.",
     "blocks.N.msgs.N.tbChain.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
     "blocks.N.msgs.N.asks.N.who:tb": "An ask: who sent it, and whether they asked or answered. Their words go in the box below. On an old-style reblog it goes in the first post's box.",
     "blocks.N.msgs.N.asks.N.text:tb": "What they asked, one paragraph per line.",
@@ -3593,7 +3600,7 @@
     "blocks.N.callVideo:dc": "Their video, top right. Describe it below, starting 'Video:'.",
     "blocks.N.callBox:dc": "A box over the top right of the chat, as if a call is going on.",
     "blocks.N.callMode:dc": "'Grey box with their avatar' is a call with the camera off. 'A picture' is a still of their video. 'A real video' plays: paste its embed code or link.",
-    "blocks.N.callVideoSrc:dc": "The embed code from the video site's Share button, or a link to a video file. The second box says what it is, for screen readers.",
+    "blocks.N.callVideoSrc:dc": "For YouTube, just paste the normal link (watch, youtu.be or Shorts) and it's made into the embed for you. Embed code or a video file link works too.",
     "blocks.N.callVoiceWho:dc": "Whose avatar is on the tile: the other person, the screen's owner, or anyone in the cast. It uses their picture, or their colour and initials.",
     "blocks.N.callSpeaking:dc": "A green ring round the picture, for whoever's talking.",
     "blocks.N.online:dc": "The small grey line under a group's name, like '1 Online'. Leave it empty for none.",
@@ -3753,13 +3760,13 @@
     "blocks.N.msgs.N.link.desc": "A line or two from the page, under the title.",
     "blocks.N.msgs.N.link.img": "The card's picture. " + PIC,
     "blocks.N.msgs.N.link.alt": ALT,
-    "blocks.N.msgs.N.link.video": "A video in the card, in place of the picture: paste an embed link from Vimeo, YouTube or the Internet Archive.",
+    "blocks.N.msgs.N.link.video": "In place of the picture. For YouTube, just paste the normal link (watch, youtu.be or Shorts) and it's made into the embed for you.",
     "blocks.N.msgs.N.link.imgdesc": "No picture? Describe it here (or describe the video), and the words show where the picture would be.",
     "blocks.N.msgs.N.vidMode": "'A still with a play button' shows the picture with a play button. 'A video that really plays' needs its embed code or link below.",
     "blocks.N.msgs.N.photos.N.vidMode": "'A still with a play button' shows the picture with a play button. 'A video that really plays' needs its embed code or link below.",
-    "blocks.N.msgs.N.dcVideoSrc": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
+    "blocks.N.msgs.N.dcVideoSrc": "For YouTube, just paste the normal link (watch, youtu.be or Shorts) and it's made into the embed for you. Embed code or a video file link works too.",
     "blocks.N.msgs.N.dcVideoTitle": "What the video is, for readers using a screen reader.",
-    "blocks.N.msgs.N.photos.N.video": "The video's embed code (most video sites have it under Share, then Embed) or a link to the video file.",
+    "blocks.N.msgs.N.photos.N.video": "For YouTube, just paste the normal link (watch, youtu.be or Shorts) and it's made into the embed for you. Embed code or a video file link works too.",
     "blocks.N.msgs.N.shape:ig": "'Square' is Instagram's old shape, and 'Tall' is 3 wide by 4 high. Pictures are cut to fit. In a carousel, every photo gets the same shape.",
     "blocks.N.msgs.N.acc:ig": "If this character has more than one Instagram account in their profile, pick which one posted this.",
     "blocks.N.msgs.N.locked:ig": "A padlock after the name, for a private account only its followers can see. Private posts can't be reposted, so the repost button fades out.",
@@ -4287,7 +4294,7 @@
     var vidBody = function (still) { return function () {
       var h = still ? field(P + ".vidMode", "", { aria: "Video", type: "select", re: true, options: [["real", VID_REAL], ["still", VID_STILL]] }) : "";
       if (m.vidMode === "still") h += (dc || gr ? "" : picBody(1)()) + '<p class="hint">' + (dc || gr ? "The still is the picture." : "One picture as the still, or the picture described in words starting with Video:") + "</p>";
-      else h += '<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m) +
+      else h += '<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's link (a normal YouTube link is fine)", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m) +
         field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" });
       return h;
     }; };
@@ -4314,7 +4321,7 @@
           field(K + ".site", "", { ph: "The website, like YouTube", wrap: true }) + field(K + ".author", "", { ph: "Who made it (in bold), like Cats on Keyboards", wrap: true }) +
           field(K + ".title", "", { ph: "The title, or the account for a video", wrap: true }) + field(K + ".caption", "", { ph: "A video's caption", wrap: true }) + field(K + ".desc", "", { ph: "A description", wrap: true }) +
           field(K + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }) +
-          (dcCardVid(m.link) === "real" ? field(K + ".video", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(K + ".alt", "", { ph: "The video's title", wrap: true }) + vertField(K, m.link, "video") :
+          (dcCardVid(m.link) === "real" ? field(K + ".video", "", { ph: "The video's link (a normal YouTube link is fine)", wrap: true }) + field(K + ".alt", "", { ph: "The video's title", wrap: true }) + vertField(K, m.link, "video") :
             field(K + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true })) +
           field(K + ".thumb", "", { type: "url", ph: "A small picture at the top right (link)", wrap: true }) +
           field(K + ".bottom", "", { ph: "A line at the bottom, like 🎵 TikTok • a month ago • <<Link>>", wrap: true }); }));
@@ -4403,7 +4410,7 @@
     if (wa) KS.push({ k: "contact", label: "Shared contact", at: "in", one: true, keys: ["contact"], has: function (m) { return !!m.contact; }, init: function (m) { m.contact = (S.cast[0] || {}).id || ""; },
       sum: function (m) { return char(m.contact) ? nameOf(char(m.contact)) : ""; }, body: function () { return field(P + ".contact", "", { aria: "Shared contact", type: "select", re: true, options: castOptions() }); } });
     KS.push(picsK(picBody(4)));
-    KS.push(vidK(vidBody(true)));
+    KS.push(vidK(imsg ? function () { return '<p class="hint">Shared from YouTube, with the title and channel in a card under it? Pick Link card instead: its video plays on top.</p>' + vidBody(true)(); } : vidBody(true)));
     if (!fbm) KS.push(voiceK(function () { return field(P + ".voice", "How long", { ph: "0:02", cls: "fb-time" }); }));
     if (!fbm) KS[KS.length - 1].init = function (m) { m.voice = "0:02"; };
     if (ig) KS.push(Object.assign(linkK(linkBody("Link card:" + help(P + ".link.url"), [["url", { ph: "Web address" }], ["title", { ph: "The page's title" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])),
@@ -4412,18 +4419,22 @@
         if (m.linkShare === undefined) m.linkShare = true;
         return '<div class="fb-row">' + field(P + ".linkInfo", "Info button", { type: "check" }) + field(P + ".linkShare", "Share button", { type: "check" }) + "</div>" +
           linkBody("Link card:" + help(P + ".link.url"), [["url", { ph: "Web address" }], ["title", { ph: "The page's title" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])(); } }));
-    if (imsg || dm) KS.push(linkK(linkBody("Under the message, or on its own with no words.", [["url", { ph: "Web address" }], ["title", { ph: "The page's title" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])));
+    if (dm) KS.push(linkK(linkBody("Under the message, or on its own with no words.", [["url", { ph: "Web address" }], ["title", { ph: "The page's title" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])));
+    if (imsg) KS.push(linkK(function () { var K = P + ".link";
+      return linkBody("Under the message, or on its own with no words. A shared YouTube video plays on top, with this card under it.", [["url", { ph: "Web address" }], ["title", { ph: "The page's or video's title" }], ["desc", { ph: "Channel or site name (optional)" }],
+        ["video", { type: "url", ph: "A video that plays on top (a normal YouTube link is fine)" }]])() + (t(m.link.video) ? vertField(K, m.link, "video") :
+        linkBody("", [["img", { type: "url", ph: "Or a picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])().replace('<p class="hint"></p>', "")); }));
     if (fbm) KS.push(linkK(linkBody("Under the message, or on its own with no words.", [["url", { ph: "Website shown on it (yelp.ca)" }], ["title", { ph: "The page's title" }], ["href", { type: "url", ph: "Its address, to make the title a real link (optional)" }], ["img", { type: "url", ph: "Picture link" }], ["alt", { ph: "Describe the picture (alt text)" }], ["imgdesc", { ph: "Or, with no picture, describe it in words" }]])));
     if (wa) KS.push(linkK(function () { var K = P + ".link";
       return '<p class="hint">The message\'s words become the caption under it.</p>' + field(K + ".url", "", { ph: "Web address", wrap: true }) + field(K + ".showUrl", "Show the web address", { type: "check" }) +
         field(K + ".title", "", { ph: "Title" }) + field(K + ".desc", "", { ph: "Description" }) + field(K + ".img", "", { type: "url", ph: "Picture link" }) + field(K + ".alt", "", { ph: "Describe the picture" }) +
-        field(K + ".video", "", { type: "url", ph: "Or a video embed link (Vimeo, YouTube or the Internet Archive)" }) + (t(m.link.video) ? vertField(K, m.link, "video") : "") +
+        field(K + ".video", "", { type: "url", ph: "Or a video link (a normal YouTube link is fine)" }) + (t(m.link.video) ? vertField(K, m.link, "video") : "") +
         field(K + ".imgdesc", "", { ph: "Describe the video, or with no picture, describe the picture" }); }));
     // under the bubble
     if (imsg || wa) KS.push({ k: "edited", label: "Edited", at: "under", plain: "edited" }); else if (!fbm) KS.push(editK);
     if (wa && me) KS.push({ k: "tick", at: "under", inline: field(P + ".tick", "Ticks", { type: "select", options: [["read", "Read (blue)"], ["delivered", "Delivered (grey)"], ["sent", "Sent (one tick)"], ["", "None"]] }) });
-    if (imsg) KS.push({ k: "status", label: "Message info", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); },
-      body: function () { return '<p class="hint">The small grey line under the message, like Delivered or Read 11:52 PM.</p>' + field(P + ".status", "", { aria: "Message info", ph: "Delivered" }); } });
+    if (imsg) KS.push({ k: "status", label: "Read receipt", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); },
+      body: function () { return '<p class="hint">The small grey line under the message, like Read 10:29 or Delivered.</p>' + field(P + ".status", "", { aria: "Read receipt", ph: "Read 10:29" }); } });
     if (wa || ig) KS.push(reactK("Reactions", ig ? ["waReacts", "waCount", "faces"] : ["waReacts", "waCount"], function () {
       var h = '<div class="fb-row">' + field(P + ".waReacts", "", { ph: "emoji" }) + field(P + ".waCount", ig ? "How many" : "Count", { ph: "2", cls: "fb-time" }) + "</div>";
       if (ig) h += '<p class="hint">Who reacted:' + help(P + ".faces") + "</p>" + (m.faces || []).map(function (f, k) {
@@ -4433,8 +4444,8 @@
     if (dm || fbm) KS.push(reactK(fbm ? "Reaction" : "Reactions", ["waReacts"], function () { return field(P + ".waReacts", "", { ph: fbm ? "emoji" : "emoji 1", cls: fbm ? "fb-emoji" : "" }); }));
     if (dm && me) KS.push({ k: "status", label: "Seen or Sent", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); }, init: function (m) { m.status = "Seen"; },
       body: function () { return field(P + ".status", "", { ph: "Seen" }); } });
-    if (ig) KS.push({ k: "status", label: "Message info", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); },
-      body: function () { return '<p class="hint">The small grey line under the message, like Seen or Seen by 3.</p>' + field(P + ".status", "", { aria: "Message info", ph: b.group ? "Seen by 3" : "Seen" }); } });
+    if (ig) KS.push({ k: "status", label: "Read receipt", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); },
+      body: function () { return '<p class="hint">The small grey line under the message, like Seen or Seen by 3.</p>' + field(P + ".status", "", { aria: "Read receipt", ph: b.group ? "Seen by 3" : "Seen" }); } });
     if (fbm) KS.push({ k: "seenBy", label: "Seen by", at: "under", keys: ["seenBy"], has: function (m) { return !!t(m.seenBy); }, sum: function (m) { return t(m.seenBy); },
       body: function () { return field(P + ".seenBy", "", { ph: "Rose" }); } });
     return KS;
@@ -4497,7 +4508,7 @@
     h.push(photoAdd(bi, mi, m, 4));
     h.push(field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }));
     if (m.vidMode === "still") h.push('<p class="hint">One picture as the still, or the picture described in words starting with Video:</p>');
-    if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m) +
+    if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's link (a normal YouTube link is fine)", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m) +
       field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" }));
     return h.join("");
   }
@@ -4543,7 +4554,7 @@
     if (!x.vidMode) return "";
     var h = '<div class="fb-row">' + field(P + ".vidMode", "Video", { type: "select", re: true, options: [["still", VID_STILL], ["real", VID_REAL]] }) +
       btn("tbv-del:" + act, "&times;", "Remove the video") + "</div>";
-    if (x.vidMode === "real") h += '<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, x) +
+    if (x.vidMode === "real") h += '<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's link (a normal YouTube link is fine)", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, x) +
       field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video (optional)" });
     return h;
   }
@@ -4730,7 +4741,7 @@
     if (m.photos.length || m.vidMode === "real") h.push(field(P + ".shape", "Photo shape", { type: "select", options: [["", "Normal"], ["sq", "Square"], ["portrait", "Tall"]] }));
     if (m.photos.length <= 1) {
       h.push(field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }));
-      if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m) +
+      if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's link (a normal YouTube link is fine)", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m) +
         field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video (optional)" }));
       else if (m.vidMode === "still" && !m.photos.length) h.push('<p class="hint">Add the still as a photo above (a link, not a description).</p>');
     }
@@ -4780,7 +4791,7 @@
     return '<div class="fb-acct"><p class="hint">Video:' + help(P + ".vUrl") + "</p>" +
       field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", VID_REAL], ["still", VID_STILL]] }) +
       (still ? field(P + ".vPic", "", { type: "url", ph: "Picture link (a still from the video)" }) + field(P + ".vAlt", "", { ph: "Describe it, starting with Video:" }) + field(P + ".vLand", "Landscape picture", { type: "check" }) :
-        field(P + ".vUrl", "", { type: "url", ph: "Video embed link (Vimeo, YouTube or the Internet Archive)" }) + field(P + ".vTitle", "", { ph: "The video's title" }) + vertField(P, m, "vUrl") + field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" })) + "</div>";
+        field(P + ".vUrl", "", { type: "url", ph: "Video link (a normal YouTube link is fine)" }) + field(P + ".vTitle", "", { ph: "The video's title" }) + vertField(P, m, "vUrl") + field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" })) + "</div>";
   }
   // one tweet in a timeline or thread
   function tweetRow(b, bi, m, mi) {
@@ -5060,7 +5071,7 @@
       cb.push(field(P + ".callMode", "What's in it", { type: "select", re: true, options: [["voice", "Grey box with their avatar"], ["", "A picture (a still of their video)"], ["real", "A real video"]] }));
       if (b.callMode === "voice") cb.push('<div class="fb-grid"><div>' + field(P + ".callVoiceWho", "Whose avatar", { type: "select", re: true, options: [["", dm ? "Who the DM is with" : "The first person in the chat"], ["me", "Whose screen it is"]].concat(castOptions()) }) + "</div><div>" +
         field(P + ".callSpeaking", "Talking (green ring)", { type: "check" }) + "</div></div>");
-      else if (b.callMode === "real") cb.push(field(P + ".callVideoSrc", "The video", { ph: "Embed code, or a video's link" }) + field(P + ".callVideoTitle", "", { ph: "What the video is (for screen readers)" }));
+      else if (b.callMode === "real") cb.push(field(P + ".callVideoSrc", "The video", { ph: "The video's link (a normal YouTube link is fine)" }) + field(P + ".callVideoTitle", "", { ph: "What the video is (for screen readers)" }));
       else cb.push(field(P + ".callVideo", "Picture link", { type: "url", ph: "https://..." }) + field(P + ".callVideoAlt", "", { ph: "Describe it, starting with 'Video:'" }));
     }
     h.push(grp(b, P, "grpVideo", "Call box", cb.join(""), b.callBox));
