@@ -248,7 +248,7 @@
 #workskin .twdm .msg.typing-indicator{padding:0.8em 0.95em;line-height:1}
 #workskin .twdm .typing-indicator span:empty{background:#536471}
 /* a picture sent in a message (see CHAT PHOTOS in the Core part) */
-#workskin .twdm .msg.gallery{min-width:55%;padding:0.25em}
+#workskin .twdm .msg.gallery{padding:0.25em}
 /* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
 #workskin .twdm .msg.msg.gallery{padding-left:0.95em;padding-right:0.95em}
 #workskin .twdm .msg.gallery>.photos{margin-left:-0.7em;margin-right:-0.7em}

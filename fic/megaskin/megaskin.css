@@ -1022,7 +1022,7 @@
 #workskin .imsg .mob-body>p.mob-sys{margin-top:1.09em;margin-bottom:0.59em}
 #workskin .imsg .mob-body>p.mob-sys:first-child{margin-top:0}
 /* a picture sent in a message (see CHAT PHOTOS in the Core part): the bubble is a little frame around it */
-#workskin .imsg .msg.gallery{width:55%;padding:0.2em}
+#workskin .imsg .msg.gallery{padding:0.2em}
 /* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
 #workskin .imsg .msg.msg.gallery{padding-left:0.8em;padding-right:0.8em}
 #workskin .imsg .msg.gallery>.photos{margin-left:-0.6em;margin-right:-0.6em}
@@ -1230,7 +1230,8 @@
 #workskin .wa .msgbar .cursor{display:inline-block;width:0.2em;padding:0;vertical-align:-0.05em}
 #workskin .wa .mic{position:absolute;right:0.6em;top:50%;margin-top:-1.2em;width:2.4em;height:2.4em;line-height:2.4em;text-align:center;border-radius:50%;background:#00a884;color:#ffffff}
 /* a bubble holding a link card or a photo gallery is wider than a normal one */
-#workskin .wa .msg.share,#workskin .wa .msg.gallery{width:80%;padding:0.25em 0.25em 0.3em 0.25em}
+#workskin .wa .msg.share{width:80%}
+#workskin .wa .msg.share,#workskin .wa .msg.gallery{padding:0.25em 0.25em 0.3em 0.25em}
 /* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
 #workskin .wa .msg.msg.gallery{padding-left:0.6em;padding-right:0.6em}
 #workskin .wa .msg.gallery>.photos{margin-left:-0.35em;margin-right:-0.35em}
@@ -1415,7 +1416,7 @@
 #workskin .gr .time .gr-like{margin-left:0.6em;color:#ffffff}
 /* a photo or video: <div class="msg out gallery"> with the photos inside. "View Once" under it if you want:
    <p class="gr-once"><span class="ic ic-gr-once">&#9201;</span> View Once</p> */
-#workskin .gr .msg.gallery{display:block;width:46%;padding:0;background:none}
+#workskin .gr .msg.gallery{display:block;padding:0;background:none}
 /* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
 #workskin .gr .msg.msg.gallery{padding-left:0.75em;padding-right:0.75em}
 #workskin .gr .msg.gallery>.photos{margin-left:-0.75em;margin-right:-0.75em}
@@ -1821,7 +1822,7 @@
 #workskin .twdm .msg.typing-indicator{padding:0.8em 0.95em;line-height:1}
 #workskin .twdm .typing-indicator span:empty{background:#536471}
 /* a picture sent in a message (see CHAT PHOTOS in the Core part) */
-#workskin .twdm .msg.gallery{min-width:55%;padding:0.25em}
+#workskin .twdm .msg.gallery{padding:0.25em}
 /* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
 #workskin .twdm .msg.msg.gallery{padding-left:0.95em;padding-right:0.95em}
 #workskin .twdm .msg.gallery>.photos{margin-left:-0.7em;margin-right:-0.7em}
@@ -2493,7 +2494,7 @@
 #workskin .igdm .quote.video:has(>.photo>img)::after,#workskin .igdm .quote.video:has(>.photo>.img-desc)::after{content:"";position:absolute;top:50%;left:50%;width:2.2em;height:2.2em;margin:-1.1em 0 0 -1.1em;border-radius:50%;background-color:rgba(0,0,0,0.6);background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png);background-repeat:no-repeat;background-position:center;background-size:0.9em}
 #workskin .igdm .quote.video:has(>.photo>.img-desc)::after{top:0.8em;margin-top:0}
 /* ---- photos: a message with a picture in it instead of words, rounded, with no bubble behind it (see CHAT PHOTOS in the Core part) */
-#workskin .igdm .msg.gallery{width:62%;padding:0;background:none}
+#workskin .igdm .msg.gallery{padding:0;background:none}
 /* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
 #workskin .igdm .msg.msg.gallery{padding-left:0.9em;padding-right:0.9em}
 #workskin .igdm .msg.gallery>.photos{margin-left:-0.9em;margin-right:-0.9em}
@@ -4029,7 +4030,7 @@
 #workskin .fbm .call .length{color:#65676b;font-size:0.85em}
 #workskin .fbm .call .call-back{clear:both;margin-top:0.6em;padding:0.5em;border-radius:8px;background:#ffffff;font-size:0.9em;font-weight:bold;text-align:center}
 /* photos and videos: <div class="msg in gallery"> with the photos inside (see CHAT PHOTOS and VIDEOS in the core). They sit on their own with round corners, not in a bubble */
-#workskin .fbm .msg.gallery{display:block;width:60%;max-width:60%;padding:0;background:none}
+#workskin .fbm .msg.gallery{display:block;padding:0;background:none}
 /* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
 #workskin .fbm .msg.msg.gallery{max-width:72%;padding-left:0.8em;padding-right:0.8em}
 #workskin .fbm .msg.gallery>.photos{margin-left:-0.8em;margin-right:-0.8em}
