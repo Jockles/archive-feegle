@@ -1525,6 +1525,27 @@
   &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reaction: &lt;/span&gt;&amp;#128518;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
+<details>
+<summary>Options: more than one reaction</summary>
+
+<p>When more than one person has reacted, put all of their emojis in, then the number of people in a <code>count</code> span, last inside the <code>reacts</code> line. With a count, the little circle widens into a pill with the faces and the number:</p>
+
+<div class="mob fbm">
+  <div class="mob-body">
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>cast dinner after the show</p>
+      <p class="reacts"><span class="hide">[Reactions: </span>&#10084;&#65039;&#128077;<span class="count">3</span><span class="hide">]</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg in"&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;cast dinner after the show&lt;/p&gt;
+  &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;&amp;#10084;&amp;#65039;&amp;#128077;&lt;span class="count"&gt;3&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
+
 <h5 id="s26-4-3-2">26.4.3.2 Pictures Beside Messages</h5>
 
 <p>Messenger shows the other person's picture beside their messages, next to the last bubble in a run. Wrap their run of messages in a <code>row</code> div, with an <code>avatar</code> first, and the picture sits by their last bubble:</p>
@@ -1643,6 +1664,29 @@
 &lt;div class="msg in"&gt;
   &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;REAL snacks, Ilya&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+
+<details>
+<summary>Options: replying to a photo or video</summary>
+
+<p>A reply to a photo shows a small faded copy of it as the quote. Put the picture in a <code>photo</code> span inside the <code>quote</code>, in place of the words. For a video still, add <code>video</code> to the quote. For a picture described in words, put an <code>img-desc</code> span in the <code>photo</code> span instead of the picture. It's the same as in iMessage and Instagram DMs:</p>
+
+<div class="mob fbm">
+  <div class="mob-body">
+    <p class="reply in">Rose replied to you</p>
+    <p class="quote in"><span class="hide">[Replying to Ilya: </span><span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="A black and white cat holding out a paw daintily, on a cat tree"></span><span class="hide">]</span></p>
+    <div class="msg in">
+      <p><span class="hide"><em>Rose:</em> </span>she can come to set too</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="reply in"&gt;Rose replied to you&lt;/p&gt;
+&lt;p class="quote in"&gt;&lt;span class="hide"&gt;[Replying to Ilya: &lt;/span&gt;&lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="A black and white cat holding out a paw daintily, on a cat tree"&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+&lt;div class="msg in"&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;she can come to set too&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+</details>
 
 <h5 id="s26-4-3-5">26.4.3.5 Edited Messages</h5>
 
