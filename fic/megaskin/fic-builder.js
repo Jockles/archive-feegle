@@ -2563,28 +2563,6 @@
     h.push('<p class="hint">Grindr is always dark, so there\'s no light or dark choice.</p></details>');
     return h.join("");
   }
-  function grExtras(b, bi, m, mi, P) {
-    var h = ['<div class="fb-extras">'], gal = grGallery(m);
-    if (!gal) h.push(replyField(b, P, mi) +
-      field(P + ".grQWho", "Or replying to someone's earlier message: who", { ph: "Luca" }) + field(P + ".grQText", "What it said", { ph: "lol are you watching me right now" }));
-    h.push('<p class="hint">A photo, a video or a map (the message\'s words don\'t show with one). For a video described in words, describe the picture starting with Video:</p>');
-    photoBoxes(m).slice(0, 1).forEach(function (p, k) {
-      var K = P + ".photos." + k;
-      h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + photoDel(bi, mi, k, p) + "</div>" +
-        field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + field(K + ".land", "Landscape picture", { type: "check" }) + "</div>");
-    });
-    if (m.photos.length) h.push(field(P + ".vidMode", "Video", { type: "select", re: true, wrap: true, options: [["", "No video"], ["still", VID_STILL]] }));
-    else {
-      h.push(field(P + ".vidMode", "Video", { type: "select", re: true, wrap: true, options: [["", "No video"], ["real", VID_REAL]] }));
-      if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m) +
-        field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" }));
-    }
-    // the photo's ticks, then the like and the tail, each on its own line
-    h.push("<div>" + field(P + ".grOnce", "View Once (photo or video)", { type: "check" }) + "</div><div>" + field(P + ".grMap", "A location (map pin on the photo)", { type: "check" }) + "</div>");
-    if (m.from !== b.pov) h.push("<div>" + field(P + ".grLike", "Double tap to like (after the time)", { type: "check" }) + "</div>");
-    h.push(field(P + ".grTail", "Tail", { type: "select", options: [["", "On the last in a row"], ["1", "Always"], ["0", "Never"]] }));
-    return h.concat(["</div>"]).join("");
-  }
   function grProfSettings(b, i) {
     var P = "blocks." + i, h = [];
     if (!b.grPills) b.grPills = [];
@@ -4261,7 +4239,7 @@
         if (x.plain) return field(P + "." + x.plain, x.label, { type: "check", re: !!x.re });
         return '<label class="ck"><input type="checkbox" data-act="kind:' + tag + x.k + '"' + (kindOn(m, x) ? " checked" : "") + "> " + x.label + "</label>";
       });
-      h.push('<p class="fb-kinds"><span class="hint">' + w[1] + ":</span><span>" + radio + bits.join(" ") + "</span></p>");
+      h.push('<div class="fb-kinds"><span class="hint">' + w[1] + ":</span><div>" + radio + bits.join(" ") + "</div></div>");
     });
     KS.forEach(function (x) {
       if (x.plain || x.inline || !x.body || !kindOn(m, x)) return;
@@ -4284,7 +4262,7 @@
     var replyTo = function (m) { var q = b.msgs.filter(function (x) { return x.id === m.replyTo; })[0]; return q ? nameOf(char(q.from)) + ": " + cut(q.text, 30) : ""; };
     // who's talking: the main profile, or one of their alts or extra accounts
     var sc = char(m.from), asOpts = sc ? asOptions(sc, dc ? "dc" : ty) : [];
-    if (asOpts.length) KS.push({ k: "as", at: "as", inline: field(P + ".as", "", { aria: "Talking as", type: "select", re: true, options: asOpts }) });
+    if (asOpts.length) KS.push({ k: "as", at: "as", inline: field(P + ".as", "", { aria: "Talking as", type: "select", re: true, wrap: true, options: asOpts }) });
     var linkK = function (body) { return { k: "link", label: "Link card", at: "in", one: !dc, keys: ["link"], has: function (m) { return !!m.link; },
       init: function (m) { m.link = { url: "", showUrl: false, title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" }; }, sum: function (m) { return cut(m.link && (m.link.title || m.link.url || m.link.site), 40); }, body: body }; };
     var picsK = function (body) { return { k: "pics", label: gr ? "A photo" : "Pictures", at: "in", one: !dc, keys: ["photos"], has: function (m) { return m.photos.length > 0 && !(m.vidMode && !dc && !gr); }, sum: nPics, body: body }; };
@@ -4414,7 +4392,7 @@
       var postSum = function (m) { return (char(m.postBy) ? nameOf(char(m.postBy)) : t(m.postAcc)) || ""; };
       KS.push({ k: "post", label: "Picture post", at: "in", one: true, keys: shareKeys, has: function (m) { return igdmKind(m) === "post"; }, init: function (m) { m.hasPost = true; m.postReel = false; }, sum: postSum, body: postBody });
       KS.push({ k: "reel", label: "Reel", at: "in", one: true, keys: shareKeys, has: function (m) { return igdmKind(m) === "reel"; }, init: function (m) { m.hasPost = true; m.postReel = true; }, sum: postSum, body: postBody });
-      KS.push({ k: "story", label: "Story", at: "in", one: true, keys: ["shared", "storyText"], has: function (m) { return igdmKind(m) === "story"; }, init: function (m) { m.shared = true; },
+      KS.push({ k: "story", label: "Story", at: "in", one: true, keys: ["shared", "storyText"], has: function (m) { return igdmKind(m) === "story"; }, init: function (m) { m.shared = true; m.storyText = ""; },
         sum: function (m) { return cut(m.storyText, 30); }, body: function () {
           if (m.storyText === undefined) { m.storyText = m.text; m.text = ""; }
           return field(P + ".storyText", "The story", { ph: 'Shared a story from @shane.h: "6am skate. Again."', wrap: true }) + '<p class="hint">It goes in an outlined box. Anything typed in the message box goes under it, as the words sent with the story.</p>'; } });
@@ -4444,8 +4422,8 @@
     // under the bubble
     if (imsg || wa) KS.push({ k: "edited", label: "Edited", at: "under", plain: "edited" }); else if (!fbm) KS.push(editK);
     if (wa && me) KS.push({ k: "tick", at: "under", inline: field(P + ".tick", "Ticks", { type: "select", options: [["read", "Read (blue)"], ["delivered", "Delivered (grey)"], ["sent", "Sent (one tick)"], ["", "None"]] }) });
-    if (imsg) KS.push({ k: "status", label: "Line under it", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); },
-      body: function () { return field(P + ".status", "", { ph: "Delivered, or Read 11:52 PM" }); } });
+    if (imsg) KS.push({ k: "status", label: "Message info", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); },
+      body: function () { return '<p class="hint">The small grey line under the message, like Delivered or Read 11:52 PM.</p>' + field(P + ".status", "", { aria: "Message info", ph: "Delivered" }); } });
     if (wa || ig) KS.push(reactK("Reactions", ig ? ["waReacts", "waCount", "faces"] : ["waReacts", "waCount"], function () {
       var h = '<div class="fb-row">' + field(P + ".waReacts", "", { ph: "emoji" }) + field(P + ".waCount", ig ? "How many" : "Count", { ph: "2", cls: "fb-time" }) + "</div>";
       if (ig) h += '<p class="hint">Who reacted:' + help(P + ".faces") + "</p>" + (m.faces || []).map(function (f, k) {
@@ -4455,8 +4433,8 @@
     if (dm || fbm) KS.push(reactK(fbm ? "Reaction" : "Reactions", ["waReacts"], function () { return field(P + ".waReacts", "", { ph: fbm ? "emoji" : "emoji 1", cls: fbm ? "fb-emoji" : "" }); }));
     if (dm && me) KS.push({ k: "status", label: "Seen or Sent", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); }, init: function (m) { m.status = "Seen"; },
       body: function () { return field(P + ".status", "", { ph: "Seen" }); } });
-    if (ig) KS.push({ k: "status", label: "Line under it", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); },
-      body: function () { return field(P + ".status", "", { ph: b.group ? "Seen by 3" : "Seen" }); } });
+    if (ig) KS.push({ k: "status", label: "Message info", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); },
+      body: function () { return '<p class="hint">The small grey line under the message, like Seen or Seen by 3.</p>' + field(P + ".status", "", { aria: "Message info", ph: b.group ? "Seen by 3" : "Seen" }); } });
     if (fbm) KS.push({ k: "seenBy", label: "Seen by", at: "under", keys: ["seenBy"], has: function (m) { return !!t(m.seenBy); }, sum: function (m) { return t(m.seenBy); },
       body: function () { return field(P + ".seenBy", "", { ph: "Rose" }); } });
     return KS;
@@ -4481,198 +4459,14 @@
           return '<div class="fb-row">' + field(P + ".callFaces." + k, "", { aria: "Someone in the call", type: "select", options: castOptions() }) + btn("callface-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>";
         }).join("") + btn("callface-add:" + bi + ":" + mi, "+ Someone in the call") + "</div>");
     }
-    if (m.open && b.type === "imsg" && !noteRow(m)) h.push(kindPanel(bi, mi, m, P, kindsFor(b, bi, mi, m)));
-    else if (m.open && dc && !noteRow(m)) h.push(dcExtras(b, bi, m, mi, P));
-    else if (m.open && b.type === "gr" && !noteRow(m)) h.push(grExtras(b, bi, m, mi, P));
-    else if (m.open && b.type === "fbm" && !noteRow(m)) h.push('<div class="fb-extras">' +
-      '<div class="fb-row">' + field(P + ".waReacts", "Reaction", { ph: "emoji", cls: "fb-emoji" }) + field(P + ".seenBy", "Seen by", { ph: "Rose" }) + "</div>" + callFields(P, m, "fbm") +
-      (m.call ? "" : chatPicFields(P, bi, mi, m, false) + (!m.link ? btn("link-add:" + bi + ":" + mi, "+ Link card") :
-        '<div class="fb-acct"><p class="hint">Link card (under the message, or on its own with no words): ' + btn("link-del:" + bi + ":" + mi, "Remove") + "</p>" +
-        field(P + ".link.url", "", { ph: "Website shown on it (yelp.ca)", wrap: true }) + field(P + ".link.title", "", { ph: "The page's title", wrap: true }) +
-        field(P + ".link.href", "", { type: "url", ph: "Its address, to make the title a real link (optional)", wrap: true }) +
-        field(P + ".link.img", "", { type: "url", ph: "Picture link", wrap: true }) + field(P + ".link.alt", "", { ph: "Describe the picture (alt text)", wrap: true }) +
-        field(P + ".link.imgdesc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + "</div>")) + "</div>");
-    else if (m.open && !noteRow(m)) {
-      // in the order the message shows them: what's above the bubble, then what's in it, then what's under it
-      var me = m.from === b.pov, imsg = !wa && !dm && !ig;
-      h.push('<div class="fb-extras">');
-      // above the bubble
-      if (imsg) {
-        h.push('<p class="hint">Tapbacks (one emoji per person):</p>');
-        m.reacts.forEach(function (r, k) {
-          h.push('<div class="fb-row">' + field(P + ".reacts." + k + ".by", "", { type: "select", options: S.cast.map(function (c) { return [c.id, nameOf(c)]; }) }) +
-            field(P + ".reacts." + k + ".emoji", "", { ph: "emoji", cls: "fb-emoji" }) + btn("tap-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
-        });
-        h.push(btn("tap-add:" + bi + ":" + mi, "+ Tapback"));
-      }
-      if (wa) h.push(field(P + ".fwd", "Forwarded", { type: "check" }));
-      h.push(replyField(b, P, mi));
-      if (imsg && m.replyTo) h.push('<div class="fb-row">' + field(P + ".noReplyLine", "'Replied' line above it", { type: "check", inv: true }) + field(P + ".replyLine", "", { ph: me ? "You replied" : nameOf(char(m.from)) + " replied" }) + "</div>");
-      // the bubble
-      if (imsg) h.push(field(P + ".sms", "Green SMS bubble", { type: "check" }));
-      if (imsg || ig) h.push(callFields(P, m, b.type));
-      if (wa) {
-        h.push(field(P + ".big", "Large emoji", { type: "check" }));
-        h.push(field(P + ".call", "Call", { type: "select", re: true, options: [["", "Not a call"], ["voice", "Voice call"], ["video", "Video call"]] }));
-        if (m.call) h.push(field(P + ".missed", "Missed call", { type: "check", re: true }) + (m.missed ? "" : field(P + ".callLen", "How long", { ph: "44 secs" })));
-        h.push(field(P + ".contact", "Shared contact", { type: "select", re: true, options: [["", "None"]].concat(castOptions()) }));
-      }
-      h.push(chatPicFields(P, bi, mi, m, wa));
-      if (ig) {
-        // what's shared in the message: only one of these, and picking one brings up its boxes
-        var kind = igdmKind(m);
-        h.push('<p class="hint fb-attach">Shared in this message:' + help(P + ".attach") + " " + [["", "Nothing"], ["post", "Picture post"], ["reel", "Reel"], ["link", "Link"], ["story", "Story"]].map(function (o) {
-          return '<label class="ck"><input type="radio" name="att-' + bi + "-" + mi + '" data-act="attach:' + bi + ":" + mi + ":" + o[0] + '"' + (kind === o[0] ? " checked" : "") + "> " + o[1] + "</label>";
-        }).join(" ") + "</p>");
-        if (kind === "story") {
-          if (m.storyText === undefined) { m.storyText = m.text; m.text = ""; }
-          h.push('<div class="fb-acct">' + field(P + ".storyText", "The story", { ph: 'Shared a story from @shane.h: "6am skate. Again."', wrap: true }) +
-            '<p class="hint">It goes in an outlined box. Anything typed in the message box goes under it, as the words sent with the story.</p></div>');
-        }
-        if (m.hasPost) {
-          if (m.postShare === undefined) m.postShare = true;
-          if (m.postSave === undefined) m.postSave = true;
-          var reelOnly = m.postReel;
-          h.push('<div class="fb-acct"><div class="fb-row">' + field(P + ".postShare", "Share button", { type: "check" }) +
-            field(P + ".postSave", "Save button", { type: "check" }) + "</div>" +
-            field(P + ".postBy", "Posted by", { type: "select", re: true, options: [["", "Someone not in the cast"]].concat(castOptions()) }) +
-            (char(m.postBy) ? "" : '<div class="fb-row">' + field(P + ".postAcc", "", { ph: "Their username" }) + field(P + ".postIni", "", { ph: (t(m.postAcc) || "s").charAt(0).toUpperCase(), cls: "fb-time" }) +
-              field(P + ".postCol", "", { type: "select", options: [["", "Grey"]].concat(Object.keys(COLOURS).map(function (k) { return [k, "Colour " + k + ": " + COLOUR_NAMES[k]]; })) }) + "</div>") +
-            (reelOnly ? '<p class="hint">A reel is one picture, a still from the video. The play button and the reel sign go on it for you.</p>' : "") +
-            field(P + ".postImg", "", { type: "url", ph: reelOnly ? "Video still link" : "Picture link", wrap: true }) + field(P + ".postAlt", "", { ph: reelOnly ? "Describe the video still (alt text)" : "Describe the picture (alt text)", wrap: true }) +
-            (reelOnly ? "" : field(P + ".postLand", "Landscape picture", { type: "check" })) +
-            field(P + ".postDesc", "", { ph: reelOnly ? "Or, with no picture, describe the video in words" : "Or, with no picture, describe it in words", wrap: true }) +
-            (reelOnly ? "" : (m.postMore || []).map(function (x, k) {
-              var K = P + ".postMore." + k;
-              return '<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Next picture link" }) + btn("ppic-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
-                field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) +
-                field(K + ".land", "Landscape picture", { type: "check" }) + "</div>";
-            }).join("") + btn("ppic-add:" + bi + ":" + mi, "+ Another picture (a carousel)")) +
-            field(P + ".postCap", "", { ph: "The caption (reels usually have none)", wrap: true }) + "</div>");
-        }
-        if (m.link) {
-          if (m.linkInfo === undefined) m.linkInfo = true;
-          if (m.linkShare === undefined) m.linkShare = true;
-          var K = P + ".link";
-          h.push('<div class="fb-acct"><p class="hint">Link card:' + help(P + ".link.url") + "</p>" +
-            '<div class="fb-row">' + field(P + ".linkInfo", "Info button", { type: "check" }) + field(P + ".linkShare", "Share button", { type: "check" }) + "</div>" +
-            field(K + ".url", "", { ph: "Web address", wrap: true }) + field(K + ".title", "", { ph: "The page's title", wrap: true }) +
-            field(K + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) +
-            field(K + ".imgdesc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + "</div>");
-        }
-      }
-      if (imsg || dm) {
-        // a link card: the page's picture, title and website
-        if (!m.link) h.push(btn("link-add:" + bi + ":" + mi, "+ Link card"));
-        else {
-          var LK = P + ".link";
-          h.push('<div class="fb-acct"><p class="hint">Link card (under the message, or on its own with no words): ' + btn("link-del:" + bi + ":" + mi, "Remove") + "</p>" +
-            field(LK + ".url", "", { ph: "Web address", wrap: true }) + field(LK + ".title", "", { ph: "The page's title", wrap: true }) +
-            field(LK + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(LK + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) +
-            field(LK + ".imgdesc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) + "</div>");
-        }
-      }
-      if (wa) {
-        if (!m.link) h.push(btn("link-add:" + bi + ":" + mi, "+ Link card"));
-        else {
-          var K = P + ".link";
-          h.push('<div class="fb-acct"><p class="hint">Link card (the message text becomes the caption under it): ' + btn("link-del:" + bi + ":" + mi, "Remove") + "</p>" +
-            field(K + ".url", "", { ph: "Web address", wrap: true }) + field(K + ".showUrl", "Show the web address", { type: "check" }) +
-            field(K + ".title", "", { ph: "Title" }) + field(K + ".desc", "", { ph: "Description" }) +
-            field(K + ".img", "", { type: "url", ph: "Picture link" }) + field(K + ".alt", "", { ph: "Describe the picture" }) +
-            field(K + ".video", "", { type: "url", ph: "Or a video embed link (Vimeo, YouTube or the Internet Archive)" }) + (t(m.link.video) ? vertField(K, m.link, "video") : "") +
-            field(K + ".imgdesc", "", { ph: "Describe the video, or with no picture, describe the picture" }) + "</div>");
-        }
-      }
-      h.push(field(P + ".voice", "Voice message length", { ph: "0:02" }));
-      // under the bubble
-      h.push(field(P + ".edited", "Edited", { type: "check", re: true }));
-      if ((dm || ig) && m.edited) h.push(field(P + ".editedFrom", "What it said before (shown when readers hover or tap)", {}));
-      if (wa && me) h.push(field(P + ".tick", "Ticks", { type: "select", options: [["read", "Read (blue)"], ["delivered", "Delivered (grey)"], ["sent", "Sent (one tick)"], ["", "None"]] }));
-      if (imsg) h.push(field(P + ".status", "Line under it (e.g. Delivered, or Read 11:52 PM)", {}));
-      if (wa) h.push('<div class="fb-row">' + field(P + ".waReacts", "Reactions", { ph: "emoji" }) + field(P + ".waCount", "Count", { ph: "2", cls: "fb-time" }) + "</div>");
-      if (dm) {
-        h.push(field(P + ".waReacts", "Reactions", { ph: "emoji 1" }));
-        if (me) h.push(field(P + ".status", "Seen or Sent", { ph: "Seen" }));
-      }
-      if (ig) {
-        h.push('<div class="fb-row">' + field(P + ".waReacts", "Reactions", { ph: "emoji" }) + field(P + ".waCount", "How many", { ph: "2", cls: "fb-time" }) + "</div>");
-        h.push('<p class="hint">Who reacted:' + help(P + ".faces") + "</p>");
-        (m.faces || []).forEach(function (f, k) {
-          h.push('<div class="fb-row">' + field(P + ".faces." + k, "", { type: "select", options: castOptions() }) + btn("face-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
-        });
-        h.push(btn("face-add:" + bi + ":" + mi, "+ Someone who reacted"));
-        h.push(field(P + ".status", "Line under it", { ph: b.group ? "Seen by 3" : "Seen" }));
-      }
-      h.push("</div>");
-    }
+    if (m.open && !noteRow(m)) h.push(kindPanel(bi, mi, m, P, kindsFor(b, bi, mi, m), dc ? dcFmtRow(P) : ""));
     h.push("</li>");
     return h.join("");
   }
 
-  // Discord: a message's extras, in the order it shows them
-  function dcExtras(b, bi, m, mi, P) {
-    var h = ['<div class="fb-extras">'];
-    h.push('<p class="hint">Select some words in the message, then press one of these:' + help(P + ".dcfmt") + '</p><div class="fb-fmt">' + [["bold", "Bold"], ["ital", "Italics"], ["spoiler", "Spoiler"], ["mention", "@mention"], ["mentionme", "@mention of you"], ["role", "@role"], ["channel", "#channel"], ["code", "Code"]].map(function (x) { return btn("fmt:" + x[0], x[1]); }).join(" ") + "</div>");
-    h.push(field(P + ".bot", "BOT tag by the name", { type: "check" }));
-    h.push(replyField(b, P, mi));
-    if (!m.replyTo) h.push('<div class="fb-row">' + field(P + ".dcReplyWho", "Or replying to", { type: "select", re: true, options: [["", "Nobody"]].concat(castOptions()) }) +
-      (char(m.dcReplyWho) ? field(P + ".dcReplyText", "", { ph: "What they said, from before this chat starts" }) : "") + "</div>");
-    if (m.replyTo || char(m.dcReplyWho)) h.push(field(P + ".dcReplyMe", "A reply to you (lights up the message)", { type: "check" }));
-    h.push(field(P + ".dcQuote", "The whole message is a quote (with a bar down the side)", { type: "check" }));
-    h.push(field(P + ".dcQuoteText", "A longer quote, after the message's words (one paragraph per line)", { type: "area", rows: 3 }));
-    if (t(m.dcQuoteText)) h.push(field(P + ".dcAfter", "Words after the quote", {}));
-    h.push('<p class="hint">Pictures (up to four):</p>');
-    photoBoxes(m).forEach(function (ph, k) {
-      var K = P + ".photos." + k;
-      h.push('<div class="fb-acct"><div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + photoDel(bi, mi, k, ph) + "</div>" +
-        field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true }) + field(K + ".desc", "", { ph: "Or, with no picture, describe it in words", wrap: true }) +
-        '<div class="fb-row">' + field(K + ".land", "Landscape picture", { type: "check" }) + field(K + ".spoiler", "Spoiler (hidden until clicked)", { type: "check" }) + "</div></div>");
-    });
-    h.push(photoAdd(bi, mi, m, 4));
-    if (!m.link) h.push(" " + btn("link-add:" + bi + ":" + mi, "+ Link card"));
-    else {
-      var K = P + ".link";
-      h.push('<div class="fb-acct"><p class="hint">Link card, under the message: ' + btn("link-del:" + bi + ":" + mi, "Remove") + help(K + ".site") + "</p>" +
-        field(K + ".siteCls", "Colour down the side", { type: "select", options: [["", "Grey"], ["youtube", "YouTube red"], ["tumblr", "Tumblr navy"], ["ao3", "AO3 red"], ["twitter", "Twitter blue"]] }) +
-        field(K + ".site", "", { ph: "The website, like YouTube", wrap: true }) + field(K + ".author", "", { ph: "Who made it (in bold), like Cats on Keyboards", wrap: true }) +
-        field(K + ".title", "", { ph: "The title, or the account for a video", wrap: true }) + field(K + ".caption", "", { ph: "A video's caption", wrap: true }) + field(K + ".desc", "", { ph: "A description", wrap: true }) +
-        field(K + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }) +
-        (dcCardVid(m.link) === "real" ? field(K + ".video", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(K + ".alt", "", { ph: "The video's title", wrap: true }) + vertField(K, m.link, "video") :
-          field(K + ".img", "", { type: "url", ph: "Picture link", wrap: true }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)", wrap: true })) +
-        field(K + ".thumb", "", { type: "url", ph: "A small picture at the top right (link)", wrap: true }) +
-        field(K + ".bottom", "", { ph: "A line at the bottom, like 🎵 TikTok • a month ago • <<Link>>", wrap: true }) + "</div>");
-    }
-    if (m.vidMode === undefined) m.vidMode = t(m.dcVideoSrc) ? "real" : m.dcVideo ? "still" : "";
-    h.push(field(P + ".vidMode", "Video", { type: "select", re: true, options: [["", "No video"], ["still", VID_STILL], ["real", VID_REAL]] }));
-    if (m.vidMode === "real") h.push('<div class="fb-row">' + field(P + ".dcVideoSrc", "", { ph: "The video's embed code (its iframe) or its link", wrap: true }) + field(P + ".dcVideoTitle", "", { ph: "The video's title" }) + "</div>" + vertField(P, m) +
-      field(P + ".vDesc", "Video description (shown to readers with the skin off)", { ph: "What happens in the video" }));
-    else if (m.vidMode === "still" && !shownPhotos(m).length) h.push('<p class="hint">Add the still as a picture above.</p>');
-    h.push('<div class="fb-row">' + field(P + ".voice", "Voice message length", { ph: "0:15", cls: "fb-time" }) +
-      (t(m.voice) ? field(P + ".voiceLen", "Sound bars", { type: "select", options: [["short", "Short"], ["", "Medium"], ["long", "Long"]] }) +
-        field(P + ".voiceHeard", "Listened to", { type: "select", options: [["", "Not listened to"], ["half", "Half listened to"], ["played", "Listened to"]] }) : "") + "</div>");
-    h.push(field(P + ".edited", "Edited", { type: "check", re: true }));
-    if (m.edited) h.push(field(P + ".editedFrom", "What it said before (shown when readers hover or tap)", {}));
-    h.push(field(P + ".jumbo", "A big emoji on its own", { type: "check" }));
-    h.push(field(P + ".fwd", "Forwarded", { type: "check", re: true }));
-    if (m.fwd) h.push(field(P + ".fwdFrom", "Where it came from", { ph: "📚 Fic Rec Corner • 06:33" }));
-    h.push('<p class="hint">Server emoji in this message:' + help(P + ".dcEmo") + "</p>");
-    (m.dcEmo || []).forEach(function (e, k) {
-      var E = P + ".dcEmo." + k;
-      h.push('<div class="fb-row"><span class="hint">:' + (k + 1) + ":</span>" + field(E + ".url", "", { type: "url", ph: "Picture link" }) + field(E + ".alt", "", { ph: "Describe it, like :puck:" }) +
-        btn("dce-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
-    });
-    h.push(btn("dce-add:" + bi + ":" + mi, "+ A server emoji"));
-    h.push('<p class="hint">Reactions:' + help(P + ".dcReacts") + "</p>");
-    (m.dcReacts || []).forEach(function (r, k) {
-      var K = P + ".dcReacts." + k;
-      var pic = r.pic !== undefined;
-      h.push('<div class="fb-row">' + (pic ? field(K + ".pic", "", { type: "url", ph: "Server emoji picture link" }) + field(K + ".alt", "", { ph: "Describe it, like :puck:" }) : field(K + ".emoji", "", { ph: "emoji", cls: "fb-emoji" })) +
-        field(K + ".count", "", { ph: "1", cls: "fb-time" }) + field(K + ".me", "Yours", { type: "check" }) + btn("dcr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>");
-    });
-    h.push(btn("dcr-add:" + bi + ":" + mi, "+ Reaction") + " " + btn("dcre-add:" + bi + ":" + mi, "+ A server emoji reaction"));
-    h.push("</div>");
-    return h.join("");
+  // Discord: the formatting buttons, at the top of a message's extras
+  function dcFmtRow(P) {
+    return '<p class="hint">Select some words in the message, then press one of these:' + help(P + ".dcfmt") + '</p><div class="fb-fmt">' + [["bold", "Bold"], ["ital", "Italics"], ["spoiler", "Spoiler"], ["mention", "@mention"], ["mentionme", "@mention of you"], ["role", "@role"], ["channel", "#channel"], ["code", "Code"]].map(function (x) { return btn("fmt:" + x[0], x[1]); }).join(" ") + "</div>";
   }
   // pick an earlier message to reply to (WhatsApp and Twitter/X DMs)
   function replyField(b, P, mi) {
