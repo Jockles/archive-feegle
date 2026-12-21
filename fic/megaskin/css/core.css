@@ -474,8 +474,8 @@
 #workskin .imsg .ic.ic-mic,#workskin .twdm .ic.ic-mic,#workskin .igdm .ic.ic-mic,#workskin .fbm .ic.ic-mic{background-image:url(https://images.squidge.org/images/2026/11/15/mic-black.png)}
 /* phone-black: MODULE: Twitter/X, MODULE: Instagram, MODULE: Facebook */
 #workskin .twdm .ic.ic-phone,#workskin .igdm .ic.ic-phone,#workskin .fbm .ic.ic-phone{background-image:url(https://images.squidge.org/images/2026/11/15/phone-black.png)}
-/* play-black: MODULE: iMessage, MODULE: WhatsApp, MODULE: Twitter/X, MODULE: Instagram */
-#workskin .imsg .ic.ic-play,#workskin .wa .ic.ic-play,#workskin .tw .ic.ic-play,#workskin .tw-reply .ic.ic-play,#workskin .twdm .ic.ic-play,#workskin .igdm .ic.ic-play{background-image:url(https://images.squidge.org/images/2026/11/15/play-black.png)}
+/* play-black: MODULE: iMessage, MODULE: WhatsApp, MODULE: Twitter/X, MODULE: Instagram, MODULE: Facebook */
+#workskin .fbm .ic.ic-play,#workskin .imsg .ic.ic-play,#workskin .wa .ic.ic-play,#workskin .tw .ic.ic-play,#workskin .tw-reply .ic.ic-play,#workskin .twdm .ic.ic-play,#workskin .igdm .ic.ic-play{background-image:url(https://images.squidge.org/images/2026/11/15/play-black.png)}
 /* reply-all-black: MODULE: Email window, MODULE: Gmail */
 #workskin .mail .ic.ic-reply-all,#workskin .gm .ic.ic-reply-all{background-image:url(https://images.squidge.org/images/2026/11/15/reply-all-black.png)}
 /* reply-black: MODULE: Email window, MODULE: Gmail, MODULE: Reddit */
