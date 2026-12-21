@@ -188,7 +188,7 @@
         sel(dk, iw) + " { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }",
         dk + "p.quote { background-color: rgba(0, 0, 0, 0.65); color: #aeaeb2; }"];
     }
-    var ig = k === "igdm", words = [".mob-sys", ".edited", ".status"].concat(ig ? [".igdm-shared", ".reply"] : []);
+    var ig = k === "igdm", words = [".mob-sys", ".edited", ".status", ".who"].concat(ig ? [".igdm-shared", ".reply"] : [".reply"]);
     var L = [sel(on, words) + " { background-color: rgba(255, 255, 255, 0.85); opacity: 1; }",
       sel(dk, words) + " { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }"];
     if (!ig) L.push(sel(on, [".footer", ".nav"]) + " { background-color: #ffffff; }", sel(dk, [".footer", ".nav"]) + " { background-color: #000000; }");
