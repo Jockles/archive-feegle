@@ -1600,6 +1600,30 @@
 </details>
 
 <details>
+<summary>Options: replying to a photo or video</summary>
+
+<p>A reply to a photo shows a small square of it on the right of the quote, next to the name and the word Photo. Write <code>&amp;#128247; Photo</code> after the line break, then put the picture in a <code>photo</code> span. For a video, add <code>video</code> to the quote and write <code>&amp;#127909; Video</code> instead. WhatsApp doesn't put a play button on it. For a picture described in words, put an <code>img-desc</code> span in the <code>photo</code> span instead of the picture:</p>
+
+<div class="mob wa">
+  <div class="mob-body">
+    <div class="msg out tail">
+      <p class="quote"><span class="hide">[Replying to </span><b>Lily</b><span class="hide">:</span><br>&#128247; Photo<span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat3.jpg" alt="A black and white cat holding out a paw daintily, on a cat tree"></span><span class="hide">]</span></p>
+      <p><span class="hide"><em>Shane:</em> </span>she knows she's pretty</p>
+    </div>
+    <div class="msg out tail">
+      <p class="quote video"><span class="hide">[Replying to </span><b>Lily</b><span class="hide">:</span><br>&#127909; Video<span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: Shane's goal from tonight, filmed off the TV"></span><span class="hide">]</span></p>
+      <p><span class="hide"><em>Shane:</em> </span>lucky bounce</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="quote"&gt;&lt;span class="hide"&gt;[Replying to &lt;/span&gt;&lt;b&gt;Lily&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;br&gt;&amp;#128247; Photo&lt;span class="photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+&lt;p class="quote video"&gt;&lt;span class="hide"&gt;[Replying to &lt;/span&gt;&lt;b&gt;Lily&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;br&gt;&amp;#127909; Video&lt;span class="photo"&gt;&lt;img src="..." alt="Video: ..."&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+&lt;p class="quote"&gt;&lt;span class="hide"&gt;[Replying to &lt;/span&gt;&lt;b&gt;Lily&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;br&gt;&amp;#128247; Photo&lt;span class="photo"&gt;&lt;span class="img-desc"&gt;[...]&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+</details>
+
+<details>
 <summary>How it works: the hidden words in a quote</summary>
 
 <p>The three <code>hide</code> spans are for readers with the workskin off: <code>[Replying to </code> before the name, a colon after it, and <code>]</code> at the end, so the quote reads "[Replying to Lily: TELL ME EVERYTHING]" and nobody thinks Lily has just sent it again.</p>
