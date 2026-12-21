@@ -1631,7 +1631,7 @@
 <div class="mob fbm">
   <div class="mob-body">
     <p class="reply in">Rose replied to you</p>
-    <p class="quote in"><span class="hide">[Replying to: </span>I bring chips<span class="hide">]</span></p>
+    <p class="quote in"><span class="hide">[Replying to Ilya: </span>I bring chips<span class="hide">]</span></p>
     <div class="msg in">
       <p><span class="hide"><em>Rose:</em> </span>REAL snacks, Ilya</p>
     </div>
@@ -1639,7 +1639,7 @@
 </div>
 
 <pre><code>&lt;p class="reply in"&gt;Rose replied to you&lt;/p&gt;
-&lt;p class="quote in"&gt;&lt;span class="hide"&gt;[Replying to: &lt;/span&gt;I bring chips&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+&lt;p class="quote in"&gt;&lt;span class="hide"&gt;[Replying to Ilya: &lt;/span&gt;I bring chips&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
 &lt;div class="msg in"&gt;
   &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Rose:&lt;/em&gt; &lt;/span&gt;REAL snacks, Ilya&lt;/p&gt;
 &lt;/div&gt;</code></pre>
@@ -1683,6 +1683,16 @@
   &lt;span class="wave"&gt;&lt;/span&gt;
   &lt;span class="length"&gt;0:12&lt;/span&gt;
 &lt;/p&gt;</code></pre>
+
+<p>For a voice message with a reaction, make the message a <code>div</code> instead of a <code>p</code>, because the reaction's own line can't go inside a <code>p</code>. The <code>reacts</code> line goes last inside it:</p>
+
+<pre><code>&lt;div class="msg out voice"&gt;
+  &lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; [Voice message] &lt;/span&gt;
+  &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
+  &lt;span class="wave"&gt;&lt;/span&gt;
+  &lt;span class="length"&gt;0:12&lt;/span&gt;
+  &lt;p class="reacts"&gt;&lt;span class="hide"&gt;[Reaction: &lt;/span&gt;&amp;#128518;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
 
 <h5 id="s26-4-3-7">26.4.3.7 Calls</h5>
 
