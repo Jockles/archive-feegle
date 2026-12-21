@@ -13,6 +13,11 @@
 #workskin .wa .wa-read{color:#53bdeb;font-weight:bold}
 /* quoted/replied-to message inside a bubble */
 #workskin .wa .quote{display:block;background:rgba(0,0,0,0.06);border-left:4px solid #06cf9c;border-radius:5px;padding:0.25em 0.5em;margin-bottom:0.3em;font-size:0.85em;color:#54656f}
+/* a reply to a photo or video: a small square of it on the right of the quote box, beside the name and the word Photo (or Video).
+   Add landscape to the img if the picture is wider than tall, as for chat photos:
+   <p class="quote"><span class="hide">[Replying to </span><b>Lily</b><span class="hide">:</span><br>&#128247; Photo<span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p> */
+#workskin .wa .quote:has(>.photo){position:relative;min-height:2.6em;padding-right:4.2em;overflow:hidden}
+#workskin .wa .quote>.photo{position:absolute;top:0;right:0;bottom:0;float:none;width:3.6em;height:auto;padding:0;margin:0;border-radius:0 5px 5px 0}
 #workskin .wa .mob-sys{display:table;margin:0.7em auto;padding:0.25em 0.7em;background:#ffffff;border-radius:7px;color:#54656f;opacity:1}
 /* full header: back arrow, picture, title + subtitle, icons.
    <p class="mob-header"> with a back span, an avatar span, the chat-name, a plain span for the status and a btns span */
