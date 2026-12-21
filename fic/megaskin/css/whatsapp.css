@@ -91,6 +91,7 @@
 /* a description standing in for the picture: <div class="link-img text">[...]</div> */
 #workskin .wa .link-img.text{padding:2.5em 1em;background:rgba(0,0,0,0.08);color:#667781;font-style:italic;text-align:center}
 #workskin .wa .link-title{display:block;padding:0.5em 0.6em 0 0.6em;font-weight:bold}
+#workskin .wa .link-card .link-title a{color:inherit;text-decoration:none}
 #workskin .wa .link-desc{display:block;padding:0.15em 0.6em 0 0.6em;color:#667781;font-size:0.85em}
 #workskin .wa .link-url{display:block;padding:0.4em 0.6em 0.5em 0.6em;color:#667781;font-size:0.85em}
 #workskin .wa .link-url::before{content:"\1F517";margin-right:0.4em}

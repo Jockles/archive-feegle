@@ -1044,6 +1044,7 @@
    </div> */
 #workskin .imsg .link-card.in,#workskin .imsg .link-card.out{max-width:70%;border-radius:18px;background:#e9e9eb;color:#000000}
 #workskin .imsg .link-card .link-title{padding-top:0.5em;font-size:0.9em}
+#workskin .imsg .link-card .link-title a{color:inherit;text-decoration:none}
 #workskin .imsg .link-card .link-url{padding-bottom:0.55em;font-size:0.8em;color:#8e8e93;opacity:1}
 /* a reply: the message being replied to sits above as a small faded bubble, in its own colour.
    <p class="quote out"><span class="hide">[Replying to: </span>the old message<span class="hide">]</span></p>
@@ -1199,6 +1200,7 @@
 /* a description standing in for the picture: <div class="link-img text">[...]</div> */
 #workskin .wa .link-img.text{padding:2.5em 1em;background:rgba(0,0,0,0.08);color:#667781;font-style:italic;text-align:center}
 #workskin .wa .link-title{display:block;padding:0.5em 0.6em 0 0.6em;font-weight:bold}
+#workskin .wa .link-card .link-title a{color:inherit;text-decoration:none}
 #workskin .wa .link-desc{display:block;padding:0.15em 0.6em 0 0.6em;color:#667781;font-size:0.85em}
 #workskin .wa .link-url{display:block;padding:0.4em 0.6em 0.5em 0.6em;color:#667781;font-size:0.85em}
 #workskin .wa .link-url::before{content:"\1F517";margin-right:0.4em}
@@ -1803,6 +1805,7 @@
    </div> */
 #workskin .twdm .link-card.in,#workskin .twdm .link-card.out{max-width:70%;margin-top:0.3em;border:1px solid #cfd9de;border-radius:1em;background:#ffffff;color:#0f1419}
 #workskin .twdm .link-card .link-title{padding-top:0.5em;font-size:0.9em;font-weight:normal}
+#workskin .twdm .link-card .link-title a{color:inherit;text-decoration:none}
 #workskin .twdm .link-card .link-url{padding-bottom:0.55em;font-size:0.8em;color:#536471;opacity:1}
 /* ---------- Twitter/X: Links ---------- */
 #workskin .tw .fake-link,#workskin .tw a:not(.tl),#workskin .tw-reply .fake-link,#workskin .tw-reply a:not(.tl){color:#1d9bf0}
@@ -2456,6 +2459,7 @@
 #workskin .igdm .link-img img{display:block;width:100%;height:auto}
 #workskin .igdm .link-img.text{display:block;padding:3em 1em;background:#dbdbdb;color:#737373;font-size:0.85em;font-style:italic;text-align:center}
 #workskin .igdm .link-title{display:block;max-height:4.05em;margin:0.7em 0.9em 0.3em 0.9em;overflow:hidden;font-weight:bold;font-size:0.92em;line-height:1.35}
+#workskin .igdm .link-card .link-title a{color:inherit;text-decoration:none}
 #workskin .igdm .link-url{display:block;margin:0 0.9em 0.75em 0.9em;color:#737373;font-size:0.85em}
 /* the little globe before the website */
 #workskin .igdm .link-url::before{content:"";display:inline-block;box-sizing:border-box;width:1.05em;height:1.05em;margin-right:0.45em;vertical-align:-0.15em;border:1.5px solid #737373;border-radius:50%;background-image:linear-gradient(transparent 42%,#737373 42%,#737373 58%,transparent 58%)}
