@@ -49,7 +49,7 @@
 #workskin .gr .time .gr-like{margin-left:0.6em;color:#ffffff}
 /* a photo or video: <div class="msg out gallery"> with the photos inside. "View Once" under it if you want:
    <p class="gr-once"><span class="ic ic-gr-once">&#9201;</span> View Once</p> */
-#workskin .gr .msg.gallery{display:block;width:46%;padding:0;background:none}
+#workskin .gr .msg.gallery{display:block;padding:0;background:none}
 /* a picture or video bubble is as wide as the widest text bubble: the same side padding as text, with the pictures pulled out over it */
 #workskin .gr .msg.msg.gallery{padding-left:0.75em;padding-right:0.75em}
 #workskin .gr .msg.gallery>.photos{margin-left:-0.75em;margin-right:-0.75em}
