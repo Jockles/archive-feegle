@@ -2686,11 +2686,13 @@
       // in a group, a name over each run of messages from someone else
       else if (b.group && !out && last !== m.from) body.push('<p class="who">' + fbName(c) + "</p>");
       last = m.from;
-      var side = out ? "out" : "in", rx = t(m.waReacts) ? '<p class="reacts"><span class="hide">[Reaction: </span>' + symbols(esc(t(m.waReacts))) + '<span class="hide">]</span></p>' : "";
+      var side = out ? "out" : "in", rx = t(m.waReacts) ? '<p class="reacts"><span class="hide">[Reaction: </span>' + symbols(esc(t(m.waReacts))) + (t(m.waCount) ? '<span class="count">' + esc(t(m.waCount)) + "</span>" : "") + '<span class="hide">]</span></p>' : "";
       var voice = !m.call && t(m.voice), phs = m.call || voice ? [] : shownPhotos(m), gal = phs.length || !m.call && !voice && realVideo(m), card = !m.call && !voice && hasLink(m), said = !m.call && !voice && t(m.text);
       // above it: a reply's "You replied to Anna" line and the old message, pale, then Edited (all on the reply's side)
       var q = !m.call && (m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo && char(x.from); })[0] || extQuote(m));
-      if (q) to.push('<p class="reply ' + side + '">' + esc(t(m.replyLine) || fbmReplied(b, m, q)) + "</p>", '<p class="quote ' + side + '">' + replyHide(q) + esc(quoteOf(q)) + '<span class="hide">]</span></p>');
+      // (a reply to a photo or a video still: the picture itself, small and faded, as on iMessage)
+      var qth = q && imsgThumb(q), qin = qth ? '<span class="photo">' + (qth.url ? '<img src="' + esc(qth.url) + '" alt="' + esc(qth.alt) + '">' : '<span class="img-desc">[' + esc(qth.desc) + "]</span>") + "</span>" : q ? esc(quoteOf(q)) : "";
+      if (q) to.push('<p class="reply ' + side + '">' + esc(t(m.replyLine) || fbmReplied(b, m, q)) + "</p>", '<p class="quote ' + side + (qth && qth.video ? " video" : "") + '">' + replyHide(q) + qin + '<span class="hide">]</span></p>');
       if (m.edited && !m.call) to.push('<p class="edited ' + side + '">Edited</p>');
       // a voice message: its own bubble, the same as every chat's
       // (with a reaction it's a div, the reaction last inside it)
@@ -3754,7 +3756,7 @@
     "blocks.N.msgs.N.text:fbm": "The message. <a href=\"#fb-more-fmt\" class=\"fb-more-link\">More formatting help</a>",
     "blocks.N.msgs.N.seenBy:fbm": "Who has seen it, by cast name, with commas, like 'Rose, Shane'. Their little pictures show under it. Leave it empty for none.",
     "blocks.N.pics:fbm": "Puts each person's round picture beside their messages, by the last one in a run, like the real app. Untick it for just the bubbles.",
-    "blocks.N.msgs.N.waReacts:fbm": "An emoji reaction on the bubble, like 😆 or ❤️. It sits on the bubble's bottom corner.",
+    "blocks.N.msgs.N.waReacts:fbm": "Emoji reactions on the bubble's bottom corner, like 😆 or ❤️😂. 'Count' is how many reacted, if more than one.",
     "blocks.N.group:igdm": "Tick this for a group chat. Each run of messages from one person gets their name above it and their picture beside it.",
     "blocks.N.pics:igdm": "In a group, puts each person's round picture beside the last of their messages in a row, like the real app.",
     "blocks.N.app:igdm": "Adds the back arrow and the call buttons at the top, like the real app. Pick a message bar too, to finish it off.",
@@ -4565,7 +4567,7 @@
       return h;
     }));
     if (wa && me) KS.push({ k: "tick", at: "under", inline: field(P + ".tick", "Ticks", { type: "select", options: [["read", "Read (blue)"], ["delivered", "Delivered (grey)"], ["sent", "Sent (one tick)"], ["", "None"]] }) });
-    if (fbm) KS.push(reactK("Reaction", ["waReacts"], function () { return field(P + ".waReacts", "", { ph: "emoji", cls: "fb-emoji" }); }));
+    if (fbm) KS.push(reactK("Reactions", ["waReacts", "waCount"], function () { return '<div class="fb-row">' + field(P + ".waReacts", "", { ph: "emoji" }) + field(P + ".waCount", "Count", { ph: "2", cls: "fb-time" }) + "</div>"; }));
     if (dm) KS.push(reactK("Reactions", ["waReacts", "waCount"], function () { return '<div class="fb-row">' + field(P + ".waReacts", "", { ph: "emoji" }) + field(P + ".waCount", "Count", { ph: "2", cls: "fb-time" }) + "</div>"; }));
     if (dm && me) KS.push({ k: "status", label: "Seen or Sent", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); }, init: function (m) { m.status = "Seen"; },
       body: function () { return field(P + ".status", "", { ph: "Seen" }); } });
@@ -8253,6 +8255,8 @@
   }
 
   // Messenger: the header, the messages (with a who line over each run in a group) and the message bar
+  // a Messenger reaction: the emoji, and how many when it's more than one (the count, last)
+  function fbmReactsBack(p, m) { var c = p.cloneNode(true), n = c.querySelector(":scope > span.count"); c.querySelectorAll(".hide, .count").forEach(function (x) { x.remove(); }); m.waReacts = c.textContent; m.waCount = n ? n.textContent : ""; }
   READERS.fbm = function (els) {
     var el = els[0]; if (els.length !== 1) no();
     var b = newBlock("fbm"); settings(b, el, "fbm");
@@ -8285,7 +8289,9 @@
     function msgBack(n) {
       // above a message: a reply's line and quote, then Edited, waiting for the message they belong to
       if (is(n, "p.reply")) { if (pend) no(); pend = { side: n.classList.contains("out") ? "out" : "in", line: n.textContent }; return; }
-      if (is(n, "p.quote")) { if (!pend || pend.quote != null || !n.classList.contains(pend.side)) no(); pend.name = replyHideBack(n); if (!pend.name) no(); pend.quote = noHide(n).textContent; return; }
+      if (is(n, "p.quote")) { if (!pend || pend.quote != null || !n.classList.contains(pend.side)) no(); pend.name = replyHideBack(n); if (!pend.name) no();
+        var qph = n.querySelector(":scope > span.photo"), qi = qph && qph.querySelector(":scope > img"), qd = qph && qph.querySelector(":scope > span.img-desc");
+        if (qph && !qi && !qd) no(); pend.quote = qph ? "pic:" + (qi ? qi.getAttribute("src") : qd.textContent) + (n.classList.contains("video") ? ":v" : "") : noHide(n).textContent; return; }
       if (is(n, "p.edited")) { if (pend && pend.quote == null || pend && pend.edited || n.textContent !== "Edited") no(); pend = pend || { side: n.classList.contains("out") ? "out" : "in" }; if (!n.classList.contains(pend.side)) no(); pend.edited = true; return; }
       var pd = pend; pend = null;
       if (pd) { var po = n.classList.contains("out"); if (po !== (pd.side === "out")) no(); }
@@ -8296,7 +8302,7 @@
         var vo = n.classList.contains("out"), vname = labelOf(vn); if (!vname || !vo && !n.classList.contains("in")) no();
         if (vo && !char(b.pov)) b.pov = who(vname).id;
         m = newMsg((vo ? char(b.pov) : who(vname)).id, ""); m.voice = voiceBack(vn);
-        if (vr) { var vrc = vr.cloneNode(true); vrc.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); m.waReacts = vrc.textContent; }
+        if (vr) fbmReactsBack(vr, m);
         if (rowWho) { if (vo || char(m.from) !== rowWho) no(); } else if (!vo) plainIn++;
         b.msgs.push(m); done(m); return;
       }
@@ -8318,7 +8324,7 @@
         if (out && !char(b.pov)) b.pov = who(g.name).id;
         m = newMsg((out ? char(b.pov) : who(g.name)).id, ""); galleryInto(m, g);
         if (rowWho) { if (out || char(m.from) !== rowWho) no(); } else if (!out) plainIn++;
-        if (g.rest[0]) { if (!is(g.rest[0], "p.reacts") || g.rest[1]) no(); var gr = g.rest[0].cloneNode(true); gr.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); m.waReacts = gr.textContent; }
+        if (g.rest[0]) { if (!is(g.rest[0], "p.reacts") || g.rest[1]) no(); fbmReactsBack(g.rest[0], m); }
         b.msgs.push(m); done(m); return;
       }
       if (is(mk[0], "div.call")) {
@@ -8335,7 +8341,7 @@
       m = newMsg(from.id, fbTextBack(ns));
       if (rowWho) { if (out || from !== rowWho) no(); } else if (!out) plainIn++;
       }
-      if (mk[1]) { if (!is(mk[1], "p.reacts") || mk[2]) no(); var rc = mk[1].cloneNode(true); rc.querySelectorAll(".hide").forEach(function (x) { x.remove(); }); m.waReacts = rc.textContent; }
+      if (mk[1]) { if (!is(mk[1], "p.reacts") || mk[2]) no(); fbmReactsBack(mk[1], m); }
       if (pd && m.call) no();
       b.msgs.push(m); done(m);
     }
@@ -8374,8 +8380,9 @@
     // each reply answers the latest message before it that says what the quote says, from whoever it names; or one from before the chat
     replies.forEach(function (x) {
       var m = x[0], pd = x[1], before = b.msgs.slice(0, b.msgs.indexOf(m)).reverse();
-      var q = before.filter(function (y) { return char(y.from) && !y.call && nameOf(char(y.from)) === pd.name && quoteOf(y) === pd.quote; })[0];
+      var q = before.filter(function (y) { return char(y.from) && !y.call && nameOf(char(y.from)) === pd.name && imsgQuoteKey(y) === pd.quote; })[0];
       if (q) m.replyTo = q.id;
+      else if (/^pic:/.test(pd.quote)) no();
       else { var qc = S.cast.filter(function (c) { return nameOf(c) === pd.name; })[0]; if (!qc || !t(pd.quote)) no(); m.replyTo = "ext"; m.qWho = qc.id; m.qText = pd.quote; }
       if (pd.line !== fbmReplied(b, m, q || extQuote(m))) m.replyLine = pd.line;
     });
@@ -9635,6 +9642,11 @@
     // old-style Tumblr: the notes add up as the numbers are typed
     var sum = path.match(/^(blocks\.\d+\.msgs\.\d+)\.(replies|reblogs|likes)$/), sumEl = sum && document.querySelector('.fb-note[data-sum="' + sum[1] + '"]');
     if (sumEl) { var sn = tbNotesSum(get(sum[1])); sumEl.textContent = sn + " " + plural(sn, "note", "notes"); }
+    // a message's folds: each summary keeps up as its boxes are typed in (like a link's address and title)
+    var km = path.match(/^blocks\.(\d+)\.msgs\.(\d+)\./), kb = km && S.blocks[+km[1]], kmsg = kb && kb.msgs && kb.msgs[+km[2]];
+    if (kmsg && kb.type !== "mail") kindsFor(kb, +km[1], +km[2], kmsg).forEach(function (x) {
+      var se = x.sum && document.querySelector('[data-open="blocks.' + km[1] + ".msgs." + km[2] + ".kOpen." + x.k + '"] > summary > span.hint'); if (se) se.textContent = x.sum(kmsg);
+    });
     var cnt = path.match(/^(blocks\.\d+\.msgs\.\d+)\.text$/), cntEl = cnt && document.querySelector('.fb-count[data-count="' + cnt[1] + '"]');
     if (cntEl) cntEl.textContent = twCount(v);
     if (/^cast\.\d+\.prof\.slug$/.test(path)) get(path.replace(/slug$/, "")).slugTouched = true;
