@@ -99,6 +99,7 @@
    </div> */
 #workskin .imsg .link-card.in,#workskin .imsg .link-card.out{max-width:70%;border-radius:18px;background:#e9e9eb;color:#000000}
 #workskin .imsg .link-card .link-title{padding-top:0.5em;font-size:0.9em}
+#workskin .imsg .link-card .link-title a{color:inherit;text-decoration:none}
 #workskin .imsg .link-card .link-url{padding-bottom:0.55em;font-size:0.8em;color:#8e8e93;opacity:1}
 /* a reply: the message being replied to sits above as a small faded bubble, in its own colour.
    <p class="quote out"><span class="hide">[Replying to: </span>the old message<span class="hide">]</span></p>
