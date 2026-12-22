@@ -2320,7 +2320,7 @@
 <details>
 <summary>Options: a name from a profile</summary>
 
-<p>For a character with a profile, add their profile name to the <code>who</code> line instead of a colour class, and their name colour comes from their profile, the same in every chat. The name itself can come from the profile too, in a name span with the name typed inside it in a <code>hide</code> span, or you can just type it (see <a href="core.html#character-profiles">Character Profiles</a>):</p>
+<p>For a character with a profile, add their profile name to the <code>who</code> line instead of a colour class, and their name colour comes from their profile, the same in every chat. The name itself can be a name span or typed (see <a href="core.html#adding-characters">Adding Profiles and One-Off Characters</a>):</p>
 
 <div class="mob wa">
   <div class="mob-body">
@@ -2385,7 +2385,7 @@
 
 <h4 id="s6-6-3">6.6.3 Profile Pictures in Groups</h4>
 
-<p>In a group, the first message in a run from one person has their round profile picture next to it. To add one, wrap the message in a <code>row</code> and put an <code>avatar</code> before the bubble. With no picture, <code>avatar</code> shows the person's initials on a grey circle. To give the circle a colour, add one of <code>colour1</code> to <code>colour10</code>, like <code>avatar colour7</code>. The circle can hold initials, an uploaded picture or a picture from a profile, and there's an example of each below. First, initials:</p>
+<p>In a group, the first message in a run from one person has their round profile picture next to it. To add one, wrap the message in a <code>row</code> and put an <code>avatar</code> before the bubble. With no picture, <code>avatar</code> shows the person's initials on a grey circle. To give the circle a colour, add one of <code>colour1</code> to <code>colour10</code>, like <code>avatar colour7</code>. The circle can hold initials, an uploaded picture or a picture from a profile, the same as every app (see <a href="core.html#adding-characters">Adding Profiles and One-Off Characters</a>). First, initials:</p>
 
 <div class="mob wa">
   <div class="mob-body">
@@ -2429,7 +2429,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>To use a real picture instead of initials, put the picture tag inside a <code>pfp</code> span, inside the <code>avatar</code> paragraph. The picture is hosted somewhere else, and its alt text describes it. The same thing works for the picture in the header:</p>
+<p>A real picture goes in a <code>pfp</code> span inside the <code>avatar</code> paragraph. The same thing works for the picture in the header:</p>
 
 <div class="mob wa">
   <div class="mob-body">
@@ -2461,7 +2461,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>If the same person turns up again and again, or in other apps too, use their profile, so you don't have to add the picture every time. Put an empty <code>pfp</code> span with their profile name in the <code>avatar</code>, and add the profile name to the <code>who</code> line for their name colour, with no colour classes needed (see <a href="core.html#profiles">Character Appearances and Profiles</a>):</p>
+<p>For a character with a profile, put their <code>pfp</code> span in the <code>avatar</code>, and add the profile name to the <code>who</code> line for their name colour, with no colour classes needed:</p>
 
 <div class="mob wa">
   <div class="mob-body">
@@ -2502,7 +2502,7 @@
 
 <h4 id="s6-6-4">6.6.4 Uploading a Profile Pic</h4>
 
-<p>Profiles are optional, and in a big group where most people only say a line or two, it's quicker to skip them. For each person, put their picture tag in the <code>avatar</code> and type their name in the <code>who</code> line, with the same colour class on both so the name matches the circle. Every time they start a new run of messages, copy the whole <code>avatar</code> paragraph and <code>who</code> line in again, and use <code>row same</code> for the messages straight after it, the same as above:</p>
+<p>In a big group where most people only say a line or two, it's quicker to skip profiles. For each person, put their picture in the <code>avatar</code> and type their name in the <code>who</code> line, with the same colour class on both. Every time they start a new run of messages, copy the whole <code>avatar</code> paragraph and <code>who</code> line in again, and use <code>row same</code> for the messages straight after it, the same as above:</p>
 
 <div class="mob wa">
   <div class="mob-body">
