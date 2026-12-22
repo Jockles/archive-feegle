@@ -33,12 +33,12 @@
   <style id="fb-live"></style>
   <style>
     main { max-width: 1400px; }
-    .fb { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+    .fb-page { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
     .fb-edit { flex: 1 1 460px; min-width: 0; }
     .fb-out { flex: 1 1 380px; min-width: 0; position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; }
-    @media (min-width: 1100px) { html.wide .fb { gap: 32px; } html.wide .fb-edit { flex: 3 1 460px; } html.wide .fb-out { flex: 2 1 380px; } }
-    .fb fieldset { border: 1px solid var(--rule, #ccc); border-radius: 6px; margin: 0 0 16px; padding: 10px 14px 12px; min-width: 0; }
-    .fb legend { font-weight: bold; padding: 0 4px; }
+    @media (min-width: 1100px) { html.wide .fb-page { gap: 32px; } html.wide .fb-edit { flex: 3 1 460px; } html.wide .fb-out { flex: 2 1 380px; } }
+    .fb-page fieldset { border: 1px solid var(--rule, #ccc); border-radius: 6px; margin: 0 0 16px; padding: 10px 14px 12px; min-width: 0; }
+    .fb-page legend { font-weight: bold; padding: 0 4px; }
     /* the Translation, Easter egg and Fake link bar stays at the top while you scroll the chats, and a box you click in scrolls to just under it */
     .fb-marks { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 -14px 10px; padding: 6px 14px; background: var(--page, #fff); border-bottom: 1px solid var(--rule, #ccc); }
     .fb-marks .hint { margin: 0; }
@@ -55,18 +55,18 @@
     .fb-more-fmt .hint { margin: 4px 0; }
     #fb-tl-start { width: 6em; margin-right: 4px; }
     #fb-blocks :is(input, textarea, select, .fb-rte) { scroll-margin-top: 5.5rem; }
-    .fb label { display: block; margin: 6px 0 2px; font-size: 0.9em; }
-    .fb label.ck { display: inline-block; margin-right: 10px; }
-    .fb .tut-row > label.ck { margin-right: 0; } /* the ? sits right beside its tick */
-    .fb .tut-row { margin-right: 10px; }
-    .fb input[type=text], .fb input[type=url], .fb select, .fb textarea { width: 100%; box-sizing: border-box; padding: 5px 7px; font: inherit; }
-    .fb input[type=color] { width: 3em; height: 2em; padding: 0; vertical-align: middle; }
-    .fb textarea { font-size: 0.95em; }
-    .fb .hint { font-size: 0.8em; color: var(--muted, #6b6b6b); margin: 6px 0 2px; } /* a colour, not see-through, so a ? in it pops up solid */
-    .fb .hint.fb-warn { color: #b3261e; font-weight: bold; }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fb .hint.fb-warn { color: #ff8a80; } }
-    :root[data-theme="dark"] .fb .hint.fb-warn { color: #ff8a80; }
-    .fb button { font: inherit; padding: 3px 9px; cursor: pointer; }
+    .fb-page label { display: block; margin: 6px 0 2px; font-size: 0.9em; }
+    .fb-page label.ck { display: inline-block; margin-right: 10px; }
+    .fb-page .tut-row > label.ck { margin-right: 0; } /* the ? sits right beside its tick */
+    .fb-page .tut-row { margin-right: 10px; }
+    .fb-page input[type=text], .fb-page input[type=url], .fb-page select, .fb-page textarea { width: 100%; box-sizing: border-box; padding: 5px 7px; font: inherit; }
+    .fb-page input[type=color] { width: 3em; height: 2em; padding: 0; vertical-align: middle; }
+    .fb-page textarea { font-size: 0.95em; }
+    .fb-page .hint { font-size: 0.8em; color: var(--muted, #6b6b6b); margin: 6px 0 2px; } /* a colour, not see-through, so a ? in it pops up solid */
+    .fb-page .hint.fb-warn { color: #b3261e; font-weight: bold; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fb-page .hint.fb-warn { color: #ff8a80; } }
+    :root[data-theme="dark"] .fb-page .hint.fb-warn { color: #ff8a80; }
+    .fb-page button { font: inherit; padding: 3px 9px; cursor: pointer; }
     .fb-row { display: flex; gap: 6px; align-items: center; }
     .fb-row > input, .fb-row > select { flex: 1 1 10em; min-width: 0; }
     .fb-acct > .fb-row { flex-wrap: wrap; } /* lists of boxes (pictures, buttons) wrap, so nothing is cut off and the x stays in view */
@@ -87,11 +87,10 @@
     .fb-del-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
     .fb-del-btns button { font: inherit; padding: 4px 12px; cursor: pointer; }
     .fb-del .fb-danger { background: var(--header); color: var(--header-text); border: 1px solid var(--header); }
-    .fb summary { cursor: pointer; font-size: 0.9em; }
-    .fb #workskin summary { font-size: inherit; } /* the preview keeps the skin's own sizes */
+    .fb-page summary:not(:where(#workskin summary)) { cursor: pointer; font-size: 0.9em; } /* not the preview's: it keeps the skin's own sizes and cursors */
     .fb-swatch { display: inline-block; width: 1.2em; height: 1.2em; border-radius: 50%; vertical-align: middle; margin-left: 4px; }
     .fb-radios { display: inline-flex; flex-wrap: wrap; gap: 0 8px; }
-    .fb .fb-radios label.ck { margin: 0; white-space: nowrap; }
+    .fb-page .fb-radios label.ck { margin: 0; white-space: nowrap; }
     .fb-swatch.fb-wall { width: 2.4em; height: 1.6em; border-radius: 4px; border: 1px solid var(--rule, #ccc); }
     /* the parts of a profile, each under its own heading that opens on its own */
     .fb-sec { margin: 8px 0; padding: 2px 0 4px; border-top: 1px solid rgba(128,128,128,0.35); }
@@ -113,10 +112,10 @@
     .fb-app-f label:not(.ck), .fb-app-f .tut-lab, .fb-lab { display: block; margin: 4px 0 2px; font-size: 0.9em; }
     .fb-app-f .tut-lab label { display: inline; }
     .fb-app-more { padding: 0 0 6px; }
-    .fb .fb-app-f .fb-row { flex-wrap: nowrap; align-items: center; }
-    .fb .fb-app-f .fb-row > input[type=text] { flex: 1 1 auto; min-width: 0; }
-    .fb .fb-app-f .fb-row > input[type=color] { flex: 0 0 3em; }
-    .fb .fb-h { font-size: 1.45em; margin: 14px 0 4px; }
+    .fb-page .fb-app-f .fb-row { flex-wrap: nowrap; align-items: center; }
+    .fb-page .fb-app-f .fb-row > input[type=text] { flex: 1 1 auto; min-width: 0; }
+    .fb-page .fb-app-f .fb-row > input[type=color] { flex: 0 0 3em; }
+    .fb-page .fb-h { font-size: 1.45em; margin: 14px 0 4px; }
     .fb-group { border-left: 3px solid var(--rule, #ccc); padding: 0 0 2px 8px; margin: 8px 0; }
     .fb-group > summary { padding: 3px 0; }
     .fb-group[open] > summary { margin-bottom: 2px; font-weight: bold; }
@@ -148,16 +147,16 @@
     .fb-emoji { flex: 0 0 5em !important; }
     .fb-extras { padding: 4px 2px 2px; }
     .fb-kinds { display: grid; grid-template-columns: 5.5em 1fr; align-items: start; margin: 4px 0; }
-    .fb .fb-kinds > .hint { margin: 0; line-height: 30px; }
+    .fb-page .fb-kinds > .hint { margin: 0; line-height: 30px; }
     .fb-kinds label.ck, .fb-kinds .tut-row { display: inline-flex; align-items: center; min-height: 30px; margin: 0 14px 0 0; vertical-align: top; }
     .fb-kinds label.ck > input { margin: 0 5px 0 0; }
     .fb-kinds .tut-row > label.ck { margin: 0 4px 0 0; }
-    .fb .fb-kinds .fb-radios { gap: 0; vertical-align: top; } .fb .fb-kinds .fb-radios label.ck { margin: 0 14px 0 0; }
+    .fb-page .fb-kinds .fb-radios { gap: 0; vertical-align: top; } .fb-page .fb-kinds .fb-radios label.ck { margin: 0 14px 0 0; }
     .fb-kinds .fb-row > select { flex: 1; min-width: 0; }
     .fb-row > .fb-type { flex: 1; margin: 0; align-self: center; padding: 0 4px; }
     .fb-textcol { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-    .fb .fb-textcol > * { flex: none; width: 100%; box-sizing: border-box; }
-    .fb .fb-textcol > .fb-cap { margin: 2px 0 0 4px; }
+    .fb-page .fb-textcol > * { flex: none; width: 100%; box-sizing: border-box; }
+    .fb-page .fb-textcol > .fb-cap { margin: 2px 0 0 4px; }
     .fb-script { border-top: 1px dashed var(--rule, #ccc); padding-top: 6px; }
     .fb-story-label { max-width: 20em; }
     .fb-rte-bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 4px 0; }
@@ -186,15 +185,15 @@
     .fb-files { border-collapse: collapse; width: 100%; }
     .fb-files th { text-align: left; font-weight: normal; font-size: 1.1em; padding: 4px 12px 4px 0; width: 14em; vertical-align: middle; }
     .fb-files td { padding: 4px 0; }
-    .fb .fb-files th label { font-size: inherit; margin: 0; display: inline; }
-    .fb .fb-nowrap { display: flex; gap: 6px; }
-    .fb .fb-nowrap select { flex: 1; width: auto; min-width: 0; }
+    .fb-page .fb-files th label { font-size: inherit; margin: 0; display: inline; }
+    .fb-page .fb-nowrap { display: flex; gap: 6px; }
+    .fb-page .fb-nowrap select { flex: 1; width: auto; min-width: 0; }
     /* the three example lists side by side, each with a square + to load it; one under another on phones */
-    .fb .fb-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
-    .fb .fb-ex-h { display: block; font-size: 1.1em; margin: 6px 0 4px; }
-    .fb .fb-examples label { display: block; font-size: 0.85em; margin: 0 0 2px; }
-    .fb .fb-plus { flex: none; width: 2em; height: 2em; padding: 0; font-weight: bold; line-height: 1; }
-    @media (max-width: 900px) { .fb .fb-examples { grid-template-columns: minmax(0, 1fr); } }
+    .fb-page .fb-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+    .fb-page .fb-ex-h { display: block; font-size: 1.1em; margin: 6px 0 4px; }
+    .fb-page .fb-examples label { display: block; font-size: 0.85em; margin: 0 0 2px; }
+    .fb-page .fb-plus { flex: none; width: 2em; height: 2em; padding: 0; font-weight: bold; line-height: 1; }
+    @media (max-width: 900px) { .fb-page .fb-examples { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 600px) { .fb-files, .fb-files tbody, .fb-files tr, .fb-files th, .fb-files td { display: block; width: auto; padding: 2px 0; } .fb-files th { padding-top: 8px; } }
     /* phones: rows wrap, and each box or menu gets a line of its own */
     @media (max-width: 600px) {
@@ -206,8 +205,8 @@
       /* with Help text off, a box with a ? after it leaves room for the ? on its line */
       html:not(.help-on) .fb-row > :is(input, select, textarea):has(+ .tut-help) { flex-basis: calc(100% - 30px); }
       .fb-grid3 { grid-template-columns: 1fr; }
-      .fb .fb-row > label:not(.ck) { margin-top: 8px; }
-      .fb label.ck { margin: 4px 14px 4px 0; }
+      .fb-page .fb-row > label:not(.ck) { margin-top: 8px; }
+      .fb-page label.ck { margin: 4px 14px 4px 0; }
     }
     .fb-preview { border: 1px dashed var(--rule, #ccc); padding: 10px; border-radius: 6px; }
     @media (max-width: 860px) { .fb-out { position: static; max-height: none; } }
@@ -261,7 +260,7 @@
     </aside>
   </div>
 
-  <div class="fb">
+  <div class="fb-page">
     <form class="fb-edit" autocomplete="off" onsubmit="return false">
       <fieldset>
         <legend>Your work <span class="tut-help" tabindex="0"><span>'Download' saves your work, and 'Open' carries on from it. Pick an example and press + to load it. 'Start a new one' clears it all.</span></span></legend>
