@@ -1258,7 +1258,12 @@
     // a blank line between the rows and the lines between them, to make the code easier to read
     var body = [], row = null;
     function add(lines) { body = body.concat(body.length ? [""] : [], lines); }
-    function close() { if (row) add(['<div class="row">'].concat(ind(row.lines, 1), ["</div>"])); row = null; }
+    // a row by one of their extra accounts or generic alts ("Talking as"): its picture and name carry that class
+    function close() {
+      if (!row) return;
+      var rc = char(row.from), as = row.as ? msgAs(rc, { as: row.as }, "dc") : null;
+      add(['<div class="row">'].concat(ind(as ? asClasses(row.lines.join("\n"), rc, as).split("\n") : row.lines, 1), ["</div>"])); row = null;
+    }
     if (dm && b.dcStart) add(dcStart(b));
     if (grp && b.dcStart) add(dcGroupStart(b));
     b.msgs.forEach(function (m) {
@@ -1270,9 +1275,9 @@
       // a reply to a message from before this chat starts
       if (!q && !m.replyTo && char(m.dcReplyWho)) q = { from: m.dcReplyWho, text: m.dcReplyText || "", photos: [] };
       // a new name line for someone else, a reply, or a time (no time carries on under the same name)
-      if (!row || row.from !== m.from || q || t(m.time)) {
+      if (!row || row.from !== m.from || row.as !== (m.as || "") || q || t(m.time)) {
         close();
-        row = { from: m.from, first: true, lines: [] };
+        row = { from: m.from, as: m.as || "", first: true, lines: [] };
         if (q) {
           var qc = char(q.from);
           row.lines.push('<p class="reply' + (m.dcReplyMe ? " me" : "") + '">' + dcAvatar(qc) + '<span class="hide">Replying to </span><b class="who ' + dcColour(qc) + '">' + dcNameHTML(qc) + dcTag(qc, true) + '</b><span class="hide">:</span></p>',
@@ -6412,12 +6417,14 @@
     if (txt) c.initials = txt === initials(Object.assign({}, c, { initials: "" })) ? "" : txt;
   }
   function freshChar(name) { var c = newChar(name); c.open = false; S.cast.push(c); fresh.push(c.id); return c; }
+  // a one-off already in the cast, reused by name (on the second try at a chat, only one made while reading it)
+  function reusable(x) { return x.kind === "oneoff" && (!ownLooks || fresh.indexOf(x.id) >= 0); }
   // a WhatsApp group name: a profile, or typed (with "~ " and a phone number for someone not saved)
   function waWho(p) {
     if (p.querySelector("span.name[class*=pfp-]")) return personIn(p);
     var c = p.cloneNode(true), num = c.querySelector(".wa-no");
     c.querySelectorAll(".hide, .wa-no").forEach(function (x) { x.remove(); });
-    var name = words(c).replace(/^~ /, ""), who = S.cast.filter(function (x) { return x.kind === "oneoff" && nameOf(x) === name; })[0] || freshChar(name);
+    var name = words(c).replace(/^~ /, ""), who = S.cast.filter(function (x) { return reusable(x) && nameOf(x) === name; })[0] || freshChar(name);
     if (num && fresh.indexOf(who.id) >= 0) who.num = words(num);
     looks(who, p);
     return who;
@@ -6497,7 +6504,7 @@
       } else if (is(main, "p.wa-contact")) {
         var cp = main.querySelector("span.avatar, span"); if (!cp) no();
         var cslug = cp.className.match(/(?:^|\s)pfp-([a-z0-9-]+)/) || (cp.querySelector("[class*=pfp-]") || {}).className && cp.querySelector("[class*=pfp-]").className.match(/(?:^|\s)pfp-([a-z0-9-]+)/);
-        var cc = cslug ? personBySlug(cslug[1]) : (function () { var x = main.cloneNode(true); x.querySelector("span").remove(); var nm = words(x); return S.cast.filter(function (c) { return c.kind === "oneoff" && nameOf(c) === nm; })[0] || freshChar(nm); })();
+        var cc = cslug ? personBySlug(cslug[1]) : (function () { var x = main.cloneNode(true); x.querySelector("span").remove(); var nm = words(x); return S.cast.filter(function (c) { return reusable(c) && nameOf(c) === nm; })[0] || freshChar(nm); })();
         looks(cc, cp); m.contact = cc.id;
         if (!is(ns[ns.length - 1], "p.wa-contact-btn")) no();
         ns.pop();
@@ -6928,6 +6935,9 @@
       }
       var av = rk.shift(), wl = rk.shift(); if (!is(av, "p.avatar") || !is(wl, "p.who")) no();
       var c = dcWho(wl); looks(c, av);
+      // an extra account or generic alt talking ("Talking as"): the class on their name
+      var asM = ((wl.querySelector("[class*=pfp-]") || {}).className || "").match(/\b(acc|alt)-([a-z0-9]+(?:-[a-z0-9]+)*)\b/), rowAs = asM ? asM[1] + ":" + asM[2] : "";
+      if (rowAs && !msgAs(c, { as: rowAs }, "dc")) no();
       // a profile with a server tag and none here: the chat leaves tags off
       if (isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic)) && !wl.querySelector(".dc-tag")) b.dcTags = false;
       // a typed tag, for someone with no profile, or a profile character (as well as any tag their profile has)
@@ -6935,7 +6945,7 @@
       if (tg && (fresh.indexOf(c.id) >= 0 || (isProfile(c) && !t(c.dctag)))) c.dctag = tg.textContent;
       else if (!tg && t(c.dctag) && !wl.querySelector(".dc-tag")) b.dcTags = false;
       var tm = wl.querySelector(".time"), first = true, start = b.msgs.length;
-      function msg() { m = newMsg(c.id, ""); if (first) { m.time = tm ? tm.textContent : ""; m.bot = !!wl.querySelector(".dc-bot"); } first = false; b.msgs.push(m); return m; }
+      function msg() { m = newMsg(c.id, ""); if (rowAs) m.as = rowAs; if (first) { m.time = tm ? tm.textContent : ""; m.bot = !!wl.querySelector(".dc-bot"); } first = false; b.msgs.push(m); return m; }
       function msgWords(p) {
         var ns = inl(p), lbl = labelOf(ns);
         if (is(ns[ns.length - 1], "span.edited")) { ns.pop(); m.edited = true; }
@@ -7252,7 +7262,7 @@
       else if (is(wp, "p.reply")) {
         // a row starting with a reply has no name line: the name is in "RoseLandry replied to ..."
         var rn = noHide(wp).textContent.match(/^(.+?) replied(?: to |$)/), sl = pf && slugIn(pf); if (!rn) no();
-        who = sl ? personBySlug(sl) : S.cast.filter(function (x) { return igName(x) === rn[1]; })[0];
+        who = sl ? personBySlug(sl) : S.cast.filter(function (x) { return (isProfile(x) || reusable(x)) && igName(x) === rn[1]; })[0];
         if (!who) { who = freshChar(rn[1]); if (igName(who) !== rn[1]) who.ighandle = rn[1]; }
       } else no();
       looks(who, pf);
@@ -7626,7 +7636,7 @@
       if (ph && !/(?:^|\s)acc-/.test(ps.className) && is(ps, ".handle") && ph.textContent !== igName(pc)) learn(pc, "ig", "handle", ph.textContent);
       return pc;
     }
-    var nm = words(noHide(el)), c = S.cast.filter(function (x) { return x.kind === "oneoff" && igName(x) === nm; })[0];
+    var nm = words(noHide(el)), c = S.cast.filter(function (x) { return reusable(x) && igName(x) === nm; })[0];
     if (!c) { c = freshChar(nm); if (igName(c) !== nm) c.ighandle = nm; }
     return c;
   }
@@ -7656,7 +7666,7 @@
     m.story = pic.classList.contains("story");
     var nw = take("span.who"), nm = nw && kids(nw).length === 1 ? kids(nw)[0] : no();
     // a name typed over a profile's picture (often cut short with "…") belongs to that profile
-    var c = nm.nodeType === 3 && slugIn(pic) ? (m.nameAs = nm.nodeValue.trim(), personBySlug(slugIn(pic))) : nm.nodeType === 3 ? (function () { var x = S.cast.filter(function (x) { return x.kind === "oneoff" && igName(x) === nm.nodeValue.trim(); })[0]; if (!x) { x = freshChar(nm.nodeValue.trim()); if (igName(x) !== nm.nodeValue.trim()) x.ighandle = nm.nodeValue.trim(); } return x; })() : igPerson(nm);
+    var c = nm.nodeType === 3 && slugIn(pic) ? (m.nameAs = nm.nodeValue.trim(), personBySlug(slugIn(pic))) : nm.nodeType === 3 ? (function () { var x = S.cast.filter(function (x) { return reusable(x) && igName(x) === nm.nodeValue.trim(); })[0]; if (!x) { x = freshChar(nm.nodeValue.trim()); if (igName(x) !== nm.nodeValue.trim()) x.ighandle = nm.nodeValue.trim(); } return x; })() : igPerson(nm);
     if (nm.nodeType === 1) m.noCut = true; // a profile's name in full, not cut short
     var acc = nm.nodeType === 1 && nm.className.match(/(?:^|\s)acc-([a-z0-9-]+)/); m.acc = acc ? acc[1] : "";
     // an extra account the profile here doesn't list yet (like one from the Megaskin's own profiles): add it, with its username
@@ -7671,7 +7681,7 @@
         var hid = take("span.hide"), hm = hid && hid.textContent.match(/^ \((.*)\)( - )?$/); if (!hm) no();
         pend = !!hm[2];
         m.collabs = hm[1].split(", ").map(function (n) {
-          var x = S.cast.filter(function (y) { return igName(y) === n; })[0] || (function () { var f = freshChar(n); if (igName(f) !== n) f.ighandle = n; return f; })();
+          var x = S.cast.filter(function (y) { return (isProfile(y) || reusable(y)) && igName(y) === n; })[0] || (function () { var f = freshChar(n); if (igName(f) !== n) f.ighandle = n; return f; })();
           return { who: x.id, tick: false };
         });
         looks(char(m.collabs[0].who), pics[1]);
@@ -7679,7 +7689,7 @@
         if (andT.nodeValue.trim() !== "and") no();
         var rw = take("span.who"), rest = rw && kids(rw).length === 1 ? kids(rw)[0] : no();
         var cas = rest.nodeType === 3 && slugIn(pics[1]) ? rest.nodeValue.trim() : "";
-        var co = cas ? personBySlug(slugIn(pics[1])) : rest.nodeType === 3 ? (function () { var n = rest.nodeValue.trim(), x = S.cast.filter(function (y) { return y.kind === "oneoff" && igName(y) === n; })[0]; if (!x) { x = freshChar(n); if (igName(x) !== n) x.ighandle = n; } return x; })() : igPerson(rest);
+        var co = cas ? personBySlug(slugIn(pics[1])) : rest.nodeType === 3 ? (function () { var n = rest.nodeValue.trim(), x = S.cast.filter(function (y) { return reusable(y) && igName(y) === n; })[0]; if (!x) { x = freshChar(n); if (igName(x) !== n) x.ighandle = n; } return x; })() : igPerson(rest);
         looks(co, pics[1]);
         m.collabs = [{ who: co.id, tick: marks().tick, as: cas }];
       }
@@ -7715,7 +7725,7 @@
         if (hn.querySelector("[class*=pfp-]") || is(hn, "[class*=pfp-]") || !pn) who = igPerson(hn);
         else { // a one-off: their name, and their username if it isn't the usual one made from it
           var h = words(hn), n = words(pn);
-          who = S.cast.filter(function (x) { return x.kind === "oneoff" && nameOf(x) === n && igName(x) === h; })[0];
+          who = S.cast.filter(function (x) { return reusable(x) && nameOf(x) === n && igName(x) === h; })[0];
           if (!who) { who = freshChar(n); if (igName(who) !== h) who.ighandle = h; }
         }
         looks(who, pc);
@@ -7795,7 +7805,7 @@
         var pc = p.querySelector(".avatar"), sn = p.querySelector(".ig-story-name"); if (!pc || !sn) no();
         if (p.classList.contains("me")) { b.myStory = true; b.pov = byCircle(pc).id; return ""; }
         var ring = p.classList.contains("close") ? " (close)" : p.classList.contains("plain") ? " (seen)" : "";
-        var c = S.cast.filter(function (x) { return igName(x) === sn.textContent; })[0];
+        var c = S.cast.filter(function (x) { return (isProfile(x) || reusable(x)) && igName(x) === sn.textContent; })[0];
         if (!c && canon(pc.outerHTML) !== canon('<span class="avatar">' + esc(sn.textContent.charAt(0).toUpperCase()) + "</span>")) { c = freshChar(sn.textContent); looks(c, pc); }
         return (c ? nameOf(c) : sn.textContent) + ring;
       }).filter(Boolean).join("\n");
@@ -7811,7 +7821,7 @@
     var sp = nameEl.matches("[class*=pfp-]") ? nameEl : nameEl.querySelector("[class*=pfp-]"), sm = sp && sp.className.match(/(?:^|\s)pfp-([a-z0-9-]+)/), slug = sm ? sm[1] : "";
     if (slug) { var p = personBySlug(slug); if (pic) looks(p, pic); return p; }
     var n = words(nameEl);
-    var c = S.cast.filter(function (x) { return x.kind === "oneoff" && tbName(x) === n && (!pic || canon(cls === "ask" ? tbAskPfp(x, null) : tbAvatar(pic.className.replace(/\s*(colour\d+|square)/g, ""), x, null)) === canon(pic.outerHTML)); })[0];
+    var c = S.cast.filter(function (x) { return reusable(x) && tbName(x) === n && (!pic || canon(cls === "ask" ? tbAskPfp(x, null) : tbAvatar(pic.className.replace(/\s*(colour\d+|square)/g, ""), x, null)) === canon(pic.outerHTML)); })[0];
     if (c) return c;
     c = freshChar(n); if (tbName(c) !== n) c.tbhandle = n;
     if (pic) { looks(c, pic); if (pic.classList.contains("square")) c.tbsq = true; }
