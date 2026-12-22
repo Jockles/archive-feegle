@@ -3515,7 +3515,7 @@
     "blocks.N.msgs.N.vTitle:tw": "The video's title, for readers using a screen reader.",
     "blocks.N.msgs.N.vDesc:tw": "What happens in the video, for readers who can't play it.",
     "blocks.N.pov:tw": "Whose phone it is. Their picture goes in the top corner.",
-    "blocks.N.twTop": "The bar along the top of the phone, with the phone owner's picture and the logo. 'None' leaves it and the tabs off, so the phone shows only the tweets.",
+    "blocks.N.twTop": "The bar along the top of the phone, with the owner's picture and the logo. 'None' leaves it and the tabs off, so there are only the tweets.",
     "blocks.N.tabs:tw": "The tabs along the top are 'For you' and 'Following'. Add any communities after them, one per line.",
     "blocks.N.script:tw": "One tweet per line: the name, a colon, then the tweet, like 'Zim: Reminder to everyone...'. Then press 'Add these tweets'.",
     "blocks.N.msgs.N.from:tw": "Who posted it, then how long ago, like '2h' or 'Jan 3'. The big box is the tweet: #hashtags and @mentions turn blue. 'Extras' has more.",
