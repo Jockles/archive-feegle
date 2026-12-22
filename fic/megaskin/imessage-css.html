@@ -70,8 +70,9 @@
       <li><a href="#s5-4-2">5.4.2 Green Bubbles</a></li>
       <li><a href="#s5-4-3">5.4.3 Names, Status and System Lines</a></li>
       <li><a href="#s5-4-4">5.4.4 Edited Messages</a></li>
-      <li><a href="#s5-4-5">5.4.5 Tapbacks</a></li>
-      <li><a href="#s5-4-6">5.4.6 Calls</a></li>
+      <li><a href="#s5-4-5">5.4.5 Replies</a></li>
+      <li><a href="#s5-4-6">5.4.6 Tapbacks</a></li>
+      <li><a href="#s5-4-7">5.4.7 Calls</a></li>
     </ul>
   </li>
   <li><a href="#s5-5">5.5 Pictures</a></li>
@@ -323,7 +324,75 @@
 
 <p>It's the same small print as the status line, but in Apple's blue (<code>#0a84ff</code>), which shows up on both light and dark chats. <code>imsg-edited-in</code> is the left-hand version, under a message from the other person.</p>
 
-<h4 id="s5-4-5">5.4.5 Tapbacks</h4>
+<h4 id="s5-4-5">5.4.5 Replies</h4>
+
+<pre><code>/* the message being replied to: an outlined bubble with grey words, on its sender's side */
+#workskin .imsg p.quote.in,
+#workskin .imsg p.quote.out {
+  max-width: 65%;
+  margin: 0.4em 0 0.15em;
+  padding: 0.35em 0.75em;
+  border: 1px solid #d1d1d6;
+  border-radius: 18px;
+  background: none;
+  color: #8e8e93;
+  font-size: 0.85em;
+}
+
+#workskin .imsg p.quote.in { margin-right: auto; }
+
+#workskin .imsg p.quote.out { margin-left: auto; }
+
+/* the box round the reply, with room for the line on the quote's side */
+#workskin .imsg div.imsg-thread.in,
+#workskin .imsg div.imsg-thread.out {
+  position: relative;
+  margin: 0;
+  padding: 0.1em 0 0 1.6em;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+
+#workskin .imsg div.imsg-thread.out { padding: 0.1em 1.6em 0 0; }
+
+/* the curve ends level with the middle of the last reply (of a one-line bubble), pointing at it */
+#workskin .imsg .imsg-thread::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 1.27em;
+  left: 0.6em;
+  width: 0.85em;
+  border-left: 3px solid #e5e5ea;
+  border-bottom: 3px solid #e5e5ea;
+  border-bottom-left-radius: 1em;
+}
+
+#workskin .imsg .imsg-thread.out::before {
+  left: auto;
+  right: 0.6em;
+  border-left: 0;
+  border-right: 3px solid #e5e5ea;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 1em;
+}</code></pre>
+
+<p>The line is the box's <code>::before</code>: a left border and a bottom border with one rounded corner make the curve. It runs from the top of the box to <code>1.27em</code> above the bottom, so it ends level with the middle of the last reply and leaves no gap below it. <code>out</code> flips it to the right. In dark mode the line is <code>#636366</code>.</p>
+
+<p>The small "Ilya replied" line is in the core, shared with WhatsApp. On the left it starts where a name line does:</p>
+
+<pre><code>#workskin .imsg .reply,
+#workskin .wa .reply {
+  margin: 0.5em 0.6em 0.1em 0.6em;
+  font-size: 0.75em;
+  opacity: 0.65;
+}
+
+/* a reply line on the left starts where a name line does */
+#workskin .imsg .reply:not(.out) { margin-left: 0.84em; }</code></pre>
+
+<h4 id="s5-4-6">5.4.6 Tapbacks</h4>
 
 <p>Tapbacks are the fiddliest part, because they sit half outside the bubble. They work by taking the reaction out of the normal flow of the text and pinning it to the bubble's corner:</p>
 
@@ -456,7 +525,7 @@
 
 </details>
 
-<h4 id="s5-4-6">5.4.6 Calls</h4>
+<h4 id="s5-4-7">5.4.7 Calls</h4>
 
 <pre><code>#workskin .imsg .msg:has(&gt; .call) { min-width: 11em; }
 

@@ -16,7 +16,7 @@
 
 <h3>The Post</h3>
 
-<pre><code>#workskin .mob.fb { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }</code></pre>
+<pre><code>#workskin .mob.fb { display: block; border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }</code></pre>
 
 <p>The post is white with a thin grey edge, in Facebook's plain sans-serif.</p>
 
@@ -319,11 +319,16 @@
 /* the green dot: add online to the picture */
 #workskin .fbm .avatar.online::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border: 2px solid #ffffff; border-radius: 50%; background: #31a24c; }
 #workskin .fbm .mob-header .back { margin-right: 0.6em; }
+/* a group with no picture of its own: two members' pictures overlapping, in an avatars span in place of the avatar */
+#workskin .fbm .mob-header .avatars { display: block; flex: none; position: relative; width: 36px; height: 36px; }
+#workskin .fbm .mob-header .avatars .avatar { position: absolute; top: 0; right: 0; width: 24px; height: 24px; margin: 0; font-size: 0.55em; }
+#workskin .fbm .mob-header .avatars .avatar~.avatar { top: auto; right: auto; bottom: 0; left: 0; box-sizing: border-box; width: 26px; height: 26px; border: 2px solid #ffffff; }
+#workskin .fbm .mob-header .avatars .avatar~.avatar~.avatar { display: none; }
 #workskin .fbm .mob-header .chat-name { flex: 1; margin-left: 0.6em; font-weight: bold; }
 #workskin .fbm .mob-header .chat-name small { display: block; color: #65676b; font-size: 0.78em; font-weight: normal; }
 #workskin .fbm .mob-header .btns .ic { margin-left: 0.9em; }</code></pre>
 
-<p>The header is a row with a thin line under it: the back arrow, a <code>36px</code> round picture, the name in bold taking up the space in the middle with "Active now" small and grey under it, and the call buttons on the right. <code>online</code> adds a green dot with a white edge to the bottom corner of the picture.</p>
+<p>The header is a row with a thin line under it: the back arrow, a <code>36px</code> round picture, the name in bold taking up the space in the middle with "Active now" small and grey under it, and the call buttons on the right. <code>online</code> adds a green dot with a white edge to the bottom corner of the picture. For a group, <code>avatars</code> holds two smaller pictures in the same 36px space, the first at the top right and the second in front at the bottom left, with a white edge (black in dark mode) so they stand apart. A third is hidden.</p>
 
 <pre><code>/* the messages: grey on the left, blue on the right */
 #workskin .fbm .msg { display: table; max-width: 72%; margin: 2px 0; padding: 0.5em 0.8em; border-radius: 18px; background: #f0f0f0; line-height: 1.3; }

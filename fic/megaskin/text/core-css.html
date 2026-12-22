@@ -1814,6 +1814,38 @@
   font-size: 1em;
 }
 
+/* a group with no picture of its own: two members' pictures overlapping, in an avatars span in place of the avatar */
+#workskin .imsg .mob-header .avatars {
+  display: block;
+  position: relative;
+  width: 66px;
+  height: 40px;
+  margin: 0 auto 0.25em auto;
+}
+
+#workskin .imsg .mob-header .avatars .avatar {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  font-size: 0.85em;
+}
+
+#workskin .imsg .mob-header .avatars .avatar~.avatar {
+  top: auto;
+  left: auto;
+  bottom: 0;
+  right: 0;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  border: 2px solid #f6f6f8;
+}
+
+#workskin .imsg .mob-header .avatars .avatar~.avatar~.avatar { display: none; }
+
 #workskin .imsg .row { position: relative; padding-left: 34px; }
 
 #workskin .imsg .row &gt; .avatar { position: absolute; left: 0; bottom: 0.2em; }
