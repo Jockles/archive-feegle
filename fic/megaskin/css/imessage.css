@@ -134,6 +134,7 @@
 /* ---------- iMessage: Dark theme (theme-dark) ---------- */
 #workskin .imsg.theme-dark{background:#000000;color:#ffffff;border-color:#2c2c2e}
 #workskin .imsg.theme-dark .mob-header{background:#1c1c1e;color:#ffffff;border-bottom-color:#2c2c2e}
+#workskin .imsg.theme-dark .mob-header .avatars .avatar~.avatar{border-color:#1c1c1e}
 #workskin .imsg.theme-dark .in{background:#262628;color:#ffffff}
 /* in dark mode the blue and the text-message green are softer (from real iPhone screenshots) */
 #workskin .imsg.theme-dark .out{background:#5197f7}
