@@ -5111,7 +5111,10 @@
   function pollFields(P, m, tb) {
     var kind = pollKind(m), names = pollOpts(m).slice(0, 4).map(function (o, k) { return [String(k), o.text]; });
     if (!names.length) names = [["0", "The first option"]];
-    return '<div class="fb-acct">' + field(P + ".poll", "Poll options", { type: "area", rows: 2, ph: tb ? "On the couch, screaming 52%\nAt the rink, screaming 31%" : "" }) +
+    // a finished or tappable poll with no percentage on any option would show 0% on every one (a typed 0% is fine)
+    var typedPcts = pollOpts(m).some(function (o) { return o.pct !== null; }) || (m.pollPick || []).some(function (r) { return (r || []).some(function (v) { return t(v); }); });
+    var needs = kind !== "open" && t(m.poll) && !typedPcts ? '<p class="hint fb-poll-needs">This poll has no percentages, so every option would show 0%. Put one after each option, like "Yes 62%".</p>' : "";
+    return '<div class="fb-acct">' + field(P + ".poll", "Poll options", { type: "area", rows: 2, re: true, ph: tb ? "On the couch, screaming 52%\nAt the rink, screaming 31%" : "" }) + needs +
       field(P + ".pollinfo", "Under the poll", { ph: kind === "results" ? "97 votes · Final results" : "179 votes · 13 minutes left" }) +
       field(P + ".pollKind", "This poll is", { type: "select", re: true, options: [["open", "Still open: just the options"], ["results", "Finished: showing the results"], ["tap", "Tappable: readers tap it to vote and see the results"]] }) +
       (kind === "results" ? field(P + ".pollShowVote", "Show their vote", { type: "check", re: true }) +
