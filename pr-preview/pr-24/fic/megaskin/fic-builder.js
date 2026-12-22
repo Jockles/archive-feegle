@@ -540,7 +540,8 @@
     if (!char(m.by)) { var o = others(b)[0] || S.cast.filter(function (c) { return c.id !== b.pov; })[0] || char(b.pov); m.by = o ? o.id : ""; }
     return char(m.by);
   }
-  function typingHide(c, named) { return (named ? "<em>" + esc(nameOf(c)) + "</em> " : "") + "is typing..."; }
+  // the hidden words on the typing dots: on someone's own phone, the name they have that person saved as, like the header
+  function typingHide(c, named) { return (named ? "<em>" + esc(shownName(c)) + "</em> " : "") + "is typing..."; }
   // the flashing cursor at the end of a half-typed message (the skin draws it, black or white to suit the chat)
   var CURSOR = '<span class="cursor">|</span>';
   // a message bar: shown or not, and the words typed in it (filled in, the bar gets typed and a send button)
@@ -5110,7 +5111,10 @@
   function pollFields(P, m, tb) {
     var kind = pollKind(m), names = pollOpts(m).slice(0, 4).map(function (o, k) { return [String(k), o.text]; });
     if (!names.length) names = [["0", "The first option"]];
-    return '<div class="fb-acct">' + field(P + ".poll", "Poll options", { type: "area", rows: 2, ph: tb ? "On the couch, screaming 52%\nAt the rink, screaming 31%" : "" }) +
+    // a finished or tappable poll with no percentage on any option would show 0% on every one (a typed 0% is fine)
+    var typedPcts = pollOpts(m).some(function (o) { return o.pct !== null; }) || (m.pollPick || []).some(function (r) { return (r || []).some(function (v) { return t(v); }); });
+    var needs = kind !== "open" && t(m.poll) && !typedPcts ? '<p class="hint fb-poll-needs">This poll has no percentages, so every option would show 0%. Put one after each option, like "Yes 62%".</p>' : "";
+    return '<div class="fb-acct">' + field(P + ".poll", "Poll options", { type: "area", rows: 2, re: true, ph: tb ? "On the couch, screaming 52%\nAt the rink, screaming 31%" : "" }) + needs +
       field(P + ".pollinfo", "Under the poll", { ph: kind === "results" ? "97 votes · Final results" : "179 votes · 13 minutes left" }) +
       field(P + ".pollKind", "This poll is", { type: "select", re: true, options: [["open", "Still open: just the options"], ["results", "Finished: showing the results"], ["tap", "Tappable: readers tap it to vote and see the results"]] }) +
       (kind === "results" ? field(P + ".pollShowVote", "Show their vote", { type: "check", re: true }) +
@@ -9134,7 +9138,55 @@
   function appHTML1(b) {
     curAlts = {};
     curAlts = altsOf(b);
-    try { return povAnyIn(b, withAlts(appHTML2(b))); } finally { curAlts = {}; }
+    try { return hideFix(povAnyIn(b, withAlts(appHTML2(b)))); } finally { curAlts = {}; }
+  }
+  // The typed copy inside a profile's name or handle (for readers with the style off) says what the profile shows right there:
+  // in that app and era, for that alt or extra account, on that phone, rules written by hand in its Extra additions included.
+  // Each profile's own CSS is the guide: the rule that wins for the span is the one whose words go in.
+  var HIDE_RULES = {}, HIDE_DONE = {}, HIDE_N = 0;
+  function hideRules(c) {
+    var css = "";
+    try { css = MP.css(profileData(c)).css; } catch (e) { css = ""; }
+    css += "\n" + t(c.prof && c.prof.extra);
+    var hit = HIDE_RULES[c.id];
+    if (hit && hit.css === css) return hit.rules;
+    var rules = [], re = /([^{}]+)\{([^{}]*)\}/g, m, n = 0, sl = slugOf(c);
+    while ((m = re.exec(css.replace(/\/\*[\s\S]*?\*\//g, ""))) !== null) {
+      var ct = m[2].match(/(?:^|;)\s*content:\s*"((?:[^"\\]|\\[\s\S])*)"\s*(?:;|$)/); if (!ct) continue;
+      m[1].split(",").forEach(function (sel) {
+        var x = sel.trim().match(/^([\s\S]*\.pfp-([a-z0-9-]+)[^\s>+~]*)::(before|after)$/); if (!x || x[2] !== sl) return;
+        var last = x[1].split(/[\s>+~]+/).pop(); if (!/\.(name|handle)(?![a-z0-9-])/.test(last)) return;
+        rules.push({ sel: x[1], pseudo: x[3], text: MP.unstr(ct[1]), spec: (x[1].match(/#/g) || []).length * 10000 + (x[1].match(/\.|\[|:(?!:)/g) || []).length * 100 + n / 100000, n: n++ });
+      });
+    }
+    HIDE_RULES[c.id] = { css: css, rules: rules };
+    return rules;
+  }
+  function hideFix(html) {
+    if (html.indexOf('<span class="hide">') < 0 || html.indexOf("pfp-") < 0) return html;
+    var bySlug = {}, any = false;
+    S.cast.forEach(function (c) { if (isProfile(c)) { var r = hideRules(c); if (r.length) { bySlug[slugOf(c)] = r; any = true; } } });
+    if (!any) return html;
+    var key = html + "\u0000" + Object.keys(bySlug).map(function (k) { return k + ":" + HIDE_RULES[S.cast.filter(function (c) { return isProfile(c) && slugOf(c) === k; })[0].id].css.length; }).join(",");
+    if (key in HIDE_DONE) return HIDE_DONE[key];
+    var SPAN = /(<span class="([^"]*)"><span class="hide">)([^<]*)(<\/span>)/g, want = function (cls) { return /(^| )(name|handle)( |$)/.test(cls) && /(^| )pfp-[a-z0-9-]/.test(cls); };
+    var box = document.createElement("div"); box.id = "workskin"; box.innerHTML = html;
+    var els = Array.prototype.filter.call(box.querySelectorAll('span[class*="pfp-"]'), function (el) { var f = el.firstChild; return want(el.className) && f && f.nodeType === 1 && f.tagName === "SPAN" && f.className === "hide" && f.children.length === 0; });
+    var i = 0, n = 0; html.replace(SPAN, function (all, a, cls) { if (want(cls)) n++; return all; });
+    var out = n !== els.length ? html : html.replace(SPAN, function (all, a, cls, old, z) {
+      if (!want(cls)) return all;
+      var el = els[i++], sl = (cls.match(/(?:^| )pfp-([a-z0-9-]+)/) || [])[1], rules = bySlug[sl]; if (!rules) return all;
+      var win = {};
+      rules.forEach(function (r) { var ok = false; try { ok = el.matches("#workskin " + r.sel.replace(/^#workskin\s+/, "")); } catch (e) { ok = false; } if (ok && (!win[r.pseudo] || r.spec >= win[r.pseudo].spec)) win[r.pseudo] = r; });
+      if (!win.before && !win.after) return all;
+      var shown = (win.before ? win.before.text : "") + (win.after ? win.after.text : ""); if (!shown) return all;
+      // the skin writes the @ or u/ before a handle itself, so it stays in the typed copy
+      var pre = (old.match(/^(@|u\/)/) || [""])[0];
+      return a + pre + esc(pre && shown.indexOf(pre) === 0 ? shown.slice(pre.length) : shown) + z;
+    });
+    if (++HIDE_N > 400) { HIDE_DONE = {}; HIDE_N = 0; }
+    HIDE_DONE[key] = out;
+    return out;
   }
   // pov-<someone> on a box's top line, for any app that doesn't set it itself (for rules in a profile's Extra additions)
   var OWN_POV = ["imsg", "wa", "twdm", "igdm", "twfeed"];
@@ -9225,7 +9277,15 @@
   // the words after WhatsApp's delivered and sent ticks are new: HTML from before them still reads
   // (and the caller's name in a group call box: HTML from before it, with none, still reads)
   var CALL_FROM_RE = /<\/b><span class="hide"> from [^<]*<\/span><\/p>/g;
+  // the typed copy inside a profile's name, handle or flair is only for readers with the style off: the profile says what it is.
+  // HTML whose copy is different (made with an older profile, or before an alt or account's own name was used) still reads
+  var PROF_HIDE_RE = /(<span class="(?:name|handle|label)(?: [a-z0-9-]+)* pfp-[a-z0-9-]+(?: [a-z0-9-]+)*">)<span class="hide">[^<]*<\/span>/g;
   function tickless(b, x, old) {
+    x = x.replace(PROF_HIDE_RE, '$1<span class="hide"></span>');
+    // (the hidden name on the typing dots used to be the profile's own name, where it's now the one the phone's owner has them saved as)
+    if (b.type === "imsg" || b.type === "wa") x = x.replace(/<span class="hide"><em>[^<]*<\/em> is typing\.\.\.<\/span>/g, '<span class="hide"><em></em> is typing...</span>');
+    // (and Reddit's hidden "replying to" line, which repeats the name of the comment above)
+    if (isRd(b)) x = x.replace(/<span class="hide">, replying to [^<]*<\/span>/g, '<span class="hide">, replying to </span>');
     if (old) x = x.replace(CALL_FROM_RE, "</b></p>");
     return b.type === "wa" ? x.split(WA_TICK_WORDS.delivered).join("").split(WA_TICK_WORDS.sent).join("") : x;
   }
