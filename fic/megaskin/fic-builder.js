@@ -2670,8 +2670,10 @@
     return b.online ? h.replace(/^<span class="([^"]*)"/, '<span class="$1 online"') : h;
   }
   // who has seen a message: the names typed in its "Seen by" box, from the cast
-  function fbmSeen(m) {
-    return t(m.seenBy).split(/\s*,\s*/).map(function (n) { return S.cast.filter(function (c) { return n && nameOf(c) === n; })[0]; }).filter(Boolean);
+  // (when two in the cast share a name, the one who's in this chat)
+  function fbmSeen(m, b) {
+    var here = function (c) { return b && (c.id === b.pov || (b.msgs || []).some(function (x) { return x.from === c.id; })); };
+    return t(m.seenBy).split(/\s*,\s*/).map(function (n) { var cs = S.cast.filter(function (c) { return n && nameOf(c) === n; }); return cs.filter(here)[0] || cs[0]; }).filter(Boolean);
   }
   // Messenger's line over a reply: "You replied to Anna", "Anna replied to you", or to themself
   function fbmReplied(b, m, q) {
@@ -2726,7 +2728,7 @@
       }
       if (gal) chatGallery("fbm", "msg " + side + " gallery", hideLabel(nameOf(c)), phs, rx, null, m).forEach(function (l) { to.push(l); });
       if (card) chatLinkCard(m, side, said || gal ? "" : nameOf(c), true).forEach(function (l) { to.push(l); });
-      var seen = fbmSeen(m);
+      var seen = fbmSeen(m, b);
       if (seen.length) { endRow(); last = ""; body.push('<p class="status"><span class="hide">[Seen by </span>' + seen.map(function (x) { return circle("avatar", x); }).join('<span class="hide">, </span>') + '<span class="hide">]</span></p>'); }
     });
     endRow();
@@ -9185,7 +9187,8 @@
   }
   // one chat's HTML into a block, or null if it isn't one this builder makes in just that way
   // a one-off already in the cast who looks different here (another colour or picture) is read as someone new
-  var ownLooks = false;
+  // (the chat is tried up to three times: as it is, then with its own one-offs, then with the phone's owner read the older way too)
+  var ownLooks = false, ownOld = false;
   // the words after WhatsApp's delivered and sent ticks are new: HTML from before them still reads
   // (and the caller's name in a group call box: HTML from before it, with none, still reads)
   var CALL_FROM_RE = /<\/b><span class="hide"> from [^<]*<\/span><\/p>/g;
@@ -9199,7 +9202,7 @@
   var povHint = "";
   // the phone's owner by the hidden name on their messages: the profile the pov- class names, or a profile with that name
   function ownerByName(name, not) {
-    if (ownLooks) return null; // the second try at a chat reads the owner the older way, as a one-off
+    if (ownOld) return null; // the last try at a chat reads the owner the older way, as a one-off
     var ok = function (c) { return c && c !== not && isProfile(c) && (nameOf(c) === name || shownName(c) === name); };
     var p = povHint ? personBySlug(povHint) : null;
     return ok(p) ? p : S.cast.filter(ok)[0] || null;
@@ -9233,7 +9236,7 @@
     return b;
   }
   function readChat(els, own) {
-    ownLooks = !!own;
+    ownLooks = !!own; ownOld = own === 2;
     // old style Tumblr had no checkmarks: any on an old post are left out
     els.forEach(function (e) { if (e.matches(".tb.post.old")) e.querySelectorAll(".tb-checks").forEach(function (x) { x.remove(); }); });
     var keep = JSON.stringify(S.cast), html = els.map(function (e) { return e.outerHTML; }).join("\n"), given = els;
@@ -9293,10 +9296,10 @@
       // the words after WhatsApp's delivered and sent ticks are new: HTML from before them still reads
       var noFrom = !CALL_FROM_RE.test(html); CALL_FROM_RE.lastIndex = 0;
       var want = canon(tickless(b, html, noFrom));
-      if (canon(tickless(b, blockHTML(b), noFrom)) === want) { b = sameOneOffs(b, want, noFrom); ownLooks = false; READ_AS.push({ b: b, want: want, noFrom: noFrom, html: given.map(function (e) { return e.outerHTML; }).join("\n") }); return b; }
+      if (canon(tickless(b, blockHTML(b), noFrom)) === want) { b = sameOneOffs(b, want, noFrom); ownLooks = ownOld = false; READ_AS.push({ b: b, want: want, noFrom: noFrom, html: given.map(function (e) { return e.outerHTML; }).join("\n") }); return b; }
     } catch (e) { /* not one we can read */ }
     S.cast = JSON.parse(keep);
-    return own ? (ownLooks = false, null) : readChat(given, true);
+    return own === 2 ? (ownLooks = ownOld = false, null) : readChat(given, (own || 0) + 1);
   }
   // a chat made before the skin's class names changed: the same chat with each old name swapped for its new one
   // (from class-names.js), or null if it has none of the old names
