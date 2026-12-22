@@ -79,6 +79,8 @@
 #workskin .fb .photos .more,#workskin .rd .photos .more{display:flex;align-items:center;justify-content:center;position:absolute;top:0;right:0;bottom:0;left:0;margin:0;background:rgba(0,0,0,0.45);color:#ffffff;font-size:2em;line-height:1}
 /* two: side by side, each one tall */
 #workskin .fb .photos.two .photo,#workskin .rd .photos.two .photo{padding-top:99.5%;margin-bottom:0}
+/* two pictures described in words have no shape to keep, so their tiles are square, not tall */
+#workskin .fb .photos.two:not(:has(img)) .photo,#workskin .rd .photos.two:not(:has(img)) .photo{padding-top:49.75%}
 /* three: one wide photo on top, two under it */
 #workskin .fb .photos.three .photo:first-of-type,#workskin .rd .photos.three .photo:first-of-type{width:100%;margin:0 0 0.5% 0;padding-top:66%}
 #workskin .fb .photos.three .photo:first-of-type img,#workskin .rd .photos.three .photo:first-of-type img{top:-9999px;bottom:-9999px;right:auto;left:0;width:100%;height:auto;margin:auto 0}
