@@ -1467,6 +1467,7 @@
       [" (", function (x) { return next(x, "span.gr-count") || prev(x, "span.off") && next(x, "span.on") && !!x.closest(".tb-notes, .fb details.likes") || next(x, "span.tag") && up(x, ".fb p.main > span.who"); }],
       [" new messages)", function (x) { return prev(x, "span.gr-count"); }],
       [" views", function (x) { return up(x, "span.gr-views") && !x.nextSibling; }],
+      [" view", function (x) { return up(x, "span.gr-views") && !x.nextSibling; }],
       [", ", function (x) { return up(x, "p.gr-filters"); }],
       [" Share", function (x) { return prev(x, "span.ic-tw-share") || prev(x, "span.ic-share-up"); }],
       [" Repost", function (x) { return prev(x, "span.ic-tw-repost") && !x.nextSibling; }],
@@ -1610,6 +1611,9 @@
     // the name: the username, or the name typed in, cut short with "…" if it won't fit on one line at phone width
     var fullA = t(m.nameAs) || igName(c, a), lenA = Array.from(fullA).length;
     function shown(full, typed, n, html) { var x = m.noCut && !typed ? full : cutTo(full, n); return igNameSpan(typed || x !== full ? esc(x) : html); }
+    // (a padlock the profile draws for this account isn't written a second time)
+    function lockAfter(nameH) { return m.locked && !igDraws(c, nameH).lock ? LOCK : ""; }
+    var nameA;
     // what comes after the names is split off by a hidden " - " (with the hidden names of "2 others" in front of it)
     var pend = "";
     function after(h) { top += '<span class="hide">' + pend + " - </span>" + h; pend = ""; }
@@ -1623,10 +1627,10 @@
         var room = 19 - (m.verified ? 2 : 0) - (cos[0].tick ? 2 : 0);
         while (nA + nB > room && (nA > 6 || nB > 6)) { if (nA >= nB && nA > 6 || nB <= 6) nA--; else nB--; }
       }
-      top += labeled('<span class="avatars">' + circle("avatar", c, a) + circle("avatar", co, null) + "</span>", m, true) + shown(fullA, t(m.nameAs), Math.max(nA, 6), igNameHTML(c, a)) + (m.verified ? TICK : "") + (m.locked ? LOCK : "") + and;
+      top += labeled('<span class="avatars">' + circle("avatar", c, a) + circle("avatar", co, null) + "</span>", m, true) + (nameA = shown(fullA, t(m.nameAs), Math.max(nA, 6), igNameHTML(c, a))) + (m.verified ? TICK : "") + lockAfter(nameA) + and;
       if (cos.length === 1) top += shown(fullB, t(cos[0].as), Math.max(nB, 6), igNameHTML(co, null)) + (cos[0].tick ? TICK : "");
       else { top += cos.length + " others"; pend = " (" + cos.map(function (g) { return esc(igName(char(g.who))); }).join(", ") + ")"; }
-    } else top += labeled(circle("avatar" + (m.story ? " story" : ""), c, a), m) + shown(fullA, t(m.nameAs), m.follow === "link" ? 20 : m.verified ? 24 : 27, igNameHTML(c, a)) + (m.verified ? TICK : "") + (m.locked ? LOCK : "");
+    } else top += labeled(circle("avatar" + (m.story ? " story" : ""), c, a), m) + (nameA = shown(fullA, t(m.nameAs), m.follow === "link" ? 20 : m.verified ? 24 : 27, igNameHTML(c, a))) + (m.verified ? TICK : "") + lockAfter(nameA);
     if (m.follow === "link") after('<span class="follow">Follow</span>');
     if (t(m.under)) after("<span>" + (m.song ? "&#9835; " : "") + esc(t(m.under)) + "</span>");
     if (pend) top += '<span class="hide">' + pend + "</span>";
@@ -1654,7 +1658,7 @@
     else if ((OLD_LIKES ? (m.likesLine || "count") === "count" : m.likesLine === "count") && (t(m.likes) || t(m.likesCount))) L.push('<p class="counts">' + esc(t(m.likesCount) || t(m.likes)) + " " + plural(t(m.likesCount) || m.likes, "like", "likes") + "</p>");
     // the name before the caption: from the profile, or typed
     if (t(m.text)) L.push('<p class="caption"><b>' + (t(m.capName) ? esc(t(m.capName)) : igNameHTML(c, a)) + "</b> " + igCaption(m.text) + (m.more ? (m.moreDots === false ? "" : "... ") + '<span class="ig-more">more</span>' : "") + "</p>");
-    if (m.viewAll && t(m.cmCount)) L.push('<p class="ig-view-all">View all ' + esc(t(m.cmCount)) + " comments</p>");
+    if (m.viewAll && t(m.cmCount)) L.push('<p class="ig-view-all">' + (t(m.cmCount) === "1" ? "View 1 comment" : "View all " + esc(t(m.cmCount)) + " comments") + "</p>");
     t(m.comments).split(/\n/).map(t).filter(Boolean).forEach(function (line) { L.push(igComment(line)); });
     if (t(m.time)) L.push('<p class="time">' + esc(t(m.time)) + "</p>");
     var open = b.type === "igone" ? '<div class="mob ig' + igCls(b) + ' post' + igTheme(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : '<div class="mob ig' + igCls(b) + ' post' + igTheme(b) + '">'; // a post in a feed has the feed's colours too
@@ -2209,7 +2213,7 @@
       return '<div class="' + cls + ' tog"><details class="rd-up"' + (o.rdVoted === "upvoted" ? " open" : "") + "><summary>" + RD_UP + '</summary></details><details class="rd-down"' + (o.rdVoted === "downvoted" ? " open" : "") + "><summary>" + RD_DOWN + "</summary></details>" +
         '<p class="count"><span class="off">' + esc(x[0]) + "</span>" + rdHide(" votes (") + '<span class="plus">' + esc(x[1]) + "</span>" + rdHide(" once upvoted, ") + '<span class="rd-minus">' + esc(x[2]) + "</span>" + rdHide(" once downvoted)") + "</p></div>";
     }
-    return '<p class="' + cls + (o.rdVoted ? " " + o.rdVoted : "") + '">' + RD_UP + '<span class="count">' + esc(t(o.rdN)) + "</span>" + rdHide(" votes" + (o.rdVoted ? ", " + o.rdVoted : "") + " ") + RD_DOWN + "</p>";
+    return '<p class="' + cls + (o.rdVoted ? " " + o.rdVoted : "") + '">' + RD_UP + '<span class="count">' + esc(t(o.rdN)) + "</span>" + rdHide(plural(o.rdN, " vote", " votes") + (o.rdVoted ? ", " + o.rdVoted : "") + " ") + RD_DOWN + "</p>";
   }
   // an embedded video, like the chapter's
   function rdFrame(v) { return v; } // every iframe now has its border and full screen from frameTag
@@ -2259,7 +2263,7 @@
       // the home feed: the post's own subreddit, the time and views, and a Join button
       var sub = t(m.rdPSub) || t(b.rdSub);
       top = [labeled(rdSubAv(m.rdPSubCol || b.rdSubCol, m.rdPSubIni || (t(m.rdPSub) ? "" : b.rdSubIni), sub), m),
-        '<span class="who"><b>r/' + esc(sub) + "</b>" + (m.rdSpace ? " " : "") + '<span class="detail">' + [esc(t(m.time)), t(m.views) ? esc(t(m.views)) + " views" : ""].filter(Boolean).join(" &#183; ") + "</span></span>"]
+        '<span class="who"><b>r/' + esc(sub) + "</b>" + (m.rdSpace ? " " : "") + '<span class="detail">' + [esc(t(m.time)), t(m.views) ? esc(t(m.views)) + plural(m.views, " view", " views") : ""].filter(Boolean).join(" &#183; ") + "</span></span>"]
         .concat(m.rdJoinBtn ? ['<span class="rd-btn">Join</span>'] : [], [RD_MENU]);
     } else if (where === "feed") top = ['<span class="who"><span class="detail">' + when + "</span></span>", RD_MENU];
     // a hidden dash keeps "r/hockey" and "u/..." apart with the style off (older HTML without it is kept as it was)
@@ -2271,7 +2275,7 @@
     L = L.concat(ind(rdMedia(m), 1));
     if (!m.rdNoStats) {
       L.push('  <div class="stats">', "    " + rdVotes("stat votes", m),
-        '    <p class="stat comments"><span class="ic ic-comment">&#128172;</span>' + (t(m.rdC) ? '<span class="count">' + esc(t(m.rdC)) + "</span>" + rdHide(" comments") : "") + "</p>",
+        '    <p class="stat comments"><span class="ic ic-comment">&#128172;</span>' + (t(m.rdC) ? '<span class="count">' + esc(t(m.rdC)) + "</span>" + rdHide(plural(m.rdC, " comment", " comments")) : "") + "</p>",
         m.rdAward ? '    <p class="stat award"><span class="ic ic-rd-award">&#127941;</span>' + rdHide(" Award") + "</p>" : '    <p class="stat crosspost"><span class="ic ic-rd-crosspost">&#8644;</span>' + rdHide(" Crosspost") + "</p>",
         '    <p class="stat share"><span class="ic ic-share">&#8618;</span>' + rdHide(" Share") + "</p>", "  </div>");
     }
@@ -2362,7 +2366,7 @@
     L = ['<div class="mob rd rd-feed app' + cls + bar + '">', '  <p class="header">', '    <span class="ic ic-back">&#8592;</span>', '    <span class="ic ic-search">&#128269;</span>',
       '    <span class="ic ic-share">&#8618;</span>', '    <span class="ic ic-menu">&#8942;</span>'].concat(rdBanner(b), ["  </p>", '  <div class="app-screen">']);
     if (b.rdAbout !== false) {
-      var det = [t(b.rdMembers) ? esc(t(b.rdMembers)) + " members" : "", t(b.rdOnline) ? '<span class="rd-online">' + esc(t(b.rdOnline)) + " online</span>" : ""].filter(Boolean).join(" &#183; ");
+      var det = [t(b.rdMembers) ? esc(t(b.rdMembers)) + plural(b.rdMembers, " member", " members") : "", t(b.rdOnline) ? '<span class="rd-online">' + esc(t(b.rdOnline)) + " online</span>" : ""].filter(Boolean).join(" &#183; ");
       L.push('    <div class="rd-about">', '      <p class="top">', "        " + labeled(rdSubAv(b.rdSubCol, b.rdSubIni, b.rdSub), b),
         '        <span class="who"><b>r/' + esc(t(b.rdSub)) + "</b>" + (det ? (b.rdNoDash ? "" : RD_DASH) + '<span class="detail">' + det + "</span>" : "") + "</span>");
       if (b.rdBtn) L.push('        <span class="rd-btn' + (b.rdBtn === "joined" ? ' joined">Joined' : '">Join') + "</span>");
@@ -2595,7 +2599,7 @@
     var me = char(b.pov), L = ['<div class="' + grBox(b, "gr-grid") + '">', '  <p class="mob-header">'];
     if (me) L.push("    " + labeled(circle("avatar", me, null), b));
     L.push('    <span class="msgbar"><span class="ic ic-gr-explore">&#128640;</span>Explore</span>');
-    if (t(b.grViews)) L.push('    <span class="gr-views"><span class="ic ic-gr-eye">&#128065;</span>' + grEsc(t(b.grViews)) + hid(" views") + "</span>");
+    if (t(b.grViews)) L.push('    <span class="gr-views"><span class="ic ic-gr-eye">&#128065;</span>' + grEsc(t(b.grViews)) + hid(plural(b.grViews, " view", " views")) + "</span>");
     L.push("  </p>");
     var fs = grFilters(b);
     if (b.grFilterBar !== false) L.push('  <p class="gr-filters"><span class="ic ic-gr-filter">&#9776;</span><span class="ic ic-gr-star">&#9733;</span>' + fs.map(function (f) { return "<span" + (f.on ? ' class="on"' : "") + ">" + grEsc(f.text) + "</span>"; }).join(fs.length > 1 ? hid(", ") : "") + "</p>");
@@ -3189,11 +3193,13 @@
       var to = above.filter(function (x) { return x.from === m.replyTo; }).pop() || above[above.length - 1], qc = to && char(to.from);
       if (qc) L.push('<p class="reply">Replying to <span class="fake-link">@' + esc(twHandle(qc, accOf(qc, to.acc, "tw"))) + "</span></p>");
     }
+    // (a padlock or grey line the profile draws for this account isn't written a second time)
+    var pd = m.locked || t(m.fan) ? twDraws(c, a, m, kind) : {};
     // a typed name sits in its own span, so a long one ends in "..."
     L.push('<p class="top">' + labeled(circle("avatar", c, a), m, false, false) + '<span class="hide"> </span><span class="who">' + (isProfile(c) ? twNameHTML(c, a) : m.nameSpan ? "<span>" + esc(nameOf(c)) + "</span>" : esc(nameOf(c))) +
       (m.verified ? ' <span class="tick ic ic-verified">&#10004;</span>' : "") + '</span> <span class="tw-handle">' + twHandleHTML(c, a) + "</span>" +
-      (m.locked ? ' <span class="lock ic ic-tw-lock">&#128274;</span>' : "") + (t(m.time) ? ' <span class="time">· ' + esc(t(m.time)) + "</span>" : "") +
-      (t(m.fan) ? ' <span class="tw-account-label">' + (fanMask(m) ? '<span class="ic ic-tw-fan">&#127917;</span> ' : "") + esc(t(m.fan)) + "</span>" : "") + (m.noLabel ? "" : profLabel(c, a)) + "</p>");
+      (m.locked && !pd.lock ? ' <span class="lock ic ic-tw-lock">&#128274;</span>' : "") + (t(m.time) ? ' <span class="time">· ' + esc(t(m.time)) + "</span>" : "") +
+      (t(m.fan) && !pd.label ? ' <span class="tw-account-label">' + (fanMask(m) ? '<span class="ic ic-tw-fan">&#127917;</span> ' : "") + esc(t(m.fan)) + "</span>" : "") + (m.noLabel ? "" : profLabel(c, a)) + "</p>");
     if (t(m.label)) L.push('<p class="tw-label">' + esc(t(m.label)) + "</p>");
     var lk = has(m, "hasLink") && twHasLink(m), tx = twWords(m, lk);
     if (tx) L.push((kind === "reply" ? "<p>" : '<p class="text">') + twText(tx) + "</p>");
@@ -3253,10 +3259,10 @@
       L.push(stat("shares", "", "share", 8943, "", "", "More"));
       return L.concat(["</div>"]);
     }
-    L.push(stat("comments", "", "reply", 128172, m.replies, "replies", "Reply"), stat("reposts", m.reposted ? " reposted" : "", "repost", 8644, m.reposts, "retweets", "Retweet"));
+    L.push(stat("comments", "", "reply", 128172, m.replies, plural(m.replies, "reply", "replies"), "Reply"), stat("reposts", m.reposted ? " reposted" : "", "repost", 8644, m.reposts, plural(m.reposts, "retweet", "retweets"), "Retweet"));
     if (m.likeClick) L.push('  <details class="stat likes tog"' + (m.liked ? " open" : "") + '><summary><span class="ic ic-tw-like">&#9825;</span>' +
       (!big && t(m.likes) ? '<span class="off"> ' + esc(t(m.likes)) + '</span><span class="hide"> likes (</span><span class="on"> ' + esc(bumpCount(m.likes)) + '</span><span class="hide"> once liked)</span>' : '<span class="hide"> Like</span>') + "</summary></details>");
-    else L.push(stat("likes", m.liked ? " liked" : "", "like", 9825, m.likes, "likes", "Like"));
+    else L.push(stat("likes", m.liked ? " liked" : "", "like", 9825, m.likes, plural(m.likes, "like", "likes"), "Like"));
     L.push(m.twcShare ? stat("shares", "", "share", 8679, "", "", "Share") : stat("shares", "", "mail", 9993, "", "", "Message"));
     return L.concat(["</div>"]);
   }
@@ -4922,8 +4928,12 @@
     var P = "blocks." + bi + ".msgs." + mi, h = [], c = char(m.from), era = igEra(b);
     // the old looks only offer what Instagram had then (anything already filled in stays, so it can be taken out)
     var e12 = era === "igc12", old = !!era;
+    // a padlock this account's profile draws by itself isn't offered a second time
+    var ia = c ? accOf(c, m.acc, "ig") : null, pd = c && !t(m.nameAs) && (m.noCut || Array.from(igName(c, ia)).length <= 20) ? igDraws(c, igNameSpan(igNameHTML(c, ia))) : {};
+    if (pd.lock && m.locked) { m.locked = false; m.noRepost = true; }
     h.push('<li class="fb-msg"><div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, options: castOptions() }) +
-      field(P + ".verified", "Verified", { type: "check" }) + (e12 && !m.story ? "" : field(P + ".story", "Story ring", { type: "check" })) + field(P + ".locked", "Private", { type: "check" }) + rowTools(bi, mi, m, true) + "</div>");
+      field(P + ".verified", "Verified", { type: "check" }) + (e12 && !m.story ? "" : field(P + ".story", "Story ring", { type: "check" })) + (pd.lock ? "" : field(P + ".locked", "Private", { type: "check", re: true })) + rowTools(bi, mi, m, true) + "</div>");
+    if (pd.lock) h.push('<p class="hint">Private: this account\'s profile already shows the padlock.</p>');
     if (m.open) {
       h.push('<div class="fb-extras">' + accField(P + ".acc", c, "ig"));
       h.push('<h4 class="fb-h">The account line</h4><div class="fb-grid"><div>' +
@@ -4960,7 +4970,7 @@
       h.push('<h4 class="fb-h">Buttons and likes</h4>' + field(P + ".noStats", "Buttons (heart, comment, share and save)", { type: "check", re: true, inv: true }) + (m.noStats || e12 ? "" : field(P + ".noSave", "Save button", { type: "check", inv: true })) + '<div class="fb-grid"><div>' +
         field(P + ".likes", "Likes", { ph: "2,431" }) + field(P + ".likeClick", "Clickable like", { type: "check", re: true }) +
         field(P + ".liked", m.likeClick !== false ? "Already liked" : "Liked", { type: "check" }) + "</div><div>" +
-        field(P + ".cmCount", "Comments", { ph: "84" }) + "</div>" + (old && !t(m.reposts) ? "" : "<div>" + field(P + ".reposts", "Reposts", { ph: "12" }) + (old || m.locked ? "" : field(P + ".noRepost", "Faded repost button", { type: "check" })) + "</div>") +
+        field(P + ".cmCount", "Comments", { ph: "84" }) + "</div>" + (old && !t(m.reposts) ? "" : "<div>" + field(P + ".reposts", "Reposts", { ph: "12" }) + (old || m.locked && !pd.lock ? "" : field(P + ".noRepost", "Faded repost button", { type: "check" })) + "</div>") +
         (e12 && !m.saved ? "" : "<div>" + field(P + ".saved", "Already saved", { type: "check" }) + "</div>") + "</div>");
       if (!m.likesLine) m.likesLine = OLD_LIKES ? "count" : "none";
       h.push(field(P + ".likesLine", "Line under the buttons", { type: "select", re: true, options: old ? [["count", "The number of likes"]].concat(!e12 || m.likesLine === "faces" ? [["faces", "Liked by, with faces"]] : [], [["none", "Nothing"]]) :
@@ -5000,6 +5010,9 @@
     if (twcYear(b)) return twcTweetRow(b, bi, m, mi);
     // in the order the tweet shows them: who it's replying to and the name line, then the words and what's added to them, then the date and the buttons
     var P = "blocks." + bi + ".msgs." + mi, h = [], thread = b.type === "twthread", c = char(m.from), old = b.era === "tw2020";
+    // what this account's profile draws by itself (its padlock, its grey line): those aren't offered a second time
+    var pd = c ? twDraws(c, accOf(c, m.acc, "tw"), m, thread && mi > 0 ? "reply" : "main") : {};
+    if (pd.lock && m.locked) { m.locked = false; m.noRepost = true; }
     h.push('<li class="fb-msg' + (thread && mi === 0 ? " out" : "") + '">');
     if (thread) h.push('<p class="hint"><b>' + (mi === 0 ? "The tweet" : "Reply") + "</b></p>");
     if (thread && mi > 0) {
@@ -5011,12 +5024,13 @@
     }
     h.push('<div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, options: castOptions() }) +
       // picked a lot, so they sit on the top row rather than in the extras
-      field(P + ".verified", "Verified", { type: "check" }) + field(P + ".locked", "Private", { type: "check", re: true }) +
+      field(P + ".verified", "Verified", { type: "check" }) + (pd.lock ? "" : field(P + ".locked", "Private", { type: "check", re: true })) +
       field(P + ".time", "", { ph: "2h", cls: "fb-time" }) + rowTools(bi, mi, m, true) + "</div>");
+    if (pd.lock) h.push('<p class="hint">Private: this account\'s profile already shows the padlock.</p>');
     if (m.open) {
       if (m.fanMask === undefined) m.fanMask = fanMask(m);
       h.push('<div class="fb-extras">' + accField(P + ".acc", c, "tw") +
-        field(P + ".fan", "Grey line under the name", { ph: "Fan account" }) + field(P + ".fanMask", "Fan account mask", { type: "check" }) +
+        (pd.label ? '<p class="hint">Grey line under the name: this account\'s profile already shows one.</p>' : field(P + ".fan", "Grey line under the name", { ph: "Fan account" }) + field(P + ".fanMask", "Fan account mask", { type: "check" })) +
         field(P + ".label", "Grey label", {}) + "</div>");
     }
     h.push(field(P + ".text", "", { type: "area", rows: 2, ph: "What's happening? #hashtags and @mentions go blue by themselves" }) + twCountLine(P, m));
@@ -5036,7 +5050,7 @@
       // the buttons along the bottom
       h.push('<p class="hint">Buttons along the bottom (leave a number empty for a button with no count):</p><div class="fb-grid"><div>' +
         field(P + ".replies", "Replies", { ph: "10" }) + "</div><div>" +
-        (m.locked ? '<p class="hint">Reposts: faded out, because private tweets can\'t be reposted</p>' :
+        (m.locked && !pd.lock ? '<p class="hint">Reposts: faded out, because private tweets can\'t be reposted</p>' :
           field(P + ".reposts", old ? "Retweets" : "Reposts", { ph: "580" }) + field(P + ".reposted", old ? "Retweeted" : "Reposted", { type: "check" }) +
           field(P + ".noRepost", "Faded repost button", { type: "check", re: true })) + "</div><div>" +
         field(P + ".likes", "Likes", { ph: "2,614" }) + field(P + ".likeClick", "Clickable like", { type: "check", re: true }) +
@@ -6236,7 +6250,7 @@
         if (where === "feed") {
           m.rdHome = true; m.rdSpace = Array.prototype.some.call(who.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue === " "; });
           m.rdPSub = sub === t(b.rdSub) ? "" : sub; m.rdPSubCol = col === t(b.rdSubCol) ? "" : col; m.rdPSubIni = ini === (t(m.rdPSub) ? sub.charAt(0).toUpperCase() : t(b.rdSubIni) || sub.charAt(0).toUpperCase()) ? "" : ini;
-          var dp = det.textContent.split(" · "); m.time = dp[0] || ""; if (dp[1]) m.views = dp[1].replace(/ views$/, "");
+          var dp = det.textContent.split(" · "); m.time = dp[0] || ""; if (dp[1]) m.views = dp[1].replace(/ views?$/, "");
           if (is(tk[0], "span.rd-btn")) { tk.shift(); m.rdJoinBtn = true; }
         } else {
           if (b.rdSub === undefined || b.rdSub === "") { b.rdSub = sub; b.rdSubCol = col; b.rdSubIni = ini === sub.charAt(0).toUpperCase() ? "" : ini; }
@@ -6318,7 +6332,7 @@
         b.rdSub = aw.querySelector("b").textContent.replace(/^r\//, ""); b.rdSubCol = (at[0].className.match(/colour(\d+)/) || [])[1] || "";
         b.rdSubIni = at[0].textContent === b.rdSub.charAt(0).toUpperCase() ? "" : at[0].textContent;
         b.rdNoDash = !!ad && !rdDashed(aw.querySelector("b"));
-        if (ad) { var mt = ad.cloneNode(true), on = mt.querySelector(".rd-online"); if (on) { b.rdOnline = on.textContent.replace(/ online$/, ""); on.remove(); } b.rdMembers = mt.textContent.replace(/ members( · )?$/, "").replace(/ · $/, ""); }
+        if (ad) { var mt = ad.cloneNode(true), on = mt.querySelector(".rd-online"); if (on) { b.rdOnline = on.textContent.replace(/ online$/, ""); on.remove(); } b.rdMembers = mt.textContent.replace(/ members?( · )?$/, "").replace(/ · $/, ""); }
         b.rdBtn = at[2] ? (at[2].classList.contains("joined") ? "joined" : "join") : "";
         var ds = ab.querySelector(".rd-desc"); b.rdDesc = ds ? ds.textContent : "";
       }
@@ -9176,16 +9190,29 @@
     HIDE_RULES[c.id] = { css: css, rules: rules };
     return rules;
   }
+  // the last run's added words, by name or handle span (in the order they come)
+  var HIDE_LAST = { more: [] }, HIDE_MORE = {};
+  function hideWant(cls) { return /(^| )(name|handle)( |$)/.test(cls) && /(^| )pfp-[a-z0-9-]/.test(cls); }
+  function hideEls(box) { return Array.prototype.filter.call(box.querySelectorAll('span[class*="pfp-"]'), function (el) { var f = el.firstChild; return hideWant(el.className) && f && f.nodeType === 1 && f.tagName === "SPAN" && f.className === "hide" && f.children.length === 0; }); }
+  // what a profile draws by itself on a post's name line: its padlock, and its grey Twitter/X line
+  function profDraws(lineHTML) { hideFix(lineHTML); var mo = HIDE_LAST.more || [], all = mo.join(""); return { lock: all.indexOf(" (private account)") >= 0, label: all.replace(/ \(private account\)/g, "") !== "" }; }
+  function twDraws(c, a, m, kind) {
+    if (!isProfile(c)) return {};
+    return profDraws('<div class="mob ' + (kind === "reply" ? "tw-reply" : "tw") + '"><p class="top"><span class="who">' + twNameHTML(c, a) + '</span> <span class="tw-handle">' + twHandleHTML(c, a) + "</span>" +
+      (t(m.time) ? ' <span class="time">· 1h</span>' : "") + (m.noLabel ? "" : profLabel(c, a)) + "</p></div>");
+  }
+  function igDraws(c, nameH) { return isProfile(c) && nameH.indexOf('<span class="handle ') >= 0 ? profDraws('<div class="mob ig"><p class="top">' + nameH + "</p></div>") : {}; }
   function hideFix(html) {
+    HIDE_LAST = { more: [] };
     if (html.indexOf('<span class="hide">') < 0 || html.indexOf("pfp-") < 0) return html;
     var bySlug = {}, any = false;
     S.cast.forEach(function (c) { if (isProfile(c)) { var r = hideRules(c); if (r.length || r.locks.length || r.labels.length) { bySlug[slugOf(c)] = r; any = true; } } });
     if (!any) return html;
     var key = html + "\u0000" + Object.keys(bySlug).map(function (k) { return k + ":" + HIDE_RULES[S.cast.filter(function (c) { return isProfile(c) && slugOf(c) === k; })[0].id].css.length; }).join(",");
-    if (key in HIDE_DONE) return HIDE_DONE[key];
-    var SPAN = /(<span class="([^"]*)"><span class="hide">)([^<]*)(<\/span>)/g, want = function (cls) { return /(^| )(name|handle)( |$)/.test(cls) && /(^| )pfp-[a-z0-9-]/.test(cls); };
+    if (key in HIDE_DONE) { HIDE_LAST = { more: HIDE_MORE[key] || [] }; return HIDE_DONE[key]; }
+    var SPAN = /(<span class="([^"]*)"><span class="hide">)([^<]*)(<\/span>)/g, want = hideWant;
     var box = document.createElement("div"); box.id = "workskin"; box.innerHTML = html;
-    var els = Array.prototype.filter.call(box.querySelectorAll('span[class*="pfp-"]'), function (el) { var f = el.firstChild; return want(el.className) && f && f.nodeType === 1 && f.tagName === "SPAN" && f.className === "hide" && f.children.length === 0; });
+    var els = hideEls(box);
     var i = 0, n = 0; html.replace(SPAN, function (all, a, cls) { if (want(cls)) n++; return all; });
     // what the profile draws beside a name that readers with the style off can't see, said in words after the typed copy:
     // " (private account)" after a handle with its padlock, and the Twitter/X line after the name, like " (parody account)".
@@ -9225,8 +9252,8 @@
       var pre = (old.match(/^(@|u\/)/) || [""])[0];
       return a + pre + esc((pre && shown.indexOf(pre) === 0 ? shown.slice(pre.length) : shown) + add) + z;
     });
-    if (++HIDE_N > 400) { HIDE_DONE = {}; HIDE_N = 0; }
-    HIDE_DONE[key] = out;
+    if (++HIDE_N > 400) { HIDE_DONE = {}; HIDE_MORE = {}; HIDE_N = 0; }
+    HIDE_DONE[key] = out; HIDE_MORE[key] = more; HIDE_LAST = { more: more };
     return out;
   }
   // pov-<someone> on a box's top line, for any app that doesn't set it itself (for rules in a profile's Extra additions)
@@ -9321,8 +9348,34 @@
   // the typed copy inside a profile's name, handle or flair is only for readers with the style off: the profile says what it is.
   // HTML whose copy is different (made with an older profile, or before an alt or account's own name was used) still reads
   var PROF_HIDE_RE = /(<span class="(?:name|handle|label)(?: [a-z0-9-]+)* pfp-[a-z0-9-]+(?: [a-z0-9-]+)*">)<span class="hide">[^<]*<\/span>/g;
+  var ONE_WORDS = { replies: "reply", retweets: "retweet", likes: "like", comments: "comment", votes: "vote", views: "view", members: "member" };
+  var ONE_RE = /((?:^|[> ])1(?:<\/span>)?<span class="hide"> )(replies|retweets|likes|comments|votes|views)(?=[<, ])/g;
+  function dupOff(html) {
+    if (html.indexOf("pfp-") < 0 || !/class="(lock |tw-account-label")/.test(html)) return html;
+    var box = document.createElement("div"); box.innerHTML = html;
+    var typed = Array.prototype.slice.call(box.querySelectorAll(".lock:not([class*=pfp-]), .tw-account-label:not([class*=pfp-])")); if (!typed.length) return html;
+    var recs = typed.map(function (x) {
+      var pv = x.previousSibling, sp = pv && pv.nodeType === 1 && pv.className === "hide" && pv.textContent === " " && x.classList.contains("ic-lock") ? pv : null;
+      var r = { x: x, sp: sp, par: x.parentNode, next: x.nextSibling, lock: x.classList.contains("lock") };
+      if (sp) sp.remove(); x.remove(); return r;
+    });
+    hideFix(box.innerHTML);
+    var more = HIDE_LAST.more || [], els = hideEls(box), gone = 0;
+    recs.reverse().forEach(function (r) {
+      var line = r.par.closest("p") || r.par;
+      var dup = els.some(function (el, k) { return more[k] && line.contains(el) && (r.lock ? / \(private account\)/.test(more[k]) : !!more[k].replace(" (private account)", "")); });
+      if (dup) { gone++; return; }
+      r.par.insertBefore(r.x, r.next); if (r.sp) r.par.insertBefore(r.sp, r.x);
+    });
+    return gone ? box.innerHTML : html;
+  }
   function tickless(b, x, old) {
     x = x.replace(PROF_HIDE_RE, '$1<span class="hide"></span>');
+    // (a count of 1 used to say "1 replies": now it's "1 reply", and the older words still read)
+    x = x.replace(ONE_RE, function (all, a, w) { return a + ONE_WORDS[w]; }).replace(/>View all 1 comments</g, ">View 1 comment<");
+    if (isRd(b)) x = x.replace(/(^|[>; ])1 (views|members)(?=[<& ]|$)/g, function (all, a, w) { return a + "1 " + ONE_WORDS[w]; });
+    // (and a padlock or grey line typed on a post whose profile draws its own: the profile's is the one kept)
+    if (/^(tw|ig)/.test(b.type)) x = dupOff(x);
     // (the hidden name on the typing dots used to be the profile's own name, where it's now the one the phone's owner has them saved as)
     if (b.type === "imsg" || b.type === "wa") x = x.replace(/<span class="hide"><em>[^<]*<\/em> is typing\.\.\.<\/span>/g, '<span class="hide"><em></em> is typing...</span>');
     // (and Reddit's hidden "replying to" line, which repeats the name of the comment above)
