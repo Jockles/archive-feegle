@@ -1471,6 +1471,29 @@
 
 <p>The <code>hide</code> span keeps the name and "Active now" apart for readers with the workskin off.</p>
 
+<details>
+<summary>Options: a group picture</summary>
+
+<p>A group chat's header works the same way: one <code>avatar</code> span after the back arrow, with the group's name in <code>chat-name</code>. It takes a picture, initials with a colour, an empty grey circle, or a profile (see <a href="core.html#adding-characters">Adding Profiles and One-Off Characters</a>):</p>
+
+<div class="mob fbm">
+  <p class="mob-header">
+    <span class="back"><span class="ic ic-back">&#8592;</span></span>
+    <span class="avatar"><span class="hide">Profile picture </span><span class="pfp"><img class="landscape" src="https://images.squidge.org/images/2026/12/07/waterlily.jpg" alt="Group picture: a close-up photo of a water lily"></span></span><span class="hide">, </span>
+    <span class="chat-name">Book club<span class="hide"> - </span><small>Active 5m ago</small></span>
+    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;&lt;span class="pfp"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/07/waterlily.jpg" alt="Group picture: a close-up photo of a water lily"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+  &lt;span class="chat-name"&gt;Book club&lt;span class="hide"&gt; - &lt;/span&gt;&lt;small&gt;Active 5m ago&lt;/small&gt;&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+</details>
+
 <h4 id="s26-4-3">26.4.3 Messages</h4>
 
 <p>The messages go in a <code>mob-body</code> div. Each one is a <code>msg</code> div, with <code>in</code> for a message the point of view (POV) character got, grey on the left, or <code>out</code> for one they sent, blue on the right. The words go in a <code>&lt;p&gt;</code> inside it, starting with the speaker's name in a <code>hide</code> span, the same as WhatsApp (see <a href="core.html#s2-2-1">Who's Talking</a>):</p>
