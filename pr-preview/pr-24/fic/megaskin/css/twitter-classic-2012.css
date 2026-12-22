@@ -18,7 +18,9 @@
 #workskin .twc12 .who>span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #workskin .twc12 .who>.ic{flex:0 100000 auto;margin-top:0.15em;background-position:left center}
 #workskin .twc12 .tw-handle{flex:0 100000 auto;min-width:0;margin-left:0.3em;overflow:hidden;text-overflow:ellipsis}
-#workskin .twc12 .time{flex:none}
+/* the time stays in the row, in the top right corner, so a long handle is cut off with "..." before it */
+#workskin .twc12 .top{padding-right:0}
+#workskin .twc12 .time{position:static;flex:none;margin-left:auto;padding-left:0.4em;line-height:1.4}
 /* the picture: a square with slightly rounded corners. Initials, a picture tag in a pfp span, or a profile. */
 #workskin .twc12 .avatar{display:flex;position:absolute;top:0.75em;left:0.8em;align-items:center;justify-content:center;width:48px;height:48px;line-height:1;border-radius:5px;overflow:hidden;background-color:#ccd6dd;color:#000000;font-size:0.9em;font-weight:bold}
 /* the core makes profile pictures round: square them off again */
