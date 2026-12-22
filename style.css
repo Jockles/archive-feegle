@@ -275,8 +275,9 @@ h6 { font-size: 1.1em; }
 .fic code { font-family: Consolas, Monaco, "Courier New", monospace; }
 /* long addresses in inline code wrap on phones instead of making the page scroll sideways */
 .fic :not(pre) > code { overflow-wrap: anywhere; }
-.fic details { margin: 10px 0; }
-.fic summary { cursor: pointer; color: var(--link); }
+/* the tutorial's own folds; never the folds inside a skin example (.mob), so those look the way they do on AO3 */
+.fic details:not(:where(#workskin .mob details)) { margin: 10px 0; }
+.fic summary:not(:where(#workskin .mob summary)) { cursor: pointer; color: var(--link); }
 
 img, video { max-width: 100%; height: auto; }
 
