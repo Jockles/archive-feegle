@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="tutorial.css?v=17">
+  <!-- the skin files the builder reads; the site build keeps their ?v= in step with the published skin -->
+  <link rel="prefetch" href="megaskin.css?v=e7beca37" id="sb-skin-file">
+  <link rel="prefetch" href="css/example-profiles.css?v=f29e1a01" id="sb-examples-file">
   <style>
     .sb { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
     .sb-form, .sb-out { flex: 1 1 380px; min-width: 0; }
@@ -60,9 +63,9 @@
   <div class="tut-intro">
     <div>
     <p>Tick the apps you want, paste in any profiles, and this puts together a work skin with only those apps and only your characters. The core is always in, because every app needs it.</p>
-    <p>The tutorial's example profiles (Stan, Rose, Ilya and the rest) aren't part of the skin, so it only has your own characters. Want them for testing? Tick 'Include the example profiles' below, or get them from their own file: <a href="css/example-profiles.css">example-profiles.css</a>.</p>
+    <p>The tutorial's example profiles (Stan, Rose, Ilya and the rest) aren't part of the skin, so it only has your own characters. Want them for testing? Tick 'Include the example profiles' below, or get them from their own file: <a href="css/example-profiles.css?v=f29e1a01">example-profiles.css</a>.</p>
     <p>Nothing you paste leaves your browser. When you're done, copy the skin or download it, and paste it into the CSS box of a work skin on AO3.</p>
-    <p>Don't need your own profiles yet? The <a href="megaskin.css">full megaskin</a> and the <a href="css/core.css">core on its own</a> have none in them.</p>
+    <p>Don't need your own profiles yet? The <a href="megaskin.css?v=e7beca37">full megaskin</a> and the <a href="css/core.css">core on its own</a> have none in them.</p>
     </div>
     <aside class="tut-box">
       <p><button type="button" class="tut-btn" data-tutorial>Tutorial</button> <button type="button" class="tut-btn" data-helptext>Help text</button></p>
@@ -237,8 +240,9 @@ Tutorial([
 
   // the apps are read from the skin's own start lines, so new ones show up here by themselves
   // the example profiles are in their own file, for the tick that adds them
-  var exCSS = fetch("css/example-profiles.css", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }, function () { return ""; });
-  fetch("megaskin.css", { cache: "no-cache" }).then(function (r) { return r.text(); }).then(function (t) { return exCSS.then(function (ex) { return [t, ex]; }); }).then(function (tt) {
+  var fileOf = function (id, plain) { var l = document.getElementById(id); return (l && l.getAttribute("href")) || plain; };
+  var exCSS = fetch(fileOf("sb-examples-file", "css/example-profiles.css"), { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }, function () { return ""; });
+  fetch(fileOf("sb-skin-file", "megaskin.css"), { cache: "no-cache" }).then(function (r) { return r.text(); }).then(function (t) { return exCSS.then(function (ex) { return [t, ex]; }); }).then(function (tt) {
     var t = tt[0];
     SK = MS.read(t, tt[1]);
     PARTS = SK.parts;
