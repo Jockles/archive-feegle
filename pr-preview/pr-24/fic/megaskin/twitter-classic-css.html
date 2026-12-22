@@ -168,13 +168,22 @@
   border-radius: 5px;
 }
 
+/* the name line: the name and handle, then the time pushed to the far end */
+#workskin .twc12 .top {
+  display: flex;
+  align-items: flex-start;
+  padding-right: 0;
+}
+
 #workskin .twc12 .time {
-  position: absolute;
-  top: 0.75em;
-  right: 0.8em;
+  position: static;
+  flex: none;
+  margin-left: auto;
+  padding-left: 0.4em;
+  line-height: 1.4;
 }</code></pre>
 
-<p>The big left padding on the tweet leaves an empty column down the side, and the picture is pulled out of the line with <code>position: absolute</code> and pinned into it. The time is pinned into the top right corner the same way, and the name line has some padding on the right so a long name never runs underneath it.</p>
+<p>The big left padding on the tweet leaves an empty column down the side, and the picture is pulled out of the line with <code>position: absolute</code> and pinned into it. The time sits at the end of the name line instead: the line is a flex row, and <code>margin-left: auto</code> pushes the time to the far right. <code>flex: none</code> stops the time ever shrinking, so a long name or handle ends in "..." before it rather than running underneath.</p>
 
 <details>
 <summary>Options: rounder or squarer pictures</summary>
