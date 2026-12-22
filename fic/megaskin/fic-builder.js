@@ -1638,7 +1638,8 @@
     else btns.push(igStat("heart", m.likes, m.liked ? " liked" : ""));
     btns.push(igStat("comment", m.cmCount));
     // a private post can't be reposted, so its repost button is faded out
-    if (m.locked) btns.push(t(m.reposts) ? igStat("repost", m.reposts, " locked") : IG_LOCKED);
+    // (noRepost: the same with no padlock written, for an account whose profile draws its own)
+    if (m.locked || m.noRepost) btns.push(t(m.reposts) ? igStat("repost", m.reposts, " locked") : IG_LOCKED);
     else if (t(m.reposts)) btns.push(igStat("repost", m.reposts));
     // 2012-16 had no share or save buttons, so they're left out there unless the post was given them
     var e12 = igEra(b) === "igc12";
@@ -3212,9 +3213,10 @@
     if (b.type === "twone") return tweets.join("\n\n"); // each tweet in its own box, not in a feed
     // the X app screen: the pov character's picture and the logo, then the tabs, then the tweets
     var me = char(b.pov) || S.cast[0], old = b.era === "tw2020";
-    var L = ['<div class="tw-feed app' + (old ? " twc20" : "") + (b.povCls && isProfile(me) ? " pov-" + slugOf(me) : "") + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '  <div class="app-screen">',
-      '  <p class="header">' + (me ? labeled(circle("tw-me", me), b) + " " : "") + '<span class="logo">' + (old ? "Twitter" : "X") + "</span></p>"];
-    if (!old) L.push('  <p class="tabs"><span class="tab on">For you<span class="tw-drop"></span></span> <span class="tab">Following</span>' +
+    var L = ['<div class="tw-feed app' + (old ? " twc20" : "") + (b.povCls && isProfile(me) ? " pov-" + slugOf(me) : "") + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '  <div class="app-screen">'];
+    var bar = b.twTop !== "none"; // the top bar can be left off: just the tweets on the phone screen
+    if (bar) L.push('  <p class="header">' + (me ? labeled(circle("tw-me", me), b) + " " : "") + '<span class="logo">' + (old ? "Twitter" : "X") + "</span></p>");
+    if (bar && !old) L.push('  <p class="tabs"><span class="tab on">For you<span class="tw-drop"></span></span> <span class="tab">Following</span>' +
       t(b.tabs).split(/\n/).map(t).filter(Boolean).map(function (x) { return ' <span class="tab">' + esc(x) + "</span>"; }).join("") + ' <span class="add">+</span></p>');
     return L.concat(ind(tweets.join("\n\n").split("\n"), 1)).concat(["  </div>", "</div>"]).join("\n").replace(/\n  \n/g, "\n\n");
   }
@@ -3513,6 +3515,7 @@
     "blocks.N.msgs.N.vTitle:tw": "The video's title, for readers using a screen reader.",
     "blocks.N.msgs.N.vDesc:tw": "What happens in the video, for readers who can't play it.",
     "blocks.N.pov:tw": "Whose phone it is. Their picture goes in the top corner.",
+    "blocks.N.twTop": "The bar along the top of the phone, with the phone owner's picture and the logo. 'None' leaves it and the tabs off, so the phone shows only the tweets.",
     "blocks.N.tabs:tw": "The tabs along the top are 'For you' and 'Following'. Add any communities after them, one per line.",
     "blocks.N.script:tw": "One tweet per line: the name, a colon, then the tweet, like 'Zim: Reminder to everyone...'. Then press 'Add these tweets'.",
     "blocks.N.msgs.N.from:tw": "Who posted it, then how long ago, like '2h' or 'Jan 3'. The big box is the tweet: #hashtags and @mentions turn blue. 'Extras' has more.",
@@ -3560,6 +3563,7 @@
     "blocks.N.msgs.N.fanMask:tw": "The little theatre mask X puts before 'Fan account'. Only tick it when the grey line says 'Fan account'.",
     "blocks.N.msgs.N.label:tw": "A small grey line above the tweet, like 'Promoted', 'Holster Retweeted', or 'Only people in @name's Twitter Circle can see this Tweet'.",
     "blocks.N.msgs.N.reposted:tw": "Turns the repost button green, as if the phone owner has reposted it.",
+    "blocks.N.msgs.N.noRepost:ig": "Fades out the repost button, for a post that can't be reposted, like one from a private account whose profile draws its padlock.",
     "blocks.N.msgs.N.noRepost:tw": "Fades out the repost button, like on a Twitter Circle tweet, which can't be reposted.",
     // Tumblr
     "blocks.N.scroll:tb": "For a long post or dashboard. 'Scroll inside the phone' keeps it phone-sized and readers scroll. 'Show it all' makes it as long as it needs to be.",
@@ -4956,7 +4960,7 @@
       h.push('<h4 class="fb-h">Buttons and likes</h4>' + field(P + ".noStats", "Buttons (heart, comment, share and save)", { type: "check", re: true, inv: true }) + (m.noStats || e12 ? "" : field(P + ".noSave", "Save button", { type: "check", inv: true })) + '<div class="fb-grid"><div>' +
         field(P + ".likes", "Likes", { ph: "2,431" }) + field(P + ".likeClick", "Clickable like", { type: "check", re: true }) +
         field(P + ".liked", m.likeClick !== false ? "Already liked" : "Liked", { type: "check" }) + "</div><div>" +
-        field(P + ".cmCount", "Comments", { ph: "84" }) + "</div>" + (old && !t(m.reposts) ? "" : "<div>" + field(P + ".reposts", "Reposts", { ph: "12" }) + "</div>") +
+        field(P + ".cmCount", "Comments", { ph: "84" }) + "</div>" + (old && !t(m.reposts) ? "" : "<div>" + field(P + ".reposts", "Reposts", { ph: "12" }) + (old || m.locked ? "" : field(P + ".noRepost", "Faded repost button", { type: "check" })) + "</div>") +
         (e12 && !m.saved ? "" : "<div>" + field(P + ".saved", "Already saved", { type: "check" }) + "</div>") + "</div>");
       if (!m.likesLine) m.likesLine = OLD_LIKES ? "count" : "none";
       h.push(field(P + ".likesLine", "Line under the buttons", { type: "select", re: true, options: old ? [["count", "The number of likes"]].concat(!e12 || m.likesLine === "faces" ? [["faces", "Liked by, with faces"]] : [], [["none", "Nothing"]]) :
@@ -5714,7 +5718,8 @@
         (b.type === "twfeed" ? "<div>" + field(P + ".pov", "Whose phone is it? (their picture goes at the top)", { type: "select", options: castOptions() }) + "</div>" : "") + "</div>");
       if (b.type === "twfeed" && isProfile(char(b.pov))) h.push(field(P + ".povCls", "Use the names and pictures saved on this phone (from the profiles)", { type: "check" }));
       if (twcYear(b)) h.push(twcSettings(b, i));
-      else if (b.type === "twfeed" && b.era !== "tw2020") h.push(grp(b, P, "grpTop", "Top bar", field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }), t(b.tabs)));
+      else if (b.type === "twfeed") h.push(grp(b, P, "grpTop", "Top bar", field(P + ".twTop", "Top bar", { type: "select", re: true, options: [["", "Shown"], ["none", "None"]] }) +
+        (b.era !== "tw2020" && b.twTop !== "none" ? field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }) : ""), t(b.tabs) || b.twTop === "none"));
     }
     if (!chat && b.type !== "grprof") h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: juniors (uses Luca's alt-juniors here)" }) + povAnyField(b, P), t(b.altPics) || b.povAny));
     var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : /^tb/.test(b.type) ? tbRow : /^fb/.test(b.type) ? fbRow : isRd(b) ? rdRow : b.type === "grgrid" ? grRow : tweetRow;
@@ -7547,9 +7552,9 @@
     var ks = kids(el), sc = ks.shift(); if (!is(sc, "div.app-screen")) no();
     var inner = kids(sc), me = null;
     if (app) {
-      var top = inner.shift(); if (!is(top, "p.header")) no();
-      me = top.querySelector(".tw-me");
-      if (is(inner[0], "p.tabs")) b.tabs = Array.prototype.slice.call(inner.shift().querySelectorAll(".tab")).slice(2).map(function (x) { return x.textContent; }).join("\n");
+      var top = is(inner[0], "p.header") ? inner.shift() : null;
+      if (top) me = top.querySelector(".tw-me"); else b.twTop = "none";
+      if (top && is(inner[0], "p.tabs")) b.tabs = Array.prototype.slice.call(inner.shift().querySelectorAll(".tab")).slice(2).map(function (x) { return x.textContent; }).join("\n");
       inner.forEach(function (d) { if (!is(d, "div.mob.tw")) no(); b.msgs.push(tweetBack(b, d, "feed")); });
       // whose phone: a profile from its class, or whoever has that picture
       var ms = me && slugIn(me);
@@ -7807,7 +7812,7 @@
       else if (!is(x, "p.stat")) no();
       else if (x.querySelector(".ic-heart")) { m.likeClick = false; m.liked = x.classList.contains("liked"); m.likes = num(); }
       else if (x.querySelector(".ic-comment")) m.cmCount = num();
-      else if (x.querySelector(".ic-repost")) m.reposts = num();
+      else if (x.querySelector(".ic-repost")) { m.reposts = num(); if (x.classList.contains("locked") && !m.locked) m.noRepost = true; }
       else if (!x.querySelector(".ic-share")) no();
     });
     if (is(ks[0], "p.counts")) {
@@ -10151,7 +10156,7 @@
   }
   // each kind's own settings (the line under the name, the message box, the app screen...) are kept aside,
   // so switching back gets them again
-  var SWITCH_OWN = ["sub", "bar", "app", "header", "headPic", "gpHead", "gpTwo", "faces", "tick", "chan", "typers", "nav", "badge", "tabs", "top", "igStories", "myStory", "stories", "era", "povCls", "headSet", "dcCall"];
+  var SWITCH_OWN = ["sub", "bar", "app", "header", "headPic", "gpHead", "gpTwo", "faces", "tick", "chan", "typers", "nav", "badge", "tabs", "top", "twTop", "igStories", "myStory", "stories", "era", "povCls", "headSet", "dcCall"];
   function switchBlock(b, to) {
     var from = b.type, kept = b.kept || (b.kept = {}), fresh = newBlock(to);
     kept[from] = {};
