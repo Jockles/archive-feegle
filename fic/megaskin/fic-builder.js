@@ -635,13 +635,20 @@
     if (!o.length) return "Someone";
     return isProfile(o[0]) ? profileName(o[0]) : esc(nameOf(o[0]));
   }
+  // two members' pictures, overlapping, at the top of a group (Instagram DMs, iMessage and Messenger)
+  function twoFaces(b) {
+    var f = b.group && b.gpTwo ? igdmFaces(b) : [];
+    return f.length === 2 ? labeled('<span class="avatars">' + circle("avatar", f[0], null) + circle("avatar", f[1], null) + "</span>", b, true) : "";
+  }
   function mobHead(b) {
     // iMessage can have the other person's picture above their name (one-to-one chats only)
     // (a group shows the group's own picture there, when it has one)
-    var o = b.type !== "imsg" ? [] : b.group ? (b.gpHead ? [groupPic(b)] : []) : b.headPic ? others(b) : [];
+    var two = b.type === "imsg" ? twoFaces(b) : "";
+    var o = b.type !== "imsg" || two ? [] : b.group ? (b.gpHead ? [groupPic(b)] : []) : b.headPic ? others(b) : [];
     var pic = !o.length ? "" : isProfile(o[0]) || picUrl(o[0].pic) ? labeled(circle("avatar", o[0]), b) :
       // initials: in their colour (older chats had a plain grey circle, and keep it)
       labeled(b.headGrey && !b.group ? '<span class="avatar">' + esc(initials(o[0])) + "</span>" : circle("avatar", o[0]), b, false, false) + '<span class="hide"> </span>';
+    if (two) pic = two;
     return '<p class="mob-header">' + pic + headTitle(b) + '<span class="hide"> - </span>' +
       (b.sub.trim() ? "<span>" + esc(b.sub.trim()) + "</span>" : "") + "</p>";
   }
@@ -717,12 +724,14 @@
       // talking as an alt or an extra account: its name, and its class on this message's name
       var as = msgAs(c, m, "imsg"), start = body.length, keep = curAlts, who = m.from + (as ? ":" + m.as : "");
       if (as && as.alt) { curAlts = Object.assign({}, curAlts); curAlts[c.id] = as; }
-      var showWho = b.group && !out && last !== who;
+      // a reply: "Ilya replied" (unless it's taken off), then the message it answers, faded, in the colour of whoever sent it
+      var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo && char(x.from); })[0] || extQuote(m);
+      // in a group the "Ilya replied" line already says who it is, so the name line is left out (older chats had both, and keep them)
+      var saysWho = q && !m.call && !m.noReplyLine && !t(m.replyLine) && !m.whoOld && !as;
+      var showWho = b.group && !out && last !== who && !saysWho;
       if (showWho) body.push('<p class="who">' + (isProfile(c) ? profileName(c) : esc(nameOf(c))) + '<span class="hide">:</span></p>');
       last = out ? "" : who;
       var label = b.group && !out ? "" : hideLabel(nameOf(c));
-      // a reply: "Ilya replied" (unless it's taken off), then the message it answers, faded, in the colour of whoever sent it
-      var q = m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo && char(x.from); })[0] || extQuote(m);
       if (q && !m.call) {
         if (!m.noReplyLine) body.push('<p class="reply ' + side + '">' + esc(t(m.replyLine) || (out ? "You replied" : nameOf(c) + " replied")) + "</p>");
         body.push(imsgQuote(q, q.from === b.pov ? "out" : "in", m.qOld));
@@ -2672,8 +2681,9 @@
   function fbmHTML(b) {
     var o = others(b), head = b.group ? groupPic(b) : o[0];
     var name = t(b.title) ? esc(t(b.title)) : b.group ? "Group chat" : head ? fbName(head) : "Someone";
+    var fbmTwo = twoFaces(b);
     var L = ['<div class="' + containerClass(b, "fbm") + '">',
-      '  <p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' + labeled(fbmAvatar(b, head), b) +
+      '  <p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' + (fbmTwo || labeled(fbmAvatar(b, head), b)) +
       '<span class="chat-name">' + name + (t(b.sub) ? '<span class="hide"> - </span><small>' + esc(t(b.sub)) + "</small>" : "") + "</span>" +
       '<span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span></span></p>',
       '  <div class="mob-body">'];
@@ -2687,9 +2697,12 @@
       var out = m.from === b.pov;
       if (out || last !== m.from) endRow();
       var to = body;
-      if (!out && pics) { if (!row) row = [pfpLine(c)].concat(b.group ? ['<p class="who">' + fbName(c) + "</p>"] : []); to = row; }
+      // (a reply's "Anna replied to Ben" line already says who it is, so the name line is left out; older chats had both, and keep them)
+      var q0 = !m.call && (m.replyTo && b.msgs.filter(function (x) { return x.id === m.replyTo && char(x.from); })[0] || extQuote(m));
+      var named = b.group && !(q0 && !t(m.replyLine) && !m.whoOld);
+      if (!out && pics) { if (!row) row = [pfpLine(c)].concat(named ? ['<p class="who">' + fbName(c) + "</p>"] : []); to = row; }
       // in a group, a name over each run of messages from someone else
-      else if (b.group && !out && last !== m.from) body.push('<p class="who">' + fbName(c) + "</p>");
+      else if (named && !out && last !== m.from) body.push('<p class="who">' + fbName(c) + "</p>");
       last = m.from;
       var side = out ? "out" : "in", rx = t(m.waReacts) ? '<p class="reacts"><span class="hide">[' + (m.oldReact ? "Reaction" : "Reactions") + ': </span>' + symbols(esc(t(m.waReacts))) + (t(m.waCount) ? ' <span class="count">' + esc(t(m.waCount)) + "</span>" : "") + '<span class="hide">]</span></p>' : "";
       var voice = !m.call && t(m.voice), phs = m.call || voice ? [] : shownPhotos(m), gal = phs.length || !m.call && !voice && realVideo(m), card = !m.call && !voice && hasLink(m), said = !m.call && !voice && t(m.text);
@@ -3767,6 +3780,7 @@
     "blocks.N.pics:igdm": "In a group, puts each person's round picture beside the last of their messages in a row, like the real app.",
     "blocks.N.app:igdm": "Adds the back arrow and the call buttons at the top, like the real app. Pick a message bar too, to finish it off.",
     "blocks.N.headPic:imsg": "Puts their round picture above their name: their profile picture, or their cast colour and initials.",
+    "blocks.N.gpTwo": "Two people's round pictures, overlapping, in place of one group picture. Pick who below, or let it pick.",
     "blocks.N.gpHead:imsg": "A round picture for the group before its name. Set it up below, or take it from a group profile.",
     "blocks.N.gpHead:igdm": "One round picture for the group in place of the two faces. Set it up below, or take it from a group profile.",
     "blocks.N.headPic:igdm": "Puts a round picture before the name at the top. A group gets two, overlapping, like Instagram does.",
@@ -5137,7 +5151,13 @@
       hd.push('<div class="fb-grid">');
       hd.push("<div>" + field(P + ".title", "Name at the top", { ph: b.group ? "Group chat name" : ig ? "Their username" : "The other person's name" }) + "</div>");
       if (b.type === "imsg" && !b.group) hd.push("<div>" + field(P + ".headPic", "Picture in the header", { type: "check", help: "imsg" }) + "</div>");
-      if (b.group && (b.type === "imsg" || ig && b.headPic !== false)) hd.push("<div>" + field(P + ".gpHead", "The group's own picture in the header", { type: "check", re: true, help: ig ? "igdm" : "imsg" }) + "</div>");
+      if (b.group && (b.type === "imsg" || fbm)) {
+        if (!b.faces) b.faces = [];
+        var autoF = [["", "The next person in the chat"]].concat(S.cast.filter(function (c) { return c.id !== b.pov; }).map(function (c) { return [c.id, nameOf(c)]; }));
+        hd.push("<div>" + field(P + ".gpTwo", "Two members' pictures in the header", { type: "check", re: true, help: "chat" }) + "</div>" +
+          (b.gpTwo ? '<div class="fb-grid"><div>' + field(P + ".faces.0", "First picture", { type: "select", options: autoF, help: "igdm" }) + "</div><div>" + field(P + ".faces.1", "Second picture", { type: "select", options: autoF, help: "igdm" }) + "</div></div>" : ""));
+      }
+      if (b.group && !(b.gpTwo && b.type === "imsg") && (b.type === "imsg" || ig && b.headPic !== false)) hd.push("<div>" + field(P + ".gpHead", "The group's own picture in the header", { type: "check", re: true, help: ig ? "igdm" : "imsg" }) + "</div>");
       if (!dm) hd.push("<div>" + field(P + ".sub", "Smaller line under it", { ph: wa ? "online" : ig ? (b.group ? "2 active 2h ago" : "Active now") : fbm ? "Active now" : "iMessage" }) + "</div>");
       hd.push("</div>");
       if (fbm) hd.push(field(P + ".online", "Green online dot on the picture", { type: "check" }));
@@ -5321,7 +5341,7 @@
   // the group's picture in the header (WhatsApp with the picture header, and Twitter/X DMs)
   function groupPicSettings(b, P, wa, dm) {
     var h = [];
-    if (b.group && (dm || (wa && b.header === "bar") || b.gpHead && (b.type === "imsg" || b.type === "igdm" && b.headPic !== false))) {
+    if (b.group && !(b.gpTwo && (b.type === "imsg" || b.type === "fbm")) && (dm || (wa && b.header === "bar") || b.gpHead && (b.type === "imsg" || b.type === "igdm" && b.headPic !== false))) {
       // the group's picture in the header
       if (!b.gp) b.gp = newGroupPic();
       var G = P + ".gp";
@@ -5933,7 +5953,8 @@
   // the name and the line under it at the top of a chat
   function headBack(b, p, pic) {
     var ks = kids(p);
-    if (pic && is(ks[0], "span.avatar")) { b.headPic = true; b.headAv = ks[0]; ks = ks.slice(is(ks[1], "span.hide") && ks[1].textContent === " " ? 2 : 1); }
+    if (pic && is(ks[0], "span.avatars")) { b.headAvs = kids(ks[0]); if (b.headAvs.length !== 2) no(); ks = ks.slice(1); }
+    else if (pic && is(ks[0], "span.avatar")) { b.headPic = true; b.headAv = ks[0]; ks = ks.slice(is(ks[1], "span.hide") && ks[1].textContent === " " ? 2 : 1); }
     else if (pic) b.headPic = false; // a header with just the name (new chats have the picture)
     var i = ks.findIndex(function (n) { return is(n, "span.hide") && n.textContent === " - "; });
     if (i < 0) no();
@@ -6319,7 +6340,7 @@
     b.bar = "none";
     if (is(ks[k], "p.footer")) { var f = ks[k++].querySelector(".msgbar"); if (!f) no(); barBack(b, f, 2); }
     if (ks[k]) no();
-    var who = null, whoAs = "", m = null, pend = null, callers = [], mine = [];
+    var who = null, whoAs = "", m = null, pend = null, callers = [], mine = [], whoJust = false, labelsSeen = false;
     // a reply: the "replied" line (if there is one) and the quote wait for the message they belong to
     function answer(x) {
       if (!pend) return;
@@ -6340,7 +6361,7 @@
     kids(body).forEach(function (p) { var th = is(p, "div.imsg-thread"), old = !th && is(p, "div.thread"); if (th || old) { parts.push({ thread: p.classList.contains("out") ? "out" : "in", old: old }); parts = parts.concat(kids(p)); } else parts.push(p); });
     parts.forEach(function (p) {
       if (p.thread) { if (!pend || !pend.quote || pend.thread) no(); pend.thread = p.thread; pend.thOld = p.old; return; }
-      if (is(p, "p.reply")) { if (pend) no(); pend = { line: p.textContent, side: p.classList.contains("out") ? "out" : "in" }; return; }
+      if (is(p, "p.reply")) { if (pend) no(); pend = { line: p.textContent, side: p.classList.contains("out") ? "out" : "in", whoOld: whoJust }; whoJust = false; return; }
       if (is(p, "p.quote")) { if (pend && pend.quote) no(); pend = pend || { line: null }; var qph = p.querySelector(":scope > span.photo"), qi = qph && qph.querySelector(":scope > img"), qd = qph && qph.querySelector(":scope > span.img-desc");
         pend.quote = { side: p.classList.contains("out") ? "out" : "in", name: replyHideBack(p), text: qi || qd ? "pic:" + (qi ? qi.getAttribute("src") : qd.textContent) + (p.classList.contains("video") ? ":v" : "") : noHide(p).textContent }; return; }
       if (is(p, "div.link-card")) {
@@ -6375,7 +6396,7 @@
       if (!gal && !is(p, "p")) no();
       var cl = p.classList, ns = gal ? gal.rest : inl(p);
       if (cl.contains("mob-sys")) { b.msgs.push(m = newMsg("sys", textBack(ns))); who = null; return; }
-      if (cl.contains("who")) { who = personIn(p); whoAs = asIn(p, who); b.group = true; return; }
+      if (cl.contains("who")) { who = personIn(p); whoAs = asIn(p, who); b.group = true; whoJust = true; return; }
       if (cl.contains("edited") || cl.contains("imsg-edited-in")) { if (!m) no(); m.edited = true; return; }
       if (cl.contains("status")) { if (!m) no(); m.status = p.textContent; return; }
       if (!cl.contains("msg")) no();
@@ -6386,9 +6407,15 @@
         if (!by) no();
         m = newMsg("typing", ""); m.by = by.id; b.msgs.push(m); who = null; return;
       }
-      var name = gal ? gal.name : labelOf(ns), an = name && altByName(name), from = an ? an.c : out ? owner(b, name) : name ? personByName(name, true) : who;
+      var name = gal ? gal.name : labelOf(ns), an = name && altByName(name);
+      // a group reply with no name line: who it's from is in its "Ilya replied" line
+      var rw = !name && !out && pend && pend.side === "in" && !pend.whoOld && pend.line != null && (pend.line.match(/^(.+) replied$/) || [])[1];
+      if (rw && (b.group || who || !labelsSeen) && (!who || nameOf(who) !== rw)) { who = personByName(rw, true); whoAs = ""; b.group = true; }
+      var from = an ? an.c : out ? owner(b, name) : name ? personByName(name, true) : who;
       if (!from) no();
-      m = newMsg(from.id, "");
+      var wasWhoOld = pend && pend.whoOld;
+      m = newMsg(from.id, ""); if (wasWhoOld) m.whoOld = true;
+      whoJust = false; if (name) labelsSeen = true;
       if (an) m.as = an.as; else if (!name && !out && whoAs) m.as = whoAs;
       m.reacts = taps;
       if (gal) { if (ns.length) no(); galleryInto(m, gal); }
@@ -6404,12 +6431,19 @@
       callers.forEach(function (x) { x.from = cw.id; });
     }
     // the picture above the name: a one-off's colour and initials come from it
+    if (b.headAvs) { b.group = true; b.gpTwo = true; facesBack(b, b.headAvs); delete b.headAvs; b.headPic = true; } // two members' pictures
     if (b.headAv && b.group) { b.gpHead = true; gpBack(b, b.headAv); b.headPic = true; } // a group's own picture
     else if (b.headAv) { var ho = others(b); if (ho.length && !b.group) looks(ho[0], b.headAv); if (b.headAv.className === "avatar" && !b.headAv.querySelector("*")) b.headGrey = true; }
     delete b.headAv;
     return b;
   };
 
+  // the two pictures at the top of a group, back into who they are (left on automatic if that's who it would pick anyway)
+  function facesBack(b, pics) {
+    b.faces = pics.map(function (p) { return byCircle(p).id; });
+    var auto = igdmFaces(Object.assign({}, b, { faces: [] })).map(function (c) { return c.id; });
+    if (auto.join() === b.faces.join()) b.faces = [];
+  }
   // a one-off's colour and picture, from a round picture or a coloured name (only for someone new to the cast)
   var fresh = [];
   function looks(c, el) {
@@ -8284,7 +8318,8 @@
     var b = newBlock("fbm"); settings(b, el, "fbm");
     var ks = kids(el), k = 0, head = ks[k++];
     if (!is(head, "p.mob-header")) no();
-    var hk = kids(head); if (hk.length !== 4 || !is(hk[1], "span.avatar") || !is(hk[2], "span.chat-name")) no();
+    var hk = kids(head); if (hk.length !== 4 || !is(hk[1], "span.avatar, span.avatars") || !is(hk[2], "span.chat-name")) no();
+    var avs = is(hk[1], "span.avatars") ? kids(hk[1]) : null; if (avs && avs.length !== 2) no();
     var av = hk[1].cloneNode(true); b.online = av.classList.contains("online"); av.classList.remove("online");
     var cn = kids(hk[2]), sm = cn.length && is(cn[cn.length - 1], "small") ? cn.pop() : null;
     b.sub = "";
@@ -8309,17 +8344,19 @@
       var same = S.cast.filter(function (c) { return canon(circle("avatar", c, null)) === canon(a.outerHTML); })[0];
       return same || no();
     }
-    var rows = 0, plainIn = 0, rowWho = null, callers = [], mine = [], pend = null, replies = [];
+    var rows = 0, plainIn = 0, rowWho = null, callers = [], mine = [], pend = null, replies = [], whoJust = false;
     function msgBack(n) {
       // above a message: a reply's line and quote, then Edited, waiting for the message they belong to
-      if (is(n, "p.reply")) { if (pend) no(); pend = { side: n.classList.contains("out") ? "out" : "in", line: n.textContent }; return; }
+      if (is(n, "p.reply")) { if (pend) no(); pend = { side: n.classList.contains("out") ? "out" : "in", line: n.textContent, whoOld: whoJust }; whoJust = false;
+        var rto = (n.textContent.match(/ replied to (.+)$/) || [])[1]; if (pend.side === "in" && rto && ["you", "yourself", "themself"].indexOf(rto) < 0) b.group = true; return; }
+      whoJust = false;
       if (is(n, "p.quote")) { if (!pend || pend.quote != null || !n.classList.contains(pend.side)) no(); pend.name = replyHideBack(n); if (!pend.name) no();
         var qph = n.querySelector(":scope > span.photo"), qi = qph && qph.querySelector(":scope > img"), qd = qph && qph.querySelector(":scope > span.img-desc");
         if (qph && !qi && !qd) no(); pend.quote = qph ? "pic:" + (qi ? qi.getAttribute("src") : qd.textContent) + (n.classList.contains("video") ? ":v" : "") : noHide(n).textContent; return; }
       if (is(n, "p.edited")) { if (pend && pend.quote == null || pend && pend.edited || n.textContent !== "Edited") no(); pend = pend || { side: n.classList.contains("out") ? "out" : "in" }; if (!n.classList.contains(pend.side)) no(); pend.edited = true; return; }
       var pd = pend; pend = null;
       if (pd) { var po = n.classList.contains("out"); if (po !== (pd.side === "out")) no(); }
-      var done = function (m) { if (!pd) return; if (pd.edited) m.edited = true; if (pd.quote != null) replies.push([m, pd]); };
+      var done = function (m) { if (!pd) return; if (pd.edited) m.edited = true; if (pd.whoOld) m.whoOld = true; if (pd.quote != null) replies.push([m, pd]); };
       if (is(n, "p.msg.voice, div.msg.voice")) {
         // a reaction goes last inside a div
         var vr = null, vn = inl(n); if (is(n, "div")) { var vk = kids(n); vr = vk[vk.length - 1]; if (!is(vr, "p.reacts")) no(); vn = Array.prototype.slice.call(n.childNodes).filter(function (x) { return x !== vr && (x.nodeType === 1 || x.nodeValue.trim()); }); }
@@ -8371,7 +8408,7 @@
     }
     kids(body).forEach(function (n) {
       if (is(n, "p.mob-sys")) { b.msgs.push(newMsg("sys", textBack(inl(n)))); return; }
-      if (is(n, "p.who")) { b.group = true; known.push(personIn(n)); return; }
+      if (is(n, "p.who")) { b.group = true; known.push(personIn(n)); whoJust = true; return; }
       if (is(n, "p.status")) {
         var lastM = b.msgs[b.msgs.length - 1]; if (!lastM || lastM.from === "sys" || t(lastM.seenBy)) no();
         lastM.seenBy = Array.prototype.filter.call(n.children, function (x) { return !is(x, "span.hide"); }).map(function (a) { if (!is(a, "span.avatar")) no(); return nameOf(picPerson(a)); }).join(", ");
@@ -8379,7 +8416,7 @@
       }
       if (is(n, "div.row")) {
         var rk = kids(n), j = 0, av = rk[j++]; if (!is(av, "p.avatar")) no();
-        var wl = null; if (is(rk[j], "p.who")) { b.group = true; known.push(wl = personIn(rk[j++])); }
+        var wl = null; if (is(rk[j], "p.who")) { b.group = true; known.push(wl = personIn(rk[j++])); whoJust = true; }
         var first = rk[j]; if (!is(first, "div.msg.in, div.link-card.in, p.msg.voice.in, p.reply.in, p.edited.in")) no(); // (div.msg.in covers a voice message with a reaction)
         // whose row it is: the first hidden name in it (a call has none), or in a chat between two, the person in the header
         var fl = "";
@@ -8391,6 +8428,7 @@
           if (is(x, "div.link-card")) return false;
           fl = labelOf(inl(xk)) || no(); return true;
         });
+        if (!wl && slugIn(av)) known.push(personBySlug(slugIn(av))); // a row with no name line (a reply in a group): the profile is on its picture
         rowWho = fl ? who(fl) : wl || !b.group && (known[0] || b.title) ? known[0] || personByName(b.title, true) : picPerson(av); looks(rowWho, av); rows++;
         if (canon(pfpLine(rowWho)) !== canon(av.outerHTML)) no();
         rk.slice(j).forEach(msgBack); rowWho = null;
@@ -8412,7 +8450,8 @@
     });
     if (rows && plainIn) no();
     b.pics = rows > 0 || !plainIn;
-    if (b.group) gpBack(b, av); else looks(others(b)[0], av);
+    if (avs) { b.group = true; b.gpTwo = true; facesBack(b, avs); }
+    else if (b.group) gpBack(b, av); else looks(others(b)[0], av);
     return b;
   };
 
@@ -9978,7 +10017,7 @@
   }
   // each kind's own settings (the line under the name, the message box, the app screen...) are kept aside,
   // so switching back gets them again
-  var SWITCH_OWN = ["sub", "bar", "app", "header", "headPic", "gpHead", "faces", "tick", "chan", "typers", "nav", "badge", "tabs", "top", "igStories", "myStory", "stories", "era", "povCls", "headSet", "dcCall"];
+  var SWITCH_OWN = ["sub", "bar", "app", "header", "headPic", "gpHead", "gpTwo", "faces", "tick", "chan", "typers", "nav", "badge", "tabs", "top", "igStories", "myStory", "stories", "era", "povCls", "headSet", "dcCall"];
   function switchBlock(b, to) {
     var from = b.type, kept = b.kept || (b.kept = {}), fresh = newBlock(to);
     kept[from] = {};
