@@ -1893,7 +1893,7 @@
 
 <h4 id="s14-5-5">14.5.5 Profile Picture and Stories Ring</h4>
 
-<p>The profile picture goes at the very start of the account line, straight after the menu. It can show initials, an uploaded picture or a picture from a profile, and there's an example of each below.</p>
+<p>The profile picture goes at the very start of the account line, straight after the menu. It can show initials, an uploaded picture or a picture from a profile, the same as every app (see <a href="core.html#adding-characters">Adding Profiles and One-Off Characters</a>).</p>
 
 <p>For initials, type them inside a span with <code>avatar</code>, and add one of <code>colour1</code> to <code>colour10</code> for a colour. With no colour class, the circle is grey:</p>
 
@@ -1913,7 +1913,7 @@
   &lt;span class="who"&gt;scott.h&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>For an uploaded picture, put the picture tag inside a span with <code>pfp</code>, inside a span with <code>avatar</code>. The <code>pfp</code> span crops the picture into a circle without squashing it, and the alt text should describe the picture (for example, "Profile picture of ilya.r"). If the picture is wider than it is tall, add <code>class=&quot;landscape&quot;</code> to the picture tag (see <a href="core.html#s2-7-4">Pictures in Boxes and Circles</a>). To show that the account has a story up, add <code>story</code> to the <code>avatar</code> span, which draws the colourful ring around the picture:</p>
+<p>For an uploaded picture, put it in a <code>pfp</code> span inside the <code>avatar</code>. To show that the account has a story up, add <code>story</code> to the <code>avatar</code> span, which draws the colourful ring around the picture:</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
@@ -1931,7 +1931,7 @@
   &lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Ilyapfp2.jpg" alt="Profile picture of ilya.r"&gt;&lt;/span&gt;
 &lt;/span&gt;</code></pre>
 
-<p>Or use a profile, so the same person has the same picture everywhere, like Rose's in the example feed. Put an empty <code>pfp</code> span with their profile name in the <code>avatar</code>. The account name can come from the profile too: inside the <code>who</code> span goes a handle span, with the name typed inside it in a <code>hide</code> span. That's for readers with the workskin switched off - the handle comes from the CSS, so without it they wouldn't know who posted (see <a href="core.html#profiles">Character Appearances and Profiles</a> and <a href="core.html#accessibility">Accessibility</a>):</p>
+<p>Or use a profile, like Rose's in the example feed: her <code>pfp</code> span in the <code>avatar</code>, and a handle span inside the <code>who</code> span. On Instagram the account name is the handle:</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
