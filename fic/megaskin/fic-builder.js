@@ -10217,5 +10217,7 @@
   rerender();
   // the skin is read from megaskin.css, and the tutorial's example profiles from their own file
   var txt = function (u) { return fetch(u).then(function (r) { return r.ok ? r.text() : ""; }, function () { return ""; }); };
-  Promise.all([txt("megaskin.css"), txt("css/example-profiles.css")]).then(function (t) { if (!t[0]) return; SKIN = t[1] || t[0]; EXCSS = t[1]; SK = MS.read(t[0], t[1]); rerender(); });
+  // (asked for with the same ?v= as the page's own links, so an older copy kept by the browser is never read)
+  var linked = function (sel, u) { var l = document.querySelector(sel); return l && l.getAttribute("href") || u; };
+  Promise.all([txt(linked('link[href^="megaskin.css"]', "megaskin.css")), txt(linked("#fb-examples-file", "css/example-profiles.css"))]).then(function (t) { if (!t[0]) return; SKIN = t[1] || t[0]; EXCSS = t[1]; SK = MS.read(t[0], t[1]); rerender(); });
 })();
