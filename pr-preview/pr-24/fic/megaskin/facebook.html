@@ -1052,7 +1052,7 @@
 
 <ul>
   <li><code>more</code> goes inside the last photo, after the picture, and darkens it with the number on top. Leave it out if there are no more photos.</li>
-  <li>Every tile is cut to a square, or a tall shape for two. A picture taller than it is wide keeps its middle and loses its top and bottom. Add <code>class="landscape"</code> to a picture that's wider than it is tall, so it loses its sides instead.</li>
+  <li>Every tile is cut to a square, or a tall shape for two pictures. Two pictures that are both described in words get square tiles instead, so the words fit. A picture taller than it is wide keeps its middle and loses its top and bottom. Add <code>class="landscape"</code> to a picture that's wider than it is tall, so it loses its sides instead.</li>
 </ul>
 
 <p>Two photos sit side by side:</p>
@@ -1506,6 +1506,24 @@
 <pre><code>&lt;p class="mob-header"&gt;
   &lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt;
   &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;&lt;span class="pfp"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/07/waterlily.jpg" alt="Group picture: a close-up photo of a water lily"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+  &lt;span class="chat-name"&gt;Book club&lt;span class="hide"&gt; - &lt;/span&gt;&lt;small&gt;Active 5m ago&lt;/small&gt;&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>A group without its own picture shows two of its members, overlapping. Put an <code>avatars</code> span after the back arrow in place of the <code>avatar</code> span, holding two <code>avatar</code> spans, the same as an Instagram group (see <a href="instagram.html#s14-6-4">Instagram DM Window</a>). Each one takes a picture, initials with a colour, or a profile:</p>
+
+<div class="mob fbm">
+  <p class="mob-header">
+    <span class="back"><span class="ic ic-back">&#8592;</span></span>
+    <span class="avatars"><span class="hide">Profile pictures </span><span class="avatar"><span class="pfp pfp-rose"></span></span><span class="avatar"><span class="pfp pfp-ilya"></span></span></span><span class="hide">, </span>
+    <span class="chat-name">Book club<span class="hide"> - </span><small>Active 5m ago</small></span>
+    <span class="btns"><span class="ic ic-phone">&#128222;</span><span class="ic ic-video">&#127909;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="avatars"&gt;&lt;span class="hide"&gt;Profile pictures &lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="chat-name"&gt;Book club&lt;span class="hide"&gt; - &lt;/span&gt;&lt;small&gt;Active 5m ago&lt;/small&gt;&lt;/span&gt;
   &lt;span class="btns"&gt;&lt;span class="ic ic-phone"&gt;&amp;#128222;&lt;/span&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
