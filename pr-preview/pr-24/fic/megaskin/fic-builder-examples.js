@@ -525,13 +525,12 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Old style Tumblr post: an ask, reblogged",
-    cast: [{name: "Ilya", profile: "ilya"}, {name: "rinkrat", colour: "2", initials: "RR"}, {name: "benchwarmer88", colour: "3", showInitials: false}],
+    label: "Old style Tumblr post: an answered ask",
+    cast: [{name: "Ilya", profile: "ilya"}, {name: "benchwarmer88", colour: "3", showInitials: false}],
     chat: {type: "tbold"},
     msgs: [
-      ["rinkrat", "he got two", {time: "9y ago", oldStyle: true, noReplies: true, noShare: true, notes: "1,047", notesWay: "total", tbTags: "#he got two #I was in the car",
-        asks: [{who: "benchwarmer88", verb: "asked", text: "is it true you got a speeding ticket on the way to practice"}],
-        tbChain: [{who: "Ilya", text: "No. Is lie. I was not speeding, I was *early*."}]}]
+      ["Ilya", "No. Is lie. I was not speeding, I was *early*.", {time: "9y ago", oldStyle: true, noReplies: true, noShare: true, notes: "1,047", notesWay: "total", tbTags: "#asks #I was early",
+        asks: [{who: "benchwarmer88", verb: "asked", text: "is it true you got a speeding ticket on the way to practice"}]}]
     ]
   },
   {
