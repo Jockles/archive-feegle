@@ -93,7 +93,8 @@
   lazy("sh-tool-skin", function (box, fail) {
     need(FILES.skin, function () { return !!window.MegaskinSkin; }, function (err) {
       if (err) return fail();
-      fetch("megaskin.css").then(function (r) { return r.text(); }).then(function (text) {
+      var skinLink = document.querySelector('link[href^="megaskin.css"]');
+      fetch((skinLink && skinLink.getAttribute("href")) || "megaskin.css").then(function (r) { return r.text(); }).then(function (text) {
         var MS = window.MegaskinSkin, SK = MS.read(text), mine = pickedApp();
         var partOf = function (label) { return SK.parts.filter(function (p) { return p.label === label || p.label.indexOf(label + " (") === 0; })[0]; };
         box.innerHTML = '<p>Tick the apps you want:</p><div class="sh-tool-apps">' +
