@@ -637,10 +637,11 @@
   }
   function mobHead(b) {
     // iMessage can have the other person's picture above their name (one-to-one chats only)
-    var o = b.type === "imsg" && b.headPic && !b.group ? others(b) : [];
+    // (a group shows the group's own picture there, when it has one)
+    var o = b.type !== "imsg" ? [] : b.group ? (b.gpHead ? [groupPic(b)] : []) : b.headPic ? others(b) : [];
     var pic = !o.length ? "" : isProfile(o[0]) || picUrl(o[0].pic) ? labeled(circle("avatar", o[0]), b) :
       // initials: in their colour (older chats had a plain grey circle, and keep it)
-      labeled(b.headGrey ? '<span class="avatar">' + esc(initials(o[0])) + "</span>" : circle("avatar", o[0]), b, false, false) + '<span class="hide"> </span>';
+      labeled(b.headGrey && !b.group ? '<span class="avatar">' + esc(initials(o[0])) + "</span>" : circle("avatar", o[0]), b, false, false) + '<span class="hide"> </span>';
     return '<p class="mob-header">' + pic + headTitle(b) + '<span class="hide"> - </span>' +
       (b.sub.trim() ? "<span>" + esc(b.sub.trim()) + "</span>" : "") + "</p>";
   }
@@ -2886,7 +2887,8 @@
     var o = others(b), head = "";
     if (b.app) head += '<span class="back"><span class="ic ic-back">&#8592;</span></span><span class="hide"> </span>';
     var pic = false;
-    if (b.headPic !== false) {
+    if (b.headPic !== false && b.group && b.gpHead) { head += labeled(circle("avatar", groupPic(b), null), b); pic = true; } // a group with its own picture: one circle in place of the two faces
+    else if (b.headPic !== false) {
       var f = igdmFaces(b); pic = f.length > 0;
       if (f.length === 2) head += labeled('<span class="avatars">' + circle("avatar", f[0], null) + circle("avatar", f[1], null) + "</span>", b, true);
       else if (f.length) head += labeled(circle("avatar", f[0], null), b);
@@ -3765,6 +3767,8 @@
     "blocks.N.pics:igdm": "In a group, puts each person's round picture beside the last of their messages in a row, like the real app.",
     "blocks.N.app:igdm": "Adds the back arrow and the call buttons at the top, like the real app. Pick a message bar too, to finish it off.",
     "blocks.N.headPic:imsg": "Puts their round picture above their name: their profile picture, or their cast colour and initials.",
+    "blocks.N.gpHead:imsg": "A round picture for the group before its name. Set it up below, or take it from a group profile.",
+    "blocks.N.gpHead:igdm": "One round picture for the group in place of the two faces. Set it up below, or take it from a group profile.",
     "blocks.N.headPic:igdm": "Puts a round picture before the name at the top. A group gets two, overlapping, like Instagram does.",
     "blocks.N.title:igdm": "The name at the top. In a chat between two people, leave it empty to use the other person's username. In a group, it's the group's name.",
     "blocks.N.sub:igdm": "The small line under the name, like 'Active now', or '2 active 2h ago' in a group. Delete it for none.",
@@ -5133,6 +5137,7 @@
       hd.push('<div class="fb-grid">');
       hd.push("<div>" + field(P + ".title", "Name at the top", { ph: b.group ? "Group chat name" : ig ? "Their username" : "The other person's name" }) + "</div>");
       if (b.type === "imsg" && !b.group) hd.push("<div>" + field(P + ".headPic", "Picture in the header", { type: "check", help: "imsg" }) + "</div>");
+      if (b.group && (b.type === "imsg" || ig && b.headPic !== false)) hd.push("<div>" + field(P + ".gpHead", "The group's own picture in the header", { type: "check", re: true, help: ig ? "igdm" : "imsg" }) + "</div>");
       if (!dm) hd.push("<div>" + field(P + ".sub", "Smaller line under it", { ph: wa ? "online" : ig ? (b.group ? "2 active 2h ago" : "Active now") : fbm ? "Active now" : "iMessage" }) + "</div>");
       hd.push("</div>");
       if (fbm) hd.push(field(P + ".online", "Green online dot on the picture", { type: "check" }));
@@ -5316,7 +5321,7 @@
   // the group's picture in the header (WhatsApp with the picture header, and Twitter/X DMs)
   function groupPicSettings(b, P, wa, dm) {
     var h = [];
-    if (b.group && (dm || (wa && b.header === "bar"))) {
+    if (b.group && (dm || (wa && b.header === "bar") || b.gpHead && (b.type === "imsg" || b.type === "igdm" && b.headPic !== false))) {
       // the group's picture in the header
       if (!b.gp) b.gp = newGroupPic();
       var G = P + ".gp";
@@ -5988,7 +5993,7 @@
     if (!them) { var fi = body.querySelector(":scope > div.msg.in .hide em"); if (fi) them = personByName(fi.textContent.replace(/:$/, ""), false); }
     var themName = them ? nameOf(them) : cn ? cn.textContent : "";
     function who(name, out) {
-      if (out) { if (!me) { me = S.cast.filter(function (c) { return c !== them && nameOf(c) !== themName; })[0] || personByName(name, false); b.meLabel = nameOf(me) === name ? "" : name; } return me; }
+      if (out) { if (!me) { me = ownerByName(name, them) || S.cast.filter(function (c) { return c !== them && nameOf(c) !== themName; })[0] || personByName(name, false); b.meLabel = nameOf(me) === name ? "" : name; } return me; }
       if (!them) them = personByName(name, false);
       return them;
     }
@@ -6399,7 +6404,8 @@
       callers.forEach(function (x) { x.from = cw.id; });
     }
     // the picture above the name: a one-off's colour and initials come from it
-    if (b.headAv) { var ho = others(b); if (ho.length && !b.group) looks(ho[0], b.headAv); if (b.headAv.className === "avatar" && !b.headAv.querySelector("*")) b.headGrey = true; }
+    if (b.headAv && b.group) { b.gpHead = true; gpBack(b, b.headAv); b.headPic = true; } // a group's own picture
+    else if (b.headAv) { var ho = others(b); if (ho.length && !b.group) looks(ho[0], b.headAv); if (b.headAv.className === "avatar" && !b.headAv.querySelector("*")) b.headGrey = true; }
     delete b.headAv;
     return b;
   };
@@ -7318,6 +7324,7 @@
       if (b.group && b.title === "Group chat") b.title = "";
     }
     if (!b.group && o[0]) looks(o[0], pics[0]);
+    if (b.group && pics.length === 1) { b.gpHead = true; gpBack(b, pics[0]); pics = []; } // a group's own picture, in place of the two faces
     b.faces = pics.map(function (p) { return byCircle(p).id; });
     // whoever's picked automatically doesn't need picking
     var auto = igdmFaces(Object.assign({}, b, { faces: [] })).map(function (c) { return c.id; });
@@ -8287,6 +8294,8 @@
     // a hidden name is a profile only if the header or a who line shows that profile; otherwise it's typed
     var known = b.title ? [] : [personIn(hk[2])];
     var who = function (name) { return known.filter(function (c) { return nameOf(c) === name; })[0] || personByName(name, false); };
+    // the phone's owner: the pov- profile or a profile with the hidden name, else as for anyone else
+    var ownWho = function (name) { return known.filter(function (c) { return nameOf(c) === name; })[0] || ownerByName(name, known[0]) || who(name); };
     var body = ks[k++]; if (!is(body, "div.mob-body")) no();
     b.bar = "none";
     if (is(ks[k], "p.footer")) {
@@ -8315,7 +8324,7 @@
         // a reaction goes last inside a div
         var vr = null, vn = inl(n); if (is(n, "div")) { var vk = kids(n); vr = vk[vk.length - 1]; if (!is(vr, "p.reacts")) no(); vn = Array.prototype.slice.call(n.childNodes).filter(function (x) { return x !== vr && (x.nodeType === 1 || x.nodeValue.trim()); }); }
         var vo = n.classList.contains("out"), vname = labelOf(vn); if (!vname || !vo && !n.classList.contains("in")) no();
-        if (vo && !char(b.pov)) b.pov = who(vname).id;
+        if (vo && !char(b.pov)) b.pov = ownWho(vname).id;
         m = newMsg((vo ? char(b.pov) : who(vname)).id, ""); m.voice = voiceBack(vn);
         if (vr) fbmReactsBack(vr, m);
         if (rowWho) { if (vo || char(m.from) !== rowWho) no(); } else if (!vo) plainIn++;
@@ -8328,7 +8337,7 @@
       if (is(n, "div.link-card")) {
         var lc = chatLinkBack(n);
         if (!lc.name) { if (pd || !prev || prev.from === "sys" || prev.link || prev.call || t(prev.waReacts) || (prev.from === b.pov) !== out) no(); prev.link = lc.link; return; }
-        m = newMsg((out ? char(b.pov) || who(lc.name) : who(lc.name)).id, ""); m.link = lc.link;
+        m = newMsg((out ? char(b.pov) || ownWho(lc.name) : who(lc.name)).id, ""); m.link = lc.link;
         if (out && !char(b.pov)) b.pov = m.from;
         if (rowWho) { if (out || char(m.from) !== rowWho) no(); } else if (!out) plainIn++;
         b.msgs.push(m); done(m); return;
@@ -8336,7 +8345,7 @@
       // pictures or a video: a gallery of their own, with the hidden name first
       if (n.classList.contains("gallery")) {
         var g = galleryBack(n, "fbm"); if (!g.name) no();
-        if (out && !char(b.pov)) b.pov = who(g.name).id;
+        if (out && !char(b.pov)) b.pov = ownWho(g.name).id;
         m = newMsg((out ? char(b.pov) : who(g.name)).id, ""); galleryInto(m, g);
         if (rowWho) { if (out || char(m.from) !== rowWho) no(); } else if (!out) plainIn++;
         if (g.rest[0]) { if (!is(g.rest[0], "p.reacts") || g.rest[1]) no(); fbmReactsBack(g.rest[0], m); }
@@ -8351,7 +8360,7 @@
       } else {
       if (!is(mk[0], "p")) no();
       var ns = inl(mk[0]), name = labelOf(ns); if (!name) no();
-      if (out && !char(b.pov)) b.pov = who(name).id;
+      if (out && !char(b.pov)) b.pov = ownWho(name).id;
       var from = out ? char(b.pov) : who(name);
       m = newMsg(from.id, fbTextBack(ns));
       if (rowWho) { if (out || from !== rowWho) no(); } else if (!out) plainIn++;
@@ -9147,6 +9156,43 @@
   }
   // every chat read in, with what it has to build back to (checked again once all of them are read)
   var READ_AS = [];
+  // whose phone a pov- class says it is, while a chat from an app that doesn't use pov- itself is read
+  var povHint = "";
+  // the phone's owner by the hidden name on their messages: the profile the pov- class names, or a profile with that name
+  function ownerByName(name, not) {
+    if (ownLooks) return null; // the second try at a chat reads the owner the older way, as a one-off
+    var ok = function (c) { return c && c !== not && isProfile(c) && (nameOf(c) === name || shownName(c) === name); };
+    var p = povHint ? personBySlug(povHint) : null;
+    return ok(p) ? p : S.cast.filter(ok)[0] || null;
+  }
+  // one-offs made while reading this paste
+  var pasteFresh = [];
+  // someone new in a chat who's the same as a one-off already in the cast (from a chat before it, or pasted before)
+  // is read as that one-off, as long as every chat still builds back the same. A one-off from earlier in this paste
+  // that never showed a picture or colour (like a name in an iMessage group) can take this chat's looks.
+  function sameOneOffs(b, want, noFrom) {
+    var same = function (x) { return canon(tickless(x, blockHTML(x), noFrom)) === want; };
+    var swap = function (x, from, to) { return JSON.parse(JSON.stringify(x).split('"' + from + '"').join('"' + to + '"')); };
+    var used = JSON.stringify(b);
+    fresh.slice().forEach(function (fid) {
+      var F = char(fid); if (!F || F.kind !== "oneoff" || used.indexOf('"' + fid + '"') < 0) return;
+      var key = nameOf(F).toLowerCase();
+      var es = S.cast.filter(function (E) { return E.kind === "oneoff" && E.id !== fid && fresh.indexOf(E.id) < 0 && nameOf(E).toLowerCase() === key; });
+      var done = es.some(function (E) {
+        var nb = swap(b, fid, E.id); if (!same(nb)) return false;
+        b = nb; return true;
+      }) || es.some(function (E) {
+        if (pasteFresh.indexOf(E.id) < 0) return false;
+        var keep = JSON.stringify(E), nb = swap(b, fid, E.id);
+        Object.keys(F).forEach(function (k) { if (k !== "id" && k !== "name" && k !== "open") E[k] = JSON.parse(JSON.stringify(F[k])); });
+        if (same(nb) && READ_AS.every(function (r) { return canon(tickless(r.b, blockHTML(r.b), r.noFrom)) === r.want; })) { b = nb; return true; }
+        Object.keys(E).forEach(function (k) { delete E[k]; }); Object.assign(E, JSON.parse(keep)); return false;
+      });
+      if (done) S.cast = S.cast.filter(function (c) { return c.id !== fid; });
+    });
+    fresh.forEach(function (id) { if (char(id) && pasteFresh.indexOf(id) < 0) pasteFresh.push(id); });
+    return b;
+  }
   function readChat(els, own) {
     ownLooks = !!own;
     // old style Tumblr had no checkmarks: any on an old post are left out
@@ -9181,7 +9227,8 @@
       var app0 = appOf(els[0]), povA = ["imsg", "wa", "twdm", "igdm"].indexOf(app0) < 0 && !is(els[0], ".tw-feed.app") && els[0].className.match(/(?:^|\s)(pov-([a-z0-9-]+))(?=\s|$)/);
       if (povA) els[0].classList.remove(povA[1]);
       var labs = labelsOff(els), offs = wordsOff(els), b;
-      try { b = READERS[app0](els); } finally { if (povA) els[0].classList.add(povA[1]); }
+      povHint = povA ? povA[2] : "";
+      try { b = READERS[app0](els); } finally { povHint = ""; if (povA) els[0].classList.add(povA[1]); }
       if (povA) b.povAny = personBySlug(povA[2]).id;
       // hand the picture words back out to the pictures they were on (a chat with none is older HTML, kept as it was)
       LAB_READ = labs.slice(); LAB_SPOTS = 0; OFF_SPOTS = 0; b.labOld = false; b.offOld = false;
@@ -9207,7 +9254,7 @@
       // the words after WhatsApp's delivered and sent ticks are new: HTML from before them still reads
       var noFrom = !CALL_FROM_RE.test(html); CALL_FROM_RE.lastIndex = 0;
       var want = canon(tickless(b, html, noFrom));
-      if (canon(tickless(b, blockHTML(b), noFrom)) === want) { ownLooks = false; READ_AS.push({ b: b, want: want, noFrom: noFrom, html: given.map(function (e) { return e.outerHTML; }).join("\n") }); return b; }
+      if (canon(tickless(b, blockHTML(b), noFrom)) === want) { b = sameOneOffs(b, want, noFrom); ownLooks = false; READ_AS.push({ b: b, want: want, noFrom: noFrom, html: given.map(function (e) { return e.outerHTML; }).join("\n") }); return b; }
     } catch (e) { /* not one we can read */ }
     S.cast = JSON.parse(keep);
     return own ? (ownLooks = false, null) : readChat(given, true);
@@ -9586,7 +9633,7 @@
       else if (n.nodeType === 3) rest += esc(n.nodeValue);
     });
     flush();
-    READ_AS = []; povNamed = {};
+    READ_AS = []; povNamed = {}; pasteFresh = [];
     var read = pieces.map(function (p) {
       var html = p.html || p.els.map(function (e) { return e.outerHTML; }).join("\n");
       var older = p.els && renamedEls(p.els);
@@ -9931,7 +9978,7 @@
   }
   // each kind's own settings (the line under the name, the message box, the app screen...) are kept aside,
   // so switching back gets them again
-  var SWITCH_OWN = ["sub", "bar", "app", "header", "headPic", "faces", "tick", "chan", "typers", "nav", "badge", "tabs", "top", "igStories", "myStory", "stories", "era", "povCls", "headSet", "dcCall"];
+  var SWITCH_OWN = ["sub", "bar", "app", "header", "headPic", "gpHead", "faces", "tick", "chan", "typers", "nav", "badge", "tabs", "top", "igStories", "myStory", "stories", "era", "povCls", "headSet", "dcCall"];
   function switchBlock(b, to) {
     var from = b.type, kept = b.kept || (b.kept = {}), fresh = newBlock(to);
     kept[from] = {};
