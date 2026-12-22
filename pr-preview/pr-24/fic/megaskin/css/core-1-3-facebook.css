@@ -1,7 +1,8 @@
 /* >>>>>>>>>> CORE 1.3: Facebook (start) >>>>>>>>>> */
 /* ---------- CORE 1.3: FACEBOOK ----------
    Needed by Facebook and Classic Facebook, and nothing else. Not using any of them? You can leave this part out. */
-#workskin .mob.fb{border:1px solid #ced0d4;background:#ffffff;color:#050505;font-family:Helvetica,Arial,sans-serif}
+/* a post is always a plain block, even on a page that styles its own .fb boxes (the Fic Builder) */
+#workskin .mob.fb{display:block;border:1px solid #ced0d4;background:#ffffff;color:#050505;font-family:Helvetica,Arial,sans-serif}
 /* top: picture, name, time, and the ... menu on the right */
 #workskin .fb .top{position:relative;min-height:40px;margin:0;padding:0.75em 2.6em 0.5em 3.95em}
 #workskin .fb .avatar,#workskin .fb-feed .avatar{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;overflow:hidden;background-color:#8a8d91;color:#000000;font-size:0.85em;font-weight:bold}
