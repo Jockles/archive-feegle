@@ -9225,7 +9225,13 @@
   // the words after WhatsApp's delivered and sent ticks are new: HTML from before them still reads
   // (and the caller's name in a group call box: HTML from before it, with none, still reads)
   var CALL_FROM_RE = /<\/b><span class="hide"> from [^<]*<\/span><\/p>/g;
+  // the typed copy inside a profile's name, handle or flair is only for readers with the style off: the profile says what it is.
+  // HTML whose copy is different (made with an older profile, or before an alt or account's own name was used) still reads
+  var PROF_HIDE_RE = /(<span class="(?:name|handle|label)(?: [a-z0-9-]+)* pfp-[a-z0-9-]+(?: [a-z0-9-]+)*">)<span class="hide">[^<]*<\/span>/g;
   function tickless(b, x, old) {
+    x = x.replace(PROF_HIDE_RE, '$1<span class="hide"></span>');
+    // (and Reddit's hidden "replying to" line, which repeats the name of the comment above)
+    if (isRd(b)) x = x.replace(/<span class="hide">, replying to [^<]*<\/span>/g, '<span class="hide">, replying to </span>');
     if (old) x = x.replace(CALL_FROM_RE, "</b></p>");
     return b.type === "wa" ? x.split(WA_TICK_WORDS.delivered).join("").split(WA_TICK_WORDS.sent).join("") : x;
   }
