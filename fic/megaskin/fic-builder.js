@@ -9135,7 +9135,55 @@
   function appHTML1(b) {
     curAlts = {};
     curAlts = altsOf(b);
-    try { return povAnyIn(b, withAlts(appHTML2(b))); } finally { curAlts = {}; }
+    try { return hideFix(povAnyIn(b, withAlts(appHTML2(b)))); } finally { curAlts = {}; }
+  }
+  // The typed copy inside a profile's name or handle (for readers with the style off) says what the profile shows right there:
+  // in that app and era, for that alt or extra account, on that phone, rules written by hand in its Extra additions included.
+  // Each profile's own CSS is the guide: the rule that wins for the span is the one whose words go in.
+  var HIDE_RULES = {}, HIDE_DONE = {}, HIDE_N = 0;
+  function hideRules(c) {
+    var css = "";
+    try { css = MP.css(profileData(c)).css; } catch (e) { css = ""; }
+    css += "\n" + t(c.prof && c.prof.extra);
+    var hit = HIDE_RULES[c.id];
+    if (hit && hit.css === css) return hit.rules;
+    var rules = [], re = /([^{}]+)\{([^{}]*)\}/g, m, n = 0, sl = slugOf(c);
+    while ((m = re.exec(css.replace(/\/\*[\s\S]*?\*\//g, ""))) !== null) {
+      var ct = m[2].match(/(?:^|;)\s*content:\s*"((?:[^"\\]|\\[\s\S])*)"\s*(?:;|$)/); if (!ct) continue;
+      m[1].split(",").forEach(function (sel) {
+        var x = sel.trim().match(/^([\s\S]*\.pfp-([a-z0-9-]+)[^\s>+~]*)::(before|after)$/); if (!x || x[2] !== sl) return;
+        var last = x[1].split(/[\s>+~]+/).pop(); if (!/\.(name|handle)(?![a-z0-9-])/.test(last)) return;
+        rules.push({ sel: x[1], pseudo: x[3], text: MP.unstr(ct[1]), spec: (x[1].match(/#/g) || []).length * 10000 + (x[1].match(/\.|\[|:(?!:)/g) || []).length * 100 + n / 100000, n: n++ });
+      });
+    }
+    HIDE_RULES[c.id] = { css: css, rules: rules };
+    return rules;
+  }
+  function hideFix(html) {
+    if (html.indexOf('<span class="hide">') < 0 || html.indexOf("pfp-") < 0) return html;
+    var bySlug = {}, any = false;
+    S.cast.forEach(function (c) { if (isProfile(c)) { var r = hideRules(c); if (r.length) { bySlug[slugOf(c)] = r; any = true; } } });
+    if (!any) return html;
+    var key = html + "\u0000" + Object.keys(bySlug).map(function (k) { return k + ":" + HIDE_RULES[S.cast.filter(function (c) { return isProfile(c) && slugOf(c) === k; })[0].id].css.length; }).join(",");
+    if (key in HIDE_DONE) return HIDE_DONE[key];
+    var SPAN = /(<span class="([^"]*)"><span class="hide">)([^<]*)(<\/span>)/g, want = function (cls) { return /(^| )(name|handle)( |$)/.test(cls) && /(^| )pfp-[a-z0-9-]/.test(cls); };
+    var box = document.createElement("div"); box.id = "workskin"; box.innerHTML = html;
+    var els = Array.prototype.filter.call(box.querySelectorAll('span[class*="pfp-"]'), function (el) { var f = el.firstChild; return want(el.className) && f && f.nodeType === 1 && f.tagName === "SPAN" && f.className === "hide" && f.children.length === 0; });
+    var i = 0, n = 0; html.replace(SPAN, function (all, a, cls) { if (want(cls)) n++; return all; });
+    var out = n !== els.length ? html : html.replace(SPAN, function (all, a, cls, old, z) {
+      if (!want(cls)) return all;
+      var el = els[i++], sl = (cls.match(/(?:^| )pfp-([a-z0-9-]+)/) || [])[1], rules = bySlug[sl]; if (!rules) return all;
+      var win = {};
+      rules.forEach(function (r) { var ok = false; try { ok = el.matches("#workskin " + r.sel.replace(/^#workskin\s+/, "")); } catch (e) { ok = false; } if (ok && (!win[r.pseudo] || r.spec >= win[r.pseudo].spec)) win[r.pseudo] = r; });
+      if (!win.before && !win.after) return all;
+      var shown = (win.before ? win.before.text : "") + (win.after ? win.after.text : ""); if (!shown) return all;
+      // the skin writes the @ or u/ before a handle itself, so it stays in the typed copy
+      var pre = (old.match(/^(@|u\/)/) || [""])[0];
+      return a + pre + esc(pre && shown.indexOf(pre) === 0 ? shown.slice(pre.length) : shown) + z;
+    });
+    if (++HIDE_N > 400) { HIDE_DONE = {}; HIDE_N = 0; }
+    HIDE_DONE[key] = out;
+    return out;
   }
   // pov-<someone> on a box's top line, for any app that doesn't set it itself (for rules in a profile's Extra additions)
   var OWN_POV = ["imsg", "wa", "twdm", "igdm", "twfeed"];
