@@ -614,7 +614,7 @@
 
 <ul>
   <li><strong>One photo</strong> (<code>photos one</code>) the width of the post, at its own height. <code>portrait</code> crops a tall one to 4:5, the way the feed does.</li>
-  <li><strong>Two to four photos</strong> as tiles (<code>photos two</code>, <code>three</code> or <code>four</code>), with <code>three tall</code> for one tall photo on the left and two stacked on the right, and a <code>more</code> span for "+3" on the last one.</li>
+  <li><strong>Two to four photos</strong> as tiles (<code>photos two</code>, <code>three</code> or <code>four</code>; two described pictures get square tiles), with <code>three tall</code> for one tall photo on the left and two stacked on the right, and a <code>more</code> span for "+3" on the last one.</li>
   <li><strong>A gallery readers can swipe</strong>: a <code>carousel</code> with a <code>card</code> for each photo.</li>
   <li><strong>Real videos</strong>, wide or <code>portrait</code>, and a play button over a described still, in a post or in a chat message.</li>
   <li><strong>Link cards</strong>: the picture, the address, the title and a line about the page.</li>
@@ -740,6 +740,12 @@
 #workskin .rd .photos.two .photo {
   padding-top: 99.5%;
   margin-bottom: 0;
+}
+
+/* two pictures described in words have no shape to keep, so their tiles are square, not tall */
+#workskin .fb .photos.two:not(:has(img)) .photo,
+#workskin .rd .photos.two:not(:has(img)) .photo {
+  padding-top: 49.75%;
 }
 
 /* three: one wide photo on top, two under it */
