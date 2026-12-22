@@ -92,6 +92,8 @@
 #workskin .fb .photos .more,#workskin .rd .photos .more{display:flex;align-items:center;justify-content:center;position:absolute;top:0;right:0;bottom:0;left:0;margin:0;background:rgba(0,0,0,0.45);color:#ffffff;font-size:2em;line-height:1}
 /* two: side by side, each one tall */
 #workskin .fb .photos.two .photo,#workskin .rd .photos.two .photo{padding-top:99.5%;margin-bottom:0}
+/* two pictures described in words have no shape to keep, so their tiles are square, not tall */
+#workskin .fb .photos.two:not(:has(img)) .photo,#workskin .rd .photos.two:not(:has(img)) .photo{padding-top:49.75%}
 /* three: one wide photo on top, two under it */
 #workskin .fb .photos.three .photo:first-of-type,#workskin .rd .photos.three .photo:first-of-type{width:100%;margin:0 0 0.5% 0;padding-top:66%}
 #workskin .fb .photos.three .photo:first-of-type img,#workskin .rd .photos.three .photo:first-of-type img{top:-9999px;bottom:-9999px;right:auto;left:0;width:100%;height:auto;margin:auto 0}
@@ -379,6 +381,8 @@
 #workskin .fwd{display:block;font-style:italic}
 /* "Replied to Shane" above a reply */
 #workskin .imsg .reply,#workskin .wa .reply{margin:0.5em 0.6em 0.1em 0.6em;font-size:0.75em;opacity:0.65}
+/* a reply line on the left starts where a name line does */
+#workskin .imsg .reply:not(.out){margin-left:0.84em}
 #workskin .imsg .reply.out,#workskin .wa .reply.out,#workskin .wa .edited.out,#workskin .igdm .edited.out,#workskin .twdm .edited.out{text-align:right}
 /* the message being replied to */
 #workskin .imsg .quote{display:table;max-width:70%;margin:0.2em 0;padding:0.3em 0.7em;border-left:3px solid;border-radius:0.5em;background:rgba(128,128,128,0.15);font-size:0.9em;opacity:0.8}
@@ -411,6 +415,12 @@
 /* the grey circle on its own, so a colour word still works in the header */
 #workskin .imsg .avatar{background-color:#8e8e93;color:#000000}
 #workskin .imsg .mob-header .avatar{width:40px;height:40px;margin:0 auto 0.25em auto;font-size:1em}
+/* a group with no picture of its own: two members' pictures overlapping, in an avatars span in place of the avatar:
+   <span class="avatars"><span class="hide">Profile pictures </span><span class="avatar">...</span><span class="avatar">...</span></span> */
+#workskin .imsg .mob-header .avatars{display:block;position:relative;width:66px;height:40px;margin:0 auto 0.25em auto}
+#workskin .imsg .mob-header .avatars .avatar{position:absolute;top:2px;left:0;width:36px;height:36px;margin:0;font-size:0.85em}
+#workskin .imsg .mob-header .avatars .avatar~.avatar{top:auto;left:auto;bottom:0;right:0;box-sizing:border-box;width:40px;height:40px;border:2px solid #f6f6f8}
+#workskin .imsg .mob-header .avatars .avatar~.avatar~.avatar{display:none}
 #workskin .imsg .row{position:relative;padding-left:34px}
 #workskin .imsg .row>.avatar{position:absolute;left:0;bottom:0.2em}
 /* the time after a name, the Discord way */
@@ -1067,9 +1077,10 @@
 #workskin .imsg p.quote.in,#workskin .imsg p.quote.out{max-width:65%;margin:0.4em 0 0.15em;padding:0.35em 0.75em;border:1px solid #d1d1d6;border-radius:18px;background:none;color:#8e8e93;font-size:0.85em}
 #workskin .imsg p.quote.in{margin-right:auto}
 #workskin .imsg p.quote.out{margin-left:auto}
-#workskin .imsg div.imsg-thread.in,#workskin .imsg div.imsg-thread.out{position:relative;margin:0;padding:0.1em 0 1.1em 1.6em;border-radius:0;background:none;color:inherit}
-#workskin .imsg div.imsg-thread.out{padding:0.1em 1.6em 1.1em 0}
-#workskin .imsg .imsg-thread::before{content:"";position:absolute;top:0;bottom:0.3em;left:0.6em;width:1.2em;border-left:3px solid #e5e5ea;border-bottom:3px solid #e5e5ea;border-bottom-left-radius:1em}
+#workskin .imsg div.imsg-thread.in,#workskin .imsg div.imsg-thread.out{position:relative;margin:0;padding:0.1em 0 0 1.6em;border-radius:0;background:none;color:inherit}
+#workskin .imsg div.imsg-thread.out{padding:0.1em 1.6em 0 0}
+/* the curve ends level with the middle of the last reply (of a one-line bubble), pointing at it */
+#workskin .imsg .imsg-thread::before{content:"";position:absolute;top:0;bottom:1.27em;left:0.6em;width:0.85em;border-left:3px solid #e5e5ea;border-bottom:3px solid #e5e5ea;border-bottom-left-radius:1em}
 #workskin .imsg .imsg-thread.out::before{left:auto;right:0.6em;border-left:0;border-right:3px solid #e5e5ea;border-bottom-left-radius:0;border-bottom-right-radius:1em}
 /* a reply to a photo: the photo itself, small and faded, in place of the words. Add video for a video still with a play button; a picture in words works too:
    <p class="quote in"><span class="hide">[Replying to Anna: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>
@@ -1089,6 +1100,7 @@
 /* ---------- iMessage: Dark theme (theme-dark) ---------- */
 #workskin .imsg.theme-dark{background:#000000;color:#ffffff;border-color:#2c2c2e}
 #workskin .imsg.theme-dark .mob-header{background:#1c1c1e;color:#ffffff;border-bottom-color:#2c2c2e}
+#workskin .imsg.theme-dark .mob-header .avatars .avatar~.avatar{border-color:#1c1c1e}
 #workskin .imsg.theme-dark .in{background:#262628;color:#ffffff}
 /* in dark mode the blue and the text-message green are softer (from real iPhone screenshots) */
 #workskin .imsg.theme-dark .out{background:#5197f7}
@@ -3971,6 +3983,12 @@
 /* the green dot: add online to the picture */
 #workskin .fbm .avatar.online::after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border:2px solid #ffffff;border-radius:50%;background:#31a24c}
 #workskin .fbm .mob-header .back{margin-right:0.6em}
+/* a group with no picture of its own: two members' pictures overlapping, in an avatars span in place of the avatar:
+   <span class="avatars"><span class="hide">Profile pictures </span><span class="avatar">...</span><span class="avatar">...</span></span> */
+#workskin .fbm .mob-header .avatars{display:block;flex:none;position:relative;width:36px;height:36px}
+#workskin .fbm .mob-header .avatars .avatar{position:absolute;top:0;right:0;width:24px;height:24px;margin:0;font-size:0.55em}
+#workskin .fbm .mob-header .avatars .avatar~.avatar{top:auto;right:auto;bottom:0;left:0;box-sizing:border-box;width:26px;height:26px;border:2px solid #ffffff}
+#workskin .fbm .mob-header .avatars .avatar~.avatar~.avatar{display:none}
 #workskin .fbm .mob-header .chat-name{flex:1;margin-left:0.6em;font-weight:bold}
 #workskin .fbm .mob-header .chat-name small{display:block;color:#65676b;font-size:0.78em;font-weight:normal}
 #workskin .fbm .mob-header .btns .ic{margin-left:0.9em}
@@ -4090,6 +4108,7 @@
 #workskin .fb-feed.theme-dark .nav .on{color:#2d88ff}
 #workskin .mob.fbm.theme-dark{border-color:#333333;background:#000000;color:#e4e6eb}
 #workskin .fbm.theme-dark .mob-header{border-bottom-color:#2f3031}
+#workskin .fbm.theme-dark .mob-header .avatars .avatar~.avatar{border-color:#000000}
 #workskin .fbm.theme-dark .mob-header .chat-name small,#workskin .fbm.theme-dark .who{color:#b0b3b8}
 #workskin .fbm.theme-dark .msg.in,#workskin .fbm.theme-dark .footer .msgbar{background:#303030;color:#e4e6eb}
 #workskin .fbm.theme-dark .footer .msgbar.typed{color:#ffffff}

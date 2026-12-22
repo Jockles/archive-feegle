@@ -19,6 +19,12 @@
 /* the green dot: add online to the picture */
 #workskin .fbm .avatar.online::after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border:2px solid #ffffff;border-radius:50%;background:#31a24c}
 #workskin .fbm .mob-header .back{margin-right:0.6em}
+/* a group with no picture of its own: two members' pictures overlapping, in an avatars span in place of the avatar:
+   <span class="avatars"><span class="hide">Profile pictures </span><span class="avatar">...</span><span class="avatar">...</span></span> */
+#workskin .fbm .mob-header .avatars{display:block;flex:none;position:relative;width:36px;height:36px}
+#workskin .fbm .mob-header .avatars .avatar{position:absolute;top:0;right:0;width:24px;height:24px;margin:0;font-size:0.55em}
+#workskin .fbm .mob-header .avatars .avatar~.avatar{top:auto;right:auto;bottom:0;left:0;box-sizing:border-box;width:26px;height:26px;border:2px solid #ffffff}
+#workskin .fbm .mob-header .avatars .avatar~.avatar~.avatar{display:none}
 #workskin .fbm .mob-header .chat-name{flex:1;margin-left:0.6em;font-weight:bold}
 #workskin .fbm .mob-header .chat-name small{display:block;color:#65676b;font-size:0.78em;font-weight:normal}
 #workskin .fbm .mob-header .btns .ic{margin-left:0.9em}
@@ -138,6 +144,7 @@
 #workskin .fb-feed.theme-dark .nav .on{color:#2d88ff}
 #workskin .mob.fbm.theme-dark{border-color:#333333;background:#000000;color:#e4e6eb}
 #workskin .fbm.theme-dark .mob-header{border-bottom-color:#2f3031}
+#workskin .fbm.theme-dark .mob-header .avatars .avatar~.avatar{border-color:#000000}
 #workskin .fbm.theme-dark .mob-header .chat-name small,#workskin .fbm.theme-dark .who{color:#b0b3b8}
 #workskin .fbm.theme-dark .msg.in,#workskin .fbm.theme-dark .footer .msgbar{background:#303030;color:#e4e6eb}
 #workskin .fbm.theme-dark .footer .msgbar.typed{color:#ffffff}
