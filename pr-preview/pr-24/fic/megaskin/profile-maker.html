@@ -1030,7 +1030,7 @@ Tutorial([
   ["input", "change"].forEach(function (ev) { $("workskin").addEventListener(ev, function (e) { var k = e.target.dataset && e.target.dataset.pick; if (k) pick[k] = e.target.value; }); });
 
   var exCSS = "";
-  fetch("css/example-profiles.css").then(function (r) { return r.ok ? r.text() : ""; }, function () { return ""; }).then(function (t) { exCSS = t; if (t) update(); });
+  fetch(document.getElementById("examples-file").getAttribute("href")).then(function (r) { return r.ok ? r.text() : ""; }, function () { return ""; }).then(function (t) { exCSS = t; if (t) update(); });
 
   function update() {
     if (!slugTouched) $("slug").value = slugify($("name").value) || ($("name").value.trim() ? "character" : ""); // a name with no a-z letters, like Привет or only emoji
