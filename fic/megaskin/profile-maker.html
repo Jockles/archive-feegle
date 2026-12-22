@@ -56,12 +56,12 @@
     .pm .row:not(#workskin .row) { display: flex; gap: 8px; align-items: center; }
     .pm .row > input[type=text], .pm .row > input[type=url] { flex: 1; }
     .pm .row > input[style*="width"] { flex: none; } /* the tag emoji and letters boxes keep their own size */
-    .pm table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
-    .pm th, .pm td { text-align: left; padding: 3px 4px; vertical-align: middle; }
-    .pm td input { width: 100%; box-sizing: border-box; padding: 4px 5px; font: inherit; }
-    .pm td.pm-nowrap { white-space: nowrap; }
-    .pm td.pm-nowrap input { width: auto; }
-    .pm td.pm-nowrap input[type=color] { width: 2em; height: 1.6em; }
+    .pm-form table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+    .pm-form th, .pm-form td { text-align: left; padding: 3px 4px; vertical-align: middle; }
+    .pm-form td input { width: 100%; box-sizing: border-box; padding: 4px 5px; font: inherit; }
+    .pm-form td.pm-nowrap { white-space: nowrap; }
+    .pm-form td.pm-nowrap input { width: auto; }
+    .pm-form td.pm-nowrap input[type=color] { width: 2em; height: 1.6em; }
     .pm button { font: inherit; padding: 4px 10px; cursor: pointer; }
     .pm textarea { width: 100%; box-sizing: border-box; height: 18em; font-family: monospace; font-size: 0.8em; }
     .pm textarea#extra { height: 7em; }
@@ -72,9 +72,9 @@
     .pm [hidden] { display: none !important; }
     .pm .pm-look { white-space: nowrap; }
     .pm .pm-look label { display: inline; margin: 0 10px 0 0; font-size: 1em; }
-    .pm td .pm-look label { margin-right: 6px; }
+    .pm-form td .pm-look label { margin-right: 6px; }
     .pm .pm-look input, .pm .pm-pair input[type=checkbox], .pm .acct label > input[type=checkbox] { width: auto; padding: 0; margin: 0 3px 0 0; vertical-align: middle; }
-    .pm td .lk-circle input[type=text] { width: 3.5em; margin-left: 4px; }
+    .pm-form td .lk-circle input[type=text] { width: 3.5em; margin-left: 4px; }
     .pm .bad { color: #c0392b; opacity: 1; }
     /* a small sample of a gradient or wallpaper */
     .pm .pm-sw { display: inline-block; width: 3.5em; height: 2em; border: 1px solid var(--rule, #ccc); border-radius: 4px; background-size: cover; background-position: center; vertical-align: middle; flex: none; }
