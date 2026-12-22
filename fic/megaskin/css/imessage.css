@@ -112,9 +112,10 @@
 #workskin .imsg p.quote.in,#workskin .imsg p.quote.out{max-width:65%;margin:0.4em 0 0.15em;padding:0.35em 0.75em;border:1px solid #d1d1d6;border-radius:18px;background:none;color:#8e8e93;font-size:0.85em}
 #workskin .imsg p.quote.in{margin-right:auto}
 #workskin .imsg p.quote.out{margin-left:auto}
-#workskin .imsg div.imsg-thread.in,#workskin .imsg div.imsg-thread.out{position:relative;margin:0;padding:0.1em 0 1.1em 1.6em;border-radius:0;background:none;color:inherit}
-#workskin .imsg div.imsg-thread.out{padding:0.1em 1.6em 1.1em 0}
-#workskin .imsg .imsg-thread::before{content:"";position:absolute;top:0;bottom:0.3em;left:0.6em;width:1.2em;border-left:3px solid #e5e5ea;border-bottom:3px solid #e5e5ea;border-bottom-left-radius:1em}
+#workskin .imsg div.imsg-thread.in,#workskin .imsg div.imsg-thread.out{position:relative;margin:0;padding:0.1em 0 0 1.6em;border-radius:0;background:none;color:inherit}
+#workskin .imsg div.imsg-thread.out{padding:0.1em 1.6em 0 0}
+/* the curve ends level with the middle of the last reply (of a one-line bubble), pointing at it */
+#workskin .imsg .imsg-thread::before{content:"";position:absolute;top:0;bottom:1.27em;left:0.6em;width:0.85em;border-left:3px solid #e5e5ea;border-bottom:3px solid #e5e5ea;border-bottom-left-radius:1em}
 #workskin .imsg .imsg-thread.out::before{left:auto;right:0.6em;border-left:0;border-right:3px solid #e5e5ea;border-bottom-left-radius:0;border-bottom-right-radius:1em}
 /* a reply to a photo: the photo itself, small and faded, in place of the words. Add video for a video still with a play button; a picture in words works too:
    <p class="quote in"><span class="hide">[Replying to Anna: </span><span class="photo"><img src="..." alt="..."></span><span class="hide">]</span></p>

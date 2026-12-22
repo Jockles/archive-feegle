@@ -368,6 +368,8 @@
 #workskin .fwd{display:block;font-style:italic}
 /* "Replied to Shane" above a reply */
 #workskin .imsg .reply,#workskin .wa .reply{margin:0.5em 0.6em 0.1em 0.6em;font-size:0.75em;opacity:0.65}
+/* a reply line on the left starts where a name line does */
+#workskin .imsg .reply:not(.out){margin-left:0.84em}
 #workskin .imsg .reply.out,#workskin .wa .reply.out,#workskin .wa .edited.out,#workskin .igdm .edited.out,#workskin .twdm .edited.out{text-align:right}
 /* the message being replied to */
 #workskin .imsg .quote{display:table;max-width:70%;margin:0.2em 0;padding:0.3em 0.7em;border-left:3px solid;border-radius:0.5em;background:rgba(128,128,128,0.15);font-size:0.9em;opacity:0.8}
