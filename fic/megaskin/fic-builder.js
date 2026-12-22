@@ -9150,13 +9150,22 @@
     css += "\n" + t(c.prof && c.prof.extra);
     var hit = HIDE_RULES[c.id];
     if (hit && hit.css === css) return hit.rules;
-    var rules = [], re = /([^{}]+)\{([^{}]*)\}/g, m, n = 0, sl = slugOf(c);
+    var rules = [], re = /([^{}]+)\{([^{}]*)\}/g, m, n = 0, sl = slugOf(c), spec = function (x) { return (x.match(/#/g) || []).length * 10000 + (x.match(/\.|\[|:(?!:)/g) || []).length * 100 + n / 100000; };
+    rules.locks = []; rules.labels = [];
     while ((m = re.exec(css.replace(/\/\*[\s\S]*?\*\//g, ""))) !== null) {
-      var ct = m[2].match(/(?:^|;)\s*content:\s*"((?:[^"\\]|\\[\s\S])*)"\s*(?:;|$)/); if (!ct) continue;
+      var ct = m[2].match(/(?:^|;)\s*content:\s*"((?:[^"\\]|\\[\s\S])*)"\s*(?:;|$)/), off = /(?:^|;)\s*content:\s*none\s*(?:;|$)/.test(m[2]); if (!ct && !off) continue;
+      // the padlock a profile draws after a handle, and the grey line it fills on Twitter/X ("Parody account"): on, or taken off again for one account
+      m[1].split(",").forEach(function (sel) {
+        var lk = sel.trim().match(/^([\s\S]*):has\(>\s*(\.handle\.pfp-([a-z0-9-]+)[^\s)]*)\)(\s*~\s*\.time)?::(?:before|after)$/);
+        if (lk && lk[3] === sl) rules.locks.push({ base: lk[1] + ":has(> " + lk[2] + ")", handle: lk[2], time: !!lk[4], on: !off, spec: spec(sel), n: n++ });
+        var lb = sel.trim().match(/^([\s\S]*\.label\.pfp-([a-z0-9-]+)[^\s>+~]*)::after$/);
+        if (lb && lb[2] === sl) rules.labels.push({ sel: lb[1], text: off ? "" : MP.unstr(ct[1]), spec: spec(sel), n: n++ });
+      });
+      if (!ct) continue;
       m[1].split(",").forEach(function (sel) {
         var x = sel.trim().match(/^([\s\S]*\.pfp-([a-z0-9-]+)[^\s>+~]*)::(before|after)$/); if (!x || x[2] !== sl) return;
         var last = x[1].split(/[\s>+~]+/).pop(); if (!/\.(name|handle)(?![a-z0-9-])/.test(last)) return;
-        rules.push({ sel: x[1], pseudo: x[3], text: MP.unstr(ct[1]), spec: (x[1].match(/#/g) || []).length * 10000 + (x[1].match(/\.|\[|:(?!:)/g) || []).length * 100 + n / 100000, n: n++ });
+        rules.push({ sel: x[1], pseudo: x[3], text: MP.unstr(ct[1]), spec: spec(x[1]), n: n++ });
       });
     }
     HIDE_RULES[c.id] = { css: css, rules: rules };
@@ -9165,7 +9174,7 @@
   function hideFix(html) {
     if (html.indexOf('<span class="hide">') < 0 || html.indexOf("pfp-") < 0) return html;
     var bySlug = {}, any = false;
-    S.cast.forEach(function (c) { if (isProfile(c)) { var r = hideRules(c); if (r.length) { bySlug[slugOf(c)] = r; any = true; } } });
+    S.cast.forEach(function (c) { if (isProfile(c)) { var r = hideRules(c); if (r.length || r.locks.length || r.labels.length) { bySlug[slugOf(c)] = r; any = true; } } });
     if (!any) return html;
     var key = html + "\u0000" + Object.keys(bySlug).map(function (k) { return k + ":" + HIDE_RULES[S.cast.filter(function (c) { return isProfile(c) && slugOf(c) === k; })[0].id].css.length; }).join(",");
     if (key in HIDE_DONE) return HIDE_DONE[key];
@@ -9173,16 +9182,43 @@
     var box = document.createElement("div"); box.id = "workskin"; box.innerHTML = html;
     var els = Array.prototype.filter.call(box.querySelectorAll('span[class*="pfp-"]'), function (el) { var f = el.firstChild; return want(el.className) && f && f.nodeType === 1 && f.tagName === "SPAN" && f.className === "hide" && f.children.length === 0; });
     var i = 0, n = 0; html.replace(SPAN, function (all, a, cls) { if (want(cls)) n++; return all; });
+    // what the profile draws beside a name that readers with the style off can't see, said in words after the typed copy:
+    // " (private account)" after a handle with its padlock, and the Twitter/X line after the name, like " (parody account)".
+    // (Not when the padlock or the line is real text in the HTML already.)
+    var inW = function (sel) { return "#workskin " + sel.trim().replace(/^#workskin\s+/, ""); }, more = [];
+    var line = function (el) { return el.closest("p") || el.parentNode; };
+    if (n === els.length) Object.keys(bySlug).forEach(function (sl) {
+      var R = bySlug[sl], lockOn = [], labelOf = [];
+      R.locks.forEach(function (r) {
+        var hit = []; try { hit = box.querySelectorAll(inW(r.base)); } catch (e) { hit = []; }
+        Array.prototype.forEach.call(hit, function (E) {
+          if (r.time) { var sib = E.nextElementSibling, ok = false; while (sib) { if (sib.matches(".time")) ok = true; sib = sib.nextElementSibling; } if (!ok) return; }
+          var h = null; try { h = E.querySelector(":scope > " + r.handle); } catch (e) { h = null; }
+          var k = els.indexOf(h); if (k < 0) return;
+          if (!lockOn[k] || r.spec >= lockOn[k].spec) lockOn[k] = r;
+        });
+      });
+      lockOn.forEach(function (r, k) { if (r && r.on && !line(els[k]).querySelector(".lock")) more[k] = (more[k] || "") + " (private account)"; });
+      Array.prototype.forEach.call(box.querySelectorAll("span.label.pfp-" + sl), function (L) {
+        var win = null;
+        R.labels.forEach(function (r) { var ok = false; try { ok = L.matches(inW(r.sel)); } catch (e) { ok = false; } if (ok && (!win || r.spec >= win.spec)) win = r; });
+        if (!win || !t(win.text) || line(L).querySelector(".tw-account-label")) return;
+        var nm = line(L).querySelector("span.name.pfp-" + sl), k = els.indexOf(nm); if (k < 0) return;
+        more[k] = (more[k] || "") + " (" + t(win.text).toLowerCase() + ")";
+      });
+    });
     var out = n !== els.length ? html : html.replace(SPAN, function (all, a, cls, old, z) {
       if (!want(cls)) return all;
-      var el = els[i++], sl = (cls.match(/(?:^| )pfp-([a-z0-9-]+)/) || [])[1], rules = bySlug[sl]; if (!rules) return all;
-      var win = {};
+      var k = i++, el = els[k], sl = (cls.match(/(?:^| )pfp-([a-z0-9-]+)/) || [])[1], rules = bySlug[sl]; if (!rules) return all;
+      var win = {}, add = more[k] || "";
+      // (a typed copy that says it already doesn't get it twice)
+      var said = function (tx) { return add && tx.slice(-add.length).toLowerCase() === add.toLowerCase() ? tx : tx + add; };
       rules.forEach(function (r) { var ok = false; try { ok = el.matches("#workskin " + r.sel.replace(/^#workskin\s+/, "")); } catch (e) { ok = false; } if (ok && (!win[r.pseudo] || r.spec >= win[r.pseudo].spec)) win[r.pseudo] = r; });
-      if (!win.before && !win.after) return all;
-      var shown = (win.before ? win.before.text : "") + (win.after ? win.after.text : ""); if (!shown) return all;
+      var shown = (win.before ? win.before.text : "") + (win.after ? win.after.text : "");
+      if (!shown) return add ? a + esc(said(el.firstChild.textContent)) + z : all;
       // the skin writes the @ or u/ before a handle itself, so it stays in the typed copy
       var pre = (old.match(/^(@|u\/)/) || [""])[0];
-      return a + pre + esc(pre && shown.indexOf(pre) === 0 ? shown.slice(pre.length) : shown) + z;
+      return a + pre + esc((pre && shown.indexOf(pre) === 0 ? shown.slice(pre.length) : shown) + add) + z;
     });
     if (++HIDE_N > 400) { HIDE_DONE = {}; HIDE_N = 0; }
     HIDE_DONE[key] = out;
