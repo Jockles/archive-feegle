@@ -540,7 +540,8 @@
     if (!char(m.by)) { var o = others(b)[0] || S.cast.filter(function (c) { return c.id !== b.pov; })[0] || char(b.pov); m.by = o ? o.id : ""; }
     return char(m.by);
   }
-  function typingHide(c, named) { return (named ? "<em>" + esc(nameOf(c)) + "</em> " : "") + "is typing..."; }
+  // the hidden words on the typing dots: on someone's own phone, the name they have that person saved as, like the header
+  function typingHide(c, named) { return (named ? "<em>" + esc(shownName(c)) + "</em> " : "") + "is typing..."; }
   // the flashing cursor at the end of a half-typed message (the skin draws it, black or white to suit the chat)
   var CURSOR = '<span class="cursor">|</span>';
   // a message bar: shown or not, and the words typed in it (filled in, the bar gets typed and a send button)
@@ -9230,6 +9231,8 @@
   var PROF_HIDE_RE = /(<span class="(?:name|handle|label)(?: [a-z0-9-]+)* pfp-[a-z0-9-]+(?: [a-z0-9-]+)*">)<span class="hide">[^<]*<\/span>/g;
   function tickless(b, x, old) {
     x = x.replace(PROF_HIDE_RE, '$1<span class="hide"></span>');
+    // (the hidden name on the typing dots used to be the profile's own name, where it's now the one the phone's owner has them saved as)
+    if (b.type === "imsg" || b.type === "wa") x = x.replace(/<span class="hide"><em>[^<]*<\/em> is typing\.\.\.<\/span>/g, '<span class="hide"><em></em> is typing...</span>');
     // (and Reddit's hidden "replying to" line, which repeats the name of the comment above)
     if (isRd(b)) x = x.replace(/<span class="hide">, replying to [^<]*<\/span>/g, '<span class="hide">, replying to </span>');
     if (old) x = x.replace(CALL_FROM_RE, "</b></p>");
