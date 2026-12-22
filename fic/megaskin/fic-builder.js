@@ -1837,22 +1837,29 @@
     // old style posts have no link cards
     var chain = (m.tbChain || []).filter(function (e) { return char(e.who); }), old = tbIsOld(b, m), own = dropOwn ? [] : tbParas(m.text, old ? Object.assign({}, m, { tbLink: false }) : m);
     // old style: with nothing added, the post is just the one they reblogged, as it was
-    if (!old) chain.forEach(function (e) {
-      T.push('<div class="tb-reblog">');
-      T = T.concat(tbBlogLine("tb-blog", e, esc(t(e.time))), tbParas(e.text, e), ["</div>"]);
-    });
-    // an ask, quote or chat: after any reblogs on a new-style post; with the first post on an old-style one
-    var T0 = T; T = [];
+    // an ask belongs to the first post: on a reblogged post it goes in the first blog's box, under their name and above their answer
+    // (askLast: HTML from before that, with the ask after the reblogs, builds back the way it was while it's read)
+    var A = [];
     (m.asks || []).forEach(function (q) {
       var qc = char(q.who); if (!qc) return;
       var qa = accOf(qc, q.acc, "tb");
-      T.push('<div class="tb-ask">', '<p class="tb-asker">' + tbAskPfp(qc, qa) + '<span class="hide"> </span><b>' + tbNameHTML(qc, qa) + "</b> " + esc(t(q.verb) || "asked") + ":</p>");
-      T = T.concat(tbParas(q.text), ["</div>"]);
+      A.push('<div class="tb-ask">', '<p class="tb-asker">' + tbAskPfp(qc, qa) + '<span class="hide"> </span><b>' + tbNameHTML(qc, qa) + "</b> " + esc(t(q.verb) || "asked") + ":</p>");
+      A = A.concat(tbParas(q.text), ["</div>"]);
     });
+    var askIn = !old && chain.length && !m.askLast;
+    if (!old) chain.forEach(function (e, i) {
+      T.push('<div class="tb-reblog">');
+      T = T.concat(tbBlogLine("tb-blog", e, esc(t(e.time))), askIn && !i ? A : [], tbParas(e.text, e), ["</div>"]);
+    });
+    // a quote or chat: after any reblogs on a new-style post; with the first post on an old-style one
+    var T0 = T; T = askIn ? [] : A;
     if (t(m.quote)) { T.push('<p class="quote">' + tbFmt(t(m.quote)) + "</p>"); if (t(m.source)) T.push('<p class="tb-source">&mdash; ' + tbFmt(t(m.source)) + "</p>"); }
     var chat = t(m.chat).split(/\n/).map(t).filter(Boolean);
     if (chat.length) T = T.concat(['<div class="tb-chat">'], chat.map(function (l) { var k = l.match(/^([^:]+):\s*(.*)$/); return k ? "<p><b>" + esc(k[1]) + ":</b> " + tbFmt(k[2]) + "</p>" : "<p>" + tbFmt(l) + "</p>"; }), ["</div>"]);
     if (old) { T = T0.concat(tbNest(chain, m, own, T)); own = []; } else T = T0.concat(T);
+    // new style: what the newest blog added to a reblog goes in a box of its own, under its name, like every blog before it
+    // (ownLoose: HTML from before that, with the words loose under the reblogs, builds back the way it was while it's read)
+    if (!old && chain.length && own.length && c && !m.ownLoose) own = ['<div class="tb-reblog">'].concat(tbBlogLine("tb-blog", { who: m.from, acc: m.acc, checks: m.checks }, esc(t(m.time))), own, ["</div>"]);
     T = T.concat(own);
     // a poll goes last, after the words (old Tumblr had no polls, but one can still go on an old-style post)
     if (t(m.poll) && has(m, "hasPoll")) { pollTb = { who: char(m.pollVoter) }; try { T = T.concat(twPoll(m)); } finally { pollTb = null; } }
@@ -2291,11 +2298,20 @@
     return "";
   }
   // reading one back: the hidden space and the flair after a name, taken out of where they were
-  function rdUFlairBack(sp, o) {
+  // a profile with no CSS here yet picks up its flair for this subreddit from the hidden words
+  function rdFlairLearn(sp, from) {
+    var hd = sp.querySelector(":scope > span.hide"), m = hd && hd.textContent.match(/^Flair: ([\s\S]+)$/), sl = (sp.className.match(/(?:^|\s)pfp-([a-z0-9-]+)/) || [])[1];
+    var box = from && from.closest("[class*=flair-]"), fw = box && (box.className.match(/(?:^|\s)flair-([a-z0-9-]+)/) || [])[1];
+    if (!m || !sl || !fw) return;
+    var c = personBySlug(sl); if (!c.unknown || fw in profFlairs(c)) return;
+    (c.prof.flairs = c.prof.flairs || []).push({ sub: fw, text: m[1] });
+    c.orig = JSON.stringify(profileData(c));
+  }
+  function rdUFlairBack(sp, o, from) {
     if (!sp) return;
     var pv = sp.previousSibling;
     if (pv && pv.nodeType === 1 && is(pv, "span.hide") && pv.textContent === " ") pv.remove();
-    if (/(?:^|\s)pfp-[a-z0-9-]/.test(sp.className)) o.rdUF = "";
+    if (/(?:^|\s)pfp-[a-z0-9-]/.test(sp.className)) { o.rdUF = ""; rdFlairLearn(sp, from); }
     else { var cl = sp.cloneNode(true), hd = cl.querySelector(":scope > span.hide"); if (hd) hd.remove(); o.rdUF = "typed"; o.rdUFText = cl.textContent; }
     sp.remove();
   }
@@ -3646,7 +3662,7 @@
     "blocks.N.msgs.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
     "blocks.N.msgs.N.tbChain.N.dcVideoSrc:tb": "Paste a normal YouTube (watch, youtu.be or Shorts) or Vimeo link and it becomes the embed. Embed code or a video file link works too.",
     "blocks.N.msgs.N.tbChain.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
-    "blocks.N.msgs.N.asks.N.who:tb": "An ask: who sent it, and whether they asked or answered. Their words go in the box below. On an old-style reblog it goes in the first post's box.",
+    "blocks.N.msgs.N.asks.N.who:tb": "An ask: who sent it, and whether they asked or answered. Their words go in the box below. On a reblogged post it goes with the first post, above their answer. Old style asks couldn't be reblogged, so an old-style post has an ask or reblogs, not both.",
     "blocks.N.msgs.N.asks.N.text:tb": "What they asked, one paragraph per line.",
     "blocks.N.msgs.N.quote:tb": "A quote post: the quote in big letters, then who said it. On an old-style reblog it goes in the first post's box.",
     "blocks.N.msgs.N.chat:tb": "A chat post: one line each, with the name, a colon, then what they said. On an old-style reblog it goes in the first post's box.",
@@ -4826,7 +4842,8 @@
       pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi, !chain) + tbVidFields(P, m, bi + ":" + mi) +
       (m.photos.length > 1 && m.vidMode !== "still" ? field(P + ".rows", "Pictures per row", { ph: "1 3w 2w (one, then three, then two: w wide, t tall)" }) : "") +
       (m.photos.length ? field(P + ".tbLead", "Hidden line before the pictures", { ph: "Gifset: 6 gifs" }) : "") + (old ? "" : tbLinkFields(P, m)) + "</div>");
-    h.push(btn("tbr-add:" + bi + ":" + mi, "+ Reblog") + (chain ? "</div>" : "") + rbFields);
+    // old style: an ask couldn't be reblogged, so a post with one gets no more reblogs (HTML that has both keeps them)
+    h.push((old && m.asks.length ? '<p class="fb-note">Old style asks couldn\'t be reblogged. Take the ask off to add a reblog.</p>' : btn("tbr-add:" + bi + ":" + mi, "+ Reblog")) + (chain ? "</div>" : "") + rbFields);
     if (m.open) {
       h.push('<div class="fb-extras">');
       {
@@ -4837,7 +4854,7 @@
             field(X + ".verb", "", { type: "select", options: [["asked", "asked"], ["answered", "answered"]] }) + btn("tba-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
             (isProfile(qc) ? accField(X + ".acc", qc, "tb") : "") + field(X + ".text", "", { type: "area", rows: 2, ph: "What they said" }) + "</div>");
         });
-        h.push(btn("tba-add:" + bi + ":" + mi, "+ Ask"));
+        h.push(old && m.tbChain.length ? '<p class="fb-note">Old style asks couldn\'t be reblogged, so a reblog can\'t have one.</p>' : btn("tba-add:" + bi + ":" + mi, "+ Ask"));
         h.push('<h4 class="fb-h">Quote or chat post</h4>' + field(P + ".quote", "", { ph: "A quote, in big letters" }) + field(P + ".source", "", { ph: "Who said it" }) +
           field(P + ".chat", "", { type: "area", rows: 2, ph: "A chat post, one line each:\nShane: why are you awake" }));
       }
@@ -6183,7 +6200,7 @@
   }
   function rdDashed(bold) { var n = bold.nextElementSibling; return !!n && n.matches("span.hide") && n.textContent === " - "; }
   function rdWhenBack(det, m) {
-    det = det.cloneNode(true); m.rdUF = "none"; rdUFlairBack(det.querySelector(":scope > span.flair, :scope > span.label"), m);
+    var det0 = det; det = det.cloneNode(true); m.rdUF = "none"; rdUFlairBack(det.querySelector(":scope > span.flair, :scope > span.label"), m, det0);
     var sl = slugIn(det), parts = det.textContent.split(" · ");
     if (/^u\//.test(parts[0])) {
       var name = parts.shift().slice(2);
@@ -6269,7 +6286,7 @@
       cm.from = c.id;
     }
     var tg = el.querySelector(":scope > p.top > span.tag"); if (tg) cm.rdTag = tg.classList.contains("mod") ? "mod" : "op";
-    var ufl = el.querySelector(":scope > p.top > span.flair, :scope > p.top > span.label"); cm.rdUF = "none"; if (ufl) rdUFlairBack(ufl.cloneNode(true), cm);
+    var ufl = el.querySelector(":scope > p.top > span.flair, :scope > p.top > span.label"); cm.rdUF = "none"; if (ufl) rdUFlairBack(ufl.cloneNode(true), cm, el);
     var dt = el.querySelector(":scope > p.top > span.detail"); cm.time = dt ? dt.textContent : "";
     cm.text = paraJoin(kids(ks[1]).map(function (p) { return isSpacer(p) ? GAP : fbTextBack(inl(p)); }));
     var bk = kids(ks[2]);
@@ -7999,7 +8016,8 @@
     return { chain: [], who: o.who, acc: o.acc, rest: rest };
   }
   // an original post's ask, quote and chat (old style: inside the oldest blog's box)
-  function origBack(T, m) {
+  function origBack(T, m) { tbAsksBack(T, m); tbQuoteBack(T, m); }
+  function tbAsksBack(T, m) {
     while (is(T[0], "div.tb-ask")) {
       var ak = kids(T.shift()), asker = ak.shift(); if (!is(asker, "p.tb-asker")) no();
       var an = inl(asker), pf = an[0], bn = an[2], vb = an[3];
@@ -8008,6 +8026,8 @@
       var qc = tbBlog(bn, pf, "ask");
       m.asks.push({ who: qc.id, acc: tbAccOf(bn), verb: vm[1], text: tbParasBack(ak) });
     }
+  }
+  function tbQuoteBack(T, m) {
     if (is(T[0], "p.quote")) {
       m.quote = tbTextBack(inl(T.shift()));
       if (is(T[0], "p.tb-source")) { var src = inl(T.shift()); if (src[0].nodeType !== 3 || !/^— /.test(src[0].nodeValue)) no(); src[0].nodeValue = src[0].nodeValue.slice(2); m.source = tbTextBack(src); }
@@ -8050,16 +8070,29 @@
       }
       while (is(T[0], "div.tb-reblog")) {
         var rk = kids(T.shift()), e = {}; if (!is(rk[0], "p.tb-blog")) no();
-        var d2 = tbLineBack(rk.shift(), e); e.time = d2 ? d2.textContent : ""; e.photos = []; e.text = tbParasBack(rk, e);
+        var d2 = tbLineBack(rk.shift(), e); e.time = d2 ? d2.textContent : "";
+        // the ask the first post answers, in its box
+        if (!m.tbChain.length) tbAsksBack(rk, m);
+        e.photos = []; e.text = tbParasBack(rk, e);
         m.tbChain.push(e);
       }
-      origBack(T, m);
+      // (older HTML: the ask after the reblogs. It's read as it was, then built the new way)
+      var askIn = m.asks.length; tbAsksBack(T, m); if (m.tbChain.length && m.asks.length > askIn) m.askLast = true;
+      tbQuoteBack(T, m);
       var pi = T.findIndex(function (n) { return is(n, "p.opt, details.vote, div.poll"); });
       if (pi >= 0) {
         var pn = T.slice(pi); T = T.slice(0, pi); pollTb = { who: null };
         try { pollBack(pn, m); if (pn.length) no(); m.pollVoter = pollTb.who ? pollTb.who.id : ""; } finally { pollTb = null; }
       }
+      // (older HTML: the newest blog's words loose under the reblogs. They're read as they were, then built in a box of their own)
+      if (T.length && m.tbChain.length && !m.oldStyle) m.ownLoose = true;
       if (T.length) m.text = tbParasBack(T, m);
+      // the last box is the newest blog's own words when it has their name and the post's time
+      var ownE = !T.length && !m.oldStyle && m.tbChain.length > 1 && m.tbChain[m.tbChain.length - 1];
+      if (ownE && ownE.who === m.from && (ownE.acc || "") === (m.acc || "") && t(ownE.time) === t(m.time) && !ownE.follow && !ownE.noMenu && (ownE.checks || "") === (m.checks || "")) {
+        m.tbChain.pop();
+        Object.keys(ownE).forEach(function (k) { if (["who", "acc", "time", "follow", "checks", "noMenu", "reblog"].indexOf(k) < 0) m[k] = ownE[k]; });
+      }
       // a reblogged-by line with words of their own (old style) isn't "without commentary"
       if (m.rbQuiet && (t(m.text) || m.photos.length || m.vidMode)) m.rbQuiet = false;
       // old style: a top line naming the reblog before is worked out, so it needn't be typed in
@@ -9686,6 +9719,8 @@
     // a chat read later can change someone a chat before it uses (like a name): any chat that no longer builds back the same stays as it was
     READ_AS.forEach(function (r) { var i = read.indexOf(r.b); if (i >= 0 && canon(tickless(r.b, blockHTML(r.b), r.noFrom)) !== r.want) read[i] = rawBlock(r.html); });
     READ_AS = [];
+    // older Tumblr HTML with an ask after its reblogs: from here on it's built with the ask in the first post
+    read.forEach(function (b) { (b.msgs || []).forEach(function (m) { delete m.askLast; delete m.ownLoose; }); });
     return read.reduce(function (all, b) {
       // a run of writing with something else in it: the paragraphs that work as story text go in story text boxes
       if (b.type !== "raw") return all.concat([b]);
