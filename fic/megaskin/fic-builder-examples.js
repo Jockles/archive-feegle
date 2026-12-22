@@ -271,8 +271,8 @@ window.FB_EXAMPLES = [
       ["Ilya", "it was meant to be funny"],
       ["Shane", "it wasn't"],
       ["Ilya", "it was a little bit funny", { edited: true, editedFrom: "it was the funniest thing I have ever tweeted" }],
-      ["Shane", "ok it was a little bit funny", { waReacts: "😏 1" }],
-      ["Ilya", "I am always funny", { waReacts: "🙄 1" }],
+      ["Shane", "ok it was a little bit funny", { waReacts: "😏", waCount: "1" }],
+      ["Ilya", "I am always funny", { waReacts: "🙄", waCount: "1" }],
       ["sys", "Today 09:02"],
       ["Shane", "", { photos: [{ url: MACK, alt: MACKALT }] }],
       ["Ilya", "", { photos: [{ desc: "A photo of Ilya pulling a face at the camera" }, { desc: "Another photo of Ilya pulling an even worse face" }] }],
@@ -293,7 +293,7 @@ window.FB_EXAMPLES = [
       ["sys", "Today 18:55"],
       ["Hayden", "are we still going out?"],
       ["Hayden", "Jackie says I'm allowed"],
-      ["Shane", "yes. Ilya is paying", { waReacts: "👍 😂 3" }],
+      ["Shane", "yes. Ilya is paying", { waReacts: "👍 😂", waCount: "3" }],
       ["Ilya", "I did not agree to this", { reply: 3 }],
       ["Scott", "you did, actually. there are witnesses", { status: "Sent" }]
     ]
