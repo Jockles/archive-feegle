@@ -398,6 +398,22 @@ def update_stats():
         open(path, "w", encoding="utf-8").write(page)
 
 
+def update_tool_pages():
+    """The tool pages (Fic Builder, Profile Maker, Start Here and so on) link the skin by hand.
+    Their ?v= is set from the skin's hash here too, so they never keep an old copy."""
+    skinver = hashlib.sha1(open(os.path.join(ROOT, "megaskin.css"), "rb").read()).hexdigest()[:8]
+    profver = hashlib.sha1(open(os.path.join(ROOT, "css", "example-profiles.css"), "rb").read()).hexdigest()[:8]
+    for name in sorted(os.listdir(ROOT)):
+        if not name.endswith(".html"):
+            continue
+        path = os.path.join(ROOT, name)
+        page = open(path, encoding="utf-8").read()
+        out = re.sub(r'(href="megaskin\.css\?v=)[0-9a-f]+', r"\g<1>" + skinver, page)
+        out = re.sub(r'(href="css/example-profiles\.css\?v=)[0-9a-f]+', r"\g<1>" + profver, out)
+        if out != page:
+            open(path, "w", encoding="utf-8").write(out)
+
+
 def minify_skin():
     for path in (os.path.join(ROOT, "megaskin.css"), os.path.join(ROOT, "css", "example-profiles.css")):
         src = open(path, encoding="utf-8").read()
@@ -408,6 +424,7 @@ def minify_skin():
 
 minify_skin()
 build_chapters()
+update_tool_pages()
 build_css()
 build_index()
 update_stats()
