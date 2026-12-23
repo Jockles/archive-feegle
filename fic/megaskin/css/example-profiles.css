@@ -14,7 +14,7 @@
 #workskin .gm .pfp.pfp-luca,#workskin .mail .pfp.pfp-luca{background-image:linear-gradient(135deg,#f6b26b,#e06666)}
 #workskin .dc .pfp.pfp-luca{background-image:linear-gradient(135deg,#8e7cc3,#6fa8dc)}
 #workskin .rd .pfp.pfp-luca,#workskin .rd-feed .pfp.pfp-luca{background-image:none;background-color:#f6b26b;color:#000000}
-#workskin .rd .pfp.pfp-luca::before,#workskin .rd-feed .pfp.pfp-luca::before{content:"LH"}
+#workskin .rd .pfp.pfp-luca::before,#workskin .rd-feed .pfp.pfp-luca::before{content:"PR"}
 #workskin .wa .who.pfp-luca,#workskin .wa .quote:has(.pfp-luca) b,#workskin .dc .who.pfp-luca,#workskin .dc .chat-name.pfp-luca{color:#001e5b}
 #workskin .wa .quote:has(.pfp-luca){border-left-color:#001e5b}
 #workskin .wa.theme-dark .who.pfp-luca,#workskin .wa.theme-dark .quote:has(.pfp-luca) b{color:#008fff}
@@ -29,6 +29,7 @@
 #workskin .tw .handle.pfp-luca::after,#workskin .tw-reply .handle.pfp-luca::after,#workskin .twdm .handle.pfp-luca::after,#workskin .twc12 .handle.pfp-luca::after,#workskin .twc16 .handle.pfp-luca::after{content:"LucaHaasOfficial"}
 #workskin .ig .handle.pfp-luca::after,#workskin .igdm .handle.pfp-luca::after{content:"HockeyHaas"}
 #workskin .tb .handle.pfp-luca::after{content:"luca-blogs-things"}
+#workskin .rd .handle.pfp-luca::after,#workskin .rd-feed .handle.pfp-luca::after{content:"PuckUndRoesti"}
 #workskin .tw .who .name.pfp-luca::after,#workskin .tw-reply .who .name.pfp-luca::after,#workskin .twdm .chat-name .name.pfp-luca::after,#workskin .twc12 .who .name.pfp-luca::after,#workskin .twc16 .who .name.pfp-luca::after,#workskin .ig .who .handle.pfp-luca::after,#workskin .igdm .chat-name .handle.pfp-luca::after{background-image:url(https://images.squidge.org/images/2026/11/15/verified-blue.png);padding-right:1.3em}
 #workskin .tb .handle.pfp-luca::after{background-image:url(https://images.squidge.org/images/2026/11/16/tb-checks-2.png);padding-right:2.15em}
 #workskin .flair-hockey .label.pfp-luca::after{content:"Player";background-color:#941100;color:#feffff}
