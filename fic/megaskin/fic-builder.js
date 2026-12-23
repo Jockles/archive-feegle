@@ -126,7 +126,7 @@
     b.top = "new"; b.igStories = true; b.myStory = true; b.stories = ""; // Instagram feed: the top bar and the Stories row (on unless unticked)
     // Instagram DMs: pictures in the header (and who's in them), the blue tick, and the app screen around it
     // iMessage: their picture above their name (on unless unticked)
-    if (type === "imsg") b.headPic = true;
+    if (type === "imsg" || type === "wa") b.headPic = true;
     if (type === "igdm") { b.headPic = true; b.faces = []; b.tick = false; b.bar = "none"; }
     // Discord: the kind of channel (# or a locked #, or @ for a DM), its description, and who's typing at the bottom
     if (type === "dc" || type === "dcdm") { b.chan = type === "dc" ? "hashtag" : "dm"; b.sub = ""; b.typers = []; }
@@ -208,7 +208,7 @@
   function starter() { loadExample(0); S.blocks.forEach(function (b) { if (b.type !== "text" && b.type !== "raw" && !b.theme) b.theme = "theme-dark"; }); }
   // a timeline saved before timelines always had the app screen becomes single tweets
   // work saved before: a timeline with no app screen is single tweets now, and the auto theme is gone (light)
-  function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; if (b.type === "igfeed" && b.igStories === undefined) b.igStories = true; if (b.type === "dc" && dcDmChan(b.chan)) b.type = "dcdm"; if (b.type === "tbone" && tbAllOld(b)) b.type = "tbold"; mailOld(b); }
+  function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; if (b.type === "wa" && b.headPic === undefined) b.headPic = true; if (b.type === "igfeed" && b.igStories === undefined) b.igStories = true; if (b.type === "dc" && dcDmChan(b.chan)) b.type = "dcdm"; if (b.type === "tbone" && tbAllOld(b)) b.type = "tbold"; mailOld(b); }
   // Tumblr: every post in it is old style (each reblog in a box, inside the one after it)
   function tbAllOld(b) { return b.msgs.length > 0 && b.msgs.every(function (m) { return m.oldStyle; }); }
   // old style: the notes either add up the replies, reblogs and likes, or are just a total typed in
@@ -815,7 +815,7 @@
       var sub = b.sub.trim();
       if (b.group && !sub) sub = o.map(nameOf).concat(["You"]).join(", ");
       // the back arrow, the picture, the name, the status line under it, then the buttons
-      pc = labeled(pc.replace(/^<p /, "<span ").replace(/<\/p>$/, "</span>"), b);
+      pc = b.headPic === false ? "" : labeled(pc.replace(/^<p /, "<span ").replace(/<\/p>$/, "</span>"), b);
       L.push("  " + '<p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' + pc +
         '<span class="chat-name">' + headTitle(b) + "</span>" + (sub ? '<span class="hide"> - </span><span>' + esc(sub) + "</span>" : "") +
         '<span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span></p>');
@@ -2550,7 +2550,7 @@
       if (t(m.time)) body.push('<p class="time ' + side + '">' + grEsc(t(m.time)) + (!out && m.grLike ? ' <span class="gr-like">Double tap to like</span>' : "") + "</p>");
     });
     L = L.concat(ind(body, 2), ["  </div>"]);
-    if (barOn(b)) L.push('  <p class="footer">', '    <span class="msgbar' + (barTyped(b) ? ' typed">' + allEnt(mailFmt(t(b.barText))) + "</span>" + hid(" ") + '<span class="send">Send</span>' : '">Say something...</span>'),
+    if (barOn(b)) L.push('  <p class="footer">', '    <span class="msgbar' + (barTyped(b) ? ' typed">' + allEnt(mailFmt(t(b.barText))) + (b.cursor ? CURSOR : "") + "</span>" + hid(" ") + '<span class="send">Send</span>' : '">Say something...</span>'),
       '    <span class="btns"><span class="ic ic-camera">&#128247;</span><span class="ic ic-gr-album">&#128444;</span><span class="ic ic-gr-arrow">&#10148;</span></span>', "  </p>");
     return L.concat(["</div>"]).join("\n");
   }
@@ -3221,7 +3221,7 @@
     var me = char(b.pov) || S.cast[0], old = b.era === "tw2020";
     var L = ['<div class="tw-feed app' + (old ? " twc20" : "") + (b.povCls && isProfile(me) ? " pov-" + slugOf(me) : "") + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '  <div class="app-screen">'];
     var bar = b.twTop !== "none"; // the top bar can be left off: just the tweets on the phone screen
-    if (bar) L.push('  <p class="header">' + (me ? labeled(circle("tw-me", me), b) + " " : "") + '<span class="logo">' + (old ? "Twitter" : "X") + "</span></p>");
+    if (bar) L.push('  <p class="header">' + (me ? labeled(circle("tw-me", me), b) + " " : "") + '<span class="logo' + (!old && b.twBird ? " bird" : "") + '">' + (old || b.twBird ? "Twitter" : "X") + "</span></p>");
     if (bar && !old) L.push('  <p class="tabs"><span class="tab on">For you<span class="tw-drop"></span></span> <span class="tab">Following</span>' +
       t(b.tabs).split(/\n/).map(t).filter(Boolean).map(function (x) { return ' <span class="tab">' + esc(x) + "</span>"; }).join("") + ' <span class="add">+</span></p>');
     return L.concat(ind(tweets.join("\n\n").split("\n"), 1)).concat(["  </div>", "</div>"]).join("\n").replace(/\n  \n/g, "\n\n");
@@ -3521,6 +3521,7 @@
     "blocks.N.msgs.N.vTitle:tw": "The video's title, for readers using a screen reader.",
     "blocks.N.msgs.N.vDesc:tw": "What happens in the video, for readers who can't play it.",
     "blocks.N.pov:tw": "Whose phone it is. Their picture goes in the top corner.",
+    "blocks.N.twBird": "Swaps the X at the top for the old blue bird, and changes nothing else. For the whole 2020 look, pick it under 'Which look'.",
     "blocks.N.twTop": "The bar along the top of the phone, with the owner's picture and the logo. 'None' leaves it and the tabs off, so there are only the tweets.",
     "blocks.N.tabs:tw": "The tabs along the top are 'For you' and 'Following'. Add any communities after them, one per line.",
     "blocks.N.script:tw": "One tweet per line: the name, a colon, then the tweet, like 'Zim: Reminder to everyone...'. Then press 'Add these tweets'.",
@@ -3808,6 +3809,7 @@
     "blocks.N.group:igdm": "Tick this for a group chat. Each run of messages from one person gets their name above it and their picture beside it.",
     "blocks.N.pics:igdm": "In a group, puts each person's round picture beside the last of their messages in a row, like the real app.",
     "blocks.N.app:igdm": "Adds the back arrow and the call buttons at the top, like the real app. Pick a message bar too, to finish it off.",
+    "blocks.N.headPic:wa": "Their round picture in the green bar, before the name. Untick it and the name moves up next to the back arrow.",
     "blocks.N.headPic:imsg": "Puts their round picture above their name: their profile picture, or their cast colour and initials.",
     "blocks.N.gpTwo": "Two people's round pictures, overlapping, in place of one group picture. Pick who below, or let it pick.",
     "blocks.N.gpHead:imsg": "A round picture for the group before its name. Set it up below, or take it from a group profile.",
@@ -5191,6 +5193,7 @@
     if (!wa || b.header !== "none") {
       hd.push('<div class="fb-grid">');
       hd.push("<div>" + field(P + ".title", "Name at the top", { ph: b.group ? "Group chat name" : ig ? "Their username" : "The other person's name" }) + "</div>");
+      if (wa && b.header === "bar") hd.push("<div>" + field(P + ".headPic", "Picture in the header", { type: "check", re: true, help: "wa" }) + "</div>");
       if (b.type === "imsg" && !b.group) hd.push("<div>" + field(P + ".headPic", "Picture in the header", { type: "check", help: "imsg" }) + "</div>");
       if (b.group && (b.type === "imsg" || fbm)) {
         if (!b.faces) b.faces = [];
@@ -5241,7 +5244,7 @@
   // the words typed in a message bar, and a flashing cursor after them
   function typedBox(b, P) {
     return '<div class="fb-acct">' + field(P + ".barText", "Typed in the bar", { ph: "Leave empty for an empty bar" }) +
-      (b.type !== "gr" ? field(P + ".cursor", "Flashing cursor", { type: "check" }) : "") + "</div>";
+      field(P + ".cursor", "Flashing cursor", { type: "check" }) + "</div>";
   }
   // Discord: the channel at the top, how the chat looks, then (after the messages) the message box and who's typing
   function dcSettings(b, i) {
@@ -5733,7 +5736,8 @@
       if (b.type === "twfeed" && isProfile(char(b.pov))) h.push(field(P + ".povCls", "Use the names and pictures saved on this phone (from the profiles)", { type: "check" }));
       if (twcYear(b)) h.push(twcSettings(b, i));
       else if (b.type === "twfeed") h.push(grp(b, P, "grpTop", "Top bar", field(P + ".twTop", "Top bar", { type: "select", re: true, options: [["", "Shown"], ["none", "None"]] }) +
-        (b.era !== "tw2020" && b.twTop !== "none" ? field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }) : ""), t(b.tabs) || b.twTop === "none"));
+        (b.era !== "tw2020" && b.twTop !== "none" ? field(P + ".twBird", "The old blue bird in place of the X", { type: "check" }) : "") +
+        (b.era !== "tw2020" && b.twTop !== "none" ? field(P + ".tabs", "Communities in the tabs, after For you and Following (one per line)", { type: "area", rows: 2, ph: "Metros Fans\nHockey Twitter" }) : ""), t(b.tabs) || b.twTop === "none" || b.twBird));
     }
     if (!chat && b.type !== "grprof") h.push(grp(b, P, "grpMore", "More", field(P + ".altPics", "Generic alts", { type: "area", rows: 2, ph: "Luca: juniors (uses Luca's alt-juniors here)" }) + povAnyField(b, P), t(b.altPics) || b.povAny));
     var row = chat ? msgRow : /^ig/.test(b.type) ? igRow : /^tb/.test(b.type) ? tbRow : /^fb/.test(b.type) ? fbRow : isRd(b) ? rdRow : b.type === "grgrid" ? grRow : tweetRow;
@@ -6048,7 +6052,7 @@
     b.bar = "none";
     if (is(ks[2], "p.footer")) {
       var f = ks[2].querySelector(":scope > .msgbar"); if (!f) no();
-      if (ks[2].querySelector(":scope > .send")) { b.bar = "typed"; b.barText = fbTextBack(inl(f)); } else b.bar = "empty";
+      if (ks[2].querySelector(":scope > .send")) { b.bar = "typed"; var gn = inl(f); if (is(gn[gn.length - 1], "span.cursor")) { b.cursor = true; gn.pop(); } b.barText = fbTextBack(gn); } else b.bar = "empty";
     }
     if (ks.length > (is(ks[2], "p.footer") ? 3 : 2)) no();
     var me = null, last = null;
@@ -6520,7 +6524,7 @@
     if (is(ks[k], "p.chat-wall")) { var w = ks[k++].querySelector("img"); if (!w) no(); b.bg = "custom"; b.wall = w.getAttribute("src"); }
     var bar = null;
     if (is(ks[k], "p.mob-header") && ks[k].querySelector(":scope > span.chat-name")) {
-      bar = ks[k++]; b.header = "bar";
+      bar = ks[k++]; b.header = "bar"; b.headPic = !!bar.querySelector(":scope > span.avatar");
       var hk = kids(bar), tt = bar.querySelector(":scope > span.chat-name"), hi = hk.indexOf(tt);
       b.title = tt.querySelector("span.name") ? "" : tt.textContent;
       b.sub = is(hk[hi + 1], "span.hide") && is(hk[hi + 2], "span:not([class])") ? hk[hi + 2].textContent : "";
@@ -6666,7 +6670,7 @@
     b.msgs.forEach(function (x) { if (x.qWho === "@you") { if (!char(b.pov)) no(); x.qWho = b.pov; } });
     if (rowless) b.pics = false;
     // the picture at the top: the group's, or the other person's
-    if (bar) {
+    if (bar && b.headPic !== false) {
       var gp = bar.querySelector(":scope > span.avatar"); if (!gp) no();
       if (b.group) {
         var gs = slugIn(gp);
@@ -7568,6 +7572,7 @@
     if (app) {
       var top = is(inner[0], "p.header") ? inner.shift() : null;
       if (top) me = top.querySelector(".tw-me"); else b.twTop = "none";
+      if (top && top.querySelector(":scope > span.logo.bird")) b.twBird = true;
       if (top && is(inner[0], "p.tabs")) b.tabs = Array.prototype.slice.call(inner.shift().querySelectorAll(".tab")).slice(2).map(function (x) { return x.textContent; }).join("\n");
       inner.forEach(function (d) { if (!is(d, "div.mob.tw")) no(); b.msgs.push(tweetBack(b, d, "feed")); });
       // whose phone: a profile from its class, or whoever has that picture
