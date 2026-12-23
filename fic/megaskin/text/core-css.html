@@ -1005,6 +1005,61 @@
 
 </details>
 
+<h4>Dots That Move</h4>
+
+<pre><code>#workskin .typing-indicator.animated span:empty { display: none; }
+
+#workskin .typing-indicator.animated::after {
+  content: "";
+  display: inline-block;
+  width: 2.3em;
+  height: 0.63em;
+  background: url(https://images.squidge.org/images/2026/12/23/typing-dots-grey.gif) no-repeat;
+  background-size: 100% 100%;
+}
+
+#workskin .imsg .out.typing-indicator.animated:not(.sms)::after { background-image: url(https://images.squidge.org/images/2026/12/23/typing-dots-white.gif); }
+
+#workskin .twdm .out.typing-indicator.animated::after { background-image: url(https://images.squidge.org/images/2026/12/23/typing-dots-white.gif); }
+
+#workskin .igdm .typing-indicator.animated::after { width: 2.1em; height: 0.57em; }</code></pre>
+
+<p>With <code>animated</code> on the line, the three still dots are hidden and a moving picture (a GIF) of grey dots shows in their place. Blue bubbles, iMessage's and X DMs' <code>out</code>, swap it for white dots. Instagram's bubbles are a little smaller, so its dots are too.</p>
+
+<details>
+<summary>How it works: Discord's line under the chat box</summary>
+
+<pre><code>#workskin .dc .dc-typing.animated::after { display: none; }
+
+#workskin .dc .dc-typing.animated::before {
+  content: "";
+  float: left;
+  width: 2.4rem;
+  height: 0.65rem;
+  margin: 0.175rem 0.75rem 0.175rem 0.1rem;
+  background: url(https://images.squidge.org/images/2026/12/23/typing-dots-grey.gif) no-repeat;
+  background-size: 100% 100%;
+}
+
+#workskin .dc .msg.typing-indicator.animated span:empty { display: none; }</code></pre>
+
+<p>Discord's line puts the dots before the names, so the picture goes in <code>::before</code> there instead, floated to the left like the still dots.</p>
+
+</details>
+
+<details>
+<summary>How it works: picking the colour by hand</summary>
+
+<pre><code>#workskin .mob .typing-indicator.animated.dots-grey.dots-grey::after,
+#workskin .mob .typing-indicator.animated.dots-grey.dots-grey::before { background-image: url(https://images.squidge.org/images/2026/12/23/typing-dots-grey.gif); }
+
+#workskin .mob .typing-indicator.animated.dots-white.dots-white::after,
+#workskin .mob .typing-indicator.animated.dots-white.dots-white::before { background-image: url(https://images.squidge.org/images/2026/12/23/typing-dots-white.gif); }</code></pre>
+
+<p><code>dots-grey</code> and <code>dots-white</code> are written twice on purpose. Each extra class makes a rule stronger, so these always beat the blue-bubble rule above and you get the colour you asked for.</p>
+
+</details>
+
 <h3>Voice Notes</h3>
 
 <pre><code>#workskin .voice .wave {

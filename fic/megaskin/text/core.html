@@ -1609,7 +1609,39 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   &lt;span&gt;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>They're white on blue bubbles and grey everywhere else. The moving dots are a GIF, a moving picture, so they need the reader's pictures to load. Readers who have pictures switched off won't see them move. The still dots are the default, so leave <code>animated</code> off if you'd rather not rely on a picture.</p>
+<p>They're white on blue bubbles (iMessage and X DMs) and grey everywhere else. To pick the colour yourself, add <code>dots-grey</code> or <code>dots-white</code> next to <code>animated</code>. It works on any bubble:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <p class="msg out typing-indicator animated dots-grey">
+      <span class="hide"><em>Shane</em> is typing...</span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </p>
+    <p class="msg in typing-indicator animated dots-white">
+      <span class="hide"><em>Ilya</em> is typing...</span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="msg out typing-indicator animated dots-grey"&gt;
+  &lt;span class="hide"&gt;&lt;em&gt;Shane&lt;/em&gt; is typing...&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="msg in typing-indicator animated dots-white"&gt;
+  &lt;span class="hide"&gt;&lt;em&gt;Ilya&lt;/em&gt; is typing...&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>The moving dots are a GIF, a moving picture, so they need the reader's pictures to load. If pictures are switched off, the bubble shows no dots at all, just the "is typing..." words for readers without the workskin. The still dots are the default, so leave <code>animated</code> off if you'd rather not rely on a picture.</p>
 
 </details>
 
