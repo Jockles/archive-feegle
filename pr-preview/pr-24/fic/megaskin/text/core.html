@@ -1586,6 +1586,65 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   &lt;span&gt;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
+<details>
+<summary>Options: dots that move</summary>
+
+<p>Add <code>animated</code> to the same line and the dots bounce like they do in the app. Nothing inside changes, so you can add it to any typing dots, on <code>in</code> or <code>out</code>, and to Discord's line under the chat box too:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <p class="msg in typing-indicator animated">
+      <span class="hide"><em>Ilya</em> is typing...</span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="msg in typing-indicator animated"&gt;
+  &lt;span class="hide"&gt;&lt;em&gt;Ilya&lt;/em&gt; is typing...&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>They're white on blue bubbles (iMessage and X DMs) and grey everywhere else. To pick the colour yourself, add <code>dots-grey</code> or <code>dots-white</code> next to <code>animated</code>. It works on any bubble:</p>
+
+<div class="mob imsg">
+  <div class="mob-body">
+    <p class="msg out typing-indicator animated dots-grey">
+      <span class="hide"><em>Shane</em> is typing...</span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </p>
+    <p class="msg in typing-indicator animated dots-white">
+      <span class="hide"><em>Ilya</em> is typing...</span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="msg out typing-indicator animated dots-grey"&gt;
+  &lt;span class="hide"&gt;&lt;em&gt;Shane&lt;/em&gt; is typing...&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+&lt;/p&gt;
+&lt;p class="msg in typing-indicator animated dots-white"&gt;
+  &lt;span class="hide"&gt;&lt;em&gt;Ilya&lt;/em&gt; is typing...&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>The moving dots are a GIF, a moving picture, so they need the reader's pictures to load. If pictures are switched off, the bubble shows no dots at all, just the "is typing..." words for readers without the workskin. The still dots are the default, so leave <code>animated</code> off if you'd rather not rely on a picture.</p>
+
+</details>
+
 <p>Discord shows it as a line under the message bar instead (see <a href="discord.html#heading">Typing Indicator</a>).</p>
 
 <h4>Voice Messages</h4>
