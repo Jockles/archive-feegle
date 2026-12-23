@@ -250,6 +250,22 @@
 #workskin .typing-indicator span:empty{display:inline-block;width:0.6em;height:0.6em;margin-right:0.25em;border-radius:50%;background:#8e8e93;opacity:0.5}
 #workskin .typing-indicator span:empty~span:empty{opacity:0.7}
 #workskin .typing-indicator span:empty~span:empty~span:empty{opacity:1;margin-right:0}
+/* moving dots: add animated to the same line and keep the three spans. A moving picture shows in their place:
+   <p class="msg in typing-indicator animated"> ... </p> */
+#workskin .typing-indicator.animated span:empty{display:none}
+#workskin .typing-indicator.animated::after{content:"";display:inline-block;width:2.3em;height:0.63em;background:url(https://images.squidge.org/images/2026/12/23/typing-dots-grey.gif) no-repeat;background-size:100% 100%}
+/* on a blue bubble the moving dots are white */
+#workskin .imsg .out.typing-indicator.animated:not(.sms)::after{background-image:url(https://images.squidge.org/images/2026/12/23/typing-dots-white.gif)}
+#workskin .twdm .out.typing-indicator.animated::after{background-image:url(https://images.squidge.org/images/2026/12/23/typing-dots-white.gif)}
+/* Instagram's dots are a little smaller */
+#workskin .igdm .typing-indicator.animated::after{width:2.1em;height:0.57em}
+/* Discord: in a message the three spans stay hidden too; under the message box the dots come first, before the names */
+#workskin .dc .dc-typing.animated::after{display:none}
+#workskin .dc .dc-typing.animated::before{content:"";float:left;width:2.4rem;height:0.65rem;margin:0.175rem 0.75rem 0.175rem 0.1rem;background:url(https://images.squidge.org/images/2026/12/23/typing-dots-grey.gif) no-repeat;background-size:100% 100%}
+#workskin .dc .msg.typing-indicator.animated span:empty{display:none}
+/* pick the colour by hand on any bubble: add dots-grey or dots-white next to animated */
+#workskin .mob .typing-indicator.animated.dots-grey.dots-grey::after,#workskin .mob .typing-indicator.animated.dots-grey.dots-grey::before{background-image:url(https://images.squidge.org/images/2026/12/23/typing-dots-grey.gif)}
+#workskin .mob .typing-indicator.animated.dots-white.dots-white::after,#workskin .mob .typing-indicator.animated.dots-white.dots-white::before{background-image:url(https://images.squidge.org/images/2026/12/23/typing-dots-white.gif)}
 /* ---- voice notes: a message with voice on it, holding a play button, an empty wave span and the length. The same in every chat app:
    <p class="msg in voice"><span class="hide"><em>Rose:</em> </span><span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">0:02</span></p> */
 #workskin .msg.voice{min-width:55%}
