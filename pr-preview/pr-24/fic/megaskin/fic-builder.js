@@ -544,6 +544,10 @@
   function typingHide(c, named) { return (named ? "<em>" + esc(shownName(c)) + "</em> " : "") + "is typing..."; }
   // the flashing cursor at the end of a half-typed message (the skin draws it, black or white to suit the chat)
   var CURSOR = '<span class="cursor">|</span>';
+  // animated typing dots: "animated" on the typing line, then a picked colour (the usual colour needs no class)
+  function animCls(on, col) { return on ? " animated" + (col === "grey" || col === "white" ? " dots-" + col : "") : ""; }
+  function animColBack(el) { return el.classList.contains("dots-grey") ? "grey" : el.classList.contains("dots-white") ? "white" : ""; }
+  var ANIM_COLS = [["", "Usual colour"], ["grey", "Grey"], ["white", "White"]];
   // a message bar: shown or not, and the words typed in it (filled in, the bar gets typed and a send button)
   function barOn(b) { return b.bar === "empty" || b.bar === "typed"; }
   function barTyped(b) { return barOn(b) && !!t(b.barText); }
@@ -717,7 +721,7 @@
         var tc = typer(b, m); if (!tc) return;
         var tOut = tc.id === b.pov, tWho = b.group && !tOut;
         if (tWho && last !== tc.id) body.push('<p class="who">' + (isProfile(tc) ? profileName(tc) : esc(nameOf(tc))) + "</p>");
-        body.push('<p class="msg ' + (tOut ? "out" : "in") + ' typing-indicator"><span class="hide">' + typingHide(tc, !tWho) + "</span><span></span><span></span><span></span></p>");
+        body.push('<p class="msg ' + (tOut ? "out" : "in") + ' typing-indicator' + animCls(m.anim, m.animCol) + '"><span class="hide">' + typingHide(tc, !tWho) + "</span><span></span><span></span><span></span></p>");
         last = ""; return;
       }
       var c = char(m.from); if (!c) return;
@@ -828,7 +832,7 @@
         var tc = typer(b, m); if (!tc) return;
         // the same dots as every app, with the name hidden; in a group with pictures, in a row after their picture
         var tOut = tc.id === b.pov;
-        var tb = ['<p class="msg ' + (tOut ? "out" : "in") + ' tail typing-indicator"><span class="hide">' + typingHide(tc, true) + "</span><span></span><span></span><span></span></p>"];
+        var tb = ['<p class="msg ' + (tOut ? "out" : "in") + ' tail typing-indicator' + animCls(m.anim, m.animCol) + '"><span class="hide">' + typingHide(tc, true) + "</span><span></span><span></span><span></span></p>"];
         if (b.group && !tOut && b.pics) tb = ['<div class="row">', "  " + waPfp(tc)].concat(ind(tb, 1)).concat(["</div>"]);
         body = body.concat(tb);
         last = ""; return;
@@ -949,7 +953,7 @@
         if (!tg || (row && row.from !== tc.id)) close();
         if (tg && !row) row = { from: tc.id, first: true, lines: [pfpLine(tc), '<p class="who">' + rowName(tc) + '<span class="hide">:</span></p>'] };
         if (tg) row.first = false;
-        (tg ? row.lines : body).push('<p class="msg ' + (tOut ? "out" : "in") + ' typing-indicator"><span class="hide">' + typingHide(tc, true) + "</span><span></span><span></span><span></span></p>");
+        (tg ? row.lines : body).push('<p class="msg ' + (tOut ? "out" : "in") + ' typing-indicator' + animCls(m.anim, m.animCol) + '"><span class="hide">' + typingHide(tc, true) + "</span><span></span><span></span><span></span></p>");
         return;
       }
       var c = char(m.from); if (!c) return;
@@ -1356,7 +1360,7 @@
       // once there are words, the voice button gives way to the send button, last in the footer
       (b.dcFootBtns ? '<span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span>' + (barTyped(b) ? "" : '<span class="ic ic-voice">&#127908;</span>') + "</span>" : "") + (barTyped(b) ? sendBtn() : "") + "</p>");
     var ty = (b.typers || []).map(char).filter(Boolean);
-    if (ty.length) L.push('  <p class="dc-typing typing-indicator"><span></span><span></span><span></span>' + (ty.length > 3 ? "Several people are typing..." :
+    if (ty.length) L.push('  <p class="dc-typing typing-indicator' + animCls(b.typersAnim, b.typersAnimCol) + '"><span></span><span></span><span></span>' + (ty.length > 3 ? "Several people are typing..." :
       ty.map(function (c) { return "<b>" + esc(dcPlain(c)) + "</b>"; }).reduce(function (s, x, i, a) { return s + (i ? (i === a.length - 1 ? " and " : ", ") : "") + x; }, "") + (ty.length > 1 ? " are typing..." : " is typing...")) + "</p>");
     // in a call: their own profile box, then the call (who or what they're calling) with the mic, speaker and hang up buttons
     var me = b.callBar && (char(b.callBarWho) || char(b.pov) || S.cast[0]);
@@ -2581,7 +2585,7 @@
       L.push('  <p class="footer">');
       if (b.grMinus !== false) L.push('    <span class="gr-minus"><span class="ic ic-gr-minus">&#8722;</span></span>');
       // words typed in the bar show white; older fics could change the grey words instead
-      L.push('    <span class="msgbar' + (t(b.barText) ? ' typed">' + grEsc(t(b.barText)) : '">' + grEsc(t(b.grBarPh) || "Say something...")) + "</span>");
+      L.push('    <span class="msgbar' + (t(b.barText) ? ' typed">' + grEsc(t(b.barText)) + (b.cursor ? CURSOR : "") : '">' + grEsc(t(b.grBarPh) || "Say something...")) + "</span>");
       if (b.grTapBtn !== false) L.push('    <span class="ic ic-gr-flame">&#128293;</span>');
       if (b.grChatBtn !== false) L.push('    <span class="ic ic-gr-chat">&#128172;</span>');
       L.push("  </p>");
@@ -2659,7 +2663,7 @@
     h.push('<h4 class="fb-h">The details</h4><div class="fb-grid"><div>' + field(P + ".grOnline", "Online line", { ph: "Online Now" }) + "</div><div>" + field(P + ".sub", "How far away", { ph: "282 feet away" }) + "</div></div>" +
       field(P + ".grLines", "More lines, one per line", { type: "area", rows: 2, ph: "Hockey fan · 5'11\" | 170 lb | Toned" }));
     h.push('<h4 class="fb-h">Footer</h4>' + field(P + ".grFoot", "Footer", { type: "check", re: true }));
-    if (b.grFoot !== false) h.push('<div class="fb-grid"><div>' + field(P + ".grMinus", "Minus button", { type: "check" }) + "</div><div>" + field(P + ".barText", "Typed in the bar", { ph: "Leave empty for 'Say something...'" }) + "</div><div>" +
+    if (b.grFoot !== false) h.push('<div class="fb-grid"><div>' + field(P + ".grMinus", "Minus button", { type: "check" }) + "</div><div>" + field(P + ".barText", "Typed in the bar", { ph: "Leave empty for 'Say something...'" }) + (t(b.barText) ? field(P + ".cursor", "Flashing cursor", { type: "check" }) : "") + "</div><div>" +
       field(P + ".grTapBtn", "Tap button", { type: "check" }) + "</div><div>" + field(P + ".grChatBtn", "Chat button", { type: "check" }) + "</div></div>");
     return h.join("");
   }
@@ -2957,7 +2961,7 @@
         if (!tg || (row && row.from !== tc.id)) close();
         if (tg && !row) row = { from: tc.id, first: true, lines: (b.pics !== false ? [circle("avatar", tc, null).replace(/^<span/, "<p").replace(/<\/span>$/, "</p>")] : []).concat(['<p class="who">' + igNameHTML(tc, null) + '<span class="hide">:</span></p>']) };
         if (tg) row.first = false;
-        (tg ? row.lines : body).push('<p class="msg ' + (tOut ? "out" : "in") + ' typing-indicator"><span class="hide">' + typingHide(tc, true) + "</span><span></span><span></span><span></span></p>");
+        (tg ? row.lines : body).push('<p class="msg ' + (tOut ? "out" : "in") + ' typing-indicator' + animCls(m.anim, m.animCol) + '"><span class="hide">' + typingHide(tc, true) + "</span><span></span><span></span><span></span></p>");
         return;
       }
       var c = char(m.from); if (!c) return;
@@ -3778,6 +3782,10 @@
     "blocks.N.title:dc": "The channel's name, like 'general'. In a DM, leave it empty to use the other person's name.",
     "blocks.N.sub:dc": "The channel's description, after its name at the top. Leave it empty for none.",
     "blocks.N.bar:dc": "The 'Message #general' box at the bottom. It says the channel's name, or the other person's in a DM.",
+    "blocks.N.msgs.N.anim": "The three dots bounce, like someone typing right now. Without the tick they stay still.",
+    "blocks.N.msgs.N.animCol": "'Usual colour' is white on a blue bubble and grey everywhere else. Pick grey or white to set it yourself.",
+    "blocks.N.typersAnimCol": "'Usual colour' is grey. Pick grey or white to set it yourself.",
+    "blocks.N.typersAnim": "The three dots in the 'is typing' line bounce. Without the tick they stay still.",
     "blocks.N.typers:dc": "Adds the '... is typing' line under the message box, with the typing dots. Four or more people becomes 'Several people are typing...'.",
     "blocks.N.msgs.N.from:dc": "Who wrote it, or a date, NEW or join line. Then the message, and the time by the name. With no time, it joins the message before from the same person.",
     "blocks.N.msgs.N.from:dcnew": "A red line with NEW on it, to show where the new messages start. Type a date in the box to put it on the same line, or leave it empty.",
@@ -4657,7 +4665,7 @@
     var side = noteRow(m) ? " sys" : m.from === b.pov ? " out" : "";
     h.push('<li class="fb-msg' + side + '">');
     h.push('<div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, help: noteRow(m) ? m.from : "", options: speakerOptions(b) }));
-    if (m.from === "typing" || m.from === "dcjoin") { typer(b, m); h.push(field(P + ".by", "", { aria: "Who", type: "select", re: true, options: S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov && !dc ? " (phone owner)" : "")]; }) })); }
+    if (m.from === "typing" || m.from === "dcjoin") { typer(b, m); h.push(field(P + ".by", "", { aria: "Who", type: "select", re: true, options: S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov && !dc ? " (phone owner)" : "")]; }) })); if (m.from === "typing") h.push(field(P + ".anim", "Animated dots", { type: "check", re: true }) + (m.anim ? field(P + ".animCol", "", { aria: "Dot colour", type: "select", options: ANIM_COLS }) : "")); }
     var mty = msgType(b, bi, mi, m);
     if (mty && !mty.caption && !t(m.text)) h.push('<span class="hint fb-type">' + mty.label + "</span>");
     else if (m.from !== "typing") h.push((mty && mty.caption ? '<div class="fb-textcol">' : "") + field(P + ".text", "", { ph: m.from === "sys" ? (dc ? "October 2, 2022" : "Today 11:48 PM") : m.from === "dcnew" ? "(a date, if you like)" : m.from === "dcrenamed" ? "PoseyRosey changed the group name: **Car of Doom**. <<Edit group>>" : m.from === "dccall" ? (m.missed ? "Missed call from irozanov" : "Call Ended") : m.from === "dcjoin" ? "Welcome, " + (char(m.by) ? dcPlain(char(m.by)) : "") + ". We hope you brought pizza." : mty && mty.caption ? "Caption (optional)" : m.photos.length || m.link ? "(no text, open extras for more)" : "Message", cls: "fb-text" }) +
@@ -5366,6 +5374,7 @@
     b.typers.forEach(function (x, k) {
       h.push('<div class="fb-row">' + field(P + ".typers." + k, "", { aria: "Who's typing", type: "select", options: castOptions() }) + btn("typer-del:" + i + ":" + k, "&times;", "Remove") + "</div>");
     });
+    if (b.typers.length) h.push("<div>" + field(P + ".typersAnim", "Animated dots", { type: "check", re: true }) + (b.typersAnim ? field(P + ".typersAnimCol", "", { aria: "Dot colour", type: "select", options: ANIM_COLS }) : "") + "</div>");
     h.push(btn("typer-add:" + i, "+ Someone typing"));
     h.push("</details>");
     return h.join("");
@@ -6155,7 +6164,7 @@
     if (b.grFoot) {
       var f = ks[3]; b.grMinus = !!f.querySelector(":scope > .gr-minus"); b.grTapBtn = !!f.querySelector(":scope > .ic-gr-flame"); b.grChatBtn = !!f.querySelector(":scope > .ic-gr-chat");
       var mb = f.querySelector(":scope > .msgbar"); b.barText = ""; b.grBarPh = "";
-      if (mb && mb.classList.contains("typed")) b.barText = mb.textContent; else if (mb && mb.textContent !== "Say something...") b.grBarPh = mb.textContent;
+      if (mb && mb.classList.contains("typed")) { var gc = mb.querySelector(":scope > span.cursor"); if (gc) { b.cursor = true; gc.remove(); } b.barText = mb.textContent; } else if (mb && mb.textContent !== "Say something...") b.grBarPh = mb.textContent;
     }
     return b;
   }
@@ -6451,7 +6460,7 @@
         var em = p.querySelector(".hide em");
         var by = out ? owner(b, em ? em.textContent : "") : em ? personByName(em.textContent, true) : who;
         if (!by) no();
-        m = newMsg("typing", ""); m.by = by.id; b.msgs.push(m); who = null; return;
+        m = newMsg("typing", ""); m.by = by.id; b.msgs.push(m); who = null; m.anim = p.classList.contains("animated"); if (m.anim) m.animCol = animColBack(p); return;
       }
       var name = gal ? gal.name : labelOf(ns), an = name && altByName(name);
       // a group reply with no name line: who it's from is in its "Ilya replied" line
@@ -6557,13 +6566,13 @@
         if (is(n, "p.msg.typing-indicator")) {
           var rem = n.querySelector("span.hide em"); if (!rem || n.classList.contains("out")) no();
           var rby = personByName(rem.textContent, true); if (!rby) no(); looks(rby, rowPfp);
-          b.msgs.push(m = newMsg("typing", "")); m.by = rby.id; return;
+          b.msgs.push(m = newMsg("typing", "")); m.by = rby.id; m.anim = n.classList.contains("animated"); if (m.anim) m.animCol = animColBack(n); return;
         }
       } else if (is(n, "div.msg.in") && (n.querySelector("p.who") || b.group)) rowless = true;
       else if (is(n, "p.msg.typing-indicator")) {
         var tem = n.querySelector("span.hide em"), tout = n.classList.contains("out"); if (!tem) no();
         var tby = tout ? owner(b, tem.textContent) : personByName(tem.textContent, true); if (!tby) no();
-        b.msgs.push(m = newMsg("typing", "")); m.by = tby.id; return;
+        b.msgs.push(m = newMsg("typing", "")); m.by = tby.id; m.anim = n.classList.contains("animated"); if (m.anim) m.animCol = animColBack(n); return;
       }
       if (!is(n, "div.msg")) no();
       var out = n.classList.contains("out"); if (!out && !n.classList.contains("in")) no();
@@ -6573,7 +6582,7 @@
         var em = n.querySelector(".hide em");
         var by = out ? owner(b, em ? em.textContent : "") : who || (em && personByName(em.textContent, true));
         if (!by) no();
-        b.msgs.push(m = newMsg("typing", "")); m.by = by.id; return;
+        b.msgs.push(m = newMsg("typing", "")); m.by = by.id; m.anim = n.classList.contains("animated"); if (m.anim) m.animCol = animColBack(n); return;
       }
       if (is(ns[0], "p.hide")) name = ns.shift().textContent.replace(/:$/, "");
       m = newMsg("", "");
@@ -6740,7 +6749,7 @@
         if (is(p, "p.msg.typing-indicator")) {
           var tem = p.querySelector("span.hide em"), tout = p.classList.contains("out"); if (!tem || quote) no();
           var tby = who || (tout ? owner(b, tem.textContent) : personByName(tem.textContent, true)); if (!tby) no();
-          b.msgs.push(m = newMsg("typing", "")); m.by = tby.id; return;
+          b.msgs.push(m = newMsg("typing", "")); m.by = tby.id; m.anim = p.classList.contains("animated"); if (m.anim) m.animCol = animColBack(p); return;
         }
         if (is(p, "div.msg") && is(kids(p)[0], "div.call")) {
           // a call has no hidden name: it's the row's person, the one named in a group's hidden words, or found at the end
@@ -6911,6 +6920,7 @@
       if (mt && b.chan === "none") { if (mt[1] === "@") b.chan = "dm-none"; else if (!mt[1]) b.chan = "group-none"; if (mt[2] !== "general" || !mt[1]) b.title = mt[2]; }
     }
     // who's typing: their names as typed, matched to a profile's Discord name where there is one
+    if (is(ks[k], "p.dc-typing")) { b.typersAnim = ks[k].classList.contains("animated"); b.typersAnimCol = b.typersAnim ? animColBack(ks[k]) : ""; }
     if (is(ks[k], "p.dc-typing")) b.typers = Array.prototype.map.call(ks[k++].querySelectorAll(":scope > b"), function (x) {
       var pc = !x.children.length && S.cast.filter(function (c) { return isProfile(c) && dcPlain(c) === x.textContent; })[0];
       return (pc || dcWho(x)).id;
@@ -7306,7 +7316,7 @@
         var tem = p.querySelector("span.hide em"), tout = p.classList.contains("out"); if (quote || !tem) no();
         var tby = who || (tout ? owner(b, tem.textContent) : personByName(tem.textContent, true)); if (!tby) no();
         if (who && !isProfile(who) && fresh.indexOf(who.id) >= 0 && nameOf(who) !== tem.textContent) { var thd = igName(who); who.name = tem.textContent; if (igName(who) !== thd) who.ighandle = thd; }
-        b.msgs.push(m = newMsg("typing", "")); m.by = tby.id; return;
+        b.msgs.push(m = newMsg("typing", "")); m.by = tby.id; m.anim = p.classList.contains("animated"); if (m.anim) m.animCol = animColBack(p); return;
       }
       if (is(p, "div.msg") && !p.classList.contains("gallery")) {
         var cd = kids(p), cout = p.classList.contains("out"); if (cd.length !== 1 || !is(cd[0], "div.call") || p.classList.length !== 2 || !cout && !p.classList.contains("in") || quote) no();
