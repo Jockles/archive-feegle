@@ -3789,7 +3789,7 @@
     "blocks.N.sub:dc": "The channel's description, after its name at the top. Leave it empty for none.",
     "blocks.N.bar:dc": "The 'Message #general' box at the bottom. It says the channel's name, or the other person's in a DM.",
     "blocks.N.msgs.N.anim": "The three dots bounce, like someone typing right now. Without the tick they stay still.",
-    "blocks.N.msgs.N.animCol": "'Usual colour' is white on a blue bubble and grey everywhere else. Pick grey or white to set it yourself.",
+    "blocks.N.msgs.N.animCol": "'Usual colour' is white on a blue or purple bubble and grey everywhere else. Pick grey or white to set it yourself.",
     "blocks.N.typersAnimCol": "'Usual colour' is grey. Pick grey or white to set it yourself.",
     "blocks.N.typersAnim": "The three dots in the 'is typing' line bounce. Without the tick they stay still.",
     "blocks.N.typers:dc": "Adds the '... is typing' line under the message box, with the typing dots. Four or more people becomes 'Several people are typing...'.",
