@@ -6,11 +6,11 @@
 
 <h3>Where the Icons Come From</h3>
 
-<p>The pictures are hosted on squidge.org. Light chats get black icons and dark chats get white ones, and they follow your <code>theme-</code> class like everything else.</p>
+<p>The pictures are hosted on Squidge. Light chats get black icons and dark chats get white ones, and they follow your <code>theme-</code> class like everything else.</p>
 
-<p>Every icon the skin uses is in <a href="https://images.squidge.org/album/t69qc">this album on squidge.org</a>, and you're welcome to use them in your own skins or anywhere else.</p>
+<p>Every icon the skin uses is in <a href="https://images.squidge.org/album/t69qc">this album on Squidge</a>, and you're welcome to use them in your own skins or anywhere else.</p>
 
-<p>If squidge is ever down, the icons won't show, and because the skin hides the symbols underneath them, those buttons will just be blank until it's back.</p>
+<p>If Squidge is ever down, the icons won't show, and because the skin hides the symbols underneath them, those buttons will just be blank until it's back.</p>
 
 <details>
 <summary>How it works: the icons that never change colour</summary>
@@ -22,7 +22,7 @@
   <li>the blue verified badges on Twitter/X and Instagram</li>
   <li>Instagram's red liked heart, and Twitter/X's red liked heart, green repost and blue bookmark</li>
   <li>the round send and mic buttons in iMessage and WhatsApp</li>
-  <li>Grindr's icons, which are always white or grey because Grindr is always dark, with a yellow one for the page you're on</li>
+  <li>Grindr's icons, which are always white or grey because Grindr is always dark, with a yellow one for the page that's showing</li>
   <li>Classic Twitter's gold favourite star and green retweet</li>
   <li>the white icons on Classic Facebook's blue bars</li>
   <li>Reddit's orange up vote and purple down vote</li>
@@ -40,7 +40,7 @@
 
 <h3>Taking the Icons Out</h3>
 
-<p>To go back to the typed symbols for a whole app, delete its Icons section: everything from its Icons heading (like <code>---------- Tumblr: Icons ----------</code>) to the end of the module. Pictures that more than one app uses are set once in the core instead, so take that app's lines out of those rules too, or the picture will still show behind the symbol (see <a href="core-css.html#heading">Icon Pictures</a>).</p>
+<p>To go back to the typed symbols for a whole app, delete its Icons section: everything from its Icons heading (like <code>---------- Tumblr: Icons ----------</code>) to the end of the module. Pictures that more than one app uses are set once in the core instead, so take that app's lines out of those rules too, or the picture will still show behind the symbol (see <a href="core-css.html#heading">Icon Pictures</a>). Facebook's icons are in Core 1.3, and a few looks (Classic Instagram, Old Style Tumblr Posts, Outlook and Discord) keep theirs in their main rules, with no Icons heading.</p>
 
 <details>
 <summary>Options: taking out just one icon</summary>
@@ -53,7 +53,7 @@
 
 <p>Take the icons out and each one goes back to the symbol typed inside it.</p>
 
-<p>The Tumblr checkmarks in a profile aren't part of this - they always use their own pictures. Discord's icons are set in its main rules rather than an Icons section, so they stay when you take the others out, but they still have their symbols for readers with creator's style off.</p>
+<p>Tumblr's checkmarks are the one part that changes with how you added them. In a <code>tb-checks</code> span they go back to blue &#10003;s, the ones set in a profile keep their pictures, and the older <code>tb-check</code> spans were always drawn with CSS, so they stay as they are. Discord's icons are set in its main rules rather than an Icons section, so they stay when you take the others out, but they still have their symbols for readers with creator's style off.</p>
 
 <details>
 <summary>How it works: the symbol behind every icon</summary>
@@ -75,15 +75,13 @@
   <li><strong>Reddit:</strong> votes are &#8679; and &#8681;, comments are &#128172;, crossposts &#8644;, share &#8618;, reply &#8617; and awards &#127941;. The top bar has &#10005; on a thread or &#8592; on a feed, with &#128269;, &#9881; and &#8942;, the jump button has &#8964;, and the Join button has +.</li>
 </ul>
 
-<p>The Tumblr checkmarks you add with <code>tb-check</code> spans, one per checkmark, are always drawn with CSS.</p>
-
 </details>
 
-<h3>With the Workskin Off</h3>
+<h3>With the Work Skin Off</h3>
 
 <p>Readers with creator's style turned off don't get any of the pictures, but they do get the typed symbols, sitting in the text as plain characters. So the bottom of a Tumblr post reads "&#9993; 31 replies &#8644; 1,204 reblogs &#9825; 2,982 likes &#8679;", a WhatsApp message box reads "&#9786; Message &#128206; &#128247; &#127908;", and an email header ends "to me, Ilya &#9662; &#8617; &#8943;".</p>
 
-<p>That's fine, and you don't need to describe every one. By the time a reader gets to the buttons they already know it's a Tumblr post or a WhatsApp chat (see <a href="core.html#heading">Accessibility</a>), so the buttons are just the furniture of the app. What matters is the salient stuff, and that's already in the text or in the <code>hide</code> spans:</p>
+<p>That's fine, and you don't need to describe every one. By the time a reader gets to the buttons they already know it's a Tumblr post or a WhatsApp chat (see <a href="core.html#heading">Accessibility</a>), so the buttons are just the furniture of the app. What matters is the important stuff, and that's already in the text or in the <code>hide</code> spans:</p>
 
 <ul>
   <li><strong>Counts:</strong> Instagram's buttons read "&#9825; 2,431 likes", "&#8635; 12 reposts" and "&#10148; 7 shares", and a Tumblr post's read "&#9993; 31 replies", "&#8644; 1,204 reblogs" and "&#9825; 2,982 likes".</li>
@@ -95,7 +93,7 @@
 
 <h3>The CSS</h3>
 
-<p>Each app module ends with its own Icons section, after the dark theme. It starts with this, which turns each <code>ic</code> span into a square the size of the text around it:</p>
+<p>Most app modules end with their own Icons section, after the dark theme. It starts with this, which turns each <code>ic</code> span into a square the size of the text around it:</p>
 
 <pre><code>#workskin .tb .ic {
   display: inline-block;
@@ -131,8 +129,8 @@
   <li><strong>Twitter/X's buttons along the bottom:</strong> they're grey rather than black or white, like the app, with a slightly lighter grey in dark mode.</li>
   <li><strong>Instagram's comment bubble and bookmark:</strong> these are pictures in place of the CSS drawings earlier in the module.</li>
   <li><strong>Tumblr's green reblog badge:</strong> the arrows come from the CSS rather than the HTML, so the white reblog picture goes in the badge, on the green in light and dark chats alike.</li>
-  <li><strong>Grindr's nav:</strong> the page you're on gets a yellow icon, and the rest are grey.</li>
-  <li><strong>Classic Twitter and Classic Instagram's bottom rows:</strong> the page you're on gets a bright or blue icon, and the rest are faded.</li>
+  <li><strong>Grindr's nav:</strong> the page that's showing gets a yellow icon, and the rest are grey.</li>
+  <li><strong>Classic Twitter and Classic Instagram's bottom rows:</strong> the page that's showing gets a bright or blue icon, and the rest are faded.</li>
   <li><strong>Classic Facebook's blue bars:</strong> the icons on them are white in every theme.</li>
   <li><strong>Reddit's bar:</strong> a bar colour has white icons, and <code>pale-bar</code> turns them black.</li>
   <li><strong>Link previews and attachments:</strong> these symbols come from the CSS rather than the HTML, so the picture goes in the same place.</li>

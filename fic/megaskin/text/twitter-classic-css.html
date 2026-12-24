@@ -1,4 +1,4 @@
-<p>This chapter goes through the CSS for the two classic Twitter modules in the last chapter. They're completely separate, so each has its own section and its own CSS, and you only need the one for your fic's years.</p>
+<p>This chapter goes through the CSS for the two classic Twitter modules in the <a href="twitter-classic.html">Classic Twitter</a> chapter. They're completely separate, so each has its own section and its own CSS, and you only need the one for your fic's years.</p>
 
 <!-- contents -->
 
@@ -8,7 +8,7 @@
 
 <h4>Getting the 2012-15 CSS</h4>
 
-<p>The 2012-15 CSS is here: <a href="css/twitter-classic-2012.css">jockles.com/fic/megaskin/css/twitter-classic-2012.css</a>. It needs the core CSS too, so paste the <a href="core-css.html">core</a> into your work skin first and this underneath it.</p>
+<p>The 2012-15 CSS is here: <a href="css/twitter-classic-2012.css">jockles.com/fic/megaskin/css/twitter-classic-2012.css</a>. It needs Core 1 too, so paste the <a href="core-css.html">core</a> (Core 1) into your work skin first and this underneath it.</p>
 
 <h4>How the 2012-15 Module is Laid Out</h4>
 
@@ -73,13 +73,22 @@
   border-radius: 5px;
 }
 
+/* the name line: the name and handle, then the time pushed to the far end */
+#workskin .twc12 .top {
+  display: flex;
+  align-items: flex-start;
+  padding-right: 0;
+}
+
 #workskin .twc12 .time {
-  position: absolute;
-  top: 0.75em;
-  right: 0.8em;
+  position: static;
+  flex: none;
+  margin-left: auto;
+  padding-left: 0.4em;
+  line-height: 1.4;
 }</code></pre>
 
-<p>The big left padding on the tweet leaves an empty column down the side, and the picture is pulled out of the line with <code>position: absolute</code> and pinned into it. The time is pinned into the top right corner the same way, and the name line has some padding on the right so a long name never runs underneath it.</p>
+<p>The big left padding on the tweet leaves an empty column down the side, and the picture is pulled out of the line with <code>position: absolute</code> and pinned into it. The time sits at the end of the name line instead: the line is a flex row, and <code>margin-left: auto</code> pushes the time to the far right. <code>flex: none</code> stops the time ever shrinking, so a long name or handle ends in "..." before it rather than running underneath.</p>
 
 <details>
 <summary>Options: rounder or squarer pictures</summary>
@@ -107,7 +116,7 @@
 
 <h4>Getting the 2016-19 CSS</h4>
 
-<p>The 2016-19 CSS is here: <a href="css/twitter-classic-2016.css">jockles.com/fic/megaskin/css/twitter-classic-2016.css</a>. It needs the core CSS too, so paste the <a href="core-css.html">core</a> into your work skin first and this underneath it.</p>
+<p>The 2016-19 CSS is here: <a href="css/twitter-classic-2016.css">jockles.com/fic/megaskin/css/twitter-classic-2016.css</a>. It needs Core 1 too, so paste the <a href="core-css.html">core</a> (Core 1) into your work skin first and this underneath it.</p>
 
 <h4>How the 2016-19 Module is Laid Out</h4>
 
@@ -175,7 +184,7 @@
   border-radius: 14px;
 }</code></pre>
 
-<p>A video still is a picture with a play button over it. <code>display: table</code> shrinks the <code>photos</code> box to the picture's own size, and <code>position: relative</code> lets the play button be centred on it. The play button itself is in the core CSS, under Videos, the same for every app. A real video (<code>iframe</code> or <code>video</code>) gets the picture's rounded <code>14px</code> corners and thin border, in a <code>16 / 9</code> box that stretches to the tweet's width. In the dark theme its border turns dark, along with the pictures'.</p>
+<p>A video still is a picture with a play button over it. <code>display: table</code> shrinks the <code>photos</code> box to the picture's own size, and <code>position: relative</code> lets the play button be centred on it. The play button itself is in the core CSS, under <a href="core-css.html#heading">Videos</a>, the same for every app. A real video (<code>iframe</code> or <code>video</code>) gets the picture's rounded <code>14px</code> corners and thin border, in a <code>16 / 9</code> box that stretches to the tweet's width. In the dark theme its border turns dark, along with the pictures'.</p>
 
 <h4>2016-19 Picture Grids</h4>
 

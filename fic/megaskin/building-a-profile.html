@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Building a Profile | jockles.com</title>
+  <title>Megaskin, Chapter 4: Building a Profile | jockles.com</title>
   <!-- site meta -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
   <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://jockles.com/fic/megaskin/building-a-profile.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="jockles.com">
-  <meta property="og:title" content="Building a Profile">
+  <meta property="og:title" content="Megaskin, Chapter 4: Building a Profile">
   <meta property="og:description" content="Work In Progress!! Every part of a Megaskin character profile, written out by hand and explained a line at a time.">
   <meta property="og:url" content="https://jockles.com/fic/megaskin/building-a-profile.html">
   <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
@@ -23,10 +23,10 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=62d8c9f1">
+  <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=ff858f40">
-  <link rel="stylesheet" href="css/example-profiles.css?v=be78d14c">
+  <link rel="stylesheet" href="megaskin.css?v=1976f39c">
+  <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd">
   <style>
     /* The basic profile demos show only Luca's basic lines, not the extras from his full example profile. */
     #workskin .basics .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); background-color: transparent; border-radius: 50%; }
@@ -78,6 +78,28 @@
     #workskin .tw .label.pfp-scorebot::after { content: "Automated"; background-image: url(https://images.squidge.org/images/2026/12/15/tw-label-robot.png); }
     /* special characters: the An Táin flair, for this page only */
     #workskin .basics.flair-ireland .label.pfp-luca::after { content: "An T\E1 in"; }
+    /* the colour key in the "every part of the address" example: bold plus a colour for each part */
+    #workskin .bp-k { font-weight: bold; }
+    #workskin .bp-k-app { color: #1f5fbf; }
+    #workskin .bp-k-pov { color: #7b3fc4; }
+    #workskin .bp-k-pfp { color: #a34a00; }
+    #workskin .bp-k-alt { color: #1d7a3c; }
+    #workskin .bp-k-acc { color: #b0245a; }
+  </style>
+  <style>
+    /* the colour key again, lighter for the dark theme (site only: AO3 can't follow the reader's theme) */
+    :root[data-theme="dark"] #workskin .bp-k-app { color: #8ab8ff; }
+    :root[data-theme="dark"] #workskin .bp-k-pov { color: #c9a2ff; }
+    :root[data-theme="dark"] #workskin .bp-k-pfp { color: #ffa866; }
+    :root[data-theme="dark"] #workskin .bp-k-alt { color: #7fd99a; }
+    :root[data-theme="dark"] #workskin .bp-k-acc { color: #ff8fb8; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #workskin .bp-k-app { color: #8ab8ff; }
+      :root:not([data-theme="light"]) #workskin .bp-k-pov { color: #c9a2ff; }
+      :root:not([data-theme="light"]) #workskin .bp-k-pfp { color: #ffa866; }
+      :root:not([data-theme="light"]) #workskin .bp-k-alt { color: #7fd99a; }
+      :root:not([data-theme="light"]) #workskin .bp-k-acc { color: #ff8fb8; }
+    }
   </style>
 </head>
 <body>
@@ -113,24 +135,25 @@
 </nav>
 <main>
   <p class="work-title"><a href="index.html">Megaskin</a> by Jockles</p>
-  <h2>Building a Profile</h2>
+  <p class="chapter-nav"><a href="core-css.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="imessage.html">Next Chapter &rarr;</a></p>
+  <h2 class="chapter-title">Chapter 4: Building a Profile</h2>
   <div class="fic">
 <div id="workskin">
 <h3 id="guide">The Complete Guide to Profiles</h3>
-<p>This guide takes you through everything a profile can do, what the fic builder and Profile Maker can do for you, and how you can use all the advanced options to make exactly the profile that you need for your fic. Hopefully for 90% of what you need, the Profile Maker has more than enough explainer text in it so that you can get the result that you want. However, if you want to understand everything, or you want to build a profile yourself without the Profile Maker tool, this is every single detail and possibility that the profile system offers.</p>
+<p>This guide takes you through everything a profile can do, what the Fic Builder and Profile Maker can do for you, and how you can use all the advanced options to make exactly the profile that you need for your fic. Hopefully for 90% of what you need, the Profile Maker has more than enough explainer text in it so that you can get the result that you want. However, if you want to understand everything, or you want to build a profile yourself without the Profile Maker tool, this is every single detail and possibility that the profile system offers.</p>
 <p><a href="#toc"><u>Skip to the profile building part</u></a></p>
 <h4 id="why">Why have a profile system?</h4>
-<p>One of the more annoying parts of building a workskin, in my experience, is the repetitive parts of making sure you've got the correct pictures, usernames, tags, and everything else associated with that character's account correct every single time they show up. If you're using a lot of one-off users in a long twitter thread this isn't so annoying, but if you're having your two main characters retweet each other dozens of times across twenty chapters, this gets harder to manage (and remember) exactly what parts go with which character without forgetting something.</p>
-<p>The profiles system is designed to make it easy: you know which character it is, so you only have to remember their name (which you hopefully can keep track of) for everything else to show up correctly: username, profile picture, verified ticks, server tag, etc etc. Less time spent double and triple checking that your html is correct, and more time checking for typos (alas, this skin can't solve that part of the writing process; there will always be one, and you will always see it approximately five minutes after hitting publish. I don't make the rules).</p>
+<p>One of the more annoying parts of building a work skin, in my experience, is the repetitive parts of making sure you've got the correct pictures, usernames, tags, and everything else associated with that character's account correct every single time they show up. If you're using a lot of one-off users in a long Twitter thread this isn't so annoying, but if you're having your two main characters retweet each other dozens of times across twenty chapters, this gets harder to manage (and remember) exactly what parts go with which character without forgetting something.</p>
+<p>The profiles system is designed to make it easy: you know which character it is, so you only have to remember their name (which you hopefully can keep track of) for everything else to show up correctly: username, profile picture, verified ticks, server tag, etc etc. Less time spent double and triple checking that your HTML is correct, and more time checking for typos (alas, this skin can't solve that part of the writing process; there will always be one, and you will always see it approximately five minutes after hitting publish. I don't make the rules).</p>
 <h4 id="have-to">Do I <em>have</em> to?</h4>
 <p>Short answer: <strong>NO</strong>. There is space (and tutorial) to type every single detail that could appear in your fic just using the HTML and the default styling rules. You can write a whole fic without using any profiles at all if you'd prefer. The profiles system is a shortcut that you might find useful, not a required step.</p>
 <h4 id="best-way">What's the best way to do [xxx] for my character?</h4>
 <p>There are multiple different ways to achieve every possible outcome that can be attained via the profile system. The only correct one is the one that makes sense in your own brain. If you set up your profiles in a way that means you successfully get the correct details in the correct part of your fic, then you've done everything correctly. Hopefully this page explains how each type of profile setting works well enough that you can figure out which way works best for you.</p>
-<p>You're very unlikely to use every single possible option in the profile for a single character. In fact, most character profiles will have fewer than 10 lines: The basics plus a couple of extra settings that are relevant to your fic (eg: twitter verified ticks, or a discord server tag).</p>
-<p>That said, if you do want to ask questions about this process, you're welcome to bother me on <a href="https://multishipperpirateking.tumblr.com">Tumblr</a>, or you can leave some contact details in the <a href="feedback.html">Feedback Form</a> if you'd rather another way (email, discord, and reddit are all I've got, soz).</p>
+<p>You're very unlikely to use every single possible option in the profile for a single character. In fact, most character profiles will have fewer than 10 lines: The basics plus a couple of extra settings that are relevant to your fic (eg: Twitter verified ticks, or a Discord server tag).</p>
+<p>That said, if you do want to ask questions about this process, you're welcome to bother me on <a href="https://multishipperpirateking.tumblr.com">Tumblr</a>, or you can leave some contact details in the <a href="feedback.html">Feedback Form</a> if you'd rather another way (email, Discord, and Reddit are all I've got, soz).</p>
 <h3 id="where">Where profiles go</h3>
-<p>It's recommended that you paste your profiles <strong>at the end of your workskin</strong> once you've made them. This means you can keep adding to them and they won't accidentally interfere with any other parts of the skin. The various builders start each character block with a comment like <code>/* PROFILE: Luca */</code> so that you can find them when you're editing your skin as a big css file, but comments like that disappear when pasted in AO3, so keeping your profiles at the end also makes them easier to find when needed.</p>
-<p>Keep each character's lines together, and keep the order on this page: the main lines first, then the per-app ones, then alts and extra accounts. When two lines are just as specific, the one further down wins, so the order matters.</p>
+<p>It's recommended that you paste your profiles <strong>at the end of your work skin</strong> once you've made them. This means you can keep adding to them and they won't accidentally interfere with any other parts of the skin. The various builders start each character block with a comment like <code>/* PROFILE: Luca */</code> so that you can find them when you're editing your skin as a big CSS file, but comments like that disappear when pasted in AO3, so keeping your profiles at the end also makes them easier to find when needed.</p>
+<p>Keep each character's lines together, and keep the order in this chapter: the main lines first, then the per-app ones, then alts and extra accounts. When two lines are just as specific, the one further down wins, so the order matters.</p>
 <p>Every line starts with <code>#workskin</code>, because that's how it tells AO3 to only apply these rules inside the work itself. You need to keep those on every line for it to work.</p>
 <p>Each character has a profile name: <code>pfp-</code> and then their name in small letters, like <code>pfp-luca</code>. You put that name in your HTML wherever the character turns up, and the profile fills in the rest.</p>
 <p><strong>Why pfp-?</strong> When I first made this, profiles only held profile pictures (pfps). They do a lot more now, like names, handles, colours and alts, but so that nobody had to change parts they'd already made, the naming convention has stuck.</p>
@@ -159,7 +182,7 @@
 </ul>
 
 <h3 id="basics">The basic profile</h3>
-<p>Every profile starts with the basics. Fill these in and your character has a complete look in every app that you might use. You never need more than this to use profiles. Everything else on this page is an extra you can add if your story needs it.</p>
+<p>Every profile starts with the basics. Fill these in and your character has a complete look in every app that you might use. You never need more than this to use profiles. Everything else in this chapter is an extra you can add if your story needs it.</p>
 <p>Here are Luca's basics:</p>
 <pre><code>/* PROFILE: Luca */
 #workskin .pfp.pfp-luca { background-image: url(https://images.squidge.org/images/2026/12/05/LucaMain.png); }
@@ -180,6 +203,7 @@
   <li><strong>The name:</strong> <code>.name.pfp-luca</code> is his name, wherever a name shows.</li>
   <li><strong>The handle:</strong> <code>.handle.pfp-luca</code> is his username on apps which have user handles, like Twitter or Reddit. The various apps add parts like @ or u/ where it's needed.</li>
   <li><strong>The email address:</strong> <code>.email.pfp-luca</code> is his address in the email apps.</li>
+  <li><strong>The phone number:</strong> <code>.wa-no.pfp-luca</code> is his WhatsApp number. Every profile can have one, but it only shows where the HTML asks for it, for a chat on a phone that hasn't saved his number (see WhatsApp under <a href="#app-settings">Settings that are app-specific</a>). It's one more line with the others: <code>#workskin .wa-no.pfp-luca::after { content: "+1 613 555 0199"; }</code></li>
   <li><strong>The name colour:</strong> the last collection of lines give him a colour in places where that applies: in WhatsApp groups, on Discord, and the line beside a WhatsApp message that quotes him. It looks like a lot, but it's one colour (<code>#001e5b</code>) used in a few places.</li>
 </ul>
 <details>
@@ -322,7 +346,7 @@
 
 <details>
 <summary>Options for the picture in a profile</summary>
-<p>There are three ways to fill a profile picture:</p>
+<p>There are four ways to fill a profile picture:</p>
 <ul>
   <li><strong>A picture.</strong> Paste a link to the picture (ending in .jpg or .png), like the first line above.</li>
   <li><strong>A blank circle.</strong> Just a colour, no picture:</li>
@@ -339,7 +363,11 @@
 <p>With a ⵙ in the middle:</p>
 <pre><code>#workskin .pfp.pfp-luca { background-color: #e8734a; color: #FFF; }
 #workskin .pfp.pfp-luca::before { content: "\2D59"; }</code></pre>
-<p>Emojis and other symbols are written as codes like <code>\2D59</code>, so AO3 keeps them. There's more on that in <a href="#special-chars">Emojis and accents</a>.</p>
+<ul>
+  <li><strong>A gradient.</strong> Two colours blending into each other, in place of the picture link:</li>
+</ul>
+<pre><code>#workskin .pfp.pfp-luca { background-image: linear-gradient(135deg, #f6b26b, #e06666); }</code></pre>
+<p>Emojis and other symbols are written as codes like <code>\2D59</code>, so AO3 keeps them. There's more on that in <a href="#special-chars">Emoji and accents</a>.</p>
 <p>The plain <code>color</code> setting is the colour of the letters. Pick something that's easy to read against the colour of the circle (the Profile Maker picks black or white for you, but it can be any colour).</p>
 <p>Here are all three, one after the other:</p>
 <div class="mob wa basics">
@@ -445,7 +473,7 @@
 
 <details>
 <summary>Names in other alphabets</summary>
-<p>(NB: The workskin is not translated into other languages, but you can replace any part of the CSS that shows words with the translated version if you wanted, as well as directly translating any part of the HTML that appears. HMU if you want to talk about translating the skin and I’m happy to share my notes to give you a guide for translating all the parts.)</p>
+<p>(NB: The work skin is not translated into other languages, but you can replace any part of the CSS that shows words with the translated version if you wanted, as well as directly translating any part of the HTML that appears. HMU if you want to talk about translating the skin and I’m happy to share my notes to give you a guide for translating all the parts.)</p>
 <p>Names in other alphabets work the same way: every letter is written as its code.</p>
 <p>Michael in Hebrew (מִיכָאֵל):</p>
 <pre><code>#workskin .name.pfp-michael::before { content: "\5DE\5B4\5D9\5DB\5B8\5D0\5B5\5DC"; }</code></pre>
@@ -462,7 +490,7 @@
 <p>The space after <code>\E1</code> ends the code, so the flair reads “An Táin”. It matters here because “in” comes straight after the code.</p>
 <div class="mob rd flair-ireland basics">
   <div class="comment">
-    <p class="top"><span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-luca"></span></span><span class="hide"> </span><span class="who"><span class="handle pfp-luca"><span class="hide">u/HaasyLucaa</span></span></span><span class="hide"> </span><span class="label pfp-luca"><span class="hide"> Flair: An Táin</span></span><span class="hide"> &#183; </span><span class="detail">3h</span></p>
+    <p class="top"><span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-luca"></span></span><span class="hide"> </span><span class="who"><span class="handle pfp-luca"><span class="hide">u/PuckUndRoesti</span></span></span><span class="hide"> </span><span class="label pfp-luca"><span class="hide"> Flair: An Táin</span></span><span class="hide"> &#183; </span><span class="detail">3h</span></p>
     <div class="main"><p>still reading this one, no spoilers please</p></div>
   </div>
 </div>
@@ -699,7 +727,7 @@
     <span class="time">· 1h</span>
     <span class="label pfp-scorebot"><span class="hide"> (Automated)</span></span>
   </p>
-  <p class="text">FINAL: Ottawa Centaurs 4, Montreal 2. Haas with 1G, 2A.</p>
+  <p class="text">PRESEASON FINAL: Ottawa Centaurs 4, Montreal 2. Haas with 1G, 2A.</p>
 </div>
 </details>
 
@@ -759,7 +787,7 @@
 <p>The colours are optional. With no line for a subreddit, no flair shows.</p>
 <div class="mob rd flair-hockey basics">
   <div class="comment">
-    <p class="top"><span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-luca"></span></span><span class="hide"> </span><span class="who"><span class="handle pfp-luca"><span class="hide">u/HaasyLucaa</span></span></span><span class="hide"> </span><span class="label pfp-luca"><span class="hide"> Flair: Player</span></span><span class="hide"> &#183; </span><span class="detail">3h</span></p>
+    <p class="top"><span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-luca"></span></span><span class="hide"> </span><span class="who"><span class="handle pfp-luca"><span class="hide">u/PuckUndRoesti</span></span></span><span class="hide"> </span><span class="label pfp-luca"><span class="hide"> Flair: Player</span></span><span class="hide"> &#183; </span><span class="detail">3h</span></p>
     <div class="main"><p>can confirm, we're very good. very humble too</p></div>
   </div>
 </div>
@@ -767,11 +795,43 @@
 <p><strong>WhatsApp</strong> (<code>.wa</code>)</p>
 <ul>
   <li><strong>Name colour</strong>: see <a href="#colour">Name colours</a>.</li>
+  <li><strong>Unsaved name and picture</strong>, for a chat on a phone that hasn't saved their number. Their phone number is one of <a href="#basics">the basics</a>. These two lines give the name and picture they picked for themselves on WhatsApp, which show only on messages marked <code>unsaved</code>, even on a phone that has them saved as something else:</li>
 </ul>
+<pre><code>#workskin .wa .unsaved .name.pfp-rose::before { content: "Rose"; }
+#workskin .wa .unsaved .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/12/05/RoseHeadshot.jpg); }</code></pre>
+<p>Unsaved is always something you choose in the HTML. Without it, a contact shows as saved, under their normal name and picture, even if the point of view (POV) character, the one whose phone it is, has no "Saved as" line for them.</p>
+<p>Here's Rose texting Shane before he's saved her number, then after. Her picture changes to the one Shane has for her, and the number goes:</p>
+<div class="mob wa pov-shane">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar unsaved">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-rose unsaved">~ <span class="name pfp-rose"><span class="hide">Rose</span></span><span class="hide"> </span><span class="wa-no pfp-rose"><span class="hide">+1 613 555 0142</span></span><span class="hide">:</span></p>
+        <p>hi!! it's Rose, Ilya gave me your number</p>
+        <p class="time">18:02</p>
+      </div>
+    </div>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-rose">
+          <span class="name pfp-rose"><span class="hide">Rose</span></span><span class="hide">:</span>
+        </p>
+        <p>did you save me yet? 👀</p>
+        <p class="time">18:20</p>
+      </div>
+    </div>
+  </div>
+</div>
+<p>How to write the HTML for it, in groups, quotes and one-to-one headers, is in the WhatsApp chapter under <a href="whatsapp.html#s7-6-2">Phone Numbers and Nicknames</a>.</p>
 
 <h4 id="backgrounds">Phone Backgrounds</h4>
 <p>Some apps allow the setting of custom backgrounds on the messaging window. These can also be set in the profile, and can be a good way to show your reader whose phone they're looking at</p>
-<p>iMessage, WhatsApp, Twitter/X DMs and Instagram DMs can each have their own wallpaper in this skin. Each one is a line with the app, then <code>pov-</code> and the phone owner's profile name:</p>
+<p>iMessage, WhatsApp, Twitter/X DMs and Instagram DMs can each have their own wallpaper in this skin. Each one is a line with the app, then <code>pov-</code> and the POV character's profile name:</p>
 <pre><code>#workskin .mob.imsg.pov-luca { background: linear-gradient(#e6f0ff, #c9dcf5); }
 #workskin .mob.wa.pov-luca { background: linear-gradient(#fdf1d6, #f6d5c2); }
 #workskin .mob.twdm.pov-luca { background: linear-gradient(#72fa78, #008e00); }
@@ -779,62 +839,64 @@
 <p>A wallpaper can be a colour, a gradient (top colour to bottom colour), or a picture:</p>
 <pre><code>#workskin .mob.wa.pov-luca { background-color: #dfeaf6; background-image: url(https://...); background-size: cover; background-position: center; }</code></pre>
 <p>There’s some extra bits of CSS that you can add as well that help system messages (dates, "Seen", "Edited") stay clear against any background. If you’ve picked a pale option for a light mode skin or a dark one for a dark mode skin you probably don’t need them, but because Luca has picked a very obnoxious green they significantly increase readability.</p>
-<p>The extra css makes the system text sit on a slightly see-through box and stay readable on any wallpaper. The Profile Maker writes them for you, or you can steal the css below for both light and dark mode options.</p>
+<p>The extra css makes the system text sit on a slightly see-through box and stay readable on any wallpaper. The Profile Maker writes them for you, or you can steal the CSS below for both light and dark mode options.</p>
 <details>
 <summary>Extra System Message Settings</summary>
 <p>Here are the extra lines for Luca’s green Twitter/X DMs wallpaper:</p>
 <pre><code>#workskin div.mob.twdm.pov-luca .mob-sys,
 #workskin div.mob.twdm.pov-luca .edited,
-#workskin div.mob.twdm.pov-luca .status { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
-#workskin div.mob.twdm.pov-luca .mob-sys { margin-left: auto; margin-right: auto; }
-#workskin div.mob.twdm.pov-luca .edited.out,
-#workskin div.mob.twdm.pov-luca .status { margin-left: auto; }
+#workskin div.mob.twdm.pov-luca .status,
+#workskin div.mob.twdm.pov-luca p.who,
+#workskin div.mob.twdm.pov-luca .reply { background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
 #workskin div.mob.twdm.theme-dark.pov-luca .mob-sys,
 #workskin div.mob.twdm.theme-dark.pov-luca .edited,
-#workskin div.mob.twdm.theme-dark.pov-luca .status { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
+#workskin div.mob.twdm.theme-dark.pov-luca .status,
+#workskin div.mob.twdm.theme-dark.pov-luca p.who,
+#workskin div.mob.twdm.theme-dark.pov-luca .reply { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
+#workskin div.mob.twdm.pov-luca p.quote { background-color: rgba(255, 255, 255, 0.85); color: #536471; }
+#workskin div.mob.twdm.theme-dark.pov-luca p.quote { background-color: rgba(0, 0, 0, 0.65); color: #aeaeb2; }
 #workskin div.mob.twdm.pov-luca .footer,
 #workskin div.mob.twdm.pov-luca .nav { background-color: #ffffff; }
 #workskin div.mob.twdm.theme-dark.pov-luca .footer,
 #workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }</code></pre>
 <ul>
-  <li>The first line puts each small grey line (the date line, “Edited” and “Seen”) on its own rounded, nearly white box, just big enough for its words.</li>
-  <li>The next two keep them where they belong: the date line in the middle, and “Edited” and “Seen” on the right under your own messages.</li>
+  <li>The first line fills in the box behind each small grey line (the date line, the names over group messages (.who), the “replied” line (.reply), “Edited” and “Seen”) in a nearly white colour. The skin already gives them their small rounded boxes, so only the colour is needed.</li>
   <li>The dark mode line makes the box a see-through black with light words instead.</li>
+  <li>The two <code>p.quote</code> lines do the same for the outlined quote over a reply, in light and dark mode.</li>
   <li>The last two keep the message bar at the bottom solid white (or black in dark mode), so the wallpaper doesn’t show through it.</li>
 </ul>
 <p>The other apps work the same way, with a few differences. Swap pov-luca for your own character.</p>
-<p><strong>iMessage</strong> also boxes the names over group messages (.who) and the “Edited” note on someone else’s message (.imsg-edited-in). “Edited” goes on the right whoever sent it, and there are no bar lines:</p>
+<p><strong>iMessage</strong> also fills in the “Edited” note on someone else’s message (.imsg-edited-in). There are no bar lines:</p>
 <pre><code>#workskin div.mob.imsg.pov-luca .mob-sys,
 #workskin div.mob.imsg.pov-luca .who,
 #workskin div.mob.imsg.pov-luca .status,
 #workskin div.mob.imsg.pov-luca .edited,
-#workskin div.mob.imsg.pov-luca .imsg-edited-in { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); }
-#workskin div.mob.imsg.pov-luca .mob-sys { margin-left: auto; margin-right: auto; }
-#workskin div.mob.imsg.pov-luca .status,
-#workskin div.mob.imsg.pov-luca .edited { margin-left: auto; }
+#workskin div.mob.imsg.pov-luca .imsg-edited-in,
+#workskin div.mob.imsg.pov-luca .reply { background-color: rgba(255, 255, 255, 0.85); }
+#workskin div.mob.imsg.pov-luca p.quote { background-color: rgba(255, 255, 255, 0.85); color: #6c6c70; }
 #workskin div.mob.imsg.theme-dark.pov-luca .mob-sys,
 #workskin div.mob.imsg.theme-dark.pov-luca .who,
 #workskin div.mob.imsg.theme-dark.pov-luca .status,
 #workskin div.mob.imsg.theme-dark.pov-luca .edited,
-#workskin div.mob.imsg.theme-dark.pov-luca .imsg-edited-in { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }</code></pre>
-<p><strong>Instagram DMs</strong> also box shared posts (.igdm-shared) and the “replied to” lines (.reply), with your own replies on the right. There are no bar lines here either:</p>
+#workskin div.mob.imsg.theme-dark.pov-luca .imsg-edited-in,
+#workskin div.mob.imsg.theme-dark.pov-luca .reply { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
+#workskin div.mob.imsg.theme-dark.pov-luca p.quote { background-color: rgba(0, 0, 0, 0.65); color: #aeaeb2; }</code></pre>
+<p><strong>Instagram DMs</strong> also fill in shared posts (.igdm-shared). There are no bar lines here either:</p>
 <pre><code>#workskin div.mob.igdm.pov-luca .mob-sys,
 #workskin div.mob.igdm.pov-luca .edited,
 #workskin div.mob.igdm.pov-luca .status,
+#workskin div.mob.igdm.pov-luca p.who,
 #workskin div.mob.igdm.pov-luca .igdm-shared,
-#workskin div.mob.igdm.pov-luca .reply { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
-#workskin div.mob.igdm.pov-luca .mob-sys { margin-left: auto; margin-right: auto; }
-#workskin div.mob.igdm.pov-luca .edited.out,
-#workskin div.mob.igdm.pov-luca .status,
-#workskin div.mob.igdm.pov-luca .reply.out { margin-left: auto; }
+#workskin div.mob.igdm.pov-luca .reply { background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
 #workskin div.mob.igdm.theme-dark.pov-luca .mob-sys,
 #workskin div.mob.igdm.theme-dark.pov-luca .edited,
 #workskin div.mob.igdm.theme-dark.pov-luca .status,
+#workskin div.mob.igdm.theme-dark.pov-luca p.who,
 #workskin div.mob.igdm.theme-dark.pov-luca .igdm-shared,
 #workskin div.mob.igdm.theme-dark.pov-luca .reply { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }</code></pre>
 <p><strong>WhatsApp</strong> needs no extra lines. Its dates and notes already sit on their own boxes, so the wallpaper line is all it takes.</p>
 </details>
-<p>In your HTML, the chat just needs the phone owner on its top line: <code>&lt;div class="mob wa pov-luca"&gt;</code>. Every chat on Luca's phone then gets his wallpaper.</p>
+<p>In your HTML, the chat just needs the POV character on its top line: <code>&lt;div class="mob wa pov-luca"&gt;</code>. Every chat on Luca's phone then gets his wallpaper.</p>
 <div class="mob twdm pov-luca">
   <p class="mob-header">
     <span class="back"><span class="ic ic-back">&#8592;</span></span>
@@ -881,8 +943,8 @@
 <pre><code>#workskin .pov-shane .name.pfp-luca::before { content: "Luca (Ilya's Rookie)"; }
 #workskin .pov-ilya .name.pfp-luca::before { content: "Rookie"; }
 #workskin .pov-rose .name.pfp-luca::before { content: "The baby"; }</code></pre>
-<p><code>pov-</code> and then the phone owner's profile name (<code>pov-ilya</code> is Ilya's phone) goes in front of Luca's name line, just like an app part does.</p>
-<p>In your HTML, you add the phone owner to the box's top line, next to the app. Nothing changes on Luca's messages:</p>
+<p><code>pov-</code> and then the POV character's profile name (<code>pov-ilya</code> is Ilya's phone) goes in front of Luca's name line, just like an app part does.</p>
+<p>In your HTML, you add the POV character to the box's top line, next to the app. Nothing changes on Luca's messages:</p>
 <pre><code>&lt;div class="mob wa pov-ilya"&gt;</code></pre>
 <div class="mob wa pov-ilya basics">
   <div class="mob-body">
@@ -1004,21 +1066,135 @@
   <li><strong>More dots beat fewer dots.</strong> Count the dots before the <code>{</code>. Each dot is one more level of detail. <code>.name.pfp-luca</code> has two and <code>.tw .name.pfp-luca</code> has three, so the tweet line wins.</li>
   <li><strong>Same dots, the later line wins.</strong> When two lines have the same number of dots, the one further down the skin wins. On Ilya's phone, <code>.pov-ilya .name.pfp-luca</code> and <code>.name.pfp-luca.alt-juniors</code> both have three. The saved-as line comes later in Luca's profile, so he's still "Rookie" on Ilya's phone, even as <code>alt-juniors</code>. So if Ilya saved Luca’s old juniors number under a different name, that needs a line with one more dot than either of those: both the phone and the alt together, <code>.pov-ilya .name.pfp-luca.alt-juniors</code>. With four dots it beats both of the others, so only Luca’s juniors account gets that name on Ilya’s phone. (Luca’s “Firstborn Son” line, in <a href="#advanced">Advanced profile options</a>, does exactly this for Discord.)</li>
 </ul>
-<p>Some of the address comes from the box, and some you write yourself:</p>
+<p>Some of the address comes from the container, and some comes from the line where you write the message:</p>
 <table class="bp-table">
-  <thead><tr><th>Part of the address</th><th>Where it goes</th><th>What it does</th></tr></thead>
+  <thead><tr><th>Part of the address</th><th>Where you write it</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td>The app, like <code>tw</code> or <code>ig</code></td><td>The box's top line: <code>&lt;div class="mob tw"&gt;</code></td><td>Automatically tells the profile to look up that app's look (a profile part that has <code>.tw</code> ). Every message inside uses that app's look.</td></tr>
-    <tr><td>The phone owner, like <code>pov-ilya</code></td><td>The box's top line: <code>&lt;div class="mob dc pov-ilya"&gt;</code></td><td>Automatically tells the profile to look up that pov character's look (a profile part that has <code>.pov-ilya</code> ). Everyone inside shows up the way Ilya has them saved.</td></tr>
-    <tr><td>A generic alt, like <code>alt-juniors</code></td><td>On the name or picture, next to <code>pfp-luca</code></td><td>Overrides the other options and tells the app to look up the alt-profile</td></tr>
-    <tr><td>An extra account, like <code>acc-burner</code></td><td>On the name or picture, next to <code>pfp-luca</code></td><td>Overrides the other options and tells the app to look up the specific acc-profile</td></tr>
+    <tr><td>The app, like <code>tw</code> or <code>ig</code></td><td>On the container's top line: <code>&lt;div class="mob tw"&gt;</code></td><td>Automatically tells the profile to look up that app's look (a profile part that has <code>.tw</code> ). Every message inside uses that app's look.</td></tr>
+    <tr><td>The POV character, like <code>pov-ilya</code></td><td>On the container's top line: <code>&lt;div class="mob dc pov-ilya"&gt;</code></td><td>Automatically tells the profile to look up that POV character's look (a profile part that has <code>.pov-ilya</code> ). Everyone inside shows up the way Ilya has them saved.</td></tr>
+    <tr><td>A generic alt, like <code>alt-juniors</code></td><td>On the message line where you put the name or picture next to <code>pfp-luca</code></td><td>Overrides the other options and tells the app to look up the alt-profile</td></tr>
+    <tr><td>An extra account, like <code>acc-burner</code></td><td>On the message line where you put the name or picture next to <code>pfp-luca</code></td><td>Overrides the other options and tells the app to look up the specific acc-profile</td></tr>
   </tbody>
 </table>
-<p>The box's top line makes the profile look for those settings for every message inside it, so you never write <code>tw</code> or <code>pov-ilya</code> on a name. Alts and accounts can change from one message to the next within a container, so they go on each name and picture that needs them.</p>
+<p>Whatever is on the container's top line counts for every message inside it, so you never write <code>tw</code> or <code>pov-ilya</code> on a name. Alts and accounts can change from one message to the next, so they go on each name and picture that needs them.</p>
+
+<details>
+<summary>Example: every part of the address in one chat</summary>
+
+<p>A Discord chat on Ilya's phone, with Luca writing from his main profile, his old juniors alt and his testing account:</p>
+
+<div class="mob dc pov-ilya">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca"></span>
+      </p>
+      <p class="who pfp-luca">
+        <span class="name pfp-luca"><span class="hide">Rookie</span></span>
+        <span class="dc-tag pfp-luca"></span><span class="hide"> (</span>
+        <span class="time">Today at 6:02 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">are you coming to practice tomorrow</p>
+    </div>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-ilya"></span>
+      </p>
+      <p class="who pfp-ilya">
+        <span class="name pfp-ilya"><span class="hide">Ilya</span></span>
+        <span class="dc-tag pfp-ilya"></span><span class="hide"> (</span>
+        <span class="time">Today at 6:05 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">who is asking</p>
+    </div>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca alt-juniors"></span>
+      </p>
+      <p class="who pfp-luca alt-juniors">
+        <span class="name pfp-luca alt-juniors"><span class="hide">Firstborn Son</span></span>
+        <span class="dc-tag pfp-luca alt-juniors"></span><span class="hide"> (</span>
+        <span class="time">Today at 6:06 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">wrong account. still me. yes or no</p>
+    </div>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-luca acc-testing"></span>
+      </p>
+      <p class="who pfp-luca acc-testing">
+        <span class="name pfp-luca acc-testing"><span class="hide">lucaaa (testing)</span></span>
+        <span class="dc-tag pfp-luca acc-testing"></span><span class="hide"> (</span>
+        <span class="time">Today at 6:09 PM</span><span class="hide">):</span>
+      </p>
+      <p class="msg in">this is my test account. ignore it</p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob <b class="bp-k bp-k-app">dc</b> <b class="bp-k bp-k-pov">pov-ilya</b>"&gt;
+  &lt;div class="mob-body"&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp <b class="bp-k bp-k-pfp">pfp-luca</b>"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who <b class="bp-k bp-k-pfp">pfp-luca</b>"&gt;
+        &lt;span class="name <b class="bp-k bp-k-pfp">pfp-luca</b>"&gt;&lt;span class="hide"&gt;Rookie&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag <b class="bp-k bp-k-pfp">pfp-luca</b>"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 6:02 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;are you coming to practice tomorrow&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp <b class="bp-k bp-k-pfp">pfp-ilya</b>"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who <b class="bp-k bp-k-pfp">pfp-ilya</b>"&gt;
+        &lt;span class="name <b class="bp-k bp-k-pfp">pfp-ilya</b>"&gt;&lt;span class="hide"&gt;Ilya&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag <b class="bp-k bp-k-pfp">pfp-ilya</b>"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 6:05 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;who is asking&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-alt">alt-juniors</b>"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-alt">alt-juniors</b>"&gt;
+        &lt;span class="name <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-alt">alt-juniors</b>"&gt;&lt;span class="hide"&gt;Firstborn Son&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-alt">alt-juniors</b>"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 6:06 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;wrong account. still me. yes or no&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="row"&gt;
+      &lt;p class="avatar"&gt;
+        &lt;span class="pfp <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-acc">acc-testing</b>"&gt;&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="who <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-acc">acc-testing</b>"&gt;
+        &lt;span class="name <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-acc">acc-testing</b>"&gt;&lt;span class="hide"&gt;lucaaa (testing)&lt;/span&gt;&lt;/span&gt;
+        &lt;span class="dc-tag <b class="bp-k bp-k-pfp">pfp-luca</b> <b class="bp-k bp-k-acc">acc-testing</b>"&gt;&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;
+        &lt;span class="time"&gt;Today at 6:09 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;
+      &lt;/p&gt;
+      &lt;p class="msg in"&gt;this is my test account. ignore it&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>The key:</p>
+<ul>
+  <li><b class="bp-k bp-k-app">dc</b>: <b>the app</b>, on the container's top line. Automatically tells the profile to look up that app's look. Every message inside uses that app's look.</li>
+  <li><b class="bp-k bp-k-pov">pov-ilya</b>: <b>the POV character</b>, on the container's top line. Automatically tells the profile to look up that POV character's look. Everyone inside shows up the way Ilya has them saved, so Luca shows up as Rookie.</li>
+  <li><b class="bp-k bp-k-pfp">pfp-luca</b> and <b class="bp-k bp-k-pfp">pfp-ilya</b>: <b>the profile</b>, on the message line where you put the name or picture. Says whose profile to use.</li>
+  <li><b class="bp-k bp-k-alt">alt-juniors</b>: <b>a generic alt</b>, on the message line where you put the name or picture next to <code>pfp-luca</code>. Overrides the other options and tells the app to look up the alt-profile. Ilya has this alt saved as Firstborn Son, which is explained in the next part.</li>
+  <li><b class="bp-k bp-k-acc">acc-testing</b>: <b>an extra account</b>, on the message line where you put the name or picture next to <code>pfp-luca</code>. Overrides the other options and tells the app to look up the specific acc-profile, so Luca's testing account has its own name and purple text.</li>
+</ul>
+
+</details>
 
 <h3 id="advanced">Advanced Profile Options</h3>
 <p>The above is relevant if you want to do things that combine various of the settings in a weird way. There’s no space in the Profile Maker to make super specific profiles, but they’re technically possible, and so there’s space at the bottom to manually add extra hyper-specific options. Luca’s ‘pov-ilya alt-juniors’ option described above is an example of this. 99% of people won’t need an option that specific, but it’s possible if you want it. This also lets you combine alt- with acc- profile options, if you want, as long as you remember to add both the acc- and alt- profile names in the html when you do.</p>
-<p>Ilya has Luca’s old juniors account saved as “Firstborn Son” on Discord. That needs the app, the phone owner and the alt all in one line:</p>
+<p>Ilya has Luca’s old juniors account saved as “Firstborn Son” on Discord. That needs the app, the POV character and the alt all in one line:</p>
 <pre><code>#workskin .dc.pov-ilya .name.pfp-luca.alt-juniors::before { content: "Firstborn Son"; }</code></pre>
 <p>In the HTML, the chat box has dc and pov-ilya on its top line, and Luca’s name has the alt as usual:</p>
 <pre><code>&lt;div class="mob dc pov-ilya"&gt;
@@ -1069,8 +1245,8 @@
 </div>
 <p>This is another way to make a profile super customised, if you want to: lines that only work on the older looks of an app. Luca’s old profile picture could always turn up on Classic Twitter, Old Style Tumblr Posts or Classic Facebook, as another way to show how he’s changed over time.</p>
 <h3 id="full">Luca's whole profile</h3>
-<p>Below is the full CSS for Luca’s profile, as explained in this page. In theory, you now know what every line means, and why they’re laid out the way they are. This profile is intentionally super long and complicated to show off everything that’s possible. It’d be wildly unlikely that you had a profile for a character this long, but there is space for you to add details about a character in every app they could turn up in, and with every customisation their profile could need on their apps set in the CSS.</p>
-<p>The only downside to this is that for full accessibility, you end up adding a lot of hidden text, as nothing about the profile (or any of the css settings) shows up in a html/epub/whatever download of a fic, or has something that a screen reader can read out. That’s part of why the <a href="fic-builder.html">Fic Builder</a> exists - it reads which part of the profile you’ve referenced is displayed on the screen and adds that hidden text for you, so that anyone who reads your work without the skin or with text to speech tools gets the full effect. If you’re hand-writing all the html this can get a little annoying, but not all the visual additions are necessarily required to still understand the story, so there are some shortcuts you can take. (see the <a href="core.html#accessibility">Accessibility section of the core chapter</a>)</p>
+<p>Below is the full CSS for Luca’s profile, as explained in this chapter. In theory, you now know what every line means, and why they’re laid out the way they are. This profile is intentionally super long and complicated to show off everything that’s possible. It’d be wildly unlikely that you had a profile for a character this long, but there is space for you to add details about a character in every app they could turn up in, and with every customisation their profile could need on their apps set in the CSS.</p>
+<p>The only downside to this is that for full accessibility, you end up adding a lot of hidden text, as nothing about the profile (or any of the CSS settings) shows up in a html/epub/whatever download of a fic, or has something that a screen reader can read out. That’s part of why the <a href="fic-builder.html">Fic Builder</a> exists - it reads which part of the profile you’ve referenced is displayed on the screen and adds that hidden text for you, so that anyone who reads your work without the skin or with text to speech tools gets the full effect. If you’re hand-writing all the HTML this can get a little annoying, but not all the visual additions are necessarily required to still understand the story, so there are some shortcuts you can take. (see the <a href="core.html#accessibility">Accessibility section of the core chapter</a>)</p>
 <details>
 <summary>Luca's whole profile CSS</summary>
 <pre><code>/* PROFILE: Luca */
@@ -1086,7 +1262,8 @@
 #workskin .gm .pfp.pfp-luca, #workskin .mail .pfp.pfp-luca { background-image: linear-gradient(135deg, #f6b26b, #e06666); }
 #workskin .dc .pfp.pfp-luca { background-image: linear-gradient(135deg, #8e7cc3, #6fa8dc); }
 #workskin .rd .pfp.pfp-luca, #workskin .rd-feed .pfp.pfp-luca { background-image: none; background-color: #f6b26b; color: #000000; }
-#workskin .rd .pfp.pfp-luca::before, #workskin .rd-feed .pfp.pfp-luca::before { content: "LH"; }
+#workskin .rd .pfp.pfp-luca::before, #workskin .rd-feed .pfp.pfp-luca::before { content: "PR"; }
+#workskin .rd .handle.pfp-luca::after, #workskin .rd-feed .handle.pfp-luca::after { content: "PuckUndRoesti"; }
 #workskin .wa .who.pfp-luca, #workskin .wa .quote:has(.pfp-luca) b, #workskin .dc .who.pfp-luca, #workskin .dc .chat-name.pfp-luca { color: #001e5b; }
 #workskin .wa .quote:has(.pfp-luca) { border-left-color: #001e5b; }
 #workskin .wa.theme-dark .who.pfp-luca, #workskin .wa.theme-dark .quote:has(.pfp-luca) b { color: #008fff; }
@@ -1136,20 +1313,27 @@
 #workskin .tb .pfp.pfp-luca.acc-rpf { background-image: url(https://images.squidge.org/images/2026/12/05/Hollanov1.png); }
 #workskin .tb .handle.pfp-luca.acc-rpf::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-4.png); padding-right: 3.95em; }
 #workskin .tb .handle.pfp-luca.acc-rpf::after { content: "rink-rivals-rpf"; }
+/* Luca's extra Discord account: acc-testing */
+#workskin .dc .name.pfp-luca.acc-testing::before { content: "lucaaa (testing)"; }
 #workskin .mob.twdm.pov-luca { background: linear-gradient(#72fa78, #008e00); }
-#workskin div.mob.twdm.pov-luca .mob-sys, #workskin div.mob.twdm.pov-luca .edited, #workskin div.mob.twdm.pov-luca .status { display: table; padding: 0.2em 0.6em; border-radius: 8px; background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
-#workskin div.mob.twdm.pov-luca .mob-sys { margin-left: auto; margin-right: auto; }
-#workskin div.mob.twdm.pov-luca .edited.out, #workskin div.mob.twdm.pov-luca .status { margin-left: auto; }
-#workskin div.mob.twdm.theme-dark.pov-luca .mob-sys, #workskin div.mob.twdm.theme-dark.pov-luca .edited, #workskin div.mob.twdm.theme-dark.pov-luca .status { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
+#workskin div.mob.twdm.pov-luca .mob-sys, #workskin div.mob.twdm.pov-luca .edited, #workskin div.mob.twdm.pov-luca .status, #workskin div.mob.twdm.pov-luca p.who, #workskin div.mob.twdm.pov-luca .reply { background-color: rgba(255, 255, 255, 0.85); opacity: 1; }
+#workskin div.mob.twdm.theme-dark.pov-luca .mob-sys, #workskin div.mob.twdm.theme-dark.pov-luca .edited, #workskin div.mob.twdm.theme-dark.pov-luca .status, #workskin div.mob.twdm.theme-dark.pov-luca p.who, #workskin div.mob.twdm.theme-dark.pov-luca .reply { background-color: rgba(0, 0, 0, 0.65); color: #e7e9ea; }
+#workskin div.mob.twdm.pov-luca p.quote { background-color: rgba(255, 255, 255, 0.85); color: #536471; }
+#workskin div.mob.twdm.theme-dark.pov-luca p.quote { background-color: rgba(0, 0, 0, 0.65); color: #aeaeb2; }
 #workskin div.mob.twdm.pov-luca .footer, #workskin div.mob.twdm.pov-luca .nav { background-color: #ffffff; }
 #workskin div.mob.twdm.theme-dark.pov-luca .footer, #workskin div.mob.twdm.theme-dark.pov-luca .nav { background-color: #000000; }
 /* Luca: extra additions */
 #workskin .dc.pov-ilya .name.pfp-luca.alt-juniors::before { content: "Firstborn Son"; }
-#workskin .twc12 .handle.pfp-luca.alt-juniors.acc-fandom::after, #workskin .twc16 .handle.pfp-luca.alt-juniors.acc-fandom::after { content: "EismannFanAcc"; }</code></pre>
+#workskin .twc12 .handle.pfp-luca.alt-juniors.acc-fandom::after, #workskin .twc16 .handle.pfp-luca.alt-juniors.acc-fandom::after { content: "EismannFanAcc"; }
+#workskin .dc .who.pfp-luca.acc-testing,
+#workskin .dc .chat-name.pfp-luca.acc-testing { color: #9b59b6; }
+#workskin .dc.theme-dark .who.pfp-luca.acc-testing,
+#workskin .dc.theme-dark .chat-name.pfp-luca.acc-testing { color: #c39bd3; }</code></pre>
 </details>
 </div>
   </div>
   <div class="kd-tool" data-tool="Building a Profile"></div>
+  <p class="chapter-nav"><a href="core-css.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="imessage.html">Next Chapter &rarr;</a></p>
 </main>
 <footer>
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>

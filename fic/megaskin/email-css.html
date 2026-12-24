@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 23: Email CSS | jockles.com</title>
+  <title>Megaskin, Chapter 24: Email CSS | jockles.com</title>
   <!-- site meta -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
   <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://jockles.com/fic/megaskin/email-css.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="jockles.com">
-  <meta property="og:title" content="Megaskin, Chapter 23: Email CSS">
+  <meta property="og:title" content="Megaskin, Chapter 24: Email CSS">
   <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
   <meta property="og:url" content="https://jockles.com/fic/megaskin/email-css.html">
   <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
@@ -23,10 +23,10 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=62d8c9f1">
+  <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=ca8324a2" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=a8d87836" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=1976f39c" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -66,70 +66,70 @@
       <p class="chapter-nav"><a href="email.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="discord.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 23: Email CSS</h3>
+        <h3 class="chapter-title">Chapter 24: Email CSS</h3>
         <div id="workskin">
 <p>Thanks to DemigodOfAgni and La_Temperanza, whose <a href="https://archiveofourown.org/works/53302357"><em>How to insert Gmail emails in your fic</em></a> and <a href="https://archiveofourown.org/works/7953412"><em>How to Mimic Email Windows</em></a> this module is built on. Copied and adapted from them: the Gmail layout, headers and Reply buttons, and the generic email window's title bar, header lines, scrolling body, attachments and button bar.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s23-1">23.1 Getting the CSS</a></li>
-  <li><a href="#s23-2">23.2 How the Module is Laid Out</a></li>
-  <li><a href="#s23-3">23.3 Plain Emails</a>
+  <li><a href="#s24-1">24.1 Getting the CSS</a></li>
+  <li><a href="#s24-2">24.2 How the Module is Laid Out</a></li>
+  <li><a href="#s24-3">24.3 Plain Emails</a>
     <ul>
-      <li><a href="#s23-3-1">23.3.1 The Container</a></li>
-      <li><a href="#s23-3-2">23.3.2 The Email</a></li>
+      <li><a href="#s24-3-1">24.3.1 The Container</a></li>
+      <li><a href="#s24-3-2">24.3.2 The Email</a></li>
     </ul>
   </li>
-  <li><a href="#s23-4">23.4 Gmail Emails</a>
+  <li><a href="#s24-4">24.4 Gmail Emails</a>
     <ul>
-      <li><a href="#s23-4-1">23.4.1 The Container</a></li>
-      <li><a href="#s23-4-2">23.4.2 Emails</a></li>
+      <li><a href="#s24-4-1">24.4.1 The Container</a></li>
+      <li><a href="#s24-4-2">24.4.2 Emails</a></li>
     </ul>
   </li>
-  <li><a href="#s23-5">23.5 Hotmail Emails</a>
+  <li><a href="#s24-5">24.5 Hotmail Emails</a>
     <ul>
-      <li><a href="#s23-5-1">23.5.1 Hotmail 1996-2000</a></li>
-      <li><a href="#s23-5-2">23.5.2 MSN Hotmail 2001-07</a></li>
-      <li><a href="#s23-5-3">23.5.3 Windows Live Hotmail 2007-12</a></li>
-      <li><a href="#s23-5-4">23.5.4 Hotmail Replies and Attachments</a></li>
+      <li><a href="#s24-5-1">24.5.1 Hotmail 1996-2000</a></li>
+      <li><a href="#s24-5-2">24.5.2 MSN Hotmail 2001-07</a></li>
+      <li><a href="#s24-5-3">24.5.3 Windows Live Hotmail 2007-12</a></li>
+      <li><a href="#s24-5-4">24.5.4 Hotmail Replies and Attachments</a></li>
     </ul>
   </li>
-  <li><a href="#s23-6">23.6 Yahoo Mail Emails</a>
+  <li><a href="#s24-6">24.6 Yahoo Mail Emails</a>
     <ul>
-      <li><a href="#s23-6-1">23.6.1 Yahoo Mail Apps</a></li>
-      <li><a href="#s23-6-2">23.6.2 Yahoo Mail 1997-2005</a></li>
-      <li><a href="#s23-6-3">23.6.3 Yahoo Mail 2005-13</a></li>
-      <li><a href="#s23-6-4">23.6.4 Yahoo App 2013-15</a></li>
-      <li><a href="#s23-6-5">23.6.5 Text Over the Photo</a></li>
-      <li><a href="#s23-6-6">23.6.6 Yahoo App 2015-19</a></li>
-      <li><a href="#s23-6-7">23.6.7 Yahoo App 2019 On</a></li>
-      <li><a href="#s23-6-8">23.6.8 Yahoo Mail Replies and Attachments</a></li>
+      <li><a href="#s24-6-1">24.6.1 Yahoo Mail Apps</a></li>
+      <li><a href="#s24-6-2">24.6.2 Yahoo Mail 1997-2005</a></li>
+      <li><a href="#s24-6-3">24.6.3 Yahoo Mail 2005-13</a></li>
+      <li><a href="#s24-6-4">24.6.4 Yahoo App 2013-15</a></li>
+      <li><a href="#s24-6-5">24.6.5 Text Over the Photo</a></li>
+      <li><a href="#s24-6-6">24.6.6 Yahoo App 2015-19</a></li>
+      <li><a href="#s24-6-7">24.6.7 Yahoo App 2019 On</a></li>
+      <li><a href="#s24-6-8">24.6.8 Yahoo Mail Replies and Attachments</a></li>
     </ul>
   </li>
-  <li><a href="#s23-7">23.7 Outlook Emails</a>
+  <li><a href="#s24-7">24.7 Outlook Emails</a>
     <ul>
-      <li><a href="#s23-7-1">23.7.1 Outlook Apps</a></li>
-      <li><a href="#s23-7-2">23.7.2 Outlook.com 2012-15</a></li>
-      <li><a href="#s23-7-3">23.7.3 Outlook App 2015-18</a></li>
-      <li><a href="#s23-7-4">23.7.4 Outlook App 2018 On</a></li>
-      <li><a href="#s23-7-5">23.7.5 Outlook Replies and Attachments</a></li>
+      <li><a href="#s24-7-1">24.7.1 Outlook Apps</a></li>
+      <li><a href="#s24-7-2">24.7.2 Outlook.com 2012-15</a></li>
+      <li><a href="#s24-7-3">24.7.3 Outlook App 2015-18</a></li>
+      <li><a href="#s24-7-4">24.7.4 Outlook App 2018 On</a></li>
+      <li><a href="#s24-7-5">24.7.5 Outlook Replies and Attachments</a></li>
     </ul>
   </li>
-  <li><a href="#s23-8">23.8 Window Size</a></li>
-  <li><a href="#s23-9">23.9 Links</a></li>
-  <li><a href="#s23-10">23.10 Scrolling</a></li>
-  <li><a href="#s23-11">23.11 Dark Theme</a></li>
-  <li><a href="#s23-12">23.12 Taking Parts Out</a></li>
+  <li><a href="#s24-8">24.8 Window Size</a></li>
+  <li><a href="#s24-9">24.9 Links</a></li>
+  <li><a href="#s24-10">24.10 Scrolling</a></li>
+  <li><a href="#s24-11">24.11 Dark Theme</a></li>
+  <li><a href="#s24-12">24.12 Taking Parts Out</a></li>
 </ul>
 
-<p>This chapter goes through the CSS for the emails in the last chapter: the plain email window with its title bar, fields, attachments and buttons, the Gmail thread with its tables, and the Hotmail, Yahoo Mail and Outlook looks.</p>
+<p>This chapter goes through the CSS for the emails in the <a href="email.html">Email</a> chapter: the plain email window with its title bar, fields, attachments and buttons, the Gmail thread with its tables, and the Hotmail, Yahoo Mail and Outlook looks.</p>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
-<h3 id="s23-1">23.1 Getting the CSS</h3>
+<h3 id="s24-1">24.1 Getting the CSS</h3>
 
-<p>Each kind of email is its own module, so you only need the ones you use. Each one needs the core CSS too, so paste the <a href="core-css.html">core</a> into your work skin first and these underneath it:</p>
+<p>Each kind of email is its own module, so you only need the ones you use. Each one needs Core 1 too, so paste the <a href="core-css.html">core</a> (Core 1) into your work skin first and these underneath it:</p>
 
 <ul>
   <li>Plain emails: <a href="css/email.css">jockles.com/fic/megaskin/css/email.css</a></li>
@@ -141,13 +141,13 @@
 
 <p>Hotmail, Yahoo Mail and Outlook are looks on top of the plain email window, so each of them needs the plain email module too, pasted above it. The Skin Builder adds it for you. Gmail works on its own.</p>
 
-<h3 id="s23-2">23.2 How the Module is Laid Out</h3>
+<h3 id="s24-2">24.2 How the Module is Laid Out</h3>
 
 <p>There are five modules: the plain email window (everything starting <code>.mail</code>), Gmail (everything starting <code>.gm</code>), and Hotmail, Yahoo Mail and Outlook, which add a look to the plain window. The plain window and Gmail have their main rules first, then their own Links, Scrolling, Dark theme and Icons. Each look module has the rules its looks share first, then each look, oldest first. Every kind of email sits inside a <code>mob</code> box, so they get the core's phone width and can use <code>no-scroll</code>.</p>
 
-<h3 id="s23-3">23.3 Plain Emails</h3>
+<h3 id="s24-3">24.3 Plain Emails</h3>
 
-<h4 id="s23-3-1">23.3.1 The Container</h4>
+<h4 id="s24-3-1">24.3.1 The Container</h4>
 
 <pre><code>#workskin .mail {
   border: 1px solid #cfcfcf;
@@ -158,7 +158,7 @@
 
 <p>A plain square window with no rounded corners, so it looks like an old desktop email program rather than any particular app.</p>
 
-<h5 id="s23-3-1-1">23.3.1.1 Header</h5>
+<h5 id="s24-3-1-1">24.3.1.1 Header</h5>
 
 <pre><code>#workskin .mail .mail-header {
   display: block;
@@ -191,7 +191,7 @@
 
 </details>
 
-<h5 id="s23-3-1-2">23.3.1.2 Footer</h5>
+<h5 id="s24-3-1-2">24.3.1.2 Footer</h5>
 
 <pre><code>#workskin .mail .mail-btns {
   display: block;
@@ -206,9 +206,9 @@
 
 <p>A light grey strip at the bottom, with a gap after each button.</p>
 
-<h4 id="s23-3-2">23.3.2 The Email</h4>
+<h4 id="s24-3-2">24.3.2 The Email</h4>
 
-<h5 id="s23-3-2-1">23.3.2.1 Header Lines</h5>
+<h5 id="s24-3-2-1">24.3.2.1 Header Lines</h5>
 
 <pre><code>#workskin .mail .mail-field {
   display: block;
@@ -242,7 +242,7 @@
 
 </details>
 
-<h5 id="s23-3-2-2">23.3.2.2 Attachments</h5>
+<h5 id="s24-3-2-2">24.3.2.2 Attachments</h5>
 
 <pre><code>#workskin .mail .mail-attachment {
   display: inline-block;
@@ -278,7 +278,7 @@
 
 </details>
 
-<h5 id="s23-3-2-3">23.3.2.3 Pictures in the Email</h5>
+<h5 id="s24-3-2-3">24.3.2.3 Pictures in the Email</h5>
 
 <pre><code>#workskin .mail .mail-img { line-height: 0; }
 #workskin .mail .mail-img img { display: block; max-width: 100%; height: auto; }
@@ -295,13 +295,13 @@
 
 </details>
 
-<h5 id="s23-3-2-4">23.3.2.4 The Message</h5>
+<h5 id="s24-3-2-4">24.3.2.4 The Message</h5>
 
 <pre><code>#workskin .mail .mail-body p { margin: 0.6em 0; }</code></pre>
 
-<p>Paragraphs get their gaps back. The message's padding, colours and scrolling are all in one rule further down (see <a href="email-css.html#s23-10">Scrolling</a>).</p>
+<p>Paragraphs get their gaps back. The message's padding, colours and scrolling are all in one rule further down (see <a href="email-css.html#s24-10">Scrolling</a>).</p>
 
-<h5 id="s23-3-2-5">23.3.2.5 Signature</h5>
+<h5 id="s24-3-2-5">24.3.2.5 Signature</h5>
 
 <pre><code>#workskin .mail .mail-signature {
   margin-top: 1.2em;
@@ -313,15 +313,13 @@
 
 <p>The signature gets a line above it and goes smaller and grey.</p>
 
-<h5 id="s23-3-2-6">23.3.2.6 Replying to an Email</h5>
+<h5 id="s24-3-2-6">24.3.2.6 Replies</h5>
 
 <pre><code>#workskin .mail .quote { margin: 1em 0 0 0; padding: 0 0 0 0.8em; border-left: 2px solid #cfcfcf; color: #555555; }
 #workskin .mail .quote p { margin: 0.4em 0; }
 #workskin .mail .quote p:first-child { color: #666666; font-size: 0.9em; }</code></pre>
 
 <p>The email being replied to sits a little below the message, with a grey bar down its left and greyer text. Its first paragraph, the "wrote:" line, is smaller.</p>
-
-<h5 id="s23-3-2-7">23.3.2.7 Replies</h5>
 
 <pre><code>#workskin .mail .quote + p { margin-top: 1.2em; }
 /* an earlier email's own attachments: its Attached line goes last inside its quote, plain, with no box of its own */
@@ -330,9 +328,9 @@
 
 <p>The earlier emails in a reply sit in <code>quote</code> divs. The first rule leaves a little space between the last of them and the newest email's own words. The second is for an earlier email's attachments: its Attached line sits plain inside its quote, without the line and colours the header lines have.</p>
 
-<h3 id="s23-4">23.4 Gmail Emails</h3>
+<h3 id="s24-4">24.4 Gmail Emails</h3>
 
-<h4 id="s23-4-1">23.4.1 The Container</h4>
+<h4 id="s24-4-1">24.4.1 The Container</h4>
 
 <pre><code>#workskin .gm {
   padding-bottom: 0.4em;
@@ -343,7 +341,7 @@
   font-family: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }</code></pre>
 
-<p>A pale lilac box with rounded corners, the colour of the Gmail app behind its emails. Roboto is Google's font - readers who don't have it get Helvetica or Arial instead. Each email sits on it as a lighter card of its own (see <a href="email-css.html#s23-4-2-1">Sender Header</a>).</p>
+<p>A pale lilac box with rounded corners, the colour of the Gmail app behind its emails. Roboto is Google's font - readers who don't have it get Helvetica or Arial instead. Each email sits on it as a lighter card of its own (see <a href="email-css.html#s24-4-2-1">Sender Header</a>).</p>
 
 <details>
 <summary>Options: the corners and the colours</summary>
@@ -352,7 +350,7 @@
 
 </details>
 
-<h5 id="s23-4-1-1">23.4.1.1 Tables</h5>
+<h5 id="s24-4-1-1">24.4.1.1 Tables</h5>
 
 <pre><code>#workskin .gm table {
   width: 100%;
@@ -376,7 +374,7 @@
 <details>
 <summary>How it works: why Gmail uses tables</summary>
 
-<p>The subject line has the subject on the left and the star on the right, and the Reply buttons share one row. A table keeps each part in its own box whatever the text is, and AO3 handles tables reliably, so those are real <code>&lt;table&gt;</code>s. The header of each email is a table too, so that the HTML stays the same as it's always been, but the CSS lays it out without the grid (see <a href="email-css.html#s23-4-2-1">Sender Header</a>).</p>
+<p>The subject line has the subject on the left and the star on the right, and the Reply buttons share one row. A table keeps each part in its own box whatever the text is, and AO3 handles tables reliably, so those are real <code>&lt;table&gt;</code>s. The header of each email is a table too, but the CSS lays it out without the grid (see <a href="email-css.html#s24-4-2-1">Sender Header</a>).</p>
 
 </details>
 
@@ -389,7 +387,7 @@
 
 </details>
 
-<h5 id="s23-4-1-2">23.4.1.2 Top Bar</h5>
+<h5 id="s24-4-1-2">24.4.1.2 Top Bar</h5>
 
 <pre><code>/* top bar (optional): back on the left, and the buttons on the right.
    &lt;p class="mob-header"&gt;&lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt; &lt;span class="btns"&gt;&lt;span class="ic ic-archive"&gt;&amp;#128229;&lt;/span&gt;&lt;span class="ic ic-delete"&gt;&amp;#128465;&lt;/span&gt;&lt;span class="ic ic-unread"&gt;&amp;#9993;&lt;/span&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt; */
@@ -399,7 +397,7 @@
 
 <p>The optional bar across the top, like the app's: the back arrow on the left, and the archive, delete, unread and menu buttons pushed over to the right by <code>margin-left: auto</code>.</p>
 
-<h5 id="s23-4-1-3">23.4.1.3 Header</h5>
+<h5 id="s24-4-1-3">24.4.1.3 Header</h5>
 
 <pre><code>#workskin .gm .gm-title { padding: 0.8em 0.4em 0.6em 0.75em; font-size: 1.45em; line-height: 1.25; }
 
@@ -430,7 +428,7 @@
 
 </details>
 
-<h5 id="s23-4-1-4">23.4.1.4 Footer</h5>
+<h5 id="s24-4-1-4">24.4.1.4 Footer</h5>
 
 <pre><code>#workskin .gm .gm-footer { display: block; padding: 0.6em 0 0.5em 0; }
 
@@ -469,9 +467,9 @@
 
 <p>The optional emoji button at the end of the row. A cell with nothing in it but the emoji icon is made narrow, so it's a circle instead of a pill.</p>
 
-<h4 id="s23-4-2">23.4.2 Emails</h4>
+<h4 id="s24-4-2">24.4.2 Emails</h4>
 
-<h5 id="s23-4-2-1">23.4.2.1 Sender Header</h5>
+<h5 id="s24-4-2-1">24.4.2.1 Sender Header</h5>
 
 <pre><code>/* one email: each one is its own card. The first card has round top corners, the last one round bottom corners. */
 #workskin .gm .gm-msg { margin: 0 0.4em 3px 0.4em; padding: 0.9em 0.9em 0.6em 0.9em; border-radius: 4px; background: #fdf7ff; }
@@ -533,7 +531,7 @@
 <summary>Options: colours and pictures</summary>
 
 <ul>
-  <li><code>colour1</code> to <code>colour10</code> change the circle's colour. The colours are in the core, shared with every app (see <a href="core-css.html#s3-20">The Ten Colours</a>).</li>
+  <li><code>colour1</code> to <code>colour10</code> change the circle's colour. The colours are in the core, shared with every app (see <a href="core-css.html#s3-23">The Ten Colours</a>).</li>
   <li>You can put a <code>pfp</code> span inside instead of initials, for a picture or one of the profiles from the core.</li>
 </ul>
 
@@ -553,7 +551,7 @@
 
 #workskin .gm .gm-date { color: #49454f; font-size: 0.85em; line-height: 1.5; white-space: nowrap; }</code></pre>
 
-<p>The name is in plain weight, and the date follows it in smaller grey text. The app doesn't show the email address, so <code>gm-address</code> is hidden. It can stay in your HTML all the same, and readers with the workskin off still see it.</p>
+<p>The name is in plain weight, and the date follows it in smaller grey text. The app doesn't show the email address, so <code>gm-address</code> is hidden. It can stay in your HTML all the same, and readers with the work skin off still see it.</p>
 
 <details>
 <summary>Options: showing the address</summary>
@@ -586,7 +584,7 @@
 
 </details>
 
-<h5 id="s23-4-2-2">23.4.2.2 Message Body</h5>
+<h5 id="s24-4-2-2">24.4.2.2 Message Body</h5>
 
 <pre><code>#workskin .gm .gm-body { display: block; padding: 0.6em 0 0.4em 0; line-height: 1.5; }
 
@@ -594,7 +592,74 @@
 
 <p>The message itself has taller lines and gaps between paragraphs, so it reads like an email rather than a chat.</p>
 
-<h5 id="s23-4-2-3">23.4.2.3 Attachments in Gmail</h5>
+<h5 id="s24-4-2-3">24.4.2.3 Folded Emails and Long Threads</h5>
+
+<p>These rules are for the three classes that shorten a long thread: <code>gm-folded</code> shows an email shut, <code>gm-open</code> lets readers open it, and <code>gm-more</code> hides the middle of the thread behind a count.</p>
+
+<pre><code>#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) table,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) table { min-height: 0; padding-right: 0; }
+
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) td.gm-to,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) td.gm-to,
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) td.gm-btns,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) td.gm-btns,
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) .mail-field,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) .mail-field { display: none; }
+
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) .gm-body,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) .gm-body { max-height: 3em; min-height: 1.8em; margin-bottom: 0.3em; padding: 0 0 0 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
+
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) .gm-body p,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) .gm-body p { display: inline; margin: 0 0.3em 0 0; }
+
+#workskin .gm.theme-dark .gm-msg.gm-folded:not(:has(&gt; details[open])) .gm-body,
+#workskin .gm.theme-dark .gm-msg.folded:not(:has(&gt; details[open])) .gm-body { color: #cac4d0; }</code></pre>
+
+<p>A folded email hides its "to" line, its buttons and its attachments with <code>display: none</code>. Its message loses the gaps between paragraphs (<code>display: inline</code> runs them together as one piece of text), turns grey, and is cut off at <code>3em</code> tall, which is two lines. The left padding of <code>58px</code> lines the words up under the sender's name, past the picture.</p>
+
+<p>Every one of these rules has <code>:not(:has(&gt; details[open]))</code> in it. That means "unless the <code>gm-open</code> line inside it has been opened", so as soon as a reader opens the email, none of the folding applies and it shows in full. Each rule is written twice, once for <code>gm-folded</code> and once for <code>folded</code>, its old name, so older fics keep working.</p>
+
+<pre><code>#workskin .gm .gm-msg:has(&gt; details.gm-open) { position: relative; }
+
+#workskin .gm .gm-msg &gt; details.gm-open { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; margin: 0; padding: 0; border: 0; }
+
+#workskin .gm .gm-msg &gt; details.gm-open &gt; summary { display: block; height: 100%; margin: 0; padding: 0; list-style: none; cursor: pointer; }
+
+#workskin .gm .gm-msg &gt; details.gm-open &gt; summary::-webkit-details-marker { display: none; }
+
+#workskin .gm .gm-msg &gt; details.gm-open[open] { bottom: auto; height: 3.4em; }</code></pre>
+
+<p>The <code>gm-open</code> line is a <code>&lt;details&gt;</code> tag, the same kind of fold-out box AO3 lets you use anywhere, with nothing inside it but its label. The skin stretches it over the whole folded email (<code>position: absolute</code> with every side at <code>0</code>) and makes its label fill it, so a tap anywhere on the email opens it. The label's words are hidden text, and the two <code>summary</code> rules take away the little arrow a fold-out box normally has. Once it's open, the last rule shrinks it to a strip <code>3.4em</code> tall across the top of the email, so tapping the top line folds the email shut again, and everything below it can be selected and clicked as normal.</p>
+
+<pre><code>#workskin .gm details.gm-more { margin: 0; padding: 0; border: 0; }
+
+#workskin .gm details.gm-more &gt; summary { display: flex; align-items: center; height: 54px; box-sizing: border-box; margin: 0 0.4em 3px 0.4em; padding: 4px 0 4px 0.9em; border: 0; background-color: #fdf7ff; background-image: linear-gradient(transparent 24px, #dadce0 24px, #dadce0 25px, transparent 25px, transparent 29px, #dadce0 29px, #dadce0 30px, transparent 30px); list-style: none; cursor: pointer; }
+
+#workskin .gm details.gm-more &gt; summary::-webkit-details-marker { display: none; }
+
+#workskin .gm details.gm-more[open] &gt; summary { display: none; }
+
+#workskin .gm .gm-msg:has(+ details.gm-more:not([open])) { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+#workskin .gm details.gm-more:not([open]) &gt; summary { margin-bottom: 0; }
+
+#workskin .gm details.gm-more:not([open]) + .gm-msg { border-top-left-radius: 0; border-top-right-radius: 0; }</code></pre>
+
+<p><code>gm-more</code> is a <code>&lt;details&gt;</code> tag too, with the middle emails inside it, so they're hidden until it's opened. Its label is the bar readers see: <code>54px</code> tall, with two thin grey lines drawn across it by the <code>background-image</code> line, and the count circle sitting on top of them. When it's opened, the bar itself is hidden (<code>display: none</code> on the label), which is why it can't be folded back. The last three rules square off the corners of the emails above and below the bar while it's shut, so the three look like one stack.</p>
+
+<pre><code>#workskin .gm .gm-count { display: flex; flex: none; align-items: center; justify-content: center; width: 46px; height: 46px; margin: 0; padding: 0; border: 1px solid #dadce0; border-radius: 50%; box-sizing: border-box; background: #ffffff; color: #444746; font-size: 0.9em; font-weight: bold; line-height: 1; vertical-align: middle; }
+
+#workskin .gm .gm-more .gm-msg:first-of-type { border-top-left-radius: 4px; border-top-right-radius: 4px; }
+
+#workskin .gm .gm-more .gm-msg:last-child { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; }
+
+#workskin .gm.theme-dark details.gm-more &gt; summary { background-color: #151419; background-image: linear-gradient(transparent 24px, #49454f 24px, #49454f 25px, transparent 25px, transparent 29px, #49454f 29px, #49454f 30px, transparent 30px); }
+
+#workskin .gm.theme-dark .gm-count { border-color: #49454f; background: #151419; color: #cac4d0; }</code></pre>
+
+<p>The count is a white circle <code>46px</code> across with a grey edge and the number in bold in the middle. The two <code>gm-more .gm-msg</code> rules give the first and last of the hidden emails their round corners back once they're showing. In the dark theme the bar, its lines and the circle all switch to Gmail's dark greys.</p>
+
+<h5 id="s24-4-2-4">24.4.2.4 Attachments in Gmail</h5>
 
 <pre><code>#workskin .gm .mail-field { margin: 0.9em 0 0 0; padding: 0.6em 0 0 0; border-top: 1px solid #e0e0e0; }
 #workskin .gm .mail-attachment { display: inline-block; margin: 0.2em 0.4em 0.2em 0; padding: 0.4em 0.8em; border: 1px solid #dadce0; border-radius: 8px; background: #ffffff; color: #3c4043; font-size: 0.9em; }
@@ -602,7 +667,7 @@
 
 <p>Gmail's attachments are rounded cards in a row, with a thin line above them to keep them apart from the message.</p>
 
-<h5 id="s23-4-2-4">23.4.2.4 Pictures in Gmail</h5>
+<h5 id="s24-4-2-5">24.4.2.5 Pictures in Gmail</h5>
 
 <pre><code>#workskin .gm .mail-img { line-height: 0; }
 #workskin .gm .mail-img img { display: block; max-width: 100%; height: auto; }
@@ -612,7 +677,7 @@
 
 <p>The same rules as a plain email, with Gmail's own dark grey.</p>
 
-<h5 id="s23-4-2-5">23.4.2.5 Gmail Icons</h5>
+<h5 id="s24-4-2-6">24.4.2.6 Gmail Icons</h5>
 
 <pre><code>/* the phone app's "more" is three dots going down */
 #workskin .gm .ic.ic-more,
@@ -625,11 +690,11 @@
 
 <p>Gmail's own icons. The app's "more" is three dots going down, so both <code>ic-more</code> and <code>ic-menu</code> use the up-and-down dots. The icons on the filled Reply and Forward pills are white, and black in the dark theme, so they show up on the pill.</p>
 
-<h3 id="s23-5">23.5 Hotmail Emails</h3>
+<h3 id="s24-5">24.5 Hotmail Emails</h3>
 
-<p>Hotmail needs the plain email module too, pasted above it (see <a href="email-css.html#s23-3">Plain Emails</a>). This module only has the rules that give each look its colours and shapes.</p>
+<p>Hotmail needs the plain email module too, pasted above it (see <a href="email-css.html#s24-3">Plain Emails</a>). This module only has the rules that give each look its colours and shapes.</p>
 
-<h4 id="s23-5-1">23.5.1 Hotmail 1996-2000</h4>
+<h4 id="s24-5-1">24.5.1 Hotmail 1996-2000</h4>
 
 <pre><code>#workskin .mob.mail.hm97 { border-color: #808080; background: #ffffcc; font-family: "Times New Roman", Times, serif; }
 #workskin .mob.mail.hm97 .mail-header { background: #000066; color: #ffffff; font-family: Arial, Helvetica, sans-serif; }
@@ -650,7 +715,7 @@
 
 </details>
 
-<h4 id="s23-5-2">23.5.2 MSN Hotmail 2001-07</h4>
+<h4 id="s24-5-2">24.5.2 MSN Hotmail 2001-07</h4>
 
 <pre><code>#workskin .mob.mail.hm01 { border-color: #7f9db9; font-family: Verdana, Arial, sans-serif; font-size: 0.85em; }
 #workskin .mob.mail.hm01 .mail-header { border-bottom: 3px solid #3366cc; background: #ffffff; color: #003399; font-size: 1.2em; }
@@ -668,7 +733,7 @@
 
 </details>
 
-<h4 id="s23-5-3">23.5.3 Windows Live Hotmail 2007-12</h4>
+<h4 id="s24-5-3">24.5.3 Windows Live Hotmail 2007-12</h4>
 
 <pre><code>#workskin .mob.mail.hm07 { border-color: #a5b9d6; font-family: "Segoe UI", Verdana, sans-serif; font-size: 0.9em; }
 #workskin .mob.mail.hm07 .mail-header { background: #dbe7f6; background-image: linear-gradient(180deg, #eef4fb 0%, #c9dbf1 100%); color: #1e3a6b; font-weight: normal; font-size: 1.15em; }
@@ -686,7 +751,7 @@
 
 </details>
 
-<h4 id="s23-5-4">23.5.4 Hotmail Replies and Attachments</h4>
+<h4 id="s24-5-4">24.5.4 Hotmail Replies and Attachments</h4>
 
 <pre><code>#workskin .mob.mail.hm97 .quote { border-left-color: #000080; color: #000080; }
 #workskin .mob.mail.hm97 .mail-attachment { border-color: #cccc99; background: #ffffff; color: #0000ee; }
@@ -697,11 +762,11 @@
 
 <p>The last part gives each look its own colours for the email being replied to and the attachments. The 1996 and 2001 looks keep the bar down the side, and Windows Live Hotmail swaps it for a line across the top.</p>
 
-<h3 id="s23-6">23.6 Yahoo Mail Emails</h3>
+<h3 id="s24-6">24.6 Yahoo Mail Emails</h3>
 
-<p>Yahoo Mail needs the plain email module too, pasted above it (see <a href="email-css.html#s23-3">Plain Emails</a>). This module only has the rules that give each look its colours and shapes.</p>
+<p>Yahoo Mail needs the plain email module too, pasted above it (see <a href="email-css.html#s24-3">Plain Emails</a>). This module only has the rules that give each look its colours and shapes.</p>
 
-<h4 id="s23-6-1">23.6.1 Yahoo Mail Apps</h4>
+<h4 id="s24-6-1">24.6.1 Yahoo Mail Apps</h4>
 
 <pre><code>#workskin .mob.mail.ym13 .mail-header,
 #workskin .mob.mail.ym15 .mail-header,
@@ -724,7 +789,7 @@
 
 <p>The app looks share these: a taller bar, small grey labels with no lines between them, and the buttons spread out along the bottom.</p>
 
-<h4 id="s23-6-2">23.6.2 Yahoo Mail 1997-2005</h4>
+<h4 id="s24-6-2">24.6.2 Yahoo Mail 1997-2005</h4>
 
 <pre><code>#workskin .mob.mail.ym01 { border-color: #999999; font-family: Arial, Helvetica, sans-serif; font-size: 0.85em; }
 #workskin .mob.mail.ym01 .mail-header { border-bottom: 1px solid #dcdcf5; background: #ffffff; color: #7b0099; font-style: italic; font-size: 1.4em; }
@@ -742,7 +807,7 @@
 
 </details>
 
-<h4 id="s23-6-3">23.6.3 Yahoo Mail 2005-13</h4>
+<h4 id="s24-6-3">24.6.3 Yahoo Mail 2005-13</h4>
 
 <pre><code>#workskin .mob.mail.ym05 { border-color: #9a9ab0; font-family: Arial, Helvetica, sans-serif; font-size: 0.9em; }
 #workskin .mob.mail.ym05 .mail-header { background: #2c1f5c; background-image: linear-gradient(180deg, #4a3c86 0%, #24194d 100%); }
@@ -759,7 +824,7 @@
 
 </details>
 
-<h4 id="s23-6-4">23.6.4 Yahoo App 2013-15</h4>
+<h4 id="s24-6-4">24.6.4 Yahoo App 2013-15</h4>
 
 <pre><code>/* put &lt;p class="mail-photo"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt; first in the box. Without it, the blue gradient shows. Other looks hide it. */
 #workskin .mob.mail .mail-photo { display: none; }
@@ -784,7 +849,7 @@
 
 </details>
 
-<h4 id="s23-6-5">23.6.5 Text Over the Photo</h4>
+<h4 id="s24-6-5">24.6.5 Text Over the Photo</h4>
 
 <pre><code>#workskin .mob.mail.ym13,
 #workskin .mob.mail.ym13 .mail-header,
@@ -833,7 +898,7 @@
 
 </details>
 
-<h4 id="s23-6-6">23.6.6 Yahoo App 2015-19</h4>
+<h4 id="s24-6-6">24.6.6 Yahoo App 2015-19</h4>
 
 <pre><code>#workskin .mob.mail.ym15 { font-family: Roboto, "Helvetica Neue", Arial, sans-serif; }
 #workskin .mob.mail.ym15 .mail-header { background: #f4f4f6; color: #333333; }
@@ -849,7 +914,7 @@
 
 </details>
 
-<h4 id="s23-6-7">23.6.7 Yahoo App 2019 On</h4>
+<h4 id="s24-6-7">24.6.7 Yahoo App 2019 On</h4>
 
 <pre><code>#workskin .mob.mail.ym19 { font-family: "Helvetica Neue", Roboto, Arial, sans-serif; }
 #workskin .mob.mail.ym19 .mail-header { padding: 0.8em 0.8em 1em 0.8em; background: #6001d2; color: #ffffff; font-size: 1.3em; }
@@ -872,7 +937,7 @@
 
 </details>
 
-<h4 id="s23-6-8">23.6.8 Yahoo Mail Replies and Attachments</h4>
+<h4 id="s24-6-8">24.6.8 Yahoo Mail Replies and Attachments</h4>
 
 <pre><code>#workskin .mob.mail.ym01 .quote { border-left-color: #1010ff; color: #333333; }
 #workskin .mob.mail.ym01 .mail-attachment { border: 0; padding: 0; background: transparent; color: #0000cc; }
@@ -890,11 +955,11 @@
 
 <p>The last part gives each look its own colours for the email being replied to and the attachments. Every Yahoo look keeps the bar down the side.</p>
 
-<h3 id="s23-7">23.7 Outlook Emails</h3>
+<h3 id="s24-7">24.7 Outlook Emails</h3>
 
-<p>Outlook needs the plain email module too, pasted above it (see <a href="email-css.html#s23-3">Plain Emails</a>). This module only has the rules that give each look its colours and shapes.</p>
+<p>Outlook needs the plain email module too, pasted above it (see <a href="email-css.html#s24-3">Plain Emails</a>). This module only has the rules that give each look its colours and shapes.</p>
 
-<h4 id="s23-7-1">23.7.1 Outlook Apps</h4>
+<h4 id="s24-7-1">24.7.1 Outlook Apps</h4>
 
 <pre><code>#workskin .mob.mail.ol15 .mail-header,
 #workskin .mob.mail.ol18 .mail-header { padding: 0.6em 0.8em; font-weight: normal; font-size: 1.05em; }
@@ -911,7 +976,7 @@
 
 <p>The app looks share these: a taller bar, small grey labels with no lines between them, and the buttons spread out along the bottom.</p>
 
-<h4 id="s23-7-2">23.7.2 Outlook.com 2012-15</h4>
+<h4 id="s24-7-2">24.7.2 Outlook.com 2012-15</h4>
 
 <pre><code>#workskin .mob.mail.ol12 { border-color: #d0d0d0; font-family: "Segoe UI", Arial, sans-serif; }
 #workskin .mob.mail.ol12 .mail-header { background: #0072c6; font-weight: normal; font-size: 1.2em; }
@@ -922,7 +987,7 @@
 /* the white icons on the blue bar: search, and the ... menu where the settings cog was:
    &lt;span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;&lt;/span&gt; */</code></pre>
 
-<p>A flat blue bar, no lines between the header lines, and grey labels. The search and &#8943; icons are white, so they show on the blue bar. Other apps use the same white pictures, so they're set in the core, under <a href="core-css.html#s3-21">Icon Pictures</a>.</p>
+<p>A flat blue bar, no lines between the header lines, and grey labels. The search and &#8943; icons are white, so they show on the blue bar. Other apps use the same white pictures, so they're set in the core, under <a href="core-css.html#s3-26">Icon Pictures</a>.</p>
 
 <p>The icons sit inside the title bar and button spans, so the plain email window module has these to space them out:</p>
 
@@ -938,7 +1003,7 @@
 
 </details>
 
-<h4 id="s23-7-3">23.7.3 Outlook App 2015-18</h4>
+<h4 id="s24-7-3">24.7.3 Outlook App 2015-18</h4>
 
 <pre><code>#workskin .mob.mail.ol15 { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
 #workskin .mob.mail.ol15 .mail-header { border-bottom: 1px solid #e1e1e1; background: #f8f8f8; color: #000000; text-align: center; }
@@ -954,7 +1019,7 @@
 
 </details>
 
-<h4 id="s23-7-4">23.7.4 Outlook App 2018 On</h4>
+<h4 id="s24-7-4">24.7.4 Outlook App 2018 On</h4>
 
 <pre><code>#workskin .mob.mail.ol18 { font-family: "Segoe UI", Roboto, Arial, sans-serif; }
 #workskin .mob.mail.ol18 .mail-header { background: #0078d4; color: #ffffff; }
@@ -977,7 +1042,7 @@
 
 </details>
 
-<h4 id="s23-7-5">23.7.5 Outlook Replies and Attachments</h4>
+<h4 id="s24-7-5">24.7.5 Outlook Replies and Attachments</h4>
 
 <pre><code>/* Outlook puts a line across above the earlier email, not down the side */
 #workskin .mob.mail.ol12 .quote,
@@ -991,7 +1056,7 @@
 
 <p>The last part gives each look its own colours for the email being replied to and the attachments. Every Outlook look swaps the bar for a line across the top.</p>
 
-<h3 id="s23-8">23.8 Window Size</h3>
+<h3 id="s24-8">24.8 Window Size</h3>
 
 <pre><code>#workskin .mob.mail.window { width: 380px; min-width: 75%; max-width: 100%; }
 
@@ -1016,7 +1081,7 @@
 
 </details>
 
-<h3 id="s23-9">23.9 Links</h3>
+<h3 id="s24-9">24.9 Links</h3>
 
 <pre><code>#workskin .gm .fake-link, #workskin .gm a:not(.tl) { color: #1a0dab; }
 
@@ -1024,7 +1089,7 @@
 
 <p>Gmail's links are Google's dark blue, and the email window uses a brighter blue to match the attachments.</p>
 
-<h3 id="s23-10">23.10 Scrolling</h3>
+<h3 id="s24-10">24.10 Scrolling</h3>
 
 <pre><code>#workskin .mail .mail-body {
   display: block;
@@ -1055,13 +1120,13 @@
 
 </details>
 
-<h3 id="s23-11">23.11 Dark Theme</h3>
+<h3 id="s24-11">24.11 Dark Theme</h3>
 
-<p>The dark theme follows Gmail's own dark mode for the plain window and Gmail (Hotmail, Yahoo Mail and Outlook have their own, above): a dark grey card (<code>#202124</code>) with light text, darker lines and chips, grey small print and a lighter blue for links (<code>#8ab4f8</code>). The email window's title bar goes almost black.</p>
+<p>The plain window's dark theme borrows Gmail's dark colours (Hotmail, Yahoo Mail and Outlook have their own, above): a dark grey card (<code>#202124</code>) with light text, darker lines and chips, grey small print and a lighter blue for links (<code>#8ab4f8</code>). The email window's title bar goes almost black.</p>
 
-<p>Gmail's own dark mode is a little different: the box behind the emails goes a dark purple-grey (<code>#201f27</code>), each email's card goes nearly black (<code>#151419</code>), and the Reply and Forward pills turn pale with dark words. Every icon swaps for a white one, apart from the ones on the pale pills, which go black.</p>
+<p>Gmail itself goes a step further: the box behind the emails goes a dark purple-grey (<code>#201f27</code>), each email's card goes nearly black (<code>#151419</code>), and the Reply and Forward pills turn pale with dark words. Every icon swaps for a white one, apart from the ones on the pale pills, which go black.</p>
 
-<h3 id="s23-12">23.12 Taking Parts Out</h3>
+<h3 id="s24-12">24.12 Taking Parts Out</h3>
 
 <p>If you only use one kind of email, you only need that module:</p>
 

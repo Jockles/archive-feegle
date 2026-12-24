@@ -2,13 +2,13 @@
 
 <!-- contents -->
 
-<p>This chapter goes through the CSS for the iMessage chats in the last chapter. It's the simplest of the modules, so it's a good one to learn from: every other module is built the same way, just with more parts.</p>
+<p>This chapter goes through the CSS for the iMessage chats in the <a href="imessage.html">iMessage</a> chapter. It's the simplest of the modules, so it's a good one to learn from: every other module is built the same way, just with more parts.</p>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
 <h3>Getting the CSS</h3>
 
-<p>The iMessage CSS is here: <a href="css/imessage.css">jockles.com/fic/megaskin/css/imessage.css</a>. It needs the core CSS too, so paste the <a href="core-css.html">core</a> into your work skin first and this underneath it.</p>
+<p>The iMessage CSS is here: <a href="css/imessage.css">jockles.com/fic/megaskin/css/imessage.css</a>. It needs the core CSS too, so paste the core into your work skin first (see <a href="core-css.html#heading">Getting the CSS</a> in The Core CSS) and this underneath it.</p>
 
 <h3>How the Module is Laid Out</h3>
 
@@ -132,7 +132,7 @@
 <ul>
   <li><code>display: flex</code> lines the + button and the box up in a row, and <code>align-items: center</code> centres them against each other.</li>
   <li><code>flex: none</code> keeps the + button the same size, and <code>flex: 1</code> lets the box take up all the room that's left.</li>
-  <li>The microphone is pinned inside the right end of the box, the same way as a tapback. <code>top: 50%</code> with <code>translateY(-50%)</code> is the usual way to centre something from top to bottom: move its top edge halfway down, then move it back up by half its own height.</li>
+  <li>The microphone is pinned inside the right end of the box, the same way as a tapback (see <a href="#heading">Tapbacks</a>, below). <code>top: 50%</code> with <code>translateY(-50%)</code> is the usual way to centre something from top to bottom: move its top edge halfway down, then move it back up by half its own height.</li>
   <li>The extra padding on the right of the box (<code>2.4em</code>) leaves room for the microphone, so the word never runs under it.</li>
 </ul>
 
@@ -244,6 +244,74 @@
 #workskin .imsg .imsg-edited-in { text-align: left; margin: 0.1em 0 0.4em 0.4em; }</code></pre>
 
 <p>It's the same small print as the status line, but in Apple's blue (<code>#0a84ff</code>), which shows up on both light and dark chats. <code>imsg-edited-in</code> is the left-hand version, under a message from the other person.</p>
+
+<h4>Replies</h4>
+
+<pre><code>/* the message being replied to: an outlined bubble with grey words, on its sender's side */
+#workskin .imsg p.quote.in,
+#workskin .imsg p.quote.out {
+  max-width: 65%;
+  margin: 0.4em 0 0.15em;
+  padding: 0.35em 0.75em;
+  border: 1px solid #d1d1d6;
+  border-radius: 18px;
+  background: none;
+  color: #8e8e93;
+  font-size: 0.85em;
+}
+
+#workskin .imsg p.quote.in { margin-right: auto; }
+
+#workskin .imsg p.quote.out { margin-left: auto; }
+
+/* the box round the reply, with room for the line on the quote's side */
+#workskin .imsg div.imsg-thread.in,
+#workskin .imsg div.imsg-thread.out {
+  position: relative;
+  margin: 0;
+  padding: 0.1em 0 0 1.6em;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+
+#workskin .imsg div.imsg-thread.out { padding: 0.1em 1.6em 0 0; }
+
+/* the curve ends level with the middle of the last reply (of a one-line bubble), pointing at it */
+#workskin .imsg .imsg-thread::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 1.27em;
+  left: 0.6em;
+  width: 0.85em;
+  border-left: 3px solid #e5e5ea;
+  border-bottom: 3px solid #e5e5ea;
+  border-bottom-left-radius: 1em;
+}
+
+#workskin .imsg .imsg-thread.out::before {
+  left: auto;
+  right: 0.6em;
+  border-left: 0;
+  border-right: 3px solid #e5e5ea;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 1em;
+}</code></pre>
+
+<p>The line is the box's <code>::before</code>: a left border and a bottom border with one rounded corner make the curve. It runs from the top of the box to <code>1.27em</code> above the bottom, so it ends level with the middle of the last reply and leaves no gap below it. <code>out</code> flips it to the right. In dark mode the line is <code>#636366</code>.</p>
+
+<p>The small "Ilya replied" line is in the core, shared with WhatsApp. On the left it starts where a name line does:</p>
+
+<pre><code>#workskin .imsg .reply,
+#workskin .wa .reply {
+  margin: 0.5em 0.6em 0.1em 0.6em;
+  font-size: 0.75em;
+  opacity: 0.65;
+}
+
+/* a reply line on the left starts where a name line does */
+#workskin .imsg .reply:not(.out) { margin-left: 0.84em; }</code></pre>
 
 <h4>Tapbacks</h4>
 
@@ -422,7 +490,11 @@
 
 <h3>Pictures</h3>
 
-<pre><code>#workskin .imsg .msg.gallery { width: 55%; padding: 0.2em; }
+<pre><code>#workskin .imsg .msg.gallery { padding: 0.2em; }
+
+#workskin .imsg .msg.msg.gallery { padding-left: 0.8em; padding-right: 0.8em; }
+
+#workskin .imsg .msg.gallery &gt; .photos { margin-left: -0.6em; margin-right: -0.6em; }
 
 #workskin .imsg .photos { border-radius: 15px; }
 
@@ -432,12 +504,14 @@
 
 #workskin .imsg .photos.one .photo .img-desc { padding: 2.3em 0.8em; }</code></pre>
 
-<p>The picture grid itself is shared by every chat app and lives in Core, under Chat Photos. These rules only give it the iMessage look: a picture bubble is a fixed <code>55%</code> of the chat wide, whatever size the picture is, and the picture fills it. A description gets lots of padding so it's about the size of a photo.</p>
+<p>The picture grid itself is shared by every chat app and lives in the core (see <a href="core-css.html#heading">Chat Photos</a>). These rules only give it the iMessage look: a picture bubble is as wide as the longest message can be, whatever size the picture is (see <a href="core-css.html#heading">Picture and Video Messages</a>), and the picture fills it. The second and third rules give it the same side padding as a text bubble and pull the picture out over it, so it's as wide as the widest text bubble. A description gets lots of padding so it's about the size of a photo.</p>
 
 <details>
 <summary>Options: bigger or smaller pictures</summary>
 
-<p>Change the <code>55%</code> in the first rule. Anything over <code>75%</code> is held back by <code>max-width</code> in the bubble rule, so raise that as well if you want a picture wider than that.</p>
+<p>Pictures stop at the <code>75%</code> <code>max-width</code> in the bubble rule, so raise that for bigger pictures (it makes text bubbles wider too). For smaller pictures only, add a width that beats the core's:</p>
+
+<pre><code>#workskin .imsg .msg.msg.msg.gallery { width: 55%; }</code></pre>
 
 </details>
 

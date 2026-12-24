@@ -23,22 +23,22 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Megaskin Fic-Builder">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=62d8c9f1">
+  <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
   <script src="wide.js?v=1"></script>
-  <link rel="stylesheet" href="megaskin.css?v=cbc89121">
-  <link rel="stylesheet" href="css/example-profiles.css?v=b331020f" id="fb-examples-file">
+  <link rel="stylesheet" href="megaskin.css?v=1976f39c">
+  <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="fb-examples-file">
   <style id="fb-examples"></style>
   <link rel="stylesheet" href="tutorial.css?v=17">
   <style id="fb-live"></style>
   <style>
     main { max-width: 1400px; }
-    .fb { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+    .fb-page { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
     .fb-edit { flex: 1 1 460px; min-width: 0; }
     .fb-out { flex: 1 1 380px; min-width: 0; position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; }
-    @media (min-width: 1100px) { html.wide .fb { gap: 32px; } html.wide .fb-edit { flex: 3 1 460px; } html.wide .fb-out { flex: 2 1 380px; } }
-    .fb fieldset { border: 1px solid var(--rule, #ccc); border-radius: 6px; margin: 0 0 16px; padding: 10px 14px 12px; min-width: 0; }
-    .fb legend { font-weight: bold; padding: 0 4px; }
+    @media (min-width: 1100px) { html.wide .fb-page { gap: 32px; } html.wide .fb-edit { flex: 3 1 460px; } html.wide .fb-out { flex: 2 1 380px; } }
+    .fb-page fieldset { border: 1px solid var(--rule, #ccc); border-radius: 6px; margin: 0 0 16px; padding: 10px 14px 12px; min-width: 0; }
+    .fb-page legend { font-weight: bold; padding: 0 4px; }
     /* the Translation, Easter egg and Fake link bar stays at the top while you scroll the chats, and a box you click in scrolls to just under it */
     .fb-marks { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 -14px 10px; padding: 6px 14px; background: var(--page, #fff); border-bottom: 1px solid var(--rule, #ccc); }
     .fb-marks .hint { margin: 0; }
@@ -55,15 +55,18 @@
     .fb-more-fmt .hint { margin: 4px 0; }
     #fb-tl-start { width: 6em; margin-right: 4px; }
     #fb-blocks :is(input, textarea, select, .fb-rte) { scroll-margin-top: 5.5rem; }
-    .fb label { display: block; margin: 6px 0 2px; font-size: 0.9em; }
-    .fb label.ck { display: inline-block; margin-right: 10px; }
-    .fb .tut-row > label.ck { margin-right: 0; } /* the ? sits right beside its tick */
-    .fb .tut-row { margin-right: 10px; }
-    .fb input[type=text], .fb input[type=url], .fb select, .fb textarea { width: 100%; box-sizing: border-box; padding: 5px 7px; font: inherit; }
-    .fb input[type=color] { width: 3em; height: 2em; padding: 0; vertical-align: middle; }
-    .fb textarea { font-size: 0.95em; }
-    .fb .hint { font-size: 0.8em; color: var(--muted, #6b6b6b); margin: 6px 0 2px; } /* a colour, not see-through, so a ? in it pops up solid */
-    .fb button { font: inherit; padding: 3px 9px; cursor: pointer; }
+    .fb-page label { display: block; margin: 6px 0 2px; font-size: 0.9em; }
+    .fb-page label.ck { display: inline-block; margin-right: 10px; }
+    .fb-page .tut-row > label.ck { margin-right: 0; } /* the ? sits right beside its tick */
+    .fb-page .tut-row { margin-right: 10px; }
+    .fb-page input[type=text], .fb-page input[type=url], .fb-page select, .fb-page textarea { width: 100%; box-sizing: border-box; padding: 5px 7px; font: inherit; }
+    .fb-page input[type=color] { width: 3em; height: 2em; padding: 0; vertical-align: middle; }
+    .fb-page textarea { font-size: 0.95em; }
+    .fb-page .hint { font-size: 0.8em; color: var(--muted, #6b6b6b); margin: 6px 0 2px; } /* a colour, not see-through, so a ? in it pops up solid */
+    .fb-page .hint.fb-warn { color: #b3261e; font-weight: bold; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fb-page .hint.fb-warn { color: #ff8a80; } }
+    :root[data-theme="dark"] .fb-page .hint.fb-warn { color: #ff8a80; }
+    .fb-page button { font: inherit; padding: 3px 9px; cursor: pointer; }
     .fb-row { display: flex; gap: 6px; align-items: center; }
     .fb-row > input, .fb-row > select { flex: 1 1 10em; min-width: 0; }
     .fb-acct > .fb-row { flex-wrap: wrap; } /* lists of boxes (pictures, buttons) wrap, so nothing is cut off and the x stays in view */
@@ -84,11 +87,10 @@
     .fb-del-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
     .fb-del-btns button { font: inherit; padding: 4px 12px; cursor: pointer; }
     .fb-del .fb-danger { background: var(--header); color: var(--header-text); border: 1px solid var(--header); }
-    .fb summary { cursor: pointer; font-size: 0.9em; }
-    .fb #workskin summary { font-size: inherit; } /* the preview keeps the skin's own sizes */
+    .fb-page summary:not(:where(#workskin summary)) { cursor: pointer; font-size: 0.9em; } /* not the preview's: it keeps the skin's own sizes and cursors */
     .fb-swatch { display: inline-block; width: 1.2em; height: 1.2em; border-radius: 50%; vertical-align: middle; margin-left: 4px; }
     .fb-radios { display: inline-flex; flex-wrap: wrap; gap: 0 8px; }
-    .fb .fb-radios label.ck { margin: 0; white-space: nowrap; }
+    .fb-page .fb-radios label.ck { margin: 0; white-space: nowrap; }
     .fb-swatch.fb-wall { width: 2.4em; height: 1.6em; border-radius: 4px; border: 1px solid var(--rule, #ccc); }
     /* the parts of a profile, each under its own heading that opens on its own */
     .fb-sec { margin: 8px 0; padding: 2px 0 4px; border-top: 1px solid rgba(128,128,128,0.35); }
@@ -110,10 +112,10 @@
     .fb-app-f label:not(.ck), .fb-app-f .tut-lab, .fb-lab { display: block; margin: 4px 0 2px; font-size: 0.9em; }
     .fb-app-f .tut-lab label { display: inline; }
     .fb-app-more { padding: 0 0 6px; }
-    .fb .fb-app-f .fb-row { flex-wrap: nowrap; align-items: center; }
-    .fb .fb-app-f .fb-row > input[type=text] { flex: 1 1 auto; min-width: 0; }
-    .fb .fb-app-f .fb-row > input[type=color] { flex: 0 0 3em; }
-    .fb .fb-h { font-size: 1.45em; margin: 14px 0 4px; }
+    .fb-page .fb-app-f .fb-row { flex-wrap: nowrap; align-items: center; }
+    .fb-page .fb-app-f .fb-row > input[type=text] { flex: 1 1 auto; min-width: 0; }
+    .fb-page .fb-app-f .fb-row > input[type=color] { flex: 0 0 3em; }
+    .fb-page .fb-h { font-size: 1.45em; margin: 14px 0 4px; }
     .fb-group { border-left: 3px solid var(--rule, #ccc); padding: 0 0 2px 8px; margin: 8px 0; }
     .fb-group > summary { padding: 3px 0; }
     .fb-group[open] > summary { margin-bottom: 2px; font-weight: bold; }
@@ -129,6 +131,8 @@
     .fb-block { border: 1px solid var(--box-edge, #bbb); border-radius: 6px; padding: 8px 10px; margin: 0 0 14px; }
     .fb-bhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
     .fb-fold { background: none; border: 0; padding: 2px 0; font: inherit; color: inherit; cursor: pointer; text-align: left; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* the box's name is always whole, on two lines if it has to be: only the snippet after it is cut short */
+    .fb-fold b { white-space: normal; }
     .fb-tools { display: inline-flex; gap: 3px; flex: none; }
     .fb-msgs { list-style: none; padding: 0; margin: 10px 0; }
     .fb-msg { margin: 0 0 5px; padding: 4px 6px; border-radius: 6px; background: var(--box-fill, #f4f8f7); border-left: 4px solid #8a9a9a; }
@@ -144,6 +148,17 @@
     .fb-fmt { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 6px; }
     .fb-emoji { flex: 0 0 5em !important; }
     .fb-extras { padding: 4px 2px 2px; }
+    .fb-kinds { display: grid; grid-template-columns: 5.5em 1fr; align-items: start; margin: 4px 0; }
+    .fb-page .fb-kinds > .hint { margin: 0; line-height: 30px; }
+    .fb-kinds label.ck, .fb-kinds .tut-row { display: inline-flex; align-items: center; min-height: 30px; margin: 0 14px 0 0; vertical-align: top; }
+    .fb-kinds label.ck > input { margin: 0 5px 0 0; }
+    .fb-kinds .tut-row > label.ck { margin: 0 4px 0 0; }
+    .fb-page .fb-kinds .fb-radios { gap: 0; vertical-align: top; } .fb-page .fb-kinds .fb-radios label.ck { margin: 0 14px 0 0; }
+    .fb-kinds .fb-row > select { flex: 1; min-width: 0; }
+    .fb-row > .fb-type { flex: 1; margin: 0; align-self: center; padding: 0 4px; }
+    .fb-textcol { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .fb-page .fb-textcol > * { flex: none; width: 100%; box-sizing: border-box; }
+    .fb-page .fb-textcol > .fb-cap { margin: 2px 0 0 4px; }
     .fb-script { border-top: 1px dashed var(--rule, #ccc); padding-top: 6px; }
     .fb-story-label { max-width: 20em; }
     .fb-rte-bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 4px 0; }
@@ -172,15 +187,15 @@
     .fb-files { border-collapse: collapse; width: 100%; }
     .fb-files th { text-align: left; font-weight: normal; font-size: 1.1em; padding: 4px 12px 4px 0; width: 14em; vertical-align: middle; }
     .fb-files td { padding: 4px 0; }
-    .fb .fb-files th label { font-size: inherit; margin: 0; display: inline; }
-    .fb .fb-nowrap { display: flex; gap: 6px; }
-    .fb .fb-nowrap select { flex: 1; width: auto; min-width: 0; }
+    .fb-page .fb-files th label { font-size: inherit; margin: 0; display: inline; }
+    .fb-page .fb-nowrap { display: flex; gap: 6px; }
+    .fb-page .fb-nowrap select { flex: 1; width: auto; min-width: 0; }
     /* the three example lists side by side, each with a square + to load it; one under another on phones */
-    .fb .fb-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
-    .fb .fb-ex-h { display: block; font-size: 1.1em; margin: 6px 0 4px; }
-    .fb .fb-examples label { display: block; font-size: 0.85em; margin: 0 0 2px; }
-    .fb .fb-plus { flex: none; width: 2em; height: 2em; padding: 0; font-weight: bold; line-height: 1; }
-    @media (max-width: 900px) { .fb .fb-examples { grid-template-columns: minmax(0, 1fr); } }
+    .fb-page .fb-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+    .fb-page .fb-ex-h { display: block; font-size: 1.1em; margin: 6px 0 4px; }
+    .fb-page .fb-examples label { display: block; font-size: 0.85em; margin: 0 0 2px; }
+    .fb-page .fb-plus { flex: none; width: 2em; height: 2em; padding: 0; font-weight: bold; line-height: 1; }
+    @media (max-width: 900px) { .fb-page .fb-examples { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 600px) { .fb-files, .fb-files tbody, .fb-files tr, .fb-files th, .fb-files td { display: block; width: auto; padding: 2px 0; } .fb-files th { padding-top: 8px; } }
     /* phones: rows wrap, and each box or menu gets a line of its own */
     @media (max-width: 600px) {
@@ -192,8 +207,8 @@
       /* with Help text off, a box with a ? after it leaves room for the ? on its line */
       html:not(.help-on) .fb-row > :is(input, select, textarea):has(+ .tut-help) { flex-basis: calc(100% - 30px); }
       .fb-grid3 { grid-template-columns: 1fr; }
-      .fb .fb-row > label:not(.ck) { margin-top: 8px; }
-      .fb label.ck { margin: 4px 14px 4px 0; }
+      .fb-page .fb-row > label:not(.ck) { margin-top: 8px; }
+      .fb-page label.ck { margin: 4px 14px 4px 0; }
     }
     .fb-preview { border: 1px dashed var(--rule, #ccc); padding: 10px; border-radius: 6px; }
     @media (max-width: 860px) { .fb-out { position: static; max-height: none; } }
@@ -237,23 +252,30 @@
   <div class="tut-intro">
     <div>
     <p>This is a WYSIWYG (what you see is what you get) helper for building the skinned HTML for your chats: add your characters, type the messages, and pick the extras you want. The preview shows it with the default megaskin as you go, and when you're done you can copy all the HTML in one go. It's only a shortcut. Everything it makes is the same HTML the tutorial teaches, so you can still change any of it by hand afterwards, and you don't have to use it at all if you don't want to, or if it ever breaks.</p>
+    <p>Because this is all just HTML and CSS, there are lots of combinations you could put together by hand that the Fic Builder won't let you make. I've only given it the options the real apps have, so whatever it builds looks like something you'd really see. If you want something the apps don't do, the <a href="index.html">tutorial</a> shows every part (start with <a href="core.html">Core</a>), and through manual editing of the HTML all things are possible (or at least, many more things are possible).</p>
     <p>Nothing you type leaves your browser. Your work is kept in this browser until you clear it, and you can download it as files to carry on somewhere else.</p>
     <p><strong>Save your work often - either by downloading it or copying the code elsewhere!</strong> If you clear your browser's cache or history without saving your HTML and CSS first, everything you've made here is gone for good. Browsers can also crash or tidy up their storage on their own, so save a copy of anything you're working on regularly. There is no way to recover any lost work.</p>
     </div>
     <aside class="tut-box">
       <p><button type="button" class="tut-btn" data-tutorial>Tutorial</button> <button type="button" class="tut-btn" data-helptext>Help text</button></p>
-      <p>New here? 'Tutorial' walks you through making a simple text chat, step by step. 'Help text' shows a short explanation under every box. Without it, hover over or tap any ? to see the help for that box. You can have either one on, or both.</p>
+      <p>New here? 'Tutorial' walks you through making a short text chat, step by step. 'Help text' shows a short explanation under every box. Without it, hover over or tap any ? to see the help for that box. You can have either one on, or both.</p>
     </aside>
   </div>
 
-  <div class="fb">
+  <div class="fb-page">
     <form class="fb-edit" autocomplete="off" onsubmit="return false">
       <fieldset>
         <legend>Your work <span class="tut-help" tabindex="0"><span>'Download' saves your work, and 'Open' carries on from it. Pick an example and press + to load it. 'Start a new one' clears it all.</span></span></legend>
         <table class="fb-files">
-          <tr><th>Download</th><td><button type="button" data-act="save-html">Download the HTML</button> <button type="button" data-act="save-skin">Download the CSS</button> <button type="button" data-act="save-css">Download the profiles</button><p class="hint">'Download the CSS' is a whole work skin with just what your chats use. 'Download the profiles' is your characters only. For a skin with other apps too, use the <a href="skin-builder.html">Skin Builder</a>.</p></td></tr>
+          <tr><th>Download</th><td><button type="button" data-act="save-html">Download the HTML</button> <button type="button" data-act="save-skin">Download the skin CSS</button> <button type="button" data-act="save-css">Download the profile CSS</button><p class="hint">'Download the skin CSS' is a whole work skin with just what your chats use. 'Download the profile CSS' is your characters only. For a skin with other apps too, use the <a href="skin-builder.html">Skin Builder</a>.</p></td></tr>
           <tr><th><label for="fb-open-html">Open an HTML file</label></th><td><input type="file" id="fb-open-html" accept=".html,.htm,text/html"></td></tr>
           <tr><th><label for="fb-open-css">Open a CSS file</label></th><td><input type="file" id="fb-open-css" class="fb-open-css" accept=".css,text/css,text/plain"></td></tr>
+          <tr><td colspan="2"><details id="fb-names"><summary>File names</summary>
+            <p class="hint">What 'Download the HTML' and 'Download the profile CSS' call their files. Opening a file fills its name in. Leave a box empty for the usual name.</p>
+            <div class="fb-grid"><div><label for="fb-name-html">HTML file</label><input type="text" id="fb-name-html" placeholder="megaskin-chats.html"></div>
+            <div><label for="fb-name-css">CSS file (profiles)</label><input type="text" id="fb-name-css" placeholder="megaskin-profiles.css"></div></div>
+          </details></td></tr>
+          <tr><td colspan="2"><label class="ck fb-stars-tick"><input type="checkbox" id="fb-dark-default"> Default to dark mode</label> <span class="tut-help" tabindex="0"><span>Every chat or app box you add starts in dark mode. Boxes already here keep their own setting. Looks with no dark mode stay light.</span></span></td></tr>
           <tr><td colspan="2"><span class="fb-ex-h">Load an example</span><div class="fb-examples">
             <div><label for="fb-ex-feed">Feeds and posts</label><div class="fb-nowrap"><select id="fb-ex-feed"></select><button type="button" class="fb-plus" data-act="example:feed" aria-label="Load this feed or post">+</button></div></div>
             <div><label for="fb-ex-chat">Chats and messages</label><div class="fb-nowrap"><select id="fb-ex-chat"></select><button type="button" class="fb-plus" data-act="example:chat" aria-label="Load this chat">+</button></div></div>
@@ -262,12 +284,12 @@
           <tr><th><label for="fb-tl-start">How many translations are in your work before this set?</label></th><td><input type="number" id="fb-tl-start" min="0" step="1" value="0" inputmode="numeric"><span class="tut-help" tabindex="0"><span>If earlier chapters have translations or easter eggs, put how many, so the numbers carry on. Opening or pasting HTML fills this in.</span></span></td></tr>
           <tr><th>Start again</th><td><button type="button" data-act="new">Start a new one</button></td></tr>
         </table>
-        <p class="hint">The HTML file can be opened here again to carry on editing your chats. The profiles file has every profile you've used, pasted or made here, so you can open it for the next chapter. It isn't the whole skin: that's 'Download the CSS'.</p>
+        <p class="hint">The HTML file can be opened here again to carry on editing your chats. The profiles file has every profile you've used, pasted or made here, so you can open it for the next chapter. It isn't the whole skin: that's 'Download the skin CSS'.</p>
       </fieldset>
 
       <fieldset>
         <legend>1. Cast <span class="tut-help" tabindex="0"><span>You don't need to add everyone here: anyone named in a 'Type or paste messages' box is added for you. Press a name to fold their box.</span></span></legend>
-        <p class="hint">Everyone who sends a message. One-offs are written straight into the chat, so they need no CSS. Profiles keep a character the same in every chat and every app, and the profile CSS goes into your work skin (see <a href="core.html#character-profiles">Character Profiles</a>). The example profiles are already in the skin.</p>
+        <p class="hint">Everyone who sends a message. One-offs are written straight into the chat, so they need no CSS. Profiles keep a character the same in every chat and every app, and the profile CSS goes into your work skin (see <a href="core.html#character-profiles">Character Profiles</a>, or <a href="building-a-profile.html">Building a Profile</a> for every option). 'Copy the skin CSS' puts in every profile your chats use, example ones too.</p>
         <p class="hint">For an easier way to make a full character profile, with every option and a preview of it in every app, use the <a href="profile-maker.html">Profile Maker</a>. Then paste or open its CSS here with "+ Add existing profiles".</p>
         <div id="fb-cast"></div>
         <p id="fb-cast-btns"><button type="button" data-act="cast-add">+ Add a character</button>
@@ -284,10 +306,10 @@
         <legend>2. Chats and posts</legend>
         <p class="hint">Each chat or post has its own settings, a list of messages (or tweets, or comments), and a box to type or paste lots of them at once.</p>
         <div class="fb-marks" role="toolbar" aria-label="Bold, italics, translation, easter egg and fake link"><span class="hint">Select some words in any box, then:</span>
-          <span><button type="button" data-act="fmt:bold" aria-label="Bold" title="Bold"><b>B</b></button> <button type="button" data-act="fmt:ital" aria-label="Italics" title="Italics"><i>I</i></button> <button type="button" data-act="fmt:tl" aria-label="Translation: what the words mean" title="Translation: what the words mean">Translation</button> <button type="button" data-act="fmt:egg" aria-label="Easter egg: words hidden behind them" title="Easter egg: words hidden behind them">Easter egg</button> <button type="button" data-act="fmt:link" aria-label="Fake link: looks like a link, goes nowhere" title="Fake link: looks like a link, goes nowhere">Fake link</button><span class="tut-help" tabindex="0"><span>Select words in any box, then press a button. Readers hover over or tap to see translations and easter eggs. <a href="#fb-more-fmt" class="fb-more-link">More formatting help</a></span></span></span><span class="fb-stars-tick"><label><input type="checkbox" id="fb-stars" checked> Use markdown shortcuts</label><span class="tut-help" tabindex="0"><span>*italics* **bold** __underline__ ~~cross out~~. Type \ before a symbol to keep it. Untick to keep symbols as typed.</span></span></span><span class="hint" id="fb-marks-note" role="status"></span></div>
+          <span><button type="button" data-act="fmt:bold" aria-label="Bold" title="Bold"><b>B</b></button> <button type="button" data-act="fmt:ital" aria-label="Italics" title="Italics"><i>I</i></button> <button type="button" data-act="fmt:tl" aria-label="Translation: what the words mean" title="Translation: what the words mean">Translation</button> <button type="button" data-act="fmt:egg" aria-label="Easter egg: words hidden behind them" title="Easter egg: words hidden behind them">Easter egg</button> <button type="button" data-act="fmt:link" aria-label="Fake link: looks like a link, goes nowhere" title="Fake link: looks like a link, goes nowhere">Fake link</button><span class="tut-help" tabindex="0"><span>Select words in any box, then press a button. Readers hover over or tap to see translations and easter eggs. <a href="#fb-more-fmt" class="fb-more-link">More formatting help</a></span></span></span><span class="fb-stars-tick"><label><input type="checkbox" id="fb-stars" checked> Use markdown shortcuts</label><span class="tut-help" tabindex="0"><span>*italics* **bold** __underline__ ~~cross out~~. Type \ before a symbol to keep it. Untick to keep symbols as typed.</span></span></span><span class="fb-stars-tick"><label><input type="checkbox" id="fb-shorts" checked> Use translation and link shortcuts</label><span class="tut-help" tabindex="0"><span>[[shown|meaning]] {{shown|hidden}} &lt;&lt;fake link&gt;&gt;. Untick to keep them as typed: the buttons then put the HTML in, and the box says what it holds.</span></span></span><span class="hint" id="fb-marks-note" role="status"></span></div>
         <details class="fb-more-fmt" id="fb-more-fmt">
           <summary>More formatting help</summary>
-          <p class="hint">The first five need 'Use markdown shortcuts' ticked. The tags always work.</p>
+          <p class="hint">The first four need 'Use markdown shortcuts' ticked, and the last three need 'Use translation and link shortcuts' ticked. The tags always work, and so do the buttons.</p>
           <table>
             <thead><tr><th scope="col">You type</th><th scope="col">You get</th></tr></thead>
             <tbody>
@@ -295,7 +317,7 @@
               <tr><td><code>**words**</code></td><td><b>bold</b></td></tr>
               <tr><td><code>__words__</code></td><td><u>underline</u></td></tr>
               <tr><td><code>~~words~~</code></td><td><s>crossed out</s></td></tr>
-              <tr><td><code>\*</code> <code>\_</code> <code>\~</code></td><td>a real * _ or ~</td></tr>
+              <tr><td><code>\*</code> <code>\_</code> <code>\~</code></td><td>a real * _ or ~ (only needed with markdown shortcuts on: with them off, just type * _ ~)</td></tr>
               <tr><td><code>&lt;i&gt;</code> or <code>&lt;em&gt;</code></td><td><i>italics</i></td></tr>
               <tr><td><code>&lt;b&gt;</code> or <code>&lt;strong&gt;</code></td><td><b>bold</b></td></tr>
               <tr><td><code>&lt;u&gt;</code></td><td><u>underline</u></td></tr>
@@ -304,6 +326,7 @@
               <tr><td><code>[[shown|meaning]]</code></td><td>a translation (the shown words can't have ] or |)</td></tr>
               <tr><td><code>{{shown|hidden}}</code></td><td>an easter egg (the shown words can't have } or |)</td></tr>
               <tr><td><code>&lt;&lt;words&gt;&gt;</code></td><td>a fake link</td></tr>
+              <tr><td colspan="2">With 'Use translation and link shortcuts' off, [[ {{ and &lt;&lt; stay as you typed them. The Translation, Easter egg and Fake link buttons still work: they put the HTML in the box (like <code>&lt;span class="fake-link"&gt;words&lt;/span&gt;</code>), and a grey line under the box says what it holds.</td></tr>
             </tbody>
           </table>
           <p class="hint">Close every tag, like &lt;i&gt;words&lt;/i&gt;. Any other tag shows just as you typed it.</p>
@@ -311,7 +334,7 @@
         </details>
         <div id="fb-blocks"></div>
         <div class="fb-add">
-          <p class="fb-add-story"><button type="button" class="fb-plus" data-act="add:text" aria-label="Add story text">+</button> Story text <span class="tut-help" tabindex="0"><span>A simple box for the story between the chats: paragraphs, bold and italics. Handy for checking the whole chapter.</span></span></p>
+          <p class="fb-add-story"><button type="button" class="fb-plus" data-act="add:text" aria-label="Add story text">+</button> Story text <span class="tut-help" tabindex="0"><span>A plain box for the story between the chats: paragraphs, bold and italics. Handy for checking the whole chapter.</span></span></p>
           <p class="tut-lab"><span class="fb-ex-h">Add a chat or post</span><span class="tut-help" tabindex="0"><span>Pick the app, the kind of chat or post, and the look, then press +. The arrows on each one move it up or down.</span></span></p>
           <div class="fb-adder">
             <div><label for="fb-add-app">App</label><select id="fb-add-app"></select></div>
@@ -328,11 +351,13 @@
       <h3>Preview <span class="tut-help" tabindex="0"><span>This is how your chats look with the default megaskin. It changes as you type.</span></span></h3>
       <div class="fb-preview"><div id="workskin"></div></div>
 
-      <h3>3. Copy <span class="tut-help" tabindex="0"><span>'Copy the HTML' copies it all, ready for AO3. Paste a chapter's HTML here to edit its chats (add profiles first). The <a href="index.html">tutorial</a> shows where each goes.</span></span></h3>
+      <h3>3. Copy <span class="tut-help" tabindex="0"><span>'Copy the HTML' copies all your chats. On AO3, open your chapter, switch to the HTML tab (not Rich Text) and paste it in.</span></span></h3>
       <p id="fb-copy"><button type="button" data-act="copy-html">Copy the HTML</button></p>
+      <p class="hint">On AO3, open your chapter, switch to the HTML tab and paste this where you want it. You can also paste a chapter's HTML in this box to edit its chats (add your profiles first).</p>
       <textarea id="fb-html" aria-label="HTML" spellcheck="false"></textarea>
       <p class="hint" id="fb-html-status" role="status"></p>
-      <p id="fb-skin"><button type="button" data-act="copy-skin">Copy the CSS</button> <button type="button" data-act="save-skin">Download the CSS</button> <span class="tut-help" tabindex="0"><span>A work skin with only what your chats use. Paste it into a work skin's CSS box on AO3. For every app, use the <a href="skin-builder.html">Skin Builder</a>.</span></span></p>
+      <p id="fb-skin"><button type="button" data-act="copy-skin">Copy the skin CSS</button> <button type="button" data-act="save-skin">Download the skin CSS</button> <span class="tut-help" tabindex="0"><span>A work skin with only what your chats use. Paste it into a work skin's CSS box on AO3. For every app, use the <a href="skin-builder.html">Skin Builder</a>.</span></span></p>
+      <p class="hint">Your chats need this too, or they'll be plain text. On AO3, go to your dashboard, then Skins, then My Work Skins, and create a new work skin. Give it a title, paste this into the CSS box and submit. Then, when you post or edit your chapter, pick it under Select Work Skin.</p>
       <p class="hint" id="fb-skin-status" role="status"></p>
       <p><button type="button" data-act="css-paste">Manually add profile</button> <span class="tut-help" tabindex="0"><span>This does the same as '+ Add existing profiles' under Cast.</span></span></p>
       <div id="fb-css-wrap">
@@ -348,15 +373,15 @@
 <footer>
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
-<script src="profile-css.js?v=43"></script>
-<script src="skin-css.js?v=2"></script>
+<script src="profile-css.js?v=51"></script>
+<script src="skin-css.js?v=4"></script>
 <script src="class-names.js?v=27"></script>
-<script src="fic-builder-examples.js?v=138"></script>
-<script src="fic-builder.js?v=377"></script>
+<script src="fic-builder-examples.js?v=148"></script>
+<script src="fic-builder.js?v=445"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
-  { title: "Make a simple text chat",
+  { title: "Make a short text chat",
     text: "<p>This walks you through making a text chat between two characters, one step at a time. For more about any box, hover over or tap its ?, or press <b>'Help text'</b> at the top of the page.</p><p>Press <b>'Next'</b> to start. You can close it any time with &times;, or make it smaller with &minus; to see more of the page.</p>" },
   { title: "Start with a blank page", target: ".fb-files",
     text: "<p>If there's anything here already, press <b>'Start a new one'</b> to clear it. Download anything you want to keep first!</p><p>If it's already empty, carry on.</p>" },
@@ -373,9 +398,9 @@ Tutorial([
   { title: "Look at the preview", target: ".fb-preview",
     text: "<p>The preview shows how your chat looks with the default megaskin. It changes as you type, so you can try things out and see what they do.</p>" },
   { title: "Copy it", target: "#fb-copy",
-    text: "<p>Happy with it? Press <b>'Copy the HTML'</b>. The <a href=\"index.html\">tutorial</a> explains where it goes.</p><p>Download your files too (at the top, under <b>'Your work'</b>), so you can carry on later.</p>" },
-  { title: "Copy the CSS", target: "#fb-skin",
-    text: "<p>Press <b>'Copy the CSS'</b> for a work skin with just what your chats use. On AO3, go to Dashboard &gt; Skins &gt; Create Work Skin, paste it into the CSS box and submit. Then pick it under Associations when you post.</p><p>Added a chat in another app? Copy it again, as the skin only has the apps you've used. That's it, you've made a chat!</p>" }
+    text: "<p>Happy with it? Press <b>'Copy the HTML'</b>. On AO3, open your chapter, switch to the <b>HTML</b> tab (not Rich Text), and paste it where you want the chat to go.</p><p>Download your files too (at the top, under <b>'Your work'</b>), so you can carry on later.</p>" },
+  { title: "Copy the skin CSS", target: "#fb-skin",
+    text: "<p>Press <b>'Copy the skin CSS'</b> for a work skin with just what your chats use. On AO3, go to your dashboard, then Skins, then My Work Skins, and create a new work skin. Give it a title, paste it into the CSS box and submit. Then, when you post or edit your chapter, pick it under Select Work Skin.</p><p>Added a chat in another app? Copy it again and paste it over the old CSS in that work skin, as it only has the apps you've used. That's it, you've made a chat!</p>" }
 ]);
 </script>
 <script>

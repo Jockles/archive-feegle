@@ -1,4 +1,4 @@
-<p>This chapter goes through the CSS for the Grindr chats, profiles and grid in the last chapter.</p>
+<p>This chapter goes through the CSS for the Grindr chats, profiles and grid in the <a href="grindr.html">Grindr</a> chapter.</p>
 
 <!-- contents -->
 
@@ -31,8 +31,6 @@
 #workskin .gr .avatar &gt; img { display: block; width: 100%; height: 100%; }
 #workskin .gr .avatar .pfp { border-radius: inherit; }</code></pre>
 
-<p>The picture is a square with round corners, <code>6px</code>, not a circle.</p>
-
 <details>
 <summary>Options: the colours</summary>
 
@@ -45,7 +43,7 @@
 <h4>Header</h4>
 
 <pre><code>/* the top bar: back, the picture, the name (add online for the green dot) and how far away they are under it, then the buttons.
-   &lt;p class="mob-header"&gt; with a back span, an avatar span, &lt;span class="chat-name online"&gt;Dave&lt;/span&gt;, a plain span for "282 feet away" and a btns span */
+   &lt;p class="mob-header"&gt; with a back span, an avatar span, &lt;span class="chat-name online"&gt;Luca&lt;/span&gt;, a plain span for "85 meters away" and a btns span */
 #workskin .gr .mob-header { position: relative; display: flex; align-items: center; flex-wrap: wrap; min-height: 34px; padding: 0.6em 0.9em; border-bottom: 1px solid #303030; text-align: left; font-weight: normal; line-height: 1.25; }
 #workskin .gr .mob-header &gt; .btns { display: flex; align-items: center; margin-left: auto; }</code></pre>
 
@@ -99,7 +97,7 @@
 #workskin .gr .msg.in.tail { border-bottom-left-radius: 0; }
 #workskin .gr .msg p { margin: 0; }</code></pre>
 
-<p>Each message is only as wide as its words, up to <code>78%</code> of the chat, with square corners. <code>margin-left: auto</code> pushes yours to the right. The tail is a small triangle, made from a border, hanging off the bottom corner.</p>
+<p>Each message is only as wide as its words, up to <code>78%</code> of the chat, with square corners. <code>margin-left: auto</code> pushes the POV character's to the right. The tail is a small triangle, made from a border, hanging off the bottom corner.</p>
 
 <details>
 <summary>How it works: the tail</summary>
@@ -123,25 +121,27 @@
 #workskin .gr .mob-body &gt; .time.out { text-align: right; }
 #workskin .gr .time .gr-like { margin-left: 0.6em; color: #ffffff; }</code></pre>
 
-<p>The time is small and grey, on its own line under the row, on the right under yours. "Double tap to like" is white.</p>
+<p>The time is small and grey, on its own line under the row, on the right under the POV character's. "Double tap to like" is white.</p>
 
 <h5>Photos</h5>
 
 <pre><code>/* a photo or video: &lt;div class="msg out gallery"&gt; with the photos inside. "View Once" under it if you want:
    &lt;p class="gr-once"&gt;&lt;span class="ic ic-gr-once"&gt;&amp;#9201;&lt;/span&gt; View Once&lt;/p&gt; */
-#workskin .gr .msg.gallery { display: block; width: 46%; padding: 0; background: none; }
+#workskin .gr .msg.gallery { display: block; padding: 0; background: none; }
+#workskin .gr .msg.msg.gallery { padding-left: 0.75em; padding-right: 0.75em; }
+#workskin .gr .msg.gallery &gt; .photos { margin-left: -0.75em; margin-right: -0.75em; }
 #workskin .gr .msg.gallery.tail::after { display: none; }
 #workskin .gr .msg .photos { display: block; margin: 0; overflow: hidden; border-radius: 12px; line-height: 0; }
 #workskin .gr .msg .photos .photo { display: block; width: 100%; height: auto; margin: 0; padding: 0; float: none; }
 #workskin .gr .msg .photos .photo img { position: static; display: block; width: 100%; height: auto; max-width: none; margin: 0; }
 #workskin .gr .msg .photos .img-desc { display: block; padding: 3em 1em; background: #303030; color: #c8c8cc; font-size: 0.85em; line-height: 1.3; text-align: center; }
 #workskin .gr .msg .photos iframe,
-#workskin .gr .msg .photos video { display: block; width: 100%; height: auto; margin: 0; border: 0; background: #000000; aspect-ratio: 4 / 5; }
+#workskin .gr .msg .photos video { display: block; width: 100%; height: auto; margin: 0; border: 0; }
 #workskin .gr .gr-once { margin: 0.3em 0 0 0; color: #ffffff; font-size: 0.8em; text-align: right; }
 #workskin .gr .msg.in .gr-once { text-align: left; }
 #workskin .gr .gr-once .ic { width: 1.15em; height: 1.15em; margin-right: 0.15em; vertical-align: -0.25em; }</code></pre>
 
-<p>A photo message has no coloured box, just the picture with round corners, a bit under half the chat wide. A real video is a tall box, the shape of a phone video. "View Once" is small and white under it.</p>
+<p>A photo message has no coloured box, just the picture with round corners, as wide as the widest text message (see <a href="core-css.html#heading">Picture and Video Messages</a>). A real video plays at 16:9, like every other chat. "View Once" is small and white under it.</p>
 
 <h5>Locations</h5>
 
@@ -154,7 +154,7 @@
 
 <h5>Taps</h5>
 
-<pre><code>/* "Dave tapped you": &lt;p class="mob-sys gr-tap"&gt;&lt;span class="ic ic-gr-flame"&gt;&amp;#128293;&lt;/span&gt; Dave tapped you&lt;/p&gt; */
+<pre><code>/* "Luca tapped you": &lt;p class="mob-sys gr-tap"&gt;&lt;span class="ic ic-gr-flame"&gt;&amp;#128293;&lt;/span&gt; Luca tapped you&lt;/p&gt; */
 #workskin .gr .gr-tap { color: #ffcc00; }
 #workskin .gr .gr-tap .ic { width: 1.2em; height: 1.2em; vertical-align: -0.25em; }</code></pre>
 
@@ -210,7 +210,7 @@
 <details>
 <summary>The CSS for more than one photo</summary>
 
-<pre><code>/* more than one photo, built like an Instagram carousel but flipping up and down: &lt;div class="gr-carousel three"&gt; (two, three or four: how many photos),
+<pre><code>/* more than one photo, a carousel that flips up and down: &lt;div class="gr-carousel three"&gt; (two, three or four: how many photos),
    with the first photo as &lt;p class="photo"&gt;, then a &lt;details class="gr-next"&gt;&lt;summary&gt;&lt;span class="photo"&gt;...&lt;/span&gt;&lt;/summary&gt; for each photo after it,
    each one inside the one before. The arrows on the right flip to the next photo and back, and the page marks show which one is open */
 #workskin .gr .gr-carousel { display: block; position: relative; overflow: hidden; line-height: 0; }
@@ -356,7 +356,7 @@
 
 <h3>Icons</h3>
 
-<pre><code>/* the icons are pictures, with a symbol behind them for readers with the workskin off: &lt;span class="ic ic-gr-flame"&gt;&amp;#128293;&lt;/span&gt; */
+<pre><code>/* the icons are pictures, with a symbol behind them for readers with the work skin off: &lt;span class="ic ic-gr-flame"&gt;&amp;#128293;&lt;/span&gt; */
 #workskin .gr .ic { display: inline-block; overflow: hidden; text-indent: -100em; white-space: nowrap; vertical-align: middle; background-repeat: no-repeat; background-position: center; background-size: contain; }
 #workskin .gr .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }
 #workskin .gr .ic.ic-gr-badge { background-image: url(https://images.squidge.org/images/2026/12/04/gr-badge-white.png); }
@@ -375,7 +375,7 @@
 #workskin .gr .gr-pill .ic.ic-gr-boost { background-image: url(https://images.squidge.org/images/2026/12/04/gr-boost-green.png); }
 #workskin .gr .gr-filters .ic.ic-gr-star { background-image: url(https://images.squidge.org/images/2026/12/04/gr-star-filled-white.png); }</code></pre>
 
-<p>Each icon is a picture, with the typed symbol behind it pushed out of sight, so readers with the workskin off still see the symbol. Most are white, and the flame, the minus and the chat button are yellow. The back arrow, the &#8943; menu and the close cross are pictures other apps use too, so they're set in the core, under <a href="core-css.html#heading">Icon Pictures</a>.</p>
+<p>Each icon is a picture, with the typed symbol behind it pushed out of sight, so readers with the work skin off still see the symbol. Most are white, and the flame, the minus and the chat button are yellow. The back arrow, the &#8943; menu and the close cross are pictures other apps use too, so they're set in the core, under <a href="core-css.html#heading">Icon Pictures</a>.</p>
 
 <pre><code>/* the nav: grey, and yellow for the one you're on */
 #workskin .gr .nav .ic.ic-gr-star { background-image: url(https://images.squidge.org/images/2026/12/04/gr-star-grey.png); }

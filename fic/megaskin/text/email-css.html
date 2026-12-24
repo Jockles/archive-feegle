@@ -2,13 +2,13 @@
 
 <!-- contents -->
 
-<p>This chapter goes through the CSS for the emails in the last chapter: the plain email window with its title bar, fields, attachments and buttons, the Gmail thread with its tables, and the Hotmail, Yahoo Mail and Outlook looks.</p>
+<p>This chapter goes through the CSS for the emails in the <a href="email.html">Email</a> chapter: the plain email window with its title bar, fields, attachments and buttons, the Gmail thread with its tables, and the Hotmail, Yahoo Mail and Outlook looks.</p>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
 <h3>Getting the CSS</h3>
 
-<p>Each kind of email is its own module, so you only need the ones you use. Each one needs the core CSS too, so paste the <a href="core-css.html">core</a> into your work skin first and these underneath it:</p>
+<p>Each kind of email is its own module, so you only need the ones you use. Each one needs Core 1 too, so paste the <a href="core-css.html">core</a> (Core 1) into your work skin first and these underneath it:</p>
 
 <ul>
   <li>Plain emails: <a href="css/email.css">jockles.com/fic/megaskin/css/email.css</a></li>
@@ -192,15 +192,13 @@
 
 <p>The signature gets a line above it and goes smaller and grey.</p>
 
-<h5>Replying to an Email</h5>
+<h5>Replies</h5>
 
 <pre><code>#workskin .mail .quote { margin: 1em 0 0 0; padding: 0 0 0 0.8em; border-left: 2px solid #cfcfcf; color: #555555; }
 #workskin .mail .quote p { margin: 0.4em 0; }
 #workskin .mail .quote p:first-child { color: #666666; font-size: 0.9em; }</code></pre>
 
 <p>The email being replied to sits a little below the message, with a grey bar down its left and greyer text. Its first paragraph, the "wrote:" line, is smaller.</p>
-
-<h5>Replies</h5>
 
 <pre><code>#workskin .mail .quote + p { margin-top: 1.2em; }
 /* an earlier email's own attachments: its Attached line goes last inside its quote, plain, with no box of its own */
@@ -255,7 +253,7 @@
 <details>
 <summary>How it works: why Gmail uses tables</summary>
 
-<p>The subject line has the subject on the left and the star on the right, and the Reply buttons share one row. A table keeps each part in its own box whatever the text is, and AO3 handles tables reliably, so those are real <code>&lt;table&gt;</code>s. The header of each email is a table too, so that the HTML stays the same as it's always been, but the CSS lays it out without the grid (see <a href="#heading">Sender Header</a>).</p>
+<p>The subject line has the subject on the left and the star on the right, and the Reply buttons share one row. A table keeps each part in its own box whatever the text is, and AO3 handles tables reliably, so those are real <code>&lt;table&gt;</code>s. The header of each email is a table too, but the CSS lays it out without the grid (see <a href="#heading">Sender Header</a>).</p>
 
 </details>
 
@@ -432,7 +430,7 @@
 
 #workskin .gm .gm-date { color: #49454f; font-size: 0.85em; line-height: 1.5; white-space: nowrap; }</code></pre>
 
-<p>The name is in plain weight, and the date follows it in smaller grey text. The app doesn't show the email address, so <code>gm-address</code> is hidden. It can stay in your HTML all the same, and readers with the workskin off still see it.</p>
+<p>The name is in plain weight, and the date follows it in smaller grey text. The app doesn't show the email address, so <code>gm-address</code> is hidden. It can stay in your HTML all the same, and readers with the work skin off still see it.</p>
 
 <details>
 <summary>Options: showing the address</summary>
@@ -472,6 +470,73 @@
 #workskin .gm .gm-body p { margin: 0.5em 0; }</code></pre>
 
 <p>The message itself has taller lines and gaps between paragraphs, so it reads like an email rather than a chat.</p>
+
+<h5>Folded Emails and Long Threads</h5>
+
+<p>These rules are for the three classes that shorten a long thread: <code>gm-folded</code> shows an email shut, <code>gm-open</code> lets readers open it, and <code>gm-more</code> hides the middle of the thread behind a count.</p>
+
+<pre><code>#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) table,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) table { min-height: 0; padding-right: 0; }
+
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) td.gm-to,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) td.gm-to,
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) td.gm-btns,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) td.gm-btns,
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) .mail-field,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) .mail-field { display: none; }
+
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) .gm-body,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) .gm-body { max-height: 3em; min-height: 1.8em; margin-bottom: 0.3em; padding: 0 0 0 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
+
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) .gm-body p,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) .gm-body p { display: inline; margin: 0 0.3em 0 0; }
+
+#workskin .gm.theme-dark .gm-msg.gm-folded:not(:has(&gt; details[open])) .gm-body,
+#workskin .gm.theme-dark .gm-msg.folded:not(:has(&gt; details[open])) .gm-body { color: #cac4d0; }</code></pre>
+
+<p>A folded email hides its "to" line, its buttons and its attachments with <code>display: none</code>. Its message loses the gaps between paragraphs (<code>display: inline</code> runs them together as one piece of text), turns grey, and is cut off at <code>3em</code> tall, which is two lines. The left padding of <code>58px</code> lines the words up under the sender's name, past the picture.</p>
+
+<p>Every one of these rules has <code>:not(:has(&gt; details[open]))</code> in it. That means "unless the <code>gm-open</code> line inside it has been opened", so as soon as a reader opens the email, none of the folding applies and it shows in full. Each rule is written twice, once for <code>gm-folded</code> and once for <code>folded</code>, its old name, so older fics keep working.</p>
+
+<pre><code>#workskin .gm .gm-msg:has(&gt; details.gm-open) { position: relative; }
+
+#workskin .gm .gm-msg &gt; details.gm-open { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; margin: 0; padding: 0; border: 0; }
+
+#workskin .gm .gm-msg &gt; details.gm-open &gt; summary { display: block; height: 100%; margin: 0; padding: 0; list-style: none; cursor: pointer; }
+
+#workskin .gm .gm-msg &gt; details.gm-open &gt; summary::-webkit-details-marker { display: none; }
+
+#workskin .gm .gm-msg &gt; details.gm-open[open] { bottom: auto; height: 3.4em; }</code></pre>
+
+<p>The <code>gm-open</code> line is a <code>&lt;details&gt;</code> tag, the same kind of fold-out box AO3 lets you use anywhere, with nothing inside it but its label. The skin stretches it over the whole folded email (<code>position: absolute</code> with every side at <code>0</code>) and makes its label fill it, so a tap anywhere on the email opens it. The label's words are hidden text, and the two <code>summary</code> rules take away the little arrow a fold-out box normally has. Once it's open, the last rule shrinks it to a strip <code>3.4em</code> tall across the top of the email, so tapping the top line folds the email shut again, and everything below it can be selected and clicked as normal.</p>
+
+<pre><code>#workskin .gm details.gm-more { margin: 0; padding: 0; border: 0; }
+
+#workskin .gm details.gm-more &gt; summary { display: flex; align-items: center; height: 54px; box-sizing: border-box; margin: 0 0.4em 3px 0.4em; padding: 4px 0 4px 0.9em; border: 0; background-color: #fdf7ff; background-image: linear-gradient(transparent 24px, #dadce0 24px, #dadce0 25px, transparent 25px, transparent 29px, #dadce0 29px, #dadce0 30px, transparent 30px); list-style: none; cursor: pointer; }
+
+#workskin .gm details.gm-more &gt; summary::-webkit-details-marker { display: none; }
+
+#workskin .gm details.gm-more[open] &gt; summary { display: none; }
+
+#workskin .gm .gm-msg:has(+ details.gm-more:not([open])) { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+#workskin .gm details.gm-more:not([open]) &gt; summary { margin-bottom: 0; }
+
+#workskin .gm details.gm-more:not([open]) + .gm-msg { border-top-left-radius: 0; border-top-right-radius: 0; }</code></pre>
+
+<p><code>gm-more</code> is a <code>&lt;details&gt;</code> tag too, with the middle emails inside it, so they're hidden until it's opened. Its label is the bar readers see: <code>54px</code> tall, with two thin grey lines drawn across it by the <code>background-image</code> line, and the count circle sitting on top of them. When it's opened, the bar itself is hidden (<code>display: none</code> on the label), which is why it can't be folded back. The last three rules square off the corners of the emails above and below the bar while it's shut, so the three look like one stack.</p>
+
+<pre><code>#workskin .gm .gm-count { display: flex; flex: none; align-items: center; justify-content: center; width: 46px; height: 46px; margin: 0; padding: 0; border: 1px solid #dadce0; border-radius: 50%; box-sizing: border-box; background: #ffffff; color: #444746; font-size: 0.9em; font-weight: bold; line-height: 1; vertical-align: middle; }
+
+#workskin .gm .gm-more .gm-msg:first-of-type { border-top-left-radius: 4px; border-top-right-radius: 4px; }
+
+#workskin .gm .gm-more .gm-msg:last-child { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; }
+
+#workskin .gm.theme-dark details.gm-more &gt; summary { background-color: #151419; background-image: linear-gradient(transparent 24px, #49454f 24px, #49454f 25px, transparent 25px, transparent 29px, #49454f 29px, #49454f 30px, transparent 30px); }
+
+#workskin .gm.theme-dark .gm-count { border-color: #49454f; background: #151419; color: #cac4d0; }</code></pre>
+
+<p>The count is a white circle <code>46px</code> across with a grey edge and the number in bold in the middle. The two <code>gm-more .gm-msg</code> rules give the first and last of the hidden emails their round corners back once they're showing. In the dark theme the bar, its lines and the circle all switch to Gmail's dark greys.</p>
 
 <h5>Attachments in Gmail</h5>
 
@@ -936,9 +1001,9 @@
 
 <h3>Dark Theme</h3>
 
-<p>The dark theme follows Gmail's own dark mode for the plain window and Gmail (Hotmail, Yahoo Mail and Outlook have their own, above): a dark grey card (<code>#202124</code>) with light text, darker lines and chips, grey small print and a lighter blue for links (<code>#8ab4f8</code>). The email window's title bar goes almost black.</p>
+<p>The plain window's dark theme borrows Gmail's dark colours (Hotmail, Yahoo Mail and Outlook have their own, above): a dark grey card (<code>#202124</code>) with light text, darker lines and chips, grey small print and a lighter blue for links (<code>#8ab4f8</code>). The email window's title bar goes almost black.</p>
 
-<p>Gmail's own dark mode is a little different: the box behind the emails goes a dark purple-grey (<code>#201f27</code>), each email's card goes nearly black (<code>#151419</code>), and the Reply and Forward pills turn pale with dark words. Every icon swaps for a white one, apart from the ones on the pale pills, which go black.</p>
+<p>Gmail itself goes a step further: the box behind the emails goes a dark purple-grey (<code>#201f27</code>), each email's card goes nearly black (<code>#151419</code>), and the Reply and Forward pills turn pale with dark words. Every icon swaps for a white one, apart from the ones on the pale pills, which go black.</p>
 
 <h3>Taking Parts Out</h3>
 

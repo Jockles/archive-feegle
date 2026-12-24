@@ -23,9 +23,9 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=62d8c9f1">
+  <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=ca8324a2">
+  <link rel="stylesheet" href="megaskin.css?v=1976f39c">
   <link rel="stylesheet" href="tutorial.css?v=17">
   <style>
     .sh-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
@@ -262,7 +262,7 @@
   <details class="sh-callout info">
     <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Core 1</span></summary>
     <div class="sh-body">
-      <p>Core 1 may seem very long for such a simple bit of code, but it holds the framework for everything else in the skin, so you can add any app later. Anything in it that you don't use doesn't hurt anything.</p>
+      <p>Core 1 is long because it holds the framework every app uses, so you can add any app later. Anything in it that you don't use doesn't hurt anything.</p>
     </div>
   </details>
   </div>
@@ -296,7 +296,7 @@
           <div class="sh-row"><label class="sh-narrow">Their name <input type="text" data-key="them" value="Ilya"></label><label class="sh-wide">Their message <input type="text" data-key="theirs" value="are you awake"></label></div>
         </div>
         <div class="sh-group">
-          <div class="sh-row"><label class="sh-narrow">Your name (the point of view name) <input type="text" data-key="me" value="Shane"></label><label class="sh-wide">POV message <input type="text" data-key="mine" value="no. go to sleep"></label></div>
+          <div class="sh-row"><label class="sh-narrow">The POV character's name <input type="text" data-key="me" value="Shane"></label><label class="sh-wide">POV message <input type="text" data-key="mine" value="no. go to sleep"></label></div>
         </div>
       </div>
     </div>
@@ -322,8 +322,8 @@
         <ul>
           <li><code>mob imsg</code> is the box. <code>mob</code> makes it phone-sized, and <code>imsg</code> makes it look like iMessage.</li>
           <li><code>mob-header</code> is the name at the top. The <code>&lt;span&gt;</code> after it is the small grey line under the name.</li>
-          <li>Inside <code>mob-body</code>, each message is a <code>msg</code> line: <code>in</code> for one they sent (grey, on the left) and <code>out</code> for one you sent (blue, on the right).</li>
-          <li>The <code>hide</code> span at the start of each message is the speaker's name. It only shows for readers with the workskin off, so they can still tell who's talking.</li>
+          <li>Inside <code>mob-body</code>, each message is a <code>msg</code> line: <code>in</code> for a message the point of view (POV) character got (grey, on the left) and <code>out</code> for one they sent (blue, on the right).</li>
+          <li>The <code>hide</code> span at the start of each message is the speaker's name. It only shows for readers with the work skin off, so they can still tell who's talking.</li>
         </ul>
         <p>For everything else it can do, see the <a href="imessage.html">iMessage</a> chapter.</p>
       </div>
@@ -370,7 +370,7 @@
           <div class="sh-row"><label class="sh-narrow">Their name <input type="text" data-key="them" value="Lily"></label><label class="sh-wide">Their message <input type="text" data-key="theirs" value="are you still up?"></label></div>
         </div>
         <div class="sh-group">
-          <div class="sh-row"><label class="sh-narrow">Your name (the point of view name) <input type="text" data-key="me" value="Shane"></label><label class="sh-wide">POV message <input type="text" data-key="mine" value="unfortunately"></label></div>
+          <div class="sh-row"><label class="sh-narrow">The POV character's name <input type="text" data-key="me" value="Shane"></label><label class="sh-wide">POV message <input type="text" data-key="mine" value="unfortunately"></label></div>
         </div>
       </div>
     </div>
@@ -406,7 +406,7 @@
         <ul>
           <li><code>mob wa</code> is the box, in WhatsApp's green and beige.</li>
           <li>The header has their picture (<code>avatar</code>, here their initial in a coloured circle), their name in <code>chat-name</code>, and a line under it.</li>
-          <li>Each message is a <code>msg</code> div with the words in the first <code>&lt;p&gt;</code> and the <code>time</code> in the second. <code>in</code> is theirs and <code>out</code> is yours.</li>
+          <li>Each message is a <code>msg</code> div with the words in the first <code>&lt;p&gt;</code> and the <code>time</code> in the second. <code>in</code> is one the POV character got and <code>out</code> is one they sent.</li>
         </ul>
         <p>For everything else it can do, see the <a href="whatsapp.html">WhatsApp</a> chapter.</p>
       </div>
@@ -451,7 +451,7 @@
           <div class="sh-row"><label class="sh-narrow">Their name <input type="text" data-key="them" value="Luca"></label><label class="sh-wide">Their message <input type="text" data-key="theirs" value="lol are you watching me right now"></label></div>
         </div>
         <div class="sh-group">
-          <div class="sh-row"><label class="sh-narrow">Your name (the point of view name) <input type="text" data-key="me" value="Ilya"></label><label class="sh-wide">POV message <input type="text" data-key="mine" value="I can see the back of your head"></label></div>
+          <div class="sh-row"><label class="sh-narrow">The POV character's name <input type="text" data-key="me" value="Ilya"></label><label class="sh-wide">POV message <input type="text" data-key="mine" value="I can see the back of your head"></label></div>
         </div>
       </div>
     </div>
@@ -485,7 +485,7 @@
         <ul>
           <li><code>mob gr</code> is the box. Grindr is always dark.</li>
           <li>The header has their picture, their name in <code>chat-name</code> (<code>online</code> adds the green dot), and how far away they are.</li>
-          <li>Each message is a <code>msg</code> div: <code>out</code> is yours, in yellow, and <code>in</code> is theirs.</li>
+          <li>Each message is a <code>msg</code> div: <code>out</code> is one the POV character sent, in yellow, and <code>in</code> is one they got.</li>
         </ul>
         <p>For everything else it can do, see the <a href="grindr.html">Grindr</a> chapter.</p>
       </div>
@@ -723,7 +723,7 @@
     <details class="sh-callout info">
       <summary><span class="sh-ico" aria-hidden="true">!</span><span class="sh-label">Info</span> <span class="sh-title">Accessibility</span></summary>
       <div class="sh-body">
-        <p>Nothing is hidden in this example. If you add a picture, describe it in its <code>alt</code> text so every reader knows what's in it. The picture also starts with a hidden "Profile picture" label, which you can change to describe it.</p>
+        <p>If you add a picture, describe it in its <code>alt</code> text so every reader knows what's in it. The picture also starts with a hidden "Profile picture" label, which you can change to describe it.</p>
         <p>Hidden parts (anything in a <code>hide</code> span, and the words behind icons) are read out by screen readers, and show when a reader turns on <em>Hide Creator's Style</em> or downloads the fic.</p>
         <p class="js-only">To see this example the way those readers do, press the button. Press it again to put the skin back.</p>
         <p class="js-only"><button type="button" class="sh-style-btn">Hide Creator's Style</button></p>
@@ -974,7 +974,7 @@
         <div class="post">
           <p class="top">
             <span class="avatar colour4"><span class="hide">Profile picture </span>H</span><span class="hide">, </span>
-            <span class="who"><b>r/hockey</b><span class="hide"> - </span><span class="detail">u/habs_til_i_die &#183; 4h</span></span>
+            <span class="who"><b>r/hockey</b><span class="hide"> - </span><span class="detail">u/voyageurs_til_i_die &#183; 4h</span></span>
           </p>
           <p class="rd-title">Hollander and Rozanov were seen getting coffee together</p>
           <div class="text">
@@ -988,7 +988,7 @@
       <p><strong>Try it:</strong> change the words, and the example above and its HTML change with them.</p>
       <div class="sh-fields">
         <div class="sh-group">
-          <div class="sh-row"><label class="sh-narrow">Subreddit (no r/) <input type="text" data-key="sub" value="hockey"></label><label class="sh-wide">Username (no u/) <input type="text" data-key="handle" value="habs_til_i_die"></label></div>
+          <div class="sh-row"><label class="sh-narrow">Subreddit (no r/) <input type="text" data-key="sub" value="hockey"></label><label class="sh-wide">Username (no u/) <input type="text" data-key="handle" value="voyageurs_til_i_die"></label></div>
           <div class="sh-row"><label class="sh-wide">Title <input type="text" data-key="title" value="Hollander and Rozanov were seen getting coffee together"></label></div>
           <div class="sh-row"><label class="sh-wide">The post <input type="text" data-key="words" value="Since when are they friends??"></label></div>
         </div>
@@ -1004,7 +1004,7 @@
   &lt;div class="post"&gt;
     &lt;p class="top"&gt;
       &lt;span class="avatar colour4"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;H&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
-      &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="detail"&gt;u/habs_til_i_die &amp;#183; 4h&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="who"&gt;&lt;b&gt;r/hockey&lt;/b&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span class="detail"&gt;u/voyageurs_til_i_die &amp;#183; 4h&lt;/span&gt;&lt;/span&gt;
     &lt;/p&gt;
     &lt;p class="rd-title"&gt;Hollander and Rozanov were seen getting coffee together&lt;/p&gt;
     &lt;div class="text"&gt;
@@ -1050,7 +1050,7 @@
     <div class="sh-body">
       <p><strong>You don't need a profile at all.</strong> It just saves time and effort if the same characters turn up again and again.</p>
       <p>Someone who only turns up once needs nothing extra: type their name straight into the chat, like the example above. For a character who shows up a lot, a profile saves typing. <span class="sh-any">Their picture, name and handle are</span><span class="sh-only" data-apps="imsg">The name they're saved under is</span><span class="sh-only" data-apps="wa gr dc fb">Their name and picture are</span><span class="sh-only" data-apps="tw">Their name, picture and handle are</span><span class="sh-only" data-apps="ig">Their account name and picture are</span><span class="sh-only" data-apps="tb">Their blog name and picture are</span><span class="sh-only" data-apps="mail">Their name and email address are</span><span class="sh-only" data-apps="rd">Their username and picture are</span> set once in your skin, and every chat uses them.</p>
-      <p class="sh-tool-fallback">The <a href="profile-maker.html">Profile Maker</a> writes a profile for you. It's only a shortcut. Everything you need to make one by hand is in the Core CSS chapter, under <a href="core-css.html#profiles-line-by-line">Character Profiles, Line by Line</a>.</p>
+      <p class="sh-tool-fallback">The <a href="profile-maker.html">Profile Maker</a> writes a profile for you. It's only a shortcut. Everything you need to make one by hand is in <a href="building-a-profile.html">Building a Profile</a>.</p>
       <div class="sh-tool" id="sh-tool-profile" hidden></div>
     </div>
   </details>
@@ -1253,7 +1253,7 @@
   joinRow(start);
 })();
 </script>
-<script src="start-here.js?v=90"></script>
+<script src="start-here.js?v=164"></script>
 <script src="kudos.js?v=1"></script>
 </body>
 </html>

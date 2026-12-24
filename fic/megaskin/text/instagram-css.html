@@ -2,7 +2,7 @@
 
 <!-- contents -->
 
-<p>This chapter goes through the CSS for the Instagram posts and DMs in the last chapter. Posts (<code>ig</code>) sit in the feed (<code>ig-feed</code>), and they're the interesting part, with the clickable like and save buttons and the icons drawn in CSS. DMs (<code>igdm</code>) are built like iMessage, so they're quick. At the end there's a section on switching parts of every post off for your whole fic, without editing each one.</p>
+<p>This chapter goes through the CSS for the Instagram posts and DMs in the <a href="instagram.html">Instagram</a> chapter. Posts (<code>ig</code>) sit in the feed (<code>ig-feed</code>), and they're the interesting part, with the clickable like and save buttons and the icons drawn in CSS. DMs (<code>igdm</code>) come after the posts. At the end there's a section on switching parts of every post off for your whole fic, without editing each one.</p>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together. The longest bits of CSS are folded away in boxes of their own.</p>
 
@@ -14,7 +14,7 @@
 
 <h3>How the Module is Laid Out</h3>
 
-<p>The usual order - the main rules, Links and Dark theme - with a <strong>Scrolling</strong> section before the themes, like Twitter/X, and Icons at the end. A post has no <code>mob-body</code>, so the core's scrolling doesn't reach it, and it gets its own.</p>
+<p>The usual order - the main rules, Links and Dark theme - with a <strong>Scrolling</strong> section before the themes, and Icons at the end. A post has no <code>mob-body</code>, so the core's scrolling doesn't reach it, and it gets its own.</p>
 
 <h3>The Container</h3>
 
@@ -212,7 +212,7 @@
 <details>
 <summary>How it works: the line breaks AO3 adds</summary>
 
-<p>AO3 likes to add line breaks and stray paragraphs between them, so the middle two rules flatten those, the same way the WhatsApp message bar does.</p>
+<p>AO3 likes to add line breaks and stray paragraphs between them, so the middle two rules flatten those.</p>
 
 </details>
 
@@ -262,7 +262,7 @@
 
 <pre><code>#workskin .ig .counts.liked-by { font-weight: normal; }</code></pre>
 
-<p>The little faces are the same <code>faces</code> row every app uses, so their CSS is in the Core (see Faces in the Core CSS chapter). Instagram only makes the "Liked by" words normal weight, with the names in bold.</p>
+<p>The little faces are the same <code>faces</code> row every app uses, so their CSS is in the Core (see <a href="core-css.html#heading">Faces</a> in the Core CSS chapter). Instagram only makes the "Liked by" words normal weight, with the names in bold.</p>
 
 <h3>Photos</h3>
 
@@ -286,7 +286,7 @@
 
 <h4>Square and Tall Photos</h4>
 
-<p>The shape comes from <code>aspect-ratio</code>: <code>1</code> for square, and <code>0.75</code> (3 wide by 4 high) for tall.</p>
+<p>The shape comes from <code>aspect-ratio</code>: <code>1</code> for square, and <code>0.75</code> (3 wide by 4 high) for tall. These rules are in Core 1.1, so the Classic Instagram looks can use square and tall photos too.</p>
 
 <pre><code>#workskin .ig .photo.square,
 #workskin .ig .photo.portrait {
@@ -727,7 +727,7 @@
   border: 2px solid #ffffff;
 }</code></pre>
 
-<p>The stories ring is three layers.</p>
+<p>The stories ring is three layers. The circles in the Stories row draw their ring another way, with <code>::before</code>, so a circle with coloured initials keeps its colour (see <a href="#heading">The Feed</a>). On a post's top line the gradient is the circle's own background, which takes fewer rules.</p>
 
 <details>
 <summary>How it works: the three layers</summary>
@@ -815,12 +815,12 @@
 
 #workskin .igdm .in { margin-right: auto; background: #efefef; color: #262626; }</code></pre>
 
-<p>DM bubbles work like iMessage's, with rounder corners and no point.</p>
+<p>DM bubbles are tables: <code>display: table</code> makes each one fit its words, and <code>auto</code> margins push it to one side. They have round corners and no point.</p>
 
 <details>
 <summary>How it works: the purple bubbles and shared posts</summary>
 
-<p>The POV character's messages are Instagram's purple, fading slightly from top to bottom, with a plain purple underneath in case the gradient doesn't show. <code>status</code> is the same as iMessage's status line, and <code>igdm-shared</code> is a bubble with an outline instead of a fill.</p>
+<p>The POV character's messages are Instagram's purple, fading slightly from top to bottom, with a plain purple underneath in case the gradient doesn't show. <code>status</code> is the small grey "Seen" line on the right, and <code>igdm-shared</code> is a bubble with an outline instead of a fill.</p>
 
 </details>
 
@@ -968,11 +968,11 @@
 
 </details>
 
-<p>Readers with the workskin switched off will still see anything you've switched off this way, because it's still in your HTML. That's usually what you want - a "Follow" or a count doesn't hurt anyone - but if it isn't, leave it out of the HTML instead.</p>
+<p>Readers with the work skin switched off will still see anything you've switched off this way, because it's still in your HTML. That's usually what you want - a "Follow" or a count doesn't hurt anyone - but if it isn't, leave it out of the HTML instead.</p>
 
 <h3>Taking Parts Out</h3>
 
-<p>To make your skin shorter, search the Instagram part of the skin for the class names and delete every rule with them in, including in the dark block. Names like <code>header</code> and <code>tick</code> are shared with other apps, so only delete the rules that start <code>#workskin .ig</code>:</p>
+<p>To make your skin shorter, search Core 1.1 and the Instagram part of the skin for the class names and delete every rule with them in, including in the dark block. The clickable buttons, the Stories row, the story ring and the carousel are in Core 1.1, and Classic Instagram uses them too, so leave those in if you use the classic looks. Names like <code>header</code> and <code>tick</code> are shared with other apps, so only delete the rules that start <code>#workskin .ig</code>:</p>
 
 <ul>
   <li><strong>DMs:</strong> everything starting <code>.igdm</code>.</li>

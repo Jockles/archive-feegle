@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 27: Facebook CSS | jockles.com</title>
+  <title>Megaskin, Chapter 28: Facebook CSS | jockles.com</title>
   <!-- site meta -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
   <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://jockles.com/fic/megaskin/facebook-css.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="jockles.com">
-  <meta property="og:title" content="Megaskin, Chapter 27: Facebook CSS">
+  <meta property="og:title" content="Megaskin, Chapter 28: Facebook CSS">
   <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
   <meta property="og:url" content="https://jockles.com/fic/megaskin/facebook-css.html">
   <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
@@ -23,10 +23,10 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=62d8c9f1">
+  <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=ca8324a2" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=a8d87836" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=1976f39c" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -66,57 +66,68 @@
       <p class="chapter-nav"><a href="facebook.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="facebook-classic.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 27: Facebook CSS</h3>
+        <h3 class="chapter-title">Chapter 28: Facebook CSS</h3>
         <div id="workskin">
-<p>This chapter goes through the CSS for the Facebook posts in the last chapter.</p>
+<p>This chapter goes through the CSS for the Facebook posts in the <a href="facebook.html">Facebook</a> chapter.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s27-1">27.1 Getting the CSS</a></li>
-  <li><a href="#s27-2">27.2 How the Module is Laid Out</a></li>
-  <li><a href="#s27-3">27.3 The Post</a>
+  <li><a href="#s28-1">28.1 Getting the CSS</a></li>
+  <li><a href="#s28-2">28.2 How the Module is Laid Out</a></li>
+  <li><a href="#s28-3">28.3 The Post</a>
     <ul>
-      <li><a href="#s27-3-1">27.3.1 The Top Line</a></li>
-      <li><a href="#s27-3-2">27.3.2 The Words and Photos</a></li>
-      <li><a href="#s27-3-3">27.3.3 The Carousel</a></li>
-      <li><a href="#s27-3-4">27.3.4 Videos</a></li>
-      <li><a href="#s27-3-5">27.3.5 Link Cards</a></li>
-      <li><a href="#s27-3-6">27.3.6 Coloured Backgrounds</a></li>
-      <li><a href="#s27-3-7">27.3.7 Names and Links</a></li>
+      <li><a href="#s28-3-1">28.3.1 The Top Line</a></li>
+      <li><a href="#s28-3-2">28.3.2 The Words and Photos</a></li>
+      <li><a href="#s28-3-3">28.3.3 The Carousel</a></li>
+      <li><a href="#s28-3-4">28.3.4 Videos</a></li>
+      <li><a href="#s28-3-5">28.3.5 Link Cards</a></li>
+      <li><a href="#s28-3-6">28.3.6 Coloured Backgrounds</a></li>
+      <li><a href="#s28-3-7">28.3.7 Names and Links</a></li>
     </ul>
   </li>
-  <li><a href="#s27-4">27.4 Reactions and Buttons</a></li>
-  <li><a href="#s27-5">27.5 Comments</a>
+  <li><a href="#s28-4">28.4 Reactions and Buttons</a></li>
+  <li><a href="#s28-5">28.5 Comments</a>
     <ul>
-      <li><a href="#s27-5-1">27.5.1 The Comment Box</a></li>
+      <li><a href="#s28-5-1">28.5.1 The Comment Box</a></li>
     </ul>
   </li>
-  <li><a href="#s27-6">27.6 The Feed</a></li>
-  <li><a href="#s27-7">27.7 Messenger</a></li>
-  <li><a href="#s27-8">27.8 Dark Theme</a></li>
-  <li><a href="#s27-9">27.9 Icons</a></li>
+  <li><a href="#s28-6">28.6 The Feed</a></li>
+  <li><a href="#s28-7">28.7 Messenger</a>
+    <ul>
+      <li><a href="#s28-7-1">28.7.1 Header</a></li>
+      <li><a href="#s28-7-2">28.7.2 Messages</a></li>
+      <li><a href="#s28-7-3">28.7.3 Reactions</a></li>
+      <li><a href="#s28-7-4">28.7.4 Replies</a></li>
+      <li><a href="#s28-7-5">28.7.5 Voice Messages</a></li>
+      <li><a href="#s28-7-6">28.7.6 Calls</a></li>
+      <li><a href="#s28-7-7">28.7.7 Photos, Videos and Links in a Chat</a></li>
+      <li><a href="#s28-7-8">28.7.8 The Message Bar</a></li>
+    </ul>
+  </li>
+  <li><a href="#s28-8">28.8 Dark Theme</a></li>
+  <li><a href="#s28-9">28.9 Icons</a></li>
 </ul>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
-<h3 id="s27-1">27.1 Getting the CSS</h3>
+<h3 id="s28-1">28.1 Getting the CSS</h3>
 
 <p>The CSS is here: <a href="css/facebook.css">jockles.com/fic/megaskin/css/facebook.css</a>. Paste the <a href="core-css.html">core</a> (Core 1) into your work skin first, then <a href="css/core-1-3-facebook.css">Core 1.3: Facebook</a>, then this underneath.</p>
 
-<p>Core 1.3 holds the post, the comments, the feed and their icons, because the Classic Facebook looks use the same rules. They're taught here all the same. Icons other apps use too are in Core 1, under <a href="core-css.html#s3-21">Icon Pictures</a>.</p>
+<p>Core 1.3 holds the post, the comments, the feed and their icons, because the Classic Facebook looks use the same rules. They're taught here all the same. Icons other apps use too are in Core 1, under <a href="core-css.html#s3-26">Icon Pictures</a>.</p>
 
-<h3 id="s27-2">27.2 How the Module is Laid Out</h3>
+<h3 id="s28-2">28.2 How the Module is Laid Out</h3>
 
 <p>The post comes first: the box, the top line, the words and the photo. Then the reactions and buttons, then the comments and the comment box, then the feed, then Messenger. The dark theme comes next, and the icons are at the end.</p>
 
-<h3 id="s27-3">27.3 The Post</h3>
+<h3 id="s28-3">28.3 The Post</h3>
 
-<pre><code>#workskin .mob.fb { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }</code></pre>
+<pre><code>#workskin .mob.fb { display: block; border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }</code></pre>
 
 <p>The post is white with a thin grey edge, in Facebook's plain sans-serif.</p>
 
-<h4 id="s27-3-1">27.3.1 The Top Line</h4>
+<h4 id="s28-3-1">28.3.1 The Top Line</h4>
 
 <pre><code>/* top: picture, name, time, and the ... menu on the right */
 #workskin .fb .top { position: relative; min-height: 40px; margin: 0; padding: 0.75em 2.6em 0.5em 3.95em; }
@@ -140,7 +151,7 @@
 
 </details>
 
-<h4 id="s27-3-2">27.3.2 The Words and Photos</h4>
+<h4 id="s28-3-2">28.3.2 The Words and Photos</h4>
 
 <pre><code>/* the words, and a photo the width of the post */
 #workskin .fb .text { margin: 0; padding: 0 0.8em 0.1em 0.8em; }
@@ -154,9 +165,9 @@
 #workskin .fb .photo .img-desc { background: #e4e6eb; color: #65676b; }
 #workskin .fb .photos .photo { background: #e4e6eb; }</code></pre>
 
-<p>Photo tiles, galleries, videos and link cards are laid out in the core, under Media in Feeds (see <a href="core-css.html#s3-11">Media in Feeds</a>), the same way as Reddit's. Facebook only adds its grey behind a described photo and behind each tile, with grey words.</p>
+<p>Photo tiles, galleries, videos and link cards are laid out in the core (see <a href="core-css.html#s3-13">Media in Feeds</a>). Facebook only adds its grey behind a described photo and behind each tile, with grey words.</p>
 
-<h4 id="s27-3-3">27.3.3 The Carousel</h4>
+<h4 id="s28-3-3">28.3.3 The Carousel</h4>
 
 <pre><code>/* a carousel: photos in a row that scrolls sideways, each in a card with a thin edge */
 #workskin .fb .carousel { padding: 0.6em 0.8em; }
@@ -176,11 +187,11 @@
 
 </details>
 
-<h4 id="s27-3-4">27.3.4 Videos</h4>
+<h4 id="s28-3-4">28.3.4 Videos</h4>
 
 <p>Facebook has no video rules of its own. A video is a <code>photos one video</code> line, and the core does the rest: Videos puts the play button over a still, and Media in Feeds makes a real video fill the width with black behind it, wide, or tall with <code>portrait</code>, and puts the play button above the words of a described still.</p>
 
-<h4 id="s27-3-5">27.3.5 Link Cards</h4>
+<h4 id="s28-3-5">28.3.5 Link Cards</h4>
 
 <pre><code>/* a link with a picture, after the words: the picture, the address, the title, then a line about the page if you want one.
    For a video link, add video to the link-img (see VIDEOS in the core). */
@@ -193,7 +204,7 @@
 
 <p>The core lays out the card: the picture across the top, then the lines under it. Facebook makes it a light grey strip the width of the post, with the address small, grey and in capitals, the title bold under it, and the line about the page small and grey. A title that's a real link stays bold.</p>
 
-<h4 id="s27-3-6">27.3.6 Coloured Backgrounds</h4>
+<h4 id="s28-3-6">28.3.6 Coloured Backgrounds</h4>
 
 <pre><code>/* a coloured background post: big words on a colour, in place of the photo. &lt;p class="fb-bg purple-pink"&gt;the words&lt;/p&gt;
    Colours: red, purple, blue, black, yellow, pink. Gradients: purple-pink, orange-red, blue-teal. */
@@ -226,7 +237,7 @@
 
 </details>
 
-<h4 id="s27-3-7">27.3.7 Names and Links</h4>
+<h4 id="s28-3-7">28.3.7 Names and Links</h4>
 
 <pre><code>/* @names and links: bold and blue */
 #workskin .fb .fake-link, #workskin .fb a:not(.tl) { color: #0866ff; font-weight: bold; text-decoration: none; }</code></pre>
@@ -240,7 +251,7 @@
 
 </details>
 
-<h3 id="s27-4">27.4 Reactions and Buttons</h3>
+<h3 id="s28-4">28.4 Reactions and Buttons</h3>
 
 <pre><code>/* counts: the reaction emoji, then the numbers. Now, only the emoji show, on the right; the buttons below show the numbers */
 #workskin .fb .counts { display: flex; align-items: center; float: right; height: 2.95em; margin: 0; padding: 0 0.8em; color: #65676b; font-size: 0.88em; }
@@ -300,7 +311,7 @@
 #workskin .fb .tog[open] .off { display: none; }
 #workskin .fb .tog[open] .on { display: inline; }</code></pre>
 
-<p>This is the clickable Like. It's the same <code>tog</code> as the clickable buttons in the other apps: clicking the <code>summary</code> opens the <code>details</code>, which swaps the <code>off</code> number for the <code>on</code> one. The rules above turn it blue when it's open, or grey when it started <code>liked</code>.</p>
+<p>This is the clickable Like. It's the core's <code>tog</code>: clicking the <code>summary</code> opens the <code>details</code>, which swaps the <code>off</code> number for the <code>on</code> one. The rules above turn it blue when it's open, or grey when it started <code>liked</code>.</p>
 
 <details>
 <summary>How it works: the click</summary>
@@ -314,7 +325,7 @@
 
 </details>
 
-<h3 id="s27-5">27.5 Comments</h3>
+<h3 id="s28-5">28.5 Comments</h3>
 
 <pre><code>/* each comment: the picture (&lt;p class="avatar colour5"&gt;SH&lt;/p&gt;), a main line (name, words, and any reactions last: &lt;span class="reacts"&gt;&amp;#10084;&amp;#65039; 2&lt;/span&gt;), and a bottom line (time, Like, Reply).
    A reply goes inside the comment it answers, and every level in gets a little smaller */
@@ -344,7 +355,7 @@
 
 </details>
 
-<h4 id="s27-5-1">27.5.1 The Comment Box</h4>
+<h4 id="s28-5-1">28.5.1 The Comment Box</h4>
 
 <pre><code>/* the comment box at the bottom */
 #workskin .fb .footer { margin: 0; padding: 0.5em 0.8em; border-top: 1px solid #ced0d4; color: #65676b; }
@@ -355,7 +366,7 @@
 
 <p>A grey line across, then a rounded grey box for writing in.</p>
 
-<h3 id="s27-6">27.6 The Feed</h3>
+<h3 id="s28-6">28.6 The Feed</h3>
 
 <pre><code>/* the home screen: the top bar, the "What's on your mind?" box and the posts scroll together, and the tabs stay at the bottom */
 #workskin .mob.fb-feed { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }
@@ -405,7 +416,9 @@
 
 </details>
 
-<h3 id="s27-7">27.7 Messenger</h3>
+<h3 id="s28-7">28.7 Messenger</h3>
+
+<h4 id="s28-7-1">28.7.1 Header</h4>
 
 <pre><code>/* a chat: the top bar (back, picture, name and "Active now", call buttons), the messages, and the message bar */
 #workskin .mob.fbm { border: 1px solid #ced0d4; background: #ffffff; color: #050505; font-family: Helvetica, Arial, sans-serif; }
@@ -415,11 +428,18 @@
 /* the green dot: add online to the picture */
 #workskin .fbm .avatar.online::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border: 2px solid #ffffff; border-radius: 50%; background: #31a24c; }
 #workskin .fbm .mob-header .back { margin-right: 0.6em; }
+/* a group with no picture of its own: two members' pictures overlapping, in an avatars span in place of the avatar */
+#workskin .fbm .mob-header .avatars { display: block; flex: none; position: relative; width: 36px; height: 36px; }
+#workskin .fbm .mob-header .avatars .avatar { position: absolute; top: 0; right: 0; width: 24px; height: 24px; margin: 0; font-size: 0.55em; }
+#workskin .fbm .mob-header .avatars .avatar~.avatar { top: auto; right: auto; bottom: 0; left: 0; box-sizing: border-box; width: 26px; height: 26px; border: 2px solid #ffffff; }
+#workskin .fbm .mob-header .avatars .avatar~.avatar~.avatar { display: none; }
 #workskin .fbm .mob-header .chat-name { flex: 1; margin-left: 0.6em; font-weight: bold; }
 #workskin .fbm .mob-header .chat-name small { display: block; color: #65676b; font-size: 0.78em; font-weight: normal; }
 #workskin .fbm .mob-header .btns .ic { margin-left: 0.9em; }</code></pre>
 
-<p>The header is a row with a thin line under it: the back arrow, a <code>36px</code> round picture, the name in bold taking up the space in the middle with "Active now" small and grey under it, and the call buttons on the right. <code>online</code> adds a green dot with a white edge to the bottom corner of the picture.</p>
+<p>The header is a row with a thin line under it: the back arrow, a <code>36px</code> round picture, the name in bold taking up the space in the middle with "Active now" small and grey under it, and the call buttons on the right. <code>online</code> adds a green dot with a white edge to the bottom corner of the picture. For a group, <code>avatars</code> holds two smaller pictures in the same 36px space, the first at the top right and the second in front at the bottom left, with a white edge (black in dark mode) so they stand apart. A third is hidden.</p>
+
+<h4 id="s28-7-2">28.7.2 Messages</h4>
 
 <pre><code>/* the messages: grey on the left, blue on the right */
 #workskin .fbm .msg { display: table; max-width: 72%; margin: 2px 0; padding: 0.5em 0.8em; border-radius: 18px; background: #f0f0f0; line-height: 1.3; }
@@ -443,6 +463,8 @@
 
 </details>
 
+<h4 id="s28-7-3">28.7.3 Reactions</h4>
+
 <pre><code>/* a reaction: &lt;p class="reacts"&gt;&amp;#10084;&amp;#65039;&lt;/p&gt; last inside the message, on its corner */
 #workskin .fbm .msg:has(&gt; .reacts) { position: relative; margin-bottom: 1.3em; }
 #workskin .fbm .msg &gt; .reacts { display: block; position: absolute; right: -0.3em; bottom: -1.15em; width: 1.7em; height: 1.7em; overflow: hidden; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); color: #050505; font-size: 0.8em; line-height: 1.7em; text-align: center; white-space: nowrap; }
@@ -450,7 +472,51 @@
 
 <p>A message with a reaction gets a bit more room under it, and the reaction hangs just below its bottom corner in a small white circle with a shadow: the bottom right of a message the POV character got, and the bottom left of one they sent.</p>
 
-<pre><code>/* a call, in a grey card on the caller's side. It's the same call box as WhatsApp and Discord, one part per line:
+<h4 id="s28-7-4">28.7.4 Replies</h4>
+
+<pre><code>/* a reply: a small grey line saying who replied, the message being answered in a faded bubble, then the answer */
+#workskin .fbm .reply, #workskin .fbm .edited { margin: 0.7em 0.9em 0.15em 0.9em; color: #65676b; font-size: 0.72em; }
+#workskin .fbm .reply.out, #workskin .fbm .edited.out { text-align: right; }
+#workskin .fbm p.quote { display: table; max-width: 65%; margin: 0 0 -1em 0; padding: 0.5em 0.85em 1.4em 0.85em; border-radius: 18px; background: #e4e6eb; color: #050505; font-size: 0.9em; line-height: 1.3; opacity: 0.55; }
+#workskin .fbm p.quote.out { margin-left: auto; }
+#workskin .fbm p.quote + .msg { position: relative; }</code></pre>
+
+<p>A reply is three lines: a small grey <code>reply</code> line ("Rose replied to Shane"), the message being answered in a <code>quote</code> bubble, and then the answer as an ordinary message. The quote is a grey bubble at about half strength (<code>opacity: 0.55</code>), with extra padding at the bottom and a bottom margin of <code>-1em</code>, which pulls the answer up so it overlaps the quote's bottom edge. <code>position: relative</code> on the answer keeps it on top. <code>out</code> moves the small line and the quote over to the right, for a reply the POV character sent. An <code>edited</code> line, the small grey "Edited" under a changed message, shares the first two rules, so it looks the same as the <code>reply</code> line.</p>
+
+<details>
+<summary>The CSS for a reply to a photo or video</summary>
+
+<pre><code>#workskin .fbm p.quote.quote:has(&gt; .photo &gt; img), #workskin .fbm p.quote.quote:has(&gt; .photo &gt; .img-desc) { display: block; position: relative; width: 120px; max-width: 65%; padding: 0; overflow: hidden; border-radius: 14px; }
+#workskin .fbm p.quote &gt; .photo { display: block; position: static; float: none; width: auto; height: auto; padding: 0; margin: 0; background: none; }
+#workskin .fbm p.quote.quote:has(&gt; .photo &gt; img) { background: none; }
+#workskin .fbm p.quote &gt; .photo &gt; img { display: block; width: 100%; height: auto; max-width: none; margin: 0; border-radius: 14px; }
+#workskin .fbm p.quote &gt; .photo &gt; .img-desc { display: block; padding: 1.6em 0.6em 2.2em 0.6em; font-style: italic; line-height: 1.3; text-align: center; }
+#workskin .fbm p.quote.video &gt; .photo &gt; .img-desc { padding-top: 3.4em; }
+#workskin .fbm p.quote.video:has(&gt; .photo &gt; img)::after, #workskin .fbm p.quote.video:has(&gt; .photo &gt; .img-desc)::after { content: ""; position: absolute; top: 50%; left: 50%; width: 2.2em; height: 2.2em; margin: -1.1em 0 0 -1.1em; border-radius: 50%; background-color: rgba(0,0,0,0.6); background-image: url(https://images.squidge.org/images/2026/11/15/play-white.png); background-repeat: no-repeat; background-position: center; background-size: 0.9em; }
+#workskin .fbm p.quote.video:has(&gt; .photo &gt; .img-desc)::after { top: 0.8em; margin-top: 0; }</code></pre>
+
+<p>When the quote holds a <code>photo</code>, it becomes a small picture <code>120px</code> wide with round corners in place of the grey bubble. The <code>photo</code> span inside is reset, so it doesn't turn into a square from the chat photo grid. A described picture keeps the grey box, with its words in italics in the middle. Adding <code>video</code> to the quote puts a round play button over the middle of it, or near the top of a described one.</p>
+
+</details>
+
+<h4 id="s28-7-5">28.7.5 Voice Messages</h4>
+
+<pre><code>/* a voice message: the play button, the sound wave and the length in a row */
+#workskin .fbm .msg.voice { display: flex; align-items: center; min-width: 12em; padding: 0.55em 0.9em; }
+#workskin .fbm .voice .play { flex: none; margin-right: 0.6em; }
+#workskin .fbm .voice .wave { flex: 1; width: auto; opacity: 1; }
+#workskin .fbm .voice .length { flex: none; margin-left: 0.6em; font-size: 0.85em; }</code></pre>
+
+<p>A voice message is the voice note from the core (see <a href="core-css.html#s3-16">Voice Messages</a>) laid out as a row, at least <code>12em</code> wide. The play button and the length keep their own size (<code>flex: none</code>), and the wave stretches to fill the space between them (<code>flex: 1</code>) at full strength, where the core's wave is a little faded.</p>
+
+<pre><code>#workskin .fbm.theme-dark .reply, #workskin .fbm.theme-dark .edited { color: #b0b3b8; }
+#workskin .fbm.theme-dark p.quote { background: #3a3b3c; color: #e4e6eb; }</code></pre>
+
+<p>In the dark theme the small grey lines are lighter, and the quote bubble is dark grey with pale words.</p>
+
+<h4 id="s28-7-6">28.7.6 Calls</h4>
+
+<pre><code>/* a call, in a grey card on the caller's side. It's the core's call box, one part per line:
    &lt;div class="msg in"&gt;&lt;div class="call missed"&gt; &lt;p class="ic ic-video"&gt;&amp;#127909;&lt;/p&gt; &lt;p&gt;&lt;b&gt;Missed video call&lt;/b&gt;&lt;/p&gt; &lt;p class="length"&gt;11:02 PM&lt;/p&gt; &lt;p class="call-back"&gt;Call back&lt;/p&gt; &lt;/div&gt;&lt;/div&gt;
    ic-phone (&amp;#128222;) for an audio call. missed turns the circle red. length is the grey line: the time, or how long ("10 secs").
    call-back is optional. The card is grey on both sides, even for the point of view character's own calls. */
@@ -471,14 +537,18 @@
 #workskin .fbm.theme-dark .call .length { color: #b0b3b8; }
 #workskin .fbm.theme-dark .call .call-back { background: #4e4f50; }</code></pre>
 
-<p>Photos and videos use the chat pictures in the core (CHAT PHOTOS and VIDEOS in the Core part of the skin), and these rules take the bubble away so they sit on their own:</p>
+<h4 id="s28-7-7">28.7.7 Photos, Videos and Links in a Chat</h4>
 
-<pre><code>#workskin .fbm .msg.gallery { display: block; width: 60%; max-width: 60%; padding: 0; background: none; }
+<p>Photos and videos use the chat pictures in the core (see <a href="core-css.html#s3-10">Chat Photos</a> and <a href="core-css.html#s3-11">Videos</a>), and these rules take the bubble away so they sit on their own:</p>
+
+<pre><code>#workskin .fbm .msg.gallery { display: block; padding: 0; background: none; }
+#workskin .fbm .msg.msg.gallery { max-width: 72%; padding-left: 0.8em; padding-right: 0.8em; }
+#workskin .fbm .msg.gallery &gt; .photos { margin-left: -0.8em; margin-right: -0.8em; }
 #workskin .fbm .photos { border-radius: 18px; }
 #workskin .fbm .photos.one .photo .img-desc { padding: 2.5em 1em; background: #f0f0f0; color: #65676b; }
 #workskin .fbm .msg.out .photos.one .photo .img-desc { background: #0a7cff; color: #ffffff; }</code></pre>
 
-<p>A <code>gallery</code> message loses the bubble's padding and colour, and takes 60% of the width. The pictures get Messenger's <code>18px</code> round corners. A description in place of a single photo is a grey box, or blue in a message the POV character sent.</p>
+<p>A <code>gallery</code> message loses the bubble's colour, and is as wide as the widest text bubble (<code>72%</code>, see <a href="core-css.html#s3-11-4">Picture and Video Messages</a>): it keeps a text bubble's side padding, and the pictures are pulled out over it. The pictures get Messenger's <code>18px</code> round corners. A description in place of a single photo is a grey box, or blue in a message the POV character sent.</p>
 
 <details>
 <summary>The CSS for link cards</summary>
@@ -491,7 +561,7 @@
 #workskin .fbm .link-card .link-img img { display: block; width: 100%; height: auto; }
 #workskin .fbm .link-card .link-img .img-desc { display: block; padding: 2.5em 1em; background: #e4e6eb; color: #65676b; line-height: 1.3; text-align: center; }
 #workskin .fbm .link-card .link-title { padding-top: 0.55em; font-size: 0.95em; font-weight: bold; }
-#workskin .fbm .link-card .link-title a { color: inherit; text-decoration: none; }
+#workskin .fbm .link-card .link-title a:not(.tl) { color: inherit; text-decoration: none; border-bottom: 0; }
 #workskin .fbm .link-card .link-url { padding-bottom: 0.6em; color: #65676b; font-size: 0.8em; }</code></pre>
 
 </details>
@@ -511,6 +581,8 @@
 #workskin .fbm.theme-dark .msg &gt; .reacts { background: #303030; box-shadow: none; color: #e4e6eb; }
 #workskin .fbm.theme-dark .avatar.online::after { border-color: #000000; }</code></pre>
 
+<h4 id="s28-7-8">28.7.8 The Message Bar</h4>
+
 <pre><code>/* the message bar: camera, photos and voice, the "Aa" box, and the thumbs up */
 #workskin .fbm .footer { display: flex; align-items: center; margin: 0; padding: 0.5em 0.6em; }
 #workskin .fbm .footer .ic { flex: none; margin-right: 0.6em; }
@@ -522,7 +594,7 @@
 
 <p>The message bar is a row: the buttons, the rounded grey "Aa" box taking up the space in the middle, then the blue thumbs up.</p>
 
-<h3 id="s27-8">27.8 Dark Theme</h3>
+<h3 id="s28-8">28.8 Dark Theme</h3>
 
 <pre><code>/* ---------- Facebook: Dark theme (theme-dark) ---------- */
 #workskin .mob.fb.theme-dark { border-color: #3e4042; background: #242526; color: #e4e6eb; }
@@ -595,11 +667,11 @@
 #workskin .fbm.theme-dark .msg &gt; .reacts { background: #303030; box-shadow: none; color: #e4e6eb; }
 #workskin .fbm.theme-dark .avatar.online::after { border-color: #000000; }</code></pre>
 
-<p>With <code>theme-dark</code>, a post or the feed goes dark grey with light text, and a Messenger chat goes black. The greys get lighter, the blue gets brighter, and the lines and boxes get darker to match. Each rule is there twice, once for a post on its own and once for a post in a dark feed, which is why the posts in a feed don't need <code>theme-dark</code> of their own.</p>
+<p>With <code>theme-dark</code>, a post or the feed goes dark grey with light text, and a Messenger chat goes black. The greys get lighter, the blue gets brighter, and the lines and boxes get darker to match. Each rule is there twice, once for a post on its own and once for a post in a dark feed: <code>.fb.theme-dark</code> is a dark post, and <code>.fb-feed.theme-dark .fb</code> is any post in a dark feed. That's why the posts in a feed don't need <code>theme-dark</code> of their own.</p>
 
-<h3 id="s27-9">27.9 Icons</h3>
+<h3 id="s28-9">28.9 Icons</h3>
 
-<pre><code>/* the icons are pictures, with a symbol behind them for readers with the workskin off: &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt; */
+<pre><code>/* the icons are pictures, with a symbol behind them for readers with the work skin off: &lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt; */
 #workskin .fb .ic,
 #workskin .fb-feed .ic,
 #workskin .fbm .ic { display: inline-block; overflow: hidden; text-indent: -100em; white-space: nowrap; vertical-align: middle; background-repeat: no-repeat; background-position: center; background-size: contain; }
@@ -607,18 +679,18 @@
 #workskin .fb .liked:not([open]) .ic.ic-fb-like,
 #workskin .fb .tog[open]:not(.liked) .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }</code></pre>
 
-<p>Each icon is a picture, and the symbol typed inside it is pushed out of sight. The Like icon is a grey picture that swaps for a blue one when the post is liked. These rules are in Core 1.3, as the Classic Facebook looks use them too. Comment and Share are black pictures that other apps use as well, so they're set once in the core, under <a href="core-css.html#s3-21">Icon Pictures</a>, and turned grey by the button rules above.</p>
+<p>Each icon is a picture, and the symbol typed inside it is pushed out of sight. The Like icon is a grey picture that swaps for a blue one when the post is liked. These rules are in Core 1.3, as the Classic Facebook looks use them too. Comment and Share are black pictures that other apps use as well, so they're set once in the core, under <a href="core-css.html#s3-26">Icon Pictures</a>, and turned grey by the button rules above.</p>
 
 <pre><code>#workskin .fb-feed .on .ic.ic-home { background-image: url(https://images.squidge.org/images/2026/11/19/x-home-filled-black.png); }</code></pre>
 
-<p>The feed's icons (the menu lines, add, search, chat, photo, home, friends, video, bell and the POV character's picture) are shared with other apps too, so they're in the core, under <a href="core-css.html#s3-21">Icon Pictures</a>. The open Home tab gets the filled-in house, in Core 1.3.</p>
+<p>The feed's icons (the menu lines, add, search, chat, photo, home, friends, video, bell and the POV character's picture) are shared with other apps too, so they're in the core, under <a href="core-css.html#s3-26">Icon Pictures</a>. The open Home tab gets the filled-in house, in Core 1.3.</p>
 
 <pre><code>/* ---------- Facebook: Icons ---------- */
 #workskin .fbm .ic { width: 1.35em; height: 1.35em; }
 #workskin .fbm .ic.ic-fb-like { background-image: url(https://images.squidge.org/images/2026/12/04/fb-like-blue.png); }
 #workskin .fbm .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/12/04/fbm-send-blue.png); }</code></pre>
 
-<p>Messenger's icons are all the same size, a little bigger than the words. Its Like and send arrow are blue. Its other pictures (back, phone, video, camera, photo and mic) are in the core, under <a href="core-css.html#s3-21">Icon Pictures</a>.</p>
+<p>Messenger's icons are all the same size, a little bigger than the words. Its Like and send arrow are blue. Its other pictures (back, phone, video, camera, photo and mic) are in the core, under <a href="core-css.html#s3-26">Icon Pictures</a>.</p>
 
 <pre><code>/* Facebook icons, dark */
 #workskin .fb.theme-dark .counts .reacts &gt; span:not(.ic),
@@ -653,7 +725,7 @@
 #workskin .fbm.theme-dark .ic.ic-video { background-image: url(https://images.squidge.org/images/2026/11/15/video-white.png); }
 #workskin .fbm.theme-dark .ic.ic-camera { background-image: url(https://images.squidge.org/images/2026/11/15/camera-white.png); }</code></pre>
 
-<p>In the dark theme, the reaction circles and their edges go dark grey, the button icons are a little less see-through, and each picture swaps for a white one. A liked post's Like stays blue. The dark feed's white menu lines, add, search and chat are in the core, under <a href="core-css.html#s3-21">Icon Pictures</a>.</p>
+<p>In the dark theme, the reaction circles and their edges go dark grey, the button icons are a little less see-through, and each picture swaps for a white one. A liked post's Like stays blue. The dark feed's white menu lines, add, search and chat are in the core, under <a href="core-css.html#s3-26">Icon Pictures</a>.</p>
 
 <details>
 <summary>Options: your own icons</summary>

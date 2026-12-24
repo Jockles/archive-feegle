@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 5: iMessage CSS | jockles.com</title>
+  <title>Megaskin, Chapter 6: iMessage CSS | jockles.com</title>
   <!-- site meta -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
   <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://jockles.com/fic/megaskin/imessage-css.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="jockles.com">
-  <meta property="og:title" content="Megaskin, Chapter 5: iMessage CSS">
+  <meta property="og:title" content="Megaskin, Chapter 6: iMessage CSS">
   <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
   <meta property="og:url" content="https://jockles.com/fic/megaskin/imessage-css.html">
   <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
@@ -23,10 +23,10 @@
   <meta property="og:image:alt" content="jockles.com: All the Fannish things I do. Social Media AO3 Skin">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /site meta -->
-  <link rel="stylesheet" href="../../style.css?v=62d8c9f1">
+  <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=ca8324a2" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=a8d87836" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=1976f39c" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -66,47 +66,48 @@
       <p class="chapter-nav"><a href="imessage.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="whatsapp.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 5: iMessage CSS</h3>
+        <h3 class="chapter-title">Chapter 6: iMessage CSS</h3>
         <div id="workskin">
 <p>Thanks to CodenameCarrot and La_Temperanza, whose <a href="https://archiveofourown.org/works/6434845"><em>How to Make iOS Text Messages on AO3</em></a> this module is built on. Copied and adapted from it: picture messages, the typing dots, and the hidden text for readers with the style off.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s5-1">5.1 Getting the CSS</a></li>
-  <li><a href="#s5-2">5.2 How the Module is Laid Out</a></li>
-  <li><a href="#s5-3">5.3 The Container</a>
+  <li><a href="#s6-1">6.1 Getting the CSS</a></li>
+  <li><a href="#s6-2">6.2 How the Module is Laid Out</a></li>
+  <li><a href="#s6-3">6.3 The Container</a>
     <ul>
-      <li><a href="#s5-3-1">5.3.1 The Window</a></li>
-      <li><a href="#s5-3-2">5.3.2 Message Bar</a></li>
-      <li><a href="#s5-3-3">5.3.3 Typing Dots</a></li>
+      <li><a href="#s6-3-1">6.3.1 The Window</a></li>
+      <li><a href="#s6-3-2">6.3.2 Message Bar</a></li>
+      <li><a href="#s6-3-3">6.3.3 Typing Dots</a></li>
     </ul>
   </li>
-  <li><a href="#s5-4">5.4 Normal Messages</a>
+  <li><a href="#s6-4">6.4 Normal Messages</a>
     <ul>
-      <li><a href="#s5-4-1">5.4.1 Bubbles</a></li>
-      <li><a href="#s5-4-2">5.4.2 Green Bubbles</a></li>
-      <li><a href="#s5-4-3">5.4.3 Names, Status and System Lines</a></li>
-      <li><a href="#s5-4-4">5.4.4 Edited Messages</a></li>
-      <li><a href="#s5-4-5">5.4.5 Tapbacks</a></li>
-      <li><a href="#s5-4-6">5.4.6 Calls</a></li>
+      <li><a href="#s6-4-1">6.4.1 Bubbles</a></li>
+      <li><a href="#s6-4-2">6.4.2 Green Bubbles</a></li>
+      <li><a href="#s6-4-3">6.4.3 Names, Status and System Lines</a></li>
+      <li><a href="#s6-4-4">6.4.4 Edited Messages</a></li>
+      <li><a href="#s6-4-5">6.4.5 Replies</a></li>
+      <li><a href="#s6-4-6">6.4.6 Tapbacks</a></li>
+      <li><a href="#s6-4-7">6.4.7 Calls</a></li>
     </ul>
   </li>
-  <li><a href="#s5-5">5.5 Pictures</a></li>
-  <li><a href="#s5-6">5.6 Links</a></li>
-  <li><a href="#s5-7">5.7 Dark Theme</a></li>
-  <li><a href="#s5-8">5.8 Taking Parts Out</a></li>
+  <li><a href="#s6-5">6.5 Pictures</a></li>
+  <li><a href="#s6-6">6.6 Links</a></li>
+  <li><a href="#s6-7">6.7 Dark Theme</a></li>
+  <li><a href="#s6-8">6.8 Taking Parts Out</a></li>
 </ul>
 
-<p>This chapter goes through the CSS for the iMessage chats in the last chapter. It's the simplest of the modules, so it's a good one to learn from: every other module is built the same way, just with more parts.</p>
+<p>This chapter goes through the CSS for the iMessage chats in the <a href="imessage.html">iMessage</a> chapter. It's the simplest of the modules, so it's a good one to learn from: every other module is built the same way, just with more parts.</p>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
-<h3 id="s5-1">5.1 Getting the CSS</h3>
+<h3 id="s6-1">6.1 Getting the CSS</h3>
 
-<p>The iMessage CSS is here: <a href="css/imessage.css">jockles.com/fic/megaskin/css/imessage.css</a>. It needs the core CSS too, so paste the <a href="core-css.html">core</a> into your work skin first and this underneath it.</p>
+<p>The iMessage CSS is here: <a href="css/imessage.css">jockles.com/fic/megaskin/css/imessage.css</a>. It needs the core CSS too, so paste the core into your work skin first (see <a href="core-css.html#s3-1">Getting the CSS</a> in The Core CSS) and this underneath it.</p>
 
-<h3 id="s5-2">5.2 How the Module is Laid Out</h3>
+<h3 id="s6-2">6.2 How the Module is Laid Out</h3>
 
 <p>Every module is in the same order, so once you know your way around this one, you know your way around all of them:</p>
 
@@ -119,9 +120,9 @@
 
 <p>Every rule in it has <code>.imsg</code> in it, so it can only ever touch iMessage chats.</p>
 
-<h3 id="s5-3">5.3 The Container</h3>
+<h3 id="s6-3">6.3 The Container</h3>
 
-<h4 id="s5-3-1">5.3.1 The Window</h4>
+<h4 id="s6-3-1">6.3.1 The Window</h4>
 
 <pre><code>#workskin .imsg {
   background: #ffffff;
@@ -153,7 +154,7 @@
 
 </details>
 
-<h4 id="s5-3-2">5.3.2 Message Bar</h4>
+<h4 id="s6-3-2">6.3.2 Message Bar</h4>
 
 <pre><code>#workskin .imsg .footer {
   display: flex;
@@ -228,23 +229,23 @@
 <ul>
   <li><code>display: flex</code> lines the + button and the box up in a row, and <code>align-items: center</code> centres them against each other.</li>
   <li><code>flex: none</code> keeps the + button the same size, and <code>flex: 1</code> lets the box take up all the room that's left.</li>
-  <li>The microphone is pinned inside the right end of the box, the same way as a tapback. <code>top: 50%</code> with <code>translateY(-50%)</code> is the usual way to centre something from top to bottom: move its top edge halfway down, then move it back up by half its own height.</li>
+  <li>The microphone is pinned inside the right end of the box, the same way as a tapback (see <a href="imessage-css.html#s6-4-6">Tapbacks</a>, below). <code>top: 50%</code> with <code>translateY(-50%)</code> is the usual way to centre something from top to bottom: move its top edge halfway down, then move it back up by half its own height.</li>
   <li>The extra padding on the right of the box (<code>2.4em</code>) leaves room for the microphone, so the word never runs under it.</li>
 </ul>
 
 </details>
 
-<h4 id="s5-3-3">5.3.3 Typing Dots</h4>
+<h4 id="s6-3-3">6.3.3 Typing Dots</h4>
 
 <pre><code>#workskin .imsg .typing-indicator { padding: 0.6em 0.8em; line-height: 1; }
 
 #workskin .imsg .out.typing-indicator span:empty { background: #ffffff; }</code></pre>
 
-<p>The dots sit in an ordinary message bubble, so the bubble's colour, side and tail all come from <code>in</code> or <code>out</code>. The dots themselves are in the core CSS, the same for every chat app (see <a href="core-css.html#s3-13">Typing Dots</a>). Here the first rule gives the bubble a bit more padding, and the second makes the dots white on a blue sent bubble.</p>
+<p>The dots sit in an ordinary message bubble, so the bubble's colour, side and tail all come from <code>in</code> or <code>out</code>. The dots themselves are in the core CSS, the same for every chat app (see <a href="core-css.html#s3-15">Typing Dots</a>). Here the first rule gives the bubble a bit more padding, and the second makes the dots white on a blue sent bubble.</p>
 
-<h3 id="s5-4">5.4 Normal Messages</h3>
+<h3 id="s6-4">6.4 Normal Messages</h3>
 
-<h4 id="s5-4-1">5.4.1 Bubbles</h4>
+<h4 id="s6-4-1">6.4.1 Bubbles</h4>
 
 <pre><code>#workskin .imsg .msg {
   display: table;
@@ -293,13 +294,13 @@
 
 </details>
 
-<h4 id="s5-4-2">5.4.2 Green Bubbles</h4>
+<h4 id="s6-4-2">6.4.2 Green Bubbles</h4>
 
 <pre><code>#workskin .imsg .out.sms { background: #30d158; color: #ffffff; }</code></pre>
 
 <p><code>.out.sms</code> means a bubble that has both <code>out</code> and <code>sms</code>. Received messages are never green on a real iPhone, so the rule only works on sent ones - <code>in sms</code> does nothing.</p>
 
-<h4 id="s5-4-3">5.4.3 Names, Status and System Lines</h4>
+<h4 id="s6-4-3">6.4.3 Names, Status and System Lines</h4>
 
 <pre><code>#workskin .imsg .who {
   display: block;
@@ -327,7 +328,7 @@
 
 </details>
 
-<h4 id="s5-4-4">5.4.4 Edited Messages</h4>
+<h4 id="s6-4-4">6.4.4 Edited Messages</h4>
 
 <pre><code>#workskin .imsg .edited, #workskin .imsg .imsg-edited-in {
   display: block;
@@ -341,7 +342,75 @@
 
 <p>It's the same small print as the status line, but in Apple's blue (<code>#0a84ff</code>), which shows up on both light and dark chats. <code>imsg-edited-in</code> is the left-hand version, under a message from the other person.</p>
 
-<h4 id="s5-4-5">5.4.5 Tapbacks</h4>
+<h4 id="s6-4-5">6.4.5 Replies</h4>
+
+<pre><code>/* the message being replied to: an outlined bubble with grey words, on its sender's side */
+#workskin .imsg p.quote.in,
+#workskin .imsg p.quote.out {
+  max-width: 65%;
+  margin: 0.4em 0 0.15em;
+  padding: 0.35em 0.75em;
+  border: 1px solid #d1d1d6;
+  border-radius: 18px;
+  background: none;
+  color: #8e8e93;
+  font-size: 0.85em;
+}
+
+#workskin .imsg p.quote.in { margin-right: auto; }
+
+#workskin .imsg p.quote.out { margin-left: auto; }
+
+/* the box round the reply, with room for the line on the quote's side */
+#workskin .imsg div.imsg-thread.in,
+#workskin .imsg div.imsg-thread.out {
+  position: relative;
+  margin: 0;
+  padding: 0.1em 0 0 1.6em;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+
+#workskin .imsg div.imsg-thread.out { padding: 0.1em 1.6em 0 0; }
+
+/* the curve ends level with the middle of the last reply (of a one-line bubble), pointing at it */
+#workskin .imsg .imsg-thread::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 1.27em;
+  left: 0.6em;
+  width: 0.85em;
+  border-left: 3px solid #e5e5ea;
+  border-bottom: 3px solid #e5e5ea;
+  border-bottom-left-radius: 1em;
+}
+
+#workskin .imsg .imsg-thread.out::before {
+  left: auto;
+  right: 0.6em;
+  border-left: 0;
+  border-right: 3px solid #e5e5ea;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 1em;
+}</code></pre>
+
+<p>The line is the box's <code>::before</code>: a left border and a bottom border with one rounded corner make the curve. It runs from the top of the box to <code>1.27em</code> above the bottom, so it ends level with the middle of the last reply and leaves no gap below it. <code>out</code> flips it to the right. In dark mode the line is <code>#636366</code>.</p>
+
+<p>The small "Ilya replied" line is in the core, shared with WhatsApp. On the left it starts where a name line does:</p>
+
+<pre><code>#workskin .imsg .reply,
+#workskin .wa .reply {
+  margin: 0.5em 0.6em 0.1em 0.6em;
+  font-size: 0.75em;
+  opacity: 0.65;
+}
+
+/* a reply line on the left starts where a name line does */
+#workskin .imsg .reply:not(.out) { margin-left: 0.84em; }</code></pre>
+
+<h4 id="s6-4-6">6.4.6 Tapbacks</h4>
 
 <p>Tapbacks are the fiddliest part, because they sit half outside the bubble. They work by taking the reaction out of the normal flow of the text and pinning it to the bubble's corner:</p>
 
@@ -474,7 +543,7 @@
 
 </details>
 
-<h4 id="s5-4-6">5.4.6 Calls</h4>
+<h4 id="s6-4-7">6.4.7 Calls</h4>
 
 <pre><code>#workskin .imsg .msg:has(&gt; .call) { min-width: 11em; }
 
@@ -516,9 +585,13 @@
 
 </details>
 
-<h3 id="s5-5">5.5 Pictures</h3>
+<h3 id="s6-5">6.5 Pictures</h3>
 
-<pre><code>#workskin .imsg .msg.gallery { width: 55%; padding: 0.2em; }
+<pre><code>#workskin .imsg .msg.gallery { padding: 0.2em; }
+
+#workskin .imsg .msg.msg.gallery { padding-left: 0.8em; padding-right: 0.8em; }
+
+#workskin .imsg .msg.gallery &gt; .photos { margin-left: -0.6em; margin-right: -0.6em; }
 
 #workskin .imsg .photos { border-radius: 15px; }
 
@@ -528,12 +601,14 @@
 
 #workskin .imsg .photos.one .photo .img-desc { padding: 2.3em 0.8em; }</code></pre>
 
-<p>The picture grid itself is shared by every chat app and lives in Core, under Chat Photos. These rules only give it the iMessage look: a picture bubble is a fixed <code>55%</code> of the chat wide, whatever size the picture is, and the picture fills it. A description gets lots of padding so it's about the size of a photo.</p>
+<p>The picture grid itself is shared by every chat app and lives in the core (see <a href="core-css.html#s3-10">Chat Photos</a>). These rules only give it the iMessage look: a picture bubble is as wide as the longest message can be, whatever size the picture is (see <a href="core-css.html#s3-11-4">Picture and Video Messages</a>), and the picture fills it. The second and third rules give it the same side padding as a text bubble and pull the picture out over it, so it's as wide as the widest text bubble. A description gets lots of padding so it's about the size of a photo.</p>
 
 <details>
 <summary>Options: bigger or smaller pictures</summary>
 
-<p>Change the <code>55%</code> in the first rule. Anything over <code>75%</code> is held back by <code>max-width</code> in the bubble rule, so raise that as well if you want a picture wider than that.</p>
+<p>Pictures stop at the <code>75%</code> <code>max-width</code> in the bubble rule, so raise that for bigger pictures (it makes text bubbles wider too). For smaller pictures only, add a width that beats the core's:</p>
+
+<pre><code>#workskin .imsg .msg.msg.msg.gallery { width: 55%; }</code></pre>
 
 </details>
 
@@ -544,7 +619,7 @@
 
 </details>
 
-<h3 id="s5-6">5.6 Links</h3>
+<h3 id="s6-6">6.6 Links</h3>
 
 <pre><code>#workskin .imsg .in .fake-link, #workskin .imsg .in a:not(.tl) { color: #0a84ff; }
 
@@ -552,7 +627,7 @@
 
 <p>Links are blue in grey bubbles and white in blue ones, so they show up on both.</p>
 
-<h3 id="s5-7">5.7 Dark Theme</h3>
+<h3 id="s6-7">6.7 Dark Theme</h3>
 
 <p>The dark theme is the light rules again, with only the colours that change:</p>
 
@@ -574,7 +649,7 @@
 
 </details>
 
-<h3 id="s5-8">5.8 Taking Parts Out</h3>
+<h3 id="s6-8">6.8 Taking Parts Out</h3>
 
 <p>If you never use a part, you can delete its rules to make your skin shorter. Each part has a comment above it saying what it is. The ones that come out cleanly are:</p>
 
