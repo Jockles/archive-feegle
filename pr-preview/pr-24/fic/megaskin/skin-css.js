@@ -117,7 +117,9 @@
       });
       var names = profileNames(noComments(x)), said = x.match(/^\/\* PROFILE: (.+?) \*\//);
       if (!names.length) names = (noComments(x).match(/\.pov-[a-z0-9-]+/g) || []).slice(0, 1).map(function (n) { return n.slice(5); });
-      if (said) names = names.slice(0, 1);
+      // a piece with no label gets one, so it's still a piece of its own when the skin is opened again
+      if (!said && noComments(x).indexOf("{") >= 0) x = "/* PROFILE: " + (names.join(", ") || "Your own CSS") + " */\n" + x;
+      if (said && said[1] !== names.join(", ")) names = names.slice(0, 1);
       return { key: names.join(" "), label: said ? said[1].split(" - ")[0] : names.join(", ") || "Your own CSS", css: x };
     }).filter(function (x) { return noComments(x.css).indexOf("{") >= 0; });
   }
