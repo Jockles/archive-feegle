@@ -8,8 +8,8 @@
 /* PROFILE: Luca */
 #workskin .pfp.pfp-luca{background-image:url(https://images.squidge.org/images/2026/12/05/LucaMain.png)}
 #workskin .gr .pfp.pfp-luca{background-image:url(https://images.squidge.org/images/2026/12/15/LucaGrindr.jpg)}
-#workskin .tw .pfp.pfp-luca,#workskin .tw-reply .pfp.pfp-luca,#workskin .twdm .pfp.pfp-luca,#workskin .twc12 .pfp.pfp-luca,#workskin .twc16 .pfp.pfp-luca{background-image:url(https://images.squidge.org/images/2026/12/05/LucaMain.png)}
-#workskin .ig .pfp.pfp-luca,#workskin .igdm .pfp.pfp-luca,#workskin .fb .pfp.pfp-luca,#workskin .fb-feed .pfp.pfp-luca,#workskin .fbm .pfp.pfp-luca{background-image:url(https://images.squidge.org/images/2026/12/05/LucaPriv.png)}
+#workskin .tw .pfp.pfp-luca,#workskin .tw-feed .pfp.pfp-luca,#workskin .tw-reply .pfp.pfp-luca,#workskin .twdm .pfp.pfp-luca,#workskin .twc12 .pfp.pfp-luca,#workskin .twc16 .pfp.pfp-luca,#workskin .twc16-feed .pfp.pfp-luca{background-image:url(https://images.squidge.org/images/2026/12/05/LucaMain.png)}
+#workskin .ig .pfp.pfp-luca,#workskin .ig-feed .pfp.pfp-luca,#workskin .igdm .pfp.pfp-luca,#workskin .fb .pfp.pfp-luca,#workskin .fb-feed .pfp.pfp-luca,#workskin .fbm .pfp.pfp-luca{background-image:url(https://images.squidge.org/images/2026/12/05/LucaPriv.png)}
 #workskin .tb .pfp.pfp-luca{background-image:url(https://images.squidge.org/images/2026/12/05/SwedenHockey.png)}
 #workskin .gm .pfp.pfp-luca,#workskin .mail .pfp.pfp-luca{background-image:linear-gradient(135deg,#f6b26b,#e06666)}
 #workskin .dc .pfp.pfp-luca{background-image:linear-gradient(135deg,#8e7cc3,#6fa8dc)}
@@ -111,9 +111,9 @@
    (picture from the Check Please! Wiki: https://omgcheckplease.fandom.com/wiki/Adam_Birkholtz) */
 #workskin .pfp.pfp-holster{background-color:#138a72;color:#000000}
 #workskin .pfp.pfp-holster::before{content:"AB"}
-#workskin .tw .pfp.pfp-holster::before,#workskin .tw-reply .pfp.pfp-holster::before,#workskin .twdm .pfp.pfp-holster::before,#workskin .twc12 .pfp.pfp-holster::before,#workskin .twc16 .pfp.pfp-holster::before{display:none}
-#workskin .tw .pfp.pfp-holster,#workskin .tw-reply .pfp.pfp-holster,#workskin .twdm .pfp.pfp-holster,#workskin .twc12 .pfp.pfp-holster,#workskin .twc16 .pfp.pfp-holster{background-image:url(https://images.squidge.org/images/2026/12/05/Holster.png)}
-#workskin .ig .pfp.pfp-holster,#workskin .igdm .pfp.pfp-holster{background-color:#c13584;color:#ffffff}
+#workskin .tw .pfp.pfp-holster::before,#workskin .tw-feed .pfp.pfp-holster::before,#workskin .tw-reply .pfp.pfp-holster::before,#workskin .twdm .pfp.pfp-holster::before,#workskin .twc12 .pfp.pfp-holster::before,#workskin .twc16 .pfp.pfp-holster::before,#workskin .twc16-feed .pfp.pfp-holster::before{display:none}
+#workskin .tw .pfp.pfp-holster,#workskin .tw-feed .pfp.pfp-holster,#workskin .tw-reply .pfp.pfp-holster,#workskin .twdm .pfp.pfp-holster,#workskin .twc12 .pfp.pfp-holster,#workskin .twc16 .pfp.pfp-holster,#workskin .twc16-feed .pfp.pfp-holster{background-image:url(https://images.squidge.org/images/2026/12/05/Holster.png)}
+#workskin .ig .pfp.pfp-holster,#workskin .ig-feed .pfp.pfp-holster,#workskin .igdm .pfp.pfp-holster{background-color:#c13584;color:#ffffff}
 #workskin .tb .pfp.pfp-holster{background-color:#35465c;color:#ffffff}
 #workskin .dc .pfp.pfp-holster{background-color:#5865f2;color:#ffffff}
 #workskin .wa .who.pfp-holster,#workskin .wa .quote:has(.pfp-holster) b,#workskin .dc .who.pfp-holster,#workskin .dc .chat-name.pfp-holster{color:#1aa386}
@@ -146,7 +146,7 @@
 #workskin .handle.pfp-rose::after{content:"PoseyRosey"}
 #workskin .tw .handle.pfp-rose::after,#workskin .tw-reply .handle.pfp-rose::after,#workskin .twdm .handle.pfp-rose::after,#workskin .ig .handle.pfp-rose::after,#workskin .igdm .handle.pfp-rose::after,#workskin .twc12 .handle.pfp-rose::after,#workskin .twc16 .handle.pfp-rose::after{content:"RoseLandry"}
 /* her private Instagram and Twitter/X: acc-private */
-#workskin .tw .pfp.pfp-rose.acc-private,#workskin .tw-reply .pfp.pfp-rose.acc-private,#workskin .ig .pfp.pfp-rose.acc-private,#workskin .igdm .pfp.pfp-rose.acc-private{background-image:url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg)}
+#workskin .tw .pfp.pfp-rose.acc-private,#workskin .tw-feed .pfp.pfp-rose.acc-private,#workskin .tw-reply .pfp.pfp-rose.acc-private,#workskin .ig .pfp.pfp-rose.acc-private,#workskin .ig-feed .pfp.pfp-rose.acc-private,#workskin .igdm .pfp.pfp-rose.acc-private{background-image:url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg)}
 #workskin .tw .name.pfp-rose.acc-private::before,#workskin .tw-reply .name.pfp-rose.acc-private::before,#workskin .ig .name.pfp-rose.acc-private::before,#workskin .igdm .name.pfp-rose.acc-private::before{content:"Rose"}
 #workskin .ig .handle.pfp-rose.acc-private::after,#workskin .igdm .handle.pfp-rose.acc-private::after{content:"rosie.after.dark"}
 #workskin .tw .handle.pfp-rose.acc-private::after,#workskin .tw-reply .handle.pfp-rose.acc-private::after{content:"rosieafterdark"}
@@ -192,8 +192,8 @@
    acc- name: <span class="handle pfp-ilya acc-burner"> */
 #workskin .pfp.pfp-ilya{background-color:#b5433a;color:#ffffff;background-image:url(https://images.squidge.org/images/2026/12/05/IlyaHelmet.png)}
 #workskin .gr .pfp.pfp-ilya{background-image:url(https://images.squidge.org/images/2026/12/18/ilyagrindrpfp.jpg)}
-#workskin .tw .pfp.pfp-ilya,#workskin .tw-reply .pfp.pfp-ilya,#workskin .twdm .pfp.pfp-ilya,#workskin .twc12 .pfp.pfp-ilya,#workskin .twc16 .pfp.pfp-ilya{background-image:url(https://images.squidge.org/images/2026/12/05/Ilyapfp4.png)}
-#workskin .ig .pfp.pfp-ilya,#workskin .igdm .pfp.pfp-ilya{background-image:url(https://images.squidge.org/images/2026/12/05/Ilyapfp2.jpg)}
+#workskin .tw .pfp.pfp-ilya,#workskin .tw-feed .pfp.pfp-ilya,#workskin .tw-reply .pfp.pfp-ilya,#workskin .twdm .pfp.pfp-ilya,#workskin .twc12 .pfp.pfp-ilya,#workskin .twc16 .pfp.pfp-ilya,#workskin .twc16-feed .pfp.pfp-ilya{background-image:url(https://images.squidge.org/images/2026/12/05/Ilyapfp4.png)}
+#workskin .ig .pfp.pfp-ilya,#workskin .ig-feed .pfp.pfp-ilya,#workskin .igdm .pfp.pfp-ilya{background-image:url(https://images.squidge.org/images/2026/12/05/Ilyapfp2.jpg)}
 #workskin .tb .pfp.pfp-ilya{background-image:url(https://images.squidge.org/images/2026/12/05/ilyapfp5.png)}
 #workskin .gm .pfp.pfp-ilya,#workskin .mail .pfp.pfp-ilya{background-image:url(https://images.squidge.org/images/2026/12/05/Ilyapfp3.png)}
 #workskin .dc .pfp.pfp-ilya{background-image:url(https://images.squidge.org/images/2026/12/05/ilyapfp6.png)}
@@ -210,12 +210,12 @@
 #workskin .ig .who .handle.pfp-ilya::after,#workskin .igdm .chat-name .handle.pfp-ilya::after{background-image:url(https://images.squidge.org/images/2026/11/15/verified-blue.png);padding-right:1.3em}
 #workskin .pov-shane .name.pfp-ilya::before{content:"Lily"}
 /* Ilya's extra Instagram and Twitter/X account: acc-shanewife */
-#workskin .ig .pfp.pfp-ilya.acc-shanewife,#workskin .igdm .pfp.pfp-ilya.acc-shanewife,#workskin .tw .pfp.pfp-ilya.acc-shanewife,#workskin .tw-reply .pfp.pfp-ilya.acc-shanewife,#workskin .twdm .pfp.pfp-ilya.acc-shanewife,#workskin .twc12 .pfp.pfp-ilya.acc-shanewife,#workskin .twc16 .pfp.pfp-ilya.acc-shanewife{background-image:url(https://images.squidge.org/images/2026/12/05/WetShane.jpg)}
+#workskin .ig .pfp.pfp-ilya.acc-shanewife,#workskin .ig-feed .pfp.pfp-ilya.acc-shanewife,#workskin .igdm .pfp.pfp-ilya.acc-shanewife,#workskin .tw .pfp.pfp-ilya.acc-shanewife,#workskin .tw-feed .pfp.pfp-ilya.acc-shanewife,#workskin .tw-reply .pfp.pfp-ilya.acc-shanewife,#workskin .twdm .pfp.pfp-ilya.acc-shanewife,#workskin .twc12 .pfp.pfp-ilya.acc-shanewife,#workskin .twc16 .pfp.pfp-ilya.acc-shanewife,#workskin .twc16-feed .pfp.pfp-ilya.acc-shanewife{background-image:url(https://images.squidge.org/images/2026/12/05/WetShane.jpg)}
 #workskin .ig .name.pfp-ilya.acc-shanewife::before,#workskin .igdm .name.pfp-ilya.acc-shanewife::before,#workskin .tw .name.pfp-ilya.acc-shanewife::before,#workskin .tw-reply .name.pfp-ilya.acc-shanewife::before,#workskin .twdm .name.pfp-ilya.acc-shanewife::before,#workskin .twc12 .name.pfp-ilya.acc-shanewife::before,#workskin .twc16 .name.pfp-ilya.acc-shanewife::before{content:"Shane Hollander's Wife \1F3F3\FE0F\200D\1F308\1F4A6"}
 #workskin .ig .who .handle.pfp-ilya.acc-shanewife::after,#workskin .igdm .chat-name .handle.pfp-ilya.acc-shanewife::after{background-image:none;padding-right:0}
 #workskin .ig .handle.pfp-ilya.acc-shanewife::after,#workskin .igdm .handle.pfp-ilya.acc-shanewife::after,#workskin .tw .handle.pfp-ilya.acc-shanewife::after,#workskin .tw-reply .handle.pfp-ilya.acc-shanewife::after,#workskin .twdm .handle.pfp-ilya.acc-shanewife::after,#workskin .twc12 .handle.pfp-ilya.acc-shanewife::after,#workskin .twc16 .handle.pfp-ilya.acc-shanewife::after{content:"hollanderswife"}
 /* Ilya's extra Twitter/X account: acc-burner */
-#workskin .tw .pfp.pfp-ilya.acc-burner,#workskin .tw-reply .pfp.pfp-ilya.acc-burner,#workskin .twdm .pfp.pfp-ilya.acc-burner,#workskin .twc12 .pfp.pfp-ilya.acc-burner,#workskin .twc16 .pfp.pfp-ilya.acc-burner{background-image:url(https://images.squidge.org/images/2026/12/05/SureJan.jpg)}
+#workskin .tw .pfp.pfp-ilya.acc-burner,#workskin .tw-feed .pfp.pfp-ilya.acc-burner,#workskin .tw-reply .pfp.pfp-ilya.acc-burner,#workskin .twdm .pfp.pfp-ilya.acc-burner,#workskin .twc12 .pfp.pfp-ilya.acc-burner,#workskin .twc16 .pfp.pfp-ilya.acc-burner,#workskin .twc16-feed .pfp.pfp-ilya.acc-burner{background-image:url(https://images.squidge.org/images/2026/12/05/SureJan.jpg)}
 #workskin .tw .name.pfp-ilya.acc-burner::before,#workskin .tw-reply .name.pfp-ilya.acc-burner::before,#workskin .twdm .name.pfp-ilya.acc-burner::before,#workskin .twc12 .name.pfp-ilya.acc-burner::before,#workskin .twc16 .name.pfp-ilya.acc-burner::before{content:"hockey fan"}
 #workskin .tw .handle.pfp-ilya.acc-burner::after,#workskin .tw-reply .handle.pfp-ilya.acc-burner::after,#workskin .twdm .handle.pfp-ilya.acc-burner::after,#workskin .twc12 .handle.pfp-ilya.acc-burner::after,#workskin .twc16 .handle.pfp-ilya.acc-burner::after{content:"definitely_not_ilya"}
 /* Ilya's extra Tumblr account, his old blog: acc-old */
