@@ -274,7 +274,7 @@
         <span class="who">hayley <span class="tick ic ic-verified">&#10004;</span></span>
         <span class="tw-handle">@hockeyhayley</span>
         <span class="time">· 18h</span>
-        <span class="tw-account-label"><span class="ic ic-tw-fan">&#127917;</span> Fan account</span>
+        <span class="label"><span class="ic ic-tw-fan">&#127917;</span> Fan account</span>
       </p>
       <p class="text">my cat has watched every Voyageurs game this season. she has opinions</p>
       <p class="photos three">
@@ -633,7 +633,7 @@
         &lt;span class="who"&gt;hayley &lt;span class="tick ic ic-verified"&gt;&amp;#10004;&lt;/span&gt;&lt;/span&gt;
         &lt;span class="tw-handle"&gt;@hockeyhayley&lt;/span&gt;
         &lt;span class="time"&gt;· 18h&lt;/span&gt;
-        &lt;span class="tw-account-label"&gt;&lt;span class="ic ic-tw-fan"&gt;&amp;#127917;&lt;/span&gt; Fan account&lt;/span&gt;
+        &lt;span class="label"&gt;&lt;span class="ic ic-tw-fan"&gt;&amp;#127917;&lt;/span&gt; Fan account&lt;/span&gt;
       &lt;/p&gt;
       &lt;p class="text"&gt;my cat has watched every Voyageurs game this season. she has opinions&lt;/p&gt;
       &lt;p class="photos three"&gt;
@@ -2677,7 +2677,7 @@
 <details>
 <summary>Options: a fan account line</summary>
 
-<p>For a grey second line under the name, like "Fan account", add a <code>tw-account-label</code> span at the end of the line, after the time. The mask is an <code>ic-tw-fan</code> icon at the start of it. In a timeline it sits under the name, beside the picture, so there it only works on a tweet that has one:</p>
+<p>For a grey second line under the name, like "Fan account", add a <code>label</code> span at the end of the line, after the time, and type the words inside it. The mask is an <code>ic-tw-fan</code> icon at the start of it. It's the same <code>label</code> span a profile fills in for you: left empty with the character's <code>pfp-</code> class on it, it shows whatever line their profile has (see <a href="building-a-profile.html#app-settings">Settings that are app-specific</a> in Building a Profile). In a timeline it sits under the name, beside the picture, so there it only works on a tweet that has one:</p>
 
 <div class="tw-feed app">
   <div class="app-screen">
@@ -2687,7 +2687,7 @@
         <span class="who">hayley <span class="tick ic ic-verified">&#10004;</span></span>
         <span class="tw-handle">@hockeyhayley</span>
         <span class="time">· 18h</span>
-        <span class="tw-account-label"><span class="ic ic-tw-fan">&#127917;</span> Fan account</span>
+        <span class="label"><span class="ic ic-tw-fan">&#127917;</span> Fan account</span>
       </p>
     </div>
   </div>
@@ -2698,7 +2698,7 @@
   &lt;span class="who"&gt;hayley &lt;span class="tick ic ic-verified"&gt;&amp;#10004;&lt;/span&gt;&lt;/span&gt;
   &lt;span class="tw-handle"&gt;@hockeyhayley&lt;/span&gt;
   &lt;span class="time"&gt;· 18h&lt;/span&gt;
-  &lt;span class="tw-account-label"&gt;&lt;span class="ic ic-tw-fan"&gt;&amp;#127917;&lt;/span&gt; Fan account&lt;/span&gt;
+  &lt;span class="label"&gt;&lt;span class="ic ic-tw-fan"&gt;&amp;#127917;&lt;/span&gt; Fan account&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
 <p>The line can come from a character's profile instead, so it's set once for every tweet, using the empty <code>label</code> span at the end of the line. There's an example at the end of <a href="twitter-x.html#heading">Private Accounts</a>.</p>
