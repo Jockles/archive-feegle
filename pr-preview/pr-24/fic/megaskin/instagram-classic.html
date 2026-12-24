@@ -525,13 +525,15 @@
 <details>
 <summary>Options: a carousel with extra CSS</summary>
 
-<p>Instagram didn't let you post more than one photo until 2017, so this look only shows a carousel's first photo. If you still want one, add this CSS to the end of your work skin. It isn't part of the module, because the app didn't have it then:</p>
+<p>Instagram didn't let you post more than one photo until 2017, so this look only shows a carousel's first photo. If you still want one, add this CSS to the end of your work skin. It isn't part of the module, the pastes or the Skin Builder, because the app didn't have it then, and the Fic Builder doesn't offer it:</p>
 
 <pre><code>/* Extra CSS for old Instagram (igc12): carousels.
    Instagram didn't let you post more than one photo until 2017, so the igc12 look only shows a carousel's first photo.
    Paste this at the very end of your skin to turn the arrows, counter and dots back on. */
 #workskin .ig.igc12 .ig-next,
 #workskin .ig.igc12 .ig-carousel-info { display: block; }</code></pre>
+
+<p>The 2012-16 module hides a carousel's arrows (<code>ig-next</code>) and its counter and dots (<code>ig-carousel-info</code>). <code>display: block</code> shows them again.</p>
 
 <p>Then build the carousel the same way as now (see <a href="instagram.html#s15-4-4">A Carousel of Photos</a>).</p>
 
