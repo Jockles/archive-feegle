@@ -5878,7 +5878,7 @@
     if (!this.readOnly && this.value.trim() !== allProfilesCSS().trim()) pasteProfiles(this.value);
   });
   // redraw the boxes on the left too (after adding, removing or moving something)
-  function rerender() { renderEditor(); refresh(); if ($("fb-stars")) $("fb-stars").checked = stars(); if ($("fb-shorts")) $("fb-shorts").checked = shorts(); if ($("fb-tl-start") && document.activeElement !== $("fb-tl-start")) $("fb-tl-start").value = tlStart(); }
+  function rerender() { renderEditor(); refresh(); namesShow(); if ($("fb-stars")) $("fb-stars").checked = stars(); if ($("fb-shorts")) $("fb-shorts").checked = shorts(); if ($("fb-tl-start") && document.activeElement !== $("fb-tl-start")) $("fb-tl-start").value = tlStart(); }
 
   // ---------- script box ----------
 
@@ -10254,7 +10254,7 @@
       case "copy-html": copy("fb-html", t); return;
       case "copy-css": copy("fb-css", t); return;
       case "save-html": saveHTML(); return;
-      case "save-css": download("megaskin-profiles.css", allProfilesCSS(), "text/css"); return;
+      case "save-css": download(fileName(S.fileCss, "megaskin-profiles.css", ".css"), allProfilesCSS(), "text/css"); return;
       case "save-skin": { var k = skinCSS(); if (k) download("megaskin.css", k.css, "text/css"); return; }
       case "copy-skin": {
         var sk = skinCSS(); if (!sk) return;
@@ -10423,9 +10423,18 @@
   }
   // the HTML file has everything typed in hidden in a comment at the end, so it can be opened again here
   var MARK = "megaskin-fic-builder ";
+  // the names the files are saved under: typed in "File names", or taken from the file that was opened
+  function fileName(v, def, ext) {
+    v = String(v || "").replace(/[\\\/:*?"<>|\u0000-\u001f]/g, "").replace(/^[.\s]+|[.\s]+$/g, "");
+    if (!v) return def;
+    return (ext === ".html" ? /\.html?$/i : /\.css$/i).test(v) ? v : v + ext;
+  }
+  function namesShow() {
+    [["fb-name-html", "fileHtml"], ["fb-name-css", "fileCss"]].forEach(function (x) { var el = $(x[0]); if (el && document.activeElement !== el) el.value = S[x[1]] || ""; });
+  }
   function saveHTML() {
     var data = JSON.stringify(S).replace(/--/g, "-\\u002d"); // "--" can't go inside a comment
-    download("megaskin-chats.html", allHTML() + "\n\n<!-- " + MARK + data + " -->\n", "text/html");
+    download(fileName(S.fileHtml, "megaskin-chats.html", ".html"), allHTML() + "\n\n<!-- " + MARK + data + " -->\n", "text/html");
   }
   // the CSS file has every profile: the ones pasted in (minus any that were changed) and the new or changed ones
   function allProfilesCSS(html, forSkin) {
@@ -10490,7 +10499,15 @@
     html: function (st) { var keep = S; S = st; try { return allHTML(); } finally { S = keep; } }
   };
   if (!PAGE) return;
-  $("fb-open-html").addEventListener("change", function () { openFile(this, function (text) { readHTML(text, false); }); });
+  $("fb-open-html").addEventListener("change", function () {
+    var nm = this.files && this.files[0] ? this.files[0].name : "";
+    openFile(this, function (text) { if (readHTML(text, false) !== false && nm) { S.fileHtml = fileName(nm, "", ".html"); save(); namesShow(); } });
+  });
+  [["fb-name-html", "fileHtml", ".html"], ["fb-name-css", "fileCss", ".css"]].forEach(function (x) {
+    var el = $(x[0]); if (!el) return;
+    el.addEventListener("input", function () { S[x[1]] = el.value; save(); });
+    el.addEventListener("change", function () { S[x[1]] = fileName(el.value, "", x[2]); el.value = S[x[1]]; save(); });
+  });
   // the HTML box takes typing and pasting too: it's read again a moment after the last change
   var htmlWait = 0;
   $("fb-html").addEventListener("input", function () {
@@ -10502,7 +10519,9 @@
   // there are two "open a CSS file" buttons: one at the top, one in the existing profiles box
   Array.prototype.forEach.call(document.querySelectorAll(".fb-open-css"), function (input) {
     input.addEventListener("change", function () {
+      var nm = this.files && this.files[0] ? this.files[0].name : "";
       openFile(this, function (text) {
+        if (nm) S.fileCss = fileName(nm, "", ".css");
         S.pasted = ((S.pasted || "").trim() + "\n\n" + text.trim()).trim();
         addPasted();
         $("fb-paste-box").hidden = true;
