@@ -1218,6 +1218,13 @@
 /* sender name with the phone number at the right: <p class="who colour1">~ Name<span class="wa-no">+353...</span></p>
    also works inside a quote's <b> */
 #workskin .wa .wa-no{float:right;margin-left:1em;font-weight:normal;color:#667781}
+/* A NUMBER THE PHONE HASN'T SAVED, FROM A PROFILE: the profile holds the number, and unsaved shows their own WhatsApp name
+   and picture instead of the name and picture this phone saved for them (pov-). Add unsaved to the picture and the name line:
+   <p class="avatar unsaved"><span class="pfp pfp-rose"></span></p>
+   <p class="who pfp-rose unsaved">~ <span class="name pfp-rose"><span class="hide">Rose</span></span><span class="hide"> </span><span class="wa-no pfp-rose"><span class="hide">+1 613 555 0142</span></span><span class="hide">:</span></p>
+   In a one-to-one chat the number is the chat's name: <p class="mob-header unsaved"> ... <span class="chat-name"><span class="wa-no pfp-rose"><span class="hide">+1 613 555 0142</span></span></span>
+   In a reply: <p class="quote pfp-rose unsaved"> ... <b>~ <span class="name pfp-rose"><span class="hide">Rose</span></span></b> ... */
+#workskin .wa .mob-header .chat-name .wa-no{float:none;margin:0;font-weight:inherit;color:inherit}
 /* the little pointed corner on the first bubble of a run: add "tail" next to in or out */
 #workskin .wa .msg.tail{position:relative}
 #workskin .wa .in.tail{border-top-left-radius:0}

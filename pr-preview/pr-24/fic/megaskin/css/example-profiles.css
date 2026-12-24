@@ -158,6 +158,10 @@
 #workskin .dc .dc-tag.pfp-rose::before{content:"\2764\FE0F\20 PUCK"}
 /* and on Shane's phone she has her private picture */
 #workskin .pov-shane .pfp.pfp-rose{background-image:url(https://images.squidge.org/images/2026/12/05/RosePriv.jpg)}
+/* her WhatsApp number, and how she shows up on a phone that hasn't saved it (unsaved): her own name and picture */
+#workskin .wa-no.pfp-rose::after{content:"+1 613 555 0142"}
+#workskin .wa .unsaved .name.pfp-rose::before{content:"Rose"}
+#workskin .wa .unsaved .pfp.pfp-rose{background-image:url(https://images.squidge.org/images/2026/12/05/RoseHeadshot.jpg)}
 /* PROFILE: Shane */
 #workskin .pfp.pfp-shane{background-image:url(https://images.squidge.org/images/2026/12/05/ShaneHockey.png)}
 #workskin .fb .pfp.pfp-shane,#workskin .fb-feed .pfp.pfp-shane,#workskin .fbm .pfp.pfp-shane{background-image:url(https://images.squidge.org/images/2026/12/18/BeachShane.png)}
