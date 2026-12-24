@@ -227,7 +227,7 @@
   function load() {
     try {
       var t = localStorage.getItem(KEY);
-      if (t) { S = JSON.parse(t); if (S && S.cast && S.blocks) { S.blocks.forEach(oldFeed); return; } }
+      if (t) { S = JSON.parse(t); if (S && S.cast && S.blocks) { S.blocks.forEach(oldFeed); if (S.pasted) S.pasted = joinPasted("", S.pasted); return; } }
     } catch (e) {}
     starter();
   }
@@ -263,6 +263,20 @@
     return mine.concat(ex.map(function (e) { return [e[0], e[1] + " (example)"]; }));
   }
   // add any pasted profile that isn't in the cast yet
+  // profiles opened or pasted go after the ones already here, and a profile that comes again replaces its earlier copy
+  // (a piece is one "PROFILE:" block; anything that isn't a profile is kept, once)
+  function joinPasted(old, add) {
+    var all = ((old || "").trim() + "\n\n" + (add || "").trim()).trim();
+    var parts = all.split(/(?=\/\* PROFILE:)/).map(function (x) { return x.trim(); }).filter(Boolean), cut = false;
+    var slugs = parts.map(function (x) { var o = [], re = /#workskin \.pfp\.pfp-([a-z0-9-]+)\s*[{,]/g, m; while ((m = re.exec(x))) if (o.indexOf(m[1]) < 0) o.push(m[1]); return o; });
+    var keep = parts.filter(function (x, i) {
+      for (var j = i + 1; j < parts.length; j++) {
+        if (slugs[i].length ? slugs[i].every(function (k) { return slugs[j].indexOf(k) >= 0; }) : parts[j] === x) { cut = true; return false; }
+      }
+      return true;
+    });
+    return cut ? keep.join("\n\n") : all;
+  }
   function addPasted() {
     pastedProfiles().forEach(function (p) {
       // someone already in the cast with the skin's example: the pasted one takes over, unless it's been changed here
@@ -5864,7 +5878,7 @@
   function pasteProfiles(text) {
     var found = pastedProfiles(text);
     if (!found.length) { $("fb-css-status").textContent = "No profiles found in that. Check you copied the whole profile."; return; }
-    S.pasted = ((S.pasted || "").trim() + "\n\n" + text.trim()).trim();
+    S.pasted = joinPasted(S.pasted, text);
     addPasted();
     rerender();
     $("fb-css-status").textContent = "Added to the cast: " + found.map(function (p) { return p[1]; }).join(", ") + ".";
@@ -10010,7 +10024,7 @@
   function readHTML(text, fromBox) {
     var i = text.lastIndexOf("<!-- " + MARK);
     if (i >= 0) {
-      try { var d = JSON.parse(text.slice(i + 5 + MARK.length, text.lastIndexOf("-->")).trim()); if (!d.cast || !d.blocks) throw 0; S = d; S.blocks.forEach(oldFeed); rerender(); return true; }
+      try { var d = JSON.parse(text.slice(i + 5 + MARK.length, text.lastIndexOf("-->")).trim()); if (!d.cast || !d.blocks) throw 0; S = d; S.blocks.forEach(oldFeed); if (S.pasted) S.pasted = joinPasted("", S.pasted); rerender(); return true; }
       catch (err) { alert("That file looks like it was saved from here, but it's been changed, so it can't be opened."); return false; }
     }
     // a whole web page (like a work downloaded from AO3) has a head, a title and so on: the 'edit work' box never does
@@ -10102,7 +10116,7 @@
         $("fb-css").focus();
         return;
       case "paste-add":
-        S.pasted = ((S.pasted || "").trim() + "\n\n" + $("fb-paste").value.trim()).trim();
+        S.pasted = joinPasted(S.pasted, $("fb-paste").value);
         $("fb-paste").value = "";
         $("fb-paste-box").hidden = true;
         addPasted();
@@ -10522,7 +10536,7 @@
       var nm = this.files && this.files[0] ? this.files[0].name : "";
       openFile(this, function (text) {
         if (nm) S.fileCss = fileName(nm, "", ".css");
-        S.pasted = ((S.pasted || "").trim() + "\n\n" + text.trim()).trim();
+        S.pasted = joinPasted(S.pasted, text);
         addPasted();
         $("fb-paste-box").hidden = true;
         rerender();
