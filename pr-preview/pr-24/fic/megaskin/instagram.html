@@ -1438,7 +1438,7 @@
 
 <p>Add <code>real</code> to the carousel and to every photo in it, and use photos that are all the same shape, like Instagram does. The first photo goes in as normal. Every photo after it goes in the <code>&lt;summary&gt;</code> of its own <code>ig-next</code> block, as a <code>span</code> instead of a <code>p</code>, and each <code>ig-next</code> goes <em>inside</em> the one before it. So all the <code>&lt;/details&gt;</code> tags pile up at the end, one for each photo after the first.</p>
 
-<p>After each photo goes its <code>ig-carousel-info</code> line, with the counter at the top right ("2/3") and the dots underneath the photo. Put the dot for the photo you're on in <code>&lt;b&gt;</code>. The dots are light grey with a blue one in light mode, and dark grey with a blue one in dark mode. The bits in <code>hide</code> put the counter in brackets for anyone reading without the work skin.</p>
+<p>After each photo goes its <code>ig-carousel-info</code> line, with the counter at the top right ("2/3") in an <code>ig-carousel-count</code> span and the dots underneath the photo in an <code>ig-carousel-dots</code> span. Put the dot for the photo you're on in <code>&lt;b&gt;</code>. The dots are light grey with a blue one in light mode, and dark grey with a blue one in dark mode. The bits in <code>hide</code> put the counter in brackets for anyone reading without the work skin.</p>
 
 </details>
 
@@ -2970,7 +2970,7 @@
 
 </details>
 
-<p>The back arrow goes first in the header, before the picture, and the call and video buttons go last, after the status line:</p>
+<p>The back arrow goes first in the header, in a <code>back</code> span before the picture, and the call and video buttons go last, in a <code>btns</code> span after the status line. The message bar is a <code>footer</code> paragraph, and the camera at its start is an <code>igdm-cam</code> span:</p>
 
 <div class="mob igdm">
   <p class="mob-header">
