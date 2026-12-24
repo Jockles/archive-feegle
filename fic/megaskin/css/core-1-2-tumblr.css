@@ -1,53 +1,46 @@
 /* >>>>>>>>>> CORE 1.2: Tumblr (start) >>>>>>>>>> */
-/* ---------- CORE 1.2: TUMBLR ----------
-   Needed by Tumblr and Old Style Tumblr Posts, and nothing else. Not using any of them? You can leave this part out. */
+/* ---------- CORE 1.2: TUMBLR: only needed by Tumblr and Old Style Tumblr Posts ---------- */
 #workskin .tb{background:#ffffff;color:#000000;border:1px solid #e3e3e3;border-radius:14px;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.5}
-/* Header row of a post or of one reblog: picture, name + small grey line, optional Follow, dots.
-   Use <p class="top"> for the post, <p class="tb-blog"> inside each reblog. */
+/* the top line of a post or reblog */
 #workskin .tb .top,#workskin .tb .tb-blog{display:block;overflow:hidden;padding:0.8em 0.9em 0.3em 0.9em;font-weight:normal}
-/* thin line under a post's header (the reblog headers sit inside the body and don't get one) */
+/* line under a post's top line */
 #workskin .tb .top{padding-bottom:0.8em;border-bottom:1px solid #eeeeee}
-/* ...and the paragraph AO3 wraps around a header row's pieces */
+/* hides AO3's extra paragraph */
 #workskin .tb .top>p,#workskin .tb .text .tb-blog>p,#workskin .tb .stats>p{margin:0;padding:0}
 #workskin .tb .who{display:block;min-height:38px;margin-left:48px;overflow:hidden}
 #workskin .tb .top .who,#workskin .tb .tb-blog .who{display:flex;flex-direction:column;justify-content:center}
-/* the name stays on one line, and checkmarks that run out of room are cut off where the menu starts, like the app */
+/* the name: one line, cut off if too long */
 #workskin .tb .who>b{display:block;overflow:hidden;white-space:nowrap;font-weight:bold;line-height:1.3}
 #workskin .tb .detail{display:block;font-size:0.85em;color:#6c7a8b}
 #workskin .tb .detail b{color:#555555}
-/* the usual old-style reblog top line, with or without a comment: who reblogged whom, in bold grey, with the reblog icon between the names.
-   <span class="tb-reblogged">PoseyRosey <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> oghollanovtruther</span>
-   It goes in the who part instead of the name. */
+/* who reblogged whom, old style */
 #workskin .tb .who>.tb-reblogged{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#999999;font-size:1.08em;font-weight:bold;line-height:1.3}
 #workskin .tb .tb-reblogged .ic{margin:0 0.2em}
-/* initials by default; colour1-colour10 are the colours (set in the CORE), or put a picture
-   or a profile inside it with a pfp span */
+/* profile picture */
 #workskin .tb .avatar{display:flex;align-items:center;justify-content:center;float:left;position:relative;width:38px;height:38px;line-height:1;text-align:center;border-radius:50%;background-color:#8a8a8a;font-family:Arial,Helvetica,sans-serif;background-size:cover;background-position:center;color:#000000;font-size:0.85em;font-weight:bold}
 #workskin .tb .handle::after{background-repeat:no-repeat;background-position:right center;background-size:auto 0.9em}
-/* Follow button (optional) on a reblog header, for a blog you don't follow. It doesn't go on the post's top header:
-   you already follow the blog whose post is on your dash. */
+/* Follow button on a reblog */
 #workskin .tb .follow{display:block;float:right;margin:2px 0 0 0.55em;padding:0 1.1em;line-height:34px;border-radius:2em;background:#ececec;font-weight:bold;font-size:0.9em}
 #workskin .tb .menu{display:block;float:right;height:38px;line-height:38px;margin:0 0 0 0.6em;color:#777777;letter-spacing:0.05em;font-size:0.8em}
-/* the three dots are a picture: <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span> */
+/* the three dots */
 #workskin .tb .menu.ic{width:1.9em;height:38px;opacity:0.55}
 #workskin .tb .text{display:block;padding:0.3em 0 0.8em 0}
 #workskin .tb .text p{margin:0.5em 0;padding:0 0.9em}
 #workskin .tb :not(.pfp)>img{display:block;max-width:92%;height:auto;margin:0.6em auto;border-radius:4px}
-/* PICTURES AND GIFS: a picture post goes edge to edge across the card. */
+/* PICTURES AND GIFS */
 #workskin .tb .photos{display:block;margin:0.6em 0}
-/* pictures at the very start of a post sit right up against the header */
+/* pictures at the start of a post */
 #workskin .tb .text>.photos:first-child,#workskin .tb .tb-reblog>.tb-blog+.photos{margin-top:-0.3em}
 #workskin .tb .text .tb-row{display:flex;margin:0 0 4px 0;padding:0}
 #workskin .tb .text .tb-row:last-child{margin-bottom:0}
 #workskin .tb .photo{display:block;position:relative;flex:1 1 0;overflow:hidden;background:#e8e8e8}
 #workskin .tb .photo img{display:block;width:100%;max-width:none;height:auto;margin:0;border-radius:0}
-/* two side by side: each is a square box, with a small gap between */
+/* two side by side */
 #workskin .tb .tb-row.two .photo{height:0;padding:50% 0 0 0}
 #workskin .tb .tb-row.two .photo~.photo,#workskin .tb .tb-row.three .photo~.photo{margin-left:4px}
-/* three side by side: <p class="tb-row three">, three square boxes */
+/* three side by side */
 #workskin .tb .tb-row.three .photo{height:0;padding:33.33% 0 0 0}
-/* the shape of a row: add wide for boxes about 16:9 (screencap gifsets), or tall for boxes about 4:5 (portrait art).
-   Every picture in a row is the same height, so a set lines up. A row of one keeps the picture's own shape, or takes wide */
+/* wide and tall rows */
 #workskin .tb .tb-row.wide .photo{height:0;padding:56.25% 0 0 0}
 #workskin .tb .tb-row.two.wide .photo{padding-top:28.13%}
 #workskin .tb .tb-row.three.wide .photo{padding-top:18.75%}
@@ -55,17 +48,10 @@
 #workskin .tb .tb-row.three.tall .photo{padding-top:41.67%}
 #workskin .tb .tb-row.two .photo img,#workskin .tb .tb-row.three .photo img,#workskin .tb .tb-row.wide .photo img{position:absolute;top:-9999px;bottom:-9999px;left:0;margin:auto 0}
 #workskin .tb .tb-row.two .photo img.landscape,#workskin .tb .tb-row.three .photo img.landscape,#workskin .tb .tb-row.wide .photo img.landscape{top:0;bottom:auto;right:-9999px;left:-9999px;width:auto;height:100%;margin:0 auto}
-/* no picture? Put the words in its place: <span class="photo"><span class="img-desc">[...]</span></span> */
+/* a described picture */
 #workskin .tb .photo .img-desc{display:block;padding:3em 1em;color:#777777;line-height:1.3;text-align:center}
 #workskin .tb .tb-row.two .img-desc,#workskin .tb .tb-row.three .img-desc,#workskin .tb .tb-row.wide .img-desc{position:absolute;top:0;left:0;box-sizing:border-box;width:100%;height:100%;padding:1em 0.5em;font-size:0.8em}
-/* a link post: a rounded box with the page's picture on top and its title over it, then a line about it if you want one (cut to two lines), and the address
-   <div class="link-card">
-     <p class="link-img"><img src="..." alt="..."></p>
-     <p class="link-title">The page's title</p>
-     <p class="link-desc">A line about the page</p>
-     <p class="link-url">ao3.org</p>
-   </div>
-   It goes nowhere. To make it a real link, put the title in a link: <p class="link-title"><a href="https://...">The page's title</a></p> */
+/* link post */
 #workskin .tb .link-card{display:block;position:relative;margin:0.6em 0.9em;overflow:hidden;border:1px solid #e0e0e0;border-radius:8px}
 #workskin .tb .link-card>br{display:none}
 #workskin .tb .link-card p{margin:0;padding:0 12px}
@@ -78,33 +64,32 @@
 #workskin .tb .link-card .link-title a{color:inherit;text-decoration:none;border-bottom:0}
 #workskin .tb .link-card .link-desc{max-height:2.7em;margin-top:0.6em;overflow:hidden;line-height:1.35}
 #workskin .tb .link-card .link-url{padding-top:0.4em;padding-bottom:0.7em;color:#777777;font-size:0.75em;text-transform:uppercase}
-/* a real video in a Tumblr post fills the width, 16:9 unless it's a video tag with its own size */
+/* real video */
 #workskin .tb .photo iframe{aspect-ratio:16 / 9}
 #workskin .tb .tb-tags{display:block;margin:0;padding:0.2em 0.9em 0.6em 0.9em;color:#777777;font-size:0.88em}
-/* the bottom row: replies, reblogs and likes, each with its own count, then share on the far right
-   <div class="stats"><p class="stat comments"><span class="ic ic-comment">&#9993;</span> 7<span class="hide"> replies</span></p> ... </div> */
+/* the bottom row */
 #workskin .tb .stats{display:flex;align-items:center;padding:0.6em 0.9em 0.9em 0.9em;color:#555555}
-/* each button and its count takes an equal share of the row */
+/* each button */
 #workskin .tb .stat{display:block;flex:1 1 0;margin:0;white-space:nowrap}
 #workskin .tb .stats .ic{display:inline-block;margin-right:0.3em;font-size:1.3em;line-height:1;vertical-align:-0.15em}
 #workskin .tb .tog summary{display:inline-block;list-style:none;cursor:pointer;color:inherit}
 #workskin .tb .tog summary::-webkit-details-marker{display:none}
 #workskin .tb .tog summary::marker{content:""}
-/* the two numbers: off shows to begin with, on shows after a click */
+/* the number before and after a click */
 #workskin .tb .tog .on{display:none}
 #workskin .tb .tog[open] .on{display:inline}
 #workskin .tb .tog[open] .off{display:none}
-/* a liked heart is red and filled in: add liked to the stat, or let the reader click a tog */
-/* quote post: <p class="quote">text</p><p class="tb-source">&mdash; someone</p> */
+/* liked */
+/* quote post */
 #workskin .tb .quote{font-family:Georgia,serif;font-size:1.9em;line-height:1.25}
 #workskin .tb .quote::before{content:"\201C"}
 #workskin .tb .quote::after{content:"\201D"}
 #workskin .tb .tb-source{font-size:0.9em}
-/* chat post: <div class="tb-chat"><p><b>Name:</b> line</p>...</div> */
+/* chat post */
 #workskin .tb .tb-chat{display:block;margin:0.6em 0.9em;font-family:Courier,monospace;line-height:1.4}
 #workskin .tb .tb-chat p{margin:0;padding:0.35em 0}
 #workskin .tb .tb-chat b{font-weight:bold}
-/* links and mentions of other blogs, eg <span class="fake-link">@rinkrat</span> */
+/* links and mentions */
 #workskin .tb .fake-link,#workskin .tb a:not(.tl){color:#0070b8}
 #workskin .tb{max-height:700px;overflow-y:auto;overflow-x:hidden}
 #workskin .tb.theme-dark .fake-link,#workskin .tb.theme-dark a:not(.tl){color:#00b8ff}
@@ -128,25 +113,25 @@
 #workskin .tb.theme-dark .ic.ic-comment{background-image:url(https://images.squidge.org/images/2026/11/15/comment-white.png)}
 #workskin .tb.theme-dark .ic.ic-share-up{background-image:url(https://images.squidge.org/images/2026/11/15/share-up-white.png)}
 #workskin .tb.theme-dark .ic.ic-more{background-image:url(https://images.squidge.org/images/2026/11/15/menu-horizontal-white.png)}
-/* the ask and answer boxes: <div class="tb-ask"> */
+/* ask and answer boxes */
 #workskin .tb .tb-ask{display:block;position:relative;background:#f5f5f5;border-radius:8px;padding:0.8em 0.9em 0.4em 0.9em;margin:0.6em 50px 0.6em 0.9em}
-/* little pointer on the right edge of an ask box, towards the square picture */
+/* the ask box's pointer */
 #workskin .tb .tb-ask::after{content:'';position:absolute;top:1.2em;right:-6px;width:0;height:0;border-style:solid;border-width:6px 0 6px 7px;border-color:transparent transparent transparent #f5f5f5}
 #workskin .tb .tb-asker{display:block;margin:0 0 0.6em 0;padding-right:2.8em;color:#6b6b6b}
 #workskin .tb .tb-asker b{font-weight:bold;color:#6b6b6b}
 #workskin .tb .text .tb-ask p{margin:0.5em 0;padding:0}
-/* small square picture at the top right of an ask box */
+/* the ask box's picture */
 #workskin .tb .tb-ask-pfp{display:flex;align-items:center;justify-content:center;position:absolute;top:0.8em;right:-36px;width:28px;height:28px;line-height:1;text-align:center;border-radius:50%;background-color:#8a8a8a;font-family:Arial,Helvetica,sans-serif;background-size:cover;background-position:center;color:#000000;font-size:0.75em;font-weight:bold}
-/* ROUNDED SQUARE PICTURES: on Tumblr, each blog picks a circle or a rounded square for its picture, and it's the same everywhere that blog shows up. */
+/* ROUNDED SQUARE PICTURES */
 #workskin .tb .avatar.square,#workskin .tb .tb-ask-pfp.square,#workskin .tb .square .pfp{border-radius:15%}
-/* the share button only takes the room it needs, at the right-hand end: add right to its stat */
+/* share button on the right */
 #workskin .tb .stat.right{flex:none}
 #workskin .tb .stat.right .ic{margin-right:0}
 /* asks, dark */
 #workskin .tb.theme-dark .tb-ask{background:#272727}
 #workskin .tb.theme-dark .tb-asker,#workskin .tb.theme-dark .tb-asker b{color:#a8a8a8}
 #workskin .tb.theme-dark .tb-ask::after{border-left-color:#272727}
-/* a heading in a post: <h2>A heading</h2>. Set in full here, so it looks the same on AO3 as on the site */
+/* a heading in a post */
 #workskin .tb .text h2{margin:0.83em 0;padding:0 0 4px 0;border:0;border-bottom:1px solid #e0d6cc;background:none;color:inherit;font-family:Georgia,"Times New Roman",serif;font-size:2em;font-style:normal;font-weight:normal;line-height:1.5;letter-spacing:normal;text-align:left;text-transform:none}
 #workskin .tb.theme-dark .text h2{border-bottom-color:#352c27}
 /* <<<<<<<<<< CORE 1.2: Tumblr (end) <<<<<<<<<< */
