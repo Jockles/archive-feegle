@@ -62,7 +62,7 @@
 #workskin .ig.igc12 .stat.liked .ic,#workskin .ig.igc12 .tog[open] .ic{opacity:1}
 #workskin .ig.igc12 .stat.liked .ic.ic-heart,#workskin .ig.igc12 .tog[open] .ic.ic-heart{background-image:url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png)}
 /* the likes line, names in the caption and comments, and hashtags: blue */
-#workskin .ig.igc12 .counts,#workskin .ig.igc12 .caption b,#workskin .ig.igc12 .comment b,#workskin .ig.igc12 .fake-link{color:#125688}
+#workskin .ig.igc12 .counts,#workskin .ig.igc12 .caption b,#workskin .ig.igc12 .comment b,#workskin .ig.igc12 .fake-link,#workskin .ig.igc12 a:not(.tl){color:#125688}
 #workskin .ig.igc12 .counts{padding:0.45em 0.6em 0.15em 0.6em;font-weight:normal}
 /* a grey heart before the likes, and a grey bubble before "view all" */
 #workskin .ig.igc12 .counts::before{content:"\2665\00a0";color:#c0c0c0}

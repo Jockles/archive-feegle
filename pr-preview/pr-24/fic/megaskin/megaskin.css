@@ -163,8 +163,9 @@
    A real <a href="..."> inside a chat gets the same look. Each app has its own link colour. */
 #workskin .mob .fake-link,#workskin .mob a:not(.tl){text-decoration:underline}
 #workskin .mob .fake-link,#workskin .mob a:not(.tl){cursor:pointer}
-/* in posts, written-out links and hashtags are only coloured, not underlined */
-#workskin .tw .fake-link,#workskin .tw-reply .fake-link,#workskin .twc12 .fake-link,#workskin .twc16 .fake-link,#workskin .ig .fake-link,#workskin .tb .fake-link{text-decoration:none;cursor:auto}
+/* in posts, written-out links and hashtags are only coloured, not underlined (Tumblr underlines them) */
+#workskin .tw .fake-link,#workskin .tw-reply .fake-link,#workskin .twc12 .fake-link,#workskin .twc16 .fake-link,#workskin .ig .fake-link{text-decoration:none;cursor:auto}
+#workskin .twc12 a:not(.tl),#workskin .twc16 a:not(.tl),#workskin .ig a:not(.tl){text-decoration:none}
 /* ---------- Hover and tap translations ---------- */
 /* ---- hover / tap translations ---- */
 #workskin a.tl,#workskin a.tl:link,#workskin a.tl:visited,#workskin a.tl:hover,#workskin a.tl:focus,#workskin a.tl:active{color:inherit;text-decoration:none;border-bottom:1px dotted;/* delete this line to hide the dotted line on every translation (for just one, use the egg class below) */}
@@ -1439,6 +1440,8 @@
 /* each message is a box: <div class="msg out"> (the POV character's, yellow) or <div class="msg in"> (the other person's, blue), with the words in a p.
    Add tail to the last message in a row for the little point at its bottom corner. */
 #workskin .gr .msg{position:relative;display:table;max-width:78%;margin:0.45em 0;padding:0.45em 0.75em;border-radius:2px;color:#000000;line-height:1.35}
+/* a real link in a bubble looks like a fake one: the bubble's text colour, underlined */
+#workskin .gr a:not(.tl){color:inherit}
 #workskin .gr .msg.out{margin-left:auto;background:#ffcc00}
 #workskin .gr .msg.in{margin-right:auto;background:#64cffc}
 #workskin .gr .msg.out.tail::after,#workskin .gr .msg.in.tail::after{content:"";position:absolute;bottom:0;width:0;height:0;border-bottom:8px solid #ffcc00}
@@ -2091,8 +2094,8 @@
 #workskin .twc12 .avatar .pfp{border-radius:0}
 #workskin .twc12 .text{display:block;margin:0.1em 0 0.15em 0}
 /* #hashtags, @mentions, links: plain black in the timeline, and only blue once the tweet is opened (big) */
-#workskin .twc12 .fake-link{color:inherit}
-#workskin .twc12.big .fake-link{color:#2b9bd8}
+#workskin .twc12 .fake-link,#workskin .twc12 a:not(.tl){color:inherit}
+#workskin .twc12.big .fake-link,#workskin .twc12.big a:not(.tl){color:#2b9bd8}
 /* "Retweeted by Shane" under the words: <p class="tw-label"><span class="ic ic-tw-repost">&#8644;</span> Retweeted by Shane</p> */
 #workskin .twc12 .tw-label{display:block;margin:0.2em 0 0 0;color:#8899a6;font-size:0.8em}
 #workskin .twc12 .tw-label .ic{width:1.1em;height:1.1em;margin-right:0.3em;vertical-align:-0.25em}
@@ -2220,7 +2223,7 @@
 #workskin .twc16 .reply{display:block;margin:0.05em 0 0 0;color:#657786;font-size:0.9em}
 #workskin .twc16 .text{display:block;margin:0.1em 0 0.25em 0}
 /* #hashtags, @mentions, links */
-#workskin .twc16 .fake-link{color:#1da1f2}
+#workskin .twc16 .fake-link,#workskin .twc16 a:not(.tl){color:#1da1f2}
 /* a quoted tweet, in a box under the words:
    <div class="quote"><p class="top"><span class="who">Name</span> <span class="tw-handle">@handle</span></p><p class="text">...</p></div> */
 #workskin .twc16 .quote{display:block;margin:0.5em 0;padding:0.5em 0.8em;border:1px solid #ccd6dd;border-radius:14px;font-size:0.95em}
@@ -2789,7 +2792,7 @@
 #workskin .ig.igc12 .stat.liked .ic,#workskin .ig.igc12 .tog[open] .ic{opacity:1}
 #workskin .ig.igc12 .stat.liked .ic.ic-heart,#workskin .ig.igc12 .tog[open] .ic.ic-heart{background-image:url(https://images.squidge.org/images/2026/11/15/heart-filled-red.png)}
 /* the likes line, names in the caption and comments, and hashtags: blue */
-#workskin .ig.igc12 .counts,#workskin .ig.igc12 .caption b,#workskin .ig.igc12 .comment b,#workskin .ig.igc12 .fake-link{color:#125688}
+#workskin .ig.igc12 .counts,#workskin .ig.igc12 .caption b,#workskin .ig.igc12 .comment b,#workskin .ig.igc12 .fake-link,#workskin .ig.igc12 a:not(.tl){color:#125688}
 #workskin .ig.igc12 .counts{padding:0.45em 0.6em 0.15em 0.6em;font-weight:normal}
 /* a grey heart before the likes, and a grey bubble before "view all" */
 #workskin .ig.igc12 .counts::before{content:"\2665\00a0";color:#c0c0c0}
@@ -4100,6 +4103,8 @@
 #workskin .fbm .link-card .link-img .img-desc{display:block;padding:2.5em 1em;background:#e4e6eb;color:#65676b;line-height:1.3;text-align:center}
 #workskin .fbm .link-card .link-img.video .img-desc{padding-top:72px}
 #workskin .fbm .link-card .link-title{padding-top:0.55em;font-size:0.95em;font-weight:bold}
+/* a real link in a bubble looks like a fake one: the bubble's text colour, underlined */
+#workskin .fbm a:not(.tl){color:inherit}
 #workskin .fbm .link-card .link-title a:not(.tl){color:inherit;text-decoration:none;border-bottom:0}
 #workskin .fbm .link-card .link-url{padding-bottom:0.6em;color:#65676b;font-size:0.8em}
 /* their picture beside their messages: <div class="row"> with <p class="avatar">, then their messages (and a who line in a group). The picture sits by the last one */

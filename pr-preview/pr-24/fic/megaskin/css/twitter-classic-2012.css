@@ -27,8 +27,8 @@
 #workskin .twc12 .avatar .pfp{border-radius:0}
 #workskin .twc12 .text{display:block;margin:0.1em 0 0.15em 0}
 /* #hashtags, @mentions, links: plain black in the timeline, and only blue once the tweet is opened (big) */
-#workskin .twc12 .fake-link{color:inherit}
-#workskin .twc12.big .fake-link{color:#2b9bd8}
+#workskin .twc12 .fake-link,#workskin .twc12 a:not(.tl){color:inherit}
+#workskin .twc12.big .fake-link,#workskin .twc12.big a:not(.tl){color:#2b9bd8}
 /* "Retweeted by Shane" under the words: <p class="tw-label"><span class="ic ic-tw-repost">&#8644;</span> Retweeted by Shane</p> */
 #workskin .twc12 .tw-label{display:block;margin:0.2em 0 0 0;color:#8899a6;font-size:0.8em}
 #workskin .twc12 .tw-label .ic{width:1.1em;height:1.1em;margin-right:0.3em;vertical-align:-0.25em}
