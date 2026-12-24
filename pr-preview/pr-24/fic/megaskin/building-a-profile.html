@@ -789,7 +789,39 @@
 <p><strong>WhatsApp</strong> (<code>.wa</code>)</p>
 <ul>
   <li><strong>Name colour</strong>: see <a href="#colour">Name colours</a>.</li>
+  <li><strong>Phone number</strong>, for when someone's number isn't saved on the phone. It never shows on its own, only where the HTML asks for it with a <code>wa-no</code> span. The other two lines give the name and picture they picked for themselves, which show while they're <code>unsaved</code>, even on a phone that has them saved as something else:</li>
 </ul>
+<pre><code>#workskin .wa-no.pfp-rose::after { content: "+1 613 555 0142"; }
+#workskin .wa .unsaved .name.pfp-rose::before { content: "Rose"; }
+#workskin .wa .unsaved .pfp.pfp-rose { background-image: url(https://images.squidge.org/images/2026/12/05/RoseHeadshot.jpg); }</code></pre>
+<p>Here's Rose texting Shane before he's saved her number, then after. Her picture changes to the one Shane has for her, and the number goes:</p>
+<div class="mob wa pov-shane">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar unsaved">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-rose unsaved">~ <span class="name pfp-rose"><span class="hide">Rose</span></span><span class="hide"> </span><span class="wa-no pfp-rose"><span class="hide">+1 613 555 0142</span></span><span class="hide">:</span></p>
+        <p>hi!! it's Rose, Ilya gave me your number</p>
+        <p class="time">18:02</p>
+      </div>
+    </div>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-rose">
+          <span class="name pfp-rose"><span class="hide">Rose</span></span><span class="hide">:</span>
+        </p>
+        <p>did you save me yet? 👀</p>
+        <p class="time">18:20</p>
+      </div>
+    </div>
+  </div>
+</div>
+<p>How to write the HTML for it, in groups, quotes and one-to-one headers, is in the WhatsApp chapter under <a href="whatsapp.html#s6-6-2">Phone Numbers and Nicknames</a>.</p>
 
 <h4 id="backgrounds">Phone Backgrounds</h4>
 <p>Some apps allow the setting of custom backgrounds on the messaging window. These can also be set in the profile, and can be a good way to show your reader whose phone they're looking at</p>

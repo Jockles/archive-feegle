@@ -861,6 +861,41 @@
 </details>
 
 <details>
+<summary>Options: a number the phone hasn't saved</summary>
+
+<p>In a one-to-one chat with someone the POV character hasn't saved, WhatsApp shows their number as the chat's name. For a character with a number in their profile, add <code>unsaved</code> to the <code>mob-header</code> and put a <code>wa-no</code> span in <code>chat-name</code>. The line under it can hold "~" and their own WhatsApp name, or "online" or "last seen" typed in:</p>
+
+<div class="mob wa pov-shane">
+  <p class="mob-header unsaved">
+    <span class="back">
+      <span class="ic ic-back">&#8592;</span>
+    </span>
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-rose"></span>
+    </span><span class="hide">, </span>
+    <span class="chat-name"><span class="wa-no pfp-rose"><span class="hide">+1 613 555 0142</span></span></span><span class="hide"> - </span>
+    <span>~ <span class="name pfp-rose"><span class="hide">Rose</span></span></span>
+    <span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span>
+  </p>
+</div>
+
+<pre><code>&lt;p class="mob-header unsaved"&gt;
+  &lt;span class="back"&gt;
+    &lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+    &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+  &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+  &lt;span class="chat-name"&gt;&lt;span class="wa-no pfp-rose"&gt;&lt;span class="hide"&gt;+1 613 555 0142&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+  &lt;span&gt;~ &lt;span class="name pfp-rose"&gt;&lt;span class="hide"&gt;Rose&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="btns"&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+
+<p>With the workskin off it reads "Profile picture, +1 613 555 0142 - ~ Rose". Once the number's saved, go back to the header with their name in it, above. Their quotes and typing dots follow the same choice: "~ Rose" while unsaved, and their saved name after.</p>
+
+</details>
+
+<details>
 <summary>Options: a plain header with no picture or icons</summary>
 
 <p>For a quick chat, a single <code>mob-header</code> paragraph makes a plain bar (green in light mode, dark grey in dark mode) with just the name and status, by leaving out everything else:</p>
@@ -1494,6 +1529,24 @@
   &lt;p class="quote colour1"&gt;&lt;span class="hide"&gt;[Replying to &lt;/span&gt;&lt;b&gt;~ Rose&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="wa-no"&gt;+353 85 123 4567&lt;/span&gt;&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;br&gt;DINNER PARTY. my place, saturday at 7 🥂&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
   &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;what do we bring?&lt;/p&gt;
   &lt;p class="time"&gt;09:16 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;span class="hide"&gt; Read&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>For someone with a number in their profile, add <code>unsaved</code> and their profile to the quote, and put the name and number spans in the <code>&lt;b&gt;</code>, the same as on their message:</p>
+
+<div class="mob wa pov-shane">
+  <div class="mob-body">
+    <div class="msg out tail">
+      <p class="quote pfp-rose unsaved"><span class="hide">[Replying to </span><b>~ <span class="name pfp-rose"><span class="hide">Rose</span></span><span class="hide"> </span><span class="wa-no pfp-rose"><span class="hide">+1 613 555 0142</span></span></b><span class="hide">:</span><br>hi!! it's Rose, Ilya gave me your number<span class="hide">]</span></p>
+      <p><span class="hide"><em>Shane:</em> </span>hey! saving you now</p>
+      <p class="time">18:05 <span class="wa-read ic ic-read">✓✓</span><span class="hide"> Read</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="msg out tail"&gt;
+  &lt;p class="quote pfp-rose unsaved"&gt;&lt;span class="hide"&gt;[Replying to &lt;/span&gt;&lt;b&gt;~ &lt;span class="name pfp-rose"&gt;&lt;span class="hide"&gt;Rose&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="wa-no pfp-rose"&gt;&lt;span class="hide"&gt;+1 613 555 0142&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;br&gt;hi!! it's Rose, Ilya gave me your number&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;hey! saving you now&lt;/p&gt;
+  &lt;p class="time"&gt;18:05 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;span class="hide"&gt; Read&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 </details>
@@ -2285,6 +2338,85 @@
 &lt;/div&gt;</code></pre>
 
 <p>For someone who is saved in your contacts, just write their name and leave the number out. If you want a name in the normal text colour (for yourself, for example), leave the colour class off.</p>
+
+<details>
+<summary>Options: a number from a profile, and saving it partway</summary>
+
+<p>If the character has a profile with a WhatsApp number in it (see <a href="building-a-profile.html#app-settings">Building a Profile</a>), the number, their own WhatsApp name and their picture can all come from it. Add <code>unsaved</code> to the <code>avatar</code> and to the <code>who</code> line, then put the <code>~</code>, a name span and a <code>wa-no</code> span with their profile on it. Type the name and number in <code>hide</code> spans for readers with the workskin off:</p>
+
+<div class="mob wa pov-shane">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar unsaved">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-rose unsaved">~ <span class="name pfp-rose"><span class="hide">Rose</span></span><span class="hide"> </span><span class="wa-no pfp-rose"><span class="hide">+1 613 555 0142</span></span><span class="hide">:</span></p>
+        <p>hi!! it's Rose, Ilya gave me your number</p>
+        <p class="time">18:02</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar unsaved"&gt;
+    &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="msg in tail"&gt;
+    &lt;p class="who pfp-rose unsaved"&gt;~ &lt;span class="name pfp-rose"&gt;&lt;span class="hide"&gt;Rose&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="wa-no pfp-rose"&gt;&lt;span class="hide"&gt;+1 613 555 0142&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;&lt;/p&gt;
+    &lt;p&gt;hi!! it's Rose, Ilya gave me your number&lt;/p&gt;
+    &lt;p class="time"&gt;18:02&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p><code>unsaved</code> shows the name and picture they picked for themselves, even on a phone where they're saved as something else, because this phone hasn't saved them yet. With the workskin off it reads "~ Rose +1 613 555 0142:".</p>
+
+<p>It goes on each message, so a chat can start unsaved and get saved partway through. From the message where the point of view (POV) character has saved the number, leave <code>unsaved</code> and the number off, and the name and picture go back to how the POV character has them saved:</p>
+
+<div class="mob wa pov-shane">
+  <div class="mob-body">
+    <div class="row">
+      <p class="avatar unsaved">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-rose unsaved">~ <span class="name pfp-rose"><span class="hide">Rose</span></span><span class="hide"> </span><span class="wa-no pfp-rose"><span class="hide">+1 613 555 0142</span></span><span class="hide">:</span></p>
+        <p>hi!! it's Rose, Ilya gave me your number</p>
+        <p class="time">18:02</p>
+      </div>
+    </div>
+    <div class="row">
+      <p class="avatar">
+        <span class="pfp pfp-rose"></span>
+      </p>
+      <div class="msg in tail">
+        <p class="who pfp-rose">
+          <span class="name pfp-rose"><span class="hide">Rose</span></span><span class="hide">:</span>
+        </p>
+        <p>did you save me yet? 👀</p>
+        <p class="time">18:20</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;div class="row"&gt;
+  &lt;p class="avatar"&gt;
+    &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+  &lt;/p&gt;
+  &lt;div class="msg in tail"&gt;
+    &lt;p class="who pfp-rose"&gt;
+      &lt;span class="name pfp-rose"&gt;&lt;span class="hide"&gt;Rose&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;:&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;p&gt;did you save me yet? 👀&lt;/p&gt;
+    &lt;p class="time"&gt;18:20&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>Someone without a profile still works the old way, with the name and number typed in, like above.</p>
+
+</details>
 
 <h4>Profile Pictures in Groups</h4>
 
