@@ -171,7 +171,7 @@
   <div class="tut-intro">
     <div>
     <p><strong>You don't need a profile at all.</strong> It just saves time and effort if the same characters turn up again and again. Anyone else can be typed straight into the chat.</p>
-    <p>Fill in the boxes and the chats on the right update as you type, using the default megaskin. When you're happy, copy the CSS (the code that sets how they look) at the bottom, and paste it at the very end of your work skin on AO3. Nothing you type leaves your browser.</p>
+    <p>Fill in the boxes and the chats on the right update as you type, using the default megaskin. When you're happy, copy the CSS (the code that sets how they look) at the bottom, and paste it at the very end of your work skin on AO3. Nothing you type leaves your browser. Your work is kept in this browser until you clear it, so download a copy of anything you want to keep.</p>
     <p>No skin yet? Paste your profiles into the <a href="skin-builder.html">Skin Builder</a> and it puts the whole thing together for you. Building chats too? The <a href="fic-builder.html">Fic Builder</a> has this built in.</p>
     <p>Want to know what every line of a profile does, or write one by hand? <a href="building-a-profile.html">Building a Profile</a> goes through it all.</p>
     <p>To edit a profile you've already made, paste its CSS into the Your CSS box at the bottom. The boxes fill in from it, and you can carry on from there. You can paste your whole work skin too: pick which profile to load, and switch between them as you like. Your skin isn't changed.</p>
@@ -183,6 +183,7 @@
     </aside>
   </div>
 
+  <p><button type="button" id="new">Start a new one</button> <span class="tut-help" tabindex="0"><span>Clears the boxes and goes back to the example, Stan. Download your CSS first if you want to keep it.</span></span></p>
   <p class="pm-classic"><label><input type="checkbox" id="classic"> Include classic looks</label> <span class="tut-help" tabindex="0"><span>Also previews Classic Twitter, Classic Instagram, Old Style Tumblr Posts and Classic Facebook, and adds classic Twitter names and pictures to the CSS.</span></span></p>
 
   <div class="pm">
@@ -292,9 +293,9 @@
       </fieldset>
 
       <fieldset>
-        <legend>Extra additions <span class="tut-help" tabindex="0"><span>Optional. Your own CSS for anything the boxes can't do, kept as you type it. Lines from a loaded profile that don't fit a box go here too.</span></span></legend>
+        <legend>Advanced Profile Options <span class="tut-help" tabindex="0"><span>Optional. Your own CSS for anything the boxes can't do, kept as you type it. Lines from a loaded profile that don't fit a box go here too.</span></span></legend>
         <p class="hint">Your own CSS for advanced options. Learn about them in <a href="building-a-profile.html#advanced">Building a Profile</a>.</p>
-        <textarea id="extra" aria-label="Extra additions: your own CSS for this profile" spellcheck="false" placeholder="#workskin .name.pfp-stan.alt-1.acc-burner::before { content: &quot;stan2&quot;; }"></textarea>
+        <textarea id="extra" aria-label="Advanced Profile Options: your own CSS for this profile" spellcheck="false" placeholder="#workskin .name.pfp-stan.alt-1.acc-burner::before { content: &quot;stan2&quot;; }"></textarea>
         <p class="hint">There's no preview for these - you'll have to test them in the <a href="fic-builder.html">Fic Builder</a>, or directly on AO3.</p>
       </fieldset>
     </form>
@@ -1064,6 +1065,7 @@ Tutorial([
     // the example profiles, minus the one with this name, so it doesn't show through
     if (exCSS) { $("examples").textContent = MegaskinProfile.dropProfiles(exCSS, [r.slug]); $("examples-file").disabled = true; }
     $("css").value = r.css;
+    keepSoon();
     Array.prototype.forEach.call(document.querySelectorAll(".slugtxt"), function (s) { s.textContent = r.slug; });
     preview(r);
     clearTimeout(skinWait); skinWait = setTimeout(function () { showSkin(r); }, 200);
@@ -1093,6 +1095,7 @@ Tutorial([
 
   // paste a profile (or a whole skin) into the CSS box to edit it: the boxes are filled in from it
   var pastedAll = "", found = [];
+  var loaded = ""; // the profile picked from the list
   var noPiccol = false; // a loaded profile with no circle colour keeps none, until a colour is picked
   $("piccol").addEventListener("input", function () { noPiccol = false; });
 
@@ -1194,13 +1197,80 @@ Tutorial([
       : found.length > 1
       ? "Loaded " + (d.name || m[1]) + " (" + (found.indexOf(slug) + 1) + " of " + found.length + "). Your skin isn't changed; copy this profile's CSS when you're done. Only the Profile Maker's own rules are read."
       : "Loaded " + (d.name || m[1]) + "'s profile into the boxes.";
-    $("pick-sel").value = slug;
+    $("pick-sel").value = slug; loaded = slug;
     // a profile with classic Twitter rules keeps them
     if (new RegExp("\\.twc1[26] [^{},]*\\.pfp-" + slug + "(?![a-z0-9-])").test(text.replace(/\/\*[\s\S]*?\*\//g, ""))) $("classic").checked = true;
     appsOpened = false;
     update();
     if (skin) { skinSlug = slug; skinName = d.name || slug; skinBase = $("css").value; clearTimeout(skinWait); showSkin({ css: skinBase }); }
   }
+  // the work is kept in this browser, every box as it is (also ones that aren't in the CSS yet, like an account with
+  // no name), until 'Start a new one'
+  var KEEP = "megaskin-profile-maker", keeping = false, left = false, keepWait = 0;
+  function boxes() { return Array.prototype.slice.call($("pm").querySelectorAll("input, select, textarea")); }
+  // which boxes there are, in order: work kept by an older version of this page, with other boxes, comes back from its CSS
+  function shape() { return boxes().map(function (e) { return e.type + "." + e.id + "." + e.className; }).join(" "); }
+  function each(root, sel, fn) { Array.prototype.forEach.call(root.querySelectorAll(sel), fn); }
+  function snap() {
+    var grads = [], walls = [], open = [];
+    each($("pm"), ".lk-gradient", function (g) { grads.push(g.dataset.raw || ""); });
+    each($("walls"), ".wl", function (w) { walls.push(w.dataset.col || ""); });
+    each($("pm"), "details", function (d) { open.push(d.open); });
+    return { v: 1, css: $("css").value, shape: shape(), slugTouched: slugTouched, noPiccol: noPiccol,
+      saved: $("saved").children.length, flairs: $("flairs").querySelectorAll(".fl-row").length, accts: $("accts").children.length,
+      alts: Array.prototype.map.call($("alts").children, function (d) { return { pre: d.dataset.pre || "", flairs: d.querySelectorAll(".al-flairs .fl-row").length }; }),
+      boxes: boxes().map(function (e) { return [/^(checkbox|radio)$/.test(e.type) ? e.checked : e.value, e.dataset.same, e.dataset.icon]; }),
+      grads: grads, walls: walls, open: open,
+      all: skin ? "" : pastedAll, loaded: loaded, skin: skin, skinSlug: skinSlug, skinName: skinName, skinBase: skinBase, small: $("skinsmall").checked, classic: $("classic").checked };
+  }
+  function keep() { if (keeping) { clearTimeout(keepWait); try { localStorage.setItem(KEEP, JSON.stringify(snap())); } catch (e) {} } }
+  function keepSoon() { if (keeping) { clearTimeout(keepWait); keepWait = setTimeout(keep, 300); } }
+  function bringBack() {
+    var s = null, i;
+    try { s = JSON.parse(localStorage.getItem(KEEP)); } catch (e) {}
+    if (!s || !s.boxes) return;
+    $("saved").innerHTML = ""; $("alts").innerHTML = ""; $("accts").innerHTML = ""; $("flairs").innerHTML = "";
+    for (i = 0; i < s.saved; i++) addSaved();
+    for (i = 0; i < s.flairs; i++) flairRow($("flairs"));
+    s.alts.forEach(function (a) {
+      addAlt({ n: "1", pre: a.pre });
+      for (var k = 0; k < a.flairs; k++) flairRow($("alts").lastChild.querySelector(".al-flairs"));
+    });
+    for (i = 0; i < s.accts; i++) addAcct();
+    $("skinsmall").checked = !!s.small;
+    $("classic").checked = !!s.classic;
+    if (shape() !== s.shape) { if (profilesIn(s.css).length) fill(s.skin || s.css); return; }
+    boxes().forEach(function (e, k) {
+      var b = s.boxes[k];
+      if (/^(checkbox|radio)$/.test(e.type)) e.checked = b[0]; else e.value = b[0];
+      if (b[1] !== undefined && b[1] !== null) e.dataset.same = b[1];
+      if (b[2] !== undefined && b[2] !== null) e.dataset.icon = b[2];
+    });
+    i = 0; each($("pm"), ".lk-gradient", function (g) { g.dataset.raw = s.grads[i++] || ""; });
+    i = 0; each($("walls"), ".wl", function (w) { w.dataset.col = s.walls[i++] || ""; });
+    each($("pm"), "#mainlook, .pm-approw, #saved > tr, #alts > .acct, .wl", showLook);
+    each($("pm"), ".lb-pick", function (g) { labelShow(g, g.parentNode.querySelector("#twlabel, .al-label, .ac-label")); });
+    each($("saved"), ".sv-as", function (e) { e.dispatchEvent(new Event("input")); });
+    each($("alts"), ".al-n", function (e) { e.dispatchEvent(new Event("input")); });
+    slugTouched = s.slugTouched; noPiccol = s.noPiccol;
+    skin = s.skin; skinSlug = s.skinSlug; skinName = s.skinName; skinBase = s.skinBase;
+    pastedAll = s.skin || s.all; loaded = s.loaded;
+    found = pastedAll ? profilesIn(pastedAll) : [];
+    pickList(pastedAll); $("pick-sel").value = loaded;
+    appsOpened = true;
+    update();
+    i = 0; each($("pm"), "details", function (d) { d.open = !!s.open[i++]; });
+  }
+  window.addEventListener("pagehide", function () { keep(); });
+  $("skinsmall").addEventListener("change", keepSoon);
+  $("pm").addEventListener("toggle", keepSoon, true);
+  $("new").onclick = function () {
+    if (!confirm("Start again? Everything here will be cleared, so download your CSS first if you want to keep it.")) return;
+    left = true; keeping = false; clearTimeout(keepWait);
+    try { localStorage.removeItem(KEEP); } catch (e) {}
+    location.reload();
+  };
+
   // a paste replaces the whole box, so it doesn't matter what was selected
   $("css").addEventListener("paste", function (e) {
     var text = e.clipboardData && e.clipboardData.getData("text");
@@ -1245,6 +1315,9 @@ Tutorial([
     else { document.execCommand("copy"); done(); }
   };
   update();
+  bringBack();
+  // nothing is kept until something is pressed, typed or pasted
+  ["pointerdown", "keydown", "input", "change", "paste"].forEach(function (ev) { document.addEventListener(ev, function () { if (!left) keeping = true; }, true); });
 })();
 </script>
 <script src="kudos.js?v=1"></script>

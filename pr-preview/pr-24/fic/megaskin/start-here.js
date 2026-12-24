@@ -6,7 +6,7 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   // the files the tools share with the full ones (keep these in step with fic-builder.html)
-  var FILES = { skin: "skin-css.js?v=4", profile: "profile-css.js?v=51", fic: "fic-builder.js?v=443" };
+  var FILES = { skin: "skin-css.js?v=4", profile: "profile-css.js?v=51", fic: "fic-builder.js?v=444" };
   // every app, in chapter order: [picker key, name, the skin part it needs]
   var APPS = [["imsg", "iMessage", "iMessage"], ["wa", "WhatsApp", "WhatsApp"], ["gr", "Grindr", "Grindr"],
     ["tw", "Twitter/X", "Twitter/X"], ["ig", "Instagram", "Instagram"], ["tb", "Tumblr", "Tumblr"],
