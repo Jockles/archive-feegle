@@ -969,7 +969,7 @@
 <details>
 <summary>Options: a number the phone hasn't saved</summary>
 
-<p>In a one-to-one chat with someone the POV character hasn't saved, WhatsApp shows their number as the chat's name. For a character with a number in their profile, add <code>unsaved</code> to the <code>mob-header</code> and put a <code>wa-no</code> span in <code>chat-name</code>. The line under it can hold "~" and their own WhatsApp name, or "online" or "last seen" typed in:</p>
+<p>In a one-to-one chat with someone the POV character hasn't saved, WhatsApp shows their number as the chat's name. For a character with a number in their profile, add <code>unsaved</code> to the <code>mob-header</code> and put a <code>wa-no</code> span in <code>chat-name</code>. The number is all the header shows:</p>
 
 <div class="mob wa pov-shane">
   <p class="mob-header unsaved">
@@ -979,8 +979,7 @@
     <span class="avatar"><span class="hide">Profile picture </span>
       <span class="pfp pfp-rose"></span>
     </span><span class="hide">, </span>
-    <span class="chat-name"><span class="wa-no pfp-rose"><span class="hide">+1 613 555 0142</span></span></span><span class="hide"> - </span>
-    <span>~ <span class="name pfp-rose"><span class="hide">Rose</span></span></span>
+    <span class="chat-name"><span class="wa-no pfp-rose"><span class="hide">+1 613 555 0142</span></span></span>
     <span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span>
   </p>
 </div>
@@ -992,12 +991,13 @@
   &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
     &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
   &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
-  &lt;span class="chat-name"&gt;&lt;span class="wa-no pfp-rose"&gt;&lt;span class="hide"&gt;+1 613 555 0142&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
-  &lt;span&gt;~ &lt;span class="name pfp-rose"&gt;&lt;span class="hide"&gt;Rose&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="chat-name"&gt;&lt;span class="wa-no pfp-rose"&gt;&lt;span class="hide"&gt;+1 613 555 0142&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;
   &lt;span class="btns"&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>With the workskin off it reads "Profile picture, +1 613 555 0142 - ~ Rose". Once the number's saved, go back to the header with their name in it, above. Their quotes and typing dots follow the same choice: "~ Rose" while unsaved, and their saved name after.</p>
+<p>With the workskin off it reads "Profile picture, +1 613 555 0142". A one-to-one chat has no names on the messages, so the header is the only place it shows. If you'd like a line under the number anyway, add <code>&lt;span class="hide"&gt; - &lt;/span&gt;</code> after <code>chat-name</code> and then a span with "online", "last seen", or "~ " and a name span in it, the same as on a group message.</p>
+
+<p>Once the number's saved, go back to the header with their name in it, above. Their quotes and typing dots follow the same choice: "~ Rose" while unsaved, and their saved name after.</p>
 
 </details>
 
@@ -2475,6 +2475,8 @@
     &lt;p class="time"&gt;18:02&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+
+<p>Unsaved is always something you choose. Without it, a character shows as saved, under the name and picture from their profile, even if the POV character has no "Saved as" line for them.</p>
 
 <p><code>unsaved</code> shows the name and picture they picked for themselves, even on a phone where they're saved as something else, because this phone hasn't saved them yet. With the workskin off it reads "~ Rose +1 613 555 0142:".</p>
 
