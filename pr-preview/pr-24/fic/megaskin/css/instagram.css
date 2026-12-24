@@ -4,13 +4,6 @@
 #workskin .ig .top:has(>.avatars){min-height:32px;padding-left:57px}
 #workskin .ig .top:has(>.follow.btn){padding-right:5em}
 #workskin .ig .top .who~.who{margin-left:0.3em}
-/* photo shapes (square, portrait) */
-#workskin .ig .photo.square,#workskin .igdm .post .photo.square,#workskin .ig .photo.portrait,#workskin .igdm .post .photo.portrait{display:flex;align-items:center;justify-content:center;box-sizing:border-box;overflow:hidden}
-#workskin .ig .photo.square,#workskin .igdm .post .photo.square{aspect-ratio:1}
-#workskin .ig .photo.portrait,#workskin .igdm .post .photo.portrait{aspect-ratio:0.75}
-#workskin .ig .photo.square img,#workskin .igdm .post .photo.square img,#workskin .ig .photo.portrait img,#workskin .igdm .post .photo.portrait img{position:absolute;top:50%;left:0;width:100%;height:auto;max-width:none;transform:translateY(-50%)}
-#workskin .ig .photo.square iframe,#workskin .ig .photo.square video,#workskin .ig .photo.portrait iframe,#workskin .ig .photo.portrait video{height:100%;aspect-ratio:auto}
-#workskin .ig .photo.square img.landscape,#workskin .igdm .post .photo.square img.landscape,#workskin .ig .photo.portrait img.landscape,#workskin .igdm .post .photo.portrait img.landscape{top:0;left:50%;width:auto;height:100%;transform:translateX(-50%)}
 /* "more" after a long caption */
 #workskin .ig .ig-more{color:#737373}
 #workskin .ig .ig-view-all{display:block;padding:0.15em 0.9em;color:#737373;font-size:0.9em}
