@@ -4237,6 +4237,9 @@
 #workskin .fb-feed.fbc13 .mob.fb{margin:0.55em 0.5em}
 #workskin .fbc13 .avatar,#workskin .fbc13 .avatar .pfp{border-radius:0}
 #workskin .fbc13 .top .who{color:#3b5998}
+/* links and tags: the old Facebook blue, not bold */
+#workskin .fbc13 .fake-link,#workskin .fbc13 a:not(.tl){color:#3b5998;font-weight:normal}
+#workskin .fbc17 .fake-link,#workskin .fbc17 a:not(.tl){color:#4267b2;font-weight:normal}
 #workskin .fbc13 .top .detail,#workskin .fbc13 .counts{color:#9197a3}
 #workskin .fbc13 .counts>.reacts,#workskin .fbc13 .counts>.fb-names{display:none}
 #workskin .fbc13 .stats{margin:0 0.6em;border-top-color:#e9eaed}
