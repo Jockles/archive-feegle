@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 22: Email | jockles.com</title>
+  <title>Megaskin, Chapter 23: Email | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="megaskin.css?v=f3c54e26" id="creator-style">
@@ -48,61 +48,61 @@
       <p class="chapter-nav"><a href="tumblr-old-style-css.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="email-css.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 22: Email</h3>
+        <h3 class="chapter-title">Chapter 23: Email</h3>
         <div id="workskin">
 <p>Thanks to DemigodOfAgni and La_Temperanza, whose <a href="https://archiveofourown.org/works/53302357"><em>How to insert Gmail emails in your fic</em></a> and <a href="https://archiveofourown.org/works/7953412"><em>How to Mimic Email Windows</em></a> this module is built on. Copied and adapted from them: the Gmail layout, headers and Reply buttons, and the generic email window's title bar, header lines, scrolling body, attachments and button bar.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s22-1">22.1 Plain Emails</a>
+  <li><a href="#s23-1">23.1 Plain Emails</a>
     <ul>
-      <li><a href="#s22-1-1">22.1.1 A Basic Email</a></li>
-      <li><a href="#s22-1-2">22.1.2 The Container</a></li>
-      <li><a href="#s22-1-3">22.1.3 The Email</a></li>
+      <li><a href="#s23-1-1">23.1.1 A Basic Email</a></li>
+      <li><a href="#s23-1-2">23.1.2 The Container</a></li>
+      <li><a href="#s23-1-3">23.1.3 The Email</a></li>
     </ul>
   </li>
-  <li><a href="#s22-2">22.2 Long Emails</a></li>
-  <li><a href="#s22-3">22.3 Window Size</a></li>
-  <li><a href="#s22-4">22.4 Gmail Emails</a>
+  <li><a href="#s23-2">23.2 Long Emails</a></li>
+  <li><a href="#s23-3">23.3 Window Size</a></li>
+  <li><a href="#s23-4">23.4 Gmail Emails</a>
     <ul>
-      <li><a href="#s22-4-1">22.4.1 A Gmail Thread</a></li>
-      <li><a href="#s22-4-2">22.4.2 The Container</a></li>
-      <li><a href="#s22-4-3">22.4.3 Emails</a></li>
-      <li><a href="#s22-4-4">22.4.4 Characters</a></li>
+      <li><a href="#s23-4-1">23.4.1 A Gmail Thread</a></li>
+      <li><a href="#s23-4-2">23.4.2 The Container</a></li>
+      <li><a href="#s23-4-3">23.4.3 Emails</a></li>
+      <li><a href="#s23-4-4">23.4.4 Characters</a></li>
     </ul>
   </li>
-  <li><a href="#s22-5">22.5 Hotmail Emails</a>
+  <li><a href="#s23-5">23.5 Hotmail Emails</a>
     <ul>
-      <li><a href="#s22-5-1">22.5.1 A Hotmail Email</a></li>
-      <li><a href="#s22-5-2">22.5.2 Hotmail Looks</a></li>
+      <li><a href="#s23-5-1">23.5.1 A Hotmail Email</a></li>
+      <li><a href="#s23-5-2">23.5.2 Hotmail Looks</a></li>
     </ul>
   </li>
-  <li><a href="#s22-6">22.6 Yahoo Mail Emails</a>
+  <li><a href="#s23-6">23.6 Yahoo Mail Emails</a>
     <ul>
-      <li><a href="#s22-6-1">22.6.1 A Yahoo Mail Email</a></li>
-      <li><a href="#s22-6-2">22.6.2 Yahoo Mail Looks</a></li>
-      <li><a href="#s22-6-3">22.6.3 Photo Themes</a></li>
+      <li><a href="#s23-6-1">23.6.1 A Yahoo Mail Email</a></li>
+      <li><a href="#s23-6-2">23.6.2 Yahoo Mail Looks</a></li>
+      <li><a href="#s23-6-3">23.6.3 Photo Themes</a></li>
     </ul>
   </li>
-  <li><a href="#s22-7">22.7 Outlook Emails</a>
+  <li><a href="#s23-7">23.7 Outlook Emails</a>
     <ul>
-      <li><a href="#s22-7-1">22.7.1 An Outlook Email</a></li>
-      <li><a href="#s22-7-2">22.7.2 Outlook Looks</a></li>
+      <li><a href="#s23-7-1">23.7.1 An Outlook Email</a></li>
+      <li><a href="#s23-7-2">23.7.2 Outlook Looks</a></li>
     </ul>
   </li>
-  <li><a href="#s22-8">22.8 A Part on Its Own</a></li>
+  <li><a href="#s23-8">23.8 A Part on Its Own</a></li>
 </ul>
 
 <p>Every kind of email needs Core 1. The plain window needs the Email window CSS, Gmail needs the Gmail CSS, and Hotmail, Yahoo Mail and Outlook each need the Email window CSS and their own.</p>
 
 <p>There are five kinds of email in this chapter: a plain email window that doesn't look like any particular brand, then Gmail, Hotmail, Yahoo Mail and Outlook. Each one is its own module, so you only need the ones you use. Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
 
-<h3 id="s22-1">22.1 Plain Emails</h3>
+<h3 id="s23-1">23.1 Plain Emails</h3>
 
 <p>For an email that doesn't look like any particular brand, like a work account, a school inbox, or just a plain email program, there's a simple email window. Hotmail, Yahoo Mail and Outlook are built on it too, further down. It has a dark title bar, the From, To and Subject lines, the message, and a Reply, Forward and Delete bar at the bottom. It's a good one to use if you don't want it to look like any particular brand. Here's one with everything in it: Yuna's reply to Shane, with attachments, and the emails before it quoted above her answer:</p>
 
-<h4 id="s22-1-1">22.1.1 A Basic Email</h4>
+<h4 id="s23-1-1">23.1.1 A Basic Email</h4>
 
 <div class="mob mail">
   <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Charity gala - forms to sign</p>
@@ -161,7 +161,7 @@
 
 </details>
 
-<h4 id="s22-1-2">22.1.2 The Container</h4>
+<h4 id="s23-1-2">23.1.2 The Container</h4>
 
 <p>The window is a container with the module class <code>mail</code>. The title bar, the header lines, the body and the button bar all go inside it:</p>
 
@@ -197,7 +197,7 @@
 
 <pre><code>&lt;div class="mob mail theme-dark"&gt;</code></pre>
 
-<h5 id="s22-1-2-1">22.1.2.1 Header</h5>
+<h5 id="s23-1-2-1">23.1.2.1 Header</h5>
 
 <p>The dark title bar is a paragraph with <code>mail-header</code>. The little minimise and close marks go in a span <em>first</em>, so they sit on the right, and then the title:</p>
 
@@ -209,7 +209,7 @@
 
 <p>You can change the title to anything, like the subject line. If it's too long for the window, it gets cut off rather than wrapping onto a second line.</p>
 
-<h5 id="s22-1-2-2">22.1.2.2 Footer</h5>
+<h5 id="s23-1-2-2">23.1.2.2 Footer</h5>
 
 <p>To finish off the window, add the bar of buttons with <code>mail-btns</code>. Each button is a span:</p>
 
@@ -219,9 +219,9 @@
 
 <pre><code>&lt;p class="mail-btns"&gt;&lt;span&gt;Reply&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Forward&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;Delete&lt;/span&gt;&lt;/p&gt;</code></pre>
 
-<h4 id="s22-1-3">22.1.3 The Email</h4>
+<h4 id="s23-1-3">23.1.3 The Email</h4>
 
-<h5 id="s22-1-3-1">22.1.3.1 Header Lines</h5>
+<h5 id="s23-1-3-1">23.1.3.1 Header Lines</h5>
 
 <p>For the From, To, Cc and Subject lines, use a paragraph for each one with <code>mail-field</code>, and put the label in <code>&lt;b&gt;</code> so all the labels line up:</p>
 
@@ -261,7 +261,7 @@
 
 </details>
 
-<h5 id="s22-1-3-2">22.1.3.2 Attachments</h5>
+<h5 id="s23-1-3-2">23.1.3.2 Attachments</h5>
 
 <p>Attachments go in a header line, as spans with <code>mail-attachment</code>. Add <code>doc</code> for a document icon or <code>img</code> for a picture icon - with neither, you get a paperclip:</p>
 
@@ -271,7 +271,7 @@
 
 <pre><code>&lt;p class="mail-field"&gt;&lt;b&gt;Attached:&lt;/b&gt; &lt;span class="mail-attachment doc"&gt;gala-forms.doc (9 KB)&lt;/span&gt; &lt;span class="mail-attachment img"&gt;headshot.gif (70 KB)&lt;/span&gt; &lt;span class="mail-attachment"&gt;last-year.zip (5 MB)&lt;/span&gt;&lt;/p&gt;</code></pre>
 
-<h5 id="s22-1-3-3">22.1.3.3 Pictures in the Email</h5>
+<h5 id="s23-1-3-3">23.1.3.3 Pictures in the Email</h5>
 
 <p>An attachment is the file's name in the header line. A picture can also show in the email itself, like the headshot in Yuna's reply. Put it in the message, on a line of its own, in a paragraph with <code>mail-img</code>. It shows at its own size, up to the full width of the email:</p>
 
@@ -295,7 +295,7 @@
 
 <p>It works the same in every look in this chapter, Gmail included.</p>
 
-<h5 id="s22-1-3-4">22.1.3.4 The Message</h5>
+<h5 id="s23-1-3-4">23.1.3.4 The Message</h5>
 
 <p>The message itself is your paragraphs inside a <code>div</code> with <code>mail-body</code>:</p>
 
@@ -315,7 +315,7 @@
 
 <p>If the email is really long, the body stops growing and scrolls, so the window stays about the height of a phone.</p>
 
-<h5 id="s22-1-3-5">22.1.3.5 Signature</h5>
+<h5 id="s23-1-3-5">23.1.3.5 Signature</h5>
 
 <p>For a signature under the message, use <code>mail-signature</code> as the last paragraph in the body. It's smaller and grey, with a thin line above it:</p>
 
@@ -327,7 +327,7 @@
 
 <pre><code>&lt;p class="mail-signature"&gt;Yuna Hollander&lt;br&gt;Hollander Hockey Management&lt;/p&gt;</code></pre>
 
-<h5 id="s22-1-3-6">22.1.3.6 Replying to an Email</h5>
+<h5 id="s23-1-3-6">23.1.3.6 Replying to an Email</h5>
 
 <p>When an email is a reply, the email it's replying to is quoted in the body, above the reply's own words. Put it in a <code>quote</code> div at the start of the <code>mail-body</code>, with a "wrote:" line as its first paragraph:</p>
 
@@ -352,7 +352,7 @@
 
 <p>It's the same <code>quote</code> as a replied-to message in iMessage, WhatsApp and Twitter DMs. Every look in this chapter shows it the way its own app did: a grey bar down the side, or a line across the top.</p>
 
-<h5 id="s22-1-3-7">22.1.3.7 Email Threads</h5>
+<h5 id="s23-1-3-7">23.1.3.7 Email Threads</h5>
 
 <p>A thread is a reply with more than one email quoted, like the top example. The From, To and Subject lines are the newest email's. In the body, the earlier emails go first, oldest at the top, each in its own <code>quote</code> div. Put them side by side, never one inside another. Each quoted email keeps its own attachments at the bottom of its quote, like Shane's photo in the top example. Then the newest email's own words and signature go underneath:</p>
 
@@ -372,7 +372,7 @@
 
 <p>For a single reply, quote just the one email.</p>
 
-<h3 id="s22-2">22.2 Long Emails</h3>
+<h3 id="s23-2">23.2 Long Emails</h3>
 
 <p>Every email scrolls once it gets long, in every look, the same as the chats. Here's a really long one, so you can see the scroll bar:</p>
 
@@ -427,7 +427,7 @@
 
 </details>
 
-<h3 id="s22-3">22.3 Window Size</h3>
+<h3 id="s23-3">23.3 Window Size</h3>
 
 <p>Every email is the width of a phone. If your fic is read full width and you want an email that looks like it's open on a computer, add <code>window</code> to the container. It makes the email three quarters of the width of the page, so it's wider than a phone but still narrower than your writing round it, like a browser window:</p>
 
@@ -461,13 +461,13 @@
 
 <p>It works on every email in this chapter: the plain email, Gmail (<code>mob gm window</code>), and every Hotmail, Yahoo Mail and Outlook look. On a phone, it's never wider than the screen. For an email that fills the whole page instead, use <code>wide</code> (see <a href="core.html#width">Phone Width or Full Width</a>).</p>
 
-<h3 id="s22-4">22.4 Gmail Emails</h3>
+<h3 id="s23-4">23.4 Gmail Emails</h3>
 
 <p>This is for emails in the style of the Gmail phone app: a bar along the top, a subject line, then each email in the thread on a card of its own, with the sender, the date, who it was sent to and the message, and Reply buttons at the bottom.</p>
 
 <p>Here's a whole thread, with its HTML underneath for you to copy and change. The sections below take it apart.</p>
 
-<h4 id="s22-4-1">22.4.1 A Gmail Thread</h4>
+<h4 id="s23-4-1">23.4.1 A Gmail Thread</h4>
 
 <div class="mob gm">
   <p class="mob-header">
@@ -702,7 +702,7 @@
 
 </details>
 
-<h4 id="s22-4-2">22.4.2 The Container</h4>
+<h4 id="s23-4-2">23.4.2 The Container</h4>
 
 <p>An email thread is a container with the module class <code>gm</code>. The subject line, the emails and the buttons all go inside it:</p>
 
@@ -856,7 +856,7 @@
 
 </details>
 
-<h5 id="s22-4-2-1">22.4.2.1 Top Bar</h5>
+<h5 id="s23-4-2-1">23.4.2.1 Top Bar</h5>
 
 <p>The bar along the top of the app is a <code>mob-header</code>, the same as the other apps. It has a <code>back</code> arrow on the left, and a <code>btns</code> span with the archive, delete, unread and menu buttons on the right. It's optional, so leave it out if you'd rather start with the subject:</p>
 
@@ -878,7 +878,7 @@
 
 <p>It goes first in the box, before the subject line.</p>
 
-<h5 id="s22-4-2-2">22.4.2.2 Header</h5>
+<h5 id="s23-4-2-2">23.4.2.2 Header</h5>
 
 <p>The subject line is a table with a <code>gm-title</code> cell for the subject and a <code>gm-star</code> cell for the star. A <code>gm-label</code> span after the subject adds the little label under it, like "Inbox" - you can leave it out if you like:</p>
 
@@ -908,7 +908,7 @@
 
 <p>If you're only showing the replies further down a thread, you can leave the subject line out completely.</p>
 
-<h5 id="s22-4-2-3">22.4.2.3 Footer</h5>
+<h5 id="s23-4-2-3">23.4.2.3 Footer</h5>
 
 <p>For the Reply, Reply all and Forward buttons, use a <code>gm-footer</code> around a table with the class <code>gm-actions</code>. Each button is a filled pill. "Reply all" is optional, for an email that went to more than one person, like the thread at the top, so put it in or leave it out as you like:</p>
 
@@ -942,11 +942,11 @@
 
 <p>For the round emoji button at the end of the row, like the one in the thread at the top, add one more cell with only the emoji icon in it: <code>&lt;td&gt;&lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;&lt;/td&gt;</code>. A cell with nothing but that icon turns into a circle.</p>
 
-<h4 id="s22-4-3">22.4.3 Emails</h4>
+<h4 id="s23-4-3">23.4.3 Emails</h4>
 
 <p>Each email in a thread is a <code>gm-msg</code>, with two parts inside it: the header, which says who sent it and when, and the body, which is the message.</p>
 
-<h5 id="s22-4-3-1">22.4.3.1 Sender Header</h5>
+<h5 id="s23-4-3-1">23.4.3.1 Sender Header</h5>
 
 <p>Each email starts with a header, which has two rows. The first row has the sender and the date, and the second row has the "to" line and the little emoji, reply and menu icons:</p>
 
@@ -1000,7 +1000,7 @@
 
 <ul>
   <li><code>gm-pfp</code> is the round picture. Without an image it shows initials, and <code>colour1</code> to <code>colour10</code> give it a colour. Give each person the same colour every time.</li>
-  <li><code>gm-from</code> is the sender's name. The <code>gm-address</code> span after it is their email address. The phone app doesn't show it, so it's hidden, but keep it in: readers with the work skin off still see it, and you can show it with the CSS (see <a href="email-css.html#s23-4-2-1">Sender Header</a> in the Email CSS chapter).</li>
+  <li><code>gm-from</code> is the sender's name. The <code>gm-address</code> span after it is their email address. The phone app doesn't show it, so it's hidden, but keep it in: readers with the work skin off still see it, and you can show it with the CSS (see <a href="email-css.html#s24-4-2-1">Sender Header</a> in the Email CSS chapter).</li>
   <li><code>gm-date</code> is the date and time, straight after the name.</li>
   <li><code>gm-to</code> is the "to Mom, Ilya" line. Write the names of everyone it went to, with "me" for the POV character - Shane sent this one, so he isn't in it.</li>
   <li><code>gm-btns</code> holds the icons on the right: the emoji face, the reply arrow and the three dots. The emoji is optional.</li>
@@ -1013,11 +1013,11 @@
 
 </details>
 
-<h5 id="s22-4-3-2">22.4.3.2 Message Body</h5>
+<h5 id="s23-4-3-2">23.4.3.2 Message Body</h5>
 
 <p>The text of the email goes in a <code>gm-body</code>, as ordinary paragraphs, and you can use bold, italics, links and line breaks as normal. The header and the body together make one email, wrapped in <code>gm-msg</code>, which makes each email a card of its own:</p>
 
-<p>A picture in the email goes in the <code>gm-body</code> too, written the same as in a plain email (see <a href="email.html#s22-1-3-3">Pictures in the Email</a>).</p>
+<p>A picture in the email goes in the <code>gm-body</code> too, written the same as in a plain email (see <a href="email.html#s23-1-3-3">Pictures in the Email</a>).</p>
 
 <div class="mob gm">
   <div class="gm-msg">
@@ -1086,7 +1086,7 @@
 
 <p>Shane's email has attachments, so they go in a <code>mail-field</code> paragraph after the message, one <code>mail-attachment</code> span each. Add <code>doc</code> for a document or <code>img</code> for a picture, or neither for a paperclip, the same as a plain email but with "Attached:" hidden at the start, for readers with the work skin off. Gmail shows them as cards.</p>
 
-<h5 id="s22-4-3-3">22.4.3.3 Folded Emails</h5>
+<h5 id="s23-4-3-3">23.4.3.3 Folded Emails</h5>
 
 <p>In a long thread, Gmail folds the earlier emails shut, so you only see who sent each one and the start of what it says. Add <code>gm-folded</code> to a <code>gm-msg</code> to fold it. The "to" line, the buttons and any attachments are hidden, and the message shrinks to two grey lines. Nothing else changes, so readers with the work skin off still get the whole email:</p>
 
@@ -1215,7 +1215,7 @@
 
 <p>Take <code>gm-folded</code> off to show the email open from the start. Fold as many emails as you like, but leave the newest one open.</p>
 
-<h5 id="s22-4-3-4">22.4.3.4 Long Threads</h5>
+<h5 id="s23-4-3-4">23.4.3.4 Long Threads</h5>
 
 <p>For a long thread, you choose how readers get through it. There are two ways, and you can use either.</p>
 
@@ -1915,11 +1915,11 @@
 
 <p>The <code>gm-more</code> box always goes in the middle, never first or last. Keep the first email before it, and the newest one or two after it. The emails inside can be folded or open, and you can mix them. In the example, Shane's email inside the box is a plain open <code>gm-msg</code>, with no <code>gm-folded</code> and no <code>gm-open</code> line, so it shows in full as soon as the count is tapped. The folded ones need a second tap each. <code>gm-more</code> is optional: leave it out and every email in the thread shows in order.</p>
 
-<h4 id="s22-4-4">22.4.4 Characters</h4>
+<h4 id="s23-4-4">23.4.4 Characters</h4>
 
 <p>The round picture and the name in the header work the same as every app: initials, a picture you upload, or a profile (see <a href="core.html#adding-characters">Adding Profiles and One-Off Characters</a>). Profiles are optional, and a one-off email - from a coach, a landlord, a bake sale - doesn't need one.</p>
 
-<h5 id="s22-4-4-1">22.4.4.1 Initials in a Coloured Circle</h5>
+<h5 id="s23-4-4-1">23.4.4.1 Initials in a Coloured Circle</h5>
 
 <p>Type the initials inside the <code>gm-pfp</code>, and add <code>colour1</code> to <code>colour10</code> to give the circle a colour. Give each person the same colour every time:</p>
 
@@ -1935,7 +1935,7 @@
 <p>A long name goes onto a second line when it doesn't fit, with the date after it, so there's nothing you need to do.</p>
 </details>
 
-<h5 id="s22-4-4-2">22.4.4.2 Uploading a Profile Pic</h5>
+<h5 id="s23-4-4-2">23.4.4.2 Uploading a Profile Pic</h5>
 
 <p>For a real picture, put the picture tag inside a <code>pfp</code> span inside the <code>gm-pfp</code>:</p>
 
@@ -2108,7 +2108,7 @@
 
 </details>
 
-<h5 id="s22-4-4-3">22.4.4.3 Using a Profile</h5>
+<h5 id="s23-4-4-3">23.4.4.3 Using a Profile</h5>
 
 <p>With a profile, like Yuna's, the picture is a <code>pfp</code> span and the address is an email span:</p>
 
@@ -2160,11 +2160,11 @@
   &lt;/tbody&gt;
 &lt;/table&gt;</code></pre>
 
-<h3 id="s22-5">22.5 Hotmail Emails</h3>
+<h3 id="s23-5">23.5 Hotmail Emails</h3>
 
-<p>Hotmail from its first years to 2012, before it turned into Outlook. It's the plain email with a look added beside <code>mob mail</code>, so it's built exactly the same way (see <a href="email.html#s22-1">Plain Emails</a>), and everything there works here too. It needs the plain email module too, as it's built on top of it.</p>
+<p>Hotmail from its first years to 2012, before it turned into Outlook. It's the plain email with a look added beside <code>mob mail</code>, so it's built exactly the same way (see <a href="email.html#s23-1">Plain Emails</a>), and everything there works here too. It needs the plain email module too, as it's built on top of it.</p>
 
-<h4 id="s22-5-1">22.5.1 A Hotmail Email</h4>
+<h4 id="s23-5-1">23.5.1 A Hotmail Email</h4>
 
 <p>Here's Yuna's reply to Shane, with the emails before it quoted, in Windows Live Hotmail, from around 2009:</p>
 
@@ -2217,9 +2217,9 @@
 
 </details>
 
-<p>The thread, the attachments, pictures in the email and the email being replied to are all built the same as in a plain email (see <a href="email.html#s22-1-3-7">Email Threads</a>, <a href="email.html#s22-1-3-2">Attachments</a>, <a href="email.html#s22-1-3-3">Pictures in the Email</a> and <a href="email.html#s22-1-3-6">Replying to an Email</a>). Each look shows them its own way.</p>
+<p>The thread, the attachments, pictures in the email and the email being replied to are all built the same as in a plain email (see <a href="email.html#s23-1-3-7">Email Threads</a>, <a href="email.html#s23-1-3-2">Attachments</a>, <a href="email.html#s23-1-3-3">Pictures in the Email</a> and <a href="email.html#s23-1-3-6">Replying to an Email</a>). Each look shows them its own way.</p>
 
-<h4 id="s22-5-2">22.5.2 Hotmail Looks</h4>
+<h4 id="s23-5-2">23.5.2 Hotmail Looks</h4>
 
 <p>To change the look, change the class beside <code>mob mail</code>. None of the Hotmail looks has a dark mode, because Hotmail never had one:</p>
 
@@ -2312,11 +2312,11 @@
 
 </details>
 
-<h3 id="s22-6">22.6 Yahoo Mail Emails</h3>
+<h3 id="s23-6">23.6 Yahoo Mail Emails</h3>
 
-<p>Yahoo Mail, from the website in 1997 to the app now. It's the plain email with a look added beside <code>mob mail</code>, so it's built exactly the same way (see <a href="email.html#s22-1">Plain Emails</a>), and everything there works here too. It needs the plain email module too, as it's built on top of it.</p>
+<p>Yahoo Mail, from the website in 1997 to the app now. It's the plain email with a look added beside <code>mob mail</code>, so it's built exactly the same way (see <a href="email.html#s23-1">Plain Emails</a>), and everything there works here too. It needs the plain email module too, as it's built on top of it.</p>
 
-<h4 id="s22-6-1">22.6.1 A Yahoo Mail Email</h4>
+<h4 id="s23-6-1">23.6.1 A Yahoo Mail Email</h4>
 
 <p>Here's Yuna's reply to Shane, with the emails before it quoted, in the Yahoo Mail app from 2019 on:</p>
 
@@ -2369,9 +2369,9 @@
 
 </details>
 
-<p>The thread, the attachments, pictures in the email and the email being replied to are all built the same as in a plain email (see <a href="email.html#s22-1-3-7">Email Threads</a>, <a href="email.html#s22-1-3-2">Attachments</a>, <a href="email.html#s22-1-3-3">Pictures in the Email</a> and <a href="email.html#s22-1-3-6">Replying to an Email</a>). Each look shows them its own way.</p>
+<p>The thread, the attachments, pictures in the email and the email being replied to are all built the same as in a plain email (see <a href="email.html#s23-1-3-7">Email Threads</a>, <a href="email.html#s23-1-3-2">Attachments</a>, <a href="email.html#s23-1-3-3">Pictures in the Email</a> and <a href="email.html#s23-1-3-6">Replying to an Email</a>). Each look shows them its own way.</p>
 
-<h4 id="s22-6-2">22.6.2 Yahoo Mail Looks</h4>
+<h4 id="s23-6-2">23.6.2 Yahoo Mail Looks</h4>
 
 <p>To change the look, change the class beside <code>mob mail</code>:</p>
 
@@ -2427,7 +2427,7 @@
   <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
 </div>
 
-<p><code>ym13</code> is the Yahoo Mail app from 2013 to 2015: dark see-through lines over a photo, or a blue background with no photo (see <a href="email.html#s22-6-3">Photo Themes</a>, below).</p>
+<p><code>ym13</code> is the Yahoo Mail app from 2013 to 2015: dark see-through lines over a photo, or a blue background with no photo (see <a href="email.html#s23-6-3">Photo Themes</a>, below).</p>
 
 <div class="mob mail ym13">
   <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
@@ -2545,7 +2545,7 @@
 
 </details>
 
-<h4 id="s22-6-3">22.6.3 Photo Themes</h4>
+<h4 id="s23-6-3">23.6.3 Photo Themes</h4>
 
 <p>The 2013 Yahoo app let you pick a photo to go behind your email. Put a <code>mail-photo</code> paragraph with a picture in it first in the box:</p>
 
@@ -2615,11 +2615,11 @@
 
 </details>
 
-<h3 id="s22-7">22.7 Outlook Emails</h3>
+<h3 id="s23-7">23.7 Outlook Emails</h3>
 
-<p>Outlook, from when Hotmail became Outlook.com in 2012 to the app now. It's the plain email with a look added beside <code>mob mail</code>, so it's built exactly the same way (see <a href="email.html#s22-1">Plain Emails</a>), and everything there works here too. It needs the plain email module too, as it's built on top of it.</p>
+<p>Outlook, from when Hotmail became Outlook.com in 2012 to the app now. It's the plain email with a look added beside <code>mob mail</code>, so it's built exactly the same way (see <a href="email.html#s23-1">Plain Emails</a>), and everything there works here too. It needs the plain email module too, as it's built on top of it.</p>
 
-<h4 id="s22-7-1">22.7.1 An Outlook Email</h4>
+<h4 id="s23-7-1">23.7.1 An Outlook Email</h4>
 
 <p>Here's Yuna's reply to Shane, with the emails before it quoted, in the Outlook app from 2018 on:</p>
 
@@ -2672,9 +2672,9 @@
 
 </details>
 
-<p>The thread, the attachments, pictures in the email and the email being replied to are all built the same as in a plain email (see <a href="email.html#s22-1-3-7">Email Threads</a>, <a href="email.html#s22-1-3-2">Attachments</a>, <a href="email.html#s22-1-3-3">Pictures in the Email</a> and <a href="email.html#s22-1-3-6">Replying to an Email</a>). Each look shows them its own way.</p>
+<p>The thread, the attachments, pictures in the email and the email being replied to are all built the same as in a plain email (see <a href="email.html#s23-1-3-7">Email Threads</a>, <a href="email.html#s23-1-3-2">Attachments</a>, <a href="email.html#s23-1-3-3">Pictures in the Email</a> and <a href="email.html#s23-1-3-6">Replying to an Email</a>). Each look shows them its own way.</p>
 
-<h4 id="s22-7-2">22.7.2 Outlook Looks</h4>
+<h4 id="s23-7-2">23.7.2 Outlook Looks</h4>
 
 <p>To change the look, change the class beside <code>mob mail</code>:</p>
 
@@ -2798,7 +2798,7 @@
 
 </details>
 
-<h3 id="s22-8">22.8 A Part on Its Own</h3>
+<h3 id="s23-8">23.8 A Part on Its Own</h3>
 
 <p>You don't need a whole email. One part can sit in the story by itself inside its container (see <a href="core.html#alone">A Part on Its Own</a>, in the Core chapter).</p>
         </div>

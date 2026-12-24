@@ -34,6 +34,7 @@ CHAPTERS = [
     ("getting-started", "Getting Started, Sources and Credits"),
     ("core", "The Core, Themes, and Extras"),
     ("core-css", "The Core CSS"),
+    ("building-a-profile", "Building a Profile"),
     ("imessage", "iMessage"),
     ("imessage-css", "iMessage CSS"),
     ("whatsapp", "WhatsApp"),
@@ -65,6 +66,10 @@ CHAPTERS = [
     ("icons", "Icons"),
     ("full-megaskin", "The Full Megaskin"),
 ]
+
+# chapters whose page is written by hand, not built from text/: the build only keeps
+# their chapter number and their previous/next links up to date
+HANDWRITTEN = {"building-a-profile"}
 
 # module name in the skin's start/end lines -> file name in css/
 CSS_FILES = {
@@ -346,10 +351,21 @@ def build_chapters():
     profver = hashlib.sha1(prof).hexdigest()[:8]
     texts = {}
     for i, (slug, ctitle) in enumerate(CHAPTERS):
+        if slug in HANDWRITTEN:
+            continue
         text = open(os.path.join(ROOT, "text", slug + ".html"), encoding="utf-8").read().strip()
         texts[slug] = number_headings(text, i + 1)
     texts = link_headings(texts)
     for i, (slug, ctitle) in enumerate(CHAPTERS):
+        if slug in HANDWRITTEN:
+            path = os.path.join(ROOT, slug + ".html")
+            page = open(path, encoding="utf-8").read()
+            title = html.escape(ctitle, quote=False)
+            page = re.sub(r"<title>.*?</title>", "<title>Megaskin, Chapter %d: %s | jockles.com</title>" % (i + 1, title), page, count=1)
+            page = re.sub(r'<h2 class="chapter-title">.*?</h2>', '<h2 class="chapter-title">Chapter %d: %s</h2>' % (i + 1, title), page, count=1)
+            page = re.sub(r' *<p class="chapter-nav">.*?</p>', lambda m: chapnav(i).replace("      <p", "  <p", 1), page)
+            open(path, "w", encoding="utf-8").write(page)
+            continue
         page = PAGE.format(title="Megaskin, Chapter %d: %s" % (i + 1, html.escape(ctitle, quote=False)),
                            nav=NAV, slug=slug, chapnav=chapnav(i), n=i + 1,
                            ctitle=html.escape(ctitle, quote=False), text=texts[slug], skinver=skinver, profver=profver)
@@ -381,7 +397,10 @@ def word_count():
     """Words in the chapters, not counting code, rounded to the nearest thousand."""
     total = 0
     for slug, _ in CHAPTERS:
-        text = open(os.path.join(ROOT, "text", slug + ".html"), encoding="utf-8").read()
+        src = slug + ".html" if slug in HANDWRITTEN else os.path.join("text", slug + ".html")
+        text = open(os.path.join(ROOT, src), encoding="utf-8").read()
+        if slug in HANDWRITTEN:
+            text = re.sub(r"<style>.*?</style>", " ", text[text.index('<div id="workskin">'):text.index("</main>")], flags=re.S)
         text = re.sub(r"<pre>.*?</pre>", " ", text, flags=re.S)
         total += len(html.unescape(re.sub(r"<[^>]+>", " ", text)).split())
     return "{:,}".format(round(total, -3))

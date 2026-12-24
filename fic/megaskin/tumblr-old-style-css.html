@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 21: Old Style Tumblr Posts CSS | jockles.com</title>
+  <title>Megaskin, Chapter 22: Old Style Tumblr Posts CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="megaskin.css?v=f3c54e26" id="creator-style">
@@ -48,39 +48,39 @@
       <p class="chapter-nav"><a href="tumblr-old-style.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="email.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 21: Old Style Tumblr Posts CSS</h3>
+        <h3 class="chapter-title">Chapter 22: Old Style Tumblr Posts CSS</h3>
         <div id="workskin">
 <p>This chapter goes through the CSS for the old-style Tumblr posts in the <a href="tumblr-old-style.html">Old Style Tumblr Posts</a> chapter. The Tumblr post rules it uses are in Core 1.2, so a single post works with just the core, and the module holds the rules that give it the old look.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s21-1">21.1 Getting the CSS</a></li>
-  <li><a href="#s21-2">21.2 How the Module is Laid Out</a></li>
-  <li><a href="#s21-3">21.3 Reblog Chains</a></li>
-  <li><a href="#s21-4">21.4 The Old Look</a></li>
-  <li><a href="#s21-5">21.5 Along the Bottom</a></li>
-  <li><a href="#s21-6">21.6 Options</a>
+  <li><a href="#s22-1">22.1 Getting the CSS</a></li>
+  <li><a href="#s22-2">22.2 How the Module is Laid Out</a></li>
+  <li><a href="#s22-3">22.3 Reblog Chains</a></li>
+  <li><a href="#s22-4">22.4 The Old Look</a></li>
+  <li><a href="#s22-5">22.5 Along the Bottom</a></li>
+  <li><a href="#s22-6">22.6 Options</a>
     <ul>
-      <li><a href="#s21-6-1">21.6.1 The Picture Outside the Post</a></li>
-      <li><a href="#s21-6-2">21.6.2 Buttons and Date at the Top</a></li>
+      <li><a href="#s22-6-1">22.6.1 The Picture Outside the Post</a></li>
+      <li><a href="#s22-6-2">22.6.2 Buttons and Date at the Top</a></li>
     </ul>
   </li>
-  <li><a href="#s21-7">21.7 Dark Theme</a></li>
-  <li><a href="#s21-8">21.8 Taking Parts Out</a></li>
+  <li><a href="#s22-7">22.7 Dark Theme</a></li>
+  <li><a href="#s22-8">22.8 Taking Parts Out</a></li>
 </ul>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
-<h3 id="s21-1">21.1 Getting the CSS</h3>
+<h3 id="s22-1">22.1 Getting the CSS</h3>
 
 <p>The CSS is here: <a href="css/tumblr-old-style-posts.css">jockles.com/fic/megaskin/css/tumblr-old-style-posts.css</a>. Paste the <a href="core-css.html">core</a> (Core 1) into your work skin first, then <a href="css/core-1-2-tumblr.css">Core 1.2: Tumblr</a>, then this underneath. That's all you need for single posts. To put them on a dash, paste the <a href="tumblr-css.html">Tumblr CSS</a> in before this one too.</p>
 
-<h3 id="s21-2">21.2 How the Module is Laid Out</h3>
+<h3 id="s22-2">22.2 How the Module is Laid Out</h3>
 
 <p>The post itself is in Core 1.2, shared with the Tumblr module, and taught in the <a href="tumblr-css.html">Tumblr CSS</a> chapter. The module starts with the reblog chain, then the rules that give a post the old look, then the bottom of the post, then the options (<code>side</code>, the Follow plus, <code>buttons-top</code> and <code>date-top</code>), and the dark theme at the end.</p>
 
-<h3 id="s21-3">21.3 Reblog Chains</h3>
+<h3 id="s22-3">22.3 Reblog Chains</h3>
 
 <pre><code>#workskin .tb .text p.who { min-height: 0; margin: 0.6em 0 0.3em 0; padding: 0 0.9em; font-weight: bold; }
 
@@ -115,7 +115,7 @@
 
 </details>
 
-<h3 id="s21-4">21.4 The Old Look</h3>
+<h3 id="s22-4">22.4 The Old Look</h3>
 
 <pre><code>#workskin .tb:has(&gt; .text &gt; p.who:first-child) .top,
 #workskin .tb:has(&gt; .text &gt; .tb-title:first-child) .top,
@@ -133,7 +133,7 @@
 
 </details>
 
-<h3 id="s21-5">21.5 Along the Bottom</h3>
+<h3 id="s22-5">22.5 Along the Bottom</h3>
 
 <pre><code>#workskin .tb .tb-via,
 #workskin .tb .tb-notes {
@@ -166,9 +166,9 @@
 
 <p>The notes line hides its <code>on</code> number until the like button is clicked, then swaps the two over.</p>
 
-<h3 id="s21-6">21.6 Options</h3>
+<h3 id="s22-6">22.6 Options</h3>
 
-<h4 id="s21-6-1">21.6.1 The Picture Outside the Post</h4>
+<h4 id="s22-6-1">22.6.1 The Picture Outside the Post</h4>
 
 <pre><code>#workskin .mob.tb.side { position: relative; overflow: visible; margin-left: 58px; width: auto; max-width: 380px; }
 
@@ -185,7 +185,7 @@
 
 </details>
 
-<h4 id="s21-6-2">21.6.2 Buttons and Date at the Top</h4>
+<h4 id="s22-6-2">22.6.2 Buttons and Date at the Top</h4>
 
 <pre><code>#workskin .tb.buttons-top .top .menu { display: none; }
 
@@ -195,7 +195,7 @@
 
 <p><code>buttons-top</code> hides the three dots and lifts the buttons up to the top right, and <code>date-top</code> does the same for the date. The top line gets extra padding on the right, so a long name doesn't run under them.</p>
 
-<h3 id="s21-7">21.7 Dark Theme</h3>
+<h3 id="s22-7">22.7 Dark Theme</h3>
 
 <pre><code>#workskin .tb.theme-dark .tb-quoted { border-left-color: #444444; }
 
@@ -205,7 +205,7 @@
 
 <p>With <code>theme-dark</code>, the grey line and the grey text are a little darker.</p>
 
-<h3 id="s21-8">21.8 Taking Parts Out</h3>
+<h3 id="s22-8">22.8 Taking Parts Out</h3>
 
 <p>Each option starts with an <code>OPTION</code> comment line. If you don't use <code>side</code>, <code>buttons-top</code> or <code>date-top</code>, you can delete its rules, from its comment line down to the next comment.</p>
         </div>
