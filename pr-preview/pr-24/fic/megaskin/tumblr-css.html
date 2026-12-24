@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 19: Tumblr CSS | jockles.com</title>
+  <title>Megaskin, Chapter 20: Tumblr CSS | jockles.com</title>
   <!-- site meta -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
   <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://jockles.com/fic/megaskin/tumblr-css.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="jockles.com">
-  <meta property="og:title" content="Megaskin, Chapter 19: Tumblr CSS">
+  <meta property="og:title" content="Megaskin, Chapter 20: Tumblr CSS">
   <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
   <meta property="og:url" content="https://jockles.com/fic/megaskin/tumblr-css.html">
   <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
@@ -66,71 +66,71 @@
       <p class="chapter-nav"><a href="tumblr.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="tumblr-old-style.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 19: Tumblr CSS</h3>
+        <h3 class="chapter-title">Chapter 20: Tumblr CSS</h3>
         <div id="workskin">
 <p>Thanks to phyripo and Aposiopesis, whose <a href="https://archiveofourown.org/works/11474979"><em>How to Make Tumblr posts on AO3</em></a> and <a href="https://archiveofourown.org/works/21099596"><em>Tumblr-style CSS Tweaks</em></a> this module is built on. Copied and adapted from them: reblog chains, asks, quote posts, chat posts, and the reblog and photoset tweaks.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s19-1">19.1 Getting the CSS</a></li>
-  <li><a href="#s19-2">19.2 How the Module is Laid Out</a></li>
-  <li><a href="#s19-3">19.3 The Container</a>
+  <li><a href="#s20-1">20.1 Getting the CSS</a></li>
+  <li><a href="#s20-2">20.2 How the Module is Laid Out</a></li>
+  <li><a href="#s20-3">20.3 The Container</a>
     <ul>
-      <li><a href="#s19-3-1">19.3.1 The Card</a></li>
-      <li><a href="#s19-3-2">19.3.2 Header</a></li>
-      <li><a href="#s19-3-3">19.3.3 Background</a></li>
-      <li><a href="#s19-3-4">19.3.4 Footer</a></li>
+      <li><a href="#s20-3-1">20.3.1 The Card</a></li>
+      <li><a href="#s20-3-2">20.3.2 Header</a></li>
+      <li><a href="#s20-3-3">20.3.3 Background</a></li>
+      <li><a href="#s20-3-4">20.3.4 Footer</a></li>
     </ul>
   </li>
-  <li><a href="#s19-4">19.4 Normal Posts</a>
+  <li><a href="#s20-4">20.4 Normal Posts</a>
     <ul>
-      <li><a href="#s19-4-1">19.4.1 Reblog Chains</a></li>
-      <li><a href="#s19-4-2">19.4.2 Asks</a></li>
-      <li><a href="#s19-4-3">19.4.3 Quote and Chat Posts</a></li>
-      <li><a href="#s19-4-4">19.4.4 Polls</a></li>
-      <li><a href="#s19-4-5">19.4.5 Tappable Polls</a></li>
+      <li><a href="#s20-4-1">20.4.1 Reblog Chains</a></li>
+      <li><a href="#s20-4-2">20.4.2 Asks</a></li>
+      <li><a href="#s20-4-3">20.4.3 Quote and Chat Posts</a></li>
+      <li><a href="#s20-4-4">20.4.4 Polls</a></li>
+      <li><a href="#s20-4-5">20.4.5 Tappable Polls</a></li>
     </ul>
   </li>
-  <li><a href="#s19-5">19.5 Pictures and Gifs</a>
+  <li><a href="#s20-5">20.5 Pictures and Gifs</a>
     <ul>
-      <li><a href="#s19-5-1">19.5.1 Row Shapes</a></li>
-      <li><a href="#s19-5-2">19.5.2 Cropping the Picture</a></li>
-      <li><a href="#s19-5-3">19.5.3 Descriptions in Place of Pictures</a></li>
+      <li><a href="#s20-5-1">20.5.1 Row Shapes</a></li>
+      <li><a href="#s20-5-2">20.5.2 Cropping the Picture</a></li>
+      <li><a href="#s20-5-3">20.5.3 Descriptions in Place of Pictures</a></li>
     </ul>
   </li>
-  <li><a href="#s19-6">19.6 Characters</a>
+  <li><a href="#s20-6">20.6 Characters</a>
     <ul>
-      <li><a href="#s19-6-1">19.6.1 Profile Pictures</a></li>
-      <li><a href="#s19-6-2">19.6.2 Round or Square Pictures</a></li>
+      <li><a href="#s20-6-1">20.6.1 Profile Pictures</a></li>
+      <li><a href="#s20-6-2">20.6.2 Round or Square Pictures</a></li>
     </ul>
   </li>
-  <li><a href="#s19-7">19.7 Links</a>
+  <li><a href="#s20-7">20.7 Links</a>
     <ul>
-      <li><a href="#s19-7-1">19.7.1 Link Posts</a></li>
+      <li><a href="#s20-7-1">20.7.1 Link Posts</a></li>
     </ul>
   </li>
-  <li><a href="#s19-8">19.8 Dark Theme</a></li>
-  <li><a href="#s19-9">19.9 Taking Parts Out</a></li>
+  <li><a href="#s20-8">20.8 Dark Theme</a></li>
+  <li><a href="#s20-9">20.9 Taking Parts Out</a></li>
 </ul>
 
 <p>This chapter goes through the CSS for the Tumblr posts in the <a href="tumblr.html">Tumblr</a> chapter: the card, the header with its picture and checkmarks, reblog chains, asks, quote and chat posts, the bottom row, and the feed behind the cards.</p>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
-<h3 id="s19-1">19.1 Getting the CSS</h3>
+<h3 id="s20-1">20.1 Getting the CSS</h3>
 
 <p>The Tumblr CSS is here: <a href="css/tumblr.css">jockles.com/fic/megaskin/css/tumblr.css</a>. It needs the core CSS too, so paste the <a href="core-css.html">core</a> (Core 1) into your work skin first, then <a href="css/core-1-2-tumblr.css">Core 1.2: Tumblr</a>, and this underneath them.</p>
 
 <p>Core 1.2 holds the post and its icons, because Old Style Tumblr Posts use the same rules. They're taught here all the same. Icons other apps use too are in Core 1, under <a href="core-css.html#s3-25">Icon Pictures</a>.</p>
 
-<h3 id="s19-2">19.2 How the Module is Laid Out</h3>
+<h3 id="s20-2">20.2 How the Module is Laid Out</h3>
 
 <p>The usual order - the main rules, Links, Scrolling, Dark theme and Icons. Like a tweet or an Instagram post, a Tumblr post has no <code>mob-body</code>, so it scrolls as a whole once it's taller than <code>700px</code>.</p>
 
-<h3 id="s19-3">19.3 The Container</h3>
+<h3 id="s20-3">20.3 The Container</h3>
 
-<h4 id="s19-3-1">19.3.1 The Card</h4>
+<h4 id="s20-3-1">20.3.1 The Card</h4>
 
 <pre><code>#workskin .tb {
   background: #ffffff;
@@ -192,9 +192,9 @@
 }
 #workskin .tb.theme-dark .text h2 { border-bottom-color: #352c27; }</code></pre>
 
-<h4 id="s19-3-2">19.3.2 Header</h4>
+<h4 id="s20-3-2">20.3.2 Header</h4>
 
-<h5 id="s19-3-2-1">19.3.2.1 The Top Line</h5>
+<h5 id="s20-3-2-1">20.3.2.1 The Top Line</h5>
 
 <pre><code>#workskin .tb .top,
 #workskin .tb .tb-blog {
@@ -262,11 +262,11 @@
   opacity: 0.55;
 }</code></pre>
 
-<p>The dots are a black picture, faded to grey with <code>opacity</code>. Both float right, which is why they come before the name in the code (see <a href="instagram-css.html#s15-6-1">The Account Line Extras</a>). The first one in the code goes furthest right, so the dots go first and the Follow button second, to end up in the right order.</p>
+<p>The dots are a black picture, faded to grey with <code>opacity</code>. Both float right, which is why they come before the name in the code (see <a href="instagram-css.html#s16-6-1">The Account Line Extras</a>). The first one in the code goes furthest right, so the dots go first and the Follow button second, to end up in the right order.</p>
 
 </details>
 
-<h5 id="s19-3-2-2">19.3.2.2 The Reblog Badge</h5>
+<h5 id="s20-3-2-2">20.3.2.2 The Reblog Badge</h5>
 
 <pre><code>#workskin .tb .avatar.reblog::after {
   content: '\21C4';
@@ -294,11 +294,11 @@
 <details>
 <summary>How it works: the arrows and the white edge</summary>
 
-<p><code>\21C4</code> is the ⇄ arrows, in white on Tumblr's green, with a white edge to separate it from the picture. With the icons on, the Icons section swaps the arrows for the white reblog picture (see <a href="icons.html#s32-3">Taking the Icons Out</a>).</p>
+<p><code>\21C4</code> is the ⇄ arrows, in white on Tumblr's green, with a white edge to separate it from the picture. With the icons on, the Icons section swaps the arrows for the white reblog picture (see <a href="icons.html#s33-3">Taking the Icons Out</a>).</p>
 
 </details>
 
-<h5 id="s19-3-2-3">19.3.2.3 Checkmarks</h5>
+<h5 id="s20-3-2-3">20.3.2.3 Checkmarks</h5>
 
 <pre><code>#workskin .tb .tb-check {
   display: inline-flex;
@@ -372,9 +372,9 @@
 
 <p>In the Icons section, the span becomes the picture, at just under the height of the name. Each number of checkmarks has its own width, the same as the padding a profile uses, so the gap after the name comes out the same either way.</p>
 
-<h4 id="s19-3-3">19.3.3 Background</h4>
+<h4 id="s20-3-3">20.3.3 Background</h4>
 
-<h5 id="s19-3-3-1">19.3.3.1 The Feed</h5>
+<h5 id="s20-3-3-1">20.3.3.1 The Feed</h5>
 
 <pre><code>#workskin .tb-feed {
   width: 380px;
@@ -417,7 +417,7 @@
 
 </details>
 
-<h5 id="s19-3-3-2">19.3.3.2 The App Screen</h5>
+<h5 id="s20-3-3-2">20.3.3.2 The App Screen</h5>
 
 <pre><code>#workskin .tb-feed.app { padding: 0; overflow: hidden; }
 
@@ -449,9 +449,9 @@
 
 </details>
 
-<h4 id="s19-3-4">19.3.4 Footer</h4>
+<h4 id="s20-3-4">20.3.4 Footer</h4>
 
-<h5 id="s19-3-4-1">19.3.4.1 Tags and the Bottom Row</h5>
+<h5 id="s20-3-4-1">20.3.4.1 Tags and the Bottom Row</h5>
 
 <pre><code>#workskin .tb .stats {
   display: flex;
@@ -488,9 +488,9 @@
 
 </details>
 
-<h3 id="s19-4">19.4 Normal Posts</h3>
+<h3 id="s20-4">20.4 Normal Posts</h3>
 
-<h4 id="s19-4-1">19.4.1 Reblog Chains</h4>
+<h4 id="s20-4-1">20.4.1 Reblog Chains</h4>
 
 <pre><code>#workskin .tb .tb-reblog {
   display: block;
@@ -503,7 +503,7 @@
 
 <p>Each reblog has a thin line along its top, and the first one in the chain doesn't, because the post's header already has a line under it.</p>
 
-<h4 id="s19-4-2">19.4.2 Asks</h4>
+<h4 id="s20-4-2">20.4.2 Asks</h4>
 
 <pre><code>#workskin .tb .tb-ask {
   display: block;
@@ -560,7 +560,7 @@
 
 </details>
 
-<h4 id="s19-4-3">19.4.3 Quote and Chat Posts</h4>
+<h4 id="s20-4-3">20.4.3 Quote and Chat Posts</h4>
 
 <pre><code>#workskin .tb .quote { font-family: Georgia, serif; font-size: 1.9em; line-height: 1.25; }
 
@@ -577,7 +577,7 @@
 
 <p>The quote is big and in a serif font, and the curly quotation marks are added before and after it - <code>\201C</code> is “ and <code>\201D</code> is ”. The chat post is in a typewriter font.</p>
 
-<h4 id="s19-4-4">19.4.4 Polls</h4>
+<h4 id="s20-4-4">20.4.4 Polls</h4>
 
 <pre><code>#workskin .tb .text .opt {
   display: flex;
@@ -610,7 +610,7 @@
 
 #workskin .tb .opt.p50 { background-size: 50% 100%; }</code></pre>
 
-<p>This is built on the Twitter poll (see <a href="twitter-x-css.html#s11-5">Polls</a>). Before anyone's voted, each option is a blue outline with round ends and the text in the middle.</p>
+<p>This is built on the Twitter poll (see <a href="twitter-x-css.html#s12-5">Polls</a>). Before anyone's voted, each option is a blue outline with round ends and the text in the middle.</p>
 
 <details>
 <summary>How it works: the results bars</summary>
@@ -621,7 +621,7 @@
 
 </details>
 
-<h4 id="s19-4-5">19.4.5 Tappable Polls</h4>
+<h4 id="s20-4-5">20.4.5 Tappable Polls</h4>
 
 <pre><code>#workskin .tb .vote[open] &gt; summary { display: none; }
 
@@ -629,7 +629,7 @@
 
 #workskin .tb .poll-results { display: block; position: absolute; top: 0; left: 0; right: 0; z-index: 1; background: #ffffff; }</code></pre>
 
-<p>A <code>&lt;details&gt;</code> box opens when it's tapped, the same trick as Instagram's like and save buttons (see <a href="instagram-css.html#s15-4-2">Clickable Buttons</a>).</p>
+<p>A <code>&lt;details&gt;</code> box opens when it's tapped, the same trick as Instagram's like and save buttons (see <a href="instagram-css.html#s16-4-2">Clickable Buttons</a>).</p>
 
 <details>
 <summary>How it works: hiding the open poll, and the reader-picks version</summary>
@@ -638,7 +638,7 @@
 
 </details>
 
-<h3 id="s19-5">19.5 Pictures and Gifs</h3>
+<h3 id="s20-5">20.5 Pictures and Gifs</h3>
 
 <pre><code>#workskin .tb .text .tb-row {
   display: flex;
@@ -694,7 +694,7 @@
 
 </details>
 
-<h4 id="s19-5-1">19.5.1 Row Shapes</h4>
+<h4 id="s20-5-1">20.5.1 Row Shapes</h4>
 
 <pre><code>#workskin .tb .tb-row.wide .photo {
   height: 0;
@@ -718,7 +718,7 @@
 
 </details>
 
-<h4 id="s19-5-2">19.5.2 Cropping the Picture</h4>
+<h4 id="s20-5-2">20.5.2 Cropping the Picture</h4>
 
 <details>
 <summary>The CSS for cropping</summary>
@@ -752,11 +752,11 @@
 <details>
 <summary>How it works: cropping the picture</summary>
 
-<p>The picture is pinned in the middle of the box and anything sticking out of the top and bottom is hidden, the same cropping trick as the Twitter/X photos (see <a href="twitter-x-css.html#s11-6">Pictures and Videos</a>). <code>landscape</code> swaps it round for a wide picture, so it's as tall as the box and the sides get cropped instead. A gif is cropped the same way, and keeps playing.</p>
+<p>The picture is pinned in the middle of the box and anything sticking out of the top and bottom is hidden, the same cropping trick as the Twitter/X photos (see <a href="twitter-x-css.html#s12-6">Pictures and Videos</a>). <code>landscape</code> swaps it round for a wide picture, so it's as tall as the box and the sides get cropped instead. A gif is cropped the same way, and keeps playing.</p>
 
 </details>
 
-<h4 id="s19-5-3">19.5.3 Descriptions in Place of Pictures</h4>
+<h4 id="s20-5-3">20.5.3 Descriptions in Place of Pictures</h4>
 
 <pre><code>#workskin .tb .photo .img-desc {
   display: block;
@@ -793,9 +793,9 @@
 
 </details>
 
-<h3 id="s19-6">19.6 Characters</h3>
+<h3 id="s20-6">20.6 Characters</h3>
 
-<h4 id="s19-6-1">19.6.1 Profile Pictures</h4>
+<h4 id="s20-6-1">20.6.1 Profile Pictures</h4>
 
 <pre><code>#workskin .tb .avatar {
   display: flex;
@@ -826,7 +826,7 @@
 
 </details>
 
-<h4 id="s19-6-2">19.6.2 Round or Square Pictures</h4>
+<h4 id="s20-6-2">20.6.2 Round or Square Pictures</h4>
 
 <pre><code>#workskin .tb .avatar.square,
 #workskin .tb .tb-ask-pfp.square,
@@ -837,17 +837,17 @@
 <details>
 <summary>How it works: the rounded corners</summary>
 
-<p><code>15%</code> rounds the corners by the same amount whatever the size of the square. A profile does the same thing with its own <code>border-radius</code> line (see <a href="tumblr.html#s18-5-4">Round or Square Pictures</a>).</p>
+<p><code>15%</code> rounds the corners by the same amount whatever the size of the square. A profile does the same thing with its own <code>border-radius</code> line (see <a href="tumblr.html#s19-5-4">Round or Square Pictures</a>).</p>
 
 </details>
 
-<h3 id="s19-7">19.7 Links</h3>
+<h3 id="s20-7">20.7 Links</h3>
 
 <pre><code>#workskin .tb .fake-link, #workskin .tb a:not(.tl) { color: #0070b8; }</code></pre>
 
 <p>Links and mentions of other blogs are Tumblr's blue.</p>
 
-<h4 id="s19-7-1">19.7.1 Link Posts</h4>
+<h4 id="s20-7-1">20.7.1 Link Posts</h4>
 
 <details>
 <summary>The CSS for a link post</summary>
@@ -972,11 +972,11 @@
 
 </details>
 
-<h3 id="s19-8">19.8 Dark Theme</h3>
+<h3 id="s20-8">20.8 Dark Theme</h3>
 
 <p>The dark theme makes the card dark grey (<code>#1f1f1f</code>) with light text, turns all the small print, the ask boxes, empty picture boxes and link boxes darker, and gives links a brighter blue (<code>#00b8ff</code>) so they show up. The white edges round the reblog badge become the card colour.</p>
 
-<h3 id="s19-9">19.9 Taking Parts Out</h3>
+<h3 id="s20-9">20.9 Taking Parts Out</h3>
 
 <p>Search the Tumblr part of the skin for the class names and delete every rule with them in, including in the dark block. Some names, like <code>stats</code> and <code>poll</code>, are shared with other apps, so only delete the rules that start <code>#workskin .tb</code>:</p>
 

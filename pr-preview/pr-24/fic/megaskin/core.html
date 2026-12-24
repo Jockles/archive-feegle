@@ -450,7 +450,7 @@
 
 <h4 id="width"><span id="s2-3-1"></span>2.3.1 Phone Width or Full Width</h4>
 
-<p>Every chat is built to be the width of a phone, and I recommend leaving it that way: it's the size all the designs are made for. Anything without big pictures should stretch wider just fine, but only Discord is really made for it (see below). Emails also have their own computer-sized window (see <a href="email.html#s22-3">Window Size</a>).</p>
+<p>Every chat is built to be the width of a phone, and I recommend leaving it that way: it's the size all the designs are made for. Anything without big pictures should stretch wider just fine, but only Discord is really made for it (see below). Emails also have their own computer-sized window (see <a href="email.html#s23-3">Window Size</a>).</p>
 
 <p>If you'd prefer a chat to fill the page, add the class <code>wide</code> to its container. It's available on every chat, and should resize cleanly to any page width:</p>
 
@@ -476,7 +476,7 @@
 <details>
 <summary>Options: three-quarter width (window)</summary>
 
-<p>The email boxes have a third size, <code>window</code>, which makes the box three quarters of the page wide, so it looks like it's open on a computer (see <a href="email.html#s22-3">Window Size</a>). It's only built into the email apps, but you can give any app the same size with one extra rule in your skin. Swap <code>imsg</code> for the app you want, then add <code>window</code> to its container:</p>
+<p>The email boxes have a third size, <code>window</code>, which makes the box three quarters of the page wide, so it looks like it's open on a computer (see <a href="email.html#s23-3">Window Size</a>). It's only built into the email apps, but you can give any app the same size with one extra rule in your skin. Swap <code>imsg</code> for the app you want, then add <code>window</code> to its container:</p>
 
 <pre><code>#workskin .mob.imsg.window { width: 380px; min-width: 75%; max-width: 100%; }</code></pre>
 
@@ -1293,7 +1293,7 @@ Some emojis are made of more than one code, like the rainbow flag &#127987;&#650
 In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-juniors acc-discord&quot;&gt;&lt;/span&gt;</code>. Keep the app (<code>.dc</code>) in the line, or the account's own Discord lines can win instead. Anything you leave out comes from the account's own lines, then the alt, then the main profile.</li>
   <li><strong>Verified ticks:</strong> the blue tick after a name on Twitter/X, or after a handle on Instagram, can go in the profile too, so it follows that account everywhere. Each account can be different: Rose's main Instagram has a tick and her private one doesn't. You can still add a tick by hand instead, as each app's chapter shows.</li>
   <li><strong>Padlocks:</strong> a private account's padlock on Twitter/X, Classic Twitter and Instagram can go in the profile too, with no extra HTML. One line turns it on wherever that account shows up (see <a href="building-a-profile.html#app-settings">Settings that are app-specific</a>).</li>
-  <li><strong>Tumblr checkmarks:</strong> the coloured checkmarks after a Tumblr name can go in the profile too, so they follow that blog everywhere. The lines to copy are in <a href="tumblr.html#s18-3-2-3">Verified Ticks and the Follow Button</a>.</li>
+  <li><strong>Tumblr checkmarks:</strong> the coloured checkmarks after a Tumblr name can go in the profile too, so they follow that blog everywhere. The lines to copy are in <a href="tumblr.html#s19-3-2-3">Verified Ticks and the Follow Button</a>.</li>
 </ul>
 
 </details>
@@ -1687,7 +1687,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 </details>
 
-<p>Discord shows it as a line under the message bar instead (see <a href="discord.html#s24-2-4-2">Typing Indicator</a>).</p>
+<p>Discord shows it as a line under the message bar instead (see <a href="discord.html#s25-2-4-2">Typing Indicator</a>).</p>
 
 <h4 id="s2-6-2">2.6.2 Voice Messages</h4>
 
@@ -1711,7 +1711,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   &lt;span class="length"&gt;0:14&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>Readers can't hear it, so put what's said in the story around it, or in the <code>hide</code> span. In WhatsApp the time sits under the voice message in the same bubble, so <code>voice</code> goes on the bubble's first paragraph instead (see <a href="whatsapp.html#s6-3-10">Voice Messages</a>).</p>
+<p>Readers can't hear it, so put what's said in the story around it, or in the <code>hide</code> span. In WhatsApp the time sits under the voice message in the same bubble, so <code>voice</code> goes on the bubble's first paragraph instead (see <a href="whatsapp.html#s7-3-10">Voice Messages</a>).</p>
 
 <h4 id="s2-6-3">2.6.3 Faces</h4>
 
@@ -1727,7 +1727,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <pre><code>&lt;span class="faces"&gt; &lt;span class="face"&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt; &lt;span class="face"&gt;&lt;span class="pfp"&gt;&lt;img src="..." alt="Profile picture of samthecat"&gt;&lt;/span&gt;&lt;/span&gt; &lt;span class="face colour3"&gt;SC&lt;/span&gt; &lt;/span&gt;</code></pre>
 
-<p>Where each app uses them is in its own chapter, like Instagram's <a href="instagram.html#s14-3-3">Liked By, With Faces</a>.</p>
+<p>Where each app uses them is in its own chapter, like Instagram's <a href="instagram.html#s15-3-3">Liked By, With Faces</a>.</p>
 
 <h4 id="wallpapers"><span id="s2-6-4"></span>2.6.4 Chat Wallpapers</h4>
 
@@ -1849,7 +1849,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   &lt;span class="photo"&gt;...&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>There's also <code>portrait</code> for one tall photo, <code>tall</code> for the old three-photo layout, a <code>carousel</code> that readers can swipe, videos, and link cards. They're all explained in the Facebook chapter, under <a href="facebook.html#s26-3-4">The Photo</a>, and the Reddit chapter, under <a href="reddit.html#s30-3-4">Photos</a>.</p>
+<p>There's also <code>portrait</code> for one tall photo, <code>tall</code> for the old three-photo layout, a <code>carousel</code> that readers can swipe, videos, and link cards. They're all explained in the Facebook chapter, under <a href="facebook.html#s27-3-4">The Photo</a>, and the Reddit chapter, under <a href="reddit.html#s31-3-4">Photos</a>.</p>
 
 <h4 id="s2-7-4">2.7.4 Pictures in Boxes and Circles</h4>
 

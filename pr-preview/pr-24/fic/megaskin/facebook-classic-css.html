@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Megaskin, Chapter 29: Classic Facebook CSS | jockles.com</title>
+  <title>Megaskin, Chapter 30: Classic Facebook CSS | jockles.com</title>
   <!-- site meta -->
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
   <link rel="icon" href="/images/favicon.svg?v=3" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://jockles.com/fic/megaskin/facebook-classic-css.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="jockles.com">
-  <meta property="og:title" content="Megaskin, Chapter 29: Classic Facebook CSS">
+  <meta property="og:title" content="Megaskin, Chapter 30: Classic Facebook CSS">
   <meta property="og:description" content="Work In Progress!! One AO3 work skin for every kind of social media in your fic: iMessage, WhatsApp, Twitter/X, Instagram, Tumblr, email and Discord, with a chapter for each app.">
   <meta property="og:url" content="https://jockles.com/fic/megaskin/facebook-classic-css.html">
   <meta property="og:image" content="https://jockles.com/images/social-card-megaskin.png?v=3">
@@ -66,45 +66,45 @@
       <p class="chapter-nav"><a href="facebook-classic.html">&larr; Previous Chapter</a> &middot; <a href="index.html">Chapter Index</a> &middot; <a href="reddit.html">Next Chapter &rarr;</a></p>
 
       <div class="fic">
-        <h3 class="chapter-title">Chapter 29: Classic Facebook CSS</h3>
+        <h3 class="chapter-title">Chapter 30: Classic Facebook CSS</h3>
         <div id="workskin">
 <p>This chapter goes through the CSS for the Classic Facebook looks in the <a href="facebook-classic.html">Classic Facebook</a> chapter.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
-  <li><a href="#s29-1">29.1 Getting the CSS</a></li>
-  <li><a href="#s29-2">29.2 How the Module is Laid Out</a></li>
-  <li><a href="#s29-3">29.3 What Both Looks Share</a>
+  <li><a href="#s30-1">30.1 Getting the CSS</a></li>
+  <li><a href="#s30-2">30.2 How the Module is Laid Out</a></li>
+  <li><a href="#s30-3">30.3 What Both Looks Share</a>
     <ul>
-      <li><a href="#s29-3-1">29.3.1 The Counts Line</a></li>
-      <li><a href="#s29-3-2">29.3.2 The Buttons</a></li>
-      <li><a href="#s29-3-3">29.3.3 Replies</a></li>
-      <li><a href="#s29-3-4">29.3.4 Four Photos</a></li>
-      <li><a href="#s29-3-5">29.3.5 The Carousel</a></li>
-      <li><a href="#s29-3-6">29.3.6 Link Cards</a></li>
+      <li><a href="#s30-3-1">30.3.1 The Counts Line</a></li>
+      <li><a href="#s30-3-2">30.3.2 The Buttons</a></li>
+      <li><a href="#s30-3-3">30.3.3 Replies</a></li>
+      <li><a href="#s30-3-4">30.3.4 Four Photos</a></li>
+      <li><a href="#s30-3-5">30.3.5 The Carousel</a></li>
+      <li><a href="#s30-3-6">30.3.6 Link Cards</a></li>
     </ul>
   </li>
-  <li><a href="#s29-4">29.4 2013-16</a></li>
-  <li><a href="#s29-5">29.5 2017-19</a></li>
-  <li><a href="#s29-6">29.6 Icons</a></li>
+  <li><a href="#s30-4">30.4 2013-16</a></li>
+  <li><a href="#s30-5">30.5 2017-19</a></li>
+  <li><a href="#s30-6">30.6 Icons</a></li>
 </ul>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
-<h3 id="s29-1">29.1 Getting the CSS</h3>
+<h3 id="s30-1">30.1 Getting the CSS</h3>
 
 <p>The CSS is here: <a href="css/facebook-classic.css">jockles.com/fic/megaskin/css/facebook-classic.css</a>. Paste the <a href="core-css.html">core</a> (Core 1) into your work skin first, then <a href="css/core-1-3-facebook.css">Core 1.3: Facebook</a>, then this underneath. You don't need the Facebook CSS as well, but it does no harm if you have both.</p>
 
-<h3 id="s29-2">29.2 How the Module is Laid Out</h3>
+<h3 id="s30-2">30.2 How the Module is Laid Out</h3>
 
 <p>The Facebook rules it uses, for the post, the comments, the feed and the icons, are in Core 1.3, so they're shared with the Facebook module rather than copied. They're taught in the <a href="facebook-css.html">Facebook CSS</a> chapter. The module itself starts with the rules both looks share, then each look, and the white icons for the blue bars at the end.</p>
 
 <p>Each look's rules start with its class, so <code>.fbc13</code> only changes the 2013-16 look.</p>
 
-<h3 id="s29-3">29.3 What Both Looks Share</h3>
+<h3 id="s30-3">30.3 What Both Looks Share</h3>
 
-<h4 id="s29-3-1">29.3.1 The Counts Line</h4>
+<h4 id="s30-3-1">30.3.1 The Counts Line</h4>
 
 <pre><code>/* the counts are a line of their own: reactions on the left, comments and shares after them */
 #workskin .fbc13 .counts,
@@ -120,7 +120,7 @@
 
 <p>The counts line stops floating on the right and becomes a line of its own, with every span showing: the reactions, the number, the comments and the shares, with a gap after each. 2017-19 hides the word Likes, and the names line for now.</p>
 
-<h4 id="s29-3-2">29.3.2 The Buttons</h4>
+<h4 id="s30-3-2">30.3.2 The Buttons</h4>
 
 <pre><code>/* the buttons share the width and show their words, not their numbers */
 #workskin .fbc13 .stats,
@@ -139,7 +139,7 @@
 
 <p>The clickable Like is centred in its share of the row, the same as the other buttons.</p>
 
-<h4 id="s29-3-3">29.3.3 Replies</h4>
+<h4 id="s30-3-3">30.3.3 Replies</h4>
 
 <pre><code>/* replies sit in from the comment, with no line down the side */
 #workskin .fbc13 .comment .comment::before,
@@ -147,7 +147,7 @@
 
 <p>This takes away the grey line down the left of a reply.</p>
 
-<h4 id="s29-3-4">29.3.4 Four Photos</h4>
+<h4 id="s30-3-4">30.3.4 Four Photos</h4>
 
 <pre><code>/* four photos in the older looks: one big photo on top, three under it */
 #workskin .fbc13 .photos.four .photo,
@@ -161,7 +161,7 @@
 
 <p>Four photos become one big photo across the top and three smaller squares under it, each a third of the width.</p>
 
-<h4 id="s29-3-5">29.3.5 The Carousel</h4>
+<h4 id="s30-3-5">30.3.5 The Carousel</h4>
 
 <pre><code>/* carousel cards in the older looks: square corners in 2013-16, a little rounding in 2017-19 */
 #workskin .fbc13 .card { border-color: #dddfe2; border-radius: 0; }
@@ -169,7 +169,7 @@
 
 <p>The carousel cards get a lighter edge, with square corners in 2013-16 and slightly rounded ones in 2017-19.</p>
 
-<h4 id="s29-3-6">29.3.6 Link Cards</h4>
+<h4 id="s30-3-6">30.3.6 Link Cards</h4>
 
 <pre><code>/* link cards in 2013-16: a white box with a grey edge, and the address in plain grey letters */
 #workskin .fbc13 .link-card { margin: 0 0.6em 0.6em 0.6em; border: 1px solid #d3d6db; background: #ffffff; }
@@ -186,7 +186,7 @@
 
 </details>
 
-<h3 id="s29-4">29.4 2013-16</h3>
+<h3 id="s30-4">30.4 2013-16</h3>
 
 <pre><code>#workskin .mob.fb-feed.fbc13 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #141823; }
 #workskin .fbc13 .app-screen { background: #d3d6db; }
@@ -239,7 +239,7 @@
 
 </details>
 
-<h3 id="s29-5">29.5 2017-19</h3>
+<h3 id="s30-5">30.5 2017-19</h3>
 
 <pre><code>#workskin .fbc17 .app-screen { background: #dddfe2; }
 #workskin .fbc17 .header { background: #4267b2; }
@@ -282,7 +282,7 @@
 
 </details>
 
-<h3 id="s29-6">29.6 Icons</h3>
+<h3 id="s30-6">30.6 Icons</h3>
 
 <pre><code>/* ---------- Classic Facebook: white icons on the blue bars ---------- */
 #workskin .fbc17 .header .ic.ic-send { background-image: url(https://images.squidge.org/images/2026/11/15/send-white.png); }</code></pre>
