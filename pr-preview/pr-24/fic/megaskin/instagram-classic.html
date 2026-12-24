@@ -342,6 +342,19 @@
 
 <p>Before 2014 the button on the right was a refresh arrow. Give it <code>ic-refresh</code> instead: <code>&lt;span class=&quot;icon ic ic-refresh&quot;&gt;&amp;#8635;&lt;/span&gt;</code>.</p>
 
+<div class="ig-feed igc12 app">
+  <div class="app-screen">
+    <p class="header">
+      <span class="add">+</span>
+      <span class="logo">Instagram</span>
+      <span class="icon ic ic-refresh">&#8635;</span>
+      <span class="badge">
+        <span class="hide"> (new)</span>
+      </span>
+    </p>
+  </div>
+</div>
+
 </details>
 
 <details>
@@ -349,10 +362,28 @@
 
 <p>The first versions of the app had a little picture of the app icon in the top left corner of the bar. To show it, put an empty <code>app-icon</code> span first in the <code>header</code>, before the +. The logo stays in the middle:</p>
 
+<div class="ig-feed igc12 app">
+  <div class="app-screen">
+    <p class="header">
+      <span class="app-icon"></span>
+      <span class="add">+</span>
+      <span class="logo">Instagram</span>
+      <span class="icon ic ic-inbox">&#128229;</span>
+      <span class="badge">
+        <span class="hide"> (new)</span>
+      </span>
+    </p>
+  </div>
+</div>
+
 <pre><code>&lt;p class="header"&gt;
   &lt;span class="app-icon"&gt;&lt;/span&gt;
   &lt;span class="add"&gt;+&lt;/span&gt;
-  ...
+  &lt;span class="logo"&gt;Instagram&lt;/span&gt;
+  &lt;span class="icon ic ic-inbox"&gt;&amp;#128229;&lt;/span&gt;
+  &lt;span class="badge"&gt;
+    &lt;span class="hide"&gt; (new)&lt;/span&gt;
+  &lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
 </details>
@@ -400,8 +431,7 @@
   &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
   &lt;span&gt;Montreal, Quebec&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="time"&gt;5h&lt;/p&gt;</code></pre>
+&lt;/p&gt;</code></pre>
 
 <p>Names, the likes line, and the names in the caption and comments are blue and not bold, and the place is light blue after a map pin. The caption and comments are built the same as now (see <a href="instagram.html#s14-3-4">Caption</a> and <a href="instagram.html#s14-3-5">Comments</a>).</p>
 
@@ -440,12 +470,16 @@
 <div class="ig-feed igc12 app">
   <div class="app-screen">
     <div class="mob ig igc12 post">
-      <p class="photo real"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"></p>
+      <p class="photo real">
+        <img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish">
+      </p>
     </div>
   </div>
 </div>
 
-<pre><code>&lt;p class="photo real"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="photo real"&gt;
+  &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"&gt;
+&lt;/p&gt;</code></pre>
 
 <p>A wide picture needs <code>class=&quot;landscape&quot;</code> on the picture tag so it fills the square (see <a href="core.html#s2-7-4">Pictures in Boxes and Circles</a>). Instagram had videos from 2013. For a still with a play button, add <code>video</code>, like the fan account's post:</p>
 
@@ -473,9 +507,9 @@
 
 <div class="mob ig igc12 post">
   <p class="photo real video vertical">
-    <iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Cat wandering around on the desk, totally uninterested in affection"></iframe>
+    <iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Izzy, unbothered"></iframe>
   </p>
-  <p class="video-desc">[Video: Cat wandering around on the desk, totally uninterested in affection]</p>
+  <p class="video-desc">[Video: Izzy wanders across the desk and ignores every hand held out to her]</p>
 </div>
 
 <pre><code>&lt;p class="photo real video vertical"&gt;</code></pre>
@@ -503,52 +537,44 @@
 
 <h4 id="s16-1-7">16.1.7 2012-16 A Part on Its Own</h4>
 
-<p>You don't need a whole feed. A post works by itself in its own <code>mob ig igc12 post</code> box, without the <code>ig-feed</code> round it. Here's Shane's post from the top of this half, for when there's prose in between:</p>
+<p>You don't need a whole feed. A post works by itself in its own <code>mob ig igc12 post</code> box, without the <code>ig-feed</code> round it. Here's the fan account's post from the top of this half, for when there's prose in between:</p>
 
 <div class="mob ig igc12 post">
   <p class="top">
     <span class="menu ic ic-ig-lines">&#8801;</span>
-    <span class="avatar"><span class="hide">Profile picture </span>
-      <span class="pfp pfp-shane"></span>
+    <span class="avatar story"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-ilya acc-shanewife"></span>
     </span><span class="hide">, </span>
-    <span class="who"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span><span class="hide"> - </span>
+    <span class="who"><span class="handle pfp-ilya acc-shanewife"><span class="hide">hollanderswife</span></span></span><span class="hide"> - </span>
     <span>Montreal, Quebec</span>
   </p>
-  <p class="photo real"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"></p>
+  <p class="photo real video"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: Shane's overtime goal, filmed off the TV"></p>
   <div class="stats">
-    <details class="stat likes tog">
-      <summary><span class="ic ic-heart">&#9825;</span><span class="off"> 48</span><span class="hide"> likes (</span><span class="on"> 49</span><span class="hide"> once liked)</span></summary>
-    </details>
-    <p class="stat comments"><span class="ic ic-comment">&#128172;</span> 2<span class="hide"> comments</span></p>
+    <p class="stat likes"><span class="ic ic-heart">&#9825;</span> 131<span class="hide"> likes</span></p>
+    <p class="stat comments"><span class="ic ic-comment">&#128172;</span> 9<span class="hide"> comments</span></p>
   </div>
-  <p class="counts">48 likes</p>
-  <p class="caption"><b>shanehollanderhockeyplayer</b> first time making borscht. mom says it's wrong <span class="fake-link">#homecooking</span></p>
-  <p class="comment"><b>MetrosMomager</b> it's not wrong, it's different ❤️</p>
-  <p class="comment"><b>ilya.r</b> It is wrong</p>
-  <p class="time">5h</p>
+  <p class="counts">131 likes</p>
+  <p class="caption"><b>hollanderswife</b> watched it 40 times. will watch it 40 more <span class="fake-link">#shanehollander</span></p>
+  <p class="time">3d</p>
 </div>
 
 <pre><code>&lt;div class="mob ig igc12 post"&gt;
   &lt;p class="top"&gt;
     &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
-    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
-      &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+    &lt;span class="avatar story"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
+      &lt;span class="pfp pfp-ilya acc-shanewife"&gt;&lt;/span&gt;
     &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
-    &lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span class="who"&gt;&lt;span class="handle pfp-ilya acc-shanewife"&gt;&lt;span class="hide"&gt;hollanderswife&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
     &lt;span&gt;Montreal, Quebec&lt;/span&gt;
   &lt;/p&gt;
-  &lt;p class="photo real"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"&gt;&lt;/p&gt;
+  &lt;p class="photo real video"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Goal.png" alt="Video: Shane's overtime goal, filmed off the TV"&gt;&lt;/p&gt;
   &lt;div class="stats"&gt;
-    &lt;details class="stat likes tog"&gt;
-      &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="off"&gt; 48&lt;/span&gt;&lt;span class="hide"&gt; likes (&lt;/span&gt;&lt;span class="on"&gt; 49&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt;&lt;/summary&gt;
-    &lt;/details&gt;
-    &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt; 2&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt; 131&lt;span class="hide"&gt; likes&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt; 9&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
-  &lt;p class="counts"&gt;48 likes&lt;/p&gt;
-  &lt;p class="caption"&gt;&lt;b&gt;shanehollanderhockeyplayer&lt;/b&gt; first time making borscht. mom says it's wrong &lt;span class="fake-link"&gt;#homecooking&lt;/span&gt;&lt;/p&gt;
-  &lt;p class="comment"&gt;&lt;b&gt;MetrosMomager&lt;/b&gt; it's not wrong, it's different ❤️&lt;/p&gt;
-  &lt;p class="comment"&gt;&lt;b&gt;ilya.r&lt;/b&gt; It is wrong&lt;/p&gt;
-  &lt;p class="time"&gt;5h&lt;/p&gt;
+  &lt;p class="counts"&gt;131 likes&lt;/p&gt;
+  &lt;p class="caption"&gt;&lt;b&gt;hollanderswife&lt;/b&gt; watched it 40 times. will watch it 40 more &lt;span class="fake-link"&gt;#shanehollander&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="time"&gt;3d&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 <p>There's more on this in <a href="core.html#alone">A Part on Its Own</a>, in the Core chapter.</p>
@@ -915,10 +941,28 @@
 
 <p>For most of these years, the top bar had a camera in the top left corner, for taking a photo. To show it, put an empty <code>app-icon</code> span first in the <code>header</code>, before the +. It's black, or white in the dark theme, and the logo stays in the middle:</p>
 
+<div class="ig-feed igc16 app">
+  <div class="app-screen">
+    <p class="header">
+      <span class="app-icon"></span>
+      <span class="add">+</span>
+      <span class="logo">Instagram</span>
+      <span class="icon ic ic-inbox">&#128229;</span>
+      <span class="badge">
+        <span class="hide"> (new)</span>
+      </span>
+    </p>
+  </div>
+</div>
+
 <pre><code>&lt;p class="header"&gt;
   &lt;span class="app-icon"&gt;&lt;/span&gt;
   &lt;span class="add"&gt;+&lt;/span&gt;
-  ...
+  &lt;span class="logo"&gt;Instagram&lt;/span&gt;
+  &lt;span class="icon ic ic-inbox"&gt;&amp;#128229;&lt;/span&gt;
+  &lt;span class="badge"&gt;
+    &lt;span class="hide"&gt; (new)&lt;/span&gt;
+  &lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
 </details>
@@ -976,6 +1020,44 @@
 <h4 id="s16-2-3">16.2.3 2016-20 Themes</h4>
 
 <p>Instagram had a dark theme from 2019. Add <code>theme-dark</code> beside <code>igc16</code> on the feed and its posts, the same as now (see <a href="core.html#themes">Light and Dark Themes</a>).</p>
+
+<div class="ig-feed igc16 app theme-dark">
+  <div class="app-screen">
+    <p class="header">
+      <span class="add">+</span>
+      <span class="logo">Instagram</span>
+      <span class="icon ic ic-inbox">&#128229;</span>
+      <span class="badge">
+        <span class="hide"> (new)</span>
+      </span>
+    </p>
+    <div class="mob ig igc16 post theme-dark">
+      <p class="top">
+        <span class="menu ic ic-ig-lines">&#8801;</span>
+        <span class="avatar"><span class="hide">Profile picture </span>
+          <span class="pfp pfp-rose"></span>
+        </span><span class="hide">, </span>
+        <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span><span class="hide"> - </span>
+        <span>Los Angeles, California</span>
+      </p>
+      <p class="photo"><span class="img-desc">[A photo of a film set at night, with a ring of lights round an empty chair]</span></p>
+      <div class="stats">
+        <details class="stat likes tog">
+          <summary><span class="ic ic-heart">&#9825;</span><span class="off"> 9,804</span><span class="hide"> likes (</span><span class="on"> 9,805</span><span class="hide"> once liked)</span></summary>
+        </details>
+        <p class="stat comments"><span class="ic ic-comment">&#128172;</span> 210<span class="hide"> comments</span></p>
+        <p class="stat shares"><span class="ic ic-share">&#10148;</span><span class="hide"> Share</span></p>
+        <details class="stat bookmarks tog right">
+          <summary><span class="ic ic-save">&#128278;</span><span class="hide"> Save</span></summary>
+        </details>
+      </div>
+      <p class="counts">9,804 likes</p>
+      <p class="caption"><b>RoseLandry</b> night shoots. send snacks</p>
+      <p class="comment"><b>shanehollanderhockeyplayer</b> on their way</p>
+      <p class="time">2 hours ago</p>
+    </div>
+  </div>
+</div>
 
 <h4 id="s16-2-4">16.2.4 The 2016-20 Post</h4>
 
@@ -1051,7 +1133,9 @@
   <div class="app-screen">
     <div class="mob ig igc16 post">
       <div class="ig-carousel real">
-        <p class="photo real"><img src="https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg" alt="A toasted sandwich and red cabbage on a plate"></p>
+        <p class="photo real">
+          <img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish">
+        </p>
         <p class="ig-carousel-info">
           <span class="hide">(</span>
           <span class="ig-carousel-count">1/2</span><span class="hide">) </span>
@@ -1074,7 +1158,9 @@
 <summary>The HTML for the carousel</summary>
 
 <pre><code>&lt;div class="ig-carousel real"&gt;
-  &lt;p class="photo real"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Halloumi__Roasted_Vegetables_sandwich_-_Sunbirds_2023-09-14.jpg" alt="A toasted sandwich and red cabbage on a plate"&gt;&lt;/p&gt;
+  &lt;p class="photo real"&gt;
+    &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"&gt;
+  &lt;/p&gt;
   &lt;p class="ig-carousel-info"&gt;
     &lt;span class="hide"&gt;(&lt;/span&gt;
     &lt;span class="ig-carousel-count"&gt;1/2&lt;/span&gt;&lt;span class="hide"&gt;) &lt;/span&gt;
@@ -1108,9 +1194,9 @@
 
 <div class="mob ig igc16 post">
   <p class="photo real video vertical">
-    <iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Cat wandering around on the desk, totally uninterested in affection"></iframe>
+    <iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Izzy, unbothered"></iframe>
   </p>
-  <p class="video-desc">[Video: Cat wandering around on the desk, totally uninterested in affection]</p>
+  <p class="video-desc">[Video: Izzy wanders across the desk and ignores every hand held out to her]</p>
 </div>
 
 <pre><code>&lt;p class="photo real video vertical"&gt;</code></pre>
@@ -1123,58 +1209,90 @@
 
 <h4 id="s16-2-8">16.2.8 2016-20 A Part on Its Own</h4>
 
-<p>A post works by itself in its own <code>mob ig igc16 post</code> box, without the <code>ig-feed</code> round it. Here's Rose's post from the top of this half, for when there's prose in between:</p>
+<p>A post works by itself in its own <code>mob ig igc16 post</code> box, without the <code>ig-feed</code> round it. Here's Shane's carousel post from the top of this half, for when there's prose in between:</p>
 
 <div class="mob ig igc16 post">
   <p class="top">
     <span class="menu ic ic-ig-lines">&#8801;</span>
     <span class="avatar"><span class="hide">Profile picture </span>
-      <span class="pfp pfp-rose"></span>
+      <span class="pfp pfp-shane"></span>
     </span><span class="hide">, </span>
-    <span class="who"><span class="handle pfp-rose"><span class="hide">RoseLandry</span></span></span><span class="hide"> - </span>
-    <span>Los Angeles, California</span>
+    <span class="who"><span class="handle pfp-shane"><span class="hide">shanehollanderhockeyplayer</span></span></span><span class="hide"> - </span>
+    <span>Ottawa, Ontario</span>
   </p>
-  <p class="photo"><span class="img-desc">[A photo of a film set at night, with a ring of lights round an empty chair]</span></p>
+  <div class="ig-carousel real">
+    <p class="photo real">
+      <img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish">
+    </p>
+    <p class="ig-carousel-info">
+      <span class="hide">(</span>
+      <span class="ig-carousel-count">1/2</span><span class="hide">) </span>
+      <span class="ig-carousel-dots"><b>&#8226;</b>&#8226;</span>
+    </p>
+    <details class="ig-next">
+      <summary><span class="photo real"><img src="https://images.squidge.org/images/2026/12/05/Garden_Strawberries_in_Germany.jpg" alt="A glass bowl full of strawberries"></span></summary>
+      <p class="ig-carousel-info">
+        <span class="hide">(</span>
+        <span class="ig-carousel-count">2/2</span><span class="hide">) </span>
+        <span class="ig-carousel-dots">&#8226;<b>&#8226;</b></span>
+      </p>
+    </details>
+  </div>
   <div class="stats">
     <details class="stat likes tog">
-      <summary><span class="ic ic-heart">&#9825;</span><span class="off"> 9,804</span><span class="hide"> likes (</span><span class="on"> 9,805</span><span class="hide"> once liked)</span></summary>
+      <summary><span class="ic ic-heart">&#9825;</span><span class="off"> 12.1K</span><span class="hide"> likes (</span><span class="on"> 12.1K</span><span class="hide"> once liked)</span></summary>
     </details>
-    <p class="stat comments"><span class="ic ic-comment">&#128172;</span> 210<span class="hide"> comments</span></p>
+    <p class="stat comments"><span class="ic ic-comment">&#128172;</span> 288<span class="hide"> comments</span></p>
     <p class="stat shares"><span class="ic ic-share">&#10148;</span><span class="hide"> Share</span></p>
     <details class="stat bookmarks tog right">
       <summary><span class="ic ic-save">&#128278;</span><span class="hide"> Save</span></summary>
     </details>
   </div>
-  <p class="counts">9,804 likes</p>
-  <p class="caption"><b>RoseLandry</b> night shoots. send snacks</p>
-  <p class="comment"><b>shane.h</b> on their way</p>
-  <p class="time">2 hours ago</p>
+  <p class="counts">12,140 likes</p>
+  <p class="caption"><b>shanehollanderhockeyplayer</b> lunch, then the market 🍓 <span class="fake-link">#offseason</span></p>
+  <p class="time">1 day ago</p>
 </div>
 
 <pre><code>&lt;div class="mob ig igc16 post"&gt;
   &lt;p class="top"&gt;
     &lt;span class="menu ic ic-ig-lines"&gt;&amp;#8801;&lt;/span&gt;
     &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
-      &lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;
+      &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
     &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
-    &lt;span class="who"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;RoseLandry&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
-    &lt;span&gt;Los Angeles, California&lt;/span&gt;
+    &lt;span class="who"&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;shanehollanderhockeyplayer&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;
+    &lt;span&gt;Ottawa, Ontario&lt;/span&gt;
   &lt;/p&gt;
-  &lt;p class="photo"&gt;&lt;span class="img-desc"&gt;[A photo of a film set at night, with a ring of lights round an empty chair]&lt;/span&gt;&lt;/p&gt;
+  &lt;div class="ig-carousel real"&gt;
+    &lt;p class="photo real"&gt;
+      &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Vegetable_Trinity.jpg" alt="Chopped onion, carrot and celery in a dish"&gt;
+    &lt;/p&gt;
+    &lt;p class="ig-carousel-info"&gt;
+      &lt;span class="hide"&gt;(&lt;/span&gt;
+      &lt;span class="ig-carousel-count"&gt;1/2&lt;/span&gt;&lt;span class="hide"&gt;) &lt;/span&gt;
+      &lt;span class="ig-carousel-dots"&gt;&lt;b&gt;&amp;#8226;&lt;/b&gt;&amp;#8226;&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;details class="ig-next"&gt;
+      &lt;summary&gt;&lt;span class="photo real"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Garden_Strawberries_in_Germany.jpg" alt="A glass bowl full of strawberries"&gt;&lt;/span&gt;&lt;/summary&gt;
+      &lt;p class="ig-carousel-info"&gt;
+        &lt;span class="hide"&gt;(&lt;/span&gt;
+        &lt;span class="ig-carousel-count"&gt;2/2&lt;/span&gt;&lt;span class="hide"&gt;) &lt;/span&gt;
+        &lt;span class="ig-carousel-dots"&gt;&amp;#8226;&lt;b&gt;&amp;#8226;&lt;/b&gt;&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/details&gt;
+  &lt;/div&gt;
   &lt;div class="stats"&gt;
     &lt;details class="stat likes tog"&gt;
-      &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="off"&gt; 9,804&lt;/span&gt;&lt;span class="hide"&gt; likes (&lt;/span&gt;&lt;span class="on"&gt; 9,805&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt;&lt;/summary&gt;
+      &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="off"&gt; 12.1K&lt;/span&gt;&lt;span class="hide"&gt; likes (&lt;/span&gt;&lt;span class="on"&gt; 12.1K&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt;&lt;/summary&gt;
     &lt;/details&gt;
-    &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt; 210&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
+    &lt;p class="stat comments"&gt;&lt;span class="ic ic-comment"&gt;&amp;#128172;&lt;/span&gt; 288&lt;span class="hide"&gt; comments&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat shares"&gt;&lt;span class="ic ic-share"&gt;&amp;#10148;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
     &lt;details class="stat bookmarks tog right"&gt;
       &lt;summary&gt;&lt;span class="ic ic-save"&gt;&amp;#128278;&lt;/span&gt;&lt;span class="hide"&gt; Save&lt;/span&gt;&lt;/summary&gt;
     &lt;/details&gt;
   &lt;/div&gt;
-  &lt;p class="counts"&gt;9,804 likes&lt;/p&gt;
-  &lt;p class="caption"&gt;&lt;b&gt;RoseLandry&lt;/b&gt; night shoots. send snacks&lt;/p&gt;
-  &lt;p class="comment"&gt;&lt;b&gt;shane.h&lt;/b&gt; on their way&lt;/p&gt;
-  &lt;p class="time"&gt;2 hours ago&lt;/p&gt;
+  &lt;p class="counts"&gt;12,140 likes&lt;/p&gt;
+  &lt;p class="caption"&gt;&lt;b&gt;shanehollanderhockeyplayer&lt;/b&gt; lunch, then the market 🍓 &lt;span class="fake-link"&gt;#offseason&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="time"&gt;1 day ago&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
 <p>There's more on this in <a href="core.html#alone">A Part on Its Own</a>, in the Core chapter.</p>
