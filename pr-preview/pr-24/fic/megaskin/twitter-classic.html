@@ -653,7 +653,7 @@
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The star is clickable: readers can tap it to favorite the tweet and it turns gold, and tap it again to take it back.</p>
+<p>The star is clickable: readers can tap it to favorite the tweet and it turns gold, and tap it again to take it back. That's why it's a <code>&lt;details&gt;</code> box with <code>tog</code> on it, and not a <code>&lt;p&gt;</code> like the other buttons: a details box is one readers can open and close, its <code>&lt;summary&gt;</code> is the part that always shows, and the skin turns the star gold while it's open. The word <code>open</code> in the first line starts it gold, as it is here. Take <code>open</code> out to start it grey.</p>
 
 <details>
 <summary>Options: buttons already used</summary>
@@ -1692,7 +1692,7 @@
 
 <h4 id="s13-2-13">13.2.13 2016-19 Buttons</h4>
 
-<p>The row along the bottom of a tweet is reply, retweet, like and message, with the number after each icon. The like is clickable: readers can tap it to like the tweet, and it turns into a red heart and the number goes up by one. Tap it again to take it back.</p>
+<p>The row along the bottom of a tweet is reply, retweet, like and message, with the number after each icon. The like is clickable: readers can tap it to like the tweet, and it turns into a red heart and the number goes up by one. Tap it again to take it back. That's why it's a <code>&lt;details&gt;</code> box with <code>tog</code> on it: a details box is one readers can open and close, and its <code>&lt;summary&gt;</code> is the part that always shows. Inside are two counts. The one in the <code>off</code> span shows before a tap and the one in the <code>on</code> span after, so make <code>on</code> one higher. Add <code>open</code> after <code>tog"</code> in the first line to start it already liked.</p>
 
 <details>
 <summary>Options: numbers, and buttons already used</summary>
