@@ -264,8 +264,8 @@
 #workskin .dc .dc-typing.animated::before{content:"";float:left;width:2.4rem;height:0.65rem;margin:0.175rem 0.75rem 0.175rem 0.1rem;background:url(https://images.squidge.org/images/2026/12/23/typing-dots-grey.gif) no-repeat;background-size:100% 100%}
 #workskin .dc .msg.typing-indicator.animated span:empty{display:none}
 /* pick the colour by hand on any bubble: add dots-grey or dots-white next to animated */
-#workskin .mob .typing-indicator.animated.dots-grey.dots-grey::after,#workskin .mob .typing-indicator.animated.dots-grey.dots-grey::before{background-image:url(https://images.squidge.org/images/2026/12/23/typing-dots-grey.gif)}
-#workskin .mob .typing-indicator.animated.dots-white.dots-white::after,#workskin .mob .typing-indicator.animated.dots-white.dots-white::before{background-image:url(https://images.squidge.org/images/2026/12/23/typing-dots-white.gif)}
+#workskin .mob .typing-indicator.animated.dots-grey.dots-grey::after,#workskin .dc .dc-typing.animated.dots-grey::before{background-image:url(https://images.squidge.org/images/2026/12/23/typing-dots-grey.gif)}
+#workskin .mob .typing-indicator.animated.dots-white.dots-white::after,#workskin .dc .dc-typing.animated.dots-white::before{background-image:url(https://images.squidge.org/images/2026/12/23/typing-dots-white.gif)}
 /* ---- voice notes: a message with voice on it, holding a play button, an empty wave span and the length. The same in every chat app:
    <p class="msg in voice"><span class="hide"><em>Rose:</em> </span><span class="play ic ic-play">&#9654;</span><span class="wave"></span><span class="length">0:02</span></p> */
 #workskin .msg.voice{min-width:55%}
