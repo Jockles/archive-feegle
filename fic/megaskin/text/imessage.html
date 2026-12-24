@@ -389,18 +389,14 @@
 <p>Every iMessage chat sits inside one box, called the container. It has a top bar with the contact's name, and then <code>mob-body</code>, which holds all of the messages. This is the smallest chat you can make:</p>
 
 <div class="mob imsg">
-  <p class="mob-header">
-    <span class="name pfp-ilya"><span class="hide">Ilya</span></span>
-  </p>
+  <p class="mob-header">Ilya</p>
   <div class="mob-body">
     <p class="msg in">are you awake</p>
   </div>
 </div>
 
 <pre><code>&lt;div class="mob imsg"&gt;
-  &lt;p class="mob-header"&gt;
-    &lt;span class="name pfp-ilya"&gt;&lt;span class="hide"&gt;Ilya&lt;/span&gt;&lt;/span&gt;
-  &lt;/p&gt;
+  &lt;p class="mob-header"&gt;Ilya&lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;p class="msg in"&gt;are you awake&lt;/p&gt;
   &lt;/div&gt;
@@ -440,14 +436,12 @@
 <p>The top bar is <code>mob-header</code>, with the contact's name in it:</p>
 
 <div class="mob imsg">
-  <p class="mob-header">
-    <span class="name pfp-ilya"><span class="hide">Ilya</span></span>
-  </p>
+  <p class="mob-header">Ilya</p>
 </div>
 
-<pre><code>&lt;p class="mob-header"&gt;
-  &lt;span class="name pfp-ilya"&gt;&lt;span class="hide"&gt;Ilya&lt;/span&gt;&lt;/span&gt;
-&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="mob-header"&gt;Ilya&lt;/p&gt;</code></pre>
+
+<p>The name is typed straight in. Most of the examples in this chapter use a character's profile for the name instead, which looks like <code>&lt;span class="name pfp-ilya"&gt;&lt;span class="hide"&gt;Ilya&lt;/span&gt;&lt;/span&gt;</code>. That only shows a name once the profile is in your skin (see <a href="#heading">Characters</a>).</p>
 
 <details>
 <summary>Options: a second line under the name</summary>
