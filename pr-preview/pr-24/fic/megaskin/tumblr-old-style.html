@@ -572,17 +572,21 @@
 
 <div class="mob tb post old">
   <p class="top">
-    <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
+    <span class="avatar"><span class="hide">Profile picture </span>
+      <span class="pfp pfp-rose"></span>
+    </span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
-      <b>rinkrat</b>
+      <b><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span></b>
     </span>
   </p>
   <div class="text">
-    <p>hot take: the zamboni driver is the most powerful person in any building</p>
+    <p class="quote">I go where I want.</p>
+    <p class="tb-source">&mdash; Scott Hunter, to a very brave reporter</p>
   </div>
+  <p class="tb-tags">#iconic &nbsp;#no further questions</p>
   <div class="stats">
-    <p class="tb-notes"><b>12 notes</b></p>
+    <p class="tb-notes"><b>3,982 notes</b></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
     <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
   </div>
@@ -592,27 +596,31 @@
 
 <p><em>Outside, with <code>side</code>:</em></p>
 
-<div class="mob tb post old side">
+<div class="mob tb post old side buttons-top date-top">
   <p class="top">
     <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="follow">Follow</span>
     <span class="who">
       <b>rinkrat</b>
     </span>
   </p>
   <div class="text">
-    <p>hot take: the zamboni driver is the most powerful person in any building</p>
+    <p class="tb-title">hot take</p>
+    <p>the zamboni driver is the most powerful person in any building</p>
   </div>
   <div class="stats">
-    <p class="tb-notes"><b>12 notes</b></p>
+    <p class="tb-notes"><b><span class="off">3</span><span class="hide"> (</span><span class="on">4</span><span class="hide"> once liked)</span> notes</b> <span class="tb-date">Mar 14th, 2014</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
-    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+    <details class="stat likes tog">
+      <summary><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></summary>
+    </details>
   </div>
 </div>
 
-<pre><code>&lt;div class="mob tb post old side"&gt;</code></pre>
+<pre><code>&lt;div class="mob tb post old side buttons-top date-top"&gt;</code></pre>
 
-<p>Everything inside the post is the same both ways. The picture is always an <code>avatar</code> at the start of the top line, and <code>side</code> only moves it.</p>
+<p>Everything inside the post is the same both ways. The picture is always an <code>avatar</code> at the start of the top line, and <code>side</code> only moves it. The second one also has its buttons and date at the top (see Options: buttons and date at the top, below).</p>
 
 <details>
 <summary>How it works: the CSS for each one, and taking out the one you don't use</summary>
@@ -655,8 +663,7 @@
     </span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
-      <span class="tb-reblogged"><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span> <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> oghollanovtruther</span>
-      <span class="detail">10y ago</span>
+      <span class="tb-reblogged"><span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span> <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> rozanov81</span>
     </span>
   </p>
 </div>
@@ -667,8 +674,7 @@
   &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
   &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
   &lt;span class="who"&gt;
-    &lt;span class="tb-reblogged"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt; &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; oghollanovtruther&lt;/span&gt;
-    &lt;span class="detail"&gt;10y ago&lt;/span&gt;
+    &lt;span class="tb-reblogged"&gt;&lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt; &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; rozanov81&lt;/span&gt;
   &lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
@@ -681,17 +687,21 @@
   <p class="top">
     <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="follow">Follow</span>
     <span class="who">
       <b>rinkrat</b>
     </span>
   </p>
   <div class="text">
-    <p>hot take: the zamboni driver is the most powerful person in any building</p>
+    <p class="tb-title">hot take</p>
+    <p>the zamboni driver is the most powerful person in any building</p>
   </div>
   <div class="stats">
-    <p class="tb-notes"><b>3 notes</b> <span class="tb-date">Mar 14th, 2014</span></p>
+    <p class="tb-notes"><b><span class="off">3</span><span class="hide"> (</span><span class="on">4</span><span class="hide"> once liked)</span> notes</b> <span class="tb-date">Mar 14th, 2014</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
-    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+    <details class="stat likes tog">
+      <summary><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></summary>
+    </details>
   </div>
 </div>
 
@@ -713,14 +723,6 @@
       <b>rinkrat</b>
     </span>
   </p>
-  <div class="text">
-    <p>hot take: the zamboni driver is the most powerful person in any building</p>
-  </div>
-  <div class="stats">
-    <p class="tb-notes"><b>3 notes</b> <span class="tb-date">Mar 14th, 2014</span></p>
-    <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
-    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
-  </div>
 </div>
 
 <pre><code>&lt;p class="top"&gt;
@@ -748,9 +750,9 @@
       <span class="fake-link">rinkrat</span>
     </p>
     <div class="tb-quoted">
-      <p>hot take: the zamboni driver is the most powerful person in any building</p>
+      <p><span class="hide">rinkrat: </span>hot take: the zamboni driver is the most powerful person in any building</p>
     </div>
-    <p>he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word</p>
+    <p><span class="hide">alliknowishockey: </span>he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word</p>
   </div>
 </div>
 
@@ -760,9 +762,9 @@
       &lt;span class="fake-link"&gt;rinkrat&lt;/span&gt;
     &lt;/p&gt;
     &lt;div class="tb-quoted"&gt;
-      &lt;p&gt;hot take: the zamboni driver is the most powerful person in any building&lt;/p&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;rinkrat: &lt;/span&gt;hot take: the zamboni driver is the most powerful person in any building&lt;/p&gt;
     &lt;/div&gt;
-    &lt;p&gt;he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word&lt;/p&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;alliknowishockey: &lt;/span&gt;he once made a whole practice wait because he hadn't finished his sandwich. nobody said a word&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
@@ -778,20 +780,19 @@
 
 <p>Pictures and gifs go in a <code>photos</code> box, the same as on any Tumblr post (see <a href="tumblr.html#s18-4">Images, Videos and Links</a> in the Tumblr chapter). In a chain, put the <code>photos</code> box wherever the picture was posted: inside the box of the blog that posted it, before or after their words. Each box steps the picture in with the text, so it shrinks a little at every level. Rows of two or three, the <code>wide</code> and <code>tall</code> row shapes, gifsets and link posts all work here too, written the same way as in the Tumblr chapter.</p>
 
-<p>Here rinkrat posted a photo, Rose reblogged it with a picture of her own, and penalty-box-art reblogged Rose:</p>
+<p>Here rinkrat posted a photo, Luca reblogged it with a picture of his own, and penalty-box-art reblogged Luca:</p>
 
 <div class="mob tb post old">
   <p class="top">
     <span class="avatar square colour6"><span class="hide">Profile picture </span>PB</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
-      <span class="tb-reblogged">penalty-box-art <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> PoseyRosey</span>
-      <span class="detail">9y ago</span>
+      <span class="tb-reblogged">penalty-box-art <span class="ic ic-reblog">&#8644;</span><span class="hide"> reblogged</span> eismannluca</span>
     </span>
   </p>
   <div class="text">
     <p class="who">
-      <span class="handle pfp-rose"><span class="hide">PoseyRosey</span></span>
+      <span class="handle pfp-luca alt-juniors"><span class="hide">eismannluca</span></span>
     </p>
     <div class="tb-quoted">
       <p class="who">
@@ -807,10 +808,10 @@
       </div>
       <div class="photos">
         <p class="tb-row">
-          <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"></span>
+          <span class="photo"><img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="A black and white kitten sitting in an open red suitcase, on a red patterned rug"></span>
         </p>
       </div>
-      <p><span class="hide">PoseyRosey: </span>me, packed for opening night three weeks early</p>
+      <p><span class="hide">eismannluca: </span>me, packed for hockey camp three weeks early. the kitten is coming too</p>
     </div>
     <p><span class="hide">penalty-box-art: </span>the suitcase cat is coming to every game now. those are the rules</p>
   </div>
@@ -829,13 +830,12 @@
     &lt;span class="avatar square colour6"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;PB&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
-      &lt;span class="tb-reblogged"&gt;penalty-box-art &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; PoseyRosey&lt;/span&gt;
-      &lt;span class="detail"&gt;9y ago&lt;/span&gt;
+      &lt;span class="tb-reblogged"&gt;penalty-box-art &lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblogged&lt;/span&gt; eismannluca&lt;/span&gt;
     &lt;/span&gt;
   &lt;/p&gt;
   &lt;div class="text"&gt;
     &lt;p class="who"&gt;
-      &lt;span class="handle pfp-rose"&gt;&lt;span class="hide"&gt;PoseyRosey&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="handle pfp-luca alt-juniors"&gt;&lt;span class="hide"&gt;eismannluca&lt;/span&gt;&lt;/span&gt;
     &lt;/p&gt;
     &lt;div class="tb-quoted"&gt;
       &lt;p class="who"&gt;
@@ -851,10 +851,10 @@
       &lt;/div&gt;
       &lt;div class="photos"&gt;
         &lt;p class="tb-row"&gt;
-          &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="Black and white cat sitting in an opened red suitcase, on a red patterned rug"&gt;&lt;/span&gt;
+          &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat4.jpg" alt="A black and white kitten sitting in an open red suitcase, on a red patterned rug"&gt;&lt;/span&gt;
         &lt;/p&gt;
       &lt;/div&gt;
-      &lt;p&gt;&lt;span class="hide"&gt;PoseyRosey: &lt;/span&gt;me, packed for opening night three weeks early&lt;/p&gt;
+      &lt;p&gt;&lt;span class="hide"&gt;eismannluca: &lt;/span&gt;me, packed for hockey camp three weeks early. the kitten is coming too&lt;/p&gt;
     &lt;/div&gt;
     &lt;p&gt;&lt;span class="hide"&gt;penalty-box-art: &lt;/span&gt;the suitcase cat is coming to every game now. those are the rules&lt;/p&gt;
   &lt;/div&gt;
@@ -863,8 +863,7 @@
     &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
-&lt;/div&gt;
-</code></pre>
+&lt;/div&gt;</code></pre>
 
 </details>
 
@@ -877,6 +876,7 @@
   <p class="top">
     <span class="avatar colour2"><span class="hide">Profile picture </span>RR</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
+    <span class="follow">Follow</span>
     <span class="who">
       <b>rinkrat</b>
     </span>
@@ -886,30 +886,15 @@
     <p>the zamboni driver is the most powerful person in any building</p>
   </div>
   <div class="stats">
-    <p class="tb-notes"><b>3 notes</b></p>
+    <p class="tb-notes"><b><span class="off">3</span><span class="hide"> (</span><span class="on">4</span><span class="hide"> once liked)</span> notes</b> <span class="tb-date">Mar 14th, 2014</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
-    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+    <details class="stat likes tog">
+      <summary><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></summary>
+    </details>
   </div>
 </div>
 
-<pre><code>&lt;div class="mob tb post old"&gt;
-  &lt;p class="top"&gt;
-    &lt;span class="avatar colour2"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;RR&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
-    &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
-    &lt;span class="who"&gt;
-      &lt;b&gt;rinkrat&lt;/b&gt;
-    &lt;/span&gt;
-  &lt;/p&gt;
-  &lt;div class="text"&gt;
-    &lt;p class="tb-title"&gt;hot take&lt;/p&gt;
-    &lt;p&gt;the zamboni driver is the most powerful person in any building&lt;/p&gt;
-  &lt;/div&gt;
-  &lt;div class="stats"&gt;
-    &lt;p class="tb-notes"&gt;&lt;b&gt;3 notes&lt;/b&gt;&lt;/p&gt;
-    &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
-    &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+<pre><code>&lt;div class="mob tb post old"&gt;</code></pre>
 
 </details>
 
@@ -920,17 +905,21 @@
 <div class="mob tb post old">
   <p class="tb-via">via Tumblr for iPhone</p>
   <div class="stats">
-    <p class="tb-notes"><b>4,812 notes</b> <span class="tb-date">Mar 16th, 2014</span></p>
+    <p class="tb-notes"><b><span class="off">4,812</span><span class="hide"> (</span><span class="on">4,813</span><span class="hide"> once liked)</span> notes</b> <span class="tb-date">Mar 16th, 2014</span></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
-    <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
+    <details class="stat likes tog">
+      <summary><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></summary>
+    </details>
   </div>
 </div>
 
 <pre><code>&lt;p class="tb-via"&gt;via Tumblr for iPhone&lt;/p&gt;
 &lt;div class="stats"&gt;
-  &lt;p class="tb-notes"&gt;&lt;b&gt;4,812 notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 16th, 2014&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="tb-notes"&gt;&lt;b&gt;&lt;span class="off"&gt;4,812&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="on"&gt;4,813&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt; notes&lt;/b&gt; &lt;span class="tb-date"&gt;Mar 16th, 2014&lt;/span&gt;&lt;/p&gt;
   &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
-  &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
+  &lt;details class="stat likes tog"&gt;
+    &lt;summary&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/summary&gt;
+  &lt;/details&gt;
 &lt;/div&gt;</code></pre>
 
 <p>Leave out the via line, the date or the buttons if you like. The <code>tb-notes</code> line works on its own too, without the <code>stats</code> row.</p>
@@ -1179,25 +1168,23 @@
 
 <div class="mob tb post old">
   <p class="top">
-    <span class="avatar"><span class="hide">Profile picture </span>
-      <span class="pfp pfp-shane"></span>
-    </span><span class="hide">, </span>
+    <span class="avatar colour6"><span class="hide">Profile picture </span>HE</span><span class="hide">, </span>
     <span class="menu ic ic-more">&#8226;&#8226;&#8226;</span>
     <span class="who">
-      <b><span class="handle pfp-shane"><span class="hide">alliknowishockey</span></span></b>
+      <b>hollanov-edits</b>
     </span>
   </p>
   <div class="text">
+    <p>made this <a class="tl egg" href="#t4"><span class="orig">instead of sleeping</span><span class="tltn"><span class="hide"> (</span>And instead of an essay on the Helvetic Republic<span class="hide">)</span></span></a>. the t.A.T.u. was not negotiable</p>
     <div class="photos video">
       <p class="tb-row">
         <span class="photo"><iframe width="560" height="315" src="https://archive.org/embed/all-the-things-she-hockey" frameborder="0" allowfullscreen title="All The Things She Hockey"></iframe></span>
       </p>
     </div>
-    <p class="video-desc">[Video: Hockey Arena with skating boys, the music playing 'All The Things She Said'.]</p>
-    <p>someone made this and I have watched it eleven times</p>
+    <p class="video-desc">[Video: a fan edit of Shane and Ilya on the ice, set to 'All The Things She Said']</p>
   </div>
   <div class="stats">
-    <p class="tb-notes"><b>2,451 notes</b></p>
+    <p class="tb-notes"><b>608 notes</b></p>
     <p class="stat reblogs"><span class="ic ic-reblog">&#8644;</span><span class="hide"> reblog</span></p>
     <p class="stat likes"><span class="ic ic-heart">&#9825;</span><span class="hide"> like</span></p>
   </div>
@@ -1205,30 +1192,27 @@
 
 <pre><code>&lt;div class="mob tb post old"&gt;
   &lt;p class="top"&gt;
-    &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;
-      &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
-    &lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
+    &lt;span class="avatar colour6"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;HE&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
     &lt;span class="menu ic ic-more"&gt;&amp;#8226;&amp;#8226;&amp;#8226;&lt;/span&gt;
     &lt;span class="who"&gt;
-      &lt;b&gt;&lt;span class="handle pfp-shane"&gt;&lt;span class="hide"&gt;alliknowishockey&lt;/span&gt;&lt;/span&gt;&lt;/b&gt;
+      &lt;b&gt;hollanov-edits&lt;/b&gt;
     &lt;/span&gt;
   &lt;/p&gt;
   &lt;div class="text"&gt;
+    &lt;p&gt;made this &lt;a class="tl egg" href="#t4"&gt;&lt;span class="orig"&gt;instead of sleeping&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;And instead of an essay on the Helvetic Republic&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;. the t.A.T.u. was not negotiable&lt;/p&gt;
     &lt;div class="photos video"&gt;
       &lt;p class="tb-row"&gt;
         &lt;span class="photo"&gt;&lt;iframe width="560" height="315" src="https://archive.org/embed/all-the-things-she-hockey" frameborder="0" allowfullscreen title="All The Things She Hockey"&gt;&lt;/iframe&gt;&lt;/span&gt;
       &lt;/p&gt;
     &lt;/div&gt;
-    &lt;p class="video-desc"&gt;[Video: Hockey Arena with skating boys, the music playing 'All The Things She Said'.]&lt;/p&gt;
-    &lt;p&gt;someone made this and I have watched it eleven times&lt;/p&gt;
+    &lt;p class="video-desc"&gt;[Video: a fan edit of Shane and Ilya on the ice, set to 'All The Things She Said']&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class="stats"&gt;
-    &lt;p class="tb-notes"&gt;&lt;b&gt;2,451 notes&lt;/b&gt;&lt;/p&gt;
+    &lt;p class="tb-notes"&gt;&lt;b&gt;608 notes&lt;/b&gt;&lt;/p&gt;
     &lt;p class="stat reblogs"&gt;&lt;span class="ic ic-reblog"&gt;&amp;#8644;&lt;/span&gt;&lt;span class="hide"&gt; reblog&lt;/span&gt;&lt;/p&gt;
     &lt;p class="stat likes"&gt;&lt;span class="ic ic-heart"&gt;&amp;#9825;&lt;/span&gt;&lt;span class="hide"&gt; like&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
-&lt;/div&gt;
-</code></pre>
+&lt;/div&gt;</code></pre>
 
 <p>For a video filmed upright, like a Short, a TikTok or a Reel, add <code>vertical</code> next to <code>video</code>. It plays tall and thin, up to 315px wide (see <a href="core.html#videos">Videos</a>):</p>
 
@@ -1243,7 +1227,7 @@
     </span>
   </p>
   <div class="text">
-    <p><a class="tl" href="#t4"><span class="orig">sie isch nöd beidruckt</span><span class="tltn"><span class="hide"> (</span>she is not impressed<span class="hide">)</span></span></a></p>
+    <p><a class="tl" href="#t5"><span class="orig">sie isch nöd beidruckt</span><span class="tltn"><span class="hide"> (</span>she is not impressed<span class="hide">)</span></span></a></p>
     <div class="photos video vertical">
       <p class="tb-row">
         <span class="photo"><iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Izzy, unbothered"></iframe></span>
@@ -1270,7 +1254,7 @@
     &lt;/span&gt;
   &lt;/p&gt;
   &lt;div class="text"&gt;
-    &lt;p&gt;&lt;a class="tl" href="#t4"&gt;&lt;span class="orig"&gt;sie isch nöd beidruckt&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;she is not impressed&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;a class="tl" href="#t5"&gt;&lt;span class="orig"&gt;sie isch nöd beidruckt&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;she is not impressed&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
     &lt;div class="photos video vertical"&gt;
       &lt;p class="tb-row"&gt;
         &lt;span class="photo"&gt;&lt;iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Izzy, unbothered"&gt;&lt;/iframe&gt;&lt;/span&gt;
