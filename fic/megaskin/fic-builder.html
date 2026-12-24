@@ -249,11 +249,11 @@
       <fieldset>
         <legend>Your work <span class="tut-help" tabindex="0"><span>'Download' saves your work, and 'Open' carries on from it. Pick an example and press + to load it. 'Start a new one' clears it all.</span></span></legend>
         <table class="fb-files">
-          <tr><th>Download</th><td><button type="button" data-act="save-html">Download the HTML</button> <button type="button" data-act="save-skin">Download the CSS</button> <button type="button" data-act="save-css">Download the profiles</button><p class="hint">'Download the CSS' is a whole work skin with just what your chats use. 'Download the profiles' is your characters only. For a skin with other apps too, use the <a href="skin-builder.html">Skin Builder</a>.</p></td></tr>
+          <tr><th>Download</th><td><button type="button" data-act="save-html">Download the HTML</button> <button type="button" data-act="save-skin">Download the skin CSS</button> <button type="button" data-act="save-css">Download the profile CSS</button><p class="hint">'Download the skin CSS' is a whole work skin with just what your chats use. 'Download the profile CSS' is your characters only. For a skin with other apps too, use the <a href="skin-builder.html">Skin Builder</a>.</p></td></tr>
           <tr><th><label for="fb-open-html">Open an HTML file</label></th><td><input type="file" id="fb-open-html" accept=".html,.htm,text/html"></td></tr>
           <tr><th><label for="fb-open-css">Open a CSS file</label></th><td><input type="file" id="fb-open-css" class="fb-open-css" accept=".css,text/css,text/plain"></td></tr>
           <tr><td colspan="2"><details id="fb-names"><summary>File names</summary>
-            <p class="hint">What 'Download the HTML' and 'Download the profiles' call their files. Opening a file fills its name in. Leave a box empty for the usual name.</p>
+            <p class="hint">What 'Download the HTML' and 'Download the profile CSS' call their files. Opening a file fills its name in. Leave a box empty for the usual name.</p>
             <div class="fb-grid"><div><label for="fb-name-html">HTML file</label><input type="text" id="fb-name-html" placeholder="megaskin-chats.html"></div>
             <div><label for="fb-name-css">CSS file (profiles)</label><input type="text" id="fb-name-css" placeholder="megaskin-profiles.css"></div></div>
           </details></td></tr>
@@ -265,12 +265,12 @@
           <tr><th><label for="fb-tl-start">How many translations are in your work before this set?</label></th><td><input type="number" id="fb-tl-start" min="0" step="1" value="0" inputmode="numeric"><span class="tut-help" tabindex="0"><span>If earlier chapters have translations or easter eggs, put how many, so the numbers carry on. Opening or pasting HTML fills this in.</span></span></td></tr>
           <tr><th>Start again</th><td><button type="button" data-act="new">Start a new one</button></td></tr>
         </table>
-        <p class="hint">The HTML file can be opened here again to carry on editing your chats. The profiles file has every profile you've used, pasted or made here, so you can open it for the next chapter. It isn't the whole skin: that's 'Download the CSS'.</p>
+        <p class="hint">The HTML file can be opened here again to carry on editing your chats. The profiles file has every profile you've used, pasted or made here, so you can open it for the next chapter. It isn't the whole skin: that's 'Download the skin CSS'.</p>
       </fieldset>
 
       <fieldset>
         <legend>1. Cast <span class="tut-help" tabindex="0"><span>You don't need to add everyone here: anyone named in a 'Type or paste messages' box is added for you. Press a name to fold their box.</span></span></legend>
-        <p class="hint">Everyone who sends a message. One-offs are written straight into the chat, so they need no CSS. Profiles keep a character the same in every chat and every app, and the profile CSS goes into your work skin (see <a href="core.html#character-profiles">Character Profiles</a>, or <a href="building-a-profile.html">Building a Profile</a> for every option). 'Copy the CSS' puts in every profile your chats use, example ones too.</p>
+        <p class="hint">Everyone who sends a message. One-offs are written straight into the chat, so they need no CSS. Profiles keep a character the same in every chat and every app, and the profile CSS goes into your work skin (see <a href="core.html#character-profiles">Character Profiles</a>, or <a href="building-a-profile.html">Building a Profile</a> for every option). 'Copy the skin CSS' puts in every profile your chats use, example ones too.</p>
         <p class="hint">For an easier way to make a full character profile, with every option and a preview of it in every app, use the <a href="profile-maker.html">Profile Maker</a>. Then paste or open its CSS here with "+ Add existing profiles".</p>
         <div id="fb-cast"></div>
         <p id="fb-cast-btns"><button type="button" data-act="cast-add">+ Add a character</button>
@@ -336,7 +336,7 @@
       <p id="fb-copy"><button type="button" data-act="copy-html">Copy the HTML</button></p>
       <textarea id="fb-html" aria-label="HTML" spellcheck="false"></textarea>
       <p class="hint" id="fb-html-status" role="status"></p>
-      <p id="fb-skin"><button type="button" data-act="copy-skin">Copy the CSS</button> <button type="button" data-act="save-skin">Download the CSS</button> <span class="tut-help" tabindex="0"><span>A work skin with only what your chats use. Paste it into a work skin's CSS box on AO3. For every app, use the <a href="skin-builder.html">Skin Builder</a>.</span></span></p>
+      <p id="fb-skin"><button type="button" data-act="copy-skin">Copy the skin CSS</button> <button type="button" data-act="save-skin">Download the skin CSS</button> <span class="tut-help" tabindex="0"><span>A work skin with only what your chats use. Paste it into a work skin's CSS box on AO3. For every app, use the <a href="skin-builder.html">Skin Builder</a>.</span></span></p>
       <p class="hint" id="fb-skin-status" role="status"></p>
       <p><button type="button" data-act="css-paste">Manually add profile</button> <span class="tut-help" tabindex="0"><span>This does the same as '+ Add existing profiles' under Cast.</span></span></p>
       <div id="fb-css-wrap">
@@ -378,8 +378,8 @@ Tutorial([
     text: "<p>The preview shows how your chat looks with the default megaskin. It changes as you type, so you can try things out and see what they do.</p>" },
   { title: "Copy it", target: "#fb-copy",
     text: "<p>Happy with it? Press <b>'Copy the HTML'</b>. On AO3, open your chapter, press <b>HTML</b> above the text box (not Rich Text), and paste it where you want the chat to go.</p><p>Download your files too (at the top, under <b>'Your work'</b>), so you can carry on later.</p>" },
-  { title: "Copy the CSS", target: "#fb-skin",
-    text: "<p>Press <b>'Copy the CSS'</b> for a work skin with just what your chats use. On AO3, go to Dashboard &gt; Skins &gt; Create Work Skin, paste it into the CSS box and submit. Then pick it under Associations when you post.</p><p>Added a chat in another app? Copy it again, as the skin only has the apps you've used. That's it, you've made a chat!</p>" }
+  { title: "Copy the skin CSS", target: "#fb-skin",
+    text: "<p>Press <b>'Copy the skin CSS'</b> for a work skin with just what your chats use. On AO3, go to Dashboard &gt; Skins &gt; Create Work Skin, paste it into the CSS box and submit. Then pick it under Associations when you post.</p><p>Added a chat in another app? Copy it again, as the skin only has the apps you've used. That's it, you've made a chat!</p>" }
 ]);
 </script>
 <script>

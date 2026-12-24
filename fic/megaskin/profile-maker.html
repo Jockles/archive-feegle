@@ -278,7 +278,7 @@
 
       <h3>Your CSS <span class="tut-help" tabindex="0"><span>Your profile's code, made as you fill in the boxes. To edit an old profile, paste its CSS (or your whole skin) here.</span></span></h3>
       <p class="hint">What each line does: <a href="building-a-profile.html#full">Building a Profile</a>.</p>
-      <p><button type="button" id="copy">Copy the CSS</button> <span id="copied"></span></p>
+      <p><button type="button" id="copy">Copy the profile CSS</button> <button type="button" id="save">Download the profile CSS</button> <span id="copied"></span></p>
       <p class="hint">Or paste a profile, or your whole work skin, here to edit it.</p>
       <textarea id="css" aria-label="Your CSS"></textarea>
       <p class="hint" id="pasted" role="status"></p>
@@ -286,7 +286,7 @@
       <div id="skinbox" hidden>
         <h3>Your whole skin (updated) <span class="tut-help" tabindex="0"><span>The whole skin you pasted, with every profile you've changed here swapped in. Everything else in it is left just as it was. Loading another profile from the list keeps your changes.</span></span></h3>
         <p class="hint">Paste this over your whole AO3 work skin.</p>
-        <p><button type="button" id="skincopy">Copy the whole skin</button> <span id="skincopied"></span> <label><input type="checkbox" id="skinsmall"> Make it smaller</label></p>
+        <p><button type="button" id="skincopy">Copy the whole skin CSS</button> <span id="skincopied"></span> <label><input type="checkbox" id="skinsmall"> Make it smaller</label></p>
         <textarea id="skinout" readonly spellcheck="false" aria-label="Your whole skin (updated)"></textarea>
         <p class="hint" id="skincount" role="status"></p>
       </div>
@@ -317,7 +317,7 @@ Tutorial([
   { title: "The extras are optional", target: ".pm-form fieldset:nth-of-type(2)",
     text: "<p>Everything under the basics is optional: a different look on one app, what other characters have them saved as, generic alts, extra accounts, and their WhatsApp background. Skip anything you don't need.</p><p>Stan comes with one 'Saved as' row to show how it works. Press &times; on it to remove it.</p>" },
   { title: "Copy your CSS", target: "#copy",
-    text: "<p>Press <b>'Copy the CSS'</b>, and paste it at the end of your skin on AO3. No skin yet? Paste it into the <a href=\"skin-builder.html\">Skin Builder</a> and it goes in for you.</p><p>Keep a copy somewhere safe too. To change the profile later, paste it back into the <b>'Your CSS'</b> box and the boxes fill in again. That's it, you've made a profile!</p>" }
+    text: "<p>Press <b>'Copy the profile CSS'</b>, and paste it at the end of your skin on AO3. No skin yet? Paste it into the <a href=\"skin-builder.html\">Skin Builder</a> and it goes in for you.</p><p>Press <b>'Download the profile CSS'</b> to keep it as a file. The Skin Builder and the Fic Builder can both open it. To change the profile later, paste it back into the <b>'Your CSS'</b> box and the boxes fill in again. That's it, you've made a profile!</p>" }
 ]);
 </script>
 <script>
@@ -1190,6 +1190,16 @@ Tutorial([
     var done = function () { $("copied").textContent = "Copied!"; setTimeout(function () { $("copied").textContent = ""; }, 2000); };
     if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(done, function () { document.execCommand("copy"); done(); });
     else { document.execCommand("copy"); done(); }
+  };
+  // the file is named after the character's class: pfp-stan is stan.css
+  $("save").onclick = function () {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([$("css").value], { type: "text/css" }));
+    a.download = (MegaskinProfile.slugify($("slug").value) || "profile") + ".css";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   };
   $("skincopy").onclick = function () {
     clearTimeout(skinWait); showSkin(build());
