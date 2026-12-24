@@ -361,7 +361,7 @@
 <p>The votes have a thin line between the number and the down arrow. The button stays outlined: an upvote turns the number orange, and a downvote purple.</p>
 
 <pre><code>/* votes readers can click: &lt;div class="stat votes tog"&gt; with &lt;details class="rd-up"&gt;, &lt;details class="rd-down"&gt; (each a summary around its arrow),
-   then &lt;p class="count"&gt;&lt;span class="off"&gt;717&lt;/span&gt;&lt;span class="plus"&gt;718&lt;/span&gt;&lt;span class="rd-minus"&gt;716&lt;/span&gt;&lt;/p&gt;.
+   then &lt;p class="count"&gt;&lt;span class="off"&gt;717&lt;/span&gt;&lt;span class="plus"&gt;718&lt;/span&gt;&lt;span class="minus"&gt;716&lt;/span&gt;&lt;/p&gt;.
    Up and down each click on and off. Add open to a details to start voted. Comment votes work the same way: &lt;div class="votes tog"&gt; */
 #workskin .rd .votes.tog { display: flex; align-items: center; }
 #workskin .rd .votes.tog &gt; br { display: none; }
@@ -373,13 +373,15 @@
 #workskin .rd .votes.tog summary::marker { content: ""; }
 #workskin .rd .votes.tog .plus,
 #workskin .rd .votes.tog .rd-minus,
+#workskin .rd .votes.tog .minus,
 #workskin .rd .votes.tog &gt; .rd-up[open] ~ .count .off,
 #workskin .rd .votes.tog &gt; .rd-down[open] ~ .count .off,
 #workskin .rd .votes.tog &gt; .rd-down[open] ~ .count .plus { display: none; }
 #workskin .rd .votes.tog &gt; .rd-up[open] ~ .count .plus,
-#workskin .rd .votes.tog &gt; .rd-down[open] ~ .count .rd-minus { display: inline; }</code></pre>
+#workskin .rd .votes.tog &gt; .rd-down[open] ~ .count .rd-minus,
+#workskin .rd .votes.tog &gt; .rd-down[open] ~ .count .minus { display: inline; }</code></pre>
 
-<p>The clickable votes are a row with two <code>details</code>, one for each arrow, which open when they're clicked. The rules hide the little arrow a <code>details</code> usually has, put the number between the two arrows, and swap the <code>off</code> number for <code>plus</code> or <code>rd-minus</code> when one is open.</p>
+<p>The clickable votes are a row with two <code>details</code>, one for each arrow, which open when they're clicked. The rules hide the little arrow a <code>details</code> usually has, put the number between the two arrows, and swap the <code>off</code> number for <code>plus</code> or <code>minus</code> when one is open. <code>rd-minus</code> is an older name for <code>minus</code>.</p>
 
 <details>
 <summary>How it works: the click</summary>

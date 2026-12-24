@@ -1279,7 +1279,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The picture fills the whole chat behind the header, the messages and the message bar, and anything that doesn't fit gets cropped off the edges, keeping the middle of the picture in view. Leave the alt text empty (<code>alt=""</code>), since it's only decoration, and screen readers will skip over it. The older word, <code>wa-wall</code>, still works. <code>chat-wall</code> works in Twitter/X and Instagram DMs too.</p>
+<p>The picture fills the whole chat behind the header, the messages and the message bar, and anything that doesn't fit gets cropped off the edges, keeping the middle of the picture in view. Leave the alt text empty (<code>alt=""</code>), since it's only decoration, and screen readers will skip over it. <code>chat-wall</code> works in Twitter/X and Instagram DMs too.</p>
 
 </details>
 
@@ -1693,7 +1693,7 @@
 <details>
 <summary>Options: phone numbers in a quote</summary>
 
-<p>WhatsApp can also show the phone number of someone who isn't in your contacts at the right of their name in a quote. For someone with a number in their profile, add <code>unsaved</code> and their profile to the quote, and put the name and number spans in the <code>&lt;b&gt;</code>, the same as on their message:</p>
+<p>WhatsApp can also show the phone number of someone who isn't in the POV character's contacts at the right of their name in a quote. For someone with a number in their profile, add <code>unsaved</code> and their profile to the quote, and put the name and number spans in the <code>&lt;b&gt;</code>, the same as on their message:</p>
 
 <div class="mob wa pov-ilya">
   <div class="mob-body">
@@ -2532,9 +2532,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Unsaved is always something you choose. Without it, a character shows as saved, under the name and picture from their profile, even if the POV character has no "Saved as" line for them.</p>
-
-<p><code>unsaved</code> shows the name and picture they picked for themselves, even on a phone where they're saved as something else, because this phone hasn't saved them yet. With the work skin off it reads "~ Rose +1 613 555 0142:".</p>
+<p><code>unsaved</code> shows the name and picture the character picked for themselves, with their number. Without it, they show as saved, under the name and picture from their profile, even if the POV character has no "Saved as" line for them. With the work skin off it reads "~ Rose +1 613 555 0142:".</p>
 
 <p>It goes on each message, so a chat can start unsaved and get saved partway through. From the message where the point of view (POV) character has saved the number, leave <code>unsaved</code> and the number off, and the name and picture go back to how the POV character has them saved:</p>
 
@@ -2584,7 +2582,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Someone without a profile still works the old way, with the name and number typed in, like Sam above.</p>
+<p>Someone without a profile has their name and number typed in, like Sam above.</p>
 
 </details>
 
