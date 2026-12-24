@@ -351,11 +351,13 @@
       <h3>Preview <span class="tut-help" tabindex="0"><span>This is how your chats look with the default megaskin. It changes as you type.</span></span></h3>
       <div class="fb-preview"><div id="workskin"></div></div>
 
-      <h3>3. Copy <span class="tut-help" tabindex="0"><span>'Copy the HTML' copies all your chats. On AO3, press HTML above your chapter's text box (not Rich Text) and paste it in. You can also paste a chapter's HTML here to edit its chats (add profiles first).</span></span></h3>
+      <h3>3. Copy <span class="tut-help" tabindex="0"><span>'Copy the HTML' copies all your chats. On AO3, open your chapter, switch to the HTML tab (not Rich Text) and paste it in.</span></span></h3>
       <p id="fb-copy"><button type="button" data-act="copy-html">Copy the HTML</button></p>
+      <p class="hint">On AO3, open your chapter, switch to the HTML tab and paste this where you want it. You can also paste a chapter's HTML in this box to edit its chats (add your profiles first).</p>
       <textarea id="fb-html" aria-label="HTML" spellcheck="false"></textarea>
       <p class="hint" id="fb-html-status" role="status"></p>
       <p id="fb-skin"><button type="button" data-act="copy-skin">Copy the skin CSS</button> <button type="button" data-act="save-skin">Download the skin CSS</button> <span class="tut-help" tabindex="0"><span>A work skin with only what your chats use. Paste it into a work skin's CSS box on AO3. For every app, use the <a href="skin-builder.html">Skin Builder</a>.</span></span></p>
+      <p class="hint">Your chats need this too, or they'll be plain text. On AO3, go to your dashboard, then Skins, then My Work Skins, and create a new work skin. Give it a title, paste this into the CSS box and submit. Then, when you post or edit your chapter, pick it under Select Work Skin.</p>
       <p class="hint" id="fb-skin-status" role="status"></p>
       <p><button type="button" data-act="css-paste">Manually add profile</button> <span class="tut-help" tabindex="0"><span>This does the same as '+ Add existing profiles' under Cast.</span></span></p>
       <div id="fb-css-wrap">
@@ -375,7 +377,7 @@
 <script src="skin-css.js?v=4"></script>
 <script src="class-names.js?v=27"></script>
 <script src="fic-builder-examples.js?v=148"></script>
-<script src="fic-builder.js?v=442"></script>
+<script src="fic-builder.js?v=443"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -396,9 +398,9 @@ Tutorial([
   { title: "Look at the preview", target: ".fb-preview",
     text: "<p>The preview shows how your chat looks with the default megaskin. It changes as you type, so you can try things out and see what they do.</p>" },
   { title: "Copy it", target: "#fb-copy",
-    text: "<p>Happy with it? Press <b>'Copy the HTML'</b>. On AO3, open your chapter, press <b>HTML</b> above the text box (not Rich Text), and paste it where you want the chat to go.</p><p>Download your files too (at the top, under <b>'Your work'</b>), so you can carry on later.</p>" },
+    text: "<p>Happy with it? Press <b>'Copy the HTML'</b>. On AO3, open your chapter, switch to the <b>HTML</b> tab (not Rich Text), and paste it where you want the chat to go.</p><p>Download your files too (at the top, under <b>'Your work'</b>), so you can carry on later.</p>" },
   { title: "Copy the skin CSS", target: "#fb-skin",
-    text: "<p>Press <b>'Copy the skin CSS'</b> for a work skin with just what your chats use. On AO3, go to Dashboard &gt; Skins &gt; Create Work Skin, paste it into the CSS box and submit. Then pick it under Associations when you post.</p><p>Added a chat in another app? Copy it again, as the skin only has the apps you've used. That's it, you've made a chat!</p>" }
+    text: "<p>Press <b>'Copy the skin CSS'</b> for a work skin with just what your chats use. On AO3, go to your dashboard, then Skins, then My Work Skins, and create a new work skin. Give it a title, paste it into the CSS box and submit. Then, when you post or edit your chapter, pick it under Select Work Skin.</p><p>Added a chat in another app? Copy it again and paste it over the old CSS in that work skin, as it only has the apps you've used. That's it, you've made a chat!</p>" }
 ]);
 </script>
 <script>
