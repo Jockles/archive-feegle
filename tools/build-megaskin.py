@@ -259,7 +259,7 @@ def number_headings(text, n):
 
 # Put <!-- contents --> in a chapter's text where its contents list should go (straight
 # after the chapter's credits). The build adds a "Chapter Contents" heading there, with
-# links to every h3 and h4 heading in the chapter.
+# links to every h3 and h4 heading in the chapter, except the ones inside the credits.
 CONTENTS_MARK = "<!-- contents -->"
 CONTENTS_LIST = "<!-- contents list -->"
 
@@ -270,7 +270,7 @@ def contents_list(text):
     starts = [0]
     for line in text.split("\n"):
         starts.append(starts[-1] + len(line) + 1)
-    items = []
+    items, section = [], ""
     for (line, col), tagtext, level, hid in p.found:
         if level > 4 or hid == "contents":
             continue
@@ -281,6 +281,10 @@ def contents_list(text):
         if not hid:
             target = re.search(r'id="([^"]+)"', tagtext).group(1)
         title = re.sub(r"<[^>]+>", "", inner).strip()
+        if level == 3:
+            section = target
+        elif section == "credits":
+            continue  # the credits only get one line in the list
         items.append((level, target, title))
     out = ["<ul class=\"contents\">"]
     open_sub = False
