@@ -2,7 +2,7 @@
 
 <!-- contents -->
 
-<p>This chapter goes through the CSS for the tweets, threads and DMs in the <a href="twitter-x.html">Twitter/X</a> chapter. The module has three parts: tweets and replies (<code>tw</code> and <code>tw-reply</code>), the scrolling thread they can sit in (<code>tw-feed</code>), and DMs (<code>twdm</code>). DMs are built just like iMessage, so if you've read that chapter, they'll be quick.</p>
+<p>This chapter goes through the CSS for the tweets, threads and DMs in the <a href="twitter-x.html">Twitter/X</a> chapter. The module has three parts: tweets and replies (<code>tw</code> and <code>tw-reply</code>), the scrolling thread they can sit in (<code>tw-feed</code>), and DMs (<code>twdm</code>). DMs come last.</p>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together. The longest bits of CSS are folded away in boxes of their own.</p>
 
@@ -417,7 +417,7 @@
 <details>
 <summary>How it works: the clickable like and bookmark</summary>
 
-<p>The clickable like and bookmark work the same way as Instagram's heart: the <code>summary</code> holds a count marked <code>off</code> and one marked <code>on</code>, and <code>[open]</code> means "after it's been clicked", which hides the first and shows the second. The little arrow that details normally shows is switched off with <code>list-style</code> and the two <code>marker</code> rules.</p>
+<p>The clickable like and bookmark are <code>&lt;details&gt;</code> boxes: the <code>summary</code> holds a count marked <code>off</code> and one marked <code>on</code>, and <code>[open]</code> means "after it's been clicked", which hides the first and shows the second. The little arrow that details normally shows is switched off with <code>list-style</code> and the two <code>marker</code> rules.</p>
 
 </details>
 
@@ -587,7 +587,7 @@
 <details>
 <summary>How it works: the tappable polls</summary>
 
-<p>The tappable polls work exactly like Tumblr's. In <code>vote</code>, the open poll is the <code>summary</code>, and <code>[open]</code> hides it once it's been tapped, so the results underneath show instead. In the reader-picks version, each option is its own details, and its <code>poll-results</code> box is lifted out of the line with <code>position: absolute</code> so it sits over the whole <code>poll</code> box, starting at the top. The white background (black in dark mode) hides the options underneath, and <code>z-index</code> keeps it on top. The tapped option's own outline is hidden with <code>visibility: hidden</code>, which keeps its space so nothing jumps about.</p>
+<p>The tappable polls are <code>&lt;details&gt;</code> boxes too. In <code>vote</code>, the open poll is the <code>summary</code>, and <code>[open]</code> hides it once it's been tapped, so the results underneath show instead. In the reader-picks version, each option is its own details, and its <code>poll-results</code> box is lifted out of the line with <code>position: absolute</code> so it sits over the whole <code>poll</code> box, starting at the top. The white background (black in dark mode) hides the options underneath, and <code>z-index</code> keeps it on top. The tapped option's own outline is hidden with <code>visibility: hidden</code>, which keeps its space so nothing jumps about.</p>
 
 </details>
 
@@ -740,7 +740,9 @@
 }
 
 #workskin .tw .tw-account-label .ic,
-#workskin .tw-reply .tw-account-label .ic { margin-right: 0.2em; }
+#workskin .tw-reply .tw-account-label .ic,
+#workskin .tw .label .ic,
+#workskin .tw-reply .label .ic { margin-right: 0.2em; }
 
 /* the same line from a profile: &lt;span class="label pfp-rose"&gt;&lt;/span&gt; at the end of top.
    It only shows when the profile has a line for it, which gives it its words, and the mask goes in front. With no line, nothing shows. */
@@ -891,12 +893,12 @@
   color: #0f1419;
 }</code></pre>
 
-<p>These are iMessage's bubbles in Twitter/X colours, but fully round, with no tail on any corner.</p>
+<p>The bubbles are tables: <code>display: table</code> makes each one fit its words, and <code>auto</code> margins push it to one side. They're fully round, with no tail on any corner.</p>
 
 <details>
 <summary>How it works: status lines, reactions and quoted messages</summary>
 
-<p>Seen and Sent (<code>status</code>) work like iMessage's Delivered line, and the dates are the core <code>mob-sys</code> line in grey. Reactions are a pill pulled up under the bubble with a negative margin, like WhatsApp's. A quoted message in a reply (<code>quote</code>) is a bubble with its background taken away and a thin grey border added.</p>
+<p>Seen and Sent (<code>status</code>) are a small grey line on the right, under the last message, and the dates are the core <code>mob-sys</code> line in grey. Reactions are a pill pulled up under the bubble with a negative margin. A quoted message in a reply (<code>quote</code>) is a bubble with its background taken away and a thin grey border added.</p>
 
 </details>
 
@@ -918,7 +920,7 @@
 
 <h4>Message Bar and App Buttons</h4>
 
-<p>The message bar copies iMessage's (see the iMessage CSS), with Twitter/X's grey outlines.</p>
+<p>The message bar is a row: the round + button, then a rounded box that stretches to fill the rest, with Twitter/X's grey outlines.</p>
 
 <details>
 <summary>How it works: the app buttons</summary>

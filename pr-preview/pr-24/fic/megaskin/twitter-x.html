@@ -1688,7 +1688,7 @@
 <details>
 <summary>How it works: the clickable like</summary>
 
-<p>It's made with the details and summary tags, like Instagram's heart, and goes in place of the plain like. Inside the <code>summary</code> are two counts: the one with <code>off</code> shows to begin with, and the one with <code>on</code> swaps in after a click.</p>
+<p>It's made with the details and summary tags, and goes in place of the plain like. Inside the <code>summary</code> are two counts: the one with <code>off</code> shows to begin with, and the one with <code>on</code> swaps in after a click.</p>
 
 <ul>
   <li>The <code>hide</code> spans are what readers see with the work skin switched off: "&#9825; 13 likes ( 14 once liked)".</li>
@@ -3428,7 +3428,7 @@
 
 <h4 id="s11-7-3">11.7.3 Twitter/X DM Window</h4>
 
-<p>DMs are built like iMessage - a container, a header and a body - with the module class <code>twdm</code>, so the container is <code>&lt;div class=&quot;mob twdm&quot;&gt;</code>. First comes the header, with a back arrow on the left, the person's picture and name in the middle, and the video and call buttons on the right:</p>
+<p>DMs have three parts - a container, a header and a body - with the module class <code>twdm</code>, so the container is <code>&lt;div class=&quot;mob twdm&quot;&gt;</code>. First comes the header, with a back arrow on the left, the person's picture and name in the middle, and the video and call buttons on the right:</p>
 
 <div class="mob twdm">
   <p class="mob-header">
@@ -3479,7 +3479,7 @@
 
 <h5 id="s11-7-3-1">11.7.3.1 The Message Bar</h5>
 
-<p>To finish off the window, add the message bar after the body, inside the container. It's built the same way as iMessage's: the round <code>plus</code> button, then the <code>msgbar</code> box with the word in it and the microphone at the end. The hide spans keep a space between the parts for readers with the work skin off:</p>
+<p>To finish off the window, add the message bar after the body, inside the container. It has the round <code>plus</code> button, then the <code>msgbar</code> box with the word in it and the microphone at the end. The hide spans keep a space between the parts for readers with the work skin off:</p>
 
 <div class="mob twdm">
   <p class="footer">
@@ -3634,7 +3634,7 @@
 
 <h4 id="s11-7-5">11.7.5 Dates and Times</h4>
 
-<p>Twitter/X puts the date and time in a small grey line between messages, whenever there's been a gap. It's the core <code>mob-sys</code> line, the same as the "Today 9:41" lines in other apps:</p>
+<p>Twitter/X puts the date and time in a small grey line between messages, whenever there's been a gap. It's the core <code>mob-sys</code> line:</p>
 
 <div class="mob twdm">
   <div class="mob-body">
@@ -3755,7 +3755,7 @@
 
 <h4 id="s11-7-11">11.7.11 Calls</h4>
 
-<p>A call shows up in the chat as a grey card on the caller's side, with a round icon, what kind of call it was, and a line under it with the time or how long it lasted. Put a <code>call</code> box inside a <code>msg</code> div, with one line for each part. It's the same call box as Instagram DMs, WhatsApp and Messenger:</p>
+<p>A call shows up in the chat as a grey card on the caller's side, with a round icon, what kind of call it was, and a line under it with the time or how long it lasted. Put a <code>call</code> box inside a <code>msg</code> div, with one line for each part. It's the core's call box:</p>
 
 <div class="mob twdm">
   <div class="mob-body">
@@ -4071,7 +4071,7 @@
 
 <h4 id="s11-7-17">11.7.17 Wallpapers</h4>
 
-<p>Twitter/X lets people pick a background for a chat. Add a <code>bg-</code> word to the chat's top line, like <code>&lt;div class=&quot;mob twdm bg-sky&quot;&gt;</code>. They're the same wallpapers as WhatsApp's, so one word works in iMessage, WhatsApp, Twitter/X DMs and Instagram DMs:</p>
+<p>Twitter/X lets people pick a background for a chat. Add a <code>bg-</code> word to the chat's top line, like <code>&lt;div class=&quot;mob twdm bg-sky&quot;&gt;</code>. They're the core's wallpapers, so one word works in every chat app that has them:</p>
 
 <div class="mob twdm bg-sky">
   <div class="mob-body">

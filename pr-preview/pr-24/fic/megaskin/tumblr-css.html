@@ -126,7 +126,7 @@
 
 <h3 id="s20-2">20.2 How the Module is Laid Out</h3>
 
-<p>The usual order - the main rules, Links, Scrolling, Dark theme and Icons. Like a tweet or an Instagram post, a Tumblr post has no <code>mob-body</code>, so it scrolls as a whole once it's taller than <code>700px</code>.</p>
+<p>The usual order - the main rules, Links, Scrolling, Dark theme and Icons. A Tumblr post has no <code>mob-body</code>, so it scrolls as a whole once it's taller than <code>700px</code>.</p>
 
 <h3 id="s20-3">20.3 The Container</h3>
 
@@ -226,7 +226,7 @@
   <li>The name never wraps onto a second line (<code>nowrap</code>), and <code>overflow: hidden</code> on both cuts off anything that doesn't fit. That's for blogs with lots of checkmarks: like the app, they run up to the Follow button or the three dots and get cut off sharply there, however wide the screen is.</li>
 </ul>
 
-<p>The header code is written over several lines, and AO3 turns line breaks into <code>&lt;br /&gt;</code> tags, so a couple of rules hide those and flatten the paragraph AO3 wraps around it, as in WhatsApp's message bar.</p>
+<p>The header code is written over several lines, and AO3 turns line breaks into <code>&lt;br /&gt;</code> tags, so a couple of rules hide those and flatten the paragraph AO3 wraps around it.</p>
 
 </details>
 
@@ -348,7 +348,7 @@
 <details>
 <summary>How it works: counting the checkmarks</summary>
 
-<p>Then the same <code>+</code> trick as iMessage's stacked tapbacks counts them: <code>.tb-check + .tb-check</code> is the second, and each extra <code>+ .tb-check</code> is one further along, so the second is green, the third lime, and so on round to violet for the twelfth. The <code>blue</code> line comes last, so it wins over the counting and keeps that checkmark blue wherever it is. That's how the colours always come out in the right order, without you having to say which is which.</p>
+<p>Then <code>+</code>, which means "straight after", counts them: <code>.tb-check + .tb-check</code> is a checkmark straight after another one, so it's the second, and each extra <code>+ .tb-check</code> is one further along, so the second is green, the third lime, and so on round to violet for the twelfth. The <code>blue</code> line comes last, so it wins over the counting and keeps that checkmark blue wherever it is. That's how the colours always come out in the right order, without you having to say which is which.</p>
 
 </details>
 
@@ -554,7 +554,7 @@
 
 <ul>
   <li>The ask box is grey with a <code>50px</code> margin on its right, leaving room for the picture outside it and a gap between the picture and the edge of the post.</li>
-  <li>The pointer is a CSS triangle - the same border trick as WhatsApp's bubble tails - pinned to the right edge, pointing at the picture.</li>
+  <li>The pointer is a CSS triangle (a box with no size, whose thick borders are see-through on all but one side) pinned to the right edge, pointing at the picture.</li>
   <li>The picture is pinned outside the box with <code>right: -36px</code>. It's a circle like the header picture, and it has its own <code>colour1</code> to <code>colour10</code>.</li>
 </ul>
 
@@ -629,7 +629,7 @@
 
 #workskin .tb .poll-results { display: block; position: absolute; top: 0; left: 0; right: 0; z-index: 1; background: #ffffff; }</code></pre>
 
-<p>A <code>&lt;details&gt;</code> box opens when it's tapped, the same trick as Instagram's like and save buttons (see <a href="instagram-css.html#s16-4-2">Clickable Buttons</a>).</p>
+<p>A <code>&lt;details&gt;</code> box opens when it's tapped, and CSS can tell an open one from a shut one with <code>[open]</code>. That's all a tappable poll is: the open poll is the box's <code>summary</code>, the results are inside it, and tapping swaps one for the other.</p>
 
 <details>
 <summary>How it works: hiding the open poll, and the reader-picks version</summary>
@@ -752,7 +752,7 @@
 <details>
 <summary>How it works: cropping the picture</summary>
 
-<p>The picture is pinned in the middle of the box and anything sticking out of the top and bottom is hidden, the same cropping trick as the Twitter/X photos (see <a href="twitter-x-css.html#s12-6">Pictures and Videos</a>). <code>landscape</code> swaps it round for a wide picture, so it's as tall as the box and the sides get cropped instead. A gif is cropped the same way, and keeps playing.</p>
+<p>The picture is pinned in the middle of the box and anything sticking out of the top and bottom is hidden (see <a href="core-css.html#s3-10">Chat Photos</a> for how the centring works). <code>landscape</code> swaps it round for a wide picture, so it's as tall as the box and the sides get cropped instead. A gif is cropped the same way, and keeps playing.</p>
 
 </details>
 
