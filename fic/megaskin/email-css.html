@@ -513,7 +513,7 @@
 <summary>Options: colours and pictures</summary>
 
 <ul>
-  <li><code>colour1</code> to <code>colour10</code> change the circle's colour. The colours are in the core, shared with every app (see <a href="core-css.html#s3-22">The Ten Colours</a>).</li>
+  <li><code>colour1</code> to <code>colour10</code> change the circle's colour. The colours are in the core, shared with every app (see <a href="core-css.html#s3-23">The Ten Colours</a>).</li>
   <li>You can put a <code>pfp</code> span inside instead of initials, for a picture or one of the profiles from the core.</li>
 </ul>
 
@@ -574,7 +574,67 @@
 
 <p>The message itself has taller lines and gaps between paragraphs, so it reads like an email rather than a chat.</p>
 
-<h5 id="s24-4-2-3">24.4.2.3 Attachments in Gmail</h5>
+<h5 id="s24-4-2-3">24.4.2.3 Folded Emails and Long Threads</h5>
+
+<p>These rules are for the three classes that shorten a long thread: <code>gm-folded</code> shows an email shut, <code>gm-open</code> lets readers open it, and <code>gm-more</code> hides the middle of the thread behind a count.</p>
+
+<pre><code>#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) table { min-height: 0; padding-right: 0; }
+
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) td.gm-to,
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) td.gm-btns,
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) .mail-field { display: none; }
+
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) .gm-body { max-height: 3em; min-height: 1.8em; margin-bottom: 0.3em; padding: 0 0 0 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
+
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) .gm-body p { display: inline; margin: 0 0.3em 0 0; }
+
+#workskin .gm.theme-dark .gm-msg.gm-folded:not(:has(&gt; details[open])) .gm-body { color: #cac4d0; }</code></pre>
+
+<p>A folded email hides its "to" line, its buttons and its attachments with <code>display: none</code>. Its message loses the gaps between paragraphs (<code>display: inline</code> runs them together as one piece of text), turns grey, and is cut off at <code>3em</code> tall, which is two lines. The left padding of <code>58px</code> lines the words up under the sender's name, past the picture.</p>
+
+<p>Every one of these rules has <code>:not(:has(&gt; details[open]))</code> in it. That means "unless the <code>gm-open</code> line inside it has been opened", so as soon as a reader opens the email, none of the folding applies and it shows in full. The skin also has a copy of each rule for <code>folded</code>, the old name for <code>gm-folded</code>, so older fics keep working.</p>
+
+<pre><code>#workskin .gm .gm-msg:has(&gt; details.gm-open) { position: relative; }
+
+#workskin .gm .gm-msg &gt; details.gm-open { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; margin: 0; padding: 0; border: 0; }
+
+#workskin .gm .gm-msg &gt; details.gm-open &gt; summary { display: block; height: 100%; margin: 0; padding: 0; list-style: none; cursor: pointer; }
+
+#workskin .gm .gm-msg &gt; details.gm-open &gt; summary::-webkit-details-marker { display: none; }
+
+#workskin .gm .gm-msg &gt; details.gm-open[open] { bottom: auto; height: 3.4em; }</code></pre>
+
+<p>The <code>gm-open</code> line is a <code>&lt;details&gt;</code> tag, the same kind of fold-out box AO3 lets you use anywhere, with nothing inside it but its label. The skin stretches it over the whole folded email (<code>position: absolute</code> with every side at <code>0</code>) and makes its label fill it, so a tap anywhere on the email opens it. The label's words are hidden text, and the two <code>summary</code> rules take away the little arrow a fold-out box normally has. Once it's open, the last rule shrinks it to a strip <code>3.4em</code> tall across the top of the email, so tapping the top line folds the email shut again, and everything below it can be selected and clicked as normal.</p>
+
+<pre><code>#workskin .gm details.gm-more { margin: 0; padding: 0; border: 0; }
+
+#workskin .gm details.gm-more &gt; summary { display: flex; align-items: center; height: 54px; box-sizing: border-box; margin: 0 0.4em 3px 0.4em; padding: 4px 0 4px 0.9em; border: 0; background-color: #fdf7ff; background-image: linear-gradient(transparent 24px, #dadce0 24px, #dadce0 25px, transparent 25px, transparent 29px, #dadce0 29px, #dadce0 30px, transparent 30px); list-style: none; cursor: pointer; }
+
+#workskin .gm details.gm-more &gt; summary::-webkit-details-marker { display: none; }
+
+#workskin .gm details.gm-more[open] &gt; summary { display: none; }
+
+#workskin .gm .gm-msg:has(+ details.gm-more:not([open])) { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+#workskin .gm details.gm-more:not([open]) &gt; summary { margin-bottom: 0; }
+
+#workskin .gm details.gm-more:not([open]) + .gm-msg { border-top-left-radius: 0; border-top-right-radius: 0; }</code></pre>
+
+<p><code>gm-more</code> is a <code>&lt;details&gt;</code> tag too, with the middle emails inside it, so they're hidden until it's opened. Its label is the bar readers see: <code>54px</code> tall, with two thin grey lines drawn across it by the <code>background-image</code> line, and the count circle sitting on top of them. When it's opened, the bar itself is hidden (<code>display: none</code> on the label), which is why it can't be folded back. The last three rules square off the corners of the emails above and below the bar while it's shut, so the three look like one stack.</p>
+
+<pre><code>#workskin .gm .gm-count { display: flex; flex: none; align-items: center; justify-content: center; width: 46px; height: 46px; margin: 0; padding: 0; border: 1px solid #dadce0; border-radius: 50%; box-sizing: border-box; background: #ffffff; color: #444746; font-size: 0.9em; font-weight: bold; line-height: 1; vertical-align: middle; }
+
+#workskin .gm .gm-more .gm-msg:first-of-type { border-top-left-radius: 4px; border-top-right-radius: 4px; }
+
+#workskin .gm .gm-more .gm-msg:last-child { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; }
+
+#workskin .gm.theme-dark details.gm-more &gt; summary { background-color: #151419; background-image: linear-gradient(transparent 24px, #49454f 24px, #49454f 25px, transparent 25px, transparent 29px, #49454f 29px, #49454f 30px, transparent 30px); }
+
+#workskin .gm.theme-dark .gm-count { border-color: #49454f; background: #151419; color: #cac4d0; }</code></pre>
+
+<p>The count is a white circle <code>46px</code> across with a grey edge and the number in bold in the middle. The two <code>gm-more .gm-msg</code> rules give the first and last of the hidden emails their round corners back once they're showing. In the dark theme the bar, its lines and the circle all switch to Gmail's dark greys.</p>
+
+<h5 id="s24-4-2-4">24.4.2.4 Attachments in Gmail</h5>
 
 <pre><code>#workskin .gm .mail-field { margin: 0.9em 0 0 0; padding: 0.6em 0 0 0; border-top: 1px solid #e0e0e0; }
 #workskin .gm .mail-attachment { display: inline-block; margin: 0.2em 0.4em 0.2em 0; padding: 0.4em 0.8em; border: 1px solid #dadce0; border-radius: 8px; background: #ffffff; color: #3c4043; font-size: 0.9em; }
@@ -582,7 +642,7 @@
 
 <p>Gmail's attachments are rounded cards in a row, with a thin line above them to keep them apart from the message.</p>
 
-<h5 id="s24-4-2-4">24.4.2.4 Pictures in Gmail</h5>
+<h5 id="s24-4-2-5">24.4.2.5 Pictures in Gmail</h5>
 
 <pre><code>#workskin .gm .mail-img { line-height: 0; }
 #workskin .gm .mail-img img { display: block; max-width: 100%; height: auto; }
@@ -592,7 +652,7 @@
 
 <p>The same rules as a plain email, with Gmail's own dark grey.</p>
 
-<h5 id="s24-4-2-5">24.4.2.5 Gmail Icons</h5>
+<h5 id="s24-4-2-6">24.4.2.6 Gmail Icons</h5>
 
 <pre><code>/* the phone app's "more" is three dots going down */
 #workskin .gm .ic.ic-more,
@@ -902,7 +962,7 @@
 /* the white icons on the blue bar: search, and the ... menu where the settings cog was:
    &lt;span&gt;&lt;span class="ic ic-search"&gt;&amp;#128269;&lt;/span&gt;&lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;&lt;/span&gt; */</code></pre>
 
-<p>A flat blue bar, no lines between the header lines, and grey labels. The search and &#8943; icons are white, so they show on the blue bar. Other apps use the same white pictures, so they're set in the core, under <a href="core-css.html#s3-25">Icon Pictures</a>.</p>
+<p>A flat blue bar, no lines between the header lines, and grey labels. The search and &#8943; icons are white, so they show on the blue bar. Other apps use the same white pictures, so they're set in the core, under <a href="core-css.html#s3-26">Icon Pictures</a>.</p>
 
 <p>The icons sit inside the title bar and button spans, so the plain email window module has these to space them out:</p>
 

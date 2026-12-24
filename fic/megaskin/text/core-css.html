@@ -391,6 +391,139 @@
 
 </details>
 
+<h3>Chat Photos</h3>
+
+<p>Photos sent in a chat are built the same way in every chat app, so the rules are here, written once. A <code>photos</code> box holds a <code>photo</code> span for each picture, and the box takes <code>one</code>, <code>two</code>, <code>three</code> or <code>four</code> to match the number of pictures. Each app's own chapter then only adds its bubble around the grid.</p>
+
+<pre><code>#workskin .msg .photos {
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+#workskin .msg .photos br { display: none; }
+
+#workskin .msg .photos::after {
+  content: "";
+  display: block;
+  clear: both;
+}</code></pre>
+
+<p>The box has rounded corners, and <code>overflow: hidden</code> trims the pictures to them. The <code>::after</code> rule adds an empty, invisible line after the last photo, so the box stretches down to hold all of them (see "the grid" below for why it needs to).</p>
+
+<p>The photos are the tricky part, because every photo in a grid has to be a perfect square, whatever shape the picture is:</p>
+
+<pre><code>#workskin .msg .photo {
+  display: block;
+  position: relative;
+  float: left;
+  width: 49.5%;
+  height: 0;
+  padding: 49.5% 0 0 0;
+  margin: 0 1% 1% 0;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.12);
+}</code></pre>
+
+<details>
+<summary>How it works: the squares and the grid</summary>
+
+<ul>
+  <li><strong>The square:</strong> CSS has no simple way to say "as tall as it is wide" that works everywhere, but padding given in <code>%</code> is always a percentage of the <em>width</em>, even top padding. So <code>height: 0</code> with <code>padding-top: 49.5%</code> makes a box exactly as tall as its <code>49.5%</code> width. A tall photo uses <code>100%</code>, which is two squares and the gap between them.</li>
+  <li><strong>The grid:</strong> <code>float: left</code> lines the photos up two to a row. Two photos and the <code>1%</code> gap between them make exactly <code>100%</code>, so the grid fills the whole bubble, with no strip left over on the right.</li>
+  <li><code>nth-of-type</code> rules take the gap off the right of every second photo, and off the bottom of the last row. The <code>br</code> rule hides AO3's line breaks here too, because in a grid they'd push photos out of place.</li>
+</ul>
+
+</details>
+
+<pre><code>#workskin .msg .photo img {
+  position: absolute;
+  top: -9999px;
+  bottom: -9999px;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  margin: auto 0;
+}
+
+#workskin .msg .photo img.landscape,
+#workskin .msg .photos.two .photo img,
+#workskin .msg .photos.three .photo:first-of-type img {
+  top: 0;
+  bottom: auto;
+  right: -9999px;
+  left: -9999px;
+  width: auto;
+  height: 100%;
+  margin: 0 auto;
+}</code></pre>
+
+<p>Each picture is centred in its box, so whatever doesn't fit is cropped evenly.</p>
+
+<details>
+<summary>How it works: centring a picture in its box</summary>
+
+<p>This is the same centring trick as the round pictures (see <a href="#heading">Round Pictures</a>), but from top to bottom: the picture is made as wide as the square and given an enormous space above and below, and <code>margin: auto</code> puts it in the middle, so the extra top and bottom are cropped evenly. <code>landscape</code> turns it on its side. The tall boxes always use the <code>landscape</code> way, because almost every photo is wider than a box two squares tall.</p>
+
+</details>
+
+<details>
+<summary>How it works: two, three and one photos</summary>
+
+<pre><code>#workskin .msg .photos.two .photo {
+  padding-top: 100%;
+  margin-bottom: 0;
+}
+
+#workskin .msg .photos.three .photo:first-of-type {
+  padding-top: 100%;
+  margin-bottom: 0;
+}
+
+#workskin .msg .photos.one .photo {
+  float: none;
+  width: 100%;
+  height: auto;
+  max-height: 26em;
+  padding: 0;
+  margin: 0;
+}</code></pre>
+
+<ul>
+  <li><code>two</code> makes both photos tall, side by side.</li>
+  <li><code>three</code> makes the first one tall, and the other two float into the space beside it, one on top of the other.</li>
+  <li><code>one</code> undoes the square entirely - no float, no padding trick - so the picture keeps its own shape. <code>max-height: 26em</code> trims a very tall one at the bottom.</li>
+</ul>
+
+</details>
+
+<p>A picture you describe in words, with <code>img-desc</code>, sits at the top of its square in small italics:</p>
+
+<pre><code>#workskin .msg .photo .img-desc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1em 0.5em;
+  font-size: 0.8em;
+  font-style: italic;
+  text-align: center;
+}
+
+#workskin .msg .photos.one .photo .img-desc {
+  position: static;
+  padding: 4em 1em;
+}</code></pre>
+
+<p>On its own in a <code>one</code> box there's no square to fill, so the second rule gives the description more padding to make it about the size of a picture.</p>
+
 <h3>Videos</h3>
 
 <p>A video can be a still with a play button over it, or the real video. Both are set up here, in the core, so they work the same in every app that has videos.</p>
