@@ -1668,6 +1668,25 @@
 
 <pre><code>&lt;p class="tw-note"&gt;Readers added context: the trade has not been confirmed.&lt;/p&gt;</code></pre>
 
+<details>
+<summary>Options: a link in the note</summary>
+
+<p>Real notes usually end with a source. Put it in a <code>fake-link</code> span after the words, so it looks like a link but goes nowhere:</p>
+
+<div class="tw-feed app">
+  <div class="app-screen">
+    <div class="mob tw post">
+      <p class="tw-note">Readers added context: the trade has not been confirmed. <span class="fake-link">nhl.com/news/trades</span></p>
+    </div>
+  </div>
+</div>
+
+<pre><code>&lt;p class="tw-note"&gt;Readers added context: the trade has not been confirmed. &lt;span class="fake-link"&gt;nhl.com/news/trades&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<p>For a real link readers can click, use <code>&lt;a href="https://..."&gt;</code> in place of the span. Both look the same, in light and dark, and in a reply too.</p>
+
+</details>
+
 <h4 id="s10-3-8">10.3.8 Liked, Reposted and Bookmarked</h4>
 
 <p>When the account has liked, reposted or bookmarked the tweet, Twitter colours that button and its count. These stay as they are, so readers can't click them. Add <code>liked</code> to the like's <code>stat</code> for a red heart, <code>reposted</code> to the repost's for green, or <code>saved</code> to the bookmark's for a blue one:</p>
