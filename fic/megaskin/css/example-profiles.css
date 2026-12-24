@@ -89,6 +89,8 @@
 #workskin .wa .quote:has(.pfp-yuna){border-left-color:#9a62d0}
 #workskin .name.pfp-yuna::before{content:"Yuna"}
 #workskin .pov-shane .name.pfp-yuna::before{content:"Mom"}
+/* her full name on Facebook */
+#workskin .fb .name.pfp-yuna::before,#workskin .fb-feed .name.pfp-yuna::before,#workskin .fbm .name.pfp-yuna::before{content:"Yuna Hollander"}
 #workskin .handle.pfp-yuna::after{content:"MetrosMomager"}
 #workskin .email.pfp-yuna::after{content:"YunaHollander@gmail.com"}
 #workskin .mob.wa.pov-yuna{background-color:#e8e8e8;background-image:url(https://images.squidge.org/images/2026/12/05/Pastel_clouds.jpg);background-size:cover;background-position:center}
@@ -138,6 +140,8 @@
 #workskin .wa .who.pfp-rose,#workskin .wa .quote:has(.pfp-rose) b,#workskin .dc .who.pfp-rose,#workskin .dc .chat-name.pfp-rose{color:#d6336c}
 #workskin .wa .quote:has(.pfp-rose){border-left-color:#d6336c}
 #workskin .name.pfp-rose::before{content:"Rose"}
+/* her full name on Facebook */
+#workskin .fb .name.pfp-rose::before,#workskin .fb-feed .name.pfp-rose::before,#workskin .fbm .name.pfp-rose::before{content:"Rose Landry"}
 #workskin .tw .name.pfp-rose::before,#workskin .tw-reply .name.pfp-rose::before,#workskin .twdm .name.pfp-rose::before,#workskin .ig .name.pfp-rose::before,#workskin .igdm .name.pfp-rose::before,#workskin .twc12 .name.pfp-rose::before,#workskin .twc16 .name.pfp-rose::before{content:"Rose Landry"}
 #workskin .handle.pfp-rose::after{content:"PoseyRosey"}
 #workskin .tw .handle.pfp-rose::after,#workskin .tw-reply .handle.pfp-rose::after,#workskin .twdm .handle.pfp-rose::after,#workskin .ig .handle.pfp-rose::after,#workskin .igdm .handle.pfp-rose::after,#workskin .twc12 .handle.pfp-rose::after,#workskin .twc16 .handle.pfp-rose::after{content:"RoseLandry"}
@@ -198,6 +202,8 @@
 #workskin .wa .quote:has(.pfp-ilya){border-left-color:#d65548}
 #workskin .dc .dc-tag.pfp-ilya::before{content:"\2764\FE0F\20 PUCK"}
 #workskin .name.pfp-ilya::before{content:"Ilya"}
+/* his full name on Facebook */
+#workskin .fb .name.pfp-ilya::before,#workskin .fb-feed .name.pfp-ilya::before,#workskin .fbm .name.pfp-ilya::before{content:"Ilya Rozanov"}
 #workskin .handle.pfp-ilya::after{content:"irozanov"}
 #workskin .ig .handle.pfp-ilya::after,#workskin .igdm .handle.pfp-ilya::after{content:"ilya.r"}
 #workskin .tb .handle.pfp-ilya::after{content:"oghollanovtruther"}
