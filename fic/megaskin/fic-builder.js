@@ -1025,6 +1025,8 @@
   function anyTag(c) { return isProfile(c) && (t(c.prof.dctag) || t(c.prof.dctagpic) || (c.prof.alts || []).some(function (a) { return t(a.dctag) || t(a.dctagpic); })); }
   // their email address, or the alt's in this chat
   function emailOf(c) { var a = altOf(c); return a && t(a.email) || t(c.prof.email); }
+  // a profile's address for a Gmail email: its extra account's, or its own. Empty when the profile has none, and then one can be typed
+  function gmProfAddr(c, acc) { if (!isProfile(c)) return ""; var a = accOf(c, acc, "gm"); return a && t(a.handle) ? t(a.handle) : emailOf(c); }
   function dcColour(c) { return isProfile(c) ? "pfp-" + slugOf(c) : colourClass(c); }
   // Discord's own ways of marking up words: ||spoiler||, `code`, <@someone>, <@!you>, <@&role>, <#channel>, **bold** and *italics*
   // server emoji you reuse, one per line: :name: (or the name without colons, for alt text without them), the picture's link,
@@ -3678,7 +3680,7 @@
     "blocks.N.msgs.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
     "blocks.N.msgs.N.tbChain.N.dcVideoSrc:tb": "Paste a normal YouTube (watch, youtu.be or Shorts) or Vimeo link and it becomes the embed. Embed code or a video file link works too.",
     "blocks.N.msgs.N.tbChain.N.dcVideoTitle:tb": "What the video is, for readers using a screen reader.",
-    "blocks.N.msgs.N.asks.N.who:tb": "An ask: who sent it, and whether they asked or answered. Their words go in the box below. On a reblogged post it goes with the first post, above their answer. Old style asks couldn't be reblogged, so an old-style post has an ask or reblogs, not both.",
+    "blocks.N.msgs.N.asks.N.who:tb": "An ask: who sent it, and if they asked or answered. On a reblog it sits with the first post. An old-style post has an ask or reblogs, not both.",
     "blocks.N.msgs.N.asks.N.text:tb": "What they asked, one paragraph per line.",
     "blocks.N.msgs.N.quote:tb": "A quote post: the quote in big letters, then who said it. On an old-style reblog it goes in the first post's box.",
     "blocks.N.msgs.N.chat:tb": "A chat post: one line each, with the name, a colon, then what they said. On an old-style reblog it goes in the first post's box.",
@@ -8740,11 +8742,11 @@
   }
   function mailGm(b) { b.gmLabel = "Inbox"; b.noTitle = false; b.noFooter = false; b.noReplyAll = false; }
   // a Gmail email and an email in the list, one into the other
-  function gmToItem(e) { return Object.assign(newMailItem(), { from: e.from || "", fromAcc: e.acc || "", name: e.from ? e.name || "" : "", fromText: e.from ? "" : e.name || "", addr: e.addr || "", colour: e.colour || "", date: e.date || "", to: e.to || "", body: e.body || "", atts: e.atts || [], folded: !!e.folded, gmOpen: e.gmOpen, gmMore: !!e.gmMore, gmCount: e.gmCount || "" }); }
+  function gmToItem(e) { return Object.assign(newMailItem(), { from: e.from || "", fromAcc: e.acc || "", name: e.from ? e.name || "" : "", fromText: e.from ? "" : e.name || "", addr: e.addr || "", colour: e.colour || "", date: e.date || "", to: e.to || "", body: e.body || "", atts: e.atts || [], folded: !!e.folded, gmOpen: e.gmOpen, gmMore: !!e.gmMore, gmCount: e.gmCount || "", oldAddr: !!e.oldAddr }); }
   function gmView(b) {
     return { theme: b.theme, width: b.width, scroll: b.scroll, noTitle: b.noTitle, subject: b.subject, gmLabel: b.gmLabel, noFooter: b.noFooter, noReplyAll: b.noReplyAll,
       gmTop: b.gmTop, gmReact: b.gmReact, gmRound: b.gmRound,
-      gms: b.mails.map(function (e) { var c = char(e.from); return { from: c ? e.from : "", acc: e.fromAcc, name: c ? e.name : t(e.fromText), colour: e.colour, addr: e.addr, date: e.date, to: e.to, body: e.body, atts: e.atts || [], folded: !!e.folded, gmOpen: e.gmOpen, gmMore: !!e.gmMore, gmCount: e.gmCount }; }) };
+      gms: b.mails.map(function (e) { var c = char(e.from); return { from: c ? e.from : "", acc: e.fromAcc, name: c ? e.name : t(e.fromText), colour: e.colour, addr: e.addr, date: e.date, to: e.to, body: e.body, atts: e.atts || [], folded: !!e.folded, gmOpen: e.gmOpen, gmMore: !!e.gmMore, gmCount: e.gmCount, oldAddr: e.oldAddr }; }) };
   }
   // boxes saved before there was one Email: Email with replies and Gmail thread become an Email with its list of emails
   function mailOld(b) {
@@ -8927,7 +8929,7 @@
       if (!e.atts) e.atts = [];
       if (gm) head = (af ? "<div>" + af + "</div>" : "") +
         "<div>" + (c ? field(E + ".name", "Name shown", { ph: gmName(c, { name: "" }) }) : field(E + ".fromText", "Their name", { ph: "Shane Hollander" })) + "</div>" +
-        (!isProfile(c) ? "<div>" + field(E + ".addr", "Email address", { ph: "shane@example.com" }) + "</div>" : "") +
+        (!gmProfAddr(c, e.fromAcc) ? "<div>" + field(E + ".addr", "Email address", { ph: "shane@example.com" }) + "</div>" : "") +
         (c ? "" : "<div>" + field(E + ".colour", "Circle colour", { type: "select", options: Object.keys(COLOURS).map(function (x) { return [x, COLOUR_NAMES[x]]; }) }) + "</div>") +
         "<div>" + field(E + ".date", "Date", { ph: "Jan 25, 5:38 AM" }) + "</div><div>" + field(E + ".to", "To line", { ph: "to me, Ilya" }) + "</div>";
       else head = (af ? "<div>" + af + "</div>" : "") +
@@ -9080,7 +9082,7 @@
       var c = char(e.from); if (!c && !t(e.name)) return;
       if (!e.atts) e.atts = []; // emails made before attachments
       var a = c && accOf(c, e.acc, "gm");
-      var addr = isProfile(c) ? '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(a && t(a.handle) ? t(a.handle) : emailOf(c)) + "</span></span>" : esc(t(e.addr));
+      var addr = gmProfAddr(c, e.acc) || e.oldAddr && isProfile(c) ? '<span class="email pfp-' + slugOf(c) + accCls(a) + '"><span class="hide">' + esc(gmProfAddr(c, e.acc)) + "</span></span>" : esc(t(e.addr));
       var pic = c ? circle("gm-pfp", c, a) : circle("gm-pfp", { colour: e.colour || "2", initials: "", name: t(e.name), showInitials: true, pic: "", kind: "oneoff" });
       // a folded email can open with a click: a details line first, which readers click to show the whole email
       L.push('<div class="gm-msg' + (e.folded ? " gm-folded" : "") + '">' + (e.folded && e.gmOpen !== false ? '<details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>' : "") + '<table><tbody><tr><td rowspan="2" class="gm-pfp-cell">' + pic + "</td>" +
@@ -9135,10 +9137,15 @@
       if (sl) {
         c = personBySlug(sl);
         var acc = pc[0].querySelector("[class*=acc-]"); e.acc = acc ? acc.className.match(/(?:^|\s)acc-([a-z0-9-]+)/)[1] : "";
-        var em = ad && ad.querySelector("span.email"); if (!em) no();
-        var hd = em.querySelector(":scope > span.hide"), addr = hd ? hd.textContent : "";
-        if (e.acc && !accOf(c, e.acc, "gm")) c.prof.accounts.push({ acc: e.acc, app: "gm", pic: "", name: "", handle: addr, sq: false });
-        else if (!e.acc && c.unknown && !t(c.prof.email)) { c.prof.email = addr; c.orig = JSON.stringify(profileData(c)); }
+        var em = ad && ad.querySelector("span.email");
+        // a profile with no address of its own: none, or one typed in
+        if (!em) { if (ad) e.addr = ad.textContent.replace(/^</, "").replace(/>$/, ""); }
+        else {
+          var hd = em.querySelector(":scope > span.hide"), addr = hd ? hd.textContent : "";
+          if (!addr) e.oldAddr = true; // from before: a profile with no address still had its (empty) address span
+          if (e.acc && !accOf(c, e.acc, "gm")) c.prof.accounts.push({ acc: e.acc, app: "gm", pic: "", name: "", handle: addr, sq: false });
+          else if (!e.acc && c.unknown && !t(c.prof.email)) { c.prof.email = addr; c.orig = JSON.stringify(profileData(c)); }
+        }
       } else {
         c = personByName(name, false); looks(c, pc[0]);
         if (ad) e.addr = ad.textContent.replace(/^</, "").replace(/>$/, "");
