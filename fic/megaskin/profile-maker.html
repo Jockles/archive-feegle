@@ -231,10 +231,10 @@
       </fieldset>
 
       <fieldset>
-        <legend>Saved as <span class="tut-help" tabindex="0"><span>Optional. What other characters have them saved as on their phones, like 'Stan from the bar' on jockles's phone. The phone owner is the other character's profile class, without pfp-. Add a picture for that phone, or pick Circle for a circle in its own colour with initials (the saved name's first letters, unless you type others). This only works in iMessage and WhatsApp messages, and only the name works in Discord DMs. Everywhere else they show the account's default. Press &times; to remove a row.</span></span></legend>
+        <legend>Saved as <span class="tut-help" tabindex="0"><span>Optional. What other characters have them saved as on their phones, like 'Stan from the bar' on jockles's phone. The POV/Phone Owner is the other character's profile class, without pfp-. Add a picture for that phone, or pick Circle for a circle in its own colour with initials (the saved name's first letters, unless you type others). This only works in iMessage and WhatsApp messages, and only the name works in Discord DMs. Everywhere else they show the account's default. Press &times; to remove a row.</span></span></legend>
         <p class="hint">What other characters have them saved as on their phones. <a href="building-a-profile.html#saved">More</a></p>
         <table>
-          <thead><tr><th>Phone owner</th><th>Saved as</th><th>Look</th><th>Picture or circle on their phone (optional)</th><th></th></tr></thead>
+          <thead><tr><th>POV/<wbr>Phone Owner</th><th>Saved as</th><th>Look</th><th>Picture or circle on their phone (optional)</th><th></th></tr></thead>
           <tbody id="saved"></tbody>
         </table>
         <button type="button" id="addsaved">+ Add a phone</button>
@@ -436,7 +436,7 @@ Tutorial([
 
   function addSaved(owner, as) {
     var tr = document.createElement("tr");
-    tr.innerHTML = '<td><input type="text" class="sv-owner" aria-label="Phone owner"></td><td><input type="text" class="sv-as" aria-label="Saved as"></td>' +
+    tr.innerHTML = '<td><input type="text" class="sv-owner" aria-label="POV/Phone Owner"></td><td><input type="text" class="sv-as" aria-label="Saved as"></td>' +
       '<td>' + lookPick("Picture on their phone", "pic") + '</td>' +
       '<td><span class="lk-pic"><input type="url" class="sv-pic" placeholder="Same as their profile, or a link" aria-label="Picture on their phone"></span>' +
       '<span class="lk-circle pm-nowrap"><input type="color" class="sv-col" value="#888888" aria-label="Circle colour on their phone">' +
