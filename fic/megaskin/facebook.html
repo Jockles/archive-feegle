@@ -1149,9 +1149,7 @@
 
 <p>A post is a <code>mob</code> box with <code>fb</code> and <code>post</code> added. Everything in this chapter goes inside it, in this order: the top line, the words, the photo, the reactions and buttons, the comments, and the comment box at the bottom. Leave out any part you don't need.</p>
 
-<pre><code>&lt;div class="mob fb post"&gt;
-  [the parts of the post]
-&lt;/div&gt;</code></pre>
+<pre><code>&lt;div class="mob fb post"&gt;[the parts of the post]&lt;/div&gt;</code></pre>
 
 <details>
 <summary>Options: the dark theme</summary>
@@ -1411,7 +1409,9 @@
   <p class="photos one video"><span class="photo"><img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"></span></p>
 </div>
 
-<pre><code>&lt;p class="photos one video"&gt;&lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="photos one video"&gt;
+  &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Video: four kids in matching Montreal jerseys skating flat out, too fast to stay in focus"&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
 
 <p>For a video filmed upright, add <code>portrait</code>. The feed shows it in a tall box and cuts off the top and bottom, the way Facebook does:</p>
 
@@ -1428,12 +1428,16 @@
   <p class="video-desc">[Video: a fan edit of Shane and Ilya on the ice, set to 'All The Things She Said']</p>
 </div>
 
-<pre><code>&lt;p class="photos one video"&gt;&lt;iframe width="560" height="315" src="https://archive.org/embed/all-the-things-she-hockey" frameborder="0" allowfullscreen title="All The Things She Hockey"&gt;&lt;/iframe&gt;&lt;/p&gt;
+<pre><code>&lt;p class="photos one video"&gt;
+  &lt;iframe width="560" height="315" src="https://archive.org/embed/all-the-things-she-hockey" frameborder="0" allowfullscreen title="All The Things She Hockey"&gt;&lt;/iframe&gt;
+&lt;/p&gt;
 &lt;p class="video-desc"&gt;[Video: a fan edit of Shane and Ilya on the ice, set to 'All The Things She Said']&lt;/p&gt;</code></pre>
 
 <p>A video file you host yourself can go in a <code>video</code> tag with <code>controls</code>, in place of the embed code. AO3 only allows embeds from certain sites, so check AO3's FAQ for the current list.</p>
 
-<pre><code>&lt;p class="photos one video"&gt;&lt;video src="https://example.com/rink.mp4" controls&gt;&lt;/video&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="photos one video"&gt;
+  &lt;video src="https://example.com/rink.mp4" controls&gt;&lt;/video&gt;
+&lt;/p&gt;</code></pre>
 
 <p>A real video plays in a wide box, or a tall one with <code>portrait</code>, with black behind it.</p>
 
@@ -1548,7 +1552,9 @@
 
 <p>Clicking Like turns it blue and adds one to the number, and clicking again takes it back. Put both numbers in the <code>count</code>: the number before the click in an <code>off</code> span, and the number after it in an <code>on</code> span. Everything goes inside the <code>summary</code>, which is the part readers click:</p>
 
-<pre><code>&lt;details class="stat likes tog"&gt;&lt;summary&gt;&lt;span class="ic ic-fb-like"&gt;&amp;#128077;&lt;/span&gt;&lt;span class="word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; &lt;span class="off"&gt;214&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="on"&gt;215&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt;&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;</code></pre>
+<pre><code>&lt;details class="stat likes tog"&gt;
+  &lt;summary&gt;&lt;span class="ic ic-fb-like"&gt;&amp;#128077;&lt;/span&gt;&lt;span class="word"&gt; Like&lt;/span&gt;&lt;span class="count"&gt; &lt;span class="off"&gt;214&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="on"&gt;215&lt;/span&gt;&lt;span class="hide"&gt; once liked)&lt;/span&gt;&lt;/span&gt;&lt;/summary&gt;
+&lt;/details&gt;</code></pre>
 
 <p>For a post the person looking at it has already liked, like Shane's on the feed, add <code>liked</code>. It starts blue, and a click un-likes it, so the <code>on</code> number is one less.</p>
 
@@ -1666,7 +1672,9 @@
   <p class="footer"><span class="msgbar">Write a comment&#8230;</span></p>
 </div>
 
-<pre><code>&lt;p class="footer"&gt;&lt;span class="msgbar"&gt;Write a comment&amp;#8230;&lt;/span&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="msgbar"&gt;Write a comment&amp;#8230;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
 
 <p>The words in the <code>msgbar</code> are whatever you type. Leave the footer out for a post with no comment box.</p>
 
@@ -1679,7 +1687,9 @@
   <p class="footer"><span class="msgbar typed">bringing churros<span class="send ic ic-send">&#10148;</span></span></p>
 </div>
 
-<pre><code>&lt;p class="footer"&gt;&lt;span class="msgbar typed"&gt;bringing churros&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="msgbar typed"&gt;bringing churros&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
 
 <p>Put the flashing cursor from the core straight after the last word if you like: <code>&lt;span class="cursor"&gt;|&lt;/span&gt;</code>.</p>
 
@@ -1691,11 +1701,7 @@
 
 <p>A Messenger chat has the same three parts as the other chat apps: a container, a header and a body, plus the message bar at the bottom. The module class is <code>fbm</code>, so the container is <code>&lt;div class=&quot;mob fbm&quot;&gt;</code> and everything else goes inside it:</p>
 
-<pre><code>&lt;div class="mob fbm"&gt;
-  [the header]
-  [the messages]
-  [the message bar]
-&lt;/div&gt;</code></pre>
+<pre><code>&lt;div class="mob fbm"&gt;[the header] [the messages] [the message bar]&lt;/div&gt;</code></pre>
 
 <details>
 <summary>Options: the dark theme</summary>
@@ -2306,9 +2312,7 @@
   <div class="mob-body">
     <div class="msg in gallery">
       <p class="hide"><em>Rose:</em></p>
-      <p class="photos one video vertical">
-        <iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Izzy, unbothered"></iframe>
-      </p>
+      <p class="photos one video vertical"><iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Izzy, unbothered"></iframe></p>
       <p class="video-desc">[Video: Izzy wanders across the desk and ignores every hand held out to her]</p>
     </div>
   </div>
