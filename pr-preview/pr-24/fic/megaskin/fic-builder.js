@@ -173,7 +173,7 @@
   function exampleBlock(chat, msgs, ids) {
     var b = newBlock(chat.type === "dc" && dcDmChan(chat.chan) ? "dcdm" : chat.type);
     Object.keys(chat).forEach(function (k) { if (k !== "type" && k !== "gpFrom") b[k] = chat[k]; });
-    b.pov = ids[chat.pov] || (S.cast[0] && S.cast[0].id) || "";
+    b.pov = chat.pov === "" ? "" : ids[chat.pov] || (S.cast[0] && S.cast[0].id) || ""; // pov: "" is a post or page that is nobody's own screen
     if (chat.from) b.from = ids[chat.from];
     if (chat.faces) b.faces = chat.faces.map(function (n) { return ids[n]; });
     if (chat.typers) b.typers = chat.typers.map(function (n) { return ids[n]; });
@@ -206,9 +206,9 @@
       if (x.tags) m.tags = x.tags.map(function (g) { return { who: ids[g[0]], fol: g[1] || "following", tick: !!g[2], lock: !!g[3], gap: !!g[4], name: g[5] || "" }; });
       m.reacts = (x.reacts || []).map(function (r) { return { by: ids[r[0]], emoji: r[1] }; });
       m.photos = (x.photos || []).map(function (p) { return { url: p.url || "", alt: p.alt || "", desc: p.desc || "", land: !!p.land, spoiler: !!p.spoiler, title: p.title || "" }; });
-      if (x.link) m.link = { url: x.link.url || "", showUrl: !!x.link.showUrl, title: x.link.title || "", desc: x.link.desc || "",
+      if (x.link) m.link = Object.assign({}, x.link, { url: x.link.url || "", showUrl: !!x.link.showUrl, title: x.link.title || "", desc: x.link.desc || "",
         img: x.link.img || "", alt: x.link.alt || "", video: x.link.video || "", imgdesc: x.link.imgdesc || "", site: x.link.site || "", author: x.link.author || "", siteCls: x.link.siteCls || "",
-        thumb: x.link.thumb || "", caption: x.link.caption || "", dcVideo: !!x.link.dcVideo, bottom: x.link.bottom || "" };
+        thumb: x.link.thumb || "", caption: x.link.caption || "", dcVideo: !!x.link.dcVideo, bottom: x.link.bottom || "" });
       return m;
     });
     // a reply: WhatsApp quotes a message, a tweet replies to a person
