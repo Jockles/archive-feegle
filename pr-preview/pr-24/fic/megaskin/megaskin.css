@@ -1427,6 +1427,8 @@
 #workskin .gr .mob-header:has(>.chat-name)>.btns{position:absolute;top:50%;right:0.9em;margin-top:-0.68em}
 #workskin .gr .mob-header>.chat-name{display:block;font-weight:bold}
 #workskin .gr .mob-header>.chat-name~span:not(.btns):not(.hide){display:block;color:#a0a0aa;font-size:0.85em}
+/* with nothing under the name, it sits in the middle of the picture */
+#workskin .gr .mob-header:has(>.avatar)>.chat-name:not(:has(~span:not(.hide):not(.btns))){padding:0.525em 0}
 #workskin .gr .mob-header .ic{width:1.35em;height:1.35em}
 #workskin .gr .mob-header .btns .ic{margin-left:1em}
 /* the green dot for someone online: add online to the name */
@@ -2478,6 +2480,8 @@
 #workskin .igdm .avatar{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;overflow:hidden;color:#000000;font-weight:bold;font-size:0.72em;line-height:1}
 /* the header circle: initials sit in the middle, in bold */
 #workskin .igdm .mob-header .avatar{display:flex;align-items:center;justify-content:center;float:left;width:36px;height:36px;margin:0 0.7em 0 0;color:#000000;font-size:0.8em;font-weight:bold;line-height:1}
+/* with nothing under the name, it sits in the middle of the picture */
+#workskin .igdm .mob-header:has(>.avatar)>.chat-name:not(:has(~span:not(.hide):not(.btns))){line-height:36px}
 /* the header's grey text colour mustn't reach the initials */
 #workskin .igdm.theme-dark .mob-header .avatar{color:#000000}
 #workskin .igdm .mob-header .avatar .pfp,#workskin .igdm.theme-dark .mob-header .avatar .pfp{color:inherit}
