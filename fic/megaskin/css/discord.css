@@ -205,7 +205,6 @@
 #workskin .dc .call-video img,#workskin .dc .call-video video,#workskin .dc .call-video iframe{display:block;width:100%;height:auto;margin:0;border:0}
 /* a real video (its iframe, or a video tag) instead of a picture: 16:9 */
 #workskin .dc .call-video iframe{aspect-ratio:16 / 9}
-#workskin .dc .call-video video{background-color:#000000}
 /* a call with no video: add no-video, and put their round picture in it instead of a picture of the video.
    Add speaking to the picture for the green ring round whoever is talking.
    <p class="call-video no-video"><span class="avatar speaking"><span class="pfp pfp-ilya"></span></span><span class="hide"> [Voice call: irozanov talking]</span></p> */

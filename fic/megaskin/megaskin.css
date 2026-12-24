@@ -64,6 +64,8 @@
 #workskin .msg .photos iframe,#workskin .ig .photo iframe,#workskin .link-img iframe{aspect-ratio:16 / 9}
 /* a video player is never narrower than 200 pixels */
 #workskin iframe{min-width:200px}
+/* a real video is black while it loads, in every app */
+#workskin iframe,#workskin video{background-color:#000000}
 /* a picture or video message is always as wide as the widest message can be in its chat, whatever is in it,
    so every picture and video in a chat is the same width. A landscape video is 16:9 at that width. An upright (vertical) video keeps its own size */
 #workskin .msg.msg:has(>.photos:not(.vertical)),#workskin .msg.msg.photos:not(.vertical){width:100%}
@@ -124,7 +126,7 @@
 #workskin .fb .card .card-title,#workskin .rd .card .card-title{display:block;padding:0.55em 0.7em}
 /* a video: add video to the photos (see VIDEOS above). A real video goes in place of the photo span:
    <p class="photos one video"><iframe src="..."></iframe></p>. Add portrait for a video filmed upright. */
-#workskin .fb .photos iframe,#workskin .fb .photos video,#workskin .rd .photos iframe,#workskin .rd .photos video{display:block;width:100%;height:auto;margin:0;border:0;background:#000000}
+#workskin .fb .photos iframe,#workskin .fb .photos video,#workskin .rd .photos iframe,#workskin .rd .photos video{display:block;width:100%;height:auto;margin:0;border:0}
 #workskin .fb .photos iframe,#workskin .rd .photos iframe{aspect-ratio:16 / 9}
 #workskin .fb .photos.portrait iframe,#workskin .fb .photos.portrait video,#workskin .rd .photos.portrait iframe,#workskin .rd .photos.portrait video{aspect-ratio:4 / 5}
 /* a link with a picture: the picture on top, then the address, the title and a line about the page, in whichever order the app uses.
@@ -1470,7 +1472,7 @@
 #workskin .gr .msg .photos .photo{display:block;width:100%;height:auto;margin:0;padding:0;float:none}
 #workskin .gr .msg .photos .photo img{position:static;display:block;width:100%;height:auto;max-width:none;margin:0}
 #workskin .gr .msg .photos .img-desc{display:block;padding:3em 1em;background:#303030;color:#c8c8cc;font-size:0.85em;line-height:1.3;text-align:center}
-#workskin .gr .msg .photos iframe,#workskin .gr .msg .photos video{display:block;width:100%;height:auto;margin:0;border:0;background:#000000}
+#workskin .gr .msg .photos iframe,#workskin .gr .msg .photos video{display:block;width:100%;height:auto;margin:0;border:0}
 #workskin .gr .gr-once{margin:0.3em 0 0 0;color:#ffffff;font-size:0.8em;text-align:right}
 #workskin .gr .msg.in .gr-once{text-align:left}
 #workskin .gr .gr-once .ic{width:1.15em;height:1.15em;margin-right:0.15em;vertical-align:-0.25em}
@@ -3707,7 +3709,6 @@
 #workskin .dc .call-video img,#workskin .dc .call-video video,#workskin .dc .call-video iframe{display:block;width:100%;height:auto;margin:0;border:0}
 /* a real video (its iframe, or a video tag) instead of a picture: 16:9 */
 #workskin .dc .call-video iframe{aspect-ratio:16 / 9}
-#workskin .dc .call-video video{background-color:#000000}
 /* a call with no video: add no-video, and put their round picture in it instead of a picture of the video.
    Add speaking to the picture for the green ring round whoever is talking.
    <p class="call-video no-video"><span class="avatar speaking"><span class="pfp pfp-ilya"></span></span><span class="hide"> [Voice call: irozanov talking]</span></p> */
