@@ -4290,6 +4290,27 @@
     return '<button type="button" data-act="' + act + '"' + (extra || "") + (title ? ' title="' + esc(title) + '" aria-label="' + esc(title) + '"' : "") + ">" + text + "</button>";
   }
 
+  // a one-off whose name is a loaded profile's name (its main name, or its name on an app, alt or extra account):
+  // offer to put them on the profile. Never done without asking.
+  function profNames(c) {
+    var p = c.prof || {}, n = [nameOf(c)];
+    Object.keys(p.apps || {}).forEach(function (k) { if (p.apps[k] && t(p.apps[k].name)) n.push(t(p.apps[k].name)); });
+    (p.accounts || []).concat(p.alts || []).forEach(function (x) { if (t(x.name)) n.push(t(x.name)); });
+    return n.map(function (x) { return x.toLowerCase(); });
+  }
+  function castOffers() {
+    var profs = S.cast.filter(isProfile), h = [];
+    if (!profs.length) return "";
+    S.cast.forEach(function (c, i) {
+      if (c.kind !== "oneoff" || !t(c.name) || (S.noOffer || []).indexOf(c.id) >= 0) return;
+      var key = t(c.name).toLowerCase(), pr = profs.filter(function (x) { return profNames(x).indexOf(key) >= 0; })[0];
+      if (!pr) return;
+      var pp = pr.prof || {}, side = (pp.accounts || []).concat(pp.alts || []).some(function (x) { return t(x.name).toLowerCase() === key; }) && nameOf(pr).toLowerCase() !== key;
+      h.push('<p class="hint fb-offer"><b>' + esc(nameOf(c)) + "</b> has the same name as your profile <b>" + esc(nameOf(pr)) + "</b>" + (side ? " (an alt or extra account: pick it under 'Talking as' afterwards)" : "") + ". " +
+        btn("cast-merge:" + i + ":" + S.cast.indexOf(pr), "Use the profile") + " " + btn("cast-keep:" + i, "Keep them separate") + "</p>");
+    });
+    return h.join("");
+  }
   function castCard(c, i) {
     var P = "cast." + i, h = [];
     // each character folds up to just their name
@@ -5864,7 +5885,7 @@
   function renderEditor() {
     helped = {};
     S.cast.forEach(function (c) { if (c.kind === "example" && c.loadedFrom !== c.example) loadProfile(c); });
-    $("fb-cast").innerHTML = field("ownOnly", "Only use my own profiles", { type: "check", re: true }) + S.cast.map(castCard).join("");
+    $("fb-cast").innerHTML = field("ownOnly", "Only use my own profiles", { type: "check", re: true }) + castOffers() + S.cast.map(castCard).join("");
     $("fb-blocks").innerHTML = S.blocks.map(blockCard).join("") || '<p class="hint">Nothing here yet. Add a chat below.</p>';
     if (window.Tutorial && Tutorial.mark) Tutorial.mark();
   }
@@ -6598,7 +6619,7 @@
     if (auto.join() === b.faces.join()) b.faces = [];
   }
   // a one-off's colour and picture, from a round picture or a coloured name (only for someone new to the cast)
-  var fresh = [];
+  var fresh = [], looked = []; // looked: the fresh ones whose picture or initials have been seen
   function looks(c, el) {
     if (!c || isProfile(c) || fresh.indexOf(c.id) < 0 || !el) return;
     var col = el.className.match(/(?:^|\s)colour(\d+)/); if (col) c.colour = col[1];
@@ -6639,8 +6660,8 @@
       var hno = b.headNo ? tt.querySelector("span.wa-no") : null; if (b.headNo && !hno) no();
       b.title = tt.querySelector("span.name") || hno ? "" : tt.textContent;
       b.sub = is(hk[hi + 1], "span.hide") && is(hk[hi + 2], "span:not([class])") ? hk[hi + 2].textContent : "";
-      // unsaved: no name anywhere in the header, so a profile is found from its picture or number
-      var hsl = b.headNo && bar.querySelector("[class*=pfp-]");
+      // a profile in the header (its name, picture or number) says who a one-to-one chat is with, for a first message with no name on it
+      var hsl = bar.querySelector(":scope > span.chat-name [class*=pfp-], :scope > span.avatar [class*=pfp-]");
       if (hsl) hsl = personBySlug(hsl.className.match(/pfp-([a-z0-9-]+)/)[1]);
     } else if (is(ks[k], "p.mob-header")) {
       var sh = ks[k++]; b.header = "simple"; headBack(b, sh);
@@ -8056,9 +8077,11 @@
     if (slug) { var p = personBySlug(slug); if (pic) looks(p, pic); return p; }
     var n = words(nameEl);
     var c = S.cast.filter(function (x) { return reusable(x) && tbName(x) === n && (!pic || canon(cls === "ask" ? tbAskPfp(x, null) : tbAvatar(pic.className.replace(/\s*(colour\d+|square)/g, ""), x, null)) === canon(pic.outerHTML)); })[0];
-    if (c) return c;
-    c = freshChar(n); if (tbName(c) !== n) c.tbhandle = n;
-    if (pic) { looks(c, pic); if (pic.classList.contains("square")) c.tbsq = true; }
+    if (c) { if (pic && looked.indexOf(c.id) < 0) looked.push(c.id); return c; }
+    // the same name met earlier in this chat with no picture or initials to go by (a reblog line, say) is the same person
+    c = pic ? S.cast.filter(function (x) { return x.kind === "oneoff" && fresh.indexOf(x.id) >= 0 && looked.indexOf(x.id) < 0 && tbName(x) === n; })[0] : null;
+    if (!c) { c = freshChar(n); if (tbName(c) !== n) c.tbhandle = n; }
+    if (pic) { looks(c, pic); if (pic.classList.contains("square")) c.tbsq = true; looked.push(c.id); }
     return c;
   }
   function tbAccOf(el) { var h = el.matches("[class*=acc-]") ? el : el.querySelector("[class*=acc-]"), k = h && h.className.match(/(?:^|\s)acc-([a-z0-9-]+)/); return k ? k[1] : ""; }
@@ -9587,7 +9610,7 @@
     els.forEach(function (e) { if (e.matches(".tb.post.old")) e.querySelectorAll(".tb-checks").forEach(function (x) { x.remove(); }); });
     var keep = JSON.stringify(S.cast), html = els.map(function (e) { return e.outerHTML; }).join("\n"), given = els;
     els = els.map(function (e) { var c = e.cloneNode(true); c.querySelectorAll("a.tl").forEach(tlToText); return c; });
-    fresh = [];
+    fresh = []; looked = [];
     try {
       // everyone with a profile class comes first, so a name typed in a hidden label can be matched to them
       // (on someone's phone, an iMessage or WhatsApp chat with pov-, the hidden name is what they have that person saved as)
@@ -10125,6 +10148,11 @@
     var b = S.blocks[n[0]], m = b && b.msgs ? b.msgs[n[1]] : null;
     switch (act) {
       case "cast-add": S.cast.push(newChar("")); break;
+      // a one-off with a profile's name: everything they say and do moves to the profile, and the one-off goes
+      case "cast-merge": var mo = S.cast[n[0]], mp = S.cast[n[1]]; if (!mo || !mp || mo.kind !== "oneoff" || !isProfile(mp)) return;
+        S.blocks = JSON.parse(JSON.stringify(S.blocks).split('"' + mo.id + '"').join('"' + mp.id + '"'));
+        S.cast.splice(n[0], 1); break;
+      case "cast-keep": if (!S.cast[n[0]]) return; (S.noOffer = S.noOffer || []).push(S.cast[n[0]].id); break;
       // WhatsApp: saved or unsaved for everything one person sends in this chat
       case "wa-no-all": var wc = S.cast[n[1]]; if (!b || !wc) return;
         var wm = b.msgs.filter(function (x) { return x.from === wc.id || x.from === "typing" && x.by === wc.id; }), ws = wm.filter(function (x) { return x.from !== "typing"; }), won = wm.length && (ws.length ? ws : wm).every(function (x) { return waNoM(b, x, wc); });
