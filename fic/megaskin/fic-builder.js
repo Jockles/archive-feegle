@@ -435,7 +435,7 @@
     if (!isProfile(c)) return [];
     var o = (c.prof.alts || []).filter(function (x) { return MP.altName(x.n); }).map(function (x) { var n = MP.altName(x.n); return ["alt:" + n, (t(x.name) || "alt-" + n) + " (alt-" + n + ")"]; });
     o = o.concat(c.prof.accounts.filter(function (a) { return a.app === app && MP.slugify(a.acc); }).map(function (a) { var n = MP.slugify(a.acc); return ["acc:" + n, (t(a.name) || t(a.handle) || "acc-" + n) + " (acc-" + n + ")"]; }));
-    o = o.concat(extraAccs(c).filter(function (n) { return !o.some(function (x) { return x[0] === "acc:" + n; }); }).map(function (n) { return ["acc:" + n, "acc-" + n + " (from Extra additions)"]; }));
+    o = o.concat(extraAccs(c).filter(function (n) { return !o.some(function (x) { return x[0] === "acc:" + n; }); }).map(function (n) { return ["acc:" + n, "acc-" + n + " (from Advanced Profile Options)"]; }));
     return o.length ? [["", nameOf(c) + " (main profile)"]].concat(o) : [];
   }
   // reading: a name that's one of a profile's generic alts
@@ -3452,7 +3452,7 @@
     if (alts.length) L.push("<li>Generic alts: " + esc(alts.join(", ")) + ". Use one in a chat's 'More', under 'Generic alts'.</li>");
     if (accs.length) L.push("<li>Extra accounts: " + esc(accs.map(function (n) { return "acc-" + n + " (" + seen[n].join(", ") + ")"; }).join(", ")) + ". Pick one on a message or post.</li>");
     var nx = t(p.extra).split("\n").filter(function (l) { return t(l); }).length;
-    if (nx) L.push("<li>Extra additions: " + nx + (nx === 1 ? " line" : " lines") + " of your own CSS.</li>");
+    if (nx) L.push("<li>Advanced Profile Options: " + nx + (nx === 1 ? " line" : " lines") + " of your own CSS.</li>");
     var sum = alts.map(function (x) { return x.replace(/ \(.*$/, ""); }).concat(accs.length ? [accs.length + (accs.length === 1 ? " account" : " accounts")] : []).concat(nx ? [nx + (nx === 1 ? " extra line" : " extra lines")] : []);
     return { sum: sum.length ? sum.join(", ") : "none", html: '<p class="hint"><b>Make or change these in the <a href="profile-maker.html">Profile Maker</a>, then paste the profile back in here.</b> Whatever is in the profile stays as it is. <a href="building-a-profile.html#alts">More on alts and accounts</a>.</p>' + (L.length ? "<ul class=\"hint\">" + L.join("") + "</ul>" : "") };
   }
@@ -3864,7 +3864,7 @@
     "blocks.N.dcEmojis:dc": "One per line: name, picture link, description. Type :name:.",
     "blocks.N.msgs.N.dcEmo:dc": "A server emoji: a little picture in place of an emoji. Paste its link and describe it. It goes where :1: is in the message. On its own, it's big.",
     "blocks.N.altPics": "Uses someone's generic alt in this chat only. One per line: their name, a colon, and the alt's name from their profile, like Luca: juniors.",
-    "blocks.N.povAny": "Adds pov- and their name to the box, for rules in a profile's Extra additions, like a name saved on Ilya's phone.",
+    "blocks.N.povAny": "Adds pov- and their name to the box, for rules in a profile's Advanced Profile Options, like a name saved on Ilya's phone.",
     "blocks.N.dcFootBtns:dc": "The gift, emoji and voice buttons beside the chat box.",
     "blocks.N.callBar:dc": "The bottom of the screen during a call: the POV character's profile box, then the call bar with the mic, speaker and hang up buttons.",
     "blocks.N.profBox:dc": "The POV character's box above the call: picture, dot, name and status. Pick whose it is, then the dot.",
@@ -4051,8 +4051,8 @@
     "cast.N.prof.apps.dc.name": "Their name on Discord, if it isn't the same as above. Leave a box empty to use the one above.",
     "cast.N.ighandle": "Their username on Instagram. Leave it empty to use their name in small letters.",
     "blocks.N.msgs.N.contact": "Shares someone's contact: a card with their picture and name, and a 'Message' button. Pick them from the cast. The message words aren't used.",
-    "blocks.N.mtheme": "Basic is a simple email window. Gmail, Hotmail, Yahoo Mail and Outlook copy those apps through the years. 'Copy the skin CSS' adds the CSS each needs.",
-    "blocks.N.theme:mail": "A light or dark look. Only Basic, Gmail, the Outlook app from 2018 and the Yahoo Mail app from 2019 have a dark mode.",
+    "blocks.N.mtheme": "Plain email is a simple email window. Gmail, Hotmail, Yahoo Mail and Outlook copy those apps through the years. 'Copy the skin CSS' adds the CSS each needs.",
+    "blocks.N.theme:mail": "A light or dark look. Only Plain email, Gmail, the Outlook app from 2018 and the Yahoo Mail app from 2019 have a dark mode.",
     "blocks.N.width:mail": "'Phone width' is a phone. 'Three quarter' is like a computer window (the class " + MAIL_WINDOW + "). 'Full width' fills the page.",
     "blocks.N.scroll:mail": "For a long email. 'Scroll inside the box' keeps it phone-sized and readers scroll the email. 'Show it all' makes the box as long as the email.",
     "blocks.N.photo": "The 2013 Yahoo Mail photo behind the email. Empty for blue.",
@@ -4847,7 +4847,7 @@
     var ex = extraAccs(c).filter(function (n) { return !accs.some(function (a) { return MP.slugify(a.acc) === n; }); });
     if (!accs.length && !ex.length) return "";
     return field(path, "Which account", { type: "select", options: [["", "Their main account"]].concat(accs.map(function (a) {
-      return [MP.slugify(a.acc), "acc-" + MP.slugify(a.acc) + (t(a.handle) ? " (" + t(a.handle) + ")" : "")]; })).concat(ex.map(function (n) { return [n, "acc-" + n + " (from Extra additions)"]; })) });
+      return [MP.slugify(a.acc), "acc-" + MP.slugify(a.acc) + (t(a.handle) ? " (" + t(a.handle) + ")" : "")]; })).concat(ex.map(function (n) { return [n, "acc-" + n + " (from Advanced Profile Options)"]; })) });
   }
   function castOptions() { return S.cast.map(function (c) { return [c.id, nameOf(c)]; }); }
   // the picture boxes: with no pictures yet, the first box is already there to type a link in, and "+ Picture" adds more
@@ -8933,7 +8933,7 @@
   // each look: its class, its name in the list, the words at the top (the span, then the title), and what it can do
   // (dark: a dark mode; photo: the photo behind it). Every look can be phone width, three quarter or full width
   var MAIL_LOOKS = [
-    { group: "Basic", looks: [["", "Basic", "_ X", "", { dark: true }]] },
+    { group: "Plain email", looks: [["", "Plain email", "_ X", "", { dark: true }]] },
     { group: "Gmail", looks: [["gm", "Gmail", "", "", { dark: true }]] },
     { group: "Hotmail", looks: [
       ["hm97", "Hotmail 1996-2000", "Inbox · Compose · Addresses", "Hotmail", {}],
@@ -8956,7 +8956,7 @@
     return f;
   }
   // the switch at the top: a theme, then its era (the look) where it has more than one
-  var MAIL_THEMES = [["", "Basic"], ["gm", "Gmail"], ["hm", "Hotmail"], ["ym", "Yahoo Mail"], ["ol", "Outlook"]];
+  var MAIL_THEMES = [["", "Plain email"], ["gm", "Gmail"], ["hm", "Hotmail"], ["ym", "Yahoo Mail"], ["ol", "Outlook"]];
   function mailTheme(look) { return (look || "").slice(0, 2); }
   function mailThemeLook(th) { var g = MAIL_LOOKS.filter(function (x) { return x.looks[0][0].slice(0, 2) === th; })[0]; return g ? g.looks[g.looks.length - 1][0] : ""; }
   // a Gmail look: the subject line, one email and the reply buttons, like a Gmail thread
