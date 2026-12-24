@@ -29,7 +29,7 @@
 #workskin .twc16 .reply{display:block;margin:0.05em 0 0 0;color:#657786;font-size:0.9em}
 #workskin .twc16 .text{display:block;margin:0.1em 0 0.25em 0}
 /* #hashtags, @mentions, links */
-#workskin .twc16 .fake-link{color:#1da1f2}
+#workskin .twc16 .fake-link,#workskin .twc16 a:not(.tl){color:#1da1f2}
 /* a quoted tweet, in a box under the words:
    <div class="quote"><p class="top"><span class="who">Name</span> <span class="tw-handle">@handle</span></p><p class="text">...</p></div> */
 #workskin .twc16 .quote{display:block;margin:0.5em 0;padding:0.5em 0.8em;border:1px solid #ccd6dd;border-radius:14px;font-size:0.95em}

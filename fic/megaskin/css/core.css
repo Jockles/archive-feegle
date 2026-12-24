@@ -150,8 +150,9 @@
    A real <a href="..."> inside a chat gets the same look. Each app has its own link colour. */
 #workskin .mob .fake-link,#workskin .mob a:not(.tl){text-decoration:underline}
 #workskin .mob .fake-link,#workskin .mob a:not(.tl){cursor:pointer}
-/* in posts, written-out links and hashtags are only coloured, not underlined */
-#workskin .tw .fake-link,#workskin .tw-reply .fake-link,#workskin .twc12 .fake-link,#workskin .twc16 .fake-link,#workskin .ig .fake-link,#workskin .tb .fake-link{text-decoration:none;cursor:auto}
+/* in posts, written-out links and hashtags are only coloured, not underlined (Tumblr underlines them) */
+#workskin .tw .fake-link,#workskin .tw-reply .fake-link,#workskin .twc12 .fake-link,#workskin .twc16 .fake-link,#workskin .ig .fake-link{text-decoration:none;cursor:auto}
+#workskin .twc12 a:not(.tl),#workskin .twc16 a:not(.tl),#workskin .ig a:not(.tl){text-decoration:none}
 /* ---------- Hover and tap translations ---------- */
 /* ---- hover / tap translations ---- */
 #workskin a.tl,#workskin a.tl:link,#workskin a.tl:visited,#workskin a.tl:hover,#workskin a.tl:focus,#workskin a.tl:active{color:inherit;text-decoration:none;border-bottom:1px dotted;/* delete this line to hide the dotted line on every translation (for just one, use the egg class below) */}

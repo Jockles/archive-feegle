@@ -34,6 +34,8 @@
 /* each message is a box: <div class="msg out"> (the POV character's, yellow) or <div class="msg in"> (the other person's, blue), with the words in a p.
    Add tail to the last message in a row for the little point at its bottom corner. */
 #workskin .gr .msg{position:relative;display:table;max-width:78%;margin:0.45em 0;padding:0.45em 0.75em;border-radius:2px;color:#000000;line-height:1.35}
+/* a real link in a bubble looks like a fake one: the bubble's text colour, underlined */
+#workskin .gr a:not(.tl){color:inherit}
 #workskin .gr .msg.out{margin-left:auto;background:#ffcc00}
 #workskin .gr .msg.in{margin-right:auto;background:#64cffc}
 #workskin .gr .msg.out.tail::after,#workskin .gr .msg.in.tail::after{content:"";position:absolute;bottom:0;width:0;height:0;border-bottom:8px solid #ffcc00}
