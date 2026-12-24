@@ -1656,6 +1656,8 @@
 <pre><code>#workskin .ig .who .handle.pfp-ilya::after, #workskin .igdm .chat-name .handle.pfp-ilya::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
 #workskin .ig .who .handle.pfp-ilya.acc-shanewife::after, #workskin .igdm .chat-name .handle.pfp-ilya.acc-shanewife::after { background-image: none; padding-right: 0; }</code></pre>
 
+<p>Where a line like this goes in a profile, and everything else one can hold for this app, is in <a href="building-a-profile.html#app-settings">Settings that are app-specific</a> in Building a Profile.</p>
+
 <p>Use the span or the profile line, not both, or the account gets two ticks.</p>
 
 </details>
@@ -1833,6 +1835,8 @@
 <p>The padlock can come from a character's profile too, with no extra HTML, so you only set it up once and it shows on every post from that account. One line in the profile puts it straight after the handle, in posts and in the <code>chat-name</code> of Instagram DMs:</p>
 
 <pre><code>#workskin .ig .who:has(&gt; .handle.pfp-rose)::after, #workskin .igdm .chat-name:has(&gt; .handle.pfp-rose)::after { content: ""; }</code></pre>
+
+<p>Where a line like this goes in a profile, and everything else one can hold for this app, is in <a href="building-a-profile.html#app-settings">Settings that are app-specific</a> in Building a Profile.</p>
 
 <p>It's only a picture, so for readers with the work skin off, add it to the hidden handle: <code>&lt;span class="hide"&gt;rosie.after.dark (private account)&lt;/span&gt;</code>.</p>
 
