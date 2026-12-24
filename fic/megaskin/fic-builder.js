@@ -695,9 +695,13 @@
     // (a group shows the group's own picture there, when it has one)
     var two = b.type === "imsg" ? twoFaces(b) : "";
     var o = b.type !== "imsg" || two ? [] : b.group ? (b.gpHead ? [groupPic(b)] : []) : b.headPic ? others(b) : [];
-    var pic = !o.length ? "" : isProfile(o[0]) || picUrl(o[0].pic) ? labeled(circle("avatar", o[0]), b) :
+    // after the picture, a hidden comma, whatever kind of picture it is (older chats keep what they had:
+    // a hidden space after initials, nothing after a picture of their own)
+    var hsep = '<span class="hide">, </span>';
+    var pic = !o.length ? "" : isProfile(o[0]) ? labeled(circle("avatar", o[0]), b) :
+      picUrl(o[0].pic) ? labeled(circle("avatar", o[0]), b) + (b.headSepOld ? "" : hsep) :
       // initials: in their colour (older chats had a plain grey circle, and keep it)
-      labeled(b.headGrey && !b.group ? '<span class="avatar">' + esc(initials(o[0])) + "</span>" : circle("avatar", o[0]), b, false, false) + '<span class="hide"> </span>';
+      labeled(b.headGrey && !b.group ? '<span class="avatar">' + esc(initials(o[0])) + "</span>" : circle("avatar", o[0]), b, false, false) + (b.headSepOld ? '<span class="hide"> </span>' : hsep);
     if (two) pic = two;
     // WhatsApp, one to one with someone unsaved: the number is the chat's name
     var hn = b.type === "wa" && !b.group && b.headNo === true ? others(b)[0] : null;
@@ -1560,7 +1564,7 @@
       Array.prototype.forEach.call(e.querySelectorAll(".avatar, .avatars, .tw-me"), function (a) {
         var h = a.firstChild; if (!h || !is(h, "span.hide") || !/ $/.test(h.textContent)) return;
         got.push(h.textContent.slice(0, -1)); h.remove();
-        var n = a.nextSibling; if (n && is(n, "span.hide") && n.textContent === ", ") n.remove();
+        var n = a.nextSibling; if (n && is(n, "span.hide") && n.textContent === ", ") { n.remove(); a._sep = true; }
       });
     });
     return got;
@@ -6171,7 +6175,12 @@
   function headBack(b, p, pic) {
     var ks = kids(p);
     if (pic && is(ks[0], "span.avatars")) { b.headAvs = kids(ks[0]); if (b.headAvs.length !== 2) no(); ks = ks.slice(1); }
-    else if (pic && is(ks[0], "span.avatar")) { b.headPic = true; b.headAv = ks[0]; ks = ks.slice(is(ks[1], "span.hide") && ks[1].textContent === " " ? 2 : 1); }
+    else if (pic && is(ks[0], "span.avatar")) {
+      // the hidden comma after the picture (older chats: a hidden space after initials, nothing after a picture of their own)
+      var hs = is(ks[1], "span.hide") && (ks[1].textContent === " " || ks[1].textContent === ", ") ? ks[1].textContent : "";
+      b.headPic = true; b.headAv = ks[0]; if (hs !== ", " && !ks[0]._sep) b.headSepOld = true;
+      ks = ks.slice(hs ? 2 : 1);
+    }
     else if (pic) b.headPic = false; // a header with just the name (new chats have the picture)
     var i = ks.findIndex(function (n) { return is(n, "span.hide") && n.textContent === " - "; });
     if (i < 0) no();
