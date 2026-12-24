@@ -159,7 +159,7 @@
 #workskin .rd .comment.deleted>.top .who,#workskin .rd .comment.deleted>.main{color:#8ba2ad;font-weight:normal}
 #workskin .rd .comment.deleted>.top .avatar{background-color:#c8d2d6;color:#000000 !important}
 #workskin .rd .comment.deleted>.bottom{opacity:0.45}
-/* ---------- Reddit: Dark ---------- */
+/* ---------- Reddit: Dark theme (theme-dark) ---------- */
 #workskin .mob.rd.theme-dark{border-color:#2a3236;background:#0e1113;color:#f2f4f5}
 #workskin .rd.theme-dark:not(.rd-feed) .header{background:#0e1113}
 /* bar colours (bar-white, bar-colour1 to 10) */

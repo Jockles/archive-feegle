@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=3f42268a" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=037fd06d" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -68,7 +68,7 @@
       <div class="fic">
         <h3 class="chapter-title">Chapter 12: Classic Twitter</h3>
         <div id="workskin">
-<p>This chapter is older Twitter, in two separate modules: <code>twc12</code> for 2012 to 2015, and <code>twc16</code> for 2016 to 2019. Each one has its own section below, and each works on its own, so add whichever fits when your fic is set, or both if it covers both. Neither needs the Twitter/X module.</p>
+<p>This chapter is older Twitter, in two separate modules: <code>twc12</code> for 2012 to 2015, and <code>twc16</code> for 2016 to 2019. Each one has its own section below, and each works on its own, so add whichever fits when your fic is set, or both if it covers both. Neither needs the Twitter/X module: each needs Core 1 and its own CSS.</p>
 
 <p>Twitter's 2020 look is taught in the Twitter/X chapter instead, because it's so close to X that it works the same way (see <a href="twitter-x.html#s10-2-1-1">The 2020 Twitter Redesign</a>).</p>
 
@@ -419,7 +419,7 @@
 
 <h5 id="s12-1-3-1">12.1.3.1 Header</h5>
 
-<p>The blue bar along the top, <code>header</code>, has the page name in <code>twc-title</code>, which always sits in the middle. On the home timeline there's a person button on the left, and on an opened tweet a back arrow instead. The search and write-a-tweet buttons go on the right. Each button is an <code>icon</code>, which puts it in its own darker blue box. On the home timeline, add <code>bird</code> to the <code>twc-title</code> to show the white bird instead of the page name, like the timeline at the top of this half. The word stays for readers with the workskin off:</p>
+<p>The blue bar along the top, <code>header</code>, has the page name in <code>twc-title</code>, which always sits in the middle. On the home timeline there's a person button on the left, and on an opened tweet a back arrow instead. The search and write-a-tweet buttons go on the right. Each button is an <code>icon</code>, which puts it in its own darker blue box. On the home timeline, add <code>bird</code> to the <code>twc-title</code> to show the white bird instead of the page name, like the timeline at the top of this section. The word stays for readers with the workskin off:</p>
 
 <pre><code>&lt;p class="header"&gt;&lt;span class="icon ic ic-tw-me"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="twc-title bird"&gt;Home&lt;/span&gt;&lt;span class="icon ic ic-tw-search"&gt;&amp;#128269;&lt;/span&gt;&lt;span class="icon ic ic-tw-compose"&gt;&amp;#9998;&lt;/span&gt;&lt;/p&gt;</code></pre>
 
@@ -567,7 +567,7 @@
 
 <h4 id="s12-1-9">12.1.9 2012-15 Images and Links</h4>
 
-<p>Twitter didn't show pictures or videos in tweets back then. People shared a picture as a link instead, usually from Twitpic, like Luca's Izzy tweet in the timeline at the top of this half. Put the link in a <code>fake-link</code>, the same as hashtags and @mentions. It stays black in the timeline, the way the app showed it, and turns blue in an opened tweet:</p>
+<p>Twitter didn't show pictures or videos in tweets back then. People shared a picture as a link instead, usually from Twitpic, like Luca's Izzy tweet in the timeline at the top of this section. Put the link in a <code>fake-link</code>, the same as hashtags and @mentions. It stays black in the timeline, the way the app showed it, and turns blue in an opened tweet:</p>
 
 <div class="mob twc12 post">
   <p class="text"><a class="tl" href="#t3"><span class="orig">d Izzy cha jetzt de Chüelschrank ufmache. hilfe</span><span class="tltn"><span class="hide"> (</span>Izzy can open the fridge now. help<span class="hide">)</span></span></a> <span class="fake-link">twitpic.com/c4tfr1dg3</span></p>
@@ -676,7 +676,7 @@
 
 <h4 id="s12-1-12">12.1.12 2012-15 A Part on Its Own</h4>
 
-<p>You don't need a whole timeline. A tweet works by itself in its own <code>mob twc12 post</code> container, without the <code>twc12-feed</code> round it. Here's Stan's last reply from the top of this half, for when there's prose in between:</p>
+<p>You don't need a whole timeline. A tweet works by itself in its own <code>mob twc12 post</code> container, without the <code>twc12-feed</code> round it. Here's Stan's last reply from the top of this section, for when there's prose in between:</p>
 
 <div class="mob twc12 post">
   <p class="top">
@@ -1607,7 +1607,7 @@
 
 <p>Hashtags, @mentions and links go in <code>fake-link</code> to make them blue, like the <code>#preseason</code> in Zim's tweet.</p>
 
-<p>For a link with a preview card, add a <code>link-card</code> after the words (and after the picture, if there is one), like Montreal Sports Desk's tweet at the top of this half. It's built the same way as on Twitter/X (see <a href="twitter-x.html#s10-5-2">Links</a>):</p>
+<p>For a link with a preview card, add a <code>link-card</code> after the words (and after the picture, if there is one), like Montreal Sports Desk's tweet at the top of this section. It's built the same way as on Twitter/X (see <a href="twitter-x.html#s10-5-2">Links</a>):</p>
 
 <div class="mob twc16 post">
   <div class="link-card">
@@ -1627,7 +1627,7 @@
 
 <h5 id="s12-2-12-1">12.2.12.1 Two to Four Pictures</h5>
 
-<p>For two to four pictures, add how many there are after <code>photos</code> (<code>two</code>, <code>three</code> or <code>four</code>), and put each picture in a <code>photo</code> span, the same as on Twitter/X. Here's Zim's from the timeline at the top of this half:</p>
+<p>For two to four pictures, add how many there are after <code>photos</code> (<code>two</code>, <code>three</code> or <code>four</code>), and put each picture in a <code>photo</code> span, the same as on Twitter/X. Here's Zim's from the timeline at the top of this section:</p>
 
 <div class="mob twc16 post">
   <p class="text">Rookie camp is officially open and someone has already lost a skate. Not a pair. One skate. <span class="fake-link">#preseason</span></p>
@@ -1652,7 +1652,7 @@
 
 <h5 id="s12-2-12-2">12.2.12.2 Videos</h5>
 
-<p>Twitter had its own videos from 2015, so 2016-19 tweets can have one. Add <code>video</code> to the <code>photos</code> and put the video's still picture inside it, and it gets a play button in the middle, like Ilya's reply in the tweet at the top of this half:</p>
+<p>Twitter had its own videos from 2015, so 2016-19 tweets can have one. Add <code>video</code> to the <code>photos</code> and put the video's still picture inside it, and it gets a play button in the middle, like Ilya's reply in the tweet at the top of this section:</p>
 
 <div class="mob twc16 post">
   <p class="text"><a class="tl egg" href="#t7"><span class="orig">it was not offside</span><span class="tltn"><span class="hide"> (</span>It was offside. He knows. Hollander scored on the power play after<span class="hide">)</span></span></a></p>
@@ -1717,7 +1717,7 @@
 
 <h4 id="s12-2-15">12.2.15 2016-19 A Part on Its Own</h4>
 
-<p>You don't need a whole timeline. A tweet works by itself in its own <code>mob twc16 post</code> container, without the <code>twc16-feed</code> round it. Here's Ilya's last reply from the top of this half, for when there's prose in between:</p>
+<p>You don't need a whole timeline. A tweet works by itself in its own <code>mob twc16 post</code> container, without the <code>twc16-feed</code> round it. Here's Ilya's last reply from the top of this section, for when there's prose in between:</p>
 
 <div class="mob twc16 post">
   <p class="top">

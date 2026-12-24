@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=3f42268a" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=037fd06d" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -68,14 +68,23 @@
       <div class="fic">
         <h3 class="chapter-title">Chapter 29: Classic Facebook CSS</h3>
         <div id="workskin">
-<p>This chapter goes through the CSS for the Classic Facebook looks in the last chapter.</p>
+<p>This chapter goes through the CSS for the Classic Facebook looks in the <a href="facebook-classic.html">Classic Facebook</a> chapter.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
 <ul class="contents">
   <li><a href="#s29-1">29.1 Getting the CSS</a></li>
   <li><a href="#s29-2">29.2 How the Module is Laid Out</a></li>
-  <li><a href="#s29-3">29.3 What Both Looks Share</a></li>
+  <li><a href="#s29-3">29.3 What Both Looks Share</a>
+    <ul>
+      <li><a href="#s29-3-1">29.3.1 The Counts Line</a></li>
+      <li><a href="#s29-3-2">29.3.2 The Buttons</a></li>
+      <li><a href="#s29-3-3">29.3.3 Replies</a></li>
+      <li><a href="#s29-3-4">29.3.4 Four Photos</a></li>
+      <li><a href="#s29-3-5">29.3.5 The Carousel</a></li>
+      <li><a href="#s29-3-6">29.3.6 Link Cards</a></li>
+    </ul>
+  </li>
   <li><a href="#s29-4">29.4 2013-16</a></li>
   <li><a href="#s29-5">29.5 2017-19</a></li>
   <li><a href="#s29-6">29.6 Icons</a></li>
@@ -95,6 +104,8 @@
 
 <h3 id="s29-3">29.3 What Both Looks Share</h3>
 
+<h4 id="s29-3-1">29.3.1 The Counts Line</h4>
+
 <pre><code>/* the counts are a line of their own: reactions on the left, comments and shares after them */
 #workskin .fbc13 .counts,
 #workskin .fbc17 .counts { display: block; float: none; height: auto; padding: 0.55em 0.8em; font-size: 0.85em; }
@@ -108,6 +119,8 @@
 #workskin .fbc17 .counts .word { display: none; }</code></pre>
 
 <p>The counts line stops floating on the right and becomes a line of its own, with every span showing: the reactions, the number, the comments and the shares, with a gap after each. 2017-19 hides the word Likes, and the names line for now.</p>
+
+<h4 id="s29-3-2">29.3.2 The Buttons</h4>
 
 <pre><code>/* the buttons share the width and show their words, not their numbers */
 #workskin .fbc13 .stats,
@@ -126,11 +139,15 @@
 
 <p>The clickable Like is centred in its share of the row, the same as the other buttons.</p>
 
+<h4 id="s29-3-3">29.3.3 Replies</h4>
+
 <pre><code>/* replies sit in from the comment, with no line down the side */
 #workskin .fbc13 .comment .comment::before,
 #workskin .fbc17 .comment .comment::before { display: none; }</code></pre>
 
 <p>This takes away the grey line down the left of a reply.</p>
+
+<h4 id="s29-3-4">29.3.4 Four Photos</h4>
 
 <pre><code>/* four photos in the older looks: one big photo on top, three under it */
 #workskin .fbc13 .photos.four .photo,
@@ -144,11 +161,15 @@
 
 <p>Four photos become one big photo across the top and three smaller squares under it, each a third of the width.</p>
 
+<h4 id="s29-3-5">29.3.5 The Carousel</h4>
+
 <pre><code>/* carousel cards in the older looks: square corners in 2013-16, a little rounding in 2017-19 */
 #workskin .fbc13 .card { border-color: #dddfe2; border-radius: 0; }
 #workskin .fbc17 .card { border-color: #dddfe2; border-radius: 4px; }</code></pre>
 
 <p>The carousel cards get a lighter edge, with square corners in 2013-16 and slightly rounded ones in 2017-19.</p>
+
+<h4 id="s29-3-6">29.3.6 Link Cards</h4>
 
 <pre><code>/* link cards in 2013-16: a white box with a grey edge, and the address in plain grey letters */
 #workskin .fbc13 .link-card { margin: 0 0.6em 0.6em 0.6em; border: 1px solid #d3d6db; background: #ffffff; }

@@ -2,6 +2,8 @@
 
 <!-- contents -->
 
+<p>Twitter/X needs Core 1 and the Twitter/X CSS.</p>
+
 <p>This chapter opens with examples that show every part of the module, so you can copy them into your fic and edit the parts you need. The <strong>Options</strong> boxes show the other things each part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
 
 <h3>Twitter/X Tweets and the Timeline</h3>
@@ -1279,7 +1281,7 @@
 <details>
 <summary>How it works: the top bar and the tabs, piece by piece</summary>
 
-<p><code>header</code>, with the POV character's own picture in <code>tw-me</code> (a profile, a picture in a <code>pfp</code> span with alt text, or initials with a colour, like <code>&lt;span class="tw-me colour5"&gt;SH&lt;/span&gt;</code>) and the X in <code>logo</code>, then the row of tabs in <code>tabs</code>. The picked tab gets <code>on</code>, which makes it dark (or white in dark mode) with a line under it in the same colour. The little down arrow after For you is an empty <code>tw-drop</code> span. After For you and Following come any communities the character has joined, and the <code>add</code> plus sign goes at the end.</p>
+<p>The picture goes in <code>tw-me</code> (a profile, a picture in a <code>pfp</code> span with alt text, or initials with a colour, like <code>&lt;span class="tw-me colour5"&gt;SH&lt;/span&gt;</code>), the X in <code>logo</code>, and the tabs in <code>tabs</code>. The picked tab gets <code>on</code>, which makes it dark (or white in dark mode) with a line under it in the same colour. The little down arrow after For you is an empty <code>tw-drop</code> span. After For you and Following come any communities the character has joined, and the <code>add</code> plus sign goes at the end.</p>
 
 </details>
 
@@ -1723,7 +1725,7 @@
 
 <h4>Sensitive Content Warning</h4>
 
-<p>To cover a tweet's picture with the sensitive content warning, use <code>tw-warn</code>, with the heading in <code>&lt;b&gt;</code>:</p>
+<p>To cover a tweet's picture with the sensitive content warning, use <code>tw-warn</code>, with the heading in <code>&lt;b&gt;</code>, then a line break (<code>&lt;br&gt;</code>) and the rest of the words:</p>
 
 <div class="tw-feed app">
   <div class="app-screen">
@@ -1962,7 +1964,7 @@
 &lt;p class="opt"&gt;Toronto&lt;/p&gt;
 &lt;p class="pollinfo"&gt;179 votes · 13 minutes left&lt;/p&gt;</code></pre>
 
-<p>To show the results, add <code>results</code> to every option, with the words in a <code>tw-bar</code> span and the percentage in a <code>pct</code> span. To show which option your POV character voted for, put a <code>voted</code> tick inside its <code>tw-bar</code>, just after the words. Here they voted Montreal:</p>
+<p>To show the results, add <code>results</code> to every option, with the words in a <code>tw-bar</code> span and the percentage in a <code>pct</code> span. To show which option the POV character voted for, put a <code>voted</code> tick inside its <code>tw-bar</code>, just after the words. Here they voted Montreal:</p>
 
 <div class="tw-feed app">
   <div class="app-screen">
@@ -2254,7 +2256,7 @@
 <details>
 <summary>Options: a simpler tappable poll</summary>
 
-<p>If the reader doesn't need to choose, there's a shorter version, where you decide which option your POV character votes for. Put the open poll in a <code>&lt;summary&gt;</code>, with each option as an <code>opt</code> span, then the results after it, all inside <code>&lt;details class=&quot;vote&quot;&gt;</code>. You decide which option your POV character votes for, and the tick goes there in a <code>voted</code> span, inside the <code>tw-bar</code> just after the words:</p>
+<p>If the reader doesn't need to choose, there's a shorter version, where you decide which option the POV character votes for. Put the open poll in a <code>&lt;summary&gt;</code>, with each option as an <code>opt</code> span, then the results after it, all inside <code>&lt;details class=&quot;vote&quot;&gt;</code>. You decide which option the POV character votes for, and the tick goes there in a <code>voted</code> span, inside the <code>tw-bar</code> just after the words:</p>
 
 <div class="tw-feed">
   <div class="app-screen">

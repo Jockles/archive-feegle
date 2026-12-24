@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=3f42268a" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=037fd06d" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -976,6 +976,8 @@
 
 </details>
 
+<p>The examples also use translations and easter eggs from the core (see <a href="core.html#translations">Hover and Tap Translations</a>).</p>
+
 <h3 id="s26-2">26.2 The Feed</h3>
 
 <p>Facebook posts can sit in the feed, a whole phone screen like the app, as in the feed at the top of the chapter. The feed is an <code>fb-feed app</code> box, with an <code>app-screen</code> box inside it holding the top bar, the "What's on your mind?" box and your posts, and the <code>nav</code> tabs after it. It's optional: without it, each post is a card on its own, like Rose's post with comments.</p>
@@ -1076,7 +1078,7 @@
 
 <h4 id="s26-2-1">26.2.1 Header</h4>
 
-<p>The top bar is a <code>header</code> line: the menu lines, the <code>logo</code>, then the add, search and Messenger buttons on the right. Under it, the <code>fb-composer</code> line is the "What's on your mind?" box, with the picture of whoever's phone it is, here Ilya's, and the photo button:</p>
+<p>The top bar is a <code>header</code> line: the menu lines, the <code>logo</code>, then the add, search and Messenger buttons on the right. Under it, the <code>fb-composer</code> line is the "What's on your mind?" box, with the POV character's picture, here Ilya's, and the photo button:</p>
 
 <div class="mob fb-feed app no-scroll">
   <div class="app-screen">
@@ -1439,7 +1441,7 @@
 
 <pre><code>&lt;p class="photos one video portrait"&gt;&lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat1.jpg" alt="Video: Izzy on the desk, ignoring a hand held out to her"&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
 
-<p>For a video that really plays, put the video's embed code from a site like Vimeo or YouTube in the same line, in place of the <code>photo</code> span. Keep the <strong>whole</strong> <code>src</code> link, plus <code>frameborder</code> and a <code>title</code> that names the video for screen readers. You can leave out the width and height, because the box sets the size. Videos don't get alt text on AO3, so add a video description straight after it (see <a href="core.html#s2-2-6">Video Descriptions</a>):</p>
+<p>For a video that really plays, put the video's embed code (an <code>iframe</code> tag) from a site like Vimeo or YouTube in the same line, in place of the <code>photo</code> span. Keep the <strong>whole</strong> <code>src</code> link, plus <code>frameborder</code> and a <code>title</code> that names the video for screen readers. You can leave <code>width</code>, <code>height</code> and <code>allowfullscreen</code> as the site gives them, or leave them out, because the box sets the size. Videos don't get alt text on AO3, so add a video description straight after it (see <a href="core.html#s2-2-6">Video Descriptions</a>):</p>
 
 <div class="mob fb post">
   <p class="photos one video"><iframe width="560" height="315" src="https://archive.org/embed/all-the-things-she-hockey" frameborder="0" allowfullscreen title="All The Things She Hockey"></iframe></p>
@@ -1839,7 +1841,7 @@
 
 <h4 id="s26-4-3">26.4.3 Messages</h4>
 
-<p>The messages go in a <code>mob-body</code> div. Each one is a <code>msg</code> div, with <code>in</code> for a message the point of view (POV) character got, grey on the left, or <code>out</code> for one they sent, blue on the right. The words go in a <code>&lt;p&gt;</code> inside it, starting with the speaker's name in a <code>hide</code> span, the same as WhatsApp (see <a href="core.html#s2-2-1">Who's Talking</a>):</p>
+<p>The messages go in a <code>mob-body</code> div. Each one is a <code>msg</code> div, with <code>in</code> for a message the point of view (POV) character got, grey on the left, or <code>out</code> for one they sent, blue on the right. The words go in a <code>&lt;p&gt;</code> inside it, starting with the speaker's name in a <code>hide</code> span (see <a href="core.html#s2-2-1">Who's Talking</a>):</p>
 
 <div class="mob fbm">
   <div class="mob-body">
@@ -2060,7 +2062,7 @@
 <details>
 <summary>Options: replying to a photo or video</summary>
 
-<p>A reply to a photo shows a small faded copy of it as the quote. Put the picture in a <code>photo</code> span inside the <code>quote</code>, in place of the words. For a video still, add <code>video</code> to the quote. For a picture described in words, put an <code>img-desc</code> span in the <code>photo</code> span instead of the picture. It's the same as in iMessage and Instagram DMs:</p>
+<p>A reply to a photo shows a small faded copy of it as the quote. Put the picture in a <code>photo</code> span inside the <code>quote</code>, in place of the words. For a video still, add <code>video</code> to the quote. For a picture described in words, put an <code>img-desc</code> span in the <code>photo</code> span instead of the picture:</p>
 
 <div class="mob fbm">
   <div class="mob-body">
@@ -2112,7 +2114,7 @@
 
 <h5 id="s26-4-3-6">26.4.3.6 Voice Messages</h5>
 
-<p>A voice message is a message with <code>voice</code>, holding a play button in <code>play</code>, an empty <code>wave</code> span (the CSS draws the sound bars) and the length in <code>length</code>, the same as in the other chat apps:</p>
+<p>A voice message is a message with <code>voice</code>, holding a play button in <code>play</code>, an empty <code>wave</code> span (the CSS draws the sound bars) and the length in <code>length</code>:</p>
 
 <div class="mob fbm">
   <div class="mob-body">

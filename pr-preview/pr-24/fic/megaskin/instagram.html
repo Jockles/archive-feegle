@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=3f42268a" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=037fd06d" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -144,6 +144,8 @@
   </li>
   <li><a href="#s14-7">14.7 A Part on Its Own</a></li>
 </ul>
+
+<p>Instagram needs Core 1, Core 1.1 (the Instagram part of the core) and the Instagram CSS.</p>
 
 <p>This chapter opens with examples that show every part of the module, so you can copy them into your fic and edit the parts you need. The <strong>Options</strong> boxes show the other things each part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
 
@@ -1833,7 +1835,7 @@
 <details>
 <summary>Names that are too long</summary>
 
-<p>At phone width, a long account name runs off the edge of the post, and the tick drops onto a line of its own. In the app it ends in "…" instead, but AO3 won't let the skin do that for you, so view your chapter at phone width and check the name fits. If it doesn't, swap the handle span for the name typed out, cut short with "…". Keep the picture span, so the picture still comes from the profile. The same goes for both names in a collab post, like Shane's here. The Fic Builder does this for you.</p>
+<p>At phone width, a long account name runs off the edge of the post, and the tick drops onto a line of its own. In the app it ends in "…" instead, but AO3 won't let the skin do that for you, so view your chapter at phone width and check the name fits. If it doesn't, swap the handle span for the name typed out, cut short with "…". Keep the picture span, so the picture still comes from the profile. The same goes for both names in a collab post, like Shane's here. The Fic Builder shortens long names for you.</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
@@ -1882,7 +1884,7 @@
 
 <h4 id="s14-5-3">14.5.3 An Account You Don't Follow</h4>
 
-<p>When the feed suggests a post from an account your POV character doesn't follow, the top line gets a follow button. Put the menu first, then the follow button (<code>follow btn</code>, the same <code>follow</code> as the blue Follow link, with <code>btn</code> added), then the rest of the line as usual:</p>
+<p>When the feed suggests a post from an account the POV character doesn't follow, the top line gets a follow button. Put the menu first, then the follow button (<code>follow btn</code>, the same <code>follow</code> as the blue Follow link, with <code>btn</code> added), then the rest of the line as usual:</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
@@ -2797,7 +2799,7 @@
 <details>
 <summary>Names that are too long</summary>
 
-<p>In the app, a name that's too long for the header ends in "…", but AO3 won't let the skin do that for you. So the name carries on onto a second line instead, with the tick after it. If you want it all on one line, view your chapter at phone width and check the name fits. The Fic Builder does this for you.</p>
+<p>In the app, a name that's too long for the header ends in "…", but AO3 won't let the skin do that for you. So the name carries on onto a second line instead, with the tick after it. If you want it all on one line, view your chapter at phone width and check the name fits. The Fic Builder shortens long names for you.</p>
 
 <p>A name from a profile is filled in by the skin, from the handle span, so you can't shorten it inside the span. Swap the whole handle span for the name typed out, cut short with "…". Keep the picture span, so the picture still comes from the profile. Here's Shane's header with the name from his profile:</p>
 
@@ -3475,7 +3477,7 @@
   &lt;span class="length"&gt;0:09&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>Voice notes are built the same way in every chat app (see <a href="core-css.html#s3-15">Voice Notes</a> in the core CSS). Use <code>out</code> for one your POV character sent, and the play button turns white in the purple bubble.</p>
+<p>Voice messages are built the same way in every chat app (see <a href="core-css.html#s3-15">Voice Messages</a> in the core CSS). Use <code>out</code> for one the POV character sent, and the play button turns white in the purple bubble.</p>
 
 <h4 id="s14-6-13">14.6.13 Calls</h4>
 
@@ -3869,7 +3871,7 @@
   &lt;span&gt;&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>For your POV character's own dots, use <code>out</code> instead of <code>in</code>, and they go on the right in purple:</p>
+<p>For the POV character's own dots, use <code>out</code> instead of <code>in</code>, and they go on the right in purple:</p>
 
 <div class="mob igdm">
   <div class="mob-body">

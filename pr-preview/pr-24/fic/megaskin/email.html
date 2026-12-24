@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=3f42268a" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=037fd06d" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -109,7 +109,10 @@
       <li><a href="#s22-7-2">22.7.2 Outlook Looks</a></li>
     </ul>
   </li>
+  <li><a href="#s22-8">22.8 A Part on Its Own</a></li>
 </ul>
+
+<p>Every kind of email needs Core 1. The plain window needs the Email window CSS, Gmail needs the Gmail CSS, and Hotmail, Yahoo Mail and Outlook each need the Email window CSS and their own.</p>
 
 <p>There are five kinds of email in this chapter: a plain email window that doesn't look like any particular brand, then Gmail, Hotmail, Yahoo Mail and Outlook. Each one is its own module, so you only need the ones you use. Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
 
@@ -1017,7 +1020,7 @@
   <li><code>gm-pfp</code> is the round picture. Without an image it shows initials, and <code>colour1</code> to <code>colour10</code> give it a colour. Give each person the same colour every time.</li>
   <li><code>gm-from</code> is the sender's name. The <code>gm-address</code> span after it is their email address. The phone app doesn't show it, so it's hidden, but keep it in: readers with the workskin off still see it, and you can show it with the CSS (see <a href="email-css.html#s23-4-2-1">Sender Header</a> in the Email CSS chapter).</li>
   <li><code>gm-date</code> is the date and time, straight after the name.</li>
-  <li><code>gm-to</code> is the "to Mom, Ilya" line. Write the names of everyone it went to, with "me" for your point-of-view character - Shane sent this one, so he isn't in it.</li>
+  <li><code>gm-to</code> is the "to Mom, Ilya" line. Write the names of everyone it went to, with "me" for the POV character - Shane sent this one, so he isn't in it.</li>
   <li><code>gm-btns</code> holds the icons on the right: the emoji face, the reply arrow and the three dots. The emoji is optional.</li>
 </ul>
 
@@ -2236,7 +2239,7 @@
 
 <h4 id="s22-5-2">22.5.2 Hotmail Looks</h4>
 
-<p>To change the look, change the class beside <code>mob mail</code>:</p>
+<p>To change the look, change the class beside <code>mob mail</code>. None of the Hotmail looks has a dark mode, because Hotmail never had one:</p>
 
 <pre><code>&lt;div class="mob mail hm07"&gt;</code></pre>
 
@@ -2290,7 +2293,7 @@
   <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
 </div>
 
-<p><code>hm07</code> is Windows Live Hotmail from 2007 to 2012: a pale blue bar, and plain blue buttons. There's no dark mode for this one, because Hotmail never had one.</p>
+<p><code>hm07</code> is Windows Live Hotmail from 2007 to 2012: a pale blue bar, and plain blue buttons.</p>
 
 <div class="mob mail hm07">
   <p class="mail-header"><span>Inbox &#183; Contacts &#183; Calendar</span><span class="hide"> - </span>Windows Live Hotmail</p>
@@ -2812,6 +2815,10 @@
 <pre><code>&lt;div class="mob mail ol18 theme-dark"&gt;</code></pre>
 
 </details>
+
+<h3 id="s22-8">22.8 A Part on Its Own</h3>
+
+<p>You don't need a whole email. One part can sit in the story by itself inside its container (see <a href="core.html#alone">A Part on Its Own</a>, in the Core chapter).</p>
         </div>
       </div>
 

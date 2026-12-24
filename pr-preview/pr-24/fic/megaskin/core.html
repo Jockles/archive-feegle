@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=3f42268a" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=037fd06d" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -84,7 +84,7 @@
       <li><a href="#themes">Light and dark themes</a></li>
     </ul>
   </li>
-  <li><a href="#alone">A part on its own</a>: one comment, one reply or one typing bar, without the rest (<code>loose</code> for a smaller box)</li>
+  <li><a href="#alone">A part on its own</a>: one comment, one reply or one message bar, without the rest (<code>loose</code> for a smaller box)</li>
   <li><a href="#profiles">Character appearances and profiles</a>
     <ul>
       <li><a href="#initials">Initials in a coloured circle</a></li>
@@ -98,7 +98,7 @@
   <li><a href="#fake-links">Links that go nowhere</a> (<code>fake-link</code>)</li>
   <li><a href="#translations">Hover and tap translations</a>, and hidden easter eggs (<code>egg</code>), which also work in ordinary text outside a chat</li>
   <li><a href="#cursor">A flashing cursor</a> (<code>cursor</code>)</li>
-  <li><a href="#together">Putting it together</a>: a chat using both</li>
+  <li><a href="#together">Putting it together</a>: one chat with a picture, an easter egg, a translation and a cursor</li>
 </ul>
 
 <p>Each part starts with the simplest version that works. If you want more, the <strong>Options</strong> boxes show the other things that part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
@@ -128,7 +128,7 @@
   <li><code>gr</code>: a Grindr chat, <code>gr-profile</code>: a Grindr profile, and <code>gr-grid</code>: a grid of people nearby</li>
   <li><code>tw</code>: a Twitter/X post, <code>tw-reply</code>: a reply stacked under it, and <code>tw-feed</code>: a timeline</li>
   <li><code>twdm</code>: Twitter/X direct messages</li>
-  <li><code>twc12</code> and <code>twc16</code>: classic Twitter tweets from 2012-15 and 2016-19, and <code>twc12-feed</code> and <code>twc16-feed</code>: timelines of them</li>
+  <li><code>twc12</code> and <code>twc16</code>: classic Twitter tweets from 2012-15 and 2016-19, and <code>twc12-feed</code> and <code>twc16-feed</code>: timelines of them. These go in place of <code>tw</code>, where the other classic looks are added next to their app's class</li>
   <li><code>ig</code>: an Instagram post, <code>ig-feed</code>: a feed, and <code>igdm</code>: Instagram direct messages</li>
   <li><code>igc12</code> and <code>igc16</code>: classic Instagram from 2012-16 and 2016-20, added next to <code>ig</code> or <code>ig-feed</code></li>
   <li><code>tb</code>: a Tumblr post, and <code>tb-feed</code>: a dashboard</li>
@@ -274,7 +274,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Each button is a <code>stat</code>, with a word for what it counts, like <code>likes</code> or <code>reposts</code>. Those words are the same in every app (only Tumblr says <code>reblogs</code>), so a post can change app too. The icons belong to each app, so change those if you move a post.</p>
+<p>Each button is a <code>stat</code>, with a word for what it counts, like <code>likes</code> or <code>reposts</code>. Those words are the same in every app (only Tumblr says <code>reblogs</code>), so a post can change app too. The word says which button it is, and only some apps use it for anything. The icons belong to each app, so change those if you move a post.</p>
 
 <p>Swap <code>tw</code> for <code>twc12</code>, <code>twc16</code>, <code>ig</code> or <code>tb</code> in a post's container and the whole post changes app. Its words, menu and follow button come with it, even when the new app calls them something else, like an Instagram <code>caption</code> where a tweet has <code>text</code>.</p>
 
@@ -488,7 +488,7 @@
 <details>
 <summary>Options: Discord at full width</summary>
 
-<p>Discord is the only app which looks almost identical on the app and on mobile, so it's the only one that's optimised to work at full width. The original skin that I used as reference from <a href="https://archiveofourown.org/works/42027846">BookKeep</a> defaulted to full width and resized small very smoothly, so I've largely kept their css settings. That said, there may be some parts that still don't quite look right at full width, such as all the gubbins associated with calling that I've added on top of BookKeep's work. There's more detail about all of that in <a href="discord.html">the Discord chapter</a>.</p>
+<p>Discord is the only app which looks almost identical on a computer and on a phone, so it's the only one that's optimised to work at full width. The original skin that I used as reference from <a href="https://archiveofourown.org/works/42027846">BookKeep</a> defaulted to full width and resized small very smoothly, so I've largely kept their css settings. That said, there may be some parts that still don't quite look right at full width, such as all the gubbins associated with calling that I've added on top of BookKeep's work. There's more detail about all of that in <a href="discord.html">the Discord chapter</a>.</p>
 
 <p>Add <code>wide</code> to the container:</p>
 
@@ -1015,7 +1015,7 @@
 
 <h3 id="alone"><span id="s2-4"></span>2.4 A Part on Its Own</h3>
 
-<p>You don't have to build a whole chat or a whole post. Sometimes the story only needs one piece: a single comment, a reply after a bit of prose, a typing bar with a message nobody sent. Any part works by itself, as long as it's inside its app's container. The container is what tells the skin which app it is, and whether it's light or dark.</p>
+<p>You don't have to build a whole chat or a whole post. Sometimes the story only needs one piece: a single comment, a reply after a bit of prose, a message bar with a message nobody sent. Any part works by itself, as long as it's inside its app's container. The container is what tells the skin which app it is, and whether it's light or dark.</p>
 
 <p>Here are two Instagram comments with no post above them:</p>
 
@@ -1045,7 +1045,7 @@
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>You can leave parts out, or put them in a different order, too. A tweet with no name at the top, a caption above its photo, a typing bar above the messages - they all still work. The skin copies the apps, but it's your story, so bend the rules whenever it helps.</p>
+<p>You can leave parts out, or put them in a different order, too. A tweet with no name at the top, a caption above its photo, a message bar above the messages - they all still work. The skin copies the apps, but it's your story, so bend the rules whenever it helps.</p>
 
 <details>
 <summary>Options: a smaller box with loose</summary>
@@ -1525,6 +1525,8 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   </div>
 </div>
 
+<p>The HTML that does it (only the top of each chat is shown):</p>
+
 <pre><code>&lt;div class="mob wa theme-light pov-shane"&gt;
   &lt;p class="mob-header"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="name pfp-ilya"&gt;&lt;span class="hide"&gt;Lily&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;online&lt;/span&gt;&lt;/p&gt;
 
@@ -1659,7 +1661,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 <details>
 <summary>Options: dots that move</summary>
 
-<p>Add <code>animated</code> to the same line and the dots bounce like they do in the app. Nothing inside changes, so you can add it to any typing dots, on <code>in</code> or <code>out</code>, and to Discord's line under the chat box too:</p>
+<p>Add <code>animated</code> to the same line and the dots bounce like they do in the app. Nothing inside changes, so you can add it to any typing dots, on <code>in</code> or <code>out</code>, and to Discord's line under the message bar too:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -1847,7 +1849,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   &lt;span class="photo"&gt;...&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>There's also <code>portrait</code> for one tall photo, <code>tall</code> for the old three-photo layout, a <code>carousel</code> that readers can swipe, videos, and link cards. They're all explained in <a href="facebook.html">Facebook</a> and <a href="reddit.html">Reddit</a>.</p>
+<p>There's also <code>portrait</code> for one tall photo, <code>tall</code> for the old three-photo layout, a <code>carousel</code> that readers can swipe, videos, and link cards. They're all explained in the Facebook chapter, under <a href="facebook.html#s26-3-4">The Photo</a>, and the Reddit chapter, under <a href="reddit.html#s30-3-4">Photos</a>.</p>
 
 <h4 id="s2-7-4">2.7.4 Pictures in Boxes and Circles</h4>
 
@@ -2028,7 +2030,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <p>"<a class="tl" href="#t1"><span class="orig">Diolch yn fawr</span><span class="tltn"><span class="hide"> (</span>Thank you very much<span class="hide">)</span></span></a>," he said.</p>
 
-<p><em>The finished chat looks like this, and here is the full HTML:</em></p>
+<p><em>Here's the full HTML:</em></p>
 
 <pre><code>&lt;p&gt;"&lt;a class="tl" href="#t1"&gt;&lt;span class="orig"&gt;Diolch yn fawr&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;Thank you very much&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;," he said.&lt;/p&gt;</code></pre>
 
@@ -2046,7 +2048,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   </div>
 </div>
 
-<p><em>The finished chat looks like this, and here is the full HTML:</em></p>
+<p><em>Here's the full HTML:</em></p>
 
 <pre><code>&lt;div class="mob imsg"&gt;
   &lt;p class="mob-header"&gt;Howell&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage&lt;/span&gt;&lt;/p&gt;
@@ -2066,7 +2068,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   <p class="text"><a class="tl" href="#t3"><span class="orig">Bore da</span><span class="tltn"><span class="hide"> (</span>Good morning<span class="hide">)</span></span></a>! I am learning Welsh now. Do not ask why.</p>
 </div>
 
-<p><em>The finished chat looks like this, and here is the full HTML:</em></p>
+<p><em>Here's the full HTML:</em></p>
 
 <pre><code>&lt;div class="mob tw post"&gt;
   &lt;p class="top"&gt;
@@ -2157,7 +2159,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <h3 id="cursor"><span id="s2-10"></span>2.10 A Flashing Cursor</h3>
 
-<p>For a message someone's still writing, put a <code>cursor</code> span straight after the last word, with a typed <code>|</code> inside it. It shows up as a flashing cursor, in any app - in a typing bar, a draft, a half-written comment, wherever. It's black in light chats and white in dark ones. The typed line only shows for readers with the workskin switched off:</p>
+<p>For a message someone's still writing, put a <code>cursor</code> span straight after the last word, with a typed <code>|</code> inside it. It shows up as a flashing cursor, in any app - in a message bar, a draft, a half-written comment, wherever. It's black in light chats and white in dark ones. The typed line only shows for readers with the workskin switched off:</p>
 
 <div class="mob imsg">
   <p class="footer">
@@ -2173,7 +2175,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The bit that matters is just <code>&lt;span class="cursor"&gt;|&lt;/span&gt;</code> - the rest is iMessage's typing bar, from the iMessage chapter.</p>
+<p>The bit that matters is just <code>&lt;span class="cursor"&gt;|&lt;/span&gt;</code> - the rest is iMessage's message bar, from the iMessage chapter.</p>
 
 <h3 id="together"><span id="s2-11"></span>2.11 Putting It Together</h3>
 
@@ -2198,7 +2200,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   </p>
 </div>
 
-<p><em>The finished chat looks like this, and here is the full HTML:</em></p>
+<p><em>Here's the full HTML:</em></p>
 
 <pre><code>&lt;div class="mob twdm"&gt;
   &lt;p class="mob-header"&gt;
@@ -2221,7 +2223,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>That's all of the HTML for the themes, translations and extras. The CSS behind them is the core of the workskin - the part every module needs - and the CSS chapter after this one explains how it all works.</p>
+<p>That's all of the HTML every app shares. The CSS behind them is the core of the workskin - the part every module needs - and the CSS chapter after this one explains how it all works.</p>
         </div>
       </div>
 

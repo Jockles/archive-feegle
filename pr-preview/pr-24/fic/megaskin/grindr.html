@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=3f42268a" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=037fd06d" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -68,7 +68,7 @@
       <div class="fic">
         <h3 class="chapter-title">Chapter 8: Grindr</h3>
         <div id="workskin">
-<p>This chapter is Grindr's phone app as it looks now: a chat, someone's profile, and the grid of people nearby. Grindr is always dark, so there's no light theme to pick. It needs the Grindr CSS and the core.</p>
+<p>This chapter is Grindr's phone app as it looks now: a chat, someone's profile, and the grid of people nearby. Grindr is always dark, so there's no light theme to pick. It needs Core 1 and the Grindr CSS.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
@@ -102,6 +102,7 @@
       <li><a href="#s8-4-3">8.4.3 Boost and the Buttons Along the Bottom</a></li>
     </ul>
   </li>
+  <li><a href="#s8-5">8.5 A Part on Its Own</a></li>
 </ul>
 
 <p>This chapter opens with examples that show every part of the module, so you can copy them into your fic and edit the parts you need. The <strong>Options</strong> boxes show the other things each part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
@@ -536,7 +537,7 @@
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>For the real video, put the video's embed code, or a <code>video</code> tag with <code>controls</code>, in the <code>photos one video</code> line in place of the <code>photo</code> span. It plays at 16:9, as wide as the widest message, with no play button over it, because the video has its own. Add a <code>video-desc</code> line after it, inside the message, saying what's in it, for readers who can't play it (see <a href="core.html#s2-2-6">Video Descriptions</a>):</p>
+<p>For the real video, put the video's embed code, or a <code>video</code> tag with <code>controls</code>, in the <code>photos one video</code> line in place of the <code>photo</code> span. Most video sites give you the embed code under Share, then Embed. Keep the whole <code>src</code> link. It plays at 16:9, as wide as the widest message, with no play button over it, because the video has its own. Add a <code>video-desc</code> line after it, inside the message, saying what's in it, for readers who can't play it (see <a href="core.html#s2-2-6">Video Descriptions</a>):</p>
 
 <pre><code>&lt;div class="msg out gallery"&gt;
   &lt;p class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt;&lt;/p&gt;
@@ -785,6 +786,24 @@
 
 <pre><code>&lt;p class="gr-boost"&gt;&lt;span class="ic ic-gr-boost"&gt;&amp;#9889;&lt;/span&gt;&lt;/p&gt;
 &lt;p class="nav"&gt;&lt;span class="ic ic-gr-star"&gt;&amp;#9733;&lt;/span&gt;&lt;span class="ic ic-gr-mask on"&gt;&amp;#127917;&lt;/span&gt;&lt;span class="ic ic-gr-chat"&gt;&amp;#128172;&lt;/span&gt;&lt;span class="ic ic-gr-xtra"&gt;XTRA&lt;/span&gt;&lt;/p&gt;</code></pre>
+
+<h3 id="s8-5">8.5 A Part on Its Own</h3>
+
+<p>You don't need a whole chat. Any part works by itself inside its container. Here's one bubble in a small box, using <code>loose</code>:</p>
+
+<div class="mob gr loose">
+  <div class="msg in tail">
+    <p><span class="hide"><em>Luca:</em> </span>lol are you watching me right now</p>
+  </div>
+</div>
+
+<pre><code>&lt;div class="mob gr loose"&gt;
+  &lt;div class="msg in tail"&gt;
+    &lt;p&gt;&lt;span class="hide"&gt;&lt;em&gt;Luca:&lt;/em&gt; &lt;/span&gt;lol are you watching me right now&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<p>There's more on this in <a href="core.html#alone">A Part on Its Own</a>, in the Core chapter.</p>
         </div>
       </div>
 

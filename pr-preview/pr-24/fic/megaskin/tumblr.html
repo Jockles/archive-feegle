@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=3f42268a" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=037fd06d" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -119,6 +119,8 @@
   </li>
   <li><a href="#s18-6">18.6 A Part on Its Own</a></li>
 </ul>
+
+<p>Tumblr needs Core 1, Core 1.2 (the Tumblr part of the core) and the Tumblr CSS.</p>
 
 <p>This chapter opens with examples that show every part of the module, so you can copy them into your fic and edit the parts you need. The <strong>Options</strong> boxes show the other things each part can do, and the <strong>How it works</strong> boxes explain what each bit of the code is for.</p>
 
@@ -1117,7 +1119,7 @@
 
 <h4 id="s18-2-1">18.2.1 Header</h4>
 
-<p>The top bar is a <code>header</code> line with the logo and the shop button. Under it, the <code>tabs</code> line has the three tabs and the filter button, with <code>on</code> on the tab that's picked. Tumblr Premium is dead and I have killed it, so it's not in the skin:</p>
+<p>The top bar is a <code>header</code> line with the <code>logo</code> and the shop button, an <code>icon</code> span. Under it, the <code>tabs</code> line has the three tabs, each a <code>tab</code> span, and the filter button, with <code>on</code> on the tab that's picked. Tumblr Premium is dead and I have killed it, so it's not in the skin:</p>
 
 <div class="tb-feed app">
   <div class="app-screen">
@@ -1868,7 +1870,7 @@
 
 <h4 id="s18-3-6">18.3.6 Chat Posts</h4>
 
-<p>A chat post is a block of dialogue in a typewriter font. Each line is its own paragraph, with the speaker's name in <code>&lt;b&gt;</code>:</p>
+<p>A chat post is a <code>tb-chat</code> box: a block of dialogue in a typewriter font. Each line is its own paragraph, with the speaker's name in <code>&lt;b&gt;</code>:</p>
 
 <div class="mob tb post">
   <div class="text">
@@ -2051,14 +2053,14 @@
   &lt;p class="pollinfo"&gt;Final result from 4,813 votes&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>For a finished poll that your POV character voted on while it was live, put a <code>voted</code> span on their option in the results too.</p>
+<p>For a finished poll that the POV character voted on while it was live, put a <code>voted</code> span on their option in the results too.</p>
 
 </details>
 
 <details>
 <summary>Options: a simpler tappable poll</summary>
 
-<p>If the reader doesn't need to choose, there's a shorter version: it starts with blank boxes, and tapping it votes and shows the results, with the voter's picture on their option. Put the open poll in a <code>&lt;summary&gt;</code>, with each option as an <code>opt</code> span, then the results after it, all inside <code>&lt;details class=&quot;vote&quot;&gt;</code>. You decide which option your POV character votes for, and their picture goes there in a <code>voted</code> span, with a <code>pfp</code> span inside like any other picture. Tap this one to vote as Luca:</p>
+<p>If the reader doesn't need to choose, there's a shorter version: it starts with blank boxes, and tapping it votes and shows the results, with the voter's picture on their option. Put the open poll in a <code>&lt;summary&gt;</code>, with each option as an <code>opt</code> span, then the results after it, all inside <code>&lt;details class=&quot;vote&quot;&gt;</code>. You decide which option the POV character votes for, and their picture goes there in a <code>voted</code> span, with a <code>pfp</code> span inside like any other picture. Tap this one to vote as Luca:</p>
 
 <div class="mob tb post">
   <div class="text">
@@ -2431,7 +2433,7 @@
 <details>
 <summary>Options: changing the ten colours</summary>
 
-<p>The colours for <code>colour1</code> to <code>colour10</code> are set once in the core CSS and shared with every app, so you can change them there. You can't use HTML to set a custom colour, so by having some presets in the workskin you have a little palette available to you so you never have to mess with the CSS. <a href="core-css.html#s3-20"><em>The Ten Colours</em></a> shows you how you can edit or add to this list if you want to have your own palette of colours. If you're using the Fic Builder, it only has the 10 built in colours.</p>
+<p>The colours for <code>colour1</code> to <code>colour10</code> are set once in the core CSS and shared with every app, so you can change them there. AO3 doesn't let HTML set a colour, so the skin has ten ready-made ones to pick from. <a href="core-css.html#s3-20"><em>The Ten Colours</em></a> shows you how you can edit or add to this list if you want to have your own palette of colours. The Fic Builder offers the ten built-in colours only.</p>
 
 </details>
 
