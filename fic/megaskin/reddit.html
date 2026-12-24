@@ -655,7 +655,7 @@
 
 <h4 id="s31-2-1">31.2.1 Header</h4>
 
-<p>The bar at the top has the X to close the thread, then the subreddit's name and how many people are reading it, with a green dot. Then the search, filter and menu buttons, and the picture of whoever's reading:</p>
+<p>The bar at the top has the X to close the thread, then the subreddit's name in <code>rd-sub</code> and how many people are reading it in <code>rd-here</code>, with a green dot. Then the search, filter and menu buttons, and the picture of whoever's reading:</p>
 
 <pre><code>&lt;p class="header"&gt;
   &lt;span class="ic ic-close"&gt;&amp;#10005;&lt;/span&gt;
@@ -1000,7 +1000,7 @@
   &lt;p class="stat share"&gt;&lt;span class="ic ic-share"&gt;&amp;#8618;&lt;/span&gt;&lt;span class="hide"&gt; Share&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The votes are a <code>div</code> with <code>tog</code> on it, holding a <code>details</code> for each arrow, then the number. The <code>off</code> number shows before a click, <code>plus</code> after an upvote and <code>rd-minus</code> after a downvote, so make <code>plus</code> a vote higher and <code>rd-minus</code> a vote lower.</p>
+<p>The votes are a <code>div</code> with <code>tog</code> on it, holding a <code>details</code> for each arrow, <code>rd-up</code> and <code>rd-down</code>, then the number. The <code>off</code> number shows before a click, <code>plus</code> after an upvote and <code>rd-minus</code> after a downvote, so make <code>plus</code> a vote higher and <code>rd-minus</code> a vote lower.</p>
 
 <p><strong>Remember to set all three numbers yourself.</strong> The skin can't do maths, so when you change the count, change the <code>plus</code> and <code>rd-minus</code> numbers too. They're the last two spans in the <code>count</code> line: above, 892 is <code>off</code>, 893 is <code>plus</code> (one more) and 891 is <code>rd-minus</code> (one less). A post on 0 has a <code>rd-minus</code> of -1, because votes can go below zero.</p>
 
@@ -1041,7 +1041,7 @@
 
 <h4 id="s31-4-1">31.4.1 A Comment</h4>
 
-<p>A comment has three parts: the <code>top</code> line with the picture, the name and the time, the <code>main</code> words, and the <code>bottom</code> row with the &#8942; menu, Reply, the award button and the votes. The hidden space after the picture, the hidden dot between the name and the time, and the hidden "replying to" line on a reply are all for readers with the work skin off, so they can still follow who said what. The picture is an <code>avatar</code> circle, like everywhere else: initials with a colour, a picture in a <code>pfp</code> span with alt text, or a profile (see <a href="core.html#profiles">Character Appearances and Profiles</a>):</p>
+<p>A comment has three parts: the <code>top</code> line with the picture, the name (a <code>handle</code> span inside <code>who</code>) and the time, the <code>main</code> words, and the <code>bottom</code> row with the &#8942; menu, Reply, the award button and the votes. The hidden space after the picture, the hidden dot between the name and the time, and the hidden "replying to" line on a reply are all for readers with the work skin off, so they can still follow who said what. The picture is an <code>avatar</code> circle, like everywhere else: initials with a colour, a picture in a <code>pfp</code> span with alt text, or a profile (see <a href="core.html#profiles">Character Appearances and Profiles</a>):</p>
 
 <div class="mob rd">
   <div class="comment">
