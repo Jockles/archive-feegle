@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=037fd06d" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=d752f2d4" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -1088,7 +1088,7 @@
 <details>
 <summary>Options: a character with a profile</summary>
 
-<p><strong>A character with a profile:</strong> put their profile in the circle and a name span in <code>chat-name</code>, with the name typed inside it in a <code>hide</code> span for readers with the workskin off. Then both come from the profile, they're the same in every chat, and they change to whatever the point of view (POV) character has them saved as (see <a href="core.html#s2-5-3-2">Their Phone</a>):</p>
+<p><strong>A character with a profile:</strong> put their profile in the circle and a name span in <code>chat-name</code>, with the name typed inside it in a <code>hide</code> span for readers with the work skin off. Then both come from the profile, they're the same in every chat, and they change to whatever the point of view (POV) character has them saved as (see <a href="core.html#s2-5-3-2">Their Phone</a>):</p>
 
 <div class="mob wa pov-shane">
   <p class="mob-header">
@@ -1129,7 +1129,7 @@
 
 <pre><code>&lt;p class="mob-header unsaved"&gt;&lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span class="chat-name"&gt;&lt;span class="wa-no pfp-rose"&gt;&lt;span class="hide"&gt;+1 613 555 0142&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;online&lt;/span&gt;&lt;span class="btns"&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
 
-<p>With the workskin off it reads "Profile picture, +1 613 555 0142 - online". A one-to-one chat has no names on the messages, so the header is the only place it shows. The line under the number is up to you. It can say "online", "last seen", or "~ " and a name span, the same as on a group message. Or leave out the hidden " - " and the status span, and the number is all the header shows.</p>
+<p>With the work skin off it reads "Profile picture, +1 613 555 0142 - online". A one-to-one chat has no names on the messages, so the header is the only place it shows. The line under the number is up to you. It can say "online", "last seen", or "~ " and a name span, the same as on a group message. Or leave out the hidden " - " and the status span, and the number is all the header shows.</p>
 
 <p>Once the number's saved, go back to the header with their name in it, above. Their quotes and typing dots follow the same choice: "~ Rose" while unsaved, and their saved name after.</p>
 
@@ -1167,7 +1167,7 @@
 <details>
 <summary>How it works: the parts of the header</summary>
 
-<p>The parts go in this order: the back arrow (<code>back</code>), the picture (<code>avatar</code>), the name (<code>chat-name</code>), the status line (a plain span) and the icons (<code>btns</code>). Leave out any you don't want. The hidden " - " after the name keeps the name and the status apart for readers with the workskin off. If the name or the status is too long, the workskin cuts it short with "..." for you.</p>
+<p>The parts go in this order: the back arrow (<code>back</code>), the picture (<code>avatar</code>), the name (<code>chat-name</code>), the status line (a plain span) and the icons (<code>btns</code>). Leave out any you don't want. The hidden " - " after the name keeps the name and the status apart for readers with the work skin off. If the name or the status is too long, the work skin cuts it short with "..." for you.</p>
 
 <p>The picture is the same <code>avatar</code> circle as in group messages, so it shows initials, and <code>colour1</code> to <code>colour10</code> work here too. An uploaded picture works as well, in a <code>pfp</code> span (see <a href="whatsapp.html#s6-6-4">Uploading a Profile Pic</a>).</p>
 
@@ -1334,7 +1334,7 @@
 <details>
 <summary>Options: all the backgrounds you can pick</summary>
 
-<p>Every chat starts with WhatsApp's own doodle wallpaper, in its light or dark version to match the theme. The other backgrounds that come with the workskin are:</p>
+<p>Every chat starts with WhatsApp's own doodle wallpaper, in its light or dark version to match the theme. The other backgrounds that come with the work skin are:</p>
 
 <ul>
   <li>Plain colours: <code>bg-beige</code> (WhatsApp's colour without the doodles), <code>bg-white</code>, <code>bg-sage</code>, <code>bg-sky</code>, <code>bg-blush</code>, <code>bg-lilac</code>, <code>bg-slate</code>, <code>bg-navy</code>, <code>bg-forest</code>, <code>bg-plum</code>, <code>bg-black</code></li>
@@ -1527,7 +1527,7 @@
 
 <h5 id="s6-2-3-2">6.2.3.2 Typing Dots</h5>
 
-<p>The three dots that show someone is typing are a message with three empty spans in it, so they belong to whoever is typing. Add <code>typing-indicator</code> to a message from them. It gets the same bubble as their messages, tail and all, just shrunk to fit the dots. The hidden words say who it is for readers with the workskin off:</p>
+<p>The three dots that show someone is typing are a message with three empty spans in it, so they belong to whoever is typing. Add <code>typing-indicator</code> to a message from them. It gets the same bubble as their messages, tail and all, just shrunk to fit the dots. The hidden words say who it is for readers with the work skin off:</p>
 
 <div class="mob wa pov-shane">
   <div class="mob-body">
@@ -1635,12 +1635,12 @@
 
 <ul>
   <li><code>&lt;div class=&quot;msg in tail&quot;&gt;</code> - the bubble, with everything inside it.</li>
-  <li><code>&lt;span class=&quot;hide&quot;&gt;&lt;em&gt;Lily:&lt;/em&gt; &lt;/span&gt;</code> - <strong>only for readers with the workskin off.</strong> It goes at the start of the first paragraph, straight before the message. With the workskin on, the colour and side of the bubble show who's talking. With it off, they don't - and in a one-to-one chat there's no name shown anywhere else - so this label is how those readers know who sent it.</li>
+  <li><code>&lt;span class=&quot;hide&quot;&gt;&lt;em&gt;Lily:&lt;/em&gt; &lt;/span&gt;</code> - <strong>only for readers with the work skin off.</strong> It goes at the start of the first paragraph, straight before the message. With the work skin on, the colour and side of the bubble show who's talking. With it off, they don't - and in a one-to-one chat there's no name shown anywhere else - so this label is how those readers know who sent it.</li>
   <li><code>you are still awake?</code> - the message itself.</li>
   <li><code>&lt;p class=&quot;time&quot;&gt;23:41&lt;/p&gt;</code> - the time, which shows either way.</li>
 </ul>
 
-<p>With the workskin off, this reads:</p>
+<p>With the work skin off, this reads:</p>
 
 <blockquote>
   <p><em>Lily:</em> you are still awake?</p>
@@ -1653,7 +1653,7 @@
 
 <h4 id="s6-3-2">6.3.2 Date Pills</h4>
 
-<p>The little pill with the date on it (white in light mode, dark grey in dark mode) uses the same <code>mob-sys</code> line as iMessage - in WhatsApp, the workskin turns it into a pill for you:</p>
+<p>The little pill with the date on it (white in light mode, dark grey in dark mode) uses the same <code>mob-sys</code> line as iMessage - in WhatsApp, the work skin turns it into a pill for you:</p>
 
 <div class="mob wa pov-shane">
   <div class="mob-body">
@@ -1681,7 +1681,7 @@
   &lt;p class="time"&gt;23:42 &lt;span class="wa-read ic ic-read"&gt;✓✓&lt;/span&gt;&lt;span class="hide"&gt; Read&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The ticks turn blue. The <code>hide</code> span straight after them says " Read" for readers with the workskin off, so they see "23:42 ✓✓ Read".</p>
+<p>The ticks turn blue. The <code>hide</code> span straight after them says " Read" for readers with the work skin off, so they see "23:42 ✓✓ Read".</p>
 
 <details>
 <summary>Options: one grey tick or two</summary>
@@ -1722,7 +1722,7 @@
   &lt;p class="time"&gt;10:07 &lt;span class="ic ic-sent"&gt;✓&lt;/span&gt;&lt;span class="hide"&gt; Sent&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Each tick has its own hidden word straight after it, " Delivered" or " Sent", the same as " Read", so readers with the workskin off see "10:05 ✓✓ Delivered" and "10:07 ✓ Sent".</p>
+<p>Each tick has its own hidden word straight after it, " Delivered" or " Sent", the same as " Read", so readers with the work skin off see "10:05 ✓✓ Delivered" and "10:07 ✓ Sent".</p>
 
 </details>
 
@@ -1863,7 +1863,7 @@
 <details>
 <summary>How it works: the hidden words in a quote</summary>
 
-<p>The three <code>hide</code> spans are for readers with the workskin off: <code>[Replying to </code> before the name, a colon after it, and <code>]</code> at the end, so the quote reads "[Replying to Lily: TELL ME EVERYTHING]" and nobody thinks Lily has just sent it again.</p>
+<p>The three <code>hide</code> spans are for readers with the work skin off: <code>[Replying to </code> before the name, a colon after it, and <code>]</code> at the end, so the quote reads "[Replying to Lily: TELL ME EVERYTHING]" and nobody thinks Lily has just sent it again.</p>
 
 </details>
 
@@ -1930,7 +1930,7 @@
 &lt;/div&gt;
 &lt;p class="reacts out"&gt;&lt;span class="hide"&gt;[Reactions: &lt;/span&gt;❤️ 😂 &lt;span class="count"&gt;3&lt;/span&gt;&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;</code></pre>
 
-<p>That one reads "[Reactions: &#10084;&#65039; &#128514; 3]" with the workskin off.</p>
+<p>That one reads "[Reactions: &#10084;&#65039; &#128514; 3]" with the work skin off.</p>
 
 </details>
 
@@ -1964,7 +1964,7 @@
 <details>
 <summary>How it works: the hidden words round a reaction</summary>
 
-<p>The two <code>hide</code> spans - <code>[Reactions: </code> before the emoji and <code>]</code> after it - are <strong>only for readers with the workskin off</strong>. Without them, those readers would get a stray emoji under the message. With them, it reads "[Reactions: &#10084;&#65039;]".</p>
+<p>The two <code>hide</code> spans - <code>[Reactions: </code> before the emoji and <code>]</code> after it - are <strong>only for readers with the work skin off</strong>. Without them, those readers would get a stray emoji under the message. With them, it reads "[Reactions: &#10084;&#65039;]".</p>
 
 </details>
 
@@ -2069,7 +2069,7 @@
 <details>
 <summary>Options: the picture on the card, and cards in a group chat</summary>
 
-<p>The picture is an <code>avatar</code>, the same as the pictures in a group chat, so it can be a profile, like <code>&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;</code>, initials with a colour (like Jackie's here), or an uploaded picture (see <a href="whatsapp.html#s6-6-3">Profile Pictures in Groups</a>). In a group chat, the sender's <code>who</code> line goes first, like Hayden's here. In a one-to-one chat there's no name line, so start the card with a <code>hide</code> paragraph holding the sender's name for readers with the workskin off, like a shared link: <code>&lt;p class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt;&lt;/p&gt;</code>.</p>
+<p>The picture is an <code>avatar</code>, the same as the pictures in a group chat, so it can be a profile, like <code>&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;</code>, initials with a colour (like Jackie's here), or an uploaded picture (see <a href="whatsapp.html#s6-6-3">Profile Pictures in Groups</a>). In a group chat, the sender's <code>who</code> line goes first, like Hayden's here. In a one-to-one chat there's no name line, so start the card with a <code>hide</code> paragraph holding the sender's name for readers with the work skin off, like a shared link: <code>&lt;p class="hide"&gt;&lt;em&gt;Lily:&lt;/em&gt;&lt;/p&gt;</code>.</p>
 
 </details>
 
@@ -2130,14 +2130,14 @@
 
 </details>
 
-<p>In a group chat, say who called in a <code>hide</code> span straight after the <code>&lt;b&gt;</code>, inside the same line, so readers with the workskin off still know who it was: <code>&lt;p&gt;&lt;b&gt;Missed voice call&lt;/b&gt;&lt;span class="hide"&gt; from Hayden&lt;/span&gt;&lt;/p&gt;</code>. There's one in the group chat at the top of the chapter. A one-to-one chat doesn't need it.</p>
+<p>In a group chat, say who called in a <code>hide</code> span straight after the <code>&lt;b&gt;</code>, inside the same line, so readers with the work skin off still know who it was: <code>&lt;p&gt;&lt;b&gt;Missed voice call&lt;/b&gt;&lt;span class="hide"&gt; from Hayden&lt;/span&gt;&lt;/p&gt;</code>. There's one in the group chat at the top of the chapter. A one-to-one chat doesn't need it.</p>
 
 <details>
 <summary>How it works: the typed symbol and the lines</summary>
 
 <ul>
   <li>The typed symbol inside the icon (&#128222; for a voice call, &#127909; for a video call) is what shows if you take the icons out of your skin.</li>
-  <li>Each part is on its own line, so readers with the workskin off see the call as short lines: "&#128222;", "Voice call", "44 secs", "09:47". A call has no words from anyone, so it doesn't need a hidden name at the start. In a group chat, the hidden "from" after the title says who called.</li>
+  <li>Each part is on its own line, so readers with the work skin off see the call as short lines: "&#128222;", "Voice call", "44 secs", "09:47". A call has no words from anyone, so it doesn't need a hidden name at the start. In a group chat, the hidden "from" after the title says who called.</li>
 </ul>
 
 </details>
@@ -2482,7 +2482,7 @@
   &lt;p class="time"&gt;14:13&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The <code>video-desc</code> paragraph after the video is its description, for screen readers and for anyone reading with the workskin off - see <a href="core.html#s2-2-6">Video Descriptions</a>.</p>
+<p>The <code>video-desc</code> paragraph after the video is its description, for screen readers and for anyone reading with the work skin off - see <a href="core.html#s2-2-6">Video Descriptions</a>.</p>
 
 <p>To write a message under the card in the same bubble, like Lily's here, add a <code>caption</code> paragraph after the card, before the time. It works under any link card, with or without a video.</p>
 
@@ -2593,7 +2593,7 @@
 <details>
 <summary>How it works: the hidden colon</summary>
 
-<p>The <code>who</code> name shows at the top of the bubble whether the workskin is on or off, so it doesn't need a hidden label - just the hidden colon after it (<code>&lt;span class=&quot;hide&quot;&gt;:&lt;/span&gt;</code>), so it reads "Hayden:" followed by the message. The POV character's messages have no <code>who</code> line, so they keep the full hidden label.</p>
+<p>The <code>who</code> name shows at the top of the bubble whether the work skin is on or off, so it doesn't need a hidden label - just the hidden colon after it (<code>&lt;span class=&quot;hide&quot;&gt;:&lt;/span&gt;</code>), so it reads "Hayden:" followed by the message. The POV character's messages have no <code>who</code> line, so they keep the full hidden label.</p>
 
 </details>
 
@@ -2632,7 +2632,7 @@
 <details>
 <summary>Options: a number from a profile, and saving it partway</summary>
 
-<p>If the character has a profile with a WhatsApp number in it (see <a href="building-a-profile.html#app-settings">Building a Profile</a>), the number, their own WhatsApp name and their picture can all come from it. Add <code>unsaved</code> to the <code>avatar</code> and to the <code>who</code> line, then put the <code>~</code>, a name span and a <code>wa-no</code> span with their profile on it. Type the name and number in <code>hide</code> spans for readers with the workskin off:</p>
+<p>If the character has a profile with a WhatsApp number in it (see <a href="building-a-profile.html#app-settings">Building a Profile</a>), the number, their own WhatsApp name and their picture can all come from it. Add <code>unsaved</code> to the <code>avatar</code> and to the <code>who</code> line, then put the <code>~</code>, a name span and a <code>wa-no</code> span with their profile on it. Type the name and number in <code>hide</code> spans for readers with the work skin off:</p>
 
 <div class="mob wa pov-ilya">
   <div class="mob-body">
@@ -2658,7 +2658,7 @@
 
 <p>Unsaved is always something you choose. Without it, a character shows as saved, under the name and picture from their profile, even if the POV character has no "Saved as" line for them.</p>
 
-<p><code>unsaved</code> shows the name and picture they picked for themselves, even on a phone where they're saved as something else, because this phone hasn't saved them yet. With the workskin off it reads "~ Rose +1 613 555 0142:".</p>
+<p><code>unsaved</code> shows the name and picture they picked for themselves, even on a phone where they're saved as something else, because this phone hasn't saved them yet. With the work skin off it reads "~ Rose +1 613 555 0142:".</p>
 
 <p>It goes on each message, so a chat can start unsaved and get saved partway through. From the message where the point of view (POV) character has saved the number, leave <code>unsaved</code> and the number off, and the name and picture go back to how the POV character has them saved:</p>
 
@@ -2897,7 +2897,7 @@
 </details>
 
 <ul>
-  <li>The name is typed, so it shows whether the workskin is on or off. The hidden colon after it is all it needs.</li>
+  <li>The name is typed, so it shows whether the work skin is on or off. The hidden colon after it is all it needs.</li>
   <li>A wide picture needs <code>class=&quot;landscape&quot;</code> on the picture tag, like Ash's, or it won't fill its circle.</li>
   <li>The same picture tag works in the header's <code>avatar</code>, for a one-to-one chat with someone who doesn't have a profile.</li>
 </ul>

@@ -310,7 +310,7 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Classic Twitter: a 2012-15 timeline",
+    label: "Classic Twitter 2012-15: a timeline",
     cast: [{"name":"Luca","profile":"luca"},{"name":"Stan","profile":"stan"},{"name":"Jack Zimmerman","profile":"zim"},{"name":"Rose","profile":"rose"},{"name":"Bears Fans For Rozanov Forever And Ever","colour":"6","showInitials":true,"handle":"BearsForRozanov"}],
     chat: {"type":"twfeed","pov":"Stan","bar":"none","era":"tw2012","twcBird":true,"twcNav":true,"altPics":"Luca: juniors","grpTop":true,"grpMore":true},
     msgs: [
@@ -322,7 +322,7 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Classic Twitter: a 2012-15 tweet and its replies",
+    label: "Classic Twitter 2012-15: a tweet and its replies",
     cast: [{"name":"Stan","profile":"stan"},{"name":"Jack Zimmerman","profile":"zim"},{"name":"Ilya","profile":"ilya"}],
     chat: {"type":"twthread","pov":"Stan","barText":"Reply to Ilya","era":"tw2012","app":"app","twcBird":false,"twcNav":true,"altPics":""},
     msgs: [
@@ -333,7 +333,7 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Classic Twitter: a 2016-19 timeline",
+    label: "Classic Twitter 2016-19: a timeline",
     cast: [{"name":"Luca","profile":"luca"},{"name":"Stan","profile":"stan"},{"name":"Jack Zimmerman","profile":"zim"},{"name":"Holster","profile":"holster"},{"name":"Rose","profile":"rose"},{"name":"Shane","profile":"shane"},{"name":"Montreal Sports Desk","colour":"4","showInitials":true,"handle":"MTLSportsDesk"}],
     chat: {"type":"twfeed","pov":"Shane","bar":"none","badge":"3","era":"tw2016","twcBird":false,"twcNav":true,"picDesc":"","altPics":"Luca: juniors"},
     msgs: [
@@ -346,7 +346,7 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Classic Twitter: a 2016-19 tweet and its replies",
+    label: "Classic Twitter 2016-19: a tweet and its replies",
     cast: [{"name":"Stan","profile":"stan"},{"name":"Jack Zimmerman","profile":"zim"},{"name":"Holster","profile":"holster"},{"name":"Ilya","profile":"ilya"}],
     chat: {"type":"twthread","pov":"Stan","badge":"3","era":"tw2016","app":"app","twcBird":false,"twcNav":true,"altPics":""},
     msgs: [
@@ -439,7 +439,7 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Classic Instagram: a 2012-16 feed",
+    label: "Classic Instagram 2012-16: a feed",
     cast: [{"name":"Shane","profile":"shane"},{"name":"Ilya","profile":"ilya"},{"name":"zuerich.katzen","colour":"4","initials":"ZK","showInitials":true}],
     chat: {"type":"igfeed","pov":"","era":"igc12","igStories":false,"myStory":false,"igNav":true,"igTab":0,"igAdd":false,"igSearch":false,"igScript":false,"igAppIcon":false,"igIcon":"inbox","altPics":"","grpTop":true,"grpNav":true,"grpMore":false},
     msgs: [
@@ -450,7 +450,7 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Classic Instagram: a 2016-20 feed",
+    label: "Classic Instagram 2016-20: a feed",
     cast: [{"name":"Hayden","profile":"hayden"},{"name":"Rose","profile":"rose"},{"name":"Shane","profile":"shane"},{"name":"Ilya","profile":"ilya"}],
     chat: {"type":"igfeed","pov":"Ilya","era":"igc16","stories":"Rose\nShane\nHayden","igNav":true,"igTab":0,"igAdd":false,"igSearch":false,"igScript":false,"igAppIcon":false,"igIcon":"inbox","altPics":"","grpTop":true,"grpNav":true,"grpStories":true},
     msgs: [
@@ -688,7 +688,7 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Classic Facebook: a feed",
+    label: "Classic Facebook 2013-16: a feed",
     cast: [{"name":"Yuna","profile":"yuna"},{"name":"Hayden","profile":"hayden"},{"name":"Rose","profile":"rose"},{"name":"Shane","profile":"shane"},{"name":"Ilya","profile":"ilya"}],
     chat: {"type":"fbfeed","pov":"Shane","fbLook":"fbc13","fbTab":"0","altPics":""},
     msgs: [
@@ -701,7 +701,7 @@ window.FB_EXAMPLES = [
     ]
   },
   {
-    label: "Classic Facebook: a post",
+    label: "Classic Facebook 2017-19: a post",
     cast: [{"name":"Rose","profile":"rose"},{"name":"Shane","profile":"shane"},{"name":"Ilya","profile":"ilya"}],
     chat: {"type":"fbone","pov":"","fbLook":"fbc17","altPics":""},
     msgs: [

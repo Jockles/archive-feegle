@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=037fd06d" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=d752f2d4" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -267,7 +267,7 @@
 <details>
 <summary>Options: an address from a profile</summary>
 
-<p>The From address here is Yuna's work email, which is a second account in her profile (<code>acc-work</code>), with the address typed inside in a <code>hide</code> span for readers with the workskin off:</p>
+<p>The From address here is Yuna's work email, which is a second account in her profile (<code>acc-work</code>), with the address typed inside in a <code>hide</code> span for readers with the work skin off:</p>
 
 <div class="mob mail">
   <p class="mail-field"><b>From:</b> <span class="email pfp-yuna acc-work"><span class="hide">Yuna@HollanderHockey.com</span></span></p>
@@ -1018,7 +1018,7 @@
 
 <ul>
   <li><code>gm-pfp</code> is the round picture. Without an image it shows initials, and <code>colour1</code> to <code>colour10</code> give it a colour. Give each person the same colour every time.</li>
-  <li><code>gm-from</code> is the sender's name. The <code>gm-address</code> span after it is their email address. The phone app doesn't show it, so it's hidden, but keep it in: readers with the workskin off still see it, and you can show it with the CSS (see <a href="email-css.html#s23-4-2-1">Sender Header</a> in the Email CSS chapter).</li>
+  <li><code>gm-from</code> is the sender's name. The <code>gm-address</code> span after it is their email address. The phone app doesn't show it, so it's hidden, but keep it in: readers with the work skin off still see it, and you can show it with the CSS (see <a href="email-css.html#s23-4-2-1">Sender Header</a> in the Email CSS chapter).</li>
   <li><code>gm-date</code> is the date and time, straight after the name.</li>
   <li><code>gm-to</code> is the "to Mom, Ilya" line. Write the names of everyone it went to, with "me" for the POV character - Shane sent this one, so he isn't in it.</li>
   <li><code>gm-btns</code> holds the icons on the right: the emoji face, the reply arrow and the three dots. The emoji is optional.</li>
@@ -1102,11 +1102,11 @@
 
 </details>
 
-<p>Shane's email has attachments, so they go in a <code>mail-field</code> paragraph after the message, one <code>mail-attachment</code> span each. Add <code>doc</code> for a document or <code>img</code> for a picture, or neither for a paperclip, the same as a plain email but with "Attached:" hidden at the start, for readers with the workskin off. Gmail shows them as cards.</p>
+<p>Shane's email has attachments, so they go in a <code>mail-field</code> paragraph after the message, one <code>mail-attachment</code> span each. Add <code>doc</code> for a document or <code>img</code> for a picture, or neither for a paperclip, the same as a plain email but with "Attached:" hidden at the start, for readers with the work skin off. Gmail shows them as cards.</p>
 
 <h5 id="s22-4-3-3">22.4.3.3 Folded Emails</h5>
 
-<p>In a long thread, Gmail folds the earlier emails shut, so you only see who sent each one and the start of what it says. Add <code>gm-folded</code> to a <code>gm-msg</code> to fold it. The "to" line, the buttons and any attachments are hidden, and the message shrinks to two grey lines. Nothing else changes, so readers with the workskin off still get the whole email:</p>
+<p>In a long thread, Gmail folds the earlier emails shut, so you only see who sent each one and the start of what it says. Add <code>gm-folded</code> to a <code>gm-msg</code> to fold it. The "to" line, the buttons and any attachments are hidden, and the message shrinks to two grey lines. Nothing else changes, so readers with the work skin off still get the whole email:</p>
 
 <div class="mob gm">
   <div class="gm-msg gm-folded">
@@ -1229,7 +1229,7 @@
 
 </details>
 
-<p>The <code>gm-open</code> line, first inside the folded email, lets readers open it. Tap anywhere on the folded email and it opens where it is. Tap its top line and it folds shut again. Leave the line out if the email should stay folded. With the workskin off, the line reads "[Open this email]", then the whole email.</p>
+<p>The <code>gm-open</code> line, first inside the folded email, lets readers open it. Tap anywhere on the folded email and it opens where it is. Tap its top line and it folds shut again. Leave the line out if the email should stay folded. With the work skin off, the line reads "[Open this email]", then the whole email.</p>
 
 <p>Take <code>gm-folded</code> off to show the email open from the start. Fold as many emails as you like, but leave the newest one open.</p>
 
@@ -1582,7 +1582,7 @@
 
 </details>
 
-<p><strong>The middle hidden behind a count.</strong> Put the middle emails inside a <code>gm-more</code> box. It shows as a thin grey line with a circle and a number, like Gmail does. One tap shows them all where they are, and the line goes away. It doesn't fold back, the same as in Gmail. Type the number in the <code>gm-count</code> span yourself, since it isn't counted for you. With the workskin off, it reads "3 more emails":</p>
+<p><strong>The middle hidden behind a count.</strong> Put the middle emails inside a <code>gm-more</code> box. It shows as a thin grey line with a circle and a number, like Gmail does. One tap shows them all where they are, and the line goes away. It doesn't fold back, the same as in Gmail. Type the number in the <code>gm-count</code> span yourself, since it isn't counted for you. With the work skin off, it reads "3 more emails":</p>
 
 <div class="mob gm">
   <div class="gm-msg gm-folded">
@@ -2119,7 +2119,7 @@
 &lt;/div&gt;</code></pre>
 
 <ul>
-  <li>The name and address are typed, so they show whether the workskin is on or off, with no hidden copy needed. The address only shows with the workskin off, as the app hides it.</li>
+  <li>The name and address are typed, so they show whether the work skin is on or off, with no hidden copy needed. The address only shows with the work skin off, as the app hides it.</li>
   <li>A wide picture needs <code>class=&quot;landscape&quot;</code> on the picture tag, like Mar's, or it won't fill its circle.</li>
   <li>The plain email has no pictures, so there the name and address are just typed into the header lines.</li>
 </ul>

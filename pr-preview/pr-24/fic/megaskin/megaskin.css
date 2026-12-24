@@ -109,7 +109,7 @@ Your own profiles go at the very end
 #workskin .fb .photos.video .photo:has(>.img-desc),#workskin .fb .link-img.video:has(>.img-desc),#workskin .rd .photos.video .photo:has(>.img-desc),#workskin .rd .link-img.video:has(>.img-desc),#workskin .link-card .link-img.video:has(>.img-desc){position:relative}
 #workskin .fb .photos.video .photo .img-desc,#workskin .fb .link-img.video .img-desc,#workskin .rd .photos.video .photo .img-desc,#workskin .rd .link-img.video .img-desc,#workskin .msg .photos.one.video .photo .img-desc,#workskin .link-card .link-img.video .img-desc{padding-top:72px}
 #workskin .fb .photos.video .photo:has(>.img-desc)::after,#workskin .fb .link-img.video:has(>.img-desc)::after,#workskin .rd .photos.video .photo:has(>.img-desc)::after,#workskin .rd .link-img.video:has(>.img-desc)::after,#workskin .msg .photos.one.video .photo:has(>.img-desc)::after,#workskin .link-card .link-img.video:has(>.img-desc)::after{content:"";position:absolute;top:16px;left:50%;width:3em;height:3em;margin:0 0 0 -1.5em;border-radius:50%;background-color:rgba(0,0,0,0.6);background-image:url(https://images.squidge.org/images/2026/11/15/play-white.png);background-repeat:no-repeat;background-position:center;background-size:1.25em;line-height:1}
-/* text only shown with the workskin off */
+/* text only shown with the work skin off */
 #workskin .hide.hide.hide.hide{display:none}
 /* description after a video */
 #workskin .video-desc{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

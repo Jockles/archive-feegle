@@ -27,7 +27,7 @@
   <script src="../../theme.js?v=4aee9f33"></script>
   <link rel="stylesheet" href="tutorial.css?v=17">
   <!-- the skin files the builder reads; the site build keeps their ?v= in step with the published skin -->
-  <link rel="prefetch" href="megaskin.css?v=037fd06d" id="sb-skin-file">
+  <link rel="prefetch" href="megaskin.css?v=d752f2d4" id="sb-skin-file">
   <link rel="prefetch" href="css/example-profiles.css?v=854e00fd" id="sb-examples-file">
   <style>
     .sb { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
@@ -87,7 +87,7 @@
     <p>The tutorial's example profiles (Stan, Rose, Ilya and the rest) aren't part of the skin, so it only has your own characters. Want them for testing? Tick 'Include the example profiles' below, or get them from their own file: <a href="css/example-profiles.css?v=854e00fd">example-profiles.css</a>.</p>
     <p>Nothing you paste leaves your browser. When you're done, copy the skin or download it, and paste it into the CSS box of a work skin on AO3.</p>
     <p>This only makes the skin. For the chats that go in your chapter, use the <a href="fic-builder.html">Fic Builder</a>.</p>
-    <p>Don't need your own profiles yet? The <a href="megaskin.css?v=037fd06d">full megaskin</a> and the <a href="css/core.css">core on its own</a> have none in them.</p>
+    <p>Don't need your own profiles yet? The <a href="megaskin.css?v=d752f2d4">full megaskin</a> and the <a href="css/core.css">core on its own</a> have none in them.</p>
     </div>
     <aside class="tut-box">
       <p><button type="button" class="tut-btn" data-tutorial>Tutorial</button> <button type="button" class="tut-btn" data-helptext>Help text</button></p>
@@ -129,7 +129,7 @@
 
     <div class="sb-out">
       <h3>Your skin <span class="tut-help" tabindex="0"><span>This is the whole skin, made from what you've picked. It changes as you go. Copy all of it, from the first /* to the last */.</span></span></h3>
-      <p><button type="button" id="copy">Copy the skin</button> <button type="button" id="save">Download the skin</button> <span id="copied"></span></p>
+      <p><button type="button" id="copy">Copy the skin CSS</button> <button type="button" id="save">Download the skin CSS</button> <span id="copied"></span></p>
       <p><label><input type="checkbox" id="bare"> Without the notes (as AO3 saves it) <span class="tut-help" tabindex="0"><span>Takes out the notes between /* and */, like AO3 does on save. Leave it unticked to keep the notes that say what each part does.</span></span></label></p>
       <p><label><input type="checkbox" id="examples"> Include the example profiles (for testing) <span class="tut-help" tabindex="0"><span>Adds the tutorial's example profiles (Stan, Rose, Ilya and more), so copied examples look right. Leave it unticked for only your own characters.</span></span></label></p>
       <p class="hint" id="notes-hint">All the notes between /* and */ are taken out by AO3 when you save the skin, so the skin you see on AO3 will be a lot shorter than this. That's normal. Keep a copy of this one if you want the notes.</p>
@@ -151,11 +151,11 @@ Tutorial([
   { title: "Make a skin", target: "#apps-box",
     text: "<p>This makes a work skin with only the apps you use. Tick each app that's in your fic. The core is always in.</p><p>Profiles come next, and they're optional: shortcuts for characters who show up a lot. Anyone else can be a one-off with no CSS, and the chats look the same either way.</p>" },
   { title: "Add your profiles", target: "#profiles-box",
-    text: "<p>Under <b>'Your profiles'</b>, paste the profiles you've copied from the <a href=\"profile-maker.html\">Profile Maker</a>, or pick the CSS files you've saved. You can add several at once. They go straight into your skin, and there's nothing else to do to them.</p><p>No profiles? Leave this empty.</p>" },
+    text: "<p>Under <b>'Your profiles'</b>, paste the profiles you've copied from the <a href=\"profile-maker.html\">Profile Maker</a>, or pick the files you've downloaded. You can add several at once. They go straight into your skin, and there's nothing else to do to them.</p><p>No profiles? Leave this empty.</p>" },
   { title: "Light, dark or both", target: "#mode-box",
     text: "<p>Only using light chats, or only dark ones? Pick it under <b>'Light and dark'</b> and the skin gets shorter. Not sure? Leave it on <b>'Both'</b>.</p>" },
   { title: "Copy your skin", target: "#copy",
-    text: "<p>Press <b>'Copy the skin'</b> or <b>'Download the skin'</b>.</p><p>On AO3, go to Dashboard &gt; Skins &gt; Create Work Skin, paste it into the CSS box and submit. Then pick it under Associations when you post. That's it!</p>" }
+    text: "<p>Press <b>'Copy the skin CSS'</b> or <b>'Download the skin CSS'</b>.</p><p>On AO3, go to Dashboard &gt; Skins &gt; Create Work Skin, paste it into the CSS box and submit. Then pick it under Associations when you post. That's it!</p>" }
 ]);
 </script>
 <script>

@@ -25,7 +25,7 @@
   <!-- /site meta -->
   <link rel="stylesheet" href="../../style.css?v=5a584918">
   <script src="../../theme.js?v=4aee9f33"></script>
-  <link rel="stylesheet" href="megaskin.css?v=037fd06d" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=d752f2d4" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -419,7 +419,7 @@
 
 <h5 id="s12-1-3-1">12.1.3.1 Header</h5>
 
-<p>The blue bar along the top, <code>header</code>, has the page name in <code>twc-title</code>, which always sits in the middle. On the home timeline there's a person button on the left, and on an opened tweet a back arrow instead. The search and write-a-tweet buttons go on the right. Each button is an <code>icon</code>, which puts it in its own darker blue box. On the home timeline, add <code>bird</code> to the <code>twc-title</code> to show the white bird instead of the page name, like the timeline at the top of this section. The word stays for readers with the workskin off:</p>
+<p>The blue bar along the top, <code>header</code>, has the page name in <code>twc-title</code>, which always sits in the middle. On the home timeline there's a person button on the left, and on an opened tweet a back arrow instead. The search and write-a-tweet buttons go on the right. Each button is an <code>icon</code>, which puts it in its own darker blue box. On the home timeline, add <code>bird</code> to the <code>twc-title</code> to show the white bird instead of the page name, like the timeline at the top of this section. The word stays for readers with the work skin off:</p>
 
 <pre><code>&lt;p class="header"&gt;&lt;span class="icon ic ic-tw-me"&gt;&amp;#9786;&lt;/span&gt;&lt;span class="twc-title bird"&gt;Home&lt;/span&gt;&lt;span class="icon ic ic-tw-search"&gt;&amp;#128269;&lt;/span&gt;&lt;span class="icon ic ic-tw-compose"&gt;&amp;#9998;&lt;/span&gt;&lt;/p&gt;</code></pre>
 
@@ -578,7 +578,7 @@
 <details>
 <summary>Options: pictures and video with extra CSS</summary>
 
-<p>Twitter didn't show pictures or videos in tweets in these years. If you still want them, add this CSS to the end of your workskin. It isn't part of the module, because the app didn't have it then:</p>
+<p>Twitter didn't show pictures or videos in tweets in these years. If you still want them, add this CSS to the end of your work skin. It isn't part of the module, because the app didn't have it then:</p>
 
 <pre><code>/* Pictures in 2012-15 tweets. Twitter didn't show them in the timeline then (pictures were twitpic links), so this isn't part of the module.
    &lt;p class="photos"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt; */
@@ -659,7 +659,7 @@
 <details>
 <summary>How it works: the hidden words</summary>
 
-<p>The hidden words are for readers with the workskin off, so the row reads "Reply Retweet Favorite More" instead of a row of symbols.</p>
+<p>The hidden words are for readers with the work skin off, so the row reads "Reply Retweet Favorite More" instead of a row of symbols.</p>
 
 </details>
 
@@ -1670,7 +1670,7 @@
 
 <pre><code>&lt;p class="photos video"&gt;&lt;iframe width="560" height="315" src="..." frameborder="0" allowfullscreen title="..."&gt;&lt;/iframe&gt;&lt;/p&gt;</code></pre>
 
-<p>Readers with the workskin off may not be able to play it, so add a <code>video-desc</code> line straight after it saying what's in it: <code>&lt;p class="video-desc"&gt;[Video: ...]&lt;/p&gt;</code>. It only shows with the workskin off.</p>
+<p>Readers with the work skin off may not be able to play it, so add a <code>video-desc</code> line straight after it saying what's in it: <code>&lt;p class="video-desc"&gt;[Video: ...]&lt;/p&gt;</code>. It only shows with the work skin off.</p>
 
 <p>For a video filmed upright, like a Short, a TikTok or a Reel, add <code>vertical</code> next to <code>video</code>. It plays tall and thin, up to 315px wide (see <a href="core.html#videos">Videos</a>):</p>
 
