@@ -1980,7 +1980,7 @@
 
 <h5>Typing Indicator</h5>
 
-<p>To show that one or more people are typing, add this <em>after</em> the chat box:</p>
+<p>To show that one or more people are typing, add a <code>dc-typing typing-indicator</code> line <em>after</em> the chat box. The three empty spans are the dots:</p>
 
 <div class="mob dc">
   <p class="dc-typing typing-indicator"><span></span><span></span><span></span><b>lucaaa</b> and <b>haydenpike</b> are typing...</p>
@@ -3393,7 +3393,7 @@
 
 <h4>Images and Emoji</h4>
 
-<p>To send a picture, put a <code>photos one</code> line in a message, with one <code>photo</code> inside it holding the image tag, the same as in every chat app. The web address of the image goes in <code>src</code>. Always fill in the <code>alt</code> text, so anyone using a screen reader knows what's in the picture:</p>
+<p>To send a picture, add <code>gallery</code> to the message and put a <code>photos one</code> line in it, with one <code>photo</code> inside it holding the image tag. The web address of the image goes in <code>src</code>. Always fill in the <code>alt</code> text, so anyone using a screen reader knows what's in the picture:</p>
 
 <div class="mob dc">
   <div class="mob-body">

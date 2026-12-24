@@ -876,7 +876,7 @@
 
 <h5 id="s23-4-2-1">23.4.2.1 Top Bar</h5>
 
-<p>The bar along the top of the app is a <code>mob-header</code> line. It has a <code>back</code> arrow on the left, and a <code>btns</code> span with the archive, delete, unread and menu buttons on the right. It's optional, so leave it out if you'd rather start with the subject:</p>
+<p>The bar along the top of the app is a <code>mob-header</code> line. It has a <code>back</code> arrow on the left, and a <code>btns</code> span with the archive (<code>ic-archive</code>), delete (<code>ic-delete</code>), unread (<code>ic-unread</code>) and menu (<code>ic-menu</code>) buttons on the right. It's optional, so leave it out if you'd rather start with the subject:</p>
 
 <div class="mob gm">
   <p class="mob-header">
@@ -1017,11 +1017,11 @@
 &lt;/table&gt;</code></pre>
 
 <ul>
-  <li><code>gm-pfp</code> is the round picture. Without an image it shows initials, and <code>colour1</code> to <code>colour10</code> give it a colour. Give each person the same colour every time.</li>
+  <li><code>gm-pfp</code> is the round picture, and <code>gm-pfp-cell</code> is the cell of the table it sits in. Without an image it shows initials, and <code>colour1</code> to <code>colour10</code> give it a colour. Give each person the same colour every time.</li>
   <li><code>gm-from</code> is the sender's name. The <code>gm-address</code> span after it is their email address. The phone app doesn't show it, so it's hidden, but keep it in: readers with the work skin off still see it, and you can show it with the CSS (see <a href="email-css.html#s24-4-2-1">Sender Header</a> in the Email CSS chapter).</li>
   <li><code>gm-date</code> is the date and time, straight after the name.</li>
   <li><code>gm-to</code> is the "to Mom, Ilya" line. Write the names of everyone it went to, with "me" for the POV character - Shane sent this one, so he isn't in it.</li>
-  <li><code>gm-btns</code> holds the icons on the right: the emoji face, the reply arrow and the three dots. The emoji is optional.</li>
+  <li><code>gm-btns</code> holds the icons on the right: the emoji face (<code>ic-emoji</code>), the reply arrow (<code>ic-reply</code>) and the three dots (<code>ic-more</code>). The emoji is optional.</li>
 </ul>
 
 <details>
