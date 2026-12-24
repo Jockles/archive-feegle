@@ -84,12 +84,42 @@
       var i = r.indexOf("{"); if (i < 0) return;
       var sel = r.slice(0, i).trim();
       if (!re.test(sel)) return;
-      var m = sel.match(who), name = m ? m[1] || m[2] : last;
+      var m = sel.match(/\.pfp-([a-z0-9-]+)/) || sel.match(who), name = m ? m[1] || m[2] : last;
       if (name !== last) { out.push((out.length ? "\n" : "") + "/* PROFILE: " + name + " */"); last = name; }
       var body = r.slice(i + 1);
       out.push(/\n/.test(body.trim()) ? sel + " {" + body.replace(/\s+$/, "") + "\n}" : sel + " { " + body.trim() + " }");
     });
     return out.join("\n");
+  }
+
+  // the profiles in a whole skin: everything under its YOUR PROFILES line, just as it was, without the example profiles.
+  // An older skin, or one copied back from AO3, has no such line: then every profile rule is picked out of it.
+  function profilesIn(css) {
+    var i = css.lastIndexOf(YOURS.trim());
+    if (i >= 0) {
+      var end = css.slice(i + YOURS.trim().length), a = end.indexOf(START), b = end.indexOf(END);
+      if (a >= 0 && b > a) end = end.slice(0, a) + end.slice(b + END.length);
+      if (noComments(end).indexOf("{") >= 0) return end;
+    }
+    return onlyProfiles(css);
+  }
+
+  // some profile CSS as separate pieces, in order: [{ key, label, css }]. A piece is one "PROFILE:" block, or the rules before the first one.
+  // A rule that doesn't start with #workskin gets it. Pieces with no rules in them are left out.
+  function profilePieces(css) {
+    [START, END, YOURS.trim()].forEach(function (x) { css = css.split(x).join(""); });
+    return css.split(/(?=\/\* PROFILE:)/).map(function (x) {
+      x = eachRule(x.trim(), function (sel, body, sp) {
+        sel = sel.split(",").map(function (one) {
+          return /^\s*#workskin(?![\w-])/.test(one) ? one : one.match(/^\s*/)[0] + "#workskin " + one.trim();
+        }).join(",");
+        return sel + (sp ? " " : "") + body;
+      });
+      var names = profileNames(noComments(x)), said = x.match(/^\/\* PROFILE: (.+?) \*\//);
+      if (!names.length) names = (noComments(x).match(/\.pov-[a-z0-9-]+/g) || []).slice(0, 1).map(function (n) { return n.slice(5); });
+      if (said) names = names.slice(0, 1);
+      return { key: names.join(" "), label: said ? said[1].split(" - ")[0] : names.join(", ") || "Your own CSS", css: x };
+    }).filter(function (x) { return noComments(x.css).indexOf("{") >= 0; });
   }
 
   // the tutorial's example profile for a profile class, as it is in example-profiles.css ("" if there isn't one)
@@ -237,6 +267,6 @@
   var AO3_MAX = 500000;
   function ao3Size(css) { return css.length + (css.match(/\n/g) || []).length; }
 
-  window.MegaskinSkin = { read: read, build: build, forHTML: forHTML, modeFor: modeFor, example: example, onlyProfiles: onlyProfiles,
+  window.MegaskinSkin = { read: read, build: build, forHTML: forHTML, modeFor: modeFor, example: example, onlyProfiles: onlyProfiles, profilesIn: profilesIn, profilePieces: profilePieces,
     profileNames: profileNames, noComments: noComments, lightOnly: lightOnly, darkOnly: darkOnly, noNotes: noNotes, ao3Size: ao3Size, AO3_MAX: AO3_MAX };
 })();

@@ -38,7 +38,10 @@
     .sb .hint { font-size: 0.8em; opacity: 0.75; margin: 4px 0; }
     .sb button { font: inherit; padding: 4px 10px; cursor: pointer; }
     .sb textarea { width: 100%; box-sizing: border-box; font-family: monospace; font-size: 0.8em; }
-    #profiles { height: 14em; }
+    #profiles { height: 3.5em; }
+    #added { list-style: none; margin: 8px 0; padding: 0; }
+    #added:empty { display: none; }
+    #added li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; border-top: 1px solid var(--rule, #ccc); overflow-wrap: anywhere; }
     #skin { height: 26em; }
     .sb .warn { color: var(--link); font-weight: bold; }
     .sb .warn:empty, .sb .hint:empty { display: none; }
@@ -80,7 +83,7 @@
   <h2>Skin Builder</h2>
   <div class="tut-intro">
     <div>
-    <p>Tick the apps you want, paste in any profiles, and this puts together a work skin with only those apps and only your characters. The core is always in, because every app needs it.</p>
+    <p>Tick the apps you want, add any profiles, and this puts together a work skin with only those apps and only your characters. The core is always in, because every app needs it.</p>
     <p>The tutorial's example profiles (Stan, Rose, Ilya and the rest) aren't part of the skin, so it only has your own characters. Want them for testing? Tick 'Include the example profiles' below, or get them from their own file: <a href="css/example-profiles.css?v=854e00fd">example-profiles.css</a>.</p>
     <p>Nothing you paste leaves your browser. When you're done, copy the skin or download it, and paste it into the CSS box of a work skin on AO3.</p>
     <p>Don't need your own profiles yet? The <a href="megaskin.css?v=3f42268a">full megaskin</a> and the <a href="css/core.css">core on its own</a> have none in them.</p>
@@ -102,12 +105,15 @@
       </fieldset>
 
       <fieldset id="profiles-box">
-        <legend>Your profiles <span class="tut-help" tabindex="0"><span>Paste your characters' CSS: profiles from the Profile Maker, or the Fic Builder's CSS file. Leave it empty if you only use one-off characters.</span></span></legend>
-        <p class="hint">Profiles are optional. They're shortcuts for characters who show up a lot, so their name, picture and handles are set once and used in every chat and app. Make them in the <a href="profile-maker.html">Profile Maker</a>. Everyone else, like a crowd of one-tweet accounts, can be a one-off, typed straight into the chat with no CSS. Your chats look the same either way. Need a new profile later? Paste it at the end of your skin on AO3, no need to make the skin again.</p>
-        <textarea id="profiles" aria-label="Your profiles" placeholder="/* PROFILE: Stan */&#10;#workskin .pfp.pfp-stan { ... }"></textarea>
-        <p><label>Or open a CSS file: <input type="file" id="open-css" accept=".css,text/css,text/plain"></label></p>
+        <legend>Your profiles <span class="tut-help" tabindex="0"><span>Add the files you downloaded from the Profile Maker or the Fic Builder, one or several at once. They go into your skin as they are. Leave this empty if you only use one-off characters.</span></span></legend>
+        <p class="hint">Profiles are optional. They're shortcuts for characters who show up a lot. You can make them in the <a href="profile-maker.html">Profile Maker</a>. Everyone else can be a one-off, with no profile.</p>
+        <p><label for="open-css">Add your profile files:</label> <input type="file" id="open-css" accept=".css,text/css,text/plain" multiple></p>
+        <p><label for="profiles">Or paste copied profiles here:</label></p>
+        <textarea id="profiles" placeholder="They're added as soon as you paste them"></textarea>
         <p class="hint" id="found" role="status"></p>
         <p class="warn" id="warn" role="alert"></p>
+        <ul id="added" aria-label="Profiles in your skin"></ul>
+        <p class="hint">Need another one later? Add the skin you downloaded here, and its profiles are picked out for you. Then add the new one.</p>
       </fieldset>
 
       <fieldset id="mode-box">
@@ -137,13 +143,13 @@
 </footer>
 
 <script src="tutorial.js?v=6"></script>
-<script src="skin-css.js?v=2"></script>
+<script src="skin-css.js?v=3"></script>
 <script>
 Tutorial([
   { title: "Make a skin", target: "#apps-box",
     text: "<p>This makes a work skin with only the apps you use. Tick each app that's in your fic. The core is always in.</p><p>Profiles come next, and they're optional: shortcuts for characters who show up a lot. Anyone else can be a one-off with no CSS, and the chats look the same either way.</p>" },
   { title: "Add your profiles", target: "#profiles-box",
-    text: "<p>Paste your characters' profiles into <b>'Your profiles'</b>, or open the CSS file the Fic Builder saved. No profiles yet? Make them in the <a href=\"profile-maker.html\">Profile Maker</a>, or leave this empty. You can paste more at the end of your skin on AO3 later.</p>" },
+    text: "<p>Under <b>'Your profiles'</b>, pick the files you downloaded from the <a href=\"profile-maker.html\">Profile Maker</a> or the Fic Builder. You can pick several at once, or paste profiles you've copied. They go straight into your skin, and there's nothing else to do to them.</p><p>No profiles? Leave this empty.</p>" },
   { title: "Light, dark or both", target: "#mode-box",
     text: "<p>Only using light chats, or only dark ones? Pick it under <b>'Light and dark'</b> and the skin gets shorter. Not sure? Leave it on <b>'Both'</b>.</p>" },
   { title: "Copy your skin", target: "#copy",
@@ -156,36 +162,70 @@ Tutorial([
   var MS = MegaskinSkin;
   var SK = null; // the skin's parts, read from megaskin.css by skin-css.js
   var PARTS = []; // { name, label, css } for each app, in skin order
-  var WHOLE = ""; // the note shown after a whole skin was pasted into the profiles box
+  var MINE = []; // your profiles, in the order they were added: { key, label, css }
 
-  function checkProfiles(css) {
-    var names = MS.profileNames(css);
-    $("found").textContent = names.length ? "Profiles found: " + names.map(function (n) { return "pfp-" + n; }).join(", ") : "";
+  // adds some CSS to your profiles, and says what was in it. A profile that's already in is swapped for the new one.
+  // from: the file's name, or "" for pasted CSS. Returns { ok, text }.
+  function addProfiles(css, from) {
+    var what = from || "What you pasted", rules = MS.noComments(css);
+    if (!css.trim()) return { ok: false, text: from ? from + " is empty, so nothing was added." : "" };
+    // a skin copied back from AO3 has no notes left, so its own box rule gives it away
+    var whole = />>>>>>>>>> (CORE|MODULE:)/.test(css) || /#workskin \.mob\s*[,{]/.test(rules);
+    if ((rules.match(/\{/g) || []).length !== (rules.match(/\}/g) || []).length) return { ok: false, text: what + " looks cut short, so it wasn't added. Copy or download it again, then add it here." };
+    var got = MS.profilePieces(whole ? MS.profilesIn(css) : css);
+    if (!got.length) return { ok: false, text: what + (whole ? " is a skin with no profiles in it, so nothing was added." : " doesn't have any profiles in it, so nothing was added. Use the CSS from the Profile Maker, not the HTML.") };
+    var again = got.filter(function (g) { return g.key && MINE.some(function (m) { return m.key === g.key; }); });
+    MINE = MINE.filter(function (m) { return m.key ? !got.some(function (g) { return g.key === m.key; }) : !got.some(function (g) { return g.css === m.css; }); }).concat(got);
+    return { ok: true, text: "Added " + labels(got).join(", ") + (whole ? " from a whole skin" : "") + "." + (again.length ? " The newer version of " + labels(again).join(", ") + " is used." : "") };
+  }
 
-    var rules = MS.noComments(css);
-    var open = (rules.match(/\{/g) || []).length, shut = (rules.match(/\}/g) || []).length;
-    var warn = "";
-    if (open !== shut) warn = "There are " + open + " { and " + shut + " } in your profiles. Check you copied all of them.";
-    else {
-      var bad = rules.split("}").map(function (r) { return r.split("{")[0].trim(); }).filter(function (sel) {
-        return sel && sel.charAt(0) !== "@" && sel.split(",").some(function (s) { return s.trim().indexOf("#workskin") !== 0; });
-      });
-      if (bad.length) warn = "Every rule needs to start with #workskin, or AO3 won't take it. This one doesn't: " + bad[0];
-    }
-    $("warn").textContent = warn;
-    return names;
+  // each profile's name once
+  function labels(list) {
+    return list.map(function (x) { return x.label; }).filter(function (x, i, all) { return all.indexOf(x) === i; });
+  }
+
+  // shows what happened with what was just added: [{ ok, text }]
+  function say(done) {
+    var pick = function (ok) { return done.filter(function (d) { return d.ok === ok && d.text; }).map(function (d) { return d.text; }).join(" "); };
+    $("found").textContent = pick(true);
+    $("warn").textContent = pick(false);
+    list();
+    build();
+  }
+
+  // the list of profiles in the skin, each with a Remove button
+  function list() {
+    var ul = $("added"), seen = [];
+    ul.textContent = "";
+    MINE.forEach(function (m) {
+      var id = m.key || m.css;
+      if (seen.indexOf(id) >= 0) return;
+      seen.push(id);
+      var li = document.createElement("li"), name = document.createElement("span"), b = document.createElement("button");
+      name.textContent = m.label;
+      b.type = "button";
+      b.textContent = "Remove";
+      b.setAttribute("aria-label", "Remove " + m.label);
+      b.onclick = function () {
+        MINE = MINE.filter(function (x) { return (x.key || x.css) !== id; });
+        say([{ ok: true, text: m.label + " was removed." }]);
+      };
+      li.appendChild(name); li.appendChild(b); ul.appendChild(li);
+    });
+  }
+
+  function addPasted() {
+    var box = $("profiles");
+    if (!box.value.trim()) return;
+    var done = addProfiles(box.value, "");
+    if (done.ok) box.value = "";
+    say([done]);
   }
 
   function build() {
     if (!SK) return;
     var picked = PARTS.filter(function (p) { return $("app-" + p.id).checked; });
-    if (/>>>>>>>>>> (CORE|MODULE:)/.test($("profiles").value)) {
-      $("profiles").value = MS.onlyProfiles($("profiles").value);
-      WHOLE = "That was a whole skin, so only its profiles were kept. Everything else is already in the skin below. ";
-    }
-    var mine = $("profiles").value.trim();
-    checkProfiles(mine);
-    if (WHOLE) $("found").textContent = WHOLE + $("found").textContent;
+    var mine = MINE.map(function (m) { return m.css; }).join("\n\n");
     var out = MS.build(SK, picked, mine, "", $("examples").checked).css;
     var full = out;
     var mode = document.querySelector('input[name="mode"]:checked').value;
@@ -242,18 +282,29 @@ Tutorial([
   $("bare").addEventListener("change", build);
   $("examples").addEventListener("change", build);
   Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (r) { r.addEventListener("change", build); });
-  $("profiles").addEventListener("input", function () { WHOLE = ""; build(); });
+  // pasted profiles are added straight away, typed ones when you leave the box
+  // (some phone keyboards paste as if it was typed, so a lot of text at once counts as pasted)
+  var was = 0;
+  $("profiles").addEventListener("input", function (e) {
+    var now = this.value.length, pasted = /^insertFrom/.test(e.inputType || "") || now - was > 20;
+    was = now;
+    if (pasted) { addPasted(); was = this.value.length; }
+  });
+  $("profiles").addEventListener("change", addPasted);
   $("open-css").addEventListener("change", function () {
-    var f = this.files[0], input = this;
-    if (!f) return;
-    var r = new FileReader();
-    r.onload = function () {
-      var box = $("profiles");
-      box.value = (box.value.trim() + "\n\n" + r.result.trim()).trim();
+    var input = this, files = Array.prototype.slice.call(input.files);
+    if (!files.length) return;
+    Promise.all(files.map(function (f) {
+      return new Promise(function (ok) {
+        var r = new FileReader();
+        r.onload = function () { ok(r.result); };
+        r.onerror = function () { ok(null); };
+        r.readAsText(f);
+      });
+    })).then(function (texts) {
       input.value = "";
-      build();
-    };
-    r.readAsText(f);
+      say(texts.map(function (t, i) { return t === null ? { ok: false, text: files[i].name + " couldn't be opened, so it wasn't added." } : addProfiles(t, files[i].name); }));
+    });
   });
 
   // the apps are read from the skin's own start lines, so new ones show up here by themselves
