@@ -60,6 +60,16 @@
     text: "Story text",
     raw: "HTML, as it was"
   };
+  // a box's name, by its look too: "Classic (2012) Twitter timeline", "Gmail". For headings and lists only, never saved
+  function kindName(b) {
+    var n = KINDS[b.type] || b.type, e = b.era || "", f = b.fbLook || "", l = b.look || "";
+    var tw = { tw2012: "2012", tw2016: "2016", tw2020: "2020" }[e], ig = { igc12: "2012", igc16: "2016" }[e], fb = { fbc13: "2013", fbc17: "2017" }[f];
+    if (tw && /^Twitter\/X /.test(n)) return "Classic (" + tw + ") Twitter " + n.slice(10);
+    if (ig && /^Instagram /.test(n)) return "Classic (" + ig + ") " + n;
+    if (fb && /^Facebook /.test(n)) return "Classic (" + fb + ") " + n;
+    if (b.type === "mail") return l === "gm" ? "Gmail" : /^hm/.test(l) ? "Hotmail" : /^ym/.test(l) ? "Yahoo Mail" : /^ol/.test(l) ? "Outlook" : n;
+    return n;
+  }
   // email's Three quarter size, like a window on a computer: its class is only written here
   var MAIL_WINDOW = "window";
   // an opened email, on its own or answering an earlier one
@@ -5819,7 +5829,7 @@
     if (isMail(b) || b.type === "gm") first = null;
     var what = isMail(b) || b.type === "gm" ? esc(t(b.subject)) : first ? "<em>" + esc(nameOf(char(first.from))) + ":</em> " + esc(plain(first.text).trim().slice(0, 80) || "(picture)") : esc(t(b.title));
     h.push('<div class="fb-bhead"><button type="button" class="fb-fold" data-act="blk-fold:' + i + '" aria-expanded="' + !b.fold + '">' +
-      (b.fold ? "&#9656; " : "&#9662; ") + "<b>" + (i + 1) + ". " + KINDS[b.type] + "</b>" + (b.fold && what ? ' <span class="hint">' + what + "</span>" : "") + "</button>" +
+      (b.fold ? "&#9656; " : "&#9662; ") + "<b>" + (i + 1) + ". " + kindName(b) + "</b>" + (b.fold && what ? ' <span class="hint">' + what + "</span>" : "") + "</button>" +
       '<span class="fb-tools">' + (switchTo(b).length ? btn("blk-switch:" + i, "Switch", "Switch to another kind of chat or post") : "") + btn("blk-up:" + i, "&uarr;", "Move up") + btn("blk-down:" + i, "&darr;", "Move down") + btn("blk-del:" + i, "&times;", "Delete this") + "</span></div>");
     if (b.fold) { helpKind = ""; return h.concat(["</section>"]).join(""); }
     if (isMail(b)) { h.push(mailSettings(b, i), "</section>"); helpKind = ""; return h.join(""); }
@@ -10446,8 +10456,8 @@
   function askSwitch(i) {
     var b = S.blocks[i], d = $("fb-switch");
     if (!d) { d = document.createElement("dialog"); d.id = "fb-switch"; d.className = "fb-del"; d.setAttribute("aria-labelledby", "fb-switch-title"); document.body.appendChild(d); }
-    d.innerHTML = '<h3 id="fb-switch-title">Switch this ' + esc(KINDS[b.type]) + " to:</h3>" +
-      '<p class="fb-del-btns">' + switchTo(b).map(function (k) { return btn("switch-to:" + i + ":" + k, esc(KINDS[k])); }).join("") + "</p>" +
+    d.innerHTML = '<h3 id="fb-switch-title">Switch this ' + esc(kindName(b)) + " to:</h3>" +
+      '<p class="fb-del-btns">' + switchTo(b).map(function (k) { return btn("switch-to:" + i + ":" + k, esc(kindName(Object.assign({}, b, { type: k })))); }).join("") + "</p>" +
       "<p>It's a straight switch: the messages and settings move across as they are, with no checks. It may do strange things to the formatting and won't always work perfectly, so check the preview. Switching back gets this one's own settings back.</p>" +
       '<p class="fb-del-btns">' + btn("switch-no", "Cancel") + "</p>";
     d.showModal();
@@ -10481,7 +10491,7 @@
     var c = S.cast[i], d = $("fb-del"), name = esc(nameOf(c) || "this person");
     if (!d) { d = document.createElement("dialog"); d.id = "fb-del"; d.className = "fb-del"; d.setAttribute("aria-labelledby", "fb-del-title"); document.body.appendChild(d); }
     var css = c.kind === "new" || changed(c) ? MP.css(profileData(c)).css : "";
-    var used = S.blocks.map(function (b, k) { return usesChar(b, c.id) ? k + 1 + ". " + (KINDS[b.type] || b.type) : ""; }).filter(Boolean);
+    var used = S.blocks.map(function (b, k) { return usesChar(b, c.id) ? k + 1 + ". " + kindName(b) : ""; }).filter(Boolean);
     var h = ['<h3 id="fb-del-title">Delete ' + name + "?</h3>"];
     if (css) h.push("<p><b>Copy their profile CSS first</b> and keep it somewhere safe. Once they're deleted, it's gone for good.</p>",
       '<textarea id="fb-del-css" rows="4" readonly aria-label="Profile CSS for ' + name + '">' + esc(css) + "</textarea>");

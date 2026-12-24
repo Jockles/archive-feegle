@@ -131,6 +131,8 @@
     .fb-block { border: 1px solid var(--box-edge, #bbb); border-radius: 6px; padding: 8px 10px; margin: 0 0 14px; }
     .fb-bhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
     .fb-fold { background: none; border: 0; padding: 2px 0; font: inherit; color: inherit; cursor: pointer; text-align: left; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* the box's name is always whole, on two lines if it has to be: only the snippet after it is cut short */
+    .fb-fold b { white-space: normal; }
     .fb-tools { display: inline-flex; gap: 3px; flex: none; }
     .fb-msgs { list-style: none; padding: 0; margin: 10px 0; }
     .fb-msg { margin: 0 0 5px; padding: 4px 6px; border-radius: 6px; background: var(--box-fill, #f4f8f7); border-left: 4px solid #8a9a9a; }
@@ -372,7 +374,7 @@
 <script src="skin-css.js?v=2"></script>
 <script src="class-names.js?v=27"></script>
 <script src="fic-builder-examples.js?v=144"></script>
-<script src="fic-builder.js?v=426"></script>
+<script src="fic-builder.js?v=427"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
