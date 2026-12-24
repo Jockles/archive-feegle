@@ -7,7 +7,7 @@
   <title>Building a Profile | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=037fd06d">
+  <link rel="stylesheet" href="megaskin.css?v=d752f2d4">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd">
   <style>
     /* The basic profile demos show only Luca's basic lines, not the extras from his full example profile. */
@@ -124,7 +124,7 @@
 <p>This guide takes you through everything a profile can do, what the Fic Builder and Profile Maker can do for you, and how you can use all the advanced options to make exactly the profile that you need for your fic. Hopefully for 90% of what you need, the Profile Maker has more than enough explainer text in it so that you can get the result that you want. However, if you want to understand everything, or you want to build a profile yourself without the Profile Maker tool, this is every single detail and possibility that the profile system offers.</p>
 <p><a href="#toc"><u>Skip to the profile building part</u></a></p>
 <h4 id="why">Why have a profile system?</h4>
-<p>One of the more annoying parts of building a workskin, in my experience, is the repetitive parts of making sure you've got the correct pictures, usernames, tags, and everything else associated with that character's account correct every single time they show up. If you're using a lot of one-off users in a long Twitter thread this isn't so annoying, but if you're having your two main characters retweet each other dozens of times across twenty chapters, this gets harder to manage (and remember) exactly what parts go with which character without forgetting something.</p>
+<p>One of the more annoying parts of building a work skin, in my experience, is the repetitive parts of making sure you've got the correct pictures, usernames, tags, and everything else associated with that character's account correct every single time they show up. If you're using a lot of one-off users in a long Twitter thread this isn't so annoying, but if you're having your two main characters retweet each other dozens of times across twenty chapters, this gets harder to manage (and remember) exactly what parts go with which character without forgetting something.</p>
 <p>The profiles system is designed to make it easy: you know which character it is, so you only have to remember their name (which you hopefully can keep track of) for everything else to show up correctly: username, profile picture, verified ticks, server tag, etc etc. Less time spent double and triple checking that your HTML is correct, and more time checking for typos (alas, this skin can't solve that part of the writing process; there will always be one, and you will always see it approximately five minutes after hitting publish. I don't make the rules).</p>
 <h4 id="have-to">Do I <em>have</em> to?</h4>
 <p>Short answer: <strong>NO</strong>. There is space (and tutorial) to type every single detail that could appear in your fic just using the HTML and the default styling rules. You can write a whole fic without using any profiles at all if you'd prefer. The profiles system is a shortcut that you might find useful, not a required step.</p>
@@ -133,7 +133,7 @@
 <p>You're very unlikely to use every single possible option in the profile for a single character. In fact, most character profiles will have fewer than 10 lines: The basics plus a couple of extra settings that are relevant to your fic (eg: Twitter verified ticks, or a Discord server tag).</p>
 <p>That said, if you do want to ask questions about this process, you're welcome to bother me on <a href="https://multishipperpirateking.tumblr.com">Tumblr</a>, or you can leave some contact details in the <a href="feedback.html">Feedback Form</a> if you'd rather another way (email, Discord, and Reddit are all I've got, soz).</p>
 <h3 id="where">Where profiles go</h3>
-<p>It's recommended that you paste your profiles <strong>at the end of your workskin</strong> once you've made them. This means you can keep adding to them and they won't accidentally interfere with any other parts of the skin. The various builders start each character block with a comment like <code>/* PROFILE: Luca */</code> so that you can find them when you're editing your skin as a big CSS file, but comments like that disappear when pasted in AO3, so keeping your profiles at the end also makes them easier to find when needed.</p>
+<p>It's recommended that you paste your profiles <strong>at the end of your work skin</strong> once you've made them. This means you can keep adding to them and they won't accidentally interfere with any other parts of the skin. The various builders start each character block with a comment like <code>/* PROFILE: Luca */</code> so that you can find them when you're editing your skin as a big CSS file, but comments like that disappear when pasted in AO3, so keeping your profiles at the end also makes them easier to find when needed.</p>
 <p>Keep each character's lines together, and keep the order on this page: the main lines first, then the per-app ones, then alts and extra accounts. When two lines are just as specific, the one further down wins, so the order matters.</p>
 <p>Every line starts with <code>#workskin</code>, because that's how it tells AO3 to only apply these rules inside the work itself. You need to keep those on every line for it to work.</p>
 <p>Each character has a profile name: <code>pfp-</code> and then their name in small letters, like <code>pfp-luca</code>. You put that name in your HTML wherever the character turns up, and the profile fills in the rest.</p>
@@ -450,7 +450,7 @@
 
 <details>
 <summary>Names in other alphabets</summary>
-<p>(NB: The workskin is not translated into other languages, but you can replace any part of the CSS that shows words with the translated version if you wanted, as well as directly translating any part of the HTML that appears. HMU if you want to talk about translating the skin and I’m happy to share my notes to give you a guide for translating all the parts.)</p>
+<p>(NB: The work skin is not translated into other languages, but you can replace any part of the CSS that shows words with the translated version if you wanted, as well as directly translating any part of the HTML that appears. HMU if you want to talk about translating the skin and I’m happy to share my notes to give you a guide for translating all the parts.)</p>
 <p>Names in other alphabets work the same way: every letter is written as its code.</p>
 <p>Michael in Hebrew (מִיכָאֵל):</p>
 <pre><code>#workskin .name.pfp-michael::before { content: "\5DE\5B4\5D9\5DB\5B8\5D0\5B5\5DC"; }</code></pre>

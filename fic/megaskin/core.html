@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 2: The Core, Themes, and Extras | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=037fd06d" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=d752f2d4" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -58,7 +58,7 @@
 
 <ul>
   <li><a href="#anatomy">The chat container, and the anatomy of a module</a>: the container, its platform and theme classes, and how every module is organised</li>
-  <li><a href="#accessibility">Accessibility</a>: <code>hide</code>, alt text and video descriptions (<code>video-desc</code>), for screen readers and for readers with the workskin switched off</li>
+  <li><a href="#accessibility">Accessibility</a>: <code>hide</code>, alt text and video descriptions (<code>video-desc</code>), for screen readers and for readers with the work skin switched off</li>
   <li><a href="#container-settings">Container settings</a>
     <ul>
       <li><a href="#width">Phone or full width</a> (<code>wide</code>)</li>
@@ -268,20 +268,20 @@
 
 <h3 id="accessibility"><span id="s2-2"></span>2.2 Accessibility</h3>
 
-<p>This section explains every part of the workskin that's there for accessibility, but you don't need to add any of it yourself to get started - every example in this tutorial already has all of it built in, so if you copy them as they are, you're covered. It's here so you know what each bit does, and what to keep when you write your own.</p>
+<p>This section explains every part of the work skin that's there for accessibility, but you don't need to add any of it yourself to get started - every example in this tutorial already has all of it built in, so if you copy them as they are, you're covered. It's here so you know what each bit does, and what to keep when you write your own.</p>
 
-<p>A workskin only shows on AO3 itself. Anyone who switches off Creator's Style, or downloads your fic to read on an e-reader, sees your chats as plain text: no bubbles, no colours, and no way to tell which side a message was on. Screen readers can't see the pictures either.</p>
+<p>A work skin only shows on AO3 itself. Anyone who switches off Creator's Style, or downloads your fic to read on an e-reader, sees your chats as plain text: no bubbles, no colours, and no way to tell which side a message was on. Screen readers can't see the pictures either.</p>
 
-<p>The benefit of using a workskin instead of screenshots of an Instagram cloning tool or similar is that it makes it accessible for people who don't read AO3 on the site natively, so this is everything you need to know to make sure your beautiful socmed fic can be read by everyone. There are three tools for it:</p>
+<p>The benefit of using a work skin instead of screenshots of an Instagram cloning tool or similar is that it makes it accessible for people who don't read AO3 on the site natively, so this is everything you need to know to make sure your beautiful socmed fic can be read by everyone. There are three tools for it:</p>
 
 <ul>
-  <li><code>hide</code>, for text that's only there when the workskin is off. Anything in a <code>hide</code> span disappears when the workskin is on, and shows up as normal text when it's off.</li>
+  <li><code>hide</code>, for text that's only there when the work skin is off. Anything in a <code>hide</code> span disappears when the work skin is on, and shows up as normal text when it's off.</li>
   <li>Alt text, for pictures.</li>
   <li>Video descriptions, for videos.</li>
 </ul>
 
 <details>
-<summary>How it works: everything that's only there for readers with the workskin off</summary>
+<summary>How it works: everything that's only there for readers with the work skin off</summary>
 
 <ul>
   <li>Speaker labels at the start of a message: <code>&lt;span class=&quot;hide&quot;&gt;&lt;em&gt;Jane:&lt;/em&gt; &lt;/span&gt;</code>.</li>
@@ -296,7 +296,7 @@
   <li>Video descriptions (<code>video-desc</code>), which screen readers read out too.</li>
 </ul>
 
-<p>You can even hide whole sentences of narration this way, so a chat reads like a normal scene with the workskin off.</p>
+<p>You can even hide whole sentences of narration this way, so a chat reads like a normal scene with the work skin off.</p>
 
 </details>
 
@@ -314,7 +314,7 @@
 <pre><code>&lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Jane:&lt;/em&gt; &lt;/span&gt;I heard you were working&lt;/p&gt;
 &lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;always working I do not rest&lt;/p&gt;</code></pre>
 
-<p>With the workskin off, readers get:</p>
+<p>With the work skin off, readers get:</p>
 
 <blockquote>
   <p><em>Jane:</em> I heard you were working</p>
@@ -323,14 +323,14 @@
 
 <p>You only need speaker labels in chats: iMessage, WhatsApp, Grindr, Twitter/X DMs, Instagram DMs, Discord and Messenger. Tweets, posts and emails have the name written out already.</p>
 
-<p>In a group chat, the name above someone's bubble (the <code>who</code> line) shows whether the workskin is on or off, so it only needs a hidden colon after it: <code>&lt;span class=&quot;hide&quot;&gt;:&lt;/span&gt;</code>. The POV character's messages have no name above them, so they still need the full label.</p>
+<p>In a group chat, the name above someone's bubble (the <code>who</code> line) shows whether the work skin is on or off, so it only needs a hidden colon after it: <code>&lt;span class=&quot;hide&quot;&gt;:&lt;/span&gt;</code>. The POV character's messages have no name above them, so they still need the full label.</p>
 
 <details>
 <summary>How it works: the speaker label, piece by piece</summary>
 
 <ul>
-  <li><code>&lt;p class=&quot;msg in&quot;&gt;</code> and <code>&lt;/p&gt;</code> - the bubble. With the workskin off, it's just an ordinary paragraph.</li>
-  <li><code>&lt;span class=&quot;hide&quot;&gt;</code> and <code>&lt;/span&gt;</code> - only there for readers with the workskin off.</li>
+  <li><code>&lt;p class=&quot;msg in&quot;&gt;</code> and <code>&lt;/p&gt;</code> - the bubble. With the work skin off, it's just an ordinary paragraph.</li>
+  <li><code>&lt;span class=&quot;hide&quot;&gt;</code> and <code>&lt;/span&gt;</code> - only there for readers with the work skin off.</li>
   <li><code>&lt;em&gt;Jane:&lt;/em&gt; </code> - the speaker's name, in italics, with a colon and a space. Keep the space before <code>&lt;/span&gt;</code>, or the name runs straight into the message.</li>
   <li><code>I heard you were working</code> - the message itself, which everyone sees.</li>
 </ul>
@@ -339,19 +339,19 @@
 
 <h4 id="s2-2-2">2.2.2 Profiles</h4>
 
-<p>Names, handles and email addresses from a profile come from the CSS, so with the workskin off they're empty. Type a hidden copy inside the span:</p>
+<p>Names, handles and email addresses from a profile come from the CSS, so with the work skin off they're empty. Type a hidden copy inside the span:</p>
 
 <p><code>&lt;span class=&quot;handle pfp-stan&quot;&gt;&lt;span class=&quot;hide&quot;&gt;PuckStan&lt;/span&gt;&lt;/span&gt;</code></p>
 
-<p>Readers with the workskin on see the profile's version, and readers with it off see what you typed. On Twitter/X, put the @ in your copy, because the workskin only adds it when it's on. It matters most where it's the only name on the screen: chat headers, WhatsApp <code>who</code> lines, Instagram and Tumblr posts, and Discord usernames.</p>
+<p>Readers with the work skin on see the profile's version, and readers with it off see what you typed. On Twitter/X, put the @ in your copy, because the work skin only adds it when it's on. It matters most where it's the only name on the screen: chat headers, WhatsApp <code>who</code> lines, Instagram and Tumblr posts, and Discord usernames.</p>
 
 <h4 id="s2-2-3">2.2.3 Separators</h4>
 
-<p>Some bits of a chat sit apart on screen but come straight after each other in the code, like a name and the "online" underneath it. With the workskin off, they squish together into "Momonline". A hidden dash keeps them apart - <code>&lt;span class=&quot;hide&quot;&gt; - &lt;/span&gt;</code> - so it reads "Mom - online". Where a space reads better, like between a name and a &#10003;, use <code>&lt;span class=&quot;hide&quot;&gt; &lt;/span&gt;</code>.</p>
+<p>Some bits of a chat sit apart on screen but come straight after each other in the code, like a name and the "online" underneath it. With the work skin off, they squish together into "Momonline". A hidden dash keeps them apart - <code>&lt;span class=&quot;hide&quot;&gt; - &lt;/span&gt;</code> - so it reads "Mom - online". Where a space reads better, like between a name and a &#10003;, use <code>&lt;span class=&quot;hide&quot;&gt; &lt;/span&gt;</code>.</p>
 
 <h4 id="s2-2-4">2.2.4 Profile Pictures</h4>
 
-<p>The picture at the top of a chat or a post starts with a hidden label, inside its <code>avatar</code> span, so readers with the workskin off know what the initials or the gap are:</p>
+<p>The picture at the top of a chat or a post starts with a hidden label, inside its <code>avatar</code> span, so readers with the work skin off know what the initials or the gap are:</p>
 
 <pre><code>&lt;span class="avatar colour4"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;H&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;</code></pre>
 
@@ -359,7 +359,7 @@
 
 <h4 id="s2-2-5">2.2.5 Alt Text</h4>
 
-<p>Every picture needs alt text: a short description of what's in it. Screen readers read it out, and it shows in place of the picture if the picture doesn't load, whether the workskin is on or off. It goes on the picture tag itself, in <code>alt</code>. Describe the picture in a sentence or two, the way you'd describe it to someone over the phone:</p>
+<p>Every picture needs alt text: a short description of what's in it. Screen readers read it out, and it shows in place of the picture if the picture doesn't load, whether the work skin is on or off. It goes on the picture tag itself, in <code>alt</code>. Describe the picture in a sentence or two, the way you'd describe it to someone over the phone:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -385,7 +385,7 @@
 <ul>
   <li>You can't see alt text on the page, but you can check it's there. On a computer, right-click the picture and choose <em>Inspect</em> (or <em>Inspect Accessibility Properties</em> in Firefox), then look at the accessibility details for the picture - the alt text shows up as its name. Try it on the cat above.</li>
   <li>The grey boxes with a description in square brackets (like <code>[A photo of the rink]</code>) are already text, so they don't need alt text.</li>
-  <li>Standard emojis don't need anything, because screen readers read them out and they stay as ordinary text with the workskin off. Only custom images, like ones you've uploaded and linked, need alt text.</li>
+  <li>Standard emojis don't need anything, because screen readers read them out and they stay as ordinary text with the work skin off. Only custom images, like ones you've uploaded and linked, need alt text.</li>
   <li>A picture from a character's profile has no alt text, so screen readers skip it. That's fine next to a name, but if what's in the picture matters to your story, use a picture tag with alt text instead.</li>
   <li>So: alt text for pictures, and <code>hide</code> for everything else.</li>
 </ul>
@@ -394,7 +394,7 @@
 
 <h4 id="s2-2-6">2.2.6 Video Descriptions</h4>
 
-<p>AO3 doesn't give videos an alt text option, so the workskin has a class for it instead. Put a paragraph with <code>video-desc</code> straight after the video, with a description of what happens in it in square brackets:</p>
+<p>AO3 doesn't give videos an alt text option, so the work skin has a class for it instead. Put a paragraph with <code>video-desc</code> straight after the video, with a description of what happens in it in square brackets:</p>
 
 <div class="mob tw post">
   <p class="top">
@@ -422,7 +422,7 @@
 <details>
 <summary>How it works: where the description goes</summary>
 
-<p>You can't see the description with the workskin on, but it isn't hidden the way <code>hide</code> is - it's moved off the edge of the screen instead, so screen readers still read it out. Anyone reading with the workskin switched off, or in a download, sees it as normal text under the video.</p>
+<p>You can't see the description with the work skin on, but it isn't hidden the way <code>hide</code> is - it's moved off the edge of the screen instead, so screen readers still read it out. Anyone reading with the work skin switched off, or in a download, sees it as normal text under the video.</p>
 
 </details>
 
@@ -1119,7 +1119,7 @@
 <details>
 <summary>Options: changing the ten colours</summary>
 
-<p>The colours for <code>colour1</code> to <code>colour10</code> are set once in the core CSS and shared with every app, so you can change them there. You can't use HTML to set a custom colour, so by having some presets in the workskin you have a little palette available to you so you never have to mess with the CSS. <a href="core-css.html#s3-20"><em>The Ten Colours</em></a> shows you how you can edit or add to this list if you want to have your own palette of colours. If you're using the Fic Builder, it only has the 10 built in colours.</p>
+<p>The colours for <code>colour1</code> to <code>colour10</code> are set once in the core CSS and shared with every app, so you can change them there. You can't use HTML to set a custom colour, so by having some presets in the work skin you have a little palette available to you so you never have to mess with the CSS. <a href="core-css.html#s3-20"><em>The Ten Colours</em></a> shows you how you can edit or add to this list if you want to have your own palette of colours. If you're using the Fic Builder, it only has the 10 built in colours.</p>
 
 </details>
 
@@ -1141,7 +1141,7 @@
   <li>Copy the picture and name onto every message or post from that person. Without a profile, the picture only shows where you've put it.</li>
 </ol>
 
-<p>Because the name is typed rather than coming from the CSS, readers with the workskin switched off see it too, so it doesn't need a hidden copy. Here are two strangers in a WhatsApp group, each with their own picture and name:</p>
+<p>Because the name is typed rather than coming from the CSS, readers with the work skin switched off see it too, so it doesn't need a hidden copy. Here are two strangers in a WhatsApp group, each with their own picture and name:</p>
 
 <div class="mob wa">
   <div class="mob-body">
@@ -1410,7 +1410,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 &lt;/span&gt;
 &lt;p class="who pfp-stan"&gt;Stan&lt;/p&gt;</code></pre>
 
-<p>Names, handles and email addresses from a profile come from the CSS, so readers with the workskin switched off won't see them. That's why the examples have a hidden copy typed inside each one - there's more on that in <a href="#accessibility">Accessibility</a>, above.</p>
+<p>Names, handles and email addresses from a profile come from the CSS, so readers with the work skin switched off won't see them. That's why the examples have a hidden copy typed inside each one - there's more on that in <a href="#accessibility">Accessibility</a>, above.</p>
 
 <details>
 <summary>Options: a profile for your group chat</summary>
@@ -1421,7 +1421,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 #workskin .pfp.pfp-gc-dinner { background-image: url(LINK); }
 #workskin .name.pfp-gc-dinner::before { content: "dinner"; }</code></pre>
 
-<p>Then use it in the WhatsApp header, with the picture in the circle and the name in <code>chat-name</code>, typing the name inside a <code>hide</code> span as usual for readers with the workskin off:</p>
+<p>Then use it in the WhatsApp header, with the picture in the circle and the name in <code>chat-name</code>, typing the name inside a <code>hide</code> span as usual for readers with the work skin off:</p>
 
 <pre><code>&lt;span class="avatar"&gt;
   &lt;span class="pfp pfp-gc-dinner"&gt;&lt;/span&gt;
@@ -1555,7 +1555,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   <li><strong>Name colour</strong> (WhatsApp and Discord): with a profile, add <code>pfp-stan</code> to the <code>who</code> line. For a one-off, add a colour to it instead, like <code>who colour7</code>.</li>
 </ul>
 
-<p>The words inside the <code>hide</code> spans are only for readers with the workskin off (see <a href="#accessibility">Accessibility</a>). A typed name, handle or address doesn't need them, because it's already there for everyone.</p>
+<p>The words inside the <code>hide</code> spans are only for readers with the work skin off (see <a href="#accessibility">Accessibility</a>). A typed name, handle or address doesn't need them, because it's already there for everyone.</p>
 
 <p>Here's a profile character and a one-off in the same feed, Stan with his profile and Kip typed in:</p>
 
@@ -1619,7 +1619,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <h4 id="s2-6-1">2.6.1 Typing Dots</h4>
 
-<p>The three dots that show someone is typing are a message with <code>typing-indicator</code> on it and three empty spans inside, so they belong to whoever is typing. Use <code>in</code> for someone else, and say who it is in a <code>hide</code> span for readers without the workskin:</p>
+<p>The three dots that show someone is typing are a message with <code>typing-indicator</code> on it and three empty spans inside, so they belong to whoever is typing. Use <code>in</code> for someone else, and say who it is in a <code>hide</code> span for readers without the work skin:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -1665,7 +1665,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 <pre><code>&lt;p class="msg out typing-indicator animated dots-grey"&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane&lt;/em&gt; is typing...&lt;/span&gt; &lt;span&gt;&lt;/span&gt; &lt;span&gt;&lt;/span&gt; &lt;span&gt;&lt;/span&gt;&lt;/p&gt;
 &lt;p class="msg in typing-indicator animated dots-white"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya&lt;/em&gt; is typing...&lt;/span&gt; &lt;span&gt;&lt;/span&gt; &lt;span&gt;&lt;/span&gt; &lt;span&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
 
-<p>The moving dots are a GIF, a moving picture, so they need the reader's pictures to load. If pictures are switched off, the bubble shows no dots at all, just the "is typing..." words for readers without the workskin. The still dots are the default, so leave <code>animated</code> off if you'd rather not rely on a picture.</p>
+<p>The moving dots are a GIF, a moving picture, so they need the reader's pictures to load. If pictures are switched off, the bubble shows no dots at all, just the "is typing..." words for readers without the work skin. The still dots are the default, so leave <code>animated</code> off if you'd rather not rely on a picture.</p>
 
 </details>
 
@@ -2120,7 +2120,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <pre><code>&lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;I'm &lt;a class="tl egg" href="#t4"&gt;&lt;span class="orig"&gt;fine&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;not fine. not even a little bit&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</code></pre>
 
-<p>Readers with the workskin switched off still get the hidden text in brackets after the original, so nobody misses out completely. And if you'd like every translation in your fic to look like this, <a href="core-css.html#s3-20">Hover and Tap Translations</a>, in the core CSS, shows you the one line to delete instead.</p>
+<p>Readers with the work skin switched off still get the hidden text in brackets after the original, so nobody misses out completely. And if you'd like every translation in your fic to look like this, <a href="core-css.html#s3-20">Hover and Tap Translations</a>, in the core CSS, shows you the one line to delete instead.</p>
 
 <h4 id="s2-9-2">2.9.2 A Fake Link That's Also a Translation</h4>
 
@@ -2141,7 +2141,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <h3 id="cursor"><span id="s2-10"></span>2.10 A Flashing Cursor</h3>
 
-<p>For a message someone's still writing, put a <code>cursor</code> span straight after the last word, with a typed <code>|</code> inside it. It shows up as a flashing cursor, in any app - in a message bar, a draft, a half-written comment, wherever. It's black in light chats and white in dark ones. The typed line only shows for readers with the workskin switched off:</p>
+<p>For a message someone's still writing, put a <code>cursor</code> span straight after the last word, with a typed <code>|</code> inside it. It shows up as a flashing cursor, in any app - in a message bar, a draft, a half-written comment, wherever. It's black in light chats and white in dark ones. The typed line only shows for readers with the work skin switched off:</p>
 
 <div class="mob imsg">
   <p class="footer">
@@ -2205,7 +2205,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   &lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>That's all of the HTML every app shares. The CSS behind them is the core of the workskin - the part every module needs - and the CSS chapter after this one explains how it all works.</p>
+<p>That's all of the HTML every app shares. The CSS behind them is the core of the work skin - the part every module needs - and the CSS chapter after this one explains how it all works.</p>
         </div>
       </div>
 

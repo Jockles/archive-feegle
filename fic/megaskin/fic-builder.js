@@ -60,13 +60,13 @@
     text: "Story text",
     raw: "HTML, as it was"
   };
-  // a box's name, by its look too: "Classic (2012) Twitter timeline", "Gmail". For headings and lists only, never saved
+  // a box's name, by its look too: "Classic Twitter 2012-15 timeline", "Gmail". For headings and lists only, never saved
   function kindName(b) {
     var n = KINDS[b.type] || b.type, e = b.era || "", f = b.fbLook || "", l = b.look || "";
-    var tw = { tw2012: "2012", tw2016: "2016", tw2020: "2020" }[e], ig = { igc12: "2012", igc16: "2016" }[e], fb = { fbc13: "2013", fbc17: "2017" }[f];
-    if (tw && /^Twitter\/X /.test(n)) return (tw === "2020" ? "" : "Classic ") + (tw === "2020" ? "Twitter (2020) " : "(" + tw + ") Twitter ") + n.slice(10); // the blue bird look is in the normal module, so it isn't "Classic"
-    if (ig && /^Instagram /.test(n)) return "Classic (" + ig + ") " + n;
-    if (fb && /^Facebook /.test(n)) return "Classic (" + fb + ") " + n;
+    var tw = { tw2012: "2012-15", tw2016: "2016-19", tw2020: "2020-23" }[e], ig = { igc12: "2012-16", igc16: "2016-20" }[e], fb = { fbc13: "2013-16", fbc17: "2017-19" }[f];
+    if (tw && /^Twitter\/X /.test(n)) return (e === "tw2020" ? "" : "Classic ") + "Twitter " + tw + " " + n.slice(10); // the blue bird look is in the normal module, so it isn't "Classic"
+    if (ig && /^Instagram /.test(n)) return "Classic Instagram " + ig + n.slice(9);
+    if (fb && /^Facebook /.test(n)) return "Classic Facebook " + fb + n.slice(8);
     if (b.type === "mail") return l === "gm" ? "Gmail" : /^hm/.test(l) ? "Hotmail" : /^ym/.test(l) ? "Yahoo Mail" : /^ol/.test(l) ? "Outlook" : n;
     return n;
   }
@@ -2145,7 +2145,7 @@
   }
   // the feed: the top bar, "What's on your mind?" with the phone owner's picture, the posts, and the tabs along the bottom
   // Classic Facebook: the look goes on the post or feed, and only Facebook now has a dark mode
-  var FB_LOOKS = [["", "Facebook now"], ["fbc13", "Facebook (2013 to 2016)"], ["fbc17", "Facebook (2017 to 2019)"]];
+  var FB_LOOKS = [["", "Facebook now"], ["fbc13", "Classic Facebook 2013-16"], ["fbc17", "Classic Facebook 2017-19"]];
   function fbDarkOk(b) { return !b.fbLook; }
   function fbLookCls(b) { return (b.fbLook ? " " + b.fbLook : "") + (fbDarkOk(b) ? themeCls(b) : ""); }
   // the coloured backgrounds a post can have; own is the writer's colours, from the skin's marked rule
@@ -3570,7 +3570,7 @@
     "blocks.N.theme:tw": "A light or dark look.",
     "blocks.N.width:tw": "'Phone width' looks like a phone. 'Full width' fills the page.",
     "blocks.N.bar:tw": "The 'Tweet your reply' box under the last reply.",
-    "blocks.N.era:tw": "'X' is now. 'Twitter' (2020 to mid-2023) has the blue bird and 'Retweets'. The 2016 and 2012 looks need the Classic Twitter CSS too.",
+    "blocks.N.era:tw": "'X' is now. 'Twitter 2020-23' has the blue bird and 'Retweets'. The Classic Twitter looks need their own CSS too.",
     "blocks.N.header:tw": "The bar along the top of the phone. 'None' leaves it off, for when the tweets carry on after a bit of story.",
     "blocks.N.title:tw": "The title in the top bar, like 'Home' or 'Tweet'.",
     "blocks.N.twcBird:tw": "The little bird logo in the top bar, in place of the title.",
@@ -3656,7 +3656,7 @@
     "blocks.N.msgs.N.from:fb": "Who's posting. Their picture and name go at the top: from their profile, or the picture and name in the cast.",
     "blocks.N.msgs.N.time:fb": "When it was posted, like '2h' or 'Yesterday at 21:04'. It goes under their name.",
     "blocks.N.msgs.N.aud:fb": "The little picture after the time: the globe for a public post, two people for friends only, or a lock for only them.",
-    "blocks.N.fbLook:fb": "Facebook now, or Classic Facebook (2013 to 2016 or 2017 to 2019), which needs its own CSS. Only Facebook now has a dark mode.",
+    "blocks.N.fbLook:fb": "Facebook now, or Classic Facebook 2013-16 or 2017-19, which needs its own CSS. Only Facebook now has a dark mode.",
     "blocks.N.msgs.N.text:fb": "The post's words, with an empty line between paragraphs. @ and a cast name, like @Shane Hollander, goes bold and blue. <a href=\"#fb-more-fmt\" class=\"fb-more-link\">More formatting help</a>",
     "blocks.N.msgs.N.fbReacts:fb": "The reaction emoji beside the numbers, like 👍❤️😆. Facebook shows up to three.",
     "blocks.N.msgs.N.photos.N.url:fb": "A photo. One fills the width, two to four sit in tiles. " + PIC,
@@ -3688,7 +3688,7 @@
     "blocks.N.msgs.N.fbMore:fb": "Shows over the last photo, like \"+3\", when the post has more photos than the four you can see.",
     "blocks.N.msgs.N.fbBg:fb": "The words big and bold on a colour, like Facebook's coloured posts, in place of the words and photo. 'My own colours' uses the colours in your CSS.",
     "blocks.N.msgs.N.noShare:fb": "The Share button under the post. Untick it for a post that can't be shared, like one only friends can see.",
-    "blocks.N.msgs.N.fbNames:fb": "Who reacted, like 'Kara Pang and 23 others'. Only the 2017 to 2019 look shows it. Leave it empty for none.",
+    "blocks.N.msgs.N.fbNames:fb": "Who reacted, like 'Kara Pang and 23 others'. Only the 2017-19 look shows it. Leave it empty for none.",
     "blocks.N.msgs.N.fbN:fb": "How many reactions. It shows on the Like button. Leave it empty for none.",
     "blocks.N.msgs.N.liked:fb": "Starts the Like button blue, as if the POV/Phone Owner has liked it. Readers can click Like to turn it on or off.",
     "blocks.N.msgs.N.likeClick:fb": "Readers can click Like: it turns blue and the number goes up by one. Without the tick it's a plain button.",
@@ -3910,7 +3910,7 @@
     "blocks.N.msgs.N.photos.N.url:igdm": "A photo in the chat. Up to four share a bubble. " + PIC,
     "blocks.N.msgs.N.waReacts:igdm": "The emoji on the bubble. One kind, like '😂', shows the faces of who reacted. More than one kind, like '💀❤️', shows them all with a count.",
     "blocks.N.msgs.N.waCount:igdm": "How many reacted. Leave it empty to count the people picked below. Only three faces fit, so the rest show as '+2' (or however many).",
-    "blocks.N.msgs.N.faces:igdm": "Pick everyone who reacted, from the cast. Their faces go by the emoji, and their names are hidden there for readers with the workskin off.",
+    "blocks.N.msgs.N.faces:igdm": "Pick everyone who reacted, from the cast. Their faces go by the emoji, and their names are hidden there for readers with the work skin off.",
     "blocks.N.msgs.N.status:igdm": "The small grey line under the message: 'Seen', 'Sent', or 'Seen by 3' in a group. Usually only on the POV/Phone Owner's last message.",
     "blocks.N.html": "Type or paste your story. Select words and press a button to format them. To change a picture, click it. <a href=\"#fb-more-fmt\" class=\"fb-more-link\">More formatting help</a>",
     "blocks.N.label:story": "A name for this bit of the story, just for you, like 'Opening scene'. It shows when the box is folded up, and it isn't in the HTML.",
@@ -3926,7 +3926,7 @@
     "blocks.N.msgs.N.photos.N.alt:ig": ALT,
     "blocks.N.msgs.N.photos.N.desc:ig": "No picture? Describe it here instead, and the words show in a grey box where the photo would be.",
     "blocks.N.msgs.N.photos.N.land:ig": "Tick this if the picture is wider than it is tall, so it fills the shape without squashing.",
-    "blocks.N.era:ig": "'Instagram now' is today's look. The 2016 and 2012 looks are Classic Instagram, which needs the Classic Instagram CSS too.",
+    "blocks.N.era:ig": "'Instagram now' is today's look. The Classic Instagram looks need their own CSS too.",
     "blocks.N.script:ig": "One post per line: the name, a colon, then the caption, like 'Rose: made enough for the whole committee'. Then press 'Add these posts'.",
     "blocks.N.igScript:ig": "The old Instagram logo, in joined-up handwriting, in place of today's.",
     "blocks.N.igAppIcon:ig": "The little camera on the left of the top bar (on the 2012 look, the 2010 app icon).",
@@ -4246,7 +4246,7 @@
   function povAcc(b) { var me = char(b.pov); return me && POV_APP[b.type] ? accOf(me, MP.slugify(b.povAcc || ""), POV_APP[b.type]) : null; }
   function povAccField(b, P) {
     var me = char(b.pov), app = POV_APP[b.type];
-    if (!app || !isProfile(me) || b.era === "tw2012") return ""; // Classic (2012) Twitter's header has an icon, not their picture
+    if (!app || !isProfile(me) || b.era === "tw2012") return ""; // Classic Twitter 2012-15's header has an icon, not their picture
     var o = me.prof.accounts.filter(function (a) { return a.app === app && MP.slugify(a.acc); }).map(function (a) { var n = MP.slugify(a.acc); return [n, (t(a.name) || t(a.handle) || "acc-" + n) + " (acc-" + n + ")"]; });
     if (b.povAcc && !o.some(function (x) { return x[0] === b.povAcc; })) o.push([b.povAcc, "acc-" + b.povAcc]);
     return o.length ? field1(P + ".povAcc", "Which of their accounts", { type: "select", re: true, options: [["", nameOf(me) + " (main profile)"]].concat(o) }) : "";
@@ -5867,7 +5867,7 @@
     }
     else if (/^ig/.test(b.type)) {
       var feed = b.type === "igfeed", era = igEra(b);
-      h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".era", "Which look", { type: "select", re: true, options: [["", "Instagram now"], ["igc12", "Instagram (2012 to 2016)"], ["igc16", "Instagram (2016 to 2020)"]] }) + "</div>" +
+      h.push('<div class="fb-grid fb-grid3"><div>' + field(P + ".era", "Which look", { type: "select", re: true, options: [["", "Instagram now"], ["igc12", "Classic Instagram 2012-16"], ["igc16", "Classic Instagram 2016-20"]] }) + "</div>" +
         (era === "igc12" ? "" : "<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>") + "<div>" +
         field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div><div>" +
         field(P + ".scroll", feed ? "Long feeds" : "Long posts", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div></div>");
@@ -5896,7 +5896,7 @@
       // 2012-15 had no night mode, and the Classic looks are always phone width
       h.push('<div class="fb-grid">' + (twcYear(b) === "12" ? "" : "<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>") +
         (twcYear(b) ? "" : "<div>" + field(P + ".width", "Width", { type: "select", options: [["", "Phone width"], ["wide", "Full width"]] }) + "</div>") +
-        "<div>" + field(P + ".era", "Which look", { type: "select", re: true, options: [["", "X (from mid-2023)"], ["tw2020", "Twitter (2020 to mid-2023)"], ["tw2012", "Twitter (2012 to 2015)"], ["tw2016", "Twitter (2016 to 2019)"]] }) + "</div>" +
+        "<div>" + field(P + ".era", "Which look", { type: "select", re: true, options: [["", "X (from mid-2023)"], ["tw2020", "Twitter 2020-23"], ["tw2012", "Classic Twitter 2012-15"], ["tw2016", "Classic Twitter 2016-19"]] }) + "</div>" +
         (b.type !== "twone" ? "<div>" + field(P + ".scroll", b.type === "twfeed" ? "Long timelines" : "Long threads", { type: "select", options: [["", "Scroll inside the phone"], ["no-scroll", "Show it all"]] }) + "</div>" : "") +
         (b.type === "twone" ? "<div>" + field(P + ".scroll", "Long tweets", { type: "select", options: [["", "Scroll inside the box"], ["no-scroll", "Show it all"]] }) + "</div>" : "") +
         (b.type === "twfeed" ? "<div>" + field(P + ".pov", "Whose phone is it? (their picture goes at the top)", { type: "select", options: castOptions() }) + "</div>" : "") + "</div>");
@@ -8893,19 +8893,19 @@
     { group: "Basic", looks: [["", "Basic", "_ X", "", { dark: true }]] },
     { group: "Gmail", looks: [["gm", "Gmail", "", "", { dark: true }]] },
     { group: "Hotmail", looks: [
-      ["hm97", "Hotmail (1996 to 2000)", "Inbox · Compose · Addresses", "Hotmail", {}],
-      ["hm01", "MSN Hotmail (2001 to 2007)", "Hotmail", "msn Hotmail", {}],
-      ["hm07", "Windows Live Hotmail (2007 to 2012)", "Inbox · Contacts · Calendar", "Windows Live Hotmail", {}]] },
+      ["hm97", "Hotmail 1996-2000", "Inbox · Compose · Addresses", "Hotmail", {}],
+      ["hm01", "MSN Hotmail 2001-07", "Hotmail", "msn Hotmail", {}],
+      ["hm07", "Windows Live Hotmail 2007-12", "Inbox · Contacts · Calendar", "Windows Live Hotmail", {}]] },
     { group: "Yahoo Mail", looks: [
-      ["ym01", "Yahoo! Mail (1997 to 2005)", "Mail · Addresses · Calendar", "Yahoo! Mail", {}],
-      ["ym05", "Yahoo! Mail (2005 to 2013)", "Search Mail", "YAHOO! MAIL", {}],
-      ["ym13", "Yahoo Mail app (2013 to 2015)", "☆ ⋯", "Inbox", { photo: true }],
-      ["ym15", "Yahoo Mail app (2015 to 2019)", "☆ ⋯", "Inbox", {}],
-      ["ym19", "Yahoo Mail app (2019 on)", "☆ ⋯", "Inbox", { dark: true }]] },
+      ["ym01", "Yahoo! Mail 1997-2005", "Mail · Addresses · Calendar", "Yahoo! Mail", {}],
+      ["ym05", "Yahoo! Mail 2005-13", "Search Mail", "YAHOO! MAIL", {}],
+      ["ym13", "Yahoo Mail app 2013-15", "☆ ⋯", "Inbox", { photo: true }],
+      ["ym15", "Yahoo Mail app 2015-19", "☆ ⋯", "Inbox", {}],
+      ["ym19", "Yahoo Mail app 2019 on", "☆ ⋯", "Inbox", { dark: true }]] },
     { group: "Outlook", looks: [
-      ["ol12", "Outlook.com (2012 to 2015)", "🔍 ⋯", "Outlook", { icons: true }],
-      ["ol15", "Outlook app (2015 to 2018)", "☆ ⋯", "Inbox", {}],
-      ["ol18", "Outlook app (2018 on)", "☆ ⋯", "Inbox", { dark: true }]] }
+      ["ol12", "Outlook.com 2012-15", "🔍 ⋯", "Outlook", { icons: true }],
+      ["ol15", "Outlook app 2015-18", "☆ ⋯", "Inbox", {}],
+      ["ol18", "Outlook app 2018 on", "☆ ⋯", "Inbox", { dark: true }]] }
   ];
   function mailLook(key) {
     var f = null;
@@ -10683,8 +10683,8 @@
     return isMail({ type: ty }) || ty === "gm" ? "mail" : isChat({ type: ty }) ? "chat" : "feed";
   }
   // the add bar: the app, what kind of chat or post, then which look (only the looks the skin has for that kind)
-  var TW_LOOKS = [["", "X (from mid-2023)"], ["tw2020", "Twitter (2020 to mid-2023)"], ["tw2012", "Twitter (2012 to 2015)"], ["tw2016", "Twitter (2016 to 2019)"]];
-  var IG_LOOKS = [["", "Instagram now"], ["igc12", "Instagram (2012 to 2016)"], ["igc16", "Instagram (2016 to 2020)"]];
+  var TW_LOOKS = [["", "X (from mid-2023)"], ["tw2020", "Twitter 2020-23"], ["tw2012", "Classic Twitter 2012-15"], ["tw2016", "Classic Twitter 2016-19"]];
+  var IG_LOOKS = [["", "Instagram now"], ["igc12", "Classic Instagram 2012-16"], ["igc16", "Classic Instagram 2016-20"]];
   var NOW = [["", "Now"]];
   var ADD_APPS = [
     ["iMessage", [["imsg", "Chat", NOW]]],
