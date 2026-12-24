@@ -1663,53 +1663,23 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
 
 <div class="mob imsg">
   <div class="mob-body">
-    <p class="msg in typing-indicator animated">
-      <span class="hide"><em>Ilya</em> is typing...</span>
-      <span></span>
-      <span></span>
-      <span></span>
-    </p>
+    <p class="msg in typing-indicator animated"><span class="hide"><em>Ilya</em> is typing...</span> <span></span> <span></span> <span></span></p>
   </div>
 </div>
 
-<pre><code>&lt;p class="msg in typing-indicator animated"&gt;
-  &lt;span class="hide"&gt;&lt;em&gt;Ilya&lt;/em&gt; is typing...&lt;/span&gt;
-  &lt;span&gt;&lt;/span&gt;
-  &lt;span&gt;&lt;/span&gt;
-  &lt;span&gt;&lt;/span&gt;
-&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="msg in typing-indicator animated"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya&lt;/em&gt; is typing...&lt;/span&gt; &lt;span&gt;&lt;/span&gt; &lt;span&gt;&lt;/span&gt; &lt;span&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <p>They're white on blue bubbles (iMessage and X DMs) and Instagram's purple one, and grey everywhere else. To pick the colour yourself, add <code>dots-grey</code> or <code>dots-white</code> next to <code>animated</code>. It works on any bubble:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
-    <p class="msg out typing-indicator animated dots-grey">
-      <span class="hide"><em>Shane</em> is typing...</span>
-      <span></span>
-      <span></span>
-      <span></span>
-    </p>
-    <p class="msg in typing-indicator animated dots-white">
-      <span class="hide"><em>Ilya</em> is typing...</span>
-      <span></span>
-      <span></span>
-      <span></span>
-    </p>
+    <p class="msg out typing-indicator animated dots-grey"><span class="hide"><em>Shane</em> is typing...</span> <span></span> <span></span> <span></span></p>
+    <p class="msg in typing-indicator animated dots-white"><span class="hide"><em>Ilya</em> is typing...</span> <span></span> <span></span> <span></span></p>
   </div>
 </div>
 
-<pre><code>&lt;p class="msg out typing-indicator animated dots-grey"&gt;
-  &lt;span class="hide"&gt;&lt;em&gt;Shane&lt;/em&gt; is typing...&lt;/span&gt;
-  &lt;span&gt;&lt;/span&gt;
-  &lt;span&gt;&lt;/span&gt;
-  &lt;span&gt;&lt;/span&gt;
-&lt;/p&gt;
-&lt;p class="msg in typing-indicator animated dots-white"&gt;
-  &lt;span class="hide"&gt;&lt;em&gt;Ilya&lt;/em&gt; is typing...&lt;/span&gt;
-  &lt;span&gt;&lt;/span&gt;
-  &lt;span&gt;&lt;/span&gt;
-  &lt;span&gt;&lt;/span&gt;
-&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="msg out typing-indicator animated dots-grey"&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane&lt;/em&gt; is typing...&lt;/span&gt; &lt;span&gt;&lt;/span&gt; &lt;span&gt;&lt;/span&gt; &lt;span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p class="msg in typing-indicator animated dots-white"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya&lt;/em&gt; is typing...&lt;/span&gt; &lt;span&gt;&lt;/span&gt; &lt;span&gt;&lt;/span&gt; &lt;span&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <p>The moving dots are a GIF, a moving picture, so they need the reader's pictures to load. If pictures are switched off, the bubble shows no dots at all, just the "is typing..." words for readers without the workskin. The still dots are the default, so leave <code>animated</code> off if you'd rather not rely on a picture.</p>
 
@@ -1753,11 +1723,7 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   </div>
 </div>
 
-<pre><code>&lt;span class="faces"&gt;
-  &lt;span class="face"&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt;
-  &lt;span class="face"&gt;&lt;span class="pfp"&gt;&lt;img src="..." alt="Profile picture of samthecat"&gt;&lt;/span&gt;&lt;/span&gt;
-  &lt;span class="face colour3"&gt;SC&lt;/span&gt;
-&lt;/span&gt;</code></pre>
+<pre><code>&lt;span class="faces"&gt; &lt;span class="face"&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt; &lt;span class="face"&gt;&lt;span class="pfp"&gt;&lt;img src="..." alt="Profile picture of samthecat"&gt;&lt;/span&gt;&lt;/span&gt; &lt;span class="face colour3"&gt;SC&lt;/span&gt; &lt;/span&gt;</code></pre>
 
 <p>Where each app uses them is in its own chapter, like Instagram's <a href="instagram.html#s14-3-3">Liked By, With Faces</a>.</p>
 
@@ -1857,17 +1823,13 @@ In your HTML, add both names: <code>&lt;span class=&quot;name pfp-luca alt-junio
   <div class="mob-body">
     <div class="msg in gallery">
       <p class="hide"><em>Lily:</em></p>
-      <p class="photos one video vertical">
-        <iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Cat wandering around on the desk, totally uninterested in affection"></iframe>
-      </p>
+      <p class="photos one video vertical"><iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Cat wandering around on the desk, totally uninterested in affection"></iframe></p>
       <p class="video-desc">[Video: Cat wandering around on the desk, totally uninterested in affection]</p>
     </div>
   </div>
 </div>
 
-<pre><code>&lt;p class="photos one video vertical"&gt;
-  &lt;iframe width="315" height="560" src="https://archive.org/embed/..." frameborder="0" allowfullscreen title="..."&gt;&lt;/iframe&gt;
-&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="photos one video vertical"&gt;&lt;iframe width="315" height="560" src="https://archive.org/embed/..." frameborder="0" allowfullscreen title="..."&gt;&lt;/iframe&gt;&lt;/p&gt;</code></pre>
 
 <h4 id="s2-7-3">2.7.3 Photos in Facebook and Reddit Posts</h4>
 

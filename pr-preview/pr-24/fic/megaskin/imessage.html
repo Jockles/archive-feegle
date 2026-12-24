@@ -500,14 +500,18 @@
 <p>Every iMessage chat sits inside one box, called the container. It has a top bar with the contact's name, and then <code>mob-body</code>, which holds all of the messages. This is the smallest chat you can make:</p>
 
 <div class="mob imsg">
-  <p class="mob-header"><span class="name pfp-ilya"><span class="hide">Ilya</span></span></p>
+  <p class="mob-header">
+    <span class="name pfp-ilya"><span class="hide">Ilya</span></span>
+  </p>
   <div class="mob-body">
     <p class="msg in">are you awake</p>
   </div>
 </div>
 
 <pre><code>&lt;div class="mob imsg"&gt;
-  &lt;p class="mob-header"&gt;&lt;span class="name pfp-ilya"&gt;&lt;span class="hide"&gt;Ilya&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+  &lt;p class="mob-header"&gt;
+    &lt;span class="name pfp-ilya"&gt;&lt;span class="hide"&gt;Ilya&lt;/span&gt;&lt;/span&gt;
+  &lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;p class="msg in"&gt;are you awake&lt;/p&gt;
   &lt;/div&gt;
@@ -547,10 +551,14 @@
 <p>The top bar is <code>mob-header</code>, with the contact's name in it:</p>
 
 <div class="mob imsg">
-  <p class="mob-header"><span class="name pfp-ilya"><span class="hide">Ilya</span></span></p>
+  <p class="mob-header">
+    <span class="name pfp-ilya"><span class="hide">Ilya</span></span>
+  </p>
 </div>
 
-<pre><code>&lt;p class="mob-header"&gt;&lt;span class="name pfp-ilya"&gt;&lt;span class="hide"&gt;Ilya&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="mob-header"&gt;
+  &lt;span class="name pfp-ilya"&gt;&lt;span class="hide"&gt;Ilya&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
 
 <details>
 <summary>Options: a second line under the name</summary>
@@ -587,44 +595,26 @@
 <p>For someone without a picture, type their initials in the span instead, and they sit in a grey circle, like a contact with no photo on an iPhone:</p>
 
 <div class="mob imsg">
-  <p class="mob-header">
-    <span class="avatar"><span class="hide">Profile picture </span>S</span><span class="hide"> </span>
-    Scott
-  </p>
+  <p class="mob-header"><span class="avatar"><span class="hide">Profile picture </span>S</span><span class="hide"> </span> Scott</p>
 </div>
 
-<pre><code>&lt;p class="mob-header"&gt;
-  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;S&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-  Scott
-&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="mob-header"&gt;&lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;S&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt; Scott&lt;/p&gt;</code></pre>
 
 <p>Add one of <code>colour1</code> to <code>colour10</code> to the span for a coloured circle instead of the grey one, like <code>&lt;span class="avatar colour4"&gt;S&lt;/span&gt;</code>. For someone with a picture but no profile, put the picture in a <code>pfp</code> span instead of the initials, with alt text (see <a href="core.html#no-profile">Uploading a Profile Pic</a>):</p>
 
 <div class="mob imsg">
-  <p class="mob-header">
-    <span class="avatar"><span class="pfp"><img src="https://images.squidge.org/images/2026/12/05/GayCrosedHockeySticks.png" alt="Profile picture of Wyatt, rainbow crossed hockey sticks"></span></span><span class="hide"> </span>
-    Wyatt
-  </p>
+  <p class="mob-header"><span class="avatar"><span class="pfp"><img src="https://images.squidge.org/images/2026/12/05/GayCrosedHockeySticks.png" alt="Profile picture of Wyatt, rainbow crossed hockey sticks"></span></span><span class="hide"> </span> Wyatt</p>
 </div>
 
-<pre><code>&lt;p class="mob-header"&gt;
-  &lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/GayCrosedHockeySticks.png" alt="Profile picture of Wyatt, rainbow crossed hockey sticks"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;
-  Wyatt
-&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="mob-header"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/GayCrosedHockeySticks.png" alt="Profile picture of Wyatt, rainbow crossed hockey sticks"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt; Wyatt&lt;/p&gt;</code></pre>
 
 <p>A group chat can have a picture too. Put the same <code>avatar</code> span at the start of the header, before the group's name. It takes a picture, initials with a colour, an empty grey circle, or a profile, like the group chat profile in <a href="core.html#character-profiles">Character Profiles</a>. With no span, the group has no picture:</p>
 
 <div class="mob imsg pov-shane">
-  <p class="mob-header">
-    <span class="avatar"><span class="pfp"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Group picture, a blurred photo of a hockey game"></span></span>
-    gays and europeans (and hayden)<span class="hide"> - </span><span>iMessage group</span>
-  </p>
+  <p class="mob-header"><span class="avatar"><span class="pfp"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Group picture, a blurred photo of a hockey game"></span></span> gays and europeans (and hayden)<span class="hide"> - </span><span>iMessage group</span></p>
 </div>
 
-<pre><code>&lt;p class="mob-header"&gt;
-  &lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Group picture, a blurred photo of a hockey game"&gt;&lt;/span&gt;&lt;/span&gt;
-  gays and europeans (and hayden)&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage group&lt;/span&gt;
-&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="mob-header"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Group picture, a blurred photo of a hockey game"&gt;&lt;/span&gt;&lt;/span&gt; gays and europeans (and hayden)&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage group&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <p>A group without its own picture shows two of its members instead, overlapping. Wrap two <code>avatar</code> spans in an <code>avatars</code> span, the same as an Instagram group (see <a href="instagram.html#s14-6-4">Instagram DM Window</a>). Each one takes a picture, initials with a colour, or a profile:</p>
 
@@ -1547,9 +1537,7 @@
   <div class="mob-body">
     <div class="msg in gallery">
       <p class="hide"><em>Ilya:</em></p>
-      <p class="photos one video vertical">
-        <iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Izzy, unbothered"></iframe>
-      </p>
+      <p class="photos one video vertical"><iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Izzy, unbothered"></iframe></p>
       <p class="video-desc">[Video: Izzy wanders across the desk and ignores every hand held out to her]</p>
     </div>
   </div>
@@ -1593,16 +1581,10 @@
 <p>Write the name straight into the header. That's all a one-off contact needs:</p>
 
 <div class="mob imsg">
-  <p class="mob-header">
-    <span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-ilya"></span></span><span class="hide">, </span>
-    Ilya<span class="hide"> - </span><span>iMessage</span>
-  </p>
+  <p class="mob-header"><span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-ilya"></span></span><span class="hide">, </span> Ilya<span class="hide"> - </span><span>iMessage</span></p>
 </div>
 
-<pre><code>&lt;p class="mob-header"&gt;
-  &lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;
-  Ilya&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage&lt;/span&gt;
-&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="mob-header"&gt;&lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt; Ilya&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <details>
 <summary>Options: a name from a profile</summary>

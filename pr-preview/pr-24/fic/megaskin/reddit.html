@@ -752,7 +752,9 @@
 <p>After the <code>app-screen</code> come the round button for jumping to the next comment, which sits over the bottom right of the screen, and the "Join the conversation" box:</p>
 
 <pre><code>&lt;p class="rd-jump"&gt;&lt;span class="ic ic-dropdown"&gt;&amp;#8964;&lt;/span&gt;&lt;/p&gt;
-&lt;p class="footer"&gt;&lt;span class="rd-join"&gt;&lt;span class="ic ic-add"&gt;+&lt;/span&gt;Join the conversation&lt;/span&gt;&lt;/p&gt;</code></pre>
+&lt;p class="footer"&gt;
+  &lt;span class="rd-join"&gt;&lt;span class="ic ic-add"&gt;+&lt;/span&gt;Join the conversation&lt;/span&gt;
+&lt;/p&gt;</code></pre>
 
 <p>Leave out the <code>rd-jump</code> line if you don't want the button.</p>
 
@@ -762,10 +764,14 @@
 <p>For a comment someone is halfway through writing, like Luca's at the top of the chapter, add <code>typed</code> to the <code>rd-join</code>, write the words in place of "+ Join the conversation", and put a <code>send</code> span last inside it. The bar opens into a box, with the send button in its bottom corner. The <code>rd-on</code> line at the start is optional: it says which post you're replying to, with the title in <code>&lt;b&gt;</code>:</p>
 
 <div class="mob rd">
-  <p class="footer"><span class="rd-join typed"><span class="rd-on">Commenting on <b>Hollander and Rozanov were seen getting coffee together and I need answers</b></span><span class="hide">: </span>rule 4 is my favourite rule<span class="hide"> </span><span class="send ic ic-send">&#10148;</span></span></p>
+  <p class="footer">
+    <span class="rd-join typed"><span class="rd-on">Commenting on <b>Hollander and Rozanov were seen getting coffee together and I need answers</b></span><span class="hide">: </span>rule 4 is my favourite rule<span class="hide"> </span><span class="send ic ic-send">&#10148;</span></span>
+  </p>
 </div>
 
-<pre><code>&lt;p class="footer"&gt;&lt;span class="rd-join typed"&gt;&lt;span class="rd-on"&gt;Commenting on &lt;b&gt;Hollander and Rozanov were seen getting coffee together and I need answers&lt;/b&gt;&lt;/span&gt;&lt;span class="hide"&gt;: &lt;/span&gt;rule 4 is my favourite rule&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="footer"&gt;
+  &lt;span class="rd-join typed"&gt;&lt;span class="rd-on"&gt;Commenting on &lt;b&gt;Hollander and Rozanov were seen getting coffee together and I need answers&lt;/b&gt;&lt;/span&gt;&lt;span class="hide"&gt;: &lt;/span&gt;rule 4 is my favourite rule&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="send ic ic-send"&gt;&amp;#10148;&lt;/span&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
 
 <p>Put the flashing cursor from the core straight after the last word if you like: <code>&lt;span class="cursor"&gt;|&lt;/span&gt;</code>.</p>
 
@@ -853,11 +859,13 @@
 <div class="mob rd post">
   <div class="post">
     <p class="rd-title">Montreal last night. You could feel it when Hollander scored</p>
-          <p class="photos one"><span class="photo"><img src="https://images.squidge.org/images/2026/12/05/centrebell.jpg" alt="The inside of the arena from high in the stands, the ice lit up and every seat full"></span></p>
+    <p class="photos one"><span class="photo"><img src="https://images.squidge.org/images/2026/12/05/centrebell.jpg" alt="The inside of the arena from high in the stands, the ice lit up and every seat full"></span></p>
   </div>
 </div>
 
-<pre><code>&lt;p class="photos one"&gt;&lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/centrebell.jpg" alt="The inside of the arena from high in the stands, the ice lit up and every seat full"&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="photos one"&gt;
+  &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/centrebell.jpg" alt="The inside of the arena from high in the stands, the ice lit up and every seat full"&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
 
 <p>To describe a picture in words instead, put an <code>img-desc</code> span in the photo (see <a href="core.html#s2-7-1">Pictures and Alt Text</a>). For a tall picture, add <code>portrait</code> after <code>one</code>, and it's cut to a tall box.</p>
 
@@ -925,7 +933,9 @@
   </div>
 </div>
 
-<pre><code>&lt;p class="photos one video"&gt;&lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat1.jpg" alt="Video: Izzy on the desk, ignoring a hand held out to her"&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="photos one video"&gt;
+  &lt;span class="photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Cat1.jpg" alt="Video: Izzy on the desk, ignoring a hand held out to her"&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
 
 <p>A described still, with an <code>img-desc</code>, gets the play button too, above the words. For a video that really plays, put the video's embed code in the line, in place of the <code>photo</code> span. Keep the <strong>whole</strong> <code>src</code> link, plus <code>frameborder</code> and a <code>title</code>, and add a video description after it (see <a href="core.html#s2-2-6">Video Descriptions</a>):</p>
 
@@ -936,7 +946,9 @@
   </div>
 </div>
 
-<pre><code>&lt;p class="photos one video"&gt;&lt;iframe width="560" height="315" src="https://archive.org/embed/all-the-things-she-hockey" frameborder="0" allowfullscreen title="All The Things She Hockey"&gt;&lt;/iframe&gt;&lt;/p&gt;
+<pre><code>&lt;p class="photos one video"&gt;
+  &lt;iframe width="560" height="315" src="https://archive.org/embed/all-the-things-she-hockey" frameborder="0" allowfullscreen title="All The Things She Hockey"&gt;&lt;/iframe&gt;
+&lt;/p&gt;
 &lt;p class="video-desc"&gt;[Video: a fan edit of Shane and Ilya on the ice, set to 'All The Things She Said']&lt;/p&gt;</code></pre>
 
 <p>A <code>video</code> tag with <code>controls</code> works too, for a video file you host yourself. Add <code>portrait</code> for a video filmed upright.</p>
@@ -961,7 +973,7 @@
 
 <div class="mob rd post">
   <div class="post">
-          <div class="link-card">
+    <div class="link-card">
       <p class="link-img"><img src="https://images.squidge.org/images/2026/12/05/ScotiaBank_Place_Inside_empty_2006.jpg" alt="An empty ice hockey arena"></p>
       <p class="link-url">en.wikipedia.org</p>
       <p class="link-title">Ice resurfacer - Wikipedia</p>
