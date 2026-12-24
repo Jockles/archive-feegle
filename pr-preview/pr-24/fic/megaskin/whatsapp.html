@@ -1499,7 +1499,7 @@
 <details>
 <summary>Options: a half-typed message</summary>
 
-<p>For a message someone is halfway through writing, add <code>typed</code> to the <code>msgbar</code> so the words go dark and wrap onto more lines, and swap "Message" for what they're typing. WhatsApp hides the camera while you type and turns the microphone into a send arrow, so take out the camera and put <code>&amp;#10148;</code> in the green circle instead:</p>
+<p>For a message someone is halfway through writing, add <code>typed</code> to the <code>msgbar</code> so the words go dark and wrap onto more lines, and swap "Message" for what they're typing. WhatsApp hides the camera while a message is being typed and turns the microphone into a send arrow, so take out the camera and put <code>&amp;#10148;</code> in the green circle instead:</p>
 
 <div class="mob wa pov-shane">
   <p class="footer">
@@ -1769,7 +1769,7 @@
 <p>Put the name of the person being quoted in <code>&lt;b&gt;</code>, then a line break, then the words of the original message. For a character with a profile, the name is their name span, like Lily here.</p>
 
 <details>
-<summary>Options: when someone replies to you</summary>
+<summary>Options: when someone replies to the POV character</summary>
 
 <p>When someone replies to a message the POV character sent, their bubble quotes it, and WhatsApp labels it "You" in green. So the bubble is a received one (<code>in</code>), the name in the quote is <code>You</code>, and it takes the green colour class, <code>colour8</code>:</p>
 
@@ -2605,7 +2605,7 @@
 
 <h4 id="s7-6-2">7.6.2 Phone Numbers and Nicknames</h4>
 
-<p>In a group, anyone who isn't saved in your contacts shows up as a phone number, or as the nickname they've given themselves, which starts with a <code>~</code>. WhatsApp puts the number at the right-hand end of the name line. To do that, put a <code>wa-no</code> span inside the <code>who</code> paragraph:</p>
+<p>In a group, anyone who isn't saved in the POV character's contacts shows up as a phone number, or as the nickname they've given themselves, which starts with a <code>~</code>. WhatsApp puts the number at the right-hand end of the name line. To do that, put a <code>wa-no</code> span inside the <code>who</code> paragraph:</p>
 
 <div class="mob wa">
   <div class="mob-body">
@@ -2627,7 +2627,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
-<p>For someone who is saved in your contacts, just write their name and leave the number out. If you want a name in the normal text colour (for yourself, for example), leave the colour class off.</p>
+<p>For someone who is saved in the POV character's contacts, just write their name and leave the number out. If you want a name in the normal text colour (for the POV character, for example), leave the colour class off.</p>
 
 <details>
 <summary>Options: a number from a profile, and saving it partway</summary>
