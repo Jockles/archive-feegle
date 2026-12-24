@@ -167,7 +167,7 @@
     (ex.chats || [{ chat: ex.chat, msgs: ex.msgs }]).forEach(function (one, n) {
       var b = exampleBlock(one.chat, one.msgs, ids);
       if (n) b.fold = true; // only the first chat starts open
-      S.blocks.push(b);
+      S.blocks.push(darkStart(b)); // (dark, with "Default to dark mode" on)
     });
   }
   function exampleBlock(chat, msgs, ids) {
@@ -215,8 +215,21 @@
     msgs.forEach(function (line, i) { if (line[2] && line[2].reply !== undefined) b.msgs[i].replyTo = b.msgs[line[2].reply][b.type === "twthread" ? "from" : "id"]; });
     return b;
   }
-  // the first chat on a new page is the first example, in dark mode like every new chat
-  function starter() { loadExample(0); S.blocks.forEach(function (b) { if (b.type !== "text" && b.type !== "raw" && !b.theme) b.theme = "theme-dark"; }); }
+  // the first chat on a new page is the first example
+  function starter() { loadExample(0); }
+  // "Default to dark mode", at the top: new boxes and loaded examples start dark. It's kept for the next visit, and isn't part of the saved work
+  var DARK_KEY = "megaskin-fic-builder-dark";
+  function darkDefault() { try { return localStorage.getItem(DARK_KEY) === "1"; } catch (e) { return false; } }
+  // (looks with no dark mode stay light; Grindr is only ever dark, with no class for it)
+  function darkCan(b) {
+    if (b.type === "text" || b.type === "raw" || isGr(b)) return false;
+    if (/^tw(feed|thread|one)$/.test(b.type) && b.era === "tw2012") return false;
+    if ((b.type === "igfeed" || b.type === "igone") && b.era === "igc12") return false;
+    if (isMail(b)) { var ml = mailLook(b.look); if (!ml || !ml.can.dark) return false; }
+    if (/^fb(feed|one)$/.test(b.type) && !fbDarkOk(b)) return false;
+    return true;
+  }
+  function darkStart(b) { if (darkDefault() && !b.theme && darkCan(b)) b.theme = "theme-dark"; return b; }
   // a timeline saved before timelines always had the app screen becomes single tweets
   // work saved before: a timeline with no app screen is single tweets now, and the auto theme is gone (light)
   function oldFeed(b) { if (b.type === "twfeed" && !b.app) b.type = "twone"; if (b.theme === "theme-auto") b.theme = ""; if (b.type === "wa" && b.headPic === undefined) b.headPic = true; if (b.type === "igfeed" && b.igStories === undefined) b.igStories = true; if (b.type === "dc" && dcDmChan(b.chan)) b.type = "dcdm"; if (b.type === "tbone" && tbAllOld(b)) b.type = "tbold"; mailOld(b); }
@@ -10292,8 +10305,8 @@
       case "saved-del": S.cast[n[0]].prof.saved.splice(n[1], 1); break;
       case "add-pick": S.blocks.push(addPicked()); break;
       case "add": {
-        // new chats, feeds and posts start in dark mode
-        var nb = newBlock(a[1]); if (nb.type !== "text" && nb.type !== "raw") nb.theme = "theme-dark";
+        // new chats, feeds and posts start in dark mode with "Default to dark mode" on
+        var nb = darkStart(newBlock(a[1]));
         S.blocks.push(nb); break;
       }
       case "raw-story": {
@@ -10742,10 +10755,15 @@
   $("fb-add-app").addEventListener("change", function () { addFill(); addRemember(); });
   $("fb-add-kind").addEventListener("change", function () { addFill("kind"); addRemember(); });
   $("fb-add-look").addEventListener("change", addRemember);
+  (function () {
+    var dk = $("fb-dark-default"); if (!dk) return;
+    dk.checked = darkDefault();
+    dk.addEventListener("change", function () { try { if (dk.checked) localStorage.setItem(DARK_KEY, "1"); else localStorage.removeItem(DARK_KEY); } catch (e) {} });
+  })();
   // a new box of the picked kind, already set to the picked look (looks with no dark mode start light)
   function addPicked() {
     var kind = ADD_APPS[+$("fb-add-app").value][1][+$("fb-add-kind").value], look = (kind[2][+$("fb-add-look").value] || kind[2][0])[0];
-    var nb = newBlock(kind[0]); nb.theme = isGr(nb) ? "" : "theme-dark";
+    var nb = newBlock(kind[0]); nb.theme = isGr(nb) || !darkDefault() ? "" : "theme-dark";
     if (/^tw(feed|thread|one)$/.test(nb.type)) { nb.era = look; if (look === "tw2012") nb.theme = ""; }
     else if (nb.type === "igfeed" || nb.type === "igone") { nb.era = look; if (look === "igc12") nb.theme = ""; }
     else if (nb.type === "fbfeed" || nb.type === "fbone") { nb.fbLook = look; if (!fbDarkOk(nb)) nb.theme = ""; }
