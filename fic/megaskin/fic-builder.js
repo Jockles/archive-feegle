@@ -5816,12 +5816,16 @@
 
   // ---------- script box ----------
 
+  // (@ and a profile's short name always means that profile, for when someone else in the cast has the same name)
   function findChar(name) {
     var n = name.trim().toLowerCase();
-    var hit = S.cast.filter(function (c) { return nameOf(c).toLowerCase() === n; })[0];
+    var hit = n.charAt(0) === "@" ? S.cast.filter(function (c) { return isProfile(c) && slugOf(c) === n.slice(1); })[0] : null;
+    if (!hit) hit = S.cast.filter(function (c) { return nameOf(c).toLowerCase() === n; })[0];
     if (!hit) hit = S.cast.filter(function (c) { return nameOf(c).toLowerCase().split(/\s+/)[0] === n; })[0];
     return hit;
   }
+  // the name to write in a box so that findChar finds this same person again
+  function refName(c) { return findChar(nameOf(c)) !== c && isProfile(c) && slugOf(c) ? "@" + slugOf(c) : nameOf(c); }
   function addScript(bi) {
     var b = S.blocks[bi], last = b.msgs.length ? b.msgs[b.msgs.length - 1] : null;
     var from = last && char(last.from) ? last.from : "", time = last ? last.time : "";
@@ -7868,7 +7872,7 @@
     var lines = [];
     while (is(ks[0], "p.comment")) {
       var cm = inl(ks.shift()), who = is(cm[0], "b") ? cm.shift() : null;
-      if (who) { var wc = who.querySelector("[class*=pfp-]") ? igPerson(who) : null; lines.push((wc ? nameOf(wc) : words(who)) + ": " + textBack(cm)); }
+      if (who) { var wc = who.querySelector("[class*=pfp-]") ? igPerson(who) : null; lines.push((wc ? refName(wc) : words(who)) + ": " + textBack(cm)); }
       else lines.push(textBack(cm));
     }
     m.comments = lines.join("\n");
@@ -7905,7 +7909,7 @@
         var ring = p.classList.contains("close") ? " (close)" : p.classList.contains("plain") ? " (seen)" : "";
         var c = S.cast.filter(function (x) { return (isProfile(x) || reusable(x)) && igName(x) === sn.textContent; })[0];
         if (!c && canon(pc.outerHTML) !== canon('<span class="avatar">' + esc(sn.textContent.charAt(0).toUpperCase()) + "</span>")) { c = freshChar(sn.textContent); looks(c, pc); }
-        return (c ? nameOf(c) : sn.textContent) + ring;
+        return (c ? refName(c) : sn.textContent) + ring;
       }).filter(Boolean).join("\n");
     }
     ks.forEach(function (d) { if (!is(d, "div.mob.ig")) no(); b.msgs.push(igPostBack(b, d)); });
@@ -9494,7 +9498,7 @@
       if (b.msgs) Object.keys(alts).forEach(function (id) { if (!/^pfp/.test(alts[id]) && bare[slugOf(char(id))] && b.msgs.some(function (m) { return m.from === id && m.as; })) delete alts[id]; });
       // a message's own alt that's the chat's alt anyway
       if (b.msgs) b.msgs.forEach(function (m) { if (m.as && alts[m.from] && m.as === "alt:" + alts[m.from]) delete m.as; });
-      b.altPics = Object.keys(alts).map(function (id) { return nameOf(char(id)) + ": " + alts[id]; }).join("\n");
+      b.altPics = Object.keys(alts).map(function (id) { return refName(char(id)) + ": " + alts[id]; }).join("\n");
       // the words after WhatsApp's delivered and sent ticks are new: HTML from before them still reads
       var noFrom = !CALL_FROM_RE.test(html); CALL_FROM_RE.lastIndex = 0;
       var want = canon(tickless(b, html, noFrom));
