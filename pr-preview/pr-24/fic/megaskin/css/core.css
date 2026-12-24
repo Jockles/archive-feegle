@@ -254,9 +254,9 @@
    <p class="msg in typing-indicator animated"> ... </p> */
 #workskin .typing-indicator.animated span:empty{display:none}
 #workskin .typing-indicator.animated::after{content:"";display:inline-block;width:2.3em;height:0.63em;background:url(https://images.squidge.org/images/2026/12/23/typing-dots-grey.gif) no-repeat;background-size:100% 100%}
-/* on a blue bubble the moving dots are white */
+/* on a blue bubble, and Instagram's purple one, the moving dots are white */
 #workskin .imsg .out.typing-indicator.animated:not(.sms)::after{background-image:url(https://images.squidge.org/images/2026/12/23/typing-dots-white.gif)}
-#workskin .twdm .out.typing-indicator.animated::after{background-image:url(https://images.squidge.org/images/2026/12/23/typing-dots-white.gif)}
+#workskin .twdm .out.typing-indicator.animated::after,#workskin .igdm .out.typing-indicator.animated::after{background-image:url(https://images.squidge.org/images/2026/12/23/typing-dots-white.gif)}
 /* Instagram's dots are a little smaller */
 #workskin .igdm .typing-indicator.animated::after{width:2.1em;height:0.57em}
 /* Discord: in a message the three spans stay hidden too; under the message box the dots come first, before the names */
