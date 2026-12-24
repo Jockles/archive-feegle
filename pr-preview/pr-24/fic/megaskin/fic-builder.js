@@ -2224,7 +2224,7 @@
       }
     }
     h.push('<div class="fb-grid"><div>' + field(P + ".fbReacts", "Reaction emoji", { ph: "emoji" }) + "</div><div>" + field(P + ".fbN", "Reactions", { ph: "214" }) + "</div><div>" +
-      field(P + ".fbC", "Comments", { ph: "38" }) + "</div><div>" + field(P + ".fbS", "Shares", { ph: "12" }) + "</div><div>" + field(P + ".liked", "Liked", { type: "check", re: true }) + "</div><div>" + field(P + ".likeClick", "Clickable like", { type: "check", re: true }) + "</div><div>" + field(P + ".noShare", "No Share button", { type: "check" }) + "</div></div>");
+      field(P + ".fbC", "Comments", { ph: "38" }) + "</div><div>" + field(P + ".fbS", "Shares", { ph: "12" }) + "</div><div>" + field(P + ".liked", "Liked", { type: "check", re: true }) + "</div><div>" + field(P + ".likeClick", "Clickable like", { type: "check", re: true }) + "</div><div>" + field(P + ".noShare", "Share button", { type: "check", inv: true }) + "</div></div>");
     h.push(field(P + ".fbNames", "Who reacted", { ph: "Kara Pang and 23 others" }));
     if (t(m.fbN) && m.likeClick !== false) h.push(field(P + ".fbOn", "Reactions after a click on Like", { ph: fbLikeOn(Object.assign({}, m, { fbOn: "" })) }));
     h.push('<h4 class="fb-h">Comments</h4>' + field(P + ".sortOn", "Sort line above them", { type: "check", re: true }) + (m.sortOn ? field(P + ".sortText", "", { ph: "Most relevant", wrap: true }) : ""));
@@ -3687,7 +3687,7 @@
     "blocks.N.msgs.N.fbTall:fb": "With three photos, the first one goes tall down the left and the other two stack on the right. Without it, the first one goes wide across the top.",
     "blocks.N.msgs.N.fbMore:fb": "Shows over the last photo, like \"+3\", when the post has more photos than the four you can see.",
     "blocks.N.msgs.N.fbBg:fb": "The words big and bold on a colour, like Facebook's coloured posts, in place of the words and photo. 'My own colours' uses the colours in your CSS.",
-    "blocks.N.msgs.N.noShare:fb": "Leaves the Share button out, for a post that can't be shared, like one only friends can see.",
+    "blocks.N.msgs.N.noShare:fb": "The Share button under the post. Untick it for a post that can't be shared, like one only friends can see.",
     "blocks.N.msgs.N.fbNames:fb": "Who reacted, like 'Kara Pang and 23 others'. Only the 2017 to 2019 look shows it. Leave it empty for none.",
     "blocks.N.msgs.N.fbN:fb": "How many reactions. It shows on the Like button. Leave it empty for none.",
     "blocks.N.msgs.N.liked:fb": "Starts the Like button blue, as if the POV/Phone Owner has liked it. Readers can click Like to turn it on or off.",
@@ -4996,7 +4996,7 @@
       (m.photos.length > 1 && m.vidMode !== "still" ? field(P + ".rows", "Pictures per row", { ph: "1 3w 2w (one, then three, then two: w wide, t tall)" }) : "") +
       (old ? "" : tbLinkFields(P, m)) + (chain ? rbFields : "") + "</div>");
     // old style: an ask couldn't be reblogged, so a post with one gets no more reblogs (HTML that has both keeps them)
-    h.push((old && m.asks.length ? '<p class="fb-note">Old style asks couldn\'t be reblogged. Take the ask off to add a reblog.</p>' : btn("tbr-add:" + bi + ":" + mi, "Add reblog")) + (chain ? "</div>" : rbFields));
+    h.push((old && m.asks.length ? '<p class="fb-note">Old style asks couldn\'t be reblogged. Take the ask off to add a reblog.</p>' : btn("tbr-add:" + bi + ":" + mi, "Add reblog")) + (chain ? "</div>" : old && m.asks.length && !m.rbQuiet && !t(m.rbFrom) ? "" : rbFields));
     if (m.open) {
       h.push('<div class="fb-extras">');
       {

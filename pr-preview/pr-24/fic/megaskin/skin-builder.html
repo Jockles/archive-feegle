@@ -86,6 +86,7 @@
     <p>Tick the apps you want, add any profiles, and this puts together a work skin with only those apps and only your characters. The core is always in, because every app needs it.</p>
     <p>The tutorial's example profiles (Stan, Rose, Ilya and the rest) aren't part of the skin, so it only has your own characters. Want them for testing? Tick 'Include the example profiles' below, or get them from their own file: <a href="css/example-profiles.css?v=854e00fd">example-profiles.css</a>.</p>
     <p>Nothing you paste leaves your browser. When you're done, copy the skin or download it, and paste it into the CSS box of a work skin on AO3.</p>
+    <p>This only makes the skin. For the chats that go in your chapter, use the <a href="fic-builder.html">Fic Builder</a>.</p>
     <p>Don't need your own profiles yet? The <a href="megaskin.css?v=3f42268a">full megaskin</a> and the <a href="css/core.css">core on its own</a> have none in them.</p>
     </div>
     <aside class="tut-box">
@@ -105,7 +106,7 @@
       </fieldset>
 
       <fieldset id="profiles-box">
-        <legend>Your profiles <span class="tut-help" tabindex="0"><span>Add the files you downloaded from the Profile Maker or the Fic Builder, one or several at once. They go into your skin as they are. Leave this empty if you only use one-off characters.</span></span></legend>
+        <legend>Your profiles <span class="tut-help" tabindex="0"><span>Add CSS files you've saved, one or several at once, or paste profiles you've copied from the Profile Maker. They go into your skin as they are. Leave this empty if you only use one-off characters.</span></span></legend>
         <p class="hint">Profiles are optional. They're shortcuts for characters who show up a lot. You can make them in the <a href="profile-maker.html">Profile Maker</a>. Everyone else can be a one-off, with no profile.</p>
         <p><label for="open-css">Add your profile files:</label> <input type="file" id="open-css" accept=".css,text/css,text/plain" multiple></p>
         <p><label for="profiles">Or paste copied profiles here:</label></p>
@@ -133,6 +134,7 @@
       <p><label><input type="checkbox" id="examples"> Include the example profiles (for testing) <span class="tut-help" tabindex="0"><span>Adds the tutorial's example profiles (Stan, Rose, Ilya and more), so copied examples look right. Leave it unticked for only your own characters.</span></span></label></p>
       <p class="hint" id="notes-hint">All the notes between /* and */ are taken out by AO3 when you save the skin, so the skin you see on AO3 will be a lot shorter than this. That's normal. Keep a copy of this one if you want the notes.</p>
       <p class="hint" id="size"></p>
+      <p class="warn" id="over" role="status"></p>
       <textarea id="skin" aria-label="Your skin" readonly></textarea>
     </div>
   </div>
@@ -149,7 +151,7 @@ Tutorial([
   { title: "Make a skin", target: "#apps-box",
     text: "<p>This makes a work skin with only the apps you use. Tick each app that's in your fic. The core is always in.</p><p>Profiles come next, and they're optional: shortcuts for characters who show up a lot. Anyone else can be a one-off with no CSS, and the chats look the same either way.</p>" },
   { title: "Add your profiles", target: "#profiles-box",
-    text: "<p>Under <b>'Your profiles'</b>, pick the files you downloaded from the <a href=\"profile-maker.html\">Profile Maker</a> or the Fic Builder. You can pick several at once, or paste profiles you've copied. They go straight into your skin, and there's nothing else to do to them.</p><p>No profiles? Leave this empty.</p>" },
+    text: "<p>Under <b>'Your profiles'</b>, paste the profiles you've copied from the <a href=\"profile-maker.html\">Profile Maker</a>, or pick the CSS files you've saved. You can add several at once. They go straight into your skin, and there's nothing else to do to them.</p><p>No profiles? Leave this empty.</p>" },
   { title: "Light, dark or both", target: "#mode-box",
     text: "<p>Only using light chats, or only dark ones? Pick it under <b>'Light and dark'</b> and the skin gets shorter. Not sure? Leave it on <b>'Both'</b>.</p>" },
   { title: "Copy your skin", target: "#copy",
@@ -237,6 +239,8 @@ Tutorial([
     $("notes-hint").hidden = bare;
     var n = function (x) { return x.toLocaleString("en-GB"); }, size = MS.ao3Size, noNotes = MS.noNotes;
     $("mode-size").textContent = "Only light mode saves about " + n(size(noNotes(full)) - size(noNotes(MS.lightOnly(full)))) + " characters on AO3, only dark mode about " + n(size(noNotes(full)) - size(noNotes(MS.darkOnly(full)))) + ".";
+    // AO3 counts the notes too, so a skin that's too long with them may fit without
+    $("over").textContent = size(out) <= MS.AO3_MAX ? "" : "That's over AO3's limit of " + n(MS.AO3_MAX) + ". " + (size(noNotes(out)) <= MS.AO3_MAX ? "Tick 'Without the notes' and it fits." : "Untick the apps you don't use to make it shorter.");
     $("size").textContent = bare ? n(size(out)) + " characters" : n(size(out)) + " characters (" + n(size(noNotes(out))) + " without comments)";
   }
 
