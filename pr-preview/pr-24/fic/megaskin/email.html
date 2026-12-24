@@ -182,6 +182,36 @@
 
 <pre><code>&lt;div class="mob mail"&gt;[title bar, header lines, body and button bar go here]&lt;/div&gt;</code></pre>
 
+<p>It's light unless you add <code>theme-dark</code> to the container, like this:</p>
+
+<div class="mob mail theme-dark">
+  <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Charity gala - forms to sign</p>
+  <p class="mail-field"><b>From:</b> <span class="email pfp-yuna acc-work"><span class="hide">Yuna@HollanderHockey.com</span></span></p>
+  <p class="mail-field"><b>Subject:</b> Re: Charity gala - forms to sign</p>
+  <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">gala-forms.doc (9 KB)</span> <span class="mail-attachment img">headshot.gif (70 KB)</span> <span class="mail-attachment">last-year.zip (5 MB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>07-06, 10:02, Yuna Hollander wrote:</p>
+      <p>Shane, the gala forms are coming tomorrow. Sign all of them.</p>
+    </div>
+    <div class="quote">
+      <p>08-06, 18:02, Shane Hollander wrote:</p>
+      <p>Do I really have to sign them all again? I signed them last year.</p>
+      <p class="mail-field"><b>Attached:</b> <span class="mail-attachment img">signed-last-year.jpg (64 KB)</span></p>
+    </div>
+    <p>Hi Shane,</p>
+    <p>Yes. Last year you were a guest. This year your name is on the foundation, so it is on every page. Please sign them before Friday, and send me a headshot that isn't the one where you're asleep on the plane.</p>
+    <p>This is the one from last year, eyes open. Something like this:</p>
+    <p class="mail-img"><span class="img-desc">[Shane's headshot from last year: team jersey, eyes open]</span></p>
+    <p>Ilya, I know you read these. Yours are in the same envelope.</p>
+    <p class="mail-signature">Yuna Hollander<br>Director, The Irina Foundation</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Forward</span><span class="hide"> - </span><span>Delete</span></p>
+</div>
+
+<pre><code>&lt;div class="mob mail theme-dark"&gt;</code></pre>
+
 <h5 id="s22-1-2-1">22.1.2.1 Header</h5>
 
 <p>The dark title bar is a paragraph with <code>mail-header</code>. The little minimise and close marks go in a span <em>first</em>, so they sit on the right, and then the title:</p>
@@ -260,7 +290,13 @@
 
 <p>An attachment is the file's name in the header line. A picture can also show in the email itself, like the headshot in Yuna's reply. Put it in the message, on a line of its own, in a paragraph with <code>mail-img</code>. It shows at its own size, up to the full width of the email:</p>
 
-<pre><code>&lt;p class="mail-img"&gt;&lt;img src="https://..." alt="Shane's headshot from last year's gala"&gt;&lt;/p&gt;</code></pre>
+<div class="mob mail">
+  <div class="mail-body">
+    <p class="mail-img"><img src="https://images.squidge.org/images/2026/12/05/ShaneHockey.png" alt="Shane's headshot from last year: team jersey, eyes open"></p>
+  </div>
+</div>
+
+<pre><code>&lt;p class="mail-img"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/ShaneHockey.png" alt="Shane's headshot from last year: team jersey, eyes open"&gt;&lt;/p&gt;</code></pre>
 
 <p>If you don't have a picture, put a description in square brackets in an <code>img-desc</code> span in place of the picture tag, and it shows as a grey box, like Yuna's:</p>
 
@@ -411,12 +447,27 @@
 <p>Every email is the width of a phone. If your fic is read full width and you want an email that looks like it's open on a computer, add <code>window</code> to the container. It makes the email three quarters of the width of the page, so it's wider than a phone but still narrower than your writing round it, like a browser window:</p>
 
 <div class="mob mail window">
-  <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Sunday dinner</p>
-  <p class="mail-field"><b>From:</b> yuna@example.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Charity gala - forms to sign</p>
+  <p class="mail-field"><b>From:</b> <span class="email pfp-yuna acc-work"><span class="hide">Yuna@HollanderHockey.com</span></span></p>
+  <p class="mail-field"><b>Subject:</b> Re: Charity gala - forms to sign</p>
+  <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">gala-forms.doc (9 KB)</span> <span class="mail-attachment img">headshot.gif (70 KB)</span> <span class="mail-attachment">last-year.zip (5 MB)</span></p>
   <div class="mail-body">
-    <p>Bring Ilya. And dessert, not chips.</p>
-    <p class="mail-signature">Mom</p>
+    <div class="quote">
+      <p>07-06, 10:02, Yuna Hollander wrote:</p>
+      <p>Shane, the gala forms are coming tomorrow. Sign all of them.</p>
+    </div>
+    <div class="quote">
+      <p>08-06, 18:02, Shane Hollander wrote:</p>
+      <p>Do I really have to sign them all again? I signed them last year.</p>
+      <p class="mail-field"><b>Attached:</b> <span class="mail-attachment img">signed-last-year.jpg (64 KB)</span></p>
+    </div>
+    <p>Hi Shane,</p>
+    <p>Yes. Last year you were a guest. This year your name is on the foundation, so it is on every page. Please sign them before Friday, and send me a headshot that isn't the one where you're asleep on the plane.</p>
+    <p>This is the one from last year, eyes open. Something like this:</p>
+    <p class="mail-img"><span class="img-desc">[Shane's headshot from last year: team jersey, eyes open]</span></p>
+    <p>Ilya, I know you read these. Yours are in the same envelope.</p>
+    <p class="mail-signature">Yuna Hollander<br>Director, The Irina Foundation</p>
   </div>
   <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Forward</span><span class="hide"> - </span><span>Delete</span></p>
 </div>
@@ -689,6 +740,123 @@
   <li>It's light unless you add <code>theme-dark</code> to the container (see <a href="core.html#themes">Light and Dark Themes</a>).</li>
 </ul>
 
+
+<p>Here's the Gmail thread from the top of this section, dark:</p>
+
+<div class="mob gm theme-dark">
+  <p class="mob-header">
+    <span class="back">
+      <span class="ic ic-back">&#8592;</span>
+    </span>
+    <span class="btns"><span class="ic ic-archive">&#128229;</span><span class="ic ic-delete">&#128465;</span><span class="ic ic-unread">&#9993;</span><span class="ic ic-menu">&#8942;</span></span>
+  </p>
+  <table>
+    <tbody>
+      <tr>
+        <td class="gm-title">Sunday dinner <span class="gm-label">Inbox</span></td>
+        <td class="gm-star">
+          <span class="ic ic-star">&#9734;</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="gm-msg">
+    <table>
+      <tbody>
+        <tr>
+          <td rowspan="2" class="gm-pfp-cell">
+            <span class="gm-pfp">
+              <span class="pfp pfp-yuna"></span>
+            </span>
+          </td>
+          <td class="gm-from">Yuna Hollander <span class="gm-address">&lt;<span class="email pfp-yuna"><span class="hide">YunaHollander@gmail.com</span></span>&gt;</span></td>
+          <td class="gm-date">Feb 8, 5:38 AM</td>
+        </tr>
+        <tr>
+          <td class="gm-to">to me, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
+          <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
+            <span class="ic ic-reply">&#8617;</span>
+            <span class="ic ic-more">&#8943;</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="gm-body">
+      <p>Hi both,</p>
+      <p>Dinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have <i>half</i> of the last one, and Shane tells me he has stopped eating sugar.</p>
+      <p>Love, Mom</p>
+    </div>
+  </div>
+  <div class="gm-msg">
+    <table>
+      <tbody>
+        <tr>
+          <td rowspan="2" class="gm-pfp-cell">
+            <span class="gm-pfp">
+              <span class="pfp pfp-ilya"></span>
+            </span>
+          </td>
+          <td class="gm-from">Ilya Rozanov <span class="gm-address">&lt;ilya@example.com&gt;</span></td>
+          <td class="gm-date">Feb 8, 9:12 AM</td>
+        </tr>
+        <tr>
+          <td class="gm-to">to Yuna, me <span class="ic ic-dropdown">&#9662;</span></td>
+          <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
+            <span class="ic ic-reply">&#8617;</span>
+            <span class="ic ic-more">&#8943;</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="gm-body">
+      <p>Yuna, the cake was a gift.</p>
+      <p>I will bring a smaller one. <a class="tl" href="#t3"><span class="orig">Медовик</span><span class="tltn"><span class="hide"> (</span>Medovik, a Russian honey cake<span class="hide">)</span></span></a>. Honey is <a class="tl egg" href="#t4"><span class="orig">not sugar</span><span class="tltn"><span class="hide"> (</span>It is sugar. Shane sent him the label<span class="hide">)</span></span></a>.</p>
+    </div>
+  </div>
+  <div class="gm-msg">
+    <table>
+      <tbody>
+        <tr>
+          <td rowspan="2" class="gm-pfp-cell">
+            <span class="gm-pfp">
+              <span class="pfp pfp-shane"></span>
+            </span>
+          </td>
+          <td class="gm-from">Shane Hollander <span class="gm-address">&lt;<span class="email pfp-shane"><span class="hide">shane@hollander.com</span></span>&gt;</span></td>
+          <td class="gm-date">Feb 8, 9:20 AM</td>
+        </tr>
+        <tr>
+          <td class="gm-to">to Mom, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
+          <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
+            <span class="ic ic-reply">&#8617;</span>
+            <span class="ic ic-more">&#8943;</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="gm-body">
+      <p>Please do not bring a cake. I've hidden your whisk.</p>
+      <p>Mom, we'll see you at 6. I'm bringing the <b>salad</b>.</p>
+      <p class="mail-field"><span class="hide">Attached: </span><span class="mail-attachment img">salad.jpg</span> <span class="mail-attachment doc">recipe.doc</span></p>
+    </div>
+  </div>
+  <div class="gm-footer">
+    <table class="gm-actions">
+      <tbody>
+        <tr>
+          <td><span class="ic ic-reply">&#8617;</span> Reply</td>
+          <td><span class="ic ic-reply-all">&#8617;&#8617;</span> Reply all</td>
+          <td><span class="ic ic-forward">&#8618;</span> Forward</td>
+          <td><span class="ic ic-emoji">&#9786;</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
 </details>
 
 <details>
@@ -803,10 +971,12 @@
       <tbody>
         <tr>
           <td rowspan="2" class="gm-pfp-cell">
-            <span class="gm-pfp colour5">SH</span>
+            <span class="gm-pfp">
+              <span class="pfp pfp-shane"></span>
+            </span>
           </td>
-          <td class="gm-from">Shane Hollander <span class="gm-address">&lt;shane@hollander.com&gt;</span></td>
-          <td class="gm-date">Jan 25, 9:20 AM</td>
+          <td class="gm-from">Shane Hollander <span class="gm-address">&lt;<span class="email pfp-shane"><span class="hide">shane@hollander.com</span></span>&gt;</span></td>
+          <td class="gm-date">Feb 8, 9:20 AM</td>
         </tr>
         <tr>
           <td class="gm-to">to Mom, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
@@ -825,10 +995,12 @@
   &lt;tbody&gt;
     &lt;tr&gt;
       &lt;td rowspan="2" class="gm-pfp-cell"&gt;
-        &lt;span class="gm-pfp colour5"&gt;SH&lt;/span&gt;
+        &lt;span class="gm-pfp"&gt;
+          &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+        &lt;/span&gt;
       &lt;/td&gt;
-      &lt;td class="gm-from"&gt;Shane Hollander &lt;span class="gm-address"&gt;&amp;lt;shane@hollander.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
-      &lt;td class="gm-date"&gt;Jan 25, 9:20 AM&lt;/td&gt;
+      &lt;td class="gm-from"&gt;Shane Hollander &lt;span class="gm-address"&gt;&amp;lt;&lt;span class="email pfp-shane"&gt;&lt;span class="hide"&gt;shane@hollander.com&lt;/span&gt;&lt;/span&gt;&amp;gt;&lt;/span&gt;&lt;/td&gt;
+      &lt;td class="gm-date"&gt;Feb 8, 9:20 AM&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
       &lt;td class="gm-to"&gt;to Mom, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
@@ -868,10 +1040,12 @@
       <tbody>
         <tr>
           <td rowspan="2" class="gm-pfp-cell">
-            <span class="gm-pfp colour5">SH</span>
+            <span class="gm-pfp">
+              <span class="pfp pfp-shane"></span>
+            </span>
           </td>
-          <td class="gm-from">Shane Hollander <span class="gm-address">&lt;shane@hollander.com&gt;</span></td>
-          <td class="gm-date">Jan 25, 9:20 AM</td>
+          <td class="gm-from">Shane Hollander <span class="gm-address">&lt;<span class="email pfp-shane"><span class="hide">shane@hollander.com</span></span>&gt;</span></td>
+          <td class="gm-date">Feb 8, 9:20 AM</td>
         </tr>
         <tr>
           <td class="gm-to">to Mom, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
@@ -884,8 +1058,8 @@
       </tbody>
     </table>
     <div class="gm-body">
-      <p>Please do not bring a cake.</p>
-      <p>We'll see you at 6. I'm bringing the <b>salad</b>.</p>
+      <p>Please do not bring a cake. I've hidden your whisk.</p>
+      <p>Mom, we'll see you at 6. I'm bringing the <b>salad</b>.</p>
       <p class="mail-field"><span class="hide">Attached: </span><span class="mail-attachment img">salad.jpg</span> <span class="mail-attachment doc">recipe.doc</span></p>
     </div>
   </div>
@@ -899,10 +1073,12 @@
     &lt;tbody&gt;
       &lt;tr&gt;
         &lt;td rowspan="2" class="gm-pfp-cell"&gt;
-          &lt;span class="gm-pfp colour5"&gt;SH&lt;/span&gt;
+          &lt;span class="gm-pfp"&gt;
+            &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+          &lt;/span&gt;
         &lt;/td&gt;
-        &lt;td class="gm-from"&gt;Shane Hollander &lt;span class="gm-address"&gt;&amp;lt;shane@hollander.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
-        &lt;td class="gm-date"&gt;Jan 25, 9:20 AM&lt;/td&gt;
+        &lt;td class="gm-from"&gt;Shane Hollander &lt;span class="gm-address"&gt;&amp;lt;&lt;span class="email pfp-shane"&gt;&lt;span class="hide"&gt;shane@hollander.com&lt;/span&gt;&lt;/span&gt;&amp;gt;&lt;/span&gt;&lt;/td&gt;
+        &lt;td class="gm-date"&gt;Feb 8, 9:20 AM&lt;/td&gt;
       &lt;/tr&gt;
       &lt;tr&gt;
         &lt;td class="gm-to"&gt;to Mom, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
@@ -915,8 +1091,8 @@
     &lt;/tbody&gt;
   &lt;/table&gt;
   &lt;div class="gm-body"&gt;
-    &lt;p&gt;Please do not bring a cake.&lt;/p&gt;
-    &lt;p&gt;We'll see you at 6. I'm bringing the &lt;b&gt;salad&lt;/b&gt;.&lt;/p&gt;
+    &lt;p&gt;Please do not bring a cake. I've hidden your whisk.&lt;/p&gt;
+    &lt;p&gt;Mom, we'll see you at 6. I'm bringing the &lt;b&gt;salad&lt;/b&gt;.&lt;/p&gt;
     &lt;p class="mail-field"&gt;&lt;span class="hide"&gt;Attached: &lt;/span&gt;&lt;span class="mail-attachment img"&gt;salad.jpg&lt;/span&gt; &lt;span class="mail-attachment doc"&gt;recipe.doc&lt;/span&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -936,10 +1112,12 @@
       <tbody>
         <tr>
           <td rowspan="2" class="gm-pfp-cell">
-            <span class="gm-pfp colour3">YH</span>
+            <span class="gm-pfp">
+              <span class="pfp pfp-yuna"></span>
+            </span>
           </td>
-          <td class="gm-from">Yuna Hollander <span class="gm-address">&lt;yuna@example.com&gt;</span></td>
-          <td class="gm-date">Jan 24, 8:02 AM</td>
+          <td class="gm-from">Yuna Hollander <span class="gm-address">&lt;<span class="email pfp-yuna"><span class="hide">YunaHollander@gmail.com</span></span>&gt;</span></td>
+          <td class="gm-date">Feb 8, 5:38 AM</td>
         </tr>
         <tr>
           <td class="gm-to">to me, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
@@ -953,7 +1131,7 @@
     </table>
     <div class="gm-body">
       <p>Hi both,</p>
-      <p>Dinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have <i>half</i> of the last one.</p>
+      <p>Dinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have <i>half</i> of the last one, and Shane tells me he has stopped eating sugar.</p>
       <p>Love, Mom</p>
     </div>
   </div>
@@ -962,10 +1140,12 @@
       <tbody>
         <tr>
           <td rowspan="2" class="gm-pfp-cell">
-            <span class="gm-pfp colour5">SH</span>
+            <span class="gm-pfp">
+              <span class="pfp pfp-shane"></span>
+            </span>
           </td>
-          <td class="gm-from">Shane Hollander <span class="gm-address">&lt;shane@hollander.com&gt;</span></td>
-          <td class="gm-date">Jan 24, 9:20 AM</td>
+          <td class="gm-from">Shane Hollander <span class="gm-address">&lt;<span class="email pfp-shane"><span class="hide">shane@hollander.com</span></span>&gt;</span></td>
+          <td class="gm-date">Feb 8, 10:12 AM</td>
         </tr>
         <tr>
           <td class="gm-to">to Mom, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
@@ -978,7 +1158,7 @@
       </tbody>
     </table>
     <div class="gm-body">
-      <p>We'll be there. I've hidden his whisk.</p>
+      <p>He's making a cake shaped like the Stanley Cup.</p>
     </div>
   </div>
 </div>
@@ -993,10 +1173,12 @@
       &lt;tbody&gt;
         &lt;tr&gt;
           &lt;td rowspan="2" class="gm-pfp-cell"&gt;
-            &lt;span class="gm-pfp colour3"&gt;YH&lt;/span&gt;
+            &lt;span class="gm-pfp"&gt;
+              &lt;span class="pfp pfp-yuna"&gt;&lt;/span&gt;
+            &lt;/span&gt;
           &lt;/td&gt;
-          &lt;td class="gm-from"&gt;Yuna Hollander &lt;span class="gm-address"&gt;&amp;lt;yuna@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
-          &lt;td class="gm-date"&gt;Jan 24, 8:02 AM&lt;/td&gt;
+          &lt;td class="gm-from"&gt;Yuna Hollander &lt;span class="gm-address"&gt;&amp;lt;&lt;span class="email pfp-yuna"&gt;&lt;span class="hide"&gt;YunaHollander@gmail.com&lt;/span&gt;&lt;/span&gt;&amp;gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-date"&gt;Feb 8, 5:38 AM&lt;/td&gt;
         &lt;/tr&gt;
         &lt;tr&gt;
           &lt;td class="gm-to"&gt;to me, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
@@ -1010,7 +1192,7 @@
     &lt;/table&gt;
     &lt;div class="gm-body"&gt;
       &lt;p&gt;Hi both,&lt;/p&gt;
-      &lt;p&gt;Dinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have &lt;i&gt;half&lt;/i&gt; of the last one.&lt;/p&gt;
+      &lt;p&gt;Dinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have &lt;i&gt;half&lt;/i&gt; of the last one, and Shane tells me he has stopped eating sugar.&lt;/p&gt;
       &lt;p&gt;Love, Mom&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -1019,10 +1201,12 @@
       &lt;tbody&gt;
         &lt;tr&gt;
           &lt;td rowspan="2" class="gm-pfp-cell"&gt;
-            &lt;span class="gm-pfp colour5"&gt;SH&lt;/span&gt;
+            &lt;span class="gm-pfp"&gt;
+              &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+            &lt;/span&gt;
           &lt;/td&gt;
-          &lt;td class="gm-from"&gt;Shane Hollander &lt;span class="gm-address"&gt;&amp;lt;shane@hollander.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
-          &lt;td class="gm-date"&gt;Jan 24, 9:20 AM&lt;/td&gt;
+          &lt;td class="gm-from"&gt;Shane Hollander &lt;span class="gm-address"&gt;&amp;lt;&lt;span class="email pfp-shane"&gt;&lt;span class="hide"&gt;shane@hollander.com&lt;/span&gt;&lt;/span&gt;&amp;gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-date"&gt;Feb 8, 10:12 AM&lt;/td&gt;
         &lt;/tr&gt;
         &lt;tr&gt;
           &lt;td class="gm-to"&gt;to Mom, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
@@ -1035,7 +1219,7 @@
       &lt;/tbody&gt;
     &lt;/table&gt;
     &lt;div class="gm-body"&gt;
-      &lt;p&gt;We'll be there. I've hidden his whisk.&lt;/p&gt;
+      &lt;p&gt;He's making a cake shaped like the Stanley Cup.&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -1059,10 +1243,12 @@
       <tbody>
         <tr>
           <td rowspan="2" class="gm-pfp-cell">
-            <span class="gm-pfp colour3">YH</span>
+            <span class="gm-pfp">
+              <span class="pfp pfp-yuna"></span>
+            </span>
           </td>
-          <td class="gm-from">Yuna Hollander <span class="gm-address">&lt;yuna@example.com&gt;</span></td>
-          <td class="gm-date">Jan 24, 8:02 AM</td>
+          <td class="gm-from">Yuna Hollander <span class="gm-address">&lt;<span class="email pfp-yuna"><span class="hide">YunaHollander@gmail.com</span></span>&gt;</span></td>
+          <td class="gm-date">Feb 8, 5:38 AM</td>
         </tr>
         <tr>
           <td class="gm-to">to me, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
@@ -1076,70 +1262,106 @@
     </table>
     <div class="gm-body">
       <p>Hi both,</p>
-      <p>Dinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have <i>half</i> of the last one.</p>
+      <p>Dinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have <i>half</i> of the last one, and Shane tells me he has stopped eating sugar.</p>
       <p>Love, Mom</p>
     </div>
   </div>
   <div class="gm-msg gm-folded">
-    <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
-    <table>
-      <tbody>
-        <tr>
-          <td rowspan="2" class="gm-pfp-cell">
-            <span class="gm-pfp colour8">IR</span>
-          </td>
-          <td class="gm-from">Ilya Rozanov <span class="gm-address">&lt;ilya@example.com&gt;</span></td>
-          <td class="gm-date">Jan 24, 8:40 AM</td>
-        </tr>
-        <tr>
-          <td class="gm-to">to Yuna, Shane <span class="ic ic-dropdown">&#9662;</span></td>
-          <td class="gm-btns">
-            <span class="ic ic-emoji">&#9786;</span>
-            <span class="ic ic-reply">&#8617;</span>
-            <span class="ic ic-more">&#8943;</span>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="gm-body">
-      <p>I will bring a small dessert.</p>
+      <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
+      <table>
+        <tbody>
+          <tr>
+            <td rowspan="2" class="gm-pfp-cell">
+              <span class="gm-pfp">
+                <span class="pfp pfp-ilya"></span>
+              </span>
+            </td>
+            <td class="gm-from">Ilya Rozanov <span class="gm-address">&lt;ilya@example.com&gt;</span></td>
+            <td class="gm-date">Feb 8, 9:12 AM</td>
+          </tr>
+          <tr>
+            <td class="gm-to">to Yuna, me <span class="ic ic-dropdown">&#9662;</span></td>
+            <td class="gm-btns">
+              <span class="ic ic-emoji">&#9786;</span>
+              <span class="ic ic-reply">&#8617;</span>
+              <span class="ic ic-more">&#8943;</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="gm-body">
+        <p>Yuna, the cake was a gift.</p>
+        <p>I will bring a smaller one. <a class="tl" href="#t5"><span class="orig">Медовик</span><span class="tltn"><span class="hide"> (</span>Medovik, a Russian honey cake<span class="hide">)</span></span></a>. Honey is <a class="tl egg" href="#t6"><span class="orig">not sugar</span><span class="tltn"><span class="hide"> (</span>It is sugar. Shane sent him the label<span class="hide">)</span></span></a>.</p>
+      </div>
     </div>
-  </div>
+  <div class="gm-msg gm-folded">
+    <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
+      <table>
+        <tbody>
+          <tr>
+            <td rowspan="2" class="gm-pfp-cell">
+              <span class="gm-pfp">
+                <span class="pfp pfp-shane"></span>
+              </span>
+            </td>
+            <td class="gm-from">Shane Hollander <span class="gm-address">&lt;<span class="email pfp-shane"><span class="hide">shane@hollander.com</span></span>&gt;</span></td>
+            <td class="gm-date">Feb 8, 9:20 AM</td>
+          </tr>
+          <tr>
+            <td class="gm-to">to Mom, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
+            <td class="gm-btns">
+              <span class="ic ic-emoji">&#9786;</span>
+              <span class="ic ic-reply">&#8617;</span>
+              <span class="ic ic-more">&#8943;</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="gm-body">
+        <p>Please do not bring a cake. I've hidden your whisk.</p>
+        <p>Mom, we'll see you at 6. I'm bringing the <b>salad</b>.</p>
+        <p class="mail-field"><span class="hide">Attached: </span><span class="mail-attachment img">salad.jpg</span> <span class="mail-attachment doc">recipe.doc</span></p>
+      </div>
+    </div>
+  <div class="gm-msg gm-folded">
+      <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
+      <table>
+        <tbody>
+          <tr>
+            <td rowspan="2" class="gm-pfp-cell">
+              <span class="gm-pfp">
+                <span class="pfp pfp-ilya"></span>
+              </span>
+            </td>
+            <td class="gm-from">Ilya Rozanov <span class="gm-address">&lt;ilya@example.com&gt;</span></td>
+            <td class="gm-date">Feb 8, 9:31 AM</td>
+          </tr>
+          <tr>
+            <td class="gm-to">to Yuna, me <span class="ic ic-dropdown">&#9662;</span></td>
+            <td class="gm-btns">
+              <span class="ic ic-emoji">&#9786;</span>
+              <span class="ic ic-reply">&#8617;</span>
+              <span class="ic ic-more">&#8943;</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="gm-body">
+        <p>I have a second whisk.</p>
+      </div>
+    </div>
   <div class="gm-msg gm-folded">
     <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
     <table>
       <tbody>
         <tr>
           <td rowspan="2" class="gm-pfp-cell">
-            <span class="gm-pfp colour5">SH</span>
+            <span class="gm-pfp">
+              <span class="pfp pfp-yuna"></span>
+            </span>
           </td>
-          <td class="gm-from">Shane Hollander <span class="gm-address">&lt;shane@hollander.com&gt;</span></td>
-          <td class="gm-date">Jan 24, 9:20 AM</td>
-        </tr>
-        <tr>
-          <td class="gm-to">to Mom, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
-          <td class="gm-btns">
-            <span class="ic ic-emoji">&#9786;</span>
-            <span class="ic ic-reply">&#8617;</span>
-            <span class="ic ic-more">&#8943;</span>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="gm-body">
-      <p>We'll be there. I've hidden his whisk.</p>
-    </div>
-  </div>
-  <div class="gm-msg gm-folded">
-    <details class="gm-open"><summary><span class="hide">[Open this email]</span></summary></details>
-    <table>
-      <tbody>
-        <tr>
-          <td rowspan="2" class="gm-pfp-cell">
-            <span class="gm-pfp colour3">YH</span>
-          </td>
-          <td class="gm-from">Yuna Hollander <span class="gm-address">&lt;yuna@example.com&gt;</span></td>
-          <td class="gm-date">Jan 24, 10:05 AM</td>
+          <td class="gm-from">Yuna Hollander <span class="gm-address">&lt;<span class="email pfp-yuna"><span class="hide">YunaHollander@gmail.com</span></span>&gt;</span></td>
+          <td class="gm-date">Feb 8, 10:05 AM</td>
         </tr>
         <tr>
           <td class="gm-to">to me, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
@@ -1160,10 +1382,12 @@
       <tbody>
         <tr>
           <td rowspan="2" class="gm-pfp-cell">
-            <span class="gm-pfp colour5">SH</span>
+            <span class="gm-pfp">
+              <span class="pfp pfp-shane"></span>
+            </span>
           </td>
-          <td class="gm-from">Shane Hollander <span class="gm-address">&lt;shane@hollander.com&gt;</span></td>
-          <td class="gm-date">Jan 24, 10:12 AM</td>
+          <td class="gm-from">Shane Hollander <span class="gm-address">&lt;<span class="email pfp-shane"><span class="hide">shane@hollander.com</span></span>&gt;</span></td>
+          <td class="gm-date">Feb 8, 10:12 AM</td>
         </tr>
         <tr>
           <td class="gm-to">to Mom, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
@@ -1191,10 +1415,12 @@
       &lt;tbody&gt;
         &lt;tr&gt;
           &lt;td rowspan="2" class="gm-pfp-cell"&gt;
-            &lt;span class="gm-pfp colour3"&gt;YH&lt;/span&gt;
+            &lt;span class="gm-pfp"&gt;
+              &lt;span class="pfp pfp-yuna"&gt;&lt;/span&gt;
+            &lt;/span&gt;
           &lt;/td&gt;
-          &lt;td class="gm-from"&gt;Yuna Hollander &lt;span class="gm-address"&gt;&amp;lt;yuna@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
-          &lt;td class="gm-date"&gt;Jan 24, 8:02 AM&lt;/td&gt;
+          &lt;td class="gm-from"&gt;Yuna Hollander &lt;span class="gm-address"&gt;&amp;lt;&lt;span class="email pfp-yuna"&gt;&lt;span class="hide"&gt;YunaHollander@gmail.com&lt;/span&gt;&lt;/span&gt;&amp;gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-date"&gt;Feb 8, 5:38 AM&lt;/td&gt;
         &lt;/tr&gt;
         &lt;tr&gt;
           &lt;td class="gm-to"&gt;to me, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
@@ -1208,70 +1434,106 @@
     &lt;/table&gt;
     &lt;div class="gm-body"&gt;
       &lt;p&gt;Hi both,&lt;/p&gt;
-      &lt;p&gt;Dinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have &lt;i&gt;half&lt;/i&gt; of the last one.&lt;/p&gt;
+      &lt;p&gt;Dinner is at 6 on Sunday. Ilya, please don't bring dessert again. We still have &lt;i&gt;half&lt;/i&gt; of the last one, and Shane tells me he has stopped eating sugar.&lt;/p&gt;
       &lt;p&gt;Love, Mom&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;div class="gm-msg gm-folded"&gt;
-    &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
-    &lt;table&gt;
-      &lt;tbody&gt;
-        &lt;tr&gt;
-          &lt;td rowspan="2" class="gm-pfp-cell"&gt;
-            &lt;span class="gm-pfp colour8"&gt;IR&lt;/span&gt;
-          &lt;/td&gt;
-          &lt;td class="gm-from"&gt;Ilya Rozanov &lt;span class="gm-address"&gt;&amp;lt;ilya@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
-          &lt;td class="gm-date"&gt;Jan 24, 8:40 AM&lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-          &lt;td class="gm-to"&gt;to Yuna, Shane &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
-          &lt;td class="gm-btns"&gt;
-            &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
-            &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
-            &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
-          &lt;/td&gt;
-        &lt;/tr&gt;
-      &lt;/tbody&gt;
-    &lt;/table&gt;
-    &lt;div class="gm-body"&gt;
-      &lt;p&gt;I will bring a small dessert.&lt;/p&gt;
+      &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+      &lt;table&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;
+            &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+              &lt;span class="gm-pfp"&gt;
+                &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+              &lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td class="gm-from"&gt;Ilya Rozanov &lt;span class="gm-address"&gt;&amp;lt;ilya@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
+            &lt;td class="gm-date"&gt;Feb 8, 9:12 AM&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class="gm-to"&gt;to Yuna, me &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+            &lt;td class="gm-btns"&gt;
+              &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+              &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+              &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+      &lt;div class="gm-body"&gt;
+        &lt;p&gt;Yuna, the cake was a gift.&lt;/p&gt;
+        &lt;p&gt;I will bring a smaller one. &lt;a class="tl" href="#t5"&gt;&lt;span class="orig"&gt;Медовик&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;Medovik, a Russian honey cake&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;. Honey is &lt;a class="tl egg" href="#t6"&gt;&lt;span class="orig"&gt;not sugar&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;It is sugar. Shane sent him the label&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;
+      &lt;/div&gt;
     &lt;/div&gt;
-  &lt;/div&gt;
+  &lt;div class="gm-msg gm-folded"&gt;
+    &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+      &lt;table&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;
+            &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+              &lt;span class="gm-pfp"&gt;
+                &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+              &lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td class="gm-from"&gt;Shane Hollander &lt;span class="gm-address"&gt;&amp;lt;&lt;span class="email pfp-shane"&gt;&lt;span class="hide"&gt;shane@hollander.com&lt;/span&gt;&lt;/span&gt;&amp;gt;&lt;/span&gt;&lt;/td&gt;
+            &lt;td class="gm-date"&gt;Feb 8, 9:20 AM&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class="gm-to"&gt;to Mom, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+            &lt;td class="gm-btns"&gt;
+              &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+              &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+              &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+      &lt;div class="gm-body"&gt;
+        &lt;p&gt;Please do not bring a cake. I've hidden your whisk.&lt;/p&gt;
+        &lt;p&gt;Mom, we'll see you at 6. I'm bringing the &lt;b&gt;salad&lt;/b&gt;.&lt;/p&gt;
+        &lt;p class="mail-field"&gt;&lt;span class="hide"&gt;Attached: &lt;/span&gt;&lt;span class="mail-attachment img"&gt;salad.jpg&lt;/span&gt; &lt;span class="mail-attachment doc"&gt;recipe.doc&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;div class="gm-msg gm-folded"&gt;
+      &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
+      &lt;table&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;
+            &lt;td rowspan="2" class="gm-pfp-cell"&gt;
+              &lt;span class="gm-pfp"&gt;
+                &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
+              &lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td class="gm-from"&gt;Ilya Rozanov &lt;span class="gm-address"&gt;&amp;lt;ilya@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
+            &lt;td class="gm-date"&gt;Feb 8, 9:31 AM&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class="gm-to"&gt;to Yuna, me &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
+            &lt;td class="gm-btns"&gt;
+              &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
+              &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
+              &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+      &lt;div class="gm-body"&gt;
+        &lt;p&gt;I have a second whisk.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
   &lt;div class="gm-msg gm-folded"&gt;
     &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
     &lt;table&gt;
       &lt;tbody&gt;
         &lt;tr&gt;
           &lt;td rowspan="2" class="gm-pfp-cell"&gt;
-            &lt;span class="gm-pfp colour5"&gt;SH&lt;/span&gt;
+            &lt;span class="gm-pfp"&gt;
+              &lt;span class="pfp pfp-yuna"&gt;&lt;/span&gt;
+            &lt;/span&gt;
           &lt;/td&gt;
-          &lt;td class="gm-from"&gt;Shane Hollander &lt;span class="gm-address"&gt;&amp;lt;shane@hollander.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
-          &lt;td class="gm-date"&gt;Jan 24, 9:20 AM&lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-          &lt;td class="gm-to"&gt;to Mom, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
-          &lt;td class="gm-btns"&gt;
-            &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
-            &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
-            &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
-          &lt;/td&gt;
-        &lt;/tr&gt;
-      &lt;/tbody&gt;
-    &lt;/table&gt;
-    &lt;div class="gm-body"&gt;
-      &lt;p&gt;We'll be there. I've hidden his whisk.&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="gm-msg gm-folded"&gt;
-    &lt;details class="gm-open"&gt;&lt;summary&gt;&lt;span class="hide"&gt;[Open this email]&lt;/span&gt;&lt;/summary&gt;&lt;/details&gt;
-    &lt;table&gt;
-      &lt;tbody&gt;
-        &lt;tr&gt;
-          &lt;td rowspan="2" class="gm-pfp-cell"&gt;
-            &lt;span class="gm-pfp colour3"&gt;YH&lt;/span&gt;
-          &lt;/td&gt;
-          &lt;td class="gm-from"&gt;Yuna Hollander &lt;span class="gm-address"&gt;&amp;lt;yuna@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
-          &lt;td class="gm-date"&gt;Jan 24, 10:05 AM&lt;/td&gt;
+          &lt;td class="gm-from"&gt;Yuna Hollander &lt;span class="gm-address"&gt;&amp;lt;&lt;span class="email pfp-yuna"&gt;&lt;span class="hide"&gt;YunaHollander@gmail.com&lt;/span&gt;&lt;/span&gt;&amp;gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-date"&gt;Feb 8, 10:05 AM&lt;/td&gt;
         &lt;/tr&gt;
         &lt;tr&gt;
           &lt;td class="gm-to"&gt;to me, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
@@ -1292,10 +1554,12 @@
       &lt;tbody&gt;
         &lt;tr&gt;
           &lt;td rowspan="2" class="gm-pfp-cell"&gt;
-            &lt;span class="gm-pfp colour5"&gt;SH&lt;/span&gt;
+            &lt;span class="gm-pfp"&gt;
+              &lt;span class="pfp pfp-shane"&gt;&lt;/span&gt;
+            &lt;/span&gt;
           &lt;/td&gt;
-          &lt;td class="gm-from"&gt;Shane Hollander &lt;span class="gm-address"&gt;&amp;lt;shane@hollander.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
-          &lt;td class="gm-date"&gt;Jan 24, 10:12 AM&lt;/td&gt;
+          &lt;td class="gm-from"&gt;Shane Hollander &lt;span class="gm-address"&gt;&amp;lt;&lt;span class="email pfp-shane"&gt;&lt;span class="hide"&gt;shane@hollander.com&lt;/span&gt;&lt;/span&gt;&amp;gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td class="gm-date"&gt;Feb 8, 10:12 AM&lt;/td&gt;
         &lt;/tr&gt;
         &lt;tr&gt;
           &lt;td class="gm-to"&gt;to Mom, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
@@ -1373,7 +1637,7 @@
       </table>
       <div class="gm-body">
         <p>Yuna, the cake was a gift.</p>
-        <p>I will bring a smaller one. <a class="tl" href="#t3"><span class="orig">Медовик</span><span class="tltn"><span class="hide"> (</span>Medovik, a Russian honey cake<span class="hide">)</span></span></a>. Honey is <a class="tl egg" href="#t4"><span class="orig">not sugar</span><span class="tltn"><span class="hide"> (</span>It is sugar. Shane sent him the label<span class="hide">)</span></span></a>.</p>
+        <p>I will bring a smaller one. <a class="tl" href="#t7"><span class="orig">Медовик</span><span class="tltn"><span class="hide"> (</span>Medovik, a Russian honey cake<span class="hide">)</span></span></a>. Honey is <a class="tl egg" href="#t8"><span class="orig">not sugar</span><span class="tltn"><span class="hide"> (</span>It is sugar. Shane sent him the label<span class="hide">)</span></span></a>.</p>
       </div>
     </div>
     <div class="gm-msg">
@@ -1546,7 +1810,7 @@
       &lt;/table&gt;
       &lt;div class="gm-body"&gt;
         &lt;p&gt;Yuna, the cake was a gift.&lt;/p&gt;
-        &lt;p&gt;I will bring a smaller one. &lt;a class="tl" href="#t3"&gt;&lt;span class="orig"&gt;Медовик&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;Medovik, a Russian honey cake&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;. Honey is &lt;a class="tl egg" href="#t4"&gt;&lt;span class="orig"&gt;not sugar&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;It is sugar. Shane sent him the label&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;
+        &lt;p&gt;I will bring a smaller one. &lt;a class="tl" href="#t7"&gt;&lt;span class="orig"&gt;Медовик&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;Medovik, a Russian honey cake&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;. Honey is &lt;a class="tl egg" href="#t8"&gt;&lt;span class="orig"&gt;not sugar&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;It is sugar. Shane sent him the label&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="gm-msg"&gt;
@@ -1695,15 +1959,16 @@
         <tr>
           <td rowspan="2" class="gm-pfp-cell">
             <span class="gm-pfp">
-              <span class="pfp"><img src="https://images.squidge.org/images/2026/12/05/Ilyapfp3.png" alt="Profile picture of Ilya Rozanov"></span>
+              <span class="pfp pfp-ilya"></span>
             </span>
           </td>
           <td class="gm-from">Ilya Rozanov <span class="gm-address">&lt;ilya@example.com&gt;</span></td>
-          <td class="gm-date">Jan 25, 9:12 AM</td>
+          <td class="gm-date">Feb 8, 9:12 AM</td>
         </tr>
         <tr>
           <td class="gm-to">to Yuna, me <span class="ic ic-dropdown">&#9662;</span></td>
           <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
             <span class="ic ic-reply">&#8617;</span>
             <span class="ic ic-more">&#8943;</span>
           </td>
@@ -1718,15 +1983,16 @@
     &lt;tr&gt;
       &lt;td rowspan="2" class="gm-pfp-cell"&gt;
         &lt;span class="gm-pfp"&gt;
-          &lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/Ilyapfp3.png" alt="Profile picture of Ilya Rozanov"&gt;&lt;/span&gt;
+          &lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;
         &lt;/span&gt;
       &lt;/td&gt;
       &lt;td class="gm-from"&gt;Ilya Rozanov &lt;span class="gm-address"&gt;&amp;lt;ilya@example.com&amp;gt;&lt;/span&gt;&lt;/td&gt;
-      &lt;td class="gm-date"&gt;Jan 25, 9:12 AM&lt;/td&gt;
+      &lt;td class="gm-date"&gt;Feb 8, 9:12 AM&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
       &lt;td class="gm-to"&gt;to Yuna, me &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
       &lt;td class="gm-btns"&gt;
+        &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
         &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
         &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
       &lt;/td&gt;
@@ -1747,7 +2013,7 @@
           <td rowspan="2" class="gm-pfp-cell">
             <span class="gm-pfp">
               <span class="pfp">
-                <img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of Gemma, a close-up photo of a rose">
+                <img src="https://images.squidge.org/images/2026/12/05/GayCrosedHockeySticks.png" alt="Profile picture of Gemma, rainbow crossed hockey sticks">
               </span>
             </span>
           </td>
@@ -1803,7 +2069,7 @@
         &lt;td rowspan="2" class="gm-pfp-cell"&gt;
           &lt;span class="gm-pfp"&gt;
             &lt;span class="pfp"&gt;
-              &lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/Roseclose.jpg" alt="Profile picture of Gemma, a close-up photo of a rose"&gt;
+              &lt;img src="https://images.squidge.org/images/2026/12/05/GayCrosedHockeySticks.png" alt="Profile picture of Gemma, rainbow crossed hockey sticks"&gt;
             &lt;/span&gt;
           &lt;/span&gt;
         &lt;/td&gt;
@@ -1874,11 +2140,12 @@
             </span>
           </td>
           <td class="gm-from">Yuna Hollander <span class="gm-address">&lt;<span class="email pfp-yuna"><span class="hide">YunaHollander@gmail.com</span></span>&gt;</span></td>
-          <td class="gm-date">Jan 25, 5:38 AM</td>
+          <td class="gm-date">Feb 8, 5:38 AM</td>
         </tr>
         <tr>
           <td class="gm-to">to me, Ilya <span class="ic ic-dropdown">&#9662;</span></td>
           <td class="gm-btns">
+            <span class="ic ic-emoji">&#9786;</span>
             <span class="ic ic-reply">&#8617;</span>
             <span class="ic ic-more">&#8943;</span>
           </td>
@@ -1897,11 +2164,12 @@
         &lt;/span&gt;
       &lt;/td&gt;
       &lt;td class="gm-from"&gt;Yuna Hollander &lt;span class="gm-address"&gt;&amp;lt;&lt;span class="email pfp-yuna"&gt;&lt;span class="hide"&gt;YunaHollander@gmail.com&lt;/span&gt;&lt;/span&gt;&amp;gt;&lt;/span&gt;&lt;/td&gt;
-      &lt;td class="gm-date"&gt;Jan 25, 5:38 AM&lt;/td&gt;
+      &lt;td class="gm-date"&gt;Feb 8, 5:38 AM&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
       &lt;td class="gm-to"&gt;to me, Ilya &lt;span class="ic ic-dropdown"&gt;&amp;#9662;&lt;/span&gt;&lt;/td&gt;
       &lt;td class="gm-btns"&gt;
+        &lt;span class="ic ic-emoji"&gt;&amp;#9786;&lt;/span&gt;
         &lt;span class="ic ic-reply"&gt;&amp;#8617;&lt;/span&gt;
         &lt;span class="ic ic-more"&gt;&amp;#8943;&lt;/span&gt;
       &lt;/td&gt;
@@ -1981,15 +2249,19 @@
 <div class="mob mail hm97">
   <p class="mail-header"><span>Inbox &#183; Compose &#183; Addresses</span><span class="hide"> - </span>Hotmail</p>
   <p class="mail-field"><b>From:</b> yuna.hollander@hotmail.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
-  <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
-  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> david.hollander@hotmail.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">directions.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
   <div class="mail-body">
     <div class="quote">
-      <p>24-01, 20:15, Shane Hollander wrote:</p>
-      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+      <p>11-11, 08:00, Yuna Hollander wrote:</p>
+      <p>Dinner on Sunday at six.</p>
     </div>
-    <p>Bring Ilya. And dessert, not chips.</p>
+    <div class="quote">
+      <p>12-11, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Hayden wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Hayden. And dessert, not chips.</p>
     <p>Your father has already bought the good mustard so don't argue.</p>
     <p class="mail-signature">Mom</p>
   </div>
@@ -2001,15 +2273,19 @@
 <div class="mob mail hm01">
   <p class="mail-header"><span>Hotmail</span><span class="hide"> - </span>msn Hotmail</p>
   <p class="mail-field"><b>From:</b> yuna.hollander@hotmail.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
-  <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
-  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> david.hollander@hotmail.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">directions.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
   <div class="mail-body">
     <div class="quote">
-      <p>24-01, 20:15, Shane Hollander wrote:</p>
-      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+      <p>11-11, 08:00, Yuna Hollander wrote:</p>
+      <p>Dinner on Sunday at six.</p>
     </div>
-    <p>Bring Ilya. And dessert, not chips.</p>
+    <div class="quote">
+      <p>12-11, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Hayden wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Hayden. And dessert, not chips.</p>
     <p>Your father has already bought the good mustard so don't argue.</p>
     <p class="mail-signature">Mom</p>
   </div>
@@ -2021,15 +2297,19 @@
 <div class="mob mail hm07">
   <p class="mail-header"><span>Inbox &#183; Contacts &#183; Calendar</span><span class="hide"> - </span>Windows Live Hotmail</p>
   <p class="mail-field"><b>From:</b> yuna.hollander@hotmail.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
-  <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
-  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> david.hollander@hotmail.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">directions.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
   <div class="mail-body">
     <div class="quote">
-      <p>24-01, 20:15, Shane Hollander wrote:</p>
-      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+      <p>11-11, 08:00, Yuna Hollander wrote:</p>
+      <p>Dinner on Sunday at six.</p>
     </div>
-    <p>Bring Ilya. And dessert, not chips.</p>
+    <div class="quote">
+      <p>12-11, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Hayden wants to know if he should bring anything.</p>
+    </div>
+    <p>Bring Hayden. And dessert, not chips.</p>
     <p>Your father has already bought the good mustard so don't argue.</p>
     <p class="mail-signature">Mom</p>
   </div>
@@ -2120,18 +2400,22 @@
 
 <div class="mob mail ym01">
   <p class="mail-header"><span>Mail &#183; Addresses &#183; Calendar</span><span class="hide"> - </span>Yahoo! Mail</p>
-  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>From:</b> david.hollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
   <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
-  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment img">freezer.jpg (70 KB)</span></p>
   <div class="mail-body">
     <div class="quote">
-      <p>24-01, 20:15, Shane Hollander wrote:</p>
-      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+      <p>17-10, 08:00, David Hollander wrote:</p>
+      <p>Your mother says six on Sunday.</p>
     </div>
-    <p>Bring Ilya. And dessert, not chips.</p>
-    <p>Your father has already bought the good mustard so don't argue.</p>
-    <p class="mail-signature">Mom</p>
+    <div class="quote">
+      <p>17-10, 20:15, Shane Hollander wrote:</p>
+      <p>We'll be there. Ilya is asking what he should bring this year.</p>
+    </div>
+    <p>Tell him nothing. He brought three desserts last year and your mother is still finding room in the freezer.</p>
+    <p>I bought the good mustard again. I think it's a tradition now.</p>
+    <p class="mail-signature">Dad</p>
   </div>
   <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
 </div>
@@ -2140,18 +2424,22 @@
 
 <div class="mob mail ym05">
   <p class="mail-header"><span>Search Mail</span><span class="hide"> - </span>YAHOO! MAIL</p>
-  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>From:</b> david.hollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
   <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
-  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment img">freezer.jpg (70 KB)</span></p>
   <div class="mail-body">
     <div class="quote">
-      <p>24-01, 20:15, Shane Hollander wrote:</p>
-      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+      <p>17-10, 08:00, David Hollander wrote:</p>
+      <p>Your mother says six on Sunday.</p>
     </div>
-    <p>Bring Ilya. And dessert, not chips.</p>
-    <p>Your father has already bought the good mustard so don't argue.</p>
-    <p class="mail-signature">Mom</p>
+    <div class="quote">
+      <p>17-10, 20:15, Shane Hollander wrote:</p>
+      <p>We'll be there. Ilya is asking what he should bring this year.</p>
+    </div>
+    <p>Tell him nothing. He brought three desserts last year and your mother is still finding room in the freezer.</p>
+    <p>I bought the good mustard again. I think it's a tradition now.</p>
+    <p class="mail-signature">Dad</p>
   </div>
   <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
 </div>
@@ -2160,18 +2448,22 @@
 
 <div class="mob mail ym13">
   <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
-  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>From:</b> david.hollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
   <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
-  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment img">freezer.jpg (70 KB)</span></p>
   <div class="mail-body">
     <div class="quote">
-      <p>24-01, 20:15, Shane Hollander wrote:</p>
-      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+      <p>17-10, 08:00, David Hollander wrote:</p>
+      <p>Your mother says six on Sunday.</p>
     </div>
-    <p>Bring Ilya. And dessert, not chips.</p>
-    <p>Your father has already bought the good mustard so don't argue.</p>
-    <p class="mail-signature">Mom</p>
+    <div class="quote">
+      <p>17-10, 20:15, Shane Hollander wrote:</p>
+      <p>We'll be there. Ilya is asking what he should bring this year.</p>
+    </div>
+    <p>Tell him nothing. He brought three desserts last year and your mother is still finding room in the freezer.</p>
+    <p>I bought the good mustard again. I think it's a tradition now.</p>
+    <p class="mail-signature">Dad</p>
   </div>
   <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
 </div>
@@ -2180,18 +2472,22 @@
 
 <div class="mob mail ym15">
   <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
-  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>From:</b> david.hollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
   <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
-  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment img">freezer.jpg (70 KB)</span></p>
   <div class="mail-body">
     <div class="quote">
-      <p>24-01, 20:15, Shane Hollander wrote:</p>
-      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+      <p>17-10, 08:00, David Hollander wrote:</p>
+      <p>Your mother says six on Sunday.</p>
     </div>
-    <p>Bring Ilya. And dessert, not chips.</p>
-    <p>Your father has already bought the good mustard so don't argue.</p>
-    <p class="mail-signature">Mom</p>
+    <div class="quote">
+      <p>17-10, 20:15, Shane Hollander wrote:</p>
+      <p>We'll be there. Ilya is asking what he should bring this year.</p>
+    </div>
+    <p>Tell him nothing. He brought three desserts last year and your mother is still finding room in the freezer.</p>
+    <p>I bought the good mustard again. I think it's a tradition now.</p>
+    <p class="mail-signature">Dad</p>
   </div>
   <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
 </div>
@@ -2200,18 +2496,22 @@
 
 <div class="mob mail ym19">
   <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
-  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>From:</b> david.hollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
   <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
-  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment img">freezer.jpg (70 KB)</span></p>
   <div class="mail-body">
     <div class="quote">
-      <p>24-01, 20:15, Shane Hollander wrote:</p>
-      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+      <p>17-10, 08:00, David Hollander wrote:</p>
+      <p>Your mother says six on Sunday.</p>
     </div>
-    <p>Bring Ilya. And dessert, not chips.</p>
-    <p>Your father has already bought the good mustard so don't argue.</p>
-    <p class="mail-signature">Mom</p>
+    <div class="quote">
+      <p>17-10, 20:15, Shane Hollander wrote:</p>
+      <p>We'll be there. Ilya is asking what he should bring this year.</p>
+    </div>
+    <p>Tell him nothing. He brought three desserts last year and your mother is still finding room in the freezer.</p>
+    <p>I bought the good mustard again. I think it's a tradition now.</p>
+    <p class="mail-signature">Dad</p>
   </div>
   <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
 </div>
@@ -2238,18 +2538,22 @@
 
 <div class="mob mail ym19 theme-dark">
   <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
-  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>From:</b> david.hollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
   <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
-  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment img">freezer.jpg (70 KB)</span></p>
   <div class="mail-body">
     <div class="quote">
-      <p>24-01, 20:15, Shane Hollander wrote:</p>
-      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+      <p>17-10, 08:00, David Hollander wrote:</p>
+      <p>Your mother says six on Sunday.</p>
     </div>
-    <p>Bring Ilya. And dessert, not chips.</p>
-    <p>Your father has already bought the good mustard so don't argue.</p>
-    <p class="mail-signature">Mom</p>
+    <div class="quote">
+      <p>17-10, 20:15, Shane Hollander wrote:</p>
+      <p>We'll be there. Ilya is asking what he should bring this year.</p>
+    </div>
+    <p>Tell him nothing. He brought three desserts last year and your mother is still finding room in the freezer.</p>
+    <p>I bought the good mustard again. I think it's a tradition now.</p>
+    <p class="mail-signature">Dad</p>
   </div>
   <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
 </div>
@@ -2263,25 +2567,29 @@
 <p>The 2013 Yahoo app let you pick a photo to go behind your email. Put a <code>mail-photo</code> paragraph with a picture in it first in the box:</p>
 
 <div class="mob mail ym13">
-  <p class="mail-photo"><img src="https://images.squidge.org/images/2026/12/03/starrysky.jpg" alt="A starry night sky"></p>
+  <p class="mail-photo"><img src="https://images.squidge.org/images/2026/12/05/ScotiaBank_Place_Inside_empty_2006.jpg" alt="An empty ice hockey arena"></p>
   <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
-  <p class="mail-field"><b>From:</b> yunahollander@yahoo.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>From:</b> david.hollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
   <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
-  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment img">freezer.jpg (70 KB)</span></p>
   <div class="mail-body">
     <div class="quote">
-      <p>24-01, 20:15, Shane Hollander wrote:</p>
-      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+      <p>17-10, 08:00, David Hollander wrote:</p>
+      <p>Your mother says six on Sunday.</p>
     </div>
-    <p>Bring Ilya. And dessert, not chips.</p>
-    <p>Your father has already bought the good mustard so don't argue.</p>
-    <p class="mail-signature">Mom</p>
+    <div class="quote">
+      <p>17-10, 20:15, Shane Hollander wrote:</p>
+      <p>We'll be there. Ilya is asking what he should bring this year.</p>
+    </div>
+    <p>Tell him nothing. He brought three desserts last year and your mother is still finding room in the freezer.</p>
+    <p>I bought the good mustard again. I think it's a tradition now.</p>
+    <p class="mail-signature">Dad</p>
   </div>
   <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
 </div>
 
-<pre><code>&lt;p class="mail-photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/03/starrysky.jpg" alt="A starry night sky"&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="mail-photo"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/ScotiaBank_Place_Inside_empty_2006.jpg" alt="An empty ice hockey arena"&gt;&lt;/p&gt;</code></pre>
 
 <p>Without a photo, the 2013 app shows a blue background. The other looks hide the photo, so you can leave it in if you switch looks.</p>
 
@@ -2294,6 +2602,31 @@
   <li>For a bright picture, add <code>dark-text</code> beside <code>ym13</code>. The lines go pale and see-through, with dark text: <code>&lt;div class="mob mail ym13 dark-text"&gt;</code></li>
   <li>For any other colour, find the rule marked <code>CHANGE THE TEXT COLOUR OVER THE PHOTO HERE</code> near the end of the Yahoo Mail CSS, and change <code>#ffffff</code> to the colour you want. Every word over the picture follows it. With <code>dark-text</code>, change <code>#1a1a1a</code> in the rule marked <code>CHANGE THE DARK TEXT COLOUR HERE</code> instead.</li>
 </ul>
+
+<p>Here's the same email over a bright photo, with <code>dark-text</code>:</p>
+
+<div class="mob mail ym13 dark-text">
+  <p class="mail-photo"><img src="https://images.squidge.org/images/2026/12/07/waterlily.jpg" alt="A close-up photo of a water lily"></p>
+  <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
+  <p class="mail-field"><b>From:</b> david.hollander@yahoo.com</p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
+  <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
+  <p class="mail-field"><b>Attached:</b> <span class="mail-attachment img">freezer.jpg (70 KB)</span></p>
+  <div class="mail-body">
+    <div class="quote">
+      <p>17-10, 08:00, David Hollander wrote:</p>
+      <p>Your mother says six on Sunday.</p>
+    </div>
+    <div class="quote">
+      <p>17-10, 20:15, Shane Hollander wrote:</p>
+      <p>We'll be there. Ilya is asking what he should bring this year.</p>
+    </div>
+    <p>Tell him nothing. He brought three desserts last year and your mother is still finding room in the freezer.</p>
+    <p>I bought the good mustard again. I think it's a tradition now.</p>
+    <p class="mail-signature">Dad</p>
+  </div>
+  <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
+</div>
 
 <p>As a rule, pick light text for a dark picture, and dark text for a light one.</p>
 
@@ -2371,16 +2704,20 @@
 <div class="mob mail ol12">
   <p class="mail-header"><span><span class="ic ic-search">&#128269;</span><span class="ic ic-more">&#8943;</span></span><span class="hide"> - </span>Outlook</p>
   <p class="mail-field"><b>From:</b> yuna.hollander@outlook.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
   <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
   <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
   <div class="mail-body">
     <div class="quote">
-      <p>24-01, 20:15, Shane Hollander wrote:</p>
-      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+      <p>11-10, 08:00, Yuna Hollander wrote:</p>
+      <p>Dinner on Sunday at six.</p>
+    </div>
+    <div class="quote">
+      <p>12-10, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya's in Ottawa now. He wants to know if he should bring anything.</p>
     </div>
     <p>Bring Ilya. And dessert, not chips.</p>
-    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p>He is to sit next to your father, who has already bought the good mustard, so don't argue.</p>
     <p class="mail-signature">Mom</p>
   </div>
   <p class="mail-btns"><span><span class="ic ic-reply">&#8617;</span>Reply</span><span class="hide"> - </span><span><span class="ic ic-reply-all">&#8617;&#8617;</span>Reply all</span><span class="hide"> - </span><span><span class="ic ic-forward">&#8618;</span>Forward</span></p>
@@ -2391,16 +2728,20 @@
 <div class="mob mail ol15">
   <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
   <p class="mail-field"><b>From:</b> yuna.hollander@outlook.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
   <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
   <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
   <div class="mail-body">
     <div class="quote">
-      <p>24-01, 20:15, Shane Hollander wrote:</p>
-      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+      <p>11-10, 08:00, Yuna Hollander wrote:</p>
+      <p>Dinner on Sunday at six.</p>
+    </div>
+    <div class="quote">
+      <p>12-10, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya's in Ottawa now. He wants to know if he should bring anything.</p>
     </div>
     <p>Bring Ilya. And dessert, not chips.</p>
-    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p>He is to sit next to your father, who has already bought the good mustard, so don't argue.</p>
     <p class="mail-signature">Mom</p>
   </div>
   <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
@@ -2411,16 +2752,20 @@
 <div class="mob mail ol18">
   <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
   <p class="mail-field"><b>From:</b> yuna.hollander@outlook.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
   <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
   <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
   <div class="mail-body">
     <div class="quote">
-      <p>24-01, 20:15, Shane Hollander wrote:</p>
-      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+      <p>11-10, 08:00, Yuna Hollander wrote:</p>
+      <p>Dinner on Sunday at six.</p>
+    </div>
+    <div class="quote">
+      <p>12-10, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya's in Ottawa now. He wants to know if he should bring anything.</p>
     </div>
     <p>Bring Ilya. And dessert, not chips.</p>
-    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p>He is to sit next to your father, who has already bought the good mustard, so don't argue.</p>
     <p class="mail-signature">Mom</p>
   </div>
   <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
@@ -2447,16 +2792,20 @@
 <div class="mob mail ol18 theme-dark">
   <p class="mail-header"><span>&#9734; &#8943;</span><span class="hide"> - </span>Inbox</p>
   <p class="mail-field"><b>From:</b> yuna.hollander@outlook.com</p>
-  <p class="mail-field"><b>Subject:</b> Sunday dinner</p>
+  <p class="mail-field"><b>Subject:</b> Re: Sunday dinner</p>
   <p class="mail-field"><b>To:</b> shane@hollander.com<br><b>Cc:</b> ilya@example.com</p>
   <p class="mail-field"><b>Attached:</b> <span class="mail-attachment doc">seating-plan.doc (9 KB)</span> <span class="mail-attachment img">mustard.jpg (70 KB)</span></p>
   <div class="mail-body">
     <div class="quote">
-      <p>24-01, 20:15, Shane Hollander wrote:</p>
-      <p>Are we still on for Sunday? Ilya wants to know if he should bring anything.</p>
+      <p>11-10, 08:00, Yuna Hollander wrote:</p>
+      <p>Dinner on Sunday at six.</p>
+    </div>
+    <div class="quote">
+      <p>12-10, 20:15, Shane Hollander wrote:</p>
+      <p>Are we still on for Sunday? Ilya's in Ottawa now. He wants to know if he should bring anything.</p>
     </div>
     <p>Bring Ilya. And dessert, not chips.</p>
-    <p>Your father has already bought the good mustard so don't argue.</p>
+    <p>He is to sit next to your father, who has already bought the good mustard, so don't argue.</p>
     <p class="mail-signature">Mom</p>
   </div>
   <p class="mail-btns"><span>Reply</span><span class="hide"> - </span><span>Reply all</span><span class="hide"> - </span><span>Forward</span></p>
