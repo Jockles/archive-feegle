@@ -122,8 +122,8 @@
 #workskin .rd .votes.tog summary{display:flex;align-items:center;list-style:none;cursor:pointer}
 #workskin .rd .votes.tog summary::-webkit-details-marker{display:none}
 #workskin .rd .votes.tog summary::marker{content:""}
-#workskin .rd .votes.tog .plus,#workskin .rd .votes.tog .rd-minus,#workskin .rd .votes.tog>.rd-up[open]~.count .off,#workskin .rd .votes.tog>.rd-down[open]~.count .off,#workskin .rd .votes.tog>.rd-down[open]~.count .plus{display:none}
-#workskin .rd .votes.tog>.rd-up[open]~.count .plus,#workskin .rd .votes.tog>.rd-down[open]~.count .rd-minus{display:inline}
+#workskin .rd .votes.tog .plus,#workskin .rd .votes.tog .rd-minus,#workskin .rd .votes.tog .minus,#workskin .rd .votes.tog>.rd-up[open]~.count .off,#workskin .rd .votes.tog>.rd-down[open]~.count .off,#workskin .rd .votes.tog>.rd-down[open]~.count .plus{display:none}
+#workskin .rd .votes.tog>.rd-up[open]~.count .plus,#workskin .rd .votes.tog>.rd-down[open]~.count .rd-minus,#workskin .rd .votes.tog>.rd-down[open]~.count .minus{display:inline}
 /* ---------- Reddit: Comments ---------- */
 /* a comment, and its replies */
 #workskin .rd .comment-list{padding:0 0.9em;border-top:0.55em solid #f2f4f5}
