@@ -92,6 +92,17 @@
     .pm .pr-exl { background: #ffffff; }
     .pm .pr-exd { background: #2b2f33; }
     .pm .theme-pick { margin: 0 0 10px; }
+    /* phones: each 'Saved as' row stacks, with its heading over each box */
+    @media (max-width: 600px) {
+      .pm-form table:has(#saved) thead { display: none; }
+      .pm-form table:has(#saved), #saved, #saved tr, #saved td { display: block; }
+      #saved tr { padding: 0 0 8px; margin: 0 0 8px; border-bottom: 1px dashed var(--rule, #ccc); }
+      #saved td::before { display: block; font-size: 0.9em; }
+      #saved td:nth-child(1)::before { content: "POV character"; }
+      #saved td:nth-child(2)::before { content: "Saved as"; }
+      #saved td:nth-child(3)::before { content: "Look"; }
+      #saved td:nth-child(4)::before { content: "Picture or circle on their phone (optional)"; }
+    }
     /* full width (wide.js): the form gets most of the room, the preview stays in view beside it,
        and the per-app boxes get space to show whole links, names and handles */
     @media (min-width: 1100px) {
@@ -142,7 +153,7 @@
   <div class="tut-intro">
     <div>
     <p><strong>You don't need a profile at all.</strong> It just saves time and effort if the same characters turn up again and again. Anyone else can be typed straight into the chat.</p>
-    <p>Fill in the boxes and the chats on the right update as you type, using the default megaskin. When you're happy, copy the CSS at the bottom and paste it at the end of your skin. Nothing you type leaves your browser.</p>
+    <p>Fill in the boxes and the chats on the right update as you type, using the default megaskin. When you're happy, copy the CSS (the code that sets how they look) at the bottom, and paste it at the very end of your work skin on AO3. Nothing you type leaves your browser.</p>
     <p>No skin yet? Paste your profiles into the <a href="skin-builder.html">Skin Builder</a> and it puts the whole thing together for you. Building chats too? The <a href="fic-builder.html">Fic Builder</a> has this built in.</p>
     <p>Want to know what every line of a profile does, or write one by hand? <a href="building-a-profile.html">Building a Profile</a> goes through it all.</p>
     <p>To edit a profile you've already made, paste its CSS into the Your CSS box at the bottom. The boxes fill in from it, and you can carry on from there. You can paste your whole work skin too: pick which profile to load, and switch between them as you like. Your skin isn't changed.</p>
@@ -154,7 +165,7 @@
     </aside>
   </div>
 
-  <p class="pm-classic"><label><input type="checkbox" id="classic"> Include classic skins</label> <span class="tut-help" tabindex="0"><span>Also previews Classic Twitter, Classic Instagram, Old Style Tumblr Posts and Classic Facebook, and adds classic Twitter names and pictures to the CSS.</span></span></p>
+  <p class="pm-classic"><label><input type="checkbox" id="classic"> Include classic looks</label> <span class="tut-help" tabindex="0"><span>Also previews Classic Twitter, Classic Instagram, Old Style Tumblr Posts and Classic Facebook, and adds classic Twitter names and pictures to the CSS.</span></span></p>
 
   <div class="pm">
     <form class="pm-form" id="pm" autocomplete="off" onsubmit="return false">
@@ -165,8 +176,9 @@
         <div class="tut-lab"><label for="slug">Profile class</label> <span class="tut-help" tabindex="0"><span>A short label, like 'pfp-stan', that you add to their messages so the skin knows who's who. No spaces, and each character needs their own.</span></span></div>
         <div class="row"><span>pfp-</span><input type="text" id="slug" value="stan"></div>
         <p class="hint">Small letters, numbers and hyphens only. It's filled in from the name until you change it.</p>
+        <p class="hint bad" id="slugnote" role="status" hidden>This name has no letters from a to z, so type a class of your own above, like irina. Two characters with the same class would share one look.</p>
         <div id="mainlook">
-        <div class="tut-lab"><span>Their picture</span> <span class="tut-help" tabindex="0"><span>Pic for a picture in their circle, Circle for a coloured circle with initials, or Gradient for two colours blending. The apps, alts and phones below can each have their own.</span></span></div>
+        <div class="tut-lab"><span>Their picture</span> <span class="tut-help" tabindex="0"><span>'Pic' is a picture in their circle, 'Circle' a coloured circle with initials, and 'Gradient' two colours blending.</span></span></div>
         <p class="pm-look" role="radiogroup" aria-label="Their picture"><label><input type="radio" name="look-main" value="pic" checked> Pic</label><label><input type="radio" name="look-main" value="circle"> Circle</label><label><input type="radio" name="look-main" value="gradient"> Gradient</label></p>
         <div class="lk-pic">
         <div class="tut-lab"><label for="pic">Picture link</label> <span class="tut-help" tabindex="0"><span>A picture for their circle in every app. Upload it (squidge.org works), then paste the link that ends in .jpg or .png. A gradient works too.</span></span></div>
@@ -194,26 +206,26 @@
       </fieldset>
 
       <fieldset>
-        <legend>Different on one app <span class="tut-help" tabindex="0"><span>Optional. Open an app to change how they look there, and to set what only that app has, like a blue tick or a Discord tag. Pick Pic or Circle, then fill in only what's different. Pic takes a picture link. Circle takes a colour and initials (empty initials use their own). Empty boxes use the basics. An app with something set opens by itself, and a closed one says what's set.</span></span></legend>
-        <p class="hint">Open an app to change it there. Only fill in what's different.</p>
+        <legend>Different things in different apps <span class="tut-help" tabindex="0"><span>Optional. Open an app and fill in only what's different there. Empty boxes use the basics. A closed app says what's set.</span></span></legend>
+        <p class="hint">Open an app to change how they look there. Only fill in what's different. <a href="building-a-profile.html#apps">More</a></p>
         <div id="apps"></div>
         <div class="pm-into" data-into="wa">
-        <div class="tut-lab"><label><input type="checkbox" id="wacolon" data-sum="name colour"> Different name colour on WhatsApp</label> <span class="tut-help" tabindex="0"><span>Tick it, then pick the colour for their name in WhatsApp groups (and replies quoting them). Tick 'Different in dark mode' for a second colour on dark WhatsApp.</span></span></div>
+        <div class="tut-lab"><label><input type="checkbox" id="wacolon" data-sum="name colour"> Different name colour on WhatsApp</label> <span class="tut-help" tabindex="0"><span>The colour of their name in WhatsApp groups and replies. 'Different in dark mode' adds a second colour for dark phones.</span></span></div>
         <div id="wapair"><div class="pm-pair"><table><thead><tr><th></th><th>Light</th><th>Dark</th></tr></thead><tbody><tr><th>Colour</th><td><input type="color" id="wacol" class="pr-l" value="#25a244" aria-label="WhatsApp name colour"></td><td><input type="color" id="wacoldark" class="pr-d" value="#25a244" aria-label="WhatsApp name colour in dark mode"></td></tr><tr><th>Example</th><td><b class="pr-ex pr-exl"></b></td><td><b class="pr-ex pr-exd"></b></td></tr></tbody></table><label><input type="checkbox" id="wacoldarkon" class="pr-on"> Different in dark mode</label></div></div>
         </div>
         <div class="pm-into" data-into="tw">
         <div class="tut-lab"><span>Blue tick (verified)</span> <span class="tut-help" tabindex="0"><span>Optional. The blue verified tick after their name. Classic Twitter has its own. Extra accounts can have their own, below.</span></span></div>
         <p class="row"><label><input type="checkbox" id="tick-tw" data-sum="blue tick"> Twitter/X</label> <label><input type="checkbox" id="tick-twc" data-sum="classic blue tick"> Classic Twitter</label></p>
-        <div class="tut-lab"><label><input type="checkbox" id="lock-tw" data-sum="padlock"> Private account (padlock)</label> <span class="tut-help" tabindex="0"><span>Optional. The padlock a private account has, after the @handle. It needs nothing in your HTML: it shows wherever their handle does. Generic alts and extra accounts can have their own, below.</span></span></div>
-        <div class="tut-lab"><label for="twlabelpick">Twitter/X account line</label> <span class="tut-help" tabindex="0"><span>Optional. The grey line under a Twitter/X name, like Parody account, Automated or a government label. Pick its icon, then type its words in the box below, like Parody account or Canada government official. The box shows an example for each icon. With an icon and no words, no line is written. It shows in the empty &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; at the end of the top line.</span></span></div>
-        <div id="twlabelwrap" data-sum="account line"><div id="twlabelpick"></div><input type="text" id="twlabel" aria-label="Twitter/X account line words"></div>
+        <div class="tut-lab"><label><input type="checkbox" id="lock-tw" data-sum="padlock"> Private account (padlock)</label> <span class="tut-help" tabindex="0"><span>Optional. The padlock a private account has, after the @handle. It shows by itself wherever their handle does.</span></span></div>
+        <div class="tut-lab"><label for="twlabelpick">Account label line</label> <span class="tut-help" tabindex="0"><span>Optional. The grey line under their name, like Parody account. Pick its icon, then type the words: an icon with no words shows nothing.</span></span></div>
+        <div id="twlabelwrap" data-sum="account label line"><div id="twlabelpick"></div><input type="text" id="twlabel" aria-label="Account label line words"></div>
         </div>
         <div class="pm-into" data-into="ig">
         <div class="tut-lab"><label><input type="checkbox" id="tick-ig" data-sum="blue tick"> Blue tick (verified)</label> <span class="tut-help" tabindex="0"><span>Optional. The blue verified tick after their handle. Extra accounts can have their own, below.</span></span></div>
-        <div class="tut-lab"><label><input type="checkbox" id="lock-ig" data-sum="padlock"> Private account (padlock)</label> <span class="tut-help" tabindex="0"><span>Optional. The padlock a private account has, after their name. It needs nothing in your HTML: it shows wherever their handle does.</span></span></div>
+        <div class="tut-lab"><label><input type="checkbox" id="lock-ig" data-sum="padlock"> Private account (padlock)</label> <span class="tut-help" tabindex="0"><span>Optional. The padlock a private account has, after their name. It shows by itself wherever their handle does.</span></span></div>
         </div>
         <div class="pm-into" data-into="tb">
-        <div class="tut-lab"><label><input type="checkbox" id="tbsq" data-sum="rounded square"> Rounded square picture on Tumblr</label> <span class="tut-help" tabindex="0"><span>Tumblr lets each blog show its picture as a circle or a square with rounded corners. Tick this and it's square everywhere on Tumblr: headers, reblogs and asks.</span></span></div>
+        <div class="tut-lab"><label><input type="checkbox" id="tbsq" data-sum="rounded square"> Rounded square picture on Tumblr</label> <span class="tut-help" tabindex="0"><span>Tumblr blogs can have a round picture or a square with rounded corners. Tick this for the square, everywhere on Tumblr.</span></span></div>
         <div class="tut-lab"><label for="tbchecks">Tumblr checkmarks</label> <span class="tut-help" tabindex="0"><span>Optional. The coloured checkmarks after a blog's name, like the ones from Tumblr's shop. Pick how many. Extra blogs can have their own, below.</span></span></div>
         <select id="tbchecks" data-sum="checkmarks"><option value="">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select>
         </div>
@@ -224,15 +236,16 @@
         <div class="row"><input type="text" id="dctagemoji" value="" placeholder="emoji" aria-label="Tag emoji" style="width: 3em"> <input type="text" id="dctag" data-sum="server tag" maxlength="4" placeholder="PUCK" aria-label="Tag letters" style="width: 6em"> <input type="url" id="dctagpic" data-sum="server tag" aria-label="Tag picture link" placeholder="Or a picture link, in place of the emoji"></div>
         </div>
         <div class="pm-into" data-into="rd">
-        <div class="tut-lab"><span>Reddit user flair</span> <span class="tut-help" tabindex="0"><span>Optional. The small label after their username on Reddit, different on each subreddit. Type the subreddit's word (like hockey for r/hockey), then the flair, like Habs fan. Tick Colour for a coloured flair: the text goes black or white to match, unless you tick Own text colour. In your HTML, put flair-hockey on the Reddit box. It shows in the &lt;span class="label <span class="slugtxt"></span>"&gt;&lt;/span&gt; after their username. Generic alts can have their own, below.</span></span></div>
+        <div class="tut-lab"><span>Reddit user flair</span> <span class="tut-help" tabindex="0"><span>Optional. The small label after their username on one subreddit. Type the subreddit (like hockey), then the flair, like Habs fan.</span></span></div>
+        <p class="hint">Tick Colour for a coloured flair. It only shows in that subreddit: the <a href="fic-builder.html">Fic Builder</a> has a 'User flair word' box for it, and by hand it's flair-hockey on the Reddit box's top line.</p>
         <div id="flairs" class="fl-box" data-sum="flairs"></div>
         <button type="button" id="addflair" class="fl-add">+ Add a flair</button>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>Saved as <span class="tut-help" tabindex="0"><span>Optional. What other characters have them saved as on their phones, like 'Stan from the bar' on jockles's phone. The point of view (POV) character is whoever's phone it is: type their profile class, without pfp-. Add a picture for that phone, or pick Circle for a circle in its own colour with initials (the saved name's first letters, unless you type others). The real apps only do this in iMessage, WhatsApp, Discord DMs and Messenger, but it works in any chat with that person's pov- word on its top line. Press &times; to remove a row.</span></span></legend>
-        <p class="hint">What other characters have them saved as on their phones. <a href="building-a-profile.html#saved">More</a></p>
+        <legend>Saved as <span class="tut-help" tabindex="0"><span>Optional. The name another character has them saved under, and a picture if it's different on that phone. Press &times; to remove a row.</span></span></legend>
+        <p class="hint">What other characters have them saved as on their phones, like 'Stan from the bar' on jockles's phone. The point of view (POV) character is whoever's phone it is: type their profile class, without pfp-. <a href="building-a-profile.html#saved">More</a></p>
         <table>
           <thead><tr><th>POV character</th><th>Saved as</th><th>Look</th><th>Picture or circle on their phone (optional)</th><th></th></tr></thead>
           <tbody id="saved"></tbody>
@@ -241,27 +254,27 @@
       </fieldset>
 
       <fieldset id="generic-alts">
-        <legend>Generic alts <span class="tut-help" tabindex="0"><span>Optional. A whole other look, not tied to one app, so it works everywhere: a new picture partway through the fic, a fan account, a work persona. Fill in only what's different; empty boxes keep their main look. In your HTML, add its class next to <code>pfp-<span class="slugtxt">stan</span></code> from where it changes, like <code>pfp-<span class="slugtxt">stan</span> alt-1</code>. Rename it to something you'll remember, like alt-pro or alt-juniors.</span></span></legend>
-        <p class="hint">Another look that works in every app, like <code>pfp-<span class="slugtxt">stan</span> alt-1</code>. <a href="building-a-profile.html#alts">More</a></p>
+        <legend>Generic alts <span class="tut-help" tabindex="0"><span>Optional. Another look that works in every app, like a new picture halfway through the fic. Fill in only what's different.</span></span></legend>
+        <p class="hint">Pick it for a message in the <a href="fic-builder.html">Fic Builder</a>, or add it by hand next to their class, like <code>pfp-<span class="slugtxt">stan</span> alt-1</code>. Rename it to something you'll remember, like alt-pro. <a href="building-a-profile.html#alts">More</a></p>
         <div id="alts"></div>
         <button type="button" id="addalt">+ Add a generic alt</button>
       </fieldset>
 
       <fieldset>
-        <legend>Extra accounts <span class="tut-help" tabindex="0"><span>Optional. A second account on one app: a private Instagram, a burner, a fan account. Press 'Add an account', give it a short name like 'burner' (small letters, no spaces), pick the app, then fill in only what's different from their main account. In your HTML, add the acc- name next to the profile, like <code>pfp-<span class="slugtxt">stan</span> acc-burner</code>. An account on more than one app? Make it a generic alt instead: it works in every app.</span></span></legend>
-        <p class="hint">A second account on one app, like <code>pfp-<span class="slugtxt">stan</span> acc-burner</code>. On more than one app? Use a <a href="#generic-alts">generic alt</a>. <a href="building-a-profile.html#accounts">More</a></p>
+        <legend>Extra accounts <span class="tut-help" tabindex="0"><span>Optional. A second account on one app, like a private Instagram or a burner. Give it a short name and fill in only what's different.</span></span></legend>
+        <p class="hint">Pick it for a post in the <a href="fic-builder.html">Fic Builder</a>, or add it by hand next to their class, like <code>pfp-<span class="slugtxt">stan</span> acc-burner</code>. On more than one app? Use a <a href="#generic-alts">generic alt</a>. <a href="building-a-profile.html#accounts">More</a></p>
         <div id="accts"></div>
         <button type="button" id="addacct">+ Add an account</button>
       </fieldset>
 
       <fieldset>
-        <legend>Their phone <span class="tut-help" tabindex="0"><span>Optional. The wallpaper behind chats on their phone, for iMessage, WhatsApp, Twitter/X DMs and Instagram DMs: a picture, a colour, or a gradient of two colours. Each app has its own. Default keeps the app's normal background. Add pov-<span class="slugtxt">stan</span> to the chat container.</span></span></legend>
-        <p class="hint">Chat wallpapers on their phone (add pov-<span class="slugtxt">stan</span> to the chat). <a href="building-a-profile.html#backgrounds">More</a></p>
+        <legend>Phone Backgrounds <span class="tut-help" tabindex="0"><span>Optional. What's behind the chats on their phone: a picture, a colour or a gradient. Default keeps the app's own background.</span></span></legend>
+        <p class="hint">The wallpaper behind chats on their phone. The <a href="fic-builder.html">Fic Builder</a> puts it in when they're the POV character. By hand, add pov-<span class="slugtxt">stan</span> to the chat's top line. <a href="building-a-profile.html#backgrounds">More</a></p>
         <div id="walls"><div class="wl" data-app="imsg"><div class="tut-lab"><span>iMessage</span></div><p class="pm-look" role="radiogroup" aria-label="iMessage wallpaper"><label><input type="radio" name="wl-imsg" value="default" checked> Default</label><label><input type="radio" name="wl-imsg" value="image"> Image</label><label><input type="radio" name="wl-imsg" value="colour"> Colour</label><label><input type="radio" name="wl-imsg" value="gradient"> Gradient</label></p><div class="row"><span class="pm-sw"></span><span class="lk-image" style="flex: 1"><input type="url" class="wl-pic" placeholder="https://..." aria-label="iMessage wallpaper picture link"></span><span class="lk-colour"><input type="color" class="wl-col" value="#dfeaf6" aria-label="iMessage wallpaper colour"></span><span class="lk-gradient"><input type="color" class="g1" value="#fdf1d6" aria-label="iMessage wallpaper gradient, from"> <input type="color" class="g2" value="#f6d5c2" aria-label="iMessage wallpaper gradient, to"></span></div></div><div class="wl" data-app="wa"><div class="tut-lab"><span>WhatsApp</span></div><p class="pm-look" role="radiogroup" aria-label="WhatsApp wallpaper"><label><input type="radio" name="wl-wa" value="default" checked> Default</label><label><input type="radio" name="wl-wa" value="image"> Image</label><label><input type="radio" name="wl-wa" value="colour"> Colour</label><label><input type="radio" name="wl-wa" value="gradient"> Gradient</label></p><div class="row"><span class="pm-sw"></span><span class="lk-image" style="flex: 1"><input type="url" class="wl-pic" placeholder="https://..." aria-label="WhatsApp wallpaper picture link"></span><span class="lk-colour"><input type="color" class="wl-col" value="#dfeaf6" aria-label="WhatsApp wallpaper colour"></span><span class="lk-gradient"><input type="color" class="g1" value="#fdf1d6" aria-label="WhatsApp wallpaper gradient, from"> <input type="color" class="g2" value="#f6d5c2" aria-label="WhatsApp wallpaper gradient, to"></span></div></div><div class="wl" data-app="twdm"><div class="tut-lab"><span>Twitter/X DMs</span></div><p class="pm-look" role="radiogroup" aria-label="Twitter/X DMs wallpaper"><label><input type="radio" name="wl-twdm" value="default" checked> Default</label><label><input type="radio" name="wl-twdm" value="image"> Image</label><label><input type="radio" name="wl-twdm" value="colour"> Colour</label><label><input type="radio" name="wl-twdm" value="gradient"> Gradient</label></p><div class="row"><span class="pm-sw"></span><span class="lk-image" style="flex: 1"><input type="url" class="wl-pic" placeholder="https://..." aria-label="Twitter/X DMs wallpaper picture link"></span><span class="lk-colour"><input type="color" class="wl-col" value="#dfeaf6" aria-label="Twitter/X DMs wallpaper colour"></span><span class="lk-gradient"><input type="color" class="g1" value="#fdf1d6" aria-label="Twitter/X DMs wallpaper gradient, from"> <input type="color" class="g2" value="#f6d5c2" aria-label="Twitter/X DMs wallpaper gradient, to"></span></div></div><div class="wl" data-app="igdm"><div class="tut-lab"><span>Instagram DMs</span></div><p class="pm-look" role="radiogroup" aria-label="Instagram DMs wallpaper"><label><input type="radio" name="wl-igdm" value="default" checked> Default</label><label><input type="radio" name="wl-igdm" value="image"> Image</label><label><input type="radio" name="wl-igdm" value="colour"> Colour</label><label><input type="radio" name="wl-igdm" value="gradient"> Gradient</label></p><div class="row"><span class="pm-sw"></span><span class="lk-image" style="flex: 1"><input type="url" class="wl-pic" placeholder="https://..." aria-label="Instagram DMs wallpaper picture link"></span><span class="lk-colour"><input type="color" class="wl-col" value="#dfeaf6" aria-label="Instagram DMs wallpaper colour"></span><span class="lk-gradient"><input type="color" class="g1" value="#fdf1d6" aria-label="Instagram DMs wallpaper gradient, from"> <input type="color" class="g2" value="#f6d5c2" aria-label="Instagram DMs wallpaper gradient, to"></span></div></div></div>
       </fieldset>
 
       <fieldset>
-        <legend>Extra additions <span class="tut-help" tabindex="0"><span>Optional. Some advanced options aren't in the boxes above, like an alt on one extra account. Write them here as plain CSS: they go at the end of this profile's CSS, just as you typed them. When you load a profile, any lines the boxes above can't show end up here, so nothing is lost.</span></span></legend>
+        <legend>Extra additions <span class="tut-help" tabindex="0"><span>Optional. Your own CSS for anything the boxes can't do, kept as you type it. Lines from a loaded profile that don't fit a box go here too.</span></span></legend>
         <p class="hint">Your own CSS for advanced options. Learn about them in <a href="building-a-profile.html#advanced">Building a Profile</a>.</p>
         <textarea id="extra" aria-label="Extra additions: your own CSS for this profile" spellcheck="false" placeholder="#workskin .name.pfp-stan.alt-1.acc-burner::before { content: &quot;stan2&quot;; }"></textarea>
         <p class="hint">There's no preview for these - you'll have to test them in the <a href="fic-builder.html">Fic Builder</a>, or directly on AO3.</p>
@@ -278,15 +291,16 @@
 
       <h3>Your CSS <span class="tut-help" tabindex="0"><span>Your profile's code, made as you fill in the boxes. To edit an old profile, paste its CSS (or your whole skin) here.</span></span></h3>
       <p class="hint">What each line does: <a href="building-a-profile.html#full">Building a Profile</a>.</p>
-      <p><button type="button" id="copy">Copy the profile CSS</button> <button type="button" id="save">Download the profile CSS</button> <span id="copied"></span></p>
+      <p><button type="button" id="copy">Copy the profile CSS</button> <button type="button" id="save">Download the profile CSS</button> <span id="copied" role="status"></span></p>
+      <p class="hint">This is one character. No work skin yet? Add it to the <a href="skin-builder.html">Skin Builder</a>, which makes the whole skin for AO3. Already have one? Paste this at the very end of its CSS box on AO3. The <a href="fic-builder.html">Fic Builder</a> can open it too.</p>
       <p class="hint">Or paste a profile, or your whole work skin, here to edit it.</p>
       <textarea id="css" aria-label="Your CSS"></textarea>
       <p class="hint" id="pasted" role="status"></p>
       <p id="pick" style="display:none"><label for="pick-sel">Found <span id="pick-n"></span> profiles in what you pasted:</label> <select id="pick-sel"></select> <button type="button" id="pick-load">Load</button></p>
       <div id="skinbox" hidden>
-        <h3>Your whole skin (updated) <span class="tut-help" tabindex="0"><span>The whole skin you pasted, with every profile you've changed here swapped in. Everything else in it is left just as it was. Loading another profile from the list keeps your changes.</span></span></h3>
-        <p class="hint">Paste this over your whole AO3 work skin.</p>
-        <p><button type="button" id="skincopy">Copy the whole skin CSS</button> <span id="skincopied"></span> <label><input type="checkbox" id="skinsmall"> Make it smaller</label></p>
+        <h3>Your whole skin (updated) <span class="tut-help" tabindex="0"><span>The skin you pasted, with every profile you've changed here put back in. Nothing else in it changes.</span></span></h3>
+        <p class="hint">On AO3, open your work skin to edit it, and paste this over everything in the CSS box.</p>
+        <p><button type="button" id="skincopy">Copy the whole skin CSS</button> <span id="skincopied" role="status"></span> <label><input type="checkbox" id="skinsmall"> Make it smaller</label></p>
         <textarea id="skinout" readonly spellcheck="false" aria-label="Your whole skin (updated)"></textarea>
         <p class="hint" id="skincount" role="status"></p>
       </div>
@@ -315,9 +329,9 @@ Tutorial([
   { title: "Look at the preview", target: ".pm-preview",
     text: "<p>The preview shows your character in every app, and it changes as you type. 'Light' and 'Dark' above it switch the phone.</p>" },
   { title: "The extras are optional", target: ".pm-form fieldset:nth-of-type(2)",
-    text: "<p>Everything under the basics is optional: a different look on one app, what other characters have them saved as, generic alts, extra accounts, and their WhatsApp background. Skip anything you don't need.</p><p>Stan comes with one 'Saved as' row to show how it works. Press &times; on it to remove it.</p>" },
+    text: "<p>Everything under the basics is optional: a different look on one app, what other characters have them saved as, generic alts, extra accounts, and phone backgrounds. Skip anything you don't need.</p><p>Stan comes with one 'Saved as' row to show how it works. Press &times; on it to remove it.</p>" },
   { title: "Copy your CSS", target: "#copy",
-    text: "<p>Press <b>'Copy the profile CSS'</b>, and paste it at the end of your skin on AO3. No skin yet? Paste it into the <a href=\"skin-builder.html\">Skin Builder</a> and it goes in for you.</p><p>Press <b>'Download the profile CSS'</b> to keep it as a file. The Skin Builder and the Fic Builder can both open it. To change the profile later, paste it back into the <b>'Your CSS'</b> box and the boxes fill in again. That's it, you've made a profile!</p>" }
+    text: "<p>Press <b>'Copy the profile CSS'</b>, and paste it at the very end of your work skin's CSS box on AO3. No work skin yet? Paste it into the <a href=\"skin-builder.html\">Skin Builder</a>, which makes the whole skin for you and says where it goes.</p><p>Press <b>'Download the profile CSS'</b> to keep it as a file. The Skin Builder and the Fic Builder can both open it. To change the profile later, paste it back into the <b>'Your CSS'</b> box and the boxes fill in again. That's it, you've made a profile!</p>" }
 ]);
 </script>
 <script>
@@ -487,7 +501,7 @@ Tutorial([
   var lbN = 0;
   function labelPick(cls, same, what) {
     var n = "lb" + (++lbN), icons = MegaskinProfile.LABEL_ICONS;
-    return '<div class="lb-pick ' + cls + '" role="radiogroup" aria-label="Twitter/X account line icon' + (what ? " " + what : "") + '">' +
+    return '<div class="lb-pick ' + cls + '" role="radiogroup" aria-label="Account label line icon' + (what ? " " + what : "") + '">' +
       (same ? [["same", same, ""]] : []).concat(LABELS).map(function (l) {
         var u = l[0] === "mask" ? MegaskinProfile.LABEL_MASK : icons[l[0]];
         // the icon is the choice; its name is for screen readers and shows on hover. None and Same are words
@@ -597,13 +611,13 @@ Tutorial([
       '<label>Discord server tag</label><div class="row"><input type="text" class="al-tagemoji" aria-label="Tag emoji for this alt" style="width: 3em"> <input type="text" class="al-tag" data-sum="server tag" maxlength="4" aria-label="Tag letters for this alt" style="width: 6em"> <input type="url" class="al-tagpic" data-sum="server tag" aria-label="Tag picture link for this alt" placeholder="Or a picture link, in place of the emoji"></div></div>' +
       '<div class="pm-into" data-into="tw"><label>Blue tick (verified)</label><p class="row"><label><input type="checkbox" class="al-tick" data-g="tw" data-sum="blue tick"> Twitter/X</label> <label><input type="checkbox" class="al-tick" data-g="twc" data-sum="classic blue tick"> Classic Twitter</label></p>' +
       '<label><input type="checkbox" class="al-lock" data-g="tw" data-sum="padlock"> Private account (padlock)</label>' +
-      '<label>Twitter/X account line</label><div class="al-labelwrap" data-sum="account line">' + labelPick("al-labelpick", "Same as the main one", "for this alt") + '<input type="text" class="al-label" aria-label="Twitter/X account line words for this alt"></div></div>' +
+      '<label>Account label line</label><div class="al-labelwrap" data-sum="account label line">' + labelPick("al-labelpick", "Same as the main one", "for this alt") + '<input type="text" class="al-label" aria-label="Account label line words for this alt"></div></div>' +
       '<div class="pm-into" data-into="ig"><label><input type="checkbox" class="al-tick" data-g="ig" data-sum="blue tick"> Blue tick (verified)</label>' +
       '<label><input type="checkbox" class="al-lock" data-g="ig" data-sum="padlock"> Private account (padlock)</label></div>' +
       '<div class="pm-into" data-into="tb"><label><input type="checkbox" class="al-tbsq" data-sum="rounded square"> Rounded square picture on Tumblr</label>' +
       '<label>Tumblr checkmarks</label><select class="al-checks" data-sum="checkmarks" aria-label="Tumblr checkmarks for this alt"><option value="0">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select></div>' +
       '<div class="pm-into" data-into="rd"><label>Reddit user flair</label><p class="hint">Only the subreddits where this alt\'s flair is different. The others keep the main ones, and with no colour ticked it keeps the main flair\'s colour.</p><div class="al-flairs fl-box" data-sum="flairs"></div><button type="button" class="fl-add">+ Add a flair</button></div>' +
-      '<details class="al-apps"><summary>Different on one app <span class="pm-sum"></span></summary><p class="hint">Open an app to change this alt there. Empty boxes use the alt\'s own, then the main ones.</p>' +
+      '<details class="al-apps"><summary>Different things in different apps <span class="pm-sum"></span></summary><p class="hint">Open an app to change this alt there. Empty boxes use the alt\'s own, then the main ones.</p>' +
       APPS.map(function (a) { return appBlock(a, "ala", " for this alt"); }).join("") + '</details>';
     var q = function (c) { return d.querySelector(c); };
     moveInto(d);
@@ -748,7 +762,7 @@ Tutorial([
       '<div class="ac-for" data-apps="wa"><label>WhatsApp phone number</label><input type="text" class="ac-wanum"></div>' +
       '<div class="ac-for" data-apps="tw ig"><label>Blue tick</label><select class="ac-tick"><option value="">Same as their main account</option><option value="yes">Yes</option><option value="no">No</option></select>' +
       '<label>Private account (padlock)</label><select class="ac-lock"><option value="">Same as their main account</option><option value="yes">Yes</option><option value="no">No</option></select></div>' +
-      '<div class="ac-for" data-apps="tw"><label>Twitter/X account line</label>' + labelPick("ac-labelpick", "Same as their main account", "for this account") + '<input type="text" class="ac-label" aria-label="Twitter/X account line words for this account"></div>' +
+      '<div class="ac-for" data-apps="tw"><label>Account label line</label>' + labelPick("ac-labelpick", "Same as their main account", "for this account") + '<input type="text" class="ac-label" aria-label="Account label line words for this account"></div>' +
       '<div class="ac-for" data-apps="tb"><label><input type="checkbox" class="ac-sq"> Rounded square picture</label>' +
       '<label>Tumblr checkmarks</label><select class="ac-checks"><option value="">Same as their main blog</option><option value="0">None</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option></select></div>' +
       '<p><button type="button">Remove this account</button></p>';
@@ -1023,7 +1037,10 @@ Tutorial([
   fetch(document.getElementById("examples-file").getAttribute("href")).then(function (r) { return r.ok ? r.text() : ""; }, function () { return ""; }).then(function (t) { exCSS = t; if (t) update(); });
 
   function update() {
-    if (!slugTouched) $("slug").value = slugify($("name").value) || ($("name").value.trim() ? "character" : ""); // a name with no a-z letters, like Привет or only emoji
+    // an accent is left off, so Zoë is zoe
+    var plain = $("name").value.normalize ? $("name").value.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : $("name").value;
+    if (!slugTouched) $("slug").value = slugify(plain) || ($("name").value.trim() ? "character" : ""); // a name with no a-z letters, like Привет or only emoji
+    $("slugnote").hidden = slugTouched && $("slug").value !== "character" || !$("name").value.trim() || !!slugify(plain);
     var r = build();
     $("live-profile").textContent = r.css;
     // the example profiles, minus the one with this name, so it doesn't show through
