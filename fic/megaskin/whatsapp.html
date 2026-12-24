@@ -1103,13 +1103,13 @@
 
 <p>In a one-to-one chat with someone the POV character hasn't saved, WhatsApp shows their number as the chat's name. For a character with a number in their profile, add <code>unsaved</code> to the <code>mob-header</code> and put a <code>wa-no</code> span in <code>chat-name</code>. The number takes the name's place:</p>
 
-<div class="mob wa pov-shane">
-  <p class="mob-header unsaved"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-ilya"></span></span><span class="hide">, </span><span class="chat-name"><span class="wa-no pfp-ilya"><span class="hide">+1 613 555 0181</span></span></span><span class="hide"> - </span><span>online</span><span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span></p>
+<div class="mob wa pov-ilya">
+  <p class="mob-header unsaved"><span class="back"><span class="ic ic-back">&#8592;</span></span><span class="avatar"><span class="hide">Profile picture </span><span class="pfp pfp-rose"></span></span><span class="hide">, </span><span class="chat-name"><span class="wa-no pfp-rose"><span class="hide">+1 613 555 0142</span></span></span><span class="hide"> - </span><span>online</span><span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span></p>
 </div>
 
-<pre><code>&lt;p class="mob-header unsaved"&gt;&lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;&lt;span class="pfp pfp-ilya"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span class="chat-name"&gt;&lt;span class="wa-no pfp-ilya"&gt;&lt;span class="hide"&gt;+1 613 555 0181&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;online&lt;/span&gt;&lt;span class="btns"&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="mob-header unsaved"&gt;&lt;span class="back"&gt;&lt;span class="ic ic-back"&gt;&amp;#8592;&lt;/span&gt;&lt;/span&gt;&lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;&lt;span class="pfp pfp-rose"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;&lt;span class="chat-name"&gt;&lt;span class="wa-no pfp-rose"&gt;&lt;span class="hide"&gt;+1 613 555 0142&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;online&lt;/span&gt;&lt;span class="btns"&gt;&lt;span class="ic ic-video"&gt;&amp;#127909;&lt;/span&gt;&lt;span class="ic ic-menu"&gt;&amp;#8942;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
 
-<p>With the workskin off it reads "Profile picture, +1 613 555 0181 - online". A one-to-one chat has no names on the messages, so the header is the only place it shows. The line under the number is up to you. It can say "online", "last seen", or "~ " and a name span, the same as on a group message. Or leave out the hidden " - " and the status span, and the number is all the header shows.</p>
+<p>With the workskin off it reads "Profile picture, +1 613 555 0142 - online". A one-to-one chat has no names on the messages, so the header is the only place it shows. The line under the number is up to you. It can say "online", "last seen", or "~ " and a name span, the same as on a group message. Or leave out the hidden " - " and the status span, and the number is all the header shows.</p>
 
 <p>Once the number's saved, go back to the header with their name in it, above. Their quotes and typing dots follow the same choice: "~ Rose" while unsaved, and their saved name after.</p>
 
@@ -1136,12 +1136,11 @@
 
 <p>For someone the phone hasn't saved, put their number there instead, from their profile or typed into a plain <code>wa-no</code> span, and add <code>unsaved</code> to the <code>mob-header</code>. It looks just like a typed name:</p>
 
-<div class="mob wa pov-shane">
-  <p class="mob-header unsaved"><span class="wa-no pfp-ilya"><span class="hide">+1 613 555 0181</span></span><span class="hide"> - </span><span>online</span></p>
+<div class="mob wa pov-ilya">
+  <p class="mob-header unsaved"><span class="wa-no pfp-rose"><span class="hide">+1 613 555 0142</span></span><span class="hide"> - </span><span>online</span></p>
 </div>
 
-<pre><code>&lt;p class="mob-header unsaved"&gt;&lt;span class="wa-no pfp-ilya"&gt;&lt;span class="hide"&gt;+1 613 555 0181&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;online&lt;/span&gt;&lt;/p&gt;
-&lt;p class="mob-header unsaved"&gt;&lt;span class="wa-no"&gt;+1 613 555 0187&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;online&lt;/span&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="mob-header unsaved"&gt;&lt;span class="wa-no pfp-rose"&gt;&lt;span class="hide"&gt;+1 613 555 0142&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;online&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 </details>
 
@@ -2381,14 +2380,15 @@
 
 <p>For a video filmed upright, like a Short, a TikTok or a Reel, add <code>vertical</code> next to <code>video</code>. It plays tall and thin, as wide as the bubble (see <a href="core.html#videos">Videos</a>):</p>
 
-<div class="mob wa">
+<div class="mob wa pov-shane">
   <div class="mob-body">
     <div class="msg in gallery">
       <p class="hide"><em>Lily:</em></p>
       <p class="photos one video vertical">
-        <iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Cat wandering around on the desk, totally uninterested in affection"></iframe>
+        <iframe width="315" height="560" src="https://archive.org/embed/izzy-unbothered" frameborder="0" allowfullscreen title="Izzy, unbothered"></iframe>
       </p>
-      <p class="video-desc">[Video: Cat wandering around on the desk, totally uninterested in affection]</p>
+      <p class="video-desc">[Video: Izzy wanders across the desk and ignores every hand held out to her]</p>
+      <p class="time">14:09</p>
     </div>
   </div>
 </div>
