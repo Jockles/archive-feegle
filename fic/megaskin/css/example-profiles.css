@@ -188,7 +188,7 @@
 #workskin .email.pfp-shane::after{content:"shane@hollander.com"}
 /* his WhatsApp wallpaper, on his own phone */
 #workskin .mob.wa.pov-shane{background:linear-gradient(#424242,#000000)}
-/* PROFILE: Ilya - with two extra accounts, acc-burner (Twitter/X) and acc-shanewife (Twitter/X and Instagram). Add the
+/* PROFILE: Ilya - with three extra accounts: acc-burner (Twitter/X and Reddit), acc-shanewife (Twitter/X and Instagram) and acc-old (Tumblr). Add the
    acc- name: <span class="handle pfp-ilya acc-burner"> */
 #workskin .pfp.pfp-ilya{background-color:#b5433a;color:#ffffff;background-image:url(https://images.squidge.org/images/2026/12/05/IlyaHelmet.png)}
 #workskin .gr .pfp.pfp-ilya{background-image:url(https://images.squidge.org/images/2026/12/18/ilyagrindrpfp.jpg)}
@@ -214,8 +214,11 @@
 #workskin .ig .name.pfp-ilya.acc-shanewife::before,#workskin .igdm .name.pfp-ilya.acc-shanewife::before,#workskin .tw .name.pfp-ilya.acc-shanewife::before,#workskin .tw-reply .name.pfp-ilya.acc-shanewife::before,#workskin .twdm .name.pfp-ilya.acc-shanewife::before,#workskin .twc12 .name.pfp-ilya.acc-shanewife::before,#workskin .twc16 .name.pfp-ilya.acc-shanewife::before{content:"Shane Hollander's Wife \1F3F3\FE0F\200D\1F308\1F4A6"}
 #workskin .ig .who .handle.pfp-ilya.acc-shanewife::after,#workskin .igdm .chat-name .handle.pfp-ilya.acc-shanewife::after{background-image:none;padding-right:0}
 #workskin .ig .handle.pfp-ilya.acc-shanewife::after,#workskin .igdm .handle.pfp-ilya.acc-shanewife::after,#workskin .tw .handle.pfp-ilya.acc-shanewife::after,#workskin .tw-reply .handle.pfp-ilya.acc-shanewife::after,#workskin .twdm .handle.pfp-ilya.acc-shanewife::after,#workskin .twc12 .handle.pfp-ilya.acc-shanewife::after,#workskin .twc16 .handle.pfp-ilya.acc-shanewife::after{content:"hollanderswife"}
-/* Ilya's extra Twitter/X account: acc-burner */
-#workskin .tw .pfp.pfp-ilya.acc-burner,#workskin .tw-reply .pfp.pfp-ilya.acc-burner,#workskin .twdm .pfp.pfp-ilya.acc-burner,#workskin .twc12 .pfp.pfp-ilya.acc-burner,#workskin .twc16 .pfp.pfp-ilya.acc-burner{background-image:url(https://images.squidge.org/images/2026/12/05/SureJan.jpg)}
+/* Ilya's extra Twitter/X and Reddit account: acc-burner */
+#workskin .tw .pfp.pfp-ilya.acc-burner,#workskin .tw-reply .pfp.pfp-ilya.acc-burner,#workskin .twdm .pfp.pfp-ilya.acc-burner,#workskin .twc12 .pfp.pfp-ilya.acc-burner,#workskin .twc16 .pfp.pfp-ilya.acc-burner,#workskin .rd .pfp.pfp-ilya.acc-burner,#workskin .rd-feed .pfp.pfp-ilya.acc-burner{background-image:url(https://images.squidge.org/images/2026/12/05/SureJan.jpg)}
 #workskin .tw .name.pfp-ilya.acc-burner::before,#workskin .tw-reply .name.pfp-ilya.acc-burner::before,#workskin .twdm .name.pfp-ilya.acc-burner::before,#workskin .twc12 .name.pfp-ilya.acc-burner::before,#workskin .twc16 .name.pfp-ilya.acc-burner::before{content:"hockey fan"}
-#workskin .tw .handle.pfp-ilya.acc-burner::after,#workskin .tw-reply .handle.pfp-ilya.acc-burner::after,#workskin .twdm .handle.pfp-ilya.acc-burner::after,#workskin .twc12 .handle.pfp-ilya.acc-burner::after,#workskin .twc16 .handle.pfp-ilya.acc-burner::after{content:"definitely_not_ilya"}
+#workskin .tw .handle.pfp-ilya.acc-burner::after,#workskin .tw-reply .handle.pfp-ilya.acc-burner::after,#workskin .twdm .handle.pfp-ilya.acc-burner::after,#workskin .twc12 .handle.pfp-ilya.acc-burner::after,#workskin .twc16 .handle.pfp-ilya.acc-burner::after,#workskin .rd .handle.pfp-ilya.acc-burner::after,#workskin .rd-feed .handle.pfp-ilya.acc-burner::after{content:"definitely_not_ilya"}
+/* Ilya's extra Tumblr account, his old blog: acc-old */
+#workskin .tb .pfp.pfp-ilya.acc-old{background-image:url(https://images.squidge.org/images/2026/12/05/IlyaHelmet.png)}
+#workskin .tb .handle.pfp-ilya.acc-old::after{content:"rozanov81"}
 /* ---------- EXAMPLE PROFILES (end) ---------- */
