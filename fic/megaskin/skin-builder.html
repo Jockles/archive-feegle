@@ -67,7 +67,7 @@
     <div>
     <p>Tick the apps you want, add any profiles, and this puts together a work skin with only those apps and only your characters. The core is always in, because every app needs it.</p>
     <p>The tutorial's example profiles (Stan, Rose, Ilya and the rest) aren't part of the skin, so it only has your own characters. Want them for testing? Tick 'Include the example profiles' below, or get them from their own file: <a href="css/example-profiles.css?v=854e00fd">example-profiles.css</a>.</p>
-    <p>Nothing you paste leaves your browser. When you're done, copy the skin or download it, and paste it into the CSS box of a work skin on AO3. You don't have to use this at all: you can copy each part's CSS from the <a href="index.html">tutorial</a> yourself.</p>
+    <p>Nothing you paste leaves your browser. Your work is kept in this browser until you clear it, so download a copy of anything you want to keep. When you're done, copy the skin or download it, and paste it into the CSS box of a work skin on AO3. You don't have to use this at all: you can copy each part's CSS from the <a href="index.html">tutorial</a> yourself.</p>
     <p>This only makes the skin. For the chats that go in your chapter, use the <a href="fic-builder.html">Fic Builder</a>.</p>
     <p>Don't need your own profiles yet? The <a href="megaskin.css?v=1976f39c">full megaskin</a> and the <a href="css/core.css">core on its own</a> have none in them.</p>
     </div>
@@ -77,6 +77,7 @@
     </aside>
   </div>
 
+  <p><button type="button" id="new">Start a new one</button> <span class="tut-help" tabindex="0"><span>Takes out your profiles and ticks every app again. Download your skin first if you want to keep it.</span></span></p>
   <div class="sb">
     <form class="sb-form" autocomplete="off" onsubmit="return false">
       <fieldset id="apps-box">
@@ -215,8 +216,24 @@ Tutorial([
     say([done]);
   }
 
+  // the work is kept in this browser until 'Start a new one': the profiles, the apps that are off, and the ticks
+  var KEEP = "megaskin-skin-builder", KEPT = {}, keeping = true;
+  try { KEPT = JSON.parse(localStorage.getItem(KEEP)) || {}; } catch (e) {}
+  if (Array.isArray(KEPT.mine)) MINE = KEPT.mine;
+  $("bare").checked = !!KEPT.bare;
+  $("examples").checked = !!KEPT.examples;
+  $("profiles").value = KEPT.typed || "";
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (r) { r.checked = r.value === (KEPT.mode || "both"); });
+  list();
+  function keep() {
+    if (!SK || !keeping) return;
+    var off = PARTS.filter(function (p) { return !$("app-" + p.id).checked; }).map(function (p) { return p.name; });
+    try { localStorage.setItem(KEEP, JSON.stringify({ mine: MINE, off: off, mode: document.querySelector('input[name="mode"]:checked').value, bare: $("bare").checked, examples: $("examples").checked, typed: $("profiles").value })); } catch (e) {}
+  }
+
   function build() {
     if (!SK) return;
+    keep();
     var picked = PARTS.filter(function (p) { return $("app-" + p.id).checked; });
     var mine = MINE.map(function (m) { return m.css; }).join("\n\n");
     var out = MS.build(SK, picked, mine, "", $("examples").checked).css;
@@ -272,6 +289,12 @@ Tutorial([
     });
   }
 
+  $("new").onclick = function () {
+    if (!confirm("Start again? Everything here will be cleared, so download your skin first if you want to keep it.")) return;
+    keeping = false;
+    try { localStorage.removeItem(KEEP); } catch (e) {}
+    location.reload();
+  };
   $("all").onclick = function () { setAll(true); };
   $("none").onclick = function () { setAll(false); };
   $("copy").onclick = copy;
@@ -313,7 +336,7 @@ Tutorial([
     SK = MS.read(t, tt[1]);
     PARTS = SK.parts;
     $("apps").innerHTML = PARTS.map(function (p) {
-      return '<label><input type="checkbox" id="app-' + p.id + '" checked> ' + p.label.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</label>";
+      return '<label><input type="checkbox" id="app-' + p.id + '"' + ((KEPT.off || []).indexOf(p.name) < 0 ? " checked" : "") + "> " + p.label.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</label>";
     }).join("");
     PARTS.forEach(function (p) { $("app-" + p.id).addEventListener("change", function () { needs(); build(); }); });
     needs();
