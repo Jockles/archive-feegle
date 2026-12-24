@@ -560,7 +560,7 @@
 <details>
 <summary>Options: pictures and video with extra CSS</summary>
 
-<p>Twitter didn't show pictures or videos in tweets in these years. If you still want them, add this CSS to the end of your work skin. It isn't part of the module, because the app didn't have it then:</p>
+<p>Twitter didn't show pictures or videos in tweets in these years. If you still want them, add this CSS to the end of your work skin. It isn't part of the module, the pastes or the Skin Builder, because the app didn't have it then, and the Fic Builder doesn't offer it:</p>
 
 <pre><code>/* Pictures in 2012-15 tweets. Twitter didn't show them in the timeline then (pictures were twitpic links), so this isn't part of the module.
    &lt;p class="photos"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt; */
@@ -604,7 +604,13 @@
   border-radius: 5px;
 }</code></pre>
 
-<p>Then build them the same way as on Twitter/X (see <a href="twitter-x.html#s11-5-1">Pictures and Videos</a>), under the words:</p>
+<ul>
+  <li>The first two rules are for a picture: a little space above and below it, never wider than the tweet (<code>max-width: 100%</code>), with slightly round corners.</li>
+  <li>The next two put a play button on a still that has <code>video</code>. <code>:has(&gt; img)</code> means "only when there's a picture straight inside", so a real video doesn't get one. The button is a dark circle with a white triangle, pinned to the middle of the picture: <code>top: 50%</code> and <code>left: 50%</code> put its corner in the middle, and the negative <code>margin</code> moves it back by half its own size.</li>
+  <li>The last rule is for a real embedded video: as wide as the tweet, and <code>aspect-ratio: 16 / 9</code> keeps it the shape of a widescreen video whatever its width.</li>
+</ul>
+
+<p>Then add a <code>photos</code> line under the tweet's words, with <code>video</code> on it for a video:</p>
 
 <pre><code>&lt;p class="photos"&gt;&lt;img src="..." alt="..."&gt;&lt;/p&gt;
 &lt;p class="photos video"&gt;&lt;img src="..." alt="Video: ..."&gt;&lt;/p&gt;
