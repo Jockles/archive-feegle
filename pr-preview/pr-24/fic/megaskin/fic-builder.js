@@ -5189,6 +5189,13 @@
     h.push("<div>" + field(P + ".pov", "Whose phone is it?", { type: "select", re: true, options: castOptions() }) + "</div>");
     h.push("<div>" + field(P + ".group", "Group chat", { type: "check", re: true }) + "</div>");
     h.push("</div>");
+    // a WhatsApp group shows a number by the name of anyone not saved in the phone: it's typed in their Cast card
+    if (wa && b.group) {
+      var unsaved = -1;
+      b.msgs.some(function (m) { var k = S.cast.indexOf(char(m.from)); if (k >= 0 && S.cast[k].kind === "oneoff" && S.cast[k].id !== b.pov) { unsaved = k; return true; } return false; });
+      h.push('<p class="hint">Someone not saved in this phone shows with their number. Type it in their Cast card (one-offs only). ' +
+        (unsaved >= 0 ? btn("cast-show:" + unsaved, "Open " + esc(nameOf(S.cast[unsaved])) + "'s card") : "") + "</p>");
+    }
     if (b.povCls === undefined) b.povCls = true;
     if (isProfile(char(b.pov))) h.push(field(P + ".povCls", "Use the names and pictures saved on this phone (from the profiles)", { type: "check" }));
     h.push('<div class="fb-grid fb-grid3">');
@@ -9997,6 +10004,10 @@
     var b = S.blocks[n[0]], m = b && b.msgs ? b.msgs[n[1]] : null;
     switch (act) {
       case "cast-add": S.cast.push(newChar("")); break;
+      // from a chat: open someone's Cast card and go to its WhatsApp number box
+      case "cast-show": if (!S.cast[n[0]]) return; S.cast[n[0]].open = true;
+        setTimeout(function () { var cd = $("fb-cast").querySelectorAll("details.fb-card")[n[0]], bx = cd && cd.querySelector('[data-bind$=".num"]'); if (cd) cd.scrollIntoView({ block: "center" }); if (bx) bx.focus(); }, 50);
+        break;
       case "paste-show": $("fb-paste-box").hidden = false; $("fb-paste").focus(); return;
       case "paste-hide": $("fb-paste-box").hidden = true; return;
       case "css-paste":
