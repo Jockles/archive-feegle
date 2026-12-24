@@ -16,6 +16,13 @@
 /* a real photo */
 #workskin .ig .photo.real,#workskin .igdm .post .photo.real{padding:0}
 #workskin .ig .photo img,#workskin .igdm .post .photo img{display:block;width:100%;height:auto}
+/* photo shapes (square, portrait) */
+#workskin .ig .photo.square,#workskin .igdm .post .photo.square,#workskin .ig .photo.portrait,#workskin .igdm .post .photo.portrait{display:flex;align-items:center;justify-content:center;box-sizing:border-box;overflow:hidden}
+#workskin .ig .photo.square,#workskin .igdm .post .photo.square{aspect-ratio:1}
+#workskin .ig .photo.portrait,#workskin .igdm .post .photo.portrait{aspect-ratio:0.75}
+#workskin .ig .photo.square img,#workskin .igdm .post .photo.square img,#workskin .ig .photo.portrait img,#workskin .igdm .post .photo.portrait img{position:absolute;top:50%;left:0;width:100%;height:auto;max-width:none;transform:translateY(-50%)}
+#workskin .ig .photo.square iframe,#workskin .ig .photo.square video,#workskin .ig .photo.portrait iframe,#workskin .ig .photo.portrait video{height:100%;aspect-ratio:auto}
+#workskin .ig .photo.square img.landscape,#workskin .igdm .post .photo.square img.landscape,#workskin .ig .photo.portrait img.landscape,#workskin .igdm .post .photo.portrait img.landscape{top:0;left:50%;width:auto;height:100%;transform:translateX(-50%)}
 /* profile picture */
 #workskin .ig .top .avatar{width:32px;height:32px;border-radius:50%;overflow:hidden}
 #workskin .ig .top>.avatar{position:absolute;top:0.875em;left:1.125em}
