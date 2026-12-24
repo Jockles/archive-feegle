@@ -9420,7 +9420,9 @@
   function appHTML(b) {
     LAB_OLD = !!b.labOld; OFF_OLD = !!b.offOld;
     // a voice message's hidden name says it's a voice message
-    return appHTML1(b).replace(/:<\/em> <\/span>(\s*<span class="play ic ic-play">)/g, function (x, p) { OFF_SPOTS++; return OFF_OLD ? x : ":</em> [Voice message] </span>" + p; });
+    return appHTML1(b).replace(/:<\/em> <\/span>(\s*<span class="play ic ic-play">)/g, function (x, p) { OFF_SPOTS++; return OFF_OLD ? x : ":</em> [Voice message] </span>" + p; })
+      // AO3 deletes a line with nothing in it, so a plain circle on its own line gets a hidden space
+      .replace(/(<p class="avatar[^"]*">)<\/p>/g, '$1<span class="hide"> </span></p>');
   }
   function appHTML1(b) {
     curAlts = {};
@@ -9797,6 +9799,8 @@
           .map(function (k) { renames.forEach(function (r) { if (k === r[0]) { hit = true; k = r[1]; } }); return k; });
         if (cls.length) x.setAttribute("class", cls.join(" ")); else x.removeAttribute("class");
       });
+      // a plain circle on its own line was empty, and AO3 deletes those: now it has a hidden space
+      Array.prototype.slice.call(c.querySelectorAll("p.avatar")).forEach(function (x) { if (!x.childNodes.length) { x.innerHTML = '<span class="hide"> </span>'; hit = true; } });
       // WhatsApp's one-off wallpaper picture was wa-wall: now it's chat-wall, the same in Twitter/X and Instagram DMs
       Array.prototype.slice.call(c.querySelectorAll(":scope > p.wa-wall")).forEach(function (x) { x.classList.replace("wa-wall", "chat-wall"); hit = true; });
       // a Reddit post's title was a plain "title" line: now it's rd-title

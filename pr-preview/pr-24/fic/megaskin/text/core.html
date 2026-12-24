@@ -432,12 +432,12 @@
 <div class="mob dc">
   <div class="mob-body">
     <div class="row">
-      <p class="avatar colour1"></p>
+      <p class="avatar colour1">S</p>
       <p class="who colour1">SwankyUsername<span class="hide"> (</span><span class="time">Today at 9:20 AM</span><span class="hide">):</span></p>
       <p class="msg in">phone width, the usual</p>
     </div>
     <div class="row">
-      <p class="avatar colour6"></p>
+      <p class="avatar colour6">D</p>
       <p class="who colour6">DropSomeKnowledge<span class="hide"> (</span><span class="time">Today at 9:21 AM</span><span class="hide">):</span></p>
       <p class="msg in">like the app on a phone</p>
     </div>
@@ -447,12 +447,12 @@
 <div class="mob dc wide">
   <div class="mob-body">
     <div class="row">
-      <p class="avatar colour1"></p>
+      <p class="avatar colour1">S</p>
       <p class="who colour1">SwankyUsername<span class="hide"> (</span><span class="time">Today at 9:20 AM</span><span class="hide">):</span></p>
       <p class="msg in">wide</p>
     </div>
     <div class="row">
-      <p class="avatar colour6"></p>
+      <p class="avatar colour6">D</p>
       <p class="who colour6">DropSomeKnowledge<span class="hide"> (</span><span class="time">Today at 9:21 AM</span><span class="hide">):</span></p>
       <p class="msg in">fills the page, like Discord on a computer</p>
     </div>
@@ -900,7 +900,7 @@
   <p class="mob-header hashtag"><span class="hide"># </span><span class="chat-name">general</span></p>
   <div class="mob-body">
     <div class="row">
-      <p class="avatar colour1"></p>
+      <p class="avatar colour1">M</p>
       <p class="who colour1">Mark | Brother-in-law-Elect<span class="hide"> (</span><span class="time">10/01/2022</span><span class="hide">):</span></p>
       <p class="msg in">Jackie, you there?</p>
     </div>
@@ -915,7 +915,7 @@
   <p class="mob-header hashtag"><span class="hide"># </span><span class="chat-name">general</span></p>
   <div class="mob-body">
     <div class="row">
-      <p class="avatar colour1"></p>
+      <p class="avatar colour1">M</p>
       <p class="who colour1">Mark | Brother-in-law-Elect<span class="hide"> (</span><span class="time">10/01/2022</span><span class="hide">):</span></p>
       <p class="msg in">Jackie, you there?</p>
     </div>
@@ -932,7 +932,7 @@
   &lt;p class="mob-header hashtag"&gt;&lt;span class="hide"&gt;# &lt;/span&gt;&lt;span class="chat-name"&gt;general&lt;/span&gt;&lt;/p&gt;
   &lt;div class="mob-body"&gt;
     &lt;div class="row"&gt;
-      &lt;p class="avatar colour1"&gt;&lt;/p&gt;
+      &lt;p class="avatar colour1"&gt;M&lt;/p&gt;
       &lt;p class="who colour1"&gt;Mark | Brother-in-law-Elect&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;10/01/2022&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;
       &lt;p class="msg in"&gt;Jackie, you there?&lt;/p&gt;
     &lt;/div&gt;
@@ -1444,7 +1444,7 @@
 <p>Every app puts a person in the same few spots: their picture in a circle (<code>avatar</code>), their name, and, in apps that have them, their handle or email address. Each spot can be filled in two ways. With a profile, you add the profile name and the CSS fills it in. For a one-off, you type it straight into the HTML. You can mix them in the same chat, and even in the same line.</p>
 
 <ul>
-  <li><strong>Picture:</strong> with a profile, put <code>&lt;span class="pfp pfp-stan"&gt;&lt;/span&gt;</code> inside the circle. For a one-off, put a picture inside it instead, <code>&lt;span class="pfp"&gt;&lt;img src="LINK" alt="Profile picture of Kip"&gt;&lt;/span&gt;</code>, or type their initials in it and give it a colour, like <code>avatar colour7</code>. For a blank circle, give it the colour and leave it empty.</li>
+  <li><strong>Picture:</strong> with a profile, put <code>&lt;span class="pfp pfp-stan"&gt;&lt;/span&gt;</code> inside the circle. For a one-off, put a picture inside it instead, <code>&lt;span class="pfp"&gt;&lt;img src="LINK" alt="Profile picture of Kip"&gt;&lt;/span&gt;</code>, or type their initials in it and give it a colour, like <code>avatar colour7</code>. For a blank circle, give it the colour and put only a hidden space inside, <code>&lt;span class="hide"&gt; &lt;/span&gt;</code>. AO3 deletes a line that has nothing in it at all.</li>
   <li><strong>Name:</strong> with a profile, <code>&lt;span class="name pfp-stan"&gt;&lt;span class="hide"&gt;Stan&lt;/span&gt;&lt;/span&gt;</code>. For a one-off, just type it.</li>
   <li><strong>Handle:</strong> with a profile, <code>&lt;span class="handle pfp-stan"&gt;&lt;span class="hide"&gt;@PuckStan&lt;/span&gt;&lt;/span&gt;</code>. For a one-off, type it, like <code>@KipGoes</code>.</li>
   <li><strong>Email:</strong> with a profile, <code>&lt;span class="email pfp-stan"&gt;&lt;span class="hide"&gt;Puckstan@gmail.com&lt;/span&gt;&lt;/span&gt;</code>. For a one-off, type the address.</li>
