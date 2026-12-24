@@ -1717,7 +1717,7 @@
   // the Stories row: "Your story" first if ticked, then one circle per line ("close" for a green ring, "seen" for none)
   function igStories(b) {
     var me = char(b.pov), L = [];
-    if (b.myStory && me) L.push('<p class="ig-story me">' + circle("avatar", me, null) + '<span class="ig-story-name">Your story</span></p>');
+    if (b.myStory && me) L.push('<p class="ig-story me">' + circle("avatar", me, povAcc(b)) + '<span class="ig-story-name">Your story</span></p>');
     t(b.stories).split(/\n/).map(t).filter(Boolean).forEach(function (line) {
       var ring = "", k = line.match(/^(.*?)\s*\((close|seen)\)$/i);
       if (k) { line = k[1]; ring = k[2].toLowerCase() === "close" ? " close" : " plain"; }
@@ -2156,7 +2156,7 @@
       fb13 ? '<p class="header"><span class="ic ic-search">&#128269;</span><span class="logo">News Feed</span><span class="ic ic-fb-friend-list">&#128101;</span></p>' :
       fb17 ? '<p class="header"><span class="ic ic-send">&#9992;</span><span class="logo"><span class="ic ic-search">&#128269;</span>Search</span><span class="ic ic-fb-messenger">&#128172;</span></p>' :
         '<p class="header"><span class="ic ic-ig-lines">&#8801;</span><span class="logo">facebook</span><span class="ic ic-add">+</span><span class="ic ic-search">&#128269;</span><span class="ic ic-x-chat-outline">&#128172;</span></p>',
-      '<p class="fb-composer">' + (me ? circle("avatar", me, null) : "") + '<span class="msgbar">What\'s on your mind?</span><span class="ic ic-image">&#128444;</span>' +
+      '<p class="fb-composer">' + (me ? circle("avatar", me, povAcc(b)) : "") + '<span class="msgbar">What\'s on your mind?</span><span class="ic ic-image">&#128444;</span>' +
         (fb13 ? FB13_ACTS.map(function (x) { return '<span class="fb-act"><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("") : "") + "</p>"];
     L = L.concat(posts, ["</div>"]);
     L.push('<p class="nav">' + fbTabs(b).map(function (x, k) { return "<span" + (k === (+b.fbTab || 0) ? ' class="on"' : "") + '><span class="ic ic-' + x[0] + '">&#' + x[1] + ";</span>" + x[2] + "</span>"; }).join("") + "</p>");
@@ -2403,7 +2403,7 @@
       L = ['<div class="mob rd app' + cls + bar + '">', '  <p class="header">', '    <span class="ic ic-close">&#10005;</span>',
         '    <span class="rd-sub"><b>r/' + esc(t(b.rdSub)) + "</b>" + (t(b.rdHere) ? rdHide(" - ") + '<span class="rd-here">' + esc(t(b.rdHere)) + "</span>" : "") + "</span>",
         '    <span class="ic ic-search">&#128269;</span>', '    <span class="ic ic-rd-filter">&#9881;</span>', '    <span class="ic ic-menu">&#8942;</span>']
-        .concat(me ? ["    " + labeled(circle("avatar", me, null), b)] : [], rdBanner(b), ["  </p>", '  <div class="app-screen">']);
+        .concat(me ? ["    " + labeled(circle("avatar", me, povAcc(b)), b)] : [], rdBanner(b), ["  </p>", '  <div class="app-screen">']);
       if (m) {
         L = L.concat(ind(rdPostHTML(b, m, "thread"), 2));
         (m.cms || []).forEach(function (cm) { cms = cms.concat(rdCommentHTML(cm)); });
@@ -3273,7 +3273,7 @@
     var me = char(b.pov) || S.cast[0], old = b.era === "tw2020";
     var L = ['<div class="tw-feed app' + (old ? " twc20" : "") + (b.povCls && isProfile(me) ? " pov-" + slugOf(me) : "") + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">', '  <div class="app-screen">'];
     var bar = b.twTop !== "none"; // the top bar can be left off: just the tweets on the phone screen
-    if (bar) L.push('  <p class="header">' + (me ? labeled(circle("tw-me", me), b) + " " : "") + '<span class="logo' + (!old && b.twBird ? " bird" : "") + '">' + (old || b.twBird ? "Twitter" : "X") + "</span></p>");
+    if (bar) L.push('  <p class="header">' + (me ? labeled(circle("tw-me", me, povAcc(b)), b) + " " : "") + '<span class="logo' + (!old && b.twBird ? " bird" : "") + '">' + (old || b.twBird ? "Twitter" : "X") + "</span></p>");
     if (bar && !old) L.push('  <p class="tabs"><span class="tab on">For you<span class="tw-drop"></span></span> <span class="tab">Following</span>' +
       t(b.tabs).split(/\n/).map(t).filter(Boolean).map(function (x) { return ' <span class="tab">' + esc(x) + "</span>"; }).join("") + ' <span class="add">+</span></p>');
     return L.concat(ind(tweets.join("\n\n").split("\n"), 1)).concat(["  </div>", "</div>"]).join("\n").replace(/\n  \n/g, "\n\n");
@@ -3367,7 +3367,7 @@
     if (b.header !== "none") {
       var back = '<span class="icon ic ic-back">&#8592;</span>';
       L.push("    " + (yr === "12" ? '<p class="header">' + (thread ? back : '<span class="icon ic ic-tw-me">&#9786;</span>') + '<span class="twc-title' + (b.twcBird ? " bird" : "") + '">' + title + '</span><span class="icon ic ic-tw-search">&#128269;</span><span class="icon ic ic-tw-compose">&#9998;</span></p>' :
-        '<p class="header">' + (thread ? back : me ? labeled(circle("tw-me", me), b) : "") + '<span class="twc-title">' + title + "</span></p>"));
+        '<p class="header">' + (thread ? back : me ? labeled(circle("tw-me", me, povAcc(b)), b) : "") + '<span class="twc-title">' + title + "</span></p>"));
     }
     b.msgs.forEach(function (m) {
       L = L.concat(ind(twcTweetHTML(b, m, true), 2));
@@ -3517,6 +3517,7 @@
     "blocks.N.msgs.N.note": "The words of the note. A <<fake link>> in the words works too.",
     "blocks.N.msgs.N.noteLink": "The source link at the end of the note, as most notes have. It's blue and goes nowhere unless you add a real address.",
     "blocks.N.msgs.N.noteHref": "Makes the link at the end a real one that opens this address. Leave it empty for a fake link.",
+    "blocks.N.povAcc": "Shows their picture from one of their extra accounts for this app, like a burner, instead of their main one.",
     "cast.N.prof.wanum": "Shows in WhatsApp when a chat displays them as unsaved. Make one up: it doesn't have to be real.",
     "cast.N.prof.email": "Their email address, for the email apps. It doesn't have to be real.",
     "cast.N.prof.saved.N.as": "What they're saved as on someone's phone, like 'Mum'. Pick whose phone first. For someone new, pick 'New person', type a name, press 'Add them'.",
@@ -4226,7 +4227,21 @@
     return '<p class="hint fb-warn">AO3 won\'t show videos from ' + esc(h) + ". It only allows YouTube, Vimeo, the Internet Archive, Google Drive, bilibili, 4shared, Critical Commons, vidders.net and VidderTube. " +
       "For any other video, use a link straight to the video file (ending in .mp4 or .webm) and it goes in a video tag instead.</p>";
   }
+  // the phone owner's own picture on a feed (the circle at the top, by "What's on your mind?", "Your story"):
+  // their main account, or one of their extra accounts for that app (b.povAcc, the account's short name)
+  var POV_APP = { twfeed: "tw", twthread: "tw", twone: "tw", igfeed: "ig", igone: "ig", fbfeed: "fb", fbone: "fb", rdthread: "rd", rdfeed: "rd" };
+  function povAcc(b) { var me = char(b.pov); return me && POV_APP[b.type] ? accOf(me, MP.slugify(b.povAcc || ""), POV_APP[b.type]) : null; }
+  function povAccField(b, P) {
+    var me = char(b.pov), app = POV_APP[b.type];
+    if (!app || !isProfile(me)) return "";
+    var o = me.prof.accounts.filter(function (a) { return a.app === app && MP.slugify(a.acc); }).map(function (a) { var n = MP.slugify(a.acc); return [n, (t(a.name) || t(a.handle) || "acc-" + n) + " (acc-" + n + ")"]; });
+    if (b.povAcc && !o.some(function (x) { return x[0] === b.povAcc; })) o.push([b.povAcc, "acc-" + b.povAcc]);
+    return o.length ? field1(P + ".povAcc", "Which of their accounts", { type: "select", re: true, options: [["", nameOf(me) + " (main profile)"]].concat(o) }) : "";
+  }
   function field(path, label, opts) {
+    // whose phone it is: the choice of their account goes straight after it
+    var pm = /^blocks\.(\d+)\.pov$/.exec(path);
+    if (pm && S.blocks[pm[1]] && POV_APP[S.blocks[pm[1]].type]) { opts = opts || {}; opts.re = true; return field1(path, label, opts) + povAccField(S.blocks[pm[1]], "blocks." + pm[1]); }
     // a video's link: warned about here if AO3 would take it out
     if (VIDEO_BOX.test(path)) { opts = opts || {}; opts.re = true; return field1(path, label, opts) + videoWarn(get(path)); }
     // with the translation and link shortcuts off, a box says which HTML extras it holds, just under it
@@ -9639,7 +9654,10 @@
       if (povA) els[0].classList.remove(povA[1]);
       var labs = labelsOff(els), offs = wordsOff(els), b;
       povHint = povA ? povA[2] : "";
-      try { b = READERS[app0](els); } finally { povHint = ""; if (povA) els[0].classList.add(povA[1]); }
+      // the owner's own circle with an extra account's class: kept as the block's account choice
+      var pAcc = els[0].querySelector(".tw-me [class*=acc-], p.ig-story.me [class*=acc-], p.fb-composer > .avatar [class*=acc-], :scope > p.header > .avatar [class*=acc-]");
+      pAcc = pAcc && pAcc.className.match(/(?:^|\s)acc-([a-z0-9-]+)/);
+      try { b = READERS[app0](els); if (pAcc && b && POV_APP[b.type] && isProfile(char(b.pov))) b.povAcc = pAcc[1]; } finally { povHint = ""; if (povA) els[0].classList.add(povA[1]); }
       if (povA) b.povAny = personBySlug(povA[2]).id;
       // hand the picture words back out to the pictures they were on (a chat with none is older HTML, kept as it was)
       LAB_READ = labs.slice(); LAB_SPOTS = 0; OFF_SPOTS = 0; b.labOld = false; b.offOld = false;
