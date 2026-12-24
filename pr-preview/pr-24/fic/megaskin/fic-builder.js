@@ -580,7 +580,7 @@
       .replace(new RegExp("<(" + TYPED + ")>([\\s\\S]*?)<\\/\\1>", "g"), "$2").replace(/\\_/g, stars() ? "\u0005" : "\\_").replace(/__(.+?)__/g, stars() ? "$1" : "__$1__").replace(/\u0005/g, "_")
       .replace(/\\\*/g, stars() ? "\u0006" : "\\*").replace(/\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*|\*(.+?)\*/g, function (x, a, b, c) { return stars() ? a || b || c : x; }).replace(/\u0006/g, "*");
   }
-  // a typing row's person (picked in its second box): whoever was picked, or else the first person who isn't the phone owner
+  // a typing row's person (picked in its second box): whoever was picked, or else the first person who isn't the POV character
   function typer(b, m) {
     if (!char(m.by)) { var o = others(b)[0] || S.cast.filter(function (c) { return c.id !== b.pov; })[0] || char(b.pov); m.by = o ? o.id : ""; }
     return char(m.by);
@@ -669,7 +669,7 @@
     if (b.scroll) c.push(b.scroll);
     var pov = char(b.pov);
     if (isProfile(pov) && (app === "imsg" || app === "wa") && b.povCls !== false) c.push("pov-" + slugOf(pov)); // per-phone names and pictures: iMessage and WhatsApp only
-    // Twitter/X and Instagram DMs: the phone owner's wallpaper, when their profile has one for that app
+    // Twitter/X and Instagram DMs: the POV character's wallpaper, when their profile has one for that app
     if (isProfile(pov) && (app === "twdm" || app === "igdm") && b.povCls !== false && ((profileData(pov).walls || {})[app] || {}).mode) c.push("pov-" + slugOf(pov));
     return c.join(" ");
   }
@@ -1511,7 +1511,7 @@
       var post = path.match(/^blocks\.\d+\.msgs\.(\d+)/), what = sp.o === b ? "The picture at the top" : "The picture on post " + (+post[1] + 1) + (path.split(".").length > 4 ? " (" + esc(nameOf(char(sp.o.who)) || "a reblog") + ")" : "");
       h.push(field(path + ".picDesc", what, { ph: sp.two ? "Profile pictures" : "Profile picture" }));
     });
-    h.push('<p class="hint">Readers with the creator\'s style off hear or see these words before the picture. Leave a box empty for "Profile picture", or type what the picture shows.</p></details>');
+    h.push('<p class="hint">Readers with the work skin off hear or see these words before the picture. Leave a box empty for "Profile picture", or type what the picture shows.</p></details>');
     return h.join("");
   }
   // hidden words that make icons, numbers and names read clearly with the style off (older HTML without them is kept as it was)
@@ -2147,7 +2147,7 @@
     // a post in the feed takes its theme from the feed
     return ['<div class="mob fb post' + (b.type === "fbfeed" ? "" : fbLookCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "")) + '">'].concat(L, ["</div>"]);
   }
-  // the feed: the top bar, "What's on your mind?" with the phone owner's picture, the posts, and the tabs along the bottom
+  // the feed: the top bar, "What's on your mind?" with the POV character's picture, the posts, and the tabs along the bottom
   // Classic Facebook: the look goes on the post or feed, and only Facebook now has a dark mode
   var FB_LOOKS = [["", "Facebook now"], ["fbc13", "Classic Facebook 2013-16"], ["fbc17", "Classic Facebook 2017-19"]];
   function fbDarkOk(b) { return !b.fbLook; }
@@ -2579,7 +2579,7 @@
     if (m.grTail) return m.grTail === "1";
     return !grGallery(m) && (!!t(m.time) || !n || n.from !== m.from || noteRow(n));
   }
-  // the hidden label on the phone owner's messages: their name, unless it's been changed
+  // the hidden label on the POV character's messages: their name, unless it's been changed
   function grMe(b) { var c = char(b.pov); return t(b.meLabel) || (c && nameOf(c)) || "Me"; }
   function grChatHTML(b) {
     var o = others(b), head = o[0], me = grMe(b);
@@ -3064,7 +3064,7 @@
       if (m.link) parts.push(["link"]);
       // a shared story: the story in an outlined box, then the words sent with it (work saved before had only the box, in the text)
       var story = m.shared ? (m.storyText === undefined ? m.text : m.storyText) : "", said = m.shared && m.storyText === undefined ? "" : m.text;
-      if (t(story)) parts.push(["igdm-shared" + (out ? " me" : ""), fmt(story)]); // the phone owner's story box goes on the right
+      if (t(story)) parts.push(["igdm-shared" + (out ? " me" : ""), fmt(story)]); // the POV character's story box goes on the right
       if (t(said)) parts.push(["msg " + side, fmt(editedWords(m, said))]);
       if (t(m.voice)) parts.push(["msg " + side + " voice", voiceSpans(m)]);
       }
@@ -3542,7 +3542,7 @@
     "cast.N.prof.email": "Their email address, for the email apps. It doesn't have to be real.",
     "cast.N.prof.saved.N.as": "What they're saved as on someone's phone, like 'Mum'. Pick whose phone first. For someone new, pick 'New person', type a name, press 'Add them'.",
     "cast.N.prof.accounts.N.acc": "A short label for the extra account, like 'burner'. Small letters and dashes only. Then pick the app and fill in only what's different.",
-    "blocks.N.pov": "Whose phone we're looking at. Their messages go on the right, and everyone else's go on the left.",
+    "blocks.N.pov": "Whose phone we're looking at: the point of view (POV) character. Their messages go on the right, and everyone else's go on the left.",
     "blocks.N.group": "Tick this for a group chat. Everyone's name shows by their messages.",
     "blocks.N.title": "The name at the very top. In a chat between two people, it's the other person's name. In a group, it's the group's name.",
     "blocks.N.sub": "The small line under the name. Delete it if you don't want one.",
@@ -3551,21 +3551,21 @@
     "blocks.N.scroll": "For a long chat. 'Scroll inside the phone' keeps it phone-sized and readers scroll the messages. 'Show it all' makes the phone as long as the chat.",
         "blocks.N.scroll:tw": "Once it's taller than a phone screen, it scrolls inside its box. 'Show it all' makes the box as long as it needs to be.",
     "blocks.N.header": "'Simple' shows the name. 'With picture and icons' adds their picture and call buttons. 'None' leaves the top off, for a chat that carries on.",
-    "blocks.N.bg": "Behind the messages: Default (the app's own, or the POV/Phone Owner's from their profile), a skin wallpaper, or your own picture, colour or gradient.",
+    "blocks.N.bg": "Behind the messages: Default (the app's own, or the POV character's from their profile), a skin wallpaper, or your own picture, colour or gradient.",
     "blocks.N.wall": PIC,
     "blocks.N.bar": "The box at the bottom where you'd type.",
-    "blocks.N.barText": "Words the POV/Phone Owner has typed but not sent yet. Filled in, the send button shows. Leave it empty for an empty bar.",
-    "blocks.N.cursor": "Adds a flashing line at the end of the half-typed message, as if the POV/Phone Owner is still typing it.",
+    "blocks.N.barText": "Words the POV character has typed but not sent yet. Filled in, the send button shows. Leave it empty for an empty bar.",
+    "blocks.N.cursor": "Adds a flashing line at the end of the half-typed message, as if the POV character is still typing it.",
     "blocks.N.gp.from": "Use a profile's picture for the group, so it's the same in every chat. Pick 'No, set one up here' for a one-off picture just for this chat.",
     "blocks.N.gp.colour": "The group's picture works just like a character's: a coloured circle with letters in it, or a picture link, which replaces the circle and letters.",
     "blocks.N.script": "One message per line: the name, a colon, then the message, like 'Ilya: are you awake'. Then press 'Add these messages'.",
     "blocks.N.msgs.N.from:sys": "A small line in the middle of the chat, like 'Today 11:48 PM' or 'Lily left the group'. Change the first box to a character for a message.",
-    "blocks.N.msgs.N.from:typing": "Typing dots in a bubble. The second box is who's typing: pick the POV/Phone Owner for their side. Change the first box to a character for a message.",
+    "blocks.N.msgs.N.from:typing": "Typing dots in a bubble. The second box is who's typing: pick the POV character for their side. Change the first box to a character for a message.",
     "blocks.N.msgs.N.as": "Who's talking: their main profile, or one of their generic alts or extra accounts. It's only for this message, and goes on its name.",
     "blocks.N.msgs.N.from": "Who wrote it, or a date or notice line, or 'Typing dots'. Then the message, typed as you'd send it (and in WhatsApp, its time). 'Extras' has more.",
     "blocks.N.msgs.N.reacts.N.emoji": "The little emoji on the corner of a bubble. Pick who reacted, and type one emoji.",
-    "blocks.N.msgs.N.status": "The read receipt under the message, like Read 10:29 or Delivered. Usually only on the POV/Phone Owner's last message.",
-    "blocks.N.msgs.N.tick": "The little ticks on messages the POV/Phone Owner sends. Pick 'None' and leave the time empty to have nothing under the message.",
+    "blocks.N.msgs.N.status": "The read receipt under the message, like Read 10:29 or Delivered. Usually only on the POV character's last message.",
+    "blocks.N.msgs.N.tick": "The little ticks on messages the POV character sends. Pick 'None' and leave the time empty to have nothing under the message.",
     "blocks.N.msgs.N.replyTo": "Pick an earlier message to show it quoted above this one, as a reply.",
     "blocks.N.msgs.N.waReacts": "Emoji reactions under the bubble, with a space between each one. 'Count' is how many people reacted, if it's more than one.",
     "blocks.N.msgs.N.link.url": "A link preview is the little card that shows up when you send a link. Fill in what the card should say. The link doesn't have to work.",
@@ -3584,7 +3584,7 @@
     "blocks.N.twcNav:tw": "The row of buttons along the bottom of the phone.",
     "blocks.N.badge:tw": "The blue number on the notifications button, for new notifications. Leave it empty for none.",
     "blocks.N.barText:tw": "The words in the reply box, like 'Reply to Holster'.",
-    "blocks.N.povCls:tw": "Shows the names and pictures as the POV/Phone Owner has them saved, if their profile has any. Untick it to use everyone's own names and pictures.",
+    "blocks.N.povCls:tw": "Shows the names and pictures as the POV character has them saved, if their profile has any. Untick it to use everyone's own names and pictures.",
     "blocks.N.msgs.N.big:tw": "The tweet opened up, as if it's been tapped on: bigger words, with the full date and the numbers on their own lines.",
     "blocks.N.msgs.N.chain:tw": "Joins this tweet to the one below it with a line between their pictures, like a thread.",
     "blocks.N.msgs.N.replying:tw": "The 'Replying to' line above the tweet. Type the handles, like '@HolsterInLaw @PuckStan'.",
@@ -3602,7 +3602,7 @@
     "blocks.N.msgs.N.vLand:tw": "Tick this if the still is wider than it is tall, so it isn't squashed.",
     "blocks.N.msgs.N.vTitle:tw": "The video's title, for readers using a screen reader.",
     "blocks.N.msgs.N.vDesc:tw": "What happens in the video, for readers who can't play it.",
-    "blocks.N.pov:tw": "Whose phone it is. Their picture goes in the top corner.",
+    "blocks.N.pov:tw": "Whose phone it is: the point of view (POV) character. Their picture goes in the top corner.",
     "blocks.N.twBird": "Swaps the X at the top for the old blue bird, and changes nothing else. For the whole 2020 look, pick it under 'Which look'.",
     "blocks.N.twTop": "The bar along the top of the phone, with the owner's picture and the logo. 'None' leaves it and the tabs off, so there are only the tweets.",
     "blocks.N.tabs:tw": "The tabs along the top are 'For you' and 'Following'. Add any communities after them, one per line.",
@@ -3640,7 +3640,7 @@
     "cast.N.prof.dccolon": "On Discord, names are coloured by the server's roles. Tick this to give them a different name colour there, then pick the colour.",
     "blocks.N.pics": "In a group chat, puts each person's round picture beside the first of their messages, like the real app.",
     "blocks.N.gp.land": "Tick this if the picture is wider than it is tall, so it isn't squashed in the circle.",
-    "blocks.N.msgs.N.sms": "Turns the bubble green, like a text sent to someone without an iPhone. Only for the POV/Phone Owner's messages.",
+    "blocks.N.msgs.N.sms": "Turns the bubble green, like a text sent to someone without an iPhone. Only for the POV character's messages.",
     "blocks.N.msgs.N.big": "For a message that's just an emoji or two: shows them big, with no bubble behind them.",
     "blocks.N.msgs.N.link.showUrl": "Shows the web address as its own line above the preview card, like when you paste a link and send it.",
     "blocks.N.msgs.N.photos.N.land": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
@@ -3651,13 +3651,13 @@
     "blocks.N.msgs.N.fan:tw": "A small grey label under the name. Tick 'Fan account mask' for the theatre mask X puts on fan accounts.",
     "blocks.N.msgs.N.fanMask:tw": "The little theatre mask X puts before 'Fan account'. Only tick it when the grey line says 'Fan account'.",
     "blocks.N.msgs.N.label:tw": "A small grey line above the tweet, like 'Promoted', 'Holster Retweeted', or 'Only people in @name's Twitter Circle can see this Tweet'.",
-    "blocks.N.msgs.N.reposted:tw": "Turns the repost button green, as if the POV/Phone Owner has reposted it.",
+    "blocks.N.msgs.N.reposted:tw": "Turns the repost button green, as if the POV character has reposted it.",
     "blocks.N.msgs.N.noRepost:ig": "Fades out the repost button, for a post that can't be reposted, like one from a private account whose profile draws its padlock.",
     "blocks.N.msgs.N.noRepost:tw": "Fades out the repost button, like on a Twitter Circle tweet, which can't be reposted.",
     // Tumblr
     "blocks.N.scroll:tb": "For a long post or dashboard. 'Scroll inside the phone' keeps it phone-sized and readers scroll. 'Show it all' makes it as long as it needs to be.",
     "blocks.N.script:tb": "One post per line: the blog, a colon, then the post, like 'Luca: the fridge saga continues'. Then press 'Add these posts'.",
-    "blocks.N.pov:fb": "Whose phone it is. Their picture goes by 'What's on your mind?' at the top of the feed.",
+    "blocks.N.pov:fb": "Whose phone it is: the point of view (POV) character. Their picture goes by 'What's on your mind?' at the top of the feed.",
     "blocks.N.scroll:fb": "For a long feed or post. Scrolling inside keeps it a set height and readers scroll inside it. 'Show it all' makes it as long as it needs to be.",
     "blocks.N.script:fb": "One post per line: the name, a colon, then the post, like 'Rose: Night shoots all week'. Then press 'Add these posts'.",
     "blocks.N.msgs.N.from:fb": "Who's posting. Their picture and name go at the top: from their profile, or the picture and name in the cast.",
@@ -3697,7 +3697,7 @@
     "blocks.N.msgs.N.noShare:fb": "The Share button under the post. Untick it for a post that can't be shared, like one only friends can see.",
     "blocks.N.msgs.N.fbNames:fb": "Who reacted, like 'Kara Pang and 23 others'. Only the 2017-19 look shows it. Leave it empty for none.",
     "blocks.N.msgs.N.fbN:fb": "How many reactions. It shows on the Like button. Leave it empty for none.",
-    "blocks.N.msgs.N.liked:fb": "Starts the Like button blue, as if the POV/Phone Owner has liked it. Readers can click Like to turn it on or off.",
+    "blocks.N.msgs.N.liked:fb": "Starts the Like button blue, as if the POV character has liked it. Readers can click Like to turn it on or off.",
     "blocks.N.msgs.N.likeClick:fb": "Readers can click Like: it turns blue and the number goes up by one. Without the tick it's a plain button.",
     "blocks.N.msgs.N.fbOn:fb": "The Like count once a reader clicks it. Leave it empty for one more than the reactions. Type it for numbers like 1.2K.",
     "blocks.N.msgs.N.fbC:fb": "How many comments. It shows on the Comment button, and doesn't have to match the comments below.",
@@ -3709,7 +3709,7 @@
     "blocks.N.msgs.N.sortText:fb": "How the comments are sorted, like Most relevant.",
     "blocks.N.msgs.N.msgbarText:fb": "The words in the box at the bottom, like Write a comment…",
     "blocks.N.fbTab:fb": "Which tab along the bottom is lit up.",
-    "blocks.N.profDot:dc": "The dot on the point of view character's picture: online, idle, do not disturb, or none for offline.",
+    "blocks.N.profDot:dc": "The dot on the POV character's picture: online, idle, do not disturb, or none for offline.",
     "blocks.N.msgs.N.sortOn:fb": "The 'Most relevant' line above the comments. Type other words in the box to change it.",
     "blocks.N.msgs.N.msgbar:fb": "The 'Write a comment…' box at the bottom of the post.",
     "blocks.N.msgs.N.msgTyped:fb": "A comment typed in the box but not sent yet. Filled in, the send button shows.",
@@ -3719,7 +3719,7 @@
     "blocks.N.tbTabs:tb": "The Following, For you and Your tags tabs under the top bar.",
     "blocks.N.tbTab:tb": "Which tab is underlined.",
     "blocks.N.tbNav:tb": "The row of buttons along the bottom of the phone: home, search, communities, activity and profile.",
-    "blocks.N.tbNavOn:tb": "Which button is lit up, for the page the POV/Phone Owner is on.",
+    "blocks.N.tbNavOn:tb": "Which button is lit up, for the page the POV character is on.",
     "blocks.N.msgs.N.from:tb": "Who posted it (on a reblog, who reblogged it). Their blog goes in the line at the top. 'Extras' has more.",
     "blocks.N.msgs.N.acc:tb": "If this character has more than one Tumblr blog in their profile, pick which one posted this.",
     "blocks.N.msgs.N.time:tb": "How long ago it was posted, like '2h ago', next to the name at the top.",
@@ -3748,7 +3748,7 @@
     "blocks.N.msgs.N.tbChain.N.rows:tb": "How many pictures go in each row, top to bottom. '1 2' is one big picture, then two side by side.",
     "blocks.N.msgs.N.vidMode:tb": "'A still with a play button' uses the first picture. 'A video that really plays' needs its embed code or link. Only an original post can have one.",
     "blocks.N.msgs.N.rows:tb": "Pictures per row, top to bottom: 1, 2 or 3. Add w for a wide row or t for a tall one. '1 3w 2w' is one wide, then three wide, then two wide.",
-    "blocks.N.msgs.N.tbLead:tb": "A line only readers with the style off see, before the pictures, like 'Gifset: 6 gifs'. It gets square brackets.",
+    "blocks.N.msgs.N.tbLead:tb": "A line only readers with the work skin off see, before the pictures, like 'Gifset: 6 gifs'. It gets square brackets.",
     "blocks.N.msgs.N.tbLink:tb": "A link post: a box with the page's picture, title, a line about it and the site. Add its address to make the title a real link.",
     "blocks.N.msgs.N.vDesc:tb": "What happens in the video, in words under it, for readers who can't play it. Leave it empty for none.",
     "blocks.N.msgs.N.tbChain.N.vDesc:tb": "What happens in the video, in words under it, for readers who can't play it. Leave it empty for none.",
@@ -3782,14 +3782,14 @@
     "blocks.N.msgs.N.notesDate:tb": "The date after the notes, like 'Mar 16th, 2014'.",
     "blocks.N.msgs.N.via:tb": "A grey line saying where the post came from: another blog, a website, or the app it was posted with, like 'via Tumblr for iPhone'.",
     "blocks.N.msgs.N.tbLike:tb": "Readers can click the heart to like the post: it fills in red, and the likes (on old style, the notes) go up by one.",
-    "blocks.N.msgs.N.liked:tb": "Starts with the heart already red, as if the POV/Phone Owner has liked it. A click un-likes it.",
+    "blocks.N.msgs.N.liked:tb": "Starts with the heart already red, as if the POV character has liked it. A click un-likes it.",
     "blocks.N.msgs.N.btnsTop:tb": "Very old Tumblr: the reblog and like buttons sit at the top right of the post, not the bottom.",
     "blocks.N.msgs.N.dateTop:tb": "Very old Tumblr: the date sits at the top right of the post.",
     "blocks.N.msgs.N.likeClick:tw": "Readers can click the heart to like the tweet: it turns red and the number goes up by one.",
-    "blocks.N.msgs.N.liked:tw": "Shows the heart already red, as if the POV/Phone Owner has liked it. If readers can click it, a click un-likes it.",
+    "blocks.N.msgs.N.liked:tw": "Shows the heart already red, as if the POV character has liked it. If readers can click it, a click un-likes it.",
     "blocks.N.msgs.N.views:tw": "The views number, like '71K'. Leave it empty for the views button with no number, or type '-' to leave the button out.",
     "blocks.N.msgs.N.saveClick:tw": "Readers can click the bookmark button to save the tweet, and it turns blue.",
-    "blocks.N.msgs.N.saved:tw": "Turns the bookmark button blue, as if the POV/Phone Owner has saved the tweet.",
+    "blocks.N.msgs.N.saved:tw": "Turns the bookmark button blue, as if the POV character has saved the tweet.",
     "blocks.N.msgs.N.date:tw": "The grey line at the bottom, like '8:23 AM · 11 May 23' on a tweet opened on its own. Leave it empty for a reply or a tweet on a feed.",
     "blocks.N.msgs.N.poll:tw": "One option per line. For a finished or tappable poll, add the percentage, like 'Montreal 58%' or 'Boston 3.2%'.",
     "blocks.N.msgs.N.pollShowVote:tw": "Puts a tick on the option this account voted for. Pick the option underneath.",
@@ -3803,7 +3803,7 @@
     "blocks.N.msgs.N.from:dm": "Who wrote it, or a date or notice line. The big box is the message. 'Extras' has replies, reactions, Seen, voice messages and pictures.",
     "blocks.N.msgs.N.replyTo:dm": "Pick an earlier message to reply to it. It shows 'Replied to' and the name, then that message in an outlined bubble, above this one.",
     "blocks.N.msgs.N.waReacts:dm": "Emoji reactions under the bubble, like '😂' or '👍 😂'. 'Count' is how many reacted.",
-    "blocks.N.msgs.N.status:dm": "The small word under the POV/Phone Owner's last message: 'Sent', or 'Seen' once the other person has read it.",
+    "blocks.N.msgs.N.status:dm": "The small word under the POV character's last message: 'Sent', or 'Seen' once the other person has read it.",
     "blocks.N.msgs.N.voice": "Makes it a voice message, with a play button and sound bars. Type how long it is, like '0:14'.",
     "blocks.N.msgs.N.voice:dm": "Adds a voice message bubble, with a play button and sound bars. Type how long it is, like '0:02'.",
     "blocks.N.msgs.N.fwd": "Puts a small grey 'Forwarded' label with an arrow at the top of the bubble, as if this message was passed on from another chat.",
@@ -3851,9 +3851,9 @@
     "blocks.N.altPics": "Uses someone's generic alt in this chat only. One per line: their name, a colon, and the alt's name from their profile, like Luca: juniors.",
     "blocks.N.povAny": "Adds pov- and their name to the box, for rules in a profile's Extra additions, like a name saved on Ilya's phone.",
     "blocks.N.dcFootBtns:dc": "The gift, emoji and voice buttons beside the message box.",
-    "blocks.N.callBar:dc": "The bottom of the screen during a call: the point of view character's profile box, then the call bar with the mic, speaker and hang up buttons.",
+    "blocks.N.callBar:dc": "The bottom of the screen during a call: the POV character's profile box, then the call bar with the mic, speaker and hang up buttons.",
     "blocks.N.profBox:dc": "The point-of-view character's box above the call: picture, dot, name and status. Pick whose it is, then the dot.",
-    "blocks.N.profText:dc": "A short line under the point of view character's name, like a custom status.",
+    "blocks.N.profText:dc": "A short line under the POV character's name, like a custom status.",
     "blocks.N.callWith:dc": "Who's on the other end of the call: their picture and name go in the call bar.",
     "blocks.N.callName:dc": "Who or what they're calling: the person, the group or the voice channel. Leave it empty to use the chat's own name.",
     "blocks.N.callMuted:dc": "Crosses out the mic button.",
@@ -3918,13 +3918,13 @@
     "blocks.N.msgs.N.waReacts:igdm": "The emoji on the bubble. One kind, like '😂', shows the faces of who reacted. More than one kind, like '💀❤️', shows them all with a count.",
     "blocks.N.msgs.N.waCount:igdm": "How many reacted. Leave it empty to count the people picked below. Only three faces fit, so the rest show as '+2' (or however many).",
     "blocks.N.msgs.N.faces:igdm": "Pick everyone who reacted, from the cast. Their faces go by the emoji, and their names are hidden there for readers with the work skin off.",
-    "blocks.N.msgs.N.status:igdm": "The small grey line under the message: 'Seen', 'Sent', or 'Seen by 3' in a group. Usually only on the POV/Phone Owner's last message.",
+    "blocks.N.msgs.N.status:igdm": "The small grey line under the message: 'Seen', 'Sent', or 'Seen by 3' in a group. Usually only on the POV character's last message.",
     "blocks.N.html": "Type or paste your story. Select words and press a button to format them. To change a picture, click it. <a href=\"#fb-more-fmt\" class=\"fb-more-link\">More formatting help</a>",
     "blocks.N.label:story": "A name for this bit of the story, just for you, like 'Opening scene'. It shows when the box is folded up, and it isn't in the HTML.",
-    "blocks.N.pov:ig": "Whose phone it is. Their picture goes first in the Stories row, as 'Your story'.",
+    "blocks.N.pov:ig": "Whose phone it is: the point of view (POV) character. Their picture goes first in the Stories row, as 'Your story'.",
     "blocks.N.top:ig": "The top bar: the +, the Instagram logo and the heart. 'With the red dot' adds the little dot that means there's something new.",
     "blocks.N.igStories:ig": "The row of story circles under the top bar. It's on to start with. It takes up room, so untick it if the story doesn't need it.",
-    "blocks.N.myStory:ig": "Puts the POV/Phone Owner's own circle first in the Stories row, with a grey ring and a little +.",
+    "blocks.N.myStory:ig": "Puts the POV character's own circle first in the Stories row, with a grey ring and a little +.",
     "blocks.N.stories:ig": "One circle per line. A cast name uses their picture, any other username a grey circle. Add '(close)' for the green ring, or '(seen)' for no ring.",
     "blocks.N.scroll:ig": "Once it's taller than a phone screen it scrolls. 'Show it all' makes it as long as it needs to be.",
     "blocks.N.msgs.N.from:ig": "Who posted it, then the time, like '2 hours ago'. 'Verified' adds a tick (one from a profile makes two), 'Story ring' the ring, 'Private' a padlock.",
@@ -3939,14 +3939,14 @@
     "blocks.N.igAppIcon:ig": "The little camera on the left of the top bar (on the 2012 look, the 2010 app icon).",
     "blocks.N.igIcon:ig": "The button on the right of the top bar.",
     "blocks.N.igNav:ig": "The row of buttons along the bottom of the phone.",
-    "blocks.N.igTab:ig": "Which button is lit up, for the page the POV/Phone Owner is on.",
+    "blocks.N.igTab:ig": "Which button is lit up, for the page the POV character is on.",
     "blocks.N.igSearch:ig": "A magnifying glass in place of the Explore star, like the app from 2015.",
     "blocks.N.igAdd:ig": "A + in the middle in place of the camera.",
-    "blocks.N.povCls": "Shows the names and pictures as the POV/Phone Owner has them saved, if their profile has any. Untick it to use everyone's own names and pictures.",
+    "blocks.N.povCls": "Shows the names and pictures as the POV character has them saved, if their profile has any. Untick it to use everyone's own names and pictures.",
     "blocks.N.msgs.N.song:ig": "Puts a music note before the line under the name, for a song. Type it like 'Boney M. - Rasputin'.",
     "blocks.N.msgs.N.noStats:ig": "The row of buttons under the photo.",
     "blocks.N.msgs.N.noSave:ig": "The save button on the right of the row of buttons.",
-    "blocks.N.msgs.N.liked:ig": "Shows the heart already red, as if the POV/Phone Owner has liked it.",
+    "blocks.N.msgs.N.liked:ig": "Shows the heart already red, as if the POV character has liked it.",
     "blocks.N.msgs.N.likesCount:ig": "The number in the likes line under the buttons, in full, like '12,140', if it isn't the same as Likes.",
     "blocks.N.msgs.N.faces.N:ig": "Whose little pictures go in the 'Liked by' line, up to three.",
     "blocks.N.msgs.N.likedBy:ig": "The name after 'Liked by'. Leave it empty to use the first face's username.",
@@ -4009,7 +4009,7 @@
     "blocks.N.msgs.N.acc:ig": "If this character has more than one Instagram account in their profile, pick which one posted this.",
     "blocks.N.msgs.N.locked:ig": "A padlock after the name, for a private account only its followers can see. Private posts can't be reposted, so the repost button fades out.",
     "blocks.N.msgs.N.under:ig": "The grey line under the name: a place, like 'Ottawa, Ontario', or a song. Tick 'It's a song' for a music note, like 'Boney M. - Rasputin'.",
-    "blocks.N.msgs.N.follow:ig": "'Follow link' puts a blue 'Follow' after the name. 'Suggested post' is an account the POV/Phone Owner doesn't follow, with a Follow button.",
+    "blocks.N.msgs.N.follow:ig": "'Follow link' puts a blue 'Follow' after the name. 'Suggested post' is an account the POV character doesn't follow, with a Follow button.",
     "blocks.N.msgs.N.collabs.N.who:ig": "A post by more than one account. The first two pictures share the circle, and the top says 'and' with one collaborator, or 'and 2 others'.",
     "blocks.N.msgs.N.likes:ig": "The numbers by the buttons. Leave a number empty to show the button with no number, or for reposts, no button at all.",
     "blocks.N.msgs.N.likeClick:ig": "Readers can click the heart to like the post: it turns red and the number goes up by one.",
@@ -4163,7 +4163,7 @@
   });
   // Grindr (helpKind "gr"; anything not here uses the chat help)
   Object.assign(HELP, {
-    "blocks.N.meLabel:gr": "The hidden label before the point of view character's messages, for readers with the style off. Leave it empty for their name.",
+    "blocks.N.meLabel:gr": "The hidden label before the POV character's messages, for readers with the work skin off. Leave it empty for their name.",
     "blocks.N.title:gr": "The name at the top. Leave it empty to use the other person's name.",
     "blocks.N.sub:gr": "How far away they are, under the name at the top, like '282 feet away'. Type anything you like. Leave it empty for none.",
     "blocks.N.msgs.N.from:gr": "Who wrote it, or a date or notice line, or a Tap with a flame. Then the message and its time. 'Extras' has pictures, replies and more.",
@@ -4200,7 +4200,7 @@
     "blocks.N.grMinus:grprof": "The round minus button on the left.",
     "blocks.N.grTapBtn:grprof": "The flame button, for a tap.",
     "blocks.N.grChatBtn:grprof": "The chat button.",
-    "blocks.N.pov:grgrid": "Whose phone it is. Their round picture goes at the top left of the grid.",
+    "blocks.N.pov:grgrid": "Whose phone it is: the point of view (POV) character. Their round picture goes at the top left of the grid.",
     "blocks.N.scroll:grgrid": "For a long grid. 'Scroll inside the phone' keeps it phone-sized and readers scroll the grid. 'Show it all' makes the phone as long as the grid.",
     "blocks.N.grViews:grgrid": "How many people viewed them, at the top right, with an eye. Leave it empty for none.",
     "blocks.N.grFilterBar:grgrid": "The row of filter pills under the top bar.",
@@ -4247,7 +4247,7 @@
     return '<p class="hint fb-warn">AO3 won\'t show videos from ' + esc(h) + ". It only allows YouTube, Vimeo, the Internet Archive, Google Drive, bilibili, 4shared, Critical Commons, vidders.net and VidderTube. " +
       "For any other video, use a link straight to the video file (ending in .mp4 or .webm) and it goes in a video tag instead.</p>";
   }
-  // the phone owner's own picture on a feed (the circle at the top, by "What's on your mind?", "Your story"):
+  // the POV character's own picture on a feed (the circle at the top, by "What's on your mind?", "Your story"):
   // their main account, or one of their extra accounts for that app (b.povAcc, the account's short name)
   var POV_APP = { twfeed: "tw", twthread: "tw", twone: "tw", igfeed: "ig", igone: "ig", fbfeed: "fb", fbone: "fb", rdthread: "rd", rdfeed: "rd" };
   function povAcc(b) { var me = char(b.pov); return me && POV_APP[b.type] ? accOf(me, MP.slugify(b.povAcc || ""), POV_APP[b.type]) : null; }
@@ -4485,7 +4485,7 @@
 
   function speakerOptions(b) {
     if (isDc(b)) return castOptions().concat([["sys", "Date line"], ["dcnew", "NEW line"], ["dcjoin", "Someone joins or is added"], ["dcrenamed", "Group renamed"], ["dccall", "A call"]]);
-    return S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov ? " (POV/Phone Owner)" : "")]; })
+    return S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov ? " (POV character)" : "")]; })
       .concat([["sys", "Date or notice line"]]).concat(b.type === "gr" ? [["grtap", "Tap (with a flame)"]] : b.type === "fbm" ? [] : [["typing", "Typing dots"]]);
   }
   function noteRow(m) { return m.from === "sys" || m.from === "grtap" || m.from === "typing" || m.from === "dcnew" || m.from === "dcjoin" || m.from === "dccall" || m.from === "dcrenamed"; }
@@ -4751,7 +4751,7 @@
     if (wa && me) KS.push({ k: "tick", at: "under", inline: field(P + ".tick", "Ticks", { type: "select", options: [["read", "Read (blue)"], ["delivered", "Delivered (grey)"], ["sent", "Sent (one tick)"], ["", "None"]] }) });
     if (fbm) KS.push(reactK("Reactions", ["waReacts", "waCount", "oldReact"], function () { return '<div class="fb-row">' + field(P + ".waReacts", "", { ph: "emoji" }) + field(P + ".waCount", "Count", { ph: "2", cls: "fb-time" }) + "</div>"; }));
     if (dm) KS.push(reactK("Reactions", ["waReacts", "waCount"], function () { return '<div class="fb-row">' + field(P + ".waReacts", "", { ph: "emoji" }) + field(P + ".waCount", "Count", { ph: "2", cls: "fb-time" }) + "</div>"; }));
-    // (only on the phone owner's own messages, but one that's already on someone else's still shows, so it can be seen and taken off)
+    // (only on the POV character's own messages, but one that's already on someone else's still shows, so it can be seen and taken off)
     if (dm && (me || t(m.status))) KS.push({ k: "status", label: "Seen or Sent", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); }, init: function (m) { m.status = "Seen"; },
       body: function () { return field(P + ".status", "", { ph: "Seen" }); } });
     if (ig) KS.push({ k: "status", label: "Seen", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); },
@@ -4761,7 +4761,7 @@
     // WhatsApp keeps the words as the caption under pictures, a video or a link, and Instagram puts them under a shared story
     KS.forEach(function (x) { if (wa && (x.k === "media" || x.k === "link") || ig && x.k === "story") x.caption = true; });
     // iMessage offers only what the real app has: no tapbacks, reply or edit on a call, no edit on a voice message or a green SMS bubble,
-    // no voice message as SMS, and the read receipt and SMS only on the phone owner's own messages (one already used always stays)
+    // no voice message as SMS, and the read receipt and SMS only on the POV character's own messages (one already used always stays)
     // X DMs and Messenger: nothing above or under a call; Messenger's voice message bubble has no room for a reaction
     if (dm || fbm) {
       var dr = {};
@@ -4787,7 +4787,7 @@
     var side = noteRow(m) ? " sys" : m.from === b.pov ? " out" : "";
     h.push('<li class="fb-msg' + side + '">');
     h.push('<div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, help: noteRow(m) ? m.from : "", options: speakerOptions(b) }));
-    if (m.from === "typing" || m.from === "dcjoin") { typer(b, m); h.push(field(P + ".by", "", { aria: "Who", type: "select", re: true, options: S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov && !dc ? " (POV/Phone Owner)" : "")]; }) })); if (m.from === "typing" && wa && b.group && m.by !== b.pov) h.push(waNoTick(b, bi, mi, m, char(m.by), P));
+    if (m.from === "typing" || m.from === "dcjoin") { typer(b, m); h.push(field(P + ".by", "", { aria: "Who", type: "select", re: true, options: S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov && !dc ? " (POV character)" : "")]; }) })); if (m.from === "typing" && wa && b.group && m.by !== b.pov) h.push(waNoTick(b, bi, mi, m, char(m.by), P));
       if (m.from === "typing") h.push(field(P + ".anim", "Animated dots", { type: "check", re: true }) + (m.anim ? field(P + ".animCol", "", { aria: "Dot colour", type: "select", options: ANIM_COLS }) : "")); }
     var mty = msgType(b, bi, mi, m);
     if (mty && !mty.caption && !t(m.text)) h.push('<span class="hint fb-type">' + mty.label + "</span>");
@@ -4818,7 +4818,7 @@
   function replyField(b, P, mi) {
     var earlier = b.msgs.slice(0, mi).filter(function (x) { return char(x.from) && !x.call; }); // a call can't be replied to
     var ext = /^(imsg|wa|twdm|igdm|fbm)$/.test(b.type); // a message from before the chat starts (Grindr and Discord have their own boxes)
-    // who sent it starts as the other person (or the first person who isn't the phone owner), so the quote always has a name
+    // who sent it starts as the other person (or the first person who isn't the POV character), so the quote always has a name
     var em = b.msgs[mi]; if (ext && em.replyTo === "ext" && !char(em.qWho)) { var ow = others(b)[0] || S.cast.filter(function (c) { return c.id !== b.pov; })[0] || char(b.pov); if (ow) em.qWho = ow.id; }
     return field(P + ".replyTo", "Replying to", { type: "select", re: ext, options: [["", "Not a reply"]].concat(earlier.map(function (x) {
       var t = plain(x.text).trim() || "(" + (msgKindWord(x) || "photo") + ")"; return [x.id, nameOf(char(x.from)) + ": " + (t.length > 40 ? t.slice(0, 40) + "..." : t)];
@@ -6168,7 +6168,7 @@
       else if (c === "wide") b.width = c;
       else if (c === "no-scroll") b.scroll = c;
       else if (/^pov-/.test(c) && (app === "imsg" || app === "wa" || app === "tw-feed")) { b.pov = personBySlug(c.slice(4)).id; povOwner = c.slice(4); }
-      else if (/^pov-/.test(c) && (app === "twdm" || app === "igdm")) { /* the phone owner's wallpaper: it's checked when the chat is built back */ }
+      else if (/^pov-/.test(c) && (app === "twdm" || app === "igdm")) { /* the POV character's wallpaper: it's checked when the chat is built back */ }
       else if (!(more && more(c))) no();
     });
     // no pov- class: the phone's own names and pictures are off
@@ -6987,7 +6987,7 @@
           if (q) m.replyTo = q.id;
           else {
             // a quote of nothing in the chat: a message from before it starts
-            // "you" is the phone owner, who may not be known yet: found at the end
+            // "you" is the POV character, who may not be known yet: found at the end
             var qc = quote.to === "you" ? { id: "@you" } : S.cast.filter(function (c) { return c.id !== b.pov && nameOf(c) === quote.to; })[0];
             if (!qc || !t(quote.text)) no();
             m.replyTo = "ext"; m.qWho = qc.id; m.qText = quote.text;
@@ -7571,7 +7571,7 @@
       rk.forEach(function (p) { line(p, who); });
     });
     if (quote) no();
-    // a shared post outside a row: in a group it's always the phone owner's, and in a chat between two it goes by the hidden name
+    // a shared post outside a row: in a group it's always the POV character's, and in a chat between two it goes by the hidden name
     shared.forEach(function (x) {
       var me = char(b.pov);
       x[0].from = (me && (b.group || nameOf(me) === x[1]) ? me : b.group ? owner(b, x[1]) : personByName(x[1], true)).id;
@@ -8456,7 +8456,7 @@
     var sk = kids(ks[0]);
     if (!is(sk[0], "p.header") || !is(sk[1], "p.fb-composer")) no();
     sk.slice(2).forEach(function (d) { if (!is(d, "div.mob.fb.post") || d.classList.length !== 3) no(); b.msgs.push(fbPostBack(d)); });
-    // the phone owner's picture: a profile, someone already in the posts with the same picture, or else someone new (named by the initials, to rename)
+    // the POV character's picture: a profile, someone already in the posts with the same picture, or else someone new (named by the initials, to rename)
     var av = kids(sk[1])[0]; if (!is(av, "span.avatar")) no();
     var sl = slugIn(av), same = S.cast.filter(function (c) { return canon(circle("avatar", c, null)) === canon(av.outerHTML); })[0];
     var me = sl ? personBySlug(sl) : same || personByName(words(av) || "Me", false);
@@ -8693,7 +8693,7 @@
         b.msgs.push(m); done(m); return;
       }
       if (is(mk[0], "div.call")) {
-        // a call has no hidden name: it's the row's person, or the phone owner's, or (in a chat between two) the other person, found at the end
+        // a call has no hidden name: it's the row's person, or the POV character's, or (in a chat between two) the other person, found at the end
         m = newMsg("", ""); callBack(mk[0], m, "fbm"); delete m.callFrom;
         var cf = out ? char(b.pov) : rowWho; if (cf) m.from = cf.id; else (out ? mine : callers).push(m);
         if (!out && !rowWho) plainIn++;
