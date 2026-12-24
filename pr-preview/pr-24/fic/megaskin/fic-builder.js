@@ -465,6 +465,12 @@
   // inline extras inside any text: [[shown|translation]], {{shown|hidden}}, <<fake link>>, **bold**, *italics*
   // (\* is a star that stays a star)
   var tlCount = 0;
+  // an X community note's link, after its words: a real one when it has an address, or else blue words that go nowhere
+  function twNoteLink(m) {
+    var w = t(m.noteLink), u = MP.url(m.noteHref) ? t(m.noteHref) : "";
+    if (!w && !u) return "";
+    return (t(m.note) ? " " : "") + (u ? '<a href="' + esc(u) + '">' + esc(w || u) + "</a>" : '<span class="fake-link">' + esc(w) + "</span>");
+  }
   function fmt(text) {
     var s = typedTags(esc(text));
     if (stars()) s = s.replace(/\\\*/g, "\u0006").replace(/\\_/g, "\u0005").replace(/\\~/g, "\u000e");
@@ -683,7 +689,9 @@
       // initials: in their colour (older chats had a plain grey circle, and keep it)
       labeled(b.headGrey && !b.group ? '<span class="avatar">' + esc(initials(o[0])) + "</span>" : circle("avatar", o[0]), b, false, false) + '<span class="hide"> </span>';
     if (two) pic = two;
-    return '<p class="mob-header">' + pic + headTitle(b) + '<span class="hide"> - </span>' +
+    // WhatsApp, one to one with someone unsaved: the number is the chat's name
+    var hn = b.type === "wa" && !b.group && b.headNo === true ? others(b)[0] : null;
+    return '<p class="mob-header' + (hn ? " unsaved" : "") + '">' + pic + (hn ? waNoSpan(hn) : headTitle(b)) + '<span class="hide"> - </span>' +
       (b.sub.trim() ? "<span>" + esc(b.sub.trim()) + "</span>" : "") + "</p>";
   }
 
@@ -3252,7 +3260,7 @@
     if (m.warn && has(m, "hasPics")) L.push('<p class="tw-warn"><b>Content warning: Sensitive content</b><br>The Tweet author flagged this Tweet as showing sensitive content.</p>');
     if (lk) L = L.concat(twLinkCard(m));
     if (has(m, "hasQuote") && (t(m.qText) || t(m.qName))) L.push('<p class="quote"><b>' + esc(t(m.qName)) + "</b>" + (noAt(m.qHandle) ? ' <span class="tw-handle">@' + esc(noAt(m.qHandle)) + "</span>" : "") + "<br>" + fmt(m.qText) + "</p>");
-    if (has(m, "hasNote") && t(m.note)) L.push('<p class="tw-note">' + esc(t(m.note)) + "</p>");
+    if (has(m, "hasNote") && t(m.note)) L.push('<p class="tw-note">' + fmt(t(m.note)) + twNoteLink(m) + "</p>");
     if (t(m.date)) L.push('<p class="tw-date">' + esc(t(m.date)) + "</p>");
     L = L.concat(twStats(b, m));
     var open = kind === "feed" && !b.app ? '<div class="mob tw post' + themeCls(b) + (b.width ? " " + b.width : "") + (b.scroll ? " " + b.scroll : "") + '">' : kind === "reply" ? '<div class="mob tw-reply post">' : '<div class="mob tw post">';
@@ -3506,6 +3514,9 @@
     "cast.N.prof.dccoldarkon": "Optional. Tick it for a different Discord name colour in dark mode.",
     "cast.N.prof.handle": "Their username on apps like Instagram and Tumblr, without the @.",
     "cast.N.prof.extra": "Your own CSS for this profile, written at the end of it as it is. Lines from a pasted profile that the boxes can't show are kept here.",
+    "blocks.N.msgs.N.note": "The words of the note. A <<fake link>> in the words works too.",
+    "blocks.N.msgs.N.noteLink": "The source link at the end of the note, as most notes have. It's blue and goes nowhere unless you add a real address.",
+    "blocks.N.msgs.N.noteHref": "Makes the link at the end a real one that opens this address. Leave it empty for a fake link.",
     "cast.N.prof.wanum": "Shows in WhatsApp when a chat displays them as unsaved. Make one up: it doesn't have to be real.",
     "cast.N.prof.email": "Their email address, for the email apps. It doesn't have to be real.",
     "cast.N.prof.saved.N.as": "What they're saved as on someone's phone, like 'Mum'. Pick whose phone first. For someone new, pick 'New person', type a name, press 'Add them'.",
@@ -4680,7 +4691,8 @@
     if (wa && me) KS.push({ k: "tick", at: "under", inline: field(P + ".tick", "Ticks", { type: "select", options: [["read", "Read (blue)"], ["delivered", "Delivered (grey)"], ["sent", "Sent (one tick)"], ["", "None"]] }) });
     if (fbm) KS.push(reactK("Reactions", ["waReacts", "waCount", "oldReact"], function () { return '<div class="fb-row">' + field(P + ".waReacts", "", { ph: "emoji" }) + field(P + ".waCount", "Count", { ph: "2", cls: "fb-time" }) + "</div>"; }));
     if (dm) KS.push(reactK("Reactions", ["waReacts", "waCount"], function () { return '<div class="fb-row">' + field(P + ".waReacts", "", { ph: "emoji" }) + field(P + ".waCount", "Count", { ph: "2", cls: "fb-time" }) + "</div>"; }));
-    if (dm && me) KS.push({ k: "status", label: "Seen or Sent", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); }, init: function (m) { m.status = "Seen"; },
+    // (only on the phone owner's own messages, but one that's already on someone else's still shows, so it can be seen and taken off)
+    if (dm && (me || t(m.status))) KS.push({ k: "status", label: "Seen or Sent", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); }, init: function (m) { m.status = "Seen"; },
       body: function () { return field(P + ".status", "", { ph: "Seen" }); } });
     if (ig) KS.push({ k: "status", label: "Seen", at: "under", keys: ["status"], has: function (m) { return !!t(m.status); }, sum: function (m) { return t(m.status); },
       body: function () { return '<p class="hint">The small grey line under the message, like Seen or Seen by 3.</p>' + field(P + ".status", "", { aria: "Seen", ph: b.group ? "Seen by 3" : "Seen" }); } });
@@ -5106,7 +5118,9 @@
       if (m.hasLink) h.push(twLinkFields(P, m));
       if (m.hasQuote) h.push('<div class="fb-acct"><p class="hint">Quote tweet:' + help(P + ".qName") + '</p><div class="fb-grid"><div>' + field(P + ".qName", "", { ph: "Their name" }) + "</div><div>" + field(P + ".qHandle", "", { ph: "Their handle" }) + "</div></div>" +
         field(P + ".qText", "", { ph: "What they said" }) + "</div>");
-      if (m.hasNote) h.push('<div class="fb-acct">' + field(P + ".note", "Community note", { ph: "Readers added context: ..." }) + "</div>");
+      if (m.hasNote) h.push('<div class="fb-acct">' + field(P + ".note", "Community note", { ph: "Readers added context: ..." }) +
+        '<div class="fb-grid"><div>' + field(P + ".noteLink", "Link at the end (optional)", { ph: "wikipedia.org/..." }) + "</div><div>" +
+        field(P + ".noteHref", "Real address (optional)", { type: "url", ph: "https://..." }) + "</div></div></div>");
       h.push(field(P + ".date", "Small grey bottom text", { ph: "8:23 AM · 11 May 23" }));
       // the buttons along the bottom
       h.push('<p class="hint">Buttons along the bottom (leave a number empty for a button with no count):</p><div class="fb-grid"><div>' +
@@ -5244,7 +5258,7 @@
     h.push("</div>");
     // WhatsApp, someone not saved in the phone: "~", their own name and their number. Per message, or here for everything they send
     if (wa && b.group) {
-      var ppl = others(b).map(char).filter(Boolean);
+      var ppl = others(b).filter(Boolean);
       b.msgs.forEach(function (m) { var tc = m.from === "typing" && char(m.by); if (tc && tc.id !== b.pov && ppl.indexOf(tc) < 0) ppl.push(tc); });
       if (ppl.length) {
         var need = [];
@@ -5258,9 +5272,9 @@
         need.forEach(function (c) { h.push(waNoNeed(c)); });
       }
     }
-    if (wa && !b.group && b.header === "bar") {
+    if (wa && !b.group && b.header !== "none") {
       h.push(field(P + ".headNo", "Display as unsaved", { type: "check", re: true }));
-      var hc = char(others(b)[0]);
+      var hc = others(b)[0];
       if (b.headNo && hc && !waNumOf(hc)) h.push(waNoNeed(hc));
     }
     if (b.povCls === undefined) b.povCls = true;
@@ -6628,9 +6642,18 @@
       // unsaved: no name anywhere in the header, so a profile is found from its picture or number
       var hsl = b.headNo && bar.querySelector("[class*=pfp-]");
       if (hsl) hsl = personBySlug(hsl.className.match(/pfp-([a-z0-9-]+)/)[1]);
-    } else if (is(ks[k], "p.mob-header")) { b.header = "simple"; headBack(b, ks[k++]); }
+    } else if (is(ks[k], "p.mob-header")) {
+      var sh = ks[k++]; b.header = "simple"; headBack(b, sh);
+      if (sh.classList.contains("unsaved")) {
+        b.headNo = true; hno = sh.querySelector(":scope > span.wa-no"); if (!hno) no(); b.title = "";
+        hsl = hno.className.match(/pfp-([a-z0-9-]+)/); hsl = hsl ? personBySlug(hsl[1]) : null;
+      }
+    }
     else b.header = "none";
     var body = ks[k++]; if (!is(body, "div.mob-body")) no();
+    // unsaved one-off, one to one: their name is only in the messages' hidden labels
+    var hname = "", hem = b.headNo && !hsl ? body.querySelector(".msg.in .hide em") : null;
+    if (hem) hname = hem.textContent.replace(/:$/, "").replace(/^~ /, "");
     b.bar = "none";
     // typed on the msgbar, or (older fics) on the wa-placeholder
     if (is(ks[k], "p.footer")) { var ph = ks[k].querySelector(".wa-placeholder"), wb = ks[k++].querySelector(".msgbar"); if (!ph) no(); b.bar = ph.classList.contains("typed") || wb && wb.classList.contains("typed") ? "typed" : "empty";
@@ -6739,7 +6762,7 @@
       } else m.tick = "";
       if (ns.length) no();
       // who sent it
-      var from = out ? owner(b, name) : who || (name ? personByName(name.replace(/^~ /, ""), true) : lastIn || (!b.group && hsl ? hsl : !b.group && b.title ? personByName(b.title, true) : null));
+      var from = out ? owner(b, name) : who || (name ? personByName(name.replace(/^~ /, ""), true) : lastIn || (!b.group && hsl ? hsl : !b.group && (b.title || hname) ? personByName(b.title || hname, true) : null));
       if (!from) no();
       if (!out) { looks(from, rowPfp); lastIn = from; if (runWho === from.id) m._u = runU; }
       m.from = from.id; m.tailCls = tailCls;
@@ -7607,7 +7630,13 @@
       if (!is(qn[0], "br")) no(); qn.shift();
       m.qText = textBack(qn);
     }
-    if (is(ks[0], "p.tw-note")) { m.hasNote = true; m.note = ks.shift().textContent; }
+    if (is(ks[0], "p.tw-note")) {
+      m.hasNote = true;
+      var nn = inl(ks.shift()), nl = nn[nn.length - 1];
+      // a real link at the end is the note's own link box
+      if (nl && is(nl, "a[href]:not(.tl)")) { m.noteLink = nl.textContent; m.noteHref = nl.getAttribute("href"); nn.pop(); }
+      m.note = textBack(nn);
+    }
     if (is(ks[0], "p.tw-date")) m.date = ks.shift().textContent;
     var st = ks.shift(); if (!is(st, "div.stats") || ks.length) no();
     kids(st).forEach(function (x) {
