@@ -167,7 +167,7 @@
     (ex.chats || [{ chat: ex.chat, msgs: ex.msgs }]).forEach(function (one, n) {
       var b = exampleBlock(one.chat, one.msgs, ids);
       if (n) b.fold = true; // only the first chat starts open
-      S.blocks.push(darkStart(b)); // (dark, with "Default to dark mode" on)
+      S.blocks.push(b);
     });
   }
   function exampleBlock(chat, msgs, ids) {
@@ -216,10 +216,12 @@
     return b;
   }
   // the first chat on a new page is the first example
-  function starter() { loadExample(0); }
-  // "Default to dark mode", at the top: new boxes and loaded examples start dark. It's kept for the next visit, and isn't part of the saved work
+  // (it's the page's first new chat, so it follows "Default to dark mode")
+  function starter() { loadExample(0); S.blocks.forEach(darkStart); }
+  // "Default to dark mode", at the top, ticked unless it's been unticked: every new chat or app box that's added starts dark.
+  // Boxes already here and loaded examples keep their own setting. It's kept for the next visit, and isn't part of the saved work
   var DARK_KEY = "megaskin-fic-builder-dark";
-  function darkDefault() { try { return localStorage.getItem(DARK_KEY) === "1"; } catch (e) { return false; } }
+  function darkDefault() { try { return localStorage.getItem(DARK_KEY) !== "0"; } catch (e) { return true; } }
   // (looks with no dark mode stay light; Grindr is only ever dark, with no class for it)
   function darkCan(b) {
     if (b.type === "text" || b.type === "raw" || isGr(b)) return false;
@@ -2291,7 +2293,7 @@
     if (o.rdClick) {
       var x = rdNums(o);
       return '<div class="' + cls + ' tog"><details class="rd-up"' + (o.rdVoted === "upvoted" ? " open" : "") + "><summary>" + RD_UP + '</summary></details><details class="rd-down"' + (o.rdVoted === "downvoted" ? " open" : "") + "><summary>" + RD_DOWN + "</summary></details>" +
-        '<p class="count"><span class="off">' + esc(x[0]) + "</span>" + rdHide(" votes (") + '<span class="plus">' + esc(x[1]) + "</span>" + rdHide(" once upvoted, ") + '<span class="rd-minus">' + esc(x[2]) + "</span>" + rdHide(" once downvoted)") + "</p></div>";
+        '<p class="count"><span class="off">' + esc(x[0]) + "</span>" + rdHide(" votes (") + '<span class="plus">' + esc(x[1]) + "</span>" + rdHide(" once upvoted, ") + '<span class="' + (o.rdMinusOld ? "rd-minus" : "minus") + '">' + esc(x[2]) + "</span>" + rdHide(" once downvoted)") + "</p></div>";
     }
     return '<p class="' + cls + (o.rdVoted ? " " + o.rdVoted : "") + '">' + RD_UP + '<span class="count">' + esc(t(o.rdN)) + "</span>" + rdHide(plural(o.rdN, " vote", " votes") + (o.rdVoted ? ", " + o.rdVoted : "") + " ") + RD_DOWN + "</p>";
   }
@@ -6398,7 +6400,9 @@
     if (o.rdClick) {
       var ks = kids(el), up = ks[0], dn = ks[1], ct = ks[2];
       if (!is(up, "details.rd-up") || !is(dn, "details.rd-down") || !is(ct, "p.count") || ks.length !== 3) no();
-      var x = ["off", "plus", "rd-minus"].map(function (k) { var sp = ct.querySelector(":scope > span." + k); if (!sp) no(); return sp.textContent; });
+      // (the downvoted number is "minus"; older HTML called it rd-minus, and keeps that)
+      if (ct.querySelector(":scope > span.rd-minus")) o.rdMinusOld = true;
+      var x = ["off", "plus", o.rdMinusOld ? "rd-minus" : "minus"].map(function (k) { var sp = ct.querySelector(":scope > span." + k); if (!sp) no(); return sp.textContent; });
       o.rdVoted = up.hasAttribute("open") ? "upvoted" : dn.hasAttribute("open") ? "downvoted" : "";
       o.rdN = o.rdVoted === "upvoted" ? x[1] : o.rdVoted === "downvoted" ? x[2] : x[0];
       // only the numbers that aren't what they'd be anyway are kept
@@ -9796,7 +9800,7 @@
       (c.matches(".mob.rd") ? [c] : []).forEach(function (r) {
         Array.prototype.slice.call(r.querySelectorAll("div.post > p.title")).forEach(function (x) { x.className = "rd-title"; hit = true; });
         // clickable votes were one details box with the number inside (off, and on after a click): now up and down are each a details,
-        // and the number after them has off, plus and rd-minus
+        // and the number after them has off, plus and minus (rd-minus in HTML from before the rename)
         Array.prototype.slice.call(r.querySelectorAll("details.votes.tog")).forEach(function (x) {
           var off = x.querySelector(".count .off"), on = x.querySelector(".count .on"); if (!off || !on) return;
           var o = { rdClick: true, rdN: off.textContent, rdVoted: "" }; if (on.textContent !== rdAdd(off.textContent, 1)) o.rdPlus = on.textContent;
@@ -10758,7 +10762,7 @@
   (function () {
     var dk = $("fb-dark-default"); if (!dk) return;
     dk.checked = darkDefault();
-    dk.addEventListener("change", function () { try { if (dk.checked) localStorage.setItem(DARK_KEY, "1"); else localStorage.removeItem(DARK_KEY); } catch (e) {} });
+    dk.addEventListener("change", function () { try { localStorage.setItem(DARK_KEY, dk.checked ? "1" : "0"); } catch (e) {} });
   })();
   // a new box of the picked kind, already set to the picked look (looks with no dark mode start light)
   function addPicked() {
