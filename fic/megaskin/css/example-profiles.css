@@ -221,4 +221,8 @@
 /* Ilya's extra Tumblr account, his old blog: acc-old */
 #workskin .tb .pfp.pfp-ilya.acc-old{background-image:url(https://images.squidge.org/images/2026/12/05/IlyaHelmet.png)}
 #workskin .tb .handle.pfp-ilya.acc-old::after{content:"rozanov81"}
+/* his WhatsApp number, and how he shows up on a phone that hasn't saved it (unsaved): his own name and picture */
+#workskin .wa-no.pfp-ilya::after{content:"+1 613 555 0181"}
+#workskin .wa .unsaved .name.pfp-ilya::before{content:"Ilya"}
+#workskin .wa .unsaved .pfp.pfp-ilya{background-image:url(https://images.squidge.org/images/2026/12/05/IlyaHelmet.png)}
 /* ---------- EXAMPLE PROFILES (end) ---------- */
