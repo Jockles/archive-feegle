@@ -31,6 +31,8 @@
 #workskin .wa .mob-header>.avatar{display:flex;float:left;width:38px;height:38px;margin-right:0.6em;font-size:0.85em;font-weight:bold;opacity:1}
 /* the name, and the status line under it: too long, and they end in "..." */
 #workskin .wa .mob-header>.chat-name{padding-top:0.25em;font-size:1em;font-weight:bold;opacity:1}
+/* with nothing under the name, it sits in the middle of the picture */
+#workskin .wa .mob-header:has(>.avatar)>.chat-name:not(:has(~span:not(.hide):not(.btns))){padding-top:0;line-height:38px}
 #workskin .wa .mob-header>.chat-name,#workskin .wa .mob-header>.chat-name~span{overflow:hidden;text-overflow:ellipsis}
 #workskin .wa .mob-header:has(>.btns){padding-right:68px}
 #workskin .wa .mob-header>.btns{position:absolute;top:50%;right:0.8em;margin-top:-0.6em;font-size:1em;opacity:1}
