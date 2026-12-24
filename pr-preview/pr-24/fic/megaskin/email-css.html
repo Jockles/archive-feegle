@@ -596,21 +596,28 @@
 
 <p>These rules are for the three classes that shorten a long thread: <code>gm-folded</code> shows an email shut, <code>gm-open</code> lets readers open it, and <code>gm-more</code> hides the middle of the thread behind a count.</p>
 
-<pre><code>#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) table { min-height: 0; padding-right: 0; }
+<pre><code>#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) table,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) table { min-height: 0; padding-right: 0; }
 
 #workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) td.gm-to,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) td.gm-to,
 #workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) td.gm-btns,
-#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) .mail-field { display: none; }
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) td.gm-btns,
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) .mail-field,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) .mail-field { display: none; }
 
-#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) .gm-body { max-height: 3em; min-height: 1.8em; margin-bottom: 0.3em; padding: 0 0 0 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) .gm-body,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) .gm-body { max-height: 3em; min-height: 1.8em; margin-bottom: 0.3em; padding: 0 0 0 58px; overflow: hidden; color: #49454f; font-size: 0.95em; line-height: 1.5; }
 
-#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) .gm-body p { display: inline; margin: 0 0.3em 0 0; }
+#workskin .gm .gm-msg.gm-folded:not(:has(&gt; details[open])) .gm-body p,
+#workskin .gm .gm-msg.folded:not(:has(&gt; details[open])) .gm-body p { display: inline; margin: 0 0.3em 0 0; }
 
-#workskin .gm.theme-dark .gm-msg.gm-folded:not(:has(&gt; details[open])) .gm-body { color: #cac4d0; }</code></pre>
+#workskin .gm.theme-dark .gm-msg.gm-folded:not(:has(&gt; details[open])) .gm-body,
+#workskin .gm.theme-dark .gm-msg.folded:not(:has(&gt; details[open])) .gm-body { color: #cac4d0; }</code></pre>
 
 <p>A folded email hides its "to" line, its buttons and its attachments with <code>display: none</code>. Its message loses the gaps between paragraphs (<code>display: inline</code> runs them together as one piece of text), turns grey, and is cut off at <code>3em</code> tall, which is two lines. The left padding of <code>58px</code> lines the words up under the sender's name, past the picture.</p>
 
-<p>Every one of these rules has <code>:not(:has(&gt; details[open]))</code> in it. That means "unless the <code>gm-open</code> line inside it has been opened", so as soon as a reader opens the email, none of the folding applies and it shows in full. The skin also has a copy of each rule for <code>folded</code>, the old name for <code>gm-folded</code>, so older fics keep working.</p>
+<p>Every one of these rules has <code>:not(:has(&gt; details[open]))</code> in it. That means "unless the <code>gm-open</code> line inside it has been opened", so as soon as a reader opens the email, none of the folding applies and it shows in full. Each rule is written twice, once for <code>gm-folded</code> and once for <code>folded</code>, its old name, so older fics keep working.</p>
 
 <pre><code>#workskin .gm .gm-msg:has(&gt; details.gm-open) { position: relative; }
 
