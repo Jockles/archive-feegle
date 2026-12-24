@@ -2180,9 +2180,10 @@
       var Q = P + "." + k, pth = path.concat([k]).join("-"), c = char(cm.from);
       if (!cm.replies) cm.replies = [];
       h.push('<li class="fb-msg"><div class="fb-grid"><div>' + field(Q + ".from", "Who", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
-        field(Q + ".time", "When", { ph: "1h" }) + "</div><div>" + field(Q + ".reacts", "Reactions", { ph: "emoji 2" }) + "</div><div>" +
         field(Q + ".author", "Author badge", { type: "check" }) + "</div></div>" +
         field(Q + ".text", "What they said", { type: "area", rows: 2, ph: c ? "on my way with fruit" : "" }) +
+        // (the time and the reactions show under the words)
+        '<div class="fb-grid"><div>' + field(Q + ".time", "When", { ph: "1h" }) + "</div><div>" + field(Q + ".reacts", "Reactions", { ph: "emoji 2" }) + "</div></div>" +
         field(Q + ".more", "Line under it (optional)", { ph: "View 4 more replies" }) +
         (cm.replies.length ? '<p class="tut-lab"><b>Replies</b></p>' + fbCommentRows(bi, mi, cm.replies, Q + ".replies", path.concat([k])) : "") +
         "<p>" + btn("fbc-rep:" + bi + ":" + mi + ":" + pth, "+ Add a reply") + btn("fbc-up:" + bi + ":" + mi + ":" + pth, "&uarr;", "Move up") + btn("fbc-down:" + bi + ":" + mi + ":" + pth, "&darr;", "Move down") +
@@ -4901,14 +4902,13 @@
   // pictures in one blog's part of a reblog chain
   function tbEntryPics(X, bi, mi, k, e) {
     if (!e.photos) e.photos = [];
-    var h = e.photos.map(function (p, j) {
+    var h = (e.photos.length ? field(X + ".tbLead", "", { ph: "Hidden line before the pictures: Gifset: 6 gifs" }) : "") + e.photos.map(function (p, j) {
       var K = X + ".photos." + j;
       return '<div class="fb-row">' + field(K + ".url", "", { type: "url", ph: "Picture link" }) + field(K + ".alt", "", { ph: "Describe the picture (alt text)" }) +
         field(K + ".land", "Landscape", { type: "check" }) + btn("tbrp-del:" + bi + ":" + mi + ":" + k + ":" + j, "&times;", "Remove") + "</div>";
     }).join("");
     h += btn("tbrp-add:" + bi + ":" + mi + ":" + k, "+ Picture") + tbVidBtn(e, bi + ":" + mi + ":" + k, k === 0);
     if (e.photos.length > 1 && e.vidMode !== "still") h += field(X + ".rows", "", { ph: "Pictures per row: 1 3w 2w (w wide, t tall)" });
-    if (e.photos.length) h += field(X + ".tbLead", "", { ph: "Hidden line before the pictures: Gifset: 6 gifs" });
     return h + tbVidFields(X, e, bi + ":" + mi + ":" + k);
   }
   // in the order things were added to it: the original post first, then each reblog (the last one is the blog at the top)
@@ -4991,9 +4991,10 @@
     else h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, true, lastName) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div>" +
       (quietBox ? "" : '<div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, options: castOptions() }) + "</div>" + (isProfile(c) ? accField(P + ".acc", c, "tb") : "")) + (chain ? "" : askBoxes) +
       field(P + ".text", ans && !chain ? "Answer" : "", { type: "area", rows: 2, ph: ans && !chain ? "The answer, one paragraph per line. A line saying [photos] is where the pictures go" : chain ? "What they added (leave it empty for a reblog with no comment)" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }) +
+      (m.photos.length ? field(P + ".tbLead", "Hidden line before the pictures", { ph: "Gifset: 6 gifs" }) : "") +
       pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi, !chain) + tbVidFields(P, m, bi + ":" + mi) +
       (m.photos.length > 1 && m.vidMode !== "still" ? field(P + ".rows", "Pictures per row", { ph: "1 3w 2w (one, then three, then two: w wide, t tall)" }) : "") +
-      (m.photos.length ? field(P + ".tbLead", "Hidden line before the pictures", { ph: "Gifset: 6 gifs" }) : "") + (old ? "" : tbLinkFields(P, m)) + (chain ? rbFields : "") + "</div>");
+      (old ? "" : tbLinkFields(P, m)) + (chain ? rbFields : "") + "</div>");
     // old style: an ask couldn't be reblogged, so a post with one gets no more reblogs (HTML that has both keeps them)
     h.push((old && m.asks.length ? '<p class="fb-note">Old style asks couldn\'t be reblogged. Take the ask off to add a reblog.</p>' : btn("tbr-add:" + bi + ":" + mi, "Add reblog")) + (chain ? "</div>" : rbFields));
     if (m.open) {
@@ -5016,6 +5017,7 @@
     }
     // the tags, then the notes, after every reblog
     h.push('<h4 class="fb-h">Tags</h4>' + field(P + ".tbTags", "", { ph: "#cats #the cat is right" }));
+    if (tbIsOld(b, m)) h.push(field(P + ".via", "Where it came from", { ph: "via Tumblr for iPhone" })); // (it shows between the tags and the notes)
     h.push('<h4 class="fb-h">Notes, reblogs and likes</h4>' + field(P + ".noStats", tbIsOld(b, m) ? "Notes, reblog and like row" : "Replies, reblogs and likes row", { type: "check", re: true, inv: true }));
     if (tbIsOld(b, m)) {
       // old style: the notes add up the three numbers (easy to switch to the new style), or are just a total (copied from an old post)
@@ -5025,7 +5027,6 @@
       else h.push('<div class="fb-grid"><div>' + field(P + ".replies", "Replies", { ph: "31" }) + "</div><div>" + field(P + ".reblogs", "Reblogs", { ph: "1,204" }) + "</div><div>" +
         field(P + ".likes", "Likes", { ph: "2,982" }) + "</div><div>" + field(P + ".notesDate", "Date after the notes", { ph: "Mar 16th, 2014" }) + "</div></div>" +
         '<p class="fb-note" data-sum="' + P + '">' + esc(tbNotesSum(m)) + " " + plural(tbNotesSum(m), "note", "notes") + "</p>");
-      h.push(field(P + ".via", "Where it came from", { ph: "via Tumblr for iPhone" }));
       if (!m.noStats) h.push('<div class="fb-row">' + field(P + ".tbLike", "Clickable like", { type: "check", re: true }) + (m.tbLike ? field(P + ".liked", "Already liked", { type: "check" }) : "") + "</div>");
       h.push('<div class="fb-row">' + field(P + ".btnsTop", "Buttons at the top", { type: "check" }) + field(P + ".dateTop", "Date at the top", { type: "check" }) + "</div>");
     } else {
@@ -7942,7 +7943,9 @@
     var c = S.cast.filter(function (x) { return canon(circle(el.className.replace(/\s*colour\d+/, ""), x, null)) === canon(el.outerHTML); })[0];
     if (c) return c;
     // someone only seen as a picture: they're added to the cast with their initials as their name
-    c = freshChar(words(el) || "Someone"); looks(c, el);
+    // (a picture's description that starts the usual way gives a name: "Profile picture of Sam, a cat" is Sam)
+    var im = el.querySelector("img"), am = im && (im.getAttribute("alt") || "").match(/^Profile picture of ([^,.;:(]{1,30})(?:[,.;:(]|$)/);
+    c = freshChar(words(el) || (am && t(am[1])) || "Someone"); looks(c, el);
     return c;
   }
   function igPostBack(b, div) {
@@ -9468,6 +9471,9 @@
       // (a typed copy that says it already doesn't get it twice)
       var said = function (tx) { return add && tx.slice(-add.length).toLowerCase() === add.toLowerCase() ? tx : tx + add; };
       rules.forEach(function (r) { var ok = false; try { ok = el.matches("#workskin " + r.sel.replace(/^#workskin\s+/, "")); } catch (e) { ok = false; } if (ok && (!win[r.pseudo] || r.spec >= win[r.pseudo].spec)) win[r.pseudo] = r; });
+      // shown as unsaved on WhatsApp, they go by their own name: a name this phone saved them under doesn't count,
+      // also when the profile has no number (and so no rule of its own for it)
+      if (el.closest(".wa .unsaved")) ["before", "after"].forEach(function (k) { if (win[k] && win[k].sel.indexOf(".unsaved") < 0 && /\.pov-/.test(win[k].sel)) delete win[k]; });
       var shown = (win.before ? win.before.text : "") + (win.after ? win.after.text : "");
       if (!shown) return add ? a + esc(said(el.firstChild.textContent)) + z : all;
       // the skin writes the @ or u/ before a handle itself, so it stays in the typed copy
