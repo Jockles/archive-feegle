@@ -3539,7 +3539,7 @@
     "blocks.N.msgs.N.waNo": "Shows the sender as not saved in this phone: ~, their own name and their number. Untick it from the message where they get saved.",
     "cast.N.example": "Pick which profile to use. Your own profiles (added with '+ Add existing profiles') come first, then the skin's examples, marked '(example)'.",
     "ownOnly": "Takes the skin's example profiles, like 'Ilya (example)', out of the 'Which one' lists, so you only pick from the profiles in your profile CSS box.",
-    "cast.N.prof.slug": "A short label for this profile that the skin uses to find it. Small letters, numbers and dashes only, no spaces. It's filled in from the name for you.",
+    "cast.N.prof.slug": "A short label for this profile that the skin uses to find it. Small letters, numbers and hyphens only, no spaces. It's filled in from the name for you.",
     "cast.N.prof.pic": "Optional. Their picture in every app. A gradient works too. " + PIC,
     "cast.N.prof.piccol": "The circle's colour with no picture, or while it loads. Their initials turn black or white, whichever reads better.",
     "cast.N.prof.namecol": "The colour of their name in WhatsApp groups and on Discord.",
@@ -3556,7 +3556,7 @@
     "cast.N.prof.wanum": "Shows in WhatsApp when a chat displays them as unsaved. Make one up: it doesn't have to be real.",
     "cast.N.prof.email": "Their email address, for the email apps. It doesn't have to be real.",
     "cast.N.prof.saved.N.as": "What they're saved as on someone's phone, like 'Mum'. Pick whose phone first. For someone new, pick 'New person', type a name, press 'Add them'.",
-    "cast.N.prof.accounts.N.acc": "A short label for the extra account, like 'burner'. Small letters and dashes only. Then pick the app and fill in only what's different.",
+    "cast.N.prof.accounts.N.acc": "A short label for the extra account, like 'burner'. Small letters and hyphens only. Then pick the app and fill in only what's different.",
     "blocks.N.pov": "Whose phone we're looking at: the point of view (POV) character. Their messages go on the right, and everyone else's go on the left.",
     "blocks.N.group": "Tick this for a group chat. Everyone's name shows by their messages.",
     "blocks.N.title": "The name at the very top. In a chat between two people, it's the other person's name. In a group, it's the group's name.",
@@ -3583,7 +3583,7 @@
     "blocks.N.msgs.N.tick": "The little ticks on messages the POV character sends. Pick 'None' and leave the time empty to have nothing under the message.",
     "blocks.N.msgs.N.replyTo": "Pick an earlier message to show it quoted above this one, as a reply.",
     "blocks.N.msgs.N.waReacts": "Emoji reactions under the bubble, with a space between each one. 'Count' is how many people reacted, if it's more than one.",
-    "blocks.N.msgs.N.link.url": "A link preview is the little card that shows up when you send a link. Fill in what the card should say. The link doesn't have to work.",
+    "blocks.N.msgs.N.link.url": "A link card is the little card that shows up when you send a link. Fill in what the card should say. The link doesn't have to work.",
     "blocks.N.msgs.N.edited": "Adds the small word 'Edited' to the message.",
     "blocks.N.msgs.N.photos.N.url": "A picture in the message. " + PIC,
     "blocks.N.msgs.N.photos.N.alt": ALT,
@@ -3592,7 +3592,7 @@
     "blocks.N.theme:tw": "A light or dark look.",
     "blocks.N.width:tw": "'Phone width' looks like a phone. 'Full width' fills the page.",
     "blocks.N.bar:tw": "The 'Tweet your reply' box under the last reply.",
-    "blocks.N.era:tw": "'X' is now. 'Twitter 2020-23' has the blue bird and 'Retweets'. The Classic Twitter looks need their own CSS too.",
+    "blocks.N.era:tw": "'X' is now. 'Twitter 2020-23' has the blue bird and 'Retweets'. The Classic looks need their own CSS: 'Copy the skin CSS' adds it.",
     "blocks.N.header:tw": "The bar along the top of the phone. 'None' leaves it off, for when the tweets carry on after a bit of story.",
     "blocks.N.title:tw": "The title in the top bar, like 'Home' or 'Tweet'.",
     "blocks.N.twcBird:tw": "The little bird logo in the top bar, in place of the title.",
@@ -3619,7 +3619,7 @@
     "blocks.N.msgs.N.vDesc:tw": "What happens in the video, for readers who can't play it.",
     "blocks.N.pov:tw": "Whose phone it is: the point of view (POV) character. Their picture goes in the top corner.",
     "blocks.N.twBird": "Swaps the X at the top for the old blue bird, and changes nothing else. For the whole 2020 look, pick it under 'Which look'.",
-    "blocks.N.twTop": "The bar along the top of the phone, with the owner's picture and the logo. 'None' leaves it and the tabs off, so there are only the tweets.",
+    "blocks.N.twTop": "The bar along the top of the phone, with the POV character's picture and the logo. 'None' leaves it and the tabs off, so there are only the tweets.",
     "blocks.N.tabs:tw": "The tabs along the top are 'For you' and 'Following'. Add any communities after them, one per line.",
     "blocks.N.script:tw": "One tweet per line: the name, a colon, then the tweet, like 'Zim: Reminder to everyone...'. Then press 'Add these tweets'.",
     "blocks.N.msgs.N.from:tw": "Who posted it, then how long ago, like '2h' or 'Jan 3'. The big box is the tweet: #hashtags and @mentions turn blue. 'Extras' has more.",
@@ -3657,7 +3657,7 @@
     "blocks.N.gp.land": "Tick this if the picture is wider than it is tall, so it isn't squashed in the circle.",
     "blocks.N.msgs.N.sms": "Turns the bubble green, like a text sent to someone without an iPhone. Only for the POV character's messages.",
     "blocks.N.msgs.N.big": "For a message that's just an emoji or two: shows them big, with no bubble behind them.",
-    "blocks.N.msgs.N.link.showUrl": "Shows the web address as its own line above the preview card, like when you paste a link and send it.",
+    "blocks.N.msgs.N.link.showUrl": "Shows the web address as its own line above the link card, like when you paste a link and send it.",
     "blocks.N.msgs.N.photos.N.land": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
     "blocks.N.msgs.N.link.land": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
     "blocks.N.msgs.N.nameAs": "Leave it empty to show their username. A name too long to fit on one line at phone width is cut short with \"…\" for you, the way the app does.",
@@ -3678,7 +3678,7 @@
     "blocks.N.msgs.N.from:fb": "Who's posting. Their picture and name go at the top: from their profile, or the picture and name in the cast.",
     "blocks.N.msgs.N.time:fb": "When it was posted, like '2h' or 'Yesterday at 21:04'. It goes under their name.",
     "blocks.N.msgs.N.aud:fb": "The little picture after the time: the globe for a public post, two people for friends only, or a lock for only them.",
-    "blocks.N.fbLook:fb": "Facebook now, or Classic Facebook 2013-16 or 2017-19, which needs its own CSS. Only Facebook now has a dark mode.",
+    "blocks.N.fbLook:fb": "Facebook now, or Classic Facebook 2013-16 or 2017-19 ('Copy the skin CSS' adds its CSS). Only Facebook now has a dark mode.",
     "blocks.N.msgs.N.text:fb": "The post's words, with an empty line between paragraphs. @ and a cast name, like @Shane Hollander, goes bold and blue. <a href=\"#fb-more-fmt\" class=\"fb-more-link\">More formatting help</a>",
     "blocks.N.msgs.N.fbReacts:fb": "The reaction emoji beside the numbers, like 👍❤️😆. Facebook shows up to three.",
     "blocks.N.msgs.N.photos.N.url:fb": "A photo. One fills the width, two to four sit in tiles. " + PIC,
@@ -3846,14 +3846,14 @@
     "blocks.N.callBox:dc": "A box over the top right of the chat, as if a call is going on.",
     "blocks.N.callMode:dc": "'Grey box with their avatar' is a call with the camera off. 'A picture' is a still of their video. 'A real video' plays: paste its embed code or link.",
     "blocks.N.callVideoSrc:dc": "Paste a normal YouTube (watch, youtu.be or Shorts) or Vimeo link and it becomes the embed. Embed code or a video file link works too.",
-    "blocks.N.callVoiceWho:dc": "Whose avatar is on the tile: the other person, the screen's owner, or anyone in the cast. It uses their picture, or their colour and initials.",
+    "blocks.N.callVoiceWho:dc": "Whose avatar is on the tile: the other person, the POV character, or anyone in the cast. It uses their picture, or their colour and initials.",
     "blocks.N.callSpeaking:dc": "A green ring round the picture, for whoever's talking.",
     "blocks.N.online:dc": "The small grey line under a group's name, like '1 Online'. Leave it empty for none.",
     "blocks.N.groupPics:dc": "The group's picture at the top: one person's, or two overlapping. Pick them from the cast.",
     "blocks.N.startText:dc": "The line under the group's name at the very start of the group.",
     "blocks.N.startOpts:dc": "The big buttons under the welcome line, like 'Add Members' or 'Invite Link', each with its icon and an optional grey line under it.",
-    "blocks.N.pov:dc": "Whose screen it is. Their messages are marked here, a gold @mention lights up for them, and a DM is with someone else.",
-    "blocks.N.dmWith:dc": "Who the DM is with: their picture and name go at the top. Leave it on 'The other person in the chat' to use whoever isn't the point-of-view character.",
+    "blocks.N.pov:dc": "Whose phone it is: the point of view (POV) character. A gold @mention lights up for them, and a DM is with someone else.",
+    "blocks.N.dmWith:dc": "Who the DM is with: their picture and name go at the top. Leave it on 'The other person in the chat' to use whoever isn't the POV character.",
     "blocks.N.startHandle:dc": "The username under their name at the start of the DM. Leave it empty to use the one from their profile.",
     "blocks.N.startServers:dc": "The line about the servers you're both in, like '3 Mutual Servers'. Leave it empty for none.",
     "blocks.N.startFaceList:dc": "The server icons before 'Mutual Servers'. Each one is an emoji, or a picture link with a description.",
@@ -3865,9 +3865,9 @@
     "blocks.N.msgs.N.dcEmo:dc": "A server emoji: a little picture in place of an emoji. Paste its link and describe it. It goes where :1: is in the message. On its own, it's big.",
     "blocks.N.altPics": "Uses someone's generic alt in this chat only. One per line: their name, a colon, and the alt's name from their profile, like Luca: juniors.",
     "blocks.N.povAny": "Adds pov- and their name to the box, for rules in a profile's Extra additions, like a name saved on Ilya's phone.",
-    "blocks.N.dcFootBtns:dc": "The gift, emoji and voice buttons beside the message box.",
+    "blocks.N.dcFootBtns:dc": "The gift, emoji and voice buttons beside the chat box.",
     "blocks.N.callBar:dc": "The bottom of the screen during a call: the POV character's profile box, then the call bar with the mic, speaker and hang up buttons.",
-    "blocks.N.profBox:dc": "The point-of-view character's box above the call: picture, dot, name and status. Pick whose it is, then the dot.",
+    "blocks.N.profBox:dc": "The POV character's box above the call: picture, dot, name and status. Pick whose it is, then the dot.",
     "blocks.N.profText:dc": "A short line under the POV character's name, like a custom status.",
     "blocks.N.callWith:dc": "Who's on the other end of the call: their picture and name go in the call bar.",
     "blocks.N.callName:dc": "Who or what they're calling: the person, the group or the voice channel. Leave it empty to use the chat's own name.",
@@ -3880,7 +3880,7 @@
     "blocks.N.msgs.N.animCol": "'Usual colour' is white on a blue or purple bubble and grey everywhere else. Pick grey or white to set it yourself.",
     "blocks.N.typersAnimCol": "'Usual colour' is grey. Pick grey or white to set it yourself.",
     "blocks.N.typersAnim": "The three dots in the 'is typing' line bounce. Without the tick they stay still.",
-    "blocks.N.typers:dc": "Adds the '... is typing' line under the message box, with the typing dots. Four or more people becomes 'Several people are typing...'.",
+    "blocks.N.typers:dc": "Adds the '... is typing' line under the chat box, with the typing dots. Four or more people becomes 'Several people are typing...'.",
     "blocks.N.msgs.N.from:dc": "Who wrote it, or a date, NEW or join line. Then the message, and the time by the name. With no time, it joins the message before from the same person.",
     "blocks.N.msgs.N.from:dcnew": "A red line with NEW on it, to show where the new messages start. Type a date in the box to put it on the same line, or leave it empty.",
     "blocks.N.msgs.N.from:dcjoin": "Discord's join line, like 'Welcome, BugsPunny. We hope you brought pizza.' Pick who joined and type the line: their name is coloured for you.",
@@ -3889,13 +3889,13 @@
     "blocks.N.msgs.N.dcfmt:dc": "The buttons type Discord's own marks for you, like ||spoiler||, `code`, &lt;@name&gt; for a mention and &lt;#name&gt; for a channel. You can type them too.",
     "blocks.N.dcStart:dc": "The top of a DM: their picture, name and username, then 'This is the beginning...'. It all comes from the cast. It usually goes before a date line.",
     "blocks.N.msgs.N.voice:dc": "A voice message with a play button and sound bars. Type its length, like '0:15'. The choices set how long the bars are and how much is played.",
-    "blocks.N.msgs.N.fwd:dc": "Puts the whole message in a forwarded box, with 'Forwarded' at the top: its words, quote, pictures, link preview or voice message all go inside.",
+    "blocks.N.msgs.N.fwd:dc": "Puts the whole message in a forwarded box, with 'Forwarded' at the top: its words, quote, pictures, link card or voice message all go inside.",
     "blocks.N.msgs.N.fwdFrom:dc": "Where a forwarded message came from, and when, like '📚 Fic Rec Corner • 06:33'. The > is added for you. Leave it empty for none.",
     "blocks.N.msgs.N.bot:dc": "Adds the blue BOT tag after the name. It goes on the first message under a name.",
     "blocks.N.msgs.N.replyTo:dc": "Pick an earlier message to reply to. Its picture, name and the start of what it said go in a line above this message's name.",
     "blocks.N.msgs.N.dcQuote:dc": "Shows the message as a quote, with a grey bar down the side, like typing > first in Discord.",
     "blocks.N.msgs.N.link.site:dc": "The box Discord adds under a link. Every line is optional. Put the link itself in the message, as a fake link.",
-    "blocks.N.msgs.N.dcReacts:dc": "Each reaction: an emoji or server emoji, and how many used it. Tick 'Yours' if the point-of-view character did too, for a blue outline.",
+    "blocks.N.msgs.N.dcReacts:dc": "Each reaction: an emoji or server emoji, and how many used it. Tick 'Yours' if the POV character did too, for a blue outline.",
     // Instagram DMs (helpKind "igdm"; anything not here uses the chat help)
     // Messenger (helpKind "fbm"; anything not here uses the chat help)
     "blocks.N.group:fbm": "Tick this for a group chat. Each run of messages from someone else gets their name over it, like Messenger does.",
@@ -3942,13 +3942,13 @@
     "blocks.N.myStory:ig": "Puts the POV character's own circle first in the Stories row, with a grey ring and a little +.",
     "blocks.N.stories:ig": "One circle per line. A cast name uses their picture, any other username a grey circle. Add '(close)' for the green ring, or '(seen)' for no ring.",
     "blocks.N.scroll:ig": "Once it's taller than a phone screen it scrolls. 'Show it all' makes it as long as it needs to be.",
-    "blocks.N.msgs.N.from:ig": "Who posted it, then the time, like '2 hours ago'. 'Verified' adds a tick (one from a profile makes two), 'Story ring' the ring, 'Private' a padlock.",
+    "blocks.N.msgs.N.from:ig": "Who posted it, then the time, like '2 hours ago'. 'Verified' adds a tick (one from a profile makes two), 'Stories ring' the ring, 'Private' a padlock.",
     "blocks.N.msgs.N.text:ig": "The caption, under the buttons. It starts with their username by itself. #hashtags go blue, and a new line here is a new line in the caption.",
     "blocks.N.msgs.N.photos.N.url:ig": "The photo. More than one makes a carousel. " + PIC,
     "blocks.N.msgs.N.photos.N.alt:ig": ALT,
     "blocks.N.msgs.N.photos.N.desc:ig": "No picture? Describe it here instead, and the words show in a grey box where the photo would be.",
     "blocks.N.msgs.N.photos.N.land:ig": "Tick this if the picture is wider than it is tall, so it fills the shape without squashing.",
-    "blocks.N.era:ig": "'Instagram now' is today's look. The Classic Instagram looks need their own CSS too.",
+    "blocks.N.era:ig": "'Instagram now' is today's look. The Classic looks need their own CSS: 'Copy the skin CSS' adds it.",
     "blocks.N.script:ig": "One post per line: the name, a colon, then the caption, like 'Rose: made enough for the whole committee'. Then press 'Add these posts'.",
     "blocks.N.igScript:ig": "The old Instagram logo, in joined-up handwriting, in place of today's.",
     "blocks.N.igAppIcon:ig": "The little camera on the left of the top bar (on the 2012 look, the 2010 app icon).",
@@ -3988,13 +3988,13 @@
     "blocks.N.msgs.N.missed:dc": "A missed call: the phone goes red, and the pictures of who was in it are left off.",
     "blocks.N.msgs.N.dcReplyWho:dc": "A reply to a message from before the chat starts: pick who sent it, and type what they said in the box beside it.",
     "blocks.N.msgs.N.dcReplyText:dc": "What they said in the message being replied to.",
-    "blocks.N.msgs.N.dcReplyMe:dc": "For a reply to the person whose screen it is: the message lights up gold, like a ping.",
+    "blocks.N.msgs.N.dcReplyMe:dc": "For a reply to the POV character: the message lights up gold, like a ping.",
     "blocks.N.msgs.N.dcQuoteText:dc": "A quote after the message's words, with a grey bar down the side, like typing > first. One paragraph per line.",
     "blocks.N.msgs.N.dcAfter:dc": "More words after the quote, back to normal.",
     "blocks.N.msgs.N.jumbo:dc": "For a message that's just an emoji or two: shows them big.",
     "blocks.N.msgs.N.editedFrom:dc": "What the message said before it was edited. Readers hover over or tap the message to see it.",
     "blocks.N.msgs.N.photos.N.spoiler:dc": "Blurs the picture until readers click it.",
-    "blocks.N.msgs.N.link.siteCls:dc": "The coloured bar down the side of the preview, for the site it's from.",
+    "blocks.N.msgs.N.link.siteCls:dc": "The coloured bar down the side of the card, for the site it's from.",
     "blocks.N.msgs.N.link.alt:dc": ALT,
     "blocks.N.msgs.N.link.vidMode:dc": "'A still with a play button' shows the picture with a play button. 'A video that really plays' needs its embed code or link below.",
     "blocks.N.startFaceList.N.emoji:dc": "A server icon: an emoji, or a picture link with a description.",
@@ -4035,7 +4035,7 @@
     "blocks.N.msgs.N.comments:ig": "One comment per line, starting with who's commenting and a colon. A name from the cast uses their username, and any other name is typed as it is.",
     "blocks.N.msgs.N.tags.N.who:ig": "People tagged in the photo, with a 'Following' or 'Follow' button or none. 'Verified' adds a tick (a profile's makes two), 'Private' a padlock.",
     "cast.N.handle": "Their Twitter/X handle. Leave it empty to use their name with the spaces taken out.",
-    "cast.N.tbhandle": "Their Tumblr blog name. Leave it empty to use their name in small letters, with dashes for spaces.",
+    "cast.N.tbhandle": "Their Tumblr blog name. Leave it empty to use their name in small letters, with hyphens for spaces.",
     "cast.N.tbsq": "Tumblr pictures are round by default. Tick this for a square with rounded corners instead, like some Tumblr blogs.",
     "cast.N.dctag": "The little badge after their name on Discord: an emoji, then 3 or 4 letters, like ❤️ PUCK. Leave it empty for no tag.",
     "cast.N.dctag:prof": "A server tag for this fic only, like ❤️ PUCK. It doesn't change their profile, and if the profile has a tag, both show.",
@@ -4051,7 +4051,7 @@
     "cast.N.prof.apps.dc.name": "Their name on Discord, if it isn't the same as above. Leave a box empty to use the one above.",
     "cast.N.ighandle": "Their username on Instagram. Leave it empty to use their name in small letters.",
     "blocks.N.msgs.N.contact": "Shares someone's contact: a card with their picture and name, and a 'Message' button. Pick them from the cast. The message words aren't used.",
-    "blocks.N.mtheme": "Basic is a simple email window. Gmail, Hotmail, Yahoo Mail and Outlook copy those apps through the years, and each needs its own CSS too.",
+    "blocks.N.mtheme": "Basic is a simple email window. Gmail, Hotmail, Yahoo Mail and Outlook copy those apps through the years. 'Copy the skin CSS' adds the CSS each needs.",
     "blocks.N.theme:mail": "A light or dark look. Only Basic, Gmail, the Outlook app from 2018 and the Yahoo Mail app from 2019 have a dark mode.",
     "blocks.N.width:mail": "'Phone width' is a phone. 'Three quarter' is like a computer window (the class " + MAIL_WINDOW + "). 'Full width' fills the page.",
     "blocks.N.scroll:mail": "For a long email. 'Scroll inside the box' keeps it phone-sized and readers scroll the email. 'Show it all' makes the box as long as the email.",
@@ -4381,22 +4381,22 @@
       h.push('<div class="fb-row">' + field(P + ".showInitials", "Initials in the circle", { type: "check", re: true }) +
         (c.showInitials !== false ? field(P + ".initials", "", { ph: initials(c) }) : "") + "</div>");
       h.push(field(P + ".pic", "Picture link (optional, replaces the colour and initials)", { type: "url", ph: "https://..." }));
-      h.push(field(P + ".alt", "Picture description (optional)", { ph: "Profile picture of " + nameOf(c) }));
+      h.push(field(P + ".alt", "Describe the picture (alt text, optional)", { ph: "Profile picture of " + nameOf(c) }));
       h.push(field(P + ".land", "Landscape picture", { type: "check" }));
       h.push(field(P + ".num", "WhatsApp phone number (for someone not saved in the phone)", { ph: "+44 7700 900123" }));
       // their Twitter/X handle, when there are tweets
       var has = function (re) { return S.blocks.some(function (b) { return re.test(b.type); }); };
       if (has(/^tw/)) h.push(field(P + ".handle", "Twitter/X handle", { ph: "@" + twHandle(c) }));
       if (has(/^ig/)) h.push(field(P + ".ighandle", "Instagram username", { ph: igName(c) }));
-      if (has(/^tb/)) h.push(field(P + ".tbhandle", "Tumblr blog name", { ph: tbName(c) }) + field(P + ".tbsq", "Square Tumblr picture", { type: "check" }));
+      if (has(/^tb/)) h.push(field(P + ".tbhandle", "Tumblr blog name", { ph: tbName(c) }) + field(P + ".tbsq", "Rounded square picture on Tumblr", { type: "check" }));
       if (has(/^dc$/)) h.push(field(P + ".dctag", "Discord server tag", { ph: "emoji PUCK" }));
     } else {
       var Q = P + ".prof";
       if (c.kind === "example") {
         h.push(field(P + ".example", "Which one", { type: "select", re: true, options: profileChoices(c) }));
-        h.push('<p class="hint">' + (changed(c) ? "<b>Changed.</b> The new version is in the profile CSS to copy: swap it for the old one in your work skin." :
+        h.push('<p class="hint">' + (changed(c) ? "<b>Changed.</b> Press 'Copy the skin CSS' again and paste it over all the CSS in your work skin on AO3: it has the new version in it." :
           "Change anything below and the updated profile goes in the profile CSS to copy. Leave it as it is to just use it.") + "</p>");
-      } else h.push('<div class="fb-row"><span>pfp-</span>' + field(Q + ".slug", "", { ph: MP.slugify(c.name) || "name" }) + "</div>");
+      } else h.push('<span class="fb-lab">Profile class</span><div class="fb-row"><span>pfp-</span>' + field(Q + ".slug", "", { ph: MP.slugify(c.name) || "name" }) + "</div>");
       // a tag typed into the Discord chats, as well as (or instead of) one in the profile
       if (S.blocks.some(function (b) { return b.type === "dc"; })) {
         h.push(field(P + ".dctag", "Discord server tag, typed in the chat", { ph: "emoji PUCK", help: "prof" }));
@@ -4413,7 +4413,7 @@
       h.push('<p class="hint">You can make some more detailed edits to profiles below. To make/edit a full profile and see every available setting, use the full <a href="profile-maker.html">Profile Maker</a></p>');
       // the four parts below are behind one More Settings button, closed at first
       h.push('<details class="fb-moreset"' + (c.moreSet ? " open" : "") + ' data-open="' + P + '.moreSet"><summary>More Settings</summary>' +
-        '<p class="hint">How profiles work, in detail: <a href="building-a-profile.html">Building a profile</a>.</p>');
+        '<p class="hint">How profiles work, in detail: <a href="building-a-profile.html">Building a Profile</a>.</p>');
       // each part of the profile under its own heading, to open and edit on its own. They all start folded, with what's set on the closed line
       var sec = function (key, title, sum, body) {
         return '<details class="fb-sec"' + ((c.secOpen || {})[key] ? " open" : "") + ' data-open="' + P + ".secOpen." + key + '"><summary><b>' + title + '</b> <span class="hint">' + esc(sum) + "</span></summary>" + body + "</details>";
@@ -4438,7 +4438,7 @@
           if (pf.dccolon) ss.push("name colour"); if (t(pf.dctag) || t(pf.dctagpic)) ss.push("server tag");
         }
         if (k === "tb") {
-          hh.push('<div class="fb-row">' + field(Q + ".tbsq", "Square Tumblr picture", { type: "check" }) + field(Q + ".tbchecks", "Tumblr checkmarks", { type: "select", options: [["", "None"], ["2", "2"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"]] }) + "</div>");
+          hh.push('<div class="fb-row">' + field(Q + ".tbsq", "Rounded square picture on Tumblr", { type: "check" }) + field(Q + ".tbchecks", "Tumblr checkmarks", { type: "select", options: [["", "None"], ["2", "2"], ["4", "4"], ["6", "6"], ["8", "8"], ["10", "10"], ["12", "12"]] }) + "</div>");
           if (pf.tbsq) ss.push("square picture"); if (pf.tbchecks) ss.push("checkmarks");
         }
         if (k === "tw") {
@@ -4463,7 +4463,7 @@
           (look === "circle" ? '<div><span class="fb-lab">Circle colour and initials</span><div class="fb-row">' + field(A + ".col", "", { type: "color", aria: a.label + " circle colour" }) + field(A + ".ini", "", { ph: c.prof.initials && !c.prof.pic ? c.prof.initials : MP.initials(t(x.name) || nameOf(c)), cls: "fb-time", aria: a.label + " initials" }) + "</div></div>" : "") +
           "<div>" + field(A + ".name", "Name", { ph: "Same as above" }) + "</div>" + (a.nohandle ? "" : "<div>" + field(A + ".handle", "Handle", { ph: "Same as above" }) + "</div>") + "</div>" + more.h + "</details>");
       });
-      h.push(sec("apps", "Differences on other apps", appSet.length ? appSet.length + (appSet.length === 1 ? " app changed" : " apps changed") : "", ah.join("")));
+      h.push(sec("apps", "Different things in different apps", appSet.length ? appSet.length + (appSet.length === 1 ? " app changed" : " apps changed") : "", ah.join("")));
       var wh = [], wallSet = [];
       if (!c.prof.walls) oldWalls(c.prof);
       [["imsg", "iMessage"], ["wa", "WhatsApp"], ["twdm", "Twitter/X DMs"], ["igdm", "Instagram DMs"]].forEach(function (a) {
@@ -4476,7 +4476,7 @@
           (m === "gradient" ? field(W + ".g1", "", { type: "color", re: true, aria: a[1] + " wallpaper gradient, from" }) + field(W + ".g2", "", { type: "color", re: true, aria: a[1] + " wallpaper gradient, to" }) : "") + "</div>" +
           (m === "image" ? field(W + ".pic", "", { type: "url", ph: "Picture link", wrap: true, re: true }) : ""));
       });
-      h.push(sec("walls", "Wallpapers", wallSet.length ? wallSet.join(", ") : "none", wh.join("")));
+      h.push(sec("walls", "Phone Backgrounds", wallSet.length ? wallSet.join(", ") : "none", wh.join("")));
       var ph = [];
       c.prof.saved.forEach(function (s, k) {
         var S2 = Q + ".saved." + k;
@@ -4486,12 +4486,12 @@
           (s.owner === "+new" ? '<div class="fb-row">' + field(S2 + ".newName", "", { ph: "Their name" }) + btn("saved-new:" + i + ":" + k, "Add them") + "</div>" : "") +
           field(S2 + ".pic", "", { type: "url", ph: "Picture on their phone (optional): https://..." }) + "</div>");
       });
-      ph.push(btn("saved-add:" + i, "+ Saved as"));
+      ph.push(btn("saved-add:" + i, "+ Add a phone"));
       var nSaved = c.prof.saved.filter(function (x) { return x.owner; }).length;
-      h.push(sec("saved", "Other people's phones", nSaved ? nSaved + (nSaved === 1 ? " phone" : " phones") : "none", ph.join("")));
+      h.push(sec("saved", "Saved as", nSaved ? nSaved + (nSaved === 1 ? " phone" : " phones") : "none", ph.join("")));
       // alts, extra accounts and extra additions are made in the Profile Maker. Here they're listed, kept as they are, and can be used in the chats
       var ex = profExtras(c);
-      h.push(sec("alts", "Alts and extra accounts", ex.sum, ex.html));
+      h.push(sec("alts", "Generic alts and extra accounts", ex.sum, ex.html));
       h.push("</details>");
     }
     h.push("</details>");
@@ -4577,7 +4577,7 @@
     // who's talking: the main profile, or one of their alts or extra accounts
     var sc = char(m.from), asOpts = sc ? asOptions(sc, dc ? "dc" : ty) : [];
     if (asOpts.length) KS.push({ k: "as", at: "as", inline: field(P + ".as", "", { aria: "Talking as", type: "select", re: true, wrap: true, options: asOpts }) });
-    var linkK = function (body) { return { k: "link", label: "Link/media", at: "in", one: true, keys: ["link"], has: function (m) { return !!m.link; },
+    var linkK = function (body) { return { k: "link", label: "Link card", at: "in", one: true, keys: ["link"], has: function (m) { return !!m.link; },
       init: function (m) { m.link = { url: "", showUrl: false, title: "", desc: "", img: "", alt: "", video: "", imgdesc: "" }; }, sum: function (m) { var l = m.link || {}, u = t(l.url).replace(/^https?:\/\//, "").replace(/\/.*$/, ""); return cut([u, t(l.title) || t(l.site)].filter(Boolean).join(" · "), 60); }, body: body }; };
     var voiceK = function (body) { return { k: "voice", label: "Voice message", at: "in", one: true, keys: ["voice", "voiceLen", "voiceHeard"], has: function (m) { return !!t(m.voice); }, sum: function (m) { return t(m.voice); }, body: body }; };
     var callK = function (body) { return { k: "call", label: "Call", at: "in", one: true, keys: ["call", "missed", "callBack", "callTitle", "callLen"], has: function (m) { return !!m.call; },
@@ -4607,7 +4607,7 @@
         sum: function (m) { return m.replyTo ? replyTo(m) : char(m.dcReplyWho) ? nameOf(char(m.dcReplyWho)) + ": " + cut(m.dcReplyText, 30) : ""; },
         body: function () { return replyField(b, P, mi) + (!m.replyTo ? '<div class="fb-row">' + field(P + ".dcReplyWho", "Or replying to", { type: "select", re: true, options: [["", "Nobody"]].concat(castOptions()) }) +
           (char(m.dcReplyWho) ? field(P + ".dcReplyText", "", { ph: "What they said, from before this chat starts" }) : "") + "</div>" : "") +
-          field(P + ".dcReplyMe", "A reply to you (lights up the message)", { type: "check" }); } });
+          field(P + ".dcReplyMe", "A reply to the POV character (lights up the message)", { type: "check" }); } });
       KS.push({ k: "fwd", label: "Forwarded", at: "above", keys: ["fwd", "fwdFrom"], has: function (m) { return !!m.fwd; }, init: function (m) { m.fwd = true; }, sum: function (m) { return cut(m.fwdFrom, 30); },
         body: function () { return field(P + ".fwdFrom", "Where it came from", { ph: "📚 Fic Rec Corner • 06:33" }); } });
       KS.push({ k: "bot", label: "BOT tag by the name", at: "above", plain: "bot" });
@@ -4683,7 +4683,7 @@
     if (wa) KS.push({ k: "fwd", label: "Forwarded", at: "above", plain: "fwd" });
     // someone the phone hasn't saved: a one-off with a number typed has always shown it, so their tick starts on
     if (wa && b.group && m.from !== b.pov && char(m.from)) KS.push({ k: "waNo", at: "above", inline: waNoTick(b, bi, mi, m, char(m.from), P) });
-    if (imsg) KS.push({ k: "sms", label: "Green SMS bubble", at: "in", plain: "sms" });
+    if (imsg) KS.push({ k: "sms", label: "Green text message", at: "in", plain: "sms" });
     if (wa) KS.push({ k: "big", label: "Large emoji", at: "in", plain: "big" });
 
     if (imsg || ig || fbm || dm) KS.push(callK(function () { return callFields(P, m, b.type, true); }));
@@ -4695,7 +4695,7 @@
       sum: function (m) { return m.vidMode === "still" ? "a video still with a play button" : m.vidMode ? cut(m.dcVideoTitle, 30) || "a video that plays" : nPics(m); },
       body: function () {
         return field(P + ".vidMode", "", { aria: "Embedded videos or pictures", type: "select", re: true, options: [["", "Pictures (up to 4)"], ["real", VID_REAL], ["still", VID_STILL]] }) +
-          (m.vidMode ? (m.vidMode === "real" ? '<p class="hint">For a shared link with a card under the video (like YouTube), pick Link/media.</p>' : "") + vidBody(false)() : picBody(4)());
+          (m.vidMode ? (m.vidMode === "real" ? '<p class="hint">For a shared link with a card under the video (like YouTube), pick Link card.</p>' : "") + vidBody(false)() : picBody(4)());
       } });
     KS.push(voiceK(function () { return field(P + ".voice", "How long", { ph: "0:02", cls: "fb-time" }); }));
     KS[KS.length - 1].init = function (m) { m.voice = "0:02"; };
@@ -4721,8 +4721,8 @@
     if (fbm) KS.push(linkK(linkFold("A link card, under the message or on its own.", "", false)));
     if (wa) KS.push(linkK(linkFold("The message's words become the caption under it.", "", true)));
     // then the kinds only one app has
-    if (wa) KS.push({ k: "contact", label: "Shared contact", at: "in", one: true, keys: ["contact"], has: function (m) { return !!m.contact; }, init: function (m) { m.contact = (S.cast[0] || {}).id || ""; },
-      sum: function (m) { return char(m.contact) ? nameOf(char(m.contact)) : ""; }, body: function () { return field(P + ".contact", "", { aria: "Shared contact", type: "select", re: true, options: castOptions() }); } });
+    if (wa) KS.push({ k: "contact", label: "Contact card", at: "in", one: true, keys: ["contact"], has: function (m) { return !!m.contact; }, init: function (m) { m.contact = (S.cast[0] || {}).id || ""; },
+      sum: function (m) { return char(m.contact) ? nameOf(char(m.contact)) : ""; }, body: function () { return field(P + ".contact", "", { aria: "Contact card", type: "select", re: true, options: castOptions() }); } });
     if (ig) {
       // what's shared in the message: a picture post, a reel, a link or a story
       var shareKeys = ["hasPost", "postReel", "postBy", "postAcc", "postIni", "postCol", "postImg", "postAlt", "postLand", "postDesc", "postMore", "postCap", "postShare", "postSave"];
@@ -4827,7 +4827,7 @@
 
   // Discord: the formatting buttons, at the top of a message's extras
   function dcFmtRow(P) {
-    return '<p class="hint">Select some words in the message, then press one of these:' + help(P + ".dcfmt") + '</p><div class="fb-fmt">' + [["bold", "Bold"], ["ital", "Italics"], ["spoiler", "Spoiler"], ["mention", "@mention"], ["mentionme", "@mention of you"], ["role", "@role"], ["channel", "#channel"], ["code", "Code"]].map(function (x) { return btn("fmt:" + x[0], x[1]); }).join(" ") + "</div>";
+    return '<p class="hint">Select some words in the message, then press one of these:' + help(P + ".dcfmt") + '</p><div class="fb-fmt">' + [["bold", "Bold"], ["ital", "Italics"], ["spoiler", "Spoiler"], ["mention", "@mention"], ["mentionme", "@mention of the POV character"], ["role", "@role"], ["channel", "#channel"], ["code", "Code"]].map(function (x) { return btn("fmt:" + x[0], x[1]); }).join(" ") + "</div>";
   }
   // pick an earlier message to reply to (WhatsApp and Twitter/X DMs)
   function replyField(b, P, mi) {
@@ -5091,7 +5091,7 @@
     var ia = c ? accOf(c, m.acc, "ig") : null, pd = c && !t(m.nameAs) && (m.noCut || Array.from(igName(c, ia)).length <= 20) ? igDraws(c, igNameSpan(igNameHTML(c, ia))) : {};
     if (pd.lock && m.locked) { m.locked = false; m.noRepost = true; }
     h.push('<li class="fb-msg"><div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, options: castOptions() }) +
-      field(P + ".verified", "Verified", { type: "check" }) + (e12 && !m.story ? "" : field(P + ".story", "Story ring", { type: "check" })) + (pd.lock ? "" : field(P + ".locked", "Private", { type: "check", re: true })) + rowTools(bi, mi, m, true) + "</div>");
+      field(P + ".verified", "Verified", { type: "check" }) + (e12 && !m.story ? "" : field(P + ".story", "Stories ring", { type: "check" })) + (pd.lock ? "" : field(P + ".locked", "Private", { type: "check", re: true })) + rowTools(bi, mi, m, true) + "</div>");
     if (pd.lock) h.push('<p class="hint">Private: this account\'s profile already shows the padlock.</p>');
     if (m.open) {
       h.push('<div class="fb-extras">' + accField(P + ".acc", c, "ig"));
@@ -5189,8 +5189,8 @@
     if (m.open) {
       if (m.fanMask === undefined) m.fanMask = fanMask(m);
       h.push('<div class="fb-extras">' + accField(P + ".acc", c, "tw") +
-        (pd.label ? '<p class="hint">Grey line under the name: this account\'s profile already shows one.</p>' : field(P + ".fan", "Grey line under the name", { ph: "Fan account" }) + field(P + ".fanMask", "Fan account mask", { type: "check" })) +
-        field(P + ".label", "Grey label", {}) + "</div>");
+        (pd.label ? '<p class="hint">Account label line: this account\'s profile already shows one.</p>' : field(P + ".fan", "Account label line", { ph: "Fan account" }) + field(P + ".fanMask", "Fan account mask", { type: "check" })) +
+        field(P + ".label", "Label (above the tweet)", {}) + "</div>");
     }
     h.push(field(P + ".text", "", { type: "area", rows: 2, ph: "What's happening? #hashtags and @mentions go blue by themselves" }) + twCountLine(P, m));
     if (m.open) {
@@ -5199,7 +5199,7 @@
       TW_ADDS.forEach(function (a) { if (m[a[0]] === undefined) m[a[0]] = has(m, a[0]); });
       h.push('<p class="hint">Add to this tweet:</p><div>' + TW_ADDS.map(function (a) { return field(P + "." + a[0], a[1], { type: "check", re: true }); }).join(" ") + "</div>");
       if (m.hasPoll) h.push(pollFields(P, m));
-      if (m.hasPics) h.push('<div class="fb-acct">' + pictureRows(P, bi, mi, m, 4, true) + field(P + ".warn", "Sensitive content cover", { type: "check" }) + "</div>");
+      if (m.hasPics) h.push('<div class="fb-acct">' + pictureRows(P, bi, mi, m, 4, true) + field(P + ".warn", "Sensitive content warning", { type: "check" }) + "</div>");
       if (m.hasVideo) h.push(twVideoFields(P, m));
       if (m.hasLink) h.push(twLinkFields(P, m));
       if (m.hasQuote) h.push('<div class="fb-acct"><p class="hint">Quote tweet:' + help(P + ".qName") + '</p><div class="fb-grid"><div>' + field(P + ".qName", "", { ph: "Their name" }) + "</div><div>" + field(P + ".qHandle", "", { ph: "Their handle" }) + "</div></div>" +
@@ -5207,7 +5207,7 @@
       if (m.hasNote) h.push('<div class="fb-acct">' + field(P + ".note", "Community note", { ph: "Readers added context: ..." }) +
         '<div class="fb-grid"><div>' + field(P + ".noteLink", "Link at the end (optional)", { ph: "wikipedia.org/..." }) + "</div><div>" +
         field(P + ".noteHref", "Real address (optional)", { type: "url", ph: "https://..." }) + "</div></div></div>");
-      h.push(field(P + ".date", "Small grey bottom text", { ph: "8:23 AM · 11 May 23" }));
+      h.push(field(P + ".date", "Timestamp line", { ph: "8:23 AM · 11 May 23" }));
       // the buttons along the bottom
       h.push('<p class="hint">Buttons along the bottom (leave a number empty for a button with no count):</p><div class="fb-grid"><div>' +
         field(P + ".replies", "Replies", { ph: "10" }) + "</div><div>" +
@@ -5447,8 +5447,8 @@
     if (head || b.chan === "group-none") h.push("<div>" + field(P + ".title", grpDm ? "Group name" : dm ? "Name at the top" : "Channel name", { ph: grpDm ? "Ilya's Car of Doom" : dm ? "The other person's username" : "general" }) + "</div>");
     h.push("</div>");
     if (head && !dm && !grpDm) h.push(field(P + ".sub", "What the channel is for", { ph: "for general conversation (keep it clean!)" }));
-    if (!dm) h.push(field(P + ".pov", "Whose screen is it?", { type: "select", re: true, options: castOptions() }));
-    if (dm) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose screen is it?", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
+    if (!dm) h.push(field(P + ".pov", "Whose phone is it?", { type: "select", re: true, options: castOptions() }));
+    if (dm) h.push('<div class="fb-grid"><div>' + field(P + ".pov", "Whose phone is it?", { type: "select", re: true, options: castOptions() }) + "</div><div>" +
       field(P + ".dmWith", "Who is the DM with?", { type: "select", re: true, options: [["", "The other person in the chat"]].concat(castOptions()) }) + "</div></div>");
     h.push('<div class="fb-grid">');
     h.push("<div>" + field(P + ".theme", "Light or dark", { type: "select", options: themeOptions(b) }) + "</div>");
@@ -5486,7 +5486,7 @@
     var cb = [field(P + ".callBox", "Call box (top right)", { type: "check", re: true })];
     if (b.callBox) {
       cb.push(field(P + ".callMode", "What's in it", { type: "select", re: true, options: [["voice", "Grey box with their avatar"], ["", "A picture (a still of their video)"], ["real", "A real video"]] }));
-      if (b.callMode === "voice") cb.push('<div class="fb-grid"><div>' + field(P + ".callVoiceWho", "Whose avatar", { type: "select", re: true, options: [["", dm ? "Who the DM is with" : "The first person in the chat"], ["me", "Whose screen it is"]].concat(castOptions()) }) + "</div><div>" +
+      if (b.callMode === "voice") cb.push('<div class="fb-grid"><div>' + field(P + ".callVoiceWho", "Whose avatar", { type: "select", re: true, options: [["", dm ? "Who the DM is with" : "The first person in the chat"], ["me", "The POV character"]].concat(castOptions()) }) + "</div><div>" +
         field(P + ".callSpeaking", "Talking (green ring)", { type: "check" }) + "</div></div>");
       else if (b.callMode === "real") cb.push(field(P + ".callVideoSrc", "The video", { ph: "The video's link (a normal YouTube or Vimeo link is fine)" }) + field(P + ".callVideoTitle", "", { ph: "What the video is (for screen readers)" }));
       else cb.push(field(P + ".callVideo", "Picture link", { type: "url", ph: "https://..." }) + field(P + ".callVideoAlt", "", { ph: "Describe it, starting with 'Video:'" }));
@@ -5535,13 +5535,13 @@
     var P = "blocks." + i, h = [];
     if (!b.typers) b.typers = [];
     h.push('<details class="fb-foot"' + (b.footOpen !== false ? " open" : "") + ' data-open="' + P + '.footOpen"><summary>Footer</summary>');
-    h.push(field(P + ".bar", "Message box", { type: "select", re: true, val: barOn(b) ? "empty" : "none", options: [["none", "None"], ["empty", "Yes"]] }));
+    h.push(field(P + ".bar", "Chat box", { type: "select", re: true, val: barOn(b) ? "empty" : "none", options: [["none", "None"], ["empty", "Yes"]] }));
     if (barOn(b)) h.push(typedBox(b, P));
     if (barOn(b)) h.push(field(P + ".dcFootBtns", "Gift, emoji and voice buttons beside it", { type: "check" }));
     if (b.type === "dcdm" || b.callBar) h.push(field(P + ".callBar", "In a call (their profile box, then the call bar with the mic, speaker and hang up buttons)", { type: "check", re: true }));
     if (b.callBar) {
       if (b.profBox === undefined) b.profBox = true;
-      h.push('<div class="fb-acct">' + field(P + ".profBox", "Their profile box, above the call", { type: "check", re: true }) + (b.profBox === false ? "" : '<div class="fb-row">' + field(P + ".callBarWho", "", { aria: "Whose screen it is", type: "select", options: [["", "Whose screen it is"]].concat(castOptions()) }) +
+      h.push('<div class="fb-acct">' + field(P + ".profBox", "Their profile box, above the call", { type: "check", re: true }) + (b.profBox === false ? "" : '<div class="fb-row">' + field(P + ".callBarWho", "", { aria: "The POV character", type: "select", options: [["", "The POV character"]].concat(castOptions()) }) +
         field(P + ".profDot", "", { aria: "Status dot", type: "select", options: [["", "No dot"], ["online", "Online"], ["idle", "Idle"], ["dnd", "Do not disturb"]] }) + "</div>" +
         field(P + ".profText", "Their status", { ph: "🚗 driving everyone to thanksgiving" })) +
         '<p class="hint">The call:</p><div class="fb-row">' + field(P + ".callWith", "Who are they calling?", { type: "select", re: true, options: [["", "Who the chat is with (a group: its first picture)"], ["custom", "Someone else, or a new group (type a name, add a picture)"]].concat(castOptions()) }) +
@@ -5589,7 +5589,7 @@
         h.push('<div class="fb-row">' + field(G + ".showInitials", "Initials in the circle", { type: "check", re: true }) +
           (b.gp.showInitials !== false ? field(G + ".initials", "", { ph: (b.title.trim() || "G").charAt(0).toUpperCase() }) : "") + "</div>");
         h.push(field(G + ".pic", "Picture link (optional, replaces the colour and initials)", { type: "url", ph: "https://..." }));
-        h.push(field(G + ".alt", "Picture description (optional)", { ph: "Profile picture of " + (b.title.trim() || "the group") }));
+        h.push(field(G + ".alt", "Describe the picture (alt text, optional)", { ph: "Profile picture of " + (b.title.trim() || "the group") }));
         h.push(field(G + ".land", "Landscape picture", { type: "check" }) + "</details>");
       }
     }
@@ -9537,7 +9537,7 @@
   function povAnyField(b, P) {
     var ps = S.cast.filter(isProfile);
     if (OWN_POV.indexOf(b.type) >= 0 || !ps.length) return "";
-    return field(P + ".povAny", "Whose phone or screen", { type: "select", options: [["", "Not set"]].concat(ps.map(function (c) { return [c.id, nameOf(c) + " (pov-" + slugOf(c) + ")"]; })) });
+    return field(P + ".povAny", "Whose phone it is", { type: "select", options: [["", "Not set"]].concat(ps.map(function (c) { return [c.id, nameOf(c) + " (pov-" + slugOf(c) + ")"]; })) });
   }
   function appHTML2(b) {
     var pov = char(b.pov);
@@ -9741,6 +9741,9 @@
           });
         });
       });
+      // the phone's owner with no CSS here yet: their name is only in the hidden words on their own messages
+      var pvAny = pv || (els[0].className.match(/(?:^|\s)pov-([a-z0-9-]+)/) || [])[1], me = pvAny && personBySlug(pvAny), mine1 = me && me.unknown && !me.name.trim() && els[0].querySelector(".msg.out .hide em");
+      if (mine1 && /\S:\s*$/.test(mine1.textContent)) { me.name = mine1.textContent.replace(/:\s*$/, "").trim(); me.orig = JSON.stringify(profileData(me)); }
       // pov-<someone> on the top line of an app that doesn't use it itself: taken off to read the box, then kept
       var app0 = appOf(els[0]), povA = ["imsg", "wa", "twdm", "igdm"].indexOf(app0) < 0 && !is(els[0], ".tw-feed.app") && els[0].className.match(/(?:^|\s)(pov-([a-z0-9-]+))(?=\s|$)/);
       if (povA) els[0].classList.remove(povA[1]);
@@ -10443,12 +10446,12 @@
       case "ppic-del": m.postMore.splice(n[2], 1); break;
       case "copy-html": copy("fb-html", t); return;
       case "copy-css": copy("fb-css", t); return;
-      case "save-html": saveHTML(); return;
+      case "save-html": if (S.blocks.length || S.cast.length) saveHTML(); else tell(t, "Add a chat first"); return;
       case "save-css": download(fileName(S.fileCss, "megaskin-profiles.css", ".css"), allProfilesCSS(), "text/css"); return;
-      case "save-skin": { var k = skinCSS(); if (k) download("megaskin.css", k.css, "text/css"); return; }
+      case "save-skin": { var k = skinCSS(); if (k && !k.blank) download("megaskin.css", k.css, "text/css"); else tell(t, "Add a chat first"); return; }
       case "copy-skin": {
-        var sk = skinCSS(); if (!sk) return;
-        var done = function () { var o = t.textContent; t.textContent = "Copied!"; setTimeout(function () { t.textContent = o; }, 2000); };
+        var sk = skinCSS(); if (!sk || sk.blank) { tell(t, "Nothing to copy yet"); return; }
+        var done = function () { tell(t, "Copied!"); };
         var fallback = function () { var ta = document.createElement("textarea"); ta.value = sk.css; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); };
         if (navigator.clipboard) navigator.clipboard.writeText(sk.css).then(done, fallback); else fallback();
         return;
@@ -10595,10 +10598,22 @@
     d.querySelector('[data-act="del-no"]').focus();
   }
 
+  // a few words beside a button for a moment, like "Copied!"
+  function tell(button, words) {
+    var s = button.nextElementSibling;
+    if (!s || !s.classList.contains("fb-told")) {
+      s = document.createElement("span"); s.className = "fb-told"; s.setAttribute("role", "status");
+      button.parentNode.insertBefore(s, button.nextSibling);
+    }
+    s.textContent = " " + words + " ";
+    clearTimeout(s.told);
+    s.told = setTimeout(function () { s.textContent = ""; }, 2000);
+  }
   function copy(id, button) {
     var ta = $(id);
+    if (!ta.value.trim()) { tell(button, "Nothing to copy yet"); return; }
     ta.select();
-    var done = function () { var o = button.textContent; button.textContent = "Copied!"; setTimeout(function () { button.textContent = o; }, 2000); };
+    var done = function () { tell(button, "Copied!"); };
     if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(done, function () { document.execCommand("copy"); done(); });
     else { document.execCommand("copy"); done(); }
   }
