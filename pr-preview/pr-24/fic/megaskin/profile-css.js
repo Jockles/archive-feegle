@@ -2,14 +2,14 @@
 // Shared by the Profile Maker and the Fic Builder, so both always write the same CSS.
 //
 // MegaskinProfile.css(p) takes:
-//   name, slug, pic, piccol, initials (letters in their circle), namecol, handle, email,
+//   name, slug, pic, piccol, initials (letters in their circle), namecol, handle, email, wanum (a WhatsApp phone number, shown only where the HTML has a wa-no span),
 //   apps: { tw: {mode, pic, col, ini, name, handle}, ig: {...}, tb: {...}, gm: {mode, pic, col, ini, name}, dc: {...} }
 //     (mode "pic" for a picture, or "circle" for a circle with a colour and initials; empty ini means the profile's own),
 //   namecoldark (the name colour in dark mode, or empty for the same as namecol),
 //   dccol (a colour, or empty for none), dccoldark (Discord's colour in dark mode, or empty for the same), dctag, dctagemoji and dctagpic (a Discord server tag: 3 or 4 letters, with an emoji or a picture before them), tbsq (true/false),
-//   saved: [{owner, as, pic, ini, col}] (what they're saved as on someone's phone, with an optional picture, or initials and a circle colour), accounts: [{acc, app, pic, name, handle, sq, namecol, namecoldark}] (namecol: a WhatsApp or Discord account's own name colour),
+//   saved: [{owner, as, pic, ini, col}] (what they're saved as on someone's phone, with an optional picture, or initials and a circle colour), accounts: [{acc, app, pic, name, handle, sq, namecol, namecoldark, wanum}] (namecol: a WhatsApp or Discord account's own name colour),
 //   tbchecks ("", "2", "4", "6", "8", "10" or "12" Tumblr checkmarks; an extra Tumblr's checks is "" for the same, "0" for none, or a number),
-//   alts: [{n, mode, pic, col, ini, name, handle, namecol, namecoldark, pre, email, dccol, dccoldark, dctag, dctagemoji, dctagpic,
+//   alts: [{n, mode, pic, col, ini, name, handle, namecol, namecoldark, pre, email, wanum, dccol, dccoldark, dctag, dctagemoji, dctagpic,
 //     apps: {tw: {mode, pic, col, ini, name, handle}, ...} (the alt different on one app, like the main apps),
 //     ticks: {tw, twc, ig} (true or false, or left out for the same as the main one), tbsq (the same), tbchecks ("" for the same, "0" for none, or a number)}] (generic alts: alt-1, alt-pro and so on, a whole
 //     other look that works in any app; an empty box keeps the main one. An older profile's alt-pfp1 is n "1" with pre "alt-pfp"
@@ -404,6 +404,25 @@
     }
     // generic alts: another look (picture or circle, name, handle, colours) for any app, from where alt-1 or
     // alt-pro is added next to the profile in the HTML. Anything left empty keeps the main look
+    // a WhatsApp phone number: it only shows where the HTML asks for it (the wa-no span). On an unsaved message
+    // (.unsaved) they show their own WhatsApp name and picture, even on a phone that has them saved as someone else,
+    // so those lines are only needed when the profile has someone's phone saving them ("saved as")
+    var U = [], waA = app("wa"), wx = apps.wa || {}, waName = t(wx.name) || name;
+    var savedAny = (d.saved || []).some(function (s) { return slugify(s.owner); });
+    var savedIni = (d.saved || []).some(function (s) { return slugify(s.owner) && !picture(s.pic) && (hex(s.col) || t(s.ini) || (t(s.as) && ini)); });
+    var waLook = circ(waA) ? { col: hex(wx.col) ? t(wx.col) : d.piccol, ini: t(wx.ini) || ini || initialsOf(waName) }
+      : appPic(waA) || pic ? { img: appPic(waA) || pic } : { col: d.piccol, ini: ini };
+    function unsaved(k, no, nm, look) {
+      if (!t(no) || !use("wa")) return;
+      U.push("#workskin .wa-no" + k + "::after { content: " + str(t(no)) + "; }");
+      if (!savedAny) return;
+      var on = "#workskin .wa .unsaved ";
+      if (nm) U.push(on + ".name" + k + "::before { content: " + str(nm) + "; }");
+      if (look.img) U.push(on + ".pfp" + k + " { background-image: " + look.img + "; }");
+      else if (look.col) U.push(on + ".pfp" + k + " { background-image: none; background-color: " + look.col + "; color: " + ink(look.col) + "; }");
+      if (savedIni) U.push(on + ".pfp" + k + "::before { " + (!look.img && look.ini ? "display: flex; content: " + str(look.ini) : "content: none") + "; }");
+    }
+    unsaved("." + p, d.wanum, waName, waLook);
     var altPic = false, anyIni = !!ini || APPS.some(function (a) { return !!appIni(a); }), altDone = [];
     (d.alts || []).forEach(function (x) {
       var n = altName(x.n);
@@ -491,6 +510,10 @@
       }, false, ".pfp" + k + "::before");
       per(function (a, y) { return t(y.name) ? "content: " + str(t(y.name)) + ";" : ""; }, true, ".name" + k + "::before");
       per(function (a, y) { return !a.nohandle && h(y.handle) ? "content: " + str(h(y.handle)) + ";" : ""; }, true, ".handle" + k + "::after");
+      // its own WhatsApp number, with its WhatsApp name and picture for unsaved messages
+      var aw = (x.apps || {}).wa || {}, awu = aw.mode !== "circle" && picture(aw.pic);
+      unsaved(k, x.wanum, t(aw.name) || an || waName, awu ? { img: awu } : aw.mode === "circle" ? { col: hex(aw.col) ? t(aw.col) : col || d.piccol, ini: t(aw.ini) || t(x.ini) || initialsOf(t(aw.name) || an) || ini }
+        : round ? { col: col || d.piccol, ini: t(x.ini) || initialsOf(an) || ini || initialsOf(name) } : u ? { img: u } : waLook);
       if (!out.length) return;
       L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s generic alt: " + cls + " */");
       L.push.apply(L, out);
@@ -570,6 +593,8 @@
           out.push(w + " .who" + k + ", " + (ak === "wa" ? w + " .quote:has(" + k + ") b" : w + " .chat-name" + k) + " { color: " + c[1] + "; }");
         });
       });
+      // a WhatsApp account's own number
+      g.list.forEach(function (e) { if (e.a.key === "wa") unsaved(k, e.x.wanum, t(e.x.name) || waName, picture(e.x.pic) ? { img: picture(e.x.pic) } : waLook); });
       if (!out.length) return;
       var labels = g.list.map(function (e) { return e.a.label; });
       var what = g.list.length === 1 && g.list[0].a.key === "gm" ? "email address" : (labels.length > 1 ? labels.slice(0, -1).join(", ") + " and " + labels[labels.length - 1] : labels[0]) + " account";
@@ -583,6 +608,7 @@
       L.push("#workskin .mob." + k + ".pov-" + slug + " { " + v + " }");
       if (k !== "wa") L.push.apply(L, chips(k, "pov-" + slug));
     });
+    if (U.length) { L.push("/* " + (name || slug).replace(/\*\//g, "") + "'s WhatsApp number" + (savedAny ? ", and their own WhatsApp name and picture when it's unsaved" : "") + " */"); L.push.apply(L, U); }
     // anything written by hand in "Extra additions", as it is, at the end
     var ex = t(d.extra);
     if (ex) { L.push("/* " + (name || slug).replace(/\*\//g, "") + ": extra additions */"); L.push(ex); }
@@ -597,7 +623,7 @@
   function parse(text, slug) {
     text = ownOnly(text, slug);
     var d = { name: "", slug: slug, pic: "", piccol: "#888888", initials: "", namecol: "#666666", handle: "", email: "",
-      apps: {}, namecoldark: "", wacol: "", wacoldark: "", dccol: "", dccoldark: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, flairs: [], lock: {}, twlabel: "", twlabelicon: "", alts: [], saved: [], accounts: [], wallcol: "", wallpic: "", walls: {} };
+      apps: {}, wanum: "", namecoldark: "", wacol: "", wacoldark: "", dccol: "", dccoldark: "", dctagpic: "", dctag: "", dctagemoji: "", tbsq: false, tbchecks: "", ticks: {}, flairs: [], lock: {}, twlabel: "", twlabelicon: "", alts: [], saved: [], accounts: [], wallcol: "", wallpic: "", walls: {} };
     var me = new RegExp("\\.pfp-" + slug + "(?![a-z0-9-])");
     var wall = new RegExp("\\.mob\\.(imsg|wa|twdm|igdm)\\.pov-" + slug + "(?![a-z0-9-])");
     var appOf = {};
@@ -708,11 +734,18 @@
         });
         return;
       }
+      // a WhatsApp phone number (the unsaved name and picture lines that go with it are made from the rest, so they're not read)
+      if (/^#workskin \.wa \.unsaved /.test(first)) return;
+      if (/^#workskin \.wa-no\.pfp-[a-z0-9-]+(\.acc-[a-z0-9-]+)?::after$/.test(first) && sels.length === 1) {
+        if (acc) account(acc, "wa").wanum = content(body); else d.wanum = content(body);
+        return;
+      }
       var am = first.match(/\.alt-(pfp-?(?=\d))?([a-z0-9-]+)/);
       if (am && !acc) {
         if (am[1]) d.oldAlts = true; // written before generic alts: the Fic Builder offers the new version to copy
         var an = am[1] ? am[2].replace(/^-+/, "") : am[2], al = d.alts.filter(function (x) { return x.n === an; })[0];
         if (!al) { al = { n: an, mode: "", pic: "", col: "", ini: "", name: "", handle: "", namecol: "", namecoldark: "" }; if (am[1]) al.pre = "alt-" + am[1]; d.alts.push(al); }
+        if (/^#workskin \.wa-no\.[^ ]*::after$/.test(first) && sels.length === 1) { al.wanum = content(body); return; }
         var aw = first.match(/^#workskin \.wa(\.theme-dark)? \.quote:has\([^)]*\) b$/);
         if (aw && prop(body, "color")) { al["wacol" + (aw[1] ? "dark" : "")] = prop(body, "color"); if (aw[1] && al.wacoldark === al.wacol) al.wacoldark = ""; return; }
         if (/\.quote:has/.test(first)) return;

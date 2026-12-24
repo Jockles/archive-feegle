@@ -207,6 +207,8 @@
         <input type="text" id="handle" value="PuckStan">
         <div class="tut-lab"><label for="email">Email address</label> <span class="tut-help" tabindex="0"><span>Their email address, for the email apps. It doesn't have to be real.</span></span></div>
         <input type="text" id="email" value="Puckstan@gmail.com">
+        <div class="tut-lab"><label for="wanum">WhatsApp phone number</label> <span class="tut-help" tabindex="0"><span>Optional. It shows when someone's phone hasn't saved their number. It doesn't have to be real.</span></span></div>
+        <input type="text" id="wanum" placeholder="+1 613 555 0142">
       </fieldset>
 
       <fieldset>
@@ -314,7 +316,7 @@
   Made by hand in HTML &amp; CSS. No trackers, no cookies, no ads. &middot; <a href="../../fic/megaskin/feedback.html">Feedback &amp; bugs</a> &middot; <a href="https://buymeacoffee.com/jockles">Support Me</a>
 </footer>
 
-<script src="profile-css.js?v=49"></script>
+<script src="profile-css.js?v=50"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -599,6 +601,7 @@ Tutorial([
       '<tr><th>Example</th><td><b class="pr-ex pr-exl"></b></td><td><b class="pr-ex pr-exd"></b></td></tr></tbody></table>' +
       '<label><input type="checkbox" class="al-ncdon pr-on"> Different in dark mode</label></div></div>' +
       '<label>Email address</label><input type="text" class="al-email">' +
+      '<label>WhatsApp phone number</label><input type="text" class="al-wanum">' +
       '<div class="pm-into" data-into="wa"><label><input type="checkbox" class="al-wacon" data-sum="name colour"> Different name colour on WhatsApp</label>' +
       '<div class="al-wapair"><div class="pm-pair"><table><thead><tr><th></th><th>Light</th><th>Dark</th></tr></thead><tbody>' +
       '<tr><th>Colour</th><td><input type="color" class="al-wa pr-l" aria-label="WhatsApp name colour for this alt"></td><td><input type="color" class="al-wad pr-d" aria-label="WhatsApp name colour for this alt in dark mode"></td></tr>' +
@@ -637,7 +640,7 @@ Tutorial([
     // the rest of the main profile's options: empty boxes keep the main ones, and the ticks, square and
     // checkmarks follow the main ones until they're changed here
     var hex6 = function (v) { return /^#[0-9a-f]{6}$/i.test(v || ""); };
-    q(".al-email").value = x.email || "";
+    q(".al-email").value = x.email || ""; q(".al-wanum").value = x.wanum || "";
     q(".al-dcon").checked = hex6(x.dccol); q(".al-dc").value = hex6(x.dccol) ? x.dccol : $("dccol").value;
     q(".al-dcdon").checked = hex6(x.dccoldark); q(".al-dcd").value = hex6(x.dccoldark) ? x.dccoldark : q(".al-dc").value;
     linkPair(q(".al-dcpair .pm-pair"));
@@ -700,7 +703,7 @@ Tutorial([
       q(".al-name").placeholder = $("name").value; q(".al-handle").placeholder = $("handle").value;
       q(".al-pair").hidden = !q(".al-ncon").checked; pairShow(q(".al-pair .pm-pair"), q(".al-name").value.trim() || $("name").value);
       // the boxes that follow the main profile show its values
-      q(".al-email").placeholder = $("email").value; q(".al-tag").placeholder = $("dctag").value; q(".al-tagemoji").placeholder = $("dctagemoji").value || "emoji";
+      q(".al-email").placeholder = $("email").value; q(".al-wanum").placeholder = $("wanum").value; q(".al-tag").placeholder = $("dctag").value; q(".al-tagemoji").placeholder = $("dctagemoji").value || "emoji";
       q(".al-tagpic").placeholder = $("dctagpic").value || "Or a picture link, in place of the emoji";
       q(".al-dcpair").hidden = !q(".al-dcon").checked; pairShow(q(".al-dcpair .pm-pair"), q(".al-name").value.trim() || $("name-dc").value.trim() || $("name").value);
       q(".al-wapair").hidden = !q(".al-wacon").checked; pairShow(q(".al-wapair .pm-pair"), q(".al-name").value.trim() || $("name").value);
@@ -733,7 +736,7 @@ Tutorial([
       var tagOn = q(".al-tag").value.trim() || q(".al-tagpic").value.trim();
       var m = lookOf(d);
       return bad ? null : { n: n, pre: d.dataset.pre || undefined, mode: m,
-        email: q(".al-email").value.trim(), wacol: q(".al-wacon").checked ? q(".al-wa").value : "", wacoldark: q(".al-wacon").checked && q(".al-wadon").checked ? q(".al-wad").value : "",
+        email: q(".al-email").value.trim(), wanum: q(".al-wanum").value.trim(), wacol: q(".al-wacon").checked ? q(".al-wa").value : "", wacoldark: q(".al-wacon").checked && q(".al-wadon").checked ? q(".al-wad").value : "",
         dccol: q(".al-dcon").checked ? q(".al-dc").value : "", dccoldark: q(".al-dcon").checked && q(".al-dcdon").checked ? q(".al-dcd").value : "",
         dctag: tagOn ? q(".al-tag").value.trim() || $("dctag").value.trim() : "", dctagpic: q(".al-tagpic").value.trim(),
         dctagemoji: tagOn && !q(".al-tagpic").value.trim() ? q(".al-tagemoji").value.trim() || ($("dctagpic").value.trim() ? "" : $("dctagemoji").value.trim()) : "",
@@ -760,6 +763,7 @@ Tutorial([
       '<label><input type="checkbox" class="ac-ncdon pr-on"> Different in dark mode</label></div></div></div>' +
       '<div class="ac-for" data-apps="tw ig tb dc rd"><label>Handle</label><input type="text" class="ac-handle ac-h1"></div>' +
       '<div class="ac-for" data-apps="gm"><label>Email address</label><input type="text" class="ac-email"></div>' +
+      '<div class="ac-for" data-apps="wa"><label>WhatsApp phone number</label><input type="text" class="ac-wanum"></div>' +
       '<div class="ac-for" data-apps="tw ig"><label>Blue tick</label><select class="ac-tick"><option value="">Same as their main account</option><option value="yes">Yes</option><option value="no">No</option></select>' +
       '<label>Private account (padlock)</label><select class="ac-lock"><option value="">Same as their main account</option><option value="yes">Yes</option><option value="no">No</option></select></div>' +
       '<div class="ac-for" data-apps="tw"><label>Twitter/X account line</label>' + labelPick("ac-labelpick", "Same as their main account", "for this account") + '<input type="text" class="ac-label" aria-label="Twitter/X account line words for this account"></div>' +
@@ -793,7 +797,7 @@ Tutorial([
       out.push({ acc: "acc-" + acc, app: app,
         pic: tr.querySelector(".ac-pic").value, name: tr.querySelector(".ac-dname").value.trim(),
         handle: (app.key === "gm" ? tr.querySelector(".ac-email") : tr.querySelector(".ac-handle")).value.trim().replace(/^@/, ""),
-        sq: tr.querySelector(".ac-sq").checked });
+        sq: tr.querySelector(".ac-sq").checked, wanum: app.key === "wa" ? tr.querySelector(".ac-wanum").value.trim() : "" });
     });
     return out;
   }
@@ -839,7 +843,7 @@ Tutorial([
       name: $("name").value, slug: $("slug").value, pic: look === "pic" ? $("pic").value : look === "gradient" ? gradOf($("picgrad"), "135deg") : "",
       piccol: noPiccol ? "" : $("piccol").value, initials: circle ? $("initials").value : "", namecol: $("namecol").value, namecoldark: $("namecoldarkon").checked ? $("namecoldark").value : "",
       handle: $("handle").value, email: $("email").value, apps: apps,
-      wacol: $("wacolon").checked ? $("wacol").value : "", wacoldark: $("wacolon").checked && $("wacoldarkon").checked ? $("wacoldark").value : "",
+      wanum: $("wanum").value.trim(), wacol: $("wacolon").checked ? $("wacol").value : "", wacoldark: $("wacolon").checked && $("wacoldarkon").checked ? $("wacoldark").value : "",
       dccol: $("dccolon").checked ? $("dccol").value : "", dccoldark: $("dccolon").checked && $("dccoldarkon").checked ? $("dccoldark").value : "", dctag: $("dctag").value, dctagemoji: $("dctagemoji").value, dctagpic: $("dctagpic").value, tbsq: $("tbsq").checked, tbchecks: $("tbchecks").value,
       ticks: { tw: $("tick-tw").checked, twc: $("tick-twc").checked, ig: $("tick-ig").checked },
       flairs: flairList($("flairs")),
@@ -856,7 +860,7 @@ Tutorial([
         return { acc: d.querySelector(".ac-name").value, app: app,
           pic: d.querySelector(".ac-pic").value, name: on(".ac-dname") ? d.querySelector(".ac-dname").value : "",
           handle: app === "gm" ? d.querySelector(".ac-email").value : on(".ac-handle") ? d.querySelector(".ac-handle").value : "",
-          sq: on(".ac-sq") && d.querySelector(".ac-sq").checked, tick: on(".ac-tick") ? d.querySelector(".ac-tick").value : "", lock: on(".ac-lock") ? d.querySelector(".ac-lock").value : "",
+          sq: on(".ac-sq") && d.querySelector(".ac-sq").checked, wanum: on(".ac-wanum") ? d.querySelector(".ac-wanum").value.trim() : "", tick: on(".ac-tick") ? d.querySelector(".ac-tick").value : "", lock: on(".ac-lock") ? d.querySelector(".ac-lock").value : "",
           twlabel: (lba = app === "tw" ? labelOut(d.querySelector(".ac-labelpick"), d.querySelector(".ac-label")) : undefined) && lba.text, twlabelicon: lba && lba.icon, checks: on(".ac-checks") ? d.querySelector(".ac-checks").value : "",
           namecol: on(".ac-ncon") && d.querySelector(".ac-ncon").checked ? d.querySelector(".ac-nc").value : "",
           namecoldark: on(".ac-ncon") && d.querySelector(".ac-ncon").checked && d.querySelector(".ac-ncdon").checked ? d.querySelector(".ac-ncd").value : "" };
@@ -881,12 +885,16 @@ Tutorial([
         (era === 'igc12' ? '' : '<p class="stat shares"><span class="ic ic-share">&#10148;</span><span class="hide"> Share</span></p>') + '</div>' +
         '<p class="counts">12 likes</p><p class="caption"><b><span class="handle ' + c + '"></span></b> \u0001' + words + '\u0001</p><p class="time">2h</p></div>';
     }
-    function blocks(c, fs) {
+    function blocks(c, fs, num) {
       return {
+        // with a phone number, a second message as a number the phone hasn't saved: their own name, picture and number
         wa: '<div class="mob wa ' + t + '"><div class="mob-body"><div class="row">' +
           '<p class="avatar"><span class="pfp ' + c + '"></span></p>' +
           '<div class="msg in tail"><p class="who ' + c + '"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
-          '<p>\u0001in a WhatsApp group\u0001</p><p class="time">09:15</p></div></div></div></div>',
+          '<p>\u0001in a WhatsApp group\u0001</p><p class="time">09:15</p></div></div>' +
+          (num ? '<div class="row"><p class="avatar unsaved"><span class="pfp ' + c + '"></span></p>' +
+          '<div class="msg in tail"><p class="who ' + c + ' unsaved">~ <span class="name ' + c + '"></span><span class="hide"> </span><span class="wa-no ' + c + '"></span><span class="hide">:</span></p>' +
+          '<p>\u0001to someone who hasn\'t saved my number\u0001</p><p class="time">09:16</p></div></div>' : '') + '</div></div>',
         // iMessage: the top of the chat with their picture on, then a message in a group
         imsg: '<div class="mob imsg ' + t + '"><p class="mob-header"><span class="avatar"><span class="pfp ' + c + '"></span></span><span class="name ' + c + '"></span><span class="hide"> - </span><span>iMessage</span></p>' +
           '<div class="mob-body"><p class="who"><span class="name ' + c + '"></span><span class="hide">:</span></p>' +
@@ -961,7 +969,7 @@ Tutorial([
     }
     // "Jockles' phone", "Stan's phone"
     function whose(n) { return esc(n) + (/s$/i.test(n) ? "'" : "'s"); }
-    var fl0 = flairList($("flairs"))[0], b = blocks(p, fl0 && fl0.sub);
+    var fl0 = flairList($("flairs"))[0], b = blocks(p, fl0 && fl0.sub, $("wanum").value.trim());
     // a heading with a dropdown, for a part of the preview that has more than one to show (accounts, alts, phones):
     // the writer picks which one they see, and the pick is kept while they type
     function chooser(kind, label, opts) {
@@ -973,19 +981,19 @@ Tutorial([
     }
     var accs = accounts(), alts = altList().filter(function (x) {
       return (x.mode === "pic" ? MegaskinProfile.pic(x.pic) : x.mode === "circle") || x.name || x.handle || x.namecol || x.namecoldark ||
-        x.email || x.wacol || x.dccol || x.dctag || x.dctagpic || Object.keys(x.ticks || {}).length || Object.keys(x.apps || {}).length || typeof x.tbsq === "boolean" || x.tbchecks || (x.flairs || []).length || Object.keys(x.lock || {}).length || typeof x.twlabel === "string";
+        x.email || x.wanum || x.wacol || x.dccol || x.dctag || x.dctagpic || Object.keys(x.ticks || {}).length || Object.keys(x.apps || {}).length || typeof x.tbsq === "boolean" || x.tbchecks || (x.flairs || []).length || Object.keys(x.lock || {}).length || typeof x.twlabel === "string";
     });
     var owners = [];
     Array.prototype.forEach.call($("saved").querySelectorAll(".sv-owner"), function (o) { var v = slugify(o.value); if (v && owners.indexOf(v) < 0) owners.push(v); });
     function cap(o) { return o.charAt(0).toUpperCase() + o.slice(1); }
     var html = sentence(b.imsg + b.wa + b.gr + b.tw + (cl ? b.twc : '') + b.ig + b.tb + b.gm + b.dc + b.fb + b.rd) +
       chooser("acc", "Extra account:", accs.map(function (x) {
-        return { v: x.acc + "|" + x.app.key, t: x.acc + " (" + x.app.label + ")", html: function () { return sentence(mine(blocks(p + " " + x.acc)[x.app.key], esc(x.acc))); } };
+        return { v: x.acc + "|" + x.app.key, t: x.acc + " (" + x.app.label + ")", html: function () { return sentence(mine(blocks(p + " " + x.acc, null, x.wanum)[x.app.key], esc(x.acc))); } };
       })) +
       // each generic alt in a WhatsApp message and on the Twitter/X feed, where its picture, name, handle and colour all show
       // each generic alt under its own heading, shown in the app picked from its dropdown (every app, in chapter order)
       alts.map(function (x) {
-        var c = (x.pre || "alt-") + x.n, af = (x.flairs || [])[0] || fl0, ab = blocks(p + " " + c, af && af.sub);
+        var c = (x.pre || "alt-") + x.n, af = (x.flairs || [])[0] || fl0, ab = blocks(p + " " + c, af && af.sub, x.wanum || $("wanum").value.trim());
         if (pick["alt:" + c] === undefined) pick["alt:" + c] = "wa";
         var list = [["imsg", "iMessage"], ["wa", "WhatsApp"], ["gr", "Grindr"], ["tw", "Twitter/X"]].concat(cl ? [["twc", "Classic Twitter"]] : [])
           .concat([["ig", "Instagram"], ["tb", "Tumblr"], ["gm", "Email"], ["dc", "Discord"], ["fb", "Facebook"], ["rd", "Reddit"]]);
@@ -1113,7 +1121,7 @@ Tutorial([
     setLook($("mainlook"), pg ? "gradient" : d.pic ? "pic" : "circle");
     $("namecol").value = /^#[0-9a-f]{6}$/i.test(d.namecol) ? d.namecol : "#666666";
     $("namecoldarkon").checked = /^#[0-9a-f]{6}$/i.test(d.namecoldark); $("namecoldark").value = $("namecoldarkon").checked ? d.namecoldark : $("namecol").value;
-    set("initials", d.initials); set("handle", d.handle); set("email", d.email);
+    set("initials", d.initials); set("handle", d.handle); set("email", d.email); set("wanum", d.wanum);
     APPS.forEach(function (a) {
       var x = d.apps[a.key] || {}, c = $("col-" + a.key), own = /^#[0-9a-f]{6}$/i.test(x.col || "");
       set("pic-" + a.key, x.pic); set("name-" + a.key, x.name); set("ini-" + a.key, x.ini);
@@ -1150,7 +1158,7 @@ Tutorial([
       addAcct(x.acc, x.app, true);
       var a = $("accts").lastChild;
       a.querySelector(".ac-pic").value = x.pic || ""; a.querySelector(".ac-dname").value = x.name || "";
-      a.querySelector(x.app === "gm" ? ".ac-email" : ".ac-handle").value = x.handle || ""; a.querySelector(".ac-sq").checked = !!x.sq; a.querySelector(".ac-tick").value = x.tick || ""; a.querySelector(".ac-lock").value = x.lock || ""; labelIn(a.querySelector(".ac-labelpick"), a.querySelector(".ac-label"), x.twlabel, x.twlabelicon); a.querySelector(".ac-checks").value = x.checks || "";
+      a.querySelector(x.app === "gm" ? ".ac-email" : ".ac-handle").value = x.handle || ""; a.querySelector(".ac-sq").checked = !!x.sq; a.querySelector(".ac-wanum").value = x.wanum || ""; a.querySelector(".ac-tick").value = x.tick || ""; a.querySelector(".ac-lock").value = x.lock || ""; labelIn(a.querySelector(".ac-labelpick"), a.querySelector(".ac-label"), x.twlabel, x.twlabelicon); a.querySelector(".ac-checks").value = x.checks || "";
       var nc = /^#[0-9a-f]{6}$/i.test(x.namecol || ""), ncd = nc && /^#[0-9a-f]{6}$/i.test(x.namecoldark || "");
       a.querySelector(".ac-ncon").checked = nc; a.querySelector(".ac-nc").value = nc ? x.namecol : $("namecol").value;
       a.querySelector(".ac-ncdon").checked = ncd; a.querySelector(".ac-ncd").value = ncd ? x.namecoldark : a.querySelector(".ac-nc").value;
