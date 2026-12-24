@@ -1145,11 +1145,12 @@
 
 #workskin .imsg .out.typing-indicator.animated:not(.sms)::after { background-image: url(https://images.squidge.org/images/2026/12/23/typing-dots-white.gif); }
 
-#workskin .twdm .out.typing-indicator.animated::after { background-image: url(https://images.squidge.org/images/2026/12/23/typing-dots-white.gif); }
+#workskin .twdm .out.typing-indicator.animated::after,
+#workskin .igdm .out.typing-indicator.animated::after { background-image: url(https://images.squidge.org/images/2026/12/23/typing-dots-white.gif); }
 
 #workskin .igdm .typing-indicator.animated::after { width: 2.1em; height: 0.57em; }</code></pre>
 
-<p>With <code>animated</code> on the line, the three still dots are hidden and a moving picture (a GIF) of grey dots shows in their place. Blue bubbles, iMessage's and X DMs' <code>out</code>, swap it for white dots. Instagram's bubbles are a little smaller, so its dots are too.</p>
+<p>With <code>animated</code> on the line, the three still dots are hidden and a moving picture (a GIF) of grey dots shows in their place. On iMessage's and X DMs' blue <code>out</code> bubbles, and Instagram's purple one, it's white dots instead. Instagram's bubbles are a little smaller, so its dots are too.</p>
 
 <details>
 <summary>How it works: Discord's line under the chat box</summary>
