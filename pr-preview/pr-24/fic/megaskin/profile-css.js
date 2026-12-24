@@ -104,8 +104,16 @@
   var ALT = "alt-";
   function altName(v) { return String(v == null ? "" : v).toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, ""); }
   function slugify(v) { return (v || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^[^a-z]+/, "").replace(/-+$/, ""); }
+  // the phone owner's own circle at the top of a timeline sits in the feed box, not in a post: pictures and initials go there too
+  var FEEDS = { tw: "tw-feed", twc16: "twc16-feed", ig: "ig-feed" };
+  function feeds(classes, tail) {
+    if (!/^\.pfp(?![a-z0-9-])/.test(tail)) return classes;
+    var out = [];
+    classes.forEach(function (c) { out.push(c); if (FEEDS[c] && classes.indexOf(FEEDS[c]) < 0) out.push(FEEDS[c]); });
+    return out;
+  }
   function list(classes, tail) {
-    return classes.map(function (c) { return "#workskin ." + c + " " + tail; }).join(", ");
+    return feeds(classes, tail).map(function (c) { return "#workskin ." + c + " " + tail; }).join(", ");
   }
   function app(key) { return APPS.filter(function (a) { return a.key === key; })[0]; }
   function t(v) { return (v || "").trim(); }
@@ -312,7 +320,7 @@
         done.push(v);
         var all = [], n = 0;
         APPS.forEach(function (b) { if (get(b) === v && sel(b, names).length) { all = all.concat(sel(b, names)); n++; } });
-        L.push((n > 1 ? all.map(function (c) { return "#workskin ." + c + " " + tail; }).join(",\n") : list(all, tail)) + " { " + body(v) + " }");
+        L.push((n > 1 ? feeds(all, tail).map(function (c) { return "#workskin ." + c + " " + tail; }).join(",\n") : list(all, tail)) + " { " + body(v) + " }");
       });
     }
     // each app is a picture or a circle: "circle" mode, or (in older profiles) a colour with no picture
@@ -629,7 +637,7 @@
     var appOf = {};
     APPS.forEach(function (a) {
       d.apps[a.key] = {};
-      a.sel.concat(a.namesel || []).forEach(function (c) { appOf[c] = a.key; });
+      a.sel.concat(a.namesel || []).forEach(function (c) { appOf[c] = a.key; if (FEEDS[c]) appOf[FEEDS[c]] = a.key; });
     });
     function prop(body, name) { var m = body.match(new RegExp("(?:^|;)\\s*" + name + ":\\s*([^;]+)")); return m ? m[1].trim() : ""; }
     function content(body) { var m = body.match(/content:\s*"((?:[^"\\]|\\.)*)"/); return m ? unstr(m[1]) : ""; }
@@ -935,7 +943,7 @@
   function ownOnly(css, slug) {
     var whose = function (sel) { var m = sel.match(/\.pfp-([a-z0-9-]+)(?![a-z0-9-])/) || sel.match(/\.pov-([a-z0-9-]+)(?![a-z0-9-])/); return m ? m[1] : ""; };
     var ao3 = /\{\n  [a-z-]+: /.test(css) && !/\/\*/.test(css), appSel = {}, main = {};
-    APPS.forEach(function (a) { a.sel.forEach(function (c) { appSel[c] = 1; }); });
+    APPS.forEach(function (a) { a.sel.forEach(function (c) { appSel[c] = 1; if (FEEDS[c]) appSel[FEEDS[c]] = 1; }); });
     function keyOf(x) {
       var dark = /\.theme-dark(?![a-z0-9-])/.test(x) ? "D" : "", who = (x.match(/\.(alt|acc)-[a-z0-9-]+/g) || []).sort().join("");
       if (/\.quote:has\(|\.(who|chat-name|dc-name)\.pfp-/.test(x)) return "col" + dark + who;
